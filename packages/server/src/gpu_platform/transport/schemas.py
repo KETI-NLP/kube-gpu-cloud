@@ -1,0 +1,115 @@
+from datetime import datetime
+from typing import Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field
+
+FAKE_TEMPLATE = UUID("22222222-2222-4222-8222-222222222222")
+FAKE_POOL = UUID("33333333-3333-4333-8333-333333333333")
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Template(Input):
+    id: UUID = FAKE_TEMPLATE
+    version: int = Field(strict=True, default=1, ge=1)
+
+
+class Resources(Input):
+    pool_id: UUID = FAKE_POOL
+    nodes: int = Field(strict=True, default=1, ge=1, le=2)
+    gpu_per_node: int = Field(strict=True, default=1, ge=1, le=2)
+    cpu_millicores_per_node: int = Field(strict=True, default=1000, ge=1, le=16000)
+    memory_bytes_per_node: int = Field(strict=True, default=1073741824, ge=1, le=68719476736)
+    sharing: Literal["exclusive"] = "exclusive"
+
+
+class Limits(Input):
+    max_allocated_ms: int = Field(strict=True, default=600000, ge=1, le=3600000)
+
+
+class Reporting(Input):
+    schema_version: Literal["1"] = "1"
+    required: bool = False
+
+
+class Preemption(Input):
+    mode: Literal["none"] = "none"
+    checkpoint_required: bool = False
+
+
+class Parameters(Input):
+    epochs: int = Field(strict=True, default=1, ge=1, le=10000)
+
+
+class Submit(Input):
+    project_id: UUID
+    kind: Literal["training"] = "training"
+    template: Template = Field(default_factory=Template)
+    resources: Resources = Field(default_factory=Resources)
+    limits: Limits = Field(default_factory=Limits)
+    parameters: Parameters = Field(default_factory=Parameters)
+    reporting: Reporting = Field(default_factory=Reporting)
+    preemption: Preemption = Field(default_factory=Preemption)
+
+
+class Cancel(Input):
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class Accepted(BaseModel):
+    operation_id: UUID
+    workload_id: UUID
+    revision: int
+    execution_mode: Literal["fake"]
+    links: dict[str, str]
+
+
+class WorkloadView(BaseModel):
+    id: UUID
+    project_id: UUID
+    submitter_id: UUID
+    spec: dict
+    desired: str
+    generation: int
+    revision: int
+    attempt_id: UUID
+    created_at: datetime
+    phase: str
+    outcome: str | None
+    health: str
+    release_state: str
+    observed_generation: int
+    execution_mode: Literal["fake"]
+    artifact_state: str
+    settlement: str
+    wait_reason: str | None
+
+
+class WorkloadPage(BaseModel):
+    items: list[WorkloadView]
+    next_cursor: str | None
+    observed_at: datetime
+
+
+class OperationView(BaseModel):
+    id: UUID
+    project_id: UUID
+    workload_id: UUID
+    action: str
+    generation: int
+    state: str
+    reason: str | None
+    created_at: datetime
+
+
+class UsageView(BaseModel):
+    project_id: UUID
+    settled_gpu_ms: str
+    provisional_gpu_ms: str
+    reserved_gpu_units: int
+    execution_mode: Literal["fake"]
+    evidence: str
+    allocation_supported: bool

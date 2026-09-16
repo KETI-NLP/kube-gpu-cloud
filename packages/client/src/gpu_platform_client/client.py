@@ -1,0 +1,91 @@
+import time
+
+import httpx
+
+
+class ApiError(Exception):
+    def __init__(self, status: int, code: str, message: str):
+        self.status, self.code, self.message = status, code, message
+        super().__init__(f"{code}: {message}")
+
+
+class Client:
+    def __init__(self, url: str, token: str, timeout: float = 10, transport=None):
+        self.http = httpx.Client(
+            base_url=url,
+            headers={"Authorization": "Bearer " + token},
+            timeout=timeout,
+            transport=transport,
+            follow_redirects=False,
+        )
+
+    def close(self):
+        self.http.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def request(self, method, path, **kwargs):
+        response = self.http.request(method, path, **kwargs)
+        if response.is_error:
+            try:
+                error = response.json().get("error", {})
+            except ValueError:
+                error = {}
+            raise ApiError(
+                response.status_code,
+                error.get("code", "HttpError"),
+                error.get("message", "Request failed"),
+            )
+        return response.json()
+
+    def me(self):
+        return self.request("GET", "/api/v1/me")
+
+    def capabilities(self):
+        return self.request("GET", "/api/v1/capabilities")
+
+    def projects(self):
+        return self.request("GET", "/api/v1/projects")
+
+    def submit(self, spec: dict, key: str):
+        # Callers must persist a key across retries after an uncertain response.
+        return self.request(
+            "POST", "/api/v1/workloads", json=spec, headers={"Idempotency-Key": key}
+        )
+
+    def workload(self, workload_id):
+        return self.request("GET", f"/api/v1/workloads/{workload_id}")
+
+    def workloads(self, project_id, limit=50, cursor=None):
+        params = {"project_id": str(project_id), "limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        return self.request("GET", "/api/v1/workloads", params=params)
+
+    def cancel(self, workload_id, revision, reason, key):
+        return self.request(
+            "POST",
+            f"/api/v1/workloads/{workload_id}:cancel",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def operation(self, operation_id):
+        return self.request("GET", f"/api/v1/operations/{operation_id}")
+
+    def wait(self, operation_id, timeout=30, poll_interval=0.25):
+        deadline = time.monotonic() + timeout
+        while True:
+            result = self.operation(operation_id)
+            if result["state"] in {"Succeeded", "Failed", "Superseded"}:
+                return result
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Operation wait timed out; the operation was not cancelled")
+            time.sleep(min(poll_interval, max(0, deadline - time.monotonic())))
+
+    def usage(self, project_id):
+        return self.request("GET", "/api/v1/usage", params={"project_id": str(project_id)})

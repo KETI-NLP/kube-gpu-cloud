@@ -1,0 +1,68 @@
+import argparse
+import json
+import time
+from pathlib import Path
+
+import uvicorn
+
+from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
+from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
+from gpu_platform.adapters.postgres.database import Database, migrate
+from gpu_platform.application.service import Service
+from gpu_platform.application.worker import Worker
+from gpu_platform.transport.api import create_app
+
+
+def build(config):
+    if config.get("profile") != "local":
+        raise RuntimeError("Production authentication and runtime are not implemented")
+    db = Database(config["database_url"])
+    app = create_app(Service(db.uow), db.run, config["cursor_secret"], config["profile"])
+    return db, app
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["init", "api", "worker", "openapi"])
+    parser.add_argument("--config", type=Path, default=Path(".local/config.json"))
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--once", action="store_true")
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    if config.get("profile") != "local":
+        parser.error("Only local-development profile is implemented")
+    if args.command == "init":
+        migrate(config["database_url"])
+        seed(config["database_url"], create_tokens(args.config.parent), config["profile"])
+        print(
+            "Local schema and identities ready. Credential files are in " + str(args.config.parent)
+        )
+        return
+    db, app = build(config)
+    try:
+        if args.command == "api":
+            uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
+        elif args.command == "openapi":
+            print(json.dumps(app.openapi(), indent=2, sort_keys=True))
+        else:
+            db.close()
+            db = Database(config["database_url"], max_size=4)
+            worker = Worker(db.uow, DurableFakeRuntime(config["database_url"]))
+            if args.once:
+                worker.once()
+            else:
+                next_reconcile = 0.0
+                while True:
+                    if time.monotonic() >= next_reconcile:
+                        worker.reconcile()
+                        next_reconcile = time.monotonic() + 30
+                    if not worker.once():
+                        time.sleep(0.25)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    main()

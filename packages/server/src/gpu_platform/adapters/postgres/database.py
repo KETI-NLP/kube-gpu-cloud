@@ -1,0 +1,110 @@
+import hashlib
+import random
+import sys
+import time
+from collections.abc import Callable
+from contextlib import contextmanager
+from importlib.resources import files
+
+import psycopg
+from psycopg.rows import dict_row
+from psycopg_pool import ConnectionPool
+
+from gpu_platform.adapters.postgres.repositories import Accounting, Identity, Operations, Workloads
+from gpu_platform.domain.models import Problem
+
+
+class Database:
+    def __init__(self, dsn: str, max_size: int = 8):
+        self.dsn = dsn
+        self.pool = ConnectionPool(
+            dsn,
+            min_size=0,
+            max_size=max_size,
+            timeout=3,
+            kwargs={"row_factory": dict_row, "connect_timeout": 3},
+            open=True,
+        )
+
+    def close(self):
+        self.pool.close()
+
+    def uow(self):
+        return PgUnitOfWork(self.pool)
+
+    def run(self, callback: Callable):
+        for attempt in range(3):
+            try:
+                return callback()
+            except (psycopg.errors.DeadlockDetected, psycopg.errors.SerializationFailure):
+                if attempt == 2:
+                    raise Problem(
+                        "TransactionRetryExhausted", 503, "트랜잭션을 다시 시도하세요.", True
+                    ) from None
+                time.sleep(random.uniform(0.01, 0.05) * (attempt + 1))
+        raise AssertionError("unreachable")
+
+
+class PgUnitOfWork:
+    def __init__(self, pool):
+        self.pool = pool
+
+    def __enter__(self):
+        self.context = self.pool.connection()
+        self.conn = self.context.__enter__()
+        try:
+            self.conn.execute("SET LOCAL lock_timeout='2s'")
+            self.conn.execute("SET LOCAL statement_timeout='5s'")
+        except BaseException:
+            self.context.__exit__(*sys.exc_info())
+            raise
+        self.identity = Identity(self.conn)
+        self.workloads = Workloads(self.conn)
+        self.operations = Operations(self.conn)
+        self.accounting = Accounting(self.conn)
+        return self
+
+    def commit(self):
+        self.conn.commit()
+
+    def __exit__(self, exc_type, exc, tb):
+        # Default rollback: read paths and abandoned mutations never implicitly commit.
+        try:
+            self.conn.rollback()
+        finally:
+            self.context.__exit__(exc_type, exc, tb)
+
+
+@contextmanager
+def migration_connection(dsn):
+    with psycopg.connect(dsn, autocommit=True) as c:
+        c.execute("SELECT pg_advisory_lock(73488321)")
+        try:
+            yield c
+        finally:
+            c.execute("SELECT pg_advisory_unlock(73488321)")
+
+
+def migrate(dsn: str):
+    with migration_connection(dsn) as c:
+        c.execute(
+            "CREATE TABLE IF NOT EXISTS public.schema_migrations(name text PRIMARY KEY, checksum text NOT NULL)"
+        )
+        source = files("gpu_platform.adapters.postgres").joinpath("migrations")
+        for path in sorted(source.iterdir(), key=lambda p: p.name):
+            if not path.name.endswith(".sql"):
+                continue
+            body = path.read_text()
+            digest = hashlib.sha256(body.encode()).hexdigest()
+            old = c.execute(
+                "SELECT checksum FROM public.schema_migrations WHERE name=%s", (path.name,)
+            ).fetchone()
+            if old:
+                if old[0] != digest:
+                    raise RuntimeError("Migration checksum mismatch: " + path.name)
+                continue
+            with c.transaction():
+                c.execute(body)
+                c.execute(
+                    "INSERT INTO public.schema_migrations VALUES (%s,%s)", (path.name, digest)
+                )

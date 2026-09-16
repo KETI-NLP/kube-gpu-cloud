@@ -1,0 +1,332 @@
+# 요구사항 → 설계 → 구현 티켓 → 검증 추적표
+
+2026-09-16 / 기준: 인계 05 v0.6·06·10. FR 92, NFR 18, AT 56, EX 60, AR 24, RV 16 = **266개 ID**를 개별 행으로 연결했다. 후속 사용자 요청 UR-01은 별도 추가하여 현재 추적 대상은 267개다(AC는 UR-01의 세부 시험이며 원본 AT 개수에 합산하지 않음). 원래 이름·우선순위·수용 조건은 원본을 보존한다. v0.3에서 첫 로컬 슬라이스를 구현·시험했다. **전체 요구사항의 완료 판정은 아직 없다.** 기존 표의 tests/acceptance 경로는 예정 경로이며 실제 코드·시험·부분 증거는 [개발 검증 기록](development-evidence.md)의 연결표를 따른다. 설계 배정 완료와 요구 충족 완료를 구분한다.
+
+원문: [05 요구](../handoff/gpu-cluster-research/05-integrated-requirements.md), [06 AR/RV](../handoff/gpu-cluster-research/06-requirements-completeness-review.md), [10 WP](../handoff/gpu-cluster-research/10-requirements-implementation-map.md). 티켓·의존성·담당 역할은 [구현 계획](implementation-plan.md). 실제 담당자는 미배정.
+
+P0 및 혼합 P0는 R-06 출시 gate다. M1 first E2E가 전체 완료가 아니다. P1/P2는 원래 범위 확장 비용/수요 확인을 위해 M6 배정; 미채택 확정이나 삭제가 아니다. FR-16 예산과 FR-87 분산 추론은 초기 필수 답변 시 앞당긴다. 모든 요구의 원래 개별 수용 기준 + 연결 AT/RV를 함께 통과해야 한다.
+
+## FR: 개별 기능
+
+| ID | 원래 기능 | 원래 우선순위 | 주관 WP / 구현 티켓 | 단계·설계 | 검증 연결 (각 FR 자체 수용 기준 포함) |
+|---|---|---|---|---|---|
+| FR-01 | 중앙 인증·SSO 및 사용자·팀 관리 | P0 | WP-03 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-01·AT-39; `tests/acceptance/fr_01.py` |
+| FR-02 | 개인·팀·프로젝트별 권한 | P0 | WP-03 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-01·AT-38·AT-39·AT-49·AT-54; `tests/acceptance/fr_02.py` |
+| FR-03 | 모든 실행 경로의 정책 강제 | P0 | WP-04 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-01·AT-38·AT-54; `tests/acceptance/fr_03.py` |
+| FR-04 | 기간 있는 quota·시간 예외 | P1 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-01; `tests/acceptance/fr_04.py` |
+| FR-05 | 정책 미리보기와 감사 기록 | P0 | WP-04 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-01·AT-36·AT-48·AT-49·AT-56; `tests/acceptance/fr_05.py` |
+| FR-06 | 자원 인벤토리와 node pool | P0 | WP-05 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-02·AT-36·AT-47; `tests/acceptance/fr_06.py` |
+| FR-07 | 계층형 quota | P0 | WP-04 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-02·AT-47·AT-56; `tests/acceptance/fr_07.py` |
+| FR-08 | 기본 배분·대여·상한 분리 | P0 | WP-04 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-02·AT-06; `tests/acceptance/fr_08.py` |
+| FR-09 | 공정 배분과 장기 대기 관리 | P0 | WP-04 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-02; `tests/acceptance/fr_09.py` |
+| FR-10 | 과거 사용량 기반 배분 | P1 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-02; `tests/acceptance/fr_10.py` |
+| FR-11 | 호환 GPU 유형 대체 | P1 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-02; `tests/acceptance/fr_11.py` |
+| FR-12 | 외부 실행 승인 검사 | P0 | WP-04 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-02·AT-18·AT-38·AT-47; `tests/acceptance/fr_12.py` |
+| FR-13 | 단편화를 줄이는 배치 | P1 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | 개별 수용 기준; `tests/acceptance/fr_13.py` |
+| FR-14 | 작업별 최대 실행시간 | P0 | WP-11 / T-09 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-05·AT-08; `tests/acceptance/fr_14.py` |
+| FR-15 | 자원시간 사용량 기록 | P0 | WP-11 / T-09 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-05·AT-11·AT-34·AT-50·AT-56; `tests/acceptance/fr_15.py` |
+| FR-16 | 기간별 예산 hard limit | P1 | WP-11 / X-02 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-11; `tests/acceptance/fr_16.py` |
+| FR-17 | 사용량·비용 귀속 화면 | P1 | WP-11 / X-02 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-11·AT-50; `tests/acceptance/fr_17.py` |
+| FR-18 | 시간 예약과 미사용 반환 | P2 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-15; `tests/acceptance/fr_18.py` |
+| FR-19 | 예약을 고려한 backfill | P2 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-15; `tests/acceptance/fr_19.py` |
+| FR-20 | 표준 멀티노드 학습 실행 | P0 | WP-08 / T-07/10 | M0 PoC, M1~M2; [execution-contract.md](execution-contract.md) | AT-03·AT-32; `tests/acceptance/fr_20.py` |
+| FR-21 | 그룹 자원 확보와 준비 확인 | P0 | WP-08 / T-07/10 | M0 PoC, M1~M2; [execution-contract.md](execution-contract.md) | AT-03·AT-04; `tests/acceptance/fr_21.py` |
+| FR-22 | topology 필수·선호 조건 | P0 | WP-08 / T-07/10 | M0 PoC, M1~M2; [execution-contract.md](execution-contract.md) | AT-03; `tests/acceptance/fr_22.py` |
+| FR-23 | 분산 통신 검사·진단 | P0 | WP-08 / T-07/10 | M0 PoC, M1~M2; [execution-contract.md](execution-contract.md) | AT-03·AT-04·AT-32; `tests/acceptance/fr_23.py` |
+| FR-24 | 완전한 checkpoint 등록·복구 | P0 | WP-10 / T-11 | M2; [execution-contract.md](execution-contract.md) | AT-05·AT-18·AT-33·AT-44·AT-52; `tests/acceptance/fr_24.py` |
+| FR-25 | 협조적 회수와 최소 실행 보호 | P0 | WP-10 / T-11 | M2; [execution-contract.md](execution-contract.md) | AT-05·AT-06·AT-08·AT-52; `tests/acceptance/fr_25.py` |
+| FR-26 | 실패 유형별 재시도 | P0 | WP-10 / T-11 | M2; [execution-contract.md](execution-contract.md) | AT-04·AT-08·AT-48; `tests/acceptance/fr_26.py` |
+| FR-27 | 탄력적 worker 수 | P2 | WP-08 / X-07 | M6 / 초기 필수이면 재배정; [execution-contract.md](execution-contract.md) | AT-15; `tests/acceptance/fr_27.py` |
+| FR-28 | 비용을 고려한 작업 재배치 | P2 | WP-08 / X-07 | M6 / 초기 필수이면 재배정; [execution-contract.md](execution-contract.md) | AT-15; `tests/acceptance/fr_28.py` |
+| FR-29 | 표준 상태 보고 SDK/API | P0 | WP-09 / T-11 | M1~M2; [reporting.md](reporting.md) | AT-07·AT-32·AT-51; `tests/acceptance/fr_29.py` |
+| FR-30 | 제출·실행 중 보고 강제 | P0 | WP-09 / T-11 | M1~M2; [reporting.md](reporting.md) | AT-07·AT-51; `tests/acceptance/fr_30.py` |
+| FR-31 | ETA 계산과 예측 불가 표시 | P0 | WP-09 / T-11 | M1~M2; [reporting.md](reporting.md) | AT-07·AT-30·AT-51; `tests/acceptance/fr_31.py` |
+| FR-32 | 정지·유휴 판단 | P0 | WP-09 / T-11 | M1~M2; [reporting.md](reporting.md) | AT-07·AT-32·AT-51; `tests/acceptance/fr_32.py` |
+| FR-33 | 템플릿과 실행 자산 조합 | P0 | WP-12 / R-02 | M1~M3; [domain-and-state.md](domain-and-state.md) | AT-09·AT-38; `tests/acceptance/fr_33.py` |
+| FR-34 | 웹 UI·CLI/API와 사전 검사 | P0 | WP-15 / T-04/06; R-05 | M1~M5; [api-contract.md](api-contract.md) | AT-09·AT-13·AT-30; `tests/acceptance/fr_34.py` |
+| FR-35 | 코드·환경·데이터 재현 기록 | P0 | WP-12 / R-02 | M1~M3; [domain-and-state.md](domain-and-state.md) | AT-09·AT-31·AT-44; `tests/acceptance/fr_35.py` |
+| FR-36 | 복제·변경 비교·재실행 | P0 기본/P1 비교 | WP-12 / R-02; 심화 X-04 | M1~M3; 심화 M6; [domain-and-state.md](domain-and-state.md) | AT-09·AT-44; `tests/acceptance/fr_36.py` |
+| FR-37 | 통합 로그·지표·artifact | P0 | WP-13 / R-02 | M1~M3; [reporting.md](reporting.md) | AT-09·AT-13·AT-32·AT-34·AT-55; `tests/acceptance/fr_37.py` |
+| FR-38 | 개발 세션과 영구 작업공간 | P1 | WP-19 / X-03 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-09·AT-31; `tests/acceptance/fr_38.py` |
+| FR-39 | 데이터·모델·이미지 캐시 | P0 기본/P1 최적화 | WP-12 / R-02; 심화 X-04 | M1~M3; 심화 M6; [domain-and-state.md](domain-and-state.md) | AT-09·AT-34·AT-42·AT-43·AT-53; `tests/acceptance/fr_39.py` |
+| FR-40 | 데이터 선택 조건 버전 관리 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-14·AT-38; `tests/acceptance/fr_40.py` |
+| FR-41 | 단계별 Pipeline | P1 | WP-19 / X-03 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-14·AT-33·AT-43; `tests/acceptance/fr_41.py` |
+| FR-42 | 실험 묶음·배열·HPO | P1 | WP-19 / X-03 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-14; `tests/acceptance/fr_42.py` |
+| FR-43 | 모델 registry와 계보 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-14·AT-33·AT-43; `tests/acceptance/fr_43.py` |
+| FR-44 | 대기·실패·회수 이유 설명 | P0 | WP-13 / R-02 | M1~M3; [reporting.md](reporting.md) | AT-13·AT-30·AT-49; `tests/acceptance/fr_44.py` |
+| FR-45 | 일관된 상태 타임라인 | P0 | WP-13 / R-02 | M1~M3; [reporting.md](reporting.md) | AT-13; `tests/acceptance/fr_45.py` |
+| FR-46 | 자원·예산·시간 요약 | P0 기본/P1 예측 | WP-11 / T-09; 심화 X-02/X-08 | M1~M3; 심화 M6; [policy-and-accounting.md](policy-and-accounting.md) | AT-13·AT-30·AT-51; `tests/acceptance/fr_46.py` |
+| FR-47 | 이벤트 알림과 구독 | P0 | WP-13 / R-02 | M1~M3; [reporting.md](reporting.md) | AT-13·AT-37; `tests/acceptance/fr_47.py` |
+| FR-48 | 자원 크기 추천 | P1 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-30·AT-32; `tests/acceptance/fr_48.py` |
+| FR-49 | 운영 endpoint와 모델 버전 관리 | P0 | WP-14 / R-04 | M4; [serving.md](serving.md) | AT-10·AT-40·AT-53; `tests/acceptance/fr_49.py` |
+| FR-50 | 최소 용량과 서비스 품질 보호 | P0 | WP-14 / R-04 | M4; [serving.md](serving.md) | AT-10·AT-40; `tests/acceptance/fr_50.py` |
+| FR-51 | 부하 기반 확장·축소 | P1 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-14·AT-40; `tests/acceptance/fr_51.py` |
+| FR-52 | 버전 전환과 롤백 | P1 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-14; `tests/acceptance/fr_52.py` |
+| FR-53 | GPU 분할·공유 모드 | P2 | WP-19 / X-07 | M6 / 초기 필수이면 재배정; [execution-contract.md](execution-contract.md) | AT-15; `tests/acceptance/fr_53.py` |
+| FR-54 | 노드 건강과 유지보수 | P0 | WP-05 / T-03/07/09; R-01 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-12·AT-36·AT-49·AT-54·AT-56; `tests/acceptance/fr_54.py` |
+| FR-55 | 클러스터·팀 운영 대시보드 | P0 | WP-17 / T-04/06; R-05 | M3~M5; [api-contract.md](api-contract.md) | AT-12·AT-34·AT-37·AT-49·AT-55·AT-56; `tests/acceptance/fr_55.py` |
+| FR-56 | 백업·복구·업그레이드 | P0 | WP-16 / T-12; R-03 | M1~M3; [recovery.md](recovery.md) | AT-12·AT-36·AT-37·AT-46·AT-56; `tests/acceptance/fr_56.py` |
+| FR-57 | 보존·정리·프로젝트 종료 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-43·AT-54; `tests/acceptance/fr_57.py` |
+| FR-58 | 멀티클러스터 dispatch | P2 | WP-19 / X-07 | M6 / 초기 필수이면 재배정; [execution-contract.md](execution-contract.md) | AT-15; `tests/acceptance/fr_58.py` |
+| FR-59 | 통합 검색·태그·저장된 화면 | P1 | WP-17 / X-05 | M6 / 초기 필수이면 재배정; [api-contract.md](api-contract.md) | AT-22; `tests/acceptance/fr_59.py` |
+| FR-60 | 빠른 시작과 소규모 확인 실행 | P1 | WP-15 / X-05 | M6 / 초기 필수이면 재배정; [api-contract.md](api-contract.md) | AT-23·AT-49; `tests/acceptance/fr_60.py` |
+| FR-61 | 작업 메모·비교 보고서·팀 공유 | P1 | WP-17 / X-05 | M6 / 초기 필수이면 재배정; [api-contract.md](api-contract.md) | AT-22; `tests/acceptance/fr_61.py` |
+| FR-62 | 초안 자동 저장·개인 preset | P1 | WP-17 / X-05 | M6 / 초기 필수이면 재배정; [api-contract.md](api-contract.md) | AT-22; `tests/acceptance/fr_62.py` |
+| FR-63 | 정기 실행·시간대·중복 방지 | P2 | WP-19 / X-03 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-24; `tests/acceptance/fr_63.py` |
+| FR-64 | 작업·대기열 보류와 재개 | P1 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-24; `tests/acceptance/fr_64.py` |
+| FR-65 | 일괄 동작 미리보기·개별 결과 | P1 | WP-17 / X-05 | M6 / 초기 필수이면 재배정; [api-contract.md](api-contract.md) | AT-24; `tests/acceptance/fr_65.py` |
+| FR-66 | 정책 변경 모의 평가 | P2 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-25·AT-48; `tests/acceptance/fr_66.py` |
+| FR-67 | 데이터·모델·이미지 사전 준비 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-26·AT-34·AT-42; `tests/acceptance/fr_67.py` |
+| FR-68 | 진단자료 묶음과 지원 연결 | P1 | WP-13 / X-08 | M6 / 초기 필수이면 재배정; [reporting.md](reporting.md) | AT-27·AT-37·AT-55; `tests/acceptance/fr_68.py` |
+| FR-69 | 작업·서비스 운영 담당자 이관 | P1 | WP-03 / X-10 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-27; `tests/acceptance/fr_69.py` |
+| FR-70 | credential 만료·교체 영향 관리 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-29·AT-39·AT-54; `tests/acceptance/fr_70.py` |
+| FR-71 | 프로젝트 저장공간 quota·경고 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-26·AT-34·AT-47; `tests/acceptance/fr_71.py` |
+| FR-72 | checkpoint 보존·고정·정리 | P1 | WP-10 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-26·AT-33·AT-43·AT-52; `tests/acceptance/fr_72.py` |
+| FR-73 | 장애 영향 사용량 확인·정정 | P1 | WP-11 / X-02 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-27; `tests/acceptance/fr_73.py` |
+| FR-74 | 용량·수요 전망과 병목 보고 | P2 | WP-11 / X-02 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-25; `tests/acceptance/fr_74.py` |
+| FR-75 | 인퍼런스 호출자별 요청 한도 | P1 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-28·AT-40; `tests/acceptance/fr_75.py` |
+| FR-76 | 배포 전 warmup·부하 검증·단계 전환 | P1 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-28·AT-33·AT-40·AT-41; `tests/acceptance/fr_76.py` |
+| FR-77 | 외부 이벤트 webhook·자동화 연결 | P1 | WP-13 / X-08 | M6 / 초기 필수이면 재배정; [reporting.md](reporting.md) | AT-29; `tests/acceptance/fr_77.py` |
+| FR-78 | 템플릿 검증·버전·폐기 수명주기 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-23·AT-36·AT-38·AT-46; `tests/acceptance/fr_78.py` |
+| FR-79 | 간편·고급 제출 모드 | P1 | WP-17 / X-05 | M6 / 초기 필수이면 재배정; [api-contract.md](api-contract.md) | AT-30; `tests/acceptance/fr_79.py` |
+| FR-80 | 유사 작업 중복 실행 경고 | P1 | WP-17 / X-05 | M6 / 초기 필수이면 재배정; [api-contract.md](api-contract.md) | AT-34; `tests/acceptance/fr_80.py` |
+| FR-81 | 완료 기한을 고려한 실행 제안 | P2 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-35·AT-51; `tests/acceptance/fr_81.py` |
+| FR-82 | 전력·발열 예산 관리 | P2 | WP-05 / X-09 | M6 / 초기 필수이면 재배정; [recovery.md](recovery.md) | AT-35; `tests/acceptance/fr_82.py` |
+| FR-83 | 프로젝트 개설 자동화 | P1 | WP-03 / X-10 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-39; `tests/acceptance/fr_83.py` |
+| FR-84 | 인퍼런스 입력·출력 품질 변화 감시 | P2 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-41; `tests/acceptance/fr_84.py` |
+| FR-85 | 학습 데이터 사전 품질 검사 | P1 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-42; `tests/acceptance/fr_85.py` |
+| FR-86 | 실험 재현 패키지 내보내기·가져오기 | P2 | WP-12 / X-04 | M6 / 초기 필수이면 재배정; [domain-and-state.md](domain-and-state.md) | AT-44; `tests/acceptance/fr_86.py` |
+| FR-87 | 멀티노드 인퍼런스 그룹 관리 | P2·수요 시 초기 범위 재검토 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-45; `tests/acceptance/fr_87.py` |
+| FR-88 | 모델 상주·퇴거와 로딩 우선순위 | P2 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-45·AT-53; `tests/acceptance/fr_88.py` |
+| FR-89 | 승인된 대체 모델 전환 | P2 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-46; `tests/acceptance/fr_89.py` |
+| FR-90 | 안전한 성능 프로파일링 세션 | P1 | WP-13 / X-08 | M6 / 초기 필수이면 재배정; [reporting.md](reporting.md) | AT-50·AT-55; `tests/acceptance/fr_90.py` |
+| FR-91 | 이종 역할의 동시 실행 복합 작업 | P2 | WP-08 / X-07 | M6 / 초기 필수이면 재배정; [execution-contract.md](execution-contract.md) | AT-52; `tests/acceptance/fr_91.py` |
+| FR-92 | 공통 기본 모델과 Multi-LoRA 관리 | P2 | WP-14 / X-06 | M6 / 초기 필수이면 재배정; [serving.md](serving.md) | AT-53; `tests/acceptance/fr_92.py` |
+
+## NFR: 품질·운영 계약
+
+| ID | 요구 | 단계 / 티켓 | 설계 | 측정·검증 |
+|---|---|---|---|---|
+| NFR-01 | API 일관성·중복 방지 | M1~3 / T-04/05/09 | [api-contract.md](api-contract.md) | AT-17; DB  병렬 재전송·실행/차감 중복 0; `tests/nonfunctional/nfr_01.py` |
+| NFR-02 | 관측과 제어 분리 | M2~3 / T-07/11; R-02 | [reporting.md](reporting.md) | AT-07·16; collector/API 장애 중 로컬 실행·시간 집행 유지; `tests/nonfunctional/nfr_02.py` |
+| NFR-03 | 접근 격리 | M1~3 / T-03/07; R-01 | [policy-and-accounting.md](policy-and-accounting.md) | AT-01·18; object/child/secret 경로 권한 거절·비밀 비노출; `tests/nonfunctional/nfr_03.py` |
+| NFR-04 | 복구 가능성 | M3 / R-03 | [recovery.md](recovery.md) | AT-12·17; 격리 restore 후 UID/원장·고아 대조; `tests/nonfunctional/nfr_04.py` |
+| NFR-05 | 호환성과 지원 범위 | M0-V~M3 / T-01/07/10; R-03 | [compatibility.md](compatibility.md) | AT-03·20; exact version/digest 행렬별 결과; `tests/nonfunctional/nfr_05.py` |
+| NFR-06 | 운영 관측성 | M3 / R-02 | [reporting.md](reporting.md) | AT-09·12; workload/attempt/op correlation 및 누락 표시; `tests/nonfunctional/nfr_06.py` |
+| NFR-07 | 성능·규모 | M3 / R-06 | [recovery.md](recovery.md) | AT-19; ENV-06 현재/성장/상한 부하와 p95/lag, 목표 미정이면 gate 실패; `tests/nonfunctional/nfr_07.py` |
+| NFR-08 | 사용자 이해도 | M5 / R-05/06 | [scope.md](scope.md) | AT-13; 대표 사용자 무도움 여정; 접근성 확장은 AT-31/M6; `tests/nonfunctional/nfr_08.py` |
+| NFR-09 | 확장 인터페이스 | M1 계약/M6 다중 / T-06/07; X-07 | [execution-contract.md](execution-contract.md) | AT-21; fake/실제 adapter 공통 계약, backend 고유 capability; `tests/nonfunctional/nfr_09.py` |
+| NFR-10 | 변경 통제 | M1~3 기본/M6 심화 / T-09; R-01 | [policy-and-accounting.md](policy-and-accounting.md) | AT-17·24; snapshot revision·현재 변경 적용 범위 대조; `tests/nonfunctional/nfr_10.py` |
+| NFR-11 | API·이벤트·데이터 버전 | M3 / T-04/11; R-03 | [api-contract.md](api-contract.md) | AT-20; 지원 SDK/API/report 혼재와 과거 조회; `tests/nonfunctional/nfr_11.py` |
+| NFR-12 | backend·runtime capability 선언 | M1~4 / T-07/10; R-04 | [compatibility.md](compatibility.md) | AT-21; 미지원/미검증 조합 거절; `tests/nonfunctional/nfr_12.py` |
+| NFR-13 | 실행 소유권과 연결 단절 | M1~3 / T-05/07/10 | [execution-contract.md](execution-contract.md) | AT-16·17; unknown 소유권·late 명령에서 중복 실행/반환 0; `tests/nonfunctional/nfr_13.py` |
+| NFR-14 | 의존 서비스 장애 정책 | M3 / R-03 | [recovery.md](recovery.md) | AT-16·18; DB/IdP/storage 각각 fail policy·bounded retry; `tests/nonfunctional/nfr_14.py` |
+| NFR-15 | 과부하 억제와 장애 영향 제한 | M3 / R-02/06 | [reporting.md](reporting.md) | AT-19; 다른 팀 cancel 지연·필수 원장/감사 유실 0; `tests/nonfunctional/nfr_15.py` |
+| NFR-16 | 위치·접근·이동 비용 모델 | M3 계약/M6 다중 / R-02; X-04/07 | [execution-contract.md](execution-contract.md) | AT-21; 데이터 접근 불가 cluster 선택 거절; `tests/nonfunctional/nfr_16.py` |
+| NFR-17 | 교체 가능한 통합 경계 | M1~3 계약/M6 다중 / T-06/07; X-07 | [execution-contract.md](execution-contract.md) | AT-21; runtime/storage/notification port 동일 핵심 시험; `tests/nonfunctional/nfr_17.py` |
+| NFR-18 | 버전 혼재·마이그레이션 | M3 / R-03 | [recovery.md](recovery.md) | AT-20; DB/CRD 변환·version skew·파괴적 rollback 경계; `tests/nonfunctional/nfr_18.py` |
+
+## AT: 통합 수용 시험 56개
+
+AT-01~10·12~13·16~21의 P0 부분은 초기 출시 필수다. AT-01 예외 P1, AT-09 개발 세션 P1, AT-21 실제 다중 backend P2는 각각 확장 단계에서 나머지 기준을 추가한다. AT-22~56은 원래 확장 단계에 배정하되 동일 불변 조건의 P0 기본 검증은 앞 단계에서 수행한다. 예: AT-54 전체 EX-55/56은 M6, 기존 P0 실행 신원·반환 안전은 T-07/10에서 필수다.
+
+| ID | 시나리오 / 원문 연결 | 단계 / 티켓 | 시험 환경·예정 위치 | 합격 기준 (원문) |
+|---|---|---|---|---|
+| AT-01 | 두 사용자의 UI·CLI·API 제출 / FR-01~05 | M1~M3+M5; 예외 P1 M6 / T-03/04/07; R-01/05; X-01 | DB/API·실제 K8s·UI; `tests/acceptance/at_01.py` | 타 프로젝트·queue·node·secret 접근이 거절되고 감사 기록이 남는다. |
+| AT-02 | 두 팀의 quota 경쟁과 유휴 대여 / FR-06~12 | M2~M3 / T-09/10; R-01 | DB 경쟁+실제 GPU; `tests/acceptance/at_02.py` | 상한 준수, 대여 가능 자원 활용, 반환 정책대로 회수, 대기 이유 일치 |
+| AT-03 | 2노드 이상 실제 학습 / FR-20~23 | M0-V/M2 / T-10 | 실제 GPU 2노드; `tests/acceptance/at_03.py` | 모든 worker가 준비 후 진행하고 결과·rank별 로그·전체 종료를 확인한다. |
+| AT-04 | 한 worker 준비 실패 / FR-21·23·26 | M2 / T-10/11 | 실제 GPU 2노드; `tests/acceptance/at_04.py` | timeout 후 부분 자원을 정리하고 정책대로 재대기·실패한다. |
+| AT-05 | checkpoint 회수·재개 / FR-14·15·24·25 | M2 / T-09/11 | 실제 GPU+저장소; `tests/acceptance/at_05.py` | 완료된 checkpoint에서 학습 상태가 복원되고 논리적 작업의 시간·회계가 이어진다. |
+| AT-06 | 반복 자원 회수 압력 / FR-08·25 | M2 / T-10/11 | 실제 GPU 경쟁; `tests/acceptance/at_06.py` | 최소 보호시간 안의 일반 회수를 방지하고 보호 만료 후 필요한 자원을 반환한다. |
+| AT-07 | ETA 보고 누락·정지·수집기 장애 / FR-29~32 | M2 / T-11 | SDK/fake+실제 GPU; `tests/acceptance/at_07.py` | 개별 누락과 전역 장애를 구분하고 유예·경고·정책을 적용한다. ETA 알 수 없음이 표시된다. |
+| AT-08 | 최대시간 만료와 사용자 취소 / FR-14·25·26 | M2 / T-09/10/11 | DB+실제 GPU; `tests/acceptance/at_08.py` | 저장·정리 유예 이후 전체 자원이 해제되고 자동 재시도가 작업을 부활시키지 않는다. |
+| AT-09 | 작업 복제·캐시·결과 확인 / FR-33~39 | M3 / R-02 | API+storage+실제 GPU; `tests/acceptance/at_09.py` | 버전·권한을 유지해 재실행하고 로그·artifact·준비시간을 확인한다. |
+| AT-10 | 학습 경쟁 중 운영 인퍼런스 / FR-49·50 | M4 / R-04 | 실제 serving+학습 GPU; `tests/acceptance/at_10.py` | 최소 용량 보호, 응답 지표 관측, 유휴로 인한 오종료 없음. 합의된 SLO 준수 |
+| AT-11 | 동시 작업의 예산 경계와 재시도 / FR-15~17 | M6; 초기 필수면 M2~3 / X-02 | 실제 PostgreSQL+GPU; `tests/acceptance/at_11.py` | 중복 차감·예산 예약 경쟁을 처리하고 설정된 오차 안에서 실행을 제한한다. |
+| AT-12 | GPU 오류·점검·control plane 재시작 / FR-54~56, NFR-04 | M3 / R-01/03 | 실제 K8s/GPU+격리 복원; `tests/acceptance/at_12.py` | 신규 배치 차단, 기존 작업 처리, 복구 후 고아·중복 자원 탐지, 정책·기록 보존 |
+| AT-13 | 신규 사용자 대표 여정 / FR-34·37·44~47 | M1/M3+M5 / T-06; R-02/05 | 대표 사용자 CLI/UI; `tests/acceptance/at_13.py` | 도움 없이 제출·대기 이유·진행·결과·재실행을 수행하고 장애 시 다음 행동을 찾는다. |
+| AT-14 | Pipeline·모델 배포·롤백 / FR-40~43·51·52 | M6 / X-03/04/06 | Pipeline+storage+serving; `tests/acceptance/at_14.py` | 단계별 자원 분리, 계보 추적, 실패한 배포에서 이전 버전 복원 |
+| AT-15 | 고급 최적화 기능별 실험 / FR-18·19·27·28·53·58 | M6 기능별 / X-01/07 | 실제 GPU/추가 cluster; `tests/acceptance/at_15.py` | elastic·재배치·공유·예약·멀티클러스터 각각 학습 의미·권한·회계·서비스 품질 검증 |
+| AT-16 | 관리 계층과 실행 클러스터 연결 단절 / NFR-13·14 | M1~M3 / T-05/07/10; R-03 | fake+실제 K8s/GPU 단절; `tests/acceptance/at_16.py` | 상태를 관측 불가로 표시한다. 실행 중복·성급한 quota 반환을 막고 재연결 후 상태와 회계를 정합화한다. |
+| AT-17 | 명령·이벤트 중복·역순·controller 재기동 / NFR-01·04·13 | M1~M3 / T-04/05/07/08/09 | DB/fake+실제 K8s; `tests/acceptance/at_17.py` | 이전 세대의 명령이 최신 취소를 덮지 않는다. 중복 실행·차감 없이 원하는 상태로 수렴한다. |
+| AT-18 | 저장소·레지스트리·예산 서비스 장애 / NFR-14, FR-12·24 | M2~M3 / T-11; R-02/03 | 의존성 장애 주입; `tests/acceptance/at_18.py` | 신규 실행을 정책대로 보류하고, 기존 작업은 장애 유형별로 처리한다. 불완전 checkpoint를 복원하지 않는다. |
+| AT-19 | 특정 팀의 제출·로그 폭주 / NFR-07·15 | M3 / R-03/06 | 합의된 규모 부하; `tests/acceptance/at_19.py` | 제한·backpressure가 작동한다. 합의된 부하에서 다른 팀의 조회·종료 명령 목표 지연을 유지한다. |
+| AT-20 | 구·신 API/SDK/controller와 스키마 변경 / NFR-11·18 | M3 / R-03 | 지원 버전 혼재 DB/K8s; `tests/acceptance/at_20.py` | 지원 버전 호환, 지원 불가 버전의 명확한 거절, 과거 작업 조회와 데이터 보존을 확인한다. |
+| AT-21 | backend capability·데이터 접근 제약 / NFR-12·16·17 | M1/M3 계약; M6 다중 실제 / T-06/07; X-07 | fake+K8s; 후속 multi-cluster; `tests/acceptance/at_21.py` | 모의 backend에서도 핵심 계약을 검증하고 미지원 기능·접근 불가 데이터 요청을 거절한다. 실제 다중 클러스터는 P2 범위로 시험한다. |
+| AT-22 | 저장된 화면·초안·협업 권한 / FR-59·61·62 | M6; 원래 P0 기본은 M1~M4 별도 / X-03/05 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_22.py` | 공유 링크로 타 프로젝트 데이터가 노출되지 않는다. 복구된 초안은 제출 시 최신 정책을 검사한다. |
+| AT-23 | 빠른 시작·템플릿 버전 변경 / FR-60·78 | M6; 원래 P0 기본은 M1~M4 별도 / X-04/05 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_23.py` | 작은 확인 실행의 사용량을 기록하고, 검증 범위·폐기 안내·실행 버전 보존을 확인한다. |
+| AT-24 | 정기 실행·queue 보류·일괄 처리 / FR-63~65 | M6; 원래 P0 기본은 M1~M4 별도 / X-01/03/05 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_24.py` | 중복·누락·시간대 정책이 적용된다. 보류와 실행 중 회수를 구분하고 부분 실패 결과를 남긴다. |
+| AT-25 | 정책 모의 평가·용량 전망 / FR-66·74 | M6; 원래 P0 기본은 M1~M4 별도 / X-01/02 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_25.py` | 모의 실행이 배치·회계를 바꾸지 않는다. 상태 시점·가정·정책 제약과 물리 부족을 구분한다. |
+| AT-26 | 사전 준비·용량 부족·checkpoint 정리 / FR-67·71·72 | M6; 원래 P0 기본은 M1~M4 별도 / X-04 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_26.py` | 필요 없는 GPU를 점유하지 않는다. 완료 검증·전송 제한·보존·활성 참조 보호를 확인한다. |
+| AT-27 | 지원 진단·담당자 이관·사용량 정정 / FR-68·69·73 | M6; 원래 P0 기본은 M1~M4 별도 / X-02/08/10 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_27.py` | 진단자료에서 비밀을 제외한다. 이관 후 과거 소유·회계 유지, 장애 정정의 원본·사유·상쇄 이력을 확인한다. |
+| AT-28 | 인퍼런스 호출 폭주·신규 버전 배포 / FR-75·76 | M6; 원래 P0 기본은 M1~M4 별도 / X-06 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_28.py` | 호출자 한도를 지키고 다른 호출자 영향을 관측한다. warmup·단계 전환·롤백을 시험 예산 안에서 수행한다. |
+| AT-29 | credential 만료·webhook 재전달 / FR-70·77 | M6; 원래 P0 기본은 M1~M4 별도 / X-04/08 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_29.py` | 만료 영향·지원되는 갱신을 표시한다. 서명·이벤트 ID·수신 권한·중복 처리·전달 실패를 확인한다. |
+| AT-30 | 실행 옵션 비교·대기 해결·모드 전환 / EX-01~03 | M6; 원래 P0 기본은 M1~M4 별도 / X-01/05 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_30.py` | 비교 후보의 권한·예산·불확실성을 표시하고 변경 제출을 재검사한다. 모드 전환으로 값이 유실되거나 정책을 우회하지 않는다. |
+| AT-31 | 개발 환경 전환·접근성 여정 / EX-04~05 | M6; 원래 P0 기본은 M1~M4 별도 / X-03/05 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_31.py` | 변경 코드·환경을 고정한 새 작업에서 실행한다. 키보드와 화면 읽기 도구로 제출·상태·오류·취소를 수행한다. |
+| AT-32 | 멀티노드 효율·느린 worker·학습 이상 / EX-06~08 | M6; 원래 P0 기본은 M1~M4 별도 / X-08 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_32.py` | 같은 학습 의미로 규모를 비교하고 고의로 지연시킨 rank를 관측한다. NaN·정체 탐지는 설정한 정책만 적용하며 계측 누락을 구분한다. |
+| AT-33 | checkpoint 복구 리허설·품질 승격 / EX-09~10 | M6; 원래 P0 기본은 M1~M4 별도 / X-04 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_33.py` | 손상·누락된 복구본은 실패로 표시한다. 정상본은 지원 조합에서 학습을 이어가고 평가 미달·미확인 모델은 설정된 승격 조건을 통과하지 못한다. |
+| AT-34 | 처리량·I/O 혼잡·중복 실험 / EX-11~13 | M6; 원래 P0 기본은 M1~M4 별도 / X-04/05/08 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_34.py` | 준비·실패 구간과 유효 처리량을 분리한다. 동시 저장·읽기 부하가 합의된 제한을 따르며 반복 seed 실험은 허용하고 타 팀 작업 정보는 노출하지 않는다. |
+| AT-35 | 완료 기한·전력 제약 / EX-14~15 | M6; 원래 P0 기본은 M1~M4 별도 / X-01/09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_35.py` | 기한 초과·예측 불가·시간대를 시험한다. 기한만으로 quota·예약을 우회하지 않는다. 전력 계측 누락과 제어 미지원·실패·원복을 구분한다. |
+| AT-36 | 성능 저하·업그레이드·설정 불일치 / EX-16~18 | M6; 원래 P0 기본은 M1~M4 별도 / X-04/09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_36.py` | 기준선 대비 저하를 탐지하고 변경 전후 동일 기준 작업을 비교한다. 허용된 차이와 무단 변경을 구분하며 안전한 중단·복구 경계를 검증한다. |
+| AT-37 | 장애 알림 묶음·복구 훈련 / EX-19~20 | M6; 원래 P0 기본은 M1~M4 별도 / X-08/09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_37.py` | 공통 장애에 알림을 묶되 개별 작업 상태와 접근 격리를 유지한다. 격리된 복구 훈련에서 원장·실행 정합성과 실측 RPO/RTO를 보고한다. |
+| AT-38 | 보안 등급·이미지·데이터 정책 / EX-21~23 | M6; 원래 P0 기본은 M1~M4 별도 / X-04/09/10 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_38.py` | 직접 API·controller 경로에서도 정책을 검사한다. 검증 서비스 실패, 이미지 신뢰 철회, 데이터 권한 만료 시 정의한 처리를 적용하고 사유를 남긴다. |
+| AT-39 | 외부 접근 만료·프로젝트 개설 실패 / EX-24~25 | M6; 원래 P0 기본은 M1~M4 별도 / X-10 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_39.py` | 만료 후 신규 접근을 막고 활성 세션·작업 정책을 적용한다. 개설 중 부분 실패 후 재시도해 중복 queue·볼륨·권한 확대가 발생하지 않는다. |
+| AT-40 | 인퍼런스 취소·배치·서비스 등급 / EX-26~28 | M6; 원래 P0 기본은 M1~M4 별도 / X-06 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_40.py` | 대기·실행·streaming 중 취소와 지원 한계를 검증한다. 부하에서 배치·동시성 한도·등급별 응답 목표·기아 방지 기준을 충족한다. |
+| AT-41 | 실제 요청 비교·품질 변화 감시 / EX-29~30 | M6; 원래 P0 기본은 M1~M4 별도 / X-06 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_41.py` | 허용된 표본만 복제하고 사용자 응답·외부 부작용과 격리한다. 기준 버전·표본 부족·정답 지연을 표시하며 승인 없는 재학습·배포가 없다. |
+| AT-42 | 데이터 손상·품질 검사 / EX-31~32 | M6; 원래 P0 기본은 M1~M4 별도 / X-04 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_42.py` | 누락·체크섬 불일치·깨진 샘플·스키마 오류를 구분한다. 표본 검사를 전체 통과로 표현하지 않고 원본을 변경하지 않는다. |
+| AT-43 | 삭제 영향·단계 결과 재사용 / EX-33~34 | M6; 원래 P0 기본은 M1~M4 별도 / X-03/04 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_43.py` | 활성·과거 참조와 조회 권한을 구분한다. 입력·환경·seed 변경, 결과 삭제·권한 회수 시 부적절한 재사용을 막고 캐시 hit도 출처를 남긴다. |
+| AT-44 | 재현 패키지 이동·재현성 검증 / EX-35~36 | M6; 원래 P0 기본은 M1~M4 별도 / X-04 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_44.py` | 누락 자산·구버전·권한 없는 참조·secret 포함을 검사한다. 새 환경에서 새 실행으로 제출하고 동일성·허용 편차·검증 불가를 구분한다. |
+| AT-45 | 멀티노드 serving·모델 로딩 / EX-37~38 | M6; 분산 추론 초기 필수면 M4 / X-06 | 실제 GPU 2+노드 모델 replica; `tests/acceptance/at_45.py` | 실제 2노드 이상 모델 replica의 부분 준비·worker 장애·교체를 시험한다. 준비 전 트래픽, 진행 중 강제 퇴거, 중복 로딩을 방지하고 용량 부족을 설명한다. |
+| AT-46 | 대체 모델·외부망 차단 운영 / EX-39~40 | M6; 원래 P0 기본은 M1~M4 별도 / X-06/09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_46.py` | 승인 범위 밖 전환·도구 부작용 중복·streaming 출력 혼합이 없다. 차단된 외부망에서 설치·업데이트·기준 실행을 검증하고 누락 의존성을 보고한다. |
+| AT-47 | 보조 자원 고갈·희소 자원 확보 실패 / EX-41~42 | M6; 원래 P0 기본은 M1~M4 별도 / X-01/04/09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_47.py` | 임시 저장소·파일 수·객체 수의 관측/강제 지원을 구분한다. 외부 슬롯 확보 실패·만료·중복 이벤트에도 GPU 장기 점유·중복 승인 없이 정리한다. |
+| AT-48 | 대량 복구·정책 단계 적용 / EX-43~44 | M6; 원래 P0 기본은 M1~M4 별도 / X-01/09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_48.py` | 다수 작업 복구 시 팀·클러스터 한도와 공정성을 유지한다. 정책 일부 적용·중단·되돌리기의 버전·실행 영향을 기록하고 회계를 초기화하지 않는다. |
+| AT-49 | 정기 운영 점검·권한 설명 / EX-45~46 | M6; 원래 P0 기본은 M1~M4 별도 / X-08/09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_49.py` | 제출부터 결과 저장까지 장애 단계를 식별한다. 실제 정책 결정과 설명이 일치하고 타 팀 정보·secret을 노출하지 않는다. |
+| AT-50 | 프로파일링 충돌·공용 비용 배분 / EX-47~48 | M6; 원래 P0 기본은 M1~M4 별도 / X-02/08 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_50.py` | 세션 충돌·강제 종료·도구 실패 후 설정 복원과 결과 접근을 확인한다. 공용·작업·예약 유휴 비용의 중복·누락과 미배분액을 검증한다. |
+| AT-51 | 진행 보고 이상·ETA 오차 평가 / EX-49~50 | M6; 원래 P0 기본은 M1~M4 별도 / X-08 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_51.py` | 다른 attempt·중복·역순·정상 재개·단위 변경을 구별한다. 당시 예측을 보존하고 완료·중단 표본을 분리해 미래 정보 유입 없이 오차를 평가한다. |
+| AT-52 | 복합 역할 장애·비동기 checkpoint / EX-51~52 | M6; 원래 P0 기본은 M1~M4 별도 / X-04/07 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_52.py` | 역할 일부 준비 실패·생성 과잉·필수 역할 장애·전체 취소를 시험한다. 상태 staging과 영구 저장 완료를 구분하고 저장 중 실패·메모리 초과·동시 저장 한도를 검증한다. |
+| AT-53 | adapter 권한·인퍼런스 캐시 / EX-53~54 | M6; 원래 P0 기본은 M1~M4 별도 / X-06 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_53.py` | 기본 모델·adapter 불일치와 무권한 요청을 거절한다. 다른 tenant·모델·설정의 캐시 오사용, 권한 회수·퇴거 중 진행 요청의 처리를 검증한다. |
+| AT-54 | 실행 신원 만료·자원 반환 / EX-55~56 | M6; 원래 P0 기본은 M1~M4 별도 / X-09/10 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_54.py` | 잘못된 audience·소유 작업·만료 토큰을 거절한다. 단절 시 정해진 정책을 따르고 반환 후 잔존 프로세스·파일·마운트·자격 증명을 검사한다. 미확인 자원은 재배정하지 않는다. |
+| AT-55 | 시계열 폭주·상세 수집 전환 / EX-57~58 | M6; 원래 P0 기본은 M1~M4 별도 / X-08 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_55.py` | 높은 라벨 조합과 수집 폭주를 제한한다. 필수 보고·회계·감사는 유지하고 상세 수집의 만료·강제 종료·수집기 재시작 후 한도와 원복을 확인한다. |
+| AT-56 | 주 관리 경로 장애·지속 정합성 검사 / EX-59~60 | M6; 원래 P0 기본은 M1~M4 별도 / X-09 | 기능별 실제 통합/장애 환경; `tests/acceptance/at_56.py` | 비상 경로가 선언된 장애 범위에서만 제한적으로 동작하고 사후 감사가 남는다. 고아 자원·회계 누락·관측 지연을 구별하며 불확실한 상태를 임의 종료·반환·원장 삭제로 고치지 않는다. |
+
+## EX: 확장 수용 조건 60개
+
+모든 EX는 연결된 기본 FR을 대체하지 않는다. 단계는 원문 P1/P2를 보존한다. 초기 설계에 안전 원칙이 포함되어도 EX 전체 구현/검증 완료가 아니다.
+
+| ID | 기능·원문 연결/단계 | 구현 배정 | 관련 시험 | 적용 이유·추가 수용 기준 |
+|---|---|---|---|---|
+| EX-01 | 실행 옵션 비교·보강 / FR-31·46·48 / P1 | X-01/05; M6, 원문 조건 충족 시 채택 | AT-30; `tests/extensions/ex_01.py` | 권한 내 후보의 대기·준비·실행·예상 완료시간과 자원시간을 각각 표시한다. 기준 측정·갱신시각·예측 범위·부족한 근거를 공개한다. GPU 증가에 비례한 속도 향상을 가정하지 않으며 후보 선택 후 재검사한다. |
+| EX-02 | 문제 해결 동작 연결·보강 / FR-34·44 / P1 | X-01/05; M6, 원문 조건 충족 시 채택 | AT-30; `tests/extensions/ex_02.py` | 대기·실패 사유에서 자원 변경·허용 유형 선택·권한 요청으로 이동한다. 설정 diff·예산·회수 조건의 영향을 확인하고 최신 정책을 검사한다. 실행 변경에 재시작이 필요하면 명시한다. |
+| EX-03 | 간편·고급 모드·신규 / FR-79 / P1 | X-01/05; M6, 원문 조건 충족 시 채택 | AT-30; `tests/extensions/ex_03.py` | 목적 중심 입력과 고급 입력 사이에서 값·검증 오류를 보존한다. 숨겨진 기본값을 최종 요약에서 확인할 수 있고 고급 옵션으로 조직 정책을 우회하지 못한다. |
+| EX-04 | 개발 환경의 학습 전환·보강 / FR-35·38 / P1 | X-03/05; M6, 원문 조건 충족 시 채택 | AT-31; `tests/extensions/ex_04.py` | IDE·노트북의 코드 변경분·패키지·이미지·데이터 참조를 고정해 새 작업으로 제출한다. 저장되지 않은 셀 상태나 메모리 객체는 자동 재현되지 않음을 표시하고, secret은 복사하지 않고 권한 있는 참조를 사용한다. |
+| EX-05 | 접근성·키보드 조작·보강 / NFR-08 / P1 | X-03/05; M6, 원문 조건 충족 시 채택 | AT-31; `tests/extensions/ex_05.py` | 제출·검색·상태 확인·오류 수정·취소를 키보드로 수행한다. 포커스 순서·입력 라벨·상태 텍스트·화면 읽기 지원을 검증하고 색상만으로 상태를 구분하지 않는다. 대상 도구와 세부 기준은 설계에서 고정한다. |
+| EX-06 | 분산 학습 확장 효율·보강 / FR-20·48 / P1 | X-08; M6, 원문 조건 충족 시 채택 | AT-32; `tests/extensions/ex_06.py` | 모델·데이터·정밀도·학습량·global batch 조건을 기록해 1·2·4노드 등 가능한 규모를 비교한다. 처리량·완료시간·GPU-hour와 기준 대비 효율을 제시한다. batch 의미가 달라진 결과나 단일 노드에 안 들어가는 모델은 별도로 표시하고 가장 작은 실행 가능 구성을 기준으로 삼는다. |
+| EX-07 | 느린 rank·worker 탐지·보강 / FR-23·37 / P1 | X-08; M6, 원문 조건 충족 시 채택 | AT-32; `tests/extensions/ex_07.py` | rank별 데이터 로딩·계산·collective 대기와 계측 범위·시각 오차를 표시한다. 지연한 rank와 원인 후보를 구분하고 계측 누락을 느린 worker로 확정하지 않는다. 관측 오버헤드를 측정하고 자동 격리는 별도 정책으로 제한한다. |
+| EX-08 | 학습 이상 감지·보강 / FR-29·32 / P1 | X-08; M6, 원문 조건 충족 시 채택 | AT-32; `tests/extensions/ex_08.py` | 모델·단계별 NaN/Inf·loss 발산·진행 정체 기준과 유예를 설정한다. 기본 동작은 알림이며 중단은 명시적으로 설정한 정책에만 따른다. 수집 장애·정상 평가·저장 구간을 구별하고 변경 파라미터로 조용히 재실행하지 않는다. |
+| EX-09 | checkpoint 복구 리허설·보강 / FR-24·72 / P1 | X-04; M6, 원문 조건 충족 시 채택 | AT-33; `tests/extensions/ex_09.py` | 원본을 변경하지 않는 검증 실행에서 모델·optimizer·진행 상태를 로드하고 다음 학습 단계를 수행한다. sharded checkpoint의 필요한 world size·메모리 조건을 유지하며 축소 검증 불가를 표시한다. 검증된 조합·시간·결과를 기록하고 원래 실행으로 이벤트·회계를 섞지 않는다. |
+| EX-10 | 품질 기준별 모델 승격·보강 / FR-41·43·76 / P1 | X-04; M6, 원문 조건 충족 시 채택 | AT-33; `tests/extensions/ex_10.py` | 버전 있는 평가셋·기준 모델·지표·임계값으로 승격을 검사한다. 미달·평가 실패·정답 부족을 구분하고 통과로 처리하지 않는다. 예외 승인은 권한·사유를 남기며 서비스 지연 검사와 모델 품질 검사를 구분한다. |
+| EX-11 | 유효 처리량 대시보드·보강 / FR-15·37·55 / P1 | X-04/05/08; M6, 원문 조건 충족 시 채택 | AT-34; `tests/extensions/ex_11.py` | samples/s·tokens/s와 할당 GPU-hour, 준비·실패·재계산 구간을 함께 표시한다. 비교 가능한 작업군만 집계하고 유효 완료량의 정의·계측 누락·공유 GPU 귀속 한계를 명시한다. 처리량 지표로 회계 원장을 대체하지 않는다. |
+| EX-12 | 저장소·네트워크 혼잡 제어·보강 / FR-39·67·71 / P1 | X-04/05/08; M6, 원문 조건 충족 시 채택 | AT-34; `tests/extensions/ex_12.py` | 데이터 읽기·전송·checkpoint 쓰기의 동시성·대역폭 제어 가능 범위를 선언한다. 지원되는 준비·저장 작업의 폭주를 제한하고 운영 인퍼런스와 긴급 checkpoint의 보호 기준을 적용한다. 임의 사용자 I/O까지 강제하지 못하는 backend는 그 한계를 표시한다. |
+| EX-13 | 유사 작업 중복 경고·신규 / FR-80 / P1 | X-04/05/08; M6, 원문 조건 충족 시 채택 | AT-34; `tests/extensions/ex_13.py` | 코드·이미지·데이터 버전·설정·seed의 비교 가능한 지문을 사용한다. 사용자가 볼 수 있는 실행만 안내하고 명시적인 반복 실험은 계속 제출할 수 있다. 유사성은 동일 결과의 보장이 아니며 전송 재시도 멱등성은 별도로 유지한다. |
+| EX-14 | 완료 기한 기반 제안·신규 / FR-81 / P2 | X-01/09; M6, 원문 조건 충족 시 채택 | AT-35; `tests/extensions/ex_14.py` | 희망 완료시각·시간대·예산·허용 자원에 맞는 후보와 미달 가능성을 표시한다. 기한은 최대 실행시간·시작 예약과 별개다. 예측 불가를 허용하고, 기한 도달 시 자동 취소·우선순위 상승은 별도 정책 없이는 수행하지 않는다. |
+| EX-15 | 전력·발열 예산·신규 / FR-82 / P2 | X-01/09; M6, 원문 조건 충족 시 채택 | AT-35; `tests/extensions/ex_15.py` | GPU·서버·랙의 센서 범위와 추정/실측을 구분하고 서로 다른 범위의 전력을 중복 합산하지 않는다. 검증된 장치에서만 전력 제한·배치 제어를 적용하며 설정 권한·공유 영향·원복을 기록한다. 하드웨어 보호 장치를 대체하지 않고 계측 단절을 정상값으로 처리하지 않는다. |
+| EX-16 | 노드 성능 기준선·보강 / FR-06·54 / P1 | X-04/09; M6, 원문 조건 충족 시 채택 | AT-36; `tests/extensions/ex_16.py` | 같은 GPU·드라이버·전력 설정·네트워크 조건에서 기준 작업의 성능과 편차를 기록한다. 공유 부하·열 제한·계측 부족을 구분하고 반복 저하를 알린다. 재검사·격리·복귀 절차를 정의하며 사용 중 파괴적인 진단을 실행하지 않는다. |
+| EX-17 | 소규모 업그레이드 검증·보강 / FR-56·78, NFR-05·18 / P1 | X-04/09; M6, 원문 조건 충족 시 채택 | AT-36; `tests/extensions/ex_17.py` | 일부 노드·테스트 환경에서 대표 멀티노드 학습·복구·인퍼런스·SDK 호환을 검증한다. 전후 결과와 영향 범위를 비교해 확대·중단한다. 되돌릴 수 없는 변경은 사전 복구 계획을 요구하고 무조건 롤백 가능하다고 표시하지 않는다. |
+| EX-18 | 설정 불일치 탐지·보강 / FR-05·56, NFR-10 / P1 | X-04/09; M6, 원문 조건 충족 시 채택 | AT-36; `tests/extensions/ex_18.py` | 승인된 기준과 실제 설정의 차이·출처·최초 관측·예외 만료를 표시한다. 동적 필드·승인 예외를 구분하고 기본은 알림이다. 자동 복구는 선택된 설정에만 적용하며 관리자 긴급 조치를 무한히 덮어쓰지 않는다. |
+| EX-19 | 장애 알림 묶음·상태 페이지·보강 / FR-47·55·68 / P1 | X-08/09; M6, 원문 조건 충족 시 채택 | AT-37; `tests/extensions/ex_19.py` | 공통 의존성 장애의 알림을 묶되 각 작업의 상태·오류를 보존한다. 원인 확정과 추정을 구분하고 진행·복구·해결 시각을 표시한다. 상태 페이지에도 프로젝트 접근 권한을 적용하고 외부 공개는 기본 동작이 아니다. |
+| EX-20 | 복구 훈련·실측 목표·보강 / FR-56, NFR-04 / P1 | X-08/09; M6, 원문 조건 충족 시 채택 | AT-37; `tests/extensions/ex_20.py` | 격리된 시험 또는 승인된 훈련 범위에서 제어 계층·노드·저장소 상실을 재현한다. 실측 RPO(손실 데이터 시간 범위)·RTO(복구 소요시간), 중복 실행·원장 정합성·복구 불가 자산을 보고한다. 목표·훈련 범위·정리 책임자를 사전에 정한다. |
+| EX-21 | 워크로드 보안 등급·보강 / FR-02·03, NFR-03 / P1 | X-04/09/10; M6, 원문 조건 충족 시 채택 | AT-38; `tests/extensions/ex_21.py` | 일반 연구·민감 데이터·운영 서비스의 컨테이너 권한·호스트 접근·네트워크·볼륨 정책을 버전 관리한다. 모든 제출 경로에 적용하며 등급 변경의 기존 실행 영향과 기간 있는 예외를 기록한다. 검증한 격리 수준과 한계를 명시한다. |
+| EX-22 | 실행 이미지 신뢰 검증·보강 / FR-12·33·78 / P1 | X-04/09/10; M6, 원문 조건 충족 시 채택 | AT-38; `tests/extensions/ex_22.py` | 이미지 digest 기준으로 허용 저장소·서명·검사 결과·유효기간을 검사한다. 검증 서비스 장애 시 보류·예외 정책을 적용하고 신뢰 철회 시 신규 실행과 기존 실행 처리를 구분한다. 승인된 기준과 검사 도구 버전을 기록한다. |
+| EX-23 | 데이터 사용 조건·보강 / FR-02·12·40 / P2 | X-04/09/10; M6, 원문 조건 충족 시 채택 | AT-38; `tests/extensions/ex_23.py` | 데이터의 사용 가능 프로젝트·목적·만료·재배포 조건을 버전 관리하고 준비·실행·공유 때 검사한다. 기존 작업·캐시·파생 모델의 만료 후 처리 정책을 정의한다. 목적 라벨만으로 실제 사용 목적을 완전히 검증할 수 있다고 주장하지 않는다. |
+| EX-24 | 임시 외부 협업자 접근·보강 / FR-01·02·70 / P2 | X-10; M6, 원문 조건 충족 시 채택 | AT-39; `tests/extensions/ex_24.py` | 초대자·후원 담당자·프로젝트·만료일·연장 이력을 관리한다. 만료 후 신규 접근을 거절하고 활성 세션·토큰·실행 작업은 정한 정책대로 처리한다. 기존 결과의 소유·감사 기록을 유지한다. |
+| EX-25 | 프로젝트 개설 자동화·신규 / FR-83 / P1 | X-10; M6, 원문 조건 충족 시 채택 | AT-39; `tests/extensions/ex_25.py` | 버전 있는 개설 템플릿으로 권한·queue·quota·저장소·담당자를 구성한다. 상위 조직 한도를 검사하고 요청 ID로 재시도를 중복 제거한다. 부분 성공·복구 가능한 단계·고아 자원을 표시하며 정리 중 사용자 데이터를 임의 삭제하지 않는다. |
+| EX-26 | 요청 기한·취소 전파·보강 / FR-49·75 / P1 | X-06; M6, 원문 조건 충족 시 채택 | AT-40; `tests/extensions/ex_26.py` | 대기열·gateway·실행 엔진에 기한과 취소 신호를 전달한다. 대기 요청을 제거하고 실행 중·streaming 취소의 지원 범위와 자원 해제 확인을 표시한다. 즉시 GPU 연산 중단을 보장하지 않으며 취소 이후 사용량도 실제 계측대로 기록한다. |
+| EX-27 | 배치·동시성 조정·보강 / FR-50·51·76 / P1 | X-06; M6, 원문 조건 충족 시 채택 | AT-40; `tests/extensions/ex_27.py` | 모델·엔진별 배치 방식, 최대 대기·배치 크기·동시성·메모리 상한을 검증한다. 처리량뿐 아니라 p95/p99 지연·오류·품질을 비교하고 설정 변경을 버전 관리한다. stateless 배치·상태 있는 요청·LLM 연속 배치의 지원을 구분한다. |
+| EX-28 | 서비스 등급별 요청 처리·보강 / FR-50·75 / P1 | X-06; M6, 원문 조건 충족 시 채택 | AT-40; `tests/extensions/ex_28.py` | 인증된 호출자와 정책으로 대화형·배치 등급을 부여하고 별도 대기·용량·우선순위를 적용한다. 사용자가 헤더만 바꿔 등급을 올리지 못한다. 낮은 등급의 무기한 기아를 제한하고 등급별 응답 목표·과부하 처리를 시험한다. |
+| EX-29 | 실제 요청 기반 비교 검증·보강 / FR-76 / P2 | X-06; M6, 원문 조건 충족 시 채택 | AT-41; `tests/extensions/ex_29.py` | 승인된 표본·비율·예산으로 요청을 새 버전에 복제하고 사용자 응답에는 반영하지 않는다. 민감정보·보존·정답 연결 정책을 적용하고 외부 도구 호출·쓰기 부작용을 차단한다. 품질·지연·실패를 비교하며 운영 용량을 침해하면 중단한다. |
+| EX-30 | 입력·출력 품질 변화·신규 / FR-84 / P2 | X-06; M6, 원문 조건 충족 시 채택 | AT-41; `tests/extensions/ex_30.py` | 입력 분포 변화와 실제 품질 저하를 구분한다. 기준 버전·표본 수·시간창·정답 지연·계측 범위를 표시하고 최소 표본 미달은 미확인으로 둔다. 평가기 변경을 기록하고 자동 재학습·승격은 별도 승인된 정책으로만 연결한다. |
+| EX-31 | 데이터·모델 무결성 검사·보강 / FR-39·67 / P1 / 외부 전송·공유 캐시·대형 자산. 신뢰할 수 있는 버전별 파일 목록·크기·체크섬 필요 | X-04; M6, 원문 조건 충족 시 채택 | AT-42; `tests/extensions/ex_31.py` | 누락·손상·부분 전송·검증 불가를 구분하고 실패한 버전은 사용 보류한다. 검증된 불변 버전과 실행 참조를 연결해 검사 후 파일 교체를 탐지하거나 방지한다. 체크섬 일치는 내용의 품질이나 출처 신뢰를 보장하지 않는다. 전체/표본 검사와 검사 비용을 표시한다. |
+| EX-32 | 학습 데이터 품질 검사·신규 / FR-85 / P1 / 이미지·텍스트·표 등 지원 데이터 유형과 검사 규칙이 정의된 작업 | X-04; M6, 원문 조건 충족 시 채택 | AT-42; `tests/extensions/ex_32.py` | 깨진 샘플·빈 값·스키마·범위·라벨 형식 등을 버전 있는 규칙으로 검사한다. 샘플 수·검사 범위·실패 위치·규칙 버전을 기록하고 전체·표본·미검사를 구분한다. 의미상 정답 여부를 자동 보장하지 않는다. 원본 수정·샘플 제외는 별도 명시적 변환으로 새 버전을 만든다. |
+| EX-33 | 변경·삭제 영향 조회·보강 / FR-43·57·72 / P1 / 데이터·모델·이미지·템플릿의 계보와 참조 목록 존재 | X-03/04; M6, 원문 조건 충족 시 채택 | AT-43; `tests/extensions/ex_33.py` | 현재 실행·서비스 참조와 과거 재현용 참조를 구분한다. 삭제 전 영향을 보여주고 실행 시 참조를 재검사해 동시 변경을 처리한다. 현재 접근 권한에 따라 정보를 숨기며 미추적 외부 참조는 미확인으로 표시한다. 복구용 고정 자산을 단순 정리로 삭제하지 않는다. |
+| EX-34 | Pipeline 단계 결과 재사용·보강 / FR-39·41 / P1 / 반복 전처리·임베딩·평가. 코드·환경·불변 입력·설정·seed를 식별 가능 | X-03/04; M6, 원문 조건 충족 시 채택 | AT-43; `tests/extensions/ex_34.py` | 캐시 키와 원래 실행·결과를 기록한다. 결과 존재·무결성·현재 권한을 확인하고 삭제·권한 회수·의존성 변경 시 재사용하지 않는다. 비결정적 단계·외부 쓰기·변경 가능한 입력은 재사용 제외 또는 명시적 규칙을 요구한다. 캐시 hit를 새 계산으로 과금하지 않고 조회·전송 비용은 별도 기록한다. |
+| EX-35 | 재현 패키지 이동·신규 / FR-86 / P2 / 팀 간 이관·새 클러스터·플랫폼 이전. 반출 범위와 대상 환경 정의 | X-04; M6, 원문 조건 충족 시 채택 | AT-44; `tests/extensions/ex_35.py` | 명세·이미지 digest·코드 변경분·데이터 참조·결과 목록·schema 버전을 내보낸다. 참조만 포함했는지 실제 자산까지 포함했는지 표시하고 secret 원문·접속 토큰을 제외한다. 가져오기는 누락·권한·호환성 보고부터 수행하며 자동 실행하지 않는다. 새 실행 ID·회계에 원본 출처를 연결한다. |
+| EX-36 | 재현성 수준 표시·검증·보강 / FR-24·35·36 / P1 / 반복 실험·checkpoint 재개·하드웨어 전환. 기준 실행과 비교 지표 필요 | X-04; M6, 원문 조건 충족 시 채택 | AT-44; `tests/extensions/ex_36.py` | seed·난수 상태·정밀도·라이브러리·장치·데이터 순서를 지원 범위에서 기록한다. 동일 설정, 수치 허용 오차 내 일치, 통계적 유사성, 비트 단위 일치를 구분한다. 반복 수·허용 편차·미수집 상태를 보고하고 GPU나 worker 수 변경 시 자동 동일성을 주장하지 않는다. |
+| EX-37 | 멀티노드 인퍼런스 그룹·신규 / FR-87 / P2·초기 수요 시 재검토 / 모델이 단일 서버에 들어가지 않거나 분산 serving 필요. 모델·엔진·네트워크의 검증된 병렬화 조합 | X-06; M6, 원문 조건 충족 시 채택 | AT-45; `tests/extensions/ex_37.py` | replica ID와 worker 집합을 연결하고 필요한 그룹의 준비 확인 후 트래픽에 등록한다. 부분 준비 timeout·worker 장애·전체 그룹 정리·재준비·교체를 시험한다. 미완료·streaming 요청의 실패/재시도 정책을 명시하며 부작용 있는 요청을 무조건 재실행하지 않는다. 확장 단위·그룹 topology·최소 서비스 용량을 검증한다. |
+| EX-38 | 모델 상주·퇴거·로딩 우선순위·신규 / FR-88 / P2 / 여러 모델을 제한된 메모리에 운영. 엔진의 로드·언로드 지원 필요 | X-06; M6, 원문 조건 충족 시 채택 | AT-45; `tests/extensions/ex_38.py` | 상주/필요 시 로딩 정책, pinned 모델, 메모리 여유, 로딩 동시성·대기 상한을 관리한다. 진행 중 요청과 분산 worker 그룹을 보호하고 동일 버전 중복 로딩을 억제한다. OOM·로딩 실패·지원 불가를 구분하며 빈번한 퇴거·재로딩을 제한한다. cold start 응답 목표를 만족하지 못하면 대기·거절 정책을 적용한다. |
+| EX-39 | 승인된 대체 모델 전환·신규 / FR-89 / P2 / 주 모델 장애·과부하. 사전 품질·API·데이터 위치·비용 검증을 통과한 대체 후보 | X-06/09; M6, 원문 조건 충족 시 채택 | AT-46; `tests/extensions/ex_39.py` | 호출자·프로젝트별 허용 대체 범위에서만 전환하고 응답 메타데이터·감사 기록으로 실제 모델을 식별한다. 전환·복귀 조건과 반복 전환 억제를 설정한다. 이미 시작된 streaming 출력을 다른 모델 출력과 이어 붙이지 않는다. 외부 도구 부작용·중복 청구·대체 자원 예산을 검증하며 승인 후보가 없으면 명시적으로 실패한다. |
+| EX-40 | 폐쇄망 설치·업데이트 패키지·보강 / FR-56·78, NFR-14 / P1·폐쇄망 필수 시 초기 재검토 / 외부 인터넷·저장소가 제한됨. OS·장치·플랫폼 버전과 내부 인증·저장소·레지스트리 경로 정의 | X-06/09; M6, 원문 조건 충족 시 채택 | AT-46; `tests/extensions/ex_40.py` | 이미지·패키지·모델 등 승인된 의존성 목록·digest·설치 명세·호환 정보·업데이트 절차를 묶는다. 외부망을 차단한 환경에서 설치·업데이트·대표 실행을 검증한다. 누락 자산·외부 인증/라이선스 의존·지원 불가를 사전 보고하고 번들에 secret 원문을 포함하지 않는다. 되돌릴 수 없는 변경은 복구 경계를 명시한다. |
+| EX-41 | 임시 디스크·파일·객체 제한·보강 / FR-07·71, NFR-15 / P1 / 로그·scratch·작은 파일·Pod/Job 폭증 우려. 노드 파일시스템·backend별 관측/강제 능력 확인 | X-01/04/09; M6, 원문 조건 충족 시 채택 | AT-47; `tests/extensions/ex_41.py` | bytes·inode/파일 수·Kubernetes 객체 수를 별도 관리한다. 프로젝트 한도와 노드 여유를 함께 보여주고 제한·경고·정리 정책을 검증한다. 계측 불가를 0으로 보지 않으며 강제 제한 미지원 항목을 명시한다. tmpfs의 메모리 사용 등 자원 귀속 차이를 기록하고 다른 팀 활성 데이터는 삭제하지 않는다. |
+| EX-42 | GPU 외 희소 자원 확보·보강 / FR-06·12 / P2 / 특정 장치·상용 도구 실행 슬롯·외부 서비스 용량이 선행 조건. 확보·유효기간·해제 확인 API 필요 | X-01/04/09; M6, 원문 조건 충족 시 채택 | AT-47; `tests/extensions/ex_42.py` | GPU와 외부 자원의 확보 순서·보류 timeout·부분 실패 해제를 정의한다. 외부 슬롯 없이 GPU만 장기 점유하지 않도록 하고 유효하지 않은 슬롯으로 실행하지 않는다. 만료·연결 단절·중복 요청·작업 종료 후 해제를 검증한다. 서로 다른 시스템의 원자적 동시 확보를 가정하지 않고 예약 소유권·재확인·정합화 상태를 표시한다. |
+| EX-43 | 전체 재시도·재시작 폭주 제어·보강 / FR-26, NFR-14·15 / P1 / 공유 저장소·레지스트리 복구 후 다수 작업이 재시작. 의존성 건강·실제 동시 복구량 관측 필요 | X-01/09; M6, 원문 조건 충족 시 채택 | AT-48; `tests/extensions/ex_43.py` | 개별 retry 외에 팀·클러스터·의존성별 동시 복구 한도와 분산된 재시도 시점을 적용한다. 재기동으로 한도가 초기화돼 폭주하지 않게 검증하고 복구 대기 이유를 표시한다. 우선순위와 장기 대기 보호를 유지하며 회계·최대시간을 리셋하지 않는다. |
+| EX-44 | 정책 단계 적용·되돌리기·보강 / FR-05·66, NFR-10 / P1 / quota·보안·회수 규칙 변경. 적용 집합·정책 버전·중단 기준 정의 | X-01/09; M6, 원문 조건 충족 시 채택 | AT-48; `tests/extensions/ex_44.py` | 고정된 대상 집합에서 먼저 적용하고 범위를 확대한다. 요청·실행에 실제 적용한 버전을 남기며 신규 제출과 기존 실행의 영향을 구분한다. 되돌리기는 명시적 버전 변경으로 기록하고 이미 종료한 작업·삭제한 자산·정산을 자동 복원한다고 가정하지 않는다. 보안 긴급 조치는 별도 정책에 따른다. |
+| EX-45 | 실제 운영 경로 정기 점검·보강 / FR-54·55·60, NFR-06 / P1 / 제어 API만 정상이어도 실행 경로가 고장 날 수 있는 운영 환경. 시험 계정·작은 데이터·예산·주기 정의 | X-08/09; M6, 원문 조건 충족 시 채택 | AT-49; `tests/extensions/ex_45.py` | 제출→권한 검사→queue→데이터 준비→실행→결과 저장→정리 경로를 점검한다. 정상 자원 대기·한도 거절과 실제 고장을 구분해 알리고 노드 수가 필요한 시험은 별도 범위로 둔다. 시험 자원을 회수하고 운영 데이터에 부작용을 남기지 않으며 사용량을 시험 프로젝트에 귀속한다. |
+| EX-46 | 내 권한·제한의 적용 이유·보강 / FR-02·05·44 / P1 / 동일 팀 내 역할·프로젝트·예외 차이로 문의 발생. 실제 정책 판단과 같은 입력·버전 필요 | X-08/09; M6, 원문 조건 충족 시 채택 | AT-49; `tests/extensions/ex_46.py` | 역할·프로젝트 한도·기간 예외·거절 규칙의 적용 근거와 갱신시각을 보여준다. 현재 조건과 제출 당시 판단을 구분하고 예외 요청 경로를 연결한다. 사전 설명이 실행 승인을 대신하지 않으며 타 팀 자산·secret·비공개 정책 세부는 노출하지 않는다. |
+| EX-47 | 성능 프로파일링 세션·신규 / FR-90 / P1 / 연구자가 직접 성능 병목을 조사. 도구·GPU·호스트별 계측 충돌과 권한 범위 확인 | X-02/08; M6, 원문 조건 충족 시 채택 | AT-50; `tests/extensions/ex_47.py` | 세션 소유자·대상 작업·시간·도구·결과 위치를 제한하고 충돌을 검사한다. host 전체에 영향을 주는 계측 중지는 별도 운영 권한을 요구하며 다른 세션이 중지한 수집을 임의 재개하지 않는다. 정상 종료·강제 종료·도구 실패 후 소유 설정 복원을 확인하고 미복원은 알린다. 결과의 입력 데이터·메모리 노출과 보존을 통제한다. |
+| EX-48 | 공용 운영 비용 분리·보강 / FR-15·17 / P1 / 팀별 작업 사용량과 전체 운영 비용을 함께 설명해야 함. 비용 원천·기간·배분 규칙 필요 | X-02/08; M6, 원문 조건 충족 시 채택 | AT-50; `tests/extensions/ex_48.py` | 작업 사용·전용 예약 유휴·미예약 유휴·공용 서비스·검증 비용을 중복 없는 범주로 정의한다. 관측 GPU-hour와 금액 추정을 구분하고 기간·단가·배분 규칙 버전·미배분 비용을 표시한다. 원장 기록은 보존하며 과거 기간 재배분은 정정 이력을 남긴다. 비교 가능한 범위에서 총액과 귀속 합계를 검증한다. |
+| EX-49 | 진행 보고 일관성 검사·보강 / FR-29·30·32, NFR-01 / P1 / 여러 rank·재시도·재개·단계가 보고하는 작업. 작업 신원·attempt·보고 순서·단위 계약 필요 | X-08; M6, 원문 조건 충족 시 채택 | AT-51; `tests/extensions/ex_49.py` | 다른 작업/attempt의 보고, 중복·역순·누락·단위 변경을 식별한다. rank별 합산·대표 rank·중복 작업량의 집계 규칙을 정하고 복구 지점으로의 정상 역행과 비정상 역행을 구분한다. 원본 보고·수신시각·판정 근거를 남기며 보정으로 과거 값을 숨기지 않는다. heartbeat·보고 신원 검증은 실제 유효 학습량의 증명이 아니며 교차 관측 불가 상태를 표시한다. |
+| EX-50 | ETA 정확도 평가·보정·보강 / FR-31·46·81 / P1 / ETA 이력이 쌓인 작업군. 준비·학습·평가·저장 단계와 실제 완료 기준 필요 | X-08; M6, 원문 조건 충족 시 채택 | AT-51; `tests/extensions/ex_50.py` | 각 예측의 생성시각·입력 범위·방법 버전·예측 구간을 보존한다. 작업 유형·단계·예측 시점별 오차와 구간 포함률을 측정하고 완료 표본 수를 제시한다. 중단·실패·기간 내 미완료를 성공 완료로 간주하거나 감추지 않는다. 미래 정보로 과거 예측을 덮어쓰지 않으며 표본 부족·조건 변경 시 추정 불가 또는 넓은 구간을 표시한다. 보정이 시간 상한을 변경하지 않는다. |
+| EX-51 | 이종 역할 동시 실행·신규 / FR-91 / P2 / 학습기·생성기·평가기·시뮬레이터가 동시에 필요한 작업. 역할별 자원·통신·진행 의미 정의 | X-04/07; M6, 원문 조건 충족 시 채택 | AT-52; `tests/extensions/ex_51.py` | 역할별 최소/최대 개수·필수/선택 역할·시작 의존·준비 조건을 하나의 논리적 작업에 연결한다. 순환 준비 조건을 검사하고 부분 준비 timeout과 필수 역할 장애 시 전체/부분 복구 정책을 정한다. 생성 과잉에는 유한 버퍼·역압을 적용하고 역할별 상태·전체 진행의 집계 근거를 표시한다. 전체 취소 후 보조 역할도 종료하며 공유 quota·예산·누적시간에 모든 할당을 반영한다. 부분 재시작의 학습 일관성은 지원 조합에서 검증한다. |
+| EX-52 | 저장 주기 추천·비동기 checkpoint·보강 / FR-24·25·72 / P1 추천·P2 자동 조정 / 큰 checkpoint·장시간 학습·회수 가능 작업. 저장 지연·손실·메모리·I/O 비용 이력과 runtime 지원 필요 | X-04/07; M6, 원문 조건 충족 시 채택 | AT-52; `tests/extensions/ex_52.py` | 저장 비용·최근 손실·보호/회수 조건을 근거로 주기를 추천한다. 자동 변경은 명시적으로 허용한 최소/최대 주기·손실 목표 안에서만 수행한다. 일관된 상태를 staging한 시점과 영구 저장 완료를 구분하고, 후속 학습의 상태 변경이 저장본에 섞이지 않게 검증한다. 비동기 요청의 메모리·동시성·I/O 상한을 적용하고 완료 확인 전에는 복구본으로 등록하지 않는다. 종료 유예·저장 실패·불완전본 정리도 시험한다. |
+| EX-53 | 공통 기본 모델·Multi-LoRA·신규 / FR-92 / P2 / 같은 기본 모델에 여러 미세조정 adapter를 제공. 모델·엔진·장치의 검증된 지원 조합 필요 | X-06; M6, 원문 조건 충족 시 채택 | AT-53; `tests/extensions/ex_53.py` | 기본 모델·tokenizer·adapter의 불변 버전과 호환 범위를 검증하고 요청 시 adapter 접근 권한을 검사한다. adapter별 로딩 한도·메모리·요청량·결과 귀속을 관리하며 기본 모델 공유 비용의 배분 규칙을 표시한다. 무권한 경로·동적 로딩 요청을 거절하고 진행 중 요청을 보호해 교체·퇴거한다. 호환 실패를 기본 모델로 조용히 대체하지 않는다. |
+| EX-54 | 인퍼런스 캐시 격리·무효화·보강 / FR-39·49·88, NFR-03 / P1 / 응답·prefix·KV 캐시를 활용하는 서비스. 엔진별 캐시 키·격리·제거 지원 확인 | X-06; M6, 원문 조건 충족 시 채택 | AT-53; `tests/extensions/ex_54.py` | 캐시 종류별로 tenant·모델·adapter·tokenizer·요청 설정의 유효 조건을 정의한다. 권한·버전 변경 후 부적절한 재사용을 차단하고 격리나 무효화가 불가능하면 공유를 제한하거나 캐시를 비활성화한다. 응답 캐시의 freshness·확률적 생성 의미와 KV의 유효 조건을 구분한다. 삭제 완료/미확인·진행 중 요청 처리를 표시하며 캐시 hit가 타 사용자의 데이터 접근 권한을 부여하지 않게 시험한다. |
+| EX-55 | 작업별 단기 실행 신원·보강 / FR-02·03·70, NFR-03 / P1 / 작업별 최소 권한·짧은 토큰 수명 필요. 발급자·검증자·외부 서비스의 지원 범위 정의 | X-09/10; M6, 원문 조건 충족 시 채택 | AT-54; `tests/extensions/ex_55.py` | 신원을 프로젝트·작업 또는 attempt·대상 서비스(audience)·유효기간에 연결한다. 발급·갱신·만료·권한 회수·종료 처리를 기록하고 raw token을 로그·복제·artifact에 남기지 않는다. 온라인 검증·자체 검증·캐시 사용에 따른 회수 지연을 명시하고 즉시 철회를 보장하지 않는 경로는 만료 및 차단 정책을 둔다. 발급자 단절 시 신규 접근과 기존 실행을 구분하고 단절을 무기한 권한 연장으로 처리하지 않는다. |
+| EX-56 | 자원 반환 후 정리 검증·보강 / FR-54·57, NFR-04 / P1 / 사용자 간 노드·장치·로컬 저장소·실행 환경 재사용. 소유 자원과 정리 지원 수준 식별 필요 | X-09/10; M6, 원문 조건 충족 시 채택 | AT-54; `tests/extensions/ex_56.py` | 종료 신호 전송과 실제 프로세스·장치 점유 해제를 구분한다. 해당 작업의 임시 파일·마운트·credential·실행 컨텍스트 잔존을 지원 범위에서 확인한다. 영구 사용자 자산이나 다른 활성 작업의 파일은 정리 대상에서 제외한다. 정리 실패·관측 불가는 격리 상태로 두고 검증 전 재배정하지 않는다. 논리 삭제·접근 차단·매체 삭제의 보장 범위를 구분하며 전체 매체 완전 삭제를 암묵적으로 약속하지 않는다. |
+| EX-57 | 지표 라벨·시계열 제한·보강 / FR-37·55, NFR-15 / P1 / 사용자 정의 지표와 rank·작업 수 증가. metric·label·series 수와 저장비용 관측 필요 | X-08; M6, 원문 조건 충족 시 채택 | AT-55; `tests/extensions/ex_57.py` | 프로젝트별 지표 수·라벨 이름/값 규칙·시계열 상한·보존기간을 관리한다. metric 개수뿐 아니라 라벨 값 조합 폭증을 검증하고 거절·집계·저장 중단 결과를 표시한다. 필수 상태 보고·회계·감사 데이터는 별도 보호 경로와 한도를 두며 임의 사용자 라벨이 이를 잠식하지 않도록 한다. 고정값 상한은 실제 부하 측정 후 정한다. |
+| EX-58 | 관측 상세도 자동 전환·보강 / FR-37·68·90, NFR-06·15 / P1 / 상세 로그·trace 상시 수집 비용이 큼. 지원 계측 수준과 전환 영향·권한 정의 | X-08; M6, 원문 조건 충족 시 채택 | AT-55; `tests/extensions/ex_58.py` | 평상시 요약, 오류·지연 시 제한된 상세 수집을 적용하고 발동 근거·대상·기간·용량·샘플링 비율을 기록한다. 동시 발동·수집기 재시작 후에도 상한·만료·원복을 유지한다. 필수 heartbeat·원장·감사를 샘플링하지 않으며 상세 수집 실패가 작업 전체 종료를 유발하지 않게 한다. secret·입력 데이터 수집 범위를 제한하고 공유 profiler와 충돌하면 보류·설명한다. |
+| EX-59 | 제한된 비상 운영 경로·보강 / FR-05·54·56, NFR-14 / P1 / 일반 UI·인증 연동 장애 중 긴급 대응. 실제 장애 범위·별도 접근 수단·담당자·승인 정책 정의 | X-09; M6, 원문 조건 충족 시 채택 | AT-56; `tests/extensions/ex_59.py` | 지원하는 장애 상황과 의존성을 명시한 최소 진단·제어 경로를 제공한다. 대상·동작·시간이 제한된 신원과 사유를 요구하고 활성화·행위·종료 기록을 남긴다. 주 감사 경로 단절 시 보호된 기록을 보존해 복구 후 정합화한다. 새로운 실행에는 실행 소유권·정책 계약을 유지하고 비상 모드가 상시 사용자 우회 경로가 되지 않게 만료·훈련을 검증한다. 같은 control plane까지 상실한 경우의 지원 한계를 명시한다. |
+| EX-60 | 핵심 운영 규칙 지속 검사·보강 / FR-07·15·55·56, NFR-04 / 평상시 자원 누수·회계·정책 불일치 탐지. 사실별 원천·관측시각·허용 지연 정의. P1 탐지·P2 제한된 자동 수정 | X-09; M6, 원문 조건 충족 시 채택 | AT-56; `tests/extensions/ex_60.py` | 종료 작업의 잔존 자원, 소유자 없는 할당, 누락/중복 사용 구간, 승인 배치와 실제 배치 차이를 검사한다. 실행 권한·회계 원장·실제 자원의 책임 원천을 구분하고 정상 정합화 지연을 즉시 위반으로 보지 않는다. 증거·심각도·최근 확인·권장 조치를 남긴다. 기본은 탐지이며 자동 수정은 허용된 규칙과 최신 소유권 확인 후 멱등적으로 수행한다. 불확실한 실행을 종료로 추정하거나 원장을 삭제해 맞추지 않는다. |
+
+## AR: 채택·미확인·재검토 조건
+
+| ID | 원래 검토 항목 | 결정 | 책임 티켓·설계 | 검증 시점·근거 / 관련 RV |
+|---|---|---|---|---|
+| AR-01 | 사용자 신뢰 수준과 격리 등급 | 초기 경계 채택/환경 추가 확인 | R-01; [policy-and-accounting.md](policy-and-accounting.md) | M3 전: ENV-05 신뢰·root 접근; 외부 비신뢰 코드는 검증 없이 공용 pool 허용 안 함; RV-01 |
+| AR-02 | 조직·프로젝트·작업·비용의 귀속 | 초기 채택 | T-02/09; [domain-and-state.md](domain-and-state.md) | M1: project billing snapshot, 개인 총량과 과거 원장 고정; RV-01 |
+| AR-03 | 서버 편입·검증·폐기 | 초기 채택 | T-07; R-01; [execution-contract.md](execution-contract.md) | M3: node UID·격리/검사 후 편입; 이름 재사용 시험; RV-02 |
+| AR-04 | 장치 식별·할당·분할 계약 | 초기 exclusive/확장 후속 | T-09; X-07; [policy-and-accounting.md](policy-and-accounting.md) | M1 모델, M6 공유: 실제 device/claim 단위·환산 검증; RV-02 |
+| AR-05 | 통신 근접성과 장애 분산 | 초기 경계/환경 추가 확인 | T-10; R-04; [serving.md](serving.md) | M2/M4: ENV-03 topology와 서비스 장애 분산 입력; RV-03 |
+| AR-06 | 저장소 접근 방식·공유 의미 | 초기 경계/환경 추가 확인 | T-11; R-02; [execution-contract.md](execution-contract.md) | M2: ENV-04 storage semantics/epoch writer·완료 manifest; RV-04 |
+| AR-07 | endpoint·서비스 발견·접속 수명 | 초기 채택/IDE 후속 | T-10; R-04; X-03; [serving.md](serving.md) | M2/M4: rendezvous 내부 주소와 외부 TLS endpoint 분리; RV-03·RV-05 |
+| AR-08 | 관리 계층 자원 보호·가용성 | 초기 채택/규모 추가 확인 | R-03/06; [recovery.md](recovery.md) | M3: ENV-06 관리 용량·학습 폭주 중 제어 지연; RV-03·RV-06 |
+| AR-09 | 시계·기간·deadline 의미 | 초기 채택 | T-09/11; [policy-and-accounting.md](policy-and-accounting.md) | M2: clock 역행/reboot/월 경계·보수 소비 복원; RV-07 |
+| AR-10 | 플랫폼 자체 인증서·키 수명 | 초기 경계/발급자 추가 확인 | R-01/03; [recovery.md](recovery.md) | M3: ENV-05/11 키 회전·철회·restore journal; RV-05·RV-07·RV-10 |
+| AR-11 | 동시에 들어오는 변경과 장기 명령 | 초기 채택 | T-04/05; [api-contract.md](api-contract.md) | M1: ETag/idempotency/generation·operation 경합; RV-08 |
+| AR-12 | 작업 성공과 결과 공개의 계약 | 초기 채택 | T-11; R-02; [domain-and-state.md](domain-and-state.md) | M2~3: 계산/공개/반환/정산 분리; RV-04·RV-09·RV-14 |
+| AR-13 | 서로 연결된 데이터의 일관된 복원 | 초기 채택/목표 추가 확인 | R-03; [recovery.md](recovery.md) | M3: ENV-11 backup manifest·철회 대조·epoch 격리; RV-04·RV-10 |
+| AR-14 | 부모·자식 작업과 여러 queue의 공정성 | 초기 상위 집계/부모 작업 후속 | T-09; X-03/07; [policy-and-accounting.md](policy-and-accounting.md) | M2 quota, M6 부모 작업: 작업 쪼개기·여러 queue 우회 거절; RV-11 |
+| AR-15 | 대화형 접근 통제 — IDE·터미널·디버깅 제공 시 | 후속 채택 후보 | X-03; [policy-and-accounting.md](policy-and-accounting.md) | M6 IDE 제공 때: exec/port/file scope·만료·감사; M1은 세션 미제공; RV-01·RV-12 |
+| AR-16 | 이미지 빌드·검증 서비스 — 사용자가 실행 환경을 직접 만들 때 | 추가 확인/후속 후보 | X-04; [compatibility.md](compatibility.md) | M6 사용자 이미지 빌드 수요 때; 초기 외부 registry digest template; RV-12 |
+| AR-17 | 계획된 정전·전체 유지보수 — 시설/클러스터 중단이 있을 때 | 초기 수동 운영/자동화 후속 | R-03; X-09; [recovery.md](recovery.md) | M3 수동 drain/runbook, M6 시설 연동 필요 때; RV-13 |
+| AR-18 | 기존 서버·작업의 편입 — 이미 SSH로 사용하는 서버를 옮길 때 | 추가 확인 | R-01; X-09; [environment.md](environment.md) | 실제 서버 편입 전 ENV-05 기존 SSH/프로세스 조사; 무중단 흡수 보장 없음; RV-13 |
+| AR-19 | 항목 단위 배치 인퍼런스 재개 — 큰 입력 목록을 처리할 때 | 후속 채택 후보 | X-03; [domain-and-state.md](domain-and-state.md) | M6 대용량 배치 수요 때 item/shard 상태·멱등 결과; RV-09·RV-14 |
+| AR-20 | 학습기·생성기 사이 모델 버전 배포 — RL/온라인 학습 시 | 후속 채택 후보 | X-07; [execution-contract.md](execution-contract.md) | M6 FR-91/RL 수요 때 가중치 publish/소비 버전; RV-14 |
+| AR-21 | 특화 serving 실행 방식 — 분리된 처리 단계·여러 모델 협업이 필요할 때 | 후속 채택 후보 | X-06; [serving.md](serving.md) | M6 특화 engine 수요 때 역할별 준비/취소; 분산 기본은 ENV-09 별도; RV-15 |
+| AR-22 | 변경 승인 분리·감사 보존 — 조직이 요구할 때 | 추가 확인/후속 후보 | X-10; [policy-and-accounting.md](policy-and-accounting.md) | M6 조직 승인 분리 요구 때; P0 감사는 R-01 유지; RV-16 |
+| AR-23 | 사용자 정의 확장 배포 — 새 hook·policy·adapter를 설치할 때 | 초기 신뢰 통합/임의 코드 후속 | T-07; X-07; [execution-contract.md](execution-contract.md) | M1 내부 adapter만; M6 사용자 확장 수요 때 sandbox/timeout; RV-15 |
+| AR-24 | 외부 클러스터·클라우드 임시 확장 — 보유 용량을 넘길 때 | 후속 채택 후보 | X-07; [execution-contract.md](execution-contract.md) | M6 외부 확장 수요/반출·비용 승인 후; 초기 자동 외부 dispatch 없음; RV-16 |
+
+## RV: 교차 장애 시나리오
+
+| ID | 시나리오 | 규칙·원문 연결 | 구현·시험 배정 | 상태/예정 위치 |
+|---|---|---|---|---|
+| RV-01 | 신규 사용자·팀 이동·권한 철회 | 데이터·작업·세션 권한과 과거 회계 귀속이 일치 / AR-01·02·15, AT-01·39·54 | T-03/04/07; R-01/05; X-01; X-09/10; X-10; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_01.py` |
+| RV-02 | 신규 노드 추가·이름 재사용·GPU 교체 | 검증 전 배치 금지, 장치 ID·소유권·이력 유지 / AR-03·04, AT-12·36·54 | R-01/03; X-04/09; X-09/10; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_02.py` |
+| RV-03 | 랙/스위치 장애 중 학습·serving | 학습 그룹 통신과 서비스 replica 장애 분산의 정책 충돌 설명 / AR-05·07·08, AT-03·10·45 | R-04; T-10; X-06; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_03.py` |
+| RV-04 | 공유 볼륨 동시 쓰기·writer 단절 | 지원 접근 의미·완료본·쓰기 소유권 유지 / AR-06·12·13, AT-18·33·43 | T-11; R-02/03; X-03/04; X-04; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_04.py` |
+| RV-05 | 인증서·서명키 교체 중 streaming | 허용된 갱신 범위와 연결·검증·복구 동작 / AR-07·10, AT-29·40·54 | X-04/08; X-06; X-09/10; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_05.py` |
+| RV-06 | 사용자 폭주와 관리 노드 장애 | 취소·최대시간·원장·필수 인증의 최소 기능 유지 / AR-08, AT-19·48·55·56 | R-03/06; X-01/09; X-08; X-09; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_06.py` |
+| RV-07 | 시계 역행·재부팅·월 경계 | 사용시간·예약·ETA·토큰의 시간 근거가 모순되지 않음 / AR-09·10, AT-08·11·24·51·54 | T-09/10/11; X-01/03/05; X-02; X-08; X-09/10; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_07.py` |
+| RV-08 | 두 관리자 수정과 사용자 취소 경쟁 | 최신 의도·승인 버전·operation 결과 보존 / AR-11, AT-17·24·48 | T-04/05/07/08/09; X-01/03/05; X-01/09; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_08.py` |
+| RV-09 | 학습 종료 직후 결과 저장 실패 | 계산 성공과 공개 완료 구분, 불완전본 소비 방지 / AR-12·19, AT-09·14·18 | R-02; T-11; R-02/03; X-03/04/06; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_09.py` |
+| RV-10 | 이전 백업 복원 후 철회된 계정 접속 | 과거 권한·원장·실행을 맹목적으로 되살리지 않음 / AR-10·13, AT-12·16·37·56 | R-01/03; T-05/07/10; R-03; X-08/09; X-09; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_10.py` |
+| RV-11 | 수천 개 작은 작업과 큰 gang 경쟁 | 부모 예산·프로젝트 공정성·큰 작업 대기·제어 부하 검증 / AR-14, AT-02·11·19·48 | R-03/06; T-09/10; R-01; X-01/09; X-02; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_11.py` |
+| RV-12 | 빌드 secret·터미널·파일 전달 | 개발 경로에서도 정책·자원·데이터 접근 준수 / AR-15·16, AT-01·31·38·54 | T-03/04/07; R-01/05; X-01; X-03/05; X-04/09/10; X-09/10; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_12.py` |
+| RV-13 | 계획 정전·일부 노드 복귀·기존 서버 절체 | 종료 확인·불확실성·이중 제어·재개 순서 처리 / AR-17·18, AT-08·12·16·48 | R-01/03; T-05/07/10; R-03; T-09/10/11; X-01/09; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_13.py` |
+| RV-14 | 배치 일부 실패·RL 가중치 교체 | 결과 항목 중복·미완성 가중치·stale 소비를 계약대로 처리 / AR-12·19·20, AT-14·44·52 | X-03/04/06; X-04; X-04/07; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_14.py` |
+| RV-15 | 특화 serving 역할 실패·확장 hook timeout | 전체 취소·진행 요청·중간 상태·제어 영향 제한 / AR-21·23, AT-40·45·53·56 | X-06; X-09; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_15.py` |
+| RV-16 | 외부 확장 중 비용 초과·연결 단절·승인 예외 | 위치·예산·실행 소유권·감사 기록 유지 / AR-22·24, AT-11·15·16·21 | T-05/07/10; R-03; T-06/07; X-07; X-01/07; X-02; P0 연결은 M1~M5, 확장 조합은 M6 | 미실행; `tests/scenarios/rv_16.py` |
+
+## 증거 갱신 규칙
+
+후속 PR마다 해당 행에 구현 commit/code 링크, 실제 시험 경로, 실행 환경과 run evidence, 실패/미검증 이유를 추가한다. 전 ID 개수 일치만으로 내용/수용 시험 통과를 증명하지 않는다. 요구 하향/삭제·새 기능은 ADR과 사용자 범위 결정을 함께 기록한다. 원본 handoff의 미착수 표는 이력이며 새 상태의 근거는 이 문서와 status.md다.
+
+## 사용자 후속 요구 UR-01 — 원본 인계 이후 추가
+
+| ID | 요구·근거 | 설계·책임 | 단계/예정 시험 | 상태 |
+|---|---|---|---|---|
+| UR-01 | 사용자별 클러스터 접근 제한 및 kube_config.yaml 발급·만료·회수. test_cluster.yaml 제공과 함께 사용자 제안 | [cluster-access](cluster-access.md), ADR-005; WP-03·04·07·15·18 / R-07 | M3 기본 gateway/CLI, 직접 native는 후속 검증; AC-01~08, `tests/security/test_cluster_access.py` | 설계 반영; 구현·발급·시험 미착수 |
+
+FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한다. 기본 P0 출시 gate R-06은 R-07도 포함한다. 기존 92개 FR/56개 AT 원본을 재번호하거나 수정하지 않는다. 지정 테스트 환경의 준비 상태는 environment 마지막 절을 기준으로 하고 원래 기본 context 관측을 혼용하지 않는다.
+
+## v0.2 실제 대상·검토 보강 연결
+
+기존 267개 ID/원래 FR 우선순위·AT/EX 수용 조건은 유지한다. 새 문서가 ID를 추가하거나 시험을 통과시킨 것은 아니다.
+
+| 연결 범위 | 상세 보강 | 구현/검증 연결 |
+|---|---|---|
+| FR-06~08·20~23·49~50, NFR-05·12·16 | [테스트 cluster 배치](test-cluster-development.md): pool/physical cap·multiarch·통신/storage·serving 용량 | T-07/09/10, R-04; AT-02·03·10·21 |
+| FR-02~03·07·12·14~15·24~26, NFR-01·04·10·13 | [transaction 상세](transaction-contract.md): C-01~12의 guard/ACK/예약/반환/원장 | T-02~11 해당 티켓; AT-01·02·05·08·16~18, RV-09 |
+| UR-01, NFR-03·14 | [접근 gateway](cluster-access.md): route/DTO/stream·credential 예외 | R-07; AC-01~08 |
+| FR-56, NFR-04·18 | T-12를 T-12a 패키징과 T-12b 복구/증거로 분리 | T-12a→R-03→R-07→T-12b→R-06; AT-12·20 |
+
+[설계 검토 DR-01~11](design-review.md)은 이번 문서 검토 기록이며 요구 ID나 AT 결과가 아니다. G-DESIGN의 사용자 검토를 마친 뒤 개발 단계로 진행한다.

@@ -1,0 +1,33 @@
+# 공용 GPU 플랫폼 상세 설계 v0.3
+
+2026-09-16. **설계 보완 후 사용자 승인에 따라 첫 로컬 구현을 진행했다.** [구현 계약](implementation-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
+
+| 문서 | 내용 |
+|---|---|
+| [v0.3 구현 계약](implementation-contract.md) | 명령 키·잠금·모듈·DB/큐·버전·첫 범위의 채택 규칙 |
+| [개발 검증 기록](development-evidence.md) | 실제 코드/시험/요구 부분 증거와 미완료 |
+| [프로그래밍·확장성 검토](software-architecture-review.md) | SA-01~09: 명령 키 충돌, 잠금·모듈·내구 저장·부하·호환·접근 경계, 검증 기준 |
+| [설계 검토서](design-review.md) | 11개 검토 발견 사항·조치·남은 gate·검토할 선택지 |
+| [테스트 클러스터 배치](test-cluster-development.md) | 실제 대상·namespace/신원/네트워크/저장·혼합 GPU·설치 묶음 |
+| [트랜잭션 상세](transaction-contract.md) | 잠금 순서·예약·ACK·회수/정산·12개 검증 사례 |
+| [환경 조사](environment.md) | 실제 개발 호스트·원격 context 관측, 읽기 권한·quota 제한, 미확인 입력 |
+| [범위](scope.md) | Python/headless/선택 UI, 첫 수직 기능과 전체 P0 출시 구분 |
+| [데이터·상태](domain-and-state.md) | 테이블·소유권·제약·독립 상태 축·transaction·중복/역순 |
+| [API](api-contract.md) | 사용자/agent/보고 API, 입력·출력·권한·오류·멱등성·CLI |
+| [정책·회계](policy-and-accounting.md) | RBAC·계층 quota 동시 승인·시간·예산·할당/정산 |
+| [실행](execution-contract.md) | Execution/grant/epoch·fencing·준비 barrier·checkpoint·반환 |
+| [보고·ETA](reporting.md) | rank/seq/attempt 집계, ETA unknown, 보고 강제·관측 한도 |
+| [클러스터 접근](cluster-access.md) | UR-01 사용자별 AccessLease·kubeconfig·단기 인증·만료/회수 |
+| [추론](serving.md) | 기본 endpoint·최소 용량·그룹 준비·분산 추론·요청 실패 |
+| [장애 복구](recovery.md) | 장애별 동작·복원 격리·철회/epoch 대조·업그레이드 |
+| [호환성](compatibility.md) | 관측/공식 문서/실제 검증 구분, 최소 지원 검증 행렬 |
+| [실제 PoC 계획](poc-plan.md) | 2노드 학습·기본/분산 추론 자원·시험·중단·정리 기준 |
+| [요구 추적표](traceability.md) | FR/NFR/AT/EX/AR/RV 기존 266개 + UR-01 개별 구현/시험 배정 |
+| [구현 계획](implementation-plan.md) | T-01~12(T-12a/b 분리) 의존성·검증, R-01~07 출시, X-01~10 후속 |
+| [문서 검증 기록](validation.md) | 원본 해시·ID/링크/내용 대조 결과; 제품 시험 아님 |
+
+결정 기록: [ADR-001 환경](../adr/001-environment-and-scope.md), [ADR-002 Python/API/큐](../adr/002-python-api-and-durable-queue.md), [ADR-003 실행/회계](../adr/003-execution-policy-and-fencing.md), [ADR-004 신원/추론/설치](../adr/004-identity-serving-and-installation.md), [ADR-005 kubeconfig/테스트 환경](../adr/005-scoped-cluster-access.md), [ADR-006 지정 클러스터/검토 순서](../adr/006-test-cluster-design-review.md).
+
+원본 [handoff README](../handoff/gpu-cluster-research/README.md)는 첨부 그대로 보존한다. 그 안의 미착수 상태와 v1 체크섬은 전달 당시 이력이다. 이번 산출물의 현재 상태는 이 설계 폴더에서 관리한다.
+
+추가 결정: [ADR-007 첫 구현](../adr/007-first-implementation-contract.md).

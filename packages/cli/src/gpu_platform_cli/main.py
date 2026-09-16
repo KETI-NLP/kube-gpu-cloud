@@ -1,0 +1,137 @@
+import json
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Annotated
+
+import httpx
+import typer
+from gpu_platform_client.client import ApiError, Client
+
+app = typer.Typer(no_args_is_help=True)
+workload = typer.Typer(no_args_is_help=True)
+operation = typer.Typer(no_args_is_help=True)
+app.add_typer(workload, name="workload")
+app.add_typer(operation, name="operation")
+
+
+@app.callback()
+def options(
+    ctx: typer.Context,
+    url: Annotated[str, typer.Option(envvar="GPU_PLATFORM_URL")] = "http://127.0.0.1:8000",
+    token_file: Annotated[Path, typer.Option(envvar="GPU_PLATFORM_TOKEN_FILE")] = Path(
+        ".local/alice.token"
+    ),
+    output: Annotated[str, typer.Option()] = "json",
+):
+    if output != "json":
+        raise typer.BadParameter("Only json output is supported")
+    ctx.obj = {"url": url, "token_file": token_file}
+
+
+@contextmanager
+def connection(ctx):
+    try:
+        token = ctx.obj["token_file"].read_text().strip()
+        with Client(ctx.obj["url"], token) as client:
+            yield client
+    except ApiError as error:
+        typer.echo(json.dumps({"error": {"code": error.code, "message": error.message}}), err=True)
+        code = (
+            3
+            if error.status in {401, 403, 404}
+            else 4
+            if error.status in {409, 412, 428}
+            else 2
+            if error.status in {400, 413, 422}
+            else 5
+        )
+        raise typer.Exit(code) from None
+    except TimeoutError as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(6) from None
+    except httpx.HTTPError:
+        typer.echo(
+            "Server/network request failed; reuse your idempotency key after checking status.",
+            err=True,
+        )
+        raise typer.Exit(5) from None
+    except (OSError, ValueError):
+        typer.echo("Invalid input or unreadable local file.", err=True)
+        raise typer.Exit(2) from None
+
+
+def emit(value):
+    typer.echo(json.dumps(value, ensure_ascii=False, indent=2))
+
+
+@app.command()
+def whoami(ctx: typer.Context):
+    with connection(ctx) as client:
+        emit(client.me())
+
+
+@app.command()
+def capabilities(ctx: typer.Context):
+    with connection(ctx) as client:
+        emit(client.capabilities())
+
+
+@app.command()
+def projects(ctx: typer.Context):
+    with connection(ctx) as client:
+        emit(client.projects())
+
+
+@workload.command("submit")
+def submit(ctx: typer.Context, file: Path, key: Annotated[str, typer.Option()]):
+    with connection(ctx) as client:
+        emit(client.submit(json.loads(file.read_text()), key))
+
+
+@workload.command("status")
+def status(ctx: typer.Context, workload_id: str):
+    with connection(ctx) as client:
+        emit(client.workload(workload_id))
+
+
+@workload.command("list")
+def listing(ctx: typer.Context, project: str, limit: int = 50, cursor: str | None = None):
+    with connection(ctx) as client:
+        emit(client.workloads(project, limit, cursor))
+
+
+@workload.command("cancel")
+def cancel(
+    ctx: typer.Context,
+    workload_id: str,
+    revision: Annotated[int, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: str = "user request",
+):
+    with connection(ctx) as client:
+        emit(client.cancel(workload_id, revision, reason, key))
+
+
+@operation.command("show")
+def show_operation(ctx: typer.Context, operation_id: str):
+    with connection(ctx) as client:
+        emit(client.operation(operation_id))
+
+
+@operation.command("wait")
+def wait_operation(ctx: typer.Context, operation_id: str, timeout: float = 30):
+    with connection(ctx) as client:
+        result = client.wait(operation_id, timeout)
+        emit(result)
+        if result["state"] != "Succeeded":
+            raise typer.Exit(4)
+
+
+@app.command()
+def usage(ctx: typer.Context, project: str):
+    with connection(ctx) as client:
+        emit(client.usage(project))
+
+
+if __name__ == "__main__":
+    app()

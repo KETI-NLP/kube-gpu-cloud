@@ -1,0 +1,79 @@
+# 첫 구현 티켓·후속 단계·완료 기준
+
+2026-09-16. v0.3: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06의 일부를 구현했으며 T-09 및 실제 통합은 미착수다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
+
+## M1 시작 티켓
+
+| 티켓 / WP / 담당 역할 | 선행 | 구현 산출물 | 검증·완료 기준 |
+|---|---|---|---|
+| T-01 / WP-01 / 백엔드 | G-DESIGN 검토 후, M0-D | Python workspace(server/agent/client/cli/sdk 분리), exact lock, lint/type/test CI, 격리 PostgreSQL 개발 profile; 후속 agent image의 arm64/amd64 검증 계획 | 깨끗한 별도 환경에서 install/import; CLI/SDK가 server/K8s 의존 없이 설치. 기존 Conda 변경 안 함. Docker daemon 접근 또는 대체 개발 runner 확보. GPU 불필요 |
+| T-02 / WP-02 / 백엔드 | T-01 | domain DTO와 Project/Principal/Role/Workload/Attempt/Operation/Idempotency/Outbox/Grant/Reservation/Usage migration | 실제 PostgreSQL upgrade·rollback/forward 전략, 복합 FK·partial unique, transaction rollback 후 의도/outbox 불일치 0. SQLite 대체 금지 |
+| T-03 / WP-03 / 보안·백엔드 | T-02 | local dev identity + object authorization, 운영 OIDC port, 1회 bootstrap 설계 구현 | 타 프로젝트 ID·logs/operation/usage 거절, 만료·비활성 계정 거절; prod+dev-auth 시작 실패. 실제 공유 자원 전 OIDC/RBAC 강화 필수 |
+| T-04 / WP-02·15 / API | T-02·03 | validate/submit/get/list/cancel/operation API, Pydantic→OpenAPI snapshot, Python client | 같은 key 20회 병렬 제출도 같은 workload/op, 다른 payload 409, 권한 철회 후 cached 응답 비노출, If-Match 412/428, cursor ACL |
+| T-05 / WP-06 / 백엔드 | T-02·04 | claim/lease epoch/retry/outbox/reconcile worker | commit 직후·claim 직후·외부 효과 직후 crash 주입, lease 만료·late ACK·역순 Start/Stop에도 의도/원장 보존 |
+| T-06 / WP-07·15 / agent·CLI | T-03~05 | fake runtime와 headless submit/status/cancel/usage 경로 | execution_mode=fake 명시, UI 프로세스 없이 전체 경로, 반환 확인 전 cancel operation 미완료, Unknown→새 attempt 거절 |
+| T-07 / WP-05·07·08 / agent·인프라 | T-05·06, ENV-01~05 | 실제 등록/신원, Execution schema, owner UID/epoch fencing, admission bridge, watch/relist, capability | test K8s RBAC/child 경로 우회 거절, create timeout/중복 충돌, watch 만료 relist. 설치 권한·버전 결정은 별도 선행; 모의로 완료 처리 불가 |
+| T-08 / WP-07·08 / agent·QA | T-07, 지정 CPU 시험 환경 | 실제 Job adapter submit/complete/cancel | API/worker/agent restart, delayed create vs cancel, parent 재생성 차단, UID·실제 반환 확인. GPU 지원 증거 아님 |
+| T-09 / WP-04·11 / 정책·회계 | T-02·03·05·06, 실제 시험은 T-07·08 | 계층 quota·grant·시간·allocation/ledger 최소 경로 | 마지막 1 GPU quota에 50 concurrent 승인 시 1개만 승인, scope 합계 상한 유지, attempt union 시간, 늦은 release·월 경계·시계 역행·중복 정산 검증 |
+| T-10 / WP-08·18 / 연구·인프라·QA | T-07~09, ENV-01~10, M0-V | C-GPU2 실제 2노드 학습·준비/통신·실패/취소 | [PoC](poc-plan.md) POC-01~04·06~08·10 증거와 지원 조합. 승인된 GPU 수/시간/namespace 없으면 미실행 명시 |
+| T-11 / WP-09·10 / SDK·연구 | T-09·10 + 최소 artifact store | report SDK·ETA·complete checkpoint·resume | POC-05·09, 타 attempt/순서/단위/정상 rollback 구분, 저장 중 crash·누락 shard 거절, optimizer/RNG/step 복원 실측 |
+| T-12a / WP-15·16 / 운영 | T-06·07·08 | 최소 Compose/Helm/doctor·headless 설치/관리 예제 | 렌더링/설정·UI off·CPU 경로·삭제 시 데이터 보존. 복구/HA 전체 완료와 구분 |
+| T-12b / WP-16·18 / 운영·QA | T-10·11, R-03·07 | 복구/upgrade·GPU/접근권한 검증 증거와 최종 설치 안내 | reinstall/restore·혼재 버전·원장·철회 보존, fake/CPU/GPU 결과 분리 |
+
+T-09의 DB/fake 부분은 T-06과 병행 가능하며 T-10 전에 반드시 통과한다. T-07용 최소 inventory/identity는 전체 WP-05 완료를 기다리지 않고 도입한다. T-11의 최소 artifact 완료 저장은 WP-12 전체 registry/Pipeline을 기다리지 않는다. T-10 전에 엔진만 검증하는 M0-V PoC는 제품 구현과 독립 실행할 수 있지만 이번에는 계획만 작성했다.
+
+사용자 설계 검토 뒤 진행할 구현 세션의 첫 목표는 T-01→T-02→T-03, 이어 T-04~06으로 작동하는 fake 수직 기능이다. 격리 환경 접근이 막히면 가능한 코드/정적 검사를 진행하고 실제 DB 시험을 미완료로 남긴다. 뼈대 생성만으로 T-06 완료를 선언하지 않는다.
+
+## M2~M5 운영 출시 보강 티켓
+
+| 티켓 | 선행 / 주관 | 결과·검증 gate |
+|---|---|---|
+| R-01 정책·신원 운영 강화 | T-03·07·09 / WP-03·04·05 | OIDC/bootstrap/회수·모든 자식 admission·노드풀·대여·공정 대기·긴급 조치. AT-01·02·06·12 |
+| R-02 자산·관측·알림 | T-04·07·11 / WP-12·13 | 불변 template/digest·기본 clone/cache·rank logs/artifact·timeline·구독. AT-07·09·13·18 |
+| R-03 배포·복구·업그레이드 | R-01·02·T-12a / WP-16·18 | 격리 restore·철회/epoch 대조·원장·node quarantine·버전 혼재. AT-12·16~20, RV-10 |
+| R-04 기본 serving | R-01~03 / WP-14 | API/CLI endpoint/auth/readiness/model/min capacity/owner; POC-11, AT-10. FR-87 초기 필수면 POC-12/AT-45 포함 |
+| R-05 선택 웹 | 안정 핵심 API·R-04 / WP-17·15 | P0 화면·UI/CLI 정책 동등·web 제거 중 backend 유지, AT-01·13의 UI 부분 |
+| R-07 클러스터 접근·kubeconfig | T-03·07, R-01·03 / WP-03·04·07·15·18 | UR-01 AccessLease/gateway/exec credential·만료/회수·CLI; AC-01~07, 직접 native 채택 시 AC-08. 관리자 token 복사 금지 |
+| R-06 출시 수용 | R-01~05·07·T-12b / WP-18 | traceability의 모든 P0/혼합 P0·NFR 기본·AT P0 subset, 성능 목표·증거·운영 책임/복구 목표 확정 |
+
+## M6 확장 묶음
+
+모든 P1/P2를 한 거대한 미정 티켓으로 숨기지 않고 아래 주관 묶음으로 추적한다. 각 FR 수용 기준은 원문 전체가 적용된다. 구현 착수 전에 workload/환경 입력을 확보하고 작은 PR로 재분해한다.
+
+| 티켓 | 범위·주관 | 선행·채택/검증 기준 |
+|---|---|---|
+| X-01 | 예외·이력 공정성·GPU 대체·최적 배치·예약/backfill·보류·정책 평가 / WP-04 | T-09·R-01; 정책 수요/시간 예약 입력. AT-15·24·25·30·35·48 |
+| X-02 | 기간 예산·비용/정정·용량 전망 / WP-11 | T-09 원장 + 실제 비용/기간. AT-11·25·27·50; hard limit 초기 필수면 M2~3 |
+| X-03 | Pipeline·HPO·개발 세션·정기실행 / WP-19 | R-01·02; 부모/자식 quota·신원·진행 정의. AT-14·22~24·31·43 |
+| X-04 | 데이터 조건/registry/보존/사전 준비/credential/저장 quota/검사/재현 패키지 / WP-12·10 | R-02·T-11; 불변 자산·접근/보존 입력. AT-26·29·33·42~44 |
+| X-05 | 검색·협업·초안·일괄·간편/고급·중복 경고 / WP-17·15 | R-05 + API; AT-22~24·30·31·34의 현재 권한 재검사 |
+| X-06 | 분산 추론·scale/rollout·요청 정책·LoRA/cache/상주·대체/품질 / WP-14 | R-04 + 모델/엔진/SLO. AT-14·28·40·41·45·46·53; 기능별 PoC |
+| X-07 | elastic·이동·복합 역할·GPU 공유·멀티클러스터 / WP-08·19 | T-10·11·R-03; 실제 조합별 의미/fencing. AT-15·21·52 |
+| X-08 | 진단·webhook·프로파일링·관측 확장·ETA 평가 / WP-09·13 | R-02; 권한/한도/이력. AT-27·29·32·37·49~51·55 |
+| X-09 | 노드 성능/전력·폐쇄망·정기점검·비상/정합성·복구 보강 / WP-05·16·18 | R-03; 인프라 능력/운영 책임. AT-35~38·46~49·54·56 |
+| X-10 | 담당자/임시 신원·프로젝트 자동화·보안 등급 / WP-03·04 | R-01; 조직 입력. AT-27·38·39·54 |
+
+## 완료의 증거
+
+각 티켓은 requirement→ticket→실제 code→test→run evidence를 연결한다. code/test가 아직 없으면 예정 경로로만 기록한다. 실제 시험 환경·commit·버전/digest·실행 명령·결과·정리·제약이 없으면 검증 완료가 아니다. P0 제외/하향이나 runtime 의미 변경은 scope+ADR+추적표를 함께 검토한다. 다음 세션 재개 정보는 [status](status.md)에 있다.
+
+## v0.2 의존성 정정과 설계 gate
+
+T-12는 인계 원본의 집합 티켓 이름으로 유지하고 실제 실행은 T-12a/T-12b로 나눈다. 기존 traceability의 T-12 참조는 두 하위 티켓을 뜻한다. `T-12a → R-03 → R-07 → T-12b → R-06` 순서이며 R-03은 T-12b를 기다리지 않는다. T-12가 M3를 선행으로 요구하던 순환을 제거했다. 아래 [검토서](design-review.md)의 G-DESIGN/G-LOCAL/G-K8S/G-GPU 조건을 함께 적용한다.
+
+T-02/04/05/09의 추가 완료 기준은 [트랜잭션 사례 C-01~12](transaction-contract.md), T-07/10의 pool/image/topology/storage 기준은 [지정 테스트 클러스터 설계](test-cluster-development.md)에 있다. raw Kubernetes 우회 방지/독립 deadline 집행/실제 반환 증거가 미검증이면 해당 실제 실행 티켓을 완료로 처리하지 않는다.
+
+## 프로그래밍 설계 검토 후 보완할 수용 기준
+
+[SA-01~09 검토서](software-architecture-review.md)의 개발 전 선택은 [v0.3 구현 계약](implementation-contract.md)에 반영했다. 실제 통합·성능 시험이 필요한 항목은 여전히 열린 상태다. 기존 티켓의 번호·선행 관계·요구사항 우선순위는 유지하고 아래 항목을 해당 구현 전 구체화한다.
+
+| 기존 티켓 묶음 | 추가 보완·검증 |
+|---|---|
+| T-01·02 | SA-03 허용 import·module port·UoW 단일 commit·패키지 독립성; SA-06 schema/버전 fixture |
+| T-02·03·09 | SA-02 guard lock mode/isolation·권한 철회 경합·독립 bucket 병행·공통 cap 정확성 |
+| T-02·05·07·11 | SA-01 전송 ID와 action별 효과 키 구분; 반복 checkpoint/grant revision·늦은 명령 시험 |
+| T-05·07, R-03 | SA-04 spool 저장·승계·연속 ACK·부분 실패·재스케줄/손상 복구 |
+| T-05·09, R-02·06 | SA-05 queue/DB connection 예산·공정성·보존; SA-08 부하 profile·실측 |
+| T-04·07·12b, R-03 | SA-06 old/new binary·command/event replay·migration 공존 검증 |
+| R-07 | SA-07 gateway 프로토콜/자원 격리, 페이지·watch 만료·회수·느린 client 시험 |
+| T-07·10 | SA-09=DR-08의 실제 deadline/반환 공급자·장애 경계 검증 유지 |

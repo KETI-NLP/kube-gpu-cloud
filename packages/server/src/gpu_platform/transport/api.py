@@ -1,0 +1,282 @@
+import base64
+import hashlib
+import hmac
+import json
+import time
+from datetime import UTC, datetime
+from uuid import UUID, uuid4
+
+import psycopg
+from fastapi import FastAPI, Header, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from psycopg_pool import PoolTimeout
+
+from gpu_platform.application.service import Service
+from gpu_platform.domain.models import Problem
+from gpu_platform.transport.schemas import (
+    FAKE_POOL,
+    FAKE_TEMPLATE,
+    Accepted,
+    Cancel,
+    OperationView,
+    Submit,
+    UsageView,
+    WorkloadPage,
+    WorkloadView,
+)
+
+CAPABILITIES = {
+    "execution_mode": "fake",
+    "fake_prepare_cancel": True,
+    "kubernetes": False,
+    "gpu_execution": False,
+    "multi_node_training": False,
+    "serving": False,
+    "cluster_access": False,
+    "quota_admission": False,
+    "allocation_accounting": False,
+    "report_delivery": False,
+    "auth_mode": "local-development",
+    "protocol": "1.0",
+}
+
+
+class BodyLimit:
+    def __init__(self, app, limit=65536):
+        self.app, self.limit = app, limit
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        messages = []
+        total = 0
+        while True:
+            msg = await receive()
+            if msg["type"] == "http.disconnect":
+                return
+            total += len(msg.get("body", b""))
+            if total > self.limit:
+                response = JSONResponse(
+                    {"error": {"code": "PayloadTooLarge", "retryable": False}}, status_code=413
+                )
+                return await response(scope, receive, send)
+            messages.append(msg)
+            if not msg.get("more_body", False):
+                break
+
+        async def replay():
+            if messages:
+                return messages.pop(0)
+            return await receive()
+
+        return await self.app(scope, replay, send)
+
+
+def create_app(service: Service, run, cursor_secret: str, profile: str = "local") -> FastAPI:
+    if profile != "local" or len(cursor_secret) < 32:
+        raise RuntimeError(
+            "Only explicit local-development profile is implemented; cursor key >=32 required"
+        )
+    app = FastAPI(title="GPU Platform local development API", version="0.1.0")
+    app.add_middleware(BodyLimit)
+
+    @app.exception_handler(Problem)
+    async def problem_handler(request, error):
+        headers = {"Retry-After": "1"} if error.retryable else {}
+        if error.status == 401:
+            headers["WWW-Authenticate"] = "Bearer"
+        return JSONResponse(
+            {
+                "error": {
+                    "code": error.code,
+                    "message": error.message,
+                    "retryable": error.retryable,
+                    "correlation_id": str(uuid4()),
+                }
+            },
+            status_code=error.status,
+            headers=headers,
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_handler(request, error):
+        return JSONResponse(
+            {
+                "error": {
+                    "code": "InvalidInput",
+                    "retryable": False,
+                    "field_errors": [
+                        {"path": list(e["loc"]), "code": e["type"]} for e in error.errors()
+                    ],
+                }
+            },
+            status_code=422,
+        )
+
+    @app.exception_handler(psycopg.Error)
+    @app.exception_handler(PoolTimeout)
+    async def database_error(request, error):
+        return JSONResponse(
+            {"error": {"code": "DatabaseUnavailable", "retryable": True}},
+            status_code=503,
+            headers={"Retry-After": "1"},
+        )
+
+    def token(value):
+        if not value or not value.startswith("Bearer ") or len(value) > 4096:
+            raise Problem("Unauthenticated", 401, "Bearer credential이 필요합니다.")
+        return value[7:]
+
+    def key(value):
+        if not value or len(value) > 128 or not value.isascii() or not value.isprintable():
+            raise Problem("IdempotencyKeyRequired", 400, "1~128자 Idempotency-Key가 필요합니다.")
+        return value
+
+    def validate_spec(body):
+        if (
+            body.template.id != FAKE_TEMPLATE
+            or body.template.version != 1
+            or body.resources.pool_id != FAKE_POOL
+        ):
+            raise Problem("UnsupportedTemplate", 422, "등록된 fake template/pool만 지원합니다.")
+        if body.reporting.required or body.preemption.checkpoint_required:
+            raise Problem(
+                "UnsupportedCapability", 422, "보고/체크포인트 실행은 아직 지원하지 않습니다."
+            )
+
+    def encode_cursor(actor, project, row):
+        payload = json.dumps(
+            {
+                "actor": actor["id"],
+                "tenant": actor["tenant_id"],
+                "project": str(project),
+                "created_at": row["created_at"].isoformat(),
+                "id": str(row["id"]),
+                "expires": int(time.time()) + 900,
+            },
+            sort_keys=True,
+        ).encode()
+        sig = hmac.new(cursor_secret.encode(), payload, hashlib.sha256).digest()
+        return base64.urlsafe_b64encode(payload + sig).decode()
+
+    def decode_cursor(value, actor, project):
+        try:
+            raw = base64.b64decode(value, altchars=b"-_", validate=True)
+            payload, sig = raw[:-32], raw[-32:]
+            if not hmac.compare_digest(
+                sig, hmac.new(cursor_secret.encode(), payload, hashlib.sha256).digest()
+            ):
+                raise ValueError()
+            item = json.loads(payload)
+            if (item["actor"], item["tenant"], item["project"]) != (
+                actor["id"],
+                actor["tenant_id"],
+                str(project),
+            ) or item["expires"] < time.time():
+                raise ValueError()
+            return datetime.fromisoformat(item["created_at"]), UUID(item["id"])
+        except (ValueError, KeyError, TypeError):
+            raise Problem("InvalidCursor", 400, "cursor가 만료되거나 범위가 다릅니다.") from None
+
+    @app.get("/health/live")
+    def health():
+        return {"status": "alive", "profile": "local"}
+
+    @app.get("/api/v1/me")
+    def me(authorization: str | None = Header(default=None)):
+        return run(lambda: service.me(token(authorization)))
+
+    @app.get("/api/v1/capabilities")
+    def capabilities(authorization: str | None = Header(default=None)):
+        run(lambda: service.me(token(authorization)))
+        return CAPABILITIES
+
+    @app.get("/api/v1/projects")
+    def projects(authorization: str | None = Header(default=None)):
+        return run(lambda: service.projects(token(authorization)))
+
+    @app.post("/api/v1/workloads:validate")
+    def validate(body: Submit, authorization: str | None = Header(default=None)):
+        credential = token(authorization)
+        validate_spec(body)
+        return run(lambda: service.validate(credential, body.model_dump(mode="json")))
+
+    @app.post("/api/v1/workloads", status_code=202, response_model=Accepted)
+    def submit(
+        body: Submit,
+        request: Request,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+    ):
+        credential = token(authorization)
+        validate_spec(body)
+        result = run(
+            lambda: service.submit(credential, body.model_dump(mode="json"), key(idempotency_key))
+        )
+        return JSONResponse(
+            result,
+            status_code=202,
+            headers={"Location": result["links"]["operation"], "ETag": f'"{result["revision"]}"'},
+        )
+
+    @app.get("/api/v1/workloads/{workload_id}", response_model=WorkloadView)
+    def workload(workload_id: UUID, authorization: str | None = Header(default=None)):
+        result = run(lambda: service.workload(token(authorization), workload_id))
+        return JSONResponse(
+            WorkloadView.model_validate(result).model_dump(mode="json"),
+            headers={"ETag": f'"{result["revision"]}"'},
+        )
+
+    @app.get("/api/v1/workloads", response_model=WorkloadPage)
+    def workloads(
+        project_id: UUID,
+        limit: int = Query(default=50, ge=1, le=200),
+        cursor: str | None = Query(default=None, max_length=2048),
+        authorization: str | None = Header(default=None),
+    ):
+        credential = token(authorization)
+        actor = run(lambda: service.me(credential))
+        after = decode_cursor(cursor, actor, project_id) if cursor else None
+        rows = run(lambda: service.workloads(credential, project_id, limit + 1, after))
+        next_cursor = (
+            encode_cursor(actor, project_id, rows[limit - 1]) if len(rows) > limit else None
+        )
+        return {"items": rows[:limit], "next_cursor": next_cursor, "observed_at": datetime.now(UTC)}
+
+    @app.post("/api/v1/workloads/{workload_id}:cancel", status_code=202, response_model=Accepted)
+    def cancel(
+        workload_id: UUID,
+        body: Cancel,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        credential = token(authorization)
+        request_key = key(idempotency_key)
+        if if_match is None:
+            raise Problem("PreconditionRequired", 428, "If-Match가 필요합니다.")
+        import re
+
+        if not re.fullmatch(r'"[1-9][0-9]*"', if_match):
+            raise Problem("InvalidRevision", 400, "If-Match는 따옴표로 감싼 양의 정수입니다.")
+        result = run(
+            lambda: service.cancel(
+                credential, workload_id, body.reason, int(if_match[1:-1]), request_key
+            )
+        )
+        return JSONResponse(
+            result,
+            status_code=202,
+            headers={"Location": result["links"]["operation"], "ETag": f'"{result["revision"]}"'},
+        )
+
+    @app.get("/api/v1/operations/{operation_id}", response_model=OperationView)
+    def operation(operation_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: service.operation(token(authorization), operation_id))
+
+    @app.get("/api/v1/usage", response_model=UsageView)
+    def usage(project_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: service.usage(token(authorization), project_id))
+
+    return app

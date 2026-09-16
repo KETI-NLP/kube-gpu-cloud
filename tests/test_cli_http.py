@@ -1,0 +1,125 @@
+import json
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import httpx
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_cli_real_http_and_separate_worker_process(h, tmp_path):
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+    config = tmp_path / "config.json"
+    config.write_text(
+        json.dumps(
+            {
+                "profile": "local",
+                "database_url": h.dsn,
+                "cursor_secret": "test-process-key-with-at-least-32-characters",
+            }
+        )
+    )
+    token = tmp_path / "alice.token"
+    token.write_text(h.token)
+    spec = tmp_path / "workload.json"
+    spec.write_text(json.dumps({"project_id": h.project}))
+    url = f"http://127.0.0.1:{port}"
+    server = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "gpu_platform.entrypoints.main",
+            "api",
+            "--config",
+            str(config),
+            "--port",
+            str(port),
+        ],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    def cli(*args, expected=0):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "gpu_platform_cli.main",
+                "--url",
+                url,
+                "--token-file",
+                str(token),
+                *args,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            cwd=ROOT,
+        )
+        assert result.returncode == expected, result.stderr
+        return json.loads(result.stdout) if result.stdout else None
+
+    def tick():
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "gpu_platform.entrypoints.main",
+                "worker",
+                "--config",
+                str(config),
+                "--once",
+            ],
+            check=True,
+            timeout=10,
+            cwd=ROOT,
+        )
+
+    try:
+        deadline = time.monotonic() + 10
+        with httpx.Client(timeout=0.25) as http:
+            while True:
+                try:
+                    if http.get(url + "/health/live").status_code == 200:
+                        break
+                except httpx.HTTPError:
+                    pass
+                assert server.poll() is None and time.monotonic() < deadline
+                time.sleep(0.05)
+        assert cli("capabilities")["gpu_execution"] is False
+        item = cli("workload", "submit", str(spec), "--key", "cli-1")
+        assert cli("workload", "submit", str(spec), "--key", "cli-1") == item
+        tick()
+        assert (
+            cli("operation", "wait", item["operation_id"], "--timeout", "2")["state"] == "Succeeded"
+        )
+        cancel = cli(
+            "workload", "cancel", item["workload_id"], "--revision", "1", "--key", "cli-cancel"
+        )
+        cli("operation", "wait", cancel["operation_id"], "--timeout", "0", expected=6)
+        tick()
+        assert cli("workload", "status", item["workload_id"])["release_state"] == "ReleaseVerified"
+        assert cli("usage", h.project)["settled_gpu_ms"] == "0"
+        cli(
+            "workload",
+            "cancel",
+            item["workload_id"],
+            "--revision",
+            "1",
+            "--key",
+            "new-cancel",
+            expected=4,
+        )
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait(timeout=5)

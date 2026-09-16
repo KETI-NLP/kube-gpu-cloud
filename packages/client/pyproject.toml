@@ -1,0 +1,12 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gpu-platform-client"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["httpx>=0.28,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gpu_platform_client"]
