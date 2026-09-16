@@ -1,9 +1,10 @@
-# 공용 GPU 플랫폼 상세 설계 v0.3
+# 공용 GPU 플랫폼 상세 설계 v0.4
 
-2026-09-16. **설계 보완 후 사용자 승인에 따라 첫 로컬 구현을 진행했다.** [구현 계약](implementation-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
+2026-09-17. **로컬 API/CLI에 quota·시간·모의 회계를 추가했다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.4 quota·시간·회계](quota-accounting-contract.md) | 원자 승인·자원시간·Unknown·CLI·검증 범위 |
 | [v0.3 구현 계약](implementation-contract.md) | 명령 키·잠금·모듈·DB/큐·버전·첫 범위의 채택 규칙 |
 | [개발 검증 기록](development-evidence.md) | 실제 코드/시험/요구 부분 증거와 미완료 |
 | [프로그래밍·확장성 검토](software-architecture-review.md) | SA-01~09: 명령 키 충돌, 잠금·모듈·내구 저장·부하·호환·접근 경계, 검증 기준 |

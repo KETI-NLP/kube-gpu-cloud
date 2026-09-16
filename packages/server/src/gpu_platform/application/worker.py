@@ -2,6 +2,7 @@ from collections.abc import Callable
 from uuid import UUID
 
 from gpu_platform.application.ports import Runtime, UnitOfWork
+from gpu_platform.application.scheduler import Scheduler
 from gpu_platform.domain.models import Actor
 
 
@@ -28,8 +29,12 @@ class Worker:
             # Same order as user mutations: workload before outbox row.
             actor = Actor(delivery.tenant_id, UUID(delivery.payload["submitter_id"]), "worker")
             current = u.workloads.get(actor, delivery.workload_id, lock=True)
+            reservation = u.policy.lock_reservation(delivery.attempt_id)
             if not u.operations.owned(delivery):
                 return True
+            released = u.accounting.record(current, result, reservation)
+            if result.allocations and reservation and reservation["state"] != "Released":
+                u.policy.bind(delivery.attempt_id)
             if current["generation"] != delivery.generation:
                 u.operations.complete(delivery, False)
                 u.commit()
@@ -39,14 +44,25 @@ class Worker:
                 u.operations.retry(delivery, "RuntimeNotApplied")
                 u.commit()
                 return True
-            if delivery.action == "Stop" and not result.release_verified:
+            if delivery.action == "Stop" and not released:
+                u.policy.unknown(delivery.attempt_id)
                 u.workloads.release_unknown(delivery.workload_id)
                 u.operations.retry(delivery, "ReleaseUnverified")
                 u.commit()
                 return True
-            applied = u.workloads.observe(
-                delivery.workload_id, delivery.generation, delivery.action == "Stop"
-            )
+            if delivery.action == "Authorize":
+                if not result.allocations:
+                    u.operations.retry(delivery, "AllocationNotStarted")
+                    u.commit()
+                    return True
+                u.workloads.running(delivery.workload_id)
+                applied = True
+            else:
+                if delivery.action == "Stop":
+                    u.policy.release(delivery.attempt_id)
+                applied = u.workloads.observe(
+                    delivery.workload_id, delivery.generation, delivery.action == "Stop"
+                )
             u.operations.complete(delivery, applied)
             u.commit()
         return True
@@ -56,3 +72,7 @@ class Worker:
             n = u.operations.reconcile()
             u.commit()
             return n
+
+    def cycle(self) -> bool:
+        Scheduler(self.uow, self.runtime).tick()
+        return self.once()

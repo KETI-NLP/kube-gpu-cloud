@@ -41,6 +41,7 @@ class Service:
             previous = u.operations.replay(a, project, "submit", key, h)
             if previous is not None:
                 return previous
+            u.policy.validate(a, project, spec)
             workload, attempt = u.workloads.create(a, spec)
             op = u.operations.create(a, project, workload, attempt, "Prepare", 1)
             response = {
@@ -62,11 +63,12 @@ class Service:
         with self.uow() as u:
             a = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
             u.identity.authorize(a, UUID(spec["project_id"]), "submit")
+            u.policy.validate(a, UUID(spec["project_id"]), spec)
             return {
                 "valid": True,
                 "effective_spec": spec,
                 "execution_mode": "fake",
-                "warnings": ["Only prepare/cancel is implemented; no allocation or compute."],
+                "warnings": ["Allocations and resource-time are simulated; no GPU compute."],
             }
 
     def workload(self, token: str, workload_id: UUID) -> dict:
@@ -74,13 +76,17 @@ class Service:
             a = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
             w = u.workloads.get(a, workload_id)
             u.identity.authorize(a, w["project_id"], "view")
+            w["time"] = u.accounting.workload_time(w)
             return w
 
     def workloads(self, token: str, project: UUID, limit: int, after: tuple | None) -> list[dict]:
         with self.uow() as u:
             a = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
             u.identity.authorize(a, project, "view")
-            return u.workloads.list(a, project, limit, after)
+            rows = u.workloads.list(a, project, limit, after)
+            for w in rows:
+                w["time"] = u.accounting.workload_time(w)
+            return rows
 
     def cancel(self, token: str, workload_id: UUID, reason: str, revision: int, key: str) -> dict:
         with self.uow() as u:
@@ -109,7 +115,7 @@ class Service:
                 "links": {"operation": f"/api/v1/operations/{op}"},
             }
             u.operations.remember(a, w["project_id"], action, key, h, response)
-            u.operations.audit(a, w["project_id"], "cancel", workload_id)
+            u.operations.audit(a, w["project_id"], "cancel", workload_id, {"reason": reason})
             u.commit()
             return response
 
@@ -125,3 +131,29 @@ class Service:
             a = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
             u.identity.authorize(a, project, "view")
             return u.accounting.usage(a, project)
+
+    def quotas(self, token: str, project: UUID, pool: UUID) -> dict:
+        with self.uow() as u:
+            actor = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
+            u.identity.authorize(actor, project, "view")
+            return {"items": u.policy.quotas(actor, project, pool), "execution_mode": "fake"}
+
+    def update_quota(self, token, bucket_id, project, revision, values, key):
+        with self.uow() as u:
+            actor = u.identity.authenticate(
+                hashlib.sha256(token.encode()).hexdigest(), exclusive=True
+            )
+            if not actor.policy_admin:
+                raise Problem("Forbidden", 403, "정책 관리 권한이 필요합니다.")
+            u.identity.authorize(actor, project, "view")
+            action = f"quota:{bucket_id}"
+            hashed = self.digest({"bucket": str(bucket_id), "revision": revision, "values": values})
+            cached = u.operations.replay(actor, project, action, key, hashed)
+            if cached is not None:
+                return cached
+            bucket = u.policy.update(actor, bucket_id, revision, values)
+            response = {"bucket_id": str(bucket_id), "revision": bucket["revision"]}
+            u.operations.remember(actor, project, action, key, hashed, response)
+            u.operations.audit(actor, project, "quota.update", bucket_id, values)
+            u.commit()
+            return response

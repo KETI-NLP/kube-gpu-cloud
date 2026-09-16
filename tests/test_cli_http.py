@@ -93,19 +93,48 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path):
                 assert server.poll() is None and time.monotonic() < deadline
                 time.sleep(0.05)
         assert cli("capabilities")["gpu_execution"] is False
+        quotas = cli("quota", "show", h.project)["items"]
+        bucket = next(q for q in quotas if q["scope_type"] == "project")
+        token.write_text(h.operator)
+        changed = cli(
+            "quota",
+            "set",
+            bucket["id"],
+            "--project",
+            h.project,
+            "--gpu",
+            "2",
+            "--cpu",
+            "32000",
+            "--memory",
+            "68719476736",
+            "--max-elapsed-ms",
+            "3600000",
+            "--revision",
+            "1",
+            "--key",
+            "cli-policy",
+            "--reason",
+            "integration test",
+        )
+        assert changed["revision"] == 2
+        token.write_text(h.token)
         item = cli("workload", "submit", str(spec), "--key", "cli-1")
         assert cli("workload", "submit", str(spec), "--key", "cli-1") == item
         tick()
         assert (
             cli("operation", "wait", item["operation_id"], "--timeout", "2")["state"] == "Succeeded"
         )
+        tick()  # Automatic admission and Authorize in a separate process.
+        assert cli("workload", "status", item["workload_id"])["phase"] == "Running"
+        assert cli("usage", h.project)["reserved_gpu_units"] == 1
         cancel = cli(
             "workload", "cancel", item["workload_id"], "--revision", "1", "--key", "cli-cancel"
         )
         cli("operation", "wait", cancel["operation_id"], "--timeout", "0", expected=6)
         tick()
         assert cli("workload", "status", item["workload_id"])["release_state"] == "ReleaseVerified"
-        assert cli("usage", h.project)["settled_gpu_ms"] == "0"
+        assert int(cli("usage", h.project)["settled_gpu_ms"]) > 0
         cli(
             "workload",
             "cancel",

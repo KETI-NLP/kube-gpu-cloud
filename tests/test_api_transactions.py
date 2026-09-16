@@ -113,7 +113,7 @@ def test_validation_size_and_production_rejection(h):
     )
     assert h.client.post("/api/v1/workloads", content=b"x" * 65537, headers=head).status_code == 413
     caps = h.client.get("/api/v1/capabilities", headers=h.headers).json()
-    assert caps["fake_prepare_cancel"] and not caps["gpu_execution"] and not caps["quota_admission"]
+    assert caps["fake_prepare_cancel"] and not caps["gpu_execution"] and caps["quota_admission"]
 
 
 def test_cursor_bound_to_principal_project_and_tamper(h, submit):
@@ -148,7 +148,7 @@ def test_cursor_bound_to_principal_project_and_tamper(h, submit):
 
 def test_migration_checksum_rollback_and_tenant_fk(h):
     migrate(h.dsn)
-    assert query(h, "SELECT count(*) AS n FROM public.schema_migrations")[0]["n"] == 1
+    assert query(h, "SELECT count(*) AS n FROM public.schema_migrations")[0]["n"] == 2
     with pytest.raises(RuntimeError):
         with h.db.uow() as u:
             a = u.identity.authenticate(__import__("hashlib").sha256(h.token.encode()).hexdigest())

@@ -1,0 +1,217 @@
+import hashlib
+import json
+from datetime import timedelta
+from uuid import UUID, uuid4
+
+from psycopg.types.json import Jsonb
+
+from gpu_platform.domain.accounting import resource_request
+from gpu_platform.domain.models import Problem
+
+FAKE_POOL = UUID("33333333-3333-4333-8333-333333333333")
+
+
+class Policy:
+    def __init__(self, conn):
+        self.c = conn
+
+    def scopes(self, actor, project_id, spec, billing_team=None):
+        project = self.c.execute(
+            "SELECT billing_team_id FROM control.projects WHERE tenant_id=%s AND id=%s",
+            (actor.tenant_id, project_id),
+        ).fetchone()
+        pool_id = UUID(str(spec.get("resources", {}).get("pool_id", FAKE_POOL)))
+        pool = self.c.execute("SELECT * FROM control.pools WHERE id=%s", (pool_id,)).fetchone()
+        if not project or not pool:
+            raise Problem("UnsupportedPool", 422, "등록된 프로젝트/pool 정책이 없습니다.")
+        scopes = [
+            ("tenant", actor.tenant_id),
+            ("principal", actor.id),
+            ("team", billing_team or project["billing_team_id"]),
+            ("project", project_id),
+            ("pool", pool_id),
+            ("physical", pool["physical_id"]),
+        ]
+        buckets = []
+        for kind, scope_id in scopes:
+            row = self.c.execute(
+                "SELECT * FROM control.quota_buckets WHERE tenant_id IS NOT DISTINCT FROM %s AND scope_type=%s AND scope_id=%s",
+                (None if kind == "physical" else actor.tenant_id, kind, scope_id),
+            ).fetchone()
+            if row is None:
+                raise Problem(
+                    "MissingQuotaPolicy", 422, "필수 quota bucket이 없어 승인할 수 없습니다."
+                )
+            buckets.append(row)
+        return sorted(buckets, key=lambda b: str(b["id"]))
+
+    @staticmethod
+    def check_caps(buckets, spec):
+        request = resource_request(spec)
+        limit = spec.get("limits", {}).get("max_allocated_ms", 600000)
+        for bucket in buckets:
+            if any(request[k] > bucket[k + "_cap"] for k in request):
+                raise Problem("QuotaRequestTooLarge", 422, "요청 자원이 허용 상한보다 큽니다.")
+            if limit > bucket["max_elapsed_ms"]:
+                raise Problem("TimeLimitExceeded", 422, "요청 시간이 정책 상한보다 큽니다.")
+        return request
+
+    def validate(self, actor, project_id, spec):
+        buckets = self.scopes(actor, project_id, spec)
+        self.check_caps(buckets, spec)
+        return buckets
+
+    def admit(self, actor, workload, remaining_ms):
+        existing = self.c.execute(
+            "SELECT id FROM control.reservations WHERE attempt_id=%s", (workload["attempt_id"],)
+        ).fetchone()
+        if existing:
+            return None
+        buckets = self.scopes(
+            actor, workload["project_id"], workload["spec"], workload["billing_team_id"]
+        )
+        locked = []
+        for bucket in buckets:
+            locked.append(
+                self.c.execute(
+                    "SELECT * FROM control.quota_buckets WHERE id=%s FOR UPDATE", (bucket["id"],)
+                ).fetchone()
+            )
+        request = self.check_caps(locked, workload["spec"])
+        if remaining_ms <= 0:
+            raise Problem("TimeLimitExceeded", 422, "남은 실행 시간이 없습니다.")
+        if any(b["reserved_" + k] + request[k] > b[k + "_cap"] for b in locked for k in request):
+            return None
+        rid, gid = uuid4(), uuid4()
+        self.c.execute(
+            "INSERT INTO control.reservations(id,tenant_id,project_id,workload_id,attempt_id,state,gpu,cpu,memory) VALUES (%s,%s,%s,%s,%s,'Held',%s,%s,%s)",
+            (
+                rid,
+                actor.tenant_id,
+                workload["project_id"],
+                workload["id"],
+                workload["attempt_id"],
+                request["gpu"],
+                request["cpu"],
+                request["memory"],
+            ),
+        )
+        for b in locked:
+            self.c.execute(
+                "UPDATE control.quota_buckets SET reserved_gpu=reserved_gpu+%s,reserved_cpu=reserved_cpu+%s,reserved_memory=reserved_memory+%s WHERE id=%s",
+                (request["gpu"], request["cpu"], request["memory"], b["id"]),
+            )
+            self.c.execute("INSERT INTO control.reservation_buckets VALUES (%s,%s)", (rid, b["id"]))
+        snapshot = {str(b["id"]): b["revision"] for b in locked}
+        envelope = workload["spec"].get("resources", {})
+        resource_hash = hashlib.sha256(
+            json.dumps(envelope, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        now = self.c.execute(
+            "SELECT date_trunc('milliseconds',clock_timestamp()) AS now"
+        ).fetchone()["now"]
+        start_before = now + timedelta(seconds=30)
+        self.c.execute(
+            "INSERT INTO control.grants(id,reservation_id,attempt_id,epoch,generation,resource_hash,policy_snapshot,resource_envelope,remaining_ms,start_before) VALUES (%s,%s,%s,1,%s,%s,%s,%s,%s,%s)",
+            (
+                gid,
+                rid,
+                workload["attempt_id"],
+                workload["generation"],
+                resource_hash,
+                Jsonb(snapshot),
+                Jsonb(envelope),
+                remaining_ms,
+                start_before,
+            ),
+        )
+        return {
+            "grant_id": str(gid),
+            "reservation_id": str(rid),
+            "grant_revision": 1,
+            "resources": envelope,
+            "resource_hash": resource_hash,
+            "remaining_ms": remaining_ms,
+            "start_before": start_before.isoformat(),
+        }
+
+    def lock_reservation(self, attempt_id):
+        row = self.c.execute(
+            "SELECT * FROM control.reservations WHERE attempt_id=%s", (attempt_id,)
+        ).fetchone()
+        if row is None:
+            return None
+        ids = self.c.execute(
+            "SELECT bucket_id FROM control.reservation_buckets WHERE reservation_id=%s ORDER BY bucket_id",
+            (row["id"],),
+        ).fetchall()
+        for b in ids:
+            self.c.execute(
+                "SELECT id FROM control.quota_buckets WHERE id=%s FOR UPDATE", (b["bucket_id"],)
+            ).fetchone()
+        return self.c.execute(
+            "SELECT * FROM control.reservations WHERE id=%s FOR UPDATE", (row["id"],)
+        ).fetchone()
+
+    def bind(self, attempt_id):
+        self.c.execute(
+            "UPDATE control.reservations SET state='Bound' WHERE attempt_id=%s AND state IN ('Held','Unknown')",
+            (attempt_id,),
+        )
+
+    def unknown(self, attempt_id):
+        self.c.execute(
+            "UPDATE control.reservations SET state='Unknown' WHERE attempt_id=%s AND state<>'Released'",
+            (attempt_id,),
+        )
+
+    def release(self, attempt_id):
+        row = self.c.execute(
+            "UPDATE control.reservations SET state='Released',released_at=clock_timestamp() WHERE attempt_id=%s AND state<>'Released' RETURNING *",
+            (attempt_id,),
+        ).fetchone()
+        if row is None:
+            return
+        ids = self.c.execute(
+            "SELECT bucket_id FROM control.reservation_buckets WHERE reservation_id=%s ORDER BY bucket_id",
+            (row["id"],),
+        ).fetchall()
+        for bucket in ids:
+            self.c.execute(
+                "UPDATE control.quota_buckets SET reserved_gpu=reserved_gpu-%s,reserved_cpu=reserved_cpu-%s,reserved_memory=reserved_memory-%s WHERE id=%s",
+                (row["gpu"], row["cpu"], row["memory"], bucket["bucket_id"]),
+            )
+
+    def quotas(self, actor, project_id, pool_id):
+        return self.scopes(actor, project_id, {"resources": {"pool_id": str(pool_id)}})
+
+    def update(self, actor, bucket_id, revision, values):
+        if not actor.policy_admin:
+            raise Problem("Forbidden", 403, "정책 관리 권한이 필요합니다.")
+        row = self.c.execute(
+            "SELECT * FROM control.quota_buckets WHERE tenant_id=%s AND id=%s FOR UPDATE",
+            (actor.tenant_id, bucket_id),
+        ).fetchone()
+        if row is None:
+            raise Problem("NotFound", 404, "수정 가능한 bucket이 없습니다.")
+        if row["revision"] != revision:
+            raise Problem("RevisionMismatch", 412, "정책 revision이 변경되었습니다.")
+        return self.c.execute(
+            "UPDATE control.quota_buckets SET gpu_cap=%s,cpu_cap=%s,memory_cap=%s,max_elapsed_ms=%s,revision=revision+1 WHERE id=%s RETURNING *",
+            (
+                values["gpu_cap"],
+                values["cpu_cap"],
+                values["memory_cap"],
+                values["max_elapsed_ms"],
+                bucket_id,
+            ),
+        ).fetchone()
+
+    def start_expired(self, attempt_id):
+        return (
+            self.c.execute(
+                "SELECT id FROM control.grants WHERE attempt_id=%s AND start_before<=clock_timestamp() AND NOT EXISTS (SELECT 1 FROM control.usage_intervals WHERE attempt_id=%s)",
+                (attempt_id, attempt_id),
+            ).fetchone()
+            is not None
+        )

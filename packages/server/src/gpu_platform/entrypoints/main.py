@@ -49,14 +49,14 @@ def main():
             db = Database(config["database_url"], max_size=4)
             worker = Worker(db.uow, DurableFakeRuntime(config["database_url"]))
             if args.once:
-                worker.once()
+                worker.cycle()
             else:
                 next_reconcile = 0.0
                 while True:
                     if time.monotonic() >= next_reconcile:
                         worker.reconcile()
                         next_reconcile = time.monotonic() + 30
-                    if not worker.once():
+                    if not worker.cycle():
                         time.sleep(0.25)
     except KeyboardInterrupt:
         pass

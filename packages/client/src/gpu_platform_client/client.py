@@ -89,3 +89,17 @@ class Client:
 
     def usage(self, project_id):
         return self.request("GET", "/api/v1/usage", params={"project_id": str(project_id)})
+
+    def quotas(self, project_id, pool_id=None):
+        params = {"project_id": str(project_id)}
+        if pool_id:
+            params["pool_id"] = str(pool_id)
+        return self.request("GET", "/api/v1/quotas", params=params)
+
+    def update_quota(self, bucket_id, revision, values, key):
+        return self.request(
+            "PATCH",
+            f"/api/v1/quota-buckets/{bucket_id}",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )

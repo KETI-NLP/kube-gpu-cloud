@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
@@ -8,6 +9,7 @@ class Actor:
     tenant_id: UUID
     id: UUID
     subject: str
+    policy_admin: bool = False
 
 
 @dataclass
@@ -42,3 +44,16 @@ class RuntimeResult:
     desired: str
     release_verified: bool
     evidence: str
+    allocations: tuple["AllocationEvidence", ...] = ()
+    observed_at: datetime | None = None
+    stop_reason: str | None = None
+
+
+@dataclass(frozen=True)
+class AllocationEvidence:
+    id: UUID
+    gpu: int
+    cpu: int
+    memory: int
+    started_at: datetime
+    ended_at: datetime | None

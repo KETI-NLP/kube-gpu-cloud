@@ -38,7 +38,11 @@ def h(postgres):
         c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
     dsn = postgres.replace("dbname=postgres", "dbname=" + name)
     migrate(dsn)
-    tokens = {"alice": "test-alice-token", "bob": "test-bob-token"}
+    tokens = {
+        "alice": "test-alice-token",
+        "bob": "test-bob-token",
+        "operator": "test-operator-token",
+    }
     seed(dsn, tokens, "local")
     db = Database(dsn, max_size=8)
     svc = Service(db.uow)
@@ -54,6 +58,7 @@ def h(postgres):
             client=client,
             token=tokens["alice"],
             bob=tokens["bob"],
+            operator=tokens["operator"],
             project=str(PROJECT),
             other_project=str(OTHER_PROJECT),
             headers={"Authorization": "Bearer " + tokens["alice"]},

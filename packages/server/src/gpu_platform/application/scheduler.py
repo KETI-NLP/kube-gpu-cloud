@@ -1,0 +1,132 @@
+"""Local fake admission and observation coordinator; all writes through owned ports."""
+
+from gpu_platform.domain.models import Actor, Problem
+
+
+class Scheduler:
+    def __init__(self, uow, runtime):
+        self.uow, self.runtime = uow, runtime
+
+    def admit(self, candidate: dict) -> bool:
+        with self.uow() as u:
+            actor = u.identity.for_admission(candidate["tenant_id"], candidate["submitter_id"])
+            w = u.workloads.get(actor, candidate["id"])
+            u.identity.authorize(actor, w["project_id"], "submit")
+            w = u.workloads.get(actor, candidate["id"], lock=True)
+            if (
+                w["desired"] != "Run"
+                or w["phase"] != "Preparing"
+                or w["health"] != "Healthy"
+                or w["release_state"] != "NotAllocated"
+            ):
+                return False
+            remaining = u.accounting.workload_time(w)["remaining_ms"]
+            grant = u.policy.admit(actor, w, remaining)
+            if grant is None:
+                u.workloads.waiting(w["id"], "QuotaUnavailable")
+                u.commit()
+                return False
+            u.workloads.held(w["id"])
+            u.operations.create(
+                actor,
+                w["project_id"],
+                w["id"],
+                w["attempt_id"],
+                "Authorize",
+                w["generation"],
+                grant,
+            )
+            u.operations.audit(
+                actor, w["project_id"], "admit", w["id"], {"grant_id": grant["grant_id"]}
+            )
+            u.commit()
+            return True
+
+    def stop(self, candidate, reason):
+        actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
+        with self.uow() as u:
+            w = u.workloads.get(actor, candidate["id"], lock=True)
+            if w["desired"] == "Cancel" or w["phase"] == "Finished":
+                return False
+            w = u.workloads.cancel(w["id"], reason)
+            u.operations.create(
+                actor, w["project_id"], w["id"], w["attempt_id"], "Stop", w["generation"]
+            )
+            u.operations.audit(actor, w["project_id"], "system-stop", w["id"], {"reason": reason})
+            u.commit()
+            return True
+
+    def observe(self, candidate):
+        # Admission credentials may be revoked; cleanup must remain possible without them.
+        revoked = False
+        with self.uow() as u:
+            try:
+                actor = u.identity.for_admission(candidate["tenant_id"], candidate["submitter_id"])
+                w = u.workloads.get(actor, candidate["id"])
+                u.identity.authorize(actor, w["project_id"], "submit")
+            except Problem:
+                revoked = True
+            expired_start = u.policy.start_expired(candidate["attempt_id"])
+        if revoked:
+            self.stop(candidate, "PermissionRevoked")
+        elif expired_start:
+            self.stop(candidate, "StartWindowExpired")
+        actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
+        try:
+            result = self.runtime.observe(candidate["attempt_id"])
+        except Exception:
+            with self.uow() as u:
+                w = u.workloads.get(actor, candidate["id"], lock=True)
+                reservation = u.policy.lock_reservation(w["attempt_id"])
+                if reservation and reservation["state"] != "Released":
+                    u.policy.unknown(w["attempt_id"])
+                    u.workloads.release_unknown(w["id"])
+                u.commit()
+            return
+        with self.uow() as u:
+            w = u.workloads.get(actor, candidate["id"], lock=True)
+            reservation = u.policy.lock_reservation(w["attempt_id"])
+            if reservation is None or reservation["state"] == "Released":
+                return
+            u.accounting.record(w, result, reservation)
+            if result.allocations:
+                u.policy.bind(w["attempt_id"])
+                u.workloads.running(w["id"])
+            u.commit()
+        reason = result.stop_reason
+        # Fake start rejection and timeout both require central Stop/fence before quota release.
+        if reason in {"TimedOut", "StartWindowExpired"}:
+            self.stop(candidate, reason)
+        else:
+            with self.uow() as u:
+                w = u.workloads.get(actor, candidate["id"])
+                expired = u.accounting.workload_time(w)["remaining_ms"] == 0
+            if expired:
+                self.stop(candidate, "TimedOut")
+
+    def tick(self):
+        with self.uow() as u:
+            active = u.workloads.candidates(active=True)
+            waiting = u.workloads.candidates()
+            u.commit()
+        for candidate in active:
+            try:
+                self.observe(candidate)
+            except Problem as error:
+                with self.uow() as u:
+                    actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
+                    w = u.workloads.get(actor, candidate["id"], lock=True)
+                    u.policy.lock_reservation(w["attempt_id"])
+                    u.policy.unknown(w["attempt_id"])
+                    u.workloads.release_unknown(w["id"])
+                    u.workloads.waiting(w["id"], error.code)
+                    u.commit()
+        for candidate in waiting:
+            try:
+                self.admit(candidate)
+            except Problem as error:
+                with self.uow() as u:
+                    actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
+                    w = u.workloads.get(actor, candidate["id"], lock=True)
+                    u.workloads.waiting(w["id"], error.code)
+                    u.commit()

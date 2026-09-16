@@ -20,6 +20,7 @@ from gpu_platform.transport.schemas import (
     Accepted,
     Cancel,
     OperationView,
+    QuotaUpdate,
     Submit,
     UsageView,
     WorkloadPage,
@@ -34,9 +35,13 @@ CAPABILITIES = {
     "multi_node_training": False,
     "serving": False,
     "cluster_access": False,
-    "quota_admission": False,
-    "allocation_accounting": False,
+    "quota_admission": True,
+    "allocation_accounting": True,
     "report_delivery": False,
+    "simulated_allocation": True,
+    "time_limits": True,
+    "offline_deadline": False,
+    "period_budget": False,
     "auth_mode": "local-development",
     "protocol": "1.0",
 }
@@ -134,11 +139,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         return value
 
     def validate_spec(body):
-        if (
-            body.template.id != FAKE_TEMPLATE
-            or body.template.version != 1
-            or body.resources.pool_id != FAKE_POOL
-        ):
+        if body.template.id != FAKE_TEMPLATE or body.template.version != 1:
             raise Problem("UnsupportedTemplate", 422, "등록된 fake template/pool만 지원합니다.")
         if body.reporting.required or body.preemption.checkpoint_required:
             raise Problem(
@@ -278,5 +279,37 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     @app.get("/api/v1/usage", response_model=UsageView)
     def usage(project_id: UUID, authorization: str | None = Header(default=None)):
         return run(lambda: service.usage(token(authorization), project_id))
+
+    @app.get("/api/v1/quotas")
+    def quotas(
+        project_id: UUID,
+        pool_id: UUID = FAKE_POOL,
+        authorization: str | None = Header(default=None),
+    ):
+        return run(lambda: service.quotas(token(authorization), project_id, pool_id))
+
+    @app.patch("/api/v1/quota-buckets/{bucket_id}")
+    def update_quota(
+        bucket_id: UUID,
+        body: QuotaUpdate,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        import re
+
+        credential = token(authorization)
+        request_key = key(idempotency_key)
+        if if_match is None:
+            raise Problem("PreconditionRequired", 428, "If-Match가 필요합니다.")
+        if not re.fullmatch(r'"[1-9][0-9]*"', if_match):
+            raise Problem("InvalidRevision", 400, "If-Match 형식이 잘못되었습니다.")
+        values = body.model_dump(mode="json", exclude={"project_id"})
+        result = run(
+            lambda: service.update_quota(
+                credential, bucket_id, body.project_id, int(if_match[1:-1]), values, request_key
+            )
+        )
+        return JSONResponse(result, headers={"ETag": f'"{result["revision"]}"'})
 
     return app

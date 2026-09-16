@@ -12,6 +12,8 @@ workload = typer.Typer(no_args_is_help=True)
 operation = typer.Typer(no_args_is_help=True)
 app.add_typer(workload, name="workload")
 app.add_typer(operation, name="operation")
+quota = typer.Typer(no_args_is_help=True)
+app.add_typer(quota, name="quota")
 
 
 @app.callback()
@@ -131,6 +133,43 @@ def wait_operation(ctx: typer.Context, operation_id: str, timeout: float = 30):
 def usage(ctx: typer.Context, project: str):
     with connection(ctx) as client:
         emit(client.usage(project))
+
+
+@quota.command("show")
+def show_quota(ctx: typer.Context, project: str, pool: str | None = None):
+    with connection(ctx) as client:
+        emit(client.quotas(project, pool))
+
+
+@quota.command("set")
+def set_quota(
+    ctx: typer.Context,
+    bucket_id: str,
+    project: Annotated[str, typer.Option()],
+    gpu: Annotated[int, typer.Option()],
+    cpu: Annotated[int, typer.Option()],
+    memory: Annotated[int, typer.Option()],
+    max_elapsed_ms: Annotated[int, typer.Option()],
+    revision: Annotated[int, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        emit(
+            client.update_quota(
+                bucket_id,
+                revision,
+                {
+                    "project_id": project,
+                    "gpu_cap": gpu,
+                    "cpu_cap": cpu,
+                    "memory_cap": memory,
+                    "max_elapsed_ms": max_elapsed_ms,
+                    "reason": reason,
+                },
+                key,
+            )
+        )
 
 
 if __name__ == "__main__":

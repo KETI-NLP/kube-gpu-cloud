@@ -73,6 +73,7 @@ class WorkloadView(BaseModel):
     submitter_id: UUID
     spec: dict
     desired: str
+    stop_reason: str | None
     generation: int
     revision: int
     attempt_id: UUID
@@ -86,6 +87,7 @@ class WorkloadView(BaseModel):
     artifact_state: str
     settlement: str
     wait_reason: str | None
+    time: dict[str, int | bool]
 
 
 class WorkloadPage(BaseModel):
@@ -113,3 +115,19 @@ class UsageView(BaseModel):
     execution_mode: Literal["fake"]
     evidence: str
     allocation_supported: bool
+    settled_cpu_millicore_ms: str
+    provisional_cpu_millicore_ms: str
+    settled_memory_byte_ms: str
+    provisional_memory_byte_ms: str
+    reserved_cpu_millicores: int
+    reserved_memory_bytes: str
+    billing_timezone: str
+
+
+class QuotaUpdate(Input):
+    project_id: UUID
+    gpu_cap: int = Field(strict=True, ge=0, le=1000000)
+    cpu_cap: int = Field(strict=True, ge=0, le=1000000000)
+    memory_cap: int = Field(strict=True, ge=0, le=10**18)
+    max_elapsed_ms: int = Field(strict=True, ge=1, le=31536000000)
+    reason: str = Field(min_length=1, max_length=500)

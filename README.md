@@ -1,8 +1,9 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 첫 로컬 개발 슬라이스다. **현재 지원: 개발 인증, 프로젝트 조회, 제출 검증·준비·조회·취소, 내구 worker, 모의 실행, 미할당 사용량 조회.** 실제 GPU 할당/학습/추론·quota 집행·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker.** 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
+- 이번 단계: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
 - 구현 증거와 요구사항별 남은 범위: [개발 검증 기록](docs/design/development-evidence.md)
 - 전체 설계: [문서 색인](docs/design/README.md)
@@ -19,7 +20,7 @@ python3 -m venv .venv
 .venv/bin/gpu-platform-server init
 ```
 
-로컬 PostgreSQL은 pgserver 배포물의 PostgreSQL 16.2 바이너리를 사용한다. 외부 TCP를 열지 않고 소유자 전용 디렉토리의 Unix socket만 사용한다. 이 바이너리는 개발 시험 전용이며 운영 DB 지원 버전의 결정이 아니다. Docker나 기존 Conda 환경을 변경하지 않는다. DB/config/token은 Git에서 제외된 `.local/`에 저장한다. 기본 개발 신원 alice/bob은 서로 다른 프로젝트에 속한다. init은 기존 계정을 재활성화하거나 credential을 회전하지 않는다.
+로컬 PostgreSQL은 pgserver 배포물의 PostgreSQL 16.2 바이너리를 사용한다. 외부 TCP를 열지 않고 소유자 전용 디렉토리의 Unix socket만 사용한다. 이 바이너리는 개발 시험 전용이며 운영 DB 지원 버전의 결정이 아니다. Docker나 기존 Conda 환경을 변경하지 않는다. DB/config/token은 Git에서 제외된 `.local/`에 저장한다. 기본 개발 신원 alice/bob은 서로 다른 프로젝트에 속한다. operator는 로컬 정책 관리자다. init은 기존 계정을 재활성화하거나 credential을 회전하지 않는다.
 
 터미널 1:
 
@@ -42,6 +43,7 @@ API는 `127.0.0.1:8000`에만 bind한다. 운영 profile은 아직 시작할 수
 .venv/bin/gpuctl workload submit examples/fake-workload.json --key example-001
 .venv/bin/gpuctl workload list 11111111-1111-4111-8111-111111111111
 .venv/bin/gpuctl usage 11111111-1111-4111-8111-111111111111
+.venv/bin/gpuctl quota show 11111111-1111-4111-8111-111111111111
 ```
 
 제출 응답의 ID로 이어간다.
@@ -52,7 +54,20 @@ API는 `127.0.0.1:8000`에만 bind한다. 운영 profile은 아직 시작할 수
 .venv/bin/gpuctl workload cancel WORKLOAD_ID --revision 1 --key cancel-001
 ```
 
-`submit operation Succeeded`는 **모의 실행 의도 저장 완료**다. 작업은 Preparing에 머무르며 `FakeComputeNotImplemented`를 표시한다. 실제 GPU를 사용하거나 연산을 수행하지 않는다. 취소 operation은 fake tombstone/반환 증거 후 완료된다. worker가 없으면 Accepted가 유지된다. 네트워크 응답 유실 시 같은 입력과 `--key`를 재사용한다. wait timeout은 취소가 아니다. 취소 재시도는 원래 revision/key를 함께 사용한다.
+`submit operation Succeeded`는 **준비 의도 적용 완료**다. worker가 quota를 예약하고 별도 Authorize를 처리하면 Running으로 바뀌지만 `execution_mode=fake`이며 GPU 연산은 수행하지 않는다. 기본 모의 물리 용량은 GPU 2 units이고 실제 테스트 클러스터 용량과 독립이다. 한도 부족은 `QuotaUnavailable`로 대기한다. 사용량은 모의 할당 구간의 정수 GPU-ms/CPU-millicore-ms/memory-byte-ms다. 취소 operation은 모든 할당 종료와 fake fencing 증거 후 완료된다. worker가 없으면 Accepted가 유지된다. 네트워크 응답 유실 시 같은 입력과 `--key`를 재사용한다. wait timeout은 취소가 아니다. 취소 재시도는 원래 revision/key를 함께 사용한다.
+
+시간 제한은 worker의 관측 주기에서 집행한다. worker 전체 중단 중 독립 종료 보장은 아직 없으며 `offline_deadline=false`다. 반환이 불명확하면 quota를 유지한다. `time.consumed_ms`는 rank/attempt 할당 시간의 합집합, `overrun_ms`는 제한 후 반환 지연이다. 현재 자연 완료·재개·ETA는 미지원이다.
+
+quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로 수행한다. `--cpu`는 millicores, `--memory`는 bytes다. physical bucket은 이 API로 수정할 수 없다.
+
+```bash
+.venv/bin/gpuctl --token-file .local/operator.token quota set BUCKET_ID \
+  --project 11111111-1111-4111-8111-111111111111 \
+  --gpu 2 --cpu 32000 --memory 68719476736 --max-elapsed-ms 3600000 \
+  --revision 1 --key quota-001 --reason "local policy adjustment"
+```
+
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 v0.3 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 002를 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
 
 프로세스는 Ctrl-C로 종료하고 DB는 다음으로 중지한다. 데이터는 남는다.
 

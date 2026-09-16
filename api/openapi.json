@@ -174,6 +174,56 @@
         "title": "Preemption",
         "type": "object"
       },
+      "QuotaUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_cap": {
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Cpu Cap",
+            "type": "integer"
+          },
+          "gpu_cap": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Gpu Cap",
+            "type": "integer"
+          },
+          "max_elapsed_ms": {
+            "maximum": 31536000000.0,
+            "minimum": 1.0,
+            "title": "Max Elapsed Ms",
+            "type": "integer"
+          },
+          "memory_cap": {
+            "maximum": 1e+18,
+            "minimum": 0.0,
+            "title": "Memory Cap",
+            "type": "integer"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "gpu_cap",
+          "cpu_cap",
+          "memory_cap",
+          "max_elapsed_ms",
+          "reason"
+        ],
+        "title": "QuotaUpdate",
+        "type": "object"
+      },
       "Reporting": {
         "additionalProperties": false,
         "properties": {
@@ -303,6 +353,10 @@
             "title": "Allocation Supported",
             "type": "boolean"
           },
+          "billing_timezone": {
+            "title": "Billing Timezone",
+            "type": "string"
+          },
           "evidence": {
             "title": "Evidence",
             "type": "string"
@@ -317,16 +371,40 @@
             "title": "Project Id",
             "type": "string"
           },
+          "provisional_cpu_millicore_ms": {
+            "title": "Provisional Cpu Millicore Ms",
+            "type": "string"
+          },
           "provisional_gpu_ms": {
             "title": "Provisional Gpu Ms",
             "type": "string"
+          },
+          "provisional_memory_byte_ms": {
+            "title": "Provisional Memory Byte Ms",
+            "type": "string"
+          },
+          "reserved_cpu_millicores": {
+            "title": "Reserved Cpu Millicores",
+            "type": "integer"
           },
           "reserved_gpu_units": {
             "title": "Reserved Gpu Units",
             "type": "integer"
           },
+          "reserved_memory_bytes": {
+            "title": "Reserved Memory Bytes",
+            "type": "string"
+          },
+          "settled_cpu_millicore_ms": {
+            "title": "Settled Cpu Millicore Ms",
+            "type": "string"
+          },
           "settled_gpu_ms": {
             "title": "Settled Gpu Ms",
+            "type": "string"
+          },
+          "settled_memory_byte_ms": {
+            "title": "Settled Memory Byte Ms",
             "type": "string"
           }
         },
@@ -337,7 +415,14 @@
           "reserved_gpu_units",
           "execution_mode",
           "evidence",
-          "allocation_supported"
+          "allocation_supported",
+          "settled_cpu_millicore_ms",
+          "provisional_cpu_millicore_ms",
+          "settled_memory_byte_ms",
+          "provisional_memory_byte_ms",
+          "reserved_cpu_millicores",
+          "reserved_memory_bytes",
+          "billing_timezone"
         ],
         "title": "UsageView",
         "type": "object"
@@ -495,10 +580,35 @@
             "title": "Spec",
             "type": "object"
           },
+          "stop_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Reason"
+          },
           "submitter_id": {
             "format": "uuid",
             "title": "Submitter Id",
             "type": "string"
+          },
+          "time": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "title": "Time",
+            "type": "object"
           },
           "wait_reason": {
             "anyOf": [
@@ -518,6 +628,7 @@
           "submitter_id",
           "spec",
           "desired",
+          "stop_reason",
           "generation",
           "revision",
           "attempt_id",
@@ -530,7 +641,8 @@
           "execution_mode",
           "artifact_state",
           "settlement",
-          "wait_reason"
+          "wait_reason",
+          "time"
         ],
         "title": "WorkloadView",
         "type": "object"
@@ -729,6 +841,167 @@
           }
         },
         "summary": "Projects"
+      }
+    },
+    "/api/v1/quota-buckets/{bucket_id}": {
+      "patch": {
+        "operationId": "update_quota_api_v1_quota_buckets__bucket_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bucket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Bucket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuotaUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Quota"
+      }
+    },
+    "/api/v1/quotas": {
+      "get": {
+        "operationId": "quotas_api_v1_quotas_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pool_id",
+            "required": false,
+            "schema": {
+              "default": "33333333-3333-4333-8333-333333333333",
+              "format": "uuid",
+              "title": "Pool Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Quotas"
       }
     },
     "/api/v1/usage": {

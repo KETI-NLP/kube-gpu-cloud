@@ -9,23 +9,45 @@ class Identity:
     def __init__(self, conn):
         self.c = conn
 
-    def authenticate(self, token_hash: str) -> Actor:
+    def authenticate(self, token_hash: str, exclusive: bool = False) -> Actor:
         row = self.c.execute(
             "SELECT id,tenant_id,subject FROM control.principals WHERE token_hash=%s", (token_hash,)
         ).fetchone()
         if not row:
             raise Problem("Unauthenticated", 401, "유효한 개발 credential이 필요합니다.")
         self.c.execute(
-            "SELECT id FROM control.tenants WHERE id=%s FOR SHARE", (row["tenant_id"],)
+            "SELECT id FROM control.tenants WHERE id=%s "
+            + ("FOR UPDATE" if exclusive else "FOR SHARE"),
+            (row["tenant_id"],),
         ).fetchone()
         current = self.c.execute(
             "SELECT * FROM control.principals WHERE id=%s FOR SHARE", (row["id"],)
         ).fetchone()
         if current["disabled"] or current["token_hash"] != token_hash:
             raise Problem("Unauthenticated", 401, "비활성 또는 만료 credential입니다.")
-        return Actor(current["tenant_id"], current["id"], current["subject"])
+        return Actor(
+            current["tenant_id"], current["id"], current["subject"], current["policy_admin"]
+        )
+
+    def for_admission(self, tenant_id, principal_id):
+        self.c.execute("SELECT id FROM control.tenants WHERE id=%s FOR SHARE", (tenant_id,))
+        row = self.c.execute(
+            "SELECT * FROM control.principals WHERE tenant_id=%s AND id=%s FOR SHARE",
+            (tenant_id, principal_id),
+        ).fetchone()
+        if row is None or row["disabled"]:
+            raise Problem("PermissionRevoked", 403, "실행 권한이 철회되었습니다.")
+        return Actor(row["tenant_id"], row["id"], row["subject"], row["policy_admin"])
 
     def authorize(self, actor: Actor, project_id: UUID, action: str, owner: UUID | None = None):
+        team = self.c.execute(
+            "SELECT billing_team_id FROM control.projects WHERE tenant_id=%s AND id=%s",
+            (actor.tenant_id, project_id),
+        ).fetchone()
+        if team:
+            self.c.execute(
+                "SELECT id FROM control.teams WHERE id=%s FOR SHARE", (team["billing_team_id"],)
+            )
         project = self.c.execute(
             "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s FOR SHARE",
             (actor.tenant_id, project_id),
@@ -53,8 +75,8 @@ class Workloads:
     def create(self, actor, spec):
         w, a, project = uuid4(), uuid4(), UUID(spec["project_id"])
         self.c.execute(
-            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec) VALUES (%s,%s,%s,%s,%s)",
-            (w, actor.tenant_id, project, actor.id, Jsonb(spec)),
+            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id) SELECT %s,%s,%s,%s,%s,billing_team_id FROM control.projects WHERE tenant_id=%s AND id=%s",
+            (w, actor.tenant_id, project, actor.id, Jsonb(spec), actor.tenant_id, project),
         )
         self.c.execute(
             "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id) VALUES (%s,%s,%s,%s)",
@@ -64,7 +86,7 @@ class Workloads:
 
     def get(self, actor, workload_id, lock=False):
         row = self.c.execute(
-            "SELECT w.*, a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.id=%s AND w.tenant_id=%s ORDER BY a.ordinal DESC LIMIT 1"
+            "SELECT w.*, a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.id=%s AND w.tenant_id=%s ORDER BY a.ordinal DESC LIMIT 1"
             + (" FOR UPDATE OF w" if lock else ""),
             (workload_id, actor.tenant_id),
         ).fetchone()
@@ -76,13 +98,19 @@ class Workloads:
     def view(row):
         row["execution_mode"] = "fake"
         row["artifact_state"] = "NotRequired"
-        row["settlement"] = "Open"
-        row["wait_reason"] = "FakeComputeNotImplemented" if row["desired"] == "Run" else None
+        row["settlement"] = (
+            "Final"
+            if row["release_state"] == "ReleaseVerified"
+            else "Provisional"
+            if row["phase"] in {"Running", "Stopping"}
+            else "Open"
+        )
+        row["wait_reason"] = row.get("wait_reason")
         return row
 
     def list(self, actor, project_id, limit, after):
         rows = self.c.execute(
-            "SELECT w.*,a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation "
+            "SELECT w.*,a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason "
             "FROM control.workloads w JOIN LATERAL "
             "(SELECT * FROM control.attempts WHERE workload_id=w.id ORDER BY ordinal DESC LIMIT 1) a ON true "
             "WHERE w.tenant_id=%s AND w.project_id=%s"
@@ -92,10 +120,10 @@ class Workloads:
         ).fetchall()
         return [self.view(row) for row in rows]
 
-    def cancel(self, workload_id):
+    def cancel(self, workload_id, reason="Cancelled"):
         row = self.c.execute(
-            "UPDATE control.workloads SET desired='Cancel',generation=generation+1,revision=revision+1 WHERE id=%s RETURNING *",
-            (workload_id,),
+            "UPDATE control.workloads SET desired='Cancel',stop_reason=%s,generation=generation+1,revision=revision+1 WHERE id=%s RETURNING *",
+            (reason, workload_id),
         ).fetchone()
         a = self.c.execute(
             "UPDATE control.attempts SET phase='Stopping' WHERE workload_id=%s AND phase<>'Finished' RETURNING id",
@@ -106,7 +134,8 @@ class Workloads:
 
     def observe(self, workload_id, generation, cancelled):
         current = self.c.execute(
-            "SELECT generation,desired FROM control.workloads WHERE id=%s", (workload_id,)
+            "SELECT generation,desired,stop_reason FROM control.workloads WHERE id=%s",
+            (workload_id,),
         ).fetchone()
         if current["generation"] != generation or (current["desired"] == "Cancel") != cancelled:
             return False
@@ -115,7 +144,9 @@ class Workloads:
             (
                 generation,
                 "Finished" if cancelled else "Preparing",
-                "Cancelled" if cancelled else None,
+                ("TimedOut" if current["stop_reason"] == "TimedOut" else "Cancelled")
+                if cancelled
+                else None,
                 "ReleaseVerified" if cancelled else "NotAllocated",
                 workload_id,
             ),
@@ -127,6 +158,40 @@ class Workloads:
             "UPDATE control.attempts SET health='Unknown',release_state='ReleaseUnknown' WHERE workload_id=%s",
             (workload_id,),
         )
+
+    def waiting(self, workload_id, reason):
+        self.c.execute(
+            "UPDATE control.attempts SET wait_reason=%s WHERE workload_id=%s AND phase<>'Finished'",
+            (reason, workload_id),
+        )
+
+    def held(self, workload_id):
+        self.c.execute(
+            "UPDATE control.attempts SET release_state='Held',wait_reason=NULL WHERE workload_id=%s AND phase<>'Finished'",
+            (workload_id,),
+        )
+
+    def running(self, workload_id):
+        self.c.execute(
+            "UPDATE control.attempts a SET phase=CASE WHEN w.desired='Run' THEN 'Running' ELSE a.phase END,health='Healthy',wait_reason=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s",
+            (workload_id,),
+        )
+
+    def candidates(self, active=False, limit=50):
+        condition = (
+            "EXISTS (SELECT 1 FROM control.reservations r WHERE r.attempt_id=a.id AND r.state<>'Released')"
+            if active
+            else "a.phase='Preparing' AND w.desired='Run' AND NOT EXISTS (SELECT 1 FROM control.reservations r WHERE r.attempt_id=a.id)"
+        )
+        return self.c.execute(
+            "WITH batch AS (SELECT w.id,w.tenant_id,w.submitter_id,a.id AS attempt_id "
+            "FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE "
+            + condition
+            + " ORDER BY a.last_checked_at NULLS FIRST,w.created_at,w.id LIMIT %s FOR UPDATE OF a SKIP LOCKED) "
+            "UPDATE control.attempts a SET last_checked_at=clock_timestamp() FROM batch "
+            "WHERE a.id=batch.attempt_id RETURNING batch.*",
+            (limit,),
+        ).fetchall()
 
 
 class Operations:
@@ -156,7 +221,7 @@ class Operations:
             (Jsonb(response), actor.tenant_id, actor.id, project, action, key, request_hash),
         )
 
-    def create(self, actor, project, workload, attempt, action, generation):
+    def create(self, actor, project, workload, attempt, action, generation, payload=None):
         op = uuid4()
         self.c.execute(
             "INSERT INTO control.operations(id,tenant_id,project_id,workload_id,action,generation) VALUES (%s,%s,%s,%s,%s,%s)",
@@ -174,7 +239,7 @@ class Operations:
                 op,
                 action,
                 generation,
-                Jsonb({"submitter_id": str(actor.id)}),
+                Jsonb({**(payload or {}), "submitter_id": str(actor.id)}),
                 10 if action == "Stop" else 0,
             ),
         )
@@ -189,10 +254,10 @@ class Operations:
             raise Problem("NotFound", 404, "접근 가능한 자원이 없습니다.")
         return row
 
-    def audit(self, actor, project, action, target):
+    def audit(self, actor, project, action, target, detail=None):
         self.c.execute(
-            "INSERT INTO control.audit(id,tenant_id,project_id,actor_id,action,target_id) VALUES (%s,%s,%s,%s,%s,%s)",
-            (uuid4(), actor.tenant_id, project, actor.id, action, target),
+            "INSERT INTO control.audit(id,tenant_id,project_id,actor_id,action,target_id,detail) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+            (uuid4(), actor.tenant_id, project, actor.id, action, target, Jsonb(detail or {})),
         )
 
     def claim(self, lease_seconds):
@@ -247,23 +312,3 @@ class Operations:
             "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
         ).fetchall()
         return len(rows)
-
-
-class Accounting:
-    def __init__(self, conn):
-        self.c = conn
-
-    def usage(self, actor, project_id):
-        row = self.c.execute(
-            "SELECT coalesce(sum(gpu_ms),0) AS gpu_ms FROM control.ledger WHERE tenant_id=%s AND project_id=%s",
-            (actor.tenant_id, project_id),
-        ).fetchone()
-        return {
-            "project_id": str(project_id),
-            "settled_gpu_ms": str(row["gpu_ms"]),
-            "provisional_gpu_ms": "0",
-            "reserved_gpu_units": 0,
-            "execution_mode": "fake",
-            "evidence": "not_allocated",
-            "allocation_supported": False,
-        }
