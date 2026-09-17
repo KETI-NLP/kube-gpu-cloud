@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 
 from gpu_platform.application.credits import CreditService, public
 from gpu_platform.domain.models import Problem
+from gpu_platform.transport.credit_corrections import register_credit_corrections
 from gpu_platform.transport.credit_schemas import (
     BalanceView,
     Binding,
@@ -40,6 +41,10 @@ def register_credits(app, service, run, token, key, encode_cursor, decode_cursor
         ):
             raise Problem("InvalidRevision", 400, "If-Match 형식이 잘못되었습니다.")
         return int(value[1:-1])
+
+    register_credit_corrections(
+        app, service, run, token, key, revision, encode_cursor, decode_cursor
+    )
 
     def reply(model, result):
         value = model.model_validate(result).model_dump(mode="json")

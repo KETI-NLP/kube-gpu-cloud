@@ -3,12 +3,15 @@ import socket
 import subprocess
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
 import httpx
 from conftest import query
 from gpu_platform.adapters.postgres.bootstrap import ALICE, TENANT
+from gpu_platform.domain.credits import utc_month
+from test_credit_corrections import approver
 from test_credit_management import rate_body
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,21 +51,25 @@ def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
     )
     spec = tmp_path / "spec.json"
     spec.write_text(json.dumps({"project_id": h.project}))
-    server = subprocess.Popen(
-        [
-            sys.executable,
-            "-m",
-            "gpu_platform.entrypoints.main",
-            "api",
-            "--config",
-            str(config),
-            "--port",
-            str(port),
-        ],
-        cwd=ROOT,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+
+    def start_server():
+        return subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "gpu_platform.entrypoints.main",
+                "api",
+                "--config",
+                str(config),
+                "--port",
+                str(port),
+            ],
+            cwd=ROOT,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+    server = start_server()
 
     def cli(*args):
         result = subprocess.run(
@@ -85,7 +92,7 @@ def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
         assert result.returncode == 0, result.stderr
         return json.loads(result.stdout)
 
-    try:
+    def wait_ready():
         deadline = time.monotonic() + 10
         while True:
             try:
@@ -95,6 +102,9 @@ def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
                 pass
             assert server.poll() is None and time.monotonic() < deadline
             time.sleep(0.05)
+
+    try:
+        wait_ready()
         assert (
             cli("rates", "publish", version, str(rates), "--revision", "0", "--key", "publish")[
                 "state"
@@ -229,6 +239,67 @@ def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
         worker()
         assert query(h, "SELECT state FROM control.credit_holds")[0]["state"] == "Released"
         assert cli("entries", h.project)["items"][0]["kind"] == "Charge"
+        approver(h)
+        token.write_text(h.operator)
+        source = cli("entries", h.project)["items"][0]
+        correction_file = tmp_path / "correction.json"
+        correction_file.write_text(
+            json.dumps(
+                {
+                    "group_id": source["group_id"],
+                    "direction": "Credit",
+                    "amount_microcredits": "1",
+                    "reason": "CLI financial test",
+                    "evidence_ref": "fixture:cli",
+                    "evidence_sha256": "a" * 64,
+                }
+            )
+        )
+        pending = cli(
+            "correction", "request", str(correction_file), "--revision", "0", "--key", "correction"
+        )
+        server.terminate()
+        server.wait(5)
+        server = start_server()
+        wait_ready()
+        assert cli("correction", "show", pending["id"])["state"] == "Pending"
+        assert cli("correction", "list", h.project)["items"][0]["id"] == pending["id"]
+        token.write_text(h.bob)
+        decided = cli(
+            "correction",
+            "decide",
+            pending["id"],
+            "--decision",
+            "Approved",
+            "--reason",
+            "separate reviewer",
+            "--revision",
+            "1",
+            "--key",
+            "approve",
+        )
+        assert decided["state"] == "Approved"
+        assert (
+            cli(
+                "correction",
+                "decide",
+                pending["id"],
+                "--decision",
+                "Approved",
+                "--reason",
+                "separate reviewer",
+                "--revision",
+                "1",
+                "--key",
+                "approve",
+            )
+            == decided
+        )
+        start = utc_month(datetime.now(UTC))[0].isoformat()
+        report = cli("period", h.project, "--start", start)
+        assert int(report["net_charged_microcredits"]) == int(source["amount_microcredits"]) - 1
+        assert len(cli("allocations", h.project, "--start", start)["items"]) == 1
+        assert cli("entries", h.project)["items"][0]["kind"] == "CreditAdjustment"
     finally:
         server.terminate()
         try:

@@ -195,6 +195,9 @@ class CreditService:
                 exposure_blocked=False,
                 exposure_as_of=None,
                 debt_microcredits=None,
+                prior_debt_microcredits=u.credit_periods.prior_debt(actor.tenant_id, project)
+                if full
+                else None,
             )
             if enabled:
                 exposure = u.credit_execution.balance(actor, project, full)

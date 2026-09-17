@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.12. CR-03 내부 Credit 원자 승인/hold·실행 정산을 구현했다. [집행 계약](credit-execution-contract.md)·[전체 현황](development-progress.md)·[009 upgrade 증거](../evidence/credit-execution-upgrade-2026-09-17.json)를 확인한다. 기반 commit은 `bb7aa34`다. 명시적으로 활성화한 tenant의 새 작업에 적용한다. 이번에는 로컬 DB/API/CLI 시험만 수행했고 cluster/GPU를 실행하지 않았다. 아래 버전별 절은 해당 단계 당시의 증거/한계 이력이다.
+2026-09-17 / v0.13. CR-04a 기간 대조·승인 기반 Credit 금액 정정을 구현했다. [계약](credit-corrections-contract.md)·[전체 현황](development-progress.md)을 확인한다. 기반 commit은 `0f21003`다. CR-04b 미확정 원시 사용량 복원/독립 반환 증거 검증은 남아 있다. 이번에는 로컬 DB/API/CLI 시험만 수행했고 cluster/GPU를 실행하지 않았다. 아래 버전별 절은 해당 단계 당시의 증거/한계 이력이다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **156 passed, 2 dependency deprecation warnings, 187.65초**; CR-03 새 시험14개와 독립 API/CLI/worker 여정 확장 포함 |
+| pytest 전체 | 최종 전체 **169 passed, 2 dependency deprecation warnings, 220.55초**. CR-04a 새 시험13개와 API 재시작을 포함한 독립 API/CLI/worker 여정 확장을 검증했다. 이후 표현 불가능한 기간 종료 입력의422 처리 보완 후 관련13개를 재검증해 모두 통과했다(20.55초). |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 96 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 74개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 101 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 78개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -81,6 +81,28 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 새 [agent 시험](../../tests/test_agent_transport.py) 10개와 기존 [프로세스 시험](../../tests/test_cli_http.py)의 독립 agent variant 1개를 추가했다. [migration 004](../../packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql), [agent journal](../../packages/agent/src/gpu_platform_agent/journal.py), [runtime routing](../../packages/server/src/gpu_platform/adapters/agent_runtime.py), [전송 계약](agent-transport-contract.md)이 구현 경계다. 추가 third-party 의존성 없이 기존 uv.lock을 보존했다.
 
 이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
+
+## v0.13 CR-04a 추가 증거
+
+[정정/기간 시험13개](../../tests/test_credit_corrections.py)를 추가하고 [독립 API/CLI 시험](../../tests/test_credit_cli.py)에 요청 후 API 재시작→다른 관리자 승인→재전송·기간 조회를 연결했다. 새13개는19.95초, 기존 Credit 관련37개는42.20초에 통과했다. 초기 시험 fixture의 잘못된 HTTP 메서드·오류 응답 경로·UTC 입력을 수정한 후 검증했다. 최종 전체 결과는 위 표다.
+
+| 검증 | 결과 |
+|---|---|
+| 승인 원자성 | 같은 요청20동시 승인→결정/posting 각1개; 현재 권한을 확인하고 같은 key 재전송 결과 보존 |
+| 환급/원본 | 두 전체 환급 요청 경합→1성공/1 source 변경 거절. 원본 순비용 초과/0·부적합 금액 거절 |
+| 권한 | 자기 승인 거절, requester 비활성 시 승인 거절, approver 하향 뒤 cached replay403. 타 project404·관리자/manager read 범위·cursor 교차 scope 거절 |
+| 실패 복구 | request/decision 감사 insert 후 오류→요청/결정/posting/admin_commands/audit rollback. 정정 posting DB 오류→503/Pending 유지, 정상 재시도1효과 |
+| 금액·물리 분리 | 승인된1μC 상쇄가 wallet 및 네 scope 비용에 반영. 원시 ledger/priced_usage/rounding group/hold/reservation 원본은 동일 |
+| 기간 채무 | 합성된 과거 월3000000μC 비용은 현재 월 추가 지급으로 해결되지 않음. 별도 승인 상쇄 뒤 과거 gate 해소/현재 지급액만 available 유지 |
+| 만료/정밀도 | FIFO 지급 projection·38자리 추가 비용을 정확한 정수로 처리. 과거 지급700000 중 Unknown hold630000 보존·미사용70000 만료·spendable0 |
+| 불변식 | 요청/결정 DELETE 및 Rejected 결정의 posting INSERT 거절. 미반환 reservation이 생기면 요청/승인 모두 거절 |
+| 대기 진단 | 부족 principal scope/needed/available은 admin만 조회, 일반 응답은null; 승인 뒤 상세 초기화 |
+
+두 실제 로컬 DB를 **009→010 upgrade하고 migration을 재실행**했다. 기존 control/fake_runtime44개 테이블의 행 수·내용 hash와001~009 checksum을 보존했다. attempts.credit_wait_detail 및 credit_postings.correction_id의 새 NULL 필드만 이전 내용 hash 비교에서 제외했다. 신규 정정2개 테이블은 비어 있고 두 DB는 종료했다. 실제 가격/지급/집행/권한/정정은 바꾸지 않았다. [보존 증거](../evidence/credit-corrections-upgrade-2026-09-17.json)를 확인한다.
+
+[010 migration](../../packages/server/src/gpu_platform/adapters/postgres/migrations/010_credit_corrections.sql)과 순비용 view를 추가했고, 원래 가격 exact fraction/Charge·물리 원장·과거 증거는 수정하지 않았다. source API/CLI·OpenAPI를 갱신했고 의존성은 추가하지 않았다. 두 관리자 fixture는 임시 DB에만 생성한다. actual credential/가격/grant/집행/정정은 바꾸지 않는다.
+
+이 시험은 확정 비용의 금액 정정과 projection을 검증한다. 실제 Unknown의 종료 시각 복원/반환 attestation·운영 finance role/OIDC·물리 소비 hard ceiling·운영 복원/부하는 아직 없다. 따라서 CR-04a 완료이며 CR-04b와 CR-05가 남는다. 금액 정정 capability만 켜고 원시 자원시간 정정 capability는false다.
 
 ## v0.12 CR-03 추가 증거
 

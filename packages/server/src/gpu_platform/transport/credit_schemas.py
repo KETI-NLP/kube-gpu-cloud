@@ -127,6 +127,7 @@ class BalanceView(BaseModel):
     exposure_blocked: bool = False
     exposure_as_of: datetime | None = None
     debt_microcredits: str | None = None
+    prior_debt_microcredits: str | None = None
     unpriced_segments: int
     open_intervals: int
     enforced: bool
@@ -135,7 +136,9 @@ class BalanceView(BaseModel):
 
 class EntryView(BaseModel):
     id: UUID
-    kind: Literal["Grant", "Charge"]
+    kind: Literal["Grant", "Charge", "DebitAdjustment", "CreditAdjustment"]
+    group_id: UUID | None
+    correction_id: UUID | None
     amount_microcredits: str
     created_at: datetime
     workload_id: UUID | None
@@ -171,3 +174,75 @@ class EnforcementView(BaseModel):
     enabled: bool
     revision: int
     enabled_at: datetime | None
+
+
+class CorrectionRequest(Reason):
+    group_id: UUID
+    direction: Literal["Debit", "Credit"]
+    amount_microcredits: PositiveAmount
+    evidence_ref: str = Field(min_length=1, max_length=500, pattern=r"\S")
+    evidence_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class CorrectionDecision(Reason):
+    decision: Literal["Approved", "Rejected"]
+
+
+class CorrectionView(BaseModel):
+    id: UUID
+    project_id: UUID
+    group_id: UUID
+    requester_id: UUID
+    direction: Literal["Debit", "Credit"]
+    amount_microcredits: str
+    source_charged: str
+    source_net: str
+    source_corrections: int
+    reason: str
+    evidence_ref: str
+    evidence_sha256: str
+    created_at: datetime
+    state: Literal["Pending", "Approved", "Rejected"]
+    revision: int
+    decider_id: UUID | None
+    decision_reason: str | None
+    decided_at: datetime | None
+
+
+class CorrectionPage(BaseModel):
+    items: list[CorrectionView]
+    next_cursor: str | None
+
+
+class PeriodView(BaseModel):
+    project_id: UUID
+    period_id: UUID | None
+    period_start: datetime
+    period_end: datetime
+    as_of: datetime
+    expired: bool
+    granted_microcredits: str
+    net_charged_microcredits: str
+    exposure_microcredits: str
+    debt_microcredits: str
+    unfunded_exposure_microcredits: str
+    expired_unused_microcredits: str
+    unreserved_microcredits: str
+
+
+class GrantAllocationView(BaseModel):
+    id: UUID
+    created_at: datetime
+    valid_from: datetime
+    expires_at: datetime
+    amount_microcredits: str
+    consumed_microcredits: str
+    reserved_microcredits: str
+    expired_unused_microcredits: str
+    unreserved_microcredits: str
+    as_of: datetime
+
+
+class GrantAllocationPage(BaseModel):
+    items: list[GrantAllocationView]
+    next_cursor: str | None

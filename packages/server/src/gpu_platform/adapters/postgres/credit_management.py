@@ -186,7 +186,7 @@ class CreditManagement:
             (SELECT id FROM control.billing_accounts WHERE tenant_id=%(tenant)s AND project_id=%(project)s) AS account_id,
             coalesce((SELECT c.revision FROM control.credit_account_controls c JOIN control.billing_accounts a ON a.id=c.account_id WHERE a.tenant_id=%(tenant)s AND a.project_id=%(project)s),0) AS revision,
             (SELECT coalesce(sum(amount_microcredits),0) FROM control.credit_grants WHERE tenant_id=%(tenant)s AND project_id=%(project)s AND valid_from<=transaction_timestamp() AND expires_at>transaction_timestamp()) AS granted,
-            (SELECT coalesce(sum(p.amount_microcredits),0) FROM control.credit_postings p JOIN control.credit_rounding_groups g ON g.id=p.group_id
+            (SELECT coalesce(sum(p.cost_microcredits),0) FROM control.credit_costs p JOIN control.credit_rounding_groups g ON g.id=p.group_id
                 JOIN control.credit_snapshots s ON s.workload_id=g.workload_id JOIN control.credit_periods t ON t.id=g.period_id
                 WHERE p.tenant_id=%(tenant)s AND p.project_id=%(project)s AND t.starts_at=%(start)s AND (%(full)s OR s.principal_id=%(actor)s)) AS charged,
             (SELECT count(*) FROM control.ledger l JOIN control.attempts a ON a.id=l.attempt_id JOIN control.workloads w ON w.id=a.workload_id
@@ -225,7 +225,7 @@ class CreditManagement:
 
     def entries(self, actor, project, full, limit, after):
         return self.c.execute(
-            """SELECT p.id,p.kind,p.amount_microcredits,p.created_at,g.workload_id,g.version_id,
+            """SELECT p.id,p.kind,p.amount_microcredits,p.created_at,p.group_id,p.correction_id,g.workload_id,g.version_id,
             coalesce(t.starts_at,gt.starts_at) AS period_start,cr.reason
             FROM control.credit_postings p LEFT JOIN control.credit_rounding_groups g ON g.id=p.group_id
             LEFT JOIN control.credit_snapshots s ON s.workload_id=g.workload_id

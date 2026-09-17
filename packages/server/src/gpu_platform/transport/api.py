@@ -222,6 +222,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
             "period_budget": enabled,
             "credit_admission_supported": True,
             "physical_spending_ceiling": False,
+            "credit_corrections": True,
         }
 
     @app.get("/api/v1/projects")

@@ -18,6 +18,7 @@ class Problem(Exception):
     status: int
     message: str
     retryable: bool = False
+    details: dict | None = None
 
     def __str__(self) -> str:
         return self.code

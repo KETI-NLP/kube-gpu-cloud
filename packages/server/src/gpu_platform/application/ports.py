@@ -4,8 +4,10 @@ from gpu_platform.domain.models import Delivery, RuntimeResult
 from gpu_platform.modules.accounting.ports import AccountingRepository
 from gpu_platform.modules.agents.ports import AgentRepository
 from gpu_platform.modules.credits.ports import (
+    CreditCorrectionsRepository,
     CreditExecutionRepository,
     CreditManagementRepository,
+    CreditPeriodsRepository,
     CreditRepository,
 )
 from gpu_platform.modules.identity.ports import IdentityRepository
@@ -20,6 +22,8 @@ class UnitOfWork(Protocol):
     workloads: WorkloadRepository
     operations: OperationsRepository
     accounting: AccountingRepository
+    credit_corrections: CreditCorrectionsRepository
+    credit_periods: CreditPeriodsRepository
     credit_execution: CreditExecutionRepository
     credits: CreditRepository
     credit_management: CreditManagementRepository

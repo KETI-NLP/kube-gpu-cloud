@@ -1,6 +1,6 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
-2026-09-17. v0.12: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 정정/운영 gate 및 전체 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. v0.9에서 T-08d-1의 중앙 worker 격리와 T-08d-2의 조사 이력/API를 구현했다. v0.10에서 CR-01 불변 가격·계정/UTC 기간·소속 snapshot·정수 계산/원장 기반을 구현했다. v0.11에서 CR-02 지급·budget·가격/quote·조회 API/CLI를 구현했다. v0.12에서 CR-03 tenant opt-in·quota/Credit 원자 승인/hold·실행 정산을 구현했다. CR-04 기간·채무 해결/회계 정정과 잔여 장애/운영 gate가 남았다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
+2026-09-17. v0.13: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 정정/운영 gate 및 전체 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. v0.9에서 T-08d-1의 중앙 worker 격리와 T-08d-2의 조사 이력/API를 구현했다. v0.10에서 CR-01 불변 가격·계정/UTC 기간·소속 snapshot·정수 계산/원장 기반을 구현했다. v0.11에서 CR-02 지급·budget·가격/quote·조회 API/CLI를 구현했다. v0.12에서 CR-03 tenant opt-in·quota/Credit 원자 승인/hold·실행 정산을 구현했다. v0.13에서 CR-04a 기간/만료·승인 기반 금액 정정을 구현했다. CR-04b 미확정 원시 사용량/독립 반환 증거와 잔여 장애/운영 gate가 남았다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
 
 ## M1 시작 티켓
 
@@ -95,3 +95,9 @@ T-02/04/05/09의 추가 완료 기준은 [트랜잭션 사례 C-01~12](transacti
 [CR-03](credit-execution-contract.md)의009 migration·명시 tenant 활성화·quota+Credit 원자 hold/Authorize·정산/반환을 구현했다. 50동시 승인·다중 project 개인 예산·alias·cap/team 변경·정산 실패 rollback·Unknown/기한 경과·과거 월 채무와 독립 API/CLI/worker를 포함해 전체156개 시험이 통과했다. 두 기존 DB의008→009 보존/재실행도 확인했다.
 
 다음 CR-04는 grant별 사용 배분/만료·기간 초과 채무의 승인된 해결·누락 사용량 및 상쇄 정정과 requester/approver 분리다. 수용 기준은 중복 환급 방지, 만료/재시작/월 경계에서도 hold 보존, 현재 권한/멱등성/감사 원자성, 승인된 정정 전 과거 채무 gate 유지다. 부족 budget scope/needed/available 대기 DTO도 보강한다. 물리 반환 없는 금액 정정이 quota 해제를 허용하지 않도록 분리한다. 실제 Unknown250m/256Mi는 증거 없이 해제하지 않는다.
+
+## v0.13 CR-04a 완료와 CR-04b 검증 기준
+
+[기간/금액 정정 계약](credit-corrections-contract.md)의010 migration·요청/결정 append-only·서로 다른 관리자 승인·원래 기간/소속 예산의 순금액 반영·FIFO/만료 projection·admin 전용 예산 부족 상세를 구현했다. CR-04 전체 완료는 아니다. 다음 CR-04b는 독립 반환 증거의 출처/서명/UID·epoch 검증과 미확정 원시 사용량 복원을 설계·구현한다. 증거 없는 사건은 그대로 Open/Unknown이며 승인 메모·금액 정정·namespace 삭제로 physical quota를 반환하지 않는다.
+
+수용 기준: 불완전/모순/재전송/다른 attempt 증거는 거절, 모든 할당의 종료 증거 전에는 hold/quota 유지, 실제 사용량→가격화→원장/해제의 원자성 및 재시작, 원본 증거와 정정 이력 불변, 별도 요청/검증·승인 주체의 현재 권한 확인. 기존 CPU 실패의 종료 시각을 복구할 자료가 없으면 그 사건의 최종 정산은 진행하지 않는다. CR-05 운영 gate와 단일 GPU/멀티노드 목표를 유지한다.

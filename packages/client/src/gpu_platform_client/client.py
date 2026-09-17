@@ -270,3 +270,41 @@ class Client:
             json={"reason": reason},
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
+
+    def request_credit_correction(self, values, revision, key):
+        return self.request(
+            "POST",
+            "/api/v1/credit/corrections",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def decide_credit_correction(self, correction, values, revision, key):
+        return self.request(
+            "POST",
+            f"/api/v1/credit/corrections/{correction}:decide",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def credit_correction(self, correction):
+        return self.request("GET", f"/api/v1/credit/corrections/{correction}")
+
+    def credit_corrections(self, project, limit=50, cursor=None):
+        params = {"project_id": project, "limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        return self.request("GET", "/api/v1/credit/corrections", params=params)
+
+    def credit_period(self, project, period_start):
+        return self.request(
+            "GET",
+            "/api/v1/credit/periods",
+            params={"project_id": project, "period_start": period_start},
+        )
+
+    def credit_allocations(self, project, period_start, limit=50, cursor=None):
+        params = {"project_id": project, "period_start": period_start, "limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        return self.request("GET", "/api/v1/credit/grant-allocations", params=params)

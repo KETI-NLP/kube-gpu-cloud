@@ -28,7 +28,13 @@ class Scheduler:
                 actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
                 w = u.workloads.get(actor, candidate["id"], lock=True)
                 if w["phase"] == "Preparing" and w["release_state"] == "NotAllocated":
-                    u.workloads.waiting(w["id"], error.code)
+                    u.workloads.waiting(
+                        w["id"],
+                        error.code,
+                        {**error.details, "as_of": u.credit_management.now().isoformat()}
+                        if error.details
+                        else None,
+                    )
                     u.commit()
             return False
 
@@ -172,5 +178,11 @@ class Scheduler:
                 with self.uow() as u:
                     actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
                     w = u.workloads.get(actor, candidate["id"], lock=True)
-                    u.workloads.waiting(w["id"], error.code)
+                    u.workloads.waiting(
+                        w["id"],
+                        error.code,
+                        {**error.details, "as_of": u.credit_management.now().isoformat()}
+                        if error.details
+                        else None,
+                    )
                     u.commit()

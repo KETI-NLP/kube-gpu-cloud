@@ -1,12 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송, 관측 오류 격리와 미확정 사용량 조사 API/CLI, 내부 Credit 가격·지급·예산 설정/견적·조회와 명시적으로 활성화한 tenant의 원자 예산 예약·정산.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송, 관측 오류 격리와 미확정 사용량 조사 API/CLI, 내부 Credit 가격·지급·예산 설정/견적·조회와 명시적으로 활성화한 tenant의 원자 예산 예약·정산, 기간별 지급/만료 대조와 두 관리자 승인 기반 금액 정정.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
 - quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 권한 계약: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
 - agent 계약: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
-- 이번 단계: [v0.12 Credit 원자 승인·정산](docs/design/credit-execution-contract.md) · [v0.11 Credit 관리 API/CLI](docs/design/credit-management-contract.md) · [v0.10 Credit 가격·저장 기반](docs/design/credit-foundation-contract.md) · [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
+- 이번 단계: [v0.13 Credit 기간·금액 정정](docs/design/credit-corrections-contract.md) · [v0.12 Credit 원자 승인·정산](docs/design/credit-execution-contract.md) · [v0.11 Credit 관리 API/CLI](docs/design/credit-management-contract.md) · [v0.10 Credit 가격·저장 기반](docs/design/credit-foundation-contract.md) · [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
 - 실제 cluster 이력: [v0.8 CPU 검증](docs/design/cpu-cluster-validation.md) · [CPU Job 계약](docs/design/cpu-job-contract.md)
 - 전체 진행 현황: [기능별 구현·테스트와 남은 범위](docs/design/development-progress.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
@@ -72,7 +72,7 @@ quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로
   --revision 1 --key quota-001 --reason "local policy adjustment"
 ```
 
-cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 009까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 010까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
 
 ## 권한 관리·감사·진단
 
@@ -160,9 +160,9 @@ pytest는 임시 PostgreSQL database/Unix socket과 loopback HTTP 서버를 만�
 .venv/bin/gpuctl --token-file .local/operator.token investigation review WORKLOAD_ID --kind EvidenceUnavailable --reason "Pod 종료 시각 유실" --revision 1 --key investigation-review-001
 ```
 
-위 ID는 실제 접근 가능한 project/Unknown workload 값으로 바꾼다. review revision은 show 결과를 사용한다. 자료를 남기는 RecordEvidence에는 `--evidence-ref`와 `--evidence-sha256`도 필요하다. review는 quota 반환·종료 시각 확정·원장 정정이 아니다. 운영자 권한·현재 객체 접근·멱등성·If-Match를 검사한다. 기존 DB는 API/worker 중지 후 init의009 migration까지 적용한다.
+위 ID는 실제 접근 가능한 project/Unknown workload 값으로 바꾼다. review revision은 show 결과를 사용한다. 자료를 남기는 RecordEvidence에는 `--evidence-ref`와 `--evidence-sha256`도 필요하다. review는 quota 반환·종료 시각 확정·원장 정정이 아니다. 운영자 권한·현재 객체 접근·멱등성·If-Match를 검사한다. 기존 DB는 API/worker 중지 후 init의010 migration까지 적용한다.
 
-[Credit 설계](docs/design/credit-budget.md)는 사용자 요청에 따라 **내부 사용 예산**으로 확정했다. 자원별 차감률, 사용자·팀·project 기간 한도, 원자 예산 예약과 실제 사용 정산, 미확정 예약 보존을 정의한다. CR-01 가격/원장 기반, CR-02 관리 API/CLI, CR-03 quota와 원자 예산 예약·정산을 구현했다. `credit_management=true`, `credit_admission_supported=true`이며 `credit_budget/period_budget`은 현재 tenant의 명시적 활성화 여부를 표시한다. 기본값은 비활성이다. `physical_spending_ceiling=false`, `manual_accounting_adjustments=false`다. 연구자는 본인, project manager/운영자는 허용된 project 계정 정보를 조회한다. 활성화 뒤에는 held/provisional을 표시하고, manager/운영자에게 예약을 제외한 available을 제공한다. 미확정 반환·예약 기한 경과·해결 전 과거 월 채무가 있으면 available=null로 신규 승인을 보류한다. 다음은 CR-04 만료·기간/채무·정정 절차다.
+[Credit 설계](docs/design/credit-budget.md)는 사용자 요청에 따라 **내부 사용 예산**으로 확정했다. 자원별 차감률, 사용자·팀·project 기간 한도, 원자 예산 예약과 실제 사용 정산, 미확정 예약 보존을 정의한다. CR-01 가격/원장 기반, CR-02 관리 API/CLI, CR-03 quota와 원자 예산 예약·정산을 구현했다. `credit_management=true`, `credit_admission_supported=true`이며 `credit_budget/period_budget`은 현재 tenant의 명시적 활성화 여부를 표시한다. 기본값은 비활성이다. `physical_spending_ceiling=false`, `manual_accounting_adjustments=false`다. 연구자는 본인, project manager/운영자는 허용된 project 계정 정보를 조회한다. 활성화 뒤에는 held/provisional을 표시하고, manager/운영자에게 예약을 제외한 available을 제공한다. 미확정 반환·예약 기한 경과·해결 전 과거 월 채무가 있으면 available=null로 신규 승인을 보류한다. CR-04a 기간·만료·승인 기반 금액 정정을 연결했으며 `credit_corrections=true`다. 다음 CR-04b는 미확정 원시 사용량과 독립 반환 증거 대조다.
 
 
 ```bash
@@ -184,3 +184,18 @@ pytest는 임시 PostgreSQL database/Unix socket과 loopback HTTP 서버를 만�
 ```
 
 상세 전환·실패 복구·잔액 의미는 [CR-03 계약](docs/design/credit-execution-contract.md)을 따른다. 기존 실제 CPU 실패의 Unknown 예약을 이 명령으로 해제할 수 없다.
+
+## 기간 대조와 승인 기반 Credit 정정
+
+project manager/정책 관리자는 `credit period PROJECT_ID --start 2026-09-01T00:00:00Z`와 `credit allocations PROJECT_ID --start 2026-09-01T00:00:00Z`로 기간 순비용·채무와 지급별 소비/예약/만료 projection을 조회한다. `--start`는 확인할 실제 UTC 월 시작으로 바꾼다. 만료한 지급은 이월되지 않으며 미확정 hold는 계속 보존한다.
+
+`credit entries PROJECT_ID`의 group_id로 정정 JSON을 작성한다. direction은 Debit(추가 비용) 또는 Credit(상쇄), amount_microcredits는 양의 정수 문자열이고 reason/evidence_ref/evidence_sha256을 포함한다. 가격화·반환이 끝난 작업만 대상으로 한다. 요청자와 다른 현재 정책 관리자가 승인해야 한다.
+
+```bash
+.venv/bin/gpuctl --token-file REQUESTER_TOKEN_FILE credit correction request correction.json --revision 0 --key correction-001
+.venv/bin/gpuctl --token-file REVIEWER_TOKEN_FILE credit correction show CORRECTION_ID
+.venv/bin/gpuctl --token-file REVIEWER_TOKEN_FILE credit correction decide CORRECTION_ID \
+  --decision Approved --reason "증빙 대조 완료" --revision 1 --key approval-001
+```
+
+반려는 `--decision Rejected`다. 요청·결정·원장은 삭제/덮어쓰지 않는다. 정정액은 원래 기간/소속의 예산에 반영하고 실제 GPU 사용량·물리 예약을 바꾸지 않는다. 로컬 실제 DB의 관리자 추가/역할 변경이나 정정은 실행하지 않았다. [CR-04a 계약](docs/design/credit-corrections-contract.md)에 API·검증 경계를 기록했다.

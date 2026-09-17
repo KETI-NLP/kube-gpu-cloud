@@ -59,12 +59,13 @@ class CreditExecution:
             "SELECT 1 FROM control.credit_holds WHERE tenant_id=%s AND state<>'Released' AND (state='Unknown' OR valid_until<=clock_timestamp()) LIMIT 1",
             (tenant,),
         ).fetchone()
-        # Until CR-04 supplies approved cross-period corrections, never silently forgive old debt.
+        # Approved corrections affect the original period; a new month never forgives old debt.
         debt = self.c.execute(
             """SELECT 1 FROM control.credit_rounding_groups g
             JOIN control.credit_periods t ON t.id=g.period_id JOIN control.workloads w ON w.id=g.workload_id
+            JOIN control.credit_costs costs ON costs.group_id=g.id
             WHERE g.tenant_id=%s AND w.credit_enforced AND t.ends_at<=clock_timestamp()
-            GROUP BY g.account_id,g.period_id HAVING sum(g.posted_microcredits)>
+            GROUP BY g.account_id,g.period_id HAVING sum(costs.cost_microcredits)>
             (SELECT coalesce(sum(c.amount_microcredits),0) FROM control.credit_grants c WHERE c.account_id=g.account_id AND c.period_id=g.period_id) LIMIT 1""",
             (tenant,),
         ).fetchone()
@@ -135,7 +136,7 @@ class CreditExecution:
         }[scope]
         return int(
             self.c.execute(
-                f"""SELECT coalesce(sum(p.amount_microcredits),0) AS n FROM control.credit_postings p
+                f"""SELECT coalesce(sum(p.cost_microcredits),0) AS n FROM control.credit_costs p
             JOIN control.credit_rounding_groups g ON g.id=p.group_id JOIN control.credit_periods t ON t.id=g.period_id
             JOIN control.credit_snapshots s ON s.workload_id=g.workload_id WHERE p.tenant_id=%s AND t.starts_at=%s AND {field}=%s""",
                 (tenant, start, target),
@@ -173,11 +174,20 @@ class CreditExecution:
                 (account, period),
             ).fetchone()["n"]
         )
-        if (
+        available = (
             grants - self.charges(actor.tenant_id, plan["start"], "account", account) - exposure
-            < plan["needed"]
-        ):
-            raise Problem("CreditInsufficient", 409, "Project Credit 잔액이 부족합니다.")
+        )
+        if available < plan["needed"]:
+            raise Problem(
+                "CreditInsufficient",
+                409,
+                "Project Credit 잔액이 부족합니다.",
+                details={
+                    "scope": "account",
+                    "needed_microcredits": str(plan["needed"]),
+                    "available_microcredits": str(max(0, available)),
+                },
+            )
         revisions = {}
         for p in plan["policies"]:
             self.c.execute(
@@ -207,7 +217,18 @@ class CreditExecution:
             )
             spent = self.charges(actor.tenant_id, plan["start"], p["scope_type"], p["scope_id"])
             if int(bucket["limit_microcredits"]) - spent - held < plan["needed"]:
-                raise Problem("BudgetExceeded", 409, p["scope_type"] + " 예산이 부족합니다.")
+                raise Problem(
+                    "BudgetExceeded",
+                    409,
+                    p["scope_type"] + " 예산이 부족합니다.",
+                    details={
+                        "scope": p["scope_type"],
+                        "needed_microcredits": str(plan["needed"]),
+                        "available_microcredits": str(
+                            max(0, int(bucket["limit_microcredits"]) - spent - held)
+                        ),
+                    },
+                )
             revisions[str(p["id"])] = p["revision"]
         self.c.execute(
             """INSERT INTO control.credit_holds(id,tenant_id,project_id,workload_id,attempt_id,account_id,period_id,state,initial_microcredits,unconsumed_microcredits,binding_revision,budget_snapshot,valid_until)

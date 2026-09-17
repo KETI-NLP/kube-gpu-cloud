@@ -27,7 +27,7 @@ class Workloads:
 
     def get(self, actor, workload_id, lock=False):
         row = self.c.execute(
-            "SELECT w.*, a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.id=%s AND w.tenant_id=%s ORDER BY a.ordinal DESC LIMIT 1"
+            "SELECT w.*, a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason,a.credit_wait_detail FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.id=%s AND w.tenant_id=%s ORDER BY a.ordinal DESC LIMIT 1"
             + (" FOR UPDATE OF w" if lock else ""),
             (workload_id, actor.tenant_id),
         ).fetchone()
@@ -51,7 +51,7 @@ class Workloads:
 
     def list(self, actor, project_id, limit, after):
         rows = self.c.execute(
-            "SELECT w.*,a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason "
+            "SELECT w.*,a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason,a.credit_wait_detail "
             "FROM control.workloads w JOIN LATERAL "
             "(SELECT * FROM control.attempts WHERE workload_id=w.id ORDER BY ordinal DESC LIMIT 1) a ON true "
             "WHERE w.tenant_id=%s AND w.project_id=%s"
@@ -67,7 +67,7 @@ class Workloads:
             (reason, workload_id),
         ).fetchone()
         a = self.c.execute(
-            "UPDATE control.attempts SET phase='Stopping' WHERE workload_id=%s AND phase<>'Finished' RETURNING id",
+            "UPDATE control.attempts SET phase='Stopping',wait_reason=NULL,credit_wait_detail=NULL WHERE workload_id=%s AND phase<>'Finished' RETURNING id",
             (workload_id,),
         ).fetchone()
         row["attempt_id"] = a["id"]
@@ -81,7 +81,7 @@ class Workloads:
         if current["generation"] != generation or (current["desired"] == "Cancel") != cancelled:
             return False
         self.c.execute(
-            "UPDATE control.attempts SET health='Healthy',wait_reason=NULL,observed_generation=%s,phase=%s,outcome=%s,release_state=%s WHERE workload_id=%s",
+            "UPDATE control.attempts SET health='Healthy',wait_reason=NULL,credit_wait_detail=NULL,observed_generation=%s,phase=%s,outcome=%s,release_state=%s WHERE workload_id=%s",
             (
                 generation,
                 "Finished" if cancelled else "Preparing",
@@ -97,7 +97,7 @@ class Workloads:
     def finish(self, workload_id, generation, outcome):
         return (
             self.c.execute(
-                "UPDATE control.attempts a SET phase='Finished',outcome=%s,health='Healthy',release_state='ReleaseVerified',observed_generation=%s,wait_reason=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s AND w.desired='Run' AND w.generation=%s RETURNING a.id",
+                "UPDATE control.attempts a SET phase='Finished',outcome=%s,health='Healthy',release_state='ReleaseVerified',observed_generation=%s,wait_reason=NULL,credit_wait_detail=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s AND w.desired='Run' AND w.generation=%s RETURNING a.id",
                 (outcome, generation, workload_id, generation),
             ).fetchone()
             is not None
@@ -109,21 +109,21 @@ class Workloads:
             (workload_id,),
         )
 
-    def waiting(self, workload_id, reason):
+    def waiting(self, workload_id, reason, details=None):
         self.c.execute(
-            "UPDATE control.attempts SET wait_reason=%s WHERE workload_id=%s AND phase<>'Finished'",
-            (reason, workload_id),
+            "UPDATE control.attempts SET wait_reason=%s,credit_wait_detail=%s WHERE workload_id=%s AND phase<>'Finished'",
+            (reason, Jsonb(details) if details else None, workload_id),
         )
 
     def held(self, workload_id):
         self.c.execute(
-            "UPDATE control.attempts SET release_state='Held',wait_reason=NULL WHERE workload_id=%s AND phase<>'Finished'",
+            "UPDATE control.attempts SET release_state='Held',wait_reason=NULL,credit_wait_detail=NULL WHERE workload_id=%s AND phase<>'Finished'",
             (workload_id,),
         )
 
     def running(self, workload_id):
         self.c.execute(
-            "UPDATE control.attempts a SET phase=CASE WHEN w.desired='Run' THEN 'Running' ELSE a.phase END,release_state=CASE WHEN w.desired='Run' THEN 'Held' ELSE a.release_state END,health='Healthy',wait_reason=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s",
+            "UPDATE control.attempts a SET phase=CASE WHEN w.desired='Run' THEN 'Running' ELSE a.phase END,release_state=CASE WHEN w.desired='Run' THEN 'Held' ELSE a.release_state END,health='Healthy',wait_reason=NULL,credit_wait_detail=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s",
             (workload_id,),
         )
 

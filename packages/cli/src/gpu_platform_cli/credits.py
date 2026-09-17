@@ -119,3 +119,60 @@ def register_credit_cli(app, connection, emit):
     ):
         with connection(ctx) as client:
             emit(client.enable_credit_enforcement(reason, revision, key))
+
+    corrections = typer.Typer(no_args_is_help=True)
+    credit.add_typer(corrections, name="correction")
+
+    @corrections.command("request")
+    def correction_request(
+        ctx: typer.Context,
+        file: Path,
+        key: str = typer.Option(...),
+        revision: int = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(client.request_credit_correction(json.loads(file.read_text()), revision, key))
+
+    @corrections.command("decide")
+    def correction_decide(
+        ctx: typer.Context,
+        correction: str,
+        decision: str = typer.Option(...),
+        reason: str = typer.Option(...),
+        key: str = typer.Option(...),
+        revision: int = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.decide_credit_correction(
+                    correction, {"decision": decision, "reason": reason}, revision, key
+                )
+            )
+
+    @corrections.command("show")
+    def correction_show(ctx: typer.Context, correction: str):
+        with connection(ctx) as client:
+            emit(client.credit_correction(correction))
+
+    @corrections.command("list")
+    def correction_list(
+        ctx: typer.Context, project: str, limit: int = 50, cursor: str | None = None
+    ):
+        with connection(ctx) as client:
+            emit(client.credit_corrections(project, limit, cursor))
+
+    @credit.command("period")
+    def period(ctx: typer.Context, project: str, start: str = typer.Option(...)):
+        with connection(ctx) as client:
+            emit(client.credit_period(project, start))
+
+    @credit.command("allocations")
+    def allocations(
+        ctx: typer.Context,
+        project: str,
+        start: str = typer.Option(...),
+        limit: int = 50,
+        cursor: str | None = None,
+    ):
+        with connection(ctx) as client:
+            emit(client.credit_allocations(project, start, limit, cursor))
