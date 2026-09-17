@@ -1,12 +1,10 @@
-# 공용 GPU 플랫폼 상세 설계 v0.13
+# 공용 GPU 플랫폼 상세 설계 — v0.16
 
-최신 검증: [v0.15 실제 GPU·Credit·독립 복구](gpu-cluster-validation.md). 기반 구현: [v0.14 독립 증거 복구·회계 대조·GPU 실행 기반](release-recovery-and-gpu-contract.md). [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다.
-
-
-2026-09-17. 현재는 내부 Credit 가격 기반(CR-01)·관리 API/CLI(CR-02)·원자 예산 승인/정산(CR-03)·기간/승인 기반 금액 정정(CR-04a)과 관측 격리·조사 API/CLI까지 구현했다. 실제 CPU 검증은 v0.8 기록에 보존하며 GPU/멀티노드·미확정 원시 사용량/독립 반환 증거(CR-04b)·운영 gate는 후속이다. [현재 상태](status.md) → [Credit 설계](credit-budget.md) → [CR-04a 계약](credit-corrections-contract.md) → [CR-03 계약](credit-execution-contract.md) → [CR-01 계약](credit-foundation-contract.md) → [개발 증거](development-evidence.md)를 먼저 읽는다.
+2026-09-17. 최신 단계는 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)이다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.16 멀티노드 학습](multinode-training-contract.md) | 혼합 아키텍처2-rank DDP·전체 반환·부분 실패·Credit·환경/검증 기준 |
 | [전체 개발 현황](development-progress.md) | 기능별 실제 구현·검증·미완료, 전체 완료율을 임의 환산하지 않음 |
 | [v0.13 Credit 기간·금액 정정](credit-corrections-contract.md) | FIFO 지급 projection·만료/채무·요청/승인 분리·정정 원장·CR-04b 경계 |
 | [v0.12 Credit 원자 집행](credit-execution-contract.md) | tenant opt-in·quota+hold·정산/Unknown·기존 DB 전환·CR-04 경계 |

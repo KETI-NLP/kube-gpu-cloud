@@ -49,6 +49,7 @@ def initialize(directory: Path, backend="local-simulated"):
         "local-simulated",
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
+        "kubernetes-ddp-experimental",
     }:
         raise ProtocolError("unsupported backend")
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)

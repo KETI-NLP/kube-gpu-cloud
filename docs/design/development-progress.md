@@ -1,6 +1,6 @@
-# 전체 개발·테스트 진행 현황 — v0.15
+# 전체 개발·테스트 진행 현황 — v0.16
 
-2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 개발용 제어 계층과 제한된 실제 CPU/GPU·Credit·독립 복구 검증을 갖춘 단계이며, 멀티노드 학습·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
+2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·단일 노드 독립 복구 검증을 갖춘 단계다. 범용 학습·checkpoint·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
 전체268행 요구사항은 기능·비기능·수용 시험·설계 검토를 함께 포함하고 가중치도 없다. 같은 기능을 여러 행에서 다루므로 테스트 수나 문서 행 수로 전체 완료율을 계산하면 중복된다. 확정한 전체 퍼센트 대신 아래 실제 기능/증거와 남은 gate를 사용한다. 모의 runtime 통과를 실제 GPU 통과로 계산하지 않는다.
 
@@ -12,7 +12,7 @@
 | 자원 quota·시간·회계 | 계층 GPU/CPU/RAM quota,50동시승인, allocation 원장·월 경계, Unknown 보존, 조사 API, 독립 서명 증거·별도 승인 복구, 읽기 전용 회계 대조 | 독립 deadline·강제 반환·운영 정정·실제 GPU 물리 증거 | 부분 구현 |
 | 실제 CPU 실행 | 지정 cluster에서5 Job 시험; 정상 완료·취소·create 응답 유실 회복; 시험 자원 정리 | node/API 단절·격리망 강제·image 실패·전체 장애 gate | 제한된 실제 검증 |
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
-| 실제 GPU·멀티노드 학습 | 지정 TITAN RTX에서8 GPU Job, CUDA·취소·Pod 실패·agent 프로세스 crash·Credit·독립 복구, 자원 정리 | 실제2노드 학습·부분 실패/재개·heterogeneous image/collective 검증 | 단일 GPU 제한 검증 통과 |
+| 실제 GPU·멀티노드 학습 | 기존8 GPU Job에 더해 TITAN RTX+GB10의5 DDP group/10 GPU Job,3-step gradient/weight 동기화, 취소·rank 실패·agent crash·Credit 대조·정리 | 범용 template/데이터·checkpoint·전체 rank 독립 복구·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | SDK 진행 값 타입, 진단에서 ETA unknown 명시 | 보고 전송/순서·ETA 검증·완전 checkpoint/restore | 타입 기반만 구현 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
 | 사용자 kubeconfig | AccessLease/gateway·권한·만료/회수 설계 | 제한 credential 발급·API/CLI·우회 방지/실제 권한 검증 | 미구현 |
@@ -23,14 +23,12 @@ Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라�
 
 ## 검증 수준
 
-v0.15 전체 **239개 통과**(287.49초, 기존 의존성 경고2개). 기존216개에 실제 Kubernetes Quantity 표기와 고정20초 대기 옵션의 회귀23개를 추가했다. ruff116파일/mypy87 source·OpenAPI·원본11 checksum·요구268행과6개 wheel 빌드도 통과했다. [개발 검증 기록](development-evidence.md)에 자세히 기록한다.
+v0.16 신규 DDP/로그 회귀24개를 추가했다. 전체 실행과 최종 변경 재검증의 정확한 수·시간은 [개발 검증 기록](development-evidence.md)을 따른다. ruff/mypy·OpenAPI·6 wheel·원본11 checksum·요구268행 검사를 유지한다. 시험 수는 기능 완료율이 아니다.
 
-[실제 GPU 보고서](gpu-cluster-validation.md)의8개 GPU Job에는 최초 결함/주입 전제 오류의 재개2건도 포함한다. 이를 별도의 성공적인 정상/실패 시험으로 부풀리지 않았다. 확인한 실제 할당은53초이며 내부 시험 가격53,000μC와 원시 ledger/hold가 일치한다. 실행 중 취소는exit137, 실제 Pod 실패는플랫폼Failed, agent POST 직후 프로세스 crash는동일Job UID 복구, 독립 SA 증거·다른 관리자 승인은Unknown→반환을 검증했다. 두 namespace/26개 bootstrap 자원·Job/Pod를 정리하고4개 SA token200→401을 확인했다.
-
-새 두 로컬 DB와 journal/evidence만 보존하며 모든 프로세스는 중지했다. 기존 두 DB와 과거 CPU Unknown250m·256Mi는 변경하지 않았다. 실제 학습 데이터/모델이나 외부 결제는 사용하지 않았다. 이미지 layer는 workstation1 cache에 남는다.
+[실제2노드 보고서](multinode-cluster-validation.md)의5 group/10 GPU Job이 모두 정산·정리됐다. GPU-time203,000ms와 내부 Credit203,000μC가 일치하고, 각 작업의 elapsed는 rank 구간 합집합으로 대조했다. 독립 namespace/RBAC10개·단기 SA를 제거하고 token200→401, 두 GPU compute process0을 확인했다. 새 DB는012/중지 상태이며 과거4개 DB는011 상태를 보존했다. [v0.15 단일 GPU8 Job 이력](gpu-cluster-validation.md)은 별도로 남긴다.
 
 ## 다음 우선순위
 
-다음은 G-02 실제2노드 학습이다. workstation1 AMD64/Turing과 spark-6bd6 ARM64의 현재 GPU·framework/image·collective/network·저장소 호환성을 확인한 뒤 adapter/API/Credit을 묶어 구현한다. rank/world-size와 gradient 동기화, 부분 실패의 양쪽 자원 정리·GPU-time 합계 정산을 수용 기준으로 삼는다. 동작을 추측하거나 CPU simulator를 GPU 학습 성공으로 표시하지 않는다.
+G-02b의 전체 rank 독립 복구/단절 증거와 G-03 SDK 보고·ETA·checkpoint를 다음 묶음으로 진행한다. 특히 기존 single-node 서명 복구로2GPU 예약을 해제하지 못하게 막아 두었다. 일반 학습 template/데이터와 Trainer/Kueue 통합은 그 다음 gate다.
 
-이후 report/ETA/checkpoint, 추론과 제한 kubeconfig를 이어간다. CR-04b 일반 원시 구간 정정·CR-05 node partition/독립 deadline/restore·운영 역할·부하는 별도로 남는다. 전체 요구는 [추적표](traceability.md)268행이며 테스트 수로 전체 완료율을 환산하지 않는다.
+추론·제한 kubeconfig·OIDC/배포도 남아 있다. CR-04b 일반 원시 구간 정정·CR-05 node partition/독립 deadline/restore·운영 부하는 별도다. 전체 요구는 [추적표](traceability.md)268행이며 확정한 전체 퍼센트는 없다.

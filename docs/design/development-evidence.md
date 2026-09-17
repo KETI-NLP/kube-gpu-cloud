@@ -1,6 +1,25 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.15. 기반6dfadbe. 최신 실제 검증은 [GPU 보고서](gpu-cluster-validation.md)를 따른다. [독립 증거 복구·회계 대조·GPU 기반 계약](release-recovery-and-gpu-contract.md)과 [전체 현황](development-progress.md)을 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+2026-09-17 / v0.16. 기반c424325. 최신 실제 검증은 [2노드 DDP 보고서](multinode-cluster-validation.md)와 [계약](multinode-training-contract.md)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+
+## v0.16 실제 혼합 아키텍처 DDP·Credit
+
+- 전체 회귀 **262 passed,2 warnings,296.30초**. 이후 추가한 실제 NCCL stdout 혼합 회귀 및 최종 epochs 입력 거부를 포함해 대상 시험 **24 passed,2 warnings,19.42초**를 별도로 통과했다. 현재 수집 가능한 시험은 **263개**다. 대상24개에는 전체 회귀와 겹치는23개가 있으므로286개로 합산하지 않는다. 앞선 통합68개·초기 전체261개 통과도 수행했지만 최종 수를 부풀리지 않는다.
+- ruff122파일, mypy90 source(check_untyped_defs), OpenAPI snapshot, 원본11 checksum·268요구 행·문서 링크 검사,6개 wheel offline build 통과. lock/dependency 변경 없음. 두 경고는 기존 Starlette httpx/AnyIO deprecation이다.
+- [DDP adapter](../../packages/agent/src/gpu_platform_agent/ddp_jobs.py), [고정 CUDA 프로그램](../../packages/agent/src/gpu_platform_agent/ddp_training.py), [공통 profile catalog](../../packages/server/src/gpu_platform/domain/profiles.py), [migration012](../../packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql), [회귀23개](../../tests/test_ddp_jobs.py), [실제 로그 회귀1개](../../tests/test_live_evidence.py)를 추가했다. CPU/GPU의 기존 manifest/hash와001~011을 보존했다.
+- [실제 도구](../../scripts/validate_ddp_live.py)는 새 DB/API/worker/CLI/agent OS process를 연결한다. 제한 SA·고정 node/namespace/image identity, 실제 Job POST 직후 exit73, Running rank1 Pod만 UID 조건으로 삭제, 전체 종료·Credit/원장·cleanup을 대조했다.
+- [실제 증거 JSON](../evidence/ddp-cluster-2026-09-17.json):5 group/10 GPU Job, 실제 CUDA gradient·weight/all_gather 일치, 취소·부분 실패·동일UID재시작, 최종 NCCL Socket send/receive. 합산203,000GPU-ms=203,000μC. raw ledger10행, 초기 hold180,000μC/group, 최종전부Released, 지급1,000,000 중 잔여797,000μC.
+- GPU0 준비 Job은4개(최초tempfile실패2·bounded tmp성공2). 학습 정상 cleanup 확인의 forbidden Service list와 NCCL/Python stdout 혼합은 같은 완료 작업의 증거/정산을 보존하며 수정했다. 새로운 학습으로 기존 실패를 덮지 않았다.
+- 시험namespace/bootstrap10개/Job·Pod·Service 정리, 실행 SA token200→401 및 로컬token삭제, 양GPU computeprocess0 확인. 새DB012/API/worker/agent 중지. 과거4 DB011·CPU Unknown250m/256Mi를 이번에 열거나 변경하지 않았다.
+
+| 요구/티켓 | 이번 부분 증거 | 남은 조건 |
+|---|---|---|
+| FR-20~23 / AT-03~04 / G-02a | 서로 다른 node UID의 TITAN RTX+GB10 CUDA DDP3step·collective·전체종료, rank1 실패 시 peer Stop | 일반 template·data·gang/readiness API·성능/topology 확장 |
+| FR-07/14/15/46, UR-02 | 2GPU 원자 quota+hold, 공유 physical bucket, rank GPU시간 합/elapsed 합집합, 실제 Credit대조 | period 정책 전체·분리 device 가격·독립 deadline·물리 ceiling |
+| FR-26 / T-07~10 | 실제 agent/worker process 재시작 동일UID, 누락/교체증거·중간저장crash 로컬 회귀 | node/API partition·전체 rank 독립 서명복구·checkpoint 재개 |
+| FR-34/35 | API/CLI 제출/취소/조회, 고정 node/arch/image/프로그램·digest·로그 증거 | OIDC·사용자 runtime catalog·통합 사용자로그/API |
+
+범용 multi_node_training/serving/cluster_access/offline_deadline capability를 올리지 않았다. `ddp_job_adapter`만 experimental-two-node-ddp-tested다. 기존 single-node 독립 observer는 DDP challenge를 거절하며 한 rank 증거로2GPU를 반환하지 않는다.
 
 ## v0.15 실제 GPU 통합과 회귀
 

@@ -69,7 +69,12 @@ def main():
     parser.add_argument("command", choices=["init", "run", "cleanup"])
     parser.add_argument(
         "--backend",
-        choices=["local-simulated", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental"],
+        choices=[
+            "local-simulated",
+            "kubernetes-cpu-experimental",
+            "kubernetes-gpu-experimental",
+            "kubernetes-ddp-experimental",
+        ],
         default="local-simulated",
     )
     parser.add_argument("--kubernetes-config", type=Path)
@@ -87,18 +92,26 @@ def main():
         from gpu_platform_agent.kubernetes_http import CpuConfig, KubernetesHTTPS
 
         if args.kubernetes_config:
-            cfg = CpuConfig(json.loads(args.kubernetes_config.read_text()))
+            from gpu_platform_agent.ddp_jobs import DdpConfig, DdpJobs
             from gpu_platform_agent.gpu_jobs import GpuJobs
 
             identity = json.loads((args.directory / "identity.json").read_text())
-            backend_class = (
-                GpuJobs
-                if identity.get("runtime", "local-simulated") == "kubernetes-gpu-experimental"
-                else CpuJobs
-            )
-            journal_context: Journal = CpuJournal(
-                args.directory, backend_class(KubernetesHTTPS(cfg), cfg)
-            )
+            runtime = identity.get("runtime", "local-simulated")
+            values = json.loads(args.kubernetes_config.read_text())
+            backend: CpuJobs
+            if runtime == DdpJobs.runtime:
+                ddp_config = DdpConfig(values)
+                backend = DdpJobs(KubernetesHTTPS(ddp_config), ddp_config)
+            elif runtime in {GpuJobs.runtime, CpuJobs.runtime}:
+                cfg = CpuConfig(values)
+                backend = (GpuJobs if runtime == GpuJobs.runtime else CpuJobs)(
+                    KubernetesHTTPS(cfg), cfg
+                )
+            else:
+                raise ProtocolError(
+                    "Kubernetes configuration requires an explicit Kubernetes runtime"
+                )
+            journal_context: Journal = CpuJournal(args.directory, backend)
         else:
             journal_context = Journal(args.directory)
         with journal_context as journal:

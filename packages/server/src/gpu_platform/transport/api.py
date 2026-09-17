@@ -15,6 +15,7 @@ from psycopg_pool import PoolTimeout
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
+from gpu_platform.domain.profiles import PROFILES
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
 from gpu_platform.transport.credits import register_credits
@@ -158,16 +159,14 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     def validate_spec(body):
         if (
             body.template.id
-            != (
-                UUID("22222222-2222-4222-8222-222222222224")
-                if body.kind == "cpu-smoke"
-                else UUID("22222222-2222-4222-8222-222222222225")
-                if body.kind == "gpu-smoke"
-                else FAKE_TEMPLATE
-            )
+            != (UUID(PROFILES[body.kind].template) if body.kind in PROFILES else FAKE_TEMPLATE)
             or body.template.version != 1
         ):
-            raise Problem("UnsupportedTemplate", 422, "등록된 fake template/pool만 지원합니다.")
+            raise Problem("UnsupportedTemplate", 422, "등록된 고정 template/pool만 지원합니다.")
+        if body.kind == "ddp-smoke" and body.parameters.epochs != 1:
+            raise Problem(
+                "UnsupportedDdpProfile", 422, "DDP smoke는 고정 검증 데이터와 step 수만 지원합니다."
+            )
         if body.reporting.required or body.preemption.checkpoint_required:
             raise Problem(
                 "UnsupportedCapability", 422, "보고/체크포인트 실행은 아직 지원하지 않습니다."
@@ -229,6 +228,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
             "signed_release_recovery": True,
             "accounting_reconciliation": True,
             "gpu_job_adapter": "experimental-single-gpu-smoke-tested",
+            "ddp_job_adapter": "experimental-two-node-ddp-tested",
         }
 
     @app.get("/api/v1/projects")

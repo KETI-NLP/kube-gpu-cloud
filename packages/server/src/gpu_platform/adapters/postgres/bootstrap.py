@@ -91,14 +91,26 @@ def seed(dsn: str, tokens: dict[str, str], profile: str):
         )
         for kind, scope_id in [("pool", gpu_pool), ("physical", gpu_physical)]:
             c.execute(
-                "INSERT INTO control.quota_buckets(id,tenant_id,scope_type,scope_id,gpu_cap,cpu_cap,memory_cap,max_elapsed_ms) VALUES (%s,%s,%s,%s,1,1000,2147483648,60000) ON CONFLICT DO NOTHING",
+                "INSERT INTO control.quota_buckets(id,tenant_id,scope_type,scope_id,gpu_cap,cpu_cap,memory_cap,max_elapsed_ms) VALUES (%s,%s,%s,%s,%s,%s,%s,60000) ON CONFLICT DO NOTHING",
                 (
                     uuid5(NAMESPACE_URL, f"gpu-platform:{TENANT}:{kind}:{scope_id}"),
                     None if kind == "physical" else TENANT,
                     kind,
                     scope_id,
+                    1 if kind == "pool" else 2,
+                    1000 if kind == "pool" else 4000,
+                    2147483648 if kind == "pool" else 8589934592,
                 ),
             )
+        ddp_pool = UUID("33333333-3333-4333-8333-333333333340")
+        c.execute(
+            "INSERT INTO control.pools(id,physical_id,name) VALUES (%s,%s,'experimental-ddp') ON CONFLICT DO NOTHING",
+            (ddp_pool, gpu_physical),
+        )
+        c.execute(
+            "INSERT INTO control.quota_buckets(id,tenant_id,scope_type,scope_id,gpu_cap,cpu_cap,memory_cap,max_elapsed_ms) VALUES (%s,%s,'pool',%s,2,4000,8589934592,60000) ON CONFLICT DO NOTHING",
+            (uuid5(NAMESPACE_URL, f"gpu-platform:{TENANT}:pool:{ddp_pool}"), TENANT, ddp_pool),
+        )
         if "operator" in tokens:
             operator = UUID("11111111-1111-4111-8111-111111111115")
             c.execute(

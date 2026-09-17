@@ -73,13 +73,17 @@ def kill_after_create(here, url):
 
 
 class LiveRun:
+    config_type = CpuConfig
+    runtime = GpuJobs.runtime
+    profile = "gpu-smoke"
+
     def __init__(self, here, kubeconfig=None):
         self.kubeconfig = kubeconfig
         self.here = here.resolve()
         # Refuse known historical DB roots and require separately prepared current scope.
         if self.here in {ROOT / ".local", ROOT / ".local/cpu-live"}:
             raise ValueError("dedicated new validation directory required")
-        self.cfg = CpuConfig(json.loads((here / "execution-config.json").read_text()))
+        self.cfg = self.config_type(json.loads((here / "execution-config.json").read_text()))
         created = json.loads((here / "created.json").read_text())
         namespaces = [row for row in created if row["kind"] == "Namespace"]
         if len(namespaces) != 1 or (namespaces[0]["name"], namespaces[0]["uid"]) != (
@@ -188,7 +192,7 @@ class LiveRun:
             capture_output=True,
         )
         if not self.directory.exists():
-            initialize(self.directory, "kubernetes-gpu-experimental")
+            initialize(self.directory, self.runtime)
         server = self.start("api")
         deadline = time.monotonic() + 15
         while True:
@@ -239,7 +243,7 @@ class LiveRun:
         self.request("POST", f"credit/rates/{version}:publish", rates, revision=0, key="rates")
         self.request(
             "PUT",
-            f"credit/rate-bindings/{PROJECT}/gpu-smoke",
+            f"credit/rate-bindings/{PROJECT}/{self.profile}",
             {
                 "version_id": version,
                 "tier": "live-test",

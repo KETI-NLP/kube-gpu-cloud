@@ -99,5 +99,10 @@ class DiagnosticsView(BaseModel):
     observed_at: datetime
     eta: dict[str, str]
     worker_liveness: Literal["unknown"]
-    execution_mode: Literal["fake", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental"]
+    execution_mode: Literal[
+        "fake",
+        "kubernetes-cpu-experimental",
+        "kubernetes-gpu-experimental",
+        "kubernetes-ddp-experimental",
+    ]
     investigation: InvestigationView | None = None

@@ -2,6 +2,8 @@
 
 2026-09-16 / v0.3 명령 식별 보완. 실제 CRD/controller는 미구현이고 fake 준비/취소와 명령 식별 타입만 구현했다. 현황은 [개발 증거](development-evidence.md).
 
+v0.16 구현의 고정2-node Job/Service·rank group·Credit·부분 실패 경계는 [멀티노드 학습 계약](multinode-training-contract.md)을 따른다. 아래 Trainer/Kueue·checkpoint·운영 fencing은 전체 목표 설계이며 이번 고정 smoke 구현과 구분한다.
+
 ## 소유권과 명령
 
 각 cluster agent는 별도 Deployment이며 제어 plane에 배치한다. API/worker의 외부 효과는 agent 명령으로 전달한다. agent는 제한된 동기 Kubernetes client 실행자, watch 처리, 독립 deadline/reconcile 루프를 둔다. watch가 막혀도 시간 집행 루프를 굶기지 않는다. 다중 replica는 Kubernetes Lease를 사용하되 Lease만으로 fencing이 해결된다고 보지 않는다.

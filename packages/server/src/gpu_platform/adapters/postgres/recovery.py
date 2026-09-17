@@ -128,6 +128,12 @@ class Recovery:
         return source
 
     def challenge(self, actor, workload, issuer, reason):
+        if workload["execution_mode"] == "kubernetes-ddp-experimental":
+            raise Problem(
+                "UnsupportedRecoveryProfile",
+                422,
+                "DDP 독립 복구에는 전체 rank 서명 증거 계약이 필요합니다.",
+            )
         source = self.snapshot(workload)
         self.active(issuer)
         if actor.id == issuer["owner_id"]:

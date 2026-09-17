@@ -5,6 +5,7 @@ from uuid import UUID
 
 from gpu_platform.application.ports import UnitOfWork
 from gpu_platform.domain.models import Problem
+from gpu_platform.domain.profiles import PROFILES, execution_mode
 
 
 class Service:
@@ -67,13 +68,9 @@ class Service:
             return {
                 "valid": True,
                 "effective_spec": spec,
-                "execution_mode": "kubernetes-cpu-experimental"
-                if spec.get("kind") == "cpu-smoke"
-                else "kubernetes-gpu-experimental"
-                if spec.get("kind") == "gpu-smoke"
-                else "fake",
+                "execution_mode": execution_mode(spec.get("kind")),
                 "warnings": ["Experimental Job backend; runtime acceptance is profile-specific."]
-                if spec.get("kind") in {"cpu-smoke", "gpu-smoke"}
+                if spec.get("kind") in PROFILES
                 else ["Allocations and resource-time are simulated; no GPU compute."],
             }
 
@@ -146,11 +143,9 @@ class Service:
             u.identity.authorize(actor, project, "view")
             return {
                 "items": u.policy.quotas(actor, project, pool),
-                "execution_mode": "kubernetes-cpu-experimental"
-                if str(pool) == "33333333-3333-4333-8333-333333333336"
-                else "kubernetes-gpu-experimental"
-                if str(pool) == "33333333-3333-4333-8333-333333333338"
-                else "fake",
+                "execution_mode": next(
+                    (p.runtime for p in PROFILES.values() if p.pool == str(pool)), "fake"
+                ),
             }
 
     def update_quota(self, token, bucket_id, project, revision, values, key):

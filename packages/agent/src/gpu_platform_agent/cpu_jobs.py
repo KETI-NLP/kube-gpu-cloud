@@ -227,26 +227,7 @@ class CpuJobs:
                 known.append(uid)
                 persist(state)
             spec = pod["spec"]
-            if (
-                spec.get("nodeName") not in (None, self.config["node_name"])
-                or any(
-                    spec.get(k)
-                    for k in (
-                        "initContainers",
-                        "ephemeralContainers",
-                        "volumes",
-                        "hostNetwork",
-                        "hostPID",
-                        "hostIPC",
-                    )
-                )
-                or any(
-                    c.get(k)
-                    for c in spec.get("containers", [])
-                    for k in ("env", "envFrom", "volumeMounts", "volumeDevices")
-                )
-                or not subset(manifest["spec"]["template"]["spec"], spec)
-            ):
+            if not self.valid_pod_spec(manifest["spec"]["template"]["spec"], spec):
                 raise ProtocolError("Pod resource/security envelope conflict")
             statuses = pod.get("status", {}).get("containerStatuses", [])
             if not statuses:
@@ -349,6 +330,28 @@ class CpuJobs:
                 patch=True,
             )
         return state
+
+    def valid_pod_spec(self, expected, spec):
+        return not (
+            spec.get("nodeName") not in (None, self.config["node_name"])
+            or any(
+                spec.get(k)
+                for k in (
+                    "initContainers",
+                    "ephemeralContainers",
+                    "volumes",
+                    "hostNetwork",
+                    "hostPID",
+                    "hostIPC",
+                )
+            )
+            or any(
+                c.get(k)
+                for c in spec.get("containers", [])
+                for k in ("env", "envFrom", "volumeMounts", "volumeDevices")
+            )
+            or not subset(expected, spec)
+        )
 
     def cleanup(self, saved):
         if not saved.get("release_verified") or not saved.get("job_uid"):

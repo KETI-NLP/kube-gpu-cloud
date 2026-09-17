@@ -119,6 +119,7 @@ class Agents:
         if snapshot and agent["runtime"] in {
             "kubernetes-cpu-experimental",
             "kubernetes-gpu-experimental",
+            "kubernetes-ddp-experimental",
         }:
             if (
                 delivery.action == "Authorize"
@@ -142,6 +143,7 @@ class Agents:
         if result.get("outcome") and agent["runtime"] not in {
             "kubernetes-cpu-experimental",
             "kubernetes-gpu-experimental",
+            "kubernetes-ddp-experimental",
         }:
             raise Problem("UnsupportedOutcome", 409, "이 runtime은 자연 완료를 지원하지 않습니다.")
         if result["evidence"] != agent["runtime"]:

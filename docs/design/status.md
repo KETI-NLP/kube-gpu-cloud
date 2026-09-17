@@ -1,73 +1,60 @@
-# 다음 세션 인계 상태 — v0.15 실제 GPU·Credit·독립 복구
+# 다음 세션 인계 상태 — v0.16 실제 2노드 DDP·Credit
 
-2026-09-17. 사용자는 지정 test cluster 개발을 승인했고 **연결되는 구현·테스트·문서를 크게 묶어 진행**하도록 요청했다. Credit은 내부 사용 예산이다. 이번에는 실제 CUDA·취소·Pod 실패·agent 프로세스 장애·독립 서명 복구와 정리까지 진행했다. 멀티노드 학습/추론·운영 완료는 아니다.
+2026-09-17. 사용자는 지정 test cluster 개발 및 **연결 기능을 크게 묶는 구현/시험**을 승인했다. Credit은 내부 사용 예산이다. 이번에는 혼합 아키텍처 두 GPU의 실제 DDP 학습·취소·부분 실패·agent process crash·정산·정리를 구현/검증했다. 범용 학습·추론·운영 수용 완료는 아니다.
 
-## 재개 위치와 읽기 순서
+## 재개 위치
 
-제품 repo `/home/san/backup/gpu_platform/platform`, main. 기반6dfadbe(v0.14), 이번 commit은 `git log -1`. 원본 handoff11 checksum·요구268행 보존. 상위 docs보다 이 repo의 현재 문서를 따른다.
+제품 Git repo `/home/san/backup/gpu_platform/platform`, main. 기반c424325(v0.15), 이번 commit은 `git log -1`. 상위 디렉토리 docs 대신 **이 repo 문서**를 따른다. 원본 handoff11 checksum·요구268행은 보존한다.
 
-[README](../../README.md) → [전체 진척](development-progress.md) → [실제 GPU 검증](gpu-cluster-validation.md) → [복구/GPU 계약](release-recovery-and-gpu-contract.md) → [실행 설계](execution-contract.md) → [Credit 집행](credit-execution-contract.md) → [개발 증거](development-evidence.md).
+[README](../../README.md) → [전체 진척](development-progress.md) → [2노드 실제 검증](multinode-cluster-validation.md) → [DDP 계약](multinode-training-contract.md) → [단일 노드 독립 복구 계약](release-recovery-and-gpu-contract.md) → [Credit 집행](credit-execution-contract.md) → [개발 증거](development-evidence.md).
 
-## 이번에 구현·검증한 것
+## 이번 구현
 
-- 실제 API 응답의 `1000m/2048Mi`와 `1/2Gi`를 같은 자원량으로 비교하도록 agent에 정확한 유리수 Quantity 비교기를 추가했다. requests/limits에만 적용하고 추가 장치·누락/초과 자원·다른 security 설정은 거절한다. 기존 manifest hash/저널을 바꾸지 않았다.
-- 실제 취소를 관측하도록 operator config에 `gpu_smoke_hold_seconds=0|20`을 추가했다. 기본0 명령은 그대로이며20은 CUDA 결과 출력 뒤 할당을 유지하는 고정 대기다. CPU에는 허용하지 않고 기존 config hash를 덮어쓸 수 없다. 최대60초는 그대로다.
-- [실제 검증 도구](../../scripts/validate_gpu_live.py): 별도 DB/API/worker/CLI/agent 프로세스, 제출 재전송, Job POST 뒤 agent os._exit(73), UID조건 Pod 실패 주입, 독립 observer 서명·별도 관리자 승인, 원시 ledger/Credit/hold/대조, terminal cleanup. 명시적 run directory와 준비 namespace UID/run annotation을 검사한다.
-- 기존 v0.14 GPU 실행/서명 복구 코드를 실제 클러스터에서 검증했다. API `gpu_job_adapter=experimental-single-gpu-smoke-tested`. 범용 `gpu_execution/kubernetes/multi_node_training/serving/cluster_access/offline_deadline/physical_spending_ceiling=false`는 유지한다.
+- `ddp-smoke` / `kubernetes-ddp-experimental`, template `22222222-2222-4222-8222-222222222226`, pool `33333333-3333-4333-8333-333333333340`. 고정2node·각GPU1/2000m/4Gi·최대60초, epochs 기본1만 허용한다. 중앙 profile catalog에서 runtime/template/pool/envelope를 함께 검사한다.
+- DdpConfig는 cluster/namespace/각node UID·아키텍처·개별 image digest와 config hash를 고정한다. DdpJobs는 결정적 headless Service+rank0/1 Job을 만들며 기존 CpuJournal과 rank별 CpuJobs/GpuJobs 종료 증거 규칙을 합성한다. single GPU manifest/hash는 유지했다.
+- 각 POST 전 intent 저장, 응답 유실 시 GET 복구, 한 rank 실패/관측 오류 시 peer Stop, **모든 rank 검증 전 group release=false**, 전체 terminal 이후 cleanup을 적용했다. Missing/replaced Job/Pod·node down은 Unknown 유지. Service cleanup 재시도도 멱등하다.
+- 제한128Mi `/tmp` 메모리 볼륨만 허용한다. 실제 Pod의 추가 mount/env/device는 거부한다. NCCL_NET=Socket·eth0·고정3-step CUDA DDP/gradient/weight/all_gather를 검증한다. Running은 자원 할당 관측이며 별도 readiness/report API는 아직 없다.
+- DDP와 기존 single-GPU pool은 같은 physical bucket `…339`를 공유한다. 새 DB seed의 physical cap2GPU/4000m/8Gi, 기존 singleGPU pool cap1은 유지한다. 기존 DB seed는 ON CONFLICT로 quota를 보존한다. 기존 physical cap1 DB는 자동 확장하지 않으며 현재 physical 관리 API도 없다.
+- [migration012](../../packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql)는 runtime/kind CHECK 확장만 한다. **001~011을 수정하지 않았고 다음 migration은013부터**다.
+- 단일 노드 독립 서명 observer로 DDP 예약을 해제할 수 없게 `UnsupportedRecoveryProfile`로 challenge를 거부한다. 전체 rank signed-group 복구는 다음 단계다.
+- [실제 실행 도구](../../scripts/validate_ddp_live.py)는 별도 API/worker/CLI/agent 프로세스, fault injection·멱등 제출·Credit/원장/elapsed 대조·cleanup을 기록한다. normal cleanup의 forbidden Service list와 NCCL/Python stdout 혼합을 실제로 발견해 권한 확대/재학습 없이 고쳤다.
 
-전체 회귀 **239 passed,2 dependency deprecation warnings,287.49초**. 새23개 시험, ruff116파일, mypy87 source, OpenAPI·문서 검사·6개 wheel build 통과. 의존성/uv.lock·DB migration 변경은 없다. migration001~011을 수정하지 않는다.
+capability `ddp_job_adapter=experimental-two-node-ddp-tested`. 범용 `multi_node_training/gpu_execution/kubernetes/serving/cluster_access/offline_deadline/physical_spending_ceiling=false` 유지. 기존 GPU adapter·signed recovery·accounting reconciliation capability는 보존한다.
 
-## 실제 실행 결과
+## 실제 결과
 
-[증거 JSON](../evidence/gpu-cluster-2026-09-17.json)에8 GPU Job과 두 namespace 정리를 기록했다. job당1GPU/1000m/2Gi/최대60초, 순차 실행. 실제 할당 합계53,000GPU-ms=시험 가격53,000μC. 이 시간은 utilization이 아닌 scheduled→finished 구간이며 CPU/준비/대기를 포함한다.
+[증거 JSON](../evidence/ddp-cluster-2026-09-17.json):5 group/10 GPU Job. 정상57,000, 취소24,000, rank1 실패23,000, agent exit73 후 동일Job 복구49,000, 최종 Socket 확인50,000 GPU-ms. 합계**203,000 GPU-ms=203,000μC**, 지급1,000,000 중 잔여797,000μC. group당 초기 hold180,000μC, 최종 전부Released·회계 대조consistent. 작업별 elapsed는 rank 합계 대신합집합으로 대조했다.
 
-- 기본 정상 CUDA: TITAN RTX, torch2.5.1+cu124/CUDA12.4, 결과 sum8575959040.0. pinned imageID 확인.
-- 최초 실행의 Quantity 결함은 기존 Job/관측 증거를 보존해 정산했다. 시작 확인창 만료로 플랫폼 Cancelled였으므로 새 정상 시험을 별도로 통과했다.
-- 빠른 취소는 자연 완료와 경합했다. 별도20초 대기 profile에서 실제 exit137 취소를 확인하고10초만 정산했다.
-- 실제 생성 직후 agent process exit73·worker 재시작 후 동일 Job UID로 Succeeded 복구.
-- 독립 관측: agent 미전송/비활성화→Open/Unknown·available=null을 확인, 별도 SA/키→별도 관리자 승인으로3초 정산·조사Recovered·quota/hold 반환. 이 신원들은 한 세션에서 운영한 시험 신원이며 다른 조직 사람의 검토를 의미하지 않는다.
-- 첫 Pod 실패 주입 시도는 실제 PodPending 조건에서 중단됐다. 원래 Job은 정상 정산한 뒤 새 Running Pod만 UID/resourceVersion DELETE하여 실제 Failed·6초 정산을 확인했다.
+정상/재시작/최종Socket의 양 rank 모두 실제 CUDA forward/backward, 평균 gradient[-10,-5,-2.5], weight[1,1.5,1.75], all_gather[1.75,1.75]를 출력했다. PyTorch2.9.0a0+50eac811a6.nv25.09/CUDA13.0/NCCL2.27.7. 최종profile은 양쪽 `Using network Socket`/NET/Socket 로그를 확인했다. 실제 model/data는 고정 합성 입력이다.
 
-두 새 DB에 각각1,000,000μC를 내부 시험용으로 지급하고1μC/GPU-ms(CPU/RAM0) 가격·계층 예산·집행을 API/CLI로 설정했다. `gpu-live-v015`의 잔여986,000μC, `gpu-hold-v015`의 잔여961,000μC. 각 작업의 hold/물리 예약은 모두Released이며 조회 대조consistent였다. 임의 금액 정정이나 quota SQL0 처리 없이 실제 구간을 정산했다.
+검증은 현재 총263개 수집 가능한 시험이다. 전체회귀 및 최종 변경 대상 시험의 정확한 실행 수·시간은 [개발 증거](development-evidence.md)에 기록한다. ruff122파일/mypy90 source, OpenAPI, 문서/checksum,6 wheel 통과. 의존성/uv.lock 변경 없음.
 
-## 환경과 정리
+## 실행 환경과 정리
 
-개발 호스트 `san-Precision-5820-Tower`/Python3.12.10를 재확인했다. 실행 cluster는 첨부 `/home/san/.codex/attachments/2f28e0cb-c19f-4be8-a57b-7e2cf3aeeb32/test_cluster.yaml`의 **local** context다. 대상 cluster를 다시 묻지 않는다. 관리자 kubeconfig/token을 출력하거나 Git에 저장하지 않는다.
+개발 호스트는 `san-Precision-5820-Tower`/Python3.12.10. 실행 cluster는 첨부 `/home/san/.codex/attachments/2f28e0cb-c19f-4be8-a57b-7e2cf3aeeb32/test_cluster.yaml`의 **local** context. 다음에도 이 cluster를 사용하며 대상을 다시 묻지 않는다. 관리자 kubeconfig/token을 출력/Git 저장/agent 전달하지 않는다.
 
-workstation1은AMD64/TITAN RTX24GiB, driver610.43.02, v1.35.5+rke2r2, UIDcc37d04e-4cc6-4613-b278-7b1f5ee6bea2다. kube-system UID6ed4093c-ef08-4bab-947c-d60283ac91d1. Runtime은 직접 API `https://10.1.92.12:6443`와 CA SHA256 `9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86`를 사용했다. 다음 실행 때 재검증한다.
+- kube-system UID `6ed4093c-ef08-4bab-947c-d60283ac91d1`, 직접 API `https://10.1.92.12:6443`, CA hash `9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86`.
+- workstation1: UID`cc37d04e-4cc6-4613-b278-7b1f5ee6bea2`, AMD64/TITAN RTX24GiB/compute7.5/driver610.43.02.
+- spark-6bd6: UID`3b7cf6ae-2634-45f6-9296-55f72f24035e`, ARM64/GB10/compute12.1/driver580.95.05. GB10 memory.used는 nvidia-smi N/A였고 임의 용량을 추정하지 않는다.
+- 조회 당시 두 노드 Ready/schedulable/taint없음/GPU1. Trainer/Kueue/JobSet CRD없음. Longhorn StorageClass는 있으나 checkpoint 저장소 동작은 미검증이다. 다음 실제 실행에 상태/점유를 재확인한다.
+- 고정 NGC25.09 index `sha256:f3b4a33fd60d5e0358287bb44d57e91eda45e8f1681fef1bfd6c969371417130`, rank별digest는 계약/증거 JSON에 있다. CPU0 준비는 최초tmp 실패2건+수정 성공2건. 이미지 cache는 각노드에 남겼다.
 
-GPU image는 `docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755`(2.5.1-cuda12.4-cudnn9-runtime/linux-amd64)다. 첫 CPU-only 준비 Job1개는 NVIDIA_VISIBLE_DEVICES=void/GPU0이었다. 이미지 cache만 workstation1에 남는다.
+namespace `gpu-platform-dev-p-ddp-v016`, bootstrap10개, GPU Job/Pod10개, Service5개, 준비Job4개 모두 정리했다. 실행 SA token200→401 및 로컬token 삭제, 두 GPU compute process0을 확인했다. API/worker/agent/새DB는 모두 종료했다. `.local/ddp-v016`의 DB012·journal·원시 증거만 보존한다. 일회성 bootstrap/cleanup helper를 같은 namespace/token으로 재실행하지 않는다. 다음 실제 실행에는 새 scope/UID/단기 credential을 준비한다.
 
-두 시험 namespace `gpu-platform-dev-p-gpu-v015`, `gpu-platform-dev-p-gpu-v015-hold`와26개 bootstrap 자원, 모든 Job/Pod를 정리했다. 네 SA token의200→401을 확인하고 해당 로컬 token·observer 개인키를 삭제했다. 첫 namespace의 RBAC24검사와 GPU2 quota/privileged PSA dry-run403이 통과했다. NetworkPolicy data plane·node partition은 미검증이다.
-
-`.local/gpu-live-v015`, `.local/gpu-hold-v015`의 새 PostgreSQL DB·journal·evidence는 보존하고 API/worker/agent/DB는 모두 중지했다. 두 DB는011이다. 각 디렉토리의 일회성 bootstrap/run/cleanup helper는 정리한 namespace/token으로 다시 실행하지 않는다. 재현에는 새 scope/UID/단기 credential을 준비한다. `validate_gpu_live.py --resume`은 미완료 run의 기존 intent/멱등 key를 보존하는 용도다.
+pynvml deprecation·TITAN CUDA 호환성 안내·초기 DNS 경고가 원시 로그에 있다. 실제 고정 CUDA 연산 성공과 모든 기능의 공식 운영 지원 인증을 구분한다. NetworkPolicy 부정 data-plane·node/API partition·독립 deadline은 미검증이다.
 
 ## 반드시 보존할 과거 상태
 
-기존 `.local/postgres`, `.local/cpu-live/postgres`는011/중지 상태이며 이번 작업에서는 접속·seed·권한 변경을 하지 않았다. 과거 workload `be7a9e87-a61e-49ae-a622-d96917cd53a2`, attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 **Unknown250m/256Mi/open interval**, 조사 `8fe0e082-b569-405f-ab75-210c03e258e9`의 **Open/revision2**를 그대로 보존한다. 과거 확정 원장4행(alice CPU12,250,000/bob7,750,000 millicore-ms/GPU0)도 그대로다.
+기존4개 DB `.local/postgres`, `.local/cpu-live/postgres`, `.local/gpu-live-v015/postgres`, `.local/gpu-hold-v015/postgres`는 **011/중지 상태**다. 이번에는 접속/seed/권한 변경/upgrade하지 않았다. pg_ctl status로 모두 중지 상태를 확인했다. 새로운 DDP DB만012다.
 
-새 GPU 성공 증거를 과거 CPU 실패의 종료 시각으로 사용하지 않는다. 과거001~011 upgrade helper는 일회성이며 재실행하지 않는다. 다음 schema 변경은012부터 추가한다.
+과거 workload`be7a9e87-a61e-49ae-a622-d96917cd53a2`, attempt`4148fac1-7f80-4ace-90aa-ef34338e09a3`의 **Unknown250m/256Mi/open interval**, 조사`8fe0e082-b569-405f-ab75-210c03e258e9`의 **Open/revision2**를 보존한다. 과거 확정 원장4행(alice CPU12,250,000/bob7,750,000 millicore-ms/GPU0)도 그대로다. GPU/DDP 성공 증거를 과거 CPU 실패의 종료시각으로 쓰지 않는다.
 
-## 다음 개발 묶음: G-02 실제 멀티노드 학습
+v0.15 두 DB의8 GPU Job/53,000GPU-ms·μC, 기존 namespace/SA 정리 기록은 [단일 GPU 보고서](gpu-cluster-validation.md)에 보존했다. 이전 migration probe/upgrade helper는 일회성이며 재실행하지 않는다.
 
-1. 지정 두 GPU 노드의 현재 GPU·driver·compute capability·아키텍처/이미지 호환성, Pod 통신·collective·저장소를 조사한다. 현재 알려진 workstation1=AMD64/Turing, spark-6bd6=ARM64/GPU1은 동일 image가 동작한다는 뜻이 아니다. 미확인 값을 추측하지 않는다.
-2. 조사 결과를 반영한2노드 Python 학습 adapter/템플릿·API 자원/상태 모델·실행 grant/fencing·전체 종료 증거·Credit 가격/hold 연결을 함께 구현한다. 1GPU smoke의 불변 manifest/과거 DB를 보존한다.
-3. rank0/1·world_size2, 서로 다른 node UID/GPU, 실제 forward/backward와 gradient 동기화/모델 결과를 증거로 남긴다. 한쪽 rank 실패/agent 단절·취소 시 양쪽의 실제 종료 증거 이전에는 quota/hold를 반환하지 않는다. GPU-time은rank별합, 경과시간은합집합으로 대조한다.
-4. 실제 설치/CRD/framework 선택은 환경 조사 후 결정한다. 필요한 준비가 없으면 조사·계약·로컬 검증을 먼저 완성하고 정확한 미확인/차단 항목을 남긴다. 모의 실행을 멀티노드 GPU 성공으로 표시하지 않는다.
+## 다음 개발 묶음과 검증 기준
 
-이후 report/ETA/checkpoint, 추론, 제한 kubeconfig 발급을 진행한다. CR-04b 일반 구간 정정·CR-05 독립 deadline/node partition/restore·운영 역할/부하도 남는다. 사용자 재확인은 실제 미확인 필수 입력이 있을 때만 하며 작은 구현 단계마다 멈추지 않는다.
+1. **G-02b 전체 rank 독립 복구**: issuer의 cluster/ns+필수 node UID 집합, rank/Job/Pod/Service·grant/source hash를 묶는 signed-group 계약을 추가한다. 단일 rank/누락·교체된 rank/활성agent/같은 요청자·승인자/만료 증거는 거부한다. 양쪽 실제 terminal 전 quota/hold 반환 금지, 원시 ledger 중복 없이 원자 정산, 재전송·동시 승인·rollback 시험. 기존 single-node 계약과 과거 DB를 보존한다.
+2. **G-03a SDK progress 전송·관측**: attempt/rank/seq·step/total/heartbeat 계약과 scoped reporting credential, 중복/역순·크기 제한·재시작 전송을 구현한다. API/CLI에서 rank 준비/진행과 ETA unknown/근거를 구분한다. 보고가 물리 종료 증거를 대체하지 않게 한다. 같은2node 고정 profile에 실제 전송/누락 시험을 연결한다.
+3. 그 다음 checkpoint의 모든 shard·manifest commit·restore와 사용자 template/runtime catalog/Trainer·Kueue·데이터/저장소 gate를 진행한다. 추론·제한 kubeconfig·OIDC도 남는다. CR-04b 일반 원시 구간 정정, CR-05 node partition/물리 hard ceiling·운영 복원/부하는 별도다.
 
-## 재개 프롬프트
-
-```text
-/home/san/backup/gpu_platform/platform에서 이어가라.
-status.md → development-progress.md → gpu-cluster-validation.md → release-recovery-and-gpu-contract.md를 읽어라.
-사용자는 지정 test cluster 개발과 연결 기능을 크게 묶는 진행을 승인했다. Credit은 내부 예산이다.
-v0.15 실제 GPU8 Job·Credit/독립복구·정리와239개 회귀를 보존하라.
-다음 G-02는 아키텍처가 다른2GPU 노드의 호환성 조사→Python adapter/API/Credit→실제 학습/부분실패 시험이다.
-workstation1 AMD64/TITAN RTX와 spark-6bd6 ARM64의 현재 상태를 재검증하고 framework/image/network를 추측하지 마라.
-과거 CPU Unknown250m/256Mi를 보존하고 새 시험은 별도 상태로 진행하라.
-이번 GPU namespace/SA는 모두 정리됐고 token도 삭제됐다. 다음 실행에 새 제한 credential을 준비하라.
-기존4개 로컬DB는011/중지 상태다. 원본001~011 migration·요구268행·handoff11checksum을 보존하라.
-실제 테스트 결과와 구현/미검증 경계를 구분하고 진행 현황·다음 인계까지 함께 갱신하라.
-```
+작은 기능마다 확인받지 말고 연결된 구현·시험·문서를 묶어 진행한다. 미확인 환경 정보는 추측하지 말고 필요한 실측을 수행한다. 기존4 DB와 완료된 DDP 증거를 재사용/초기화하지 않는다.

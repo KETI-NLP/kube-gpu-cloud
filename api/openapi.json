@@ -8,6 +8,7 @@
               "fake",
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
+              "kubernetes-ddp-experimental",
               "mixed"
             ],
             "title": "Execution Mode",
@@ -83,7 +84,8 @@
             "enum": [
               "local-simulated",
               "kubernetes-cpu-experimental",
-              "kubernetes-gpu-experimental"
+              "kubernetes-gpu-experimental",
+              "kubernetes-ddp-experimental"
             ],
             "title": "Runtime",
             "type": "string"
@@ -180,7 +182,8 @@
             "enum": [
               "local-simulated",
               "kubernetes-cpu-experimental",
-              "kubernetes-gpu-experimental"
+              "kubernetes-gpu-experimental",
+              "kubernetes-ddp-experimental"
             ],
             "title": "Runtime",
             "type": "string"
@@ -589,7 +592,8 @@
             "enum": [
               "training",
               "cpu-smoke",
-              "gpu-smoke"
+              "gpu-smoke",
+              "ddp-smoke"
             ],
             "title": "Kind",
             "type": "string"
@@ -1318,7 +1322,8 @@
             "enum": [
               "fake",
               "kubernetes-cpu-experimental",
-              "kubernetes-gpu-experimental"
+              "kubernetes-gpu-experimental",
+              "kubernetes-ddp-experimental"
             ],
             "title": "Execution Mode",
             "type": "string"
@@ -3071,7 +3076,8 @@
             "enum": [
               "training",
               "cpu-smoke",
-              "gpu-smoke"
+              "gpu-smoke",
+              "ddp-smoke"
             ],
             "title": "Kind",
             "type": "string"
@@ -3489,7 +3495,8 @@
             "enum": [
               "local-simulated",
               "kubernetes-cpu-experimental",
-              "kubernetes-gpu-experimental"
+              "kubernetes-gpu-experimental",
+              "kubernetes-ddp-experimental"
             ],
             "title": "Evidence",
             "type": "string"
@@ -3554,7 +3561,8 @@
             "enum": [
               "training",
               "cpu-smoke",
-              "gpu-smoke"
+              "gpu-smoke",
+              "ddp-smoke"
             ],
             "title": "Kind",
             "type": "string"
@@ -3627,6 +3635,7 @@
               "fake",
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
+              "kubernetes-ddp-experimental",
               "mixed"
             ],
             "title": "Execution Mode",
@@ -3796,6 +3805,7 @@
               "fake",
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
+              "kubernetes-ddp-experimental",
               "mixed"
             ],
             "title": "Execution Mode",
@@ -5607,7 +5617,8 @@
               "enum": [
                 "training",
                 "cpu-smoke",
-                "gpu-smoke"
+                "gpu-smoke",
+                "ddp-smoke"
               ],
               "title": "Kind",
               "type": "string"
@@ -5720,7 +5731,8 @@
               "enum": [
                 "training",
                 "cpu-smoke",
-                "gpu-smoke"
+                "gpu-smoke",
+                "ddp-smoke"
               ],
               "title": "Kind",
               "type": "string"

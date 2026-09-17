@@ -7,6 +7,7 @@ from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.accounting import resource_request
 from gpu_platform.domain.models import Problem
+from gpu_platform.domain.profiles import PROFILES
 
 FAKE_POOL = UUID("33333333-3333-4333-8333-333333333333")
 
@@ -63,53 +64,33 @@ class Policy:
         ).fetchone()
         if agent and agent["disabled"]:
             raise Problem("AgentUnavailable", 422, "해당 프로젝트 agent가 비활성 상태입니다.")
-        cpu = spec.get("kind") == "cpu-smoke"
-        gpu = spec.get("kind") == "gpu-smoke"
-        expected = (
-            "kubernetes-cpu-experimental"
-            if cpu
-            else "kubernetes-gpu-experimental"
-            if gpu
-            else "local-simulated"
-        )
+        profile = PROFILES.get(spec.get("kind"))
+        expected = profile.runtime if profile else "local-simulated"
         if (agent["runtime"] if agent else "local-simulated") != expected:
             raise Problem(
-                "RuntimeProfileMismatch", 422, "CPU profile과 등록 agent runtime이 일치해야 합니다."
+                "RuntimeProfileMismatch", 422, "Profile과 등록 agent runtime이 일치해야 합니다."
             )
         resource = spec.get("resources", {})
-        if cpu:
+        if profile:
             if (
-                resource.get("nodes") != 1
-                or resource.get("gpu_per_node") != 0
-                or resource.get("cpu_millicores_per_node") != 250
-                or resource.get("memory_bytes_per_node") != 268435456
-                or str(resource.get("pool_id")) != "33333333-3333-4333-8333-333333333336"
+                resource.get("nodes") != profile.nodes
+                or resource.get("gpu_per_node") != profile.gpu
+                or resource.get("cpu_millicores_per_node") != profile.cpu
+                or resource.get("memory_bytes_per_node") != profile.memory
+                or str(resource.get("pool_id")) != profile.pool
                 or spec.get("limits", {}).get("max_allocated_ms", 600000) > 60000
             ):
                 raise Problem(
-                    "UnsupportedCpuProfile",
+                    profile.error,
                     422,
-                    "CPU 시험은 1 node/250m/256Mi/GPU0/60초 이하 전용 pool입니다.",
-                )
-        elif gpu:
-            if (
-                resource.get("nodes") != 1
-                or resource.get("gpu_per_node") != 1
-                or resource.get("cpu_millicores_per_node") != 1000
-                or resource.get("memory_bytes_per_node") != 2147483648
-                or str(resource.get("pool_id")) != "33333333-3333-4333-8333-333333333338"
-                or spec.get("limits", {}).get("max_allocated_ms", 600000) > 60000
-            ):
-                raise Problem(
-                    "UnsupportedGpuProfile",
-                    422,
-                    "GPU 시험은 전용 pool/1 node/1 GPU/1000m/2Gi/60초 이하입니다.",
+                    "고정 시험 profile의 자원·전용 pool·60초 제한과 일치해야 합니다.",
                 )
         elif resource.get("gpu_per_node", 1) < 1 or str(resource.get("pool_id")) in {
-            "33333333-3333-4333-8333-333333333336",
-            "33333333-3333-4333-8333-333333333338",
+            p.pool for p in PROFILES.values()
         }:
-            raise Problem("UnsupportedGpuProfile", 422, "기존 학습 profile에는 GPU가 필요합니다.")
+            raise Problem(
+                "UnsupportedGpuProfile", 422, "기존 학습 profile에는 일반 GPU pool이 필요합니다."
+            )
         buckets = self.scopes(actor, project_id, spec)
         self.check_caps(buckets, spec)
         return buckets

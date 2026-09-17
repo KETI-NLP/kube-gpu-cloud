@@ -11,7 +11,7 @@ PositiveAmount = Annotated[str, Field(strict=True, pattern=r"^[1-9][0-9]{0,37}$"
 Label = Annotated[
     str, Field(strict=True, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}$", max_length=100)
 ]
-Kind = Literal["training", "cpu-smoke", "gpu-smoke"]
+Kind = Literal["training", "cpu-smoke", "gpu-smoke", "ddp-smoke"]
 Scope = Literal["tenant", "principal", "team", "project"]
 
 
