@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.4. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 실제 cluster와 GPU는 사용하지 않았다. 아래는 quota·시간·모의 회계까지의 부분 증거이며 전체 요구사항 수용 완료가 아니다. v0.3 기반 commit은 `0a24991`, 이 단계 commit은 Git 이력에 있다.
+2026-09-17 / v0.5. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 실제 cluster와 GPU는 사용하지 않았다. 아래는 quota·시간·모의 회계 및 권한 관리·감사·진단까지의 부분 증거이며 전체 요구사항 수용 완료가 아니다. v0.4 기반 commit은 `bdd6e6e`, 이 단계 commit은 Git 이력에 있다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **42 passed, 2 dependency deprecation warnings, 29.23초** |
+| pytest 전체 | **57 passed, 2 dependency deprecation warnings, 46.52초** |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 52 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 41개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 58 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 46개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -44,7 +44,24 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 
 추가 코드: [scheduler](../../packages/server/src/gpu_platform/application/scheduler.py), [migration 002](../../packages/server/src/gpu_platform/adapters/postgres/migrations/002_quota_accounting.sql), [upgrade 시험](../../tests/test_upgrade.py). 계약은 [quota·시간·회계](quota-accounting-contract.md)에 있다.
 
-이 테스트는 DB와 모의 allocation의 일관성을 입증한다. GPU 계산·멀티노드 성능/학습 성공·독립 offline deadline·실제 OIDC·kubeconfig 발급을 입증하지 않는다. 신원 철회는 이 단계에서 test DB writer로 수행했으며 공인 관리 API는 다음 단계다. 새 attempt/재개는 산술 함수의 입력으로만 시험했다. worker 전체 중단 시 종료가 보장되지 않고, 실제 cleanup 지연은 과금 가능한 할당 시간으로 남는다. startup migration은 API/worker 중지 후 forward-only이며 old/new 동시 실행·운영 restore·프로젝트 fairness/지속 부하 시험은 남았다.
+이 테스트는 DB와 모의 allocation의 일관성을 입증한다. GPU 계산·멀티노드 성능/학습 성공·독립 offline deadline·실제 OIDC·kubeconfig 발급을 입증하지 않는다. v0.4 신원 철회는 test DB writer로 시험했다. 아래 v0.5에서 공인 관리 API와 admission의 경합으로 검증을 확장했다. 새 attempt/재개는 산술 함수의 입력으로만 시험했다. worker 전체 중단 시 종료가 보장되지 않고, 실제 cleanup 지연은 과금 가능한 할당 시간으로 남는다. startup migration은 API/worker 중지 후 forward-only이며 old/new 동시 실행·운영 restore·프로젝트 fairness/지속 부하 시험은 남았다.
+
+## v0.5 추가 증거와 한계
+
+| 검증 | 결과 |
+|---|---|
+| 관리 API | tenant admin 전용 principal/membership 변경, 타 tenant 404, 자기 principal 변경 409, stale revision 412, key conflict 409, reason/ETag·멱등 결과 보존 |
+| 현재 인가 | 관리자 역할 하향 뒤 cached mutation 재전송도 403. membership role 하향 즉시 project 감사 차단; 비활성 신원 401, 타 project 진단/이벤트 404 |
+| 철회·복구 | principal/membership 각각 disable→restore 동안 worker가 미실행이어도 old workload는 Stop/반환, 새 제출은 승인. 대기 작업도 재승인 거절. revocation DELETE 거절 |
+| 실제 writer 경합 | admin API writer 먼저→admission 거절, admission 먼저→기존 예약 유지 후 Stop. 두 순서를 PostgreSQL guard와 thread 동기화로 재현 |
+| 원자성 | 감사 insert 직후 오류 주입 시 신원 revision·철회 fence·admin idempotency·감사 전체 rollback, 동일 key 정상 재시도 |
+| 감사/진단 | signed cursor 변조/교차 actor·project·target·endpoint 거절, 역할 변경 후 페이지 거절. workload 사건과 QuotaUnavailable/ReleaseUnknown 사실, raw credential/hash/payload 비노출 |
+| CLI E2E | 별도 API/worker/CLI 프로세스로 principal list/show/set·membership list/set·audit list·events/diagnostics 및 이전 submit/cancel/usage 여정 |
+| migration | 001/002 checksum 유지. 003의 workload 권한 snapshot·tenant 감사·관리 command·revocation fence. populated legacy fixture의 정상/disabled principal/inactive membership 3개 경우와 복구 후 old workload 차단. 실제 `.local` 빈 개발 DB도 002→003 및 재실행 후 종료 |
+
+구현: [관리 use case](../../packages/server/src/gpu_platform/application/administration.py), [신원 repository](../../packages/server/src/gpu_platform/adapters/postgres/identity.py), [관리 DTO/route](../../packages/server/src/gpu_platform/transport/administration.py), [migration 003](../../packages/server/src/gpu_platform/adapters/postgres/migrations/003_identity_diagnostics.sql), [관리 시험](../../tests/test_administration.py). 계약은 [v0.5](identity-diagnostics-contract.md)에 있다. T-03/04/06 및 FR-02/AT-01·AT-13·AT-17의 부분 증거로 연결하며 기존 267행의 수용 조건은 낮추지 않는다.
+
+운영 인증은 [verifier port](../../packages/server/src/gpu_platform/modules/identity/authentication.py)만 있다. 실제 IdP/JWT 검증·로그인/token exchange를 구현하거나 시험한 것이 아니다. 새로운 신원/credential 생성, 커스텀 역할/팀 위임, 전체 runtime 이벤트 stream, 안정적인 audit snapshot export, 외부 저장/retention은 남아 있다. worker liveness와 ETA는 unknown이다. 관리 쓰기는 tenant guard로 직렬화하므로 대규모 관리 트래픽 처리량/SLO를 보장하지 않는다. 실행 중인 외부 명령의 독립 즉시 철회는 실제 agent 통합 gate다.
 
 ## 실제 파일 연결
 
@@ -52,7 +69,7 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 |---|---|---|
 | T-01 / 모듈·headless 기반 | [workspace](../../pyproject.toml), [import/명령 검사](../../tests/test_boundaries_protocol.py), [CI 정의](../../.github/workflows/checks.yml) | remote CI 실행, 실제 agent arm64 image |
 | T-02 / NFR-01·AT-17 일부 | [migration/UoW](../../packages/server/src/gpu_platform/adapters/postgres/database.py), [DB/API 시험](../../tests/test_api_transactions.py) | 운영 upgrade 공존/복원, 실제 agent 다중 attempt 연계 |
-| T-03 / FR-02·AT-01 일부 | [identity repository](../../packages/server/src/gpu_platform/adapters/postgres/repositories.py), 동일 DB/API 시험 | 운영 OIDC·팀 위임·만료·정책 writer·공유 cluster 신원 |
+| T-03 / FR-02·AT-01 일부 | [identity repository](../../packages/server/src/gpu_platform/adapters/postgres/identity.py), 동일 DB/API 시험 | 운영 OIDC verifier·신원 발급/만료·팀 위임·공유 cluster 신원 |
 | T-04 / FR-34·AT-17 일부 | [API](../../packages/server/src/gpu_platform/transport/api.py), [생성 계약](../../api/openapi.json), 동일 DB/API 시험 | 전체 관리 API·events/attempts·완성 WorkloadView·release 호환 fixture |
 | T-05 / AT-17 일부 | [worker](../../packages/server/src/gpu_platform/application/worker.py), [복구 시험](../../tests/test_worker_recovery.py) | 실제 agent 명령/관측·운영 dead-letter 진단/인가된 재처리·지속 부하 시험 |
 | T-06 / FR-34·AT-13 일부 | [CLI](../../packages/cli/src/gpu_platform_cli/main.py), [HTTP/프로세스 E2E](../../tests/test_cli_http.py) | 실제 runtime·자연 완료/재개·전체 대표 사용자 여정 |

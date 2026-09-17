@@ -64,6 +64,18 @@ class Worker:
                     delivery.workload_id, delivery.generation, delivery.action == "Stop"
                 )
             u.operations.complete(delivery, applied)
+            if applied:
+                u.operations.audit(
+                    actor,
+                    current["project_id"],
+                    "runtime." + delivery.action.lower(),
+                    delivery.workload_id,
+                    {
+                        "command_id": str(delivery.command_id),
+                        "generation": delivery.generation,
+                        "execution_mode": "fake",
+                    },
+                )
             u.commit()
         return True
 

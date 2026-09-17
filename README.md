@@ -1,9 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker.** 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단.** 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
-- 이번 단계: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
+- quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
+- 이번 단계: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
 - 구현 증거와 요구사항별 남은 범위: [개발 검증 기록](docs/design/development-evidence.md)
 - 전체 설계: [문서 색인](docs/design/README.md)
@@ -67,7 +68,28 @@ quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로
   --revision 1 --key quota-001 --reason "local policy adjustment"
 ```
 
-cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 v0.3 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 002를 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 v0.3/v0.4 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 003까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+
+## 권한 관리·감사·진단
+
+정책 관리자만 기존 계정의 활성 상태/관리자 권한과 프로젝트 멤버십을 변경할 수 있다. 아래 ID/revision은 먼저 조회한 값을 사용한다. 신규 membership의 revision은 0이며, 변경 사유와 재시도용 key가 필요하다. 관리자가 자신의 principal 상태를 바꾸는 작업은 거절한다.
+
+```bash
+.venv/bin/gpuctl --token-file .local/operator.token principal list
+.venv/bin/gpuctl --token-file .local/operator.token principal show PRINCIPAL_ID
+.venv/bin/gpuctl --token-file .local/operator.token principal set PRINCIPAL_ID \
+  --disabled --no-policy-admin --revision 1 --key disable-001 --reason "access revoked"
+.venv/bin/gpuctl --token-file .local/operator.token membership list PROJECT_ID
+.venv/bin/gpuctl --token-file .local/operator.token membership set PROJECT_ID PRINCIPAL_ID \
+  --active --role researcher --revision 1 --key membership-001 --reason "restore membership"
+.venv/bin/gpuctl --token-file .local/operator.token audit list --project PROJECT_ID
+.venv/bin/gpuctl workload events WORKLOAD_ID
+.venv/bin/gpuctl workload diagnostics WORKLOAD_ID
+```
+
+계정 복구는 `principal set --enabled`와 최신 revision/key로 요청한다. 관리자 권한은 `--policy-admin` 또는 `--no-policy-admin`을 명시한다. 복구해도 철회 대상이었던 기존 작업은 다시 실행되지 않으며 새로 제출해야 한다. 권한 변경 성공은 실행 종료 완료가 아니다. worker가 Stop을 처리하고 반환을 확인할 때까지 quota를 유지한다. worker 중단 중 발생한 철회도 DB에 남는다.
+
+tenant 감사는 정책 관리자, 프로젝트 감사는 해당 manager도 조회할 수 있다. 프로젝트 구성원은 workload 이벤트·진단을 조회한다. 진단은 대기 사유, 반환 상태, 최근 명령과 예약을 보여준다. ETA와 worker liveness는 아직 `unknown`이다. 원시 token/hash나 명령 payload는 조회 응답에 포함하지 않는다. 운영 OIDC는 verifier port 계약만 있으며 capability=false다.
 
 프로세스는 Ctrl-C로 종료하고 DB는 다음으로 중지한다. 데이터는 남는다.
 

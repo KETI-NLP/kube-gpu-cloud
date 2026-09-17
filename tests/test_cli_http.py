@@ -118,6 +118,26 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path):
             "integration test",
         )
         assert changed["revision"] == 2
+        people = cli("principal", "list")["items"]
+        alice = next(p for p in people if p["subject"] == "alice")
+        assert cli("principal", "show", alice["id"])["revision"] == 1
+        assert cli("membership", "list", h.project)["items"]
+        grant = cli(
+            "membership",
+            "set",
+            h.project,
+            alice["id"],
+            "--active",
+            "--role",
+            "manager",
+            "--revision",
+            "1",
+            "--key",
+            "cli-membership",
+            "--reason",
+            "project operator",
+        )
+        assert grant["revision"] == 2
         token.write_text(h.token)
         item = cli("workload", "submit", str(spec), "--key", "cli-1")
         assert cli("workload", "submit", str(spec), "--key", "cli-1") == item
@@ -128,6 +148,13 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path):
         tick()  # Automatic admission and Authorize in a separate process.
         assert cli("workload", "status", item["workload_id"])["phase"] == "Running"
         assert cli("usage", h.project)["reserved_gpu_units"] == 1
+        assert (
+            cli("workload", "diagnostics", item["workload_id"])["reservation"]["state"] == "Bound"
+        )
+        assert "runtime.authorize" in {
+            e["action"] for e in cli("workload", "events", item["workload_id"])["items"]
+        }
+        assert cli("audit", "list", "--project", h.project)["items"]
         cancel = cli(
             "workload", "cancel", item["workload_id"], "--revision", "1", "--key", "cli-cancel"
         )
@@ -145,6 +172,43 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path):
             "new-cancel",
             expected=4,
         )
+        token.write_text(h.operator)
+        disabled = cli(
+            "principal",
+            "set",
+            alice["id"],
+            "--disabled",
+            "--no-policy-admin",
+            "--revision",
+            "1",
+            "--key",
+            "cli-disable",
+            "--reason",
+            "access test",
+        )
+        assert disabled["revision"] == 2
+        token.write_text(h.token)
+        cli("whoami", expected=3)
+        token.write_text(h.operator)
+        assert (
+            cli(
+                "principal",
+                "set",
+                alice["id"],
+                "--enabled",
+                "--no-policy-admin",
+                "--revision",
+                "2",
+                "--key",
+                "cli-restore",
+                "--reason",
+                "restore access",
+            )["revision"]
+            == 3
+        )
+        assert "principal.update" in {e["action"] for e in cli("audit", "list")["items"]}
+        token.write_text(h.token)
+        assert cli("whoami")["id"] == alice["id"]
     finally:
         server.terminate()
         try:

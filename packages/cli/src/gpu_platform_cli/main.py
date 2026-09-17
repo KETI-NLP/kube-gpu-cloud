@@ -172,5 +172,109 @@ def set_quota(
         )
 
 
+principal_app = typer.Typer(no_args_is_help=True)
+membership_app = typer.Typer(no_args_is_help=True)
+audit_app = typer.Typer(no_args_is_help=True)
+app.add_typer(principal_app, name="principal")
+app.add_typer(membership_app, name="membership")
+app.add_typer(audit_app, name="audit")
+
+
+@principal_app.command("list")
+def principal_list(ctx: typer.Context, limit: int = 50, after_id: str | None = None):
+    with connection(ctx) as client:
+        emit(client.principals(limit, after_id))
+
+
+@principal_app.command("show")
+def principal_show(ctx: typer.Context, principal_id: str):
+    with connection(ctx) as client:
+        emit(client.principal(principal_id))
+
+
+@principal_app.command("set")
+def principal_set(
+    ctx: typer.Context,
+    principal_id: str,
+    disabled: Annotated[bool, typer.Option("--disabled/--enabled")],
+    policy_admin: Annotated[bool, typer.Option("--policy-admin/--no-policy-admin")],
+    revision: Annotated[int, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        emit(
+            client.update_principal(
+                principal_id,
+                revision,
+                {
+                    "disabled": disabled,
+                    "policy_admin": policy_admin,
+                    "reason": reason,
+                },
+                key,
+            )
+        )
+
+
+@membership_app.command("list")
+def membership_list(ctx: typer.Context, project: str, limit: int = 50, after_id: str | None = None):
+    with connection(ctx) as client:
+        emit(client.memberships(project, limit, after_id))
+
+
+@membership_app.command("set")
+def membership_set(
+    ctx: typer.Context,
+    project: str,
+    principal_id: str,
+    active: Annotated[bool, typer.Option("--active/--inactive")],
+    role: Annotated[str, typer.Option()],
+    revision: Annotated[int, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        emit(
+            client.update_membership(
+                project,
+                principal_id,
+                revision,
+                {
+                    "active": active,
+                    "role": role,
+                    "reason": reason,
+                },
+                key,
+            )
+        )
+
+
+@audit_app.command("list")
+def audit_list(
+    ctx: typer.Context,
+    project: str | None = None,
+    target: str | None = None,
+    limit: int = 50,
+    cursor: str | None = None,
+):
+    with connection(ctx) as client:
+        emit(client.audit(project, target, limit, cursor))
+
+
+@workload.command("events")
+def workload_events(
+    ctx: typer.Context, workload_id: str, limit: int = 50, cursor: str | None = None
+):
+    with connection(ctx) as client:
+        emit(client.events(workload_id, limit, cursor))
+
+
+@workload.command("diagnostics")
+def workload_diagnostics(ctx: typer.Context, workload_id: str):
+    with connection(ctx) as client:
+        emit(client.diagnostics(workload_id))
+
+
 if __name__ == "__main__":
     app()

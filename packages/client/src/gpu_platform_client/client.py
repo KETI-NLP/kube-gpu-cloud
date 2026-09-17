@@ -103,3 +103,59 @@ class Client:
             json=values,
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
+
+    def principals(self, limit=50, after_id=None):
+        params = {"limit": limit}
+        if after_id:
+            params["after_id"] = str(after_id)
+        return self.request("GET", "/api/v1/principals", params=params)
+
+    def principal(self, principal_id):
+        return self.request("GET", f"/api/v1/principals/{principal_id}")
+
+    def update_principal(self, principal_id, revision, values, key):
+        return self.request(
+            "PATCH",
+            f"/api/v1/principals/{principal_id}",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def memberships(self, project_id, limit=50, after_id=None):
+        params = {"limit": limit}
+        if after_id:
+            params["after_id"] = str(after_id)
+        return self.request("GET", f"/api/v1/projects/{project_id}/memberships", params=params)
+
+    def update_membership(self, project_id, principal_id, revision, values, key):
+        return self.request(
+            "PUT",
+            f"/api/v1/projects/{project_id}/memberships/{principal_id}",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def audit(self, project_id=None, target_id=None, limit=50, cursor=None):
+        return self.request(
+            "GET",
+            "/api/v1/audit",
+            params={
+                k: v
+                for k, v in {
+                    "project_id": project_id,
+                    "target_id": target_id,
+                    "limit": limit,
+                    "cursor": cursor,
+                }.items()
+                if v is not None
+            },
+        )
+
+    def events(self, workload_id, limit=50, cursor=None):
+        params = {"limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        return self.request("GET", f"/api/v1/workloads/{workload_id}/events", params=params)
+
+    def diagnostics(self, workload_id):
+        return self.request("GET", f"/api/v1/workloads/{workload_id}/diagnostics")

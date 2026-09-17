@@ -14,6 +14,7 @@ from psycopg_pool import PoolTimeout
 
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
+from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.schemas import (
     FAKE_POOL,
     FAKE_TEMPLATE,
@@ -42,6 +43,10 @@ CAPABILITIES = {
     "time_limits": True,
     "offline_deadline": False,
     "period_budget": False,
+    "identity_management": True,
+    "audit_read": True,
+    "workload_diagnostics": True,
+    "oidc": False,
     "auth_mode": "local-development",
     "protocol": "1.0",
 }
@@ -312,4 +317,5 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         )
         return JSONResponse(result, headers={"ETag": f'"{result["revision"]}"'})
 
+    register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     return app

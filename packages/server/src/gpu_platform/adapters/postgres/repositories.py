@@ -2,70 +2,7 @@ from uuid import UUID, uuid4
 
 from psycopg.types.json import Jsonb
 
-from gpu_platform.domain.models import Actor, Delivery, Problem
-
-
-class Identity:
-    def __init__(self, conn):
-        self.c = conn
-
-    def authenticate(self, token_hash: str, exclusive: bool = False) -> Actor:
-        row = self.c.execute(
-            "SELECT id,tenant_id,subject FROM control.principals WHERE token_hash=%s", (token_hash,)
-        ).fetchone()
-        if not row:
-            raise Problem("Unauthenticated", 401, "유효한 개발 credential이 필요합니다.")
-        self.c.execute(
-            "SELECT id FROM control.tenants WHERE id=%s "
-            + ("FOR UPDATE" if exclusive else "FOR SHARE"),
-            (row["tenant_id"],),
-        ).fetchone()
-        current = self.c.execute(
-            "SELECT * FROM control.principals WHERE id=%s FOR SHARE", (row["id"],)
-        ).fetchone()
-        if current["disabled"] or current["token_hash"] != token_hash:
-            raise Problem("Unauthenticated", 401, "비활성 또는 만료 credential입니다.")
-        return Actor(
-            current["tenant_id"], current["id"], current["subject"], current["policy_admin"]
-        )
-
-    def for_admission(self, tenant_id, principal_id):
-        self.c.execute("SELECT id FROM control.tenants WHERE id=%s FOR SHARE", (tenant_id,))
-        row = self.c.execute(
-            "SELECT * FROM control.principals WHERE tenant_id=%s AND id=%s FOR SHARE",
-            (tenant_id, principal_id),
-        ).fetchone()
-        if row is None or row["disabled"]:
-            raise Problem("PermissionRevoked", 403, "실행 권한이 철회되었습니다.")
-        return Actor(row["tenant_id"], row["id"], row["subject"], row["policy_admin"])
-
-    def authorize(self, actor: Actor, project_id: UUID, action: str, owner: UUID | None = None):
-        team = self.c.execute(
-            "SELECT billing_team_id FROM control.projects WHERE tenant_id=%s AND id=%s",
-            (actor.tenant_id, project_id),
-        ).fetchone()
-        if team:
-            self.c.execute(
-                "SELECT id FROM control.teams WHERE id=%s FOR SHARE", (team["billing_team_id"],)
-            )
-        project = self.c.execute(
-            "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s FOR SHARE",
-            (actor.tenant_id, project_id),
-        ).fetchone()
-        member = self.c.execute(
-            "SELECT role FROM control.memberships WHERE tenant_id=%s AND project_id=%s AND principal_id=%s AND active",
-            (actor.tenant_id, project_id, actor.id),
-        ).fetchone()
-        if not project or not member:
-            raise Problem("NotFound", 404, "접근 가능한 자원이 없습니다.")
-        if action == "cancel" and owner != actor.id and member["role"] != "manager":
-            raise Problem("Forbidden", 403, "타 사용자 작업의 취소 권한이 없습니다.")
-
-    def projects(self, actor: Actor):
-        return self.c.execute(
-            "SELECT p.id,p.name FROM control.projects p JOIN control.memberships m ON (p.tenant_id,p.id)=(m.tenant_id,m.project_id) WHERE p.tenant_id=%s AND m.principal_id=%s AND m.active ORDER BY p.id",
-            (actor.tenant_id, actor.id),
-        ).fetchall()
+from gpu_platform.domain.models import Delivery, Problem
 
 
 class Workloads:
@@ -75,8 +12,8 @@ class Workloads:
     def create(self, actor, spec):
         w, a, project = uuid4(), uuid4(), UUID(spec["project_id"])
         self.c.execute(
-            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id) SELECT %s,%s,%s,%s,%s,billing_team_id FROM control.projects WHERE tenant_id=%s AND id=%s",
-            (w, actor.tenant_id, project, actor.id, Jsonb(spec), actor.tenant_id, project),
+            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id,principal_revision,membership_revision) SELECT %s,p.tenant_id,p.id,%s,%s,p.billing_team_id,i.revision,m.revision FROM control.projects p JOIN control.memberships m ON (m.tenant_id,m.project_id)=(p.tenant_id,p.id) JOIN control.principals i ON i.id=m.principal_id WHERE p.tenant_id=%s AND p.id=%s AND i.id=%s",
+            (w, actor.id, Jsonb(spec), actor.tenant_id, project, actor.id),
         )
         self.c.execute(
             "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id) VALUES (%s,%s,%s,%s)",
@@ -192,6 +129,20 @@ class Workloads:
             "WHERE a.id=batch.attempt_id RETURNING batch.*",
             (limit,),
         ).fetchall()
+
+    def diagnostics(self, workload):
+        # One query for command/reservation facts; no raw outbox payload or runtime secrets.
+        return self.c.execute(
+            """SELECT
+            (SELECT row_to_json(r) FROM (SELECT state,gpu,cpu,memory::text AS memory
+             FROM control.reservations WHERE attempt_id=%(attempt)s) r) AS reservation,
+            coalesce((SELECT json_agg(c) FROM (SELECT id,operation_id,action,state,retries,error AS error_code,available_at,lease_until
+             FROM control.outbox WHERE workload_id=%(workload)s ORDER BY created_at DESC,id DESC LIMIT 20) c),'[]') AS commands,
+            (SELECT count(*)>20 FROM control.outbox WHERE workload_id=%(workload)s) AS commands_truncated,
+            coalesce((SELECT json_object_agg(state,n) FROM (SELECT state,count(*) AS n FROM control.outbox WHERE workload_id=%(workload)s GROUP BY state) c),'{}') AS command_counts,
+            clock_timestamp() AS observed_at""",
+            {"attempt": workload["attempt_id"], "workload": workload["id"]},
+        ).fetchone()
 
 
 class Operations:
@@ -312,3 +263,23 @@ class Operations:
             "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
         ).fetchall()
         return len(rows)
+
+    def audit_page(self, actor, project, target, limit, after):
+        clauses = ["tenant_id=%s"]
+        params = [actor.tenant_id]
+        if project is not None:
+            clauses.append("project_id=%s")
+            params.append(project)
+        if target is not None:
+            clauses.append("target_id=%s")
+            params.append(target)
+        if after:
+            clauses.append("(created_at,id)>(%s,%s)")
+            params.extend(after)
+        params.append(limit)
+        return self.c.execute(
+            "SELECT id,project_id,actor_id,action,target_id,detail,created_at FROM control.audit WHERE "
+            + " AND ".join(clauses)
+            + " ORDER BY created_at,id LIMIT %s",
+            params,
+        ).fetchall()

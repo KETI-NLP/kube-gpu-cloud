@@ -20,6 +20,8 @@ class Scheduler:
                 or w["release_state"] != "NotAllocated"
             ):
                 return False
+            if u.identity.workload_revoked(w):
+                raise Problem("PermissionRevoked", 403, "제출 이후 권한 철회 기록이 있습니다.")
             remaining = u.accounting.workload_time(w)["remaining_ms"]
             grant = u.policy.admit(actor, w, remaining)
             if grant is None:
@@ -64,6 +66,7 @@ class Scheduler:
                 actor = u.identity.for_admission(candidate["tenant_id"], candidate["submitter_id"])
                 w = u.workloads.get(actor, candidate["id"])
                 u.identity.authorize(actor, w["project_id"], "submit")
+                revoked = u.identity.workload_revoked(w)
             except Problem:
                 revoked = True
             expired_start = u.policy.start_expired(candidate["attempt_id"])
@@ -105,6 +108,10 @@ class Scheduler:
                 self.stop(candidate, "TimedOut")
 
     def tick(self):
+        with self.uow() as u:
+            revoked = u.identity.revoked_workloads()
+        for candidate in revoked:
+            self.stop(candidate, "PermissionRevoked")
         with self.uow() as u:
             active = u.workloads.candidates(active=True)
             waiting = u.workloads.candidates()

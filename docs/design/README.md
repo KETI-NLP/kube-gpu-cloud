@@ -1,9 +1,10 @@
-# 공용 GPU 플랫폼 상세 설계 v0.4
+# 공용 GPU 플랫폼 상세 설계 v0.5
 
-2026-09-17. **로컬 API/CLI에 quota·시간·모의 회계를 추가했다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
+2026-09-17. **로컬 API/CLI에 권한 관리·감사·진단과 내구 철회를 추가했다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [v0.5 계약](identity-diagnostics-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.5 권한·감사·진단](identity-diagnostics-contract.md) | 관리자/멤버십·철회/복구·감사/진단·OIDC port 경계 |
 | [v0.4 quota·시간·회계](quota-accounting-contract.md) | 원자 승인·자원시간·Unknown·CLI·검증 범위 |
 | [v0.3 구현 계약](implementation-contract.md) | 명령 키·잠금·모듈·DB/큐·버전·첫 범위의 채택 규칙 |
 | [개발 검증 기록](development-evidence.md) | 실제 코드/시험/요구 부분 증거와 미완료 |

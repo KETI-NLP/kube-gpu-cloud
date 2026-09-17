@@ -3,14 +3,17 @@ from importlib.resources import files
 from uuid import uuid4
 
 import psycopg
+import pytest
 from gpu_platform.adapters.postgres.bootstrap import ALICE, PROJECT, TENANT, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
+from gpu_platform.application.administration import Administration
 from gpu_platform.application.scheduler import Scheduler
-from gpu_platform.domain.models import Actor
+from gpu_platform.domain.models import Actor, Problem
 from psycopg import sql
 
 
-def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgres):
+@pytest.mark.parametrize("revoked", [None, "principal", "membership"])
+def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgres, revoked):
     name = "upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
         c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
@@ -56,6 +59,12 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "INSERT INTO control.ledger(id,tenant_id,project_id,attempt_id,event_key,gpu_ms) VALUES (%s,%s,%s,%s,'legacy',0)",
                 (uuid4(), TENANT, PROJECT, aid),
             )
+            if revoked == "principal":
+                c.execute("UPDATE control.principals SET disabled=true WHERE id=%s", (ALICE,))
+            elif revoked == "membership":
+                c.execute(
+                    "UPDATE control.memberships SET active=false WHERE principal_id=%s", (ALICE,)
+                )
         migrate(dsn)
         seed(
             dsn,
@@ -78,12 +87,31 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 2
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 3
         db = Database(dsn)
         try:
             with db.uow() as u:
                 w = u.workloads.get(Actor(TENANT, ALICE, "alice"), wid)
-            assert Scheduler(db.uow, None).admit(w)
+            if revoked:
+                admin = Administration(db.uow)
+                project = PROJECT if revoked == "membership" else None
+                values = (
+                    {"active": True, "role": "researcher"}
+                    if project
+                    else {"disabled": False, "policy_admin": False}
+                )
+                admin.change(
+                    "new-operator",
+                    ALICE,
+                    project,
+                    2,
+                    {**values, "reason": "post-upgrade restore"},
+                    "restore",
+                )
+                with pytest.raises(Problem, match="PermissionRevoked"):
+                    Scheduler(db.uow, None).admit(w)
+            else:
+                assert Scheduler(db.uow, None).admit(w)
         finally:
             db.close()
     finally:
