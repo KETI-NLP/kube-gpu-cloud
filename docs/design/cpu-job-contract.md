@@ -1,6 +1,6 @@
-# v0.7 CPU 자원 모델·Kubernetes Job adapter 계약
+# CPU 자원 모델·Kubernetes Job adapter 계약 — v0.8 보완
 
-2026-09-17. T-08a와 T-07b/T-08b의 첫 구현이다. **실제 Kubernetes REST를 호출하는 Python adapter를 구현했고, 장애 주입 API fixture 및 로컬 TLS 서버로 검증했다. 지정 클러스터에 Job을 실행한 증거는 아직 없다.** `cpu_job_adapter=experimental-unverified`, `kubernetes/gpu_execution/offline_deadline=false`를 유지한다.
+2026-09-17. v0.7의 CPU adapter를 v0.8에서 실제 지정 클러스터로 검증하고 관측 시각·Pod 증거 보존을 수정했다. [실제 결과·실패 이력·후속 gate](cpu-cluster-validation.md)가 최신 검증 기록이다. `cpu_job_adapter=experimental-cpu-smoke-tested`, `kubernetes/gpu_execution/offline_deadline=false`다.
 
 ## 입력·정책·회계
 
@@ -10,7 +10,7 @@
 
 새 CPU pool/physical 개발 cap은 GPU0/500m/512Mi/60초다. 기존 6계층 tenant/principal/team/project/pool/physical 예약을 그대로 적용한다. GPU 합계가 0이어도 CPU/RAM bucket을 잠그고 차감한다. 이 cap은 시험 설정이며 실제 잔여 CPU 용량의 자동 조사 결과가 아니다. 두 250m 예약 뒤 세 번째 요청은 기다린다.
 
-Pod UID를 allocation ID로 사용한다. 시작은 `PodScheduled=True`의 lastTransitionTime, 종료는 단일 컨테이너의 실제 terminated.finishedAt 증거다. GPU-ms는 0이며 CPU·메모리 시간과 workload 합집합 시간은 기존 정수 원장 규칙을 적용한다. PodScheduled/컨테이너 종료 시각이 없으면 추측하여 정산·반환하지 않는다. 이미지 pull 대기 중에도 관측한 scheduled 구간은 할당 시간에 포함한다.
+관측 시각은 원격 I/O 완료 후 로컬 clock으로 기록한다. 원격 시각으로 관측 시각을 보정하거나 시각 검증을 완화하지 않는다. Pod UID를 allocation ID로 사용한다. 시작은 `PodScheduled=True`의 lastTransitionTime, 종료는 단일 컨테이너의 실제 terminated.finishedAt 증거다. GPU-ms는 0이며 CPU·메모리 시간과 workload 합집합 시간은 기존 정수 원장 규칙을 적용한다. PodScheduled/컨테이너 종료 시각이 없으면 추측하여 정산·반환하지 않는다. 이미지 pull 대기 중에도 관측한 scheduled 구간은 할당 시간에 포함한다.
 
 workload의 execution_mode를 생성 시 저장한다. API 제출/취소/조회·감사와 quota/usage에서 fake와 experimental CPU를 구분한다. 프로젝트 usage의 mode가 혼합이면 `mixed`다. 집계와 mode는 한 SQL snapshot으로 조회한다. CPU evidence는 `kubernetes_api_observation`이며 실제 하드웨어 사용률 계측이나 클러스터 수용 시험 완료 표시가 아니다.
 
@@ -40,7 +40,9 @@ watch stream 대신 namespace 전체 Pod의 bounded relist를 수행한다(페�
 
 이것은 신뢰하는 Kubernetes API의 증거다. 강제 삭제·오래된 node Ready 정보·노드 고립 상황의 물리 프로세스 종료를 독립 계측한 것은 아니다. 증거가 없거나 Job/Pod가 먼저 삭제되면 Unknown/예약 보류 또는 미완료 상태로 남으며 조기 해제하지 않는다. terminal Pod의 시작/종료 증거가 없는 이미지 pull 실패·미스케줄 취소는 자동 반환을 완료하지 못할 수 있다. 노드 agent/독립 종료 증거와 조사·회계 정정 절차는 후속 gate다.
 
-`agent cleanup --attempt`는 journal에 전체 반환 증거가 저장된 Job만 처리한다. 현재 UID 확인 후 DeleteOptions UID precondition + Foreground 삭제를 요청한다. cleanup은 API의 자원 삭제 요청이며 GC 완료를 기다리는 기능은 아니다. 최종 시험 보고서에서 잔여 Job/Pod를 별도로 재조회해야 한다. namespace/SA/ClusterRole 등 bootstrap 자원은 이 명령이 삭제하지 않는다.
+v0.8 새 Job은 Pod template에 `gpu-platform.dev/terminal-evidence` finalizer를 넣고 관측 시 존재를 확인한다. 실제 취소 시 controller가 Pod 객체를 먼저 삭제하던 결함을 수정했다. 기존 v0.7 Job의 유실 증거를 소급 복원하지 않는다.
+
+`agent cleanup --attempt`는 journal에 전체 반환 증거가 저장된 Job만 처리한다. 먼저 owner Job UID·관측한 Pod UID·현재 terminal 상태를 확인하고 UID/resourceVersion/finalizer 값 test 뒤 자기 finalizer만 제거한다. 전체 증거를 이미 저장했다면 부모가 없는 경우에도 알려진 terminal Pod를 정리할 수 있다. 다른 finalizer는 보존한다. 현재 UID 확인 후 DeleteOptions UID precondition + Foreground 삭제를 요청한다. cleanup은 API의 자원 삭제 요청이며 GC 완료를 기다리는 기능은 아니다. 최종 시험 보고서에서 잔여 Job/Pod를 별도로 재조회해야 한다. namespace/SA/ClusterRole 등 bootstrap 자원은 이 명령이 삭제하지 않는다.
 
 ## 인증·배치 경계
 
@@ -48,7 +50,7 @@ watch stream 대신 namespace 전체 Pod의 bounded relist를 수행한다(페�
 
 SelfSubjectReview 응답이 정확히 `system:serviceaccount:<namespace>:agent-execution`인지 확인한다. 첨부 관리자 credential은 이 경로에서 거절한다. 이 검사만으로 SA의 모든 RBAC가 최소 권한임을 증명하지 않으며 실제 allow/deny 시험을 별도로 수행해야 한다. API/worker/agent는 개발 호스트 loopback, 원격에는 CPU workload만 두는 실험 경계다. 운영 OIDC/원격 agent public transport는 아직 없다.
 
-검토용 [bootstrap manifest](../../deploy/cpu-smoke-bootstrap.json)는 namespace/두 SA/Role·RoleBinding/제한 ClusterRole·Binding/ResourceQuota/LimitRange/default-deny NetworkPolicy를 포함한다. ClusterRole은 kube-system·시험 namespace와 workstation1의 **이름 지정 GET**, SelfSubjectReview만 허용한다. 기존 RBAC를 대체하지 않는다. workload SA token automount=false, namespace Pod Security restricted v1.35, Job non-root/읽기 전용 root/권한 상승 금지/capabilities drop ALL이다. 이번에는 적용하지 않았다.
+검토용 [bootstrap manifest](../../deploy/cpu-smoke-bootstrap.json)는 namespace/두 SA/Role·RoleBinding/제한 ClusterRole·Binding/ResourceQuota/LimitRange/default-deny NetworkPolicy를 포함한다. ClusterRole은 kube-system·시험 namespace와 workstation1의 **이름 지정 GET**, SelfSubjectReview만 허용한다. 기존 RBAC를 대체하지 않는다. workload SA token automount=false, namespace Pod Security restricted v1.35, Job non-root/읽기 전용 root/권한 상승 금지/capabilities drop ALL이다. v0.8 실제 시험에 적용한 후 정리했다. Role에는 자기 namespace pods/patch가 추가됐다. RBAC가 finalizer 필드로 권한을 제한하지는 않으므로 이 SA는 신뢰하는 전용 agent만 사용한다.
 
 ## 재현·다음 실제 시험
 
@@ -62,6 +64,6 @@ SelfSubjectReview 응답이 정확히 `system:serviceaccount:<namespace>:agent-e
 
 위 명령의 python/gpuctl은 저장소 `.venv/bin/` 실행 파일을 사용한다. 실제 시험은 순차 1 Job, GPU0, 컨테이너 250m/256Mi, 60초 deadline, 검증 창 10분을 기본으로 한다. namespace quota 2 Pods/500m은 controller 종료 지연을 위한 상한이며 추가 임의 시험 허용량으로 해석하지 않는다.
 
-**이번 미확인/미수행:** 제한 SA의 Rancher endpoint 인증 경로·audience/만료, 실제 namespace UID, image digest/pull, CPU 여유·NetworkPolicy/Pod Security 강제, 실제 controller의 종료/UID/GC, node partition. 따라서 T-08c와 T-07 전체는 미완료다. bootstrap 설치·실제 CPU Job·GPU 작업은 없었다.
+**현재 미확인/미수행:** NetworkPolicy data plane 강제·실제 token 만료/회전·node partition·독립 물리 반환·offline deadline·운영 HA는 남아 있다. 실제 인증·image pull·namespace/Job/Pod UID·정상 완료·취소·응답 유실 복구·GC 및 실패 시 Unknown 보존은 [v0.8 기록](cpu-cluster-validation.md)을 따른다. T-08c와 T-07 전체는 미완료다.
 
 공식 계약 근거: [Kubernetes v1.35 Job 종료·Pod 교체 정책](https://v1-35.docs.kubernetes.io/docs/concepts/workloads/controllers/job/), [API list/continuation·일관성](https://v1-35.docs.kubernetes.io/docs/reference/using-api/api-concepts/), [SelfSubjectReview](https://kubernetes.io/docs/reference/kubernetes-api/definitions/self-subject-review-v1-authentication/). 공식 계약, fixture 결과, 실제 cluster 검증은 서로 구분한다.

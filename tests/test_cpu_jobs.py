@@ -10,7 +10,7 @@ import pytest
 from conftest import query
 from gpu_platform.adapters.agent_runtime import RoutedRuntime
 from gpu_platform.application.worker import Worker
-from gpu_platform_agent.cpu_jobs import CpuJobs
+from gpu_platform_agent.cpu_jobs import FINALIZER, CpuJobs
 from gpu_platform_agent.cpu_journal import CpuJournal
 from gpu_platform_agent.journal import Journal, ProtocolError, digest, initialize, iso
 from gpu_platform_agent.kubernetes_http import CpuConfig, KubernetesError
@@ -80,7 +80,12 @@ class Api:
             self.pods = [
                 {
                     "metadata": {
+                        "name": "cpu-pod",
                         "uid": str(uuid4()),
+                        "resourceVersion": "1",
+                        "finalizers": list(
+                            body["spec"]["template"]["metadata"].get("finalizers", [])
+                        ),
                         "ownerReferences": [
                             {"uid": self.job["metadata"]["uid"], "controller": True}
                         ],
@@ -110,6 +115,13 @@ class Api:
                 raise TimeoutError("create response lost")
             return copy.deepcopy(self.job)
         if method == "PATCH":
+            if "/pods/" in path:
+                pod = self.pods[0]
+                assert body[0]["value"] == pod["metadata"]["uid"]
+                assert body[1]["value"] == pod["metadata"]["resourceVersion"]
+                assert body[2]["value"] == FINALIZER
+                pod["metadata"]["finalizers"].remove(FINALIZER)
+                return copy.deepcopy(pod)
             assert patch and body[0]["value"] == self.job["metadata"]["uid"]
             assert body[1]["value"] == self.job["metadata"]["resourceVersion"]
             self.job["spec"]["activeDeadlineSeconds"] = 1
@@ -275,6 +287,94 @@ def test_create_response_loss_restart_and_job_uid_persist_before_failed_relist(c
         assert len([c for c in api.calls if c[0] == "POST" and c[1].endswith("/jobs")]) == 1
 
 
+def test_observation_timestamp_is_after_remote_io(h, cpu, submit, monkeypatch):
+    directory, _, _, now, api, backend = cpu
+    http = enroll(h, cpu)
+    item = submit(body=cpu_spec(h)).json()
+    worker = Worker(h.db.uow, RoutedRuntime(h.db.uow, h.runtime))
+    request = api.request
+
+    def delayed_request(method, path, body=None, *, patch=False):
+        if method == "POST" and path.endswith("/jobs"):
+            # A Pod can be scheduled while the create response is in flight.
+            now[0] += 1500
+            api.now = now[0]
+        return request(method, path, body, patch=patch)
+
+    monkeypatch.setattr(api, "request", delayed_request)
+    with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
+        drive(h, worker, journal, http, item["workload_id"], "Running")
+        assert h.service.usage(h.token, UUID(h.project))["reserved_cpu_millicores"] == 250
+
+        def finishing_request(method, path, body=None, *, patch=False):
+            if "/pods?" in path:
+                api.finish()
+                now[0] = api.now + 1000
+            return request(method, path, body, patch=patch)
+
+        monkeypatch.setattr(api, "request", finishing_request)
+        view = drive(h, worker, journal, http, item["workload_id"], "Finished")
+        assert view["outcome"] == "Succeeded"
+        usage = h.service.usage(h.token, UUID(h.project))
+        assert usage["settled_cpu_millicore_ms"] == "250000"
+        assert usage["reserved_cpu_millicores"] == 0
+
+
+def test_cancel_retains_terminal_evidence_until_durable_release_and_cleanup(cpu, monkeypatch):
+    directory, _, _, now, api, backend = cpu
+    attempt = uuid4()
+    with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
+        journal.apply(cmd(cpu, attempt))
+        journal.apply(cmd(cpu, attempt, "Authorize"))
+        journal.apply(cmd(cpu, attempt, "Stop", 2))
+        api.pods[0]["metadata"]["deletionTimestamp"] = iso(now[0])
+        with pytest.raises(ProtocolError, match="terminal evidence"):
+            journal.cleanup(str(attempt))
+        assert FINALIZER in api.pods[0]["metadata"]["finalizers"]
+        api.finish(False)
+        now[0] += 2000
+        journal.refresh()
+        state = json.loads(journal.c.execute("SELECT state FROM executions").fetchone()[0])
+        assert state["release_verified"]
+        assert FINALIZER in api.pods[0]["metadata"]["finalizers"]
+
+    # Only our finalizer is removed. A lost DELETE response is retryable after reopen.
+    api.pods[0]["metadata"]["finalizers"].insert(0, "example.org/other-controller")
+    request = api.request
+
+    def fail_delete(method, path, body=None, *, patch=False):
+        if method == "DELETE":
+            assert api.pods[0]["metadata"]["finalizers"] == ["example.org/other-controller"]
+            raise KubernetesError(503)
+        return request(method, path, body, patch=patch)
+
+    monkeypatch.setattr(api, "request", fail_delete)
+    with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
+        with pytest.raises(KubernetesError):
+            journal.cleanup(str(attempt))
+    monkeypatch.setattr(api, "request", request)
+    with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
+        journal.cleanup(str(attempt))
+        journal.cleanup(str(attempt))
+    patches = [c for c in api.calls if c[0] == "PATCH" and "/pods/" in c[1]]
+    assert len(patches) == 1 and patches[0][2][-1]["path"] == "/metadata/finalizers/1"
+
+
+def test_cleanup_retained_pod_after_parent_deleted_requires_saved_proof(cpu):
+    directory, _, _, now, api, backend = cpu
+    attempt = uuid4()
+    with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
+        journal.apply(cmd(cpu, attempt))
+        journal.apply(cmd(cpu, attempt, "Authorize"))
+        api.finish()
+        now[0] += 2000
+        journal.refresh()
+        api.job = None  # Background parent deletion must not strand our finalizer.
+        journal.cleanup(str(attempt))
+        assert FINALIZER not in api.pods[0]["metadata"]["finalizers"]
+        journal.cleanup(str(attempt))
+
+
 def test_stop_before_authorize_and_missing_create_never_release_unsafely(cpu):
     directory, _, _, now, api, backend = cpu
     attempt = uuid4()
@@ -297,7 +397,9 @@ def test_stop_before_authorize_and_missing_create_never_release_unsafely(cpu):
         assert state["desired"] == "Cancel" and not state["release_verified"]
 
 
-@pytest.mark.parametrize("fault", ["node", "uid", "spec", "pod", "missing-pod", "admin"])
+@pytest.mark.parametrize(
+    "fault", ["node", "uid", "spec", "pod", "missing-pod", "finalizer", "admin"]
+)
 def test_uncertain_or_foreign_evidence_never_releases(cpu, fault):
     directory, _, _, now, api, backend = cpu
     attempt = uuid4()
@@ -318,6 +420,8 @@ def test_uncertain_or_foreign_evidence_never_releases(cpu, fault):
             api.username = "admin"
         if fault == "missing-pod":
             api.pods = []
+        if fault == "finalizer":
+            api.pods[0]["metadata"]["finalizers"] = []
         with pytest.raises(ProtocolError):
             journal.refresh()
         with pytest.raises(ProtocolError):

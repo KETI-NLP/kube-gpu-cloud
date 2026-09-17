@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.7. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 지정 cluster는 읽기 전용으로 조사했고 실제 CPU/GPU 작업과 설치는 수행하지 않았다. 아래는 quota·시간·모의 회계 및 권한 관리·감사·진단 및 로컬 agent 전송과 CPU Job adapter fixture까지의 부분 증거이며 전체 요구사항 수용 완료가 아니다. v0.6 기반 commit은 `6a315f9`, 이 단계 commit은 Git 이력에 있다.
+2026-09-17 / v0.8. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 기존 API/TLS fixture에 더해 지정 test cluster의 실제 CPU Job 정상 완료·취소·응답 유실 복구를 시험했다. [실제 기록과 미확정 예약](cpu-cluster-validation.md)을 함께 확인한다. GPU·멀티노드·운영 gate는 미완료다. 기반 commit은 `6c41598`, 이번 commit은 Git 이력에 있다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **86 passed, 2 dependency deprecation warnings, 84.75초** |
+| pytest 전체 | **90 passed, 2 dependency deprecation warnings, 85.95초** |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -82,6 +82,10 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 
 이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
 
+## v0.8 실제 CPU 통합
+
+[검증 보고서](cpu-cluster-validation.md)와 [증거 JSON](../evidence/cpu-cluster-2026-09-17.json)에 실제 UID·시간·image·권한·정리·보류 예약을 기록했다. 원격 I/O 완료 후 관측 시각 기록, Pod terminal-evidence finalizer와 조건부 cleanup을 수정했다. 회귀는 원격 I/O 중 스케줄/종료, terminal 보존·finalizer 제거 중 오류/재시작, finalizer 유실 거절, parent 선삭제 후 정리 4개를 추가했다. 과거 증거는 아래 버전별 이력으로 보존한다.
+
 ## v0.7 추가 증거와 한계
 
 | 검증 | 결과 |
@@ -97,7 +101,7 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 
 [CPU adapter 시험](../../tests/test_cpu_jobs.py) 16개, [HTTPS 시험](../../tests/test_kubernetes_https.py) 1개와 기존 [agent 시험](../../tests/test_agent_transport.py)의 v0.6 replay 1개를 추가했다. 이전 68개와 합계 86개가 통과했다. [CPU 계약](cpu-job-contract.md), [CpuJobs](../../packages/agent/src/gpu_platform_agent/cpu_jobs.py), [CpuJournal](../../packages/agent/src/gpu_platform_agent/cpu_journal.py), [Kubernetes HTTPS](../../packages/agent/src/gpu_platform_agent/kubernetes_http.py), [migration 005](../../packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql)를 연결한다.
 
-실제 CPU Job 실행, image pull, 제한 SA의 Rancher 인증, namespace/RBAC admission, NetworkPolicy 강제, controller/GC·node partition의 실제 반환 증거는 아직 없다. adapter는 watch 대신 bounded relist이며, 모호한 create/종료 증거가 없는 작업의 자동 조사·해제는 미지원이다. CPU API fixture 결과를 GPU/멀티노드·독립 deadline·운영 지원 증거로 바꾸지 않는다. 추가 runtime 의존성은 없으며 uv.lock과 기존 환경을 보존했다. `.local` DB도 004→005/init 2회 후 중지했으며 기존 workload/ledger/audit/agent 각 0행과 credential/checksum을 보존했다.
+v0.7 종료 당시에는 실제 CPU Job 실행, image pull, 제한 SA의 Rancher 인증, namespace/RBAC admission, NetworkPolicy 강제, controller/GC·node partition의 실제 반환 증거가 없었다. v0.8에서 확보한 부분 증거는 위 최신 보고서를 따른다. adapter는 watch 대신 bounded relist이며, 모호한 create/종료 증거가 없는 작업의 자동 조사·해제는 미지원이다. CPU API fixture 결과를 GPU/멀티노드·독립 deadline·운영 지원 증거로 바꾸지 않는다. 추가 runtime 의존성은 없으며 uv.lock과 기존 환경을 보존했다. `.local` DB도 004→005/init 2회 후 중지했으며 기존 workload/ledger/audit/agent 각 0행과 credential/checksum을 보존했다.
 
 ## 실제 파일 연결
 
@@ -111,7 +115,7 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 | T-06 / FR-34·AT-13 일부 | [CLI](../../packages/cli/src/gpu_platform_cli/main.py), [HTTP/프로세스 E2E](../../tests/test_cli_http.py) | 실제 runtime·자연 완료/재개·전체 대표 사용자 여정 |
 | T-07 / SA-01·03·04 일부 | [agent 명령 타입](../../packages/agent/src/gpu_platform_agent/commands.py), [로컬 전송/내구 시험](../../tests/test_agent_transport.py), HTTP E2E | 실제 Execution/Job·공유 cluster 신원/admission·Checkpoint와 PVC journal 내구성/HA |
 | T-09 / FR-07·시간·회계 일부 | [정책/예약](../../packages/server/src/gpu_platform/adapters/postgres/policy.py), [회계](../../packages/server/src/gpu_platform/adapters/postgres/accounting.py), [quota·복구 시험](../../tests/test_quota_accounting.py), [구간 산술](../../tests/test_accounting_math.py) | 실제 GPU 증거·독립 deadline·재개·기간 예산·회계 정정 미구현 |
-| T-08 / CPU 일부 | [CPU adapter/회계 fixture](../../tests/test_cpu_jobs.py), [TLS fixture](../../tests/test_kubernetes_https.py) | 실제 cluster CPU 수용·강제 종료/GC·원격 SA 인증 미검증 |
+| T-08 / CPU 일부 | [CPU adapter/회계 fixture](../../tests/test_cpu_jobs.py), [TLS fixture](../../tests/test_kubernetes_https.py) | 실제 CPU 정상 완료·취소·create 복구·SA 인증·GC 부분 검증; NetworkPolicy/노드 단절/독립 deadline/미확정 정정 미완료 |
 | T-07~11, R-01~07, UR-01 | 설계와 후속 gate 유지 | 실제 K8s/GPU·ETA/checkpoint·추론·kubeconfig 발급·운영 복원·UI 미구현 |
 
 기존 traceability 267행의 수용 조건은 그대로다. 위 부분 시험만으로 FR/AT 전체 행을 완료 처리하지 않는다. `tests/acceptance/...`는 여전히 미래 경로이며 현재 시험 경로는 위 표가 작성 원본이다.

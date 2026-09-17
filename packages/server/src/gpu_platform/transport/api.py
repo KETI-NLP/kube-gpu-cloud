@@ -31,7 +31,7 @@ from gpu_platform.transport.schemas import (
 
 CAPABILITIES = {
     "execution_mode": "fake",
-    "cpu_job_adapter": "experimental-unverified",
+    "cpu_job_adapter": "experimental-cpu-smoke-tested",
     "fake_prepare_cancel": True,
     "kubernetes": False,
     "gpu_execution": False,

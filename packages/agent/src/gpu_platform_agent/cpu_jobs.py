@@ -8,6 +8,7 @@ from gpu_platform_agent.kubernetes_http import CpuConfig, KubernetesAPI, Kuberne
 
 LABEL = "gpu-platform.dev/attempt"
 HASH = "gpu-platform.dev/spec-hash"
+FINALIZER = "gpu-platform.dev/terminal-evidence"
 
 
 def subset(expected, actual):
@@ -82,7 +83,7 @@ class CpuJobs:
                 "podReplacementPolicy": "Failed",
                 "activeDeadlineSeconds": deadline_seconds,
                 "template": {
-                    "metadata": {"labels": {LABEL: attempt}},
+                    "metadata": {"labels": {LABEL: attempt}, "finalizers": [FINALIZER]},
                     "spec": {
                         "restartPolicy": "Never",
                         "serviceAccountName": "workload",
@@ -203,6 +204,9 @@ class CpuJobs:
         all_terminal = bool(pods)
         for pod in pods:
             uid = pod["metadata"]["uid"]
+            if FINALIZER in manifest["spec"]["template"]["metadata"].get("finalizers", []):
+                if FINALIZER not in pod["metadata"].get("finalizers", []):
+                    raise ProtocolError("Pod evidence finalizer missing")
             if uid not in known:
                 known.append(uid)
                 persist(state)
@@ -336,10 +340,45 @@ class CpuJobs:
         self.preflight()
         path = self.jobs + "/" + saved["manifest"]["metadata"]["name"]
         job = self.get(path)
+        if job is not None and job["metadata"]["uid"] != saved["job_uid"]:
+            raise ProtocolError("refuse cleanup of replacement Job")
+        for pod in self.list_pods():
+            meta = pod["metadata"]
+            if not any(
+                owner.get("uid") == saved["job_uid"] and owner.get("controller") is True
+                for owner in meta.get("ownerReferences", [])
+            ):
+                continue
+            if meta["uid"] not in saved["pod_uids"]:
+                raise ProtocolError("refuse cleanup of unobserved Pod")
+            finalizers = meta.get("finalizers", [])
+            if FINALIZER not in finalizers:
+                continue
+            statuses = pod.get("status", {}).get("containerStatuses", [])
+            if (
+                pod.get("status", {}).get("phase") not in {"Succeeded", "Failed"}
+                or len(statuses) != 1
+                or not statuses[0].get("state", {}).get("terminated", {}).get("finishedAt")
+            ):
+                raise ProtocolError("refuse evidence finalizer removal before termination")
+            index = finalizers.index(FINALIZER)
+            self.api.request(
+                "PATCH",
+                self.pods + "/" + meta["name"],
+                [
+                    {"op": "test", "path": "/metadata/uid", "value": meta["uid"]},
+                    {
+                        "op": "test",
+                        "path": "/metadata/resourceVersion",
+                        "value": meta["resourceVersion"],
+                    },
+                    {"op": "test", "path": f"/metadata/finalizers/{index}", "value": FINALIZER},
+                    {"op": "remove", "path": f"/metadata/finalizers/{index}"},
+                ],
+                patch=True,
+            )
         if job is None:
             return
-        if job["metadata"]["uid"] != saved["job_uid"]:
-            raise ProtocolError("refuse cleanup of replacement Job")
         self.api.request(
             "DELETE",
             path,

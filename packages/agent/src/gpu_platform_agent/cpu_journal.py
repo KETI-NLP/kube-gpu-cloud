@@ -40,6 +40,10 @@ class CpuJournal(Journal):
 
         if not state.get("release_verified"):
             state = self.jobs.reconcile(state, self.clock(), persist)
+            # Kubernetes may schedule/finish a Pod while the requests are in flight.
+            # Timestamp the received snapshot, not the start of remote I/O. Never
+            # synthesize this timestamp from a remote node's clock.
+            state["observed_ms"] = max(state["observed_ms"], self.clock())
 
         def commit():
             self.store_state(attempt, row["command_id"], state)

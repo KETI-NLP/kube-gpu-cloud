@@ -80,6 +80,17 @@
           "verbs": [
             "get"
           ]
+        },
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "pods"
+          ],
+          "verbs": [
+            "patch"
+          ]
         }
       ]
     },

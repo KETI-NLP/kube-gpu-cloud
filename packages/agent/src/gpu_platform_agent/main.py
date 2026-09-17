@@ -1,4 +1,4 @@
-"""Local-only agent runner. No Kubernetes client, shell execution, or GPU calls."""
+"""Loopback control-plane agent with simulated or explicit experimental CPU runtime."""
 
 import argparse
 import json

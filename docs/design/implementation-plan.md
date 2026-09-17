@@ -1,6 +1,6 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
-2026-09-17. v0.7: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 예산 및 실제 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. 다음은 [CPU Job 계약](cpu-job-contract.md)의 T-08c 제한 SA·immutable image·실제 CPU 수명 시험이다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
+2026-09-17. v0.8: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 예산 및 실제 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. 다음은 같은 보고서의 T-08d-1 관측 오류 격리·T-08d-2 미확정 정정 및 잔여 장애/격리 gate다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
 
 ## M1 시작 티켓
 

@@ -1,12 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송.** 실험용 CPU Job adapter와 자연 완료·CPU 정산을 추가했으며 실제 클러스터 수용 시험은 아직 수행하지 않았다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
 - quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 권한 계약: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
 - agent 계약: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
-- 이번 단계: [v0.7 CPU Job 계약](docs/design/cpu-job-contract.md)
+- 이번 단계: [v0.8 실제 CPU 검증·후속 티켓](docs/design/cpu-cluster-validation.md) · [CPU Job 계약](docs/design/cpu-job-contract.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
 - 구현 증거와 요구사항별 남은 범위: [개발 검증 기록](docs/design/development-evidence.md)
 - 전체 설계: [문서 색인](docs/design/README.md)
@@ -118,11 +118,11 @@ API/worker를 실행한 상태에서 agent 신원·내구 journal을 초기화�
 
 ## 실험용 CPU Job adapter
 
-[CPU Job 계약](docs/design/cpu-job-contract.md)에 실제 실행 준비·등록·취소·정리 명령이 있다. `cpu-smoke`는 GPU0/1 node/250m CPU/256Mi RAM/60초 이하의 고정 Job이다. agent는 실제 Kubernetes REST를 호출할 수 있지만 **현재 검증 결과는 장애 주입 API·로컬 TLS fixture**다. capability의 `cpu_job_adapter=experimental-unverified`와 `kubernetes=false`를 구분한다.
+[CPU Job 계약](docs/design/cpu-job-contract.md)에 실제 실행 준비·등록·취소·정리 명령이 있다. `cpu-smoke`는 GPU0/1 node/250m CPU/256Mi RAM/60초 이하의 고정 Job이다. 지정 test cluster에서 실제 정상 완료·취소·생성 응답 유실 복구를 검증했다. [시험 결과](docs/design/cpu-cluster-validation.md)의 한계와 최초 실패의 Unknown 예약을 확인한다. `cpu_job_adapter=experimental-cpu-smoke-tested`는 한정된 이력이며 `kubernetes=false`는 유지한다.
 
-[작업 예제](examples/cpu-workload.json), [agent 설정 예제](examples/cpu-agent-config.example.json), [최소 권한 bootstrap manifest](deploy/cpu-smoke-bootstrap.json)를 제공한다. 지정 cluster 식별·제한 SA의 인증/RBAC·immutable Python image digest를 먼저 채워야 하며 placeholder 설정은 실행을 거절한다. 첨부 관리자 kubeconfig를 runtime credential로 사용하지 않는다. manifest는 아직 설치하지 않았다.
+[작업 예제](examples/cpu-workload.json), [agent 설정 예제](examples/cpu-agent-config.example.json), [최소 권한 bootstrap manifest](deploy/cpu-smoke-bootstrap.json)를 제공한다. 지정 cluster 식별·제한 SA의 인증/RBAC·immutable Python image digest를 먼저 채워야 하며 placeholder 설정은 실행을 거절한다. 첨부 관리자 kubeconfig를 runtime credential로 사용하지 않는다. 이번 검증에서는 전용 자원을 생성·시험한 후 전부 정리했다. 재실행에는 새로운 namespace UID와 단기 credential 검증이 필요하다.
 
-CPU agent는 별도 directory에 `init --backend kubernetes-cpu-experimental`로 초기화하고 `run --kubernetes-config PATH`로 선택한다. 기존 local agent가 등록된 project의 runtime을 자동 교체하지 않는다. 신규/미등록 project에서 관리자로 등록한 뒤 CPU 예제를 제출한다. GPU 사용량이 0이어도 CPU/RAM quota와 자원시간을 예약·정산한다. 자연 완료는 Succeeded/Failed, 취소는 모든 종료 증거 확인 후 Finished로 처리한다.
+CPU agent는 별도 directory에 `init --backend kubernetes-cpu-experimental`로 초기화하고 `run --kubernetes-config PATH`로 선택한다. 기존 local agent가 등록된 project의 runtime을 자동 교체하지 않는다. 신규/미등록 project에서 관리자로 등록한 뒤 CPU 예제를 제출한다. GPU 사용량이 0이어도 CPU/RAM quota와 자원시간을 예약·정산한다. 자연 완료는 Succeeded/Failed, 취소는 모든 종료 증거 확인 후 Finished로 처리한다. Pod finalizer가 증거를 보존하며 cleanup에 자기 namespace pods/patch 권한이 필요하다.
 
 프로세스는 Ctrl-C로 종료하고 DB는 다음으로 중지한다. 데이터는 남는다.
 

@@ -1,0 +1,1981 @@
+{
+  "schema_version": 1,
+  "base_commit": "6c41598",
+  "observed_date": "2026-09-17",
+  "execution_window_utc": [
+    "2026-09-17T03:05:00Z",
+    "2026-09-17T03:13:57.583268Z"
+  ],
+  "environment": {
+    "observed_at": "2026-09-17T03:00:03.498377+00:00",
+    "endpoint": "https://rancher.10.1.92.12.sslip.io/k8s/clusters/local",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "rancher_ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+    "direct_ca_sha256": "9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86",
+    "node": {
+      "name": "workstation1",
+      "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "architecture": "amd64",
+      "kubelet": "v1.35.5+rke2r2",
+      "allocatable": {
+        "cpu": "16",
+        "ephemeral-storage": "99834798412",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "65561020Ki",
+        "nvidia.com/gpu": "1",
+        "pods": "110"
+      },
+      "addresses": [
+        {
+          "address": "10.1.92.11",
+          "type": "InternalIP"
+        },
+        {
+          "address": "workstation1",
+          "type": "Hostname"
+        }
+      ],
+      "taints": []
+    },
+    "api_endpoints": [
+      {
+        "addresses": [
+          {
+            "ip": "10.1.92.12"
+          }
+        ],
+        "ports": [
+          {
+            "name": "https",
+            "port": 6443,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "collisions": []
+  },
+  "image": {
+    "observed_at": "2026-09-17T03:00:35.950183+00:00",
+    "tag": "docker.io/library/python:3.12-slim-bookworm",
+    "index_digest": "sha256:782412e85d0f0984994c290652577d4018aff08145c85b262bb63dc0c7522254",
+    "image": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+    "platform": {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    "compressed_bytes": 45438285,
+    "python_version": "3.12.14"
+  },
+  "authentication": [
+    {
+      "endpoint": "rancher",
+      "server": "https://rancher.10.1.92.12.sslip.io/k8s/clusters/local",
+      "result": "accepted",
+      "username": "system:serviceaccount:gpu-platform-dev-p-cpu:agent-execution"
+    },
+    {
+      "endpoint": "direct",
+      "server": "https://10.1.92.12:6443",
+      "result": "accepted",
+      "username": "system:serviceaccount:gpu-platform-dev-p-cpu:agent-execution"
+    }
+  ],
+  "rbac_initial": [
+    {
+      "check": "own-jobs-create",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "check": "own-jobs-patch",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "check": "own-jobs-delete",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "check": "own-pods-list",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "check": "other-jobs-create",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "secrets-list",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "pods-create",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "pods-exec",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "roles-create",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "node-patch",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "other-node-read",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "impersonate",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "check": "token-create",
+      "expected": false,
+      "allowed": false
+    }
+  ],
+  "finalizer_rbac_added": {
+    "resource": "pods",
+    "verbs": [
+      "patch"
+    ],
+    "scope": "each dedicated namespace; not field-restricted"
+  },
+  "security": [
+    {
+      "check": "secrets-list",
+      "status": 403
+    },
+    {
+      "check": "other-namespace-job-dry-run",
+      "status": 403
+    },
+    {
+      "check": "restricted-pod",
+      "dry_run": true,
+      "accepted": true,
+      "pod_security_rejection": false,
+      "reason": null
+    },
+    {
+      "check": "privileged-pod",
+      "dry_run": true,
+      "accepted": false,
+      "pod_security_rejection": true,
+      "reason": "Error from server (Forbidden): error when creating \"STDIN\": pods \"admission-dry-run\" is forbidden: violates PodSecurity \"restricted:v1.35\": privileged (container \"cpu\" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container \"cpu\" must set securityContext.allowPrivilegeEscalation=false)"
+    }
+  ],
+  "credentials": [
+    {
+      "issued_at": "2026-09-17T03:01:19.948110+00:00",
+      "expiration": "2026-09-17T03:16:19Z",
+      "run_id": "cpu-live-50de22b7a8b9"
+    },
+    {
+      "issued_at": "2026-09-17T03:12:42.800639+00:00",
+      "expiration": "2026-09-17T03:27:42Z",
+      "run_id": "cpu-live-b2e26338881b"
+    }
+  ],
+  "bootstrap": [
+    [
+      {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "name": "gpu-platform-dev-p-cpu",
+        "namespace": null,
+        "uid": "be20e7f9-564c-49b1-9aa6-27d7428e6d3d",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "name": "agent-execution",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "2d23bcb9-8423-465b-ae5f-5d9456e6701a",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "name": "workload",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "5fd00c72-ae77-4b39-a615-c82a6e968bd2",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "Role",
+        "name": "cpu-jobs",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "e7354576-4297-4d03-8104-4c252ae9489f",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "RoleBinding",
+        "name": "cpu-jobs",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "6f558bd7-9726-41ff-afb9-9103906ddbfc",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRole",
+        "name": "gpu-platform-dev-cpu-identity",
+        "namespace": null,
+        "uid": "dba45a47-a59f-4054-a484-cf406ee046e5",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-cpu-identity",
+        "namespace": null,
+        "uid": "120dc7fa-1faf-4db1-8848-4fe23efa3436",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "ResourceQuota",
+        "name": "cpu-smoke",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "6614bbfb-7b41-4e25-acd4-4cd569965173",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "LimitRange",
+        "name": "cpu-smoke",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "a8924420-d3e0-41bd-b9fa-be7ad4d591fa",
+        "run_id": "cpu-live-50de22b7a8b9"
+      },
+      {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "name": "default-deny",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "7fed152f-f6e1-4a32-a0b2-c1f9d99cf5b9",
+        "run_id": "cpu-live-50de22b7a8b9"
+      }
+    ],
+    [
+      {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "name": "gpu-platform-dev-p-cpu-retained",
+        "namespace": null,
+        "uid": "2ab843c4-61bc-48af-a8ff-6dc004b91071",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "name": "agent-execution",
+        "namespace": "gpu-platform-dev-p-cpu-retained",
+        "uid": "309aae7d-1a64-4fbe-b061-8ddd0c06d00a",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "name": "workload",
+        "namespace": "gpu-platform-dev-p-cpu-retained",
+        "uid": "6e3e3723-8d51-4146-80ce-2b656dbf3d00",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "Role",
+        "name": "cpu-jobs",
+        "namespace": "gpu-platform-dev-p-cpu-retained",
+        "uid": "d7a1aeda-0e0b-4ec0-bfbf-12580949a010",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "RoleBinding",
+        "name": "cpu-jobs",
+        "namespace": "gpu-platform-dev-p-cpu-retained",
+        "uid": "4b0c1a62-b7c0-4915-b1a1-d8f4dba9eefa",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRole",
+        "name": "gpu-platform-dev-cpu-identity-retained",
+        "namespace": null,
+        "uid": "8cbd2561-2d8f-4b11-9e2f-ca3abe083e0f",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-cpu-identity-retained",
+        "namespace": null,
+        "uid": "4c595a3b-6242-4dc5-910d-508968d1d3a1",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "ResourceQuota",
+        "name": "cpu-smoke",
+        "namespace": "gpu-platform-dev-p-cpu-retained",
+        "uid": "481f76be-72a7-4fa0-94d0-783dc3f5e19d",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "v1",
+        "kind": "LimitRange",
+        "name": "cpu-smoke",
+        "namespace": "gpu-platform-dev-p-cpu-retained",
+        "uid": "1aad6b2b-11d4-42e4-895b-560b90e0be99",
+        "run_id": "cpu-live-b2e26338881b"
+      },
+      {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "name": "default-deny",
+        "namespace": "gpu-platform-dev-p-cpu-retained",
+        "uid": "01f03857-275d-494e-9ad7-659bab678b1a",
+        "run_id": "cpu-live-b2e26338881b"
+      }
+    ]
+  ],
+  "scenarios": [
+    {
+      "scenario": "complete",
+      "workload_id": "8befe430-11ab-4175-95b5-e6ec2be7de77",
+      "attempt_id": "95045605-4a68-45aa-979b-1d17fda02423",
+      "phase": "Finished",
+      "outcome": "Cancelled",
+      "health": "Healthy",
+      "release_state": "ReleaseVerified",
+      "time": {
+        "consumed_ms": 28000,
+        "remaining_ms": 32000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "transitions": [
+        "Finished"
+      ],
+      "journal_reopens": 1,
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "pods": [
+        {
+          "uid": "b3ec1d1c-32a1-4c22-b1a3-659f6a567b7e",
+          "name": "gp-95045605-4a68-45aa-979b-1d17fda02423-gdjrm",
+          "finalizers": [],
+          "deletion_timestamp": null,
+          "spec": {
+            "containers": [
+              {
+                "name": "cpu",
+                "image": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "command": [
+                  "python3",
+                  "-c",
+                  "import time; print('cpu-smoke', flush=True); time.sleep(20)"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "IfNotPresent",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Never",
+            "terminationGracePeriodSeconds": 5,
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/hostname": "workstation1"
+            },
+            "serviceAccountName": "workload",
+            "serviceAccount": "workload",
+            "automountServiceAccountToken": false,
+            "nodeName": "workstation1",
+            "securityContext": {
+              "runAsUser": 65532,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority"
+          },
+          "status": {
+            "phase": "Succeeded",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:05:30Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:05:00Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:05:29Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:05:29Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:05:00Z"
+              }
+            ],
+            "containerStatuses": [
+              {
+                "name": "cpu",
+                "state": {
+                  "terminated": {
+                    "exitCode": 0,
+                    "reason": "Completed",
+                    "startedAt": "2026-09-17T03:05:08Z",
+                    "finishedAt": "2026-09-17T03:05:28Z",
+                    "containerID": "containerd://b4080f8978e1f9c6eadbeec3560c8e36bb1181aa3afe4e66228633f61023e2e9"
+                  }
+                },
+                "lastState": {},
+                "ready": false,
+                "restartCount": 0,
+                "image": "sha256:59bf1d95c965f12dfc14afaf5af778fc1dbe5b372bd5c281645fc34d4c75d4e7",
+                "imageID": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "containerID": "containerd://b4080f8978e1f9c6eadbeec3560c8e36bb1181aa3afe4e66228633f61023e2e9",
+                "started": false,
+                "allocatedResources": {
+                  "cpu": "250m",
+                  "memory": "256Mi"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "user": {
+                  "linux": {
+                    "uid": 65532,
+                    "gid": 0,
+                    "supplementalGroups": [
+                      0
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "job": {
+        "uid": "8df6edb9-4477-4560-9bcb-f760b4f26117",
+        "name": "gp-95045605-4a68-45aa-979b-1d17fda02423",
+        "status": {
+          "conditions": [
+            {
+              "type": "SuccessCriteriaMet",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:05:31Z",
+              "lastTransitionTime": "2026-09-17T03:05:31Z",
+              "reason": "CompletionsReached",
+              "message": "Reached expected number of succeeded pods"
+            },
+            {
+              "type": "Complete",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:05:31Z",
+              "lastTransitionTime": "2026-09-17T03:05:31Z",
+              "reason": "CompletionsReached",
+              "message": "Reached expected number of succeeded pods"
+            }
+          ],
+          "startTime": "2026-09-17T03:05:00Z",
+          "completionTime": "2026-09-17T03:05:31Z",
+          "succeeded": 1,
+          "terminating": 0,
+          "uncountedTerminatedPods": {},
+          "ready": 0
+        }
+      }
+    },
+    {
+      "scenario": "complete-after-fix",
+      "workload_id": "6efbf37f-4fd0-4c49-ae24-094295785a7e",
+      "attempt_id": "987563d8-da52-4bcc-ab5e-d7857524793e",
+      "phase": "Finished",
+      "outcome": "Succeeded",
+      "health": "Healthy",
+      "release_state": "ReleaseVerified",
+      "time": {
+        "consumed_ms": 21000,
+        "remaining_ms": 39000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "transitions": [
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "journal_reopens": 16,
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "pods": [
+        {
+          "uid": "4c3cdd69-3510-4c03-b32e-3d7b60ff838f",
+          "name": "gp-987563d8-da52-4bcc-ab5e-d7857524793e-sgzvb",
+          "finalizers": [],
+          "deletion_timestamp": null,
+          "spec": {
+            "containers": [
+              {
+                "name": "cpu",
+                "image": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "command": [
+                  "python3",
+                  "-c",
+                  "import time; print('cpu-smoke', flush=True); time.sleep(20)"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "IfNotPresent",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Never",
+            "terminationGracePeriodSeconds": 5,
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/hostname": "workstation1"
+            },
+            "serviceAccountName": "workload",
+            "serviceAccount": "workload",
+            "automountServiceAccountToken": false,
+            "nodeName": "workstation1",
+            "securityContext": {
+              "runAsUser": 65532,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority"
+          },
+          "status": {
+            "phase": "Succeeded",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:08:37Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:08:14Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:08:36Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:08:36Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:08:14Z"
+              }
+            ],
+            "containerStatuses": [
+              {
+                "name": "cpu",
+                "state": {
+                  "terminated": {
+                    "exitCode": 0,
+                    "reason": "Completed",
+                    "startedAt": "2026-09-17T03:08:15Z",
+                    "finishedAt": "2026-09-17T03:08:35Z",
+                    "containerID": "containerd://6671f6ee69d07b856eff1dec42e26643b54054ea41c631aae938bb8d9ec7ff9e"
+                  }
+                },
+                "lastState": {},
+                "ready": false,
+                "restartCount": 0,
+                "image": "sha256:59bf1d95c965f12dfc14afaf5af778fc1dbe5b372bd5c281645fc34d4c75d4e7",
+                "imageID": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "containerID": "containerd://6671f6ee69d07b856eff1dec42e26643b54054ea41c631aae938bb8d9ec7ff9e",
+                "started": false,
+                "allocatedResources": {
+                  "cpu": "250m",
+                  "memory": "256Mi"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "user": {
+                  "linux": {
+                    "uid": 65532,
+                    "gid": 0,
+                    "supplementalGroups": [
+                      0
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "job": {
+        "uid": "0c34c268-ceb7-4f83-bf4e-c5aca332f7f4",
+        "name": "gp-987563d8-da52-4bcc-ab5e-d7857524793e",
+        "status": {
+          "conditions": [
+            {
+              "type": "SuccessCriteriaMet",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:08:38Z",
+              "lastTransitionTime": "2026-09-17T03:08:38Z",
+              "reason": "CompletionsReached",
+              "message": "Reached expected number of succeeded pods"
+            },
+            {
+              "type": "Complete",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:08:38Z",
+              "lastTransitionTime": "2026-09-17T03:08:38Z",
+              "reason": "CompletionsReached",
+              "message": "Reached expected number of succeeded pods"
+            }
+          ],
+          "startTime": "2026-09-17T03:08:14Z",
+          "completionTime": "2026-09-17T03:08:38Z",
+          "succeeded": 1,
+          "terminating": 0,
+          "uncountedTerminatedPods": {},
+          "ready": 0
+        }
+      }
+    },
+    {
+      "scenario": "cancel",
+      "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+      "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+      "phase": "Stopping",
+      "outcome": null,
+      "health": "Unknown",
+      "release_state": "ReleaseUnknown",
+      "time": {
+        "consumed_ms": 353708,
+        "remaining_ms": 0,
+        "overrun_ms": 293708,
+        "provisional": true
+      },
+      "transitions": [
+        "Queued",
+        "Preparing",
+        "Running",
+        "Stopping"
+      ],
+      "journal_reopens": 4,
+      "cleanup": null,
+      "pods": []
+    },
+    {
+      "scenario": "cancel-retained",
+      "workload_id": "0a6333bf-a9eb-4d5b-8c76-8510e56008ab",
+      "attempt_id": "93354fb5-266d-40a4-b008-1bd07affa91b",
+      "phase": "Finished",
+      "outcome": "Cancelled",
+      "health": "Healthy",
+      "release_state": "ReleaseVerified",
+      "time": {
+        "consumed_ms": 9000,
+        "remaining_ms": 51000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "transitions": [
+        "Queued",
+        "Preparing",
+        "Running",
+        "Stopping",
+        "Finished"
+      ],
+      "journal_reopens": 8,
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "pods": [
+        {
+          "uid": "62462658-7a76-4f79-9598-c51d05ae5954",
+          "name": "gp-93354fb5-266d-40a4-b008-1bd07affa91b-pjcm5",
+          "finalizers": [
+            "gpu-platform.dev/terminal-evidence"
+          ],
+          "deletion_timestamp": "2026-09-17T03:13:20Z",
+          "spec": {
+            "containers": [
+              {
+                "name": "cpu",
+                "image": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "command": [
+                  "python3",
+                  "-c",
+                  "import time; print('cpu-smoke', flush=True); time.sleep(20)"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "IfNotPresent",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Never",
+            "terminationGracePeriodSeconds": 5,
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/hostname": "workstation1"
+            },
+            "serviceAccountName": "workload",
+            "serviceAccount": "workload",
+            "automountServiceAccountToken": false,
+            "nodeName": "workstation1",
+            "securityContext": {
+              "runAsUser": 65532,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority"
+          },
+          "status": {
+            "phase": "Failed",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 2,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:19Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 2,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:10Z"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 2,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:19Z",
+                "reason": "PodFailed"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 2,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:19Z",
+                "reason": "PodFailed"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 2,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:10Z"
+              }
+            ],
+            "containerStatuses": [
+              {
+                "name": "cpu",
+                "state": {
+                  "terminated": {
+                    "exitCode": 137,
+                    "reason": "Error",
+                    "startedAt": "2026-09-17T03:13:11Z",
+                    "finishedAt": "2026-09-17T03:13:19Z",
+                    "containerID": "containerd://5bb5c4bd4b00c587d9b1358480e92b990082a4213d2fda26dbb202cb97733aa8"
+                  }
+                },
+                "lastState": {},
+                "ready": false,
+                "restartCount": 0,
+                "image": "sha256:59bf1d95c965f12dfc14afaf5af778fc1dbe5b372bd5c281645fc34d4c75d4e7",
+                "imageID": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "containerID": "containerd://5bb5c4bd4b00c587d9b1358480e92b990082a4213d2fda26dbb202cb97733aa8",
+                "started": false,
+                "allocatedResources": {
+                  "cpu": "250m",
+                  "memory": "256Mi"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "user": {
+                  "linux": {
+                    "uid": 65532,
+                    "gid": 0,
+                    "supplementalGroups": [
+                      0
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "job": {
+        "uid": "4a72189c-a71f-4805-a026-a1b32aa27633",
+        "name": "gp-93354fb5-266d-40a4-b008-1bd07affa91b",
+        "status": {
+          "conditions": [
+            {
+              "type": "FailureTarget",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:13:14Z",
+              "lastTransitionTime": "2026-09-17T03:13:14Z",
+              "reason": "DeadlineExceeded",
+              "message": "Job was active longer than specified deadline"
+            },
+            {
+              "type": "Failed",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:13:20Z",
+              "lastTransitionTime": "2026-09-17T03:13:20Z",
+              "reason": "DeadlineExceeded",
+              "message": "Job was active longer than specified deadline"
+            }
+          ],
+          "startTime": "2026-09-17T03:13:10Z",
+          "failed": 1,
+          "terminating": 0,
+          "uncountedTerminatedPods": {},
+          "ready": 0
+        }
+      }
+    },
+    {
+      "scenario": "lost-create-response",
+      "workload_id": "df6c9e41-f34a-45bb-b9fc-af09629f1d8f",
+      "attempt_id": "7d801193-6184-40ba-bac4-439595bbb111",
+      "phase": "Finished",
+      "outcome": "Succeeded",
+      "health": "Healthy",
+      "release_state": "ReleaseVerified",
+      "time": {
+        "consumed_ms": 22000,
+        "remaining_ms": 38000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "transitions": [
+        "Queued",
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "journal_reopens": 15,
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "pods": [
+        {
+          "uid": "b94e68c4-7ae9-474f-b538-23ebafdd8bd5",
+          "name": "gp-7d801193-6184-40ba-bac4-439595bbb111-ktgt9",
+          "finalizers": [
+            "gpu-platform.dev/terminal-evidence"
+          ],
+          "deletion_timestamp": null,
+          "spec": {
+            "containers": [
+              {
+                "name": "cpu",
+                "image": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "command": [
+                  "python3",
+                  "-c",
+                  "import time; print('cpu-smoke', flush=True); time.sleep(20)"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "IfNotPresent",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Never",
+            "terminationGracePeriodSeconds": 5,
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/hostname": "workstation1"
+            },
+            "serviceAccountName": "workload",
+            "serviceAccount": "workload",
+            "automountServiceAccountToken": false,
+            "nodeName": "workstation1",
+            "securityContext": {
+              "runAsUser": 65532,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler",
+            "tolerations": [
+              {
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              },
+              {
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "effect": "NoExecute",
+                "tolerationSeconds": 300
+              }
+            ],
+            "priority": 0,
+            "enableServiceLinks": true,
+            "preemptionPolicy": "PreemptLowerPriority"
+          },
+          "status": {
+            "phase": "Succeeded",
+            "conditions": [
+              {
+                "type": "PodReadyToStartContainers",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:53Z"
+              },
+              {
+                "type": "Initialized",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:30Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "Ready",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:51Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "ContainersReady",
+                "observedGeneration": 1,
+                "status": "False",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:51Z",
+                "reason": "PodCompleted"
+              },
+              {
+                "type": "PodScheduled",
+                "observedGeneration": 1,
+                "status": "True",
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-09-17T03:13:29Z"
+              }
+            ],
+            "containerStatuses": [
+              {
+                "name": "cpu",
+                "state": {
+                  "terminated": {
+                    "exitCode": 0,
+                    "reason": "Completed",
+                    "startedAt": "2026-09-17T03:13:31Z",
+                    "finishedAt": "2026-09-17T03:13:51Z",
+                    "containerID": "containerd://5100e9ff6c971728a873012e0e75248e828179125da34769bedd58201003e533"
+                  }
+                },
+                "lastState": {},
+                "ready": false,
+                "restartCount": 0,
+                "image": "sha256:59bf1d95c965f12dfc14afaf5af778fc1dbe5b372bd5c281645fc34d4c75d4e7",
+                "imageID": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "containerID": "containerd://5100e9ff6c971728a873012e0e75248e828179125da34769bedd58201003e533",
+                "started": false,
+                "allocatedResources": {
+                  "cpu": "250m",
+                  "memory": "256Mi"
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "user": {
+                  "linux": {
+                    "uid": 65532,
+                    "gid": 0,
+                    "supplementalGroups": [
+                      0
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "job": {
+        "uid": "91afd93c-79b4-4268-bcc1-d7c8025aa993",
+        "name": "gp-7d801193-6184-40ba-bac4-439595bbb111",
+        "status": {
+          "conditions": [
+            {
+              "type": "SuccessCriteriaMet",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:13:53Z",
+              "lastTransitionTime": "2026-09-17T03:13:53Z",
+              "reason": "CompletionsReached",
+              "message": "Reached expected number of succeeded pods"
+            },
+            {
+              "type": "Complete",
+              "status": "True",
+              "lastProbeTime": "2026-09-17T03:13:53Z",
+              "lastTransitionTime": "2026-09-17T03:13:53Z",
+              "reason": "CompletionsReached",
+              "message": "Reached expected number of succeeded pods"
+            }
+          ],
+          "startTime": "2026-09-17T03:13:29Z",
+          "completionTime": "2026-09-17T03:13:53Z",
+          "succeeded": 1,
+          "terminating": 0,
+          "uncountedTerminatedPods": {},
+          "ready": 0
+        }
+      },
+      "lost_response_injected": true,
+      "successful_create_count": 1,
+      "worker_restarted": true
+    }
+  ],
+  "accounting": {
+    "alice": {
+      "usage": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "settled_gpu_ms": "0",
+        "provisional_gpu_ms": "0",
+        "settled_cpu_millicore_ms": "12250000",
+        "provisional_cpu_millicore_ms": "88423750",
+        "settled_memory_byte_ms": "13153337344000",
+        "provisional_memory_byte_ms": "94944278609920",
+        "reserved_gpu_units": 0,
+        "reserved_cpu_millicores": 250,
+        "reserved_memory_bytes": "268435456",
+        "execution_mode": "kubernetes-cpu-experimental",
+        "evidence": "kubernetes_api_observation",
+        "allocation_supported": true,
+        "billing_timezone": "UTC"
+      },
+      "workloads": [
+        {
+          "id": "8befe430-11ab-4175-95b5-e6ec2be7de77",
+          "tenant_id": "11111111-1111-4111-8111-111111111110",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "submitter_id": "11111111-1111-4111-8111-111111111112",
+          "spec": {
+            "kind": "cpu-smoke",
+            "limits": {
+              "max_allocated_ms": 60000
+            },
+            "template": {
+              "id": "22222222-2222-4222-8222-222222222224",
+              "version": 1
+            },
+            "reporting": {
+              "required": false,
+              "schema_version": "1"
+            },
+            "resources": {
+              "nodes": 1,
+              "pool_id": "33333333-3333-4333-8333-333333333336",
+              "sharing": "exclusive",
+              "gpu_per_node": 0,
+              "memory_bytes_per_node": 268435456,
+              "cpu_millicores_per_node": 250
+            },
+            "parameters": {
+              "epochs": 1
+            },
+            "preemption": {
+              "mode": "none",
+              "checkpoint_required": false
+            },
+            "project_id": "11111111-1111-4111-8111-111111111111"
+          },
+          "desired": "Cancel",
+          "generation": 2,
+          "revision": 2,
+          "created_at": "2026-09-17 12:04:56.999492+09:00",
+          "billing_team_id": "11111111-1111-4111-8111-111111111111",
+          "stop_reason": "StartWindowExpired",
+          "principal_revision": 1,
+          "membership_revision": 1,
+          "execution_mode": "kubernetes-cpu-experimental",
+          "attempt_id": "95045605-4a68-45aa-979b-1d17fda02423",
+          "phase": "Finished",
+          "outcome": "Cancelled",
+          "health": "Healthy",
+          "release_state": "ReleaseVerified",
+          "observed_generation": 2,
+          "wait_reason": null,
+          "artifact_state": "NotRequired",
+          "settlement": "Final",
+          "time": {
+            "consumed_ms": 28000,
+            "remaining_ms": 32000,
+            "overrun_ms": 0,
+            "provisional": false
+          }
+        },
+        {
+          "id": "6efbf37f-4fd0-4c49-ae24-094295785a7e",
+          "tenant_id": "11111111-1111-4111-8111-111111111110",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "submitter_id": "11111111-1111-4111-8111-111111111112",
+          "spec": {
+            "kind": "cpu-smoke",
+            "limits": {
+              "max_allocated_ms": 60000
+            },
+            "template": {
+              "id": "22222222-2222-4222-8222-222222222224",
+              "version": 1
+            },
+            "reporting": {
+              "required": false,
+              "schema_version": "1"
+            },
+            "resources": {
+              "nodes": 1,
+              "pool_id": "33333333-3333-4333-8333-333333333336",
+              "sharing": "exclusive",
+              "gpu_per_node": 0,
+              "memory_bytes_per_node": 268435456,
+              "cpu_millicores_per_node": 250
+            },
+            "parameters": {
+              "epochs": 1
+            },
+            "preemption": {
+              "mode": "none",
+              "checkpoint_required": false
+            },
+            "project_id": "11111111-1111-4111-8111-111111111111"
+          },
+          "desired": "Run",
+          "generation": 1,
+          "revision": 1,
+          "created_at": "2026-09-17 12:08:11.716154+09:00",
+          "billing_team_id": "11111111-1111-4111-8111-111111111111",
+          "stop_reason": null,
+          "principal_revision": 1,
+          "membership_revision": 1,
+          "execution_mode": "kubernetes-cpu-experimental",
+          "attempt_id": "987563d8-da52-4bcc-ab5e-d7857524793e",
+          "phase": "Finished",
+          "outcome": "Succeeded",
+          "health": "Healthy",
+          "release_state": "ReleaseVerified",
+          "observed_generation": 1,
+          "wait_reason": null,
+          "artifact_state": "NotRequired",
+          "settlement": "Final",
+          "time": {
+            "consumed_ms": 21000,
+            "remaining_ms": 39000,
+            "overrun_ms": 0,
+            "provisional": false
+          }
+        },
+        {
+          "id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+          "tenant_id": "11111111-1111-4111-8111-111111111110",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "submitter_id": "11111111-1111-4111-8111-111111111112",
+          "spec": {
+            "kind": "cpu-smoke",
+            "limits": {
+              "max_allocated_ms": 60000
+            },
+            "template": {
+              "id": "22222222-2222-4222-8222-222222222224",
+              "version": 1
+            },
+            "reporting": {
+              "required": false,
+              "schema_version": "1"
+            },
+            "resources": {
+              "nodes": 1,
+              "pool_id": "33333333-3333-4333-8333-333333333336",
+              "sharing": "exclusive",
+              "gpu_per_node": 0,
+              "memory_bytes_per_node": 268435456,
+              "cpu_millicores_per_node": 250
+            },
+            "parameters": {
+              "epochs": 1
+            },
+            "preemption": {
+              "mode": "none",
+              "checkpoint_required": false
+            },
+            "project_id": "11111111-1111-4111-8111-111111111111"
+          },
+          "desired": "Cancel",
+          "generation": 2,
+          "revision": 2,
+          "created_at": "2026-09-17 12:08:42.678478+09:00",
+          "billing_team_id": "11111111-1111-4111-8111-111111111111",
+          "stop_reason": "Cancelled",
+          "principal_revision": 1,
+          "membership_revision": 1,
+          "execution_mode": "kubernetes-cpu-experimental",
+          "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+          "phase": "Stopping",
+          "outcome": null,
+          "health": "Unknown",
+          "release_state": "ReleaseUnknown",
+          "observed_generation": 1,
+          "wait_reason": null,
+          "artifact_state": "NotRequired",
+          "settlement": "Provisional",
+          "time": {
+            "consumed_ms": 353708,
+            "remaining_ms": 0,
+            "overrun_ms": 293708,
+            "provisional": true
+          }
+        }
+      ]
+    },
+    "bob": {
+      "usage": {
+        "project_id": "11111111-1111-4111-8111-111111111114",
+        "settled_gpu_ms": "0",
+        "provisional_gpu_ms": "0",
+        "settled_cpu_millicore_ms": "7750000",
+        "provisional_cpu_millicore_ms": "0",
+        "settled_memory_byte_ms": "8321499136000",
+        "provisional_memory_byte_ms": "0",
+        "reserved_gpu_units": 0,
+        "reserved_cpu_millicores": 0,
+        "reserved_memory_bytes": "0",
+        "execution_mode": "kubernetes-cpu-experimental",
+        "evidence": "kubernetes_api_observation",
+        "allocation_supported": true,
+        "billing_timezone": "UTC"
+      },
+      "workloads": [
+        {
+          "id": "0a6333bf-a9eb-4d5b-8c76-8510e56008ab",
+          "tenant_id": "11111111-1111-4111-8111-111111111110",
+          "project_id": "11111111-1111-4111-8111-111111111114",
+          "submitter_id": "11111111-1111-4111-8111-111111111113",
+          "spec": {
+            "kind": "cpu-smoke",
+            "limits": {
+              "max_allocated_ms": 60000
+            },
+            "template": {
+              "id": "22222222-2222-4222-8222-222222222224",
+              "version": 1
+            },
+            "reporting": {
+              "required": false,
+              "schema_version": "1"
+            },
+            "resources": {
+              "nodes": 1,
+              "pool_id": "33333333-3333-4333-8333-333333333336",
+              "sharing": "exclusive",
+              "gpu_per_node": 0,
+              "memory_bytes_per_node": 268435456,
+              "cpu_millicores_per_node": 250
+            },
+            "parameters": {
+              "epochs": 1
+            },
+            "preemption": {
+              "mode": "none",
+              "checkpoint_required": false
+            },
+            "project_id": "11111111-1111-4111-8111-111111111114"
+          },
+          "desired": "Cancel",
+          "generation": 2,
+          "revision": 2,
+          "created_at": "2026-09-17 12:13:04.696091+09:00",
+          "billing_team_id": "11111111-1111-4111-8111-111111111114",
+          "stop_reason": "Cancelled",
+          "principal_revision": 1,
+          "membership_revision": 1,
+          "execution_mode": "kubernetes-cpu-experimental",
+          "attempt_id": "93354fb5-266d-40a4-b008-1bd07affa91b",
+          "phase": "Finished",
+          "outcome": "Cancelled",
+          "health": "Healthy",
+          "release_state": "ReleaseVerified",
+          "observed_generation": 2,
+          "wait_reason": null,
+          "artifact_state": "NotRequired",
+          "settlement": "Final",
+          "time": {
+            "consumed_ms": 9000,
+            "remaining_ms": 51000,
+            "overrun_ms": 0,
+            "provisional": false
+          }
+        },
+        {
+          "id": "df6c9e41-f34a-45bb-b9fc-af09629f1d8f",
+          "tenant_id": "11111111-1111-4111-8111-111111111110",
+          "project_id": "11111111-1111-4111-8111-111111111114",
+          "submitter_id": "11111111-1111-4111-8111-111111111113",
+          "spec": {
+            "kind": "cpu-smoke",
+            "limits": {
+              "max_allocated_ms": 60000
+            },
+            "template": {
+              "id": "22222222-2222-4222-8222-222222222224",
+              "version": 1
+            },
+            "reporting": {
+              "required": false,
+              "schema_version": "1"
+            },
+            "resources": {
+              "nodes": 1,
+              "pool_id": "33333333-3333-4333-8333-333333333336",
+              "sharing": "exclusive",
+              "gpu_per_node": 0,
+              "memory_bytes_per_node": 268435456,
+              "cpu_millicores_per_node": 250
+            },
+            "parameters": {
+              "epochs": 1
+            },
+            "preemption": {
+              "mode": "none",
+              "checkpoint_required": false
+            },
+            "project_id": "11111111-1111-4111-8111-111111111114"
+          },
+          "desired": "Run",
+          "generation": 1,
+          "revision": 1,
+          "created_at": "2026-09-17 12:13:26.643835+09:00",
+          "billing_team_id": "11111111-1111-4111-8111-111111111114",
+          "stop_reason": null,
+          "principal_revision": 1,
+          "membership_revision": 1,
+          "execution_mode": "kubernetes-cpu-experimental",
+          "attempt_id": "7d801193-6184-40ba-bac4-439595bbb111",
+          "phase": "Finished",
+          "outcome": "Succeeded",
+          "health": "Healthy",
+          "release_state": "ReleaseVerified",
+          "observed_generation": 1,
+          "wait_reason": null,
+          "artifact_state": "NotRequired",
+          "settlement": "Final",
+          "time": {
+            "consumed_ms": 22000,
+            "remaining_ms": 38000,
+            "overrun_ms": 0,
+            "provisional": false
+          }
+        }
+      ]
+    },
+    "reservations": [
+      {
+        "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+        "state": "Unknown",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "attempt_id": "7d801193-6184-40ba-bac4-439595bbb111",
+        "state": "Released",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "attempt_id": "93354fb5-266d-40a4-b008-1bd07affa91b",
+        "state": "Released",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "attempt_id": "95045605-4a68-45aa-979b-1d17fda02423",
+        "state": "Released",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "attempt_id": "987563d8-da52-4bcc-ab5e-d7857524793e",
+        "state": "Released",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      }
+    ],
+    "intervals": [
+      {
+        "id": "b3ec1d1c-32a1-4c22-b1a3-659f6a567b7e",
+        "attempt_id": "95045605-4a68-45aa-979b-1d17fda02423",
+        "started_at": "2026-09-17 12:05:00+09:00",
+        "ended_at": "2026-09-17 12:05:28+09:00",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "id": "4c3cdd69-3510-4c03-b32e-3d7b60ff838f",
+        "attempt_id": "987563d8-da52-4bcc-ab5e-d7857524793e",
+        "started_at": "2026-09-17 12:08:14+09:00",
+        "ended_at": "2026-09-17 12:08:35+09:00",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "id": "2c75d189-683a-4cae-b861-5d60bfbd9a4e",
+        "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+        "started_at": "2026-09-17 12:08:46+09:00",
+        "ended_at": null,
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "id": "62462658-7a76-4f79-9598-c51d05ae5954",
+        "attempt_id": "93354fb5-266d-40a4-b008-1bd07affa91b",
+        "started_at": "2026-09-17 12:13:10+09:00",
+        "ended_at": "2026-09-17 12:13:19+09:00",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      },
+      {
+        "id": "b94e68c4-7ae9-474f-b538-23ebafdd8bd5",
+        "attempt_id": "7d801193-6184-40ba-bac4-439595bbb111",
+        "started_at": "2026-09-17 12:13:29+09:00",
+        "ended_at": "2026-09-17 12:13:51+09:00",
+        "gpu": 0,
+        "cpu": 250,
+        "memory": "268435456"
+      }
+    ],
+    "ledger": [
+      {
+        "attempt_id": "95045605-4a68-45aa-979b-1d17fda02423",
+        "interval_id": "b3ec1d1c-32a1-4c22-b1a3-659f6a567b7e",
+        "gpu_ms": "0",
+        "cpu_millicore_ms": "7000000",
+        "memory_byte_ms": "7516192768000",
+        "segment_start": "2026-09-17 12:05:00+09:00",
+        "segment_end": "2026-09-17 12:05:28+09:00"
+      },
+      {
+        "attempt_id": "987563d8-da52-4bcc-ab5e-d7857524793e",
+        "interval_id": "4c3cdd69-3510-4c03-b32e-3d7b60ff838f",
+        "gpu_ms": "0",
+        "cpu_millicore_ms": "5250000",
+        "memory_byte_ms": "5637144576000",
+        "segment_start": "2026-09-17 12:08:14+09:00",
+        "segment_end": "2026-09-17 12:08:35+09:00"
+      },
+      {
+        "attempt_id": "93354fb5-266d-40a4-b008-1bd07affa91b",
+        "interval_id": "62462658-7a76-4f79-9598-c51d05ae5954",
+        "gpu_ms": "0",
+        "cpu_millicore_ms": "2250000",
+        "memory_byte_ms": "2415919104000",
+        "segment_start": "2026-09-17 12:13:10+09:00",
+        "segment_end": "2026-09-17 12:13:19+09:00"
+      },
+      {
+        "attempt_id": "7d801193-6184-40ba-bac4-439595bbb111",
+        "interval_id": "b94e68c4-7ae9-474f-b538-23ebafdd8bd5",
+        "gpu_ms": "0",
+        "cpu_millicore_ms": "5500000",
+        "memory_byte_ms": "5905580032000",
+        "segment_start": "2026-09-17 12:13:29+09:00",
+        "segment_end": "2026-09-17 12:13:51+09:00"
+      }
+    ]
+  },
+  "legacy_cancel_forensic_teardown": {
+    "job": {
+      "kind": "Job",
+      "apiVersion": "batch/v1",
+      "metadata": {
+        "name": "gp-4148fac1-7f80-4ace-90aa-ef34338e09a3",
+        "namespace": "gpu-platform-dev-p-cpu",
+        "uid": "136bfb01-d20d-496a-9f50-ba15f4a67d68",
+        "resourceVersion": "21989626",
+        "generation": 2,
+        "creationTimestamp": "2026-09-17T03:08:46Z",
+        "labels": {
+          "gpu-platform.dev/attempt": "4148fac1-7f80-4ace-90aa-ef34338e09a3"
+        },
+        "annotations": {
+          "gpu-platform.dev/spec-hash": "15d6740de1ffc272847fc59d5fcab073aa797cfeaad87457cbcd7b7cd28155dd"
+        }
+      },
+      "spec": {
+        "parallelism": 1,
+        "completions": 1,
+        "activeDeadlineSeconds": 1,
+        "backoffLimit": 0,
+        "selector": {
+          "matchLabels": {
+            "batch.kubernetes.io/controller-uid": "136bfb01-d20d-496a-9f50-ba15f4a67d68"
+          }
+        },
+        "manualSelector": false,
+        "template": {
+          "metadata": {
+            "labels": {
+              "batch.kubernetes.io/controller-uid": "136bfb01-d20d-496a-9f50-ba15f4a67d68",
+              "batch.kubernetes.io/job-name": "gp-4148fac1-7f80-4ace-90aa-ef34338e09a3",
+              "controller-uid": "136bfb01-d20d-496a-9f50-ba15f4a67d68",
+              "gpu-platform.dev/attempt": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+              "job-name": "gp-4148fac1-7f80-4ace-90aa-ef34338e09a3"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "cpu",
+                "image": "docker.io/library/python@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+                "command": [
+                  "python3",
+                  "-c",
+                  "import time; print('cpu-smoke', flush=True); time.sleep(20)"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "imagePullPolicy": "IfNotPresent",
+                "securityContext": {
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "readOnlyRootFilesystem": true,
+                  "allowPrivilegeEscalation": false
+                }
+              }
+            ],
+            "restartPolicy": "Never",
+            "terminationGracePeriodSeconds": 5,
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/hostname": "workstation1"
+            },
+            "serviceAccountName": "workload",
+            "serviceAccount": "workload",
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsUser": 65532,
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "schedulerName": "default-scheduler"
+          }
+        },
+        "completionMode": "NonIndexed",
+        "suspend": false,
+        "podReplacementPolicy": "Failed"
+      },
+      "status": {
+        "conditions": [
+          {
+            "type": "FailureTarget",
+            "status": "True",
+            "lastProbeTime": "2026-09-17T03:08:50Z",
+            "lastTransitionTime": "2026-09-17T03:08:50Z",
+            "reason": "DeadlineExceeded",
+            "message": "Job was active longer than specified deadline"
+          },
+          {
+            "type": "Failed",
+            "status": "True",
+            "lastProbeTime": "2026-09-17T03:08:57Z",
+            "lastTransitionTime": "2026-09-17T03:08:57Z",
+            "reason": "DeadlineExceeded",
+            "message": "Job was active longer than specified deadline"
+          }
+        ],
+        "startTime": "2026-09-17T03:08:46Z",
+        "failed": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {},
+        "ready": 0
+      }
+    },
+    "pods": [],
+    "node_ready": true,
+    "platform_release_verified": false,
+    "reservation_retained": true,
+    "observed_at": "2026-09-17T03:13:52.984944+00:00"
+  },
+  "cleanup": [
+    {
+      "started": "2026-09-17T03:13:53.937442+00:00",
+      "jobs_before": 0,
+      "pods_before": 0,
+      "legacy_job_forensic_teardown": true,
+      "legacy_platform_release_verified": false,
+      "deleted": [
+        {
+          "kind": "NetworkPolicy",
+          "uid": "7fed152f-f6e1-4a32-a0b2-c1f9d99cf5b9"
+        },
+        {
+          "kind": "LimitRange",
+          "uid": "a8924420-d3e0-41bd-b9fa-be7ad4d591fa"
+        },
+        {
+          "kind": "ResourceQuota",
+          "uid": "6614bbfb-7b41-4e25-acd4-4cd569965173"
+        },
+        {
+          "kind": "ClusterRoleBinding",
+          "uid": "120dc7fa-1faf-4db1-8848-4fe23efa3436"
+        },
+        {
+          "kind": "ClusterRole",
+          "uid": "dba45a47-a59f-4054-a484-cf406ee046e5"
+        },
+        {
+          "kind": "RoleBinding",
+          "uid": "6f558bd7-9726-41ff-afb9-9103906ddbfc"
+        },
+        {
+          "kind": "Role",
+          "uid": "e7354576-4297-4d03-8104-4c252ae9489f"
+        },
+        {
+          "kind": "ServiceAccount",
+          "uid": "5fd00c72-ae77-4b39-a615-c82a6e968bd2"
+        },
+        {
+          "kind": "ServiceAccount",
+          "uid": "2d23bcb9-8423-465b-ae5f-5d9456e6701a"
+        },
+        {
+          "kind": "Namespace",
+          "uid": "be20e7f9-564c-49b1-9aa6-27d7428e6d3d"
+        }
+      ],
+      "namespace_absent": true,
+      "cluster_rbac_absent": true,
+      "revoked_token_status": 401,
+      "finished": "2026-09-17T03:14:02.828159+00:00",
+      "local_sa_token_removed": true
+    },
+    {
+      "started": "2026-09-17T03:14:16.826223+00:00",
+      "jobs_before": 0,
+      "pods_before": 0,
+      "deleted": [
+        {
+          "kind": "NetworkPolicy",
+          "uid": "01f03857-275d-494e-9ad7-659bab678b1a"
+        },
+        {
+          "kind": "LimitRange",
+          "uid": "1aad6b2b-11d4-42e4-895b-560b90e0be99"
+        },
+        {
+          "kind": "ResourceQuota",
+          "uid": "481f76be-72a7-4fa0-94d0-783dc3f5e19d"
+        },
+        {
+          "kind": "ClusterRoleBinding",
+          "uid": "4c595a3b-6242-4dc5-910d-508968d1d3a1"
+        },
+        {
+          "kind": "ClusterRole",
+          "uid": "8cbd2561-2d8f-4b11-9e2f-ca3abe083e0f"
+        },
+        {
+          "kind": "RoleBinding",
+          "uid": "4b0c1a62-b7c0-4915-b1a1-d8f4dba9eefa"
+        },
+        {
+          "kind": "Role",
+          "uid": "d7a1aeda-0e0b-4ec0-bfbf-12580949a010"
+        },
+        {
+          "kind": "ServiceAccount",
+          "uid": "6e3e3723-8d51-4146-80ce-2b656dbf3d00"
+        },
+        {
+          "kind": "ServiceAccount",
+          "uid": "309aae7d-1a64-4fbe-b061-8ddd0c06d00a"
+        },
+        {
+          "kind": "Namespace",
+          "uid": "2ab843c4-61bc-48af-a8ff-6dc004b91071"
+        }
+      ],
+      "namespace_absent": true,
+      "cluster_rbac_absent": true,
+      "revoked_token_status": 401,
+      "finished": "2026-09-17T03:14:25.514814+00:00",
+      "local_sa_token_removed": true
+    }
+  ],
+  "not_validated": [
+    "NetworkPolicy data plane enforcement",
+    "node partition and physical independent termination",
+    "offline deadline",
+    "real token expiry and rotation",
+    "distributed GPU training or inference",
+    "production authentication and remote agent transport"
+  ]
+}
