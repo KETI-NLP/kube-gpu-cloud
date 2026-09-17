@@ -213,7 +213,7 @@ def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
             return json.loads(result.stdout)
 
         def worker():
-            subprocess.run(
+            result = subprocess.run(
                 [
                     sys.executable,
                     "-m",
@@ -223,11 +223,14 @@ def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
                     str(config),
                     "--once",
                 ],
-                check=True,
+                check=False,
                 capture_output=True,
+                text=True,
                 timeout=15,
                 cwd=ROOT,
             )
+
+            assert result.returncode == 0, result.stderr
 
         job = workload_cli("submit", str(spec), "--key", "enforced-job")
         worker()

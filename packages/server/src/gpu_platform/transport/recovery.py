@@ -10,6 +10,7 @@ from gpu_platform.application.recovery import RecoveryService
 from gpu_platform.domain.models import Problem
 from gpu_platform.transport.agent_schemas import Allocation
 from gpu_platform.transport.credit_schemas import Reason
+from gpu_platform.transport.group_schemas import GroupReference, GroupScope
 
 
 class Issuer(Reason):
@@ -21,7 +22,8 @@ class Issuer(Reason):
     namespace: str = Field(min_length=1, max_length=63, pattern=r"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
     namespace_uid: UUID
     node_uid: UUID
-    backend: Literal["fixture-v1", "kubernetes-job-v1"]
+    backend: Literal["fixture-v1", "kubernetes-job-v1", "kubernetes-ddp-v1"]
+    group_scope: GroupScope | None = None
 
 
 class Challenge(Reason):
@@ -32,8 +34,7 @@ class ClosedAllocation(Allocation):
     ended_at: AwareDatetime
 
 
-class EvidenceBody(Reason):
-    schema_version: Literal[1]
+class CommonEvidenceBody(Reason):
     challenge_hash: str = Field(pattern=r"^[a-f0-9]{64}$")
     cluster_uid: str = Field(min_length=1, max_length=128)
     namespace_uid: UUID
@@ -45,6 +46,15 @@ class EvidenceBody(Reason):
     allocations: list[ClosedAllocation] = Field(min_length=1, max_length=128)
 
 
+class EvidenceBody(CommonEvidenceBody):
+    schema_version: Literal[1]
+
+
+class GroupEvidenceBody(CommonEvidenceBody):
+    schema_version: Literal[2]
+    group: GroupReference
+
+
 class Evidence(Reason):
     body: dict
     signature: str = Field(pattern=r"^[a-f0-9]{128}$")
@@ -52,7 +62,9 @@ class Evidence(Reason):
     @field_validator("body")
     @classmethod
     def validate_body(cls, value):
-        EvidenceBody.model_validate(value)
+        (GroupEvidenceBody if value.get("schema_version") == 2 else EvidenceBody).model_validate(
+            value
+        )
         # Preserve the exact signed JSON; do not normalize timestamp spelling before verification.
         return value
 
@@ -71,7 +83,8 @@ class IssuerView(BaseModel):
     namespace: str
     namespace_uid: UUID
     node_uid: UUID
-    backend: Literal["fixture-v1", "kubernetes-job-v1"]
+    backend: Literal["fixture-v1", "kubernetes-job-v1", "kubernetes-ddp-v1"]
+    group_scope: GroupScope | None = None
     disabled: bool
     revision: int
     created_at: AwareDatetime
@@ -144,7 +157,12 @@ def register_recovery(app, service, run, token, key):
         k = key(idempotency_key)
         result = run(
             lambda: recovery.mutate(
-                credential, action, target, body.model_dump(mode="json"), int(if_match[1:-1]), k
+                credential,
+                action,
+                target,
+                body.model_dump(mode="json", exclude_none=True),
+                int(if_match[1:-1]),
+                k,
             )
         )
         (IssuerView if action in {"register", "revoke"} else RecoveryView).model_validate(result)

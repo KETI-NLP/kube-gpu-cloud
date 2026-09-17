@@ -158,6 +158,33 @@ class Agents:
         ).fetchone()
         if command is None:
             raise Problem("NotFound", 404, "이 agent의 명령이 아닙니다.")
+        group = result.get("group")
+        if group:
+            if agent["runtime"] != "kubernetes-ddp-experimental":
+                raise Problem("EvidenceRuntimeMismatch", 409, "DDP 전용 실행 식별자입니다.")
+            old_group = self.c.execute(
+                "SELECT body FROM control.attempt_group_pins WHERE attempt_id=%s",
+                (command["attempt_id"],),
+            ).fetchone()
+            merged = json.loads(json.dumps(group))
+            if old_group:
+                old_refs = old_group["body"]
+                pairs = [(old_refs, merged, "service_uid")]
+                for old_rank, new_rank in zip(old_refs["ranks"], merged["ranks"], strict=True):
+                    pairs.extend((old_rank, new_rank, k) for k in ("job_uid", "pod_uids"))
+                if old_refs["scope"] != merged["scope"]:
+                    raise Problem("GroupIdentityConflict", 409, "고정 실행 범위가 변경되었습니다.")
+                for previous, current, key in pairs:
+                    if previous[key] and current[key] and previous[key] != current[key]:
+                        raise Problem(
+                            "GroupIdentityConflict", 409, "고정 Job/Pod 식별자가 변경되었습니다."
+                        )
+                    current[key] = previous[key] or current[key]
+            self.c.execute(
+                "INSERT INTO control.attempt_group_pins VALUES (%s,%s) "
+                "ON CONFLICT(attempt_id) DO UPDATE SET body=excluded.body",
+                (command["attempt_id"], Jsonb(merged)),
+            )
         hashed = digest({"command_id": str(command_id), "result": result})
         old = self.c.execute(
             "SELECT body_hash FROM control.agent_observations WHERE agent_id=%s AND seq=%s",

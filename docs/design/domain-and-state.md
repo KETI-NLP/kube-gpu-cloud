@@ -72,3 +72,7 @@ Identity 모듈에 AccessLease와 TokenIssuance 메타데이터를 추가한다.
 ## v0.2 transaction 상세와 규칙 우선순위
 
 [transaction-contract.md](transaction-contract.md)의 공통 guard/lock 순서, submit operation 성공(로컬 Applied ACK), 미할당 cancel의 fencing 증거, 예약·원장 원자 전환을 본 모델의 상세 규칙으로 적용한다. worker lease_epoch·attempt execution_epoch·workload generation·grant revision을 같은 번호로 사용하지 않는다. 중복 물리 pool view는 동일 capacity domain을 참조하고 실제 자원 총량을 중복 합산하지 않는다.
+
+## v0.17 구현 참조
+
+attempt_group_pins·report_producers·progress_reports 데이터 모델의 현재 구현과 제한은 [v0.17 계약](group-recovery-reporting-contract.md)을 따른다. 기존 미래 설계를 모두 구현한 것으로 표시하지 않는다.

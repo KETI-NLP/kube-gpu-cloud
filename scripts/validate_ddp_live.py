@@ -73,6 +73,18 @@ class DdpRun(LiveRun):
     runtime = DdpJobs.runtime
     profile = "ddp-smoke"
 
+    def recovery_issuer_scope(self):
+        return {
+            "backend": "kubernetes-ddp-v1",
+            **{k: self.cfg[k] for k in ("cluster_uid", "namespace", "namespace_uid")},
+            "node_uid": self.cfg["ranks"][0]["node_uid"],
+            "group_scope": {
+                "namespace_uid": self.cfg["namespace_uid"],
+                "ranks": self.cfg["ranks"],
+                "hold_seconds": self.cfg.values.get("hold_seconds", 0),
+            },
+        }
+
     def objects(self, kind):
         group = "/apis/batch/v1" if kind == "jobs" else "/api/v1"
         return self.api.request("GET", f"{group}/namespaces/{self.cfg['namespace']}/{kind}")[
@@ -271,7 +283,7 @@ class DdpRun(LiveRun):
                 and len(pods) == 2
                 and all(p["status"]["phase"] == "Running" for p in pods)
                 and "injection" not in record
-                and scenario in {"cancel", "failed-rank"}
+                and scenario in {"cancel", "failed-rank", "recovery"}
             ):
                 record["before_stop"] = {
                     "usage": self.cli("usage", PROJECT, actor="alice"),
@@ -279,7 +291,11 @@ class DdpRun(LiveRun):
                     "pods": pods,
                 }
                 assert record["before_stop"]["usage"]["reserved_gpu_units"] == 2
-                if scenario == "cancel":
+                if scenario in {"cancel", "recovery"}:
+                    if scenario == "recovery":
+                        from report_probe import probe
+
+                        record["report_probe"] = probe(self, view, pods)
                     self.cli(
                         "workload",
                         "cancel",
@@ -291,6 +307,17 @@ class DdpRun(LiveRun):
                         actor="alice",
                     )
                     record["injection"] = {"kind": "API cancel after both Pods Running"}
+                    if scenario == "recovery":
+                        save(output, record)
+                        record["recovery"] = self.recover(item["workload_id"])
+                        # The disabled central agent remains fenced. Refresh retained terminal
+                        # K8s evidence locally only, so cleanup uses the ordinary UID-safe path.
+                        with CpuJournal(self.directory, DdpJobs(self.api, self.cfg)) as journal:
+                            journal.refresh()
+                        view = self.request(
+                            "GET", "workloads/" + item["workload_id"], actor="alice"
+                        )
+                        jobs, pods = self.objects("jobs"), self.objects("pods")
                 else:
                     record["injection"] = self.inject_rank_failure(jobs, pods)
             save(output, record)
@@ -302,7 +329,7 @@ class DdpRun(LiveRun):
         assert view["release_state"] == "ReleaseVerified"
         expected = (
             "Cancelled"
-            if scenario == "cancel"
+            if scenario in {"cancel", "recovery"}
             else "Failed"
             if scenario == "failed-rank"
             else "Succeeded"
@@ -404,7 +431,15 @@ def main():
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument(
         "--scenario",
-        choices=["normal", "normal-socket", "cancel", "failed-rank", "lost-create", "agent-crash"],
+        choices=[
+            "normal",
+            "normal-socket",
+            "cancel",
+            "failed-rank",
+            "lost-create",
+            "recovery",
+            "agent-crash",
+        ],
         required=True,
     )
     parser.add_argument("--kubeconfig", type=Path)

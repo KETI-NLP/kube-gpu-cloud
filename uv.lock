@@ -162,10 +162,14 @@ version = "0.1.0"
 source = { editable = "packages/agent" }
 dependencies = [
     { name = "gpu-platform-evidence" },
+    { name = "gpu-platform-training-sdk" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "gpu-platform-evidence", editable = "packages/evidence" }]
+requires-dist = [
+    { name = "gpu-platform-evidence", editable = "packages/evidence" },
+    { name = "gpu-platform-training-sdk", editable = "packages/training-sdk" },
+]
 
 [[package]]
 name = "gpu-platform-cli"

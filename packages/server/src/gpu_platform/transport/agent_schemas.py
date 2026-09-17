@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, Field
 
+from gpu_platform.transport.group_schemas import GroupReference
 from gpu_platform.transport.schemas import Input
 
 
@@ -56,6 +57,7 @@ class Allocation(Input):
 
 
 class Result(Input):
+    group: GroupReference | None = None
     applied_generation: int = Field(strict=True, ge=1, le=2**63 - 1)
     desired: Literal["Run", "Cancel"]
     release_verified: bool = Field(strict=True)

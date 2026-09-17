@@ -21,6 +21,7 @@ from gpu_platform.transport.agents import register_agents
 from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.recovery import register_recovery
+from gpu_platform.transport.reports import register_reports
 from gpu_platform.transport.schemas import (
     FAKE_POOL,
     FAKE_TEMPLATE,
@@ -46,6 +47,9 @@ CAPABILITIES = {
     "quota_admission": True,
     "allocation_accounting": True,
     "report_delivery": False,
+    "report_relay": "experimental-local-spool",
+    "progress_query": True,
+    "phase_eta": True,
     "simulated_allocation": True,
     "time_limits": True,
     "offline_deadline": False,
@@ -226,6 +230,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
             "physical_spending_ceiling": False,
             "credit_corrections": True,
             "signed_release_recovery": True,
+            "ddp_release_recovery": "experimental-retained-two-rank-evidence",
             "accounting_reconciliation": True,
             "gpu_job_adapter": "experimental-single-gpu-smoke-tested",
             "ddp_job_adapter": "experimental-two-node-ddp-tested",
@@ -350,6 +355,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         )
         return JSONResponse(result, headers={"ETag": f'"{result["revision"]}"'})
 
+    register_reports(app, service, run, token)
     register_recovery(app, service, run, token, key)
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)

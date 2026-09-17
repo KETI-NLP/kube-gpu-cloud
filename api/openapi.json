@@ -1594,6 +1594,49 @@
         "title": "EntryView",
         "type": "object"
       },
+      "EtaView": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "const": "positive-window-v1",
+            "title": "Method",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "scope": {
+            "const": "phase",
+            "title": "Scope",
+            "type": "string"
+          },
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds"
+          },
+          "window_samples": {
+            "title": "Window Samples",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seconds",
+          "scope",
+          "method",
+          "reason",
+          "window_samples"
+        ],
+        "title": "EtaView",
+        "type": "object"
+      },
       "Evidence": {
         "additionalProperties": false,
         "properties": {
@@ -1807,6 +1850,76 @@
           "revision"
         ],
         "title": "GrantView",
+        "type": "object"
+      },
+      "GroupReference": {
+        "additionalProperties": false,
+        "properties": {
+          "ranks": {
+            "items": {
+              "$ref": "#/components/schemas/RankReference"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Ranks",
+            "type": "array"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/GroupScope"
+          },
+          "service_uid": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Uid"
+          }
+        },
+        "required": [
+          "scope",
+          "service_uid",
+          "ranks"
+        ],
+        "title": "GroupReference",
+        "type": "object"
+      },
+      "GroupScope": {
+        "additionalProperties": false,
+        "properties": {
+          "hold_seconds": {
+            "default": 0,
+            "enum": [
+              0,
+              20
+            ],
+            "title": "Hold Seconds",
+            "type": "integer"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "ranks": {
+            "items": {
+              "$ref": "#/components/schemas/RankScope"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Ranks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "namespace_uid",
+          "ranks"
+        ],
+        "title": "GroupScope",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -2106,7 +2219,8 @@
           "backend": {
             "enum": [
               "fixture-v1",
-              "kubernetes-job-v1"
+              "kubernetes-job-v1",
+              "kubernetes-ddp-v1"
             ],
             "title": "Backend",
             "type": "string"
@@ -2117,6 +2231,16 @@
             "pattern": "^[a-zA-Z0-9._:-]+$",
             "title": "Cluster Uid",
             "type": "string"
+          },
+          "group_scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "id": {
             "format": "uuid",
@@ -2212,7 +2336,8 @@
           "backend": {
             "enum": [
               "fixture-v1",
-              "kubernetes-job-v1"
+              "kubernetes-job-v1",
+              "kubernetes-ddp-v1"
             ],
             "title": "Backend",
             "type": "string"
@@ -2229,6 +2354,16 @@
           "disabled": {
             "title": "Disabled",
             "type": "boolean"
+          },
+          "group_scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "id": {
             "format": "uuid",
@@ -2751,6 +2886,270 @@
         "title": "PrincipalView",
         "type": "object"
       },
+      "Producer": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "epoch": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Epoch",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "pod_uid": {
+            "format": "uuid",
+            "title": "Pod Uid",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "token_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Token Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "attempt_id",
+          "epoch",
+          "rank",
+          "pod_uid",
+          "boot_id",
+          "token_digest"
+        ],
+        "title": "Producer",
+        "type": "object"
+      },
+      "ProducerView": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "audience": {
+            "const": "progress-report",
+            "title": "Audience",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "max_reports": {
+            "title": "Max Reports",
+            "type": "integer"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "attempt_id",
+          "rank",
+          "expires_at",
+          "audience",
+          "max_reports"
+        ],
+        "title": "ProducerView",
+        "type": "object"
+      },
+      "ProgressReport": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "completed": {
+            "maximum": 1000000000000000.0,
+            "minimum": 0.0,
+            "title": "Completed",
+            "type": "integer"
+          },
+          "epoch": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Epoch",
+            "type": "integer"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "phase": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.-]+$",
+            "title": "Phase",
+            "type": "string"
+          },
+          "phase_revision": {
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Phase Revision",
+            "type": "integer"
+          },
+          "producer_boot_id": {
+            "format": "uuid",
+            "title": "Producer Boot Id",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "schema_version": {
+            "const": 1,
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "maximum": 1000000000000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "unit": {
+            "default": "step",
+            "enum": [
+              "step",
+              "epoch",
+              "sample",
+              "token"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "epoch",
+          "producer_boot_id",
+          "rank",
+          "seq",
+          "phase_revision",
+          "phase",
+          "completed",
+          "observed_at"
+        ],
+        "title": "ProgressReport",
+        "type": "object"
+      },
+      "ProgressView": {
+        "additionalProperties": false,
+        "properties": {
+          "affects_accounting": {
+            "const": false,
+            "title": "Affects Accounting",
+            "type": "boolean"
+          },
+          "affects_deadline": {
+            "const": false,
+            "title": "Affects Deadline",
+            "type": "boolean"
+          },
+          "aggregation": {
+            "const": "rank-0-global",
+            "title": "Aggregation",
+            "type": "string"
+          },
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "eta": {
+            "$ref": "#/components/schemas/EtaView"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProgressReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ranks": {
+            "items": {
+              "$ref": "#/components/schemas/RankProgress"
+            },
+            "title": "Ranks",
+            "type": "array"
+          },
+          "workload_id": {
+            "format": "uuid",
+            "title": "Workload Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workload_id",
+          "attempt_id",
+          "as_of",
+          "aggregation",
+          "ranks",
+          "progress",
+          "eta",
+          "affects_deadline",
+          "affects_accounting"
+        ],
+        "title": "ProgressView",
+        "type": "object"
+      },
       "Publish": {
         "additionalProperties": false,
         "properties": {
@@ -2979,6 +3378,127 @@
         "title": "QuoteView",
         "type": "object"
       },
+      "RankProgress": {
+        "additionalProperties": false,
+        "properties": {
+          "health": {
+            "enum": [
+              "disabled",
+              "expired",
+              "missing",
+              "stale",
+              "fresh"
+            ],
+            "title": "Health",
+            "type": "string"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReceivedReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "producer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Producer Id"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rank",
+          "producer_id",
+          "latest",
+          "health"
+        ],
+        "title": "RankProgress",
+        "type": "object"
+      },
+      "RankReference": {
+        "additionalProperties": false,
+        "properties": {
+          "job_uid": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Uid"
+          },
+          "pod_uids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 1,
+            "title": "Pod Uids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "job_uid",
+          "pod_uids"
+        ],
+        "title": "RankReference",
+        "type": "object"
+      },
+      "RankScope": {
+        "additionalProperties": false,
+        "properties": {
+          "architecture": {
+            "enum": [
+              "amd64",
+              "arm64"
+            ],
+            "title": "Architecture",
+            "type": "string"
+          },
+          "image": {
+            "maxLength": 512,
+            "pattern": "^[a-zA-Z0-9./:_-]+@sha256:[a-f0-9]{64}$",
+            "title": "Image",
+            "type": "string"
+          },
+          "node_name": {
+            "maxLength": 253,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9.-]*$",
+            "title": "Node Name",
+            "type": "string"
+          },
+          "node_uid": {
+            "format": "uuid",
+            "title": "Node Uid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_name",
+          "node_uid",
+          "architecture",
+          "image"
+        ],
+        "title": "RankScope",
+        "type": "object"
+      },
       "RateInput": {
         "additionalProperties": false,
         "properties": {
@@ -3152,6 +3672,25 @@
           "reason"
         ],
         "title": "Reason",
+        "type": "object"
+      },
+      "ReceivedReport": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/ProgressReport"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "received_at"
+        ],
+        "title": "ReceivedReport",
         "type": "object"
       },
       "ReconciliationView": {
@@ -3373,6 +3912,60 @@
         "title": "RecoveryView",
         "type": "object"
       },
+      "ReportAck": {
+        "additionalProperties": false,
+        "properties": {
+          "ack_seq": {
+            "title": "Ack Seq",
+            "type": "integer"
+          },
+          "producer_id": {
+            "format": "uuid",
+            "title": "Producer Id",
+            "type": "string"
+          },
+          "stored_seq": {
+            "title": "Stored Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "producer_id",
+          "ack_seq",
+          "stored_seq"
+        ],
+        "title": "ReportAck",
+        "type": "object"
+      },
+      "ReportPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReceivedReport"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after_seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Seq"
+          }
+        },
+        "required": [
+          "items",
+          "next_after_seq"
+        ],
+        "title": "ReportPage",
+        "type": "object"
+      },
       "Reporting": {
         "additionalProperties": false,
         "properties": {
@@ -3500,6 +4093,16 @@
             ],
             "title": "Evidence",
             "type": "string"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "observed_at": {
             "format": "date-time",
@@ -4353,6 +4956,72 @@
           }
         },
         "summary": "Observation"
+      }
+    },
+    "/api/v1/agents/{agent_id}/report-producers": {
+      "post": {
+        "operationId": "register_api_v1_agents__agent_id__report_producers_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Producer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProducerView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register"
       }
     },
     "/api/v1/audit": {
@@ -7209,6 +7878,72 @@
         "summary": "Decide"
       }
     },
+    "/api/v1/report-producers/{producer_id}/reports": {
+      "post": {
+        "operationId": "ingest_api_v1_report_producers__producer_id__reports_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "producer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Producer Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgressReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportAck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ingest"
+      }
+    },
     "/api/v1/usage": {
       "get": {
         "operationId": "usage_api_v1_usage_get",
@@ -7931,6 +8666,62 @@
         "summary": "Review"
       }
     },
+    "/api/v1/workloads/{workload_id}/progress": {
+      "get": {
+        "operationId": "latest_api_v1_workloads__workload_id__progress_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workload_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workload Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latest"
+      }
+    },
     "/api/v1/workloads/{workload_id}/recovery": {
       "get": {
         "operationId": "requests_api_v1_workloads__workload_id__recovery_get",
@@ -8110,6 +8901,98 @@
           }
         },
         "summary": "Challenge"
+      }
+    },
+    "/api/v1/workloads/{workload_id}/reports": {
+      "get": {
+        "operationId": "history_api_v1_workloads__workload_id__reports_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workload_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workload Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "rank",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Rank",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_seq",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "After Seq",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History"
       }
     },
     "/api/v1/workloads/{workload_id}:cancel": {

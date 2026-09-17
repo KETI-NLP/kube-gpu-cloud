@@ -342,6 +342,20 @@ def workload_diagnostics(ctx: typer.Context, workload_id: str):
         emit(client.diagnostics(workload_id))
 
 
+@workload.command("progress")
+def workload_progress(ctx: typer.Context, workload_id: str):
+    with connection(ctx) as client:
+        emit(client.progress(workload_id))
+
+
+@workload.command("reports")
+def workload_reports(
+    ctx: typer.Context, workload_id: str, rank: int = 0, after_seq: int = 0, limit: int = 50
+):
+    with connection(ctx) as client:
+        emit(client.reports(workload_id, rank, after_seq, limit))
+
+
 agent_app = typer.Typer(no_args_is_help=True)
 app.add_typer(agent_app, name="agent")
 
@@ -395,6 +409,13 @@ def agent_set(
 
 register_credit_cli(app, connection, emit)
 register_recovery_cli(app, connection, emit)
+
+
+@agent_app.command("report-producer")
+def register_report_producer(ctx: typer.Context, agent_id: str, config: Path):
+    """Register an attempt-scoped report token digest with an agent credential."""
+    with connection(ctx) as client:
+        emit(client.register_report_producer(agent_id, json.loads(config.read_text())))
 
 
 if __name__ == "__main__":

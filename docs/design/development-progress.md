@@ -1,6 +1,6 @@
-# 전체 개발·테스트 진행 현황 — v0.16
+# 전체 개발·테스트 진행 현황 — v0.17
 
-2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·단일 노드 독립 복구 검증을 갖춘 단계다. 범용 학습·checkpoint·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
+2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 로컬 SDK 보고·ETA 검증을 갖춘 단계다. 범용 학습·checkpoint·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
 전체268행 요구사항은 기능·비기능·수용 시험·설계 검토를 함께 포함하고 가중치도 없다. 같은 기능을 여러 행에서 다루므로 테스트 수나 문서 행 수로 전체 완료율을 계산하면 중복된다. 확정한 전체 퍼센트 대신 아래 실제 기능/증거와 남은 gate를 사용한다. 모의 runtime 통과를 실제 GPU 통과로 계산하지 않는다.
 
@@ -12,8 +12,8 @@
 | 자원 quota·시간·회계 | 계층 GPU/CPU/RAM quota,50동시승인, allocation 원장·월 경계, Unknown 보존, 조사 API, 독립 서명 증거·별도 승인 복구, 읽기 전용 회계 대조 | 독립 deadline·강제 반환·운영 정정·실제 GPU 물리 증거 | 부분 구현 |
 | 실제 CPU 실행 | 지정 cluster에서5 Job 시험; 정상 완료·취소·create 응답 유실 회복; 시험 자원 정리 | node/API 단절·격리망 강제·image 실패·전체 장애 gate | 제한된 실제 검증 |
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
-| 실제 GPU·멀티노드 학습 | 기존8 GPU Job에 더해 TITAN RTX+GB10의5 DDP group/10 GPU Job,3-step gradient/weight 동기화, 취소·rank 실패·agent crash·Credit 대조·정리 | 범용 template/데이터·checkpoint·전체 rank 독립 복구·gang/partition | 고정2-node DDP 실제 검증 통과 |
-| report·ETA·checkpoint | SDK 진행 값 타입, 진단에서 ETA unknown 명시 | 보고 전송/순서·ETA 검증·완전 checkpoint/restore | 타입 기반만 구현 |
+| 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job; CUDA·Credit 대조·정리 | 범용 template/데이터·checkpoint·gang/partition | 고정2-node DDP 실제 검증 통과 |
+| report·ETA·checkpoint | scoped credential, bounded SQLite spool·별도 로컬 relay, 중복/순서·API/CLI 조회·phase ETA/null | 실제 학습 Pod 전송·누락 정책·ETA 오차 검증·완전 checkpoint/restore | 로컬 보고 경로 구현·실제 Pod 신원 연결 시험 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
 | 사용자 kubeconfig | AccessLease/gateway·권한·만료/회수 설계 | 제한 credential 발급·API/CLI·우회 방지/실제 권한 검증 | 미구현 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
@@ -23,12 +23,14 @@ Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라�
 
 ## 검증 수준
 
-v0.16 신규 DDP/로그 회귀24개를 추가했다. 전체 실행과 최종 변경 재검증의 정확한 수·시간은 [개발 검증 기록](development-evidence.md)을 따른다. ruff/mypy·OpenAPI·6 wheel·원본11 checksum·요구268행 검사를 유지한다. 시험 수는 기능 완료율이 아니다.
+v0.17의 [전체 rank 복구·보고 계약](group-recovery-reporting-contract.md)과 [개발 증거](development-evidence.md)에 최종 시험 수·정적 검사·패키징 결과를 기록한다. 원본11 checksum·요구268행을 보존하며 시험 수를 기능 완료율로 바꾸지 않는다.
 
-[실제2노드 보고서](multinode-cluster-validation.md)의5 group/10 GPU Job이 모두 정산·정리됐다. GPU-time203,000ms와 내부 Credit203,000μC가 일치하고, 각 작업의 elapsed는 rank 구간 합집합으로 대조했다. 독립 namespace/RBAC10개·단기 SA를 제거하고 token200→401, 두 GPU compute process0을 확인했다. 새 DB는012/중지 상태이며 과거4개 DB는011 상태를 보존했다. [v0.15 단일 GPU8 Job 이력](gpu-cluster-validation.md)은 별도로 남긴다.
+[이번 실제 증거](../evidence/ddp-recovery-report-2026-09-17.json)는 두 GPU Job의 보존 종료 증거로50,000GPU-ms=50,000μC를 복구했다. 실제 Pod UID에 묶은 합성 로컬 SDK 보고4건은 전송·중복·조회·ETA 검증이며 실제 학습 step hook 수용은 아니다. 시험14개 준비 자원·Job/Pod/Service 정리, 양 SA200→401·GPUprocess0 확인. 새 DB014만 사용했으며 과거5 DB와 Unknown CPU 예약을 보존했다.
+
+이전 [v0.16 DDP 검증](multinode-cluster-validation.md)과 [v0.15 단일 GPU 검증](gpu-cluster-validation.md)은 별도 이력이다. 보고/ETA는 Credit 금액이나 물리 할당을 바꾸지 않는다.
 
 ## 다음 우선순위
 
-G-02b의 전체 rank 독립 복구/단절 증거와 G-03 SDK 보고·ETA·checkpoint를 다음 묶음으로 진행한다. 특히 기존 single-node 서명 복구로2GPU 예약을 해제하지 못하게 막아 두었다. 일반 학습 template/데이터와 Trainer/Kueue 통합은 그 다음 gate다.
+G-03b 실제 학습 Pod의 SDK hook·짧은 credential·agent relay·누락/단절 수용을 다음 연결 묶음으로 진행한다. 이어 G-03c 모든 checkpoint shard와 restore, G-02c node/API partition·독립 deadline을 검증한다. 상세 종료 기준은 [v0.17 계약](group-recovery-reporting-contract.md)을 따른다.
 
-추론·제한 kubeconfig·OIDC/배포도 남아 있다. CR-04b 일반 원시 구간 정정·CR-05 node partition/독립 deadline/restore·운영 부하는 별도다. 전체 요구는 [추적표](traceability.md)268행이며 확정한 전체 퍼센트는 없다.
+추론·사용자 제한 kubeconfig·OIDC/배포·운영 부하는 미완료다. 전체 요구는 [추적표](traceability.md)268행이며 전체 개발 완료 퍼센트는 확정하지 않는다.

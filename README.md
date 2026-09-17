@@ -1,12 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송, 관측 오류 격리와 미확정 사용량 조사 API/CLI, 내부 Credit 가격·지급·예산 설정/견적·조회와 명시적으로 활성화한 tenant의 원자 예산 예약·정산, 기간별 지급/만료 대조와 두 관리자 승인 기반 금액 정정, 독립 서명 증거 기반 미확정 사용량 복구·회계 대조.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 고정 단일 GPU smoke adapter의 실제 CUDA·실행 중 취소·Pod 실패·프로세스 장애·Credit 정산·독립 서명 복구를 지정 클러스터에서 검증했다. TITAN RTX(AMD64)와 GB10(ARM64)의 고정2-rank CUDA DDP 학습·취소·부분 실패·agent 재시작·Credit 정산을 추가했다. 범용 학습·checkpoint·추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송, 관측 오류 격리와 미확정 사용량 조사 API/CLI, 내부 Credit 가격·지급·예산 설정/견적·조회와 명시적으로 활성화한 tenant의 원자 예산 예약·정산, 기간별 지급/만료 대조와 두 관리자 승인 기반 금액 정정, 독립 서명 증거 기반 미확정 사용량 복구·회계 대조.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 고정 단일 GPU smoke adapter의 실제 CUDA·실행 중 취소·Pod 실패·프로세스 장애·Credit 정산·독립 서명 복구를 지정 클러스터에서 검증했다. TITAN RTX(AMD64)와 GB10(ARM64)의 고정2-rank CUDA DDP 학습·취소·부분 실패·agent 재시작·Credit 정산을 추가했다. 전체 rank 독립 서명 복구와 로컬 SDK 보고 큐·API/CLI 진행률·phase ETA를 추가했다. 학습 Pod의 자동 보고와 범용 학습·checkpoint·추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
 - quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 권한 계약: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
 - agent 계약: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
-- 이번 단계: [v0.16 2노드 DDP 실행·회계 계약](docs/design/multinode-training-contract.md) · [실제2노드 검증](docs/design/multinode-cluster-validation.md) · [v0.15 실제 GPU·Credit·독립 복구 검증](docs/design/gpu-cluster-validation.md) · [v0.14 독립 증거 복구·대조·GPU 기반](docs/design/release-recovery-and-gpu-contract.md) · [v0.13 Credit 기간·금액 정정](docs/design/credit-corrections-contract.md) · [v0.12 Credit 원자 승인·정산](docs/design/credit-execution-contract.md) · [v0.11 Credit 관리 API/CLI](docs/design/credit-management-contract.md) · [v0.10 Credit 가격·저장 기반](docs/design/credit-foundation-contract.md) · [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
+- 이번 단계: [v0.17 전체 rank 복구·로컬 SDK 보고·ETA](docs/design/group-recovery-reporting-contract.md) · [v0.16 2노드 DDP 실행·회계 계약](docs/design/multinode-training-contract.md) · [실제2노드 검증](docs/design/multinode-cluster-validation.md) · [v0.15 실제 GPU·Credit·독립 복구 검증](docs/design/gpu-cluster-validation.md) · [v0.14 독립 증거 복구·대조·GPU 기반](docs/design/release-recovery-and-gpu-contract.md) · [v0.13 Credit 기간·금액 정정](docs/design/credit-corrections-contract.md) · [v0.12 Credit 원자 승인·정산](docs/design/credit-execution-contract.md) · [v0.11 Credit 관리 API/CLI](docs/design/credit-management-contract.md) · [v0.10 Credit 가격·저장 기반](docs/design/credit-foundation-contract.md) · [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
 - 실제 cluster 이력: [v0.8 CPU 검증](docs/design/cpu-cluster-validation.md) · [CPU Job 계약](docs/design/cpu-job-contract.md)
 - 전체 진행 현황: [기능별 구현·테스트와 남은 범위](docs/design/development-progress.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
@@ -61,7 +61,7 @@ API는 `127.0.0.1:8000`에만 bind한다. 운영 profile은 아직 시작할 수
 
 `submit operation Succeeded`는 **준비 의도 적용 완료**다. worker가 quota를 예약하고 별도 Authorize를 처리하면 Running으로 바뀌지만 `execution_mode=fake`이며 GPU 연산은 수행하지 않는다. 기본 모의 물리 용량은 GPU 2 units이고 실제 테스트 클러스터 용량과 독립이다. 한도 부족은 `QuotaUnavailable`로 대기한다. 사용량은 모의 할당 구간의 정수 GPU-ms/CPU-millicore-ms/memory-byte-ms다. 취소 operation은 모든 할당 종료와 fake fencing 증거 후 완료된다. worker가 없으면 Accepted가 유지된다. 네트워크 응답 유실 시 같은 입력과 `--key`를 재사용한다. wait timeout은 취소가 아니다. 취소 재시도는 원래 revision/key를 함께 사용한다.
 
-시간 제한은 내장 fake는 worker, 독립 simulator는 agent의 관측 주기에서 집행한다. 해당 실행 프로세스 전체 중단 중 독립 종료 보장은 아직 없으며 `offline_deadline=false`다. 반환이 불명확하면 quota를 유지한다. `time.consumed_ms`는 rank/attempt 할당 시간의 합집합, `overrun_ms`는 제한 후 반환 지연이다. 내장 fake의 자연 완료와 전체 runtime의 재개·ETA는 미지원이다. 실험용 CPU adapter의 자연 완료는 아래 별도 계약을 따른다.
+시간 제한은 내장 fake는 worker, 독립 simulator는 agent의 관측 주기에서 집행한다. 해당 실행 프로세스 전체 중단 중 독립 종료 보장은 아직 없으며 `offline_deadline=false`다. 반환이 불명확하면 quota를 유지한다. `time.consumed_ms`는 rank/attempt 할당 시간의 합집합, `overrun_ms`는 제한 후 반환 지연이다. 내장 fake의 자연 완료와 전체 runtime의 재개는 미지원이다. 진행률 조회와 제한된 phase ETA는 별도 로컬 SDK 보고 경로로 지원한다. 실험용 CPU adapter의 자연 완료는 아래 별도 계약을 따른다.
 
 quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로 수행한다. `--cpu`는 millicores, `--memory`는 bytes다. physical bucket은 이 API로 수정할 수 없다.
 
@@ -72,7 +72,7 @@ quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로
   --revision 1 --key quota-001 --reason "local policy adjustment"
 ```
 
-cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 012까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 014까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
 
 ## 권한 관리·감사·진단
 

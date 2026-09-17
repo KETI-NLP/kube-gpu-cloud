@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.17 retained two-rank independent recovery and local SDK relay",
+  "recorded_at": "2026-09-17T10:45:56.219695+00:00",
+  "scope": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "namespace": "gpu-platform-dev-p-ddp-v017",
+    "namespace_uid": "98d2590d-c634-43f0-ad6b-bcf443cff6d2",
+    "group": {
+      "ranks": [
+        {
+          "job_uid": "72604393-82a6-4c1d-a59e-f2654e066456",
+          "pod_uids": [
+            "f2025a69-a7fe-4c2b-abf3-0eacfe2b8a69"
+          ]
+        },
+        {
+          "job_uid": "faf3cf05-8914-4004-bb78-827ad240134c",
+          "pod_uids": [
+            "c19722d1-36d1-4b79-a8f7-6512d8d66051"
+          ]
+        }
+      ],
+      "scope": {
+        "hold_seconds": 20,
+        "namespace_uid": "98d2590d-c634-43f0-ad6b-bcf443cff6d2",
+        "ranks": [
+          {
+            "architecture": "amd64",
+            "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+            "node_name": "workstation1",
+            "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2"
+          },
+          {
+            "architecture": "arm64",
+            "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b",
+            "node_name": "spark-6bd6",
+            "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e"
+          }
+        ]
+      },
+      "service_uid": "55096773-3991-46c8-8eea-be15025ff029"
+    }
+  },
+  "runtime": {
+    "kind": "ddp-smoke",
+    "gpu_jobs": 2,
+    "gpu_per_job": 1,
+    "max_allocated_ms": 60000,
+    "training_results": [
+      {
+        "profile": "ddp-smoke-v1",
+        "rank": 0,
+        "world_size": 2,
+        "architecture": "x86_64",
+        "torch": "2.9.0a0+50eac811a6.nv25.09",
+        "cuda": "13.0",
+        "nccl": [
+          2,
+          27,
+          7
+        ],
+        "device": "NVIDIA TITAN RTX",
+        "compute_capability": [
+          7,
+          5
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "gradient": -10.0,
+            "weight": 1.0
+          },
+          {
+            "step": 1,
+            "gradient": -5.0,
+            "weight": 1.5
+          },
+          {
+            "step": 2,
+            "gradient": -2.5,
+            "weight": 1.75
+          }
+        ],
+        "weights": [
+          1.75,
+          1.75
+        ]
+      },
+      {
+        "profile": "ddp-smoke-v1",
+        "rank": 1,
+        "world_size": 2,
+        "architecture": "aarch64",
+        "torch": "2.9.0a0+50eac811a6.nv25.09",
+        "cuda": "13.0",
+        "nccl": [
+          2,
+          27,
+          7
+        ],
+        "device": "NVIDIA GB10",
+        "compute_capability": [
+          12,
+          1
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "gradient": -10.0,
+            "weight": 1.0
+          },
+          {
+            "step": 1,
+            "gradient": -5.0,
+            "weight": 1.5
+          },
+          {
+            "step": 2,
+            "gradient": -2.5,
+            "weight": 1.75
+          }
+        ],
+        "weights": [
+          1.75,
+          1.75
+        ]
+      }
+    ],
+    "nccl_socket_both_ranks": true
+  },
+  "recovery": {
+    "workload_id": "e90c531a-b4d5-4b34-b911-2bb48fcda6b5",
+    "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+    "outcome": "Cancelled",
+    "case_before": {
+      "id": "88bec82d-c4b0-4ae3-b2a6-67e8f5fd1794",
+      "tenant_id": "11111111-1111-4111-8111-111111111110",
+      "project_id": "11111111-1111-4111-8111-111111111111",
+      "workload_id": "e90c531a-b4d5-4b34-b911-2bb48fcda6b5",
+      "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+      "state": "Open",
+      "error_code": "RuntimeObservationUnavailable",
+      "revision": 1,
+      "opened_at": "2026-09-17T19:36:51.492173+09:00",
+      "updated_at": "2026-09-17T19:36:51.492173+09:00"
+    },
+    "approval_state": "Approved",
+    "challenge_id": "93c1d002-7d20-4487-9494-23fb451a0a51",
+    "evidence_version": 2,
+    "snapshot_sha256": "84b4e7f176b44296b2b9eb06b3886ef1b877a3b701f891529700021b338451bb",
+    "allocations": [
+      {
+        "cpu": 2000,
+        "ended_at": "2026-09-17T10:37:01.000+00:00",
+        "gpu": 1,
+        "id": "f2025a69-a7fe-4c2b-abf3-0eacfe2b8a69",
+        "memory": 4294967296,
+        "started_at": "2026-09-17T10:36:35.000+00:00"
+      },
+      {
+        "cpu": 2000,
+        "ended_at": "2026-09-17T10:37:00.000+00:00",
+        "gpu": 1,
+        "id": "c19722d1-36d1-4b79-a8f7-6512d8d66051",
+        "memory": 4294967296,
+        "started_at": "2026-09-17T10:36:36.000+00:00"
+      }
+    ],
+    "repeated_approval_same_result": true
+  },
+  "accounting": {
+    "allocation_summary": {
+      "gpu_ms_sum": 50000,
+      "elapsed_union_ms": 26000
+    },
+    "hold": {
+      "state": "Released",
+      "initial_microcredits": "180000",
+      "finalized_microcredits": "50000"
+    },
+    "raw_ledger_rows": 2,
+    "granted_microcredits": "1000000",
+    "charged_microcredits": "50000",
+    "available_microcredits": "950000",
+    "reconciliation_consistent": true
+  },
+  "report_probe": {
+    "source": "synthetic-local-sdk; not emitted by training Pods",
+    "registration": {
+      "id": "138ee200-1992-4c3a-a05a-b4efb4044f3a",
+      "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+      "rank": 0,
+      "expires_at": "2026-09-17T19:38:03.164089+09:00",
+      "audience": "progress-report",
+      "max_reports": 10000
+    },
+    "lost_ack_replay": {
+      "delivered": 3,
+      "remaining": 0
+    },
+    "progress": {
+      "workload_id": "e90c531a-b4d5-4b34-b911-2bb48fcda6b5",
+      "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+      "as_of": "2026-09-17T19:36:49.480772+09:00",
+      "aggregation": "rank-0-global",
+      "ranks": [
+        {
+          "rank": 0,
+          "producer_id": "138ee200-1992-4c3a-a05a-b4efb4044f3a",
+          "latest": {
+            "body": {
+              "seq": 3,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "relay-probe",
+              "total": 10,
+              "completed": 2,
+              "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+              "observed_at": "2026-09-17T10:36:47.207721Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "9eb35017-f7f6-4ecc-8852-5999c8ed098b"
+            },
+            "received_at": "2026-09-17T19:36:48.894523+09:00"
+          },
+          "health": "fresh"
+        }
+      ],
+      "progress": {
+        "seq": 3,
+        "rank": 0,
+        "unit": "step",
+        "epoch": 1,
+        "phase": "relay-probe",
+        "total": 10,
+        "completed": 2,
+        "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+        "observed_at": "2026-09-17T10:36:47.207721Z",
+        "phase_revision": 1,
+        "schema_version": 1,
+        "producer_boot_id": "9eb35017-f7f6-4ecc-8852-5999c8ed098b"
+      },
+      "eta": {
+        "seconds": 13,
+        "scope": "phase",
+        "method": "positive-window-v1",
+        "reason": "estimated",
+        "window_samples": 3
+      },
+      "affects_deadline": false,
+      "affects_accounting": false
+    },
+    "history_page": {
+      "items": [
+        {
+          "body": {
+            "seq": 1,
+            "rank": 0,
+            "unit": "step",
+            "epoch": 1,
+            "phase": "relay-probe",
+            "total": 10,
+            "completed": 0,
+            "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+            "observed_at": "2026-09-17T10:36:44.109916Z",
+            "phase_revision": 1,
+            "schema_version": 1,
+            "producer_boot_id": "9eb35017-f7f6-4ecc-8852-5999c8ed098b"
+          },
+          "received_at": "2026-09-17T19:36:47.765189+09:00"
+        },
+        {
+          "body": {
+            "seq": 2,
+            "rank": 0,
+            "unit": "step",
+            "epoch": 1,
+            "phase": "relay-probe",
+            "total": 10,
+            "completed": 1,
+            "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+            "observed_at": "2026-09-17T10:36:45.692065Z",
+            "phase_revision": 1,
+            "schema_version": 1,
+            "producer_boot_id": "9eb35017-f7f6-4ecc-8852-5999c8ed098b"
+          },
+          "received_at": "2026-09-17T19:36:48.301478+09:00"
+        }
+      ],
+      "next_after_seq": 2
+    },
+    "unknown_total": {
+      "workload_id": "e90c531a-b4d5-4b34-b911-2bb48fcda6b5",
+      "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+      "as_of": "2026-09-17T19:36:51.040506+09:00",
+      "aggregation": "rank-0-global",
+      "ranks": [
+        {
+          "rank": 0,
+          "producer_id": "138ee200-1992-4c3a-a05a-b4efb4044f3a",
+          "latest": {
+            "body": {
+              "seq": 4,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "unknown-total-probe",
+              "total": null,
+              "completed": 0,
+              "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+              "observed_at": "2026-09-17T10:36:49.707441Z",
+              "phase_revision": 2,
+              "schema_version": 1,
+              "producer_boot_id": "9eb35017-f7f6-4ecc-8852-5999c8ed098b"
+            },
+            "received_at": "2026-09-17T19:36:50.424613+09:00"
+          },
+          "health": "fresh"
+        }
+      ],
+      "progress": {
+        "seq": 4,
+        "rank": 0,
+        "unit": "step",
+        "epoch": 1,
+        "phase": "unknown-total-probe",
+        "total": null,
+        "completed": 0,
+        "attempt_id": "a2e72f8d-2e2e-4929-ba3b-d1daf7a365cd",
+        "observed_at": "2026-09-17T10:36:49.707441Z",
+        "phase_revision": 2,
+        "schema_version": 1,
+        "producer_boot_id": "9eb35017-f7f6-4ecc-8852-5999c8ed098b"
+      },
+      "eta": {
+        "seconds": null,
+        "scope": "phase",
+        "method": "positive-window-v1",
+        "reason": "unknown-total",
+        "window_samples": 0
+      },
+      "affects_deadline": false,
+      "affects_accounting": false
+    }
+  },
+  "rbac": [
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "batch",
+        "resource": "jobs",
+        "verb": "get",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "batch",
+        "resource": "jobs",
+        "verb": "patch",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "services",
+        "verb": "get",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "nodes",
+        "verb": "get",
+        "name": "workstation1"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "nodes",
+        "verb": "get",
+        "name": "spark-6bd6"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "nodes",
+        "verb": "get",
+        "name": "workstation2"
+      },
+      "allowed": false,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "secrets",
+        "verb": "list",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": false,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "serviceaccounts/token",
+        "verb": "create",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": false,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "batch",
+        "resource": "jobs",
+        "verb": "get",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "batch",
+        "resource": "jobs",
+        "verb": "patch",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": false,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "services",
+        "verb": "get",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "nodes",
+        "verb": "get",
+        "name": "workstation1"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "nodes",
+        "verb": "get",
+        "name": "spark-6bd6"
+      },
+      "allowed": true,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "nodes",
+        "verb": "get",
+        "name": "workstation2"
+      },
+      "allowed": false,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "secrets",
+        "verb": "list",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": false,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "serviceaccounts/token",
+        "verb": "create",
+        "namespace": "gpu-platform-dev-p-ddp-v017"
+      },
+      "allowed": false,
+      "token_expires_at": "2026-09-17T11:05:17Z"
+    }
+  ],
+  "cleanup": {
+    "started_at": "2026-09-17T10:37:55.266630+00:00",
+    "jobs_before": 0,
+    "pods_before": 0,
+    "deleted": [
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-ddp-v017-observer",
+        "uid": "001f7775-1cc8-425a-b351-fc401345a259"
+      },
+      {
+        "kind": "RoleBinding",
+        "name": "recovery-observer",
+        "uid": "e3b0d1c0-1669-4b0d-964e-0ba91b19ba72"
+      },
+      {
+        "kind": "Role",
+        "name": "recovery-observer",
+        "uid": "f1b5bb39-ee3e-49da-bec6-06f7135bc21e"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "recovery-observer",
+        "uid": "fd4e204a-4af9-433c-821a-3f95f54dca0c"
+      },
+      {
+        "kind": "NetworkPolicy",
+        "name": "default-deny",
+        "uid": "315200d4-7d29-43a2-a7db-4e80228d218c"
+      },
+      {
+        "kind": "LimitRange",
+        "name": "gpu-smoke",
+        "uid": "4acd7b73-bdc7-4948-89a4-7143b4285f00"
+      },
+      {
+        "kind": "ResourceQuota",
+        "name": "gpu-smoke",
+        "uid": "e3fcd1b6-7dee-4749-bfb2-9119a04b89b4"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-ddp-v017-identity",
+        "uid": "ea8fe6da-6196-4daf-99e5-d2176ac7bc83"
+      },
+      {
+        "kind": "ClusterRole",
+        "name": "gpu-platform-dev-ddp-v017-identity",
+        "uid": "9a818c0e-b31e-44d8-b18f-de8f5b680787"
+      },
+      {
+        "kind": "RoleBinding",
+        "name": "gpu-jobs",
+        "uid": "8438f83b-8b3d-43a9-b954-d1e72748eadf"
+      },
+      {
+        "kind": "Role",
+        "name": "gpu-jobs",
+        "uid": "715719f6-a430-4c11-9f88-4f6b5993e6a8"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "workload",
+        "uid": "6ea8456f-5193-481c-9f6d-388af223db74"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "agent-execution",
+        "uid": "1bf9fc84-9d0b-4102-a691-437329368db9"
+      },
+      {
+        "kind": "Namespace",
+        "name": "gpu-platform-dev-p-ddp-v017",
+        "uid": "98d2590d-c634-43f0-ad6b-bcf443cff6d2"
+      }
+    ],
+    "credential_checks": [
+      {
+        "actor": "execution",
+        "before_status": 200,
+        "after_status": 401
+      },
+      {
+        "actor": "observer",
+        "before_status": 200,
+        "after_status": 401
+      }
+    ],
+    "namespace_absent": true,
+    "cluster_rbac_absent": true,
+    "local_cluster_tokens_removed": true,
+    "local_signing_private_key_removed": true,
+    "finished_at": "2026-09-17T10:38:05.385284+00:00"
+  },
+  "gpu_final": [
+    {
+      "node": "workstation1",
+      "compute_process_count": 0,
+      "observed_at": "2026-09-17T10:38:36.375536+00:00"
+    },
+    {
+      "node": "spark-6bd6",
+      "compute_process_count": 0,
+      "observed_at": "2026-09-17T10:38:36.564140+00:00"
+    }
+  ],
+  "databases": [
+    {
+      "directory": ".local/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/cpu-live/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/gpu-live-v015/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/gpu-hold-v015/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/ddp-v016/postgres",
+      "schema_last_recorded": 12,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/ddp-v017/postgres",
+      "schema_last_recorded": 14,
+      "pg_ctl_status": 3,
+      "opened_this_batch": true
+    }
+  ],
+  "limitations": [
+    "Report values are synthetic local SDK probes, not emitted by training Pods.",
+    "No node/API partition, checkpoint restore, arbitrary training or serving acceptance."
+  ],
+  "raw_sha256": {
+    "recovery-result.json": "8e4dbf7a00854df71aac223ab3b0dfac5171b8233065b49d8b1bae5df6a2d19e",
+    "independent-evidence.json": "db66cae0c513f29ea598c101e788707a461f4884ffbdb2ec66d3baf2d89389bd",
+    "independent-evidence.json.snapshots.json": "7c744350a3d01f4804d8f3bf1a984c0812401a5de1c1f7caaf8c184431a35e59",
+    "cleanup-results.json": "c89be4e38f3aa6e5f477b3382f2cdee20342c06f8fbbee9ecd0fed58edab9340",
+    "rbac-results.json": "eb54140587845ba24a9d9b527bff5ea2a3adf7ac697ceccca44b8d79eea418b7"
+  }
+}

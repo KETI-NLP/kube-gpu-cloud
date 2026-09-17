@@ -113,6 +113,21 @@ class DdpJobs(CpuJobs):
         ]
         self.services = f"/api/v1/namespaces/{config['namespace']}/services"
 
+    def reference(self, state):
+        if "ranks" not in state:
+            return None
+        return {
+            "scope": {
+                "namespace_uid": self.config["namespace_uid"],
+                "ranks": self.config["ranks"],
+                "hold_seconds": self.config.values.get("hold_seconds", 0),
+            },
+            "service_uid": state.get("service_uid"),
+            "ranks": [
+                {"job_uid": r.get("job_uid"), "pod_uids": r["pod_uids"]} for r in state["ranks"]
+            ],
+        }
+
     def preflight(self):
         for rank in self.ranks:
             rank.preflight()

@@ -25,6 +25,13 @@ class CpuJournal(Journal):
             self.__exit__(None, None, None)
             raise
 
+    def _emit(self, command_id, state):
+        from gpu_platform_agent.ddp_jobs import DdpJobs
+
+        if isinstance(self.jobs, DdpJobs):
+            state["group"] = self.jobs.reference(state)
+        return super()._emit(command_id, state)
+
     def store_state(self, attempt, command_id, state):
         self.c.execute(
             "INSERT INTO executions VALUES (?,?,?,?) ON CONFLICT(attempt_id) DO UPDATE SET command_id=excluded.command_id,state=excluded.state,active=excluded.active",

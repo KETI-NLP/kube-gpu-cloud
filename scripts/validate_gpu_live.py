@@ -602,6 +602,12 @@ class LiveRun:
         save(output, record)
         print(scenario, "passed; GPU-ms =", total, "and Credit μC =", total, flush=True)
 
+    def recovery_issuer_scope(self):
+        return {
+            "backend": "kubernetes-job-v1",
+            **{k: self.cfg[k] for k in ("cluster_uid", "namespace", "namespace_uid", "node_uid")},
+        }
+
     def recover(self, workload):
         self.request(
             "PATCH",
@@ -674,9 +680,8 @@ class LiveRun:
             "project_id": PROJECT,
             "owner_id": str(owner),
             "public_key": public,
-            "backend": "kubernetes-job-v1",
             "reason": "independent real Kubernetes observer",
-            **{k: self.cfg[k] for k in ("cluster_uid", "namespace", "namespace_uid", "node_uid")},
+            **self.recovery_issuer_scope(),
         }
         self.request("POST", "recovery/issuers", issuer, revision=0, key="issuer")
         challenge = self.cli(

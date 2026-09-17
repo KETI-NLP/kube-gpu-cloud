@@ -1,6 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.16
+# 공용 GPU 플랫폼 상세 설계 — v0.17
 
-2026-09-17. 최신 단계는 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)이다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
+2026-09-17. 최신 단계는 [v0.17 전체 rank 복구·로컬 SDK 보고](group-recovery-reporting-contract.md)다. 앞선 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)을 보존한다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
 
 | 문서 | 내용 |
 |---|---|
@@ -44,3 +44,5 @@
 원본 [handoff README](../handoff/gpu-cluster-research/README.md)는 첨부 그대로 보존한다. 그 안의 미착수 상태와 v1 체크섬은 전달 당시 이력이다. 이번 산출물의 현재 상태는 이 설계 폴더에서 관리한다.
 
 추가 결정: [ADR-007 첫 구현](../adr/007-first-implementation-contract.md).
+
+- [v0.17 전체 rank 독립 복구·로컬 SDK 보고·ETA](group-recovery-reporting-contract.md) — API·데이터·실제 검증·후속 티켓

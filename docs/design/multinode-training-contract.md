@@ -60,8 +60,10 @@ GPU-time은 각 Pod의 scheduled→finished **합**, elapsed는 해당 구간의
 [로컬 회귀](../../tests/test_ddp_jobs.py)는 양쪽 성공/부분 실패/취소·생성 직후 process death·missing/replacement 증거·node down·mount 위반·config 변경·단일 노드 복구 거부·공유 physical scope·GPU합/elapsed합집합/원장·Credit을 검증한다. 이는 실제 CUDA 시험을 대신하지 않는다. [실제 실행 도구](../../scripts/validate_ddp_live.py)는 새 DB/API/worker/CLI/agent 프로세스와 namespace를 사용하며 정상/취소/한 rank Pod 장애/두 번째 POST 직후 agent crash의 증거를 보존한다.
 
 - G-02a: 고정 heterogenous2-node DDP, 취소·부분 실패·restart·Credit 대조. 실제 결과와 정리 증거가 gate다.
-- G-02b: 미전송·단절/복구용 전체 rank 서명 evidence, orphan/late create fencing, node partition quarantine. Unknown을 강제로 풀지 않는 시험 필요.
-- G-03: SDK 보고 transport·순서·ETA, checkpoint staging/모든 shard 검증/완전 manifest·다음 attempt restore. 단순 모델 weight 일치로 checkpoint를 대체하지 않는다.
+- G-02b: [v0.17 전체 rank 보존 증거 서명 복구](group-recovery-reporting-contract.md)를 실제 검증했다. 나머지 범위: 미전송·단절/복구용 전체 rank 서명 evidence, orphan/late create fencing, node partition quarantine. Unknown을 강제로 풀지 않는 시험 필요.
+- G-03: v0.17에서 로컬 SDK 전달·순서·조회·phase ETA를 구현했다. 남은 범위는 실제 Pod 전송과 checkpoint이며 초기 전체 목표: SDK 보고 transport·순서·ETA, checkpoint staging/모든 shard 검증/완전 manifest·다음 attempt restore. 단순 모델 weight 일치로 checkpoint를 대체하지 않는다.
 - G-04: 사용자 template/runtime catalog·데이터·저장소·Trainer/Kueue 버전 고정 및 gang admission. 임의 user code와 운영 installation은 별도 검증 후 확장한다.
 
 요구268행은 [추적표](traceability.md)를 유지한다. 이번 변경은 학습/자원/안전 반환 요구의 제한 구현을 추가하며 모든 기능을 완료로 올리지 않는다.
+
+현재 DDP 복구는 v0.17 계약을 따른다. 단일 노드 증거 거절은 유지하며 전체 rank version2만 허용한다.

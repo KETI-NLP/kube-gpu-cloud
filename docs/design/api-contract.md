@@ -101,3 +101,7 @@ submit의 202는 DB commit, submit operation Succeeded는 해당 generation이 l
 ## 첫 개발 슬라이스의 명시적 범위
 
 local-only 인증, me/capabilities/projects, workloads:validate·submit·list·get·cancel, operation get, usage get을 구현했다. 입력은 고정 fake template/pool과 제한된 parameters이며 dataset/secret/실제 실행은 미지원이다. 보고·checkpoint 필수 요청을 거절한다. 조회 응답은 첫 슬라이스의 typed DTO를 사용하며 전체 목표의 ETA/time/reservation/자산 필드는 아직 제공하지 않는다. CLI의 실제 명령은 [제품 README](../../README.md)를 따른다. 미구현 API를 성공하는 빈 응답으로 대체하지 않는다. 취소의 동일 key 재시도와 If-Match 순서는 구현 계약 §3을 따른다.
+
+## v0.17 구현 참조
+
+보고자 등록·보고 ACK·진행률/이력 API의 현재 구현과 제한은 [v0.17 계약](group-recovery-reporting-contract.md)을 따른다. 기존 미래 설계를 모두 구현한 것으로 표시하지 않는다.

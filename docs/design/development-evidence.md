@@ -1,6 +1,26 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.16. 기반c424325. 최신 실제 검증은 [2노드 DDP 보고서](multinode-cluster-validation.md)와 [계약](multinode-training-contract.md)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+2026-09-17 / v0.17. 기반ccae170. 최신 실제 검증은 [전체 rank 복구·보고 계약](group-recovery-reporting-contract.md)과 [증거 JSON](../evidence/ddp-recovery-report-2026-09-17.json)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+
+## v0.17 전체 rank 독립 복구·로컬 SDK 보고·ETA
+
+- 최종 전체 회귀: **310 passed, 2 warnings, 363.13초**. 이전263개에 새47개를 추가한310개 전체를 실행했다. 중간 통합78개, 추가 권한/교체 시험 및 Credit CLI 재검증48개는 통과했으며 겹치는 시험을 합산하지 않는다.
+- 최초 전체 회귀는296 passed /1 failed /경고2 /354.98초였다. 기존 Credit CLI 시험의 worker subprocess가 exit1을 반환했지만 당시 helper가 stderr를 assertion에 표시하지 않아 원인을 단정할 수 없다. 해당 시험 포함48개 재검증은83.50초에 통과했다. 실패 시 stderr를 출력하도록 helper를 보완했으며 최종 전체310개 실행에서 해당 시험도 통과했다. 최초 exit1의 구체 원인은 미확정이다. 실패 이력을 성공으로 바꾸거나 시간 한도를 늘리지 않았다.
+- ruff135파일·mypy100 source(check_untyped_defs), OpenAPI snapshot, 원본11 checksum·요구268행·문서 링크,6 wheel offline build 및 새 migration/observer/relay/SDK 파일 포함 여부 검사 통과. agent→workspace SDK 의존성만 추가해 lock을 갱신했으며 외부 dependency 버전 변경은 없다. 기존 Starlette httpx/AnyIO deprecation 경고2개는 남아 있다.
+- 새013/014 migration.001~012와 기존 CPU/GPU/DDP manifest/hash를 유지했다. 모듈 경계(application→reporting port→PostgreSQL, transport schema), agent/SDK 독립 패키징을 유지한다.
+- [전체 rank 복구 시험](../../tests/test_group_recovery.py)18개: 양쪽 종료, 하나 실행 중, 누락/교체 Job·Pod, Service UID/spec, node Ready, image, scope, 실행SA, 만료, 단일rank 서명/version downgrade 거절; API 승인·중복 ledger 방지. 기존 단일 노드/서명 철회/동시 승인·rollback 시험도 유지한다.
+- [보고 시험](../../tests/test_progress_reporting.py)29개: ACK 유실·SDK 재시작,8동시 중복전송1효과, content 충돌·역행·phase/시각/seq/scope/credential 거절, 계층 회계와 독립, rank0 집계·미등록rank 표시·page, ETA/stale/unknown, spool 상한/잘못된ACK, producer Pod/boot 고정, 기존 group pin 교체 거절, 외부 origin 거절.
+- [실제 harness](../../scripts/validate_ddp_live.py)의 recovery 경로와 [로컬 report probe](../../scripts/report_probe.py)를 새 namespace/DB/단기 SA에서 실행했다. 양 rank 실제 CUDA/collective, 실행 agent 비활성화 후 독립 observer process와 별도 승인으로2개 종료 구간을 복구했다. 원시GPU50,000ms=Credit50,000μC, elapsed26,000ms, holdReleased/대조consistent/잔여950,000μC다.
+- 보고 probe는 실제 Pod UID에 고정했지만 **값은 개발 호스트의 합성 SDK 이벤트4건**이다. 학습 Pod hook 수용을 주장하지 않는다. 첫 ACK 유실 후 재전송3건,CLI/history,3표본 phase ETA13초,새phase/total미상 null을 검증했다.
+- execution/observer RBAC16검사,Job2/Pod2/Service1와 bootstrap14개 제거,양 SA200→401·로컬 cluster/report token·서명키 제거,양 GPUprocess0. 새DB014와 과거5DB(011×4,012×1)는 모두중지. 과거CPU Unknown250m/256Mi는 열거나 변경하지 않았다.
+
+| 요구 묶음 | 이번 부분 검증 | 아직 미검증/미구현 |
+|---|---|---|
+| FR-14·25·26 / NFR-13 / AT-08·17·54 | 전체 rank 보존 terminal 증거·별도 서명/승인·원자 사용량/Credit/반환 | node/API partition·orphan/late create·독립 deadline·일반 재시도 |
+| FR-29·31·34·45 / AT-07·17 | scoped 보고 token·내구 spool·멱등 ACK·phase ETA/API/CLI | 실제 Pod hook·미보고/collector 장애 구분·ETA 오차 수용·통합 timeline |
+| FR-30·32·37·47 / AT-51·55 | 이번 완료 범위로 계산하지 않음 | 강제 보고·idle 정책·통합 logs/artifact·알림·대량 부하 |
+
+`report_delivery=false`를 유지하고 local report_relay/progress_query/phase_eta를 구분했다. 전체 rank 서명 복구도 고정2node·보존된 identity/종료 증거에 한정한다. 범용 학습·checkpoint·serving·사용자 kubeconfig·OIDC/운영 배포는 남아 있다.
 
 ## v0.16 실제 혼합 아키텍처 DDP·Credit
 

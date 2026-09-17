@@ -30,17 +30,7 @@ class ReadOnlyAPI:
         return response
 
 
-def collect(api, config, challenge, private_key, clock=lambda: time.time_ns() // 1000000):
-    body = challenge["body"]
-    if digest(body) != challenge["body_hash"] or body["backend"] != "kubernetes-job-v1":
-        raise ProtocolError("invalid Kubernetes recovery challenge")
-    if milliseconds(body["expires_at"]) <= clock() or milliseconds(body["created_at"]) > clock():
-        raise ProtocolError("recovery challenge expired or clock mismatch")
-    for name in ("cluster_uid", "namespace", "namespace_uid", "node_uid"):
-        if config[name] != body[name]:
-            raise ProtocolError("observer configuration differs from signed challenge scope")
-    reader = ReadOnlyAPI(api)
-
+def collect_rank(reader, config, body, clock, *, jobs=None, manifest=None, refs=None):
     def preflight():
         who = reader.request(
             "POST",
@@ -78,12 +68,16 @@ def collect(api, config, challenge, private_key, clock=lambda: time.time_ns() //
         def preflight(self):
             preflight()
 
-    jobs = (ObservedGpu if body["kind"] == "gpu-smoke" else ObservedCpu)(reader, config)
+    if jobs is None:
+        jobs = (ObservedGpu if body["kind"] == "gpu-smoke" else ObservedCpu)(reader, config)
+    else:
+        jobs.api = reader
+        jobs.preflight = preflight
     now = clock()
     state = {
         "create_intent": True,
         "create_attempted": True,
-        "job_uid": None,
+        "job_uid": refs["job_uid"] if refs else None,
         "desired": "Cancel",
         "generation": body["generation"],
         "deadline_ms": now + body["remaining_ms"],
@@ -91,12 +85,13 @@ def collect(api, config, challenge, private_key, clock=lambda: time.time_ns() //
         "observed_ms": now,
         "stop_reason": "Cancelled",
         "outcome": None,
-        "pod_uids": [a["id"] for a in body["allocations"]],
+        "pod_uids": refs["pod_uids"] if refs else [a["id"] for a in body["allocations"]],
         "allocations": [
             {k: a[k] for k in ("id", "gpu", "cpu", "memory", "started_at", "ended_at")}
             for a in body["allocations"]
         ],
-        "manifest": jobs.manifest(
+        "manifest": manifest
+        or jobs.manifest(
             body["attempt_id"], body["resources"], max(1, math.ceil(body["remaining_ms"] / 1000))
         ),
     }
@@ -115,6 +110,27 @@ def collect(api, config, challenge, private_key, clock=lambda: time.time_ns() //
         or any(a["ended_at"] is None for a in result["allocations"])
     ):
         raise ProtocolError("complete retained terminal evidence required")
+    if refs and (
+        result["job_uid"] != refs["job_uid"] or set(result["pod_uids"]) != set(refs["pod_uids"])
+    ):
+        raise ProtocolError("rank Job/Pod identities changed")
+    if any(milliseconds(a["ended_at"]) > clock() for a in result["allocations"]):
+        raise ProtocolError("terminal timestamp is ahead of observer clock")
+    return result
+
+
+def collect(api, config, challenge, private_key, clock=lambda: time.time_ns() // 1000000):
+    body = challenge["body"]
+    if digest(body) != challenge["body_hash"] or body["backend"] != "kubernetes-job-v1":
+        raise ProtocolError("invalid Kubernetes recovery challenge")
+    if milliseconds(body["expires_at"]) <= clock() or milliseconds(body["created_at"]) > clock():
+        raise ProtocolError("recovery challenge expired or clock mismatch")
+    for name in ("cluster_uid", "namespace", "namespace_uid", "node_uid"):
+        if config[name] != body[name]:
+            raise ProtocolError("observer configuration differs from signed challenge scope")
+    reader = ReadOnlyAPI(api)
+
+    result = collect_rank(reader, config, body, clock)
     observed = clock()
     if any(milliseconds(a["ended_at"]) > observed for a in result["allocations"]):
         raise ProtocolError("terminal timestamp is ahead of observer clock")
@@ -162,12 +178,20 @@ def main():
             parser.error("collect requires --config --challenge --output")
         if args.key_file.stat().st_mode & 0o077:
             raise ProtocolError("private signing key must be owner-only")
-        config = CpuConfig(json.loads(args.config.read_text()))
-        evidence, snapshots = collect(
+        challenge = json.loads(args.challenge.read_text())
+        collector, config_type = collect, CpuConfig
+        if challenge["body"].get("backend") == "kubernetes-ddp-v1":
+            from gpu_platform_agent.ddp_jobs import DdpConfig
+            from gpu_platform_agent.group_observer import collect_group
+
+            collector, config_type = collect_group, DdpConfig
+        config = config_type(json.loads(args.config.read_text()))
+        evidence, snapshots = collector(
             KubernetesHTTPS(config),
             config,
-            json.loads(args.challenge.read_text()),
+            challenge,
             args.key_file.read_text().strip(),
+            lambda: time.time_ns() // 1000000,
         )
         # Persist raw independent observations before publishing their signed digest.
         write_private(

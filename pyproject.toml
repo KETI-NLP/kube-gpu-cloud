@@ -11,6 +11,7 @@ package = false
 members = ["packages/*"]
 
 [tool.uv.sources]
+gpu-platform-training-sdk = { workspace = true }
 gpu-platform-client = { workspace = true }
 gpu-platform-evidence = { workspace = true }
 

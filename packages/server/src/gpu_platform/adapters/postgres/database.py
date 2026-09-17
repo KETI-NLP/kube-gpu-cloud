@@ -21,6 +21,7 @@ from gpu_platform.adapters.postgres.identity import Identity
 from gpu_platform.adapters.postgres.investigations import Investigations
 from gpu_platform.adapters.postgres.policy import Policy
 from gpu_platform.adapters.postgres.recovery import Recovery
+from gpu_platform.adapters.postgres.reports import Reports
 from gpu_platform.adapters.postgres.repositories import Operations, Workloads
 from gpu_platform.domain.models import Problem
 
@@ -82,6 +83,7 @@ class PgUnitOfWork:
         self.agents = Agents(self.conn)
         self.investigations = Investigations(self.conn)
         self.recovery = Recovery(self.conn)
+        self.reports = Reports(self.conn)
         return self
 
     def commit(self):

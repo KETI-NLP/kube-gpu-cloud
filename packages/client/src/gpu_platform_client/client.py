@@ -329,3 +329,16 @@ class Client:
         return self.request(
             "GET", "/api/v1/accounting/reconciliation", params={"project_id": project}
         )
+
+    def progress(self, workload_id):
+        return self.request("GET", f"/api/v1/workloads/{workload_id}/progress")
+
+    def reports(self, workload_id, rank=0, after_seq=0, limit=50):
+        return self.request(
+            "GET",
+            f"/api/v1/workloads/{workload_id}/reports",
+            params={"rank": rank, "after_seq": after_seq, "limit": limit},
+        )
+
+    def register_report_producer(self, agent_id, values):
+        return self.request("POST", f"/api/v1/agents/{agent_id}/report-producers", json=values)

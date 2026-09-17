@@ -345,3 +345,12 @@ FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한
 ## v0.15 실제 GPU 증거 추가
 
 원본268행을 유지한다. T-08c의 단일 GPU 실행과 Credit/독립 반환 복구의 제한된 실제 증거를 [GPU 검증 보고서](gpu-cluster-validation.md)에 추가했다. 양쪽 node를 사용하는 실제 학습, ETA/추론/제한 kubeconfig, node partition/운영 gate의 수용 판정은 그대로 미완료다.
+
+## v0.17 구현 증거 연결 — 원본 행과 전체 수용 기준 유지
+
+| 요구 묶음 | 추가한 부분 증거 | 남은 검증 |
+|---|---|---|
+| FR-14·25·26 / NFR-13 / AT-08·17·54 | [전체 rank 독립 복구](group-recovery-reporting-contract.md), [읽기 전용 관측/부정 시험](../../tests/test_group_recovery.py), 실제 양 rank 종료·원자 Credit/예약 해제 | node/API partition·독립 deadline·orphan/late create·범용 재시도 |
+| FR-29·31·34·45 / AT-07·17 | [SDK·보고 API/CLI·ETA](group-recovery-reporting-contract.md), [순서/권한/재전송 시험](../../tests/test_progress_reporting.py), 실제 Pod UID에 연결한 합성 로컬 보고 | 실제 학습 Pod hook·전송·ETA 오차 분석·통합 타임라인 |
+| FR-30·32·37·47 / AT-51·55 | 이번 변경은 이 요구의 전체 충족으로 계산하지 않음 | 보고 강제·정지/유휴 정책·통합 로그/artifact·알림·폭주/collector 장애 |
+| FR-15·46 / UR-02 | [실제 50,000GPU-ms/50,000μC 복구 정산](../evidence/ddp-recovery-report-2026-09-17.json), 과거 Unknown 보존 | 일반 원시 구간 정정·물리 소비 ceiling·운영 복원 |

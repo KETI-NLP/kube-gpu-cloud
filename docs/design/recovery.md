@@ -40,3 +40,7 @@ uninstall 기본은 DB/PVC/원장/자산 유지. 실행이 있으면 무조건 �
 ## 규모와 운영 통과 입력
 
 현재/성장/상한 프로파일마다 사용자·노드/GPU·동시 실행/대기·rank 수·API RPS·보고/초·로그 bytes/초·series cardinality를 입력한다. API p95·취소 접수/실제 반환 지연·oldest outbox·agent lag·DB lock wait·필수 사건 유실·원장 차이를 측정한다. 관리 서비스의 CPU/RAM/priority와 DB/IdP/DNS 용량을 학습과 분리한다. 후보 API p95 2초/상태 30초는 인계의 예시로만 유지하고 규모 합의 전 합격 기준으로 쓰지 않는다. 목표 미정이면 성능/운영 출시 gate는 미완료다.
+
+## v0.17 구현 참조
+
+보존된 전체 rank의 version2 독립 서명 복구의 현재 구현과 제한은 [v0.17 계약](group-recovery-reporting-contract.md)을 따른다. 기존 미래 설계를 모두 구현한 것으로 표시하지 않는다.

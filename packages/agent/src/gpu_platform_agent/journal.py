@@ -162,6 +162,8 @@ class Journal:
             "stop_reason": state["stop_reason"],
             "outcome": state.get("outcome"),
         }
+        if state.get("group") is not None:
+            result["group"] = state["group"]
         body = {
             "schema_version": 1,
             "source_id": self.identity["source_id"],

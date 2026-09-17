@@ -2,6 +2,10 @@
 
 2026-09-16 / WP-09·13 / FR-29~32·37·45·47, EX-49~50·57~58.
 
+## 현재 구현 범위
+
+v0.17은 [구체 계약](group-recovery-reporting-contract.md)의 로컬 SDK spool→별도 relay→중앙 API, 순서/중복·scope 검증, API/CLI 조회와 phase ETA를 구현했다. 아래 내용은 목표 계약이다. Pod→agent 네트워크 전달, 새 boot 재등록/restore, reporting.required 정책·알림·ETA 오차 분석은 남아 있다. 기존 문구를 전체 구현 완료로 읽지 않는다.
+
 ## 보고의 의미와 신원
 
 SDK는 attempt-scoped 단기 credential로 로컬 agent에 전송한다. 발급은 pod UID·project·attempt·audience·expiry를 결합한다. 작업이 보내는 문자열 workload_id만으로 신원을 인정하지 않는다. agent는 cluster identity로 중앙에 전달한다. token·학습 입력 원문은 로그/감사에 넣지 않는다. 보고는 유효한 학습이 실제 수행됐다는 증명이 아니다.

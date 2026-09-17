@@ -1,0 +1,31 @@
+import hashlib
+from collections.abc import Callable
+
+from gpu_platform.application.ports import UnitOfWork
+
+
+class ReportService:
+    def __init__(self, uow: Callable[[], UnitOfWork]):
+        self.uow = uow
+
+    def register(self, token, agent_id, values):
+        with self.uow() as u:
+            agent = u.agents.authenticate(
+                agent_id, hashlib.sha256(token.encode()).hexdigest(), write=True
+            )
+            result = u.reports.register(agent, values)
+            u.commit()
+            return result
+
+    def ingest(self, token, producer_id, body):
+        with self.uow() as u:
+            result = u.reports.ingest(hashlib.sha256(token.encode()).hexdigest(), producer_id, body)
+            u.commit()
+            return result
+
+    def read(self, token, workload_id, page=None):
+        with self.uow() as u:
+            actor = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
+            workload = u.workloads.get(actor, workload_id)
+            u.identity.authorize(actor, workload["project_id"], "view")
+            return u.reports.history(workload, *page) if page else u.reports.latest(workload)

@@ -33,6 +33,15 @@ class Recovery:
         ).fetchall()
 
     def register(self, actor, values):
+        group = values.get("group_scope")
+        if (values["backend"] == "kubernetes-ddp-v1") != (group is not None) or (
+            group
+            and (
+                group["namespace_uid"] != values["namespace_uid"]
+                or group["ranks"][0]["node_uid"] != values["node_uid"]
+            )
+        ):
+            raise Problem("EvidenceScopeMismatch", 422, "DDP 관측자의 전체 노드 범위가 필요합니다.")
         if self.c.execute(
             "SELECT id FROM control.recovery_issuers WHERE id=%s", (values["id"],)
         ).fetchone():
@@ -44,8 +53,8 @@ class Recovery:
         if not owner or str(actor.id) == str(values["owner_id"]):
             raise Problem("IndependentObserverRequired", 409, "별도 활성 관측자 신원이 필요합니다.")
         self.c.execute(
-            """INSERT INTO control.recovery_issuers(id,tenant_id,project_id,owner_id,public_key,cluster_uid,namespace,namespace_uid,node_uid,backend)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+            """INSERT INTO control.recovery_issuers(id,tenant_id,project_id,owner_id,public_key,cluster_uid,namespace,namespace_uid,node_uid,backend,group_scope)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
             (
                 values["id"],
                 actor.tenant_id,
@@ -57,6 +66,7 @@ class Recovery:
                 values["namespace_uid"],
                 values["node_uid"],
                 values["backend"],
+                Jsonb(group) if group else None,
             ),
         )
         return self.issuer(actor.tenant_id, values["id"])
@@ -125,15 +135,32 @@ class Recovery:
                 "agent": agent,
             }
         )
+        if workload["execution_mode"] == "kubernetes-ddp-experimental":
+            row = self.c.execute(
+                "SELECT o.result->'group' AS refs FROM control.agent_observations o "
+                "JOIN control.agent_commands c ON c.id=o.command_id "
+                "JOIN control.agents a ON a.id=o.agent_id "
+                "WHERE c.attempt_id=%s AND o.seq<=a.ack_seq AND o.result->'group' IS NOT NULL "
+                "AND o.result->'group'<>'null'::jsonb ORDER BY o.seq DESC LIMIT 1",
+                (attempt["id"],),
+            ).fetchone()
+            group = row["refs"] if row else None
+            if (
+                not group
+                or not group["service_uid"]
+                or any(not r["job_uid"] or len(r["pod_uids"]) != 1 for r in group["ranks"])
+            ):
+                raise Problem(
+                    "UnsupportedRecoveryProfile", 422, "전체 rank의 고정 실행 식별자가 필요합니다."
+                )
+            source["group"] = group
         return source
 
     def challenge(self, actor, workload, issuer, reason):
-        if workload["execution_mode"] == "kubernetes-ddp-experimental":
-            raise Problem(
-                "UnsupportedRecoveryProfile",
-                422,
-                "DDP 독립 복구에는 전체 rank 서명 증거 계약이 필요합니다.",
-            )
+        if workload["execution_mode"] == "kubernetes-ddp-experimental" and (
+            not issuer or issuer["backend"] != "kubernetes-ddp-v1"
+        ):
+            raise Problem("UnsupportedRecoveryProfile", 422, "DDP는 전체 rank 관측자가 필요합니다.")
         source = self.snapshot(workload)
         self.active(issuer)
         if actor.id == issuer["owner_id"]:
@@ -148,6 +175,11 @@ class Recovery:
             or agent["namespace"] != issuer["namespace"]
         ):
             raise Problem("EvidenceScopeMismatch", 409, "관측자 cluster/namespace가 다릅니다.")
+        group = source.get("group")
+        if (group is not None) != (issuer["backend"] == "kubernetes-ddp-v1") or (
+            group and group["scope"] != issuer["group_scope"]
+        ):
+            raise Problem("EvidenceScopeMismatch", 409, "전체 rank 관측 범위가 다릅니다.")
         now = self.now()
         challenge_id = uuid4()
         expires = now + timedelta(minutes=10)
@@ -177,6 +209,9 @@ class Recovery:
                 "expires_at": expires,
             }
         )
+        if group:
+            body["schema_version"] = 2
+            body["group"] = group
         self.c.execute(
             """INSERT INTO control.recovery_challenges(id,tenant_id,project_id,workload_id,attempt_id,issuer_id,requester_id,body,body_hash,source_hash,reason,expires_at)
         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
@@ -248,6 +283,26 @@ class Recovery:
             str(body[k]) != str(expected[k]) for k in ("cluster_uid", "namespace_uid", "node_uid")
         ):
             raise Problem("EvidenceScopeMismatch", 409, "증거가 요청 범위와 다릅니다.")
+        if body["schema_version"] != expected["schema_version"]:
+            raise Problem("EvidenceScopeMismatch", 409, "증거 버전이 요청과 다릅니다.")
+        if expected.get("group"):
+            group = expected["group"]
+            group_ids = [p for rank in group["ranks"] for p in rank["pod_uids"]]
+            if (
+                body.get("group") != group
+                or body["job_uid"] != group["ranks"][0]["job_uid"]
+                or len(set(group_ids)) != 2
+                or {a["id"] for a in body["allocations"]} != set(group_ids)
+                or any(
+                    (a["gpu"], a["cpu"], a["memory"]) != (1, 2000, 4294967296)
+                    for a in body["allocations"]
+                )
+            ):
+                raise Problem(
+                    "IncompleteReleaseEvidence",
+                    409,
+                    "모든 rank의 고정 Job/Pod 종료 증거가 필요합니다.",
+                )
         source = self.snapshot(workload)
         if digest(source) != row["source_hash"]:
             raise Problem(

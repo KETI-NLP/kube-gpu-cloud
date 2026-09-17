@@ -6,9 +6,10 @@ build-backend = "hatchling.build"
 name = "gpu-platform-agent"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["gpu-platform-evidence"]
+dependencies = ["gpu-platform-evidence", "gpu-platform-training-sdk"]
 
 [project.scripts]
+gpu-platform-report-relay = "gpu_platform_agent.report_relay:main"
 gpu-platform-observer = "gpu_platform_agent.recovery_observer:main"
 
 [tool.hatch.build.targets.wheel]
