@@ -4,7 +4,11 @@
       "Accepted": {
         "properties": {
           "execution_mode": {
-            "const": "fake",
+            "enum": [
+              "fake",
+              "kubernetes-cpu-experimental",
+              "mixed"
+            ],
             "title": "Execution Mode",
             "type": "string"
           },
@@ -74,8 +78,11 @@
             "type": "string"
           },
           "runtime": {
-            "const": "local-simulated",
             "default": "local-simulated",
+            "enum": [
+              "local-simulated",
+              "kubernetes-cpu-experimental"
+            ],
             "title": "Runtime",
             "type": "string"
           },
@@ -167,6 +174,14 @@
             "title": "Revision",
             "type": "integer"
           },
+          "runtime": {
+            "enum": [
+              "local-simulated",
+              "kubernetes-cpu-experimental"
+            ],
+            "title": "Runtime",
+            "type": "string"
+          },
           "source_id": {
             "format": "uuid",
             "title": "Source Id",
@@ -181,7 +196,8 @@
           "namespace",
           "disabled",
           "revision",
-          "ack_seq"
+          "ack_seq",
+          "runtime"
         ],
         "title": "AgentView",
         "type": "object"
@@ -209,7 +225,7 @@
           },
           "gpu": {
             "maximum": 4.0,
-            "minimum": 1.0,
+            "minimum": 0.0,
             "title": "Gpu",
             "type": "integer"
           },
@@ -1153,7 +1169,7 @@
           "gpu_per_node": {
             "default": 1,
             "maximum": 2.0,
-            "minimum": 1.0,
+            "minimum": 0.0,
             "title": "Gpu Per Node",
             "type": "integer"
           },
@@ -1213,7 +1229,10 @@
             "type": "string"
           },
           "evidence": {
-            "const": "local-simulated",
+            "enum": [
+              "local-simulated",
+              "kubernetes-cpu-experimental"
+            ],
             "title": "Evidence",
             "type": "string"
           },
@@ -1221,6 +1240,21 @@
             "format": "date-time",
             "title": "Observed At",
             "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "Succeeded",
+                  "Failed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
           },
           "release_verified": {
             "title": "Release Verified",
@@ -1258,8 +1292,11 @@
         "additionalProperties": false,
         "properties": {
           "kind": {
-            "const": "training",
             "default": "training",
+            "enum": [
+              "training",
+              "cpu-smoke"
+            ],
             "title": "Kind",
             "type": "string"
           },
@@ -1327,7 +1364,11 @@
             "type": "string"
           },
           "execution_mode": {
-            "const": "fake",
+            "enum": [
+              "fake",
+              "kubernetes-cpu-experimental",
+              "mixed"
+            ],
             "title": "Execution Mode",
             "type": "string"
           },
@@ -1487,7 +1528,11 @@
             "type": "string"
           },
           "execution_mode": {
-            "const": "fake",
+            "enum": [
+              "fake",
+              "kubernetes-cpu-experimental",
+              "mixed"
+            ],
             "title": "Execution Mode",
             "type": "string"
           },

@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.6. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 지정 cluster는 읽기 전용으로 조사했고 실제 CPU/GPU 작업과 설치는 수행하지 않았다. 아래는 quota·시간·모의 회계 및 권한 관리·감사·진단 및 로컬 agent 전송까지의 부분 증거이며 전체 요구사항 수용 완료가 아니다. v0.5 기반 commit은 `e88833e`, 이 단계 commit은 Git 이력에 있다.
+2026-09-17 / v0.7. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 지정 cluster는 읽기 전용으로 조사했고 실제 CPU/GPU 작업과 설치는 수행하지 않았다. 아래는 quota·시간·모의 회계 및 권한 관리·감사·진단 및 로컬 agent 전송과 CPU Job adapter fixture까지의 부분 증거이며 전체 요구사항 수용 완료가 아니다. v0.6 기반 commit은 `6a315f9`, 이 단계 commit은 Git 이력에 있다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **68 passed, 2 dependency deprecation warnings, 75.62초** |
+| pytest 전체 | **86 passed, 2 dependency deprecation warnings, 84.75초** |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 68 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 55개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 73 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 58개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -82,6 +82,23 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 
 이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
 
+## v0.7 추가 증거와 한계
+
+| 검증 | 결과 |
+|---|---|
+| CPU profile/회계 | GPU0인데 CPU/RAM 예약·정산 유지, 전용 500m physical cap에 250m 요청 3개 중 2개만 승인, 잘못된 pool/수량/runtime 교차 입력 거절 |
+| 자연 완료 | API → outbox → CpuJournal → 장애 주입 Kubernetes API → Succeeded/Failed → ledger 1회·예약0. GPU-ms 0, 1초 CPU 250000 millicore-ms |
+| 취소 | UID/resourceVersion test를 포함한 deadline patch 후 실제 terminal fixture 전에는 취소 Accepted·예약 유지, 모든 종료 시 Cancelled/ReleaseVerified |
+| create 불확실성 | POST 효과 후 응답 유실·재시작에 GET 회복·추가 POST 없음. POST 시도 후 404에도 재생성/미할당 반환 금지. list 실패 전에 Job UID 내구 저장 |
+| 증거 검증 | 노드 비정상/Job UID 교체/spec 변경/Pod hostNetwork/관리자 credential 거절. 알려진 Pod 누락 시 반환 미확정. 늦게 관측한 기한 전 완료는 Succeeded 유지 |
+| TLS HTTP | 임시 인증서의 실제 HTTPS fixture에 GET/POST/JSON PATCH/UID DELETE 왕복, 명시 CA hash/owner-only token, 환경 proxy 무시·redirect 거절. 실제 cluster 인증 시험은 아님 |
+| upgrade 호환 | 기존 001~004 checksum 보존·005, populated legacy 3개 fixture. v0.6 outcome 없는 관측의 원래 hash 유지·동일 seq replay. 기존 journal/runtime 자동 전환 없음 |
+| 환경/배치 | 지정 cluster 2026-09-17T02:04:04Z 읽기 전용 재확인. 검토용 namespace/SA/RBAC/quota/network manifest와 명시 설정·작업 예제 작성; 미설치 |
+
+[CPU adapter 시험](../../tests/test_cpu_jobs.py) 16개, [HTTPS 시험](../../tests/test_kubernetes_https.py) 1개와 기존 [agent 시험](../../tests/test_agent_transport.py)의 v0.6 replay 1개를 추가했다. 이전 68개와 합계 86개가 통과했다. [CPU 계약](cpu-job-contract.md), [CpuJobs](../../packages/agent/src/gpu_platform_agent/cpu_jobs.py), [CpuJournal](../../packages/agent/src/gpu_platform_agent/cpu_journal.py), [Kubernetes HTTPS](../../packages/agent/src/gpu_platform_agent/kubernetes_http.py), [migration 005](../../packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql)를 연결한다.
+
+실제 CPU Job 실행, image pull, 제한 SA의 Rancher 인증, namespace/RBAC admission, NetworkPolicy 강제, controller/GC·node partition의 실제 반환 증거는 아직 없다. adapter는 watch 대신 bounded relist이며, 모호한 create/종료 증거가 없는 작업의 자동 조사·해제는 미지원이다. CPU API fixture 결과를 GPU/멀티노드·독립 deadline·운영 지원 증거로 바꾸지 않는다. 추가 runtime 의존성은 없으며 uv.lock과 기존 환경을 보존했다. `.local` DB도 004→005/init 2회 후 중지했으며 기존 workload/ledger/audit/agent 각 0행과 credential/checksum을 보존했다.
+
 ## 실제 파일 연결
 
 | 티켓·요구 연결 | 구현 / 실행한 시험 | 아직 남은 범위 |
@@ -94,6 +111,7 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 | T-06 / FR-34·AT-13 일부 | [CLI](../../packages/cli/src/gpu_platform_cli/main.py), [HTTP/프로세스 E2E](../../tests/test_cli_http.py) | 실제 runtime·자연 완료/재개·전체 대표 사용자 여정 |
 | T-07 / SA-01·03·04 일부 | [agent 명령 타입](../../packages/agent/src/gpu_platform_agent/commands.py), [로컬 전송/내구 시험](../../tests/test_agent_transport.py), HTTP E2E | 실제 Execution/Job·공유 cluster 신원/admission·Checkpoint와 PVC journal 내구성/HA |
 | T-09 / FR-07·시간·회계 일부 | [정책/예약](../../packages/server/src/gpu_platform/adapters/postgres/policy.py), [회계](../../packages/server/src/gpu_platform/adapters/postgres/accounting.py), [quota·복구 시험](../../tests/test_quota_accounting.py), [구간 산술](../../tests/test_accounting_math.py) | 실제 GPU 증거·독립 deadline·재개·기간 예산·회계 정정 미구현 |
+| T-08 / CPU 일부 | [CPU adapter/회계 fixture](../../tests/test_cpu_jobs.py), [TLS fixture](../../tests/test_kubernetes_https.py) | 실제 cluster CPU 수용·강제 종료/GC·원격 SA 인증 미검증 |
 | T-07~11, R-01~07, UR-01 | 설계와 후속 gate 유지 | 실제 K8s/GPU·ETA/checkpoint·추론·kubeconfig 발급·운영 복원·UI 미구현 |
 
 기존 traceability 267행의 수용 조건은 그대로다. 위 부분 시험만으로 FR/AT 전체 행을 완료 처리하지 않는다. `tests/acceptance/...`는 여전히 미래 경로이며 현재 시험 경로는 위 표가 작성 원본이다.

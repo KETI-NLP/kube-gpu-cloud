@@ -304,7 +304,7 @@ def agent_register(
             "namespace": namespace,
             "token_digest": hashlib.sha256(token_path.read_text().strip().encode()).hexdigest(),
             "reason": reason,
-            "runtime": "local-simulated",
+            "runtime": identity.get("runtime", "local-simulated"),
         }
         emit(client.register_agent(values, key))
 

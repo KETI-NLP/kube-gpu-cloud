@@ -31,6 +31,7 @@ from gpu_platform.transport.schemas import (
 
 CAPABILITIES = {
     "execution_mode": "fake",
+    "cpu_job_adapter": "experimental-unverified",
     "fake_prepare_cancel": True,
     "kubernetes": False,
     "gpu_execution": False,
@@ -147,7 +148,15 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         return value
 
     def validate_spec(body):
-        if body.template.id != FAKE_TEMPLATE or body.template.version != 1:
+        if (
+            body.template.id
+            != (
+                UUID("22222222-2222-4222-8222-222222222224")
+                if body.kind == "cpu-smoke"
+                else FAKE_TEMPLATE
+            )
+            or body.template.version != 1
+        ):
             raise Problem("UnsupportedTemplate", 422, "등록된 fake template/pool만 지원합니다.")
         if body.reporting.required or body.preemption.checkpoint_required:
             raise Problem(

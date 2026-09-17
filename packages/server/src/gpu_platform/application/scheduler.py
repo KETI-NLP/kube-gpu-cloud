@@ -91,7 +91,21 @@ class Scheduler:
             reservation = u.policy.lock_reservation(w["attempt_id"])
             if reservation is None or reservation["state"] == "Released":
                 return
-            u.accounting.record(w, result, reservation)
+            released = u.accounting.record(w, result, reservation)
+            if (
+                result.outcome
+                and released
+                and w["desired"] == "Run"
+                and result.desired == "Run"
+                and result.applied_generation == w["generation"]
+            ):
+                u.policy.release(w["attempt_id"])
+                u.workloads.finish(w["id"], w["generation"], result.outcome)
+                u.operations.audit(
+                    actor, w["project_id"], "runtime.finished", w["id"], {"outcome": result.outcome}
+                )
+                u.commit()
+                return
             if result.allocations:
                 u.policy.bind(w["attempt_id"])
                 u.workloads.running(w["id"])

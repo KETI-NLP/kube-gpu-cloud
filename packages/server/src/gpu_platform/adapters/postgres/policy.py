@@ -58,11 +58,36 @@ class Policy:
 
     def validate(self, actor, project_id, spec):
         agent = self.c.execute(
-            "SELECT disabled FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            "SELECT disabled,runtime FROM control.agents WHERE tenant_id=%s AND project_id=%s",
             (actor.tenant_id, project_id),
         ).fetchone()
         if agent and agent["disabled"]:
             raise Problem("AgentUnavailable", 422, "해당 프로젝트 agent가 비활성 상태입니다.")
+        cpu = spec.get("kind") == "cpu-smoke"
+        if cpu != bool(agent and agent["runtime"] == "kubernetes-cpu-experimental"):
+            raise Problem(
+                "RuntimeProfileMismatch", 422, "CPU profile과 등록 agent runtime이 일치해야 합니다."
+            )
+        resource = spec.get("resources", {})
+        if cpu:
+            if (
+                resource.get("nodes") != 1
+                or resource.get("gpu_per_node") != 0
+                or resource.get("cpu_millicores_per_node") != 250
+                or resource.get("memory_bytes_per_node") != 268435456
+                or str(resource.get("pool_id")) != "33333333-3333-4333-8333-333333333336"
+                or spec.get("limits", {}).get("max_allocated_ms", 600000) > 60000
+            ):
+                raise Problem(
+                    "UnsupportedCpuProfile",
+                    422,
+                    "CPU 시험은 1 node/250m/256Mi/GPU0/60초 이하 전용 pool입니다.",
+                )
+        elif (
+            resource.get("gpu_per_node", 1) < 1
+            or str(resource.get("pool_id")) == "33333333-3333-4333-8333-333333333336"
+        ):
+            raise Problem("UnsupportedGpuProfile", 422, "기존 학습 profile에는 GPU가 필요합니다.")
         buckets = self.scopes(actor, project_id, spec)
         self.check_caps(buckets, spec)
         return buckets

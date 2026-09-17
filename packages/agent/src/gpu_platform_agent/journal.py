@@ -44,13 +44,15 @@ def milliseconds(value):
     return int(parsed.timestamp() * 1000)
 
 
-def initialize(directory: Path):
+def initialize(directory: Path, backend="local-simulated"):
+    if backend not in {"local-simulated", "kubernetes-cpu-experimental"}:
+        raise ProtocolError("unsupported backend")
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     directory.chmod(0o700)
     # Refuse to replace a credential or identity, including after partial initialization.
     if any(directory.iterdir()):
         raise ProtocolError("initialization requires an empty directory")
-    identity = {"agent_id": str(uuid4()), "source_id": str(uuid4())}
+    identity = {"agent_id": str(uuid4()), "source_id": str(uuid4()), "runtime": backend}
     for name, value in [
         ("identity.json", canonical(identity)),
         ("agent.token", secrets.token_urlsafe(32)),
@@ -60,15 +62,26 @@ def initialize(directory: Path):
             f.write(value)
             f.flush()
             os.fsync(f.fileno())
-    with Journal(directory, create=True):
+    with Journal(directory, create=True, backend=backend):
         pass
     return identity
 
 
 class Journal:
-    def __init__(self, directory: Path, *, create=False, max_spool_bytes=1024 * 1024, clock=None):
+    def __init__(
+        self,
+        directory: Path,
+        *,
+        create=False,
+        max_spool_bytes=1024 * 1024,
+        clock=None,
+        backend="local-simulated",
+    ):
+        self.backend = backend
         self.directory = directory
         self.identity = json.loads((directory / "identity.json").read_text())
+        if self.identity.get("runtime", "local-simulated") != backend:
+            raise ProtocolError("journal backend mismatch")
         self.clock = clock or (lambda: time.time_ns() // 1000000)
         self.max_spool_bytes = max_spool_bytes
         self.lock = open(directory / "writer.lock", "a+")
@@ -133,12 +146,16 @@ class Journal:
         result = {
             "applied_generation": state["generation"],
             "desired": state["desired"],
-            "release_verified": state["desired"] == "Cancel"
-            and all(a["ended_at"] is not None for a in state["allocations"]),
-            "evidence": "local-simulated",
+            "release_verified": state.get(
+                "release_verified",
+                state["desired"] == "Cancel"
+                and all(a["ended_at"] is not None for a in state["allocations"]),
+            ),
+            "evidence": self.backend,
             "allocations": state["allocations"],
             "observed_at": iso(state["observed_ms"]),
             "stop_reason": state["stop_reason"],
+            "outcome": state.get("outcome"),
         }
         body = {
             "schema_version": 1,
@@ -170,7 +187,7 @@ class Journal:
                     allocation["ended_at"] = iso(now)
         return state
 
-    def apply(self, command):
+    def validate_command(self, command):
         body = command["body"]
         required = {
             "schema_version",
@@ -216,6 +233,11 @@ class Journal:
         )
         effect = canonical([str(v) for v in identity.effect_key()])
         effect_hash = digest({k: v for k, v in body.items() if k != "command_id"})
+
+        return body, effect, effect_hash
+
+    def apply(self, command):
+        body, effect, effect_hash = self.validate_command(command)
 
         def commit():
             binding = canonical(

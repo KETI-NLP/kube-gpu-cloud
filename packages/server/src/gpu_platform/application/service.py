@@ -48,7 +48,7 @@ class Service:
                 "operation_id": str(op),
                 "workload_id": str(workload),
                 "revision": 1,
-                "execution_mode": "fake",
+                "execution_mode": u.workloads.get(a, workload)["execution_mode"],
                 "links": {
                     "operation": f"/api/v1/operations/{op}",
                     "workload": f"/api/v1/workloads/{workload}",
@@ -67,8 +67,12 @@ class Service:
             return {
                 "valid": True,
                 "effective_spec": spec,
-                "execution_mode": "fake",
-                "warnings": ["Allocations and resource-time are simulated; no GPU compute."],
+                "execution_mode": "kubernetes-cpu-experimental"
+                if spec.get("kind") == "cpu-smoke"
+                else "fake",
+                "warnings": ["Experimental CPU backend; cluster acceptance pending."]
+                if spec.get("kind") == "cpu-smoke"
+                else ["Allocations and resource-time are simulated; no GPU compute."],
             }
 
     def workload(self, token: str, workload_id: UUID) -> dict:
@@ -101,6 +105,8 @@ class Service:
             w = u.workloads.get(a, workload_id, lock=True)
             if w["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "자원 revision이 변경되었습니다.")
+            if w["phase"] == "Finished":
+                raise Problem("AlreadyFinished", 409, "이미 종료된 작업입니다.")
             if w["desired"] == "Cancel":
                 raise Problem("AlreadyCancelled", 409, "이미 취소가 수락된 작업입니다.")
             w = u.workloads.cancel(workload_id)
@@ -111,7 +117,7 @@ class Service:
                 "operation_id": str(op),
                 "workload_id": str(workload_id),
                 "revision": w["revision"],
-                "execution_mode": "fake",
+                "execution_mode": w["execution_mode"],
                 "links": {"operation": f"/api/v1/operations/{op}"},
             }
             u.operations.remember(a, w["project_id"], action, key, h, response)
@@ -136,7 +142,12 @@ class Service:
         with self.uow() as u:
             actor = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
             u.identity.authorize(actor, project, "view")
-            return {"items": u.policy.quotas(actor, project, pool), "execution_mode": "fake"}
+            return {
+                "items": u.policy.quotas(actor, project, pool),
+                "execution_mode": "kubernetes-cpu-experimental"
+                if str(pool) == "33333333-3333-4333-8333-333333333336"
+                else "fake",
+            }
 
     def update_quota(self, token, bucket_id, project, revision, values, key):
         with self.uow() as u:

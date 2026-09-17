@@ -19,6 +19,10 @@ class Workloads:
             "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id) VALUES (%s,%s,%s,%s,(SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s))",
             (a, actor.tenant_id, project, w, actor.tenant_id, project),
         )
+        self.c.execute(
+            "UPDATE control.workloads SET execution_mode=(SELECT CASE WHEN g.runtime='local-simulated' THEN 'fake' ELSE g.runtime END FROM control.agents g WHERE g.tenant_id=%s AND g.project_id=%s) WHERE id=%s AND EXISTS(SELECT 1 FROM control.agents WHERE tenant_id=%s AND project_id=%s)",
+            (actor.tenant_id, project, w, actor.tenant_id, project),
+        )
         return w, a
 
     def get(self, actor, workload_id, lock=False):
@@ -33,7 +37,7 @@ class Workloads:
 
     @staticmethod
     def view(row):
-        row["execution_mode"] = "fake"
+        row.setdefault("execution_mode", "fake")
         row["artifact_state"] = "NotRequired"
         row["settlement"] = (
             "Final"
@@ -89,6 +93,15 @@ class Workloads:
             ),
         )
         return True
+
+    def finish(self, workload_id, generation, outcome):
+        return (
+            self.c.execute(
+                "UPDATE control.attempts a SET phase='Finished',outcome=%s,health='Healthy',release_state='ReleaseVerified',observed_generation=%s,wait_reason=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s AND w.desired='Run' AND w.generation=%s RETURNING a.id",
+                (outcome, generation, workload_id, generation),
+            ).fetchone()
+            is not None
+        )
 
     def release_unknown(self, workload_id):
         self.c.execute(

@@ -47,6 +47,7 @@ class RuntimeResult:
     allocations: tuple["AllocationEvidence", ...] = ()
     observed_at: datetime | None = None
     stop_reason: str | None = None
+    outcome: str | None = None
 
 
 @dataclass(frozen=True)

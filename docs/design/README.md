@@ -1,9 +1,10 @@
-# 공용 GPU 플랫폼 상세 설계 v0.6
+# 공용 GPU 플랫폼 상세 설계 v0.7
 
-2026-09-17. **독립 로컬 agent 등록·명령·관측 전송과 journal을 추가하고 지정 클러스터를 읽기 전용으로 재확인했다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [v0.5 계약](identity-diagnostics-contract.md) → [v0.6 agent 계약](agent-transport-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
+2026-09-17. **CPU 자원 모델과 실험용 Kubernetes Job adapter를 추가했다. 실제 클러스터 CPU 시험은 아직 없다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [v0.5 계약](identity-diagnostics-contract.md) → [v0.6 agent 계약](agent-transport-contract.md) → [v0.7 CPU Job 계약](cpu-job-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.7 CPU Job](cpu-job-contract.md) | GPU0/CPU 회계·자연 완료·실제 REST adapter·실험 경계와 수용 gate |
 | [v0.6 agent 전송](agent-transport-contract.md) | 등록·명령·연속 ACK·SQLite journal·장애 경계 |
 | [CPU 통합 준비](cpu-integration-preparation.md) | 최신 cluster 식별·namespace/RBAC/자원 제안·첫 실제 CPU 티켓과 검증 |
 | [v0.5 권한·감사·진단](identity-diagnostics-contract.md) | 관리자/멤버십·철회/복구·감사/진단·OIDC port 경계 |

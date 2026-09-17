@@ -2,6 +2,9 @@
 
 2026-09-17. T-07의 로컬 통신/내구 프로토콜 구현이다. agent는 독립 Python 프로세스, 중앙은 PostgreSQL, agent journal은 owner-only SQLite WAL/FULL이다. 실제 Kubernetes backend/CRD/CPU Job·GPU는 실행하지 않으며 runtime=local-simulated만 지원한다.
 
+
+후속 v0.7의 [CPU Job 계약](cpu-job-contract.md)은 별도 runtime `kubernetes-cpu-experimental`, outcome/CPU0 관측과 backend 식별을 추가한다. 아래 local-simulated 계약을 실제 Kubernetes 효과의 원자성으로 확대 해석하지 않는다. 기존 v0.6 spool의 outcome 없는 관측도 원래 hash로 재전송한다.
+
 ## 신원과 배치 고정
 
 agent init은 256-bit token과 agent/source UUID를 로컬 파일에 생성한다. tenant policy_admin이 project/cluster_uid/namespace/source_id와 token SHA-256 digest를 등록한다. 등록 API/감사/조회 응답은 raw token을 저장·출력하지 않는다. 하나의 project에 agent 하나, cluster_uid/namespace 쌍에 writer 하나다. cluster_uid는 이 단계에서 등록자가 제시한 식별값이며 원격 소유권 검증을 대신하지 않는다. 운영 mTLS/TokenReview/OIDC agent 등록은 후속 gate다.

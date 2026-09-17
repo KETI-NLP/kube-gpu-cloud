@@ -1,0 +1,111 @@
+"""Explicit, TLS-verified Kubernetes REST transport; no ambient kubeconfig or exec plugins."""
+
+import hashlib
+import json
+import re
+import ssl
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Protocol
+
+from gpu_platform_agent.journal import ProtocolError
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+class KubernetesError(Exception):
+    def __init__(self, status):
+        self.status = status
+        super().__init__(f"Kubernetes API status {status}")
+
+
+class KubernetesAPI(Protocol):
+    def request(self, method: str, path: str, body=None, *, patch=False): ...
+
+
+class CpuConfig:
+    def __init__(self, values):
+        required = {
+            "server",
+            "ca_file",
+            "ca_sha256",
+            "token_file",
+            "cluster_uid",
+            "namespace",
+            "namespace_uid",
+            "node_name",
+            "node_uid",
+            "image",
+        }
+        if set(values) != required:
+            raise ProtocolError("CPU configuration fields mismatch")
+        self.values = values
+        parsed = urllib.parse.urlsplit(values["server"])
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+            or ".." in parsed.path
+        ):
+            raise ProtocolError("explicit HTTPS Kubernetes endpoint required")
+        for key in ("namespace", "node_name"):
+            if not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,251}", values[key]):
+                raise ProtocolError("invalid Kubernetes name")
+        if not values["namespace"].startswith("gpu-platform-dev-p-"):
+            raise ProtocolError("dedicated development namespace required")
+        if not re.fullmatch(r"[a-zA-Z0-9./:_-]+@sha256:[a-f0-9]{64}", values["image"]):
+            raise ProtocolError("immutable image digest required")
+        for key in ("cluster_uid", "namespace_uid", "node_uid"):
+            from uuid import UUID
+
+            UUID(values[key])
+
+    def __getitem__(self, key):
+        return self.values[key]
+
+
+class KubernetesHTTPS:
+    def __init__(self, config: CpuConfig):
+        self.config = config
+        ca = Path(config["ca_file"])
+        if hashlib.sha256(ca.read_bytes()).hexdigest() != config["ca_sha256"]:
+            raise ProtocolError("CA bundle mismatch")
+        context = ssl.create_default_context(cafile=str(ca))
+        self.http = urllib.request.build_opener(
+            urllib.request.ProxyHandler({}),
+            NoRedirect(),
+            urllib.request.HTTPSHandler(context=context),
+        )
+
+    def request(self, method, path, body=None, *, patch=False):
+        if not path.startswith(("/api/", "/apis/")) or ".." in path:
+            raise ProtocolError("invalid API path")
+        token_path = Path(self.config["token_file"])
+        if token_path.stat().st_mode & 0o077:
+            raise ProtocolError("Kubernetes token must be owner-only")
+        token = token_path.read_text().strip()
+        req = urllib.request.Request(
+            self.config["server"].rstrip("/") + path,
+            method=method,
+            data=json.dumps(body).encode() if body is not None else None,
+            headers={
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json-patch+json" if patch else "application/json",
+            },
+        )
+        try:
+            with self.http.open(req, timeout=5) as response:
+                data = response.read(4 * 1024 * 1024 + 1)
+                if len(data) > 4 * 1024 * 1024:
+                    raise ProtocolError("Kubernetes response exceeds limit")
+                return json.loads(data)
+        except urllib.error.HTTPError as error:
+            raise KubernetesError(error.code) from None

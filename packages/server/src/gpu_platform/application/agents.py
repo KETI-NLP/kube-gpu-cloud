@@ -63,7 +63,7 @@ class AgentService:
                 body.source_id,
                 body.seq,
                 body.command_id,
-                body.result.model_dump(mode="json"),
+                body.result.model_dump(mode="json", exclude_unset=True),
             )
             u.commit()
             return result

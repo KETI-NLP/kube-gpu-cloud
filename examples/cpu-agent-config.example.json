@@ -1,0 +1,12 @@
+{
+  "server": "https://rancher.10.1.92.12.sslip.io/k8s/clusters/local",
+  "ca_file": ".local/cpu-ca.pem",
+  "ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+  "token_file": ".local/cpu-sa.token",
+  "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+  "namespace": "gpu-platform-dev-p-cpu",
+  "namespace_uid": "REPLACE_AFTER_BOOTSTRAP",
+  "node_name": "workstation1",
+  "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+  "image": "REPLACE_WITH_VERIFIED_PYTHON_IMAGE_AT_SHA256_DIGEST"
+}

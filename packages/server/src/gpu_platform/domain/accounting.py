@@ -51,6 +51,6 @@ def resource_request(spec: dict) -> dict[str, int]:
         "cpu": nodes * resource.get("cpu_millicores_per_node", 1000),
         "memory": nodes * resource.get("memory_bytes_per_node", 1073741824),
     }
-    if any(type(v) is not int or v <= 0 for v in result.values()):
+    if any(type(v) is not int or v < (0 if k == "gpu" else 1) for k, v in result.items()):
         raise ValueError("Resources must be positive integers")
     return result

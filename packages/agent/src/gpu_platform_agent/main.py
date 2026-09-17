@@ -10,6 +10,7 @@ import urllib.request
 from pathlib import Path
 
 from gpu_platform_agent.journal import Journal, ProtocolError, initialize
+from gpu_platform_agent.kubernetes_http import KubernetesError
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -65,16 +66,39 @@ def cycle(journal, transport):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "run"])
+    parser.add_argument("command", choices=["init", "run", "cleanup"])
+    parser.add_argument(
+        "--backend",
+        choices=["local-simulated", "kubernetes-cpu-experimental"],
+        default="local-simulated",
+    )
+    parser.add_argument("--kubernetes-config", type=Path)
+    parser.add_argument("--attempt")
     parser.add_argument("--directory", type=Path, default=Path(".local/agent"))
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
     try:
         if args.command == "init":
-            print(json.dumps(initialize(args.directory)))
+            print(json.dumps(initialize(args.directory, args.backend)))
             return
-        with Journal(args.directory) as journal:
+        from gpu_platform_agent.cpu_jobs import CpuJobs
+        from gpu_platform_agent.cpu_journal import CpuJournal
+        from gpu_platform_agent.kubernetes_http import CpuConfig, KubernetesHTTPS
+
+        if args.kubernetes_config:
+            cfg = CpuConfig(json.loads(args.kubernetes_config.read_text()))
+            journal_context: Journal = CpuJournal(
+                args.directory, CpuJobs(KubernetesHTTPS(cfg), cfg)
+            )
+        else:
+            journal_context = Journal(args.directory)
+        with journal_context as journal:
+            if args.command == "cleanup":
+                if not isinstance(journal, CpuJournal) or not args.attempt:
+                    raise ProtocolError("cleanup requires CPU config and attempt")
+                journal.cleanup(args.attempt)
+                return
             transport = Transport(
                 args.url,
                 journal.identity["agent_id"],
@@ -83,18 +107,21 @@ def main():
             while True:
                 try:
                     cycle(journal, transport)
-                except urllib.error.URLError:
+                except (urllib.error.URLError, KubernetesError):
                     # A disconnected API must not prevent local deadline observations.
-                    journal.refresh()
+                    try:
+                        journal.refresh()
+                    except (urllib.error.URLError, KubernetesError):
+                        pass
                     if args.once:
-                        raise
+                        parser.exit(2, "Agent API unavailable; journal retained.\n")
                     print("Agent API unavailable; retained journal for retry.", flush=True)
                 if args.once:
                     return
                 time.sleep(0.5)
     except KeyboardInterrupt:
         pass
-    except (OSError, sqlite3.Error, ProtocolError, ValueError, KeyError):
+    except (OSError, sqlite3.Error, ProtocolError, KubernetesError, ValueError, KeyError):
         parser.exit(2, "Agent failed; check local journal, registration and protocol.\n")
 
 

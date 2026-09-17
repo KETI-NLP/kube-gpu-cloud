@@ -1,11 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송.** 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송.** 실험용 CPU Job adapter와 자연 완료·CPU 정산을 추가했으며 실제 클러스터 수용 시험은 아직 수행하지 않았다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
 - quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 권한 계약: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
-- 이번 단계: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
+- agent 계약: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
+- 이번 단계: [v0.7 CPU Job 계약](docs/design/cpu-job-contract.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
 - 구현 증거와 요구사항별 남은 범위: [개발 검증 기록](docs/design/development-evidence.md)
 - 전체 설계: [문서 색인](docs/design/README.md)
@@ -58,7 +59,7 @@ API는 `127.0.0.1:8000`에만 bind한다. 운영 profile은 아직 시작할 수
 
 `submit operation Succeeded`는 **준비 의도 적용 완료**다. worker가 quota를 예약하고 별도 Authorize를 처리하면 Running으로 바뀌지만 `execution_mode=fake`이며 GPU 연산은 수행하지 않는다. 기본 모의 물리 용량은 GPU 2 units이고 실제 테스트 클러스터 용량과 독립이다. 한도 부족은 `QuotaUnavailable`로 대기한다. 사용량은 모의 할당 구간의 정수 GPU-ms/CPU-millicore-ms/memory-byte-ms다. 취소 operation은 모든 할당 종료와 fake fencing 증거 후 완료된다. worker가 없으면 Accepted가 유지된다. 네트워크 응답 유실 시 같은 입력과 `--key`를 재사용한다. wait timeout은 취소가 아니다. 취소 재시도는 원래 revision/key를 함께 사용한다.
 
-시간 제한은 내장 fake는 worker, 독립 simulator는 agent의 관측 주기에서 집행한다. 해당 실행 프로세스 전체 중단 중 독립 종료 보장은 아직 없으며 `offline_deadline=false`다. 반환이 불명확하면 quota를 유지한다. `time.consumed_ms`는 rank/attempt 할당 시간의 합집합, `overrun_ms`는 제한 후 반환 지연이다. 현재 자연 완료·재개·ETA는 미지원이다.
+시간 제한은 내장 fake는 worker, 독립 simulator는 agent의 관측 주기에서 집행한다. 해당 실행 프로세스 전체 중단 중 독립 종료 보장은 아직 없으며 `offline_deadline=false`다. 반환이 불명확하면 quota를 유지한다. `time.consumed_ms`는 rank/attempt 할당 시간의 합집합, `overrun_ms`는 제한 후 반환 지연이다. 내장 fake의 자연 완료와 전체 runtime의 재개·ETA는 미지원이다. 실험용 CPU adapter의 자연 완료는 아래 별도 계약을 따른다.
 
 quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로 수행한다. `--cpu`는 millicores, `--memory`는 bytes다. physical bucket은 이 API로 수정할 수 없다.
 
@@ -69,7 +70,7 @@ quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로
   --revision 1 --key quota-001 --reason "local policy adjustment"
 ```
 
-cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 v0.3~v0.5 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 004까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 v0.3~v0.6 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 005까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
 
 ## 권한 관리·감사·진단
 
@@ -113,7 +114,15 @@ API/worker를 실행한 상태에서 agent 신원·내구 journal을 초기화�
   --disabled --revision 1 --key disable-agent-001 --reason "maintenance"
 ```
 
-재활성화는 최신 revision과 새 key로 `--enabled`를 사용한다. 비활성화는 실행 종료가 아니다. agent 관측이 오래되거나 비활성화되면 quota를 유지하며, 기존 작업을 다른 runtime으로 자동 이전하지 않는다. 등록 이전의 작업은 내장 fake에서 계속 관리한다. 실제 Kubernetes/CPU/GPU 작업은 아직 실행하지 않는다.
+재활성화는 최신 revision과 새 key로 `--enabled`를 사용한다. 비활성화는 실행 종료가 아니다. agent 관측이 오래되거나 비활성화되면 quota를 유지하며, 기존 작업을 다른 runtime으로 자동 이전하지 않는다. 등록 이전의 작업은 내장 fake에서 계속 관리한다. 이 절의 로컬 simulator는 Kubernetes/CPU/GPU 작업을 실행하지 않는다.
+
+## 실험용 CPU Job adapter
+
+[CPU Job 계약](docs/design/cpu-job-contract.md)에 실제 실행 준비·등록·취소·정리 명령이 있다. `cpu-smoke`는 GPU0/1 node/250m CPU/256Mi RAM/60초 이하의 고정 Job이다. agent는 실제 Kubernetes REST를 호출할 수 있지만 **현재 검증 결과는 장애 주입 API·로컬 TLS fixture**다. capability의 `cpu_job_adapter=experimental-unverified`와 `kubernetes=false`를 구분한다.
+
+[작업 예제](examples/cpu-workload.json), [agent 설정 예제](examples/cpu-agent-config.example.json), [최소 권한 bootstrap manifest](deploy/cpu-smoke-bootstrap.json)를 제공한다. 지정 cluster 식별·제한 SA의 인증/RBAC·immutable Python image digest를 먼저 채워야 하며 placeholder 설정은 실행을 거절한다. 첨부 관리자 kubeconfig를 runtime credential로 사용하지 않는다. manifest는 아직 설치하지 않았다.
+
+CPU agent는 별도 directory에 `init --backend kubernetes-cpu-experimental`로 초기화하고 `run --kubernetes-config PATH`로 선택한다. 기존 local agent가 등록된 project의 runtime을 자동 교체하지 않는다. 신규/미등록 project에서 관리자로 등록한 뒤 CPU 예제를 제출한다. GPU 사용량이 0이어도 CPU/RAM quota와 자원시간을 예약·정산한다. 자연 완료는 Succeeded/Failed, 취소는 모든 종료 증거 확인 후 Finished로 처리한다.
 
 프로세스는 Ctrl-C로 종료하고 DB는 다음으로 중지한다. 데이터는 남는다.
 
@@ -133,6 +142,6 @@ API/worker를 실행한 상태에서 agent 신원·내구 journal을 초기화�
 
 pytest는 임시 PostgreSQL database/Unix socket과 loopback HTTP 서버를 만들고 종료 후 정리한다. 기존 DB·클러스터를 사용하지 않는다. 네트워크/socket이 제한된 실행 환경에서는 해당 로컬 실행 권한이 필요하다. OpenAPI 변경은 `scripts/openapi.py`로 생성해 검토한다. CI workflow는 같은 검사를 정의하며 원격 실행 결과는 아직 없다.
 
-`packages/server`의 module port/application과 DB/runtime adapter를 분리했다. `agent`는 서버/DB 라이브러리 없이 Python 표준 라이브러리의 HTTP·SQLite로 로컬 전송을 구현한다. `training-sdk`는 진행 값 타입만 있으며 실제 보고 전송은 후속이다. Kubernetes adapter/운영 신원·TLS는 아직 없다. CLI/client와 SDK는 각각 서버/Kubernetes 없이 독립 설치 검증했다.
+`packages/server`의 module port/application과 DB/runtime adapter를 분리했다. `agent`는 서버/DB 라이브러리 없이 Python 표준 라이브러리의 HTTP·SQLite로 로컬 전송을 구현한다. `training-sdk`는 진행 값 타입만 있으며 실제 보고 전송은 후속이다. CPU adapter는 명시적인 Kubernetes HTTPS·CA 검증을 구현했다. 운영 신원·원격 agent public TLS와 GPU adapter는 아직 없다. CLI/client와 SDK는 각각 서버/Kubernetes 없이 독립 설치 검증했다.
 
 실제 테스트 클러스터 대상은 기존 합의한 test_cluster.yaml의 local context다. 첨부 kubeconfig는 저장소에 포함하지 않는다. 기본 KUBECONFIG를 자동 사용하지 않는다. 실제 설치·권한·GPU/시간 범위와 runtime 호환/종료 증거를 검증한 다음 Kubernetes adapter를 연결한다.

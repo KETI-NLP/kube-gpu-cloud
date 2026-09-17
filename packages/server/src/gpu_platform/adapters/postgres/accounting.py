@@ -19,7 +19,8 @@ class Accounting:
                 raise Problem("DuplicateAllocationIdentity", 409, "snapshot 내 할당 ID 중복입니다.")
             seen.add(evidence.id)
             if any(
-                type(v) is not int or v <= 0 for v in [evidence.gpu, evidence.cpu, evidence.memory]
+                type(v) is not int or v < minimum
+                for v, minimum in [(evidence.gpu, 0), (evidence.cpu, 1), (evidence.memory, 1)]
             ):
                 raise Problem("InvalidAllocationEvidence", 409, "잘못된 자원 수량입니다.")
             try:
@@ -168,7 +169,8 @@ class Accounting:
             SELECT row_to_json(settled) AS settled,row_to_json(provisional) AS provisional,
                    row_to_json(reserved) AS reserved,
                    (SELECT count(*) FROM control.usage_intervals
-                    WHERE tenant_id=%(tenant)s AND project_id=%(project)s) AS count
+                    WHERE tenant_id=%(tenant)s AND project_id=%(project)s) AS count,
+                   (SELECT CASE WHEN count(DISTINCT execution_mode)>1 THEN 'mixed' ELSE coalesce(min(execution_mode),'fake') END FROM control.workloads WHERE tenant_id=%(tenant)s AND project_id=%(project)s) AS mode
             FROM settled,provisional,reserved""",
             {"tenant": actor.tenant_id, "project": project_id},
         ).fetchone()
@@ -189,8 +191,16 @@ class Accounting:
             "reserved_gpu_units": int(reserved["gpu"]),
             "reserved_cpu_millicores": int(reserved["cpu"]),
             "reserved_memory_bytes": str(reserved["memory"]),
-            "execution_mode": "fake",
-            "evidence": "simulated_allocation" if count else "not_allocated",
+            "execution_mode": snapshot["mode"],
+            "evidence": (
+                "simulated_allocation"
+                if snapshot["mode"] == "fake"
+                else "kubernetes_api_observation"
+                if snapshot["mode"] == "kubernetes-cpu-experimental"
+                else "mixed_runtime_observations"
+            )
+            if count
+            else "not_allocated",
             "allocation_supported": True,
             "billing_timezone": "UTC",
         }

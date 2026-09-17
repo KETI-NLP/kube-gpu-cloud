@@ -20,7 +20,7 @@ class Agents:
 
     def get(self, actor, agent_id):
         row = self.c.execute(
-            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at FROM control.agents WHERE tenant_id=%s AND id=%s",
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime FROM control.agents WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, agent_id),
         ).fetchone()
         if row is None:
@@ -35,7 +35,7 @@ class Agents:
         if project is None:
             raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
         inserted = self.c.execute(
-            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash) VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime) VALUES (%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
             (
                 values["id"],
                 actor.tenant_id,
@@ -44,6 +44,7 @@ class Agents:
                 values["cluster_uid"],
                 values["namespace"],
                 values["token_digest"],
+                values["runtime"],
             ),
         ).fetchone()
         if not inserted:
@@ -114,7 +115,18 @@ class Agents:
             "INSERT INTO control.agent_commands(id,agent_id,attempt_id,body,body_hash) VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
             (delivery.command_id, agent_id, delivery.attempt_id, Jsonb(body), hashed),
         )
-        return self.snapshot(delivery.attempt_id, delivery.command_id, required=False)
+        snapshot = self.snapshot(delivery.attempt_id, delivery.command_id, required=False)
+        if snapshot and agent["runtime"] == "kubernetes-cpu-experimental":
+            if (
+                delivery.action == "Authorize"
+                and not snapshot["allocations"]
+                and not snapshot.get("outcome")
+                and not snapshot.get("stop_reason")
+            ):
+                return None
+            if delivery.action == "Stop" and not snapshot["release_verified"]:
+                return None
+        return snapshot
 
     def poll(self, agent, limit):
         rows = self.c.execute(
@@ -124,6 +136,10 @@ class Agents:
         return {"items": rows, "source_id": str(agent["source_id"]), "ack_seq": agent["ack_seq"]}
 
     def ingest(self, agent, source_id, seq, command_id, result):
+        if result.get("outcome") and agent["runtime"] != "kubernetes-cpu-experimental":
+            raise Problem("UnsupportedOutcome", 409, "이 runtime은 자연 완료를 지원하지 않습니다.")
+        if result["evidence"] != agent["runtime"]:
+            raise Problem("EvidenceRuntimeMismatch", 409, "등록된 runtime과 관측 증거가 다릅니다.")
         if source_id != agent["source_id"]:
             raise Problem("SourceMismatch", 409, "등록된 journal source와 다릅니다.")
         if seq > agent["ack_seq"] + 1024:

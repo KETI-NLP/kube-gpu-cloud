@@ -373,3 +373,19 @@ def test_missing_journal_second_writer_and_unsafe_origins_are_rejected(tmp_path)
         with pytest.raises(ProtocolError):
             Transport(origin, identity["agent_id"], "secret")
     assert (directory / "agent.token").stat().st_mode & 0o077 == 0
+
+
+def test_v06_observation_replay_preserves_hash_without_new_optional_outcome(h, tmp_path, submit):
+    directory, identity, credential, _ = register(h, tmp_path)
+    worker = Worker(h.db.uow, RoutedRuntime(h.db.uow, h.runtime))
+    submit()
+    worker.once()
+    http = Http(h, identity, credential)
+    with Journal(directory) as journal:
+        body = journal.apply(http.request("/commands")["items"][0])
+        body["result"].pop("outcome")  # Persisted v0.6 spool has no such field.
+        assert http.request("/observations", body)["ack_seq"] == 1
+        assert (
+            "outcome" not in query(h, "SELECT result FROM control.agent_observations")[0]["result"]
+        )
+        assert http.request("/observations", body)["ack_seq"] == 1

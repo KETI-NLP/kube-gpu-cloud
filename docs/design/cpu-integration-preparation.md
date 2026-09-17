@@ -2,6 +2,9 @@
 
 2026-09-17. 이번 단계는 **지정 클러스터 읽기 전용 조사와 다음 구현의 수용 기준 작성**까지다. namespace/SA/Job/CRD를 생성하거나 기존 시스템·노드를 변경하지 않았다. 로컬 agent는 여전히 `local-simulated`이며 이 문서의 CPU backend는 미구현이다.
 
+
+후속 v0.7: [CPU Job 계약](cpu-job-contract.md)에 CPU 모델/자연 완료/REST adapter 구현과 fixture 증거를 기록했다. 이번에도 설치·실제 Job 실행은 없었다. 2026-09-17T02:04:04Z에 endpoint/CA hash/kube-system UID·노드 UID/Ready/cordon/GPU·StorageClass·namespace 충돌을 읽기 전용 재확인했고 아래 값과 같았다. 요청 자원 제안은 현재 requests=limits=250m/256Mi로 구체화했다. 이전 표는 준비 시점 이력이다.
+
 ## 확인한 대상과 미확인 사실
 
 개발 호스트는 `san-Precision-5820-Tower` / x86_64다. 실행 대상은 첨부 `test_cluster.yaml`의 명시적 `local` context이며 개발 호스트와 다르다. 자격 증명은 첨부 파일에서 읽었고 저장소에 복사하지 않았다. 기본 kubeconfig를 사용하지 않았다.

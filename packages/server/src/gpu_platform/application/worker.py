@@ -55,6 +55,19 @@ class Worker:
                 u.operations.retry(delivery, "ReleaseUnverified")
                 u.commit()
                 return True
+            if result.outcome and released and current["desired"] == "Run":
+                u.policy.release(delivery.attempt_id)
+                u.workloads.finish(current["id"], delivery.generation, result.outcome)
+                u.operations.complete(delivery, True)
+                u.operations.audit(
+                    actor,
+                    current["project_id"],
+                    "runtime.finished",
+                    current["id"],
+                    {"outcome": result.outcome},
+                )
+                u.commit()
+                return True
             if delivery.action == "Authorize":
                 if not result.allocations:
                     u.operations.retry(delivery, "AllocationNotStarted")
@@ -78,7 +91,7 @@ class Worker:
                     {
                         "command_id": str(delivery.command_id),
                         "generation": delivery.generation,
-                        "execution_mode": "fake",
+                        "execution_mode": current["execution_mode"],
                     },
                 )
             u.commit()

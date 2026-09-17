@@ -67,6 +67,22 @@ def seed(dsn: str, tokens: dict[str, str], profile: str):
                 "INSERT INTO control.quota_buckets(id,tenant_id,scope_type,scope_id,gpu_cap,cpu_cap,memory_cap,max_elapsed_ms) VALUES (%s,%s,%s,%s,2,32000,68719476736,3600000) ON CONFLICT DO NOTHING",
                 (bucket, None if kind == "physical" else TENANT, kind, scope_id),
             )
+        cpu_pool = UUID("33333333-3333-4333-8333-333333333336")
+        cpu_physical = UUID("33333333-3333-4333-8333-333333333337")
+        c.execute(
+            "INSERT INTO control.pools(id,physical_id,name) VALUES (%s,%s,'experimental-cpu') ON CONFLICT DO NOTHING",
+            (cpu_pool, cpu_physical),
+        )
+        for kind, scope_id in [("pool", cpu_pool), ("physical", cpu_physical)]:
+            c.execute(
+                "INSERT INTO control.quota_buckets(id,tenant_id,scope_type,scope_id,gpu_cap,cpu_cap,memory_cap,max_elapsed_ms) VALUES (%s,%s,%s,%s,0,500,536870912,60000) ON CONFLICT DO NOTHING",
+                (
+                    uuid5(NAMESPACE_URL, f"gpu-platform:{TENANT}:{kind}:{scope_id}"),
+                    None if kind == "physical" else TENANT,
+                    kind,
+                    scope_id,
+                ),
+            )
         if "operator" in tokens:
             operator = UUID("11111111-1111-4111-8111-111111111115")
             c.execute(

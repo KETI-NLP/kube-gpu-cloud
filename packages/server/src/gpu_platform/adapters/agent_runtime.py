@@ -26,6 +26,7 @@ def decode_result(body):
         allocations,
         datetime.fromisoformat(body["observed_at"]),
         body["stop_reason"],
+        body.get("outcome"),
     )
 
 
