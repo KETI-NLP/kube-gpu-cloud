@@ -1,6 +1,6 @@
 # Credit 기반 차등 사용량·기간 예산 설계
 
-2026-09-17 / UR-02·FR-07/14/15/16·T-09/X-02. **설계이며 아직 Credit 차감·지급·예산 집행 코드는 없다.** 기존 동시 자원 quota와 정수 자원시간 원장을 보존하며 이 위에 가격·예산 계층을 추가한다. 사용자 요청에 따라 기간 예산을 필수 후속 구현 대상으로 올린다. 실제 단가·사용자별 배정량·기간·이월 정책은 미정이다.
+2026-09-17 / UR-02·FR-07/14/15/16·T-09/X-02. **CR-01 가격 계산·저장 기반을 구현했다. Credit 지급·예산 집행·실행 연결은 아직 없다.** [v0.10 구현 계약](credit-foundation-contract.md)이 현재 코드 경계다. 기존 동시 자원 quota와 정수 자원시간 원장을 보존하며 이 위에 가격·예산 계층을 추가한다. 사용자 요청에 따라 기간 예산을 필수 후속 구현 대상으로 올린다. 실제 단가·사용자별 배정량·기간·이월 정책은 미정이다.
 
 ## 목적과 기본값
 
@@ -97,12 +97,12 @@ RateCard 변경은 이후 admission부터 적용한다. 실행 중 가격을 바
 
 | 티켓 | 범위 / 필수 검증 |
 |---|---|
-| CR-01 / X-02a | rate/account/period/posting migration·순수 정수 가격계산. 차등 GPU·CPU/RAM 단위·0단가·분수·큰 정수·분할/재전송 불변·월 경계 검증 |
+| CR-01 / X-02a 완료 | [007/내부 가격 port](credit-foundation-contract.md), rate/account/period/posting migration·순수 정수 가격계산. 차등 GPU·CPU/RAM 단위·0단가·분수·큰 정수·분할/재전송 불변·월 경계 검증 |
 | CR-02 / X-02b | grant/budget·조회/quote API/CLI. 현재 권한·타 scope404·ETag/멱등성·관리 권한 철회·감사 rollback |
 | CR-03 / X-02c | quota+Credit 원자 hold/정산. shared balance50동시승인·실패 rollback·사용자 다중 project·team 이동·alias 우회·중복 posting 방지 |
 | CR-04 / X-02d | Unknown/debt·만료/재시작·period gate·조사/상쇄 정정. 사라진 Pod의 종료 시각을 만들지 않고 hold 보존, 이중 환급 금지, 취소/실패도 실제 소비 반영 |
 | CR-05 / 운영 gate | 독립 deadline·node partition·허용 오차·운영 권한 분리·복원/대조/마감·지속 부하. 검증 전 실제 비용 hard ceiling capability=false |
 
-먼저 T-08d의 관측 오류 격리·미확정 조사 기반을 구현하고 CR-01~04로 연결한다. 수용 예: A 사용자 월100/B 사용자 월300Credit, 같은 project 총350Credit이면 사용자/프로젝트 양쪽 제한이 작동한다. 같은 GPU시간도 GPU-A/B rate에 따라 차감이 달라지고, 두 project를 오가도 한 사용자의 합계 한도는 유지된다. 이 수치는 테스트 fixture용이며 운영 배정안을 확정하지 않는다.
+T-08d의 관측 오류 격리·미확정 조사 기반과 CR-01을 구현했다. 다음은 CR-02~04다. 수용 예: A 사용자 월100/B 사용자 월300Credit, 같은 project 총350Credit이면 사용자/프로젝트 양쪽 제한이 작동한다. 같은 GPU시간도 GPU-A/B rate에 따라 차감이 달라지고, 두 project를 오가도 한 사용자의 합계 한도는 유지된다. 이 수치는 테스트 fixture용이며 운영 배정안을 확정하지 않는다.
 
 FR-16을 P1이라는 이유로 누락하지 않는다. UR-02를 [요구사항 추적표](traceability.md)에 추가하고 [기존 권한·회계](policy-and-accounting.md), [구현 계획](implementation-plan.md), [미확정 조사 계약](observation-investigation.md)과 연결한다.

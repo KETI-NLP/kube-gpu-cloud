@@ -6,7 +6,7 @@
 - quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 권한 계약: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
 - agent 계약: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
-- 이번 단계: [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
+- 이번 단계: [v0.10 Credit 가격·저장 기반](docs/design/credit-foundation-contract.md) · [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
 - 실제 cluster 이력: [v0.8 CPU 검증](docs/design/cpu-cluster-validation.md) · [CPU Job 계약](docs/design/cpu-job-contract.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
 - 구현 증거와 요구사항별 남은 범위: [개발 검증 기록](docs/design/development-evidence.md)
@@ -71,7 +71,7 @@ quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로
   --revision 1 --key quota-001 --reason "local policy adjustment"
 ```
 
-cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 v0.3~v0.6 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 005까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 v0.3~v0.6 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 007까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
 
 ## 권한 관리·감사·진단
 
@@ -159,6 +159,6 @@ pytest는 임시 PostgreSQL database/Unix socket과 loopback HTTP 서버를 만�
 .venv/bin/gpuctl --token-file .local/operator.token investigation review WORKLOAD_ID --kind EvidenceUnavailable --reason "Pod 종료 시각 유실" --revision 1 --key investigation-review-001
 ```
 
-위 ID는 실제 접근 가능한 project/Unknown workload 값으로 바꾼다. review revision은 show 결과를 사용한다. 자료를 남기는 RecordEvidence에는 `--evidence-ref`와 `--evidence-sha256`도 필요하다. review는 quota 반환·종료 시각 확정·원장 정정이 아니다. 운영자 권한·현재 객체 접근·멱등성·If-Match를 검사한다. 기존 DB는 API/worker 중지 후 init의006 migration을 적용한다.
+위 ID는 실제 접근 가능한 project/Unknown workload 값으로 바꾼다. review revision은 show 결과를 사용한다. 자료를 남기는 RecordEvidence에는 `--evidence-ref`와 `--evidence-sha256`도 필요하다. review는 quota 반환·종료 시각 확정·원장 정정이 아니다. 운영자 권한·현재 객체 접근·멱등성·If-Match를 검사한다. 기존 DB는 API/worker 중지 후 init의007 migration까지 적용한다.
 
-[Credit 설계](docs/design/credit-budget.md)는 사용자 요청에 따라 **내부 사용 예산**으로 확정했다. 자원별 차감률, 사용자·팀·project 기간 한도, 원자 예산 예약과 실제 사용 정산, 미확정 예약 보존을 정의한다. 아직 지급·차감 기능은 구현하지 않았으며 `credit_budget=false`, `period_budget=false`, `manual_accounting_adjustments=false`다. 다음 구현은 CR-01 가격·데이터 모델부터 진행한다.
+[Credit 설계](docs/design/credit-budget.md)는 사용자 요청에 따라 **내부 사용 예산**으로 확정했다. 자원별 차감률, 사용자·팀·project 기간 한도, 원자 예산 예약과 실제 사용 정산, 미확정 예약 보존을 정의한다. 아직 지급·차감 기능은 구현하지 않았으며 `credit_budget=false`, `period_budget=false`, `manual_accounting_adjustments=false`다. CR-01 불변 가격·소속 snapshot·UTC 기간·정수 가격 계산/원장 기반을 구현했다. 현재는 내부 port이며 사용자용 API/실행 경로에 연결되지 않았다. 다음은 CR-02 지급·budget·가격/quote API·CLI다.

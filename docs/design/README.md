@@ -1,9 +1,12 @@
-# 공용 GPU 플랫폼 상세 설계 v0.7
+# 공용 GPU 플랫폼 상세 설계 v0.10
 
-2026-09-17. **CPU 자원 모델과 실험용 Kubernetes Job adapter를 추가했다. 실제 클러스터 CPU 시험은 아직 없다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [v0.5 계약](identity-diagnostics-contract.md) → [v0.6 agent 계약](agent-transport-contract.md) → [v0.7 CPU Job 계약](cpu-job-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
+2026-09-17. 현재는 내부 Credit 가격/저장 기반(CR-01)과 관측 격리·조사 API/CLI까지 구현했다. 실제 CPU 검증은 v0.8 기록에 보존하며 GPU/멀티노드·예산 집행은 후속이다. [현재 상태](status.md) → [Credit 설계](credit-budget.md) → [CR-01 계약](credit-foundation-contract.md) → [개발 증거](development-evidence.md)를 먼저 읽는다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.10 Credit 기반](credit-foundation-contract.md) | 불변 가격·계정/UTC 기간·원장·정수 계산과 CR-02 경계 |
+| [v0.9 관측 조사](observation-investigation.md) | attempt 오류 격리·조사 API/CLI·Unknown 보존 |
+| [v0.8 CPU 실제 검증](cpu-cluster-validation.md) | 정상 완료·취소·생성 응답 유실 복구·실패 증거와 정리 |
 | [v0.7 CPU Job](cpu-job-contract.md) | GPU0/CPU 회계·자연 완료·실제 REST adapter·실험 경계와 수용 gate |
 | [v0.6 agent 전송](agent-transport-contract.md) | 등록·명령·연속 ACK·SQLite journal·장애 경계 |
 | [CPU 통합 준비](cpu-integration-preparation.md) | 최신 cluster 식별·namespace/RBAC/자원 제안·첫 실제 CPU 티켓과 검증 |
@@ -27,7 +30,7 @@
 | [장애 복구](recovery.md) | 장애별 동작·복원 격리·철회/epoch 대조·업그레이드 |
 | [호환성](compatibility.md) | 관측/공식 문서/실제 검증 구분, 최소 지원 검증 행렬 |
 | [실제 PoC 계획](poc-plan.md) | 2노드 학습·기본/분산 추론 자원·시험·중단·정리 기준 |
-| [요구 추적표](traceability.md) | FR/NFR/AT/EX/AR/RV 기존 266개 + UR-01 개별 구현/시험 배정 |
+| [요구 추적표](traceability.md) | FR/NFR/AT/EX/AR/RV 기존 266개 + UR-01·02 개별 구현/시험 배정 |
 | [구현 계획](implementation-plan.md) | T-01~12(T-12a/b 분리) 의존성·검증, R-01~07 출시, X-01~10 후속 |
 | [문서 검증 기록](validation.md) | 원본 해시·ID/링크/내용 대조 결과; 제품 시험 아님 |
 

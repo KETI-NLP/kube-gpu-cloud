@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.9. 제품 저장소 `platform/`, Python3.12.10/Linux amd64. 관측 오류 격리와 미확정 사용량 조사 API/CLI를 구현하고 실제 v0.8 실패 DB를 upgrade했다. [조사 계약](observation-investigation.md)·[upgrade 증거](../evidence/investigations-upgrade-2026-09-17.json)·[내부 Credit 설계](credit-budget.md)를 확인한다. Credit 차감·금액 정정·운영 강제 반환은 미구현이다. 이번 기반 commit은 `5944dde`다. 이전 실제 CPU 시험은 [v0.8 기록](cpu-cluster-validation.md)에 보존했다. 이번에는 cluster에 접속하거나 작업을 실행하지 않았다.
+2026-09-17 / v0.10. 제품 저장소 `platform/`, Python3.12.10/Linux amd64. CR-01 내부 Credit 가격/저장 기반을 구현했다. [구현 계약](credit-foundation-contract.md)·[전체 Credit 설계](credit-budget.md)·[007 upgrade 증거](../evidence/credit-foundation-upgrade-2026-09-17.json)를 확인한다. 이번 기반 commit은 `4574a5e`다. 지급/budget API·admission/hold/예산 집행·금액 정정은 미구현이다. 이번에는 클러스터에 접속하거나 작업을 실행하지 않았다. 이전 실제 CPU 시험은 [v0.8 기록](cpu-cluster-validation.md)에 보존했다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **100 passed, 2 dependency deprecation warnings, 101.91초** |
+| pytest 전체 | **118 passed, 2 dependency deprecation warnings, 121.88초** |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 80 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 64개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 86 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 68개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -81,6 +81,14 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 새 [agent 시험](../../tests/test_agent_transport.py) 10개와 기존 [프로세스 시험](../../tests/test_cli_http.py)의 독립 agent variant 1개를 추가했다. [migration 004](../../packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql), [agent journal](../../packages/agent/src/gpu_platform_agent/journal.py), [runtime routing](../../packages/server/src/gpu_platform/adapters/agent_runtime.py), [전송 계약](agent-transport-contract.md)이 구현 경계다. 추가 third-party 의존성 없이 기존 uv.lock을 보존했다.
 
 이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
+
+## v0.10 CR-01 추가 증거
+
+[계산9개](../../tests/test_credit_math.py)와 [PostgreSQL9개](../../tests/test_credits.py)를 추가해118개 전체 회귀가 통과했다. 순수 정수/Fraction의 차등 가격·큰 정수·0단가·입력 거절·분할/순서 불변·UTC offset/윤년/연말을 확인했다. 실제 DB에서12 source×4회/8동시 worker→posting12개/총4μC,20동시 publish→version1개, 재연결·다중 attempt 누적/μC0 posting, 소속 snapshot, 월별 기간, Unknown 보존, 미래/누락 가격·open interval·legacy 소급 거절을 검증했다. DB의 게시 가격/원장 불변·정수/tenant FK/월 제약, posting 실패 시 period/usage/projection 전체 rollback, projection 불일치 거절을 확인했다.
+
+기존 두 개발 DB를006→007 upgrade하고 migration을 다시 실행했다. 기존 control/fake_runtime 모든 테이블의 행 수/내용 hash와001~006 checksum을 보존했다. [증거](../evidence/credit-foundation-upgrade-2026-09-17.json)의 새 Credit8개 테이블은 비어 있다. 실제 실패의 Unknown250m/256Mi 및 조사Open/revision2·기존 원장/credential은 유지한다. 두 DB는 종료했고 실제 API/worker/agent를 실행하지 않았다.
+
+Credit port는 아직 공개 API나 실행 승인/정산 경로에 연결되지 않았다. 사용자 지급/차감 집행·예산 관리·원자 hold·금액 정정과 운영 대조/repair는 CR-02~05다. 가격 snapshot은 workload의 meter별 단일 class이며 mixed GPU profile은 확장 전 지원하지 않는다. 현재 credit_budget/period_budget=false를 유지한다. OpenAPI/uv.lock과 패키지 의존성은 그대로다.
 
 ## v0.9 관측 오류·조사 증거
 
