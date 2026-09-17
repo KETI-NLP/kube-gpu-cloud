@@ -1,9 +1,11 @@
-# 공용 GPU 플랫폼 상세 설계 v0.5
+# 공용 GPU 플랫폼 상세 설계 v0.6
 
-2026-09-17. **로컬 API/CLI에 권한 관리·감사·진단과 내구 철회를 추가했다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [v0.5 계약](identity-diagnostics-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
+2026-09-17. **독립 로컬 agent 등록·명령·관측 전송과 journal을 추가하고 지정 클러스터를 읽기 전용으로 재확인했다.** [구현 계약](implementation-contract.md) → [v0.4 계약](quota-accounting-contract.md) → [v0.5 계약](identity-diagnostics-contract.md) → [v0.6 agent 계약](agent-transport-contract.md) → [현재 상태](status.md) → [개발 증거](development-evidence.md) 순으로 읽는다. 실제 GPU/클러스터 통합은 후속이다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.6 agent 전송](agent-transport-contract.md) | 등록·명령·연속 ACK·SQLite journal·장애 경계 |
+| [CPU 통합 준비](cpu-integration-preparation.md) | 최신 cluster 식별·namespace/RBAC/자원 제안·첫 실제 CPU 티켓과 검증 |
 | [v0.5 권한·감사·진단](identity-diagnostics-contract.md) | 관리자/멤버십·철회/복구·감사/진단·OIDC port 경계 |
 | [v0.4 quota·시간·회계](quota-accounting-contract.md) | 원자 승인·자원시간·Unknown·CLI·검증 범위 |
 | [v0.3 구현 계약](implementation-contract.md) | 명령 키·잠금·모듈·DB/큐·버전·첫 범위의 채택 규칙 |

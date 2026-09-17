@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.5. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 실제 cluster와 GPU는 사용하지 않았다. 아래는 quota·시간·모의 회계 및 권한 관리·감사·진단까지의 부분 증거이며 전체 요구사항 수용 완료가 아니다. v0.4 기반 commit은 `bdd6e6e`, 이 단계 commit은 Git 이력에 있다.
+2026-09-17 / v0.6. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 지정 cluster는 읽기 전용으로 조사했고 실제 CPU/GPU 작업과 설치는 수행하지 않았다. 아래는 quota·시간·모의 회계 및 권한 관리·감사·진단 및 로컬 agent 전송까지의 부분 증거이며 전체 요구사항 수용 완료가 아니다. v0.5 기반 commit은 `e88833e`, 이 단계 commit은 Git 이력에 있다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **57 passed, 2 dependency deprecation warnings, 46.52초** |
+| pytest 전체 | **68 passed, 2 dependency deprecation warnings, 75.62초** |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 58 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 46개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 68 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 55개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -63,6 +63,25 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 
 운영 인증은 [verifier port](../../packages/server/src/gpu_platform/modules/identity/authentication.py)만 있다. 실제 IdP/JWT 검증·로그인/token exchange를 구현하거나 시험한 것이 아니다. 새로운 신원/credential 생성, 커스텀 역할/팀 위임, 전체 runtime 이벤트 stream, 안정적인 audit snapshot export, 외부 저장/retention은 남아 있다. worker liveness와 ETA는 unknown이다. 관리 쓰기는 tenant guard로 직렬화하므로 대규모 관리 트래픽 처리량/SLO를 보장하지 않는다. 실행 중인 외부 명령의 독립 즉시 철회는 실제 agent 통합 gate다.
 
+## v0.6 추가 증거와 한계
+
+| 검증 | 결과 |
+|---|---|
+| agent 신원/등록 | tenant admin 전용, project binding 고정, user token/다른 agent credential 거절, 동일 key replay·충돌, 비활성 agent의 신규 제출/통신 거절 |
+| 명령/관측 | observation 전 prepare operation Accepted 유지; 연속 ACK hole 너머 결과 미적용, seq/hash/source 충돌 거절, 미관측 7회 polling에도 retry budget 0 |
+| 내구 재전송 | 중앙 저장 후 응답 유실·agent 재시작·동일 observation replay, ACK 후 spool만 제거, Stop tombstone/seq/deadline 보존 |
+| 실행 fencing | Stop 먼저/늦은 Authorize·Prepare에 재할당 없음; 중복 Authorize에도 같은 rank allocation/deadline, 2초 overrun 관측 |
+| 관측 단절 | 비활성·stale snapshot에서 Unknown/예약 유지. fresh snapshot 회복 시 Bound와 Held/Healthy 복구; release_state가 Unknown에 남던 기존 오류 수정 |
+| journal 실패 | single-writer file lock, journal 분실 시 실행 거절, 논리 spool 상한 초과 rollback, 잘못된 source/ACK 범위 거절, 원격/잘못된 HTTP origin 차단 |
+| DB 소유권 | attempt/project/agent와 observation/command/agent 복합 FK, 명령 변경·관측 삭제 거절; 등록 이전 attempt는 내장 runtime 유지 |
+| 실제 HTTP/프로세스 | API·worker·CLI·agent 별도 subprocess, 매 처리마다 agent 재시작; CLI 등록/조회 → submit → Running(fake) → cancel → ReleaseVerified/양의 사용량/예약 0 |
+| migration | 001~003 checksum 그대로, 004 추가. populated legacy 3개 fixture와 기존 57개 회귀 포함. `.local` 003→004·init 2회, 기존 workload/ledger/audit 각 0행과 token 보존 후 DB 중지 |
+| cluster 조사 | 명시적 첨부/local context에서 nodes·kube-system UID·endpoint/CA hash·StorageClass·인가만 조회. [CPU 통합 준비](cpu-integration-preparation.md)에 사실/제안/미확인 분리 |
+
+새 [agent 시험](../../tests/test_agent_transport.py) 10개와 기존 [프로세스 시험](../../tests/test_cli_http.py)의 독립 agent variant 1개를 추가했다. [migration 004](../../packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql), [agent journal](../../packages/agent/src/gpu_platform_agent/journal.py), [runtime routing](../../packages/server/src/gpu_platform/adapters/agent_runtime.py), [전송 계약](agent-transport-contract.md)이 구현 경계다. 추가 third-party 의존성 없이 기존 uv.lock을 보존했다.
+
+이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
+
 ## 실제 파일 연결
 
 | 티켓·요구 연결 | 구현 / 실행한 시험 | 아직 남은 범위 |
@@ -71,9 +90,9 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 | T-02 / NFR-01·AT-17 일부 | [migration/UoW](../../packages/server/src/gpu_platform/adapters/postgres/database.py), [DB/API 시험](../../tests/test_api_transactions.py) | 운영 upgrade 공존/복원, 실제 agent 다중 attempt 연계 |
 | T-03 / FR-02·AT-01 일부 | [identity repository](../../packages/server/src/gpu_platform/adapters/postgres/identity.py), 동일 DB/API 시험 | 운영 OIDC verifier·신원 발급/만료·팀 위임·공유 cluster 신원 |
 | T-04 / FR-34·AT-17 일부 | [API](../../packages/server/src/gpu_platform/transport/api.py), [생성 계약](../../api/openapi.json), 동일 DB/API 시험 | 전체 관리 API·events/attempts·완성 WorkloadView·release 호환 fixture |
-| T-05 / AT-17 일부 | [worker](../../packages/server/src/gpu_platform/application/worker.py), [복구 시험](../../tests/test_worker_recovery.py) | 실제 agent 명령/관측·운영 dead-letter 진단/인가된 재처리·지속 부하 시험 |
+| T-05 / AT-17 일부 | [worker](../../packages/server/src/gpu_platform/application/worker.py), [복구 시험](../../tests/test_worker_recovery.py) | 실제 Kubernetes agent 명령/관측·운영 dead-letter 진단/인가된 재처리·지속 부하 시험 |
 | T-06 / FR-34·AT-13 일부 | [CLI](../../packages/cli/src/gpu_platform_cli/main.py), [HTTP/프로세스 E2E](../../tests/test_cli_http.py) | 실제 runtime·자연 완료/재개·전체 대표 사용자 여정 |
-| SA-01·03·04 일부 | [agent 명령 타입](../../packages/agent/src/gpu_platform_agent/commands.py), import/명령 검사 | Authorize/Checkpoint runtime 구현과 PVC journal 내구성/HA |
+| T-07 / SA-01·03·04 일부 | [agent 명령 타입](../../packages/agent/src/gpu_platform_agent/commands.py), [로컬 전송/내구 시험](../../tests/test_agent_transport.py), HTTP E2E | 실제 Execution/Job·공유 cluster 신원/admission·Checkpoint와 PVC journal 내구성/HA |
 | T-09 / FR-07·시간·회계 일부 | [정책/예약](../../packages/server/src/gpu_platform/adapters/postgres/policy.py), [회계](../../packages/server/src/gpu_platform/adapters/postgres/accounting.py), [quota·복구 시험](../../tests/test_quota_accounting.py), [구간 산술](../../tests/test_accounting_math.py) | 실제 GPU 증거·독립 deadline·재개·기간 예산·회계 정정 미구현 |
 | T-07~11, R-01~07, UR-01 | 설계와 후속 gate 유지 | 실제 K8s/GPU·ETA/checkpoint·추론·kubeconfig 발급·운영 복원·UI 미구현 |
 
@@ -84,8 +103,8 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 - SA-01: 본 명령 계약 수정, action별 key 타입/시험 적용. fake Authorize 적용. 실제 Checkpoint/Authorize 실행은 후속.
 - SA-02: READ COMMITTED와 guard mode·retry 계약 반영, 공유 guard/철회 경합 시험. 계층 quota bucket 정렬 잠금 및 50개 승인 경합 시험 적용.
 - SA-03: package/port/UoW/import 경계 적용·독립 설치 확인. 모든 후속 모듈과 full strict typing 검증 완료는 아님.
-- SA-04: single writer/PVC journal·ACK 규칙 확정, ACK 순서 타입 시험. 실제 journal 저장/재배치/HA 미검증.
-- SA-05: bounded DB pool/claim·aging/retry/body/page 제한 적용. 프로젝트별 fairness·spool/stream 용량·운영 retention/부하 시험은 후속.
+- SA-04: single writer/PVC journal·ACK 규칙 확정, ACK 순서 타입 시험. 로컬 SQLite 저장·ACK replay·single writer·분실/spool 초과 시험 적용. 실제 CSI/PVC 재배치/HA 미검증.
+- SA-05: bounded DB pool/claim·aging/retry/body/page 제한 적용. agent 논리 spool 상한/rollback과 poll/refresh batch 제한 적용. 프로젝트별 fairness·디스크 총량/stream 용량·운영 retention/부하 시험은 후속.
 - SA-06: protocol 1.0/0.1 개발 릴리스·OpenAPI·checksum migration 적용. 직전 minor가 없으며 혼재 버전·장기 backlog 시험은 후속.
 - SA-07: gateway 책임/구현 순서 확정, capability=false. 보안/프로토콜 구현·시험 미착수.
 - SA-08: 개발 profile 제안 확정. 20 concurrent submit과 50 concurrent admission 외 1,000 pending/replica 비교·운영 SLO 측정은 미수행.

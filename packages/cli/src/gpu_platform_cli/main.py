@@ -1,3 +1,4 @@
+import hashlib
 import json
 from contextlib import contextmanager
 from pathlib import Path
@@ -274,6 +275,57 @@ def workload_events(
 def workload_diagnostics(ctx: typer.Context, workload_id: str):
     with connection(ctx) as client:
         emit(client.diagnostics(workload_id))
+
+
+agent_app = typer.Typer(no_args_is_help=True)
+app.add_typer(agent_app, name="agent")
+
+
+@agent_app.command("register")
+def agent_register(
+    ctx: typer.Context,
+    directory: Path,
+    project: Annotated[str, typer.Option()],
+    cluster_uid: Annotated[str, typer.Option()],
+    namespace: Annotated[str, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        identity = json.loads((directory / "identity.json").read_text())
+        token_path = directory / "agent.token"
+        if token_path.stat().st_mode & 0o077:
+            raise ValueError("agent credential must be owner-only")
+        values = {
+            "id": identity["agent_id"],
+            "source_id": identity["source_id"],
+            "project_id": project,
+            "cluster_uid": cluster_uid,
+            "namespace": namespace,
+            "token_digest": hashlib.sha256(token_path.read_text().strip().encode()).hexdigest(),
+            "reason": reason,
+            "runtime": "local-simulated",
+        }
+        emit(client.register_agent(values, key))
+
+
+@agent_app.command("show")
+def agent_show(ctx: typer.Context, agent_id: str):
+    with connection(ctx) as client:
+        emit(client.agent(agent_id))
+
+
+@agent_app.command("set")
+def agent_set(
+    ctx: typer.Context,
+    agent_id: str,
+    disabled: Annotated[bool, typer.Option("--disabled/--enabled")],
+    revision: Annotated[int, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        emit(client.update_agent(agent_id, disabled, revision, reason, key))
 
 
 if __name__ == "__main__":

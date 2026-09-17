@@ -57,6 +57,12 @@ class Policy:
         return request
 
     def validate(self, actor, project_id, spec):
+        agent = self.c.execute(
+            "SELECT disabled FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            (actor.tenant_id, project_id),
+        ).fetchone()
+        if agent and agent["disabled"]:
+            raise Problem("AgentUnavailable", 422, "해당 프로젝트 agent가 비활성 상태입니다.")
         buckets = self.scopes(actor, project_id, spec)
         self.check_caps(buckets, spec)
         return buckets

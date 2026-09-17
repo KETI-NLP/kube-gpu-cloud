@@ -1,0 +1,178 @@
+import hashlib
+import hmac
+import json
+from datetime import timedelta
+
+from psycopg.types.json import Jsonb
+
+from gpu_platform.domain.models import Problem
+
+
+def digest(value):
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+class Agents:
+    def __init__(self, conn):
+        self.c = conn
+
+    def get(self, actor, agent_id):
+        row = self.c.execute(
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at FROM control.agents WHERE tenant_id=%s AND id=%s",
+            (actor.tenant_id, agent_id),
+        ).fetchone()
+        if row is None:
+            raise Problem("NotFound", 404, "접근 가능한 agent가 없습니다.")
+        return row
+
+    def register(self, actor, values):
+        project = self.c.execute(
+            "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s",
+            (actor.tenant_id, values["project_id"]),
+        ).fetchone()
+        if project is None:
+            raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
+        inserted = self.c.execute(
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash) VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            (
+                values["id"],
+                actor.tenant_id,
+                values["project_id"],
+                values["source_id"],
+                values["cluster_uid"],
+                values["namespace"],
+                values["token_digest"],
+            ),
+        ).fetchone()
+        if not inserted:
+            raise Problem(
+                "AgentBindingConflict", 409, "이미 사용 중인 등록 식별자 또는 실행 범위입니다."
+            )
+        return self.get(actor, values["id"])
+
+    def disable(self, actor, agent_id, revision, disabled):
+        self.get(actor, agent_id)
+        row = self.c.execute(
+            "SELECT * FROM control.agents WHERE id=%s FOR UPDATE", (agent_id,)
+        ).fetchone()
+        if row["revision"] != revision:
+            raise Problem("RevisionMismatch", 412, "agent revision이 변경되었습니다.")
+        self.c.execute(
+            "UPDATE control.agents SET disabled=%s,revision=revision+1 WHERE id=%s",
+            (disabled, agent_id),
+        )
+        return self.get(actor, agent_id)
+
+    def authenticate(self, agent_id, token_hash, write=False):
+        row = self.c.execute(
+            "SELECT * FROM control.agents WHERE id=%s" + (" FOR UPDATE" if write else " FOR SHARE"),
+            (agent_id,),
+        ).fetchone()
+        if row is None or row["disabled"] or not hmac.compare_digest(row["token_hash"], token_hash):
+            raise Problem("Unauthenticated", 401, "유효한 agent credential이 필요합니다.")
+        return row
+
+    def binding(self, attempt_id):
+        row = self.c.execute(
+            "SELECT agent_id FROM control.attempts WHERE id=%s", (attempt_id,)
+        ).fetchone()
+        if row is None:
+            raise Problem("NotFound", 404, "attempt가 없습니다.")
+        return row["agent_id"]
+
+    def enqueue(self, delivery):
+        agent_id = self.binding(delivery.attempt_id)
+        agent = self.c.execute(
+            "SELECT * FROM control.agents WHERE id=%s FOR SHARE", (agent_id,)
+        ).fetchone()
+        if agent is None or agent["disabled"]:
+            raise Problem("AgentUnavailable", 503, "agent 전달이 비활성화되었습니다.", True)
+        # IDs and payload are obtained exclusively from the durable central outbox.
+        body = {
+            "schema_version": 1,
+            "agent_id": str(agent_id),
+            "source_id": str(agent["source_id"]),
+            "cluster_uid": agent["cluster_uid"],
+            "namespace": agent["namespace"],
+            "command_id": str(delivery.command_id),
+            "workload_id": str(delivery.workload_id),
+            "attempt_id": str(delivery.attempt_id),
+            "epoch": delivery.epoch,
+            "generation": delivery.generation,
+            "action": delivery.action,
+            "payload": delivery.payload,
+        }
+        hashed = digest(body)
+        old = self.c.execute(
+            "SELECT body_hash FROM control.agent_commands WHERE id=%s", (delivery.command_id,)
+        ).fetchone()
+        if old and old["body_hash"] != hashed:
+            raise Problem("CommandConflict", 409, "명령 내용이 변경되었습니다.")
+        self.c.execute(
+            "INSERT INTO control.agent_commands(id,agent_id,attempt_id,body,body_hash) VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+            (delivery.command_id, agent_id, delivery.attempt_id, Jsonb(body), hashed),
+        )
+        return self.snapshot(delivery.attempt_id, delivery.command_id, required=False)
+
+    def poll(self, agent, limit):
+        rows = self.c.execute(
+            "SELECT c.body,c.body_hash FROM control.agent_commands c JOIN control.outbox o ON o.command_id=c.id WHERE c.agent_id=%s AND o.state<>'Done' ORDER BY CASE WHEN c.body->>'action'='Stop' THEN 0 ELSE 1 END,c.created_at,c.id LIMIT %s",
+            (agent["id"], limit),
+        ).fetchall()
+        return {"items": rows, "source_id": str(agent["source_id"]), "ack_seq": agent["ack_seq"]}
+
+    def ingest(self, agent, source_id, seq, command_id, result):
+        if source_id != agent["source_id"]:
+            raise Problem("SourceMismatch", 409, "등록된 journal source와 다릅니다.")
+        if seq > agent["ack_seq"] + 1024:
+            raise Problem("SequenceGapTooLarge", 409, "연속 ACK보다 관측 seq가 너무 큽니다.")
+        command = self.c.execute(
+            "SELECT * FROM control.agent_commands WHERE agent_id=%s AND id=%s",
+            (agent["id"], command_id),
+        ).fetchone()
+        if command is None:
+            raise Problem("NotFound", 404, "이 agent의 명령이 아닙니다.")
+        hashed = digest({"command_id": str(command_id), "result": result})
+        old = self.c.execute(
+            "SELECT body_hash FROM control.agent_observations WHERE agent_id=%s AND seq=%s",
+            (agent["id"], seq),
+        ).fetchone()
+        if old and old["body_hash"] != hashed:
+            raise Problem("ObservationConflict", 409, "같은 seq의 관측 내용이 다릅니다.")
+        self.c.execute(
+            "INSERT INTO control.agent_observations(agent_id,seq,command_id,body_hash,result) VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+            (agent["id"], seq, command_id, hashed, Jsonb(result)),
+        )
+        ack = agent["ack_seq"]
+        rows = self.c.execute(
+            "SELECT seq FROM control.agent_observations WHERE agent_id=%s AND seq>%s ORDER BY seq LIMIT 1024",
+            (agent["id"], ack),
+        ).fetchall()
+        for row in rows:
+            if row["seq"] != ack + 1:
+                break
+            ack = row["seq"]
+        self.c.execute(
+            "UPDATE control.agents SET ack_seq=%s,last_seen_at=clock_timestamp() WHERE id=%s",
+            (ack, agent["id"]),
+        )
+        return {"source_id": str(source_id), "ack_seq": ack, "stored_seq": seq}
+
+    def snapshot(self, attempt_id, command_id=None, required=True):
+        row = self.c.execute(
+            "SELECT o.result,o.received_at,a.disabled,clock_timestamp() AS now FROM control.agent_observations o JOIN control.agents a ON a.id=o.agent_id JOIN control.agent_commands c ON c.id=o.command_id WHERE c.attempt_id=%s AND o.seq<=a.ack_seq"
+            + (" AND c.id=%s" if command_id else "")
+            + " ORDER BY o.seq DESC LIMIT 1",
+            (attempt_id, *([command_id] if command_id else [])),
+        ).fetchone()
+        if (
+            row is None
+            or row["disabled"]
+            or row["now"] - row["received_at"] > timedelta(seconds=30)
+        ):
+            if required:
+                raise Problem("AgentObservationUnknown", 503, "최근 agent 관측이 없습니다.", True)
+            return None
+        return row["result"]

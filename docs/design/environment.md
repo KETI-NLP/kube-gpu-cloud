@@ -1,5 +1,8 @@
 # 환경 조사 — 개발 호스트와 실행 클러스터
 
+2026-09-17 후속 읽기 전용 재조사: [CPU 통합 준비](cpu-integration-preparation.md)에 cluster UID/endpoint/CA bundle hash·노드 상태·StorageClass·bootstrap credential의 권한 조회를 기록했다. 아래 시점별 이력을 덮어쓰지 않는다.
+
+
 조사일: 2026-09-16. 로컬 관측 시작 시각 20:51:17 KST (11:51:17 UTC); 원격 조회는 같은 세션의 후속 읽기 전용 검사. 상태: 읽기 전용 관측. 설치·GPU 실행 없음.
 
 ## 현재 기준 — v0.2 검토본

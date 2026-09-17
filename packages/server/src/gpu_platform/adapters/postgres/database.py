@@ -11,6 +11,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from gpu_platform.adapters.postgres.accounting import Accounting
+from gpu_platform.adapters.postgres.agents import Agents
 from gpu_platform.adapters.postgres.identity import Identity
 from gpu_platform.adapters.postgres.policy import Policy
 from gpu_platform.adapters.postgres.repositories import Operations, Workloads
@@ -66,6 +67,7 @@ class PgUnitOfWork:
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)
         self.policy = Policy(self.conn)
+        self.agents = Agents(self.conn)
         return self
 
     def commit(self):

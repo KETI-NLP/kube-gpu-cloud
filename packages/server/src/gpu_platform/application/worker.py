@@ -23,6 +23,11 @@ class Worker:
                 u.operations.retry(delivery, type(error).__name__)
                 u.commit()
             return True
+        if result is None:
+            with self.uow() as u:
+                u.operations.defer(delivery)
+                u.commit()
+            return True
         if after_effect:
             after_effect()  # fault-injection point: external effect succeeded, local ACK absent
         with self.uow() as u:

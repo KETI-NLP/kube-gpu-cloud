@@ -6,11 +6,13 @@ import time
 from pathlib import Path
 
 import httpx
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_cli_real_http_and_separate_worker_process(h, tmp_path):
+@pytest.mark.parametrize("use_agent", [False, True], ids=["embedded", "separate-agent"])
+def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
@@ -65,21 +67,47 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path):
         assert result.returncode == expected, result.stderr
         return json.loads(result.stdout) if result.stdout else None
 
-    def tick():
-        subprocess.run(
+    agent_dir = tmp_path / "agent"
+
+    def agent(command):
+        return subprocess.run(
             [
                 sys.executable,
                 "-m",
-                "gpu_platform.entrypoints.main",
-                "worker",
-                "--config",
-                str(config),
+                "gpu_platform_agent.main",
+                command,
+                "--directory",
+                str(agent_dir),
+                "--url",
+                url,
                 "--once",
             ],
             check=True,
+            capture_output=True,
+            text=True,
             timeout=10,
             cwd=ROOT,
         )
+
+    def tick():
+        for _ in range(4 if use_agent else 1):
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "gpu_platform.entrypoints.main",
+                    "worker",
+                    "--config",
+                    str(config),
+                    "--once",
+                ],
+                check=True,
+                timeout=10,
+                cwd=ROOT,
+            )
+            if use_agent:
+                agent("run")  # Every tick restarts the independent agent from its journal.
+                time.sleep(0.26)  # Outbox's awaiting-observation defer, not a retry failure.
 
     try:
         deadline = time.monotonic() + 10
@@ -138,6 +166,25 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path):
             "project operator",
         )
         assert grant["revision"] == 2
+        if use_agent:
+            identity = json.loads(agent("init").stdout)
+            registered = cli(
+                "agent",
+                "register",
+                str(agent_dir),
+                "--project",
+                h.project,
+                "--cluster-uid",
+                "local-process-simulator",
+                "--namespace",
+                "process-test",
+                "--key",
+                "agent-register",
+                "--reason",
+                "process integration",
+            )
+            assert registered["id"] == identity["agent_id"]
+            assert cli("agent", "show", registered["id"])["ack_seq"] == 0
         token.write_text(h.token)
         item = cli("workload", "submit", str(spec), "--key", "cli-1")
         assert cli("workload", "submit", str(spec), "--key", "cli-1") == item

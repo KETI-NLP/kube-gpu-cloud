@@ -4,9 +4,9 @@
 
 ## 1. 대상과 현재 기준
 
-개발 소스와 문서는 `/home/san/backup/gpu_platform`에서 관리한다. 실제 Kubernetes 통합·GPU 검증은 첨부 kubeconfig의 `local` context에서 수행한다. 기본 KUBECONFIG의 다른 1.33 클러스터를 암묵 사용하지 않는다. kubeconfig 파일명/context명만 영구 cluster ID로 사용하지 않고 최초 등록 시 API endpoint/CA fingerprint와 cluster 식별 증거(예: kube-system namespace UID)를 결합해 저장한다. 이 추가 식별값은 아직 수집하지 않았다. 매 변경 전 대상 cluster ID와 namespace를 preflight로 비교한다.
+개발 소스와 문서는 `/home/san/backup/gpu_platform`에서 관리한다. 실제 Kubernetes 통합·GPU 검증은 첨부 kubeconfig의 `local` context에서 수행한다. 기본 KUBECONFIG의 다른 1.33 클러스터를 암묵 사용하지 않는다. kubeconfig 파일명/context명만 영구 cluster ID로 사용하지 않고 최초 등록 시 API endpoint/CA fingerprint와 cluster 식별 증거(예: kube-system namespace UID)를 결합해 저장한다. 2026-09-17 추가 식별값과 TLS 설정을 수집했다. 값과 관측 시각은 [CPU 통합 준비](cpu-integration-preparation.md)에 기록했다. 매 변경 전 대상 cluster ID와 namespace를 preflight로 비교한다.
 
-최신 노드 증거는 [환경 조사](environment.md)의 2026-09-16T13:10:52Z 재확인이다. 이번 설계 갱신에서 새 GPU 시험을 실행한 것은 아니다.
+최신 노드 Ready/arch/GPU allocatable 증거는 [CPU 통합 준비](cpu-integration-preparation.md)의 2026-09-17 재확인이다. 아래 GPU 모델과 나머지 항목은 [환경 조사](environment.md)의 2026-09-16T13:10:52Z 이력을 포함한다. 이번 설계 갱신에서 새 GPU 시험을 실행한 것은 아니다.
 
 | 노드 | 확인된 상태 | 제안 역할 | 미확인/제약 |
 |---|---|---|---|

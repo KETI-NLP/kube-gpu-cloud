@@ -16,8 +16,8 @@ class Workloads:
             (w, actor.id, Jsonb(spec), actor.tenant_id, project, actor.id),
         )
         self.c.execute(
-            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id) VALUES (%s,%s,%s,%s)",
-            (a, actor.tenant_id, project, w),
+            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id) VALUES (%s,%s,%s,%s,(SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s))",
+            (a, actor.tenant_id, project, w, actor.tenant_id, project),
         )
         return w, a
 
@@ -110,7 +110,7 @@ class Workloads:
 
     def running(self, workload_id):
         self.c.execute(
-            "UPDATE control.attempts a SET phase=CASE WHEN w.desired='Run' THEN 'Running' ELSE a.phase END,health='Healthy',wait_reason=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s",
+            "UPDATE control.attempts a SET phase=CASE WHEN w.desired='Run' THEN 'Running' ELSE a.phase END,release_state=CASE WHEN w.desired='Run' THEN 'Held' ELSE a.release_state END,health='Healthy',wait_reason=NULL FROM control.workloads w WHERE a.workload_id=w.id AND w.id=%s",
             (workload_id,),
         )
 
@@ -255,6 +255,12 @@ class Operations:
         self.c.execute(
             "UPDATE control.outbox SET retries=retries+1,state=CASE WHEN retries+1>=5 THEN 'DeadLetter' ELSE 'Ready' END,error=%s,lease_until=NULL,available_at=clock_timestamp()+least(60,power(2,retries))*interval '1 second' WHERE id=%s AND lease_epoch=%s AND state='Claimed'",
             (error, delivery.id, delivery.lease_epoch),
+        )
+
+    def defer(self, delivery):
+        self.c.execute(
+            "UPDATE control.outbox SET state='Ready',lease_until=NULL,error='AwaitingAgentObservation',available_at=clock_timestamp()+interval '250 milliseconds' WHERE id=%s AND lease_epoch=%s AND state='Claimed'",
+            (delivery.id, delivery.lease_epoch),
         )
 
     def reconcile(self):

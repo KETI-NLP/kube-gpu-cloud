@@ -159,3 +159,17 @@ class Client:
 
     def diagnostics(self, workload_id):
         return self.request("GET", f"/api/v1/workloads/{workload_id}/diagnostics")
+
+    def register_agent(self, values, key):
+        return self.request("POST", "/api/v1/agents", json=values, headers={"Idempotency-Key": key})
+
+    def agent(self, agent_id):
+        return self.request("GET", f"/api/v1/agents/{agent_id}")
+
+    def update_agent(self, agent_id, disabled, revision, reason, key):
+        return self.request(
+            "PATCH",
+            f"/api/v1/agents/{agent_id}",
+            json={"disabled": disabled, "reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )

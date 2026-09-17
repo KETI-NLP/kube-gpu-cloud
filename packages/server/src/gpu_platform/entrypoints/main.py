@@ -5,6 +5,7 @@ from pathlib import Path
 
 import uvicorn
 
+from gpu_platform.adapters.agent_runtime import RoutedRuntime
 from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
@@ -47,7 +48,9 @@ def main():
         else:
             db.close()
             db = Database(config["database_url"], max_size=4)
-            worker = Worker(db.uow, DurableFakeRuntime(config["database_url"]))
+            worker = Worker(
+                db.uow, RoutedRuntime(db.uow, DurableFakeRuntime(config["database_url"]))
+            )
             if args.once:
                 worker.cycle()
             else:
