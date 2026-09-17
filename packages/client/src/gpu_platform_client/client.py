@@ -205,3 +205,57 @@ class Client:
             json={"disabled": disabled, "reason": reason},
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
+
+    def publish_credit_rates(self, version_id, values, revision, key):
+        return self.request(
+            "POST",
+            f"/api/v1/credit/rates/{version_id}:publish",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def set_credit_binding(self, project_id, kind, values, revision, key):
+        return self.request(
+            "PUT",
+            f"/api/v1/credit/rate-bindings/{project_id}/{kind}",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def credit_rates(self, project_id, kind="training"):
+        return self.request(
+            "GET", "/api/v1/credit/rates", params={"project_id": str(project_id), "kind": kind}
+        )
+
+    def grant_credit(self, values, revision, key):
+        return self.request(
+            "POST",
+            "/api/v1/credit/grants",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def set_credit_budget(self, scope, target_id, values, revision, key):
+        return self.request(
+            "PUT",
+            f"/api/v1/credit/budgets/{scope}/{target_id}",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def credit_budget(self, scope, target_id):
+        return self.request("GET", f"/api/v1/credit/budgets/{scope}/{target_id}")
+
+    def credit_balance(self, project_id):
+        return self.request(
+            "GET", "/api/v1/credit/balances", params={"project_id": str(project_id)}
+        )
+
+    def credit_quote(self, spec):
+        return self.request("POST", "/api/v1/credit/quotes", json=spec)
+
+    def credit_entries(self, project_id, limit=50, cursor=None):
+        params = {"project_id": str(project_id), "limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        return self.request("GET", "/api/v1/credit/entries", params=params)

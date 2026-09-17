@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.10. 제품 저장소 `platform/`, Python3.12.10/Linux amd64. CR-01 내부 Credit 가격/저장 기반을 구현했다. [구현 계약](credit-foundation-contract.md)·[전체 Credit 설계](credit-budget.md)·[007 upgrade 증거](../evidence/credit-foundation-upgrade-2026-09-17.json)를 확인한다. 이번 기반 commit은 `4574a5e`다. 지급/budget API·admission/hold/예산 집행·금액 정정은 미구현이다. 이번에는 클러스터에 접속하거나 작업을 실행하지 않았다. 이전 실제 CPU 시험은 [v0.8 기록](cpu-cluster-validation.md)에 보존했다.
+2026-09-17 / v0.11. CR-02 내부 Credit 관리 API/CLI를 구현했다. [관리 계약](credit-management-contract.md)·[전체 현황](development-progress.md)·[008 upgrade 증거](../evidence/credit-management-upgrade-2026-09-17.json)를 확인한다. 기반 commit은 `86d2fed`다. 실제 예산 admission/hold 연결은 아직 없다. 이번에는 로컬 DB/API/CLI 시험만 수행했고 cluster/GPU를 실행하지 않았다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **118 passed, 2 dependency deprecation warnings, 121.88초** |
+| pytest 전체 | **141 passed, 2 dependency deprecation warnings, 142.20초**; 이후007→008 기존 Charge upgrade 추가1개 별도 통과(1.82초), 현재 총142개 |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 86 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 68개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 94 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 73개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -81,6 +81,16 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 새 [agent 시험](../../tests/test_agent_transport.py) 10개와 기존 [프로세스 시험](../../tests/test_cli_http.py)의 독립 agent variant 1개를 추가했다. [migration 004](../../packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql), [agent journal](../../packages/agent/src/gpu_platform_agent/journal.py), [runtime routing](../../packages/server/src/gpu_platform/adapters/agent_runtime.py), [전송 계약](agent-transport-contract.md)이 구현 경계다. 추가 third-party 의존성 없이 기존 uv.lock을 보존했다.
 
 이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
+
+## v0.11 CR-02 추가 증거
+
+[관리 API/DB22개](../../tests/test_credit_management.py), [실제 HTTP/CLI1개](../../tests/test_credit_cli.py), [007의 Charge 원장 upgrade1개](../../tests/test_credit_upgrade.py)를 추가했다. 전체141개 통과 후 최종 upgrade1개를 별도로 검증해 총142개다. 같은key20동시 지급→Grant/posting1개, 다른key/같은revision20개→1성공/19 stale, 관리자 role 철회 후 cached replay403, 다른 scope404, signed cursor/현재 membership 검사를 확인했다. 가격 게시/bind·지급·budget 각각 감사 실패 후 데이터/멱등 기록 전체 rollback을 검증했다.
+
+정규 정수 문자열,38자리 잔액 차이, 타 사용자 Charge/Grant 비노출, read snapshot 도중 다른 정산 commit에도 같은 결과, 이전 가격 snapshot 불변, UTC 월/윤년/virtual bucket·만료 grant 제외, grant 기간 trigger/tenant FK/append-only를 검증했다. 별도 API와 CLI 프로세스에서 publish→bind→grant→budget set/show→rates/balance/quote/entries를 수행했고 workload/reservation은 생성되지 않았다.
+
+실제 두 개발 DB007→008/재실행에서 기존36개 control/fake_runtime 테이블의 행 수/내용 hash와001~007 checksum을 보존했다. 새 관리5개 테이블은 비어 있다. [보존 증거](../evidence/credit-management-upgrade-2026-09-17.json)에 Unknown250m/256Mi·조사Open/revision2 유지와 DB 종료를 기록했다. 실제 단가/예산을 배정하지 않았다. 별도 임시007 DB의 기존 Charge가008 이후 동일하게 재조회/재처리되고 신규 Grant와 공존하는 것도 검증했다.
+
+공개 API 계약은 [OpenAPI](../../api/openapi.json)에 갱신했다. 운영 OIDC/세분화 위임·가격 Draft/retire·grant 회수·원자 hold/예산 집행은 아직 미구현이다. credit_management=true, credit_budget/period_budget=false를 유지한다. 전체 가중 완료율/coverage 비율은 측정하지 않았다.
 
 ## v0.10 CR-01 추가 증거
 

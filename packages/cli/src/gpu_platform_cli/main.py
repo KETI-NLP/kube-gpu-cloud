@@ -8,6 +8,8 @@ import httpx
 import typer
 from gpu_platform_client.client import ApiError, Client
 
+from gpu_platform_cli.credits import register_credit_cli
+
 app = typer.Typer(no_args_is_help=True)
 workload = typer.Typer(no_args_is_help=True)
 operation = typer.Typer(no_args_is_help=True)
@@ -388,6 +390,9 @@ def agent_set(
 ):
     with connection(ctx) as client:
         emit(client.update_agent(agent_id, disabled, revision, reason, key))
+
+
+register_credit_cli(app, connection, emit)
 
 
 if __name__ == "__main__":

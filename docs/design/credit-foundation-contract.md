@@ -1,6 +1,6 @@
 # v0.10 CR-01 — 내부 Credit 가격·저장 계약
 
-2026-09-17. [Credit 전체 설계](credit-budget.md)의 CR-01을 구현했다. 내부 Python port와 PostgreSQL 저장 기반이며 공개 가격/지급/잔액 API, 사용자 예산 집행, 실행 admission 연결은 아직 없다. 실제 운영 단가나 allowance를 seed하지 않는다. `credit_budget=false`, `period_budget=false`를 유지한다.
+2026-09-17. [Credit 전체 설계](credit-budget.md)의 CR-01을 구현했다. 내부 Python port와 PostgreSQL 저장 기반이며 이 문서는 v0.10 기반 계약이다. v0.11에서 [관리 API/CLI](credit-management-contract.md)를 추가했고 사용자 예산 집행/실행 admission 연결은 아직 없다. 실제 운영 단가나 allowance를 seed하지 않는다. `credit_budget=false`, `period_budget=false`를 유지한다.
 
 ## 계산과 가격
 
@@ -8,7 +8,7 @@
 
 가격 row는 `(tier,resource_class,meter)`가 유일하다. GPU0 또는0단가도 명시적 class/rate를 요구하며 누락을 무료로 처리하지 않는다. CPU 전용 profile에는 명시적인 미사용 GPU class를 등록하는 방식으로 후속 inventory와 연결해야 한다. 현재 class는 신뢰된 내부 port 입력이며 사용자 API 입력이 아니다. heterogeneous GPU 모델을 한 workload 안에 혼합하는 profile은 이 snapshot으로 지원하지 않는다. 그런 profile은 allocation별 class 모델을 확장한 뒤 활성화한다.
 
-Rate version은 단일 transaction 안에서 Draft 생성→row 삽입→Published/hash 고정한다. row 순서를 정렬한 canonical JSON의 SHA-256을 저장하고 읽을 때 검증한다. 같은 version/시각/내용의 재요청은 동일 결과, 다른 내용은409다. 게시 후 header UPDATE/DELETE와 row INSERT/UPDATE/DELETE를 trigger로 막는다. 가격 row 변경과 publish는 같은 parent row lock으로 직렬화한다. 공개 Draft 편집·retire/활성 version 선택·publish 권한/감사는 CR-02에서 제공한다. 저장 port를 운영자의 직접 SQL 절차로 쓰지 않는다.
+Rate version은 단일 transaction 안에서 Draft 생성→row 삽입→Published/hash 고정한다. row 순서를 정렬한 canonical JSON의 SHA-256을 저장하고 읽을 때 검증한다. 같은 version/시각/내용의 재요청은 동일 결과, 다른 내용은409다. 게시 후 header UPDATE/DELETE와 row INSERT/UPDATE/DELETE를 trigger로 막는다. 가격 row 변경과 publish는 같은 parent row lock으로 직렬화한다. CR-02에서 새 version 직접 게시·binding 선택·publish 권한/감사를 제공한다. 공개 Draft 편집/retire는 후속이다. 저장 port를 운영자의 직접 SQL 절차로 쓰지 않는다.
 
 ## 데이터·소속 snapshot
 

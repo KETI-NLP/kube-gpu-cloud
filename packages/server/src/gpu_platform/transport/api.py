@@ -16,6 +16,7 @@ from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
+from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.schemas import (
     FAKE_POOL,
@@ -47,6 +48,7 @@ CAPABILITIES = {
     "offline_deadline": False,
     "period_budget": False,
     "credit_budget": False,
+    "credit_management": True,
     "observation_investigations": True,
     "manual_accounting_adjustments": False,
     "identity_management": True,
@@ -336,4 +338,5 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)
     register_agents(app, service, run, token, key)
+    register_credits(app, service, run, token, key, encode_cursor, decode_cursor, validate_spec)
     return app
