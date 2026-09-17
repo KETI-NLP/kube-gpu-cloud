@@ -65,3 +65,7 @@ ReleaseVerified는 지원 profile의 필수 증거가 모두 있을 때만 기�
 이 표는 추가 프로세스가 이미 설치됐다는 뜻이 아니다. 집행 공급자·실제 종료/반환 증거가 정해지지 않으면 DB/fake 개발은 가능하지만 T-10의 실제 안전 검증 및 운영 출시를 완료할 수 없다. webhook 확인과 API commit 사이의 늦은 요청, 이미 내려간 start 명령도 T-07/08에서 주입하며 일정 시간 relist만으로 영구적으로 늦은 실행이 없다고 증명하지 않는다. 유효 grant/start window를 실행 경계에서 재검사할 수 없는 backend는 해당 안전 capability를 true로 광고하지 않는다.
 
 명령 Received/Applied ACK, 동일 cluster 최신 취소와 늦은 create 경합의 상세 transaction은 [transaction-contract](transaction-contract.md)를 따른다. GPU 혼합 pool/image/topology는 [test-cluster-development](test-cluster-development.md)에 정의한다.
+
+## v0.22 구현 참조
+
+[agent 장애 경계 계약](failure-boundaries-contract.md)의 local 오류 격리·inventory·늦은 생성/재연결 시험을 추가했다. 실제 node/network partition·운영 fencing·독립 물리 deadline은 별도 미완료 gate다.

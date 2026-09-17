@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-09-17T14:51:05.838+00:00",
+  "namespace": "gpu-platform-dev-p-fault-v022",
+  "namespace_uid": "29c2e1d7-129a-4fb9-ba81-ae3330f2708a",
+  "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+  "gpu_jobs": 0,
+  "central_db_used": false,
+  "fault_scope": "agent-local request wrapper, not network/node partition",
+  "automatic_retries": 0,
+  "stages": [
+    {
+      "name": "orphan-quarantine-review",
+      "new_creates_blocked": true,
+      "automatic_delete": false
+    },
+    {
+      "name": "lost-create-offline-stop",
+      "job_uid": "4612a420-5476-494f-b614-ea8d491c71db",
+      "release_verified_while_offline": false,
+      "deadline_ms": 1789656726998
+    },
+    {
+      "name": "restart-reconnect-release",
+      "attempt_id": "038c9a91-42aa-4742-a2fb-4dcadaf2049f",
+      "job_uid": "4612a420-5476-494f-b614-ea8d491c71db",
+      "allocations": [
+        {
+          "cpu": 250,
+          "ended_at": "2026-09-17T14:51:17.000+00:00",
+          "gpu": 0,
+          "id": "e446d1ba-b129-4aed-b6e9-40c3ac155208",
+          "memory": 268435456,
+          "started_at": "2026-09-17T14:51:09.000+00:00"
+        }
+      ],
+      "post_count": 1,
+      "release_verified": true
+    },
+    {
+      "name": "central-disconnect-deadline",
+      "attempt_id": "9577310e-2ef4-4adc-98f0-0ebae61ea33f",
+      "job_uid": "afbac76d-2fd4-4ef6-8c9c-a135a9ea6ce8",
+      "allocations": [
+        {
+          "cpu": 250,
+          "ended_at": "2026-09-17T14:51:30.000+00:00",
+          "gpu": 0,
+          "id": "82e3cab6-79e7-46df-8f62-31d68ca93182",
+          "memory": 268435456,
+          "started_at": "2026-09-17T14:51:20.000+00:00"
+        }
+      ],
+      "stop_reason": "TimedOut",
+      "retained_observations": 33,
+      "release_verified": true
+    }
+  ],
+  "orphan": {
+    "name": "gp-bcbce8cc-83e2-4db4-a726-b0064718fa76",
+    "uid": "548eeda4-7fb4-466d-866c-7b74a198eafc",
+    "suspended": true
+  },
+  "execution_jobs": 2,
+  "finished_at": "2026-09-17T14:51:33.553+00:00",
+  "budget": {
+    "scope": "gpu-platform-dev-p-fault-v022",
+    "gpu_jobs": 0,
+    "executing_cpu_jobs": 2,
+    "suspended_orphan_jobs": 1,
+    "maximum_attempt_ms": [
+      60000,
+      5000
+    ],
+    "cpu_millicores_per_job": 250,
+    "memory_bytes_per_job": 268435456,
+    "max_active_pods": 2,
+    "automatic_retries": 0,
+    "central_db": false,
+    "credit_posting": false,
+    "faults": "agent-local request wrappers; no cluster network changes"
+  },
+  "preflight": {
+    "at": "2026-09-17T14:50:49.655681+00:00",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "ready": true,
+    "image_cached": true,
+    "token_expires_at": "2026-09-17T15:05:49Z",
+    "objects": 10
+  },
+  "cleanup": {
+    "started_at": "2026-09-17T14:52:41.430628+00:00",
+    "jobs_before": 0,
+    "pods_before": 0,
+    "deleted": [
+      {
+        "kind": "NetworkPolicy",
+        "name": "default-deny",
+        "uid": "3efc0985-0695-4614-93a8-1ac342b2da6d"
+      },
+      {
+        "kind": "LimitRange",
+        "name": "cpu-smoke",
+        "uid": "d8e58693-356b-4cca-8c11-c097d4fa099e"
+      },
+      {
+        "kind": "ResourceQuota",
+        "name": "cpu-smoke",
+        "uid": "8249b4dd-e23e-4a9d-9e1c-df6b02091e28"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-fault-v022-identity",
+        "uid": "6c1a4bc7-d40e-46da-92ec-db34729498e9"
+      },
+      {
+        "kind": "ClusterRole",
+        "name": "gpu-platform-dev-fault-v022-identity",
+        "uid": "82b1e79d-428f-4e6c-b49e-7060d7a05217"
+      },
+      {
+        "kind": "RoleBinding",
+        "name": "cpu-jobs",
+        "uid": "32b175df-32b7-446f-a2e6-a9070bdb1f58"
+      },
+      {
+        "kind": "Role",
+        "name": "cpu-jobs",
+        "uid": "c4e69dc7-78d4-481a-9eb5-3adfd6d3bf92"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "workload",
+        "uid": "f235c9c6-bc51-4ce0-840d-d4c9eb82c008"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "agent-execution",
+        "uid": "d2b4c9fa-00f0-4b86-af7d-23982c85c4d4"
+      },
+      {
+        "kind": "Namespace",
+        "name": "gpu-platform-dev-p-fault-v022",
+        "uid": "29c2e1d7-129a-4fb9-ba81-ae3330f2708a"
+      }
+    ],
+    "credential_before_status": 200,
+    "credential_after_status": 401,
+    "namespace_absent": true,
+    "cluster_rbac_absent": true,
+    "local_cluster_token_removed": true,
+    "finished_at": "2026-09-17T14:52:51.578115+00:00"
+  },
+  "historical_databases": [
+    {
+      "path": ".local/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/cpu-live/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/gpu-live-v015/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/gpu-hold-v015/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/ddp-v016/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/ddp-v017/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/ddp-v018/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/checkpoint-v019/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/checkpoint-v020/postgres",
+      "status_exit": 3,
+      "opened": false
+    },
+    {
+      "path": ".local/checkpoint-v021/postgres",
+      "status_exit": 3,
+      "opened": false
+    }
+  ],
+  "resource_observation": {
+    "cpu_millicore_ms": 4500000,
+    "gpu_ms": 0,
+    "central_ledger_postings": 0,
+    "actual_cpu_intervals_ms": [
+      8000,
+      10000
+    ],
+    "note": "Runtime evidence only; no platform admission/Credit transaction. Five-second grant had ten seconds actual allocated time including termination. Not a physical hard deadline proof."
+  },
+  "raw_sha256": {
+    "result.json": "e74c72aa21517c36cffb7a21734d7dc89f2b9ba7f6fede8c9675679e0b6eb3dc",
+    "budget.json": "82187ff02a5325c5a4e3488c3a607fef3d4c3bae6b22a3fc29df15c3af9bf3e0",
+    "preflight.json": "518e1d6936e54d1760ae4efbd23b898cf74ac027869907aea0337e83c62809f2",
+    "cleanup-results.json": "d5279f595cbf1d229981d3a8f0c6fe9d8edce0acc0c3ace81e093ea5b10ce8ab",
+    "historical-db-status.json": "f87f26d2057f2eb9ee1c74bab9777884c1e1d055720fce7900110ce36683e93f",
+    "bootstrap-plan.json": "273912fd641b1223eefd263e4ff13b5a1330de04bb242c0f2dfb83104f4f254e",
+    "created.json": "851c45c1103d43235b96ec356425b7b738e45573f6760d7d723b270710e25fd5",
+    "verification.json": "7575d01974e59bb26aa4591b9ab26d41eb1f648ffc03cf5ffb29390041bfe87e",
+    "full-pytest.log": "2208d25ee72aa7d54e75647a314f56a70b8a32cfb559532ec1dbf3ceba6c594a",
+    "final-targeted.log": "c0961b78d7d3ca05aae00c11d303f2ae4f524322f8179d1e006c1ce10badf15a"
+  },
+  "verification": {
+    "wheel_entries_match_final_source": 135,
+    "wheels": [
+      {
+        "name": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "sha256": "64e7ad59d779e741ea8a7c19bd4a39a282187044dd0ab0a7e594f46fcd27ca95"
+      },
+      {
+        "name": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "sha256": "8fd925d3bdca429432cc293f79cafc92c9d7098f932265bb3606fac013241b0a"
+      },
+      {
+        "name": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "a2d973dc294c435e11ba53e41655f068afcecf84a11dafd89646e923150d2f87"
+      },
+      {
+        "name": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "08988e218b7ae24c39b4633ec20be146dd96ecd85547737882d6ec06168f2cf5"
+      },
+      {
+        "name": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "sha256": "207ea9a9cedaf03570ed5659ce1b5091a0abdab75c8ea1d6770c14a07c12a38a"
+      },
+      {
+        "name": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "sha256": "e95a4dc329519ec40b3beaf93990fcdc0ddcd0ea4be70963dfa9def83321e302"
+      }
+    ],
+    "actual_cpu_manifests_match_final_source": 2,
+    "frozen_program_sdk_migration_files": 28,
+    "migrations_unchanged": 18,
+    "openapi_changed": false,
+    "dependency_changed": false,
+    "ruff_files": 164,
+    "mypy_sources": 117,
+    "requirements": 268,
+    "handoff_hashes": 11,
+    "full_regression": {
+      "passed": 433,
+      "warnings": 2,
+      "seconds": 580.17,
+      "scope": "before final review retention/strict inventory refinements and seven further test cases"
+    },
+    "final_related": {
+      "passed": 89,
+      "warnings": 2,
+      "seconds": 72.1,
+      "scope": "final source; includes all 35 failure boundary tests plus 54 existing CPU/DDP/transport tests"
+    },
+    "final_collection": 440
+  }
+}

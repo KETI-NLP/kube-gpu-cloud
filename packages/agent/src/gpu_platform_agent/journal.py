@@ -359,7 +359,14 @@ class Journal:
 
         return self._transaction(commit)
 
-    def refresh(self):
+    def check_scope(self):
+        """Simulated runtime has no external namespace inventory."""
+
+    def apply_batch(self, commands):
+        for command in commands:
+            self.apply(command)
+
+    def refresh(self, *, tolerate_errors=False):
         def commit():
             cursor = self.c.execute("SELECT value FROM meta WHERE key='refresh_cursor'").fetchone()[
                 0

@@ -44,3 +44,7 @@ uninstall 기본은 DB/PVC/원장/자산 유지. 실행이 있으면 무조건 �
 ## v0.17 구현 참조
 
 보존된 전체 rank의 version2 독립 서명 복구의 현재 구현과 제한은 [v0.17 계약](group-recovery-reporting-contract.md)을 따른다. 기존 미래 설계를 모두 구현한 것으로 표시하지 않는다.
+
+## v0.22 구현 참조
+
+[agent 장애 경계 계약](failure-boundaries-contract.md)의 local 오류 격리·inventory·늦은 생성/재연결 시험을 추가했다. 실제 node/network partition·운영 fencing·독립 물리 deadline은 별도 미완료 gate다.

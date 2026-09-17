@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from gpu_platform_agent.journal import Journal, ProtocolError, initialize
+from gpu_platform_agent.journal import Journal, ProtocolError, digest, initialize
 from gpu_platform_agent.kubernetes_http import KubernetesError
 
 
@@ -58,15 +58,38 @@ def cycle(journal, transport):
     flush()
     reply = transport.request("/commands")
     journal.acknowledge(reply["source_id"], reply["ack_seq"])
-    for command in reply["items"]:
-        journal.apply(command)
-    journal.refresh()
+    # Inventory gates creation; validated Stop intents still need to be accepted
+    # if the Kubernetes API is unavailable.
+    try:
+        journal.check_scope()
+    except (ProtocolError, OSError, urllib.error.URLError, KubernetesError):
+        pass  # check_scope durably closed the creation gate before remote I/O.
+    journal.apply_batch(reply["items"])
+    journal.refresh(tolerate_errors=True)
     flush()
+
+
+def run_cycle(journal, transport):
+    """One daemon iteration, including independent maintenance while disconnected."""
+    try:
+        cycle(journal, transport)
+        return True
+    except (urllib.error.URLError, TimeoutError, ConnectionError, KubernetesError):
+        from gpu_platform_agent.cpu_journal import CpuJournal
+
+        if isinstance(journal, CpuJournal):
+            journal._save_scope({**journal.scope_status(), "scan_complete": False})
+        journal.refresh(tolerate_errors=True)
+        return False
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "run", "cleanup"])
+    parser.add_argument(
+        "command", choices=["init", "run", "cleanup", "inventory", "status", "clear-quarantine"]
+    )
+    parser.add_argument("--inventory-digest")
+    parser.add_argument("--reason")
     parser.add_argument(
         "--backend",
         choices=[
@@ -111,10 +134,33 @@ def main():
                 raise ProtocolError(
                     "Kubernetes configuration requires an explicit Kubernetes runtime"
                 )
-            journal_context: Journal = CpuJournal(args.directory, backend)
+            journal_context: Journal = CpuJournal(args.directory, backend, inventory=True)
         else:
             journal_context = Journal(args.directory)
         with journal_context as journal:
+            if args.command in {"inventory", "status", "clear-quarantine"}:
+                if not isinstance(journal, CpuJournal):
+                    raise ProtocolError("inventory requires Kubernetes configuration")
+                if args.command == "inventory":
+                    report = journal.inventory()
+                elif args.command == "clear-quarantine":
+                    report = journal.clear_quarantine(args.inventory_digest, args.reason or "")
+                else:
+                    report = journal.scope_status()
+                print(
+                    json.dumps(
+                        {
+                            "inventory": report,
+                            "digest": digest(report),
+                            "faults": dict(
+                                journal.c.execute(
+                                    "SELECT key,value FROM meta WHERE key LIKE 'fault:%'"
+                                )
+                            ),
+                        }
+                    )
+                )
+                return
             if args.command == "cleanup":
                 if not isinstance(journal, CpuJournal) or not args.attempt:
                     raise ProtocolError("cleanup requires CPU config and attempt")
@@ -126,14 +172,7 @@ def main():
                 (args.directory / "agent.token").read_text().strip(),
             )
             while True:
-                try:
-                    cycle(journal, transport)
-                except (urllib.error.URLError, KubernetesError):
-                    # A disconnected API must not prevent local deadline observations.
-                    try:
-                        journal.refresh()
-                    except (urllib.error.URLError, KubernetesError):
-                        pass
+                if not run_cycle(journal, transport):
                     if args.once:
                         parser.exit(2, "Agent API unavailable; journal retained.\n")
                     print("Agent API unavailable; retained journal for retry.", flush=True)

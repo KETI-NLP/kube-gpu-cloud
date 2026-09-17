@@ -2,15 +2,28 @@
 
 import json
 import math
+import urllib.error
 
 from gpu_platform_agent.cpu_jobs import CpuJobs
-from gpu_platform_agent.journal import Journal, ProtocolError, canonical, digest, milliseconds
+from gpu_platform_agent.journal import (
+    Journal,
+    ProtocolError,
+    SpoolFull,
+    canonical,
+    digest,
+    milliseconds,
+)
+from gpu_platform_agent.kubernetes_http import KubernetesError
 
 
 class CpuJournal(Journal):
-    def __init__(self, directory, backend: CpuJobs, **kwargs):
+    def __init__(self, directory, backend: CpuJobs, *, inventory=False, **kwargs):
         super().__init__(directory, backend=backend.runtime, **kwargs)
         self.jobs = backend
+        self.inventory_enabled = inventory
+        for runtime in [backend, *getattr(backend, "ranks", [])]:
+            runtime.clock = self.clock
+            runtime.check_create = self.check_create
         try:
             config_hash = digest(backend.config.values)
 
@@ -59,6 +72,9 @@ class CpuJournal(Journal):
         return self._transaction(commit)
 
     def apply(self, command):
+        return self.reconcile(self.record_intent(command))
+
+    def record_intent(self, command):
         body, effect, effect_hash = self.validate_command(command)
         cfg = self.jobs.config
         if body["cluster_uid"] != cfg["cluster_uid"] or body["namespace"] != cfg["namespace"]:
@@ -158,9 +174,104 @@ class CpuJournal(Journal):
             self._emit(body["command_id"], state)
 
         self._transaction(intent)
-        return self.reconcile(attempt)
+        return attempt
 
-    def refresh(self):
+    def apply_batch(self, commands):
+        # All validated intents, especially Stop tombstones, precede external I/O.
+        attempts = dict.fromkeys(self.record_intent(command) for command in commands)
+        for attempt in attempts:
+            self.reconcile_safely(attempt)
+
+    def reconcile_safely(self, attempt):
+        try:
+            result = self.reconcile(attempt)
+        except SpoolFull:
+            raise
+        except (ProtocolError, OSError, urllib.error.URLError, KubernetesError) as error:
+            code = (
+                "EvidenceConflict"
+                if isinstance(error, ProtocolError)
+                else "KubernetesUnavailable"
+                if isinstance(error, KubernetesError)
+                else "TransportUnavailable"
+            )
+            # Never persist exception text, which may contain remote secrets.
+            self._transaction(
+                lambda: self.c.execute(
+                    "INSERT INTO meta VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                    ("fault:" + attempt, code),
+                )
+            )
+            return None
+        self._transaction(
+            lambda: self.c.execute("DELETE FROM meta WHERE key=?", ("fault:" + attempt,))
+        )
+        return result
+
+    def check_scope(self):
+        if self.inventory_enabled:
+            self.inventory()
+
+    def inventory(self):
+        from gpu_platform_agent.inventory import inspect_scope
+
+        # Unknown is durable before remote I/O, including partial-list failure.
+        previous = self.scope_status()
+        self._save_scope({**previous, "scan_complete": False})
+        states = [json.loads(r[0]) for r in self.c.execute("SELECT state FROM executions")]
+        report = inspect_scope(self.jobs, states)
+        report["quarantined"] = previous.get("quarantined", False) or bool(report["issues"])
+        report["scan_complete"] = True
+        report["observed_ms"] = self.clock()
+        if previous.get("review"):
+            report["review"] = previous["review"]
+        if report["issues"]:
+            report["quarantine_evidence"] = report["issues"]
+        elif previous.get("quarantine_evidence"):
+            report["quarantine_evidence"] = previous["quarantine_evidence"]
+        self._save_scope(report)
+        return report
+
+    def _save_scope(self, value):
+        self._transaction(
+            lambda: self.c.execute(
+                "INSERT INTO meta VALUES ('scope_inventory',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                (canonical(value),),
+            )
+        )
+
+    def scope_status(self):
+        row = self.c.execute("SELECT value FROM meta WHERE key='scope_inventory'").fetchone()
+        return json.loads(row[0]) if row else {}
+
+    def check_create(self):
+        scope = self.scope_status()
+        if (
+            scope.get("quarantined")
+            or (scope or self.inventory_enabled)
+            and not scope.get("scan_complete")
+        ):
+            raise ProtocolError("namespace inventory blocks new creation")
+
+    def clear_quarantine(self, expected_digest, reason):
+        if not reason.strip() or len(reason) > 256:
+            raise ProtocolError("bounded review reason required")
+        previous = self.scope_status()
+        if digest(previous) != expected_digest:
+            raise ProtocolError("inventory review changed")
+        report = self.inventory()
+        if report["issues"]:
+            raise ProtocolError("unresolved namespace inventory")
+        report["quarantined"] = False
+        report["review"] = {
+            "previous_digest": expected_digest,
+            "reason": reason,
+            "at": self.clock(),
+        }
+        self._save_scope(report)
+        return report
+
+    def refresh(self, *, tolerate_errors=False):
         # No external I/O inside a SQLite transaction; keep cursor progress despite one failure.
         cursor = self.c.execute("SELECT value FROM meta WHERE key='refresh_cursor'").fetchone()[0]
         rows = self.c.execute(
@@ -177,7 +288,10 @@ class CpuJournal(Journal):
                     "UPDATE meta SET value=? WHERE key='refresh_cursor'", (row[0],)
                 )
             )
-            self.reconcile(row[0])
+            if tolerate_errors:
+                self.reconcile_safely(row[0])
+            else:
+                self.reconcile(row[0])
 
     def cleanup(self, attempt):
         row = self.c.execute(

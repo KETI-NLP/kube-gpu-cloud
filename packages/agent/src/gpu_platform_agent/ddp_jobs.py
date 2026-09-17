@@ -302,6 +302,7 @@ class DdpJobs(CpuJobs):
         if obj is None:
             if state.get("service_attempted"):
                 raise ProtocolError("rendezvous missing after create intent")
+            self.check_create()
             state["service_attempted"] = True
             persist(state)
             try:
@@ -352,8 +353,10 @@ class DdpJobs(CpuJobs):
             ]
             persist(state)
         errors = []
-        if not state.get("service_uid") and (
-            state["desired"] == "Cancel" or now >= state["start_before_ms"]
+        if (
+            not state.get("service_uid")
+            and not state.get("service_attempted")
+            and (state["desired"] == "Cancel" or self.current_time(now) >= state["start_before_ms"])
         ):
             # No rank can have started without the durable rendezvous identity.
             state["release_verified"] = True

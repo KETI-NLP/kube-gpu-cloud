@@ -1,6 +1,36 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.21. 기반a3470c9. [현재 계약](rendezvous-contract.md), [DNS 재현](../evidence/rendezvous-dns-2026-09-17.json), [실제 GPU 통합](../evidence/checkpoint-clusterip-2026-09-17.json), [인계](status.md)를 따른다. 아래버전별 결과는 각각 당시역사이며 실패/잔액을 소급수정하거나 합치지 않는다.
+2026-09-17 / v0.22. 기반1f94d8a. [현재 계약](failure-boundaries-contract.md), [새 GPU0 실제 증거](../evidence/failure-boundaries-2026-09-17.json), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+
+## v0.22 agent 장애 경계·orphan 격리
+
+- 같은 poll의 모든 명령 intent를 외부 변경 전에 내구화해 Stop tombstone을 우선 적용한다. Job GET/POST/relist 뒤 시간을 재검사하고 늦은 UID 회수 시 원래 시간 제한 내에서 정지를 요청한다. create는 한 번만 시도하며 부재를 반환 증거로 취급하지 않는다.
+- backend 관측 오류를 attempt별 고정 code로 보존하고 다른 attempt refresh를 계속한다. 중앙 timeout/reset도 daemon을 종료하지 않고 local refresh·spool 보존으로 이어진다. command identity 오류·SQLite 실패·SpoolFull은 삼키지 않는다.
+- bounded Job/Pod/DDP Service inventory·durable Unknown/Quarantined gate·local status/inventory/clear-quarantine CLI를 추가했다. 미등록 owner·UID/spec 충돌·Job/Pod/Service 누락·반환 뒤 새 Pod를 식별한다. 해제는 검토 digest+이유+새 전체 문제0 scan을 요구한다. quarantine 동안 기존 정지/종료 관측을 계속한다.
+- DDP Service POST 유실 뒤 취소만으로 조기 반환하던 경로를 수정했다. Service UID 회수·모든 rank 반환 후에 정리하며 모호한 POST를 재전송하지 않는다.
+- [새 장애 검사](../../tests/test_failure_boundaries.py)35개를 추가했다. 초기25개3.80초, Credit·bounded list 포함28개7.86초, CLI와 검토 보존 포함대상83개64.39초를 거쳐 최종 **관련89개72.10초**를 통과했다. 최종35개는 checkpoint v3/v4/v5 inventory 호환3개와 명세/누락 Pod 검사를 포함한다. 같은 검사의 중복 실행을 합산하지 않는다.
+- 임시 PostgreSQL 통합에서 DDP quarantine+API 장애+Stop 중 GPU2 예약·Credit hold·원장0을 유지했다. 양rank 실제 terminal fixture 후2,000μC 정산·원장2행·hold Released/예약0, 별도 orphan quarantine 유지다. 실제 클러스터 원장 시험으로 표현하지 않는다.
+
+### 실제 시험과 보존
+
+14:51:05.838Z~14:51:33.553Z의 새 namespace `gpu-platform-dev-p-fault-v022`에서 CPU Job2개+suspended orphan1개, GPU0, 자동retry0. scope quota는500m/512Mi/Pod2/Job2/GPU0이다. 실행은 순서대로 진행했고 orphan은 Pod를 만들지 않았다. 기존 Python image가 현재 캐시에 없다는 bootstrap 전 검사를 실패로 기록하고, 확인된 NGC25.09 AMD64 digest의 Python sleep만 실행했다. 최초 검사 실패 때 원격 자원 생성0이며 image pull/설치나 GPU Job은 없었다.
+
+| 실제 경계 | 결과 |
+|---|---|
+| orphan | 전체 namespace 목록에서 발견, 정상 grant의 새 create0; 시험 harness가 자기 suspended Job을 UID로 삭제한 뒤에도 latch 유지; 검토해제 성공 |
+| POST 유실·Kubernetes 요청 단절 | 실제 create commit 후 응답 유실, Stop tombstone/반환false 유지, journal 재시작 후 같은 Job UID, POST1회, 실제 terminal 확보 |
+| 중앙 요청 장애 | local deadline/Stop·terminal 관측, 관측 spool33개 보존, TimedOut/ReleaseVerified |
+| 자원 | 실제 CPU 할당8초+10초, 총4,500,000 millicore-ms, GPU-ms0; 중앙 DB/Credit 계상0 |
+| 정리 | 두 실행Job/Pod+suspended Job·bootstrap10개 삭제, namespace/cluster RBAC 부재, 실행SA200→401·execution.token 제거 |
+| 역사 보존 | 영속DB 새생성0, 과거10DB 미개방·중지, 과거 Unknown/원장·v0.20 실패producer 그대로 |
+
+장애는 agent 요청 wrapper에 주입했다. 실제 물리 network/node partition이나 중앙 API 프로세스 장애 시험이 아니다. 5초 grant는 종료 정리를 포함해 실제10초 할당됐으므로 독립 물리 deadline·Credit hard ceiling의 증거가 아니다. node/cluster 공용 설정·DNS·다른 workload는 변경하지 않았다. 원시 증거/journal은 `.local/fault-v022`에 남기고, 공유 JSON에는 credential bytes를 넣지 않았다.
+
+실측 후 최종 코드 검토에서 local 해제 review를 후속 scan에도 유지하고, 누락 Pod/명세 검증을 강화했다. 이 추가분은 최종89개 자동 검사로 검증했고 실제 Job을 반복 실행하지 않았다. 실제 시험의 고정 CPU manifest와 프로그램은 변하지 않았다.
+
+### 최종 검사
+
+**전체433개 회귀가580.17초에 통과했다.** 이 실행 시작 뒤 추가한 CLI/검토 보존·누락/위조·checkpoint 호환7개를 포함해 현재440개가 수집된다. 최종 source에서 관련89개를72.10초에 다시 통과했다. 전체433개는 최종 보강 전 실행이며 변경 경로는 최종89개로 재검증했다. 두 결과는 겹치므로522개로 합산하지 않는다. 경고2개는 기존 Starlette httpx/AnyIO다. API/OpenAPI·schema018·dependency/uv.lock·기존 template/SDK는 변경하지 않았다. ruff164파일·mypy117source·OpenAPI·원본11hash·요구268행을 검사했다. migration18개와 embedded/SDK 등28개 파일이 HEAD 바이트와 동일하다. 6wheel을 offline build했고 wheel 내부135개 source/SQL 항목이 최종 파일과 같다. 실제 두 CPU manifest도 최종 생성 명세와 같으며 spool33개를 보존했다. 실제 증거 JSON에 원시파일/검사로그10개 hash를 기록했다.
 
 ## v0.21 연결 지연 진단·새 버전·실제 checkpoint 보고 통합
 

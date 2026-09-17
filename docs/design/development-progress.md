@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.21
+# 전체 개발·테스트 진행 현황 — v0.22
 
 2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원과 실제 보고·수집기 장애 복구를 v5 한 여정으로 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -8,9 +8,9 @@
 |---|---|---|---|
 | Python API/CLI·패키지 | server/agent/client/cli/sdk/evidence 분리, 독립 설치, import 경계, schema snapshot, 실제 HTTP/CLI 여정 | 전체 사용자 기능, 운영 설치/배포·remote CI | 핵심 개발 기반 동작 |
 | 신원·권한 | 개발 신원, object ACL, 계정/membership 철회, 현재 권한 재검사, 감사·cursor 격리 | OIDC·신원 발급/회전·조직/역할/위임 운영 | 부분 구현 |
-| 제출·취소·worker | 내구 outbox·멱등성·lease·늦은 ACK·실패 복구·독립 agent journal | 실제 runtime 전체 장애·다중 agent/fairness/처리량 | 로컬 경로 동작 |
+| 제출·취소·worker | 내구 outbox·멱등성·lease·늦은 ACK·독립 journal; v0.22 오류 격리·Stop 우선 batch·namespace inventory | 실제 runtime 전체 장애·다중 agent/fairness/처리량 | 로컬 경로 동작 |
 | 자원 quota·시간·회계 | 계층 GPU/CPU/RAM quota,50동시승인, allocation 원장·월 경계, Unknown 보존, 조사 API, 독립 서명 증거·별도 승인 복구, 읽기 전용 회계 대조 | 독립 deadline·강제 반환·운영 정정·실제 GPU 물리 증거 | 부분 구현 |
-| 실제 CPU 실행 | 지정 cluster에서5 Job 시험; 정상 완료·취소·create 응답 유실 회복; 시험 자원 정리 | node/API 단절·격리망 강제·image 실패·전체 장애 gate | 제한된 실제 검증 |
+| 실제 CPU 실행 | 과거5 Job 검증; v0.22 새 CPU Job2개·suspended orphan1개로 격리/생성 응답 유실/재연결/시간 제한·정리 | node/API 단절·격리망 강제·image 실패·전체 장애 gate | 제한된 실제 검증 |
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합 | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
@@ -21,7 +21,15 @@
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## v0.21 현재 판정
+## v0.22 현재 판정
+
+[장애 경계 계약](failure-boundaries-contract.md)에 따라 연결 오류·한 attempt의 관측 실패가 다른 실행의 정리를 막지 않도록 변경했다. 늦은 생성 응답에 원래 시간 경계를 재검사하고, 고아/UID/spec/누락 증거는 신규 생성 gate를 닫는다. 검토 digest와 새 목록에 근거한 local CLI 해제 경로를 제공한다. DDP의 Service UID 유실 후 잘못된 조기 반환도 수정했다.
+
+[새 실제 증거](../evidence/failure-boundaries-2026-09-17.json)는 GPU0 CPU Job2개와 suspended orphan1개의 시험이다. 중앙 DB/Credit 계상·실제 network partition 시험은 아니며, 중앙 예약/hold 보존·정산은 임시 DB 자동 통합 시험으로 확인했다. 새 scope 10개 준비 자원과 Job/Pod 삭제·SA 철회·과거10DB 미개방/중지를 확인했다. 5초 grant의 실제 할당은 종료 정리까지10초였으므로 독립 물리 deadline을 통과 처리하지 않는다.
+
+최종 검사 수와 실행 로그는 [개발 증거](development-evidence.md), 재개 순서는 [인계](status.md)를 따른다. 다음 연결 묶음은 collector 만료/격리/GC와 중앙 inventory 조사 연동이다. 운영 fencing·실제 partition gate는 미완료다.
+
+## v0.21 당시 판정
 
 [연결 계약](rendezvous-contract.md)의 GPU0 DNS 재현/대조를 거쳐 templatev5를 구현했고, [실제 통합](../evidence/checkpoint-clusterip-2026-09-17.json) 3group이 모두통과했다. 기준→저장→복원수치일치·보고30건·API단절/collector crash재전송·lineage/Credit을함께확인했다. source21초를뺀39초안에child26초사용, 총148,000μC/잔여852,000μC다. 전용자원정리·GPUprocess0·전체10DB중지다. 관련118개통과, 전체405개회귀도542.63초에통과했다. 겹치는검사수는합산하지않는다.
 
@@ -51,6 +59,6 @@ v0.17의 [이전 증거](../evidence/ddp-recovery-report-2026-09-17.json)는 전
 
 ## 다음 우선순위
 
-고정v5의 G-03d 통합수용을 완료했다. 다음연결묶음은 G-02c API단절/재연결·늦은생성/중복명령·orphan 식별/격리와 증명불가시Unknown보존이다. 독립deadline·실제node partition은이번process outage와분리해검증한다. collector 만료/GC를독립적으로이어가며 [현재 인계](status.md)의범위/종료조건을따른다. 기능마다진행여부를재확인하지않는다.
+고정v5 G-03d와 v0.22의 제한된 G-02c agent 장애 경계를 검증했다. 다음은 collector 만료/격리/GC·backlog 보존과 inventory의 중앙 조사 연동이다. 독립 deadline·실제 node partition·운영 fencing은 별도 수용 gate다. [현재 인계](status.md)의 범위와 종료 조건에 따라 구현→시험→수정→후속 의존 작업을 이어간다.
 
 추론·사용자 제한 kubeconfig·OIDC/배포·운영 부하는 미완료다. 전체 요구는 [추적표](traceability.md)268행이며 전체 개발 완료 퍼센트는 확정하지 않는다.

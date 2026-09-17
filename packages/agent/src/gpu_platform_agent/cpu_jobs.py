@@ -29,6 +29,14 @@ def subset(expected, actual, path=()):
 
 
 class CpuJobs:
+    clock = None
+
+    def check_create(self):
+        """Bound by the journal to its durable namespace quarantine gate."""
+
+    def current_time(self, now):
+        return max(now, self.clock()) if self.clock is not None else now
+
     runtime = "kubernetes-cpu-experimental"
     gpu_units = 0
     cpu_millicores = 250
@@ -167,6 +175,7 @@ class CpuJobs:
         manifest = state["manifest"]
         path = self.jobs + "/" + manifest["metadata"]["name"]
         job = self.get(path)
+        now = self.current_time(now)
         stop = state["desired"] == "Cancel" or now >= state["deadline_ms"]
         if job is None:
             if not state.get("create_attempted") and (stop or now >= state["start_before_ms"]):
@@ -176,6 +185,7 @@ class CpuJobs:
             if state.get("job_uid") or state.get("create_attempted") or stop:
                 # Missing is not proof: a timed-out create may still arrive, or pods may survive.
                 raise ProtocolError("Job absent after create intent; release remains unknown")
+            self.check_create()
             state["create_attempted"] = True
             persist(
                 state
@@ -188,6 +198,12 @@ class CpuJobs:
                 job = self.get(path)
                 if job is None:
                     raise ProtocolError("create conflict without observable Job") from None
+        now = self.current_time(now)
+        # Lost or late responses never grant a fresh start window/deadline.
+        if not state.get("job_uid") and now >= state["start_before_ms"]:
+            state["late_create"] = True
+            state["stop_reason"] = state["stop_reason"] or "StartWindowExpired"
+        stop = stop or now >= state["deadline_ms"] or state.get("late_create", False)
         meta = job["metadata"]
         if (
             state.get("job_uid")
@@ -276,6 +292,8 @@ class CpuJobs:
         observed_uids = {p["metadata"]["uid"] for p in pods}
         if not set(known).issubset(observed_uids):
             raise ProtocolError("known Pod missing; release remains unknown")
+        now = self.current_time(now)
+        stop = stop or now >= state["deadline_ms"]
         conditions = job.get("status", {}).get("conditions", [])
         terminal = next(
             (
