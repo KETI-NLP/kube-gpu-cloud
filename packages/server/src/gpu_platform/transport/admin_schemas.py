@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from gpu_platform.transport.investigation_schemas import InvestigationView
 from gpu_platform.transport.schemas import Input
 
 
@@ -96,4 +97,5 @@ class DiagnosticsView(BaseModel):
     observed_at: datetime
     eta: dict[str, str]
     worker_liveness: Literal["unknown"]
-    execution_mode: Literal["fake"]
+    execution_mode: Literal["fake", "kubernetes-cpu-experimental"]
+    investigation: InvestigationView | None = None

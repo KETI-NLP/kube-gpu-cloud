@@ -8,7 +8,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 design = root / "docs/design"
 handoff = root / "docs/handoff/gpu-cluster-research"
-expected = {"FR": 92, "NFR": 18, "AT": 56, "EX": 60, "AR": 24, "RV": 16, "UR": 1}
+expected = {"FR": 92, "NFR": 18, "AT": 56, "EX": 60, "AR": 24, "RV": 16, "UR": 2}
 trace = (design / "traceability.md").read_text()
 for prefix, count in expected.items():
     found = re.findall(r"^\| (" + prefix + r"-\d{2}) \|", trace, re.M)

@@ -1,6 +1,6 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
-2026-09-17. v0.8: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 예산 및 실제 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. 다음은 같은 보고서의 T-08d-1 관측 오류 격리·T-08d-2 미확정 정정 및 잔여 장애/격리 gate다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
+2026-09-17. v0.9: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 예산 및 실제 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. v0.9에서 T-08d-1의 중앙 worker 격리와 T-08d-2의 조사 이력/API를 구현했다. Credit 가격·예산 구현 및 실제 회계 정정과 잔여 장애/격리 gate가 남았다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
 
 ## M1 시작 티켓
 
@@ -77,3 +77,7 @@ T-02/04/05/09의 추가 완료 기준은 [트랜잭션 사례 C-01~12](transacti
 | T-04·07·12b, R-03 | SA-06 old/new binary·command/event replay·migration 공존 검증 |
 | R-07 | SA-07 gateway 프로토콜/자원 격리, 페이지·watch 만료·회수·느린 client 시험 |
 | T-07·10 | SA-09=DR-08의 실제 deadline/반환 공급자·장애 경계 검증 유지 |
+
+## v0.9 관측 격리와 Credit 후속
+
+[조사 계약](observation-investigation.md)에 T-08d-1의 worker 격리와 T-08d-2의 사건/검토 API·CLI·006 migration을 구현했다. 원장/Credit 금액 정정·운영자 강제 반환은 미구현이다. 사용자는 UR-02 내부 Credit 예산을 확정했다. [ADR-008](../adr/008-internal-credit-and-investigations.md)·[상세 설계](credit-budget.md)의 CR-01 가격 정수계산/데이터 → CR-02 지급·예산 API → CR-03 원자 hold/정산 → CR-04 Unknown/정정 → CR-05 운영 gate 순서로 이어간다. FR-16/X-02는 이 요청에 따라 후속 핵심 경로로 앞당기며 GPU·멀티노드·ETA·추론·AccessLease의 원래 목표를 유지한다.

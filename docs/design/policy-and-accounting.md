@@ -78,3 +78,7 @@ FR-16 활성화 시 `available = limit - finalized - provisional - outstanding_r
 ## v0.2 혼합 pool·실행 창
 
 GB10/TITAN pool과 mixed 시험 view가 동일 GPU를 중복 참조할 때 각각 별도 물리 quota를 부여하지 않는다. 공통 capacity domain 한도를 같은 admission transaction에서 검사한다. 초기 mixed gang 시험과 GPU serving 시험은 [테스트 배치](test-cluster-development.md)의 실행 창/최소 용량 규칙을 따른다. 정적 총량은 실제 free GPU나 시험 사용 허가가 아니다.
+
+## UR-02: 내부 Credit 예산
+
+사용자가 내부 사용 예산 방식의 Credit 차등 제한을 요청·확정했다. [상세 가격·예산 계약](credit-budget.md)에 자원별 rate version, 사용자/팀/project 기간 한도, 단일 payer wallet과 계층 roll-up, 원자 hold/정산·Unknown 보존·API/CLI·CR-01~05를 추가했다. 원시 사용량·동시 quota와 별개이며 현재 Credit 지급/차감은 구현되지 않았다. 원장 금액 정정은 [조사 계약](observation-investigation.md)의 자료 등록과 구분한다.

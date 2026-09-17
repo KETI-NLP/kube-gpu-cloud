@@ -112,5 +112,6 @@ class Administration:
                 "time": u.accounting.workload_time(workload),
                 "eta": {"state": "unknown", "reason": "EstimatorNotImplemented"},
                 "worker_liveness": "unknown",
-                "execution_mode": "fake",
+                "execution_mode": workload["execution_mode"],
+                "investigation": u.investigations.get(workload),
             }

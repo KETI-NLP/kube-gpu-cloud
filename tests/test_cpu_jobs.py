@@ -223,6 +223,11 @@ def test_cpu_pipeline_natural_finish_and_zero_gpu_accounting(h, cpu, submit, suc
         drive(h, worker, journal, http, item["workload_id"], "Running")
         usage = h.service.usage(h.token, UUID(h.project))
         assert usage["reserved_gpu_units"] == 0 and usage["reserved_cpu_millicores"] == 250
+        diagnostics = h.client.get(
+            f"/api/v1/workloads/{item['workload_id']}/diagnostics", headers=h.headers
+        )
+        assert diagnostics.status_code == 200
+        assert diagnostics.json()["execution_mode"] == "kubernetes-cpu-experimental"
         api.finish(success)
         now[0] += 2000
         cycle(journal, http)

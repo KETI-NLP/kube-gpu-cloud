@@ -163,6 +163,38 @@ class Client:
     def register_agent(self, values, key):
         return self.request("POST", "/api/v1/agents", json=values, headers={"Idempotency-Key": key})
 
+    def investigations(self, project_id, limit=50, after_id=None):
+        params = {"project_id": str(project_id), "limit": limit}
+        if after_id:
+            params["after_id"] = str(after_id)
+        return self.request("GET", "/api/v1/investigations", params=params)
+
+    def investigation(self, workload_id):
+        return self.request("GET", f"/api/v1/workloads/{workload_id}/investigation")
+
+    def open_investigation(self, workload_id, reason, key):
+        return self.request(
+            "POST",
+            f"/api/v1/workloads/{workload_id}/investigation",
+            json={"reason": reason},
+            headers={"Idempotency-Key": key},
+        )
+
+    def investigation_events(self, workload_id, limit=50, after_revision=0):
+        return self.request(
+            "GET",
+            f"/api/v1/workloads/{workload_id}/investigation/events",
+            params={"limit": limit, "after_revision": after_revision},
+        )
+
+    def review_investigation(self, workload_id, values, revision, key):
+        return self.request(
+            "POST",
+            f"/api/v1/workloads/{workload_id}/investigation/reviews",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def agent(self, agent_id):
         return self.request("GET", f"/api/v1/agents/{agent_id}")
 

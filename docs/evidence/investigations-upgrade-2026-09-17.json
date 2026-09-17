@@ -1,0 +1,210 @@
+{
+  "started_at": "2026-09-17T03:50:32.339579+00:00",
+  "base_commit": "5944dde",
+  "databases": [
+    {
+      "database": ".local/postgres",
+      "preserved_tables": {
+        "workloads": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "attempts": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reservations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "usage_intervals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "ledger": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "principals": {
+          "rows": 3,
+          "sha256": "326bb0b2cbdf7f94df2a37342fc5f1e57bedeb8c7b6da34d38f7d51f53c46ad6"
+        },
+        "agents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audit": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "migration_count": 6,
+      "migration_repeated": true,
+      "prior_checksums_preserved": true
+    },
+    {
+      "database": ".local/cpu-live/postgres",
+      "preserved_tables": {
+        "workloads": {
+          "rows": 5,
+          "sha256": "fd407530ffd4a398fbf79e3241b85ed5e0d0e2a6fd4bd40b92c919165fc3ef5a"
+        },
+        "attempts": {
+          "rows": 5,
+          "sha256": "f8ed7b8b3b57dc3a5e74dd776b4a5982de0d163787cf0177cc15c9227cfc5e12"
+        },
+        "reservations": {
+          "rows": 5,
+          "sha256": "5c61f113f69c2235e839a1d2ce92f572f099cdd38a201adf3870b844e220ea0d"
+        },
+        "usage_intervals": {
+          "rows": 5,
+          "sha256": "cde439ff298de1d933ccffd2fd83ba8ffc87ecc5e632d886648217d79dac44f4"
+        },
+        "ledger": {
+          "rows": 4,
+          "sha256": "3a34dd60162436d4f6a62e3b9260ec9058b0c9e10f5f11ea503396af1e2e128d"
+        },
+        "principals": {
+          "rows": 3,
+          "sha256": "bb72c48c6249a6c37458fe0d11132984660104a45fa6164744d9216c74a7d262"
+        },
+        "agents": {
+          "rows": 2,
+          "sha256": "6ccef80b32bf0ed7ed584a50d20356819ab76fe55ceb4811c2f05da24b80b192"
+        },
+        "audit": {
+          "rows": 28,
+          "sha256": "8a9775b0a16764b2682f9dd8eda53640537568c1e7cde1277682c8558c16d5c1"
+        }
+      },
+      "migration_count": 6,
+      "migration_repeated": true,
+      "prior_checksums_preserved": true,
+      "case": {
+        "id": "8fe0e082-b569-405f-ab75-210c03e258e9",
+        "tenant_id": "11111111-1111-4111-8111-111111111110",
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+        "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+        "state": "Open",
+        "error_code": "LegacyReleaseUnknown",
+        "revision": 2,
+        "opened_at": "2026-09-17T12:50:38.440043+09:00",
+        "updated_at": "2026-09-17T12:50:39.425973+09:00"
+      },
+      "events": {
+        "items": [
+          {
+            "revision": 1,
+            "actor_id": "11111111-1111-4111-8111-111111111112",
+            "kind": "Opened",
+            "error_code": "LegacyReleaseUnknown",
+            "reason": "Migration retained unresolved evidence; no release or settlement.",
+            "evidence_ref": null,
+            "evidence_sha256": null,
+            "result_digest": null,
+            "created_at": "2026-09-17T12:50:38.442041+09:00"
+          },
+          {
+            "revision": 2,
+            "actor_id": "11111111-1111-4111-8111-111111111115",
+            "kind": "EvidenceUnavailable",
+            "error_code": "LegacyReleaseUnknown",
+            "reason": "v0.8 cancellation lost Pod terminal timestamp; retain reservation and provisional interval.",
+            "evidence_ref": "git:5944dde/docs/evidence/cpu-cluster-2026-09-17.json",
+            "evidence_sha256": "8e31b08b94568f29e3cd2cbd6b761cd225140223269eb2f35f79a3e9830f3589",
+            "result_digest": null,
+            "created_at": "2026-09-17T12:50:39.426737+09:00"
+          }
+        ],
+        "next_after_revision": null
+      },
+      "diagnostics": {
+        "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+        "phase": "Stopping",
+        "health": "Unknown",
+        "release_state": "ReleaseUnknown",
+        "stop_reason": "Cancelled",
+        "authorization_revoked": false,
+        "reasons": [
+          "ReleaseUnverified",
+          "CommandPending"
+        ],
+        "time": {
+          "consumed_ms": 2513847,
+          "remaining_ms": 0,
+          "overrun_ms": 2453847,
+          "provisional": true
+        },
+        "reservation": {
+          "state": "Unknown",
+          "gpu": 0,
+          "cpu": 250,
+          "memory": "268435456"
+        },
+        "commands": [
+          {
+            "id": "fb73e84f-7a7d-4f86-b241-288a1f3b77d6",
+            "operation_id": "2bf86d1d-4400-46dd-8483-91b9eeccde52",
+            "action": "Stop",
+            "state": "Ready",
+            "retries": 0,
+            "error_code": "AwaitingAgentObservation",
+            "available_at": "2026-09-17T12:13:57.990413+09:00",
+            "lease_until": null
+          },
+          {
+            "id": "d4624b96-6ddb-449b-856f-ddb3eb044152",
+            "operation_id": "09a1c78e-132b-4322-b37f-f75631babf1a",
+            "action": "Authorize",
+            "state": "Done",
+            "retries": 0,
+            "error_code": "AwaitingAgentObservation",
+            "available_at": "2026-09-17T12:08:48.321359+09:00",
+            "lease_until": null
+          },
+          {
+            "id": "94a3fd2b-e37d-40f0-a0c1-d8a235e4009e",
+            "operation_id": "c73da87a-9cf0-4184-8731-13cee27a3e43",
+            "action": "Prepare",
+            "state": "Done",
+            "retries": 0,
+            "error_code": "AwaitingAgentObservation",
+            "available_at": "2026-09-17T12:08:44.829971+09:00",
+            "lease_until": null
+          }
+        ],
+        "commands_truncated": false,
+        "command_counts": {
+          "Done": 2,
+          "Ready": 1
+        },
+        "observed_at": "2026-09-17T12:50:39.844784+09:00",
+        "eta": {
+          "state": "unknown",
+          "reason": "EstimatorNotImplemented"
+        },
+        "worker_liveness": "unknown",
+        "execution_mode": "kubernetes-cpu-experimental",
+        "investigation": {
+          "id": "8fe0e082-b569-405f-ab75-210c03e258e9",
+          "tenant_id": "11111111-1111-4111-8111-111111111110",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+          "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+          "state": "Open",
+          "error_code": "LegacyReleaseUnknown",
+          "revision": 2,
+          "opened_at": "2026-09-17T12:50:38.440043+09:00",
+          "updated_at": "2026-09-17T12:50:39.425973+09:00"
+        }
+      },
+      "review_preserved_workloads_reservations_intervals_ledger_credentials": true,
+      "audit_rows_after_review": 29
+    }
+  ],
+  "finished_at": "2026-09-17T03:50:41.915819+00:00",
+  "cluster_operations": false,
+  "processes_stopped": true
+}

@@ -1,5 +1,6 @@
 """Local fake admission and observation coordinator; all writes through owned ports."""
 
+from gpu_platform.application.investigations import EVIDENCE_ERRORS, quarantine, recovered
 from gpu_platform.domain.models import Actor, Problem
 
 
@@ -77,14 +78,13 @@ class Scheduler:
         actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
         try:
             result = self.runtime.observe(candidate["attempt_id"])
-        except Exception:
-            with self.uow() as u:
-                w = u.workloads.get(actor, candidate["id"], lock=True)
-                reservation = u.policy.lock_reservation(w["attempt_id"])
-                if reservation and reservation["state"] != "Released":
-                    u.policy.unknown(w["attempt_id"])
-                    u.workloads.release_unknown(w["id"])
-                u.commit()
+        except Exception as error:
+            code = (
+                error.code
+                if isinstance(error, Problem) and error.code in EVIDENCE_ERRORS
+                else "RuntimeObservationUnavailable"
+            )
+            quarantine(self.uow, candidate, code)
             return
         with self.uow() as u:
             w = u.workloads.get(actor, candidate["id"], lock=True)
@@ -101,6 +101,7 @@ class Scheduler:
             ):
                 u.policy.release(w["attempt_id"])
                 u.workloads.finish(w["id"], w["generation"], result.outcome)
+                recovered(u, w, actor)
                 u.operations.audit(
                     actor, w["project_id"], "runtime.finished", w["id"], {"outcome": result.outcome}
                 )
@@ -134,14 +135,7 @@ class Scheduler:
             try:
                 self.observe(candidate)
             except Problem as error:
-                with self.uow() as u:
-                    actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
-                    w = u.workloads.get(actor, candidate["id"], lock=True)
-                    u.policy.lock_reservation(w["attempt_id"])
-                    u.policy.unknown(w["attempt_id"])
-                    u.workloads.release_unknown(w["id"])
-                    u.workloads.waiting(w["id"], error.code)
-                    u.commit()
+                quarantine(self.uow, candidate, error.code)
         for candidate in waiting:
             try:
                 self.admit(candidate)

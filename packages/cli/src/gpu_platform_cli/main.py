@@ -15,6 +15,8 @@ app.add_typer(workload, name="workload")
 app.add_typer(operation, name="operation")
 quota = typer.Typer(no_args_is_help=True)
 app.add_typer(quota, name="quota")
+investigation = typer.Typer(no_args_is_help=True)
+app.add_typer(investigation, name="investigation")
 
 
 @app.callback()
@@ -71,6 +73,66 @@ def emit(value):
 def whoami(ctx: typer.Context):
     with connection(ctx) as client:
         emit(client.me())
+
+
+@investigation.command("list")
+def investigation_list(
+    ctx: typer.Context, project: str, limit: int = 50, after_id: str | None = None
+):
+    with connection(ctx) as client:
+        emit(client.investigations(project, limit, after_id))
+
+
+@investigation.command("show")
+def investigation_show(ctx: typer.Context, workload_id: str):
+    with connection(ctx) as client:
+        emit(client.investigation(workload_id))
+
+
+@investigation.command("open")
+def investigation_open(
+    ctx: typer.Context,
+    workload_id: str,
+    reason: Annotated[str, typer.Option()],
+    key: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        emit(client.open_investigation(workload_id, reason, key))
+
+
+@investigation.command("events")
+def investigation_events(
+    ctx: typer.Context, workload_id: str, limit: int = 50, after_revision: int = 0
+):
+    with connection(ctx) as client:
+        emit(client.investigation_events(workload_id, limit, after_revision))
+
+
+@investigation.command("review")
+def investigation_review(
+    ctx: typer.Context,
+    workload_id: str,
+    kind: Annotated[str, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+    revision: Annotated[int, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    evidence_ref: str | None = None,
+    evidence_sha256: str | None = None,
+):
+    with connection(ctx) as client:
+        emit(
+            client.review_investigation(
+                workload_id,
+                {
+                    "kind": kind,
+                    "reason": reason,
+                    "evidence_ref": evidence_ref,
+                    "evidence_sha256": evidence_sha256,
+                },
+                revision,
+                key,
+            )
+        )
 
 
 @app.command()

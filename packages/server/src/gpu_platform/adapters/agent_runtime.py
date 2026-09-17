@@ -1,10 +1,19 @@
 from datetime import datetime
 from uuid import UUID
 
-from gpu_platform.domain.models import AllocationEvidence, RuntimeResult
+from gpu_platform.domain.models import AllocationEvidence, Problem, RuntimeResult
 
 
 def decode_result(body):
+    try:
+        return _decode_result(body)
+    except (KeyError, ValueError, TypeError, OverflowError):
+        raise Problem(
+            "InvalidRuntimeObservation", 409, "Runtime 관측 형식이 잘못되었습니다."
+        ) from None
+
+
+def _decode_result(body):
     if body is None:
         return None
     allocations = tuple(

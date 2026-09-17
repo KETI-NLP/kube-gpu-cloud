@@ -81,7 +81,7 @@ class Workloads:
         if current["generation"] != generation or (current["desired"] == "Cancel") != cancelled:
             return False
         self.c.execute(
-            "UPDATE control.attempts SET health='Healthy',observed_generation=%s,phase=%s,outcome=%s,release_state=%s WHERE workload_id=%s",
+            "UPDATE control.attempts SET health='Healthy',wait_reason=NULL,observed_generation=%s,phase=%s,outcome=%s,release_state=%s WHERE workload_id=%s",
             (
                 generation,
                 "Finished" if cancelled else "Preparing",

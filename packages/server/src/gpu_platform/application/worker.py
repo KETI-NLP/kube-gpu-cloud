@@ -1,9 +1,15 @@
 from collections.abc import Callable
 from uuid import UUID
 
+from gpu_platform.application.investigations import (
+    EVIDENCE_ERRORS,
+    quarantine,
+    record_issue,
+    recovered,
+)
 from gpu_platform.application.ports import Runtime, UnitOfWork
 from gpu_platform.application.scheduler import Scheduler
-from gpu_platform.domain.models import Actor
+from gpu_platform.domain.models import Actor, Problem
 
 
 class Worker:
@@ -19,6 +25,9 @@ class Worker:
         try:
             result = self.runtime.apply(delivery)
         except Exception as error:
+            if isinstance(error, Problem) and error.code in EVIDENCE_ERRORS:
+                quarantine(self.uow, self.candidate(delivery), error.code, delivery=delivery)
+                return True
             with self.uow() as u:
                 u.operations.retry(delivery, type(error).__name__)
                 u.commit()
@@ -30,6 +39,26 @@ class Worker:
             return True
         if after_effect:
             after_effect()  # fault-injection point: external effect succeeded, local ACK absent
+        try:
+            return self.accept(delivery, result)
+        except Problem as error:
+            if error.code not in EVIDENCE_ERRORS:
+                raise
+            quarantine(
+                self.uow, self.candidate(delivery), error.code, delivery=delivery, result=result
+            )
+            return True
+
+    @staticmethod
+    def candidate(delivery):
+        return {
+            "id": delivery.workload_id,
+            "attempt_id": delivery.attempt_id,
+            "tenant_id": delivery.tenant_id,
+            "submitter_id": UUID(delivery.payload["submitter_id"]),
+        }
+
+    def accept(self, delivery, result):
         with self.uow() as u:
             # Same order as user mutations: workload before outbox row.
             actor = Actor(delivery.tenant_id, UUID(delivery.payload["submitter_id"]), "worker")
@@ -52,12 +81,15 @@ class Worker:
             if delivery.action == "Stop" and not released:
                 u.policy.unknown(delivery.attempt_id)
                 u.workloads.release_unknown(delivery.workload_id)
+                u.workloads.waiting(delivery.workload_id, "ReleaseUnverified")
+                record_issue(u, current, actor, "ReleaseUnverified", result)
                 u.operations.retry(delivery, "ReleaseUnverified")
                 u.commit()
                 return True
             if result.outcome and released and current["desired"] == "Run":
                 u.policy.release(delivery.attempt_id)
                 u.workloads.finish(current["id"], delivery.generation, result.outcome)
+                recovered(u, current, actor)
                 u.operations.complete(delivery, True)
                 u.operations.audit(
                     actor,
@@ -81,6 +113,8 @@ class Worker:
                 applied = u.workloads.observe(
                     delivery.workload_id, delivery.generation, delivery.action == "Stop"
                 )
+            if delivery.action == "Stop" and applied:
+                recovered(u, current, actor)
             u.operations.complete(delivery, applied)
             if applied:
                 u.operations.audit(

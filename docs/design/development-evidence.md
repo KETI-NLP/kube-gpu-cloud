@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.8. 제품 저장소 `platform/`, Python 3.12.10/Linux amd64. 기존 API/TLS fixture에 더해 지정 test cluster의 실제 CPU Job 정상 완료·취소·응답 유실 복구를 시험했다. [실제 기록과 미확정 예약](cpu-cluster-validation.md)을 함께 확인한다. GPU·멀티노드·운영 gate는 미완료다. 기반 commit은 `6c41598`, 이번 commit은 Git 이력에 있다.
+2026-09-17 / v0.9. 제품 저장소 `platform/`, Python3.12.10/Linux amd64. 관측 오류 격리와 미확정 사용량 조사 API/CLI를 구현하고 실제 v0.8 실패 DB를 upgrade했다. [조사 계약](observation-investigation.md)·[upgrade 증거](../evidence/investigations-upgrade-2026-09-17.json)·[내부 Credit 설계](credit-budget.md)를 확인한다. Credit 차감·금액 정정·운영 강제 반환은 미구현이다. 이번 기반 commit은 `5944dde`다. 이전 실제 CPU 시험은 [v0.8 기록](cpu-cluster-validation.md)에 보존했다. 이번에는 cluster에 접속하거나 작업을 실행하지 않았다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **90 passed, 2 dependency deprecation warnings, 85.95초** |
+| pytest 전체 | **100 passed, 2 dependency deprecation warnings, 101.91초** |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 73 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 58개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 80 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 64개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -81,6 +81,14 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 새 [agent 시험](../../tests/test_agent_transport.py) 10개와 기존 [프로세스 시험](../../tests/test_cli_http.py)의 독립 agent variant 1개를 추가했다. [migration 004](../../packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql), [agent journal](../../packages/agent/src/gpu_platform_agent/journal.py), [runtime routing](../../packages/server/src/gpu_platform/adapters/agent_runtime.py), [전송 계약](agent-transport-contract.md)이 구현 경계다. 추가 third-party 의존성 없이 기존 uv.lock을 보존했다.
 
 이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
+
+## v0.9 관측 오류·조사 증거
+
+[조사 시험](../../tests/test_investigations.py)10개를 추가했다. 잘못된 시각/수량/중복 allocation/예약 범위 초과에 attempt만 Unknown·원장 rollback, 다른 project 처리, 같은 오류 이력 폭증 방지, valid Stop 후 한 번 정산/Recovered, stale lease 쓰기 차단, snapshot decode 오류, 권한·ETag/멱등성·감사 실패 rollback·append-only/FK를 검증했다. 별도 API/CLI 프로세스에서 조사 list/show/open/review/events도 확인했다. 기존 [CPU 시험](../../tests/test_cpu_jobs.py)의 diagnostics mode 검증2개도 추가 확인했다. 마지막 진단 원인 초기화 수정 후 investigation/worker recovery/CPU 관련36개를 다시 실행해 모두 통과했다(26.82초).
+
+원래 개발 DB와 `.local/cpu-live` DB에서006 migration을 두 번 실행했다. 기존 workload/attempt/reservation/usage interval/ledger/principal/agent/audit의 row count+content digest,001~005 checksum을 대조해 모두 보존했다. 실제 실패의 조사 사건 `8fe0e082-b569-405f-ab75-210c03e258e9`를 backfill하고 API/CLI로 EvidenceUnavailable 검토를 기록했다. revision2/Open·Unknown250m/256Mi를 유지하고, 리뷰 전후 원장/할당/credential에 변화가 없음을 확인했다. 리뷰 감사1행만 추가됐다. [결과 JSON](../evidence/investigations-upgrade-2026-09-17.json)은 credential을 포함하지 않는다.
+
+Credit은 설계만 추가했다. 원본267행에 UR-02를 추가해268행/원본11 checksum을 검증한다. 사용자 별도 결제는 범위 밖이며 실제 자원별 단가/기간 배정량은 미정이다. 새로운 패키지 의존성은 없다. 두 DB와 임시 API는 모두 중지했다.
 
 ## v0.8 실제 CPU 통합
 

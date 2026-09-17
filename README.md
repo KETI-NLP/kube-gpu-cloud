@@ -1,12 +1,13 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송, 관측 오류 격리와 미확정 사용량 조사 API/CLI.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
 - quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 권한 계약: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
 - agent 계약: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
-- 이번 단계: [v0.8 실제 CPU 검증·후속 티켓](docs/design/cpu-cluster-validation.md) · [CPU Job 계약](docs/design/cpu-job-contract.md)
+- 이번 단계: [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
+- 실제 cluster 이력: [v0.8 CPU 검증](docs/design/cpu-cluster-validation.md) · [CPU Job 계약](docs/design/cpu-job-contract.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
 - 구현 증거와 요구사항별 남은 범위: [개발 검증 기록](docs/design/development-evidence.md)
 - 전체 설계: [문서 색인](docs/design/README.md)
@@ -145,3 +146,19 @@ pytest는 임시 PostgreSQL database/Unix socket과 loopback HTTP 서버를 만�
 `packages/server`의 module port/application과 DB/runtime adapter를 분리했다. `agent`는 서버/DB 라이브러리 없이 Python 표준 라이브러리의 HTTP·SQLite로 로컬 전송을 구현한다. `training-sdk`는 진행 값 타입만 있으며 실제 보고 전송은 후속이다. CPU adapter는 명시적인 Kubernetes HTTPS·CA 검증을 구현했다. 운영 신원·원격 agent public TLS와 GPU adapter는 아직 없다. CLI/client와 SDK는 각각 서버/Kubernetes 없이 독립 설치 검증했다.
 
 실제 테스트 클러스터 대상은 기존 합의한 test_cluster.yaml의 local context다. 첨부 kubeconfig는 저장소에 포함하지 않는다. 기본 KUBECONFIG를 자동 사용하지 않는다. 실제 설치·권한·GPU/시간 범위와 runtime 호환/종료 증거를 검증한 다음 Kubernetes adapter를 연결한다.
+
+## 미확정 사용량 조사와 Credit 설계
+
+잘못된 시각·수량·UID/예약 범위의 runtime 증거는 해당 attempt만 Unknown으로 보류하고 worker는 다음 명령을 처리한다. 조사 사건·검토 이력은 PostgreSQL에 남으며 전체 runtime 반환 증거가 확인돼야 Recovered가 된다. diagnostics에도 조사 정보와 실제 execution_mode가 포함된다.
+
+```bash
+.venv/bin/gpuctl investigation list PROJECT_ID
+.venv/bin/gpuctl investigation show WORKLOAD_ID
+.venv/bin/gpuctl investigation events WORKLOAD_ID
+.venv/bin/gpuctl --token-file .local/operator.token investigation open WORKLOAD_ID --reason "종료 증거 조사" --key investigation-open-001
+.venv/bin/gpuctl --token-file .local/operator.token investigation review WORKLOAD_ID --kind EvidenceUnavailable --reason "Pod 종료 시각 유실" --revision 1 --key investigation-review-001
+```
+
+위 ID는 실제 접근 가능한 project/Unknown workload 값으로 바꾼다. review revision은 show 결과를 사용한다. 자료를 남기는 RecordEvidence에는 `--evidence-ref`와 `--evidence-sha256`도 필요하다. review는 quota 반환·종료 시각 확정·원장 정정이 아니다. 운영자 권한·현재 객체 접근·멱등성·If-Match를 검사한다. 기존 DB는 API/worker 중지 후 init의006 migration을 적용한다.
+
+[Credit 설계](docs/design/credit-budget.md)는 사용자 요청에 따라 **내부 사용 예산**으로 확정했다. 자원별 차감률, 사용자·팀·project 기간 한도, 원자 예산 예약과 실제 사용 정산, 미확정 예약 보존을 정의한다. 아직 지급·차감 기능은 구현하지 않았으며 `credit_budget=false`, `period_budget=false`, `manual_accounting_adjustments=false`다. 다음 구현은 CR-01 가격·데이터 모델부터 진행한다.

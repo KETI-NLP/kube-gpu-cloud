@@ -1,6 +1,6 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
-2026-09-16 / 기준: 인계 05 v0.6·06·10. FR 92, NFR 18, AT 56, EX 60, AR 24, RV 16 = **266개 ID**를 개별 행으로 연결했다. 후속 사용자 요청 UR-01은 별도 추가하여 현재 추적 대상은 267개다(AC는 UR-01의 세부 시험이며 원본 AT 개수에 합산하지 않음). 원래 이름·우선순위·수용 조건은 원본을 보존한다. v0.3에서 첫 로컬 슬라이스를 구현·시험했다. **전체 요구사항의 완료 판정은 아직 없다.** 기존 표의 tests/acceptance 경로는 예정 경로이며 실제 코드·시험·부분 증거는 [개발 검증 기록](development-evidence.md)의 연결표를 따른다. 설계 배정 완료와 요구 충족 완료를 구분한다.
+2026-09-16 / 기준: 인계 05 v0.6·06·10. FR 92, NFR 18, AT 56, EX 60, AR 24, RV 16 = **266개 ID**를 개별 행으로 연결했다. 후속 사용자 요청 UR-01·UR-02를 별도 추가하여 현재 추적 대상은 268개다(AC는 UR-01의 세부 시험이며 원본 AT 개수에 합산하지 않음). 원래 이름·우선순위·수용 조건은 원본을 보존한다. v0.3에서 첫 로컬 슬라이스를 구현·시험했다. **전체 요구사항의 완료 판정은 아직 없다.** 기존 표의 tests/acceptance 경로는 예정 경로이며 실제 코드·시험·부분 증거는 [개발 검증 기록](development-evidence.md)의 연결표를 따른다. 설계 배정 완료와 요구 충족 완료를 구분한다.
 
 원문: [05 요구](../handoff/gpu-cluster-research/05-integrated-requirements.md), [06 AR/RV](../handoff/gpu-cluster-research/06-requirements-completeness-review.md), [10 WP](../handoff/gpu-cluster-research/10-requirements-implementation-map.md). 티켓·의존성·담당 역할은 [구현 계획](implementation-plan.md). 실제 담당자는 미배정.
 
@@ -27,7 +27,7 @@ v0.8의 T-07/08/09 및 FR-03/07/14/15/34·AT-01/05/08/13 부분 증거는 [실�
 | FR-13 | 단편화를 줄이는 배치 | P1 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | 개별 수용 기준; `tests/acceptance/fr_13.py` |
 | FR-14 | 작업별 최대 실행시간 | P0 | WP-11 / T-09 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-05·AT-08; `tests/acceptance/fr_14.py` |
 | FR-15 | 자원시간 사용량 기록 | P0 | WP-11 / T-09 | M1~M3; [policy-and-accounting.md](policy-and-accounting.md) | AT-05·AT-11·AT-34·AT-50·AT-56; `tests/acceptance/fr_15.py` |
-| FR-16 | 기간별 예산 hard limit | P1 | WP-11 / X-02 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-11; `tests/acceptance/fr_16.py` |
+| FR-16 | 기간별 예산 hard limit | P1 | WP-11 / X-02·CR-01~05 | 후속 핵심 구현 / UR-02에 따라 앞당김; [policy-and-accounting.md](policy-and-accounting.md) | AT-11; `tests/acceptance/fr_16.py` |
 | FR-17 | 사용량·비용 귀속 화면 | P1 | WP-11 / X-02 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-11·AT-50; `tests/acceptance/fr_17.py` |
 | FR-18 | 시간 예약과 미사용 반환 | P2 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-15; `tests/acceptance/fr_18.py` |
 | FR-19 | 예약을 고려한 backfill | P2 | WP-04 / X-01 | M6 / 초기 필수이면 재배정; [policy-and-accounting.md](policy-and-accounting.md) | AT-15; `tests/acceptance/fr_19.py` |
@@ -312,11 +312,12 @@ AT-01~10·12~13·16~21의 P0 부분은 초기 출시 필수다. AT-01 예외 P1,
 
 후속 PR마다 해당 행에 구현 commit/code 링크, 실제 시험 경로, 실행 환경과 run evidence, 실패/미검증 이유를 추가한다. 전 ID 개수 일치만으로 내용/수용 시험 통과를 증명하지 않는다. 요구 하향/삭제·새 기능은 ADR과 사용자 범위 결정을 함께 기록한다. 원본 handoff의 미착수 표는 이력이며 새 상태의 근거는 이 문서와 status.md다.
 
-## 사용자 후속 요구 UR-01 — 원본 인계 이후 추가
+## 사용자 후속 요구 UR-01·UR-02 — 원본 인계 이후 추가
 
 | ID | 요구·근거 | 설계·책임 | 단계/예정 시험 | 상태 |
 |---|---|---|---|---|
 | UR-01 | 사용자별 클러스터 접근 제한 및 kube_config.yaml 발급·만료·회수. test_cluster.yaml 제공과 함께 사용자 제안 | [cluster-access](cluster-access.md), ADR-005; WP-03·04·07·15·18 / R-07 | M3 기본 gateway/CLI, 직접 native는 후속 검증; AC-01~08, `tests/security/test_cluster_access.py` | 설계 반영; 구현·발급·시험 미착수 |
+| UR-02 | 자원별 Credit 차감과 사용자·팀·프로젝트별 차등 기간 예산; 사용자가 내부 사용 예산으로 확정 | [credit-budget](credit-budget.md), ADR-008; FR-07·14·15·16 / CR-01~05 | T-08d 조사 기반 다음 가격·예산 API·원자 hold/정산·Unknown 정정; AT-02·05·11·50·56 | 설계 반영; Credit 기능 구현은 후속 |
 
 FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한다. 기본 P0 출시 gate R-06은 R-07도 포함한다. 기존 92개 FR/56개 AT 원본을 재번호하거나 수정하지 않는다. 지정 테스트 환경의 준비 상태는 environment 마지막 절을 기준으로 하고 원래 기본 context 관측을 혼용하지 않는다.
 

@@ -13,6 +13,7 @@ from psycopg_pool import ConnectionPool
 from gpu_platform.adapters.postgres.accounting import Accounting
 from gpu_platform.adapters.postgres.agents import Agents
 from gpu_platform.adapters.postgres.identity import Identity
+from gpu_platform.adapters.postgres.investigations import Investigations
 from gpu_platform.adapters.postgres.policy import Policy
 from gpu_platform.adapters.postgres.repositories import Operations, Workloads
 from gpu_platform.domain.models import Problem
@@ -68,6 +69,7 @@ class PgUnitOfWork:
         self.accounting = Accounting(self.conn)
         self.policy = Policy(self.conn)
         self.agents = Agents(self.conn)
+        self.investigations = Investigations(self.conn)
         return self
 
     def commit(self):
