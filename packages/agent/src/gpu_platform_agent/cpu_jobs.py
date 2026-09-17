@@ -5,22 +5,25 @@ from urllib.parse import urlencode
 
 from gpu_platform_agent.journal import ProtocolError, digest, iso, milliseconds
 from gpu_platform_agent.kubernetes_http import CpuConfig, KubernetesAPI, KubernetesError
+from gpu_platform_agent.quantities import same_resources
 
 LABEL = "gpu-platform.dev/attempt"
 HASH = "gpu-platform.dev/spec-hash"
 FINALIZER = "gpu-platform.dev/terminal-evidence"
 
 
-def subset(expected, actual):
+def subset(expected, actual, path=()):
+    if len(path) >= 2 and path[-2] == "resources" and path[-1] in {"requests", "limits"}:
+        return same_resources(expected, actual)
     if isinstance(expected, dict):
         return isinstance(actual, dict) and all(
-            k in actual and subset(v, actual[k]) for k, v in expected.items()
+            k in actual and subset(v, actual[k], (*path, k)) for k, v in expected.items()
         )
     if isinstance(expected, list):
         return (
             isinstance(actual, list)
             and len(expected) == len(actual)
-            and all(subset(e, a) for e, a in zip(expected, actual, strict=True))
+            and all(subset(e, a, (*path, "[]")) for e, a in zip(expected, actual, strict=True))
         )
     return expected == actual
 
@@ -34,6 +37,10 @@ class CpuJobs:
     command = "import time; print('cpu-smoke', flush=True); time.sleep(20)"
 
     def __init__(self, api: KubernetesAPI, config: CpuConfig):
+        if self.runtime != "kubernetes-gpu-experimental" and config.values.get(
+            "gpu_smoke_hold_seconds", 0
+        ):
+            raise ProtocolError("GPU smoke hold is not a CPU profile option")
         self.api, self.config = api, config
         self.jobs = f"/apis/batch/v1/namespaces/{config['namespace']}/jobs"
         self.pods = f"/api/v1/namespaces/{config['namespace']}/pods"

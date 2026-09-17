@@ -1,6 +1,18 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.14. 기반174e7be. [독립 증거 복구·회계 대조·GPU 기반 계약](release-recovery-and-gpu-contract.md)과 [전체 현황](development-progress.md)을 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+2026-09-17 / v0.15. 기반6dfadbe. 최신 실제 검증은 [GPU 보고서](gpu-cluster-validation.md)를 따른다. [독립 증거 복구·회계 대조·GPU 기반 계약](release-recovery-and-gpu-contract.md)과 [전체 현황](development-progress.md)을 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+
+## v0.15 실제 GPU 통합과 회귀
+
+- 전체 **239 passed, 경고2개,287.49초**. Quantity 동등표기·초과/추가 장치 거절·기존 security 비교 유지, hold0/20 strict검사·CPU거절·hash/journal 고정 등23개를 추가했다.
+- ruff116파일, mypy87 source(check_untyped_defs), OpenAPI 일치, 원본11 checksum/요구268행/문서 링크,6개 workspace wheel offline build 통과. 기존 의존성/uv.lock 변경 없음.
+- 지정 workstation1/TITAN RTX에서8 GPU Job(최초 결함 복구와 주입 전제 오류 재개 포함), 합계53,000GPU-ms/53,000μC. 별도 API/worker/CLI/agent OS 프로세스, 실제 POST 뒤 agent os._exit(73), UID조건 Pod DELETE, 독립 observer 프로세스·서명·별도 관리자 승인을 검증했다.
+- 최초 CUDA는성공했으나 `1000m/2048Mi`와 `1/2Gi` 문자열 비교 때문에 agent가 증거를 거절했다. 정확한 유리수 Quantity 비교로 수정했고 기존 Job/저널을 보존해 재처리했다. 시작창 만료 Cancelled로 정산한 이력을 숨기지 않았다.
+- 빠른 취소는컨테이너자연완료와 경합하여 별도의20초 대기 profile로 실행 중 취소exit137을 검증했다. 플랫폼Running/PodPending 차이로 첫 실패 주입은미실행이며 기존 Job을 정상 정산한 뒤 새 Pod에서 실제Failed 시험을 통과했다.
+- execution/observer RBAC24검사와 actualSecrets403, GPU2 quota/privileged PSA server dry-run403. NetworkPolicy data-plane은미검증이다.
+- 두 namespace/26개 준비 자원·모든 Job/Pod 정리,4개 SA 인증200→401, 해당 로컬 token·서명 개인키 삭제. 실제GPU image cache는 유지한다. 두 새DB/저널을 보존하고 모든 로컬프로세스를 중지했다. 과거두DB/Unknown 예약을 변경하지 않았다.
+
+[실제 GPU 증거 JSON](../evidence/gpu-cluster-2026-09-17.json)과 [재현 harness](../../scripts/validate_gpu_live.py)를 제공한다. pytest는 GPU를 실행하지 않으며 실제 cluster 시험은 명시적 별도 경로다. 다음 G-02 입력·수용 기준은 [인계](status.md)에 기록한다.
 
 ## v0.14 연결 구현 검증
 

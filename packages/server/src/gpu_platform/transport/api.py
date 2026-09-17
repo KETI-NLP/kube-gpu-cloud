@@ -228,7 +228,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
             "credit_corrections": True,
             "signed_release_recovery": True,
             "accounting_reconciliation": True,
-            "gpu_job_adapter": "experimental-fixture-tested",
+            "gpu_job_adapter": "experimental-single-gpu-smoke-tested",
         }
 
     @app.get("/api/v1/projects")

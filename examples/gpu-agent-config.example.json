@@ -8,5 +8,6 @@
   "namespace_uid": "REPLACE_AFTER_BOOTSTRAP",
   "node_name": "workstation1",
   "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
-  "image": "REPLACE_WITH_VERIFIED_PYTORCH_CUDA_IMAGE_AT_SHA256_DIGEST"
+  "image": "REPLACE_WITH_VERIFIED_PYTORCH_CUDA_IMAGE_AT_SHA256_DIGEST",
+  "gpu_smoke_hold_seconds": 0
 }

@@ -338,3 +338,8 @@ FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한
 ## v0.14 구현 증거 추가
 
 원본268행 ID를 보존한다. CR-04b의 보존된 종료 증거 복구, quota/Credit 대조, 단일 GPU smoke adapter의 구현/검증/미완료 경계는 [연결 계약](release-recovery-and-gpu-contract.md), [전체 현황](development-progress.md), [실행 검증 기록](development-evidence.md)을 따른다. 실제 GPU·멀티노드·ETA·추론·제한 kubeconfig 수용 판정은 상향하지 않는다.
+
+
+## v0.15 실제 GPU 증거 추가
+
+원본268행을 유지한다. T-08c의 단일 GPU 실행과 Credit/독립 반환 복구의 제한된 실제 증거를 [GPU 검증 보고서](gpu-cluster-validation.md)에 추가했다. 양쪽 node를 사용하는 실제 학습, ETA/추론/제한 kubeconfig, node partition/운영 gate의 수용 판정은 그대로 미완료다.

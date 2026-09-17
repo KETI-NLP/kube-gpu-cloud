@@ -1,0 +1,1409 @@
+{
+  "version": "v0.15",
+  "base_commit": "6dfadbe",
+  "generated_at": "2026-09-17T09:03:11.756606+00:00",
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "execution_node": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "architecture": "amd64",
+    "kubelet": "v1.35.5+rke2r2",
+    "gpu_product": "NVIDIA-TITAN-RTX",
+    "node_driver_label": "610.43.02",
+    "preflight_at": "2026-09-17T08:44:05.654999+00:00"
+  },
+  "image": {
+    "repository": "pytorch/pytorch",
+    "source_tag": "2.5.1-cuda12.4-cudnn9-runtime",
+    "image": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+    "architecture": "amd64",
+    "os": "linux",
+    "compressed_bytes": 3337937647,
+    "manifest_verified_sha256": "c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755"
+  },
+  "scenarios": [
+    {
+      "run_directory": ".local/gpu-live-v015",
+      "scenario": "cancel",
+      "workload_id": "083f0717-a3f8-4ac1-8233-be8f90d039aa",
+      "attempt_id": "4f96b392-09ef-4a0b-a69a-b758a4f16f5f",
+      "job_uid": "322d7a49-6a77-4917-ae50-1edcde77bb21",
+      "started_at": "2026-09-17T08:53:41.166527+00:00",
+      "finished_at": "2026-09-17T08:53:53.371392+00:00",
+      "transitions": [
+        "Queued",
+        "Preparing",
+        "Running",
+        "Stopping",
+        "Finished"
+      ],
+      "outcome": "Cancelled",
+      "stop_reason": "Cancelled",
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "3000",
+      "cpu_millicore_ms": "3000000",
+      "memory_byte_ms": "6442450944000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "3000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "3000",
+          "cpu_millicore_ms": "3000000",
+          "memory_byte_ms": "6442450944000",
+          "segment_start": "2026-09-17 17:53:44+09:00",
+          "segment_end": "2026-09-17 17:53:47+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-4f96b392-09ef-4a0b-a69a-b758a4f16f5f-5gwj9",
+          "uid": "d26ed8c7-21a5-49de-8c3b-fb3626dccb01",
+          "phase": "Succeeded",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-09-17T08:53:45Z",
+                "finishedAt": "2026-09-17T08:53:47Z",
+                "containerID": "containerd://47c92e79af1210eb0273943513b6a482a8cd45ebe65507b7f24e8707b25500db"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://47c92e79af1210eb0273943513b6a482a8cd45ebe65507b7f24e8707b25500db",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "d26ed8c7-21a5-49de-8c3b-fb3626dccb01",
+          "text": "{'profile': 'gpu-smoke', 'cuda': '12.4', 'device': 'NVIDIA TITAN RTX', 'sum': 8575959040.0}\n"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T17:53:52.385251+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 6,
+      "raw_evidence_sha256": "cfcfa6465a9fcbcccf5a8f36e148821afd357f1b5a3a80a9a7c9333687e8642d",
+      "note": "Cancellation raced with natural completion; container exit0. Active interruption tested separately with hold20s."
+    },
+    {
+      "run_directory": ".local/gpu-live-v015",
+      "scenario": "lost-create",
+      "workload_id": "7f8d0697-1afa-4f79-831b-a1d581f10d1f",
+      "attempt_id": "4fb23eae-8bdb-44a4-85d9-e2540569564c",
+      "job_uid": "40ac1318-049d-4cf4-aae5-323b12235e64",
+      "started_at": "2026-09-17T08:53:58.720216+00:00",
+      "finished_at": "2026-09-17T08:54:11.410843+00:00",
+      "transitions": [
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "outcome": "Succeeded",
+      "stop_reason": null,
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "3000",
+      "cpu_millicore_ms": "3000000",
+      "memory_byte_ms": "6442450944000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "3000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "3000",
+          "cpu_millicore_ms": "3000000",
+          "memory_byte_ms": "6442450944000",
+          "segment_start": "2026-09-17 17:54:01+09:00",
+          "segment_end": "2026-09-17 17:54:04+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-4fb23eae-8bdb-44a4-85d9-e2540569564c-qxfxb",
+          "uid": "467c7b9c-3320-421f-9af0-514e5bf9d8e7",
+          "phase": "Succeeded",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-09-17T08:54:02Z",
+                "finishedAt": "2026-09-17T08:54:04Z",
+                "containerID": "containerd://7d1ddb8b1c8178c2135bd1b83571631519a9ee7df34ef894e8e52617bd959b85"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://7d1ddb8b1c8178c2135bd1b83571631519a9ee7df34ef894e8e52617bd959b85",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "467c7b9c-3320-421f-9af0-514e5bf9d8e7",
+          "text": "{'profile': 'gpu-smoke', 'cuda': '12.4', 'device': 'NVIDIA TITAN RTX', 'sum': 8575959040.0}\n"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T17:54:10.564136+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 7,
+      "raw_evidence_sha256": "0fe59af23e72f90be4f407d4328cf36d20c2a9e27f2ac070c6aa8902d757d4c1",
+      "process_crash_after_create": {
+        "uid": "40ac1318-049d-4cf4-aae5-323b12235e64",
+        "at": "2026-09-17T08:54:01.687824+00:00"
+      },
+      "worker_restarted": true
+    },
+    {
+      "run_directory": ".local/gpu-live-v015",
+      "scenario": "normal-confirmed",
+      "workload_id": "e8a5d96b-9faf-4c1c-894d-9255f784c4ba",
+      "attempt_id": "da89c89a-613f-490c-85bf-c20a94154ba0",
+      "job_uid": "8f13fa88-f2a0-4491-b2f5-7a3d6f7dd823",
+      "started_at": "2026-09-17T08:53:22.485752+00:00",
+      "finished_at": "2026-09-17T08:53:36.688892+00:00",
+      "transitions": [
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "outcome": "Succeeded",
+      "stop_reason": null,
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "3000",
+      "cpu_millicore_ms": "3000000",
+      "memory_byte_ms": "6442450944000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "3000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "3000",
+          "cpu_millicore_ms": "3000000",
+          "memory_byte_ms": "6442450944000",
+          "segment_start": "2026-09-17 17:53:26+09:00",
+          "segment_end": "2026-09-17 17:53:29+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-da89c89a-613f-490c-85bf-c20a94154ba0-gbphs",
+          "uid": "40bc5c97-3b75-43a3-b35c-41651a76f105",
+          "phase": "Succeeded",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-09-17T08:53:27Z",
+                "finishedAt": "2026-09-17T08:53:29Z",
+                "containerID": "containerd://92f811392a36066f8653fad3212aab690356aad228790abcc429a54a9422e6dd"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://92f811392a36066f8653fad3212aab690356aad228790abcc429a54a9422e6dd",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "40bc5c97-3b75-43a3-b35c-41651a76f105",
+          "text": "{'profile': 'gpu-smoke', 'cuda': '12.4', 'device': 'NVIDIA TITAN RTX', 'sum': 8575959040.0}\n"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T17:53:35.725245+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 7,
+      "raw_evidence_sha256": "b3b1846f1d37692ebc80339ae6e2229b2e327fc11f0622f4508809c9844aa056"
+    },
+    {
+      "run_directory": ".local/gpu-live-v015",
+      "scenario": "normal",
+      "workload_id": "13e65e98-cfa7-4fe9-a878-026a6b9881c4",
+      "attempt_id": "f4d6ddfe-90a7-4fec-800b-893b75472c7f",
+      "job_uid": "d3286e3f-af77-4000-8957-036812d1227a",
+      "started_at": "2026-09-17T08:49:55.724863+00:00",
+      "finished_at": "2026-09-17T08:53:01.622129+00:00",
+      "transitions": [
+        "Preparing",
+        "Stopping",
+        "Finished"
+      ],
+      "outcome": "Cancelled",
+      "stop_reason": "StartWindowExpired",
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "2000",
+      "cpu_millicore_ms": "2000000",
+      "memory_byte_ms": "4294967296000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "2000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "2000",
+          "cpu_millicore_ms": "2000000",
+          "memory_byte_ms": "4294967296000",
+          "segment_start": "2026-09-17 17:50:00+09:00",
+          "segment_end": "2026-09-17 17:50:02+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-f4d6ddfe-90a7-4fec-800b-893b75472c7f-s8s5n",
+          "uid": "c39c642c-c861-4589-9f65-d842e47b0b8b",
+          "phase": "Succeeded",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-09-17T08:50:00Z",
+                "finishedAt": "2026-09-17T08:50:02Z",
+                "containerID": "containerd://737c6fd3e54a589022f4dc44cd522ebe0bfaca18d895dc7ea0cdaf5f30825c56"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://737c6fd3e54a589022f4dc44cd522ebe0bfaca18d895dc7ea0cdaf5f30825c56",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "c39c642c-c861-4589-9f65-d842e47b0b8b",
+          "text": "{'profile': 'gpu-smoke', 'cuda': '12.4', 'device': 'NVIDIA TITAN RTX', 'sum': 8575959040.0}\n"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T17:53:00.582279+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 3,
+      "raw_evidence_sha256": "a87cc967b1ff5125dfa70d45a632dfbfdff929b5fa2cadae920772b6a2debf72",
+      "resumes": [
+        {
+          "at": "2026-09-17T08:52:55.361915+00:00",
+          "reason": "resource normalization fix; original intent retained"
+        }
+      ],
+      "note": "First GPU completed before agent normalization fix; recovered after start window expiry as Cancelled, not a fresh normal pass."
+    },
+    {
+      "run_directory": ".local/gpu-live-v015",
+      "scenario": "recovery",
+      "workload_id": "0057fdfb-4ee8-4f5b-a639-7a4e328d3d68",
+      "attempt_id": "baa6dfa8-60c0-4f71-b385-25208a3ecdc4",
+      "job_uid": "a50cb08e-0879-40c0-9bac-0a6cb48b42cd",
+      "started_at": "2026-09-17T08:54:39.785008+00:00",
+      "finished_at": "2026-09-17T08:54:52.921185+00:00",
+      "transitions": [
+        "Preparing",
+        "Running"
+      ],
+      "outcome": "Cancelled",
+      "stop_reason": "Cancelled",
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "3000",
+      "cpu_millicore_ms": "3000000",
+      "memory_byte_ms": "6442450944000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "3000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "3000",
+          "cpu_millicore_ms": "3000000",
+          "memory_byte_ms": "6442450944000",
+          "segment_start": "2026-09-17 17:54:42+09:00",
+          "segment_end": "2026-09-17 17:54:45+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-baa6dfa8-60c0-4f71-b385-25208a3ecdc4-qhrbn",
+          "uid": "fad60c7d-f037-423f-9dba-737700dd4a60",
+          "phase": "Succeeded",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-09-17T08:54:43Z",
+                "finishedAt": "2026-09-17T08:54:45Z",
+                "containerID": "containerd://7b5e8867f87a83166fe88e30840929314e34b1d048eb9945ffc89628ef0f04d4"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://7b5e8867f87a83166fe88e30840929314e34b1d048eb9945ffc89628ef0f04d4",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "fad60c7d-f037-423f-9dba-737700dd4a60",
+          "text": "{'profile': 'gpu-smoke', 'cuda': '12.4', 'device': 'NVIDIA TITAN RTX', 'sum': 8575959040.0}\n"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T17:54:51.270172+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 2,
+      "raw_evidence_sha256": "328fff4487ce14148196ae2723f30395162a1e2eb52d80480a29ff0e83a824d2",
+      "recovery": {
+        "case_before": {
+          "id": "7e5ce6e1-3a9e-4b7d-b029-ca66ca8abe1b",
+          "tenant_id": "11111111-1111-4111-8111-111111111110",
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "workload_id": "0057fdfb-4ee8-4f5b-a639-7a4e328d3d68",
+          "attempt_id": "baa6dfa8-60c0-4f71-b385-25208a3ecdc4",
+          "state": "Open",
+          "error_code": "RuntimeObservationUnavailable",
+          "revision": 1,
+          "opened_at": "2026-09-17T17:54:45.762551+09:00",
+          "updated_at": "2026-09-17T17:54:45.762551+09:00"
+        },
+        "balance_before": {
+          "project_id": "11111111-1111-4111-8111-111111111111",
+          "scope": "project",
+          "account_id": "c6e81e74-f909-44d3-8b99-e6339590e90e",
+          "revision": 1,
+          "period_start": "2026-09-01T00:00:00Z",
+          "period_end": "2026-10-01T00:00:00Z",
+          "granted_microcredits": "1000000",
+          "charged_microcredits": "11000",
+          "unreserved_net_microcredits": "989000",
+          "available_microcredits": null,
+          "held_microcredits": "87000",
+          "provisional_microcredits": "3000",
+          "exposure_blocked": true,
+          "exposure_as_of": "2026-09-17T17:54:45.000402+09:00",
+          "debt_microcredits": "0",
+          "prior_debt_microcredits": "0",
+          "unpriced_segments": 0,
+          "open_intervals": 1,
+          "enforced": true,
+          "as_of": "2026-09-17T17:54:47.970867+09:00"
+        },
+        "challenge_id": "7377bd0f-f287-4906-9e2e-4700715dcfde",
+        "issuer_id": "b2db1b6a-41b0-44a5-b003-5762540c14b1",
+        "requester_id": "11111111-1111-4111-8111-111111111115",
+        "decider_id": "11111111-1111-4111-8111-111111111113",
+        "decision": "Approved",
+        "revision": 3,
+        "evidence": {
+          "body": {
+            "allocations": [
+              {
+                "cpu": 1000,
+                "ended_at": "2026-09-17T08:54:45.000+00:00",
+                "gpu": 1,
+                "id": "fad60c7d-f037-423f-9dba-737700dd4a60",
+                "memory": 2147483648,
+                "started_at": "2026-09-17T08:54:42.000+00:00"
+              }
+            ],
+            "challenge_hash": "459872ead08925b7d399910eb0018456abecba8f4b2f12e3d6ad05129dd13c57",
+            "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+            "job_uid": "a50cb08e-0879-40c0-9bac-0a6cb48b42cd",
+            "namespace_uid": "e6277bc6-901b-4e13-bf99-35c90a4c9cb7",
+            "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+            "observed_at": "2026-09-17T08:54:48.856+00:00",
+            "reason": "Independent terminal Job and complete Pod evidence",
+            "schema_version": 1,
+            "snapshot_sha256": "7c30bc001229f0ae10a5d6a36e07798d806e35478d9ce88bef0fdfd080eb818a",
+            "terminal_job": true
+          },
+          "reason": "Independent observer evidence",
+          "signature": "7a7254f0d856de895c271e0c554a728a7c748be346b8a5e264d906fe96f0ed133beb49b46313b1190468133a809da1127070daab11f2eada3d8dbd802eb3f201"
+        },
+        "snapshot_file_sha256": "ab91b68f546caf756c868b8107087c0c2cfa71a32ef3c37ec83e09f620c4e1b0"
+      }
+    },
+    {
+      "run_directory": ".local/gpu-hold-v015",
+      "scenario": "cancel",
+      "workload_id": "dc41cd46-7d78-4c82-94c2-d0f01eab9e12",
+      "attempt_id": "2f83a14e-1243-4524-9236-d9ea0a37afe0",
+      "job_uid": "fe959493-fa37-42ae-9739-5f060855a69b",
+      "started_at": "2026-09-17T08:59:00.962723+00:00",
+      "finished_at": "2026-09-17T08:59:20.705993+00:00",
+      "transitions": [
+        "Preparing",
+        "Running",
+        "Stopping",
+        "Finished"
+      ],
+      "outcome": "Cancelled",
+      "stop_reason": "Cancelled",
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "10000",
+      "cpu_millicore_ms": "10000000",
+      "memory_byte_ms": "21474836480000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "10000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "10000",
+          "cpu_millicore_ms": "10000000",
+          "memory_byte_ms": "21474836480000",
+          "segment_start": "2026-09-17 17:59:04+09:00",
+          "segment_end": "2026-09-17 17:59:14+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-2f83a14e-1243-4524-9236-d9ea0a37afe0-sgv7f",
+          "uid": "d74a786a-dc00-4d6b-94b7-a8141d735c78",
+          "phase": "Failed",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "Error",
+                "startedAt": "2026-09-17T08:59:05Z",
+                "finishedAt": "2026-09-17T08:59:14Z",
+                "containerID": "containerd://e9125bfd6dac94fb305897f909f52cab73974f32651f4147720c85b8a766b373"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://e9125bfd6dac94fb305897f909f52cab73974f32651f4147720c85b8a766b373",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "d74a786a-dc00-4d6b-94b7-a8141d735c78",
+          "text": "unable to retrieve container logs for containerd://e9125bfd6dac94fb305897f909f52cab73974f32651f4147720c85b8a766b373"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T17:59:19.745631+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 8,
+      "raw_evidence_sha256": "5841c142d871389f16d80b3ab08ea794c0a5b9fb4c3776097ec497873ecb918a"
+    },
+    {
+      "run_directory": ".local/gpu-hold-v015",
+      "scenario": "failed-pod",
+      "workload_id": "3ce139bb-e451-4a5a-bcbc-a7152e4350ca",
+      "attempt_id": "e293993f-e999-4d75-b388-800ce754884d",
+      "job_uid": "9e12adb7-0051-4097-ad04-875c9495f990",
+      "started_at": "2026-09-17T08:59:53.233468+00:00",
+      "finished_at": "2026-09-17T09:00:49.711321+00:00",
+      "transitions": [
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "outcome": "Succeeded",
+      "stop_reason": null,
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "23000",
+      "cpu_millicore_ms": "23000000",
+      "memory_byte_ms": "49392123904000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "23000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "23000",
+          "cpu_millicore_ms": "23000000",
+          "memory_byte_ms": "49392123904000",
+          "segment_start": "2026-09-17 17:59:56+09:00",
+          "segment_end": "2026-09-17 18:00:19+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-e293993f-e999-4d75-b388-800ce754884d-vwvqh",
+          "uid": "3571832b-8248-4622-92a9-bfaf52cb137f",
+          "phase": "Succeeded",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-09-17T08:59:57Z",
+                "finishedAt": "2026-09-17T09:00:19Z",
+                "containerID": "containerd://e3ee0cb0715a4554605a0db75b8da589a7fb896ffe4f714d7d65ce19e294f000"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://e3ee0cb0715a4554605a0db75b8da589a7fb896ffe4f714d7d65ce19e294f000",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "3571832b-8248-4622-92a9-bfaf52cb137f",
+          "text": "{'profile': 'gpu-smoke', 'cuda': '12.4', 'device': 'NVIDIA TITAN RTX', 'sum': 8575959040.0}\n"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T18:00:48.705891+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 3,
+      "raw_evidence_sha256": "b83b441c1e95c037565b038cf82cf78d935afd3d27f9a2100e7f3281cc4e8c54",
+      "fault": null,
+      "resumes": [
+        {
+          "at": "2026-09-17T09:00:46.153332+00:00",
+          "reason": "resource normalization fix; original intent retained"
+        }
+      ],
+      "note": "Initial injection precondition saw Pending despite platform Running; no fault was injected. Resumed original Job to successful completion, not a failure test pass."
+    },
+    {
+      "run_directory": ".local/gpu-hold-v015",
+      "scenario": "failed-pod-retry",
+      "workload_id": "7763e2a2-a87a-49a2-b59f-3dd2eda7b7c3",
+      "attempt_id": "019ffab8-c45e-47a3-807e-e451bb67e57b",
+      "job_uid": "e0b16685-95d7-464b-a955-222aa6085be2",
+      "started_at": "2026-09-17T09:01:34.603480+00:00",
+      "finished_at": "2026-09-17T09:01:48.061697+00:00",
+      "transitions": [
+        "Queued",
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "outcome": "Failed",
+      "stop_reason": null,
+      "release_state": "ReleaseVerified",
+      "gpu_ms": "6000",
+      "cpu_millicore_ms": "6000000",
+      "memory_byte_ms": "12884901888000",
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "90000",
+        "finalized_microcredits": "6000",
+        "unconsumed_microcredits": "0",
+        "provisional_microcredits": "0"
+      },
+      "ledger": [
+        {
+          "gpu_ms": "6000",
+          "cpu_millicore_ms": "6000000",
+          "memory_byte_ms": "12884901888000",
+          "segment_start": "2026-09-17 18:01:37+09:00",
+          "segment_end": "2026-09-17 18:01:43+09:00"
+        }
+      ],
+      "pods": [
+        {
+          "name": "gp-019ffab8-c45e-47a3-807e-e451bb67e57b-d9xg8",
+          "uid": "7e3a95e7-2f42-4dc8-bfee-998f5e830c08",
+          "phase": "Failed",
+          "container": {
+            "name": "gpu",
+            "state": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "Error",
+                "startedAt": "2026-09-17T09:01:38Z",
+                "finishedAt": "2026-09-17T09:01:43Z",
+                "containerID": "containerd://6f10817f4786c356bf4a1f726fb58918738b596dfd89c6bbe389fba967ca601c"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:946241f40f56c5ac17b12be451a9ff6bf7163acaac37d1f15bbc7404f4394e57",
+            "imageID": "docker.io/pytorch/pytorch@sha256:c8268a92a69bd500f8be0e665b2630ee006dadaf7bfbc24249141b15ff622755",
+            "containerID": "containerd://6f10817f4786c356bf4a1f726fb58918738b596dfd89c6bbe389fba967ca601c",
+            "started": false,
+            "allocatedResources": {
+              "cpu": "1",
+              "memory": "2Gi",
+              "nvidia.com/gpu": "1"
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "user": {
+              "linux": {
+                "uid": 65532,
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  44,
+                  993
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "logs": [
+        {
+          "pod_uid": "7e3a95e7-2f42-4dc8-bfee-998f5e830c08",
+          "available": false,
+          "text": "unable to retrieve container logs for containerd://6f10817f4786c356bf4a1f726fb58918738b596dfd89c6bbe389fba967ca601c"
+        }
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T18:01:47.553369+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "agent_process_starts": 7,
+      "raw_evidence_sha256": "2100b2622864cdedf71a161dd87c0dbc39caab253ba3cb7aecae5431f9ce622a",
+      "fault": {
+        "pod_uid": "7e3a95e7-2f42-4dc8-bfee-998f5e830c08",
+        "job_uid": "e0b16685-95d7-464b-a955-222aa6085be2",
+        "injection": "UID-bound Pod DELETE with grace 1s; no platform cancellation"
+      }
+    }
+  ],
+  "namespaces": [
+    {
+      "run_directory": ".local/gpu-live-v015",
+      "cleanup": {
+        "started_at": "2026-09-17T08:57:12.091841+00:00",
+        "jobs_before": 0,
+        "pods_before": 0,
+        "deleted": [
+          {
+            "kind": "RoleBinding",
+            "name": "recovery-observer",
+            "uid": "c300f420-f933-48fe-a681-c981c32803c4"
+          },
+          {
+            "kind": "Role",
+            "name": "recovery-observer",
+            "uid": "edafb365-f962-483b-9bd5-dd78f70f00d2"
+          },
+          {
+            "kind": "ServiceAccount",
+            "name": "recovery-observer",
+            "uid": "60fff7f2-314f-48f9-8cb0-80f7c5596567"
+          },
+          {
+            "kind": "NetworkPolicy",
+            "name": "default-deny",
+            "uid": "7b7b8596-aae1-4c3b-a974-bf92c4074cca"
+          },
+          {
+            "kind": "LimitRange",
+            "name": "gpu-smoke",
+            "uid": "0aaaac22-b8aa-49d1-8822-0efbf18888c7"
+          },
+          {
+            "kind": "ResourceQuota",
+            "name": "gpu-smoke",
+            "uid": "443448ba-599c-4d0d-a2b7-0adc6fc57f86"
+          },
+          {
+            "kind": "ClusterRoleBinding",
+            "name": "gpu-platform-dev-gpu-v015-identity",
+            "uid": "ce817090-f7d4-443e-b89d-84809f0e0b38"
+          },
+          {
+            "kind": "ClusterRole",
+            "name": "gpu-platform-dev-gpu-v015-identity",
+            "uid": "d0827af1-0b49-43b2-9cd3-7cb6b59e75b9"
+          },
+          {
+            "kind": "RoleBinding",
+            "name": "gpu-jobs",
+            "uid": "c24b9bc5-5f7d-474b-864b-75b5f6ce717f"
+          },
+          {
+            "kind": "Role",
+            "name": "gpu-jobs",
+            "uid": "9999395e-b89a-4f48-a500-ad5b575f7867"
+          },
+          {
+            "kind": "ServiceAccount",
+            "name": "workload",
+            "uid": "ee776540-b355-4224-a9cb-0ee6d458906c"
+          },
+          {
+            "kind": "ServiceAccount",
+            "name": "agent-execution",
+            "uid": "9924a888-ea4e-490b-834d-893e8e1f4ecd"
+          },
+          {
+            "kind": "Namespace",
+            "name": "gpu-platform-dev-p-gpu-v015",
+            "uid": "e6277bc6-901b-4e13-bf99-35c90a4c9cb7"
+          }
+        ],
+        "credential_checks": [
+          {
+            "actor": "execution",
+            "before_status": 200,
+            "after_status": 401
+          },
+          {
+            "actor": "observer",
+            "before_status": 200,
+            "after_status": 401
+          }
+        ],
+        "namespace_absent": true,
+        "cluster_rbac_absent": true,
+        "local_cluster_tokens_removed": true,
+        "local_signing_private_key_removed": true,
+        "finished_at": "2026-09-17T08:57:22.192183+00:00"
+      }
+    },
+    {
+      "run_directory": ".local/gpu-hold-v015",
+      "cleanup": {
+        "started_at": "2026-09-17T09:03:01.172875+00:00",
+        "jobs_before": 0,
+        "pods_before": 0,
+        "deleted": [
+          {
+            "kind": "RoleBinding",
+            "name": "recovery-observer",
+            "uid": "d3df025f-5159-4a95-b353-0dff7982680d"
+          },
+          {
+            "kind": "Role",
+            "name": "recovery-observer",
+            "uid": "48129729-3cff-48f3-b9df-84999964391b"
+          },
+          {
+            "kind": "ServiceAccount",
+            "name": "recovery-observer",
+            "uid": "26962092-2da5-4078-b50d-fc66bdaa409e"
+          },
+          {
+            "kind": "NetworkPolicy",
+            "name": "default-deny",
+            "uid": "4305ea56-00fb-48b6-93ce-a9dd9d214403"
+          },
+          {
+            "kind": "LimitRange",
+            "name": "gpu-smoke",
+            "uid": "1a60aaa1-e615-4cef-85c5-69ca6397bbfe"
+          },
+          {
+            "kind": "ResourceQuota",
+            "name": "gpu-smoke",
+            "uid": "13da7bd1-6071-4b4a-86c9-24a93413b976"
+          },
+          {
+            "kind": "ClusterRoleBinding",
+            "name": "gpu-platform-dev-gpu-v015-hold-identity",
+            "uid": "1f46871d-1427-448c-b8eb-ea13cc0bcb4b"
+          },
+          {
+            "kind": "ClusterRole",
+            "name": "gpu-platform-dev-gpu-v015-hold-identity",
+            "uid": "2680c7f1-2e88-42c3-ad5d-24d72b9a95a9"
+          },
+          {
+            "kind": "RoleBinding",
+            "name": "gpu-jobs",
+            "uid": "db418c45-e0b5-4535-b266-cd3c3158257a"
+          },
+          {
+            "kind": "Role",
+            "name": "gpu-jobs",
+            "uid": "7a03493b-37fd-443f-9c15-0b3383b42df6"
+          },
+          {
+            "kind": "ServiceAccount",
+            "name": "workload",
+            "uid": "bd8b15c4-c0c9-4ee7-900e-e27d22308005"
+          },
+          {
+            "kind": "ServiceAccount",
+            "name": "agent-execution",
+            "uid": "c10772f5-8f02-4ff0-8265-21b14c019f32"
+          },
+          {
+            "kind": "Namespace",
+            "name": "gpu-platform-dev-p-gpu-v015-hold",
+            "uid": "f29ee241-f1cb-4ae1-a407-c0d9a6f53ba4"
+          }
+        ],
+        "credential_checks": [
+          {
+            "actor": "execution",
+            "before_status": 200,
+            "after_status": 401
+          },
+          {
+            "actor": "observer",
+            "before_status": 200,
+            "after_status": 401
+          }
+        ],
+        "namespace_absent": true,
+        "cluster_rbac_absent": true,
+        "local_cluster_tokens_removed": true,
+        "local_signing_private_key_removed": true,
+        "finished_at": "2026-09-17T09:03:11.708089+00:00"
+      }
+    }
+  ],
+  "rbac_checks": [
+    {
+      "actor": "execution",
+      "check": "own-jobs-read",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "actor": "execution",
+      "check": "own-pods-list",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "actor": "execution",
+      "check": "own-jobs-create",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "actor": "execution",
+      "check": "own-pods-patch",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "actor": "execution",
+      "check": "own-jobs-delete",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "actor": "execution",
+      "check": "secrets-read",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "execution",
+      "check": "pods-exec",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "execution",
+      "check": "other-ns-job-create",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "execution",
+      "check": "node-patch",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "execution",
+      "check": "token-request",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "execution",
+      "check": "other-node-read",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "execution",
+      "check": "actual-secret-list",
+      "status": 403
+    },
+    {
+      "actor": "observer",
+      "check": "own-jobs-read",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "actor": "observer",
+      "check": "own-pods-list",
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "actor": "observer",
+      "check": "own-jobs-create",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "own-pods-patch",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "own-jobs-delete",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "secrets-read",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "pods-exec",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "other-ns-job-create",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "node-patch",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "token-request",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "other-node-read",
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "actor": "observer",
+      "check": "actual-secret-list",
+      "status": 403
+    }
+  ],
+  "admission_checks": [
+    {
+      "check": "gpu-quota",
+      "denied": true,
+      "server_dry_run": true,
+      "message": "Error from server (Forbidden): error when creating \"STDIN\": pods \"admission-gpu-quota\" is forbidden: exceeded quota: gpu-smoke, requested: requests.nvidia.com/gpu=2, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=1"
+    },
+    {
+      "check": "restricted-psa",
+      "denied": true,
+      "server_dry_run": true,
+      "message": "Error from server (Forbidden): error when creating \"STDIN\": pods \"admission-restricted-psa\" is forbidden: violates PodSecurity \"restricted:v1.35\": privileged (container \"gpu\" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container \"gpu\" must set securityContext.allowPrivilegeEscalation=false)"
+    }
+  ],
+  "limitations": [
+    "single node smoke, not training/serving or kernel preemption",
+    "NetworkPolicy objects checked; no data-plane isolation test",
+    "image layers remain cached on workstation1",
+    "separate SA/key/admin identities are test identities operated in this validation session, not independent organizations",
+    "no OIDC/HA/offline deadline/node-partition guarantee",
+    "historical CPU Unknown and prior databases were not modified"
+  ],
+  "total_gpu_ms": "53000",
+  "total_credit_microcredits": "53000",
+  "gpu_job_count": 8,
+  "cpu_only_warmup_jobs": 1,
+  "final_check": {
+    "at": "2026-09-17T09:08:38.554065+00:00",
+    "namespaces_and_cluster_rbac_absent": true,
+    "local_databases": [
+      {
+        "database": ".local/postgres",
+        "running": false
+      },
+      {
+        "database": ".local/cpu-live/postgres",
+        "running": false
+      },
+      {
+        "database": ".local/gpu-live-v015/postgres",
+        "running": false
+      },
+      {
+        "database": ".local/gpu-hold-v015/postgres",
+        "running": false
+      }
+    ],
+    "gpu_compute_processes": 0
+  }
+}

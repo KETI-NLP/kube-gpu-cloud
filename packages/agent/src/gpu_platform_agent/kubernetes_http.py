@@ -42,8 +42,11 @@ class CpuConfig:
             "node_uid",
             "image",
         }
-        if set(values) != required:
+        if set(values) - {"gpu_smoke_hold_seconds"} != required:
             raise ProtocolError("CPU configuration fields mismatch")
+        hold = values.get("gpu_smoke_hold_seconds", 0)
+        if type(hold) is not int or hold not in {0, 20}:
+            raise ProtocolError("GPU smoke hold must be 0 or 20 seconds")
         self.values = values
         parsed = urllib.parse.urlsplit(values["server"])
         if (
