@@ -19,6 +19,7 @@ class RankScope(Input):
 class GroupScope(Input):
     checkpoint_storage: CheckpointStorage | None = None
     checkpoint_execution: CheckpointExecution | None = None
+    rendezvous_profile: Literal["cluster-ip-v1"] | None = None
     report_profile: Literal["pod-log-v1", "pod-log-v2"] | None = None
     namespace_uid: UUID
     ranks: list[RankScope] = Field(min_length=2, max_length=2)

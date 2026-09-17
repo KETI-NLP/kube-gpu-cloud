@@ -326,7 +326,7 @@ class Reports:
         )
         basis = None
         eta_rows = global_rows
-        if workload["spec"].get("template", {}).get("version") == 4 and workload["spec"].get(
+        if workload["spec"].get("template", {}).get("version") in {4, 5} and workload["spec"].get(
             "checkpoint"
         ):
             contract = checkpoint_progress(workload["spec"]["checkpoint"]["mode"])

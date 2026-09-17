@@ -383,7 +383,7 @@ def test_time_exhausted_rejects_resume(h, checkpoint_run):
     assert not query(h, "SELECT * FROM control.checkpoint_resumes")
 
 
-@pytest.mark.parametrize("checkpoint_run", [3, 4], indirect=True)
+@pytest.mark.parametrize("checkpoint_run", [3, 4, 5], indirect=True)
 def test_independent_group_observer_reconstructs_storage_and_program(h, checkpoint_run):
     from gpu_platform_agent.group_observer import collect_group
     from gpu_platform_agent.journal import iso

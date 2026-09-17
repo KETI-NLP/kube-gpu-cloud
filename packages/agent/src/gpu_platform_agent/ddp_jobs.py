@@ -1,6 +1,7 @@
 """Two fixed rank Jobs with durable group intent and all-rank release proof."""
 
 import copy
+import ipaddress
 import urllib.error
 
 from gpu_platform_agent.cpu_jobs import HASH, LABEL, CpuJobs, subset
@@ -149,6 +150,11 @@ class DdpJobs(CpuJobs):
                 "ranks": self.config["ranks"],
                 "hold_seconds": self.config.values.get("hold_seconds", 0),
                 **(
+                    {"rendezvous_profile": state["manifest"]["rendezvous_profile"]}
+                    if state.get("manifest", {}).get("rendezvous_profile")
+                    else {}
+                ),
+                **(
                     {
                         "checkpoint_storage": self.config["checkpoint_storage"],
                         "checkpoint_execution": state["manifest"]["checkpoint"],
@@ -172,7 +178,20 @@ class DdpJobs(CpuJobs):
         for rank in self.ranks:
             rank.preflight()
 
-    def manifest(self, attempt, resources, deadline_seconds, *, reporting=False, checkpoint=None):
+    def manifest(
+        self,
+        attempt,
+        resources,
+        deadline_seconds,
+        *,
+        reporting=False,
+        checkpoint=None,
+        rendezvous_profile=None,
+    ):
+        if rendezvous_profile not in {None, "cluster-ip-v1"}:
+            raise ProtocolError("unsupported rendezvous profile")
+        if rendezvous_profile and (reporting != "pod-log-v2" or not checkpoint):
+            raise ProtocolError("ClusterIP rendezvous requires checkpoint reporting")
         report_profile = "pod-log-v1" if reporting is True else reporting
         if report_profile and report_profile not in {"pod-log-v1", "pod-log-v2"}:
             raise ProtocolError("unsupported report profile")
@@ -188,6 +207,7 @@ class DdpJobs(CpuJobs):
         if resources.get("nodes") != 2 or not 1 <= deadline_seconds <= 60:
             raise ProtocolError("DDP requires two ranks and a bounded deadline")
         result = {
+            **({"rendezvous_profile": rendezvous_profile} if rendezvous_profile else {}),
             **({"report_profile": report_profile} if reporting else {}),
             "ranks": [
                 r.manifest(
@@ -204,7 +224,7 @@ class DdpJobs(CpuJobs):
                     "labels": {LABEL: attempt},
                 },
                 "spec": {
-                    "clusterIP": "None",
+                    **({"type": "ClusterIP"} if rendezvous_profile else {"clusterIP": "None"}),
                     "publishNotReadyAddresses": True,
                     "selector": {LABEL: attempt, RANK: "0"},
                     "ports": [
@@ -258,6 +278,23 @@ class DdpJobs(CpuJobs):
                 job["metadata"]["annotations"] = {HASH: digest(job)}
         return result
 
+    @staticmethod
+    def valid_service(manifest, obj):
+        if not obj or not subset(manifest, obj):
+            return False
+        if manifest["spec"].get("type") == "ClusterIP":
+            try:
+                address = ipaddress.ip_address(obj["spec"].get("clusterIP", ""))
+                return not (
+                    address.is_unspecified
+                    or address.is_loopback
+                    or address.is_multicast
+                    or address.is_link_local
+                )
+            except ValueError:
+                return False
+        return True
+
     def service(self, state, persist):
         manifest = state["manifest"]["service"]
         path = self.services + "/" + manifest["metadata"]["name"]
@@ -276,7 +313,7 @@ class DdpJobs(CpuJobs):
         if (
             obj is None
             or (state.get("service_uid") and obj["metadata"]["uid"] != state["service_uid"])
-            or not subset(manifest, obj)
+            or not self.valid_service(manifest, obj)
         ):
             raise ProtocolError("rendezvous ownership/spec conflict")
         state["service_uid"] = obj["metadata"]["uid"]

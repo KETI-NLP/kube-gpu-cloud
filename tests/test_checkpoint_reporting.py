@@ -78,7 +78,7 @@ def test_v4_wire_contract_roundtrip(mode, count, baseline, end):
     )
 
 
-@pytest.mark.parametrize("checkpoint_run", [4], indirect=True)
+@pytest.mark.parametrize("checkpoint_run", [4, 5], indirect=True)
 def test_v4_save_reports_complete_at_checkpoint_boundary(h, checkpoint_run):
     before = {
         t: query(h, f"SELECT * FROM control.{t}")
@@ -107,7 +107,7 @@ def test_v4_save_reports_complete_at_checkpoint_boundary(h, checkpoint_run):
     assert all(query(h, f"SELECT * FROM control.{t}") == rows for t, rows in before.items())
 
 
-@pytest.mark.parametrize("checkpoint_run", [4], indirect=True)
+@pytest.mark.parametrize("checkpoint_run", [4, 5], indirect=True)
 def test_restore_progress_lineage_and_read_only_accounting(h, checkpoint_run):
     directory, cfg, api, http, parent, _ = checkpoint_run
     delivered(h, checkpoint_run)
@@ -165,7 +165,7 @@ def test_restore_progress_lineage_and_read_only_accounting(h, checkpoint_run):
     assert all(query(h, f"SELECT * FROM control.{t}") == rows for t, rows in before.items())
 
 
-@pytest.mark.parametrize("checkpoint_run", [4], indirect=True)
+@pytest.mark.parametrize("checkpoint_run", [4, 5], indirect=True)
 def test_v4_offline_lost_ack_replay_and_immutable_contract(h, checkpoint_run):
     directory, cfg, api, http, view, _ = checkpoint_run
     add_reports(api, view["attempt_id"], "save")
@@ -203,7 +203,7 @@ def test_v4_offline_lost_ack_replay_and_immutable_contract(h, checkpoint_run):
             c.execute("UPDATE control.report_producers SET progress_contract='{}'")
 
 
-@pytest.mark.parametrize("checkpoint_run", [4], indirect=True)
+@pytest.mark.parametrize("checkpoint_run", [4, 5], indirect=True)
 @pytest.mark.parametrize(
     "changed",
     [{"total": 3}, {"completed": 2}, {"seq": 4}, {"phase": "resume"}, {"phase_revision": 2}],
@@ -256,7 +256,7 @@ def test_eta_restore_uses_only_positive_post_restore_samples():
     assert estimate(rows, now + timedelta(seconds=31))["reason"] == "stale-report"
 
 
-@pytest.mark.parametrize("checkpoint_run", [4], indirect=True)
+@pytest.mark.parametrize("checkpoint_run", [4, 5], indirect=True)
 def test_incomplete_v4_collection_has_no_eta_or_false_complete(h, checkpoint_run):
     directory, cfg, api, http, view, _ = checkpoint_run
     add_reports(api, view["attempt_id"], "save")
@@ -277,7 +277,7 @@ def test_incomplete_v4_collection_has_no_eta_or_false_complete(h, checkpoint_run
     assert not query(h, "SELECT * FROM control.report_revocations")
 
 
-@pytest.mark.parametrize("checkpoint_run", [4], indirect=True)
+@pytest.mark.parametrize("checkpoint_run", [4, 5], indirect=True)
 def test_lineage_keeps_unknown_usage_provisional(h, checkpoint_run):
     view = checkpoint_run[4]
     with psycopg.connect(h.dsn) as c:

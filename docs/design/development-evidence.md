@@ -1,6 +1,25 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.20. 기반211f6bd. 최신 [계약](checkpoint-reporting-contract.md), [실제 결과](../evidence/checkpoint-reports-cluster-2026-09-17.json), [현재 인계](status.md)를 따른다. v4 통합 live 수용은 미완료다. 아래 과거 버전별 절은 당시 이력이다.
+2026-09-17 / v0.21. 기반a3470c9. [현재 계약](rendezvous-contract.md), [DNS 재현](../evidence/rendezvous-dns-2026-09-17.json), [실제 GPU 통합](../evidence/checkpoint-clusterip-2026-09-17.json), [인계](status.md)를 따른다. 아래버전별 결과는 각각 당시역사이며 실패/잔액을 소급수정하거나 합치지 않는다.
+
+## v0.21 연결 지연 진단·새 버전·실제 checkpoint 보고 통합
+
+- 별도 GPU0 3Job씩 두namespace에서 headless와ClusterIP를 대조했다. headless첫NXDOMAIN14:06:20.304Z→endpoint관측24.797Z→정상DNS50.508Z. 양DNS Pod의 음수응답TTL 감소와 ttl/cache30설정을 보존했다. 주소게시뒤약26초의 지연을 재현했지만 과거모든실패 원인으로 단정하지 않는다.
+- ClusterIP는 양node 시스템resolver100/100 성공, 직접DNS299/300성공·1건500msUDPtimeout, TCP95/100성공(처음endpoint준비전5건실패)이다. 직접UDPtimeout때도 ServiceDNS/resolver/TCP는 성공했다. 별도운영가용성수용/네트워크무손실로 계산하지 않는다. 공용DNS/노드/TTL변경은없다.
+- templatev5와 nullable agent `rendezvous_profile`, migration018을 추가했다. admission·Authorize·journal·group pin·독립observer가 같은profile을 확인하고 legacyagent·downgrade·잘못된IP/Service를 거절한다. v1~v4 program/SDK/migration001~017보존, v5 training/reportbytes·rankJobhash는 같은입력v4와 동일하다. 네트워크profile을 보고profile과 별도로 유지했다.
+- 새검사3개와 기존 v4/v5 보고10조합·observer1조합·017upgrade1조합을 포함해 현재405개다. 관련118개가149.28초에 통과했다. 전체 **405 passed, 경고2,542.63초**로 통과했다. 관련118개는부분집합이며합산하지않는다. 초기변경 중 정적검사에서 Service검증 helper의변수참조 오류를 찾았고 중단된대상검사는3passed/5error였다. 수정뒤 중앙명령테이블의workload_id가 아닌 attempt연결을 사용해야 하는 오류가13passed/29error에서 확인돼 수정했다. 실패를보존하고 최종118개에서 재검증했다.
+- 실제새DB018/새scope에서 **baseline→save→restore 3group/6GPU Job, retry0**이 모두Succeeded/ReleaseVerified다. 두아키텍처의model/momentum/lr오차1e-6·CPU/CUDA/Python RNG정확일치·schedulerstep6을 확인했다.
+
+| 실제실행 | GPU-ms/μC | elapsed ms | 초기hold μC | 실제보고 |
+|---|---:|---:|---:|---:|
+| baseline6step | 58000 | 30000 | 180000 | 14 |
+| save2step | 41000 | 21000 | 180000 | 6 |
+| restore2→6step | 49000 | 26000 | 138000 | 10 |
+
+- source21초→child39초 한도, child사용26초/잔여13초. 부모/자식lineage원래60초·실사용47초·Charge90,000μC, 별도baseline포함총148,000μC/원장6행/잔여852,000μC. 모든hold/예약Released·대조consistent·provisional0.
+- restore중API/worker단절→offline4건, 중앙commit직후collector exit73→새process재전송. 실제30보고의seq중복없음·producer6철회·localtoken0. CLIprogress/history/양방향lineage·복원baseline2/이번수행4·시간/Credit합계를 실제여정에서검증했다. 이번ETA실측은null/이유만관측했으며 양수ETA정확도는아직미검증이다.
+- GPU0저장소4Job과artifact4Job(추출2·manifest전crash/누락거절2), 각rank11,805bytes/SHA256/fsync/re-mount를검증했다. 전용14Job/Pod·3Service·bootstrap17개와PVC/PV/Longhornvolume2·StorageClass1·RBAC를정리했다. DNSscope6Job/2namespace도정리했다. 양SA200→401·GPUcomputeprocess0·전체10DB중지·과거9DB미개방.
+- ruff161파일·mypy116source·OpenAPI·6wheel offline build·원본11hash·요구268행을확인했다. 기존program/SDK/migration24파일의HEAD바이트일치, wheel내134항목과disk일치·실제6rank program일치·증거/검사로그19개raw hash·credential미포함도확인했다. 외부dependency/uv.lock변경없음. capability는 `experimental-ddp-template-v5-clusterip-tested`로표시한다. v4의실패와591,000μC는그대로보존했다.
 
 ## v0.20 checkpoint 보고·복원 진행률·부모/자식 조회
 

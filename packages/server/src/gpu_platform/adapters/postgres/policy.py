@@ -59,7 +59,7 @@ class Policy:
 
     def validate(self, actor, project_id, spec):
         agent = self.c.execute(
-            "SELECT disabled,runtime,report_profile,checkpoint_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
             (actor.tenant_id, project_id),
         ).fetchone()
         if agent and agent["disabled"]:
@@ -80,14 +80,26 @@ class Policy:
             )
         if (
             spec.get("kind") == "ddp-smoke"
-            and spec.get("template", {}).get("version") == 4
+            and spec.get("template", {}).get("version") in {4, 5}
             and (not agent or agent["report_profile"] != "pod-log-v2")
         ):
             raise Problem(
                 "ReportProfileUnavailable", 422, "checkpoint 보고 지원 agent가 필요합니다."
             )
+        if (
+            spec.get("kind") == "ddp-smoke"
+            and spec.get("template", {}).get("version") == 5
+            and (not agent or agent["rendezvous_profile"] != "cluster-ip-v1")
+        ):
+            raise Problem(
+                "RendezvousUnavailable", 422, "ClusterIP rendezvous 지원 agent가 필요합니다."
+            )
         checkpoint = spec.get("checkpoint")
-        v3 = spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {3, 4}
+        v3 = spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {
+            3,
+            4,
+            5,
+        }
         if bool(checkpoint) != v3 or (
             v3
             and (
@@ -97,7 +109,7 @@ class Policy:
             )
         ):
             raise Problem(
-                "CheckpointUnavailable", 422, "고정 checkpoint v3/v4와 지원 agent가 필요합니다."
+                "CheckpointUnavailable", 422, "고정 checkpoint v3/v4/v5와 지원 agent가 필요합니다."
             )
         resource = spec.get("resources", {})
         if profile:

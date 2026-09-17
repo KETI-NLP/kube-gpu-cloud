@@ -27,6 +27,8 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
         "ranks": config["ranks"],
         "hold_seconds": config.values.get("hold_seconds", 0),
     }
+    if group["scope"].get("rendezvous_profile"):
+        scope["rendezvous_profile"] = group["scope"]["rendezvous_profile"]
     if group["scope"].get("report_profile"):
         scope["report_profile"] = group["scope"]["report_profile"]
     if group["scope"].get("checkpoint_execution"):
@@ -44,6 +46,7 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
         max(1, math.ceil(body["remaining_ms"] / 1000)),
         reporting=scope.get("report_profile", False),
         checkpoint=scope.get("checkpoint_execution"),
+        rendezvous_profile=scope.get("rendezvous_profile"),
     )
     # Reuse the strict single-rank observer by injecting the fixed DDP rank manifest.
     # Each rank independently verifies identity, Ready node, Job and complete terminal Pods.
@@ -67,10 +70,8 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
         )
         allocations.extend(result["allocations"])
     # Observe the rendezvous only after all rank proofs; replacement/missing stays Unknown.
-    from gpu_platform_agent.cpu_jobs import subset
-
     service = reader.request("GET", jobs.services + "/" + manifest["service"]["metadata"]["name"])
-    if service["metadata"]["uid"] != group["service_uid"] or not subset(
+    if service["metadata"]["uid"] != group["service_uid"] or not jobs.valid_service(
         manifest["service"], service
     ):
         raise ProtocolError("rendezvous identity/spec changed")

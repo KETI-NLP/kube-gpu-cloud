@@ -9,6 +9,7 @@ from gpu_platform.transport.schemas import Input
 
 
 class AgentRegistration(Input):
+    rendezvous_profile: Literal["cluster-ip-v1"] | None = None
     report_profile: Literal["pod-log-v1", "pod-log-v2"] | None = None
     checkpoint_profile: Literal["rank-pvc-v1"] | None = None
     id: UUID
@@ -32,6 +33,7 @@ class AgentUpdate(Input):
 
 
 class AgentView(BaseModel):
+    rendezvous_profile: Literal["cluster-ip-v1"] | None = None
     report_profile: Literal["pod-log-v1", "pod-log-v2"] | None = None
     checkpoint_profile: Literal["rank-pvc-v1"] | None = None
     id: UUID

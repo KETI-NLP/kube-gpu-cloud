@@ -134,6 +134,13 @@ class CpuJournal(Journal):
                             }:
                                 raise ProtocolError("unsupported reporting profile")
                             extra["reporting"] = grant["report_profile"]
+                        if grant.get("rendezvous_profile"):
+                            if (
+                                grant["rendezvous_profile"] != "cluster-ip-v1"
+                                or self.identity.get("rendezvous_profile") != "cluster-ip-v1"
+                            ):
+                                raise ProtocolError("unsupported rendezvous profile")
+                            extra["rendezvous_profile"] = grant["rendezvous_profile"]
                         if grant.get("checkpoint"):
                             if self.identity.get("checkpoint_profile") != "rank-pvc-v1":
                                 raise ProtocolError("unsupported checkpoint profile")

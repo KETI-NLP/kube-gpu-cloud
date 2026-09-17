@@ -20,7 +20,7 @@ class Agents:
 
     def get(self, actor, agent_id):
         row = self.c.execute(
-            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile,rendezvous_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, agent_id),
         ).fetchone()
         if row is None:
@@ -28,9 +28,11 @@ class Agents:
         return row
 
     def register(self, actor, values):
-        if (values.get("report_profile") or values.get("checkpoint_profile")) and values[
-            "runtime"
-        ] != "kubernetes-ddp-experimental":
+        if (
+            values.get("report_profile")
+            or values.get("checkpoint_profile")
+            or values.get("rendezvous_profile")
+        ) and values["runtime"] != "kubernetes-ddp-experimental":
             raise Problem("ReportProfileUnavailable", 422, "DDP runtime 전용 보고 profile입니다.")
         project = self.c.execute(
             "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s",
@@ -39,7 +41,7 @@ class Agents:
         if project is None:
             raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
         inserted = self.c.execute(
-            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile,rendezvous_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
             (
                 values["id"],
                 actor.tenant_id,
@@ -51,6 +53,7 @@ class Agents:
                 values["runtime"],
                 values.get("report_profile"),
                 values.get("checkpoint_profile"),
+                values.get("rendezvous_profile"),
             ),
         ).fetchone()
         if not inserted:
@@ -126,15 +129,24 @@ class Agents:
             if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {
                 3,
                 4,
+                5,
             }:
                 if agent["checkpoint_profile"] != "rank-pvc-v1":
                     raise Problem("CheckpointUnavailable", 409, "checkpoint agent가 필요합니다.")
-                if spec["template"]["version"] == 4:
+                if spec["template"]["version"] in {4, 5}:
                     if agent["report_profile"] != "pod-log-v2":
                         raise Problem(
                             "ReportProfileUnavailable", 409, "checkpoint 보고 agent가 필요합니다."
                         )
                     body["payload"] = {**body["payload"], "report_profile": "pod-log-v2"}
+                if spec["template"]["version"] == 5:
+                    if agent["rendezvous_profile"] != "cluster-ip-v1":
+                        raise Problem(
+                            "RendezvousUnavailable",
+                            409,
+                            "ClusterIP rendezvous 지원 agent가 필요합니다.",
+                        )
+                    body["payload"] = {**body["payload"], "rendezvous_profile": "cluster-ip-v1"}
                 selection = spec["checkpoint"]
                 context = {"mode": selection["mode"]}
                 if selection["mode"] == "restore":
@@ -213,6 +225,15 @@ class Agents:
         if group:
             if agent["runtime"] != "kubernetes-ddp-experimental":
                 raise Problem("EvidenceRuntimeMismatch", 409, "DDP 전용 실행 식별자입니다.")
+            spec = self.c.execute(
+                "SELECT w.spec FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE a.id=%s",
+                (command["attempt_id"],),
+            ).fetchone()["spec"]
+            expected_rendezvous = (
+                "cluster-ip-v1" if spec.get("template", {}).get("version") == 5 else None
+            )
+            if group["scope"].get("rendezvous_profile") != expected_rendezvous:
+                raise Problem("GroupIdentityConflict", 409, "승인된 rendezvous profile과 다릅니다.")
             old_group = self.c.execute(
                 "SELECT body FROM control.attempt_group_pins WHERE attempt_id=%s",
                 (command["attempt_id"],),

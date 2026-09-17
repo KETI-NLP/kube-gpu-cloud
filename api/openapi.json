@@ -91,6 +91,18 @@
             "title": "Reason",
             "type": "string"
           },
+          "rendezvous_profile": {
+            "anyOf": [
+              {
+                "const": "cluster-ip-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rendezvous Profile"
+          },
           "report_profile": {
             "anyOf": [
               {
@@ -212,6 +224,18 @@
             "format": "uuid",
             "title": "Project Id",
             "type": "string"
+          },
+          "rendezvous_profile": {
+            "anyOf": [
+              {
+                "const": "cluster-ip-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rendezvous Profile"
           },
           "report_profile": {
             "anyOf": [
@@ -2399,6 +2423,18 @@
             "minItems": 2,
             "title": "Ranks",
             "type": "array"
+          },
+          "rendezvous_profile": {
+            "anyOf": [
+              {
+                "const": "cluster-ip-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rendezvous Profile"
           },
           "report_profile": {
             "anyOf": [

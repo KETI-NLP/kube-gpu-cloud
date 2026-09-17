@@ -53,6 +53,8 @@ class GroupApi:
             elif method == "POST":
                 self.service = copy.deepcopy(body)
                 self.service["metadata"].update(uid=str(uuid4()), resourceVersion="1")
+                if self.service["spec"].get("type") == "ClusterIP":
+                    self.service["spec"]["clusterIP"] = "10.43.1.20"
             elif method == "DELETE":
                 assert body["preconditions"]["uid"] == self.service["metadata"]["uid"]
                 self.service = None

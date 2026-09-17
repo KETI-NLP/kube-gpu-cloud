@@ -144,9 +144,12 @@ def main():
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--kubeconfig", type=Path, required=True)
     parser.add_argument("--label", default="")
+    parser.add_argument("--template-version", type=int, choices=[4, 5], default=4)
     args = parser.parse_args()
     runner = CheckpointReportingRun(args.directory, args.kubeconfig)
     runner.label = args.label
+    if args.template_version == 5:
+        runner.spec_path = ROOT / "examples/ddp-checkpoint-clusterip-workload.json"
     try:
         runner.open()
         runner.run_checkpoint()

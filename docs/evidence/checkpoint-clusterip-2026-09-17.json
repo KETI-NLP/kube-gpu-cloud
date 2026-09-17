@@ -1,0 +1,3893 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.21 template v5 ClusterIP rendezvous and checkpoint/report integration",
+  "recorded_at": "2026-09-17T14:20:49.083634+00:00",
+  "scope": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "namespace": "gpu-platform-dev-p-ddp-v021",
+    "namespace_uid": "ae0dc446-f998-4de4-823f-201002dd48bd",
+    "ranks": [
+      {
+        "node_name": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "architecture": "amd64",
+        "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139"
+      },
+      {
+        "node_name": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "architecture": "arm64",
+        "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b"
+      }
+    ],
+    "checkpoint_storage": {
+      "profile": "rank-pvc-v1",
+      "ranks": [
+        {
+          "claim_name": "checkpoint-r0",
+          "claim_uid": "252c0b96-f0a0-48fc-988d-1f2ea9457637",
+          "volume_name": "pvc-252c0b96-f0a0-48fc-988d-1f2ea9457637",
+          "volume_uid": "e7625beb-ba38-463f-a56f-a1889cda3d8e"
+        },
+        {
+          "claim_name": "checkpoint-r1",
+          "claim_uid": "ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+          "volume_name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+          "volume_uid": "8837414b-19ed-4787-a105-17959a9d6544"
+        }
+      ]
+    }
+  },
+  "execution_plan": {
+    "template_version": 5,
+    "maximum_groups": 3,
+    "maximum_gpu_jobs": 6,
+    "maximum_allocated_ms_per_root": 60000,
+    "maximum_concurrent_gpus": 2,
+    "grant_microcredits": 1000000,
+    "automatic_retries": 0,
+    "old_databases_opened": false
+  },
+  "runs": [
+    {
+      "scenario": "baseline",
+      "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+      "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+      "transitions": [
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "outcome": "Succeeded",
+      "release_state": "ReleaseVerified",
+      "time": {
+        "consumed_ms": 30000,
+        "remaining_ms": 30000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "training_results": [
+        {
+          "rank": 0,
+          "mode": "baseline",
+          "start_step": 0,
+          "end_step": 6,
+          "steps": [
+            {
+              "step": 1,
+              "weight": 2.130260944366455,
+              "momentum": -42.60521697998047,
+              "lr": 0.05,
+              "draws": [
+                0.2316557765007019,
+                0.8431495428085327,
+                0.9541991673947924
+              ]
+            },
+            {
+              "step": 2,
+              "weight": 3.9769937992095947,
+              "momentum": -36.934654235839844,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.14375460147857666,
+                0.0038566715084016323,
+                0.6174432510093903
+              ]
+            },
+            {
+              "step": 3,
+              "weight": 4.469714641571045,
+              "momentum": -12.318017959594727,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.07804882526397705,
+                0.1693209856748581,
+                0.098272487309224
+              ]
+            },
+            {
+              "step": 4,
+              "weight": 2.3757805824279785,
+              "momentum": 52.34835433959961,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.9959014654159546,
+                0.7375999689102173,
+                0.7534510244258992
+              ]
+            },
+            {
+              "step": 5,
+              "weight": 0.5854657888412476,
+              "momentum": 55.94733428955078,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.4543224573135376,
+                0.6417222023010254,
+                0.6476721992886727
+              ]
+            },
+            {
+              "step": 6,
+              "weight": -0.43378475308418274,
+              "momentum": 31.851577758789062,
+              "lr": 0.025600000000000008,
+              "draws": [
+                0.40079373121261597,
+                0.6906890273094177,
+                0.19715807381158934
+              ]
+            }
+          ],
+          "weights": [
+            -0.43378475308418274,
+            -0.43378475308418274
+          ],
+          "scheduler_last_epoch": 6,
+          "torch": "2.9.0a0+50eac811a6.nv25.09",
+          "cuda": "13.0"
+        },
+        {
+          "rank": 1,
+          "mode": "baseline",
+          "start_step": 0,
+          "end_step": 6,
+          "steps": [
+            {
+              "step": 1,
+              "weight": 2.130260944366455,
+              "momentum": -42.60521697998047,
+              "lr": 0.05,
+              "draws": [
+                0.890958845615387,
+                0.3977077305316925,
+                0.1938238604679151
+              ]
+            },
+            {
+              "step": 2,
+              "weight": 3.9769937992095947,
+              "momentum": -36.934654235839844,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.12180089950561523,
+                0.2871074080467224,
+                0.36766030739017674
+              ]
+            },
+            {
+              "step": 3,
+              "weight": 4.469714641571045,
+              "momentum": -12.318017959594727,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.13954079151153564,
+                0.43403351306915283,
+                0.38827863670090734
+              ]
+            },
+            {
+              "step": 4,
+              "weight": 2.3757805824279785,
+              "momentum": 52.34835433959961,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.8539074063301086,
+                0.7818475365638733,
+                0.04203535179573736
+              ]
+            },
+            {
+              "step": 5,
+              "weight": 0.5854657888412476,
+              "momentum": 55.94733428955078,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.4283100962638855,
+                0.6357942819595337,
+                0.9333866092215879
+              ]
+            },
+            {
+              "step": 6,
+              "weight": -0.43378475308418274,
+              "momentum": 31.851577758789062,
+              "lr": 0.025600000000000008,
+              "draws": [
+                0.005413353443145752,
+                0.6803680062294006,
+                0.11446109637468305
+              ]
+            }
+          ],
+          "weights": [
+            -0.43378475308418274,
+            -0.43378475308418274
+          ],
+          "scheduler_last_epoch": 6,
+          "torch": "2.9.0a0+50eac811a6.nv25.09",
+          "cuda": "13.0"
+        }
+      ],
+      "checkpoint": null,
+      "lineage": {
+        "requested_workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+        "root_workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+        "as_of": "2026-09-17T23:16:41.119179+09:00",
+        "max_items": 2,
+        "items": [
+          {
+            "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+            "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+            "parent_workload_id": null,
+            "checkpoint_id": null,
+            "phase": "Finished",
+            "outcome": "Succeeded",
+            "release_state": "ReleaseVerified",
+            "baseline_step": 0,
+            "time": {
+              "limit_ms": 60000,
+              "consumed_ms": 30000,
+              "remaining_ms": 30000,
+              "provisional": false
+            },
+            "settled_usage": {
+              "gpu_ms": "58000",
+              "cpu_millicore_ms": "116000000",
+              "memory_byte_ms": "249108103168000"
+            },
+            "provisional_usage": {
+              "gpu_ms": "0",
+              "cpu_millicore_ms": "0",
+              "memory_byte_ms": "0"
+            },
+            "charged_microcredits": "58000",
+            "hold": {
+              "state": "Released",
+              "initial_microcredits": "180000",
+              "unconsumed_microcredits": "0",
+              "provisional_microcredits": "0",
+              "finalized_microcredits": "58000"
+            },
+            "latest_report": {
+              "schema_version": 1,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "epoch": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+              "rank": 0,
+              "seq": 7,
+              "phase_revision": 1,
+              "phase": "train",
+              "unit": "step",
+              "completed": 6,
+              "total": 6,
+              "observed_at": "2026-09-17T14:16:21.441829Z"
+            },
+            "completed_this_attempt": 6
+          }
+        ],
+        "totals": {
+          "original_limit_ms": 60000,
+          "consumed_ms": 30000,
+          "remaining_ms": 30000,
+          "provisional": false,
+          "settled_gpu_ms": "58000",
+          "charged_microcredits": "58000"
+        },
+        "affects_accounting": false,
+        "affects_deadline": false
+      },
+      "pod_reports": {
+        "outage": false,
+        "reports": [
+          {
+            "rank": 0,
+            "seq": 1,
+            "body": {
+              "seq": 1,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 0,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:11.167751Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 2,
+            "body": {
+              "seq": 2,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 1,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:11.397532Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 3,
+            "body": {
+              "seq": 3,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 2,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:13.422155Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 4,
+            "body": {
+              "seq": 4,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 3,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:15.427245Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 5,
+            "body": {
+              "seq": 5,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 4,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:17.431954Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 6,
+            "body": {
+              "seq": 6,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 5,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:19.437024Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 7,
+            "body": {
+              "seq": 7,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 6,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:21.441829Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 1,
+            "body": {
+              "seq": 1,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 0,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:11.155557Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 2,
+            "body": {
+              "seq": 2,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 1,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:11.392532Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 3,
+            "body": {
+              "seq": 3,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 2,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:13.400680Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 4,
+            "body": {
+              "seq": 4,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 3,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:15.414178Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 5,
+            "body": {
+              "seq": 5,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 4,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:17.418960Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 6,
+            "body": {
+              "seq": 6,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 5,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:19.424292Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 7,
+            "body": {
+              "seq": 7,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 6,
+              "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+              "observed_at": "2026-09-17T14:16:21.428945Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1"
+            }
+          }
+        ],
+        "revoked": 2,
+        "tokens_removed": true,
+        "page": {
+          "items": [
+            {
+              "body": {
+                "schema_version": 1,
+                "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                "epoch": 1,
+                "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+                "rank": 0,
+                "seq": 1,
+                "phase_revision": 1,
+                "phase": "train",
+                "unit": "step",
+                "completed": 0,
+                "total": 6,
+                "observed_at": "2026-09-17T14:16:11.167751Z"
+              },
+              "received_at": "2026-09-17T23:16:18.366198+09:00"
+            },
+            {
+              "body": {
+                "schema_version": 1,
+                "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                "epoch": 1,
+                "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+                "rank": 0,
+                "seq": 2,
+                "phase_revision": 1,
+                "phase": "train",
+                "unit": "step",
+                "completed": 1,
+                "total": 6,
+                "observed_at": "2026-09-17T14:16:11.397532Z"
+              },
+              "received_at": "2026-09-17T23:16:19.279432+09:00"
+            }
+          ],
+          "next_after_seq": 2
+        },
+        "final_progress": {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": 6,
+            "remaining_steps": 0,
+            "stage_complete": true
+          },
+          "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+          "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+          "as_of": "2026-09-17T23:16:40.925921+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "44678f64-920c-52f2-9d42-b91a8fb4bac2",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                  "epoch": 1,
+                  "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+                  "rank": 0,
+                  "seq": 7,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:16:21.441829Z"
+                },
+                "received_at": "2026-09-17T23:16:35.494830+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 5,
+                  "state": "Complete",
+                  "collected_seq": 7
+                },
+                "received_at": "2026-09-17T23:16:35.876062+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c701f51e-240d-55ee-9446-aae6e0bd8f71",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                  "epoch": 1,
+                  "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1",
+                  "rank": 1,
+                  "seq": 7,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:16:21.428945Z"
+                },
+                "received_at": "2026-09-17T23:16:37.673826+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 4,
+                  "state": "Complete",
+                  "collected_seq": 7
+                },
+                "received_at": "2026-09-17T23:16:38.165526+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+            "epoch": 1,
+            "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+            "rank": 0,
+            "seq": 7,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 6,
+            "total": 6,
+            "observed_at": "2026-09-17T14:16:21.441829Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "attempt-inactive",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        }
+      },
+      "eta_observations": [
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+          "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+          "as_of": "2026-09-17T23:16:00.504679+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": null,
+              "latest": null,
+              "health": "missing",
+              "source": null,
+              "collection": null
+            },
+            {
+              "rank": 1,
+              "producer_id": null,
+              "latest": null,
+              "health": "missing",
+              "source": null,
+              "collection": null
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "missing-report",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+          "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+          "as_of": "2026-09-17T23:16:08.224059+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "44678f64-920c-52f2-9d42-b91a8fb4bac2",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 2,
+                  "state": "LogsUnavailable",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:16:05.061371+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c701f51e-240d-55ee-9446-aae6e0bd8f71",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 1,
+                  "state": "LogsUnavailable",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:16:07.897391+09:00"
+              }
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "collector-unavailable",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+          "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+          "as_of": "2026-09-17T23:16:11.537490+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "44678f64-920c-52f2-9d42-b91a8fb4bac2",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 3,
+                  "state": "Healthy",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:16:11.101530+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c701f51e-240d-55ee-9446-aae6e0bd8f71",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 2,
+                  "state": "Healthy",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:16:11.214026+09:00"
+              }
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "rank-report-unavailable",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": 1,
+            "remaining_steps": 5,
+            "stage_complete": false
+          },
+          "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+          "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+          "as_of": "2026-09-17T23:16:22.754824+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "44678f64-920c-52f2-9d42-b91a8fb4bac2",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                  "epoch": 1,
+                  "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+                  "rank": 0,
+                  "seq": 2,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 1,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:16:11.397532Z"
+                },
+                "received_at": "2026-09-17T23:16:19.279432+09:00"
+              },
+              "health": "fresh",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 4,
+                  "state": "Healthy",
+                  "collected_seq": 2
+                },
+                "received_at": "2026-09-17T23:16:19.683742+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c701f51e-240d-55ee-9446-aae6e0bd8f71",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                  "epoch": 1,
+                  "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1",
+                  "rank": 1,
+                  "seq": 3,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 2,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:16:13.400680Z"
+                },
+                "received_at": "2026-09-17T23:16:21.522472+09:00"
+              },
+              "health": "fresh",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 3,
+                  "state": "Healthy",
+                  "collected_seq": 3
+                },
+                "received_at": "2026-09-17T23:16:22.447157+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+            "epoch": 1,
+            "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+            "rank": 0,
+            "seq": 2,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 1,
+            "total": 6,
+            "observed_at": "2026-09-17T14:16:11.397532Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "insufficient-samples",
+            "window_samples": 2
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": 6,
+            "remaining_steps": 0,
+            "stage_complete": true
+          },
+          "workload_id": "9db4f21f-1944-4d44-8fc3-7585353b4c55",
+          "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+          "as_of": "2026-09-17T23:16:38.750849+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "44678f64-920c-52f2-9d42-b91a8fb4bac2",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                  "epoch": 1,
+                  "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+                  "rank": 0,
+                  "seq": 7,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:16:21.441829Z"
+                },
+                "received_at": "2026-09-17T23:16:35.494830+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 5,
+                  "state": "Complete",
+                  "collected_seq": 7
+                },
+                "received_at": "2026-09-17T23:16:35.876062+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c701f51e-240d-55ee-9446-aae6e0bd8f71",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+                  "epoch": 1,
+                  "producer_boot_id": "41335e7e-e512-5826-81cc-ed1f33c9ccf1",
+                  "rank": 1,
+                  "seq": 7,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:16:21.428945Z"
+                },
+                "received_at": "2026-09-17T23:16:37.673826+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 4,
+                  "state": "Complete",
+                  "collected_seq": 7
+                },
+                "received_at": "2026-09-17T23:16:38.165526+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+            "epoch": 1,
+            "producer_boot_id": "c03c52f6-1890-59ab-b695-4d4d80ad9fad",
+            "rank": 0,
+            "seq": 7,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 6,
+            "total": 6,
+            "observed_at": "2026-09-17T14:16:21.441829Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "attempt-inactive",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        }
+      ],
+      "allocation_summary": {
+        "gpu_ms_sum": 58000,
+        "elapsed_union_ms": 30000
+      },
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "180000",
+        "finalized_microcredits": "58000"
+      },
+      "ledger_rows": 2,
+      "balance": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "scope": "project",
+        "account_id": "75e443e9-66a3-43f2-a31b-ffe671f51876",
+        "revision": 1,
+        "period_start": "2026-09-01T00:00:00Z",
+        "period_end": "2026-10-01T00:00:00Z",
+        "granted_microcredits": "1000000",
+        "charged_microcredits": "58000",
+        "unreserved_net_microcredits": "942000",
+        "available_microcredits": "942000",
+        "held_microcredits": "0",
+        "provisional_microcredits": "0",
+        "exposure_blocked": false,
+        "exposure_as_of": null,
+        "debt_microcredits": "0",
+        "prior_debt_microcredits": "0",
+        "unpriced_segments": 0,
+        "open_intervals": 0,
+        "enforced": true,
+        "as_of": "2026-09-17T23:16:40.001042+09:00"
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T23:16:40.242029+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0,
+        "owned_services": 0
+      }
+    },
+    {
+      "scenario": "save",
+      "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+      "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+      "transitions": [
+        "Queued",
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "outcome": "Succeeded",
+      "release_state": "ReleaseVerified",
+      "time": {
+        "consumed_ms": 21000,
+        "remaining_ms": 39000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "training_results": [
+        {
+          "rank": 0,
+          "mode": "save",
+          "start_step": 0,
+          "end_step": 2,
+          "steps": [
+            {
+              "step": 1,
+              "weight": 2.130260944366455,
+              "momentum": -42.60521697998047,
+              "lr": 0.05,
+              "draws": [
+                0.2316557765007019,
+                0.8431495428085327,
+                0.9541991673947924
+              ]
+            },
+            {
+              "step": 2,
+              "weight": 3.9769937992095947,
+              "momentum": -36.934654235839844,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.14375460147857666,
+                0.0038566715084016323,
+                0.6174432510093903
+              ]
+            }
+          ],
+          "weights": [
+            3.9769937992095947,
+            3.9769937992095947
+          ],
+          "scheduler_last_epoch": 2,
+          "torch": "2.9.0a0+50eac811a6.nv25.09",
+          "cuda": "13.0"
+        },
+        {
+          "rank": 1,
+          "mode": "save",
+          "start_step": 0,
+          "end_step": 2,
+          "steps": [
+            {
+              "step": 1,
+              "weight": 2.130260944366455,
+              "momentum": -42.60521697998047,
+              "lr": 0.05,
+              "draws": [
+                0.890958845615387,
+                0.3977077305316925,
+                0.1938238604679151
+              ]
+            },
+            {
+              "step": 2,
+              "weight": 3.9769937992095947,
+              "momentum": -36.934654235839844,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.12180089950561523,
+                0.2871074080467224,
+                0.36766030739017674
+              ]
+            }
+          ],
+          "weights": [
+            3.9769937992095947,
+            3.9769937992095947
+          ],
+          "scheduler_last_epoch": 2,
+          "torch": "2.9.0a0+50eac811a6.nv25.09",
+          "cuda": "13.0"
+        }
+      ],
+      "checkpoint": {
+        "id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+        "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+        "state": "Complete",
+        "body": {
+          "manifest": {
+            "format": "ddp-linear-momentum-v1",
+            "source_attempt": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+            "binding_digest": "97bf5d6899d212d2dd30b3030647fc4a25e02ebdd072008363d4c97a65604a4d",
+            "step": 2,
+            "world_size": 2,
+            "shards": [
+              {
+                "rank": 0,
+                "pod_uid": "59c37dcd-870d-4366-b0d9-5c4789bda2f1",
+                "file": "rank-0.bin",
+                "size": 11805,
+                "sha256": "1bc0105535e3577b0cb6ad15120a01bcd3c2a0a55aeb4a85eaa825df78445b04"
+              },
+              {
+                "rank": 1,
+                "pod_uid": "0356e7b5-9853-4632-b2e4-423c2c65af41",
+                "file": "rank-1.bin",
+                "size": 11805,
+                "sha256": "5b01b2820987a423e22c0fdfce329459f7d381f83d3b8222b6d6a4af8f0b23c1"
+              }
+            ]
+          },
+          "receipts": [
+            {
+              "rank": 0,
+              "pod_uid": "59c37dcd-870d-4366-b0d9-5c4789bda2f1",
+              "manifest_digest": "61505e842be165786fe1713c329bdb5522b4e36ddead695122aff24eb96fac7a"
+            },
+            {
+              "rank": 1,
+              "pod_uid": "0356e7b5-9853-4632-b2e4-423c2c65af41",
+              "manifest_digest": "61505e842be165786fe1713c329bdb5522b4e36ddead695122aff24eb96fac7a"
+            }
+          ]
+        },
+        "body_hash": "e6f28ba39c7fc0a250b084233db9e73126c4d7b8b79957ec2a44a0d1f4db7ba5",
+        "created_at": "2026-09-17T23:16:42.922116+09:00",
+        "completed_at": "2026-09-17T23:17:21.416827+09:00",
+        "resumed_workload_id": null
+      },
+      "lineage": {
+        "requested_workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+        "root_workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+        "as_of": "2026-09-17T23:17:23.035909+09:00",
+        "max_items": 2,
+        "items": [
+          {
+            "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+            "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+            "parent_workload_id": null,
+            "checkpoint_id": null,
+            "phase": "Finished",
+            "outcome": "Succeeded",
+            "release_state": "ReleaseVerified",
+            "baseline_step": 0,
+            "time": {
+              "limit_ms": 60000,
+              "consumed_ms": 21000,
+              "remaining_ms": 39000,
+              "provisional": false
+            },
+            "settled_usage": {
+              "gpu_ms": "41000",
+              "cpu_millicore_ms": "82000000",
+              "memory_byte_ms": "176093659136000"
+            },
+            "provisional_usage": {
+              "gpu_ms": "0",
+              "cpu_millicore_ms": "0",
+              "memory_byte_ms": "0"
+            },
+            "charged_microcredits": "41000",
+            "hold": {
+              "state": "Released",
+              "initial_microcredits": "180000",
+              "unconsumed_microcredits": "0",
+              "provisional_microcredits": "0",
+              "finalized_microcredits": "41000"
+            },
+            "latest_report": {
+              "schema_version": 1,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "epoch": 1,
+              "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+              "rank": 0,
+              "seq": 3,
+              "phase_revision": 1,
+              "phase": "train",
+              "unit": "step",
+              "completed": 2,
+              "total": 6,
+              "observed_at": "2026-09-17T14:17:05.659915Z"
+            },
+            "completed_this_attempt": 2
+          }
+        ],
+        "totals": {
+          "original_limit_ms": 60000,
+          "consumed_ms": 21000,
+          "remaining_ms": 39000,
+          "provisional": false,
+          "settled_gpu_ms": "41000",
+          "charged_microcredits": "41000"
+        },
+        "affects_accounting": false,
+        "affects_deadline": false
+      },
+      "pod_reports": {
+        "outage": false,
+        "reports": [
+          {
+            "rank": 0,
+            "seq": 1,
+            "body": {
+              "seq": 1,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 0,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "observed_at": "2026-09-17T14:17:03.396761Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 2,
+            "body": {
+              "seq": 2,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 1,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "observed_at": "2026-09-17T14:17:03.634978Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 3,
+            "body": {
+              "seq": 3,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 2,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "observed_at": "2026-09-17T14:17:05.659915Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 1,
+            "body": {
+              "seq": 1,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 0,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "observed_at": "2026-09-17T14:17:03.382793Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "a4eb96c2-3252-55ea-b524-51459d7a0bb1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 2,
+            "body": {
+              "seq": 2,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 1,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "observed_at": "2026-09-17T14:17:03.631290Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "a4eb96c2-3252-55ea-b524-51459d7a0bb1"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 3,
+            "body": {
+              "seq": 3,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 2,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "observed_at": "2026-09-17T14:17:05.640553Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "a4eb96c2-3252-55ea-b524-51459d7a0bb1"
+            }
+          }
+        ],
+        "revoked": 2,
+        "tokens_removed": true,
+        "page": {
+          "items": [
+            {
+              "body": {
+                "schema_version": 1,
+                "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                "epoch": 1,
+                "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+                "rank": 0,
+                "seq": 1,
+                "phase_revision": 1,
+                "phase": "train",
+                "unit": "step",
+                "completed": 0,
+                "total": 6,
+                "observed_at": "2026-09-17T14:17:03.396761Z"
+              },
+              "received_at": "2026-09-17T23:17:14.501202+09:00"
+            },
+            {
+              "body": {
+                "schema_version": 1,
+                "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                "epoch": 1,
+                "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+                "rank": 0,
+                "seq": 2,
+                "phase_revision": 1,
+                "phase": "train",
+                "unit": "step",
+                "completed": 1,
+                "total": 6,
+                "observed_at": "2026-09-17T14:17:03.634978Z"
+              },
+              "received_at": "2026-09-17T23:17:15.083376+09:00"
+            }
+          ],
+          "next_after_seq": 2
+        },
+        "final_progress": {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 2,
+            "total_steps": 6,
+            "completed_this_attempt": 2,
+            "remaining_steps": 4,
+            "stage_complete": true
+          },
+          "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+          "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+          "as_of": "2026-09-17T23:17:22.827528+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "78707ca5-3c29-519a-9e36-d874aa2c5dc8",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                  "epoch": 1,
+                  "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+                  "rank": 0,
+                  "seq": 3,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 2,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:05.659915Z"
+                },
+                "received_at": "2026-09-17T23:17:18.268407+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 5,
+                  "state": "Complete",
+                  "collected_seq": 3
+                },
+                "received_at": "2026-09-17T23:17:18.779554+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "3008cbd9-04bc-58bf-a0fe-c8b56469a184",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                  "epoch": 1,
+                  "producer_boot_id": "a4eb96c2-3252-55ea-b524-51459d7a0bb1",
+                  "rank": 1,
+                  "seq": 3,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 2,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:05.640553Z"
+                },
+                "received_at": "2026-09-17T23:17:12.510953+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 3,
+                  "state": "Complete",
+                  "collected_seq": 3
+                },
+                "received_at": "2026-09-17T23:17:13.374539+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+            "epoch": 1,
+            "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+            "rank": 0,
+            "seq": 3,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 2,
+            "total": 6,
+            "observed_at": "2026-09-17T14:17:05.659915Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "attempt-inactive",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        }
+      },
+      "eta_observations": [
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 2,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+          "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+          "as_of": "2026-09-17T23:16:53.346280+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": null,
+              "latest": null,
+              "health": "missing",
+              "source": null,
+              "collection": null
+            },
+            {
+              "rank": 1,
+              "producer_id": null,
+              "latest": null,
+              "health": "missing",
+              "source": null,
+              "collection": null
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "missing-report",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 2,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+          "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+          "as_of": "2026-09-17T23:17:01.028321+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "78707ca5-3c29-519a-9e36-d874aa2c5dc8",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 2,
+                  "state": "LogsUnavailable",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:17:00.778996+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "3008cbd9-04bc-58bf-a0fe-c8b56469a184",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 1,
+                  "state": "LogsUnavailable",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:16:59.783707+09:00"
+              }
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "collector-unavailable",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 2,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+          "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+          "as_of": "2026-09-17T23:17:04.381963+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "78707ca5-3c29-519a-9e36-d874aa2c5dc8",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 3,
+                  "state": "Healthy",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:17:04.143881+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "3008cbd9-04bc-58bf-a0fe-c8b56469a184",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 2,
+                  "state": "Healthy",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:17:04.029310+09:00"
+              }
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "rank-report-unavailable",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 2,
+            "total_steps": 6,
+            "completed_this_attempt": 1,
+            "remaining_steps": 5,
+            "stage_complete": false
+          },
+          "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+          "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+          "as_of": "2026-09-17T23:17:16.344362+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "78707ca5-3c29-519a-9e36-d874aa2c5dc8",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                  "epoch": 1,
+                  "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+                  "rank": 0,
+                  "seq": 2,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 1,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:03.634978Z"
+                },
+                "received_at": "2026-09-17T23:17:15.083376+09:00"
+              },
+              "health": "fresh",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 4,
+                  "state": "Healthy",
+                  "collected_seq": 2
+                },
+                "received_at": "2026-09-17T23:17:15.825260+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "3008cbd9-04bc-58bf-a0fe-c8b56469a184",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                  "epoch": 1,
+                  "producer_boot_id": "a4eb96c2-3252-55ea-b524-51459d7a0bb1",
+                  "rank": 1,
+                  "seq": 3,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 2,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:05.640553Z"
+                },
+                "received_at": "2026-09-17T23:17:12.510953+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 3,
+                  "state": "Complete",
+                  "collected_seq": 3
+                },
+                "received_at": "2026-09-17T23:17:13.374539+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+            "epoch": 1,
+            "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+            "rank": 0,
+            "seq": 2,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 1,
+            "total": 6,
+            "observed_at": "2026-09-17T14:17:03.634978Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "insufficient-samples",
+            "window_samples": 2
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 0,
+            "stage_end_step": 2,
+            "total_steps": 6,
+            "completed_this_attempt": 2,
+            "remaining_steps": 4,
+            "stage_complete": true
+          },
+          "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+          "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+          "as_of": "2026-09-17T23:17:19.445296+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "78707ca5-3c29-519a-9e36-d874aa2c5dc8",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                  "epoch": 1,
+                  "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+                  "rank": 0,
+                  "seq": 3,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 2,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:05.659915Z"
+                },
+                "received_at": "2026-09-17T23:17:18.268407+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 5,
+                  "state": "Complete",
+                  "collected_seq": 3
+                },
+                "received_at": "2026-09-17T23:17:18.779554+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "3008cbd9-04bc-58bf-a0fe-c8b56469a184",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+                  "epoch": 1,
+                  "producer_boot_id": "a4eb96c2-3252-55ea-b524-51459d7a0bb1",
+                  "rank": 1,
+                  "seq": 3,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 2,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:05.640553Z"
+                },
+                "received_at": "2026-09-17T23:17:12.510953+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 3,
+                  "state": "Complete",
+                  "collected_seq": 3
+                },
+                "received_at": "2026-09-17T23:17:13.374539+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+            "epoch": 1,
+            "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+            "rank": 0,
+            "seq": 3,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 2,
+            "total": 6,
+            "observed_at": "2026-09-17T14:17:05.659915Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "attempt-inactive",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        }
+      ],
+      "allocation_summary": {
+        "gpu_ms_sum": 41000,
+        "elapsed_union_ms": 21000
+      },
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "180000",
+        "finalized_microcredits": "41000"
+      },
+      "ledger_rows": 2,
+      "balance": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "scope": "project",
+        "account_id": "75e443e9-66a3-43f2-a31b-ffe671f51876",
+        "revision": 1,
+        "period_start": "2026-09-01T00:00:00Z",
+        "period_end": "2026-10-01T00:00:00Z",
+        "granted_microcredits": "1000000",
+        "charged_microcredits": "99000",
+        "unreserved_net_microcredits": "901000",
+        "available_microcredits": "901000",
+        "held_microcredits": "0",
+        "provisional_microcredits": "0",
+        "exposure_blocked": false,
+        "exposure_as_of": null,
+        "debt_microcredits": "0",
+        "prior_debt_microcredits": "0",
+        "unpriced_segments": 0,
+        "open_intervals": 0,
+        "enforced": true,
+        "as_of": "2026-09-17T23:17:20.687665+09:00"
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T23:17:20.910893+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0,
+        "owned_services": 0
+      }
+    },
+    {
+      "scenario": "restore",
+      "workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+      "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+      "transitions": [
+        "Queued",
+        "Preparing",
+        "Running",
+        "Finished"
+      ],
+      "outcome": "Succeeded",
+      "release_state": "ReleaseVerified",
+      "time": {
+        "consumed_ms": 26000,
+        "remaining_ms": 13000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "training_results": [
+        {
+          "rank": 0,
+          "mode": "restore",
+          "start_step": 2,
+          "end_step": 6,
+          "steps": [
+            {
+              "step": 3,
+              "weight": 4.469714641571045,
+              "momentum": -12.318017959594727,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.07804882526397705,
+                0.1693209856748581,
+                0.098272487309224
+              ]
+            },
+            {
+              "step": 4,
+              "weight": 2.3757805824279785,
+              "momentum": 52.34835433959961,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.9959014654159546,
+                0.7375999689102173,
+                0.7534510244258992
+              ]
+            },
+            {
+              "step": 5,
+              "weight": 0.5854657888412476,
+              "momentum": 55.94733428955078,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.4543224573135376,
+                0.6417222023010254,
+                0.6476721992886727
+              ]
+            },
+            {
+              "step": 6,
+              "weight": -0.43378475308418274,
+              "momentum": 31.851577758789062,
+              "lr": 0.025600000000000008,
+              "draws": [
+                0.40079373121261597,
+                0.6906890273094177,
+                0.19715807381158934
+              ]
+            }
+          ],
+          "weights": [
+            -0.43378475308418274,
+            -0.43378475308418274
+          ],
+          "scheduler_last_epoch": 6,
+          "torch": "2.9.0a0+50eac811a6.nv25.09",
+          "cuda": "13.0"
+        },
+        {
+          "rank": 1,
+          "mode": "restore",
+          "start_step": 2,
+          "end_step": 6,
+          "steps": [
+            {
+              "step": 3,
+              "weight": 4.469714641571045,
+              "momentum": -12.318017959594727,
+              "lr": 0.04000000000000001,
+              "draws": [
+                0.13954079151153564,
+                0.43403351306915283,
+                0.38827863670090734
+              ]
+            },
+            {
+              "step": 4,
+              "weight": 2.3757805824279785,
+              "momentum": 52.34835433959961,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.8539074063301086,
+                0.7818475365638733,
+                0.04203535179573736
+              ]
+            },
+            {
+              "step": 5,
+              "weight": 0.5854657888412476,
+              "momentum": 55.94733428955078,
+              "lr": 0.03200000000000001,
+              "draws": [
+                0.4283100962638855,
+                0.6357942819595337,
+                0.9333866092215879
+              ]
+            },
+            {
+              "step": 6,
+              "weight": -0.43378475308418274,
+              "momentum": 31.851577758789062,
+              "lr": 0.025600000000000008,
+              "draws": [
+                0.005413353443145752,
+                0.6803680062294006,
+                0.11446109637468305
+              ]
+            }
+          ],
+          "weights": [
+            -0.43378475308418274,
+            -0.43378475308418274
+          ],
+          "scheduler_last_epoch": 6,
+          "torch": "2.9.0a0+50eac811a6.nv25.09",
+          "cuda": "13.0"
+        }
+      ],
+      "checkpoint": null,
+      "lineage": {
+        "requested_workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+        "root_workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+        "as_of": "2026-09-17T23:18:21.019664+09:00",
+        "max_items": 2,
+        "items": [
+          {
+            "workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+            "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+            "parent_workload_id": null,
+            "checkpoint_id": null,
+            "phase": "Finished",
+            "outcome": "Succeeded",
+            "release_state": "ReleaseVerified",
+            "baseline_step": 0,
+            "time": {
+              "limit_ms": 60000,
+              "consumed_ms": 21000,
+              "remaining_ms": 39000,
+              "provisional": false
+            },
+            "settled_usage": {
+              "gpu_ms": "41000",
+              "cpu_millicore_ms": "82000000",
+              "memory_byte_ms": "176093659136000"
+            },
+            "provisional_usage": {
+              "gpu_ms": "0",
+              "cpu_millicore_ms": "0",
+              "memory_byte_ms": "0"
+            },
+            "charged_microcredits": "41000",
+            "hold": {
+              "state": "Released",
+              "initial_microcredits": "180000",
+              "unconsumed_microcredits": "0",
+              "provisional_microcredits": "0",
+              "finalized_microcredits": "41000"
+            },
+            "latest_report": {
+              "schema_version": 1,
+              "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+              "epoch": 1,
+              "producer_boot_id": "5befcf41-4f01-5964-8915-3b9d77c11f6b",
+              "rank": 0,
+              "seq": 3,
+              "phase_revision": 1,
+              "phase": "train",
+              "unit": "step",
+              "completed": 2,
+              "total": 6,
+              "observed_at": "2026-09-17T14:17:05.659915Z"
+            },
+            "completed_this_attempt": 2
+          },
+          {
+            "workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+            "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+            "parent_workload_id": "c9d1814b-2145-46ee-af2d-02626a82861a",
+            "checkpoint_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+            "phase": "Finished",
+            "outcome": "Succeeded",
+            "release_state": "ReleaseVerified",
+            "baseline_step": 2,
+            "time": {
+              "limit_ms": 39000,
+              "consumed_ms": 26000,
+              "remaining_ms": 13000,
+              "provisional": false
+            },
+            "settled_usage": {
+              "gpu_ms": "49000",
+              "cpu_millicore_ms": "98000000",
+              "memory_byte_ms": "210453397504000"
+            },
+            "provisional_usage": {
+              "gpu_ms": "0",
+              "cpu_millicore_ms": "0",
+              "memory_byte_ms": "0"
+            },
+            "charged_microcredits": "49000",
+            "hold": {
+              "state": "Released",
+              "initial_microcredits": "138000",
+              "unconsumed_microcredits": "0",
+              "provisional_microcredits": "0",
+              "finalized_microcredits": "49000"
+            },
+            "latest_report": {
+              "schema_version": 1,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "epoch": 1,
+              "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8",
+              "rank": 0,
+              "seq": 5,
+              "phase_revision": 1,
+              "phase": "train",
+              "unit": "step",
+              "completed": 6,
+              "total": 6,
+              "observed_at": "2026-09-17T14:17:51.220586Z"
+            },
+            "completed_this_attempt": 4
+          }
+        ],
+        "totals": {
+          "original_limit_ms": 60000,
+          "consumed_ms": 47000,
+          "remaining_ms": 13000,
+          "provisional": false,
+          "settled_gpu_ms": "90000",
+          "charged_microcredits": "90000"
+        },
+        "affects_accounting": false,
+        "affects_deadline": false
+      },
+      "pod_reports": {
+        "outage": true,
+        "offline_pending": 4,
+        "crash_after_central_commit_exit": 73,
+        "reports": [
+          {
+            "rank": 0,
+            "seq": 1,
+            "body": {
+              "seq": 1,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 2,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:44.952566Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 2,
+            "body": {
+              "seq": 2,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 3,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:45.201625Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 3,
+            "body": {
+              "seq": 3,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 4,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:47.207570Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 4,
+            "body": {
+              "seq": 4,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 5,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:49.215845Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8"
+            }
+          },
+          {
+            "rank": 0,
+            "seq": 5,
+            "body": {
+              "seq": 5,
+              "rank": 0,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 6,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:51.220586Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 1,
+            "body": {
+              "seq": 1,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 2,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:44.935333Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "54c0c105-ba6d-5d03-8df2-5dbdd48fe3bc"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 2,
+            "body": {
+              "seq": 2,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 3,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:45.187765Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "54c0c105-ba6d-5d03-8df2-5dbdd48fe3bc"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 3,
+            "body": {
+              "seq": 3,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 4,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:47.195392Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "54c0c105-ba6d-5d03-8df2-5dbdd48fe3bc"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 4,
+            "body": {
+              "seq": 4,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 5,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:49.203161Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "54c0c105-ba6d-5d03-8df2-5dbdd48fe3bc"
+            }
+          },
+          {
+            "rank": 1,
+            "seq": 5,
+            "body": {
+              "seq": 5,
+              "rank": 1,
+              "unit": "step",
+              "epoch": 1,
+              "phase": "train",
+              "total": 6,
+              "completed": 6,
+              "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+              "observed_at": "2026-09-17T14:17:51.208139Z",
+              "phase_revision": 1,
+              "schema_version": 1,
+              "producer_boot_id": "54c0c105-ba6d-5d03-8df2-5dbdd48fe3bc"
+            }
+          }
+        ],
+        "revoked": 2,
+        "tokens_removed": true,
+        "page": {
+          "items": [
+            {
+              "body": {
+                "schema_version": 1,
+                "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+                "epoch": 1,
+                "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8",
+                "rank": 0,
+                "seq": 1,
+                "phase_revision": 1,
+                "phase": "train",
+                "unit": "step",
+                "completed": 2,
+                "total": 6,
+                "observed_at": "2026-09-17T14:17:44.952566Z"
+              },
+              "received_at": "2026-09-17T23:17:53.603752+09:00"
+            },
+            {
+              "body": {
+                "schema_version": 1,
+                "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+                "epoch": 1,
+                "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8",
+                "rank": 0,
+                "seq": 2,
+                "phase_revision": 1,
+                "phase": "train",
+                "unit": "step",
+                "completed": 3,
+                "total": 6,
+                "observed_at": "2026-09-17T14:17:45.201625Z"
+              },
+              "received_at": "2026-09-17T23:17:54.477357+09:00"
+            }
+          ],
+          "next_after_seq": 2
+        },
+        "final_progress": {
+          "execution_progress": {
+            "baseline_step": 2,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": 4,
+            "remaining_steps": 0,
+            "stage_complete": true
+          },
+          "workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+          "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+          "as_of": "2026-09-17T23:18:20.827115+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "1c05e683-e566-5b83-b070-e4bf464a5281",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+                  "epoch": 1,
+                  "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8",
+                  "rank": 0,
+                  "seq": 5,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:51.220586Z"
+                },
+                "received_at": "2026-09-17T23:18:16.740814+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 9,
+                  "state": "Complete",
+                  "collected_seq": 5
+                },
+                "received_at": "2026-09-17T23:18:17.153228+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c9892d5f-152e-58da-9add-ebc8084e8d82",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+                  "epoch": 1,
+                  "producer_boot_id": "54c0c105-ba6d-5d03-8df2-5dbdd48fe3bc",
+                  "rank": 1,
+                  "seq": 5,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:51.208139Z"
+                },
+                "received_at": "2026-09-17T23:18:17.695105+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 8,
+                  "state": "Complete",
+                  "collected_seq": 5
+                },
+                "received_at": "2026-09-17T23:18:18.195773+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+            "epoch": 1,
+            "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8",
+            "rank": 0,
+            "seq": 5,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 6,
+            "total": 6,
+            "observed_at": "2026-09-17T14:17:51.220586Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "attempt-inactive",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        }
+      },
+      "eta_observations": [
+        {
+          "execution_progress": {
+            "baseline_step": 2,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+          "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+          "as_of": "2026-09-17T23:17:35.329387+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": null,
+              "latest": null,
+              "health": "missing",
+              "source": null,
+              "collection": null
+            },
+            {
+              "rank": 1,
+              "producer_id": null,
+              "latest": null,
+              "health": "missing",
+              "source": null,
+              "collection": null
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "missing-report",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 2,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+          "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+          "as_of": "2026-09-17T23:17:42.596740+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "1c05e683-e566-5b83-b070-e4bf464a5281",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 2,
+                  "state": "LogsUnavailable",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:17:39.701684+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c9892d5f-152e-58da-9add-ebc8084e8d82",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 1,
+                  "state": "LogsUnavailable",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:17:42.329832+09:00"
+              }
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "collector-unavailable",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 2,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": null,
+            "remaining_steps": null,
+            "stage_complete": false
+          },
+          "workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+          "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+          "as_of": "2026-09-17T23:17:46.061668+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "1c05e683-e566-5b83-b070-e4bf464a5281",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 3,
+                  "state": "Healthy",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:17:45.538617+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c9892d5f-152e-58da-9add-ebc8084e8d82",
+              "latest": null,
+              "health": "stale",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 2,
+                  "state": "Healthy",
+                  "collected_seq": 0
+                },
+                "received_at": "2026-09-17T23:17:45.702651+09:00"
+              }
+            }
+          ],
+          "progress": null,
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "rank-report-unavailable",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        },
+        {
+          "execution_progress": {
+            "baseline_step": 2,
+            "stage_end_step": 6,
+            "total_steps": 6,
+            "completed_this_attempt": 4,
+            "remaining_steps": 0,
+            "stage_complete": true
+          },
+          "workload_id": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+          "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+          "as_of": "2026-09-17T23:18:18.813923+09:00",
+          "aggregation": "rank-0-global",
+          "ranks": [
+            {
+              "rank": 0,
+              "producer_id": "1c05e683-e566-5b83-b070-e4bf464a5281",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+                  "epoch": 1,
+                  "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8",
+                  "rank": 0,
+                  "seq": 5,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:51.220586Z"
+                },
+                "received_at": "2026-09-17T23:18:16.740814+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 9,
+                  "state": "Complete",
+                  "collected_seq": 5
+                },
+                "received_at": "2026-09-17T23:18:17.153228+09:00"
+              }
+            },
+            {
+              "rank": 1,
+              "producer_id": "c9892d5f-152e-58da-9add-ebc8084e8d82",
+              "latest": {
+                "body": {
+                  "schema_version": 1,
+                  "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+                  "epoch": 1,
+                  "producer_boot_id": "54c0c105-ba6d-5d03-8df2-5dbdd48fe3bc",
+                  "rank": 1,
+                  "seq": 5,
+                  "phase_revision": 1,
+                  "phase": "train",
+                  "unit": "step",
+                  "completed": 6,
+                  "total": 6,
+                  "observed_at": "2026-09-17T14:17:51.208139Z"
+                },
+                "received_at": "2026-09-17T23:18:17.695105+09:00"
+              },
+              "health": "revoked",
+              "source": "kubernetes-checkpoint-log-v1",
+              "collection": {
+                "body": {
+                  "seq": 8,
+                  "state": "Complete",
+                  "collected_seq": 5
+                },
+                "received_at": "2026-09-17T23:18:18.195773+09:00"
+              }
+            }
+          ],
+          "progress": {
+            "schema_version": 1,
+            "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+            "epoch": 1,
+            "producer_boot_id": "adf8a284-ca64-5317-9b8c-9c804b01ccb8",
+            "rank": 0,
+            "seq": 5,
+            "phase_revision": 1,
+            "phase": "train",
+            "unit": "step",
+            "completed": 6,
+            "total": 6,
+            "observed_at": "2026-09-17T14:17:51.220586Z"
+          },
+          "eta": {
+            "seconds": null,
+            "scope": "execution-stage",
+            "method": "positive-window-v1",
+            "reason": "attempt-inactive",
+            "window_samples": 0
+          },
+          "affects_deadline": false,
+          "affects_accounting": false
+        }
+      ],
+      "allocation_summary": {
+        "gpu_ms_sum": 49000,
+        "elapsed_union_ms": 26000
+      },
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "138000",
+        "finalized_microcredits": "49000"
+      },
+      "ledger_rows": 2,
+      "balance": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "scope": "project",
+        "account_id": "75e443e9-66a3-43f2-a31b-ffe671f51876",
+        "revision": 1,
+        "period_start": "2026-09-01T00:00:00Z",
+        "period_end": "2026-10-01T00:00:00Z",
+        "granted_microcredits": "1000000",
+        "charged_microcredits": "148000",
+        "unreserved_net_microcredits": "852000",
+        "available_microcredits": "852000",
+        "held_microcredits": "0",
+        "provisional_microcredits": "0",
+        "exposure_blocked": false,
+        "exposure_as_of": null,
+        "debt_microcredits": "0",
+        "prior_debt_microcredits": "0",
+        "unpriced_segments": 0,
+        "open_intervals": 0,
+        "enforced": true,
+        "as_of": "2026-09-17T23:18:19.912168+09:00"
+      },
+      "reconciliation": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "as_of": "2026-09-17T23:18:20.145148+09:00",
+        "consistent": true,
+        "quota_mismatches": [],
+        "rounding_mismatches": [],
+        "hold_mismatches": [],
+        "truncated": false,
+        "unknown_reservations": 0,
+        "repair_performed": false
+      },
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0,
+        "owned_services": 0
+      }
+    }
+  ],
+  "comparison": {
+    "source_workload": "c9d1814b-2145-46ee-af2d-02626a82861a",
+    "source_attempt": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+    "resumed_workload": "3f675582-9b4f-488f-9b4f-23ac668c6eff",
+    "resumed_attempt": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+    "baseline_steps": 6,
+    "saved_step": 2,
+    "restored_start_step": 2,
+    "ranks_verified": 2,
+    "rng_draws_exact": true,
+    "model_optimizer_scheduler_tolerance": 1e-06,
+    "source_consumed_ms": 21000,
+    "resumed_limit_ms": 39000,
+    "finished_at": "2026-09-17T14:18:23.041053+00:00"
+  },
+  "services": [
+    {
+      "name": "gp-8de8f593-e3c5-496b-8631-3bbfde96c447-rdzv",
+      "uid": "42d5d188-2ed4-4f7c-a0d5-e21ef8dc132a",
+      "spec": {
+        "clusterIP": "10.43.39.23",
+        "clusterIPs": [
+          "10.43.39.23"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "rdzv",
+            "port": 29500,
+            "protocol": "TCP",
+            "targetPort": 29500
+          }
+        ],
+        "publishNotReadyAddresses": true,
+        "selector": {
+          "gpu-platform.dev/attempt": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+          "gpu-platform.dev/rank": "0"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "name": "gp-fd5bafdf-b659-48b6-a781-ae0c07b09b49-rdzv",
+      "uid": "9e1ff85c-30b1-4f30-af5b-f60d12a6c8ea",
+      "spec": {
+        "clusterIP": "10.43.49.186",
+        "clusterIPs": [
+          "10.43.49.186"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "rdzv",
+            "port": 29500,
+            "protocol": "TCP",
+            "targetPort": 29500
+          }
+        ],
+        "publishNotReadyAddresses": true,
+        "selector": {
+          "gpu-platform.dev/attempt": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+          "gpu-platform.dev/rank": "0"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "name": "gp-93cd305d-7d27-40d8-9e7f-b4eb6f911d36-rdzv",
+      "uid": "5f1658fb-8fdd-4890-8608-9f31939ac8fe",
+      "spec": {
+        "clusterIP": "10.43.201.90",
+        "clusterIPs": [
+          "10.43.201.90"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "rdzv",
+            "port": 29500,
+            "protocol": "TCP",
+            "targetPort": 29500
+          }
+        ],
+        "publishNotReadyAddresses": true,
+        "selector": {
+          "gpu-platform.dev/attempt": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+          "gpu-platform.dev/rank": "0"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      }
+    }
+  ],
+  "storage_probe": {
+    "started_at": "2026-09-17T14:12:35.536441+00:00",
+    "claims": [
+      {
+        "claim_name": "checkpoint-r0",
+        "claim_uid": "252c0b96-f0a0-48fc-988d-1f2ea9457637",
+        "volume_name": "pvc-252c0b96-f0a0-48fc-988d-1f2ea9457637",
+        "volume_uid": "e7625beb-ba38-463f-a56f-a1889cda3d8e",
+        "storage_class": "gpu-platform-dev-checkpoint-v021",
+        "capacity": {
+          "storage": "1Gi"
+        },
+        "access_modes": [
+          "ReadWriteOnce"
+        ]
+      },
+      {
+        "claim_name": "checkpoint-r1",
+        "claim_uid": "ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+        "volume_name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+        "volume_uid": "8837414b-19ed-4787-a105-17959a9d6544",
+        "storage_class": "gpu-platform-dev-checkpoint-v021",
+        "capacity": {
+          "storage": "1Gi"
+        },
+        "access_modes": [
+          "ReadWriteOnce"
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "name": "storage-write-r0",
+        "uid": "7233ac79-468a-4821-8e62-1c0f98caee28",
+        "pod_uid": "89348913-1b47-45a2-88af-4ec36cdce716",
+        "node": "workstation1",
+        "result": {
+          "phase": "write",
+          "rank": 0,
+          "uid": 65532,
+          "bytes": 24,
+          "available_bytes": 1003892736,
+          "result": "verified"
+        }
+      },
+      {
+        "name": "storage-write-r1",
+        "uid": "76e6794b-1071-4b0a-b96e-e6327ed87434",
+        "pod_uid": "c791c609-892c-4e23-a7f1-d4c2910a17a4",
+        "node": "spark-6bd6",
+        "result": {
+          "phase": "write",
+          "rank": 1,
+          "uid": 65532,
+          "bytes": 24,
+          "available_bytes": 1003892736,
+          "result": "verified"
+        }
+      },
+      {
+        "name": "storage-read-r0",
+        "uid": "2aac744a-fbc9-4f3e-a66f-f3ad78c8689d",
+        "pod_uid": "635680f1-646e-4dfd-9b92-07a69c143f9d",
+        "node": "workstation1",
+        "result": {
+          "phase": "read",
+          "rank": 0,
+          "uid": 65532,
+          "bytes": 24,
+          "available_bytes": 1003892736,
+          "result": "verified"
+        }
+      },
+      {
+        "name": "storage-read-r1",
+        "uid": "0e599b7e-58b3-4f17-86bd-8eeee8b6e1e6",
+        "pod_uid": "1700c830-73cf-436d-97aa-a532df1bb063",
+        "node": "spark-6bd6",
+        "result": {
+          "phase": "read",
+          "rank": 1,
+          "uid": 65532,
+          "bytes": 24,
+          "available_bytes": 1003892736,
+          "result": "verified"
+        }
+      }
+    ],
+    "finished_at": "2026-09-17T14:13:23.536335+00:00"
+  },
+  "artifact_probe": {
+    "started_at": "2026-09-17T14:18:56.901911+00:00",
+    "exports": [
+      {
+        "name": "artifact-export-r0",
+        "job_uid": "86a476fa-ade9-49b3-8176-7e39924762d9",
+        "pod_uid": "54089198-653b-4676-a13f-12e7499cb105",
+        "node": "workstation1",
+        "exit_code": 0,
+        "size": 11805,
+        "sha256": "1bc0105535e3577b0cb6ad15120a01bcd3c2a0a55aeb4a85eaa825df78445b04"
+      },
+      {
+        "name": "artifact-export-r1",
+        "job_uid": "886d7961-d254-4adf-8557-bb0336d6a3af",
+        "pod_uid": "9520e4f6-34f3-4ff8-bc9d-e2dd98518610",
+        "node": "spark-6bd6",
+        "exit_code": 0,
+        "size": 11805,
+        "sha256": "5b01b2820987a423e22c0fdfce329459f7d381f83d3b8222b6d6a4af8f0b23c1"
+      }
+    ],
+    "crash_probe": [
+      {
+        "name": "artifact-crash-stage",
+        "job_uid": "524841e7-24d6-45a8-926e-7ea8ec564d28",
+        "pod_uid": "a5ee2bef-e4d1-41cf-bdb9-0be9b297b71f",
+        "node": "workstation1",
+        "exit_code": 73,
+        "source_attempt": "0fa19324-e3b9-4db2-b456-bbbe7634da94",
+        "staged": true
+      },
+      {
+        "name": "artifact-crash-check",
+        "job_uid": "89494b57-c6ff-4252-aba0-fb8b89e9625e",
+        "pod_uid": "629ecbef-fd93-49be-aa84-4f828f3639c0",
+        "node": "workstation1",
+        "exit_code": 0,
+        "missing_manifest_rejected": true
+      }
+    ],
+    "finished_at": "2026-09-17T14:20:05.328987+00:00"
+  },
+  "rbac": [
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "batch",
+        "resource": "jobs",
+        "verb": "patch",
+        "namespace": "gpu-platform-dev-p-ddp-v021"
+      },
+      "allowed": true,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumeclaims",
+        "verb": "get",
+        "namespace": "gpu-platform-dev-p-ddp-v021",
+        "name": "checkpoint-r0"
+      },
+      "allowed": true,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumeclaims",
+        "verb": "delete",
+        "namespace": "gpu-platform-dev-p-ddp-v021",
+        "name": "checkpoint-r0"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumes",
+        "verb": "get",
+        "name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29"
+      },
+      "allowed": true,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumes",
+        "verb": "get",
+        "name": "other-volume"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumes",
+        "verb": "list"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "secrets",
+        "verb": "list",
+        "namespace": "gpu-platform-dev-p-ddp-v021"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "execution",
+      "attributes": {
+        "group": "",
+        "resource": "serviceaccounts/token",
+        "verb": "create",
+        "namespace": "gpu-platform-dev-p-ddp-v021"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "batch",
+        "resource": "jobs",
+        "verb": "patch",
+        "namespace": "gpu-platform-dev-p-ddp-v021"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumeclaims",
+        "verb": "get",
+        "namespace": "gpu-platform-dev-p-ddp-v021",
+        "name": "checkpoint-r0"
+      },
+      "allowed": true,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumeclaims",
+        "verb": "delete",
+        "namespace": "gpu-platform-dev-p-ddp-v021",
+        "name": "checkpoint-r0"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumes",
+        "verb": "get",
+        "name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29"
+      },
+      "allowed": true,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumes",
+        "verb": "get",
+        "name": "other-volume"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "persistentvolumes",
+        "verb": "list"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "secrets",
+        "verb": "list",
+        "namespace": "gpu-platform-dev-p-ddp-v021"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    },
+    {
+      "actor": "observer",
+      "attributes": {
+        "group": "",
+        "resource": "serviceaccounts/token",
+        "verb": "create",
+        "namespace": "gpu-platform-dev-p-ddp-v021"
+      },
+      "allowed": false,
+      "expires_at": "2026-09-17T14:44:12Z"
+    }
+  ],
+  "cleanup": {
+    "started_at": "2026-09-17T14:20:35.252943+00:00",
+    "jobs_before": 0,
+    "pods_before": 0,
+    "deleted": [
+      {
+        "kind": "PersistentVolumeClaim",
+        "name": "checkpoint-r1",
+        "uid": "ecafbe3a-304f-4916-8fba-fa9f3a579e29"
+      },
+      {
+        "kind": "PersistentVolumeClaim",
+        "name": "checkpoint-r0",
+        "uid": "252c0b96-f0a0-48fc-988d-1f2ea9457637"
+      },
+      {
+        "kind": "StorageClass",
+        "name": "gpu-platform-dev-checkpoint-v021",
+        "uid": "fbbc54ad-4c12-43fe-ae80-f90880083a4b"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-ddp-v021-observer",
+        "uid": "23393ee7-05be-4c29-81d2-97aac4ec6033"
+      },
+      {
+        "kind": "RoleBinding",
+        "name": "recovery-observer",
+        "uid": "b3890ccd-cc72-4246-8e97-aa3b53da583d"
+      },
+      {
+        "kind": "Role",
+        "name": "recovery-observer",
+        "uid": "84d3e61a-c143-41da-a70b-5940b96a64ff"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "recovery-observer",
+        "uid": "b3ba641f-27e6-474c-b7ef-58483d761aa8"
+      },
+      {
+        "kind": "NetworkPolicy",
+        "name": "default-deny",
+        "uid": "d1d763ae-07a5-4aec-b35a-094f6b43b86c"
+      },
+      {
+        "kind": "LimitRange",
+        "name": "gpu-smoke",
+        "uid": "01780529-4a72-4048-a66c-c9c026b8d936"
+      },
+      {
+        "kind": "ResourceQuota",
+        "name": "gpu-smoke",
+        "uid": "65dce7a5-f18c-4633-9b31-9979a4e3c9b1"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-ddp-v021-identity",
+        "uid": "c27804e5-c87a-4b0c-bf46-c7b00d739785"
+      },
+      {
+        "kind": "ClusterRole",
+        "name": "gpu-platform-dev-ddp-v021-identity",
+        "uid": "e3b79c22-737d-4238-9162-c9728ed811ca"
+      },
+      {
+        "kind": "RoleBinding",
+        "name": "gpu-jobs",
+        "uid": "49d65ccd-26f3-49bb-b781-a607d9d9e1e1"
+      },
+      {
+        "kind": "Role",
+        "name": "gpu-jobs",
+        "uid": "e848dfab-281f-4a2c-820a-4377473c53f3"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "workload",
+        "uid": "016c4c4b-ff6d-448f-a1be-aff83ad848f2"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "agent-execution",
+        "uid": "7ecc74ef-ba2a-46a2-b44e-21c491eaf135"
+      },
+      {
+        "kind": "Namespace",
+        "name": "gpu-platform-dev-p-ddp-v021",
+        "uid": "ae0dc446-f998-4de4-823f-201002dd48bd"
+      }
+    ],
+    "credential_checks": [
+      {
+        "actor": "execution",
+        "before_status": 200,
+        "after_status": 401
+      },
+      {
+        "actor": "observer",
+        "before_status": 200,
+        "after_status": 401
+      }
+    ],
+    "persistent_volumes_deleted": [
+      {
+        "name": "pvc-252c0b96-f0a0-48fc-988d-1f2ea9457637",
+        "uid": "e7625beb-ba38-463f-a56f-a1889cda3d8e",
+        "handle": "pvc-252c0b96-f0a0-48fc-988d-1f2ea9457637"
+      },
+      {
+        "name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+        "uid": "8837414b-19ed-4787-a105-17959a9d6544",
+        "handle": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29"
+      }
+    ],
+    "storageclass_absent": true,
+    "longhorn_volumes_absent": true,
+    "namespace_absent": true,
+    "cluster_rbac_absent": true,
+    "local_cluster_tokens_removed": true,
+    "local_signing_private_key_removed": true,
+    "finished_at": "2026-09-17T14:20:48.453564+00:00"
+  },
+  "gpu_final": [
+    {
+      "node": "workstation1",
+      "compute_processes": 0,
+      "observed_at": "2026-09-17T14:20:48.790466+00:00"
+    },
+    {
+      "node": "spark-6bd6",
+      "compute_processes": 0,
+      "observed_at": "2026-09-17T14:20:48.990389+00:00"
+    }
+  ],
+  "final_state": {
+    "producers": [
+      {
+        "id": "44678f64-920c-52f2-9d42-b91a8fb4bac2",
+        "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+        "rank": 0,
+        "source": "kubernetes-checkpoint-log-v1",
+        "progress_contract": {
+          "end": 6,
+          "total": 6,
+          "baseline": 0
+        },
+        "expires_at": "2026-09-17 23:17:22.403740+09:00",
+        "revoked": true,
+        "collection": {
+          "seq": 5,
+          "state": "Complete",
+          "collected_seq": 7
+        },
+        "reports": 7
+      },
+      {
+        "id": "c701f51e-240d-55ee-9446-aae6e0bd8f71",
+        "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+        "rank": 1,
+        "source": "kubernetes-checkpoint-log-v1",
+        "progress_contract": {
+          "end": 6,
+          "total": 6,
+          "baseline": 0
+        },
+        "expires_at": "2026-09-17 23:17:22.403740+09:00",
+        "revoked": true,
+        "collection": {
+          "seq": 4,
+          "state": "Complete",
+          "collected_seq": 7
+        },
+        "reports": 7
+      },
+      {
+        "id": "3008cbd9-04bc-58bf-a0fe-c8b56469a184",
+        "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+        "rank": 1,
+        "source": "kubernetes-checkpoint-log-v1",
+        "progress_contract": {
+          "end": 2,
+          "total": 6,
+          "baseline": 0
+        },
+        "expires_at": "2026-09-17 23:18:14.581663+09:00",
+        "revoked": true,
+        "collection": {
+          "seq": 3,
+          "state": "Complete",
+          "collected_seq": 3
+        },
+        "reports": 3
+      },
+      {
+        "id": "78707ca5-3c29-519a-9e36-d874aa2c5dc8",
+        "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+        "rank": 0,
+        "source": "kubernetes-checkpoint-log-v1",
+        "progress_contract": {
+          "end": 2,
+          "total": 6,
+          "baseline": 0
+        },
+        "expires_at": "2026-09-17 23:18:14.581663+09:00",
+        "revoked": true,
+        "collection": {
+          "seq": 5,
+          "state": "Complete",
+          "collected_seq": 3
+        },
+        "reports": 3
+      },
+      {
+        "id": "1c05e683-e566-5b83-b070-e4bf464a5281",
+        "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+        "rank": 0,
+        "source": "kubernetes-checkpoint-log-v1",
+        "progress_contract": {
+          "end": 6,
+          "total": 6,
+          "baseline": 2
+        },
+        "expires_at": "2026-09-17 23:18:35.206997+09:00",
+        "revoked": true,
+        "collection": {
+          "seq": 9,
+          "state": "Complete",
+          "collected_seq": 5
+        },
+        "reports": 5
+      },
+      {
+        "id": "c9892d5f-152e-58da-9add-ebc8084e8d82",
+        "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+        "rank": 1,
+        "source": "kubernetes-checkpoint-log-v1",
+        "progress_contract": {
+          "end": 6,
+          "total": 6,
+          "baseline": 2
+        },
+        "expires_at": "2026-09-17 23:18:35.206997+09:00",
+        "revoked": true,
+        "collection": {
+          "seq": 8,
+          "state": "Complete",
+          "collected_seq": 5
+        },
+        "reports": 5
+      }
+    ],
+    "holds": [
+      {
+        "state": "Released",
+        "count": 3,
+        "finalized_microcredits": "148000"
+      }
+    ],
+    "reservations": [
+      {
+        "state": "Released",
+        "count": 3
+      }
+    ],
+    "ledger": {
+      "rows": 6,
+      "gpu_ms": "148000"
+    },
+    "group_pins": [
+      {
+        "attempt_id": "8de8f593-e3c5-496b-8631-3bbfde96c447",
+        "body": {
+          "ranks": [
+            {
+              "job_uid": "67a4ac40-767c-404e-8203-d3832265a4cb",
+              "pod_uids": [
+                "a8b75aa5-1018-43a6-a4c6-230176d4b993"
+              ]
+            },
+            {
+              "job_uid": "9bd4acc8-8581-4441-8ab7-b215f43f2e6b",
+              "pod_uids": [
+                "b30789f3-401e-41e5-a1d9-3943c0e68e4e"
+              ]
+            }
+          ],
+          "scope": {
+            "ranks": [
+              {
+                "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+                "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+                "node_name": "workstation1",
+                "architecture": "amd64"
+              },
+              {
+                "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b",
+                "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+                "node_name": "spark-6bd6",
+                "architecture": "arm64"
+              }
+            ],
+            "hold_seconds": 0,
+            "namespace_uid": "ae0dc446-f998-4de4-823f-201002dd48bd",
+            "report_profile": "pod-log-v2",
+            "checkpoint_storage": {
+              "ranks": [
+                {
+                  "claim_uid": "252c0b96-f0a0-48fc-988d-1f2ea9457637",
+                  "claim_name": "checkpoint-r0",
+                  "volume_uid": "e7625beb-ba38-463f-a56f-a1889cda3d8e",
+                  "volume_name": "pvc-252c0b96-f0a0-48fc-988d-1f2ea9457637"
+                },
+                {
+                  "claim_uid": "ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+                  "claim_name": "checkpoint-r1",
+                  "volume_uid": "8837414b-19ed-4787-a105-17959a9d6544",
+                  "volume_name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29"
+                }
+              ],
+              "profile": "rank-pvc-v1"
+            },
+            "rendezvous_profile": "cluster-ip-v1",
+            "checkpoint_execution": {
+              "mode": "baseline"
+            }
+          },
+          "service_uid": "42d5d188-2ed4-4f7c-a0d5-e21ef8dc132a"
+        }
+      },
+      {
+        "attempt_id": "93cd305d-7d27-40d8-9e7f-b4eb6f911d36",
+        "body": {
+          "ranks": [
+            {
+              "job_uid": "91f639e0-5394-4a31-99a3-461a5ef75cb8",
+              "pod_uids": [
+                "9b627129-5c3f-4b6b-99d4-a8237d0fa180"
+              ]
+            },
+            {
+              "job_uid": "9f758fc7-807e-4344-a559-089055438671",
+              "pod_uids": [
+                "13cac50e-7aae-4ce2-afe8-bf3482ca4828"
+              ]
+            }
+          ],
+          "scope": {
+            "ranks": [
+              {
+                "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+                "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+                "node_name": "workstation1",
+                "architecture": "amd64"
+              },
+              {
+                "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b",
+                "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+                "node_name": "spark-6bd6",
+                "architecture": "arm64"
+              }
+            ],
+            "hold_seconds": 0,
+            "namespace_uid": "ae0dc446-f998-4de4-823f-201002dd48bd",
+            "report_profile": "pod-log-v2",
+            "checkpoint_storage": {
+              "ranks": [
+                {
+                  "claim_uid": "252c0b96-f0a0-48fc-988d-1f2ea9457637",
+                  "claim_name": "checkpoint-r0",
+                  "volume_uid": "e7625beb-ba38-463f-a56f-a1889cda3d8e",
+                  "volume_name": "pvc-252c0b96-f0a0-48fc-988d-1f2ea9457637"
+                },
+                {
+                  "claim_uid": "ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+                  "claim_name": "checkpoint-r1",
+                  "volume_uid": "8837414b-19ed-4787-a105-17959a9d6544",
+                  "volume_name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29"
+                }
+              ],
+              "profile": "rank-pvc-v1"
+            },
+            "rendezvous_profile": "cluster-ip-v1",
+            "checkpoint_execution": {
+              "mode": "restore",
+              "restore": {
+                "step": 2,
+                "format": "ddp-linear-momentum-v1",
+                "shards": [
+                  {
+                    "file": "rank-0.bin",
+                    "rank": 0,
+                    "size": 11805,
+                    "sha256": "1bc0105535e3577b0cb6ad15120a01bcd3c2a0a55aeb4a85eaa825df78445b04",
+                    "pod_uid": "59c37dcd-870d-4366-b0d9-5c4789bda2f1"
+                  },
+                  {
+                    "file": "rank-1.bin",
+                    "rank": 1,
+                    "size": 11805,
+                    "sha256": "5b01b2820987a423e22c0fdfce329459f7d381f83d3b8222b6d6a4af8f0b23c1",
+                    "pod_uid": "0356e7b5-9853-4632-b2e4-423c2c65af41"
+                  }
+                ],
+                "world_size": 2,
+                "binding_digest": "97bf5d6899d212d2dd30b3030647fc4a25e02ebdd072008363d4c97a65604a4d",
+                "source_attempt": "fd5bafdf-b659-48b6-a781-ae0c07b09b49"
+              }
+            }
+          },
+          "service_uid": "5f1658fb-8fdd-4890-8608-9f31939ac8fe"
+        }
+      },
+      {
+        "attempt_id": "fd5bafdf-b659-48b6-a781-ae0c07b09b49",
+        "body": {
+          "ranks": [
+            {
+              "job_uid": "b70b6dac-73ca-4b8c-afc6-3fede9dd3fbb",
+              "pod_uids": [
+                "59c37dcd-870d-4366-b0d9-5c4789bda2f1"
+              ]
+            },
+            {
+              "job_uid": "d9108633-7ba2-4123-9ca9-41a53d54b6d7",
+              "pod_uids": [
+                "0356e7b5-9853-4632-b2e4-423c2c65af41"
+              ]
+            }
+          ],
+          "scope": {
+            "ranks": [
+              {
+                "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+                "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+                "node_name": "workstation1",
+                "architecture": "amd64"
+              },
+              {
+                "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b",
+                "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+                "node_name": "spark-6bd6",
+                "architecture": "arm64"
+              }
+            ],
+            "hold_seconds": 0,
+            "namespace_uid": "ae0dc446-f998-4de4-823f-201002dd48bd",
+            "report_profile": "pod-log-v2",
+            "checkpoint_storage": {
+              "ranks": [
+                {
+                  "claim_uid": "252c0b96-f0a0-48fc-988d-1f2ea9457637",
+                  "claim_name": "checkpoint-r0",
+                  "volume_uid": "e7625beb-ba38-463f-a56f-a1889cda3d8e",
+                  "volume_name": "pvc-252c0b96-f0a0-48fc-988d-1f2ea9457637"
+                },
+                {
+                  "claim_uid": "ecafbe3a-304f-4916-8fba-fa9f3a579e29",
+                  "claim_name": "checkpoint-r1",
+                  "volume_uid": "8837414b-19ed-4787-a105-17959a9d6544",
+                  "volume_name": "pvc-ecafbe3a-304f-4916-8fba-fa9f3a579e29"
+                }
+              ],
+              "profile": "rank-pvc-v1"
+            },
+            "rendezvous_profile": "cluster-ip-v1",
+            "checkpoint_execution": {
+              "mode": "save"
+            }
+          },
+          "service_uid": "9e1ff85c-30b1-4f30-af5b-f60d12a6c8ea"
+        }
+      }
+    ],
+    "migration_count": 18,
+    "local_collectors": {
+      "producers": 6,
+      "complete": 6,
+      "remaining_tokens": 0
+    }
+  },
+  "databases": [
+    {
+      "directory": ".local/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/cpu-live/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/gpu-live-v015/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/gpu-hold-v015/postgres",
+      "schema_last_recorded": 11,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/ddp-v016/postgres",
+      "schema_last_recorded": 12,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/ddp-v017/postgres",
+      "schema_last_recorded": 14,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/ddp-v018/postgres",
+      "schema_last_recorded": 15,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/checkpoint-v019/postgres",
+      "schema_last_recorded": 16,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/checkpoint-v020/postgres",
+      "schema_last_recorded": 17,
+      "pg_ctl_status": 3,
+      "opened_this_batch": false
+    },
+    {
+      "directory": ".local/checkpoint-v021/postgres",
+      "schema_last_recorded": 18,
+      "pg_ctl_status": 3,
+      "opened_this_batch": true
+    }
+  ],
+  "counts": {
+    "gpu_groups": 3,
+    "gpu_jobs": 6,
+    "gpu_zero_probe_jobs": 8,
+    "separate_dns_gpu_zero_jobs": 6,
+    "bootstrap_objects": 17,
+    "raw_gpu_ms": 148000,
+    "charged_microcredits": 148000,
+    "remaining_microcredits": 852000
+  },
+  "limitations": [
+    "Fixed template v5, two pinned nodes/images and rank-local RWO PVC only; not arbitrary training, mandatory reporting, preemption, inference or user kubeconfig.",
+    "Earlier v4 failures and charges remain unchanged. The controlled GPU-zero diagnostic reproduces a negative DNS cache path; it does not prove every historical timeout had the same cause.",
+    "API/worker process outage and collector central-commit crash are tested, not node/API network partition, independent physical deadlines, hardware power loss or production HA.",
+    "Short-workload ETA observations are not general accuracy acceptance.",
+    "Complete checkpoints are historical evidence. Test PVCs are removed after private artifact export and cannot be immediately resumed in the torn-down scope."
+  ],
+  "raw_sha256": {
+    "restore-report-observations.json": "f49b42b586f1192fb32d580c1a69fffe3cafb639f8c9df4fea3df51cb8878b6f",
+    "storage-probe.json": "0f20c3b17700ee9219e427805df7abb67a93dbeb6d509eea21181a674da4c620",
+    "save-result.json": "50158b2ad7a1544c21719848d4db3842981b6365b0e4274aa78338ff3d01019c",
+    "service-observations.json": "683e5b4326c9190f5dc139071029e0fc375ef22b75bf05bcafbf2b830a8e134c",
+    "baseline-report-observations.json": "4f225eeccaed733c0c94fde66bd95406e4d00e30945243b37af0bbe366e9f560",
+    "cleanup-results.json": "1b31aef6a2193a0d6043b178d4f7bde7d71e65865ea4125311f4c972ecce0c9e",
+    "final-gpu-state.json": "97dcda307b2ab21e371d28f8e002eda2d5563e4c6164cd851f6483caf3c8a682",
+    "final-state.json": "ea0fd1c0975d5883e8b143f6b12675700038ddccfc356d761ef81445947e607b",
+    "artifact-probe.json": "d4230fa385cd23665d3be8605b515ed9def5da91de1b064733ea1ecb49aeecfe",
+    "restore-result.json": "853022f321a47ebb6b4b690d3c7721006339cc94fe3b44efc6b208333894e4d4",
+    "comparison.json": "b6a67daab7b24ee56dd9dda8873f420d847cac9931aca743e50a72b95eae15ec",
+    "execution-plan.json": "a59759fb300906234cf73459389f2331e0a4c560d350a98a6a3721ff9528ace8",
+    "rbac-results.json": "3f521f501fb7aed5f02db3e38d0fb1ef14980d342539a9aab9ef4f9a1e7c9910",
+    "baseline-result.json": "49b1b6c64d55f70029f3f45059367a4b85d6fb4e87bd209fdc7bfc0f6dc03ee6",
+    "save-report-observations.json": "b60e31c5d2b9e6ee9abb365af7c7b684478a23709226cf1642574347266173b8",
+    "full-tests.log": "aac8f3c7c86ac2ecc75541c440229571fcdd5dfb4b992fe325d5ef089baa1e84",
+    "targeted-tests.log": "19569d7da6cfd95f585003d0a3730e074e4860c1ddd42de17846352b3beca01f"
+  },
+  "development_validation": {
+    "full_suite": {
+      "passed": 405,
+      "warnings": 2,
+      "seconds": 542.63
+    },
+    "targeted_suite": {
+      "passed": 118,
+      "warnings": 2,
+      "seconds": 149.28,
+      "included_in_full_suite": true
+    },
+    "ruff_formatted_files": 161,
+    "mypy_sources": 116,
+    "openapi_snapshot": "current",
+    "requirement_rows": 268,
+    "handoff_hashes": 11,
+    "local_document_links": 601,
+    "artifacts": {
+      "frozen_files": 24,
+      "wheels": 6,
+      "wheel_source_entries": 134,
+      "actual_rank_programs_identical": 6,
+      "evidence_hashes": 19,
+      "credential_scan": "passed"
+    }
+  }
+}

@@ -212,6 +212,11 @@ def enroll(h, cpu):
                 if identity.get("checkpoint_profile")
                 else {}
             ),
+            **(
+                {"rendezvous_profile": identity["rendezvous_profile"]}
+                if identity.get("rendezvous_profile")
+                else {}
+            ),
             "reason": "fixture only",
         },
         headers={"Authorization": "Bearer " + h.operator, "Idempotency-Key": "cpu-register"},

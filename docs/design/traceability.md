@@ -381,3 +381,14 @@ FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한
 원본268행과 전체 수용 판정은 유지한다. 실제 성공·실패·시험 도구 수정·정리는 [개발 증거](development-evidence.md)에 별도로 기록한다. 사용자의 최신 지침에 따라 테스트 통과 후 다음 의존 작업으로 연속 진행하며 기능마다 재승인을 요청하지 않는다.
 
 v0.20 실제 통합 수용은 **미완료**다. [실패 포함 실측](../evidence/checkpoint-reports-cluster-2026-09-17.json)의 baseline/save 성공·55건보고·복원수치일치와 플랫폼 TimedOut/DNS지연을 구분한다. 다음 수용 조건에 GPU0 DNS/Endpoint 시점 진단과 독립daemon+collector outage 전체 재검증을 추가한다.
+
+
+## v0.21 DNS 진단과 고정 통합 수용 — 원본268행 보존
+
+| 요구 묶음 | 추가 부분 증거 | 남은 전체 수용 |
+|---|---|---|
+| FR-20/23/24/25/35, AT-03/04/33/44/52 | [연결 계약](rendezvous-contract.md), [GPU0 DNS 대조](../evidence/rendezvous-dns-2026-09-17.json), [v5 두GPU 통합](../evidence/checkpoint-clusterip-2026-09-17.json): model/optimizer/RNG 동일성과 새실행 복원 | 임의모델/데이터·gang·FSDP/elastic·선점·전원장애 |
+| FR-26/29/30/31/34, AT-07/08/13/17/51 | 실제보고30건·offline4건·collector commit뒤exit73·재전송/6철회·단계baseline·API/CLI lineage | node/API network partition·mandatory 보고·collector 보존/GC·양수ETA오차수용 |
+| FR-07/14/15/46, UR-02 | source21초→child39초/사용26초·원장148,000μC·잔여852,000μC·예약해제/정리 | 독립deadline·물리지출상한·운영정정/복원 |
+
+v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추가한다. 일반학습·추론·사용자kubeconfig·운영수용은 완료로 바꾸지 않는다.

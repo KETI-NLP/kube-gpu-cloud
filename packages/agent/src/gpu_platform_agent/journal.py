@@ -60,6 +60,7 @@ def initialize(directory: Path, backend="local-simulated"):
     identity = {"agent_id": str(uuid4()), "source_id": str(uuid4()), "runtime": backend}
     if backend == "kubernetes-ddp-experimental":
         identity["report_profile"] = "pod-log-v2"
+        identity["rendezvous_profile"] = "cluster-ip-v1"
         identity["checkpoint_profile"] = "rank-pvc-v1"
     for name, value in [
         ("identity.json", canonical(identity)),
