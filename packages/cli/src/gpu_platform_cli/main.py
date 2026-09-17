@@ -9,6 +9,7 @@ import typer
 from gpu_platform_client.client import ApiError, Client
 
 from gpu_platform_cli.credits import register_credit_cli
+from gpu_platform_cli.recovery import register_recovery_cli
 
 app = typer.Typer(no_args_is_help=True)
 workload = typer.Typer(no_args_is_help=True)
@@ -393,6 +394,7 @@ def agent_set(
 
 
 register_credit_cli(app, connection, emit)
+register_recovery_cli(app, connection, emit)
 
 
 if __name__ == "__main__":

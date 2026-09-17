@@ -308,3 +308,24 @@ class Client:
         if cursor:
             params["cursor"] = cursor
         return self.request("GET", "/api/v1/credit/grant-allocations", params=params)
+
+    def recovery_change(self, path, values, revision, key):
+        return self.request(
+            "POST",
+            "/api/v1/" + path,
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def recovery_show(self, challenge):
+        return self.request("GET", f"/api/v1/recovery/{challenge}")
+
+    def recovery_list(self, path, params):
+        return self.request(
+            "GET", "/api/v1/" + path, params={k: v for k, v in params.items() if v is not None}
+        )
+
+    def accounting_reconciliation(self, project):
+        return self.request(
+            "GET", "/api/v1/accounting/reconciliation", params={"project_id": project}
+        )

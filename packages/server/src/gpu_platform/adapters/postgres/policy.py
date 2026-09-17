@@ -64,7 +64,15 @@ class Policy:
         if agent and agent["disabled"]:
             raise Problem("AgentUnavailable", 422, "해당 프로젝트 agent가 비활성 상태입니다.")
         cpu = spec.get("kind") == "cpu-smoke"
-        if cpu != bool(agent and agent["runtime"] == "kubernetes-cpu-experimental"):
+        gpu = spec.get("kind") == "gpu-smoke"
+        expected = (
+            "kubernetes-cpu-experimental"
+            if cpu
+            else "kubernetes-gpu-experimental"
+            if gpu
+            else "local-simulated"
+        )
+        if (agent["runtime"] if agent else "local-simulated") != expected:
             raise Problem(
                 "RuntimeProfileMismatch", 422, "CPU profile과 등록 agent runtime이 일치해야 합니다."
             )
@@ -83,10 +91,24 @@ class Policy:
                     422,
                     "CPU 시험은 1 node/250m/256Mi/GPU0/60초 이하 전용 pool입니다.",
                 )
-        elif (
-            resource.get("gpu_per_node", 1) < 1
-            or str(resource.get("pool_id")) == "33333333-3333-4333-8333-333333333336"
-        ):
+        elif gpu:
+            if (
+                resource.get("nodes") != 1
+                or resource.get("gpu_per_node") != 1
+                or resource.get("cpu_millicores_per_node") != 1000
+                or resource.get("memory_bytes_per_node") != 2147483648
+                or str(resource.get("pool_id")) != "33333333-3333-4333-8333-333333333338"
+                or spec.get("limits", {}).get("max_allocated_ms", 600000) > 60000
+            ):
+                raise Problem(
+                    "UnsupportedGpuProfile",
+                    422,
+                    "GPU 시험은 전용 pool/1 node/1 GPU/1000m/2Gi/60초 이하입니다.",
+                )
+        elif resource.get("gpu_per_node", 1) < 1 or str(resource.get("pool_id")) in {
+            "33333333-3333-4333-8333-333333333336",
+            "33333333-3333-4333-8333-333333333338",
+        }:
             raise Problem("UnsupportedGpuProfile", 422, "기존 학습 profile에는 GPU가 필요합니다.")
         buckets = self.scopes(actor, project_id, spec)
         self.check_caps(buckets, spec)

@@ -201,7 +201,7 @@ def enroll(h, cpu):
             "cluster_uid": cfg["cluster_uid"],
             "namespace": cfg["namespace"],
             "token_digest": hashlib.sha256(credential.encode()).hexdigest(),
-            "runtime": "kubernetes-cpu-experimental",
+            "runtime": identity["runtime"],
             "reason": "fixture only",
         },
         headers={"Authorization": "Bearer " + h.operator, "Idempotency-Key": "cpu-register"},

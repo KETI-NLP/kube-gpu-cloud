@@ -69,9 +69,11 @@ class Service:
                 "effective_spec": spec,
                 "execution_mode": "kubernetes-cpu-experimental"
                 if spec.get("kind") == "cpu-smoke"
+                else "kubernetes-gpu-experimental"
+                if spec.get("kind") == "gpu-smoke"
                 else "fake",
-                "warnings": ["Experimental CPU backend; cluster acceptance pending."]
-                if spec.get("kind") == "cpu-smoke"
+                "warnings": ["Experimental Job backend; runtime acceptance is profile-specific."]
+                if spec.get("kind") in {"cpu-smoke", "gpu-smoke"}
                 else ["Allocations and resource-time are simulated; no GPU compute."],
             }
 
@@ -146,6 +148,8 @@ class Service:
                 "items": u.policy.quotas(actor, project, pool),
                 "execution_mode": "kubernetes-cpu-experimental"
                 if str(pool) == "33333333-3333-4333-8333-333333333336"
+                else "kubernetes-gpu-experimental"
+                if str(pool) == "33333333-3333-4333-8333-333333333338"
                 else "fake",
             }
 

@@ -15,7 +15,9 @@ class AgentRegistration(Input):
     namespace: str = Field(min_length=1, max_length=63, pattern=r"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$")
     token_digest: str = Field(pattern=r"^[a-f0-9]{64}$")
     reason: str = Field(min_length=1, max_length=500)
-    runtime: Literal["local-simulated", "kubernetes-cpu-experimental"] = "local-simulated"
+    runtime: Literal[
+        "local-simulated", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental"
+    ] = "local-simulated"
 
 
 class AgentUpdate(Input):
@@ -33,7 +35,9 @@ class AgentView(BaseModel):
     revision: int
     ack_seq: int
     last_seen_at: datetime | None = None
-    runtime: Literal["local-simulated", "kubernetes-cpu-experimental"]
+    runtime: Literal[
+        "local-simulated", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental"
+    ]
 
 
 class Allocation(Input):
@@ -49,7 +53,9 @@ class Result(Input):
     applied_generation: int = Field(strict=True, ge=1, le=2**63 - 1)
     desired: Literal["Run", "Cancel"]
     release_verified: bool = Field(strict=True)
-    evidence: Literal["local-simulated", "kubernetes-cpu-experimental"]
+    evidence: Literal[
+        "local-simulated", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental"
+    ]
     allocations: list[Allocation] = Field(max_length=128)
     observed_at: AwareDatetime
     stop_reason: Literal["TimedOut", "StartWindowExpired"] | None

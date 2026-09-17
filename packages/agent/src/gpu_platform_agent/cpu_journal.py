@@ -9,7 +9,7 @@ from gpu_platform_agent.journal import Journal, ProtocolError, canonical, digest
 
 class CpuJournal(Journal):
     def __init__(self, directory, backend: CpuJobs, **kwargs):
-        super().__init__(directory, backend="kubernetes-cpu-experimental", **kwargs)
+        super().__init__(directory, backend=backend.runtime, **kwargs)
         self.jobs = backend
         try:
             config_hash = digest(backend.config.values)

@@ -333,3 +333,8 @@ FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한
 | FR-56, NFR-04·18 | T-12를 T-12a 패키징과 T-12b 복구/증거로 분리 | T-12a→R-03→R-07→T-12b→R-06; AT-12·20 |
 
 [설계 검토 DR-01~11](design-review.md)은 이번 문서 검토 기록이며 요구 ID나 AT 결과가 아니다. G-DESIGN의 사용자 검토를 마친 뒤 개발 단계로 진행한다.
+
+
+## v0.14 구현 증거 추가
+
+원본268행 ID를 보존한다. CR-04b의 보존된 종료 증거 복구, quota/Credit 대조, 단일 GPU smoke adapter의 구현/검증/미완료 경계는 [연결 계약](release-recovery-and-gpu-contract.md), [전체 현황](development-progress.md), [실행 검증 기록](development-evidence.md)을 따른다. 실제 GPU·멀티노드·ETA·추론·제한 kubeconfig 수용 판정은 상향하지 않는다.

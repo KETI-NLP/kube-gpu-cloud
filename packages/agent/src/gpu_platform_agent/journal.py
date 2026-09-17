@@ -45,7 +45,11 @@ def milliseconds(value):
 
 
 def initialize(directory: Path, backend="local-simulated"):
-    if backend not in {"local-simulated", "kubernetes-cpu-experimental"}:
+    if backend not in {
+        "local-simulated",
+        "kubernetes-cpu-experimental",
+        "kubernetes-gpu-experimental",
+    }:
         raise ProtocolError("unsupported backend")
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     directory.chmod(0o700)

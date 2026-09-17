@@ -116,7 +116,10 @@ class Agents:
             (delivery.command_id, agent_id, delivery.attempt_id, Jsonb(body), hashed),
         )
         snapshot = self.snapshot(delivery.attempt_id, delivery.command_id, required=False)
-        if snapshot and agent["runtime"] == "kubernetes-cpu-experimental":
+        if snapshot and agent["runtime"] in {
+            "kubernetes-cpu-experimental",
+            "kubernetes-gpu-experimental",
+        }:
             if (
                 delivery.action == "Authorize"
                 and not snapshot["allocations"]
@@ -136,7 +139,10 @@ class Agents:
         return {"items": rows, "source_id": str(agent["source_id"]), "ack_seq": agent["ack_seq"]}
 
     def ingest(self, agent, source_id, seq, command_id, result):
-        if result.get("outcome") and agent["runtime"] != "kubernetes-cpu-experimental":
+        if result.get("outcome") and agent["runtime"] not in {
+            "kubernetes-cpu-experimental",
+            "kubernetes-gpu-experimental",
+        }:
             raise Problem("UnsupportedOutcome", 409, "이 runtime은 자연 완료를 지원하지 않습니다.")
         if result["evidence"] != agent["runtime"]:
             raise Problem("EvidenceRuntimeMismatch", 409, "등록된 runtime과 관측 증거가 다릅니다.")

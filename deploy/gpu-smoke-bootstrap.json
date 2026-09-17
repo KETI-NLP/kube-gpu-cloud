@@ -1,0 +1,316 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "gpu-platform-dev-p-gpu",
+        "labels": {
+          "app.kubernetes.io/part-of": "gpu-platform-gpu-test",
+          "pod-security.kubernetes.io/enforce": "restricted",
+          "pod-security.kubernetes.io/enforce-version": "v1.35"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "agent-execution",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "workload",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "Role",
+      "metadata": {
+        "name": "gpu-jobs",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "rules": [
+        {
+          "apiGroups": [
+            "batch"
+          ],
+          "resources": [
+            "jobs"
+          ],
+          "verbs": [
+            "get",
+            "list",
+            "watch",
+            "create",
+            "patch",
+            "delete"
+          ]
+        },
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "pods",
+            "events"
+          ],
+          "verbs": [
+            "get",
+            "list",
+            "watch"
+          ]
+        },
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "pods/log"
+          ],
+          "verbs": [
+            "get"
+          ]
+        },
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "pods"
+          ],
+          "verbs": [
+            "patch"
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "name": "gpu-jobs",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "gpu-jobs"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "agent-execution",
+          "namespace": "gpu-platform-dev-p-gpu"
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "ClusterRole",
+      "metadata": {
+        "name": "gpu-platform-dev-gpu-identity"
+      },
+      "rules": [
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "namespaces"
+          ],
+          "resourceNames": [
+            "kube-system",
+            "gpu-platform-dev-p-gpu"
+          ],
+          "verbs": [
+            "get"
+          ]
+        },
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "nodes"
+          ],
+          "resourceNames": [
+            "workstation1"
+          ],
+          "verbs": [
+            "get"
+          ]
+        },
+        {
+          "apiGroups": [
+            "authentication.k8s.io"
+          ],
+          "resources": [
+            "selfsubjectreviews"
+          ],
+          "verbs": [
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "ClusterRoleBinding",
+      "metadata": {
+        "name": "gpu-platform-dev-gpu-identity"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "ClusterRole",
+        "name": "gpu-platform-dev-gpu-identity"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "agent-execution",
+          "namespace": "gpu-platform-dev-p-gpu"
+        },
+        {
+          "kind": "ServiceAccount",
+          "name": "recovery-observer",
+          "namespace": "gpu-platform-dev-p-gpu"
+        }
+      ]
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ResourceQuota",
+      "metadata": {
+        "name": "gpu-smoke",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "spec": {
+        "hard": {
+          "requests.cpu": "1000m",
+          "limits.cpu": "1000m",
+          "requests.memory": "2Gi",
+          "limits.memory": "2Gi",
+          "pods": "1",
+          "count/jobs.batch": "1",
+          "requests.nvidia.com/gpu": "1"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "LimitRange",
+      "metadata": {
+        "name": "gpu-smoke",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "spec": {
+        "limits": [
+          {
+            "type": "Container",
+            "default": {
+              "cpu": "1000m",
+              "memory": "2Gi"
+            },
+            "defaultRequest": {
+              "cpu": "1000m",
+              "memory": "2Gi"
+            },
+            "max": {
+              "cpu": "1000m",
+              "memory": "2Gi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "default-deny",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "spec": {
+        "podSelector": {},
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ],
+        "ingress": [],
+        "egress": []
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "recovery-observer",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "Role",
+      "metadata": {
+        "name": "recovery-observer",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "rules": [
+        {
+          "apiGroups": [
+            "batch"
+          ],
+          "resources": [
+            "jobs"
+          ],
+          "verbs": [
+            "get"
+          ]
+        },
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "pods"
+          ],
+          "verbs": [
+            "get",
+            "list"
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "name": "recovery-observer",
+        "namespace": "gpu-platform-dev-p-gpu"
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "recovery-observer"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "recovery-observer",
+          "namespace": "gpu-platform-dev-p-gpu"
+        }
+      ]
+    }
+  ]
+}

@@ -106,3 +106,8 @@ RateCard 변경은 이후 admission부터 적용한다. 실행 중 가격을 바
 T-08d의 관측 오류 격리·미확정 조사 기반과 CR-01~03을 구현했다. CR-04a 기간·금액 정정을 추가했으며 다음은 CR-04b다. Unknown/기한 경과/해결 전 과거 월 채무를 tenant 신규 승인 보류로 처리하며, 자동 반환이나 승인된 정정 절차의 완료를 뜻하지 않는다. 수용 예: A 사용자 월100/B 사용자 월300Credit, 같은 project 총350Credit이면 사용자/프로젝트 양쪽 제한이 작동한다. 같은 GPU시간도 GPU-A/B rate에 따라 차감이 달라지고, 두 project를 오가도 한 사용자의 합계 한도는 유지된다. 이 수치는 테스트 fixture용이며 운영 배정안을 확정하지 않는다.
 
 FR-16을 P1이라는 이유로 누락하지 않는다. UR-02를 [요구사항 추적표](traceability.md)에 추가하고 [기존 권한·회계](policy-and-accounting.md), [구현 계획](implementation-plan.md), [미확정 조사 계약](observation-investigation.md)과 연결한다.
+
+
+## v0.14 구현 연결
+
+CR-04b의 서명된 독립 종료 증거·별도 승인에 따른 열린/누락 구간 복구와 원자 Credit/quota 반환, 읽기 전용 회계 대조를 [v0.14 계약](release-recovery-and-gpu-contract.md)에 구현했다. 원시 구간의 임의 과거 재작성/증거 없는 반환은 지원하지 않는다. 일반 금액 정정은 CR-04a이며 CR-05 물리 소비/운영 gate는 남는다. `gpu-smoke`도 고정 가격 snapshot과 기존 원자 예산 집행에 연결되지만 실제 GPU 검증은 아직 남는다.

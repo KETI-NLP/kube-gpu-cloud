@@ -1,70 +1,65 @@
-# 다음 세션 인계 상태 — v0.13 CR-04a 기간·승인 기반 금액 정정
+# 다음 세션 인계 상태 — v0.14 복구·회계 대조·GPU 실행 기반
 
-2026-09-17. 사용자는 다음 개발 단계를 승인했다. Credit은 **내부 사용 예산**이다. 이번에는 기간별 지급/만료·채무 대조와 서로 다른 관리자의 승인 기반 금액 정정(CR-04a)을 구현했다. **CR-04 전체 완료는 아니다.** CR-04b 미확정 원시 사용량 복원·독립 반환 증거 검증은 남아 있다. 제품 전체 진척은 [현황](development-progress.md)을 따른다.
+2026-09-17. 사용자는 개발을 계속 승인했고 **작은 티켓마다 멈추지 말고 연결되는 기능을 크게 묶어 개발**하도록 요청했다. Credit은 내부 사용 예산이다. 이번에 CR-04b의 제한된 서명 복구 경로, 읽기 전용 회계 대조, 단일 GPU smoke adapter/API/Credit 연결을 함께 구현했다. 실제 GPU·멀티노드·추론 완료는 아니다.
 
-## 원본과 재개 순서
+## 현재 원본과 재개 순서
 
-제품 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 기반 commit `0f21003`(v0.12), 이번 commit은 `git log -1`로 확인한다. 상위 docs는 과거 이력이며 제품 repo의 docs가 현재 원본이다. 원본 요구268행과 handoff11 checksum을 보존한다.
+제품 repo `/home/san/backup/gpu_platform/platform`, branch main, 기반174e7be(v0.13). 이번 commit은 `git log -1`로 확인한다. 상위 docs는 과거 이력이며 제품 repo 문서가 현재 원본이다. 원본 handoff11 checksum·요구268행을 보존한다.
 
-[README](../../README.md) → [전체 현황](development-progress.md) → [Credit 설계](credit-budget.md) → [CR-04a 계약](credit-corrections-contract.md) → [CR-03 계약](credit-execution-contract.md) → [개발 증거](development-evidence.md). 기존 관리/가격 기반, quota/신원/agent와 관측 조사 계약도 따른다.
+[README](../../README.md) → [전체 현황](development-progress.md) → [v0.14 연결 계약](release-recovery-and-gpu-contract.md) → [Credit 원자 집행](credit-execution-contract.md) → [금액 정정](credit-corrections-contract.md) → [CPU 실제 이력](cpu-cluster-validation.md) → [개발 증거](development-evidence.md).
 
-## 이번 구현과 경계
+## 이번 구현
 
-- **010 migration**: append-only 정정 요청/결정, posting의 DebitAdjustment/CreditAdjustment, 순비용 view, attempts의 admin 전용 부족 예산 상세.001~009와 원시 ledger·기존 Charge/가격 snapshot·hold/물리 예약을 보존한다.
-- `credit correction request/show/list/decide`, client/API. request는 group·direction·양의 정수 μC·증빙 참조/hash·사유를 고정한다. 현재 policy_admin·If-Match·멱등성·감사를 검사하고 다른 현재 관리자만 결정할 수 있다. Approved/revision2는 posting1개, Rejected/revision2는0개다.
-- 요청/승인 시 전체 workload의 종료·반환/정산을 검사한다. 승인 때 requester의 현재 활성 관리자 권한과 원본 Charge/순비용/정정 건수 snapshot을 다시 대조한다. source 변경·과다 환급은 거절한다. 결정·posting·감사·멱등 응답은 원자 commit/rollback한다.
-- 승인된 금액은 원래 UTC 기간·wallet·principal/team/project/tenant 예산에 반영한다. 현재 월 grant로 과거 채무를 없애지 않고 과거 기간 상쇄로 현재 잔액을 늘리지 않는다. 원시 사용량·물리 예약/hold finalized는 바꾸지 않는다.
-- `credit period/allocations`와 API가 FIFO 지급별 소비/예약·만료/잔여 projection, 순비용·debt·미충당 예약을 제공한다. 원장/hold에서 재구축하며 만료 작업 프로세스가 중단돼도 만료 지급은 사용 불가다. Unknown hold는 계속 보존한다.
-- reads는 REPEATABLE READ, writes는 tenant exclusive guard로 CR-03 금융/실행 writer와 직렬화한다. 목록은 bounded signed cursor·현재 manager/admin 권한을 검사한다. 실측 처리량/HA·전용 finance role/OIDC는 아직 없다.
-- BudgetExceeded/CreditInsufficient의 scope/needed/available/as_of를 admin diagnostics에만 표시한다. 일반 workload 응답은 기존 wait_reason이며 승인·취소·상태 관측 시 오래된 상세를 지운다.
-- `credit_corrections=true`는 확정 금액 정정이다. `manual_accounting_adjustments=false`는 미확정 원시 자원시간 정정까지의 미지원 경계다. `credit_budget/period_budget`은 tenant opt-in, `physical_spending_ceiling=false`다.
+- 011: append-only recovery challenge/evidence/decision, 범위 고정·철회 전용 issuer registry. 기존001~010은 변경하지 않았다. GPU runtime/kind CHECK를 확장했다.
+- 독립 evidence 패키지의 Ed25519/domain separation/canonical JSON, agent/server 공동 사용. cryptography50.0.1을 uv.lock에 추가했다. agent는 이제 crypto 의존성이 있다.
+- requester/observer owner/approver 분리, 활성 권한 재확인, If-Match/멱등성/감사. 10분 challenge의 attempt/generation/epoch/grant/known allocations·원본 snapshot을 고정한다.
+- 서명된 전체 종료 증거 승인 시 열린/누락 구간→원시 원장→Credit 가격화→quota/hold 반환→Finished/조사 Recovered→Stop operation/outbox fence를 원자 처리한다. 기존 닫힌 구간 재작성·모순 증거·증거 없는 반환은 거절한다.
+- `gpu-platform-observer`는 별도 `recovery-observer` SA로 GET/자기 신원 조회만 수행한다. terminal retained Job/알려진 모든 Pod/Ready node·UID·manifest를 검증하고 원시 snapshot과 증거를0600에 저장한다. 실제 실행 agent를 stop/cleanup하는 도구는 아니다.
+- `gpuctl recovery`의 키 등록/철회, challenge/show/list, evidence/decide, reconcile과 client/API/OpenAPI를 제공한다. 회계 대조는 quota 합계·rounding/Charge·hold 반환의 불일치를 제한된 목록으로 보고하고 데이터를 바꾸지 않는다.
+- `GpuJobs`는 CPU reconcile/journal/fencing/cleanup을 공유한다. 고정1node/1GPU/1000m/2Gi/최대60초 CUDA 행렬 smoke. 별도 pool…338/template…225. GPU runtime등록·가격 binding·원시 사용량·Credit hold/정산을 연결했다.
+- GPU 예제와 최소 namespace/RBAC/SA/quota/default-deny bootstrap 초안을 추가했다. 실제 cluster에 적용하지 않았다. 기존 두 DB에는 seed 없이 migration만 적용해 새GPU pool도 아직 없다.
 
-증빙 참조/hash는 기록이며 자동 진위 검증이 아니다. 실제 GPU·멀티노드·ETA·추론·kubeconfig 발급은 아직 없다. 실제 개발 DB의 가격/allowance/집행 활성화·추가 관리자 권한·금액 정정은 실행하지 않았다. 테스트의 두 관리자와 지급액은 임시 fixture다.
+`gpu_job_adapter=experimental-fixture-tested`, `signed_release_recovery=true`, `accounting_reconciliation=true`. `manual_accounting_adjustments`, `physical_spending_ceiling`, `offline_deadline`은 false다. 서명은 신뢰하는 관측자의 주장 검증이며 악의적 cluster/관측자나 node partition에서 물리 종료를 절대 보장하지 않는다. 실제 실행 프로세스·자격 증명 격리 및 별도 운영 검증이 남는다.
 
-## 검증과 DB 보존
+## 검증과 보존
 
-최종 전체 **169 passed, 2 dependency deprecation warnings, 220.55초**. CR-04a 새 시험13개와 API 재시작을 포함한 독립 API/CLI/worker 여정 확장을 검증했다. 이후 표현 불가능한 기간 종료 입력의422 처리 보완 후 관련13개를 재검증해 모두 통과했다(20.55초).
+최종 전체 회귀 **216 passed, 2 dependency deprecation warnings, 281.64초**. ruff113파일·mypy86 source·고정 OpenAPI·문서 검사와6개 wheel 빌드가 통과했다. 별도 venv에 agent/evidence+고정 crypto 의존성을 설치해 서버 부재와 서명 왕복도 검증했다. 새 시험47개: 서명 복구19, GPU6, 독립 관측21, 별도 API/CLI 재시작1. 기존169개와 함께 전체216개다. GPU fixture는 물리 GPU를 사용하지 않는다. CPU/GPU observer→API 원자 복구 통합에서 PostgreSQL `+00:00`와 agent `Z` 시각 표기 불일치를 발견해 수정했고 두 경로를 재검증했다.
 
-새 정정 시험13개는 동시20승인1효과·경쟁 환급·원본 변경·자기 승인 거절·현재 권한 철회·감사/정정 posting 실패 rollback·38자리 정수·기간 채무/현재 잔액 분리·FIFO/만료·Unknown 보존·권한/cursor·append-only·admin 상세를 검증한다. 독립 API/CLI/worker 여정은 Pending 요청 후 API 프로세스 재시작과 다른 관리자 승인/재전송·기간 조회까지 확장했다.
+두 실제 로컬 DB `.local/postgres`, `.local/cpu-live/postgres`를 **010→011**로 올리고 migration을 재실행했다. 각 기존46테이블의 모든 행수·내용 hash와001~010 checksum이 동일하고 새4테이블은 비어 있다. 가격·지급·집행·관리자·실제 issuer/승인은 설정하지 않았다. 두 DB는 종료했다. [DB 보존 증거](../evidence/recovery-gpu-upgrade-2026-09-17.json).
 
-ruff101파일·mypy78 source(check_untyped_defs)·고정 OpenAPI·문서 검사를 수행했다. 기존 Starlette TestClient의 httpx/AnyIO 경고2개는 그대로이며 의존성/uv.lock 변경은 없다.
+과거 실패 workload `be7a9e87-a61e-49ae-a622-d96917cd53a2`, attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 **Unknown250m CPU·256Mi/open interval**, 조사 `8fe0e082-b569-405f-ab75-210c03e258e9`의 **Open/revision2**를 보존한다. 확정 원장4행(alice CPU12,250,000/bob7,750,000 millicore-ms, GPU0)도 같다. 기존 terminal timestamp가 없는 사건은 새 기능으로 자동 해결되지 않는다. 해당 tenant의 Credit 집행은 legacy Unknown 때문에 활성화할 수 없다.
 
-두 실제 로컬 DB를 **009→010 upgrade하고 migration을 재실행**했다. 기존 control/fake_runtime44개 테이블의 행 수·내용 hash와001~009 checksum을 보존했다. attempts.credit_wait_detail 및 credit_postings.correction_id의 새 NULL 필드만 이전 내용 hash 비교에서 제외했다. 신규 정정2개 테이블은 비어 있고 두 DB는 종료했다. 실제 가격/지급/집행/권한/정정은 바꾸지 않았다. [보존 증거](../evidence/credit-corrections-upgrade-2026-09-17.json)를 확인한다.
+`.local/recovery-v014/upgrade_probe.py`는010→011 일회성 검증용이며 재실행하지 않는다. `.local/credit-v013/probe.py` 등 과거 probe도 재실행하지 않는다. **001~011을 수정하지 말고 새 migration으로 전진**한다.
 
-기존 실패 workload `be7a9e87-a61e-49ae-a622-d96917cd53a2`, attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 **Unknown250m CPU·256Mi** 예약/open interval과 조사 `8fe0e082-b569-405f-ab75-210c03e258e9`의 **Open/revision2**를 보존한다. 확정 원장4행(alice CPU12,250,000/bob7,750,000 millicore-ms,GPU0)과 과거 증거도 그대로다. 해당 tenant의 Credit 집행은 legacy Unknown 때문에 활성화할 수 없다.
+## 현재 환경
 
-## 환경·운영 경계
+개발 호스트는 기존 san-Precision-5820-Tower/Python3.12.10/개발용 PostgreSQL16.2다. 실제 실행 cluster는 첨부 `/home/san/.codex/attachments/2f28e0cb-c19f-4be8-a57b-7e2cf3aeeb32/test_cluster.yaml`의 `local` context다. kubeconfig/token을 출력하거나 Git에 저장하지 않는다.
 
-기존 개발 환경은 `san-Precision-5820-Tower`, Python3.12.10, 격리 로컬 PostgreSQL16.2다. 이번에는 로컬 API/CLI/DB 시험이며 **클러스터 조회·설치·CPU/GPU 작업을 하지 않았다**. 실제 개발 API/worker/agent 상주 실행도 없다.
+이번에는 **2026-09-17 07:37 UTC** 읽기 전용 재조회했다. workstation1=AMD64/GPU1/Ready, spark-6bd6=ARM64/GPU1/Ready. workstation2=AMD64/Ready이지만 unschedulable/GPU0. [readiness 증거](../evidence/gpu-readiness-2026-09-17.json). allocatable은 여유 GPU 수가 아니며 현재 점유·driver/CUDA/image 호환성은 미확인이다. 새 Job/설치/RBAC 변경은 없었고 개발 API/worker/agent 상주 프로세스도 남기지 않는다.
 
-지정 cluster는 첨부 `/home/san/.codex/attachments/2f28e0cb-c19f-4be8-a57b-7e2cf3aeeb32/test_cluster.yaml`의 **local** context다. v0.8 workstation1 CPU Job5개와 시험 namespace2개/RBAC/SA token 정리는 [과거 검증](cpu-cluster-validation.md)의 사실이며 현재 연결 상태를 재확인한 것은 아니다. 대상 cluster를 다시 묻지 않고 재검증 때 명시 context/새 제한 credential을 사용한다.
+과거 시험 namespace/SA/RBAC는 정리된 상태이므로 다음 실제 검증에는 새 제한 credential을 발급한다. 기존 admin kubeconfig는 bootstrap/read-only 확인에만 쓰고 agent 실행에 그대로 전달하지 않는다. 대상 test cluster를 다시 묻지 않고 지정 context를 명시한다.
 
-`.local/cpu-live` DB/journal/실패 증거를 보존한다. `.local/credit-v013/probe.py`는009→010 일회성 검증 helper다. 두 DB에010까지 적용했고 helper를 재실행하지 않는다. **원본001~010 migration을 수정하지 말고 새 파일로 전진한다.**
+## 다음 개발 묶음
 
-## 다음 구현: CR-04b
+1. G-01: workstation1 GPU 현재 점유·driver·AMD64 PyTorch/CUDA digest를 확인하고 새 제한 시험 환경을 만든다. API/CLI 실제 CUDA 정상·실패·취소·create 응답 유실·Credit 정산·정리까지 묶어서 검증한다. 과거 Unknown을 지우지 않도록 별도 새 개발 상태를 사용한다.
+2. R-14: 같은 새 시험에서 terminal evidence를 보존한 agent 관측 유실을 만들고 독립 SA/키·별도 관리자 승인 복구를 실측한다. Missing/모순/만료는 Unknown과 hold를 보존해야 한다. cleanup은 승인 API와 별도다.
+3. 이어 G-02 실제 멀티노드 학습: 두 GPU 노드의 아키텍처별 image·통신/NCCL·저장소·rank/world-size 및 gradient 동기화, 부분 실패/복구 수용 시험. 준비되지 않은 구성은 추측하지 않는다.
 
-1. 미확정 원시 사용량과 금액 정정을 분리한 증거 계약을 작성한다. 독립 반환 attestation의 신뢰 주체·서명·cluster/namespace/attempt UID·epoch·할당 집합·종료 시각을 검증한다. 증빙 참조 문자열이나 관리자 메모만으로 반환하지 않는다.
-2. 누락된 원시 구간의 복원/정정은 원본 관측과 변경 이력을 보존하는 별도 사건으로 설계한다. 불완전/모순/다른 attempt·stale epoch 증거는 거절하고 Unknown/quota/hold를 유지한다. 데이터가 없으면 시각/자원/가격을 추정하지 않는다.
-3. 실제 증거가 충분할 때만 사용량→가격화→원장/hold/physical quota의 원자 반영과 재시작·중복/역순을 검증한다. 승인/검증 주체의 현재 권한과 감사, 금융 정정과 물리 반환의 권한 분리를 유지한다.
-4. 기존 실제 CPU 실패는 종료 시각이 없는 상태다. 증거를 확보하지 못하면 사건을 Open으로 보존한다. 해당 사건을 해결한 것처럼 표시하지 않는다. fixture 검증과 실제 cluster 검증을 구분한다.
-
-CR-05의 독립 deadline·node partition·운영 역할/restore/대조·부하, 단일 GPU→멀티노드 학습→report/ETA/checkpoint→추론·제한 kubeconfig·선택 UI도 원래 목표다. 전체 제품/CR-04 완료율을 임의 환산하지 않는다.
+CR-04b 일반 원시 구간 정정·CR-05 독립 deadline/partition/restore·운영 역할/부하, report/ETA/checkpoint, 추론과 제한 kubeconfig 발급도 원래 핵심 목표다. 위 작업을 작은 단계별 사용자 재확인으로 쪼개지 않고 연결되는 구현/테스트/문서 단위로 수행한다.
 
 ## 다음 세션 프롬프트
 
 ```text
 /home/san/backup/gpu_platform/platform에서 이어가라.
-저장소 지침과 docs/design/status.md → development-progress.md →
-credit-budget.md → credit-corrections-contract.md → credit-execution-contract.md를 읽어라.
-사용자는 개발과 지정 test cluster 사용을 승인했고 Credit은 내부 사용 예산이다.
-v0.13 CR-04a 기간/승인 기반 금액 정정과 회귀 증거를 유지하라.
-다음 CR-04b는 미확정 원시 사용량 복원/정정과 독립 반환 증거 검증이다.
-credit_corrections=true지만 manual_accounting_adjustments/physical_spending_ceiling=false다.
-실제 DB에 가격/allowance/집행 활성화/정정/관리자 추가를 하지 않았다.
-원본001~010 migration과 과거 증거를 보존하고 새 migration을 추가하라.
-실제 실패의 Unknown250m/256Mi·open interval·조사Open/revision2를 보존하라.
-금액 정정이나 승인 메모만으로 물리 quota를 반환하지 마라.
-cluster는 지정 첨부/local context이며 과거 시험 SA/namespace는 정리됐다.
-GPU/멀티노드/ETA/추론/kubeconfig/운영 gate는 미완료다.
-실행 증거·전체 현황·구현 경계·다음 티켓을 함께 갱신하라.
+사용자는 지정 test cluster 개발과 연결 기능을 크게 묶는 진행을 승인했다.
+status.md → development-progress.md → release-recovery-and-gpu-contract.md를 읽어라.
+v0.14는 독립 서명 복구·회계 대조·GPU smoke adapter/API/Credit fixture까지 구현했다.
+GPU 물리 실행은 미검증이며 다음 G-01/R-14 실제 CUDA·Credit·독립 복구·정리를 묶어서 진행하라.
+cluster local의 workstation1은 AMD64/GPU1, spark-6bd6은 ARM64/GPU1(마지막 조회2026-09-17).
+여유량/driver/image는 새로 확인하라. 과거 시험 SA/namespace는 정리됐으므로 새 제한 credential을 써라.
+실제 DB 두 개는011, 중지 상태이며 기존46테이블·미해결 CPU Unknown250m/256Mi를 보존했다.
+가격/지급/집행/추가 관리자/실제 recovery issuer는 설정하지 않았다.
+새 실제 GPU 실험은 별도 상태로 진행하고 과거 Unknown을 허위 증거로 해제하지 마라.
+001~011 migration/원본 handoff11 checksum/요구268행을 보존하라.
+기능 구현과 실제 실행 증거를 구분하고 다음 인계·전체 현황도 갱신하라.
 ```

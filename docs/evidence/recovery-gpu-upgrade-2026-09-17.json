@@ -1,0 +1,415 @@
+{
+  "base_commit": "174e7be",
+  "started_at": "2026-09-17T07:40:01.391834+00:00",
+  "databases": [
+    {
+      "database": ".local/postgres",
+      "before_migration": 10,
+      "after_migration": 11,
+      "migration_repeated": true,
+      "prior_checksums_preserved": true,
+      "all_existing_tables_preserved": {
+        "control.admin_commands": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.agent_commands": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.agent_observations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.agents": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.attempts": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.audit": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.billing_accounts": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_account_controls": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_budget_periods": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_budget_policies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_correction_decisions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_corrections": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_enforcement": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_grants": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_hold_budgets": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_holds": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_periods": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_postings": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_rate_bindings": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_rounding_groups": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_snapshots": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.grants": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.idempotency": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.investigation_events": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.investigations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.ledger": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.memberships": {
+          "rows": 4,
+          "sha256": "e7ea2a1cfc29cbff7f570dec63c066e7a2a6d48128c1196396b8df742f774882"
+        },
+        "control.operations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.outbox": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.pools": {
+          "rows": 3,
+          "sha256": "063ca3addd41894b28a0a700826dbe60997090f1978716b18dedd0d158fd5ff3"
+        },
+        "control.priced_usage": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.principals": {
+          "rows": 3,
+          "sha256": "326bb0b2cbdf7f94df2a37342fc5f1e57bedeb8c7b6da34d38f7d51f53c46ad6"
+        },
+        "control.projects": {
+          "rows": 2,
+          "sha256": "f6cb88fef611e88e8577ae64671fe11587c1e9e0827f75f8cf0fd09e2be2d6b7"
+        },
+        "control.quota_buckets": {
+          "rows": 13,
+          "sha256": "3035a9861df4c57d060a7e75d0726da8f0d3dcb01b722c024e3164246516bcd1"
+        },
+        "control.rate_rows": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.rate_versions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.reservation_buckets": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.reservations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.revocations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.teams": {
+          "rows": 2,
+          "sha256": "a30af61e5984e5cab3b2a5f472a832d9ef9307ec2c9544080b1163b26947f3af"
+        },
+        "control.tenants": {
+          "rows": 1,
+          "sha256": "9a35c23265af418010bb35691d4400d3499a0dd8c30be4d8832566bbef121888"
+        },
+        "control.usage_intervals": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.workloads": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "fake_runtime.allocations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "fake_runtime.executions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "fake_runtime.inbox": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "empty_new_tables": [
+        "recovery_issuers",
+        "recovery_challenges",
+        "recovery_evidence",
+        "recovery_decisions"
+      ],
+      "seed_run": false
+    },
+    {
+      "database": ".local/cpu-live/postgres",
+      "before_migration": 10,
+      "after_migration": 11,
+      "migration_repeated": true,
+      "prior_checksums_preserved": true,
+      "all_existing_tables_preserved": {
+        "control.admin_commands": {
+          "rows": 3,
+          "sha256": "3756fa1d57cbfa6ea88b54069e45774839dee0171cf315d2087ee053e7c5d091"
+        },
+        "control.agent_commands": {
+          "rows": 13,
+          "sha256": "17c41fec9dc42edf8b32101a22a0aa49b17158e7710c310142f2412183d0f889"
+        },
+        "control.agent_observations": {
+          "rows": 206,
+          "sha256": "28fe0d555760fe5476b0ac6e8ceb06f3fb8cb49c16a83bef52baf7ada32ae93e"
+        },
+        "control.agents": {
+          "rows": 2,
+          "sha256": "6ccef80b32bf0ed7ed584a50d20356819ab76fe55ceb4811c2f05da24b80b192"
+        },
+        "control.attempts": {
+          "rows": 5,
+          "sha256": "03d972c11452b2524bbbadba06c738b6d4daed09bffaacdcbd7e14f419b3966f"
+        },
+        "control.audit": {
+          "rows": 29,
+          "sha256": "ad42887742e1c423f426a95d1a4e36d0aca85760c93c633d6de97db5227b1b3d"
+        },
+        "control.billing_accounts": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_account_controls": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_budget_periods": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_budget_policies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_correction_decisions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_corrections": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_enforcement": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_grants": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_hold_budgets": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_holds": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_periods": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_postings": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_rate_bindings": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_rounding_groups": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.credit_snapshots": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.grants": {
+          "rows": 5,
+          "sha256": "87404180f9508adb3243dc647fba5c7304982000a2ecc192f94450e6467a645d"
+        },
+        "control.idempotency": {
+          "rows": 7,
+          "sha256": "29b0b9de453754edb4b694e55fbb7c7d62c81efff77e366fa9fb5cfc96984dfd"
+        },
+        "control.investigation_events": {
+          "rows": 2,
+          "sha256": "caf7f610d161bcb0f215879365c34519ff82ab49d7c42cc5f9b12e630169e998"
+        },
+        "control.investigations": {
+          "rows": 1,
+          "sha256": "34fd4d084a98df19ef1f85cda7e9f84bd4e99393414d1a7c696643ca87619d8d"
+        },
+        "control.ledger": {
+          "rows": 4,
+          "sha256": "3a34dd60162436d4f6a62e3b9260ec9058b0c9e10f5f11ea503396af1e2e128d"
+        },
+        "control.memberships": {
+          "rows": 4,
+          "sha256": "e7ea2a1cfc29cbff7f570dec63c066e7a2a6d48128c1196396b8df742f774882"
+        },
+        "control.operations": {
+          "rows": 13,
+          "sha256": "2c89bbd9d2fe0dc2b05263a990da983bd9cdad9b1079b01d7d03f36e69ad436c"
+        },
+        "control.outbox": {
+          "rows": 13,
+          "sha256": "b88cb80b94940561bf075bfad211d7c8e58ac3ca776a9fcf40de75580c02c8e5"
+        },
+        "control.pools": {
+          "rows": 3,
+          "sha256": "063ca3addd41894b28a0a700826dbe60997090f1978716b18dedd0d158fd5ff3"
+        },
+        "control.priced_usage": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.principals": {
+          "rows": 3,
+          "sha256": "bb72c48c6249a6c37458fe0d11132984660104a45fa6164744d9216c74a7d262"
+        },
+        "control.projects": {
+          "rows": 2,
+          "sha256": "f6cb88fef611e88e8577ae64671fe11587c1e9e0827f75f8cf0fd09e2be2d6b7"
+        },
+        "control.quota_buckets": {
+          "rows": 13,
+          "sha256": "09d3bf7d14ac304253f01959677f6181f83b099c92285d73733388a3a52c0841"
+        },
+        "control.rate_rows": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.rate_versions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.reservation_buckets": {
+          "rows": 30,
+          "sha256": "e71f4f0e2f37a0345b50c99cfb6c4140e9f674f5f0ffbfe08053f70a38d808d2"
+        },
+        "control.reservations": {
+          "rows": 5,
+          "sha256": "5c61f113f69c2235e839a1d2ce92f572f099cdd38a201adf3870b844e220ea0d"
+        },
+        "control.revocations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "control.teams": {
+          "rows": 2,
+          "sha256": "a30af61e5984e5cab3b2a5f472a832d9ef9307ec2c9544080b1163b26947f3af"
+        },
+        "control.tenants": {
+          "rows": 1,
+          "sha256": "9a35c23265af418010bb35691d4400d3499a0dd8c30be4d8832566bbef121888"
+        },
+        "control.usage_intervals": {
+          "rows": 5,
+          "sha256": "cde439ff298de1d933ccffd2fd83ba8ffc87ecc5e632d886648217d79dac44f4"
+        },
+        "control.workloads": {
+          "rows": 5,
+          "sha256": "b6b886d8db88250baa2709954e543872db7ea629b76e8bb309e8ada062adfa11"
+        },
+        "fake_runtime.allocations": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "fake_runtime.executions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "fake_runtime.inbox": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "empty_new_tables": [
+        "recovery_issuers",
+        "recovery_challenges",
+        "recovery_evidence",
+        "recovery_decisions"
+      ],
+      "seed_run": false,
+      "retained_unknown": {
+        "cpu_millicores": 250,
+        "memory_bytes": 268435456,
+        "case_state": "Open",
+        "case_revision": 2
+      }
+    }
+  ],
+  "cluster_mutations": false,
+  "finished_at": "2026-09-17T07:40:10.522310+00:00",
+  "local_databases_stopped": true
+}

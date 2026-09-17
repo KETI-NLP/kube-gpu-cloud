@@ -19,6 +19,7 @@ from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
 from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.investigations import register_investigations
+from gpu_platform.transport.recovery import register_recovery
 from gpu_platform.transport.schemas import (
     FAKE_POOL,
     FAKE_TEMPLATE,
@@ -160,6 +161,8 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
             != (
                 UUID("22222222-2222-4222-8222-222222222224")
                 if body.kind == "cpu-smoke"
+                else UUID("22222222-2222-4222-8222-222222222225")
+                if body.kind == "gpu-smoke"
                 else FAKE_TEMPLATE
             )
             or body.template.version != 1
@@ -223,6 +226,9 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
             "credit_admission_supported": True,
             "physical_spending_ceiling": False,
             "credit_corrections": True,
+            "signed_release_recovery": True,
+            "accounting_reconciliation": True,
+            "gpu_job_adapter": "experimental-fixture-tested",
         }
 
     @app.get("/api/v1/projects")
@@ -344,6 +350,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         )
         return JSONResponse(result, headers={"ETag": f'"{result["revision"]}"'})
 
+    register_recovery(app, service, run, token, key)
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)
     register_agents(app, service, run, token, key)

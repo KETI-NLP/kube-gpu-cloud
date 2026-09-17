@@ -12,6 +12,7 @@ members = ["packages/*"]
 
 [tool.uv.sources]
 gpu-platform-client = { workspace = true }
+gpu-platform-evidence = { workspace = true }
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.15,<0.16", "mypy>=1.15,<2", "pgserver==0.1.4", "uv==0.12.15"]

@@ -1,8 +1,39 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.13. CR-04a 기간 대조·승인 기반 Credit 금액 정정을 구현했다. [계약](credit-corrections-contract.md)·[전체 현황](development-progress.md)을 확인한다. 기반 commit은 `0f21003`다. CR-04b 미확정 원시 사용량 복원/독립 반환 증거 검증은 남아 있다. 이번에는 로컬 DB/API/CLI 시험만 수행했고 cluster/GPU를 실행하지 않았다. 아래 버전별 절은 해당 단계 당시의 증거/한계 이력이다.
+2026-09-17 / v0.14. 기반174e7be. [독립 증거 복구·회계 대조·GPU 기반 계약](release-recovery-and-gpu-contract.md)과 [전체 현황](development-progress.md)을 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
 
-## 실제 수행 결과
+## v0.14 연결 구현 검증
+
+| 검사 | 결과와 범위 |
+|---|---|
+| 전체 회귀 | **216 passed, 2 dependency deprecation warnings, 281.64초**. 기존169개+새47개. Starlette TestClient의 httpx/AnyIO 경고2개는 기존과 같다. |
+| 복구19개 | 서명/범위/hash/중복/누락/미래/자원 모순 거절, 철회/원본 변경/만료·별도 승인, 20동시 승인1효과, 늦은 worker ACK 무효화, 감사 실패 전체 rollback·append-only |
+| GPU6개 | Kubernetes API fixture의 CUDA 명령/고정 자원, 정상/실패/취소→원시 GPU1000ms/CPU1,000,000 millicore-ms·Credit1000μC 1회, 생성 응답 유실 후 journal 재시작, 다른 profile/용량 거절 |
+| 독립 관측21개 | CPU/GPU 각각 정상·누락Pod·실행중Job·NotReady·범위·만료·실행SA·변조·없는Job, 개인키 CLI0600/덮어쓰기 거절, 양쪽 observer→서명→API 별도승인→원자 반환 |
+| 별도 프로세스1개 | CLI/실제 HTTP의 evidence 제출, API 프로세스 재시작, 별도 관리자 승인과 재전송, read-only reconcile |
+| 품질 | ruff113파일, mypy86 source(check_untyped_defs), OpenAPI 일치, 요구268행/원본11checksum·문서 링크 |
+| 패키지 | 6개 workspace 패키지 wheel을 offline build, frozen offline sync. 별도 venv에 agent/evidence wheel과 고정 crypto 의존성을 설치하고 서명 왕복·서버 패키지 부재를 확인했다. 별도 설치는 registry cache가 부족해 네트워크를 사용했다. evidence/cryptography50.0.1 추가, 전이 의존성의 정확한 버전/hash는 uv.lock 참조 |
+| 기존 DB | 실제2 DB 010→011 및 migration 재실행, 각46테이블 모든 행 hash/개수 보존,001~010 checksum 동일, 새4테이블0행, 두 DB 종료 |
+| 실제 cluster | 지정 local context read-only nodes/kube-system 조회. AMD64 workstation1·ARM64 spark-6bd6 Ready/GPU각1. 새 작업·RBAC·설치 없음 |
+
+증거: [업그레이드](../evidence/recovery-gpu-upgrade-2026-09-17.json), [readiness](../evidence/gpu-readiness-2026-09-17.json). 과거 Unknown250m/256Mi·조사Open/revision2와 확정 원장4행은 그대로다. 이번 실제 DB에 GPU pool seed/가격/지급/집행/추가 관리자/실제 issuer/복구 승인은 적용하지 않았다.
+
+통합 시험에서 발견한 PostgreSQL timestamp `+00:00`와 agent `Z` 표기의 불일치를 observer 내부 비교에서 동일 시각으로 정규화했다. 서명 challenge 원문은 변경하지 않는다. CLI 재시작과 GPU Credit 정산을 포함한 최종 시험으로 검증했다. 시험 fixture 초기 작성 중 입력 필드/DB 이름/인증 helper가 맞지 않아 실패한 것은 fixture를 수정한 후 재검증했다.
+
+```bash
+.venv/bin/ruff check packages scripts tests
+.venv/bin/ruff format --check packages scripts tests
+.venv/bin/mypy packages/evidence/src packages/server/src packages/agent/src packages/client/src packages/cli/src packages/training-sdk/src
+.venv/bin/python scripts/openapi.py --check
+.venv/bin/python scripts/check_design.py
+.venv/bin/pytest -q
+.venv/bin/uv sync --all-packages --frozen --offline --cache-dir .uv-cache
+.venv/bin/uv build --all-packages --wheel --offline --cache-dir .uv-cache --out-dir .local/recovery-v014/wheels
+```
+
+CUDA 계산을 실제 실행한 것은 아니다. GPU fixture와 독립 관측 fixture는 신뢰 경계/회계/HTTP 연결의 증거이며 real kubelet/device plugin/driver/네트워크 격리의 증거가 아니다. 다음 G-01/R-14 실제 검증 기준을 [인계](status.md)에 기록했다. 일반 원시 구간 정정, 물리 소비 hard ceiling, 멀티노드/ETA/추론/제한 kubeconfig와 운영 gate는 남는다.
+
+## v0.13까지 누적 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|

@@ -46,7 +46,7 @@ class Parameters(Input):
 
 class Submit(Input):
     project_id: UUID
-    kind: Literal["training", "cpu-smoke"] = "training"
+    kind: Literal["training", "cpu-smoke", "gpu-smoke"] = "training"
     template: Template = Field(default_factory=Template)
     resources: Resources = Field(default_factory=Resources)
     limits: Limits = Field(default_factory=Limits)
@@ -63,7 +63,9 @@ class Accepted(BaseModel):
     operation_id: UUID
     workload_id: UUID
     revision: int
-    execution_mode: Literal["fake", "kubernetes-cpu-experimental", "mixed"]
+    execution_mode: Literal[
+        "fake", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental", "mixed"
+    ]
     links: dict[str, str]
 
 
@@ -84,7 +86,9 @@ class WorkloadView(BaseModel):
     health: str
     release_state: str
     observed_generation: int
-    execution_mode: Literal["fake", "kubernetes-cpu-experimental", "mixed"]
+    execution_mode: Literal[
+        "fake", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental", "mixed"
+    ]
     artifact_state: str
     settlement: str
     wait_reason: str | None
@@ -113,7 +117,9 @@ class UsageView(BaseModel):
     settled_gpu_ms: str
     provisional_gpu_ms: str
     reserved_gpu_units: int
-    execution_mode: Literal["fake", "kubernetes-cpu-experimental", "mixed"]
+    execution_mode: Literal[
+        "fake", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental", "mixed"
+    ]
     evidence: str
     allocation_supported: bool
     settled_cpu_millicore_ms: str

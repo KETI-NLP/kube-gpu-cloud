@@ -196,7 +196,8 @@ class Accounting:
                 "simulated_allocation"
                 if snapshot["mode"] == "fake"
                 else "kubernetes_api_observation"
-                if snapshot["mode"] == "kubernetes-cpu-experimental"
+                if snapshot["mode"]
+                in {"kubernetes-cpu-experimental", "kubernetes-gpu-experimental"}
                 else "mixed_runtime_observations"
             )
             if count

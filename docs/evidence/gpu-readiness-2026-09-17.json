@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-09-17T07:37:42.346566+00:00",
+  "context": "local",
+  "mode": "read-only",
+  "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+  "nodes": [
+    {
+      "name": "spark-6bd6",
+      "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "ready": "True",
+      "architecture": "arm64",
+      "kubelet_version": "v1.35.5+rke2r2",
+      "allocatable_gpu": "1",
+      "unschedulable": false,
+      "taints": []
+    },
+    {
+      "name": "workstation1",
+      "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "ready": "True",
+      "architecture": "amd64",
+      "kubelet_version": "v1.35.5+rke2r2",
+      "allocatable_gpu": "1",
+      "unschedulable": false,
+      "taints": []
+    },
+    {
+      "name": "workstation2",
+      "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+      "ready": "True",
+      "architecture": "amd64",
+      "kubelet_version": "v1.35.5+rke2r2",
+      "allocatable_gpu": "0",
+      "unschedulable": true,
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node.kubernetes.io/unschedulable",
+          "timeAdded": "2026-06-11T02:33:20Z"
+        }
+      ]
+    }
+  ],
+  "cluster_mutations": false,
+  "gpu_jobs_executed": 0,
+  "note": "Allocatable is total scheduler capacity, not currently free GPUs. No CUDA/image/driver compatibility claim."
+}

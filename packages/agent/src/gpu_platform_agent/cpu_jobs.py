@@ -26,6 +26,13 @@ def subset(expected, actual):
 
 
 class CpuJobs:
+    runtime = "kubernetes-cpu-experimental"
+    gpu_units = 0
+    cpu_millicores = 250
+    memory_bytes = 268435456
+    container_name = "cpu"
+    command = "import time; print('cpu-smoke', flush=True); time.sleep(20)"
+
     def __init__(self, api: KubernetesAPI, config: CpuConfig):
         self.api, self.config = api, config
         self.jobs = f"/apis/batch/v1/namespaces/{config['namespace']}/jobs"
@@ -62,12 +69,14 @@ class CpuJobs:
     def manifest(self, attempt, resources, deadline_seconds):
         if (
             resources.get("nodes") != 1
-            or resources.get("gpu_per_node") != 0
-            or resources.get("cpu_millicores_per_node") != 250
-            or resources.get("memory_bytes_per_node") != 268435456
+            or resources.get("gpu_per_node") != self.gpu_units
+            or resources.get("cpu_millicores_per_node") != self.cpu_millicores
+            or resources.get("memory_bytes_per_node") != self.memory_bytes
         ):
             raise ProtocolError("unsupported CPU resource envelope")
-        limits = {"cpu": "250m", "memory": "256Mi"}
+        limits = {"cpu": f"{self.cpu_millicores}m", "memory": f"{self.memory_bytes // 1048576}Mi"}
+        if self.gpu_units:
+            limits["nvidia.com/gpu"] = str(self.gpu_units)
         body: dict = {
             "apiVersion": "batch/v1",
             "kind": "Job",
@@ -97,12 +106,12 @@ class CpuJobs:
                         },
                         "containers": [
                             {
-                                "name": "cpu",
+                                "name": self.container_name,
                                 "image": self.config["image"],
                                 "command": [
                                     "python3",
                                     "-c",
-                                    "import time; print('cpu-smoke', flush=True); time.sleep(20)",
+                                    self.command,
                                 ],
                                 "resources": {"requests": limits, "limits": limits},
                                 "securityContext": {
@@ -238,7 +247,7 @@ class CpuJobs:
                 continue
             if (
                 len(statuses) != 1
-                or statuses[0]["name"] != "cpu"
+                or statuses[0]["name"] != self.container_name
                 or statuses[0].get("restartCount", 0) != 0
             ):
                 raise ProtocolError("unexpected container/restart")
@@ -259,9 +268,9 @@ class CpuJobs:
             if start:
                 allocation = {
                     "id": uid,
-                    "gpu": 0,
-                    "cpu": 250,
-                    "memory": 268435456,
+                    "gpu": self.gpu_units,
+                    "cpu": self.cpu_millicores,
+                    "memory": self.memory_bytes,
                     "started_at": iso(milliseconds(start)),
                     "ended_at": iso(milliseconds(end)) if end else None,
                 }

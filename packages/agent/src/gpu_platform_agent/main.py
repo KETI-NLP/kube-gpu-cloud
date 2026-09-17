@@ -69,7 +69,7 @@ def main():
     parser.add_argument("command", choices=["init", "run", "cleanup"])
     parser.add_argument(
         "--backend",
-        choices=["local-simulated", "kubernetes-cpu-experimental"],
+        choices=["local-simulated", "kubernetes-cpu-experimental", "kubernetes-gpu-experimental"],
         default="local-simulated",
     )
     parser.add_argument("--kubernetes-config", type=Path)
@@ -88,8 +88,16 @@ def main():
 
         if args.kubernetes_config:
             cfg = CpuConfig(json.loads(args.kubernetes_config.read_text()))
+            from gpu_platform_agent.gpu_jobs import GpuJobs
+
+            identity = json.loads((args.directory / "identity.json").read_text())
+            backend_class = (
+                GpuJobs
+                if identity.get("runtime", "local-simulated") == "kubernetes-gpu-experimental"
+                else CpuJobs
+            )
             journal_context: Journal = CpuJournal(
-                args.directory, CpuJobs(KubernetesHTTPS(cfg), cfg)
+                args.directory, backend_class(KubernetesHTTPS(cfg), cfg)
             )
         else:
             journal_context = Journal(args.directory)
