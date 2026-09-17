@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 18
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 19
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -119,7 +119,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
 
 
-@pytest.mark.parametrize("source_schema", [14, 16, 17])
+@pytest.mark.parametrize("source_schema", [14, 16, 17, 18])
 def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, source_schema):
     name = "report_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -189,7 +189,8 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
             ).fetchone() == (None, None)
             assert c.execute("SELECT * FROM control.progress_reports").fetchall() == history
             assert c.execute("SELECT count(*) FROM control.report_revocations").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (18,)
+            assert c.execute("SELECT count(*) FROM control.report_retirements").fetchone() == (0,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (19,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

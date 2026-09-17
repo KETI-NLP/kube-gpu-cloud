@@ -79,6 +79,43 @@ class ReportAck(Input):
     stored_seq: int
 
 
+class RetainedReport(Input):
+    seq: int = Field(strict=True, ge=1, le=7)
+    body_hash: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class RetirementRequest(Input):
+    state: Literal["Complete", "Expired", "Quarantined"]
+    reason: str = Field(min_length=1, max_length=256, pattern=r".*\S.*")
+    collected_seq: int = Field(strict=True, ge=0, le=7)
+    acknowledged_seq: int = Field(strict=True, ge=0, le=7)
+    pending: list[RetainedReport] = Field(max_length=7)
+
+
+class RetirementReceipt(Input):
+    producer_id: UUID
+    state: Literal["Complete", "Expired", "Quarantined"]
+    revoked: Literal[True]
+    request_digest: str
+    collected_seq: int
+    confirmed_seq: int
+    retained_count: int
+    retired_at: AwareDatetime
+
+
+class UnregisteredRetirement(Input):
+    producer: Producer
+    retirement: RetirementRequest
+
+
+class ProducerStatus(Input):
+    producer_id: UUID
+    attempt_id: UUID
+    expires_at: AwareDatetime
+    expired: bool
+    retirement: RetirementReceipt | None
+
+
 class ReceivedReport(Input):
     body: ProgressReport
     received_at: AwareDatetime
@@ -98,6 +135,7 @@ class EtaView(Input):
 
 
 class RankProgress(Input):
+    retirement: RetirementReceipt | None = None
     rank: int
     producer_id: UUID | None
     latest: ReceivedReport | None
@@ -132,6 +170,48 @@ class ProgressView(Input):
 
 def register_reports(app, service, run, token):
     reports = ReportService(service.uow)
+
+    @app.post(
+        "/api/v1/agents/{agent_id}/report-producers:retire-expired",
+        response_model=RetirementReceipt,
+    )
+    def retire_unregistered(
+        agent_id: UUID,
+        body: UnregisteredRetirement,
+        authorization: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: reports.retire_unregistered(
+                token(authorization),
+                agent_id,
+                body.producer.model_dump(mode="json"),
+                body.retirement.model_dump(mode="json"),
+            )
+        )
+
+    @app.get(
+        "/api/v1/agents/{agent_id}/report-producers/{producer_id}", response_model=ProducerStatus
+    )
+    def producer_status(
+        agent_id: UUID, producer_id: UUID, authorization: str | None = Header(default=None)
+    ):
+        return run(lambda: reports.retirement(token(authorization), agent_id, producer_id))
+
+    @app.post(
+        "/api/v1/agents/{agent_id}/report-producers/{producer_id}:retire",
+        response_model=RetirementReceipt,
+    )
+    def retire(
+        agent_id: UUID,
+        producer_id: UUID,
+        body: RetirementRequest,
+        authorization: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: reports.retirement(
+                token(authorization), agent_id, producer_id, body.model_dump(mode="json")
+            )
+        )
 
     @app.post(
         "/api/v1/agents/{agent_id}/report-producers", status_code=201, response_model=ProducerView

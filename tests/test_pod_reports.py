@@ -200,9 +200,16 @@ def test_collection_fault_is_local_and_never_changes_execution(h, podrun, fault)
         first = logs.text[name].split("\n")[1]
         logs.text[name] += "\n" + first + "\n"
     with Collector(directory, cfg, logs, max_bytes=max_bytes) as collector:
-        collector.collect()
-        first = next(i for i in collector.snapshot()["items"] if i["rank"] == 0)
-        assert first["state"] in {"LogsUnavailable", "InvalidEvidence", "CapacityExceeded"}, first
+        if fault == "capacity":
+            with pytest.raises(BufferError):
+                collector.collect()
+            assert collector.snapshot()["items"] == []
+        else:
+            collector.collect()
+            first = next(i for i in collector.snapshot()["items"] if i["rank"] == 0)
+            assert first["state"] in {"LogsUnavailable", "InvalidEvidence", "CapacityExceeded"}, (
+                first
+            )
     assert (directory / "journal.sqlite3").read_bytes() == before
     assert h.service.workload(h.token, view["id"])["phase"] == "Running"
     assert not query(h, "SELECT * FROM control.ledger")

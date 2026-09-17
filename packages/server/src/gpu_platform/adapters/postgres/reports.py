@@ -13,7 +13,23 @@ class Reports:
     def __init__(self, conn):
         self.c = conn
 
-    def register(self, agent, values):
+    def retirement(self, agent, producer_id, body=None):
+        from gpu_platform.adapters.postgres.report_retirement import Retirement
+
+        repository = Retirement(self.c)
+        return (
+            repository.get(agent, producer_id)
+            if body is None
+            else repository.retire(agent, producer_id, body)
+        )
+
+    def retire_unregistered(self, agent, producer, body):
+        if body["state"] != "Expired":
+            raise Problem("ReportScopeMismatch", 409, "미등록 보고자는 만료 증명이 필요합니다.")
+        self.register(agent, producer, expired_only=True)
+        return self.retirement(agent, producer["id"], body)
+
+    def register(self, agent, values, *, expired_only=False):
         values = {"source": "local-spool", **values}
         row = self.c.execute(
             "SELECT a.*,w.desired,g.created_at AS grant_at,g.remaining_ms FROM control.attempts a "
@@ -60,14 +76,19 @@ class Reports:
         if not valid:
             raise Problem("ReportScopeMismatch", 409, "보고자가 해당 rank의 관측된 Pod가 아닙니다.")
         expires = row["grant_at"] + timedelta(milliseconds=row["remaining_ms"], seconds=30)
-        now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
-        if expires <= now:
-            raise Problem("ReportCredentialExpired", 409, "보고 등록 기한이 지났습니다.")
+        from gpu_platform.adapters.postgres.report_retirement import Retirement
+
+        now = Retirement(self.c).now()
+        if expired_only and (not pod_source or expires > now):
+            raise Problem(
+                "ReportNotExpired", 409, "고정 Pod 보고의 서버 등록 기한이 지나야 합니다."
+            )
         old = self.c.execute(
             "SELECT * FROM control.report_producers WHERE attempt_id=%s AND rank=%s",
             (row["id"], values["rank"]),
         ).fetchone()
         if old:
+            expires = old["expires_at"]
             if old["progress_contract"] != contract or any(
                 str(old[k]) != str(values[v])
                 for k, v in [
@@ -83,6 +104,8 @@ class Reports:
                     "ReportProducerConflict", 409, "이 rank는 이미 다른 보고자에 고정되었습니다."
                 )
         else:
+            if expires <= now and not expired_only:
+                raise Problem("ReportCredentialExpired", 409, "보고 등록 기한이 지났습니다.")
             if self.c.execute(
                 "SELECT id FROM control.report_producers WHERE id=%s OR (attempt_id=%s AND boot_id=%s)",
                 (values["id"], row["id"], values["boot_id"]),
@@ -212,7 +235,7 @@ class Reports:
 
     def control(self, agent, producer_id, body):
         producer = self.c.execute(
-            "SELECT id,source,progress_contract FROM control.report_producers WHERE id=%s AND agent_id=%s",
+            "SELECT id,source,progress_contract FROM control.report_producers WHERE id=%s AND agent_id=%s FOR UPDATE",
             (producer_id, agent["id"]),
         ).fetchone()
         if not producer:
@@ -235,6 +258,18 @@ class Reports:
         ).fetchone()
         if old and old["seq"] == body["seq"] and old["body"] != body:
             raise Problem("CollectionStatusConflict", 409, "같은 collection seq의 내용이 다릅니다.")
+        retired = self.c.execute(
+            "SELECT state FROM control.report_retirements WHERE producer_id=%s",
+            (producer_id,),
+        ).fetchone()
+        if retired:
+            if (
+                old
+                and body["seq"] <= old["seq"]
+                and not (body["state"] == "Complete" and retired["state"] != "Complete")
+            ):
+                return {"producer_id": str(producer_id), "ack_seq": old["seq"]}
+            raise Problem("ReportProducerRetired", 409, "종료된 수집 상태는 변경할 수 없습니다.")
         if body["state"] == "Complete":
             latest = self.c.execute(
                 "SELECT body FROM control.progress_reports WHERE producer_id=%s ORDER BY seq DESC LIMIT 1",
@@ -299,6 +334,10 @@ class Reports:
                 "SELECT body,received_at FROM control.report_collection_status WHERE producer_id=%s",
                 (producer["id"],),
             ).fetchone()
+            retirement = self.c.execute(
+                "SELECT receipt FROM control.report_retirements WHERE producer_id=%s",
+                (producer["id"],),
+            ).fetchone()
             ranks.append(
                 {
                     "rank": producer["rank"],
@@ -306,6 +345,7 @@ class Reports:
                     "latest": latest,
                     "source": producer["source"],
                     "collection": collection,
+                    "retirement": retirement["receipt"] if retirement else None,
                     "health": "disabled"
                     if producer["disabled"]
                     else "revoked"
@@ -370,6 +410,8 @@ class Reports:
             "attempt-inactive",
         }:
             eta = {**eta, "seconds": None, "reason": "report-credential-revoked"}
+        if any(r.get("retirement") and r["retirement"]["state"] != "Complete" for r in ranks):
+            eta = {**eta, "seconds": None, "reason": "collector-retired"}
         return {
             "workload_id": str(workload["id"]),
             "attempt_id": str(workload["attempt_id"]),

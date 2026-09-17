@@ -9,7 +9,7 @@ import secrets
 import sqlite3
 import time
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 
 from gpu_platform_sdk.checkpoint_reporting import CHECKPOINT_REPORT_MARKER, checkpoint_progress
 from gpu_platform_sdk.spool import ReportSpool
@@ -21,6 +21,21 @@ from gpu_platform_agent.journal import ProtocolError, digest
 from gpu_platform_agent.kubernetes_http import KubernetesError, KubernetesHTTPS
 from gpu_platform_agent.main import Transport
 from gpu_platform_agent.report_relay import ReportTransport
+
+
+def registration_expired(error):
+    if isinstance(error, HTTPError):
+        if error.code != 409:
+            return False
+        raw = error.read(4097)
+    else:
+        raw = error.reason
+    if not isinstance(raw, (str, bytes)) or len(raw) > 4096:
+        return False
+    try:
+        return json.loads(raw).get("error", {}).get("code") == "ReportCredentialExpired"
+    except (ValueError, AttributeError):
+        return False
 
 
 def profile_contract(profile, checkpoint=None):
@@ -114,6 +129,18 @@ class Collector:
                     )
                 if "progress_contract" not in columns:
                     self.c.execute("ALTER TABLE producers ADD COLUMN progress_contract TEXT")
+                for name, definition in {
+                    "lifecycle": "TEXT NOT NULL DEFAULT 'Active'",
+                    "retirement_request": "TEXT",
+                    "retirement_receipt": "TEXT",
+                    "retired_ms": "INTEGER",
+                    "spool_digest": "TEXT",
+                }.items():
+                    if name not in columns:
+                        self.c.execute(f"ALTER TABLE producers ADD COLUMN {name} {definition}")
+            from gpu_platform_agent.collector_lifecycle import CollectorLifecycle
+
+            self.lifecycle = CollectorLifecycle(self)
             self.max_bytes = max_bytes
         except BaseException:
             self.lock.close()
@@ -139,7 +166,14 @@ class Collector:
             ):
                 raise ProtocolError("collector identity conflict")
             return row
-        if self.c.execute("SELECT count(*) FROM producers").fetchone()[0] >= 100:
+        if sum(p.stat().st_size for p in self.root.iterdir() if p.is_file()) >= self.max_bytes:
+            raise BufferError("collector storage budget reached; retain tombstones")
+        if (
+            self.c.execute(
+                "SELECT count(*) FROM producers WHERE lifecycle IN ('Active','Retiring') AND complete=0"
+            ).fetchone()[0]
+            >= 100
+        ):
             raise BufferError("collector producer limit reached")
         with self.c:
             self.c.execute(
@@ -191,7 +225,7 @@ class Collector:
                 row = self.registry(
                     identity, pod_uid, profile, contract if profile == "pod-log-v2" else None
                 )
-                if row["complete"]:
+                if row["complete"] or row["lifecycle"] != "Active":
                     continue
                 uid = identity["producer_id"]
                 try:
@@ -233,34 +267,57 @@ class Collector:
                 except (ProtocolError, ValueError, KeyError, TypeError):
                     self.status(uid, "InvalidEvidence")
 
+    @staticmethod
+    def registration(row):
+        identity = json.loads(row["identity"])
+        return {
+            "id": row["id"],
+            "attempt_id": identity["attempt_id"],
+            "epoch": identity["epoch"],
+            "rank": identity["rank"],
+            "pod_uid": row["pod_uid"],
+            "boot_id": identity["producer_boot_id"],
+            "token_digest": hashlib.sha256(row["token"].encode()).hexdigest(),
+            "source": "kubernetes-checkpoint-log-v1"
+            if row["profile"] == "pod-log-v2"
+            else "kubernetes-pod-log-v1",
+        }
+
     def deliver(self, control, send_factory):
         errors = 0
         for row in self.c.execute(
-            "SELECT * FROM producers WHERE complete=0 ORDER BY id LIMIT 100"
+            "SELECT * FROM producers WHERE (complete=0 AND lifecycle='Active') OR lifecycle='Retiring' ORDER BY id LIMIT 100"
         ).fetchall():
             identity = json.loads(row["identity"])
             uid = row["id"]
             try:
+                if row["lifecycle"] == "Retiring":
+                    self.lifecycle.finish(uid, control)
+                    continue
                 if not row["registered"]:
-                    result = control.request(
-                        "/report-producers",
-                        {
-                            "id": uid,
-                            "attempt_id": identity["attempt_id"],
-                            "epoch": identity["epoch"],
-                            "rank": identity["rank"],
-                            "pod_uid": row["pod_uid"],
-                            "boot_id": identity["producer_boot_id"],
-                            "token_digest": hashlib.sha256(row["token"].encode()).hexdigest(),
-                            "source": "kubernetes-checkpoint-log-v1"
-                            if row["profile"] == "pod-log-v2"
-                            else "kubernetes-pod-log-v1",
-                        },
-                    )
+                    try:
+                        result = control.request("/report-producers", self.registration(row))
+                    except URLError as error:
+                        if not registration_expired(error):
+                            raise
+                        self.lifecycle.prepare(uid, "Expired", "server report registration expired")
+                        self.lifecycle.finish(uid, control)
+                        continue
                     if result["id"] != uid:
                         raise ProtocolError("registration identity mismatch")
                     with self.c:
                         self.c.execute("UPDATE producers SET registered=1 WHERE id=?", (uid,))
+                status = control.request("/report-producers/" + uid)
+                if status["producer_id"] != uid or status["attempt_id"] != identity["attempt_id"]:
+                    raise ProtocolError("producer status identity mismatch")
+                if status["retirement"]:
+                    raise ProtocolError(
+                        "central retirement requires original local intent recovery"
+                    )
+                if status["expired"]:
+                    self.lifecycle.prepare(uid, "Expired", "server report credential expired")
+                    self.lifecycle.finish(uid, control)
+                    continue
                 with ReportSpool(self.root / (uid + ".sqlite"), identity) as spool:
                     spool.deliver(send_factory(row["token"]))
                     head = int(
@@ -282,27 +339,25 @@ class Collector:
                 }
                 control.request("/report-producers/" + uid + "/collection", status)
                 if complete:
-                    result = control.request("/report-producers/" + uid + ":revoke", {})
-                    if result.get("revoked") is not True:
-                        raise ProtocolError("revocation acknowledgement missing")
-                    with self.c:
-                        self.c.execute(
-                            "UPDATE producers SET complete=1,state='Complete',token=NULL WHERE id=?",
-                            (uid,),
-                        )
+                    self.lifecycle.prepare(uid, "Complete", "all fixed-profile reports confirmed")
+                    self.lifecycle.finish(uid, control)
             except (URLError, OSError, ProtocolError, ValueError, KeyError):
                 errors += 1
         return errors
 
     def snapshot(self):
         items = []
-        for row in self.c.execute(
-            "SELECT id,identity,pod_uid,state,complete FROM producers ORDER BY id"
-        ):
+        for row in self.c.execute("SELECT * FROM producers ORDER BY id"):
             identity = json.loads(row["identity"])
-            with ReportSpool(self.root / (row["id"] + ".sqlite"), identity) as spool:
-                pending = len(spool.pending())
-                head = int(spool.c.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0])
+            if row["lifecycle"] in {"Purging", "Purged"}:
+                receipt = json.loads(row["retirement_receipt"])
+                head, pending = receipt["collected_seq"], receipt["retained_count"]
+            else:
+                with ReportSpool(self.root / (row["id"] + ".sqlite"), identity) as spool:
+                    pending = len(spool.pending())
+                    head = int(
+                        spool.c.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0]
+                    )
             items.append(
                 {
                     "producer_id": row["id"],
@@ -311,6 +366,10 @@ class Collector:
                     "pod_uid": row["pod_uid"],
                     "state": row["state"],
                     "complete": bool(row["complete"]),
+                    "lifecycle": row["lifecycle"],
+                    "retirement": json.loads(row["retirement_receipt"])
+                    if row["retirement_receipt"]
+                    else None,
                     "collected_seq": head,
                     "pending": pending,
                 }
@@ -322,6 +381,25 @@ def expected_container(part):
     return part["manifest"]["spec"]["template"]["spec"]["containers"][0]["name"]
 
 
+def collector_cycle(collector, control, send_factory, *, collect_only=False):
+    collection_errors = 0
+    try:
+        collector.collect()
+    except (KubernetesError, URLError, OSError, ProtocolError, BufferError) as error:
+        collection_errors = 1
+        with collector.c:
+            collector.c.execute(
+                "UPDATE producers SET state=?,status_seq=status_seq+1 WHERE lifecycle='Active' AND complete=0",
+                ("CapacityExceeded" if isinstance(error, BufferError) else "LogsUnavailable",),
+            )
+    errors = 0 if collect_only else collector.deliver(control, send_factory)
+    return {
+        **collector.snapshot(),
+        "collection_errors": collection_errors,
+        "delivery_errors": errors,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True)
@@ -329,28 +407,51 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument(
+        "--action", choices=["run", "status", "prepare-retirement", "retire", "gc"], default="run"
+    )
+    parser.add_argument("--producer")
+    parser.add_argument("--retire-state", choices=["Complete", "Expired", "Quarantined"])
+    parser.add_argument("--reason")
     args = parser.parse_args()
     try:
         directory = args.directory.resolve()
         config = DdpConfig(json.loads(args.kubernetes_config.read_text()))
+        if args.action in {"status", "gc", "prepare-retirement"}:
+            with Collector(directory, config, None) as collector:
+                if args.action == "prepare-retirement":
+                    print(
+                        json.dumps(
+                            collector.lifecycle.prepare(
+                                args.producer, args.retire_state, args.reason or ""
+                            )
+                        )
+                    )
+                    return
+                if args.action == "gc":
+                    collector.lifecycle.gc(args.producer)
+                print(json.dumps(collector.snapshot()))
+            return
         identity = json.loads((directory / "identity.json").read_text())
         token_path = directory / "agent.token"
         if token_path.stat().st_mode & 0o077:
             raise ProtocolError("private agent credential required")
         control = Transport(args.url, identity["agent_id"], token_path.read_text().strip())
         with Collector(directory, config, KubernetesHTTPS(config)) as collector:
+            if args.action == "retire":
+                collector.lifecycle.prepare(args.producer, args.retire_state, args.reason or "")
+                print(json.dumps(collector.lifecycle.finish(args.producer, control)))
+                return
             while True:
-                collector.collect()
-                errors = (
-                    0
-                    if args.collect_only
-                    else collector.deliver(
-                        control, lambda token: ReportTransport(args.url, token).send
-                    )
+                result = collector_cycle(
+                    collector,
+                    control,
+                    lambda token: ReportTransport(args.url, token).send,
+                    collect_only=args.collect_only,
                 )
-                print(json.dumps({**collector.snapshot(), "delivery_errors": errors}), flush=True)
+                print(json.dumps(result), flush=True)
                 if args.once:
-                    if errors:
+                    if result["delivery_errors"] or result["collection_errors"]:
                         parser.exit(2)
                     return
                 time.sleep(1)

@@ -1,6 +1,27 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.22. 기반1f94d8a. [현재 계약](failure-boundaries-contract.md), [새 GPU0 실제 증거](../evidence/failure-boundaries-2026-09-17.json), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+2026-09-18 / v0.23. 기반a92273e. [현재 계약](collector-retirement-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+
+## v0.23 수집기 만료·격리·보존/GC
+
+G-03e의 고정 Pod 보고 경로를 중앙 schema019·로컬 내구 lifecycle·API/client/CLI·ETA·장애 복구까지 연결했다. 별도 retirement 모듈이 불변 요청/receipt·중앙 철회 원자성·seq/hash 검증을 담당한다. Complete와 Expired/Quarantined를 분리하며 중앙에서 확인하지 못한 backlog는 지우지 않는다. 수동 GC는 최소24시간·receipt·token 제거·pending0을 요구하고 unlink 전후 crash를 복구한다.
+
+등록 ACK 유실은 원래 만료로 재생한다. 미등록 상태에서 만료된 보고자는 중앙 검증 후 만료·철회된 역사만 원자 기록하며 유효 credential을 새로 발급하지 않는다. Kubernetes 수집 실패나 신규 저장 한도 초과가 기존 producer의 중앙 retirement를 막지 않도록 경로를 분리했다. API는 소유 agent만 허용하며 비활성 agent·다른 agent·사용자/report credential을 거절한다.
+
+| 검증 경계 | 근거 |
+|---|---|
+| 전달·권한·멱등성 | 만료/격리/정상 완료, hash/seq/ACK 위조 거절, 늦은 ingest/collection,8동시 요청의 중앙 효과1회 |
+| 장애 내구성 | 중앙 commit/ACK 유실, transaction rollback, spool ACK 후 registry 실패, 잘못된 receipt, GC unlink 전/후 재시작·파일 교체 거절 |
+| 업그레이드 | PostgreSQL014/016/017/018→019의 기존 이력 보존, SQLite 부분 ALTER 후 복구·기존 identity/token/seq/ACK 보존 |
+| API/CLI | 실제 loopback HTTP 서버와 별도 CLI/collector OS 프로세스의 status→intent→중앙 retire→로컬 receipt/보존 |
+| 실행·예산 독립 | Running GPU2 예약과180,000μC live hold·잔액·원장·사용 구간을 retirement 전후 비교해 불변 확인 |
+| 저장 압박 | 신규 producer 생성 억제 중 기존 retirement 진행, 미확인 pending의 GC 거절 |
+
+이번 Pod 로그는 fixture이며 Kubernetes에 요청하지 않았다. 만료·24시간 경과는 시각 주입이다. 실제 클러스터/GPU·장시간 retention·node partition 증거로 취급하지 않는다. 실제 cluster 호출/Job/설치·신규 영속 DB는0이다. 과거10DB는 `pg_ctl status`가 모두3임을 재확인했고 열지 않았다. v0.20 미완료 producer5개·과거 Unknown/Credit/회계 자료를 변경하지 않았다.
+
+관련116개 회귀가310.05초에 통과했고, 추가 Credit 불변1개는6.17초에 통과했다. 최종 전체 **476개가 645.26초에 통과했다**(기존 경고2개: Starlette httpx/AnyIO). 최종 수집도476개다. [검증 JSON](../evidence/collector-retirement-2026-09-18.json)에 source·wheel·원시 검사 로그 hash를 기록했다. 중복 부분 검사를 합산하지 않는다. 개발 중 UTC timestamp hash 표기 차이를 발견해 hash 계산만 정규화했다. 초기 rollback 예외 기대/다른 agent fixture 범위/schema count/회계 column명·시각이 포함된 잔액 snapshot 비교 오류도 수정했다. 수정 전 전체 검사 두 개는 중단했고 최종 소스에서 단일 전체 회귀를 다시 실행했다. 초기 실패/중단 로그는 `.local/collector-v023`에 보존한다.
+
+정적 검사: ruff167파일·mypy119source·OpenAPI snapshot, 원본11hash·요구268행·문서 링크/fence, git diff whitespace. 6wheel을 offline build했으며 내부138개 source/SQL 항목이 최종 디스크와 일치한다. migration019 포함을 확인했다. migration001~018·SDK·고정 학습/Job/relay 총32개 파일이 기반 HEAD bytes와 같다. dependency/uv.lock 변경은 없다. 전용 collector SA/RBAC·mandatory 보고·운영 retention/부하·물리 deadline은 미완료다.
 
 ## v0.22 agent 장애 경계·orphan 격리
 

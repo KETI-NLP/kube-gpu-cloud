@@ -53,6 +53,7 @@ CAPABILITIES = {
     "checkpoint_restore": "experimental-ddp-template-v3-rank-pvc-tested",
     "checkpoint_reporting": "experimental-ddp-template-v5-clusterip-tested",
     "lineage_query": True,
+    "collector_retirement": "experimental-fixed-pod-v1",
     "progress_query": True,
     "phase_eta": True,
     "simulated_allocation": True,

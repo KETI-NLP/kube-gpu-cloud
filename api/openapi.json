@@ -3802,6 +3802,49 @@
         "title": "Producer",
         "type": "object"
       },
+      "ProducerStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "expired": {
+            "title": "Expired",
+            "type": "boolean"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "producer_id": {
+            "format": "uuid",
+            "title": "Producer Id",
+            "type": "string"
+          },
+          "retirement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetirementReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "producer_id",
+          "attempt_id",
+          "expires_at",
+          "expired",
+          "retirement"
+        ],
+        "title": "ProducerStatus",
+        "type": "object"
+      },
       "ProducerView": {
         "additionalProperties": false,
         "properties": {
@@ -4311,6 +4354,16 @@
           "rank": {
             "title": "Rank",
             "type": "integer"
+          },
+          "retirement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetirementReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "source": {
             "anyOf": [
@@ -5116,6 +5169,135 @@
         "title": "Resume",
         "type": "object"
       },
+      "RetainedReport": {
+        "additionalProperties": false,
+        "properties": {
+          "body_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Body Hash",
+            "type": "string"
+          },
+          "seq": {
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seq",
+          "body_hash"
+        ],
+        "title": "RetainedReport",
+        "type": "object"
+      },
+      "RetirementReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "collected_seq": {
+            "title": "Collected Seq",
+            "type": "integer"
+          },
+          "confirmed_seq": {
+            "title": "Confirmed Seq",
+            "type": "integer"
+          },
+          "producer_id": {
+            "format": "uuid",
+            "title": "Producer Id",
+            "type": "string"
+          },
+          "request_digest": {
+            "title": "Request Digest",
+            "type": "string"
+          },
+          "retained_count": {
+            "title": "Retained Count",
+            "type": "integer"
+          },
+          "retired_at": {
+            "format": "date-time",
+            "title": "Retired At",
+            "type": "string"
+          },
+          "revoked": {
+            "const": true,
+            "title": "Revoked",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "Complete",
+              "Expired",
+              "Quarantined"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "producer_id",
+          "state",
+          "revoked",
+          "request_digest",
+          "collected_seq",
+          "confirmed_seq",
+          "retained_count",
+          "retired_at"
+        ],
+        "title": "RetirementReceipt",
+        "type": "object"
+      },
+      "RetirementRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledged_seq": {
+            "maximum": 7.0,
+            "minimum": 0.0,
+            "title": "Acknowledged Seq",
+            "type": "integer"
+          },
+          "collected_seq": {
+            "maximum": 7.0,
+            "minimum": 0.0,
+            "title": "Collected Seq",
+            "type": "integer"
+          },
+          "pending": {
+            "items": {
+              "$ref": "#/components/schemas/RetainedReport"
+            },
+            "maxItems": 7,
+            "title": "Pending",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": ".*\\S.*",
+            "title": "Reason",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Complete",
+              "Expired",
+              "Quarantined"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "reason",
+          "collected_seq",
+          "acknowledged_seq",
+          "pending"
+        ],
+        "title": "RetirementRequest",
+        "type": "object"
+      },
       "RevocationView": {
         "additionalProperties": false,
         "properties": {
@@ -5252,6 +5434,23 @@
           }
         },
         "title": "Template",
+        "type": "object"
+      },
+      "UnregisteredRetirement": {
+        "additionalProperties": false,
+        "properties": {
+          "producer": {
+            "$ref": "#/components/schemas/Producer"
+          },
+          "retirement": {
+            "$ref": "#/components/schemas/RetirementRequest"
+          }
+        },
+        "required": [
+          "producer",
+          "retirement"
+        ],
+        "title": "UnregisteredRetirement",
         "type": "object"
       },
       "UsageView": {
@@ -6135,6 +6334,72 @@
         "summary": "Register"
       }
     },
+    "/api/v1/agents/{agent_id}/report-producers/{producer_id}": {
+      "get": {
+        "operationId": "producer_status_api_v1_agents__agent_id__report_producers__producer_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "producer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Producer Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProducerStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Producer Status"
+      }
+    },
     "/api/v1/agents/{agent_id}/report-producers/{producer_id}/collection": {
       "post": {
         "operationId": "collection_api_v1_agents__agent_id__report_producers__producer_id__collection_post",
@@ -6211,6 +6476,82 @@
         "summary": "Collection"
       }
     },
+    "/api/v1/agents/{agent_id}/report-producers/{producer_id}:retire": {
+      "post": {
+        "operationId": "retire_api_v1_agents__agent_id__report_producers__producer_id__retire_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "producer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Producer Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetirementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetirementReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retire"
+      }
+    },
     "/api/v1/agents/{agent_id}/report-producers/{producer_id}:revoke": {
       "post": {
         "operationId": "revoke_api_v1_agents__agent_id__report_producers__producer_id__revoke_post",
@@ -6275,6 +6616,72 @@
           }
         },
         "summary": "Revoke"
+      }
+    },
+    "/api/v1/agents/{agent_id}/report-producers:retire-expired": {
+      "post": {
+        "operationId": "retire_unregistered_api_v1_agents__agent_id__report_producers_retire_expired_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnregisteredRetirement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetirementReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retire Unregistered"
       }
     },
     "/api/v1/audit": {

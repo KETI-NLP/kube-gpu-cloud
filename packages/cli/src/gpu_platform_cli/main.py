@@ -449,5 +449,18 @@ def register_report_producer(ctx: typer.Context, agent_id: str, config: Path):
         emit(client.register_report_producer(agent_id, json.loads(config.read_text())))
 
 
+@agent_app.command("report-producer-show")
+def show_report_producer(ctx: typer.Context, agent_id: str, producer_id: str):
+    with connection(ctx) as client:
+        emit(client.report_producer(agent_id, producer_id))
+
+
+@agent_app.command("report-producer-retire")
+def retire_report_producer(ctx: typer.Context, agent_id: str, producer_id: str, request: Path):
+    """Retire using an immutable, reviewed collector evidence request."""
+    with connection(ctx) as client:
+        emit(client.retire_report_producer(agent_id, producer_id, json.loads(request.read_text())))
+
+
 if __name__ == "__main__":
     app()

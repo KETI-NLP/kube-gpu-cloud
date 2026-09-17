@@ -38,3 +38,21 @@ class ReportService:
             workload = u.workloads.get(actor, workload_id)
             u.identity.authorize(actor, workload["project_id"], "view")
             return u.reports.history(workload, *page) if page else u.reports.latest(workload)
+
+    def retirement(self, token, agent_id, producer_id, body=None):
+        with self.uow() as u:
+            agent = u.agents.authenticate(
+                agent_id, hashlib.sha256(token.encode()).hexdigest(), write=True
+            )
+            result = u.reports.retirement(agent, producer_id, body)
+            u.commit()
+            return result
+
+    def retire_unregistered(self, token, agent_id, producer, body):
+        with self.uow() as u:
+            agent = u.agents.authenticate(
+                agent_id, hashlib.sha256(token.encode()).hexdigest(), write=True
+            )
+            result = u.reports.retire_unregistered(agent, producer, body)
+            u.commit()
+            return result
