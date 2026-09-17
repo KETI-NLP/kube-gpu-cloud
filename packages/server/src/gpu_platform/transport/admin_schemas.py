@@ -82,6 +82,7 @@ class ReservationView(BaseModel):
 
 
 class DiagnosticsView(BaseModel):
+    credit_hold: dict | None = None
     workload_id: UUID
     phase: str
     health: str

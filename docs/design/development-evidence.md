@@ -1,12 +1,12 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.11. CR-02 내부 Credit 관리 API/CLI를 구현했다. [관리 계약](credit-management-contract.md)·[전체 현황](development-progress.md)·[008 upgrade 증거](../evidence/credit-management-upgrade-2026-09-17.json)를 확인한다. 기반 commit은 `86d2fed`다. 실제 예산 admission/hold 연결은 아직 없다. 이번에는 로컬 DB/API/CLI 시험만 수행했고 cluster/GPU를 실행하지 않았다.
+2026-09-17 / v0.12. CR-03 내부 Credit 원자 승인/hold·실행 정산을 구현했다. [집행 계약](credit-execution-contract.md)·[전체 현황](development-progress.md)·[009 upgrade 증거](../evidence/credit-execution-upgrade-2026-09-17.json)를 확인한다. 기반 commit은 `bb7aa34`다. 명시적으로 활성화한 tenant의 새 작업에 적용한다. 이번에는 로컬 DB/API/CLI 시험만 수행했고 cluster/GPU를 실행하지 않았다. 아래 버전별 절은 해당 단계 당시의 증거/한계 이력이다.
 
 ## 실제 수행 결과
 
 | 검사 | 결과 / 범위 |
 |---|---|
-| pytest 전체 | **141 passed, 2 dependency deprecation warnings, 142.20초**; 이후007→008 기존 Charge upgrade 추가1개 별도 통과(1.82초), 현재 총142개 |
+| pytest 전체 | **156 passed, 2 dependency deprecation warnings, 187.65초**; CR-03 새 시험14개와 독립 API/CLI/worker 여정 확장 포함 |
 | DB | 임시 **실제 PostgreSQL 16.2**; 테스트별 DB 생성·migration·삭제, suite 끝 server 종료 |
 | API 동시성 | 같은 key 20개 병렬 제출 → workload/attempt/operation/outbox/audit/idempotency 각각 1개; 다른 payload 409 |
 | 인가 | 다른 프로젝트 workload/operation/usage/list 404, 계정 비활성 후 멱등 cache도 401 |
@@ -17,8 +17,8 @@
 | CLI 실제 연결 | loopback API subprocess + 별도 worker subprocess + CLI subprocess로 제출·상태·취소·usage·exit code·wait timeout 검증 |
 | 명령/ACK | 반복 checkpoint와 grant revision별 효과 key, 연속 ACK hole 보존 |
 | 입력/계약 | unknown field·과대 body·미지원 capability·bool-as-integer 거절, validate에 workload 쓰기 없음 |
-| ruff | 94 Python 파일 포맷 확인, lint 통과 |
-| mypy | 선택한 package source 73개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
+| ruff | 96 Python 파일 포맷 확인, lint 통과 |
+| mypy | 선택한 package source 74개 파일 통과; check_untyped_defs 기준, 전체 strict typing 완료를 뜻하지 않음 |
 | OpenAPI | 생성 snapshot 일치; 실행 중 DB/credential 없이 생성 가능 |
 | 독립 설치 | 별도 venv에서 CLI/client에 server/Kubernetes 없음; SDK에 server/Kubernetes/torch 없음 |
 | uv | 47개 package lock 확인, 개발 환경 frozen sync; 기존 Conda 환경 변경 없음 |
@@ -82,6 +82,27 @@ pytest 경고 2개는 고정한 Starlette TestClient의 httpx/AnyIO deprecated �
 
 이 journal은 SQLite 안에서 **모의 실행 상태와 관측만** 원자화한다. 실제 Kubernetes create와 SQLite의 원자성, node partition 시 물리 반환, 독립 deadline, CSI fsync/재배치·HA를 검증한 것이 아니다. spool 상한은 미ACK payload의 논리 byte 수이며 전체 디스크/command history의 hard cap이 아니다. 중앙 명령/관측은 append-only이며 retention/큰 backlog 처리량·fairness/운영 SLO는 미검증이다. refresh/poll은 batch 제한이 있지만 30초 freshness 내에 대규모 실행을 모두 처리한다는 보장은 없다. 신원 회전·source 교체·DB restore/dispatch epoch·완전한 Execution CRD/admission은 후속이다.
 
+## v0.12 CR-03 추가 증거
+
+[Credit 실행 시험14개](../../tests/test_credit_execution.py)와 [독립 HTTP/CLI/worker](../../tests/test_credit_cli.py)를 검증했다. 전체 최종 실행 명령은 `.venv/bin/pytest -q`이며156개가187.65초에 통과했다. 앞선 CR-03/02/upgrade/quota 관련55개도70.92초, 확장한 프로세스 시험1개도8.77초에 통과했다. 최종 전체 결과에는 이후 추가한 과거 월 채무 gate 시험까지 포함된다.
+
+| 검증 | 결과 |
+|---|---|
+| 원자 승인 | 공유 지갑630000μC에50동시 승인→hold/quota/grant/snapshot/Authorize 각1개. 동일 attempt20회 반복도 추가 효과 없음. 하나의 wallet 예약과 네 budget 연결 |
+| 일부 실패 | 가격/예산 미설정·budget/quota 부족·감사 오류에서 snapshot/period/hold/quota/outbox 전체 rollback. 별도 wait_reason 기록 |
+| 합계/정책 변경 | 개인 budget을 다중 project/alias에서 합산. cap 축소/team 변경 후에도 기존 가격·소속·hold 보존 |
+| 실행/취소 | Running→cancel→확정 Charge1회·미사용 hold 반환. 할당 전 취소의0사용량 반환과 늦은 Authorize 차단 |
+| 장애/복구 | Unknown 관측/기한 경과는 예약·tenant gate 유지. 유효 Stop 뒤 반환. Charge INSERT 실패 시 원시 ledger/quota/hold rollback·lease 회수 재시도로1회 정산 |
+| 기간 | 실행/정리 상한이 UTC 월을 넘으면 원자 거절. 합성된 과거 월 terminal evidence의 Charge가 지급액을 넘으면 hold 반환 뒤에도 신규 승인/available 보류 |
+| 전환/권한 | legacy pending 시409, 정리 후 enable, 옛 workload=false/새=true. 관리자 하향 뒤 cached replay403. 가격 미설정은 보류 |
+| 독립 프로세스 | 가격/지급/네 budget→활성화→CLI submit→별도 worker 모의 실행→CLI cancel→별도 worker Charge/예약 반환 |
+
+두 기존 로컬 DB의008→009 migration을 두 번 적용했다. 기존41개 테이블의 행 수·내용 hash와001~008 checksum이 동일하며 workload의 additive credit_enforced=false 필드만 비교에서 제외했다. 새 enforcement/hold/hold_budget3개 테이블은 비어 있다. 실제 Unknown250m/256Mi·조사Open/revision2·확정 원장과 과거 증거를 보존했다. [보존 결과](../evidence/credit-execution-upgrade-2026-09-17.json)를 기록하고 두 DB를 종료했다. 실제 가격/지급/집행 설정이나 cluster 호출은 하지 않았다.
+
+[009](../../packages/server/src/gpu_platform/adapters/postgres/migrations/009_credit_execution.sql), [CreditExecution](../../packages/server/src/gpu_platform/adapters/postgres/credit_execution.py), [scheduler](../../packages/server/src/gpu_platform/application/scheduler.py), [worker](../../packages/server/src/gpu_platform/application/worker.py), [OpenAPI](../../api/openapi.json)가 현재 구현이다. ruff96파일·mypy74 source·OpenAPI 일치·문서 검사를 통과했고 의존성 변경은 없다.
+
+현재 금융 쓰기는 tenant 단위 직렬화다. 처리량/HA·grant별 만료 배분·승인된 과거 채무 해결/금액 정정·물리 hard ceiling은 입증하지 않았다. 기존 실제 CPU 통합에 Credit을 켠 새 시험도 아니다. capability는 tenant의 신규 승인 예산 집행만 표시하며 `physical_spending_ceiling=false`다.
+
 ## v0.11 CR-02 추가 증거
 
 [관리 API/DB22개](../../tests/test_credit_management.py), [실제 HTTP/CLI1개](../../tests/test_credit_cli.py), [007의 Charge 원장 upgrade1개](../../tests/test_credit_upgrade.py)를 추가했다. 전체141개 통과 후 최종 upgrade1개를 별도로 검증해 총142개다. 같은key20동시 지급→Grant/posting1개, 다른key/같은revision20개→1성공/19 stale, 관리자 role 철회 후 cached replay403, 다른 scope404, signed cursor/현재 membership 검사를 확인했다. 가격 게시/bind·지급·budget 각각 감사 실패 후 데이터/멱등 기록 전체 rollback을 검증했다.
@@ -140,7 +161,7 @@ v0.7 종료 당시에는 실제 CPU Job 실행, image pull, 제한 SA의 Rancher
 | T-05 / AT-17 일부 | [worker](../../packages/server/src/gpu_platform/application/worker.py), [복구 시험](../../tests/test_worker_recovery.py) | 실제 Kubernetes agent 명령/관측·운영 dead-letter 진단/인가된 재처리·지속 부하 시험 |
 | T-06 / FR-34·AT-13 일부 | [CLI](../../packages/cli/src/gpu_platform_cli/main.py), [HTTP/프로세스 E2E](../../tests/test_cli_http.py) | 실제 runtime·자연 완료/재개·전체 대표 사용자 여정 |
 | T-07 / SA-01·03·04 일부 | [agent 명령 타입](../../packages/agent/src/gpu_platform_agent/commands.py), [로컬 전송/내구 시험](../../tests/test_agent_transport.py), HTTP E2E | 실제 Execution/Job·공유 cluster 신원/admission·Checkpoint와 PVC journal 내구성/HA |
-| T-09 / FR-07·시간·회계 일부 | [정책/예약](../../packages/server/src/gpu_platform/adapters/postgres/policy.py), [회계](../../packages/server/src/gpu_platform/adapters/postgres/accounting.py), [quota·복구 시험](../../tests/test_quota_accounting.py), [구간 산술](../../tests/test_accounting_math.py) | 실제 GPU 증거·독립 deadline·재개·기간 예산·회계 정정 미구현 |
+| T-09 / FR-07·시간·회계 일부 | [정책/예약](../../packages/server/src/gpu_platform/adapters/postgres/policy.py), [회계](../../packages/server/src/gpu_platform/adapters/postgres/accounting.py), [quota·복구 시험](../../tests/test_quota_accounting.py), [구간 산술](../../tests/test_accounting_math.py) | 실제 GPU 증거·독립 deadline·재개·기간 정정/운영 gate 미구현; CR-03 신규 승인 예산 집행은 연결 |
 | T-08 / CPU 일부 | [CPU adapter/회계 fixture](../../tests/test_cpu_jobs.py), [TLS fixture](../../tests/test_kubernetes_https.py) | 실제 CPU 정상 완료·취소·create 복구·SA 인증·GC 부분 검증; NetworkPolicy/노드 단절/독립 deadline/미확정 정정 미완료 |
 | T-07~11, R-01~07, UR-01 | 설계와 후속 gate 유지 | 실제 K8s/GPU·ETA/checkpoint·추론·kubeconfig 발급·운영 복원·UI 미구현 |
 

@@ -367,16 +367,50 @@
             "type": "string"
           },
           "available_microcredits": {
-            "title": "Available Microcredits",
-            "type": "null"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Microcredits"
           },
           "charged_microcredits": {
             "title": "Charged Microcredits",
             "type": "string"
           },
+          "debt_microcredits": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Debt Microcredits"
+          },
           "enforced": {
-            "const": false,
             "title": "Enforced",
+            "type": "boolean"
+          },
+          "exposure_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exposure As Of"
+          },
+          "exposure_blocked": {
+            "default": false,
+            "title": "Exposure Blocked",
             "type": "boolean"
           },
           "granted_microcredits": {
@@ -391,8 +425,15 @@
             "title": "Granted Microcredits"
           },
           "held_microcredits": {
-            "title": "Held Microcredits",
-            "type": "null"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held Microcredits"
           },
           "open_intervals": {
             "title": "Open Intervals",
@@ -414,8 +455,15 @@
             "type": "string"
           },
           "provisional_microcredits": {
-            "title": "Provisional Microcredits",
-            "type": "null"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provisional Microcredits"
           },
           "revision": {
             "anyOf": [
@@ -589,7 +637,6 @@
       "BudgetView": {
         "properties": {
           "enforced": {
-            "const": false,
             "title": "Enforced",
             "type": "boolean"
           },
@@ -930,6 +977,18 @@
             "title": "Commands Truncated",
             "type": "boolean"
           },
+          "credit_hold": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credit Hold"
+          },
           "eta": {
             "additionalProperties": {
               "type": "string"
@@ -1044,6 +1103,37 @@
           "execution_mode"
         ],
         "title": "DiagnosticsView",
+        "type": "object"
+      },
+      "EnforcementView": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "enabled_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled At"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "revision",
+          "enabled_at"
+        ],
+        "title": "EnforcementView",
         "type": "object"
       },
       "EntryPage": {
@@ -2039,7 +2129,6 @@
             "type": "integer"
           },
           "enforced": {
-            "const": false,
             "title": "Enforced",
             "type": "boolean"
           },
@@ -2263,6 +2352,23 @@
           "rates"
         ],
         "title": "RatesView",
+        "type": "object"
+      },
+      "Reason": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "Reason",
         "type": "object"
       },
       "Reporting": {
@@ -2678,6 +2784,10 @@
             "title": "Created At",
             "type": "string"
           },
+          "credit_enforced": {
+            "title": "Credit Enforced",
+            "type": "boolean"
+          },
           "desired": {
             "title": "Desired",
             "type": "string"
@@ -2788,6 +2898,7 @@
           }
         },
         "required": [
+          "credit_enforced",
           "id",
           "project_id",
           "submitter_id",
@@ -3567,6 +3678,140 @@
           }
         },
         "summary": "Budget Set"
+      }
+    },
+    "/api/v1/credit/enforcement": {
+      "get": {
+        "operationId": "enforcement_api_v1_credit_enforcement_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnforcementView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Enforcement"
+      }
+    },
+    "/api/v1/credit/enforcement:enable": {
+      "post": {
+        "operationId": "enable_api_v1_credit_enforcement_enable_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnforcementView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Enable"
       }
     },
     "/api/v1/credit/entries": {

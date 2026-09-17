@@ -68,6 +68,7 @@ class Accepted(BaseModel):
 
 
 class WorkloadView(BaseModel):
+    credit_enforced: bool
     id: UUID
     project_id: UUID
     submitter_id: UUID

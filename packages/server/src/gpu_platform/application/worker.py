@@ -62,11 +62,13 @@ class Worker:
         with self.uow() as u:
             # Same order as user mutations: workload before outbox row.
             actor = Actor(delivery.tenant_id, UUID(delivery.payload["submitter_id"]), "worker")
+            u.credit_execution.lock(actor.tenant_id)
             current = u.workloads.get(actor, delivery.workload_id, lock=True)
             reservation = u.policy.lock_reservation(delivery.attempt_id)
             if not u.operations.owned(delivery):
                 return True
             released = u.accounting.record(current, result, reservation)
+            u.credit_execution.sync(current)
             if result.allocations and reservation and reservation["state"] != "Released":
                 u.policy.bind(delivery.attempt_id)
             if current["generation"] != delivery.generation:
@@ -80,6 +82,7 @@ class Worker:
                 return True
             if delivery.action == "Stop" and not released:
                 u.policy.unknown(delivery.attempt_id)
+                u.credit_execution.unknown(delivery.attempt_id)
                 u.workloads.release_unknown(delivery.workload_id)
                 u.workloads.waiting(delivery.workload_id, "ReleaseUnverified")
                 record_issue(u, current, actor, "ReleaseUnverified", result)
@@ -88,6 +91,7 @@ class Worker:
                 return True
             if result.outcome and released and current["desired"] == "Run":
                 u.policy.release(delivery.attempt_id)
+                u.credit_execution.sync(current, release=True)
                 u.workloads.finish(current["id"], delivery.generation, result.outcome)
                 recovered(u, current, actor)
                 u.operations.complete(delivery, True)
@@ -110,6 +114,7 @@ class Worker:
             else:
                 if delivery.action == "Stop":
                     u.policy.release(delivery.attempt_id)
+                    u.credit_execution.sync(current, release=True)
                 applied = u.workloads.observe(
                     delivery.workload_id, delivery.generation, delivery.action == "Stop"
                 )

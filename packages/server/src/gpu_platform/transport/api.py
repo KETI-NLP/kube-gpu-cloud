@@ -12,6 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg_pool import PoolTimeout
 
+from gpu_platform.application.credits import CreditService
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
 from gpu_platform.transport.administration import register_administration
@@ -214,7 +215,14 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     @app.get("/api/v1/capabilities")
     def capabilities(authorization: str | None = Header(default=None)):
         run(lambda: service.me(token(authorization)))
-        return CAPABILITIES
+        enabled = run(lambda: CreditService(service.uow).mode(token(authorization)))["enabled"]
+        return {
+            **CAPABILITIES,
+            "credit_budget": enabled,
+            "period_budget": enabled,
+            "credit_admission_supported": True,
+            "physical_spending_ceiling": False,
+        }
 
     @app.get("/api/v1/projects")
     def projects(authorization: str | None = Header(default=None)):

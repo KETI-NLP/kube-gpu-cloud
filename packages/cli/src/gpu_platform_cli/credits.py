@@ -104,3 +104,18 @@ def register_credit_cli(app, connection, emit):
     def entries(ctx: typer.Context, project: str, limit: int = 50, cursor: str | None = None):
         with connection(ctx) as client:
             emit(client.credit_entries(project, limit, cursor))
+
+    @credit.command("enforcement")
+    def enforcement(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.credit_enforcement())
+
+    @credit.command("enable")
+    def enable(
+        ctx: typer.Context,
+        reason: str = typer.Option(...),
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(client.enable_credit_enforcement(reason, revision, key))

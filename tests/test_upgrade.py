@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 8
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 9
         db = Database(dsn)
         try:
             with db.uow() as u:

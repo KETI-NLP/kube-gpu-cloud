@@ -8,13 +8,13 @@ from uuid import uuid4
 
 import httpx
 from conftest import query
-from gpu_platform.adapters.postgres.bootstrap import ALICE
+from gpu_platform.adapters.postgres.bootstrap import ALICE, TENANT
 from test_credit_management import rate_body
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_credit_cli_separate_http_process_without_worker(h, tmp_path):
+def test_credit_cli_separate_http_process_and_enforced_worker(h, tmp_path):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
@@ -151,6 +151,28 @@ def test_credit_cli_separate_http_process_without_worker(h, tmp_path):
         )
         assert cli("balance", h.project)["granted_microcredits"] == "2000000"
         assert cli("entries", h.project)["items"][0]["kind"] == "Grant"
+        for scope, target in [("tenant", TENANT), ("team", h.project), ("project", h.project)]:
+            cli(
+                "budget",
+                "set",
+                scope,
+                str(target),
+                "--limit",
+                "2000000",
+                "--reason",
+                "scope cap",
+                "--revision",
+                "0",
+                "--key",
+                "budget-" + scope,
+            )
+        assert cli("enforcement")["enabled"] is False
+        assert (
+            cli("enable", "--reason", "test cutover", "--revision", "0", "--key", "enable")[
+                "enabled"
+            ]
+            is True
+        )
         token.write_text(h.token)
         assert cli("budget", "show", "principal", str(ALICE))["limit_microcredits"] == "1500000"
         assert cli("rates", "show", h.project)["version_id"] == version
@@ -158,6 +180,55 @@ def test_credit_cli_separate_http_process_without_worker(h, tmp_path):
         assert cli("balance", h.project)["available_microcredits"] is None
         assert not query(h, "SELECT * FROM control.workloads")
         assert not query(h, "SELECT * FROM control.reservations")
+
+        def workload_cli(*args):
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "gpu_platform_cli.main",
+                    "--url",
+                    url,
+                    "--token-file",
+                    str(token),
+                    "workload",
+                    *args,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+                cwd=ROOT,
+            )
+            assert result.returncode == 0, result.stderr
+            return json.loads(result.stdout)
+
+        def worker():
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "gpu_platform.entrypoints.main",
+                    "worker",
+                    "--config",
+                    str(config),
+                    "--once",
+                ],
+                check=True,
+                capture_output=True,
+                timeout=15,
+                cwd=ROOT,
+            )
+
+        job = workload_cli("submit", str(spec), "--key", "enforced-job")
+        worker()
+        worker()
+        assert workload_cli("status", job["workload_id"])["credit_enforced"] is True
+        assert cli("balance", h.project)["enforced"] is True
+        assert query(h, "SELECT state FROM control.credit_holds")[0]["state"] == "Consuming"
+        workload_cli("cancel", job["workload_id"], "--revision", "1", "--key", "stop")
+        worker()
+        assert query(h, "SELECT state FROM control.credit_holds")[0]["state"] == "Released"
+        assert cli("entries", h.project)["items"][0]["kind"] == "Charge"
     finally:
         server.terminate()
         try:

@@ -9,8 +9,33 @@ class Scheduler:
         self.uow, self.runtime = uow, runtime
 
     def admit(self, candidate: dict) -> bool:
+        try:
+            return self._admit(candidate)
+        except Problem as error:
+            if error.code not in {
+                "QuotaUnavailable",
+                "CreditConfigurationMissing",
+                "CreditExposureUncertain",
+                "Unpriced",
+                "PeriodBoundary",
+                "CreditInsufficient",
+                "BudgetExceeded",
+            }:
+                raise
+            # Failed quota/credit admission has fully rolled back, including price pin/hold.
+            with self.uow() as u:
+                u.credit_execution.lock(candidate["tenant_id"])
+                actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
+                w = u.workloads.get(actor, candidate["id"], lock=True)
+                if w["phase"] == "Preparing" and w["release_state"] == "NotAllocated":
+                    u.workloads.waiting(w["id"], error.code)
+                    u.commit()
+            return False
+
+    def _admit(self, candidate: dict) -> bool:
         with self.uow() as u:
             actor = u.identity.for_admission(candidate["tenant_id"], candidate["submitter_id"])
+            u.credit_execution.lock(actor.tenant_id)
             w = u.workloads.get(actor, candidate["id"])
             u.identity.authorize(actor, w["project_id"], "submit")
             w = u.workloads.get(actor, candidate["id"], lock=True)
@@ -24,11 +49,11 @@ class Scheduler:
             if u.identity.workload_revoked(w):
                 raise Problem("PermissionRevoked", 403, "제출 이후 권한 철회 기록이 있습니다.")
             remaining = u.accounting.workload_time(w)["remaining_ms"]
+            plan = u.credit_execution.prepare(actor, w, remaining)
             grant = u.policy.admit(actor, w, remaining)
             if grant is None:
-                u.workloads.waiting(w["id"], "QuotaUnavailable")
-                u.commit()
-                return False
+                raise Problem("QuotaUnavailable", 409, "자원 quota가 부족합니다.")
+            u.credit_execution.reserve(actor, w, plan, grant)
             u.workloads.held(w["id"])
             u.operations.create(
                 actor,
@@ -48,6 +73,7 @@ class Scheduler:
     def stop(self, candidate, reason):
         actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
         with self.uow() as u:
+            u.credit_execution.lock(actor.tenant_id)
             w = u.workloads.get(actor, candidate["id"], lock=True)
             if w["desired"] == "Cancel" or w["phase"] == "Finished":
                 return False
@@ -87,11 +113,13 @@ class Scheduler:
             quarantine(self.uow, candidate, code)
             return
         with self.uow() as u:
+            u.credit_execution.lock(actor.tenant_id)
             w = u.workloads.get(actor, candidate["id"], lock=True)
             reservation = u.policy.lock_reservation(w["attempt_id"])
             if reservation is None or reservation["state"] == "Released":
                 return
             released = u.accounting.record(w, result, reservation)
+            u.credit_execution.sync(w)
             if (
                 result.outcome
                 and released
@@ -100,6 +128,7 @@ class Scheduler:
                 and result.applied_generation == w["generation"]
             ):
                 u.policy.release(w["attempt_id"])
+                u.credit_execution.sync(w, release=True)
                 u.workloads.finish(w["id"], w["generation"], result.outcome)
                 recovered(u, w, actor)
                 u.operations.audit(

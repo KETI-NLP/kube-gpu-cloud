@@ -12,6 +12,7 @@ from psycopg_pool import ConnectionPool
 
 from gpu_platform.adapters.postgres.accounting import Accounting
 from gpu_platform.adapters.postgres.agents import Agents
+from gpu_platform.adapters.postgres.credit_execution import CreditExecution
 from gpu_platform.adapters.postgres.credit_management import CreditManagement
 from gpu_platform.adapters.postgres.credits import Credits
 from gpu_platform.adapters.postgres.identity import Identity
@@ -70,6 +71,7 @@ class PgUnitOfWork:
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)
         self.credits = Credits(self.conn)
+        self.credit_execution = CreditExecution(self.conn)
         self.credit_management = CreditManagement(self.conn)
         self.policy = Policy(self.conn)
         self.agents = Agents(self.conn)

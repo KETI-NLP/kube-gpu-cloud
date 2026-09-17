@@ -51,6 +51,7 @@ def quarantine(uow, candidate, code, *, delivery=None, result=None):
     """Called after the failing transaction has rolled back; never clears reservations."""
     actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "observation-worker")
     with uow() as u:
+        u.credit_execution.lock(actor.tenant_id)
         workload = u.workloads.get(actor, candidate["id"], lock=True)
         if workload["attempt_id"] != candidate["attempt_id"]:
             return
@@ -60,6 +61,7 @@ def quarantine(uow, candidate, code, *, delivery=None, result=None):
         # Preserve an already verified release; a late invalid snapshot cannot reopen quota.
         if reservation is None or reservation["state"] != "Released":
             u.policy.unknown(workload["attempt_id"])
+            u.credit_execution.unknown(workload["attempt_id"])
             u.workloads.release_unknown(workload["id"])
             u.workloads.waiting(workload["id"], code)
         record_issue(u, workload, actor, code, result)

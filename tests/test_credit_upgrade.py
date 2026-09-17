@@ -2,13 +2,12 @@ import hashlib
 from datetime import UTC, datetime
 from importlib.resources import files
 from types import SimpleNamespace
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 import psycopg
-from gpu_platform.adapters.postgres.bootstrap import PROJECT, TENANT, seed
+from gpu_platform.adapters.postgres.bootstrap import ALICE, PROJECT, TENANT, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.credits import CreditService
-from gpu_platform.application.service import Service
 from psycopg import sql
 from test_credits import CLASSES, RATES, source
 
@@ -41,10 +40,17 @@ def test_v010_charge_survives_management_upgrade_and_new_grant(postgres):
             "local",
         )
         db = Database(dsn)
-        result = Service(db.uow).submit(
-            "upgrade-alice", {"project_id": str(PROJECT)}, "legacy-credit"
-        )
-        wid = UUID(result["workload_id"])
+        # Build the old schema fixture without running a newer writer against it.
+        wid, aid = uuid4(), uuid4()
+        with psycopg.connect(dsn) as c:
+            c.execute(
+                "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id) VALUES (%s,%s,%s,%s,'{}',%s)",
+                (wid, TENANT, PROJECT, ALICE, PROJECT),
+            )
+            c.execute(
+                "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id) VALUES (%s,%s,%s,%s)",
+                (aid, TENANT, PROJECT, wid),
+            )
         with db.uow() as u:
             version = uuid4()
             u.credits.publish(TENANT, version, datetime(2020, 1, 1, tzinfo=UTC), RATES)
@@ -77,7 +83,7 @@ def test_v010_charge_survives_management_upgrade_and_new_grant(postgres):
             assert c.execute(
                 "SELECT kind,count(*) FROM control.credit_postings GROUP BY kind ORDER BY kind"
             ).fetchall() == [("Charge", 1), ("Grant", 1)]
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 8
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 9
     finally:
         if db:
             db.close()

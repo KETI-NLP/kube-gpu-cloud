@@ -1,6 +1,6 @@
 # Credit 기반 차등 사용량·기간 예산 설계
 
-2026-09-17 / UR-02·FR-07/14/15/16·T-09/X-02. **CR-01 가격 기반과 CR-02 지급·budget 관리 API/CLI를 구현했다. 예산 집행·실행 연결은 아직 없다.** [v0.11 관리 계약](credit-management-contract.md)과 [v0.10 구현 계약](credit-foundation-contract.md)이 현재 코드 경계다. 기존 동시 자원 quota와 정수 자원시간 원장을 보존하며 이 위에 가격·예산 계층을 추가한다. 사용자 요청에 따라 기간 예산을 필수 후속 구현 대상으로 올린다. 실제 단가·사용자별 배정량·기간·이월 정책은 미정이다.
+2026-09-17 / UR-02·FR-07/14/15/16·T-09/X-02. **CR-01 가격 기반·CR-02 관리 API/CLI·CR-03 명시적으로 활성화한 tenant의 원자 승인/hold/정산을 구현했다.** 현재 실행 경계는 [v0.12 집행 계약](credit-execution-contract.md), 관리/기반은 [v0.11](credit-management-contract.md)·[v0.10](credit-foundation-contract.md)을 따른다. CR-04 만료·채무 해결/정정과 CR-05 물리 소비/운영 gate는 후속이다. 기존 동시 자원 quota와 정수 자원시간 원장을 보존하며 이 위에 가격·예산 계층을 추가한다. 사용자 요청에 따라 기간 예산을 필수 후속 구현 대상으로 올린다. 실제 단가·사용자별 배정량·기간·이월 정책은 미정이다.
 
 ## 목적과 기본값
 
@@ -54,7 +54,7 @@ RateCardVersion은 publish 후 불변이며 `resource_class`, `meter`, `basis_qu
 
 ## 예약·정산·동시성
 
-기본 잠금 순서는 authorization/policy guard→workload/attempt→정렬된 physical/quota/budget/account bucket→reservation/hold→usage/credit posting→outbox·audit다. 모든 경로에서 wallet/budget bucket의 정렬 키를 통일한다. 서로 다른 사용자50명이 같은 project 잔액을 보는 상황에서도 DB lock 아래 합계로 승인한다.
+v0.12 공통 잠금 순서는 authorization/tenant guard→tenant Credit 집행 gate→workload/attempt→정렬 budget policy/quota bucket→account/period/hold·원장→outbox·audit다. 금융 writer는 tenant gate로 직렬화하며 관측/반환/오류 격리도 이를 따른다. 상세 순서와 향후 분할 검증은 [CR-03 계약](credit-execution-contract.md)을 따른다. 서로 다른 사용자50명이 같은 project 잔액을 보는 상황에서도 DB lock 아래 합계로 승인한다.
 
 1. validate/quote는 가격 version·현재 잔액·예상 최대 hold·유효기간을 보여주는 비구속 조회다. 실제 reservation을 만들지 않는다.
 2. admission에서 현재 권한·quota·가격·예산을 재평가하고 남은 최대 할당시간×전체 승인 자원+정책으로 정한 cleanup margin을 보수 예약한다. 모든 budget과 wallet에 여유가 있어야 한다. reservation/credit hold/grant/Authorize outbox/audit는 함께 commit한다.
@@ -99,10 +99,10 @@ RateCard 변경은 이후 admission부터 적용한다. 실행 중 가격을 바
 |---|---|
 | CR-01 / X-02a 완료 | [007/내부 가격 port](credit-foundation-contract.md), rate/account/period/posting migration·순수 정수 가격계산. 차등 GPU·CPU/RAM 단위·0단가·분수·큰 정수·분할/재전송 불변·월 경계 검증 |
 | CR-02 / X-02b 완료 | grant/budget·조회/quote API/CLI. 현재 권한·타 scope404·ETag/멱등성·관리 권한 철회·감사 rollback |
-| CR-03 / X-02c | quota+Credit 원자 hold/정산. shared balance50동시승인·실패 rollback·사용자 다중 project·team 이동·alias 우회·중복 posting 방지 |
+| CR-03 / X-02c 완료 | [원자 집행 계약](credit-execution-contract.md). tenant 활성화·quota+Credit 원자 hold/정산. shared balance50동시승인·실패 rollback·사용자 다중 project·team 이동·alias 우회·중복 posting 방지 |
 | CR-04 / X-02d | Unknown/debt·만료/재시작·period gate·조사/상쇄 정정. 사라진 Pod의 종료 시각을 만들지 않고 hold 보존, 이중 환급 금지, 취소/실패도 실제 소비 반영 |
 | CR-05 / 운영 gate | 독립 deadline·node partition·허용 오차·운영 권한 분리·복원/대조/마감·지속 부하. 검증 전 실제 비용 hard ceiling capability=false |
 
-T-08d의 관측 오류 격리·미확정 조사 기반과 CR-01/02를 구현했다. 다음은 CR-03/04다. 수용 예: A 사용자 월100/B 사용자 월300Credit, 같은 project 총350Credit이면 사용자/프로젝트 양쪽 제한이 작동한다. 같은 GPU시간도 GPU-A/B rate에 따라 차감이 달라지고, 두 project를 오가도 한 사용자의 합계 한도는 유지된다. 이 수치는 테스트 fixture용이며 운영 배정안을 확정하지 않는다.
+T-08d의 관측 오류 격리·미확정 조사 기반과 CR-01~03을 구현했다. 다음은 CR-04다. Unknown/기한 경과/해결 전 과거 월 채무를 tenant 신규 승인 보류로 처리하며, 자동 반환이나 승인된 정정 절차의 완료를 뜻하지 않는다. 수용 예: A 사용자 월100/B 사용자 월300Credit, 같은 project 총350Credit이면 사용자/프로젝트 양쪽 제한이 작동한다. 같은 GPU시간도 GPU-A/B rate에 따라 차감이 달라지고, 두 project를 오가도 한 사용자의 합계 한도는 유지된다. 이 수치는 테스트 fixture용이며 운영 배정안을 확정하지 않는다.
 
 FR-16을 P1이라는 이유로 누락하지 않는다. UR-02를 [요구사항 추적표](traceability.md)에 추가하고 [기존 권한·회계](policy-and-accounting.md), [구현 계획](implementation-plan.md), [미확정 조사 계약](observation-investigation.md)과 연결한다.

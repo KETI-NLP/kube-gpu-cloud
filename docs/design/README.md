@@ -1,10 +1,11 @@
-# 공용 GPU 플랫폼 상세 설계 v0.11
+# 공용 GPU 플랫폼 상세 설계 v0.12
 
-2026-09-17. 현재는 내부 Credit 가격 기반(CR-01)·관리 API/CLI(CR-02)와 관측 격리·조사 API/CLI까지 구현했다. 실제 CPU 검증은 v0.8 기록에 보존하며 GPU/멀티노드·예산 집행은 후속이다. [현재 상태](status.md) → [Credit 설계](credit-budget.md) → [CR-01 계약](credit-foundation-contract.md) → [개발 증거](development-evidence.md)를 먼저 읽는다.
+2026-09-17. 현재는 내부 Credit 가격 기반(CR-01)·관리 API/CLI(CR-02)·원자 예산 승인/정산(CR-03)과 관측 격리·조사 API/CLI까지 구현했다. 실제 CPU 검증은 v0.8 기록에 보존하며 GPU/멀티노드·기간 정정/운영 gate는 후속이다. [현재 상태](status.md) → [Credit 설계](credit-budget.md) → [CR-03 계약](credit-execution-contract.md) → [CR-01 계약](credit-foundation-contract.md) → [개발 증거](development-evidence.md)를 먼저 읽는다.
 
 | 문서 | 내용 |
 |---|---|
 | [전체 개발 현황](development-progress.md) | 기능별 실제 구현·검증·미완료, 전체 완료율을 임의 환산하지 않음 |
+| [v0.12 Credit 원자 집행](credit-execution-contract.md) | tenant opt-in·quota+hold·정산/Unknown·기존 DB 전환·CR-04 경계 |
 | [v0.11 Credit 관리](credit-management-contract.md) | 가격·지급·budget·quote·조회 API/CLI, 예산 미집행 경계 |
 | [v0.10 Credit 기반](credit-foundation-contract.md) | 불변 가격·계정/UTC 기간·원장·정수 계산과 CR-02 경계 |
 | [v0.9 관측 조사](observation-investigation.md) | attempt 오류 격리·조사 API/CLI·Unknown 보존 |

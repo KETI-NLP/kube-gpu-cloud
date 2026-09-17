@@ -12,7 +12,7 @@ class Workloads:
     def create(self, actor, spec):
         w, a, project = uuid4(), uuid4(), UUID(spec["project_id"])
         self.c.execute(
-            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id,principal_revision,membership_revision) SELECT %s,p.tenant_id,p.id,%s,%s,p.billing_team_id,i.revision,m.revision FROM control.projects p JOIN control.memberships m ON (m.tenant_id,m.project_id)=(p.tenant_id,p.id) JOIN control.principals i ON i.id=m.principal_id WHERE p.tenant_id=%s AND p.id=%s AND i.id=%s",
+            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id,principal_revision,membership_revision,credit_enforced) SELECT %s,p.tenant_id,p.id,%s,%s,p.billing_team_id,i.revision,m.revision,EXISTS(SELECT 1 FROM control.credit_enforcement e WHERE e.tenant_id=p.tenant_id) FROM control.projects p JOIN control.memberships m ON (m.tenant_id,m.project_id)=(p.tenant_id,p.id) JOIN control.principals i ON i.id=m.principal_id WHERE p.tenant_id=%s AND p.id=%s AND i.id=%s",
             (w, actor.id, Jsonb(spec), actor.tenant_id, project, actor.id),
         )
         self.c.execute(

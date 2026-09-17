@@ -12,6 +12,7 @@ from gpu_platform.transport.credit_schemas import (
     BindingView,
     Budget,
     BudgetView,
+    EnforcementView,
     EntryPage,
     Grant,
     GrantView,
@@ -20,6 +21,7 @@ from gpu_platform.transport.credit_schemas import (
     PublishedView,
     QuoteView,
     RatesView,
+    Reason,
     Scope,
 )
 from gpu_platform.transport.schemas import Submit
@@ -42,6 +44,27 @@ def register_credits(app, service, run, token, key, encode_cursor, decode_cursor
     def reply(model, result):
         value = model.model_validate(result).model_dump(mode="json")
         return JSONResponse(value, headers={"ETag": f'"{value["revision"]}"'})
+
+    @app.get("/api/v1/credit/enforcement", response_model=EnforcementView)
+    def enforcement(authorization: str | None = Header(default=None)):
+        return reply(EnforcementView, run(lambda: credits.mode(token(authorization))))
+
+    @app.post("/api/v1/credit/enforcement:enable", response_model=EnforcementView)
+    def enable(
+        body: Reason,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        credential, k, rev = token(authorization), key(idempotency_key), revision(if_match)
+        return reply(
+            EnforcementView,
+            run(
+                lambda: credits.change(
+                    credential, "enable", None, body.model_dump(mode="json"), rev, k
+                )
+            ),
+        )
 
     @app.post("/api/v1/credit/rates/{version_id}:publish", response_model=PublishedView)
     def publish(

@@ -42,6 +42,8 @@ class CreditService:
     def change(self, token, action, target, values, revision, key, kind=None):
         with self.uow() as u:
             actor = self.actor(u, token, write=True)
+            if action == "enable":
+                target = actor.tenant_id
             if action in {"bind", "grant"}:
                 self.project(u, actor, target)
             if action == "budget":
@@ -51,7 +53,9 @@ class CreditService:
             replay = u.identity.admin_replay(actor, name, key, digest)
             if replay is not None:
                 return replay
-            if action == "publish":
+            if action == "enable":
+                result = u.credit_execution.enable(actor, revision, values["reason"])
+            elif action == "publish":
                 if revision != 0 or u.credit_management.version_exists(actor.tenant_id, target):
                     raise Problem(
                         "RevisionMismatch", 412, "새 가격 version은 revision 0으로 게시합니다."
@@ -90,7 +94,7 @@ class CreditService:
                 result = u.credit_management.set_budget(
                     actor, kind, target, revision, int(values["limit_microcredits"])
                 )
-                result["enforced"] = False
+                result["enforced"] = u.credit_execution.mode(actor.tenant_id)["enabled"]
             else:
                 raise ValueError("Unknown internal credit command")
             response = public(result)
@@ -169,18 +173,43 @@ class CreditService:
                     "period_end": end,
                     "materialized": False,
                 }
-            return public({**result, "enforced": False})
+            return public(
+                {**result, "enforced": u.credit_execution.mode(actor.tenant_id)["enabled"]}
+            )
+
+    def mode(self, token):
+        with self.uow() as u:
+            actor = self.actor(u, token)
+            return public(u.credit_execution.mode(actor.tenant_id))
 
     def balances(self, token, project):
         with self.uow() as u:
             u.credit_management.read_snapshot()
             actor = self.actor(u, token)
             self.project(u, actor, project)
-            return public(
-                u.credit_management.balances(
-                    actor, project, u.credit_management.manager(actor, project)
-                )
+            full = u.credit_management.manager(actor, project)
+            result = u.credit_management.balances(actor, project, full)
+            enabled = u.credit_execution.mode(actor.tenant_id)["enabled"]
+            result.update(
+                enforced=enabled,
+                exposure_blocked=False,
+                exposure_as_of=None,
+                debt_microcredits=None,
             )
+            if enabled:
+                exposure = u.credit_execution.balance(actor, project, full)
+                result.update(exposure)
+                if full:
+                    net = (
+                        int(result["unreserved_net_microcredits"])
+                        - int(exposure["held_microcredits"])
+                        - int(exposure["provisional_microcredits"])
+                    )
+                    result["available_microcredits"] = (
+                        str(max(0, net)) if not exposure["exposure_blocked"] else None
+                    )
+                    result["debt_microcredits"] = str(max(0, -net))
+            return public(result)
 
     def entries(self, token, project, limit, after):
         with self.uow() as u:
@@ -226,9 +255,15 @@ class CreditService:
                     "period_start": start,
                     "period_end": end,
                     "fits_current_period": within,
-                    "reason": "BudgetEnforcementNotImplemented" if within else "PeriodBoundary",
+                    "reason": (
+                        "AdmissionRevalidationRequired"
+                        if u.credit_execution.mode(actor.tenant_id)["enabled"]
+                        else "BudgetEnforcementNotImplemented"
+                    )
+                    if within
+                    else "PeriodBoundary",
                     "binding": False,
-                    "enforced": False,
+                    "enforced": u.credit_execution.mode(actor.tenant_id)["enabled"],
                     "as_of": now,
                     "expires_at": min(now + timedelta(seconds=30), end),
                 }

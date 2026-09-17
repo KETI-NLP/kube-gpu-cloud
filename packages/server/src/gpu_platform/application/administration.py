@@ -1,6 +1,7 @@
 import hashlib
 from collections.abc import Callable
 
+from gpu_platform.application.credits import public
 from gpu_platform.application.ports import UnitOfWork
 from gpu_platform.application.service import Service
 
@@ -114,4 +115,5 @@ class Administration:
                 "worker_liveness": "unknown",
                 "execution_mode": workload["execution_mode"],
                 "investigation": u.investigations.get(workload),
+                "credit_hold": public(u.credit_execution.hold(workload["attempt_id"])),
             }

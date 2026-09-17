@@ -259,3 +259,14 @@ class Client:
         if cursor:
             params["cursor"] = cursor
         return self.request("GET", "/api/v1/credit/entries", params=params)
+
+    def credit_enforcement(self):
+        return self.request("GET", "/api/v1/credit/enforcement")
+
+    def enable_credit_enforcement(self, reason, revision, key):
+        return self.request(
+            "POST",
+            "/api/v1/credit/enforcement:enable",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )

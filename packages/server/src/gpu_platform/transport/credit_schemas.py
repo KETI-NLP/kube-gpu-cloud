@@ -108,7 +108,7 @@ class BudgetView(BaseModel):
     period_start: datetime
     period_end: datetime
     materialized: bool
-    enforced: Literal[False]
+    enforced: bool
 
 
 class BalanceView(BaseModel):
@@ -121,12 +121,15 @@ class BalanceView(BaseModel):
     granted_microcredits: str | None
     charged_microcredits: str
     unreserved_net_microcredits: str | None
-    available_microcredits: None
-    held_microcredits: None
-    provisional_microcredits: None
+    available_microcredits: str | None
+    held_microcredits: str | None
+    provisional_microcredits: str | None
+    exposure_blocked: bool = False
+    exposure_as_of: datetime | None = None
+    debt_microcredits: str | None = None
     unpriced_segments: int
     open_intervals: int
-    enforced: Literal[False]
+    enforced: bool
     as_of: datetime
 
 
@@ -159,6 +162,12 @@ class QuoteView(BaseModel):
     fits_current_period: bool
     reason: str
     binding: Literal[False]
-    enforced: Literal[False]
+    enforced: bool
     as_of: datetime
     expires_at: datetime
+
+
+class EnforcementView(BaseModel):
+    enabled: bool
+    revision: int
+    enabled_at: datetime | None

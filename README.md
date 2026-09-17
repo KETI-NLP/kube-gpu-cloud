@@ -1,12 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송, 관측 오류 격리와 미확정 사용량 조사 API/CLI, 내부 Credit 가격·지급·예산 설정/견적·조회.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
+공용 GPU 플랫폼의 로컬 개발 버전이다. **현재 지원: 개발 인증, API/CLI 제출·조회·취소, 계층별 GPU/CPU/RAM quota, 모의 할당·시간 제한·사용량 정산, 내구 worker, 계정·멤버십 관리, 감사·작업 진단, 독립 로컬 agent의 내구 명령·관측 전송, 관측 오류 격리와 미확정 사용량 조사 API/CLI, 내부 Credit 가격·지급·예산 설정/견적·조회와 명시적으로 활성화한 tenant의 원자 예산 예약·정산.** 실험용 CPU Job adapter의 실제 클러스터 정상 완료·취소·생성 응답 유실 복구를 검증했다. 관측 시각과 Pod 종료 증거 보존 결함을 수정했으며 미확정 회계 조사·격리/장애 gate는 남아 있다. 실제 GPU 학습/추론·OIDC·kubeconfig 발급은 아직 지원하지 않는다. `/api/v1/capabilities`에 이를 표시한다. UI 없이 실행한다.
 
 - 시작 설계: [v0.3 구현 계약](docs/design/implementation-contract.md)
 - quota 계약: [v0.4 quota·시간·회계 계약](docs/design/quota-accounting-contract.md)
 - 권한 계약: [v0.5 권한·감사·진단 계약](docs/design/identity-diagnostics-contract.md)
 - agent 계약: [v0.6 agent 전송 계약](docs/design/agent-transport-contract.md) · [실제 CPU 통합 준비](docs/design/cpu-integration-preparation.md)
-- 이번 단계: [v0.11 Credit 관리 API/CLI](docs/design/credit-management-contract.md) · [v0.10 Credit 가격·저장 기반](docs/design/credit-foundation-contract.md) · [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
+- 이번 단계: [v0.12 Credit 원자 승인·정산](docs/design/credit-execution-contract.md) · [v0.11 Credit 관리 API/CLI](docs/design/credit-management-contract.md) · [v0.10 Credit 가격·저장 기반](docs/design/credit-foundation-contract.md) · [v0.9 관측 격리·조사 계약](docs/design/observation-investigation.md) · [내부 Credit 예산 설계](docs/design/credit-budget.md)
 - 실제 cluster 이력: [v0.8 CPU 검증](docs/design/cpu-cluster-validation.md) · [CPU Job 계약](docs/design/cpu-job-contract.md)
 - 전체 진행 현황: [기능별 구현·테스트와 남은 범위](docs/design/development-progress.md)
 - 현재 상태·다음 작업: [status](docs/design/status.md)
@@ -72,7 +72,7 @@ quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로
   --revision 1 --key quota-001 --reason "local policy adjustment"
 ```
 
-cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 008까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 009까지 적용한다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
 
 ## 권한 관리·감사·진단
 
@@ -160,12 +160,13 @@ pytest는 임시 PostgreSQL database/Unix socket과 loopback HTTP 서버를 만�
 .venv/bin/gpuctl --token-file .local/operator.token investigation review WORKLOAD_ID --kind EvidenceUnavailable --reason "Pod 종료 시각 유실" --revision 1 --key investigation-review-001
 ```
 
-위 ID는 실제 접근 가능한 project/Unknown workload 값으로 바꾼다. review revision은 show 결과를 사용한다. 자료를 남기는 RecordEvidence에는 `--evidence-ref`와 `--evidence-sha256`도 필요하다. review는 quota 반환·종료 시각 확정·원장 정정이 아니다. 운영자 권한·현재 객체 접근·멱등성·If-Match를 검사한다. 기존 DB는 API/worker 중지 후 init의008 migration까지 적용한다.
+위 ID는 실제 접근 가능한 project/Unknown workload 값으로 바꾼다. review revision은 show 결과를 사용한다. 자료를 남기는 RecordEvidence에는 `--evidence-ref`와 `--evidence-sha256`도 필요하다. review는 quota 반환·종료 시각 확정·원장 정정이 아니다. 운영자 권한·현재 객체 접근·멱등성·If-Match를 검사한다. 기존 DB는 API/worker 중지 후 init의009 migration까지 적용한다.
 
-[Credit 설계](docs/design/credit-budget.md)는 사용자 요청에 따라 **내부 사용 예산**으로 확정했다. 자원별 차감률, 사용자·팀·project 기간 한도, 원자 예산 예약과 실제 사용 정산, 미확정 예약 보존을 정의한다. 지급·가격/budget 관리·quote/조회 API/CLI를 구현했으며, 실제 예산 집행은 미구현이다. 따라서 `credit_budget=false`, `period_budget=false`, `manual_accounting_adjustments=false`다. CR-01 불변 가격·소속 snapshot·UTC 기간·정수 가격 계산/원장 기반을 구현했다. CR-02 관리 API/CLI까지 연결했고 다음은 CR-03 원자 hold/admission·정산이다. `credit_management=true`지만 소비 가능한 available/held/provisional은 아직 null이다. 연구자는 본인, project manager/운영자는 허용된 project 계정 정보를 조회한다.
+[Credit 설계](docs/design/credit-budget.md)는 사용자 요청에 따라 **내부 사용 예산**으로 확정했다. 자원별 차감률, 사용자·팀·project 기간 한도, 원자 예산 예약과 실제 사용 정산, 미확정 예약 보존을 정의한다. CR-01 가격/원장 기반, CR-02 관리 API/CLI, CR-03 quota와 원자 예산 예약·정산을 구현했다. `credit_management=true`, `credit_admission_supported=true`이며 `credit_budget/period_budget`은 현재 tenant의 명시적 활성화 여부를 표시한다. 기본값은 비활성이다. `physical_spending_ceiling=false`, `manual_accounting_adjustments=false`다. 연구자는 본인, project manager/운영자는 허용된 project 계정 정보를 조회한다. 활성화 뒤에는 held/provisional을 표시하고, manager/운영자에게 예약을 제외한 available을 제공한다. 미확정 반환·예약 기한 경과·해결 전 과거 월 채무가 있으면 available=null로 신규 승인을 보류한다. 다음은 CR-04 만료·기간/채무·정정 절차다.
 
 
 ```bash
+.venv/bin/gpuctl credit enforcement
 .venv/bin/gpuctl credit rates show PROJECT_ID
 .venv/bin/gpuctl credit quote examples/fake-workload.json
 .venv/bin/gpuctl credit balance PROJECT_ID
@@ -174,3 +175,12 @@ pytest는 임시 PostgreSQL database/Unix socket과 loopback HTTP 서버를 만�
 ```
 
 가격 미설정 quote는 Unpriced를 반환한다. 운영자용 가격 게시/bind·grant·budget set의 JSON/권한/If-Match 계약은 [CR-02](docs/design/credit-management-contract.md)를 따른다. 금액 옵션은 Credit 자체가 아닌 정수 microcredit(1Credit=1,000,000μC)이며 실제 단가와 배정량을 임의로 기본 설정하지 않는다.
+
+집행을 켜려면 미종료·미확정 기존 작업을 먼저 해결하고 관리자 계정으로 다음을 실행한다. tenant 전체에 영구 적용되며 이후 새 제출만 대상으로 한다. 가격 binding·유효 지급과 tenant/principal/team/project 네 예산 설정이 없으면 승인을 보류한다. 실제 로컬 DB에는 가격/예산 설정이나 집행 활성화를 하지 않았다.
+
+```bash
+.venv/bin/gpuctl --token-file .local/operator.token credit enable \
+  --revision 0 --key enable-credit-001 --reason "internal budget enforcement"
+```
+
+상세 전환·실패 복구·잔액 의미는 [CR-03 계약](docs/design/credit-execution-contract.md)을 따른다. 기존 실제 CPU 실패의 Unknown 예약을 이 명령으로 해제할 수 없다.
