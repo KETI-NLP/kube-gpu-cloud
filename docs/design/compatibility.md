@@ -59,3 +59,7 @@ UR-01은 exec 인증+플랫폼 gateway의 제한된 discovery/get/list/watch/log
 ## v0.3 개발 호스트 검증 추가
 
 별도 제품 저장소의 Python 3.12.10·고정 의존성·로컬 PostgreSQL 16.2에서 첫 API/CLI/fake 경로를 검증했다. 실제 버전/시험 범위는 [개발 증거](development-evidence.md)를 따른다. 이는 위 RKE2/GPU engine 호환을 검증한 결과가 아니다.
+
+## v0.18 구현 연결
+
+[실제 Pod 보고 계약](pod-reporting-contract.md)에 G-03b template v2·별도 수집기·원래 만료 내 backlog·수집 상태/credential 철회·API/CLI를 구현했다. version1 manifest와001~014 migration을 보존하며 기존 agent는 report_profile 미광고 시 v2 admission을 거절한다. 다음 migration은016이다. mandatory 보고·checkpoint·운영 log 보존/GC는 별도 gate다.

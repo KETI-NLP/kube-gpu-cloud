@@ -1,6 +1,26 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.17. 기반ccae170. 최신 실제 검증은 [전체 rank 복구·보고 계약](group-recovery-reporting-contract.md)과 [증거 JSON](../evidence/ddp-recovery-report-2026-09-17.json)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+2026-09-17 / v0.18. 기반9711d00. 최신 실제 검증은 [실제 Pod 보고 계약](pod-reporting-contract.md)과 [증거 JSON](../evidence/pod-reports-cluster-2026-09-17.json)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+
+## v0.18 실제 Pod SDK·별도 collector·단절 복구
+
+- 최종 전체 회귀 **344 passed, 경고2,412.09초**. v0.17의310개에 새34개를 더한 전체를 실행했다. 새20개 Pod 수집기 시험·13개 v2 독립 observer 조합·1개 populated014→015 upgrade 검사를 포함한다. 기존 TLS 시험에도 로그 경계 검사를 추가했다. 중간 전체327개(410.07초)와 대상71개/17개/50개는 겹치는 집합으로 합산하지 않는다.
+- 최초 새 수집기 검사는15 passed/2 failed였다. 테스트 Http 도우미가 빈 `{}` POST를 GET으로 보내 revoke endpoint가405였다. `body is not None` 판별로 수정 후17개 통과했다. 실제 전송기는 처음부터 빈 JSON POST를 지원했다.
+- 실제 정상 여정에서 먼저 완료한 rank1의 정상 credential 철회가 rank0의 불충분 표본 ETA 사유를 덮는 현상을 발견했다. Complete peer를 제외하도록 수정하고 별도 회귀를 추가했다. 원시 live 결과를 소급 수정하지 않았다. 양수 ETA 오차는 이 짧은3step 실측으로 수용하지 않는다.
+- `tests/test_pod_reports.py`: 실제 SDK wire→별도 spool→중앙API, ACK 유실/재시작/철회, 로그503/Pod 교체/owner/node/env/scope/seq/truncation/capacity, 실행 journal 바이트 불변·원장 불변, terminal backlog, 서버 fixed-profile, ACL/상태 replay, v1 manifest 유지. `test_group_recovery.py`는 v1/v2 각각 독립 observer의 신원/범위/교체 거절을 검증한다. HTTPS transport는 실제 TLS에서 로그 경계256KiB·다른namespace·query 주입을 거절한다.
+- migration015와 typed source/collection/revocation API, 별도 collector entrypoint·SDK wire를 추가했다. 001~014와 기존 v1 command/manifest를 보존했다. populated014 producer/history의015 전환과 반복 migration 보존 검사를 추가했다. 과거 실측 DB는 열지 않았다.
+- ruff140파일, mypy103 source, OpenAPI snapshot, 원본11 checksum·요구268행·문서 링크, 6 wheel offline build 및 collector entrypoint/SDK/migration 포함을 확인했다. wheel에 포함된 SDK source가 두 live 실행의 command source와 일치한다. 외부 의존성/uv.lock 변경은 없다. 기존 Starlette httpx/AnyIO deprecation 경고2개는 남아 있다.
+- `scripts/validate_pod_reports_live.py`: 실제 API/worker/CLI/agent/collector 별도 프로세스, 두 node·두 아키텍처에서 templatev2 정상1회와 API/worker 단절·collector crash1회를 실행했다. 각8건·총16건은 실제 CUDA optimizer step의 Pod 보고다. 두 번째 여정에서 offline backlog3건, 중앙commit 뒤exit73, 새 collector 재전송 후 중앙8건/producer2 철회·tokenNULL을 확인했다.
+- 실제4 GPU Job의 raw ledger4행: 각62,000GPU-ms/elapsed32,000ms, 합124,000GPU-ms=124,000μC. 새 지급1,000,000 중잔여876,000μC, 모든holdReleased·대조consistent. 로그 보고가 원시GPU 시간이나 Credit 금액을 바꾸지 않는다.
+- namespace `gpu-platform-dev-p-ddp-v018`, bootstrap14개·Job4/Pod4/Service2 정리, RBAC16검사, 양SA200→401·local cluster token삭제, report token4개NULL, 양GPUcomputeprocess0. 새DB015 및 과거6 DB는 모두중지. 과거Unknown250m/256Mi·Open조사/원장은 보존했다.
+
+| 요구 연결 | 부분 증거 | 남은 범위 |
+|---|---|---|
+| FR-20/23/29/35, AT-03/07/32 | 실제 Pod 고정 SDK hook·source pin·단절 재전송·두 node CUDA | 범용 학습/template·로그 회전 무손실 |
+| FR-30/31/32/34, AT-07/13/51 | 수집 상태/실행 상태 분리, scoped credential 회수, API/CLI·phase ETA/null | mandatory 보고·idle 정책·양수 ETA 정확도·checkpoint |
+| FR-07/14/15, UR-02 | 새 두 group quota/Credit/실측 allocation 대조·정리 | 독립deadline·partition·물리 ceiling·운영수용 |
+
+`pod_report_delivery=experimental-ddp-template-v2-pod-log-tested`이며 범용 `report_delivery=false`다. 다음 연결 묶음은 G-03c 저장소 실측·완전 checkpoint·새 attempt restore/Credit 귀속이며 [인계](status.md)에 재개 기준을 남겼다.
 
 ## v0.17 전체 rank 독립 복구·로컬 SDK 보고·ETA
 

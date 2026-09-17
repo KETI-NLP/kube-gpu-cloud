@@ -385,6 +385,8 @@ def agent_register(
             "reason": reason,
             "runtime": identity.get("runtime", "local-simulated"),
         }
+        if identity.get("report_profile"):
+            values["report_profile"] = identity["report_profile"]
         emit(client.register_agent(values, key))
 
 

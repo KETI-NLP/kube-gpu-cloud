@@ -16,6 +16,7 @@ class RankScope(Input):
 
 
 class GroupScope(Input):
+    report_profile: Literal["pod-log-v1"] | None = None
     namespace_uid: UUID
     ranks: list[RankScope] = Field(min_length=2, max_length=2)
     hold_seconds: Literal[0, 20] = 0

@@ -101,3 +101,7 @@ T-02/04/05/09의 추가 완료 기준은 [트랜잭션 사례 C-01~12](transacti
 [기간/금액 정정 계약](credit-corrections-contract.md)의010 migration·요청/결정 append-only·서로 다른 관리자 승인·원래 기간/소속 예산의 순금액 반영·FIFO/만료 projection·admin 전용 예산 부족 상세를 구현했다. CR-04 전체 완료는 아니다. 다음 CR-04b는 독립 반환 증거의 출처/서명/UID·epoch 검증과 미확정 원시 사용량 복원을 설계·구현한다. 증거 없는 사건은 그대로 Open/Unknown이며 승인 메모·금액 정정·namespace 삭제로 physical quota를 반환하지 않는다.
 
 수용 기준: 불완전/모순/재전송/다른 attempt 증거는 거절, 모든 할당의 종료 증거 전에는 hold/quota 유지, 실제 사용량→가격화→원장/해제의 원자성 및 재시작, 원본 증거와 정정 이력 불변, 별도 요청/검증·승인 주체의 현재 권한 확인. 기존 CPU 실패의 종료 시각을 복구할 자료가 없으면 그 사건의 최종 정산은 진행하지 않는다. CR-05 운영 gate와 단일 GPU/멀티노드 목표를 유지한다.
+
+## v0.18 구현 연결
+
+[실제 Pod 보고 계약](pod-reporting-contract.md)에 G-03b template v2·별도 수집기·원래 만료 내 backlog·수집 상태/credential 철회·API/CLI를 구현했다. version1 manifest와001~014 migration을 보존하며 기존 agent는 report_profile 미광고 시 v2 admission을 거절한다. 다음 migration은016이다. mandatory 보고·checkpoint·운영 log 보존/GC는 별도 gate다.

@@ -123,10 +123,19 @@ class CpuJournal(Journal):
                     else:
                         state["start_before_ms"] = milliseconds(grant["start_before"])
                         state["deadline_ms"] = self.clock() + grant["remaining_ms"]
+                        extra = {}
+                        if grant.get("report_profile"):
+                            if (
+                                grant["report_profile"] != "pod-log-v1"
+                                or self.identity.get("report_profile") != "pod-log-v1"
+                            ):
+                                raise ProtocolError("unsupported reporting profile")
+                            extra["reporting"] = True
                         state["manifest"] = self.jobs.manifest(
                             attempt,
                             grant["resources"],
                             max(1, math.ceil(grant["remaining_ms"] / 1000)),
+                            **extra,
                         )
                         state["create_intent"] = True
             controlling = body["command_id"] if current or row is None else row["command_id"]

@@ -40,7 +40,7 @@ class Http:
 
     def raw(self, path, body=None):
         return self.h.client.request(
-            "POST" if body else "GET",
+            "POST" if body is not None else "GET",
             "/api/v1/agents/" + self.identity["agent_id"] + path,
             json=body,
             headers={"Authorization": "Bearer " + self.credential},

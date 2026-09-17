@@ -10,6 +10,8 @@ v0.8의 T-07/08/09 및 FR-03/07/14/15/34·AT-01/05/08/13 부분 증거는 [실�
 
 v0.16의 FR-07/14/15/20/21/22/23/26/34/35·AT-03/04/08·UR-02 제한 구현/시험은 [2노드 DDP 계약](multinode-training-contract.md)과 [개발 검증 기록](development-evidence.md)에 연결한다. 전체268행의 원래 수용 조건과 완료 판정은 보존한다.
 
+v0.18 FR-29/30/31/32/34와 AT-07/13/51의 부분 증거는 [실제 Pod 보고 계약](pod-reporting-contract.md) 및 [실측 증거](../evidence/pod-reports-cluster-2026-09-17.json)에 연결한다. 고정 hook/단절 수집/재전송은 검증했으며 mandatory 보고·ETA 오차·checkpoint 수용은 남는다.
+
 ## FR: 개별 기능
 
 | ID | 원래 기능 | 원래 우선순위 | 주관 WP / 구현 티켓 | 단계·설계 | 검증 연결 (각 FR 자체 수용 기준 포함) |

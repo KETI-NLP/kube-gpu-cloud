@@ -23,6 +23,15 @@ class ReportService:
             u.commit()
             return result
 
+    def control(self, token, agent_id, producer_id, body):
+        with self.uow() as u:
+            agent = u.agents.authenticate(
+                agent_id, hashlib.sha256(token.encode()).hexdigest(), write=True
+            )
+            result = u.reports.control(agent, producer_id, body)
+            u.commit()
+            return result
+
     def read(self, token, workload_id, page=None):
         with self.uow() as u:
             actor = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())

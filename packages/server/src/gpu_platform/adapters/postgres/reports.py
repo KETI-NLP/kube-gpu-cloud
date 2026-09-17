@@ -13,17 +13,21 @@ class Reports:
         self.c = conn
 
     def register(self, agent, values):
+        values = {"source": "local-spool", **values}
         row = self.c.execute(
             "SELECT a.*,w.desired,g.created_at AS grant_at,g.remaining_ms FROM control.attempts a "
             "JOIN control.workloads w ON w.id=a.workload_id JOIN control.grants g ON g.attempt_id=a.id "
             "WHERE a.id=%s AND a.agent_id=%s FOR SHARE OF a,w",
             (values["attempt_id"], agent["id"]),
         ).fetchone()
+        pod_source = values.get("source", "local-spool") == "kubernetes-pod-log-v1"
         if (
             not row
             or row["epoch"] != values["epoch"]
-            or row["phase"] not in {"Running", "Preparing"}
-            or row["desired"] != "Run"
+            or (
+                not pod_source
+                and (row["phase"] not in {"Running", "Preparing"} or row["desired"] != "Run")
+            )
         ):
             raise Problem("ReportScopeMismatch", 409, "활성 실행 승인 범위가 필요합니다.")
         # Bind to an already independently addressable allocation, not a caller's workload string.
@@ -40,6 +44,13 @@ class Reports:
                     (row["id"], values["pod_uid"]),
                 ).fetchone()
             )
+        if pod_source and (
+            agent["runtime"] != "kubernetes-ddp-experimental"
+            or not pins
+            or pins["body"]["scope"].get("report_profile") != "pod-log-v1"
+            or agent["report_profile"] != "pod-log-v1"
+        ):
+            raise Problem("ReportScopeMismatch", 409, "고정 Pod 보고 profile이 필요합니다.")
         if not valid:
             raise Problem("ReportScopeMismatch", 409, "보고자가 해당 rank의 관측된 Pod가 아닙니다.")
         expires = row["grant_at"] + timedelta(milliseconds=row["remaining_ms"], seconds=30)
@@ -59,6 +70,7 @@ class Reports:
                     ("boot_id", "boot_id"),
                     ("epoch", "epoch"),
                     ("token_hash", "token_digest"),
+                    ("source", "source"),
                 ]
             ):
                 raise Problem(
@@ -71,7 +83,7 @@ class Reports:
             ).fetchone():
                 raise Problem("ReportProducerConflict", 409, "이미 사용 중인 보고자 식별자입니다.")
             self.c.execute(
-                "INSERT INTO control.report_producers(id,attempt_id,agent_id,epoch,rank,pod_uid,boot_id,token_hash,expires_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                "INSERT INTO control.report_producers(id,attempt_id,agent_id,epoch,rank,pod_uid,boot_id,token_hash,expires_at,source,not_before) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                 (
                     values["id"],
                     row["id"],
@@ -82,6 +94,8 @@ class Reports:
                     values["boot_id"],
                     values["token_digest"],
                     expires,
+                    values["source"],
+                    row["grant_at"] if pod_source else None,
                 ),
             )
         return {
@@ -89,6 +103,7 @@ class Reports:
             "attempt_id": str(row["id"]),
             "rank": values["rank"],
             "expires_at": expires,
+            "source": values["source"],
             "audience": "progress-report",
             "max_reports": 10000,
         }
@@ -115,6 +130,10 @@ class Reports:
             or agent["disabled"]
             or not hmac.compare_digest(token_hash, producer["token_hash"])
             or now >= producer["expires_at"]
+            or self.c.execute(
+                "SELECT producer_id FROM control.report_revocations WHERE producer_id=%s",
+                (producer_id,),
+            ).fetchone()
         ):
             raise Problem("Unauthenticated", 401, "유효한 attempt 보고 credential이 필요합니다.")
         for k, v in (
@@ -125,6 +144,15 @@ class Reports:
         ):
             if str(producer[k]) != str(body[v]):
                 raise Problem("ReportScopeMismatch", 409, "보고 범위가 credential과 다릅니다.")
+        if producer["source"] == "kubernetes-pod-log-v1" and (
+            body["seq"] > 4
+            or body["completed"] != body["seq"] - 1
+            or body["total"] != 3
+            or body["phase_revision"] != 1
+            or body["phase"] != "train"
+            or body["unit"] != "step"
+        ):
+            raise Problem("ReportScopeMismatch", 409, "고정 Pod 보고 profile과 다른 내용입니다.")
         attempt = self.c.execute(
             "SELECT epoch,phase FROM control.attempts WHERE id=%s FOR SHARE",
             (producer["attempt_id"],),
@@ -145,7 +173,7 @@ class Reports:
         head = latest["body"]["seq"] if latest else 0
         if not old:
             observed = datetime.fromisoformat(body["observed_at"])
-            if observed < producer["created_at"] - timedelta(
+            if observed < (producer["not_before"] or producer["created_at"]) - timedelta(
                 seconds=1
             ) or observed > now + timedelta(seconds=1):
                 raise Problem("ReportClockMismatch", 409, "관측 시각이 허용 범위 밖입니다.")
@@ -173,6 +201,51 @@ class Reports:
             head = body["seq"]
         return {"producer_id": str(producer_id), "ack_seq": head, "stored_seq": body["seq"]}
 
+    def control(self, agent, producer_id, body):
+        producer = self.c.execute(
+            "SELECT id,source FROM control.report_producers WHERE id=%s AND agent_id=%s",
+            (producer_id, agent["id"]),
+        ).fetchone()
+        if not producer:
+            raise Problem("NotFound", 404, "해당 agent의 보고자가 아닙니다.")
+        if body is None:
+            self.c.execute(
+                "INSERT INTO control.report_revocations(producer_id) VALUES (%s) ON CONFLICT DO NOTHING",
+                (producer_id,),
+            )
+            return {"producer_id": str(producer_id), "revoked": True}
+        if producer["source"] != "kubernetes-pod-log-v1":
+            raise Problem("ReportScopeMismatch", 409, "Pod 수집기 보고자가 필요합니다.")
+        old = self.c.execute(
+            "SELECT seq,body FROM control.report_collection_status WHERE producer_id=%s",
+            (producer_id,),
+        ).fetchone()
+        if old and old["seq"] == body["seq"] and old["body"] != body:
+            raise Problem("CollectionStatusConflict", 409, "같은 collection seq의 내용이 다릅니다.")
+        if body["state"] == "Complete":
+            latest = self.c.execute(
+                "SELECT body FROM control.progress_reports WHERE producer_id=%s ORDER BY seq DESC LIMIT 1",
+                (producer_id,),
+            ).fetchone()
+            if (
+                not latest
+                or latest["body"]["seq"] != 4
+                or latest["body"]["completed"] != latest["body"]["total"]
+                or body["collected_seq"] != 4
+            ):
+                raise Problem(
+                    "IncompleteReportDelivery", 409, "완료 보고의 중앙 저장이 먼저 필요합니다."
+                )
+        if not old or body["seq"] > old["seq"]:
+            self.c.execute(
+                "INSERT INTO control.report_collection_status(producer_id,seq,body) VALUES (%s,%s,%s) ON CONFLICT(producer_id) DO UPDATE SET seq=excluded.seq,body=excluded.body,received_at=clock_timestamp()",
+                (producer_id, body["seq"], Jsonb(body)),
+            )
+        return {
+            "producer_id": str(producer_id),
+            "ack_seq": max(body["seq"], old["seq"] if old else 0),
+        }
+
     def history(self, workload, rank, after, limit):
         rows = self.c.execute(
             "SELECT r.body,r.received_at FROM control.progress_reports r JOIN control.report_producers p ON p.id=r.producer_id WHERE p.attempt_id=%s AND p.rank=%s AND r.seq>%s ORDER BY r.seq LIMIT %s",
@@ -186,10 +259,10 @@ class Reports:
     def latest(self, workload):
         now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
         producers = self.c.execute(
-            "SELECT p.*,a.disabled FROM control.report_producers p JOIN control.agents a ON a.id=p.agent_id WHERE p.attempt_id=%s ORDER BY rank",
+            "SELECT p.*,a.disabled,EXISTS(SELECT 1 FROM control.report_revocations v WHERE v.producer_id=p.id) AS revoked FROM control.report_producers p JOIN control.agents a ON a.id=p.agent_id WHERE p.attempt_id=%s ORDER BY rank",
             (workload["attempt_id"],),
         ).fetchall()
-        ranks = []
+        ranks: list[dict] = []
         global_rows = []
         by_rank = {p["rank"]: p for p in producers}
         for rank in range(workload["spec"].get("resources", {}).get("nodes", 1)):
@@ -209,13 +282,21 @@ class Reports:
                 or (now - datetime.fromisoformat(latest["body"]["observed_at"])).total_seconds()
                 > 30
             )
+            collection = self.c.execute(
+                "SELECT body,received_at FROM control.report_collection_status WHERE producer_id=%s",
+                (producer["id"],),
+            ).fetchone()
             ranks.append(
                 {
                     "rank": producer["rank"],
                     "producer_id": str(producer["id"]),
                     "latest": latest,
+                    "source": producer["source"],
+                    "collection": collection,
                     "health": "disabled"
                     if producer["disabled"]
+                    else "revoked"
+                    if producer["revoked"]
                     else "expired"
                     if now >= producer["expires_at"]
                     else "stale"
@@ -230,6 +311,28 @@ class Reports:
             and workload["desired"] == "Run"
             and all(not p["disabled"] and now < p["expires_at"] for p in producers)
         )
+        eta = estimate(global_rows, now, active)
+        for rank_view in ranks:
+            if rank_view.get("source") == "kubernetes-pod-log-v1":
+                collection = rank_view["collection"]
+                if (
+                    not collection
+                    or collection["body"]["state"] not in {"Healthy", "Complete"}
+                    or (
+                        collection["body"]["state"] != "Complete"
+                        and (now - collection["received_at"]).total_seconds() > 30
+                    )
+                ):
+                    eta = {**eta, "seconds": None, "reason": "collector-unavailable"}
+        if any(
+            r["health"] == "revoked"
+            and (not r.get("collection") or r["collection"]["body"]["state"] != "Complete")
+            for r in ranks
+        ) and eta["reason"] not in {
+            "phase-complete",
+            "attempt-inactive",
+        }:
+            eta = {**eta, "seconds": None, "reason": "report-credential-revoked"}
         return {
             "workload_id": str(workload["id"]),
             "attempt_id": str(workload["attempt_id"]),
@@ -237,7 +340,7 @@ class Reports:
             "aggregation": "rank-0-global",
             "ranks": ranks,
             "progress": global_rows[-1]["body"] if global_rows else None,
-            "eta": estimate(global_rows, now, active),
+            "eta": eta,
             "affects_deadline": False,
             "affects_accounting": False,
         }

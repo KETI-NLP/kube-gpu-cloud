@@ -27,7 +27,9 @@ def register_agents(app, service, run, token, key):
     ):
         result = run(
             lambda: agents.change(
-                token(authorization), body.model_dump(mode="json"), key(idempotency_key)
+                token(authorization),
+                body.model_dump(mode="json", exclude_none=True),
+                key(idempotency_key),
             )
         )
         return JSONResponse(result, status_code=201, headers={"ETag": f'"{result["revision"]}"'})

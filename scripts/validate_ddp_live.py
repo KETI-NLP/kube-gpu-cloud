@@ -225,7 +225,9 @@ class DdpRun(LiveRun):
             )
             self.finish_cleanup(previous, output)
             return
-        spec = json.loads((ROOT / "examples/ddp-workload.json").read_text())
+        spec = json.loads(
+            getattr(self, "spec_path", ROOT / "examples/ddp-workload.json").read_text()
+        )
         spec_path = self.here / "workload.json"
         save(spec_path, spec)
         item = self.cli(

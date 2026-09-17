@@ -202,6 +202,11 @@ def enroll(h, cpu):
             "namespace": cfg["namespace"],
             "token_digest": hashlib.sha256(credential.encode()).hexdigest(),
             "runtime": identity["runtime"],
+            **(
+                {"report_profile": identity["report_profile"]}
+                if identity.get("report_profile")
+                else {}
+            ),
             "reason": "fixture only",
         },
         headers={"Authorization": "Bearer " + h.operator, "Idempotency-Key": "cpu-register"},

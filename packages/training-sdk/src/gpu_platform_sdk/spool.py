@@ -136,3 +136,68 @@ class ReportSpool:
                 self.c.execute("UPDATE meta SET value=? WHERE key='ack'", (str(body["seq"]),))
             count += 1
         return count
+
+    def accept(self, body):
+        """Persist an exact externally emitted report, including hashes after delivery."""
+        identity = {k: v for k, v in self.identity.items() if k != "producer_id"}
+        if (
+            set(body)
+            != set(identity)
+            | {
+                "schema_version",
+                "seq",
+                "phase_revision",
+                "phase",
+                "unit",
+                "completed",
+                "total",
+                "observed_at",
+            }
+            or any(body[k] != v for k, v in identity.items())
+            or any(
+                type(body[k]) is not int
+                for k in (
+                    "schema_version",
+                    "seq",
+                    "phase_revision",
+                    "completed",
+                    "total",
+                    "epoch",
+                    "rank",
+                )
+            )
+            or body["schema_version"] != 1
+            or not 1 <= body["seq"] <= 10000
+            or body["phase_revision"] != 1
+            or body["phase"] != "train"
+            or body["unit"] != "step"
+            or not 0 <= body["completed"] <= body["total"] <= 10000
+            or datetime.fromisoformat(body["observed_at"]).utcoffset() is None
+        ):
+            raise ValueError("invalid fixed-profile report")
+        raw = json.dumps(body, sort_keys=True, separators=(",", ":"))
+        hashed = hashlib.sha256(raw.encode()).hexdigest()
+        with self.c:
+            self.c.execute("BEGIN IMMEDIATE")
+            self.c.execute(
+                "CREATE TABLE IF NOT EXISTS seen(seq INTEGER PRIMARY KEY,body_hash TEXT NOT NULL)"
+            )
+            old = self.c.execute(
+                "SELECT body_hash FROM seen WHERE seq=?", (body["seq"],)
+            ).fetchone()
+            if old:
+                if old[0] != hashed:
+                    raise ValueError("conflicting retained report")
+                return False
+            head = int(self.c.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0])
+            if body["seq"] != head + 1:
+                raise ValueError("report sequence gap")
+            used = self.c.execute(
+                "SELECT coalesce(sum(length(CAST(body AS BLOB))),0) FROM reports"
+            ).fetchone()[0]
+            if used + len(raw.encode()) > self.max_bytes:
+                raise BufferError("report spool full")
+            self.c.execute("INSERT INTO reports VALUES (?,?)", (body["seq"], raw))
+            self.c.execute("INSERT INTO seen VALUES (?,?)", (body["seq"], hashed))
+            self.c.execute("UPDATE meta SET value=? WHERE key='head'", (str(body["seq"]),))
+        return True

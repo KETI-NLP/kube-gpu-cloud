@@ -9,6 +9,7 @@ from gpu_platform.transport.schemas import Input
 
 
 class Producer(Input):
+    source: Literal["local-spool", "kubernetes-pod-log-v1"] = "local-spool"
     id: UUID
     attempt_id: UUID
     epoch: int = Field(strict=True, ge=1, le=2**63 - 1)
@@ -39,7 +40,29 @@ class ProgressReport(Input):
         return self
 
 
+class CollectionStatus(Input):
+    seq: int = Field(strict=True, ge=1, le=2**63 - 1)
+    state: Literal["Healthy", "LogsUnavailable", "InvalidEvidence", "CapacityExceeded", "Complete"]
+    collected_seq: int = Field(strict=True, ge=0, le=4)
+
+
+class CollectionView(Input):
+    body: CollectionStatus
+    received_at: AwareDatetime
+
+
+class CollectionAck(Input):
+    producer_id: UUID
+    ack_seq: int
+
+
+class RevocationView(Input):
+    producer_id: UUID
+    revoked: Literal[True]
+
+
 class ProducerView(Input):
+    source: Literal["local-spool", "kubernetes-pod-log-v1"]
     id: UUID
     attempt_id: UUID
     rank: int
@@ -76,7 +99,9 @@ class RankProgress(Input):
     rank: int
     producer_id: UUID | None
     latest: ReceivedReport | None
-    health: Literal["disabled", "expired", "missing", "stale", "fresh"]
+    health: Literal["disabled", "expired", "revoked", "missing", "stale", "fresh"]
+    source: Literal["local-spool", "kubernetes-pod-log-v1"] | None = None
+    collection: CollectionView | None = None
 
 
 class ProgressView(Input):
@@ -108,6 +133,29 @@ def register_reports(app, service, run, token):
     ):
         return run(
             lambda: reports.ingest(token(authorization), producer_id, body.model_dump(mode="json"))
+        )
+
+    @app.post(
+        "/api/v1/agents/{agent_id}/report-producers/{producer_id}:revoke",
+        response_model=RevocationView,
+    )
+    def revoke(agent_id: UUID, producer_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: reports.control(token(authorization), agent_id, producer_id, None))
+
+    @app.post(
+        "/api/v1/agents/{agent_id}/report-producers/{producer_id}/collection",
+        response_model=CollectionAck,
+    )
+    def collection(
+        agent_id: UUID,
+        producer_id: UUID,
+        body: CollectionStatus,
+        authorization: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: reports.control(
+                token(authorization), agent_id, producer_id, body.model_dump(mode="json")
+            )
         )
 
     @app.get("/api/v1/workloads/{workload_id}/progress", response_model=ProgressView)

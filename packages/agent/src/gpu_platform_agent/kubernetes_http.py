@@ -88,7 +88,23 @@ class KubernetesHTTPS:
             urllib.request.HTTPSHandler(context=context),
         )
 
+    def logs(self, namespace, pod, container="main"):
+        if (
+            namespace != self.config["namespace"]
+            or not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,252}", pod)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", container)
+        ):
+            raise ProtocolError("invalid scoped log request")
+        return self._request(
+            "GET",
+            f"/api/v1/namespaces/{namespace}/pods/{pod}/log?container={container}&limitBytes=262144",
+            text=True,
+        )
+
     def request(self, method, path, body=None, *, patch=False):
+        return self._request(method, path, body, patch=patch)
+
+    def _request(self, method, path, body=None, *, patch=False, text=False):
         if not path.startswith(("/api/", "/apis/")) or ".." in path:
             raise ProtocolError("invalid API path")
         token_path = Path(self.config["token_file"])
@@ -106,9 +122,10 @@ class KubernetesHTTPS:
         )
         try:
             with self.http.open(req, timeout=5) as response:
-                data = response.read(4 * 1024 * 1024 + 1)
-                if len(data) > 4 * 1024 * 1024:
+                limit = 262144 if text else 4 * 1024 * 1024
+                data = response.read(limit + 1)
+                if len(data) > limit or (text and len(data) == limit):
                     raise ProtocolError("Kubernetes response exceeds limit")
-                return json.loads(data)
+                return data.decode("utf-8") if text else json.loads(data)
         except urllib.error.HTTPError as error:
             raise KubernetesError(error.code) from None

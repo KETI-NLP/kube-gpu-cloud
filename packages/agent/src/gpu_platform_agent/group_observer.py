@@ -27,6 +27,8 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
         "ranks": config["ranks"],
         "hold_seconds": config.values.get("hold_seconds", 0),
     }
+    if group["scope"].get("report_profile"):
+        scope["report_profile"] = "pod-log-v1"
     if scope != group["scope"] or any(
         config[k] != body[k] for k in ("cluster_uid", "namespace", "namespace_uid")
     ):
@@ -34,7 +36,10 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
     jobs = DdpJobs(api, config)
     reader = ReadOnlyAPI(api)
     manifest = jobs.manifest(
-        body["attempt_id"], body["resources"], max(1, math.ceil(body["remaining_ms"] / 1000))
+        body["attempt_id"],
+        body["resources"],
+        max(1, math.ceil(body["remaining_ms"] / 1000)),
+        reporting=bool(scope.get("report_profile")),
     )
     # Reuse the strict single-rank observer by injecting the fixed DDP rank manifest.
     # Each rank independently verifies identity, Ready node, Job and complete terminal Pods.

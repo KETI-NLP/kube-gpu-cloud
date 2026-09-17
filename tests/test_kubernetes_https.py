@@ -48,6 +48,8 @@ def test_real_tls_http_transport_uses_explicit_credentials_and_no_redirects(
     token.write_text("test-scoped-token")
     token.chmod(0o600)
 
+    log_data = [b"bounded log text"]
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -61,6 +63,15 @@ def test_real_tls_http_transport_uses_explicit_credentials_and_no_redirects(
             if self.headers.get("Authorization") != "Bearer test-scoped-token":
                 self.send_response(401)
                 self.end_headers()
+                return
+            if (
+                self.path
+                == f"/api/v1/namespaces/{cfg['namespace']}/pods/test-pod/log?container=main&limitBytes=262144"
+            ):
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(log_data[0])))
+                self.end_headers()
+                self.wfile.write(log_data[0])
                 return
             body = (
                 json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -117,6 +128,18 @@ def test_real_tls_http_transport_uses_explicit_credentials_and_no_redirects(
         with pytest.raises(KubernetesError) as redirected:
             transport.request("GET", "/api/v1/redirect")
         assert redirected.value.status == 302
+        assert transport.logs(cfg["namespace"], "test-pod") == "bounded log text"
+        for size in (262144, 262145):
+            log_data[0] = b"x" * size
+            with pytest.raises(ProtocolError, match="limit"):
+                transport.logs(cfg["namespace"], "test-pod")
+        for namespace, pod, container in (
+            ("other", "test-pod", "main"),
+            (cfg["namespace"], "../pod", "main"),
+            (cfg["namespace"], "test-pod", "main&follow=true"),
+        ):
+            with pytest.raises(ProtocolError, match="scoped"):
+                transport.logs(namespace, pod, container)
         token.chmod(0o644)
         with pytest.raises(ProtocolError, match="owner-only"):
             transport.request("GET", "/api/v1/namespaces/kube-system")

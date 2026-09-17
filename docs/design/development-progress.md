@@ -1,6 +1,6 @@
-# 전체 개발·테스트 진행 현황 — v0.17
+# 전체 개발·테스트 진행 현황 — v0.18
 
-2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 로컬 SDK 보고·ETA 검증을 갖춘 단계다. 범용 학습·checkpoint·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
+2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 범용 학습·checkpoint·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
 전체268행 요구사항은 기능·비기능·수용 시험·설계 검토를 함께 포함하고 가중치도 없다. 같은 기능을 여러 행에서 다루므로 테스트 수나 문서 행 수로 전체 완료율을 계산하면 중복된다. 확정한 전체 퍼센트 대신 아래 실제 기능/증거와 남은 gate를 사용한다. 모의 runtime 통과를 실제 GPU 통과로 계산하지 않는다.
 
@@ -12,8 +12,8 @@
 | 자원 quota·시간·회계 | 계층 GPU/CPU/RAM quota,50동시승인, allocation 원장·월 경계, Unknown 보존, 조사 API, 독립 서명 증거·별도 승인 복구, 읽기 전용 회계 대조 | 독립 deadline·강제 반환·운영 정정·실제 GPU 물리 증거 | 부분 구현 |
 | 실제 CPU 실행 | 지정 cluster에서5 Job 시험; 정상 완료·취소·create 응답 유실 회복; 시험 자원 정리 | node/API 단절·격리망 강제·image 실패·전체 장애 gate | 제한된 실제 검증 |
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
-| 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job; CUDA·Credit 대조·정리 | 범용 template/데이터·checkpoint·gang/partition | 고정2-node DDP 실제 검증 통과 |
-| report·ETA·checkpoint | scoped credential, bounded SQLite spool·별도 로컬 relay, 중복/순서·API/CLI 조회·phase ETA/null | 실제 학습 Pod 전송·누락 정책·ETA 오차 검증·완전 checkpoint/restore | 로컬 보고 경로 구현·실제 Pod 신원 연결 시험 |
+| 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; CUDA·Credit 대조·정리 | 범용 template/데이터·checkpoint·gang/partition | 고정2-node DDP 실제 검증 통과 |
+| report·ETA·checkpoint | 실제 Pod SDK hook·UID 고정 로그 수집·별도 내구 spool, API 단절/수집기 강제 종료 재전송·철회·API/CLI·phase ETA/null | mandatory 보고·누락 정책·ETA 오차 검증·완전 checkpoint/restore | 고정 template v2 실제 전송 검증 통과 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
 | 사용자 kubeconfig | AccessLease/gateway·권한·만료/회수 설계 | 제한 credential 발급·API/CLI·우회 방지/실제 권한 검증 | 미구현 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
@@ -23,14 +23,16 @@ Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라�
 
 ## 검증 수준
 
-v0.17의 [전체 rank 복구·보고 계약](group-recovery-reporting-contract.md)과 [개발 증거](development-evidence.md)에 최종 시험 수·정적 검사·패키징 결과를 기록한다. 원본11 checksum·요구268행을 보존하며 시험 수를 기능 완료율로 바꾸지 않는다.
+v0.18의 [실제 Pod 보고 계약](pod-reporting-contract.md)과 [개발 증거](development-evidence.md)에 최종 시험 수·정적 검사·패키징 결과를 기록한다. 원본11 checksum·요구268행을 보존하며 시험 수를 기능 완료율로 바꾸지 않는다.
 
-[이번 실제 증거](../evidence/ddp-recovery-report-2026-09-17.json)는 두 GPU Job의 보존 종료 증거로50,000GPU-ms=50,000μC를 복구했다. 실제 Pod UID에 묶은 합성 로컬 SDK 보고4건은 전송·중복·조회·ETA 검증이며 실제 학습 step hook 수용은 아니다. 시험14개 준비 자원·Job/Pod/Service 정리, 양 SA200→401·GPUprocess0 확인. 새 DB014만 사용했으며 과거5 DB와 Unknown CPU 예약을 보존했다.
+[이번 실제 증거](../evidence/pod-reports-cluster-2026-09-17.json)는 정상/중앙 단절·수집기 crash의 두 DDP group에서 실제 Pod step 보고16건을 저장했다. producer4개 철회·local report token 제거,124,000GPU-ms=124,000μC·Credit 잔여876,000μC, GPU4 Job/Pod·Service2 및 준비14자원을 정리했다. 양 SA200→401·GPUprocess0·일곱 DB중지를 확인했다. 새015 DB만 열었으며 과거6 DB와 Unknown CPU 예약을 보존했다.
+
+v0.17의 [이전 증거](../evidence/ddp-recovery-report-2026-09-17.json)는 전체 rank 독립 복구50,000GPU-ms·μC와 **합성 로컬** SDK4건이며 별도 이력으로 유지한다.
 
 이전 [v0.16 DDP 검증](multinode-cluster-validation.md)과 [v0.15 단일 GPU 검증](gpu-cluster-validation.md)은 별도 이력이다. 보고/ETA는 Credit 금액이나 물리 할당을 바꾸지 않는다.
 
 ## 다음 우선순위
 
-G-03b 실제 학습 Pod의 SDK hook·짧은 credential·agent relay·누락/단절 수용을 다음 연결 묶음으로 진행한다. 이어 G-03c 모든 checkpoint shard와 restore, G-02c node/API partition·독립 deadline을 검증한다. 상세 종료 기준은 [v0.17 계약](group-recovery-reporting-contract.md)을 따른다.
+다음 연결 묶음은 G-03c 저장소 실측·모든 checkpoint shard의 commit·model/optimizer/step/RNG restore·새 attempt/Credit 귀속이다. 이후 G-02c node/API partition·독립 deadline과 mandatory 보고 정책을 검증한다. 상세 경계와 종료 기준은 [v0.18 계약](pod-reporting-contract.md)을 따른다.
 
 추론·사용자 제한 kubeconfig·OIDC/배포·운영 부하는 미완료다. 전체 요구는 [추적표](traceability.md)268행이며 전체 개발 완료 퍼센트는 확정하지 않는다.

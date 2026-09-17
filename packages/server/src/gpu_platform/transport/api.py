@@ -48,6 +48,7 @@ CAPABILITIES = {
     "allocation_accounting": True,
     "report_delivery": False,
     "report_relay": "experimental-local-spool",
+    "pod_report_delivery": "experimental-ddp-template-v2-pod-log-tested",
     "progress_query": True,
     "phase_eta": True,
     "simulated_allocation": True,
@@ -161,11 +162,9 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         return value
 
     def validate_spec(body):
-        if (
-            body.template.id
-            != (UUID(PROFILES[body.kind].template) if body.kind in PROFILES else FAKE_TEMPLATE)
-            or body.template.version != 1
-        ):
+        if body.template.id != (
+            UUID(PROFILES[body.kind].template) if body.kind in PROFILES else FAKE_TEMPLATE
+        ) or body.template.version not in ({1, 2} if body.kind == "ddp-smoke" else {1}):
             raise Problem("UnsupportedTemplate", 422, "등록된 고정 template/pool만 지원합니다.")
         if body.kind == "ddp-smoke" and body.parameters.epochs != 1:
             raise Problem(

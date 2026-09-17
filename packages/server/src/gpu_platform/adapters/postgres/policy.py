@@ -59,7 +59,7 @@ class Policy:
 
     def validate(self, actor, project_id, spec):
         agent = self.c.execute(
-            "SELECT disabled,runtime FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            "SELECT disabled,runtime,report_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
             (actor.tenant_id, project_id),
         ).fetchone()
         if agent and agent["disabled"]:
@@ -69,6 +69,14 @@ class Policy:
         if (agent["runtime"] if agent else "local-simulated") != expected:
             raise Problem(
                 "RuntimeProfileMismatch", 422, "Profile과 등록 agent runtime이 일치해야 합니다."
+            )
+        if (
+            spec.get("kind") == "ddp-smoke"
+            and spec.get("template", {}).get("version") == 2
+            and (not agent or agent["report_profile"] != "pod-log-v1")
+        ):
+            raise Problem(
+                "ReportProfileUnavailable", 422, "Pod 보고를 지원하는 agent 등록이 필요합니다."
             )
         resource = spec.get("resources", {})
         if profile:

@@ -40,12 +40,17 @@ from test_release_recovery import approve, issuer, upload
         "expired",
     ],
 )
-def test_full_group_observer_fail_closed_and_read_only(ddp, fault):
+@pytest.mark.parametrize("reporting", [False, True])
+def test_full_group_observer_fail_closed_and_read_only(ddp, fault, reporting):
     directory, _, cfg, now, api, backend = ddp
     attempt = uuid4()
     with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
         journal.apply(ddp_cmd(ddp, attempt))
-        journal.apply(ddp_cmd(ddp, attempt, "Authorize"))
+        authorize = ddp_cmd(ddp, attempt, "Authorize")
+        if reporting:
+            authorize["body"]["payload"]["report_profile"] = "pod-log-v1"
+            authorize["body_hash"] = digest(authorize["body"])
+        journal.apply(authorize)
         state = json.loads(journal.c.execute("SELECT state FROM executions").fetchone()[0])
     for a in api.apis:
         a.finish()

@@ -29,3 +29,7 @@ report_required template은 submit 시 hook 설정과 supported SDK schema를 �
 P0 알림은 완료·실패·회수 예정·정책 예외 결과의 개인 구독과 durable delivery를 제공한다. event/recipient/channel unique로 중복 억제하며 외부 채널 장애가 workload를 실패시키지 않는다. 외부 webhook 서명/대상 제한/재전달은 FR-77 후속이며 P0 알림 구현 자체는 연기하지 않는다.
 
 검증: AT-07·17은 M2 기본 보고/중복/단절, AT-51은 M6의 원본 보고·ETA 오차 분석까지, AT-55는 M6의 시계열 폭주/상세 수집. 같은 ID의 확장 수용 기준과 P0 안전 동작을 혼동하지 않는다.
+
+## v0.18 구현 연결
+
+[실제 Pod 보고 계약](pod-reporting-contract.md)에 G-03b template v2·별도 수집기·원래 만료 내 backlog·수집 상태/credential 철회·API/CLI를 구현했다. version1 manifest와001~014 migration을 보존하며 기존 agent는 report_profile 미광고 시 v2 admission을 거절한다. 다음 migration은016이다. mandatory 보고·checkpoint·운영 log 보존/GC는 별도 gate다.

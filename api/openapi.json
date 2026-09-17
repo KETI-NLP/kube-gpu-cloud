@@ -79,6 +79,18 @@
             "title": "Reason",
             "type": "string"
           },
+          "report_profile": {
+            "anyOf": [
+              {
+                "const": "pod-log-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Profile"
+          },
           "runtime": {
             "default": "local-simulated",
             "enum": [
@@ -173,6 +185,18 @@
             "format": "uuid",
             "title": "Project Id",
             "type": "string"
+          },
+          "report_profile": {
+            "anyOf": [
+              {
+                "const": "pod-log-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Profile"
           },
           "revision": {
             "title": "Revision",
@@ -797,6 +821,80 @@
           "memory"
         ],
         "title": "Classes",
+        "type": "object"
+      },
+      "CollectionAck": {
+        "additionalProperties": false,
+        "properties": {
+          "ack_seq": {
+            "title": "Ack Seq",
+            "type": "integer"
+          },
+          "producer_id": {
+            "format": "uuid",
+            "title": "Producer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "producer_id",
+          "ack_seq"
+        ],
+        "title": "CollectionAck",
+        "type": "object"
+      },
+      "CollectionStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "collected_seq": {
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Collected Seq",
+            "type": "integer"
+          },
+          "seq": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "Healthy",
+              "LogsUnavailable",
+              "InvalidEvidence",
+              "CapacityExceeded",
+              "Complete"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seq",
+          "state",
+          "collected_seq"
+        ],
+        "title": "CollectionStatus",
+        "type": "object"
+      },
+      "CollectionView": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/CollectionStatus"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "received_at"
+        ],
+        "title": "CollectionView",
         "type": "object"
       },
       "CommandBody": {
@@ -1913,6 +2011,18 @@
             "minItems": 2,
             "title": "Ranks",
             "type": "array"
+          },
+          "report_profile": {
+            "anyOf": [
+              {
+                "const": "pod-log-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Profile"
           }
         },
         "required": [
@@ -2921,6 +3031,15 @@
             "title": "Rank",
             "type": "integer"
           },
+          "source": {
+            "default": "local-spool",
+            "enum": [
+              "local-spool",
+              "kubernetes-pod-log-v1"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
           "token_digest": {
             "pattern": "^[a-f0-9]{64}$",
             "title": "Token Digest",
@@ -2969,9 +3088,18 @@
           "rank": {
             "title": "Rank",
             "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "local-spool",
+              "kubernetes-pod-log-v1"
+            ],
+            "title": "Source",
+            "type": "string"
           }
         },
         "required": [
+          "source",
           "id",
           "attempt_id",
           "rank",
@@ -3381,10 +3509,21 @@
       "RankProgress": {
         "additionalProperties": false,
         "properties": {
+          "collection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CollectionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "health": {
             "enum": [
               "disabled",
               "expired",
+              "revoked",
               "missing",
               "stale",
               "fresh"
@@ -3417,6 +3556,21 @@
           "rank": {
             "title": "Rank",
             "type": "integer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "local-spool",
+                  "kubernetes-pod-log-v1"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           }
         },
         "required": [
@@ -4154,6 +4308,27 @@
           "stop_reason"
         ],
         "title": "Result",
+        "type": "object"
+      },
+      "RevocationView": {
+        "additionalProperties": false,
+        "properties": {
+          "producer_id": {
+            "format": "uuid",
+            "title": "Producer Id",
+            "type": "string"
+          },
+          "revoked": {
+            "const": true,
+            "title": "Revoked",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "producer_id",
+          "revoked"
+        ],
+        "title": "RevocationView",
         "type": "object"
       },
       "Submit": {
@@ -5022,6 +5197,148 @@
           }
         },
         "summary": "Register"
+      }
+    },
+    "/api/v1/agents/{agent_id}/report-producers/{producer_id}/collection": {
+      "post": {
+        "operationId": "collection_api_v1_agents__agent_id__report_producers__producer_id__collection_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "producer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Producer Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionStatus"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionAck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Collection"
+      }
+    },
+    "/api/v1/agents/{agent_id}/report-producers/{producer_id}:revoke": {
+      "post": {
+        "operationId": "revoke_api_v1_agents__agent_id__report_producers__producer_id__revoke_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "producer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Producer Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevocationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revoke"
       }
     },
     "/api/v1/audit": {

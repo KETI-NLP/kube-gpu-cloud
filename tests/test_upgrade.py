@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 14
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 15
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -114,6 +114,69 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 assert Scheduler(db.uow, None).admit(w)
         finally:
             db.close()
+    finally:
+        with psycopg.connect(postgres, autocommit=True) as c:
+            c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
+
+
+def test_populated_v017_report_history_survives_v018_migration(postgres):
+    name = "report_upgrade_" + uuid4().hex[:16]
+    with psycopg.connect(postgres, autocommit=True) as c:
+        c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+    dsn = postgres.replace("dbname=postgres", "dbname=" + name)
+    try:
+        with psycopg.connect(dsn) as c:
+            c.execute(
+                "CREATE TABLE public.schema_migrations(name text PRIMARY KEY,checksum text NOT NULL)"
+            )
+            for p in sorted(
+                files("gpu_platform.adapters.postgres").joinpath("migrations").iterdir(),
+                key=lambda p: p.name,
+            ):
+                if p.name.endswith(".sql") and p.name < "015":
+                    body = p.read_text()
+                    c.execute(body)
+                    c.execute(
+                        "INSERT INTO public.schema_migrations VALUES (%s,%s)",
+                        (p.name, hashlib.sha256(body.encode()).hexdigest()),
+                    )
+        seed(dsn, {"alice": "old-alice", "bob": "old-bob", "operator": "old-operator"}, "local")
+        wid, aid, agent, producer = [uuid4() for _ in range(4)]
+        with psycopg.connect(dsn) as c:
+            c.execute(
+                "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id) VALUES (%s,%s,%s,%s,'{}',%s)",
+                (wid, TENANT, PROJECT, ALICE, PROJECT),
+            )
+            c.execute(
+                "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id) VALUES (%s,%s,%s,%s)",
+                (aid, TENANT, PROJECT, wid),
+            )
+            c.execute(
+                "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash) VALUES (%s,%s,%s,%s,'legacy-cluster','legacy-namespace','legacy-token')",
+                (agent, TENANT, PROJECT, uuid4()),
+            )
+            c.execute(
+                "INSERT INTO control.report_producers(id,attempt_id,agent_id,epoch,rank,pod_uid,boot_id,token_hash,expires_at) VALUES (%s,%s,%s,1,0,%s,%s,%s,clock_timestamp()+interval '60 seconds')",
+                (producer, aid, agent, uuid4(), uuid4(), "a" * 64),
+            )
+            c.execute(
+                "INSERT INTO control.progress_reports(producer_id,seq,body,body_hash) VALUES (%s,1,'{\"preserved\":true}','original-hash')",
+                (producer,),
+            )
+            before = c.execute("SELECT row_to_json(p) FROM control.report_producers p").fetchone()[
+                0
+            ]
+            history = c.execute("SELECT * FROM control.progress_reports").fetchall()
+        migrate(dsn)
+        migrate(dsn)
+        with psycopg.connect(dsn) as c:
+            after = c.execute("SELECT row_to_json(p) FROM control.report_producers p").fetchone()[0]
+            assert {k: after[k] for k in before} == before
+            assert after["source"] == "local-spool" and after["not_before"] is None
+            assert c.execute("SELECT report_profile FROM control.agents").fetchone() == (None,)
+            assert c.execute("SELECT * FROM control.progress_reports").fetchall() == history
+            assert c.execute("SELECT count(*) FROM control.report_revocations").fetchone() == (0,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (15,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

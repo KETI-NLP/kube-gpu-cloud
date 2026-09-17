@@ -20,7 +20,7 @@ class Agents:
 
     def get(self, actor, agent_id):
         row = self.c.execute(
-            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime FROM control.agents WHERE tenant_id=%s AND id=%s",
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, agent_id),
         ).fetchone()
         if row is None:
@@ -28,6 +28,8 @@ class Agents:
         return row
 
     def register(self, actor, values):
+        if values.get("report_profile") and values["runtime"] != "kubernetes-ddp-experimental":
+            raise Problem("ReportProfileUnavailable", 422, "DDP runtime 전용 보고 profile입니다.")
         project = self.c.execute(
             "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, values["project_id"]),
@@ -35,7 +37,7 @@ class Agents:
         if project is None:
             raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
         inserted = self.c.execute(
-            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime) VALUES (%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
             (
                 values["id"],
                 actor.tenant_id,
@@ -45,6 +47,7 @@ class Agents:
                 values["namespace"],
                 values["token_digest"],
                 values["runtime"],
+                values.get("report_profile"),
             ),
         ).fetchone()
         if not inserted:
@@ -105,6 +108,18 @@ class Agents:
             "action": delivery.action,
             "payload": delivery.payload,
         }
+        if delivery.action == "Authorize":
+            spec = self.c.execute(
+                "SELECT spec FROM control.workloads WHERE id=%s", (delivery.workload_id,)
+            ).fetchone()["spec"]
+            if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") == 2:
+                if agent["report_profile"] != "pod-log-v1":
+                    raise Problem(
+                        "ReportProfileUnavailable",
+                        409,
+                        "등록 agent가 Pod 보고를 지원하지 않습니다.",
+                    )
+                body["payload"] = {**body["payload"], "report_profile": "pod-log-v1"}
         hashed = digest(body)
         old = self.c.execute(
             "SELECT body_hash FROM control.agent_commands WHERE id=%s", (delivery.command_id,)

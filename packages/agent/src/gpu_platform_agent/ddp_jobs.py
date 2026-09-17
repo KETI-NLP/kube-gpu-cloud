@@ -69,7 +69,7 @@ class DdpRank(GpuJobs):
         if node.get("spec", {}).get("taints"):
             raise ProtocolError("DDP profile does not tolerate node taints")
 
-    def manifest(self, attempt, resources, deadline_seconds):
+    def manifest(self, attempt, resources, deadline_seconds, *, reporting=False):
         body = super().manifest(attempt, resources, deadline_seconds)
         body["metadata"]["name"] += f"-r{self.rank}"
         pod = body["spec"]["template"]
@@ -81,6 +81,21 @@ class DdpRank(GpuJobs):
         spec["containers"][0]["command"][-1] = command(
             self.rank, f"tcp://gp-{attempt}-rdzv.{self.config['namespace']}.svc:29500", self.hold
         )
+        if reporting:
+            from gpu_platform_agent.ddp_reporting import reporting_command
+
+            spec["containers"][0]["env"] = [
+                {
+                    "name": "GPU_PLATFORM_POD_UID",
+                    "valueFrom": {"fieldRef": {"apiVersion": "v1", "fieldPath": "metadata.uid"}},
+                }
+            ]
+            spec["containers"][0]["command"][-1] = reporting_command(
+                attempt,
+                self.rank,
+                f"tcp://gp-{attempt}-rdzv.{self.config['namespace']}.svc:29500",
+                self.hold,
+            )
         del body["metadata"]["annotations"]
         body["metadata"]["annotations"] = {HASH: digest(body)}
         return body
@@ -93,6 +108,14 @@ class DdpRank(GpuJobs):
         ):
             return False
         wanted, actual = copy.deepcopy(expected), copy.deepcopy(spec)
+        if expected["containers"][0].get("env"):
+            if any(
+                c.get("env") != expected["containers"][0]["env"] for c in spec.get("containers", [])
+            ):
+                return False
+            for item in (wanted, actual):
+                for c in item["containers"]:
+                    c.pop("env", None)
         for item in (wanted, actual):
             item.pop("volumes", None)
             for c in item.get("containers", []):
@@ -121,6 +144,11 @@ class DdpJobs(CpuJobs):
                 "namespace_uid": self.config["namespace_uid"],
                 "ranks": self.config["ranks"],
                 "hold_seconds": self.config.values.get("hold_seconds", 0),
+                **(
+                    {"report_profile": "pod-log-v1"}
+                    if state.get("manifest", {}).get("report_profile")
+                    else {}
+                ),
             },
             "service_uid": state.get("service_uid"),
             "ranks": [
@@ -132,12 +160,16 @@ class DdpJobs(CpuJobs):
         for rank in self.ranks:
             rank.preflight()
 
-    def manifest(self, attempt, resources, deadline_seconds):
+    def manifest(self, attempt, resources, deadline_seconds, *, reporting=False):
         if resources.get("nodes") != 2 or not 1 <= deadline_seconds <= 60:
             raise ProtocolError("DDP requires two ranks and a bounded deadline")
         return {
+            **({"report_profile": "pod-log-v1"} if reporting else {}),
             "ranks": [
-                r.manifest(attempt, {**resources, "nodes": 1}, deadline_seconds) for r in self.ranks
+                r.manifest(
+                    attempt, {**resources, "nodes": 1}, deadline_seconds, reporting=reporting
+                )
+                for r in self.ranks
             ],
             "service": {
                 "apiVersion": "v1",

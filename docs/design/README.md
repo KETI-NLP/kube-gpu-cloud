@@ -46,3 +46,5 @@
 추가 결정: [ADR-007 첫 구현](../adr/007-first-implementation-contract.md).
 
 - [v0.17 전체 rank 독립 복구·로컬 SDK 보고·ETA](group-recovery-reporting-contract.md) — API·데이터·실제 검증·후속 티켓
+
+- [v0.18 실제 Pod SDK 보고·별도 수집·재전송 계약](pod-reporting-contract.md): template v2, 수집 상태/철회 API, 실제2노드 장애 시험.
