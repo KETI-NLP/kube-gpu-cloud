@@ -1,40 +1,39 @@
-# 다음 세션 인계 상태 — v0.18 실제 Pod SDK 보고·수집기 장애 복구
+# 다음 세션 인계 상태 — v0.19 전체 rank checkpoint·새 실행 복원
 
-2026-09-17. 사용자는 지정 테스트 클러스터에서 개발하고, 작은 기능마다 멈추지 않고 **연결된 구현·시험·문서를 크게 묶어 진행**하도록 요청했다. Credit은 내부 사용 예산이다. 이번 묶음은 G-03b 실제 Pod hook·별도 수집기·credential·단절/강제 종료 복구·API/CLI·회계 대조까지 완료했다. 범용 학습·mandatory 보고·checkpoint·추론·운영 수용은 남아 있다.
+2026-09-17. 사용자는 지정 테스트 클러스터에서 개발하고, 작은 기능마다 멈추지 않고 **연결된 구현·시험·문서를 크게 묶어 진행**하도록 요청했다. Credit은 내부 사용 예산이다. 이번 묶음 G-03c는 저장소 실측·완전 checkpoint·API/CLI·derived restore·잔여 시간·Credit·실제 장애 시험까지 완료했다. 범용 학습·자동 선점·추론·운영 수용은 남아 있다.
 
 ## 재개 위치
 
-제품 repo `/home/san/backup/gpu_platform/platform`, main. 기반9711d00(v0.17), 이번 commit은 `git log -1`. 상위 문서 대신 **이 repo**의 현재 설계를 따른다. 원본 handoff11 checksum·요구268행을 보존한다.
+제품 repo `/home/san/backup/gpu_platform/platform`, main. 기반4bcd68f(v0.18), 이번 commit은 `git log -1`. 상위 문서 대신 **이 repo**의 현재 설계를 따른다. 원본 handoff11 checksum·요구268행을 보존한다.
 
-[README](../../README.md) → [전체 진척](development-progress.md) → [v0.18 계약](pod-reporting-contract.md) → [v0.17 복구·보고](group-recovery-reporting-contract.md) → [기존 DDP](multinode-training-contract.md) → [Credit 집행](credit-execution-contract.md) → [개발 증거](development-evidence.md).
+[README](../../README.md) → [전체 진척](development-progress.md) → [v0.19 계약](checkpoint-restore-contract.md) → [v0.18 보고](pod-reporting-contract.md) → [v0.17 복구](group-recovery-reporting-contract.md) → [Credit 집행](credit-execution-contract.md) → [개발 증거](development-evidence.md).
 
 ## 이번 구현과 불변 조건
 
-- `ddp-smoke` template **version2**, 기존 UUID/pool, 두 node 각각GPU1/CPU2000m/RAM4Gi/최대60초. version1의 command/manifest/hash는 변경하지 않았다. templatev2는 SDK wire source를 고정 프로그램에 포함한다. 이 source/프로그램을 바꾸려면 새 version으로 분리해야 한다.
-- `WireReporter`는 실제 초기0 및 optimizer step1/2/3을 stdout frame으로 보낸다. Downward API의 Pod UID만 주입하며 Pod에 credential은 없다. 중앙 API는 여전히 개발 호스트 loopback 전용이다.
-- `gpu-platform-pod-reports`: 별도 프로세스/SQLite/단일 writer, 실행 journal 읽기 전용. TLS·고정 scope·Pod UID·Job owner·manifest를 로그 GET 전후 검사한다. 제한 실행 SA를 사용하되 수집 경로는 GET/log와 신원 확인만 한다.
-- 외부 frame의 seq/body/hash 내구 저장·ACK 전 보존, ACK 뒤 hash 유지. API 단절/수집기 crash 재전송·내용 충돌 거절. 로그256KiB, spool8MiB/collector32MiB/producer100개/최근50 execution 상한. 자동 GC/로그 회전의 무손실 보장은 없다.
-- 새 agent `report_profile=pod-log-v1` 광고/중앙 admission·Authorize·group pin. 구 agent identity는 자동 수정하지 않는다. 독립 group observer의 v1/v2 명세 재구성·교체 거절 테스트를 유지한다.
-- source별 등록: 원래 grant+remaining+30초 이내, Pod pin이 있으면 terminal backlog도 등록 가능. observed_at 하한은 grant 생성. credential 연장 없음. source의 seq1..4/step0..3 계약을 중앙에서도 검사한다.
-- collection API Healthy/LogsUnavailable/InvalidEvidence/CapacityExceeded/Complete, 단조 seq/같은seq다른내용409. Complete는 중앙4건 ACK 후에만 가능. 별도 revoke API·append-only 철회, 이후 report401. 완료 철회 ACK 후 local token NULL.
-- 수집 실패/상태30초 정체는 ETA null. 정상 완료한 peer의 token 철회는 rank0 ETA를 막지 않는다. rank0 global 집계와 phase ETA는 자원·Credit·deadline·반환 판정을 바꾸지 않는다.
-- 새 migration015. **001~015 이후 수정 금지, 다음은016**. 외부 dependency/uv.lock 변경 없음. 6개 Python 패키지 경계 유지.
+- `ddp-smoke` template **version3**, 기존 UUID/pool, 두 node 각각GPU1/CPU2000m/RAM4Gi/최대60초. version1/2 command/manifest/hash를 유지했다. v3의 embedded `checkpoint_training.py`+SDK `checkpoint_v1.py`도 실측 후 고정한다. 프로그램 수정은 새template version으로 분리한다.
+- baseline6step, save2step, restore2→6step. model·optimizer(momentum)·scheduler·CPU/CUDA/Python RNG·step/rank/format을 저장한다. 일반 dataset/sampler/사용자 모델은 아직 없다. save Succeeded는 checkpoint stage 성공이며 전체 학습완료가 아니다.
+- rank별1Gi Longhorn RWO PVC, 이름/UID/PV UID·namespace/node/image pin. 공유 RWX 가정을 하지 않았다. manifest/shard는 크기제한·SHA256·배타적 공개·fsync, 모든 rank receipt/barrier가 필요하다. restore mount는 readOnly. 재개 시 source manifest와 pin/hash를 다시 확인한다.
+- 표준 라이브러리 SDK, 별도 `gpu-platform-checkpoints` collector, checkpoints module/port/PostgreSQL/UoW, typed API·client/CLI를 추가했다. collector는 실행 journal 읽기 전용, terminal Pod UID/spec을 log GET 전후검사한다. 중앙 credential은 Pod에 전달하지 않는다.
+- `checkpoint_profile=rank-pvc-v1` agent만 v3 admission, 중앙 Complete는 source agent·scope·두rank Pod pin·Succeeded/ReleaseVerified를 검사한다. 전체 body 같은 재시도만 허용한다. Complete는 역사적 검증이며 현재 PVC 존재/가용성을 보장하지 않는다.
+- GET workload checkpoints·POST agent checkpoint commit·POST workload resume. 원본 제출자의 현재 submit 권한·If-Match·멱등성·잔여 시간·현재 정책을 검사한다. **새 workload와 새 attempt**로 한 번만 재개한다. 같은workload ordinal 증가는 아직 없다.
+- 부모 elapsed 확정 사용량을 뺀 시간만 넘기고 새 admission에서 quota/Credit hold를 적용한다. 원본 원장/hold 불변, 복원 준비 비용도 포함한다. Unknown/provisional·잔여0·미완료 checkpoint는 재개불가다. 감사실패는 전체 rollback한다.
+- 새 migration016. **001~016 이후 수정 금지, 다음은017**. server→workspace SDK만 의존성 추가, 외부 dependency 버전 변경 없음. 6개 Python 패키지 경계를 유지한다.
 
-`pod_report_delivery=experimental-ddp-template-v2-pod-log-tested`를 추가했다. 범용 `report_delivery/multi_node_training/gpu_execution/kubernetes/serving/cluster_access/offline_deadline/physical_spending_ceiling=false` 및 `reporting.required=true` 거절은 유지한다.
+`checkpoint_restore=experimental-ddp-template-v3-rank-pvc-tested`. v2의 실제 Pod 보고/재전송/ETA 지원은 보존한다. **v3는 v2의4frame 보고 protocol/collector를 사용하지 않는다**. v3 보고·mandatory 정책·ETA 통합은 후속이다. 범용 `multi_node_training/gpu_execution/kubernetes/serving/cluster_access/offline_deadline/physical_spending_ceiling=false`, `reporting.required=true`와 `preemption.checkpoint_required=true` 거절을 유지한다.
 
 ## 실제 검증·정리
 
-[증거 JSON](../evidence/pod-reports-cluster-2026-09-17.json), 새 namespace `gpu-platform-dev-p-ddp-v018`/DB015. 실제 두-node DDP **2 group/4 GPU Job**. 양쪽 CUDA3step/weights[1.75,1.75]/NCCL Socket, 각 실행8건·총16건 Pod SDK 보고를 저장했다.
+[증거 JSON](../evidence/checkpoints-cluster-2026-09-17.json), namespace `gpu-platform-dev-p-ddp-v019`/새DB016. 실제 **4 group/8 GPU Job**, 별도 **8 GPU0 저장소/아티팩트 Job**을 실행했다.
 
-1. 정상: Preparing→Running→Finished/Succeeded, 보고8건·producer2 철회·CLI latest/history·local token 제거.
-2. 단절: API/worker 종료 중 collector가 backlog3건을 보관했다. 재시작 후 첫 중앙 보고 commit 직후 collector `os._exit(73)`. 새 collector 프로세스로 재전송해 중앙8건을 유지했고 정상 정산했다.
-3. 각 실행 raw GPU62,000ms / elapsed합집합32,000ms. 총124,000GPU-ms=124,000μC, raw ledger4행, 초기hold180,000/group→최종Released, 새 지급1,000,000 중잔여876,000μC, 대조consistent.
-4. 실제 ETA 조회는 초기 불충분/null·phase 완료0·종료 후 inactive/null을 확인했다. 초기 정상 시험에서 완료한 peer의 철회가 null 사유를 가리는 현상을 발견해 수정·회귀했다. 양수 ETA 정확도는 실측 수용하지 않았으며 원시 결과는 수정하지 않았다.
-5. RBAC16검사, Job4/Pod4/Service2 및 bootstrap14개 정리. 실행/observer SA200→401, local cluster token 제거. report token은 registry에서NULL, 양 GPU computeprocess0. API/worker/agent/collector/새 DB 종료.
+1. 최초 baseline은 TimedOut이었다. 양 Pod exit0, elapsed62초/122,000GPU-ms를 기록했지만 지연 원인은 미확정이다. 실패를 보존·정산하고 timing/live 로그를 추가한 뒤 새 baseline을 실행했다. 60초 상한은 늘리지 않았다.
+2. 성공 baseline6step→save2step→restore4step에서 양 rank의 Python/CPU/CUDA RNG draw가 정확히 같고 model/momentum/lr는 오차1e-6 이내였다. scheduler step6·최종 weight 일치, source18초 사용→restore42초 한도, 새 ID와 멱등성을 확인했다.
+3. 실패122,000 + baseline31,000 + save34,000 + restore30,000 = **217,000GPU-ms/μC**, 원장8행, 지급1,000,000 중 잔여783,000μC다. 새 restore hold144,000→최종30,000 Released, 모든 hold Released·예약0·대조 consistent다.
+4. 실제 PVC에서 shard 각11,805bytes를 검증·추출했다. 별도 경로에 shard 공개 뒤 os._exit(73), 새 Pod에서 manifest 누락을 거절했다. 전원 손실·Longhorn DR·임의 모델 복원의 수용 시험은 아니다.
+5. RBAC16검사, Job16/Pod16/Service4와 bootstrap17개를 정리했다. PVC2/PV2/Longhorn volume2/StorageClass1 없음, 양 SA200→401·local cluster token 삭제·양 GPU compute process0을 확인했다. API/worker/agent/collector/새 DB를 종료했다.
 
-`.local/ddp-v018`에 DB015·실행/수집 journal·원시결과와 SHA256을 보존한다. 완료 helper를 같은namespace/token으로 재실행하지 않는다. 다음 실측은 새scope/UID·단기SA가 필요하다. 과거6 DB는 이번에 열거나 seed/upgrade하지 않았다.
+`.local/checkpoint-v019`에 DB016·journal·원시 결과·실제 artifacts와 SHA256을 보존한다. token/namespace는 재사용하지 않는다. 다음 실측은 새 scope/UID·단기 SA·새 PVC가 필요하다. 과거7 DB는 열거나 seed/upgrade하지 않았다. 이번에 export한 checkpoint는 시험 PVC 삭제 뒤 제품에서 바로 재개할 수 없다.
 
-최종 전체 **344 passed /경고2 /412.09초**, ruff140파일·mypy103 source·OpenAPI·6 wheel·원본11 checksum·요구268행·문서 링크를 통과했다. 상세 결과와 중간 실패 수정은 [개발 증거](development-evidence.md)에 기록했다.
+전체 회귀 **370 passed /경고2 /481.81초**, 이후 추가한 독립 observer1개 통과(현재 전체371개 수집). 최종 checkpoint·경계 대상31개도40.30초에 통과했다. ruff152파일·mypy113 source·OpenAPI·6 wheel·원본11 checksum·요구268행·문서 링크를 확인했다. 겹치는 대상 시험을 전체 수에 더하지 않는다. 세부 시험과 실패 수정은 [개발 증거](development-evidence.md)를 따른다.
 
 ## 개발 호스트와 실행 클러스터
 
@@ -45,20 +44,25 @@
 - spark-6bd6 UID `3b7cf6ae-2634-45f6-9296-55f72f24035e`: ARM64/GB10/compute12.1/driver580.95.05. GB10 GPU 메모리 용량은 nvidia-smi N/A였으며 추정하지 않는다.
 - 이번 실행 전 두 node UID·Ready/schedulable/GPU1·점유 없음·CA를 재확인했다. 다음에도 점유/상태 확인 후 실행한다.
 - 고정 NGC25.09 rank별 digest는 증거/계약에 있다. 기존 image cache로 실행했으며 새 GPU0 warmup이나 이미지 설치는 없었다. PyTorch2.9.0a0+50eac811a6.nv25.09/CUDA13.0/NCCL2.27.7.
-- Trainer/Kueue/JobSet 없음 및 Longhorn 존재는 이전 조사 결과다. 이번에는 재설치/재조사하지 않았다. checkpoint 저장소, RDMA, NetworkPolicy 부정 data-plane, node/API partition, 독립 deadline은 미검증이다.
+- Trainer/Kueue/JobSet 없음 및 Longhorn 존재는 이전 조사 결과다. 이번에는 Longhorn CSI·rank별 RWO 저장소를 재조사하고 실제 mount/복원/프로세스 crash를 검증했다. RWX·RDMA·NetworkPolicy 부정 data-plane·node/API partition·독립 deadline은 미검증이다.
 
 ## 반드시 보존할 과거 상태
 
-기존4 DB `.local/postgres`, `.local/cpu-live/postgres`, `.local/gpu-live-v015/postgres`, `.local/gpu-hold-v015/postgres`는011/중지다. `.local/ddp-v016/postgres`는012/중지, `.local/ddp-v017/postgres`는014/중지다. 새015 DB를 포함한 일곱 DB의 `pg_ctl status` exit3을 확인했다. schema 번호는 과거 기록이며 기존 DB를 다시 열어 확인한 값이 아니다.
+기존4 DB `.local/postgres`, `.local/cpu-live/postgres`, `.local/gpu-live-v015/postgres`, `.local/gpu-hold-v015/postgres`는011/중지다. `.local/ddp-v016/postgres`는012/중지, `.local/ddp-v017/postgres`는014/중지다. `.local/ddp-v018/postgres`는015/중지다. 이번 새 `.local/checkpoint-v019/postgres`는016/중지다. 여덟 DB의 `pg_ctl status` exit3을 확인했다. schema 번호는 과거 기록이며 기존 DB를 다시 열어 확인한 값이 아니다.
 
-과거 workload `be7a9e87-a61e-49ae-a622-d96917cd53a2`, attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 **Unknown250m/256Mi/open interval**, 조사 `8fe0e082-b569-405f-ab75-210c03e258e9`의 **Open/revision2**를 보존한다. 과거 확정 원장4행(alice CPU12,250,000 / bob7,750,000 millicore-ms /GPU0)도 그대로다. 새 DDP 보고/증거로 과거 CPU 종료 시각을 만들지 않는다.
+과거 workload `be7a9e87-a61e-49ae-a622-d96917cd53a2`, attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 **Unknown250m/256Mi/open interval**, 조사 `8fe0e082-b569-405f-ab75-210c03e258e9`의 **Open/revision2**를 보존한다. 과거 확정 원장4행(alice CPU12,250,000 / bob7,750,000 millicore-ms /GPU0)도 그대로다. 새 checkpoint/복원 증거로 과거 CPU 종료 시각을 만들지 않는다.
 
-v0.15의8 GPU Job/53,000GPU-ms·μC, v0.16의5 DDP group/10 Job/203,000GPU-ms·μC, v0.17의1 DDP group/2 Job/50,000GPU-ms·μC와 합성 SDK4건은 별도 역사다. v0.18 잔액에 과거 잔액을 합치지 않는다.
+v0.15의8 GPU Job/53,000GPU-ms·μC, v0.16의5 DDP group/10 Job/203,000GPU-ms·μC, v0.17의1 DDP group/2 Job/50,000GPU-ms·μC와 합성 SDK4건은 별도 역사다. v0.18의124,000GPU-ms/μC도 별도 이력이며 v0.19 잔액에 과거 잔액을 합치지 않는다.
 
-## 다음 개발 묶음
+## 다음 개발 묶음 — G-03d 보고·복원 baseline·lineage 통합
 
-1. **G-03c checkpoint/restore**: 저장소 접근·용량·다중 node mount를 먼저 실측한다. 모든 shard/manifest atomic commit·hash·step 일치, model/optimizer/RNG 복구를 구현하고 실제 두 node의 interrupted/resumed 결과를 baseline과 비교한다. 새 attempt와 기존/재개 Credit 귀속, 저장 도중 crash·누락/교체 shard 거절까지 한 묶음으로 진행한다. 저장소 성능/권한을 추측하지 않는다.
-2. G-02c node/API partition·late create·orphan fencing·독립 deadline. 이후 mandatory 보고 정책·collector 전용 RBAC·로그 보존/GC·remote ingest와 ETA 오차 평가를 확장한다.
-3. 일반 template/runtime catalog·Trainer/Kueue·데이터 gate, 실제 멀티노드 추론·제한 kubeconfig·OIDC/배포, CR-04b 일반 원시 구간 정정·CR-05 운영 복원/부하도 남는다.
+작은 변경마다 확인받지 말고 아래를 하나의 구현·검증 묶음으로 진행한다.
 
-작은 변경마다 확인받지 말고 연결된 구현·시험·문서를 묶어 진행한다. 미확인 사실은 추측하지 않으며 과거 DB/원시 증거를 초기화하지 않는다.
+1. **새 template version4**로 checkpoint 프로그램과 실제 SDK 보고를 통합한다. v1~v3 source/hash는 보존한다. source save와 resumed attempt의 step baseline/최종 total을 명시하며 rank별 seq·Pod UID·scoped credential·내구 spool·철회를 연결한다. 복원 step을 새 실행의 중복 step으로 계산하지 않는다.
+2. API/CLI에서 parent/child·checkpoint·attempt별 원시 사용량/시간/hold/정산·현재 진척을 연결해 조회한다. 집계는 읽기 전용이며 기존 ledger/Credit/시간 한도를 수정하지 않는다. 현재 ACL·scope·pagination을 지킨다.
+3. ETA는 복원 baseline/phase/실제 표본을 사용하고 부족·stale·수집 장애이면 null과 이유를 반환한다. mandatory 보고/자동 선점을 지원하는 것처럼 광고하지 않는다. 협조적 checkpoint 요청·일반 resume는 별도 설계를 거쳐 구현한다.
+4. 종료 기준: 실제 두 node의 baseline/save/restore 결과 일치와 실제 SDK 보고를 함께 검증한다. API 단절/collector crash 뒤 seq 중복 없이 복구·철회, cross-owner 거절·부족 표본/null·baseline/남은 시간/Credit 불변 회귀를 확인한다. 전용 자원/토큰 정리·모든 DB 중지·증거/진척 문서 갱신까지 완료한다. 과거7 DB와 이번016 DB는 초기화하지 않는다.
+
+그다음 G-02c node/API partition·late create·orphan fencing·독립 deadline과 on-demand checkpoint/선점·mandatory 보고·collector 전용 RBAC·로그 보존/GC·remote ingest·ETA 오차 평가를 확장한다. 일반 template/runtime catalog·Trainer/Kueue·데이터 gate, 실제 멀티노드 추론·제한 kubeconfig·OIDC/배포, CR-04b 일반 원시 구간 정정·CR-05 운영 복원/부하도 남아 있다.
+
+미확인 사실은 추측하지 않으며 과거 DB/원시 증거를 초기화하지 않는다. 현재 개발 호스트와 실행 클러스터의 역할을 구분한다.

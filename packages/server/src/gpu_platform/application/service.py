@@ -43,7 +43,11 @@ class Service:
             if previous is not None:
                 return previous
             u.policy.validate(a, project, spec)
+            if (spec.get("checkpoint") or {}).get("mode") == "restore":
+                raise Problem("CheckpointResumeRequired", 422, "승인된 resume API를 사용하세요.")
             workload, attempt = u.workloads.create(a, spec)
+            if (spec.get("checkpoint") or {}).get("mode") == "save":
+                u.checkpoints.request(workload, attempt)
             op = u.operations.create(a, project, workload, attempt, "Prepare", 1)
             response = {
                 "operation_id": str(op),

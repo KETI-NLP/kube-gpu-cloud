@@ -44,7 +44,12 @@ class Parameters(Input):
     epochs: int = Field(strict=True, default=1, ge=1, le=10000)
 
 
+class CheckpointSelection(Input):
+    mode: Literal["baseline", "save"]
+
+
 class Submit(Input):
+    checkpoint: CheckpointSelection | None = None
     project_id: UUID
     kind: Literal["training", "cpu-smoke", "gpu-smoke", "ddp-smoke"] = "training"
     template: Template = Field(default_factory=Template)

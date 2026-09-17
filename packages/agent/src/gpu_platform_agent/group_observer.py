@@ -29,17 +29,21 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
     }
     if group["scope"].get("report_profile"):
         scope["report_profile"] = "pod-log-v1"
+    if group["scope"].get("checkpoint_execution"):
+        scope["checkpoint_execution"] = group["scope"]["checkpoint_execution"]
+        scope["checkpoint_storage"] = config.values.get("checkpoint_storage")
     if scope != group["scope"] or any(
         config[k] != body[k] for k in ("cluster_uid", "namespace", "namespace_uid")
     ):
         raise ProtocolError("full-group observer scope mismatch")
-    jobs = DdpJobs(api, config)
     reader = ReadOnlyAPI(api)
+    jobs = DdpJobs(reader, config)
     manifest = jobs.manifest(
         body["attempt_id"],
         body["resources"],
         max(1, math.ceil(body["remaining_ms"] / 1000)),
         reporting=bool(scope.get("report_profile")),
+        checkpoint=scope.get("checkpoint_execution"),
     )
     # Reuse the strict single-rank observer by injecting the fixed DDP rank manifest.
     # Each rank independently verifies identity, Ready node, Job and complete terminal Pods.

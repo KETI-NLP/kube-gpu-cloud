@@ -23,7 +23,7 @@ class DdpConfig(CpuConfig):
             "namespace",
             "namespace_uid",
         }
-        if set(values) - {"hold_seconds"} != common | {"ranks"}:
+        if set(values) - {"hold_seconds", "checkpoint_storage"} != common | {"ranks"}:
             raise ProtocolError("DDP configuration fields mismatch")
         ranks = values["ranks"]
         if not isinstance(ranks, list) or len(ranks) != 2:
@@ -33,6 +33,10 @@ class DdpConfig(CpuConfig):
             20,
         }:
             raise ProtocolError("DDP hold must be 0 or 20 seconds")
+        if values.get("checkpoint_storage"):
+            from gpu_platform_agent.checkpoint_jobs import validate_storage
+
+            validate_storage(values["checkpoint_storage"])
         self.rank_configs = []
         for rank in ranks:
             if set(rank) != {"node_name", "node_uid", "architecture", "image"} or rank[
@@ -145,6 +149,14 @@ class DdpJobs(CpuJobs):
                 "ranks": self.config["ranks"],
                 "hold_seconds": self.config.values.get("hold_seconds", 0),
                 **(
+                    {
+                        "checkpoint_storage": self.config["checkpoint_storage"],
+                        "checkpoint_execution": state["manifest"]["checkpoint"],
+                    }
+                    if state.get("manifest", {}).get("checkpoint")
+                    else {}
+                ),
+                **(
                     {"report_profile": "pod-log-v1"}
                     if state.get("manifest", {}).get("report_profile")
                     else {}
@@ -160,10 +172,17 @@ class DdpJobs(CpuJobs):
         for rank in self.ranks:
             rank.preflight()
 
-    def manifest(self, attempt, resources, deadline_seconds, *, reporting=False):
+    def manifest(self, attempt, resources, deadline_seconds, *, reporting=False, checkpoint=None):
+        if checkpoint:
+            from gpu_platform_agent.checkpoint_jobs import validate_execution, verify_storage
+
+            if reporting:
+                raise ProtocolError("checkpoint and v2 reporting profiles cannot be mixed")
+            validate_execution(checkpoint, self.config)
+            verify_storage(self.api, self.config)
         if resources.get("nodes") != 2 or not 1 <= deadline_seconds <= 60:
             raise ProtocolError("DDP requires two ranks and a bounded deadline")
-        return {
+        result = {
             **({"report_profile": "pod-log-v1"} if reporting else {}),
             "ranks": [
                 r.manifest(
@@ -189,6 +208,46 @@ class DdpJobs(CpuJobs):
                 },
             },
         }
+
+        if checkpoint:
+            from gpu_platform_agent.checkpoint_jobs import binding
+            from gpu_platform_agent.checkpoint_training import command as checkpoint_command
+
+            result["checkpoint"] = checkpoint
+            for rank, job in enumerate(result["ranks"]):
+                pod = job["spec"]["template"]["spec"]
+                volume: dict = {
+                    "name": "checkpoint",
+                    "persistentVolumeClaim": {
+                        "claimName": self.config["checkpoint_storage"]["ranks"][rank]["claim_name"]
+                    },
+                }
+                mount: dict = {"name": "checkpoint", "mountPath": "/checkpoint"}
+                if checkpoint["mode"] == "restore":
+                    volume["persistentVolumeClaim"]["readOnly"] = True
+                    mount["readOnly"] = True
+                pod["volumes"].append(volume)
+                pod["containers"][0]["volumeMounts"].append(mount)
+                pod["containers"][0]["env"] = [
+                    {
+                        "name": "GPU_PLATFORM_POD_UID",
+                        "valueFrom": {
+                            "fieldRef": {"apiVersion": "v1", "fieldPath": "metadata.uid"}
+                        },
+                    }
+                ]
+                pod["containers"][0]["command"][-1] = checkpoint_command(
+                    {
+                        **checkpoint,
+                        "attempt": attempt,
+                        "rank": rank,
+                        "binding_digest": binding(self.config),
+                        "rendezvous": f"tcp://gp-{attempt}-rdzv.{self.config['namespace']}.svc:29500",
+                    }
+                )
+                del job["metadata"]["annotations"]
+                job["metadata"]["annotations"] = {HASH: digest(job)}
+        return result
 
     def service(self, state, persist):
         manifest = state["manifest"]["service"]

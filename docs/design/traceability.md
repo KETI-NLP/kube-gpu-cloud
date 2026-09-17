@@ -356,3 +356,15 @@ FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한
 | FR-29·31·34·45 / AT-07·17 | [SDK·보고 API/CLI·ETA](group-recovery-reporting-contract.md), [순서/권한/재전송 시험](../../tests/test_progress_reporting.py), 실제 Pod UID에 연결한 합성 로컬 보고 | 실제 학습 Pod hook·전송·ETA 오차 분석·통합 타임라인 |
 | FR-30·32·37·47 / AT-51·55 | 이번 변경은 이 요구의 전체 충족으로 계산하지 않음 | 보고 강제·정지/유휴 정책·통합 로그/artifact·알림·폭주/collector 장애 |
 | FR-15·46 / UR-02 | [실제 50,000GPU-ms/50,000μC 복구 정산](../evidence/ddp-recovery-report-2026-09-17.json), 과거 Unknown 보존 | 일반 원시 구간 정정·물리 소비 ceiling·운영 복원 |
+
+
+## v0.19 checkpoint/restore 부분 증거 — 원본268행 유지
+
+| 요구 묶음 | 구현·검증 증거 | 남은 수용 조건 |
+|---|---|---|
+| FR-24/25/35, AT-33/44/52 | [checkpoint 계약](checkpoint-restore-contract.md), [27개 회귀](../../tests/test_checkpoints.py), [실제 양rank restore](../evidence/checkpoints-cluster-2026-09-17.json): model/optimizer/scheduler/RNG·원자 manifest·새실행 | 임의 모델/데이터·on-demand checkpoint/선점·FSDP/elastic·전원 장애 |
+| FR-02/03/07/14/15, UR-02 | 현재 ACL·revision·단일자식/rollback·18초사용 후42초 재개·별도hold/원장·217,000μC 실제 정산 | lineage 통합조회·독립deadline·물리 지출상한·운영복원 |
+| FR-20/23/26, AT-03/04/08 | AMD64+ARM64 CUDA·rank별RWO mount·저장중exit73→manifest누락거절·PVC/PV/Pod교체 거절 | RWX/다른CSI·node/API partition·late-create/orphan |
+| FR-29/30/31/32 | v2 보고/ETA를 보존하고 v3 checkpoint 실행과 구분 | v3 실제보고·복원baseline/ETA통합·mandatory 정책 |
+
+첫 baseline의 TimedOut 및 지연 원인 미확정을 증거에 유지했다. 고정 프로그램 성공을 범용 checkpoint·자동 선점·전체 요구 충족으로 계산하지 않는다.

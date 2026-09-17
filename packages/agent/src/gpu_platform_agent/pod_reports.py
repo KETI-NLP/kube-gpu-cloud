@@ -52,6 +52,25 @@ def frames(text, attempt, pod_uid, rank):
     return identity, result
 
 
+def validate_pod_source(backend, pod, part, rank, uid):
+    meta = pod["metadata"]
+    spec = pod["spec"]
+    expected = part["manifest"]["spec"]["template"]["spec"]
+    if (
+        meta["uid"] != uid
+        or meta.get("labels", {}).get(LABEL) != part["manifest"]["metadata"]["labels"][LABEL]
+        or meta.get("labels", {}).get(RANK) != str(rank)
+        or not any(
+            o.get("uid") == part["job_uid"]
+            and o.get("kind") == "Job"
+            and o.get("controller") is True
+            for o in meta.get("ownerReferences", [])
+        )
+        or not backend.ranks[rank].valid_pod_spec(expected, spec)
+    ):
+        raise ProtocolError("Pod source identity/spec changed")
+
+
 class Collector:
     def __init__(self, directory, config, api, *, max_bytes=32 * 1024 * 1024):
         self.directory, self.config, self.api = Path(directory), config, api
@@ -111,22 +130,7 @@ class Collector:
             )
 
     def validate_pod(self, pod, part, rank, uid):
-        meta = pod["metadata"]
-        spec = pod["spec"]
-        expected = part["manifest"]["spec"]["template"]["spec"]
-        if (
-            meta["uid"] != uid
-            or meta.get("labels", {}).get(LABEL) != part["manifest"]["metadata"]["labels"][LABEL]
-            or meta.get("labels", {}).get(RANK) != str(rank)
-            or not any(
-                o.get("uid") == part["job_uid"]
-                and o.get("kind") == "Job"
-                and o.get("controller") is True
-                for o in meta.get("ownerReferences", [])
-            )
-            or not self.backend.ranks[rank].valid_pod_spec(expected, spec)
-        ):
-            raise ProtocolError("Pod source identity/spec changed")
+        validate_pod_source(self.backend, pod, part, rank, uid)
 
     def collect(self):
         # Read-only snapshot: never takes the execution journal's writer lock or changes it.

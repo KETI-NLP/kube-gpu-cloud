@@ -10,6 +10,7 @@ from gpu_platform.transport.schemas import Input
 
 class AgentRegistration(Input):
     report_profile: Literal["pod-log-v1"] | None = None
+    checkpoint_profile: Literal["rank-pvc-v1"] | None = None
     id: UUID
     project_id: UUID
     source_id: UUID
@@ -32,6 +33,7 @@ class AgentUpdate(Input):
 
 class AgentView(BaseModel):
     report_profile: Literal["pod-log-v1"] | None = None
+    checkpoint_profile: Literal["rank-pvc-v1"] | None = None
     id: UUID
     project_id: UUID
     source_id: UUID

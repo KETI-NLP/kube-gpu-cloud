@@ -356,6 +356,25 @@ def workload_reports(
         emit(client.reports(workload_id, rank, after_seq, limit))
 
 
+@workload.command("checkpoints")
+def workload_checkpoints(ctx: typer.Context, workload_id: str):
+    with connection(ctx) as client:
+        emit(client.checkpoints(workload_id))
+
+
+@workload.command("resume")
+def workload_resume(
+    ctx: typer.Context,
+    workload_id: str,
+    checkpoint_id: str,
+    revision: Annotated[int, typer.Option()],
+    key: Annotated[str, typer.Option()],
+    reason: str = "resume complete checkpoint",
+):
+    with connection(ctx) as client:
+        emit(client.resume(workload_id, checkpoint_id, revision, key, reason))
+
+
 agent_app = typer.Typer(no_args_is_help=True)
 app.add_typer(agent_app, name="agent")
 
@@ -385,6 +404,8 @@ def agent_register(
             "reason": reason,
             "runtime": identity.get("runtime", "local-simulated"),
         }
+        if identity.get("checkpoint_profile"):
+            values["checkpoint_profile"] = identity["checkpoint_profile"]
         if identity.get("report_profile"):
             values["report_profile"] = identity["report_profile"]
         emit(client.register_agent(values, key))

@@ -18,6 +18,7 @@ from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
+from gpu_platform.transport.checkpoints import register_checkpoints
 from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.recovery import register_recovery
@@ -49,6 +50,7 @@ CAPABILITIES = {
     "report_delivery": False,
     "report_relay": "experimental-local-spool",
     "pod_report_delivery": "experimental-ddp-template-v2-pod-log-tested",
+    "checkpoint_restore": "experimental-ddp-template-v3-rank-pvc-tested",
     "progress_query": True,
     "phase_eta": True,
     "simulated_allocation": True,
@@ -164,15 +166,23 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     def validate_spec(body):
         if body.template.id != (
             UUID(PROFILES[body.kind].template) if body.kind in PROFILES else FAKE_TEMPLATE
-        ) or body.template.version not in ({1, 2} if body.kind == "ddp-smoke" else {1}):
+        ) or body.template.version not in ({1, 2, 3} if body.kind == "ddp-smoke" else {1}):
             raise Problem("UnsupportedTemplate", 422, "등록된 고정 template/pool만 지원합니다.")
         if body.kind == "ddp-smoke" and body.parameters.epochs != 1:
             raise Problem(
                 "UnsupportedDdpProfile", 422, "DDP smoke는 고정 검증 데이터와 step 수만 지원합니다."
             )
+        if (body.checkpoint is not None) != (
+            body.kind == "ddp-smoke" and body.template.version == 3
+        ):
+            raise Problem(
+                "UnsupportedCheckpoint", 422, "checkpoint 선택은 DDP template v3에 필요합니다."
+            )
         if body.reporting.required or body.preemption.checkpoint_required:
             raise Problem(
-                "UnsupportedCapability", 422, "보고/체크포인트 실행은 아직 지원하지 않습니다."
+                "UnsupportedCapability",
+                422,
+                "필수 보고와 선점용 checkpoint는 아직 지원하지 않습니다.",
             )
 
     def encode_cursor(actor, project, row):
@@ -243,7 +253,9 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     def validate(body: Submit, authorization: str | None = Header(default=None)):
         credential = token(authorization)
         validate_spec(body)
-        return run(lambda: service.validate(credential, body.model_dump(mode="json")))
+        return run(
+            lambda: service.validate(credential, body.model_dump(mode="json", exclude_none=True))
+        )
 
     @app.post("/api/v1/workloads", status_code=202, response_model=Accepted)
     def submit(
@@ -255,7 +267,9 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         credential = token(authorization)
         validate_spec(body)
         result = run(
-            lambda: service.submit(credential, body.model_dump(mode="json"), key(idempotency_key))
+            lambda: service.submit(
+                credential, body.model_dump(mode="json", exclude_none=True), key(idempotency_key)
+            )
         )
         return JSONResponse(
             result,
@@ -355,6 +369,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         return JSONResponse(result, headers={"ETag": f'"{result["revision"]}"'})
 
     register_reports(app, service, run, token)
+    register_checkpoints(app, service, run, token, key)
     register_recovery(app, service, run, token, key)
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)

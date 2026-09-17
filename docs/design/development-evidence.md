@@ -1,6 +1,30 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.18. 기반9711d00. 최신 실제 검증은 [실제 Pod 보고 계약](pod-reporting-contract.md)과 [증거 JSON](../evidence/pod-reports-cluster-2026-09-17.json)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+2026-09-17 / v0.19. 기반4bcd68f. 최신 실제 검증은 [checkpoint 계약](checkpoint-restore-contract.md)과 [증거 JSON](../evidence/checkpoints-cluster-2026-09-17.json)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+
+## v0.19 저장소·전체 rank checkpoint·새 실행 복원
+
+- 전체 회귀 **370 passed, 경고2,481.81초**. 이후 추가한 v3 독립 group observer 시험1개도 통과했다(5.14초). 현재 수집 가능한 전체는371개(기존344+checkpoint27)이며, 371개를 한 번에 실행했다는 뜻은 아니다. 최종 capability와 고정 프로그램 변경을 포함한 checkpoint·경계 검사31개도40.30초에 통과했다. 중복 시험 수는 합산하지 않는다.
+- 최초 checkpoint/DDP/group/Pod 묶음은96 passed/1 failed였다. 신규 rollback 시험이 실제 `control.audit` 대신 존재하지 않는 `control.audit_events`를 참조한 fixture 오류를 수정했다. 이후 checkpoint/TLS/경계28개, API/upgrade13개가 통과했고 최종 전체370개에서도 통과했다.
+- migration016·checkpoint module/port/PostgreSQL/UoW·typed API·Python client/CLI·독립 receipt collector·stdlib checkpoint SDK·별도 templatev3를 추가했다. 001~015 checksum과 v1/v2 명세를 보존한다. server→workspace SDK 의존성만 추가했으며 외부 dependency 버전은 변경하지 않았다.
+- checkpoint 시험27개는 immutable shard/manifest·최대크기/path/symlink/교체/누락, 별도 collector의 Pod/PVC/PV pin·journal 불변, 중앙 all-rank pin/receipt/Complete 충돌, 객체 ACL·revision·사용자 credential 거절·감사 실패 rollback, 4동시 resume 중1개 성공, 잔여시간0 거절, 실제 로컬 process crash와 v3 독립 observer의 서명/명세 재구성을 확인한다.
+- 기존 Longhorn CSI를 읽기 전용으로 조사했다. NFS 경고가 있어 RWX를 가정하지 않았다. 시험 전용 StorageClass(replica2)·rank별1Gi RWO PVC2개에서 GPU0 Job4개로 fsync/배타적 공개/새 Pod 재마운트를 확인했다. 기존 StorageClass/호스트 패키지/드라이버는 변경하지 않았다.
+- 첫 실제 baseline은 **TimedOut**으로 끝났다. Pod 두 개의 exit0와 GPU할당 elapsed62초를 기록했지만 당시 학습 로그를 얻지 못해 지연 원인을 확정할 수 없다. 실패를 성공으로 바꾸지 않고122,000GPU-ms/μC·원장2행을 정산했다. 단계별 timing과 bounded 실시간 로그 수집을 추가한 다음, 동일60초 상한에서 새baseline/save/restore를 수행했다. CUDA warmup을 원인으로 단정하지 않는다.
+- 성공한3group은 baseline6step, save2step, derived restore2→6step이다. 실제 model/optimizer momentum/scheduler·Python/CPU/CUDA RNG state를 보존했다. 양rank RNG draw는 정확히 일치하고 model/momentum/lr는1e-6 이내, scheduler step6과 최종 weight 합의가 확인됐다. 원본workload/attempt를 변경하지 않고 새ID를 만들었다. 동일resume key는 같은 자식을 반환했다.
+
+| 실제 실행 | 결과 | GPU-ms/μC | elapsed ms | 초기 hold μC |
+|---|---|---:|---:|---:|
+| 최초 baseline | TimedOut·반환 확인·실패 보존 | 122000 | 62000 | 180000 |
+| 새 baseline6step | Succeeded | 31000 | 16000 | 180000 |
+| save2step | Succeeded·Complete | 34000 | 18000 | 180000 |
+| restore2→6step | Succeeded·42초 한도 | 30000 | 16000 | 144000 |
+
+- 총4group/8 GPU Job·원장8행,217,000GPU-ms=217,000μC, 지급1,000,000 중잔여783,000μC다. 모든holdReleased·provisional/reservation0·대조consistent. 원본18초를 빼 재개42초로 제한했고 새hold는(42+30)초×2GPU×1μC/GPU-ms다. 복원 준비 비용도 포함하며 이전 원장을 바꾸지 않는다.
+- 추가 GPU0 Job4개로 양 shard(각11,805bytes)를 원본 PVC에서 검증·로컬 추출하고, 별도 UUID 경로에서 shard 공개 후 **os._exit(73)**·새Pod의 manifest 누락 거절을 확인했다. 총GPU0 저장소/아티팩트Job8개다. private `.local/checkpoint-v019/artifacts`에 실제 shard/manifest를 보관하고 tracked 증거에는 크기/hash만 담았다.
+- 실행/observer RBAC16검사, GPU/저장소Job16개·Pod16개·groupService4개와 준비17개(PVC2/StorageClass1 포함)를 UID 조건으로 정리했다. PV2개·Longhornvolume2개도 사라졌고, 양SA200→401·로컬cluster token삭제·양GPUcomputeprocess0을 확인했다. 새DB016과 과거7DB 모두중지, 과거DB는 열지 않았다. CPU Unknown250m/256Mi·Open/revision2·과거 원장은 유지한다.
+- ruff152파일·mypy113 source·OpenAPI·원본11 checksum/요구268행/문서 링크·6 wheel을 검증했다. 최종 package source와 성공한 실제3group/6rank의 고정 checkpoint command가 일치한다. `--no-build-isolation`로 재빌드했을 때 개발 venv에 hatchling이 없어 실패했으며, 해당 옵션을 제거한 기존 offline 격리 빌드에서6개 모두 통과했다. dependency 추가 설치는 하지 않았다. 기존 Starlette httpx/AnyIO deprecation 경고2개는 남아 있다.
+
+`checkpoint_restore=experimental-ddp-template-v3-rank-pvc-tested`. 범용학습·추론·강제보고·독립deadline capability는 그대로다. v3는 v2 진행률4frame protocol을 사용하지 않으므로 해당 실행의 실시간 진척/ETA는 미지원이다. 다음 묶음은 G-03d 보고·복원 baseline·lineage 조회 통합이며 [인계](status.md)에 검증 기준을 남긴다. fsync/프로세스 crash 증거를 전원 장애/Longhorn DR 수용으로 확대하지 않는다.
 
 ## v0.18 실제 Pod SDK·별도 collector·단절 복구
 

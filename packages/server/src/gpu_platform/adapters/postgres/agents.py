@@ -20,7 +20,7 @@ class Agents:
 
     def get(self, actor, agent_id):
         row = self.c.execute(
-            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, agent_id),
         ).fetchone()
         if row is None:
@@ -28,7 +28,9 @@ class Agents:
         return row
 
     def register(self, actor, values):
-        if values.get("report_profile") and values["runtime"] != "kubernetes-ddp-experimental":
+        if (values.get("report_profile") or values.get("checkpoint_profile")) and values[
+            "runtime"
+        ] != "kubernetes-ddp-experimental":
             raise Problem("ReportProfileUnavailable", 422, "DDP runtime 전용 보고 profile입니다.")
         project = self.c.execute(
             "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s",
@@ -37,7 +39,7 @@ class Agents:
         if project is None:
             raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
         inserted = self.c.execute(
-            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
             (
                 values["id"],
                 actor.tenant_id,
@@ -48,6 +50,7 @@ class Agents:
                 values["token_digest"],
                 values["runtime"],
                 values.get("report_profile"),
+                values.get("checkpoint_profile"),
             ),
         ).fetchone()
         if not inserted:
@@ -120,6 +123,30 @@ class Agents:
                         "등록 agent가 Pod 보고를 지원하지 않습니다.",
                     )
                 body["payload"] = {**body["payload"], "report_profile": "pod-log-v1"}
+            if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") == 3:
+                if agent["checkpoint_profile"] != "rank-pvc-v1":
+                    raise Problem("CheckpointUnavailable", 409, "checkpoint agent가 필요합니다.")
+                selection = spec["checkpoint"]
+                context = {"mode": selection["mode"]}
+                if selection["mode"] == "restore":
+                    checkpoint = self.c.execute(
+                        "SELECT body FROM control.checkpoints WHERE id=%s AND state='Complete'",
+                        (selection["checkpoint_id"],),
+                    ).fetchone()
+                    lineage = self.c.execute(
+                        "SELECT checkpoint_id FROM control.checkpoint_resumes WHERE workload_id=%s",
+                        (delivery.workload_id,),
+                    ).fetchone()
+                    if (
+                        not checkpoint
+                        or not lineage
+                        or str(lineage["checkpoint_id"]) != selection["checkpoint_id"]
+                    ):
+                        raise Problem(
+                            "CheckpointUnavailable", 409, "승인된 복원 계보가 필요합니다."
+                        )
+                    context["restore"] = checkpoint["body"]["manifest"]
+                body["payload"] = {**body["payload"], "checkpoint": context}
         hashed = digest(body)
         old = self.c.execute(
             "SELECT body_hash FROM control.agent_commands WHERE id=%s", (delivery.command_id,)

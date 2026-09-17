@@ -49,6 +49,18 @@
       "AgentRegistration": {
         "additionalProperties": false,
         "properties": {
+          "checkpoint_profile": {
+            "anyOf": [
+              {
+                "const": "rank-pvc-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Profile"
+          },
           "cluster_uid": {
             "maxLength": 128,
             "minLength": 1,
@@ -151,6 +163,18 @@
           "ack_seq": {
             "title": "Ack Seq",
             "type": "integer"
+          },
+          "checkpoint_profile": {
+            "anyOf": [
+              {
+                "const": "rank-pvc-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Profile"
           },
           "cluster_uid": {
             "title": "Cluster Uid",
@@ -791,6 +815,288 @@
           "issuer_id"
         ],
         "title": "Challenge",
+        "type": "object"
+      },
+      "CheckpointCommit": {
+        "additionalProperties": false,
+        "properties": {
+          "manifest": {
+            "$ref": "#/components/schemas/CheckpointManifest"
+          },
+          "receipts": {
+            "items": {
+              "$ref": "#/components/schemas/Receipt"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Receipts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "manifest",
+          "receipts"
+        ],
+        "title": "CheckpointCommit",
+        "type": "object"
+      },
+      "CheckpointExecution": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "baseline",
+              "save",
+              "restore"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "restore": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckpointManifest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "CheckpointExecution",
+        "type": "object"
+      },
+      "CheckpointManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "binding_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Binding Digest",
+            "type": "string"
+          },
+          "format": {
+            "const": "ddp-linear-momentum-v1",
+            "title": "Format",
+            "type": "string"
+          },
+          "shards": {
+            "items": {
+              "$ref": "#/components/schemas/Shard"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Shards",
+            "type": "array"
+          },
+          "source_attempt": {
+            "format": "uuid",
+            "title": "Source Attempt",
+            "type": "string"
+          },
+          "step": {
+            "const": 2,
+            "title": "Step",
+            "type": "integer"
+          },
+          "world_size": {
+            "const": 2,
+            "title": "World Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "format",
+          "source_attempt",
+          "binding_digest",
+          "step",
+          "world_size",
+          "shards"
+        ],
+        "title": "CheckpointManifest",
+        "type": "object"
+      },
+      "CheckpointPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CheckpointView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "CheckpointPage",
+        "type": "object"
+      },
+      "CheckpointSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "baseline",
+              "save"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "CheckpointSelection",
+        "type": "object"
+      },
+      "CheckpointStorage": {
+        "additionalProperties": false,
+        "properties": {
+          "profile": {
+            "const": "rank-pvc-v1",
+            "title": "Profile",
+            "type": "string"
+          },
+          "ranks": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimBinding"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Ranks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "profile",
+          "ranks"
+        ],
+        "title": "CheckpointStorage",
+        "type": "object"
+      },
+      "CheckpointView": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckpointCommit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "body_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body Hash"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "resumed_workload_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumed Workload Id"
+          },
+          "state": {
+            "enum": [
+              "Requested",
+              "Staging",
+              "Unverified",
+              "Failed",
+              "Complete"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "workload_id": {
+            "format": "uuid",
+            "title": "Workload Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workload_id",
+          "state",
+          "body",
+          "body_hash",
+          "created_at",
+          "completed_at",
+          "resumed_workload_id"
+        ],
+        "title": "CheckpointView",
+        "type": "object"
+      },
+      "ClaimBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_name": {
+            "pattern": "^[a-z0-9][a-z0-9.-]{0,252}$",
+            "title": "Claim Name",
+            "type": "string"
+          },
+          "claim_uid": {
+            "format": "uuid",
+            "title": "Claim Uid",
+            "type": "string"
+          },
+          "volume_name": {
+            "pattern": "^[a-z0-9][a-z0-9.-]{0,252}$",
+            "title": "Volume Name",
+            "type": "string"
+          },
+          "volume_uid": {
+            "format": "uuid",
+            "title": "Volume Uid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_name",
+          "claim_uid",
+          "volume_name",
+          "volume_uid"
+        ],
+        "title": "ClaimBinding",
         "type": "object"
       },
       "Classes": {
@@ -1989,6 +2295,26 @@
       "GroupScope": {
         "additionalProperties": false,
         "properties": {
+          "checkpoint_execution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckpointExecution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checkpoint_storage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckpointStorage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "hold_seconds": {
             "default": 0,
             "enum": [
@@ -3828,6 +4154,34 @@
         "title": "Reason",
         "type": "object"
       },
+      "Receipt": {
+        "additionalProperties": false,
+        "properties": {
+          "manifest_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Manifest Digest",
+            "type": "string"
+          },
+          "pod_uid": {
+            "format": "uuid",
+            "title": "Pod Uid",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rank",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rank",
+          "pod_uid",
+          "manifest_digest"
+        ],
+        "title": "Receipt",
+        "type": "object"
+      },
       "ReceivedReport": {
         "additionalProperties": false,
         "properties": {
@@ -4310,6 +4664,28 @@
         "title": "Result",
         "type": "object"
       },
+      "Resume": {
+        "additionalProperties": false,
+        "properties": {
+          "checkpoint_id": {
+            "format": "uuid",
+            "title": "Checkpoint Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "checkpoint_id",
+          "reason"
+        ],
+        "title": "Resume",
+        "type": "object"
+      },
       "RevocationView": {
         "additionalProperties": false,
         "properties": {
@@ -4331,9 +4707,63 @@
         "title": "RevocationView",
         "type": "object"
       },
+      "Shard": {
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "enum": [
+              "rank-0.bin",
+              "rank-1.bin"
+            ],
+            "title": "File",
+            "type": "string"
+          },
+          "pod_uid": {
+            "format": "uuid",
+            "title": "Pod Uid",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size": {
+            "maximum": 1048576.0,
+            "minimum": 1.0,
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rank",
+          "pod_uid",
+          "file",
+          "size",
+          "sha256"
+        ],
+        "title": "Shard",
+        "type": "object"
+      },
       "Submit": {
         "additionalProperties": false,
         "properties": {
+          "checkpoint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckpointSelection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "kind": {
             "default": "training",
             "enum": [
@@ -4997,6 +5427,82 @@
           }
         },
         "summary": "Update"
+      }
+    },
+    "/api/v1/agents/{agent_id}/checkpoints/{attempt_id}:commit": {
+      "post": {
+        "operationId": "commit_api_v1_agents__agent_id__checkpoints__attempt_id__commit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "attempt_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Attempt Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckpointCommit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckpointView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commit"
       }
     },
     "/api/v1/agents/{agent_id}/commands": {
@@ -8528,6 +9034,62 @@
         "summary": "Workload"
       }
     },
+    "/api/v1/workloads/{workload_id}/checkpoints": {
+      "get": {
+        "operationId": "read_api_v1_workloads__workload_id__checkpoints_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workload_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workload Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckpointPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      }
+    },
     "/api/v1/workloads/{workload_id}/diagnostics": {
       "get": {
         "operationId": "diagnostics_api_v1_workloads__workload_id__diagnostics_get",
@@ -9408,6 +9970,104 @@
           }
         },
         "summary": "Cancel"
+      }
+    },
+    "/api/v1/workloads/{workload_id}:resume": {
+      "post": {
+        "operationId": "resume_api_v1_workloads__workload_id__resume_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workload_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workload Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resume"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resume"
       }
     },
     "/api/v1/workloads:validate": {

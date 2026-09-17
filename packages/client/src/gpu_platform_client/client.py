@@ -342,3 +342,14 @@ class Client:
 
     def register_report_producer(self, agent_id, values):
         return self.request("POST", f"/api/v1/agents/{agent_id}/report-producers", json=values)
+
+    def checkpoints(self, workload_id):
+        return self.request("GET", f"/api/v1/workloads/{workload_id}/checkpoints")
+
+    def resume(self, workload_id, checkpoint_id, revision, key, reason):
+        return self.request(
+            "POST",
+            f"/api/v1/workloads/{workload_id}:resume",
+            json={"checkpoint_id": str(checkpoint_id), "reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )

@@ -148,7 +148,7 @@ def test_cursor_bound_to_principal_project_and_tamper(h, submit):
 
 def test_migration_checksum_rollback_and_tenant_fk(h):
     migrate(h.dsn)
-    assert query(h, "SELECT count(*) AS n FROM public.schema_migrations")[0]["n"] == 15
+    assert query(h, "SELECT count(*) AS n FROM public.schema_migrations")[0]["n"] == 16
     with pytest.raises(RuntimeError):
         with h.db.uow() as u:
             a = u.identity.authenticate(__import__("hashlib").sha256(h.token.encode()).hexdigest())

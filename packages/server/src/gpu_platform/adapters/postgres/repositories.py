@@ -27,7 +27,7 @@ class Workloads:
 
     def get(self, actor, workload_id, lock=False):
         row = self.c.execute(
-            "SELECT w.*, a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason,a.credit_wait_detail FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.id=%s AND w.tenant_id=%s ORDER BY a.ordinal DESC LIMIT 1"
+            "SELECT w.*,(SELECT state FROM control.checkpoints c WHERE c.workload_id=w.id) AS checkpoint_state, a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason,a.credit_wait_detail FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.id=%s AND w.tenant_id=%s ORDER BY a.ordinal DESC LIMIT 1"
             + (" FOR UPDATE OF w" if lock else ""),
             (workload_id, actor.tenant_id),
         ).fetchone()
@@ -38,7 +38,20 @@ class Workloads:
     @staticmethod
     def view(row):
         row.setdefault("execution_mode", "fake")
-        row["artifact_state"] = "NotRequired"
+        checkpoint = row.pop("checkpoint_state", None)
+        row["artifact_state"] = (
+            "Complete"
+            if checkpoint == "Complete"
+            else "Failed"
+            if checkpoint and row["phase"] == "Finished" and row["outcome"] != "Succeeded"
+            else "Unverified"
+            if checkpoint and row["phase"] == "Finished"
+            else "Staging"
+            if checkpoint and row["phase"] == "Running"
+            else "Requested"
+            if checkpoint
+            else "NotRequired"
+        )
         row["settlement"] = (
             "Final"
             if row["release_state"] == "ReleaseVerified"
@@ -51,7 +64,7 @@ class Workloads:
 
     def list(self, actor, project_id, limit, after):
         rows = self.c.execute(
-            "SELECT w.*,a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason,a.credit_wait_detail "
+            "SELECT w.*,(SELECT state FROM control.checkpoints c WHERE c.workload_id=w.id) AS checkpoint_state,a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason,a.credit_wait_detail "
             "FROM control.workloads w JOIN LATERAL "
             "(SELECT * FROM control.attempts WHERE workload_id=w.id ORDER BY ordinal DESC LIMIT 1) a ON true "
             "WHERE w.tenant_id=%s AND w.project_id=%s"

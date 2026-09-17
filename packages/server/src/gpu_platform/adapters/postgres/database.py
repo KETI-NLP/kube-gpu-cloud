@@ -12,6 +12,7 @@ from psycopg_pool import ConnectionPool
 
 from gpu_platform.adapters.postgres.accounting import Accounting
 from gpu_platform.adapters.postgres.agents import Agents
+from gpu_platform.adapters.postgres.checkpoints import Checkpoints
 from gpu_platform.adapters.postgres.credit_corrections import CreditCorrections
 from gpu_platform.adapters.postgres.credit_execution import CreditExecution
 from gpu_platform.adapters.postgres.credit_management import CreditManagement
@@ -84,6 +85,7 @@ class PgUnitOfWork:
         self.investigations = Investigations(self.conn)
         self.recovery = Recovery(self.conn)
         self.reports = Reports(self.conn)
+        self.checkpoints = Checkpoints(self.conn)
         return self
 
     def commit(self):

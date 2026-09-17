@@ -131,6 +131,10 @@ class CpuJournal(Journal):
                             ):
                                 raise ProtocolError("unsupported reporting profile")
                             extra["reporting"] = True
+                        if grant.get("checkpoint"):
+                            if self.identity.get("checkpoint_profile") != "rank-pvc-v1":
+                                raise ProtocolError("unsupported checkpoint profile")
+                            extra["checkpoint"] = grant["checkpoint"]
                         state["manifest"] = self.jobs.manifest(
                             attempt,
                             grant["resources"],

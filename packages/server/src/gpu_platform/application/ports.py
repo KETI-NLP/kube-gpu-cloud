@@ -3,6 +3,7 @@ from typing import Protocol
 from gpu_platform.domain.models import Delivery, RuntimeResult
 from gpu_platform.modules.accounting.ports import AccountingRepository
 from gpu_platform.modules.agents.ports import AgentRepository
+from gpu_platform.modules.checkpoints.ports import CheckpointRepository
 from gpu_platform.modules.credits.ports import (
     CreditCorrectionsRepository,
     CreditExecutionRepository,
@@ -20,6 +21,7 @@ from gpu_platform.modules.workloads.ports import WorkloadRepository
 
 
 class UnitOfWork(Protocol):
+    checkpoints: CheckpointRepository
     identity: IdentityRepository
     workloads: WorkloadRepository
     operations: OperationsRepository

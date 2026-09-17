@@ -1,6 +1,6 @@
-# 전체 개발·테스트 진행 현황 — v0.18
+# 전체 개발·테스트 진행 현황 — v0.19
 
-2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 범용 학습·checkpoint·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
+2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원도 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
 전체268행 요구사항은 기능·비기능·수용 시험·설계 검토를 함께 포함하고 가중치도 없다. 같은 기능을 여러 행에서 다루므로 테스트 수나 문서 행 수로 전체 완료율을 계산하면 중복된다. 확정한 전체 퍼센트 대신 아래 실제 기능/증거와 남은 gate를 사용한다. 모의 runtime 통과를 실제 GPU 통과로 계산하지 않는다.
 
@@ -12,8 +12,8 @@
 | 자원 quota·시간·회계 | 계층 GPU/CPU/RAM quota,50동시승인, allocation 원장·월 경계, Unknown 보존, 조사 API, 독립 서명 증거·별도 승인 복구, 읽기 전용 회계 대조 | 독립 deadline·강제 반환·운영 정정·실제 GPU 물리 증거 | 부분 구현 |
 | 실제 CPU 실행 | 지정 cluster에서5 Job 시험; 정상 완료·취소·create 응답 유실 회복; 시험 자원 정리 | node/API 단절·격리망 강제·image 실패·전체 장애 gate | 제한된 실제 검증 |
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
-| 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; CUDA·Credit 대조·정리 | 범용 template/데이터·checkpoint·gang/partition | 고정2-node DDP 실제 검증 통과 |
-| report·ETA·checkpoint | 실제 Pod SDK hook·UID 고정 로그 수집·별도 내구 spool, API 단절/수집기 강제 종료 재전송·철회·API/CLI·phase ETA/null | mandatory 보고·누락 정책·ETA 오차 검증·완전 checkpoint/restore | 고정 template v2 실제 전송 검증 통과 |
+| 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; CUDA·Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
+| report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v3 두 rank model/optimizer/scheduler/RNG 저장·별도 실행 복원 | mandatory 보고·누락 정책·ETA 오차 검증·v3 보고 통합 | v2 실제 전송과 v3 checkpoint/restore 각각 통과 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
 | 사용자 kubeconfig | AccessLease/gateway·권한·만료/회수 설계 | 제한 credential 발급·API/CLI·우회 방지/실제 권한 검증 | 미구현 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
@@ -22,6 +22,12 @@
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
 ## 검증 수준
+
+v0.19의 [checkpoint 계약](checkpoint-restore-contract.md)과 [실제 증거](../evidence/checkpoints-cluster-2026-09-17.json)를 추가했다. 전체370개 회귀와 이후 추가한 독립 관찰1개가 통과했다. 기존344개+checkpoint27개로 현재371개가 수집되며, 겹치는 재검사를 합산하지 않는다.
+
+실제4 group/8 GPU Job 중 첫 baseline은 TimedOut으로 보존했다. 후속 baseline6step→save2step→restore4step의 양 rank RNG는 정확히 같고 model/momentum/lr는 오차1e-6 이내다. 원본18초 사용 뒤 재개42초 한도·새hold144,000μC를 확인했다. 실패 포함217,000GPU-ms=217,000μC, 잔여783,000μC다. 저장소/아티팩트 GPU0 Job8개도 실행했고, 저장 중exit73 뒤 manifest 없는 복원을 거절했다. PVC/PV/StorageClass 포함17개 준비 자원·모든 시험Job/Pod/Service를 정리했다. 양SA200→401·GPUprocess0·여덟DB중지를 확인했다. 과거7DB는 열지 않았다.
+
+아래 v0.18과 이전 결과는 별도 이력이며 잔액을 합치지 않는다.
 
 v0.18의 [실제 Pod 보고 계약](pod-reporting-contract.md)과 [개발 증거](development-evidence.md)에 최종 시험 수·정적 검사·패키징 결과를 기록한다. 원본11 checksum·요구268행을 보존하며 시험 수를 기능 완료율로 바꾸지 않는다.
 
@@ -33,6 +39,6 @@ v0.17의 [이전 증거](../evidence/ddp-recovery-report-2026-09-17.json)는 전
 
 ## 다음 우선순위
 
-다음 연결 묶음은 G-03c 저장소 실측·모든 checkpoint shard의 commit·model/optimizer/step/RNG restore·새 attempt/Credit 귀속이다. 이후 G-02c node/API partition·독립 deadline과 mandatory 보고 정책을 검증한다. 상세 경계와 종료 기준은 [v0.18 계약](pod-reporting-contract.md)을 따른다.
+다음 연결 묶음은 G-03d checkpoint 실행의 실제 Pod 보고·복원 baseline·lineage 조회·ETA를 새 template 버전으로 통합하는 것이다. 기준/저장/재개와 수집기 단절을 한 여정으로 검증한다. 이후 G-02c node/API partition·독립 deadline, on-demand checkpoint/선점과 mandatory 보고 정책을 확장한다. 종료 기준은 [현재 인계](status.md)를 따른다.
 
 추론·사용자 제한 kubeconfig·OIDC/배포·운영 부하는 미완료다. 전체 요구는 [추적표](traceability.md)268행이며 전체 개발 완료 퍼센트는 확정하지 않는다.

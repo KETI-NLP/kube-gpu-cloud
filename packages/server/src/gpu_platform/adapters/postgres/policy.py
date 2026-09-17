@@ -59,7 +59,7 @@ class Policy:
 
     def validate(self, actor, project_id, spec):
         agent = self.c.execute(
-            "SELECT disabled,runtime,report_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            "SELECT disabled,runtime,report_profile,checkpoint_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
             (actor.tenant_id, project_id),
         ).fetchone()
         if agent and agent["disabled"]:
@@ -77,6 +77,19 @@ class Policy:
         ):
             raise Problem(
                 "ReportProfileUnavailable", 422, "Pod 보고를 지원하는 agent 등록이 필요합니다."
+            )
+        checkpoint = spec.get("checkpoint")
+        v3 = spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") == 3
+        if bool(checkpoint) != v3 or (
+            v3
+            and (
+                not agent
+                or agent["checkpoint_profile"] != "rank-pvc-v1"
+                or checkpoint.get("mode") not in {"baseline", "save", "restore"}
+            )
+        ):
+            raise Problem(
+                "CheckpointUnavailable", 422, "고정 checkpoint v3와 지원 agent가 필요합니다."
             )
         resource = spec.get("resources", {})
         if profile:

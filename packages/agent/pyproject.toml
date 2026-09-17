@@ -9,6 +9,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["gpu-platform-evidence", "gpu-platform-training-sdk"]
 
 [project.scripts]
+gpu-platform-checkpoints = "gpu_platform_agent.checkpoint_collector:main"
 gpu-platform-pod-reports = "gpu_platform_agent.pod_reports:main"
 gpu-platform-report-relay = "gpu_platform_agent.report_relay:main"
 gpu-platform-observer = "gpu_platform_agent.recovery_observer:main"

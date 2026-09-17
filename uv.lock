@@ -215,6 +215,7 @@ source = { editable = "packages/server" }
 dependencies = [
     { name = "fastapi" },
     { name = "gpu-platform-evidence" },
+    { name = "gpu-platform-training-sdk" },
     { name = "psycopg", extra = ["binary", "pool"] },
     { name = "pydantic" },
     { name = "uvicorn" },
@@ -224,6 +225,7 @@ dependencies = [
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115,<1" },
     { name = "gpu-platform-evidence", editable = "packages/evidence" },
+    { name = "gpu-platform-training-sdk", editable = "packages/training-sdk" },
     { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.3,<4" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "uvicorn", specifier = ">=0.34,<1" },

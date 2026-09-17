@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 15
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 16
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -176,7 +176,7 @@ def test_populated_v017_report_history_survives_v018_migration(postgres):
             assert c.execute("SELECT report_profile FROM control.agents").fetchone() == (None,)
             assert c.execute("SELECT * FROM control.progress_reports").fetchall() == history
             assert c.execute("SELECT count(*) FROM control.report_revocations").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (15,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (16,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

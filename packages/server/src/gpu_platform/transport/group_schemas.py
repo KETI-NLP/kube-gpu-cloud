@@ -5,6 +5,7 @@ from uuid import UUID
 
 from pydantic import Field, model_validator
 
+from gpu_platform.transport.checkpoint_schemas import CheckpointExecution, CheckpointStorage
 from gpu_platform.transport.schemas import Input
 
 
@@ -16,6 +17,8 @@ class RankScope(Input):
 
 
 class GroupScope(Input):
+    checkpoint_storage: CheckpointStorage | None = None
+    checkpoint_execution: CheckpointExecution | None = None
     report_profile: Literal["pod-log-v1"] | None = None
     namespace_uid: UUID
     ranks: list[RankScope] = Field(min_length=2, max_length=2)
