@@ -356,6 +356,12 @@ def workload_reports(
         emit(client.reports(workload_id, rank, after_seq, limit))
 
 
+@workload.command("lineage")
+def workload_lineage(ctx: typer.Context, workload_id: str):
+    with connection(ctx) as client:
+        emit(client.lineage(workload_id))
+
+
 @workload.command("checkpoints")
 def workload_checkpoints(ctx: typer.Context, workload_id: str):
     with connection(ctx) as client:

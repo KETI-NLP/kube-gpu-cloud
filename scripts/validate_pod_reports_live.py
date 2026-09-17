@@ -67,7 +67,11 @@ class ReportingRun(DdpRun):
             text=True,
             timeout=40,
         )
-        assert result.returncode == expected, (result.returncode, result.stderr, result.stdout)
+        assert result.returncode in ({0, 2} if expected is None else {expected}), (
+            result.returncode,
+            result.stderr,
+            result.stdout,
+        )
         snapshot = json.loads(result.stdout)
         self.report_checks["snapshots"].append(snapshot)
         return snapshot
@@ -76,8 +80,16 @@ class ReportingRun(DdpRun):
         result = super().agent(crash, attempt)
         if attempt:
             return result
+        self.report_cycle()
+        return result
+
+    def report_items(self, snapshot):
+        excluded = getattr(self, "excluded_report_attempts", set())
+        return [r for r in snapshot["items"] if r["attempt_id"] not in excluded]
+
+    def report_cycle(self):
         snapshot = self.collect_process()
-        active = [r for r in snapshot["items"] if not r["complete"]]
+        active = [r for r in self.report_items(snapshot) if not r["complete"]]
         if self.outage and not self.injected and any(r["collected_seq"] >= 1 for r in active):
             self.injected = True
             # Stop only this harness's API/worker; Pods and separate collector keep running.
@@ -88,8 +100,10 @@ class ReportingRun(DdpRun):
             for _ in range(4):
                 time.sleep(2)
                 offline = self.collect_process(expected=2)
-            assert any(r["pending"] for r in offline["items"])
-            self.report_checks["offline_pending"] = sum(r["pending"] for r in offline["items"])
+            assert any(r["pending"] for r in self.report_items(offline))
+            self.report_checks["offline_pending"] = sum(
+                r["pending"] for r in self.report_items(offline)
+            )
             server = self.start("api")
             deadline = time.monotonic() + 15
             while True:
@@ -118,7 +132,7 @@ class ReportingRun(DdpRun):
             assert child.returncode == 73, child.stderr
             self.report_checks["crash_after_central_commit_exit"] = child.returncode
             snapshot = self.collect_process()
-        for aid in {r["attempt_id"] for r in snapshot["items"]}:
+        for aid in {r["attempt_id"] for r in self.report_items(snapshot)}:
             with psycopg.connect(self.db.dsn) as c:
                 wid = str(
                     c.execute(
@@ -128,7 +142,6 @@ class ReportingRun(DdpRun):
             self.report_checks["progress"].append(
                 self.cli("workload", "progress", wid, actor="alice")
             )
-        return result
 
     def finish_cleanup(self, record, output):
         snapshot = self.collect_process()

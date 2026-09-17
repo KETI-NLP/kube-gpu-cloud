@@ -9,7 +9,9 @@ from gpu_platform.transport.schemas import Input
 
 
 class Producer(Input):
-    source: Literal["local-spool", "kubernetes-pod-log-v1"] = "local-spool"
+    source: Literal["local-spool", "kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"] = (
+        "local-spool"
+    )
     id: UUID
     attempt_id: UUID
     epoch: int = Field(strict=True, ge=1, le=2**63 - 1)
@@ -43,7 +45,7 @@ class ProgressReport(Input):
 class CollectionStatus(Input):
     seq: int = Field(strict=True, ge=1, le=2**63 - 1)
     state: Literal["Healthy", "LogsUnavailable", "InvalidEvidence", "CapacityExceeded", "Complete"]
-    collected_seq: int = Field(strict=True, ge=0, le=4)
+    collected_seq: int = Field(strict=True, ge=0, le=7)
 
 
 class CollectionView(Input):
@@ -62,7 +64,7 @@ class RevocationView(Input):
 
 
 class ProducerView(Input):
-    source: Literal["local-spool", "kubernetes-pod-log-v1"]
+    source: Literal["local-spool", "kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"]
     id: UUID
     attempt_id: UUID
     rank: int
@@ -89,7 +91,7 @@ class ReportPage(Input):
 
 class EtaView(Input):
     seconds: int | None
-    scope: Literal["phase"]
+    scope: Literal["phase", "execution-stage"]
     method: Literal["positive-window-v1"]
     reason: str
     window_samples: int
@@ -100,11 +102,23 @@ class RankProgress(Input):
     producer_id: UUID | None
     latest: ReceivedReport | None
     health: Literal["disabled", "expired", "revoked", "missing", "stale", "fresh"]
-    source: Literal["local-spool", "kubernetes-pod-log-v1"] | None = None
+    source: (
+        Literal["local-spool", "kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"] | None
+    ) = None
     collection: CollectionView | None = None
 
 
+class ExecutionProgress(Input):
+    baseline_step: int
+    stage_end_step: int
+    total_steps: int
+    completed_this_attempt: int | None
+    remaining_steps: int | None
+    stage_complete: bool
+
+
 class ProgressView(Input):
+    execution_progress: ExecutionProgress | None = None
     workload_id: UUID
     attempt_id: UUID
     as_of: AwareDatetime

@@ -116,16 +116,25 @@ class Agents:
                 "SELECT spec FROM control.workloads WHERE id=%s", (delivery.workload_id,)
             ).fetchone()["spec"]
             if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") == 2:
-                if agent["report_profile"] != "pod-log-v1":
+                if agent["report_profile"] not in {"pod-log-v1", "pod-log-v2"}:
                     raise Problem(
                         "ReportProfileUnavailable",
                         409,
                         "등록 agent가 Pod 보고를 지원하지 않습니다.",
                     )
                 body["payload"] = {**body["payload"], "report_profile": "pod-log-v1"}
-            if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") == 3:
+            if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {
+                3,
+                4,
+            }:
                 if agent["checkpoint_profile"] != "rank-pvc-v1":
                     raise Problem("CheckpointUnavailable", 409, "checkpoint agent가 필요합니다.")
+                if spec["template"]["version"] == 4:
+                    if agent["report_profile"] != "pod-log-v2":
+                        raise Problem(
+                            "ReportProfileUnavailable", 409, "checkpoint 보고 agent가 필요합니다."
+                        )
+                    body["payload"] = {**body["payload"], "report_profile": "pod-log-v2"}
                 selection = spec["checkpoint"]
                 context = {"mode": selection["mode"]}
                 if selection["mode"] == "restore":

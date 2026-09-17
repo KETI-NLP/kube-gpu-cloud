@@ -368,3 +368,16 @@ FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한
 | FR-29/30/31/32 | v2 보고/ETA를 보존하고 v3 checkpoint 실행과 구분 | v3 실제보고·복원baseline/ETA통합·mandatory 정책 |
 
 첫 baseline의 TimedOut 및 지연 원인 미확정을 증거에 유지했다. 고정 프로그램 성공을 범용 checkpoint·자동 선점·전체 요구 충족으로 계산하지 않는다.
+
+
+## v0.20 연속 구현·검증 연결
+
+| 요구 묶음 | 추가한 부분 증거 | 남은 수용 조건 |
+|---|---|---|
+| FR-24/25/29/31/34/35, AT-07/13/33 | [checkpoint 보고·계보 계약](checkpoint-reporting-contract.md), [새 회귀](../../tests/test_checkpoint_reporting.py): v4 baseline0/restore2·단계 끝·수행량·ETA·부모/자식 API/CLI | 임의 모델/학습 단계·ETA 오차 수용·on-demand checkpoint/선점 |
+| FR-07/14/15/46, UR-02 | 단일 statement snapshot의 계보·원래 시간 한도·원시 usage/Charge posting/hold 합계, 읽기 권한·회계 불변·Unknown 유지 | 일반 정정 배분·장기 lineage·독립 deadline·물리 spending ceiling |
+| FR-26/30/32, AT-08/17/51 | collector 단절/ACK 유실·재시작·스키마 전환 중단 회복, 중앙 contract 고정·실행 agent와 수집기 독립 프로세스 | node/API 네트워크 partition·mandatory 보고·운영 retention/GC |
+
+원본268행과 전체 수용 판정은 유지한다. 실제 성공·실패·시험 도구 수정·정리는 [개발 증거](development-evidence.md)에 별도로 기록한다. 사용자의 최신 지침에 따라 테스트 통과 후 다음 의존 작업으로 연속 진행하며 기능마다 재승인을 요청하지 않는다.
+
+v0.20 실제 통합 수용은 **미완료**다. [실패 포함 실측](../evidence/checkpoint-reports-cluster-2026-09-17.json)의 baseline/save 성공·55건보고·복원수치일치와 플랫폼 TimedOut/DNS지연을 구분한다. 다음 수용 조건에 GPU0 DNS/Endpoint 시점 진단과 독립daemon+collector outage 전체 재검증을 추가한다.

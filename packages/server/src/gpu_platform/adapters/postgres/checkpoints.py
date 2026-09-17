@@ -109,3 +109,8 @@ class Checkpoints:
             "INSERT INTO control.checkpoint_resumes(checkpoint_id,workload_id,attempt_id,parent_workload_id,baseline_step,remaining_ms) VALUES (%s,%s,%s,%s,2,%s)",
             (checkpoint["id"], workload, attempt, parent["id"], remaining),
         )
+
+    def lineage(self, actor, workload):
+        from gpu_platform.adapters.postgres.lineage import lineage
+
+        return lineage(self.c, actor, workload)

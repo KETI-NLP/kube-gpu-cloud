@@ -125,12 +125,15 @@ class CpuJournal(Journal):
                         state["deadline_ms"] = self.clock() + grant["remaining_ms"]
                         extra = {}
                         if grant.get("report_profile"):
-                            if (
-                                grant["report_profile"] != "pod-log-v1"
-                                or self.identity.get("report_profile") != "pod-log-v1"
-                            ):
+                            if grant["report_profile"] not in {
+                                "pod-log-v1",
+                                "pod-log-v2",
+                            } or self.identity.get("report_profile") not in {
+                                grant["report_profile"],
+                                "pod-log-v2",
+                            }:
                                 raise ProtocolError("unsupported reporting profile")
-                            extra["reporting"] = True
+                            extra["reporting"] = grant["report_profile"]
                         if grant.get("checkpoint"):
                             if self.identity.get("checkpoint_profile") != "rank-pvc-v1":
                                 raise ProtocolError("unsupported checkpoint profile")

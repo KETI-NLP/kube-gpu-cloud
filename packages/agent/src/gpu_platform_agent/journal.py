@@ -59,7 +59,7 @@ def initialize(directory: Path, backend="local-simulated"):
         raise ProtocolError("initialization requires an empty directory")
     identity = {"agent_id": str(uuid4()), "source_id": str(uuid4()), "runtime": backend}
     if backend == "kubernetes-ddp-experimental":
-        identity["report_profile"] = "pod-log-v1"
+        identity["report_profile"] = "pod-log-v2"
         identity["checkpoint_profile"] = "rank-pvc-v1"
     for name, value in [
         ("identity.json", canonical(identity)),

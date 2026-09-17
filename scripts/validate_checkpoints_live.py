@@ -22,11 +22,13 @@ def results(text):
 
 
 class CheckpointRun(DdpRun):
+    spec_path = ROOT / "examples/ddp-checkpoint-workload.json"
+
     def stage(self, name, submitted=None):
         output = self.here / (self.label + name + "-result.json")
         assert not output.exists(), "completed or partial evidence must not be overwritten"
         if submitted is None:
-            spec = json.loads((ROOT / "examples/ddp-checkpoint-workload.json").read_text())
+            spec = json.loads(self.spec_path.read_text())
             spec["checkpoint"]["mode"] = name
             file = self.here / (name + "-workload.json")
             save(file, spec)

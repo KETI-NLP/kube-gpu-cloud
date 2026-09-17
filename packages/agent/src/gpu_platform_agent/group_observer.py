@@ -28,7 +28,7 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
         "hold_seconds": config.values.get("hold_seconds", 0),
     }
     if group["scope"].get("report_profile"):
-        scope["report_profile"] = "pod-log-v1"
+        scope["report_profile"] = group["scope"]["report_profile"]
     if group["scope"].get("checkpoint_execution"):
         scope["checkpoint_execution"] = group["scope"]["checkpoint_execution"]
         scope["checkpoint_storage"] = config.values.get("checkpoint_storage")
@@ -42,7 +42,7 @@ def collect_group(api, config, challenge, private_key, clock=lambda: time.time_n
         body["attempt_id"],
         body["resources"],
         max(1, math.ceil(body["remaining_ms"] / 1000)),
-        reporting=bool(scope.get("report_profile")),
+        reporting=scope.get("report_profile", False),
         checkpoint=scope.get("checkpoint_execution"),
     )
     # Reuse the strict single-rank observer by injecting the fixed DDP rank manifest.

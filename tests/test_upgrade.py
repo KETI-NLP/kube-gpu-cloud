@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 16
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 17
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -119,7 +119,8 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
 
 
-def test_populated_v017_report_history_survives_v018_migration(postgres):
+@pytest.mark.parametrize("source_schema", [14, 16])
+def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, source_schema):
     name = "report_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
         c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
@@ -133,7 +134,7 @@ def test_populated_v017_report_history_survives_v018_migration(postgres):
                 files("gpu_platform.adapters.postgres").joinpath("migrations").iterdir(),
                 key=lambda p: p.name,
             ):
-                if p.name.endswith(".sql") and p.name < "015":
+                if p.name.endswith(".sql") and int(p.name[:3]) <= source_schema:
                     body = p.read_text()
                     c.execute(body)
                     c.execute(
@@ -163,6 +164,12 @@ def test_populated_v017_report_history_survives_v018_migration(postgres):
                 "INSERT INTO control.progress_reports(producer_id,seq,body,body_hash) VALUES (%s,1,'{\"preserved\":true}','original-hash')",
                 (producer,),
             )
+            if source_schema == 16:
+                c.execute(
+                    "INSERT INTO control.checkpoints(id,workload_id,state,body,body_hash,completed_at) VALUES (%s,%s,'Complete','{}','original-checkpoint-hash',clock_timestamp())",
+                    (aid, wid),
+                )
+                checkpoint_before = c.execute("SELECT * FROM control.checkpoints").fetchall()
             before = c.execute("SELECT row_to_json(p) FROM control.report_producers p").fetchone()[
                 0
             ]
@@ -171,12 +178,16 @@ def test_populated_v017_report_history_survives_v018_migration(postgres):
         migrate(dsn)
         with psycopg.connect(dsn) as c:
             after = c.execute("SELECT row_to_json(p) FROM control.report_producers p").fetchone()[0]
+            if source_schema == 16:
+                assert (
+                    c.execute("SELECT * FROM control.checkpoints").fetchall() == checkpoint_before
+                )
             assert {k: after[k] for k in before} == before
             assert after["source"] == "local-spool" and after["not_before"] is None
             assert c.execute("SELECT report_profile FROM control.agents").fetchone() == (None,)
             assert c.execute("SELECT * FROM control.progress_reports").fetchall() == history
             assert c.execute("SELECT count(*) FROM control.report_revocations").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (16,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (17,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

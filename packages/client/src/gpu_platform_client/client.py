@@ -343,6 +343,9 @@ class Client:
     def register_report_producer(self, agent_id, values):
         return self.request("POST", f"/api/v1/agents/{agent_id}/report-producers", json=values)
 
+    def lineage(self, workload_id):
+        return self.request("GET", f"/api/v1/workloads/{workload_id}/lineage")
+
     def checkpoints(self, workload_id):
         return self.request("GET", f"/api/v1/workloads/{workload_id}/checkpoints")
 

@@ -51,6 +51,8 @@ CAPABILITIES = {
     "report_relay": "experimental-local-spool",
     "pod_report_delivery": "experimental-ddp-template-v2-pod-log-tested",
     "checkpoint_restore": "experimental-ddp-template-v3-rank-pvc-tested",
+    "checkpoint_reporting": "experimental-ddp-template-v4-live-acceptance-pending",
+    "lineage_query": True,
     "progress_query": True,
     "phase_eta": True,
     "simulated_allocation": True,
@@ -166,17 +168,17 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     def validate_spec(body):
         if body.template.id != (
             UUID(PROFILES[body.kind].template) if body.kind in PROFILES else FAKE_TEMPLATE
-        ) or body.template.version not in ({1, 2, 3} if body.kind == "ddp-smoke" else {1}):
+        ) or body.template.version not in ({1, 2, 3, 4} if body.kind == "ddp-smoke" else {1}):
             raise Problem("UnsupportedTemplate", 422, "등록된 고정 template/pool만 지원합니다.")
         if body.kind == "ddp-smoke" and body.parameters.epochs != 1:
             raise Problem(
                 "UnsupportedDdpProfile", 422, "DDP smoke는 고정 검증 데이터와 step 수만 지원합니다."
             )
         if (body.checkpoint is not None) != (
-            body.kind == "ddp-smoke" and body.template.version == 3
+            body.kind == "ddp-smoke" and body.template.version in {3, 4}
         ):
             raise Problem(
-                "UnsupportedCheckpoint", 422, "checkpoint 선택은 DDP template v3에 필요합니다."
+                "UnsupportedCheckpoint", 422, "checkpoint 선택은 DDP template v3/v4에 필요합니다."
             )
         if body.reporting.required or body.preemption.checkpoint_required:
             raise Problem(

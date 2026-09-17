@@ -73,13 +73,21 @@ class Policy:
         if (
             spec.get("kind") == "ddp-smoke"
             and spec.get("template", {}).get("version") == 2
-            and (not agent or agent["report_profile"] != "pod-log-v1")
+            and (not agent or agent["report_profile"] not in {"pod-log-v1", "pod-log-v2"})
         ):
             raise Problem(
                 "ReportProfileUnavailable", 422, "Pod 보고를 지원하는 agent 등록이 필요합니다."
             )
+        if (
+            spec.get("kind") == "ddp-smoke"
+            and spec.get("template", {}).get("version") == 4
+            and (not agent or agent["report_profile"] != "pod-log-v2")
+        ):
+            raise Problem(
+                "ReportProfileUnavailable", 422, "checkpoint 보고 지원 agent가 필요합니다."
+            )
         checkpoint = spec.get("checkpoint")
-        v3 = spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") == 3
+        v3 = spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {3, 4}
         if bool(checkpoint) != v3 or (
             v3
             and (
@@ -89,7 +97,7 @@ class Policy:
             )
         ):
             raise Problem(
-                "CheckpointUnavailable", 422, "고정 checkpoint v3와 지원 agent가 필요합니다."
+                "CheckpointUnavailable", 422, "고정 checkpoint v3/v4와 지원 agent가 필요합니다."
             )
         resource = spec.get("resources", {})
         if profile:

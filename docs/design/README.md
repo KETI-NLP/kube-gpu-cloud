@@ -1,9 +1,10 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.19
+# 공용 GPU 플랫폼 상세 설계 — v0.20
 
-2026-09-17. 최신 단계는 [v0.19 전체 rank checkpoint·새 실행 복원](checkpoint-restore-contract.md)이다. 앞선 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)을 보존한다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
+2026-09-17. v4 코드/회귀는 통과했고 실제 통합 수용은 미완료다. 최신 단계는 [v0.20 checkpoint 보고·재개 진행률·계보 조회](checkpoint-reporting-contract.md)다. 앞선 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)을 보존한다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.20 checkpoint 보고·계보](checkpoint-reporting-contract.md) | 실제 SDK 보고·복원 기준점·단계 ETA·원자 조회·수집기 장애 복구 |
 | [v0.19 checkpoint·복원](checkpoint-restore-contract.md) | rank별 PVC·완전 checkpoint·API/CLI·잔여 시간·Credit·실제 저장소 장애 시험 |
 | [v0.16 멀티노드 학습](multinode-training-contract.md) | 혼합 아키텍처2-rank DDP·전체 반환·부분 실패·Credit·환경/검증 기준 |
 | [전체 개발 현황](development-progress.md) | 기능별 실제 구현·검증·미완료, 전체 완료율을 임의 환산하지 않음 |

@@ -5,6 +5,7 @@ from uuid import UUID
 from gpu_platform_sdk.checkpoint_v1 import validate_manifest
 from pydantic import Field, model_validator
 
+from gpu_platform.transport.reports import ProgressReport
 from gpu_platform.transport.schemas import Input
 
 
@@ -76,3 +77,62 @@ class CheckpointPage(Input):
 class Resume(Input):
     checkpoint_id: UUID
     reason: str = Field(min_length=1, max_length=500)
+
+
+class LineageTime(Input):
+    limit_ms: int
+    consumed_ms: int
+    remaining_ms: int
+    provisional: bool
+
+
+class LineageUsage(Input):
+    gpu_ms: str
+    cpu_millicore_ms: str
+    memory_byte_ms: str
+
+
+class LineageHold(Input):
+    state: Literal["Held", "Consuming", "Unknown", "Released"]
+    initial_microcredits: str
+    unconsumed_microcredits: str
+    provisional_microcredits: str
+    finalized_microcredits: str
+
+
+class LineageItem(Input):
+    workload_id: UUID
+    attempt_id: UUID
+    parent_workload_id: UUID | None
+    checkpoint_id: UUID | None
+    phase: str
+    outcome: str | None
+    release_state: str
+    baseline_step: int
+    time: LineageTime
+    settled_usage: LineageUsage
+    provisional_usage: LineageUsage
+    charged_microcredits: str
+    hold: LineageHold | None
+    latest_report: ProgressReport | None
+    completed_this_attempt: int | None
+
+
+class LineageTotals(Input):
+    original_limit_ms: int
+    consumed_ms: int
+    remaining_ms: int
+    provisional: bool
+    settled_gpu_ms: str
+    charged_microcredits: str
+
+
+class LineageView(Input):
+    requested_workload_id: UUID
+    root_workload_id: UUID
+    as_of: datetime
+    max_items: Literal[2]
+    items: list[LineageItem] = Field(min_length=1, max_length=2)
+    totals: LineageTotals
+    affects_accounting: Literal[False]
+    affects_deadline: Literal[False]

@@ -94,7 +94,10 @@
           "report_profile": {
             "anyOf": [
               {
-                "const": "pod-log-v1",
+                "enum": [
+                  "pod-log-v1",
+                  "pod-log-v2"
+                ],
                 "type": "string"
               },
               {
@@ -213,7 +216,10 @@
           "report_profile": {
             "anyOf": [
               {
-                "const": "pod-log-v1",
+                "enum": [
+                  "pod-log-v1",
+                  "pod-log-v2"
+                ],
                 "type": "string"
               },
               {
@@ -1153,7 +1159,7 @@
         "additionalProperties": false,
         "properties": {
           "collected_seq": {
-            "maximum": 4.0,
+            "maximum": 7.0,
             "minimum": 0.0,
             "title": "Collected Seq",
             "type": "integer"
@@ -2011,7 +2017,10 @@
             "type": "string"
           },
           "scope": {
-            "const": "phase",
+            "enum": [
+              "phase",
+              "execution-stage"
+            ],
             "title": "Scope",
             "type": "string"
           },
@@ -2068,6 +2077,59 @@
           "signature"
         ],
         "title": "Evidence",
+        "type": "object"
+      },
+      "ExecutionProgress": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_step": {
+            "title": "Baseline Step",
+            "type": "integer"
+          },
+          "completed_this_attempt": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed This Attempt"
+          },
+          "remaining_steps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Steps"
+          },
+          "stage_complete": {
+            "title": "Stage Complete",
+            "type": "boolean"
+          },
+          "stage_end_step": {
+            "title": "Stage End Step",
+            "type": "integer"
+          },
+          "total_steps": {
+            "title": "Total Steps",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "baseline_step",
+          "stage_end_step",
+          "total_steps",
+          "completed_this_attempt",
+          "remaining_steps",
+          "stage_complete"
+        ],
+        "title": "ExecutionProgress",
         "type": "object"
       },
       "Grant": {
@@ -2341,7 +2403,10 @@
           "report_profile": {
             "anyOf": [
               {
-                "const": "pod-log-v1",
+                "enum": [
+                  "pod-log-v1",
+                  "pod-log-v2"
+                ],
                 "type": "string"
               },
               {
@@ -2876,6 +2941,322 @@
         "title": "Limits",
         "type": "object"
       },
+      "LineageHold": {
+        "additionalProperties": false,
+        "properties": {
+          "finalized_microcredits": {
+            "title": "Finalized Microcredits",
+            "type": "string"
+          },
+          "initial_microcredits": {
+            "title": "Initial Microcredits",
+            "type": "string"
+          },
+          "provisional_microcredits": {
+            "title": "Provisional Microcredits",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Held",
+              "Consuming",
+              "Unknown",
+              "Released"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "unconsumed_microcredits": {
+            "title": "Unconsumed Microcredits",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "initial_microcredits",
+          "unconsumed_microcredits",
+          "provisional_microcredits",
+          "finalized_microcredits"
+        ],
+        "title": "LineageHold",
+        "type": "object"
+      },
+      "LineageItem": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "baseline_step": {
+            "title": "Baseline Step",
+            "type": "integer"
+          },
+          "charged_microcredits": {
+            "title": "Charged Microcredits",
+            "type": "string"
+          },
+          "checkpoint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Id"
+          },
+          "completed_this_attempt": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed This Attempt"
+          },
+          "hold": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineageHold"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest_report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProgressReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "parent_workload_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Workload Id"
+          },
+          "phase": {
+            "title": "Phase",
+            "type": "string"
+          },
+          "provisional_usage": {
+            "$ref": "#/components/schemas/LineageUsage"
+          },
+          "release_state": {
+            "title": "Release State",
+            "type": "string"
+          },
+          "settled_usage": {
+            "$ref": "#/components/schemas/LineageUsage"
+          },
+          "time": {
+            "$ref": "#/components/schemas/LineageTime"
+          },
+          "workload_id": {
+            "format": "uuid",
+            "title": "Workload Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workload_id",
+          "attempt_id",
+          "parent_workload_id",
+          "checkpoint_id",
+          "phase",
+          "outcome",
+          "release_state",
+          "baseline_step",
+          "time",
+          "settled_usage",
+          "provisional_usage",
+          "charged_microcredits",
+          "hold",
+          "latest_report",
+          "completed_this_attempt"
+        ],
+        "title": "LineageItem",
+        "type": "object"
+      },
+      "LineageTime": {
+        "additionalProperties": false,
+        "properties": {
+          "consumed_ms": {
+            "title": "Consumed Ms",
+            "type": "integer"
+          },
+          "limit_ms": {
+            "title": "Limit Ms",
+            "type": "integer"
+          },
+          "provisional": {
+            "title": "Provisional",
+            "type": "boolean"
+          },
+          "remaining_ms": {
+            "title": "Remaining Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "limit_ms",
+          "consumed_ms",
+          "remaining_ms",
+          "provisional"
+        ],
+        "title": "LineageTime",
+        "type": "object"
+      },
+      "LineageTotals": {
+        "additionalProperties": false,
+        "properties": {
+          "charged_microcredits": {
+            "title": "Charged Microcredits",
+            "type": "string"
+          },
+          "consumed_ms": {
+            "title": "Consumed Ms",
+            "type": "integer"
+          },
+          "original_limit_ms": {
+            "title": "Original Limit Ms",
+            "type": "integer"
+          },
+          "provisional": {
+            "title": "Provisional",
+            "type": "boolean"
+          },
+          "remaining_ms": {
+            "title": "Remaining Ms",
+            "type": "integer"
+          },
+          "settled_gpu_ms": {
+            "title": "Settled Gpu Ms",
+            "type": "string"
+          }
+        },
+        "required": [
+          "original_limit_ms",
+          "consumed_ms",
+          "remaining_ms",
+          "provisional",
+          "settled_gpu_ms",
+          "charged_microcredits"
+        ],
+        "title": "LineageTotals",
+        "type": "object"
+      },
+      "LineageUsage": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_millicore_ms": {
+            "title": "Cpu Millicore Ms",
+            "type": "string"
+          },
+          "gpu_ms": {
+            "title": "Gpu Ms",
+            "type": "string"
+          },
+          "memory_byte_ms": {
+            "title": "Memory Byte Ms",
+            "type": "string"
+          }
+        },
+        "required": [
+          "gpu_ms",
+          "cpu_millicore_ms",
+          "memory_byte_ms"
+        ],
+        "title": "LineageUsage",
+        "type": "object"
+      },
+      "LineageView": {
+        "additionalProperties": false,
+        "properties": {
+          "affects_accounting": {
+            "const": false,
+            "title": "Affects Accounting",
+            "type": "boolean"
+          },
+          "affects_deadline": {
+            "const": false,
+            "title": "Affects Deadline",
+            "type": "boolean"
+          },
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LineageItem"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "max_items": {
+            "const": 2,
+            "title": "Max Items",
+            "type": "integer"
+          },
+          "requested_workload_id": {
+            "format": "uuid",
+            "title": "Requested Workload Id",
+            "type": "string"
+          },
+          "root_workload_id": {
+            "format": "uuid",
+            "title": "Root Workload Id",
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/LineageTotals"
+          }
+        },
+        "required": [
+          "requested_workload_id",
+          "root_workload_id",
+          "as_of",
+          "max_items",
+          "items",
+          "totals",
+          "affects_accounting",
+          "affects_deadline"
+        ],
+        "title": "LineageView",
+        "type": "object"
+      },
       "MembershipPage": {
         "properties": {
           "items": {
@@ -3361,7 +3742,8 @@
             "default": "local-spool",
             "enum": [
               "local-spool",
-              "kubernetes-pod-log-v1"
+              "kubernetes-pod-log-v1",
+              "kubernetes-checkpoint-log-v1"
             ],
             "title": "Source",
             "type": "string"
@@ -3418,7 +3800,8 @@
           "source": {
             "enum": [
               "local-spool",
-              "kubernetes-pod-log-v1"
+              "kubernetes-pod-log-v1",
+              "kubernetes-checkpoint-log-v1"
             ],
             "title": "Source",
             "type": "string"
@@ -3566,6 +3949,16 @@
           },
           "eta": {
             "$ref": "#/components/schemas/EtaView"
+          },
+          "execution_progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionProgress"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "progress": {
             "anyOf": [
@@ -3888,7 +4281,8 @@
               {
                 "enum": [
                   "local-spool",
-                  "kubernetes-pod-log-v1"
+                  "kubernetes-pod-log-v1",
+                  "kubernetes-checkpoint-log-v1"
                 ],
                 "type": "string"
               },
@@ -9543,6 +9937,62 @@
           }
         },
         "summary": "Review"
+      }
+    },
+    "/api/v1/workloads/{workload_id}/lineage": {
+      "get": {
+        "operationId": "lineage_api_v1_workloads__workload_id__lineage_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "workload_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Workload Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lineage"
       }
     },
     "/api/v1/workloads/{workload_id}/progress": {

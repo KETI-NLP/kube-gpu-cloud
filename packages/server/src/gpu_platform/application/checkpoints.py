@@ -16,6 +16,13 @@ class CheckpointService:
             u.identity.authorize(actor, w["project_id"], "view")
             return u.checkpoints.list(w)
 
+    def lineage(self, token, workload_id):
+        with self.uow() as u:
+            actor = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
+            w = u.workloads.get(actor, workload_id)
+            u.identity.authorize(actor, w["project_id"], "view")
+            return u.checkpoints.lineage(actor, w)
+
     def commit(self, token, agent_id, attempt, body):
         with self.uow() as u:
             agent = u.agents.authenticate(

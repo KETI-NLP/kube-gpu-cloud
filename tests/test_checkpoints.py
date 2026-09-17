@@ -124,7 +124,7 @@ class StorageAPI(LogAPI):
 
 
 @pytest.fixture
-def checkpoint_run(h, submit, ddp):
+def checkpoint_run(h, submit, ddp, request):
     directory, identity, old, now, base, _ = ddp
     storage = {
         "profile": "rank-pvc-v1",
@@ -143,7 +143,7 @@ def checkpoint_run(h, submit, ddp):
     backend = DdpJobs(api, cfg)
     http = enroll(h, (directory, identity, cfg, now, base, backend))
     spec = ddp_spec(h)
-    spec["template"]["version"] = 3
+    spec["template"]["version"] = getattr(request, "param", 3)
     spec["checkpoint"] = {"mode": "save"}
     response = submit(body=spec)
     assert response.status_code == 202, response.text
@@ -383,7 +383,8 @@ def test_time_exhausted_rejects_resume(h, checkpoint_run):
     assert not query(h, "SELECT * FROM control.checkpoint_resumes")
 
 
-def test_v3_independent_group_observer_reconstructs_storage_and_program(h, checkpoint_run):
+@pytest.mark.parametrize("checkpoint_run", [3, 4], indirect=True)
+def test_independent_group_observer_reconstructs_storage_and_program(h, checkpoint_run):
     from gpu_platform_agent.group_observer import collect_group
     from gpu_platform_agent.journal import iso
     from gpu_platform_evidence import generate, verify

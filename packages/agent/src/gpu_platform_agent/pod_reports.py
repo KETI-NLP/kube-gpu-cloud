@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 from urllib.error import URLError
 
+from gpu_platform_sdk.checkpoint_reporting import CHECKPOINT_REPORT_MARKER, checkpoint_progress
 from gpu_platform_sdk.spool import ReportSpool
 from gpu_platform_sdk.wire import MARKER, wire_identity
 
@@ -22,18 +23,29 @@ from gpu_platform_agent.main import Transport
 from gpu_platform_agent.report_relay import ReportTransport
 
 
-def frames(text, attempt, pod_uid, rank):
+def profile_contract(profile, checkpoint=None):
+    if profile == "pod-log-v1" and checkpoint is None:
+        return {"baseline": 0, "end": 3, "total": 3}
+    if profile == "pod-log-v2" and checkpoint:
+        return checkpoint_progress(checkpoint["mode"])
+    raise ProtocolError("unsupported report/checkpoint combination")
+
+
+def frames(text, attempt, pod_uid, rank, *, profile="pod-log-v1", checkpoint=None):
+    contract = profile_contract(profile, checkpoint)
+    marker = CHECKPOINT_REPORT_MARKER if profile == "pod-log-v2" else MARKER
+    frame_profile = "ddp-checkpoint-v4" if profile == "pod-log-v2" else "ddp-report-v2"
     if len(text.encode()) >= 262144:
         raise ProtocolError("log size limit reached; completeness unknown")
     identity = wire_identity(attempt, pod_uid, rank)
     result = []
     start = 0
-    while (start := text.find(MARKER, start)) >= 0:
-        frame, consumed = json.JSONDecoder().raw_decode(text[start + len(MARKER) :])
+    while (start := text.find(marker, start)) >= 0:
+        frame, consumed = json.JSONDecoder().raw_decode(text[start + len(marker) :])
         if (
             not isinstance(frame, dict)
             or set(frame) != {"profile", "pod_uid", "report"}
-            or frame["profile"] != "ddp-report-v2"
+            or frame["profile"] != frame_profile
             or frame["pod_uid"] != pod_uid
         ):
             raise ProtocolError("foreign report frame")
@@ -41,14 +53,14 @@ def frames(text, attempt, pod_uid, rank):
         if (
             not isinstance(body, dict)
             or any(body.get(k) != v for k, v in identity.items() if k != "producer_id")
-            or body.get("total") != 3
-            or body.get("completed") != body.get("seq", 0) - 1
+            or body.get("total") != contract["total"]
+            or body.get("completed") != contract["baseline"] + body.get("seq", 0) - 1
         ):
             raise ProtocolError("foreign or invalid fixed-profile progress")
         result.append(body)
-        if len(result) > 4:
+        if len(result) > contract["end"] - contract["baseline"] + 1:
             raise ProtocolError("fixed-profile report count exceeded")
-        start += len(MARKER) + consumed
+        start += len(marker) + consumed
     return identity, result
 
 
@@ -95,6 +107,13 @@ class Collector:
                 self.c.execute(
                     "CREATE TABLE IF NOT EXISTS producers(id TEXT PRIMARY KEY,identity TEXT NOT NULL,pod_uid TEXT NOT NULL,token TEXT,state TEXT NOT NULL DEFAULT 'Healthy',status_seq INTEGER NOT NULL DEFAULT 0,registered INTEGER NOT NULL DEFAULT 0,complete INTEGER NOT NULL DEFAULT 0)"
                 )
+                columns = {r[1] for r in self.c.execute("PRAGMA table_info(producers)")}
+                if "profile" not in columns:
+                    self.c.execute(
+                        "ALTER TABLE producers ADD COLUMN profile TEXT NOT NULL DEFAULT 'pod-log-v1'"
+                    )
+                if "progress_contract" not in columns:
+                    self.c.execute("ALTER TABLE producers ADD COLUMN progress_contract TEXT")
             self.max_bytes = max_bytes
         except BaseException:
             self.lock.close()
@@ -107,19 +126,32 @@ class Collector:
         self.c.close()
         self.lock.close()
 
-    def registry(self, identity, pod_uid):
+    def registry(self, identity, pod_uid, profile="pod-log-v1", contract=None):
         uid = identity["producer_id"]
         row = self.c.execute("SELECT * FROM producers WHERE id=?", (uid,)).fetchone()
         if row:
-            if json.loads(row["identity"]) != identity or row["pod_uid"] != pod_uid:
+            if (
+                json.loads(row["identity"]) != identity
+                or row["pod_uid"] != pod_uid
+                or row["profile"] != profile
+                or (json.loads(row["progress_contract"]) if row["progress_contract"] else None)
+                != contract
+            ):
                 raise ProtocolError("collector identity conflict")
             return row
         if self.c.execute("SELECT count(*) FROM producers").fetchone()[0] >= 100:
             raise BufferError("collector producer limit reached")
         with self.c:
             self.c.execute(
-                "INSERT INTO producers(id,identity,pod_uid,token) VALUES (?,?,?,?)",
-                (uid, json.dumps(identity, sort_keys=True), pod_uid, secrets.token_urlsafe(32)),
+                "INSERT INTO producers(id,identity,pod_uid,token,profile,progress_contract) VALUES (?,?,?,?,?,?)",
+                (
+                    uid,
+                    json.dumps(identity, sort_keys=True),
+                    pod_uid,
+                    secrets.token_urlsafe(32),
+                    profile,
+                    json.dumps(contract) if contract else None,
+                ),
             )
         return self.c.execute("SELECT * FROM producers WHERE id=?", (uid,)).fetchone()
 
@@ -145,14 +177,20 @@ class Collector:
         self.backend.preflight()
         for attempt, raw in rows:
             state = json.loads(raw)
-            if state.get("manifest", {}).get("report_profile") != "pod-log-v1":
+            profile = state.get("manifest", {}).get("report_profile")
+            if profile not in {"pod-log-v1", "pod-log-v2"}:
                 continue
+            checkpoint = state["manifest"].get("checkpoint")
+            contract = profile_contract(profile, checkpoint)
+            expected_count = contract["end"] - contract["baseline"] + 1
             for rank, part in enumerate(state.get("ranks", [])):
                 if not part.get("job_uid") or len(part.get("pod_uids", [])) != 1:
                     continue
                 pod_uid = part["pod_uids"][0]
                 identity = wire_identity(attempt, pod_uid, rank)
-                row = self.registry(identity, pod_uid)
+                row = self.registry(
+                    identity, pod_uid, profile, contract if profile == "pod-log-v2" else None
+                )
                 if row["complete"]:
                     continue
                 uid = identity["producer_id"]
@@ -175,7 +213,9 @@ class Collector:
                     )
                     after = self.api.request("GET", path)
                     self.validate_pod(after, part, rank, pod_uid)
-                    _, reports = frames(text, attempt, pod_uid, rank)
+                    _, reports = frames(
+                        text, attempt, pod_uid, rank, profile=profile, checkpoint=checkpoint
+                    )
                     with ReportSpool(self.root / (uid + ".sqlite"), identity) as spool:
                         for body in reports:
                             spool.accept(body)
@@ -183,7 +223,9 @@ class Collector:
                             spool.c.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0]
                         )
                     terminal = after.get("status", {}).get("phase") in {"Succeeded", "Failed"}
-                    self.status(uid, "InvalidEvidence" if terminal and head != 4 else "Healthy")
+                    self.status(
+                        uid, "InvalidEvidence" if terminal and head != expected_count else "Healthy"
+                    )
                 except (KubernetesError, URLError, OSError):
                     self.status(uid, "LogsUnavailable")
                 except BufferError:
@@ -210,7 +252,9 @@ class Collector:
                             "pod_uid": row["pod_uid"],
                             "boot_id": identity["producer_boot_id"],
                             "token_digest": hashlib.sha256(row["token"].encode()).hexdigest(),
-                            "source": "kubernetes-pod-log-v1",
+                            "source": "kubernetes-checkpoint-log-v1"
+                            if row["profile"] == "pod-log-v2"
+                            else "kubernetes-pod-log-v1",
                         },
                     )
                     if result["id"] != uid:
@@ -222,7 +266,15 @@ class Collector:
                     head = int(
                         spool.c.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0]
                     )
-                    complete = head == 4 and not spool.pending() and row["state"] == "Healthy"
+                    contract = (
+                        json.loads(row["progress_contract"])
+                        if row["progress_contract"]
+                        else {"baseline": 0, "end": 3}
+                    )
+                    expected_count = contract["end"] - contract["baseline"] + 1
+                    complete = (
+                        head == expected_count and not spool.pending() and row["state"] == "Healthy"
+                    )
                 status = {
                     "seq": row["status_seq"],
                     "state": "Complete" if complete else row["state"],

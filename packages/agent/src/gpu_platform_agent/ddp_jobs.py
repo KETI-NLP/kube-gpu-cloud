@@ -157,7 +157,7 @@ class DdpJobs(CpuJobs):
                     else {}
                 ),
                 **(
-                    {"report_profile": "pod-log-v1"}
+                    {"report_profile": state["manifest"]["report_profile"]}
                     if state.get("manifest", {}).get("report_profile")
                     else {}
                 ),
@@ -173,17 +173,22 @@ class DdpJobs(CpuJobs):
             rank.preflight()
 
     def manifest(self, attempt, resources, deadline_seconds, *, reporting=False, checkpoint=None):
+        report_profile = "pod-log-v1" if reporting is True else reporting
+        if report_profile and report_profile not in {"pod-log-v1", "pod-log-v2"}:
+            raise ProtocolError("unsupported report profile")
+        if report_profile == "pod-log-v2" and not checkpoint:
+            raise ProtocolError("v4 requires checkpoint context")
         if checkpoint:
             from gpu_platform_agent.checkpoint_jobs import validate_execution, verify_storage
 
-            if reporting:
+            if report_profile == "pod-log-v1":
                 raise ProtocolError("checkpoint and v2 reporting profiles cannot be mixed")
             validate_execution(checkpoint, self.config)
             verify_storage(self.api, self.config)
         if resources.get("nodes") != 2 or not 1 <= deadline_seconds <= 60:
             raise ProtocolError("DDP requires two ranks and a bounded deadline")
         result = {
-            **({"report_profile": "pod-log-v1"} if reporting else {}),
+            **({"report_profile": report_profile} if reporting else {}),
             "ranks": [
                 r.manifest(
                     attempt, {**resources, "nodes": 1}, deadline_seconds, reporting=reporting
@@ -213,6 +218,10 @@ class DdpJobs(CpuJobs):
             from gpu_platform_agent.checkpoint_jobs import binding
             from gpu_platform_agent.checkpoint_training import command as checkpoint_command
 
+            if report_profile == "pod-log-v2":
+                from gpu_platform_agent.checkpoint_reporting import reporting_command
+
+                checkpoint_command = reporting_command
             result["checkpoint"] = checkpoint
             for rank, job in enumerate(result["ranks"]):
                 pod = job["spec"]["template"]["spec"]

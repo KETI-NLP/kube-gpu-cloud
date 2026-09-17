@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.19
+# 전체 개발·테스트 진행 현황 — v0.20
 
 2026-09-17. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원도 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -13,7 +13,7 @@
 | 실제 CPU 실행 | 지정 cluster에서5 Job 시험; 정상 완료·취소·create 응답 유실 회복; 시험 자원 정리 | node/API 단절·격리망 강제·image 실패·전체 장애 gate | 제한된 실제 검증 |
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; CUDA·Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
-| report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v3 두 rank model/optimizer/scheduler/RNG 저장·별도 실행 복원 | mandatory 보고·누락 정책·ETA 오차 검증·v3 보고 통합 | v2 실제 전송과 v3 checkpoint/restore 각각 통과 |
+| report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v3 두 rank model/optimizer/scheduler/RNG 저장·별도 실행 복원 | mandatory 보고·누락 정책·ETA 오차 검증·v4 실제 통합 수용 | v2/v3 각각 통과; v4 코드/회귀 통과·live gate 미완료 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
 | 사용자 kubeconfig | AccessLease/gateway·권한·만료/회수 설계 | 제한 credential 발급·API/CLI·우회 방지/실제 권한 검증 | 미구현 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
@@ -21,7 +21,13 @@
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## 검증 수준
+## v0.20 현재 판정
+
+[v4 보고·복원 진행률·계보](checkpoint-reporting-contract.md)를 구현했다. 자동 회귀388개와 후속 대상25개 통과, 현재390개 수집이다. 실제 baseline/save와 Pod보고·수치 복원은 관측했지만 **v4 restore/장애 통합 수용은 미완료**다. 시간초과·시험도구의 직렬 실행/등록 경합·반복 DNS 지연을 [증거](../evidence/checkpoint-reports-cluster-2026-09-17.json)에 보존했다.
+
+8group/16GPU Job과10GPU0 Job, 실패 포함591,000GPU-ms/μC, 잔여409,000μC. 모든hold/예약Released·전용자원/토큰정리·GPUprocess0·아홉DB중지다. 아래 과거 이력의 잔액/시험 수와 합산하지 않는다.
+
+## 검증 수준 — 과거 이력
 
 v0.19의 [checkpoint 계약](checkpoint-restore-contract.md)과 [실제 증거](../evidence/checkpoints-cluster-2026-09-17.json)를 추가했다. 전체370개 회귀와 이후 추가한 독립 관찰1개가 통과했다. 기존344개+checkpoint27개로 현재371개가 수집되며, 겹치는 재검사를 합산하지 않는다.
 
@@ -39,6 +45,6 @@ v0.17의 [이전 증거](../evidence/ddp-recovery-report-2026-09-17.json)는 전
 
 ## 다음 우선순위
 
-다음 연결 묶음은 G-03d checkpoint 실행의 실제 Pod 보고·복원 baseline·lineage 조회·ETA를 새 template 버전으로 통합하는 것이다. 기준/저장/재개와 수집기 단절을 한 여정으로 검증한다. 이후 G-02c node/API partition·독립 deadline, on-demand checkpoint/선점과 mandatory 보고 정책을 확장한다. 종료 기준은 [현재 인계](status.md)를 따른다.
+G-03d 코드는 구현했으며 다음은 DNS/Service 생성 시점을 GPU0 진단으로 조사하고 v4 실제 통합 수용을 마무리하는 것이다. 성공을 확인한 뒤 G-02c node/API partition·독립 deadline, on-demand checkpoint/선점과 mandatory 보고로 연속 진행한다. 기능마다 재승인을 요청하지 않는다. 구체적인 다음 작업과 종료 기준은 [현재 인계](status.md)를 따른다.
 
 추론·사용자 제한 kubeconfig·OIDC/배포·운영 부하는 미완료다. 전체 요구는 [추적표](traceability.md)268행이며 전체 개발 완료 퍼센트는 확정하지 않는다.

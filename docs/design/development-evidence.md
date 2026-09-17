@@ -1,6 +1,32 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-17 / v0.19. 기반4bcd68f. 최신 실제 검증은 [checkpoint 계약](checkpoint-restore-contract.md)과 [증거 JSON](../evidence/checkpoints-cluster-2026-09-17.json)을 따른다. [전체 현황](development-progress.md)을 함께 확인한다. 아래 버전별 절은 해당 시점의 실행/한계 이력이다.
+2026-09-17 / v0.20. 기반211f6bd. 최신 [계약](checkpoint-reporting-contract.md), [실제 결과](../evidence/checkpoint-reports-cluster-2026-09-17.json), [현재 인계](status.md)를 따른다. v4 통합 live 수용은 미완료다. 아래 과거 버전별 절은 당시 이력이다.
+
+## v0.20 checkpoint 보고·복원 진행률·부모/자식 조회
+
+- 전체 **388 passed /경고2 /500.77초**. 이후 부분 SQLite schema 전환과 실측도구의 과거 backlog 격리 시험을 추가해 현재390개 수집이다. 최종 checkpoint보고·도구·API25개가42.87초에 통과했다. 중간107개,45개,16개 등 겹치는 시험을 합산하지 않는다. 첫 새 wire검사9pass/3fail은 기존 v2 parser가 v4 marker를 무시하는 올바른 동작을 예외로 기대한 시험 오류였고 기대값을 수정했다.
+- 새 migration017과 immutable progress_contract, agent v2 reporting profile·v4 고정 프로그램·stdlib hook·typed progress/ETA·읽기 전용 lineage port/adapter/API/client/CLI를 추가했다. 중앙 baseline/profile/seq 거절, save2/6 Complete, restore수행량/부족표본/null, ACL·회계불변·Unknown·ACK유실/재전송·016 populated history upgrade를 검증했다. 기존001~016·v1~v3 프로그램은 변경하지 않았다.
+- SQLite ALTER 중단 때 기존 column 하나만 추가된 DB를 복구하도록 column별 전환을 분리했다. backlog/identity 보존 검사가 통과했다. 자동 실패producer 정리 기능은 아직 없다.
+- 새 실측도구는 실행 agent를 collector/API 장애 시험과 독립된 daemon으로 실행한다. 중앙Pod pin 이전 등록 경합은 재시도하며 과거 실패attempt의 backlog를 새stage outage 조건에서 제외한다. 마지막 이력 격리 수정은 자동검사 통과, 이후 실제 통합 재검증은 남았다.
+
+| 실행 원시 파일 | 결과 | GPU-ms/μC | elapsed ms |
+|---|---|---:|---:|
+| baseline-result | Succeeded | 57000 | 30000 |
+| save-result | Succeeded·Complete | 40000 | 21000 |
+| restore-result | TimedOut·CUDA 수치 일치 | 51000 | 26000 |
+| retry1-baseline-result | Cancelled·StartWindowExpired | 130000 | 66000 |
+| retry2-baseline-result | Succeeded | 55000 | 28000 |
+| retry2-save-result | Succeeded·Complete | 41000 | 21000 |
+| retry2-restore-result | TimedOut·DNS 오류 | 87000 | 45000 |
+| retry3-save-result | TimedOut·DNS 지연 뒤 불완전 commit | 130000 | 66000 |
+
+- 최초 restore는 양rank start2→end6, RNG draw정확일치·model/momentum/lr오차1e-6 이내였다. 실제보고10건/2철회도 남았다. 그러나 collector outage 동안 직렬 도구가 실행 polling을 정지해 중앙timeout이 먼저 처리됐다. raw TimedOut을 보존한다. 독립daemon 변경 뒤 성공적인 restore+outage 전체 여정은 아직 없으므로 G-03d를 완료로 판정하지 않는다.
+- retry1은 등록 경합의CLI2를 도구가 즉시실패로 처리해 실행관찰을 끊었다. 기존attempt를 재개했지만 startwindow가 만료됐다. 실패/130,000μC를 보존했다. retry2 restore는 rendezvous 이름 해석 오류·TCPStore timeout이었고 retry3 save는 초기 DNS 오류 후 collective/state-ready에 약39/50초가 걸렸다. 정확한 DNS 원인은 미확정이며 같은조건 GPU재시도를 더 하지 않았다.
+- 총8group/16GPU Job·원장16행,591,000GPU-ms=591,000μC, 잔여409,000μC. 각실행 원래상한60초 또는 source잔여39초를 유지했다. 초기restore hold138,000→51,000 Released. 모든hold/예약Released·각대조consistent. 준비·실패·초과관측 비용을 삭제하지 않았다.
+- 중앙 실제보고55건,producer14개 중11철회. local16행 중11Complete/5미완료를 보존했다. 마지막 중앙credential 모두만료/철회 확인 후 localtoken5개만 제거했다. 실제 positive ETA 표본은 일반정확도 검증이 아니다.
+- GPU0 Job10개(저장소4·두source 양rank추출4·manifest전crash/검사2), Complete source각shard11,805bytes/SHA256·실제 artifact보관, shard공개 후exit73→새Pod manifest누락거절. collector crash와 별도의 저장소 시험이다.
+- 26Job/Pod·8Service·준비17개, PVC/PV/Longhornvolume각2·StorageClass1·전용RBAC를 정리했다. 양SA200→401·localcluster token삭제·GPUcomputeprocess0·9DB중지. 과거8DB는 열지 않았고 Unknown250m/256Mi·Open조사/rev2 이력도 유지했다.
+- 최종 ruff158파일·mypy116source·OpenAPI·6wheel offline build·원본11hash/요구268행/문서검사 통과. wheel내133 source 항목과 disk가 같고 실제8group/16rank command가 최종v4 generator와 일치한다. 기존프로그램/SDK/migration21파일은 HEAD와 바이트 동일, 공유증거20개 raw hash와 credential 미포함 검사도 통과했다. 외부의존성/uv.lock 변경 없음. `checkpoint_reporting`은 live-acceptance-pending으로 명시한다. 범용학습/추론/사용자kubeconfig/운영수용은 별도 gate다.
 
 ## v0.19 저장소·전체 rank checkpoint·새 실행 복원
 

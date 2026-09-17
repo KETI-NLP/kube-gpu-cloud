@@ -164,7 +164,7 @@ class LiveRun:
         assert result.returncode == 0, result.stderr
         return json.loads(result.stdout)
 
-    def open(self):
+    def open(self, *, start_worker=True):
         dsn = self.db.start()
         if self.config.exists():
             assert json.loads(self.config.read_text())["database_url"] == dsn
@@ -221,7 +221,8 @@ class LiveRun:
         )
         if not (self.here / "credit-setup.json").exists():
             self.setup_credit()
-        self.worker = self.start("worker")
+        if start_worker:
+            self.worker = self.start("worker")
 
     def setup_credit(self):
         version = str(uuid4())

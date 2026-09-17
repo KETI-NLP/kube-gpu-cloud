@@ -8,6 +8,7 @@ from gpu_platform.transport.checkpoint_schemas import (
     CheckpointCommit,
     CheckpointPage,
     CheckpointView,
+    LineageView,
     Resume,
 )
 from gpu_platform.transport.schemas import Accepted
@@ -19,6 +20,10 @@ def register_checkpoints(app, service, run, token, key):
     @app.get("/api/v1/workloads/{workload_id}/checkpoints", response_model=CheckpointPage)
     def read(workload_id: UUID, authorization: str | None = Header(default=None)):
         return run(lambda: checkpoints.read(token(authorization), workload_id))
+
+    @app.get("/api/v1/workloads/{workload_id}/lineage", response_model=LineageView)
+    def lineage(workload_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: checkpoints.lineage(token(authorization), workload_id))
 
     @app.post(
         "/api/v1/agents/{agent_id}/checkpoints/{attempt_id}:commit", response_model=CheckpointView

@@ -2,6 +2,7 @@ import hmac
 from datetime import datetime, timedelta
 
 from gpu_platform_evidence import digest
+from gpu_platform_sdk.checkpoint_reporting import checkpoint_progress
 from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.models import Problem
@@ -20,7 +21,10 @@ class Reports:
             "WHERE a.id=%s AND a.agent_id=%s FOR SHARE OF a,w",
             (values["attempt_id"], agent["id"]),
         ).fetchone()
-        pod_source = values.get("source", "local-spool") == "kubernetes-pod-log-v1"
+        pod_source = values["source"] in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"}
+        v4 = values["source"] == "kubernetes-checkpoint-log-v1"
+        expected_profile = "pod-log-v2" if v4 else "pod-log-v1"
+        contract = None
         if (
             not row
             or row["epoch"] != values["epoch"]
@@ -47,10 +51,12 @@ class Reports:
         if pod_source and (
             agent["runtime"] != "kubernetes-ddp-experimental"
             or not pins
-            or pins["body"]["scope"].get("report_profile") != "pod-log-v1"
-            or agent["report_profile"] != "pod-log-v1"
+            or pins["body"]["scope"].get("report_profile") != expected_profile
+            or agent["report_profile"] not in {expected_profile, "pod-log-v2"}
         ):
             raise Problem("ReportScopeMismatch", 409, "고정 Pod 보고 profile이 필요합니다.")
+        if v4:
+            contract = checkpoint_progress(pins["body"]["scope"]["checkpoint_execution"]["mode"])
         if not valid:
             raise Problem("ReportScopeMismatch", 409, "보고자가 해당 rank의 관측된 Pod가 아닙니다.")
         expires = row["grant_at"] + timedelta(milliseconds=row["remaining_ms"], seconds=30)
@@ -62,7 +68,7 @@ class Reports:
             (row["id"], values["rank"]),
         ).fetchone()
         if old:
-            if any(
+            if old["progress_contract"] != contract or any(
                 str(old[k]) != str(values[v])
                 for k, v in [
                     ("id", "id"),
@@ -83,7 +89,7 @@ class Reports:
             ).fetchone():
                 raise Problem("ReportProducerConflict", 409, "이미 사용 중인 보고자 식별자입니다.")
             self.c.execute(
-                "INSERT INTO control.report_producers(id,attempt_id,agent_id,epoch,rank,pod_uid,boot_id,token_hash,expires_at,source,not_before) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                "INSERT INTO control.report_producers(id,attempt_id,agent_id,epoch,rank,pod_uid,boot_id,token_hash,expires_at,source,not_before,progress_contract) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                 (
                     values["id"],
                     row["id"],
@@ -96,6 +102,7 @@ class Reports:
                     expires,
                     values["source"],
                     row["grant_at"] if pod_source else None,
+                    Jsonb(contract) if contract else None,
                 ),
             )
         return {
@@ -144,10 +151,12 @@ class Reports:
         ):
             if str(producer[k]) != str(body[v]):
                 raise Problem("ReportScopeMismatch", 409, "보고 범위가 credential과 다릅니다.")
-        if producer["source"] == "kubernetes-pod-log-v1" and (
-            body["seq"] > 4
-            or body["completed"] != body["seq"] - 1
-            or body["total"] != 3
+        contract = producer["progress_contract"] or {"baseline": 0, "end": 3, "total": 3}
+        expected_count = contract["end"] - contract["baseline"] + 1
+        if producer["source"] in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"} and (
+            body["seq"] > expected_count
+            or body["completed"] != contract["baseline"] + body["seq"] - 1
+            or body["total"] != contract["total"]
             or body["phase_revision"] != 1
             or body["phase"] != "train"
             or body["unit"] != "step"
@@ -203,7 +212,7 @@ class Reports:
 
     def control(self, agent, producer_id, body):
         producer = self.c.execute(
-            "SELECT id,source FROM control.report_producers WHERE id=%s AND agent_id=%s",
+            "SELECT id,source,progress_contract FROM control.report_producers WHERE id=%s AND agent_id=%s",
             (producer_id, agent["id"]),
         ).fetchone()
         if not producer:
@@ -214,8 +223,12 @@ class Reports:
                 (producer_id,),
             )
             return {"producer_id": str(producer_id), "revoked": True}
-        if producer["source"] != "kubernetes-pod-log-v1":
+        if producer["source"] not in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"}:
             raise Problem("ReportScopeMismatch", 409, "Pod 수집기 보고자가 필요합니다.")
+        contract = producer["progress_contract"] or {"baseline": 0, "end": 3, "total": 3}
+        expected_count = contract["end"] - contract["baseline"] + 1
+        if body["collected_seq"] > expected_count:
+            raise Problem("ReportScopeMismatch", 409, "수집 건수가 profile 범위를 벗어났습니다.")
         old = self.c.execute(
             "SELECT seq,body FROM control.report_collection_status WHERE producer_id=%s",
             (producer_id,),
@@ -229,9 +242,9 @@ class Reports:
             ).fetchone()
             if (
                 not latest
-                or latest["body"]["seq"] != 4
-                or latest["body"]["completed"] != latest["body"]["total"]
-                or body["collected_seq"] != 4
+                or latest["body"]["seq"] != expected_count
+                or latest["body"]["completed"] != contract["end"]
+                or body["collected_seq"] != expected_count
             ):
                 raise Problem(
                     "IncompleteReportDelivery", 409, "완료 보고의 중앙 저장이 먼저 필요합니다."
@@ -311,9 +324,33 @@ class Reports:
             and workload["desired"] == "Run"
             and all(not p["disabled"] and now < p["expires_at"] for p in producers)
         )
-        eta = estimate(global_rows, now, active)
+        basis = None
+        eta_rows = global_rows
+        if workload["spec"].get("template", {}).get("version") == 4 and workload["spec"].get(
+            "checkpoint"
+        ):
+            contract = checkpoint_progress(workload["spec"]["checkpoint"]["mode"])
+            completed = global_rows[-1]["body"]["completed"] if global_rows else None
+            basis = {
+                "baseline_step": contract["baseline"],
+                "stage_end_step": contract["end"],
+                "total_steps": contract["total"],
+                "completed_this_attempt": None
+                if completed is None
+                else completed - contract["baseline"],
+                "remaining_steps": None if completed is None else contract["total"] - completed,
+                "stage_complete": completed == contract["end"],
+            }
+            eta_rows = [{**r, "body": {**r["body"], "total": contract["end"]}} for r in global_rows]
+        eta = estimate(eta_rows, now, active)
+        if basis is not None:
+            eta["scope"] = "execution-stage"
+            if active and any(
+                r["health"] in {"missing", "stale", "disabled", "expired"} for r in ranks
+            ):
+                eta = {**eta, "seconds": None, "reason": "rank-report-unavailable"}
         for rank_view in ranks:
-            if rank_view.get("source") == "kubernetes-pod-log-v1":
+            if rank_view.get("source") in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"}:
                 collection = rank_view["collection"]
                 if (
                     not collection
@@ -338,6 +375,7 @@ class Reports:
             "attempt_id": str(workload["attempt_id"]),
             "as_of": now,
             "aggregation": "rank-0-global",
+            "execution_progress": basis,
             "ranks": ranks,
             "progress": global_rows[-1]["body"] if global_rows else None,
             "eta": eta,
