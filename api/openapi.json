@@ -9,6 +9,7 @@
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
+              "kubernetes-ddp-volcano-experimental",
               "mixed"
             ],
             "title": "Execution Mode",
@@ -635,7 +636,8 @@
               "local-simulated",
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
-              "kubernetes-ddp-experimental"
+              "kubernetes-ddp-experimental",
+              "kubernetes-ddp-volcano-experimental"
             ],
             "title": "Runtime",
             "type": "string"
@@ -772,7 +774,8 @@
               "local-simulated",
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
-              "kubernetes-ddp-experimental"
+              "kubernetes-ddp-experimental",
+              "kubernetes-ddp-volcano-experimental"
             ],
             "title": "Runtime",
             "type": "string"
@@ -1183,6 +1186,7 @@
               "cpu-smoke",
               "gpu-smoke",
               "ddp-smoke",
+              "ddp-volcano-smoke",
               "serving-lws"
             ],
             "title": "Kind",
@@ -2453,6 +2457,7 @@
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
+              "kubernetes-ddp-volcano-experimental",
               "serving-reservation-only",
               "kubernetes-serving-experimental"
             ],
@@ -3282,6 +3287,18 @@
       "GroupReference": {
         "additionalProperties": false,
         "properties": {
+          "podgroup_uid": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Podgroup Uid"
+          },
           "ranks": {
             "items": {
               "$ref": "#/components/schemas/RankReference"
@@ -3387,6 +3404,16 @@
               }
             ],
             "title": "Report Profile"
+          },
+          "volcano": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VolcanoScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -3465,6 +3492,19 @@
             "minimum": 0.0,
             "title": "Jobs",
             "type": "integer"
+          },
+          "podgroups": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Podgroups"
           },
           "pods": {
             "maximum": 1000.0,
@@ -3660,7 +3700,8 @@
             "enum": [
               "Job",
               "Pod",
-              "Service"
+              "Service",
+              "PodGroup"
             ],
             "title": "Kind",
             "type": "string"
@@ -6380,6 +6421,7 @@
               "cpu-smoke",
               "gpu-smoke",
               "ddp-smoke",
+              "ddp-volcano-smoke",
               "serving-lws"
             ],
             "title": "Kind",
@@ -6980,7 +7022,8 @@
               "local-simulated",
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
-              "kubernetes-ddp-experimental"
+              "kubernetes-ddp-experimental",
+              "kubernetes-ddp-volcano-experimental"
             ],
             "title": "Evidence",
             "type": "string"
@@ -7880,7 +7923,8 @@
               "training",
               "cpu-smoke",
               "gpu-smoke",
-              "ddp-smoke"
+              "ddp-smoke",
+              "ddp-volcano-smoke"
             ],
             "title": "Kind",
             "type": "string"
@@ -7971,6 +8015,7 @@
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
+              "kubernetes-ddp-volcano-experimental",
               "mixed"
             ],
             "title": "Execution Mode",
@@ -8077,6 +8122,33 @@
         "title": "ValidationError",
         "type": "object"
       },
+      "VolcanoScope": {
+        "additionalProperties": false,
+        "properties": {
+          "profile": {
+            "const": "ddp-volcano-smoke-v1",
+            "title": "Profile",
+            "type": "string"
+          },
+          "queue_name": {
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "title": "Queue Name",
+            "type": "string"
+          },
+          "queue_uid": {
+            "format": "uuid",
+            "title": "Queue Uid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile",
+          "queue_name",
+          "queue_uid"
+        ],
+        "title": "VolcanoScope",
+        "type": "object"
+      },
       "WorkloadPage": {
         "properties": {
           "items": {
@@ -8141,6 +8213,7 @@
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
+              "kubernetes-ddp-volcano-experimental",
               "mixed"
             ],
             "title": "Execution Mode",
@@ -12458,6 +12531,7 @@
                 "cpu-smoke",
                 "gpu-smoke",
                 "ddp-smoke",
+                "ddp-volcano-smoke",
                 "serving-lws"
               ],
               "title": "Kind",
@@ -12573,6 +12647,7 @@
                 "cpu-smoke",
                 "gpu-smoke",
                 "ddp-smoke",
+                "ddp-volcano-smoke",
                 "serving-lws"
               ],
               "title": "Kind",

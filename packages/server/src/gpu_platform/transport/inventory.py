@@ -103,7 +103,9 @@ def register_inventory(app, service, run, token, key):
     def scan(agent_id: UUID, body: InventoryScan, authorization: str | None = Header(default=None)):
         return run(
             lambda: inventory.agent(
-                token(authorization), agent_id, scan=body.model_dump(mode="json")
+                token(authorization),
+                agent_id,
+                scan=body.model_dump(mode="json", exclude_unset=True),
             )
         )
 

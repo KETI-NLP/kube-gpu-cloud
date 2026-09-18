@@ -5,6 +5,7 @@ No Kubernetes I/O, admission, reservation, execution, or legacy adapter switchin
 
 import json
 import re
+from copy import deepcopy
 from dataclasses import dataclass
 
 from gpu_platform_evidence import canonical, digest
@@ -13,6 +14,7 @@ from gpu_platform_evidence.node_observation import uuid
 from gpu_platform_agent.cpu_jobs import HASH, LABEL, subset
 from gpu_platform_agent.ddp_jobs import RANK, DdpConfig, DdpJobs
 from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.quantities import same_resources
 
 PROFILE = "ddp-volcano-plan-v1"
 GROUP = "scheduling.k8s.io/group-name"
@@ -172,6 +174,15 @@ def validate_queue(binding: QueueBinding, current: dict) -> None:
 
 def validate_object(expected: dict, current: dict, uid_pin: str) -> None:
     uuid(uid_pin)
+    if expected.get("kind") == "PodGroup":
+        # The API canonicalizes resource quantities (4000m -> 4, 8192Mi -> 8Gi).
+        current = deepcopy(current)
+        resources = expected["spec"]["minResources"]
+        check(
+            same_resources(resources, current.get("spec", {}).get("minResources")),
+            "PodGroup resource envelope changed",
+        )
+        current["spec"]["minResources"] = resources
     meta = current.get("metadata", {})
     check(
         meta.get("uid") == uid_pin

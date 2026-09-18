@@ -255,6 +255,8 @@ class CpuJournal(Journal):
         return json.loads(row[0]) if row else {}
 
     def check_create(self):
+        if hasattr(self.jobs, "creation_guard"):
+            self.jobs.creation_guard()
         if self.inventory_control.enabled and not self.inventory_control.cycle_permit:
             raise ProtocolError("central inventory permission required for new creation")
         scope = self.scope_status()

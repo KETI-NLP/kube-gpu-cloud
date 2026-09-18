@@ -218,7 +218,7 @@ def create_app(
             UUID(PROFILES[body.kind].template) if body.kind in PROFILES else FAKE_TEMPLATE
         ) or body.template.version not in ({1, 2, 3, 4, 5} if body.kind == "ddp-smoke" else {1}):
             raise Problem("UnsupportedTemplate", 422, "등록된 고정 template/pool만 지원합니다.")
-        if body.kind == "ddp-smoke" and body.parameters.epochs != 1:
+        if body.kind in {"ddp-smoke", "ddp-volcano-smoke"} and body.parameters.epochs != 1:
             raise Problem(
                 "UnsupportedDdpProfile", 422, "DDP smoke는 고정 검증 데이터와 step 수만 지원합니다."
             )

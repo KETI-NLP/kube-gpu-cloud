@@ -16,7 +16,14 @@ class RankScope(Input):
     image: str = Field(max_length=512, pattern=r"^[a-zA-Z0-9./:_-]+@sha256:[a-f0-9]{64}$")
 
 
+class VolcanoScope(Input):
+    profile: Literal["ddp-volcano-smoke-v1"]
+    queue_name: str = Field(pattern=r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+    queue_uid: UUID
+
+
 class GroupScope(Input):
+    volcano: VolcanoScope | None = None
     checkpoint_storage: CheckpointStorage | None = None
     checkpoint_execution: CheckpointExecution | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
@@ -41,6 +48,7 @@ class RankReference(Input):
 
 
 class GroupReference(Input):
+    podgroup_uid: UUID | None = None
     scope: GroupScope
     service_uid: UUID | None
     ranks: list[RankReference] = Field(min_length=2, max_length=2)

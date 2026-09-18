@@ -1,5 +1,7 @@
 # v0.49 학습 Job·Volcano PodGroup compiler
 
+v0.50 후속: [API·worker 제어 연결](volcano-training-control-contract.md)을 구현했다. 아래는 v0.49 compiler 자체의 범위이며 실제 gang 학습 수용은 계속 후속이다. PodGroup resource quantity의 API 정규화 동등 비교를 추가했다.
+
 2026-09-18 / T-VOL-01. [학습·추론 공통 역할](volcano-training-integration.md)의 첫 구현이다. **manifest 생성·신원/소유 관계 검증만 구현했으며 실제 학습 adapter 전환·gang 실행은 아직 하지 않았다.** 기존 실제 DDP 시험은 계속 기존 Job 경로의 증거다.
 
 ## 선택과 이유

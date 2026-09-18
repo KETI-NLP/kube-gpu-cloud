@@ -24,6 +24,7 @@ class AgentRegistration(Input):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "kubernetes-ddp-volcano-experimental",
     ] = "local-simulated"
 
 
@@ -50,6 +51,7 @@ class AgentView(BaseModel):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "kubernetes-ddp-volcano-experimental",
     ]
 
 
@@ -79,6 +81,7 @@ class Result(Input):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "kubernetes-ddp-volcano-experimental",
     ]
     allocations: list[Allocation] = Field(max_length=128)
     observed_at: AwareDatetime

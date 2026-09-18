@@ -46,6 +46,16 @@ PROFILES = {
         4294967296,
         "UnsupportedDdpProfile",
     ),
+    "ddp-volcano-smoke": Profile(
+        "kubernetes-ddp-volcano-experimental",
+        "22222222-2222-4222-8222-222222222227",
+        "33333333-3333-4333-8333-333333333342",
+        2,
+        1,
+        2000,
+        4294967296,
+        "UnsupportedVolcanoTrainingProfile",
+    ),
 }
 
 

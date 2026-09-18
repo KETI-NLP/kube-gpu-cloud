@@ -157,6 +157,12 @@ class Recovery:
         return source
 
     def challenge(self, actor, workload, issuer, reason):
+        if workload["execution_mode"] == "kubernetes-ddp-volcano-experimental":
+            raise Problem(
+                "UnsupportedRecoveryProfile",
+                422,
+                "Volcano PodGroup을 포함한 독립 복구 profile은 아직 지원하지 않습니다.",
+            )
         if workload["execution_mode"] == "kubernetes-ddp-experimental" and (
             not issuer or issuer["backend"] != "kubernetes-ddp-v1"
         ):

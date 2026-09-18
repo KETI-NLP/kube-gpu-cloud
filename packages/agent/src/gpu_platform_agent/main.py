@@ -143,6 +143,7 @@ def main():
             "kubernetes-cpu-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
+            "kubernetes-ddp-volcano-experimental",
         ],
         default="local-simulated",
     )
@@ -169,7 +170,12 @@ def main():
             runtime = identity.get("runtime", "local-simulated")
             values = json.loads(args.kubernetes_config.read_text())
             backend: CpuJobs
-            if runtime == DdpJobs.runtime:
+            from gpu_platform_agent.volcano_jobs import VolcanoConfig, VolcanoJobs
+
+            if runtime == VolcanoJobs.runtime:
+                volcano_config = VolcanoConfig(values)
+                backend = VolcanoJobs(KubernetesHTTPS(volcano_config), volcano_config)
+            elif runtime == DdpJobs.runtime:
                 ddp_config = DdpConfig(values)
                 backend = DdpJobs(KubernetesHTTPS(ddp_config), ddp_config)
             elif runtime in {GpuJobs.runtime, CpuJobs.runtime}:

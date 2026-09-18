@@ -201,6 +201,7 @@ class Accounting:
                     "kubernetes-cpu-experimental",
                     "kubernetes-gpu-experimental",
                     "kubernetes-ddp-experimental",
+                    "kubernetes-ddp-volcano-experimental",
                 }
                 else "mixed_runtime_observations"
             )

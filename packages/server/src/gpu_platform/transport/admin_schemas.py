@@ -106,6 +106,7 @@ class DiagnosticsView(BaseModel):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "kubernetes-ddp-volcano-experimental",
         "serving-reservation-only",
         "kubernetes-serving-experimental",
     ]

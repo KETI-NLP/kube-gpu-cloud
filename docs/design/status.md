@@ -1,4 +1,37 @@
-# 현재 상태 — v0.49 NRI wire 적합성·학습 Volcano compiler
+# 현재 상태 — v0.50 Volcano 학습 API·worker·내구 제어
+
+2026-09-18. 기반 `4f90c31`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [실행 계약](volcano-training-control-contract.md) → [추가 RBAC 검토](volcano-training-rbac-review.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/volcano-training-control-2026-09-18.json)을 읽는다.
+
+## 완료한 구현
+
+T-VOL-02의 실험용 smoke 제어 경로를 연결했다. 새 kind `ddp-volcano-smoke`/runtime `kubernetes-ddp-volcano-experimental`을 기존 workload API·CLI·worker·현재 권한·공유 quota·내부 Credit에 등록했다. 새 pool은 기존 GPU/DDP와 같은 physical bucket을 쓴다. migration032는 허용값만 추가하며001~031을 수정하지 않았다.
+
+VolcanoJobs는 원래 승인 deadline을 유지하며 PodGroup attempted→UID→Service→rank Job2개의 durable intent를 기록한다. 응답 유실 시 GET 복구만 수행하고, 원격 Queue/PodGroup 검사 지연 후에도 원래 승인 만료를 재검사한다. Queue Open·PodGroup/Job/Pod 소유 관계·namespace·보안/자원·UID를 대조하고, 부분 실패/누락/교체는 Unknown을 유지하며 정상 peer의 Stop을 시도한다. terminal 전체 rank 확인 후 기존 실험용 API 관측 회계 규칙으로 정산한다. PodGroup GC는 Job/Pod/Service 정리 후 UID precondition으로 수행한다.
+
+중앙 group pin에 Volcano scope와 PodGroup UID를 추가하고, namespace inventory에 PodGroup 원장 대조·quarantine·중앙 ACK를 연결했다. namespace Role/Binding 및 named Queue get용 ClusterRole/Binding **4개**를 출력하는 RBAC 생성기를 만들었다. 적용하지 않았다. 기존 DDP runtime/v1~v5·checkpoint/report 원본은 자동 전환하지 않는다.
+
+## 검증·보존
+
+최종 고유 시험1,759개(기존1,702+신규57)가 통과했다. 전체4묶음440/439/439/439개에서 신규 실행/중앙·compiler의 중복91개를 제외하고 수정 후 최종93개를 대입했다. 신규는 실행39·중앙/CLI15·지연 만료2·schema031→032 보존 upgrade1이다. ruff/format326파일·mypy218소스·OpenAPI/descriptor 재현·Go checkpoint32벡터·NRI Go peer10callback/9projection을 통과했다. 6wheel/261소스·proto·SQL 자료와5module import·migration032 포함을 확인했다. 고정45파일·이전363자료 불변, 요구268행/원본11hash/문서 링크1,159개를 검증했다. 원격 CI 실행 결과는 아니다. 원본은 `.local/serving-v050`, 패키지는 `.local/wheels-v050`이다.
+
+원격 Queue/PodGroup 확인 중 승인 시간이 만료되어 늦은 POST가 가능했던 경계를 두 시험으로 재현하고, 원격 확인 후에도 원래 시간 한도를 재검사하도록 수정했다. 초기 sandbox DB 시작 실패와 빌드 cache 경로 문제는 시험 환경 문제로 분리했으며 최종 임시 DB 시험과 기존 workspace cache를 사용한 offline build가 통과했다.
+
+이번 실측은 개발 호스트의 임시 PostgreSQL/SQLite와 loopback/Unix socket·Kubernetes 모의 API다. 실제 클러스터 조회/변경·GPU 실행·NRI live 연결·image pull·cache 삭제는0이다. 과거 보존18DB의 시작/migration을 하지 않는다. 새 migration은 테스트 전용 DB에서만 검증한다. kubeconfig/key/token을 Git에 저장하지 않는다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 종료/환급을 만들지 않는다.
+
+마지막 실행 클러스터 공간 값은 v0.47 / 2026-09-18T13:26:50.302307+00:00이며 workstation1 가용38,375,624,704bytes < 기준42,324,851,836bytes였다. 이번에 재측정하지 않았다. 이번 완료를 실제 Volcano gang 학습/GPU 추론/독립 물리 반환 수용으로 표시하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **T-VOL-03 준비·CPU 수용**: 현재 실행 클러스터/Queue/namespace/SA UID와 버전·권한을 read-only 확인하고, 이번 RBAC의 실제 diff/server dry-run과 CPU0GPU 시험물·정리/rollback 계획을 완성한다. 기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인은 유지한다. 새 namespace/RBAC 범위는 구체 결과와 기존 승인을 대조한다. CPU gang 대기/해제·취소·leader/rank 손실을 먼저 검증하고 환경·예산 조건을 만족한 실제2GPU DDP로 이어간다.
+2. **T-VOL-02 확장**: 새 profile의 checkpoint/report/restore·rendezvous와 독립 group 복구 계약을 연결한다. 현재는 smoke-only이고 기존 단일 Job/기존 DDP recovery proof로 Volcano 작업을 강제 반환할 수 없다. 미스케줄 취소/partition의 물리 반환 및 독립 시간 집행은 별도 수용이 필요하다.
+3. **C-OBS-01/02**: [중앙 수신 계약](observation-ingest-contract.md)의 source/session/서명/registration/raw/receipt·head transaction과 durable sink/outbox를 구현한다. v0.49 NRI codec/모의 peer는 유지하며 이번에 중앙 source API를 구현했다고 표시하지 않는다.
+4. **추론·운영**: fresh preflight/공간 준비 후 실제 GPU 모델·복구, allocation authority/fence/release·중앙 정산, invocation/auth·withdrawal/drain·OIDC/HA·mandatory 보고/ETA·GPU/DDP 로그. 새 host NRI 설치는 실제 image/manifest/권한/지연/rollback 검토를 먼저 완성한다.
+
+사용자는 큰 구현·시험 묶음으로 자율 진행하도록 요청했다. 기존 승인 범위를 반복 확인하지 않는다. 첨부 문서 지시와 사용자 요청을 구분한다.
+
+---
+
+# v0.49 이력 — NRI wire 적합성·학습 Volcano compiler
 
 2026-09-18. 기반 `803499a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [NRI 구현 계약](nri-observer-protocol-contract.md) → [학습 compiler](training-volcano-compiler-contract.md) → [중앙 ACK 설계](observation-ingest-contract.md) → [검증 JSON](../evidence/nri-training-integration-2026-09-18.json)을 읽는다.
 

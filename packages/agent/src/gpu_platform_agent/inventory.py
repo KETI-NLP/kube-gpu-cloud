@@ -128,7 +128,7 @@ def inspect_scope(backend, states):
                 "MissingEvidence",
             )
     issues.sort(key=lambda i: (i["kind"], i["name"] or "", i["uid"] or "", i["reason"]))
-    return {
+    report = {
         "schema_version": 1,
         "namespace_uid": backend.config["namespace_uid"],
         "counts": {"jobs": len(jobs), "pods": len(pods), "services": len(services)},
@@ -140,3 +140,6 @@ def inspect_scope(backend, states):
             ]
         ),
     }
+    if hasattr(backend, "extend_inventory"):
+        backend.extend_inventory(states, report)
+    return report

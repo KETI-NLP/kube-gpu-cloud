@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.50: [Volcano 멀티노드 학습 제어](docs/design/volcano-training-control-contract.md)를 기존 API/CLI·worker·권한·quota/Credit에 연결했다. 명시 smoke profile·PodGroup UID 복구/취소·전체 rank 종료 확인을 로컬에서 검증하며, 실제 클러스터 gang 학습은 후속 수용 단계다.
+
 v0.49: [Python NRI 관측 통신](docs/design/nri-observer-protocol-contract.md)과 [학습용 Volcano manifest compiler](docs/design/training-volcano-compiler-contract.md)를 구현했다. 공식 Go 모의 런타임과 wire 호환성을 검증했으며 실제 NRI 배포·학습 backend 전환은 후속이다.
 
 

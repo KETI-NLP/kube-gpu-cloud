@@ -51,7 +51,9 @@ class CheckpointSelection(Input):
 class Submit(Input):
     checkpoint: CheckpointSelection | None = None
     project_id: UUID
-    kind: Literal["training", "cpu-smoke", "gpu-smoke", "ddp-smoke"] = "training"
+    kind: Literal["training", "cpu-smoke", "gpu-smoke", "ddp-smoke", "ddp-volcano-smoke"] = (
+        "training"
+    )
     template: Template = Field(default_factory=Template)
     resources: Resources = Field(default_factory=Resources)
     limits: Limits = Field(default_factory=Limits)
@@ -73,6 +75,7 @@ class Accepted(BaseModel):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "kubernetes-ddp-volcano-experimental",
         "mixed",
     ]
     links: dict[str, str]
@@ -100,6 +103,7 @@ class WorkloadView(BaseModel):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "kubernetes-ddp-volcano-experimental",
         "mixed",
     ]
     artifact_state: str
@@ -135,6 +139,7 @@ class UsageView(BaseModel):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "kubernetes-ddp-volcano-experimental",
         "mixed",
     ]
     evidence: str

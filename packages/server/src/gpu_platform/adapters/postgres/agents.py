@@ -200,6 +200,7 @@ class Agents:
             "kubernetes-cpu-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
+            "kubernetes-ddp-volcano-experimental",
         }:
             if (
                 delivery.action == "Authorize"
@@ -224,6 +225,7 @@ class Agents:
             "kubernetes-cpu-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
+            "kubernetes-ddp-volcano-experimental",
         }:
             raise Problem("UnsupportedOutcome", 409, "이 runtime은 자연 완료를 지원하지 않습니다.")
         if result["evidence"] != agent["runtime"]:
@@ -239,8 +241,14 @@ class Agents:
         if command is None:
             raise Problem("NotFound", 404, "이 agent의 명령이 아닙니다.")
         group = result.get("group")
+        from gpu_platform.domain.volcano_training import validate_observation
+
+        validate_observation(agent["runtime"], result)
         if group:
-            if agent["runtime"] != "kubernetes-ddp-experimental":
+            if agent["runtime"] not in {
+                "kubernetes-ddp-experimental",
+                "kubernetes-ddp-volcano-experimental",
+            }:
                 raise Problem("EvidenceRuntimeMismatch", 409, "DDP 전용 실행 식별자입니다.")
             spec = self.c.execute(
                 "SELECT w.spec FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE a.id=%s",
@@ -259,6 +267,8 @@ class Agents:
             if old_group:
                 old_refs = old_group["body"]
                 pairs = [(old_refs, merged, "service_uid")]
+                if agent["runtime"] == "kubernetes-ddp-volcano-experimental":
+                    pairs.append((old_refs, merged, "podgroup_uid"))
                 for old_rank, new_rank in zip(old_refs["ranks"], merged["ranks"], strict=True):
                     pairs.extend((old_rank, new_rank, k) for k in ("job_uid", "pod_uids"))
                 if old_refs["scope"] != merged["scope"]:
