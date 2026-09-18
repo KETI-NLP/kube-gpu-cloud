@@ -10,6 +10,7 @@ from gpu_platform.application.investigations import (
 )
 from gpu_platform.application.ports import Runtime, UnitOfWork
 from gpu_platform.application.scheduler import Scheduler
+from gpu_platform.application.serving_groups import ServingGroupWorker
 from gpu_platform.application.serving_reservations import ServingReservations
 from gpu_platform.domain.models import Actor, Problem
 
@@ -151,6 +152,7 @@ class Worker:
 
     def cycle(self) -> bool:
         changed = ServingReservations(self.uow).reconcile()
+        changed += ServingGroupWorker(self.uow, None).reconcile()
         Scheduler(self.uow, self.runtime).tick()
         applied = self.once()
         return bool(changed) or applied

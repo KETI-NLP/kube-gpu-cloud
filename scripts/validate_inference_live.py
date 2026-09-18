@@ -256,7 +256,9 @@ def manifests(trial, owner, deadline):
         },
     }
     lws = compile_group(trial, trial, trial, RANKS)
-    guard = (ROOT / "scripts/probes/serving_guard.py").read_text()
+    from importlib.resources import files
+
+    guard = files("gpu_platform.domain").joinpath("serving_guard.py").read_text()
     for key in ["leaderTemplate", "workerTemplate"]:
         spec = lws["spec"]["leaderWorkerTemplate"][key]["spec"]
         c = spec["containers"][0]

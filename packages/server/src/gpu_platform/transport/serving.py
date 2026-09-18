@@ -9,6 +9,7 @@ from fastapi import Header, Query, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from gpu_platform.application.serving import ServingDeployments, ServingPlans
+from gpu_platform.application.serving_groups import ServingGroupService
 from gpu_platform.domain.models import Problem
 
 
@@ -35,7 +36,16 @@ class ServingDraftView(BaseModel):
     profile: Literal["qwen25-05b-lws-v1"]
     max_allocated_seconds: int
     plan: dict
-    state: Literal["Draft", "Reserved", "ReservationUnknown", "Stopped"]
+    state: Literal[
+        "Draft",
+        "Reserved",
+        "ReservationUnknown",
+        "ExecutionPending",
+        "Submitted",
+        "Stopping",
+        "ExecutionUnknown",
+        "Stopped",
+    ]
     revision: int
     created_at: datetime
     stopped_at: datetime | None
@@ -84,6 +94,7 @@ def register_serving_plans(app, service, run, token):
 
 def register_serving_deployments(app, service, run, token, key):
     manager = ServingDeployments(service.uow)
+    groups = ServingGroupService(service.uow)
     path = "/api/v1/serving-deployments"
 
     @app.post(path, response_model=ServingDraftView, status_code=201)
@@ -121,6 +132,23 @@ def register_serving_deployments(app, service, run, token, key):
     @app.post(path + "/{deployment_id}:preflight", response_model=ServingPreflightView)
     def preflight(deployment_id: UUID, authorization: str | None = Header(default=None)):
         return run(lambda: manager.preflight(token(authorization), deployment_id))
+
+    @app.get(path + "/{deployment_id}/group")
+    def group(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: groups.get(token(authorization), deployment_id))
+
+    @app.get(path + "/{deployment_id}/group/events")
+    def group_events(
+        deployment_id: UUID,
+        after_position: int = Query(default=0, ge=0, le=2**63 - 1),
+        limit: int = Query(default=50, ge=1, le=200),
+        authorization: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: groups.get(
+                token(authorization), deployment_id, after=after_position, limit=limit
+            )
+        )
 
     @app.post(path + "/{deployment_id}:stop", response_model=ServingDraftView)
     def stop(

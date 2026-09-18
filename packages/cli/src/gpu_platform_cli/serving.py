@@ -36,6 +36,18 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.preflight_serving(deployment_id))
 
+    @serving.command("group")
+    def group(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.serving_group(deployment_id))
+
+    @serving.command("group-events")
+    def group_events(
+        ctx: typer.Context, deployment_id: str, limit: int = 50, after_position: int = 0
+    ):
+        with connection(ctx) as client:
+            emit(client.serving_group_events(deployment_id, limit, after_position))
+
     @serving.command("stop")
     def stop(
         ctx: typer.Context,

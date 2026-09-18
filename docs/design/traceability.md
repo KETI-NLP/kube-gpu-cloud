@@ -14,6 +14,8 @@ v0.18 FR-29/30/31/32/34와 AT-07/13/51의 부분 증거는 [실제 Pod 보고 �
 
 v0.40 FR-02·03·05·07·14·15·16·26·46, UR-02의 내부 추론 예약 부분은 [예약 계약의 검증표](serving-reservations-contract.md)와 [실제 테스트](../../tests/test_serving_reservations.py)에 연결한다. FR-49·50의 실제 serving 실행/endpoint 수용 완료를 의미하지 않는다.
 
+v0.41 FR-02/03/05/07/14/15/16/26/49/50/87·UR-02의 추가 부분 증거는 [GroupAttempt 계약](serving-groups-contract.md)과 [테스트](../../tests/test_serving_groups.py)에 연결한다. 실제 GPU 엔진·전체 rank 반환/정산·gateway 수용 완료로 계산하지 않는다.
+
 ## FR: 개별 기능
 
 | ID | 원래 기능 | 원래 우선순위 | 주관 WP / 구현 티켓 | 단계·설계 | 검증 연결 (각 FR 자체 수용 기준 포함) |

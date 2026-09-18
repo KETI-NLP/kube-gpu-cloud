@@ -618,6 +618,20 @@ class Client:
             params={"project_id": project_id, "limit": limit, "after_position": after_position},
         )
 
+    def serving_group(self, deployment_id):
+        from uuid import UUID
+
+        return self.request("GET", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/group")
+
+    def serving_group_events(self, deployment_id, limit=50, after_position=0):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/group/events",
+            params={"limit": limit, "after_position": after_position},
+        )
+
     def preflight_serving(self, deployment_id):
         from uuid import UUID
 

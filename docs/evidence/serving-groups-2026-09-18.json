@@ -1,0 +1,112 @@
+{
+  "version": "v0.41",
+  "date": "2026-09-18",
+  "base_commit": "a200e8ad139b584fb7c4e9a1212563054d451c5e",
+  "ticket": "R-04c2b1",
+  "scope": "Internal GroupAttempt admission, durable separate dispatch and bounded scoped LWS I/O; default launch rejected",
+  "schema": 30,
+  "public_serving_enabled": false,
+  "public_activation_endpoint": false,
+  "runtime_acceptance_authority_implemented": false,
+  "physical_allocation_settlement_implemented": false,
+  "new_read_api_paths": [
+    "/api/v1/serving-deployments/{deployment_id}/group",
+    "/api/v1/serving-deployments/{deployment_id}/group/events"
+  ],
+  "preflight": {
+    "ready_for_trial": false,
+    "reasons": [
+      "StoragePreparationRequired"
+    ],
+    "storage": [
+      {
+        "node": "workstation1",
+        "required_bytes": 42324851836,
+        "available_bytes": 38385090560,
+        "fits": false
+      },
+      {
+        "node": "spark-6bd6",
+        "required_bytes": 42694130584,
+        "available_bytes": 3666314903552,
+        "fits": true
+      }
+    ],
+    "as_of": "2026-09-18T09:06:59.886025+00:00",
+    "execution_authorization": false,
+    "uncompressed_image_size_measured": false
+  },
+  "cluster_mutations": 0,
+  "gpu_jobs_started": 0,
+  "model_requests": 0,
+  "image_pulls": 0,
+  "cache_deletions": 0,
+  "historical_databases_started_or_migrated": 0,
+  "validation": {
+    "status": "passed",
+    "unique_collected_and_passed_cases": 1169,
+    "regression_shards": [
+      {
+        "log": "shard-0.log",
+        "passed": 284,
+        "seconds": 565.76
+      },
+      {
+        "log": "shard-1.log",
+        "passed": 283,
+        "seconds": 780.6
+      },
+      {
+        "log": "shard-2.log",
+        "passed": 283,
+        "seconds": 630.9
+      },
+      {
+        "log": "shard-3.log",
+        "passed": 283,
+        "seconds": 738.2
+      }
+    ],
+    "new_group_tls_unique_cases": 36,
+    "new_test_logs": [
+      "groups-second.log: initial 34 passed",
+      "groups-final.log: 35 passed, upgrade fixture failure",
+      "upgrade-final.log: corrected upgrade fixture passed",
+      "pagination-recheck.log: strengthened pagination scenario passed"
+    ],
+    "resolved_test_fixture_failures": [
+      "Upgrade fixture named nonexistent credit_accounts; corrected to billing_accounts/credit_postings",
+      "Pagination fixture tried new admission after Unknown; existing CreditExposureUncertain correctly refused it. Both groups are now reserved before the first becomes Unknown."
+    ],
+    "ruff": "passed",
+    "format_files": 275,
+    "mypy_sources": 186,
+    "openapi": "current; 2 added GET paths; existing path definitions preserved; serving state/mode enums extended",
+    "design_requirements": 268,
+    "handoff_hashes": 11,
+    "logs": ".local/serving-v041",
+    "wheels": ".local/wheels-v041",
+    "cli_validation": "CLI/client through in-process real API routes; existing full-suite real HTTP/CLI journeys also passed"
+  },
+  "artifact_verification": {
+    "base_commit": "a200e8ad139b584fb7c4e9a1212563054d451c5e",
+    "immutable_files": 43,
+    "built_wheels": 6,
+    "matching_wheel_source_sql_items": 216,
+    "existing_openapi_paths_unchanged": true,
+    "added_openapi_paths": 2,
+    "schema": 30,
+    "historical_databases_stopped": 18,
+    "frozen_files": 310
+  },
+  "remaining": [
+    "R-04b-GPU: actual heterogeneous GPU model acceptance after storage preparation",
+    "R-04c2b2: accepted runtime/provider binding, allocation evidence, independent all-rank fencing and accounting",
+    "R-04c3: invocation audience, gateway, withdrawal/drain and independent deadline"
+  ],
+  "preserved_unknown": {
+    "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+    "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+    "fabricated_release_or_refund": false
+  }
+}

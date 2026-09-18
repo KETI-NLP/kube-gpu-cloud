@@ -1,5 +1,9 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.41 — 내부 추론 GroupAttempt와 전용 전송
+
+[계약](serving-groups-contract.md), [검증 JSON](../evidence/serving-groups-2026-09-18.json). 새 serving-lws 회계 주체와 원자 예약 전환, 별도 내구 명령·기본 실행 gate, 생성 응답 유실/lease/late ACK, UID 삭제와 제한 재시도, 구조 관측·Pod 교체 중지, API/client/CLI 조회 및 schema030을 추가했다. 외부 생성 전 Unknown을 기록하며 API404를 반환/환급으로 해석하지 않는다. 실행 완료나 실제 모델 수용을 주장하지 않는다. 최종 테스트/패키지/보존 수치는 검증 JSON을 따른다.
+
 ## v0.40 — 내부 추론 예약과 회계 경계
 
 [계약](serving-reservations-contract.md), [검증 JSON](../evidence/serving-reservations-2026-09-18.json). 공통 quota/Credit 예약 함수를 batch와 serving이 재사용한다. 불변 배포/회계 연결, 별도 coordinator, 명령 DB guard, 현재 owner/manager·멱등/revision, 학습과의 동시 예산 경쟁, 감사 실패 rollback, 미전송 예약 만료/중지/철회와 Unknown 보존을 검증한다. 기존 미확정 할당에 종료 시각·차감/환급 기록을 만들지 않는다. 공개 serving 실행은 여전히 비활성이다. schema029는 임시 DB에만 적용한다. 테스트 범위·결과와 환경 조회는 검증 JSON의 최종 수치를 따른다.

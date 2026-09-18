@@ -29,7 +29,7 @@ def draft_view(row):
             **row,
             "execution_enabled": False,
             "reservation_created": row.get("reservation_created", False),
-            "reservation_active": row["state"] in {"Reserved", "ReservationUnknown"},
+            "reservation_active": row["state"] not in {"Draft", "Stopped"},
             "endpoint": None,
         }
     )
@@ -104,11 +104,16 @@ class ServingDeployments:
                 )
             if row["state"] == "Stopped":
                 raise Problem("AlreadyStopped", 409, "이미 중지된 배포입니다.")
-            row = (
-                release_unissued_serving(u, actor, row, "Cancelled")
-                if row["state"] == "Reserved"
-                else u.serving.stop(deployment_id)
-            )
+            if row["state"] in {"ExecutionPending", "Submitted", "Stopping", "ExecutionUnknown"}:
+                from gpu_platform.application.serving_groups import stop_group
+
+                row = stop_group(u, actor, row)
+            else:
+                row = (
+                    release_unissued_serving(u, actor, row, "Cancelled")
+                    if row["state"] == "Reserved"
+                    else u.serving.stop(deployment_id)
+                )
             response = draft_view(row)
             u.operations.remember(actor, project, action, key, digest, response)
             u.operations.audit(

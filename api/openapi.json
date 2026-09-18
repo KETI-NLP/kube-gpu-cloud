@@ -2453,7 +2453,8 @@
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
-              "serving-reservation-only"
+              "serving-reservation-only",
+              "kubernetes-serving-experimental"
             ],
             "title": "Execution Mode",
             "type": "string"
@@ -7536,6 +7537,10 @@
               "Draft",
               "Reserved",
               "ReservationUnknown",
+              "ExecutionPending",
+              "Submitted",
+              "Stopping",
+              "ExecutionUnknown",
               "Stopped"
             ],
             "title": "State",
@@ -15471,6 +15476,138 @@
           }
         },
         "summary": "Get"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/group": {
+      "get": {
+        "operationId": "group_api_v1_serving_deployments__deployment_id__group_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Group"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/group/events": {
+      "get": {
+        "operationId": "group_events_api_v1_serving_deployments__deployment_id__group_events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_position",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "title": "After Position",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Group Events"
       }
     },
     "/api/v1/serving-deployments/{deployment_id}:preflight": {

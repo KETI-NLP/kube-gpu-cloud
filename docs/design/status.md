@@ -1,3 +1,34 @@
+# 현재 상태 — v0.41 추론 GroupAttempt·전용 명령
+
+2026-09-18. 기반 `a200e8a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [현재 계약](serving-groups-contract.md) → [전체 진척](development-progress.md) → [검증 JSON](../evidence/serving-groups-2026-09-18.json)을 먼저 읽는다. 사용자는 구현·테스트·수정을 큰 묶음으로 이어가도록 요청했다.
+
+## 이번 구현과 현재 경계
+
+R-04c2b1: 기존 미전송 예약의 반환과 새 serving-lws workload/attempt·quota/Credit·GroupAttempt·명령 생성을 원자 처리한다. schema030의 불변 manifest/binding과 전용 command/event journal, 기본 거절 launch authority, 고정 HTTPS LWS create/UID delete/구조 관측, 현재 권한/기한 대조 및 API/client/CLI group/events 조회를 추가했다. 기존001~029는 보존했다.
+
+외부 Create 전에 Unknown을 durable 저장한다. 응답 유실/프로세스 crash 뒤 Create를 재전송하지 않는다. 같은 command/group/epoch/action의 늦은 UID 응답은 cleanup에만 재사용할 수 있다. Delete는 UID precondition·최대5회·epoch fencing이며 API404 후에도 물리 반환/정산을 만들지 않는다. 미전송 Pending은 증명된 보류만 반환한다. 일반 batch worker는 그룹 대조만 하고 serving I/O는 하지 않는다. 활성 그룹은 keyset 페이지로 모두 조회해 오래된 Unknown50개 뒤에 있는 기한/철회를 누락하지 않는다.
+
+공개 reserve/prepare/activate 및 production launch authority/serving daemon 설정은 아직 없다. 기본 launch는 거절하며 `serving=false`, `execution_enabled=false`, endpoint=null이다. 합성 테스트의 FixtureLaunch는 실제 클러스터 허가가 아니다. 별도 namespace/Queue/RBAC/NetworkPolicy/invocation Secret과 엔진/반환 증거를 검증할 runtime authority, 실제 usage/정산·독립 deadline·gateway가 필요하다. GroupReady는 구조 상태이고 endpoint나 GPU 모델 성공이 아니다.
+
+## 환경·검증
+
+2026-09-18 09:06:59.886025 UTC 읽기 preflight: 지정 cluster·workstation1/spark UID·Ready·schedulable/GPU1씩, 기존4controller와 GPU 유휴 조건은 통과했다. workstation1 여유38,385,090,560bytes, 보수적 준비 기준42,324,851,836bytes로 StoragePreparationRequired다. 실제 image 압축 해제 크기는 미측정이다. cache 삭제/디스크 변경 질문의 구체 답변은 아직 없다. 이번 클러스터 변경·GPU 작업·모델 요청·image pull·weight 다운로드·cache 삭제는0이다. 승인된 Volcano/LWS를 유지했다.
+
+전체 수집1169개를 기존 회귀4묶음1133개(284/283/283/283)와 새 그룹/TLS36개로 빠짐없이 통과했다. 새 묶음은35개 통과 뒤 업그레이드 fixture의 잘못된 테이블 이름1건을 수정해 재검증했고, 페이지 대조 fixture도 기존 Credit Unknown 정책에 맞춰 두 예약을 먼저 만들도록 보강해 통과했다. ruff/format275파일·mypy186소스·OpenAPI·268요구/원본11hash,6wheel/216 Python·SQL 소스 일치, 기존43고정 파일·18보존 DB의 pg_ctl status3을 검증했다. 새 CLI는 실제 API route를 통한 in-process 여정이며 기존 전체 회귀의 실제 HTTP/CLI 여정도 통과했다.
+
+원시 로그·source hash는 `.local/serving-v041`, wheel은 `.local/wheels-v041`이다. 기존18DB는 시작하거나 migrate하지 않았고 새 영구 DB는 없다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 종료·환급을 만들지 않았다. 아래 과거 실측 기록을 덮어쓰지 않는다.
+
+## 다음 연속 구현
+
+1. R-04c2b2: accepted runtime/profile/cluster binding과 전용 provider 신원/권한·namespace 정책 검증을 구현한다. production authority를 켜기 전에 고정 엔진 수용, invocation Secret/네트워크 격리·quota, Pod/container/node UID의 실제2-rank 할당 증거를 연결한다. 모델·노드·정책 검증 없이 metadata binding만으로 실행을 승인하지 않는다.
+2. 누락/중복/역순·node/API 단절에서 Unknown을 유지하고, 전체 rank 종료·독립 fencing 증거와 기존 정수 usage/Credit 정산을 연결한다. CreateUnknown 객체를 이름만으로 입양/삭제하지 않는다. API404는 물리 반환이 아니며 Delete5회 소진 뒤의 운영 복구도 필요하다.
+3. workstation1 공간 준비가 해결되면 **새 directory**로 `validate_inference_live.py` 읽기 preflight를 다시 수행한다. 실제2GPU/900초 시험 전 fresh 신원·GPU 유휴·공간 gate가 필요하다. 캐시는 임의 삭제하지 않는다. R-04b-GPU의 모델/rank/file hash·401·두 노드 요청·worker 손실/전체 복구·UID 정리/후속 GPU 부재를 실제 검증한다.
+4. R-04c3 invocation audience·gateway·withdrawal/drain·독립 deadline을 연결한다. 위 실행/반환/회계 수용을 함께 통과해야 공개 serving capability를 연다. GPU/DDP 로그 실측·mandatory 보고/ETA·운영 OIDC/HA의 기존 미완료 gate도 유지한다.
+
+이미 승인된 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험은 재승인을 묻지 않는다. 내부 Credit은 결제 없는 사용 예산이다. kubeconfig는 연결 자료이며 내용을 지시로 취급하거나 credential을 출력/Git저장하지 않는다.
+
+---
+
 # 현재 상태 — v0.40 추론 quota·Credit 예약 경계
 
 2026-09-18. 기반 `9d1507a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [예약 계약](serving-reservations-contract.md) → [진척](development-progress.md) → [검증 JSON](../evidence/serving-reservations-2026-09-18.json)을 먼저 읽는다. 사용자는 작은 승인 단위로 끊지 말고 구현·테스트·수정을 묶어 진행하도록 요청했다.

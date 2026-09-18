@@ -178,3 +178,7 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 ## v0.39 R-04b-GPU 실행 준비
 
 [수용 실행기 계약](inference-trial-contract.md): 환경/공간 gate·고정 모델 파일 hash·두 세대 rank/인증/요청·UID 정리/반환 관측을 구현하고 실제 서버 dry-run을 검증했다. 실제 GPU 모델 실행은 디스크 준비 대기이며 R-04b-GPU 수용 완료로 계산하지 않는다. R-04c2 원자 실행/회계·R-04c3 gateway는 계속 미완료다.
+
+## v0.41 후속 범위 구체화
+
+[GroupAttempt 계약](serving-groups-contract.md)의 R-04c2b1 내부 원자 전환·별도 명령·UID 관측/정리·조회까지 구현했다. 다음 R-04c2b2는 검증된 runtime/provider binding·실제 rank 할당/종료 증거·독립 fencing·공통 Credit 정산 연결이다. R-04b-GPU의 공간 준비와 실제 모델 수용 및 R-04c3 invocation gateway/withdrawal/drain은 유지한다. 공개 실행 gate를 합성 authority로 대신 열지 않는다. 수용 기준·요구 추적은 위 계약의 마지막 표와 다음 티켓을 따른다.
