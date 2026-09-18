@@ -1,5 +1,8 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.49: [Python NRI 관측 통신](docs/design/nri-observer-protocol-contract.md)과 [학습용 Volcano manifest compiler](docs/design/training-volcano-compiler-contract.md)를 구현했다. 공식 Go 모의 런타임과 wire 호환성을 검증했으며 실제 NRI 배포·학습 backend 전환은 후속이다.
+
+
 v0.48: [할당 v2·callback 내구 복구·권한 조합](docs/design/allocation-lifecycle-v2-contract.md)을 Python으로 구현했다. 로컬 fixture/관측 기반이며 실제 GPU 반환/정산은 아직 연결하지 않았다. Volcano는 학습·추론 공통 scheduler다. 현재 학습은 Job 기반 DDP이며 [학습 Volcano 통합](docs/design/volcano-training-integration.md)은 후속이다.
 
 

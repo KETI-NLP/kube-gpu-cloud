@@ -1,0 +1,262 @@
+{
+  "version": "v0.49",
+  "date": "2026-09-18",
+  "base_commit": "803499ab9459ec6af86fb9707cd57fa4f51e0029",
+  "scope": "P-01 local Python NRI observation protocol; T-VOL-01 offline Volcano training compiler; M-04 central observation ingest design",
+  "status": "locally_implemented_and_verified_with_explicit_live_and_central_gaps",
+  "product_sources_added": 3,
+  "test_modules_added": 2,
+  "public_api_changes": 0,
+  "central_schema": 31,
+  "production_execution_enabled": false,
+  "accounting_publish_enabled": false,
+  "validation": {
+    "unique_related_tests_passed": 447,
+    "existing_related_tests_passed": 358,
+    "new_tests_passed": 89,
+    "new_nri_tests": 52,
+    "new_training_tests": 37,
+    "full_collection_count": 1702,
+    "full_suite_rerun_this_turn": false,
+    "previous_full_suite_baseline": 1613,
+    "runs": [
+      {
+        "path": ".local/serving-v049/protocol-regression.xml",
+        "tests_passed": 327,
+        "unique_final_tests_counted": 243,
+        "sha256": "193249036c223cf41dcf2e8d4f37a66c8f1b071c4adbb2835c7d4c1d1b35118d"
+      },
+      {
+        "path": ".local/serving-v049/training-regression.xml",
+        "tests_passed": 115,
+        "unique_final_tests_counted": 115,
+        "sha256": "104cece0e9caf295f1accfb3f691ce2160c3b96e56e6f088c2c4b38228b97b90"
+      },
+      {
+        "path": ".local/serving-v049/new-final.xml",
+        "tests_passed": 89,
+        "unique_final_tests_counted": 89,
+        "sha256": "d0eec7ae950e6c35753630e0abdd5ef2a35e4e627a562a9668861912ead3c655"
+      }
+    ],
+    "counting": "Exclude both new modules from protocol-regression.xml and replace with new-final.xml. Earlier 82/84-test new runs are superseded, not added.",
+    "ruff": "passed",
+    "formatted_files": 320,
+    "mypy_sources": 215,
+    "openapi": "unchanged",
+    "podresources_descriptor": "unchanged",
+    "nri_descriptor": "pinned originals and reproducible descriptor verified",
+    "upstream_go_checkpoint_vectors": 32,
+    "go_nri_peer": {
+      "go_peer": {
+        "callbacks": 10,
+        "mutation_responses": 0,
+        "nri": "v0.11.0",
+        "status": "passed",
+        "ttrpc": "v1.2.7"
+      },
+      "projection_records": 9,
+      "chain": "verified",
+      "sensitive_fields": "excluded",
+      "live_connections": 0
+    },
+    "built_wheels": 6,
+    "matching_wheel_source_and_proto_items": 257,
+    "wheel_imports": {
+      "wheels": 6,
+      "modules": 5,
+      "nri_descriptor": true,
+      "old_artifacts_unchanged": 366,
+      "ci_extended": true
+    },
+    "fixed_files_unchanged": 45,
+    "historical_databases_stopped": 18,
+    "remote_ci_run": false,
+    "ci_change": "Added pinned NRI schema regeneration and upstream Go peer exchange checks",
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1126,
+      "fences": "balanced"
+    }
+  },
+  "implementation": {
+    "P-01": "Injected socket only; mux/unary framing, Configure/Register/Synchronize/Create/StateChange/Stop/Shutdown, allowlisted sanitized projections and hash chain; no live dialer or production durable sink",
+    "T-VOL-01": "Smoke-only offline two rank-specific batch/v1 Jobs plus shared PodGroup; trusted Queue/UID bindings, gang totals and ownership graph; no API/worker/backend switch",
+    "M-04": "Design only: source/session/signature/head/receipt/raw/current-registration and failure semantics; no routes or database tables implemented",
+    "sink_outcome_unknown": "Preserve pending original record and close; never replace same sequence with a different Gap record after an uncertain commit",
+    "observation_semantics": "Neither NRI callbacks nor GraphObserved authorizes physical release, quota return or Credit settlement"
+  },
+  "faults_verified": [
+    "fragmented mux and RPC headers/payloads, channel interleave, coalesced RPCs and empty mux",
+    "oversize/invalid flags/channels/frame order, malformed protobuf, partial EOF and timeout",
+    "Configure/Synchronize during pending RegisterPlugin, multi-chunk synchronization and redaction",
+    "sink failure and commit followed by lost acknowledgement, fresh reconnect session",
+    "forged plan/Queue UID, missing rank, duplicate UID, wrong owner or scheduler, privileged/resource mutations"
+  ],
+  "environment": {
+    "location": "Development host temporary Unix sockets and test PostgreSQL only",
+    "cluster_queries": 0,
+    "cluster_mutations": 0,
+    "gpu_runs": 0,
+    "live_nri_registrations": 0,
+    "runtime_restarts": 0,
+    "cluster_image_pulls": 0,
+    "cache_deletions": 0,
+    "historical_database_migrations": 0,
+    "last_cluster_preflight": "v0.47 / 2026-09-18T13:26:50.302307+00:00; not remeasured in v0.49",
+    "historical_unknown_workload": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+    "historical_unknown_attempt": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+    "historical_unknown_closed_or_refunded": false
+  },
+  "volcano": {
+    "role": "Shared scheduler for training and inference",
+    "training": "Offline compiler complete; legacy runtime remains rank Jobs, live Volcano gang training unverified",
+    "version": "1.15.2",
+    "server_dry_run_this_turn": false
+  },
+  "remaining": [
+    "T-VOL-02 explicit training backend/API/worker, permission/quota/Credit and durable create/cancel/recovery",
+    "C-OBS-01/02 central source/session/signature/receipt transactions and durable client sink/outbox",
+    "P-02 concrete collector image/manifests/RBAC/socket/latency/rollback review before live installation",
+    "T-VOL-03 CPU gang and subsequent budgeted GPU training acceptance",
+    "Real allocation authority, independent deadline/fence/release and central settlement",
+    "Live GPU inference, invocation/auth/drain, OIDC/HA and reporting/ETA operational acceptance"
+  ],
+  "source_provenance": [
+    {
+      "file": "nri-go.mod",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/go.mod",
+      "sha256": "d0ffcf06376f4b52dfc7b416db511072e07d7cbed0421c555ccef0249431998a"
+    },
+    {
+      "file": "nri-api.proto",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/api/api.proto",
+      "sha256": "86806f617e5a68d543d73c9a4c49876ca8e74b82ffac942efc6813d8bb6b978b"
+    },
+    {
+      "file": "nri-license",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "file": "volcano-podgroup.go",
+      "url": "https://raw.githubusercontent.com/volcano-sh/volcano/v1.15.2/pkg/controllers/podgroup/pg_controller_handler.go",
+      "sha256": "834e8a2857d78fea03e4b8bfa120828f53d1aa70b43698125741d1a72f091b88"
+    },
+    {
+      "file": "volcano-podgroup-helpers.go",
+      "url": "https://raw.githubusercontent.com/volcano-sh/volcano/v1.15.2/pkg/controllers/podgroup/pg_controller.go",
+      "sha256": "76df2f457dbf005a030d1fe0d8562f7759ba099ebf40ee9b63d79045cb8822ea"
+    },
+    {
+      "file": "volcano-constants.go",
+      "url": "https://raw.githubusercontent.com/volcano-sh/apis/v1.15.2/pkg/apis/scheduling/v1beta1/labels.go",
+      "sha256": "366d9caa07f28b859afe027243859ddae022cb8190d31b630f84bee02f44b947"
+    },
+    {
+      "file": "nri-mux.go",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/net/multiplex/mux.go",
+      "sha256": "ec6b78247e31c58e75f4b04d497cd6fe6c4b35f40103ae59135a93ce332555ab"
+    },
+    {
+      "file": "nri-mux-ttrpc.go",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/net/multiplex/ttrpc.go",
+      "sha256": "16acc580db6a7fc792049c747bfa968b150c3820bff9e5cb549ea3761475db9d"
+    },
+    {
+      "file": "ttrpc-protocol.md",
+      "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/PROTOCOL.md",
+      "sha256": "5eac35e6852825142a8f58327215f9ef7355d60c603f760345ecc6b0b80d7999"
+    },
+    {
+      "file": "ttrpc-request.proto",
+      "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/request.proto",
+      "sha256": "f6923fffbedf0a5446d216a3c3f42e50235fd2aabb1b8e1ab2c619e80bcfa0f0"
+    },
+    {
+      "file": "ttrpc-channel.go",
+      "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/channel.go",
+      "sha256": "1d7d15ebc50aa329daa196841af7195b6a1ace828cab0293b7262e99321828e5"
+    },
+    {
+      "file": "ttrpc-license",
+      "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "file": "google-status.proto",
+      "url": "https://raw.githubusercontent.com/googleapis/googleapis/2035e0ad89925e53b437d9459d5ca12b28af0e3e/google/rpc/status.proto",
+      "sha256": "f5bfd262e6705c7ae73f32e0ad8ee20ce8c0a2578df8c4f76ebf76b572f295ed"
+    },
+    {
+      "file": "ttrpc-status.proto",
+      "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/proto/status.proto",
+      "sha256": "393b484cdd6abd8d06fefa8c546470e6b61a7495a8f5ba4da0fb0c8afd3322d7"
+    }
+  ],
+  "research_notes": {
+    "unavailable_initial_paths": [
+      {
+        "file": "nri-mux.go",
+        "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/net/multiplex/multiplex.go",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "file": "volcano-podgroup-sync.go",
+        "url": "https://raw.githubusercontent.com/volcano-sh/volcano/v1.15.2/pkg/controllers/podgroup/pg_controller_sync.go",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "file": "ttrpc-any.proto",
+        "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/proto/any.proto",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "file": "volcano-pg-event.go",
+        "url": "https://raw.githubusercontent.com/volcano-sh/volcano/v1.15.2/pkg/controllers/podgroup/pg_controller_eventhandler.go",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "status_schema": "Uses the ttrpc v1.2.7 own proto/status.proto code-only stub, not the downloaded Google RPC status schema",
+    "go_usage": "Development compatibility oracle only; no Go product dependency added"
+  },
+  "new_artifact_sha256": {
+    "packages/agent/src/gpu_platform_agent/nri_observer.py": "d272e7771d6c6cb579b941a3d7d7bb8e7fd11d9ad909983ce2cd696dc109e0aa",
+    "packages/agent/src/gpu_platform_agent/training_volcano.py": "b265f4374760c11639ba0af9254121e851d21170fcc0660979ef567f5c6a569d",
+    "packages/evidence/src/gpu_platform_evidence/nri_wire.py": "e1fa9bda0934833b2da5e746d892e7f769ff3851b7d1ed90e06b45b51e585b80",
+    "packages/evidence/src/gpu_platform_evidence/proto/nri/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "packages/evidence/src/gpu_platform_evidence/proto/nri/README.md": "ba1df87750d0aaaa0d4fd4f75a5ddb5e2d4a62138aa5347859fccd58abe6477a",
+    "packages/evidence/src/gpu_platform_evidence/proto/nri/api.proto": "86806f617e5a68d543d73c9a4c49876ca8e74b82ffac942efc6813d8bb6b978b",
+    "packages/evidence/src/gpu_platform_evidence/proto/nri/nri.pb": "5fd7a795792dc72bbb0c874afdfa498733a4eafd0f5707cd1fe88b4049ff6911",
+    "packages/evidence/src/gpu_platform_evidence/proto/nri/proto/status.proto": "393b484cdd6abd8d06fefa8c546470e6b61a7495a8f5ba4da0fb0c8afd3322d7",
+    "packages/evidence/src/gpu_platform_evidence/proto/nri/request.proto": "f6923fffbedf0a5446d216a3c3f42e50235fd2aabb1b8e1ab2c619e80bcfa0f0",
+    "packages/evidence/src/gpu_platform_evidence/proto/nri/sources.json": "a994cd131b2daabeca9c6e50391927d5a64c6e64bb70f2d534a1263ca1afa2ad",
+    "scripts/nri_compatibility.py": "8b20c3dfe123c0b1671841c57c80fa798a2a270cb1f9d8dc818ad5e2a1728062",
+    "scripts/nri_oracle/README.md": "bdef68b68cf2d90bb03ed60c11087199739bb6c4ed564e88795f726884b0f731",
+    "scripts/nri_oracle/go.mod": "9705c0610d840b5651ed33b82091a01d78268bbe043407826cd26fa9331bc6af",
+    "scripts/nri_oracle/go.sum": "56960e99c8b0be15c0dc0c0f5cebf574e8b25786e98eec7db01da6497eda0a2d",
+    "scripts/nri_oracle/main.go": "dc21aaa48c6c8ab59214b637140f94e3b076517127f713000b8529720b938107",
+    "scripts/nri_proto.py": "5f53f7b134868c69062f9206bf8b2217b55cf9584dd1962ac0f56f1d27679c92",
+    "tests/test_nri_protocol.py": "7a79cf1b9cb82433d9b99438b72dcc8c0a1ad7be96b5194e6e23a95c5e072509",
+    "tests/test_training_volcano.py": "9ae1496da499d370a97362f11587cfcc054de290f166205be106258d2ff7b4c8"
+  },
+  "local_validation_sha256": {
+    ".local/serving-v049/verification.json": "ca93778eb2ebea594aa4e8bab7267f092a983af42358834e9bfbf0fe6932a18a",
+    ".local/serving-v049/wheel-import.json": "8a7000631e45ffe54980ca7ebf5afd7e42a6a3314c2a3125d8fce938305b98ba",
+    ".local/serving-v049/go-peer-final.json": "84db912a47c70a4fecc221e3d6f001126c5336fd611db95b5c121dbced5da8cb",
+    ".local/serving-v049/collection-final.txt": "0b0f0c5459d9468801e927923759f5f9f117415528b9cf0f43180a76c80491ea",
+    ".local/serving-v049/final-sources.json": "0539f5cf03b5d88e45520bc0794a0c97ab8d805d3ab7426d2c35018ad1bada64",
+    ".local/serving-v049/historical-db-status.json": "ebf411fd4a0343bee6ce8428afd3aca2bb7b2f59783785c589b93efd3061cbbf",
+    ".local/serving-v049/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    ".local/serving-v049/format.log": "b97a8d0bc243470d227e418032b6895b1e996be9295ec0d050fe7b8f6bb3cd01",
+    ".local/serving-v049/mypy.log": "cede6e841892ae44bce9d7d2e9dcec88b9d28c7bb4bbec170edc8aaa61846a37",
+    ".local/serving-v049/openapi.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    ".local/serving-v049/podresources.log": "80a13e86d4b0abee5f5da871871fd8b38119b82cca049f9d2cba29c1e6808556",
+    ".local/serving-v049/nri-proto.log": "3f51c259aa67f037c6e751bbc7bb31ceabdcb0a318410341542ff4ac0e13d06e",
+    ".local/serving-v049/checkpoint-oracle.log": "772d41153aa4caa80e5a518d74e5125edb0a36562c18c20774130052b5b2bdf1",
+    ".local/serving-v049/build.log": "ec07925efd31ff03b2a70e9d8785b34e2a315c12f25b4b62bdb7a290c986734a"
+  },
+  "local_evidence": ".local/serving-v049",
+  "wheel_directory": ".local/wheels-v049"
+}

@@ -1,5 +1,8 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+최신 v0.49: [v0.49 NRI 관측 wire](nri-observer-protocol-contract.md) · [학습 Volcano compiler](training-volcano-compiler-contract.md) · [중앙 ACK 설계](observation-ingest-contract.md). P-01 로컬 wire·T-VOL-01 offline compiler를 구현했고 M-04는 계약을 고정했다. 실제 배포/학습 gang·중앙 ACK/정산은 미완료다. 검증은 [실행 기록](../evidence/nri-training-integration-2026-09-18.json)을 따른다.
+
+
 최신 구현(v0.48): [v0.48 할당 v2·callback 구현](allocation-lifecycle-v2-contract.md) · [Volcano 학습·추론 역할/학습 후속](volcano-training-integration.md).M-01~03의 로컬 모델·callback inbox·capability 조합을 구현했다. 신규80시험과 기존 회귀 결과는 [검증 JSON](../evidence/allocation-lifecycle-v2-2026-09-18.json)을 따른다. FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 제한 구현 증거이며 운영 완료 상태를 올리지 않는다. 다음은 P-01/M-04와 독립 학습 T-VOL-01이다.
 
 

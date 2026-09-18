@@ -1,5 +1,8 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.47
 
+최신 v0.49: [v0.49 NRI 관측 wire](nri-observer-protocol-contract.md) · [학습 Volcano compiler](training-volcano-compiler-contract.md) · [중앙 ACK 설계](observation-ingest-contract.md). P-01 로컬 wire·T-VOL-01 offline compiler를 구현했고 M-04는 계약을 고정했다. 실제 배포/학습 gang·중앙 ACK/정산은 미완료다. 검증은 [실행 기록](../evidence/nri-training-integration-2026-09-18.json)을 따른다.
+
+
 최신 구현: [v0.48 할당 v2·callback 구현](allocation-lifecycle-v2-contract.md) · [Volcano 학습·추론 역할/학습 후속](volcano-training-integration.md)
 
 

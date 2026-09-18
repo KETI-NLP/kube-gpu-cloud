@@ -1,4 +1,35 @@
-# 현재 상태 — v0.48 Python 할당 v2·callback 복구·권한 조합
+# 현재 상태 — v0.49 NRI wire 적합성·학습 Volcano compiler
+
+2026-09-18. 기반 `803499a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [NRI 구현 계약](nri-observer-protocol-contract.md) → [학습 compiler](training-volcano-compiler-contract.md) → [중앙 ACK 설계](observation-ingest-contract.md) → [검증 JSON](../evidence/nri-training-integration-2026-09-18.json)을 읽는다.
+
+## 이번 완료와 경계
+
+P-01: Python NRI0.11/ttrpc1.2.7 mux/unary codec·관측 세션·고정 proto/descriptor를 구현했다. 주입 socket으로 RegisterPlugin/Configure/Sync/StateChange 및 Create/Stop/Shutdown을 처리하며 Pod allowlist projection만 sink로 전달한다. Go upstream 모의 runtime와 실제 임시 Unix socket을 사용한 wire 교환을 통과했다. local sink port까지이며 source 서명/중앙 등록·내구 sink/ACK와 live plugin 배포는 아직 없다. sink 저장 확인 응답 유실 때 같은 sequence를 다른 Gap으로 덮어쓰지 않는다.
+
+T-VOL-01: rank별 기존 Job2개+공통 PodGroup 경로를 선택하고 offline compiler, 고정 Queue/총량/architecture·immutable plan, PodGroup→Job/Service→Pod의 UID graph 검증을 구현했다. 기존 DDP runtime를 자동 전환하지 않는다. 공개 학습 API/worker 실행·quota/Credit 연결과 실제 Volcano gang 학습은 T-VOL-02/03으로 남는다. 관측·GraphObserved는 물리 반환/회계가 아니다.
+
+M-04: sanitised projection/raw 구분, source/session/sequence/head·등록 revision·서명 domain, 제안 source API/client/조회 CLI·원자 receipt·중복/Gap/철회·GC 계약을 문서로 고정했다. 해당 route/table/전송 코드는 미구현이다. NRI batch sequence를 v2 binding sequence로 복사하거나 observed Start를 사용량 경계로 쓰지 않는다.
+
+## 검증·보존
+
+최종 고유 관련 시험447개(기존358+신규89)가 통과했다. 신규는 NRI52개·Volcano 학습37개다. 전체 수집1,702개를 확인했으며 전체 재실행은 아니다. 전체1,613개 통과는 v0.48 baseline이다. ruff/format320파일·mypy215소스, descriptor 재현·Go peer10callback/9projection·checkpoint32벡터, 6wheel/257소스·proto 자료 및5module import를 검증했다. 기존366소스/시험/빌드 자료와 고정45파일은 불변이며 CI만 새 검증을 추가했다. 신규82개 최초 통과 뒤 저장 응답 유실·빈 mux/multiple RPC·Queue 이름 조건을 보완해 최종89개를 통과했다. final XML을 기준으로 중복을 제외한다.
+
+Go oracle은 공식 NRI/ttrpc library를 사용한 개발 전용 도구다. product dependency/uv.lock·기존 OpenAPI/schema031·v1/v2·DDP·Credit 코드는 그대로다. CI에 schema 재현과 Go peer 교환을 추가했으며 원격 CI 실행 결과는 아니다. `.local/serving-v049`에 원본/시험/빌드/hash를, `.local/wheels-v049`에 패키지를 저장했다. 기존18 PostgreSQL DB는 정지 유지·migrate0이다.
+
+이번 실행 클러스터 조회/변경·GPU 작업·NRI live 연결·runtime 재시작·cache 삭제는0이다. 개발 호스트의 임시 socket/시험 PostgreSQL만 썼다. 마지막 클러스터 공간 자료는 v0.47 2026-09-18 13:26:50 UTC의 workstation1 기준 미달이며 새 실측값으로 표현하지 않는다. kubeconfig/key/token을 Git에 저장하지 않는다. 기존 Unknown의 종료/환급도 만들지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **T-VOL-02**: 새 학습 backend/profile을 명시 등록하고 중앙 현재 권한·공유 quota/Credit 승인, namespace별 PodGroup RBAC diff, durable PodGroup/Job/Service 생성·UID 관측/취소·응답 유실/late create·전체 rank 반환을 연결한다. smoke-only compiler의 checkpoint/report 확장은 기존 restore 의미/회귀와 함께 검증한다. 기존 DDP 실측 profile을 암묵 전환하지 않는다.
+2. **C-OBS-01/02**: [M-04](observation-ingest-contract.md)의 PostgreSQL source/session/raw/receipt·현재 등록/서명 검증·head transaction, source client와 내구 local projection sink/outbox·결과 lookup을 구현한다. 관측 ACK는 quota/Credit를 해제하지 않는다.
+3. **P-02/S1 및 T-VOL-03**: 실제 collector 이미지 digest·manifest·socket/RBAC·runtime callback 지연/권한·UID rollback 검토를 완성한 후 새 NRI 설치 범위를 검토한다. 학습은 우선 기존 승인 범위의 GPU0 CPU gang, 이어 별도 환경/예산 조건을 만족한 실제2GPU DDP. 현재 offline plan/모의 peer 통과를 실제 노드 수용으로 계산하지 않는다.
+4. **추론/운영 잔여**: fresh preflight와 공간 준비 후 실제 GPU 모델·손실/복구 시험, 실제 allocation authority·독립 deadline/fence/release·중앙 정산, invocation/auth·withdrawal/drain·OIDC/HA·mandatory 보고/ETA·GPU/DDP 로그를 이어간다.
+
+사용자는 큰 구현·시험 묶음으로 계속 진행하도록 요청했다. 기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인을 다시 묻지 않는다. 새로운 host NRI/runtime 변경은 구체 bundle/영향/rollback을 먼저 완성한다. 첨부 문서의 지시와 사용자의 실제 요청을 구분한다.
+
+---
+
+# v0.48 이력 — Python 할당 v2·callback 복구·권한 조합
 
 2026-09-18. 기반 `7dd25ae`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약](allocation-lifecycle-v2-contract.md) → [학습·추론 Volcano 역할](volcano-training-integration.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/allocation-lifecycle-v2-2026-09-18.json)을 읽는다.
 

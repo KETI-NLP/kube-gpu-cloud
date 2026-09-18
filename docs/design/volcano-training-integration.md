@@ -2,6 +2,8 @@
 
 2026-09-18 / v0.48. 사용자 질문에 따라 현재 구현과 목표를 구분한다. **Volcano는 멀티노드 학습과 추론에 모두 사용하는 scheduler 후보/선택이다. 추론 전용 도구가 아니다.** [공식1.15 소개](https://volcano.sh/docs/v1.15.0/home/introduction/)는 PyTorch 등 분산 학습과 gang scheduling·queue를 다룬다. [gang 설명](https://volcano.sh/docs/scheduler/plugins/gang/)은 서로 협력하는 프로세스 집합의 자원 확보를 설명한다.
 
+v0.49에서 T-VOL-01의 [rank Job+PodGroup compiler·UID graph](training-volcano-compiler-contract.md)를 구현했다. API/worker 실행 경로 전환과 실제 gang 학습은 T-VOL-02/03으로 남는다.
+
 ## 현재 코드와 실제 검증
 
 | 경로 | 현재 코드·컨트롤러 | 검증 범위 | 남은 통합 |
@@ -34,4 +36,4 @@
 
 기존 Volcano/LWS 설치·CPU 시험의 명시 승인 범위는 유지한다. 학습용 추가 CRD/controller가 필요하다고 가정하지 않으며 T-VOL-01에서 정확한 기존 API/CRD 지원·RBAC diff를 확인한다. CPU 배치 시험은 실제 학습 완료를 대체하지 않는다. GPU 작업은 별도의 실제 환경·시험 예산 조건을 만족한 뒤 수행한다.
 
-T-VOL-01은 NRI transport 구현과 독립적으로 진행 가능한 다음 기능 묶음이다. [할당 생애주기](allocation-lifecycle-v2-contract.md)는 학습·추론 공통이므로 scheduler 연동과 과금/반환 검증을 분리하여 개발한다. 실제 공용 GPU pool에서 학습·추론 경쟁, queue fairness/기아, 상주 추론의 용량 점유 정책은 운영 수용에 남는다.
+T-VOL-01 compiler/계약은 v0.49에서 완료했고 다음은 T-VOL-02 제어·권한 연결이다. [할당 생애주기](allocation-lifecycle-v2-contract.md)는 학습·추론 공통이므로 scheduler 연동과 과금/반환 검증을 분리하여 개발한다. 실제 공용 GPU pool에서 학습·추론 경쟁, queue fairness/기아, 상주 추론의 용량 점유 정책은 운영 수용에 남는다.

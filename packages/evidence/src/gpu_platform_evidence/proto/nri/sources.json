@@ -1,0 +1,18 @@
+{
+  "api.proto": {
+    "sha256": "86806f617e5a68d543d73c9a4c49876ca8e74b82ffac942efc6813d8bb6b978b",
+    "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/api/api.proto"
+  },
+  "request.proto": {
+    "sha256": "f6923fffbedf0a5446d216a3c3f42e50235fd2aabb1b8e1ab2c619e80bcfa0f0",
+    "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/request.proto"
+  },
+  "proto/status.proto": {
+    "sha256": "393b484cdd6abd8d06fefa8c546470e6b61a7495a8f5ba4da0fb0c8afd3322d7",
+    "url": "https://raw.githubusercontent.com/containerd/ttrpc/v1.2.7/proto/status.proto"
+  },
+  "LICENSE": {
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/LICENSE"
+  }
+}

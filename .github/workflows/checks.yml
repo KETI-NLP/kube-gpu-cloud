@@ -17,6 +17,7 @@ jobs:
       - run: uv run --no-sync mypy packages/evidence/src packages/server/src packages/agent/src packages/client/src packages/cli/src packages/training-sdk/src
       - run: uv run --no-sync python scripts/openapi.py --check
       - run: uv run --no-sync python scripts/podresources_proto.py --check
+      - run: uv run --no-sync python scripts/nri_proto.py --check
       - run: uv run --no-sync python scripts/check_design.py
       - uses: actions/setup-go@v5
         with:
@@ -25,4 +26,7 @@ jobs:
       - run: go build -mod=readonly -o /tmp/gpu-platform-checkpoint-oracle .
         working-directory: scripts/checkpoint_oracle
       - run: uv run --no-sync python scripts/checkpoint_vectors.py --oracle /tmp/gpu-platform-checkpoint-oracle --check
+      - run: go build -mod=readonly -o /tmp/gpu-platform-nri-oracle .
+        working-directory: scripts/nri_oracle
+      - run: uv run --no-sync python scripts/nri_compatibility.py --oracle /tmp/gpu-platform-nri-oracle
       - run: uv run --no-sync pytest -q
