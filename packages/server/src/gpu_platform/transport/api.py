@@ -46,7 +46,7 @@ from gpu_platform.transport.schemas import (
     WorkloadPage,
     WorkloadView,
 )
-from gpu_platform.transport.serving import register_serving_plans
+from gpu_platform.transport.serving import register_serving_deployments, register_serving_plans
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
 
 CAPABILITIES = {
@@ -61,6 +61,7 @@ CAPABILITIES = {
     "multi_node_training": False,
     "serving": False,
     "serving_plan_validation": "experimental-volcano-lws-v1",
+    "serving_draft_management": "experimental-intent-preflight-v1",
     "cluster_access": False,
     "execution_object_evidence": "experimental-journal-uid-v1",
     "access_lease_management": "experimental-metadata-v1",
@@ -447,6 +448,7 @@ def create_app(
     )
     register_snapshot_follow(app, sessions, run, token, gateway_tls, cluster_reader)
     register_serving_plans(app, service, run, token)
+    register_serving_deployments(app, service, run, token, key)
     register_reader_providers(app, service, run, token, key, log_provider, name="log")
     register_pod_logs(app, sessions, log_provider, gateway_tls, log_factory, run, token)
     register_access_leases(

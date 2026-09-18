@@ -168,3 +168,8 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 | FR-07/14/15/46, UR-02, R-04c | 기존 원장·quota/Credit·미확정 데이터 보존, 계획 API DB 무변경 회귀 | serving 원자 admission·시간·drain·전체 반환/정산 |
 
 사용자 선택으로 R-04b-GPU→R-04c를 다음 우선 작업으로 삼고 기존 로그/ETA 후속도 보존한다. 저장소 준비 상태·설치 UID·다음 검증 기준은 [현재 인계](status.md)를 따른다.
+
+
+## v0.38 후속 — 실행 전 제어 계층
+
+[추론 초안 계약](serving-drafts-contract.md): R-04c1 지속 의도·create/list/get/stop·현재 권한·멱등·6quota/4Credit 사전 점검을 구현했다. R-04b-GPU 실제 모델 검증, R-04c2 원자 실행/정산, R-04c3 gateway/독립 deadline은 미완료다. schema028은 새 임시 DB만 대상으로 하며 기존18DB와 원본268요구·11hash는 유지한다.

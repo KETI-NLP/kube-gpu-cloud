@@ -31,6 +31,7 @@ from gpu_platform.adapters.postgres.reader_providers import ReaderProviders
 from gpu_platform.adapters.postgres.recovery import Recovery
 from gpu_platform.adapters.postgres.reports import Reports
 from gpu_platform.adapters.postgres.repositories import Operations, Workloads
+from gpu_platform.adapters.postgres.serving import Serving
 from gpu_platform.domain.models import Problem
 
 
@@ -85,6 +86,7 @@ class PgUnitOfWork:
         self.execution_objects = ExecutionObjects(self.conn)
         self.reader_providers = ReaderProviders(self.conn)
         self.workloads = Workloads(self.conn)
+        self.serving = Serving(self.conn)
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)
         self.credits = Credits(self.conn)

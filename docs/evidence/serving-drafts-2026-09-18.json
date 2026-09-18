@@ -1,0 +1,146 @@
+{
+  "version": "v0.38",
+  "date": "2026-09-18",
+  "scope": "R-04c1 persistent non-executable serving drafts and nonbinding quota/Credit preflight",
+  "base_commit": "e9ab5897de49f1d58291c15351134c66374fae05",
+  "cluster_changes": false,
+  "gpu_jobs_started": 0,
+  "model_requests": 0,
+  "serving_enabled": false,
+  "admission_reservations_created": false,
+  "new_permanent_database": false,
+  "capability": "experimental-intent-preflight-v1",
+  "schema": 28,
+  "acceptance": {
+    "draft_lifecycle": "Draft -> Stopped; create/get/list/preflight/stop API/client/CLI",
+    "authority": "current authentication/project membership before idempotency replay; stop/preflight owner or manager; preflight uses current owner authority/budget",
+    "atomicity": "intent + idempotency response + audit transaction; concurrent same-key one effect; distinct-key stale stop 412; audit failure rolls back",
+    "policy": "six quota scopes; four budget scopes + project account; existing training holds/Unknown; missing/future pricing, disabled enforcement, month boundary",
+    "pricing": "serving-lws independent binding; exact Fraction sum and single ceiling of GPU/CPU/memory resource-time; cleanup margin; no holds or buckets materialized",
+    "unknown_preservation": "draft stop creates no workload/attempt/outbox/usage/release evidence; historical databases not opened"
+  },
+  "limitations": [
+    "GPU engine remains unvalidated pending storage preparation",
+    "no serving atomic admission, GroupAttempt, endpoint/gateway or real allocation settlement",
+    "policy preflight is not live cluster capacity and always admission_ready=false",
+    "independent offline deadline unimplemented",
+    "full suite collected only"
+  ],
+  "final_tests": {
+    "drafts-final": {
+      "passed": 41,
+      "seconds": 96.89,
+      "log_sha256": "fd83b300fbbfb17918ddf2bca01f79b0626fd0cd6371894a270623475f696993"
+    },
+    "upgrade-final": {
+      "passed": 17,
+      "seconds": 37.02,
+      "log_sha256": "b4ae4172a4111f4105aca4ef5bf9ce24a79b9cd7e6b0770d0de5c2e7d31cd612"
+    },
+    "regression": {
+      "passed": 141,
+      "seconds": 236.86,
+      "log_sha256": "b32bb389631d56ca70d01d23f97bfb6d581fc656cab43d7160c32c5bd6548b17"
+    },
+    "integration-final": {
+      "passed": 40,
+      "seconds": 54.82,
+      "log_sha256": "87666fb31d2ff21146860d6829091b75e8c9cc8e4ca5329faa4b8d9c6314a5e4"
+    }
+  },
+  "nonoverlapping_final_tests": 239,
+  "collected_tests": 1025,
+  "initial_failures": [
+    {
+      "run": "focused",
+      "failed": 10,
+      "passed": 62,
+      "cause": "test helper fetched rows from mutation statements and unescaped SQL percent; fixed fixtures"
+    },
+    {
+      "run": "final-focused",
+      "failed": 11,
+      "passed": 84,
+      "cause": "old upgrade tests expected schema27 rather than28; corrected and added26/27 upgrade cases"
+    }
+  ],
+  "verification": {
+    "base_commit": "e9ab5897de49f1d58291c15351134c66374fae05",
+    "immutable_files": 41,
+    "immutable_sha256": {
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/018_rendezvous.sql": "5e88c7c02761bddb3a7e3c81b0e50bf7a4d101849d8a21a0baeeb757723ef5ed",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/008_credit_management.sql": "56abb8dc396781fd159e7f957e69624262dc6a365d460a71a378cd7416cff656",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql": "7ebe6cdefecab29eb79ca6617b95b217b6c6917b6990f570f3504b495d951394",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql": "ea59c44460410082f96d33db882eb442e29cc7fb0d2c1c065a8f96014d3ca1e8",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/010_credit_corrections.sql": "bc67b86c61e21d7fb3a7a9bae6de8aefbb2f6dcb3de7b138d5dc6d9e2a199a51",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/007_credit_foundation.sql": "f403ab2dc601a77fffe30fb0cb2048e921f7ca4ac3394561cb2cb7738f899c28",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/014_progress_reports.sql": "3b8691b743e151b1bdb6a614db76766304838ee461044a41cb248db368e48657",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/019_report_retirement.sql": "358e264b8d388f711dc356a0d1fbd75c1c1a920c9d0be4a76e461f788fe2ee5f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/001_initial.sql": "901e5aae9392831745312daa94274205fb8fa23c900d5a3cce9549df1858cb4f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/016_checkpoints.sql": "60e7466b88b833379eab193c5b53fafc17f43b3230d64fcf8e7085433a2e26d2",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/013_group_recovery.sql": "976148ac5f0ca031b50dc702c471fa22cbabc8513494b0a434b847c498466a6a",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/015_pod_reporting.sql": "68585949607c7f3b54c363a2a6b2c0e389f1ca020175aed4ee037fa3173546c7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/003_identity_diagnostics.sql": "d6b4bf12b3a4d46e80f2300d8066573a13e32a1f011dbed16f79d6e15205d71b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/011_recovery_and_gpu.sql": "2f1eca88a33d0ee90ccfb2e0383acfec9b40e8e01ec62f3012855c9f08655e08",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql": "5baf1b1c720dab4d1fc033b8e716e383f705c0980842a6c9295b1bd5ecf9f72c",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/006_investigations.sql": "2c84466a4c658ddf851f0e4f99aa83c00f16f5df6d982b4d404925b6dd569ebe",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/009_credit_execution.sql": "04fe880280915295c666380f29e1b5ddbf48f09db3fce4d8dff42490f635a27b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/002_quota_accounting.sql": "815099eff3cc02a072944176a75058b5f0c96fefd35b49f18825b8fb76ad0453",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/017_checkpoint_reporting.sql": "5b957eb6eeea5a3b3cced0e8faf4e3c1f8381d48d5f4b5aa272e6090649f4f28",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_v1.py": "7e90983529713203bb51ef196069683034585350fcdf0a5fd6d0f248f193f2f5",
+      "packages/training-sdk/src/gpu_platform_sdk/__init__.py": "7c28486b298a638f9b94849a1f8d6d1b3c17c4366f947e213741d36290d57ee8",
+      "packages/training-sdk/src/gpu_platform_sdk/report.py": "c495daa40f3fb6a409e7796c7cc871ee5f27729272694fcc59878e08c9d7c0fa",
+      "packages/training-sdk/src/gpu_platform_sdk/wire.py": "d40dc7c8f7a9e181e865ef45a0e9b8c5889c9cce4091f43fff3a49f3761d42c0",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_reporting.py": "fa513adf758589abca0b480ebde504ce03f4ec5f8b26f8c2eaeae9b840f63c98",
+      "packages/training-sdk/src/gpu_platform_sdk/spool.py": "ddcc1907c808be83ecd63a92fd289293e08f2074f09fba83b23cc887a590089f",
+      "packages/agent/src/gpu_platform_agent/ddp_training.py": "4fd8152993d58b005cf0a475219b8322a1ad359ddb43bb0b4dac2bad1bc4cb96",
+      "packages/agent/src/gpu_platform_agent/ddp_reporting.py": "5e660a2eb442715b27b6c26f215dedf2d6d746e263ee01490b58f2837aec8f0e",
+      "packages/agent/src/gpu_platform_agent/checkpoint_training.py": "681300423d2af80662bdbea12d4480394f53a69d9a2d5e9f63200a7b22e3f5e5",
+      "packages/agent/src/gpu_platform_agent/checkpoint_reporting.py": "1212a8192a4483916148c2ca5cf0786de6862ac44baf30caaebdc7806eb4689c",
+      "packages/agent/src/gpu_platform_agent/checkpoint_jobs.py": "4db7e59d3a19525de22b65ea3fe7fdfbc105e3619bfdd3cd14107151380d5193",
+      "packages/agent/src/gpu_platform_agent/ddp_jobs.py": "f17c13eeba546e6d98835ae1314c5f11a903716bcbdee40e78f15d0837605053",
+      "packages/agent/src/gpu_platform_agent/gpu_jobs.py": "7cc902473f7a219f08dc25a0654f86440651496274f0533338a6ca31ceef1977",
+      "packages/agent/src/gpu_platform_agent/report_relay.py": "ea57905b763aa72f934cd64ba76f9e9248d4927935f9874f61c6c7a0bb6baf15",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/020_inventory_scopes.sql": "b850ca9d4f2a49c81cea993bccbb37ec771a24ab771f6711852eb33384f86e1e",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/021_inventory_attempt_links.sql": "8964328d5ff0914dcae277fe72c7134860fd0ca0d24eaa0975d45d4d8f8da8f3",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/022_access_leases.sql": "cc00eff3e1fcdea9b7c540950e7bb10ee1cd3400c96c0c01bc5009bc73fd02e1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/023_access_credentials.sql": "4975a3a7d2f3d66dbd5b16f1ae7bec8bd683a457f76f9f5174c4cbea7ba3b5a7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/024_execution_objects.sql": "3f2c06f575605d1ac7ab0c9f6aeb2dfe38e7238dfc6c3e3018e152be5a9be726",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/025_reader_providers.sql": "63fc167ec57a0cd81e01c432e618117879f3cee386f04782b43639a50bbe10b1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/026_cluster_sessions.sql": "9ac064e4e224b63121d11857ef9fc7da6789010657a217a6f5307737e3525913",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/027_log_access.sql": "c88fc53603a9cce265ec868e7f072c96324ba42a61457708f0b102663c071d39"
+    },
+    "wheels": 6,
+    "matching_wheel_source_sql_items": 207,
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "b9f1391e2ba4995a2c52a19fea0a244270667b097cffdf5486452bd13730b1ab",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "a3da91bdf814dce12168c4e73742a10d07d726efa0d8c89d2ff37981207f7b8d",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "2a6fab2d3983a1503f0cf498e9b29385ac8e69491f7a729914585f8eec9a44ec",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "3feb2421ef83ad75ebfe52dd3b0d23568c10de24c8a496cdc7441c1d30fd74d9",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "6bdd028c6a56ef053c0b223c8d73311d09adb430fddb0ec79218c9a65dc4c819"
+    },
+    "existing_api_additive_kind_only": true,
+    "added_paths": [
+      "/api/v1/serving-deployments",
+      "/api/v1/serving-deployments/{deployment_id}",
+      "/api/v1/serving-deployments/{deployment_id}:preflight",
+      "/api/v1/serving-deployments/{deployment_id}:stop"
+    ],
+    "schema": 28,
+    "historical_databases_stopped": 18,
+    "frozen_files": 293
+  },
+  "static_checks": {
+    "ruff": "All checks passed!",
+    "format": "261 files already formatted",
+    "mypy": "Success: no issues found in 179 source files",
+    "openapi": "OpenAPI snapshot: current"
+  },
+  "artifact_hashes": {
+    "final-sources.json": "dacd6ea0300e4bebff766fb5e5a0d7ad560eaeeb9c7bba37ebefa65f6a7dc5cd",
+    "historical-db-status.json": "ebf411fd4a0343bee6ce8428afd3aca2bb7b2f59783785c589b93efd3061cbbf",
+    "build.log": "27261c16e4d6f5538cd2ce848083d15827a4433cae1c705358de3ba3a6d574b1",
+    "collection.log": "9c1741f85d9dfca9f78d697cf980a49755b3f50f2aa3eddf06c43f4e6738761e"
+  }
+}

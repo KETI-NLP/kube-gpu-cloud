@@ -601,6 +601,40 @@ class Client:
     def validate_serving_plan(self, spec):
         return self.request("POST", "/api/v1/serving-plans:validate", json=spec)
 
+    def create_serving_draft(self, spec, key):
+        return self.request(
+            "POST", "/api/v1/serving-deployments", json=spec, headers={"Idempotency-Key": key}
+        )
+
+    def serving_deployment(self, deployment_id):
+        from uuid import UUID
+
+        return self.request("GET", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}")
+
+    def serving_deployments(self, project_id, limit=50, after_position=0):
+        return self.request(
+            "GET",
+            "/api/v1/serving-deployments",
+            params={"project_id": project_id, "limit": limit, "after_position": after_position},
+        )
+
+    def preflight_serving(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "POST", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}:preflight"
+        )
+
+    def stop_serving(self, deployment_id, revision, reason, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}:stop",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def pod_logs(self, lease_id, attempt_id, pod_uid, follow=False, tail=100, seconds=30):
         from uuid import UUID
 

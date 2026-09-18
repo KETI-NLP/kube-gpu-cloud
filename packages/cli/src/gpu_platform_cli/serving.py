@@ -1,4 +1,4 @@
-"""Inference plan validation, with no deployment or quota reservation side effects."""
+"""Inference plans, persistent drafts, and read-only quota/Credit preflight."""
 
 import json
 from pathlib import Path
@@ -14,3 +14,35 @@ def register_serving_cli(app, connection, emit):
     def validate(ctx: typer.Context, spec: Path):
         with connection(ctx) as client:
             emit(client.validate_serving_plan(json.loads(spec.read_text())))
+
+    @serving.command("create-draft")
+    def create(ctx: typer.Context, spec: Path, key: str = typer.Option(...)):
+        """Save intent without reserving resources or starting an engine."""
+        with connection(ctx) as client:
+            emit(client.create_serving_draft(json.loads(spec.read_text()), key))
+
+    @serving.command("get")
+    def get(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.serving_deployment(deployment_id))
+
+    @serving.command("list")
+    def page(ctx: typer.Context, project: str, limit: int = 50, after_position: int = 0):
+        with connection(ctx) as client:
+            emit(client.serving_deployments(project, limit, after_position))
+
+    @serving.command("preflight")
+    def preflight(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.preflight_serving(deployment_id))
+
+    @serving.command("stop")
+    def stop(
+        ctx: typer.Context,
+        deployment_id: str,
+        revision: int = typer.Option(...),
+        reason: str = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(client.stop_serving(deployment_id, revision, reason, key))

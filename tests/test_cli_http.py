@@ -124,6 +124,34 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
         inference = cli("serving", "validate", str(spec))
         assert inference["state"] == "PlannedNotAdmitted"
         assert not inference["reservation_created"] and inference["credit_quote"] is None
+        serving_spec = tmp_path / "serving.json"
+        serving_spec.write_text(
+            json.dumps(
+                {
+                    "project_id": h.project,
+                    "name": "cli inference",
+                    "pool_id": "33333333-3333-4333-8333-333333333333",
+                }
+            )
+        )
+        draft = cli("serving", "create-draft", str(serving_spec), "--key", "serving-cli")
+        assert draft["state"] == "Draft"
+        assert cli("serving", "get", draft["id"]) == draft
+        assert cli("serving", "list", h.project)["items"] == [draft]
+        preview = cli("serving", "preflight", draft["id"])
+        assert not preview["admission_ready"] and not preview["reservation_created"]
+        stopped = cli(
+            "serving",
+            "stop",
+            draft["id"],
+            "--revision",
+            "1",
+            "--reason",
+            "cli test complete",
+            "--key",
+            "serving-stop",
+        )
+        assert stopped["state"] == "Stopped" and stopped["revision"] == 2
         quotas = cli("quota", "show", h.project)["items"]
         bucket = next(q for q in quotas if q["scope_type"] == "project")
         token.write_text(h.operator)

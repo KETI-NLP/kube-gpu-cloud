@@ -1,5 +1,6 @@
 # 기본·멀티노드 추론 상세 설계
 
+v0.38에서 [배포 초안·quota/Credit 사전 점검](serving-drafts-contract.md)을 추가했다. 아래 v0.37의 지속 API 미구현 표기는 당시 상태다. 현재는 Draft/Stopped 저장과 preflight만 구현했으며 실제 Active 그룹·예약·정산·endpoint는 여전히 후속이다.
 2026-09-18 / WP-14, v0.37 갱신. 기본 serving FR-49·50은 P0. 사용자가 실제 멀티노드 추론을 다음 우선 통합 대상으로 선택했다. 현재 구현·검증은 [Volcano/LWS 계약](volcano-lws-integration.md)을 따른다. 설치와 CPU gang/복구를 완료했으며 GPU 모델 추론·지속 서비스 수명은 아직 미완료다.
 
 ## API와 수명

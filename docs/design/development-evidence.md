@@ -1,6 +1,14 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.37. 기반c735f1d. [Volcano/LWS 통합](volcano-lws-integration.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.38. 기반e9ab589. [추론 초안 계약](serving-drafts-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 과거 잔액을 합산하지 않는다.
+
+## v0.38 현재 판정 — 추론 초안·정책 사전 점검
+
+[계약](serving-drafts-contract.md), [검증 JSON](../evidence/serving-drafts-2026-09-18.json). R-04c1 배포 초안 create/list/get/preflight/stop과 Python client/CLI를 구현했다. 현재 권한·소유자/manager 제한·멱등·revision·감사 rollback,6quota·4Credit scope·프로젝트 계정·기존 학습 hold/Unknown·UTC 월 경계·세 meter 정밀 견적을 검증했다. serving-lws 가격 종류를 추가했으며 일반 실행은 계속 비활성이다.
+
+최종 독립 묶음은 추론 초안41개, migration 업그레이드17개, 기존 학습/quota/Credit 회귀141개, 계획/API/실제 HTTP CLI·경계40개로 총239개 통과했다. 전체1025개는 수집만 했다. 초기 시험은 테스트 SQL helper/percent escaping10건, 다음 묶음은 schema 기대값11건이 실패했으며 fixture/기대값 수정 후 해당 최종 묶음이 통과했다. ruff261파일·mypy179소스·OpenAPI 검증,6wheel/207 Python·SQL 소스 일치, 고정41파일 유지,293개 source/artifact hash를 확인했다.
+
+schema028은 새 임시 DB에서만 검증했다.001..027 migration을 변경하지 않았고 기존18DB는 pg_ctl exit3으로 중지 확인만 했다. 기존 API 변경은 가격 kind의 serving-lws 추가뿐이며 추론 API4경로(5동작)를 추가했다. 클러스터 변경·GPU 실행·모델 요청은 이번 묶음에서0이다. 초안/점검은 reservation/hold/operation/outbox/endpoint를 만들지 않는다. 실제 GPU 엔진·원자 admission·그룹/endpoint·독립 deadline/정산은 미완료이며 workstation1 공간 준비는 답변 대기다.
 
 ## v0.37 Volcano/LWS 통합 기반·실제 CPU 수용
 

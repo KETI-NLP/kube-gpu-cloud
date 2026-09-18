@@ -1,5 +1,6 @@
 # v0.37 Volcano·LWS·vLLM 통합 계약
 
+v0.38에서 [배포 초안·quota/Credit 사전 점검](serving-drafts-contract.md)을 추가했다. 아래 v0.37의 지속 API 미구현 표기는 당시 상태다. 현재는 Draft/Stopped 저장과 preflight만 구현했으며 실제 Active 그룹·예약·정산·endpoint는 여전히 후속이다.
 2026-09-18. 사용자 요청으로 실제 멀티노드 추론을 우선 구현한다. 기존 엔진/스케줄러를 재사용하며, 플랫폼은 권한·정책·Credit·지속 의도·감사와 API/CLI를 담당한다. 기반 `c735f1d`.
 
 ## 선택과 책임

@@ -1,4 +1,25 @@
-# 다음 세션 인계 상태 — v0.37 Volcano/LWS 통합
+# 다음 세션 인계 상태 — v0.38 추론 초안·사전 점검
+
+2026-09-18. 기반 `e9ab589`, 최신 commit은 git log -1로 확인한다. [현재 계약](serving-drafts-contract.md) → [진척](development-progress.md) → [v0.37 실제 설치/CPU 증거](../evidence/volcano-lws-2026-09-18.json)를 읽는다.
+
+이번에는 사용자 요청에 따라 실행 환경 준비와 독립적인 R-04c1 제어 계층까지 이어 구현했다. 새 ServingDeployment Draft/Stopped 저장·프로젝트 목록·조회·중지·읽기 전용 quota/Credit preflight, Python client/CLI, migration028을 추가했다. 생성/중지는 현재 권한·멱등·revision·row lock·audit를 묶는다. preflight는 owner 또는 manager만 호출하며 원래 owner의6quota·4Credit scope와 계정 잔액·기존 학습 hold/Unknown·UTC 월 경계를 검사한다. serving-lws 가격 binding은 기존 운영자 API로 설정한다. 초안이므로 작업/attempt/outbox/reservation/hold/endpoint를 만들지 않는다. known_policy_checks_pass와 실제 admission_ready=false를 구분한다. serving=false 유지.
+
+**현재 클러스터에는 추가 변경을 하지 않았다.** v0.37에서 승인·설치한 Volcano/LWS4 controller는 유지한다. 기존18개 보존 DB는 시작하거나 migrate하지 않는다. schema028은 신규 임시 테스트 DB에서만 검증한다. 과거 Unknown/회계 이력은 아래 기록대로 보존한다.
+
+## 이번 검증 결과
+
+추론 초안41·업그레이드17·기존 회귀141·실제 HTTP CLI/계획/경계40개로239개 통과했다. 전체1025개는 수집만 했다. ruff261파일·mypy179소스·OpenAPI·6wheel/207소스 일치·고정41파일·보존18DB 중지 확인을 완료했다. [검증 JSON](../evidence/serving-drafts-2026-09-18.json)에 초기 fixture/기대값 실패와 수정도 기록했다.
+
+## 다음 연속 구현 순서
+
+1. workstation1 저장소 준비 질문은 아직 답변 대기다. 이전 여유36.19GiB/보수적 준비 기준39.42GiB는 v0.37 관측이며 이번에 새로 측정하지 않았다. 사용자 답변 또는 새 공간 조회를 반영하고 캐시 임의 삭제 없이 실제2GPU 모델 추론·rank 증거·인증/worker loss/정리를 진행한다. GPU0 CPU 성공을 모델 추론 성공으로 표시하지 않는다.
+2. R-04c2: 기존 workload/attempt FK 기반 quota·Credit와 serving group attempt를 연결하는 계약과 migration을 확정한다. 검증된 runtime/profile/cluster binding·현재 권한·quota/Credit 원자 예약·UID graph·grant/deadline·Unknown/반환 증거·정산을 구현한다. Draft를 실행에 바로 보내지 않는다.
+3. R-04c3: invocation audience/gateway/NetworkPolicy·readiness/withdrawal/drain·실제 stop·독립 deadline을 검증한다. 실제 실행까지 통과해야 serving capability를 활성화한다.
+4. 기존 GPU/DDP 로그 실측·mandatory report/ETA·운영 OIDC/HA gate는 유지한다.
+
+설치·CPU 시험의 명시 승인은 이미 유효하며 재요청하지 않는다. 현재 stack을 재설치하거나 일반 uninstall하지 않는다. 원시 자료 `.local/serving-v038`, 이전 실제 cluster 자료 `.local/serving-v037`, `.local/lws37b`를 참조한다. 아래 v0.37 schema027/테스트 수치는 과거 시점이다.
+
+# v0.37 검증 이력 — Volcano/LWS 통합
 
 2026-09-18. **R-04a 계획/통합 기반과 R-04b-CPU 실제 수용을 완료했다. R-04b-GPU와 R-04c 서비스 통합은 미완료다.** 기반 `c735f1d`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다.
 
