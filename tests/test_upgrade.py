@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 21
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 22
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -119,7 +119,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
 
 
-@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20])
+@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20, 21])
 def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, source_schema):
     name = "report_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -188,6 +188,20 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
                     t: c.execute(f"SELECT * FROM control.{t}").fetchall()
                     for t in ("inventory_scopes", "inventory_events")
                 }
+            if source_schema >= 21:
+                c.execute("UPDATE control.attempts SET agent_id=%s WHERE id=%s", (agent, aid))
+                c.execute(
+                    "INSERT INTO control.inventory_attempt_links(id,tenant_id,project_id,agent_id,"
+                    "workload_id,attempt_id,actor_id,source_id,namespace_uid,scope_revision,"
+                    "scan_seq,scan_digest,reason,context) "
+                    "SELECT %s,%s,%s,a.id,%s,%s,%s,a.source_id,s.namespace_uid,1,1,%s,"
+                    "'preserved context','{\"preserved\":true}' "
+                    "FROM control.agents a JOIN control.inventory_scopes s ON s.agent_id=a.id",
+                    (uuid4(), TENANT, PROJECT, wid, aid, ALICE, "a" * 64),
+                )
+                inventory_before["inventory_attempt_links"] = c.execute(
+                    "SELECT * FROM control.inventory_attempt_links"
+                ).fetchall()
         migrate(dsn)
         migrate(dsn)
         with psycopg.connect(dsn) as c:
@@ -210,9 +224,10 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
             for table, rows in inventory_before.items():
                 assert c.execute(f"SELECT * FROM control.{table}").fetchall() == rows
             assert c.execute("SELECT count(*) FROM control.inventory_attempt_links").fetchone() == (
-                0,
+                1 if source_schema >= 21 else 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (21,)
+            assert c.execute("SELECT count(*) FROM control.access_leases").fetchone() == (0,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (22,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

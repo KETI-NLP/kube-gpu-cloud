@@ -731,4 +731,19 @@ def test_managed_ddp_quarantine_and_review_preserve_live_credit(h, ddp, submit):
         }
         assert h.service.usage(h.token, UUID(h.project))["reserved_gpu_units"] == 2
         assert hold(h)["state"] != "Released"
+        # Access approval/revocation cannot settle a running allocation or clear inventory.
+        from test_access_leases import change as lease_change
+        from test_access_leases import create as lease_create
+
+        before_scope = show(h, m).json()
+        lease = lease_create(h, m).json()
+        approved = lease_change(h, lease, "approve").json()
+        assert approved["state"] == "Approved"
+        revoked = lease_change(h, approved, "revoke").json()
+        assert revoked["state"] == "Revoked"
+        assert unchanged(h) == before
+        assert show(h, m).json() == before_scope
+        assert {k: v for k, v in balance(h).items() if k != "as_of"} == {
+            k: v for k, v in credit_before.items() if k != "as_of"
+        }
         assert h.service.workload(h.token, UUID(item["workload_id"]))["phase"] == "Running"

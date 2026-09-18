@@ -8,6 +8,7 @@ import httpx
 import typer
 from gpu_platform_client.client import ApiError, Client
 
+from gpu_platform_cli.access_leases import register_access_cli
 from gpu_platform_cli.credits import register_credit_cli
 from gpu_platform_cli.recovery import register_recovery_cli
 
@@ -440,6 +441,7 @@ def agent_set(
 
 register_credit_cli(app, connection, emit)
 register_recovery_cli(app, connection, emit)
+register_access_cli(app, connection, emit)
 
 
 @agent_app.command("report-producer")

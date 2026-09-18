@@ -16,6 +16,7 @@ from gpu_platform.application.credits import CreditService
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
+from gpu_platform.transport.access_leases import register_access_leases
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
 from gpu_platform.transport.checkpoints import register_checkpoints
@@ -48,6 +49,7 @@ CAPABILITIES = {
     "multi_node_training": False,
     "serving": False,
     "cluster_access": False,
+    "access_lease_management": "experimental-metadata-v1",
     "quota_admission": True,
     "allocation_accounting": True,
     "report_delivery": False,
@@ -382,6 +384,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)
     register_inventory(app, service, run, token, key)
+    register_access_leases(app, service, run, token, key)
     register_agents(app, service, run, token, key)
     register_credits(app, service, run, token, key, encode_cursor, decode_cursor, validate_spec)
     return app

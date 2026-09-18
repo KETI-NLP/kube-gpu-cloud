@@ -421,3 +421,35 @@ class Client:
             json={"checkpoint_id": str(checkpoint_id), "reason": reason},
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
+
+    def request_access_lease(self, values, key):
+        return self.request(
+            "POST", "/api/v1/cluster-access-leases", json=values, headers={"Idempotency-Key": key}
+        )
+
+    def access_lease(self, lease_id):
+        return self.request("GET", f"/api/v1/cluster-access-leases/{lease_id}")
+
+    def access_leases(self, project_id, after_position=0, limit=50):
+        return self.request(
+            "GET",
+            "/api/v1/cluster-access-leases",
+            params={"project_id": project_id, "after_position": after_position, "limit": limit},
+        )
+
+    def access_lease_events(self, lease_id, after_revision=0, limit=50):
+        return self.request(
+            "GET",
+            f"/api/v1/cluster-access-leases/{lease_id}/events",
+            params={"after_revision": after_revision, "limit": limit},
+        )
+
+    def change_access_lease(self, lease_id, action, values, revision, key):
+        if action not in {"approve", "deny", "renew", "revoke"}:
+            raise ValueError("Unsupported access lease action")
+        return self.request(
+            "POST",
+            f"/api/v1/cluster-access-leases/{lease_id}:{action}",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )

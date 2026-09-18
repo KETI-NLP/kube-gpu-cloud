@@ -1,25 +1,24 @@
-# 다음 세션 인계 상태 — v0.26 scope·attempt 조사 연결
+# 다음 세션 인계 상태 — v0.27 AccessLease 관리 기반
 
-2026-09-18. **G-02d 조사 참고 연결·불변 증거·양방향 API/CLI를 구현했다.** 기반 `3565974`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 작은 기능마다 진행 승인을 묻지 말고 구현→시험→수정→후속 의존 작업을 연결한다. Credit은 결제 없는 내부 사용 예산이다.
+2026-09-18. **R-07a AccessLease metadata lifecycle·현재 권한·만료·API/client/CLI를 구현했다.** 기반 `4a34fa3`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자는 승인 범위 안에서 구현→시험→수정을 연속 진행하기를 원하며 작은 단계마다 진행 여부를 묻지 않는다. Credit은 결제 없는 내부 사용 예산이다.
 
-## 재개 위치와 불변 조건
+## 재개 위치와 구현 경계
 
-[진척](development-progress.md) → [이번 연결 계약](inventory-links-contract.md) → [중앙 제어 계약](inventory-control-contract.md) → [개발 증거](development-evidence.md)를 읽는다. 원본 handoff README→09→08→07→06→05→10과 A 프롬프트를 보존한다. 원본의 미착수 표현을 현재 상태로 오인하지 않는다.
+[진척](development-progress.md) → [AccessLease 계약](access-lease-contract.md) → [광의 접근 설계](cluster-access.md) → [개발 증거](development-evidence.md)를 읽는다. 원본 README→09→08→07→06→05→10과 A 프롬프트/11hash/268요구를 보존한다. 이전 문서의 미착수 표현은 당시 이력이다.
 
-- schema021에 inventory_attempt_links를 추가했다. 같은 tenant/project/agent의 현재 attempt와 일치하는 불변 중앙 명령을 확인하고 source/namespace UID·scope revision/digest를 검사한다. 관리자가 OperatorContextOnly 관계를 기록하며 물리 Job/Pod 소유권을 추정하지 않는다. orphan에 가짜 attempt를 만들지 않는다.
-- context는 당시 scope/scan/실행/사건 snapshot이며 UPDATE/DELETE 금지다. 목록의 current_*는 조회 당시 상태다. 나중에 사건이 생겨도 과거 snapshot은 그대로다. 기존 기록의 정정/삭제·자동 소유권 연결은 미지원이다.
-- 링크·AttemptLinked scope event·감사·멱등 결과는 원자 commit된다. 현재 권한은 재시도 전에 재검사한다. scope revision만 증가하고 상태/request ID·기한은 유지한다. scope Clear와 attempt Recovered/회계 반환은 계속 독립이다.
-- API: scope /attempt-links POST/GET·상세GET, workload /inventory-links GET. CLI: agent inventory-link/inventory-links/inventory-link-show, workload inventory-links. diagnostics는 첫10개+next_after_position, 목록은limit≤200이다.
-- local opt-in→중앙 bind→clean scan/현재 권한/검토 CAS→agent receipt/current permit 조건은 그대로다. Stop 우선·Unknown/예약/hold 보존을 유지한다.
-- migration001~020·SDK/고정 프로그램은 불변이다. API/worker 중지→migration021→새 API/worker 순서다. agent wire 변경은 없으며 운영 mixed-version·downgrade는 수용하지 않았다. 과거11DB를 열거나 업그레이드하지 않는다.
+- schema022는 access_leases와 append-only events다. 요청자는 현재 project member인 본인이다. 중앙 agent/inventory에 등록된 project/source/cluster/namespace UID를 대조하며 실제 cluster 탐지 완료를 주장하지 않는다.
+- local policy_admin 승인/거절, owner 갱신, owner/admin 회수를 지원한다. 저장 상태 Requested/Approved/Denied/Revoked와 매 요청의 effective_state(추가 Expired/Invalidated)를 구분한다. credential/provisioning은 항상 false/Unavailable, cluster_access=false다. Active/credential/kubeconfig API는 없다.
+- TTL60..3600초·최초 생성+24시간 갱신 상한은 local policy v1 개발 결정이다. 승인 대기에도 시간이 흐른다. 갱신은 승인을 지우고 generation을 증가시킨다. 만료/권한 변경 후에는 새 요청이 필요하다. DB clock을 사용하며 처리 도중 만료도 UPDATE 조건에서 차단한다.
+- principal/membership/agent/approver revision 변화는 보수적으로 무효화한다. disable→restore 후 재활성화되지 않는다. membership을 잃은 소유자도 자기 metadata/이력 확인과 회수는 할 수 있다. 다른 project member/manager는 타인 lease를 조회하지 못한다. 운영 OIDC·역할 위임/직무 분리는 미구현이다.
+- lease/event/audit/멱등 ID는 원자 commit이다. 현재 인증·권한 후 재시도하고 저장된 ID로 현재 상태를 읽으므로 과거 Approved를 재생하지 않는다. tenant guard+If-Match로 동시성을 제어한다. ETag는 metadata CAS용이며 권한 cache 키가 아니다.
+- API는 /api/v1/cluster-access-leases의 POST/GET·상세·events·:approve/:deny/:renew/:revoke다. CLI는 cluster access request/show/list/events/approve/deny/renew/revoke다. 목록 limit≤200이고 독립 모듈/port로 구현했다.
+- lease 관리는 workload/agent command·inventory clear·quota·Credit에 영향을 주지 않는다. 접근 회수와 GPU 중지는 별개다. schema001~021·SDK/고정 프로그램은 보존한다. API/worker 정지→022 migrate→새 프로세스 순서이며 과거11DB를 열지 않는다.
 
-## 이번 검증과 실제 환경 경계
+## 이번 검증과 환경
 
-관련75개가132.04초에 통과했다. 신규 연결25개+schema020→021 조합1개가 추가됐다. 실제 HTTP/CLI 서버 재시작·동일 요청 재생·양방향 조회·진단을 확인했다. DDP fixture의 GPU2 예약/180,000μC hold·잔액/원장/구간은 연결과 scope 해제 전후 불변이다. scope Clear와 attempt Open/ReleaseUnknown의 독립도 확인했다. 전체547개가763.17초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 이후 명령 조회 인덱스를 보강한 최종 소스는 관련75개를144.63초에 다시 통과했다. 전체547개는 인덱스 보강 전이며 겹치는 대상 검사는 합산하지 않는다.
+관련97개가191.73초, 최종 소스 전체581개가915.13초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 lease 검사33개와 schema021→022 업그레이드 조합1개가 추가됐으며 겹치는 검사는 합산하지 않는다. 실제 HTTP/CLI 서버 재시작·재전송과 DDP fixture GPU2/180,000μC hold·잔액/원장/구간·scope 불변을 확인했다. ruff187파일/mypy134source/OpenAPI,6wheel/156source·SQL 일치,35고정파일/원본11hash/268요구 보존을 확인했다. 보존11DB는 pg_ctl status exit3이며 열거나 migrate하지 않았다.
 
-이번에는 임시 PostgreSQL/Kubernetes fixture를 사용했다. 원격 cluster 호출/실제 CPU·GPU Job/설치/새 영속 DB는0이다. 개발 호스트 san-Precision-5820-Tower/Python3.12.10을 확인했다. 실제 클러스터의 마지막 실측·정리는 v0.25이며 새 실측으로 오인하지 않는다.
-
-ruff181/mypy129/OpenAPI,6wheel/150source·SQL 일치,34고정파일/원본11hash/268요구 보존을 확인했다. 최초 테스트 기대값 오류3건과 최종 검사 로그를 `.local/inventory-links-v026`에 보존한다. 공유 요약은 [검증 JSON](../evidence/inventory-links-2026-09-18.json)이다.
+원격 cluster 호출/실제 CPU·GPU Job/설치/새 영속 DB는0이다. 개발 호스트 san-Precision-5820-Tower/Python3.12.10을 확인했다. 실제 클러스터의 마지막 여정은 v0.25이며 이번 metadata 시험과 구분한다. 원시 로그·초기 실패·패키지/보존 검증은 `.local/access-leases-v027`, 공유 요약은 [검증 JSON](../evidence/access-leases-2026-09-18.json)이다.
 
 ## 개발 호스트와 실행 클러스터 — GPU 상세는 v0.21 이력
 
@@ -45,8 +44,8 @@ v0.25의 `.local/inventory-v025/postgres`는schema020/중지 상태다. CPU work
 
 ## 다음 연속 구현 묶음
 
-1. **R-07a 운영 권한·AccessLease 기반**: [접근 설계](cluster-access.md)와 [구현 계약](implementation-contract.md)을 읽고 lease lifecycle·project/principal/cluster/namespace pin·권한 profile·TTL/갱신/회수 generation·감사/멱등성/CAS를 구현 가능한 계약으로 확정한다. API/CLI와 현재 권한 재검사, 동시 요청·만료/재시작·회수 부정 시험, quota/Credit 불변을 한 묶음으로 구현한다. 현재 local policy_admin과 실제 운영 OIDC/독립 조사 권한을 구분한다.
-2. 제한 kubeconfig는 gateway 주소+CA+CLI exec 인증 방법만 담고 공유 admin token을 복사하지 않는다. 실제 gateway/issuer가 준비되지 않았으면 capabilities를 false로 유지한다. raw Kubernetes create/RBAC/Secret/exec 우회 금지는 기존 계약을 따른다. OIDC/네트워크·인증서 등 미확인 환경은 추측하지 않는다.
-3. G-02d 후속으로 agent journal·Job/Pod UID 증명에 근거한 자동 객체 연결과 link 정정/retention이 남아 있다. 물리 fencing/독립 deadline·실제 partition, 일반 학습/멀티노드 추론·선점·mandatory 보고·collector 장기 보관/전용 신원·운영 HA/복원/부하는 별도 gate다.
+1. **R-07b 제한 issuer/gateway 기반**: 현재 lease GET projection을 인가 결정으로 재사용하지 않고 별도 현재 권한 gate·resource/verb/object allowlist·짧은 credential·audience/서명 키·restore epoch를 계약으로 확정한다. 개발 전용 issuer와 gateway adapter를 임시 환경에서 구현/검증하고 local-development임을 명시한다. OIDC/provider/audience·실제 gateway endpoint/TLS/운영 key 관리값은 미확인으로 남긴다.
+2. 제한 kubeconfig는 gateway URL/CA와 CLI exec 방법만 담고 공유 admin token을 복사하지 않는다. 실제 발급자·gate가 동작하기 전 capabilities는 false다. 프로젝트 간 객체 필터·Secret/exec/raw proxy/Pod write 우회·만료/권한 철회·stream 재인증/버퍼·서버 재시작/키 회전·감사·Credit 불변을 함께 시험한다. test cluster 실제 연동 전에 알려진 UID/CA와 현재 자원 상태를 재확인한다.
+3. 일반 학습/멀티노드 추론·선점·mandatory 보고·collector 장기 보관/전용 신원·agent UID 기반 자동 객체 연결/정정·실제 partition/물리 fencing/독립 deadline·운영 HA/restore/부하는 별도 gate다.
 
-전체 개발 완료율을 테스트 수로 환산하지 않는다. 사용자는 승인 범위 안에서 연속 구현과 검증을 원한다.
+전체 개발 완료율을 테스트 수로 환산하지 않는다. 사용자 kubeconfig 발급과 실제 권한 통제는 아직 완료되지 않았다.

@@ -1,6 +1,24 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.26. 기반3565974. [현재 연결 계약](inventory-links-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+2026-09-18 / v0.27. 기반4a34fa3. [현재 AccessLease 계약](access-lease-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+
+## v0.27 AccessLease metadata lifecycle
+
+R-07a를 별도 Identity service/port/PostgreSQL adapter/DTO·client·CLI와 schema022로 구현했다. 중앙 agent/inventory 대상 pin과 현재 membership을 확인하고 요청·승인·거절·갱신·회수·목록/이력을 제공한다. Approved는 metadata 승인이다. 실제 issuer/gateway·kubeconfig/token 발급이 없으며 `cluster_access=false`를 유지한다.
+
+저장 state와 현재 effective_state를 구분하고 DB clock 만료·principal/membership/agent/approver revision 변화에 따라 즉시 만료/무효화를 표시한다. 갱신은 재승인과 generation 증가를 요구하고 최초24시간 상한을 늘리지 않는다. disable→restore로 이전 승인을 재활성화하지 않는다. TTL 검토와 실제 UPDATE 사이에 기한이 지나도 갱신이 거절된다.
+
+현재 권한·tenant guard·If-Match·멱등 key 검사와 lease/event/audit/멱등 ID의 원자 저장을 시험했다. 재시도는 현재 lease를 반환하므로 회수 후 과거 Approved 결과를 되살리지 않는다. 다른 owner/tenant·privileged profile·다른 대상 UID·TTL 확대를 차단한다. lease 조회/회수는 본인과 현재 local admin에게 허용하며 membership 제거 후에도 본인 metadata 정리는 가능하다.
+
+관련97개가191.73초, 최종 소스 전체581개가915.13초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 lease 검사33개와 schema021→022 업그레이드 조합1개가 추가됐으며 겹치는 검사는 합산하지 않는다. 실제 HTTP/CLI 서버 재시작·재전송과 DDP fixture GPU2/180,000μC hold·잔액/원장/구간·scope 불변을 확인했다. ruff187파일/mypy134source/OpenAPI,6wheel/156source·SQL 일치,35고정파일/원본11hash/268요구 보존을 확인했다. 보존11DB는 pg_ctl status exit3이며 열거나 migrate하지 않았다.
+
+schema021의 scope/event·조사 context link·report/checkpoint가 있는 임시 DB를022로 두 번 migrate하여 자료 보존과 자동 lease 생성0을 확인했다. schema001~021·SDK·고정 프로그램은 변경하지 않았다. 기존 API path와 schema는 의미상 그대로이며 새 URI7개/operation8개/schema7개를 추가했다. quota/Credit·workload·agent wire 변경은 없다.
+
+첫 관련 실행은 기존 Actor 필드 연결 오류로21실패/27통과였다. 이를 Actor.id와 typed service/adapter로 수정했다. 단일 재현 이후 unsupported endpoint의405 기대값, membership 변경의PUT 테스트 호출을 수정했고 타입 annotation 편집 중 발생한 syntax 오류도 lint에서 검출·수정했다. 초기 실패 로그도 보존하며 성공으로 합산하지 않는다.
+
+이번은 임시 PostgreSQL·Kubernetes fixture·실제 loopback API/CLI만 사용했다. 개발 호스트 san-Precision-5820-Tower/Python3.12.10을 확인했다. 원격 cluster 호출/CPU·GPU Job/설치/새 영속 DB는0이고 기존11DB를 열거나 migrate하지 않았다. 기존 Unknown/열린 회계·v0.20 실패producer는 그대로 보존했다. 원시 로그는 `.local/access-leases-v027`, 공유 요약은 [검증 JSON](../evidence/access-leases-2026-09-18.json)이다.
+
+실제 gateway/issuer·OIDC·독립 운영 권한·제한 kubeconfig/exec auth·Kubernetes 객체 필터/stream 회수·DB restore epoch/키 회전·HA/부하는 후속이다. 최종 조회의 approval을 실제 접근 허가로 쓰지 않는다.
 
 ## v0.26 scope·attempt 조사 참고 연결
 
