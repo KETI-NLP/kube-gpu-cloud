@@ -163,6 +163,10 @@ class CpuJobs:
                 return items
         raise ProtocolError("pod relist exceeds bounded namespace limit")
 
+    def nonexecution_proof(self, pod):
+        """Profiles must opt in to a separately reviewed never-executed predicate."""
+        return None
+
     def reconcile(self, saved, now, persist=lambda state: None):
         state = copy.deepcopy(saved)
         state["observed_ms"] = max(now, state["observed_ms"])
@@ -245,6 +249,17 @@ class CpuJobs:
             spec = pod["spec"]
             if not self.valid_pod_spec(manifest["spec"]["template"]["spec"], spec):
                 raise ProtocolError("Pod resource/security envelope conflict")
+            proof = self.nonexecution_proof(pod)
+            if proof is not None:
+                if uid in by_id:
+                    raise ProtocolError("nonexecution contradicts recorded allocation")
+                proofs = state.setdefault("nonexecution_proofs", {})
+                if uid in proofs and proofs[uid] != proof:
+                    raise ProtocolError("recorded nonexecution identity changed")
+                proofs[uid] = proof
+                continue
+            if uid in state.get("nonexecution_proofs", {}):
+                raise ProtocolError("recorded nonexecution evidence changed")
             statuses = pod.get("status", {}).get("containerStatuses", [])
             if not statuses:
                 all_terminal = False
@@ -316,6 +331,13 @@ class CpuJobs:
             and not job.get("status", {}).get("active", 0)
             and not job.get("status", {}).get("terminating", 0)
             and all(a["ended_at"] is not None for a in by_id.values())
+            and (
+                not state.get("nonexecution_proofs")
+                or (
+                    terminal == "Failed"
+                    and not any(job.get("status", {}).get("uncountedTerminatedPods", {}).values())
+                )
+            )
         )
         if (
             now >= state["deadline_ms"]
@@ -329,6 +351,13 @@ class CpuJobs:
         persist(state)
         if complete:
             state["release_verified"] = True
+            if state.get("nonexecution_proofs"):
+                state["nonexecution_job_evidence"] = {
+                    "job_uid": meta["uid"],
+                    "resource_version": meta["resourceVersion"],
+                    "status": copy.deepcopy(job["status"]),
+                    "pod_uids": sorted(observed_uids),
+                }
             if not state["stop_reason"]:
                 state["outcome"] = "Succeeded" if terminal == "Complete" else "Failed"
         elif stop and job["spec"].get("activeDeadlineSeconds") != 1:
@@ -392,7 +421,16 @@ class CpuJobs:
             if FINALIZER not in finalizers:
                 continue
             statuses = pod.get("status", {}).get("containerStatuses", [])
-            if (
+            proof = self.nonexecution_proof(pod)
+            never_executed = (
+                proof is not None
+                and saved.get("nonexecution_proofs", {}).get(meta["uid"]) == proof
+                and not any(a["id"] == meta["uid"] for a in saved["allocations"])
+                and self.valid_pod_spec(saved["manifest"]["spec"]["template"]["spec"], pod["spec"])
+            )
+            if meta["uid"] in saved.get("nonexecution_proofs", {}) and not never_executed:
+                raise ProtocolError("refuse cleanup: recorded nonexecution proof changed")
+            if not never_executed and (
                 pod.get("status", {}).get("phase") not in {"Succeeded", "Failed"}
                 or len(statuses) != 1
                 or not statuses[0].get("state", {}).get("terminated", {}).get("finishedAt")

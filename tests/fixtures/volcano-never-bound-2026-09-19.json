@@ -1,0 +1,47 @@
+{
+  "source": "v0.52 retained incident, read back in v0.53; projection only",
+  "job_uid": "f100685f-3733-42df-a4cd-d8ed1aa7c2ba",
+  "pod_uid": "0e20ef30-124d-43a9-816c-1e704e366e3f",
+  "job_status": {
+    "conditions": [
+      {
+        "lastProbeTime": "2026-09-18T15:14:34Z",
+        "lastTransitionTime": "2026-09-18T15:14:34Z",
+        "message": "Job was active longer than specified deadline",
+        "reason": "DeadlineExceeded",
+        "status": "True",
+        "type": "FailureTarget"
+      },
+      {
+        "lastProbeTime": "2026-09-18T15:14:45Z",
+        "lastTransitionTime": "2026-09-18T15:14:45Z",
+        "message": "Job was active longer than specified deadline",
+        "reason": "DeadlineExceeded",
+        "status": "True",
+        "type": "Failed"
+      }
+    ],
+    "failed": 1,
+    "ready": 0,
+    "startTime": "2026-09-18T15:13:34Z",
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  },
+  "pod_status": {
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-09-18T15:13:34Z",
+        "message": "pod group is not ready, 1 Pending, 2 minAvailable; Pending: 1 Unschedulable",
+        "reason": "Unschedulable",
+        "status": "False",
+        "type": "PodScheduled"
+      }
+    ],
+    "observedGeneration": 2,
+    "phase": "Failed",
+    "qosClass": "Guaranteed"
+  },
+  "deletion_timestamp": "2026-09-18T15:14:34Z",
+  "node_name": null
+}

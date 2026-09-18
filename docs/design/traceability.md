@@ -491,3 +491,12 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 ## v0.39 R-04b-GPU 실행 준비
 
 [수용 실행기 계약](inference-trial-contract.md): 환경/공간 gate·고정 모델 파일 hash·두 세대 rank/인증/요청·UID 정리/반환 관측을 구현하고 실제 서버 dry-run을 검증했다. 실제 GPU 모델 실행은 디스크 준비 대기이며 R-04b-GPU 수용 완료로 계산하지 않는다. R-04c2 원자 실행/회계·R-04c3 gateway는 계속 미완료다.
+
+
+## v0.53 — Volcano 미배치 취소 복구
+
+| 요구·검증 | 이번 증거 | 남은 범위 |
+|---|---|---|
+| FR-20·21·26 / AT-04·08 | [미배치 복구 계약](volcano-nonexecution-recovery.md), [경합·재시작 시험](../../tests/test_volcano_nonexecution.py): 전체 rank·UID·삭제 중 unbound·Job Failed/count 검증 | journal 소실·이미 배치된 Pod의 독립 물리 반환 |
+| UR-02 / quota·Credit | 실제 v0.52 보류180,000μC→Released0청구, GPU2→예약0, 중복 정산 없는 재개 | 일반 분산 복구·운영 HA |
+| NFR-01 / 장애 보존 | [범위 제한 복구 도구](../../scripts/recover_volcano_nonexecution.py), [도구 경계 시험](../../tests/test_volcano_recovery_tool.py), Foreground 삭제 대기 재시도 | T-VOL-03d 실제 장애 조합 수용 |

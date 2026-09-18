@@ -1,6 +1,10 @@
-# 전체 개발·테스트 진행 현황 — v0.52
+# 전체 개발·테스트 진행 현황 — v0.53
 
-## v0.52 현재 판정
+## v0.53 현재 판정
+
+T-VOL-04의 [보존 journal 미배치 취소 복구](volcano-nonexecution-recovery.md)를 구현하고 v0.52 실제 잔여 사건을 해결했다. 같은 UID의 삭제 중 unbound Pod·Job Failed/count·전체 rank 증거로 정상 agent/worker 정산을 수행했다. Finished/Cancelled/ReleaseVerified, GPU/CPU/RAM 예약0, Credit hold180,000μC 해제·청구0·잔여1,000,000μC다. 잔여19자원404·token401/삭제·기존4controller 보존·20DB 정지를 확인했다. 독립 물리 반환·journal 소실 복구는 후속이다. 다음 큰 묶음은 T-VOL-03d 실제 rank/agent/worker/POST 장애 수용이며 [검증 JSON](../evidence/volcano-nonexecution-recovery-2026-09-19.json)에 최종 시험 집계를 기록한다.
+
+## v0.52 당시 판정
 
 T-VOL-03b의 bootstrap15개·실제 SA27개 권한 검사/4HTTP 및 T-VOL-03c 정상/실행 중 취소를 [실제2GPU 경로](volcano-agent-live-validation.md)에서 통과했다. 양 rank 수치1.75, 정상11,000+취소10,000GPU-ms/μC, 성공DB 잔여979,000μC·예약0이다. native Job finalizer·core ServiceList TypeMeta 호환성을 수정했다. 첫 미배치 실패의 Held/GPU2·Unknown hold180,000μC와 자원을 보존하므로 미배치 취소 복구와 장애/restore까지 완료된 것으로 표시하지 않는다. 기존18+신규2 DB는 정지다. [증거 JSON](../evidence/volcano-agent-live-2026-09-19.json).
 

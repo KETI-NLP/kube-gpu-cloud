@@ -1,4 +1,30 @@
-# 현재 상태 — v0.52 Volcano 학습 agent·실제 GPU 수용
+# 현재 상태 — v0.53 Volcano 미배치 취소 복구 완료
+
+2026-09-19 KST. 기반 `dc3ff8d`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [복구 계약·실측](volcano-nonexecution-recovery.md) → [증거 JSON](../evidence/volcano-nonexecution-recovery-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+## 이번 완료
+
+T-VOL-04의 보존 journal 기반 미배치 취소 복구를 구현했다. 삭제 중·미바인딩·실행 이력 없는 Failed Pod와 Job Failed/count 완결성을 대조하고, 모든 rank가 검증돼야 예약/Credit을 반환한다. 기존 CPU/legacy DDP는 자동 활성화하지 않는다. 이미 실행된 GPU의 독립 물리 반환 증명이나 journal 소실 복구는 아니다.
+
+v0.52의 실제 잔여 사건 workload `2beaf7a0-a7c5-43bc-a623-a95dbcd0bffa` / attempt `258b2fc4-d92e-4aae-ab17-64c3ccb6995a`를 **Finished/Cancelled/ReleaseVerified, settlement Final**로 복구했다. GPU2 예약→GPU/CPU/RAM0, Unknown hold180,000μC→Released/finalized0, ledger0·사용량/청구0·available1,000,000μC다. 기존 agent 관측과 worker 원자 정산 경로만 썼고 reconciliation consistent/repair=false다.
+
+동일 사건의 bootstrap15개와 Job/Pod/Service/PodGroup4개가 최종 독립 GET에서 모두404다. SA token401·파일삭제, 기존 controller4개 UID/Available1 유지, 보존 PostgreSQL20개 정지를 확인했다. 원래 failed 기록은 보존하고 `.local/serving-v053/recovery.json`과 `final-readback.json`이 최신이다. 이전 상태 문서의 “이 사건을 보존 중”은 과거 이력이다.
+
+최초 정산 후 Foreground 삭제 대기에서 cleanup이 중단되어, 같은 UID의 삭제 중 객체를 검증하고 대기를 재시도하도록 수정했다. 재개 시 중복 청구/환급 없이 정리했다. 별도 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2`는 변경하지 않았다. 해당 과거 DB18개는 시작/migrate하지 않았으며, 이번에는 지정 사건 DB만 재개했다. 새 GPU 작업·host 설치·모델 다운로드·cache 삭제0이다. 추론 디스크의 최신 관측은 여전히 v0.47 부족 상태다.
+
+관련 고유245시험(확대230+도구14+실제 사건 projection1), 신규42개가 통과했다. 전체1,857개는 수집 수이며 전체 재실행은 아니다. ruff/format334파일·제품 mypy218소스/새 도구·6wheel/261자료·고정45파일과 문서 검증을 통과했다. 검증 집계와 초기 시험/정리 실패는 [증거 JSON](../evidence/volcano-nonexecution-recovery-2026-09-19.json)을 따른다. 원본 `.local/serving-v053`, 6wheel `.local/wheels-v053`. schema032·OpenAPI·요금·lock 및 고정45파일 불변이다. 원격 CI 실행 결과는 아니다.
+
+## 다음 큰 구현 묶음
+
+1. **T-VOL-03d 실제 장애 수용**: 새로운 전용 scope/기존 두 노드의 상태·GPU 가용·원래60초/내부 Credit 예산과 cleanup을 먼저 고정한다. rank0/rank1 손실, agent/worker 재시작, Job/PodGroup 생성 응답 유실을 API/원장·UID·전체 정리까지 검증한다. 복구 완료된 tag5219b012ab scope는 재사용하지 않는다.
+2. **T-VOL-02 확장**: checkpoint/report/restore·독립 group recovery. 현재 smoke와 보존 journal 미실행 판정을 journal 소실·이미 실행된 자원의 물리 반환에 적용하지 않는다.
+3. **C-OBS/추론·운영**: source/session/서명/receipt·durable ACK, 실제 GPU 추론/authority/fence/release, OIDC/HA·보고/ETA. 디스크 부족을 새 관측 없이 해결됐다고 표시하지 않는다.
+
+사용자는 큰 구현→시험 묶음의 자율 진행을 요청했다. 승인된 테스트 범위를 반복 질문하지 않는다. 새 host NRI/runtime 배포는 기존 시험 승인에 포함하지 않는다.
+
+---
+
+# v0.52 이력 — Volcano 학습 agent·실제 GPU 수용
 
 2026-09-19 KST. 기반 d6b20b5, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [실제 수용/미해결 사건](volcano-agent-live-validation.md) → [검토·재현 절차](volcano-agent-live-review.md) → [검증 JSON](../evidence/volcano-agent-live-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

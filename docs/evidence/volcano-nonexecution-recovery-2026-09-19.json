@@ -1,0 +1,410 @@
+{
+  "version": "v0.53",
+  "ticket": "T-VOL-04",
+  "base_commit": "dc3ff8d",
+  "date_kst": "2026-09-19",
+  "scope": "Retained Volcano journal, deleting never-bound Pod; not independent physical GPU release",
+  "development_host": "san-Precision-5820-Tower",
+  "execution_cluster": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "version": "v1.35.5+rke2r2"
+  },
+  "incident": {
+    "workload_id": "2beaf7a0-a7c5-43bc-a623-a95dbcd0bffa",
+    "attempt_id": "258b2fc4-d92e-4aae-ab17-64c3ccb6995a",
+    "final": {
+      "credit_enforced": true,
+      "id": "2beaf7a0-a7c5-43bc-a623-a95dbcd0bffa",
+      "project_id": "11111111-1111-4111-8111-111111111111",
+      "submitter_id": "11111111-1111-4111-8111-111111111112",
+      "spec": {
+        "kind": "ddp-volcano-smoke",
+        "limits": {
+          "max_allocated_ms": 60000
+        },
+        "template": {
+          "id": "22222222-2222-4222-8222-222222222227",
+          "version": 1
+        },
+        "reporting": {
+          "required": false,
+          "schema_version": "1"
+        },
+        "resources": {
+          "nodes": 2,
+          "pool_id": "33333333-3333-4333-8333-333333333342",
+          "sharing": "exclusive",
+          "gpu_per_node": 1,
+          "memory_bytes_per_node": 4294967296,
+          "cpu_millicores_per_node": 2000
+        },
+        "parameters": {
+          "epochs": 1
+        },
+        "preemption": {
+          "mode": "none",
+          "checkpoint_required": false
+        },
+        "project_id": "11111111-1111-4111-8111-111111111111"
+      },
+      "desired": "Cancel",
+      "stop_reason": "StartWindowExpired",
+      "generation": 2,
+      "revision": 2,
+      "attempt_id": "258b2fc4-d92e-4aae-ab17-64c3ccb6995a",
+      "created_at": "2026-09-19T00:13:28.214867+09:00",
+      "phase": "Finished",
+      "outcome": "Cancelled",
+      "health": "Healthy",
+      "release_state": "ReleaseVerified",
+      "observed_generation": 2,
+      "execution_mode": "kubernetes-ddp-volcano-experimental",
+      "artifact_state": "NotRequired",
+      "settlement": "Final",
+      "wait_reason": null,
+      "time": {
+        "consumed_ms": 0,
+        "remaining_ms": 60000,
+        "overrun_ms": 0,
+        "provisional": false
+      }
+    },
+    "hold": {
+      "state": "Released",
+      "initial_microcredits": "180000",
+      "finalized_microcredits": "0"
+    },
+    "ledger_rows": 0,
+    "balance": {
+      "project_id": "11111111-1111-4111-8111-111111111111",
+      "scope": "project",
+      "account_id": "1d2d5c1a-d87f-494e-a3e2-36d1aa0af7fc",
+      "revision": 1,
+      "period_start": "2026-09-01T00:00:00Z",
+      "period_end": "2026-10-01T00:00:00Z",
+      "granted_microcredits": "1000000",
+      "charged_microcredits": "0",
+      "unreserved_net_microcredits": "1000000",
+      "available_microcredits": "1000000",
+      "held_microcredits": "0",
+      "provisional_microcredits": "0",
+      "exposure_blocked": false,
+      "exposure_as_of": null,
+      "debt_microcredits": "0",
+      "prior_debt_microcredits": "0",
+      "unpriced_segments": 0,
+      "open_intervals": 0,
+      "enforced": true,
+      "as_of": "2026-09-19T01:19:56.195910+09:00"
+    },
+    "usage": {
+      "project_id": "11111111-1111-4111-8111-111111111111",
+      "settled_gpu_ms": "0",
+      "provisional_gpu_ms": "0",
+      "reserved_gpu_units": 0,
+      "execution_mode": "kubernetes-ddp-volcano-experimental",
+      "evidence": "not_allocated",
+      "allocation_supported": true,
+      "settled_cpu_millicore_ms": "0",
+      "provisional_cpu_millicore_ms": "0",
+      "settled_memory_byte_ms": "0",
+      "provisional_memory_byte_ms": "0",
+      "reserved_cpu_millicores": 0,
+      "reserved_memory_bytes": "0",
+      "billing_timezone": "UTC"
+    },
+    "reconciliation": {
+      "project_id": "11111111-1111-4111-8111-111111111111",
+      "as_of": "2026-09-19T01:19:56.682276+09:00",
+      "consistent": true,
+      "quota_mismatches": [],
+      "rounding_mismatches": [],
+      "hold_mismatches": [],
+      "truncated": false,
+      "unknown_reservations": 0,
+      "repair_performed": false
+    },
+    "cleanup": {
+      "jobs": 0,
+      "pods": 0,
+      "services": 0,
+      "podgroups": 0
+    },
+    "scope_cleanup_complete": true
+  },
+  "rank_evidence": [
+    {
+      "rank": 0,
+      "job_uid": "f100685f-3733-42df-a4cd-d8ed1aa7c2ba",
+      "create_attempted": true,
+      "pod_uids": [
+        "0e20ef30-124d-43a9-816c-1e704e366e3f"
+      ],
+      "release_verified": true,
+      "nonexecution_proofs": {
+        "0e20ef30-124d-43a9-816c-1e704e366e3f": {
+          "deletion_timestamp": "2026-09-18T15:14:34Z",
+          "job_uid": "f100685f-3733-42df-a4cd-d8ed1aa7c2ba",
+          "kind": "DeletingUnboundPod/v1",
+          "name": "gp-258b2fc4-d92e-4aae-ab17-64c3ccb6995a-r0-tt2m5",
+          "pod_uid": "0e20ef30-124d-43a9-816c-1e704e366e3f"
+        }
+      },
+      "nonexecution_job_evidence": {
+        "job_uid": "f100685f-3733-42df-a4cd-d8ed1aa7c2ba",
+        "pod_uids": [
+          "0e20ef30-124d-43a9-816c-1e704e366e3f"
+        ],
+        "resource_version": "23124006",
+        "status": {
+          "conditions": [
+            {
+              "lastProbeTime": "2026-09-18T15:14:34Z",
+              "lastTransitionTime": "2026-09-18T15:14:34Z",
+              "message": "Job was active longer than specified deadline",
+              "reason": "DeadlineExceeded",
+              "status": "True",
+              "type": "FailureTarget"
+            },
+            {
+              "lastProbeTime": "2026-09-18T15:14:45Z",
+              "lastTransitionTime": "2026-09-18T15:14:45Z",
+              "message": "Job was active longer than specified deadline",
+              "reason": "DeadlineExceeded",
+              "status": "True",
+              "type": "Failed"
+            }
+          ],
+          "failed": 1,
+          "ready": 0,
+          "startTime": "2026-09-18T15:13:34Z",
+          "terminating": 0,
+          "uncountedTerminatedPods": {}
+        }
+      },
+      "allocations": []
+    },
+    {
+      "rank": 1,
+      "job_uid": null,
+      "create_attempted": false,
+      "pod_uids": [],
+      "release_verified": true,
+      "nonexecution_proofs": {},
+      "nonexecution_job_evidence": null,
+      "allocations": []
+    }
+  ],
+  "readback": {
+    "observed_at": "2026-09-18T16:22:38.039852+00:00",
+    "objects": [
+      {
+        "kind": "Namespace",
+        "uid": "522cae4b-f4b8-40cd-ab5a-60917adf2e9e",
+        "status": 404
+      },
+      {
+        "kind": "ResourceQuota",
+        "uid": "cc30b177-587a-42c9-9497-a00956a03fb9",
+        "status": 404
+      },
+      {
+        "kind": "LimitRange",
+        "uid": "117a6a20-d4a4-4550-b14f-5682907f6391",
+        "status": 404
+      },
+      {
+        "kind": "NetworkPolicy",
+        "uid": "7f427bec-70a4-4292-8231-8797893634ea",
+        "status": 404
+      },
+      {
+        "kind": "ServiceAccount",
+        "uid": "d056f8e1-228e-4f57-98a7-f8d785d92b7a",
+        "status": 404
+      },
+      {
+        "kind": "ServiceAccount",
+        "uid": "562d6866-4a4d-4b50-a24a-e6f05e2bf797",
+        "status": 404
+      },
+      {
+        "kind": "Role",
+        "uid": "0ae017f6-b929-4ab8-a815-21db90913827",
+        "status": 404
+      },
+      {
+        "kind": "RoleBinding",
+        "uid": "f3b683ba-a2f5-4443-82bd-730b439a84a0",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRole",
+        "uid": "e1e47c2d-1c6f-42c0-80fa-c02f3c4ea0fe",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "uid": "4127c6ad-d9c4-4cde-aea5-950dbce4d409",
+        "status": 404
+      },
+      {
+        "kind": "Queue",
+        "uid": "98e8737e-0815-4cdc-a56e-6bc5aff1b4a8",
+        "status": 404
+      },
+      {
+        "kind": "Role",
+        "uid": "99780fe7-2526-4bdf-a689-bfa9110230b9",
+        "status": 404
+      },
+      {
+        "kind": "RoleBinding",
+        "uid": "e8f9f371-5c35-4be4-b50a-027d8e8c0c8e",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRole",
+        "uid": "bd3d08fe-b016-420c-9220-4f9f5e50c90e",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "uid": "d219c96d-6ab5-4d92-a11c-cec9aac2a851",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "uid": "f100685f-3733-42df-a4cd-d8ed1aa7c2ba",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "uid": "0e20ef30-124d-43a9-816c-1e704e366e3f",
+        "status": 404
+      },
+      {
+        "kind": "Service",
+        "uid": "d3c8a298-c5b9-4455-9814-204fbc7c1111",
+        "status": 404
+      },
+      {
+        "kind": "PodGroup",
+        "uid": "08809f95-fb81-4b86-807c-a2634a7f907f",
+        "status": 404
+      }
+    ],
+    "controllers": [
+      {
+        "name": "volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "available": 1
+      },
+      {
+        "name": "volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "available": 1
+      },
+      {
+        "name": "volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "available": 1
+      },
+      {
+        "name": "lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "available": 1
+      }
+    ],
+    "server_version": "v1.35.5+rke2r2",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "revoked_sa_status": 401,
+    "token_file_exists": false,
+    "databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3
+    }
+  },
+  "new_gpu_workloads": 0,
+  "new_cluster_installations": 0,
+  "old_18_databases_started_or_migrated": 0,
+  "incident_database_migrations": 0,
+  "validation": {
+    "new_tests": 42,
+    "total_collected": 1857,
+    "full_suite_rerun": false,
+    "ruff": "passed",
+    "format_files": 334,
+    "mypy_product_sources": 218,
+    "mypy_new_tool": "passed",
+    "packages": {
+      "immutable_files": 45,
+      "matching_wheel_items": 261,
+      "wheels": {
+        "gpu_platform_client-0.1.0-py3-none-any.whl": "1433951989bcfb264bb810da36d03c13c63dfe56d988e682abd7ccda135de82e",
+        "gpu_platform_server-0.1.0-py3-none-any.whl": "d7559ef19639e47e6902c25301ea11cb29057e1c0be83d2c98048182c35133f1",
+        "gpu_platform_agent-0.1.0-py3-none-any.whl": "7183893c728046bdb4c19bdcb406a7676d9b01cd70c2f1c8b492222f23a0a64a",
+        "gpu_platform_evidence-0.1.0-py3-none-any.whl": "2506cdc9dcb00cb2df60f4680e4aa5feafadf7b5cb1d5ae8be0451aa19c6aed2",
+        "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "gpu_platform_cli-0.1.0-py3-none-any.whl": "f46c4674bd4e5936126f27eafdc8b2c1b828e4dc780d7265f5eff548835430d7"
+      }
+    },
+    "related_unique_passed": 245,
+    "final_runs": [
+      {
+        "file": "verified-final.xml",
+        "passed": 230
+      },
+      {
+        "file": "recovery-tool.xml",
+        "passed": 14
+      },
+      {
+        "file": "incident-fixture.xml",
+        "passed": 1
+      }
+    ],
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1219,
+      "fences": "balanced"
+    }
+  },
+  "preserved": {
+    "openapi": "unchanged",
+    "migration": "032 unchanged",
+    "dependency_lock": "unchanged",
+    "unrelated_unknown_workload": "be7a9e87-a61e-49ae-a622-d96917cd53a2"
+  },
+  "initial_failures": [
+    "Initial test fixture used wrong journal key/transaction API and phase; corrected before final runs.",
+    "First real recovery settled successfully; cleanup stopped on deleting Job validation. Added UID-preserving CleanupPending and resumed without duplicate charge.",
+    "First independent readback used missing Deployment record name key; corrected to current object metadata and completed read-only verification."
+  ],
+  "artifacts": ".local/serving-v053",
+  "wheels": ".local/wheels-v053",
+  "next": [
+    "T-VOL-03d actual rank/agent/worker/create-response-loss journeys",
+    "T-VOL-02 checkpoint/report/restore and independent group recovery",
+    "C-OBS central source/ACK and inference/operational gates"
+  ]
+}

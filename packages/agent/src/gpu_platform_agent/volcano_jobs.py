@@ -3,7 +3,7 @@
 import copy
 import urllib.error
 
-from gpu_platform_agent.cpu_jobs import subset
+from gpu_platform_agent.cpu_jobs import FINALIZER, subset
 from gpu_platform_agent.ddp_jobs import DdpConfig, DdpJobs, DdpRank
 from gpu_platform_agent.journal import ProtocolError, digest
 from gpu_platform_agent.kubernetes_http import KubernetesError
@@ -19,6 +19,10 @@ from gpu_platform_agent.training_volcano import (
 RUNTIME = "kubernetes-ddp-volcano-experimental"
 PROFILE = "ddp-volcano-smoke-v1"
 ERRORS = (ProtocolError, OSError, urllib.error.URLError, KubernetesError)
+
+
+class CleanupPending(ProtocolError):
+    """Verified objects are still being deleted; retry without discarding evidence."""
 
 
 class VolcanoConfig(DdpConfig):
@@ -55,7 +59,10 @@ class RankAPI:
             if obj.get("spec", {}).get("activeDeadlineSeconds") == 1:
                 wanted["spec"]["activeDeadlineSeconds"] = 1
             pin = self.job_uid or obj.get("metadata", {}).get("uid")
-            validate_object(wanted, obj, pin)
+            validation = copy.deepcopy(obj)
+            if self.cleaning and self.job_uid:
+                validation["metadata"].pop("deletionTimestamp", None)
+            validate_object(wanted, validation, pin)
             check(
                 self.rank.valid_pod_spec(
                     wanted["spec"]["template"]["spec"], obj["spec"]["template"]["spec"]
@@ -111,6 +118,44 @@ class VolcanoRank(DdpRank):
             and spec["containers"][0].get("securityContext")
             == expected["containers"][0].get("securityContext")
         )
+
+    def nonexecution_proof(self, pod):
+        # Kubernetes rejects binding a deleting Pod; nodeName cannot be cleared.
+        # Job Failed/count completeness remains a separate CpuJobs release gate.
+        meta, spec, status = pod.get("metadata", {}), pod.get("spec", {}), pod.get("status", {})
+        if (
+            not meta.get("uid")
+            or not meta.get("resourceVersion")
+            or not meta.get("deletionTimestamp")
+            or FINALIZER not in meta.get("finalizers", [])
+            or spec.get("nodeName")
+            or status.get("phase") != "Failed"
+            or any(
+                status.get(k)
+                for k in (
+                    "containerStatuses",
+                    "initContainerStatuses",
+                    "ephemeralContainerStatuses",
+                    "startTime",
+                    "hostIP",
+                    "hostIPs",
+                    "podIP",
+                    "podIPs",
+                )
+            )
+            or any(
+                c.get("type") == "PodScheduled" and c.get("status") == "True"
+                for c in status.get("conditions", [])
+            )
+        ):
+            return None
+        return {
+            "kind": "DeletingUnboundPod/v1",
+            "pod_uid": meta["uid"],
+            "name": meta["name"],
+            "deletion_timestamp": meta["deletionTimestamp"],
+            "job_uid": self.api.job_uid,
+        }
 
     def reconcile(self, saved, now, persist=lambda state: None):
         self.api.cleaning = False
@@ -374,28 +419,26 @@ class VolcanoJobs(DdpJobs):
         obj = self.get(path)
         if obj is None:
             return
-        validate_object(manifest, obj, saved["podgroup_uid"])
+        validation = copy.deepcopy(obj)
+        validation["metadata"].pop("deletionTimestamp", None)
+        validate_object(manifest, validation, saved["podgroup_uid"])
         # Never delete a root while a retained/recreated rank or Service is still visible.
         for rank, part in zip(self.ranks, saved.get("ranks", []), strict=True):
-            check(
-                rank.get(rank.jobs + "/" + part["manifest"]["metadata"]["name"]) is None,
-                "rank cleanup still pending",
-            )
-            check(
-                not any(
-                    any(
-                        o.get("uid") == part.get("job_uid")
-                        for o in p["metadata"].get("ownerReferences", [])
-                    )
-                    for p in rank.list_pods()
-                ),
-                "Pod cleanup still pending",
-            )
-        check(
+            if rank.get(rank.jobs + "/" + part["manifest"]["metadata"]["name"]) is not None:
+                raise CleanupPending("rank cleanup still pending")
+            if any(
+                any(
+                    o.get("uid") == part.get("job_uid")
+                    for o in p["metadata"].get("ownerReferences", [])
+                )
+                for p in rank.list_pods()
+            ):
+                raise CleanupPending("Pod cleanup still pending")
+        if (
             self.get(self.services + "/" + saved["manifest"]["service"]["metadata"]["name"])
-            is None,
-            "rendezvous cleanup still pending",
-        )
+            is not None
+        ):
+            raise CleanupPending("rendezvous cleanup still pending")
         self.api.request(
             "DELETE",
             path,

@@ -27,6 +27,8 @@ agent-execution 실제 token으로27개 SSAR과4개 실제 HTTP 요청을 검사
 
 ## 최초 실패 보존과 운영상 남은 문제
 
+**후속 v0.53:** 아래 보존 사건은 [미배치 취소 복구](volcano-nonexecution-recovery.md)로 해결했다. 이 절의 Held/잔여 자원은 v0.52 당시 기록이다.
+
 첫 GPU 시도는 normal 수용 timeout으로 실패했다. namespace `gpu-platform-dev-p-voltrain-5219b012ab`에 다음 자원을 **아직 보존**한다. 성공 scope의 정리와 혼동하지 않는다.
 
 | 대상 | 관측·상태 |
