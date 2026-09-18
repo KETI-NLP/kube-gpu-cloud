@@ -320,7 +320,7 @@ AT-01~10·12~13·16~21의 P0 부분은 초기 출시 필수다. AT-01 예외 P1,
 
 | ID | 요구·근거 | 설계·책임 | 단계/예정 시험 | 상태 |
 |---|---|---|---|---|
-| UR-01 | 사용자별 클러스터 접근 제한 및 kube_config.yaml 발급·만료·회수. test_cluster.yaml 제공과 함께 사용자 제안 | [cluster-access](cluster-access.md), ADR-005; WP-03·04·07·15·18 / R-07 | M3 기본 gateway/CLI, 직접 native는 후속 검증; AC-01~08, `tests/security/test_cluster_access.py` | 부분 구현: lease·개발 probe·[v0.29 UID 증거/내부 reader](execution-objects-contract.md), [검사](../../tests/test_execution_objects.py); 실제 gateway·kubeconfig 발급·cluster 수용 미완료 |
+| UR-01 | 사용자별 클러스터 접근 제한 및 kube_config.yaml 발급·만료·회수. test_cluster.yaml 제공과 함께 사용자 제안 | [cluster-access](cluster-access.md), ADR-005; WP-03·04·07·15·18 / R-07 | M3 기본 gateway/CLI, 직접 native는 후속 검증; AC-01~08, `tests/security/test_cluster_access.py` | 부분 구현: lease·probe·[UID 증거](execution-objects-contract.md)·[v0.30 TLS provider/검증·활성화](reader-provider-contract.md), [TLS 검사](../../tests/test_reader_provider_https.py)·[DB/API 검사](../../tests/test_reader_providers.py); 실제 SA 제한/회수 확인, 공개 gateway·kubeconfig·다중 사용자 수용 미완료 |
 | UR-02 | 자원별 Credit 차감과 사용자·팀·프로젝트별 차등 기간 예산; 사용자가 내부 사용 예산으로 확정 | [credit-budget](credit-budget.md), ADR-008; FR-07·14·15·16 / CR-01~05 | T-08d 조사 기반 다음 가격·예산 API·원자 hold/정산·Unknown 정정; AT-02·05·11·50·56 | CR-01~03 기반·관리·원자 예산 승인/정산 구현; [검증](credit-execution-contract.md). CR-04a 기간/승인 기반 금액 정정 추가; [계약](credit-corrections-contract.md). 미확정 원시 사용량/독립 반환·물리 hard ceiling/운영 gate는 CR-04b~05 |
 
 FR-01~03·70, NFR-03·13·14, AR-01·10·15의 신원/권한 경계를 확장한다. 기본 P0 출시 gate R-06은 R-07도 포함한다. 기존 92개 FR/56개 AT 원본을 재번호하거나 수정하지 않는다. 지정 테스트 환경의 준비 상태는 environment 마지막 절을 기준으로 하고 원래 기본 context 관측을 혼용하지 않는다.

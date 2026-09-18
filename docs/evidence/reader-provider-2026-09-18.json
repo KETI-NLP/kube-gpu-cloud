@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.30 / R-07b2-N1/N2 restricted TLS upstream and provider activation",
+  "date_local": "2026-09-18",
+  "base_commit": "498db7cfbbd925c3702de3689d47ebfb296720cd",
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "python": "3.12.10",
+    "execution_cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "direct_server": "https://10.1.92.12:6443",
+    "direct_ca_sha256": "9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86"
+  },
+  "validation_scope": {
+    "postgresql": "ephemeral local databases only",
+    "local_http_cli": "real loopback API/client/CLI with TLS upstream, restart and revocation",
+    "live_cluster": "two isolated reader-only ServiceAccounts; no central provider activation database",
+    "live_resources_created_and_deleted": 12,
+    "cpu_jobs": 0,
+    "gpu_jobs": 0,
+    "image_installs": 0,
+    "new_persistent_platform_databases": 0,
+    "historical_databases_opened": 0,
+    "live_public_gateway": false,
+    "live_user_kubeconfig": false
+  },
+  "semantics": {
+    "schema": 25,
+    "numeric_ip_fixed_https_origin": true,
+    "explicit_ca_only": true,
+    "dedicated_service_account": "access-reader",
+    "ambient_proxy_ca_kubeconfig": false,
+    "allowed_get_paths": 4,
+    "post_bodies": "fixed SSR and 19 SSAR checks only",
+    "request_network_deadline_seconds": 5,
+    "verification_deadline_seconds": 30,
+    "response_limit_bytes": 2097152,
+    "positive_permission_checks": 6,
+    "negative_permission_checks": 13,
+    "exhaustive_rbac_proof": false,
+    "state_machine": [
+      "Checking",
+      "Verified",
+      "Active",
+      "Failed",
+      "Revoked"
+    ],
+    "checking_committed_before_network": true,
+    "network_io_holds_authority_lock": false,
+    "proof_lifetime_seconds_from_checking": 300,
+    "separate_admin_activation": true,
+    "crash_or_completion_audit_failure": "Checking remains inactive; new key/current revision to retry",
+    "idempotent_replay": "current state only; no duplicate verification I/O",
+    "revocation_without_readable_token_file": true,
+    "append_only_epoch_and_events": true,
+    "historical_or_revoked_epoch_reuse": false,
+    "raw_tokens_stored_in_db_or_public_evidence": false,
+    "worker_reads_provider_files": false,
+    "current_authority_rechecked_after_upstream": true,
+    "quota_credit_inventory_mutation_from_reader": false,
+    "cluster_access_capability": false,
+    "probe_audience_reused_for_cluster": false,
+    "public_gateway": "not wired; requires distinct cluster audience and Active lease gate"
+  },
+  "tests": {
+    "new_provider_cases": 64,
+    "new_schema024_upgrade_combination": 1,
+    "targeted": {
+      "passed": 73,
+      "warnings": 2,
+      "seconds": 71.86
+    },
+    "related": {
+      "passed": 109,
+      "warnings": 2,
+      "seconds": 146.62
+    },
+    "boundary": {
+      "passed": 3,
+      "warnings": 2,
+      "seconds": 9.03
+    },
+    "final-related": {
+      "passed": 68,
+      "warnings": 2,
+      "seconds": 58.58
+    },
+    "full": {
+      "passed": 716,
+      "warnings": 2,
+      "seconds": 1164.19
+    },
+    "subsets_overlap_full_suite": true,
+    "source_and_test_hashes_unchanged_during_full_suite": true,
+    "coverage": [
+      "fixed HTTPS path/method/body, TLS CA/IP SAN and proxy isolation",
+      "incorrect identity/SA UID/groups/namespace; overgrant/undergrant/evaluation error",
+      "redirect/HTML/gzip/invalid JSON/oversize/chunked/slow headers and body/aggregate timeout",
+      "credential file owner/mode/symlink/change and header injection rejection",
+      "Checking crash, audit rollback, replay, CAS and verification supersession",
+      "expiry/current admin and agent revision/config changes; epoch rotation and reuse rejection",
+      "private reader revocation during upstream discards response",
+      "real loopback HTTP/client/CLI with TLS preflight, API restart and revocation",
+      "schema024 populated execution UID/commands/observations/accounting preserved under025",
+      "worker/openapi path does not load provider credential files"
+    ]
+  },
+  "live_journeys": [
+    {
+      "started_at": "2026-09-18T03:14:31.828604+00:00",
+      "cluster_requests": 22,
+      "reader_requests": 46,
+      "cpu_jobs": 0,
+      "gpu_jobs": 0,
+      "platform_databases": 0,
+      "created": [
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f",
+          "uid": "0873984d-9259-41f7-bc56-faa2efc43a50"
+        },
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f/serviceaccounts/access-reader",
+          "uid": "e3cac7c2-bc86-4b90-a2f0-dd3731620c8c"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f/roles/access-reader",
+          "uid": "b33f0308-1fa5-4eec-a384-c4314f4b8f94"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f/rolebindings/access-reader",
+          "uid": "d6485226-723c-48c8-abb5-2f6329a53da9"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-reader-v030-806179482f",
+          "uid": "14447b75-f8b4-499d-b7a0-5443a0dce835"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-reader-v030-806179482f",
+          "uid": "12747639-3e97-4530-b299-bbab4939d34f"
+        }
+      ],
+      "cleanup": [
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-reader-v030-806179482f",
+          "uid": "12747639-3e97-4530-b299-bbab4939d34f",
+          "delete_accepted": true
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-reader-v030-806179482f",
+          "uid": "14447b75-f8b4-499d-b7a0-5443a0dce835",
+          "delete_accepted": true
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f/rolebindings/access-reader",
+          "uid": "d6485226-723c-48c8-abb5-2f6329a53da9",
+          "delete_accepted": true
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f/roles/access-reader",
+          "uid": "b33f0308-1fa5-4eec-a384-c4314f4b8f94",
+          "delete_accepted": true
+        },
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f/serviceaccounts/access-reader",
+          "uid": "e3cac7c2-bc86-4b90-a2f0-dd3731620c8c",
+          "delete_accepted": true
+        },
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-806179482f",
+          "uid": "0873984d-9259-41f7-bc56-faa2efc43a50",
+          "delete_accepted": true
+        }
+      ],
+      "public_gateway_tested": false,
+      "provider_activation_database_tested": false,
+      "bootstrap_server": "https://rancher.10.1.92.12.sslip.io/k8s/clusters/local",
+      "bootstrap_ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+      "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+      "nodes": [
+        {
+          "name": "spark-6bd6",
+          "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+          "ready": true
+        },
+        {
+          "name": "workstation1",
+          "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+          "ready": true
+        },
+        {
+          "name": "workstation2",
+          "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+          "ready": true
+        }
+      ],
+      "namespace": "gpu-platform-dev-p-reader-v030-806179482f",
+      "uncertain_create": null,
+      "verification": {
+        "identity": "Matched",
+        "scope": "Matched",
+        "permission_checks": 19,
+        "permission_contract": "restricted-reader-v1",
+        "actual_negative_requests": false
+      },
+      "negative_reads": {
+        "secrets": 403,
+        "configmaps": 403
+      },
+      "verification_passed": true,
+      "revoked_token_status": 401,
+      "token_file_removed": true,
+      "remaining_objects": [],
+      "finished_at": "2026-09-18T03:14:42.937625+00:00",
+      "source_stage": "before final transport POST allowlist hardening"
+    },
+    {
+      "started_at": "2026-09-18T03:18:09.663351+00:00",
+      "cluster_requests": 22,
+      "reader_requests": 46,
+      "cpu_jobs": 0,
+      "gpu_jobs": 0,
+      "platform_databases": 0,
+      "created": [
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451",
+          "uid": "3059fe03-c7e9-4ac5-bdfb-c056dd682a3c"
+        },
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451/serviceaccounts/access-reader",
+          "uid": "97b17f0b-9949-43cc-afdd-0f55b7a5a384"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451/roles/access-reader",
+          "uid": "37d709f7-a2b0-43f2-a1cb-aa9038daca6a"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451/rolebindings/access-reader",
+          "uid": "89ced336-b4a5-4c05-aaf1-68cefc4dd6df"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-reader-v030-44b5984451",
+          "uid": "eeb302bc-e08d-4116-8ac7-74b7472a003c"
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-reader-v030-44b5984451",
+          "uid": "f69d8017-6853-4123-ad37-25327a68eb64"
+        }
+      ],
+      "cleanup": [
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-reader-v030-44b5984451",
+          "uid": "f69d8017-6853-4123-ad37-25327a68eb64",
+          "delete_accepted": true
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-reader-v030-44b5984451",
+          "uid": "eeb302bc-e08d-4116-8ac7-74b7472a003c",
+          "delete_accepted": true
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451/rolebindings/access-reader",
+          "uid": "89ced336-b4a5-4c05-aaf1-68cefc4dd6df",
+          "delete_accepted": true
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451/roles/access-reader",
+          "uid": "37d709f7-a2b0-43f2-a1cb-aa9038daca6a",
+          "delete_accepted": true
+        },
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451/serviceaccounts/access-reader",
+          "uid": "97b17f0b-9949-43cc-afdd-0f55b7a5a384",
+          "delete_accepted": true
+        },
+        {
+          "path": "/api/v1/namespaces/gpu-platform-dev-p-reader-v030-44b5984451",
+          "uid": "3059fe03-c7e9-4ac5-bdfb-c056dd682a3c",
+          "delete_accepted": true
+        }
+      ],
+      "public_gateway_tested": false,
+      "provider_activation_database_tested": false,
+      "bootstrap_server": "https://rancher.10.1.92.12.sslip.io/k8s/clusters/local",
+      "bootstrap_ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+      "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+      "nodes": [
+        {
+          "name": "spark-6bd6",
+          "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+          "ready": true
+        },
+        {
+          "name": "workstation1",
+          "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+          "ready": true
+        },
+        {
+          "name": "workstation2",
+          "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+          "ready": true
+        }
+      ],
+      "namespace": "gpu-platform-dev-p-reader-v030-44b5984451",
+      "uncertain_create": null,
+      "verification": {
+        "identity": "Matched",
+        "scope": "Matched",
+        "permission_checks": 19,
+        "permission_contract": "restricted-reader-v1",
+        "actual_negative_requests": false
+      },
+      "negative_reads": {
+        "secrets": 403,
+        "configmaps": 403
+      },
+      "verification_passed": true,
+      "revoked_token_status": 401,
+      "token_file_removed": true,
+      "remaining_objects": [],
+      "finished_at": "2026-09-18T03:18:21.328857+00:00",
+      "source_stage": "final source"
+    }
+  ],
+  "checks": {
+    "ruff_formatted_files": 208,
+    "mypy_sources": 150,
+    "openapi_snapshot": "current",
+    "handoff_hashes": 11,
+    "requirement_rows": 268,
+    "immutable_files": 38,
+    "wheels": 6,
+    "matching_wheel_source_sql_items": 175,
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "9df71244c481b377bf8e61d40571c4a492ea1edf96bf552fe27299d1fe725ab1",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "1503dc382a3c50af7ec0bf25d51c701bb19680322c1dd69f588b1706e34db9a8",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "f1fcd783a19c7621f74e2b06cb06125ae7758339e5fdee3672297e12603b7260",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "08988e218b7ae24c39b4633ec20be146dd96ecd85547737882d6ec06168f2cf5",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "207ea9a9cedaf03570ed5659ce1b5091a0abdab75c8ea1d6770c14a07c12a38a",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "0cb209deb4e0455df7cd03386122a089168d3d9d6909011522e6ccc5ab347dc4"
+    },
+    "old_api_paths_unchanged": true,
+    "changed_old_schemas": [],
+    "schema_change": "No existing schema changes",
+    "added_paths": 4,
+    "added_schemas": 1,
+    "schema025_in_wheel": true,
+    "historical_database_status": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3
+    }
+  },
+  "remaining_gates": [
+    "R-07b2-N3 separate cluster audience and lease Provisioning/Active",
+    "R-07b3 public restricted gateway and credential-free kubeconfig/CLI exec",
+    "R-07b4 actual multi-user isolation, revoke SLO and watch/log",
+    "OIDC, production keys/gateway TLS, external restore anchor, HA/load",
+    "general training/inference/preemption and independent physical fencing/deadline"
+  ],
+  "private_artifacts": ".local/reader-provider-v030"
+}

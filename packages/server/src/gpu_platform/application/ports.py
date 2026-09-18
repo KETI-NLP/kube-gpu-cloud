@@ -15,6 +15,7 @@ from gpu_platform.modules.identity.access_ports import AccessLeaseRepository
 from gpu_platform.modules.identity.credential_ports import AccessCredentialRepository
 from gpu_platform.modules.identity.object_ports import ExecutionObjectRepository
 from gpu_platform.modules.identity.ports import IdentityRepository
+from gpu_platform.modules.identity.provider_ports import ReaderProviderRepository
 from gpu_platform.modules.inventory.ports import InventoryLinksRepository, InventoryRepository
 from gpu_platform.modules.investigations.ports import InvestigationRepository
 from gpu_platform.modules.operations.ports import OperationsRepository
@@ -30,6 +31,7 @@ class UnitOfWork(Protocol):
     access_leases: AccessLeaseRepository
     access_credentials: AccessCredentialRepository
     execution_objects: ExecutionObjectRepository
+    reader_providers: ReaderProviderRepository
     workloads: WorkloadRepository
     operations: OperationsRepository
     accounting: AccountingRepository

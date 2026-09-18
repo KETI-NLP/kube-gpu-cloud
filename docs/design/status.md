@@ -1,25 +1,25 @@
-# 다음 세션 인계 상태 — v0.29 실행 객체 신원·제한 조회 구성요소
+# 다음 세션 인계 상태 — v0.30 TLS provider·검증·활성화
 
-2026-09-18. **R-07b2의 불변 UID 증거·owner/project 인가·API/client/CLI와 내부 제한 조회 구성요소를 구현했다.** 기반 `658cbd3`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자 승인 범위 안에서 구현→시험→수정→후속 작업을 연속 진행한다. Credit은 결제 없는 내부 예산이다.
+2026-09-18. **R-07b2-N1/N2의 고정 upstream TLS·전용 신원 검증·provider 활성화/회수·API/client/CLI·내부 제한 reader 결합을 구현했다.** 기반 `498db7c`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자 승인 범위 안에서 구현→시험→수정→후속 작업을 연속 진행한다. Credit은 결제 없는 내부 예산이다.
 
 ## 재개 위치와 경계
 
-[진척](development-progress.md) → [실행 객체 계약](execution-objects-contract.md) → [발급자 계약](access-issuer-contract.md) → [lease 계약](access-lease-contract.md) → [광의 접근 설계](cluster-access.md) → [개발 증거](development-evidence.md)를 읽는다. 원본 handoff README→09→08→07→06→05→10·A 프롬프트·11hash·268요구를 보존한다.
+[진척](development-progress.md) → [provider 계약](reader-provider-contract.md) → [실행 객체 계약](execution-objects-contract.md) → [발급자 계약](access-issuer-contract.md) → [lease 계약](access-lease-contract.md) → [접근 설계](cluster-access.md) → [개발 증거](development-evidence.md)를 읽는다. 원본 handoff README→09→08→07→06→05→10·A 프롬프트·11hash·268요구를 보존한다.
 
-- schema024 execution_objects는 attempt/agent/source/cluster/namespace UID/rank/Job·Pod UID/최초 observation seq의 append-only 기록이다. 중앙 불변 명령에서 attempt/workload를 얻으며 owner는 workload.submitter_id다. 동일 rank Job 교체·UID/rank/attempt 충돌·namespace 불일치·Job 없는 Pod는 관측/ACK와 함께 rollback한다.
-- CPU/GPU journal은 optional result.execution을 추가했고 DDP는 기존 group/ranks를 재사용한다. 과거 label/이름/operator context link로 backfill하지 않는다. 새로 받은/재전송된 UID 증거부터 저장하며 연속 ACK 이하만 노출한다. 증거는 신뢰된 agent의 기록이고 현재 살아 있는 객체 또는 독립 물리 attestation을 의미하지 않는다.
-- GET /api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/objects, client.access_objects, gpuctl cluster access objects를 추가했다. 제품 로그인·현재 Approved lease owner만 호출하며 관리자 대리 사용은 거절한다. workload-observer는 본인 작업, 명시 승인된 project-observer는 project 범위다. DB 현재 권한 gate와 조회 직전/직후 기한을 검사한다. query/Impersonate는 금지하며 처리된 오류 포함 no-store다.
-- 응답은 UID·rank·명령 hash/seq 등 증거 metadata이며 live_observation=false다. Unavailable/빈 목록은 미확인이지 자원 반환 증거가 아니다. 전체 snapshot이258개를 넘으면 오류로 거절한다. quota/Credit/Unknown/회계/inventory를 수정하지 않는다.
-- RestrictedObjectReader는 **내부 미공개 구성요소**다. 고정 scope+get(path) upstream port로 Job/Pod만 읽고 UID/controller·scope를 검사하여 상태/최소 metadata만 반환한다. namespace UID 재검사와 I/O 후 현재 권한 재검사로 회수 중 buffer를 폐기한다. 임의 URL/selector/headers/cursor·raw fallback이 없다. 1000객체/continue 초과는 오류다. 실제 network transport·전용 SA/TLS/RBAC·provider 활성화·stream은 아직 없다.
-- v0.28 issuer/probe audience는 그대로 전용 probe다. 새 객체 API는 probe token을 사용하는 cluster API가 아니다. cluster_access=false, provisioning_state=Unavailable를 유지한다. 실제 kubeconfig/ExecCredential·cluster audience·Provisioning/Active gate는 후속이다.
-- 전환은 API/worker 중지→024 migration→새 server→새 agent 순서다. 구 CPU agent는 새 server에서 실행 가능하나 UID evidence가 없을 수 있다. 새 agent→구 server는 extra field 거절 때문에 지원하지 않는다. 과거23 migrations·SDK·고정 학습/Job 프로그램을 보존하며11개 과거 DB는 열지 않는다.
-- 이전 issuer restore 제약도 유지한다. 새 외부 epoch·구 process 중지가 필요하고 DB+설정/키 동시 rollback 자동 감지와 외부 monotonic anchor/HA는 미구현이다.
+- `KubernetesObjectProvider`는 고정 숫자 IP HTTPS origin·명시 CA·SA UID·cluster/namespace/source/agent pin으로만 연결한다. token은 소유자 전용 일반 파일에 두며 환경 proxy/CA/kubeconfig를 사용하지 않는다. GET 네 경로와 정해진 신원/권한 review POST만 허용하고 redirect·압축·비JSON·2MiB 초과·요청5초/검증30초 초과를 거절한다.
+- 신원/namespace UID와19개 대표 권한 조합을 확인한다. 이는 모든 RBAC 조합의 완전 증명은 아니다. schema025는 현재 provider 상태, append-only epoch/event다. 검증 시작의 Checking을 먼저 commit해 이전 Active를 닫고 I/O 후 현재 권한·구성·revision을 다시 확인한다. Verified 뒤 별도 관리자 명령으로 Active가 된다. 증거는 Checking 시작 DB 시각부터300초다.
+- crash/감사 실패는 Checking으로 남아 차단한다. 동일 key 재전송은 현재 상태만 반환하며 검증을 반복하지 않는다. 새 key/현재 revision으로 다시 검증한다. epoch는 같은 id 아래에서 회전하며 과거/Revoked epoch 재사용과 같은 epoch의 token/config 변경을 거절한다. token 파일이 없어도 revoke 가능하다.
+- `gpuctl cluster access provider-show|provider-verify|provider-activate|provider-revoke`와 관리 API/client를 지원한다. verify의 Failed도 저장된 결과200이므로 state/active를 확인한다. 비밀 경로·원문 token은 API/DB에 포함하지 않는다. API만 provider 파일을 읽고 worker/openapi는 읽지 않는다.
+- 내부 `read_with_provider`는 기존 Approved lease owner/project 인가와 provider Active/current pin/revision을 매 I/O 전후 확인한다. UID/controller·민감 필드 투영은 기존 RestrictedObjectReader를 사용한다. 조회 중 회수·재검증 시 응답을 폐기하며 quota/Credit/inventory를 수정하지 않는다.
+- **공개 gateway·cluster audience·lease Provisioning/Active·kubeconfig/exec는 아직 없다.** provider Active와 사용자 lease Active는 다른 상태다. 기존 probe audience·cluster_access=false·lease provisioning Unavailable를 유지한다. 제품 로그인으로 내부 helper를 호출하는 시험을 실제 Kubernetes 사용자 발급 완료로 계산하지 않는다.
+- 전환은 API/worker 중지→025 migration→새 server 순서다. 과거24 migrations·SDK·고정 학습/Job 프로그램과 기존 API/schema를 보존했다. v0.29의 새 agent→구 server 호환 제한도 유지한다. 보존11DB는 열거나 migrate하지 않는다.
+- DB+외부 설정/키 동시 rollback 자동 감지·외부 monotonic anchor·HA는 미구현이다. restore 시 새 외부 epoch와 이전 process 중지가 필요하다.
 
 ## 이번 검증과 환경
 
-최종 관련120개가238.79초, 전체651개가1076.07초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 객체 검사35개와 schema023→024 조합1개를 추가했다. 겹치는 시험을 합산하지 않는다. ruff199파일/mypy144source/OpenAPI,6wheel/168source·SQL 일치,37고정파일/원본11hash/268요구 보존을 확인했다. loopback API/CLI 재시작·회수와 GPU/DDP 예약·Credit 불변을 확인했다. 상세는 [개발 증거](development-evidence.md)와 [검증 JSON](../evidence/execution-objects-2026-09-18.json)을 따른다. 원시 로그는 `.local/execution-objects-v029`, wheel은 `.local/wheels-v029`다.
+최종 관련68개가58.58초, 전체716개가1164.19초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 provider 검사64개와 schema024→025 조합1개를 추가했다. 겹치는 시험은 합산하지 않는다. ruff208파일/mypy150source/OpenAPI,6wheel/175source·SQL 일치,38고정파일/원본11hash/268요구 보존을 확인했다. 실제 loopback TLS/API/client/CLI 재시작/회수와 schema024 실행 UID/command/observation·회계 보존을 확인했다. 상세는 [개발 증거](development-evidence.md)와 [검증 JSON](../evidence/reader-provider-2026-09-18.json)을 따른다. 원시 로그는 `.local/reader-provider-v030`, wheel은 `.local/wheels-v030`다.
 
-개발 호스트 san-Precision-5820-Tower/Python3.12.10을 확인했다. 이번 원격 cluster 호출·실제 CPU/GPU Job·설치·새 영속 DB는0이다. 최신 실제 cluster 여정은 v0.25다. 보존11DB는 pg_ctl status exit3으로 확인했으며 열거나 migrate하지 않았다.
+실제 cluster 여정은 독립 namespace 두 곳의 전용 읽기 SA 검증이다. 각6개 자원 생성/UID 삭제, 신원·19개 권한 검사·빈 Pod/Job 목록·실제 Secret/ConfigMap403·삭제 후 token401·잔여 객체0을 확인했다. 최종 소스로 두 번째 여정을 다시 통과했다. 실제 CPU/GPU Job·이미지 설치·새 플랫폼 영속 DB는0이다. 실제 cluster와 중앙 DB의 provider 활성화 결합은 후속이다. 로컬 검증은 임시 PostgreSQL·TLS fixture를 사용한다.
 
 ## 개발 호스트와 실행 클러스터 — GPU 상세는 v0.21 이력
 
@@ -29,7 +29,8 @@
 - workstation1 UID `cc37d04e-4cc6-4613-b278-7b1f5ee6bea2`: AMD64/TITAN RTX24GiB/compute7.5/driver610.43.02.
 - spark-6bd6 UID `3b7cf6ae-2634-45f6-9296-55f72f24035e`: ARM64/GB10/compute12.1/driver580.95.05. GB10 GPU 메모리 용량은 nvidia-smi N/A였으며 추정하지 않는다.
 - 드라이버/기능 상세와 GPU 점유 없음은 v0.21 실측 기록이다. v0.22는 두 node UID/Ready 목록과 CPU 대상 workstation1의 UID/Ready/schedulable·image cache·CA를 확인했으며 GPU 점유를 다시 측정하지 않았다. 다음 GPU 시험 전에 점유/상태를 확인한다.
-- v0.25 현재 세 노드 모두 Ready다. 새 workstation2 UID `ac30ad63-82a6-4248-b35c-9f9a96446ba6`/AMD64는 목록만 확인했으며 GPU/저장소/네트워크 상세는 미확인이다. 실제 CPU 대상 workstation1의 UID/Ready/schedulable/image cache·CA는 다시 확인했다.
+- v0.25 당시 세 노드 모두 Ready였다. 새 workstation2 UID `ac30ad63-82a6-4248-b35c-9f9a96446ba6`/AMD64는 목록만 확인했으며 GPU/저장소/네트워크 상세는 미확인이다. 실제 CPU 대상 workstation1의 UID/Ready/schedulable/image cache·CA는 다시 확인했다.
+- v0.30에서 세 node의 위 UID와 Ready=true를 다시 확인했다. 이번에는 GPU 점유·드라이버·이미지·스토리지 상태를 재측정하지 않았다. Rancher bootstrap CA와 직접 API CA를 구분해 확인했고 전용 SA로만 직접 읽었다.
 - 고정 NGC25.09 rank별 digest는 증거/계약에 있다. 기존 image cache로 실행했으며 새 GPU0 warmup이나 이미지 설치는 없었다. PyTorch2.9.0a0+50eac811a6.nv25.09/CUDA13.0/NCCL2.27.7.
 - Trainer/Kueue/JobSet 없음 및 Longhorn 존재는 이전 조사 결과다. v0.21에서 Longhorn CSI·rank별 RWO 저장소를 재조사하고 실제 mount/복원/프로세스 crash를 검증했다. RWX·RDMA·NetworkPolicy 부정 data-plane·node/API partition·독립 deadline은 미검증이다.
 
@@ -45,9 +46,9 @@ v0.25의 `.local/inventory-v025/postgres`는schema020/중지 상태다. CPU work
 
 ## 다음 연속 구현 묶음
 
-1. **R-07b2 network/provider 잔여 부분**: 고정 endpoint/CA·전용 최소권한 신원으로 ObjectUpstream port를 구현한다. timeout/response byte/content-type/redirect 제한, 실제 cluster·namespace·신원·RBAC 검증 증거와 provider 활성 상태가 필요하다. 현재 internal reader를 검증 없이 public gateway로 등록하지 않는다.
-2. 별도 cluster audience와 Provisioning/Active gate를 추가한다. probe audience를 실제 cluster 접근에 재사용하지 않는다. 신원·대상·권한 변경/회수 시 폐기와 재시작/epoch/DB 장애 검증을 완료하고 R-07b3 제한 kubeconfig/CLI exec, b4 실제 두 사용자 격리·회수 수용 및 watch/log를 연결한다.
-3. test cluster는 사용자가 지정했으므로 다시 묻지 않는다. 실제 작업 직전 UID/CA·현재 자원 상태를 재확인한다. gateway endpoint/TLS CA·OIDC/provider·운영 키/외부 restore anchor·전용 upstream 신원은 미확인이다. 첨부 관리자 kubeconfig를 사용자/서비스에 복제하지 않는다.
+1. **R-07b2-N3**: 별도 cluster audience/발급 세대와 lease Provisioning/Active를 provider proof/epoch·현재 권한에 결합한다. Approved만으로 발급하지 않으며 probe/agent/SDK token을 거절한다. 검증 갱신·회수·만료·DB 장애·재시작·키/epoch 회전의 부정 조합을 검사한다.
+2. **R-07b3**: 위 gate 뒤 제한 gateway route와 credential 없는 kubeconfig/CLI exec를 연결한다. 현재 private helper를 제품 로그인만으로 공개하지 않는다. 이어 b4 실제 두 사용자 격리·회수 SLO와 watch/log를 구현·검증한다. 각 티켓 기준은 [provider 계약](reader-provider-contract.md)에 있다.
+3. test cluster는 사용자가 지정했으므로 다시 묻지 않는다. 실제 작업 직전 UID/CA·필요 자원 상태를 재확인한다. 이번 전용 SA·namespace는 모두 철거했으므로 재실행은 새 scope·단기 token으로 한다. gateway endpoint/TLS CA·OIDC·운영 키/외부 restore anchor는 미확인이다. 첨부 관리자 credential을 사용자/서비스에 복제하지 않는다.
 4. 일반 학습/멀티노드 추론·선점·mandatory 보고·collector 보관/전용 신원·실제 partition/물리 fencing/독립 deadline·HA/부하는 별도 gate다. 실행 객체 history retention과 일반 rank 확장도 후속이다.
 
-전체 완료율을 테스트 수로 환산하지 않는다. 중앙 UID 증거 조회와 내부 모의 adapter 검증은 실제 Kubernetes 사용자 접근/발급 수용 완료가 아니다.
+전체 완료율을 테스트 수로 환산하지 않는다. 이번 실제 upstream 신원·권한 검증과 로컬 중앙 활성화 검증을 실제 다중 사용자 gateway/발급 수용과 구분한다.

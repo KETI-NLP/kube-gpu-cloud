@@ -90,3 +90,22 @@ def register_access_cli(app, connection, emit):
     def objects(ctx: typer.Context, lease_id: str, attempt_id: str):
         with connection(ctx) as client:
             emit(client.access_objects(lease_id, attempt_id))
+
+    @access.command("provider-show")
+    def provider_show(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.reader_provider())
+
+    def register_provider(action):
+        @access.command("provider-" + action)
+        def provider_change(
+            ctx: typer.Context,
+            revision: Annotated[int, typer.Option()],
+            reason: Annotated[str, typer.Option()],
+            key: Annotated[str, typer.Option()],
+        ):
+            with connection(ctx) as client:
+                emit(client.change_reader_provider(action, revision, reason, key))
+
+    for action in ("verify", "activate", "revoke"):
+        register_provider(action)

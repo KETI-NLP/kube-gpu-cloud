@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.29
+# 전체 개발·테스트 진행 현황 — v0.30
 
 2026-09-18. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원과 실제 보고·수집기 장애 복구를 v5 한 여정으로 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -15,13 +15,21 @@
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합; v0.23 만료/격리·backlog 보존·수동 GC | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
-| 사용자 kubeconfig | v0.27 lease 관리; v0.28 개발용 단기 발급·probe gate; v0.29 불변 Job/Pod UID·owner/project 증거 조회 API/CLI·내부 제한 조회/투영 | 실제 gateway transport/provider 활성화·전용 audience·kubeconfig/exec auth·OIDC·회수 SLO | 개발용 probe 발급 구현·Kubernetes 발급 미구현 |
+| 사용자 kubeconfig | v0.27 lease 관리; v0.28 개발용 단기 발급·probe gate; v0.29 불변 Job/Pod UID·owner/project 증거 조회; v0.30 고정 TLS·전용 SA 검증/활성화 API/CLI·실제 클러스터 권한/회수 | 공개 gateway·전용 audience·kubeconfig/exec auth·OIDC·회수 SLO | 개발용 probe 발급 구현·Kubernetes 발급 미구현 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
 | 선택 웹 UI | API를 원본으로 유지하는 설계 | 핵심 API 안정 후 구현, UI 제거 상태의 기능 동등 시험 | 미구현·핵심 실행의 선행 아님 |
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## v0.29 현재 판정
+## v0.30 현재 판정
+
+[provider 계약](reader-provider-contract.md)에 따라 숫자 IP의 고정 HTTPS origin·명시 CA·전용 SA만 사용하는 제한 transport와 Checking/Verified/Active/Failed/Revoked 상태를 구현했다. 검증을 시작하면 이전 Active를 닫고, 현재 구성/권한·300초 증거 기한·관리자 승인 후에만 활성화한다. schema025·API/client/CLI·내부 reader 결합과 API 재시작/회수 중 응답 폐기를 검증했다.
+
+지정 테스트 클러스터의 독립 namespace 두 곳에서 실제 SA 신원·19개 권한 조합·빈 Job/Pod 목록·Secret/ConfigMap403·계정 삭제 후 token401을 확인했다. 각6개 생성 자원을 UID 조건으로 삭제했고 잔여 객체와 CPU/GPU Job은0이다. 이는 upstream 검증이며 실제 cluster와 중앙 provider 활성화 DB를 묶은 시험이나 사용자 kubeconfig 수용이 아니다. 전체 회귀·패키지·과거 이력 보존은 [개발 증거](development-evidence.md)를 따른다.
+
+다음은 R-07b2-N3의 별도 cluster audience와 lease Provisioning/Active, 이어 제한 gateway 및 kubeconfig/CLI exec다. 현재 probe audience·cluster_access=false를 유지한다. 일반 학습/추론·OIDC·운영 endpoint/TLS·restore/HA 수용은 여전히 남아 있다.
+
+## v0.29 당시 판정
 
 [실행 객체 계약](execution-objects-contract.md)에 따라 CPU/단일 GPU의 journal 참조와 DDP group 참조를 중앙 명령·attempt·소유자에 연결한다. 불변 UID 증거를 연속 ACK 이후에만 허용하고 현재 lease owner/project 권한을 다시 검사하는 API/client/CLI를 추가했다. 내부 제한 reader는 Job/Pod allowlist·UID/controller 검증·민감 필드 제거·scope/권한 재검사로 조회 도중 회수된 응답을 폐기한다.
 

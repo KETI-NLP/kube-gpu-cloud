@@ -1,5 +1,7 @@
 # v0.29 실행 객체 신원과 제한 조회 구성요소
 
+후속 상태: [v0.30 provider 계약](reader-provider-contract.md)에서 아래 N1/N2를 구현·검증했다. N3와 사용자 gateway/발급은 남아 있다. 아래 본문은 v0.29 당시 계약이다.
+
 2026-09-18. R-07b2의 증거 저장·인가·API/client/CLI·제한 응답 변환을 구현한다. 실제 gateway HTTP transport와 provider 활성화는 후속이다. [접근 설계](cluster-access.md)·[lease](access-lease-contract.md)·[발급자](access-issuer-contract.md)를 따른다. probe audience는 그대로 전용 진단용이며 새 API는 제품 로그인만 받는다. cluster_access=false다.
 
 ## 소유권 증거

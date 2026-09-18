@@ -486,3 +486,17 @@ class Client:
         return self.request(
             "GET", f"/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/objects"
         )
+
+    def reader_provider(self):
+        return self.request("GET", "/api/v1/reader-provider")
+
+    def change_reader_provider(self, action, revision, reason, key):
+        if action not in {"verify", "activate", "revoke"}:
+            raise ValueError("Unsupported reader provider action")
+        return self.request(
+            "POST",
+            "/api/v1/reader-provider:" + action,
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+            **({"timeout": 60} if action == "verify" else {}),
+        )

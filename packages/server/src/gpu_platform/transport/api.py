@@ -25,6 +25,7 @@ from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
+from gpu_platform.transport.reader_providers import register_reader_providers
 from gpu_platform.transport.recovery import register_recovery
 from gpu_platform.transport.reports import register_reports
 from gpu_platform.transport.schemas import (
@@ -41,6 +42,7 @@ from gpu_platform.transport.schemas import (
 )
 
 CAPABILITIES = {
+    "reader_provider_management": "experimental-verified-upstream-v1",
     "inventory_attempt_links": "experimental-operator-context-v1",
     "inventory_management": "experimental-reviewed-scope-v1",
     "execution_mode": "fake",
@@ -115,7 +117,12 @@ class BodyLimit:
 
 
 def create_app(
-    service: Service, run, cursor_secret: str, profile: str = "local", access_signer=None
+    service: Service,
+    run,
+    cursor_secret: str,
+    profile: str = "local",
+    access_signer=None,
+    reader_provider=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -393,6 +400,7 @@ def create_app(
     register_access_leases(app, service, run, token, key)
     register_access_credentials(app, service, run, token, key, access_signer)
     register_execution_objects(app, service, run, token)
+    register_reader_providers(app, service, run, token, key, reader_provider)
     register_agents(app, service, run, token, key)
     register_credits(app, service, run, token, key, encode_cursor, decode_cursor, validate_spec)
     return app

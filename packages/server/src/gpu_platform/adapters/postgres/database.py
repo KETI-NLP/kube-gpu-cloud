@@ -26,6 +26,7 @@ from gpu_platform.adapters.postgres.inventory import Inventory
 from gpu_platform.adapters.postgres.inventory_links import InventoryLinks
 from gpu_platform.adapters.postgres.investigations import Investigations
 from gpu_platform.adapters.postgres.policy import Policy
+from gpu_platform.adapters.postgres.reader_providers import ReaderProviders
 from gpu_platform.adapters.postgres.recovery import Recovery
 from gpu_platform.adapters.postgres.reports import Reports
 from gpu_platform.adapters.postgres.repositories import Operations, Workloads
@@ -80,6 +81,7 @@ class PgUnitOfWork:
         self.access_leases = AccessLeases(self.conn)
         self.access_credentials = AccessCredentials(self.conn)
         self.execution_objects = ExecutionObjects(self.conn)
+        self.reader_providers = ReaderProviders(self.conn)
         self.workloads = Workloads(self.conn)
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)

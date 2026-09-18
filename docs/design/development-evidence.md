@@ -1,6 +1,24 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.29. 기반658cbd3. [실행 객체 계약](execution-objects-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.30. 기반498db7c. [provider 계약](reader-provider-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.30 고정 TLS·전용 신원 검증·provider 활성화
+
+R-07b2-N1/N2를 구현했다. 숫자 IP HTTPS origin·명시 CA·전용 access-reader SA를 고정하고 네 GET 경로/고정 SSR·SSAR POST만 허용한다. 환경 proxy/CA/kubeconfig, redirect·압축·비JSON·2MiB 초과와 요청5초/전체 검증30초 초과는 거절한다. 실제 신원/SA UID/groups·cluster/namespace UID와19개 대표 권한 조합을 확인한다. 모든 가능한 RBAC 조합의 완전 증명은 아니다.
+
+schema025의 Checking을 네트워크 전에 commit하여 이전 Active를 닫는다. 검증 완료/별도 활성화·회수는 현재 관리자/agent/구성/기한·CAS와 감사에 묶인다. proof는 시작 시각부터300초이며 crash나 완료 감사 실패는 Checking으로 차단한다. 동일 key는 현재 결과를 반환하고 새 네트워크를 실행하지 않는다. token 파일 부재에서도 회수 가능하고 과거/Revoked epoch 재사용은 금지한다. API/client/CLI와 private reader를 결합했으며 worker는 provider 비밀 파일을 읽지 않는다.
+
+최종 관련68개가58.58초, 전체716개가1164.19초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 provider 검사64개와 schema024→025 조합1개를 추가했다. 겹치는 시험은 합산하지 않는다. ruff208파일/mypy150source/OpenAPI,6wheel/175source·SQL 일치,38고정파일/원본11hash/268요구 보존을 확인했다.
+
+초기 관련73개71.86초, 보강 중 관련109개146.62초, crash/감사/채워진 실행 UID upgrade3개9.03초를 별도 통과했다. 최종68개는 모든 추가 코드 이후 검사다. 전체 회귀 동안 source/test hash를 고정했고 기존 API paths/schema는 바꾸지 않았다(추가4paths/1schema). 로컬 실제 TLS upstream을 포함한 HTTP/client/CLI 검증→활성화→API 재시작→회수와 조회 도중 회수된 buffer 폐기를 검사했다. 실제 실행 UID/commands/observations·회계 데이터가 있는 schema024를025로 반복 전환해 보존했다.
+
+실제 테스트 클러스터 UID `6ed4093c-ef08-4bab-947c-d60283ac91d1`과 직접 API CA를 재확인했다. Rancher bootstrap credential은 메모리에만 사용하고 provider에는 새 전용 SA token을 전달했다. 첫 scope `gpu-platform-dev-p-reader-v030-806179482f`, 최종 source scope `gpu-platform-dev-p-reader-v030-44b5984451`에서 신원·19개 권한 검사·빈 Pod/Job 목록, 실제 Secret/ConfigMap list403, 계정 삭제 후 token401을 확인했다. 각6개 자원을 UID 조건으로 삭제하고404·잔여0·token 파일 제거를 확인했다. 첫 시험은 전송층 POST 본문 allowlist 최종 보강 이전이고 두 번째는 최종 코드로 재검증했다.
+
+workstation1/spark-6bd6/workstation2의 UID와 Ready=true를 확인했다. GPU 점유·드라이버·저장소/네트워크 상세를 다시 측정한 것은 아니다. 실제 CPU/GPU Job·이미지 설치·새 플랫폼 영속 DB는0이다. 이번 실제 시험은 reader upstream 인증/RBAC/정리이며 실제 cluster와 중앙 DB activation의 결합, 실제 사용자 gateway/kubeconfig·다중 사용자 격리 수용은 아직 없다. 대표 SSAR 검증과 실제 음성 GET 결과도 구분한다.
+
+개발 호스트 san-Precision-5820-Tower/Python3.12.10. 보존11DB는 pg_ctl status exit3이며 열거나 migrate하지 않았다. 과거 Unknown·열린 회계·실패producer를 보존한다. 원시 로그·패키지/보존 검사는 `.local/reader-provider-v030`, 공유 결과는 [검증 JSON](../evidence/reader-provider-2026-09-18.json)이다.
+
+다음은 R-07b2-N3 별도 cluster audience·lease Provisioning/Active, 이어 b3 제한 gateway·credential 없는 kubeconfig/CLI exec와 b4 실제 두 사용자/회수/stream 수용이다. 기존 probe audience·cluster_access=false를 유지한다. OIDC·운영 endpoint/TLS·restore anchor·HA·일반 학습/추론은 남아 있다.
 
 ## v0.29 실행 객체 신원·제한 조회 구성요소
 

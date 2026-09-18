@@ -8,6 +8,7 @@ import uvicorn
 from gpu_platform.adapters.access_signer import LocalAccessSigner
 from gpu_platform.adapters.agent_runtime import RoutedRuntime
 from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
+from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.service import Service
@@ -23,9 +24,19 @@ def build(config, enable_access_issuer=True):
         if enable_access_issuer and config.get("access_issuer")
         else None
     )
+    provider = (
+        KubernetesObjectProvider(ProviderConfig.load(config["reader_provider"]))
+        if enable_access_issuer and config.get("reader_provider")
+        else None
+    )
     db = Database(config["database_url"])
     app = create_app(
-        Service(db.uow), db.run, config["cursor_secret"], config["profile"], access_signer=signer
+        Service(db.uow),
+        db.run,
+        config["cursor_secret"],
+        config["profile"],
+        access_signer=signer,
+        reader_provider=provider,
     )
     return db, app
 
