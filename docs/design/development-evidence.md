@@ -1,5 +1,9 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.45 UID-bearing checkpoint·checksum
+
+[계약](device-checkpoint-contract.md)과 [검증 JSON](../evidence/device-checkpoint-2026-09-18.json)에 Python/Go checksum·UID 대조·파일 교체 방어·CLI·실제 두 노드 결과를 기록했다. 과거 UID가 남은 파일은 유효한 checksum이어도 현재 allocation으로 인정하지 않는다. 기존 학습 수집기와 이름 충돌을 수정하고 원본 복원/별도29개 시험을 확인했다. [경계 이벤트 계약](allocation-boundary-contract.md)은 후속 source·중앙 ACK/fence 수용을 정의한다.
+
 ## v0.44 GPU 장치 관측·교차 대조
 
 [계약](device-observer-contract.md)과 [검증 JSON](../evidence/device-observer-2026-09-18.json)에 Unix gRPC·원본 wire·GPU/CRI 교차 대조·journal/CLI·두 노드 실측을 기록했다. 네 관측은 모두 기존 helper의 재시작/할당 부재로 Unknown이다. 진단 bridge의 응답 한도 초과 종료 지연을 발견·수정하고 회귀 시험을 추가했다. 과금/반환·물리 fence·공개 serving 수용으로 계산하지 않는다.

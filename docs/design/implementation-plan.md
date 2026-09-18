@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+최신 구현(2026-09-18/v0.45): [장치 checkpoint](device-checkpoint-contract.md)의 checksum·UID 매핑/현재 runtime 대조·CLI를 구현했다. 다음 묶음은 [경계 이벤트 계약](allocation-boundary-contract.md)의 Python event/authority port·내구 의도/응답·원본/chain 복구와 실제 source 설치 검토다. 원본 이벤트 없는 과거 Unknown을 소급 정산하지 않는다.
+
 최신 구현(2026-09-18/v0.44): [GPU 장치 관측](device-observer-contract.md)의 Unix gRPC·원본 보존·CRI/GPU 교차 대조·별도 서명/CLI와 두 노드 실측을 추가했다. R-04c2b2b2의 현재 snapshot 부분만 완료했다. 다음 UID-bearing allocation 자료/경계 시각 조사·독립 fence/중앙 수신·실제 GPU 모델 수용은 [인계](status.md)를 따른다.
 
 최신 구현(2026-09-18/v0.43): [노드 런타임 관측기](node-observer-contract.md)의 CRI 읽기·원본 보존·서명 journal/CLI와 두 노드 실제 진단을 추가했다. R-04c2b2b 전체 중 첫 수집 기반만 완료했다. 다음 device allocation journal·독립 fence/중앙 수신과 공간 준비 후 실제 GPU 모델 수용은 [현재 인계](status.md)를 따른다.

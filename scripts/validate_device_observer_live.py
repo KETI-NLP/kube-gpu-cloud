@@ -23,7 +23,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kubeconfig", type=Path, required=True)
     parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--profile", choices=["device", "checkpoint"], default="device")
     args = parser.parse_args()
+    contract = device_observation
+    collector = collect
+    if args.profile == "checkpoint":
+        from gpu_platform_agent.device_checkpoint_collector import collect as collect_checkpoint
+        from gpu_platform_evidence import checkpoint_observation
+        from gpu_platform_evidence.device_checkpoint import FORMAT, encode, project
+
+        contract, collector = checkpoint_observation, collect_checkpoint
     args.directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     api = Scope(args.kubeconfig, args.directory)
 
@@ -117,11 +126,27 @@ def main():
                 "resource_name": "nvidia.com/gpu",
                 "device_ids": physical["gpu_uuids"],
             }
+            if args.profile == "checkpoint":
+                binding = {
+                    "device": binding,
+                    "checkpoint_format": FORMAT,
+                    "kubelet_version": node["status"]["nodeInfo"]["kubeletVersion"],
+                }
+
+            class RemoteCheckpoint:
+                def snapshot(self):
+                    return encode(
+                        execute(
+                            [
+                                "cat",
+                                "/host/var/lib/kubelet/device-plugins/kubelet_internal_checkpoint",
+                            ]
+                        )
+                    )
+
             key, public = generate()
             directory = args.directory / rank["node_name"]
-            with NodeJournal(
-                directory, binding, key, create=True, contract=device_observation
-            ) as journal:
+            with NodeJournal(directory, binding, key, create=True, contract=contract) as journal:
                 for _ in range(2):
                     # A pre-existing nc executable connects only to kubelet's read-only service.
                     command = [
@@ -143,21 +168,27 @@ def main():
                         PodResources(bridge.path, timeout=5) as resources,
                     ):
                         result = journal.append(
-                            collect(
+                            collector(
                                 binding,
                                 NodeIdentity(ReadAPI(), username),
                                 CrictlReader(CRICTL, ENDPOINT, run=execute),
                                 resources,
                                 gpu,
+                                **(
+                                    {"checkpoint": RemoteCheckpoint()}
+                                    if args.profile == "checkpoint"
+                                    else {}
+                                ),
                                 boot=boot,
                             )
                         )
                 journal.export(directory / "observations.json")
                 bundle = journal.bundle()
-                verified = device_observation.verify_bundle(
+                verified = contract.verify_bundle(
                     bundle, binding, public, expected_head=result["head"]
                 )
             last = bundle["records"][-1]["raw"]
+            device_raw = last["device"] if args.profile == "checkpoint" else last
             success = all(r["raw"]["error"] is None for r in bundle["records"])
             results.append(
                 {
@@ -167,16 +198,35 @@ def main():
                     "verification": verified,
                     "source_reads_succeeded": success,
                     "issues": result["issues"],
-                    "advertised": inventory(last["podresources_after"]["allocatable"])
+                    "advertised": inventory(device_raw["podresources_after"]["allocatable"])
                     if success
                     else None,
-                    "listed_containers": len(assignments(last["podresources_after"]["list"]))
+                    "checkpoint": {
+                        "checksum_verified": True,
+                        "entries": len(project(last["checkpoint_after"])["entries"]),
+                        "recorded_pods_present_on_node": sum(
+                            entry["pod_uid"]
+                            in {
+                                p["metadata"]["uid"]
+                                for p in api.call(
+                                    "GET",
+                                    "/api/v1/pods?fieldSelector=spec.nodeName%3D"
+                                    + rank["node_name"],
+                                )["items"]
+                            }
+                            for entry in project(last["checkpoint_after"])["entries"]
+                        ),
+                    }
+                    if success and args.profile == "checkpoint"
+                    else None,
+                    "listed_containers": len(assignments(device_raw["podresources_after"]["list"]))
                     if success
                     else None,
                 }
             )
         evidence = {
             "purpose": "read-only-device-diagnostic",
+            "profile": args.profile,
             "production_observer_identity": False,
             "synthetic_group_scope": True,
             "cluster_resource_mutations": 0,

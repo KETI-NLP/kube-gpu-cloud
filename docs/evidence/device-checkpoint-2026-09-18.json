@@ -1,0 +1,457 @@
+{
+  "version": "v0.45",
+  "date": "2026-09-18",
+  "base_commit": "496345bd46dc121e3373acdd9a3bcd5a67bc4fc0",
+  "ticket": "R-04c2b2b2-checkpoint-uid-association",
+  "scope": "Python device checkpoint checksum/UID association profile, bounded file reader, shared signed sample envelope, CLI, upstream Go vectors and boundary-event design",
+  "schema": 31,
+  "openapi_changed": false,
+  "public_serving_enabled": false,
+  "accounting_eligible": false,
+  "release_verified": false,
+  "uid_checkpoint_association_implemented": true,
+  "allocation_boundary_event_source_implemented": false,
+  "physical_release_or_fencing_verified": false,
+  "node_observer_production_deployed": false,
+  "supported_checkpoint_format": "kubelet-device-manager-v2-k8s-v1.35.5",
+  "supported_kubelet_versions": [
+    "v1.35.5+rke2r2"
+  ],
+  "rke2_binary_source_equivalence_attested": false,
+  "reference": {
+    "source": "k8s.io/kubernetes@v1.35.5; k8s.io/apimachinery@v0.35.5; go-spew@v1.1.1",
+    "development_only_go": "1.25.0",
+    "synthetic_vectors": 32,
+    "vectors_sha256": "9ef6f99be83fe92f779fe15b51680576dccb04c626757671928467e6b0de827f",
+    "go_sum_sha256": "8e9bb12ceaf4afe0ca9a868009b2f67b908b574844f044b1dab473a32495bc98",
+    "live_reads_cross_checked": [
+      {
+        "node": "workstation1",
+        "sequence": 1,
+        "side": "before",
+        "raw_sha256": "e367d69e17b75f28e9a03ba8a58af2a4fdeb7ef5fbd116d935cef97d7a871492",
+        "upstream_go_valid": true,
+        "python_valid": true
+      },
+      {
+        "node": "workstation1",
+        "sequence": 1,
+        "side": "after",
+        "raw_sha256": "e367d69e17b75f28e9a03ba8a58af2a4fdeb7ef5fbd116d935cef97d7a871492",
+        "upstream_go_valid": true,
+        "python_valid": true
+      },
+      {
+        "node": "workstation1",
+        "sequence": 2,
+        "side": "before",
+        "raw_sha256": "e367d69e17b75f28e9a03ba8a58af2a4fdeb7ef5fbd116d935cef97d7a871492",
+        "upstream_go_valid": true,
+        "python_valid": true
+      },
+      {
+        "node": "workstation1",
+        "sequence": 2,
+        "side": "after",
+        "raw_sha256": "e367d69e17b75f28e9a03ba8a58af2a4fdeb7ef5fbd116d935cef97d7a871492",
+        "upstream_go_valid": true,
+        "python_valid": true
+      },
+      {
+        "node": "spark-6bd6",
+        "sequence": 1,
+        "side": "before",
+        "raw_sha256": "9564c8123c1ebfbf1c25126e0f784b5f5cfe914fffb78eb593c5c3af0d6c810c",
+        "upstream_go_valid": true,
+        "python_valid": true
+      },
+      {
+        "node": "spark-6bd6",
+        "sequence": 1,
+        "side": "after",
+        "raw_sha256": "9564c8123c1ebfbf1c25126e0f784b5f5cfe914fffb78eb593c5c3af0d6c810c",
+        "upstream_go_valid": true,
+        "python_valid": true
+      },
+      {
+        "node": "spark-6bd6",
+        "sequence": 2,
+        "side": "before",
+        "raw_sha256": "9564c8123c1ebfbf1c25126e0f784b5f5cfe914fffb78eb593c5c3af0d6c810c",
+        "upstream_go_valid": true,
+        "python_valid": true
+      },
+      {
+        "node": "spark-6bd6",
+        "sequence": 2,
+        "side": "after",
+        "raw_sha256": "9564c8123c1ebfbf1c25126e0f784b5f5cfe914fffb78eb593c5c3af0d6c810c",
+        "upstream_go_valid": true,
+        "python_valid": true
+      }
+    ],
+    "research": {
+      "kubernetes_sources": [
+        {
+          "path": "pkg/kubelet/cm/devicemanager/checkpoint/checkpoint.go",
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/cm/devicemanager/checkpoint/checkpoint.go",
+          "sha256": "c8d2efd80d30b4ed52abd0f3d9293a5f4880ac859c2f031249149b82c0720a8c"
+        },
+        {
+          "path": "pkg/kubelet/checkpointmanager/checksum/checksum.go",
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/checkpointmanager/checksum/checksum.go",
+          "sha256": "29db38b17e1319826dce1d1c2bf18ea7556bf7a6b0d182add531ed9da84a898f"
+        },
+        {
+          "path": "pkg/util/hash/hash.go",
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/util/hash/hash.go",
+          "sha256": "a7ad6bab8d019f8d4a09cbb9d8b66ab53dcfa118981f0ee73298404d1b02dc28"
+        },
+        {
+          "path": "staging/src/k8s.io/apimachinery/pkg/util/dump/dump.go",
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/staging/src/k8s.io/apimachinery/pkg/util/dump/dump.go",
+          "sha256": "7b6adf715707422730ba8ceb13a4314e4848b44ab65e2d053a248c453f36ca4b"
+        },
+        {
+          "path": "vendor/github.com/davecgh/go-spew/spew/format.go",
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/vendor/github.com/davecgh/go-spew/spew/format.go",
+          "sha256": "f2bb8777293f2600e1201ce81edc32647d5b33af97592fc01f1125b74f799cbd"
+        },
+        {
+          "path": "go.mod",
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/go.mod",
+          "sha256": "0032376ecb8246a023f905f3529f1543ad1da52cc7722e594adc0249ecc0b769"
+        }
+      ],
+      "go_toolchain": {
+        "filename": "go1.25.0.linux-amd64.tar.gz",
+        "os": "linux",
+        "arch": "amd64",
+        "version": "go1.25.0",
+        "sha256": "2852af0cb20a13139b3448992e69b868e50ed0f8a1e5940ee1de9e19a123b613",
+        "size": 59659213,
+        "kind": "archive"
+      }
+    }
+  },
+  "live": {
+    "accounting_eligible": false,
+    "cluster_resource_mutations": 0,
+    "gpu_jobs_started": 0,
+    "production_observer_identity": false,
+    "profile": "checkpoint",
+    "purpose": "read-only-device-diagnostic",
+    "release_verified": false,
+    "results": [
+      {
+        "advertised": [
+          {
+            "device_ids": [
+              "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789"
+            ],
+            "resource_name": "nvidia.com/gpu"
+          }
+        ],
+        "binding": {
+          "checkpoint_format": "kubelet-device-manager-v2-k8s-v1.35.5",
+          "device": {
+            "device_ids": [
+              "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789"
+            ],
+            "resource_name": "nvidia.com/gpu",
+            "runtime": {
+              "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+              "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+              "container_id": "containerd://1592c12fd6495249e22abe480e8eba619d816ac7fb1d2e23382dfcef3829a4dd",
+              "container_name": "nvidia-device-plugin",
+              "context_hash": "1006ab4af64dc2231f347e719d982736b04fcecebe6678a0ae5390111f1d025f",
+              "group_id": "137c1c48-e8fc-4fa6-a110-173dbe0520f1",
+              "namespace": "gpu-operator",
+              "namespace_uid": "72abb969-81de-4e9d-b391-31a040ffe5b5",
+              "node_name": "workstation1",
+              "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "pod_name": "nvidia-device-plugin-daemonset-74rxm",
+              "pod_uid": "f86e872d-60c4-49a6-bc64-720a4d100197",
+              "source_id": "86ddd44d-c96d-40b0-a8ad-7a742becca52"
+            }
+          },
+          "kubelet_version": "v1.35.5+rke2r2"
+        },
+        "checkpoint": {
+          "checksum_verified": true,
+          "entries": 1,
+          "recorded_pods_present_on_node": 0
+        },
+        "issues": [
+          "CheckpointDeviceOwnerConflict",
+          "CheckpointTargetMappingMissingOrChanged",
+          "ContainerRestarted",
+          "ContainerSetIncompleteOrChanged",
+          "DeviceAssociationUnconfirmed",
+          "TargetDeviceAssignmentMissingOrChanged",
+          "UnexpectedContainerGeneration"
+        ],
+        "listed_containers": 22,
+        "node": "workstation1",
+        "public_key": "7dba1372c55610a1fb3888b908aba16c269119ab7c1f0747a9a68edf40ca43ea",
+        "source_reads_succeeded": true,
+        "verification": {
+          "accounting_eligible": false,
+          "head": "c883d6c790ca3c2d134eaade23d0d4606595389f793c883867bcd68548312cd6",
+          "history": [
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789732187923827062,
+              "sequence": 1
+            },
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789732192467238176,
+              "sequence": 2
+            }
+          ],
+          "last_state": "Unknown",
+          "records": 2,
+          "release_verified": false
+        },
+        "bundle_sha256": "7c01b3d64c5147ac350a957102fa54eeaebf411dc36e1e67c94cc6fd5f7d1347",
+        "observed_start_ns": 1789732183680519215,
+        "observed_end_ns": 1789732192467238176,
+        "raw_sha256": [
+          "daa6b53975f1fd7b29d15891520bc60d36abb75041cb6406484c2a18758bf314",
+          "9e42a2dddd5e7e161d3463d34cbda032a23eb741340e1e67e43b0917922d5d41"
+        ]
+      },
+      {
+        "advertised": [
+          {
+            "device_ids": [
+              "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab"
+            ],
+            "resource_name": "nvidia.com/gpu"
+          }
+        ],
+        "binding": {
+          "checkpoint_format": "kubelet-device-manager-v2-k8s-v1.35.5",
+          "device": {
+            "device_ids": [
+              "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab"
+            ],
+            "resource_name": "nvidia.com/gpu",
+            "runtime": {
+              "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+              "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+              "container_id": "containerd://0a20de2dc08e32b2411aa22b3a96149e744043af1db97e9ae89e9e883f6e4ab9",
+              "container_name": "nvidia-device-plugin",
+              "context_hash": "72521746d186d6f2bd1a5529fdb79c60dc1259cfac8b5ad161d9cf279982ba2f",
+              "group_id": "3edf74d2-90cc-4327-9f43-d698eccebda3",
+              "namespace": "gpu-operator",
+              "namespace_uid": "72abb969-81de-4e9d-b391-31a040ffe5b5",
+              "node_name": "spark-6bd6",
+              "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "pod_name": "nvidia-device-plugin-daemonset-gddt7",
+              "pod_uid": "5776f2a4-4ce1-45e2-96d4-06a32a5a3572",
+              "source_id": "26b43867-df72-43ae-b6fe-f26d6f139e13"
+            }
+          },
+          "kubelet_version": "v1.35.5+rke2r2"
+        },
+        "checkpoint": {
+          "checksum_verified": true,
+          "entries": 1,
+          "recorded_pods_present_on_node": 0
+        },
+        "issues": [
+          "CheckpointDeviceOwnerConflict",
+          "CheckpointTargetMappingMissingOrChanged",
+          "ContainerRestarted",
+          "ContainerSetIncompleteOrChanged",
+          "DeviceAssociationUnconfirmed",
+          "TargetDeviceAssignmentMissingOrChanged",
+          "UnexpectedContainerGeneration"
+        ],
+        "listed_containers": 48,
+        "node": "spark-6bd6",
+        "public_key": "c6a099a3abeb49bd3fa69972837fc5737551f899765097af8bb9fac95babcb5f",
+        "source_reads_succeeded": true,
+        "verification": {
+          "accounting_eligible": false,
+          "head": "6055e4721226d9ffcda6488cc553757450b147fd0f139220b8471251c5f24db9",
+          "history": [
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789732199738567680,
+              "sequence": 1
+            },
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789732203476892574,
+              "sequence": 2
+            }
+          ],
+          "last_state": "Unknown",
+          "records": 2,
+          "release_verified": false
+        },
+        "bundle_sha256": "63faa18f9f272579a6e9ea49413adb047870b72cbca70517cb93d1f34c9c5e11",
+        "observed_start_ns": 1789732196368260936,
+        "observed_end_ns": 1789732203476892574,
+        "raw_sha256": [
+          "662d01f0d5e85c8d69228ce5edd861fb1d8689211646592cff8fc269203ea75e",
+          "daef0e2891b3a6df0b3b27310c6ce6708bb76e78d0bb22ae069eeb8b9fc971da"
+        ]
+      }
+    ],
+    "synthetic_group_scope": true,
+    "probe_exit": 0,
+    "probe_exit_meaning": "All source reads/checksums/signatures succeeded. Existing helper and stale checkpoint mappings remain Unknown; no allocation acceptance.",
+    "production_local_fd_guard_used": false,
+    "remote_read_method": "Bounded cat plus before/after raw checksum comparison; local fd/stat guard validated by filesystem fault tests",
+    "source_identity": "operator connection and synthetic diagnostic group scope"
+  },
+  "preflight": {
+    "ready_for_trial": false,
+    "reasons": [
+      "StoragePreparationRequired"
+    ],
+    "storage": [
+      {
+        "node": "workstation1",
+        "required_bytes": 42324851836,
+        "available_bytes": 38373502976,
+        "fits": false
+      },
+      {
+        "node": "spark-6bd6",
+        "required_bytes": 42694130584,
+        "available_bytes": 3666302976000,
+        "fits": true
+      }
+    ],
+    "as_of": "2026-09-18T11:47:02.679971+00:00",
+    "execution_authorization": false,
+    "uncompressed_image_size_measured": false
+  },
+  "cluster_resource_mutations": 0,
+  "gpu_jobs_started": 0,
+  "image_pulls": 0,
+  "cache_deletions_on_nodes": 0,
+  "credit_settlements": 0,
+  "historical_databases_started_or_migrated": 0,
+  "artifact_verification": {
+    "base_commit": "496345bd46dc121e3373acdd9a3bcd5a67bc4fc0",
+    "immutable_files": 45,
+    "built_wheels": 6,
+    "matching_wheel_source_and_proto_items": 242,
+    "existing_openapi_paths_unchanged": true,
+    "added_openapi_paths": 0,
+    "schema": 31,
+    "training_checkpoint_collector_unchanged": true,
+    "python_lock_unchanged": true,
+    "historical_databases_stopped": 18,
+    "frozen_files": 359
+  },
+  "validation": {
+    "status": "passed-after-correction",
+    "new_unique_tests_passed": 94,
+    "new_log": "checkpoint-tests-complete.log",
+    "previous_profiles_compatibility_passed": 130,
+    "training_checkpoint_fresh_process_passed": 29,
+    "training_log": "training-checkpoint-regression.log",
+    "expected_regression_shards": [
+      335,
+      335,
+      335,
+      335
+    ],
+    "expected_unique_cases": 1434,
+    "format_files": 305,
+    "mypy_sources": 207,
+    "logs": ".local/serving-v045",
+    "wheels": ".local/wheels-v045",
+    "initial_corrections": [
+      "New test fixture registration and invalid test ServiceAccount name corrected",
+      "Temporary filename collision with training checkpoint collector corrected: original restored byte-for-byte and new code moved to device_checkpoint_collector.py; training tests rerun in fresh process"
+    ],
+    "retained_v044_real_bundles_verified": 2,
+    "retained_v044_real_records_verified": 4,
+    "unique_collected_and_passed_cases": 1434,
+    "regression_shards": [
+      {
+        "log": "shard-0.log",
+        "initial_passed": 335,
+        "initial_failed": 0,
+        "effective_unique_passed": 335,
+        "correction_logs": []
+      },
+      {
+        "log": "shard-1.log",
+        "initial_passed": 317,
+        "initial_failed": 18,
+        "effective_unique_passed": 335,
+        "correction_logs": [
+          "training-checkpoint-regression.log",
+          "training-reporting-regression.log"
+        ]
+      },
+      {
+        "log": "shard-2.log",
+        "initial_passed": 335,
+        "initial_failed": 0,
+        "effective_unique_passed": 335,
+        "correction_logs": []
+      },
+      {
+        "log": "shard-3.log",
+        "initial_passed": 335,
+        "initial_failed": 0,
+        "effective_unique_passed": 335,
+        "correction_logs": []
+      }
+    ],
+    "initial_cached_training_failures": [
+      "tests/test_checkpoint_reporting.py::test_restore_progress_lineage_and_read_only_accounting[4]",
+      "tests/test_checkpoint_reporting.py::test_restore_progress_lineage_and_read_only_accounting[5]",
+      "tests/test_checkpoints.py::test_central_commit_checks_all_pins_and_immutable_manifest[binding]",
+      "tests/test_checkpoints.py::test_central_commit_checks_all_pins_and_immutable_manifest[changed-complete]",
+      "tests/test_checkpoints.py::test_central_commit_checks_all_pins_and_immutable_manifest[foreign]",
+      "tests/test_checkpoints.py::test_central_commit_checks_all_pins_and_immutable_manifest[missing-rank]",
+      "tests/test_checkpoints.py::test_central_commit_checks_all_pins_and_immutable_manifest[receipt]",
+      "tests/test_checkpoints.py::test_checkpoint_acl_current_permissions_and_rollback",
+      "tests/test_checkpoints.py::test_collector_rejects_incomplete_or_replaced_source[claim]",
+      "tests/test_checkpoints.py::test_collector_rejects_incomplete_or_replaced_source[different-manifest]",
+      "tests/test_checkpoints.py::test_collector_rejects_incomplete_or_replaced_source[missing-receipt]",
+      "tests/test_checkpoints.py::test_collector_rejects_incomplete_or_replaced_source[other-rank]",
+      "tests/test_checkpoints.py::test_collector_rejects_incomplete_or_replaced_source[partial]",
+      "tests/test_checkpoints.py::test_collector_rejects_incomplete_or_replaced_source[pod]",
+      "tests/test_checkpoints.py::test_collector_rejects_incomplete_or_replaced_source[volume]",
+      "tests/test_checkpoints.py::test_commit_resume_lineage_time_and_replay",
+      "tests/test_checkpoints.py::test_concurrent_resume_creates_only_one_child",
+      "tests/test_checkpoints.py::test_time_exhausted_rejects_resume"
+    ],
+    "training_reporting_fresh_process_passed": 26,
+    "training_reporting_log": "training-reporting-regression.log",
+    "final_unresolved_test_failures": 0,
+    "design_requirements": 268,
+    "handoff_hashes": 11,
+    "local_links": 984,
+    "ruff": "passed",
+    "openapi": "unchanged",
+    "source_manifest_sha256": "a0706b94ab1c829bd8fe9066cbfd328374c1f4c9cd3278ab2116889ad7e28003"
+  },
+  "remaining": [
+    "Authoritative UID-bearing allocation boundary events; no snapshot-derived timestamps",
+    "Independent fencing and production observer/provider authority, central raw/head/epoch/revocation/freshness/ACK",
+    "Real model acceptance after storage gate; invocation gateway and independent deadline",
+    "Keys/epochs/multiple runtime generations and operations OIDC/HA"
+  ],
+  "preserved_unknown": {
+    "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+    "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+    "modified": false
+  }
+}

@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.45 추가 추적: [UID checkpoint 수용 표](device-checkpoint-contract.md)에 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02 부분 구현을 연결했다. [경계 이벤트](allocation-boundary-contract.md)는 후속 구현/검증 조건이다. 원본268행과 전체 완료 판정은 유지한다.
+
 v0.44 추가 추적: [장치 관측 요구별 수용 표](device-observer-contract.md)에 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 부분 구현/시험을 연결했다. 현재 장치 관측과 UID-bearing 할당·반환·과금 증거를 구분한다. 원본268행의 완료 판정은 바꾸지 않는다.
 
 v0.43 추가 추적: [노드 관측기 요구별 수용 표](node-observer-contract.md)의 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02 부분 구현을 연결한다. 실제 CRI 관측·journal 무결성과 물리 allocation/fencing 수용을 구분하며 원본 268개 요구를 유지한다.

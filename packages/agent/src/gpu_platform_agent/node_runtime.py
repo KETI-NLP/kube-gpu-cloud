@@ -159,6 +159,13 @@ class NodeIdentity:
         # The transport only needs explicit TLS/token fields; no CpuConfig parsing.
         return cls(KubernetesHTTPS(config), config["observer_username"])
 
+    def kubelet_version(self, binding):
+        value = self.api.request("GET", "/api/v1/nodes/" + binding["node_name"])
+        require(value["metadata"]["uid"] == binding["node_uid"])
+        version = value["status"]["nodeInfo"]["kubeletVersion"]
+        require(type(version) is str and 0 < len(version) <= 128)
+        return version
+
     def snapshot(self, binding):
         who = self.api.request(
             "POST",

@@ -1,6 +1,14 @@
-# 전체 개발·테스트 진행 현황 — v0.44
+# 전체 개발·테스트 진행 현황 — v0.45
 
-## v0.44 현재 판정
+## v0.45 현재 판정
+
+R-04c2b2b2의 [UID-bearing checkpoint](device-checkpoint-contract.md) 부분을 구현했다. Python checksum은 수정 없는 upstream Go 구현의32개 합성 벡터와 실제 두 노드8개 파일 읽기에서 일치했다. 파일 손상/교체·UID/conflict·버전·서명·CLI 재개방을 추가했다. 장치/런타임 서명 envelope를 공통화하고 기존 학습 checkpoint 수집기는 원본대로 유지했다.
+
+두 노드 checkpoint에는 현재 Pod 목록에 없는 UID가 하나씩 남아 있어 모두 Unknown이다. 이 결과를 GPU 반환으로 해석하지 않았다. 모델 시험은 11:47 UTC preflight의 workstation1 공간 기준 미달로 보류했다. 실제 경계 source·fence·중앙 ACK·모델/invocation·독립 deadline·운영 gate는 미완료다. [경계 이벤트 계약](allocation-boundary-contract.md)에 다음 구현 데이터와 회복/검증 기준을 적었다.
+
+최종 고유 시험1,434개(기존1,340+신규94)가 모두 통과했다. 최초 회귀 중 학습 수집기의 수정 전 모듈을 이미 import한 프로세스에서 발생한 실패는 학습 checkpoint와 이를 재사용하는 보고 시험에 한정됐고, 원본 복원 후 두 모듈55개(29+26)를 fresh process로 전부 통과했다. 원래 실패 목록·재시험 중복을 구분해 집계했다. ruff/format305파일·mypy207소스·OpenAPI 불변·268요구/원본11hash/984링크·6wheel/242소스·proto 자료 일치, 45고정 파일·Python lock·18보존 DB 정지를 확인했다. 최종 전체 시험/패키지/보존 수치는 [검증 JSON](../evidence/device-checkpoint-2026-09-18.json), 다음 연속 작업은 [인계](status.md)를 따른다.
+
+## v0.44 당시 판정
 
 R-04c2b2b2의 현재 device snapshot 부분을 구현했다. [장치 관측 계약](device-observer-contract.md)의 PodResources Unix gRPC·원본 protobuf·GPU UUID/compute PID·CRI 교차 대조·별도 서명·CLI profile을 추가했다. 두 노드의 실제 source 읽기와 네 관측의 서명/head 검증을 통과했다. 기존 helper는 재시작/할당 부재로 Unknown이며 실제 workload allocation 성공을 주장하지 않는다.
 

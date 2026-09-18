@@ -1,0 +1,1458 @@
+{
+  "source": "k8s.io/kubernetes@v1.35.5; k8s.io/apimachinery@v0.35.5; go-spew@v1.1.1",
+  "synthetic": true,
+  "vectors": [
+    {
+      "case": 0,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": null,
+          "RegisteredDevices": null
+        },
+        "Checksum": 1944006890
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)<nil> RegisteredDevices:(map[string][]string)<nil>}"
+    },
+    {
+      "case": 1,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": null,
+          "RegisteredDevices": {}
+        },
+        "Checksum": 3467439661
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)<nil> RegisteredDevices:(map[string][]string)map[]}"
+    },
+    {
+      "case": 2,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [],
+          "RegisteredDevices": null
+        },
+        "Checksum": 3252601439
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[] RegisteredDevices:(map[string][]string)<nil>}"
+    },
+    {
+      "case": 3,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [],
+          "RegisteredDevices": {}
+        },
+        "Checksum": 2932075448
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[] RegisteredDevices:(map[string][]string)map[]}"
+    },
+    {
+      "case": 4,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000000",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": null
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000000"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2416765460
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000000 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)<nil>}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000000] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 5,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000010",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000011",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000010",
+              "GPU-00000000-0000-4000-8000-000000000011"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 1291728994
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000010 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000011 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000010 GPU-00000000-0000-4000-8000-000000000011] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 6,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000020",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000020"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000020"
+                ],
+                "2": []
+              },
+              "AllocResp": "Ob8="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000021",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000021"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000021"
+                ],
+                "2": []
+              },
+              "AllocResp": "47Y="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000022",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000022"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000022"
+                ],
+                "2": []
+              },
+              "AllocResp": "qSM="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000020",
+              "GPU-00000000-0000-4000-8000-000000000021",
+              "GPU-00000000-0000-4000-8000-000000000022"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 618657297
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000020 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000020] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000020]] AllocResp:([]uint8)[57 191]} {PodUID:(string)00000000-0000-4000-8000-000000000021 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000021] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000021]] AllocResp:([]uint8)[227 182]} {PodUID:(string)00000000-0000-4000-8000-000000000022 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000022] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000022]] AllocResp:([]uint8)[169 35]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000020 GPU-00000000-0000-4000-8000-000000000021 GPU-00000000-0000-4000-8000-000000000022] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 7,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000030",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000030"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000030"
+                ],
+                "2": []
+              },
+              "AllocResp": "HQDO"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000031",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000031"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000031"
+                ],
+                "2": []
+              },
+              "AllocResp": "lqYI"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000032",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000032"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000032"
+                ],
+                "2": []
+              },
+              "AllocResp": "B+pW"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000033",
+              "ContainerName": "rank-3",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000033"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000033"
+                ],
+                "2": []
+              },
+              "AllocResp": "vhW1"
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000030",
+              "GPU-00000000-0000-4000-8000-000000000031",
+              "GPU-00000000-0000-4000-8000-000000000032",
+              "GPU-00000000-0000-4000-8000-000000000033"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 383466426
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000030 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000030] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000030]] AllocResp:([]uint8)[29 0 206]} {PodUID:(string)00000000-0000-4000-8000-000000000031 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000031] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000031]] AllocResp:([]uint8)[150 166 8]} {PodUID:(string)00000000-0000-4000-8000-000000000032 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000032] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000032]] AllocResp:([]uint8)[7 234 86]} {PodUID:(string)00000000-0000-4000-8000-000000000033 ContainerName:(string)rank-3 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000033] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000033]] AllocResp:([]uint8)[190 21 181]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000030 GPU-00000000-0000-4000-8000-000000000031 GPU-00000000-0000-4000-8000-000000000032 GPU-00000000-0000-4000-8000-000000000033] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 8,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000040",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000040"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000040"
+                ],
+                "2": []
+              },
+              "AllocResp": "y2fZBA=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000040"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2841951840
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000040 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000040] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000040]] AllocResp:([]uint8)[203 103 217 4]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000040] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 9,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000050",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000050"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000050"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000051",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000051"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000051"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000050",
+              "GPU-00000000-0000-4000-8000-000000000051"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2684600100
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000050 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000050] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000050]] AllocResp:([]uint8)<nil>} {PodUID:(string)00000000-0000-4000-8000-000000000051 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000051] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000051]] AllocResp:([]uint8)<nil>}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000050 GPU-00000000-0000-4000-8000-000000000051] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 10,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000060",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000060"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000060"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000061",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000061"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000061"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000062",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000062"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000062"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000060",
+              "GPU-00000000-0000-4000-8000-000000000061",
+              "GPU-00000000-0000-4000-8000-000000000062"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 3294641380
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000060 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000060] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000060]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000061 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000061] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000061]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000062 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000062] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000062]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000060 GPU-00000000-0000-4000-8000-000000000061 GPU-00000000-0000-4000-8000-000000000062] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 11,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000070",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "3aEIVt0xww=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000071",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "CMSuOBT9pg=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000072",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "X2l4Wab2Cg=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000073",
+              "ContainerName": "rank-3",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "441Dzk85Bw=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000070",
+              "GPU-00000000-0000-4000-8000-000000000071",
+              "GPU-00000000-0000-4000-8000-000000000072",
+              "GPU-00000000-0000-4000-8000-000000000073"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 3242582036
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000070 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[221 161 8 86 221 49 195]} {PodUID:(string)00000000-0000-4000-8000-000000000071 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[8 196 174 56 20 253 166]} {PodUID:(string)00000000-0000-4000-8000-000000000072 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[95 105 120 89 166 246 10]} {PodUID:(string)00000000-0000-4000-8000-000000000073 ContainerName:(string)rank-3 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[227 141 67 206 79 57 7]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000070 GPU-00000000-0000-4000-8000-000000000071 GPU-00000000-0000-4000-8000-000000000072 GPU-00000000-0000-4000-8000-000000000073] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 12,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000080",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": "EBrrvAAoGVU="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000080"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 3914422202
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000080 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)[16 26 235 188 0 40 25 85]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000080] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 13,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000090",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000090"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000090"
+                ],
+                "2": []
+              },
+              "AllocResp": "tIt2ygqqUTZS"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000091",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000091"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000091"
+                ],
+                "2": []
+              },
+              "AllocResp": "MpoVYPfg4jRj"
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000090",
+              "GPU-00000000-0000-4000-8000-000000000091"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2675487880
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000090 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000090] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000090]] AllocResp:([]uint8)[180 139 118 202 10 170 81 54 82]} {PodUID:(string)00000000-0000-4000-8000-000000000091 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000091] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000091]] AllocResp:([]uint8)[50 154 21 96 247 224 226 52 99]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000090 GPU-00000000-0000-4000-8000-000000000091] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 14,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000100",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000100"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000100"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000101",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000101"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000101"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000102",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000102"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000102"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000100",
+              "GPU-00000000-0000-4000-8000-000000000101",
+              "GPU-00000000-0000-4000-8000-000000000102"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2958058057
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000100 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000100] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000100]] AllocResp:([]uint8)<nil>} {PodUID:(string)00000000-0000-4000-8000-000000000101 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000101] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000101]] AllocResp:([]uint8)<nil>} {PodUID:(string)00000000-0000-4000-8000-000000000102 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000102] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000102]] AllocResp:([]uint8)<nil>}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000100 GPU-00000000-0000-4000-8000-000000000101 GPU-00000000-0000-4000-8000-000000000102] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 15,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000110",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000110"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000110"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000111",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000111"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000111"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000112",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000112"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000112"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000113",
+              "ContainerName": "rank-3",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000113"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000113"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000110",
+              "GPU-00000000-0000-4000-8000-000000000111",
+              "GPU-00000000-0000-4000-8000-000000000112",
+              "GPU-00000000-0000-4000-8000-000000000113"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2011815021
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000110 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000110] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000110]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000111 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000111] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000111]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000112 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000112] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000112]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000113 ContainerName:(string)rank-3 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000113] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000113]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000110 GPU-00000000-0000-4000-8000-000000000111 GPU-00000000-0000-4000-8000-000000000112 GPU-00000000-0000-4000-8000-000000000113] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 16,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000120",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000120"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000120"
+                ],
+                "2": []
+              },
+              "AllocResp": "3vPbHtG+c45HeQoB"
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000120"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 321402316
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000120 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000120] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000120]] AllocResp:([]uint8)[222 243 219 30 209 190 115 142 71 121 10 1]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000120] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 17,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000130",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000130"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000130"
+                ],
+                "2": []
+              },
+              "AllocResp": "fVg+fziTzp3y0FnPCQ=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000131",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000131"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000131"
+                ],
+                "2": []
+              },
+              "AllocResp": "kMHqiuWLqTbDHaMRbg=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000130",
+              "GPU-00000000-0000-4000-8000-000000000131"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 4200261775
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000130 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000130] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000130]] AllocResp:([]uint8)[125 88 62 127 56 147 206 157 242 208 89 207 9]} {PodUID:(string)00000000-0000-4000-8000-000000000131 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000131] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000131]] AllocResp:([]uint8)[144 193 234 138 229 139 169 54 195 29 163 17 110]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000130 GPU-00000000-0000-4000-8000-000000000131] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 18,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000140",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "9/gQiqntNS+sY1YiHAQ="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000141",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "+TcK1scee1blSFvWvLw="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000142",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "YgO01QQXICPh+LuOQgY="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000140",
+              "GPU-00000000-0000-4000-8000-000000000141",
+              "GPU-00000000-0000-4000-8000-000000000142"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2599124321
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000140 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[247 248 16 138 169 237 53 47 172 99 86 34 28 4]} {PodUID:(string)00000000-0000-4000-8000-000000000141 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[249 55 10 214 199 30 123 86 229 72 91 214 188 188]} {PodUID:(string)00000000-0000-4000-8000-000000000142 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[98 3 180 213 4 23 32 35 225 248 187 142 66 6]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000140 GPU-00000000-0000-4000-8000-000000000141 GPU-00000000-0000-4000-8000-000000000142] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 19,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000150",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": null
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000151",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": null
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000152",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": null
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000153",
+              "ContainerName": "rank-3",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": null
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000150",
+              "GPU-00000000-0000-4000-8000-000000000151",
+              "GPU-00000000-0000-4000-8000-000000000152",
+              "GPU-00000000-0000-4000-8000-000000000153"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 3973567977
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000150 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)<nil>} {PodUID:(string)00000000-0000-4000-8000-000000000151 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)<nil>} {PodUID:(string)00000000-0000-4000-8000-000000000152 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)<nil>} {PodUID:(string)00000000-0000-4000-8000-000000000153 ContainerName:(string)rank-3 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)<nil>}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000150 GPU-00000000-0000-4000-8000-000000000151 GPU-00000000-0000-4000-8000-000000000152 GPU-00000000-0000-4000-8000-000000000153] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 20,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000160",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000160"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000160"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000160"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 3440051695
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000160 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000160] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000160]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000160] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 21,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000170",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000170"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000170"
+                ],
+                "2": []
+              },
+              "AllocResp": "kMiYRQrMoyX1pL8XVayB12o="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000171",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000171"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000171"
+                ],
+                "2": []
+              },
+              "AllocResp": "ZKOHMuLdsilifiYe0cdNVzU="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000170",
+              "GPU-00000000-0000-4000-8000-000000000171"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 1760662219
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000170 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000170] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000170]] AllocResp:([]uint8)[144 200 152 69 10 204 163 37 245 164 191 23 85 172 129 215 106]} {PodUID:(string)00000000-0000-4000-8000-000000000171 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000171] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000171]] AllocResp:([]uint8)[100 163 135 50 226 221 178 41 98 126 38 30 209 199 77 87 53]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000170 GPU-00000000-0000-4000-8000-000000000171] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 22,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000180",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000180"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000180"
+                ],
+                "2": []
+              },
+              "AllocResp": "WsCo325sP6U2FV+ntQp0eh7Q"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000181",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000181"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000181"
+                ],
+                "2": []
+              },
+              "AllocResp": "nl0XDMplDlFOIdR6azy38LMN"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000182",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000182"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000182"
+                ],
+                "2": []
+              },
+              "AllocResp": "ShX9PgK4XzhGH6nxH8oOHg5I"
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000180",
+              "GPU-00000000-0000-4000-8000-000000000181",
+              "GPU-00000000-0000-4000-8000-000000000182"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 1187596100
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000180 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000180] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000180]] AllocResp:([]uint8)[90 192 168 223 110 108 63 165 54 21 95 167 181 10 116 122 30 208]} {PodUID:(string)00000000-0000-4000-8000-000000000181 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000181] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000181]] AllocResp:([]uint8)[158 93 23 12 202 101 14 81 78 33 212 122 107 60 183 240 179 13]} {PodUID:(string)00000000-0000-4000-8000-000000000182 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000182] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000182]] AllocResp:([]uint8)[74 21 253 62 2 184 95 56 70 31 169 241 31 202 14 30 14 72]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000180 GPU-00000000-0000-4000-8000-000000000181 GPU-00000000-0000-4000-8000-000000000182] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 23,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000190",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000190"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000190"
+                ],
+                "2": []
+              },
+              "AllocResp": "Kw5wOMt3DN6+1FBKFCA1I83mRw=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000191",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000191"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000191"
+                ],
+                "2": []
+              },
+              "AllocResp": "3+RgySvkW0w4E22xIpAC76oaNA=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000192",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000192"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000192"
+                ],
+                "2": []
+              },
+              "AllocResp": "Aqv4xdyU+lzAVOTNemBGKOT3Tg=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000193",
+              "ContainerName": "rank-3",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000193"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000193"
+                ],
+                "2": []
+              },
+              "AllocResp": "HrZ00tTZjU6sm8mqGHUX+EvoeQ=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000190",
+              "GPU-00000000-0000-4000-8000-000000000191",
+              "GPU-00000000-0000-4000-8000-000000000192",
+              "GPU-00000000-0000-4000-8000-000000000193"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 195268231
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000190 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000190] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000190]] AllocResp:([]uint8)[43 14 112 56 203 119 12 222 190 212 80 74 20 32 53 35 205 230 71]} {PodUID:(string)00000000-0000-4000-8000-000000000191 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000191] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000191]] AllocResp:([]uint8)[223 228 96 201 43 228 91 76 56 19 109 177 34 144 2 239 170 26 52]} {PodUID:(string)00000000-0000-4000-8000-000000000192 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000192] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000192]] AllocResp:([]uint8)[2 171 248 197 220 148 250 92 192 84 228 205 122 96 70 40 228 247 78]} {PodUID:(string)00000000-0000-4000-8000-000000000193 ContainerName:(string)rank-3 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000193] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000193]] AllocResp:([]uint8)[30 182 116 210 212 217 141 78 172 155 201 170 24 117 23 248 75 232 121]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000190 GPU-00000000-0000-4000-8000-000000000191 GPU-00000000-0000-4000-8000-000000000192 GPU-00000000-0000-4000-8000-000000000193] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 24,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000200",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000200"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000200"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000200"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 1618223792
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000200 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000200] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000200]] AllocResp:([]uint8)<nil>}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000200] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 25,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000210",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000211",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": null,
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000210",
+              "GPU-00000000-0000-4000-8000-000000000211"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2024389432
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000210 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000211 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)<nil> AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000210 GPU-00000000-0000-4000-8000-000000000211] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 26,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000220",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": "ioDOQ2mQw0IQ1XawW7ebQU/Yb18/uw=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000221",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": "mC4+h3l9CmPoYu15WAJNu2Ee2d/Kdw=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000222",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {},
+              "AllocResp": "KyXd3+ch3dEwkIt9pum1vTxlEHTc2w=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000220",
+              "GPU-00000000-0000-4000-8000-000000000221",
+              "GPU-00000000-0000-4000-8000-000000000222"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 1443561139
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000220 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)[138 128 206 67 105 144 195 66 16 213 118 176 91 183 155 65 79 216 111 95 63 187]} {PodUID:(string)00000000-0000-4000-8000-000000000221 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)[152 46 62 135 121 125 10 99 232 98 237 121 88 2 77 187 97 30 217 223 202 119]} {PodUID:(string)00000000-0000-4000-8000-000000000222 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[] AllocResp:([]uint8)[43 37 221 223 231 33 221 209 48 144 139 125 166 233 181 189 60 101 16 116 220 219]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000220 GPU-00000000-0000-4000-8000-000000000221 GPU-00000000-0000-4000-8000-000000000222] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 27,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000230",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000230"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000230"
+                ],
+                "2": []
+              },
+              "AllocResp": "RFbbCgXaXkdM/G+F3PaBD2NZYNdAkx4="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000231",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000231"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000231"
+                ],
+                "2": []
+              },
+              "AllocResp": "kKKoYQbsI0dIdphmfwW31y9NTfI5zRQ="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000232",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000232"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000232"
+                ],
+                "2": []
+              },
+              "AllocResp": "rwwRT9SNa87F4K0wk6yjqyLeMN9ejwY="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000233",
+              "ContainerName": "rank-3",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000233"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000233"
+                ],
+                "2": []
+              },
+              "AllocResp": "H9QQMwMAsJxu+Dt/boWrSs26HwIK57w="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000230",
+              "GPU-00000000-0000-4000-8000-000000000231",
+              "GPU-00000000-0000-4000-8000-000000000232",
+              "GPU-00000000-0000-4000-8000-000000000233"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2046238200
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000230 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000230] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000230]] AllocResp:([]uint8)[68 86 219 10 5 218 94 71 76 252 111 133 220 246 129 15 99 89 96 215 64 147 30]} {PodUID:(string)00000000-0000-4000-8000-000000000231 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000231] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000231]] AllocResp:([]uint8)[144 162 168 97 6 236 35 71 72 118 152 102 127 5 183 215 47 77 77 242 57 205 20]} {PodUID:(string)00000000-0000-4000-8000-000000000232 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000232] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000232]] AllocResp:([]uint8)[175 12 17 79 212 141 107 206 197 224 173 48 147 172 163 171 34 222 48 223 94 143 6]} {PodUID:(string)00000000-0000-4000-8000-000000000233 ContainerName:(string)rank-3 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000233] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000233]] AllocResp:([]uint8)[31 212 16 51 3 0 176 156 110 248 59 127 110 133 171 74 205 186 31 2 10 231 188]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000230 GPU-00000000-0000-4000-8000-000000000231 GPU-00000000-0000-4000-8000-000000000232 GPU-00000000-0000-4000-8000-000000000233] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 28,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000240",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000240"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000240"
+                ],
+                "2": []
+              },
+              "AllocResp": "ey0jlF/bFiFeHLMlh+Q+1NwI7AwtXlU7"
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000240"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 3600707196
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000240 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000240] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000240]] AllocResp:([]uint8)[123 45 35 148 95 219 22 33 94 28 179 37 135 228 62 212 220 8 236 12 45 94 85 59]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000240] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 29,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000250",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000250"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000250"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000251",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000251"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000251"
+                ],
+                "2": []
+              },
+              "AllocResp": null
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000250",
+              "GPU-00000000-0000-4000-8000-000000000251"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 1715375424
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000250 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000250] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000250]] AllocResp:([]uint8)<nil>} {PodUID:(string)00000000-0000-4000-8000-000000000251 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000251] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000251]] AllocResp:([]uint8)<nil>}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000250 GPU-00000000-0000-4000-8000-000000000251] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 30,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000260",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000260"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000260"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000261",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000261"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000261"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000262",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000262"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000262"
+                ],
+                "2": []
+              },
+              "AllocResp": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000260",
+              "GPU-00000000-0000-4000-8000-000000000261",
+              "GPU-00000000-0000-4000-8000-000000000262"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 1431608896
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000260 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000260] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000260]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000261 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000261] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000261]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]} {PodUID:(string)00000000-0000-4000-8000-000000000262 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000262] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000262]] AllocResp:([]uint8)[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000260 GPU-00000000-0000-4000-8000-000000000261 GPU-00000000-0000-4000-8000-000000000262] vendor.example/other:<nil>]}"
+    },
+    {
+      "case": 31,
+      "checkpoint": {
+        "Data": {
+          "PodDeviceEntries": [
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000270",
+              "ContainerName": "rank-0",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000270"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000270"
+                ],
+                "2": []
+              },
+              "AllocResp": "fgxMiUbHdW3WrmKWlXfHc71oTq6NcdTDj+q9"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000271",
+              "ContainerName": "rank-1",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000271"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000271"
+                ],
+                "2": []
+              },
+              "AllocResp": "542rMvDGpiTSHpt4pfkartVjDFmHGIRNBCNz"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000272",
+              "ContainerName": "rank-2",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000272"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000272"
+                ],
+                "2": []
+              },
+              "AllocResp": "XvVT+VIw62rUZ33gfZl4vTD9Pz5IFj8ubGim"
+            },
+            {
+              "PodUID": "00000000-0000-4000-8000-000000000273",
+              "ContainerName": "rank-3",
+              "ResourceName": "nvidia.com/gpu",
+              "DeviceIDs": {
+                "-1": [
+                  "GPU-00000000-0000-4000-8000-000000000273"
+                ],
+                "10": [
+                  "GPU-00000000-0000-4000-8000-000000000273"
+                ],
+                "2": []
+              },
+              "AllocResp": "vGhebr/QiEgmvHPRXiPUL4QzZu7abCJgusPW"
+            }
+          ],
+          "RegisteredDevices": {
+            "nvidia.com/gpu": [
+              "GPU-00000000-0000-4000-8000-000000000270",
+              "GPU-00000000-0000-4000-8000-000000000271",
+              "GPU-00000000-0000-4000-8000-000000000272",
+              "GPU-00000000-0000-4000-8000-000000000273"
+            ],
+            "vendor.example/other": null
+          }
+        },
+        "Checksum": 2648513669
+      },
+      "hash_input": "(checkpoint.checkpointData){PodDeviceEntries:([]checkpoint.PodDevicesEntry)[{PodUID:(string)00000000-0000-4000-8000-000000000270 ContainerName:(string)rank-0 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000270] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000270]] AllocResp:([]uint8)[126 12 76 137 70 199 117 109 214 174 98 150 149 119 199 115 189 104 78 174 141 113 212 195 143 234 189]} {PodUID:(string)00000000-0000-4000-8000-000000000271 ContainerName:(string)rank-1 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000271] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000271]] AllocResp:([]uint8)[231 141 171 50 240 198 166 36 210 30 155 120 165 249 26 174 213 99 12 89 135 24 132 77 4 35 115]} {PodUID:(string)00000000-0000-4000-8000-000000000272 ContainerName:(string)rank-2 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000272] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000272]] AllocResp:([]uint8)[94 245 83 249 82 48 235 106 212 103 125 224 125 153 120 189 48 253 63 62 72 22 63 46 108 104 166]} {PodUID:(string)00000000-0000-4000-8000-000000000273 ContainerName:(string)rank-3 ResourceName:(string)nvidia.com/gpu DeviceIDs:(checkpoint.DevicesPerNUMA)map[-1:[GPU-00000000-0000-4000-8000-000000000273] 2:[] 10:[GPU-00000000-0000-4000-8000-000000000273]] AllocResp:([]uint8)[188 104 94 110 191 208 136 72 38 188 115 209 94 35 212 47 132 51 102 238 218 108 34 96 186 195 214]}] RegisteredDevices:(map[string][]string)map[nvidia.com/gpu:[GPU-00000000-0000-4000-8000-000000000270 GPU-00000000-0000-4000-8000-000000000271 GPU-00000000-0000-4000-8000-000000000272 GPU-00000000-0000-4000-8000-000000000273] vendor.example/other:<nil>]}"
+    }
+  ]
+}

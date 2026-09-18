@@ -18,4 +18,11 @@ jobs:
       - run: uv run --no-sync python scripts/openapi.py --check
       - run: uv run --no-sync python scripts/podresources_proto.py --check
       - run: uv run --no-sync python scripts/check_design.py
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - run: go build -mod=readonly -o /tmp/gpu-platform-checkpoint-oracle .
+        working-directory: scripts/checkpoint_oracle
+      - run: uv run --no-sync python scripts/checkpoint_vectors.py --oracle /tmp/gpu-platform-checkpoint-oracle --check
       - run: uv run --no-sync pytest -q

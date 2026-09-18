@@ -24,13 +24,16 @@ def main(argv=None):
         cmd.add_argument("--directory", type=Path, required=True)
         cmd.add_argument("--binding", type=Path, required=True)
         cmd.add_argument("--key-file", type=Path, required=True)
-        cmd.add_argument("--profile", choices=["runtime", "device"], default="runtime")
+        cmd.add_argument(
+            "--profile", choices=["runtime", "device", "checkpoint"], default="runtime"
+        )
         if command == "collect":
             cmd.add_argument("--config", type=Path, required=True)
             cmd.add_argument("--crictl", required=True)
             cmd.add_argument("--endpoint", required=True)
             cmd.add_argument("--podresources-socket")
             cmd.add_argument("--nvidia-smi")
+            cmd.add_argument("--device-checkpoint")
         if command == "export":
             cmd.add_argument("--output", type=Path, required=True)
     verify = sub.add_parser("verify")
@@ -38,7 +41,7 @@ def main(argv=None):
     verify.add_argument("--binding", type=Path, required=True)
     verify.add_argument("--trusted-public-key", required=True)
     verify.add_argument("--expected-head", required=True)
-    verify.add_argument("--profile", choices=["runtime", "device"], default="runtime")
+    verify.add_argument("--profile", choices=["runtime", "device", "checkpoint"], default="runtime")
     args = parser.parse_args(argv)
     try:
         if args.command == "keygen":
@@ -52,6 +55,10 @@ def main(argv=None):
             from gpu_platform_evidence import device_observation
 
             contract = device_observation
+        if args.profile == "checkpoint":
+            from gpu_platform_evidence import checkpoint_observation
+
+            contract = checkpoint_observation
         if args.command == "verify":
             bundle = json.loads(private_read(args.bundle, MAX_SPOOL + 1048576))
             result = contract.verify_bundle(
@@ -66,23 +73,40 @@ def main(argv=None):
                     config = NodeConfig(json.loads(private_read(args.config, 16384)))
                     identity = NodeIdentity.connect(config)
                     runtime = CrictlReader(args.crictl, args.endpoint)
-                    if args.profile == "device":
+                    if args.profile in {"device", "checkpoint"}:
                         from gpu_platform_agent.device_collector import collect as collect_devices
                         from gpu_platform_agent.gpu_inventory import NvidiaInventory
                         from gpu_platform_agent.podresources import PodResources
 
                         if not args.podresources_socket or not args.nvidia_smi:
                             parser.error(
-                                "device profile requires --podresources-socket --nvidia-smi"
+                                "device/checkpoint profile requires --podresources-socket --nvidia-smi"
                             )
                         with PodResources(args.podresources_socket) as resources:
-                            observation = collect_devices(
-                                binding,
-                                identity,
-                                runtime,
-                                resources,
-                                NvidiaInventory(args.nvidia_smi),
-                            )
+                            if args.profile == "checkpoint":
+                                from gpu_platform_agent.checkpoint_reader import CheckpointReader
+                                from gpu_platform_agent.device_checkpoint_collector import (
+                                    collect as collect_checkpoint,
+                                )
+
+                                if not args.device_checkpoint:
+                                    parser.error("checkpoint profile requires --device-checkpoint")
+                                observation = collect_checkpoint(
+                                    binding,
+                                    identity,
+                                    runtime,
+                                    resources,
+                                    NvidiaInventory(args.nvidia_smi),
+                                    CheckpointReader(args.device_checkpoint),
+                                )
+                            else:
+                                observation = collect_devices(
+                                    binding,
+                                    identity,
+                                    runtime,
+                                    resources,
+                                    NvidiaInventory(args.nvidia_smi),
+                                )
                     else:
                         observation = collect(binding, identity, runtime)
                     result = journal.append(observation)

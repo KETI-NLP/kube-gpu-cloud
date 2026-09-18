@@ -1,5 +1,7 @@
 # v0.44 — GPU 장치 관측과 원본 검증 계약
 
+후속 v0.45: [UID-bearing checkpoint 계약](device-checkpoint-contract.md)에서 Python/upstream Go checksum 비교와 실제 UID 대조를 구현했다. 아래 v0.44의 checksum 미검증 기록은 당시 이력이며, 실제 할당 경계·독립 fence는 계속 미완료다.
+
 2026-09-18, 기반 `6ffe9b6`. R-04c2b2b2 중 **현재 장치 관측·교차 대조**를 구현했다. 실제 할당 시작/반환 이벤트 journal은 아직 구현하지 않았다. [v0.43 런타임 계약](node-observer-contract.md)을 재사용하고 [검증 기록](../evidence/device-observer-2026-09-18.json)에 실제 조회와 시험 결과를 구분한다.
 
 ## 데이터 출처와 보장

@@ -1,4 +1,37 @@
-# 현재 상태 — v0.44 GPU 장치 관측·원본 교차 검증
+# 현재 상태 — v0.45 UID 기반 장치 checkpoint 검증
+
+2026-09-18. 기반 `496345b`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [현재 계약](device-checkpoint-contract.md) → [경계 이벤트 후속 설계](allocation-boundary-contract.md) → [검증 JSON](../evidence/device-checkpoint-2026-09-18.json)을 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 계속 진행하도록 요청했다.
+
+## 구현과 한계
+
+R-04c2b2b2의 checkpoint checksum·UID 매핑을 구현했다. strict Python decoder/Go hash 표현·중복/크기/형식 검사, local fd/stat 교체 방어, 전후 kubelet version/checkpoint·기존 device/CRI/GPU 대조, 별도 node-checkpoint domain과 CLI profile을 추가했다. device/checkpoint의 서명·head replay를 SampleContract로 공통화했다. 기존 runtime/device wire와 학습 checkpoint 수집기·schema031·OpenAPI·회계·Python lock은 유지했다.
+
+Go는 개발용 원본 비교기에만 쓰며 제품은 Python이다. Kubernetes1.35.5/apimachinery0.35.5/go-spew1.1.1의 수정 없는 원본 타입·checksum과32개 합성 벡터를 비교하고 CI 재현 경로를 추가했다. 프로필의 실제 kubelet 허용값은 v1.35.5+rke2r2다. 이 값/파일 checksum 호환 검증은 RKE2 바이너리 전체의 소스 attestation이 아니다.
+
+성공 상태 UIDAssociationObserved/CheckpointUIDCorrelated도 현재 자료들의 연관 관계이며 실제 할당 시작/반환 이벤트가 아니다. accounting_eligible/release_verified는 항상false다. checkpoint에 없는 경계 시각을 mtime·CRI·첫 관측으로 합성하지 않는다. 같은 GPU의 오래된 UID/다른 owner/불명확한 세대는 Unknown이다. AllocResp가 포함된 raw는 owner-only journal/export에만 보관한다. 기본 공개 serving gate는 계속 닫혀 있다.
+
+## 실측·검증·보존
+
+개발 호스트에서 Python 수집기·로컬 SQLite·Go 비교기/테스트를 실행했다. 실행 노드 workstation1과 spark-6bd6에서는 기존 device-plugin helper/socket/nc로 읽기만 수행했다. 최종 두 노드 각2관측·전후 checkpoint8건은 Python/Go checksum이 모두 일치했다. 양쪽 checkpoint에는 entry1개가 있었으며 해당 UID는 현재 node Pod 목록에 없었다. 대상 helper의 재시작/장치 할당 부재도 있어 네 관측 모두 Unknown이다. 운영자 연결·합성 group scope 진단이며 실제 serving allocation 수용이 아니다.
+
+원격 checkpoint는 bounded cat과 전후 raw 비교로 읽었다. 제품의 local fd/stat 교체 방어는 별도 fault 시험으로 검증했다. 최초 코드 통합 중 기존 학습 checkpoint_collector.py와 파일 이름이 겹쳐, 원본을 byte-for-byte 복원하고 새 모듈을 device_checkpoint_collector.py로 분리했다. 기존 학습 checkpoint 시험29개를 fresh process로 재검증했고, 이를 재사용하는 복원·보고26개도 별도 통과했다. 초기 fixture 등록/SA 이름 오류도 수정했다. 최종 고유 시험1,434개(기존1,340+신규94)가 모두 통과했다. 최초 회귀 중 학습 수집기의 수정 전 모듈을 이미 import한 프로세스에서 발생한 실패는 학습 checkpoint와 이를 재사용하는 보고 시험에 한정됐고, 원본 복원 후 두 모듈55개(29+26)를 fresh process로 전부 통과했다. 원래 실패 목록·재시험 중복을 구분해 집계했다. ruff/format305파일·mypy207소스·OpenAPI 불변·268요구/원본11hash/984링크·6wheel/242소스·proto 자료 일치, 45고정 파일·Python lock·18보존 DB 정지를 확인했다. 세부 집계는 [검증 JSON](../evidence/device-checkpoint-2026-09-18.json)을 따른다.
+
+2026-09-18 11:47:02.679971 UTC preflight: StoragePreparationRequired. workstation1 여유38,373,502,976bytes < 보수적 기준42,324,851,836bytes다. 실제 image 확장량은 미측정이며 cache 삭제/디스크 변경의 구체 답변은 아직 없다. 이번 클러스터 자원 변경·노드 설치·GPU 작업·image pull·cache 삭제·Credit 정산은0이다.
+
+로컬 증거는 `.local/serving-v045`, wheel은 `.local/wheels-v045`다. 비교용 Go 도구/모듈/cache는 이 개발 디렉터리에만 보관하며 시스템/노드에는 설치하지 않았다. 기존18 PostgreSQL DB는 시작/migrate하지 않았다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 종료/환급을 만들지 않았다. kubeconfig·개인키·실제 AllocResp는 Git에 저장하지 않는다.
+
+## 다음 연속 구현
+
+1. **R-04c2b2b2-event**: [경계 이벤트 계약](allocation-boundary-contract.md)에 맞춰 Python typed event/AllocationBoundarySource port·불변 raw store·내구 intent/effect receipt·chain/재전송/재개방을 구현한다. actual effect/response 유실·역순/중복/공백·boot 변경을 분리한다. 합성 fixture 검증이며 실제 source/정산을 열지 않는다.
+2. **R-04c2b2b3-source-review**: UID와 물리 device 접근권을 함께 통제할 수 있는 실제 이벤트 source/독립 fence를 조사하고, 정확한 경계·권한·기존 workload 영향·설치/rollback을 검토서로 만든다. device-plugin Allocate proxy는 Pod UID/release 이벤트가 없어 단독 대안이 아니다. node 변경 없이 수집 가능한 snapshot의 한계를 숨기지 않는다.
+3. **R-04c2b2b3-central**: 실제 source가 확정되면 raw/head/epoch/현재 신원/철회/freshness/ACK·독립 반환 witness를 중앙과 연결한다. v0.42 usage/release는 검증된 실제 경계만 발행한다. snapshot/서명만으로 launch/환급하지 않는다. key rotation·다세대 복구도 후속이다.
+4. 공간 준비 뒤 fresh preflight로 실제2GPU/900초 모델·rank·worker 손실/복구·반환을 수용한다. 임의 cache 삭제는 하지 않는다. invocation gateway/audience·withdrawal/drain·독립 deadline·운영 OIDC/HA·mandatory 보고/ETA·GPU/DDP 로그 gate를 유지한다.
+
+기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인은 다시 묻지 않는다. 새 privileged provider/kubelet 변경은 구체 설치 검토가 필요한 별도 범위다. 원본 문서 지시와 사용자의 실제 요청을 구분한다.
+
+---
+
+# v0.44 이력 — GPU 장치 관측·원본 교차 검증
 
 2026-09-18. 기반 `6ffe9b6`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [장치 관측 계약](device-observer-contract.md) → [검증 JSON](../evidence/device-observer-2026-09-18.json) → [전체 진척](development-progress.md)을 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 계속 진행하도록 요청했다.
 
