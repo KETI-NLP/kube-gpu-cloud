@@ -285,6 +285,9 @@ class Agents:
             "INSERT INTO control.agent_observations(agent_id,seq,command_id,body_hash,result) VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
             (agent["id"], seq, command_id, hashed, Jsonb(result)),
         )
+        from gpu_platform.adapters.postgres.execution_objects import ExecutionObjects
+
+        ExecutionObjects(self.c).record(agent, command, seq, result)
         ack = agent["ack_seq"]
         rows = self.c.execute(
             "SELECT seq FROM control.agent_observations WHERE agent_id=%s AND seq>%s ORDER BY seq LIMIT 1024",

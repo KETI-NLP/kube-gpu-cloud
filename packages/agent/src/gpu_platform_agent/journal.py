@@ -168,6 +168,8 @@ class Journal:
         }
         if state.get("group") is not None:
             result["group"] = state["group"]
+        if state.get("execution") is not None:
+            result["execution"] = state["execution"]
         body = {
             "schema_version": 1,
             "source_id": self.identity["source_id"],

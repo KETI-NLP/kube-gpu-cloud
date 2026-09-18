@@ -85,3 +85,8 @@ def register_access_cli(app, connection, emit):
     def probe(ctx: typer.Context, lease_id: str):
         with connection(ctx) as client:
             emit(client.probe_access_lease(lease_id))
+
+    @access.command("objects")
+    def objects(ctx: typer.Context, lease_id: str, attempt_id: str):
+        with connection(ctx) as client:
+            emit(client.access_objects(lease_id, attempt_id))

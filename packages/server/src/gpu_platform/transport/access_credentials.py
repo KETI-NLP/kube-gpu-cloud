@@ -59,7 +59,7 @@ def register_access_credentials(app, service, run, token, key, signer):
     async def sensitive_headers(request, call_next):
         response = await call_next(request)
         if request.url.path.startswith(
-            ("/api/v1/access-issuer", "/api/v1/access-probe")
+            ("/api/v1/access-issuer", "/api/v1/access-probe", "/api/v1/cluster-access-leases/")
         ) or request.url.path.endswith(":credential"):
             response.headers["Cache-Control"] = "no-store"
             response.headers["Pragma"] = "no-cache"

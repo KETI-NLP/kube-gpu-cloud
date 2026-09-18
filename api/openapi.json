@@ -2686,6 +2686,150 @@
         "title": "Evidence",
         "type": "object"
       },
+      "ExecutionObjectEvidence": {
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "cluster_uid": {
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "evidence_state": {
+            "enum": [
+              "Recorded",
+              "Unavailable"
+            ],
+            "title": "Evidence State",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExecutionObjectView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "lease_id": {
+            "format": "uuid",
+            "title": "Lease Id",
+            "type": "string"
+          },
+          "lease_revision": {
+            "title": "Lease Revision",
+            "type": "integer"
+          },
+          "live_observation": {
+            "const": false,
+            "title": "Live Observation",
+            "type": "boolean"
+          },
+          "namespace": {
+            "title": "Namespace",
+            "type": "string"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "principal_id": {
+            "format": "uuid",
+            "title": "Principal Id",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "workload_id": {
+            "format": "uuid",
+            "title": "Workload Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lease_id",
+          "lease_revision",
+          "attempt_id",
+          "workload_id",
+          "project_id",
+          "principal_id",
+          "source_id",
+          "cluster_uid",
+          "namespace",
+          "namespace_uid",
+          "evidence_state",
+          "live_observation",
+          "items"
+        ],
+        "title": "ExecutionObjectEvidence",
+        "type": "object"
+      },
+      "ExecutionObjectView": {
+        "properties": {
+          "command_hash": {
+            "title": "Command Hash",
+            "type": "string"
+          },
+          "command_id": {
+            "format": "uuid",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "job_uid": {
+            "format": "uuid",
+            "title": "Job Uid",
+            "type": "string"
+          },
+          "object_uid": {
+            "format": "uuid",
+            "title": "Object Uid",
+            "type": "string"
+          },
+          "observation_seq": {
+            "title": "Observation Seq",
+            "type": "integer"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "resource": {
+            "enum": [
+              "jobs",
+              "pods"
+            ],
+            "title": "Resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource",
+          "object_uid",
+          "job_uid",
+          "rank",
+          "observation_seq",
+          "received_at",
+          "command_id",
+          "command_hash"
+        ],
+        "title": "ExecutionObjectView",
+        "type": "object"
+      },
       "ExecutionProgress": {
         "additionalProperties": false,
         "properties": {
@@ -2737,6 +2881,44 @@
           "stage_complete"
         ],
         "title": "ExecutionProgress",
+        "type": "object"
+      },
+      "ExecutionReference": {
+        "additionalProperties": false,
+        "properties": {
+          "job_uid": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Uid"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "pod_uids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Pod Uids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "namespace_uid",
+          "job_uid",
+          "pod_uids"
+        ],
+        "title": "ExecutionReference",
         "type": "object"
       },
       "Grant": {
@@ -6526,6 +6708,16 @@
             "title": "Evidence",
             "type": "string"
           },
+          "execution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "group": {
             "anyOf": [
               {
@@ -9023,6 +9215,72 @@
           }
         },
         "summary": "Detail"
+      }
+    },
+    "/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/objects": {
+      "get": {
+        "operationId": "read_api_v1_cluster_access_leases__lease_id__attempts__attempt_id__objects_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lease_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lease Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "attempt_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Attempt Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionObjectEvidence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
       }
     },
     "/api/v1/cluster-access-leases/{lease_id}/events": {

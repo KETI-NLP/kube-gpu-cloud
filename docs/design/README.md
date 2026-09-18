@@ -1,9 +1,10 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.28
+# 공용 GPU 플랫폼 상세 설계 — v0.29
 
-2026-09-18. v4 실패를 보존하며 v5 실제 통합 수용을 완료했다. 최신 단계는 [v0.28 개발용 단기 발급자·권한 gate](access-issuer-contract.md)다. [v0.27 AccessLease 관리](access-lease-contract.md)를 유지하며 실제 Kubernetes gateway/kubeconfig 발급은 남아 있다. [v0.26 조사 연결](inventory-links-contract.md)을 보존한다. [v0.25 실제 중앙 CPU·Credit 검증](inventory-live-contract.md)을 보존한다. [v0.24 중앙 제어](inventory-control-contract.md)를 실제 scope에서 검증했다. [v0.23 수집기 만료·격리·보존](collector-retirement-contract.md)을 유지한다. v0.22 [실행 장애 경계](failure-boundaries-contract.md)와 v0.21 [연결 계약](rendezvous-contract.md)을 보존한다. 이전 단계는 [v0.20 checkpoint 보고·재개 진행률·계보 조회](checkpoint-reporting-contract.md)다. 앞선 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)을 보존한다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
+2026-09-18. v4 실패를 보존하며 v5 실제 통합 수용을 완료했다. 최신 단계는 [v0.29 실행 객체 신원·제한 조회 구성요소](execution-objects-contract.md)다. [v0.28 개발용 발급자](access-issuer-contract.md)는 그대로 probe 전용이다. [v0.27 AccessLease 관리](access-lease-contract.md)를 유지하며 실제 Kubernetes gateway/kubeconfig 발급은 남아 있다. [v0.26 조사 연결](inventory-links-contract.md)을 보존한다. [v0.25 실제 중앙 CPU·Credit 검증](inventory-live-contract.md)을 보존한다. [v0.24 중앙 제어](inventory-control-contract.md)를 실제 scope에서 검증했다. [v0.23 수집기 만료·격리·보존](collector-retirement-contract.md)을 유지한다. v0.22 [실행 장애 경계](failure-boundaries-contract.md)와 v0.21 [연결 계약](rendezvous-contract.md)을 보존한다. 이전 단계는 [v0.20 checkpoint 보고·재개 진행률·계보 조회](checkpoint-reporting-contract.md)다. 앞선 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)을 보존한다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.29 실행 객체 신원](execution-objects-contract.md) | CPU/GPU/DDP UID 증거·owner/project 인가·API/CLI·내부 제한 투영 |
 | [v0.28 개발용 발급자](access-issuer-contract.md) | 단기 probe bearer·현재 권한·DB/외부 epoch·키 회전·API/CLI |
 | [v0.27 AccessLease 관리](access-lease-contract.md) | 대상 pin·승인/갱신/회수·현재 권한·만료·API/CLI·발급 경계 |
 | [v0.26 조사 참고 연결](inventory-links-contract.md) | 불변 scope/attempt context·양방향 조회·현재 상태/당시 증거 분리·회계 불변 |

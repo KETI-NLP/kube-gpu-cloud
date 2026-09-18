@@ -92,6 +92,7 @@ def test_gpu_pipeline_and_raw_accounting(h, gpu, submit, outcome):
         container = api.job["spec"]["template"]["spec"]["containers"][0]
         assert container["resources"]["limits"]["nvidia.com/gpu"] == "1"
         assert "torch.cuda.synchronize" in container["command"][-1]
+        assert query(h, "SELECT count(*) AS n FROM control.execution_objects")[0]["n"] == 2
         usage = h.service.usage(h.token, UUID(h.project))
         assert usage["reserved_gpu_units"] == 1
         if outcome == "Cancelled":

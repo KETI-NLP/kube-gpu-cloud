@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.29 / R-07b2 execution identity and private restricted reader",
+  "date_local": "2026-09-18",
+  "base_commit": "658cbd31549164aabd02a14a9f9ab8672442ff55",
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "python": "3.12.10",
+    "execution_cluster": "not contacted; last live journey v0.25"
+  },
+  "validation_scope": {
+    "postgresql": "ephemeral test databases",
+    "kubernetes": "fixtures",
+    "http_cli": "real loopback API/client/CLI, restart and revocation",
+    "cluster_requests": 0,
+    "cpu_jobs": 0,
+    "gpu_jobs": 0,
+    "cluster_installs": 0,
+    "new_persistent_databases": 0,
+    "historical_databases_opened": 0
+  },
+  "semantics": {
+    "schema": 24,
+    "runtimes": [
+      "cpu-smoke",
+      "gpu-smoke",
+      "fixed-two-rank-ddp"
+    ],
+    "append_only_execution_uids": true,
+    "command_observation_ack_bound": true,
+    "label_or_name_ownership_inference": false,
+    "historical_auto_backfill": false,
+    "current_approved_lease_owner_required": true,
+    "project_observer_requires_explicit_approval": true,
+    "proof_is_live_object_presence": false,
+    "read_only_api_uses_product_login": true,
+    "probe_audience_reused_for_cluster": false,
+    "cluster_access_capability": false,
+    "restricted_reader": "private injected-port component; no network transport or public gateway",
+    "reader_rechecks_current_authority_after_upstream": true,
+    "quota_credit_inventory_mutations_from_read_paths": false,
+    "new_agent_old_server_rolling_compatibility": false
+  },
+  "tests": {
+    "new_object_cases": 35,
+    "new_schema023_upgrade_case": 1,
+    "initial_targeted": {
+      "passed": 82,
+      "warnings": 2,
+      "seconds": 118.68
+    },
+    "related": {
+      "passed": 120,
+      "warnings": 2,
+      "seconds": 238.79
+    },
+    "full_suite": {
+      "passed": 651,
+      "warnings": 2,
+      "seconds": 1076.07
+    },
+    "subsets_overlap_full_suite": true,
+    "source_and_test_hashes_unchanged_during_full_suite": true,
+    "ddp_invariance": {
+      "reserved_gpu_units": 2,
+      "hold_microcredits": 180000,
+      "balance_ledger_intervals_and_scope_unchanged": true
+    },
+    "coverage": [
+      "CPU/GPU/DDP journal UID evidence and immutable index",
+      "observation conflict rolls back ACK and evidence; ACK gaps hidden",
+      "owner-only and explicit project delegation; unavailable evidence",
+      "principal/membership/agent/approver/source/namespace/expiry/revoke checks",
+      "UID replacement, wrong controller, namespace mismatch, duplicate objects",
+      "sensitive field projection; malformed types/counters and cursor/size limits",
+      "upstream error masking and revocation discards response buffer",
+      "real loopback client/CLI, API restart and revoke",
+      "schema023 and earlier populated history survives schema024 with no UID backfill"
+    ]
+  },
+  "checks": {
+    "ruff_formatted_files": 199,
+    "mypy_sources": 144,
+    "openapi_snapshot": "current",
+    "handoff_hashes": 11,
+    "requirement_rows": 268,
+    "immutable_files": 37,
+    "wheels": 6,
+    "matching_wheel_source_sql_items": 168,
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "22c19124a8cd9691fbea1bb1a1fe7d911dd01f08b6316eff443aaecd551e7775",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "df6c4aadea0e74e39e8c861578921bdf5f8b7468dededa85a103fb2ece9539fe",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "f1fcd783a19c7621f74e2b06cb06125ae7758339e5fdee3672297e12603b7260",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "08988e218b7ae24c39b4633ec20be146dd96ecd85547737882d6ec06168f2cf5",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "207ea9a9cedaf03570ed5659ce1b5091a0abdab75c8ea1d6770c14a07c12a38a",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "3ff17a2cb4fab7cb4855b350d871a99ab684dc9c52a2fae8fb2132ea660f4d8a"
+    },
+    "old_api_paths_unchanged": true,
+    "changed_old_schemas": [
+      "Result"
+    ],
+    "schema_change": "Result adds optional execution field, no other existing schema changes",
+    "added_paths": 1,
+    "added_schemas": 3,
+    "schema024_in_wheel": true,
+    "historical_database_status": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3
+    }
+  },
+  "remaining_gates": [
+    "fixed TLS upstream transport and dedicated least-privilege identity",
+    "provider activation proof and separate cluster audience / Provisioning / Active",
+    "credential-free kubeconfig and CLI exec authentication",
+    "real multi-user cluster isolation / revoke SLO and watch/log acceptance",
+    "OIDC, production keys, external restore anchor, HA and load",
+    "general training / inference / preemption and independent fencing/deadline"
+  ],
+  "private_artifacts": ".local/execution-objects-v029"
+}

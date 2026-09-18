@@ -22,6 +22,7 @@ from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
 from gpu_platform.transport.checkpoints import register_checkpoints
 from gpu_platform.transport.credits import register_credits
+from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.recovery import register_recovery
@@ -50,6 +51,7 @@ CAPABILITIES = {
     "multi_node_training": False,
     "serving": False,
     "cluster_access": False,
+    "execution_object_evidence": "experimental-journal-uid-v1",
     "access_lease_management": "experimental-metadata-v1",
     "quota_admission": True,
     "allocation_accounting": True,
@@ -390,6 +392,7 @@ def create_app(
     register_inventory(app, service, run, token, key)
     register_access_leases(app, service, run, token, key)
     register_access_credentials(app, service, run, token, key, access_signer)
+    register_execution_objects(app, service, run, token)
     register_agents(app, service, run, token, key)
     register_credits(app, service, run, token, key, encode_cursor, decode_cursor, validate_spec)
     return app

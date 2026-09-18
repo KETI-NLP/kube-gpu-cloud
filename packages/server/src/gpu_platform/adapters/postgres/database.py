@@ -20,6 +20,7 @@ from gpu_platform.adapters.postgres.credit_execution import CreditExecution
 from gpu_platform.adapters.postgres.credit_management import CreditManagement
 from gpu_platform.adapters.postgres.credit_periods import CreditPeriods
 from gpu_platform.adapters.postgres.credits import Credits
+from gpu_platform.adapters.postgres.execution_objects import ExecutionObjects
 from gpu_platform.adapters.postgres.identity import Identity
 from gpu_platform.adapters.postgres.inventory import Inventory
 from gpu_platform.adapters.postgres.inventory_links import InventoryLinks
@@ -78,6 +79,7 @@ class PgUnitOfWork:
         self.identity = Identity(self.conn)
         self.access_leases = AccessLeases(self.conn)
         self.access_credentials = AccessCredentials(self.conn)
+        self.execution_objects = ExecutionObjects(self.conn)
         self.workloads = Workloads(self.conn)
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)

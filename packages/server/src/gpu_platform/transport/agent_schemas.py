@@ -62,7 +62,14 @@ class Allocation(Input):
     ended_at: AwareDatetime | None
 
 
+class ExecutionReference(Input):
+    namespace_uid: UUID
+    job_uid: UUID | None
+    pod_uids: list[UUID] = Field(max_length=128)
+
+
 class Result(Input):
+    execution: ExecutionReference | None = None
     group: GroupReference | None = None
     applied_generation: int = Field(strict=True, ge=1, le=2**63 - 1)
     desired: Literal["Run", "Cancel"]

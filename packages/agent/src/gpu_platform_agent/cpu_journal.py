@@ -46,6 +46,12 @@ class CpuJournal(Journal):
 
         if isinstance(self.jobs, DdpJobs):
             state["group"] = self.jobs.reference(state)
+        else:
+            state["execution"] = {
+                "namespace_uid": self.jobs.config["namespace_uid"],
+                "job_uid": state.get("job_uid"),
+                "pod_uids": state.get("pod_uids", []),
+            }
         return super()._emit(command_id, state)
 
     def store_state(self, attempt, command_id, state):

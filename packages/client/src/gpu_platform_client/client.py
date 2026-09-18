@@ -481,3 +481,8 @@ class Client:
         # Never persist or print the issued bearer; only return the verified grant.
         issued = self.issue_access_credential(lease_id)
         return self.probe_access(issued["token"])
+
+    def access_objects(self, lease_id, attempt_id):
+        return self.request(
+            "GET", f"/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/objects"
+        )

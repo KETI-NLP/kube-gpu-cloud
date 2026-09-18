@@ -1,6 +1,24 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.28. 기반7f234d9. [발급자 계약](access-issuer-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.29. 기반658cbd3. [실행 객체 계약](execution-objects-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.29 실행 객체 신원·제한 조회 구성요소
+
+schema024는 agent의 불변 command/observation에 연결된 Job/Pod UID 증거를 append-only로 저장한다. CPU/GPU optional execution 필드와 기존 DDP group을 사용하며 관측·UID 기록·ACK를 한 트랜잭션으로 처리한다. 이름/label/수동 inventory context 연결로 과거 소유권을 추측하지 않는다. 연속 ACK가 확인된 UID만 반환하고 scope/Job/Pod 충돌 시 기존 기록과 ACK를 보존한다.
+
+새 제품 로그인 API/client/CLI는 현재 승인된 lease owner만 사용한다. workload-observer의 본인 작업과 명시 project-observer의 project 작업을 구분한다. 현재 principal/membership/agent/승인자·대상 pin/TTL을 검사하며 관리자 대리 사용, 타인 lease/attempt, query/Impersonate 확대를 거절한다. 응답은 중앙 증거 metadata이며 live_observation=false다.
+
+내부 RestrictedObjectReader는 고정 binding·get(path) port로만 Job/Pod snapshot을 소비한다. UID/controller·namespace/cluster pin을 확인하고 민감 필드를 제거하며 순서 누락/UID 교체/부정 응답/continue·크기 초과를 거절한다. I/O 이후 권한을 다시 확인하여 조회 중 revoke된 buffer를 반환하지 않는다. 실제 network transport·최소권한 SA/TLS·provider 활성화는 아직 없으므로 public gateway나 실제 cluster 수용으로 계산하지 않는다.
+
+최종 관련120개가238.79초, 전체651개가1076.07초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 객체 검사35개와 schema023→024 조합1개를 추가했다. 겹치는 시험을 합산하지 않는다. ruff199파일/mypy144source/OpenAPI,6wheel/168source·SQL 일치,37고정파일/원본11hash/268요구 보존을 확인했다.
+
+실제 loopback HTTP/CLI objects 조회→API 재시작→동일 증거→회수 후403을 확인했다. CPU/GPU fixture의 UID 기록과 실행 중 DDP fixture의4개 객체·2rank를 검사했다. DDP GPU2/180,000μC hold·잔액/원장/구간·scope는 읽기 전후 불변이다. schema023까지의 기존 lease/event·scope/link/report/checkpoint 이력을 임시 DB에서024로 업그레이드해 보존했고 UID를 자동 backfill하지 않았다.
+
+초기 관련82개는118.68초에 통과했고 최종 관련 묶음에는 추가 HTTP/CLI·부정 투영·GPU/DDP 검증을 포함했다. 전체 회귀 동안 source/test hash를 고정했다. 기존 API paths는 유지하고 endpoint1개/schema3개를 추가했다. 기존 Result schema에 optional execution만 추가했으며 server/migration을 agent보다 먼저 갱신해야 한다.
+
+개발 호스트 san-Precision-5820-Tower/Python3.12.10. 원격 cluster 호출/실제 CPU·GPU Job/설치/새 영속 DB는0이다. 보존11DB는 pg_ctl status exit3이며 열거나 migrate하지 않았다. 이전 Unknown·열린 회계·실패producer 이력을 보존한다. 원시 로그·패키지/보존 검사는 `.local/execution-objects-v029`, 공유 요약은 [검증 JSON](../evidence/execution-objects-2026-09-18.json)이다.
+
+다음은 R-07b2의 전용 network transport/provider 활성화·별도 cluster audience와 Active gate다. 이어 제한 kubeconfig/exec auth, 실제 두 사용자 격리/회수와 watch/log를 검증한다. probe audience와 cluster_access=false는 그대로이며 OIDC/운영 TLS·키/외부 restore anchor·일반 학습/추론은 남아 있다.
 
 ## v0.28 개발용 단기 발급자·현재 권한 gate
 

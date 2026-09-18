@@ -739,6 +739,14 @@ def test_managed_ddp_quarantine_and_review_preserve_live_credit(h, ddp, submit):
         lease = lease_create(h, m).json()
         approved = lease_change(h, lease, "approve").json()
         assert approved["state"] == "Approved"
+        objects = h.client.get(
+            f"/api/v1/cluster-access-leases/{approved['id']}/attempts/{attempt}/objects",
+            headers=h.headers,
+        )
+        assert objects.status_code == 200, objects.text
+        assert len(objects.json()["items"]) == 4
+        assert {e["rank"] for e in objects.json()["items"]} == {0, 1}
+        assert unchanged(h) == before
         from secrets import token_bytes
 
         from gpu_platform.adapters.access_signer import AUDIENCE, LocalAccessSigner
