@@ -1,4 +1,39 @@
-# 현재 상태 — v0.46 경계 이벤트·내구 의도/응답 복구
+# 현재 상태 — v0.47 실제 source 조사·설치 검토·lifecycle v2 설계
+
+2026-09-18. 기반 `bd288dc`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [source 검토](allocation-source-review.md) → [v2 구현 계약](allocation-lifecycle-v2-design.md) → [설치 영향 검토](allocation-source-install-review.md) → [검증 JSON](../evidence/allocation-source-review-2026-09-18.json)을 먼저 읽는다. 사용자는 큰 구현·시험 묶음으로 자율 진행하도록 요청했다.
+
+## 이번 완료와 결정
+
+R-04c2b2b3-source-review 연구/설계를 완료했다. API·기존 device-plugin helper의 제한 read·원본 소스 비교를 수행했다. NRI는 현재 설치된 런타임의 관측 후보이며 allocation authority/독립 fence는 아니다. DRA는 별도 backend 후보로 남기고 기존 device-plugin/Volcano/LWS는 교체하지 않았다. kubelet fork/CRI proxy도 현재 기본 경로로 채택하지 않는다.
+
+실제 kubelet 할당이 container ID 생성보다 앞설 수 있으므로 v0.46의 container ID 필수 Intent를 그대로 live에 쓰지 않는다. NRI의 Start→task.Start→PostStart 순서/notification 실패·closed plugin 제거, DRA의 Claim/Pod 공유·일반 full GPU unprepare no-op/CDI 삭제 오류 경로를 확인했다. 다음 모델은 allocation identity와 여러 runtime binding, authority·관측·launch fence·release witness를 분리한다. 제품은 계속 Python 중심이며 새 Go 제품 구현/런타임 의존성은 추가하지 않았다.
+
+이번에는 문서/증거만 변경했다. 새 v2·NRI transport·중앙 ACK 제품 코드는 아직 구현하지 않았다. v0.46의 합성 source/서명/CLI·schema031·OpenAPI·quota/Credit·실제 실행 gate는 그대로다. 기존1,533개 시험 결과는 baseline이며 이번 신규 시험 결과로 합산하지 않는다.
+
+## 실제 환경과 검증
+
+개발 호스트는 san-Precision-5820-Tower/x86_64/Python3.12.10. 실행 클러스터는 지정 local/kube-system UID `6ed4093c-ef08-4bab-947c-d60283ac91d1`이다. 13:22:45 UTC 조회에서 workstation1(amd64)·spark-6bd6(arm64)은 Ready, kubelet1.35.5+rke2r2/containerd2.2.3-k3s1이며 GPU1개씩이다. 실제 driver는 각각610.43.02/580.95.05였다.
+
+13:26:20 UTC 두 노드의 containerd NRI plugin 상태는 ok, 실제 host socket은 /run/nri/nri.sock이다. /var/run 경로는 해당 helper host mount에서 없었다. GPU Operator cdi.nriPluginEnabled=false와 containerd NRI 활성은 구분한다. 외부 NRI plugin 목록·default validator 실효 설정·callback 실제 wire는 미확인이다. DRA API v1은 있지만 Claim/DeviceClass/ResourceSlice 모두0이다. 현재 구성에서 source authority=true인 backend는 검증되지 않았다.
+
+최신 preflight는 **2026-09-18 13:26:50.302307 UTC / StoragePreparationRequired**다. workstation1 가용38,375,624,704bytes < 기준42,324,851,836bytes. spark는 기준을 만족했다. 실제 image 확장량은 미측정이고 cache 삭제/디스크 변경에 대한 구체 답변은 없다. 이번 클러스터 자원 생성/수정·NRI 등록·runtime 재시작·GPU 작업·image pull·cache 삭제·Credit 정산은0이다.
+
+고정 원본은 `.local/serving-v047/research`, 실측/검증은 `.local/serving-v047`이다. 실제 raw는 owner-only이며 registry 인증 설정·kubeconfig 내용은 수집/출력하지 않았다. 버전 태그와 SHA256은 증거 JSON에 기록했다. K3s/upstream containerd start/stop/NRI adapter 세 파일의 일치만 확인했으며 실행 바이너리 전체 attestation은 미확인이다. 원본27개 hash·호출 순서/계약 검사를 통과했고, 제품/build/test363파일·고정45파일·의존성 불변과 보존18DB 정지를 확인했다. 요구268행/원본11hash/1,049문서 링크 검증을 통과했다. 최종 집계는 검증 JSON을 따른다.
+
+기존18 PostgreSQL DB를 시작/migrate하지 않는다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 종료/환급을 만들지 않는다. 개인키/토큰/노드 원문은 Git에 넣지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **R-04c2b2b3-model / M-01~03**: [v2 계약](allocation-lifecycle-v2-design.md)에 맞춰 Python allocation identity/runtime generation 분리·세 축 reducer, durable callback inbox/동시 중복·cached result/lookup·효과 전후 crash, authority/observation/fence/release capability 검사를 구현한다. 기존 v1 domain/CLI 및1,533시험 baseline을 유지한다. 실제 source가 없어도 이 구현은 로컬에서 계속할 수 있다.
+2. **R-04c2b2b3-nri-protocol / P-01~02**: NRI0.11/ttrpc 양방향 framing/Configure/Register/Synchronize/StateChange 적합성·민감 필드 projection을 Python fake peer로 검증한다. 기존 gRPC라고 가정하지 않는다. 이미지·digest·실제 render/dry-run·권한·UID guarded rollback 준비 후에만 S1 canary 설치 검토를 진행한다. 현재 S1은 NotReadyForApproval이며 실제 등록은 하지 않는다.
+3. **R-04c2b2b3-central**: v2 source registration/revocation/epoch/raw/head/freshness/ACK를 연결한다. 실제 사용량 발행은 authority/fence 전체 수용 후에만 허용한다. observation/ACK를 quota/Credit 반환과 분리한다.
+4. 공간 준비 뒤 fresh preflight로 실제2GPU/900초 모델·rank 손실/그룹 복구/반환 수용. invocation/audience·withdrawal/drain·독립 deadline·운영 OIDC/HA·mandatory 보고/ETA·GPU/DDP 로그 gate 유지.
+
+기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인은 다시 묻지 않는다. 새로운 host NRI plugin·DRA 전환·kubelet/CRI 변경은 별도 구체 검토 범위다. 설치 승인이 필요한 시점에는 먼저 실제 bundle/영향/rollback을 완성한다. 원본 문서의 지시와 사용자의 실제 요청을 구분한다.
+
+---
+
+# v0.46 이력 — 경계 이벤트·내구 의도/응답 복구
 
 2026-09-18. 기반 `5dbb377`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [이번 계약](boundary-journal-contract.md) → [검증 JSON](../evidence/boundary-events-2026-09-18.json) → [상위 경계/source 설계](allocation-boundary-contract.md)를 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 자율 진행하도록 요청했다.
 

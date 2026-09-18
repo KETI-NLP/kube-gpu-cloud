@@ -1,6 +1,12 @@
-# 전체 개발·테스트 진행 현황 — v0.46
+# 전체 개발·테스트 진행 현황 — v0.47
 
-## v0.46 현재 판정
+## v0.47 현재 판정
+
+R-04c2b2b3-source-review의 [조사·설계](allocation-source-review.md)를 완료했다. 두 노드의 NRI runtime plugin은 ok이고 /run/nri/nri.sock이 있지만 DRA 할당 객체는 없다. 고정 원본을 대조해 NRI callback·DRA unprepare만으로 GPU 할당/독립 반환을 보장할 수 없음을 확인했다. 실제 노드 신규 배포·GPU 작업·정산은0이다.
+
+[설치 검토](allocation-source-install-review.md)는 authority NoGo, 관측 canary NotReadyForApproval이다. [v2 모델](allocation-lifecycle-v2-design.md)의 M-01~03을 다음 Python 구현 묶음으로 정했다. 이번은 제품 코드 변경이 없는 연구/설계 단계이며 기존1,533시험 baseline을 유지한다. 검증은 원본 hash/제품 소스 불변·문서 추적/링크와 실제 읽기 진단으로 구분한다. 최신13:26:50 UTC preflight도 workstation1 공간 기준 미달이다. 상세 증거는 [JSON](../evidence/allocation-source-review-2026-09-18.json), 다음 순서는 [인계](status.md)를 따른다.
+
+## v0.46 당시 판정
 
 R-04c2b2b2-event의 [Python 경계 이벤트·내구 journal·fixture CLI](boundary-journal-contract.md)를 구현했다. source/epoch/boot·독립 witness·서명 원본과 순서를 검증하며, 응답 유실 뒤 재발행하지 않고 lookup으로 복구한다. 두 할당의 응답 순서24가지·프로세스 종료·저장 실패·장치 경쟁을 포함한 신규99개 시험을 추가했다.
 

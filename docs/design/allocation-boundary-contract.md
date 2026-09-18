@@ -2,6 +2,8 @@
 
 2026-09-18. [v0.45 UID 매핑](device-checkpoint-contract.md)의 후속 설계다. v0.46에서 [합성 event/authority port·내구 journal·CLI](boundary-journal-contract.md)를 구현했다. **실제 이벤트 수집기·provider 배포·중앙 발행은 아직 구현하지 않았다.** 기존 snapshot·서명 source를 이 계약의 완료로 취급하지 않는다.
 
+v0.47에서 [실제 source 조사](allocation-source-review.md)와 [설치 영향 검토](allocation-source-install-review.md)를 완료했다. container ID 선행·callback/세대 문제는 [v2 설계](allocation-lifecycle-v2-design.md)로 보완하며 실제 authority 설치/수용은 계속 미완료다.
+
 ## 출처 판단과 결정
 
 현재 PodResources에는 UID/경계 시각이 없고 device checkpoint에는 UID가 있지만 경계 시각이 없다. 실제 checkpoint에 현재 API Pod 목록에서 찾을 수 없는 UID가 남아 있었다. mtime·첫 관측·CRI 시작/종료·NVIDIA 프로세스 소실로 할당 시간을 역산하지 않는다.
@@ -50,7 +52,7 @@ source는 읽기 관측자보다 큰 권한이 필요할 수 있으므로 별도
 ## 다음 구현 티켓·검증 기준
 
 1. **R-04c2b2b2-event (v0.46 합성 기반 구현)**: Python typed event/authority port·불변 raw store·내구 intent/receipt·연속 chain/재전송 journal. 합성 fixture임을 표시하고 public serving/실제 usage 발행을 열지 않는다. 중복/역순/공백/재부팅/시계 역행/응답 유실·capacity 경쟁에서 Unknown/hold가 보존되어야 한다.
-2. **R-04c2b2b3-source-review**: 현재 RKE2/NVIDIA 환경의 지원 가능한 UID-bearing authority와 독립 fence 경로를 조사한다. 정확한 효과 시점·raw API·권한·기존 workload 영향·설치/rollback을 구체화한다. 부적합하면 capability=false로 남기며 snapshot을 대용하지 않는다.
+2. **R-04c2b2b3-source-review (v0.47 조사·설계 완료)**: 현재 RKE2/NVIDIA 환경의 지원 가능한 UID-bearing authority와 독립 fence 경로를 조사한다. 정확한 효과 시점·raw API·권한·기존 workload 영향·설치/rollback을 구체화한다. 부적합하면 capability=false로 남기며 snapshot을 대용하지 않는다.
 3. **R-04c2b2b3-central**: raw/head/epoch/revocation/freshness/ACK·독립 witness를 중앙에 연결한다. source 단절·철회·늦은 이벤트·한 rank 누락·기록 변조에서 정산/신규 실행이 안전하게 보류되는지 검증한다.
 4. **R-04b-GPU/R-04c3**: 공간 준비 후 실제 모델·다노드 복구·독립 deadline/fence·권한·Credit까지 한 여정을 검증한다. 합성 event replay를 물리 수용 실적으로 계산하지 않는다.
 

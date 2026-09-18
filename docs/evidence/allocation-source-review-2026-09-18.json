@@ -1,0 +1,456 @@
+{
+  "version": "0.47",
+  "ticket": "R-04c2b2b3-source-review",
+  "recorded_at_utc": "2026-09-18T13:34:35.606804+00:00",
+  "base_commit": "bd288dc211cf23b2b4591bdf00a22c60c827c72d",
+  "review_status": "research_and_design_complete",
+  "product_implementation_added": false,
+  "real_allocation_authority_accepted": false,
+  "review_decision": {
+    "nri": "observation candidate; no allocation/fence authority",
+    "dra": "optional future backend; no current migration",
+    "kubelet_fork": "not selected as initial default",
+    "cri_proxy": "not selected as initial default",
+    "installation": "authority NoGo; NRI observation canary NotReadyForApproval"
+  },
+  "development_host": {
+    "hostname": "san-Precision-5820-Tower",
+    "architecture": "x86_64",
+    "python": "3.12.10"
+  },
+  "live": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "api_observed_at_utc": "2026-09-18T13:22:45.772101+00:00",
+    "node_config_observed_at_utc": "2026-09-18T13:23:55.270990+00:00",
+    "runtime_plugin_observed_at_utc": "2026-09-18T13:26:20.486438+00:00",
+    "nodes": [
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "ready": "True",
+        "architecture": "arm64",
+        "kubelet_version": "v1.35.5+rke2r2",
+        "runtime_version": "containerd://2.2.3-k3s1",
+        "gpu_capacity": "1",
+        "gpu_allocatable": "1",
+        "nvidia_query": "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab, NVIDIA GB10, 580.95.05, Disabled, [Requested functionality has been deprecated]",
+        "nri_plugin_status": "ok",
+        "socket_template_presence": [
+          "absent /host/var/run/nri/nri.sock",
+          "socket /host/run/nri/nri.sock",
+          "absent /host/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.tmpl",
+          "absent /host/var/lib/rancher/rke2/agent/etc/containerd/config.toml.tmpl"
+        ],
+        "selected_containerd_config": [
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc]",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]",
+          "  SystemdCgroup = true",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runhcs-wcow-process]",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia']",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia'.options]",
+          "  BinaryName = \"/usr/local/nvidia/toolkit/nvidia-container-runtime\"",
+          "  SystemdCgroup = true",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia-cdi']",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia-cdi'.options]",
+          "  BinaryName = \"/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi\"",
+          "  SystemdCgroup = true"
+        ]
+      },
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "ready": "True",
+        "architecture": "amd64",
+        "kubelet_version": "v1.35.5+rke2r2",
+        "runtime_version": "containerd://2.2.3-k3s1",
+        "gpu_capacity": "1",
+        "gpu_allocatable": "1",
+        "nvidia_query": "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789, NVIDIA TITAN RTX, 610.43.02, Disabled, [Requested functionality has been deprecated]",
+        "nri_plugin_status": "ok",
+        "socket_template_presence": [
+          "absent /host/var/run/nri/nri.sock",
+          "socket /host/run/nri/nri.sock",
+          "absent /host/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.tmpl",
+          "absent /host/var/lib/rancher/rke2/agent/etc/containerd/config.toml.tmpl"
+        ],
+        "selected_containerd_config": [
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc]",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runc.options]",
+          "  SystemdCgroup = true",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runhcs-wcow-process]",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia']",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia'.options]",
+          "  BinaryName = \"/usr/local/nvidia/toolkit/nvidia-container-runtime\"",
+          "  SystemdCgroup = true",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia-cdi']",
+          "[plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.'nvidia-cdi'.options]",
+          "  BinaryName = \"/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi\"",
+          "  SystemdCgroup = true"
+        ]
+      }
+    ],
+    "operator_related_image_version": "v26.3.2",
+    "device_plugin_version": "v0.19.2",
+    "container_toolkit_version": "v1.19.1",
+    "cluster_policy": {
+      "device_plugin_enabled": true,
+      "cdi_enabled": true,
+      "cdi_default": false,
+      "nvidia_nri_plugin_enabled": false
+    },
+    "dra_api_versions": [
+      {
+        "groupVersion": "resource.k8s.io/v1",
+        "version": "v1"
+      }
+    ],
+    "dra_objects": {
+      "resourceclaims": 0,
+      "deviceclasses": [],
+      "resourceslices": []
+    },
+    "nri_plugin_registered_by_this_task": false,
+    "full_containerd_config_collected": false,
+    "runtime_binary_build_attested": false
+  },
+  "preflight": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "state": "Blocked",
+    "gpu_jobs_started": 0,
+    "accepted": false,
+    "created": [],
+    "reasons": [
+      "StoragePreparationRequired"
+    ]
+  },
+  "findings": [
+    {
+      "id": "SRC-01",
+      "finding": "Allocation intent cannot require a pre-existing container ID on every live path. Kubelet config preparation precedes runtime CreateContainer.",
+      "design_change": "Separate AllocationIdentity and immutable RuntimeBinding generations."
+    },
+    {
+      "id": "SRC-02",
+      "finding": "NRI Start precedes task.Start; PostStart failures do not negate the start; closed plugins are removed.",
+      "design_change": "Record lifecycle observations without manufacturing allocation boundaries or complete replay."
+    },
+    {
+      "id": "SRC-03",
+      "finding": "NRI 0.11 has required-plugin checks in the default ContainerAdjustment validator, but this is not proof of ongoing deadline enforcement or physical release.",
+      "design_change": "Keep launch/fence capability separate; effective configuration and Start retry coverage must be verified."
+    },
+    {
+      "id": "SRC-04",
+      "finding": "DRA v1 requests identify ResourceClaim; multiple Pod references can postpone unprepare.",
+      "design_change": "Explicit Claim-to-Pod/attempt mapping; initial profile rejects shared claims."
+    },
+    {
+      "id": "SRC-05",
+      "finding": "NVIDIA 0.4.1 regular full-GPU unprepare has a device no-op path; CDI deletion errors can be logged while checkpoint removal proceeds.",
+      "design_change": "Require independent consumer/fence evidence; do not convert Unprepare success to physical release."
+    },
+    {
+      "id": "SRC-06",
+      "finding": "Source-generated callbacks may be retried by kubelet, unlike blindly reapplying a lost-response operation.",
+      "design_change": "Durable callback inbox, canonical request identity, cached result, generation checks and source-specific reconciliation."
+    }
+  ],
+  "unknowns": [
+    "DRAExtendedResource effective feature gate",
+    "external NRI plugin inventory and effective default validator configuration",
+    "actual NRI callback wire/filled timestamp fields",
+    "NRI socket owner/mode and proposed non-root access feasibility",
+    "TITAN RTX/GB10 DRA feature-level qualification",
+    "source/witness operational identity and privileged host bypass coverage",
+    "canary image digests and rendered object/permission diff",
+    "existing workload maintenance ownership and full impact inventory",
+    "physical GPU allocation timestamps/fence and independent deadline acceptance"
+  ],
+  "canary_plan": {
+    "status": "NotReadyForApproval",
+    "first_node": "workstation1",
+    "planned_max_top_level_objects": 10,
+    "rendered_manifest_available": false,
+    "images_pinned": false,
+    "gpu_request": 0,
+    "cpu_job_deadline_seconds": 300,
+    "mutations_performed": 0
+  },
+  "validation": {
+    "base_commit": "bd288dc211cf23b2b4591bdf00a22c60c827c72d",
+    "unchanged_product_build_test_files": 363,
+    "unchanged_fixed_files": 45,
+    "verified_source_downloads": 27,
+    "unavailable_initial_source_paths": 2,
+    "matching_k3s_upstream_files": 3,
+    "source_contract_assertions": "passed",
+    "live_identity_inventory_assertions": "passed",
+    "historical_databases_stopped": 18,
+    "baseline_tests": 1533,
+    "baseline_test_rerun": false,
+    "product_changes": 0,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1049,
+      "fences": "balanced"
+    },
+    "validation_kind": "read-only live diagnostics, source/hash/identity checks, documentation validation; no product test rerun"
+  },
+  "preserved_unknown": {
+    "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+    "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+    "settled": false
+  },
+  "actions": {
+    "cluster_resource_mutations": 0,
+    "nri_registrations": 0,
+    "node_config_changes": 0,
+    "runtime_restarts": 0,
+    "gpu_jobs": 0,
+    "model_inference_requests": 0,
+    "image_pulls": 0,
+    "node_cache_deletions": 0,
+    "credit_settlements": 0
+  },
+  "next_implementation": [
+    "R-04c2b2b3-model: M-01/M-02/M-03 allocation/runtime generations, callback inbox, capability verification",
+    "R-04c2b2b3-nri-protocol: Python fake-peer compatibility and deployable canary bundle",
+    "R-04c2b2b3-central: v2 registration/raw/head/ACK with real usage gate closed until authority acceptance"
+  ],
+  "source_artifacts": [
+    {
+      "name": "kubelet-manager.go",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/cm/devicemanager/manager.go",
+      "sha256": "15d49584b3e0f06eb5590166410be9fa5e9609a8134f58fd12ad9d82485c877d",
+      "bytes": 50375,
+      "status": "read"
+    },
+    {
+      "name": "kubelet-pod-devices.go",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/cm/devicemanager/pod_devices.go",
+      "sha256": "c1466336e2ae38160f16ee4b85a3b1d4810c27d50cf123ebcb577805fb5009ec",
+      "bytes": 15026,
+      "status": "read"
+    },
+    {
+      "name": "kubelet-runtime-container.go",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/kuberuntime/kuberuntime_container.go",
+      "sha256": "3bcff2834789a3286bdf4cb56f60878d59fdce6b5c96284211ba916f16e61b68",
+      "bytes": 60955,
+      "status": "read"
+    },
+    {
+      "name": "dra-v1.proto",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/staging/src/k8s.io/kubelet/pkg/apis/dra/v1/api.proto",
+      "sha256": "b3066ad7f6abcfd0003c47b06ceb801d76997d78d6be505597478d3905b9cc57",
+      "bytes": 3805,
+      "status": "read"
+    },
+    {
+      "name": "k3s-containerd.mod",
+      "url": "https://raw.githubusercontent.com/k3s-io/containerd/v2.2.3-k3s1/go.mod",
+      "sha256": "06ea78bf720f7da7ae2056c97c06a4985ee21ee7ee6fc0363e582ea0659503fc",
+      "bytes": 8273,
+      "status": "read"
+    },
+    {
+      "name": "containerd.mod",
+      "url": "https://raw.githubusercontent.com/containerd/containerd/v2.2.3/go.mod",
+      "sha256": "1f56ddd86b30470cd8320732df855b074275b9668645a62de7723a69a9cf7931",
+      "bytes": 7188,
+      "status": "read"
+    },
+    {
+      "name": "containerd-start.go",
+      "url": "https://raw.githubusercontent.com/containerd/containerd/v2.2.3/internal/cri/server/container_start.go",
+      "sha256": "31923311586c73f3f62f27eb032a415d2e16ce0ad3e5e7919054337c50802c76",
+      "bytes": 12380,
+      "status": "read"
+    },
+    {
+      "name": "containerd-stop.go",
+      "url": "https://raw.githubusercontent.com/containerd/containerd/v2.2.3/internal/cri/server/container_stop.go",
+      "sha256": "118c378241d38c8d43f0380fc09ee007ff874bd324c544eccaa14b9585747f52",
+      "bytes": 9524,
+      "status": "read"
+    },
+    {
+      "name": "containerd-nri.go",
+      "url": "https://raw.githubusercontent.com/containerd/containerd/v2.2.3/internal/cri/nri/nri_api_linux.go",
+      "sha256": "35e16fe39216483ff2390b902a2ce0265c68165dbeae5544a55f37a01773b988",
+      "bytes": 22860,
+      "status": "read"
+    },
+    {
+      "name": "deviceplugin.proto",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/staging/src/k8s.io/kubelet/pkg/apis/deviceplugin/v1beta1/api.proto",
+      "sha256": "b780bfeac99c93c231dc165ce417f4da88481eececa0c65eeb90f5f2e9b5b65b",
+      "bytes": 7917,
+      "status": "read"
+    },
+    {
+      "name": "nvidia-plugin.go",
+      "url": "https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.19.2/internal/plugin/server.go",
+      "sha256": "3ae35249afa12034a40863eaa64c04c7a8f85122626285f9d52bdc1478b65271",
+      "bytes": 18413,
+      "status": "read"
+    },
+    {
+      "name": "dra-directory.json",
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/contents/staging/src/k8s.io/kubelet/pkg/apis/dra?ref=v1.35.5",
+      "sha256": "4bb2a841e13ef327a15f4e79c002b1fca01880cbd3dcb93812d065ed6fc8f80b",
+      "bytes": 2731,
+      "status": "read"
+    },
+    {
+      "name": "nri-v0.11.proto",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/api/api.proto",
+      "sha256": "86806f617e5a68d543d73c9a4c49876ca8e74b82ffac942efc6813d8bb6b978b",
+      "bytes": 20602,
+      "status": "read"
+    },
+    {
+      "name": "nri-adaptation.go",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/adaptation/adaptation.go",
+      "sha256": "9071bd4be1511b48341d015212b2563c53d84833834e6181386c294a22c3e148",
+      "bytes": 18786,
+      "status": "read"
+    },
+    {
+      "name": "nri-plugin.go",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/adaptation/plugin.go",
+      "sha256": "695964421dddd5021fd7d7aae4c7befa82c501327f8baaf630957b141d5bb6ce",
+      "bytes": 19346,
+      "status": "read"
+    },
+    {
+      "name": "nri-stub.go",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/pkg/stub/stub.go",
+      "sha256": "0a5a74f890f2159c61fa5381d468ef5eabf0dc6c59dc025cd03a494608e843b1",
+      "bytes": 28678,
+      "status": "read"
+    },
+    {
+      "name": "k3s-start.go",
+      "url": "https://raw.githubusercontent.com/k3s-io/containerd/v2.2.3-k3s1/internal/cri/server/container_start.go",
+      "sha256": "31923311586c73f3f62f27eb032a415d2e16ce0ad3e5e7919054337c50802c76",
+      "bytes": 12380,
+      "status": "read"
+    },
+    {
+      "name": "k3s-stop.go",
+      "url": "https://raw.githubusercontent.com/k3s-io/containerd/v2.2.3-k3s1/internal/cri/server/container_stop.go",
+      "sha256": "118c378241d38c8d43f0380fc09ee007ff874bd324c544eccaa14b9585747f52",
+      "bytes": 9524,
+      "status": "read"
+    },
+    {
+      "name": "k3s-nri.go",
+      "url": "https://raw.githubusercontent.com/k3s-io/containerd/v2.2.3-k3s1/internal/cri/nri/nri_api_linux.go",
+      "sha256": "35e16fe39216483ff2390b902a2ce0265c68165dbeae5544a55f37a01773b988",
+      "bytes": 22860,
+      "status": "read"
+    },
+    {
+      "name": "k3s-nri-config.go",
+      "url": "https://raw.githubusercontent.com/k3s-io/containerd/v2.2.3-k3s1/internal/nri/config.go",
+      "sha256": "6d82c6a6cfbb08ddc62f1974216016ecf3b174cde233bb0d4a68708233322e8a",
+      "bytes": 3864,
+      "status": "read"
+    },
+    {
+      "name": "dra-driver-state.go",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/dra-driver-nvidia-gpu/v0.4.1/cmd/gpu-kubelet-plugin/node_state.go",
+      "status": "unavailable",
+      "error_type": "HTTPError"
+    },
+    {
+      "name": "dra-driver-tree.json",
+      "url": "https://api.github.com/repos/kubernetes-sigs/dra-driver-nvidia-gpu/git/trees/v0.4.1?recursive=1",
+      "sha256": "7bc5ccdad81cb32186c164da7814d74ef0164fba719d8c88b4a49f9a90161681",
+      "bytes": 1992110,
+      "status": "read"
+    },
+    {
+      "name": "nri-default-validator.go",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/plugins/default-validator/validator.go",
+      "status": "unavailable",
+      "error_type": "HTTPError"
+    },
+    {
+      "name": "dra-driver.go",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/dra-driver-nvidia-gpu/v0.4.1/cmd/gpu-kubelet-plugin/driver.go",
+      "sha256": "524a5a475ff797b0aa4788a975f520f4fdae8d31e8b80342b34ff8c431b7e366",
+      "bytes": 23134,
+      "status": "read"
+    },
+    {
+      "name": "dra-device-state.go",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/dra-driver-nvidia-gpu/v0.4.1/cmd/gpu-kubelet-plugin/device_state.go",
+      "sha256": "6fca4566926d14d5673f81ccd5809053d348b25fb4c431f9a5473bf7923fa568",
+      "bytes": 53960,
+      "status": "read"
+    },
+    {
+      "name": "dra-cleanup.go",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/dra-driver-nvidia-gpu/v0.4.1/cmd/gpu-kubelet-plugin/cleanup.go",
+      "sha256": "b41660778a67e52fa1cb58e17f3ccbdb413e94890b94ba69e5c462c0701bf8d6",
+      "bytes": 10125,
+      "status": "read"
+    },
+    {
+      "name": "kubelet-dra-manager.go",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/cm/dra/manager.go",
+      "sha256": "097df738270c612efebac98c35dee3d2b84bcd248f7f1c88c497309cbb53f472",
+      "bytes": 37267,
+      "status": "read"
+    },
+    {
+      "name": "kubelet-dra-state.go",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/cm/dra/state/checkpoint.go",
+      "sha256": "2943db0c09ebd021e68b3ec6a95c90e66772d0804ba3cef24040184699d12f7d",
+      "bytes": 2779,
+      "status": "read"
+    },
+    {
+      "name": "validator-default-validator.go",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/plugins/default-validator/default-validator.go",
+      "sha256": "926d885784723b037238ee5842fd446b3a4790bc15bf1a955fc8f292647b479f",
+      "bytes": 8953,
+      "status": "read"
+    }
+  ],
+  "official_guides": [
+    {
+      "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/26.3/dra-intro-install.html",
+      "scope": "0.4.1 DRA integration guidance; example Operator26.3.3 differs from installed26.3.2"
+    },
+    {
+      "url": "https://docs.rke2.io/advanced",
+      "scope": "generated containerd config and custom templates"
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/",
+      "scope": "proposed gated CPU trial Pod readiness before observer capture"
+    }
+  ],
+  "local_artifact_root": ".local/serving-v047",
+  "artifact_sha256": {
+    "inventory.json": "d638d0436f9ee6d0f76f42f9d63e61da10711e5f24782842e88520690dcfd58c",
+    "node-config.json": "932175dd1c96e1b5b3d4c9c79e2db012a122e7ede55ae1e28d36cfdc9cdc023e",
+    "runtime-plugin-status.json": "dcd1527e02c0e2f6e3d7f29f8ed48cc5ec19cd8ea81e52b266226ba1e2528b09",
+    "preflight/environment.json": "105e4b917c404d0c45112822b39b236e947fdc6a7f9e0b2507cafb35b12d9673",
+    "preflight/preflight.json": "296fd51e5ee830643456f31e59ab24ea54f491b3d4a24592f8edf1542c9a9c42",
+    "preflight/result.json": "788ebcbe821490dbff2fb9a3a45f0d263252993ec75b78d2196cf49670b5d0ed",
+    "verification.json": "3b2a688fb02a809d5868d013c7c2916075d6e82f2a93c72f161951fe8dbbe8d3",
+    "historical-db-status.json": "ebf411fd4a0343bee6ce8428afd3aca2bb7b2f59783785c589b93efd3061cbbf",
+    "design-check.json": "529f7a452310c2719ecee835eca31869d160dc9dcd10dc2ebff2615b50e4cc70",
+    "research/sources.json": "e10d0df500e6e8e4cbe459bd9cbcc02c4154acbc54be7c81b7f7fe4205efefd0",
+    "research/followup-sources.json": "3730c7df31a4f88e799a28514cf2467746aa051b291369cf125c05d92a12cd72",
+    "research/final-sources.json": "1a202fc8acaa90f6206aadca3d65b7711c3104e4d03daabed6f5796c7a4b731d",
+    "research/validator-sources.json": "8b421116be382d2a4aff3d2487d2aeb87fa9db1544a7fb77a8f339e4a930dc86"
+  }
+}

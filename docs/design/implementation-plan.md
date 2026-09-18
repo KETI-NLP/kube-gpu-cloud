@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+최신 검토(2026-09-18/v0.47): R-04c2b2b3-source-review의 [실제 환경·고정 원본 비교](allocation-source-review.md)를 완료했다. 다음 묶음은 [M-01~03](allocation-lifecycle-v2-design.md)의 Python allocation/runtime generation 분리·callback inbox·capability 검증이다. NRI wire 적합성·배포 bundle을 그 뒤 준비하며, 중앙 사용량 발행은 실제 authority/fence 수용에 종속된다.
+
 최신 구현(2026-09-18/v0.46): R-04c2b2b2-event의 [Python 경계 이벤트/내구 journal·CLI](boundary-journal-contract.md)를 구현했다. 다음 묶음은 R-04c2b2b3-source-review의 실제 authority/fence 조사·설치 검토이며, 이후 중앙 등록/ACK를 연결한다. 합성 Closed는 중앙 quota/Credit 반환이 아니다.
 
 최신 구현(2026-09-18/v0.45): [장치 checkpoint](device-checkpoint-contract.md)의 checksum·UID 매핑/현재 runtime 대조·CLI를 구현했다. 다음 묶음은 [경계 이벤트 계약](allocation-boundary-contract.md)의 Python event/authority port·내구 의도/응답·원본/chain 복구와 실제 source 설치 검토다. 원본 이벤트 없는 과거 Unknown을 소급 정산하지 않는다.

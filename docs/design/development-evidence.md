@@ -1,5 +1,9 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.47 실제 source 조사·설계 검토
+
+[검토서](allocation-source-review.md)와 [JSON](../evidence/allocation-source-review-2026-09-18.json)에 실제 NRI subsystem/socket·DRA 객체 부재·driver/노드 상태, pinned K8s/K3s/NRI/NVIDIA 원본과 한계를 기록했다. container ID 선행·Claim 공유·NRI 단절·full-GPU unprepare의 한계를 [v2 설계](allocation-lifecycle-v2-design.md)에 반영했다. 제품 코드는 변경하지 않았고 v0.46의1,533시험을 이번에 새로 실행한 실적으로 합산하지 않는다.
+
 ## v0.46 경계 이벤트·내구 의도/응답
 
 [계약](boundary-journal-contract.md)과 [검증 JSON](../evidence/boundary-events-2026-09-18.json)에 Python port·3종 서명·SQLite/CLI·응답 유실·프로세스 종료·순서/공백·저장 실패 검증을 기록한다. 실제 source나 GPU를 호출하지 않은 합성 시험이며 실행/과금/반환 gate는 false다.

@@ -1,0 +1,75 @@
+# 할당 source 설치·운영 영향 검토 — v0.47
+
+2026-09-18. [source 조사](allocation-source-review.md)와 [다음 구현](allocation-lifecycle-v2-design.md)에 대한 배포 검토다. **판정: 실제 authority 설치는 NoGo, NRI 관측 canary는 NotReadyForApproval.** 배포 가능한 image/manifest는 아직 없으며 이번에 설치/등록/설정 변경을 하지 않았다. 아래 객체/자원은 설계 상한이지 렌더링 완료된 manifest 실측 수가 아니다.
+
+## 범위별 결정
+
+| 단계 | 범위 | 이번 상태 |
+|---|---|---|
+| S0 | 개발 호스트 Python v2 모델·callback inbox·NRI fake peer 적합성 | 다음 구현 가능; 실제 socket/클러스터 변경 없음 |
+| S1 | workstation1의 NRI 관측 canary + 지정 namespace의 CPU0GPU 시험 | 코드/image/bundle 완성 후 설치 검토; 현재 미승인·미실행 |
+| S2 | spark-6bd6까지 관측 확대·arm64 검증 | S1 수용 후 별도 변경 범위 제시 |
+| S3 | 실제 allocation authority·launch fence·독립 deadline/반환 | 선택 profile·runtime 변경·우회/장애 수용이 없어 NoGo |
+| DRA 전환 | 기존 advertiser 교체·Claim/CDI 경로·장치 지원 | 별도 migration 검토; S1/S2에 포함하지 않음 |
+
+기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인은 유효하다. 그 승인을 host NRI plugin 등록·kubelet/CRI 변경·DRA 전환 승인으로 확장하지 않는다. 단순 socket 존재 조회와 plugin Register는 구분한다. 후자는 runtime의 callback 대상 목록을 바꾸며 CPU 시험도 기존 컨테이너 생성 경로에 영향을 줄 수 있다.
+
+## S1 구체 배포 초안
+
+대상 cluster UID는 `6ed4093c-ef08-4bab-947c-d60283ac91d1`, 첫 node는 workstation1/UID `cc37d04e-4cc6-4613-b278-7b1f5ee6bea2`다. 이 선택은 관측 canary 설계이며 노드를 이미 확보/배타 예약한 사실이 아니다. 최종 제출 전에 현재 node UID/boot·기존 workload 소유자/유지보수 허용 조건을 다시 확인한다.
+
+| 객체 | 설계 수량·권한 |
+|---|---|
+| Namespace | gpu-platform-source-system1, gpu-platform-source-trial1; 총2 |
+| ServiceAccount | system namespace boundary-observer1; 사용자 kubeconfig 재사용 안 함 |
+| ConfigMap |1; 고정 cluster/node/source/profile·관측 Pod UID allowlist·크기/시간 제한 |
+| DaemonSet |1; 첫 단계 node affinity metadata.name=workstation1, 기대 Pod1; 전 노드 rollout 금지 |
+| Role / RoleBinding | trial namespace에 각각1; 대상 Pod get/list/watch만, secrets/exec/create/delete 권한 없음 |
+| ClusterRole / Binding | 각각1; nodes get만, resourceNames=[workstation1]; node UID는 본문 대조 |
+| CPU 검증 Job | trial namespace1; GPU 요청0, deadline300초, restartPolicy=Never |
+| 합계 | 최대10개 새 최상위 객체; controller 자식 Pod·SA token은 별도. 기존 이름 충돌 시 생성 중단 |
+
+CPU Job template에는 [scheduling gate](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)를 둔다. Job/Pod UID를 먼저 고정하고 관측기 등록·동기화 및 allowlist 반영을 확인한 뒤 운영용 설치기가 해당 소유 Pod의 gate만 제거하도록 준비한다. 관측 SA에는 gate 제거 권한을 주지 않는다. 이 준비 없이 Job을 먼저 실행하여 초기 이벤트를 놓친 결과를 수용 성공으로 표시하지 않는다.
+
+관측 Pod resource 초안은 requests100m/128Mi, limits500m/256Mi, 로컬 spool64MiB/10,000records다. CPU Job requests100m/128Mi, limits500m/256Mi이며 모든 container의 GPU 요청0을 렌더 후 확인한다. image digest(amd64/arm64), registry·image 크기/기존 cache 유무·PullPolicy, 최종 test command는 미확정이다. 해당 항목이 채워지기 전 이 표만으로 apply하지 않는다.
+
+NRI socket의 hostPath는 실제 확인한 `/run/nri/nri.sock` 한 개(type Socket)다. socket 연결은 읽기 전용 mount라고 표시해도 관측만 강제되지 않으므로 원래 큰 권한으로 취급한다. 코드가 ContainerAdjustment/UpdateContainers/eviction을 보내지 않는지 wire 시험·이미지 검토로 검증한다. 관측 plugin도 느린 callback/잘못된 응답으로 runtime 진행에 영향을 줄 수 있어 영향0이라고 주장하지 않는다.
+
+journal은 전용 `/var/lib/gpu-platform/boundary-observer/<source-id>`만 사용한다. source 하위 디렉터리0700·파일0600, root/소유자·symlink 검사, fsync·용량 상한을 검증한다. hostPath 생성은 새 노드 쓰기 작업으로 설치 diff에 포함하고 제거 시에도 증거를 자동 삭제하지 않는다. signing key는 노드별 owner-only 파일로 생성/보관하며 공개키를 별도로 고정 검토한다. API 서버 Secret이나 로그에 개인키를 내보내지 않는다.
+
+privileged=false, hostPID=false, hostNetwork=false, capabilities drop ALL, allowPrivilegeEscalation=false, readOnlyRootFilesystem=true를 목표로 한다. host socket 접근을 위한 UID/GID/mode·SELinux/AppArmor 조건은 추가 실측해야 하며 root 실행 또는 추가 권한이 필요하면 최종 diff에 명시한다. `/host` 전체·`/dev/nvidia*`·CRI socket·kubelet checkpoint는 S1에 mount하지 않는다. API 자격은 별도 SA의 제한 projected token만 사용한다.
+
+관측 대상은 allowlist에 등록된 trial Pod UID다. 그러나 NRI transport는 대상 외 Pod의 args/env/annotations도 전달할 수 있으므로 namespace Role만으로 수신 정보 전체를 격리했다고 주장하지 않는다. parser에서 allowlist projection만 영속화하고 민감 필드를 버린다. 중앙으로 전송하는 데이터·egress endpoint/TLS 정책은 최종 bundle에서 고정하며, S1은 자동 usage/ACK/정산 전송을 포함하지 않는다.
+
+## 설치 전 통과 조건
+
+1. S0의 Python 모델·wire/단절/원문 제한 시험 및 기존 관측/journal 회귀를 통과한다. 세 가지 accounting/release/execution gate는 false다.
+2. 이미지 두 arch의 digest·SBOM/의존성·console/health 동작을 고정한다. source image를 시스템/노드에서 즉석 설치하지 않는다.
+3. 최상위10개 이내 실제 render 결과와 RBAC·hostPath·affinity·CPU/GPU 합계를 자동 집계한다. 의존 namespace 생성 전 server dry-run 불가 항목과 가능한 항목을 구분한다. 새 resource에만 생성 권한을 사용하고 기존 GPU Operator/RKE2/Volcano/LWS를 patch하지 않는다.
+4. 기존 source/fixture 키와 다른 profile/domain, node/boot/UID mismatch 중단, timestamp 미확인→Unknown을 확인한다. NRI protocol/version 수용·socket 권한·등록 이름/index 충돌을 점검한다.
+5. CPU canary의 event 대비 실제 CRI 상태·POST_START 누락·plugin 종료/재접속·slow callback·중앙 단절·spool full·원문 비밀 필드 제거를 시험할 명령과 기대 결과를 준비한다. plugin 등록만으로 source authoritative를 true로 바꾸지 않는다.
+6. 정확한 UID 기반 생성/응답 유실 복구·중단·삭제 목록과 사용자 영향/최대300초 시험창을 제시한다. 이 결과가 준비된 뒤 필요한 배포 확인을 마지막 단계로 요청한다.
+
+현재1~6은 설치용 완료 산출물이 없으므로 승인 질문을 하지 않는다. 막힌 설치를 기다리는 대신 S0 구현을 진행할 수 있다.
+
+## S1 중단·복구 절차
+
+- 관측기 등록/동기화 실패, protocol 불일치, kubelet/CRI 지연·타 namespace container 생성 오류 증가, node UID/boot 변경, spool full 또는 신원 불일치 시 canary 실패로 기록한다. 플랫폼 신규 실행은 계속 비활성이다.
+- 먼저 CPU Job의 새 실행을 멈추고 API/CRI 상태를 읽어 실제 종료를 확인한다. API 삭제 응답만으로 source test 종료/반환을 확정하지 않는다.
+- 설치 기록의 UID와 manifest hash가 일치하는 observer DaemonSet을 제거하여 재등록을 멈춘다. 이름만 같은 기존 객체는 삭제하지 않는다. plugin 연결 종료 뒤 다른 workload의 생성 상태가 기준으로 복구됐는지 확인한다.
+- journal/key/head/export·오류 원문 projection은 보존한다. source 등록이 있었다면 철회 사실을 기록하고 과거 이력을 재서명/삭제하지 않는다. RBAC/ConfigMap/SA/Job/namespace는 소유 UID·자식 잔존·증거 보존을 확인한 뒤 정리한다. host journal 디렉터리는 자동 삭제하지 않는다.
+- runtime에 잔존 연결/이상이 있어도 containerd/RKE2/노드 재시작·GPU reset·다른 Pod 종료를 자동 수행하지 않는다. 이미 확인한 영향 범위의 복구 조치로 해결되지 않으면 별도 유지보수 검토가 필요하다.
+
+## S3/DRA 전환의 추가 조건
+
+현재 DRA API가 있다는 이유로 전환하지 않는다. 같은 물리 GPU를 legacy device-plugin과 DRA가 동시에 독립 광고하면 중복 할당 위험이 있으므로 단일 advertiser 원칙이 필요하다. 기존 Operator의 `devicePlugin.enabled=false`는 해당 GPU stack에 영향을 주는 설정으로, canary label 하나와 동등한 좁은 변경이 아니다. DRAExtendedResource gate·GB10/TITAN 지원·driver root·MIG/sharing 비활성·Claim/CDI·driver-manager 동작을 먼저 검증한다.
+
+전환 대상에서 신규 제출 차단→기존 allocation/모든 runtime generation/독립 fence 조사→유휴 확인→원본 설정·image·source epoch/head 백업→advertiser 전환→capacity/Pod claim·GPU canary 수용 순서가 필요하다. 조회가 안 되는 allocation이 있으면 drain 완료로 표시하지 않는다. 유지보수용 전용 GPU/노드 확보 여부는 아직 미확인이다.
+
+rollback도 신규 제출을 막고 DRA Claim/소비자·CDI·원본 event를 조사한 뒤, 실제 반환이 확인된 범위에서만 기존 advertiser를 복원한다. release 실패·source boot 교체·checkpoint 충돌이면 Unknown/hold를 유지한다. 이미 발행한 ledger/Credit을 되돌리거나 old epoch journal을 덮어써서 복구하지 않는다.
+
+NRI required plugin 정책/CRI proxy/kubelet instrumentation 등 runtime 변경을 선택할 경우 [RKE2 설정 템플릿](https://docs.rke2.io/advanced)을 기준으로 현재 설정 생성 경로·imports를 확인하고 원본 diff를 만든다. 생성된 config.toml을 임의 수정하지 않는다. 전역 required_plugins는 다른 workload/static Pod에 영향을 줄 수 있으며 node 재시작 후에도 미승인 실행이 막히는지, source 부재·기존 Created container의 Start가 우회하지 못하는지 검증해야 한다. 현재 default-validator 실효 설정은 미확인이다.
+
+## 승인과 수용의 구분
+
+이번 연구는 NoGo 사유와 S0→S1→S3의 해소 조건을 문서로 남겼다. 새 privileged 배포·RKE2 재시작·DRA 전환은 별도 준비 범위다. 기존 설치 승인은 유지한다. [검증 JSON](../evidence/allocation-source-review-2026-09-18.json)에 실제 수행한 읽기와 수행하지 않은 설치/GPU 작업을 분리해 기록한다.

@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.47 추가 추적: [v2 설계 수용 표](allocation-lifecycle-v2-design.md)에 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 source/callback/세대·권한 분리를 연결했다. 이번은 연구/설계 증거이며 제품 구현 시험의 추가 완료로 세지 않는다. 원본268행은 유지한다.
+
 v0.46 추가 추적: [경계 journal 요구별 수용 표](boundary-journal-contract.md)에 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 합성 기반 시험을 연결했다. 물리 authority·운영 수용과 구분하며 원본268행의 완료 판정은 유지한다.
 
 v0.45 추가 추적: [UID checkpoint 수용 표](device-checkpoint-contract.md)에 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02 부분 구현을 연결했다. [경계 이벤트](allocation-boundary-contract.md)는 후속 구현/검증 조건이다. 원본268행과 전체 완료 판정은 유지한다.
