@@ -216,7 +216,13 @@ def create_app(
     def validate_spec(body):
         if body.template.id != (
             UUID(PROFILES[body.kind].template) if body.kind in PROFILES else FAKE_TEMPLATE
-        ) or body.template.version not in ({1, 2, 3, 4, 5} if body.kind == "ddp-smoke" else {1}):
+        ) or body.template.version not in (
+            {1, 2, 3, 4, 5}
+            if body.kind == "ddp-smoke"
+            else {1, 2}
+            if body.kind == "ddp-volcano-smoke"
+            else {1}
+        ):
             raise Problem("UnsupportedTemplate", 422, "등록된 고정 template/pool만 지원합니다.")
         if body.kind in {"ddp-smoke", "ddp-volcano-smoke"} and body.parameters.epochs != 1:
             raise Problem(

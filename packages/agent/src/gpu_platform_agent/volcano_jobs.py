@@ -194,7 +194,7 @@ class VolcanoJobs(DdpJobs):
         super().preflight()
         validate_queue(self.config.queue, self.api.request("GET", self.queue_path))
 
-    def manifest(self, attempt, resources, deadline_seconds, **extras):
+    def manifest(self, attempt, resources, deadline_seconds, *, fault_probe_profile=None, **extras):
         check(not any(extras.values()), "Volcano smoke does not support extra profiles")
         for key, value in {
             "nodes": 2,
@@ -204,7 +204,11 @@ class VolcanoJobs(DdpJobs):
         }.items():
             check(type(resources.get(key)) is int and resources[key] == value, "invalid grant")
         plan = compile_plan(
-            self.config.ddp, attempt, self.config.queue, deadline_seconds=deadline_seconds
+            self.config.ddp,
+            attempt,
+            self.config.queue,
+            deadline_seconds=deadline_seconds,
+            fault_probe_profile=fault_probe_profile,
         )
         body = plan.body
         return {"plan": body, "ranks": body["jobs"], "service": body["service"]}
@@ -222,7 +226,9 @@ class VolcanoJobs(DdpJobs):
         result = super().reference(state)
         if result is not None:
             result["scope"]["volcano"] = {
-                "profile": PROFILE,
+                "profile": "ddp-volcano-fault-probe-v1"
+                if state["manifest"]["plan"].get("fault_probe_profile")
+                else PROFILE,
                 "queue_name": self.config.queue.name,
                 "queue_uid": self.config.queue.uid,
             }
@@ -236,6 +242,7 @@ class VolcanoJobs(DdpJobs):
             body["attempt_id"],
             self.config.queue,
             deadline_seconds=body["jobs"][0]["spec"]["activeDeadlineSeconds"],
+            fault_probe_profile=body.get("fault_probe_profile"),
         )
         check(body == plan.body, "journal plan changed")
         manifest = body["podgroup"]

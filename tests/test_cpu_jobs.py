@@ -217,6 +217,11 @@ def enroll(h, cpu):
                 if identity.get("rendezvous_profile")
                 else {}
             ),
+            **(
+                {"fault_probe_profile": identity["fault_probe_profile"]}
+                if identity.get("fault_probe_profile")
+                else {}
+            ),
             "reason": "fixture only",
         },
         headers={"Authorization": "Bearer " + h.operator, "Idempotency-Key": "cpu-register"},

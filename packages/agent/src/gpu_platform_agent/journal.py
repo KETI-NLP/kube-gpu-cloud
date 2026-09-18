@@ -44,7 +44,12 @@ def milliseconds(value):
     return int(parsed.timestamp() * 1000)
 
 
-def initialize(directory: Path, backend="local-simulated"):
+def initialize(directory: Path, backend="local-simulated", *, fault_probe_profile=None):
+    if fault_probe_profile is not None and (
+        fault_probe_profile != "gpu-ready-delay-v1"
+        or backend != "kubernetes-ddp-volcano-experimental"
+    ):
+        raise ProtocolError("unsupported fault probe capability")
     if backend not in {
         "local-simulated",
         "kubernetes-cpu-experimental",
@@ -59,6 +64,8 @@ def initialize(directory: Path, backend="local-simulated"):
     if any(directory.iterdir()):
         raise ProtocolError("initialization requires an empty directory")
     identity = {"agent_id": str(uuid4()), "source_id": str(uuid4()), "runtime": backend}
+    if fault_probe_profile:
+        identity["fault_probe_profile"] = fault_probe_profile
     if backend == "kubernetes-ddp-experimental":
         identity["report_profile"] = "pod-log-v2"
         identity["rendezvous_profile"] = "cluster-ip-v1"

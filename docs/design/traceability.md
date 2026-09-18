@@ -508,3 +508,12 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-20·21·26 / AT-04·08 | [장애 시험 결과](volcano-fault-live-validation.md): 실제 rank0 손실·POST 응답 유실2개·agent/worker 재시작, 같은 UID/deadline 유지 | rank1은2회 완료 경합으로 미수용, T-VOL-03d2 bounded probe |
 | NFR-01·UR-02 / AT-17·11 | [주입·원장 대조 도구](../../scripts/validate_volcano_fault_live.py), [경계 시험](../../tests/test_volcano_fault_live.py): 중복 POST0·terminal 관측 재전송 원장 불변·6attempt76,000μC | 네트워크 partition·독립 물리 반환/회계·운영 HA |
 | FR-14·15 / AT-05 | 고정GPU2·attempt60초·전체6attempt/9Job·Credit1,000,000μC, 잔여924,000μC·예약0·44객체404 | 독립 deadline 집행 및 checkpoint/report/restore |
+
+## v0.55 — GPU 준비 후 rank1 장애 진단
+
+| 요구/검증 | 구현·증거 | 남은 범위 |
+|---|---|---|
+| FR-20·21·26 / AT-04·08 | [진단 계약·실측](volcano-fault-probe.md), 양 GPUReady 후 rank1 DELETE, 양 exit137/전체 ReleaseVerified, 새 capability/template v2 | checkpoint/report/restore·독립 group recovery |
+| FR-15·16 / AT-05·11 | 같은 pool/physical quota·60초·Credit, 23,000μC 정산·예약/hold0·관측 재전달 원장 불변 | node 전원·partition의 독립 물리 반환 |
+| NFR-01 / 장애 보존 | [진단 실행기](../../scripts/validate_volcano_probe_live.py), 실패 원본 보존·같은 terminal 사건만 finalize, 실제21자원404·SA401 | 종료 로그 durable 수집/C-OBS; terminal collective 여부 미확인 |
+| FR-34 / AT-20 | [template v2 예제](../../examples/ddp-volcano-fault-probe.json), schema033·capability 승인/관측 불일치 거절, [시험](../../tests/test_volcano_probe.py) | 실제 GPU 추론·OIDC/HA·ETA 전체 수용 |

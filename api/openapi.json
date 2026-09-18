@@ -580,6 +580,18 @@
             "title": "Cluster Uid",
             "type": "string"
           },
+          "fault_probe_profile": {
+            "anyOf": [
+              {
+                "const": "gpu-ready-delay-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fault Probe Profile"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -711,6 +723,18 @@
           "disabled": {
             "title": "Disabled",
             "type": "boolean"
+          },
+          "fault_probe_profile": {
+            "anyOf": [
+              {
+                "const": "gpu-ready-delay-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fault Probe Profile"
           },
           "id": {
             "format": "uuid",
@@ -8126,7 +8150,10 @@
         "additionalProperties": false,
         "properties": {
           "profile": {
-            "const": "ddp-volcano-smoke-v1",
+            "enum": [
+              "ddp-volcano-smoke-v1",
+              "ddp-volcano-fault-probe-v1"
+            ],
             "title": "Profile",
             "type": "string"
           },

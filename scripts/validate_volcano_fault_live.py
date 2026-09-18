@@ -160,6 +160,12 @@ class FaultRun(VolcanoRun):
         )
         record["allocation_summary"] = {"gpu_ms_sum": gpu_ms, "elapsed_union_ms": elapsed}
 
+    def monitor(self, poll, delete, marker, rank):
+        return RankMonitor(poll, delete, marker, self.cfg["namespace"], rank)
+
+    def validate_rank_loss(self, record):
+        pass
+
     def scenario(self, scenario, scope, *, retry=False):
         output = self.here / (scenario + "-result.json")
         require(not output.exists(), "fresh scenario required")
@@ -207,11 +213,10 @@ class FaultRun(VolcanoRun):
                 pods = remote.request("GET", f"/api/v1/namespaces/{ns}/pods")["items"]
                 return selected_attempt[0], jobs, pods
 
-            monitor = RankMonitor(
+            monitor = self.monitor(
                 poll,
                 lambda path, body: scope.call("DELETE", path, body, allowed=(200, 202)),
                 marker,
-                self.cfg["namespace"],
                 int(scenario[4]),
             )
         with monitor if monitor else nullcontext():
@@ -283,6 +288,7 @@ class FaultRun(VolcanoRun):
         elif scenario in {"rank0-loss", "rank1-loss"}:
             require(view["outcome"] == "Failed" and len(pods) == 2, "rank failure not accepted")
             require(record["journal"]["group_failed"], "peer failure not propagated")
+            self.validate_rank_loss(record)
         else:
             require(
                 view["outcome"] in {"Failed", "Cancelled"} and not record["journal"]["allocations"],

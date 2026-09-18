@@ -6,6 +6,7 @@ is suppressed after the real server confirms a create; payloads/tokens are not l
 
 import json
 import os
+import time
 from datetime import UTC, datetime
 
 from gpu_platform_agent.journal import ProtocolError
@@ -219,11 +220,12 @@ def verify_identity(record, trace):
 class RankMonitor:
     """Poll independently of the control cycle so short jobs can be interrupted."""
 
-    def __init__(self, poll, delete, marker, namespace, rank):
+    def __init__(self, poll, delete, marker, namespace, rank, *, ready=None):
         import threading
 
         self.poll, self.delete, self.marker = poll, delete, marker
         self.namespace, self.rank = namespace, rank
+        self.ready = ready
         self.stop = threading.Event()
         self.thread = threading.Thread(target=self.run, daemon=True)
         self.error = None
@@ -237,6 +239,10 @@ class RankMonitor:
                     and len(pods) == 2
                     and all(p.get("status", {}).get("phase") == "Running" for p in pods)
                 ):
+                    readiness = self.ready(attempt, pods) if self.ready else None
+                    if self.ready and readiness is None:
+                        self.stop.wait(0.1)
+                        continue
                     path, body = deletion_request(self.namespace, attempt, self.rank, jobs, pods)
                     record = {
                         "kind": "rank-pod-delete",
@@ -247,9 +253,17 @@ class RankMonitor:
                         "pods_before": pods,
                         "attempt_id": attempt,
                         "monitor": "independent-pod-poll",
+                        **({"gpu_readiness": readiness} if readiness else {}),
+                        "dispatch_monotonic_ns": time.monotonic_ns(),
                     }
                     durable(self.marker, record)
-                    self.delete(path, body)
+                    response = self.delete(path, body)
+                    record["response_monotonic_ns"] = time.monotonic_ns()
+                    record["response_at"] = datetime.now(UTC).isoformat()
+                    record["response_metadata"] = {
+                        k: (response or {}).get("metadata", {}).get(k)
+                        for k in ("uid", "resourceVersion", "deletionTimestamp")
+                    }
                     record["state"] = "Confirmed"
                     durable(self.marker, record)
                     return

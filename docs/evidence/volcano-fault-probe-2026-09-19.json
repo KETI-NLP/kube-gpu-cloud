@@ -1,0 +1,233 @@
+{
+  "stage": "v0.55",
+  "base_commit": "99e9af7",
+  "task": "T-VOL-03d2",
+  "acceptance": "Rank1LossAccepted",
+  "development_host": "san-Precision-5820-Tower",
+  "execution_cluster": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "server_version": "v1.35.5+rke2r2",
+    "nodes": [
+      "workstation1",
+      "spark-6bd6"
+    ]
+  },
+  "scope": {
+    "tag": "5519a012ab",
+    "namespace": "gpu-platform-dev-p-voltrain-5519a012ab",
+    "attempt_cap": 1,
+    "actual_attempts": 1,
+    "rank_jobs": 2,
+    "gpu_limit": 2,
+    "max_allocated_ms": 60000,
+    "credit_grant_microcredits": 1000000,
+    "template_version": 2,
+    "profile": "ddp-volcano-fault-probe-v1",
+    "wait_seconds": 20,
+    "manifest_sha256": "9d67715eeb941fc6c4701ef010b75a07682d3d524203c796425a01ee97b663c4"
+  },
+  "workload_id": "fa5e881a-7a92-40ae-b4e2-ee0d8acbdbdb",
+  "attempt_id": "13bc19f8-53f8-444e-a827-3240c5c5f6fc",
+  "final": {
+    "phase": "Finished",
+    "outcome": "Failed",
+    "release_state": "ReleaseVerified"
+  },
+  "fault_acceptance": {
+    "target_exit_code": 137,
+    "target_finished_at_node": "2026-09-18T16:53:24Z",
+    "api_acceptance_is_not_termination": true,
+    "both_gpu_ready": true,
+    "pre_delete_readiness_gate": "Passed",
+    "target_collective_start_at_terminal": "UnknownLogsUnavailable"
+  },
+  "gpu_ready": {
+    "events": [
+      {
+        "profile": "ddp-volcano-fault-probe-v1",
+        "attempt_id": "13bc19f8-53f8-444e-a827-3240c5c5f6fc",
+        "rank": 0,
+        "pod_uid": "2a599a7b-15cf-471e-9a93-b68d827b3b8c",
+        "wait_seconds": 20,
+        "event": "GPUReady",
+        "monotonic_seconds": 186340.650022636,
+        "at": "2026-09-18T16:53:21.269205+00:00"
+      },
+      {
+        "profile": "ddp-volcano-fault-probe-v1",
+        "attempt_id": "13bc19f8-53f8-444e-a827-3240c5c5f6fc",
+        "rank": 1,
+        "pod_uid": "97f6faa1-d823-4095-9b26-6b022af7edb8",
+        "wait_seconds": 20,
+        "event": "GPUReady",
+        "monotonic_seconds": 6171007.413902778,
+        "at": "2026-09-18T16:53:20.286032+00:00"
+      }
+    ],
+    "observed_at": "2026-09-18T16:53:21.441297+00:00",
+    "source": "own-pod-logs"
+  },
+  "delete": {
+    "at": "2026-09-18T16:53:21.441383+00:00",
+    "response_at": "2026-09-18T16:53:22.121108+00:00",
+    "dispatch_monotonic_ns": 6170964635067978,
+    "response_monotonic_ns": 6170965314768394,
+    "response_metadata": {
+      "uid": "97f6faa1-d823-4095-9b26-6b022af7edb8",
+      "resourceVersion": "23178400",
+      "deletionTimestamp": "2026-09-18T16:53:23Z"
+    },
+    "preconditions": {
+      "uid": "97f6faa1-d823-4095-9b26-6b022af7edb8",
+      "resourceVersion": "23178362"
+    }
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "pod_uid": "2a599a7b-15cf-471e-9a93-b68d827b3b8c",
+      "node": "workstation1",
+      "terminated": {
+        "exitCode": 137,
+        "reason": "Error",
+        "startedAt": "2026-09-18T16:53:19Z",
+        "finishedAt": "2026-09-18T16:53:35Z",
+        "containerID": "containerd://a42b29a59d5c70b21d33e6a51a8963adfbe6d122b46e6e4866524529cd27943a"
+      }
+    },
+    {
+      "rank": 1,
+      "pod_uid": "97f6faa1-d823-4095-9b26-6b022af7edb8",
+      "node": "spark-6bd6",
+      "terminated": {
+        "exitCode": 137,
+        "reason": "Error",
+        "startedAt": "2026-09-18T16:53:19Z",
+        "finishedAt": "2026-09-18T16:53:24Z",
+        "containerID": "containerd://74eb84a1cec57ca72e2f84782c23931996795e5349a7319e4d82e54e620e48cb"
+      }
+    }
+  ],
+  "allocation": {
+    "gpu_ms_sum": 23000,
+    "elapsed_union_ms": 17000
+  },
+  "credit": {
+    "granted_microcredits": "1000000",
+    "charged_microcredits": "23000",
+    "available_microcredits": "977000",
+    "held_microcredits": "0"
+  },
+  "reservations": {
+    "reserved_gpu_units": 0,
+    "reserved_cpu_millicores": 0,
+    "reserved_memory_bytes": "0"
+  },
+  "identity": {
+    "root_posts": 1,
+    "service_posts": 1,
+    "job_posts": 2,
+    "unique_confirmed_uids": 4
+  },
+  "settlement_replay_unchanged": true,
+  "reconciliation_consistent": true,
+  "cleanup": {
+    "objects_absent": 21,
+    "preserved_controllers": 4,
+    "stopped_databases": 22,
+    "sa_status": 401,
+    "token_file_exists": false
+  },
+  "verification": {
+    "test_runs": [
+      {
+        "file": "related.xml",
+        "tests": 174,
+        "failures": 0
+      },
+      {
+        "file": "regression.xml",
+        "tests": 142,
+        "failures": 1
+      },
+      {
+        "file": "harness-final.xml",
+        "tests": 42,
+        "failures": 0
+      },
+      {
+        "file": "migration-final.xml",
+        "tests": 1,
+        "failures": 0
+      }
+    ],
+    "unique_latest_passed": 321,
+    "new_tests": 28,
+    "collection_total": 1910,
+    "immutable_files": 45,
+    "v1_matches_commit": "99e9af7",
+    "legacy_compiler_comparisons": [
+      {
+        "deadline_seconds": 1,
+        "sha256": "bf2024674f0e42e204cd90558f3327a5eb1910a9a9aa8e748a74d3484892410b"
+      },
+      {
+        "deadline_seconds": 17,
+        "sha256": "916633f15a01de3698bba48dfe4c5f60fe61a256d85a664d26412f4dc71a33e3"
+      },
+      {
+        "deadline_seconds": 60,
+        "sha256": "609f4150b4fa5842b2aec2ef8e21b6e36ab487576cf3f22c659c72dbda889850"
+      }
+    ],
+    "wheels": {
+      "package_files_verified": 263,
+      "wheel_sha256": {
+        "gpu_platform_agent-0.1.0-py3-none-any.whl": "0c80884a6453f6ae2dcfbc6c118f3f88d9cf65d14e5e3c37fc8572617072c6df",
+        "gpu_platform_cli-0.1.0-py3-none-any.whl": "0b21749a767f0ea42952c11eb642b4dde640073a157890878b8fc7e57fed67d3",
+        "gpu_platform_client-0.1.0-py3-none-any.whl": "1433951989bcfb264bb810da36d03c13c63dfe56d988e682abd7ccda135de82e",
+        "gpu_platform_evidence-0.1.0-py3-none-any.whl": "2506cdc9dcb00cb2df60f4680e4aa5feafadf7b5cb1d5ae8be0451aa19c6aed2",
+        "gpu_platform_server-0.1.0-py3-none-any.whl": "0610cef794baceb005692be7d6f18cd84e6fb8a42cb995dd417b638d15f8115c",
+        "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+      }
+    },
+    "openapi_sha256": "451ab72f9245ae08e154a5a8446d416f78cabfe4324b1d03d34a7313ec485e5e",
+    "migration": 33
+  },
+  "limitations": [
+    "GPUReady is diagnostic output, not release or billing authority",
+    "Terminal logs unavailable on both nodes; collective start by termination is unknown",
+    "Only own rank1 Pod loss, not node power loss, network partition or independent physical GPU release",
+    "No full 1910-test rerun; 321 unique tests passed at latest version; no remote CI"
+  ],
+  "initial_failures": [
+    {
+      "kind": "fresh scope guard",
+      "effects": "0; archived preflight-only record before first and only GPU attempt"
+    },
+    {
+      "kind": "terminal log re-read unavailable",
+      "resolution": "Preserved initial record; finalization of same Failed/ReleaseVerified incident; no resubmission or migration; terminal collective start remains unknown"
+    },
+    {
+      "kind": "migration count assertion",
+      "resolution": "Updated 32 to33; checksum/rollback/tenant FK test rerun passed"
+    }
+  ],
+  "artifacts": [
+    ".local/serving-v055/live.log",
+    ".local/serving-v055/live-run.log",
+    ".local/serving-v055/finalize.log",
+    ".local/serving-v055/probe/before-finalization.json",
+    ".local/serving-v055/probe/terminal-log-readback.json",
+    ".local/serving-v055/probe/rank1-loss-result.json",
+    ".local/serving-v055/final-readback.json",
+    ".local/serving-v055/verification.json",
+    ".local/wheels-v055"
+  ],
+  "next": [
+    "T-VOL-02 checkpoint/report/restore and independent group recovery",
+    "C-OBS durable diagnostic/terminal log retention",
+    "Actual GPU inference after renewed disk preflight; OIDC/HA and ETA/reporting remain"
+  ]
+}

@@ -1,6 +1,16 @@
-# 전체 개발·테스트 진행 현황 — v0.54
+# 전체 개발·테스트 진행 현황 — v0.55
 
-## v0.54 현재 판정
+## v0.55 현재 판정
+
+[T-VOL-03d2 진단 profile](volcano-fault-probe.md)을 API/CLI·agent capability·compiler·Credit/시간 경계와 연결하고 실제 rank1 손실1회를 수용했다. 양 GPUReady 후 장애 주입, 양 exit137/Failed/ReleaseVerified, 청구23,000μC·available977,000μC·hold/예약0, 중복 생성·정산0이다. v0.54의 rank1 정상 완료 경합과 별도 사건이며 기존 결과를 고쳐 쓰지 않는다.
+
+종료 후 로그를 재조회하지 못해 terminal collective 시작 여부는 미확인으로 남긴다. 실제21객체·token 정리, controller4개 보존·DB22개 정지를 확인했다. 관련321시험 최종 통과/전체1,910수집, 신규28개다. [검증 JSON](../evidence/volcano-fault-probe-2026-09-19.json)에 초기 실패·최종 검증을 구분했다. 다음은 T-VOL-02b checkpoint/report/restore 및 독립 복구·C-OBS이며 실제 GPU 추론/OIDC/HA/ETA는 계속 미완료다. 제품 전체 완료율로 환산하지 않는다.
+
+---
+
+# v0.54 이력
+
+## v0.54 당시 판정
 
 [실제 장애 시험](volcano-fault-live-validation.md)의 4개 시나리오를 수용했다: rank0 손실, PodGroup/Job POST 응답 유실, agent 종료+worker 강제 재시작. 같은 UID·원래 deadline·중복 생성/정산0, 복구 후 weights1.75를 확인했다. **rank1 손실은2회 완료 경합으로 미수용**이며 별도 bounded fault probe가 다음 구현이다. 총6attempt/9Job·76,000μC, 잔여924,000μC/hold·예약0·44객체404·21DB 정지다. 신규25/관련192시험 통과, 제품 package/API/schema 변경0. [증거 JSON](../evidence/volcano-fault-live-2026-09-19.json).
 

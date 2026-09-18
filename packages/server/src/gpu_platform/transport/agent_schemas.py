@@ -9,6 +9,7 @@ from gpu_platform.transport.schemas import Input
 
 
 class AgentRegistration(Input):
+    fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
     report_profile: Literal["pod-log-v1", "pod-log-v2"] | None = None
     checkpoint_profile: Literal["rank-pvc-v1"] | None = None
@@ -34,6 +35,7 @@ class AgentUpdate(Input):
 
 
 class AgentView(BaseModel):
+    fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
     report_profile: Literal["pod-log-v1", "pod-log-v2"] | None = None
     checkpoint_profile: Literal["rank-pvc-v1"] | None = None

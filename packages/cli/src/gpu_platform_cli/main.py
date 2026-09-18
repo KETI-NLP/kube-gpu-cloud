@@ -424,6 +424,8 @@ def agent_register(
             "reason": reason,
             "runtime": identity.get("runtime", "local-simulated"),
         }
+        if identity.get("fault_probe_profile"):
+            values["fault_probe_profile"] = identity["fault_probe_profile"]
         if identity.get("rendezvous_profile"):
             values["rendezvous_profile"] = identity["rendezvous_profile"]
         if identity.get("checkpoint_profile"):

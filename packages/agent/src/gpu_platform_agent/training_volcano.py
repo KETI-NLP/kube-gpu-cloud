@@ -17,6 +17,8 @@ from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.quantities import same_resources
 
 PROFILE = "ddp-volcano-plan-v1"
+PROBE_PLAN = "ddp-volcano-fault-probe-plan-v1"
+PROBE = "gpu-ready-delay-v1"
 GROUP = "scheduling.k8s.io/group-name"
 QUEUE = "scheduling.volcano.sh/queue-name"
 
@@ -73,8 +75,14 @@ class OfflineOnly:
 
 
 def compile_plan(
-    config: DdpConfig, attempt_id: str, queue: QueueBinding, *, deadline_seconds: int = 60
+    config: DdpConfig,
+    attempt_id: str,
+    queue: QueueBinding,
+    *,
+    deadline_seconds: int = 60,
+    fault_probe_profile: str | None = None,
 ) -> TrainingPlan:
+    check(fault_probe_profile in {None, PROBE}, "invalid fault probe profile")
     uuid(attempt_id)
     check(type(deadline_seconds) is int and 1 <= deadline_seconds <= 60, "invalid deadline")
     check(
@@ -117,12 +125,26 @@ def compile_plan(
         template["spec"]["nodeSelector"]["kubernetes.io/arch"] = config["ranks"][rank][
             "architecture"
         ]
+        if fault_probe_profile:
+            from gpu_platform_agent.volcano_probe import command
+
+            container = template["spec"]["containers"][0]
+            container["command"][-1] = command(
+                rank, attempt_id, f"tcp://gp-{attempt_id}-rdzv.{config['namespace']}.svc:29500"
+            )
+            container["env"] = [
+                {
+                    "name": "GPU_PLATFORM_POD_UID",
+                    "valueFrom": {"fieldRef": {"apiVersion": "v1", "fieldPath": "metadata.uid"}},
+                }
+            ]
         seal(job)
     service = seal(old["service"])
     return TrainingPlan(
         canonical(
             {
-                "profile": PROFILE,
+                "profile": PROBE_PLAN if fault_probe_profile else PROFILE,
+                **({"fault_probe_profile": fault_probe_profile} if fault_probe_profile else {}),
                 "volcano_version": "1.15.2",
                 "state": "PlannedNotAdmitted",
                 "execution_enabled": False,
@@ -150,8 +172,15 @@ def validate_plan(
     queue: QueueBinding,
     *,
     deadline_seconds: int = 60,
+    fault_probe_profile: str | None = None,
 ) -> None:
-    expected = compile_plan(config, attempt_id, queue, deadline_seconds=deadline_seconds)
+    expected = compile_plan(
+        config,
+        attempt_id,
+        queue,
+        deadline_seconds=deadline_seconds,
+        fault_probe_profile=fault_probe_profile,
+    )
     check(plan.raw == expected.raw, "plan differs from pinned compiler output")
 
 
@@ -201,13 +230,17 @@ def bind_group(
 ) -> TrainingPlan:
     """Bind to the UID from a separately authorized create/read. No synthetic UID generation."""
     body = plan.body
-    check(body.get("profile") == PROFILE and "group_uid" not in body, "invalid unbound plan")
+    check(
+        body.get("profile") in {PROFILE, PROBE_PLAN} and "group_uid" not in body,
+        "invalid unbound plan",
+    )
     validate_plan(
         plan,
         config,
         body["attempt_id"],
         queue,
         deadline_seconds=body["jobs"][0]["spec"]["activeDeadlineSeconds"],
+        fault_probe_profile=body.get("fault_probe_profile"),
     )
     validate_object(body["podgroup"], current_group, uid_pin)
     body["group_uid"] = uid_pin
@@ -240,13 +273,17 @@ def validate_graph(
 ) -> dict:
     """Identity/spec observation only. Never returns execution, release, or billing authority."""
     body = plan.body
-    check(body.get("profile") == PROFILE and "group_uid" in body, "unbound training plan")
+    check(
+        body.get("profile") in {PROFILE, PROBE_PLAN} and "group_uid" in body,
+        "unbound training plan",
+    )
     # Recompile from trusted operator configuration to prevent a caller forging a plan/hash.
     expected = compile_plan(
         config,
         body["attempt_id"],
         queue,
         deadline_seconds=body["jobs"][0]["spec"]["activeDeadlineSeconds"],
+        fault_probe_profile=body.get("fault_probe_profile"),
     )
     expected = bind_group(expected, current_group, body["group_uid"], config=config, queue=queue)
     check(expected.raw == plan.raw, "bound plan differs from compiler output")

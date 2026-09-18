@@ -63,7 +63,7 @@ class Policy:
                 "CoordinatorMismatch", 409, "추론 계획은 serving coordinator가 필요합니다."
             )
         agent = self.c.execute(
-            "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
             (actor.tenant_id, project_id),
         ).fetchone()
         if agent and agent["disabled"]:
@@ -98,6 +98,12 @@ class Policy:
             raise Problem(
                 "RendezvousUnavailable", 422, "ClusterIP rendezvous 지원 agent가 필요합니다."
             )
+        if (
+            spec.get("kind") == "ddp-volcano-smoke"
+            and spec.get("template", {}).get("version") == 2
+            and (not agent or agent["fault_probe_profile"] != "gpu-ready-delay-v1")
+        ):
+            raise Problem("FaultProbeUnavailable", 422, "진단 profile 지원 agent가 필요합니다.")
         checkpoint = spec.get("checkpoint")
         v3 = spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {
             3,

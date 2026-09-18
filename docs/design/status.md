@@ -1,4 +1,26 @@
-# 현재 상태 — v0.54 Volcano 실제 장애 시험 4개 수용
+# v0.55 현재 상태 — GPU 준비 후 rank1 장애 수용
+
+2026-09-19 KST, 기반 `99e9af7`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [진단 profile 계약·실측](volcano-fault-probe.md) → [증거 JSON](../evidence/volcano-fault-probe-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+T-VOL-03d2를 구현했다. Volcano template v2/명시적 agent capability, CUDA GPUReady→20초 유한 대기→collective, 기존60초·공유 quota·내부 Credit, profile 관측 대조를 API/CLI·agent·compiler까지 연결했다. v1 compiler 출력과 기존45개 고정 파일은 유지한다. migration033·공개 OpenAPI가 추가됐다. 이전 agent 등록의 새 capability는 NULL이다.
+
+test_cluster의 기존 workstation1·spark-6bd6에서 **rank1 손실1회 수용**: 양 GPUReady 후 DELETE, 양 exit137, Finished/Failed/ReleaseVerified. 23,000GPU-ms/μC 청구, available977,000μC·held/예약0, 재전달 정산 불변. 종료 후 로그 조회는 불가능해 terminal collective 시작 여부를 UnknownLogsUnavailable로 남긴다. 삭제 직전 readiness와 실제 종료는 각각 확보했다. 최초 시험기 중단 원본을 보존하고 같은 사건만 정산·정리했으며 추가 GPU 시도0이다.
+
+새 tag5519a012ab의21객체404·SA401/파일삭제, 기존controller4개 UID/Available1, DB22개 정지를 독립 확인했다. 이 scope는 완료됐으므로 재사용하지 않는다. 기존21DB는 시작/migrate하지 않았고 별도 과거 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`는 그대로다. 원본 `.local/serving-v055`, wheel `.local/wheels-v055`.
+
+관련 고유321시험 최종 통과·신규28개, 전체1,910개 수집(전체 재실행 아님), ruff/format341파일·mypy219제품 소스/도구3개·6wheel263자료·고정45파일·OpenAPI 검증을 완료했다. migration 개수 시험의 초기 실패와 수정 후 재실행은 증거 JSON에 명시했다. 원격 CI 결과는 아니다.
+
+## 다음 큰 구현 묶음
+
+1. **T-VOL-02b checkpoint/report/restore**: [구현 티켓과 검증 기준](volcano-fault-probe.md)의 계약부터 이어간다. 별도 template/capability·고정 PVC UID/권한·양 rank checkpoint 완결성·lineage·source/ACK, 재시작/중복/권한/회계 시험을 묶는다. 실제 저장소 시험은 새 전용 범위를 먼저 확인한다.
+2. **독립 group recovery / C-OBS**: journal 소실·node 전원/network partition·독립 물리 반환은 아직 수용하지 않았다. 종료 로그 durable 수집을 포함하고 없는 자료를 추론으로 채우지 않는다.
+3. **추론·운영**: 실제 GPU 추론과 OIDC/HA·보고/ETA는 남아 있다. 추론 디스크의 마지막 공간 부족 관측은 v0.47이며 다시 측정한다.
+
+사용자가 큰 구현→시험 묶음의 자율 진행을 요청했다. 기존 승인 범위의 시험을 반복 확인하지 않는다. 새 host NRI/runtime 변경과 임의 기존 PVC/cache 사용은 기존 승인에 포함하지 않는다.
+
+---
+
+# v0.54 이력 — Volcano 실제 장애 시험 4개 수용
 
 2026-09-19 KST. 기반 `8d01927`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [장애 시험 결과](volcano-fault-live-validation.md) → [실행·재시도 검토](volcano-fault-live-review.md) → [증거 JSON](../evidence/volcano-fault-live-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

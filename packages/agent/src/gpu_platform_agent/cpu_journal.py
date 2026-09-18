@@ -159,6 +159,13 @@ class CpuJournal(Journal):
                             }:
                                 raise ProtocolError("unsupported reporting profile")
                             extra["reporting"] = grant["report_profile"]
+                        if grant.get("fault_probe_profile"):
+                            if (
+                                grant["fault_probe_profile"] != "gpu-ready-delay-v1"
+                                or self.identity.get("fault_probe_profile") != "gpu-ready-delay-v1"
+                            ):
+                                raise ProtocolError("unsupported fault probe profile")
+                            extra["fault_probe_profile"] = grant["fault_probe_profile"]
                         if grant.get("rendezvous_profile"):
                             if (
                                 grant["rendezvous_profile"] != "cluster-ip-v1"

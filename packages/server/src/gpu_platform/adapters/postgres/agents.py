@@ -20,7 +20,7 @@ class Agents:
 
     def get(self, actor, agent_id):
         row = self.c.execute(
-            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile,rendezvous_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, agent_id),
         ).fetchone()
         if row is None:
@@ -28,6 +28,11 @@ class Agents:
         return row
 
     def register(self, actor, values):
+        if (
+            values.get("fault_probe_profile")
+            and values["runtime"] != "kubernetes-ddp-volcano-experimental"
+        ):
+            raise Problem("FaultProbeUnavailable", 422, "Volcano runtime 전용 진단 profile입니다.")
         if (
             values.get("report_profile")
             or values.get("checkpoint_profile")
@@ -41,7 +46,7 @@ class Agents:
         if project is None:
             raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
         inserted = self.c.execute(
-            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile,rendezvous_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
             (
                 values["id"],
                 actor.tenant_id,
@@ -54,6 +59,7 @@ class Agents:
                 values.get("report_profile"),
                 values.get("checkpoint_profile"),
                 values.get("rendezvous_profile"),
+                values.get("fault_probe_profile"),
             ),
         ).fetchone()
         if not inserted:
@@ -135,6 +141,15 @@ class Agents:
             spec = self.c.execute(
                 "SELECT spec FROM control.workloads WHERE id=%s", (delivery.workload_id,)
             ).fetchone()["spec"]
+            if (
+                spec.get("kind") == "ddp-volcano-smoke"
+                and spec.get("template", {}).get("version") == 2
+            ):
+                if agent["fault_probe_profile"] != "gpu-ready-delay-v1":
+                    raise Problem(
+                        "FaultProbeUnavailable", 409, "진단 profile 지원 agent가 필요합니다."
+                    )
+                body["payload"] = {**body["payload"], "fault_probe_profile": "gpu-ready-delay-v1"}
             if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") == 2:
                 if agent["report_profile"] not in {"pod-log-v1", "pod-log-v2"}:
                     raise Problem(
@@ -254,6 +269,15 @@ class Agents:
                 "SELECT w.spec FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE a.id=%s",
                 (command["attempt_id"],),
             ).fetchone()["spec"]
+            if agent["runtime"] == "kubernetes-ddp-volcano-experimental":
+                expected_probe = spec.get("template", {}).get("version") == 2
+                expected_profile = (
+                    "ddp-volcano-fault-probe-v1" if expected_probe else "ddp-volcano-smoke-v1"
+                )
+                if group["scope"]["volcano"]["profile"] != expected_profile:
+                    raise Problem(
+                        "GroupIdentityConflict", 409, "승인된 Volcano profile과 다릅니다."
+                    )
             expected_rendezvous = (
                 "cluster-ip-v1" if spec.get("template", {}).get("version") == 5 else None
             )

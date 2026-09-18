@@ -1,6 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-v0.54: [Volcano 실제 장애 시험](docs/design/volcano-fault-live-validation.md)에서 rank0 손실·생성 응답 유실2개·agent/worker 재시작을 수용했다. rank1은2회 정상 완료 경합으로 미수용이며 별도 진단 profile이 다음 단계다. 전체44객체와 임시 token 정리를 확인했다.
+v0.55: [GPU 준비 후 rank1 장애 진단](docs/design/volcano-fault-probe.md)을 구현하고 실제 rank1 손실을 수용했다. 명시적 template v2·agent capability, 기존60초/내부 Credit 규칙을 유지한다. 양 rank exit137·Failed/ReleaseVerified, 관련321시험 최종 통과, 임시21객체 정리를 확인했다. 종료 후 로그 확보는 미완료로 기록했다.
+
 
 v0.53: [Volcano 미배치 취소 복구](docs/design/volcano-nonexecution-recovery.md)를 구현했다. 이전 실제 잔여 사건의 GPU 예약과 Credit 보류를 0청구로 해제하고 자원19개·단기 token 정리까지 확인했다. 삭제/바인딩 경합·UID·전체 rank 증거를 검증하며 다음은 실제 장애 조합 수용이다.
 

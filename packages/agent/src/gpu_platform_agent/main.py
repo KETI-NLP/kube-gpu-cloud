@@ -134,6 +134,7 @@ def main():
             "manage-inventory",
         ],
     )
+    parser.add_argument("--fault-probe-profile", choices=["gpu-ready-delay-v1"])
     parser.add_argument("--inventory-digest")
     parser.add_argument("--reason")
     parser.add_argument(
@@ -156,7 +157,13 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "init":
-            print(json.dumps(initialize(args.directory, args.backend)))
+            print(
+                json.dumps(
+                    initialize(
+                        args.directory, args.backend, fault_probe_profile=args.fault_probe_profile
+                    )
+                )
+            )
             return
         from gpu_platform_agent.cpu_jobs import CpuJobs
         from gpu_platform_agent.cpu_journal import CpuJournal
