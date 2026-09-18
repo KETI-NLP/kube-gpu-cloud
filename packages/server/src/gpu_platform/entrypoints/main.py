@@ -11,6 +11,7 @@ from gpu_platform.adapters.cluster_reader import read_cluster_snapshot
 from gpu_platform.adapters.cluster_signer import LocalClusterSigner
 from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
 from gpu_platform.adapters.gateway_tls import GatewayTLS
+from gpu_platform.adapters.native_watch import NativeWatch
 from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
@@ -55,6 +56,12 @@ def build(config, enable_access_issuer=True):
         cluster_reader=read_cluster_snapshot if cluster_signer and provider else None,
         reader_provider=provider,
         gateway_tls=gateway,
+        watch_factory=NativeWatch
+        if gateway
+        and cluster_signer
+        and provider
+        and provider.config.contract == "restricted-watch-v2"
+        else None,
     )
     return db, app
 

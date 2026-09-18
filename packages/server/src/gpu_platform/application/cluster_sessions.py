@@ -141,11 +141,14 @@ class ClusterSessionService:
         error = None
         try:
             proof = self.provider.verify()
+            contract = self.provider.descriptor()["contract"]
             if proof != {
                 "identity": "Matched",
                 "scope": "Matched",
-                "permission_checks": 19,
-                "permission_contract": "restricted-reader-v1",
+                "permission_checks": {"restricted-reader-v1": 19, "restricted-watch-v2": 23}[
+                    contract
+                ],
+                "permission_contract": contract,
                 "actual_negative_requests": False,
             }:
                 error = "ClusterVerificationFailed"

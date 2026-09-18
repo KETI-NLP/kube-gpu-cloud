@@ -81,6 +81,16 @@ class RestrictedObjectReader:
         self.scope()
         prefix = "/apis/batch/v1" if resource == "jobs" else "/api/v1"
         page = self.get(f"{prefix}/namespaces/{self.binding.namespace}/{resource}?limit=1000")
+        result = self.select(page, resource, allowed)
+        self.scope()
+        current = self.checked(token, lease_id, attempt_id)
+        if current != proof:
+            raise Problem("ObjectAuthorityChanged", 403, "조회 도중 권한/증거가 변경되었습니다.")
+        if object_uid is not None and not result:
+            raise Problem("NotFound", 404, "해당 UID의 객체를 관측하지 못했습니다.")
+        return {"items": result, "live_observation": True}
+
+    def select(self, page, resource, allowed):
         kind, version = ("Job", "batch/v1") if resource == "jobs" else ("Pod", "v1")
         items, metadata = page.get("items"), page.get("metadata", {})
         if (
@@ -124,13 +134,22 @@ class RestrictedObjectReader:
             # explicit conflicting or null item types still fail projection.
             typed = {"kind": kind, "apiVersion": version, **obj}
             result.append(self.project(typed, resource))
+        return result
+
+    def watch_list(self, token, lease_id, attempt_id, resource):
+        proof = self.checked(token, lease_id, attempt_id)
         self.scope()
-        current = self.checked(token, lease_id, attempt_id)
-        if current != proof:
-            raise Problem("ObjectAuthorityChanged", 403, "조회 도중 권한/증거가 변경되었습니다.")
-        if object_uid is not None and not result:
-            raise Problem("NotFound", 404, "해당 UID의 객체를 관측하지 못했습니다.")
-        return {"items": result, "live_observation": True}
+        prefix = "/apis/batch/v1" if resource == "jobs" else "/api/v1"
+        page = self.get(f"{prefix}/namespaces/{self.binding.namespace}/{resource}?limit=1000")
+        allowed = {str(e["object_uid"]): e for e in proof["items"] if e["resource"] == resource}
+        items = self.select(page, resource, allowed)
+        rv = page.get("metadata", {}).get("resourceVersion")
+        if not isinstance(rv, str) or not re.fullmatch(r"[0-9]{1,32}", rv):
+            raise self.invalid()
+        self.scope()
+        if self.checked(token, lease_id, attempt_id) != proof:
+            raise self.invalid()
+        return {"items": items, "resourceVersion": rv}
 
     def project(self, obj, resource):
         kind, version = ("Job", "batch/v1") if resource == "jobs" else ("Pod", "v1")

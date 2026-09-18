@@ -1,6 +1,6 @@
 # v0.34 연속 상태 조회·stream 권한 계약
 
-2026-09-18. R-07b4-b1 설계와 b2-a **sampled snapshot follow** 구현이다. Python API/CLI로 승인된 Job/Pod 상태를 반복 관찰한다. 기존 [gateway](kubernetes-gateway-contract.md)·[실제 접근 수용](gateway-live-contract.md)의 현재 권한/UID 검사를 재사용한다. native Kubernetes watch와 Pod log는 별도 후속 티켓이며 이번 기능을 그 기능으로 표시하지 않는다.
+2026-09-18. R-07b4-b1 설계와 b2-a **sampled snapshot follow** 구현이다. Python API/CLI로 승인된 Job/Pod 상태를 반복 관찰한다. 기존 [gateway](kubernetes-gateway-contract.md)·[실제 접근 수용](gateway-live-contract.md)의 현재 권한/UID 검사를 재사용한다. v0.35에서 [native watch](native-watch-contract.md)를 별도 구현했다. 이 문서의 sampled follow와 구분한다. Pod log는 명시 권한을 갖춘 후속 티켓이다.
 
 ## 권한과 호환 범위
 

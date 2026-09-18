@@ -89,13 +89,26 @@ def tls(tmp_path):
             )
             if state.fault == "delay-each":
                 time.sleep(0.15)
+            if "watch=true" in self.path and hasattr(state, "watch_raw"):
+                self.send_response(getattr(state, "watch_status", 200))
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Encoding", getattr(state, "watch_encoding", "identity"))
+                self.send_header("Content-Length", str(len(state.watch_raw)))
+                self.end_headers()
+                self.wfile.write(state.watch_raw)
+                return
             ns = values["namespace"]
             data = {"items": [], "metadata": {}}
             if self.path == module.SSR:
                 data = {
                     "status": {
                         "userInfo": {
-                            "username": f"system:serviceaccount:{ns}:access-reader",
+                            "username": f"system:serviceaccount:{ns}:"
+                            + (
+                                "access-watcher"
+                                if values.get("contract") == "restricted-watch-v2"
+                                else "access-reader"
+                            ),
                             "uid": values["service_account_uid"],
                             "groups": [
                                 "system:authenticated",
@@ -113,10 +126,15 @@ def tls(tmp_path):
                     data["status"]["userInfo"]["groups"].append("system:masters")
             elif self.path == module.SSAR:
                 attrs = body["spec"]["resourceAttributes"]
-                allowed = dict((json.dumps(a, sort_keys=True), v) for a, v in permissions(ns))[
-                    json.dumps(attrs, sort_keys=True)
-                ]
+                allowed = dict(
+                    (json.dumps(a, sort_keys=True), v)
+                    for a, v in permissions(ns, values.get("contract", "restricted-reader-v1"))
+                )[json.dumps(attrs, sort_keys=True)]
                 data = {"status": {"allowed": allowed}}
+                if state.fault == "log-allowed" and attrs.get("subresource") == "log":
+                    data["status"]["allowed"] = True
+                if state.fault == "watch-missing" and attrs.get("verb") == "watch":
+                    data["status"]["allowed"] = False
                 if state.fault == "overprivileged":
                     data["status"]["allowed"] = True
                 if state.fault == "missing-permission":

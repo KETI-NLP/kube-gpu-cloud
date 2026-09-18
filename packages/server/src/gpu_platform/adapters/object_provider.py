@@ -55,10 +55,11 @@ class ProviderConfig:
     service_account_uid: UUID
     ca_file: str = field(repr=False)
     token_file: str = field(repr=False)
+    contract: str = "restricted-reader-v1"
 
     @classmethod
     def load(cls, data):
-        if set(data) != {
+        if set(data) - {"contract"} != {
             "id",
             "epoch",
             "agent_id",
@@ -73,6 +74,9 @@ class ProviderConfig:
             "token_file",
         }:
             raise ValueError("invalid reader provider configuration")
+        contract = data.get("contract", "restricted-reader-v1")
+        if contract not in {"restricted-reader-v1", "restricted-watch-v2"}:
+            raise ValueError("invalid reader contract")
         url = urlsplit(data["server"])
         if (
             url.scheme != "https"
@@ -110,10 +114,11 @@ class ProviderConfig:
             UUID(data["service_account_uid"]),
             data["ca_file"],
             data["token_file"],
+            contract,
         )
 
 
-def permissions(namespace):
+def permissions(namespace, contract="restricted-reader-v1"):
     checks = []
     for name in ("kube-system", namespace):
         checks.append(({"group": "", "resource": "namespaces", "verb": "get", "name": name}, True))
@@ -143,6 +148,24 @@ def permissions(namespace):
         ({"group": "", "resource": "nodes", "verb": "list"}, False),
         ({"group": "", "resource": "pods", "verb": "list", "namespace": "default"}, False),
     ]
+    if contract == "restricted-watch-v2":
+        checks += [
+            ({"group": group, "resource": resource, "verb": "watch", "namespace": namespace}, True)
+            for resource, group in (("pods", ""), ("jobs", "batch"))
+        ]
+        checks += [
+            ({"group": "", "resource": "pods", "verb": "watch", "namespace": "default"}, False),
+            (
+                {
+                    "group": "",
+                    "resource": "pods",
+                    "subresource": "log",
+                    "verb": "get",
+                    "namespace": namespace,
+                },
+                False,
+            ),
+        ]
     return checks
 
 
@@ -193,9 +216,9 @@ class KubernetesObjectProvider:
             "server": self.config.server,
             "ca_sha256": self.config.ca_sha256,
             "service_account_uid": str(self.config.service_account_uid),
-            "service_account_name": "access-reader",
+            "service_account_name": self.account_name,
             "token_sha256": self._token_hash,
-            "contract": "restricted-reader-v1",
+            "contract": self.config.contract,
         }
         body["config_hash"] = hashlib.sha256(
             json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
@@ -217,7 +240,7 @@ class KubernetesObjectProvider:
                     "kind": "SelfSubjectAccessReview",
                     "spec": {"resourceAttributes": attrs},
                 }
-                for attrs, _ in permissions(self.config.binding.namespace)
+                for attrs, _ in permissions(self.config.binding.namespace, self.config.contract)
             )
         if not allowed:
             raise Problem(
@@ -284,7 +307,7 @@ class KubernetesObjectProvider:
             user = who.get("status", {}).get("userInfo", {})
             ns = self.config.binding.namespace
             if (
-                user.get("username") != f"system:serviceaccount:{ns}:access-reader"
+                user.get("username") != f"system:serviceaccount:{ns}:{self.account_name}"
                 or user.get("uid") != str(self.config.service_account_uid)
                 or sorted(user.get("groups", []))
                 != sorted(
@@ -305,7 +328,7 @@ class KubernetesObjectProvider:
                 )
                 if meta.get("uid") != uid or meta.get("deletionTimestamp"):
                     raise ValueError("namespace identity mismatch")
-            for attrs, allowed in permissions(ns):
+            for attrs, allowed in permissions(ns, self.config.contract):
                 status = (
                     await self.exchange(
                         "POST",
@@ -326,8 +349,8 @@ class KubernetesObjectProvider:
             return {
                 "identity": "Matched",
                 "scope": "Matched",
-                "permission_checks": len(permissions(ns)),
-                "permission_contract": "restricted-reader-v1",
+                "permission_checks": len(permissions(ns, self.config.contract)),
+                "permission_contract": self.config.contract,
                 "actual_negative_requests": False,
             }
 
@@ -341,3 +364,9 @@ class KubernetesObjectProvider:
             raise Problem(
                 "ProviderVerificationFailed", 503, "전용 신원/범위/권한 검증에 실패했습니다."
             ) from None
+
+    @property
+    def account_name(self):
+        return (
+            "access-watcher" if self.config.contract == "restricted-watch-v2" else "access-reader"
+        )

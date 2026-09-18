@@ -137,3 +137,13 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 | FR-07/14/15/46, UR-02 | 실제 CPU2개 Final Credit·stream 전후 원장/예약/조사 불변·SA 정리 | 물리 지출 상한·독립 deadline·운영 복구 |
 
 원본268행·11hash를 보존한다. b2-w native watch → b2-l 신규 로그 권한/전송을 계약/구현/부정·장애 시험 단위로 이어간다. 운영 공개 endpoint/CA·OIDC·HA/전역 quota·부하는 미완료다.
+
+
+## v0.35 — native watch 구현·검증
+
+| 요구/티켓 | 구현·검증 | 남은 범위 |
+|---|---|---|
+| UR-01, AC-03/04, R-07b4-b2-w | [native watch 계약](native-watch-contract.md), [실측 증거](../evidence/native-watch-2026-09-18.json): 별도 watcher23권한·list/RV/event·scope cursor·410/relist·BOOKMARK·실제 kubectl·회수·재시작·UID 교체 | log profile/전용 provider·Pod UID/container별 로그, 운영 HA/전역 제한 |
+| FR-07/14/15/46, UR-02 | 새 두 CPU 작업 Final 정산·접근 전후 원장 불변·전용 자원/SA 정리; 실패 시험은 별도 보존 | GPU 물리 소비 상한·독립 deadline·일반 실행/추론 |
+
+다음 구현은 R-07b4-b2-l 명시 로그 권한/전송/부정·장애 검증 묶음이다. 원본268행·11hash와 과거 미확정 회계를 보존한다.

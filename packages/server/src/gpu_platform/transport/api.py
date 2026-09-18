@@ -132,6 +132,7 @@ def create_app(
     cluster_signer=None,
     cluster_reader=None,
     gateway_tls=None,
+    watch_factory=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -280,7 +281,7 @@ def create_app(
             "cluster_snapshot_follow": "experimental-sampled-ndjson-v1"
             if gateway_tls and cluster_signer and reader_provider and cluster_reader
             else False,
-            "kubernetes_watch": False,
+            "kubernetes_watch": "experimental-scoped-native-v2" if watch_factory else False,
             "pod_logs": False,
             "kubernetes_reader": "experimental-loopback-tls-exec-v1"
             if gateway_tls and cluster_signer and reader_provider and cluster_reader
@@ -434,7 +435,9 @@ def create_app(
     sessions = register_cluster_access(
         app, service, run, token, key, cluster_signer, reader_provider, cluster_reader
     )
-    register_kubernetes_reader(app, sessions, run, token, gateway_tls, cluster_reader)
+    register_kubernetes_reader(
+        app, sessions, run, token, gateway_tls, cluster_reader, watch_factory
+    )
     register_snapshot_follow(app, sessions, run, token, gateway_tls, cluster_reader)
     register_access_leases(
         app, service, run, token, key, sessions if cluster_signer and reader_provider else None

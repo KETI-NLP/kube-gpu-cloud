@@ -7,9 +7,12 @@ from fastapi import Header, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
 
+from gpu_platform.application.watch_cursors import WatchCursors
 from gpu_platform.domain.models import Problem
 from gpu_platform.modules.identity.cluster_ports import CLUSTER_AUDIENCE
 from gpu_platform.transport.access_credentials import CredentialResponse
+from gpu_platform.transport.guarded_stream import SNAPSHOT_TIMEOUT
+from gpu_platform.transport.native_watch import NativeWatchResponse
 
 
 class GatewayView(BaseModel):
@@ -42,7 +45,7 @@ def status_response(code, reason, message):
     )
 
 
-def discovery(path):
+def discovery(path, watch=False):
     version = {"groupVersion": "batch/v1", "version": "v1"}
     group = {"name": "batch", "versions": [version], "preferredVersion": version}
     if path == "api":
@@ -68,7 +71,7 @@ def discovery(path):
                     "singularName": "pod" if pod else "job",
                     "namespaced": True,
                     "kind": "Pod" if pod else "Job",
-                    "verbs": ["get", "list"],
+                    "verbs": ["get", "list", "watch"] if watch else ["get", "list"],
                     "shortNames": ["po"] if pod else [],
                 }
             ],
@@ -76,7 +79,7 @@ def discovery(path):
     return None
 
 
-def validate_request(request, is_discovery):
+def validate_request(request, is_discovery, watch=False):
     if request.method != "GET":
         raise Problem("MethodNotAllowed", 405, "GET만 지원합니다.")
     if any(h.lower().startswith("impersonate-") for h in request.headers):
@@ -95,6 +98,13 @@ def validate_request(request, is_discovery):
     if len({k for k, _ in pairs}) != len(pairs):
         raise Problem("BadRequest", 400, "중복 query는 지원하지 않습니다.")
     for key, value in pairs:
+        if watch and not is_discovery:
+            if key in {"watch", "allowWatchBookmarks"} and value in {"true", "false", "1", "0"}:
+                continue
+            if key == "resourceVersion" and len(value) <= 64:
+                continue
+            if key == "timeoutSeconds" and re.fullmatch(r"(?:[1-9]|[12][0-9]|30)", value):
+                continue
         if key == "timeout" and re.fullmatch(r"(?:[1-9]|[1-5][0-9]|60)s", value):
             continue
         if not is_discovery and key == "limit" and re.fullmatch(r"[0-9]{1,4}", value):
@@ -103,7 +113,9 @@ def validate_request(request, is_discovery):
         raise Problem("BadRequest", 400, "지원하지 않는 query입니다.")
 
 
-def register_kubernetes_reader(app, manager, run, token, gateway, reader):
+def register_kubernetes_reader(app, manager, run, token, gateway, reader, watch_factory=None):
+    cursors = WatchCursors()
+    app.state.watch_cursors = cursors
     base = "/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/gateway"
 
     def configured():
@@ -148,7 +160,7 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader):
         methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],
         include_in_schema=False,
     )
-    def read(
+    async def read(
         lease_id: UUID,
         attempt_id: UUID,
         path: str,
@@ -159,8 +171,9 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader):
             configured()
             credential = token(authorization)
             proof = manager.objects(credential, lease_id, attempt_id)
-            value = discovery(path)
-            validate_request(request, value is not None)
+            enabled = watch_factory is not None
+            value = discovery(path, enabled)
+            validate_request(request, value is not None, enabled)
             if value is None:
                 match = re.fullmatch(
                     r"(api/v1|apis/batch/v1)/namespaces/([a-z0-9-]+)/(pods|jobs)(?:/([a-z0-9.-]+))?",
@@ -171,8 +184,43 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader):
                 prefix, namespace, resource, name = match.groups()
                 if namespace != proof["namespace"] or (prefix == "api/v1") != (resource == "pods"):
                     raise Problem("NotFound", 404, "접근 가능한 resource가 없습니다.")
-                snapshot = reader(manager, credential, lease_id, attempt_id, resource)
-                items = snapshot["items"]
+                watching = request.query_params.get("watch") in {"true", "1"}
+                if enabled and not name:
+                    bound = watch_factory(
+                        manager, gateway, credential, lease_id, attempt_id, resource
+                    )
+                    if watching:
+                        if "limit" in request.query_params:
+                            raise Problem("BadRequest", 400, "watch limit은 지원하지 않습니다.")
+                        version = cursors.resolve(
+                            request.query_params.get("resourceVersion", ""), bound.binding
+                        )
+                        return bound, version
+                    if any(
+                        k in request.query_params
+                        for k in ("resourceVersion", "allowWatchBookmarks", "timeoutSeconds")
+                    ):
+                        raise Problem(
+                            "BadRequest", 400, "새 list에는 watch query를 사용할 수 없습니다."
+                        )
+                    snapshot = bound.initial()
+                    position = cursors.issue(bound.binding, snapshot["resourceVersion"])
+                    items = snapshot["items"]
+                    for item in items:
+                        item["metadata"]["resourceVersion"] = position
+                else:
+                    if any(
+                        k in request.query_params
+                        for k in (
+                            "watch",
+                            "resourceVersion",
+                            "allowWatchBookmarks",
+                            "timeoutSeconds",
+                        )
+                    ):
+                        raise Problem("BadRequest", 400, "collection list/watch만 지원합니다.")
+                    position = None
+                    items = reader(manager, credential, lease_id, attempt_id, resource)["items"]
                 if name:
                     items = [i for i in items if i["metadata"]["name"] == name]
                     if len(items) != 1:
@@ -185,7 +233,7 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader):
                     value = {
                         "apiVersion": "v1" if resource == "pods" else "batch/v1",
                         "kind": "PodList" if resource == "pods" else "JobList",
-                        "metadata": {},
+                        "metadata": {"resourceVersion": position} if position else {},
                         "items": items,
                     }
             manager.objects(credential, lease_id, attempt_id)
@@ -193,6 +241,21 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader):
             return value
 
         try:
-            return run(work)
+            result = await app.state.follow_calls.call(lambda: run(work), SNAPSHOT_TIMEOUT)
+            if isinstance(result, tuple):
+                bound, version = result
+                app.state.follow_slots.acquire(lease_id)
+                return NativeWatchResponse(
+                    bound,
+                    version,
+                    int(request.query_params.get("timeoutSeconds", "30")),
+                    request.query_params.get("allowWatchBookmarks") in {"true", "1"},
+                    cursors,
+                    app.state.follow_calls,
+                    lambda: app.state.follow_slots.release(lease_id),
+                )
+            return result
+        except TimeoutError:
+            return status_response(503, "ServiceUnavailable", "조회 준비 시간이 초과됐습니다.")
         except Problem as error:
             return status_response(error.status, error.code, error.message)

@@ -98,6 +98,7 @@ def network(h, c, g):
         cluster_signer=c.signer,
         cluster_reader=read_cluster_snapshot,
         gateway_tls=gateway,
+        watch_factory=getattr(g, "watch_factory", None),
     )
     config = uvicorn.Config(
         app,

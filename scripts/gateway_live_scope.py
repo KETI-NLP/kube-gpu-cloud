@@ -63,6 +63,11 @@ def scope_manifests(namespace, tag):
 
 
 class Scope:
+    reader_account = "access-reader"
+
+    def manifests(self):
+        return scope_manifests(self.namespace, self.tag)
+
     def __init__(self, kubeconfig, here):
         self.here = here
         self.tag = uuid4().hex[:10]
@@ -183,7 +188,7 @@ class Scope:
 
     def prepare(self):
         self.inspect()
-        for path, body in scope_manifests(self.namespace, self.tag):
+        for path, body in self.manifests():
             self.record["uncertain_create"] = {"path": path, "name": body["metadata"]["name"]}
             self.save()
             made = self.call("POST", path, body)
@@ -198,7 +203,7 @@ class Scope:
             self.save()
         self.ns_uid = self.record["created"][0]["uid"]
         (self.here / "cluster-ca.pem").write_text(self.ca)
-        for name in ("agent-execution", "access-reader"):
+        for name in ("agent-execution", self.reader_account):
             response = self.call(
                 "POST",
                 f"/api/v1/namespaces/{self.namespace}/serviceaccounts/{name}/token",
@@ -230,7 +235,7 @@ class Scope:
         sa = next(
             r
             for r in self.record["created"]
-            if r["path"].endswith("/serviceaccounts/access-reader")
+            if r["path"].endswith("/serviceaccounts/" + self.reader_account)
         )
         return {
             "id": str(uuid4()),
@@ -239,7 +244,7 @@ class Scope:
             "server": DIRECT_SERVER,
             "ca_file": str(self.here / "cluster-ca.pem"),
             "ca_sha256": DIRECT_CA,
-            "token_file": str(self.here / "access-reader.token"),
+            "token_file": str(self.here / (self.reader_account + ".token")),
             "service_account_uid": sa["uid"],
             "cluster_uid": CLUSTER_UID,
             "namespace": self.namespace,

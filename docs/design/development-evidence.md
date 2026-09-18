@@ -1,6 +1,18 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.34. 기반640d27f. [연속 상태 조회 계약](stream-follow-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.35. 기반3505bf7. [native watch 계약](native-watch-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.35 native Kubernetes watch
+
+[watch 계약](native-watch-contract.md), [검증 JSON](../evidence/native-watch-2026-09-18.json). v1 reader는 get/list로 유지하고 opt-in v2 watcher를 별도 검증/활성화한다. 현재 observer의 Job/Pod 요약만 실제 이벤트로 전달한다. scope·승인 세대에 묶인 opaque cursor, list/event-RV, BOOKMARK,410/새 list, 재시작 경계를 구현했다. follow와 연결/동기 worker 한도를 공유하며 매 전송 전 및 idle 중 현재 권한·scope UID를 확인한다. 로그 권한과 schema는 늘리지 않았다.
+
+실제 두 CPU 작업이 Finished/Succeeded/ReleaseVerified/Final로 정산됐다. 최종 실행 차감43,000μC·잔액357,000μC·hold/열린 interval0이다. 전용 access-watcher의23개 권한 검사, list→실제 변경 이벤트·cursor 재연결·타 lease cursor410·실제 kubectl·연결 중 회수0.373초(개발 수용2초 이내)·API 재시작 후410/새 list·기존 UID DELETED/같은 이름 새 UID 제외·접근 전후 회계 불변을 통과했다. 전용15자원 및 Job/Pod/교체 Job 잔여0, 두 SA token401·임시 DB/토큰/키 삭제를 확인했다. 최종 CPU2개/suspended Job1개/GPU0·클러스터 설치0이다.
+
+관련 회귀207개가405.38초에 통과했고, 최종 native watch38개가88.25초에 통과했다. provider/import 경계26개도 통과했다. 이 실행들은 중복을 포함하며 전체899개는 수집만 확인했다(전체 suite 재실행 아님). ruff240파일·mypy167source(CI 범위)·OpenAPI 불변·6wheel/193 Python·SQL 소스 일치·schema026·고정40파일·원본11hash/268요구를 유지했다.15개 보존 DB는 시작/migrate하지 않고 중지 상태만 확인했다.
+
+첫 실제 실행은 kubectl JSON의 공백을 가정한 검증 오류로 중단됐다. 로컬 TLS/실제 kubectl로 원인을 재현하고 JSON event parsing으로 수정했다. 이 실행의 CPU2개도 Final 정산43,000μC였으며 최종 실행 잔액과 합산하지 않는다. namespace/SA는 정리했고 `.local/watch35/postgres`는 실패 증거로 중지·보존한다. 초기 unit/integration fixture 오류와 build cache/의존성 복구 이력은 검증 JSON에 기록했다.
+
+원시 기록 `.local/watch-v035`, 최종 실제 실행 `.local/watch35b`, wheel `.local/wheels-v035`. 최종 source/test/API267개 hash를 대조했다. 회수 시간은 개발 환경 연결 종료 관측이며 운영 p99 또는 최종 network byte 차단 보장이 아니다. 다음은 명시 log profile/전용 신원·Pod UID/container 고정·chunk 검증을 한 묶음으로 구현하는 R-07b4-b2-l이다.
 
 ## v0.34 권한을 재검사하는 연속 상태 조회
 
