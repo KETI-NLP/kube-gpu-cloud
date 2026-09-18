@@ -1,0 +1,1183 @@
+{
+  "started_at": "2026-09-18T15:04:20.076631+00:00",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+  "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+  "queue": "gp-volcpu-62aef54868",
+  "gpu_requests": 0,
+  "rbac_applied": false,
+  "created": [
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868",
+      "uid": "2fc14645-af59-4522-8d11-4e44cc1c5a14"
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/resourcequotas/trial",
+      "uid": "8d789e07-6659-49ee-a781-e15e6bd71556"
+    },
+    {
+      "path": "/apis/networking.k8s.io/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/networkpolicies/isolate",
+      "uid": "bcbe3ccf-a509-419c-94d4-13fa039b4f23"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-volcpu-62aef54868",
+      "uid": "2f1542db-9b4b-4b15-a812-0c3a7c5f53b6"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/complete",
+      "uid": "6eb26aae-dce9-4640-bcac-8f725a1d9e0b"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/complete-r0",
+      "uid": "3dff4d81-0236-4049-996b-f2237d1c4ffc"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/complete-r1",
+      "uid": "8a0ef94e-3988-46ae-9cd7-bceb0335e7f5"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/pending-cancel",
+      "uid": "db3ff3b7-6883-40de-8f51-1f1cb2d14ca1"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/pending-cancel-r0",
+      "uid": "bbdeefd9-fdd8-4278-bc23-ff931e734b3c"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/pending-cancel-r1",
+      "uid": "3c63596b-eb6b-460b-89f7-445e5d8747a2"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/rank-loss",
+      "uid": "0cc82aa1-d421-44cf-bef3-6aeb49cc2934"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/rank-loss-r0",
+      "uid": "e4a643ca-9cce-4177-9a26-4b554474a860"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/rank-loss-r1",
+      "uid": "ef69d764-57db-4350-abb9-1da0beea4c85"
+    }
+  ],
+  "intents": [
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868",
+      "manifest": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "gpu-platform-dev-p-volcpu-62aef54868",
+          "labels": {
+            "gpu-platform.dev/serving-test": "true",
+            "pod-security.kubernetes.io/enforce": "restricted"
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "2fc14645-af59-4522-8d11-4e44cc1c5a14"
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/resourcequotas/trial",
+      "manifest": {
+        "apiVersion": "v1",
+        "kind": "ResourceQuota",
+        "metadata": {
+          "name": "trial",
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868"
+        },
+        "spec": {
+          "hard": {
+            "requests.cpu": "1",
+            "requests.memory": "1Gi",
+            "requests.nvidia.com/gpu": "0",
+            "pods": "2",
+            "count/jobs.batch": "2"
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "8d789e07-6659-49ee-a781-e15e6bd71556"
+    },
+    {
+      "path": "/apis/networking.k8s.io/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/networkpolicies/isolate",
+      "manifest": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "isolate",
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868"
+        },
+        "spec": {
+          "podSelector": {},
+          "policyTypes": [
+            "Ingress",
+            "Egress"
+          ],
+          "ingress": [],
+          "egress": []
+        }
+      },
+      "state": "Confirmed",
+      "uid": "bcbe3ccf-a509-419c-94d4-13fa039b4f23"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-volcpu-62aef54868",
+      "manifest": {
+        "apiVersion": "scheduling.volcano.sh/v1beta1",
+        "kind": "Queue",
+        "metadata": {
+          "name": "gp-volcpu-62aef54868"
+        },
+        "spec": {
+          "weight": 1,
+          "reclaimable": false,
+          "capability": {
+            "cpu": "250m",
+            "memory": "512Mi"
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "2f1542db-9b4b-4b15-a812-0c3a7c5f53b6"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/complete",
+      "manifest": {
+        "apiVersion": "scheduling.volcano.sh/v1beta1",
+        "kind": "PodGroup",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "complete"
+        },
+        "spec": {
+          "minMember": 2,
+          "queue": "gp-volcpu-62aef54868",
+          "minResources": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "6eb26aae-dce9-4640-bcac-8f725a1d9e0b"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/complete-r0",
+      "manifest": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "complete-r0",
+          "ownerReferences": [
+            {
+              "apiVersion": "scheduling.volcano.sh/v1beta1",
+              "kind": "PodGroup",
+              "name": "complete",
+              "uid": "6eb26aae-dce9-4640-bcac-8f725a1d9e0b",
+              "controller": false,
+              "blockOwnerDeletion": false
+            }
+          ]
+        },
+        "spec": {
+          "parallelism": 1,
+          "completions": 1,
+          "backoffLimit": 0,
+          "activeDeadlineSeconds": 90,
+          "template": {
+            "metadata": {
+              "labels": {
+                "gpu-platform.dev/cpu-trial": "complete"
+              },
+              "annotations": {
+                "scheduling.k8s.io/group-name": "complete",
+                "scheduling.volcano.sh/queue-name": "gp-volcpu-62aef54868"
+              }
+            },
+            "spec": {
+              "schedulerName": "volcano",
+              "nodeSelector": {
+                "kubernetes.io/hostname": "workstation1",
+                "kubernetes.io/arch": "amd64"
+              },
+              "automountServiceAccountToken": false,
+              "restartPolicy": "Never",
+              "terminationGracePeriodSeconds": 1,
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 65532,
+                "runAsGroup": 65532,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "containers": [
+                {
+                  "name": "probe",
+                  "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+                  "imagePullPolicy": "Never",
+                  "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(15)"
+                  ],
+                  "env": [
+                    {
+                      "name": "NVIDIA_VISIBLE_DEVICES",
+                      "value": "void"
+                    }
+                  ],
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "readOnlyRootFilesystem": true,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    }
+                  },
+                  "resources": {
+                    "requests": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    },
+                    "limits": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "3dff4d81-0236-4049-996b-f2237d1c4ffc"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/complete-r1",
+      "manifest": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "complete-r1",
+          "ownerReferences": [
+            {
+              "apiVersion": "scheduling.volcano.sh/v1beta1",
+              "kind": "PodGroup",
+              "name": "complete",
+              "uid": "6eb26aae-dce9-4640-bcac-8f725a1d9e0b",
+              "controller": false,
+              "blockOwnerDeletion": false
+            }
+          ]
+        },
+        "spec": {
+          "parallelism": 1,
+          "completions": 1,
+          "backoffLimit": 0,
+          "activeDeadlineSeconds": 90,
+          "template": {
+            "metadata": {
+              "labels": {
+                "gpu-platform.dev/cpu-trial": "complete"
+              },
+              "annotations": {
+                "scheduling.k8s.io/group-name": "complete",
+                "scheduling.volcano.sh/queue-name": "gp-volcpu-62aef54868"
+              }
+            },
+            "spec": {
+              "schedulerName": "volcano",
+              "nodeSelector": {
+                "kubernetes.io/hostname": "spark-6bd6",
+                "kubernetes.io/arch": "arm64"
+              },
+              "automountServiceAccountToken": false,
+              "restartPolicy": "Never",
+              "terminationGracePeriodSeconds": 1,
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 65532,
+                "runAsGroup": 65532,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "containers": [
+                {
+                  "name": "probe",
+                  "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b",
+                  "imagePullPolicy": "Never",
+                  "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(15)"
+                  ],
+                  "env": [
+                    {
+                      "name": "NVIDIA_VISIBLE_DEVICES",
+                      "value": "void"
+                    }
+                  ],
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "readOnlyRootFilesystem": true,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    }
+                  },
+                  "resources": {
+                    "requests": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    },
+                    "limits": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "8a0ef94e-3988-46ae-9cd7-bceb0335e7f5"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/pending-cancel",
+      "manifest": {
+        "apiVersion": "scheduling.volcano.sh/v1beta1",
+        "kind": "PodGroup",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "pending-cancel"
+        },
+        "spec": {
+          "minMember": 2,
+          "queue": "gp-volcpu-62aef54868",
+          "minResources": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "db3ff3b7-6883-40de-8f51-1f1cb2d14ca1"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/pending-cancel-r0",
+      "manifest": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "pending-cancel-r0",
+          "ownerReferences": [
+            {
+              "apiVersion": "scheduling.volcano.sh/v1beta1",
+              "kind": "PodGroup",
+              "name": "pending-cancel",
+              "uid": "db3ff3b7-6883-40de-8f51-1f1cb2d14ca1",
+              "controller": false,
+              "blockOwnerDeletion": false
+            }
+          ]
+        },
+        "spec": {
+          "parallelism": 1,
+          "completions": 1,
+          "backoffLimit": 0,
+          "activeDeadlineSeconds": 90,
+          "template": {
+            "metadata": {
+              "labels": {
+                "gpu-platform.dev/cpu-trial": "pending-cancel"
+              },
+              "annotations": {
+                "scheduling.k8s.io/group-name": "pending-cancel",
+                "scheduling.volcano.sh/queue-name": "gp-volcpu-62aef54868"
+              }
+            },
+            "spec": {
+              "schedulerName": "volcano",
+              "nodeSelector": {
+                "kubernetes.io/hostname": "workstation1",
+                "kubernetes.io/arch": "amd64"
+              },
+              "automountServiceAccountToken": false,
+              "restartPolicy": "Never",
+              "terminationGracePeriodSeconds": 1,
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 65532,
+                "runAsGroup": 65532,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "containers": [
+                {
+                  "name": "probe",
+                  "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+                  "imagePullPolicy": "Never",
+                  "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(60)"
+                  ],
+                  "env": [
+                    {
+                      "name": "NVIDIA_VISIBLE_DEVICES",
+                      "value": "void"
+                    }
+                  ],
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "readOnlyRootFilesystem": true,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    }
+                  },
+                  "resources": {
+                    "requests": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    },
+                    "limits": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "bbdeefd9-fdd8-4278-bc23-ff931e734b3c"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/pending-cancel-r1",
+      "manifest": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "pending-cancel-r1",
+          "ownerReferences": [
+            {
+              "apiVersion": "scheduling.volcano.sh/v1beta1",
+              "kind": "PodGroup",
+              "name": "pending-cancel",
+              "uid": "db3ff3b7-6883-40de-8f51-1f1cb2d14ca1",
+              "controller": false,
+              "blockOwnerDeletion": false
+            }
+          ]
+        },
+        "spec": {
+          "parallelism": 1,
+          "completions": 1,
+          "backoffLimit": 0,
+          "activeDeadlineSeconds": 90,
+          "template": {
+            "metadata": {
+              "labels": {
+                "gpu-platform.dev/cpu-trial": "pending-cancel"
+              },
+              "annotations": {
+                "scheduling.k8s.io/group-name": "pending-cancel",
+                "scheduling.volcano.sh/queue-name": "gp-volcpu-62aef54868"
+              }
+            },
+            "spec": {
+              "schedulerName": "volcano",
+              "nodeSelector": {
+                "kubernetes.io/hostname": "spark-6bd6",
+                "kubernetes.io/arch": "arm64"
+              },
+              "automountServiceAccountToken": false,
+              "restartPolicy": "Never",
+              "terminationGracePeriodSeconds": 1,
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 65532,
+                "runAsGroup": 65532,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "containers": [
+                {
+                  "name": "probe",
+                  "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b",
+                  "imagePullPolicy": "Never",
+                  "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(60)"
+                  ],
+                  "env": [
+                    {
+                      "name": "NVIDIA_VISIBLE_DEVICES",
+                      "value": "void"
+                    }
+                  ],
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "readOnlyRootFilesystem": true,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    }
+                  },
+                  "resources": {
+                    "requests": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    },
+                    "limits": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "3c63596b-eb6b-460b-89f7-445e5d8747a2"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/rank-loss",
+      "manifest": {
+        "apiVersion": "scheduling.volcano.sh/v1beta1",
+        "kind": "PodGroup",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "rank-loss"
+        },
+        "spec": {
+          "minMember": 2,
+          "queue": "gp-volcpu-62aef54868",
+          "minResources": {
+            "cpu": "500m",
+            "memory": "512Mi"
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "0cc82aa1-d421-44cf-bef3-6aeb49cc2934"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/rank-loss-r0",
+      "manifest": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "rank-loss-r0",
+          "ownerReferences": [
+            {
+              "apiVersion": "scheduling.volcano.sh/v1beta1",
+              "kind": "PodGroup",
+              "name": "rank-loss",
+              "uid": "0cc82aa1-d421-44cf-bef3-6aeb49cc2934",
+              "controller": false,
+              "blockOwnerDeletion": false
+            }
+          ]
+        },
+        "spec": {
+          "parallelism": 1,
+          "completions": 1,
+          "backoffLimit": 0,
+          "activeDeadlineSeconds": 90,
+          "template": {
+            "metadata": {
+              "labels": {
+                "gpu-platform.dev/cpu-trial": "rank-loss"
+              },
+              "annotations": {
+                "scheduling.k8s.io/group-name": "rank-loss",
+                "scheduling.volcano.sh/queue-name": "gp-volcpu-62aef54868"
+              }
+            },
+            "spec": {
+              "schedulerName": "volcano",
+              "nodeSelector": {
+                "kubernetes.io/hostname": "workstation1",
+                "kubernetes.io/arch": "amd64"
+              },
+              "automountServiceAccountToken": false,
+              "restartPolicy": "Never",
+              "terminationGracePeriodSeconds": 1,
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 65532,
+                "runAsGroup": 65532,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "containers": [
+                {
+                  "name": "probe",
+                  "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+                  "imagePullPolicy": "Never",
+                  "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(60)"
+                  ],
+                  "env": [
+                    {
+                      "name": "NVIDIA_VISIBLE_DEVICES",
+                      "value": "void"
+                    }
+                  ],
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "readOnlyRootFilesystem": true,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    }
+                  },
+                  "resources": {
+                    "requests": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    },
+                    "limits": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "e4a643ca-9cce-4177-9a26-4b554474a860"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/rank-loss-r1",
+      "manifest": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "metadata": {
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868",
+          "name": "rank-loss-r1",
+          "ownerReferences": [
+            {
+              "apiVersion": "scheduling.volcano.sh/v1beta1",
+              "kind": "PodGroup",
+              "name": "rank-loss",
+              "uid": "0cc82aa1-d421-44cf-bef3-6aeb49cc2934",
+              "controller": false,
+              "blockOwnerDeletion": false
+            }
+          ]
+        },
+        "spec": {
+          "parallelism": 1,
+          "completions": 1,
+          "backoffLimit": 0,
+          "activeDeadlineSeconds": 90,
+          "template": {
+            "metadata": {
+              "labels": {
+                "gpu-platform.dev/cpu-trial": "rank-loss"
+              },
+              "annotations": {
+                "scheduling.k8s.io/group-name": "rank-loss",
+                "scheduling.volcano.sh/queue-name": "gp-volcpu-62aef54868"
+              }
+            },
+            "spec": {
+              "schedulerName": "volcano",
+              "nodeSelector": {
+                "kubernetes.io/hostname": "spark-6bd6",
+                "kubernetes.io/arch": "arm64"
+              },
+              "automountServiceAccountToken": false,
+              "restartPolicy": "Never",
+              "terminationGracePeriodSeconds": 1,
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 65532,
+                "runAsGroup": 65532,
+                "seccompProfile": {
+                  "type": "RuntimeDefault"
+                }
+              },
+              "containers": [
+                {
+                  "name": "probe",
+                  "image": "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b",
+                  "imagePullPolicy": "Never",
+                  "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(60)"
+                  ],
+                  "env": [
+                    {
+                      "name": "NVIDIA_VISIBLE_DEVICES",
+                      "value": "void"
+                    }
+                  ],
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "readOnlyRootFilesystem": true,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    }
+                  },
+                  "resources": {
+                    "requests": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    },
+                    "limits": {
+                      "cpu": "250m",
+                      "memory": "256Mi"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "state": "Confirmed",
+      "uid": "ef69d764-57db-4350-abb9-1da0beea4c85"
+    }
+  ],
+  "stages": [
+    {
+      "name": "preflight",
+      "nodes": [
+        {
+          "name": "workstation1",
+          "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+          "node_info": {
+            "architecture": "amd64",
+            "kubeletVersion": "v1.35.5+rke2r2",
+            "containerRuntimeVersion": "containerd://2.2.3-k3s1",
+            "operatingSystem": "linux"
+          },
+          "conditions": {
+            "NetworkUnavailable": "False",
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        },
+        {
+          "name": "spark-6bd6",
+          "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+          "node_info": {
+            "architecture": "arm64",
+            "kubeletVersion": "v1.35.5+rke2r2",
+            "containerRuntimeVersion": "containerd://2.2.3-k3s1",
+            "operatingSystem": "linux"
+          },
+          "conditions": {
+            "NetworkUnavailable": "False",
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        }
+      ],
+      "controllers": [
+        {
+          "kind": "Deployment",
+          "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+          "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+          "images": [
+            "docker.io/volcanosh/vc-webhook-manager:v1.15.2"
+          ]
+        },
+        {
+          "kind": "Deployment",
+          "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+          "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+          "images": [
+            "docker.io/volcanosh/vc-controller-manager:v1.15.2"
+          ]
+        },
+        {
+          "kind": "Deployment",
+          "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+          "uid": "f3616a92-eaa4-4251-8807-865978237067",
+          "images": [
+            "docker.io/volcanosh/vc-scheduler:v1.15.2"
+          ]
+        },
+        {
+          "kind": "Deployment",
+          "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+          "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+          "images": [
+            "registry.k8s.io/lws/lws:v0.10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rbac-server-dry-run-only",
+      "results": [
+        {
+          "kind": "Role",
+          "name": "volcano-training",
+          "diff": "Absent -> Proposed",
+          "server_dry_run": "Passed"
+        },
+        {
+          "kind": "RoleBinding",
+          "name": "volcano-training",
+          "diff": "Absent -> Proposed",
+          "server_dry_run": "Passed"
+        },
+        {
+          "kind": "ClusterRole",
+          "name": "gpu-platform-volcano-gpu-platform-dev-p-volcpu-62aef54868",
+          "diff": "Absent -> Proposed",
+          "server_dry_run": "Passed"
+        },
+        {
+          "kind": "ClusterRoleBinding",
+          "name": "gpu-platform-volcano-gpu-platform-dev-p-volcpu-62aef54868",
+          "diff": "Absent -> Proposed",
+          "server_dry_run": "Passed"
+        }
+      ],
+      "sha256": "0ed2f3e83199b5902b0da3b5791216b7b2b2f5f3fb88cd6aa1a9164cb54dffc0",
+      "service_account": "NotCreated",
+      "permission_acceptance": false
+    },
+    {
+      "name": "complete-gang-wait",
+      "observed_seconds": 10,
+      "pod_uids": [
+        "7f1408e9-eeaa-4164-bf8a-5591f463c9d6",
+        "cb55cbb6-1ddd-45ed-b85c-cdd89830c584"
+      ]
+    },
+    {
+      "name": "complete-two-nodes-running",
+      "pod_uids": [
+        "7f1408e9-eeaa-4164-bf8a-5591f463c9d6",
+        "cb55cbb6-1ddd-45ed-b85c-cdd89830c584"
+      ]
+    },
+    {
+      "name": "both-ranks-complete"
+    },
+    {
+      "name": "complete-cleaned",
+      "remaining_pods": 0
+    },
+    {
+      "name": "pending-cancel-gang-wait",
+      "observed_seconds": 10,
+      "pod_uids": [
+        "c278db62-acac-4c5e-9268-4641681c400c",
+        "8b97e279-86c5-49be-aacf-c37f77bf0f91"
+      ]
+    },
+    {
+      "name": "pending-cancel-cleaned",
+      "remaining_pods": 0
+    },
+    {
+      "name": "rank-loss-gang-wait",
+      "observed_seconds": 10,
+      "pod_uids": [
+        "31fe4e75-7e30-4db6-9b1a-d71a07099f62",
+        "73efea11-1748-4709-a7f0-ec57b212ee73"
+      ]
+    },
+    {
+      "name": "rank-loss-two-nodes-running",
+      "pod_uids": [
+        "31fe4e75-7e30-4db6-9b1a-d71a07099f62",
+        "73efea11-1748-4709-a7f0-ec57b212ee73"
+      ]
+    },
+    {
+      "name": "rank-loss-observed",
+      "lost_uid": "73efea11-1748-4709-a7f0-ec57b212ee73",
+      "peer_uid": "31fe4e75-7e30-4db6-9b1a-d71a07099f62",
+      "peer_still_present": true,
+      "observed_pod_uids": [
+        "31fe4e75-7e30-4db6-9b1a-d71a07099f62"
+      ]
+    },
+    {
+      "name": "rank-loss-cleaned",
+      "remaining_pods": 0
+    }
+  ],
+  "cleanup": [
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/complete-r0",
+      "uid": "3dff4d81-0236-4049-996b-f2237d1c4ffc"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/complete-r1",
+      "uid": "8a0ef94e-3988-46ae-9cd7-bceb0335e7f5"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/complete",
+      "uid": "6eb26aae-dce9-4640-bcac-8f725a1d9e0b"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/pending-cancel-r0",
+      "uid": "bbdeefd9-fdd8-4278-bc23-ff931e734b3c"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/pending-cancel-r1",
+      "uid": "3c63596b-eb6b-460b-89f7-445e5d8747a2"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/pending-cancel",
+      "uid": "db3ff3b7-6883-40de-8f51-1f1cb2d14ca1"
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/pods/rank-loss-r1-j7nts",
+      "uid": "73efea11-1748-4709-a7f0-ec57b212ee73"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/rank-loss-r0",
+      "uid": "e4a643ca-9cce-4177-9a26-4b554474a860"
+    },
+    {
+      "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/jobs/rank-loss-r1",
+      "uid": "ef69d764-57db-4350-abb9-1da0beea4c85"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-volcpu-62aef54868/podgroups/rank-loss",
+      "uid": "0cc82aa1-d421-44cf-bef3-6aeb49cc2934"
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868",
+      "uid": "2fc14645-af59-4522-8d11-4e44cc1c5a14"
+    },
+    {
+      "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-volcpu-62aef54868",
+      "uid": "2f1542db-9b4b-4b15-a812-0c3a7c5f53b6"
+    }
+  ],
+  "accepted": true,
+  "cleanup_complete": true,
+  "rbac_manifest": {
+    "apiVersion": "v1",
+    "kind": "List",
+    "items": [
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "Role",
+        "metadata": {
+          "name": "volcano-training",
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868"
+        },
+        "rules": [
+          {
+            "apiGroups": [
+              "scheduling.volcano.sh"
+            ],
+            "resources": [
+              "podgroups"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "create",
+              "delete"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "services"
+            ],
+            "verbs": [
+              "list"
+            ]
+          }
+        ]
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "RoleBinding",
+        "metadata": {
+          "name": "volcano-training",
+          "namespace": "gpu-platform-dev-p-volcpu-62aef54868"
+        },
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "Role",
+          "name": "volcano-training"
+        },
+        "subjects": [
+          {
+            "kind": "ServiceAccount",
+            "name": "agent-execution",
+            "namespace": "gpu-platform-dev-p-volcpu-62aef54868"
+          }
+        ]
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRole",
+        "metadata": {
+          "name": "gpu-platform-volcano-gpu-platform-dev-p-volcpu-62aef54868"
+        },
+        "rules": [
+          {
+            "apiGroups": [
+              "scheduling.volcano.sh"
+            ],
+            "resources": [
+              "queues"
+            ],
+            "resourceNames": [
+              "gp-volcpu-62aef54868"
+            ],
+            "verbs": [
+              "get"
+            ]
+          }
+        ]
+      },
+      {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRoleBinding",
+        "metadata": {
+          "name": "gpu-platform-volcano-gpu-platform-dev-p-volcpu-62aef54868"
+        },
+        "roleRef": {
+          "apiGroup": "rbac.authorization.k8s.io",
+          "kind": "ClusterRole",
+          "name": "gpu-platform-volcano-gpu-platform-dev-p-volcpu-62aef54868"
+        },
+        "subjects": [
+          {
+            "kind": "ServiceAccount",
+            "name": "agent-execution",
+            "namespace": "gpu-platform-dev-p-volcpu-62aef54868"
+          }
+        ]
+      }
+    ]
+  },
+  "final_readback": {
+    "at": "2026-09-18T15:06:20.482925+00:00",
+    "roots": [
+      {
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-volcpu-62aef54868",
+        "http_status": 404
+      },
+      {
+        "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-volcpu-62aef54868",
+        "http_status": 404
+      }
+    ],
+    "controllers": [
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "available": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "available": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "available": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "available": 1
+      }
+    ],
+    "remaining_queues": [
+      {
+        "name": "default",
+        "uid": "be57bf5b-8197-4fb3-8897-6f32d4238fb7",
+        "state": "Open"
+      },
+      {
+        "name": "root",
+        "uid": "0db85549-5d3b-4a44-99be-5617d189866b",
+        "state": "Open"
+      }
+    ]
+  },
+  "local_verification": {
+    "targeted_passed": 103,
+    "test_reports": {
+      "cpu-compiler-tests.xml": 47,
+      "control-regression.xml": 56
+    },
+    "new_tests": 10,
+    "collected": 1769,
+    "full_suite_rerun": false,
+    "ruff": "Passed",
+    "formatted_files": 328,
+    "mypy_product_sources": 218,
+    "new_script_typecheck": "Passed with follow-imports=silent",
+    "initial_script_typecheck": "Expanded to old non-CI scripts and found existing errors plus new record inference errors; new record annotated, product CI scope and isolated new script passed",
+    "package_changes": false,
+    "wheel_rebuild": false
+  },
+  "limitations": [
+    "CPU scheduler probe only; no product API/worker/agent live execution",
+    "RBAC dry-run only; SA permissions not accepted",
+    "GPU DDP, rank0 loss, product crash/lost-response, checkpoint/report/restore and Credit reconciliation remain",
+    "No independent physical GPU release or time enforcement",
+    "Local harness finally does not survive host loss; inspect uncertain root intents before manual cleanup",
+    "No new NRI installation or image pull; inference disk gate not refreshed"
+  ],
+  "artifacts": {
+    ".local/serving-v051/live-1/result.json": "28ec38351ed05973e416823f6d8274bb268523b14bcc0aa1a20183ad7bb83d7e",
+    ".local/serving-v051/live-1/rbac.json": "0ed2f3e83199b5902b0da3b5791216b7b2b2f5f3fb88cd6aa1a9164cb54dffc0",
+    ".local/serving-v051/live-1/final-readback.json": "aa92dbe73f9fe135970279acbae4465bf376b5a69dfa5b41b9c7ea76a585edec",
+    ".local/serving-v051/cpu-compiler-tests.xml": "5ebb7e65ea8afc2e34d4462255c87ab81963108e0b74e6d97ebf4427912d33fa",
+    ".local/serving-v051/control-regression.xml": "98c516a4f2da3f5452e84254cb41cb31975785e64ac12a7948c1eb9fb3f6c366",
+    "scripts/validate_training_volcano_live.py": "c3d10aedeacacd5d063de775c83ea4864c0fa723730416b84d40bd0f7f1f4795",
+    "tests/test_training_volcano_live.py": "0d289a38ef92a2d27183228f5d1cf5f810a7406cbb9107547447db532a75068f"
+  }
+}

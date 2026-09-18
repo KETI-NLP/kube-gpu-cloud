@@ -1,5 +1,7 @@
 # Volcano 학습 추가 RBAC 검토 — v0.50
 
+v0.51 후속: [임시 CPU scope](volcano-training-cpu-validation.md)의 실제 namespace/Queue UID를 사용해 위 생성물4개의 이름404·서버 dry-run을 통과했다. 적용0·agent SA 생성0이므로 실제 agent 권한 수용은 아니다. 기존 운영 DDP namespace는404이며 bootstrap부터 재검토해야 한다. 아래는 v0.50 당시 이력이다.
+
 2026-09-18. [실험용 학습 제어](volcano-training-control-contract.md)의 추가 권한 생성 계약이다. **이번에는 생성기/로컬 시험만 완료했으며 클러스터 적용·server-side dry-run은 하지 않았다.** 기존 Volcano1.15.2/LWS0.10.0 controller 설치를 반복하지 않는다.
 
 기존 DDP 전용 namespace·agent-execution ServiceAccount·workload ServiceAccount, restricted Pod 정책, GPU2/CPU4/RAM8Gi와 Job2/Pod2/Service1 상한, 두 노드/namespace identity read 권한이 전제다. 다른 프로젝트와 namespace를 공유하지 않는다. 실제 적용 전에 이 선행 자원들의 현재 UID/권한과 Queue UID/Open을 읽어 대조해야 한다.

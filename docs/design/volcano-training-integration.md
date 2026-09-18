@@ -1,5 +1,7 @@
 # Volcano의 학습·추론 공통 역할과 학습 통합 후속
 
+v0.51 추가: [학습 rank Job CPU 수용](volcano-training-cpu-validation.md)에서 실제 gang 대기/해제·완료·Pending 취소·rank1 손실·정리를 통과했다. T-VOL-03은 **CPU scheduler 부분 수용**이며 제품 agent→GPU DDP·checkpoint/report/회계는 남는다. 아래 표와 티켓 설명은 v0.48 당시 기준이다.
+
 v0.50 추가: T-VOL-02 smoke 제어 구현은 [별도 계약](volcano-training-control-contract.md)을 따른다. 기존 학습 runtime는 그대로이며 새 `ddp-volcano-smoke`만 Volcano 경로를 선택한다. 실제 gang 실측(T-VOL-03)은 후속이다.
 
 2026-09-18 / v0.48. 사용자 질문에 따라 현재 구현과 목표를 구분한다. **Volcano는 멀티노드 학습과 추론에 모두 사용하는 scheduler 후보/선택이다. 추론 전용 도구가 아니다.** [공식1.15 소개](https://volcano.sh/docs/v1.15.0/home/introduction/)는 PyTorch 등 분산 학습과 gang scheduling·queue를 다룬다. [gang 설명](https://volcano.sh/docs/scheduler/plugins/gang/)은 서로 협력하는 프로세스 집합의 자원 확보를 설명한다.

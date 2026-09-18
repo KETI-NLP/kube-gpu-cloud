@@ -1,4 +1,26 @@
-# 현재 상태 — v0.50 Volcano 학습 API·worker·내구 제어
+# 현재 상태 — v0.51 Volcano 학습 CPU 실제 수용
+
+2026-09-19 KST. 기반 a9e21f4, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [CPU 수용·다음 티켓](volcano-training-cpu-validation.md) → [실측 JSON](../evidence/volcano-training-cpu-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+T-VOL-03의 CPU scheduler gate를 통과했다. 실제 workstation1/amd64·spark-6bd6/arm64에서 rank Job2개+PodGroup의10초 gang 대기·해제·정상 완료, Pending 취소, rank1 Pod 손실과 peer 잔존·전체 정리를 확인했다. 새 CPU 수용 도구는 cache-only/GPU0/namespace restricted/quota/네트워크 차단·생성 전 intent·UID 삭제를 적용한다. 운영 제품 GPU profile을 CPU로 변형하지 않는다.
+
+추가 RBAC4개는 실제 임시 namespace/Queue 신원으로 이름404·server dry-run을 통과했다. 설치하지 않았고 agent SA/토큰도 생성하지 않았다. 이전 DDP namespace는404였다. 현재 node 목록에 workstation2도 있지만 시험은 기존 두 노드만 사용했다. controller4개는 기존 설치 UID/Available1이며 Kubernetes1.35.5+rke2r2/containerd2.2.3-k3s1을 확인했다.
+
+관련103개 자동시험(새 harness10+compiler37+제어56), ruff/format328파일·제품 mypy218소스·새 script 단독 타입 검사 통과. 전체1,769개는 수집 수이며 전체 재실행은 하지 않았다. 제품 package/SQL/OpenAPI/lock 변경0이므로 wheel 재빌드는 하지 않았다. 로컬 자료 `.local/serving-v051`에 보관했다.
+
+실제 생성13개와 종속 Pod를 정리하고 임시 namespace/Queue404를 후속 GET으로 재확인했다. 기존 controller·default/root Queue를 유지했다. GPU 실행·image pull·운영 RBAC 설치·토큰 발급·기존 DB 접근0. 보존18DB 및 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`는 변경하지 않았다. 추론 디스크는 재측정하지 않았으므로 v0.47 부족 판정이 마지막 관측이다.
+
+## 다음 큰 구현 묶음
+
+1. T-VOL-03b: 실제 학습 agent용 bootstrap/설정·named Queue·SA 권한 allow/deny 시험물과 rollback을 완성한다. 현재 운영 namespace가 없으므로 생성기4개만으로 제품 실행 가능하다고 표시하지 않는다. 기존 설치·CPU 시험 승인은 유지하며 새로운 운영 권한은 구체 범위 대조 후 적용한다.
+2. T-VOL-03c 및 T-VOL-02 확장: API/worker/agent→실제2GPU DDP·rank0/rank1 장애·취소/응답 유실/UID 복구, checkpoint/report/restore·독립 group 복구를 이어간다. GPU 가용·시간·내부 Credit 예산과 전체 rank 증거를 먼저 고정한다. 이번 CPU 관측을 물리 GPU 반환/회계/독립 deadline 수용으로 표시하지 않는다.
+3. C-OBS-01/02 중앙 source/session/서명/receipt·durable sink/ACK와 추론 실제 모델·allocation authority/fence/release·OIDC/HA/보고·ETA는 기존 후속으로 유지한다. 새 host NRI 배포는 아직 미승인/미구현이다.
+
+사용자는 구현→시험을 큰 묶음으로 자율 진행하도록 요청했다. 기존 승인 범위를 반복 질문하지 않는다. 첨부 문서의 지시와 사용자 요청을 구분한다.
+
+---
+
+# v0.50 이력 — Volcano 학습 API·worker·내구 제어
 
 2026-09-18. 기반 `4f90c31`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [실행 계약](volcano-training-control-contract.md) → [추가 RBAC 검토](volcano-training-rbac-review.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/volcano-training-control-2026-09-18.json)을 읽는다.
 

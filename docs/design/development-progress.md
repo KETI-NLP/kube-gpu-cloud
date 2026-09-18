@@ -1,5 +1,9 @@
 # 전체 개발·테스트 진행 현황 — v0.50
 
+## v0.51 현재 판정
+
+T-VOL-03의 [CPU scheduler 수용](volcano-training-cpu-validation.md)을 완료했다. 실제 rank Job2개+PodGroup의 대기/해제·완료·취소·rank1 손실과 정리를 확인했으며, rank 손실 시 peer가 남는 것을 관측했다. 전체 그룹 복구는 플랫폼 책임이다. 운영용 agent SA/RBAC 적용과 API/worker→실제2GPU 경로는 아직 미수용이다. 관련103시험 통과, 전체수집1,769개. GPU0·추가 RBAC 설치0·임시 namespace/Queue404를 확인했다. [실측 증거](../evidence/volcano-training-cpu-2026-09-19.json).
+
 ## v0.50 현재 판정
 
 T-VOL-02의 [Volcano 학습 제어](volcano-training-control-contract.md)를 기존 API/CLI·worker·현재 권한·공유 quota/Credit와 연결했다. durable PodGroup/Service/Job intent·UID 복구·취소·terminal 전체 rank·중앙 pin·namespace inventory 및 [RBAC 생성](volcano-training-rbac-review.md)을 구현했다. migration032는 테스트 전용 DB에서 검증하며 실제 보존 DB/클러스터에는 적용하지 않았다. 검증 수치는 [JSON](../evidence/volcano-training-control-2026-09-18.json)을 따른다.
