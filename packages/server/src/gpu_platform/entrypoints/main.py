@@ -10,6 +10,7 @@ from gpu_platform.adapters.agent_runtime import RoutedRuntime
 from gpu_platform.adapters.cluster_reader import read_cluster_snapshot
 from gpu_platform.adapters.cluster_signer import LocalClusterSigner
 from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
+from gpu_platform.adapters.gateway_tls import GatewayTLS
 from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
@@ -37,6 +38,11 @@ def build(config, enable_access_issuer=True):
         if enable_access_issuer and config.get("cluster_issuer")
         else None
     )
+    gateway = (
+        GatewayTLS.load(config["gateway_tls"])
+        if enable_access_issuer and config.get("gateway_tls")
+        else None
+    )
     validate_cluster_signers(signer, cluster_signer)
     db = Database(config["database_url"])
     app = create_app(
@@ -48,6 +54,7 @@ def build(config, enable_access_issuer=True):
         cluster_signer=cluster_signer,
         cluster_reader=read_cluster_snapshot if cluster_signer and provider else None,
         reader_provider=provider,
+        gateway_tls=gateway,
     )
     return db, app
 
@@ -72,7 +79,21 @@ def main():
     db, app = build(config, enable_access_issuer=args.command == "api")
     try:
         if args.command == "api":
-            uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
+            tls = {}
+            if config.get("gateway_tls"):
+                gateway = GatewayTLS.load(config["gateway_tls"])
+                if gateway.origin != f"https://127.0.0.1:{args.port}":
+                    raise ValueError("Gateway origin must match the API listener port")
+                tls = {"ssl_certfile": gateway.cert_file, "ssl_keyfile": gateway.key_file}
+            uvicorn.run(
+                app,
+                host="127.0.0.1",
+                port=args.port,
+                access_log=False,
+                proxy_headers=False,
+                timeout_graceful_shutdown=5,
+                **tls,
+            )
         elif args.command == "openapi":
             print(json.dumps(app.openapi(), indent=2, sort_keys=True))
         else:

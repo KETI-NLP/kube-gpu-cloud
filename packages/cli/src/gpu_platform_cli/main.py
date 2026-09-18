@@ -1,5 +1,6 @@
 import hashlib
 import json
+import ssl
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Annotated
@@ -9,6 +10,7 @@ import typer
 from gpu_platform_client.client import ApiError, Client
 
 from gpu_platform_cli.access_leases import register_access_cli
+from gpu_platform_cli.cluster_config import private_token
 from gpu_platform_cli.credits import register_credit_cli
 from gpu_platform_cli.recovery import register_recovery_cli
 
@@ -31,17 +33,27 @@ def options(
         ".local/alice.token"
     ),
     output: Annotated[str, typer.Option()] = "json",
+    ca_file: Annotated[Path | None, typer.Option()] = None,
 ):
     if output != "json":
         raise typer.BadParameter("Only json output is supported")
-    ctx.obj = {"url": url, "token_file": token_file}
+    ctx.obj = {"url": url, "token_file": token_file, "ca_file": ca_file}
 
 
 @contextmanager
 def connection(ctx):
     try:
-        token = ctx.obj["token_file"].read_text().strip()
-        with Client(ctx.obj["url"], token) as client:
+        token = (
+            private_token(ctx.obj["token_file"])
+            if ctx.obj.get("private_credential")
+            else ctx.obj["token_file"].read_text().strip()
+        )
+        verify = (
+            ssl.create_default_context(cafile=str(ctx.obj["ca_file"]))
+            if ctx.obj.get("ca_file")
+            else True
+        )
+        with Client(ctx.obj["url"], token, verify=verify) as client:
             yield client
     except ApiError as error:
         typer.echo(json.dumps({"error": {"code": error.code, "message": error.message}}), err=True)

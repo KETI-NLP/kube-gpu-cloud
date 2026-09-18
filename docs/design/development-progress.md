@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.31
+# 전체 개발·테스트 진행 현황 — v0.32
 
 2026-09-18. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원과 실제 보고·수집기 장애 복구를 v5 한 여정으로 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -15,13 +15,21 @@
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합; v0.23 만료/격리·backlog 보존·수동 GC | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
-| 사용자 kubeconfig | v0.27 lease 관리; v0.28 개발용 단기 발급·probe gate; v0.29 불변 Job/Pod UID·owner/project 증거 조회; v0.30 고정 TLS/전용 SA; v0.31 별도 cluster audience·사용자 세션·단기 인증·Job/Pod snapshot API/CLI, 실제 SA/중앙 DB 발급·회수 | Kubernetes 호환 gateway·kubeconfig/exec auth·OIDC·회수 SLO | 제한 조회 API 구현·kubeconfig 미구현 |
+| 사용자 kubeconfig | v0.27~31 lease·별도 cluster 세션·현재 권한·UID/전용 SA 기반 snapshot; v0.32 개발 TLS Kubernetes discovery/Job·Pod 조회·token 없는 kubeconfig·CLI exec·실제 kubectl 재시작/회수 | 실제 두 사용자 workload 격리·운영 endpoint/CA·OIDC·watch/log·회수 SLO | 개발용 제한 kubeconfig 구현·운영 수용 미완료 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
 | 선택 웹 UI | API를 원본으로 유지하는 설계 | 핵심 API 안정 후 구현, UI 제거 상태의 기능 동등 시험 | 미구현·핵심 실행의 선행 아님 |
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## v0.31 현재 판정
+## v0.32 현재 판정
+
+[제한 Kubernetes gateway 계약](kubernetes-gateway-contract.md)에 따라 현재 lease/attempt 권한 뒤의 discovery·namespaced Job/Pod JSON 조회를 구현했다. 개발용 loopback HTTPS origin/CA와 credential 없는 kubeconfig를 연결했다. CLI exec는 수정된 주소/CA·TLS 우회·proxy/SNI 설정을 발급 전에 차단하고 서버에서도 binding·현재 소유권을 재검사한다. token은 최대60초이며 파일에 저장하지 않는다.
+
+실제 설치된 kubectl v1.35.3으로 Pod/Job 목록·단일 Pod·기본 표 출력과 API 재시작·회수를 로컬 TLS upstream/임시 DB에서 검증했다. 새 실제 cluster workload/SA·GPU 실행은 없다. TLS keepalive 종료 지연을 발견해 graceful shutdown 상한5초를 적용했다. 최종 전체 회귀 결과는 [개발 증거](development-evidence.md)를 따른다.
+
+R-07b3-a/b의 개발 범위가 연결됐다. 다음은 R-07b4-a 실제 두 사용자/서로 다른 CPU workload·project 위임·UID 교체·회수/만료·장애 수용이다. 운영 endpoint/CA·OIDC·watch/log·restore/HA·일반 학습/멀티노드 추론은 남아 있다. cluster_access=false, 선택형 kubernetes_reader=experimental-loopback-tls-exec-v1이며 전체 Kubernetes proxy를 뜻하지 않는다.
+
+## v0.31 당시 판정
 
 [사용자 세션 계약](cluster-session-contract.md)에 따라 승인과 독립된 Provisioning/Active, provider/issuer/lease 세대와 현재 권한에 결합한 전용 cluster token을 구현했다. 고정 Job/Pod snapshot API와 Python client·CLI를 연결하고 기존 lease의 provisioning_state/credentials_available를 실제 세션 상태로 투영한다. probe와 다른 MAC domain/issuer/키/epoch를 사용하며 임의 미등록 token·사용자 대리 발급을 거절한다. 조회 도중 회수/재검증된 buffer를 버린다.
 

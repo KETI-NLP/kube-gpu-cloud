@@ -255,10 +255,11 @@ def test_current_generation_and_authority_required_after_issue(h, c, fault):
     elif fault == "session":
         assert provision(h, c, 2, "reprovision").json()["active"]
     else:
+        # One statement timestamp keeps the fixture duration exactly 60 seconds.
         credential = c.signer.issue()
         query(
             h,
-            "INSERT INTO control.cluster_credentials SELECT %s,tenant_id,lease_id,session_revision,clock_timestamp()-interval '120 seconds',clock_timestamp()-interval '60 seconds' FROM control.cluster_credentials LIMIT 1 RETURNING token_hash",
+            "INSERT INTO control.cluster_credentials SELECT %s,tenant_id,lease_id,session_revision,statement_timestamp()-interval '120 seconds',statement_timestamp()-interval '60 seconds' FROM control.cluster_credentials LIMIT 1 RETURNING token_hash",
             (c.signer.verify(credential),),
         )
 

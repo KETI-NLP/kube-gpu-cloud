@@ -1,6 +1,9 @@
 # 사용자별 클러스터 접근과 kubeconfig 발급·회수
 
-현재 구현 상태(2026-09-18): lease·probe·객체 UID·고정 TLS provider에 이어 [v0.31 사용자 세션/별도 cluster token/제한 snapshot API·CLI](cluster-session-contract.md)를 구현했다. 아래는 전체 목표 계약이며 Kubernetes 호환 gateway·kubeconfig·watch/log 수용은 남아 있다. 최신 재개 지점은 [status](status.md)를 따른다.
+현재 구현은 [v0.32 제한 gateway 계약](kubernetes-gateway-contract.md)을 따른다. 아래 API/CLI는 전체 목표 설계이며 실제 제공되는 개발용 loopback TLS·한 attempt 선택·Job/Pod read 범위와 구분한다. 운영 endpoint/CA·OIDC·watch/log는 후속이다.
+
+
+현재 구현 상태(2026-09-18): [v0.31 세션](cluster-session-contract.md)을 바탕으로 개발용 kubeconfig/CLI exec와 제한 Kubernetes 조회를 연결했다. 최신 재개 지점은 [status](status.md)를 따른다.
 
 2026-09-16 / 추가 사용자 요구 **UR-01**. 사용자가 테스트 kubeconfig를 제공하면서 접근 권한을 제한한 kube_config.yaml 발급 기능을 제안했다. 이번에는 계약만 추가하며 실제 계정·RoleBinding·token·kubeconfig를 발급하지 않는다. 원본 FR-01~03·70, NFR-03·13·14, AR-01·10·15와 연결한다.
 

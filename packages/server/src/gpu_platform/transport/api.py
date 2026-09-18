@@ -27,6 +27,7 @@ from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
+from gpu_platform.transport.kubernetes_reader import register_kubernetes_reader, status_response
 from gpu_platform.transport.reader_providers import register_reader_providers
 from gpu_platform.transport.recovery import register_recovery
 from gpu_platform.transport.reports import register_reports
@@ -127,6 +128,7 @@ def create_app(
     reader_provider=None,
     cluster_signer=None,
     cluster_reader=None,
+    gateway_tls=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -155,6 +157,8 @@ def create_app(
 
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request, error):
+        if request.url.path.startswith("/kubernetes/"):
+            return status_response(400, "BadRequest", "잘못된 Kubernetes 요청입니다.")
         return JSONResponse(
             {
                 "error": {
@@ -171,6 +175,8 @@ def create_app(
     @app.exception_handler(psycopg.Error)
     @app.exception_handler(PoolTimeout)
     async def database_error(request, error):
+        if request.url.path.startswith("/kubernetes/"):
+            return status_response(503, "ServiceUnavailable", "현재 권한을 확인할 수 없습니다.")
         return JSONResponse(
             {"error": {"code": "DatabaseUnavailable", "retryable": True}},
             status_code=503,
@@ -259,6 +265,9 @@ def create_app(
         enabled = run(lambda: CreditService(service.uow).mode(token(authorization)))["enabled"]
         return {
             **CAPABILITIES,
+            "kubernetes_reader": "experimental-loopback-tls-exec-v1"
+            if gateway_tls and cluster_signer and reader_provider and cluster_reader
+            else False,
             "cluster_reader": "experimental-session-snapshot-v1"
             if cluster_signer and reader_provider and cluster_reader
             else False,
@@ -408,6 +417,7 @@ def create_app(
     sessions = register_cluster_access(
         app, service, run, token, key, cluster_signer, reader_provider, cluster_reader
     )
+    register_kubernetes_reader(app, sessions, run, token, gateway_tls, cluster_reader)
     register_access_leases(
         app, service, run, token, key, sessions if cluster_signer and reader_provider else None
     )

@@ -392,3 +392,13 @@ v0.20 실제 통합 수용은 **미완료**다. [실패 포함 실측](../eviden
 | FR-07/14/15/46, UR-02 | source21초→child39초/사용26초·원장148,000μC·잔여852,000μC·예약해제/정리 | 독립deadline·물리지출상한·운영정정/복원 |
 
 v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추가한다. 일반학습·추론·사용자kubeconfig·운영수용은 완료로 바꾸지 않는다.
+
+
+## v0.32 Kubernetes 제한 조회·credential 없는 kubeconfig 연결
+
+| 요구 묶음 | 추가 부분 증거 | 남은 전체 수용 |
+|---|---|---|
+| UR-01, AC-01~07, R-07b3-a/b | [gateway 계약](kubernetes-gateway-contract.md), [검사](../../tests/test_kubernetes_gateway.py): 개발 TLS·현재 lease/attempt·Job/Pod discovery/list/get·CLI exec·수정된 server/CA 거절·원자0600 파일 | 운영 endpoint/CA·OIDC·실제 두 사용자 workload 격리·회수 SLO |
+| NFR 권한/장애·기존 quota/Credit | 현재 세대/UID gate·중간 회수·DB 단절 차단·키/파일 검사, 읽기 전후 회계 불변 | watch/log 재인가·외부 restore anchor·HA/부하·보존/GC |
+
+원본268행·11 handoff hash와 과거 실패/회계/클러스터 증거를 유지한다. 이번 실제 kubectl은 로컬 TLS fixture/임시 DB 여정이며 실행 cluster GPU workload를 새로 검증한 결과가 아니다.

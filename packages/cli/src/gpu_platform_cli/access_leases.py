@@ -1,4 +1,4 @@
-"""Access approval management and a local credential probe; no Kubernetes access."""
+"""Approval, restricted reader sessions, and explicit kubeconfig management."""
 
 import json
 from pathlib import Path
@@ -6,12 +6,15 @@ from typing import Annotated
 
 import typer
 
+from gpu_platform_cli.cluster_config import register_kubeconfig_cli
+
 
 def register_access_cli(app, connection, emit):
     cluster = typer.Typer(no_args_is_help=True)
     access = typer.Typer(no_args_is_help=True)
     app.add_typer(cluster, name="cluster")
     cluster.add_typer(access, name="access")
+    register_kubeconfig_cli(access, connection, emit)
 
     @access.command("request")
     def request(ctx: typer.Context, file: Path, key: Annotated[str, typer.Option()]):

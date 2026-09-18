@@ -10,13 +10,15 @@ class ApiError(Exception):
 
 
 class Client:
-    def __init__(self, url: str, token: str, timeout: float = 10, transport=None):
+    def __init__(self, url: str, token: str, timeout: float = 10, transport=None, verify=True):
         self.http = httpx.Client(
             base_url=url,
             headers={"Authorization": "Bearer " + token},
             timeout=timeout,
             transport=transport,
             follow_redirects=False,
+            verify=verify,
+            trust_env=False,
         )
 
     def close(self):
@@ -544,3 +546,15 @@ class Client:
     def read_cluster_objects(self, lease_id, attempt_id, resource):
         issued = self.issue_cluster_credential(lease_id)
         return self.cluster_snapshot(issued["token"], lease_id, attempt_id, resource)
+
+    def cluster_gateway(self, lease_id, attempt_id):
+        return self.request(
+            "GET", f"/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/gateway"
+        )
+
+    def gateway_credential(self, lease_id, attempt_id, binding):
+        return self.request(
+            "POST",
+            f"/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/gateway:credential",
+            json=binding,
+        )

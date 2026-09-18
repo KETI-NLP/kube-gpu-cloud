@@ -167,7 +167,7 @@ class ClusterSessionService:
             u.commit()
             return result
 
-    def issue(self, token, lease_id, audience):
+    def issue(self, token, lease_id, audience, attempt_id=None):
         with self.uow() as u:
             actor = AccessLeaseService.actor(u, token, True)
             if audience != CLUSTER_AUDIENCE:
@@ -175,6 +175,8 @@ class ClusterSessionService:
             lease = self.owner(u, actor, lease_id)
             row = u.cluster_sessions.get(actor.tenant_id, lease_id)
             self.require(u, row, lease)
+            if attempt_id is not None:
+                u.execution_objects.read(lease, attempt_id)
             credential = self.signer.issue()
             hashed = hashlib.sha256(credential.encode()).hexdigest()
             issued = u.cluster_sessions.issue(row, hashed)
@@ -194,6 +196,13 @@ class ClusterSessionService:
                 "audience": CLUSTER_AUDIENCE,
                 "lease_id": lease_id,
             }
+
+    def owner_objects(self, token, lease_id, attempt_id):
+        with self.uow() as u:
+            actor = AccessLeaseService.actor(u, token)
+            lease = self.owner(u, actor, lease_id)
+            self.require(u, u.cluster_sessions.get(actor.tenant_id, lease_id), lease)
+            return u.execution_objects.read(lease, attempt_id)
 
     def require(self, u, row, lease):
         if not row or row["state"] != "Active":

@@ -1,6 +1,18 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.31. 기반deb7506. [세션 계약](cluster-session-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.32. 기반3e65b88. [gateway 계약](kubernetes-gateway-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.32 제한 Kubernetes gateway·kubeconfig·CLI exec
+
+기반3e65b88. [gateway 계약](kubernetes-gateway-contract.md)과 [검증 JSON](../evidence/kubernetes-gateway-2026-09-18.json)을 따른다. 현재 Active 소유자·attempt 확인 뒤 고정 loopback HTTPS server/CA descriptor와 exec 발급을 연결했다. discovery까지 현재 권한을 검사하고 허용 UID의 Job/Pod 목록·이름 조회만 제공한다. 파일은 token 없이 원자0600 게시하며 변조된 server/CA·TLS 우회·SNI/proxy·비대화형 계약을 확인한다. OIDC/운영 gateway는 아직 아니다.
+
+초기 권한/파일/프로토콜28개68.05초 통과. 첫 실제 kubectl 여정은 Pod/Job 조회·기본 표 출력까지 통과했으나 열린 TLS 연결 때문에 API 종료가10초를 넘어23.99초에 실패했다. graceful shutdown을5초로 제한했고 gateway29개(실제 kubectl 포함)88.10초를 통과했다. 추가 DB 단절/잘못된 origin6개를 포함한 전체797개 회귀는1418.68초에796개 통과/기존 만료 fixture1개 실패였다(기존 경고2개). 두 clock_timestamp 호출의 미세 차이로60초 DB CHECK를 넘은 시험 데이터를 statement_timestamp로 수정했고 관련 세션45개가126.08초에 모두 통과했다. 제품 코드·DB 제약은 그대로다. 새 gateway35개와 보정 후 전체797개 고유 항목을 검증했으며 미해결 실패는0이다. 전체 수집 뒤 변경은 이 fixture 파일1개뿐이고 나머지246개 코드/시험/API hash는 동일하다. 관련 묶음은 중복 합산하지 않는다.
+
+설치된 kubectl v1.35.3이 생성한 kubeconfig의 CLI exec를 호출하고, 실제 loopback TLS API에서 단기 token을 발급받아 별도 TLS fixture upstream의 허용 Pod/Job만 조회한다. 재시작 후 조회와 lease 회수 후 실패, 민감 spec/annotation 제거·다른 UID 제외·중간 회수 buffer 폐기를 확인했다. API/CLI/upstream 어느 출력에도 제품 token/SA token을 내보내지 않는다. 허용 ExecCredential stdout만 짧은 token을 담는다. 실행 클러스터의 새 workload/사용자 격리를 검증한 결과가 아니다.
+
+ruff220파일·mypy159source·OpenAPI current. 6wheel의185 Python/SQL 항목과 소스가 일치한다. 기존 API paths/schemas를 유지하고2paths/2schemas를 추가했다. schema026 유지, 과거26 migrations·고정 코드40개 및 원본11hash/268요구를 보존한다. 보존11DB는 열지 않고 pg_ctl exit3 상태만 확인했다. 이번 실제 cluster 호출·CPU/GPU Job·설치·새 영속 DB는0이다. 기존 v0.31 cluster 관측과 과거 실패/Unknown 회계를 그대로 유지한다.
+
+다음은 R-07b4-a 실제 두 사용자·각 CPU workload·명시 project 위임·UID 교체·회수/만료·DB/API 단절 수용이다. 운영 endpoint/CA·OIDC·stream·외부 restore anchor·HA/부하·일반 학습/추론은 후속이다. 원시 로그는 `.local/cluster-gateway-v032`, 패키지는 `.local/wheels-v032`이며 [검사 코드](../../tests/test_kubernetes_gateway.py)를 따른다.
 
 ## v0.31 사용자 세션·전용 cluster 인증·제한 snapshot
 
