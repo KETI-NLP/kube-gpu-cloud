@@ -19,6 +19,7 @@ from gpu_platform.adapters.postgres.credit_management import CreditManagement
 from gpu_platform.adapters.postgres.credit_periods import CreditPeriods
 from gpu_platform.adapters.postgres.credits import Credits
 from gpu_platform.adapters.postgres.identity import Identity
+from gpu_platform.adapters.postgres.inventory import Inventory
 from gpu_platform.adapters.postgres.investigations import Investigations
 from gpu_platform.adapters.postgres.policy import Policy
 from gpu_platform.adapters.postgres.recovery import Recovery
@@ -83,6 +84,7 @@ class PgUnitOfWork:
         self.policy = Policy(self.conn)
         self.agents = Agents(self.conn)
         self.investigations = Investigations(self.conn)
+        self.inventory = Inventory(self.conn)
         self.recovery = Recovery(self.conn)
         self.reports = Reports(self.conn)
         self.checkpoints = Checkpoints(self.conn)

@@ -1159,6 +1159,38 @@
         "title": "Classes",
         "type": "object"
       },
+      "ClearCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "format": "uuid",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "scan_digest": {
+            "title": "Scan Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "agent_id",
+          "namespace_uid",
+          "scan_digest"
+        ],
+        "title": "ClearCommand",
+        "type": "object"
+      },
       "CollectionAck": {
         "additionalProperties": false,
         "properties": {
@@ -2470,6 +2502,440 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InventoryAck": {
+        "additionalProperties": false,
+        "properties": {
+          "ack_seq": {
+            "title": "Ack Seq",
+            "type": "integer"
+          },
+          "scan_digest": {
+            "title": "Scan Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ack_seq",
+          "scan_digest"
+        ],
+        "title": "InventoryAck",
+        "type": "object"
+      },
+      "InventoryControl": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClearCommand"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permit": {
+            "title": "Permit",
+            "type": "boolean"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ScopeView"
+          }
+        },
+        "required": [
+          "scope",
+          "command",
+          "permit"
+        ],
+        "title": "InventoryControl",
+        "type": "object"
+      },
+      "InventoryCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "jobs": {
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Jobs",
+            "type": "integer"
+          },
+          "pods": {
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Pods",
+            "type": "integer"
+          },
+          "services": {
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Services",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "jobs",
+          "pods",
+          "services"
+        ],
+        "title": "InventoryCounts",
+        "type": "object"
+      },
+      "InventoryDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "Accept",
+              "Reject"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "scan_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Scan Digest",
+            "type": "string"
+          },
+          "scan_seq": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Scan Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "decision",
+          "scan_seq",
+          "scan_digest"
+        ],
+        "title": "InventoryDecision",
+        "type": "object"
+      },
+      "InventoryDecisionView": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClearCommand"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permit": {
+            "title": "Permit",
+            "type": "boolean"
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/InventoryReceipt"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ScopeView"
+          }
+        },
+        "required": [
+          "scope",
+          "command",
+          "permit",
+          "receipt"
+        ],
+        "title": "InventoryDecisionView",
+        "type": "object"
+      },
+      "InventoryEvent": {
+        "properties": {
+          "body": {
+            "additionalProperties": true,
+            "title": "Body",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision",
+          "kind",
+          "body",
+          "created_at"
+        ],
+        "title": "InventoryEvent",
+        "type": "object"
+      },
+      "InventoryEvents": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InventoryEvent"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after_revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Revision"
+          }
+        },
+        "required": [
+          "items",
+          "next_after_revision"
+        ],
+        "title": "InventoryEvents",
+        "type": "object"
+      },
+      "InventoryEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "counts": {
+            "$ref": "#/components/schemas/InventoryCounts"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/InventoryIssue"
+            },
+            "maxItems": 200,
+            "title": "Issues",
+            "type": "array"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "objects_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Objects Digest",
+            "type": "string"
+          },
+          "quarantined": {
+            "title": "Quarantined",
+            "type": "boolean"
+          },
+          "scan_complete": {
+            "title": "Scan Complete",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "namespace_uid",
+          "scan_complete",
+          "quarantined",
+          "counts",
+          "issues",
+          "objects_digest"
+        ],
+        "title": "InventoryEvidence",
+        "type": "object"
+      },
+      "InventoryIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "Job",
+              "Pod",
+              "Service"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 253,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "reason": {
+            "enum": [
+              "UnjournaledObject",
+              "UIDConflict",
+              "SpecConflict",
+              "MissingEvidence",
+              "UnjournaledOwner",
+              "LatePodAfterRelease"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "uid": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uid"
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "uid",
+          "reason"
+        ],
+        "title": "InventoryIssue",
+        "type": "object"
+      },
+      "InventoryReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "format": "uuid",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "Accepted",
+              "Rejected"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "scan_digest": {
+            "title": "Scan Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "agent_id",
+          "namespace_uid",
+          "outcome",
+          "reason",
+          "scan_digest"
+        ],
+        "title": "InventoryReceipt",
+        "type": "object"
+      },
+      "InventoryScan": {
+        "additionalProperties": false,
+        "properties": {
+          "counts": {
+            "$ref": "#/components/schemas/InventoryCounts"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/InventoryIssue"
+            },
+            "maxItems": 200,
+            "title": "Issues",
+            "type": "array"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "objects_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Objects Digest",
+            "type": "string"
+          },
+          "quarantined": {
+            "title": "Quarantined",
+            "type": "boolean"
+          },
+          "scan_complete": {
+            "title": "Scan Complete",
+            "type": "boolean"
+          },
+          "seq": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "namespace_uid",
+          "scan_complete",
+          "quarantined",
+          "counts",
+          "issues",
+          "objects_digest",
+          "source_id",
+          "seq"
+        ],
+        "title": "InventoryScan",
+        "type": "object"
+      },
+      "InventoryScopes": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScopeView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Id"
+          }
+        },
+        "required": [
+          "items",
+          "next_after_id"
+        ],
+        "title": "InventoryScopes",
         "type": "object"
       },
       "InvestigationEvent": {
@@ -5319,6 +5785,169 @@
         "title": "RevocationView",
         "type": "object"
       },
+      "ScopeBind": {
+        "additionalProperties": false,
+        "properties": {
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "namespace_uid",
+          "reason"
+        ],
+        "title": "ScopeBind",
+        "type": "object"
+      },
+      "ScopeReview": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "scan_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Scan Digest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scan_digest",
+          "reason"
+        ],
+        "title": "ScopeReview",
+        "type": "object"
+      },
+      "ScopeView": {
+        "properties": {
+          "agent_id": {
+            "format": "uuid",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "cluster_uid": {
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "namespace": {
+            "title": "Namespace",
+            "type": "string"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "scan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InventoryEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scan_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scan Digest"
+          },
+          "scan_seq": {
+            "title": "Scan Seq",
+            "type": "integer"
+          },
+          "scanned_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scanned At"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "Quarantined",
+              "ClearRequested",
+              "Clear"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster_uid",
+          "namespace",
+          "source_id",
+          "agent_id",
+          "tenant_id",
+          "project_id",
+          "namespace_uid",
+          "state",
+          "revision",
+          "scan_seq",
+          "scan_digest",
+          "scan",
+          "scanned_at",
+          "request_id"
+        ],
+        "title": "ScopeView",
+        "type": "object"
+      },
       "Shard": {
         "additionalProperties": false,
         "properties": {
@@ -6200,6 +6829,204 @@
           }
         },
         "summary": "Commands"
+      }
+    },
+    "/api/v1/agents/{agent_id}/inventory/clear-requests/{request_id}:ack": {
+      "post": {
+        "operationId": "decision_api_v1_agents__agent_id__inventory_clear_requests__request_id__ack_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryDecisionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decision"
+      }
+    },
+    "/api/v1/agents/{agent_id}/inventory/control": {
+      "get": {
+        "operationId": "control_api_v1_agents__agent_id__inventory_control_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryControl"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Control"
+      }
+    },
+    "/api/v1/agents/{agent_id}/inventory/scans": {
+      "post": {
+        "operationId": "scan_api_v1_agents__agent_id__inventory_scans_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryScan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryAck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Scan"
       }
     },
     "/api/v1/agents/{agent_id}/observations": {
@@ -8205,6 +9032,405 @@
           }
         },
         "summary": "Publish"
+      }
+    },
+    "/api/v1/inventory-scopes": {
+      "get": {
+        "operationId": "page_api_v1_inventory_scopes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryScopes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Page"
+      }
+    },
+    "/api/v1/inventory-scopes/{agent_id}": {
+      "get": {
+        "operationId": "show_api_v1_inventory_scopes__agent_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopeView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Show"
+      },
+      "post": {
+        "operationId": "bind_api_v1_inventory_scopes__agent_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScopeBind"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopeView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Bind"
+      }
+    },
+    "/api/v1/inventory-scopes/{agent_id}/events": {
+      "get": {
+        "operationId": "events_api_v1_inventory_scopes__agent_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_revision",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "title": "After Revision",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryEvents"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Events"
+      }
+    },
+    "/api/v1/inventory-scopes/{agent_id}/reviews": {
+      "post": {
+        "operationId": "review_api_v1_inventory_scopes__agent_id__reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScopeReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScopeView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review"
       }
     },
     "/api/v1/investigations": {

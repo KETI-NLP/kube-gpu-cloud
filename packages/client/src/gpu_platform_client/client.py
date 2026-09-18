@@ -42,6 +42,38 @@ class Client:
             )
         return response.json()
 
+    def inventory_scopes(self, project_id, after_id=None, limit=50):
+        params = {"project_id": project_id, "limit": limit}
+        if after_id:
+            params["after_id"] = after_id
+        return self.request("GET", "/api/v1/inventory-scopes", params=params)
+
+    def inventory_scope(self, agent_id):
+        return self.request("GET", f"/api/v1/inventory-scopes/{agent_id}")
+
+    def bind_inventory(self, agent_id, namespace_uid, reason, key):
+        return self.request(
+            "POST",
+            f"/api/v1/inventory-scopes/{agent_id}",
+            json={"namespace_uid": namespace_uid, "reason": reason},
+            headers={"Idempotency-Key": key},
+        )
+
+    def review_inventory(self, agent_id, scan_digest, revision, reason, key):
+        return self.request(
+            "POST",
+            f"/api/v1/inventory-scopes/{agent_id}/reviews",
+            json={"scan_digest": scan_digest, "reason": reason},
+            headers={"Idempotency-Key": key, "If-Match": f'"{revision}"'},
+        )
+
+    def inventory_events(self, agent_id, after_revision=0, limit=50):
+        return self.request(
+            "GET",
+            f"/api/v1/inventory-scopes/{agent_id}/events",
+            params={"after_revision": after_revision, "limit": limit},
+        )
+
     def me(self):
         return self.request("GET", "/api/v1/me")
 

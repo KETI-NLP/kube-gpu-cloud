@@ -20,7 +20,10 @@ class CpuJournal(Journal):
     def __init__(self, directory, backend: CpuJobs, *, inventory=False, **kwargs):
         super().__init__(directory, backend=backend.runtime, **kwargs)
         self.jobs = backend
-        self.inventory_enabled = inventory
+        from gpu_platform_agent.inventory_control import InventoryControl
+
+        self.inventory_control = InventoryControl(self)
+        self.inventory_enabled = inventory or self.inventory_control.enabled
         for runtime in [backend, *getattr(backend, "ranks", [])]:
             runtime.clock = self.clock
             runtime.check_create = self.check_create
@@ -209,6 +212,7 @@ class CpuJournal(Journal):
         return result
 
     def check_scope(self):
+        self.inventory_control.cycle_permit = False
         if self.inventory_enabled:
             self.inventory()
 
@@ -245,6 +249,8 @@ class CpuJournal(Journal):
         return json.loads(row[0]) if row else {}
 
     def check_create(self):
+        if self.inventory_control.enabled and not self.inventory_control.cycle_permit:
+            raise ProtocolError("central inventory permission required for new creation")
         scope = self.scope_status()
         if (
             scope.get("quarantined")
@@ -254,6 +260,8 @@ class CpuJournal(Journal):
             raise ProtocolError("namespace inventory blocks new creation")
 
     def clear_quarantine(self, expected_digest, reason):
+        if self.inventory_control.enabled:
+            raise ProtocolError("central inventory review required; local clear is disabled")
         if not reason.strip() or len(reason) > 256:
             raise ProtocolError("bounded review reason required")
         previous = self.scope_status()

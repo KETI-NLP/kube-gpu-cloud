@@ -58,26 +58,55 @@ def cycle(journal, transport):
     flush()
     reply = transport.request("/commands")
     journal.acknowledge(reply["source_id"], reply["ack_seq"])
+    manager = getattr(journal, "inventory_control", None)
+    managed = bool(manager and manager.enabled)
+    if managed and manager is not None:
+        manager.cycle_permit = False
+        # Persist and execute Stop before any inventory/control request. New
+        # creates remain blocked until the later refresh has a current permit.
+        journal.apply_batch(reply["items"])
     # Inventory gates creation; validated Stop intents still need to be accepted
     # if the Kubernetes API is unavailable.
     try:
         journal.check_scope()
     except (ProtocolError, OSError, urllib.error.URLError, KubernetesError):
         pass  # check_scope durably closed the creation gate before remote I/O.
-    journal.apply_batch(reply["items"])
+    control_ok = True
+    if managed and manager is not None:
+        try:
+            manager.sync(transport)
+        except (
+            ProtocolError,
+            OSError,
+            urllib.error.URLError,
+            KubernetesError,
+            ValueError,
+            KeyError,
+        ):
+            manager.cycle_permit = False
+            control_ok = False
+            journal._transaction(lambda: manager.put("error", "InventoryControlUnavailable"))
+            # Scope control never prevents accepted Stop intents or refresh.
+    if not managed:
+        journal.apply_batch(reply["items"])
     journal.refresh(tolerate_errors=True)
     flush()
+    return control_ok
 
 
 def run_cycle(journal, transport):
     """One daemon iteration, including independent maintenance while disconnected."""
     try:
-        cycle(journal, transport)
-        return True
+        return cycle(journal, transport) is not False
     except (urllib.error.URLError, TimeoutError, ConnectionError, KubernetesError):
         from gpu_platform_agent.cpu_journal import CpuJournal
 
         if isinstance(journal, CpuJournal):
+            journal.inventory_control.cycle_permit = False
+            if journal.inventory_control.enabled:
+                journal._transaction(
+                    lambda: journal.inventory_control.put("error", "AgentAPIUnavailable")
+                )
             journal._save_scope({**journal.scope_status(), "scan_complete": False})
         journal.refresh(tolerate_errors=True)
         return False
@@ -86,7 +115,16 @@ def run_cycle(journal, transport):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "command", choices=["init", "run", "cleanup", "inventory", "status", "clear-quarantine"]
+        "command",
+        choices=[
+            "init",
+            "run",
+            "cleanup",
+            "inventory",
+            "status",
+            "clear-quarantine",
+            "manage-inventory",
+        ],
     )
     parser.add_argument("--inventory-digest")
     parser.add_argument("--reason")
@@ -138,9 +176,12 @@ def main():
         else:
             journal_context = Journal(args.directory)
         with journal_context as journal:
-            if args.command in {"inventory", "status", "clear-quarantine"}:
+            if args.command in {"inventory", "status", "clear-quarantine", "manage-inventory"}:
                 if not isinstance(journal, CpuJournal):
                     raise ProtocolError("inventory requires Kubernetes configuration")
+                if args.command == "manage-inventory":
+                    print(json.dumps(journal.inventory_control.enable()))
+                    return
                 if args.command == "inventory":
                     report = journal.inventory()
                 elif args.command == "clear-quarantine":
@@ -151,6 +192,10 @@ def main():
                     json.dumps(
                         {
                             "inventory": report,
+                            "inventory_control": journal.inventory_control.status(),
+                            "management": "central"
+                            if journal.inventory_control.enabled
+                            else "legacy-local",
                             "digest": digest(report),
                             "faults": dict(
                                 journal.c.execute(

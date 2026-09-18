@@ -462,5 +462,50 @@ def retire_report_producer(ctx: typer.Context, agent_id: str, producer_id: str, 
         emit(client.retire_report_producer(agent_id, producer_id, json.loads(request.read_text())))
 
 
+@agent_app.command("inventory-list")
+def inventory_list(
+    ctx: typer.Context, project_id: str, after_id: str | None = None, limit: int = 50
+):
+    with connection(ctx) as client:
+        emit(client.inventory_scopes(project_id, after_id, limit))
+
+
+@agent_app.command("inventory-bind")
+def inventory_bind(
+    ctx: typer.Context,
+    agent_id: str,
+    namespace_uid: str,
+    reason: Annotated[str, typer.Option()],
+    key: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        emit(client.bind_inventory(agent_id, namespace_uid, reason, key))
+
+
+@agent_app.command("inventory-show")
+def inventory_show(ctx: typer.Context, agent_id: str):
+    with connection(ctx) as client:
+        emit(client.inventory_scope(agent_id))
+
+
+@agent_app.command("inventory-review")
+def inventory_review(
+    ctx: typer.Context,
+    agent_id: str,
+    scan_digest: str,
+    revision: Annotated[int, typer.Option()],
+    reason: Annotated[str, typer.Option()],
+    key: Annotated[str, typer.Option()],
+):
+    with connection(ctx) as client:
+        emit(client.review_inventory(agent_id, scan_digest, revision, reason, key))
+
+
+@agent_app.command("inventory-events")
+def inventory_events(ctx: typer.Context, agent_id: str, after_revision: int = 0, limit: int = 50):
+    with connection(ctx) as client:
+        emit(client.inventory_events(agent_id, after_revision, limit))
+
+
 if __name__ == "__main__":
     app()

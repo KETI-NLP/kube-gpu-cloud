@@ -115,6 +115,23 @@ class Agents:
             "payload": delivery.payload,
         }
         if delivery.action == "Authorize":
+            scope = self.c.execute(
+                "SELECT 1 FROM control.inventory_scopes WHERE agent_id=%s", (agent_id,)
+            ).fetchone()
+            if scope:
+                from gpu_platform.adapters.postgres.inventory import Inventory
+
+                inventory = Inventory(self.c)
+                current = inventory.get(agent_id)
+                if (
+                    current["state"] != "Clear"
+                    or not inventory.clean(current)
+                    or not inventory.fresh(current)
+                    or not inventory.authorized(inventory.request(current))
+                ):
+                    raise Problem(
+                        "InventoryQuarantined", 503, "중앙 scope 해제 확인이 필요합니다.", True
+                    )
             spec = self.c.execute(
                 "SELECT spec FROM control.workloads WHERE id=%s", (delivery.workload_id,)
             ).fetchone()["spec"]

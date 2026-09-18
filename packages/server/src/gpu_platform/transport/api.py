@@ -20,6 +20,7 @@ from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
 from gpu_platform.transport.checkpoints import register_checkpoints
 from gpu_platform.transport.credits import register_credits
+from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.recovery import register_recovery
 from gpu_platform.transport.reports import register_reports
@@ -37,6 +38,7 @@ from gpu_platform.transport.schemas import (
 )
 
 CAPABILITIES = {
+    "inventory_management": "experimental-reviewed-scope-v1",
     "execution_mode": "fake",
     "cpu_job_adapter": "experimental-cpu-smoke-tested",
     "fake_prepare_cancel": True,
@@ -378,6 +380,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     register_recovery(app, service, run, token, key)
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)
+    register_inventory(app, service, run, token, key)
     register_agents(app, service, run, token, key)
     register_credits(app, service, run, token, key, encode_cursor, decode_cursor, validate_spec)
     return app

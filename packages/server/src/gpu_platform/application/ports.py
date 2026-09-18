@@ -12,6 +12,7 @@ from gpu_platform.modules.credits.ports import (
     CreditRepository,
 )
 from gpu_platform.modules.identity.ports import IdentityRepository
+from gpu_platform.modules.inventory.ports import InventoryRepository
 from gpu_platform.modules.investigations.ports import InvestigationRepository
 from gpu_platform.modules.operations.ports import OperationsRepository
 from gpu_platform.modules.policy.ports import PolicyRepository
@@ -33,6 +34,7 @@ class UnitOfWork(Protocol):
     credit_management: CreditManagementRepository
     policy: PolicyRepository
     agents: AgentRepository
+    inventory: InventoryRepository
     investigations: InvestigationRepository
     recovery: RecoveryRepository
     reports: ReportRepository

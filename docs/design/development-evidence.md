@@ -1,6 +1,32 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.23. 기반a92273e. [현재 계약](collector-retirement-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+2026-09-18 / v0.24. 기반fe3d7c8. [현재 계약](inventory-control-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+
+## v0.24 중앙 inventory scope 조사·권한 검토·agent 적용
+
+G-02c를 별도 scope 모델·module/port/UoW·migration020·내구 scan/검토/receipt·API/client/CLI로 연결했다. project/agent/namespace UID를 고정하고 member 조회·policy_admin 검토·현재 agent 인증을 분리한다. 중앙 Clear는 해제 권한 확정이며 물리 적용/자원 반환을 의미하지 않는다. 과거 attempt 조사/Unknown/예약/Credit은 이 모듈로 해결 처리하지 않는다.
+
+- 연속 scan seq·동일 body ACK, semantic digest·revision CAS, append-only request/decision/event와 관리자 감사 원자성을 구현했다. 동일 heartbeat는 event를 계속 만들지 않는다. 목록/이력은 bounded pagination이다.
+- scan freshness와 pending review는 각각 중앙 기준60초다. 현재 관리자 활성/역할/revision을 재검사하므로 승인 뒤 철회·재활성화로 과거 요청이 되살아나지 않는다. 응답 유실 후 immutable Accepted를 재전송해도 현재 permit이 없으면 local gate를 열지 않는다.
+- local opt-in을 먼저 내구 기록하고 중앙 binding을 등록한다. 중앙 관리에서는 local clear-quarantine이 거절된다. 기존 journal은 자동 전환하지 않는다. pending scan/decision·receipt·현재 오류를 보존한다.
+- 최신 코드에서는 수신한 모든 명령 intent/Stop을 inventory·중앙 제어 요청 전에 처리한다. 새 create는 그 동안 permit=false이며 이후 refresh에서 현재 허가를 확인한다. 제어 API 장애가 Stop보다 먼저 대기하지 않는 순서도 검사했다.
+- 대량 issue는 agent JSON60,000bytes/중앙200개로 제한하며 줄어든 증거는 incomplete로 전송한다. local 원시 목록을 빈 정상 목록으로 바꾸거나 자동 삭제하지 않는다.
+
+### 검증 범위
+
+새 검사32개는 권한/타 프로젝트·source/namespace·seq·stale 검토·동시 요청·감사 rollback·권한 철회/검토 만료·중앙 ACK 유실·로컬 receipt commit 실패·잘못된 receipt·용량·API/CLI·모드 전환·Stop 우선·DDP Credit 불변을 포함한다. PostgreSQL019→020 upgrade 조합1개도 추가해 전체509개가 수집된다.
+
+**관련106개가104.58초에 통과했다.** 실제 loopback HTTP 서버·별도 CLI 프로세스의 bind/list/show/review/events와 agent HTTP receipt를 검증했다. local manage/status/clear 거절 CLI는 fixture Kubernetes adapter로 검사했다. DDP fixture의 scope 격리→문제 정리→검토/해제 전후 GPU2 예약·180,000μC hold·잔액·usage/원장/attempt 조사가 불변이며 workload는 Running을 유지했다. 별도 CPU fixture에서 중앙 gate가 신규 실행을 막고, 해제 후 실행하며 제어 API 장애 중 기존 Stop을 처리했다.
+
+초기19개 실행의4실패는 시험용 관리자 subject/DB 오류 응답 기대값을 수정했다. 개발 중 schema 수정 전 코드를 이미 로드했던 실행도4건503 실패를 남겼고 최종 소스에서 관련106개를 다시 통과했다. 마지막 Stop 우선 순서 보강 전에 시작한 전체 검사는81개 통과 후 중단했다. 수정 전 실패/중단 기록과 최종 로그를 `.local/inventory-v024`에 보존한다. 서로 겹치는 검사를 합산하지 않는다.
+
+전체 **509개가733.71초에 통과했다**(기존 Starlette httpx/AnyIO 경고2개). 이 실행 시작 뒤 추가한 중앙 응답 cluster/namespace/source pin 검사는 최종 소스의 관련78개를106.03초에 다시 통과했다. 전체509개는 이 마지막 guard 추가 전 실행이며 변경 경로는 최종78개로 검증했다. 두 결과는 겹치므로 합산하지 않는다. [검증 JSON](../evidence/inventory-control-2026-09-18.json)에 source/wheel/원시 로그 hash를 기록했다. ruff175파일·mypy126source·OpenAPI·문서 검사를 통과했다. 기존 API 경로와 schema는 의미상 변경0이며 새 경로7개·schema16개를 추가했다. 6wheel offline build 및 내부146개 source/SQL의 최종 디스크 일치, migration020 포함을 확인했다. migration001~019·SDK·고정 학습/Job/relay 총33개 파일이 기반 HEAD bytes와 같다. dependency/uv.lock 변경은 없다.
+
+### 환경·보존·남은 수용
+
+이번 Kubernetes 로그/자원은 fixture이며 실제 cluster 호출/CPU·GPU Job/클러스터 설치/새 영속 DB는0이다. 기한 경과는 임시 DB timestamp 증거 주입이며 실제 장시간 관측이 아니다. 과거10DB의 `pg_ctl status`가 모두3임을 재확인했고 열지 않았다. v0.20 실패producer5개와 과거 Unknown/회계 자료를 유지했다.
+
+다음은 새 CPU 전용 scope에서 중앙 조사/검토·실제 실행/정산/정리를 연결한 여정이다. scope/attempt 사건의 명시적 연결·OIDC/독립 inventory.review 권한·물리 fencing/독립 deadline·운영 보관/부하/HA는 미완료다. 이번 scope 관리의 부분 증거로 원본 요구268행의 전체 수용을 선언하지 않는다.
 
 ## v0.23 수집기 만료·격리·보존/GC
 
