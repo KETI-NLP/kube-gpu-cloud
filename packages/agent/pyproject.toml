@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "gpu-platform-agent"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["gpu-platform-evidence", "gpu-platform-training-sdk"]
+dependencies = ["gpu-platform-evidence", "gpu-platform-training-sdk", "grpcio==1.84.0"]
 
 [project.scripts]
 gpu-platform-checkpoints = "gpu_platform_agent.checkpoint_collector:main"

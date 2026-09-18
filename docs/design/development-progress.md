@@ -1,6 +1,14 @@
-# 전체 개발·테스트 진행 현황 — v0.43
+# 전체 개발·테스트 진행 현황 — v0.44
 
-## v0.43 현재 판정
+## v0.44 현재 판정
+
+R-04c2b2b2의 현재 device snapshot 부분을 구현했다. [장치 관측 계약](device-observer-contract.md)의 PodResources Unix gRPC·원본 protobuf·GPU UUID/compute PID·CRI 교차 대조·별도 서명·CLI profile을 추가했다. 두 노드의 실제 source 읽기와 네 관측의 서명/head 검증을 통과했다. 기존 helper는 재시작/할당 부재로 Unknown이며 실제 workload allocation 성공을 주장하지 않는다.
+
+PodResources에 UID·할당 경계 시각이 없으므로 성공 상태도 TemporalCorrelationOnly다. 물리 allocation journal·독립 fence·중앙 raw/ACK·운영 권한은 계속 미완료다. 실제 GPU 모델은 11:22 UTC preflight의 workstation1 공간 기준 미달로 보류했다. serving=false/execution_enabled=false·schema031·기존 Credit/Unknown을 유지한다.
+
+전체 수집1,340개를 새 관측기66개와 기존 회귀1,274개(319/319/318/318)로 빠짐없이 통과했다. ruff/format298파일·mypy202소스·OpenAPI 불변·268요구/원본11hash·955문서 링크, 6wheel/237 Python·SQL·proto 자료 일치와 descriptor의 wheel import를 확인했다. 기존45고정 파일·51의존성 버전·18보존 DB 정지를 유지했다. 최종 테스트/패키지/고정 파일·보존 DB 수치는 [검증 JSON](../evidence/device-observer-2026-09-18.json)을 따른다. bridge 출력 제한 초과 종료 지연을 수정하고 재시험했다. 이번 구현을 전체 분산 추론 완성으로 계산하지 않는다. 다음 연속 구현과 환경 경계는 [인계](status.md)에 기록했다.
+
+## v0.43 당시 판정
 
 R-04c2b2b1: [노드 관측기](node-observer-contract.md)의 고정 CRI 읽기·Kubernetes/boot/UID 대조·나노초 원문 투영·독립 signature domain·원자 journal·재시작·오프라인 head 검증·CLI를 구현했다. 두 노드의 기존 device-plugin을 실제 관측했다. 각각 현재1/종료2 container와 restart count1을 확인하여 Unknown으로 보존했다. 이는 합성 group scope를 쓴 진단이며 실제 serving 할당·반환/회계 실측이 아니다.
 

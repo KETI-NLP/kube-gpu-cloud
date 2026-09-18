@@ -16,5 +16,6 @@ jobs:
       - run: uv run --no-sync ruff format --check packages scripts tests
       - run: uv run --no-sync mypy packages/evidence/src packages/server/src packages/agent/src packages/client/src packages/cli/src packages/training-sdk/src
       - run: uv run --no-sync python scripts/openapi.py --check
+      - run: uv run --no-sync python scripts/podresources_proto.py --check
       - run: uv run --no-sync python scripts/check_design.py
       - run: uv run --no-sync pytest -q

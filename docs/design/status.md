@@ -1,4 +1,36 @@
-# 현재 상태 — v0.43 노드 런타임 관측·원본 검증
+# 현재 상태 — v0.44 GPU 장치 관측·원본 교차 검증
+
+2026-09-18. 기반 `6ffe9b6`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [장치 관측 계약](device-observer-contract.md) → [검증 JSON](../evidence/device-observer-2026-09-18.json) → [전체 진척](development-progress.md)을 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 계속 진행하도록 요청했다.
+
+## 이번 구현과 의미
+
+R-04c2b2b2 중 snapshot 부분: kubelet PodResources v1의 List/GetAllocatableResources Unix gRPC reader·원본 protobuf 보존, NVIDIA UUID/compute PID·start ticks/cgroup, Kubernetes/CRI/boot 전후 대조, 별도 device signature domain과 journal/CLI profile을 구현했다. schema031·기존 API/OpenAPI·원장·가격·quota는 유지했다.
+
+PodResources에 Pod UID/container ID와 할당/반환 시각이 없음을 원본 schema와 실제 응답에서 확인했다. 따라서 `AssociationObserved`도 시간상 연관 관계일 뿐 UID 기반 소유권/할당 증명이 아니다. 지원 범위는 nvidia.com/gpu의 한 개 full UUID이며 DRA·MIG·sharing·index는 수용하지 않는다. 단절/교체/충돌/타 GPU 프로세스는 Unknown이다. accounting_eligible/release_verified는 항상false이며 사용 구간이나 반환 시각을 합성하지 않는다. NVIDIA 조회는 compute process 목록만 다룬다.
+
+## 실제 환경과 검증
+
+개발 호스트에서 Python 수집기·SQLite·로컬 시험을 실행했다. 두 실행 노드 workstation1(amd64), spark-6bd6(arm64)의 기존 helper와 nc.openbsd를 이용해 kubelet socket을 읽었다. 노드 설치·listener/파일 생성 없이 owner-only 임시 Unix bridge를 사용했다. operator 연결·합성 diagnostic group이며 production observer 배포가 아니다.
+
+최종 실제 조회는 양쪽 두 번씩 성공했다. 각 노드는 full GPU UUID 하나를 광고했고 List의 container는 workstation1 22개, spark-6bd6 48개였다. 대상 helper의 restart count1·과거 container·GPU 할당 부재로 네 관측 모두 Unknown이다. raw hash·signature·head를 검증했다. exit0은 source 조회 성공이며 allocation/serving 수용 성공이 아니다. 최초 조회도 성공했고 bridge 종료 수정 뒤 새 디렉터리에 재검증했다.
+
+2026-09-18 11:22:27.645245 UTC preflight는 StoragePreparationRequired다. workstation1 여유38,375,284,736bytes < 보수적 기준42,324,851,836bytes이며 실제 image 확장량은 미측정이다. cache 삭제/디스크 변경에 대한 구체 답변은 아직 없다. 이번 클러스터 자원 변경·GPU 작업·모델 요청·image pull·노드 cache 삭제·Credit 정산은0이다. 기존 Volcano/LWS 설치와 GPU0 CPU 시험 승인을 다시 묻지 않는다.
+
+전체 수집1,340개를 새 관측기66개와 기존 회귀1,274개(319/319/318/318)로 빠짐없이 통과했다. ruff/format298파일·mypy202소스·OpenAPI 불변·268요구/원본11hash·955문서 링크, 6wheel/237 Python·SQL·proto 자료 일치와 descriptor의 wheel import를 확인했다. 기존45고정 파일·51의존성 버전·18보존 DB 정지를 유지했다. 세부 집계는 [JSON](../evidence/device-observer-2026-09-18.json)을 따른다. 실제 Unix gRPC·CLI 재개방·서명/PID/UID/clock 오류·bridge 종료를 검증했다. bridge 출력 한도 초과 시 다른 스레드의 recv가 close를 지연시키는 결함을 발견하여 shutdown을 추가하고 회귀로 검증했다. wire descriptor 재현성·6wheel과 proto/라이선스 포함·OpenAPI/45고정 파일·18보존 DB 정지 상태를 확인했다. 원시 로그와 최종 hash는 `.local/serving-v044`, wheel은 `.local/wheels-v044`에 보관한다.
+
+기존18 PostgreSQL DB는 시작/migrate하지 않았다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 종료·환급을 만들지 않았다. kubeconfig/key/token은 Git에 저장하지 않는다.
+
+후속 자료도 읽기 조사했다. 두 노드의 device checkpoint에 PodUID/device 매핑 entry가 하나씩 있지만 해당 UID는 현재 노드 Pod 목록에 없었다. 할당/반환 시각 필드는 없으며 checksum/RKE2 build 일치 검증은 미완료다. 원본은 owner-only 로컬에 보존했고 필드/hash·API 대조 결과만 검증 JSON에 기록했다. 이 상태를 live allocation 또는 release로 변환하지 않는다.
+
+## 다음 연속 구현
+
+1. **R-04c2b2b2 계속**: 이번에 읽은 kubelet device checkpoint와 upstream 소스를 바탕으로 UID-bearing device 매핑·경계 이벤트 계약을 보완한다. checkpoint의 format/version/checksum과 stale 세대를 검증한다. 현재 상태 파일의 mtime·CRI 시작/종료·관측 시각을 GPU 할당/반환 시각으로 쓰지 않는다. 경계 이벤트가 없다면 instrumentation 계약부터 설계한다. snapshot 구현을 전체 allocation journal 완료로 표시하지 않는다.
+2. **R-04c2b2b3**: 독립 재실행 억제·물리 반환 witness, production observer/provider 신원·권한·socket 격리, raw/head/epoch/철회/freshness/중앙 ACK를 연결한다. v0.42 usage/release와 trust domain을 분리하고 실제 원본 검증 뒤만 발행한다. 키 회전/다세대 복구도 남아 있다.
+3. 공간 준비 뒤 fresh preflight로 R-04b-GPU 실제2GPU/900초 모델·rank·worker 손실/전체 복구·반환 시험을 재개한다. 임의 cache 삭제는 하지 않는다. R-04c3 invocation gateway/audience·withdrawal/drain·독립 deadline, 운영 OIDC/HA·mandatory 보고/ETA·GPU/DDP 로그 gate를 유지한다.
+
+---
+
+# v0.43 이력 — 노드 런타임 관측·원본 검증
 
 2026-09-18. 기반 `6e5db16`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [노드 관측 계약](node-observer-contract.md) → [검증 JSON](../evidence/node-observer-2026-09-18.json) → [전체 진척](development-progress.md)을 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 이어가도록 요청했다.
 

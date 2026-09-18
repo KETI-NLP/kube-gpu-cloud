@@ -1,5 +1,7 @@
 # v0.43 — 노드 런타임 관측·원본 보존·오프라인 검증
 
+후속 v0.44: [장치 관측 계약](device-observer-contract.md)에서 실제 PodResources RPC·NVIDIA 교차 대조를 추가했다. 아래 v0.43의 RPC 미실행 기록은 당시 이력이다. 실제 allocation 경계·fencing은 계속 미완료다.
+
 2026-09-18 / R-04c2b2b1. [v0.42 중앙 사용 보고·정산](serving-metering-contract.md)에 연결할 실제 관측 경로의 첫 구현이다. **이번 관측은 컨테이너 런타임 증거이며 GPU 할당·반환 증거가 아니다.** 실제 두 노드의 기존 컨테이너를 조회했고, 재시작과 여러 컨테이너가 있는 경우 `Unknown`으로 보존했다. node allocation journal, 독립 fencing, 생산용 관측자 배포·권한 수용, 공개 serving 활성화는 아직 완료하지 않았다.
 
 ## 구현과 모듈 경계

@@ -9,15 +9,11 @@ from pathlib import Path
 from uuid import uuid4
 
 from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import node_observation as runtime_contract
 from gpu_platform_evidence.node_observation import (
     ZERO,
-    derive,
     public_key,
     require,
-    scope,
-    sign,
-    validate,
-    verify_bundle,
 )
 
 MAX_SPOOL = 64 * 1024 * 1024
@@ -56,8 +52,9 @@ def write_new(path, value):
 
 
 class NodeJournal:
-    def __init__(self, directory, binding, key, *, create=False):
-        scope(binding)
+    def __init__(self, directory, binding, key, *, create=False, contract=runtime_contract):
+        self.contract = contract
+        contract.scope(binding)
         self.directory, self.binding, self.key = Path(directory), binding, key
         if create:
             self.directory.mkdir(mode=0o700, parents=False, exist_ok=False)
@@ -135,7 +132,7 @@ class NodeJournal:
             records.append(json.loads(raw))
         bundle = {"schema_version": 1, **self.identity, "records": records}
         if records:
-            verify_bundle(bundle, self.binding, public_key(self.key))
+            self.contract.verify_bundle(bundle, self.binding, public_key(self.key))
         return bundle
 
     def append(self, observation):
@@ -146,7 +143,7 @@ class NodeJournal:
         previous = digest({k: old[-1][k] for k in ("body", "signature")}) if old else ZERO
         body = {
             "schema_version": 1,
-            "kind": "node-runtime-observation",
+            "kind": self.contract.KIND,
             "scope": self.binding,
             "epoch": self.identity["epoch"],
             "sequence": len(old) + 1,
@@ -154,12 +151,12 @@ class NodeJournal:
             "observed_start_ns": start,
             "observed_end_ns": end,
             "raw_sha256": digest(raw),
-            "result": derive(self.binding, raw),
+            "result": self.contract.derive(self.binding, raw),
             "accounting_eligible": False,
             "release_verified": False,
         }
-        record = {"body": body, "signature": sign(self.key, body), "raw": raw}
-        head = validate(
+        record = {"body": body, "signature": self.contract.sign(self.key, body), "raw": raw}
+        head = self.contract.validate(
             record,
             self.binding,
             public_key(self.key),

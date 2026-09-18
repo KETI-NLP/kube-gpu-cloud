@@ -10,6 +10,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 from gpu_platform_evidence import canonical, digest
 
 DOMAIN = b"gpu-platform:node-runtime-observation:v1\x00"
+KIND = "node-runtime-observation"
 ZERO = "0" * 64
 MAX_BYTES = 262144
 SCOPE = "source_id group_id context_hash cluster_uid namespace namespace_uid node_name node_uid boot_id pod_name pod_uid container_name container_id"

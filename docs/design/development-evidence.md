@@ -1,5 +1,9 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.44 GPU 장치 관측·교차 대조
+
+[계약](device-observer-contract.md)과 [검증 JSON](../evidence/device-observer-2026-09-18.json)에 Unix gRPC·원본 wire·GPU/CRI 교차 대조·journal/CLI·두 노드 실측을 기록했다. 네 관측은 모두 기존 helper의 재시작/할당 부재로 Unknown이다. 진단 bridge의 응답 한도 초과 종료 지연을 발견·수정하고 회귀 시험을 추가했다. 과금/반환·물리 fence·공개 serving 수용으로 계산하지 않는다.
+
 ## v0.43 노드 관측·원본 보존
 
 [계약](node-observer-contract.md)과 [검증 JSON](../evidence/node-observer-2026-09-18.json)에 구현·전체 테스트·두 노드 실제 CRI 조회를 기록했다. 단일 세대 수용을 만족하지 않는 기존 plugin은 Unknown으로 보존했다. 최초 진단의 PATH 실패와 수정 후 실제 조회 결과를 구분하며, CRI 시각을 GPU 사용량/반환으로 계산하지 않는다. schema031/OpenAPI와 과거 DB/Unknown/Credit 이력은 유지한다.

@@ -1,0 +1,406 @@
+{
+  "version": "v0.44",
+  "date": "2026-09-18",
+  "base_commit": "6ffe9b6db7c120d699f97ead5e1f2f776fd379a3",
+  "ticket": "R-04c2b2b2-device-observation",
+  "scope": "Point-in-time PodResources/CRI/NVIDIA device associations with retained raw wire and signed journals; no physical allocation boundaries",
+  "schema": 31,
+  "openapi_changed": false,
+  "public_serving_enabled": false,
+  "production_launch_authority_implemented": false,
+  "device_snapshot_observer_implemented": true,
+  "device_allocation_boundary_journal_implemented": false,
+  "physical_release_or_fencing_verified": false,
+  "node_observer_production_deployed": false,
+  "podresources_has_pod_uid": false,
+  "pod_uid_link": "TemporalCorrelationOnly",
+  "accounting_eligible": false,
+  "release_verified": false,
+  "live": {
+    "accounting_eligible": false,
+    "cluster_resource_mutations": 0,
+    "gpu_jobs_started": 0,
+    "production_observer_identity": false,
+    "purpose": "read-only-device-diagnostic",
+    "release_verified": false,
+    "results": [
+      {
+        "advertised": [
+          {
+            "device_ids": [
+              "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789"
+            ],
+            "resource_name": "nvidia.com/gpu"
+          }
+        ],
+        "binding": {
+          "device_ids": [
+            "GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789"
+          ],
+          "resource_name": "nvidia.com/gpu",
+          "runtime": {
+            "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+            "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+            "container_id": "containerd://1592c12fd6495249e22abe480e8eba619d816ac7fb1d2e23382dfcef3829a4dd",
+            "container_name": "nvidia-device-plugin",
+            "context_hash": "1006ab4af64dc2231f347e719d982736b04fcecebe6678a0ae5390111f1d025f",
+            "group_id": "ae45345a-c0cd-45f5-8245-f73647184141",
+            "namespace": "gpu-operator",
+            "namespace_uid": "72abb969-81de-4e9d-b391-31a040ffe5b5",
+            "node_name": "workstation1",
+            "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+            "pod_name": "nvidia-device-plugin-daemonset-74rxm",
+            "pod_uid": "f86e872d-60c4-49a6-bc64-720a4d100197",
+            "source_id": "8f975fc4-3dc5-4d5c-b5f6-830ec2b73bb5"
+          }
+        },
+        "issues": [
+          "ContainerRestarted",
+          "ContainerSetIncompleteOrChanged",
+          "TargetDeviceAssignmentMissingOrChanged",
+          "UnexpectedContainerGeneration"
+        ],
+        "listed_containers": 22,
+        "node": "workstation1",
+        "public_key": "46ac687dbdac99241ca32ef29345f68d6af78b618316df39cce6dc072f8c6f8c",
+        "source_reads_succeeded": true,
+        "verification": {
+          "accounting_eligible": false,
+          "head": "af54f16212ac63c8a28496a1825eb2908238ac4169c810720f5db92e7f522eb9",
+          "history": [
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789730712274681882,
+              "sequence": 1
+            },
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789730716066319195,
+              "sequence": 2
+            }
+          ],
+          "last_state": "Unknown",
+          "records": 2,
+          "release_verified": false
+        },
+        "bundle_sha256": "988a9cee1f04e6db729061f48480e2022a3ecf4005ea62b0bfaa1201bca4756d",
+        "observed_start_ns": 1789730708844678448,
+        "observed_end_ns": 1789730716066319195,
+        "restart_count": 1,
+        "raw_sha256": [
+          "833eafdc81b354d93aef90c29b6f9a9f7aa8b413235be10da77e1b7a880646b0",
+          "833eafdc81b354d93aef90c29b6f9a9f7aa8b413235be10da77e1b7a880646b0"
+        ],
+        "gpu_compute_process_counts": [
+          0,
+          0
+        ]
+      },
+      {
+        "advertised": [
+          {
+            "device_ids": [
+              "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab"
+            ],
+            "resource_name": "nvidia.com/gpu"
+          }
+        ],
+        "binding": {
+          "device_ids": [
+            "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab"
+          ],
+          "resource_name": "nvidia.com/gpu",
+          "runtime": {
+            "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+            "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+            "container_id": "containerd://0a20de2dc08e32b2411aa22b3a96149e744043af1db97e9ae89e9e883f6e4ab9",
+            "container_name": "nvidia-device-plugin",
+            "context_hash": "72521746d186d6f2bd1a5529fdb79c60dc1259cfac8b5ad161d9cf279982ba2f",
+            "group_id": "75df30f2-f9df-4808-a0dc-eab98086401a",
+            "namespace": "gpu-operator",
+            "namespace_uid": "72abb969-81de-4e9d-b391-31a040ffe5b5",
+            "node_name": "spark-6bd6",
+            "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+            "pod_name": "nvidia-device-plugin-daemonset-gddt7",
+            "pod_uid": "5776f2a4-4ce1-45e2-96d4-06a32a5a3572",
+            "source_id": "4a141731-fe5e-4c82-bc7a-256d4f551e34"
+          }
+        },
+        "issues": [
+          "ContainerRestarted",
+          "ContainerSetIncompleteOrChanged",
+          "TargetDeviceAssignmentMissingOrChanged",
+          "UnexpectedContainerGeneration"
+        ],
+        "listed_containers": 48,
+        "node": "spark-6bd6",
+        "public_key": "ef1ea807a475e0cbd5fe33cdc4ff475275ba6381298564078d4995fa2f7ac8c8",
+        "source_reads_succeeded": true,
+        "verification": {
+          "accounting_eligible": false,
+          "head": "f676f3bb77b9cfb930c18ba3bffc0e22efba4ac536d537c6a627ee14b0e525e3",
+          "history": [
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789730723433151073,
+              "sequence": 1
+            },
+            {
+              "device_ids": [],
+              "event": "ObservationGap",
+              "observed_end_ns": 1789730726696247962,
+              "sequence": 2
+            }
+          ],
+          "last_state": "Unknown",
+          "records": 2,
+          "release_verified": false
+        },
+        "bundle_sha256": "4a3ea5adc6eb7455c5a5308d3f22fa0fa0f269617558e62c16ef3c6a4a56f970",
+        "observed_start_ns": 1789730720568504210,
+        "observed_end_ns": 1789730726696247962,
+        "restart_count": 1,
+        "raw_sha256": [
+          "fd6e13a51b7a44545575cf4858a30d430682b59c9691272847160f89789d79d6",
+          "a230215c7acf1becc05e9a22d0737e314b349a6180173adc748c1d534b403ede"
+        ],
+        "gpu_compute_process_counts": [
+          0,
+          0
+        ]
+      }
+    ],
+    "synthetic_group_scope": true,
+    "probe_exit": 0,
+    "probe_exit_meaning": "All source reads and journal validation succeeded; all four samples are Unknown, not allocation acceptance",
+    "transport": "Operator kubectl exec, existing nc.openbsd, owner-only local Unix bridge; no node listener, install or file writes",
+    "initial_probe_also_read_successfully": true,
+    "podresources_rpc_called": true,
+    "gpu_census": "compute processes only; not proof of all physical device users"
+  },
+  "preflight": {
+    "ready_for_trial": false,
+    "reasons": [
+      "StoragePreparationRequired"
+    ],
+    "storage": [
+      {
+        "node": "workstation1",
+        "required_bytes": 42324851836,
+        "available_bytes": 38375284736,
+        "fits": false
+      },
+      {
+        "node": "spark-6bd6",
+        "required_bytes": 42694130584,
+        "available_bytes": 3666303516672,
+        "fits": true
+      }
+    ],
+    "as_of": "2026-09-18T11:22:27.645245+00:00",
+    "execution_authorization": false,
+    "uncompressed_image_size_measured": false
+  },
+  "cluster_resource_mutations": 0,
+  "gpu_jobs_started": 0,
+  "image_pulls": 0,
+  "cache_deletions_on_nodes": 0,
+  "credit_settlements": 0,
+  "historical_databases_started_or_migrated": 0,
+  "proto": {
+    "upstream": "https://github.com/kubernetes/kubelet/blob/v0.35.0/pkg/apis/podresources/v1/api.proto",
+    "source_sha256": "f65bc77eb41334effc87fdd8c234bdcdbf01a64122010dca50a6fecfaed9390c",
+    "descriptor_sha256": "29ee82eea8ac196a88b2dfa639e1a171b6a29b1e0c5354e198a0d8f9340d4f94",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "generator": "grpcio-tools==1.84.0",
+    "runtime": "protobuf==7.35.1",
+    "agent_transport": "grpcio==1.84.0"
+  },
+  "artifact_verification": {
+    "base_commit": "6ffe9b6db7c120d699f97ead5e1f2f776fd379a3",
+    "immutable_files": 45,
+    "built_wheels": 6,
+    "matching_wheel_source_and_proto_items": 237,
+    "existing_openapi_paths_unchanged": true,
+    "added_openapi_paths": 0,
+    "schema": 31,
+    "historical_databases_stopped": 18,
+    "frozen_files": 347,
+    "wheel_smoke": {
+      "wheel_descriptor_and_device_modules_imported": true,
+      "existing_dependency_versions_preserved": 51,
+      "new_dependencies": {
+        "grpcio": "1.84.0",
+        "grpcio-tools": "1.84.0",
+        "protobuf": "7.35.1",
+        "setuptools": "84.0.0"
+      }
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "new_unique_tests_passed": 66,
+    "feature_log": "device-tests-complete.log",
+    "initial_feature_tests_passed": 58,
+    "bridge_failure_found_and_fixed": "Oversized output close waited for the recv thread; explicit socket shutdown now wakes it before close. Regression test passes.",
+    "expected_regression_shards": [
+      319,
+      319,
+      318,
+      318
+    ],
+    "expected_unique_cases": 1340,
+    "ruff": "passed",
+    "format_files": 298,
+    "mypy_sources": 202,
+    "design_requirements": 268,
+    "handoff_hashes": 11,
+    "logs": ".local/serving-v044",
+    "wheels": ".local/wheels-v044",
+    "cli_validation": "Actual local Unix gRPC; init/collect/export/verify; separate Python process opens durable journal; domain/head/UID/PID/wire/clock faults; bridge lifecycle",
+    "local_links": 955,
+    "regression_shards": [
+      {
+        "log": "shard-0.log",
+        "passed": 319,
+        "seconds": 594.65
+      },
+      {
+        "log": "shard-1.log",
+        "passed": 319,
+        "seconds": 609.17
+      },
+      {
+        "log": "shard-2.log",
+        "passed": 318,
+        "seconds": 944.91
+      },
+      {
+        "log": "shard-3.log",
+        "passed": 318,
+        "seconds": 775.4
+      }
+    ],
+    "unique_collected_and_passed_cases": 1340,
+    "test_failures": 0,
+    "source_manifest_sha256": "72c69eea650f6b42182e980d90ce8e67c4607c45d28dd2a239df8126027e0b0d"
+  },
+  "remaining": [
+    "UID-bearing device allocation journal and authoritative boundary events; PodResources samples cannot supply them",
+    "Independent physical fencing, provider authority and central raw/head/epoch/revocation/freshness/ACK",
+    "Production observer identity/RBAC/socket isolation, node packaging, key rotation and multiple runtime generations",
+    "Actual two-node GPU model acceptance after storage gate; invocation gateway/deadline and operations"
+  ],
+  "preserved_unknown": {
+    "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+    "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+    "modified": false
+  },
+  "checkpoint_research": {
+    "read_only": true,
+    "production_parser_implemented": false,
+    "source_reference_version": "upstream Kubernetes v1.35.0; actual RKE2 build equivalence not verified",
+    "sources": [
+      {
+        "file": "checkpoint.go",
+        "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.0/pkg/kubelet/cm/devicemanager/checkpoint/checkpoint.go",
+        "sha256": "c8d2efd80d30b4ed52abd0f3d9293a5f4880ac859c2f031249149b82c0720a8c",
+        "bytes": 3291
+      },
+      {
+        "file": "checksum.go",
+        "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.0/pkg/kubelet/checkpointmanager/checksum/checksum.go",
+        "sha256": "29db38b17e1319826dce1d1c2bf18ea7556bf7a6b0d182add531ed9da84a898f",
+        "bytes": 1378
+      }
+    ],
+    "nodes": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "raw_sha256": "e367d69e17b75f28e9a03ba8a58af2a4fdeb7ef5fbd116d935cef97d7a871492",
+        "raw_bytes": 719,
+        "top_level_fields": [
+          "Checksum",
+          "Data"
+        ],
+        "data_fields": [
+          "PodDeviceEntries",
+          "RegisteredDevices"
+        ],
+        "entry_count": 1,
+        "entry_fields": [
+          "AllocResp",
+          "ContainerName",
+          "DeviceIDs",
+          "PodUID",
+          "ResourceName"
+        ],
+        "registered_resources": {
+          "nvidia.com/gpu": 1
+        },
+        "checksum_verified": false,
+        "allocation_boundaries_verified": false
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "raw_sha256": "9564c8123c1ebfbf1c25126e0f784b5f5cfe914fffb78eb593c5c3af0d6c810c",
+        "raw_bytes": 827,
+        "top_level_fields": [
+          "Checksum",
+          "Data"
+        ],
+        "data_fields": [
+          "PodDeviceEntries",
+          "RegisteredDevices"
+        ],
+        "entry_count": 1,
+        "entry_fields": [
+          "AllocResp",
+          "ContainerName",
+          "DeviceIDs",
+          "PodUID",
+          "ResourceName"
+        ],
+        "registered_resources": {
+          "nvidia.com/gpu": 1
+        },
+        "checksum_verified": false,
+        "allocation_boundaries_verified": false
+      }
+    ],
+    "api_pod_correlation": [
+      {
+        "node": "workstation1",
+        "entries": [
+          {
+            "checkpoint_pod_uid_present_on_node": false,
+            "api_phase": null,
+            "checkpoint_resource": "nvidia.com/gpu",
+            "gpu_ids_count": 1,
+            "allocation_or_release_conclusion": null
+          }
+        ]
+      },
+      {
+        "node": "spark-6bd6",
+        "entries": [
+          {
+            "checkpoint_pod_uid_present_on_node": false,
+            "api_phase": null,
+            "checkpoint_resource": "nvidia.com/gpu",
+            "gpu_ids_count": 1,
+            "allocation_or_release_conclusion": null
+          }
+        ]
+      }
+    ],
+    "conclusion": "UID-bearing snapshot exists but both recorded Pod UIDs were absent from current node API inventory. No boundary timestamp; neither allocation nor release is inferred. Go checksum and RKE2 build compatibility remain unverified."
+  }
+}

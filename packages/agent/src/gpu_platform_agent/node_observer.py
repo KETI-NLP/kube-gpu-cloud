@@ -4,9 +4,10 @@ import argparse
 import json
 import sqlite3
 from pathlib import Path
+from types import ModuleType
 
 from gpu_platform_evidence import generate
-from gpu_platform_evidence.node_observation import verify_bundle
+from gpu_platform_evidence import node_observation as runtime_contract
 
 from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.node_journal import MAX_SPOOL, NodeJournal, private_read, write_new
@@ -23,10 +24,13 @@ def main(argv=None):
         cmd.add_argument("--directory", type=Path, required=True)
         cmd.add_argument("--binding", type=Path, required=True)
         cmd.add_argument("--key-file", type=Path, required=True)
+        cmd.add_argument("--profile", choices=["runtime", "device"], default="runtime")
         if command == "collect":
             cmd.add_argument("--config", type=Path, required=True)
             cmd.add_argument("--crictl", required=True)
             cmd.add_argument("--endpoint", required=True)
+            cmd.add_argument("--podresources-socket")
+            cmd.add_argument("--nvidia-smi")
         if command == "export":
             cmd.add_argument("--output", type=Path, required=True)
     verify = sub.add_parser("verify")
@@ -34,6 +38,7 @@ def main(argv=None):
     verify.add_argument("--binding", type=Path, required=True)
     verify.add_argument("--trusted-public-key", required=True)
     verify.add_argument("--expected-head", required=True)
+    verify.add_argument("--profile", choices=["runtime", "device"], default="runtime")
     args = parser.parse_args(argv)
     try:
         if args.command == "keygen":
@@ -42,23 +47,44 @@ def main(argv=None):
             print(json.dumps({"public_key": public}))
             return
         binding = json.loads(private_read(args.binding, 16384))
+        contract: ModuleType = runtime_contract
+        if args.profile == "device":
+            from gpu_platform_evidence import device_observation
+
+            contract = device_observation
         if args.command == "verify":
             bundle = json.loads(private_read(args.bundle, MAX_SPOOL + 1048576))
-            result = verify_bundle(
+            result = contract.verify_bundle(
                 bundle, binding, args.trusted_public_key, expected_head=args.expected_head
             )
         else:
             private = private_read(args.key_file, 128).decode().strip()
             with NodeJournal(
-                args.directory, binding, private, create=args.command == "init"
+                args.directory, binding, private, create=args.command == "init", contract=contract
             ) as journal:
                 if args.command == "collect":
                     config = NodeConfig(json.loads(private_read(args.config, 16384)))
-                    observation = collect(
-                        binding,
-                        NodeIdentity.connect(config),
-                        CrictlReader(args.crictl, args.endpoint),
-                    )
+                    identity = NodeIdentity.connect(config)
+                    runtime = CrictlReader(args.crictl, args.endpoint)
+                    if args.profile == "device":
+                        from gpu_platform_agent.device_collector import collect as collect_devices
+                        from gpu_platform_agent.gpu_inventory import NvidiaInventory
+                        from gpu_platform_agent.podresources import PodResources
+
+                        if not args.podresources_socket or not args.nvidia_smi:
+                            parser.error(
+                                "device profile requires --podresources-socket --nvidia-smi"
+                            )
+                        with PodResources(args.podresources_socket) as resources:
+                            observation = collect_devices(
+                                binding,
+                                identity,
+                                runtime,
+                                resources,
+                                NvidiaInventory(args.nvidia_smi),
+                            )
+                    else:
+                        observation = collect(binding, identity, runtime)
                     result = journal.append(observation)
                 elif args.command == "export":
                     journal.export(args.output)

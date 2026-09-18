@@ -1,6 +1,8 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.42
+# 공용 GPU 플랫폼 상세 설계 — v0.44
 
-최신 v0.43: [노드 런타임 관측 계약](node-observer-contract.md) → [검증 기록](../evidence/node-observer-2026-09-18.json) → [현재 인계](status.md). CRI 읽기·서명 journal·오프라인 검증과 두 노드 실측을 추가했다. GPU allocation journal·독립 fence·production 권한은 후속이다.
+최신 v0.44: [GPU 장치 관측 계약](device-observer-contract.md) → [검증 기록](../evidence/device-observer-2026-09-18.json) → [현재 인계](status.md). PodResources raw·CRI·NVIDIA의 시간상 연관 관계를 검증했다. 실제 할당 경계·반환/과금·운영 권한 수용은 후속이다.
+
+v0.43 이력: [노드 런타임 관측 계약](node-observer-contract.md) → [검증 기록](../evidence/node-observer-2026-09-18.json) → [현재 인계](status.md). CRI 읽기·서명 journal·오프라인 검증과 두 노드 실측을 추가했다. GPU allocation journal·독립 fence·production 권한은 후속이다.
 
 - v0.42 이력: [추론 사용 증거·독립 정산 검토](serving-metering-contract.md) · [현재 상태](status.md) · [검증 JSON](../evidence/serving-metering-2026-09-18.json)
 

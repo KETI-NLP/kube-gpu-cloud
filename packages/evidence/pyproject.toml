@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "gpu-platform-evidence"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["cryptography>=46,<52"]
+dependencies = ["cryptography>=46,<52", "protobuf==7.35.1"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform_evidence"]
