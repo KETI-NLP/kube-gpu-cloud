@@ -1,5 +1,7 @@
 # 관측 현재 판정·실행 연결·조사 보존 — v0.59
 
+v0.60 후속: [archive·guarded byte 제거·수집기 호환성](observation-archive-contract.md)을 구현했다. 아래 “원문 삭제 비활성/C-OBS-03b 후속”은 v0.59 이력이다. 현재도 전역 삭제/object GC는 없으며, 검증된 배치만 새 API의 현재 gate를 통과해 hot bytes를 비울 수 있다.
+
 검증: 관련 고유323시험 통과(신규41), 전체2,052개 수집. ruff/format373파일·mypy236소스·6wheel283자료·기존35migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행은 아니다.
 
 2026-09-19, 기반 `9dfa405`. C-OBS-03a를 구현한다. [v0.58 보존 계약](observation-retention-contract.md)의 immutable 원본/receipt와 source 전용 전송을 유지한다. 테스트는 개발 호스트 임시 PostgreSQL·HTTP에서 수행하며 실제 node/클러스터/GPU는 변경하지 않는다.

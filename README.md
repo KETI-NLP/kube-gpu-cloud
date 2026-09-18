@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.60: [관측 archive·삭제 기록·수집기 호환성](docs/design/observation-archive-contract.md)을 구현했다. 전용 local archive의 쓰기/read-back 검증 후 현재 철회·보존기간·hold를 재검사해 DB 원문 바이트만 비운다. 기존 receipt·원문 export·작업별 조회를 유지하고 수집기의 archive 상태 역행을 탐지한다. 운영 설정은 기본 비활성이며 실제 클러스터/보존DB에는 적용하지 않았다.
+
 v0.59: [관측 현재 판정·작업 연결·조사 보존](docs/design/observation-review-contract.md)을 구현했다. 현재 권한·수신 최근성/Gap 판정, 중앙 Pod UID/rank와 관측 연결, 관리자 원문 조회·철회된 source의 독립 증거 보존, 보존기간·hold·삭제 가능성 조회를 API/Python/CLI로 제공한다. 실제 원문 삭제는 archive/tombstone 호환성을 먼저 구현하는 다음 단계다.
 
 v0.58: [관측 원본·session·중앙 ACK](docs/design/observation-retention-contract.md)를 구현했다. source 등록/회전/철회, 서명 검증·원자 receipt, API/client/CLI와 내구 outbox를 연결했다. 응답 유실·재시작·저장본 rollback·현재 권한과 Credit 불변을 검증했다. 실제 node 설치 없이 개발 호스트의 임시 PostgreSQL·HTTP에서 시험했으며 다음은 현재 유효성·v2 binding·조사 보존 정책이다.

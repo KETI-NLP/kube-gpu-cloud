@@ -13,6 +13,7 @@ from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
 from gpu_platform.adapters.gateway_tls import GatewayTLS
 from gpu_platform.adapters.native_watch import NativeWatch
 from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
 from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
@@ -62,7 +63,12 @@ def build(config, enable_access_issuer=True):
         else None
     )
     validate_cluster_signers(signer, cluster_signer)
-    db = Database(config["database_url"])
+    archive = (
+        LocalObservationArchive(**config["observation_archive"])
+        if config.get("observation_archive")
+        else None
+    )
+    db = Database(config["database_url"], archive_store=archive)
     app = create_app(
         Service(db.uow),
         db.run,

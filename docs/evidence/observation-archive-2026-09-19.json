@@ -1,0 +1,123 @@
+{
+  "version": "v0.60",
+  "date_kst": "2026-09-19",
+  "base_commit": "4ce6276",
+  "ticket": "C-OBS-03b",
+  "status": "ImplementedAndLocallyValidatedWithPrivateLocalArchive",
+  "development_host": "san-Precision-5820-Tower",
+  "environment": "temporary PostgreSQL, private test archive directories, actual loopback HTTP/CLI and pg_dump/pg_restore",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "production_archive_config_changed": false,
+  "verification": {
+    "base_commit": "4ce6276",
+    "test_reports": {
+      "regression": {
+        "tests": 334,
+        "passed": 332,
+        "failed": 2,
+        "sha256": "8b918c4b819253140991df7c770eae81c0f07e49e1697ed8a2ce4606bfd3d3a3"
+      },
+      "upgrade-final": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "sha256": "5ac093552f3fcaa309125372c7c2a371b3956202e5e981064471d227bbd28091"
+      },
+      "config": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "sha256": "b11558f56934c15faca472b4626298d7fcdba6d5f3f8bf3476fdc39df616596d"
+      }
+    },
+    "unique_final_passed": 335,
+    "new_tests": 48,
+    "new_tests_definition": "47 archive tests + additional schema036 upgrade parameter (net +1)",
+    "collected": 2100,
+    "ruff_formatted_files": 381,
+    "mypy_source_files": 241,
+    "existing_openapi_paths_and_schemas_unchanged": true,
+    "added_api_paths": 7,
+    "openapi_sha256": "01743229479d5cdffcf02474bd58c65d71efb6ab5f2ca155943e34569b922f74",
+    "migration": "037_observation_archive.sql",
+    "packaged_source_files": 289,
+    "wheels_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "686b9d0518ffa0d500e2fc899618c0a3d925e309b85b67965ebb53f41fbe3dc8",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "fea8340768c898fe0e8ee3d517b4d56e4e1393283efea2cee6b8f06622a41256",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "97b566283bdf430fd61003d9e5a73118f351e64511ab170763344fbac6d2f5f2",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "a26e4a2677b2eca5923562d17c6699b4818a957b92b9ed366597f11db8b499f4",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1358,
+      "fences": "balanced"
+    }
+  },
+  "unchanged_prior_migration_count": 36,
+  "historical_databases": {
+    "count": 23,
+    "status": "all pg_ctl status exit 3",
+    "started_or_migrated": false
+  },
+  "implemented": [
+    "immutable archive intent, read-back verification and tombstone records",
+    "private content-addressed filesystem adapter with stable store ID, fsync, no-overwrite atomic publication and digest verification",
+    "current admin/tenant authority and transactional audit/idempotency; source locking with hold/revocation/policy",
+    "fresh archive read before guarded removal of only hot raw/envelope bytes",
+    "unchanged batch identity/hash/receipt and transparent admin export/binding event archive resolution",
+    "per-batch current purge plan; global deletion and archive-object deletion remain disabled",
+    "optional source archive protocol/read-back, durable monotonic SQLite witnesses and rollback quarantine",
+    "default disabled server config, explicit store setup, Python client/user CLI/source CLI",
+    "old receipt flow and restarted collector preserve local raw/ACK; revoked source credential still denied"
+  ],
+  "tests_highlights": [
+    "20 filesystem put retries preserve a single immutable content file; private permissions/symlink/FIFO/size/digest checks",
+    "concurrent intent/verify deduplicate one archive record/object; lost successful write response reuses same inode",
+    "injected verification/purge DB commit failure preserves raw and rolls back evidence/audit/tombstone",
+    "active/open/gap/conflict/retention/hold/revision/unverified/disabled/missing/corrupt/wrong-store cases block hot purge",
+    "real active Credit hold/ledger/reservations and logical source byte cap unchanged",
+    "hold/purge race serializes; DB guard rejects arbitrary DELETE, metadata mutation and unverified NULL",
+    "purged raw export and binding event history match original; missing archive returns503 and recovers after restoring identical file",
+    "actual pre-verification database dump/restore causes monotonic witness rollback quarantine with no reupload",
+    "actual purged database dump/restore with same archive preserves original export",
+    "populated schema035 and036 preserve raw/receipt and hold policy through037",
+    "real HTTP/Python client/admin CLI and separate source CLI --verify-archives roundtrip"
+  ],
+  "test_history": [
+    "Initial archive DB suite:22 passed; filesystem/outbox/restore/HTTP suite:23 passed.",
+    "Added binding-after-purge and explicit server config tests, plus populated036 upgrade parameter.",
+    "Expanded regression had two failures solely from a stale test expectation of36 migrations instead of37. The expected count was corrected and both upgrade variants passed on rerun.",
+    "Final unique pass count merges successful reruns by test identity and includes the separate explicit config test; reruns are not double-counted."
+  ],
+  "initial_failed_tests": [
+    [
+      "tests.test_observation_review_upgrade",
+      "test_populated035_036_upgrade_preserves_receipts_and_old_source_ingest[036]"
+    ],
+    [
+      "tests.test_observation_review_upgrade",
+      "test_populated035_036_upgrade_preserves_receipts_and_old_source_ingest[037]"
+    ]
+  ],
+  "raw_evidence_directory": ".local/serving-v060",
+  "wheel_directory": ".local/wheels-v060",
+  "limitations": [
+    "local filesystem profile only; not independent disk/storage HA or multi-host archive acceptance",
+    "purge removes hot PostgreSQL BYTEA values, not archive objects; physical disk reclaim timing is not asserted",
+    "Conflict/RetainedUntrusted alternate raw and local outbox raw/ACK are not purged",
+    "logical source retained_bytes and64MiB cap are deliberately not reduced",
+    "legacy collector receipt compatibility does not imply mixed old-server binary/downgrade support",
+    "no arbitrary authority raw/v2 allocation generation or real node currentness/fencing/physical release acceptance",
+    "no new GPU inference or production OIDC/HA/ETA acceptance"
+  ],
+  "next_ticket": "C-OBS-03c archive kinds, independent backup and multi-API operational recovery contract",
+  "unknown_preserved": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "remote_ci": false,
+  "full_test_suite_run": false
+}

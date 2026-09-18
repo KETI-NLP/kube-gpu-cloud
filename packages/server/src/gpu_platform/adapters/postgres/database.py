@@ -26,6 +26,7 @@ from gpu_platform.adapters.postgres.identity import Identity
 from gpu_platform.adapters.postgres.inventory import Inventory
 from gpu_platform.adapters.postgres.inventory_links import InventoryLinks
 from gpu_platform.adapters.postgres.investigations import Investigations
+from gpu_platform.adapters.postgres.observation_archive import ObservationArchive
 from gpu_platform.adapters.postgres.observation_review import ObservationReview
 from gpu_platform.adapters.postgres.observations import Observations
 from gpu_platform.adapters.postgres.policy import Policy
@@ -37,10 +38,14 @@ from gpu_platform.adapters.postgres.serving import Serving
 from gpu_platform.adapters.postgres.serving_groups import ServingGroups
 from gpu_platform.adapters.postgres.serving_metering import ServingMetering
 from gpu_platform.domain.models import Problem
+from gpu_platform.modules.observations.ports import ObservationArchiveStore
 
 
 class Database:
-    def __init__(self, dsn: str, max_size: int = 8):
+    def __init__(
+        self, dsn: str, max_size: int = 8, archive_store: ObservationArchiveStore | None = None
+    ):
+        self.archive_store = archive_store
         self.dsn = dsn
         self.pool = ConnectionPool(
             dsn,
@@ -55,7 +60,7 @@ class Database:
         self.pool.close()
 
     def uow(self):
-        return PgUnitOfWork(self.pool)
+        return PgUnitOfWork(self.pool, self.archive_store)
 
     def run(self, callback: Callable):
         for attempt in range(3):
@@ -71,8 +76,9 @@ class Database:
 
 
 class PgUnitOfWork:
-    def __init__(self, pool):
+    def __init__(self, pool, archive_store: ObservationArchiveStore | None = None):
         self.pool = pool
+        self.archive_store = archive_store
 
     def __enter__(self):
         self.context = self.pool.connection()
@@ -108,8 +114,9 @@ class PgUnitOfWork:
         self.recovery = Recovery(self.conn)
         self.reports = Reports(self.conn)
         self.checkpoints = Checkpoints(self.conn)
-        self.observations = Observations(self.conn)
-        self.observation_review = ObservationReview(self.conn)
+        self.observations = Observations(self.conn, self.archive_store)
+        self.observation_archive = ObservationArchive(self.conn, self.archive_store)
+        self.observation_review = ObservationReview(self.conn, self.archive_store)
         return self
 
     def commit(self):

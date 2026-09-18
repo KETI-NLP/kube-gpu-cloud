@@ -1,8 +1,22 @@
-# 전체 개발·테스트 진행 현황 — v0.59
+# 전체 개발·테스트 진행 현황 — v0.60
+
+검증: 관련 고유335시험의 최종 결과 통과(신규48), 전체2,100개 수집. 초기 migration 개수 검사2실패는 수정 후 두 경로 재검증으로 대체했다. ruff/format381파일·mypy241소스·6wheel289자료·기존36migration/고정45파일·기존 OpenAPI 계약 보존을 확인했다. 전체 suite 재실행은 아니다.
+
+## v0.60 현재 판정
+
+[C-OBS-03b local archive](observation-archive-contract.md)를 구현했다. private content-addressed 저장·독립 read-back·불변 intent/검증/삭제 기록, 현재 보존/hold 재검사와 좁은 DB hot bytes 제거, 기존 원문/receipt 조회 및 수집기 archive witness를 연결했다. 실제 pg_dump/pg_restore에서 원문 복구 또는 상태 역행 감지를 확인한다.
+
+신규48개(archive47 + schema036 upgrade 추가1)를 포함한 최종 집계는 [검증 JSON](../evidence/observation-archive-2026-09-19.json)을 따른다. 전체2,100개는 수집 수이며 전체 suite 재실행은 아니다. 임시 DB·전용 local 파일·실제 HTTP/CLI에서 검증했고 클러스터/GPU 작업0·기존DB23개 정지다. 기존 실제 Volcano 학습/checkpoint 수용은 v0.57 이력을 유지한다.
+
+다음은 C-OBS-03c 보관 kind 확장·독립 backup/다중 API 운영 계약이다. archive object/local outbox 자체 삭제·원격 storage HA·구형 서버 binary 혼합 배포는 미수용이다. 실제 authority/v2 할당 identity·물리 반환·GPU 추론·OIDC/HA·운영 ETA는 계속 남는다. 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.59 이력
 
 검증: 관련 고유323시험 통과(신규41), 전체2,052개 수집. ruff/format373파일·mypy236소스·6wheel283자료·기존35migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행은 아니다.
 
-## v0.59 현재 판정
+## v0.59 당시 판정
 
 [C-OBS-03a 관측 현재 판정·실행 문맥·조사 보존](observation-review-contract.md)을 구현했다. 중앙 수신 최근성/Gap·현재 등록/권한과 불변 receipt를 구분하고 중앙 Pod UID/rank에 서명 runtime 문맥을 연결한다. 관리자 원문 export·철회 후 독립 자료 보존·기간/hold 정책·삭제 가능성 조회와 API/client/CLI를 제공한다.
 

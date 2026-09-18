@@ -11,8 +11,9 @@ from gpu_platform.domain.models import Problem
 
 
 class Observations:
-    def __init__(self, conn):
+    def __init__(self, conn, archive_store=None):
         self.c = conn
+        self.archive_store = archive_store
 
     def source(self, actor, source_id):
         row = self.c.execute(
@@ -155,7 +156,17 @@ class Observations:
             (sid, seq),
         ).fetchone()
         raw = canonical(envelope)
-        if old and bytes(old["envelope"]) == raw:
+        old_envelope = None
+        if old:
+            if old["envelope"] is not None:
+                old_envelope = bytes(old["envelope"])
+            else:
+                from gpu_platform.adapters.postgres.observation_archive import ObservationArchive
+
+                old_envelope = canonical(
+                    ObservationArchive(self.c, self.archive_store).material(sid, seq)["envelope"]
+                )
+        if old and old_envelope == raw:
             return old["receipt"]
         eh = digest(envelope)
         if old:

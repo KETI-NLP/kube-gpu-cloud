@@ -13,9 +13,10 @@ from gpu_platform.domain.observation_review import DEFAULT_POLICY, decision, ret
 
 
 class ObservationReview:
-    def __init__(self, conn):
+    def __init__(self, conn, archive_store=None):
         self.c = conn
-        self.obs = Observations(conn)
+        self.archive_store = archive_store
+        self.obs = Observations(conn, archive_store)
 
     def now(self):
         return self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
@@ -67,26 +68,10 @@ class ObservationReview:
         return retention_plan(source, sessions, self.policy(source), self.now(), last)
 
     def raw(self, sid, sequence):
-        row = self.c.execute(
-            "SELECT raw,envelope,receipt FROM control.observation_batches WHERE session_id=%s AND sequence=%s",
-            (sid, sequence),
-        ).fetchone()
-        if not row:
-            raise Problem("NotFound", 404, "보존된 배치가 없습니다.")
-        envelope = json.loads(bytes(row["envelope"]))
-        source = envelope["body"]["source_id"]
-        epoch = envelope["body"]["epoch"]
-        registration = self.c.execute(
-            "SELECT body FROM control.observation_registrations WHERE source_id=%s AND epoch=%s",
-            (source, epoch),
-        ).fetchone()["body"]
-        return {
-            "registration": registration,
-            "envelope": envelope,
-            "raw": json.loads(bytes(row["raw"])),
-            "receipt": row["receipt"],
-            "wire_preserved": False,
-        }
+        from gpu_platform.adapters.postgres.observation_archive import ObservationArchive
+
+        material = ObservationArchive(self.c, self.archive_store).material(sid, sequence)
+        return {k: v for k, v in material.items() if k != "schema"} | {"wire_preserved": False}
 
     def retain(self, source, actor, values):
         envelope = values["envelope"]
@@ -332,7 +317,11 @@ class ObservationReview:
         ).fetchall()
         items = []
         for event in rows[:limit]:
-            raw = json.loads(bytes(event["raw"]))
+            raw = (
+                json.loads(bytes(event["raw"]))
+                if event["raw"] is not None
+                else self.raw(row["session_id"], event["sequence"])["raw"]
+            )
             for item in raw["projection"]:
                 pod, c = item.get("pod", {}), item.get("container", {})
                 if (

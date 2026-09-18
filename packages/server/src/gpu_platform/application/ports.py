@@ -20,6 +20,7 @@ from gpu_platform.modules.identity.provider_ports import ReaderProviderRepositor
 from gpu_platform.modules.inventory.ports import InventoryLinksRepository, InventoryRepository
 from gpu_platform.modules.investigations.ports import InvestigationRepository
 from gpu_platform.modules.observations.ports import (
+    ObservationArchiveRepository,
     ObservationRepository,
     ObservationReviewRepository,
 )
@@ -36,6 +37,7 @@ from gpu_platform.modules.workloads.ports import WorkloadRepository
 
 
 class UnitOfWork(Protocol):
+    observation_archive: ObservationArchiveRepository
     observation_review: ObservationReviewRepository
     observations: ObservationRepository
     checkpoints: CheckpointRepository

@@ -9,6 +9,8 @@ from pathlib import Path
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.observation import ZERO, check, registration, signed, verify
 
+from gpu_platform_agent import observation_archive
+
 
 class ObservationOutbox:
     def __init__(self, directory, registered, private_key=None):
@@ -41,6 +43,7 @@ class ObservationOutbox:
           CREATE TRIGGER IF NOT EXISTS ack_update BEFORE UPDATE ON acks BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
           CREATE TRIGGER IF NOT EXISTS ack_delete BEFORE DELETE ON acks BEGIN SELECT RAISE(ABORT,'retained receipt'); END;
         """)
+        observation_archive.initialize(self.c)
         try:
             with self.c:
                 old = self.c.execute("SELECT body FROM scope").fetchall()
@@ -161,9 +164,14 @@ class ObservationOutbox:
             self.c.execute("INSERT INTO quarantine VALUES (?)", (reason,))
         raise ValueError(reason)
 
-    def flush(self, remote):
+    def flush(self, remote, *, verify_archives=False):
         check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
         self.validate()
+        verify_archives = verify_archives or bool(
+            self.c.execute("SELECT 1 FROM archive_witnesses LIMIT 1").fetchone()
+        )
+        if verify_archives:
+            observation_archive.negotiate(remote)
         local_sessions = {r[0] for r in self.c.execute("SELECT DISTINCT session FROM batches")}
         if any(
             r["session_id"] not in local_sessions and r["maximum_sequence"] > 0
@@ -209,6 +217,8 @@ class ObservationOutbox:
                     self.validate_receipt(sid, seq, receipt)
                 except ValueError:
                     self.quarantine("ReceiptConflict")
+                if verify_archives:
+                    observation_archive.inspect(self, remote, sid, seq, receipt)
                 if not ack:
                     with self.c:
                         self.c.execute(
@@ -238,6 +248,7 @@ def main():
     p.add_argument("--directory", type=Path, required=True)
     p.add_argument("--registration", type=Path, required=True)
     p.add_argument("--url")
+    p.add_argument("--verify-archives", action="store_true")
     p.add_argument("--token-file", type=Path)
     a = p.parse_args()
     box = ObservationOutbox(a.directory, json.loads(a.registration.read_text()))
@@ -283,11 +294,17 @@ def main():
                     )
                     try:
                         with opener.open(req, timeout=10) as response:
-                            return json.loads(response.read(65537))
+                            return json.loads(response.read(131073))
                     except urllib.error.HTTPError as error:
                         if body is None and error.code == 404:
                             return None
                         raise RuntimeError(f"Observation HTTP {error.code}") from None
+
+                def archive_protocol(self):
+                    return self.request("/internal/v1/observation-archive-protocol")
+
+                def get_archive(self, sid, seq):
+                    return self.request(f"/internal/v1/observation-sessions/{sid}/archive/{seq}")
 
                 def list_sessions(self):
                     return self.request("/internal/v1/observation-sessions")
@@ -301,7 +318,7 @@ def main():
                 def append_batch(self, envelope):
                     return self.request("/internal/v1/observation-batches", envelope)
 
-            result = box.flush(Remote())
+            result = box.flush(Remote(), verify_archives=a.verify_archives)
         print(json.dumps(result))
     finally:
         box.close()

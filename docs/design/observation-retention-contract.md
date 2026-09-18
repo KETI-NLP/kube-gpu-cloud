@@ -1,5 +1,7 @@
 # 서명 관측 원본·세션·중앙 receipt·내구 outbox — v0.58
 
+v0.60 후속: [archive 계약](observation-archive-contract.md)에 verified archive 기반 hot bytes 제거·투명 조회·수집기 witness를 추가했다. 불변 receipt와 local 원문/ACK는 유지한다. 아래 v0.58의 GC 미구현 표시는 당시 이력이다.
+
 v0.59 후속: [현재 판정·실행 문맥·독립 조사 보존](observation-review-contract.md)을 추가했다. 아래 C-OBS-03 미구현 표기는 v0.58 당시 이력이다. 실제 원문 삭제·authority raw/할당 identity 연결은 계속 후속이며 기존 ACK/outbox 계약은 유지한다.
 
 검증 결과: 관련 고유299시험 통과(신규44), 전체2,011개 수집. 기존 OpenAPI path/schema 정의와 고정45파일을 보존했다. [검증 JSON](../evidence/observation-retention-2026-09-19.json)에 재검증·패키징·초기 실패 이력을 기록한다.

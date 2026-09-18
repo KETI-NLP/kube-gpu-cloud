@@ -13,6 +13,12 @@ class ObservationSourceClient:
     def get_receipt(self, session, sequence):
         return self._get(f"/internal/v1/observation-sessions/{session}/receipts/{sequence}")
 
+    def archive_protocol(self):
+        return self._get("/internal/v1/observation-archive-protocol")
+
+    def get_archive(self, session, sequence):
+        return self._get(f"/internal/v1/observation-sessions/{session}/archive/{sequence}")
+
     def list_sessions(self):
         return self.client.request("GET", "/internal/v1/observation-sessions")
 
@@ -118,3 +124,26 @@ class ObservationClient:
 
     def retained(self, source, ident):
         return self.client.request("GET", f"/api/v1/observation-sources/{source}/retained/{ident}")
+
+    def archive_status(self, session, sequence):
+        return self.client.request(
+            "GET", f"/api/v1/observation-sessions/{session}/archive/{sequence}"
+        )
+
+    def archive_change(self, session, sequence, action, reason, key, policy_revision=None):
+        if action not in {"intent", "verify", "purge"}:
+            raise ValueError("InvalidArchiveAction")
+        headers = {"Idempotency-Key": key}
+        if policy_revision is not None:
+            headers["If-Match"] = f'"{policy_revision}"'
+        return self.client.request(
+            "POST",
+            f"/api/v1/observation-sessions/{session}/archive/{sequence}:{action}",
+            json={"reason": reason},
+            headers=headers,
+        )
+
+    def archive_plan(self, session, sequence):
+        return self.client.request(
+            "GET", f"/api/v1/observation-sessions/{session}/archive/{sequence}/plan"
+        )

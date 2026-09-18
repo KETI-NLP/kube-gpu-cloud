@@ -29,6 +29,7 @@ from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.kubernetes_reader import register_kubernetes_reader, status_response
+from gpu_platform.transport.observation_archive import register_observation_archive
 from gpu_platform.transport.observation_review import register_observation_review
 from gpu_platform.transport.observations import register_observations
 from gpu_platform.transport.pod_logs import register_pod_logs
@@ -53,6 +54,7 @@ from gpu_platform.transport.serving_metering import register_serving_metering
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
 
 CAPABILITIES = {
+    "observation_archive": "experimental-local-archive-v1",
     "observation_review": "experimental-context-retention-v1",
     "observation_retention": "experimental-signed-projection-v1",
     "reader_provider_management": "experimental-verified-upstream-v1",
@@ -446,6 +448,7 @@ def create_app(
         )
         return JSONResponse(result, headers={"ETag": f'"{result["revision"]}"'})
 
+    register_observation_archive(app, service, run, token, key)
     register_observations(app, service, run, token, key)
     register_observation_review(app, service, run, token, key)
     register_reports(app, service, run, token)

@@ -6,6 +6,36 @@ from gpu_platform_client.observations import ObservationClient
 
 
 def register_observation_review_cli(group, sessions, sources, connection, emit):
+    archives = typer.Typer(help="Verified archive and guarded removal of hot DB bytes.")
+    group.add_typer(archives, name="archive")
+
+    @archives.command("plan")
+    def archive_plan(ctx: typer.Context, session_id: str, sequence: int):
+        with connection(ctx) as c:
+            emit(ObservationClient(c).archive_plan(session_id, sequence))
+
+    @archives.command("show")
+    def archive_show(ctx: typer.Context, session_id: str, sequence: int):
+        with connection(ctx) as c:
+            emit(ObservationClient(c).archive_status(session_id, sequence))
+
+    @archives.command("change")
+    def archive_change(
+        ctx: typer.Context,
+        session_id: str,
+        sequence: int,
+        action: str,
+        reason: str = typer.Option(...),
+        key: str = typer.Option(...),
+        policy_revision: int | None = typer.Option(None),
+    ):
+        with connection(ctx) as c:
+            emit(
+                ObservationClient(c).archive_change(
+                    session_id, sequence, action, reason, key, policy_revision
+                )
+            )
+
     bindings = typer.Typer(help="Approved runtime observation context.")
     group.add_typer(bindings, name="binding")
 

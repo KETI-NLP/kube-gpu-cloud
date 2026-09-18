@@ -1,4 +1,30 @@
-# v0.59 현재 상태 — 관측 현재 판정·실행 문맥·조사 보존
+# v0.60 현재 상태 — archive·삭제 기록·수집기 호환성
+
+검증: 관련 고유335시험의 최종 결과 통과(신규48), 전체2,100개 수집. 초기 migration 개수 검사2실패는 수정 후 두 경로 재검증으로 대체했다. ruff/format381파일·mypy241소스·6wheel289자료·기존36migration/고정45파일·기존 OpenAPI 계약 보존을 확인했다. 전체 suite 재실행은 아니다.
+
+2026-09-19 KST, 기반 `4ce6276`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약·설정/API/CLI](observation-archive-contract.md) → [검증 JSON](../evidence/observation-archive-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+C-OBS-03b의 local archive profile을 구현했다. 불변 ArchiveIntent/ArchiveVerified/RawPurged 기록, 내용 hash·고정 store ID·private 파일의 fsync/덮어쓰기 없는 저장·독립 read-back, 원래 등록/서명/receipt 대조를 제공한다. 현재 source 철회·모든 session 종료/연속성·기한/hold·정책 revision과 보관본을 purge 직전에 재검사하고 DB raw/envelope만 비운다. 나머지 등록/session/head/receipt/binding과 논리 보존량·Credit/예약은 유지한다.
+
+기존 원문 export·binding event 조회는 archive를 투명하게 검증해 읽고, 파일이 없거나 손상됐으면503을 반환한다. source 철회는 계속401이며 archive가 이전 권한을 회복하지 않는다. 구형 수집기의 receipt 조회는 같고, 새 --verify-archives 경로는 프로토콜과 실제 보관본을 대조하여 local witness를 남긴다. 중앙 DB의 archive 상태 역행은 격리하며 local 원문/ACK를 삭제하지 않는다.
+
+migration037은 불변 archive 관련3개 테이블 및 정확한 tombstone/현재 정책에만 hot byte 제거를 허용하는 guard를 추가한다. 기존001..036 파일·receipt는 보존한다. source-wide 일반 삭제는 여전히 비활성이며 새 배치별 archive plan/change가 좁은 제거 경로다. source 논리64MiB cap을 유지하고 archive object/Conflict/RetainedUntrusted 원문은 삭제하지 않는다.
+
+실제 임시 PostgreSQL·전용 local 파일·loopback HTTP/별도 CLI·pg_dump/pg_restore를 검증했다. 최종 집계·migration 개수 상수의 시험 수정은 증거 JSON을 따른다. 원본 `.local/serving-v060`, wheel `.local/wheels-v060`. 기존23DB는 시작/migrate하지 않았고 모두 정지다. 클러스터 접속·설치·GPU 실행0, 별도 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`도 그대로다.
+
+운영 archive 설정을 변경하지 않았다. 새 optional observation_archive root/store_id를 명시해야 활성화된다. 현재 local adapter는 독립 디스크/원격 storage HA 보장이 아니며 모든 API writer/reader를 지원 버전으로 맞춰야 한다. 구형 서버 binary 혼합 배포/다운그레이드는 미지원이고 구형 수집기 receipt 호환성과 구분한다.
+
+## 다음 큰 구현 묶음
+
+1. **C-OBS-03c 보관 범위·독립 복구·운영 계약**: Conflict/RetainedUntrusted 원본도 원래 등록/서명/receipt로 보관할 수 있도록 별도 kind와 retention/hold를 정의한다. 다중 API host·store identity·backup/복원·archive 장애의 운영 계약을 검증하고 원격 I/O를 DB 잠금 밖으로 옮기는 lease/state 모델을 설계한다. 실제 object/local outbox 삭제는 독립 보관 검증과 보류/만료 정책 이후다.
+2. **실제 authority/v2 연결·독립 recovery**: 관측 문맥으로 allocation/runtime generation이나 node currentness를 만들지 않는다. 독립 fence/물리 반환·node 전원/partition·terminal 로그 내구 보존은 계속 남는다.
+3. **실제 추론·운영**: GPU 추론/OIDC/HA·운영 ETA 수용은 남는다. 모델 실행 전 image filesystem 공간을 다시 측정한다.
+
+사용자가 큰 구현→시험 묶음의 자율 진행을 요청했다. 기존 승인 범위는 반복 질문하지 않는다. 새 node runtime/authority 설치나 운영 archive 삭제를 이번에 실행하지 않았다.
+
+---
+
+# v0.59 이력 — 관측 현재 판정·실행 문맥·조사 보존
 
 검증: 관련 고유323시험 통과(신규41), 전체2,052개 수집. ruff/format373파일·mypy236소스·6wheel283자료·기존35migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행은 아니다.
 
