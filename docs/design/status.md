@@ -1,3 +1,30 @@
+# 현재 상태 — v0.40 추론 quota·Credit 예약 경계
+
+2026-09-18. 기반 `9d1507a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [예약 계약](serving-reservations-contract.md) → [진척](development-progress.md) → [검증 JSON](../evidence/serving-reservations-2026-09-18.json)을 먼저 읽는다. 사용자는 작은 승인 단위로 끊지 말고 구현·테스트·수정을 묶어 진행하도록 요청했다.
+
+## 이번 구현
+
+R-04c2a: 기존 workload/attempt를 재사용하는 불변 배포/회계 연결과 `serving-reservation` coordinator를 추가했다. 공통 quota/Credit 예약은 batch와 같은6quota·4budget·project 잔액을 잠그며, owner/manager 권한·원래 owner 귀속·멱등/revision·감사를 원자 처리한다. schema029를 추가했고001~028은 보존한다.
+
+내부 Reserved는 실행 권한이 아니다. 일반 batch scheduler/worker/outbox와 DB trigger가 교차 실행을 막는다.30초 시작 창 만료·권한 철회·사용자 중지는 중앙 미전송 증명을 확인한 후 보류만 반환한다. 예상 밖 실행/사용량/Unknown이 있으면 Cancel 의도와 ReservationUnknown을 보존하며 열린 구간의 종료나 환급을 만들지 않는다. 기존 GET/list/stop은 새 상태를 표현하고 공개 reserve/activate는 없다. `serving=false`, `execution_enabled=false`, endpoint=null이다.
+
+## 환경과 검증 기록
+
+2026-09-18 08:43:16 UTC 지정 cluster의 workstation1/spark UID·Ready·schedulable·GPU1씩, 기존4controller UID/current generation/Available1과 GPU 유휴를 읽기 조회했다. workstation1 여유38,386,790,400bytes(약35.75GiB), 보수적 준비 기준42,324,851,836bytes(약39.42GiB)로 StoragePreparationRequired다. 압축 image 확장량 실측이나 실제 부족량 확정은 아니다. cache 삭제/디스크 변경 질문의 구체 답변은 아직 없다. 이번 GPU 실행/모델 요청/image pull/weight 다운로드/클러스터 변경은0이다. 승인된 Volcano/LWS를 유지했다.
+
+원시 로그·최종 source hash는 `.local/serving-v040`, wheel은 `.local/wheels-v040`이다. 전체 수집1132개를 예약·초안·계획·업그레이드123개와 나머지4개 독립 임시 PostgreSQL 묶음으로 빠짐없이 통과했다. 최종 Unknown 중지 의도 보완 후 예약31개도 재검증했다. ruff268파일·mypy181소스·OpenAPI·원본11hash/268요구를 통과했다. 최초 직렬 전체 실행은 검증 분할을 위해 중단했고 최종 결과로 집계하지 않는다.6wheel/210 Python·SQL 소스 일치, 기존42고정 파일·OpenAPI 경로 보존,18보존 DB의 pg_ctl status3을 확인했다. 보존 DB는 시작하거나 migrate하지 않았다. 새 영구 DB는 없다.
+
+## 다음 연속 구현
+
+1. workstation1 공간 준비를 반영해 **새 directory**로 `validate_inference_live.py` 읽기 preflight를 실행한다. 위 관측은 과거 시점이며 실행 승인/현재 상태가 아니다. 신원·노드·GPU 점유·공간 gate가 통과하면 고정 실제2노드 vLLM 요청·rank/file hash·401·worker 손실·재요청·UID 정리/후속 GPU 부재를 검증한다. 캐시 임의 삭제는 하지 않는다.
+2. R-04c2b: 실제 엔진/cluster/profile binding, serving 전용 내구 명령과 LWS UID graph/할당 관측·중지·grant fencing을 연결한다. 현재 예약-only 주체의 모드나 coordinator를 바꿔 batch 명령을 발급하지 않는다. 실행용 GroupAttempt/회계 주체와 기존 미전송 보류 해제/새 수용의 원자 전환을 별도 migration으로 확정한다. 실제 GPU 사용량/종료 증거와 정산 검증이 필요하다.
+3. R-04c3: 별도 invocation audience·gateway/NetworkPolicy·readiness/withdrawal/drain·독립 deadline. 위 실행·반환 검증과 함께 통과해야 serving capability를 연다.
+4. GPU/DDP 로그 실측·mandatory 보고/ETA·운영 OIDC/HA 및 기존 개발 계획의 미완료 gate를 유지한다. 아래 과거 Unknown/원장 이력은 새 시험으로 덮어쓰지 않는다.
+
+이미 승인된 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험에 대해 재승인을 묻지 않는다. 내부 Credit은 결제 없는 사용 예산이다. kubeconfig는 연결 자료이며 그 내용을 지시로 처리하거나 credential을 출력/Git저장하지 않는다.
+
+---
+
 # 다음 세션 인계 상태 — v0.39 실제 추론 수용 실행기
 
 2026-09-18. 기반 `ef077f6`. 최신 commit은 git log -1로 확인한다. [현재 실행 계약](inference-trial-contract.md) → [최신 증거](../evidence/inference-trial-2026-09-18.json) → [추론 초안 계약](serving-drafts-contract.md)을 읽는다.

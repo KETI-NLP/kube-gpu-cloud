@@ -9,18 +9,38 @@ class Workloads:
     def __init__(self, conn):
         self.c = conn
 
-    def create(self, actor, spec):
+    def create(self, actor, spec, coordinator="batch"):
+        if coordinator not in {"batch", "serving-reservation"}:
+            raise ValueError("unsupported workload coordinator")
         w, a, project = uuid4(), uuid4(), UUID(spec["project_id"])
         self.c.execute(
-            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id,principal_revision,membership_revision,credit_enforced) SELECT %s,p.tenant_id,p.id,%s,%s,p.billing_team_id,i.revision,m.revision,EXISTS(SELECT 1 FROM control.credit_enforcement e WHERE e.tenant_id=p.tenant_id) FROM control.projects p JOIN control.memberships m ON (m.tenant_id,m.project_id)=(p.tenant_id,p.id) JOIN control.principals i ON i.id=m.principal_id WHERE p.tenant_id=%s AND p.id=%s AND i.id=%s",
-            (w, actor.id, Jsonb(spec), actor.tenant_id, project, actor.id),
+            "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id,principal_revision,membership_revision,credit_enforced,coordinator,execution_mode) SELECT %s,p.tenant_id,p.id,%s,%s,p.billing_team_id,i.revision,m.revision,EXISTS(SELECT 1 FROM control.credit_enforcement e WHERE e.tenant_id=p.tenant_id),%s,%s FROM control.projects p JOIN control.memberships m ON (m.tenant_id,m.project_id)=(p.tenant_id,p.id) JOIN control.principals i ON i.id=m.principal_id WHERE p.tenant_id=%s AND p.id=%s AND i.id=%s",
+            (
+                w,
+                actor.id,
+                Jsonb(spec),
+                coordinator,
+                "serving-reservation-only" if coordinator == "serving-reservation" else "fake",
+                actor.tenant_id,
+                project,
+                actor.id,
+            ),
         )
         self.c.execute(
-            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id) VALUES (%s,%s,%s,%s,(SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s))",
-            (a, actor.tenant_id, project, w, actor.tenant_id, project),
+            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id,phase) VALUES (%s,%s,%s,%s,(SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s AND %s='batch'),%s)",
+            (
+                a,
+                actor.tenant_id,
+                project,
+                w,
+                actor.tenant_id,
+                project,
+                coordinator,
+                "Preparing" if coordinator == "serving-reservation" else "Queued",
+            ),
         )
         self.c.execute(
-            "UPDATE control.workloads SET execution_mode=(SELECT CASE WHEN g.runtime='local-simulated' THEN 'fake' ELSE g.runtime END FROM control.agents g WHERE g.tenant_id=%s AND g.project_id=%s) WHERE id=%s AND EXISTS(SELECT 1 FROM control.agents WHERE tenant_id=%s AND project_id=%s)",
+            "UPDATE control.workloads SET execution_mode=(SELECT CASE WHEN g.runtime='local-simulated' THEN 'fake' ELSE g.runtime END FROM control.agents g WHERE g.tenant_id=%s AND g.project_id=%s) WHERE id=%s AND coordinator='batch' AND EXISTS(SELECT 1 FROM control.agents WHERE tenant_id=%s AND project_id=%s)",
             (actor.tenant_id, project, w, actor.tenant_id, project),
         )
         return w, a
@@ -67,7 +87,7 @@ class Workloads:
             "SELECT w.*,(SELECT state FROM control.checkpoints c WHERE c.workload_id=w.id) AS checkpoint_state,a.id AS attempt_id,a.phase,a.outcome,a.health,a.release_state,a.observed_generation,a.wait_reason,a.credit_wait_detail "
             "FROM control.workloads w JOIN LATERAL "
             "(SELECT * FROM control.attempts WHERE workload_id=w.id ORDER BY ordinal DESC LIMIT 1) a ON true "
-            "WHERE w.tenant_id=%s AND w.project_id=%s"
+            "WHERE w.tenant_id=%s AND w.project_id=%s AND w.coordinator='batch'"
             + (" AND (w.created_at,w.id)>(%s,%s)" if after else "")
             + " ORDER BY w.created_at,w.id LIMIT %s",
             (actor.tenant_id, project_id, *(() if after is None else after), limit),
@@ -148,7 +168,7 @@ class Workloads:
         )
         return self.c.execute(
             "WITH batch AS (SELECT w.id,w.tenant_id,w.submitter_id,a.id AS attempt_id "
-            "FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE "
+            "FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.coordinator='batch' AND "
             + condition
             + " ORDER BY a.last_checked_at NULLS FIRST,w.created_at,w.id LIMIT %s FOR UPDATE OF a SKIP LOCKED) "
             "UPDATE control.attempts a SET last_checked_at=clock_timestamp() FROM batch "
@@ -199,6 +219,14 @@ class Operations:
         )
 
     def create(self, actor, project, workload, attempt, action, generation, payload=None):
+        owner = self.c.execute(
+            "SELECT coordinator FROM control.workloads WHERE id=%s AND tenant_id=%s",
+            (workload, actor.tenant_id),
+        ).fetchone()
+        if owner is None or owner["coordinator"] != "batch":
+            raise Problem(
+                "CoordinatorMismatch", 409, "일반 command는 추론 예약에 발급할 수 없습니다."
+            )
         op = uuid4()
         self.c.execute(
             "INSERT INTO control.operations(id,tenant_id,project_id,workload_id,action,generation) VALUES (%s,%s,%s,%s,%s,%s)",
@@ -240,8 +268,10 @@ class Operations:
     def claim(self, lease_seconds):
         row = self.c.execute(
             """WITH candidate AS (
-          SELECT id FROM control.outbox WHERE (state='Ready' AND available_at<=clock_timestamp()) OR
-          (state='Claimed' AND lease_until<clock_timestamp())
+          SELECT id FROM control.outbox WHERE EXISTS(SELECT 1 FROM control.workloads w
+          WHERE w.id=workload_id AND w.coordinator='batch') AND
+          ((state='Ready' AND available_at<=clock_timestamp()) OR
+          (state='Claimed' AND lease_until<clock_timestamp()))
           ORDER BY priority + extract(epoch from clock_timestamp()-created_at)/10 DESC,created_at,id
           FOR UPDATE SKIP LOCKED LIMIT 1)
           UPDATE control.outbox o SET state='Claimed',lease_epoch=lease_epoch+1,
@@ -292,7 +322,7 @@ class Operations:
     def reconcile(self):
         # Desired-state recovery for exhausted delivery; never marks the operation successful.
         rows = self.c.execute(
-            "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
+            "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE w.coordinator='batch' AND o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
         ).fetchall()
         return len(rows)
 

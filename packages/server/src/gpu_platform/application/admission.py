@@ -1,0 +1,43 @@
+"""Common atomic quota/Credit reservation; caller owns authorization, locks and commit."""
+
+from gpu_platform.domain.models import Problem
+
+
+def reserve_resources(u, actor, workload, remaining_ms):
+    plan = u.credit_execution.prepare(actor, workload, remaining_ms)
+    grant = u.policy.admit(actor, workload, remaining_ms)
+    if grant is None:
+        raise Problem("QuotaUnavailable", 409, "자원 quota가 부족합니다.")
+    u.credit_execution.reserve(actor, workload, plan, grant)
+    u.workloads.held(workload["id"])
+    return grant
+
+
+def require_batch(workload):
+    if workload["coordinator"] != "batch":
+        raise Problem("CoordinatorMismatch", 409, "추론 예약은 serving coordinator로 처리하세요.")
+
+
+def release_unissued_serving(u, actor, row, reason):
+    """Caller holds tenant Credit guard and deployment lock. Unknown is never refunded."""
+    link = u.serving.reservation(row["id"])
+    if link is None:
+        raise Problem("ServingReservationMissing", 409, "예약 회계 연결을 확인해야 합니다.")
+    w = u.workloads.get(actor, link["workload_id"], lock=True)
+    if w["attempt_id"] != link["attempt_id"]:
+        raise Problem("ServingReservationMismatch", 409, "예약 attempt 연결을 확인해야 합니다.")
+    u.policy.lock_reservation(w["attempt_id"])
+    if not u.serving.unissued(w):
+        if w["desired"] != "Cancel" and w["phase"] != "Finished":
+            u.workloads.cancel(w["id"], reason)
+        u.policy.unknown(w["attempt_id"])
+        u.credit_execution.unknown(w["attempt_id"])
+        u.workloads.release_unknown(w["id"])
+        row = u.serving.unknown(row["id"])
+        u.operations.audit(actor, row["project_id"], "serving.reservation-unknown", row["id"])
+        return row
+    w = u.workloads.cancel(w["id"], reason)
+    u.policy.release(w["attempt_id"])
+    u.credit_execution.sync(w, release=True)
+    u.workloads.observe(w["id"], w["generation"], True)
+    return u.serving.stop(row["id"])

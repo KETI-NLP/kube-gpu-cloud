@@ -12,6 +12,8 @@ v0.16의 FR-07/14/15/20/21/22/23/26/34/35·AT-03/04/08·UR-02 제한 구현/시�
 
 v0.18 FR-29/30/31/32/34와 AT-07/13/51의 부분 증거는 [실제 Pod 보고 계약](pod-reporting-contract.md) 및 [실측 증거](../evidence/pod-reports-cluster-2026-09-17.json)에 연결한다. 고정 hook/단절 수집/재전송은 검증했으며 mandatory 보고·ETA 오차·checkpoint 수용은 남는다.
 
+v0.40 FR-02·03·05·07·14·15·16·26·46, UR-02의 내부 추론 예약 부분은 [예약 계약의 검증표](serving-reservations-contract.md)와 [실제 테스트](../../tests/test_serving_reservations.py)에 연결한다. FR-49·50의 실제 serving 실행/endpoint 수용 완료를 의미하지 않는다.
+
 ## FR: 개별 기능
 
 | ID | 원래 기능 | 원래 우선순위 | 주관 WP / 구현 티켓 | 단계·설계 | 검증 연결 (각 FR 자체 수용 기준 포함) |

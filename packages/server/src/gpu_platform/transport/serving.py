@@ -35,12 +35,13 @@ class ServingDraftView(BaseModel):
     profile: Literal["qwen25-05b-lws-v1"]
     max_allocated_seconds: int
     plan: dict
-    state: Literal["Draft", "Stopped"]
+    state: Literal["Draft", "Reserved", "ReservationUnknown", "Stopped"]
     revision: int
     created_at: datetime
     stopped_at: datetime | None
     execution_enabled: Literal[False]
-    reservation_created: Literal[False]
+    reservation_created: bool
+    reservation_active: bool
     endpoint: None
 
 

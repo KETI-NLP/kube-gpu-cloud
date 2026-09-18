@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from uuid import UUID
 
+from gpu_platform.application.admission import require_batch
 from gpu_platform.application.investigations import (
     EVIDENCE_ERRORS,
     quarantine,
@@ -9,6 +10,7 @@ from gpu_platform.application.investigations import (
 )
 from gpu_platform.application.ports import Runtime, UnitOfWork
 from gpu_platform.application.scheduler import Scheduler
+from gpu_platform.application.serving_reservations import ServingReservations
 from gpu_platform.domain.models import Actor, Problem
 
 
@@ -68,6 +70,7 @@ class Worker:
             actor = Actor(delivery.tenant_id, UUID(delivery.payload["submitter_id"]), "worker")
             u.credit_execution.lock(actor.tenant_id)
             current = u.workloads.get(actor, delivery.workload_id, lock=True)
+            require_batch(current)
             reservation = u.policy.lock_reservation(delivery.attempt_id)
             if not u.operations.owned(delivery):
                 return True
@@ -147,5 +150,7 @@ class Worker:
             return n
 
     def cycle(self) -> bool:
+        changed = ServingReservations(self.uow).reconcile()
         Scheduler(self.uow, self.runtime).tick()
-        return self.once()
+        applied = self.once()
+        return bool(changed) or applied

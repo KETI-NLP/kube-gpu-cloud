@@ -38,8 +38,8 @@ class Serving:
 
     def get(self, actor, deployment_id, lock=False):
         row = self.c.execute(
-            "SELECT * FROM control.serving_deployments WHERE tenant_id=%s AND id=%s"
-            + (" FOR UPDATE" if lock else ""),
+            "SELECT d.*,EXISTS(SELECT 1 FROM control.serving_reservations s WHERE s.deployment_id=d.id) AS reservation_created FROM control.serving_deployments d WHERE d.tenant_id=%s AND d.id=%s"
+            + (" FOR UPDATE OF d" if lock else ""),
             (actor.tenant_id, deployment_id),
         ).fetchone()
         if row is None:
@@ -48,17 +48,80 @@ class Serving:
 
     def page(self, actor, project, after, limit):
         return self.c.execute(
-            """SELECT * FROM control.serving_deployments WHERE tenant_id=%s AND project_id=%s
-            AND position>%s ORDER BY position LIMIT %s""",
+            """SELECT d.*,EXISTS(SELECT 1 FROM control.serving_reservations s WHERE s.deployment_id=d.id) AS reservation_created
+            FROM control.serving_deployments d WHERE d.tenant_id=%s AND d.project_id=%s
+            AND d.position>%s ORDER BY d.position LIMIT %s""",
             (actor.tenant_id, project, after, limit),
         ).fetchall()
 
     def stop(self, deployment_id):
         return self.c.execute(
             """UPDATE control.serving_deployments SET state='Stopped',revision=revision+1,
-            stopped_at=clock_timestamp() WHERE id=%s AND state='Draft' RETURNING *""",
+            stopped_at=clock_timestamp() WHERE id=%s AND state IN ('Draft','Reserved') RETURNING *,
+            EXISTS(SELECT 1 FROM control.serving_reservations s WHERE s.deployment_id=control.serving_deployments.id) AS reservation_created""",
             (deployment_id,),
         ).fetchone()
+
+    def reserve(self, row, workload, grant):
+        self.c.execute(
+            """INSERT INTO control.serving_reservations
+            (deployment_id,tenant_id,project_id,workload_id,attempt_id,expires_at)
+            VALUES (%s,%s,%s,%s,%s,%s)""",
+            (
+                row["id"],
+                row["tenant_id"],
+                row["project_id"],
+                workload["id"],
+                workload["attempt_id"],
+                grant["start_before"],
+            ),
+        )
+        return self.c.execute(
+            """UPDATE control.serving_deployments SET state='Reserved',revision=revision+1
+            WHERE id=%s AND state='Draft' RETURNING *,true AS reservation_created""",
+            (row["id"],),
+        ).fetchone()
+
+    def reservation(self, deployment_id):
+        return self.c.execute(
+            "SELECT * FROM control.serving_reservations WHERE deployment_id=%s",
+            (deployment_id,),
+        ).fetchone()
+
+    def unissued(self, workload):
+        # This is a central non-dispatch proof, never an observation of physical GPU release.
+        return self.c.execute(
+            """SELECT EXISTS(SELECT 1 FROM control.attempts a
+            JOIN control.workloads w ON w.id=a.workload_id
+            JOIN control.reservations r ON r.attempt_id=a.id
+            JOIN control.credit_holds h ON h.attempt_id=a.id
+            WHERE a.id=%s AND w.coordinator='serving-reservation' AND w.generation=1
+            AND w.desired='Run' AND a.agent_id IS NULL AND a.phase='Preparing'
+            AND a.health='Healthy' AND a.release_state='Held' AND r.state='Held'
+            AND h.state='Held'
+            AND NOT EXISTS(SELECT 1 FROM control.outbox o WHERE o.workload_id=w.id)
+            AND NOT EXISTS(SELECT 1 FROM control.usage_intervals i WHERE i.attempt_id=a.id)
+            AND NOT EXISTS(SELECT 1 FROM control.ledger l WHERE l.attempt_id=a.id)
+            AND NOT EXISTS(SELECT 1 FROM control.execution_objects e WHERE e.attempt_id=a.id)
+            AND NOT EXISTS(SELECT 1 FROM control.agent_commands c WHERE c.attempt_id=a.id)
+            AND NOT EXISTS(SELECT 1 FROM fake_runtime.executions e WHERE e.attempt_id=a.id)) AS ok""",
+            (workload["attempt_id"],),
+        ).fetchone()["ok"]
+
+    def unknown(self, deployment_id):
+        return self.c.execute(
+            """UPDATE control.serving_deployments SET state='ReservationUnknown',
+            revision=revision+1 WHERE id=%s AND state='Reserved' RETURNING *,true AS reservation_created""",
+            (deployment_id,),
+        ).fetchone()
+
+    def pending_reservations(self, limit):
+        return self.c.execute(
+            """SELECT d.* FROM control.serving_deployments d
+            JOIN control.serving_reservations s ON s.deployment_id=d.id
+            WHERE d.state='Reserved' ORDER BY s.expires_at,d.id LIMIT %s""",
+            (limit,),
+        ).fetchall()
 
     def credit_capacity(self, actor, project, needed, start):
         # One repeatable-read snapshot supplied by the application. No buckets are materialized.

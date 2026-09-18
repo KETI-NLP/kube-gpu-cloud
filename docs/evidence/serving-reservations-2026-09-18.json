@@ -1,0 +1,305 @@
+{
+  "version": "v0.40",
+  "date": "2026-09-18",
+  "base_commit": "9d1507aec796ae276f2191b2f806aade6d2b8371",
+  "scope": "R-04c2a: internal non-dispatchable serving quota/Credit reservations",
+  "implemented": [
+    "shared atomic admission primitive",
+    "immutable deployment/workload/attempt accounting link",
+    "batch coordinator and SQL dispatch isolation",
+    "owner/manager current authority and idempotent revision-checked reservation",
+    "shared six quota buckets/four Credit budgets/account",
+    "unissued stop/expiry/revocation release with no fabricated usage",
+    "Unknown preserves cancel intent, quota, Credit and open allocation intervals",
+    "existing serving GET/list/stop state and reservation history/current-hold flags",
+    "schema029 and populated schema028 draft preservation"
+  ],
+  "public_reserve_or_activate_api": false,
+  "public_serving_enabled": false,
+  "runtime_dispatch_enabled": false,
+  "environment": {
+    "observed_at": "2026-09-18T08:43:14.260818+00:00",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "architecture": "amd64",
+        "allocatable": {
+          "cpu": "16",
+          "ephemeral-storage": "99834798412",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "65561020Ki",
+          "nvidia.com/gpu": "1",
+          "pods": "110"
+        },
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false,
+        "available_bytes": 38386790400
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "architecture": "arm64",
+        "allocatable": {
+          "cpu": "20",
+          "ephemeral-storage": "3830277972856",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "125513944Ki",
+          "nvidia.com/gpu": "1",
+          "pods": "110"
+        },
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false,
+        "available_bytes": 3666315415552
+      }
+    ],
+    "controllers": [
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "expected_uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "generation": 1,
+        "observed_generation": 1,
+        "available_replicas": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "expected_uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "generation": 1,
+        "observed_generation": 1,
+        "available_replicas": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "expected_uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "generation": 1,
+        "observed_generation": 1,
+        "available_replicas": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "expected_uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "generation": 2,
+        "observed_generation": 2,
+        "available_replicas": 1
+      }
+    ],
+    "active_gpu_pods": [],
+    "gpu_processes": [
+      {
+        "node": "workstation1",
+        "checked": true,
+        "empty": true
+      },
+      {
+        "node": "spark-6bd6",
+        "checked": true,
+        "empty": true
+      }
+    ],
+    "preflight": {
+      "ready_for_trial": false,
+      "reasons": [
+        "StoragePreparationRequired"
+      ],
+      "storage": [
+        {
+          "node": "workstation1",
+          "required_bytes": 42324851836,
+          "available_bytes": 38386790400,
+          "fits": false
+        },
+        {
+          "node": "spark-6bd6",
+          "required_bytes": 42694130584,
+          "available_bytes": 3666315415552,
+          "fits": true
+        }
+      ],
+      "as_of": "2026-09-18T08:43:16.284559+00:00",
+      "execution_authorization": false,
+      "uncompressed_image_size_measured": false
+    }
+  },
+  "live_actions": {
+    "read_only_preflight": true,
+    "cluster_mutations": 0,
+    "gpu_jobs_started": 0,
+    "model_requests": 0,
+    "image_pulls": 0,
+    "weight_downloads": 0,
+    "cache_deletions": 0
+  },
+  "validation": {
+    "status": "passed",
+    "distinct_cases": 1132,
+    "full_collected_suite_covered": true,
+    "execution": "four independent temporary-Postgres shards plus serving/plans/upgrade suite",
+    "suites": {
+      "serving-final": {
+        "passed": 123,
+        "seconds": 252.74,
+        "sha256": "93f2c7a4ff4adcde4d57eff6a7fea66f4f41920caa7cabfbe1969eb3fd93a561"
+      },
+      "reservations-final": {
+        "passed": 31,
+        "seconds": 92.0,
+        "sha256": "39abe07fd7db610a4487063e10f3f66ae4d282820dbf19051eb54e64d9fe0f07"
+      },
+      "shard-0": {
+        "passed": 253,
+        "seconds": 525.18,
+        "sha256": "59c737e9aac09bed9648d9d686d07e4939ab628ae717b3385d78af86526a4af2"
+      },
+      "shard-1": {
+        "passed": 252,
+        "seconds": 567.0,
+        "sha256": "e8406f532c8773b55720b99d679ad22879707e846c6f118734f154cb81f8ede6"
+      },
+      "shard-2": {
+        "passed": 252,
+        "seconds": 448.06,
+        "sha256": "4084daa33fd794d9bfcc8557e10a4d22f53e0297ef93aeb4445adb694c435bcc"
+      },
+      "shard-3": {
+        "passed": 252,
+        "seconds": 670.25,
+        "sha256": "d8c947f6036f2c9c829d83722b6bfde1cf68f0445b7e635daba83884cc8a497d"
+      }
+    },
+    "separate_suite_files": [
+      "tests/test_serving_reservations.py",
+      "tests/test_serving_deployments.py",
+      "tests/test_serving_plans.py",
+      "tests/test_upgrade.py"
+    ],
+    "shards": {
+      "files": [
+        [
+          "tests/test_inference_trial.py",
+          "tests/test_access_leases.py",
+          "tests/test_native_watch.py",
+          "tests/test_ddp_jobs.py",
+          "tests/test_pod_log_access.py",
+          "tests/test_quota_accounting.py",
+          "tests/test_administration.py",
+          "tests/test_follow_client.py",
+          "tests/test_investigations.py",
+          "tests/test_api_transactions.py",
+          "tests/test_gpu_jobs.py",
+          "tests/test_rendezvous.py",
+          "tests/test_recovery_cli.py"
+        ],
+        [
+          "tests/test_cluster_sessions.py",
+          "tests/test_kubernetes_gateway.py",
+          "tests/test_group_recovery.py",
+          "tests/test_checkpoint_reporting.py",
+          "tests/test_resource_quantities.py",
+          "tests/test_recovery_observer.py",
+          "tests/test_release_recovery.py",
+          "tests/test_credit_corrections.py",
+          "tests/test_inventory_live_harness.py",
+          "tests/test_credit_math.py",
+          "tests/test_native_watch_stream.py",
+          "tests/test_worker_recovery.py",
+          "tests/test_cli_http.py",
+          "tests/test_kubernetes_https.py"
+        ],
+        [
+          "tests/test_reader_provider_https.py",
+          "tests/test_failure_boundaries.py",
+          "tests/test_inventory_control.py",
+          "tests/test_progress_reporting.py",
+          "tests/test_credit_management.py",
+          "tests/test_cpu_jobs.py",
+          "tests/test_pod_log_transport.py",
+          "tests/test_snapshot_follow.py",
+          "tests/test_agent_transport.py",
+          "tests/test_credits.py",
+          "tests/test_pod_log_stream.py",
+          "tests/test_boundaries_protocol.py",
+          "tests/test_accounting_math.py",
+          "tests/test_credit_cli.py",
+          "tests/test_live_evidence.py"
+        ],
+        [
+          "tests/test_collector_retirement.py",
+          "tests/test_execution_objects.py",
+          "tests/test_access_credentials.py",
+          "tests/test_checkpoints.py",
+          "tests/test_inventory_links.py",
+          "tests/test_reader_providers.py",
+          "tests/test_pod_reports.py",
+          "tests/test_credit_execution.py",
+          "tests/test_typed_object_lists.py",
+          "tests/test_guarded_stream.py",
+          "tests/test_agent_tls.py",
+          "tests/test_gateway_live_harness.py",
+          "tests/test_credit_upgrade.py",
+          "tests/test_live_reporting_harness.py"
+        ]
+      ],
+      "cases": [
+        253,
+        252,
+        252,
+        252
+      ],
+      "separate_serving_cases": 123,
+      "total": 1132
+    },
+    "post_review_recheck": "All 31 reservation cases rerun after preserving Cancel intent on Unknown; other tested source behavior unchanged.",
+    "initial_check": "62 draft/reservation cases passed; first serial full run was intentionally interrupted to run final exhaustive coverage in independent shards.",
+    "ruff_files": 268,
+    "mypy_sources": 181,
+    "openapi_snapshot": "current; paths unchanged; serving states/reservation flags and diagnostic mode extended",
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 878
+    }
+  },
+  "preservation": {
+    "base_commit": "9d1507aec796ae276f2191b2f806aade6d2b8371",
+    "immutable_files": 42,
+    "built_wheels": 6,
+    "matching_wheel_source_sql_items": 210,
+    "openapi_paths_unchanged": true,
+    "schema": 29,
+    "historical_databases_stopped": 18,
+    "frozen_files": 302
+  },
+  "remaining": [
+    "R-04b-GPU actual fixed two-node engine compatibility/rank/file/auth/recovery acceptance after storage gate",
+    "R-04c2b verified runtime binding and dedicated durable dispatch/UID graph/observed allocation/independent fencing/settlement",
+    "R-04c3 invocation audience/gateway/readiness/withdrawal/drain",
+    "GPU/DDP log acceptance, mandatory reporting/ETA, production OIDC/HA"
+  ],
+  "artifacts": {
+    "raw": ".local/serving-v040",
+    "wheels": ".local/wheels-v040",
+    "historical_databases": ".local/serving-v040/historical-db-status.json",
+    "source_sha256": ".local/serving-v040/final-sources.json"
+  }
+}

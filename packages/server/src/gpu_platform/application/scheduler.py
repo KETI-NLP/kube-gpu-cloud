@@ -1,5 +1,6 @@
 """Local fake admission and observation coordinator; all writes through owned ports."""
 
+from gpu_platform.application.admission import require_batch, reserve_resources
 from gpu_platform.application.investigations import EVIDENCE_ERRORS, quarantine, recovered
 from gpu_platform.domain.models import Actor, Problem
 
@@ -43,6 +44,7 @@ class Scheduler:
             actor = u.identity.for_admission(candidate["tenant_id"], candidate["submitter_id"])
             u.credit_execution.lock(actor.tenant_id)
             w = u.workloads.get(actor, candidate["id"])
+            require_batch(w)
             u.identity.authorize(actor, w["project_id"], "submit")
             w = u.workloads.get(actor, candidate["id"], lock=True)
             if (
@@ -55,12 +57,7 @@ class Scheduler:
             if u.identity.workload_revoked(w):
                 raise Problem("PermissionRevoked", 403, "제출 이후 권한 철회 기록이 있습니다.")
             remaining = u.accounting.workload_time(w)["remaining_ms"]
-            plan = u.credit_execution.prepare(actor, w, remaining)
-            grant = u.policy.admit(actor, w, remaining)
-            if grant is None:
-                raise Problem("QuotaUnavailable", 409, "자원 quota가 부족합니다.")
-            u.credit_execution.reserve(actor, w, plan, grant)
-            u.workloads.held(w["id"])
+            grant = reserve_resources(u, actor, w, remaining)
             u.operations.create(
                 actor,
                 w["project_id"],
@@ -81,6 +78,7 @@ class Scheduler:
         with self.uow() as u:
             u.credit_execution.lock(actor.tenant_id)
             w = u.workloads.get(actor, candidate["id"], lock=True)
+            require_batch(w)
             if w["desired"] == "Cancel" or w["phase"] == "Finished":
                 return False
             w = u.workloads.cancel(w["id"], reason)
@@ -93,6 +91,9 @@ class Scheduler:
 
     def observe(self, candidate):
         # Admission credentials may be revoked; cleanup must remain possible without them.
+        with self.uow() as u:
+            actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
+            require_batch(u.workloads.get(actor, candidate["id"]))
         revoked = False
         with self.uow() as u:
             try:

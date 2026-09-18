@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 28
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 29
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -119,7 +119,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
 
 
-@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27])
+@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28])
 def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, source_schema):
     name = "report_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -221,6 +221,17 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
                 )
                 for table in ("access_leases", "access_lease_events"):
                     inventory_before[table] = c.execute(f"SELECT * FROM control.{table}").fetchall()
+            if source_schema >= 28:
+                draft = uuid4()
+                c.execute(
+                    "INSERT INTO control.serving_deployments"
+                    "(id,tenant_id,project_id,owner_id,name,pool_id,profile,max_allocated_seconds,plan)"
+                    " VALUES (%s,%s,%s,%s,'preserved draft',%s,'qwen25-05b-lws-v1',300,'{}')",
+                    (draft, TENANT, PROJECT, ALICE, "33333333-3333-4333-8333-333333333333"),
+                )
+                inventory_before["serving_deployments"] = c.execute(
+                    "SELECT * FROM control.serving_deployments"
+                ).fetchall()
         migrate(dsn)
         migrate(dsn)
         with psycopg.connect(dsn) as c:
@@ -254,7 +265,7 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
             assert c.execute("SELECT count(*) FROM control.cluster_credentials").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.access_credentials").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.access_issuers").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (28,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (29,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

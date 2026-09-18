@@ -1,5 +1,9 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.40 — 내부 추론 예약과 회계 경계
+
+[계약](serving-reservations-contract.md), [검증 JSON](../evidence/serving-reservations-2026-09-18.json). 공통 quota/Credit 예약 함수를 batch와 serving이 재사용한다. 불변 배포/회계 연결, 별도 coordinator, 명령 DB guard, 현재 owner/manager·멱등/revision, 학습과의 동시 예산 경쟁, 감사 실패 rollback, 미전송 예약 만료/중지/철회와 Unknown 보존을 검증한다. 기존 미확정 할당에 종료 시각·차감/환급 기록을 만들지 않는다. 공개 serving 실행은 여전히 비활성이다. schema029는 임시 DB에만 적용한다. 테스트 범위·결과와 환경 조회는 검증 JSON의 최종 수치를 따른다.
+
 2026-09-18 / v0.39. 기반ef077f6. [추론 초안 계약](serving-drafts-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 과거 잔액을 합산하지 않는다.
 
 ## v0.39 현재 판정 — 실제 추론 수용 실행기 준비

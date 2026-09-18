@@ -4,6 +4,7 @@ import hashlib
 from datetime import timedelta
 from uuid import UUID
 
+from gpu_platform.application.admission import release_unissued_serving
 from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
 from gpu_platform.domain.credits import price_usage, rounded, selected_rates, utc_month
@@ -24,7 +25,13 @@ class ServingPlans:
 
 def draft_view(row):
     return public(
-        {**row, "execution_enabled": False, "reservation_created": False, "endpoint": None}
+        {
+            **row,
+            "execution_enabled": False,
+            "reservation_created": row.get("reservation_created", False),
+            "reservation_active": row["state"] in {"Reserved", "ReservationUnknown"},
+            "endpoint": None,
+        }
     )
 
 
@@ -82,6 +89,7 @@ class ServingDeployments:
             row = u.serving.get(actor, deployment_id)
             project = row["project_id"]
             u.identity.authorize(actor, project, "cancel", row["owner_id"])
+            u.credit_execution.lock(actor.tenant_id)
             action = f"serving.stop:{deployment_id}"
             digest = Service.digest({"revision": revision, "reason": reason})
             previous = u.operations.replay(actor, project, action, key, digest)
@@ -90,15 +98,23 @@ class ServingDeployments:
             row = u.serving.get(actor, deployment_id, lock=True)
             if row["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
-            if row["state"] != "Draft":
+            if row["state"] == "ReservationUnknown":
+                raise Problem(
+                    "ServingReleaseUnverified", 409, "미확정 예약의 반환 증거가 필요합니다."
+                )
+            if row["state"] == "Stopped":
                 raise Problem("AlreadyStopped", 409, "이미 중지된 배포입니다.")
-            row = u.serving.stop(deployment_id)
+            row = (
+                release_unissued_serving(u, actor, row, "Cancelled")
+                if row["state"] == "Reserved"
+                else u.serving.stop(deployment_id)
+            )
             response = draft_view(row)
             u.operations.remember(actor, project, action, key, digest, response)
             u.operations.audit(
                 actor,
                 project,
-                "serving.stop",
+                "serving.stop" if row["state"] == "Stopped" else "serving.stop-unverified",
                 deployment_id,
                 {"reason": reason, "revision": row["revision"]},
             )
@@ -115,7 +131,11 @@ class ServingDeployments:
             owner = u.identity.for_admission(actor.tenant_id, row["owner_id"])
             u.identity.authorize(owner, row["project_id"], "submit")
             if row["state"] != "Draft":
-                raise Problem("AlreadyStopped", 409, "중지된 배포는 수용 점검할 수 없습니다.")
+                raise Problem(
+                    "AlreadyStopped" if row["state"] == "Stopped" else "ServingNotDraft",
+                    409,
+                    "초안 상태에서만 사전 점검할 수 있습니다.",
+                )
             now = u.credit_management.now()
             spec = {
                 "resources": {

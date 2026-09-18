@@ -106,5 +106,6 @@ class DiagnosticsView(BaseModel):
         "kubernetes-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
+        "serving-reservation-only",
     ]
     investigation: InvestigationView | None = None

@@ -2452,7 +2452,8 @@
               "fake",
               "kubernetes-cpu-experimental",
               "kubernetes-gpu-experimental",
-              "kubernetes-ddp-experimental"
+              "kubernetes-ddp-experimental",
+              "serving-reservation-only"
             ],
             "title": "Execution Mode",
             "type": "string"
@@ -7518,8 +7519,11 @@
             "title": "Project Id",
             "type": "string"
           },
+          "reservation_active": {
+            "title": "Reservation Active",
+            "type": "boolean"
+          },
           "reservation_created": {
-            "const": false,
             "title": "Reservation Created",
             "type": "boolean"
           },
@@ -7530,6 +7534,8 @@
           "state": {
             "enum": [
               "Draft",
+              "Reserved",
+              "ReservationUnknown",
               "Stopped"
             ],
             "title": "State",
@@ -7570,6 +7576,7 @@
           "stopped_at",
           "execution_enabled",
           "reservation_created",
+          "reservation_active",
           "endpoint"
         ],
         "title": "ServingDraftView",

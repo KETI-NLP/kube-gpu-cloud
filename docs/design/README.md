@@ -1,5 +1,7 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.39
 
+- 최신 v0.40: [추론 예약·공통 회계 경계](serving-reservations-contract.md) · [현재 상태](status.md)
+
 최신 단계: [v0.39 실제 분산 추론 수용 실행기](inference-trial-contract.md). 자동 검증 경로·실제 서버 dry-run을 완료했으며 GPU 모델 실행은 디스크 준비 대기다.
 이전 단계: [v0.38 지속 추론 초안과 Credit 사전 점검](serving-drafts-contract.md). 실제 실행·원자 예약·gateway는 아직 미완료다. 아래 v0.37 이전 내용은 검증 이력이다.
 

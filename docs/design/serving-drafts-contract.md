@@ -1,5 +1,7 @@
 # v0.38 추론 배포 초안·quota/Credit 사전 점검
 
+후속 v0.40: [내부 예약 계약](serving-reservations-contract.md)이 schema029와 Reserved/ReservationUnknown 조회·미전송 중지/만료를 추가했다. 이 문서의 예약 없음/schema028 설명은 v0.38 당시 범위다. 공개 create는 계속 Draft만 만들고 공개 reserve/activate는 없다.
+
 2026-09-18. 기반 `e9ab589`. R-04c를 실제 실행 전 제어 계층과 실행/정산 계층으로 나눠 진행한다. Volcano/LWS의 설치·두 노드 CPU gang/복구는 [v0.37](volcano-lws-integration.md)에서 통과했다. workstation1 저장소 준비와 실제 GPU 모델 검증은 아직 남아 있다. 이번 코드는 클러스터에 요청하거나 자원을 예약하지 않는다.
 
 ## 제품 경계와 API

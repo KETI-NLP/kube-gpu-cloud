@@ -58,6 +58,10 @@ class Policy:
         return request
 
     def validate(self, actor, project_id, spec):
+        if spec.get("kind") == "serving-lws":
+            raise Problem(
+                "CoordinatorMismatch", 409, "추론 계획은 serving coordinator가 필요합니다."
+            )
         agent = self.c.execute(
             "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
             (actor.tenant_id, project_id),

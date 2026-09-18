@@ -1,6 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
+from gpu_platform.application.admission import require_batch
 from gpu_platform.application.credits import CreditService, public
 from gpu_platform.application.investigations import recovered
 from gpu_platform.application.service import Service
@@ -47,6 +48,7 @@ class RecoveryService(CreditService):
                 project = existing["project_id"]
             elif action == "challenge":
                 existing = u.workloads.get(actor, target, lock=True)
+                require_batch(existing)
                 project = existing["project_id"]
             else:
                 existing = u.recovery.get(actor.tenant_id, target)
@@ -75,6 +77,7 @@ class RecoveryService(CreditService):
                 }:
                     raise Problem("RevisionMismatch", 412, "복구 요청 revision이 다릅니다.")
                 w = u.workloads.get(actor, existing["workload_id"], lock=True)
+                require_batch(w)
                 if action == "evidence":
                     if existing["state"] != "Pending":
                         raise Problem("RevisionMismatch", 412, "증거는 한 번만 제출할 수 있습니다.")

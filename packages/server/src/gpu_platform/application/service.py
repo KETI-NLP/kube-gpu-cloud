@@ -3,6 +3,7 @@ import json
 from collections.abc import Callable
 from uuid import UUID
 
+from gpu_platform.application.admission import require_batch
 from gpu_platform.application.ports import UnitOfWork
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES, execution_mode
@@ -83,6 +84,7 @@ class Service:
             a = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
             w = u.workloads.get(a, workload_id)
             u.identity.authorize(a, w["project_id"], "view")
+            require_batch(w)
             w["time"] = u.accounting.workload_time(w)
             return w
 
@@ -100,6 +102,7 @@ class Service:
             a = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
             w = u.workloads.get(a, workload_id)
             u.identity.authorize(a, w["project_id"], "cancel", w["submitter_id"])
+            require_batch(w)
             h = self.digest({"id": str(workload_id), "reason": reason, "revision": revision})
             action = f"cancel:{workload_id}"
             previous = u.operations.replay(a, w["project_id"], action, key, h)
