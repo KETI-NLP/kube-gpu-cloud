@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.56: [Volcano checkpoint·보고·복원](docs/design/volcano-checkpoint-contract.md)을 template v3와 명시 capability로 API/CLI·agent·Credit에 연결했다. 양 rank 저장 증거·UID·재시작/ACK·복원 계보와 잔여시간을 격리 통합 시험으로 검증한다. 실제 새 볼륨/GPU 저장·복원 수용은 [다음 시험 계획](docs/design/volcano-checkpoint-live-review.md)이며 이번에는 저장소를 읽기 전용으로 조사했다.
+
 v0.55: [GPU 준비 후 rank1 장애 진단](docs/design/volcano-fault-probe.md)을 구현하고 실제 rank1 손실을 수용했다. 명시적 template v2·agent capability, 기존60초/내부 Credit 규칙을 유지한다. 양 rank exit137·Failed/ReleaseVerified, 관련321시험 최종 통과, 임시21객체 정리를 확인했다. 종료 후 로그 확보는 미완료로 기록했다.
 
 

@@ -6,6 +6,11 @@ from datetime import timedelta
 from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.models import Problem
+from gpu_platform.domain.volcano_training import (
+    CHECKPOINT_CAPABILITY,
+    CHECKPOINT_PROFILE,
+    checkpoint_spec,
+)
 
 
 def digest(value):
@@ -20,7 +25,7 @@ class Agents:
 
     def get(self, actor, agent_id):
         row = self.c.execute(
-            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, agent_id),
         ).fetchone()
         if row is None:
@@ -28,16 +33,31 @@ class Agents:
         return row
 
     def register(self, actor, values):
+        volcano_cp = values.get("volcano_checkpoint_profile")
+        if volcano_cp and (
+            values["runtime"] != "kubernetes-ddp-volcano-experimental"
+            or volcano_cp != CHECKPOINT_CAPABILITY
+            or values.get("report_profile") != "pod-log-v2"
+            or values.get("checkpoint_profile") != "rank-pvc-v1"
+            or values.get("rendezvous_profile") != "cluster-ip-v1"
+        ):
+            raise Problem(
+                "CheckpointUnavailable", 422, "Volcano checkpoint 기능 전체 등록이 필요합니다."
+            )
         if (
             values.get("fault_probe_profile")
             and values["runtime"] != "kubernetes-ddp-volcano-experimental"
         ):
             raise Problem("FaultProbeUnavailable", 422, "Volcano runtime 전용 진단 profile입니다.")
         if (
-            values.get("report_profile")
-            or values.get("checkpoint_profile")
-            or values.get("rendezvous_profile")
-        ) and values["runtime"] != "kubernetes-ddp-experimental":
+            (
+                values.get("report_profile")
+                or values.get("checkpoint_profile")
+                or values.get("rendezvous_profile")
+            )
+            and values["runtime"] != "kubernetes-ddp-experimental"
+            and not volcano_cp
+        ):
             raise Problem("ReportProfileUnavailable", 422, "DDP runtime 전용 보고 profile입니다.")
         project = self.c.execute(
             "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s",
@@ -46,7 +66,7 @@ class Agents:
         if project is None:
             raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
         inserted = self.c.execute(
-            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
             (
                 values["id"],
                 actor.tenant_id,
@@ -60,6 +80,7 @@ class Agents:
                 values.get("checkpoint_profile"),
                 values.get("rendezvous_profile"),
                 values.get("fault_probe_profile"),
+                volcano_cp,
             ),
         ).fetchone()
         if not inserted:
@@ -158,20 +179,28 @@ class Agents:
                         "등록 agent가 Pod 보고를 지원하지 않습니다.",
                     )
                 body["payload"] = {**body["payload"], "report_profile": "pod-log-v1"}
-            if spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {
-                3,
-                4,
-                5,
-            }:
+            if checkpoint_spec(spec) or (
+                spec.get("kind") == "ddp-smoke"
+                and spec.get("template", {}).get("version") in {3, 4, 5}
+            ):
+                if checkpoint_spec(spec):
+                    if agent["volcano_checkpoint_profile"] != CHECKPOINT_CAPABILITY:
+                        raise Problem(
+                            "CheckpointUnavailable", 409, "Volcano checkpoint agent가 필요합니다."
+                        )
+                    body["payload"] = {
+                        **body["payload"],
+                        "volcano_checkpoint_profile": CHECKPOINT_CAPABILITY,
+                    }
                 if agent["checkpoint_profile"] != "rank-pvc-v1":
                     raise Problem("CheckpointUnavailable", 409, "checkpoint agent가 필요합니다.")
-                if spec["template"]["version"] in {4, 5}:
+                if checkpoint_spec(spec) or spec["template"]["version"] in {4, 5}:
                     if agent["report_profile"] != "pod-log-v2":
                         raise Problem(
                             "ReportProfileUnavailable", 409, "checkpoint 보고 agent가 필요합니다."
                         )
                     body["payload"] = {**body["payload"], "report_profile": "pod-log-v2"}
-                if spec["template"]["version"] == 5:
+                if checkpoint_spec(spec) or spec["template"]["version"] == 5:
                     if agent["rendezvous_profile"] != "cluster-ip-v1":
                         raise Problem(
                             "RendezvousUnavailable",
@@ -272,17 +301,40 @@ class Agents:
             if agent["runtime"] == "kubernetes-ddp-volcano-experimental":
                 expected_probe = spec.get("template", {}).get("version") == 2
                 expected_profile = (
-                    "ddp-volcano-fault-probe-v1" if expected_probe else "ddp-volcano-smoke-v1"
+                    CHECKPOINT_PROFILE
+                    if checkpoint_spec(spec)
+                    else "ddp-volcano-fault-probe-v1"
+                    if expected_probe
+                    else "ddp-volcano-smoke-v1"
                 )
                 if group["scope"]["volcano"]["profile"] != expected_profile:
                     raise Problem(
                         "GroupIdentityConflict", 409, "승인된 Volcano profile과 다릅니다."
                     )
             expected_rendezvous = (
-                "cluster-ip-v1" if spec.get("template", {}).get("version") == 5 else None
+                "cluster-ip-v1"
+                if checkpoint_spec(spec) or spec.get("template", {}).get("version") == 5
+                else None
             )
             if group["scope"].get("rendezvous_profile") != expected_rendezvous:
                 raise Problem("GroupIdentityConflict", 409, "승인된 rendezvous profile과 다릅니다.")
+            if checkpoint_spec(spec):
+                from gpu_platform.domain.volcano_training import validate_checkpoint_scope
+
+                validate_checkpoint_scope(group["scope"], spec)
+                if spec["checkpoint"]["mode"] == "restore":
+                    original = self.c.execute(
+                        "SELECT body FROM control.checkpoints WHERE id=%s AND state='Complete'",
+                        (spec["checkpoint"]["checkpoint_id"],),
+                    ).fetchone()
+                    if (
+                        not original
+                        or group["scope"]["checkpoint_execution"].get("restore")
+                        != original["body"]["manifest"]
+                    ):
+                        raise Problem(
+                            "GroupIdentityConflict", 409, "승인된 복원 manifest와 다릅니다."
+                        )
             old_group = self.c.execute(
                 "SELECT body FROM control.attempt_group_pins WHERE attempt_id=%s",
                 (command["attempt_id"],),

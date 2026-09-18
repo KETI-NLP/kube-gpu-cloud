@@ -7,6 +7,11 @@ from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.reporting import estimate
+from gpu_platform.domain.volcano_training import (
+    CHECKPOINT_CAPABILITY,
+    CHECKPOINT_PROFILE,
+    checkpoint_spec,
+)
 
 
 class Reports:
@@ -51,7 +56,10 @@ class Reports:
         ):
             raise Problem("ReportScopeMismatch", 409, "활성 실행 승인 범위가 필요합니다.")
         # Bind to an already independently addressable allocation, not a caller's workload string.
-        if agent["runtime"] == "kubernetes-ddp-experimental":
+        if agent["runtime"] in {
+            "kubernetes-ddp-experimental",
+            "kubernetes-ddp-volcano-experimental",
+        }:
             pins = self.c.execute(
                 "SELECT body FROM control.attempt_group_pins WHERE attempt_id=%s", (row["id"],)
             ).fetchone()
@@ -65,12 +73,20 @@ class Reports:
                 ).fetchone()
             )
         if pod_source and (
-            agent["runtime"] != "kubernetes-ddp-experimental"
+            agent["runtime"]
+            not in {"kubernetes-ddp-experimental", "kubernetes-ddp-volcano-experimental"}
             or not pins
             or pins["body"]["scope"].get("report_profile") != expected_profile
             or agent["report_profile"] not in {expected_profile, "pod-log-v2"}
         ):
             raise Problem("ReportScopeMismatch", 409, "고정 Pod 보고 profile이 필요합니다.")
+        if agent["runtime"] == "kubernetes-ddp-volcano-experimental" and (
+            not v4
+            or agent["volcano_checkpoint_profile"] != CHECKPOINT_CAPABILITY
+            or not pins
+            or pins["body"]["scope"].get("volcano", {}).get("profile") != CHECKPOINT_PROFILE
+        ):
+            raise Problem("ReportScopeMismatch", 409, "Volcano checkpoint 보고만 지원합니다.")
         if v4:
             contract = checkpoint_progress(pins["body"]["scope"]["checkpoint_execution"]["mode"])
         if not valid:
@@ -366,8 +382,9 @@ class Reports:
         )
         basis = None
         eta_rows = global_rows
-        if workload["spec"].get("template", {}).get("version") in {4, 5} and workload["spec"].get(
-            "checkpoint"
+        if checkpoint_spec(workload["spec"]) or (
+            workload["spec"].get("template", {}).get("version") in {4, 5}
+            and workload["spec"].get("checkpoint")
         ):
             contract = checkpoint_progress(workload["spec"]["checkpoint"]["mode"])
             completed = global_rows[-1]["body"]["completed"] if global_rows else None

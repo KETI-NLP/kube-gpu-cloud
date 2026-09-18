@@ -8,6 +8,10 @@ from psycopg.types.json import Jsonb
 from gpu_platform.domain.accounting import resource_request
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
+from gpu_platform.domain.volcano_training import (
+    CHECKPOINT_CAPABILITY,
+    checkpoint_spec,
+)
 
 FAKE_POOL = UUID("33333333-3333-4333-8333-333333333333")
 
@@ -63,7 +67,7 @@ class Policy:
                 "CoordinatorMismatch", 409, "추론 계획은 serving coordinator가 필요합니다."
             )
         agent = self.c.execute(
-            "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
             (actor.tenant_id, project_id),
         ).fetchone()
         if agent and agent["disabled"]:
@@ -104,12 +108,20 @@ class Policy:
             and (not agent or agent["fault_probe_profile"] != "gpu-ready-delay-v1")
         ):
             raise Problem("FaultProbeUnavailable", 422, "진단 profile 지원 agent가 필요합니다.")
+        if checkpoint_spec(spec) and (
+            not agent
+            or agent["volcano_checkpoint_profile"] != CHECKPOINT_CAPABILITY
+            or agent["report_profile"] != "pod-log-v2"
+            or agent["checkpoint_profile"] != "rank-pvc-v1"
+            or agent["rendezvous_profile"] != "cluster-ip-v1"
+        ):
+            raise Problem(
+                "CheckpointUnavailable", 422, "Volcano checkpoint 기능 등록이 필요합니다."
+            )
         checkpoint = spec.get("checkpoint")
-        v3 = spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {
-            3,
-            4,
-            5,
-        }
+        v3 = checkpoint_spec(spec) or (
+            spec.get("kind") == "ddp-smoke" and spec.get("template", {}).get("version") in {3, 4, 5}
+        )
         if bool(checkpoint) != v3 or (
             v3
             and (

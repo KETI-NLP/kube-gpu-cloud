@@ -19,6 +19,7 @@ from gpu_platform_agent.quantities import same_resources
 PROFILE = "ddp-volcano-plan-v1"
 PROBE_PLAN = "ddp-volcano-fault-probe-plan-v1"
 PROBE = "gpu-ready-delay-v1"
+CHECKPOINT_PLAN = "ddp-volcano-checkpoint-plan-v1"
 GROUP = "scheduling.k8s.io/group-name"
 QUEUE = "scheduling.volcano.sh/queue-name"
 
@@ -81,8 +82,13 @@ def compile_plan(
     *,
     deadline_seconds: int = 60,
     fault_probe_profile: str | None = None,
+    checkpoint: dict | None = None,
 ) -> TrainingPlan:
     check(fault_probe_profile in {None, PROBE}, "invalid fault probe profile")
+    # Embedded checkpoint source contains repr(dict); normalize before generating bytes.
+    # JSON/journal roundtrips must not reorder a restore manifest into a new Job command.
+    if checkpoint is not None:
+        checkpoint = json.loads(json.dumps(checkpoint, sort_keys=True))
     uuid(attempt_id)
     check(type(deadline_seconds) is int and 1 <= deadline_seconds <= 60, "invalid deadline")
     check(
@@ -91,8 +97,8 @@ def compile_plan(
         "queue scope mismatch",
     )
     check(
-        not config.values.get("checkpoint_storage") and not config.values.get("hold_seconds"),
-        "initial Volcano profile is smoke-only",
+        not config.values.get("hold_seconds") and not (checkpoint and fault_probe_profile),
+        "unsupported Volcano hold/probe/checkpoint combination",
     )
     resources = {
         "nodes": 2,
@@ -101,6 +107,10 @@ def compile_plan(
         "memory_bytes_per_node": 4294967296,
     }
     old = DdpJobs(OfflineOnly(), config).manifest(attempt_id, resources, deadline_seconds)
+    if checkpoint:
+        from gpu_platform_agent.volcano_checkpoint import configure_manifest
+
+        configure_manifest(config, attempt_id, old, checkpoint)
     group_name = "gp-" + attempt_id
     group = seal(
         {
@@ -143,7 +153,12 @@ def compile_plan(
     return TrainingPlan(
         canonical(
             {
-                "profile": PROBE_PLAN if fault_probe_profile else PROFILE,
+                "profile": CHECKPOINT_PLAN
+                if checkpoint
+                else PROBE_PLAN
+                if fault_probe_profile
+                else PROFILE,
+                **({"checkpoint": checkpoint} if checkpoint else {}),
                 **({"fault_probe_profile": fault_probe_profile} if fault_probe_profile else {}),
                 "volcano_version": "1.15.2",
                 "state": "PlannedNotAdmitted",
@@ -173,6 +188,7 @@ def validate_plan(
     *,
     deadline_seconds: int = 60,
     fault_probe_profile: str | None = None,
+    checkpoint: dict | None = None,
 ) -> None:
     expected = compile_plan(
         config,
@@ -180,6 +196,7 @@ def validate_plan(
         queue,
         deadline_seconds=deadline_seconds,
         fault_probe_profile=fault_probe_profile,
+        checkpoint=checkpoint,
     )
     check(plan.raw == expected.raw, "plan differs from pinned compiler output")
 
@@ -231,7 +248,7 @@ def bind_group(
     """Bind to the UID from a separately authorized create/read. No synthetic UID generation."""
     body = plan.body
     check(
-        body.get("profile") in {PROFILE, PROBE_PLAN} and "group_uid" not in body,
+        body.get("profile") in {PROFILE, PROBE_PLAN, CHECKPOINT_PLAN} and "group_uid" not in body,
         "invalid unbound plan",
     )
     validate_plan(
@@ -241,6 +258,7 @@ def bind_group(
         queue,
         deadline_seconds=body["jobs"][0]["spec"]["activeDeadlineSeconds"],
         fault_probe_profile=body.get("fault_probe_profile"),
+        checkpoint=body.get("checkpoint"),
     )
     validate_object(body["podgroup"], current_group, uid_pin)
     body["group_uid"] = uid_pin
@@ -274,7 +292,7 @@ def validate_graph(
     """Identity/spec observation only. Never returns execution, release, or billing authority."""
     body = plan.body
     check(
-        body.get("profile") in {PROFILE, PROBE_PLAN} and "group_uid" in body,
+        body.get("profile") in {PROFILE, PROBE_PLAN, CHECKPOINT_PLAN} and "group_uid" in body,
         "unbound training plan",
     )
     # Recompile from trusted operator configuration to prevent a caller forging a plan/hash.
@@ -284,6 +302,7 @@ def validate_graph(
         queue,
         deadline_seconds=body["jobs"][0]["spec"]["activeDeadlineSeconds"],
         fault_probe_profile=body.get("fault_probe_profile"),
+        checkpoint=body.get("checkpoint"),
     )
     expected = bind_group(expected, current_group, body["group_uid"], config=config, queue=queue)
     check(expected.raw == plan.raw, "bound plan differs from compiler output")

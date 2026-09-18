@@ -9,8 +9,8 @@ from uuid import UUID
 
 from gpu_platform_sdk.checkpoint_v1 import MARKER, digest, validate_manifest
 
+from gpu_platform_agent import training_sources
 from gpu_platform_agent.checkpoint_jobs import binding, verify_storage
-from gpu_platform_agent.ddp_jobs import DdpConfig, DdpJobs
 from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import KubernetesError, KubernetesHTTPS
 from gpu_platform_agent.main import Transport
@@ -46,8 +46,9 @@ def collect(directory, config, api, attempt):
         or state.get("manifest", {}).get("checkpoint") != {"mode": "save"}
     ):
         raise ProtocolError("successful all-rank checkpoint stage required")
-    backend = DdpJobs(api, config)
-    backend.preflight()
+    backend = training_sources.backend(api, config)
+    training_sources.preflight(backend)
+    training_sources.validate_group(backend, state)
     verify_storage(api, config)
     receipts, manifest = [], None
     for rank, part in enumerate(state["ranks"]):
@@ -84,6 +85,7 @@ def collect(directory, config, api, attempt):
             raise ProtocolError("ranks committed different manifests")
         manifest = result.pop("manifest")
         receipts.append(result)
+    training_sources.validate_group(backend, state)
     if len(receipts) != 2:
         raise ProtocolError("complete two-rank proof required")
     return {"manifest": manifest, "receipts": receipts}
@@ -97,7 +99,9 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     args = parser.parse_args()
     try:
-        cfg = DdpConfig(json.loads(args.kubernetes_config.read_text()))
+        cfg = training_sources.configuration(
+            args.directory, json.loads(args.kubernetes_config.read_text())
+        )
         body = collect(args.directory, cfg, KubernetesHTTPS(cfg), args.attempt)
         token = args.directory / "agent.token"
         if token.stat().st_mode & 0o077:

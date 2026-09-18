@@ -32,8 +32,8 @@ class VolcanoConfig(DdpConfig):
         check(isinstance(queue, dict) and set(queue) == {"name", "uid"}, "Queue binding required")
         super().__init__(values)
         check(
-            not values.get("checkpoint_storage") and not values.get("hold_seconds"),
-            "Volcano smoke does not support checkpoint/report/hold yet",
+            not values.get("hold_seconds"),
+            "Volcano profiles do not support hold",
         )
         self.ddp = DdpConfig(copy.deepcopy(values))
         self.queue = QueueBinding(values["cluster_uid"], values["namespace_uid"], **queue)
@@ -188,14 +188,44 @@ class VolcanoJobs(DdpJobs):
         )
         self.creation_group = None
         self.creation_window = None
+        self.creation_checkpoint = False
         self.queue_path = "/apis/scheduling.volcano.sh/v1beta1/queues/" + config.queue.name
 
     def preflight(self):
         super().preflight()
         validate_queue(self.config.queue, self.api.request("GET", self.queue_path))
 
-    def manifest(self, attempt, resources, deadline_seconds, *, fault_probe_profile=None, **extras):
-        check(not any(extras.values()), "Volcano smoke does not support extra profiles")
+    def manifest(
+        self,
+        attempt,
+        resources,
+        deadline_seconds,
+        *,
+        fault_probe_profile=None,
+        volcano_checkpoint_profile=None,
+        checkpoint=None,
+        reporting=False,
+        rendezvous_profile=None,
+        **extras,
+    ):
+        check(not any(extras.values()), "unsupported Volcano profile")
+        if volcano_checkpoint_profile:
+            check(
+                volcano_checkpoint_profile == "rank-pvc-report-v1"
+                and bool(checkpoint)
+                and reporting == "pod-log-v2"
+                and rendezvous_profile == "cluster-ip-v1"
+                and not fault_probe_profile,
+                "complete Volcano checkpoint profile required",
+            )
+            from gpu_platform_agent.volcano_checkpoint import verify_storage
+
+            verify_storage(self.api, self.config.ddp)
+        else:
+            check(
+                not checkpoint and not reporting and not rendezvous_profile,
+                "checkpoint opt-in required",
+            )
         for key, value in {
             "nodes": 2,
             "gpu_per_node": 1,
@@ -209,9 +239,23 @@ class VolcanoJobs(DdpJobs):
             self.config.queue,
             deadline_seconds=deadline_seconds,
             fault_probe_profile=fault_probe_profile,
+            checkpoint=checkpoint,
         )
         body = plan.body
-        return {"plan": body, "ranks": body["jobs"], "service": body["service"]}
+        return {
+            "plan": body,
+            "ranks": body["jobs"],
+            "service": body["service"],
+            **(
+                {
+                    "checkpoint": checkpoint,
+                    "report_profile": "pod-log-v2",
+                    "rendezvous_profile": "cluster-ip-v1",
+                }
+                if checkpoint
+                else {}
+            ),
+        }
 
     @staticmethod
     def valid_service(manifest, obj):
@@ -226,7 +270,9 @@ class VolcanoJobs(DdpJobs):
         result = super().reference(state)
         if result is not None:
             result["scope"]["volcano"] = {
-                "profile": "ddp-volcano-fault-probe-v1"
+                "profile": "ddp-volcano-checkpoint-report-v1"
+                if state["manifest"]["plan"].get("checkpoint")
+                else "ddp-volcano-fault-probe-v1"
                 if state["manifest"]["plan"].get("fault_probe_profile")
                 else PROFILE,
                 "queue_name": self.config.queue.name,
@@ -243,6 +289,7 @@ class VolcanoJobs(DdpJobs):
             self.config.queue,
             deadline_seconds=body["jobs"][0]["spec"]["activeDeadlineSeconds"],
             fault_probe_profile=body.get("fault_probe_profile"),
+            checkpoint=body.get("checkpoint"),
         )
         check(body == plan.body, "journal plan changed")
         manifest = body["podgroup"]
@@ -286,6 +333,7 @@ class VolcanoJobs(DdpJobs):
 
     def reconcile(self, saved, now, persist=lambda state: None):
         self.creation_group = None
+        self.creation_checkpoint = bool(saved.get("manifest", {}).get("checkpoint"))
         self.creation_window = (
             (min(saved["start_before_ms"], saved["deadline_ms"]), max(now, saved["observed_ms"]))
             if saved.get("create_intent")
@@ -350,7 +398,11 @@ class VolcanoJobs(DdpJobs):
             obj = self.get(self.groups + "/" + manifest["metadata"]["name"])
             check(obj is not None, "PodGroup disappeared before child dispatch")
             validate_object(manifest, obj, uid)
-        # Queue/root reads can block. Recheck after them, before the attempted commit/POST.
+        if self.creation_checkpoint:
+            from gpu_platform_agent.volcano_checkpoint import verify_storage
+
+            verify_storage(self.api, self.config.ddp)
+        # Queue/root/storage reads can block. Recheck after them, before the attempted commit/POST.
         if self.creation_window:
             end, now = self.creation_window
             check(self.current_time(now) < end, "grant expired during creation checks")

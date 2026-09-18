@@ -517,3 +517,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-15·16 / AT-05·11 | 같은 pool/physical quota·60초·Credit, 23,000μC 정산·예약/hold0·관측 재전달 원장 불변 | node 전원·partition의 독립 물리 반환 |
 | NFR-01 / 장애 보존 | [진단 실행기](../../scripts/validate_volcano_probe_live.py), 실패 원본 보존·같은 terminal 사건만 finalize, 실제21자원404·SA401 | 종료 로그 durable 수집/C-OBS; terminal collective 여부 미확인 |
 | FR-34 / AT-20 | [template v2 예제](../../examples/ddp-volcano-fault-probe.json), schema033·capability 승인/관측 불일치 거절, [시험](../../tests/test_volcano_probe.py) | 실제 GPU 추론·OIDC/HA·ETA 전체 수용 |
+
+## v0.56 — Volcano checkpoint·보고·복원
+
+| 요구/검증 | 구현·증거 | 남은 범위 |
+|---|---|---|
+| FR-24·25·35 / AT-33·44·52 | [checkpoint 계약](volcano-checkpoint-contract.md), [통합 시험](../../tests/test_volcano_checkpoints.py): 양 rank receipt·불변 manifest·lineage·새 실행 복원 | Volcano 실제 GPU model/optimizer/scheduler/RNG 동일성 |
+| FR-02·03·07·14·15 / UR-02 | 현재 ACL·quota·Credit, 부모 확정 잔여시간/자식 새 hold, UID/시간 경계 거절 | 일반 선점·운영 복원 정책 |
+| FR-29·30·31·32 / AT-07 | Pod 보고 source/seq·ACK·재시작·Queue Closed 수집·restore baseline/ETA | terminal 로그 durable 수집·운영 ETA 수용 |
+| FR-34 / AT-20 | template v3/명시 capability·API/CLI·migration034, [기존033 데이터 보존 시험](../../tests/test_volcano_checkpoint_upgrade.py) | 기존 운영 DB 적용·OIDC/HA |
+| NFR-01 / 실제 검증 경계 | [시험 검토서](volcano-checkpoint-live-review.md), [오프라인 계획기](../../scripts/plan_volcano_checkpoint.py): 상한·고유 scope·최소 조회 권한 | T-VOL-02c CPU RWO 재마운트·실제 baseline/save/restore·정리 |

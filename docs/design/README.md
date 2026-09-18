@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.47
+# 공용 GPU 플랫폼 상세 설계 — v0.56
+
+현재 단계: [Volcano checkpoint·보고·복원 계약](volcano-checkpoint-contract.md) · [다음 실제 볼륨/GPU 시험 검토](volcano-checkpoint-live-review.md) · [진행 상태](status.md) · [검증 JSON](../evidence/volcano-checkpoint-2026-09-19.json). T-VOL-02b 제품 연결·격리 통합 시험을 완료했으며 실제 Volcano checkpoint 수용은 T-VOL-02c로 남긴다. 아래 이전 버전의 “최신” 표기는 해당 시점의 이력이다.
 
 v0.50: [Volcano 학습 제어](volcano-training-control-contract.md)와 [추가 RBAC 검토](volcano-training-rbac-review.md)를 작성하고 API/CLI·worker·quota/Credit·내구 생성/중지/정리를 연결했다. smoke profile의 로컬 검증이며 실제 gang 학습·checkpoint/report 확장은 후속이다. [검증 JSON](../evidence/volcano-training-control-2026-09-18.json).
 

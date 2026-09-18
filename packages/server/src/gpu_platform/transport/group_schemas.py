@@ -17,7 +17,9 @@ class RankScope(Input):
 
 
 class VolcanoScope(Input):
-    profile: Literal["ddp-volcano-smoke-v1", "ddp-volcano-fault-probe-v1"]
+    profile: Literal[
+        "ddp-volcano-smoke-v1", "ddp-volcano-fault-probe-v1", "ddp-volcano-checkpoint-report-v1"
+    ]
     queue_name: str = Field(pattern=r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
     queue_uid: UUID
 

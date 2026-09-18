@@ -15,8 +15,9 @@ from gpu_platform_sdk.checkpoint_reporting import CHECKPOINT_REPORT_MARKER, chec
 from gpu_platform_sdk.spool import ReportSpool
 from gpu_platform_sdk.wire import MARKER, wire_identity
 
+from gpu_platform_agent import training_sources
 from gpu_platform_agent.cpu_jobs import LABEL
-from gpu_platform_agent.ddp_jobs import RANK, DdpConfig, DdpJobs
+from gpu_platform_agent.ddp_jobs import RANK
 from gpu_platform_agent.journal import ProtocolError, digest
 from gpu_platform_agent.kubernetes_http import KubernetesError, KubernetesHTTPS
 from gpu_platform_agent.main import Transport
@@ -80,6 +81,7 @@ def frames(text, attempt, pod_uid, rank, *, profile="pod-log-v1", checkpoint=Non
 
 
 def validate_pod_source(backend, pod, part, rank, uid):
+    training_sources.validate_pod(backend, pod, part)
     meta = pod["metadata"]
     spec = pod["spec"]
     expected = part["manifest"]["spec"]["template"]["spec"]
@@ -101,7 +103,7 @@ def validate_pod_source(backend, pod, part, rank, uid):
 class Collector:
     def __init__(self, directory, config, api, *, max_bytes=32 * 1024 * 1024):
         self.directory, self.config, self.api = Path(directory), config, api
-        self.backend = DdpJobs(api, config)
+        self.backend = training_sources.backend(api, config)
         self.root = self.directory / "pod-reports"
         self.root.mkdir(mode=0o700, exist_ok=True)
         if self.root.is_symlink() or self.root.stat().st_mode & 0o077:
@@ -208,7 +210,7 @@ class Collector:
             rows = source.execute(
                 "SELECT attempt_id,state FROM executions ORDER BY rowid DESC LIMIT 50"
             ).fetchall()
-        self.backend.preflight()
+        training_sources.preflight(self.backend)
         for attempt, raw in rows:
             state = json.loads(raw)
             profile = state.get("manifest", {}).get("report_profile")
@@ -234,6 +236,7 @@ class Collector:
                         >= self.max_bytes
                     ):
                         raise BufferError("collector disk budget reached")
+                    training_sources.validate_group(self.backend, state)
                     pods = self.backend.ranks[rank].list_pods()
                     pod = next((p for p in pods if p["metadata"]["uid"] == pod_uid), None)
                     if not pod:
@@ -247,6 +250,7 @@ class Collector:
                     )
                     after = self.api.request("GET", path)
                     self.validate_pod(after, part, rank, pod_uid)
+                    training_sources.validate_group(self.backend, state)
                     _, reports = frames(
                         text, attempt, pod_uid, rank, profile=profile, checkpoint=checkpoint
                     )
@@ -416,7 +420,9 @@ def main():
     args = parser.parse_args()
     try:
         directory = args.directory.resolve()
-        config = DdpConfig(json.loads(args.kubernetes_config.read_text()))
+        config = training_sources.configuration(
+            directory, json.loads(args.kubernetes_config.read_text())
+        )
         if args.action in {"status", "gc", "prepare-retirement"}:
             with Collector(directory, config, None) as collector:
                 if args.action == "prepare-retirement":

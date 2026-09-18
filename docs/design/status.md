@@ -1,4 +1,24 @@
-# v0.55 현재 상태 — GPU 준비 후 rank1 장애 수용
+# v0.56 현재 상태 — Volcano checkpoint·보고·복원 제품 연결
+
+2026-09-19 KST, 기반 `775ae6a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약](volcano-checkpoint-contract.md) → [실제 시험 검토](volcano-checkpoint-live-review.md) → [증거 JSON](../evidence/volcano-checkpoint-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+T-VOL-02b를 구현했다. Volcano template v3/명시 capability·rank별 PVC·ClusterIP·고정 SDK 보고·checkpoint commit·새 실행 복원·현재 ACL/잔여시간/내부 Credit을 연결했다. 전체 Queue/PodGroup/Service/Job/Pod·PVC/PV UID를 대조하고 Queue Closed에서도 수집/ACK가 가능하다. journal 재시작 시 복원 명령의 JSON key 순서 차이를 발견해 정규화했다. migration034는 기존 agent와 checkpoint를 보존하며 자동 capability 승격은 하지 않는다. 기존45파일 및 v1/v2 compiler byte를 유지한다.
+
+**이번 단계는 synthetic Kubernetes API와 실제 임시 PostgreSQL을 이용한 검증이다. 실제 Volcano GPU checkpoint 저장·복원은 아직 수용하지 않았다.** 기존 legacy DDP의 실제 checkpoint 수용 이력과 구분한다. test_cluster는 읽기 전용으로만 조사했으며 provision/설치/GPU 실행0이다. 원본 `.local/serving-v056`, wheel `.local/wheels-v056`. 과거 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`와 보존 DB는 변경하지 않았다.
+
+관련 고유333시험 최종 통과·신규39개, 전체1,949개 수집(전체 재실행 아님). 확대333시험은 초기332통과/1실패였으며 기존 수집기 preflight 호출을 복원한 뒤 해당35시험 전체를 재실행해 통과했다. ruff/format348파일·제품 mypy221소스·새 계획기1개(기존 import 도구 검사는 제외)·6wheel266자료·고정45파일·v1/v2 compiler6byte 비교·OpenAPI·268요구/11원본hash/1,286링크 검증을 완료했다. 보존 PostgreSQL22개 정지를 다시 확인했다. 원격 CI 결과는 아니다.
+
+## 다음 큰 구현 묶음
+
+1. **T-VOL-02c 실제 저장소·GPU 수용 실행기**: [검토서](volcano-checkpoint-live-review.md)의 tag5619a012ab/18객체 plan부터 이어간다. 아직 생성되지 않았다. 전용 Longhorn SC·RWO1Gi PVC2개 → 실제 UID 고정 → 이름 제한 RBAC4개 → CPU 쓰기/재마운트4Job → baseline/save/restore 최대3attempt·6rank Job 순서다. 기존 GPU2/60초·Credit1,000,000μC 및 자식 잔여시간을 적용한다. model/optimizer/scheduler/RNG·보고 ACK·계보/회계·UID 정리를 검증한다. CPU probe manifest와 실제 orchestrator는 다음 구현 대상이다.
+2. **독립 group recovery / C-OBS**: journal 소실·node 전원/network partition·독립 물리 반환과 terminal 로그 durable 수집은 미수용이다. 없는 로그를 추론으로 채우지 않는다.
+3. **추론·운영**: 실제 GPU 추론/OIDC/HA·운영 ETA 수용은 남아 있다. Longhorn 디스크 조사로 추론 image filesystem 공간 문제가 해결됐다고 판단하지 않는다.
+
+현재 Longhorn의 nfs-common/kernelconfig/dm_crypt/multipathd 경고는 검토서에 기록했다. RWO 동작은 CPU 시험으로 확인한다. 새 host 설정/패키지·전역 StorageClass·기존 PVC/cache 변경은 포함하지 않는다. 사용자가 큰 구현→시험 묶음의 자율 진행을 요청했으며 이미 승인된 범위를 반복 질문하지 않는다.
+
+---
+
+# v0.55 이력 — GPU 준비 후 rank1 장애 수용
 
 2026-09-19 KST, 기반 `99e9af7`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [진단 profile 계약·실측](volcano-fault-probe.md) → [증거 JSON](../evidence/volcano-fault-probe-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

@@ -134,6 +134,7 @@ def main():
             "manage-inventory",
         ],
     )
+    parser.add_argument("--volcano-checkpoint-profile", choices=["rank-pvc-report-v1"])
     parser.add_argument("--fault-probe-profile", choices=["gpu-ready-delay-v1"])
     parser.add_argument("--inventory-digest")
     parser.add_argument("--reason")
@@ -160,7 +161,10 @@ def main():
             print(
                 json.dumps(
                     initialize(
-                        args.directory, args.backend, fault_probe_profile=args.fault_probe_profile
+                        args.directory,
+                        args.backend,
+                        fault_probe_profile=args.fault_probe_profile,
+                        volcano_checkpoint_profile=args.volcano_checkpoint_profile,
                     )
                 )
             )

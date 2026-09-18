@@ -222,6 +222,11 @@ def enroll(h, cpu):
                 if identity.get("fault_probe_profile")
                 else {}
             ),
+            **(
+                {"volcano_checkpoint_profile": identity["volcano_checkpoint_profile"]}
+                if identity.get("volcano_checkpoint_profile")
+                else {}
+            ),
             "reason": "fixture only",
         },
         headers={"Authorization": "Bearer " + h.operator, "Idempotency-Key": "cpu-register"},

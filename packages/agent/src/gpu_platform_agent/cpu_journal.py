@@ -159,6 +159,16 @@ class CpuJournal(Journal):
                             }:
                                 raise ProtocolError("unsupported reporting profile")
                             extra["reporting"] = grant["report_profile"]
+                        if grant.get("volcano_checkpoint_profile"):
+                            if (
+                                grant["volcano_checkpoint_profile"] != "rank-pvc-report-v1"
+                                or self.identity.get("volcano_checkpoint_profile")
+                                != "rank-pvc-report-v1"
+                            ):
+                                raise ProtocolError("unsupported Volcano checkpoint profile")
+                            extra["volcano_checkpoint_profile"] = grant[
+                                "volcano_checkpoint_profile"
+                            ]
                         if grant.get("fault_probe_profile"):
                             if (
                                 grant["fault_probe_profile"] != "gpu-ready-delay-v1"

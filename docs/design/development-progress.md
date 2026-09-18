@@ -1,6 +1,18 @@
-# 전체 개발·테스트 진행 현황 — v0.55
+# 전체 개발·테스트 진행 현황 — v0.56
 
-## v0.55 현재 판정
+## v0.56 현재 판정
+
+[T-VOL-02b checkpoint·보고·복원](volcano-checkpoint-contract.md)을 API/CLI·명시 Volcano v3 capability·compiler·수집기·현재 ACL·잔여시간·내부 Credit에 연결했다. 양 rank source/receipt·전체 UID graph·재시작/ACK·완료 checkpoint 불변·복원 계보를 검증한다. populated033→034 업그레이드와 기존45파일/v1·v2 byte 호환성을 유지한다.
+
+이번은 격리 통합 검증이며 **Volcano 실제 GPU checkpoint 수용은 미완료**다. 저장소를 읽기 전용으로 조사하고 [전용 RWO·CPU·GPU 수용 범위](volcano-checkpoint-live-review.md)를 구체화했다. 다음 T-VOL-02c에서 실행기·CPU probe와 실제 저장/복원/정리를 구현·검증한다. 독립 물리 반환·journal 소실·C-OBS·실제 GPU 추론·OIDC/HA는 남아 있다. 전체 제품 완료율로 환산하지 않는다. 최종 시험 수와 초기 실패/수정은 [증거 JSON](../evidence/volcano-checkpoint-2026-09-19.json)을 따른다.
+
+관련 고유333시험의 최종 결과가 통과했으며 신규39개를 포함한다. 전체1,949개는 수집 수다. 확대 시험의 기존 수집기1실패를 수정하고35개 전체 재시험으로 대체했다. 제품 타입221소스·6wheel266자료·고정45파일·이전compiler6byte 비교를 검증했다. 보존DB22개 정지, 이번 클러스터 변경/GPU 실행0이다.
+
+---
+
+# v0.55 이력
+
+## v0.55 당시 판정
 
 [T-VOL-03d2 진단 profile](volcano-fault-probe.md)을 API/CLI·agent capability·compiler·Credit/시간 경계와 연결하고 실제 rank1 손실1회를 수용했다. 양 GPUReady 후 장애 주입, 양 exit137/Failed/ReleaseVerified, 청구23,000μC·available977,000μC·hold/예약0, 중복 생성·정산0이다. v0.54의 rank1 정상 완료 경합과 별도 사건이며 기존 결과를 고쳐 쓰지 않는다.
 

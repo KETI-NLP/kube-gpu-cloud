@@ -44,7 +44,18 @@ def milliseconds(value):
     return int(parsed.timestamp() * 1000)
 
 
-def initialize(directory: Path, backend="local-simulated", *, fault_probe_profile=None):
+def initialize(
+    directory: Path,
+    backend="local-simulated",
+    *,
+    fault_probe_profile=None,
+    volcano_checkpoint_profile=None,
+):
+    if volcano_checkpoint_profile is not None and (
+        volcano_checkpoint_profile != "rank-pvc-report-v1"
+        or backend != "kubernetes-ddp-volcano-experimental"
+    ):
+        raise ProtocolError("unsupported Volcano checkpoint capability")
     if fault_probe_profile is not None and (
         fault_probe_profile != "gpu-ready-delay-v1"
         or backend != "kubernetes-ddp-volcano-experimental"
@@ -66,7 +77,9 @@ def initialize(directory: Path, backend="local-simulated", *, fault_probe_profil
     identity = {"agent_id": str(uuid4()), "source_id": str(uuid4()), "runtime": backend}
     if fault_probe_profile:
         identity["fault_probe_profile"] = fault_probe_profile
-    if backend == "kubernetes-ddp-experimental":
+    if volcano_checkpoint_profile:
+        identity["volcano_checkpoint_profile"] = volcano_checkpoint_profile
+    if backend == "kubernetes-ddp-experimental" or volcano_checkpoint_profile:
         identity["report_profile"] = "pod-log-v2"
         identity["rendezvous_profile"] = "cluster-ip-v1"
         identity["checkpoint_profile"] = "rank-pvc-v1"

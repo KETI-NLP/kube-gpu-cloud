@@ -1,0 +1,439 @@
+{
+  "version": "v0.56",
+  "date_kst": "2026-09-19",
+  "base_commit": "775ae6a",
+  "ticket": "T-VOL-02b",
+  "implementation": "Volcano template v3 explicit checkpoint/report/restore API/CLI, agent, compiler, collectors, schema034",
+  "acceptance_scope": "Synthetic Kubernetes API plus temporary real PostgreSQL; no live Volcano checkpoint GPU/volume acceptance",
+  "new_tests": 39,
+  "collected_tests": 1949,
+  "full_suite_executed": false,
+  "quality": {
+    "ruff": "passed",
+    "format_files": 348,
+    "product_mypy_sources": 221,
+    "mypy_mode": "no-incremental",
+    "plan_mypy": "follow-imports=silent; only new script claimed",
+    "openapi_check": "passed",
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1286
+    }
+  },
+  "build": {
+    "old_compiler_commit": "775ae6a",
+    "legacy_compiler_byte_checks": [
+      {
+        "deadline_seconds": 1,
+        "probe": null,
+        "sha256": "30d4fe195e63c99f131c31e2808fee8661f5a6c497e07588259e47f504618138"
+      },
+      {
+        "deadline_seconds": 1,
+        "probe": "gpu-ready-delay-v1",
+        "sha256": "14a2021fc2a345e7b6e2e6f593a87b7d5f3752684b3af75205c6b7457e84c2a8"
+      },
+      {
+        "deadline_seconds": 17,
+        "probe": null,
+        "sha256": "67f5a88773035999517a0453cc1029f49e3f13721bce3fd3897fe10aa088c02e"
+      },
+      {
+        "deadline_seconds": 17,
+        "probe": "gpu-ready-delay-v1",
+        "sha256": "a368c958c632d10ce570e04dc7282e31a7ba9c626e05bf1e852bb9906750a1b4"
+      },
+      {
+        "deadline_seconds": 60,
+        "probe": null,
+        "sha256": "26e5861164a7a1f62ddbe8b0e3a082412c9a679c04b6c29ba27f514b3e1a6b14"
+      },
+      {
+        "deadline_seconds": 60,
+        "probe": "gpu-ready-delay-v1",
+        "sha256": "1878d6bdc97dfa401132ad965d3cf7ce2f34d5a87355317f4dadb2bfd1c1eb93"
+      }
+    ],
+    "immutable_files": 45,
+    "wheel_count": 6,
+    "wheel_source_files_verified": 266,
+    "wheel_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "d7149a48d2fed1e134d272962b130e64a8dbd8951a5aa4b2ef80ec6e3891b98f",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "b7c2f3ac873c7cc51b8fe01982ea95134e006c332ac54051fbfaa4485a3ac331",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "1433951989bcfb264bb810da36d03c13c63dfe56d988e682abd7ccda135de82e",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "2506cdc9dcb00cb2df60f4680e4aa5feafadf7b5cb1d5ae8be0451aa19c6aed2",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "5780cdddcea0cce3bf284c991ab1cc55f18c33da633a5a0e2c06bbd967ea06a5",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "schema": 34,
+    "openapi_sha256": "a2def530dea593bad5eb9e20b7bf03c53508cb03323e71b66c9dc7e427a320ca"
+  },
+  "environment": {
+    "observed_at": "2026-09-18T17:02:59.314907+00:00",
+    "development_host": "san-Precision-5820-Tower",
+    "read_only": true,
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "server_version": "v1.35.5+rke2r2",
+    "storage_classes": [
+      {
+        "name": "longhorn",
+        "uid": "5c270405-ca87-40d5-ba50-a9c11e683ee8",
+        "provisioner": "driver.longhorn.io",
+        "reclaimPolicy": "Delete",
+        "volumeBindingMode": "Immediate",
+        "parameters": {
+          "backupTargetName": "default",
+          "dataEngine": "v1",
+          "dataLocality": "disabled",
+          "disableRevisionCounter": "true",
+          "fromBackup": "",
+          "fsType": "ext4",
+          "numberOfReplicas": "3",
+          "staleReplicaTimeout": "30",
+          "unmapMarkSnapChainRemoved": "ignored"
+        }
+      },
+      {
+        "name": "longhorn-static",
+        "uid": "5a6a5fd5-aded-45b0-bb7e-945a61351e16",
+        "provisioner": "driver.longhorn.io",
+        "reclaimPolicy": "Delete",
+        "volumeBindingMode": "Immediate",
+        "parameters": {
+          "staleReplicaTimeout": "30"
+        }
+      }
+    ],
+    "csi_drivers": [
+      "driver.longhorn.io"
+    ],
+    "existing_pvc_count": 0,
+    "existing_pv_count": 0,
+    "longhorn_nodes": [
+      {
+        "name": "spark-6bd6",
+        "conditions": [
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-09-16T12:01:17Z",
+            "message": "Node spark-6bd6 is ready",
+            "reason": "",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "",
+            "reason": "",
+            "status": "True",
+            "type": "Schedulable"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "All required packages [cryptsetup dmsetup nfs-common open-iscsi] are installed",
+            "reason": "",
+            "status": "True",
+            "type": "RequiredPackages"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "multipathd is running with a known issue that affects Longhorn. See description and solution at https://longhorn.io/kb/troubleshooting-volume-with-multipath",
+            "reason": "MultipathdIsRunning",
+            "status": "False",
+            "type": "Multipathd"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "",
+            "reason": "",
+            "status": "True",
+            "type": "NFSClientInstalled"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "Kernel modules [dm_crypt] are not loaded",
+            "reason": "KernelModulesNotLoaded",
+            "status": "False",
+            "type": "KernelModulesLoaded"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:32Z",
+            "message": "",
+            "reason": "",
+            "status": "True",
+            "type": "MountPropagation"
+          }
+        ],
+        "disk_status": {
+          "default-disk-f961b14c08d4ee8c": {
+            "storageAvailable": 3871132876800,
+            "storageMaximum": 4031871553536,
+            "storageScheduled": 0,
+            "conditions": [
+              {
+                "lastProbeTime": "",
+                "lastTransitionTime": "2026-09-16T12:01:45Z",
+                "message": "Disk default-disk-f961b14c08d4ee8c(/var/lib/longhorn/) on node spark-6bd6 is ready",
+                "reason": "",
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastProbeTime": "",
+                "lastTransitionTime": "2026-09-16T12:01:45Z",
+                "message": "Disk default-disk-f961b14c08d4ee8c(/var/lib/longhorn/) on node spark-6bd6 is schedulable",
+                "reason": "",
+                "status": "True",
+                "type": "Schedulable"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "workstation1",
+        "conditions": [
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-09-16T13:09:16Z",
+            "message": "Node workstation1 is ready",
+            "reason": "",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "",
+            "reason": "",
+            "status": "True",
+            "type": "Schedulable"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "Missing packages: [nfs-common]",
+            "reason": "PackagesNotInstalled",
+            "status": "False",
+            "type": "RequiredPackages"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "multipathd is running with a known issue that affects Longhorn. See description and solution at https://longhorn.io/kb/troubleshooting-volume-with-multipath",
+            "reason": "MultipathdIsRunning",
+            "status": "False",
+            "type": "Multipathd"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-09-16T13:09:41Z",
+            "message": "Failed to check kernel config file for kernel modules map[CONFIG_NFS_V4:nfs CONFIG_NFS_V4_1:nfs CONFIG_NFS_V4_2:nfs]: failed to get kernel config map from /host/proc: open /host/proc/config.gz: no such file or directory",
+            "reason": "CheckKernelConfigFailed",
+            "status": "False",
+            "type": "NFSClientInstalled"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "Failed to check kernel config file for kernel modules map[CONFIG_DM_CRYPT:dm_crypt]: failed to get kernel config map from /host/proc: open /host/proc/config.gz: no such file or directory",
+            "reason": "CheckKernelConfigFailed",
+            "status": "False",
+            "type": "KernelModulesLoaded"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:32Z",
+            "message": "",
+            "reason": "",
+            "status": "True",
+            "type": "MountPropagation"
+          }
+        ],
+        "disk_status": {
+          "default-disk-c09263fb48ff4f78": {
+            "storageAvailable": 43725619200,
+            "storageMaximum": 105089261568,
+            "storageScheduled": 0,
+            "conditions": [
+              {
+                "lastProbeTime": "",
+                "lastTransitionTime": "2026-09-16T13:09:41Z",
+                "message": "Disk default-disk-c09263fb48ff4f78(/var/lib/longhorn/) on node workstation1 is ready",
+                "reason": "",
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastProbeTime": "",
+                "lastTransitionTime": "2026-09-17T09:28:11Z",
+                "message": "Disk default-disk-c09263fb48ff4f78(/var/lib/longhorn/) on node workstation1 is schedulable",
+                "reason": "",
+                "status": "True",
+                "type": "Schedulable"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "workstation2",
+        "conditions": [
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-09-16T12:39:24Z",
+            "message": "Node workstation2 is ready",
+            "reason": "",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "Node workstation2 is cordoned",
+            "reason": "KubernetesNodeCordoned",
+            "status": "False",
+            "type": "Schedulable"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "Missing packages: [nfs-common]",
+            "reason": "PackagesNotInstalled",
+            "status": "False",
+            "type": "RequiredPackages"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "multipathd is running with a known issue that affects Longhorn. See description and solution at https://longhorn.io/kb/troubleshooting-volume-with-multipath",
+            "reason": "MultipathdIsRunning",
+            "status": "False",
+            "type": "Multipathd"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-09-16T12:40:06Z",
+            "message": "",
+            "reason": "",
+            "status": "True",
+            "type": "NFSClientInstalled"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:02Z",
+            "message": "Kernel modules [dm_crypt] are not loaded",
+            "reason": "KernelModulesNotLoaded",
+            "status": "False",
+            "type": "KernelModulesLoaded"
+          },
+          {
+            "lastProbeTime": "",
+            "lastTransitionTime": "2026-06-11T06:09:32Z",
+            "message": "",
+            "reason": "",
+            "status": "True",
+            "type": "MountPropagation"
+          }
+        ],
+        "disk_status": {
+          "default-disk-97d98db4fc83dec5": {
+            "storageAvailable": 77489766400,
+            "storageMaximum": 105089261568,
+            "storageScheduled": 0,
+            "conditions": [
+              {
+                "lastProbeTime": "",
+                "lastTransitionTime": "2026-09-16T12:40:06Z",
+                "message": "Disk default-disk-97d98db4fc83dec5(/var/lib/longhorn/) on node workstation2 is ready",
+                "reason": "",
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastProbeTime": "",
+                "lastTransitionTime": "2026-09-16T12:40:06Z",
+                "message": "Disk default-disk-97d98db4fc83dec5(/var/lib/longhorn/) on node workstation2 is schedulable",
+                "reason": "",
+                "status": "True",
+                "type": "Schedulable"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "effects": {
+    "cluster_mutations": 0,
+    "gpu_attempts": 0,
+    "storage_provisioning": 0,
+    "host_installs": 0,
+    "preserved_databases_stopped": 22,
+    "historical_database_start_or_migration": 0,
+    "unknown_workload_untouched": "be7a9e87-a61e-49ae-a622-d96917cd53a2"
+  },
+  "review_plan": {
+    "path": ".local/serving-v056/live-review-plan.json",
+    "sha256": "6d1ad10df67b3e6c7faf56fe546399262d133d5f1291a160e37257e485886b38",
+    "phase": "NeedsObservedStorageBindings",
+    "execution_enabled": false,
+    "bootstrap_objects": 18,
+    "after_actual_binding_objects": 22,
+    "new_pvc_count": 2,
+    "logical_storage": "2Gi",
+    "cpu_probe_jobs_max": 4,
+    "gpu_attempts_max": 3,
+    "gpu_rank_jobs_max": 6,
+    "concurrent_gpu_max": 2,
+    "workload_seconds_max": 60,
+    "credit_microcredits": 1000000
+  },
+  "initial_failures_and_corrections": [
+    "Restore journal rejected changed embedded command bytes caused by dict key order. Normalize new Volcano checkpoint context before compiling; roundtrip and end-to-end restore now pass.",
+    "Upgrade test fixture reused one unique token hash for two agents. Use per-agent hashes; populated033 to034 test now passes.",
+    "Expanded regression exposed legacy collector preflight override bypass. Preserve legacy instance preflight; only Volcano uses queue-independent reader preflight. Targeted outage test passed; complete retirement rerun recorded below.",
+    "Mixed incremental mypy invocations reported submodule export errors; clean no-incremental full product check passed. Broad script import checking exposes54 existing errors in4 untouched historical tools; new plan-only silent-import check is separate.",
+    "Build retries initially used unwritable or missing caches. Final offline build used existing /tmp/gpu-watch-uv-cache;6 wheels/266 source files verified."
+  ],
+  "remaining": [
+    "T-VOL-02c CPU RWO write/remount probes and bounded live orchestrator",
+    "Live Volcano baseline/save/restore model optimizer scheduler RNG equivalence and ACK/accounting/cleanup",
+    "Independent physical release, journal loss, node/power/network failures and durable terminal logs",
+    "Actual GPU inference, production OIDC/HA and ETA acceptance"
+  ],
+  "raw_directory": ".local/serving-v056",
+  "wheels_directory": ".local/wheels-v056",
+  "tests": {
+    "final_unique_passed": 333,
+    "counting": "333-test expanded run (332 pass/1 fail), replace same35 retirement cases with corrected35/35 rerun; no double counting",
+    "runs": [
+      {
+        "path": ".local/serving-v056/verified-final.xml",
+        "sha256": "4170a069dcdb73fc2c79287c2aec5adeec4fa56a463694843ee60e170aa6d2bc",
+        "tests": 333,
+        "failures": 1,
+        "errors": 0,
+        "seconds": 559.483
+      },
+      {
+        "path": ".local/serving-v056/retirement-final.xml",
+        "sha256": "97080b9aa787bc160d00e0baa31d825f9d9622547c9a0d4b455221e91e85b5a3",
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "seconds": 125.999
+      }
+    ],
+    "new_tests": 39,
+    "collected_only": 1949,
+    "full_suite_run": false
+  }
+}

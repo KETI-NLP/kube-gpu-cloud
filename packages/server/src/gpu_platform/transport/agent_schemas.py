@@ -9,6 +9,7 @@ from gpu_platform.transport.schemas import Input
 
 
 class AgentRegistration(Input):
+    volcano_checkpoint_profile: Literal["rank-pvc-report-v1"] | None = None
     fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
     report_profile: Literal["pod-log-v1", "pod-log-v2"] | None = None
@@ -35,6 +36,7 @@ class AgentUpdate(Input):
 
 
 class AgentView(BaseModel):
+    volcano_checkpoint_profile: Literal["rank-pvc-report-v1"] | None = None
     fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
     report_profile: Literal["pod-log-v1", "pod-log-v2"] | None = None

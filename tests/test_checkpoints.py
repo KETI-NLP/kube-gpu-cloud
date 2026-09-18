@@ -138,12 +138,39 @@ def checkpoint_run(h, submit, ddp, request):
             for i in range(2)
         ],
     }
-    cfg = DdpConfig({**old.values, "checkpoint_storage": storage})
-    api = StorageAPI(base, cfg)
-    backend = DdpJobs(api, cfg)
+    version = getattr(request, "param", 3)
+    if version == "volcano":
+        from test_volcano_control import credit
+
+        credit(h)
+        from gpu_platform_agent.journal import initialize
+        from gpu_platform_agent.volcano_jobs import VolcanoConfig, VolcanoJobs
+        from test_volcano_jobs import VolcanoAPI
+        from test_volcano_jobs import spec as volcano_spec
+
+        cfg = VolcanoConfig(
+            {
+                **old.values,
+                "checkpoint_storage": storage,
+                "volcano_queue": {"name": "training", "uid": str(uuid4())},
+            }
+        )
+        directory = directory.parent / "volcano-checkpoint"
+        identity = initialize(
+            directory, VolcanoJobs.runtime, volcano_checkpoint_profile="rank-pvc-report-v1"
+        )
+        base = VolcanoAPI(cfg, now[0])
+        api = StorageAPI(base, cfg)
+        backend = VolcanoJobs(api, cfg)
+        spec = volcano_spec(h)
+        spec["template"]["version"] = 3
+    else:
+        cfg = DdpConfig({**old.values, "checkpoint_storage": storage})
+        api = StorageAPI(base, cfg)
+        backend = DdpJobs(api, cfg)
+        spec = ddp_spec(h)
+        spec["template"]["version"] = version
     http = enroll(h, (directory, identity, cfg, now, base, backend))
-    spec = ddp_spec(h)
-    spec["template"]["version"] = getattr(request, "param", 3)
     spec["checkpoint"] = {"mode": "save"}
     response = submit(body=spec)
     assert response.status_code == 202, response.text

@@ -663,6 +663,18 @@
             "pattern": "^[a-f0-9]{64}$",
             "title": "Token Digest",
             "type": "string"
+          },
+          "volcano_checkpoint_profile": {
+            "anyOf": [
+              {
+                "const": "rank-pvc-report-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volcano Checkpoint Profile"
           }
         },
         "required": [
@@ -808,6 +820,18 @@
             "format": "uuid",
             "title": "Source Id",
             "type": "string"
+          },
+          "volcano_checkpoint_profile": {
+            "anyOf": [
+              {
+                "const": "rank-pvc-report-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volcano Checkpoint Profile"
           }
         },
         "required": [
@@ -8152,7 +8176,8 @@
           "profile": {
             "enum": [
               "ddp-volcano-smoke-v1",
-              "ddp-volcano-fault-probe-v1"
+              "ddp-volcano-fault-probe-v1",
+              "ddp-volcano-checkpoint-report-v1"
             ],
             "title": "Profile",
             "type": "string"
