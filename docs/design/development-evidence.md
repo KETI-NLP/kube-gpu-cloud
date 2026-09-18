@@ -1,5 +1,10 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.43 노드 관측·원본 보존
+
+[계약](node-observer-contract.md)과 [검증 JSON](../evidence/node-observer-2026-09-18.json)에 구현·전체 테스트·두 노드 실제 CRI 조회를 기록했다. 단일 세대 수용을 만족하지 않는 기존 plugin은 Unknown으로 보존했다. 최초 진단의 PATH 실패와 수정 후 실제 조회 결과를 구분하며, CRI 시각을 GPU 사용량/반환으로 계산하지 않는다. schema031/OpenAPI와 과거 DB/Unknown/Credit 이력은 유지한다.
+
+
 ## v0.42 — 서명 사용 증거·독립 정산 검토
 
 [계약](serving-metering-contract.md), [검증 JSON](../evidence/serving-metering-2026-09-18.json). source별 domain 분리·현재 신원·서명·sequence/hash chain·고정 rank/Pod/container·누적 open/closed 구간을 검증해 공통 회계에 반영한다. 별도 반환 source·10분 challenge·독립 관리자 검토로 정산을 원자 완료한다. API404만으로 종료/환급을 만들지 않으며, schema030의 기존 그룹/Unknown/Credit을031로 보존한다. 실제 물리 관측과 fencing 수용은 아직 없고 합성 증거 테스트임을 유지한다. 최종 수치는 검증 JSON을 따른다.

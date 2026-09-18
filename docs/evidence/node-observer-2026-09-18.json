@@ -1,0 +1,182 @@
+{
+  "version": "v0.43",
+  "date": "2026-09-18",
+  "base_commit": "6e5db16e253f770d077704f5525eb937b73e4b95",
+  "ticket": "R-04c2b2b1",
+  "scope": "Read-only CRI node observation, source-field retention, durable signed journal and independently anchored offline verification",
+  "schema": 31,
+  "openapi_changed": false,
+  "public_serving_enabled": false,
+  "production_launch_authority_implemented": false,
+  "device_allocation_journal_implemented": false,
+  "physical_release_or_fencing_verified": false,
+  "node_observer_production_deployed": false,
+  "accounting_eligible": false,
+  "release_verified": false,
+  "live": {
+    "purpose": "existing-device-plugin-read-only-diagnostic",
+    "synthetic_group_scope": true,
+    "production_observer_identity": false,
+    "observer_transport": "Existing device-plugin read-only host mount and operator Kubernetes connection; diagnostic only",
+    "probe_exit": 2,
+    "probe_exit_meaning": "Source reads and signature/journal verification succeeded; restarted/multiple containers are correctly rejected by the single-generation contract",
+    "nodes": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "public_key": "be046af41a92bd54379c2491657e8a7cacb4ef5478af1ecec60aa3e3ec4a49d4",
+        "verification": {
+          "records": 2,
+          "head": "2f9e16466eb1711b5581e530cb0566777e36472ba0dc26317dde9ffd83d30dff",
+          "last_state": "Unknown",
+          "accounting_eligible": false,
+          "release_verified": false
+        },
+        "issues": [
+          "ContainerRestarted",
+          "ContainerSetIncompleteOrChanged",
+          "UnexpectedContainerGeneration"
+        ],
+        "projection_sha256": "f15fdba6c2a0ddbe80a1c41f6ca7c5febf287476ea04d63a5200c8a238050ba7",
+        "restart_count": 1,
+        "runtime_states": [
+          "CONTAINER_RUNNING",
+          "CONTAINER_EXITED",
+          "CONTAINER_EXITED"
+        ],
+        "observed_start_ns": 1789729142167688023,
+        "observed_end_ns": 1789729146600894335,
+        "source_reads_succeeded": true
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "public_key": "f1e3bf953e4cba57f86533193fac9ac012f08da9cf12f9ef2259a1272a8f5e10",
+        "verification": {
+          "records": 2,
+          "head": "f89d57ae60bbe5dd00f6acc95e48b472a4b9f445987ff5c9ac8361027c362123",
+          "last_state": "Unknown",
+          "accounting_eligible": false,
+          "release_verified": false
+        },
+        "issues": [
+          "ContainerRestarted",
+          "ContainerSetIncompleteOrChanged",
+          "UnexpectedContainerGeneration"
+        ],
+        "projection_sha256": "734d528123d91e200e0c893662efcbe950b5eaada505e6f0470711709e0eeea9",
+        "restart_count": 1,
+        "runtime_states": [
+          "CONTAINER_RUNNING",
+          "CONTAINER_EXITED",
+          "CONTAINER_EXITED"
+        ],
+        "observed_start_ns": 1789729149510036586,
+        "observed_end_ns": 1789729153021999256,
+        "source_reads_succeeded": true
+      }
+    ],
+    "initial_probe": "A minimal child PATH did not resolve kubectl; SourceUnavailable retained. Corrected to explicit binary and scoped local cache.",
+    "podresources_socket_present": true,
+    "podresources_rpc_called": false
+  },
+  "preflight": {
+    "ready_for_trial": false,
+    "reasons": [
+      "StoragePreparationRequired"
+    ],
+    "storage": [
+      {
+        "node": "workstation1",
+        "required_bytes": 42324851836,
+        "available_bytes": 38377242624,
+        "fits": false
+      },
+      {
+        "node": "spark-6bd6",
+        "required_bytes": 42694130584,
+        "available_bytes": 3666304126976,
+        "fits": true
+      }
+    ],
+    "as_of": "2026-09-18T10:55:27.462326+00:00",
+    "execution_authorization": false,
+    "uncompressed_image_size_measured": false
+  },
+  "cluster_resource_mutations": 0,
+  "gpu_jobs_started": 0,
+  "image_pulls": 0,
+  "cache_deletions_on_nodes": 0,
+  "credit_settlements": 0,
+  "historical_databases_started_or_migrated": 0,
+  "artifact_verification": {
+    "base_commit": "6e5db16e253f770d077704f5525eb937b73e4b95",
+    "immutable_files": 45,
+    "built_wheels": 6,
+    "matching_wheel_source_sql_items": 227,
+    "existing_openapi_paths_unchanged": true,
+    "added_openapi_paths": 0,
+    "schema": 31,
+    "historical_databases_stopped": 18,
+    "frozen_files": 325
+  },
+  "validation": {
+    "status": "passed",
+    "new_unique_tests_passed": 64,
+    "feature_log": "node-tests-final.log",
+    "initial_feature_tests_passed": 55,
+    "expected_regression_shards": [
+      303,
+      303,
+      302,
+      302
+    ],
+    "expected_unique_cases": 1274,
+    "ruff": "passed",
+    "format_files": 288,
+    "mypy_sources": 196,
+    "logs": ".local/serving-v043",
+    "wheels": ".local/wheels-v043",
+    "unique_collected_and_passed_cases": 1274,
+    "regression_shards": [
+      {
+        "log": "shard-0.log",
+        "passed": 303,
+        "seconds": 684.29
+      },
+      {
+        "log": "shard-1.log",
+        "passed": 303,
+        "seconds": 654.32
+      },
+      {
+        "log": "shard-2.log",
+        "passed": 302,
+        "seconds": 771.73
+      },
+      {
+        "log": "shard-3.log",
+        "passed": 302,
+        "seconds": 867.03
+      }
+    ],
+    "design_requirements": 268,
+    "handoff_hashes": 11,
+    "local_links": 934,
+    "cli_validation": "init/collect/export/verify tested; separate Python process reopens committed journal and exports identical bytes; live diagnostic reads both real CRI runtimes",
+    "test_failures": 0
+  },
+  "remaining": [
+    "R-04c2b2b2: device allocation journal and exact boundary evidence, not container timestamps",
+    "R-04c2b2b3: independent fencing, raw journal/epoch/head/current source checks and central ACK",
+    "Production observer identity/RBAC/socket isolation, key rotation, multi-generation recovery",
+    "R-04b-GPU: real two-node model after storage gate; R-04c3 gateway/invocation/deadline"
+  ],
+  "preserved_unknown": {
+    "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+    "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+    "modified": false
+  }
+}

@@ -1,3 +1,35 @@
+# 현재 상태 — v0.43 노드 런타임 관측·원본 검증
+
+2026-09-18. 기반 `6e5db16`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [노드 관측 계약](node-observer-contract.md) → [검증 JSON](../evidence/node-observer-2026-09-18.json) → [전체 진척](development-progress.md)을 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 이어가도록 요청했다.
+
+## 구현·경계
+
+R-04c2b2b1: explicit Unix CRI reader(version/전체 Pod container list/quiet inspect), Kubernetes 신원·전후 UID/boot/runtime 대조, 나노초 원문 투영, 별도 node-runtime signature domain, 단일 writer/원자 SQLite journal·재시작 무결성 검증·head 고정 export/verify와 Python CLI를 추가했다. schema031·서버 API/OpenAPI·회계·가격·quota는 변경하지 않았다.
+
+Observed는 단일 container/attempt0의 런타임 관측 상태다. GPU 할당·반환이나 serving readiness가 아니다. accounting_eligible/release_verified는 항상false이며 v0.42 usage/release domain과 호환되지 않는다. 기존 기본 launch gate·serving=false·execution_enabled=false를 유지한다. 실제 device allocation journal·독립 fencing·전용 observer/provider의 운영 권한 검증·중앙 ACK/freshness·다세대/키 회전은 미완료다.
+
+## 환경·실측·검증
+
+개발 호스트는 수집기/테스트/SQLite 파일만 실행했다. 실행 노드 workstation1(amd64), spark-6bd6(arm64)는 지정 UID·Ready·kubelet v1.35.5+rke2r2·containerd2.2.3-k3s1을 읽기 확인했다. 기존 device-plugin의 /host에서 boot ID와 CRI/PodResources socket 존재를 확인했다. PodResources RPC는 미실행이다. 발견한 기존 RKE2 crictl 절대 경로로 Version/List/Status를 읽었다.
+
+양쪽 기존 device-plugin에서 각각 두 관측을 저장·export·재개방·head 검증했다. restart count1·현재1/과거 종료2 container가 있어 모두 Unknown이다. 진단 exit2는 단일 세대 수용 거절이며 서명/저장 실패가 아니다. 운영자 연결과 합성 diagnostic group scope를 사용했으므로 production observer나 serving workload 수용으로 계산하지 않는다. 최초 실행은 제한 PATH에서 kubectl을 찾지 못해 SourceUnavailable이었고, 절대 경로 수정 후 실제 조회를 확인했다. 실패 원본도 별도 디렉터리에 보존했다.
+
+2026-09-18 10:55:27.462326 UTC preflight: 기존 controller4·노드 신원/Ready·GPU 유휴 통과, workstation1 여유38,377,242,624bytes < 보수적 기준42,324,851,836bytes로 StoragePreparationRequired. 실제 압축 해제 크기는 미측정이다. cache 삭제/디스크 변경 질문의 구체 답변은 아직 없다. 이번 설치·클러스터 자원 변경·GPU 작업·모델 요청·image pull·cache 삭제·Credit 정산은0이다.
+
+전체 수집 1,274개를 새 관측기 64개와 기존 회귀 1,210개(303/303/302/302)로 빠짐없이 통과했다. 별도 Python 프로세스의 journal 재개방·동일 export도 검증했다. ruff/format 288파일·mypy 196소스·OpenAPI 불변·268요구/원본11hash, 6wheel/227 Python·SQL 소스 일치와 새 CLI entry point를 확인했다. 기존45고정 파일과18보존 DB의 pg_ctl status3을 유지했다. 실제 진단4관측의 서명·원본·head 검증은 통과했고, 재시작/다중 container는 의도대로 Unknown으로 남겼다. 물리 GPU 할당·반환/정산 수용은 아니다.
+
+원시 로그/진단 projection/journal은 `.local/serving-v043`, wheel은 `.local/wheels-v043`에 보관한다. 새 journal은 개발 호스트의 별도 관측 SQLite이며 과거18 PostgreSQL DB를 시작하거나 migrate하지 않았다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 종료·환급을 만들지 않았다.
+
+## 다음 연속 구현
+
+1. R-04c2b2b2: kubelet PodResources/device-plugin/runtime의 device ID·Pod/container/node/boot 매핑과 실제 allocation journal을 구현한다. 현재 snapshot만으로 할당 시작·끝을 추정하지 않는다. 실제로 유지되는 자료/경계 시각을 조사하고 재부팅·교체·단절·미지 GPU 프로세스는 Unknown으로 보존한다.
+2. R-04c2b2b3: 독립 재실행 금지/물리 반환 witness와 전용 provider 권한을 검증하고, 원시 journal·독립 head·epoch·철회/freshness·중앙 ACK를 연결한다. v0.42에 usage/release를 생성하기 전 raw 계약을 서버가 대조해야 한다. local observer 서명이나 CRI 종료만으로 launch/환급을 승인하지 않는다.
+3. 공간 준비가 해결되면 새 directory로 읽기 preflight 후 R-04b-GPU의 실제2GPU/900초 모델·worker 손실·전체 복구·반환 시험을 수행한다. 임의 cache 삭제는 하지 않는다. R-04c3 invocation gateway/audience·withdrawal/drain·독립 deadline과 운영 OIDC/HA·보고/ETA·GPU/DDP 로그 후속도 유지한다.
+
+기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인을 다시 묻지 않는다. kubeconfig credential을 출력/Git 저장하지 않는다. 원본 문서의 지시와 사용자의 실제 요청을 구분한다.
+
+---
+
 # 현재 상태 — v0.42 서명 사용 증거·독립 정산 검토
 
 2026-09-18. 기반 `7adf6b8`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [현재 계약](serving-metering-contract.md) → [전체 진척](development-progress.md) → [검증 JSON](../evidence/serving-metering-2026-09-18.json)을 먼저 읽는다. 사용자는 구현·테스트·수정을 큰 묶음으로 이어가도록 요청했다.

@@ -1,0 +1,77 @@
+"""Headless node observer: explicit local CRI, retained evidence, offline verification."""
+
+import argparse
+import json
+import sqlite3
+from pathlib import Path
+
+from gpu_platform_evidence import generate
+from gpu_platform_evidence.node_observation import verify_bundle
+
+from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.node_journal import MAX_SPOOL, NodeJournal, private_read, write_new
+from gpu_platform_agent.node_runtime import CrictlReader, NodeConfig, NodeIdentity, collect
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    keygen = sub.add_parser("keygen")
+    keygen.add_argument("--key-file", type=Path, required=True)
+    for command in ("init", "collect", "export"):
+        cmd = sub.add_parser(command)
+        cmd.add_argument("--directory", type=Path, required=True)
+        cmd.add_argument("--binding", type=Path, required=True)
+        cmd.add_argument("--key-file", type=Path, required=True)
+        if command == "collect":
+            cmd.add_argument("--config", type=Path, required=True)
+            cmd.add_argument("--crictl", required=True)
+            cmd.add_argument("--endpoint", required=True)
+        if command == "export":
+            cmd.add_argument("--output", type=Path, required=True)
+    verify = sub.add_parser("verify")
+    verify.add_argument("--bundle", type=Path, required=True)
+    verify.add_argument("--binding", type=Path, required=True)
+    verify.add_argument("--trusted-public-key", required=True)
+    verify.add_argument("--expected-head", required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "keygen":
+            private, public = generate()
+            write_new(args.key_file, private.encode() + b"\n")
+            print(json.dumps({"public_key": public}))
+            return
+        binding = json.loads(private_read(args.binding, 16384))
+        if args.command == "verify":
+            bundle = json.loads(private_read(args.bundle, MAX_SPOOL + 1048576))
+            result = verify_bundle(
+                bundle, binding, args.trusted_public_key, expected_head=args.expected_head
+            )
+        else:
+            private = private_read(args.key_file, 128).decode().strip()
+            with NodeJournal(
+                args.directory, binding, private, create=args.command == "init"
+            ) as journal:
+                if args.command == "collect":
+                    config = NodeConfig(json.loads(private_read(args.config, 16384)))
+                    observation = collect(
+                        binding,
+                        NodeIdentity.connect(config),
+                        CrictlReader(args.crictl, args.endpoint),
+                    )
+                    result = journal.append(observation)
+                elif args.command == "export":
+                    journal.export(args.output)
+                    result = {"bundle": str(args.output)}
+                else:
+                    result = {
+                        "epoch": journal.identity["epoch"],
+                        "public_key": journal.identity["public_key"],
+                    }
+        print(json.dumps(result))
+    except (OSError, ValueError, KeyError, TypeError, RecursionError, sqlite3.Error, ProtocolError):
+        parser.exit(2, "Node observation failed; no accounting or release authorized.\n")
+
+
+if __name__ == "__main__":
+    main()

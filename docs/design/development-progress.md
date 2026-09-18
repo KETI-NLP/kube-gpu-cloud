@@ -1,4 +1,13 @@
-# 전체 개발·테스트 진행 현황 — v0.42
+# 전체 개발·테스트 진행 현황 — v0.43
+
+## v0.43 현재 판정
+
+R-04c2b2b1: [노드 관측기](node-observer-contract.md)의 고정 CRI 읽기·Kubernetes/boot/UID 대조·나노초 원문 투영·독립 signature domain·원자 journal·재시작·오프라인 head 검증·CLI를 구현했다. 두 노드의 기존 device-plugin을 실제 관측했다. 각각 현재1/종료2 container와 restart count1을 확인하여 Unknown으로 보존했다. 이는 합성 group scope를 쓴 진단이며 실제 serving 할당·반환/회계 실측이 아니다.
+
+전체 수집 1,274개를 새 관측기 64개와 기존 회귀 1,210개(303/303/302/302)로 빠짐없이 통과했다. 별도 Python 프로세스의 journal 재개방·동일 export도 검증했다. ruff/format 288파일·mypy 196소스·OpenAPI 불변·268요구/원본11hash, 6wheel/227 Python·SQL 소스 일치와 새 CLI entry point를 확인했다. 기존45고정 파일과18보존 DB의 pg_ctl status3을 유지했다. 실제 진단4관측의 서명·원본·head 검증은 통과했고, 재시작/다중 container는 의도대로 Unknown으로 남겼다. 물리 GPU 할당·반환/정산 수용은 아니다.
+
+실제 GPU allocation journal·독립 fencing·production observer/provider authority·중앙 ACK/freshness·키 회전·다세대 복구가 남는다. 기존 serving=false와 execution_enabled=false를 유지한다. 10:55 UTC 읽기 preflight는 workstation1 공간 기준 미달로 차단됐다. 세부값과 후속 티켓은 [현재 인계](status.md)를 따른다.
+
 
 ## v0.42 현재 판정
 
@@ -30,7 +39,7 @@
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합; v0.23 만료/격리·backlog 보존·수동 GC | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
-| 추론 | v0.42 서명된 rank 사용 증거·공통 Credit·독립 정산 승인 API/CLI(합성 검증), v0.41 GroupAttempt·원자 전환·전용 명령·UID 중지/조회(기본 실행 gate 닫힘), v0.40 내부 원자 예약·미전송 만료/중지·Unknown·batch 격리, v0.39 GPU 수용 실행기·실제 dry-run, v0.38 지속 초안·API/CLI·quota/Credit 점검, v0.37 Volcano/LWS·두 노드 CPU gang/복구 | 실제 GPU 모델·검증된 runtime admission·그룹/endpoint/auth·정산·scale/rollout | 제어 계층 일부·CPU 수용 완료, GPU 추론 미검증 |
+| 추론 | v0.43 CRI 노드 관측·서명 journal/CLI·두 노드 진단(정산 불가), v0.42 서명된 rank 사용 증거·공통 Credit·독립 정산 승인 API/CLI(합성 검증), v0.41 GroupAttempt·원자 전환·전용 명령·UID 중지/조회(기본 실행 gate 닫힘), v0.40 내부 원자 예약·미전송 만료/중지·Unknown·batch 격리, v0.39 GPU 수용 실행기·실제 dry-run, v0.38 지속 초안·API/CLI·quota/Credit 점검, v0.37 Volcano/LWS·두 노드 CPU gang/복구 | 실제 GPU 모델·검증된 runtime admission·그룹/endpoint/auth·정산·scale/rollout | 제어 계층 일부·CPU 수용 완료, GPU 추론 미검증 |
 | 사용자 kubeconfig | v0.27~31 lease·별도 cluster 세션·현재 권한·UID/전용 SA 기반 snapshot; v0.32 개발 TLS·kubeconfig·exec; v0.33 실제 CPU 격리·위임·장애·Credit 불변; v0.34 sampled follow; v0.35 native watch; v0.36 명시 로그 profile·전용 logger·UID별 API/CLI·연결 중 회수 | 운영 endpoint/CA·OIDC·GPU/DDP 로그 수용·stream 회수 SLO | 실제 CPU 격리·연속 상태 조회 수용·운영 미완료 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
 | 선택 웹 UI | API를 원본으로 유지하는 설계 | 핵심 API 안정 후 구현, UI 제거 상태의 기능 동등 시험 | 미구현·핵심 실행의 선행 아님 |

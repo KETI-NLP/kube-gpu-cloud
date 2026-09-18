@@ -1,6 +1,8 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-2026-09-18 최신 v0.42: [서명된 추론 사용 증거·독립 정산 검토](docs/design/serving-metering-contract.md)를 API/client/CLI에 연결했다. 기존 정수 원장·Credit을 재사용하며 전체 rank 종료·별도 반환 증거·독립 승인 뒤 보류를 원자 반환한다. 실제 node 관측기/물리 fencing·GPU 모델 수용은 미완료이고 기본 실행 gate는 닫혀 있다.
+2026-09-18 최신 v0.43: [노드 런타임 관측·원본 보존·서명 검증](docs/design/node-observer-contract.md)을 agent/CLI에 추가했다. 실제 두 노드의 기존 컨테이너 CRI 조회와 journal 재시작을 검증했다. 재시작·다중 컨테이너는 Unknown으로 보존하며, GPU 할당·반환 증거로 자동 변환하지 않는다. 공개 실행 gate는 계속 닫혀 있다.
+
+2026-09-18 v0.42 이력: [서명된 추론 사용 증거·독립 정산 검토](docs/design/serving-metering-contract.md)를 API/client/CLI에 연결했다. 기존 정수 원장·Credit을 재사용하며 전체 rank 종료·별도 반환 증거·독립 승인 뒤 보류를 원자 반환한다. 실제 node 관측기/물리 fencing·GPU 모델 수용은 미완료이고 기본 실행 gate는 닫혀 있다.
 
 2026-09-18 v0.41 이력: [추론 GroupAttempt·전용 실행 명령](docs/design/serving-groups-contract.md)을 구현했다. 이전 예약에서 새 실행 주체로 원자 전환하고, UID 기반 생성/삭제·응답 유실/기한·구조 관측·API/CLI 조회를 연결했다. 기본 실행 gate는 닫혀 있으며 실제 GPU 엔진·물리 반환/정산·gateway 수용은 후속이다.
 

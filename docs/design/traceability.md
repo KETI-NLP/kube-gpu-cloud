@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.43 추가 추적: [노드 관측기 요구별 수용 표](node-observer-contract.md)의 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02 부분 구현을 연결한다. 실제 CRI 관측·journal 무결성과 물리 allocation/fencing 수용을 구분하며 원본 268개 요구를 유지한다.
+
 2026-09-16 / 기준: 인계 05 v0.6·06·10. FR 92, NFR 18, AT 56, EX 60, AR 24, RV 16 = **266개 ID**를 개별 행으로 연결했다. 후속 사용자 요청 UR-01·UR-02를 별도 추가하여 현재 추적 대상은 268개다(AC는 UR-01의 세부 시험이며 원본 AT 개수에 합산하지 않음). 원래 이름·우선순위·수용 조건은 원본을 보존한다. v0.3에서 첫 로컬 슬라이스를 구현·시험했다. **전체 요구사항의 완료 판정은 아직 없다.** 기존 표의 tests/acceptance 경로는 예정 경로이며 실제 코드·시험·부분 증거는 [개발 검증 기록](development-evidence.md)의 연결표를 따른다. 설계 배정 완료와 요구 충족 완료를 구분한다.
 
 원문: [05 요구](../handoff/gpu-cluster-research/05-integrated-requirements.md), [06 AR/RV](../handoff/gpu-cluster-research/06-requirements-completeness-review.md), [10 WP](../handoff/gpu-cluster-research/10-requirements-implementation-map.md). 티켓·의존성·담당 역할은 [구현 계획](implementation-plan.md). 실제 담당자는 미배정.

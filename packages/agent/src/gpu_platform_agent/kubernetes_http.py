@@ -28,6 +28,10 @@ class KubernetesAPI(Protocol):
     def request(self, method: str, path: str, body=None, *, patch=False): ...
 
 
+class TLSConfig(Protocol):
+    def __getitem__(self, key): ...
+
+
 class CpuConfig:
     def __init__(self, values):
         required = {
@@ -76,7 +80,7 @@ class CpuConfig:
 
 
 class KubernetesHTTPS:
-    def __init__(self, config: CpuConfig):
+    def __init__(self, config: TLSConfig):
         self.config = config
         ca = Path(config["ca_file"])
         if hashlib.sha256(ca.read_bytes()).hexdigest() != config["ca_sha256"]:
