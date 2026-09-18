@@ -1,5 +1,9 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.46 경계 이벤트·내구 의도/응답
+
+[계약](boundary-journal-contract.md)과 [검증 JSON](../evidence/boundary-events-2026-09-18.json)에 Python port·3종 서명·SQLite/CLI·응답 유실·프로세스 종료·순서/공백·저장 실패 검증을 기록한다. 실제 source나 GPU를 호출하지 않은 합성 시험이며 실행/과금/반환 gate는 false다.
+
 ## v0.45 UID-bearing checkpoint·checksum
 
 [계약](device-checkpoint-contract.md)과 [검증 JSON](../evidence/device-checkpoint-2026-09-18.json)에 Python/Go checksum·UID 대조·파일 교체 방어·CLI·실제 두 노드 결과를 기록했다. 과거 UID가 남은 파일은 유효한 checksum이어도 현재 allocation으로 인정하지 않는다. 기존 학습 수집기와 이름 충돌을 수정하고 원본 복원/별도29개 시험을 확인했다. [경계 이벤트 계약](allocation-boundary-contract.md)은 후속 source·중앙 ACK/fence 수용을 정의한다.

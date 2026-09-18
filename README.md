@@ -1,6 +1,8 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-2026-09-18 최신 v0.45: [장치 checkpoint UID·체크섬 검증](docs/design/device-checkpoint-contract.md)을 Python/CLI에 추가했다. upstream Go 비교와 실제 두 노드 조회를 검증했다. 오래된 UID·소유자 충돌은 Unknown으로 보존하며 [할당 경계 이벤트](docs/design/allocation-boundary-contract.md)는 후속 구현 계약으로 분리했다.
+2026-09-18 최신 v0.46: [할당 경계 이벤트·내구 복구](docs/design/boundary-journal-contract.md)의 Python port·서명 journal·fixture CLI를 구현했다. 응답 유실 뒤 lookup-only 재개, 역순/공백·별도 witness·저장 실패를 검증한다. 실제 source/fence·중앙 ACK·GPU 모델 수용은 후속이다.
+
+2026-09-18 v0.45 이력: [장치 checkpoint UID·체크섬 검증](docs/design/device-checkpoint-contract.md)을 Python/CLI에 추가했다. upstream Go 비교와 실제 두 노드 조회를 검증했다. 오래된 UID·소유자 충돌은 Unknown으로 보존하며 [할당 경계 이벤트](docs/design/allocation-boundary-contract.md)는 후속 구현 계약으로 분리했다.
 
 2026-09-18 v0.44 이력: [GPU 장치 관측·원본 검증](docs/design/device-observer-contract.md)을 구현했다. 두 노드의 PodResources·CRI·NVIDIA를 실제 조회하고 서명 journal에 보존했다. 현재 snapshot은 UID 기반 할당 경계가 아니므로 과금/반환 증거로 사용하지 않는다. 실제 allocation journal·독립 fencing·모델 수용은 후속이다.
 

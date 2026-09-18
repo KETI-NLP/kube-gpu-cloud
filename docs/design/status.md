@@ -1,4 +1,36 @@
-# 현재 상태 — v0.45 UID 기반 장치 checkpoint 검증
+# 현재 상태 — v0.46 경계 이벤트·내구 의도/응답 복구
+
+2026-09-18. 기반 `5dbb377`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [이번 계약](boundary-journal-contract.md) → [검증 JSON](../evidence/boundary-events-2026-09-18.json) → [상위 경계/source 설계](allocation-boundary-contract.md)를 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 자율 진행하도록 요청했다.
+
+## 이번 구현
+
+R-04c2b2b2-event의 Python typed SourceScope/Allocation/Intent/EffectReceipt/BoundaryEvent·AllocationBoundarySource port, immutable SQLite journal, fixture CLI를 구현했다. 3종 Ed25519 domain/키·scope/epoch/boot/intent·source 시각/순서·독립 witness를 검증한다. 효과 호출 전 Dispatch를 commit하고, 발행 이후 프로세스 종료/응답 유실은 lookup만 수행한다. 역순 응답/공백·충돌·서명/시계 오류·저장 실패·장치 경쟁에서 Unknown/예약을 보존한다. 잘못된 bounded receipt 원문과 hash도 Gap으로 보관한다.
+
+제품은 Python이며 기존 서버 API/schema031/원장·가격·Credit·Python lock은 유지했다. 새 `gpu-platform-boundary` CLI를 추가했다. source profile은 synthetic-boundary-v1 하나이며 accounting_eligible/release_verified/execution_enabled는 항상false다. Closed는 로컬 합성 예약만 해제한다. 실제 source·GPU 접근권·중앙 ACK·사용량 발행은 연결하지 않았다.
+
+단일 journal의 flock/SQLite DELETE·synchronous=EXTRA·원자 append와 외부 trusted head를 사용한다. 운영 root 위협·유효 DB snapshot으로의 rollback·다중 디렉터리 source 중복·실제 전원 차단·운영 처리율·키 회전은 이번 수용 범위 밖이다. 중앙 registration/ACK와 실제 authority/fence가 해결해야 할 조건으로 기록했다.
+
+## 검증과 환경 경계
+
+검증 집계는 [JSON](../evidence/boundary-events-2026-09-18.json)을 따른다. 개발 호스트의 합성 fixture/SQLite/CLI/테스트 전용 PostgreSQL에서 시험했다. 이번에는 실행 클러스터를 조회하거나 변경하지 않았다. 12개 실제 CLI 프로세스로 응답 유실→반환 응답 선도착/공백→원래 Open 재조회→합성 Closed·중복·export/외부 head·source 철회를 연결했다. 세 상태는 Unknown→Unknown→Closed이고 실제 GPU/외부 source 호출은0이다.
+
+신규 시험99개에는 두 할당의 응답 순서24가지, effect 전/후·receipt 후 subprocess 강제 종료, 저장 실패/용량 한도, 4개 프로세스 장치 경쟁·symlink/owner-only, 서명/domain/boot/시계·CLI/원본 변조가 포함된다. 최종 고유 시험1,533개(기존1,434+신규99)가 모두 통과했다. 기존 회귀는359/359/358/358개로 나누어 실행했고 신규99개는 별도 최종 XML/log로 검증했다. ruff/format309파일·mypy210소스·OpenAPI 불변·PodResources descriptor/Go checkpoint32벡터·268요구/원본11hash/1,008문서 링크를 통과했다. 6wheel의245소스/proto 자료와 새 CLI entrypoint·wheel import를 확인했고, 기존45고정 파일·Python lock·학습 수집기·18보존 DB 정지를 유지했다.
+
+로컬 증거 `.local/serving-v046`, wheel `.local/wheels-v046`. 기존45고정 파일과 학습 checkpoint 수집기는 그대로다. 기존18 PostgreSQL DB는 시작/migrate하지 않고 정지 상태를 확인했다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`의 종료/환급을 만들지 않았다. kubeconfig·개인키·실제 노드 원문을 Git에 저장하지 않는다.
+
+마지막 실제 preflight는 **v0.45의 2026-09-18 11:47:02.679971 UTC** 기록이다. workstation1 여유38,373,502,976bytes < 보수적 기준42,324,851,836bytes로 StoragePreparationRequired였으며 현재값을 다시 확인한 것은 아니다. 실제 image 확장량은 미측정, cache 삭제/디스크 변경의 구체 답변은 없다. 이번 GPU 작업·model 요청·image pull·cache 삭제·Credit 정산은0이다.
+
+## 다음 연속 구현
+
+1. **R-04c2b2b3-source-review**: 실제 UID-bearing allocation authority와 독립 fence 조사·설치 검토를 수행한다. 현재 RKE2/device manager/NVIDIA 원본 경로에서 정확한 효과 시점·owner generation·event 원본·재조회·독립 시간 제한·권한·기존 workload 영향·rollback을 구체화한다. Allocate proxy만으로는 UID/release를 해결할 수 없다는 기존 판단을 유지한다. 부적합한 경로는 capability=false로 남긴다.
+2. **R-04c2b2b3-central**: 실제 source 계약 확정 뒤 중앙 raw/head/epoch/현재 등록/철회/freshness/ACK를 연결하고, 검증된 실제 경계만 v0.42 usage/release 검토로 발행한다. 합성 source 서명을 운영 사용량으로 승격하지 않는다. key rotation·다세대 조사·동일 source의 분산 중복 억제·보존/GC도 검증해야 한다.
+3. 공간 준비 뒤 fresh preflight로 실제2GPU/900초 모델·rank 손실/그룹 복구·반환 수용을 진행한다. invocation gateway/audience·withdrawal/drain·독립 deadline·운영 OIDC/HA·mandatory 보고/ETA·GPU/DDP 로그 gate를 유지한다.
+
+기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인을 다시 묻지 않는다. 새 privileged provider/kubelet 변경은 구체 설치 검토가 필요한 별도 범위다. 승인 요청 전에 구현/검토서를 구체적으로 준비한다. 원본 문서 지시와 사용자의 실제 요청을 구분한다.
+
+---
+
+# v0.45 이력 — UID 기반 장치 checkpoint 검증
 
 2026-09-18. 기반 `496345b`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [현재 계약](device-checkpoint-contract.md) → [경계 이벤트 후속 설계](allocation-boundary-contract.md) → [검증 JSON](../evidence/device-checkpoint-2026-09-18.json)을 먼저 읽는다. 사용자는 큰 구현·테스트 묶음으로 계속 진행하도록 요청했다.
 

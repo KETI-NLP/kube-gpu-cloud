@@ -1,0 +1,161 @@
+{
+  "version": "0.46",
+  "ticket": "R-04c2b2b2-event",
+  "validation_status": "passed",
+  "recorded_at_utc": "2026-09-18T12:27:28.945927+00:00",
+  "base_commit": "5dbb377576038c03c60dc8aa7721b7d7e976939c",
+  "scope": {
+    "synthetic_only": true,
+    "source_profile": "synthetic-boundary-v1",
+    "real_authority_implemented": false,
+    "central_ack_implemented": false,
+    "physical_fence_verified": false,
+    "accounting_eligible": false,
+    "release_verified": false,
+    "execution_enabled": false
+  },
+  "implementation": [
+    "typed source/allocation/intent/effect/event contracts and AllocationBoundarySource port",
+    "three separate fixture signature domains and keys",
+    "owner-only immutable SQLite records with payload hash and bounded original JSON retention",
+    "durable Dispatch before apply, lookup-only recovery after dispatch",
+    "out-of-order source receipts, contiguous prefix, clock and independent witness validation",
+    "sticky source/boot/revocation/invalid-response quarantine and local hold preservation",
+    "fixture-only CLI with trusted-scope/key/head export replay"
+  ],
+  "tests": {
+    "unique_collected": 1533,
+    "legacy_passed": 1434,
+    "legacy_shards": [
+      359,
+      359,
+      358,
+      358
+    ],
+    "collection_comparison": "Normalized only three import-time random UUID parameter values in unchanged test_access_leases; all remaining node IDs exact.",
+    "new_passed": 99,
+    "new_failures": 0,
+    "new_skipped": 0,
+    "receipt_orders": 24,
+    "real_process_crash_points": [
+      "before effect",
+      "after effect",
+      "after receipt commit"
+    ],
+    "competing_device_processes": 4,
+    "log": "boundary-final.log",
+    "coverage_note": "Synthetic effects and process/storage fault injection; no hardware power loss or real allocation authority validation."
+  },
+  "cli_acceptance": {
+    "process_commands": 12,
+    "journey": [
+      "Unknown after lost response",
+      "Unknown with close receipt before open",
+      "Closed after lookup restores contiguous source sequence",
+      "duplicate preserves head",
+      "export and externally trusted head verify",
+      "wrong head rejected",
+      "source revoked"
+    ],
+    "final_closed_sequence": 7,
+    "head_before_revocation": "b931c3e4ed131d55dcd56d8e1d022b458c7b3b84da1828547049c9cfd75d6720",
+    "source_gap_after_close": 0,
+    "real_effect_calls": 0
+  },
+  "checks": {
+    "ruff": "passed",
+    "formatted_python_files": 309,
+    "mypy_source_files": 210,
+    "openapi": "unchanged",
+    "podresources_descriptor": "unchanged",
+    "upstream_checkpoint_vectors": 32,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1008,
+      "fences": "balanced"
+    },
+    "wheel_import": {
+      "wheel_count": 6,
+      "boundary_modules_from_wheel": 3,
+      "console_entrypoint": true
+    },
+    "immutable_files": 45,
+    "built_wheels": 6,
+    "matching_wheel_source_and_proto_items": 245,
+    "existing_openapi_paths_unchanged": true,
+    "added_openapi_paths": 0,
+    "schema": 31,
+    "training_checkpoint_collector_unchanged": true,
+    "python_lock_unchanged": true,
+    "historical_databases_stopped": 18,
+    "frozen_files": 363
+  },
+  "environment": {
+    "execution_location": "development host only",
+    "execution_cluster_contacted_this_step": false,
+    "cluster_mutations": 0,
+    "gpu_jobs": 0,
+    "model_requests": 0,
+    "image_pulls": 0,
+    "node_cache_deletions": 0,
+    "credit_settlements": 0,
+    "historical_postgresql_databases_stopped": 18,
+    "last_live_preflight": {
+      "source_version": "0.45",
+      "time_utc": "2026-09-18T11:47:02.679971+00:00",
+      "state": "StoragePreparationRequired",
+      "workstation1_free_bytes": 38373502976,
+      "conservative_required_bytes": 42324851836,
+      "rechecked_this_step": false
+    },
+    "preserved_unknown": {
+      "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+      "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3"
+    }
+  },
+  "limits": [
+    "one owner/journal directory, not distributed authority election",
+    "source profile and clocks are synthetic",
+    "canonical JSON receipts, not original transport framing bytes; invalid payloads over 16 KiB retain only digest",
+    "external trusted head needed to detect valid whole-database rollback",
+    "no production throughput or hardware power-cut acceptance",
+    "actual UID/device authority, independent fence/deadline, registration/revocation/freshness/ACK and usage publishing remain pending"
+  ],
+  "next": [
+    "R-04c2b2b3-source-review: concrete authority/fence and installation/rollback review",
+    "R-04c2b2b3-central: verified real source identity/raw/head/ACK and accounting integration",
+    "fresh storage preflight then real GPU model/rank recovery acceptance"
+  ],
+  "local_artifact_root": ".local/serving-v046",
+  "wheel_root": ".local/wheels-v046",
+  "artifact_sha256": {
+    "boundary-final.log": "2de82c9ad7c8abb4ad965f1af1f7c686c29204fbb4168466fe6831e1346d2ecf",
+    "boundary-final.xml": "f2e4373169ce448ee043133cf78567efd5b432acd0438b8866c7281e39216eb3",
+    "shard-0.log": "375fe72cbd9f80c7a7538f66d3c7a960ce7b63199fb82c9ccfb9308ecbdcd2ba",
+    "shard-1.log": "09dabff0487e733748840eddba31b3e981e20bf7b3e9d9dc29a2c7a77bf7c79b",
+    "shard-2.log": "ecdbc0033ffc5dbce28bf13b5d75afea252ee5d07c2c6591c545ae480a20b6d8",
+    "shard-3.log": "3f5fbe62b6084b9e02592b84fc78f5ec234e92660f96850d2137be4f427449a9",
+    "shards.json": "eb79a333674f93c447d9192d455514ca1e2790ecdb8c3377fa3e55178816dd4b",
+    "shard-exits.json": "3aa57daa28e035a2491b638cf239f8764af7c73d723f3574fda809410ca00fcb",
+    "final-collection.log": "1a6e93bdff5d2c22361ee6c57247dfe0a4214827450327f933640c11a483f309",
+    "verification.json": "c253cd9dc9b6b5952e943b01f47a2cd65af0411e26acf0081fd2474597634ca6",
+    "final-sources.json": "e4786f8d8cae7cf2e32fbd6693d88e59a7de08255ddb2c7fdb435f2a251ed740",
+    "cli-acceptance.json": "edcd242fac852a8bbad820e4cecd0f9641ed54a9c8d03794492bf742f796dec0",
+    "wheel-import.json": "4ac0ce3e205ef043d03b1432f832fbe7e5c4d22dcb53d872724d503066c99aea",
+    "build.log": "b9b4316da3a4604dbc2990dd29b063fb6a908a410aa4e4e26ec8eeeb155b32aa",
+    "ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "format.log": "57aca214125845d5bc3df0265576cfb3f185a347b24dd01f64ca7819ec2b5211",
+    "mypy.log": "86903a61a92237d8dd52f0d7acaec822fc3c8b0257e183097a492fd2320879e0",
+    "openapi.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    "proto.log": "80a13e86d4b0abee5f5da871871fd8b38119b82cca049f9d2cba29c1e6808556",
+    "checkpoint-oracle.log": "772d41153aa4caa80e5a518d74e5125edb0a36562c18c20774130052b5b2bdf1",
+    "design.log": "309a2561467f17ad34907acbbace651bd2f669bb18a4fcade0a6d4a681d91385"
+  },
+  "sources": [
+    {
+      "url": "https://www.sqlite.org/pragma.html#pragma_synchronous",
+      "use": "DELETE + synchronous=EXTRA directory sync durability contract; no hardware power-loss claim"
+    }
+  ]
+}

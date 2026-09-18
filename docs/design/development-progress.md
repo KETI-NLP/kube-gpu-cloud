@@ -1,6 +1,14 @@
-# 전체 개발·테스트 진행 현황 — v0.45
+# 전체 개발·테스트 진행 현황 — v0.46
 
-## v0.45 현재 판정
+## v0.46 현재 판정
+
+R-04c2b2b2-event의 [Python 경계 이벤트·내구 journal·fixture CLI](boundary-journal-contract.md)를 구현했다. source/epoch/boot·독립 witness·서명 원본과 순서를 검증하며, 응답 유실 뒤 재발행하지 않고 lookup으로 복구한다. 두 할당의 응답 순서24가지·프로세스 종료·저장 실패·장치 경쟁을 포함한 신규99개 시험을 추가했다.
+
+이 단계는 합성 authority 계약의 기반이다. 실제 장치 접근권·중앙 ACK·물리 반환·사용량 발행은 후속이며 전체 분산 추론 완성으로 계산하지 않는다. 실행 클러스터는 이번에 재조회/변경하지 않았다. 마지막 v0.45 preflight의 디스크 미달 판정을 현재 실측값으로 표현하지 않는다.
+
+최종 고유 시험1,533개(기존1,434+신규99)가 모두 통과했다. 기존 회귀는359/359/358/358개로 나누어 실행했고 신규99개는 별도 최종 XML/log로 검증했다. ruff/format309파일·mypy210소스·OpenAPI 불변·PodResources descriptor/Go checkpoint32벡터·268요구/원본11hash/1,008문서 링크를 통과했다. 6wheel의245소스/proto 자료와 새 CLI entrypoint·wheel import를 확인했고, 기존45고정 파일·Python lock·학습 수집기·18보존 DB 정지를 유지했다. 세부 집계는 [검증 JSON](../evidence/boundary-events-2026-09-18.json), 다음 실제 authority/fence 조사·설치 검토와 중앙 연결은 [인계](status.md)를 따른다.
+
+## v0.45 당시 판정
 
 R-04c2b2b2의 [UID-bearing checkpoint](device-checkpoint-contract.md) 부분을 구현했다. Python checksum은 수정 없는 upstream Go 구현의32개 합성 벡터와 실제 두 노드8개 파일 읽기에서 일치했다. 파일 손상/교체·UID/conflict·버전·서명·CLI 재개방을 추가했다. 장치/런타임 서명 envelope를 공통화하고 기존 학습 checkpoint 수집기는 원본대로 유지했다.
 
