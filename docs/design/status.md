@@ -1,3 +1,34 @@
+# 현재 상태 — v0.42 서명 사용 증거·독립 정산 검토
+
+2026-09-18. 기반 `7adf6b8`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [현재 계약](serving-metering-contract.md) → [전체 진척](development-progress.md) → [검증 JSON](../evidence/serving-metering-2026-09-18.json)을 먼저 읽는다. 사용자는 구현·테스트·수정을 큰 묶음으로 이어가도록 요청했다.
+
+## 이번 구현과 실제 수용 경계
+
+R-04c2b2a: group별 usage/release 관측자·서로 다른 서명 domain, sequence/hash chain·고정 rank/node/Pod/container·누적 open/closed 보고, 공통 원장/Credit 반영,10분 반환 challenge·별도 서명·독립 관리자 승인·원자 quota/hold 반환을 추가했다. 서명된 종료 구간도 이전 open 관측보다 앞당겨 줄일 수 없고 초과 시간은 상한으로 잘라 청구하지 않는다. schema031은 source/report/settlement/evidence/decision과 승인 후 Settled 상태를 추가한다.001~030은 보존한다. API8경로/9동작·Python client·CLI 조회/제출/철회/검토를 연결했다.
+
+서명은 등록된 관측자의 출처 증명이다. 실제 node journal 수집기·journal 원본 대조·물리 GPU 반환/재실행 fencing·production launch authority는 아직 미구현/미검증이다. 현재 테스트의 node journal과 fence 값은 합성 자료이며 실제 클러스터 증거로 사용하지 않는다. API404·source 등록·서명만으로 물리 수용을 달성했다고 표시하지 않는다. 기본 launch gate와 serving capability는 계속 닫혀 있다.
+
+현재 정산은 최초2Pod 세대만 지원한다. 추가/replacement Pod graph·구간 변경/누락·source 철회·새 보고로 바뀐 challenge·만료는 자동 반환을 막는다. 키 교체·다세대 복구·일반 구간 정정은 후속이다. 미확정 상태는 기존 tenant CreditExposureUncertain 정책에 따라 신규 수용을 차단한다. 운영자가 source/challenge JSON을 독립 관측기에 전달하고, 실제 관측기가 발행한 증거만 업로드해야 한다. CLI는 종료/fence 증거를 생성하지 않는다.
+
+## 환경과 검증
+
+2026-09-18 09:40:00.306591 UTC 읽기 preflight: 지정 cluster·workstation1/spark UID·Ready·schedulable/GPU1씩, 기존4controller·GPU 유휴 조건 통과. workstation1 여유38,382,706,688bytes가 보수적 기준42,324,851,836bytes보다 작아 StoragePreparationRequired다. 실제 image 확장량은 미측정이다. cache 삭제/디스크 변경 질문의 구체 답변은 아직 없다. 이번 클러스터 변경·GPU 작업·모델 요청·image pull·weight 다운로드·cache 삭제는0이며 승인된 Volcano/LWS를 유지했다.
+
+전체 수집1210개를 기존 회귀4묶음1170개(293/293/292/292)와 새 정산40개로 빠짐없이 통과했다. 새39개와 추가 초과 시간1개가 모두 통과했으며 초기34개 실행도 통과했다. 새 증거는 합성 node journal이고 실제 GPU 반환 시험이 아니다. 새 CLI/client의 실제 API route 여정과 기존 실제 HTTP/CLI 회귀를 포함한다. ruff/format282파일·mypy192소스·OpenAPI·268요구/원본11hash,6wheel/223 Python·SQL 소스 일치, 기존44고정 파일·18보존 DB의 pg_ctl status3을 검증했다. schema030의 Submitted 그룹과 Unknown/Credit journal을031에서 보존하는 새 임시 DB 업그레이드도 통과했다.
+
+원시 로그·최종 source hash는 `.local/serving-v042`, wheel은 `.local/wheels-v042`다. 기존18DB는 시작/migrate하지 않았고 새 영구 DB는 없다. 과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`를 이번 합성 증거로 종료하거나 환급하지 않았다. 아래 과거 실측 기록은 보존한다.
+
+## 다음 연속 구현
+
+1. R-04c2b2b: 실제 node allocation journal과 독립 fence witness의 읽기 수집·scope/epoch/신원 검증·서명·원본 보존을 구현한다. node/Pod/container 식별자와 실제 할당/종료 시각을 조사하고 추정값을 넣지 않는다. 원시 journal hash의 내용 대조와 실제 할당 부재·재실행 억제를 실측해야 한다. 키 교체·관측 단절·다세대 실행 복구 경계를 함께 설계한다.
+2. 전용 provider 신원/권한·namespace/NetworkPolicy/invocation Secret·accepted runtime/profile/cluster binding을 검증한다. 이번 source 등록은 물리 관측기 수용을 대신하지 않으며 launch authority의 근거로 단독 사용하지 않는다. 유효한 실제 증거를 이번 중앙 경로와 연결해 중복0/누락 보존/최종 정산을 확인한다.
+3. workstation1 공간 준비가 해결되면 **새 directory**로 `validate_inference_live.py` 읽기 preflight를 실행한다. 실제2GPU/900초 시험 전에 fresh 신원·GPU 유휴·공간 gate가 필요하다. cache는 임의 삭제하지 않는다. R-04b-GPU의 모델/rank/file hash·401·두 노드 요청·worker 손실/전체 복구·UID 정리/후속 GPU 부재를 실제 검증한다.
+4. R-04c3 invocation audience·gateway·withdrawal/drain·독립 deadline과 위 실제 실행/반환/회계 수용을 통과한 뒤 공개 serving을 연다. GPU/DDP 로그 실측·mandatory 보고/ETA·운영 OIDC/HA의 기존 미완료 gate도 유지한다.
+
+이미 승인된 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험은 재승인을 묻지 않는다. 내부 Credit은 결제 없는 사용 예산이다. kubeconfig는 연결 자료이며 credential을 출력/Git저장하지 않는다.
+
+---
+
 # 현재 상태 — v0.41 추론 GroupAttempt·전용 명령
 
 2026-09-18. 기반 `a200e8a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [현재 계약](serving-groups-contract.md) → [전체 진척](development-progress.md) → [검증 JSON](../evidence/serving-groups-2026-09-18.json)을 먼저 읽는다. 사용자는 구현·테스트·수정을 큰 묶음으로 이어가도록 요청했다.

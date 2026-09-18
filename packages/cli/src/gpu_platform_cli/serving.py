@@ -5,10 +5,13 @@ from pathlib import Path
 
 import typer
 
+from gpu_platform_cli.serving_metering import register_metering_cli
+
 
 def register_serving_cli(app, connection, emit):
     serving = typer.Typer(no_args_is_help=True)
     app.add_typer(serving, name="serving")
+    register_metering_cli(serving, connection, emit)
 
     @serving.command("validate")
     def validate(ctx: typer.Context, spec: Path):

@@ -632,6 +632,80 @@ class Client:
             params={"limit": limit, "after_position": after_position},
         )
 
+    def serving_metering(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/metering"
+        )
+
+    def serving_meter_source(self, deployment_id, values, key):
+        return self._serving_meter_write(deployment_id, "meter-sources", values, 0, key)
+
+    def revoke_serving_meter_source(self, deployment_id, source_id, revision, reason, key):
+        from uuid import UUID
+
+        return self._serving_meter_write(
+            deployment_id,
+            f"meter-sources/{UUID(str(source_id))}:revoke",
+            {"reason": reason},
+            revision,
+            key,
+        )
+
+    def upload_serving_usage(self, deployment_id, values, revision, key):
+        return self._serving_meter_write(deployment_id, "usage-reports", values, revision, key)
+
+    def request_serving_settlement(self, deployment_id, revision, reason, key):
+        return self._serving_meter_write(
+            deployment_id, "settlements", {"reason": reason}, revision, key
+        )
+
+    def serving_settlement(self, deployment_id, request_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/settlements/{UUID(str(request_id))}",
+        )
+
+    def serving_settlements(self, deployment_id, limit=50, after_id=None):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/settlements",
+            params={"limit": limit, **({"after_id": str(UUID(str(after_id)))} if after_id else {})},
+        )
+
+    def attest_serving_settlement(self, deployment_id, request_id, values, revision, key):
+        from uuid import UUID
+
+        return self._serving_meter_write(
+            deployment_id, f"settlements/{UUID(str(request_id))}/evidence", values, revision, key
+        )
+
+    def decide_serving_settlement(self, deployment_id, request_id, decision, revision, reason, key):
+        from uuid import UUID
+
+        return self._serving_meter_write(
+            deployment_id,
+            f"settlements/{UUID(str(request_id))}:decide",
+            {"decision": decision, "reason": reason},
+            revision,
+            key,
+        )
+
+    def _serving_meter_write(self, deployment_id, path, values, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/{path}",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def preflight_serving(self, deployment_id):
         from uuid import UUID
 

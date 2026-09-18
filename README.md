@@ -1,6 +1,8 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-2026-09-18 최신 v0.41: [추론 GroupAttempt·전용 실행 명령](docs/design/serving-groups-contract.md)을 구현했다. 이전 예약에서 새 실행 주체로 원자 전환하고, UID 기반 생성/삭제·응답 유실/기한·구조 관측·API/CLI 조회를 연결했다. 기본 실행 gate는 닫혀 있으며 실제 GPU 엔진·물리 반환/정산·gateway 수용은 후속이다.
+2026-09-18 최신 v0.42: [서명된 추론 사용 증거·독립 정산 검토](docs/design/serving-metering-contract.md)를 API/client/CLI에 연결했다. 기존 정수 원장·Credit을 재사용하며 전체 rank 종료·별도 반환 증거·독립 승인 뒤 보류를 원자 반환한다. 실제 node 관측기/물리 fencing·GPU 모델 수용은 미완료이고 기본 실행 gate는 닫혀 있다.
+
+2026-09-18 v0.41 이력: [추론 GroupAttempt·전용 실행 명령](docs/design/serving-groups-contract.md)을 구현했다. 이전 예약에서 새 실행 주체로 원자 전환하고, UID 기반 생성/삭제·응답 유실/기한·구조 관측·API/CLI 조회를 연결했다. 기본 실행 gate는 닫혀 있으며 실제 GPU 엔진·물리 반환/정산·gateway 수용은 후속이다.
 
 2026-09-18 v0.40 이력: [추론 quota·Credit 원자 예약과 실행 경계](docs/design/serving-reservations-contract.md)를 구현했다. 내부 예약·미전송 중지/만료·권한 철회·Unknown 보존을 기존 회계와 연결했다. 공개 추론 활성화와 실제 GPU 모델 수용은 후속이다.
 
@@ -78,7 +80,7 @@ quota 변경은 `quota show`에서 얻은 tenant 범위 bucket ID/revision으로
   --revision 1 --key quota-001 --reason "local policy adjustment"
 ```
 
-cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 030까지 적용한다. 보존용 과거 시험 DB는 자동 전환하지 않는다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
+cap 축소는 기존 예약을 없애지 않고 신규 승인부터 적용한다. 기존 개발 DB는 API/worker를 중지한 상태에서 위 `init` 명령으로 migration 031까지 적용한다. 보존용 과거 시험 DB는 자동 전환하지 않는다. 다운그레이드와 old/new worker 동시 실행은 지원하지 않는다.
 
 ## 권한 관리·감사·진단
 

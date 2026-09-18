@@ -1,0 +1,299 @@
+"""Signed serving metering and independently reviewed settlement; never launches work."""
+
+from uuid import UUID
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence.serving import verify
+
+from gpu_platform.application.credits import CreditService, public
+from gpu_platform.application.investigations import recovered
+from gpu_platform.application.service import Service
+from gpu_platform.domain.models import Problem, RuntimeResult
+from gpu_platform.domain.serving_metering import bounded, context, release, require, usage
+
+
+class ServingMeteringService(CreditService):
+    @staticmethod
+    def active(u, actor, source):
+        owner = u.identity.principal(actor, source["owner_id"])
+        require(not source["disabled"] and not owner["disabled"], "ServingSourceRevoked")
+
+    @staticmethod
+    def signature(source, kind, body, signature):
+        bounded(body)
+        try:
+            verify(source["public_key"], kind, body, signature)
+        except ValueError:
+            raise Problem(
+                "InvalidServingSignature", 422, "추론 증거 서명이 유효하지 않습니다."
+            ) from None
+
+    def read(self, credential, deployment_id, *, request_id=None, page=False, after=None, limit=50):
+        with self.uow() as u:
+            u.credit_management.read_snapshot()
+            actor = self.actor(u, credential)
+            deployment = u.serving.get(actor, deployment_id)
+            self.project(u, actor, deployment["project_id"])
+            group = u.serving_groups.get(actor.tenant_id, deployment_id)
+            if request_id:
+                return public(u.serving_metering.get(group["id"], request_id))
+            if page:
+                rows = u.serving_metering.page(group["id"], after, limit + 1)
+                return public(
+                    {
+                        "items": rows[:limit],
+                        "next_after_id": rows[limit - 1]["id"] if len(rows) > limit else None,
+                    }
+                )
+            return public(
+                {
+                    "group_id": group["id"],
+                    "context_hash": context(group),
+                    "sources": u.serving_metering.sources(group["id"]),
+                    "latest_report": u.serving_metering.latest(group["id"]),
+                    "hold": u.credit_execution.hold(group["attempt_id"]),
+                    "release_verified": group["state"] == "Settled",
+                    "endpoint_ready": False,
+                    "evidence_contract": "serving-node-journal-v1",
+                }
+            )
+
+    def mutate(self, credential, deployment_id, action, values, revision, key, target=None):
+        with self.uow() as u:
+            actor = self.actor(u, credential, write=action not in {"report", "attest"})
+            deployment = u.serving.get(actor, deployment_id)
+            if action not in {"report", "attest"}:
+                self.project(u, actor, deployment["project_id"])
+            u.credit_execution.lock(actor.tenant_id)
+            deployment = u.serving.get(actor, deployment_id, lock=True)
+            group = u.serving_groups.get(actor.tenant_id, deployment_id, lock=True)
+            w = u.workloads.get(actor, group["workload_id"], lock=True)
+            name = f"serving-metering.{action}:{deployment_id}:{target}"
+            fingerprint = Service.digest({"values": values, "revision": revision})
+            # Source ownership is checked even before returning an idempotent upload response.
+            source = None
+            if action in {"report", "attest"}:
+                bounded(values["body"])
+                try:
+                    source_id = UUID(values["body"]["source_id"])
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    raise Problem(
+                        "ServingEvidenceInvalid", 422, "관측자 식별자가 필요합니다."
+                    ) from None
+                source = u.serving_metering.source(group["id"], source_id)
+                require(
+                    actor.policy_admin or actor.id == source["owner_id"], "ServingObserverRequired"
+                )
+                self.active(u, actor, source)
+                require(
+                    source["kind"] == ("usage" if action == "report" else "release"),
+                    "ServingEvidenceDomainMismatch",
+                )
+                self.signature(source, source["kind"], values["body"], values["signature"])
+            replay = u.operations.replay(actor, group["project_id"], name, key, fingerprint)
+            if replay is not None:
+                return replay
+            now = u.credit_management.now()
+            if action == "register":
+                require(revision == 0, "RevisionMismatch")
+                require(group["state"] not in {"Stopped", "Settled"}, "ServingMeteringClosed")
+                owner = u.identity.principal(actor, UUID(values["owner_id"]))
+                require(
+                    not owner["disabled"] and owner["id"] not in {actor.id, w["submitter_id"]},
+                    "IndependentServingObserverRequired",
+                )
+                require(
+                    all(
+                        str(s["owner_id"]) != values["owner_id"]
+                        and s["public_key"] != values["public_key"]
+                        for s in u.serving_metering.sources(group["id"])
+                    ),
+                    "IndependentServingObserverRequired",
+                )
+                result = u.serving_metering.register(actor, group, values)
+            elif action == "revoke":
+                source = u.serving_metering.source(group["id"], target)
+                require(
+                    source["revision"] == revision and not source["disabled"], "RevisionMismatch"
+                )
+                result = u.serving_metering.revoke(source)
+            elif action == "report":
+                result = self.report(u, group, w, source, values, revision, now)
+            elif action == "challenge":
+                require(deployment["revision"] == revision, "RevisionMismatch")
+                snapshot = u.serving_metering.snapshot(group, w)
+                sources = u.serving_metering.sources(group["id"])
+                for s in sources:
+                    self.active(u, actor, s)
+                require(
+                    actor.id not in {w["submitter_id"], *(s["owner_id"] for s in sources)},
+                    "SeparationRequired",
+                )
+                result = u.serving_metering.challenge(
+                    actor, group, w, snapshot, values["reason"], now
+                )
+            elif action in {"attest", "decide"}:
+                row = u.serving_metering.get(group["id"], target)
+                require(
+                    row["revision"] == revision and row["state"] not in {"Approved", "Rejected"},
+                    "RevisionMismatch",
+                )
+                if action == "attest":
+                    require(row["state"] == "Pending", "RevisionMismatch")
+                    self.validate_release(
+                        u, actor, group, w, row, values["body"], values["signature"], now
+                    )
+                    u.serving_metering.attach(row, values["body"], values["signature"])
+                else:
+                    sources = u.serving_metering.sources(group["id"])
+                    require(
+                        actor.id
+                        not in {
+                            row["requester_id"],
+                            w["submitter_id"],
+                            *(s["owner_id"] for s in sources),
+                        },
+                        "SeparationRequired",
+                    )
+                    if values["decision"] == "Approved":
+                        requester = u.identity.principal(actor, row["requester_id"])
+                        require(
+                            not requester["disabled"] and requester["policy_admin"],
+                            "RequesterRevoked",
+                        )
+                        evidence = u.serving_metering.evidence(row)
+                        require(evidence is not None, "ServingReleaseEvidenceRequired")
+                        self.validate_release(
+                            u, actor, group, w, row, evidence["body"], evidence["signature"], now
+                        )
+                        self.settle(u, actor, group, w, row, values["reason"])
+                    else:
+                        u.serving_metering.decide(actor, row, "Rejected", values["reason"])
+                result = u.serving_metering.get(group["id"], target)
+            else:
+                raise ValueError("Unknown serving metering action")
+            response = public(result)
+            u.operations.remember(actor, group["project_id"], name, key, fingerprint, response)
+            u.operations.audit(
+                actor,
+                group["project_id"],
+                "serving-metering." + action,
+                group["deployment_id"],
+                {
+                    "reason": values["reason"],
+                    "request_hash": fingerprint,
+                    "group_id": str(group["id"]),
+                },
+            )
+            u.commit()
+            return response
+
+    def report(self, u, group, w, source, values, revision, now):
+        body = values["body"]
+        require(type(body.get("sequence")) is int and 1 <= body["sequence"] <= 10000)
+        require(revision == body["sequence"] - 1, "RevisionMismatch")
+        old = u.serving_metering.report(group["id"], body["sequence"])
+        if old:
+            require(
+                old["body_hash"] == digest(body) and old["signature"] == values["signature"],
+                "ServingEvidenceConflict",
+            )
+            return self.receipt(old)
+        require(
+            group["lws_uid"] is not None
+            and group["state"] not in {"Stopped", "Settled", "Pending"},
+            "ServingMeteringClosed",
+        )
+        previous = u.serving_metering.latest(group["id"])
+        allocations, observed = usage(
+            body,
+            group,
+            source,
+            previous,
+            u.serving_metering.graph(group["id"]),
+            u.serving_metering.grant_start(group["attempt_id"]),
+            now,
+        )
+        reservation = u.policy.lock_reservation(w["attempt_id"])
+        require(
+            reservation is not None and reservation["state"] != "Released", "ServingMeteringClosed"
+        )
+        proof = RuntimeResult(
+            w["generation"],
+            w["desired"],
+            False,
+            "signed-serving-node-journal-v1",
+            allocations,
+            observed,
+        )
+        u.accounting.record(w, proof, reservation)
+        u.credit_execution.sync(w, unknown=True)
+        row = u.serving_metering.append(group, source, body, values["signature"])
+        u.serving_groups.event(
+            group["id"],
+            "UsageEvidenceAccepted",
+            {"sequence": row["sequence"], "body_hash": row["body_hash"]},
+        )
+        return self.receipt(row)
+
+    @staticmethod
+    def receipt(row):
+        return {
+            "group_id": row["group_id"],
+            "sequence": row["sequence"],
+            "revision": row["sequence"],
+            "body_hash": row["body_hash"],
+            "release_verified": False,
+        }
+
+    def validate_release(self, u, actor, group, w, row, body, signature, now):
+        snapshot = u.serving_metering.snapshot(group, w)
+        require(digest(snapshot) == row["source_hash"], "ServingSettlementSourceChanged")
+        for s in u.serving_metering.sources(group["id"]):
+            self.active(u, actor, s)
+        source = u.serving_metering.source(group["id"], row["release_source_id"])
+        self.signature(source, "release", body, signature)
+        release(body, row, source, now)
+
+    def settle(self, u, actor, group, w, row, reason):
+        # All measurements are already in the common ledger; absence cannot invent intervals.
+        latest = u.serving_metering.latest(group["id"])
+        from gpu_platform.domain.models import AllocationEvidence
+        from gpu_platform.domain.serving_metering import timestamp
+
+        allocations = tuple(
+            AllocationEvidence(
+                UUID(r["pod_uid"]),
+                r["gpu"],
+                r["cpu"],
+                r["memory"],
+                timestamp(r["started_at"]),
+                timestamp(r["ended_at"]),
+            )
+            for r in latest["body"]["ranks"]
+        )
+        proof = RuntimeResult(
+            w["generation"],
+            "Cancel",
+            True,
+            "signed-serving-release-v1",
+            allocations,
+            timestamp(latest["body"]["observed_at"]),
+        )
+        reservation = u.policy.lock_reservation(w["attempt_id"])
+        require(
+            reservation is not None and reservation["state"] != "Released", "ServingMeteringClosed"
+        )
+        require(u.accounting.record(w, proof, reservation), "ServingEvidenceIncomplete")
+        u.credit_execution.sync(w)
+        u.policy.release(w["attempt_id"])
+        u.credit_execution.sync(w, release=True)
+        u.workloads.observe(w["id"], w["generation"], True)
+        u.serving_metering.decide(actor, row, "Approved", reason)
+        u.serving_groups.transition(group, "Settled", "Stopped")
+        u.serving_groups.event(
+            group["id"],
+            "SettlementApproved",
+            {"settlement_id": str(row["id"]), "report_hash": latest["body_hash"]},
+        )
+        recovered(u, w, actor)

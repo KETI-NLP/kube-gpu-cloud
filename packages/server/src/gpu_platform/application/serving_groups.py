@@ -114,8 +114,8 @@ class ServingGroupService:
                     {
                         **{k: v for k, v in group.items() if k != "compiled_manifest"},
                         "endpoint_ready": False,
-                        "release_verified": False,
-                        "reservation_released": group["state"] == "Stopped",
+                        "release_verified": group["state"] == "Settled",
+                        "reservation_released": group["state"] in {"Stopped", "Settled"},
                     }
                 )
             rows = u.serving_groups.events(group["id"], after, limit + 1)
@@ -296,7 +296,7 @@ class ServingGroupWorker:
     def observe(self, candidate):
         with self.uow() as u:
             group = u.serving_groups.get(candidate["tenant_id"], candidate["deployment_id"])
-        if group["lws_uid"] is None or group["state"] in {"ApiAbsent", "Stopped"}:
+        if group["lws_uid"] is None or group["state"] in {"ApiAbsent", "Stopped", "Settled"}:
             raise Problem("ServingUidMissing", 409, "관측 가능한 실행 UID가 없습니다.")
         result = self.runtime.observe(group)
         if (
@@ -321,6 +321,7 @@ class ServingGroupWorker:
             if current["lws_uid"] != group["lws_uid"] or current["state"] in {
                 "Stopped",
                 "ApiAbsent",
+                "Settled",
             }:
                 raise Problem("ServingObservationStale", 409, "실행 관측이 오래되었습니다.")
             previous = u.serving_groups.last_observation(group["id"])

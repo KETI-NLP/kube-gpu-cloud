@@ -16,6 +16,8 @@ v0.40 FR-02·03·05·07·14·15·16·26·46, UR-02의 내부 추론 예약 부�
 
 v0.41 FR-02/03/05/07/14/15/16/26/49/50/87·UR-02의 추가 부분 증거는 [GroupAttempt 계약](serving-groups-contract.md)과 [테스트](../../tests/test_serving_groups.py)에 연결한다. 실제 GPU 엔진·전체 rank 반환/정산·gateway 수용 완료로 계산하지 않는다.
 
+v0.42 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 추가 부분 증거는 [서명 정산 계약](serving-metering-contract.md)과 [합성 증거 통합 테스트](../../tests/test_serving_metering.py)에 연결한다. 실제 node 수집·물리 반환/fencing·GPU 모델 수용을 완료한 것으로 계산하지 않는다.
+
 ## FR: 개별 기능
 
 | ID | 원래 기능 | 원래 우선순위 | 주관 WP / 구현 티켓 | 단계·설계 | 검증 연결 (각 FR 자체 수용 기준 포함) |

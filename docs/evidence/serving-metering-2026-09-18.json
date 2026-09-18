@@ -1,0 +1,112 @@
+{
+  "version": "v0.42",
+  "date": "2026-09-18",
+  "base_commit": "7adf6b8c9125f7ff12a53be4c9e11f13b4454de0",
+  "ticket": "R-04c2b2a",
+  "scope": "Signed serving usage ingestion and independently reviewed settlement through the existing quota/Credit accounting core",
+  "schema": 31,
+  "public_serving_enabled": false,
+  "production_launch_authority_implemented": false,
+  "physical_node_journal_collector_implemented": false,
+  "actual_gpu_release_or_fencing_verified": false,
+  "evidence_trust_boundary": "Central cryptographic/schema/identity checks accept registered observers. Signatures and journal hashes alone do not independently establish physical facts; current test reports are synthetic.",
+  "preflight": {
+    "ready_for_trial": false,
+    "reasons": [
+      "StoragePreparationRequired"
+    ],
+    "storage": [
+      {
+        "node": "workstation1",
+        "required_bytes": 42324851836,
+        "available_bytes": 38382706688,
+        "fits": false
+      },
+      {
+        "node": "spark-6bd6",
+        "required_bytes": 42694130584,
+        "available_bytes": 3666305785856,
+        "fits": true
+      }
+    ],
+    "as_of": "2026-09-18T09:40:00.306591+00:00",
+    "execution_authorization": false,
+    "uncompressed_image_size_measured": false
+  },
+  "cluster_mutations": 0,
+  "gpu_jobs_started": 0,
+  "model_requests": 0,
+  "image_pulls": 0,
+  "cache_deletions": 0,
+  "historical_databases_started_or_migrated": 0,
+  "validation": {
+    "status": "passed",
+    "new_unique_tests_passed": 40,
+    "feature_logs": [
+      "metering-second.log:39 passed",
+      "overrun.log:1 passed"
+    ],
+    "initial_tests": "metering-first.log:34 passed",
+    "regression_expected": [
+      293,
+      293,
+      292,
+      292
+    ],
+    "ruff": "passed",
+    "format_files": 282,
+    "mypy_sources": 192,
+    "openapi": "8 added paths / 9 operations; existing paths unchanged",
+    "logs": ".local/serving-v042",
+    "wheels": ".local/wheels-v042",
+    "unique_collected_and_passed_cases": 1210,
+    "regression_shards": [
+      {
+        "log": "shard-0.log",
+        "passed": 293,
+        "seconds": 635.55
+      },
+      {
+        "log": "shard-1.log",
+        "passed": 293,
+        "seconds": 795.37
+      },
+      {
+        "log": "shard-2.log",
+        "passed": 292,
+        "seconds": 617.05
+      },
+      {
+        "log": "shard-3.log",
+        "passed": 292,
+        "seconds": 812.86
+      }
+    ],
+    "design_requirements": 268,
+    "handoff_hashes": 11,
+    "cli_validation": "New observer/settlement CLI and client use the real API routes in-process; prior real HTTP/CLI journeys also run in full regressions",
+    "test_fixture_failures": 0
+  },
+  "artifact_verification": {
+    "base_commit": "7adf6b8c9125f7ff12a53be4c9e11f13b4454de0",
+    "immutable_files": 44,
+    "built_wheels": 6,
+    "matching_wheel_source_sql_items": 223,
+    "existing_openapi_paths_unchanged": true,
+    "added_openapi_paths": 8,
+    "schema": 31,
+    "historical_databases_stopped": 18,
+    "frozen_files": 318
+  },
+  "remaining": [
+    "R-04c2b2b: actual node allocation journal and independent fencing witness, raw evidence retention, verified runtime/provider authority",
+    "R-04b-GPU: real 2-node vLLM acceptance after storage preparation",
+    "R-04c3: invocation audience/gateway, withdrawal/drain and independent deadline",
+    "Multi-generation serving recovery, source key replacement and general interval correction"
+  ],
+  "preserved_unknown": {
+    "workload_id": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+    "attempt_id": "4148fac1-7f80-4ace-90aa-ef34338e09a3",
+    "modified": false
+  }
+}

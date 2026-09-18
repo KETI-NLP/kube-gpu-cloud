@@ -1,5 +1,9 @@
 # 로컬 개발 — 구현·검증 증거
 
+## v0.42 — 서명 사용 증거·독립 정산 검토
+
+[계약](serving-metering-contract.md), [검증 JSON](../evidence/serving-metering-2026-09-18.json). source별 domain 분리·현재 신원·서명·sequence/hash chain·고정 rank/Pod/container·누적 open/closed 구간을 검증해 공통 회계에 반영한다. 별도 반환 source·10분 challenge·독립 관리자 검토로 정산을 원자 완료한다. API404만으로 종료/환급을 만들지 않으며, schema030의 기존 그룹/Unknown/Credit을031로 보존한다. 실제 물리 관측과 fencing 수용은 아직 없고 합성 증거 테스트임을 유지한다. 최종 수치는 검증 JSON을 따른다.
+
 ## v0.41 — 내부 추론 GroupAttempt와 전용 전송
 
 [계약](serving-groups-contract.md), [검증 JSON](../evidence/serving-groups-2026-09-18.json). 새 serving-lws 회계 주체와 원자 예약 전환, 별도 내구 명령·기본 실행 gate, 생성 응답 유실/lease/late ACK, UID 삭제와 제한 재시도, 구조 관측·Pod 교체 중지, API/client/CLI 조회 및 schema030을 추가했다. 외부 생성 전 Unknown을 기록하며 API404를 반환/환급으로 해석하지 않는다. 실행 완료나 실제 모델 수용을 주장하지 않는다. 최종 테스트/패키지/보존 수치는 검증 JSON을 따른다.

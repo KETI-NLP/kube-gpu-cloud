@@ -47,6 +47,7 @@ from gpu_platform.transport.schemas import (
     WorkloadView,
 )
 from gpu_platform.transport.serving import register_serving_deployments, register_serving_plans
+from gpu_platform.transport.serving_metering import register_serving_metering
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
 
 CAPABILITIES = {
@@ -449,6 +450,7 @@ def create_app(
     register_snapshot_follow(app, sessions, run, token, gateway_tls, cluster_reader)
     register_serving_plans(app, service, run, token)
     register_serving_deployments(app, service, run, token, key)
+    register_serving_metering(app, service, run, token, key)
     register_reader_providers(app, service, run, token, key, log_provider, name="log")
     register_pod_logs(app, sessions, log_provider, gateway_tls, log_factory, run, token)
     register_access_leases(

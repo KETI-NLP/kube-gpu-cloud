@@ -1,6 +1,8 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.41
+# 공용 GPU 플랫폼 상세 설계 — v0.42
 
-- 최신 v0.41: [GroupAttempt·전용 명령·UID 복구 경계](serving-groups-contract.md) · [현재 상태](status.md) · [검증 JSON](../evidence/serving-groups-2026-09-18.json)
+- 최신 v0.42: [추론 사용 증거·독립 정산 검토](serving-metering-contract.md) · [현재 상태](status.md) · [검증 JSON](../evidence/serving-metering-2026-09-18.json)
+
+- v0.41: [GroupAttempt·전용 명령·UID 복구 경계](serving-groups-contract.md) · [현재 상태](status.md) · [검증 JSON](../evidence/serving-groups-2026-09-18.json)
 
 - v0.40: [추론 예약·공통 회계 경계](serving-reservations-contract.md) · [현재 상태](status.md)
 

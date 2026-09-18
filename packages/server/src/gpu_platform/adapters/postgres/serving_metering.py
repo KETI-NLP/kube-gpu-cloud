@@ -1,0 +1,221 @@
+from datetime import timedelta
+from uuid import uuid4
+
+from gpu_platform_evidence import digest
+from psycopg.types.json import Jsonb
+
+from gpu_platform.application.credits import public
+from gpu_platform.domain.models import Problem
+from gpu_platform.domain.serving_metering import context, require
+
+
+class ServingMetering:
+    def __init__(self, conn):
+        self.c = conn
+
+    def sources(self, group_id):
+        return self.c.execute(
+            "SELECT * FROM control.serving_meter_sources WHERE group_id=%s ORDER BY kind",
+            (group_id,),
+        ).fetchall()
+
+    def register(self, actor, group, values):
+        require(
+            not self.sources(group["id"])
+            or all(s["kind"] != values["kind"] for s in self.sources(group["id"])),
+            "ServingSourceAlreadyBound",
+        )
+        self.c.execute(
+            "INSERT INTO control.serving_meter_sources(id,group_id,tenant_id,owner_id,kind,public_key,contract) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+            (
+                values["id"],
+                group["id"],
+                actor.tenant_id,
+                values["owner_id"],
+                values["kind"],
+                values["public_key"],
+                values["contract"],
+            ),
+        )
+        return self.source(group["id"], values["id"])
+
+    def source(self, group_id, source_id):
+        row = self.c.execute(
+            "SELECT * FROM control.serving_meter_sources WHERE group_id=%s AND id=%s",
+            (group_id, source_id),
+        ).fetchone()
+        if row is None:
+            raise Problem("NotFound", 404, "추론 증거 관측자가 없습니다.")
+        return row
+
+    def revoke(self, row):
+        self.c.execute(
+            "UPDATE control.serving_meter_sources SET disabled=true,revision=revision+1 WHERE id=%s",
+            (row["id"],),
+        )
+        return self.source(row["group_id"], row["id"])
+
+    def latest(self, group_id):
+        return self.c.execute(
+            "SELECT * FROM control.serving_usage_reports WHERE group_id=%s ORDER BY sequence DESC LIMIT 1",
+            (group_id,),
+        ).fetchone()
+
+    def report(self, group_id, sequence):
+        return self.c.execute(
+            "SELECT * FROM control.serving_usage_reports WHERE group_id=%s AND sequence=%s",
+            (group_id, sequence),
+        ).fetchone()
+
+    def append(self, group, source, body, signature):
+        self.c.execute(
+            "INSERT INTO control.serving_usage_reports(group_id,sequence,source_id,body,body_hash,signature) VALUES (%s,%s,%s,%s,%s,%s)",
+            (group["id"], body["sequence"], source["id"], Jsonb(body), digest(body), signature),
+        )
+        return self.report(group["id"], body["sequence"])
+
+    def graph(self, group_id):
+        rows = self.c.execute(
+            "SELECT body->'pod_uids' AS ids FROM control.serving_group_events WHERE group_id=%s AND kind='UidGraphObserved'",
+            (group_id,),
+        ).fetchall()
+        ids = {p for row in rows for p in row["ids"]}
+        require(len(ids) == 2, "ServingAllocationGraphIncomplete")
+        return sorted(ids)
+
+    def grant_start(self, attempt_id):
+        return self.c.execute(
+            """SELECT greatest(g.created_at,(
+            SELECT min(e.created_at) FROM control.serving_group_events e
+            JOIN control.serving_groups s ON s.id=e.group_id
+            WHERE s.attempt_id=g.attempt_id AND e.kind='CommandIssued' AND e.body->>'action'='Create')) AS created_at
+            FROM control.grants g WHERE g.attempt_id=%s""",
+            (attempt_id,),
+        ).fetchone()["created_at"]
+
+    def snapshot(self, group, w):
+        require(
+            group["state"] == "ApiAbsent"
+            and w["desired"] == "Cancel"
+            and w["release_state"] == "ReleaseUnknown",
+            "ServingSettlementNotReady",
+        )
+        commands = self.c.execute(
+            "SELECT action,state,lease_epoch FROM control.serving_commands WHERE group_id=%s ORDER BY action",
+            (group["id"],),
+        ).fetchall()
+        require(
+            len(commands) == 2 and all(c["state"] == "Done" for c in commands),
+            "ServingCommandsUnresolved",
+        )
+        latest = self.latest(group["id"])
+        require(
+            latest is not None
+            and len(latest["body"]["ranks"]) == 2
+            and all(r["ended_at"] is not None for r in latest["body"]["ranks"]),
+            "ServingEvidenceIncomplete",
+        )
+        require(
+            {r["pod_uid"] for r in latest["body"]["ranks"]} == set(self.graph(group["id"])),
+            "ServingEvidencePodMismatch",
+        )
+        sources = self.sources(group["id"])
+        require(len(sources) == 2, "ServingSourcesRequired")
+        return public(
+            {
+                "context_hash": context(group),
+                "generation": w["generation"],
+                "commands": commands,
+                "report_hash": latest["body_hash"],
+                "report_observed_at": latest["body"]["observed_at"],
+                "sequence": latest["sequence"],
+                "allocations": latest["body"]["ranks"],
+                "sources": [
+                    {
+                        "id": s["id"],
+                        "revision": s["revision"],
+                        "kind": s["kind"],
+                        "disabled": s["disabled"],
+                    }
+                    for s in sources
+                ],
+            }
+        )
+
+    def challenge(self, actor, group, w, snapshot, reason, now):
+        sources = {s["kind"]: s for s in self.sources(group["id"])}
+        request_id = uuid4()
+        expires = now + timedelta(minutes=10)
+        body = public(
+            {
+                "schema_version": 1,
+                "kind": "serving-settlement-challenge",
+                "id": request_id,
+                "group_id": group["id"],
+                "attempt_id": group["attempt_id"],
+                "workload_id": group["workload_id"],
+                "tenant_id": actor.tenant_id,
+                "project_id": group["project_id"],
+                "lws_uid": group["lws_uid"],
+                **{k: group["binding"][k] for k in ("cluster_uid", "namespace_uid")},
+                **snapshot,
+                "created_at": now,
+                "expires_at": expires,
+            }
+        )
+        self.c.execute(
+            "INSERT INTO control.serving_settlements(id,group_id,tenant_id,requester_id,usage_source_id,release_source_id,body,body_hash,source_hash,reason,created_at,expires_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+            (
+                request_id,
+                group["id"],
+                actor.tenant_id,
+                actor.id,
+                sources["usage"]["id"],
+                sources["release"]["id"],
+                Jsonb(body),
+                digest(body),
+                digest(snapshot),
+                reason,
+                now,
+                expires,
+            ),
+        )
+        return self.get(group["id"], request_id)
+
+    SELECT = """SELECT s.*,CASE WHEN d.id IS NOT NULL THEN d.decision WHEN e.id IS NOT NULL THEN 'EvidenceReady' ELSE 'Pending' END AS state,
+    CASE WHEN d.id IS NOT NULL THEN 3 WHEN e.id IS NOT NULL THEN 2 ELSE 1 END AS revision,
+    d.actor_id AS decider_id FROM control.serving_settlements s
+    LEFT JOIN control.serving_release_evidence e ON e.id=s.id
+    LEFT JOIN control.serving_settlement_decisions d ON d.id=s.id """
+
+    def get(self, group_id, request_id):
+        row = self.c.execute(
+            self.SELECT + " WHERE s.group_id=%s AND s.id=%s", (group_id, request_id)
+        ).fetchone()
+        if row is None:
+            raise Problem("NotFound", 404, "추론 정산 요청이 없습니다.")
+        return row
+
+    def page(self, group_id, after, limit):
+        return self.c.execute(
+            self.SELECT
+            + " WHERE s.group_id=%s AND (%s::uuid IS NULL OR s.id>%s::uuid) ORDER BY s.id LIMIT %s",
+            (group_id, after, after, limit),
+        ).fetchall()
+
+    def attach(self, row, body, signature):
+        self.c.execute(
+            "INSERT INTO control.serving_release_evidence(id,body,body_hash,signature) VALUES (%s,%s,%s,%s)",
+            (row["id"], Jsonb(body), digest(body), signature),
+        )
+
+    def evidence(self, row):
+        return self.c.execute(
+            "SELECT * FROM control.serving_release_evidence WHERE id=%s", (row["id"],)
+        ).fetchone()
+
+    def decide(self, actor, row, decision, reason):
+        self.c.execute(
+            "INSERT INTO control.serving_settlement_decisions(id,tenant_id,actor_id,decision,reason) VALUES (%s,%s,%s,%s,%s)",
+            (row["id"], actor.tenant_id, actor.id, decision, reason),
+        )

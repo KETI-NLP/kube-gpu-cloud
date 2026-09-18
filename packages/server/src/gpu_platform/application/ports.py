@@ -23,7 +23,11 @@ from gpu_platform.modules.operations.ports import OperationsRepository
 from gpu_platform.modules.policy.ports import PolicyRepository
 from gpu_platform.modules.recovery.ports import RecoveryRepository
 from gpu_platform.modules.reporting.ports import ReportRepository
-from gpu_platform.modules.serving.ports import ServingGroupRepository, ServingRepository
+from gpu_platform.modules.serving.ports import (
+    ServingGroupRepository,
+    ServingMeteringRepository,
+    ServingRepository,
+)
 from gpu_platform.modules.workloads.ports import WorkloadRepository
 
 
@@ -38,6 +42,7 @@ class UnitOfWork(Protocol):
     workloads: WorkloadRepository
     serving: ServingRepository
     serving_groups: ServingGroupRepository
+    serving_metering: ServingMeteringRepository
     operations: OperationsRepository
     accounting: AccountingRepository
     credit_corrections: CreditCorrectionsRepository

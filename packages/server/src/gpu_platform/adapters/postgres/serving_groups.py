@@ -62,7 +62,7 @@ class ServingGroups:
         return self.c.execute(
             """SELECT g.*,w.submitter_id FROM control.serving_groups g
             JOIN control.workloads w ON w.id=g.workload_id
-            WHERE g.state NOT IN ('Stopped','ApiAbsent')
+            WHERE g.state NOT IN ('Stopped','ApiAbsent','Settled')
             AND (%s::timestamptz IS NULL OR (g.created_at,g.id)>(%s,%s::uuid))
             ORDER BY g.created_at,g.id LIMIT %s""",
             (

@@ -1,6 +1,6 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
-최신 구현(2026-09-18/v0.37): 사용자 선택에 따라 Volcano/LWS 기반 실제 멀티노드 추론 통합을 우선한다. 계획 API/CLI·고정 compiler·UID 관측기와 실제 설치/CPU gang·복구를 완료했다. 다음 R-04b-GPU와 R-04c serving/Credit 통합은 [현재 인계](status.md)를 따른다. 아래 과거 티켓과 운영 gate는 보존한다.
+최신 구현(2026-09-18/v0.42): 사용자 선택에 따라 Volcano/LWS 기반 실제 멀티노드 추론 통합을 우선한다. 실제 설치/CPU gang·복구에 이어 추론 예약·GroupAttempt와 서명된 사용 보고·독립 승인 정산의 중앙 경로를 구현했다. 실제 node journal 수집·물리 반환/fencing·운영 실행 권한 검증은 남아 있으며 공개 serving은 비활성이다. 다음 R-04c2b2b와 공간 준비 후 R-04b-GPU는 [현재 인계](status.md)를 따른다. 아래 과거 티켓과 운영 gate는 보존한다.
 
 
 2026-09-17. v0.13: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 정정/운영 gate 및 전체 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. v0.9에서 T-08d-1의 중앙 worker 격리와 T-08d-2의 조사 이력/API를 구현했다. v0.10에서 CR-01 불변 가격·계정/UTC 기간·소속 snapshot·정수 계산/원장 기반을 구현했다. v0.11에서 CR-02 지급·budget·가격/quote·조회 API/CLI를 구현했다. v0.12에서 CR-03 tenant opt-in·quota/Credit 원자 승인/hold·실행 정산을 구현했다. v0.13에서 CR-04a 기간/만료·승인 기반 금액 정정을 구현했다. CR-04b 미확정 원시 사용량/독립 반환 증거와 잔여 장애/운영 gate가 남았다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
@@ -182,3 +182,7 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 ## v0.41 후속 범위 구체화
 
 [GroupAttempt 계약](serving-groups-contract.md)의 R-04c2b1 내부 원자 전환·별도 명령·UID 관측/정리·조회까지 구현했다. 다음 R-04c2b2는 검증된 runtime/provider binding·실제 rank 할당/종료 증거·독립 fencing·공통 Credit 정산 연결이다. R-04b-GPU의 공간 준비와 실제 모델 수용 및 R-04c3 invocation gateway/withdrawal/drain은 유지한다. 공개 실행 gate를 합성 authority로 대신 열지 않는다. 수용 기준·요구 추적은 위 계약의 마지막 표와 다음 티켓을 따른다.
+
+## v0.42 증거/정산 중앙 경로와 후속 티켓
+
+[정산 계약](serving-metering-contract.md)의 R-04c2b2a를 구현했다. 다음 R-04c2b2b는 실제 node allocation journal·독립 fence witness 수집/서명·원본 보존, 전용 provider 신원/권한·namespace 정책·accepted runtime/profile binding이다. 실측 없이는 등록/서명을 물리 증명으로 간주하지 않고 launch gate를 유지한다. R-04b-GPU의 공간 준비와 실제 모델 수용, R-04c3 invocation gateway/withdrawal/drain은 별도 미완료다. 계약 마지막 표의 요구별 수용 기준을 따른다.
