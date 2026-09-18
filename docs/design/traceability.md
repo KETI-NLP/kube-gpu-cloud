@@ -527,3 +527,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-29·30·31·32 / AT-07 | Pod 보고 source/seq·ACK·재시작·Queue Closed 수집·restore baseline/ETA | terminal 로그 durable 수집·운영 ETA 수용 |
 | FR-34 / AT-20 | template v3/명시 capability·API/CLI·migration034, [기존033 데이터 보존 시험](../../tests/test_volcano_checkpoint_upgrade.py) | 기존 운영 DB 적용·OIDC/HA |
 | NFR-01 / 실제 검증 경계 | [시험 검토서](volcano-checkpoint-live-review.md), [오프라인 계획기](../../scripts/plan_volcano_checkpoint.py): 상한·고유 scope·최소 조회 권한 | T-VOL-02c CPU RWO 재마운트·실제 baseline/save/restore·정리 |
+
+## v0.57 — Volcano 실제 저장소·GPU checkpoint 수용
+
+| 요구/검증 | 이번 증거 | 남은 범위 |
+|---|---|---|
+| FR-24·25·35 / AT-33·44·52 | [실제수용](volcano-checkpoint-live-validation.md): RWO2개·CPU4Job, GPU baseline/save/restore·양 rank model/optimizer/scheduler/RNG 동일성 | 범용/elastic 학습·저장소HA·자동 선점 |
+| FR-14·15 / UR-02 | 부모22초→자식38초/hold136,000, 실제26초·전체153,000μC/잔여847,000·보류/예약0 | 독립 deadline/fence·node전원/partition |
+| FR-29·30·31·32 / AT-07 | ACK14/6/10·source철회2개씩·collector 새 프로세스 재개·계보/진행률 | C-OBS 원본/session/중앙ACK·terminal로그내구보존 |
+| FR-34 / AT-20 | 실제 API/CLI·명시실험profile만 수용 표시, [실행기](../../scripts/validate_volcano_checkpoint_live.py)·[경계시험](../../tests/test_volcano_checkpoint_live.py) | OIDC/HA·공개운영gate |
+| NFR-01 / 정리·장애 보존 | 기록52객체404·Longhorn하위객체0·SA401·controller4개 보존·DB23개 정지, 실패정리보존3시험 | journal소실·독립물리반환/C-OBS·실제GPU추론 |

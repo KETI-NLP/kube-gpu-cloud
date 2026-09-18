@@ -1,6 +1,18 @@
-# 전체 개발·테스트 진행 현황 — v0.56
+# 전체 개발·테스트 진행 현황 — v0.57
 
-## v0.56 현재 판정
+## v0.57 현재 판정
+
+[T-VOL-02c 실제 checkpoint·보고·복원](volcano-checkpoint-live-validation.md)을 수용했다. 새 RWO PVC2개·CPU 쓰기/새 Pod 재마운트4Job → 실제 두 GPU baseline/save/restore3attempt를 수행했다. 양 rank model/optimizer/scheduler·RNG 결과, 저장Complete·보고ACK·새 실행계보·잔여38초와Credit을 대조했다. 이는 Volcano 고정 학습 profile의 실제 수용이며 범용 학습·저장소HA/독립물리반환 완료는 아니다.
+
+153,000GPU-ms/μC 청구·847,000μC 잔여·보류/예약0, 기록52객체404·Longhorn하위객체0·SA철회·controller4개 보존·DB23개 정지다. 관련139시험(신규18)·전체1,967개 수집, 6wheel266자료와고정45파일을 확인했다. [증거JSON](../evidence/volcano-checkpoint-live-2026-09-19.json).
+
+다음은 [C-OBS-01/02](observation-ingest-contract.md) 원본/session/서명·중앙receipt/ACK·outbox API/CLI 구현이다. journal소실·독립fence/반환·terminal로그내구보존·실제GPU추론·OIDC/HA·운영ETA는 계속 미완료다. 전체제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.56 이력
+
+## v0.56 당시 판정
 
 [T-VOL-02b checkpoint·보고·복원](volcano-checkpoint-contract.md)을 API/CLI·명시 Volcano v3 capability·compiler·수집기·현재 ACL·잔여시간·내부 Credit에 연결했다. 양 rank source/receipt·전체 UID graph·재시작/ACK·완료 checkpoint 불변·복원 계보를 검증한다. populated033→034 업그레이드와 기존45파일/v1·v2 byte 호환성을 유지한다.
 

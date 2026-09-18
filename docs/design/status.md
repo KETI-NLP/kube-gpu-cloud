@@ -1,4 +1,26 @@
-# v0.56 현재 상태 — Volcano checkpoint·보고·복원 제품 연결
+# v0.57 현재 상태 — Volcano 실제 checkpoint·보고·복원 수용
+
+2026-09-19 KST, 기반 `af66557`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [실제 수용 결과](volcano-checkpoint-live-validation.md) → [증거 JSON](../evidence/volcano-checkpoint-live-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+T-VOL-02c를 완료했다. 검토된 tag5619a012ab에서 새 전용Longhorn SC·RWO1Gi PVC2개를 만들고 실제UID·named SA권한을 고정했다. 두 노드의 CPU 쓰기/새 Pod 재마운트4Job을 통과한 뒤 API/CLI·worker·독립agent·보고수집기로 GPU baseline/save/restore3attempt/6rank Job를 실행했다. 양 rank model/optimizer/scheduler는1e-6 이내·RNG는 정확히 일치한다. 저장2step/Complete→새 실행2→6step, 부모22초 사용 후 자식38초 한도/실제26초를 검증했다.
+
+모두 Finished/Succeeded/ReleaseVerified. baseline57,000+save44,000+restore52,000=153,000GPU-ms/μC, available847,000μC·held/provisional0·GPU/CPU/RAM 예약0이다. 보고 ACK14/6/10건·producer철회2개씩/로컬token삭제·계보 API/CLI를 검증했다. collector 프로세스 재시작은 실측했으며 API 중단/ACK 직후 강제 종료 주입은 이번에 추가 수행하지 않았다.
+
+기록52객체가 독립GET404이고 해당 Longhorn volume/engine/replica도 없다. SA401/파일삭제·기존controller4개 UID/Available1·PostgreSQL23개 정지를 확인했다. 이 scope와 새DB는 완료 이력이며 재사용하지 않는다. 기존22DB는 시작/migrate하지 않았고 별도 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`도 그대로다. 원본 `.local/serving-v057`, wheel `.local/wheels-v057`.
+
+관련 고유139시험(신규18) 최종 통과, 전체1,967개 수집(전체 재실행 아님). ruff/format351파일·제품mypy221소스/새도구2개·6wheel266자료·고정45파일·기존OpenAPI/schema034를 검증했다. 제품 변경은 명시 capability 표시를 `experimental-template-v3-rank-pvc-tested`로 올린 것뿐이다. 범용 실행·추론·독립 반환 gate는 유지한다. 실제 실행 후 종료/정리 오류 보존을 보강하고3개 모의 실패경로 시험을 통과했다. 추가GPU 실행0, 원격CI 결과는 아니다.
+
+## 다음 큰 구현 묶음
+
+1. **C-OBS-01/02 관측 원본·session·중앙 ACK**: [M-04 계약](observation-ingest-contract.md)부터 이어간다. 등록/session/raw/receipt repository와 원자 head·UNIQUE, source 전용 서명 API/client와 내구 outbox, 응답 유실 receipt 조회·사용자 API/CLI 조사 조회를 묶는다. 실제 임시 PostgreSQL 동시 중복/rollback·source/epoch/node/boot·서명/domain·tenant권한과 기존 quota/Credit 불변이 완료 기준이다. 기존NRI transport/고정 wire는 보존하며 node authority를 설치하지 않는다.
+2. **독립 group recovery·terminal 로그 보존**: journal 소실·node 전원/network partition·독립 물리 반환은 미수용이다. 이번 실제 성공을 독립 fencing 보장으로 확대하지 않는다. 사라진 v0.55 종료 로그는 추측으로 복구하지 않는다.
+3. **추론·운영**: 실제GPU 추론/OIDC/HA·운영ETA 수용은 남아 있다. Longhorn RWO 시험으로 추론용 image filesystem 공간 문제가 해결됐다고 판단하지 않는다. 모델 실행 전 해당 공간을 다시 측정한다.
+
+사용자가 큰 구현→시험 묶음의 자율 진행을 요청했다. 승인된 범위를 반복 질문하지 않는다. 새로운 host/NRI/runtime 변경·기존PVC/cache 정리는 이번 시험에 포함하지 않았다.
+
+---
+
+# v0.56 이력 — Volcano checkpoint·보고·복원 제품 연결
 
 2026-09-19 KST, 기반 `775ae6a`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약](volcano-checkpoint-contract.md) → [실제 시험 검토](volcano-checkpoint-live-review.md) → [증거 JSON](../evidence/volcano-checkpoint-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

@@ -73,7 +73,7 @@ CAPABILITIES = {
     "pod_report_delivery": "experimental-ddp-template-v2-pod-log-tested",
     "checkpoint_restore": "experimental-ddp-template-v3-rank-pvc-tested",
     "checkpoint_reporting": "experimental-ddp-template-v5-clusterip-tested",
-    "volcano_checkpoint_reporting": "experimental-template-v3-offline-tested",
+    "volcano_checkpoint_reporting": "experimental-template-v3-rank-pvc-tested",
     "lineage_query": True,
     "collector_retirement": "experimental-fixed-pod-v1",
     "progress_query": True,

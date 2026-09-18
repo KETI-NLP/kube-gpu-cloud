@@ -1,0 +1,764 @@
+{
+  "version": "v0.57",
+  "date_kst": "2026-09-19",
+  "base_commit": "af66557",
+  "ticket": "T-VOL-02c",
+  "status": "AcceptedWithinFixedTwoRankProfile",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+  "run_tag": "5619a012ab",
+  "namespace": "gpu-platform-dev-p-voltrain-5619a012ab",
+  "cpu_probes": [
+    {
+      "rank": 0,
+      "mode": "write",
+      "job_uid": "15a09cc2-78a0-4246-9c2e-d2a6f0a2b020",
+      "pod_uid": "b48ec3b7-408c-42f1-8b46-88d09094436c",
+      "node": "workstation1",
+      "receipt": {
+        "tag": "5619a012ab",
+        "rank": 0,
+        "mode": "write",
+        "sha256": "491b514fc548d088ab7490a9cbb43859d567fbd6f776b1bd732fd0a7a1b6a829",
+        "bytes": 33
+      },
+      "cleanup_verified": true
+    },
+    {
+      "rank": 0,
+      "mode": "read",
+      "job_uid": "0d864ef9-dafb-4b84-aea3-ca83807f9167",
+      "pod_uid": "9da95cbe-f88a-479d-b740-89195b8c9357",
+      "node": "workstation1",
+      "receipt": {
+        "tag": "5619a012ab",
+        "rank": 0,
+        "mode": "read",
+        "sha256": "491b514fc548d088ab7490a9cbb43859d567fbd6f776b1bd732fd0a7a1b6a829",
+        "bytes": 33
+      },
+      "cleanup_verified": true
+    },
+    {
+      "rank": 1,
+      "mode": "write",
+      "job_uid": "e5f27076-3b36-469c-8d47-03f623afb6ac",
+      "pod_uid": "04b6ebef-86c4-471a-9c1c-563e94cee4f9",
+      "node": "spark-6bd6",
+      "receipt": {
+        "tag": "5619a012ab",
+        "rank": 1,
+        "mode": "write",
+        "sha256": "af0de9f85e76a4d7359331813dc4a9c451b08b8064e27dc4af5b3afe79123e2e",
+        "bytes": 33
+      },
+      "cleanup_verified": true
+    },
+    {
+      "rank": 1,
+      "mode": "read",
+      "job_uid": "6b6014b1-5b95-4650-91a7-52afac335002",
+      "pod_uid": "66ead089-81fa-4590-b5f5-0db8517bbdfc",
+      "node": "spark-6bd6",
+      "receipt": {
+        "tag": "5619a012ab",
+        "rank": 1,
+        "mode": "read",
+        "sha256": "af0de9f85e76a4d7359331813dc4a9c451b08b8064e27dc4af5b3afe79123e2e",
+        "bytes": 33
+      },
+      "cleanup_verified": true
+    }
+  ],
+  "stages": [
+    {
+      "stage": "baseline",
+      "workload_id": "fba18bd5-3a1d-4795-b5dc-32742cd78e35",
+      "attempt_id": "d6d402dd-7c59-4357-9876-3b6137ff8f88",
+      "phase": "Finished",
+      "outcome": "Succeeded",
+      "release_state": "ReleaseVerified",
+      "limit_ms": 60000,
+      "time": {
+        "consumed_ms": 29000,
+        "remaining_ms": 31000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "allocation_summary": {
+        "gpu_ms_sum": 57000,
+        "elapsed_union_ms": 29000
+      },
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "180000",
+        "finalized_microcredits": "57000"
+      },
+      "report_count": 14,
+      "revoked_producers": 2,
+      "producer_tokens_removed": true,
+      "collector_snapshots": 11,
+      "checkpoint_state": null,
+      "training_versions": {
+        "torch": "2.9.0a0+50eac811a6.nv25.09",
+        "cuda": "13.0"
+      },
+      "final_weights": [
+        [
+          -0.43378475308418274,
+          -0.43378475308418274
+        ],
+        [
+          -0.43378475308418274,
+          -0.43378475308418274
+        ]
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0,
+        "owned_services": 0,
+        "podgroups": 0
+      },
+      "raw_path": ".local/serving-v057/live/baseline-result.json",
+      "sha256": "b9b0362b543f8787030a5e239bd2cd7eb4324531f2e856729b20b04f8a79575e"
+    },
+    {
+      "stage": "save",
+      "workload_id": "934ccd82-184e-49db-a18c-df190652f3e5",
+      "attempt_id": "4826501d-3099-421a-977b-b48aafaf46df",
+      "phase": "Finished",
+      "outcome": "Succeeded",
+      "release_state": "ReleaseVerified",
+      "limit_ms": 60000,
+      "time": {
+        "consumed_ms": 22000,
+        "remaining_ms": 38000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "allocation_summary": {
+        "gpu_ms_sum": 44000,
+        "elapsed_union_ms": 22000
+      },
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "180000",
+        "finalized_microcredits": "44000"
+      },
+      "report_count": 6,
+      "revoked_producers": 2,
+      "producer_tokens_removed": true,
+      "collector_snapshots": 16,
+      "checkpoint_state": "Complete",
+      "training_versions": {
+        "torch": "2.9.0a0+50eac811a6.nv25.09",
+        "cuda": "13.0"
+      },
+      "final_weights": [
+        [
+          3.9769937992095947,
+          3.9769937992095947
+        ],
+        [
+          3.9769937992095947,
+          3.9769937992095947
+        ]
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0,
+        "owned_services": 0,
+        "podgroups": 0
+      },
+      "raw_path": ".local/serving-v057/live/save-result.json",
+      "sha256": "e659ac19e549828ab7ab0b64c8e7ba0fe290ffd748b6db873eded2f4d7a48de7"
+    },
+    {
+      "stage": "restore",
+      "workload_id": "7deff855-dc94-494a-be5a-f183827d3f0e",
+      "attempt_id": "8d4e4105-7de6-49c5-af1a-4dd978565f91",
+      "phase": "Finished",
+      "outcome": "Succeeded",
+      "release_state": "ReleaseVerified",
+      "limit_ms": 38000,
+      "time": {
+        "consumed_ms": 26000,
+        "remaining_ms": 12000,
+        "overrun_ms": 0,
+        "provisional": false
+      },
+      "allocation_summary": {
+        "gpu_ms_sum": 52000,
+        "elapsed_union_ms": 26000
+      },
+      "hold": {
+        "state": "Released",
+        "initial_microcredits": "136000",
+        "finalized_microcredits": "52000"
+      },
+      "report_count": 10,
+      "revoked_producers": 2,
+      "producer_tokens_removed": true,
+      "collector_snapshots": 17,
+      "checkpoint_state": null,
+      "training_versions": {
+        "torch": "2.9.0a0+50eac811a6.nv25.09",
+        "cuda": "13.0"
+      },
+      "final_weights": [
+        [
+          -0.43378475308418274,
+          -0.43378475308418274
+        ],
+        [
+          -0.43378475308418274,
+          -0.43378475308418274
+        ]
+      ],
+      "cleanup": {
+        "jobs": 0,
+        "pods": 0,
+        "owned_services": 0,
+        "podgroups": 0
+      },
+      "raw_path": ".local/serving-v057/live/restore-result.json",
+      "sha256": "935d7e778e52b35e446a190c307226a9ac822d3a29baa5557c0f8b4836b96fb5"
+    }
+  ],
+  "comparison": {
+    "source_workload": "934ccd82-184e-49db-a18c-df190652f3e5",
+    "source_attempt": "4826501d-3099-421a-977b-b48aafaf46df",
+    "resumed_workload": "7deff855-dc94-494a-be5a-f183827d3f0e",
+    "resumed_attempt": "8d4e4105-7de6-49c5-af1a-4dd978565f91",
+    "baseline_steps": 6,
+    "saved_step": 2,
+    "restored_start_step": 2,
+    "ranks_verified": 2,
+    "rng_draws_exact": true,
+    "model_optimizer_scheduler_tolerance": 1e-06,
+    "source_consumed_ms": 22000,
+    "resumed_limit_ms": 38000,
+    "finished_at": "2026-09-18T17:30:50.550885+00:00"
+  },
+  "balance": {
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "scope": "project",
+    "account_id": "93879471-a7e8-41c0-af56-3ce1c1c20a1c",
+    "revision": 1,
+    "period_start": "2026-09-01T00:00:00Z",
+    "period_end": "2026-10-01T00:00:00Z",
+    "granted_microcredits": "1000000",
+    "charged_microcredits": "153000",
+    "unreserved_net_microcredits": "847000",
+    "available_microcredits": "847000",
+    "held_microcredits": "0",
+    "provisional_microcredits": "0",
+    "exposure_blocked": false,
+    "exposure_as_of": null,
+    "debt_microcredits": "0",
+    "prior_debt_microcredits": "0",
+    "unpriced_segments": 0,
+    "open_intervals": 0,
+    "enforced": true,
+    "as_of": "2026-09-19T02:30:50.727315+09:00"
+  },
+  "usage": {
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "settled_gpu_ms": "153000",
+    "provisional_gpu_ms": "0",
+    "reserved_gpu_units": 0,
+    "execution_mode": "kubernetes-ddp-volcano-experimental",
+    "evidence": "kubernetes_api_observation",
+    "allocation_supported": true,
+    "settled_cpu_millicore_ms": "306000000",
+    "provisional_cpu_millicore_ms": "0",
+    "settled_memory_byte_ms": "657129996288000",
+    "provisional_memory_byte_ms": "0",
+    "reserved_cpu_millicores": 0,
+    "reserved_memory_bytes": "0",
+    "billing_timezone": "UTC"
+  },
+  "storage_permission_checks": [
+    {
+      "path": "/api/v1/persistentvolumes/pvc-774af4a8-f5b5-401e-ba56-7263ea7a9b0e",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/persistentvolumes/pvc-4e658e54-ff02-42d5-896b-279dd5892f84",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/persistentvolumeclaims/checkpoint-r0",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/persistentvolumeclaims/checkpoint-r1",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/persistentvolumes",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/persistentvolumes/unowned",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/persistentvolumeclaims",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/persistentvolumeclaims/unowned",
+      "status": 403
+    }
+  ],
+  "readback": {
+    "observed_at": "2026-09-18T17:31:53.315074+00:00",
+    "objects": [
+      {
+        "kind": "Namespace",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab",
+        "uid": "40e0e672-336f-4ea3-8c54-3ba7769da736",
+        "status": 404
+      },
+      {
+        "kind": "ResourceQuota",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/resourcequotas/gpu-smoke",
+        "uid": "2c4f93ff-66b3-4607-b684-ba9f97aa73a5",
+        "status": 404
+      },
+      {
+        "kind": "LimitRange",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/limitranges/gpu-smoke",
+        "uid": "b02ff86a-bcc1-4920-a3f7-2d4b89e5a859",
+        "status": 404
+      },
+      {
+        "kind": "NetworkPolicy",
+        "path": "/apis/networking.k8s.io/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/networkpolicies/default-deny",
+        "uid": "9e3b4d08-200a-4b81-bee6-e909f7b31e48",
+        "status": 404
+      },
+      {
+        "kind": "ServiceAccount",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/serviceaccounts/agent-execution",
+        "uid": "b2f6c6c2-ce36-49d5-8070-0be44e718b05",
+        "status": 404
+      },
+      {
+        "kind": "ServiceAccount",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/serviceaccounts/workload",
+        "uid": "64e4ec8a-a1a8-4d18-a530-0843a334dc71",
+        "status": 404
+      },
+      {
+        "kind": "Role",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/roles/gpu-jobs",
+        "uid": "eff8e595-108c-4d28-8a83-e6b10c5ba618",
+        "status": 404
+      },
+      {
+        "kind": "RoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/rolebindings/gpu-jobs",
+        "uid": "358051dc-b173-4dce-b371-2c24ad19e859",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-voltrain-id-5619a012ab",
+        "uid": "5022dc18-6868-4984-9a2d-ec461105c232",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-voltrain-id-5619a012ab",
+        "uid": "ed3b628d-8f84-49ae-acff-39f07df7c5f1",
+        "status": 404
+      },
+      {
+        "kind": "Queue",
+        "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-voltrain-5619a012ab",
+        "uid": "78b501c0-c921-4c20-aad3-aee94e7474e7",
+        "status": 404
+      },
+      {
+        "kind": "Role",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/roles/volcano-training",
+        "uid": "5bbcdddd-3d2f-4df0-9a9a-3e2933c7d4f4",
+        "status": 404
+      },
+      {
+        "kind": "RoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/rolebindings/volcano-training",
+        "uid": "17957507-3803-4fbf-bd14-38dadd426270",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gpu-platform-volcano-gpu-platform-dev-p-voltrain-5619a012ab",
+        "uid": "b56674d2-6bb5-4b35-a328-5da8e3c8defe",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gpu-platform-volcano-gpu-platform-dev-p-voltrain-5619a012ab",
+        "uid": "9c868d5d-4637-4ed1-af33-3b73127815ff",
+        "status": 404
+      },
+      {
+        "kind": "StorageClass",
+        "path": "/apis/storage.k8s.io/v1/storageclasses/gp-voltrain-cp-5619a012ab",
+        "uid": "25742b2f-ff96-48bd-be54-e4ef47675bba",
+        "status": 404
+      },
+      {
+        "kind": "PersistentVolumeClaim",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/persistentvolumeclaims/checkpoint-r0",
+        "uid": "774af4a8-f5b5-401e-ba56-7263ea7a9b0e",
+        "status": 404
+      },
+      {
+        "kind": "PersistentVolumeClaim",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/persistentvolumeclaims/checkpoint-r1",
+        "uid": "4e658e54-ff02-42d5-896b-279dd5892f84",
+        "status": 404
+      },
+      {
+        "kind": "Role",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/roles/gp-voltrain-cp-reader-5619a012ab",
+        "uid": "32ad3f97-53f8-4caf-ba58-db6dc5f424af",
+        "status": 404
+      },
+      {
+        "kind": "RoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/rolebindings/gp-voltrain-cp-reader-5619a012ab",
+        "uid": "fdc277e0-751c-418e-ad33-1e30f05c86e9",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-voltrain-cp-reader-5619a012ab",
+        "uid": "143cca8a-e792-4df2-87a4-6343429f55e7",
+        "status": 404
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-voltrain-cp-reader-5619a012ab",
+        "uid": "1363e9d4-556b-4349-af52-f63521559dd0",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/cp-probe-r0-write",
+        "uid": "15a09cc2-78a0-4246-9c2e-d2a6f0a2b020",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/cp-probe-r0-write-l25mm",
+        "uid": "b48ec3b7-408c-42f1-8b46-88d09094436c",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/cp-probe-r0-read",
+        "uid": "0d864ef9-dafb-4b84-aea3-ca83807f9167",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/cp-probe-r0-read-dksfk",
+        "uid": "9da95cbe-f88a-479d-b740-89195b8c9357",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/cp-probe-r1-write",
+        "uid": "e5f27076-3b36-469c-8d47-03f623afb6ac",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/cp-probe-r1-write-md5l9",
+        "uid": "04b6ebef-86c4-471a-9c1c-563e94cee4f9",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/cp-probe-r1-read",
+        "uid": "6b6014b1-5b95-4650-91a7-52afac335002",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/cp-probe-r1-read-2xp7k",
+        "uid": "66ead089-81fa-4590-b5f5-0db8517bbdfc",
+        "status": 404
+      },
+      {
+        "kind": "PersistentVolume",
+        "path": "/api/v1/persistentvolumes/pvc-774af4a8-f5b5-401e-ba56-7263ea7a9b0e",
+        "uid": "13eb3d98-286e-46a4-a672-20ce1430e563",
+        "status": 404
+      },
+      {
+        "kind": "LonghornVolume",
+        "path": "/apis/longhorn.io/v1beta2/namespaces/longhorn-system/volumes/pvc-774af4a8-f5b5-401e-ba56-7263ea7a9b0e",
+        "uid": "ab30a76d-7b41-4e91-aa59-b0565899b7ff",
+        "status": 404
+      },
+      {
+        "kind": "PersistentVolume",
+        "path": "/api/v1/persistentvolumes/pvc-4e658e54-ff02-42d5-896b-279dd5892f84",
+        "uid": "bad2e928-069e-4217-b5c2-15722531db3b",
+        "status": 404
+      },
+      {
+        "kind": "LonghornVolume",
+        "path": "/apis/longhorn.io/v1beta2/namespaces/longhorn-system/volumes/pvc-4e658e54-ff02-42d5-896b-279dd5892f84",
+        "uid": "1e4ce20b-b689-4f0d-baa3-74d0ec55a1c9",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/gp-4826501d-3099-421a-977b-b48aafaf46df-r0",
+        "uid": "e955de26-f00e-4f0a-acd6-af1d55012840",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/gp-4826501d-3099-421a-977b-b48aafaf46df-r1",
+        "uid": "77c3ef9c-2218-4ed2-a051-05e4d86b2d45",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/gp-4826501d-3099-421a-977b-b48aafaf46df-r0-5h2p2",
+        "uid": "abb2d79a-4950-43b4-9abd-89a7ba1bba94",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/gp-4826501d-3099-421a-977b-b48aafaf46df-r1-6j979",
+        "uid": "8ab7a4d3-bf35-4228-a4dd-c79305350d98",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/gp-8d4e4105-7de6-49c5-af1a-4dd978565f91-r0",
+        "uid": "2799ccf4-6e8d-45f2-99c7-071da551df3a",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/gp-8d4e4105-7de6-49c5-af1a-4dd978565f91-r1",
+        "uid": "66d785f0-d185-4056-83bc-665661a84536",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/gp-8d4e4105-7de6-49c5-af1a-4dd978565f91-r0-7d7pd",
+        "uid": "33bf6eca-1563-4470-9608-8162adf9e2cd",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/gp-8d4e4105-7de6-49c5-af1a-4dd978565f91-r1-mmsbb",
+        "uid": "b433c1ce-fb52-4569-8f1a-c61b628ff906",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/gp-d6d402dd-7c59-4357-9876-3b6137ff8f88-r0",
+        "uid": "879cf060-f244-465e-82d6-c0430a672992",
+        "status": 404
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/jobs/gp-d6d402dd-7c59-4357-9876-3b6137ff8f88-r1",
+        "uid": "a8947342-e7c8-4e31-94f9-1313210253e8",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/gp-d6d402dd-7c59-4357-9876-3b6137ff8f88-r0-ltmd4",
+        "uid": "f22b97b8-7ac0-4ba6-9cb9-abb7b7185f31",
+        "status": 404
+      },
+      {
+        "kind": "Pod",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/pods/gp-d6d402dd-7c59-4357-9876-3b6137ff8f88-r1-9mlpl",
+        "uid": "06d2753a-f5d0-4ed3-accb-7660b0cd9092",
+        "status": 404
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/services/gp-d6d402dd-7c59-4357-9876-3b6137ff8f88-rdzv",
+        "uid": "76b27b2d-3b17-4e16-a754-9ae0ffbdd897",
+        "status": 404
+      },
+      {
+        "kind": "PodGroup",
+        "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/podgroups/gp-d6d402dd-7c59-4357-9876-3b6137ff8f88",
+        "uid": "ddf164fc-1a02-426d-8703-2f2336907f6c",
+        "status": 404
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/services/gp-4826501d-3099-421a-977b-b48aafaf46df-rdzv",
+        "uid": "003ba3ba-89a2-4a91-a8b2-a3f6e16935b4",
+        "status": 404
+      },
+      {
+        "kind": "PodGroup",
+        "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/podgroups/gp-4826501d-3099-421a-977b-b48aafaf46df",
+        "uid": "45006263-8919-474d-b38c-fcc4450b9209",
+        "status": 404
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/services/gp-8d4e4105-7de6-49c5-af1a-4dd978565f91-rdzv",
+        "uid": "573411d7-36bf-499a-be51-a84f2a1d6669",
+        "status": 404
+      },
+      {
+        "kind": "PodGroup",
+        "path": "/apis/scheduling.volcano.sh/v1beta1/namespaces/gpu-platform-dev-p-voltrain-5619a012ab/podgroups/gp-8d4e4105-7de6-49c5-af1a-4dd978565f91",
+        "uid": "f9ea04aa-1cd3-4f25-815d-fff749bc3fdc",
+        "status": 404
+      }
+    ],
+    "controllers": [
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "available": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "available": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "available": 1
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "available": 1
+      }
+    ],
+    "longhorn_remaining": {
+      "volumes": [],
+      "engines": [],
+      "replicas": []
+    },
+    "databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "revoked_sa_status": 401,
+    "token_file_exists": false,
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1"
+  },
+  "tests": {
+    "unique_passed": 139,
+    "new_tests": 18,
+    "total_collected": 1967,
+    "full_suite_executed": false,
+    "runs": [
+      {
+        "path": ".local/serving-v057/regression-final.xml",
+        "tests": 101,
+        "seconds": 1.74,
+        "sha256": "9c06a1159d7608e44f2dc38d3fdabf3e1ea14774e620ab47fb3662bf58de8e14"
+      },
+      {
+        "path": ".local/serving-v057/product-regression.xml",
+        "tests": 37,
+        "seconds": 85.575,
+        "sha256": "3d4b3c4a66571c69368fd7441d4b6bd5b9ce87a4f2aff85a1cf6f8a199f365e6"
+      },
+      {
+        "path": ".local/serving-v057/api.xml",
+        "tests": 1,
+        "seconds": 2.881,
+        "sha256": "90d5d17d447d42dafd896784a4aaf79d7b5f45827f89bbf69515bbf584b76398"
+      }
+    ]
+  },
+  "quality": {
+    "ruff": "passed",
+    "format_files": 351,
+    "product_mypy_sources": 221,
+    "tool_mypy_sources": 2,
+    "tool_mypy_import_mode": "silent (existing imported tools not included)",
+    "openapi": "unchanged/current",
+    "schema": 34,
+    "immutable_files_verified": 45,
+    "wheels": {
+      "wheel_sha256": {
+        "gpu_platform_client-0.1.0-py3-none-any.whl": "1433951989bcfb264bb810da36d03c13c63dfe56d988e682abd7ccda135de82e",
+        "gpu_platform_server-0.1.0-py3-none-any.whl": "adcb9ce21651b6d818b8b1a09bc77bd05def30d75c0e6e78b2e0991355c11d45",
+        "gpu_platform_agent-0.1.0-py3-none-any.whl": "d7149a48d2fed1e134d272962b130e64a8dbd8951a5aa4b2ef80ec6e3891b98f",
+        "gpu_platform_evidence-0.1.0-py3-none-any.whl": "2506cdc9dcb00cb2df60f4680e4aa5feafadf7b5cb1d5ae8be0451aa19c6aed2",
+        "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "gpu_platform_cli-0.1.0-py3-none-any.whl": "b7c2f3ac873c7cc51b8fe01982ea95134e006c332ac54051fbfaa4485a3ac331"
+      },
+      "packaged_source_files": 266
+    },
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1309
+    }
+  },
+  "effects": {
+    "cpu_jobs": 4,
+    "cpu_gpus": 0,
+    "gpu_attempts": 3,
+    "gpu_rank_jobs": 6,
+    "concurrent_gpus_max": 2,
+    "new_pvcs": 2,
+    "pvc_logical_bytes_each": 1073741824,
+    "old_databases_started_or_migrated": 0,
+    "host_package_or_runtime_changes": 0,
+    "unknown_workload_untouched": "be7a9e87-a61e-49ae-a622-d96917cd53a2"
+  },
+  "limitations": [
+    "Fixed Volcano template v3 on workstation1 and spark-6bd6 only; not generic training or storage HA acceptance",
+    "Collector processes restart and ACK/revocation verified; no new live API outage/crash-after-commit injection in this run",
+    "Physical independent release/fencing, journal loss, node power/network partition and C-OBS remain incomplete",
+    "GPU inference and production OIDC/HA/ETA acceptance remain incomplete"
+  ],
+  "execution_notes": [
+    "First bounded live run succeeded without extra GPU attempts or incident DB reopening.",
+    "After successful live cleanup, added explicit process-stop/cleanup exception preservation; all3 failure-path unit cases passed.",
+    "Capability marker changed to experimental-template-v3-rank-pvc-tested; general execution gates remain false.",
+    "Initial traceability check caught a duplicate bare NFR-01 row label; qualified the new evidence row, preserving original268 requirement IDs."
+  ],
+  "raw_directory": ".local/serving-v057"
+}

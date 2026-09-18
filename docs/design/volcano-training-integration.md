@@ -1,5 +1,7 @@
 # Volcano의 학습·추론 공통 역할과 학습 통합 후속
 
+v0.57 현재: Volcano 학습의 실제 정상/취소·장애/재시작 수용에 이어 [checkpoint 저장·보고·새 실행 복원](volcano-checkpoint-live-validation.md)도 두 GPU에서 통과했다. 학습·추론 모두 Volcano를 사용하며, 실제 GPU 추론과 독립물리반환·범용 학습은 남는다. 아래 이전 단계의 미구현/미수용 표기는 해당 시점의 이력이다.
+
 v0.52 추가: [실제 학습 agent/GPU 수용](volcano-agent-live-validation.md)에서 전용 SA·API/CLI/worker·고정2GPU 정상 학습과 실행 중 취소·내부 Credit을 통과했다. 최초 미배치 실패는 hold/자원을 보존한다. T-VOL-03의 rank 장애·응답 유실·복구/restore 및 독립 반환은 후속이다.
 
 v0.51 추가: [학습 rank Job CPU 수용](volcano-training-cpu-validation.md)에서 실제 gang 대기/해제·완료·Pending 취소·rank1 손실·정리를 통과했다. T-VOL-03은 **CPU scheduler 부분 수용**이며 제품 agent→GPU DDP·checkpoint/report/회계는 남는다. 아래 표와 티켓 설명은 v0.48 당시 기준이다.

@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.56
+# 공용 GPU 플랫폼 상세 설계 — v0.57
+
+현재 단계: [Volcano 실제 저장·복원 수용](volcano-checkpoint-live-validation.md) · [진행 상태](status.md) · [증거JSON](../evidence/volcano-checkpoint-live-2026-09-19.json). T-VOL-02c를 완료했고 다음은 [C-OBS-01/02](observation-ingest-contract.md)다. 아래 “현재/최신” 표기는 해당 버전의 이력이다.
 
 현재 단계: [Volcano checkpoint·보고·복원 계약](volcano-checkpoint-contract.md) · [다음 실제 볼륨/GPU 시험 검토](volcano-checkpoint-live-review.md) · [진행 상태](status.md) · [검증 JSON](../evidence/volcano-checkpoint-2026-09-19.json). T-VOL-02b 제품 연결·격리 통합 시험을 완료했으며 실제 Volcano checkpoint 수용은 T-VOL-02c로 남긴다. 아래 이전 버전의 “최신” 표기는 해당 시점의 이력이다.
 

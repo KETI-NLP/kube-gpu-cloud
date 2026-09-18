@@ -1,5 +1,7 @@
 # Volcano 학습 checkpoint·보고·복원 계약 — v0.56
 
+v0.57 후속: [실제 저장소·GPU 수용](volcano-checkpoint-live-validation.md)을 완료했다. API의 명시 profile 표시는 `experimental-template-v3-rank-pvc-tested`다. 아래 v0.56의 미실행/오프라인 표기는 당시 이력이며, 범용 학습·독립 물리 반환 gate는 계속 닫혀 있다.
+
 2026-09-19 KST, 기반 `775ae6a`. T-VOL-02b의 제품 경로와 격리 통합 시험을 구현했다. **이번에는 Volcano checkpoint의 실제 GPU/볼륨 수용 시험을 실행하지 않았다.** 기존 [DDP checkpoint](checkpoint-restore-contract.md)·[보고 계약](checkpoint-reporting-contract.md)의 파일·보고 형식을 재사용한다. [실제 시험 검토](volcano-checkpoint-live-review.md), [인계](status.md)를 함께 읽는다.
 
 ## 선택·권한·호환성
