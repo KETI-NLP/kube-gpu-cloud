@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.27
+# 전체 개발·테스트 진행 현황 — v0.28
 
 2026-09-18. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원과 실제 보고·수집기 장애 복구를 v5 한 여정으로 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -15,13 +15,19 @@
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합; v0.23 만료/격리·backlog 보존·수동 GC | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
-| 사용자 kubeconfig | v0.27 AccessLease metadata 요청/승인/거절/갱신/회수·이력 API/CLI·pin·만료/권한 revision 검증 | 실제 gateway/issuer·제한 kubeconfig/exec auth·OIDC·객체 필터/회수 SLO | lease 관리 부분 구현·발급 미구현 |
+| 사용자 kubeconfig | v0.27 lease 관리; v0.28 개발용 단기 발급·probe gate·키/epoch 회전·API/CLI·현재 권한 검사 | 실제 gateway/issuer·제한 kubeconfig/exec auth·OIDC·객체 필터/회수 SLO | 개발용 probe 발급 구현·Kubernetes 발급 미구현 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
 | 선택 웹 UI | API를 원본으로 유지하는 설계 | 핵심 API 안정 후 구현, UI 제거 상태의 기능 동등 시험 | 미구현·핵심 실행의 선행 아님 |
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## v0.27 현재 판정
+## v0.28 현재 판정
+
+[개발용 발급자 계약](access-issuer-contract.md)에 따라 별도32byte 키·외부 epoch와 DB 활성화를 묶어 최대60초 credential을 발급한다. 전용 probe는 현재 승인·membership/principal/agent/승인자 revision·발급 세대·대상 pin을 검사한다. 과거 GET projection이나 MAC만으로 접근을 허가하지 않는다. 회전 이전 프로세스·미등록/위조/만료 token·DB 장애를 거절하며 CLI는 token을 출력하지 않는다.
+
+현재 audience는 개발용 probe 전용이고 cluster_access=false다. Kubernetes 객체 provider/권한 필터·Active provisioning·kubeconfig/ExecCredential·watch/log는 아직 없다. DB restore 시 새 외부 epoch와 이전 프로세스 중지가 필요하며 DB+설정 동시 rollback을 자동 탐지하는 외부 anchor는 미구현이다. 이번 실제 cluster/GPU 호출은0이며 최종 시험 수치는 [개발 증거](development-evidence.md)를 따른다.
+
+## v0.27 당시 판정
 
 [AccessLease 계약](access-lease-contract.md)의 관리 기능을 schema022와 별도 Identity application/port/adapter/API/CLI로 구현했다. 소유자의 membership·principal과 agent 대상 pin/revision, 승인자의 현재 관리 권한을 확인하며 disable→restore 후에도 이전 승인이 부활하지 않는다. DB 시각으로 즉시 만료를 표시하고 갱신은 승인을 제거한다. 승인된 metadata는 Active나 발급된 credential이 아니다.
 

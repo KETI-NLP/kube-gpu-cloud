@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 22
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 23
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -119,7 +119,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
 
 
-@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20, 21])
+@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20, 21, 22])
 def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, source_schema):
     name = "report_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -202,6 +202,25 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
                 inventory_before["inventory_attempt_links"] = c.execute(
                     "SELECT * FROM control.inventory_attempt_links"
                 ).fetchall()
+            if source_schema >= 22:
+                lease_id = uuid4()
+                c.execute(
+                    "INSERT INTO control.access_leases(id,tenant_id,project_id,principal_id,agent_id,"
+                    "source_id,cluster_uid,namespace,namespace_uid,principal_revision,membership_revision,"
+                    "agent_revision,profile,requested_ttl_seconds,expires_at,max_expires_at,reason) "
+                    "SELECT %s,%s,%s,%s,a.id,a.source_id,a.cluster_uid,a.namespace,s.namespace_uid,"
+                    "1,1,a.revision,'workload-observer',600,clock_timestamp()+interval '600 seconds',"
+                    "clock_timestamp()+interval '24 hours','preserved request' "
+                    "FROM control.agents a JOIN control.inventory_scopes s ON s.agent_id=a.id",
+                    (lease_id, TENANT, PROJECT, ALICE),
+                )
+                c.execute(
+                    "INSERT INTO control.access_lease_events(lease_id,revision,actor_id,kind,body) "
+                    "VALUES (%s,1,%s,'Requested','{\"preserved\":true}')",
+                    (lease_id, ALICE),
+                )
+                for table in ("access_leases", "access_lease_events"):
+                    inventory_before[table] = c.execute(f"SELECT * FROM control.{table}").fetchall()
         migrate(dsn)
         migrate(dsn)
         with psycopg.connect(dsn) as c:
@@ -226,8 +245,12 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
             assert c.execute("SELECT count(*) FROM control.inventory_attempt_links").fetchone() == (
                 1 if source_schema >= 21 else 0,
             )
-            assert c.execute("SELECT count(*) FROM control.access_leases").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (22,)
+            assert c.execute("SELECT count(*) FROM control.access_leases").fetchone() == (
+                1 if source_schema >= 22 else 0,
+            )
+            assert c.execute("SELECT count(*) FROM control.access_credentials").fetchone() == (0,)
+            assert c.execute("SELECT count(*) FROM control.access_issuers").fetchone() == (0,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (23,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

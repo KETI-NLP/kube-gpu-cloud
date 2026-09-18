@@ -739,7 +739,22 @@ def test_managed_ddp_quarantine_and_review_preserve_live_credit(h, ddp, submit):
         lease = lease_create(h, m).json()
         approved = lease_change(h, lease, "approve").json()
         assert approved["state"] == "Approved"
+        from secrets import token_bytes
+
+        from gpu_platform.adapters.access_signer import AUDIENCE, LocalAccessSigner
+        from gpu_platform.application.access_credentials import AccessCredentialService
+        from gpu_platform.domain.models import Problem
+
+        signer = LocalAccessSigner(uuid4(), uuid4(), token_bytes(32))
+        issuer = AccessCredentialService(h.db.uow, signer)
+        issuer.activate(h.operator, 0, "DDP accounting isolation", "issuer-ddp")
+        issued = issuer.issue(h.token, UUID(approved["id"]), AUDIENCE)
+        assert (
+            str(issuer.authorize(issued["token"], lambda grant: grant.lease_id)) == approved["id"]
+        )
         revoked = lease_change(h, approved, "revoke").json()
+        with pytest.raises(Problem):
+            issuer.authorize(issued["token"], lambda _: pytest.fail("revoked consumer reached"))
         assert revoked["state"] == "Revoked"
         assert unchanged(h) == before
         assert show(h, m).json() == before_scope

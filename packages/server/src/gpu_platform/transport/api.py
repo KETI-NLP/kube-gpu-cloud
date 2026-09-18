@@ -16,6 +16,7 @@ from gpu_platform.application.credits import CreditService
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.profiles import PROFILES
+from gpu_platform.transport.access_credentials import register_access_credentials
 from gpu_platform.transport.access_leases import register_access_leases
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
@@ -111,7 +112,9 @@ class BodyLimit:
         return await self.app(scope, replay, send)
 
 
-def create_app(service: Service, run, cursor_secret: str, profile: str = "local") -> FastAPI:
+def create_app(
+    service: Service, run, cursor_secret: str, profile: str = "local", access_signer=None
+) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
             "Only explicit local-development profile is implemented; cursor key >=32 required"
@@ -243,6 +246,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
         enabled = run(lambda: CreditService(service.uow).mode(token(authorization)))["enabled"]
         return {
             **CAPABILITIES,
+            "access_credential_issuer": "experimental-local-probe-v1" if access_signer else False,
             "credit_budget": enabled,
             "period_budget": enabled,
             "credit_admission_supported": True,
@@ -385,6 +389,7 @@ def create_app(service: Service, run, cursor_secret: str, profile: str = "local"
     register_investigations(app, service, run, token, key)
     register_inventory(app, service, run, token, key)
     register_access_leases(app, service, run, token, key)
+    register_access_credentials(app, service, run, token, key, access_signer)
     register_agents(app, service, run, token, key)
     register_credits(app, service, run, token, key, encode_cursor, decode_cursor, validate_spec)
     return app

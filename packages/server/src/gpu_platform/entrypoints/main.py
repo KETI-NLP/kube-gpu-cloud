@@ -5,6 +5,7 @@ from pathlib import Path
 
 import uvicorn
 
+from gpu_platform.adapters.access_signer import LocalAccessSigner
 from gpu_platform.adapters.agent_runtime import RoutedRuntime
 from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
@@ -14,11 +15,18 @@ from gpu_platform.application.worker import Worker
 from gpu_platform.transport.api import create_app
 
 
-def build(config):
+def build(config, enable_access_issuer=True):
     if config.get("profile") != "local":
         raise RuntimeError("Production authentication and runtime are not implemented")
+    signer = (
+        LocalAccessSigner.load(config["access_issuer"])
+        if enable_access_issuer and config.get("access_issuer")
+        else None
+    )
     db = Database(config["database_url"])
-    app = create_app(Service(db.uow), db.run, config["cursor_secret"], config["profile"])
+    app = create_app(
+        Service(db.uow), db.run, config["cursor_secret"], config["profile"], access_signer=signer
+    )
     return db, app
 
 
@@ -39,7 +47,7 @@ def main():
             "Local schema and identities ready. Credential files are in " + str(args.config.parent)
         )
         return
-    db, app = build(config)
+    db, app = build(config, enable_access_issuer=args.command == "api")
     try:
         if args.command == "api":
             uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)

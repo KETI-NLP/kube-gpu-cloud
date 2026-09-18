@@ -94,7 +94,7 @@ def test_complete_metadata_lifecycle_replay_and_no_credentials(h, managed):
     assert len(query(h, "SELECT * FROM control.audit WHERE action LIKE 'access.%%'")) == 5
     assert unchanged(h) == before
     assert h.client.get("/api/v1/capabilities", headers=h.headers).json()["cluster_access"] is False
-    for suffix in ("credential", "kubeconfig"):
+    for suffix in ("kubeconfig",):
         assert (
             h.client.post(PATH + f"/{row['id']}:{suffix}", json={}, headers=h.headers).status_code
             == 405

@@ -1,6 +1,24 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.27. 기반4a34fa3. [현재 AccessLease 계약](access-lease-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+2026-09-18 / v0.28. 기반7f234d9. [발급자 계약](access-issuer-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.28 개발용 단기 발급자·현재 권한 gate
+
+R-07b1의 local issuer와 별도 current-authority port를 schema023·application/adapter/HTTP/client/CLI로 구현했다. tenant/issuer 현재 binding·사용 epoch·token_hash만 기록하며 단기 token 원문은 DB/감사/멱등 cache에 없다. config의 외부32byte 키·epoch와 명시적인 admin 활성화를 요구한다. 서명 키는 API만 읽고 worker/openapi는 읽지 않는다.
+
+MAC/domain 검증만으로 허가하지 않고 DB 발급 기록·60초 TTL/lease 기한·현재 lease revision/generation·principal/membership/agent/승인자 권한·대상 pin을 재검사한다. owner만 발급하며 admin 대리 발급은 거절한다. lease당60초/10건을 동시 요청에서도 지키며 감사 실패·DB 장애는 rollback/거절한다. 권한 확인 consumer와 회수는 tenant guard로 직렬화된다.
+
+새 외부 key/epoch와 DB binding이 불일치하면 발급/gate503이며 활성화 후 구 프로세스와 구 token을 막는다. 사용한 epoch 재활성화는409다. 현재 외부 epoch를 유지한 DB binding rollback을 시험했다. DB+설정/키 동시 rollback의 자동 감지·HA/외부 anchor·운영 전체 restore는 수용하지 않았다.
+
+관련86개가174.29초, 추가 인가/회수 동시성1개가3.77초, 최종 전체615개가991.44초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 credential 검사33개와 schema022→023 조합1개를 추가했다. 겹치는 검사는 합산하지 않는다. 실제 HTTP/CLI 재시작·epoch 교체·재활성화·회수, 실행 중 DDP fixture GPU2/180,000μC hold·잔액/원장/구간·scope 불변을 확인했다. ruff193파일/mypy139source/OpenAPI,6wheel/162source·SQL 일치,36고정파일/원본11hash/268요구 보존을 확인했다. 보존11DB는 pg_ctl status exit3이며 열거나 migrate하지 않았다.
+
+실제 loopback HTTP/CLI 여정에서 issuer 활성화→probe→서버 재시작→외부 epoch 변경→활성화 전503→재활성화→과거token401→새probe→lease 회수 후 거절을 확인했다. CLI stdout/stderr에 token 형식이 없고 검증된 grant만 출력된다. schema022의 기존 lease/event와 scope/조사 link/report/checkpoint가 있는 임시 DB를023으로 두 번 migrate하여 보존하고 issuer/credential 자동 생성0을 검사했다.
+
+기존 API path/schema는 의미상 유지하고 URI4개/operation4개/schema5개를 추가했다. 기존 credential 미지원 검사를 opt-in 비활성503 검사로 대체했다. 첫 관련70개도 통과했으며 이후 실제 HTTP/CLI·활성화 원자성·추가 발급 부정/TTL·회수 동시성 검사를 보강했다. 검사가 겹치는 실행 수를 합산하지 않는다.
+
+개발 호스트 san-Precision-5820-Tower/Python3.12.10을 확인했다. 임시 PostgreSQL·Kubernetes fixture·loopback API/CLI를 사용했으며 원격 cluster 호출/CPU·GPU Job/설치/새 영속 DB는0이다. 보존11DB는 status 조회만 했고 열거나 migrate하지 않았다. 기존 Unknown/열린 회계·실패producer와 원본268요구/11hash를 보존했다. 원시 자료는 `.local/access-issuer-v028`, 공유 요약은 [검증 JSON](../evidence/access-issuer-2026-09-18.json)이다.
+
+이 credential은 개발 probe audience 전용이다. Kubernetes 객체 provider·UID 소유권/필터·upstream 최소권한·Provisioning/Active·kubeconfig/ExecCredential·watch/log·OIDC·운영 TLS/키 관리와 restore gate는 남아 있다. cluster_access=false이며 실제 test cluster 접근 성공으로 표시하지 않는다.
 
 ## v0.27 AccessLease metadata lifecycle
 

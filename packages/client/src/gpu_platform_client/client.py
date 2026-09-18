@@ -453,3 +453,31 @@ class Client:
             json=values,
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
+
+    def access_issuer(self):
+        return self.request("GET", "/api/v1/access-issuer")
+
+    def activate_access_issuer(self, revision, reason, key):
+        return self.request(
+            "POST",
+            "/api/v1/access-issuer:activate",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def issue_access_credential(self, lease_id, audience="gpu-platform:access-probe:v1"):
+        return self.request(
+            "POST",
+            f"/api/v1/cluster-access-leases/{lease_id}:credential",
+            json={"audience": audience},
+        )
+
+    def probe_access(self, credential):
+        return self.request(
+            "GET", "/api/v1/access-probe", headers={"Authorization": "Bearer " + credential}
+        )
+
+    def probe_access_lease(self, lease_id):
+        # Never persist or print the issued bearer; only return the verified grant.
+        issued = self.issue_access_credential(lease_id)
+        return self.probe_access(issued["token"])

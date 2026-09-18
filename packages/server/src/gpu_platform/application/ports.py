@@ -12,6 +12,7 @@ from gpu_platform.modules.credits.ports import (
     CreditRepository,
 )
 from gpu_platform.modules.identity.access_ports import AccessLeaseRepository
+from gpu_platform.modules.identity.credential_ports import AccessCredentialRepository
 from gpu_platform.modules.identity.ports import IdentityRepository
 from gpu_platform.modules.inventory.ports import InventoryLinksRepository, InventoryRepository
 from gpu_platform.modules.investigations.ports import InvestigationRepository
@@ -26,6 +27,7 @@ class UnitOfWork(Protocol):
     checkpoints: CheckpointRepository
     identity: IdentityRepository
     access_leases: AccessLeaseRepository
+    access_credentials: AccessCredentialRepository
     workloads: WorkloadRepository
     operations: OperationsRepository
     accounting: AccountingRepository

@@ -10,6 +10,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
+from gpu_platform.adapters.postgres.access_credentials import AccessCredentials
 from gpu_platform.adapters.postgres.access_leases import AccessLeases
 from gpu_platform.adapters.postgres.accounting import Accounting
 from gpu_platform.adapters.postgres.agents import Agents
@@ -76,6 +77,7 @@ class PgUnitOfWork:
             raise
         self.identity = Identity(self.conn)
         self.access_leases = AccessLeases(self.conn)
+        self.access_credentials = AccessCredentials(self.conn)
         self.workloads = Workloads(self.conn)
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)

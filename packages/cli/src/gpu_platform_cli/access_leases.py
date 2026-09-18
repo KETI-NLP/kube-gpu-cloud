@@ -1,4 +1,4 @@
-"""Access approval metadata commands; credential issuance is deliberately absent."""
+"""Access approval management and a local credential probe; no Kubernetes access."""
 
 import json
 from pathlib import Path
@@ -65,3 +65,23 @@ def register_access_cli(app, connection, emit):
                     lease_id, "renew", {"reason": reason, "ttl_seconds": ttl_seconds}, revision, key
                 )
             )
+
+    @access.command("issuer-show")
+    def issuer_show(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.access_issuer())
+
+    @access.command("issuer-activate")
+    def issuer_activate(
+        ctx: typer.Context,
+        revision: Annotated[int, typer.Option()],
+        reason: Annotated[str, typer.Option()],
+        key: Annotated[str, typer.Option()],
+    ):
+        with connection(ctx) as client:
+            emit(client.activate_access_issuer(revision, reason, key))
+
+    @access.command("probe")
+    def probe(ctx: typer.Context, lease_id: str):
+        with connection(ctx) as client:
+            emit(client.probe_access_lease(lease_id))
