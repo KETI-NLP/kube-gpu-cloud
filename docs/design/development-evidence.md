@@ -1,6 +1,35 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.24. 기반fe3d7c8. [현재 계약](inventory-control-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+2026-09-18 / v0.25. 기반0fc772c. [현재 검증 계약](inventory-live-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+
+## v0.25 실제 중앙 inventory·CPU·Credit 여정
+
+새 재현 도구 `scripts/validate_inventory_live.py`는 기존 DB/journal/result 재사용을 시작 전에 거절한다. 별도 API·worker·CLI·정상 agent 프로세스와 실제 Kubernetes를 사용하고, 중앙 ACK 응답 한 번만 request wrapper로 유실시킨다. worker가 도메인 거절을 일반 Problem으로만 저장하던 진단을 보강하여 InventoryQuarantined를 보존했다. migration/API 모양/가격·회계 알고리즘 변경은 없다.
+
+### 실제 클러스터 결과
+
+2026-09-18 09:53~09:55 KST, 새 namespace `gpu-platform-dev-p-inventory-v025`/UID `15abc804-925f-4633-9b1a-393bc8e2833a`에서 수행했다. 실행 노드는 기존 UID의 workstation1이고 기존 캐시 NGC25.09 AMD64 digest의 Python CPU sleep 프로그램을 사용했다. GPU0·CPU Job1·suspended orphan1·자동 workload 재시도0이다. 신규 설치/이미지 warmup은 없다.
+
+- local opt-in→중앙 bind→빈 scan→자기 suspended orphan 발견을 확인했다. Job은 orphan1개, Pod0 상태에서 실제 제출된 Authorize를 중앙이 차단했고 문제가 남은 검토는409였다.
+- orphan만 UID precondition으로 삭제했다. 최신 빈 scan에서도 quarantine은 유지됐다. 관리자 검토 후 중앙 ACK commit 응답을 한 번 유실시켰다. 중앙 Clear여도 local gate는 닫혀 있었고, 같은 journal 재개 후 기존 receipt·현재 permit으로만 열렸다. 재개는 실제 프로세스 crash 주입이 아닌 journal close/reopen이다.
+- 그 동안 worker를 정지해 무관한 갱신을 배제하고 reservations/usage_intervals/ledger/credit_holds 전체가 검토/ACK 전후 같음을 확인했다. 이벤트 ClearRequested/ClearCommitted는 각각1회다.
+- 실제 CPU workload는 Preparing→Running→Stopping→Finished/Cancelled/ReleaseVerified였다. Pod UID `2c3c4803-4e01-4e48-99ad-8c0f4e9cdbab`, Job UID `a62a52e0-adff-4ee4-8a6b-c6071778e628`다. 실제 할당09:54:51~09:55:03 KST의12초에 CPU3,000,000millicore-ms, memory3,221,225,472,000byte-ms, GPU0이다.
+- 250m·1ms당1μC 가격으로 실제 차감12,000μC가 일치했다. 최초 hold90,000μC는 Released, 잔액188,000μC, unconsumed/provisional/현재 hold0, CPU/GPU/RAM 예약0, 열린 구간0이며 대조 consistent=true다. 과거 잔액과 합치지 않는다.
+- agent cleanup 후 Job/Pod0, 운영자 확인에서 Service/PVC/Deployment0이었다. 이번에 만든10개 준비 자원은 UID·시험 annotation/resourceVersion을 확인하고 철거했다. namespace/전용 RBAC 부재와 SA200→401을 검증했으며 로컬 실행 토큰을 제거했다.
+
+원시 자료는 `.local/inventory-v025/`에 보존한다. bootstrap/cleanup 계획·실행 코드·budget·preflight·결과·중지 DB·journal은 다음 세션에서 확인할 수 있다. 공유 가능한 요약과 파일 hash는 [실행 증거](../evidence/inventory-live-2026-09-18.json)에 있다. 관리자 kubeconfig와 token 원문은 Git/문서에 포함하지 않는다.
+
+### 회귀·패키지·보존
+
+새 도구의 과거 자료 재사용 거절과 잘못된 GPU/원장/hold/잔액/예약 증거 거절을12개 시험으로 추가했다. 기존 Stop 독립 시험에서 InventoryQuarantined 진단도 검사했다. 대상13개가3.27초에 통과했다. 최종 소스의 전체521개가701.84초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 겹치는 대상 검사는 합산하지 않는다.
+
+ruff177파일·mypy126source·OpenAPI snapshot·6wheel offline build를 통과했다. wheel 내부146개 Python/SQL이 최종 소스와 일치한다. migration001~020·SDK·고정 학습/Job/relay 총34파일이 기반HEAD와 같고 dependency/uv.lock도 그대로다. 원본 handoff11 hash와 요구268행을 보존했다. 과거10DB는 열지 않고 pg_ctl status exit3만 확인했다. 새 v0.25 DB도 exit3으로 중지·보존했다. 이전 Unknown/열린 회계와 v0.20 실패producer는 변경하지 않았다.
+
+### 환경 변화와 남은 범위
+
+개발 호스트는 san-Precision-5820-Tower/Python3.12.10이다. 지정 cluster UID/CA와 workstation1 UID/Ready/schedulable/cache를 재확인했다. 현재 노드 목록은 spark-6bd6/workstation1 외에 workstation2도 포함한다(UID `ac30ad63-82a6-4248-b35c-9f9a96446ba6`, AMD64, Ready). 새 노드의 GPU/네트워크/저장소 상세는 조사하지 않았으며 기존 노드의 GPU 상세도 이번에 재측정하지 않았다.
+
+실제 network/node partition·독립 deadline·admission/writer fencing·운영 OIDC/inventory.review는 여전히 미검증/미구현이다. CPU backend inventory는 Job/Pod 대상이며 namespace 전체 Service 부재는 별도 철거 검사 근거다. 다음은 scope/attempt 사건 연결·조회/조사 경로다. scope Clear가 attempt Recovered나 자원 반환을 의미하게 바꾸지 않는다.
 
 ## v0.24 중앙 inventory scope 조사·권한 검토·agent 적용
 

@@ -217,7 +217,7 @@ class LiveRun:
             "--key",
             "gpu-live-register",
             "--reason",
-            "isolated real GPU validation",
+            "isolated real " + self.profile + " validation",
         )
         if not (self.here / "credit-setup.json").exists():
             self.setup_credit()

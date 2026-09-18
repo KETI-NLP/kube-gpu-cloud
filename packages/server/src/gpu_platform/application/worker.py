@@ -29,7 +29,11 @@ class Worker:
                 quarantine(self.uow, self.candidate(delivery), error.code, delivery=delivery)
                 return True
             with self.uow() as u:
-                u.operations.retry(delivery, type(error).__name__)
+                # Keep a typed domain code for operator diagnostics; never store
+                # exception text, which may contain credentials or remote responses.
+                u.operations.retry(
+                    delivery, error.code if isinstance(error, Problem) else type(error).__name__
+                )
                 u.commit()
             return True
         if result is None:

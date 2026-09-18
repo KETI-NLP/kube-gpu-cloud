@@ -1,9 +1,10 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.24
+# 공용 GPU 플랫폼 상세 설계 — v0.25
 
-2026-09-18. v4 실패를 보존하며 v5 실제 통합 수용을 완료했다. 최신 단계는 [v0.24 중앙 inventory 조사·검토·적용](inventory-control-contract.md)이다. [v0.23 수집기 만료·격리·보존](collector-retirement-contract.md)을 유지한다. v0.22 [실행 장애 경계](failure-boundaries-contract.md)와 v0.21 [연결 계약](rendezvous-contract.md)을 보존한다. 이전 단계는 [v0.20 checkpoint 보고·재개 진행률·계보 조회](checkpoint-reporting-contract.md)다. 앞선 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)을 보존한다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
+2026-09-18. v4 실패를 보존하며 v5 실제 통합 수용을 완료했다. 최신 단계는 [v0.25 중앙 inventory·실제 CPU·Credit 검증](inventory-live-contract.md)이다. [v0.24 중앙 제어](inventory-control-contract.md)를 실제 scope에서 검증했다. [v0.23 수집기 만료·격리·보존](collector-retirement-contract.md)을 유지한다. v0.22 [실행 장애 경계](failure-boundaries-contract.md)와 v0.21 [연결 계약](rendezvous-contract.md)을 보존한다. 이전 단계는 [v0.20 checkpoint 보고·재개 진행률·계보 조회](checkpoint-reporting-contract.md)다. 앞선 [2노드 CUDA DDP·Credit 계약](multinode-training-contract.md)과 [실제 검증](multinode-cluster-validation.md)을 보존한다. [현재 인계](status.md)와 [전체 진척](development-progress.md)을 먼저 확인한다. 기존 [단일 GPU 실제 검증](gpu-cluster-validation.md)·[독립 서명 복구](release-recovery-and-gpu-contract.md)·Credit 설계의 보장을 보존하며, 범용 학습/추론·kubeconfig·운영 gate는 별도로 남긴다.
 
 | 문서 | 내용 |
 |---|---|
+| [v0.25 실제 중앙 inventory](inventory-live-contract.md) | CPU 전용 실제 scope·ACK 유실/재개·Credit 대조·자원/SA 정리 |
 | [v0.24 중앙 scope 제어](inventory-control-contract.md) | 범위 조사·현재 권한·검토 CAS·내구 scan/ACK·local 우회 차단 |
 | [v0.23 수집기 retirement](collector-retirement-contract.md) | 만료·격리·중앙 철회·backlog 보존·24시간 GC·장애/업그레이드 |
 | [v0.22 실행 장애 경계](failure-boundaries-contract.md) | 오류 격리·Stop 우선 batch·namespace inventory·local 검토 |

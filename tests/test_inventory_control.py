@@ -441,6 +441,10 @@ def test_scope_control_outage_does_not_block_existing_stop(h, managed, submit):
         worker.cycle()
         run_cycle(m.journal, m.http)
     assert m.cpu[4].job is None
+    assert (
+        query(h, "SELECT error FROM control.outbox WHERE action='Authorize'")[0]["error"]
+        == "InventoryQuarantined"
+    )
     assert review(h, m).status_code == 200
     m.manager.sync(m.http)
     drive(h, worker, m.journal, m.http, item["workload_id"], "Running")

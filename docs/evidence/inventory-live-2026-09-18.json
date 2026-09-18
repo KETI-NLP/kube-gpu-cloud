@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.25 / G-02c live central inventory and CPU Credit validation",
+  "date_local": "2026-09-18",
+  "base_commit": "0fc772cef3ffcc8efadfff2e2a5b74b4287b1ceb",
+  "started_at": "2026-09-18T00:53:52.986962+00:00",
+  "finished_at": "2026-09-18T00:55:11.387643+00:00",
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "python": "3.12.10",
+    "context": "local",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "namespace": "gpu-platform-dev-p-inventory-v025",
+    "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+    "nodes": [
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "architecture": "arm64",
+        "ready": true
+      },
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "architecture": "amd64",
+        "ready": true
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "architecture": "amd64",
+        "ready": true
+      }
+    ],
+    "preflight": {
+      "at": "2026-09-18T00:53:15.563550+00:00",
+      "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+      "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "ready": true,
+      "image_cached": true,
+      "token_expires_at": "2026-09-18T01:08:15Z",
+      "objects": 10
+    },
+    "execution_config": {
+      "server": "https://10.1.92.12:6443",
+      "ca_sha256": "9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86",
+      "node_name": "workstation1",
+      "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139"
+    },
+    "new_node_gpu_network_storage_details": "unverified",
+    "existing_gpu_details_remeasured": false
+  },
+  "scope": {
+    "live_cpu_jobs": 1,
+    "suspended_orphan_jobs": 1,
+    "gpu_jobs": 0,
+    "automatic_workload_retries": 0,
+    "cluster_installs": 0,
+    "new_persistent_databases": 1,
+    "historical_databases_opened": 0,
+    "normal_execution": "real separate API/worker/CLI/agent processes and Kubernetes",
+    "injected_fault": "one inventory ACK response loss after real central commit",
+    "journal_recovery": "close/reopen; not process kill",
+    "node_or_network_partition": false
+  },
+  "budget": {
+    "scope": "gpu-platform-dev-p-inventory-v025",
+    "gpu_jobs": 0,
+    "executing_cpu_jobs": 1,
+    "suspended_orphan_jobs": 1,
+    "maximum_attempt_ms": [
+      60000
+    ],
+    "cpu_millicores_per_job": 250,
+    "memory_bytes_per_job": 268435456,
+    "max_active_pods": 2,
+    "automatic_retries": 0,
+    "central_db": true,
+    "credit_posting": true,
+    "internal_allowance_microcredits": 200000,
+    "cpu_price_microcredits_per_250m_ms": 1,
+    "cleanup_hold_ms": 30000,
+    "faults": "one central inventory ACK response loss; no cluster network changes"
+  },
+  "workload": {
+    "id": "c65e523b-2a7e-45a2-a85f-ee7616166ae6",
+    "attempt_id": "f1748249-ee1c-4c4b-9857-fe574327b562",
+    "phase": "Finished",
+    "outcome": "Cancelled",
+    "release_state": "ReleaseVerified",
+    "time": {
+      "consumed_ms": 12000,
+      "remaining_ms": 48000,
+      "overrun_ms": 0,
+      "provisional": false
+    }
+  },
+  "stages": [
+    {
+      "name": "owned-suspended-orphan",
+      "name_in_cluster": "gp-7ae111c7-c81c-4545-bb15-50d458c5898f",
+      "uid": "b2d17749-cf49-46dd-82d7-61848bed0604",
+      "suspended": true
+    },
+    {
+      "name": "submitted-while-quarantined",
+      "scope": {
+        "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+        "namespace": "gpu-platform-dev-p-inventory-v025",
+        "source_id": "c5e79eb9-aff0-4a8c-a434-cf9bc433b8e5",
+        "agent_id": "ff7f6e36-821e-4b9e-a9e8-43120c11580b",
+        "tenant_id": "11111111-1111-4111-8111-111111111110",
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+        "state": "Quarantined",
+        "revision": 3,
+        "scan_seq": 2,
+        "scan_digest": "2a98b243bc3d8b06a42069a94c80f963f9a8322de3fa8c4da1ba01adf312ad8b",
+        "scan": {
+          "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+          "scan_complete": true,
+          "quarantined": true,
+          "counts": {
+            "jobs": 1,
+            "pods": 0,
+            "services": 0
+          },
+          "issues": [
+            {
+              "kind": "Job",
+              "name": "gp-7ae111c7-c81c-4545-bb15-50d458c5898f",
+              "uid": "b2d17749-cf49-46dd-82d7-61848bed0604",
+              "reason": "UnjournaledObject"
+            }
+          ],
+          "objects_digest": "8bc361fb1bd4ec185beb5166068c0e133e7160353ed3a64f5f12cba0a558aab6"
+        },
+        "scanned_at": "2026-09-18T09:54:33.958463+09:00",
+        "request_id": null
+      }
+    },
+    {
+      "name": "central-authorize-blocked",
+      "jobs": 1,
+      "pods": 0,
+      "held_balance": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "scope": "project",
+        "account_id": "b73d2d33-440b-4db8-8230-4985cb471f01",
+        "revision": 1,
+        "period_start": "2026-09-01T00:00:00Z",
+        "period_end": "2026-10-01T00:00:00Z",
+        "granted_microcredits": "200000",
+        "charged_microcredits": "0",
+        "unreserved_net_microcredits": "200000",
+        "available_microcredits": "110000",
+        "held_microcredits": "90000",
+        "provisional_microcredits": "0",
+        "exposure_blocked": false,
+        "exposure_as_of": "2026-09-18T09:54:41.056420+09:00",
+        "debt_microcredits": "0",
+        "prior_debt_microcredits": "0",
+        "unpriced_segments": 0,
+        "open_intervals": 0,
+        "enforced": true,
+        "as_of": "2026-09-18T09:54:41.317639+09:00"
+      }
+    },
+    {
+      "name": "review-lost-ack-restart",
+      "receipt": {
+        "agent_id": "ff7f6e36-821e-4b9e-a9e8-43120c11580b",
+        "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+        "outcome": "Accepted",
+        "reason": "ReviewedCleanScan",
+        "request_id": "af1634fb-2cee-43a2-97ca-86219240b0ff",
+        "scan_digest": "511cc2d3bc6fae98481fcb1489e87d1b409142a16abf9d8d131ba909ba38a197"
+      },
+      "accounting_unchanged": true,
+      "local_gate_closed_before_replay": true
+    },
+    {
+      "name": "actual-cpu-release-and-credit",
+      "totals": {
+        "cpu_millicore_ms": 3000000,
+        "charged_microcredits": 12000,
+        "gpu_ms": 0
+      }
+    },
+    {
+      "name": "jobs-and-pods-cleaned",
+      "jobs": 0,
+      "pods": 0
+    }
+  ],
+  "ledger": [
+    {
+      "gpu_ms": "0",
+      "cpu_millicore_ms": "3000000",
+      "memory_byte_ms": "3221225472000",
+      "segment_start": "2026-09-18 09:54:51+09:00",
+      "segment_end": "2026-09-18 09:55:03+09:00"
+    }
+  ],
+  "totals": {
+    "cpu_millicore_ms": 3000000,
+    "charged_microcredits": 12000,
+    "gpu_ms": 0
+  },
+  "hold": {
+    "state": "Released",
+    "initial_microcredits": "90000",
+    "finalized_microcredits": "12000",
+    "unconsumed_microcredits": "0",
+    "provisional_microcredits": "0"
+  },
+  "balance": {
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "scope": "project",
+    "account_id": "b73d2d33-440b-4db8-8230-4985cb471f01",
+    "revision": 1,
+    "period_start": "2026-09-01T00:00:00Z",
+    "period_end": "2026-10-01T00:00:00Z",
+    "granted_microcredits": "200000",
+    "charged_microcredits": "12000",
+    "unreserved_net_microcredits": "188000",
+    "available_microcredits": "188000",
+    "held_microcredits": "0",
+    "provisional_microcredits": "0",
+    "exposure_blocked": false,
+    "exposure_as_of": null,
+    "debt_microcredits": "0",
+    "prior_debt_microcredits": "0",
+    "unpriced_segments": 0,
+    "open_intervals": 0,
+    "enforced": true,
+    "as_of": "2026-09-18T09:55:09.041694+09:00"
+  },
+  "usage": {
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "settled_gpu_ms": "0",
+    "provisional_gpu_ms": "0",
+    "reserved_gpu_units": 0,
+    "execution_mode": "kubernetes-cpu-experimental",
+    "evidence": "kubernetes_api_observation",
+    "allocation_supported": true,
+    "settled_cpu_millicore_ms": "3000000",
+    "provisional_cpu_millicore_ms": "0",
+    "settled_memory_byte_ms": "3221225472000",
+    "provisional_memory_byte_ms": "0",
+    "reserved_cpu_millicores": 0,
+    "reserved_memory_bytes": "0",
+    "billing_timezone": "UTC"
+  },
+  "reconciliation": {
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "as_of": "2026-09-18T09:55:09.257285+09:00",
+    "consistent": true,
+    "quota_mismatches": [],
+    "rounding_mismatches": [],
+    "hold_mismatches": [],
+    "truncated": false,
+    "unknown_reservations": 0,
+    "repair_performed": false
+  },
+  "events": {
+    "items": [
+      {
+        "revision": 1,
+        "kind": "Bound",
+        "body": {
+          "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a"
+        },
+        "created_at": "2026-09-18T09:54:31.546619+09:00"
+      },
+      {
+        "revision": 2,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 0,
+              "pods": 0,
+              "services": 0
+            },
+            "issues": [],
+            "quarantined": true,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2"
+          },
+          "scan_digest": "511cc2d3bc6fae98481fcb1489e87d1b409142a16abf9d8d131ba909ba38a197"
+        },
+        "created_at": "2026-09-18T09:54:32.253371+09:00"
+      },
+      {
+        "revision": 3,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 1,
+              "pods": 0,
+              "services": 0
+            },
+            "issues": [
+              {
+                "uid": "b2d17749-cf49-46dd-82d7-61848bed0604",
+                "kind": "Job",
+                "name": "gp-7ae111c7-c81c-4545-bb15-50d458c5898f",
+                "reason": "UnjournaledObject"
+              }
+            ],
+            "quarantined": true,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "8bc361fb1bd4ec185beb5166068c0e133e7160353ed3a64f5f12cba0a558aab6"
+          },
+          "scan_digest": "2a98b243bc3d8b06a42069a94c80f963f9a8322de3fa8c4da1ba01adf312ad8b"
+        },
+        "created_at": "2026-09-18T09:54:33.960382+09:00"
+      },
+      {
+        "revision": 4,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 0,
+              "pods": 0,
+              "services": 0
+            },
+            "issues": [],
+            "quarantined": true,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2"
+          },
+          "scan_digest": "511cc2d3bc6fae98481fcb1489e87d1b409142a16abf9d8d131ba909ba38a197"
+        },
+        "created_at": "2026-09-18T09:54:42.737292+09:00"
+      },
+      {
+        "revision": 5,
+        "kind": "ClearRequested",
+        "body": {
+          "reason": "owned orphan removed by UID; fresh empty scan",
+          "actor_id": "11111111-1111-4111-8111-111111111115",
+          "request_id": "af1634fb-2cee-43a2-97ca-86219240b0ff",
+          "scan_digest": "511cc2d3bc6fae98481fcb1489e87d1b409142a16abf9d8d131ba909ba38a197"
+        },
+        "created_at": "2026-09-18T09:54:43.838050+09:00"
+      },
+      {
+        "revision": 6,
+        "kind": "ClearCommitted",
+        "body": {
+          "receipt": {
+            "reason": "ReviewedCleanScan",
+            "outcome": "Accepted",
+            "agent_id": "ff7f6e36-821e-4b9e-a9e8-43120c11580b",
+            "request_id": "af1634fb-2cee-43a2-97ca-86219240b0ff",
+            "scan_digest": "511cc2d3bc6fae98481fcb1489e87d1b409142a16abf9d8d131ba909ba38a197",
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a"
+          }
+        },
+        "created_at": "2026-09-18T09:54:45.568462+09:00"
+      },
+      {
+        "revision": 7,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 0,
+              "pods": 0,
+              "services": 0
+            },
+            "issues": [],
+            "quarantined": false,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2"
+          },
+          "scan_digest": "351f9c1fdae1874ab38e19443111fd915f4b1540c95b074b994ef6a9121c2228"
+        },
+        "created_at": "2026-09-18T09:54:47.767166+09:00"
+      },
+      {
+        "revision": 8,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 1,
+              "pods": 1,
+              "services": 0
+            },
+            "issues": [],
+            "quarantined": false,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "d904f22a9fa8b0f65f6ccd3187eeeecbd2f9c1ad48bb981c9298556729f21063"
+          },
+          "scan_digest": "39728615c156332661ffd40e136b833a2f3b481c9ebd38c08d9c3a4e17bbc345"
+        },
+        "created_at": "2026-09-18T09:54:54.865952+09:00"
+      },
+      {
+        "revision": 9,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 1,
+              "pods": 1,
+              "services": 0
+            },
+            "issues": [],
+            "quarantined": false,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "08daa57f94776c7d77916054c044c06fcd0b8543f673658a12b12377020bb115"
+          },
+          "scan_digest": "f8d20f03dd9b7c986ee956902993f5fb2c98d1b5d4c75fa294c58eaa12736010"
+        },
+        "created_at": "2026-09-18T09:54:58.960864+09:00"
+      },
+      {
+        "revision": 10,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 1,
+              "pods": 1,
+              "services": 0
+            },
+            "issues": [],
+            "quarantined": false,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "ff96b69009da569ec2729326d10e6b4e51de61b9179489babaca45f45b099dfe"
+          },
+          "scan_digest": "3b5f1852fddc82b73049c6af82374d41a62491107a590b54ba834ee4ead1475a"
+        },
+        "created_at": "2026-09-18T09:55:06.282587+09:00"
+      },
+      {
+        "revision": 11,
+        "kind": "ScanChanged",
+        "body": {
+          "scan": {
+            "counts": {
+              "jobs": 0,
+              "pods": 0,
+              "services": 0
+            },
+            "issues": [],
+            "quarantined": false,
+            "namespace_uid": "15abc804-925f-4633-9b1a-393bc8e2833a",
+            "scan_complete": true,
+            "objects_digest": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2"
+          },
+          "scan_digest": "351f9c1fdae1874ab38e19443111fd915f4b1540c95b074b994ef6a9121c2228"
+        },
+        "created_at": "2026-09-18T09:55:10.900501+09:00"
+      }
+    ],
+    "next_after_revision": null
+  },
+  "cleanup": {
+    "started_at": "2026-09-18T00:55:33.729200+00:00",
+    "jobs_before": 0,
+    "pods_before": 0,
+    "deleted": [
+      {
+        "kind": "NetworkPolicy",
+        "name": "default-deny",
+        "uid": "5bc4491b-a8f2-4074-b976-91513711a7ef"
+      },
+      {
+        "kind": "LimitRange",
+        "name": "cpu-smoke",
+        "uid": "c63bcab8-e577-4fbe-9645-095228da3fd2"
+      },
+      {
+        "kind": "ResourceQuota",
+        "name": "cpu-smoke",
+        "uid": "a5912e63-3c8b-4720-8ce5-dd8083a41a70"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "gpu-platform-dev-inventory-v025-identity",
+        "uid": "3a98f76f-385e-4e18-8fff-3a276155d4eb"
+      },
+      {
+        "kind": "ClusterRole",
+        "name": "gpu-platform-dev-inventory-v025-identity",
+        "uid": "7cd8fc37-014b-441d-80be-6bb2eb1b2e65"
+      },
+      {
+        "kind": "RoleBinding",
+        "name": "cpu-jobs",
+        "uid": "b33c5526-b4f1-49c4-bf67-b4ce58b59e04"
+      },
+      {
+        "kind": "Role",
+        "name": "cpu-jobs",
+        "uid": "3fade41c-15a6-43b9-bb7d-d5e64652c23f"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "workload",
+        "uid": "fa990705-b6d8-4a78-8029-df66a0456892"
+      },
+      {
+        "kind": "ServiceAccount",
+        "name": "agent-execution",
+        "uid": "c0c08a87-9c89-4596-a72d-3460025c7554"
+      },
+      {
+        "kind": "Namespace",
+        "name": "gpu-platform-dev-p-inventory-v025",
+        "uid": "15abc804-925f-4633-9b1a-393bc8e2833a"
+      }
+    ],
+    "credential_before_status": 200,
+    "credential_after_status": 401,
+    "namespace_absent": true,
+    "cluster_rbac_absent": true,
+    "local_cluster_token_removed": true,
+    "finished_at": "2026-09-18T00:55:44.000464+00:00"
+  },
+  "tests": {
+    "targeted": {
+      "passed": 13,
+      "warnings": 2,
+      "seconds": 3.27
+    },
+    "new_cases": 12,
+    "full_suite": {
+      "passed": 521,
+      "warnings": 2,
+      "seconds": 701.84
+    },
+    "subsets_overlap_full_suite": true
+  },
+  "checks": {
+    "ruff_formatted_files": 177,
+    "mypy_sources": 126,
+    "openapi_snapshot_current": true,
+    "requirements": 268,
+    "original_handoff_hashes": 11,
+    "immutable_files": 34,
+    "wheels": 6,
+    "matching_wheel_source_sql_items": 146
+  },
+  "historical_and_new_db_pg_ctl_exit_codes": {
+    ".local/postgres": 3,
+    ".local/cpu-live/postgres": 3,
+    ".local/gpu-live-v015/postgres": 3,
+    ".local/gpu-hold-v015/postgres": 3,
+    ".local/ddp-v016/postgres": 3,
+    ".local/ddp-v017/postgres": 3,
+    ".local/ddp-v018/postgres": 3,
+    ".local/checkpoint-v019/postgres": 3,
+    ".local/checkpoint-v020/postgres": 3,
+    ".local/checkpoint-v021/postgres": 3,
+    ".local/inventory-v025/postgres": 3
+  },
+  "source_sha256": {
+    "packages/server/src/gpu_platform/application/worker.py": "26b3ebb2d8fe0a107bc89961d08273d42c92a6aa52f6d70f5e4284d93c245df9",
+    "scripts/validate_gpu_live.py": "d7d7135c6e657b56d1b0bdf741ca0d39bb73baffa14914becbff138b9b9ea86b",
+    "scripts/validate_inventory_live.py": "58d94c74fcd66976922fad6a1ac0a49f2cc6191efbb28be8a785b3095de9a7ac",
+    "tests/test_inventory_control.py": "133e2f4e73003c7a5c8fcee87c33b73a67f7eb87b853e481b06ac61fbfd58715",
+    "tests/test_inventory_live_harness.py": "9000f5fe8f5b92286e86b7402d49fbbc032ccbb17dd755d751fe38d7ecec5641"
+  },
+  "immutable_sha256": {
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/018_rendezvous.sql": "5e88c7c02761bddb3a7e3c81b0e50bf7a4d101849d8a21a0baeeb757723ef5ed",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/008_credit_management.sql": "56abb8dc396781fd159e7f957e69624262dc6a365d460a71a378cd7416cff656",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql": "7ebe6cdefecab29eb79ca6617b95b217b6c6917b6990f570f3504b495d951394",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql": "ea59c44460410082f96d33db882eb442e29cc7fb0d2c1c065a8f96014d3ca1e8",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/010_credit_corrections.sql": "bc67b86c61e21d7fb3a7a9bae6de8aefbb2f6dcb3de7b138d5dc6d9e2a199a51",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/007_credit_foundation.sql": "f403ab2dc601a77fffe30fb0cb2048e921f7ca4ac3394561cb2cb7738f899c28",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/014_progress_reports.sql": "3b8691b743e151b1bdb6a614db76766304838ee461044a41cb248db368e48657",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/019_report_retirement.sql": "358e264b8d388f711dc356a0d1fbd75c1c1a920c9d0be4a76e461f788fe2ee5f",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/001_initial.sql": "901e5aae9392831745312daa94274205fb8fa23c900d5a3cce9549df1858cb4f",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/016_checkpoints.sql": "60e7466b88b833379eab193c5b53fafc17f43b3230d64fcf8e7085433a2e26d2",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/013_group_recovery.sql": "976148ac5f0ca031b50dc702c471fa22cbabc8513494b0a434b847c498466a6a",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/015_pod_reporting.sql": "68585949607c7f3b54c363a2a6b2c0e389f1ca020175aed4ee037fa3173546c7",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/003_identity_diagnostics.sql": "d6b4bf12b3a4d46e80f2300d8066573a13e32a1f011dbed16f79d6e15205d71b",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/011_recovery_and_gpu.sql": "2f1eca88a33d0ee90ccfb2e0383acfec9b40e8e01ec62f3012855c9f08655e08",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql": "5baf1b1c720dab4d1fc033b8e716e383f705c0980842a6c9295b1bd5ecf9f72c",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/006_investigations.sql": "2c84466a4c658ddf851f0e4f99aa83c00f16f5df6d982b4d404925b6dd569ebe",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/009_credit_execution.sql": "04fe880280915295c666380f29e1b5ddbf48f09db3fce4d8dff42490f635a27b",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/002_quota_accounting.sql": "815099eff3cc02a072944176a75058b5f0c96fefd35b49f18825b8fb76ad0453",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/017_checkpoint_reporting.sql": "5b957eb6eeea5a3b3cced0e8faf4e3c1f8381d48d5f4b5aa272e6090649f4f28",
+    "packages/training-sdk/src/gpu_platform_sdk/checkpoint_v1.py": "7e90983529713203bb51ef196069683034585350fcdf0a5fd6d0f248f193f2f5",
+    "packages/training-sdk/src/gpu_platform_sdk/__init__.py": "7c28486b298a638f9b94849a1f8d6d1b3c17c4366f947e213741d36290d57ee8",
+    "packages/training-sdk/src/gpu_platform_sdk/report.py": "c495daa40f3fb6a409e7796c7cc871ee5f27729272694fcc59878e08c9d7c0fa",
+    "packages/training-sdk/src/gpu_platform_sdk/wire.py": "d40dc7c8f7a9e181e865ef45a0e9b8c5889c9cce4091f43fff3a49f3761d42c0",
+    "packages/training-sdk/src/gpu_platform_sdk/checkpoint_reporting.py": "fa513adf758589abca0b480ebde504ce03f4ec5f8b26f8c2eaeae9b840f63c98",
+    "packages/training-sdk/src/gpu_platform_sdk/spool.py": "ddcc1907c808be83ecd63a92fd289293e08f2074f09fba83b23cc887a590089f",
+    "packages/agent/src/gpu_platform_agent/ddp_training.py": "4fd8152993d58b005cf0a475219b8322a1ad359ddb43bb0b4dac2bad1bc4cb96",
+    "packages/agent/src/gpu_platform_agent/ddp_reporting.py": "5e660a2eb442715b27b6c26f215dedf2d6d746e263ee01490b58f2837aec8f0e",
+    "packages/agent/src/gpu_platform_agent/checkpoint_training.py": "681300423d2af80662bdbea12d4480394f53a69d9a2d5e9f63200a7b22e3f5e5",
+    "packages/agent/src/gpu_platform_agent/checkpoint_reporting.py": "1212a8192a4483916148c2ca5cf0786de6862ac44baf30caaebdc7806eb4689c",
+    "packages/agent/src/gpu_platform_agent/checkpoint_jobs.py": "4db7e59d3a19525de22b65ea3fe7fdfbc105e3619bfdd3cd14107151380d5193",
+    "packages/agent/src/gpu_platform_agent/ddp_jobs.py": "f17c13eeba546e6d98835ae1314c5f11a903716bcbdee40e78f15d0837605053",
+    "packages/agent/src/gpu_platform_agent/gpu_jobs.py": "7cc902473f7a219f08dc25a0654f86440651496274f0533338a6ca31ceef1977",
+    "packages/agent/src/gpu_platform_agent/report_relay.py": "ea57905b763aa72f934cd64ba76f9e9248d4927935f9874f61c6c7a0bb6baf15",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/020_inventory_scopes.sql": "b850ca9d4f2a49c81cea993bccbb37ec771a24ab771f6711852eb33384f86e1e"
+  },
+  "wheel_sha256": {
+    "gpu_platform_client-0.1.0-py3-none-any.whl": "1ac31a142ada30eeb468d4d5e34a43f6f5e646f0fc31c8528fc6ffd7c371fd5b",
+    "gpu_platform_server-0.1.0-py3-none-any.whl": "d287f147f4bf22d1e15444cbfcb35ee2e6cfb3a1856e61f9710277726c16514a",
+    "gpu_platform_agent-0.1.0-py3-none-any.whl": "97c54b4117a09d8af1ea00363c7dfabe132286399dca71b8c59dd7f2151597ea",
+    "gpu_platform_evidence-0.1.0-py3-none-any.whl": "08988e218b7ae24c39b4633ec20be146dd96ecd85547737882d6ec06168f2cf5",
+    "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "207ea9a9cedaf03570ed5659ce1b5091a0abdab75c8ea1d6770c14a07c12a38a",
+    "gpu_platform_cli-0.1.0-py3-none-any.whl": "45f8d8e481e8b6d805bb530f842b6e273a9b93c6b5ea50accfe252f93af8039b"
+  },
+  "raw_evidence_sha256": {
+    ".local/inventory-v025/result.json": "08d4aa94b98200f76281962317065398d12c24ef5daf504488b9d664d529898a",
+    ".local/inventory-v025/preflight.json": "9d41ab123791f094b7b7d08cfd566edd4a350d59c7bcf001fa4bb716ac9afce9",
+    ".local/inventory-v025/nodes.json": "8feb376663c94f2ec50c44aef5cab9314a2615dfeb9a7b4eb12f7d34ab1d7a89",
+    ".local/inventory-v025/budget.json": "b27293a644b4ff17506728876351b9a6754ad7c7d1d2a838446894aed5af91f9",
+    ".local/inventory-v025/bootstrap-plan.json": "9022128a2b2d92e332f012776094f8a5f3a88268c3e99b2bc1c856cefbf14f5e",
+    ".local/inventory-v025/created.json": "51ecebf6c2fa46584ee4c12e0304ac20968ae596591b4ec49c50af8de527d8e5",
+    ".local/inventory-v025/cleanup-results.json": "337b40da5e3595607c89689a2ef6dfe7927c0521afb5d8f52da8ef329600f303",
+    ".local/inventory-v025/historical-db-status.json": "a72f859b9a8a5b72d4bb9b1770e18adb6e7ba90a99d31fc6abcf0817f4fcebbf",
+    ".local/inventory-v025/verification.json": "29239e68fccee99a9aa603e49552c2abc7159194d689cc32d2c7e9744f0fb2e2",
+    ".local/inventory-v025/bootstrap.py": "4b9c5c3023425fa478a189edcf940fc9f78566a66ade5736a5d3fa86935fe7ed",
+    ".local/inventory-v025/cleanup.py": "7d1a24d4d33c3648fec41a8848846084267824e2a3659abe0a5679dc91c38485",
+    ".local/inventory-v025/bootstrap.log": "1a2311cfde765ce29491c1f5f85ea2f50257524727d4c4109d9ebf2db460aa92",
+    ".local/inventory-v025/cleanup.log": "e52aa0b8c1cf269b31791799d23a8909c2c3b0e8bc9e8e488f7d177d7f0ed40d",
+    ".local/inventory-v025/live.log": "9a3472a3457234982729318d91a416aab4036cbe2df9743b7778be3ec73cf40b",
+    ".local/inventory-v025/wheels.log": "c241d5b8e3bbe31314b66e639272684e81e0b3422a44d812291fced5b8310927",
+    ".local/inventory-v025/lint.log": "88c68a99861615fa76c5d84f712f0c7e6d1959bd6b97bcce9707565c973befce",
+    ".local/inventory-v025/typing.log": "43531f8d6acf1c3f31eebf181d52d94c82589f603ee70847038f931a74a14a09",
+    ".local/inventory-v025/openapi.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    ".local/inventory-v025/targeted.log": "dec1fb7b30b7f69f898256b7f9f69268d2ec6f748bab8241cd0fbdf20d252bb7",
+    ".local/inventory-v025/full.log": "3d2d7e856a58ca4c03abd3621e68340be717839763e46301325f6247be452d49"
+  },
+  "limitations": [
+    "Request wrapper failure is not physical network/node partition; journal reopen is not a process crash.",
+    "CPU inventory inspects Job/Pod; operator teardown separately checked Service/PVC/Deployment absence.",
+    "Central Clear is permission; it is independent of physical release and accounting settlement.",
+    "Production OIDC/inventory.review, scope-attempt links, restricted kubeconfig, fencing and independent deadlines remain future work.",
+    "workstation2 was listed Ready/AMD64; its GPU/network/storage configuration was not investigated."
+  ]
+}
