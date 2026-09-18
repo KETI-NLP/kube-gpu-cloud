@@ -1,0 +1,38 @@
+"""Header-only ASGI middleware: no response buffering or background body readers."""
+
+
+class PrivateHeaders:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        path = scope.get("path", "")
+        private = scope["type"] == "http" and (
+            path.startswith(
+                (
+                    "/kubernetes/",
+                    "/api/v1/access-issuer",
+                    "/api/v1/access-probe",
+                    "/api/v1/cluster-access-leases/",
+                    "/api/v1/cluster-issuer",
+                    "/api/v1/cluster-reader",
+                    "/api/v1/reader-provider",
+                )
+            )
+            or path.endswith(":credential")
+        )
+
+        async def headers(message):
+            if private and message["type"] == "http.response.start":
+                message = {
+                    **message,
+                    "headers": [
+                        (k, v)
+                        for k, v in message.get("headers", [])
+                        if k.lower() not in {b"cache-control", b"pragma"}
+                    ]
+                    + [(b"cache-control", b"no-store"), (b"pragma", b"no-cache")],
+                }
+            await send(message)
+
+        await self.app(scope, receive, headers)

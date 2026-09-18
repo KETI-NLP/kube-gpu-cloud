@@ -1,26 +1,26 @@
-# 다음 세션 인계 상태 — v0.33 실제 두 사용자 접근 수용
+# 다음 세션 인계 상태 — v0.34 연속 상태 조회
 
-2026-09-18. **R-07b4-a를 지정 테스트 클러스터의 실제 CPU 작업·TLS agent/API·kubeconfig·kubectl로 검증했다.** 기반 `9066d2a`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자 지침대로 구현→검증→수정→후속 의존 작업을 묶어 진행한다. Credit은 결제 없는 내부 사용 예산이다.
+2026-09-18. **R-07b4-b1 설계와 b2-a sampled snapshot follow를 API/client/CLI·실제 CPU UID로 구현/검증했다.** 기반 `640d27f`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자 지침대로 구현→검증→수정→후속 의존 작업을 묶어 진행한다. Credit은 결제 없는 내부 사용 예산이다.
 
 ## 재개 위치와 현재 경계
 
-[진척](development-progress.md) → [실제 접근 수용](gateway-live-contract.md) → [gateway 계약](kubernetes-gateway-contract.md) → [세션 계약](cluster-session-contract.md) → [provider 계약](reader-provider-contract.md) → [개발 증거](development-evidence.md)를 읽는다. 원본 handoff 순서 README→09→08→07→06→05→10·A 프롬프트·11hash·268요구를 보존한다.
+[진척](development-progress.md) → [stream 계약](stream-follow-contract.md) → [v0.33 실제 접근 수용](gateway-live-contract.md) → [gateway](kubernetes-gateway-contract.md) → [세션](cluster-session-contract.md) → [검증 기록](development-evidence.md)을 읽는다. 원본 handoff README→09→08→07→06→05→10·A 프롬프트·11hash·268요구를 보존한다.
 
-- schema026 및 API 계약 유지. 실제 CPU Job/Pod UID는 정상 agent 명령/관측/ACK로 생성했다. 현재 lease owner/project·cluster/namespace UID·Pod controller 검사와 조회 전후 재인가를 유지한다.
-- agent HTTPS loopback은 명시 `--ca-file`이 필요하다. 환경 proxy/redirect/TLS 우회가 없으며 upstream 전용 SA/CA와 gateway TLS CA는 별개다. 원격 agent/mTLS/운영 OIDC는 미구현이다.
-- typed list의 상위 PodList/v1 또는 JobList/batch/v1을 검증한 후 개별 항목의 없는 kind/apiVersion만 채운다. 명시 충돌/null·다른 UID/controller·부분 목록은 거절한다.
-- token 없는 원자0600 kubeconfig·CLI exec·최대60초 credential·발급10회/lease/60초·provider 증거300초를 유지한다. 별도 cluster audience/issuer·현재 승인·세대·기한을 요청마다 검사한다.
-- broad cluster_access=false, opt-in kubernetes_reader=experimental-loopback-tls-exec-v1. Job/Pod 제한 discovery/list/get만 제공하며 watch/log/exec/write·공개 운영 gateway는 별도 gate다.
+- 새 GET `/api/v1/cluster-reader/{lease}/attempts/{attempt}/{jobs|pods}/follow?seconds=1..30`은 cluster credential·현재 observer 요약 권한과 TLS gateway를 요구한다. NDJSON snapshot/end, 연결내 sequence만 제공한다. 기존 schema026·승인·UID/controller·현재 세대/기한 규칙을 유지한다.
+- `gpuctl ... cluster access follow LEASE ATTEMPT pods --seconds 30`은0600 로그인 파일로 단기 cluster credential을 한 번 발급하고 NDJSON만 출력한다. 자동 재연결/갱신이 없고 end 없는 EOF는 StreamInterrupted다.
+- poll1초·독립 재인가0.5초/검사0.75초·snapshot2.5초·send0.25초·프레임64KiB/연결512KiB·lease2/process8·동기4/queue0. timeout 뒤 실제 동기 호출이 끝날 때까지 실행 슬롯을 유지하며 늦은 결과는 폐기한다. process-local 제한이며 운영 HA 전역 제한이 아니다.
+- 헤더 전용4개 미들웨어를 body buffering 없는 pure ASGI로 합쳤다. 별도 producer queue 없이 한 프레임씩 검사하고 보낸다. 이미 client/kernel로 전달된 bytes를 되돌린다고 보장하지 않는다.
+- capability `cluster_snapshot_follow=experimental-sampled-ndjson-v1`; `kubernetes_watch=false`, `pod_logs=false`, broad cluster_access=false. 기존 observer 승인은 로그를 암묵적으로 포함하지 않는다. native watch/resourceVersion 재생·로그 profile/신원은 설계만 했고 별도 다음 티켓이다.
 
 ## 이번 검증
 
-최종 두 CPU 작업 모두 Finished/Succeeded/ReleaseVerified/Final이며 차감44,000μC·잔액356,000μC, hold/열린 interval/부채0이다. 본인 Job/Pod·타인 거절·명시 project-observer·DB중단503/API재시작200·회수 후 새 kubectl 거절0.286초(상한2초)·자연만료401·같은 이름 새 UID 거절·발급429·회계 불변을 통과했다.
+실제 두 CPU 작업이 Finished/Succeeded/ReleaseVerified/Final로 정산됐고 차감43,000μC·잔액357,000μC·hold/열린 interval0이다. client/CLI 본인 연속 조회·타인404·연결 중 회수0.373초(개발 수용2초 이내)·같은 이름의 새 suspended Job UID 제외·접근 전후 회계 불변을 통과했다. 새 CPU2개/suspended Job1개/GPU0·설치0이며 전용 namespace/RBAC/Job/Pod 잔여0, 전용 SA token401과 새 DB/토큰/개인 키 삭제를 확인했다.
 
-최종 관련200개 회귀가285.79초에 통과했다(기존 경고2개). 전체825개는 수집만 확인했고 이번에 전체 회귀를 재실행하지 않았다. ruff225파일·mypy159source·OpenAPI 불변·6wheel/185 Python·SQL 일치·고정40파일·역사11DB 중지·최종252파일 hash 보존을 확인했다.
+관련211개 회귀는492.02초에209통과/fixture2실패였다. 불변 credential 원장을 바꾸려던 시험을 현재 세션 만료 주입으로 수정했고, 추가 엄격 decoder 검사까지 포함한 연속 조회36개가65.29초에 통과했다(기존 경고2개). 기존 Job snapshot fixture의 누락된 JobList 타입도 수정하고 해당1개를 재검증했다. 수정 재검을 포함해212개 고유 검사를 검증했으며 미해결 실패는0이다. 전체861개는 수집만 확인했다. ruff234파일·mypy164source·6wheel/190 Python·SQL 일치·기존 API paths/schemas 불변·follow 경로1개 추가·schema026·고정40파일/원본11hash/268요구를 확인했다. 보존 DB14개는 시작/migrate하지 않고 중지 상태만 확인했다.
 
-네 시험 scope를 만들었고 합계 실제 CPU6개와 suspended 교체 Job1개를 생성했다. GPU 작업/설치는0이다. 처음3회 실패 원인(typed list, socket 경로, 교체 도구)을 보존한 뒤 최종 한 여정을 통과했다. 모든 시험 namespace·RBAC·Job/Pod가 정리됐고 각 전용 SA token401을 확인했다. 성공 `.local/access33c/postgres`는 삭제했다. 실패 DB `.local/cluster-acceptance-v033/live/postgres`, `.local/cluster-acceptance-v033/live-final/postgres`, `.local/access33b/postgres`는 **중지/증거 보존**이며 자동 재시작/정산/마이그레이션하지 않는다. 마지막 두 실제 실패 여정의 작업은 이미 Final 정산됐으며 새로 합산하지 않는다. 로그/검사 `.local/cluster-acceptance-v033`, 최종 원시 결과 `.local/access33c`, 배포물 `.local/wheels-v033`. [sanitized 증거](../evidence/gateway-live-2026-09-18.json)를 따른다.
+[검증 JSON](../evidence/stream-follow-2026-09-18.json)을 따른다. 로그 `.local/stream-v034`, 실제 결과 `.local/follow34`, 배포물 `.local/wheels-v034`. 최종 source/test/API261개 hash를 대조했다. 새 `.local/follow34/postgres`는 삭제했다. 과거11개 역사 DB와 v0.33 실패 증거 DB3개(`.local/cluster-acceptance-v033/live/postgres`, `.local/cluster-acceptance-v033/live-final/postgres`, `.local/access33b/postgres`)는 중지/보존하며 자동 재시작/합산/마이그레이션하지 않는다. 권한 회수0.373초는 이번 개발 환경의 연결 종료 관측이며 운영 stream p99 또는 최종 byte 차단 보장이 아니다.
 
-v0.33에서는 지정 cluster UID/직접 CA와 workstation1 UID·Ready·schedulable·CPU/RAM 요청 여유·고정 image cache를 재확인했다. 아래 GPU 상세/다른 node 상태는 이전 관측이며 이번에 재측정하지 않았다.
+v0.34 실행 전 지정 cluster UID/직접 CA와 workstation1 UID/Ready/schedulable·CPU/RAM/Pod 여유·고정 cache를 다시 확인했다. 아래 GPU 상세와 다른 node 상태는 과거 이력이다.
 
 ## 개발 호스트와 실행 클러스터 — GPU 상세는 v0.21 이력
 
@@ -47,9 +47,9 @@ v0.25의 `.local/inventory-v025/postgres`는schema020/중지 상태다. CPU work
 
 ## 다음 연속 구현 묶음
 
-1. **R-07b4-b1 stream 계약**: watch/log의 허용 대상·현재 UID/owner·재인가 간격·연결 수명·읽기 timeout·buffer byte 상한·느린 소비자 종료·회수/DB단절 시 buffer 폐기를 수치로 설계한다. 기존 로컬2초 새 요청 수용과 운영 stream 회수 SLO를 구분한다.
-2. **R-07b4-b2 구현/검증**: 계약 뒤 별도 transport/API·CLI·capability 연결, 중간 회수·만료·UID 교체·slow consumer·backpressure·DB 장애/재시작 검증을 한 묶음으로 진행한다. 현재 snapshot을 stream 지원이라고 표시하지 않는다.
-3. 실행 cluster는 사용자가 지정한 test cluster를 계속 사용한다. 새 scope/전용 SA/짧은 임시 DB 경로를 사용하고 실행 직전 대상/자원/cache를 확인한다. 관리자 credential은 bootstrap 메모리에서만 쓴다. 운영 공개 endpoint/TLS CA/OIDC/키/restore anchor는 미확인이다.
-4. 범용 학습·실제 멀티노드 추론·자동 선점·mandatory 보고/ETA·partition/fencing/독립 deadline·HA/부하·history retention은 별도 gate다.
+1. **R-07b4-b2-w native watch**: 별도 provider의 watch 최소권한·초기 list/RV 연결·scope-bound cursor·410/재list/BOOKMARK를 구현하고 실제 kubectl·연결 중 회수/UID 교체/재시작 검증을 묶는다. 현재 sampled follow를 Kubernetes watch로 광고하지 않는다.
+2. **R-07b4-b2-l Pod log**: 기존 observer 권한을 확대하지 않고 신규 명시 log profile/version·새 migration/API/감사·전용 provider 계약부터 구현한다. Pod UID/attempt/container 선택과 읽기 전후 UID 확인, chunk quarantine·JSON 문자열·재인가/회수/byte 상한 검증을 연결한다. 구체 계약은 stream 문서를 따른다.
+3. test cluster는 계속 사용하되 새 전용 namespace/SA·짧은 임시 DB 경로를 만들고 실행 직전 대상/자원을 확인한다. 관리자 credential은 bootstrap 메모리에서만 사용한다. 과거 scope/실패 DB는 재사용하지 않는다.
+4. 운영 endpoint/CA·OIDC·전역 연결 제한·외부 restore anchor·HA/부하와 범용 학습·멀티노드 추론·자동 선점·mandatory 보고/ETA·partition/독립 deadline은 별도 gate다.
 
-전체 완료율을 시험 수로 환산하지 않는다. 실제 CPU 두 사용자 제한 조회 수용과 운영용 전체 GPU 플랫폼 완료를 구분한다.
+전체 완료율을 시험 수로 환산하지 않는다. stream 기반 구현과 native watch/log 및 운영 수용을 구분한다.

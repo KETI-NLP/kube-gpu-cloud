@@ -127,3 +127,13 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 ## v0.33 — R-07b4-a 실제 접근 수용
 
 [R-07b4-a 계약](gateway-live-contract.md)과 [현재 인계](status.md)에서 지정 테스트 클러스터의 실제 두 사용자 CPU UID 격리, project 위임, DB/API 장애, 회수/만료, 동일 이름 UID 교체, Credit 불변과 정리를 추적한다. agent의 명시 CA 기반 HTTPS loopback 연결과 실제 typed-list 응답 호환을 포함한다. 다음 연속 구현은 R-07b4-b1 stream 재인가/timeout/buffer/회수 수치 계약 → b2 watch/log 구현과 부정·장애 검증이다. 운영 endpoint/CA·OIDC/restore anchor·HA와 일반 학습/멀티노드 추론은 별도 gate다.
+
+
+## v0.34 — 연속 조회 구현 순서
+
+| 요구/티켓 | 구현·검증 | 남은 범위 |
+|---|---|---|
+| UR-01, AC-03/04, R-07b4-b1/b2-a | [stream 계약](stream-follow-contract.md), [실측 증거](../evidence/stream-follow-2026-09-18.json): sampled NDJSON API/CLI·권한/기한/UID 재검사·연결 중 회수·slow consumer/byte/실행 슬롯 제한 | native watch의 RV/cursor/재연결, 신규 명시 log profile·전용 provider·UID별 로그 |
+| FR-07/14/15/46, UR-02 | 실제 CPU2개 Final Credit·stream 전후 원장/예약/조사 불변·SA 정리 | 물리 지출 상한·독립 deadline·운영 복구 |
+
+원본268행·11hash를 보존한다. b2-w native watch → b2-l 신규 로그 권한/전송을 계약/구현/부정·장애 시험 단위로 이어간다. 운영 공개 endpoint/CA·OIDC·HA/전역 quota·부하는 미완료다.

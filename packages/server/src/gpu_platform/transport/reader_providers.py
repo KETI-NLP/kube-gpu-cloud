@@ -24,13 +24,6 @@ class ReaderProviderStatus(BaseModel):
 def register_reader_providers(app, service, run, token, key, provider):
     manager = ReaderProviderService(service.uow, provider)
 
-    @app.middleware("http")
-    async def private_headers(request, call_next):
-        response = await call_next(request)
-        if request.url.path.startswith("/api/v1/reader-provider"):
-            response.headers["Cache-Control"] = "no-store"
-        return response
-
     @app.get("/api/v1/reader-provider", response_model=ReaderProviderStatus)
     def get(authorization: str | None = Header(default=None)):
         return run(lambda: manager.status(token(authorization)))

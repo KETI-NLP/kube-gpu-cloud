@@ -143,14 +143,6 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader):
 
         return run(work)
 
-    @app.middleware("http")
-    async def private(request, call_next):
-        response = await call_next(request)
-        if request.url.path.startswith("/kubernetes/"):
-            response.headers["Cache-Control"] = "no-store"
-            response.headers["Pragma"] = "no-cache"
-        return response
-
     @app.api_route(
         "/kubernetes/{lease_id}/attempts/{attempt_id}/{path:path}",
         methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],

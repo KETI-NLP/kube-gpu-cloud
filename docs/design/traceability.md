@@ -412,3 +412,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-07/14/15/46, UR-02·권한/장애 NFR | 실제 CPU Final 원장·Credit 대조, 접근 여정 전후 회계 불변, DB중단503·API 재시작, 전용 scope/SA 정리 | 물리 지출 상한·독립 deadline·node/network partition·HA·운영 복원 |
 
 원본268행/11hash를 보존한다. 로컬 회수 관측을 운영 stream SLO로 계산하지 않으며 GPU/멀티노드 추론을 이번 CPU 결과로 대체하지 않는다.
+
+
+## v0.34 — 연속 조회 추가 부분 증거
+
+| 요구/티켓 | 구현·검증 | 남은 범위 |
+|---|---|---|
+| UR-01, AC-03/04, R-07b4-b1/b2-a | [stream 계약](stream-follow-contract.md), [실측 증거](../evidence/stream-follow-2026-09-18.json): sampled NDJSON API/CLI·권한/기한/UID 재검사·연결 중 회수·slow consumer/byte/실행 슬롯 제한 | native watch의 RV/cursor/재연결, 신규 명시 log profile·전용 provider·UID별 로그 |
+| FR-07/14/15/46, UR-02 | 실제 CPU2개 Final Credit·stream 전후 원장/예약/조사 불변·SA 정리 | 물리 지출 상한·독립 deadline·운영 복구 |
+
+원본268행·11hash를 보존한다. b2-w native watch → b2-l 신규 로그 권한/전송을 계약/구현/부정·장애 시험 단위로 이어간다. 운영 공개 endpoint/CA·OIDC·HA/전역 quota·부하는 미완료다.

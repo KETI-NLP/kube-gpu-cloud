@@ -678,7 +678,7 @@ def test_job_snapshot_and_unregistered_token(h, c, o):
             job.update(kind="Job", apiVersion="batch/v1")
             job["metadata"]["namespace"] = up.cfg["namespace"]
             job["status"] = {"active": 1, "succeeded": 0, "private": "hidden"}
-            return {"items": [job], "metadata": {}}
+            return {"kind": "JobList", "apiVersion": "batch/v1", "items": [job], "metadata": {}}
         return up.get(path)
 
     c.p.provider.get = get

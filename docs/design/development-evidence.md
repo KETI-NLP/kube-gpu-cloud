@@ -1,6 +1,16 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.33. 기반9066d2a. [실제 접근 수용 계약](gateway-live-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.34. 기반640d27f. [연속 상태 조회 계약](stream-follow-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.34 권한을 재검사하는 연속 상태 조회
+
+[stream 계약](stream-follow-contract.md), [검증 JSON](../evidence/stream-follow-2026-09-18.json). R-07b4-b1 설계와 b2-a sampled NDJSON follow를 구현했다. 현재 observer 요약 권한을 그대로 사용하며 native Kubernetes watch/로그 권한은 추가하지 않았다. Python client/CLI·OpenAPI·capability를 연결했다.30초/0.5초 재인가·0.75초 검사/0.25초 send·64KiB 프레임/512KiB 연결·lease2/process8·동기4/queue0 상한을 두고, 취소된 동기 작업은 실제 종료 전까지 슬롯을 유지한다.4개 헤더 미들웨어를 body 버퍼 없는 pure ASGI로 통합했다.
+
+실제 두 CPU 작업이 Finished/Succeeded/ReleaseVerified/Final로 정산됐고 차감43,000μC·잔액357,000μC·hold/열린 interval0이다. client/CLI 본인 연속 조회·타인404·연결 중 회수0.373초(개발 수용2초 이내)·같은 이름의 새 suspended Job UID 제외·접근 전후 회계 불변을 통과했다. 새 CPU2개/suspended Job1개/GPU0·설치0이며 전용 namespace/RBAC/Job/Pod 잔여0, 전용 SA token401과 새 DB/토큰/개인 키 삭제를 확인했다.
+
+관련211개 회귀는492.02초에209통과/fixture2실패였다. 불변 credential 원장을 바꾸려던 시험을 현재 세션 만료 주입으로 수정했고, 추가 엄격 decoder 검사까지 포함한 연속 조회36개가65.29초에 통과했다(기존 경고2개). 기존 Job snapshot fixture의 누락된 JobList 타입도 수정하고 해당1개를 재검증했다. 수정 재검을 포함해212개 고유 검사를 검증했으며 미해결 실패는0이다. 전체861개는 수집만 확인했다. ruff234파일·mypy164source·6wheel/190 Python·SQL 일치·기존 API paths/schemas 불변·follow 경로1개 추가·schema026·고정40파일/원본11hash/268요구를 확인했다. 보존 DB14개는 시작/migrate하지 않고 중지 상태만 확인했다.
+
+초기 빠른 단위 fixture2개는 지나치게 짧은 검사 시간 때문에 실패해 시험 시간만 조정했고 이후20개를 통과했다. 첫 integration은 만료 fixture의 schema 오류1개였고 그 다음 불변 이력 trigger 거절을 확인해 현재 세션 만료 주입으로 바로잡았다. 제품 이력 보호를 약화하지 않았다. 최종 code/test/API261개 hash와 배포물을 대조했다. 최초 hash 고정 뒤 변경은 기존 Job fixture1개뿐이며 재검 후 hash를 갱신했다. 원시 로그 `.local/stream-v034`, 실제 여정 `.local/follow34`, wheels `.local/wheels-v034`. 운영 분산 SLO·최종 네트워크 byte cutoff·native watch/log 완료로 계산하지 않는다.
 
 ## v0.33 실제 두 사용자 CPU·TLS gateway 수용
 

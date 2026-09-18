@@ -547,6 +547,43 @@ class Client:
         issued = self.issue_cluster_credential(lease_id)
         return self.cluster_snapshot(issued["token"], lease_id, attempt_id, resource)
 
+    def follow_cluster_objects(self, lease_id, attempt_id, resource, seconds=30):
+        from gpu_platform_client.follow import decode
+
+        if resource not in {"jobs", "pods"} or type(seconds) is not int or not 1 <= seconds <= 30:
+            raise ValueError("follow requires jobs/pods and 1..30 seconds")
+        if self.http.base_url.scheme != "https":
+            raise ValueError("follow requires HTTPS")
+        issued = self.issue_cluster_credential(lease_id)
+        with self.http.stream(
+            "GET",
+            f"/api/v1/cluster-reader/{lease_id}/attempts/{attempt_id}/{resource}/follow",
+            params={"seconds": seconds},
+            headers={
+                "Authorization": "Bearer " + issued["token"],
+                "Accept": "application/x-ndjson",
+                "Accept-Encoding": "identity",
+            },
+            timeout=5,
+        ) as response:
+            if response.status_code != 200:
+                raise ApiError(
+                    response.status_code, "StreamRequestRejected", "연속 조회가 거절됐습니다."
+                )
+            if (
+                response.headers.get("content-type", "").split(";")[0] != "application/x-ndjson"
+                or response.headers.get("content-encoding", "identity") != "identity"
+            ):
+                raise ApiError(502, "InvalidStream", "연속 조회 응답 형식이 다릅니다.")
+            try:
+                yield from decode(response.iter_raw(), resource)
+            except (ValueError, UnicodeError, RecursionError, httpx.HTTPError):
+                raise ApiError(
+                    503,
+                    "StreamInterrupted",
+                    "연속 조회가 완료되지 않았습니다. 권한/상태를 다시 확인하세요.",
+                ) from None
+
     def cluster_gateway(self, lease_id, attempt_id):
         return self.request(
             "GET", f"/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/gateway"

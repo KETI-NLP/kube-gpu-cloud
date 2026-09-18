@@ -149,3 +149,16 @@ def register_access_cli(app, connection, emit):
     def cluster_read(ctx: typer.Context, lease_id: str, attempt_id: str, resource: str):
         with connection(ctx) as client:
             emit(client.read_cluster_objects(lease_id, attempt_id, resource))
+
+    @access.command("follow")
+    def cluster_follow(
+        ctx: typer.Context,
+        lease_id: str,
+        attempt_id: str,
+        resource: str,
+        seconds: Annotated[int, typer.Option(min=1, max=30)] = 30,
+    ):
+        ctx.obj["private_credential"] = True
+        with connection(ctx) as client:
+            for value in client.follow_cluster_objects(lease_id, attempt_id, resource, seconds):
+                typer.echo(json.dumps(value, ensure_ascii=False, separators=(",", ":")))

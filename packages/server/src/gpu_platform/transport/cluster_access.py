@@ -51,14 +51,6 @@ def register_cluster_access(app, service, run, token, key, signer, provider, rea
             raise Problem("InvalidRevision", 400, "If-Match 형식이 잘못되었습니다.")
         return int(value[1:-1])
 
-    @app.middleware("http")
-    async def private_headers(request, call_next):
-        response = await call_next(request)
-        if request.url.path.startswith(("/api/v1/cluster-issuer", "/api/v1/cluster-reader")):
-            response.headers["Cache-Control"] = "no-store"
-            response.headers["Pragma"] = "no-cache"
-        return response
-
     @app.get("/api/v1/cluster-issuer", response_model=IssuerStatus)
     def issuer_status(authorization: str | None = Header(default=None)):
         return run(lambda: issuer.status(token(authorization)))

@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import time
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
@@ -28,6 +29,7 @@ from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.kubernetes_reader import register_kubernetes_reader, status_response
+from gpu_platform.transport.private_headers import PrivateHeaders
 from gpu_platform.transport.reader_providers import register_reader_providers
 from gpu_platform.transport.recovery import register_recovery
 from gpu_platform.transport.reports import register_reports
@@ -43,6 +45,7 @@ from gpu_platform.transport.schemas import (
     WorkloadPage,
     WorkloadView,
 )
+from gpu_platform.transport.snapshot_follow import register_snapshot_follow
 
 CAPABILITIES = {
     "reader_provider_management": "experimental-verified-upstream-v1",
@@ -134,8 +137,17 @@ def create_app(
         raise RuntimeError(
             "Only explicit local-development profile is implemented; cursor key >=32 required"
         )
-    app = FastAPI(title="GPU Platform local development API", version="0.1.0")
+
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            yield
+        finally:
+            app.state.follow_calls.close()
+
+    app = FastAPI(title="GPU Platform local development API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(BodyLimit)
+    app.add_middleware(PrivateHeaders)
 
     @app.exception_handler(Problem)
     async def problem_handler(request, error):
@@ -265,6 +277,11 @@ def create_app(
         enabled = run(lambda: CreditService(service.uow).mode(token(authorization)))["enabled"]
         return {
             **CAPABILITIES,
+            "cluster_snapshot_follow": "experimental-sampled-ndjson-v1"
+            if gateway_tls and cluster_signer and reader_provider and cluster_reader
+            else False,
+            "kubernetes_watch": False,
+            "pod_logs": False,
             "kubernetes_reader": "experimental-loopback-tls-exec-v1"
             if gateway_tls and cluster_signer and reader_provider and cluster_reader
             else False,
@@ -418,6 +435,7 @@ def create_app(
         app, service, run, token, key, cluster_signer, reader_provider, cluster_reader
     )
     register_kubernetes_reader(app, sessions, run, token, gateway_tls, cluster_reader)
+    register_snapshot_follow(app, sessions, run, token, gateway_tls, cluster_reader)
     register_access_leases(
         app, service, run, token, key, sessions if cluster_signer and reader_provider else None
     )
