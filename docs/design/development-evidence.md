@@ -1,6 +1,34 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.25. 기반0fc772c. [현재 검증 계약](inventory-live-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+2026-09-18 / v0.26. 기반3565974. [현재 연결 계약](inventory-links-contract.md), [인계](status.md)를 따른다. 아래 버전별 결과는 당시 역사다. 과거 실패/잔액을 합치거나 소급 수정하지 않는다.
+
+## v0.26 scope·attempt 조사 참고 연결
+
+G-02d의 `OperatorContextOnly` 관계를 migration021·application/port/PostgreSQL/transport·client/CLI로 구현했다. 불변 중앙 명령의 source/cluster/namespace와 attempt→agent binding, 입력 source·namespace UID와 중앙 scope pin을 검사한다. 물리 Job/Pod 소유권을 추정하거나 orphan에 가짜 attempt를 만들지 않는다.
+
+- 연결 당시 scope revision·scan seq/digest·전체 scan·실행/기존 사건 상태와 명령 ID/hash를 보존한다. 나중에 사건이 생기거나 상태가 바뀌어도 원본 snapshot은 그대로이고 목록의 current_*에 현재 상태를 표시한다.
+- 현재 policy_admin, tenant/project 범위·활성 agent·현재 attempt·If-Match·멱등 key를 검사한다. 링크/event/감사/멱등 응답을 같은 transaction으로 기록한다. 같은 요청 경합은 효과1회, 다른 key의 같은 revision은 하나만 성공한다. 감사 실패는 전체 rollback한다.
+- scope 상태/request ID와 기존 조사·회계는 그대로다. AttemptLinked timeline event와 scope revision만 증가한다. 대기 중인 해제 검토의 request/기한/digest를 바꾸지 않으며 기존 ACK 경로로 해제할 수 있다.
+- 작업별 중앙 명령 binding 조회에는 agent/attempt/created_at/id 복합 인덱스를 추가했다. 기존 agent 전체 이력용 poll 인덱스와 분리했다. 대규모 부하 SLO를 실측한 것은 아니다.
+- scope→workload 및 workload→scope API/client/CLI, 링크 상세, diagnostics 첫10개+다음 순번을 제공한다. 목록은 limit≤200/단조 position cursor로 큰 context 없이 조회한다. 현재 ACL을 매 요청 재검사한다.
+
+### 검증 결과
+
+새 연결 검사25개는 snapshot/현재 상태 분리·기존/후속 사건·잘못된 신원/binding·권한 철회·CAS/key 경합·감사 rollback·불변 행·bounded pagination·불완전 scan·실제 HTTP/CLI와 서버 재시작을 포함한다. 기존 report/checkpoint upgrade에 schema020→021 조합1개를 추가했다. 이전 scope/event와 보고/체크포인트 자료는 그대로이며 자동 link 생성은0이다.
+
+관련 **75개가132.04초에 통과**했다. 실제 loopback 서버를 별도 프로세스로 재시작한 뒤 같은 CLI 연결 요청을 재전송해 원래 결과와 효과1회임을 확인했다. 양방향 CLI·client·diagnostics가 일치했다. DDP fixture의 GPU2 예약·180,000μC hold·잔액·원장·구간은 scope 연결과 해제 전후 그대로이고 작업은 Running을 유지했다. 별도 사건 fixture에서는 scope Clear 이후에도 attempt 사건 Open/ReleaseUnknown을 보존했다.
+
+첫 연결23개 실행의3실패는 테스트의 SQL percent 이스케이프, TestClient의 예외 재전파 기대값, error envelope 접근을 수정했다. 제품 경로의20개는 그 실행에서 통과했고 이후 최종 관련75개를 다시 통과했다. 실패 기록도 보존한다. 전체547개가763.17초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 이후 명령 조회 인덱스를 보강한 최종 소스는 관련75개를144.63초에 다시 통과했다. 전체547개는 인덱스 보강 전이며 겹치는 대상 검사는 합산하지 않는다.
+
+ruff181파일·mypy129source·OpenAPI를 확인했다. 새 API는 URI3개/operation4개, schema4개이고 기존 path 내용은 같으며 DiagnosticsView에 inventory_links만 추가했다. 6wheel offline build와 내부150개 Python/SQL의 소스 일치, migration021 포함을 확인했다. migration001~020·SDK·고정 학습/Job/relay 총34파일은 기반HEAD와 같다. 의존성/uv.lock 변경은 없다. 기존 실제 검증 도구의 DB 설명은 schema020 고정 문구를 제거하여 이후 버전에서도 잘못된 schema 번호를 표시하지 않게 했다(실행 흐름 변경 없음).
+
+### 환경·보존·후속
+
+개발 호스트 san-Precision-5820-Tower/Python3.12.10을 확인했다. 이번에는 임시 PostgreSQL과 fixture를 사용했으며 원격 cluster 호출/CPU·GPU Job/설치/새 영속 DB는0이다. 실행 클러스터의 최신 실측은 v0.25 증거이며 이번에 다시 측정한 것으로 표시하지 않는다.
+
+과거10DB와 `.local/inventory-v025/postgres`까지11개를 pg_ctl status로만 조회해 모두exit3인 것을 확인했고 열거나 migrate하지 않았다. 기존 Unknown/열린 회계, v0.20 실패producer를 보존했다. 원본 handoff11hash·요구268행은 그대로다. 원시 로그/검증 자료는 `.local/inventory-links-v026`, 공유 요약은 [검증 JSON](../evidence/inventory-links-2026-09-18.json)에 남긴다.
+
+관계는 조사 참고 자료다. agent UID에 근거한 실제 객체 소유권 자동 연결, 기존 연결의 정정/retention, 운영 OIDC·독립 inventory.review, AccessLease/gateway/제한 kubeconfig, 실제 partition·물리 fencing·독립 deadline·HA/부하는 남아 있다. 다음 묶음은 운영 권한과 AccessLease lifecycle의 구현 계약·API/CLI다. gateway가 준비되지 않은 상태에서 관리자 token 복사나 빈 kubeconfig로 발급 기능을 대신하지 않는다.
 
 ## v0.25 실제 중앙 inventory·CPU·Credit 여정
 

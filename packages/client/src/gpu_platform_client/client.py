@@ -42,6 +42,31 @@ class Client:
             )
         return response.json()
 
+    def link_inventory_attempt(self, agent_id, values, revision, key):
+        return self.request(
+            "POST",
+            f"/api/v1/inventory-scopes/{agent_id}/attempt-links",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def inventory_attempt_links(self, agent_id, after_position=0, limit=50):
+        return self.request(
+            "GET",
+            f"/api/v1/inventory-scopes/{agent_id}/attempt-links",
+            params={"after_position": after_position, "limit": limit},
+        )
+
+    def inventory_attempt_link(self, agent_id, link_id):
+        return self.request("GET", f"/api/v1/inventory-scopes/{agent_id}/attempt-links/{link_id}")
+
+    def workload_inventory_links(self, workload_id, after_position=0, limit=50):
+        return self.request(
+            "GET",
+            f"/api/v1/workloads/{workload_id}/inventory-links",
+            params={"after_position": after_position, "limit": limit},
+        )
+
     def inventory_scopes(self, project_id, after_id=None, limit=50):
         params = {"project_id": project_id, "limit": limit}
         if after_id:

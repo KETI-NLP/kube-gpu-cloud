@@ -120,3 +120,50 @@ class InventoryEvents(BaseModel):
 class InventoryScopes(BaseModel):
     items: list[ScopeView]
     next_after_id: UUID | None
+
+
+class InventoryLinkInput(Input):
+    attempt_id: UUID
+    source_id: UUID
+    namespace_uid: UUID
+    scan_digest: str = Field(pattern=r"^[a-f0-9]{64}$")
+    reason: str = Field(min_length=1, max_length=256, pattern=r"\S")
+
+
+class InventoryLinkBase(BaseModel):
+    relation: Literal["OperatorContextOnly"] = "OperatorContextOnly"
+    id: UUID
+    position: int
+    agent_id: UUID
+    workload_id: UUID
+    attempt_id: UUID
+    actor_id: UUID
+    source_id: UUID
+    namespace_uid: UUID
+    scope_revision: int
+    scan_seq: int
+    scan_digest: str
+    investigation_id: UUID | None
+    investigation_revision: int | None
+    reason: str
+    created_at: datetime
+
+
+class InventoryLinkView(InventoryLinkBase):
+    tenant_id: UUID
+    project_id: UUID
+    context: dict
+
+
+class InventoryLinkSummary(InventoryLinkBase):
+    current_scope_state: Literal["Quarantined", "ClearRequested", "Clear"]
+    current_investigation_id: UUID | None
+    current_investigation_state: Literal["Open", "Recovered"] | None
+    current_investigation_revision: int | None
+    current_attempt_phase: str
+    current_release_state: str
+
+
+class InventoryLinkPage(BaseModel):
+    items: list[InventoryLinkSummary]
+    next_after_position: int | None

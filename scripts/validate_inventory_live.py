@@ -96,7 +96,7 @@ class InventoryRun(LiveRun):
             "cluster_uid": self.cfg["cluster_uid"],
             "gpu_jobs": 0,
             "automatic_retries": 0,
-            "central_db": "new schema020 database",
+            "central_db": "new isolated database",
             "fault_scope": "one central inventory ACK response; no network/node partition",
             "stages": [],
         }

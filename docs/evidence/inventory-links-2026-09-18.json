@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.26 / G-02d operator scope-attempt context links",
+  "date_local": "2026-09-18",
+  "base_commit": "3565974e3ee752c4179e966856cc748e8132782d",
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "python": "3.12.10",
+    "execution_cluster": "not contacted; last live evidence v0.25"
+  },
+  "validation_scope": {
+    "postgresql": "ephemeral test databases",
+    "kubernetes": "fixtures",
+    "http_cli_restart": "real loopback API process restart and separate CLI processes",
+    "cluster_requests": 0,
+    "cpu_jobs": 0,
+    "gpu_jobs": 0,
+    "cluster_installs": 0,
+    "new_persistent_databases": 0,
+    "historical_databases_opened": 0
+  },
+  "semantics": {
+    "relation": "OperatorContextOnly",
+    "physical_ownership_proven": false,
+    "binding_checks": [
+      "tenant",
+      "project",
+      "attempt-agent",
+      "immutable command source/cluster/namespace",
+      "scope source/namespace UID",
+      "scope revision and scan digest"
+    ],
+    "immutable_context": [
+      "scope scan",
+      "command ID/hash",
+      "attempt status",
+      "existing investigation ID/revision and snapshot"
+    ],
+    "current_projection_separate": true,
+    "case_created_after_link_visible_without_rewriting_context": true,
+    "creates_or_recovers_investigation": false,
+    "scope_state_changed_by_link": false,
+    "scope_revision_increment_and_event": true,
+    "pending_clear_request_and_expiry_preserved": true,
+    "quota_or_credit_mutations": false
+  },
+  "tests": {
+    "new_link_cases": 25,
+    "new_schema020_upgrade_case": 1,
+    "related": {
+      "passed": 75,
+      "warnings": 2,
+      "seconds": 132.04
+    },
+    "full_suite": {
+      "passed": 547,
+      "warnings": 2,
+      "seconds": 763.17
+    },
+    "full_suite_before_final_command_lookup_index": true,
+    "subsets_overlap_full_suite": true,
+    "initial_test_harness_failures": 3,
+    "initial_passed": 20,
+    "ddp_credit_invariance": {
+      "reserved_gpu_units": 2,
+      "hold_microcredits": 180000,
+      "balance_ledger_intervals_unchanged": true
+    },
+    "immutable_rows_and_pagination": {
+      "limit_max": 200,
+      "diagnostics_preview": 10,
+      "ordered_page_rows_verified": 12
+    },
+    "new_test_cases_include": [
+      "server restart/idempotent CLI replay",
+      "scope/workload/client/diagnostics reads",
+      "current case vs captured context",
+      "incomplete scan without clear permission",
+      "scope Clear with attempt Open/ReleaseUnknown",
+      "writer ACL/revocation",
+      "project isolation/read revocation",
+      "source/namespace/command binding rejection",
+      "CAS and same-key concurrency",
+      "audit failure transaction rollback"
+    ],
+    "final_related": {
+      "passed": 75,
+      "warnings": 2,
+      "seconds": 144.63
+    }
+  },
+  "checks": {
+    "ruff_formatted_files": 181,
+    "mypy_sources": 129,
+    "requirements": 268,
+    "original_handoff_hashes": 11,
+    "openapi_snapshot_current": true,
+    "added_paths": 3,
+    "added_operations": 4,
+    "added_schemas": 4,
+    "old_paths_unchanged": true,
+    "changed_existing_schemas": [
+      "DiagnosticsView"
+    ],
+    "immutable_files": 34,
+    "wheels": 6,
+    "matching_wheel_source_sql_items": 150,
+    "schema021_in_wheel": true
+  },
+  "historical_db_pg_ctl_exit_codes": {
+    ".local/postgres": 3,
+    ".local/cpu-live/postgres": 3,
+    ".local/gpu-live-v015/postgres": 3,
+    ".local/gpu-hold-v015/postgres": 3,
+    ".local/ddp-v016/postgres": 3,
+    ".local/ddp-v017/postgres": 3,
+    ".local/ddp-v018/postgres": 3,
+    ".local/checkpoint-v019/postgres": 3,
+    ".local/checkpoint-v020/postgres": 3,
+    ".local/checkpoint-v021/postgres": 3,
+    ".local/inventory-v025/postgres": 3
+  },
+  "source_sha256": {
+    "api/openapi.json": "363e5b8c6aac9a40cf4a58264c641333de1df061c14e31c43c73a284d45a99f4",
+    "packages/cli/src/gpu_platform_cli/main.py": "eb202fdca15aed869b82b24f3dbd9573a577dc1942a3c167180408a90ec4b72b",
+    "packages/client/src/gpu_platform_client/client.py": "c9b83b5b8f95e5aa52b765bd8b8b6780ad0b866cd1f84ebe5d6985337d163301",
+    "packages/server/src/gpu_platform/adapters/postgres/database.py": "601cf7b78e70999b449f15d55c4f577f71dd7bc5c470c9de43ac1f0c950189db",
+    "packages/server/src/gpu_platform/adapters/postgres/inventory_links.py": "29b8061030bf47a68106a5aa924e3a868169dc157396f7df0968059e56fdcdca",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/021_inventory_attempt_links.sql": "8964328d5ff0914dcae277fe72c7134860fd0ca0d24eaa0975d45d4d8f8da8f3",
+    "packages/server/src/gpu_platform/application/administration.py": "b5e9337daf630801e8192ae8a9217cd5babd8b6475c6fffd1d4c6dac916192be",
+    "packages/server/src/gpu_platform/application/inventory_links.py": "ae33b86f091ca067e558191d79497c8f6722499280416905857575561a5fe35b",
+    "packages/server/src/gpu_platform/application/ports.py": "81becd0741bacfe81422610bca7449d6b75281e54ff8c8cb9eb46cd7165dbb91",
+    "packages/server/src/gpu_platform/modules/inventory/ports.py": "5c35282bd1f6f5aa0137136dd41cc593479db6da9c9296a157b924abbfec390b",
+    "packages/server/src/gpu_platform/transport/admin_schemas.py": "1e19fd902a7d6153fb49f0f6b5920a82ad8c6a979949dab9fc9772bb0bcbac66",
+    "packages/server/src/gpu_platform/transport/api.py": "cbbd4cbc50afc66089ac5e78c7eb8bfcdadd9851cf0b0b96cfcc0963cb5eb887",
+    "packages/server/src/gpu_platform/transport/inventory.py": "f4599041da092b5d745018d44b7f2c03bd569c63e3b72117398589573015c66c",
+    "packages/server/src/gpu_platform/transport/inventory_links.py": "be96d914dee75a2e3f8ef8c410554c79722fa815ef38a32adf7a4e6d2b8edb04",
+    "packages/server/src/gpu_platform/transport/inventory_schemas.py": "fec61d11f65de0f124b94d76e3d88a34085a8d9db0e86f43803d351623b71230",
+    "scripts/validate_inventory_live.py": "9bab72965dc462cbd1283a34f37cfefc2ed62d5442fc3fcc027a3e902a738fb9",
+    "tests/test_api_transactions.py": "516fed1d88e1ae85efcc20c352e79b93933c6ab9d58af25856e147f864c7dd19",
+    "tests/test_credit_upgrade.py": "64e030af573efd663200b6308c9cece99790eba6d571349253a436341b34acc5",
+    "tests/test_inventory_control.py": "06463b03d581b531113de0912c7df9f014fde786f447c1848b0d3ec6cd21c644",
+    "tests/test_inventory_links.py": "d2874858ae2aaa8de32e2479cf22f783fa3353b1e20c4273d67d5e05946a6989",
+    "tests/test_upgrade.py": "0646b8e8afbbc557a3d3a7d37ce89ab2a76db50dfe0ecfb7250ee51f00f7bf3b"
+  },
+  "immutable_sha256": {
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/018_rendezvous.sql": "5e88c7c02761bddb3a7e3c81b0e50bf7a4d101849d8a21a0baeeb757723ef5ed",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/008_credit_management.sql": "56abb8dc396781fd159e7f957e69624262dc6a365d460a71a378cd7416cff656",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql": "7ebe6cdefecab29eb79ca6617b95b217b6c6917b6990f570f3504b495d951394",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql": "ea59c44460410082f96d33db882eb442e29cc7fb0d2c1c065a8f96014d3ca1e8",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/010_credit_corrections.sql": "bc67b86c61e21d7fb3a7a9bae6de8aefbb2f6dcb3de7b138d5dc6d9e2a199a51",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/007_credit_foundation.sql": "f403ab2dc601a77fffe30fb0cb2048e921f7ca4ac3394561cb2cb7738f899c28",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/014_progress_reports.sql": "3b8691b743e151b1bdb6a614db76766304838ee461044a41cb248db368e48657",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/019_report_retirement.sql": "358e264b8d388f711dc356a0d1fbd75c1c1a920c9d0be4a76e461f788fe2ee5f",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/001_initial.sql": "901e5aae9392831745312daa94274205fb8fa23c900d5a3cce9549df1858cb4f",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/016_checkpoints.sql": "60e7466b88b833379eab193c5b53fafc17f43b3230d64fcf8e7085433a2e26d2",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/013_group_recovery.sql": "976148ac5f0ca031b50dc702c471fa22cbabc8513494b0a434b847c498466a6a",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/015_pod_reporting.sql": "68585949607c7f3b54c363a2a6b2c0e389f1ca020175aed4ee037fa3173546c7",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/003_identity_diagnostics.sql": "d6b4bf12b3a4d46e80f2300d8066573a13e32a1f011dbed16f79d6e15205d71b",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/011_recovery_and_gpu.sql": "2f1eca88a33d0ee90ccfb2e0383acfec9b40e8e01ec62f3012855c9f08655e08",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql": "5baf1b1c720dab4d1fc033b8e716e383f705c0980842a6c9295b1bd5ecf9f72c",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/006_investigations.sql": "2c84466a4c658ddf851f0e4f99aa83c00f16f5df6d982b4d404925b6dd569ebe",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/009_credit_execution.sql": "04fe880280915295c666380f29e1b5ddbf48f09db3fce4d8dff42490f635a27b",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/002_quota_accounting.sql": "815099eff3cc02a072944176a75058b5f0c96fefd35b49f18825b8fb76ad0453",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/017_checkpoint_reporting.sql": "5b957eb6eeea5a3b3cced0e8faf4e3c1f8381d48d5f4b5aa272e6090649f4f28",
+    "packages/training-sdk/src/gpu_platform_sdk/checkpoint_v1.py": "7e90983529713203bb51ef196069683034585350fcdf0a5fd6d0f248f193f2f5",
+    "packages/training-sdk/src/gpu_platform_sdk/__init__.py": "7c28486b298a638f9b94849a1f8d6d1b3c17c4366f947e213741d36290d57ee8",
+    "packages/training-sdk/src/gpu_platform_sdk/report.py": "c495daa40f3fb6a409e7796c7cc871ee5f27729272694fcc59878e08c9d7c0fa",
+    "packages/training-sdk/src/gpu_platform_sdk/wire.py": "d40dc7c8f7a9e181e865ef45a0e9b8c5889c9cce4091f43fff3a49f3761d42c0",
+    "packages/training-sdk/src/gpu_platform_sdk/checkpoint_reporting.py": "fa513adf758589abca0b480ebde504ce03f4ec5f8b26f8c2eaeae9b840f63c98",
+    "packages/training-sdk/src/gpu_platform_sdk/spool.py": "ddcc1907c808be83ecd63a92fd289293e08f2074f09fba83b23cc887a590089f",
+    "packages/agent/src/gpu_platform_agent/ddp_training.py": "4fd8152993d58b005cf0a475219b8322a1ad359ddb43bb0b4dac2bad1bc4cb96",
+    "packages/agent/src/gpu_platform_agent/ddp_reporting.py": "5e660a2eb442715b27b6c26f215dedf2d6d746e263ee01490b58f2837aec8f0e",
+    "packages/agent/src/gpu_platform_agent/checkpoint_training.py": "681300423d2af80662bdbea12d4480394f53a69d9a2d5e9f63200a7b22e3f5e5",
+    "packages/agent/src/gpu_platform_agent/checkpoint_reporting.py": "1212a8192a4483916148c2ca5cf0786de6862ac44baf30caaebdc7806eb4689c",
+    "packages/agent/src/gpu_platform_agent/checkpoint_jobs.py": "4db7e59d3a19525de22b65ea3fe7fdfbc105e3619bfdd3cd14107151380d5193",
+    "packages/agent/src/gpu_platform_agent/ddp_jobs.py": "f17c13eeba546e6d98835ae1314c5f11a903716bcbdee40e78f15d0837605053",
+    "packages/agent/src/gpu_platform_agent/gpu_jobs.py": "7cc902473f7a219f08dc25a0654f86440651496274f0533338a6ca31ceef1977",
+    "packages/agent/src/gpu_platform_agent/report_relay.py": "ea57905b763aa72f934cd64ba76f9e9248d4927935f9874f61c6c7a0bb6baf15",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/020_inventory_scopes.sql": "b850ca9d4f2a49c81cea993bccbb37ec771a24ab771f6711852eb33384f86e1e"
+  },
+  "wheel_sha256": {
+    "gpu_platform_client-0.1.0-py3-none-any.whl": "6e6fe95b16a8eeafd6cd50640dd2fec3d7834ba0af40cfd91ecd0c2c9a266ab8",
+    "gpu_platform_server-0.1.0-py3-none-any.whl": "b63511d356395c739df670d088bc04fac36801dcc7041ba6eea99257186b411f",
+    "gpu_platform_agent-0.1.0-py3-none-any.whl": "97c54b4117a09d8af1ea00363c7dfabe132286399dca71b8c59dd7f2151597ea",
+    "gpu_platform_evidence-0.1.0-py3-none-any.whl": "08988e218b7ae24c39b4633ec20be146dd96ecd85547737882d6ec06168f2cf5",
+    "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "207ea9a9cedaf03570ed5659ce1b5091a0abdab75c8ea1d6770c14a07c12a38a",
+    "gpu_platform_cli-0.1.0-py3-none-any.whl": "3910fda27b7c76077ce951dbce4bfb5b2582516a709b4f5ab13a5d2d0ddf7e17"
+  },
+  "raw_evidence_sha256": {
+    ".local/inventory-links-v026/initial-links.log": "3b1b65c745693b8289683e34817ade5dda4667ba370856626141ff7ab568a4d8",
+    ".local/inventory-links-v026/related.log": "94cbe8879247e98200f75314260fd1e3efa23fd65d9e244e982536c4b1f4be2c",
+    ".local/inventory-links-v026/collect.log": "14f4e199cba8fdd60c28ab326584bb0a2589c65e283ba481a64ddcfbbb837026",
+    ".local/inventory-links-v026/lint.log": "b93de32ae4b6f3259a044f9f50e884f8b03c5e2114b3c741a38ca6a4af6c2a4d",
+    ".local/inventory-links-v026/typing.log": "8b5797357e93091221a6fcd852b451114a3ea8e2435b261bb73dd79f29e7412b",
+    ".local/inventory-links-v026/openapi.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    ".local/inventory-links-v026/wheels.log": "7e38e08a3c6330306e2492264e817cc9f64a96409572b4b9c5cde256d38452a4",
+    ".local/inventory-links-v026/verification.json": "dba7860bb9573bbf234a9e1e973018a9b834164e1d0703c069bf4e28441915de",
+    ".local/inventory-links-v026/historical-db-status.json": "a72f859b9a8a5b72d4bb9b1770e18adb6e7ba90a99d31fc6abcf0817f4fcebbf",
+    ".local/inventory-links-v026/full.log": "c4e49e064145af229a4c4966ce3129dcc0cf71d510d9d28c4e476db856136aef",
+    ".local/inventory-links-v026/final-related.log": "68100e53cb05380266a9ccb7f7c9ef456921cd132bf1b6690864248d8855cfa8",
+    ".local/inventory-links-v026/schema021-before-index.sql": "2710712f23e5940059f3edc67cc4892f39bf5280cc68dbee8a3d096004aa03e7"
+  },
+  "limitations": [
+    "Context association is not physical Job/Pod ownership or release evidence.",
+    "Manual local policy_admin action; production OIDC and delegated inventory.review are not implemented.",
+    "Only current attempts can receive new context links; previously recorded links remain readable.",
+    "Existing link correction/retention, agent UID-based automatic links, access gateway/kubeconfig and HA/restore/load remain future work.",
+    "No real cluster, GPU, network partition, admission fencing or independent deadline was tested in this milestone."
+  ]
+}

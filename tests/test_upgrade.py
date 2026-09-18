@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 20
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 21
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -119,7 +119,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
 
 
-@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19])
+@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20])
 def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, source_schema):
     name = "report_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -174,6 +174,20 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
                 0
             ]
             history = c.execute("SELECT * FROM control.progress_reports").fetchall()
+            inventory_before = {}
+            if source_schema >= 20:
+                c.execute(
+                    "INSERT INTO control.inventory_scopes(agent_id,tenant_id,project_id,namespace_uid) VALUES (%s,%s,%s,%s)",
+                    (agent, TENANT, PROJECT, str(uuid4())),
+                )
+                c.execute(
+                    "INSERT INTO control.inventory_events(agent_id,revision,kind,body) VALUES (%s,1,'Bound','{}')",
+                    (agent,),
+                )
+                inventory_before = {
+                    t: c.execute(f"SELECT * FROM control.{t}").fetchall()
+                    for t in ("inventory_scopes", "inventory_events")
+                }
         migrate(dsn)
         migrate(dsn)
         with psycopg.connect(dsn) as c:
@@ -190,8 +204,15 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
             assert c.execute("SELECT * FROM control.progress_reports").fetchall() == history
             assert c.execute("SELECT count(*) FROM control.report_revocations").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.report_retirements").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM control.inventory_scopes").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (20,)
+            assert c.execute("SELECT count(*) FROM control.inventory_scopes").fetchone() == (
+                1 if source_schema >= 20 else 0,
+            )
+            for table, rows in inventory_before.items():
+                assert c.execute(f"SELECT * FROM control.{table}").fetchall() == rows
+            assert c.execute("SELECT count(*) FROM control.inventory_attempt_links").fetchone() == (
+                0,
+            )
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (21,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

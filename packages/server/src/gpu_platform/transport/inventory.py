@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 
 from gpu_platform.application.inventory import InventoryService
 from gpu_platform.domain.models import Problem
+from gpu_platform.transport.inventory_links import register_inventory_links
 from gpu_platform.transport.inventory_schemas import (
     InventoryAck,
     InventoryControl,
@@ -21,6 +22,7 @@ from gpu_platform.transport.inventory_schemas import (
 
 
 def register_inventory(app, service, run, token, key):
+    register_inventory_links(app, service, run, token, key)
     inventory = InventoryService(service.uow)
 
     def response(row):

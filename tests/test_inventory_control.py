@@ -704,6 +704,21 @@ def test_managed_ddp_quarantine_and_review_preserve_live_credit(h, ddp, submit):
         journal.inventory_control.sync(http)
         m = SimpleNamespace(identity=identity)
         assert review(h, m).status_code == 409
+        scope = show(h, m).json()
+        attempt = h.service.workload(h.token, UUID(item["workload_id"]))["attempt_id"]
+        linked = h.client.post(
+            "/api/v1/inventory-scopes/" + identity["agent_id"] + "/attempt-links",
+            json={
+                "attempt_id": str(attempt),
+                "source_id": identity["source_id"],
+                "namespace_uid": cfg["namespace_uid"],
+                "scan_digest": scope["scan_digest"],
+                "reason": "running DDP is contextual evidence, not orphan ownership",
+            },
+            headers=headers(h, "link-running-ddp", scope["revision"]),
+        )
+        assert linked.status_code == 200, linked.text
+        assert unchanged(h) == before
         extra["services"] = []
         journal.inventory()
         journal.inventory_control.sync(http)

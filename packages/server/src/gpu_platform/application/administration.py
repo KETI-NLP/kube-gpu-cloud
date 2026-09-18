@@ -115,6 +115,7 @@ class Administration:
                 "worker_liveness": "unknown",
                 "execution_mode": workload["execution_mode"],
                 "investigation": u.investigations.get(workload),
+                "inventory_links": u.inventory_links.page(actor, workload_id=workload_id, limit=10),
                 "credit_wait_detail": workload.get("credit_wait_detail")
                 if actor.policy_admin
                 else None,

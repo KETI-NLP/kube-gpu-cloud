@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from gpu_platform.transport.inventory_schemas import InventoryLinkPage
 from gpu_platform.transport.investigation_schemas import InvestigationView
 from gpu_platform.transport.schemas import Input
 
@@ -82,6 +83,7 @@ class ReservationView(BaseModel):
 
 
 class DiagnosticsView(BaseModel):
+    inventory_links: InventoryLinkPage
     credit_wait_detail: dict | None = None
     credit_hold: dict | None = None
     workload_id: UUID

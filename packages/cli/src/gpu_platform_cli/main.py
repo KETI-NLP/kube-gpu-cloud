@@ -462,6 +462,55 @@ def retire_report_producer(ctx: typer.Context, agent_id: str, producer_id: str, 
         emit(client.retire_report_producer(agent_id, producer_id, json.loads(request.read_text())))
 
 
+@agent_app.command("inventory-link")
+def inventory_link(
+    ctx: typer.Context,
+    agent_id: str,
+    attempt_id: str,
+    source_id: str = typer.Option(...),
+    namespace_uid: str = typer.Option(...),
+    scan_digest: str = typer.Option(...),
+    revision: int = typer.Option(...),
+    reason: str = typer.Option(...),
+    key: str = typer.Option(...),
+):
+    with connection(ctx) as client:
+        emit(
+            client.link_inventory_attempt(
+                agent_id,
+                {
+                    "attempt_id": attempt_id,
+                    "source_id": source_id,
+                    "namespace_uid": namespace_uid,
+                    "scan_digest": scan_digest,
+                    "reason": reason,
+                },
+                revision,
+                key,
+            )
+        )
+
+
+@agent_app.command("inventory-links")
+def inventory_links(ctx: typer.Context, agent_id: str, after_position: int = 0, limit: int = 50):
+    with connection(ctx) as client:
+        emit(client.inventory_attempt_links(agent_id, after_position, limit))
+
+
+@agent_app.command("inventory-link-show")
+def inventory_link_show(ctx: typer.Context, agent_id: str, link_id: str):
+    with connection(ctx) as client:
+        emit(client.inventory_attempt_link(agent_id, link_id))
+
+
+@workload.command("inventory-links")
+def workload_inventory_links(
+    ctx: typer.Context, workload_id: str, after_position: int = 0, limit: int = 50
+):
+    with connection(ctx) as client:
+        emit(client.workload_inventory_links(workload_id, after_position, limit))
+
+
 @agent_app.command("inventory-list")
 def inventory_list(
     ctx: typer.Context, project_id: str, after_id: str | None = None, limit: int = 50

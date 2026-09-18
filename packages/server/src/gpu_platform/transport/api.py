@@ -38,6 +38,7 @@ from gpu_platform.transport.schemas import (
 )
 
 CAPABILITIES = {
+    "inventory_attempt_links": "experimental-operator-context-v1",
     "inventory_management": "experimental-reviewed-scope-v1",
     "execution_mode": "fake",
     "cpu_job_adapter": "experimental-cpu-smoke-tested",
