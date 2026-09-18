@@ -1,4 +1,26 @@
-# 다음 세션 인계 상태 — v0.38 추론 초안·사전 점검
+# 다음 세션 인계 상태 — v0.39 실제 추론 수용 실행기
+
+2026-09-18. 기반 `ef077f6`. 최신 commit은 git log -1로 확인한다. [현재 실행 계약](inference-trial-contract.md) → [최신 증거](../evidence/inference-trial-2026-09-18.json) → [추론 초안 계약](serving-drafts-contract.md)을 읽는다.
+
+R-04b-GPU 실행 준비를 구현했다. scripts/validate_inference_live.py의 기본 모드는 읽기 전용이며 --server-dry-run은 LWS와 두 rank StatefulSet의 서버 검증만 수행한다. --execute는 fresh gate 통과 후 고정2GPU/900초 시험을 시작한다. --cleanup-only는 원래 journal로 UID/owner를 대조해 정리한다. 이미 승인된 Volcano/LWS 설치·CPU 시험 승인은 다시 묻지 않는다. cache 삭제·디스크 변경은 임의로 하지 않는다. 현재 제품은 v0.38 Draft/Stopped/비구속 사전 점검 상태이며 실제 serving admission은 아직 없다.
+
+## 최신 확인과 남은 조건
+
+2026-09-18 08:34 UTC 조회: 지정 cluster와 workstation1/spark UID 일치, 두 노드 Ready·schedulable/GPU1씩, Volcano/LWS4 controller UID·current generation·Available1. 활성 GPU 요청 Pod와 두 GPU compute process 목록이 비어 있었다. workstation1 여유38,387,417,088 bytes(약35.75GiB), 준비 기준42,324,851,836 bytes(약39.42GiB). 약3.67GiB 차이는 보수적 기준과의 차이이며 실제 image 확장량 실측은 아니다. 공간 확보 질문의 구체 답변은 아직 없고 cache는 삭제하지 않았다.
+
+최종 실제 실행기 preflight는 StoragePreparationRequired로 차단됐다. GPU 작업/모델 요청/image pull/weight 다운로드/지속 자원 생성은0이다. 실제 dry-run3개는 수용·후속404였으며 trial namespace webhook 전체를 검증한 것은 아니다. 기존 승인 stack을 재설치/철거하지 않았다.
+
+검증113개(새75+기존38), ruff265파일·mypy179·OpenAPI를 통과했다. 전체1100개는 수집만 했다. 이전293개 source/artifact·고정42파일·schema028·6wheel/207소스 일치를 확인했고 기존18DB는 열지 않고 중지 조회만 했다. 새 영구 DB는 없다. `.local/serving-v039/final-server-validation`과 최종 source hash298개를 보존한다.
+
+## 다음 연속 구현
+
+1. workstation1 공간 준비를 반영해 **새 directory**로 실행기 preflight를 재실행한다. 기존 물리 노드/cluster/controller UID와 GPU 점유를 다시 확인한다. --execute 전에 gate가 통과해야 한다.
+2. 실제 vLLM2노드 TP1/PP2 요청·고정 파일 hash·rank 증거·누락/오류 token401·worker 손실/새2UID·반복 모델 요청·UID 정리/후속 GPU 부재를 검증한다. 합성 테스트나 CPU gang/dry-run을 GPU 수용 성공으로 바꾸지 않는다. 혼합 GPU kernel·메모리·NCCL 호환은 아직 미확인이다.
+3. 실패/중단 시 journal의 uncertain_create와 UID부터 확인한다. 프로세스 감시는900초 계산 제한이며 독립 물리 fencing/정산 증거가 아니다. API404만으로 정확한 종료 시각·Credit 환급을 만들지 않는다.
+4. R-04c2는 기존 workload/attempt 회계 주체를 재사용할 serving 전용 coordinator/port·migration 경계부터 확정하여 일반 batch worker와 분리한다. 검증된 runtime binding·원자 quota/Credit reservation·grant/deadline·Unknown/정산을 연결한다. R-04c3 gateway/audience/withdrawal/drain/독립 deadline도 남아 있다.
+5. 기존 GPU/DDP 로그·mandatory report/ETA·운영 OIDC/HA gate는 유지한다. 아래 보존18DB/과거 Unknown/회계 이력은 변경하지 않는다.
+
+# v0.38 검증 이력 — 추론 초안·사전 점검
 
 2026-09-18. 기반 `e9ab589`, 최신 commit은 git log -1로 확인한다. [현재 계약](serving-drafts-contract.md) → [진척](development-progress.md) → [v0.37 실제 설치/CPU 증거](../evidence/volcano-lws-2026-09-18.json)를 읽는다.
 

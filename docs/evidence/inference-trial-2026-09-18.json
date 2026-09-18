@@ -1,0 +1,536 @@
+{
+  "version": "v0.39",
+  "date": "2026-09-18",
+  "base_commit": "ef077f61da61ecb80cfc5ac3341b42cbf4ac55e5",
+  "scope": "R-04b-GPU acceptance harness and live read-only/server-dry-run validation; GPU execution blocked by storage gate",
+  "environment": {
+    "at": "2026-09-18T08:34:40.555209+00:00",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "architecture": "amd64",
+        "conditions": [
+          {
+            "type": "NetworkUnavailable",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-16T13:08:40Z",
+            "lastTransitionTime": "2026-09-16T13:08:40Z",
+            "reason": "FlannelIsUp",
+            "message": "Flannel is running on this node"
+          },
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-09-16T13:08:26Z",
+            "reason": "KubeletHasSufficientMemory",
+            "message": "kubelet has sufficient memory available"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-09-16T13:08:26Z",
+            "reason": "KubeletHasNoDiskPressure",
+            "message": "kubelet has no disk pressure"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-09-16T13:08:26Z",
+            "reason": "KubeletHasSufficientPID",
+            "message": "kubelet has sufficient PID available"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-09-16T13:08:26Z",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status"
+          }
+        ],
+        "unschedulable": false,
+        "taints": [],
+        "allocatable": {
+          "cpu": "16",
+          "ephemeral-storage": "99834798412",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "65561020Ki",
+          "nvidia.com/gpu": "1",
+          "pods": "110"
+        },
+        "fs": {
+          "time": "2026-09-18T08:34:39Z",
+          "availableBytes": 38387417088,
+          "capacityBytes": 105089261568,
+          "usedBytes": 61316358144,
+          "inodesFree": 6027125,
+          "inodes": 6553600,
+          "inodesUsed": 526475
+        },
+        "runtime": {
+          "imageFs": {
+            "time": "2026-09-18T08:34:40Z",
+            "availableBytes": 38387417088,
+            "capacityBytes": 105089261568,
+            "usedBytes": 27263410176,
+            "inodesFree": 6027125,
+            "inodes": 6553600,
+            "inodesUsed": 358306
+          },
+          "containerFs": {
+            "time": "2026-09-18T08:34:40Z",
+            "availableBytes": 38387417088,
+            "capacityBytes": 105089261568,
+            "usedBytes": 27263410176,
+            "inodesFree": 6027125,
+            "inodes": 6553600,
+            "inodesUsed": 358306
+          }
+        },
+        "vllm_image_cached": false
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "architecture": "arm64",
+        "conditions": [
+          {
+            "type": "NetworkUnavailable",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-16T12:00:39Z",
+            "lastTransitionTime": "2026-09-16T12:00:39Z",
+            "reason": "FlannelIsUp",
+            "message": "Flannel is running on this node"
+          },
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-06-10T04:14:42Z",
+            "reason": "KubeletHasSufficientMemory",
+            "message": "kubelet has sufficient memory available"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-06-10T04:14:42Z",
+            "reason": "KubeletHasNoDiskPressure",
+            "message": "kubelet has no disk pressure"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-06-10T04:14:42Z",
+            "reason": "KubeletHasSufficientPID",
+            "message": "kubelet has sufficient PID available"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": "2026-09-18T08:32:59Z",
+            "lastTransitionTime": "2026-09-16T12:01:12Z",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status"
+          }
+        ],
+        "unschedulable": false,
+        "taints": [],
+        "allocatable": {
+          "cpu": "20",
+          "ephemeral-storage": "3830277972856",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "125513944Ki",
+          "nvidia.com/gpu": "1",
+          "pods": "110"
+        },
+        "fs": {
+          "time": "2026-09-18T08:34:34Z",
+          "availableBytes": 3666315603968,
+          "capacityBytes": 4031871553536,
+          "usedBytes": 160715100160,
+          "inodesFree": 248442942,
+          "inodes": 250036224,
+          "inodesUsed": 1593282
+        },
+        "runtime": {
+          "imageFs": {
+            "time": "2026-09-18T08:34:31Z",
+            "availableBytes": 3666315603968,
+            "capacityBytes": 4031871553536,
+            "usedBytes": 47436857344,
+            "inodesFree": 248442942,
+            "inodes": 250036224,
+            "inodesUsed": 1192593
+          },
+          "containerFs": {
+            "time": "2026-09-18T08:34:31Z",
+            "availableBytes": 3666315603968,
+            "capacityBytes": 4031871553536,
+            "usedBytes": 47436857344,
+            "inodesFree": 248442942,
+            "inodes": 250036224,
+            "inodesUsed": 1192593
+          }
+        },
+        "vllm_image_cached": false
+      }
+    ],
+    "controllers": [
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "expected_uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "generation": 1,
+        "status": {
+          "observedGeneration": 1,
+          "replicas": 1,
+          "updatedReplicas": 1,
+          "readyReplicas": 1,
+          "availableReplicas": 1,
+          "terminatingReplicas": 0,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:15Z",
+              "lastTransitionTime": "2026-09-18T07:38:15Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:15Z",
+              "lastTransitionTime": "2026-09-18T07:38:04Z",
+              "reason": "NewReplicaSetAvailable",
+              "message": "ReplicaSet \"volcano-admission-567d59dbcd\" has successfully progressed."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "expected_uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "generation": 1,
+        "status": {
+          "observedGeneration": 1,
+          "replicas": 1,
+          "updatedReplicas": 1,
+          "readyReplicas": 1,
+          "availableReplicas": 1,
+          "terminatingReplicas": 0,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:12Z",
+              "lastTransitionTime": "2026-09-18T07:38:12Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:12Z",
+              "lastTransitionTime": "2026-09-18T07:38:05Z",
+              "reason": "NewReplicaSetAvailable",
+              "message": "ReplicaSet \"volcano-controllers-6788c6b664\" has successfully progressed."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "expected_uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "generation": 1,
+        "status": {
+          "observedGeneration": 1,
+          "replicas": 1,
+          "updatedReplicas": 1,
+          "readyReplicas": 1,
+          "availableReplicas": 1,
+          "terminatingReplicas": 0,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:14Z",
+              "lastTransitionTime": "2026-09-18T07:38:14Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:14Z",
+              "lastTransitionTime": "2026-09-18T07:38:06Z",
+              "reason": "NewReplicaSetAvailable",
+              "message": "ReplicaSet \"volcano-scheduler-8fc78865\" has successfully progressed."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "expected_uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "generation": 2,
+        "status": {
+          "observedGeneration": 2,
+          "replicas": 1,
+          "updatedReplicas": 1,
+          "readyReplicas": 1,
+          "availableReplicas": 1,
+          "terminatingReplicas": 0,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:26Z",
+              "lastTransitionTime": "2026-09-18T07:38:26Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-09-18T07:38:26Z",
+              "lastTransitionTime": "2026-09-18T07:38:08Z",
+              "reason": "NewReplicaSetAvailable",
+              "message": "ReplicaSet \"lws-controller-manager-6cd44cd85b\" has successfully progressed."
+            }
+          ]
+        }
+      }
+    ],
+    "active_gpu_pods": [],
+    "gpu_processes": [
+      {
+        "node": "workstation1",
+        "checked": true,
+        "empty": true
+      },
+      {
+        "node": "spark-6bd6",
+        "checked": true,
+        "empty": true
+      }
+    ]
+  },
+  "preflight": {
+    "ready_for_trial": false,
+    "reasons": [
+      "StoragePreparationRequired"
+    ],
+    "storage": [
+      {
+        "node": "workstation1",
+        "required_bytes": 42324851836,
+        "available_bytes": 38387417088,
+        "fits": false
+      },
+      {
+        "node": "spark-6bd6",
+        "required_bytes": 42694130584,
+        "available_bytes": 3666315603968,
+        "fits": true
+      }
+    ],
+    "as_of": "2026-09-18T08:34:41.840669+00:00",
+    "execution_authorization": false,
+    "uncompressed_image_size_measured": false
+  },
+  "server_dry_run": {
+    "objects": [
+      {
+        "kind": "LeaderWorkerSet",
+        "name": "gp-infer-477a2145ff",
+        "persisted": false,
+        "submitted_sha256": "561e2c2ae06fceb856f726c7ab43f60330e951e1fa2eb9816848568f45d2d20a"
+      },
+      {
+        "kind": "StatefulSet",
+        "name": "gp-infer-477a2145ff-0",
+        "persisted": false,
+        "submitted_sha256": "c38ae9eec82fee6d6ee1d31b61e2737460efee1d7c2f7366cbac292c71d4857d"
+      },
+      {
+        "kind": "StatefulSet",
+        "name": "gp-infer-477a2145ff-1",
+        "persisted": false,
+        "submitted_sha256": "8251ac1577e242e3217ffacc8e058877ff8f7f660e738e28eddb92989f14a356"
+      }
+    ],
+    "trial_namespace_webhooks_tested": false,
+    "gpu_jobs_started": 0
+  },
+  "live_result": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "state": "Blocked",
+    "gpu_jobs_started": 0,
+    "accepted": false,
+    "created": [],
+    "reasons": [
+      "StoragePreparationRequired"
+    ]
+  },
+  "gpu_jobs_started": 0,
+  "model_requests": 0,
+  "image_pull_performed": false,
+  "weight_download_performed": false,
+  "cache_deleted": false,
+  "persisted_cluster_objects": 0,
+  "controllers_reinstalled": false,
+  "new_permanent_database": false,
+  "schema": 28,
+  "serving_enabled": false,
+  "model_file_lock": {
+    "schema_version": 1,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "files": {
+      "config.json": {
+        "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "bytes": 659
+      },
+      "tokenizer_config.json": {
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "bytes": 7305
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "bytes": 7031645
+      },
+      "model.safetensors": {
+        "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "bytes": 988097824
+      }
+    },
+    "metadata_url": "https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct/revision/7ae557604adf67be50417f59c2c2f167def9a775?blobs=true",
+    "disk_policy": {
+      "compressed_multiplier": 3,
+      "reserve_bytes": 10737418240
+    },
+    "trial_max_seconds": 900,
+    "production_supported": false
+  },
+  "implemented": [
+    "read-only default; execute cannot bypass failed preflight",
+    "fixed two-rank inference manifests with absolute process guard",
+    "UID/owner/node/container/image/template/parallel-rank/model-file proof",
+    "missing/wrong invocation token and bounded completion checks",
+    "worker loss, actual partial readiness, both new Pod UIDs and repeat model proof",
+    "durable uncertain-create journal; UID/owner-fenced cleanup/recovery",
+    "post-cleanup GPU/node observation required before acceptance; no fabricated exact allocation end or Credit settlement"
+  ],
+  "limitations": [
+    "No actual GPU engine/inference/recovery acceptance yet",
+    "Mixed GPU/architecture engine/kernel/memory/network compatibility remains unverified",
+    "Namespace-selected trial webhooks were not exercised by lws-system dry-run",
+    "Loopback port-forward is diagnostic, not production gateway/NetworkPolicy acceptance",
+    "Process guard is not independent physical fencing; resource return may remain unverified",
+    "No serving atomic quota/Credit admission, GroupAttempt, endpoint, or settlement integration"
+  ],
+  "final_tests": {
+    "passed": 113,
+    "seconds": 23.27,
+    "new_trial_cases": 75,
+    "existing_plan_and_boundary_cases": 38,
+    "log_sha256": "67a3b0950efe128a77c9f57d2a42febda03ecb7312b3e2e8aaaca2fd39d48e42"
+  },
+  "collected_tests": 1100,
+  "full_suite_run": false,
+  "initial_failures": [
+    {
+      "kind": "test fixture",
+      "failed": 3,
+      "cause": "contextmanager import was removed before later integration fixture addition; restored; final suites pass"
+    },
+    {
+      "kind": "development diagnostic",
+      "cause": "temporary inspect.py shadowed stdlib inspect; renamed before cluster requests"
+    }
+  ],
+  "validation_correction": "StatefulSet activeDeadlineSeconds is forbidden in Kubernetes1.35.5; removed before live server dry-run; absolute process guard used instead",
+  "verification": {
+    "base_commit": "ef077f61da61ecb80cfc5ac3341b42cbf4ac55e5",
+    "existing_source_artifacts_unchanged": 293,
+    "immutable_files": 42,
+    "immutable_sha256": {
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/018_rendezvous.sql": "5e88c7c02761bddb3a7e3c81b0e50bf7a4d101849d8a21a0baeeb757723ef5ed",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/008_credit_management.sql": "56abb8dc396781fd159e7f957e69624262dc6a365d460a71a378cd7416cff656",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql": "7ebe6cdefecab29eb79ca6617b95b217b6c6917b6990f570f3504b495d951394",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql": "ea59c44460410082f96d33db882eb442e29cc7fb0d2c1c065a8f96014d3ca1e8",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/010_credit_corrections.sql": "bc67b86c61e21d7fb3a7a9bae6de8aefbb2f6dcb3de7b138d5dc6d9e2a199a51",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/007_credit_foundation.sql": "f403ab2dc601a77fffe30fb0cb2048e921f7ca4ac3394561cb2cb7738f899c28",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/014_progress_reports.sql": "3b8691b743e151b1bdb6a614db76766304838ee461044a41cb248db368e48657",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/019_report_retirement.sql": "358e264b8d388f711dc356a0d1fbd75c1c1a920c9d0be4a76e461f788fe2ee5f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/001_initial.sql": "901e5aae9392831745312daa94274205fb8fa23c900d5a3cce9549df1858cb4f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/016_checkpoints.sql": "60e7466b88b833379eab193c5b53fafc17f43b3230d64fcf8e7085433a2e26d2",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/013_group_recovery.sql": "976148ac5f0ca031b50dc702c471fa22cbabc8513494b0a434b847c498466a6a",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/015_pod_reporting.sql": "68585949607c7f3b54c363a2a6b2c0e389f1ca020175aed4ee037fa3173546c7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/003_identity_diagnostics.sql": "d6b4bf12b3a4d46e80f2300d8066573a13e32a1f011dbed16f79d6e15205d71b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/011_recovery_and_gpu.sql": "2f1eca88a33d0ee90ccfb2e0383acfec9b40e8e01ec62f3012855c9f08655e08",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql": "5baf1b1c720dab4d1fc033b8e716e383f705c0980842a6c9295b1bd5ecf9f72c",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/006_investigations.sql": "2c84466a4c658ddf851f0e4f99aa83c00f16f5df6d982b4d404925b6dd569ebe",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/009_credit_execution.sql": "04fe880280915295c666380f29e1b5ddbf48f09db3fce4d8dff42490f635a27b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/002_quota_accounting.sql": "815099eff3cc02a072944176a75058b5f0c96fefd35b49f18825b8fb76ad0453",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/017_checkpoint_reporting.sql": "5b957eb6eeea5a3b3cced0e8faf4e3c1f8381d48d5f4b5aa272e6090649f4f28",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_v1.py": "7e90983529713203bb51ef196069683034585350fcdf0a5fd6d0f248f193f2f5",
+      "packages/training-sdk/src/gpu_platform_sdk/__init__.py": "7c28486b298a638f9b94849a1f8d6d1b3c17c4366f947e213741d36290d57ee8",
+      "packages/training-sdk/src/gpu_platform_sdk/report.py": "c495daa40f3fb6a409e7796c7cc871ee5f27729272694fcc59878e08c9d7c0fa",
+      "packages/training-sdk/src/gpu_platform_sdk/wire.py": "d40dc7c8f7a9e181e865ef45a0e9b8c5889c9cce4091f43fff3a49f3761d42c0",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_reporting.py": "fa513adf758589abca0b480ebde504ce03f4ec5f8b26f8c2eaeae9b840f63c98",
+      "packages/training-sdk/src/gpu_platform_sdk/spool.py": "ddcc1907c808be83ecd63a92fd289293e08f2074f09fba83b23cc887a590089f",
+      "packages/agent/src/gpu_platform_agent/ddp_training.py": "4fd8152993d58b005cf0a475219b8322a1ad359ddb43bb0b4dac2bad1bc4cb96",
+      "packages/agent/src/gpu_platform_agent/ddp_reporting.py": "5e660a2eb442715b27b6c26f215dedf2d6d746e263ee01490b58f2837aec8f0e",
+      "packages/agent/src/gpu_platform_agent/checkpoint_training.py": "681300423d2af80662bdbea12d4480394f53a69d9a2d5e9f63200a7b22e3f5e5",
+      "packages/agent/src/gpu_platform_agent/checkpoint_reporting.py": "1212a8192a4483916148c2ca5cf0786de6862ac44baf30caaebdc7806eb4689c",
+      "packages/agent/src/gpu_platform_agent/checkpoint_jobs.py": "4db7e59d3a19525de22b65ea3fe7fdfbc105e3619bfdd3cd14107151380d5193",
+      "packages/agent/src/gpu_platform_agent/ddp_jobs.py": "f17c13eeba546e6d98835ae1314c5f11a903716bcbdee40e78f15d0837605053",
+      "packages/agent/src/gpu_platform_agent/gpu_jobs.py": "7cc902473f7a219f08dc25a0654f86440651496274f0533338a6ca31ceef1977",
+      "packages/agent/src/gpu_platform_agent/report_relay.py": "ea57905b763aa72f934cd64ba76f9e9248d4927935f9874f61c6c7a0bb6baf15",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/020_inventory_scopes.sql": "b850ca9d4f2a49c81cea993bccbb37ec771a24ab771f6711852eb33384f86e1e",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/021_inventory_attempt_links.sql": "8964328d5ff0914dcae277fe72c7134860fd0ca0d24eaa0975d45d4d8f8da8f3",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/022_access_leases.sql": "cc00eff3e1fcdea9b7c540950e7bb10ee1cd3400c96c0c01bc5009bc73fd02e1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/023_access_credentials.sql": "4975a3a7d2f3d66dbd5b16f1ae7bec8bd683a457f76f9f5174c4cbea7ba3b5a7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/024_execution_objects.sql": "3f2c06f575605d1ac7ab0c9f6aeb2dfe38e7238dfc6c3e3018e152be5a9be726",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/025_reader_providers.sql": "63fc167ec57a0cd81e01c432e618117879f3cee386f04782b43639a50bbe10b1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/026_cluster_sessions.sql": "9ac064e4e224b63121d11857ef9fc7da6789010657a217a6f5307737e3525913",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/027_log_access.sql": "c88fc53603a9cce265ec868e7f072c96324ba42a61457708f0b102663c071d39",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/028_serving_drafts.sql": "ba9af88bc14430a7b5a6270ff8c4972d997a073d9ea93344e4b774d456217049"
+    },
+    "existing_v038_wheels_still_match": 6,
+    "matching_wheel_source_sql_items": 207,
+    "no_new_wheel_build_needed": true,
+    "openapi_unchanged": true,
+    "schema": 28,
+    "historical_databases_stopped": 18,
+    "frozen_files": 298
+  },
+  "static_checks": {
+    "ruff": "All checks passed!",
+    "format": "265 files already formatted",
+    "mypy": "Success: no issues found in 179 source files",
+    "openapi": "OpenAPI snapshot: current"
+  },
+  "artifact_sha256": {
+    "final-sources.json": "07be7259960c6f9d4d8fdac3d1582aca4aca92192bfb4a5ade22ada26ca5f058",
+    "historical-db-status.json": "ebf411fd4a0343bee6ce8428afd3aca2bb7b2f59783785c589b93efd3061cbbf",
+    "final-server-validation.log": "c33f20136726bc6de2b5e690a450b12b90eaaa313bbd4124c1005037c66aea46",
+    "collection.log": "85e606b6725c59cceb1023661945b0c74b3d43b04ca923e1a1895a1272445129"
+  }
+}

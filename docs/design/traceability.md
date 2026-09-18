@@ -458,3 +458,8 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 ## v0.38 후속 — 실행 전 제어 계층
 
 [추론 초안 계약](serving-drafts-contract.md): R-04c1 지속 의도·create/list/get/stop·현재 권한·멱등·6quota/4Credit 사전 점검을 구현했다. R-04b-GPU 실제 모델 검증, R-04c2 원자 실행/정산, R-04c3 gateway/독립 deadline은 미완료다. schema028은 새 임시 DB만 대상으로 하며 기존18DB와 원본268요구·11hash는 유지한다.
+
+
+## v0.39 R-04b-GPU 실행 준비
+
+[수용 실행기 계약](inference-trial-contract.md): 환경/공간 gate·고정 모델 파일 hash·두 세대 rank/인증/요청·UID 정리/반환 관측을 구현하고 실제 서버 dry-run을 검증했다. 실제 GPU 모델 실행은 디스크 준비 대기이며 R-04b-GPU 수용 완료로 계산하지 않는다. R-04c2 원자 실행/회계·R-04c3 gateway는 계속 미완료다.

@@ -1,8 +1,18 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.38. 기반e9ab589. [추론 초안 계약](serving-drafts-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.39. 기반ef077f6. [추론 초안 계약](serving-drafts-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 과거 잔액을 합산하지 않는다.
 
-## v0.38 현재 판정 — 추론 초안·정책 사전 점검
+## v0.39 현재 판정 — 실제 추론 수용 실행기 준비
+
+[계약](inference-trial-contract.md), [검증 JSON](../evidence/inference-trial-2026-09-18.json). 고정 모델 파일 hash·환경/공간 gate·두 rank의 UID/container/engine/model 증거·인증/생성 요청·worker 손실/전체 교체·UID 정리/후속 GPU 관측을 자동화했다. 기본은 읽기 전용이며 --execute도 준비 실패를 우회하지 못한다. 합성 실행·장애 경계/프로세스 종료75개와 기존 계획/경계38개로113개를 통과했다. 전체1100개는 수집만 했다. ruff265파일·mypy179소스·OpenAPI 검증을 통과했다.
+
+실제 서버에서 LWS1개·StatefulSet template2개를 dryRun=All/Strict로 검증하고 후속GET404를 확인했다. node/controller UID·Ready/현재 generation과 GPU 요청/compute process 부재를 다시 관측했다. workstation1 여유35.75GiB가 보수적 준비 기준39.42GiB보다 작아 모델 실행은 보류했다. 실제 압축 해제 크기는 미측정이다. GPU 작업·모델 요청·image pull·weight 다운로드·cache 삭제·지속 cluster 생성은0이다. 진단용 namespace가 아닌 lws-system dry-run이므로 trial namespace webhook 전체 검증으로 계산하지 않는다.
+
+제품 API·schema028은 유지했고 이전293개 source/artifact와 고정42파일(기존 migration001..028 포함)이 그대로다. 기존6wheel/207 Python·SQL 소스가 현재와 일치함을 대조했으며 새 package build는 필요하지 않았다.18개 보존 DB는 중지 상태 조회만 했다. 최종298개 source/artifact hash와 raw 자료는 `.local/serving-v039`에 있다. 원본11hash·268요구를 유지한다.
+
+실제 GPU 엔진 수용·중앙 serving quota/Credit 예약·GroupAttempt/endpoint·독립 fencing/정산은 아직 미완료다. 다음은 workstation1 공간 확보 후 고정 검증기를 실제로 실행하고, 그 결과를 토대로 R-04c2/3을 연결하는 순서다.
+
+## v0.38 과거 판정 — 추론 초안·정책 사전 점검
 
 [계약](serving-drafts-contract.md), [검증 JSON](../evidence/serving-drafts-2026-09-18.json). R-04c1 배포 초안 create/list/get/preflight/stop과 Python client/CLI를 구현했다. 현재 권한·소유자/manager 제한·멱등·revision·감사 rollback,6quota·4Credit scope·프로젝트 계정·기존 학습 hold/Unknown·UTC 월 경계·세 meter 정밀 견적을 검증했다. serving-lws 가격 종류를 추가했으며 일반 실행은 계속 비활성이다.
 
