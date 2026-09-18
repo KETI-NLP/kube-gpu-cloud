@@ -3,6 +3,8 @@
 v0.38에서 [배포 초안·quota/Credit 사전 점검](serving-drafts-contract.md)을 추가했다. 아래 v0.37의 지속 API 미구현 표기는 당시 상태다. 현재는 Draft/Stopped 저장과 preflight만 구현했으며 실제 Active 그룹·예약·정산·endpoint는 여전히 후속이다.
 2026-09-18. 사용자 요청으로 실제 멀티노드 추론을 우선 구현한다. 기존 엔진/스케줄러를 재사용하며, 플랫폼은 권한·정책·Credit·지속 의도·감사와 API/CLI를 담당한다. 기반 `c735f1d`.
 
+Volcano는 학습·추론 공통 scheduler다. 이 문서는 추론에 먼저 연결한 범위를 다룬다. 기존 학습은 rank별 Job 기반이며 [학습 Volcano 통합 티켓](volcano-training-integration.md)은 별도 미완료다.
+
 ## 선택과 책임
 
 | 계층 | 선택·소유 범위 | 이번 단계 |

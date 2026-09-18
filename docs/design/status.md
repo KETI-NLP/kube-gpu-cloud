@@ -1,4 +1,37 @@
-# 현재 상태 — v0.47 실제 source 조사·설치 검토·lifecycle v2 설계
+# 현재 상태 — v0.48 Python 할당 v2·callback 복구·권한 조합
+
+2026-09-18. 기반 `7dd25ae`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약](allocation-lifecycle-v2-contract.md) → [학습·추론 Volcano 역할](volcano-training-integration.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/allocation-lifecycle-v2-2026-09-18.json)을 읽는다.
+
+## 완료·현재 범위
+
+M-01~03의 로컬 Python 구현을 완료했다. 컨테이너 생성 전 AllocationIdentity와 불변 RuntimeBinding의 여러 generation을 분리하고, allocation/runtime/release 세 축 reducer와 Claim/full-device 경쟁 검사를 구현했다. callback inbox는 durable Intent/Dispatch/Result·canonical request key·cached bytes·동시 처리·source.lookup 복구를 제공한다. observation/authority/fence/witness의 capability 상한·현재 scope/revision/epoch/boot·독립 source/principal/key·모든 runtime 종료·원본 head 조합을 검사한다.
+
+고정 fixture와 observation-only profile이다. 모델의 fixture release=Verified도 execution_enabled/accounting_eligible/release_verified는 false다. 실제 source adapter·서명 원본 검증·등록/ACK·독립 deadline·물리 반환·Credit 발행은 여전히 미완료다. public REST/CLI 경로·schema031·기존 v1 서명/CLI·DDP·Credit 원장은 변경하지 않았다. inbox는 device allocator가 아니며 다음 adapter가 admission/ownership 검사를 연결해야 한다.
+
+사용자 질문을 반영해 Volcano가 학습·추론 공통 scheduler임을 명시했다. 현재 DDP는 rank별 Job2개이며 Volcano 학습 수용은 아니다. 추론에서 Volcano/LWS를 먼저 연결했다. 학습 통합 T-VOL-01~03의 compiler/제어·권한/실제 gang·DDP 검증 기준을 별도 문서로 작성했다.
+
+## 검증·환경·보존
+
+검증 집계는 다음 완료 기록/JSON을 따른다. 신규80개는 모델51·inbox29이며 20동시 thread/process, process 강제 종료6지점, SQLite 실패3지점, 응답 유실/재개방/변경 payload, source 변경/철회·불완전 반환 근거를 포함한다. freshness 부족 검토는 새 근거로 재평가할 수 있지만 구조적 Gap/격리는 유지한다.
+
+전체 회귀 집계: 최종 고유1,613개(기존1,533+신규80) 통과. 전체4묶음403/402/402/402개에서 기존1,533개를 대조하고 수정 후 신규80개를 별도 최종 XML로 검증했다. ruff/format313파일·mypy212소스·OpenAPI/PodResources descriptor·Go checkpoint32벡터, 6wheel/247소스·proto 자료·5wheel import, 고정45파일·기존363소스 불변을 확인했다. 최초 test node ID 분할3묶음은 매개변수 이름의 줄바꿈으로 collection exit4였다. 파일 단위 분할로 수정했고 중복 최초1묶음은 SIGINT로 정리했다. 이 수집 실패를 제품 실패 또는 통과 시험 수에 합산하지 않는다. 최종 신규80개와 기존 회귀를 중복 없이 집계한다.
+
+개발 호스트의 임시 SQLite/PostgreSQL·loopback 테스트 서버만 사용했다. 실제 클러스터 재조회/설치/자원 변경/GPU 실행/NRI 등록/기존 DB migrate는0이다. 마지막 실제 공간 점검은 v0.47의 2026-09-18 13:26:50 UTC이며 당시 workstation1 가용38,375,624,704bytes가 기준42,324,851,836bytes 미만이었다. 이번 실측값으로 표현하지 않는다. 기존18 PostgreSQL DB는 정지 상태를 확인했고 Unknown workload/attempt의 종료·환급을 만들지 않았다.
+
+검증 원본은 `.local/serving-v048`, wheel은 `.local/wheels-v048`이다. 고정45파일·Python lock·기존 제품/시험 소스는 유지했다. kubeconfig/key/token은 Git에 저장하지 않는다.
+
+## 다음 연속 구현 묶음
+
+1. **P-01 + M-04 계약**: Python NRI0.11/ttrpc fake-peer framing/Configure/Register/Synchronize/StateChange·부분 frame·multiplex·timeout/EOF/재접속·projection/크기 상한; source 전체 sequence→v2 binding stream 대응과 raw/head/현재 registration/ACK 계약을 함께 검증한다. 관측 transport이지 allocation authority가 아니다.
+2. **T-VOL-01**: 학습의 VolcanoJob 대 rank Job+PodGroup 경로를 현재 소유권/복구 의미에 맞춰 고정하고 compiler·UID graph/Queue·gang 검증을 구현한다. 기존 DDP profile을 암묵 변경하지 않는다. NRI와 독립 구현 가능하다.
+3. **P-02/S1 설치 준비**: 실제 amd64/arm64 image digest·render/dry-run·정확한 RBAC/host socket 영향·UID guarded rollback을 완성한 후에만 설치 승인 검토. 현재 live NRI 등록은 승인 가능한 bundle이 없다.
+4. **중앙 source/ACK 및 실제 추론 수용**: 원본 서명·등록/철회/epoch/freshness·독립 fence/witness와 중앙 저장을 연결한다. 공간 준비 후 fresh preflight로 실제2GPU 모델/손실·복구를 검증한다. 공개 invocation/auth·withdrawal/drain·독립 시간 집행·운영 OIDC/HA·mandatory 보고/ETA·GPU/DDP 로그는 계속 후속이다.
+
+사용자는 큰 구현·시험 묶음의 자율 진행을 요청했다. 기존 Volcano1.15.2/LWS0.10.0 설치·GPU0 CPU 시험 승인을 다시 묻지 않는다. 새로운 host plugin/runtime 변경은 구체 설치물/영향/rollback을 먼저 완성해야 한다. 디스크/cache를 임의 삭제하지 않는다.
+
+---
+
+# v0.47 이력 — 실제 source 조사·설치 검토·lifecycle v2 설계
 
 2026-09-18. 기반 `bd288dc`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [source 검토](allocation-source-review.md) → [v2 구현 계약](allocation-lifecycle-v2-design.md) → [설치 영향 검토](allocation-source-install-review.md) → [검증 JSON](../evidence/allocation-source-review-2026-09-18.json)을 먼저 읽는다. 사용자는 큰 구현·시험 묶음으로 자율 진행하도록 요청했다.
 

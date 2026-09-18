@@ -1,5 +1,8 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+최신 구현(v0.48): [v0.48 할당 v2·callback 구현](allocation-lifecycle-v2-contract.md) · [Volcano 학습·추론 역할/학습 후속](volcano-training-integration.md).M-01~03의 로컬 모델·callback inbox·capability 조합을 구현했다. 신규80시험과 기존 회귀 결과는 [검증 JSON](../evidence/allocation-lifecycle-v2-2026-09-18.json)을 따른다. FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 제한 구현 증거이며 운영 완료 상태를 올리지 않는다. 다음은 P-01/M-04와 독립 학습 T-VOL-01이다.
+
+
 최신 검토(2026-09-18/v0.47): R-04c2b2b3-source-review의 [실제 환경·고정 원본 비교](allocation-source-review.md)를 완료했다. 다음 묶음은 [M-01~03](allocation-lifecycle-v2-design.md)의 Python allocation/runtime generation 분리·callback inbox·capability 검증이다. NRI wire 적합성·배포 bundle을 그 뒤 준비하며, 중앙 사용량 발행은 실제 authority/fence 수용에 종속된다.
 
 최신 구현(2026-09-18/v0.46): R-04c2b2b2-event의 [Python 경계 이벤트/내구 journal·CLI](boundary-journal-contract.md)를 구현했다. 다음 묶음은 R-04c2b2b3-source-review의 실제 authority/fence 조사·설치 검토이며, 이후 중앙 등록/ACK를 연결한다. 합성 Closed는 중앙 quota/Credit 반환이 아니다.

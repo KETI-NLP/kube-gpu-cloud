@@ -1,6 +1,6 @@
 # 할당 생애주기 v2 — 후속 Python 구현 계약
 
-2026-09-18 / R-04c2b2b3-model. **설계이며 아직 구현하지 않았다.** [source 검토](allocation-source-review.md)에서 발견한 container ID 선행 조건·Claim/Pod 복수 참조·callback 재전송 문제를 해소한다. [v0.46](boundary-journal-contract.md)의 synthetic wire/CLI는 그대로 유지하고 별도 schema/domain으로 구현한다.
+2026-09-18 / R-04c2b2b3-model. **v0.48에서 M-01~03의 로컬 모델·callback 저장·capability 조합을 구현했다.** [구현 범위와 검증](allocation-lifecycle-v2-contract.md)을 따른다. 나머지 live port/원본·중앙 계약은 설계다. [source 검토](allocation-source-review.md)에서 발견한 container ID 선행 조건·Claim/Pod 복수 참조·callback 재전송 문제를 해소한다. [v0.46](boundary-journal-contract.md)의 synthetic wire/CLI는 그대로 유지하고 별도 schema/domain으로 구현한다.
 
 ## 문제와 범위
 
@@ -100,7 +100,7 @@ central 수신은 source 등록/키/epoch/node UID/boot, exact sequence/previous
 | P-01 | Python NRI0.11/ttrpc 관측 transport 적합성 | 개발 호스트의 fake peer로 Configure/Register/Synchronize/StateChange·부분 frame·multiplex·timeout·EOF/재접속·크기 한도·민감 필드 제거 검증; live socket 등록0 |
 | P-02 | image/manifest 및 [S1 설치 bundle](allocation-source-install-review.md) | amd64/arm64 digest·권한/자원 수·exact diff·도구·실패/삭제 UID guard가 재현 가능해야 설치 검토 가능 |
 
-M-01~03을 다음 한 묶음으로 구현하고 관련 기존 회귀와 함께 검증한다. P-01은 transport 실험이며 GPU authority 구현 완료가 아니다. 실제 외부 배포 전 P-02의 구체 결과를 검토한다. 중앙 실제 usage publisher의 활성화는 authority/fence 전체 수용에 종속되지만 v2 순수 모델·inbox 구현은 설치 승인을 기다릴 필요가 없다.
+M-01~03의 로컬 구현·시험은 v0.48에서 완료했다. 실제 authority/transport를 연결하는 후속 구현과 구분한다. P-01은 transport 실험이며 GPU authority 구현 완료가 아니다. 실제 외부 배포 전 P-02의 구체 결과를 검토한다. 중앙 실제 usage publisher의 활성화는 authority/fence 전체 수용에 종속되지만 v2 순수 모델·inbox 구현은 설치 승인을 기다릴 필요가 없다.
 
 ## 요구사항 추적
 

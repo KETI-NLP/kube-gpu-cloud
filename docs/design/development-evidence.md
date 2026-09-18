@@ -1,5 +1,8 @@
 # 로컬 개발 — 구현·검증 증거
 
+최신 구현(v0.48): [v0.48 할당 v2·callback 구현](allocation-lifecycle-v2-contract.md) · [Volcano 학습·추론 역할/학습 후속](volcano-training-integration.md).M-01~03의 로컬 모델·callback inbox·capability 조합을 구현했다. 신규80시험과 기존 회귀 결과는 [검증 JSON](../evidence/allocation-lifecycle-v2-2026-09-18.json)을 따른다. FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 제한 구현 증거이며 운영 완료 상태를 올리지 않는다. 다음은 P-01/M-04와 독립 학습 T-VOL-01이다.
+
+
 ## v0.47 실제 source 조사·설계 검토
 
 [검토서](allocation-source-review.md)와 [JSON](../evidence/allocation-source-review-2026-09-18.json)에 실제 NRI subsystem/socket·DRA 객체 부재·driver/노드 상태, pinned K8s/K3s/NRI/NVIDIA 원본과 한계를 기록했다. container ID 선행·Claim 공유·NRI 단절·full-GPU unprepare의 한계를 [v2 설계](allocation-lifecycle-v2-design.md)에 반영했다. 제품 코드는 변경하지 않았고 v0.46의1,533시험을 이번에 새로 실행한 실적으로 합산하지 않는다.

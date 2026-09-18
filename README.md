@@ -1,5 +1,8 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.48: [할당 v2·callback 내구 복구·권한 조합](docs/design/allocation-lifecycle-v2-contract.md)을 Python으로 구현했다. 로컬 fixture/관측 기반이며 실제 GPU 반환/정산은 아직 연결하지 않았다. Volcano는 학습·추론 공통 scheduler다. 현재 학습은 Job 기반 DDP이며 [학습 Volcano 통합](docs/design/volcano-training-integration.md)은 후속이다.
+
+
 2026-09-18 최신 v0.47: [실제 allocation source 검토](docs/design/allocation-source-review.md)에서 두 노드의 NRI/DRA 상태·고정 원본 코드를 대조했다. [설치 영향·복구 검토](docs/design/allocation-source-install-review.md)와 [Python lifecycle v2 설계](docs/design/allocation-lifecycle-v2-design.md)를 작성했다. 다음 구현은 할당/컨테이너 세대 분리·콜백 멱등 처리이며 실제 authority 배포는 후속이다.
 
 2026-09-18 v0.46 이력: [할당 경계 이벤트·내구 복구](docs/design/boundary-journal-contract.md)의 Python port·서명 journal·fixture CLI를 구현했다. 응답 유실 뒤 lookup-only 재개, 역순/공백·별도 witness·저장 실패를 검증한다. 실제 source/fence·중앙 ACK·GPU 모델 수용은 후속이다.

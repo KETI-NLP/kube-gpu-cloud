@@ -1,0 +1,124 @@
+{
+  "version": "v0.48",
+  "date": "2026-09-18",
+  "base_commit": "7dd25ae26b9fd45b579d810ebc06e03cb7a293ba",
+  "scope": "M-01~03 local Python allocation lifecycle v2, durable callback inbox, capability/evidence composition",
+  "status": "implemented_and_locally_verified",
+  "product_sources_added": 2,
+  "test_modules_added": 2,
+  "public_api_changes": 0,
+  "central_schema": 31,
+  "production_execution_enabled": false,
+  "accounting_publish_enabled": false,
+  "model_verified_semantics": "fixture composition only, never physical quota/Credit release",
+  "validation": {
+    "unique_tests_passed": 1613,
+    "legacy_tests_passed": 1533,
+    "new_tests_passed": 80,
+    "new_model_tests": 51,
+    "new_inbox_tests": 29,
+    "full_runs": [
+      {
+        "path": ".local/serving-v048/full-0.xml",
+        "tests": 403,
+        "sha256": "01ac367d9c72835498f0a3cec0895963f9167e9d07af694dda05229cb1ec0855"
+      },
+      {
+        "path": ".local/serving-v048/full-1.xml",
+        "tests": 402,
+        "sha256": "2689abe1857f3ecf742bbaac8a68bb4ec0c227e937580c9fb269248df298049c"
+      },
+      {
+        "path": ".local/serving-v048/full-2.xml",
+        "tests": 402,
+        "sha256": "15ee804d6c989dff350d2191b4141e807bc15c222c43453e9cbca84e76bdc48c"
+      },
+      {
+        "path": ".local/serving-v048/full-3.xml",
+        "tests": 402,
+        "sha256": "4ef3cf4391d6105afcc03e4a147515c382beafb1a8205e9d1fa3f3f237154a55"
+      }
+    ],
+    "final_new_tests": {
+      "path": ".local/serving-v048/new-final-80.xml",
+      "tests": 80,
+      "sha256": "d72b0966e720d29540463071a42fb89bd35ae077ab65a0b9cee9d9805d7741f0"
+    },
+    "counting": "Exclude both new modules from full runs and substitute final 80; do not sum duplicate runs.",
+    "initial_harness_issue": "3 node-ID shards exited 4 because multiline parameter IDs were split; corrected to whole-file shards. The redundant initial shard was interrupted with SIGINT after the corrected runs started; its partial results are excluded.",
+    "model_review_corrections": "Separate recoverable assessment issues from structural gaps; invalidate prior assessment on new authority/runtime facts. Final 80 tests cover corrected files.",
+    "ruff": "passed",
+    "formatted_files": 313,
+    "mypy_sources": 212,
+    "openapi": "unchanged",
+    "podresources_descriptor": "unchanged",
+    "upstream_go_checkpoint_vectors": 32,
+    "built_wheels": 6,
+    "matching_wheel_source_and_proto_items": 247,
+    "wheel_imports_verified": 5,
+    "prior_source_build_test_files_unchanged": 363,
+    "fixed_files_unchanged": 45,
+    "historical_databases_stopped": 18,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1082,
+      "fences": "balanced"
+    }
+  },
+  "faults_verified": [
+    "20 concurrent threads",
+    "20 concurrent spawned processes",
+    "6 process-death phases",
+    "3 SQLite write-failure boundaries",
+    "lost response lookup-only",
+    "request conflict quarantine",
+    "immutable journal reopen",
+    "source revocation/revision/epoch/boot changes",
+    "all runtime generations required",
+    "independent principal/key/source",
+    "stale assessment refresh",
+    "new fact invalidates previous assessment"
+  ],
+  "environment": {
+    "location": "development host only",
+    "temporary_databases": true,
+    "cluster_queries": 0,
+    "cluster_mutations": 0,
+    "gpu_runs": 0,
+    "nri_registrations": 0,
+    "historical_database_migrations": 0,
+    "last_cluster_preflight": "v0.47 / 2026-09-18T13:26:50.302307+00:00; not remeasured in v0.48"
+  },
+  "volcano": {
+    "role": "shared scheduler for distributed training and inference",
+    "current_training": "rank-specific batch/v1 Jobs; Volcano training not integrated",
+    "current_serving": "existing Volcano/LWS CPU gang acceptance; GPU model inference remains unverified",
+    "training_tickets": [
+      "T-VOL-01",
+      "T-VOL-02",
+      "T-VOL-03"
+    ],
+    "sources": [
+      "https://volcano.sh/docs/v1.15.0/home/introduction/",
+      "https://volcano.sh/docs/scheduler/plugins/gang/"
+    ]
+  },
+  "remaining": [
+    "P-01 NRI fake-peer transport",
+    "M-04 current registration/raw/head/ACK",
+    "T-VOL-01 training compiler/ownership path",
+    "P-02 rendered deployment/image/RBAC/rollback",
+    "real allocation authority and independent fencing/release",
+    "live GPU inference",
+    "production OIDC/HA/deadline"
+  ],
+  "new_artifact_sha256": {
+    "packages/evidence/src/gpu_platform_evidence/allocation_lifecycle.py": "a044ce9858ee91b1170ff78b5e4250050303ff792a4de5ad9b5bb41912c0046a",
+    "packages/agent/src/gpu_platform_agent/callback_inbox.py": "0a22f36e836f13b65f93e29a92f0bef27cabd857d7779536be90730c747f1cef",
+    "tests/test_allocation_lifecycle.py": "7a8ff36b002e80609aad0c608c02558facb65aadc3c24985fcaabc218003a060",
+    "tests/test_callback_inbox.py": "8fade31a21b857d6ea06efb4774407447505438ed75e69b6075a2bcf0b62a2a1"
+  },
+  "local_evidence": ".local/serving-v048",
+  "wheel_directory": ".local/wheels-v048"
+}

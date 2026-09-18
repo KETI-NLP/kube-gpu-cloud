@@ -1,5 +1,8 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+최신 구현(v0.48): [v0.48 할당 v2·callback 구현](allocation-lifecycle-v2-contract.md) · [Volcano 학습·추론 역할/학습 후속](volcano-training-integration.md).M-01~03의 로컬 모델·callback inbox·capability 조합을 구현했다. 신규80시험과 기존 회귀 결과는 [검증 JSON](../evidence/allocation-lifecycle-v2-2026-09-18.json)을 따른다. FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 제한 구현 증거이며 운영 완료 상태를 올리지 않는다. 다음은 P-01/M-04와 독립 학습 T-VOL-01이다.
+
+
 v0.47 추가 추적: [v2 설계 수용 표](allocation-lifecycle-v2-design.md)에 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 source/callback/세대·권한 분리를 연결했다. 이번은 연구/설계 증거이며 제품 구현 시험의 추가 완료로 세지 않는다. 원본268행은 유지한다.
 
 v0.46 추가 추적: [경계 journal 요구별 수용 표](boundary-journal-contract.md)에 FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02의 합성 기반 시험을 연결했다. 물리 authority·운영 수용과 구분하며 원본268행의 완료 판정은 유지한다.

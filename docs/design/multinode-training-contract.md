@@ -2,6 +2,8 @@
 
 2026-09-17. G-02 첫 고정 profile. 사용자 지정 test cluster에서 서로 다른 아키텍처의 GPU를 함께 검증한다. 전체 학습 플랫폼, elastic/FSDP, checkpoint, 운영 gang scheduling의 수용 완료와 구분한다. 실제 실행 결과는 별도 증거와 인계 상태에 기록한다.
 
+v0.48 정정: 현재 DDP 실측은 rank별 Job 경로이며 Volcano gang 학습 검증이 아니다. 학습도 Volcano를 사용하는 목표와 T-VOL-01~03은 [공통 scheduler·학습 통합 계약](volcano-training-integration.md)을 따른다. 아래 Trainer/Kueue 언급은 초기 후보 이력이며 확정 설치 지시가 아니다.
+
 ## 환경·이미지 선택
 
 개발 호스트와 실행 cluster는 별개다. 실행 cluster의 kube-system UID는 `6ed4093c-ef08-4bab-947c-d60283ac91d1`, 직접 API는 `https://10.1.92.12:6443`다. 관리 kubeconfig를 agent나 학습 Pod에 제공하지 않는다.

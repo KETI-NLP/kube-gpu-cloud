@@ -1,5 +1,8 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.47
 
+최신 구현: [v0.48 할당 v2·callback 구현](allocation-lifecycle-v2-contract.md) · [Volcano 학습·추론 역할/학습 후속](volcano-training-integration.md)
+
+
 최신 v0.47: [source 조사·결정](allocation-source-review.md) → [설치 영향/복구 검토](allocation-source-install-review.md) → [다음 Python 모델 계약](allocation-lifecycle-v2-design.md) → [증거](../evidence/allocation-source-review-2026-09-18.json). NRI는 관측 후보, DRA는 별도 backend 후보로 구분하며 할당/컨테이너 세대·독립 fence/회계를 분리했다.
 
 v0.46 이력: [경계 이벤트 journal 계약](boundary-journal-contract.md) → [검증 기록](../evidence/boundary-events-2026-09-18.json) → [현재 인계](status.md). 합성 authority의 내구 의도/응답과 재개·chain을 구현했다. 실제 authority 설치와 중앙 정산은 별도 후속이다.
