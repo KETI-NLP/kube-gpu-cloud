@@ -131,6 +131,8 @@ def tls(tmp_path):
                     data["metadata"]["uid"] = str(uuid4())
             elif self.path.endswith("/" + ns):
                 data = {"metadata": {"uid": values["namespace_uid"]}}
+            elif getattr(state, "snapshot", None):
+                data = state.snapshot(self.path)
             if state.fault == "redirect":
                 self.send_response(302)
                 self.send_header("Location", "https://outside.invalid/leak")

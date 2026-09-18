@@ -15,6 +15,20 @@ class AccessCredentials:
 
     def activate(self, actor, binding, revision):
         current = self.issuer(actor.tenant_id, binding["issuer_id"])
+        if current and current["audience"] != binding["audience"]:
+            raise Problem(
+                "AccessIssuerDomainConflict", 409, "audience별 별도 issuer ID가 필요합니다."
+            )
+        shared = self.c.execute(
+            "SELECT 1 FROM control.access_issuer_epochs e JOIN control.access_issuers i "
+            "ON i.tenant_id=e.tenant_id AND i.id=e.issuer_id WHERE i.tenant_id=%s AND i.audience<>%s "
+            "AND (e.key_id=%s OR e.epoch=%s) LIMIT 1",
+            (actor.tenant_id, binding["audience"], binding["key_id"], binding["epoch"]),
+        ).fetchone()
+        if shared:
+            raise Problem(
+                "AccessIssuerDomainConflict", 409, "audience별 별도 키와 epoch가 필요합니다."
+            )
         if (current["revision"] if current else 0) != revision:
             raise Problem("RevisionMismatch", 412, "issuer revision이 변경되었습니다.")
         used = self.c.execute(

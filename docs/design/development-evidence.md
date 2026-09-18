@@ -1,6 +1,28 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.30. 기반498db7c. [provider 계약](reader-provider-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.31. 기반deb7506. [세션 계약](cluster-session-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.31 사용자 세션·전용 cluster 인증·제한 snapshot
+
+R-07b2-N3와 첫 제한 조회 API/client/CLI를 구현했다. 별도32byte 키·issuer/epoch·MAC domain과 gpu-platform:cluster-reader:v1 audience를 사용한다. DB의 과거 다른 audience key/epoch 재사용도 거절한다. 현재 key 파일 변경/삭제는 기존 process를 차단한다. 승인 metadata와 schema026 Provisioning/Active/Failed는 별개이며 lease/provider/issuer 세대와 기한을 고정한다.
+
+Provisioning을 먼저 commit해 이전 세션을 닫고 DB lock 밖에서 전용 upstream 신원/권한을 검증한다. 완료 전 현재 승인·구성·기한을 재확인한다. crash/감사 실패는 차단 상태로 남고 동일 key는 I/O를 반복하지 않는다. 소유자에게만 최대60초 token을 발급하며 raw token은 DB·감사·cache에 저장하지 않는다. token_hash는 당시 불변 session event/binding에 연결한다. 사용자당 provision5회/60초, lease당 발급10회/60초다.
+
+새 snapshot endpoint는 cluster token만 받고 허용 Job/Pod UID·scope/controller를 검증해 최소 metadata/status만 반환한다. owner와 명시 project-observer를 구분하고 각 I/O 전후 및 최종 응답 전 재인가한다. 조회 중 회수/재검증된 buffer를 버린다. 기존 lease 응답의 credentials_available/provisioning_state를 현재 세션으로 투영했으며 관리자 metadata 열람은 사용자 대리 발급이 아니다.
+
+전체762개가1304.76초에 통과했다(기존 Starlette/httpx/AnyIO 경고2개). 새 세션 검사45개와 schema025→026 조합1개를 추가했다. 관련 묶음은 중복 합산하지 않는다. ruff216파일/mypy156source/OpenAPI,6wheel/182source·SQL 일치,39고정파일/원본11hash/268요구 보존을 확인했다.
+
+초기 세션/경계30개75.10초가 통과했다. 확장 관련151개에서는150개 통과/1개 실패였고, 원인은 worker 테스트용 cursor key의32자 미만 설정이었다. fixture를 수정했으며 제품 검사 기준은 유지했다. 이후 세션44개120.83초가 통과했고, 최종 binding/FK 보강 후 이력·채워진 DB 업그레이드·Job snapshot3개11.06초를 통과했다. 최종 전체 회귀는 고정된 source/test hash로 수행했다.
+
+로컬 실제 HTTPS upstream을 포함한 loopback HTTP/client/CLI에서 provider/issuer 활성화→세션→발급→허용 Pod 조회→API process 재시작→같은 token 조회→회수 후403을 검증했다. CLI/upstream 요청에 사용자 token이 노출되지 않았고, 같은 프로젝트의 두 사용자 본인 작업과 명시 위임을 구분했다. 실제 Job/Pod UID·command/observation과 provider/issuer/lease/event가 있는 schema025를026으로 반복 업그레이드해 보존했다. 읽기 전후 예약/회계/Credit/조사 데이터도 불변이다.
+
+실제 test cluster에서는 `gpu-platform-dev-p-reader-v030-b5ceb0594d`와 최종 코드의 `gpu-platform-dev-p-reader-v030-2fdfa7b476`에서 각각 전용 읽기 SA·임시 중앙 DB를 연결했다. 이름의 v030은 재사용한 bootstrap 도구 prefix다. 중앙 agent/scope 등록→실제 provider 신원/19권한 검증·활성화→lease/세션→발급→DB 재연결→회수를 통과했다. 타 사용자 발급404, 미등록 attempt404, 회수 cluster token403, 삭제 후 SA token401이다. Secret/ConfigMap 실제 list403과 생성6개 자원의 UID 삭제/404·잔여0, 임시 DB·token 파일 제거를 확인했다. 첫 여정 뒤 binding 이력/FK를 보강했고 두 번째는 최종 코드로 재검증했다.
+
+이번 실제 workload/CPU/GPU Job·이미지 설치·새 영속 DB는0이다. 실제 실행 객체 snapshot·Kubernetes 호환 gateway/kubectl·두 사용자 실제 workload 격리는 미검증이다. 로컬 TLS fixture의 객체 조회와 실제 클러스터 중앙 인증 통합을 구분한다. cluster UID/직접 CA와 세 node UID/Ready를 확인했고 GPU 점유·드라이버/저장소 상세는 다시 측정하지 않았다.
+
+개발 호스트 san-Precision-5820-Tower/Python3.12.10, 보존11DB는 pg_ctl exit3이며 열거나 migrate하지 않았다. 과거 Unknown·열린 회계·실패 이력을 보존한다. 기존 API paths는 그대로이며 AccessLeaseView의 두 필드만 확장하고6paths/3schemas를 추가했다. 원시 로그/패키지/보존 검사는 `.local/cluster-access-v031`, 공유 결과는 [검증 JSON](../evidence/cluster-sessions-2026-09-18.json)이다.
+
+다음은 R-07b3 제한 Kubernetes 호환 경로·고정 gateway TLS/주소·credential 없는 kubeconfig/CLI exec와 b4 실제 두 사용자/회수/stream 수용이다. 현재 cluster_reader만 experimental이며 광의 cluster_access는false다. OIDC/restore anchor·운영 키·HA/부하·일반 학습/추론은 남아 있다.
 
 ## v0.30 고정 TLS·전용 신원 검증·provider 활성화
 

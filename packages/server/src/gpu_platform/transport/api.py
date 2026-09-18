@@ -12,6 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg_pool import PoolTimeout
 
+from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.credits import CreditService
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
@@ -21,6 +22,7 @@ from gpu_platform.transport.access_leases import register_access_leases
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
 from gpu_platform.transport.checkpoints import register_checkpoints
+from gpu_platform.transport.cluster_access import register_cluster_access
 from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
@@ -123,6 +125,8 @@ def create_app(
     profile: str = "local",
     access_signer=None,
     reader_provider=None,
+    cluster_signer=None,
+    cluster_reader=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -255,6 +259,9 @@ def create_app(
         enabled = run(lambda: CreditService(service.uow).mode(token(authorization)))["enabled"]
         return {
             **CAPABILITIES,
+            "cluster_reader": "experimental-session-snapshot-v1"
+            if cluster_signer and reader_provider and cluster_reader
+            else False,
             "access_credential_issuer": "experimental-local-probe-v1" if access_signer else False,
             "credit_budget": enabled,
             "period_budget": enabled,
@@ -397,7 +404,13 @@ def create_app(
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)
     register_inventory(app, service, run, token, key)
-    register_access_leases(app, service, run, token, key)
+    validate_cluster_signers(access_signer, cluster_signer)
+    sessions = register_cluster_access(
+        app, service, run, token, key, cluster_signer, reader_provider, cluster_reader
+    )
+    register_access_leases(
+        app, service, run, token, key, sessions if cluster_signer and reader_provider else None
+    )
     register_access_credentials(app, service, run, token, key, access_signer)
     register_execution_objects(app, service, run, token)
     register_reader_providers(app, service, run, token, key, reader_provider)

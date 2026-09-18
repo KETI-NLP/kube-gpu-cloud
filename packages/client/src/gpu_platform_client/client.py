@@ -500,3 +500,47 @@ class Client:
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
             **({"timeout": 60} if action == "verify" else {}),
         )
+
+    def cluster_issuer(self):
+        return self.request("GET", "/api/v1/cluster-issuer")
+
+    def activate_cluster_issuer(self, revision, reason, key):
+        return self.request(
+            "POST",
+            "/api/v1/cluster-issuer:activate",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def cluster_session(self, lease_id):
+        return self.request("GET", f"/api/v1/cluster-access-leases/{lease_id}/session")
+
+    def provision_cluster_session(self, lease_id, revision, lease_revision, reason, key):
+        return self.request(
+            "POST",
+            f"/api/v1/cluster-access-leases/{lease_id}/session:provision",
+            json={"lease_revision": lease_revision, "reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+            timeout=60,
+        )
+
+    def issue_cluster_credential(self, lease_id, audience="gpu-platform:cluster-reader:v1"):
+        return self.request(
+            "POST",
+            f"/api/v1/cluster-access-leases/{lease_id}:cluster-credential",
+            json={"audience": audience},
+        )
+
+    def cluster_snapshot(self, credential, lease_id, attempt_id, resource):
+        if resource not in {"jobs", "pods"}:
+            raise ValueError("Only jobs and pods snapshots are supported")
+        return self.request(
+            "GET",
+            f"/api/v1/cluster-reader/{lease_id}/attempts/{attempt_id}/{resource}",
+            headers={"Authorization": "Bearer " + credential},
+            timeout=60,
+        )
+
+    def read_cluster_objects(self, lease_id, attempt_id, resource):
+        issued = self.issue_cluster_credential(lease_id)
+        return self.cluster_snapshot(issued["token"], lease_id, attempt_id, resource)

@@ -109,3 +109,40 @@ def register_access_cli(app, connection, emit):
 
     for action in ("verify", "activate", "revoke"):
         register_provider(action)
+
+    @access.command("cluster-issuer-show")
+    def cluster_issuer_show(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.cluster_issuer())
+
+    @access.command("cluster-issuer-activate")
+    def cluster_issuer_activate(
+        ctx: typer.Context,
+        revision: Annotated[int, typer.Option()],
+        reason: Annotated[str, typer.Option()],
+        key: Annotated[str, typer.Option()],
+    ):
+        with connection(ctx) as client:
+            emit(client.activate_cluster_issuer(revision, reason, key))
+
+    @access.command("session-show")
+    def session_show(ctx: typer.Context, lease_id: str):
+        with connection(ctx) as client:
+            emit(client.cluster_session(lease_id))
+
+    @access.command("session-provision")
+    def session_provision(
+        ctx: typer.Context,
+        lease_id: str,
+        revision: Annotated[int, typer.Option()],
+        lease_revision: Annotated[int, typer.Option()],
+        reason: Annotated[str, typer.Option()],
+        key: Annotated[str, typer.Option()],
+    ):
+        with connection(ctx) as client:
+            emit(client.provision_cluster_session(lease_id, revision, lease_revision, reason, key))
+
+    @access.command("read")
+    def cluster_read(ctx: typer.Context, lease_id: str, attempt_id: str, resource: str):
+        with connection(ctx) as client:
+            emit(client.read_cluster_objects(lease_id, attempt_id, resource))

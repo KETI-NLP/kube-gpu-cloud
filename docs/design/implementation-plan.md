@@ -112,3 +112,10 @@ T-02/04/05/09의 추가 완료 기준은 [트랜잭션 사례 C-01~12](transacti
 R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증거/제한 투영(v0.29)에 이어 [b2-N1/N2](reader-provider-contract.md)의 고정 TLS upstream·전용 SA 검증·provider 활성화/회수를 구현했다. 실제 클러스터의 읽기 계정 권한/철회와 로컬 DB·API/CLI 활성화 검증을 구분한다. R-07 전체나 AC-01~07 전체를 완료 처리하지 않는다.
 
 다음 N3의 별도 cluster audience·lease Provisioning/Active → b3 제한 gateway·kubeconfig/exec → b4 실제 두 사용자/회수·watch/log를 연속 구현한다. 각 단계의 구체적 통과 기준은 [provider 후속 티켓](reader-provider-contract.md)에 있다. 원본 요구268행과 기존 출시 gate를 유지하며 상태/증거는 [현재 인계](status.md)에서 이어간다.
+
+
+## v0.31 R-07b2-N3와 제한 조회 연결
+
+[사용자 세션 계약](cluster-session-contract.md)의 별도 cluster audience·Provisioning/Active·현재 권한/세대 gate, Job/Pod 요약 API/client/CLI를 구현했다. 실제 전용 SA/중앙 임시 DB의 세션 발급·회수와 로컬 HTTP/TLS 객체 투영을 구분해 검증했다. 기존 approval state는 유지하고 독립 provisioning_state로 현재 활성 여부를 제공한다.
+
+다음 R-07b3은 고정 gateway endpoint/TLS CA·Kubernetes 호환 discovery/조회·credential 없는 kubeconfig/CLI exec다. b4는 실제 두 사용자 객체 격리·회수/기한 SLO·watch/log이며 운영 OIDC/restore anchor·HA는 별도다. 현재 prototype snapshot API 통과를 AC-01~07 전체 완료로 계산하지 않는다.

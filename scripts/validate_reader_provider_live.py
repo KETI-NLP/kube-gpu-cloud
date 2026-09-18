@@ -1,4 +1,7 @@
-"""Dedicated reader TLS/preflight acceptance. No Jobs, agent, or platform DB.
+"""Dedicated reader TLS/preflight acceptance. No Jobs or agent process.
+
+The default journey has no platform DB; an optional consumer can add a bounded
+platform integration while the dedicated identity is alive.
 
 Bootstrap uses the operator kubeconfig only in memory. The provider receives a
 new namespace-scoped ServiceAccount token, never the operator credential.
@@ -98,7 +101,7 @@ def manifests(namespace, role_name):
     ]
 
 
-def run(kubeconfig, here):
+def run(kubeconfig, here, consume=None):
     here.mkdir(mode=0o700, parents=True, exist_ok=False)
     record = {
         "started_at": datetime.now(UTC).isoformat(),
@@ -263,6 +266,11 @@ def run(kubeconfig, here):
             if status != 403:
                 raise ValueError("reader has excess read permissions")
         record["verification_passed"] = True
+        if consume is not None:
+            record["platform_integration"] = consume(provider, values)
+            record["provider_activation_database_tested"] = True
+            record["platform_databases"] = 1
+            record["persistent_platform_databases"] = 0
     except BaseException as error:
         record["error_type"] = type(error).__name__
         raise

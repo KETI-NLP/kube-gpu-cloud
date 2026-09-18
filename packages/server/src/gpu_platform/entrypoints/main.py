@@ -7,10 +7,13 @@ import uvicorn
 
 from gpu_platform.adapters.access_signer import LocalAccessSigner
 from gpu_platform.adapters.agent_runtime import RoutedRuntime
+from gpu_platform.adapters.cluster_reader import read_cluster_snapshot
+from gpu_platform.adapters.cluster_signer import LocalClusterSigner
 from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
 from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
+from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.service import Service
 from gpu_platform.application.worker import Worker
 from gpu_platform.transport.api import create_app
@@ -29,6 +32,12 @@ def build(config, enable_access_issuer=True):
         if enable_access_issuer and config.get("reader_provider")
         else None
     )
+    cluster_signer = (
+        LocalClusterSigner.load(config["cluster_issuer"])
+        if enable_access_issuer and config.get("cluster_issuer")
+        else None
+    )
+    validate_cluster_signers(signer, cluster_signer)
     db = Database(config["database_url"])
     app = create_app(
         Service(db.uow),
@@ -36,6 +45,8 @@ def build(config, enable_access_issuer=True):
         config["cursor_secret"],
         config["profile"],
         access_signer=signer,
+        cluster_signer=cluster_signer,
+        cluster_reader=read_cluster_snapshot if cluster_signer and provider else None,
         reader_provider=provider,
     )
     return db, app

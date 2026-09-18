@@ -12,6 +12,7 @@ from gpu_platform.modules.credits.ports import (
     CreditRepository,
 )
 from gpu_platform.modules.identity.access_ports import AccessLeaseRepository
+from gpu_platform.modules.identity.cluster_ports import ClusterSessionRepository
 from gpu_platform.modules.identity.credential_ports import AccessCredentialRepository
 from gpu_platform.modules.identity.object_ports import ExecutionObjectRepository
 from gpu_platform.modules.identity.ports import IdentityRepository
@@ -29,6 +30,7 @@ class UnitOfWork(Protocol):
     checkpoints: CheckpointRepository
     identity: IdentityRepository
     access_leases: AccessLeaseRepository
+    cluster_sessions: ClusterSessionRepository
     access_credentials: AccessCredentialRepository
     execution_objects: ExecutionObjectRepository
     reader_providers: ReaderProviderRepository

@@ -407,9 +407,11 @@ def test_populated_execution_uids_survive_schema024_upgrade(h, o):
     accounting = unchanged(h)
     with psycopg.connect(h.dsn) as c:
         c.execute(
-            "DROP TABLE control.reader_provider_events,control.reader_provider_epochs,control.reader_providers"
+            "DROP TABLE control.cluster_credentials,control.cluster_session_events,control.cluster_sessions,control.reader_provider_events,control.reader_provider_epochs,control.reader_providers"
         )
-        c.execute("DELETE FROM public.schema_migrations WHERE name='025_reader_providers.sql'")
+        c.execute(
+            "DELETE FROM public.schema_migrations WHERE name IN ('025_reader_providers.sql','026_cluster_sessions.sql')"
+        )
     migrate(h.dsn)
     migrate(h.dsn)
     after = {

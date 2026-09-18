@@ -87,7 +87,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 25
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 26
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -119,7 +119,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
 
 
-@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20, 21, 22, 23, 24])
+@pytest.mark.parametrize("source_schema", [14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25])
 def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, source_schema):
     name = "report_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -250,9 +250,11 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
             )
             assert c.execute("SELECT count(*) FROM control.execution_objects").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.reader_providers").fetchone() == (0,)
+            assert c.execute("SELECT count(*) FROM control.cluster_sessions").fetchone() == (0,)
+            assert c.execute("SELECT count(*) FROM control.cluster_credentials").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.access_credentials").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.access_issuers").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (25,)
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (26,)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

@@ -1,5 +1,7 @@
 # v0.30 제한 조회 provider의 TLS·검증·활성화
 
+후속 상태: [v0.31 사용자 세션·전용 인증·제한 조회](cluster-session-contract.md)에서 N3와 첫 snapshot API/CLI, 실제 SA와 중앙 DB 활성화 결합을 구현·검증했다. 아래 본문은 v0.30 당시 계약이다.
+
 2026-09-18. R-07b2-N1/N2의 전송과 운영 검증을 구현한다. [객체 신원 계약](execution-objects-contract.md)의 UID·owner/project 조회와 결합한다. 실제 gateway 공개와 사용자 cluster credential은 별도 N3/b3이다. 기존 probe audience와 cluster_access=false를 유지한다.
 
 ## 고정 전송과 신원

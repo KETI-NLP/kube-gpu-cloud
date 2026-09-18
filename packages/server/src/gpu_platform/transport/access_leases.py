@@ -60,8 +60,10 @@ class AccessLeaseView(BaseModel):
     approver_revision: int | None
     reason: str
     evaluated_at: datetime
-    credentials_available: Literal[False]
-    provisioning_state: Literal["Unavailable"]
+    credentials_available: bool
+    provisioning_state: Literal[
+        "Unavailable", "Provisioning", "Active", "Failed", "Invalidated", "Expired"
+    ]
 
 
 class AccessLeasePage(BaseModel):
@@ -82,9 +84,19 @@ class AccessLeaseEvents(BaseModel):
     next_after_revision: int | None
 
 
-def register_access_leases(app, service, run, token, key):
+def register_access_leases(app, service, run, token, key, sessions=None):
     leases = AccessLeaseService(service.uow)
     path = "/api/v1/cluster-access-leases"
+
+    def project(row, login):
+        if sessions:
+            current = sessions.status(login, row["id"])
+            row["provisioning_state"] = current["effective_state"]
+            row["credentials_available"] = current["credentials_available"]
+            if current["lease_revision"] != row["revision"]:
+                row["provisioning_state"] = "Invalidated"
+                row["credentials_available"] = False
+        return row
 
     def response_headers(response, row=None):
         response.headers["Cache-Control"] = "no-store"
@@ -104,7 +116,7 @@ def register_access_leases(app, service, run, token, key):
             )
         )
         response_headers(response, row)
-        return row
+        return run(lambda: project(row, token(authorization)))
 
     @app.get(path, response_model=AccessLeasePage)
     def page(
@@ -115,11 +127,15 @@ def register_access_leases(app, service, run, token, key):
         authorization: str | None = Header(default=None),
     ):
         response_headers(response)
-        return run(
+        result = run(
             lambda: leases.read(
                 token(authorization), project_id=project_id, after=after_position, limit=limit
             )
         )
+        result["items"] = run(
+            lambda: [project(row, token(authorization)) for row in result["items"]]
+        )
+        return result
 
     @app.get(path + "/{lease_id}", response_model=AccessLeaseView)
     def detail(
@@ -127,7 +143,7 @@ def register_access_leases(app, service, run, token, key):
     ):
         row = run(lambda: leases.read(token(authorization), lease_id=lease_id))
         response_headers(response, row)
-        return row
+        return run(lambda: project(row, token(authorization)))
 
     @app.get(path + "/{lease_id}/events", response_model=AccessLeaseEvents)
     def events(
@@ -173,7 +189,7 @@ def register_access_leases(app, service, run, token, key):
                 )
             )
             response_headers(response, row)
-            return row
+            return run(lambda: project(row, token(authorization)))
 
         change.__annotations__["body"] = schema
         app.post(
