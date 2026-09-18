@@ -1,5 +1,7 @@
 # M-04 관측 projection·원본·중앙 ACK 계약
 
+2026-09-19 v0.58 갱신: C-OBS-01/02의 실제 route·저장·내구 outbox와 제한은 [구현 계약](observation-retention-contract.md)을 따른다. 아래 v0.49의 “미구현/제안”은 당시 이력이다. Duplicate는 원래 receipt의 재반환으로 표현하며 RetainedUntrusted·authority raw·freshness/v2 binding·GC는 C-OBS-03 이후다.
+
 2026-09-18 / v0.49. **설계 고정 단계다. 아래 서버 route·테이블·서명 전송·내구 collector는 미구현이다.** [NRI transport](nri-observer-protocol-contract.md)는 개발용 sink port와 sanitised projection을 제공한다. [v2 모델](allocation-lifecycle-v2-contract.md) 및 기존 v1 wire는 유지한다.
 
 ## 데이터·출처

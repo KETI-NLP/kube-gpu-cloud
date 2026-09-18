@@ -1,6 +1,18 @@
-# 전체 개발·테스트 진행 현황 — v0.57
+# 전체 개발·테스트 진행 현황 — v0.58
 
-## v0.57 현재 판정
+## v0.58 현재 판정
+
+[C-OBS-01/02 관측 보존·중앙 ACK](observation-retention-contract.md)의 제한 profile을 구현했다. 서명 source 등록/회전/철회, immutable projection/receipt와 원자 session head, API·Python client·CLI·SQLite outbox를 연결했다. NRI 로컬 ACK 이전 내구 commit, 중앙 응답 유실 재조회, 로컬 전체/부분 rollback·중앙 receipt 소실 격리, 현재 project ACL과 Credit 불변을 검증한다.
+
+고유299시험 통과(신규44 포함), 전체2,011개 수집이며 전체 재실행은 아니다. [검증 JSON](../evidence/observation-retention-2026-09-19.json)에 최종 재검증·정적 검사·패키징 결과와 초기 시험 오류를 기록한다. 이번에는 개발 호스트에서만 시험했으며 클러스터/GPU 작업0, 보존DB23개 정지다. 실제 Volcano 고정 학습/checkpoint 수용은 v0.57 이력을 유지한다.
+
+다음은 C-OBS-03의 현재 유효성/freshness·v2 binding·조사 보존 정책이다. 독립 fence/물리 반환·terminal 로그 내구 보존·실제 GPU 추론·OIDC/HA·운영 ETA는 여전히 미완료다. 관측 ACK는 원장/실행 권한을 변경하지 않으며 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.57 이력
+
+## v0.57 당시 판정
 
 [T-VOL-02c 실제 checkpoint·보고·복원](volcano-checkpoint-live-validation.md)을 수용했다. 새 RWO PVC2개·CPU 쓰기/새 Pod 재마운트4Job → 실제 두 GPU baseline/save/restore3attempt를 수행했다. 양 rank model/optimizer/scheduler·RNG 결과, 저장Complete·보고ACK·새 실행계보·잔여38초와Credit을 대조했다. 이는 Volcano 고정 학습 profile의 실제 수용이며 범용 학습·저장소HA/독립물리반환 완료는 아니다.
 

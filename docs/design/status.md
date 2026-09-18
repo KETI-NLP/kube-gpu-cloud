@@ -1,4 +1,26 @@
-# v0.57 현재 상태 — Volcano 실제 checkpoint·보고·복원 수용
+# v0.58 현재 상태 — 관측 원본·session·중앙 ACK·내구 outbox
+
+2026-09-19 KST, 기반 `f6cc091`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약](observation-retention-contract.md) → [검증 JSON](../evidence/observation-retention-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+C-OBS-01/02를 `nri-observation-v2` 제한 profile로 구현했다. 관리자 source 등록/회전/철회·현재 project ACL, 별도 source token/Ed25519 domain, 불변 등록 이력·sanitised projection/서명 원본·receipt와 원자 session head를 연결했다. 20동시 재전송은 동일 receipt이며 Gap 보완 후에도 과거 ACK를 바꾸지 않는다. 기존 SourceRegistration/NRI sink 계약을 사용하고 immutable wire45개를 유지한다. schema035는 새 테이블5개를 추가한다.
+
+SQLite 내구 outbox는 NRI 성공 ACK 전 commit하며 응답 유실 뒤 중앙 receipt부터 조회한다. 전체/부분 로컬 snapshot rollback과 중앙 receipt 소실은 격리한다. 사용자 API/CLI 조사 조회와 source 전용 client/CLI flush를 실제 HTTP로 검증했다. ACK는 관측 보존만 뜻하며 allocation·물리 반환·회계 승인으로 승격하지 않는다. 실제 Credit hold/예약을 유지한 통합 시험에서 원장 불변을 확인했다.
+
+관련 고유299시험 통과(확대295 + 기존 CLI4), 신규44개, 전체2,011개 수집이다. 전체 suite 재실행이나 원격 CI 결과는 아니다. API 모델 이름 충돌을 제거해 기존 모든 path/schema 정의를 보존했으며 관련 시험을 재검증했다. 중복27시험 재검증·ruff/format363파일·mypy230소스·6wheel276자료·268요구/11원본hash/1,325링크를 확인했다. 상세 결과는 증거 JSON을 따른다. 원본 `.local/serving-v058`, wheel `.local/wheels-v058`.
+
+개발 호스트의 임시 PostgreSQL·모의 NRI peer·loopback HTTP에서 시험했다. 이번 테스트 클러스터 접속/설치/GPU 실행0이며 실제 node callback을 새로 수용한 것은 아니다. 보존 PostgreSQL23개는 시작/migrate하지 않았고 read-only status에서 모두 정지다. 과거 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`는 그대로다. 기존 v0.57의 클러스터 정리·controller 결과는 해당 시점 증거이며 이번에 재측정한 것으로 표시하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **C-OBS-03 현재 유효성·v2 binding·보존 조사**: 현재 source/epoch/boot·freshness·Gap을 조회 시 재판정하고 승인된 workload/rank/Pod/container binding별로 연결한다. 과거 receipt로 권한을 회복하거나 관측 횟수로 allocation generation을 만들지 않는다. 독립 조사자의 RetainedUntrusted/별도 authority raw와 보존기간·hold·GC 계약을 먼저 확정한다. current ACL/철회·시간 경계·다른 binding/누락 callback·hold 중 삭제 거절·quota/Credit 불변을 API/CLI와 실제 임시 DB에서 검증한다.
+2. **독립 group recovery·terminal 로그 보존**: journal 소실·node 전원/network partition·독립 fencing/물리 반환은 미수용이다. source 관측 ACK를 이 증거로 대체하지 않는다. 없는 종료 로그는 추측하지 않는다.
+3. **실제 추론·운영**: GPU 추론/OIDC/HA·운영 ETA 수용은 남아 있다. 실제 모델 실행 전 image filesystem 공간을 다시 측정한다.
+
+사용자가 큰 구현→시험 묶음의 자율 진행을 요청했다. 기존 승인 범위를 반복 질문하지 않는다. 현재 구현에는 node NRI/runtime 설치나 새 authority 권한 배포가 포함되지 않는다.
+
+---
+
+# v0.57 이력 — Volcano 실제 checkpoint·보고·복원 수용
 
 2026-09-19 KST, 기반 `af66557`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [실제 수용 결과](volcano-checkpoint-live-validation.md) → [증거 JSON](../evidence/volcano-checkpoint-live-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

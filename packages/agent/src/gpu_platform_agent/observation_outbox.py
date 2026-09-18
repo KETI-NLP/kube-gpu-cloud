@@ -1,0 +1,311 @@
+"""Private durable NRI ProjectionSink with immutable envelopes and lookup-before-retry ACK."""
+
+import argparse
+import json
+import os
+import sqlite3
+from pathlib import Path
+
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence.observation import ZERO, check, registration, signed, verify
+
+
+class ObservationOutbox:
+    def __init__(self, directory, registered, private_key=None):
+        registration(registered)
+        self.directory = Path(directory)
+        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        check(
+            not self.directory.is_symlink() and self.directory.stat().st_mode & 0o077 == 0,
+            "PrivateOutboxRequired",
+        )
+        path = self.directory / "observation.sqlite"
+        check(not path.is_symlink(), "OutboxSymlink")
+        if not path.exists():
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            os.close(fd)
+        check(path.stat().st_mode & 0o077 == 0, "PrivateOutboxRequired")
+        self.registered, self.private_key = registered, private_key
+        self.c = sqlite3.connect(path, timeout=5)
+        self.c.execute("PRAGMA journal_mode=DELETE")
+        self.c.execute("PRAGMA synchronous=FULL")
+        self.c.execute("PRAGMA foreign_keys=ON")
+        self.c.execute("PRAGMA max_page_count=16384")
+        self.c.executescript("""
+          CREATE TABLE IF NOT EXISTS scope(body TEXT PRIMARY KEY);
+          CREATE TABLE IF NOT EXISTS batches(session TEXT,seq INTEGER,raw TEXT NOT NULL,envelope TEXT NOT NULL,PRIMARY KEY(session,seq));
+          CREATE TABLE IF NOT EXISTS acks(session TEXT,seq INTEGER,receipt TEXT NOT NULL,PRIMARY KEY(session,seq),FOREIGN KEY(session,seq) REFERENCES batches(session,seq));
+          CREATE TABLE IF NOT EXISTS quarantine(reason TEXT NOT NULL);
+          CREATE TRIGGER IF NOT EXISTS batch_update BEFORE UPDATE ON batches BEGIN SELECT RAISE(ABORT,'immutable observation'); END;
+          CREATE TRIGGER IF NOT EXISTS batch_delete BEFORE DELETE ON batches BEGIN SELECT RAISE(ABORT,'retained observation'); END;
+          CREATE TRIGGER IF NOT EXISTS ack_update BEFORE UPDATE ON acks BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
+          CREATE TRIGGER IF NOT EXISTS ack_delete BEFORE DELETE ON acks BEGIN SELECT RAISE(ABORT,'retained receipt'); END;
+        """)
+        try:
+            with self.c:
+                old = self.c.execute("SELECT body FROM scope").fetchall()
+                value = canonical(registered).decode()
+                check(not old or old == [(value,)], "OutboxRegistrationChanged")
+                if not old:
+                    self.c.execute("INSERT INTO scope VALUES (?)", (value,))
+            self.validate()
+        except BaseException:
+            self.c.close()
+            raise
+
+    def close(self):
+        self.c.close()
+
+    def validate(self):
+        heads: dict[str, tuple[int, str]] = {}
+        for sid, seq, raw, envelope in self.c.execute(
+            "SELECT session,seq,raw,envelope FROM batches ORDER BY session,seq"
+        ):
+            b = verify(json.loads(envelope), self.registered)
+            previous = heads.get(sid, (0, ZERO))
+            check(
+                b == json.loads(raw)
+                and b["session_id"] == sid
+                and b["sequence"] == seq == previous[0] + 1
+                and b["previous_hash"] == previous[1],
+                "LocalTailCorrupt",
+            )
+            heads[sid] = (seq, digest(b))
+        for sid, seq, receipt in self.c.execute("SELECT session,seq,receipt FROM acks"):
+            self.validate_receipt(sid, seq, json.loads(receipt))
+
+    def append(self, record):
+        check(
+            set(record) == {"body", "head"} and record["head"] == digest(record["body"]),
+            "ProjectionHashMismatch",
+        )
+        check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
+        b = record["body"]
+        sid, seq = b["session_id"], b["sequence"]
+        check(self.private_key is not None, "SigningKeyRequired")
+        envelope = signed(self.private_key, self.registered, b)
+        verify(envelope, self.registered)
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            old = self.c.execute(
+                "SELECT raw FROM batches WHERE session=? AND seq=?", (sid, seq)
+            ).fetchone()
+            if old:
+                check(old[0] == canonical(b).decode(), "LocalSequenceConflict")
+            else:
+                last = self.c.execute(
+                    "SELECT seq,raw FROM batches WHERE session=? ORDER BY seq DESC LIMIT 1", (sid,)
+                ).fetchone()
+                check(
+                    seq == (last[0] + 1 if last else 1)
+                    and b["previous_hash"] == (digest(json.loads(last[1])) if last else ZERO),
+                    "LocalSequenceGap",
+                )
+                check(
+                    self.c.execute("SELECT count(*) FROM batches").fetchone()[0] < 10000,
+                    "OutboxCapacity",
+                )
+                self.c.execute(
+                    "INSERT INTO batches VALUES (?,?,?,?)",
+                    (sid, seq, canonical(b).decode(), canonical(envelope).decode()),
+                )
+            self.c.commit()
+        except BaseException:
+            self.c.rollback()
+            raise
+
+    def lookup(self, session, sequence, batch_hash):
+        row = self.c.execute(
+            "SELECT raw FROM batches WHERE session=? AND seq=?", (session, sequence)
+        ).fetchone()
+        check(not row or digest(json.loads(row[0])) == batch_hash, "LocalSequenceConflict")
+        return bool(row)
+
+    def validate_receipt(self, session, sequence, receipt):
+        row = self.c.execute(
+            "SELECT envelope FROM batches WHERE session=? AND seq=?", (session, sequence)
+        ).fetchone()
+        check(row is not None, "UnknownLocalReceipt")
+        e = json.loads(row[0])
+        body = e["body"]
+        expected = {
+            k: body[k]
+            for k in (
+                "source_id",
+                "epoch",
+                "registration_revision",
+                "registration_digest",
+                "batch_hash",
+            )
+        }
+        expected.update(
+            session_id=session,
+            sequence=sequence,
+            envelope_hash=digest(e),
+            accounting_eligible=False,
+            execution_enabled=False,
+        )
+        check(
+            all(receipt.get(k) == v for k, v in expected.items())
+            and receipt.get("decision") in {"Accepted", "Gap"},
+            "ReceiptConflict",
+        )
+        check(
+            receipt.get("accounting_eligible") is False
+            and receipt.get("execution_enabled") is False,
+            "ReceiptAuthorityEscalation",
+        )
+
+    def quarantine(self, reason):
+        with self.c:
+            self.c.execute("INSERT INTO quarantine VALUES (?)", (reason,))
+        raise ValueError(reason)
+
+    def flush(self, remote):
+        check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
+        self.validate()
+        local_sessions = {r[0] for r in self.c.execute("SELECT DISTINCT session FROM batches")}
+        if any(
+            r["session_id"] not in local_sessions and r["maximum_sequence"] > 0
+            for r in remote.list_sessions()["items"]
+        ):
+            self.quarantine("CentralSessionMissingLocally")
+        delivered = 0
+        for (sid,) in self.c.execute("SELECT DISTINCT session FROM batches").fetchall():
+            # Missing remote session/receipt must be explicitly represented as None.
+            central = remote.get_session(sid)
+            if central is not None:
+                r = self.registered["registration"]
+                if (
+                    central.get("source_id") != r["source_id"]
+                    or central.get("epoch") != r["epoch"]
+                    or central.get("current_registration") is not True
+                    or central.get("state") == "Conflict"
+                ):
+                    self.quarantine("RemoteSessionConflict")
+                maximum = self.c.execute(
+                    "SELECT max(seq) FROM batches WHERE session=?", (sid,)
+                ).fetchone()[0]
+                head = central["head_sequence"]
+                local = self.c.execute(
+                    "SELECT raw FROM batches WHERE session=? AND seq=?", (sid, head)
+                ).fetchone()
+                if central["maximum_sequence"] > maximum or (
+                    head and (not local or digest(json.loads(local[0])) != central["head_hash"])
+                ):
+                    self.quarantine("CentralHeadAheadOrDiverged")
+            for seq, envelope in self.c.execute(
+                "SELECT seq,envelope FROM batches WHERE session=? ORDER BY seq", (sid,)
+            ).fetchall():
+                ack = self.c.execute(
+                    "SELECT receipt FROM acks WHERE session=? AND seq=?", (sid, seq)
+                ).fetchone()
+                receipt = remote.get_receipt(sid, seq)
+                if ack and (receipt is None or json.loads(ack[0]) != receipt):
+                    self.quarantine("CentralReceiptRollback")
+                if receipt is None:
+                    receipt = remote.append_batch(json.loads(envelope))
+                try:
+                    self.validate_receipt(sid, seq, receipt)
+                except ValueError:
+                    self.quarantine("ReceiptConflict")
+                if not ack:
+                    with self.c:
+                        self.c.execute(
+                            "INSERT INTO acks VALUES (?,?,?)",
+                            (sid, seq, canonical(receipt).decode()),
+                        )
+                    delivered += 1
+        return {"delivered": delivered, **self.status()}
+
+    def status(self):
+        return {
+            "retained": self.c.execute("SELECT count(*) FROM batches").fetchone()[0],
+            "acknowledged": self.c.execute("SELECT count(*) FROM acks").fetchone()[0],
+            "quarantined": bool(self.c.execute("SELECT 1 FROM quarantine").fetchone()),
+            "accounting_eligible": False,
+            "execution_enabled": False,
+        }
+
+
+def main():
+    import urllib.error
+    import urllib.request
+    from urllib.parse import urlparse
+
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("action", choices=["status", "flush"])
+    p.add_argument("--directory", type=Path, required=True)
+    p.add_argument("--registration", type=Path, required=True)
+    p.add_argument("--url")
+    p.add_argument("--token-file", type=Path)
+    a = p.parse_args()
+    box = ObservationOutbox(a.directory, json.loads(a.registration.read_text()))
+    try:
+        if a.action == "status":
+            result = box.status()
+        else:
+            check(
+                a.token_file is not None
+                and not a.token_file.is_symlink()
+                and a.token_file.stat().st_mode & 0o077 == 0,
+                "PrivateCredentialRequired",
+            )
+            url = urlparse(a.url or "")
+            check(
+                url.scheme == "https"
+                or url.scheme == "http"
+                and url.hostname in {"localhost", "127.0.0.1", "::1"},
+                "TLSRequired",
+            )
+            check(
+                not url.username
+                and not url.password
+                and not url.query
+                and not url.fragment
+                and url.path in {"", "/"},
+                "FixedOriginRequired",
+            )
+            from gpu_platform_agent.kubernetes_http import NoRedirect
+
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+            token = a.token_file.read_text().strip()
+
+            class Remote:
+                def request(self, path, body=None):
+                    req = urllib.request.Request(
+                        a.url.rstrip("/") + path,
+                        data=canonical(body) if body else None,
+                        headers={
+                            "Authorization": "Bearer " + token,
+                            "Content-Type": "application/json",
+                        },
+                    )
+                    try:
+                        with opener.open(req, timeout=10) as response:
+                            return json.loads(response.read(65537))
+                    except urllib.error.HTTPError as error:
+                        if body is None and error.code == 404:
+                            return None
+                        raise RuntimeError(f"Observation HTTP {error.code}") from None
+
+                def list_sessions(self):
+                    return self.request("/internal/v1/observation-sessions")
+
+                def get_session(self, sid):
+                    return self.request(f"/internal/v1/observation-sessions/{sid}")
+
+                def get_receipt(self, sid, seq):
+                    return self.request(f"/internal/v1/observation-sessions/{sid}/receipts/{seq}")
+
+                def append_batch(self, envelope):
+                    return self.request("/internal/v1/observation-batches", envelope)
+
+            result = box.flush(Remote())
+        print(json.dumps(result))
+    finally:
+        box.close()
+
+
+if __name__ == "__main__":
+    main()

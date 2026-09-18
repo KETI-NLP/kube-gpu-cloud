@@ -12,6 +12,7 @@ from gpu_platform_client.client import ApiError, Client
 from gpu_platform_cli.access_leases import register_access_cli
 from gpu_platform_cli.cluster_config import private_token
 from gpu_platform_cli.credits import register_credit_cli
+from gpu_platform_cli.observations import register_observation_cli
 from gpu_platform_cli.recovery import register_recovery_cli
 from gpu_platform_cli.serving import register_serving_cli
 
@@ -576,6 +577,7 @@ def inventory_events(ctx: typer.Context, agent_id: str, after_revision: int = 0,
 
 
 register_serving_cli(app, connection, emit)
+register_observation_cli(app, connection, emit)
 
 if __name__ == "__main__":
     app()

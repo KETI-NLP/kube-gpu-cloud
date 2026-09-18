@@ -1,0 +1,94 @@
+{
+  "version": "v0.58",
+  "date_kst": "2026-09-19",
+  "base_commit": "f6cc091",
+  "tickets": [
+    "C-OBS-01",
+    "C-OBS-02"
+  ],
+  "status": "ImplementedAndLocallyValidatedWithinNriObservationV2Profile",
+  "development_host": "san-Precision-5820-Tower",
+  "environment": "isolated temporary PostgreSQL, mock NRI peer, actual loopback HTTP/client/CLI; no test-cluster connection this turn",
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "node_runtime_installations": 0,
+  "capability": "experimental-signed-projection-v1",
+  "implemented": [
+    "admin source registration, key/epoch rotation, revocation with current project ACL and audit/idempotency",
+    "dedicated source token and Ed25519 registration/domain/allowlist binding",
+    "immutable registration/raw canonical projection/envelope/receipt and atomic contiguous session head",
+    "20 concurrent identical submissions return one receipt with active Credit hold/reservation unchanged",
+    "out-of-order retention and gap completion without rewriting historical receipts",
+    "same-sequence conflict and transaction commit rollback",
+    "durable local SQLite before NRI ACK and lookup after uncertain append",
+    "central receipt lookup after lost response without repeat POST",
+    "whole-session and tail snapshot rollback, missing central receipt quarantine",
+    "API, Python clients, user CLI and restartable source flush CLI"
+  ],
+  "verification": {
+    "base_commit": "f6cc091",
+    "tests": {
+      "regression": {
+        "tests": 295,
+        "sha256": "c5de947a004dd29798225c6c5ab550f7eab6a985fa1ee54eec6d79668ae4e684"
+      },
+      "cli-regression": {
+        "tests": 4,
+        "sha256": "5359fde62a05d829b4ec2fc279f22e6037e260a95fc53c061201db906cf071e9"
+      },
+      "schema-regression": {
+        "tests": 27,
+        "sha256": "5f79e28eabee5cf4f77a071272985baf15f560aca26d9a8c87df7ac8182a1860"
+      }
+    },
+    "unique_passed": 299,
+    "new_tests": 44,
+    "collected": 2011,
+    "packaged_source_files": 276,
+    "wheels_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "e7f402e3c6fddac5b8aba821d140698eb09034fd0d830837854a1303ace226cf",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "274a42912eed39a4f8187ccdd42a5050a9a63bc601186c95ed3a5bca092812bf",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "6dafeeb30e7ba50c889a518ea8535e27aa938a9cffd6445c1e8a04349e7b0ac0",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "97b566283bdf430fd61003d9e5a73118f351e64511ab170763344fbac6d2f5f2",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "b2e0a5f4f3dc5334d86b908331ece80d9a505cccdc1236c8c86964ae30b42a14",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "openapi_sha256": "35b29936e7abce8f819bf517a2dd919d364e61c9d0c5152fcf0374136db028af",
+    "existing_openapi_paths_and_schemas_unchanged": true,
+    "migration": "035_observation_ingest.sql",
+    "mypy_source_files": 230,
+    "ruff_formatted_files": 363,
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1325,
+      "fences": "balanced"
+    }
+  },
+  "historical_databases": {
+    "count": 23,
+    "status": "stopped; pg_ctl status exit 3 each",
+    "started_or_migrated": false
+  },
+  "raw_evidence_directory": ".local/serving-v058",
+  "wheel_directory": ".local/wheels-v058",
+  "test_history": [
+    "Initial ingest run: 6 passed, 1 failed because test referred to nonexistent control.quota_reservations; corrected to control.reservations and strengthened to real active Credit hold.",
+    "Initial combined run 15 passed; additional contract and failure-path coverage added.",
+    "Expanded regression 295 passed; separate existing CLI regression 4 passed.",
+    "New API model names were prefixed with Observation to preserve existing OpenAPI components; 27 relevant tests repeated successfully. These overlap the 299 and are not added again.",
+    "Format check requested reformat after longer model names; reformatted and final checks passed."
+  ],
+  "limitations": [
+    "canonical sanitised projection is retained, not raw NRI protobuf; wire_preserved=false",
+    "receipt is an HTTP commit acknowledgment, not independent central signature or execution/accounting approval",
+    "no current freshness or workload/rank v2 binding projection yet",
+    "no independent post-revocation investigator RetainedUntrusted or authority raw kind yet",
+    "no automatic GC; retention/hold policy remains next stage",
+    "no new real-node NRI installation, physical fencing/release, terminal durable logs, GPU inference or production OIDC/HA acceptance"
+  ],
+  "next_ticket": "C-OBS-03: current validity, approved binding projection, independent investigation and retention policy",
+  "unknown_preserved": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "remote_ci": false,
+  "full_test_suite_run": false
+}

@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.57
+# 공용 GPU 플랫폼 상세 설계 — v0.58
+
+현재 v0.58: [관측 보존·중앙 ACK 구현 계약](observation-retention-contract.md) → [진행 상태](status.md) → [검증 JSON](../evidence/observation-retention-2026-09-19.json). C-OBS-01/02의 제한 profile을 구현·검증했다. 다음 C-OBS-03과 독립 recovery/실제 추론·운영 수용은 남아 있다. 아래 현재/최신 표시는 각 버전 당시 이력이다.
 
 현재 단계: [Volcano 실제 저장·복원 수용](volcano-checkpoint-live-validation.md) · [진행 상태](status.md) · [증거JSON](../evidence/volcano-checkpoint-live-2026-09-19.json). T-VOL-02c를 완료했고 다음은 [C-OBS-01/02](observation-ingest-contract.md)다. 아래 “현재/최신” 표기는 해당 버전의 이력이다.
 

@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.58: [관측 원본·session·중앙 ACK](docs/design/observation-retention-contract.md)를 구현했다. source 등록/회전/철회, 서명 검증·원자 receipt, API/client/CLI와 내구 outbox를 연결했다. 응답 유실·재시작·저장본 rollback·현재 권한과 Credit 불변을 검증했다. 실제 node 설치 없이 개발 호스트의 임시 PostgreSQL·HTTP에서 시험했으며 다음은 현재 유효성·v2 binding·조사 보존 정책이다.
+
 v0.57: [Volcano 실제 checkpoint 저장·복원](docs/design/volcano-checkpoint-live-validation.md)을 두 노드에서 수용했다. 전용 볼륨 CPU 쓰기/재마운트4건 후 GPU baseline/save/restore3건을 통과했다. 모델·optimizer·scheduler·RNG, 보고 ACK·38초 잔여시간·Credit 정산을 대조했고 시험 자원52개와 볼륨 하위 객체를 정리했다. 관련139시험 최종 통과, 다음은 관측 원본·session·중앙 ACK 경로다.
 
 v0.56: [Volcano checkpoint·보고·복원](docs/design/volcano-checkpoint-contract.md)을 template v3와 명시 capability로 API/CLI·agent·Credit에 연결했다. 양 rank 저장 증거·UID·재시작/ACK·복원 계보와 잔여시간을 격리 통합 시험으로 검증한다. 실제 새 볼륨/GPU 저장·복원 수용은 [다음 시험 계획](docs/design/volcano-checkpoint-live-review.md)이며 이번에는 저장소를 읽기 전용으로 조사했다.

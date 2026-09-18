@@ -19,6 +19,7 @@ from gpu_platform.modules.identity.ports import IdentityRepository
 from gpu_platform.modules.identity.provider_ports import ReaderProviderRepository
 from gpu_platform.modules.inventory.ports import InventoryLinksRepository, InventoryRepository
 from gpu_platform.modules.investigations.ports import InvestigationRepository
+from gpu_platform.modules.observations.ports import ObservationRepository
 from gpu_platform.modules.operations.ports import OperationsRepository
 from gpu_platform.modules.policy.ports import PolicyRepository
 from gpu_platform.modules.recovery.ports import RecoveryRepository
@@ -32,6 +33,7 @@ from gpu_platform.modules.workloads.ports import WorkloadRepository
 
 
 class UnitOfWork(Protocol):
+    observations: ObservationRepository
     checkpoints: CheckpointRepository
     identity: IdentityRepository
     access_leases: AccessLeaseRepository
