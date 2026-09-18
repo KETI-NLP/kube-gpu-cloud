@@ -43,3 +43,8 @@ snapshot refresh는 active execution을 순환 cursor로 최대 50개씩 선택�
 migration 004는 agents, immutable agent_commands, append-only agent_observations와 attempt의 고정 agent_id를 추가한다. attempt/project/agent 및 observation/command/agent 복합 FK로 교차 소유 관계를 거절한다. 기존 001~003과 populated legacy upgrade를 보존한다. agent journal은 metadata(source/head/ack/binding/cursor), command hashes/effect key, execution snapshot/Stop fence, 미ACK spool로 나뉜다.
 
 관측은 신뢰된 로컬 simulator가 보고한 증거다. 등록자가 주는 cluster_uid와 `evidence=local-simulated` 문자열은 실제 원격 실행/물리 반환의 증명이 아니다. 서버가 grant 범위/interval/lease/generation을 검사해도 악성 실행 agent의 진위를 검증한 것은 아니다. 실제 CPU adapter의 별도 gate는 [CPU 통합 준비](cpu-integration-preparation.md)를 따른다.
+
+
+## v0.33 개발용 TLS 연결
+
+agent `run --url https://127.0.0.1:PORT --ca-file /absolute/path/to/gateway-ca.pem`은 명시 CA 검증을 요구한다. 기존 HTTP loopback도 유지하지만 HTTP에 CA를 지정하거나 HTTPS에서 CA를 생략하면 시작 설정 오류다. 환경 proxy/redirect를 사용하지 않는다. [실제 접근 수용 계약](gateway-live-contract.md)에 새 중앙 inventory·CPU 실행·Credit·게이트웨이 여정을 기록한다. 이 변경은 원격 agent/mTLS/운영 인증서 회전 지원을 의미하지 않는다.

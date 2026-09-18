@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.32
+# 전체 개발·테스트 진행 현황 — v0.33
 
 2026-09-18. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원과 실제 보고·수집기 장애 복구를 v5 한 여정으로 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -15,13 +15,19 @@
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합; v0.23 만료/격리·backlog 보존·수동 GC | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
-| 사용자 kubeconfig | v0.27~31 lease·별도 cluster 세션·현재 권한·UID/전용 SA 기반 snapshot; v0.32 개발 TLS Kubernetes discovery/Job·Pod 조회·token 없는 kubeconfig·CLI exec·실제 kubectl 재시작/회수 | 실제 두 사용자 workload 격리·운영 endpoint/CA·OIDC·watch/log·회수 SLO | 개발용 제한 kubeconfig 구현·운영 수용 미완료 |
+| 사용자 kubeconfig | v0.27~31 lease·별도 cluster 세션·현재 권한·UID/전용 SA 기반 snapshot; v0.32 개발 TLS·kubeconfig·exec; v0.33 실제 CPU 두 사용자 UID 격리·project 위임·회수/만료·UID 교체·DB/API 장애·Credit 불변 | 운영 endpoint/CA·OIDC·watch/log·stream 회수 SLO | 실제 CPU 두 사용자 제한 kubeconfig 수용·운영 미완료 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
 | 선택 웹 UI | API를 원본으로 유지하는 설계 | 핵심 API 안정 후 구현, UI 제거 상태의 기능 동등 시험 | 미구현·핵심 실행의 선행 아님 |
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## v0.32 현재 판정
+## v0.33 현재 판정
+
+[실제 접근 수용 계약](gateway-live-contract.md)에 따라 지정 테스트 클러스터의 CPU 실행을 중앙 TLS agent/API와 kubeconfig로 연결했다. 최종 두 CPU 작업 모두 Finished/Succeeded/ReleaseVerified/Final이며 차감44,000μC·잔액356,000μC, hold/열린 interval/부채0이다. 본인 Job/Pod·타인 거절·명시 project-observer·DB중단503/API재시작200·회수 후 새 kubectl 거절0.286초(상한2초)·자연만료401·같은 이름 새 UID 거절·발급429·회계 불변을 통과했다.
+
+최종 관련200개 회귀가285.79초에 통과했다(기존 경고2개). 전체825개는 수집만 확인했고 이번에 전체 회귀를 재실행하지 않았다. ruff225파일·mypy159source·OpenAPI 불변·6wheel/185 Python·SQL 일치·고정40파일·역사11DB 중지·최종252파일 hash 보존을 확인했다. 시험 도구/실제 형식 실패3회는 별도 기록으로 보존했다. 실제 완료 범위는 개발용 제한 Job/Pod 조회이며 운영 gateway·watch/log·일반 학습·멀티노드 추론은 남아 있다. 다음은 R-07b4-b1 stream 재인가·timeout·buffer/회수 계약이다.
+
+## v0.32 당시 판정
 
 [제한 Kubernetes gateway 계약](kubernetes-gateway-contract.md)에 따라 현재 lease/attempt 권한 뒤의 discovery·namespaced Job/Pod JSON 조회를 구현했다. 개발용 loopback HTTPS origin/CA와 credential 없는 kubeconfig를 연결했다. CLI exec는 수정된 주소/CA·TLS 우회·proxy/SNI 설정을 발급 전에 차단하고 서버에서도 binding·현재 소유권을 재검사한다. token은 최대60초이며 파일에 저장하지 않는다.
 

@@ -214,6 +214,8 @@ class Upstream:
         if self.fault == "oversize":
             items *= 501
         return {
+            "kind": "PodList",
+            "apiVersion": "v1",
             "items": items,
             "metadata": {"continue": "private-cursor" if self.fault == "continue" else ""},
         }

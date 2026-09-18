@@ -1,6 +1,16 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.32. 기반3e65b88. [gateway 계약](kubernetes-gateway-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.33. 기반9066d2a. [실제 접근 수용 계약](gateway-live-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.33 실제 두 사용자 CPU·TLS gateway 수용
+
+2026-09-18. 기반9066d2a. [수용 계약](gateway-live-contract.md), [sanitized 증거](../evidence/gateway-live-2026-09-18.json). agent에 명시 CA를 사용하는 HTTPS loopback 연결을 추가하고, 실제 typed list의 항목 TypeMeta 생략을 상위 목록 타입 검증 뒤 보완했다. 실제 UID/owner/controller·민감 필드 제거 규칙은 유지한다.
+
+최종 두 CPU 작업 모두 Finished/Succeeded/ReleaseVerified/Final이며 차감44,000μC·잔액356,000μC, hold/열린 interval/부채0이다. 본인 Job/Pod·타인 거절·명시 project-observer·DB중단503/API재시작200·회수 후 새 kubectl 거절0.286초(상한2초)·자연만료401·같은 이름 새 UID 거절·발급429·회계 불변을 통과했다.
+
+첫 실제 실행은 CPU2개·43,000μC 정산 후 목록 타입 오류로 실패했다. 정리 CAS 충돌은 기록된 UID의 자체 finalizer만 재시도해 해결했다. 다음 준비는 Unix socket 경로 상한 때문에 workload 없이 실패했으며 사전 검사를 추가했다. 세 번째 실행은 CPU2개·43,000μC 정산·접근/회수/만료까지 통과했으나 교체 도구의 같은 목록 타입 가정을 수정해야 했다. 실패 기록은 보존하고 네 번째 여정에서 전체 수용을 통과했다. 합계 실제 CPU6개·suspended 교체 Job1개·GPU0·설치0이다. 네 scope의 bootstrap60개와 모든 실행/교체 객체를 정리했으며 각 전용 SA token401, 잔여0이다. 성공 DB는 삭제했고 실패 시험 DB3개는 중지 상태로 보존했다. 역사11DB는 시작/migrate하지 않았다.
+
+최종 관련200개 회귀가285.79초에 통과했다(기존 경고2개). 전체825개는 수집만 확인했고 이번에 전체 회귀를 재실행하지 않았다. ruff225파일·mypy159source·OpenAPI 불변·6wheel/185 Python·SQL 일치·고정40파일·역사11DB 중지·최종252파일 hash 보존을 확인했다. 첫 관련186개 실행은 개발 중 subprocess와 이미 로드된 fixture 버전이 달라1개 실패했으며 최종 고정 소스200개 재실행으로 대체했다. 그 사이 reader89개/정리·typed list20개도 통과했다. API/schema026·과거 Unknown 회계는 변경하지 않았다. 원시 로그는 `.local/cluster-acceptance-v033`, 최종 여정은 `.local/access33c`, wheels는 `.local/wheels-v033`다. 회수 수치는 로컬 새 요청의 관측이며 stream 또는 운영 분산 SLO가 아니다.
 
 ## v0.32 제한 Kubernetes gateway·kubeconfig·CLI exec
 

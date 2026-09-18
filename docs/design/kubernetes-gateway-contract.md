@@ -66,7 +66,7 @@ stdout에는 ExecCredential JSON(token/expirationTimestamp)만 출력한다. 오
 
 입출력 계약은 [Kubernetes exec authentication](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#client-go-credential-plugins)과 [kubeconfig v1](https://kubernetes.io/docs/reference/config-api/kubeconfig.v1/)를 따른다. 설치된 kubectl v1.35.3으로 검증하며 전체 Kubernetes 기능 호환을 주장하지 않는다.
 
-## 검증·요구 추적·다음 티켓
+## v0.32 당시 검증·요구 추적·다음 티켓
 
 [검사 코드](../../tests/test_kubernetes_gateway.py)는 임시 PostgreSQL과 TLS upstream fixture를 사용한다. 재현에는 PATH의 `openssl`과 `kubectl`이 필요하며 `.venv/bin/pytest -q tests/test_kubernetes_gateway.py`로 실행한다. 이 검사는 실행 cluster kubeconfig를 읽지 않는다. 실제 kubectl exec→제품 TLS API→UID 필터 reader→TLS upstream, Pod/Job 목록·단일 Pod·기본 출력, 재시작/회수, 다른 소유자·잘못된 attempt, 변조 binding·format/query·UID 교체·중간 회수·DB 단절·파일권한/원자 게시를 검사한다. 이 로컬 fixture는 두 TLS listener에 같은 시험 인증서를 사용한다. 각각의 origin과 사용자/SA credential 전달은 구분해 검사하지만 독립 운영 PKI 검증으로 계산하지 않는다. 실제 실행 클러스터의 workload나 SA를 새로 생성한 시험은 아니다. 이번에는 cluster/GPU 실행·설치·영속 DB 변경이 없다. [개발 증거](development-evidence.md)에 최종 수치와 최초 TLS 종료 실패/수정을 기록한다.
 
@@ -78,3 +78,8 @@ stdout에는 ExecCredential JSON(token/expirationTimestamp)만 출력한다. 오
 | 운영·일반 실행 | 기존 quota/Credit·Unknown 회계·고정2-rank 학습 이력 유지 | 외부 restore anchor·HA/부하·일반 학습/멀티노드 추론·partition/fencing·독립 deadline |
 
 광의 cluster_access=false를 유지하며 `kubernetes_reader=experimental-loopback-tls-exec-v1`은 TLS/issuer/provider/reader를 구성한 process에서만 표시한다. 원본268개 전체 요구의 완료율을 테스트 수로 환산하지 않는다.
+
+
+## v0.33 실제 클러스터 연결 보완
+
+[실제 접근 수용 계약](gateway-live-contract.md)에서 정상 CPU 실행 UID와 제한 kubeconfig 경로를 연결한다. upstream은 PodList/v1 또는 JobList/batch/v1을 먼저 검증한다. typed list의 개별 항목에서 생략된 kind/apiVersion만 상위 타입으로 보완하고 명시 충돌/null은 거절한다. 기존 UID/controller·현재 권한·민감 필드 제거 규칙은 그대로다. agent는 개발 loopback HTTPS에 명시 `--ca-file`로 연결할 수 있으며 별도 upstream CA와 혼용하지 않는다. 최종 실제 결과와 다음 stream 티켓은 새 계약/인계 문서를 따른다.

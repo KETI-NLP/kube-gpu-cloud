@@ -122,3 +122,8 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 [사용자 세션 계약](cluster-session-contract.md)의 별도 cluster audience·Provisioning/Active·현재 권한/세대 gate, Job/Pod 요약 API/client/CLI를 구현했다. 실제 전용 SA/중앙 임시 DB의 세션 발급·회수와 로컬 HTTP/TLS 객체 투영을 구분해 검증했다. 기존 approval state는 유지하고 독립 provisioning_state로 현재 활성 여부를 제공한다.
 
 다음 R-07b3은 고정 gateway endpoint/TLS CA·Kubernetes 호환 discovery/조회·credential 없는 kubeconfig/CLI exec다. b4는 실제 두 사용자 객체 격리·회수/기한 SLO·watch/log이며 운영 OIDC/restore anchor·HA는 별도다. 현재 prototype snapshot API 통과를 AC-01~07 전체 완료로 계산하지 않는다.
+
+
+## v0.33 — R-07b4-a 실제 접근 수용
+
+[R-07b4-a 계약](gateway-live-contract.md)과 [현재 인계](status.md)에서 지정 테스트 클러스터의 실제 두 사용자 CPU UID 격리, project 위임, DB/API 장애, 회수/만료, 동일 이름 UID 교체, Credit 불변과 정리를 추적한다. agent의 명시 CA 기반 HTTPS loopback 연결과 실제 typed-list 응답 호환을 포함한다. 다음 연속 구현은 R-07b4-b1 stream 재인가/timeout/buffer/회수 수치 계약 → b2 watch/log 구현과 부정·장애 검증이다. 운영 endpoint/CA·OIDC/restore anchor·HA와 일반 학습/멀티노드 추론은 별도 gate다.

@@ -1,26 +1,26 @@
-# 다음 세션 인계 상태 — v0.32 제한 Kubernetes gateway·kubeconfig·exec
+# 다음 세션 인계 상태 — v0.33 실제 두 사용자 접근 수용
 
-2026-09-18. **R-07b3-a/b의 개발용 loopback TLS·Kubernetes 제한 조회·token 없는 kubeconfig·CLI exec를 구현했다.** 기반 `3e65b88`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자 지침에 따라 구현→시험→수정→후속 의존 작업을 묶어 진행한다. Credit은 결제 없는 내부 예산이다.
+2026-09-18. **R-07b4-a를 지정 테스트 클러스터의 실제 CPU 작업·TLS agent/API·kubeconfig·kubectl로 검증했다.** 기반 `9066d2a`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자 지침대로 구현→검증→수정→후속 의존 작업을 묶어 진행한다. Credit은 결제 없는 내부 사용 예산이다.
 
 ## 재개 위치와 현재 경계
 
-[진척](development-progress.md) → [gateway 계약](kubernetes-gateway-contract.md) → [세션 계약](cluster-session-contract.md) → [provider 계약](reader-provider-contract.md) → [실행 객체 계약](execution-objects-contract.md) → [개발 증거](development-evidence.md)를 읽는다. 원본 handoff README→09→08→07→06→05→10·A 프롬프트·11hash·268요구를 보존한다.
+[진척](development-progress.md) → [실제 접근 수용](gateway-live-contract.md) → [gateway 계약](kubernetes-gateway-contract.md) → [세션 계약](cluster-session-contract.md) → [provider 계약](reader-provider-contract.md) → [개발 증거](development-evidence.md)를 읽는다. 원본 handoff 순서 README→09→08→07→06→05→10·A 프롬프트·11hash·268요구를 보존한다.
 
-- schema026 유지. 기존 cluster 세션/credential의 현재 승인·owner/project·provider/issuer·세대·기한·불변 UID 검사를 재사용한다. 승인과 Provisioning/Active는 독립이다. 최대60초 token·발급10회/lease/60초·provider 증거300초와 명시 재provision 규칙을 유지한다.
-- `gateway_tls`는 canonical https://127.0.0.1:PORT origin·명시 ca_file/cert_file/key_file만 받는다. TLS 파일 hash/권한·symlink/크기·현재 구성을 검사한다. API listener port와 origin을 일치시키며 worker/openapi는 읽지 않는다. proxy headers/access log는 끄고 graceful shutdown 상한5초를 둔다. 운영 공개 주소/CA는 미확인이다.
-- GET /api/v1/cluster-access-leases/{lease}/attempts/{attempt}/gateway는 현재 Active 소유자만 server/CA/namespace descriptor를 받는다. POST 같은 경로의 :credential은 고정 server/CA·attempt 권한을 재검사하며 발급 결과를 멱등 cache에 넣지 않는다.
-- `/kubernetes/{lease}/attempts/{attempt}` 아래 /api,/apis,/apis/batch,/api/v1,/apis/batch/v1과 승인 namespace Job/Pod list/get만 제공한다. 모든 discovery도 인증/현재 attempt 권한이 필요하다. 이름 조회는 허용 UID 투영 뒤 수행한다. 타 namespace/Secret/write/watch/log/exec/selector 등은 거절한다. 사용자 token/query/URL을 upstream에 전달하지 않는다.
-- Kubernetes JSON/Status를 제공한다. Table·aggregated discovery 요청의 plain JSON fallback은 지원하고 protobuf/Table 단독은406이다. no-store·중간 회수 buffer 폐기·DB 장애 차단을 유지한다. fake resourceVersion/continue는 만들지 않는다.
-- `gpuctl --url HTTPS --ca-file CA --token-file PRIVATE_FILE cluster access kubeconfig LEASE ATTEMPT --file PATH [--overwrite]`로 JSON 형식 YAML kubeconfig를 원자0600 게시한다. 기존 전역 KUBECONFIG/current-context를 변경하지 않는다. token/SA/private key는 포함하지 않으며 절대 interpreter/module·제품 token 파일 경로를 참조한다.
-- 숨김 CLI exec-credential은 KUBERNETES_EXEC_INFO v1/비대화형/server/CA·proxy/SNI/TLS 우회를 검사하고 서버에서 binding을 재검사한다. stdout ExecCredential만 token을 허용하며 파일/cache에는 저장하지 않는다. 현재 제품 로그인 파일은0600 일반 파일·소유자·no-follow 읽기다. 서버·CA가 바뀌면 kubeconfig를 재생성한다.
-- token의 권한 단위는 lease다. kubeconfig URL은 attempt를 선택하지만 같은 lease가 허용하는 다른 attempt를 암호학적으로 막는 새 audience는 아니다. 변경된 attempt도 매번 owner/project/agent 권한을 확인한다.
-- broad cluster_access=false, opt-in kubernetes_reader=experimental-loopback-tls-exec-v1. 일반 Kubernetes proxy·OIDC/운영 발급·HA·외부 restore anchor 수용이 아니다.
+- schema026 및 API 계약 유지. 실제 CPU Job/Pod UID는 정상 agent 명령/관측/ACK로 생성했다. 현재 lease owner/project·cluster/namespace UID·Pod controller 검사와 조회 전후 재인가를 유지한다.
+- agent HTTPS loopback은 명시 `--ca-file`이 필요하다. 환경 proxy/redirect/TLS 우회가 없으며 upstream 전용 SA/CA와 gateway TLS CA는 별개다. 원격 agent/mTLS/운영 OIDC는 미구현이다.
+- typed list의 상위 PodList/v1 또는 JobList/batch/v1을 검증한 후 개별 항목의 없는 kind/apiVersion만 채운다. 명시 충돌/null·다른 UID/controller·부분 목록은 거절한다.
+- token 없는 원자0600 kubeconfig·CLI exec·최대60초 credential·발급10회/lease/60초·provider 증거300초를 유지한다. 별도 cluster audience/issuer·현재 승인·세대·기한을 요청마다 검사한다.
+- broad cluster_access=false, opt-in kubernetes_reader=experimental-loopback-tls-exec-v1. Job/Pod 제한 discovery/list/get만 제공하며 watch/log/exec/write·공개 운영 gateway는 별도 gate다.
 
 ## 이번 검증
 
-gateway 첫28개 검사를 통과했다. 실제 kubectl 여정의 첫 실행은 Pod/Job 조회까지 성공했지만 열린 TLS 연결의 서버 종료가10초를 넘어 실패했다. graceful shutdown 상한5초 보완 후29개(실제 kubectl 포함)가88.10초에 통과했다. 전체797개 회귀는1418.68초에796통과/기존 만료 fixture1실패였다(기존 경고2개). 두 시각 호출 차이를 없앤 fixture 수정 뒤 관련45개가126.08초에 통과했다. 제품 인증·DB 제약 변경 없이797개 고유 항목을 검증했고 미해결 실패는0이다. 새 gateway35개에는 DB 장애/주소 검사가 포함된다. ruff220파일/mypy159source/OpenAPI·6wheel/185source·SQL 일치, 변경된 fixture 외246파일 hash/과거40파일 보존을 확인했다. 상세는 [개발 증거](development-evidence.md)와 [검증 JSON](../evidence/kubernetes-gateway-2026-09-18.json)을 따른다. 원시 로그/패키지는 `.local/cluster-gateway-v032`와 `.local/wheels-v032`다.
+최종 두 CPU 작업 모두 Finished/Succeeded/ReleaseVerified/Final이며 차감44,000μC·잔액356,000μC, hold/열린 interval/부채0이다. 본인 Job/Pod·타인 거절·명시 project-observer·DB중단503/API재시작200·회수 후 새 kubectl 거절0.286초(상한2초)·자연만료401·같은 이름 새 UID 거절·발급429·회계 불변을 통과했다.
 
-이번 검증은 임시 PostgreSQL+실제 loopback TLS upstream/API/client/CLI와 설치된 kubectl v1.35.3이다. 새 실행 cluster 조회/변경·CPU/GPU Job·설치·영속 DB 생성은0이다. 아래 cluster 상태는 v0.31 관측을 보존한 기록이며 이번에 재조사한 값이 아니다. 기존 API paths/schemas와26 migrations·고정40파일을 보존한다. 과거11DB를 열거나 migrate하지 않는다.
+최종 관련200개 회귀가285.79초에 통과했다(기존 경고2개). 전체825개는 수집만 확인했고 이번에 전체 회귀를 재실행하지 않았다. ruff225파일·mypy159source·OpenAPI 불변·6wheel/185 Python·SQL 일치·고정40파일·역사11DB 중지·최종252파일 hash 보존을 확인했다.
+
+네 시험 scope를 만들었고 합계 실제 CPU6개와 suspended 교체 Job1개를 생성했다. GPU 작업/설치는0이다. 처음3회 실패 원인(typed list, socket 경로, 교체 도구)을 보존한 뒤 최종 한 여정을 통과했다. 모든 시험 namespace·RBAC·Job/Pod가 정리됐고 각 전용 SA token401을 확인했다. 성공 `.local/access33c/postgres`는 삭제했다. 실패 DB `.local/cluster-acceptance-v033/live/postgres`, `.local/cluster-acceptance-v033/live-final/postgres`, `.local/access33b/postgres`는 **중지/증거 보존**이며 자동 재시작/정산/마이그레이션하지 않는다. 마지막 두 실제 실패 여정의 작업은 이미 Final 정산됐으며 새로 합산하지 않는다. 로그/검사 `.local/cluster-acceptance-v033`, 최종 원시 결과 `.local/access33c`, 배포물 `.local/wheels-v033`. [sanitized 증거](../evidence/gateway-live-2026-09-18.json)를 따른다.
+
+v0.33에서는 지정 cluster UID/직접 CA와 workstation1 UID·Ready·schedulable·CPU/RAM 요청 여유·고정 image cache를 재확인했다. 아래 GPU 상세/다른 node 상태는 이전 관측이며 이번에 재측정하지 않았다.
 
 ## 개발 호스트와 실행 클러스터 — GPU 상세는 v0.21 이력
 
@@ -47,9 +47,9 @@ v0.25의 `.local/inventory-v025/postgres`는schema020/중지 상태다. CPU work
 
 ## 다음 연속 구현 묶음
 
-1. **R-07b4-a 실제 접근 수용**: 새 전용 시험 namespace와 임시 DB/전용 SA에서 두 사용자·각 CPU workload의 UID 증거를 정상 agent 명령/관측으로 생성한다. 이번 TLS/kubeconfig 경로로 본인 객체/타인 거절·명시 project-observer·이름 재사용 UID 교체·회수/만료를 검증한다. API/DB 단절·재시작, 발급 rate limit·회수 시간도 기록한다. synthetic UID를 실제 실행 증거로 계산하지 않는다. 생성 객체는 UID 조건으로 정리하며 첨부 관리자 credential은 bootstrap 메모리에서만 쓴다.
-2. 실행 전 지정 test cluster UID/CA·node Ready·CPU 자원·기존 image cache를 재확인한다. 사용자가 cluster 사용을 승인했으므로 대상을 다시 묻지 않는다. v0.31 scope/SA는 모두 철거된 상태다. 이번 v0.32는 새로운 cluster scope를 만들지 않았다. 운영 endpoint/TLS CA/OIDC/운영 키·restore anchor는 미확인이다.
-3. **R-07b4-b stream**: 실제 회수 반영 SLO를 수치로 정하고 watch/log의 재인가·timeout·backpressure·연결 종료 규칙을 먼저 설계한다. 현재 snapshot을 stream 호환이라고 광고하지 않는다.
-4. 일반 학습/멀티노드 추론·선점·mandatory 보고·collector 보관/전용 신원·실제 partition/fencing/독립 deadline·HA/부하는 별도 gate다. session/credential/execution history retention·일반 rank 확장도 후속이다.
+1. **R-07b4-b1 stream 계약**: watch/log의 허용 대상·현재 UID/owner·재인가 간격·연결 수명·읽기 timeout·buffer byte 상한·느린 소비자 종료·회수/DB단절 시 buffer 폐기를 수치로 설계한다. 기존 로컬2초 새 요청 수용과 운영 stream 회수 SLO를 구분한다.
+2. **R-07b4-b2 구현/검증**: 계약 뒤 별도 transport/API·CLI·capability 연결, 중간 회수·만료·UID 교체·slow consumer·backpressure·DB 장애/재시작 검증을 한 묶음으로 진행한다. 현재 snapshot을 stream 지원이라고 표시하지 않는다.
+3. 실행 cluster는 사용자가 지정한 test cluster를 계속 사용한다. 새 scope/전용 SA/짧은 임시 DB 경로를 사용하고 실행 직전 대상/자원/cache를 확인한다. 관리자 credential은 bootstrap 메모리에서만 쓴다. 운영 공개 endpoint/TLS CA/OIDC/키/restore anchor는 미확인이다.
+4. 범용 학습·실제 멀티노드 추론·자동 선점·mandatory 보고/ETA·partition/fencing/독립 deadline·HA/부하·history retention은 별도 gate다.
 
-전체 완료율을 테스트 수로 환산하지 않는다. 로컬 실제 kubectl 수용과 실제 다중 사용자 workload 격리·운영 공개 gateway를 구분한다.
+전체 완료율을 시험 수로 환산하지 않는다. 실제 CPU 두 사용자 제한 조회 수용과 운영용 전체 GPU 플랫폼 완료를 구분한다.

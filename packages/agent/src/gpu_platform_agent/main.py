@@ -3,6 +3,7 @@
 import argparse
 import json
 import sqlite3
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -19,10 +20,10 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Transport:
-    def __init__(self, url, agent_id, token):
+    def __init__(self, url, agent_id, token, ca_file=None):
         parsed = urllib.parse.urlsplit(url)
         if (
-            parsed.scheme != "http"
+            parsed.scheme not in {"http", "https"}
             or parsed.hostname not in {"127.0.0.1", "::1", "localhost"}
             or parsed.username
             or parsed.password
@@ -30,10 +31,17 @@ class Transport:
             or parsed.fragment
             or parsed.path not in {"", "/"}
         ):
-            raise ProtocolError("local agent requires a loopback HTTP origin")
+            raise ProtocolError("local agent requires a loopback HTTP(S) origin")
+        if (parsed.scheme == "https") != (ca_file is not None):
+            raise ProtocolError("HTTPS requires an explicit CA file; HTTP must not use one")
         self.url = url.rstrip("/") + "/api/v1/agents/" + agent_id
         self.token = token
-        self.http = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+        handlers = [urllib.request.ProxyHandler({}), NoRedirect()]
+        if ca_file is not None:
+            handlers.append(
+                urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=str(ca_file)))
+            )
+        self.http = urllib.request.build_opener(*handlers)
 
     def request(self, path, body=None):
         request = urllib.request.Request(
@@ -142,6 +150,7 @@ def main():
     parser.add_argument("--attempt")
     parser.add_argument("--directory", type=Path, default=Path(".local/agent"))
     parser.add_argument("--url", default="http://127.0.0.1:8000")
+    parser.add_argument("--ca-file", type=Path)
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
     try:
@@ -215,6 +224,7 @@ def main():
                 args.url,
                 journal.identity["agent_id"],
                 (args.directory / "agent.token").read_text().strip(),
+                ca_file=args.ca_file,
             )
             while True:
                 if not run_cycle(journal, transport):

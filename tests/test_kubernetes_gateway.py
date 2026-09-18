@@ -40,7 +40,7 @@ def g(h, c, o, tls):
             job.update(kind="Job", apiVersion="batch/v1")
             job["metadata"]["namespace"] = upstream.cfg["namespace"]
             job["status"] = {"active": 1}
-            return {"items": [job], "metadata": {}}
+            return {"kind": "JobList", "apiVersion": "batch/v1", "items": [job], "metadata": {}}
         return upstream.get(path)
 
     c.p.provider.get = get
@@ -245,7 +245,7 @@ def test_real_kubectl_exec_tls_restart_and_revocation(h, o, tmp_path, tls):
             job.update(kind="Job", apiVersion="batch/v1")
             job["metadata"]["namespace"] = upstream.cfg["namespace"]
             job["status"] = {"active": 1}
-            return {"items": [job], "metadata": {}}
+            return {"kind": "JobList", "apiVersion": "batch/v1", "items": [job], "metadata": {}}
         return upstream.get(path)
 
     tls.snapshot = snapshot

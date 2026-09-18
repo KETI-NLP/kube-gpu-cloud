@@ -81,9 +81,12 @@ class RestrictedObjectReader:
         self.scope()
         prefix = "/apis/batch/v1" if resource == "jobs" else "/api/v1"
         page = self.get(f"{prefix}/namespaces/{self.binding.namespace}/{resource}?limit=1000")
+        kind, version = ("Job", "batch/v1") if resource == "jobs" else ("Pod", "v1")
         items, metadata = page.get("items"), page.get("metadata", {})
         if (
-            not isinstance(items, list)
+            page.get("kind") != kind + "List"
+            or page.get("apiVersion") != version
+            or not isinstance(items, list)
             or len(items) > 1000
             or not isinstance(metadata, dict)
             or metadata.get("continue")
@@ -116,7 +119,11 @@ class RestrictedObjectReader:
                     or controllers[0].get("apiVersion") != "batch/v1"
                 ):
                     raise self.invalid()
-            result.append(self.project(obj, resource))
+            # Kubernetes typed lists omit TypeMeta on individual items. Only
+            # inherit absent fields after validating the enclosing list type;
+            # explicit conflicting or null item types still fail projection.
+            typed = {"kind": kind, "apiVersion": version, **obj}
+            result.append(self.project(typed, resource))
         self.scope()
         current = self.checked(token, lease_id, attempt_id)
         if current != proof:

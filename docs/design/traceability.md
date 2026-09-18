@@ -402,3 +402,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | NFR 권한/장애·기존 quota/Credit | 현재 세대/UID gate·중간 회수·DB 단절 차단·키/파일 검사, 읽기 전후 회계 불변 | watch/log 재인가·외부 restore anchor·HA/부하·보존/GC |
 
 원본268행·11 handoff hash와 과거 실패/회계/클러스터 증거를 유지한다. 이번 실제 kubectl은 로컬 TLS fixture/임시 DB 여정이며 실행 cluster GPU workload를 새로 검증한 결과가 아니다.
+
+
+## v0.33 실제 두 사용자 kubeconfig 수용
+
+| 요구 묶음 | 추가 부분 증거 | 남은 전체 수용 |
+|---|---|---|
+| UR-01, AC-01~07, R-07b4-a | [실제 수용 계약](gateway-live-contract.md), [실측 JSON](../evidence/gateway-live-2026-09-18.json): 실제 CPU 두 사용자 본인 UID 조회/타인 거절·명시 위임·UID 교체·회수/만료·TLS agent | 운영 endpoint/CA·OIDC·watch/log·stream 회수 SLO |
+| FR-07/14/15/46, UR-02·권한/장애 NFR | 실제 CPU Final 원장·Credit 대조, 접근 여정 전후 회계 불변, DB중단503·API 재시작, 전용 scope/SA 정리 | 물리 지출 상한·독립 deadline·node/network partition·HA·운영 복원 |
+
+원본268행/11hash를 보존한다. 로컬 회수 관측을 운영 stream SLO로 계산하지 않으며 GPU/멀티노드 추론을 이번 CPU 결과로 대체하지 않는다.
