@@ -121,6 +121,9 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
                 assert server.poll() is None and time.monotonic() < deadline
                 time.sleep(0.05)
         assert cli("capabilities")["gpu_execution"] is False
+        inference = cli("serving", "validate", str(spec))
+        assert inference["state"] == "PlannedNotAdmitted"
+        assert not inference["reservation_created"] and inference["credit_quote"] is None
         quotas = cli("quota", "show", h.project)["items"]
         bucket = next(q for q in quotas if q["scope_type"] == "project")
         token.write_text(h.operator)

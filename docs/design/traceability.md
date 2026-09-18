@@ -442,3 +442,14 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-07/14/15/46, UR-02 | CPU2개 Final 정산·열람 전후 회계 불변·전용20자원/세 SA 정리; 실패3회 별도 중지 보존 | 물리 소비 상한·독립 deadline·범용 실행/추론 |
 
 다음 R-07b4-c는 고정 GPU/DDP rank별 로그/권한/회수/회계 실제 수용이다. 구체적인 검증 기준과 후속 mandatory report/ETA는 [현재 인계](status.md)를 따른다. 원본268행·11hash와 과거 미확정 회계를 보존한다.
+
+
+## v0.37 — Volcano/LWS 기반 추론 우선 통합
+
+| 요구/티켓 | 구현·실측 | 남은 범위 |
+|---|---|---|
+| FR-49/50/87, UR-01, R-04a | [통합 계약](volcano-lws-integration.md): 현재 권한 계획 API/CLI, 고정 profile compiler·UID owner graph; 계획은 실행/예약 아님 | 지속 서비스 API·호출 권한/gateway |
+| AT-45 준비, R-04b-CPU | [실측 증거](../evidence/volcano-lws-2026-09-18.json): 승인된63자원 설치,4 controller, 실제2노드 gang 용량 대기·해제·그룹 복구·시험 자원 정리 | R-04b-GPU 실제 모델 분할 추론. CPU 시험을 AT-45 전체 완료로 계산하지 않음 |
+| FR-07/14/15/46, UR-02, R-04c | 기존 원장·quota/Credit·미확정 데이터 보존, 계획 API DB 무변경 회귀 | serving 원자 admission·시간·drain·전체 반환/정산 |
+
+사용자 선택으로 R-04b-GPU→R-04c를 다음 우선 작업으로 삼고 기존 로그/ETA 후속도 보존한다. 저장소 준비 상태·설치 UID·다음 검증 기준은 [현재 인계](status.md)를 따른다.

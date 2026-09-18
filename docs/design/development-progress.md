@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.36
+# 전체 개발·테스트 진행 현황 — v0.37
 
 2026-09-18. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원과 실제 보고·수집기 장애 복구를 v5 한 여정으로 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -14,14 +14,28 @@
 | 내부 Credit | CR-01 가격/원장, CR-02 관리 API/CLI, CR-03 tenant opt-in·원자 예약/정산, CR-04a 기간/만료·금액 정정, CR-04b 서명 기반 열린/누락 구간 복구 | CR-04b 일반 구간 정정, CR-05 물리 소비/운영 gate | 5티켓 중3개 완료·CR-04 일부 구현 |
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합; v0.23 만료/격리·backlog 보존·수동 GC | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
-| 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
+| 추론 | v0.37 계획 API/CLI·고정 LWS compiler/UID 관측기·실제 Volcano/LWS 설치·두 노드 CPU gang/그룹 복구 | 실제 GPU 모델 추론·지속 서비스 API·endpoint/auth·Credit admission·scale/rollout | 통합 기반·CPU 수용 완료, GPU 추론 미검증 |
 | 사용자 kubeconfig | v0.27~31 lease·별도 cluster 세션·현재 권한·UID/전용 SA 기반 snapshot; v0.32 개발 TLS·kubeconfig·exec; v0.33 실제 CPU 격리·위임·장애·Credit 불변; v0.34 sampled follow; v0.35 native watch; v0.36 명시 로그 profile·전용 logger·UID별 API/CLI·연결 중 회수 | 운영 endpoint/CA·OIDC·GPU/DDP 로그 수용·stream 회수 SLO | 실제 CPU 격리·연속 상태 조회 수용·운영 미완료 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
 | 선택 웹 UI | API를 원본으로 유지하는 설계 | 핵심 API 안정 후 구현, UI 제거 상태의 기능 동등 시험 | 미구현·핵심 실행의 선행 아님 |
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## v0.36 현재 판정
+## v0.37 현재 판정
+
+[통합 계약](volcano-lws-integration.md), [설치 검토서](volcano-lws-install-review.md), [검증 JSON](../evidence/volcano-lws-2026-09-18.json).
+
+Volcano1.15.2/LWS0.10.0을 사용자 명시 승인 후 지정 테스트 클러스터에 설치했다. 새 manifest63개·Deployment4개를 유지한다. LWS 원본의 기본 replica2를 발견해 검토된 시험 자원 범위대로1로 낮추고 준비기에 명시했다. 최종4개 Deployment가 각각1 replica Available,9개 webhook의 namespace selector와 CA를 확인했다. default/root Queue와 인증서·controller Pod 같은 생성 자식은63개 외 별도다.
+
+실제 서로 다른 workstation1/spark 노드에서 CPU probe를 검증했다. 그룹 요청500m에 Queue CPU250m인 동안10초간 부분 시작0, Queue1CPU 확장 후 두 Pod Ready, worker 삭제 후 leader/worker 모두 새 UID로 교체되어 다시 Ready가 됐다. 최종 시험의 이전2개/새2개 UID를 보존했다. 시험 namespace·Queue는 모두404로 정리됐다. 첫 시험은 typed-list 항목의 type metadata 생략을 처리하지 못해 중단됐으며 회귀 추가 후 수정했다. 첫 시험 자원도 정리됐다. 두 CPU 시험 모두 GPU 요청0이며 실제 모델 추론이나 중앙 Credit 수용 증거는 아니다.
+
+API/client/실제 HTTP·CLI·manifest·권한/회계 불변 묶음39개(43.11초), 최종 관측/계획·경계38개(19.56초), 기존 API transaction/Credit/GPU/DDP/객체/복구 회귀117개(152.64초)를 통과했다. 실행 간 중복이 있으며 전체982개는 수집만 했다. ruff257파일·mypy176소스(CI 범위)·OpenAPI 기존 경로/schema 유지 및 계획 API1개 추가·6wheel/203 Python·SQL 소스 일치·schema027 유지·고정41파일을 검증했다.18개 보존 DB는 시작/migrate하지 않고 pg_ctl exit3만 확인했다. 원본11hash/268요구를 유지한다.
+
+실제 vLLM 이미지 pull과 GPU 추론은 아직 하지 않았다. workstation1 여유 약36.19GiB가 보수적 준비 기준 약39.42GiB보다 작다. 압축 해제 실제 추가 크기는 미측정이며 기존 캐시를 지우지 않았다. 사용자에게 공간 확보 여부를 물었고 답변 대기 중이다. serving-plan은 PlannedNotAdmitted이며 quota/Credit/operation/endpoint를 만들지 않는다. serving=false, 독립 plan capability만 제공한다.
+
+원시 기록 `.local/serving-v037`, 성공 CPU `.local/lws37b`, 첫 실패 `.local/lws37`, wheel `.local/wheels-v037`. 최종 source/test/API/lock/example287개 hash를 대조했다. 새 영구 DB나 migration은 만들지 않았다. 기존 로그/ETA 후속보다 사용자가 선택한 실제 멀티노드 추론 통합을 우선한다.
+
+## v0.36 당시 판정
 
 [로그 계약](pod-log-contract.md), [검증 JSON](../evidence/pod-logs-2026-09-18.json).
 

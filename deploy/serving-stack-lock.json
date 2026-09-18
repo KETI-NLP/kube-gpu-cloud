@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "volcano": {
+    "version": "1.15.2",
+    "url": "https://raw.githubusercontent.com/volcano-sh/volcano/v1.15.2/installer/volcano-development.yaml",
+    "sha256": "ac67b6f3da0c553dc0c18f18963afe7857aa1e2bf27ee4d2a16df2bafa774894"
+  },
+  "lws": {
+    "version": "0.10.0",
+    "url": "https://github.com/kubernetes-sigs/lws/releases/download/v0.10.0/manifests.yaml",
+    "sha256": "ee18d9fe39339a14e3822a8614081f288f063fb2b836410915d4dbeba329fac8"
+  },
+  "vllm": {
+    "version": "0.29.0-cu129",
+    "index": "docker.io/vllm/vllm-openai@sha256:7ef5a35d1ef8ce2cf9d671dd91eec6e367c5849262e0362b4d3d4a26be0d87d2",
+    "compressed_bytes": {"amd64": 10529144532, "arm64": 10652237448}
+  },
+  "model": {"id": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775"},
+  "namespace_label": {"gpu-platform.dev/serving-test": "true"},
+  "production_supported": false
+}

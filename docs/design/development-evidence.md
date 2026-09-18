@@ -1,6 +1,20 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.36. 기반19ac76b. [Pod 로그 계약](pod-log-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.37. 기반c735f1d. [Volcano/LWS 통합](volcano-lws-integration.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.37 Volcano/LWS 통합 기반·실제 CPU 수용
+
+[통합 계약](volcano-lws-integration.md), [설치 검토서](volcano-lws-install-review.md), [검증 JSON](../evidence/volcano-lws-2026-09-18.json).
+
+Volcano1.15.2/LWS0.10.0을 사용자 명시 승인 후 지정 테스트 클러스터에 설치했다. 새 manifest63개·Deployment4개를 유지한다. LWS 원본의 기본 replica2를 발견해 검토된 시험 자원 범위대로1로 낮추고 준비기에 명시했다. 최종4개 Deployment가 각각1 replica Available,9개 webhook의 namespace selector와 CA를 확인했다. default/root Queue와 인증서·controller Pod 같은 생성 자식은63개 외 별도다.
+
+실제 서로 다른 workstation1/spark 노드에서 CPU probe를 검증했다. 그룹 요청500m에 Queue CPU250m인 동안10초간 부분 시작0, Queue1CPU 확장 후 두 Pod Ready, worker 삭제 후 leader/worker 모두 새 UID로 교체되어 다시 Ready가 됐다. 최종 시험의 이전2개/새2개 UID를 보존했다. 시험 namespace·Queue는 모두404로 정리됐다. 첫 시험은 typed-list 항목의 type metadata 생략을 처리하지 못해 중단됐으며 회귀 추가 후 수정했다. 첫 시험 자원도 정리됐다. 두 CPU 시험 모두 GPU 요청0이며 실제 모델 추론이나 중앙 Credit 수용 증거는 아니다.
+
+API/client/실제 HTTP·CLI·manifest·권한/회계 불변 묶음39개(43.11초), 최종 관측/계획·경계38개(19.56초), 기존 API transaction/Credit/GPU/DDP/객체/복구 회귀117개(152.64초)를 통과했다. 실행 간 중복이 있으며 전체982개는 수집만 했다. ruff257파일·mypy176소스(CI 범위)·OpenAPI 기존 경로/schema 유지 및 계획 API1개 추가·6wheel/203 Python·SQL 소스 일치·schema027 유지·고정41파일을 검증했다.18개 보존 DB는 시작/migrate하지 않고 pg_ctl exit3만 확인했다. 원본11hash/268요구를 유지한다.
+
+실제 vLLM 이미지 pull과 GPU 추론은 아직 하지 않았다. workstation1 여유 약36.19GiB가 보수적 준비 기준 약39.42GiB보다 작다. 압축 해제 실제 추가 크기는 미측정이며 기존 캐시를 지우지 않았다. 사용자에게 공간 확보 여부를 물었고 답변 대기 중이다. serving-plan은 PlannedNotAdmitted이며 quota/Credit/operation/endpoint를 만들지 않는다. serving=false, 독립 plan capability만 제공한다.
+
+원시 기록 `.local/serving-v037`, 성공 CPU `.local/lws37b`, 첫 실패 `.local/lws37`, wheel `.local/wheels-v037`. 최종 source/test/API/lock/example287개 hash를 대조했다. 새 영구 DB나 migration은 만들지 않았다. 기존 로그/ETA 후속보다 사용자가 선택한 실제 멀티노드 추론 통합을 우선한다.
 
 ## v0.36 명시 Pod 로그 접근
 

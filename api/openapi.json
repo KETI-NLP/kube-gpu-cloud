@@ -7388,6 +7388,34 @@
         "title": "ScopeView",
         "type": "object"
       },
+      "ServingPlanRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "max_allocated_seconds": {
+            "default": 300,
+            "maximum": 1800.0,
+            "minimum": 60.0,
+            "title": "Max Allocated Seconds",
+            "type": "integer"
+          },
+          "profile": {
+            "const": "qwen25-05b-lws-v1",
+            "default": "qwen25-05b-lws-v1",
+            "title": "Profile",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "title": "ServingPlanRequest",
+        "type": "object"
+      },
       "Shard": {
         "additionalProperties": false,
         "properties": {
@@ -14944,6 +14972,60 @@
           }
         },
         "summary": "Ingest"
+      }
+    },
+    "/api/v1/serving-plans:validate": {
+      "post": {
+        "operationId": "validate_api_v1_serving_plans_validate_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingPlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Validate"
       }
     },
     "/api/v1/usage": {

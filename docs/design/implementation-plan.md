@@ -1,6 +1,6 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
-최신 구현(2026-09-18/v0.36): 명시 로그 권한·전용 provider·UID별 API/CLI와 실제 CPU 수용은 [로그 계약](pod-log-contract.md)을 따른다. 다음은 GPU/DDP 로그 수용 묶음이며 [현재 인계](status.md)에 검증 기준을 기록했다. 아래 과거 티켓과 범용/운영 gate는 보존한다.
+최신 구현(2026-09-18/v0.37): 사용자 선택에 따라 Volcano/LWS 기반 실제 멀티노드 추론 통합을 우선한다. 계획 API/CLI·고정 compiler·UID 관측기와 실제 설치/CPU gang·복구를 완료했다. 다음 R-04b-GPU와 R-04c serving/Credit 통합은 [현재 인계](status.md)를 따른다. 아래 과거 티켓과 운영 gate는 보존한다.
 
 
 2026-09-17. v0.13: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 정정/운영 gate 및 전체 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. v0.9에서 T-08d-1의 중앙 worker 격리와 T-08d-2의 조사 이력/API를 구현했다. v0.10에서 CR-01 불변 가격·계정/UTC 기간·소속 snapshot·정수 계산/원장 기반을 구현했다. v0.11에서 CR-02 지급·budget·가격/quote·조회 API/CLI를 구현했다. v0.12에서 CR-03 tenant opt-in·quota/Credit 원자 승인/hold·실행 정산을 구현했다. v0.13에서 CR-04a 기간/만료·승인 기반 금액 정정을 구현했다. CR-04b 미확정 원시 사용량/독립 반환 증거와 잔여 장애/운영 gate가 남았다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
@@ -157,3 +157,14 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 | FR-07/14/15/46, UR-02 | CPU2개 Final 정산·열람 전후 회계 불변·전용20자원/세 SA 정리; 실패3회 별도 중지 보존 | 물리 소비 상한·독립 deadline·범용 실행/추론 |
 
 다음 R-07b4-c는 고정 GPU/DDP rank별 로그/권한/회수/회계 실제 수용이다. 구체적인 검증 기준과 후속 mandatory report/ETA는 [현재 인계](status.md)를 따른다. 원본268행·11hash와 과거 미확정 회계를 보존한다.
+
+
+## v0.37 — Volcano/LWS 기반 추론 우선 통합
+
+| 요구/티켓 | 구현·실측 | 남은 범위 |
+|---|---|---|
+| FR-49/50/87, UR-01, R-04a | [통합 계약](volcano-lws-integration.md): 현재 권한 계획 API/CLI, 고정 profile compiler·UID owner graph; 계획은 실행/예약 아님 | 지속 서비스 API·호출 권한/gateway |
+| AT-45 준비, R-04b-CPU | [실측 증거](../evidence/volcano-lws-2026-09-18.json): 승인된63자원 설치,4 controller, 실제2노드 gang 용량 대기·해제·그룹 복구·시험 자원 정리 | R-04b-GPU 실제 모델 분할 추론. CPU 시험을 AT-45 전체 완료로 계산하지 않음 |
+| FR-07/14/15/46, UR-02, R-04c | 기존 원장·quota/Credit·미확정 데이터 보존, 계획 API DB 무변경 회귀 | serving 원자 admission·시간·drain·전체 반환/정산 |
+
+사용자 선택으로 R-04b-GPU→R-04c를 다음 우선 작업으로 삼고 기존 로그/ETA 후속도 보존한다. 저장소 준비 상태·설치 UID·다음 검증 기준은 [현재 인계](status.md)를 따른다.

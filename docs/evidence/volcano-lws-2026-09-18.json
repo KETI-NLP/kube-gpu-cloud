@@ -1,0 +1,1204 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.37 Volcano/LWS integration foundation and real CPU acceptance",
+  "date_local": "2026-09-18",
+  "base_commit": "c735f1d0ecf0404994e6de37c2566105b978c6db",
+  "scope": {
+    "implemented": [
+      "authorized side-effect-free serving plan API/client/CLI",
+      "fixed model/image LWS compiler",
+      "UID ownership-chain and group readiness observation",
+      "SHA-pinned reviewed stack preparation and create-only installation",
+      "real two-node CPU gang capacity wait and group recovery"
+    ],
+    "not_implemented": [
+      "actual vLLM GPU inference requests",
+      "persistent serving deployment/endpoint API",
+      "serving quota/Credit admission and settlement",
+      "authenticated public inference gateway",
+      "production HA/independent serving deadline"
+    ]
+  },
+  "environment": {
+    "at": "2026-09-18T07:21:53.849886+00:00",
+    "development_host": "san-Precision-5820-Tower",
+    "python": "3.12.10",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "version": "v1.35.5+rke2r2",
+    "nodes": [
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "arch": "arm64",
+        "ready": "True",
+        "unschedulable": false,
+        "taints": [],
+        "allocatable": {
+          "cpu": "20",
+          "ephemeral-storage": "3830277972856",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "125513944Ki",
+          "nvidia.com/gpu": "1",
+          "pods": "110"
+        },
+        "gpu_labels": {
+          "nvidia.com/cuda.driver-version.full": "580.95.05",
+          "nvidia.com/cuda.driver-version.major": "580",
+          "nvidia.com/cuda.driver-version.minor": "95",
+          "nvidia.com/cuda.driver-version.revision": "05",
+          "nvidia.com/cuda.driver.major": "580",
+          "nvidia.com/cuda.driver.minor": "95",
+          "nvidia.com/cuda.driver.rev": "05",
+          "nvidia.com/cuda.runtime-version.full": "13.0",
+          "nvidia.com/cuda.runtime-version.major": "13",
+          "nvidia.com/cuda.runtime-version.minor": "0",
+          "nvidia.com/cuda.runtime.major": "13",
+          "nvidia.com/cuda.runtime.minor": "0",
+          "nvidia.com/gfd.timestamp": "1789562295",
+          "nvidia.com/gpu.compute.major": "12",
+          "nvidia.com/gpu.compute.minor": "1",
+          "nvidia.com/gpu.count": "1",
+          "nvidia.com/gpu.deploy.container-toolkit": "true",
+          "nvidia.com/gpu.deploy.dcgm": "true",
+          "nvidia.com/gpu.deploy.dcgm-exporter": "true",
+          "nvidia.com/gpu.deploy.device-plugin": "true",
+          "nvidia.com/gpu.deploy.driver": "pre-installed",
+          "nvidia.com/gpu.deploy.gpu-feature-discovery": "true",
+          "nvidia.com/gpu.deploy.node-status-exporter": "true",
+          "nvidia.com/gpu.deploy.operator-validator": "true",
+          "nvidia.com/gpu.family": "blackwell",
+          "nvidia.com/gpu.machine": "NVIDIA_DGX_Spark",
+          "nvidia.com/gpu.mode": "graphics",
+          "nvidia.com/gpu.present": "true",
+          "nvidia.com/gpu.product": "NVIDIA-GB10",
+          "nvidia.com/gpu.replicas": "1",
+          "nvidia.com/gpu.sharing-strategy": "none",
+          "nvidia.com/mig.capable": "false",
+          "nvidia.com/mig.strategy": "single",
+          "nvidia.com/mps.capable": "false",
+          "nvidia.com/vgpu.present": "false"
+        },
+        "inference_images": []
+      },
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "arch": "amd64",
+        "ready": "True",
+        "unschedulable": false,
+        "taints": [],
+        "allocatable": {
+          "cpu": "16",
+          "ephemeral-storage": "99834798412",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "65561020Ki",
+          "nvidia.com/gpu": "1",
+          "pods": "110"
+        },
+        "gpu_labels": {
+          "nvidia.com/cuda.driver-version.full": "610.43.02",
+          "nvidia.com/cuda.driver-version.major": "610",
+          "nvidia.com/cuda.driver-version.minor": "43",
+          "nvidia.com/cuda.driver-version.revision": "02",
+          "nvidia.com/cuda.driver.major": "610",
+          "nvidia.com/cuda.driver.minor": "43",
+          "nvidia.com/cuda.driver.rev": "02",
+          "nvidia.com/cuda.runtime-version.full": "13.3",
+          "nvidia.com/cuda.runtime-version.major": "13",
+          "nvidia.com/cuda.runtime-version.minor": "3",
+          "nvidia.com/cuda.runtime.major": "13",
+          "nvidia.com/cuda.runtime.minor": "3",
+          "nvidia.com/gfd.timestamp": "1789564158",
+          "nvidia.com/gpu.compute.major": "7",
+          "nvidia.com/gpu.compute.minor": "5",
+          "nvidia.com/gpu.count": "1",
+          "nvidia.com/gpu.deploy.container-toolkit": "true",
+          "nvidia.com/gpu.deploy.dcgm": "true",
+          "nvidia.com/gpu.deploy.dcgm-exporter": "true",
+          "nvidia.com/gpu.deploy.device-plugin": "true",
+          "nvidia.com/gpu.deploy.driver": "pre-installed",
+          "nvidia.com/gpu.deploy.gpu-feature-discovery": "true",
+          "nvidia.com/gpu.deploy.node-status-exporter": "true",
+          "nvidia.com/gpu.deploy.operator-validator": "true",
+          "nvidia.com/gpu.family": "turing",
+          "nvidia.com/gpu.machine": "HP-Z4-G4-Workstation",
+          "nvidia.com/gpu.memory": "24576",
+          "nvidia.com/gpu.mode": "graphics",
+          "nvidia.com/gpu.present": "true",
+          "nvidia.com/gpu.product": "NVIDIA-TITAN-RTX",
+          "nvidia.com/gpu.replicas": "1",
+          "nvidia.com/gpu.sharing-strategy": "none",
+          "nvidia.com/mig.capable": "false",
+          "nvidia.com/mig.strategy": "single",
+          "nvidia.com/mps.capable": "false",
+          "nvidia.com/vgpu.present": "false"
+        },
+        "inference_images": []
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "arch": "amd64",
+        "ready": "True",
+        "unschedulable": true,
+        "taints": [
+          {
+            "key": "node.kubernetes.io/unschedulable",
+            "effect": "NoSchedule",
+            "timeAdded": "2026-06-11T02:33:20Z"
+          }
+        ],
+        "allocatable": {
+          "cpu": "16",
+          "ephemeral-storage": "99834798412",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "65560996Ki",
+          "pods": "110"
+        },
+        "gpu_labels": {
+          "nvidia.com/gpu-driver-upgrade-state": "upgrade-failed",
+          "nvidia.com/gpu.deploy.container-toolkit": "false",
+          "nvidia.com/gpu.deploy.dcgm": "false",
+          "nvidia.com/gpu.deploy.dcgm-exporter": "false",
+          "nvidia.com/gpu.deploy.device-plugin": "false",
+          "nvidia.com/gpu.deploy.driver": "false",
+          "nvidia.com/gpu.deploy.gpu-feature-discovery": "false",
+          "nvidia.com/gpu.deploy.nvsm": "",
+          "nvidia.com/gpu.deploy.operator-validator": "false",
+          "nvidia.com/gpu.present": "false"
+        },
+        "inference_images": []
+      }
+    ],
+    "crds": [],
+    "active_gpu_pods": [],
+    "controllers": [],
+    "gpu_device_plugins": [
+      {
+        "namespace": "gpu-operator",
+        "name": "nvidia-device-plugin-daemonset-74rxm",
+        "node": "workstation1"
+      },
+      {
+        "namespace": "gpu-operator",
+        "name": "nvidia-device-plugin-daemonset-gddt7",
+        "node": "spark-6bd6"
+      }
+    ]
+  },
+  "capacity_before_install": {
+    "workstation1": {
+      "gpu_query_status": 0,
+      "gpu_query": "NVIDIA TITAN RTX, GPU-4a80eb89-965d-e9f7-ec0f-a7727d94f789, 610.43.02, 24576, 33, 0",
+      "filesystems": {
+        "node": {
+          "time": "2026-09-18T07:24:17Z",
+          "availableBytes": 38856769536,
+          "capacityBytes": 105089261568,
+          "usedBytes": 60847005696,
+          "inodesFree": 6029858,
+          "inodes": 6553600,
+          "inodesUsed": 523742
+        },
+        "runtime": {
+          "imageFs": {
+            "time": "2026-09-18T07:24:10Z",
+            "availableBytes": 38856769536,
+            "capacityBytes": 105089261568,
+            "usedBytes": 26934837248,
+            "inodesFree": 6029858,
+            "inodes": 6553600,
+            "inodesUsed": 355835
+          },
+          "containerFs": {
+            "time": "2026-09-18T07:24:10Z",
+            "availableBytes": 38856769536,
+            "capacityBytes": 105089261568,
+            "usedBytes": 26934837248,
+            "inodesFree": 6029858,
+            "inodes": 6553600,
+            "inodesUsed": 355835
+          }
+        }
+      }
+    },
+    "spark-6bd6": {
+      "gpu_query_status": 0,
+      "gpu_query": "NVIDIA GB10, GPU-217a6f07-bd96-2280-dd89-46bf9f274bab, 580.95.05, [N/A], [N/A], 0",
+      "filesystems": {
+        "node": {
+          "time": "2026-09-18T07:24:13Z",
+          "availableBytes": 3666317418496,
+          "capacityBytes": 4031871553536,
+          "usedBytes": 160713285632,
+          "inodesFree": 248442942,
+          "inodes": 250036224,
+          "inodesUsed": 1593282
+        },
+        "runtime": {
+          "imageFs": {
+            "time": "2026-09-18T07:24:09Z",
+            "availableBytes": 3666317418496,
+            "capacityBytes": 4031871553536,
+            "usedBytes": 47436783616,
+            "inodesFree": 248442942,
+            "inodes": 250036224,
+            "inodesUsed": 1192593
+          },
+          "containerFs": {
+            "time": "2026-09-18T07:24:09Z",
+            "availableBytes": 3666317418496,
+            "capacityBytes": 4031871553536,
+            "usedBytes": 47436783616,
+            "inodesFree": 248442942,
+            "inodes": 250036224,
+            "inodesUsed": 1192593
+          }
+        }
+      }
+    }
+  },
+  "upstream": {
+    "releases": {
+      "volcano-sh/volcano": {
+        "tag": "v1.15.2",
+        "published": "2026-08-29T07:41:48Z",
+        "url": "https://github.com/volcano-sh/volcano/releases/tag/v1.15.2",
+        "assets": []
+      },
+      "kubernetes-sigs/lws": {
+        "tag": "v0.10.0",
+        "published": "2026-08-11T19:59:45Z",
+        "url": "https://github.com/kubernetes-sigs/lws/releases/tag/v0.10.0",
+        "assets": [
+          {
+            "name": "lws-chart-v0.10.0.tgz",
+            "url": "https://github.com/kubernetes-sigs/lws/releases/download/v0.10.0/lws-chart-v0.10.0.tgz"
+          },
+          {
+            "name": "manifests.yaml",
+            "url": "https://github.com/kubernetes-sigs/lws/releases/download/v0.10.0/manifests.yaml"
+          }
+        ]
+      },
+      "vllm-project/vllm": {
+        "tag": "v0.29.0",
+        "published": "2026-09-09T08:54:49Z",
+        "url": "https://github.com/vllm-project/vllm/releases/tag/v0.29.0",
+        "assets": [
+          {
+            "name": "vllm-0.29.0+cpu-cp312-cp312-macosx_11_0_arm64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0%2Bcpu-cp312-cp312-macosx_11_0_arm64.whl"
+          },
+          {
+            "name": "vllm-0.29.0+cpu-cp38-abi3-manylinux_2_34_aarch64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0%2Bcpu-cp38-abi3-manylinux_2_34_aarch64.whl"
+          },
+          {
+            "name": "vllm-0.29.0+cpu-cp38-abi3-manylinux_2_34_x86_64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0%2Bcpu-cp38-abi3-manylinux_2_34_x86_64.whl"
+          },
+          {
+            "name": "vllm-0.29.0+cu129-cp38-abi3-manylinux_2_28_aarch64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0%2Bcu129-cp38-abi3-manylinux_2_28_aarch64.whl"
+          },
+          {
+            "name": "vllm-0.29.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0%2Bcu129-cp38-abi3-manylinux_2_28_x86_64.whl"
+          },
+          {
+            "name": "vllm-0.29.0+xpu-cp38-abi3-manylinux_2_34_x86_64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0%2Bxpu-cp38-abi3-manylinux_2_34_x86_64.whl"
+          },
+          {
+            "name": "vllm-0.29.0-cp38-abi3-manylinux_2_28_aarch64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0-cp38-abi3-manylinux_2_28_aarch64.whl"
+          },
+          {
+            "name": "vllm-0.29.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0-cp38-abi3-manylinux_2_28_x86_64.whl"
+          },
+          {
+            "name": "vllm-0.29.0.tar.gz",
+            "url": "https://github.com/vllm-project/vllm/releases/download/v0.29.0/vllm-0.29.0.tar.gz"
+          }
+        ]
+      }
+    },
+    "lock": {
+      "schema_version": 1,
+      "volcano": {
+        "version": "1.15.2",
+        "url": "https://raw.githubusercontent.com/volcano-sh/volcano/v1.15.2/installer/volcano-development.yaml",
+        "sha256": "ac67b6f3da0c553dc0c18f18963afe7857aa1e2bf27ee4d2a16df2bafa774894"
+      },
+      "lws": {
+        "version": "0.10.0",
+        "url": "https://github.com/kubernetes-sigs/lws/releases/download/v0.10.0/manifests.yaml",
+        "sha256": "ee18d9fe39339a14e3822a8614081f288f063fb2b836410915d4dbeba329fac8"
+      },
+      "vllm": {
+        "version": "0.29.0-cu129",
+        "index": "docker.io/vllm/vllm-openai@sha256:7ef5a35d1ef8ce2cf9d671dd91eec6e367c5849262e0362b4d3d4a26be0d87d2",
+        "compressed_bytes": {
+          "amd64": 10529144532,
+          "arm64": 10652237448
+        }
+      },
+      "model": {
+        "id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+      },
+      "namespace_label": {
+        "gpu-platform.dev/serving-test": "true"
+      },
+      "production_supported": false
+    },
+    "source_files": {
+      "volcano.yaml": {
+        "url": "https://raw.githubusercontent.com/volcano-sh/volcano/v1.15.2/installer/volcano-development.yaml",
+        "status": 200,
+        "bytes": 1089390,
+        "sha256": "ac67b6f3da0c553dc0c18f18963afe7857aa1e2bf27ee4d2a16df2bafa774894"
+      },
+      "lws.yaml": {
+        "url": "https://github.com/kubernetes-sigs/lws/releases/download/v0.10.0/manifests.yaml",
+        "status": 200,
+        "bytes": 2863600,
+        "sha256": "ee18d9fe39339a14e3822a8614081f288f063fb2b836410915d4dbeba329fac8"
+      },
+      "lws-gang.go": {
+        "url": "https://raw.githubusercontent.com/kubernetes-sigs/lws/v0.10.0/api/leaderworkerset/v1/leaderworkerset_types.go",
+        "status": 200,
+        "bytes": 20988,
+        "sha256": "4d1fad1f92851b69feb701e763e6dcdf3a75d57f2ff089c338c85ba29ae3a2c7"
+      },
+      "lws-gang-example.yaml": {
+        "url": "https://raw.githubusercontent.com/kubernetes-sigs/lws/v0.10.0/docs/examples/sample/leaderworkerset-with-gang.yaml",
+        "status": 404,
+        "bytes": 14
+      },
+      "vllm-gpu.md": {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.29.0/docs/getting_started/installation/gpu.md",
+        "status": 200,
+        "bytes": 4170,
+        "sha256": "1bcf504d2c28d4f147ee80f34d90ed5f243912d7de690aa07b91944d7d596726"
+      },
+      "vllm-lws.md": {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.29.0/docs/deployment/frameworks/lws.md",
+        "status": 200,
+        "bytes": 9900,
+        "sha256": "729c94be648e8d3925161941cef9ac2876ed9b4b9ff66a8c05eb97f15f9b2539"
+      },
+      "vllm-dockerfile": {
+        "url": "https://raw.githubusercontent.com/vllm-project/vllm/v0.29.0/docker/Dockerfile",
+        "status": 200,
+        "bytes": 61387,
+        "sha256": "cc2f7297361b41e5ba61a16c6bcb63331084324065efb6b56b7551af9b1f5c0e"
+      },
+      "v0.29.0": {
+        "status": 200,
+        "digest": "sha256:c2914767605584b6d8f45686b82de173ecc99e781897aa3d0a66dacd72c51ae1",
+        "manifests": [
+          {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "size": 8058,
+            "digest": "sha256:18372a7224938643461b846fb64c5c9d3d6e9727e82caf2dc3043e620c9d4d7a",
+            "platform": {
+              "architecture": "arm64",
+              "os": "linux"
+            }
+          },
+          {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "size": 8058,
+            "digest": "sha256:082ca6f035279109041ffd3fe0695cb568b29bc580b35c4f297a66a08b216c1b",
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          }
+        ]
+      },
+      "v0.29.0-cu129": {
+        "status": 200,
+        "digest": "sha256:7ef5a35d1ef8ce2cf9d671dd91eec6e367c5849262e0362b4d3d4a26be0d87d2",
+        "manifests": [
+          {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "size": 8058,
+            "digest": "sha256:31caef6cba711dd69656afe988b8e85f976cd866061964489543f73bddd6bead",
+            "platform": {
+              "architecture": "arm64",
+              "os": "linux"
+            }
+          },
+          {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "size": 8058,
+            "digest": "sha256:3e10e8189823e0f7ae4620c271bcdaaf64127ec7d0edc351591a508498b7684a",
+            "platform": {
+              "architecture": "amd64",
+              "os": "linux"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "installation": {
+    "explicit_user_approval": "이 범위의 설치와 CPU 시험을 허용한다",
+    "auto_review_initial_rejection": "persistent shared cluster CRD/RBAC/controller/webhook scope required preflight or explicit confirmation",
+    "rejection_resolved_by": "review document, server dry-run and explicit user approval before retry",
+    "server_dry_run_accepted": 38,
+    "namespace_dependent_not_dry_run": 25,
+    "created_manifest_objects": 63,
+    "created": [
+      {
+        "kind": "Namespace",
+        "path": "/api/v1/namespaces/volcano-system",
+        "uid": "df2d96cc-947e-4185-b6fd-4ab3392031a4"
+      },
+      {
+        "kind": "Namespace",
+        "path": "/api/v1/namespaces/volcano-monitoring",
+        "uid": "04c1a049-d1e0-44c3-a2b7-310a24adf636"
+      },
+      {
+        "kind": "Namespace",
+        "path": "/api/v1/namespaces/lws-system",
+        "uid": "3ae65d5d-8e58-40d5-b15b-6b10ae16e238"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/jobs.batch.volcano.sh",
+        "uid": "a62d2e79-e9e5-4b08-8682-93024e5e4d65"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/cronjobs.batch.volcano.sh",
+        "uid": "6b565356-38ca-40cf-9ae7-db3436dbe839"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/commands.bus.volcano.sh",
+        "uid": "49f0b143-45dc-4834-8c55-6a8d2138ffa9"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/podgroups.scheduling.volcano.sh",
+        "uid": "ecbb9d80-5cb6-4dc6-a12c-b579d535c953"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/queues.scheduling.volcano.sh",
+        "uid": "565607ae-8425-4beb-918b-23d9d76bb044"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/numatopologies.nodeinfo.volcano.sh",
+        "uid": "b5b9c6e0-23ed-4024-a4d7-82cb2f67d60f"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/hypernodes.topology.volcano.sh",
+        "uid": "e7ae3b54-8cbc-4c50-a99e-2419bf8a73db"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/nodeshards.shard.volcano.sh",
+        "uid": "9af09a6f-a0e8-41ea-8f92-18e17fc77024"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/colocationconfigurations.config.volcano.sh",
+        "uid": "386a3a62-2a10-48ce-bbc2-d2baa1798099"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/jobtemplates.flow.volcano.sh",
+        "uid": "dc47b1dc-b7c4-4a6a-9699-3935c4c2186a"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/jobflows.flow.volcano.sh",
+        "uid": "062a5ef4-d555-4fcd-bb70-0e85aca7be6b"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/disaggregatedsetrolescalers.disaggregatedset.x-k8s.io",
+        "uid": "a1c78ada-f04b-4552-bc45-403669ebae28"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/disaggregatedsets.disaggregatedset.x-k8s.io",
+        "uid": "d4f7d8b9-dfdb-415c-a106-71b63a714292"
+      },
+      {
+        "kind": "CustomResourceDefinition",
+        "path": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/leaderworkersets.leaderworkerset.x-k8s.io",
+        "uid": "3b5010bb-30df-4a47-a045-f6f8ab8bfae7"
+      },
+      {
+        "kind": "ServiceAccount",
+        "path": "/api/v1/namespaces/volcano-system/serviceaccounts/volcano-admission",
+        "uid": "e29286c6-7d86-475d-ad06-d955ca305c19"
+      },
+      {
+        "kind": "ConfigMap",
+        "path": "/api/v1/namespaces/volcano-system/configmaps/volcano-admission-configmap",
+        "uid": "fc1beed1-c8f3-4144-8f2e-7a0323ab68e1"
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/volcano-admission",
+        "uid": "1f9442c7-320c-4e32-b61e-2a5d27e66100"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/volcano-admission-role",
+        "uid": "63b1ecb9-531e-4e69-8812-17b52ab1472e"
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/volcano-system/services/volcano-admission-service",
+        "uid": "ea699254-26df-446d-8cc2-9417e5bca159"
+      },
+      {
+        "kind": "Deployment",
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0"
+      },
+      {
+        "kind": "ServiceAccount",
+        "path": "/api/v1/namespaces/volcano-system/serviceaccounts/volcano-admission-init",
+        "uid": "4bac55f6-e9f6-4cfc-8e1e-3beb6153b9e0"
+      },
+      {
+        "kind": "Role",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/volcano-system/roles/volcano-admission-init",
+        "uid": "4c4889b1-3ede-4c07-bbb5-835d34ce4368"
+      },
+      {
+        "kind": "RoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/volcano-system/rolebindings/volcano-admission-init-role",
+        "uid": "5e312300-d6f1-44dc-8fd5-740850bd5178"
+      },
+      {
+        "kind": "Job",
+        "path": "/apis/batch/v1/namespaces/volcano-system/jobs/volcano-admission-init",
+        "uid": "8a458515-efd2-437c-8a21-5881ab7c35a3"
+      },
+      {
+        "kind": "ServiceAccount",
+        "path": "/api/v1/namespaces/volcano-system/serviceaccounts/volcano-controllers",
+        "uid": "9347f334-b540-4b00-a868-87dd94e0aa42"
+      },
+      {
+        "kind": "ConfigMap",
+        "path": "/api/v1/namespaces/volcano-system/configmaps/volcano-controller-configmap",
+        "uid": "0311c68a-785a-4b6f-9462-5614addaf37b"
+      },
+      {
+        "kind": "ConfigMap",
+        "path": "/api/v1/namespaces/volcano-system/configmaps/volcano-sharding-configmap",
+        "uid": "8ce97a2a-1394-4544-9698-f183f35c0ca8"
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/volcano-controllers",
+        "uid": "ac85a360-7d55-463b-9371-8af8f1c62354"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/volcano-controllers-role",
+        "uid": "d3cb7dde-eed0-4b95-9ef8-62f535d33b2c"
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/volcano-system/services/volcano-controllers-service",
+        "uid": "6abb3b17-2659-430f-b7c0-1eafb66f4c06"
+      },
+      {
+        "kind": "Deployment",
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4"
+      },
+      {
+        "kind": "ServiceAccount",
+        "path": "/api/v1/namespaces/volcano-system/serviceaccounts/volcano-scheduler",
+        "uid": "6fa1f13a-aebc-47a1-b827-78bee6932d1a"
+      },
+      {
+        "kind": "ConfigMap",
+        "path": "/api/v1/namespaces/volcano-system/configmaps/volcano-scheduler-configmap",
+        "uid": "2696f927-1bee-4180-9832-9617ab19575f"
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/volcano-scheduler",
+        "uid": "dac6c424-f451-4d02-a996-137afa06a573"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/volcano-scheduler-role",
+        "uid": "242832d2-8406-4ec8-94f2-1aed7dccb78a"
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/volcano-system/services/volcano-scheduler-service",
+        "uid": "4a75d398-7a96-4ab0-ac07-7141b4c66225"
+      },
+      {
+        "kind": "Deployment",
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067"
+      },
+      {
+        "kind": "MutatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/volcano-admission-service-queues-mutate",
+        "uid": "85e4ea7c-92f7-4767-aecc-d39a33df2723"
+      },
+      {
+        "kind": "MutatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/volcano-admission-service-jobs-mutate",
+        "uid": "3365faee-bd63-4bd4-9db5-fee933eaba65"
+      },
+      {
+        "kind": "ValidatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/volcano-admission-service-jobs-validate",
+        "uid": "6bbca8bb-cba9-4858-b05c-3be38df82b30"
+      },
+      {
+        "kind": "ValidatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/volcano-admission-service-queues-validate",
+        "uid": "8ca16415-d60a-43c2-9a8d-99c8978147a3"
+      },
+      {
+        "kind": "ValidatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/volcano-admission-service-podgroups-validate",
+        "uid": "1153573e-5607-4f87-9bc4-64693b72efd4"
+      },
+      {
+        "kind": "ValidatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/volcano-admission-service-hypernodes-validate",
+        "uid": "9b645d4f-e82b-4333-9368-9cbd1044e09a"
+      },
+      {
+        "kind": "ValidatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/volcano-admission-service-cronjobs-validate",
+        "uid": "fa63a55e-4f92-439b-8e9a-96abb7891710"
+      },
+      {
+        "kind": "ServiceAccount",
+        "path": "/api/v1/namespaces/lws-system/serviceaccounts/lws-controller-manager",
+        "uid": "7f076953-74f5-4ade-a18f-39fe03506152"
+      },
+      {
+        "kind": "Role",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/lws-system/roles/lws-leader-election-role",
+        "uid": "4da4c33a-1faf-4033-99a2-678c680e6809"
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/lws-manager-role",
+        "uid": "e1892f41-34f3-444a-ba18-bd3ed2f4e0c5"
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/lws-metrics-reader",
+        "uid": "62fa4864-5b6a-4480-ba73-163f407b8aba"
+      },
+      {
+        "kind": "ClusterRole",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/lws-proxy-role",
+        "uid": "ce0a953d-bcc6-4be0-b951-6c830343a8a1"
+      },
+      {
+        "kind": "RoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/lws-system/rolebindings/lws-leader-election-rolebinding",
+        "uid": "a23562b1-2606-4d06-9bea-fb861ba137f1"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/lws-manager-rolebinding",
+        "uid": "b03ca5a8-b5c6-4c23-a69c-b65c343ac808"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/lws-metrics-reader-rolebinding",
+        "uid": "2b15677e-1f99-4847-8b08-eab64d24905c"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/lws-proxy-rolebinding",
+        "uid": "2e5db218-8c43-4b69-a770-52a7b7b07282"
+      },
+      {
+        "kind": "ConfigMap",
+        "path": "/api/v1/namespaces/lws-system/configmaps/lws-manager-config",
+        "uid": "bc73ec4a-aa20-4ee9-b7d2-49a6e4399cce"
+      },
+      {
+        "kind": "Secret",
+        "path": "/api/v1/namespaces/lws-system/secrets/lws-webhook-server-cert",
+        "uid": "2208a7d2-b550-4824-8e39-955d82ed7e12"
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/lws-system/services/lws-controller-manager-metrics-service",
+        "uid": "19d7a66f-630e-440a-87cd-7efc8dd284ab"
+      },
+      {
+        "kind": "Service",
+        "path": "/api/v1/namespaces/lws-system/services/lws-webhook-service",
+        "uid": "29c6fef5-8987-4fed-b49b-37aa00431a42"
+      },
+      {
+        "kind": "Deployment",
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56"
+      },
+      {
+        "kind": "MutatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+        "uid": "d42acd49-54e1-48a9-9963-9f38d0374786"
+      },
+      {
+        "kind": "ValidatingWebhookConfiguration",
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+        "uid": "444a9bc2-f63a-48be-a57d-d965ca212758"
+      }
+    ],
+    "manifest_sha256": "ffa69bda126823abeff46a5382d8112e16cfdb6f01a416782430ae839837208e",
+    "original_manifest_sha256": "50584c1381ec8a60b95c84eabc7d8ed955108ef1c5f84ff0313a3f2d90bda692",
+    "post_install_changes": [
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "field": "spec.replicas",
+        "before": 2,
+        "after": 1,
+        "reason": "match reviewed single-replica test resource budget"
+      }
+    ],
+    "current_state": {
+      "at": "2026-09-18T07:42:53.587140+00:00",
+      "deployments": [
+        {
+          "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+          "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+          "generation": 1,
+          "replicas": 1,
+          "available": 1,
+          "images": [
+            "docker.io/volcanosh/vc-webhook-manager:v1.15.2"
+          ]
+        },
+        {
+          "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+          "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+          "generation": 1,
+          "replicas": 1,
+          "available": 1,
+          "images": [
+            "docker.io/volcanosh/vc-controller-manager:v1.15.2"
+          ]
+        },
+        {
+          "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+          "uid": "f3616a92-eaa4-4251-8807-865978237067",
+          "generation": 1,
+          "replicas": 1,
+          "available": 1,
+          "images": [
+            "docker.io/volcanosh/vc-scheduler:v1.15.2"
+          ]
+        },
+        {
+          "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+          "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+          "generation": 2,
+          "replicas": 1,
+          "available": 1,
+          "images": [
+            "registry.k8s.io/lws/lws:v0.10.0"
+          ]
+        }
+      ],
+      "webhooks": [
+        {
+          "name": "volcano-admission-service-queues-mutate",
+          "uid": "85e4ea7c-92f7-4767-aecc-d39a33df2723",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "volcano-admission-service-jobs-mutate",
+          "uid": "3365faee-bd63-4bd4-9db5-fee933eaba65",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "volcano-admission-service-jobs-validate",
+          "uid": "6bbca8bb-cba9-4858-b05c-3be38df82b30",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "volcano-admission-service-queues-validate",
+          "uid": "8ca16415-d60a-43c2-9a8d-99c8978147a3",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "volcano-admission-service-podgroups-validate",
+          "uid": "1153573e-5607-4f87-9bc4-64693b72efd4",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "volcano-admission-service-hypernodes-validate",
+          "uid": "9b645d4f-e82b-4333-9368-9cbd1044e09a",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "volcano-admission-service-cronjobs-validate",
+          "uid": "fa63a55e-4f92-439b-8e9a-96abb7891710",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "lws-mutating-webhook-configuration",
+          "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        },
+        {
+          "name": "lws-validating-webhook-configuration",
+          "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+          "namespace_selector_preserved": true,
+          "ca_present": true
+        }
+      ],
+      "cleanup": {
+        "lws37": {
+          "/api/v1/namespaces/gp-lws-11eaeb031a": 404,
+          "/apis/scheduling.volcano.sh/v1beta1/queues/gp-lws-11eaeb031a": 404
+        },
+        "lws37b": {
+          "/api/v1/namespaces/gp-lws-02c9a26c07": 404,
+          "/apis/scheduling.volcano.sh/v1beta1/queues/gp-lws-02c9a26c07": 404
+        }
+      },
+      "controller_pods": [
+        {
+          "namespace": "lws-system",
+          "name": "lws-controller-manager-6cd44cd85b-x6jgg",
+          "uid": "e9f11255-a189-4fac-871b-37fabb29b808",
+          "node": "workstation1",
+          "phase": "Running",
+          "image_ids": [
+            "registry.k8s.io/lws/lws@sha256:46b1f3b6090d6983a0eab5b80385018d8ea74155ec09a67a17a2cf492d48aa4c"
+          ]
+        },
+        {
+          "namespace": "volcano-system",
+          "name": "volcano-admission-567d59dbcd-jzk6d",
+          "uid": "98e2e8d3-9858-4b9b-9827-04a92a9c87f4",
+          "node": "workstation1",
+          "phase": "Running",
+          "image_ids": [
+            "docker.io/volcanosh/vc-webhook-manager@sha256:2fff65aad011e0cb4cdb3709c7dca34b0ada29f45cc2b7d698173ed8e60d56eb"
+          ]
+        },
+        {
+          "namespace": "volcano-system",
+          "name": "volcano-admission-init-7n4w7",
+          "uid": "c27eb97c-afd6-4932-9f15-7b8ee4cfbbec",
+          "node": "workstation1",
+          "phase": "Succeeded",
+          "image_ids": [
+            "docker.io/volcanosh/vc-webhook-manager@sha256:2fff65aad011e0cb4cdb3709c7dca34b0ada29f45cc2b7d698173ed8e60d56eb"
+          ]
+        },
+        {
+          "namespace": "volcano-system",
+          "name": "volcano-controllers-6788c6b664-6dfsx",
+          "uid": "4caff3c9-eca0-4f7f-9f11-90e9538516d1",
+          "node": "workstation1",
+          "phase": "Running",
+          "image_ids": [
+            "docker.io/volcanosh/vc-controller-manager@sha256:6a6bc2560d51165b6f3d732f0e532a3c44eca2b0a39821ff242223a92f40d5f5"
+          ]
+        },
+        {
+          "namespace": "volcano-system",
+          "name": "volcano-scheduler-8fc78865-7pnr8",
+          "uid": "b0bf5c11-446e-4499-baa7-3aff3725b9d0",
+          "node": "workstation1",
+          "phase": "Running",
+          "image_ids": [
+            "docker.io/volcanosh/vc-scheduler@sha256:afab36286a17a77c2f74695d0b50e8f969402f3f6806df4506aff9779813df5e"
+          ]
+        }
+      ],
+      "queues": [
+        {
+          "name": "default",
+          "uid": "be57bf5b-8197-4fb3-8897-6f32d4238fb7"
+        },
+        {
+          "name": "root",
+          "uid": "0db85549-5d3b-4a44-99be-5617d189866b"
+        }
+      ],
+      "active_gpu_requests": 0
+    },
+    "retained_for_development": true,
+    "install_harness_ready_initial_lws_replicas": 2,
+    "final_lws_replicas": 1,
+    "default_scheduler_changed": false,
+    "existing_infrastructure_reinstalled": false
+  },
+  "live_cpu": {
+    "started_at": "2026-09-18T07:41:19.647925+00:00",
+    "namespace": "gp-lws-02c9a26c07",
+    "queue": "gp-lws-02c9a26c07",
+    "gpu_requests": 0,
+    "created": [
+      {
+        "path": "/api/v1/namespaces/gp-lws-02c9a26c07",
+        "uid": "486be927-ac17-4826-8e9d-ae0f4bfa8051"
+      },
+      {
+        "path": "/api/v1/namespaces/gp-lws-02c9a26c07/resourcequotas/trial",
+        "uid": "0b589911-e05b-4187-b4ce-cc9774461f1c"
+      },
+      {
+        "path": "/apis/networking.k8s.io/v1/namespaces/gp-lws-02c9a26c07/networkpolicies/isolate",
+        "uid": "2d1b65fd-9c9f-4cb7-a06f-879ba1b834bc"
+      },
+      {
+        "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-lws-02c9a26c07",
+        "uid": "0917fa81-f3bd-433c-93ad-7448a189dc2a"
+      },
+      {
+        "path": "/apis/leaderworkerset.x-k8s.io/v1/namespaces/gp-lws-02c9a26c07/leaderworkersets/gp-lws-02c9a26c07",
+        "uid": "b384ea11-dec3-40b7-add8-f341b0d425ec"
+      }
+    ],
+    "stages": [
+      {
+        "name": "insufficient-queue-capacity-no-partial-start",
+        "min_member": 2,
+        "observed_seconds": 10
+      },
+      {
+        "name": "two-node-group-ready",
+        "pod_uids": [
+          "112c505e-85d6-42d0-9930-8301fc41e3b9",
+          "355c5185-4239-4ce4-9258-1aa3254ae108"
+        ],
+        "nodes": [
+          "spark-6bd6",
+          "workstation1"
+        ]
+      },
+      {
+        "name": "whole-group-recreated-after-worker-loss",
+        "old_uids": [
+          "112c505e-85d6-42d0-9930-8301fc41e3b9",
+          "355c5185-4239-4ce4-9258-1aa3254ae108"
+        ],
+        "new_uids": [
+          "4dba45a9-f139-4850-b0c7-ff40910fb40b",
+          "6006ad8f-5b31-45f5-bcd7-f77c1346d04b"
+        ]
+      }
+    ],
+    "cleanup": [
+      {
+        "path": "/api/v1/namespaces/gp-lws-02c9a26c07",
+        "uid": "486be927-ac17-4826-8e9d-ae0f4bfa8051"
+      },
+      {
+        "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-lws-02c9a26c07",
+        "uid": "0917fa81-f3bd-433c-93ad-7448a189dc2a"
+      }
+    ],
+    "uncertain_create": null,
+    "accepted": true
+  },
+  "initial_cpu_attempt": {
+    "started_at": "2026-09-18T07:40:02.475535+00:00",
+    "namespace": "gp-lws-11eaeb031a",
+    "queue": "gp-lws-11eaeb031a",
+    "gpu_requests": 0,
+    "created": [
+      {
+        "path": "/api/v1/namespaces/gp-lws-11eaeb031a",
+        "uid": "17a0a88a-3606-407b-a44a-4a457df553e4"
+      },
+      {
+        "path": "/api/v1/namespaces/gp-lws-11eaeb031a/resourcequotas/trial",
+        "uid": "f7893df9-020b-44fe-997c-9fede3c44e38"
+      },
+      {
+        "path": "/apis/networking.k8s.io/v1/namespaces/gp-lws-11eaeb031a/networkpolicies/isolate",
+        "uid": "13ac55f1-7738-4fa4-ad77-04e488c92c9d"
+      },
+      {
+        "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-lws-11eaeb031a",
+        "uid": "780b2bc8-963e-46bd-804f-2c231e5d5b81"
+      },
+      {
+        "path": "/apis/leaderworkerset.x-k8s.io/v1/namespaces/gp-lws-11eaeb031a/leaderworkersets/gp-lws-11eaeb031a",
+        "uid": "c2af0f24-7bc8-40d7-9d72-d8f45aca10c5"
+      }
+    ],
+    "stages": [
+      {
+        "name": "insufficient-queue-capacity-no-partial-start",
+        "min_member": 2,
+        "observed_seconds": 10
+      }
+    ],
+    "cleanup": [
+      {
+        "path": "/api/v1/namespaces/gp-lws-11eaeb031a",
+        "uid": "17a0a88a-3606-407b-a44a-4a457df553e4"
+      },
+      {
+        "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-lws-11eaeb031a",
+        "uid": "780b2bc8-963e-46bd-804f-2c231e5d5b81"
+      }
+    ],
+    "uncertain_create": null,
+    "error_type": "KeyError"
+  },
+  "gpu_trials": 0,
+  "model_inference_requests": 0,
+  "credit_serving_live_tested": false,
+  "storage_gate": {
+    "available_workstation1_bytes": 38856769536,
+    "required_conservative_bytes": 42324851836,
+    "rule": "three times compressed image bytes plus 10GiB headroom",
+    "actual_expanded_image_size_measured": false,
+    "image_pull_started": false,
+    "existing_cache_deleted": false,
+    "user_storage_question": "pending"
+  },
+  "tests": {
+    "final_runs": {
+      "tests": {
+        "passed": 39,
+        "seconds": 43.11,
+        "warnings": 2
+      },
+      "final-unit": {
+        "passed": 38,
+        "seconds": 19.56,
+        "warnings": 2
+      },
+      "regression": {
+        "passed": 117,
+        "seconds": 152.64,
+        "warnings": 2
+      }
+    },
+    "runs_overlap": true,
+    "full_collection": 982,
+    "full_suite_executed": false,
+    "mypy_package_sources": 176,
+    "ruff_files": 257,
+    "unresolved_failures": 0,
+    "recovered_failures": [
+      "initial API test omitted required capability authentication header",
+      "initial CPU observer assumed repeated item apiVersion/kind in Kubernetes typed lists"
+    ],
+    "live_not_run": [
+      "GPU vLLM model generation",
+      "serving auth/credit/deadline/end-to-end"
+    ]
+  },
+  "verification": {
+    "base_commit": "c735f1d0ecf0404994e6de37c2566105b978c6db",
+    "immutable_files": 41,
+    "immutable_sha256": {
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/018_rendezvous.sql": "5e88c7c02761bddb3a7e3c81b0e50bf7a4d101849d8a21a0baeeb757723ef5ed",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/008_credit_management.sql": "56abb8dc396781fd159e7f957e69624262dc6a365d460a71a378cd7416cff656",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql": "7ebe6cdefecab29eb79ca6617b95b217b6c6917b6990f570f3504b495d951394",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql": "ea59c44460410082f96d33db882eb442e29cc7fb0d2c1c065a8f96014d3ca1e8",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/010_credit_corrections.sql": "bc67b86c61e21d7fb3a7a9bae6de8aefbb2f6dcb3de7b138d5dc6d9e2a199a51",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/007_credit_foundation.sql": "f403ab2dc601a77fffe30fb0cb2048e921f7ca4ac3394561cb2cb7738f899c28",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/014_progress_reports.sql": "3b8691b743e151b1bdb6a614db76766304838ee461044a41cb248db368e48657",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/019_report_retirement.sql": "358e264b8d388f711dc356a0d1fbd75c1c1a920c9d0be4a76e461f788fe2ee5f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/001_initial.sql": "901e5aae9392831745312daa94274205fb8fa23c900d5a3cce9549df1858cb4f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/016_checkpoints.sql": "60e7466b88b833379eab193c5b53fafc17f43b3230d64fcf8e7085433a2e26d2",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/013_group_recovery.sql": "976148ac5f0ca031b50dc702c471fa22cbabc8513494b0a434b847c498466a6a",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/015_pod_reporting.sql": "68585949607c7f3b54c363a2a6b2c0e389f1ca020175aed4ee037fa3173546c7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/003_identity_diagnostics.sql": "d6b4bf12b3a4d46e80f2300d8066573a13e32a1f011dbed16f79d6e15205d71b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/011_recovery_and_gpu.sql": "2f1eca88a33d0ee90ccfb2e0383acfec9b40e8e01ec62f3012855c9f08655e08",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql": "5baf1b1c720dab4d1fc033b8e716e383f705c0980842a6c9295b1bd5ecf9f72c",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/006_investigations.sql": "2c84466a4c658ddf851f0e4f99aa83c00f16f5df6d982b4d404925b6dd569ebe",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/009_credit_execution.sql": "04fe880280915295c666380f29e1b5ddbf48f09db3fce4d8dff42490f635a27b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/002_quota_accounting.sql": "815099eff3cc02a072944176a75058b5f0c96fefd35b49f18825b8fb76ad0453",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/017_checkpoint_reporting.sql": "5b957eb6eeea5a3b3cced0e8faf4e3c1f8381d48d5f4b5aa272e6090649f4f28",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_v1.py": "7e90983529713203bb51ef196069683034585350fcdf0a5fd6d0f248f193f2f5",
+      "packages/training-sdk/src/gpu_platform_sdk/__init__.py": "7c28486b298a638f9b94849a1f8d6d1b3c17c4366f947e213741d36290d57ee8",
+      "packages/training-sdk/src/gpu_platform_sdk/report.py": "c495daa40f3fb6a409e7796c7cc871ee5f27729272694fcc59878e08c9d7c0fa",
+      "packages/training-sdk/src/gpu_platform_sdk/wire.py": "d40dc7c8f7a9e181e865ef45a0e9b8c5889c9cce4091f43fff3a49f3761d42c0",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_reporting.py": "fa513adf758589abca0b480ebde504ce03f4ec5f8b26f8c2eaeae9b840f63c98",
+      "packages/training-sdk/src/gpu_platform_sdk/spool.py": "ddcc1907c808be83ecd63a92fd289293e08f2074f09fba83b23cc887a590089f",
+      "packages/agent/src/gpu_platform_agent/ddp_training.py": "4fd8152993d58b005cf0a475219b8322a1ad359ddb43bb0b4dac2bad1bc4cb96",
+      "packages/agent/src/gpu_platform_agent/ddp_reporting.py": "5e660a2eb442715b27b6c26f215dedf2d6d746e263ee01490b58f2837aec8f0e",
+      "packages/agent/src/gpu_platform_agent/checkpoint_training.py": "681300423d2af80662bdbea12d4480394f53a69d9a2d5e9f63200a7b22e3f5e5",
+      "packages/agent/src/gpu_platform_agent/checkpoint_reporting.py": "1212a8192a4483916148c2ca5cf0786de6862ac44baf30caaebdc7806eb4689c",
+      "packages/agent/src/gpu_platform_agent/checkpoint_jobs.py": "4db7e59d3a19525de22b65ea3fe7fdfbc105e3619bfdd3cd14107151380d5193",
+      "packages/agent/src/gpu_platform_agent/ddp_jobs.py": "f17c13eeba546e6d98835ae1314c5f11a903716bcbdee40e78f15d0837605053",
+      "packages/agent/src/gpu_platform_agent/gpu_jobs.py": "7cc902473f7a219f08dc25a0654f86440651496274f0533338a6ca31ceef1977",
+      "packages/agent/src/gpu_platform_agent/report_relay.py": "ea57905b763aa72f934cd64ba76f9e9248d4927935f9874f61c6c7a0bb6baf15",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/020_inventory_scopes.sql": "b850ca9d4f2a49c81cea993bccbb37ec771a24ab771f6711852eb33384f86e1e",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/021_inventory_attempt_links.sql": "8964328d5ff0914dcae277fe72c7134860fd0ca0d24eaa0975d45d4d8f8da8f3",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/022_access_leases.sql": "cc00eff3e1fcdea9b7c540950e7bb10ee1cd3400c96c0c01bc5009bc73fd02e1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/023_access_credentials.sql": "4975a3a7d2f3d66dbd5b16f1ae7bec8bd683a457f76f9f5174c4cbea7ba3b5a7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/024_execution_objects.sql": "3f2c06f575605d1ac7ab0c9f6aeb2dfe38e7238dfc6c3e3018e152be5a9be726",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/025_reader_providers.sql": "63fc167ec57a0cd81e01c432e618117879f3cee386f04782b43639a50bbe10b1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/026_cluster_sessions.sql": "9ac064e4e224b63121d11857ef9fc7da6789010657a217a6f5307737e3525913",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/027_log_access.sql": "c88fc53603a9cce265ec868e7f072c96324ba42a61457708f0b102663c071d39"
+    },
+    "wheels": 6,
+    "matching_wheel_source_sql_items": 203,
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "5faed5e6515de7ed057a08b46f2ad87743c401c620fb846a7055975c6abb251e",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "10b38c6a7070d5cf667a43c7b29d91f6ad78918878e2791dd9550525e45ccf88",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "2a6fab2d3983a1503f0cf498e9b29385ac8e69491f7a729914585f8eec9a44ec",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "3feb2421ef83ad75ebfe52dd3b0d23568c10de24c8a496cdc7441c1d30fd74d9",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "1502d02ff38a9a9502ac72382a47db594083785c0c83487ae7f9c523a66f256b"
+    },
+    "existing_api_paths_and_schemas_unchanged": true,
+    "added_paths": 1,
+    "schema": 27,
+    "historical_databases_stopped": 18,
+    "frozen_files": 287
+  },
+  "hashes": {
+    "tests.log": "1ce10387bea9a6c362d18a5c927c0f732d5eb345f463ad2c4018a6bdd73fd227",
+    "final-unit.log": "2b3460a5287cc5babbd56d1ca0a086a08fc88454762f08740a2a0336c60593cd",
+    "regression.log": "d0424eac332f531418ec2dc5d322c39e3e4c590d106154a3e90fe4e94fdf8658",
+    "live-cpu-final.log": "78b95e7b991aeea414f98a521dc8163196a3bc70ccd6b07340166217cf8b51a1",
+    "final-sources.json": "c982d16128fe315474f8e69eea8a0889ad20857cd054a09e42ec25d8b2ee4d69",
+    "build.log": "609f6ffa82e3267ec959cf20fc5bd856f2174661076849410419b59fd3c0731a",
+    "server-dry-run.json": "6909605c1495b914a1181d18b90b91865e1cbeb4768a8bc047a02e0c069a010d",
+    "installed-state.json": "f87ee7f668f3b978e9350e8357fe217603d4db6358e24e4833825934e4291965",
+    "stack-install.json": "af6acbda164bb0448b71cc4e8478495da0b565a6dbc95214d7c58645c2634b4f"
+  }
+}

@@ -63,3 +63,8 @@ UR-01은 exec 인증+플랫폼 gateway의 제한된 discovery/get/list/watch/log
 ## v0.18 구현 연결
 
 [실제 Pod 보고 계약](pod-reporting-contract.md)에 G-03b template v2·별도 수집기·원래 만료 내 backlog·수집 상태/credential 철회·API/CLI를 구현했다. version1 manifest와001~014 migration을 보존하며 기존 agent는 report_profile 미광고 시 v2 admission을 거절한다. 다음 migration은016이다. mandatory 보고·checkpoint·운영 log 보존/GC는 별도 gate다.
+
+
+## v0.37 실측 조합
+
+RKE2/Kubernetes1.35.5 + Volcano1.15.2 + LWS0.10.0의 신규 설치·4 controller readiness·9 webhook selector/CA, amd64 workstation1/arm64 spark의 CPU gang 용량 대기·2노드 Ready·worker 삭제 후 전체 UID 교체를 검증했다. [증거](../evidence/volcano-lws-2026-09-18.json). 고정 vLLM0.29.0-cu129 amd64/arm64 이미지와 Qwen 모델 revision은 선택/manifest 생성 단계이며 GPU 커널·분산 생성·성능 호환 검증은 아직 없다.

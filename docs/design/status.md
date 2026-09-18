@@ -1,28 +1,33 @@
-# 다음 세션 인계 상태 — v0.36 명시 Pod 로그
+# 다음 세션 인계 상태 — v0.37 Volcano/LWS 통합
 
-2026-09-18. **R-07b4-b2-l 구현과 실제 CPU 로그 수용을 완료했다.** 기반 `19ac76b`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자의 연속 구현/검증 지시와 결제 없는 내부 Credit 설계를 유지한다.
+2026-09-18. **R-04a 계획/통합 기반과 R-04b-CPU 실제 수용을 완료했다. R-04b-GPU와 R-04c 서비스 통합은 미완료다.** 기반 `c735f1d`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다.
 
-## 재개 위치와 현재 경계
+## 재개 순서와 사용자 결정
 
-[진척](development-progress.md) → [Pod 로그 계약](pod-log-contract.md) → [native watch](native-watch-contract.md) → [gateway](kubernetes-gateway-contract.md) → [검증 기록](development-evidence.md)을 읽는다. 원본 README→09→08→07→06→05→10/A 프롬프트·11hash·268요구는 보존한다.
+[통합 계약](volcano-lws-integration.md) → [설치 검토서](volcano-lws-install-review.md) → [진척](development-progress.md) → [실측 증거](../evidence/volcano-lws-2026-09-18.json)를 읽는다. 사용자는 Volcano 등 기존 구성요소를 재사용한 실제 멀티노드 추론을 다음 우선 작업으로 선택했다. 이어 정확한63개 지속 자원/4개 controller 설치와 GPU0 CPU 시험을 명시 승인했다. 이 설치 승인을 다시 묻지 않는다. 내부 Credit은 결제 없는 사용 예산이다.
 
-- 새 로그 접근은 신규 lease의 명시 profile·운영자 승인과 별도 log_provider의 검증/활성화를 요구한다. 기존 observer의 로그 권한은403이다. schema027은 기존 profile/version 변경을 금지한다.
-- 전용 access-logger/restricted-log-v1은 reader/watcher와 ID·SA UID·token hash를 분리한다. pods get/list/log와 고정 namespace get만 허용하는23 SSAR/SSR 계약이다. 현재 reader 세션도 필요하다.
-- 고정 CPU→cpu, GPU/DDP→gpu container; Pod UID/Job controller/containerID·restartCount0·Never를 읽기 전후/각 공개 직전 확인한다. 이름 기반 upstream 호출의 bytes는 확인 전 공개하지 않는다. 이름 재사용에 대한 Kubernetes 원자 UID precondition을 주장하지 않는다.
-- 최대30초·tail100(최대1000)·64KiB frame/256KiB raw 및 wire·준비2.5초·검사0.75초·idle0.5초·send0.25초. follow/watch와 lease2/process8·sync4/queue0을 공유한다. API/CLI는 ASCII NDJSON이며 자동 재연결/보관을 하지 않는다.
-- capability pod_logs는 구성 시 experimental-explicit-uid-json-v1, 미구성은false. broad cluster_access는false이며 운영 OIDC/HA·범용 학습/추론은 아직 미완료다.
+- API `POST /api/v1/serving-plans:validate`, Python client, `gpuctl serving validate examples/serving-plan.json` 구현. 현재 project submit 권한·strict duration/profile를 검사하며 DB 상태를 바꾸지 않는다.
+- 고정 Qwen2.5-0.5B-Instruct revision·vLLM0.29.0-cu129 child digest, TP1/PP2, float16, replicas1/size2 compiler. 사용자 임의 command/image를 받지 않는다. 실제 실행 승인이 아니다.
+- LWS UID→StatefulSet→Pod owner kind/apiVersion/name/UID, group/rank/revision/generation, 두 노드·Ready·termination을 검사한다. typed-list 항목 생략을 처리하되 명시 type 충돌은 거절한다. GroupReady도 endpoint_ready=false다.
+- 새 migration/serving 실행/endpoint/원자 Credit admission 없음. serving=false를 유지한다. 기존 Job/DDP/로그/회계 경로는 유지한다.
 
-## 이번 검증과 보존
+## 설치·검증·보존 상태
 
-명시 신규 workload/project-log-reader@1·불변 profile·schema027, 별도 access-logger/23권한 검증·활성화/회수, Pod UID/controller/containerID 재검사, bounded NDJSON API/Python client/CLI·감사 기록을 구현했다. observer403·타인404·명시 project 위임·같은 이름 새 UID404를 실제 클러스터에서 확인했다. 실행 중 로그를 받은 후 접근 회수로 연결이 0.086초에 종료됐다(개발 gate2초, 운영 SLO 아님).
+Volcano1.15.2/LWS0.10.0을 사용자 명시 승인 후 지정 테스트 클러스터에 설치했다. 새 manifest63개·Deployment4개를 유지한다. LWS 원본의 기본 replica2를 발견해 검토된 시험 자원 범위대로1로 낮추고 준비기에 명시했다. 최종4개 Deployment가 각각1 replica Available,9개 webhook의 namespace selector와 CA를 확인했다. default/root Queue와 인증서·controller Pod 같은 생성 자식은63개 외 별도다.
 
-최종 새 CPU 작업2개가 Finished/Succeeded/ReleaseVerified/Final로 정산됐고43,000μC 차감·357,000μC 잔액·hold/열린 interval0이다. 로그 열람 전후 회계가 같고 승인된 로그 요청 감사4건을 확인했다. 전용20자원·Job/Pod·scheduling-gated 교체 Pod 잔여0, 세 SA token401·토큰/키/성공 DB 삭제를 확인했다. 이번 전체4회 실제 시험은 CPU8개·교체 Pod1개/GPU0·클러스터 설치0이다. 각 시험의 Credit 잔액은 합산하지 않는다.
+실제 서로 다른 workstation1/spark 노드에서 CPU probe를 검증했다. 그룹 요청500m에 Queue CPU250m인 동안10초간 부분 시작0, Queue1CPU 확장 후 두 Pod Ready, worker 삭제 후 leader/worker 모두 새 UID로 교체되어 다시 Ready가 됐다. 최종 시험의 이전2개/새2개 UID를 보존했다. 시험 namespace·Queue는 모두404로 정리됐다. 첫 시험은 typed-list 항목의 type metadata 생략을 처리하지 못해 중단됐으며 회귀 추가 후 수정했다. 첫 시험 자원도 정리됐다. 두 CPU 시험 모두 GPU 요청0이며 실제 모델 추론이나 중앙 Credit 수용 증거는 아니다.
 
-관련 회귀174개(345.79초), 기존 reader/watch/follow/gateway 호환174개(315.74초), 수정 후 로그47개(93.74초), 최종 TLS/형식19개(2.81초)를 통과했다. 실행 간 중복이 있으며 전체948개는 수집만 확인했다. ruff248파일·mypy171소스(CI 범위)·OpenAPI snapshot·6wheel/198 Python·SQL 소스 일치·기존40고정 파일을 검증했다. 기존 API 경로는 그대로이며 새5경로와 두 profile enum만 확장됐다. 원본11hash/268요구는 유지한다.
+API/client/실제 HTTP·CLI·manifest·권한/회계 불변 묶음39개(43.11초), 최종 관측/계획·경계38개(19.56초), 기존 API transaction/Credit/GPU/DDP/객체/복구 회귀117개(152.64초)를 통과했다. 실행 간 중복이 있으며 전체982개는 수집만 했다. ruff257파일·mypy176소스(CI 범위)·OpenAPI 기존 경로/schema 유지 및 계획 API1개 추가·6wheel/203 Python·SQL 소스 일치·schema027 유지·고정41파일을 검증했다.18개 보존 DB는 시작/migrate하지 않고 pg_ctl exit3만 확인했다. 원본11hash/268요구를 유지한다.
 
-첫3회 실제 시험은 Kubernetes API의 Accept:text/plain serializer 협상406 때문에 로그를 읽지 못했다. 세 번째 진단으로406과 신원5회 조회0.103초를 분리 측정하고, 요청 Accept를 wildcard로 바꾸되 응답은 text/plain·identity encoding으로 엄격히 검사하도록 수정했다. 로컬 TLS fixture도 이406을 재현한다. 실패 시험들의 CPU2개씩은 각각43,000/44,000/43,000μC Final 정산됐고 자원/세 SA를 정리했다. `.local/logs36/postgres`, `.local/logs36b/postgres`, `.local/logs36c/postgres`는 중지·보존하며 기존15개와 합쳐18개 DB의 pg_ctl exit3을 확인했다. 이전 DB를 열거나 migrate하지 않았다.
+실제 vLLM 이미지 pull과 GPU 추론은 아직 하지 않았다. workstation1 여유 약36.19GiB가 보수적 준비 기준 약39.42GiB보다 작다. 압축 해제 실제 추가 크기는 미측정이며 기존 캐시를 지우지 않았다. 사용자에게 공간 확보 여부를 물었고 답변 대기 중이다. serving-plan은 PlannedNotAdmitted이며 quota/Credit/operation/endpoint를 만들지 않는다. serving=false, 독립 plan capability만 제공한다.
 
-[검증 JSON](../evidence/pod-logs-2026-09-18.json), `.local/logs-v036`, `.local/logs36d`, `.local/wheels-v036`를 따른다. 성공 DB는 삭제했다. 새 개발 변경을 검증하려고 기존18개 DB를 재사용하지 않는다. 최종 source/test/API276개 hash를 대조했다. 실행 직전 cluster UID/직접CA·workstation1 UID/Ready/schedulable·여유 자원·고정 image cache를 다시 확인했다. 아래 GPU/다른 node 상세는 과거 이력이며 이번에는 GPU 시험을 하지 않았다.
+Volcano/LWS를 재설치하거나 일반 uninstall하지 않는다. 설치 record `.local/serving-v037/stack-install.json`의63개 UID와 현재 `.local/serving-v037/installed-state.json`을 먼저 확인한다. 정상 controller4개, 완료된 admission 초기화 Job, 기본 default/root Queue를 유지했다. 테스트 namespace/Queue 두 쌍은 제거됐다. 원래 자동 승인 검토의 설치 거절은 사용자 명시 승인으로 해결되어 설치까지 완료했다.
+
+원시 자료 `.local/serving-v037`, 성공 `.local/lws37b`, 실패 `.local/lws37`; 기존18개 DB 목록은 `.local/serving-v037/historical-db-status.json`이다. schema027·고정41파일·최종287개 source/artifact hash를 보존한다. 새 영구 DB는 없다. 기본 원본 문서 README→09→08→07→06→05→10/A 프롬프트·11hash·268요구를 유지한다.
+
+## 이번 최신 환경 관측 — 과거와 구분
+
+2026-09-18: test cluster local/RKE2 v1.35.5, 기존 kube-system UID 일치. workstation1/spark는 Ready·schedulable·GPU1씩, workstation2는 Ready지만 cordoned·GPU 미광고였다. 두 device-plugin에서 nvidia-smi를 읽었다. TITAN RTX610.43.02/24576MiB 중33MiB·util0%, GB10 580.95.05/util0%·메모리N/A. 설치/CPU 종료 후 활성 GPU 요청0을 확인했다. 현재 Volcano/LWS는 **설치되어 있다**. 아래 문단의 미설치 언급은 과거 조사다. GPU image/model 호환이나 추론 성능은 아직 확인하지 않았다.
 
 ## 개발 호스트와 실행 클러스터 — GPU 상세는 v0.21 이력
 
@@ -49,8 +54,8 @@ v0.25의 `.local/inventory-v025/postgres`는schema020/중지 상태다. CPU work
 
 ## 다음 연속 구현 묶음
 
-1. **R-07b4-c GPU/DDP 로그 수용**: 기존 고정 GPU/DDP 실행 계약을 유지한 채 최신 두 노드/GPU/image 상태를 재확인한다. 새 전용 namespace/SA·임시 DB에서 단일 GPU 및2-rank DDP 로그의 runtime container mapping, rank별 기록 UID와 controller, 본인/타인/명시 project, 실행 중 회수, Credit/시간 불변을 한 여정으로 검증한다. 성공 기준: 허용된 각 rank에서 알려진 marker, 타인/옛 UID403/404, 회수2초 개발 gate, 최종 정산 또는 미확정 보존·전체 자원/SA 정리. 장애는 증거 없이 정상 종료/환급으로 바꾸지 않는다.
-2. 이어서 **mandatory report/ETA 정책**을 설계와 현재 코드에 대조한다. 제출 시 보고 계약, 수신 지연/누락의 Healthy/Degraded 전이, ETA unknown과 stale 구분, 재시작·멱등성·권한/시간/Credit 불변의 검증 기준을 확정하고 구현한다. 정확도 미측정 ETA를 완료 예정 시각 보장으로 표시하지 않는다.
-3. 운영 endpoint/CA·OIDC·HA/전역 연결 제한·외부 restore anchor·범용 학습/멀티노드 추론·자동 선점·partition/독립 deadline은 별도 gate다. 관리자 kubeconfig는 bootstrap 메모리에서만 사용하고 새 scope를 매번 만든다.
+1. **R-04b-GPU**: workstation1 저장소 질문 답변을 반영하고 여유 공간을 새로 조회한다. 준비 기준은 compressed×3+10GiB(약39.42GiB)이며 실측 확장량은 아니다. 캐시/모델을 임의 삭제하지 않는다. 설치된 controller와 namespace 제한·두 노드 UID·GPU 점유/이미지/모델 revision을 재확인한다. 고정 공개 모델로 실제2노드 TP1/PP2 추론 요청, rank 증거·인증 실패·worker loss·partial readiness·정리를 검증한다. CPU gang 성공을 GPU 추론 성공으로 표시하지 않는다.
+2. **R-04c**: 실제 엔진 확인 후 지속 ServingDeployment/GroupAttempt/Endpoint와 원자 quota/Credit admission·grant/deadline·정산을 연결한다. API/CLI create/get/stop과 호출 audience 분리·gateway/network policy·Unknown/반환 미확정 보존을 한 묶음으로 검증한다. 이 경로가 통과하기 전 serving capability를 켜지 않는다.
+3. 이전 R-07b4-c GPU/DDP 로그 실측·mandatory report/ETA와 운영 OIDC/HA/복구·독립 deadline은 후속으로 유지한다. Volcano/GPU 관련 중앙 admission을 테스트 harness의 관리자 bootstrap 권한으로 대신하지 않는다.
 
-사용자는 구현→테스트→수정→후속 의존 작업을 묶어 진행하도록 요청했다. 불필요한 단계별 재확인을 반복하지 않는다. 전체 완료율을 시험 수로 환산하지 않는다.
+사용자는 구현→테스트→수정→후속 의존 작업을 묶어 진행하도록 요청했다. 이미 승인된 설치/CPU 시험의 재확인은 불필요하다. GPU 저장소 준비·실제 모델 요청·서비스/Credit 연결 등 미완료 항목은 명확히 남긴다.

@@ -1,6 +1,6 @@
 # 기본·멀티노드 추론 상세 설계
 
-2026-09-16 / WP-14. 기본 serving FR-49·50은 P0. 분산 serving FR-87의 첫 출시 필수 여부는 ENV-09 답변 전까지 미확인이다.
+2026-09-18 / WP-14, v0.37 갱신. 기본 serving FR-49·50은 P0. 사용자가 실제 멀티노드 추론을 다음 우선 통합 대상으로 선택했다. 현재 구현·검증은 [Volcano/LWS 계약](volcano-lws-integration.md)을 따른다. 설치와 CPU gang/복구를 완료했으며 GPU 모델 추론·지속 서비스 수명은 아직 미완료다.
 
 ## API와 수명
 
@@ -20,7 +20,7 @@ Deployment desired=Active/Stopped, revision은 단조 증가. ReplicaGroup 상�
 
 ## backend 선택과 분산 모델
 
-기본 adapter는 Kubernetes workload+Service/gateway를 관리하고 모델 엔진은 대표 모델로 선택한다. vLLM은 LLM 분산 serving 검토 후보일 뿐 모든 추론을 vLLM으로 고정하지 않는다. KServe 도입도 기존 운영·CRD 권한·필요 rollout 기능을 확인한 후 ADR로 결정한다. 학습의 Kueue queue에 지속 서비스를 그대로 넣지 않는다.
+v0.37 첫 통합은 Volcano+LWS+vLLM과 고정 공개 Qwen2.5-0.5B-Instruct를 선택했다. 실제 엔진 검증 후 adapter가 LWS+Service/gateway를 관리한다. vLLM은 LLM 분산 serving 검토 후보일 뿐 모든 추론을 vLLM으로 고정하지 않는다. KServe 도입도 기존 운영·CRD 권한·필요 rollout 기능을 확인한 후 ADR로 결정한다. 학습의 Kueue queue에 지속 서비스를 그대로 넣지 않는다.
 
 vLLM 공식 문서는 tensor/pipeline 병렬화와 multi-node 구성을 설명한다. 이는 플랫폼의 그룹 수명·인증·회계·복구를 자동 충족한다는 뜻이 아니다. 선택한 engine/model/GPU/network 조합과 제어 경로를 실제 시험해야 한다. [vLLM parallelism](https://docs.vllm.ai/en/latest/serving/parallelism_scaling/)
 

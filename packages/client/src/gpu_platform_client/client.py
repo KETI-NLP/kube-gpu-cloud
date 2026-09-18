@@ -598,6 +598,9 @@ class Client:
             timeout=60,
         )
 
+    def validate_serving_plan(self, spec):
+        return self.request("POST", "/api/v1/serving-plans:validate", json=spec)
+
     def pod_logs(self, lease_id, attempt_id, pod_uid, follow=False, tail=100, seconds=30):
         from uuid import UUID
 

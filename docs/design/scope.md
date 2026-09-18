@@ -59,3 +59,8 @@ M1 fake 성공은 GPU 지원도 P0 제품 출시도 아니다. 초기 운영 출
 ## v0.2 상세와 검토 순서
 
 [test-cluster-development](test-cluster-development.md)는 지정 cluster의 실제 제약에 맞춘 배치안, [transaction-contract](transaction-contract.md)는 동시 승인/ACK/반환/원장 세부, [design-review](design-review.md)는 자체 검토 결과와 사용자 검토 항목이다. 현재 gate는 G-DESIGN이며 곧바로 구현으로 전환하지 않는다. 기본 API/CLI·선택 UI·P0 추론/보안/복구 및 UR-01 범위는 유지한다.
+
+
+## v0.37 사용자 우선순위 반영
+
+2026-09-18 사용자는 Volcano 등 기존 프로젝트를 재사용한 실제 멀티노드 추론을 다음 구현 대상으로 선택했고, 구체63개 자원/4 controller 설치와 CPU 시험을 명시 승인했다. [통합 계약](volcano-lws-integration.md)의 설치·CPU gang/그룹 복구는 완료했다. GPU 추론·serving/Credit 수명은 후속이다. 위 v0.2 문서 전용 범위와 ENV-09 미확인 문구는 작성 당시의 이력이며 현재 구현 중단 지시가 아니다.
