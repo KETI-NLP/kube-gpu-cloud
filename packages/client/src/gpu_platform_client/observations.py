@@ -58,3 +58,63 @@ class ObservationClient:
         return self.client.request(
             "GET", f"/api/v1/observation-sessions/{session}/receipts/{sequence}"
         )
+
+    def decision(self, session):
+        return self.client.request("GET", f"/api/v1/observation-sessions/{session}/decision")
+
+    def raw(self, session, sequence):
+        return self.client.request(
+            "GET", f"/api/v1/observation-sessions/{session}/batches/{sequence}"
+        )
+
+    def retention_plan(self, source):
+        return self.client.request("GET", f"/api/v1/observation-sources/{source}/retention-plan")
+
+    def policy(self, source, values, revision, key):
+        return self.client.request(
+            "PUT",
+            f"/api/v1/observation-sources/{source}/policy",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def bind(self, source, values, key):
+        return self.client.request(
+            "POST",
+            f"/api/v1/observation-sources/{source}/bindings",
+            json=values,
+            headers={"Idempotency-Key": key},
+        )
+
+    def revoke_binding(self, source, binding, reason, key):
+        return self.client.request(
+            "POST",
+            f"/api/v1/observation-sources/{source}/bindings:revoke",
+            json={"binding_id": binding, "reason": reason},
+            headers={"Idempotency-Key": key},
+        )
+
+    def bindings(self, session, *, after="00000000-0000-0000-0000-000000000000", limit=50):
+        return self.client.request(
+            "GET",
+            f"/api/v1/observation-sessions/{session}/bindings",
+            params={"after": after, "limit": limit},
+        )
+
+    def events(self, source, binding, *, after=0, limit=50):
+        return self.client.request(
+            "GET",
+            f"/api/v1/observation-sources/{source}/bindings/{binding}/events",
+            params={"after": after, "limit": limit},
+        )
+
+    def retain(self, source, envelope, reason, key):
+        return self.client.request(
+            "POST",
+            f"/api/v1/observation-sources/{source}/retained",
+            json={"envelope": envelope, "reason": reason},
+            headers={"Idempotency-Key": key},
+        )
+
+    def retained(self, source, ident):
+        return self.client.request("GET", f"/api/v1/observation-sources/{source}/retained/{ident}")

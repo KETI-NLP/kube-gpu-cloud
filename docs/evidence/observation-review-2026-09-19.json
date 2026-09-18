@@ -1,0 +1,97 @@
+{
+  "version": "v0.59",
+  "date_kst": "2026-09-19",
+  "base_commit": "9dfa405",
+  "ticket": "C-OBS-03a",
+  "status": "ImplementedAndLocallyValidatedWithinOperatorObservationContext",
+  "development_host": "san-Precision-5820-Tower",
+  "environment": "temporary PostgreSQL, synthetic Kubernetes runtime with actual central object indexing, loopback HTTP and separate CLI processes",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "capability": "experimental-context-retention-v1",
+  "verification": {
+    "test_reports": {
+      "regression": {
+        "passed": 323,
+        "sha256": "ae84601f8b830cb0d33e9a1f21b668ae5f3c2a49bcd14d8dd536883610c18703"
+      },
+      "response-contract": {
+        "passed": 41,
+        "sha256": "5ae14f6dd3d7e96889a3b3b2fd7a612b9b287b98b3dd655905c01e1024682f73"
+      }
+    },
+    "unique_passed": 323,
+    "new_tests": 41,
+    "collected": 2052,
+    "ruff_formatted_files": 373,
+    "mypy_source_files": 236,
+    "immutable_files": 45,
+    "existing_openapi_paths_and_schemas_unchanged": true,
+    "added_api_paths": 10,
+    "openapi_sha256": "170524697ce454b9a12a5807a5fe5e333394b03dcfdcbbe909af5af08803600c",
+    "migration": "036_observation_review.sql",
+    "packaged_source_files": 283,
+    "wheels_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "e7f402e3c6fddac5b8aba821d140698eb09034fd0d830837854a1303ace226cf",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "f77fc9dcfe2593f3bd1c706b481f9f764e5891d5ff10faa5be9b3910e65ae08f",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "4090dc42920e561ec3a18cb1b34518af2b97884646f1eb2f7c74ae6372d6bf80",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "97b566283bdf430fd61003d9e5a73118f351e64511ab170763344fbac6d2f5f2",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "ad1571f975a7c01c8bf99ef3c7a03f3755e1d68a70be7eba5fbe617c25d735ea",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1342,
+      "fences": "balanced"
+    }
+  },
+  "unchanged_prior_migration_count": 35,
+  "historical_databases": {
+    "count": 23,
+    "status": "pg_ctl exit 3, all stopped",
+    "started_or_migrated": false
+  },
+  "implemented": [
+    "current source registration/revocation, conflict/gap/sync and server receipt age decision",
+    "exact central Pod UID/cluster/namespace/rank/attempt binding with original runtime context and sequences",
+    "current approver/agent/attempt checks and immutable binding revocation",
+    "administrator original projection/envelope/registration/receipt export",
+    "independent administrator RetainedUntrusted acceptance under original historical key with no live session/head effect",
+    "retention/freshness policy revision, hold, idempotency and audit atomicity",
+    "bounded retention plan with explicit ArchiveProtocolUnavailable and delete_allowed=false",
+    "Python client and CLI over real HTTP, no-store response headers",
+    "populated035 upgrade with unchanged raw/receipt and old source ingest after migration"
+  ],
+  "tests_highlights": [
+    "TTL exact boundary, clock uncertainty, gap fill and duplicate timestamp immutability",
+    "current project membership/administrator removal and foreign tenant administrator rejection",
+    "20 concurrent investigator submissions deduplicate immutable receipt; real active Credit hold/reservation/ledger unchanged",
+    "8 concurrent policy revisions yield one commit; revoke/import linearization; injected commit failure rolls back evidence/counter/audit",
+    "source rotation, invalid signatures/epoch/types/metadata, 64MiB bound and old source credential rejection",
+    "central Pod/rank/container/project mismatch, exact runtime-ID event filtering, pagination and current authority changes",
+    "hold/retention expiry never permits raw deletion; DB immutable triggers remain",
+    "schema035 populated raw/receipt is byte-preserved by migration036"
+  ],
+  "test_history": [
+    "Initial review run: 21 passed, 1 test failed because the non-admin policy request omitted required idempotency/revision headers and correctly returned 400 before authorization.",
+    "A follow-up process loaded that same test before the file fix: 25 passed, 1 identical failure. The test now supplies valid headers and requires 403.",
+    "Initial binding tests: 14 passed. Final new response-contract suite: 41 passed.",
+    "Expanded regression and response-contract suite overlap; unique test count does not double-count reruns."
+  ],
+  "raw_evidence_directory": ".local/serving-v059",
+  "wheel_directory": ".local/wheels-v059",
+  "limitations": [
+    "RecentReceipt is transport receipt recency; event freshness and real node currentness remain Unknown",
+    "OperatorBoundRuntimeObservation is not allocation identity: allocation/runtime generations and allocation hash remain null",
+    "No physical purge; old outbox contract requires archive/tombstone and version compatibility first",
+    "No arbitrary authority raw acceptance, actual node NRI installation, fencing/physical release or terminal log durability acceptance",
+    "No new GPU inference, production OIDC/HA or operational ETA acceptance"
+  ],
+  "next_ticket": "C-OBS-03b archive/tombstone and collector compatibility before physical GC",
+  "unknown_preserved": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "full_test_suite_run": false,
+  "remote_ci": false
+}

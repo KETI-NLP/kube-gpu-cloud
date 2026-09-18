@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.59: FR-02/03/05/07/14/15/16/26·NFR-01/03·UR-02의 C-OBS-03a 부분 증거를 [현재 판정·조사 계약과 요구 표](observation-review-contract.md), [현재 권한·보존 시험](../../tests/test_observation_review.py), [실행 문맥 연결 시험](../../tests/test_observation_bindings.py), [검증 JSON](../evidence/observation-review-2026-09-19.json)에 추가했다. 실제 authority/할당 세대·삭제 GC·운영 완료로 확장하지 않으며 원본268행을 유지한다.
+
 v0.58: FR-02/03/05/07/14/15/16/26·NFR-01/03·UR-02의 C-OBS-01/02 부분 증거를 [관측 보존 계약](observation-retention-contract.md), [통합 시험](../../tests/test_observation_ingest.py), [내구 복구 시험](../../tests/test_observation_outbox.py), [검증 JSON](../evidence/observation-retention-2026-09-19.json)에 연결했다. 현재 권한·서명/출처·중복/rollback·기존 Credit/예약 불변의 제한 수용이다. 실제 authority/fencing/정산·운영 완료 판정과 원본268행은 유지한다.
 
 v0.52: T-VOL-03b 전용 bootstrap/agent 권한과 T-VOL-03c 정상·실행 중 취소의 [실제2GPU 증거](volcano-agent-live-validation.md)를 추가했다. FR/NFR/AT 등 원본268행은 유지한다. 정상·취소/정산의 제한 수용이며 Pending 취소 복구·rank 장애·checkpoint/report/restore·독립 반환·운영 OIDC/HA의 완료로 확대하지 않는다.

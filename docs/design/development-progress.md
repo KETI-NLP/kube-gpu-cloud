@@ -1,6 +1,20 @@
-# 전체 개발·테스트 진행 현황 — v0.58
+# 전체 개발·테스트 진행 현황 — v0.59
 
-## v0.58 현재 판정
+검증: 관련 고유323시험 통과(신규41), 전체2,052개 수집. ruff/format373파일·mypy236소스·6wheel283자료·기존35migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행은 아니다.
+
+## v0.59 현재 판정
+
+[C-OBS-03a 관측 현재 판정·실행 문맥·조사 보존](observation-review-contract.md)을 구현했다. 중앙 수신 최근성/Gap·현재 등록/권한과 불변 receipt를 구분하고 중앙 Pod UID/rank에 서명 runtime 문맥을 연결한다. 관리자 원문 export·철회 후 독립 자료 보존·기간/hold 정책·삭제 가능성 조회와 API/client/CLI를 제공한다.
+
+신규41시험을 포함한 최종 결과는 [검증 JSON](../evidence/observation-review-2026-09-19.json)에 기록한다. 전체2,052개는 수집 수이며 전체 suite 재실행은 아니다. 이번에는 임시 DB·모의 런타임·실제 loopback HTTP에서 검증했고 클러스터/GPU 작업0·보존DB23개 정지를 확인했다. 기존 Volcano 실제 학습/checkpoint 수용은 v0.57 이력을 유지한다.
+
+다음 C-OBS-03b는 archive/tombstone·수집기 호환성 후 실제 GC다. 원문 삭제는 현재 비활성화이며 hold가 우선한다. 관측 문맥은 allocation/재시작 세대나 물리 반환 증거가 아니다. 실제 authority 연결·독립 fence·terminal 로그·GPU 추론·OIDC/HA·운영 ETA는 미완료다. 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.58 이력
+
+## v0.58 당시 판정
 
 [C-OBS-01/02 관측 보존·중앙 ACK](observation-retention-contract.md)의 제한 profile을 구현했다. 서명 source 등록/회전/철회, immutable projection/receipt와 원자 session head, API·Python client·CLI·SQLite outbox를 연결했다. NRI 로컬 ACK 이전 내구 commit, 중앙 응답 유실 재조회, 로컬 전체/부분 rollback·중앙 receipt 소실 격리, 현재 project ACL과 Credit 불변을 검증한다.
 

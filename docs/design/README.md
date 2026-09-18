@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.58
+# 공용 GPU 플랫폼 상세 설계 — v0.59
+
+현재 v0.59: [관측 조사·현재 판정 구현 계약](observation-review-contract.md) → [진행 상태](status.md) → [검증 JSON](../evidence/observation-review-2026-09-19.json). C-OBS-03a를 구현했다. C-OBS-03b archive/삭제 기록·구형 수집기 호환성과 실제 authority/v2 할당 연결·운영 수용은 남아 있다. 아래 현재/최신 표시는 각 버전 당시 이력이다.
 
 현재 v0.58: [관측 보존·중앙 ACK 구현 계약](observation-retention-contract.md) → [진행 상태](status.md) → [검증 JSON](../evidence/observation-retention-2026-09-19.json). C-OBS-01/02의 제한 profile을 구현·검증했다. 다음 C-OBS-03과 독립 recovery/실제 추론·운영 수용은 남아 있다. 아래 현재/최신 표시는 각 버전 당시 이력이다.
 

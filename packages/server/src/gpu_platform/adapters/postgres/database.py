@@ -26,6 +26,7 @@ from gpu_platform.adapters.postgres.identity import Identity
 from gpu_platform.adapters.postgres.inventory import Inventory
 from gpu_platform.adapters.postgres.inventory_links import InventoryLinks
 from gpu_platform.adapters.postgres.investigations import Investigations
+from gpu_platform.adapters.postgres.observation_review import ObservationReview
 from gpu_platform.adapters.postgres.observations import Observations
 from gpu_platform.adapters.postgres.policy import Policy
 from gpu_platform.adapters.postgres.reader_providers import ReaderProviders
@@ -108,6 +109,7 @@ class PgUnitOfWork:
         self.reports = Reports(self.conn)
         self.checkpoints = Checkpoints(self.conn)
         self.observations = Observations(self.conn)
+        self.observation_review = ObservationReview(self.conn)
         return self
 
     def commit(self):

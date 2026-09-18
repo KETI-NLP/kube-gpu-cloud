@@ -4,6 +4,8 @@ from pathlib import Path
 import typer
 from gpu_platform_client.observations import ObservationClient
 
+from gpu_platform_cli.observation_review import register_observation_review_cli
+
 
 def register_observation_cli(app, connection, emit):
     group = typer.Typer(help="Observation retention; never authorizes GPU execution or billing.")
@@ -12,6 +14,7 @@ def register_observation_cli(app, connection, emit):
     group.add_typer(sessions, name="session")
     group.add_typer(sources, name="source")
     app.add_typer(group, name="observation")
+    register_observation_review_cli(group, sessions, sources, connection, emit)
 
     @sessions.command("show")
     def show(ctx: typer.Context, session_id: str):

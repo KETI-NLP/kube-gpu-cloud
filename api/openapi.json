@@ -5352,6 +5352,629 @@
         "title": "ObservationAck",
         "type": "object"
       },
+      "ObservationBindingCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "container_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Container Id",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "sequence": {
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "sequence",
+          "attempt_id",
+          "rank",
+          "container_id",
+          "reason"
+        ],
+        "title": "ObservationBindingCreate",
+        "type": "object"
+      },
+      "ObservationBindingCreated": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "body": {
+            "$ref": "#/components/schemas/ObservationContext"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "accounting_eligible",
+          "execution_enabled"
+        ],
+        "title": "ObservationBindingCreated",
+        "type": "object"
+      },
+      "ObservationBindingPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationBindingView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After"
+          }
+        },
+        "required": [
+          "items",
+          "next_after"
+        ],
+        "title": "ObservationBindingPage",
+        "type": "object"
+      },
+      "ObservationBindingRevoke": {
+        "additionalProperties": false,
+        "properties": {
+          "binding_id": {
+            "format": "uuid",
+            "title": "Binding Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "binding_id",
+          "reason"
+        ],
+        "title": "ObservationBindingRevoke",
+        "type": "object"
+      },
+      "ObservationBindingRevoked": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "revoked": {
+            "const": true,
+            "title": "Revoked",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "revoked"
+        ],
+        "title": "ObservationBindingRevoked",
+        "type": "object"
+      },
+      "ObservationBindingView": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "body": {
+            "$ref": "#/components/schemas/ObservationContext"
+          },
+          "current_state": {
+            "title": "Current State",
+            "type": "string"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "session_decision": {
+            "$ref": "#/components/schemas/ObservationCurrentDecision"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "accounting_eligible",
+          "execution_enabled",
+          "session_id",
+          "sequence",
+          "current_state",
+          "session_decision"
+        ],
+        "title": "ObservationBindingView",
+        "type": "object"
+      },
+      "ObservationContainerContext": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pod_sandbox_id": {
+            "title": "Pod Sandbox Id",
+            "type": "string"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "state": {
+            "title": "State",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "pod_sandbox_id",
+          "name",
+          "state",
+          "created_at",
+          "started_at",
+          "finished_at"
+        ],
+        "title": "ObservationContainerContext",
+        "type": "object"
+      },
+      "ObservationContext": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "format": "uuid",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "allocation_generation": {
+            "title": "Allocation Generation",
+            "type": "null"
+          },
+          "allocation_hash": {
+            "title": "Allocation Hash",
+            "type": "null"
+          },
+          "assessment": {
+            "enum": [
+              "RecoveredUnproven",
+              "CallbackObserved"
+            ],
+            "title": "Assessment",
+            "type": "string"
+          },
+          "attempt_epoch": {
+            "title": "Attempt Epoch",
+            "type": "integer"
+          },
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "batch_hash": {
+            "title": "Batch Hash",
+            "type": "string"
+          },
+          "container_id": {
+            "title": "Container Id",
+            "type": "string"
+          },
+          "container_name": {
+            "title": "Container Name",
+            "type": "string"
+          },
+          "execution_source_id": {
+            "format": "uuid",
+            "title": "Execution Source Id",
+            "type": "string"
+          },
+          "namespace": {
+            "title": "Namespace",
+            "type": "string"
+          },
+          "pod_uid": {
+            "format": "uuid",
+            "title": "Pod Uid",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "relation": {
+            "const": "OperatorBoundRuntimeObservation",
+            "title": "Relation",
+            "type": "string"
+          },
+          "runtime_generation": {
+            "title": "Runtime Generation",
+            "type": "null"
+          },
+          "runtime_handler": {
+            "title": "Runtime Handler",
+            "type": "string"
+          },
+          "sandbox_id": {
+            "title": "Sandbox Id",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ObservationContextScope"
+          },
+          "source_epoch": {
+            "format": "uuid",
+            "title": "Source Epoch",
+            "type": "string"
+          },
+          "source_revision": {
+            "title": "Source Revision",
+            "type": "integer"
+          },
+          "workload_id": {
+            "format": "uuid",
+            "title": "Workload Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "relation",
+          "source_revision",
+          "source_epoch",
+          "scope",
+          "workload_id",
+          "attempt_id",
+          "attempt_epoch",
+          "rank",
+          "pod_uid",
+          "namespace",
+          "container_id",
+          "container_name",
+          "sandbox_id",
+          "runtime_handler",
+          "batch_hash",
+          "assessment",
+          "agent_id",
+          "execution_source_id",
+          "allocation_hash",
+          "allocation_generation",
+          "runtime_generation"
+        ],
+        "title": "ObservationContext",
+        "type": "object"
+      },
+      "ObservationContextEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "enum": [
+              "RecoveredUnproven",
+              "CallbackObserved"
+            ],
+            "title": "Assessment",
+            "type": "string"
+          },
+          "batch_hash": {
+            "title": "Batch Hash",
+            "type": "string"
+          },
+          "container": {
+            "$ref": "#/components/schemas/ObservationContainerContext"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "callback",
+              "reconcile"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "within_contiguous_head": {
+            "title": "Within Contiguous Head",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sequence",
+          "batch_hash",
+          "within_contiguous_head",
+          "kind",
+          "origin",
+          "assessment",
+          "container"
+        ],
+        "title": "ObservationContextEvent",
+        "type": "object"
+      },
+      "ObservationContextEvents": {
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "$ref": "#/components/schemas/ObservationBindingView"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ObservationContextEvent"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after_sequence": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Sequence"
+          }
+        },
+        "required": [
+          "binding",
+          "items",
+          "next_after_sequence"
+        ],
+        "title": "ObservationContextEvents",
+        "type": "object"
+      },
+      "ObservationContextScope": {
+        "additionalProperties": false,
+        "properties": {
+          "boot_id": {
+            "format": "uuid",
+            "title": "Boot Id",
+            "type": "string"
+          },
+          "cluster_uid": {
+            "format": "uuid",
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "node_uid": {
+            "format": "uuid",
+            "title": "Node Uid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster_uid",
+          "node_uid",
+          "boot_id"
+        ],
+        "title": "ObservationContextScope",
+        "type": "object"
+      },
+      "ObservationCurrentDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "allocation_generation": {
+            "title": "Allocation Generation",
+            "type": "null"
+          },
+          "current_source_revision": {
+            "title": "Current Source Revision",
+            "type": "integer"
+          },
+          "evaluated_at": {
+            "format": "date-time",
+            "title": "Evaluated At",
+            "type": "string"
+          },
+          "event_freshness": {
+            "const": "Unknown",
+            "title": "Event Freshness",
+            "type": "string"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "head_hash": {
+            "title": "Head Hash",
+            "type": "string"
+          },
+          "head_sequence": {
+            "title": "Head Sequence",
+            "type": "integer"
+          },
+          "last_received_at": {
+            "format": "date-time",
+            "title": "Last Received At",
+            "type": "string"
+          },
+          "maximum_sequence": {
+            "title": "Maximum Sequence",
+            "type": "integer"
+          },
+          "missing_sequences": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Missing Sequences",
+            "type": "array"
+          },
+          "node_currentness": {
+            "const": "Unknown",
+            "title": "Node Currentness",
+            "type": "string"
+          },
+          "policy_revision": {
+            "title": "Policy Revision",
+            "type": "integer"
+          },
+          "receipt_age_seconds": {
+            "title": "Receipt Age Seconds",
+            "type": "number"
+          },
+          "release_verified": {
+            "const": false,
+            "title": "Release Verified",
+            "type": "boolean"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "RevokedOrSuperseded",
+              "Conflict",
+              "Gap",
+              "SyncIncomplete",
+              "ClockUncertain",
+              "StaleReceipt",
+              "RecentReceipt"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "source_id",
+          "state",
+          "evaluated_at",
+          "last_received_at",
+          "receipt_age_seconds",
+          "policy_revision",
+          "current_source_revision",
+          "head_sequence",
+          "head_hash",
+          "maximum_sequence",
+          "missing_sequences",
+          "node_currentness",
+          "event_freshness",
+          "allocation_generation",
+          "accounting_eligible",
+          "execution_enabled",
+          "release_verified"
+        ],
+        "title": "ObservationCurrentDecision",
+        "type": "object"
+      },
       "ObservationEnvelope": {
         "additionalProperties": false,
         "properties": {
@@ -5371,6 +5994,171 @@
           "signature"
         ],
         "title": "ObservationEnvelope",
+        "type": "object"
+      },
+      "ObservationInvestigationReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "decision": {
+            "const": "RetainedUntrusted",
+            "title": "Decision",
+            "type": "string"
+          },
+          "envelope_hash": {
+            "title": "Envelope Hash",
+            "type": "string"
+          },
+          "epoch": {
+            "format": "uuid",
+            "title": "Epoch",
+            "type": "string"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "registration_digest": {
+            "title": "Registration Digest",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source_id",
+          "epoch",
+          "session_id",
+          "sequence",
+          "envelope_hash",
+          "registration_digest",
+          "decision",
+          "accounting_eligible",
+          "execution_enabled"
+        ],
+        "title": "ObservationInvestigationReceipt",
+        "type": "object"
+      },
+      "ObservationPolicyChange": {
+        "additionalProperties": false,
+        "properties": {
+          "freshness_seconds": {
+            "maximum": 3600.0,
+            "minimum": 1.0,
+            "title": "Freshness Seconds",
+            "type": "integer"
+          },
+          "hold": {
+            "title": "Hold",
+            "type": "boolean"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "retention_days": {
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Retention Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "freshness_seconds",
+          "retention_days",
+          "hold",
+          "reason"
+        ],
+        "title": "ObservationPolicyChange",
+        "type": "object"
+      },
+      "ObservationPolicyView": {
+        "additionalProperties": false,
+        "properties": {
+          "freshness_seconds": {
+            "title": "Freshness Seconds",
+            "type": "integer"
+          },
+          "hold": {
+            "title": "Hold",
+            "type": "boolean"
+          },
+          "retention_days": {
+            "title": "Retention Days",
+            "type": "integer"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision",
+          "freshness_seconds",
+          "retention_days",
+          "hold"
+        ],
+        "title": "ObservationPolicyView",
+        "type": "object"
+      },
+      "ObservationRawExport": {
+        "additionalProperties": false,
+        "properties": {
+          "envelope": {
+            "$ref": "#/components/schemas/ObservationEnvelope"
+          },
+          "raw": {
+            "additionalProperties": true,
+            "title": "Raw",
+            "type": "object"
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/ObservationReceipt"
+          },
+          "registration": {
+            "additionalProperties": true,
+            "title": "Registration",
+            "type": "object"
+          },
+          "wire_preserved": {
+            "const": false,
+            "title": "Wire Preserved",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "registration",
+          "envelope",
+          "raw",
+          "receipt",
+          "wire_preserved"
+        ],
+        "title": "ObservationRawExport",
         "type": "object"
       },
       "ObservationReceipt": {
@@ -5495,6 +6283,140 @@
           "reason"
         ],
         "title": "ObservationRegisterSource",
+        "type": "object"
+      },
+      "ObservationRetain": {
+        "additionalProperties": false,
+        "properties": {
+          "envelope": {
+            "$ref": "#/components/schemas/ObservationEnvelope"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "envelope",
+          "reason"
+        ],
+        "title": "ObservationRetain",
+        "type": "object"
+      },
+      "ObservationRetainedExport": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "envelope": {
+            "$ref": "#/components/schemas/ObservationEnvelope"
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/ObservationInvestigationReceipt"
+          },
+          "registration": {
+            "additionalProperties": true,
+            "title": "Registration",
+            "type": "object"
+          },
+          "retained_at": {
+            "format": "date-time",
+            "title": "Retained At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "registration",
+          "envelope",
+          "receipt",
+          "retained_at",
+          "actor_id"
+        ],
+        "title": "ObservationRetainedExport",
+        "type": "object"
+      },
+      "ObservationRetentionPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "delete_allowed": {
+            "const": false,
+            "title": "Delete Allowed",
+            "type": "boolean"
+          },
+          "evaluated_at": {
+            "format": "date-time",
+            "title": "Evaluated At",
+            "type": "string"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/ObservationPolicyView"
+          },
+          "policy_candidate": {
+            "title": "Policy Candidate",
+            "type": "boolean"
+          },
+          "retain_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retain Until"
+          },
+          "retained_bytes": {
+            "title": "Retained Bytes",
+            "type": "integer"
+          },
+          "retention_elapsed": {
+            "title": "Retention Elapsed",
+            "type": "boolean"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "policy",
+          "evaluated_at",
+          "retain_until",
+          "retention_elapsed",
+          "policy_candidate",
+          "delete_allowed",
+          "blockers",
+          "retained_bytes",
+          "accounting_eligible",
+          "execution_enabled"
+        ],
+        "title": "ObservationRetentionPlan",
         "type": "object"
       },
       "ObservationRevokeSource": {
@@ -14213,6 +15135,208 @@
         "summary": "Session"
       }
     },
+    "/api/v1/observation-sessions/{sid}/batches/{sequence}": {
+      "get": {
+        "operationId": "raw_api_v1_observation_sessions__sid__batches__sequence__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sequence",
+            "required": true,
+            "schema": {
+              "maximum": 10000,
+              "minimum": 1,
+              "title": "Sequence",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationRawExport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Raw"
+      }
+    },
+    "/api/v1/observation-sessions/{sid}/bindings": {
+      "get": {
+        "operationId": "bindings_api_v1_observation_sessions__sid__bindings_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": "00000000-0000-0000-0000-000000000000",
+              "format": "uuid",
+              "title": "After",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationBindingPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Bindings"
+      }
+    },
+    "/api/v1/observation-sessions/{sid}/decision": {
+      "get": {
+        "operationId": "current_api_v1_observation_sessions__sid__decision_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationCurrentDecision"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Current"
+      }
+    },
     "/api/v1/observation-sessions/{sid}/receipts/{sequence}": {
       "get": {
         "operationId": "receipt_api_v1_observation_sessions__sid__receipts__sequence__get",
@@ -14364,6 +15488,562 @@
           }
         },
         "summary": "Register"
+      }
+    },
+    "/api/v1/observation-sources/{source_id}/bindings": {
+      "post": {
+        "operationId": "bind_api_v1_observation_sources__source_id__bindings_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObservationBindingCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationBindingCreated"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Bind"
+      }
+    },
+    "/api/v1/observation-sources/{source_id}/bindings/{ident}/events": {
+      "get": {
+        "operationId": "events_api_v1_observation_sources__source_id__bindings__ident__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ident",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ident",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationContextEvents"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Events"
+      }
+    },
+    "/api/v1/observation-sources/{source_id}/bindings:revoke": {
+      "post": {
+        "operationId": "unbind_api_v1_observation_sources__source_id__bindings_revoke_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObservationBindingRevoke"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationBindingRevoked"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unbind"
+      }
+    },
+    "/api/v1/observation-sources/{source_id}/policy": {
+      "put": {
+        "operationId": "policy_api_v1_observation_sources__source_id__policy_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObservationPolicyChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationPolicyView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Policy"
+      }
+    },
+    "/api/v1/observation-sources/{source_id}/retained": {
+      "post": {
+        "operationId": "retain_api_v1_observation_sources__source_id__retained_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObservationRetain"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationInvestigationReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retain"
+      }
+    },
+    "/api/v1/observation-sources/{source_id}/retained/{ident}": {
+      "get": {
+        "operationId": "retained_api_v1_observation_sources__source_id__retained__ident__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ident",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ident",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationRetainedExport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retained"
+      }
+    },
+    "/api/v1/observation-sources/{source_id}/retention-plan": {
+      "get": {
+        "operationId": "plan_api_v1_observation_sources__source_id__retention_plan_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationRetentionPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Plan"
       }
     },
     "/api/v1/observation-sources/{source_id}:revoke": {

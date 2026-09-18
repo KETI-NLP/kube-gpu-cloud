@@ -1,4 +1,28 @@
-# v0.58 현재 상태 — 관측 원본·session·중앙 ACK·내구 outbox
+# v0.59 현재 상태 — 관측 현재 판정·실행 문맥·조사 보존
+
+검증: 관련 고유323시험 통과(신규41), 전체2,052개 수집. ruff/format373파일·mypy236소스·6wheel283자료·기존35migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행은 아니다.
+
+2026-09-19 KST, 기반 `9dfa405`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약/API·CLI](observation-review-contract.md) → [검증 JSON](../evidence/observation-review-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+C-OBS-03a를 구현했다. source 현재 등록/철회·session Conflict/Gap·수신 후 경과 시간을 현재 조회에서 판정한다. 중앙 execution_objects의 Pod UID·cluster/namespace·rank/attempt와 서명 projection을 연결하고 관리자/agent/attempt 상태가 바뀌면 current state를 다시 계산한다. Synchronize는 RecoveredUnproven으로 보존하며 실제 node currentness/event freshness와 allocation/runtime generation은 Unknown/null이다. 전체적으로 실행·반환·과금 권한을 부여하지 않는다.
+
+관리자 원문 export, 철회/회전된 등록의 독립 RetainedUntrusted 경로, source별 보존기간/hold·revision/감사/멱등, retention plan과 Python/CLI 명령을 추가했다. 늦은 서명 자료는 별도 immutable 저장소에만 보존하며 live session/head를 전진시키지 않는다. 현재 project/tenant 권한·관리자 권한을 매번 검사한다. schema036은4개 테이블을 추가하고001..035 및 기존 receipt를 보존한다.
+
+**원문 삭제는 비활성화다.** 기존 v0.58 수집기는 중앙 receipt/raw 소실을 rollback으로 격리하므로 archive/tombstone 계약 없이 GC를 켜지 않는다. hold·보존기한·미완결 구간을 조회하고 정책상 후보 여부와 `delete_allowed=false`를 구분한다. 기존 immutable trigger를 유지한다. 실제 v2 allocation identity를 관측 횟수에서 만들지 않으며 별도 authority 검증 후 연결한다.
+
+개발 호스트의 임시 PostgreSQL·모의 Kubernetes 실행 객체·실제 loopback HTTP/별도 CLI 프로세스에서 검증했다. 최종 시험 수·초기 헤더 누락 시험 수정·패키징 결과는 증거 JSON을 따른다. 원본 `.local/serving-v059`, wheel `.local/wheels-v059`. 이번 클러스터 접속/설치/GPU 실행0, 과거DB23개는 시작/migrate하지 않고 모두 정지 상태를 확인했다. Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`는 그대로다. 실제 node NRI/authority·물리 반환 수용으로 해석하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **C-OBS-03b archive·삭제 기록·수집기 호환성**: ArchiveIntent/ArchiveVerified/RawPurged와 immutable receipt/원문 위치를 분리한다. archive 쓰기 응답 유실·DB restore·구형 outbox receipt 재조회·로컬 snapshot rollback, hold와 purge 경합 및 현재 권한/Credit 불변을 먼저 검증한다. 호환성이 없거나 보관 검증이 불명확하면 삭제하지 않는다. [구현 계약 마지막 절](observation-review-contract.md)을 따른다.
+2. **실제 authority/v2 연결·독립 recovery**: 승인된 allocation identity/runtime generation·node boot의 독립 근거가 있어야 v2 효과를 발행한다. arbitrary authority raw는 지원 검증기가 없어 미수용이다. journal 소실·node 전원/network partition·독립 fence/물리 반환·terminal 로그 내구 보존은 계속 남는다.
+3. **실제 추론·운영**: GPU 추론/OIDC/HA·운영 ETA 수용은 남아 있다. 실제 모델 실행 전 image filesystem 공간을 다시 측정한다.
+
+사용자가 큰 구현→시험 묶음의 자율 진행을 요청했다. 이미 승인된 범위를 반복 질문하지 않는다. 새로운 node runtime/authority 설치 범위는 이번에 추가하지 않았다.
+
+---
+
+# v0.58 이력 — 관측 원본·session·중앙 ACK·내구 outbox
 
 2026-09-19 KST, 기반 `f6cc091`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [구현 계약](observation-retention-contract.md) → [검증 JSON](../evidence/observation-retention-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

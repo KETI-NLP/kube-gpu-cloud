@@ -1,5 +1,7 @@
 # 서명 관측 원본·세션·중앙 receipt·내구 outbox — v0.58
 
+v0.59 후속: [현재 판정·실행 문맥·독립 조사 보존](observation-review-contract.md)을 추가했다. 아래 C-OBS-03 미구현 표기는 v0.58 당시 이력이다. 실제 원문 삭제·authority raw/할당 identity 연결은 계속 후속이며 기존 ACK/outbox 계약은 유지한다.
+
 검증 결과: 관련 고유299시험 통과(신규44), 전체2,011개 수집. 기존 OpenAPI path/schema 정의와 고정45파일을 보존했다. [검증 JSON](../evidence/observation-retention-2026-09-19.json)에 재검증·패키징·초기 실패 이력을 기록한다.
 
 2026-09-19 KST, 기반 `f6cc091`. [M-04 설계](observation-ingest-contract.md)의 C-OBS-01/02를 구현한다. **실제 node authority/NRI 배포·물리 반환·회계 승인 기능은 아니다.** 기존 NRI socket/codec, v1/v2 allocation 모델, 고정45파일은 유지한다. 이번에는 테스트 클러스터/GPU/기존23DB를 변경하지 않고 임시 PostgreSQL과 모의 NRI peer·실제 loopback HTTP로 검증한다.
