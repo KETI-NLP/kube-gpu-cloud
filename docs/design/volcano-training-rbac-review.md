@@ -1,5 +1,7 @@
 # Volcano 학습 추가 RBAC 검토 — v0.50
 
+v0.52 후속: [전용 bootstrap15개 검토](volcano-agent-live-review.md) 및 [실제 권한/GPU 수용](volcano-agent-live-validation.md)을 추가했다. 실제 token으로27SSAR/4HTTP를 통과했다. 권한 전용·성공 GPU scope는 모두 삭제/token401, 첫 미배치 실패 scope는 증거와 권한을 보존한다. 아래 v0.50/51 기록은 당시 적용 상태다.
+
 v0.51 후속: [임시 CPU scope](volcano-training-cpu-validation.md)의 실제 namespace/Queue UID를 사용해 위 생성물4개의 이름404·서버 dry-run을 통과했다. 적용0·agent SA 생성0이므로 실제 agent 권한 수용은 아니다. 기존 운영 DDP namespace는404이며 bootstrap부터 재검토해야 한다. 아래는 v0.50 당시 이력이다.
 
 2026-09-18. [실험용 학습 제어](volcano-training-control-contract.md)의 추가 권한 생성 계약이다. **이번에는 생성기/로컬 시험만 완료했으며 클러스터 적용·server-side dry-run은 하지 않았다.** 기존 Volcano1.15.2/LWS0.10.0 controller 설치를 반복하지 않는다.

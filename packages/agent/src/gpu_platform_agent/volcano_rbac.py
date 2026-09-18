@@ -4,11 +4,20 @@ import argparse
 import json
 from pathlib import Path
 
+from gpu_platform_agent.training_volcano import check
+from gpu_platform_agent.training_volcano import name as validate_name
 from gpu_platform_agent.volcano_jobs import VolcanoConfig
 
 
 def render(config: VolcanoConfig):
-    namespace = config["namespace"]
+    return render_scope(config["namespace"], config.queue.name)
+
+
+def render_scope(namespace: str, queue: str):
+    """Render before namespace/Queue creation without inventing their UIDs."""
+    validate_name(namespace)
+    validate_name(queue)
+    check(namespace.startswith("gpu-platform-dev-p-"), "dedicated development namespace required")
     name = "gpu-platform-volcano-" + namespace
     subject = {"kind": "ServiceAccount", "name": "agent-execution", "namespace": namespace}
     common = {"apiVersion": "rbac.authorization.k8s.io/v1"}
@@ -48,7 +57,7 @@ def render(config: VolcanoConfig):
                     {
                         "apiGroups": ["scheduling.volcano.sh"],
                         "resources": ["queues"],
-                        "resourceNames": [config.queue.name],
+                        "resourceNames": [queue],
                         "verbs": ["get"],
                     },
                 ],

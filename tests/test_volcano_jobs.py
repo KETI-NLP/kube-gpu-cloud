@@ -119,6 +119,36 @@ def posts(api, suffix):
     return [c for c in api.calls if c[0] == "POST" and c[1].endswith(suffix)]
 
 
+def test_kubernetes_job_tracking_finalizer_allows_both_ranks(volcano):
+    directory, _, _, _, api, backend = volcano
+    original = api.request
+
+    def request(method, path, body=None, *, patch=False):
+        result = original(method, path, body, patch=patch)
+        if method == "GET" and "/pods?" in path:
+            for pod in result["items"]:
+                pod["metadata"]["finalizers"].insert(0, "batch.kubernetes.io/job-tracking")
+        return result
+
+    api.request = request
+    with CpuJournal(directory, backend, clock=lambda: volcano[3][0]) as journal:
+        start(volcano, journal, str(uuid4()))
+        assert len(posts(api, "/jobs")) == 2
+
+
+@pytest.mark.parametrize(
+    "bad", [[], ["untrusted.example/finalizer"], ["gpu-platform.dev/terminal-evidence"] * 2]
+)
+def test_unexpected_or_missing_evidence_finalizer_still_rejected(volcano, bad):
+    directory, _, _, now, api, backend = volcano
+    with CpuJournal(directory, backend, clock=lambda: now[0]) as journal:
+        start(volcano, journal, uuid4())
+        api.apis[0].pods[0]["metadata"]["finalizers"] = bad
+        with pytest.raises(ProtocolError, match="finalizers changed"):
+            journal.refresh()
+        assert not saved(journal)["release_verified"]
+
+
 @pytest.mark.parametrize("outcome", ["Succeeded", "Failed", "Cancelled"])
 def test_api_worker_credit_all_rank_and_cleanup(h, volcano, submit, outcome):
     from test_credit_execution import balance, hold, setup
@@ -327,6 +357,29 @@ def test_scope_inventory_tracks_podgroup_orphan(volcano):
             i["kind"] == "PodGroup" and i["reason"] == "UIDConflict" for i in report["issues"]
         )
         assert report["quarantined"]
+
+
+@pytest.mark.parametrize("type_meta", [{}, {"kind": "Pod"}, {"apiVersion": "other/v1"}])
+def test_service_list_type_metadata(volcano, type_meta):
+    directory, _, _, now, api, backend = volcano
+    original = api.request
+
+    def request(method, path, body=None, *, patch=False):
+        result = original(method, path, body, patch=patch)
+        if method == "GET" and "/services?" in path:
+            for service in result["items"]:
+                service.pop("apiVersion", None)
+                service.pop("kind", None)
+                service.update(type_meta)
+        return result
+
+    api.request = request
+    with CpuJournal(directory, backend, clock=lambda: now[0], inventory=True) as journal:
+        assert not journal.inventory()["issues"]
+        start(volcano, journal, uuid4())
+        report = journal.inventory()
+        assert report["quarantined"] is bool(type_meta)
+        assert bool(report["issues"]) is bool(type_meta)
 
 
 def test_config_rebinding_queue_rejected(volcano):

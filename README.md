@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.52: [Volcano 학습 agent·실제2GPU 수용](docs/design/volcano-agent-live-validation.md)을 추가했다. 전용 SA 권한·정상 학습·실행 중 취소와 Credit 정산을 검증하고 실제 관측 호환성 오류2개를 수정했다. 최초 미배치 취소 실패는 증거/hold를 보존하며 복구 티켓으로 남긴다.
+
 v0.51: [Volcano 학습 rank Job CPU 수용](docs/design/volcano-training-cpu-validation.md)을 실제 두 노드에서 통과했다. gang 대기·해제·양 rank 완료·대기 취소·rank 손실과 UID 정리를 검증했다. 추가 RBAC4개는 서버 dry-run만 수행했다. 실제 GPU 학습/agent 연결은 후속이다.
 
 v0.50: [Volcano 멀티노드 학습 제어](docs/design/volcano-training-control-contract.md)를 기존 API/CLI·worker·권한·quota/Credit에 연결했다. 명시 smoke profile·PodGroup UID 복구/취소·전체 rank 종료 확인을 로컬에서 검증하며, 실제 클러스터 gang 학습은 후속 수용 단계다.

@@ -1,4 +1,8 @@
-# 전체 개발·테스트 진행 현황 — v0.50
+# 전체 개발·테스트 진행 현황 — v0.52
+
+## v0.52 현재 판정
+
+T-VOL-03b의 bootstrap15개·실제 SA27개 권한 검사/4HTTP 및 T-VOL-03c 정상/실행 중 취소를 [실제2GPU 경로](volcano-agent-live-validation.md)에서 통과했다. 양 rank 수치1.75, 정상11,000+취소10,000GPU-ms/μC, 성공DB 잔여979,000μC·예약0이다. native Job finalizer·core ServiceList TypeMeta 호환성을 수정했다. 첫 미배치 실패의 Held/GPU2·Unknown hold180,000μC와 자원을 보존하므로 미배치 취소 복구와 장애/restore까지 완료된 것으로 표시하지 않는다. 기존18+신규2 DB는 정지다. [증거 JSON](../evidence/volcano-agent-live-2026-09-19.json).
 
 ## v0.51 현재 판정
 

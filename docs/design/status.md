@@ -1,4 +1,34 @@
-# 현재 상태 — v0.51 Volcano 학습 CPU 실제 수용
+# 현재 상태 — v0.52 Volcano 학습 agent·실제 GPU 수용
+
+2026-09-19 KST. 기반 d6b20b5, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [실제 수용/미해결 사건](volcano-agent-live-validation.md) → [검토·재현 절차](volcano-agent-live-review.md) → [검증 JSON](../evidence/volcano-agent-live-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+## 이번 구현·검증
+
+전용 namespace·Queue·SA와 기존 DDP+Volcano RBAC를15개 bootstrap으로 구성하는 plan/설치/권한/UID정리 도구를 만들었다. 실제 SA27SSAR·4HTTP로 범위를 확인했다. workstation1/TITAN RTX·spark-6bd6/GB10 두 노드에서 실제 API/CLI·worker·agent 정상 DDP(weights1.75)와 실행 중 취소를 통과했다. 정상11,000+취소10,000GPU-ms/μC, 성공 DB 잔여979,000μC·hold/예약0이다. 미배치 시작창 만료1건은0사용량으로 반환했고 실행 중 취소 증거와 분리했다.
+
+Job tracking finalizer가 추가된 Pod의 관측 거절과 core ServiceList의 타입 정보 생략에 따른 잘못된 격리를 수정했다. UID/owner/spec/security 및 evidence finalizer 누락 검증은 유지한다. 기존 격리는 issues0 재검사/검토 기록 뒤 해제했으며 새 idempotency key로 취소를 재시도했다. grant/deadline을 연장하지 않았다.
+
+전체1,815개는 수집 수다. 관련 고유276시험(확대275개와 최신 scope39개의 중복38개 제외)·ruff/format331파일·제품 mypy218소스/새 script2개·6wheel/261자료·고정45파일을 통과했다. 신규 시험46개다. OpenAPI/migration/의존성 변경0. 원본 `.local/serving-v052`, 패키지 `.local/wheels-v052`에 있다. 원격 CI 결과는 아니다.
+
+## 정리와 남은 실제 사건 — 반드시 보존
+
+권한 전용 tag5219a012ab와 성공 GPU tag5219c012ab scope의 bootstrap30개는404·SA401/파일삭제, 성공 Job/Pod/Service/PodGroup도0이다. 기존 controller4개 UID/Available1을 유지했다. 기존18+신규2 PostgreSQL DB20개는 정지다. 개발 호스트와 실행 클러스터를 구분하며 workstation2는 사용하지 않았다. 새 NRI/controller 설치·모델 다운로드·캐시 삭제는 없다. 추론 디스크는 재측정하지 않았다.
+
+**최초 실패 tag5219b012ab scope는 삭제하지 않았다.** namespace `gpu-platform-dev-p-voltrain-5219b012ab`, workload `2beaf7a0-a7c5-43bc-a623-a95dbcd0bffa`, attempt `258b2fc4-d92e-4aae-ab17-64c3ccb6995a`. 중앙 phase Stopping/release Held, reservation Held/GPU2, Credit hold Unknown/180,000μC·ledger0. rank0 Job1·미배치 삭제대기 Pod1·Service1·PodGroup1와 bootstrap15개를 보존한다. `.local/serving-v052/gpu/{agent,postgres,scope.json,failure-central.json,failure-objects.json}`을 먼저 읽는다. 해당 DB는 이번 턴 생성분이며 조사 SELECT 후 정지했다. 최초 실패 SA token은15분 만료한다. 다음 조사는 기존 operator credential로 UID를 재확인하고 필요한 경우 동일 SA에 새 단기 token을 발급한다. finalizer·hold 강제 제거/환급을 하지 않는다.
+
+과거 Unknown workload `be7a9e87-a61e-49ae-a622-d96917cd53a2` / attempt `4148fac1-7f80-4ace-90aa-ef34338e09a3`는 별도 사건으로 변경하지 않았다.
+
+## 다음 큰 구현 묶음
+
+1. **T-VOL-04 미배치 취소 복구**: 위 실제 사건부터 해결한다. 미실행/반환 증거·scheduler binding 경합·UID·삭제/finalizer·생성 결과 유실 계약을 고정하고, 검증 가능한 전체 rank 증거로만 hold/예약을1회 반환한다. 부족하면 Unknown을 유지한다. 단일 Job/legacy DDP proof로 우회하지 않는다. 수용 후 잔여15+4개 자원과 접근 자격을 정리한다.
+2. **T-VOL-03d/02 확장**: 실제 rank0/rank1 장애·agent/worker 재시작·POST 응답 유실·group UID 복구, checkpoint/report/restore·독립 group 복구를 연결한다. 정상/취소 외 수용을 이번 결과로 대체하지 않는다.
+3. **C-OBS/추론·운영**: source/session/서명/receipt·durable ACK, 실제 GPU 추론/authority/fence/release, OIDC/HA/보고·ETA. 추론 공간의 최신 관측은 v0.47 부족 상태다.
+
+사용자는 큰 구현→시험 묶음의 자율 진행을 요청했다. 기존 승인 범위를 반복 질문하지 않는다. 이번 검토된 실행은 고정GPU2·attempt60초·내부 예산이었으며 새 host 배포 권한으로 확장하지 않는다.
+
+---
+
+# v0.51 이력 — Volcano 학습 CPU 실제 수용
 
 2026-09-19 KST. 기반 a9e21f4, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [CPU 수용·다음 티켓](volcano-training-cpu-validation.md) → [실측 JSON](../evidence/volcano-training-cpu-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

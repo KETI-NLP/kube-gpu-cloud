@@ -25,7 +25,12 @@ def inspect_scope(backend, states):
     jobs = list_objects(backend.api, f"/apis/batch/v1/namespaces/{namespace}/jobs")
     pods = list_objects(backend.api, f"/api/v1/namespaces/{namespace}/pods")
     services = (
-        list_objects(backend.api, f"/api/v1/namespaces/{namespace}/services")
+        [
+            # Core typed-list items omit TypeMeta. Derive missing fields from
+            # this exact endpoint; explicit conflicting fields still fail validation.
+            {"apiVersion": "v1", "kind": "Service", **obj}
+            for obj in list_objects(backend.api, f"/api/v1/namespaces/{namespace}/services")
+        ]
         if hasattr(backend, "ranks")
         else []
     )

@@ -1,5 +1,7 @@
 # v0.50 Volcano 학습 API·worker·내구 제어 계약
 
+v0.52 추가: [실제 agent·2GPU 정상/취소 수용](volcano-agent-live-validation.md)을 통과했고 native Job tracking finalizer와 core ServiceList 타입 생략에 대한 검증을 수정했다. 최초 미배치 취소는 여전히 terminal/반환 증거 미충족으로 보존한다. 아래 v0.50의 실제 미수용 문구는 당시 이력이다.
+
 2026-09-18 / T-VOL-02. [compiler](training-volcano-compiler-contract.md)를 중앙 승인/agent 실행에 연결한 **실험용 smoke profile의 로컬 구현**이다. 실제 클러스터 설치·GPU 실행·Volcano gang 학습 수용은 이번에 수행하지 않았다. 기존 Job 기반 DDP v1~v5를 자동 전환하지 않는다.
 
 ## 사용자 API·CLI와 데이터

@@ -70,8 +70,19 @@ class RankAPI:
                 if not any(o.get("uid") == self.job_uid for o in owners):
                     continue
                 metadata = copy.deepcopy(expected["spec"]["template"]["metadata"])
-                if self.cleaning:
-                    metadata.pop("finalizers", None)
+                required_finalizers = set(metadata.pop("finalizers", []))
+                finalizers = meta.get("finalizers", [])
+                # The native Job controller adds/removes its tracking finalizer.
+                # Finalizers are an unordered set, separate from immutable identity.
+                check(
+                    isinstance(finalizers, list)
+                    and all(isinstance(f, str) for f in finalizers)
+                    and len(set(finalizers)) == len(finalizers)
+                    and set(finalizers)
+                    <= required_finalizers | {"batch.kubernetes.io/job-tracking"}
+                    and (self.cleaning or required_finalizers <= set(finalizers)),
+                    "Pod evidence finalizers changed",
+                )
                 check(
                     len(owners) == 1
                     and owners[0].get("apiVersion") == "batch/v1"
