@@ -71,3 +71,6 @@ cursor는 32바이트 난수이며 서버 내부에 `(만료, binding hash, upst
 | R-07b4-b2-l 다음 구현 | 별도 log profile/version·migration/API/감사·pods/log 전용 신원, Pod UID/고정 container·chunk 검증 | observer의 로그 권한 자동 확대 금지. [로그 설계](stream-follow-contract.md) 준수 |
 
 운영 endpoint/CA·OIDC·HA/전역 연결 quota·자동 token 갱신·범용 informer·일반 학습/멀티노드 추론은 별도 gate다. 이번 결과를 전체 GPU 플랫폼 완료율로 환산하지 않는다.
+
+
+v0.36 후속 상태: 명시 로그 권한과 별도 전송을 [Pod 로그 계약](pod-log-contract.md)으로 구현했다. 기존 watch/follow의 요약 권한·전송 계약은 유지한다.

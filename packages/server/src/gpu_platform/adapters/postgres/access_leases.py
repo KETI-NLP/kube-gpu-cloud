@@ -84,6 +84,8 @@ class AccessLeases:
     def event(self, row, actor: Actor, kind, reason):
         body = {
             "state": row["state"],
+            "profile": row["profile"],
+            "profile_version": row["profile_version"],
             "revocation_generation": row["revocation_generation"],
             "expires_at": row["expires_at"].isoformat(),
             "approved_by": str(row["approved_by"]) if row["approved_by"] else None,

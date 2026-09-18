@@ -432,3 +432,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-07/14/15/46, UR-02 | 새 두 CPU 작업 Final 정산·접근 전후 원장 불변·전용 자원/SA 정리; 실패 시험은 별도 보존 | GPU 물리 소비 상한·독립 deadline·일반 실행/추론 |
 
 다음 구현은 R-07b4-b2-l 명시 로그 권한/전송/부정·장애 검증 묶음이다. 원본268행·11hash와 과거 미확정 회계를 보존한다.
+
+
+## v0.36 — 명시 로그 권한·API/CLI·실제 CPU 수용
+
+| 요구/티켓 | 구현·검증 | 남은 범위 |
+|---|---|---|
+| UR-01, AC-03/04, R-07b4-b2-l | [로그 계약](pod-log-contract.md), [실측 증거](../evidence/pod-logs-2026-09-18.json): 신규 불변 profile·전용 logger23권한·UID/controller/containerID·ASCII NDJSON·회수/장애·실제 CPU API/CLI/위임/새 UID 차단 | GPU/DDP 로그 실제 수용, 운영 OIDC/HA/전역 제한 |
+| FR-07/14/15/46, UR-02 | CPU2개 Final 정산·열람 전후 회계 불변·전용20자원/세 SA 정리; 실패3회 별도 중지 보존 | 물리 소비 상한·독립 deadline·범용 실행/추론 |
+
+다음 R-07b4-c는 고정 GPU/DDP rank별 로그/권한/회수/회계 실제 수용이다. 구체적인 검증 기준과 후속 mandatory report/ETA는 [현재 인계](status.md)를 따른다. 원본268행·11hash와 과거 미확정 회계를 보존한다.

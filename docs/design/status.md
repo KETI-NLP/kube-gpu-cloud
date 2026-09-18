@@ -1,25 +1,28 @@
-# 다음 세션 인계 상태 — v0.35 native watch
+# 다음 세션 인계 상태 — v0.36 명시 Pod 로그
 
-2026-09-18. **R-07b4-b2-w native watch 구현과 실제 클러스터 수용을 완료했다.** 기반 `3505bf7`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자의 연속 구현/검증 지시와 결제 없는 내부 Credit 설계를 유지한다.
+2026-09-18. **R-07b4-b2-l 구현과 실제 CPU 로그 수용을 완료했다.** 기반 `19ac76b`, repo `/home/san/backup/gpu_platform/platform`, main. 이번 commit은 `git log -1`로 확인한다. 사용자의 연속 구현/검증 지시와 결제 없는 내부 Credit 설계를 유지한다.
 
 ## 재개 위치와 현재 경계
 
-[진척](development-progress.md) → [native watch 계약](native-watch-contract.md) → [stream/로그 후속 계약](stream-follow-contract.md) → [gateway](kubernetes-gateway-contract.md) → [검증 기록](development-evidence.md)을 읽는다. 원본 README→09→08→07→06→05→10/A 프롬프트·11hash·268요구는 보존한다.
+[진척](development-progress.md) → [Pod 로그 계약](pod-log-contract.md) → [native watch](native-watch-contract.md) → [gateway](kubernetes-gateway-contract.md) → [검증 기록](development-evidence.md)을 읽는다. 원본 README→09→08→07→06→05→10/A 프롬프트·11hash·268요구는 보존한다.
 
-- opt-in `reader_provider.contract=restricted-watch-v2`, 별도 access-watcher SA·23개 SSAR 검증. v1 구성은 get/list와 기존19개 검증을 유지한다. 설정 변경에는 provider verify/activate·세션 provision이 필요하다.
-- 기존 Kubernetes collection GET에 실제 watch를 연결했다. 승인 lease/세대·attempt·scope UID/controller·resource에 묶인 opaque RV; cursor process4096/TTL60초, 소실/불일치/재시작410·새 list. ADDED/MODIFIED/DELETED/BOOKMARK와 제한 요약만 전달한다.
-- 최대30초·0.5초 재인가/0.75초 검사·2.5초 준비/0.25초 send·64KiB 프레임/512KiB 연결. upstream2MiB line/8MiB·4096event. follow와 lease2/process8 연결 및 동기4/queue0을 공유한다.
-- capability `kubernetes_watch=experimental-scoped-native-v2`는 구성 시에만 켜진다. sampled follow는 별도 API다. `pod_logs=false`, broad `cluster_access=false`; OIDC/운영 gateway/HA·일반 informer는 미완료다. 로그 권한 자동 확대 없음.
+- 새 로그 접근은 신규 lease의 명시 profile·운영자 승인과 별도 log_provider의 검증/활성화를 요구한다. 기존 observer의 로그 권한은403이다. schema027은 기존 profile/version 변경을 금지한다.
+- 전용 access-logger/restricted-log-v1은 reader/watcher와 ID·SA UID·token hash를 분리한다. pods get/list/log와 고정 namespace get만 허용하는23 SSAR/SSR 계약이다. 현재 reader 세션도 필요하다.
+- 고정 CPU→cpu, GPU/DDP→gpu container; Pod UID/Job controller/containerID·restartCount0·Never를 읽기 전후/각 공개 직전 확인한다. 이름 기반 upstream 호출의 bytes는 확인 전 공개하지 않는다. 이름 재사용에 대한 Kubernetes 원자 UID precondition을 주장하지 않는다.
+- 최대30초·tail100(최대1000)·64KiB frame/256KiB raw 및 wire·준비2.5초·검사0.75초·idle0.5초·send0.25초. follow/watch와 lease2/process8·sync4/queue0을 공유한다. API/CLI는 ASCII NDJSON이며 자동 재연결/보관을 하지 않는다.
+- capability pod_logs는 구성 시 experimental-explicit-uid-json-v1, 미구성은false. broad cluster_access는false이며 운영 OIDC/HA·범용 학습/추론은 아직 미완료다.
 
 ## 이번 검증과 보존
 
-실제 두 CPU 작업이 Finished/Succeeded/ReleaseVerified/Final로 정산됐다. 최종 실행 차감43,000μC·잔액357,000μC·hold/열린 interval0이다. 전용 access-watcher의23개 권한 검사, list→실제 변경 이벤트·cursor 재연결·타 lease cursor410·실제 kubectl·연결 중 회수0.373초(개발 수용2초 이내)·API 재시작 후410/새 list·기존 UID DELETED/같은 이름 새 UID 제외·접근 전후 회계 불변을 통과했다. 전용15자원 및 Job/Pod/교체 Job 잔여0, 두 SA token401·임시 DB/토큰/키 삭제를 확인했다. 최종 CPU2개/suspended Job1개/GPU0·클러스터 설치0이다.
+명시 신규 workload/project-log-reader@1·불변 profile·schema027, 별도 access-logger/23권한 검증·활성화/회수, Pod UID/controller/containerID 재검사, bounded NDJSON API/Python client/CLI·감사 기록을 구현했다. observer403·타인404·명시 project 위임·같은 이름 새 UID404를 실제 클러스터에서 확인했다. 실행 중 로그를 받은 후 접근 회수로 연결이 0.086초에 종료됐다(개발 gate2초, 운영 SLO 아님).
 
-관련 회귀207개가405.38초에 통과했고, 최종 native watch38개가88.25초에 통과했다. provider/import 경계26개도 통과했다. 이 실행들은 중복을 포함하며 전체899개는 수집만 확인했다(전체 suite 재실행 아님). ruff240파일·mypy167source(CI 범위)·OpenAPI 불변·6wheel/193 Python·SQL 소스 일치·schema026·고정40파일·원본11hash/268요구를 유지했다.15개 보존 DB는 시작/migrate하지 않고 중지 상태만 확인했다.
+최종 새 CPU 작업2개가 Finished/Succeeded/ReleaseVerified/Final로 정산됐고43,000μC 차감·357,000μC 잔액·hold/열린 interval0이다. 로그 열람 전후 회계가 같고 승인된 로그 요청 감사4건을 확인했다. 전용20자원·Job/Pod·scheduling-gated 교체 Pod 잔여0, 세 SA token401·토큰/키/성공 DB 삭제를 확인했다. 이번 전체4회 실제 시험은 CPU8개·교체 Pod1개/GPU0·클러스터 설치0이다. 각 시험의 Credit 잔액은 합산하지 않는다.
 
-첫 실제 실행은 kubectl JSON의 공백을 가정한 검증 오류로 중단됐다. 로컬 TLS/실제 kubectl로 원인을 재현하고 JSON event parsing으로 수정했다. 이 실행의 CPU2개도 Final 정산43,000μC였으며 최종 실행 잔액과 합산하지 않는다. namespace/SA는 정리했고 `.local/watch35/postgres`는 실패 증거로 중지·보존한다. 초기 unit/integration fixture 오류와 build cache/의존성 복구 이력은 검증 JSON에 기록했다.
+관련 회귀174개(345.79초), 기존 reader/watch/follow/gateway 호환174개(315.74초), 수정 후 로그47개(93.74초), 최종 TLS/형식19개(2.81초)를 통과했다. 실행 간 중복이 있으며 전체948개는 수집만 확인했다. ruff248파일·mypy171소스(CI 범위)·OpenAPI snapshot·6wheel/198 Python·SQL 소스 일치·기존40고정 파일을 검증했다. 기존 API 경로는 그대로이며 새5경로와 두 profile enum만 확장됐다. 원본11hash/268요구는 유지한다.
 
-[검증 JSON](../evidence/native-watch-2026-09-18.json), `.local/watch-v035`, `.local/watch35b`, `.local/wheels-v035`를 따른다. 기존14개 DB와 새 실패 증거 `.local/watch35/postgres`까지15개를 보존한다. 성공 실행 `.local/watch35b/postgres`는 삭제했다. source/test/API267파일 hash를 대조했다. 실행 직전 cluster UID/직접CA·workstation1 UID/Ready/schedulable·여유 자원·고정 image cache를 다시 확인했다. 아래 GPU/다른 node 상세는 과거 이력이며 이번에는 GPU 시험을 하지 않았다. 회수0.373초는 연결 종료 관측이고 운영 SLO가 아니다.
+첫3회 실제 시험은 Kubernetes API의 Accept:text/plain serializer 협상406 때문에 로그를 읽지 못했다. 세 번째 진단으로406과 신원5회 조회0.103초를 분리 측정하고, 요청 Accept를 wildcard로 바꾸되 응답은 text/plain·identity encoding으로 엄격히 검사하도록 수정했다. 로컬 TLS fixture도 이406을 재현한다. 실패 시험들의 CPU2개씩은 각각43,000/44,000/43,000μC Final 정산됐고 자원/세 SA를 정리했다. `.local/logs36/postgres`, `.local/logs36b/postgres`, `.local/logs36c/postgres`는 중지·보존하며 기존15개와 합쳐18개 DB의 pg_ctl exit3을 확인했다. 이전 DB를 열거나 migrate하지 않았다.
+
+[검증 JSON](../evidence/pod-logs-2026-09-18.json), `.local/logs-v036`, `.local/logs36d`, `.local/wheels-v036`를 따른다. 성공 DB는 삭제했다. 새 개발 변경을 검증하려고 기존18개 DB를 재사용하지 않는다. 최종 source/test/API276개 hash를 대조했다. 실행 직전 cluster UID/직접CA·workstation1 UID/Ready/schedulable·여유 자원·고정 image cache를 다시 확인했다. 아래 GPU/다른 node 상세는 과거 이력이며 이번에는 GPU 시험을 하지 않았다.
 
 ## 개발 호스트와 실행 클러스터 — GPU 상세는 v0.21 이력
 
@@ -46,8 +49,8 @@ v0.25의 `.local/inventory-v025/postgres`는schema020/중지 상태다. CPU work
 
 ## 다음 연속 구현 묶음
 
-1. **R-07b4-b2-l Pod logs**: 명시 신규 workload/project-log-reader profile/version·새 migration/API/감사, 별도 최소 pods/log provider 신원부터 구현한다. 기존 observer는403을 유지한다. Pod UID/attempt/고정 container 선택·읽기 전후 UID 확인·chunk 공개 전 재검사·JSON 문자열·30초/64KiB chunk/256KiB total·tail100·회수/DB 장애/느린 소비자 검증을 묶는다.
-2. 실제 시험은 지정 test cluster의 새 전용 namespace/SA·짧은 임시 DB 경로로 수행한다. 기존15개 DB는 재사용/자동 migration/잔액 합산하지 않는다. 관리자 kubeconfig는 bootstrap 메모리에서만 사용한다.
-3. 운영 endpoint/CA·OIDC·HA/전역 연결/cursor 제한·외부 restore anchor·범용 학습/멀티노드 추론·자동 선점·mandatory 보고/ETA·partition/독립 deadline은 별도 gate다.
+1. **R-07b4-c GPU/DDP 로그 수용**: 기존 고정 GPU/DDP 실행 계약을 유지한 채 최신 두 노드/GPU/image 상태를 재확인한다. 새 전용 namespace/SA·임시 DB에서 단일 GPU 및2-rank DDP 로그의 runtime container mapping, rank별 기록 UID와 controller, 본인/타인/명시 project, 실행 중 회수, Credit/시간 불변을 한 여정으로 검증한다. 성공 기준: 허용된 각 rank에서 알려진 marker, 타인/옛 UID403/404, 회수2초 개발 gate, 최종 정산 또는 미확정 보존·전체 자원/SA 정리. 장애는 증거 없이 정상 종료/환급으로 바꾸지 않는다.
+2. 이어서 **mandatory report/ETA 정책**을 설계와 현재 코드에 대조한다. 제출 시 보고 계약, 수신 지연/누락의 Healthy/Degraded 전이, ETA unknown과 stale 구분, 재시작·멱등성·권한/시간/Credit 불변의 검증 기준을 확정하고 구현한다. 정확도 미측정 ETA를 완료 예정 시각 보장으로 표시하지 않는다.
+3. 운영 endpoint/CA·OIDC·HA/전역 연결 제한·외부 restore anchor·범용 학습/멀티노드 추론·자동 선점·partition/독립 deadline은 별도 gate다. 관리자 kubeconfig는 bootstrap 메모리에서만 사용하고 새 scope를 매번 만든다.
 
 사용자는 구현→테스트→수정→후속 의존 작업을 묶어 진행하도록 요청했다. 불필요한 단계별 재확인을 반복하지 않는다. 전체 완료율을 시험 수로 환산하지 않는다.

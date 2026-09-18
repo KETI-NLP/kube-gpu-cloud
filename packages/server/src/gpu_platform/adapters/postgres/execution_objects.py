@@ -72,7 +72,7 @@ class ExecutionObjects:
             "SELECT a.id,a.workload_id,w.submitter_id FROM control.attempts a "
             "JOIN control.workloads w ON w.id=a.workload_id "
             "WHERE a.id=%s AND a.tenant_id=%s AND a.project_id=%s AND a.agent_id=%s "
-            "AND (%s='project-observer' OR w.submitter_id=%s)",
+            "AND (%s IN ('project-observer','project-log-reader') OR w.submitter_id=%s)",
             (
                 attempt_id,
                 lease["tenant_id"],
@@ -127,3 +127,16 @@ class ExecutionObjects:
             "items": rows,
             "live_observation": False,
         }
+
+    def log_container(self, lease):
+        runtime = self.c.execute(
+            "SELECT runtime FROM control.agents WHERE id=%s", (lease["agent_id"],)
+        ).fetchone()["runtime"]
+        container = {
+            "kubernetes-cpu-experimental": "cpu",
+            "kubernetes-gpu-experimental": "gpu",
+            "kubernetes-ddp-experimental": "gpu",
+        }.get(runtime)
+        if not container:
+            raise Problem("UnsupportedLogRuntime", 409, "고정 실행 container 증거가 필요합니다.")
+        return container

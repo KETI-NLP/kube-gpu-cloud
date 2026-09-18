@@ -99,6 +99,8 @@ def network(h, c, g):
         cluster_reader=read_cluster_snapshot,
         gateway_tls=gateway,
         watch_factory=getattr(g, "watch_factory", None),
+        log_provider=getattr(g, "log_provider", None),
+        log_factory=getattr(g, "log_factory", None),
     )
     config = uvicorn.Config(
         app,

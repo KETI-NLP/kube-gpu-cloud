@@ -1,6 +1,20 @@
 # 로컬 개발 — 구현·검증 증거
 
-2026-09-18 / v0.35. 기반3505bf7. [native watch 계약](native-watch-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+2026-09-18 / v0.36. 기반19ac76b. [Pod 로그 계약](pod-log-contract.md), [인계](status.md)를 따른다. 이전 버전 기록은 당시 역사이며 테스트 수·과거 잔액을 합산하지 않는다.
+
+## v0.36 명시 Pod 로그 접근
+
+[로그 계약](pod-log-contract.md), [검증 JSON](../evidence/pod-logs-2026-09-18.json).
+
+명시 신규 workload/project-log-reader@1·불변 profile·schema027, 별도 access-logger/23권한 검증·활성화/회수, Pod UID/controller/containerID 재검사, bounded NDJSON API/Python client/CLI·감사 기록을 구현했다. observer403·타인404·명시 project 위임·같은 이름 새 UID404를 실제 클러스터에서 확인했다. 실행 중 로그를 받은 후 접근 회수로 연결이 0.086초에 종료됐다(개발 gate2초, 운영 SLO 아님).
+
+최종 새 CPU 작업2개가 Finished/Succeeded/ReleaseVerified/Final로 정산됐고43,000μC 차감·357,000μC 잔액·hold/열린 interval0이다. 로그 열람 전후 회계가 같고 승인된 로그 요청 감사4건을 확인했다. 전용20자원·Job/Pod·scheduling-gated 교체 Pod 잔여0, 세 SA token401·토큰/키/성공 DB 삭제를 확인했다. 이번 전체4회 실제 시험은 CPU8개·교체 Pod1개/GPU0·클러스터 설치0이다. 각 시험의 Credit 잔액은 합산하지 않는다.
+
+관련 회귀174개(345.79초), 기존 reader/watch/follow/gateway 호환174개(315.74초), 수정 후 로그47개(93.74초), 최종 TLS/형식19개(2.81초)를 통과했다. 실행 간 중복이 있으며 전체948개는 수집만 확인했다. ruff248파일·mypy171소스(CI 범위)·OpenAPI snapshot·6wheel/198 Python·SQL 소스 일치·기존40고정 파일을 검증했다. 기존 API 경로는 그대로이며 새5경로와 두 profile enum만 확장됐다. 원본11hash/268요구는 유지한다.
+
+첫3회 실제 시험은 Kubernetes API의 Accept:text/plain serializer 협상406 때문에 로그를 읽지 못했다. 세 번째 진단으로406과 신원5회 조회0.103초를 분리 측정하고, 요청 Accept를 wildcard로 바꾸되 응답은 text/plain·identity encoding으로 엄격히 검사하도록 수정했다. 로컬 TLS fixture도 이406을 재현한다. 실패 시험들의 CPU2개씩은 각각43,000/44,000/43,000μC Final 정산됐고 자원/세 SA를 정리했다. `.local/logs36/postgres`, `.local/logs36b/postgres`, `.local/logs36c/postgres`는 중지·보존하며 기존15개와 합쳐18개 DB의 pg_ctl exit3을 확인했다. 이전 DB를 열거나 migrate하지 않았다.
+
+원시 기록 `.local/logs-v036`, 성공 실제 실행 `.local/logs36d`, wheel `.local/wheels-v036`; 최종 source/test/API276파일 hash를 대조했다. 최대30초/256KiB·ASCII JSON escaping·현재 승인 재검사·자동 재연결 없음. 일반 container/sidecar·로그 보관/검색·운영 OIDC/HA는 미완료다. GPU/DDP runtime container mapping은 코드에 있지만 이번 실제 로그 검증은 CPU뿐이다.
 
 ## v0.35 native Kubernetes watch
 

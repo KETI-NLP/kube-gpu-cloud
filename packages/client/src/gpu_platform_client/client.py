@@ -584,6 +584,62 @@ class Client:
                     "연속 조회가 완료되지 않았습니다. 권한/상태를 다시 확인하세요.",
                 ) from None
 
+    def log_provider(self):
+        return self.request("GET", "/api/v1/log-provider")
+
+    def change_log_provider(self, action, revision, reason, key):
+        if action not in {"verify", "activate", "revoke"}:
+            raise ValueError("invalid log provider action")
+        return self.request(
+            "POST",
+            "/api/v1/log-provider:" + action,
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+            timeout=60,
+        )
+
+    def pod_logs(self, lease_id, attempt_id, pod_uid, follow=False, tail=100, seconds=30):
+        from uuid import UUID
+
+        from gpu_platform_client.logs import decode
+
+        lease_id, attempt_id, pod_uid = (str(UUID(str(v))) for v in (lease_id, attempt_id, pod_uid))
+        if (
+            type(follow) is not bool
+            or type(tail) is not int
+            or not 1 <= tail <= 1000
+            or type(seconds) is not int
+            or not 1 <= seconds <= 30
+        ):
+            raise ValueError("invalid bounded log options")
+        if self.http.base_url.scheme != "https":
+            raise ValueError("logs require HTTPS")
+        issued = self.issue_cluster_credential(lease_id)
+        try:
+            with self.http.stream(
+                "GET",
+                f"/api/v1/cluster-reader/{lease_id}/attempts/{attempt_id}/pods/{pod_uid}/logs",
+                params={"follow": str(follow).lower(), "tail": tail, "seconds": seconds},
+                headers={
+                    "Authorization": "Bearer " + issued["token"],
+                    "Accept": "application/x-ndjson",
+                    "Accept-Encoding": "identity",
+                },
+                timeout=seconds + 5,
+            ) as response:
+                if response.status_code != 200:
+                    raise ApiError(
+                        response.status_code, "LogRequestRejected", "로그 조회가 거절됐습니다."
+                    )
+                if (
+                    response.headers.get("content-type", "").split(";")[0] != "application/x-ndjson"
+                    or response.headers.get("content-encoding", "identity") != "identity"
+                ):
+                    raise ValueError("invalid log response")
+                yield from decode(response.iter_raw(), pod_uid)
+        except (ValueError, UnicodeError, RecursionError, httpx.HTTPError):
+            raise ApiError(503, "LogInterrupted", "로그 조회가 완료되지 않았습니다.") from None
+
     def cluster_gateway(self, lease_id, attempt_id):
         return self.request(
             "GET", f"/api/v1/cluster-access-leases/{lease_id}/attempts/{attempt_id}/gateway"

@@ -13,6 +13,7 @@ from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
 from gpu_platform.adapters.gateway_tls import GatewayTLS
 from gpu_platform.adapters.native_watch import NativeWatch
 from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
@@ -34,6 +35,22 @@ def build(config, enable_access_issuer=True):
         if enable_access_issuer and config.get("reader_provider")
         else None
     )
+    log_provider = (
+        KubernetesObjectProvider(ProviderConfig.load(config["log_provider"]))
+        if enable_access_issuer and config.get("log_provider")
+        else None
+    )
+    if provider and provider.config.contract == "restricted-log-v1":
+        raise ValueError("log identity cannot replace the summary reader")
+    if log_provider and (
+        log_provider.config.contract != "restricted-log-v1"
+        or not provider
+        or any(
+            log_provider.descriptor()[k] == provider.descriptor()[k]
+            for k in ("id", "service_account_uid", "token_sha256")
+        )
+    ):
+        raise ValueError("independent dedicated log provider required")
     cluster_signer = (
         LocalClusterSigner.load(config["cluster_issuer"])
         if enable_access_issuer and config.get("cluster_issuer")
@@ -56,6 +73,8 @@ def build(config, enable_access_issuer=True):
         cluster_reader=read_cluster_snapshot if cluster_signer and provider else None,
         reader_provider=provider,
         gateway_tls=gateway,
+        log_provider=log_provider,
+        log_factory=PodLogs if gateway and cluster_signer and provider and log_provider else None,
         watch_factory=NativeWatch
         if gateway
         and cluster_signer

@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "milestone": "v0.36 / R-07b4-b2-l explicit Pod logs",
+  "date_local": "2026-09-18",
+  "base_commit": "19ac76bd575334fb27eba826ac0eef2f66aa10c6",
+  "implemented": [
+    "immutable explicit workload/project-log-reader profiles@1; schema027",
+    "separate access-logger identity / restricted-log-v1 / 23 SSAR checks",
+    "UID/controller/fixed runtime container identity checks before every publication",
+    "bounded NDJSON API/Python client/CLI; metadata-only open audit; no automatic reconnect"
+  ],
+  "not_implemented": [
+    "production gateway/OIDC/HA/global quotas",
+    "general containers/sidecars/previous logs/search/storage",
+    "actual GPU/DDP log acceptance",
+    "atomic Kubernetes UID precondition or final network byte revocation SLO"
+  ],
+  "limits": {
+    "seconds": 30,
+    "tail_default": 100,
+    "tail_max": 1000,
+    "frame_bytes": 65536,
+    "wire_bytes": 262144,
+    "raw_source_bytes": 262144,
+    "source_chunk_bytes": 2048,
+    "authorization_interval_seconds": 0.5,
+    "authorization_timeout_seconds": 0.75,
+    "prepare_timeout_seconds": 2.5,
+    "send_timeout_seconds": 0.25,
+    "shared_connections_per_lease": 2,
+    "shared_connections_per_process": 8,
+    "shared_sync_calls": 4,
+    "queued_sync_calls": 0
+  },
+  "live": {
+    "namespace": "gpu-platform-dev-p-access-v036-89f3fe2706",
+    "preflight": {
+      "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+      "direct_ca_sha256": "9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86",
+      "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "ready": true,
+      "image_cached": true,
+      "image": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139",
+      "allocatable": {
+        "cpu": "16",
+        "ephemeral-storage": "99834798412",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "65561020Ki",
+        "nvidia.com/gpu": "1",
+        "pods": "110"
+      }
+    },
+    "cpu_jobs": 2,
+    "gpu_jobs": 0,
+    "scheduling_gated_replacement_pods": 1,
+    "cluster_installs": 0,
+    "workloads": {
+      "alice": {
+        "id": "bc530853-710e-4a0a-b138-c11f10594d63",
+        "attempt_id": "036b518b-5d99-4213-8c79-ca6a61179b5e",
+        "phase": "Finished",
+        "outcome": "Succeeded",
+        "release_state": "ReleaseVerified",
+        "settlement": "Final",
+        "time": {
+          "consumed_ms": 21000,
+          "remaining_ms": 39000,
+          "overrun_ms": 0,
+          "provisional": false
+        }
+      },
+      "bob": {
+        "id": "5eb9e4e2-f2f0-4f07-85db-3f7aff6b2ff5",
+        "attempt_id": "003cf168-5aed-4c79-9d3f-c0f5db2ec583",
+        "phase": "Finished",
+        "outcome": "Succeeded",
+        "release_state": "ReleaseVerified",
+        "settlement": "Final",
+        "time": {
+          "consumed_ms": 22000,
+          "remaining_ms": 38000,
+          "overrun_ms": 0,
+          "provisional": false
+        }
+      }
+    },
+    "execution_evidence": [
+      {
+        "attempt_id": "003cf168-5aed-4c79-9d3f-c0f5db2ec583",
+        "resource": "jobs",
+        "object_uid": "d0fc83f7-dc40-4d02-b064-32da7d0eabde",
+        "job_uid": "d0fc83f7-dc40-4d02-b064-32da7d0eabde",
+        "observation_seq": 9
+      },
+      {
+        "attempt_id": "003cf168-5aed-4c79-9d3f-c0f5db2ec583",
+        "resource": "pods",
+        "object_uid": "7de33b9d-a339-4339-a458-d6847917d01e",
+        "job_uid": "d0fc83f7-dc40-4d02-b064-32da7d0eabde",
+        "observation_seq": 9
+      },
+      {
+        "attempt_id": "036b518b-5d99-4213-8c79-ca6a61179b5e",
+        "resource": "jobs",
+        "object_uid": "de4dc768-d1f5-4b05-86cc-bb2c7c682fa2",
+        "job_uid": "de4dc768-d1f5-4b05-86cc-bb2c7c682fa2",
+        "observation_seq": 10
+      },
+      {
+        "attempt_id": "036b518b-5d99-4213-8c79-ca6a61179b5e",
+        "resource": "pods",
+        "object_uid": "fcd4d153-e63b-4317-bffe-d1464e9b19e1",
+        "job_uid": "de4dc768-d1f5-4b05-86cc-bb2c7c682fa2",
+        "observation_seq": 10
+      }
+    ],
+    "stages": [
+      {
+        "name": "tls-agent-and-inventory-ready",
+        "agent_id": "e812e5cd-8729-4d9f-8aa2-e4272efd1939"
+      },
+      {
+        "name": "explicit-log-grants-ready",
+        "permission_checks": 23
+      },
+      {
+        "name": "logger-upstream-probe",
+        "status": 200,
+        "content_type": "text/plain",
+        "encoding": null,
+        "cpu_marker_present": true,
+        "response_bytes": 10
+      },
+      {
+        "name": "logger-identity-read-timing",
+        "five_reads_seconds": 0.10581491235643625
+      },
+      {
+        "name": "running-cpu-log-revoke",
+        "close_seconds": 0.08645397238433361,
+        "gate_seconds": 2
+      },
+      {
+        "name": "two-real-cpu-workloads-finished"
+      },
+      {
+        "name": "cpu-logs-cli-owner-delegation",
+        "observer_status": 403,
+        "other_owner_status": 404,
+        "project_explicit": true
+      },
+      {
+        "name": "same-name-pod-uid-isolation",
+        "old_uid": "7de33b9d-a339-4339-a458-d6847917d01e",
+        "new_uid": "488c396c-ea71-4718-92b1-cdcad738517a",
+        "status": 404,
+        "scheduling_gated": true
+      },
+      {
+        "name": "logs-acceptance-complete",
+        "accounting_unchanged": true
+      }
+    ],
+    "credit_reconciliation": {
+      "charged_microcredits": 43000,
+      "balance": {
+        "project_id": "11111111-1111-4111-8111-111111111111",
+        "scope": "project",
+        "account_id": "9347fa0f-f835-40cc-bdb6-72c1fd0f600b",
+        "revision": 1,
+        "period_start": "2026-09-01T00:00:00Z",
+        "period_end": "2026-10-01T00:00:00Z",
+        "granted_microcredits": "400000",
+        "charged_microcredits": "43000",
+        "unreserved_net_microcredits": "357000",
+        "available_microcredits": "357000",
+        "held_microcredits": "0",
+        "provisional_microcredits": "0",
+        "exposure_blocked": false,
+        "exposure_as_of": null,
+        "debt_microcredits": "0",
+        "prior_debt_microcredits": "0",
+        "unpriced_segments": 0,
+        "open_intervals": 0,
+        "enforced": true,
+        "as_of": "2026-09-18T15:11:28.098247+09:00"
+      }
+    },
+    "accounting_unchanged": true,
+    "log_open_audit_count": 4,
+    "connected_revoke_close_seconds": 0.08645397238433361,
+    "local_gate_seconds": 2,
+    "production_or_final_network_byte_slo": false,
+    "bootstrap_resources": 20,
+    "remaining_resources": 0,
+    "sa_revoked_statuses": {
+      "agent-execution": 401,
+      "access-reader": 401,
+      "access-logger": 401
+    },
+    "temporary_database_removed": true,
+    "tokens_and_keys_removed": true
+  },
+  "failed_live_attempts": [
+    {
+      "directory": ".local/logs36",
+      "namespace": "gpu-platform-dev-p-access-v036-d0b1b2b93c",
+      "cpu_jobs": 2,
+      "gpu_jobs": 0,
+      "charged_microcredits": 43000,
+      "failure": "text/plain Accept rejected by Kubernetes serializer negotiation (406); confirmed by third probe",
+      "diagnostic_stages": [],
+      "remaining_resources": 0,
+      "sa_revoked_statuses": {
+        "agent-execution": 401,
+        "access-reader": 401,
+        "access-logger": 401
+      },
+      "database_retained_stopped": true,
+      "balances_not_combined": true,
+      "result_sha256": "999c6913e8d199d0b6b32665da1d564c061a0bf58e5079853601872d05441786",
+      "scope_sha256": "b9d81e3b17e34c8829329f7478a826a5182737b29b5dac6f886ba38e80f1d0e1"
+    },
+    {
+      "directory": ".local/logs36b",
+      "namespace": "gpu-platform-dev-p-access-v036-230cca374d",
+      "cpu_jobs": 2,
+      "gpu_jobs": 0,
+      "charged_microcredits": 44000,
+      "failure": "text/plain Accept rejected by Kubernetes serializer negotiation (406); confirmed by third probe",
+      "diagnostic_stages": [],
+      "remaining_resources": 0,
+      "sa_revoked_statuses": {
+        "agent-execution": 401,
+        "access-reader": 401,
+        "access-logger": 401
+      },
+      "database_retained_stopped": true,
+      "balances_not_combined": true,
+      "result_sha256": "15a509edffbdfaa66494d0de90a50ef9004d33a93cb13d693b18e2d0e0d83aa5",
+      "scope_sha256": "4cfefbdc401852e091a4eec07569f61c176934c185e82319ae2c35456979534b"
+    },
+    {
+      "directory": ".local/logs36c",
+      "namespace": "gpu-platform-dev-p-access-v036-bef0b2eb5a",
+      "cpu_jobs": 2,
+      "gpu_jobs": 0,
+      "charged_microcredits": 43000,
+      "failure": "text/plain Accept rejected by Kubernetes serializer negotiation (406); confirmed by third probe",
+      "diagnostic_stages": [
+        {
+          "name": "logger-upstream-probe",
+          "status": 406,
+          "content_type": "application/json",
+          "encoding": null,
+          "cpu_marker_present": false,
+          "response_bytes": 262
+        },
+        {
+          "name": "logger-identity-read-timing",
+          "five_reads_seconds": 0.10253993794322014
+        }
+      ],
+      "remaining_resources": 0,
+      "sa_revoked_statuses": {
+        "agent-execution": 401,
+        "access-reader": 401,
+        "access-logger": 401
+      },
+      "database_retained_stopped": true,
+      "balances_not_combined": true,
+      "result_sha256": "6f44189702debd769031ed8cf70de79785a3b8beeec7a1339c58de496cb76a86",
+      "scope_sha256": "0b8c163c4fe41f06540615f712b5382058503037d0d50e5a5f465c06502206b1"
+    }
+  ],
+  "all_attempts_cpu_jobs": 8,
+  "all_attempts_gpu_jobs": 0,
+  "tests": {
+    "final_runs": {
+      "regression": {
+        "passed": 174,
+        "seconds": 345.79,
+        "warnings": 2
+      },
+      "reader-regression": {
+        "passed": 174,
+        "seconds": 315.74,
+        "warnings": 2
+      },
+      "log-final": {
+        "passed": 47,
+        "seconds": 93.74,
+        "warnings": 2
+      },
+      "transport-final": {
+        "passed": 19,
+        "seconds": 2.81,
+        "warnings": 2
+      }
+    },
+    "runs_overlap": true,
+    "full_collection": 948,
+    "full_suite_executed": false,
+    "unresolved_failures": 0,
+    "ruff_files": 248,
+    "mypy_sources": 171,
+    "typing_scope": "CI package sources",
+    "development_recovered": [
+      "custom FastAPI Response OpenAPI required explicit status_code=200",
+      "Kubernetes log serializer rejects Accept:text/plain; wildcard request and strict plaintext response validated",
+      "malformed container/reason JSON shapes rejected as ValueError"
+    ]
+  },
+  "build": {
+    "wheels": 6,
+    "isolated_build_dependencies": true,
+    "offline_cached_build": true
+  },
+  "verification": {
+    "base_commit": "19ac76bd575334fb27eba826ac0eef2f66aa10c6",
+    "immutable_files": 40,
+    "immutable_sha256": {
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/018_rendezvous.sql": "5e88c7c02761bddb3a7e3c81b0e50bf7a4d101849d8a21a0baeeb757723ef5ed",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/008_credit_management.sql": "56abb8dc396781fd159e7f957e69624262dc6a365d460a71a378cd7416cff656",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/005_cpu_jobs.sql": "7ebe6cdefecab29eb79ca6617b95b217b6c6917b6990f570f3504b495d951394",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/004_agent_transport.sql": "ea59c44460410082f96d33db882eb442e29cc7fb0d2c1c065a8f96014d3ca1e8",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/010_credit_corrections.sql": "bc67b86c61e21d7fb3a7a9bae6de8aefbb2f6dcb3de7b138d5dc6d9e2a199a51",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/007_credit_foundation.sql": "f403ab2dc601a77fffe30fb0cb2048e921f7ca4ac3394561cb2cb7738f899c28",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/014_progress_reports.sql": "3b8691b743e151b1bdb6a614db76766304838ee461044a41cb248db368e48657",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/019_report_retirement.sql": "358e264b8d388f711dc356a0d1fbd75c1c1a920c9d0be4a76e461f788fe2ee5f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/001_initial.sql": "901e5aae9392831745312daa94274205fb8fa23c900d5a3cce9549df1858cb4f",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/016_checkpoints.sql": "60e7466b88b833379eab193c5b53fafc17f43b3230d64fcf8e7085433a2e26d2",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/013_group_recovery.sql": "976148ac5f0ca031b50dc702c471fa22cbabc8513494b0a434b847c498466a6a",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/015_pod_reporting.sql": "68585949607c7f3b54c363a2a6b2c0e389f1ca020175aed4ee037fa3173546c7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/003_identity_diagnostics.sql": "d6b4bf12b3a4d46e80f2300d8066573a13e32a1f011dbed16f79d6e15205d71b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/011_recovery_and_gpu.sql": "2f1eca88a33d0ee90ccfb2e0383acfec9b40e8e01ec62f3012855c9f08655e08",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/012_ddp_profile.sql": "5baf1b1c720dab4d1fc033b8e716e383f705c0980842a6c9295b1bd5ecf9f72c",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/006_investigations.sql": "2c84466a4c658ddf851f0e4f99aa83c00f16f5df6d982b4d404925b6dd569ebe",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/009_credit_execution.sql": "04fe880280915295c666380f29e1b5ddbf48f09db3fce4d8dff42490f635a27b",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/002_quota_accounting.sql": "815099eff3cc02a072944176a75058b5f0c96fefd35b49f18825b8fb76ad0453",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/017_checkpoint_reporting.sql": "5b957eb6eeea5a3b3cced0e8faf4e3c1f8381d48d5f4b5aa272e6090649f4f28",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_v1.py": "7e90983529713203bb51ef196069683034585350fcdf0a5fd6d0f248f193f2f5",
+      "packages/training-sdk/src/gpu_platform_sdk/__init__.py": "7c28486b298a638f9b94849a1f8d6d1b3c17c4366f947e213741d36290d57ee8",
+      "packages/training-sdk/src/gpu_platform_sdk/report.py": "c495daa40f3fb6a409e7796c7cc871ee5f27729272694fcc59878e08c9d7c0fa",
+      "packages/training-sdk/src/gpu_platform_sdk/wire.py": "d40dc7c8f7a9e181e865ef45a0e9b8c5889c9cce4091f43fff3a49f3761d42c0",
+      "packages/training-sdk/src/gpu_platform_sdk/checkpoint_reporting.py": "fa513adf758589abca0b480ebde504ce03f4ec5f8b26f8c2eaeae9b840f63c98",
+      "packages/training-sdk/src/gpu_platform_sdk/spool.py": "ddcc1907c808be83ecd63a92fd289293e08f2074f09fba83b23cc887a590089f",
+      "packages/agent/src/gpu_platform_agent/ddp_training.py": "4fd8152993d58b005cf0a475219b8322a1ad359ddb43bb0b4dac2bad1bc4cb96",
+      "packages/agent/src/gpu_platform_agent/ddp_reporting.py": "5e660a2eb442715b27b6c26f215dedf2d6d746e263ee01490b58f2837aec8f0e",
+      "packages/agent/src/gpu_platform_agent/checkpoint_training.py": "681300423d2af80662bdbea12d4480394f53a69d9a2d5e9f63200a7b22e3f5e5",
+      "packages/agent/src/gpu_platform_agent/checkpoint_reporting.py": "1212a8192a4483916148c2ca5cf0786de6862ac44baf30caaebdc7806eb4689c",
+      "packages/agent/src/gpu_platform_agent/checkpoint_jobs.py": "4db7e59d3a19525de22b65ea3fe7fdfbc105e3619bfdd3cd14107151380d5193",
+      "packages/agent/src/gpu_platform_agent/ddp_jobs.py": "f17c13eeba546e6d98835ae1314c5f11a903716bcbdee40e78f15d0837605053",
+      "packages/agent/src/gpu_platform_agent/gpu_jobs.py": "7cc902473f7a219f08dc25a0654f86440651496274f0533338a6ca31ceef1977",
+      "packages/agent/src/gpu_platform_agent/report_relay.py": "ea57905b763aa72f934cd64ba76f9e9248d4927935f9874f61c6c7a0bb6baf15",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/020_inventory_scopes.sql": "b850ca9d4f2a49c81cea993bccbb37ec771a24ab771f6711852eb33384f86e1e",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/021_inventory_attempt_links.sql": "8964328d5ff0914dcae277fe72c7134860fd0ca0d24eaa0975d45d4d8f8da8f3",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/022_access_leases.sql": "cc00eff3e1fcdea9b7c540950e7bb10ee1cd3400c96c0c01bc5009bc73fd02e1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/023_access_credentials.sql": "4975a3a7d2f3d66dbd5b16f1ae7bec8bd683a457f76f9f5174c4cbea7ba3b5a7",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/024_execution_objects.sql": "3f2c06f575605d1ac7ab0c9f6aeb2dfe38e7238dfc6c3e3018e152be5a9be726",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/025_reader_providers.sql": "63fc167ec57a0cd81e01c432e618117879f3cee386f04782b43639a50bbe10b1",
+      "packages/server/src/gpu_platform/adapters/postgres/migrations/026_cluster_sessions.sql": "9ac064e4e224b63121d11857ef9fc7da6789010657a217a6f5307737e3525913"
+    },
+    "wheels": 6,
+    "matching_wheel_source_sql_items": 198,
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "782b428601ec029f6e953e75e1736d462f73bcc6db9d9c68f7e9ccc87aa4f616",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "5527c43ac9caabf4a5ca3e06c82ad50a5f81896e68247d4dd5517aca7b0877e9",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "2a6fab2d3983a1503f0cf498e9b29385ac8e69491f7a729914585f8eec9a44ec",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "3feb2421ef83ad75ebfe52dd3b0d23568c10de24c8a496cdc7441c1d30fd74d9",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "8ea49097bdcc84cb4e255f08f6fb60de9cfbdf39a871bafb2e9145708eeec9f4"
+    },
+    "existing_api_paths_unchanged": true,
+    "changed_schemas": [
+      "AccessLeaseView",
+      "AccessRequest"
+    ],
+    "schema_changes": "two explicit log profile enum additions only",
+    "added_paths": [
+      "/api/v1/cluster-reader/{lease_id}/attempts/{attempt_id}/pods/{pod_uid}/logs",
+      "/api/v1/log-provider",
+      "/api/v1/log-provider:activate",
+      "/api/v1/log-provider:revoke",
+      "/api/v1/log-provider:verify"
+    ],
+    "schema": 27,
+    "historical_databases_stopped": 18,
+    "source_files": 276
+  },
+  "hashes": {
+    "regression.log": "99174eaabf4f2140631dbe1b448ff39e099133941f681347c4840d0066c48a01",
+    "reader-regression.log": "3447705662a6a3e1cbeab7fb0f1c0453750845661fa9fe777b291da916d24ff6",
+    "log-final.log": "d87ce54deaaa4cb3889249a3fec70e5f66facbec09ff5b4b64e90891768aeaba",
+    "transport-final.log": "8f3bac64fa1b850ec44a3b2eb4c3de0b54864920ac856ddbd3717dd683d503b9",
+    "live-final.log": "1ab2df2d6cf0514a3d0e2bae29333bc98f8eca4817f09ca72fda58e05908490d",
+    "final-sources.json": "e80c409516bbad279ecbc43a8265f6cf49796d24421ecbb0560d245249a6424c",
+    "build.log": "aa1ec357cfe74140ac953636d66121277c09ed14f9113abc936065532d10c6ab"
+  },
+  "live_record_sha256": "a28560aeda1fa3880d0b25c56f3973495ccee60c5af715d4cf8caac60810e87d",
+  "live_scope_sha256": "df0fb6a3c745bd0d846e2858c74e75eb2fa26e111be4ce3823c4ed23910b36ef"
+}

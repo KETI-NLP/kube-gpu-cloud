@@ -29,6 +29,7 @@ from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
 from gpu_platform.transport.kubernetes_reader import register_kubernetes_reader, status_response
+from gpu_platform.transport.pod_logs import register_pod_logs
 from gpu_platform.transport.private_headers import PrivateHeaders
 from gpu_platform.transport.reader_providers import register_reader_providers
 from gpu_platform.transport.recovery import register_recovery
@@ -133,6 +134,8 @@ def create_app(
     cluster_reader=None,
     gateway_tls=None,
     watch_factory=None,
+    log_provider=None,
+    log_factory=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -282,7 +285,9 @@ def create_app(
             if gateway_tls and cluster_signer and reader_provider and cluster_reader
             else False,
             "kubernetes_watch": "experimental-scoped-native-v2" if watch_factory else False,
-            "pod_logs": False,
+            "pod_logs": "experimental-explicit-uid-json-v1"
+            if log_factory and log_provider and gateway_tls
+            else False,
             "kubernetes_reader": "experimental-loopback-tls-exec-v1"
             if gateway_tls and cluster_signer and reader_provider and cluster_reader
             else False,
@@ -439,6 +444,8 @@ def create_app(
         app, sessions, run, token, gateway_tls, cluster_reader, watch_factory
     )
     register_snapshot_follow(app, sessions, run, token, gateway_tls, cluster_reader)
+    register_reader_providers(app, service, run, token, key, log_provider, name="log")
+    register_pod_logs(app, sessions, log_provider, gateway_tls, log_factory, run, token)
     register_access_leases(
         app, service, run, token, key, sessions if cluster_signer and reader_provider else None
     )

@@ -64,6 +64,8 @@ class AccessLeaseService:
             row["id"],
             {
                 "lease_id": str(row["id"]),
+                "profile": row["profile"],
+                "profile_version": row["profile_version"],
                 "revision": row["revision"],
                 "reason": reason,
                 "revocation_generation": row["revocation_generation"],

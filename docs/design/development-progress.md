@@ -1,4 +1,4 @@
-# 전체 개발·테스트 진행 현황 — v0.35
+# 전체 개발·테스트 진행 현황 — v0.36
 
 2026-09-18. 사용자 질문에 대한 코드/실행 증거 기준의 평가다. **현재는 로컬 제어 계층과 실제 CPU/단일 GPU·고정2-node CUDA DDP·Credit·전체 rank 독립 복구 및 실제 Pod SDK 보고·수집기 장애 복구·ETA 검증을 갖춘 단계다. 고정2-rank checkpoint·새 실행 복원과 실제 보고·수집기 장애 복구를 v5 한 여정으로 검증했다. 범용 학습·자동 선점·추론과 운영 수용은 남아 있다.** 상세 설계는 개발을 이어갈 수준으로 작성했지만 문서 완료를 제품 구현 완료로 계산하지 않는다.
 
@@ -15,13 +15,27 @@
 | 실제 GPU·멀티노드 학습 | 기존8 GPU Job, v0.16의5 DDP group/10 Job, v0.17의전체 rank 독립 복구1 group/2 Job, v0.18 실제 Pod 보고2 group/4 Job; v0.21 기준/저장/복원3 group/6 Job·보고/Credit 대조·정리 | 범용 template/데이터·자동 선점·gang/partition | 고정2-node DDP 실제 검증 통과 |
 | report·ETA·checkpoint | v2 실제 Pod SDK·내구 수집/단절 복구·phase ETA/null; v5 두 rank model/optimizer/scheduler/RNG 복원·실제 보고·API단절/수집기crash·lineage 통합; v0.23 만료/격리·backlog 보존·수동 GC | mandatory 보고·누락 정책·양수 ETA 오차 검증·일반 모델 | v5 고정 checkpoint/보고/복원·장애 통합 실측 통과 |
 | 추론 | 기본/분산 serving 설계 | endpoint/auth/readiness·GPU/멀티노드 추론·scale/rollout | 미구현 |
-| 사용자 kubeconfig | v0.27~31 lease·별도 cluster 세션·현재 권한·UID/전용 SA 기반 snapshot; v0.32 개발 TLS·kubeconfig·exec; v0.33 실제 CPU 격리·위임·장애·Credit 불변; v0.34 sampled follow; v0.35 native watch·scope cursor·410/재연결·실제 kubectl·연결 중 회수/UID 교체 | 운영 endpoint/CA·OIDC·log·stream 회수 SLO | 실제 CPU 격리·연속 상태 조회 수용·운영 미완료 |
+| 사용자 kubeconfig | v0.27~31 lease·별도 cluster 세션·현재 권한·UID/전용 SA 기반 snapshot; v0.32 개발 TLS·kubeconfig·exec; v0.33 실제 CPU 격리·위임·장애·Credit 불변; v0.34 sampled follow; v0.35 native watch; v0.36 명시 로그 profile·전용 logger·UID별 API/CLI·연결 중 회수 | 운영 endpoint/CA·OIDC·GPU/DDP 로그 수용·stream 회수 SLO | 실제 CPU 격리·연속 상태 조회 수용·운영 미완료 |
 | 배포·복구·운영 | 로컬 DB migration·재실행/보존 검증, 제한 CPU bootstrap 예제 | 운영 Helm/doctor·OIDC/TLS·CSI/HA·restore·upgrade 공존·부하 | 부분 구현 |
 | 선택 웹 UI | API를 원본으로 유지하는 설계 | 핵심 API 안정 후 구현, UI 제거 상태의 기능 동등 시험 | 미구현·핵심 실행의 선행 아님 |
 
 Credit의3/5는 **티켓 수 기준**이며 개발량60%나 전체 제품60%라는 뜻이 아니다. CR-04b의 보존된 종료 증거 기반 복구를 추가했지만 실제 보존 증거 기반 독립 복구를 검증했지만 일반 원시 구간 정정·물리 소비/운영 검증은 남아 있다. test suite도 각종 매개변수 조합을 포함하므로 테스트 수가 기능 수와 같지 않다.
 
-## v0.35 현재 판정
+## v0.36 현재 판정
+
+[로그 계약](pod-log-contract.md), [검증 JSON](../evidence/pod-logs-2026-09-18.json).
+
+명시 신규 workload/project-log-reader@1·불변 profile·schema027, 별도 access-logger/23권한 검증·활성화/회수, Pod UID/controller/containerID 재검사, bounded NDJSON API/Python client/CLI·감사 기록을 구현했다. observer403·타인404·명시 project 위임·같은 이름 새 UID404를 실제 클러스터에서 확인했다. 실행 중 로그를 받은 후 접근 회수로 연결이 0.086초에 종료됐다(개발 gate2초, 운영 SLO 아님).
+
+최종 새 CPU 작업2개가 Finished/Succeeded/ReleaseVerified/Final로 정산됐고43,000μC 차감·357,000μC 잔액·hold/열린 interval0이다. 로그 열람 전후 회계가 같고 승인된 로그 요청 감사4건을 확인했다. 전용20자원·Job/Pod·scheduling-gated 교체 Pod 잔여0, 세 SA token401·토큰/키/성공 DB 삭제를 확인했다. 이번 전체4회 실제 시험은 CPU8개·교체 Pod1개/GPU0·클러스터 설치0이다. 각 시험의 Credit 잔액은 합산하지 않는다.
+
+관련 회귀174개(345.79초), 기존 reader/watch/follow/gateway 호환174개(315.74초), 수정 후 로그47개(93.74초), 최종 TLS/형식19개(2.81초)를 통과했다. 실행 간 중복이 있으며 전체948개는 수집만 확인했다. ruff248파일·mypy171소스(CI 범위)·OpenAPI snapshot·6wheel/198 Python·SQL 소스 일치·기존40고정 파일을 검증했다. 기존 API 경로는 그대로이며 새5경로와 두 profile enum만 확장됐다. 원본11hash/268요구는 유지한다.
+
+첫3회 실제 시험은 Kubernetes API의 Accept:text/plain serializer 협상406 때문에 로그를 읽지 못했다. 세 번째 진단으로406과 신원5회 조회0.103초를 분리 측정하고, 요청 Accept를 wildcard로 바꾸되 응답은 text/plain·identity encoding으로 엄격히 검사하도록 수정했다. 로컬 TLS fixture도 이406을 재현한다. 실패 시험들의 CPU2개씩은 각각43,000/44,000/43,000μC Final 정산됐고 자원/세 SA를 정리했다. `.local/logs36/postgres`, `.local/logs36b/postgres`, `.local/logs36c/postgres`는 중지·보존하며 기존15개와 합쳐18개 DB의 pg_ctl exit3을 확인했다. 이전 DB를 열거나 migrate하지 않았다.
+
+원시 기록 `.local/logs-v036`, 성공 실제 실행 `.local/logs36d`, wheel `.local/wheels-v036`; 최종 source/test/API276파일 hash를 대조했다. 최대30초/256KiB·ASCII JSON escaping·현재 승인 재검사·자동 재연결 없음. 일반 container/sidecar·로그 보관/검색·운영 OIDC/HA는 미완료다. GPU/DDP runtime container mapping은 코드에 있지만 이번 실제 로그 검증은 CPU뿐이다.
+
+## v0.35 당시 판정
 
 [watch 계약](native-watch-contract.md), [검증 JSON](../evidence/native-watch-2026-09-18.json). v1 reader는 get/list로 유지하고 opt-in v2 watcher를 별도 검증/활성화한다. 현재 observer의 Job/Pod 요약만 실제 이벤트로 전달한다. scope·승인 세대에 묶인 opaque cursor, list/event-RV, BOOKMARK,410/새 list, 재시작 경계를 구현했다. follow와 연결/동기 worker 한도를 공유하며 매 전송 전 및 idle 중 현재 권한·scope UID를 확인한다. 로그 권한과 schema는 늘리지 않았다.
 

@@ -75,7 +75,7 @@ class ProviderConfig:
         }:
             raise ValueError("invalid reader provider configuration")
         contract = data.get("contract", "restricted-reader-v1")
-        if contract not in {"restricted-reader-v1", "restricted-watch-v2"}:
+        if contract not in {"restricted-reader-v1", "restricted-watch-v2", "restricted-log-v1"}:
             raise ValueError("invalid reader contract")
         url = urlsplit(data["server"])
         if (
@@ -165,6 +165,40 @@ def permissions(namespace, contract="restricted-reader-v1"):
                 },
                 False,
             ),
+        ]
+    if contract == "restricted-log-v1":
+        checks = [
+            (attrs, False if attrs.get("resource") == "jobs" else allowed)
+            for attrs, allowed in checks
+        ]
+        checks += [
+            (
+                {
+                    "group": "",
+                    "resource": "pods",
+                    "subresource": "log",
+                    "verb": "get",
+                    "namespace": namespace,
+                },
+                True,
+            ),
+            (
+                {
+                    "group": "",
+                    "resource": "pods",
+                    "subresource": "log",
+                    "verb": "get",
+                    "namespace": "default",
+                },
+                False,
+            ),
+            *[
+                (
+                    {"group": group, "resource": resource, "verb": "watch", "namespace": namespace},
+                    False,
+                )
+                for resource, group in (("pods", ""), ("jobs", "batch"))
+            ],
         ]
     return checks
 
@@ -367,6 +401,8 @@ class KubernetesObjectProvider:
 
     @property
     def account_name(self):
-        return (
-            "access-watcher" if self.config.contract == "restricted-watch-v2" else "access-reader"
-        )
+        return {
+            "restricted-reader-v1": "access-reader",
+            "restricted-watch-v2": "access-watcher",
+            "restricted-log-v1": "access-logger",
+        }[self.config.contract]

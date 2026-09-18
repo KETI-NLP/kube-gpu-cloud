@@ -162,3 +162,37 @@ def register_access_cli(app, connection, emit):
         with connection(ctx) as client:
             for value in client.follow_cluster_objects(lease_id, attempt_id, resource, seconds):
                 typer.echo(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+
+    @access.command("logs")
+    def logs(
+        ctx: typer.Context,
+        lease_id: str,
+        attempt_id: str,
+        pod_uid: str,
+        follow: Annotated[bool, typer.Option()] = False,
+        tail: Annotated[int, typer.Option(min=1, max=1000)] = 100,
+        seconds: Annotated[int, typer.Option(min=1, max=30)] = 30,
+    ):
+        ctx.obj["private_credential"] = True
+        with connection(ctx) as client:
+            for value in client.pod_logs(lease_id, attempt_id, pod_uid, follow, tail, seconds):
+                typer.echo(json.dumps(value, ensure_ascii=True, separators=(",", ":")))
+
+    @access.command("log-provider-show")
+    def log_provider_show(ctx: typer.Context):
+        with connection(ctx) as client:
+            emit(client.log_provider())
+
+    def register_log_provider(action):
+        @access.command("log-provider-" + action)
+        def change_log_provider(
+            ctx: typer.Context,
+            revision: Annotated[int, typer.Option()],
+            reason: Annotated[str, typer.Option()],
+            key: Annotated[str, typer.Option()],
+        ):
+            with connection(ctx) as client:
+                emit(client.change_log_provider(action, revision, reason, key))
+
+    for action in ("verify", "activate", "revoke"):
+        register_log_provider(action)

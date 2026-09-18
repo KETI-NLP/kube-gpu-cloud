@@ -89,6 +89,22 @@ def tls(tmp_path):
             )
             if state.fault == "delay-each":
                 time.sleep(0.15)
+            if "/log?" in self.path and hasattr(state, "log_raw"):
+                state.log_accept = self.headers.get("Accept")
+                # Kubernetes negotiates an API serializer before serving plaintext logs.
+                if state.log_accept == "text/plain":
+                    self.send_response(406)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                self.send_response(getattr(state, "log_status", 200))
+                self.send_header("Content-Type", getattr(state, "log_type", "text/plain"))
+                self.send_header("Content-Encoding", getattr(state, "log_encoding", "identity"))
+                self.send_header("Content-Length", str(len(state.log_raw)))
+                self.end_headers()
+                self.wfile.write(state.log_raw)
+                return
             if "watch=true" in self.path and hasattr(state, "watch_raw"):
                 self.send_response(getattr(state, "watch_status", 200))
                 self.send_header("Content-Type", "application/json")
@@ -104,11 +120,10 @@ def tls(tmp_path):
                     "status": {
                         "userInfo": {
                             "username": f"system:serviceaccount:{ns}:"
-                            + (
-                                "access-watcher"
-                                if values.get("contract") == "restricted-watch-v2"
-                                else "access-reader"
-                            ),
+                            + {
+                                "restricted-watch-v2": "access-watcher",
+                                "restricted-log-v1": "access-logger",
+                            }.get(values.get("contract"), "access-reader"),
                             "uid": values["service_account_uid"],
                             "groups": [
                                 "system:authenticated",

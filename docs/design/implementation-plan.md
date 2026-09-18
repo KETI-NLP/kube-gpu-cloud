@@ -1,6 +1,6 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
-최신 구현(2026-09-18/v0.32): R-07b3-a/b의 개발용 TLS·제한 Kubernetes 조회·kubeconfig/CLI exec는 [gateway 계약](kubernetes-gateway-contract.md)과 [개발 증거](development-evidence.md)를 따른다. 다음 연속 묶음은 R-07b4-a 실제 두 사용자/workload 격리·회수/만료·장애 수용이다. 아래 최초 티켓과 범용/운영 gate는 그대로 유지한다.
+최신 구현(2026-09-18/v0.36): 명시 로그 권한·전용 provider·UID별 API/CLI와 실제 CPU 수용은 [로그 계약](pod-log-contract.md)을 따른다. 다음은 GPU/DDP 로그 수용 묶음이며 [현재 인계](status.md)에 검증 기준을 기록했다. 아래 과거 티켓과 범용/운영 gate는 보존한다.
 
 
 2026-09-17. v0.13: 사용자 승인에 따라 별도 Git 저장소에서 개발을 시작했다. T-01의 개발 기반과 T-02~06 일부, T-09의 PostgreSQL/fake quota·시간·회계, T-03/04/06의 기존 신원·membership 관리와 내구 철회/감사/진단을 구현했다. T-07의 로컬 agent 등록·내구 명령/관측·journal도 구현했다. T-07 전체와 T-09의 실제 deadline·기간 정정/운영 gate 및 전체 클러스터 통합은 남아 있다. T-08a와 T-07b/T-08b의 첫 CPU Job adapter·자연 완료를 구현했고 API/TLS fixture로 검증했다. [실제 CPU 검증](cpu-cluster-validation.md)에서 제한 SA·image pull·정상 완료·취소·create 응답 유실 복구·GC를 확인했고 관측 시각과 Pod 증거 보존을 수정했다. v0.9에서 T-08d-1의 중앙 worker 격리와 T-08d-2의 조사 이력/API를 구현했다. v0.10에서 CR-01 불변 가격·계정/UTC 기간·소속 snapshot·정수 계산/원장 기반을 구현했다. v0.11에서 CR-02 지급·budget·가격/quote·조회 API/CLI를 구현했다. v0.12에서 CR-03 tenant opt-in·quota/Credit 원자 승인/hold·실행 정산을 구현했다. v0.13에서 CR-04a 기간/만료·승인 기반 금액 정정을 구현했다. CR-04b 미확정 원시 사용량/독립 반환 증거와 잔여 장애/운영 gate가 남았다. 실제 원격 신원·반환 검증 gate를 유지하며 T-07/08 전체 완료로 표시하지 않는다. 현재 증거/미완료 기준은 [개발 검증 기록](development-evidence.md)을 따른다. 아래 표는 전체 목표이며 첫 슬라이스 완료와 구분한다. 실제 담당자는 미배정이며 역할만 제안한다. 문서 완료를 코드 완료로 계산하지 않는다. [전체 추적표](traceability.md)의 시험 경로는 앞으로 만들 경로다.
@@ -147,3 +147,13 @@ R-07a lease 관리(v0.27), b1 개발용 probe 발급(v0.28), b2 실행 UID 증�
 | FR-07/14/15/46, UR-02 | 새 두 CPU 작업 Final 정산·접근 전후 원장 불변·전용 자원/SA 정리; 실패 시험은 별도 보존 | GPU 물리 소비 상한·독립 deadline·일반 실행/추론 |
 
 다음 구현은 R-07b4-b2-l 명시 로그 권한/전송/부정·장애 검증 묶음이다. 원본268행·11hash와 과거 미확정 회계를 보존한다.
+
+
+## v0.36 — 명시 로그 권한·API/CLI·실제 CPU 수용
+
+| 요구/티켓 | 구현·검증 | 남은 범위 |
+|---|---|---|
+| UR-01, AC-03/04, R-07b4-b2-l | [로그 계약](pod-log-contract.md), [실측 증거](../evidence/pod-logs-2026-09-18.json): 신규 불변 profile·전용 logger23권한·UID/controller/containerID·ASCII NDJSON·회수/장애·실제 CPU API/CLI/위임/새 UID 차단 | GPU/DDP 로그 실제 수용, 운영 OIDC/HA/전역 제한 |
+| FR-07/14/15/46, UR-02 | CPU2개 Final 정산·열람 전후 회계 불변·전용20자원/세 SA 정리; 실패3회 별도 중지 보존 | 물리 소비 상한·독립 deadline·범용 실행/추론 |
+
+다음 R-07b4-c는 고정 GPU/DDP rank별 로그/권한/회수/회계 실제 수용이다. 구체적인 검증 기준과 후속 mandatory report/ETA는 [현재 인계](status.md)를 따른다. 원본268행·11hash와 과거 미확정 회계를 보존한다.

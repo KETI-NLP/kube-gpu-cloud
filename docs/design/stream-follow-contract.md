@@ -67,3 +67,6 @@ CLI는 소유자 전용0600 로그인 파일을 읽고 기존 발급 API로 clus
 단위 검사는 늦은 동기 결과의 슬롯 유지·slow send·disconnect·회수·byte 한도·NDJSON decoder를 다룬다. 임시 PostgreSQL과 실제 loopback TLS/CLI 검사는 현재 권한·소유권·만료·gateway 변경·DB 장애 중 연결 종료와 회계 불변을 검증한다. 실행 cluster/GPU를 사용한 결과와 구분하며 결과는 [개발 증거](development-evidence.md)와 [상태](status.md)에 기록한다.
 
 실제 지정 test cluster에서도 v0.34 전용 namespace/SA와 새 임시 DB에서 CPU2개/GPU0의 정상 실행 UID를 사용했다. Python client와 CLI의 본인 상태 연속 조회·타인404, 연결 중 회수0.373초, suspended 동일 이름 새 Job UID의 연속 조회 제외, 접근 전후 회계 불변을 검증했다. CPU는43,000μC 정산·잔액357,000μC·hold/열린 interval0이며, 모든 생성 자원/SA credential과 임시 DB를 정리했다. 수치는 이 개발 시험의 관측이며 운영 SLO가 아니다.
+
+
+v0.36 후속 상태: 명시 로그 권한과 별도 전송을 [Pod 로그 계약](pod-log-contract.md)으로 구현했다. 기존 watch/follow의 요약 권한·전송 계약은 유지한다.

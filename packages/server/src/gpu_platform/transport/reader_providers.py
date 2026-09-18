@@ -21,18 +21,19 @@ class ReaderProviderStatus(BaseModel):
     error_code: str | None
 
 
-def register_reader_providers(app, service, run, token, key, provider):
+def register_reader_providers(app, service, run, token, key, provider, name="reader"):
+    path = "/api/v1/" + name + "-provider"
     manager = ReaderProviderService(service.uow, provider)
 
-    @app.get("/api/v1/reader-provider", response_model=ReaderProviderStatus)
+    @app.get(path, response_model=ReaderProviderStatus)
     def get(authorization: str | None = Header(default=None)):
         return run(lambda: manager.status(token(authorization)))
 
     def operation(action):
         @app.post(
-            "/api/v1/reader-provider:" + action,
+            path + ":" + action,
             response_model=ReaderProviderStatus,
-            name="reader_" + action,
+            name=name + "_" + action,
         )
         def change(
             body: AccessReason,

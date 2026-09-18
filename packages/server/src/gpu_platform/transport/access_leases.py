@@ -25,7 +25,9 @@ class AccessRequest(AccessRenew):
     source_id: UUID
     cluster_uid: str = Field(min_length=1, max_length=128)
     namespace_uid: UUID
-    profile: Literal["workload-observer", "project-observer"] = "workload-observer"
+    profile: Literal[
+        "workload-observer", "project-observer", "workload-log-reader", "project-log-reader"
+    ] = "workload-observer"
 
 
 class AccessLeaseView(BaseModel):
@@ -42,7 +44,9 @@ class AccessLeaseView(BaseModel):
     principal_revision: int
     membership_revision: int
     agent_revision: int
-    profile: Literal["workload-observer", "project-observer"]
+    profile: Literal[
+        "workload-observer", "project-observer", "workload-log-reader", "project-log-reader"
+    ]
     profile_version: Literal[1]
     policy_version: Literal[1]
     state: Literal["Requested", "Approved", "Denied", "Revoked"]
