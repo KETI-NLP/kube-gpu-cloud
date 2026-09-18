@@ -500,3 +500,11 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-20·21·26 / AT-04·08 | [미배치 복구 계약](volcano-nonexecution-recovery.md), [경합·재시작 시험](../../tests/test_volcano_nonexecution.py): 전체 rank·UID·삭제 중 unbound·Job Failed/count 검증 | journal 소실·이미 배치된 Pod의 독립 물리 반환 |
 | UR-02 / quota·Credit | 실제 v0.52 보류180,000μC→Released0청구, GPU2→예약0, 중복 정산 없는 재개 | 일반 분산 복구·운영 HA |
 | NFR-01 / 장애 보존 | [범위 제한 복구 도구](../../scripts/recover_volcano_nonexecution.py), [도구 경계 시험](../../tests/test_volcano_recovery_tool.py), Foreground 삭제 대기 재시도 | T-VOL-03d 실제 장애 조합 수용 |
+
+## v0.54 — Volcano 실제 장애 시험
+
+| 요구·검증 | 이번 증거 | 남은 범위 |
+|---|---|---|
+| FR-20·21·26 / AT-04·08 | [장애 시험 결과](volcano-fault-live-validation.md): 실제 rank0 손실·POST 응답 유실2개·agent/worker 재시작, 같은 UID/deadline 유지 | rank1은2회 완료 경합으로 미수용, T-VOL-03d2 bounded probe |
+| NFR-01·UR-02 / AT-17·11 | [주입·원장 대조 도구](../../scripts/validate_volcano_fault_live.py), [경계 시험](../../tests/test_volcano_fault_live.py): 중복 POST0·terminal 관측 재전송 원장 불변·6attempt76,000μC | 네트워크 partition·독립 물리 반환/회계·운영 HA |
+| FR-14·15 / AT-05 | 고정GPU2·attempt60초·전체6attempt/9Job·Credit1,000,000μC, 잔여924,000μC·예약0·44객체404 | 독립 deadline 집행 및 checkpoint/report/restore |

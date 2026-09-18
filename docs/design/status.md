@@ -1,4 +1,30 @@
-# 현재 상태 — v0.53 Volcano 미배치 취소 복구 완료
+# 현재 상태 — v0.54 Volcano 실제 장애 시험 4개 수용
+
+2026-09-19 KST. 기반 `8d01927`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [장애 시험 결과](volcano-fault-live-validation.md) → [실행·재시도 검토](volcano-fault-live-review.md) → [증거 JSON](../evidence/volcano-fault-live-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+## 이번 결과
+
+T-VOL-03d의 rank0 손실, PodGroup/Job 생성 응답 유실, agent 종료+worker 강제 재시작을 실제 API/CLI·worker·agent·두 노드에서 통과했다. 같은 UID의 GET 복구·중복 POST0·원래 deadline 유지·전체 rank 반환과 원장/Credit을 대조했다. 재시작 뒤 양 rank world_size2·weights1.75이며 terminal 관측 재전송 후 정산은 불변이다. 제품 package·OpenAPI·SQL·lock 변경0이며 개발용 장애 수용 도구와 검증을 추가했다.
+
+**rank1 손실은 미수용**이다. 최초/독립 Pod 감시 재시험 모두 삭제 응답은 확인했으나 container가 exit0으로 완료했다. 실패로 위장하거나 무료 처리하지 않았다. 두 기록은 `.local/serving-v054/faults/rank1-completion-race` 및 `rank1-completion-race-fast`에 있다. 추가1회 상한 이후 rank1을 다시 제출하지 않고 나머지 시나리오를 완료했다. 새 진단 profile의 T-VOL-03d2가 다음 티켓이다.
+
+총6attempt/9rank Job, GPU-ms/μC 합76,000, 잔여924,000μC·hold0·GPU/CPU/RAM 예약0이다. 실제 생성44개 객체(bootstrap15+PodGroup6+Service5+Job9+Pod9)가 독립 GET에서 모두404, SA token401/파일삭제다. 기존 controller4개 UID/Available1 유지, 기존20+신규1 PostgreSQL21개 정지를 확인했다. tag5419a012ab namespace/Queue는 정리 완료했으므로 재사용하지 않는다. scope.json의 이전 오류는 historical_errors로 보존하고 retained_for_review=false, cleanup_complete=true로 완료를 기록했다.
+
+관련 고유192시험(확대183 중 초기 harness16을 최신25로 대체), 신규25개 통과. 전체1,882개는 수집 수다. ruff/format337파일·제품 mypy218소스/새 script2개·고정45파일 검증. 제품 파일 변경0이라 wheel은 재빌드하지 않았다. 원본 `.local/serving-v054`, 원격 CI 실행 결과는 아니다.
+
+기존20DB는 시작/migrate하지 않았다. 이번 새 시험 DB만 재개했고 과거 별도 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`는 변경하지 않았다. 새 host/NRI/controller 설치·모델 다운로드·cache 삭제0. 추론 디스크의 최신 관측은 여전히 v0.47 부족이다.
+
+## 다음 큰 구현 묶음
+
+1. **T-VOL-03d2 bounded fault probe**: [검증 기준](volcano-fault-live-validation.md)에 따라 별도 명시 profile/version의 양 rank GPU 준비·collective 전 유한 대기와 삭제 요청/응답·container 종료 관측을 구현한다. 기존 immutable smoke는 유지하고 대기는 원래60초 안에 포함한다. 별도 scope/현재 자원·예산/시도 상한을 고정해 rank1 비정상 종료·peer 정리·정산을 검증한다. 단순 동일 smoke 재제출은 하지 않는다.
+2. **T-VOL-02 확장**: checkpoint/report/restore와 독립 group recovery. 현재 실제 수용을 journal 소실·node 전원 장애·독립 물리 반환 보장으로 해석하지 않는다.
+3. **C-OBS/추론·운영**: source/session/서명/receipt·durable ACK, 실제 GPU 추론/authority/fence/release, OIDC/HA·보고/ETA. 실제 모델 실행 전 공간을 다시 측정한다.
+
+사용자는 큰 구현→시험 묶음의 자율 진행을 요청했다. 이미 승인된 테스트 범위는 반복 질문하지 않는다. 새 host NRI/runtime 변경은 기존 승인에 포함하지 않는다.
+
+---
+
+# v0.53 이력 — Volcano 미배치 취소 복구 완료
 
 2026-09-19 KST. 기반 `dc3ff8d`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [복구 계약·실측](volcano-nonexecution-recovery.md) → [증거 JSON](../evidence/volcano-nonexecution-recovery-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
 

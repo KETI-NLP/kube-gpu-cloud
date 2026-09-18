@@ -1,6 +1,10 @@
-# 전체 개발·테스트 진행 현황 — v0.53
+# 전체 개발·테스트 진행 현황 — v0.54
 
-## v0.53 현재 판정
+## v0.54 현재 판정
+
+[실제 장애 시험](volcano-fault-live-validation.md)의 4개 시나리오를 수용했다: rank0 손실, PodGroup/Job POST 응답 유실, agent 종료+worker 강제 재시작. 같은 UID·원래 deadline·중복 생성/정산0, 복구 후 weights1.75를 확인했다. **rank1 손실은2회 완료 경합으로 미수용**이며 별도 bounded fault probe가 다음 구현이다. 총6attempt/9Job·76,000μC, 잔여924,000μC/hold·예약0·44객체404·21DB 정지다. 신규25/관련192시험 통과, 제품 package/API/schema 변경0. [증거 JSON](../evidence/volcano-fault-live-2026-09-19.json).
+
+## v0.53 당시 판정
 
 T-VOL-04의 [보존 journal 미배치 취소 복구](volcano-nonexecution-recovery.md)를 구현하고 v0.52 실제 잔여 사건을 해결했다. 같은 UID의 삭제 중 unbound Pod·Job Failed/count·전체 rank 증거로 정상 agent/worker 정산을 수행했다. Finished/Cancelled/ReleaseVerified, GPU/CPU/RAM 예약0, Credit hold180,000μC 해제·청구0·잔여1,000,000μC다. 잔여19자원404·token401/삭제·기존4controller 보존·20DB 정지를 확인했다. 독립 물리 반환·journal 소실 복구는 후속이다. 다음 큰 묶음은 T-VOL-03d 실제 rank/agent/worker/POST 장애 수용이며 [검증 JSON](../evidence/volcano-nonexecution-recovery-2026-09-19.json)에 최종 시험 집계를 기록한다.
 
