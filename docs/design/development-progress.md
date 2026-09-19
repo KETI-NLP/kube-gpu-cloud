@@ -1,4 +1,16 @@
-# 전체 개발·테스트 진행 현황 — v0.61
+# 전체 개발·테스트 진행 현황 — v0.62
+
+검증: 관련 고유257시험 통과, 전체2,188개 수집(신규30개). ruff/format393파일·mypy247소스·6wheel297자료·기존38migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+R-04c3b1 [호출 철회·결과 삭제](serving-invocation-disposition-contract.md)를 API/Python/CLI와 내구 DB에 연결했다. 실제 임시 DB/모의 엔진·HTTP/TLS·CLI·업그레이드·dump/restore에서 검증했다. 기본 backend 비활성이며 실제 생성 취소·Unknown 복구·GPU 반환 완료를 의미하지 않는다. [최종 증거](../evidence/serving-invocation-disposition-2026-09-19.json).
+
+[노드 실측 인계](workstation1-rebuild-handoff.md): workstation1 워커, workstation2 control-plane·etcd, Volcano/LWS4개 workstation1 고정, PV/Longhorn volume/replica0이다. 디스크 매체 I/O 오류 때문에 실제 GPU 추론을 보류한다. cluster mutation/GPU0, 과거DB23개 정지 유지다. 기존 실제 Volcano 학습/checkpoint 수용은 v0.57 이력이다.
+
+다음은 노드 복구와 독립적으로 R-04c3b2 backend 등록/회수·전용 audience의 local 계약을 구현하고, 실측 profile 수용 후 활성화를 검토한다. 실제 두 노드 GPU 추론·독립 할당/반환·OIDC/HA/ETA·보존 운영 정책은 남는다. 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.61 이력
 
 검증: 관련 고유397시험 통과(신규58), 전체2,158개 수집. ruff/format390파일·mypy246소스·6wheel295자료·기존37migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 초기 업그레이드17실패는 오래된 migration 개수 단언을 전체 이름·checksum 검사로 바꾸고 관련4모듈 재시험으로 대체했다. 전체 suite 재실행은 아니다.
 

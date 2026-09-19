@@ -33,6 +33,12 @@ def invocation_view(row, now):
     }
     if row["state"] == "Issued" and row["deadline"] <= now:
         result.update(state="Unknown", reason="ResponseDeadlineElapsed")
+    if row.get("withdrawn_at") is not None:
+        result.update(
+            state="Withheld",
+            response=None,
+            reason="ResponseErased" if row.get("response_erased_at") else "CallerWithdrawn",
+        )
     return public({**result, "automatic_resend_allowed": False})
 
 

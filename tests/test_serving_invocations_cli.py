@@ -69,6 +69,17 @@ def test_completion_python_client_cli_and_response_replay(h, tmp_path):
                 client.complete_serving(row["id"], {"prompt": "private CLI input"}, "cli-once")
                 == value
             )
+            state = client.serving_invocation_disposition(row["id"], value["id"])
+            assert state["output_deliverable"]
+            withdrawn = client.withdraw_serving_invocation(row["id"], value["id"])
+            assert withdrawn["withdrawn_at"] and withdrawn["output_retained"]
+            assert cli("withdraw-invocation", row["id"], value["id"]) == withdrawn
+            erased = cli("erase-invocation-output", row["id"], value["id"])
+            assert erased["response_erased_at"] and not erased["output_retained"]
+            assert client.erase_serving_invocation_output(row["id"], value["id"]) == erased
+            assert cli("invocation-disposition", row["id"], value["id"]) == erased
+            assert cli("invocation", row["id"], value["id"])["response"] is None
+            assert cli("complete", row["id"], str(spec), "--key", "cli-once")["response"] is None
         assert len(engine.calls) == 1
     finally:
         server.should_exit = True

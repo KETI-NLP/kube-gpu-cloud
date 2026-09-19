@@ -9207,6 +9207,114 @@
         "title": "ServingDraftView",
         "type": "object"
       },
+      "ServingInvocationDispositionView": {
+        "properties": {
+          "allocation_release_verified": {
+            "const": false,
+            "title": "Allocation Release Verified",
+            "type": "boolean"
+          },
+          "automatic_resend_allowed": {
+            "const": false,
+            "title": "Automatic Resend Allowed",
+            "type": "boolean"
+          },
+          "deployment_id": {
+            "format": "uuid",
+            "title": "Deployment Id",
+            "type": "string"
+          },
+          "engine_cancellation_verified": {
+            "const": false,
+            "title": "Engine Cancellation Verified",
+            "type": "boolean"
+          },
+          "group_blocked_by_invocation": {
+            "title": "Group Blocked By Invocation",
+            "type": "boolean"
+          },
+          "invocation_id": {
+            "format": "uuid",
+            "title": "Invocation Id",
+            "type": "string"
+          },
+          "output_deliverable": {
+            "title": "Output Deliverable",
+            "type": "boolean"
+          },
+          "output_retained": {
+            "title": "Output Retained",
+            "type": "boolean"
+          },
+          "response_erased_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Erased At"
+          },
+          "response_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Sha256"
+          },
+          "retention_policy": {
+            "const": "caller-managed-v1",
+            "title": "Retention Policy",
+            "type": "string"
+          },
+          "stored_state": {
+            "enum": [
+              "Issued",
+              "Succeeded",
+              "Unknown",
+              "Withheld"
+            ],
+            "title": "Stored State",
+            "type": "string"
+          },
+          "withdrawn_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Withdrawn At"
+          }
+        },
+        "required": [
+          "invocation_id",
+          "deployment_id",
+          "stored_state",
+          "withdrawn_at",
+          "response_erased_at",
+          "response_sha256",
+          "output_retained",
+          "output_deliverable",
+          "group_blocked_by_invocation",
+          "automatic_resend_allowed",
+          "engine_cancellation_verified",
+          "allocation_release_verified",
+          "retention_policy"
+        ],
+        "title": "ServingInvocationDispositionView",
+        "type": "object"
+      },
       "ServingInvocationView": {
         "properties": {
           "automatic_resend_allowed": {
@@ -19100,6 +19208,204 @@
           }
         },
         "summary": "Get"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}/disposition": {
+      "get": {
+        "operationId": "get_disposition_api_v1_serving_deployments__deployment_id__invocations__invocation_id__disposition_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invocation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invocation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingInvocationDispositionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Disposition"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}/output": {
+      "delete": {
+        "operationId": "erase_output_api_v1_serving_deployments__deployment_id__invocations__invocation_id__output_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invocation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invocation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingInvocationDispositionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Erase Output"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}/withdraw": {
+      "post": {
+        "operationId": "withdraw_api_v1_serving_deployments__deployment_id__invocations__invocation_id__withdraw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invocation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invocation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingInvocationDispositionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw"
       }
     },
     "/api/v1/serving-deployments/{deployment_id}/meter-sources": {

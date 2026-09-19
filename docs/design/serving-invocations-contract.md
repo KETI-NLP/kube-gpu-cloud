@@ -1,5 +1,7 @@
 # v0.61 — 추론 호출 API·내구 요청·Python/CLI
 
+후속 v0.62: [호출 철회·출력 삭제·복원 계약](serving-invocation-disposition-contract.md)이 이 문서의 결과 보존/삭제 미구현 부분을 갱신한다. [workstation1 재등록 인계](workstation1-rebuild-handoff.md)에 따라 실제 GPU 시험 gate는 공간뿐 아니라 디스크 I/O 건강 확인을 포함한다. 아래는 v0.61 구현 당시 기록이다.
+
 2026-09-19, 기반 `5c56b9e`, R-04c3a. 현재 사용자 권한과 고정 실행 그룹에 연결된 비스트리밍 completion 경로를 구현했다. [GroupAttempt](serving-groups-contract.md)·기존 quota/Credit는 유지한다. **실제 GPU 엔진 수용과 운영 backend 등록은 아직 미완료이며 기본 backend는 비활성이다.** 새 API가 있다고 실제 추론 서비스가 공개된 것으로 표시하지 않는다.
 
 ## 이번 환경 조사

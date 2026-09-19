@@ -632,6 +632,33 @@ class Client:
             "GET", f"/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}"
         )
 
+    def serving_invocation_disposition(self, deployment_id, invocation_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}"
+            f"/invocations/{UUID(str(invocation_id))}/disposition",
+        )
+
+    def withdraw_serving_invocation(self, deployment_id, invocation_id):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}"
+            f"/invocations/{UUID(str(invocation_id))}/withdraw",
+        )
+
+    def erase_serving_invocation_output(self, deployment_id, invocation_id):
+        from uuid import UUID
+
+        return self.request(
+            "DELETE",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}"
+            f"/invocations/{UUID(str(invocation_id))}/output",
+        )
+
     def serving_group(self, deployment_id):
         from uuid import UUID
 

@@ -1,0 +1,323 @@
+{
+  "observed_at": "2026-09-19T02:22:36.417887+00:00",
+  "developer_host": "san-Precision-5820-Tower",
+  "context": "local",
+  "access": "read-only kubectl GET",
+  "nodes": [
+    {
+      "name": "spark-6bd6",
+      "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "roles": {},
+      "taints": [],
+      "kubelet": "v1.35.5+rke2r2",
+      "ready": [
+        "True"
+      ]
+    },
+    {
+      "name": "workstation1",
+      "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "roles": {},
+      "taints": [],
+      "kubelet": "v1.35.5+rke2r2",
+      "ready": [
+        "True"
+      ]
+    },
+    {
+      "name": "workstation2",
+      "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+      "roles": {
+        "node-role.kubernetes.io/control-plane": "true",
+        "node-role.kubernetes.io/etcd": "true"
+      },
+      "taints": [
+        {
+          "effect": "NoSchedule",
+          "key": "node.kubernetes.io/unschedulable",
+          "timeAdded": "2026-06-11T02:33:20Z"
+        }
+      ],
+      "kubelet": "v1.35.5+rke2r2",
+      "ready": [
+        "True"
+      ]
+    }
+  ],
+  "control_pods": [
+    {
+      "namespace": "cattle-system",
+      "name": "rancher-67c8bfbd5b-2xkxj",
+      "node": "spark-6bd6",
+      "phase": "Running"
+    },
+    {
+      "namespace": "cattle-system",
+      "name": "rancher-67c8bfbd5b-lqdg2",
+      "node": "spark-6bd6",
+      "phase": "Running"
+    },
+    {
+      "namespace": "cattle-system",
+      "name": "rancher-67c8bfbd5b-z2jq2",
+      "node": "spark-6bd6",
+      "phase": "Running"
+    },
+    {
+      "namespace": "cattle-system",
+      "name": "rancher-webhook-f89b6654c-ktrdq",
+      "node": "workstation2",
+      "phase": "Running"
+    },
+    {
+      "namespace": "cattle-turtles-system",
+      "name": "rancher-turtles-controller-manager-b9694b89b-x7zw4",
+      "node": "spark-6bd6",
+      "phase": "Running"
+    },
+    {
+      "namespace": "kube-system",
+      "name": "etcd-workstation2",
+      "node": "workstation2",
+      "phase": "Running"
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-apiserver-workstation2",
+      "node": "workstation2",
+      "phase": "Running"
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-controller-manager-workstation2",
+      "node": "workstation2",
+      "phase": "Running"
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-scheduler-workstation2",
+      "node": "workstation2",
+      "phase": "Running"
+    }
+  ],
+  "workstation1_controllers": [
+    {
+      "namespace": "lws-system",
+      "name": "lws-controller-manager-6cd44cd85b-x6jgg",
+      "phase": "Running",
+      "claims": []
+    },
+    {
+      "namespace": "volcano-system",
+      "name": "volcano-admission-567d59dbcd-jzk6d",
+      "phase": "Running",
+      "claims": []
+    },
+    {
+      "namespace": "volcano-system",
+      "name": "volcano-admission-init-7n4w7",
+      "phase": "Succeeded",
+      "claims": []
+    },
+    {
+      "namespace": "volcano-system",
+      "name": "volcano-controllers-6788c6b664-6dfsx",
+      "phase": "Running",
+      "claims": []
+    },
+    {
+      "namespace": "volcano-system",
+      "name": "volcano-scheduler-8fc78865-7pnr8",
+      "phase": "Running",
+      "claims": []
+    }
+  ],
+  "persistent_volume_count": 0,
+  "longhorn_volume_count": 0,
+  "longhorn_replica_count": 0,
+  "longhorn_nodes": [
+    {
+      "name": "spark-6bd6",
+      "nodeID": null,
+      "volumeName": null,
+      "state": null,
+      "robustness": null,
+      "disks": {
+        "default-disk-f961b14c08d4ee8c": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true
+        }
+      }
+    },
+    {
+      "name": "workstation1",
+      "nodeID": null,
+      "volumeName": null,
+      "state": null,
+      "robustness": null,
+      "disks": {
+        "default-disk-c09263fb48ff4f78": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true
+        }
+      }
+    },
+    {
+      "name": "workstation2",
+      "nodeID": null,
+      "volumeName": null,
+      "state": null,
+      "robustness": null,
+      "disks": {
+        "default-disk-97d98db4fc83dec5": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true
+        }
+      }
+    }
+  ],
+  "workstation1_user_reported_storage": {
+    "source": "user pasted diagnostic; not a fresh host measurement",
+    "logical_volume_gib": 500,
+    "filesystem_df_size": "150G",
+    "filesystem_df_available": "85G",
+    "errors": [
+      "UNC",
+      "Unrecovered read error - auto reallocate failed",
+      "I/O error dev sda sector 325167240",
+      "EXT4-fs error dm-0 in ext4_setup_new_descs:1371 IO failure"
+    ],
+    "hardware_health": "unresolved"
+  },
+  "cluster_mutations": 0,
+  "gpu_trials": 0,
+  "unverified": [
+    "unmanaged local files/volumes",
+    "host SMART status",
+    "safe controller placement after drain",
+    "node reinstall and new UID",
+    "controller re-placement while preserving control-plane capacity"
+  ],
+  "controller_placement": {
+    "observed_at": "2026-09-19T02:30:51.298274+00:00",
+    "deployments": [
+      {
+        "namespace": "volcano-system",
+        "name": "volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "replicas": 1,
+        "readyReplicas": 1,
+        "nodeSelector": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "workstation1"
+        },
+        "affinity": {},
+        "tolerations": [],
+        "containers": [
+          {
+            "name": "admission",
+            "image": "docker.io/volcanosh/vc-webhook-manager:v1.15.2",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "namespace": "volcano-system",
+        "name": "volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "replicas": 1,
+        "readyReplicas": 1,
+        "nodeSelector": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "workstation1"
+        },
+        "affinity": {},
+        "tolerations": [],
+        "containers": [
+          {
+            "name": "volcano-controllers",
+            "image": "docker.io/volcanosh/vc-controller-manager:v1.15.2",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "namespace": "volcano-system",
+        "name": "volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "replicas": 1,
+        "readyReplicas": 1,
+        "nodeSelector": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "workstation1"
+        },
+        "affinity": {},
+        "tolerations": [],
+        "containers": [
+          {
+            "name": "volcano-scheduler",
+            "image": "docker.io/volcanosh/vc-scheduler:v1.15.2",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "namespace": "lws-system",
+        "name": "lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "replicas": 1,
+        "readyReplicas": 1,
+        "nodeSelector": {
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "workstation1"
+        },
+        "affinity": {},
+        "tolerations": [],
+        "containers": [
+          {
+            "name": "manager",
+            "image": "registry.k8s.io/lws/lws:v0.10.0",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "disruption_budgets": []
+  }
+}

@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.62: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02와 R-04c3b1의 [철회·삭제 수용 표](serving-invocation-disposition-contract.md), [경합 시험](../../tests/test_serving_invocation_disposition.py), [복원 시험](../../tests/test_serving_invocation_restore.py), [검증 JSON](../evidence/serving-invocation-disposition-2026-09-19.json)을 연결했다. 실제 임시 DB/HTTP와 모의 엔진의 제한 구현이다. 원본268행·운영 완료 판정은 유지한다. 노드 건강 문제는 [실측 인계](workstation1-rebuild-handoff.md)를 따른다.
+
 v0.61: FR-02/03/05/26/49/50/87·FR-75 부분·NFR-01/03·UR-02의 R-04c3a 증거를 [추론 호출 계약과 요구 표](serving-invocations-contract.md), [내구 호출·권한 시험](../../tests/test_serving_invocations.py), [고정 TLS 시험](../../tests/test_completion_backend.py), [HTTP/CLI 시험](../../tests/test_serving_invocations_cli.py), [schema037 업그레이드](../../tests/test_serving_invocations_upgrade.py)에 연결했다. 실제 GPU 모델·독립 deadline/반환·운영 backend 수용은 남는다. 원본268행은 유지한다.
 
 v0.60: FR-02/03/05/07/14/15/16/26·NFR-01/03·UR-02의 C-OBS-03b 부분 증거를 [archive 계약](observation-archive-contract.md), [원문 제거·hold/권한 시험](../../tests/test_observation_archive.py), [수집기/DB restore 시험](../../tests/test_observation_archive_outbox.py), [검증 JSON](../evidence/observation-archive-2026-09-19.json)에 연결했다. 개발용 local profile 수용이며 독립 저장소/실제 authority/전체 운영 완료로 올리지 않는다. 원본268행은 유지한다.

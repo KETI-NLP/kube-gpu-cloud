@@ -1,4 +1,30 @@
-# v0.61 현재 상태 — 추론 호출 API·내구 요청·Python/CLI
+# v0.62 현재 상태 — 호출 철회·결과 삭제·노드 재등록 인계
+
+검증: 관련 고유257시험 통과, 전체2,188개 수집(신규30개). ruff/format393파일·mypy247소스·6wheel297자료·기존38migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-19 KST, 기반 `2f3af72`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [철회/삭제 계약](serving-invocation-disposition-contract.md) → [노드 인계](workstation1-rebuild-handoff.md) → [검증 JSON](../evidence/serving-invocation-disposition-2026-09-19.json)을 읽는다.
+
+R-04c3b1: 현재 원래 caller의 철회·결과 삭제/상태를 API/Python/CLI로 구현했다. 실행 중 철회 후 늦은 출력 저장/반환을 막고, 성공 출력은 불변 hash receipt와 함께 DB에서 논리 삭제한다. 요청 key/digest·실행 사실·미확정 slot·quota/Credit는 보존한다. 삭제/철회가 생성 취소나 GPU 반환을 증명하지 않는다. 기본 backend·serving 실행 gate는 계속 비활성이다.
+
+실제 임시 PostgreSQL·loopback HTTP/TLS·별도 CLI, 동시 철회16요청·응답/프로세스 장애·audit rollback·populated037/038 업그레이드·철회/삭제 후 pg_dump/pg_restore를 검증했다. raw `.local/serving-v062`, wheels `.local/wheels-v062`. 기존 DB23개는 모두 정지이고 시작/migrate하지 않았다. 별도 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`도 유지했다. cluster mutation/설치/GPU 실행0이다.
+
+## 실행 환경과 재설치
+
+실제 조회에서 **workstation1은 워커, workstation2는 control-plane·etcd**이며 해당 Pod 위치를 대조했다. Rancher 본체는 spark-6bd6다. PV/Longhorn volume/replica는 각각0이지만 임의 host 파일이 없다는 증거는 아니다. Volcano/LWS controller4개 모두 workstation1/amd64에 고정되어 자동 이동하지 않는다. 재설치 전 고정 배치 변경·이동 검증 또는 유지보수 중단 후 복구가 필요하다. 이번에는 이동/삭제하지 않았다.
+
+사용자가 수행한 LV100→500GiB 확장에서 ext4 resize가 실패했고 후속 출력은 filesystem150G/여유85G다. `/dev/sda` UNC/Medium Error와 ext4 I/O failure가 있어, v0.61의 단순 공간 부족 gate를 **디스크 건강/재등록·UID·runtime 재검증**으로 갱신한다. 새 SMART/디스크 정상 여부·새 node UID는 미확인이다. 공간이 늘었다는 이유로 실제 GPU 시험을 재개하지 않는다.
+
+## 다음 구현과 검증
+
+1. **R-04c3b2 backend 등록/회수·audience의 local 계약**: 수용 profile/cluster/current UID와 trusted witness의 결합, 등록 철회·토큰 회전·진행 호출 경합을 구현한다. 실측 수용 증거 없는 backend는 활성화하지 않는다. 모의 witness를 실제 authority로 주입하지 않는다.
+2. **R-04b-GPU 실제 두 노드 수용**: 사용자 노드 복구 후 새 UID/디스크 건강·GPU/runtime·네트워크·Volcano/LWS 배치/preflight를 새 directory에서 재검증한다. 혼합 GPU 엔진 호환과 모델/rank·생성·worker 복구·정리는 아직 미수용이다.
+3. **독립 호출 복구·할당 반환/운영**: Unknown/Withheld의 독립 종료 근거, allocation authority·deadline/fencing·회계, OIDC/HA·ETA가 남는다. caller-managed 결과 보존의 TTL/hold·독립 삭제 이력과 C-OBS-03c도 후속이다. 임의 reset/슬롯 해제로 불확실성을 없애지 않는다.
+
+구형 v0.61 API binary 혼합 배포는 철회 필터를 우회하므로 미지원이다. 모든 API reader/writer를 정지한 뒤 schema039와 지원 binary를 함께 적용한다. 운영 배포/보존 DB 적용은 이번에 하지 않았다. 삭제 전 과거 backup으로 rollback하면 독립 삭제 이력 대조 없이 API를 재개하지 않는다.
+
+---
+
+# v0.61 이력 — 추론 호출 API·내구 요청·Python/CLI
 
 검증: 관련 고유397시험 통과(신규58), 전체2,158개 수집. ruff/format390파일·mypy246소스·6wheel295자료·기존37migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 초기 업그레이드17실패는 오래된 migration 개수 단언을 전체 이름·checksum 검사로 바꾸고 관련4모듈 재시험으로 대체했다. 전체 suite 재실행은 아니다.
 

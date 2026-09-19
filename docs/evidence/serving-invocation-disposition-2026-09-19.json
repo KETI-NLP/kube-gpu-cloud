@@ -1,0 +1,103 @@
+{
+  "version": "v0.62",
+  "date_kst": "2026-09-19",
+  "base_commit": "2f3af72",
+  "ticket": "R-04c3b1",
+  "status": "ImplementedAndLocallyValidatedBackendDisabled",
+  "development_host": "san-Precision-5820-Tower",
+  "execution_cluster": "designated test_cluster.yaml context local",
+  "cluster_inspection": "read-only GET node/pod/PV/Longhorn/controller/PDB; no exec",
+  "cluster_evidence": "cluster-roles-2026-09-19.json",
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "verification": {
+    "reports": {
+      "invocation": {
+        "tests": 83,
+        "passed": 83,
+        "failed": 0,
+        "sha256": "d7ca8124c31ba48501cf0d09b1a19d497071e226c2b758e1a18c59da6039fdea"
+      },
+      "regression": {
+        "tests": 172,
+        "passed": 172,
+        "failed": 0,
+        "sha256": "a8fc071a9dc4ef21859316286c4e05558eb89268e53c11f7ca9d1fc37f9a713f"
+      },
+      "restore": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "sha256": "bc996efb0a0b7c5d2d8745b2da00172e1862a3560e6680805efd2dfdd571d608"
+      }
+    },
+    "unique_final_passed": 257,
+    "new_tests": 30,
+    "collected": 2188,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 393,
+    "mypy_sources": 247,
+    "packaged_source_and_data_files": 297,
+    "wheels_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "b6b28c08f9fd08911e9061b0bdd8394847564ffa0399526e7e6435723b95fc10",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "e853babee544766c9549752ed5ec2567376697d90fa27bfac236be59d170c3db",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "97b566283bdf430fd61003d9e5a73118f351e64511ab170763344fbac6d2f5f2",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "703e62f14569e15d81360562c4fc566e572a92de3c07d8325a6c0d4f2a16df9d",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 38,
+    "existing_openapi_paths_and_schemas_unchanged": true,
+    "added_api_paths": 3,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "historical_databases_started_or_migrated": false,
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1409,
+      "fences": "balanced"
+    }
+  },
+  "limitations": [
+    "real GPU inference and backend activation not accepted",
+    "physical engine cancellation/allocation release unproven",
+    "Unknown/Withheld group slots stay blocked",
+    "caller-managed-v1 retention has no automatic TTL or physical backup/WAL erasure",
+    "pre-disposition DB rollback requires independent reconciliation",
+    "mixed older API writers/readers unsupported",
+    "workstation1 disk media I/O error unresolved; worker rebuild and UID validation pending"
+  ],
+  "next": [
+    "R-04c3b2 local backend registration/withdrawal and separate invocation audience",
+    "after node health/rejoin preflight: R-04b-GPU actual two-node inference acceptance",
+    "independent termination/allocation authority, OIDC/HA/ETA and retention operations"
+  ],
+  "cluster_evidence_sha256": "bcbb706ce4f2646a200ce421ce09149281434c652c39a08520fbc589bd74c641"
+}

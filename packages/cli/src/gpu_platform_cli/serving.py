@@ -24,6 +24,23 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.serving_invocation(deployment_id, invocation_id))
 
+    @serving.command("invocation-disposition")
+    def invocation_disposition(ctx: typer.Context, deployment_id: str, invocation_id: str):
+        with connection(ctx) as client:
+            emit(client.serving_invocation_disposition(deployment_id, invocation_id))
+
+    @serving.command("withdraw-invocation")
+    def withdraw_invocation(ctx: typer.Context, deployment_id: str, invocation_id: str):
+        """Withdraw output delivery; engine cancellation and resource release remain unproven."""
+        with connection(ctx) as client:
+            emit(client.withdraw_serving_invocation(deployment_id, invocation_id))
+
+    @serving.command("erase-invocation-output")
+    def erase_invocation_output(ctx: typer.Context, deployment_id: str, invocation_id: str):
+        """Withdraw and erase the retained DB output, preserving the request and send history."""
+        with connection(ctx) as client:
+            emit(client.erase_serving_invocation_output(deployment_id, invocation_id))
+
     @serving.command("validate")
     def validate(ctx: typer.Context, spec: Path):
         with connection(ctx) as client:

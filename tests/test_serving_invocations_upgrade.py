@@ -1,24 +1,30 @@
-"""Populated schema037 groups, Unknown holds, and audit survive the additive migration038."""
+"""Populated schema037/038 groups, invocations, Unknown holds, and audit survive upgrades."""
 
 import hashlib
+from datetime import timedelta
 from importlib.resources import files
 from types import SimpleNamespace
 from uuid import uuid4
 
 import psycopg
+import pytest
 from fastapi.testclient import TestClient
 from gpu_platform.adapters.postgres.bootstrap import OTHER_PROJECT, PROJECT, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.service import Service
+from gpu_platform.application.serving import ServingDeployments
+from gpu_platform.application.serving_invocation_disposition import ServingInvocationDisposition
 from gpu_platform.application.serving_invocations import ServingInvocationService
+from gpu_platform.domain.serving_invocations import completion_output
 from gpu_platform.transport.api import create_app
 from psycopg import sql
 from test_quota_accounting import query
 from test_serving_groups import prepared_group, worker
-from test_serving_invocations import Engine
+from test_serving_invocations import Engine, answer
 
 
-def test_populated037_upgrade_preserves_submitted_group_and_credit(postgres):
+@pytest.mark.parametrize("version", [37, 38])
+def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(postgres, version):
     name = "invoke_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
         c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
@@ -33,7 +39,7 @@ def test_populated037_upgrade_preserves_submitted_group_and_credit(postgres):
                 files("gpu_platform.adapters.postgres").joinpath("migrations").iterdir(),
                 key=lambda p: p.name,
             ):
-                if p.name.endswith(".sql") and p.name < "038":
+                if p.name.endswith(".sql") and p.name[:3].isdigit() and int(p.name[:3]) <= version:
                     body = p.read_text()
                     c.execute(body)
                     c.execute(
@@ -65,6 +71,27 @@ def test_populated037_upgrade_preserves_submitted_group_and_credit(postgres):
             row, binding, _ = prepared_group(h)
             w, _ = worker(h, binding)
             assert w.once()
+            prior_invocations = []
+            if version == 38:
+                # Seed through operations present in schema038; current read queries require039.
+                with db.uow() as u:
+                    actor = ServingDeployments.actor(u, h.token)
+                    group = u.serving_groups.get(actor.tenant_id, row["id"])
+                    now = u.credit_management.now()
+                    request = u.serving_invocations.issue(
+                        actor,
+                        group,
+                        "before-upgrade",
+                        Service.digest({"prompt": "old"}),
+                        Engine().witness(group),
+                        min(group["deadline"], now + timedelta(seconds=30)),
+                        now,
+                    )
+                    u.serving_invocations.finish(
+                        request["id"], "Succeeded", response=completion_output(answer(), 8)
+                    )
+                    u.commit()
+                prior_invocations = query(h, "SELECT * FROM control.serving_invocations")
             before = {
                 t: query(h, f"SELECT * FROM control.{t} ORDER BY 1")
                 for t in (
@@ -82,15 +109,30 @@ def test_populated037_upgrade_preserves_submitted_group_and_credit(postgres):
                 )
             }
             checksums = query(h, "SELECT * FROM public.schema_migrations ORDER BY name")
-            assert len(checksums) == 37
+            assert len(checksums) == version
             migrate(dsn)
             migrate(dsn)
             assert (
-                query(h, "SELECT * FROM public.schema_migrations ORDER BY name")[:37] == checksums
+                query(h, "SELECT * FROM public.schema_migrations ORDER BY name")[:version]
+                == checksums
             )
             for t, value in before.items():
                 assert query(h, f"SELECT * FROM control.{t} ORDER BY 1") == value
-            assert query(h, "SELECT * FROM control.serving_invocations") == []
+            upgraded = query(h, "SELECT * FROM control.serving_invocations")
+            assert [
+                {k: v for k, v in i.items() if k != "response_erased_at"} for i in upgraded
+            ] == prior_invocations
+            if version == 38:
+                assert (
+                    ServingInvocationService(db.uow).get(h.token, row["id"], request["id"])[
+                        "response"
+                    ]["text"]
+                    == "Paris"
+                )
+                erased = ServingInvocationDisposition(db.uow).change(
+                    h.token, row["id"], request["id"], erase=True
+                )
+                assert erased["response_sha256"] and not erased["output_retained"]
             manager = ServingInvocationService(db.uow, Engine())
             result = manager.complete(h.token, row["id"], {"prompt": "after upgrade"}, "upgrade")
             assert result["state"] == "Succeeded"
