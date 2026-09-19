@@ -1,4 +1,16 @@
-# 전체 개발·테스트 진행 현황 — v0.66
+# 전체 개발·테스트 진행 현황 — v0.67
+
+검증: 관련 고유171시험 최종 통과(신규72개), 전체2,527개 수집. ruff/format429파일·mypy272소스·6wheel324자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+R-04c3b4b-transport [전용 reader·observer provider](serving-provider-contract.md)를 구현했다. 고정 TLS/pin·분리 credential·전용 SA/37권한 전후 검사·미설치 RBAC·offline CLI/probe를 기존 witness/catalog/등록/호출에 연결했다. [최종 증거](../evidence/serving-provider-2026-09-19.json)는 실제 localhost TLS·임시 DB와 합성 runtime 측정의 제한 수용이다.
+
+전송 전 회수 차단·전송 후 Unknown/결과 보류·중복 전송 금지·회계 불변·DB 잠금 경계를 검증했다. 초기 시험 서버 종료 대기와 실행 중 policy/CLI 버전 불일치는 수정/재실행 후 미해결 실패0이다. 실제 cluster/GPU0, 과거DB23개 정지 유지, API/migration 추가0이다.
+
+실제 모델 측정 observer·내구 request fence·외부 epoch/철회 대조·처리량·실제 GPU 추론은 남는다. 다음은 논리 모델/파일 lock/rank tensor shard를 구분한 측정 계약/hook과 ingress tombstone이다. 실제 GPU는 [workstation1 건강/새 UID](workstation1-rebuild-handoff.md) 이후이며 Volcano 학습/checkpoint v0.57의 실측 수용과 구분한다. 기본 실행/복구 gate는 비활성이며 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.66 이력
 
 검증: 관련 고유371시험 최종 통과(신규82개), 전체2,455개 수집. ruff/format422파일·mypy267소스·6wheel319자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

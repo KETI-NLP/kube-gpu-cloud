@@ -1,5 +1,7 @@
 # v0.66 — 독립 live witness·전체 UID graph 검증
 
+후속 v0.67: [전용 reader/observer HTTPS provider·신원/권한 검토](serving-provider-contract.md)를 연결했다. 실제 runtime 측정기는 여전히 없으며 기본 serving/launch gate는 유지한다. 아래는 v0.66 검증기 계약이다.
+
 2026-09-19, R-04c3b4a. [파일 catalog](serving-catalog-contract.md)의 witness port에 Kubernetes 읽기·독립 runtime 서명 검증을 연결했다. 기본 서버에는 활성화하지 않는다. 실제 모델을 측정하고 서명하는 운영 observer, 전용 읽기 SA의 실제 권한 수용, 외부 최신 key/epoch 대조는 아직 없다. 합성 서명 시험은 실제 GPU 추론 수용이 아니다.
 
 ## 경계와 구성

@@ -1,4 +1,38 @@
-# v0.66 현재 상태 — 독립 live witness·전체 UID graph 검증
+# v0.67 현재 상태 — 전용 reader·observer HTTPS provider
+
+검증: 관련 고유171시험 최종 통과(신규72개), 전체2,527개 수집. ruff/format429파일·mypy272소스·6wheel324자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-19 KST, 기반 `df28330`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [provider 계약](serving-provider-contract.md) → [검증 JSON](../evidence/serving-provider-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+R-04c3b4b-transport를 구현했다. reader/observer/engine을 서로 다른 origin·credential로 제한하고, operator private 설정·CA/credential 원문 pin과 source authority를 현재 profile/config/group/전체 UID에 결합한다. 허용된 GET7경로와 자기 신원/권한 POST, observer challenge POST 외에는 전송하지 않는다. proxy/ambient CA/DNS/redirect를 사용하지 않고 응답 크기·중복 JSON key·2초 network deadline을 검사한다. 변경된 파일/회수 상태는 해당 인스턴스에서 latch한다.
+
+witness 앞뒤에 전용 ServiceAccount 이름·UID·정확한 그룹과37개 권한 검사를 수행한다. 필요한 읽기와 scope UID, 범위 밖 node/namespace/LWS 조회·mutation·secret/exec/log/token/RBAC 일부 금지를 대조한다. 이 행렬은 모든 가능한 RBAC 부재를 증명하지 않는다. 정상 witness당99 HTTP 요청이므로 운영 부하 수용 및 외부 현재 권한 lease/epoch 설계도 남는다.
+
+미설치 RBAC5객체 compiler와 `python -m gpu_platform.entrypoints.serving_provider`의 schema/rbac/inspect/probe를 제공한다. 앞3명령은 offline이며 명시 probe만 reader의 신원·권한을 조회한다. observer/engine/GPU를 실행하지 않고 runtime_measurement_verified/launch_authority=false를 유지한다. 새 source/키를 사용자 API로 등록하지 않는다.
+
+실제3개 localhost TLS origin·별도 credential·임시 PostgreSQL에서 기존 등록·scoped 호출·replay와 연결했다. reader 회수/과도한 권한은 전송 전에503·무기록, 전송 뒤에는 Unknown·응답 보류·재전송 금지로 이어진다. Credit/원장/예약/그룹 불변과 원격 witness 중 DB tenant 잠금이 없는 것을 검증했다. 새 HTTP API/DB migration0, raw `.local/serving-v067`, wheels `.local/wheels-v067`.
+
+초기2개 시험 실행은 병렬 TLS client 취소 후 모의 서버의 accept handshake 종료 대기 때문에 각각2시험 후 중단했다. 시험 서버 handshake 기한을 추가했다. 다음60시험 중 CLI1건은 실행 중 갱신한 권한 행렬을 새 subprocess만 읽어 발생한 fixture 버전 불일치였다. 최종 동일 소스의171시험은 전부 통과했으며 초기 raw/실패를 보존한다.
+
+**실제 모델 측정/서명 observer·내구 request fence·외부 최신 epoch 대조는 여전히 미완료다.** 이번은 통신/권한 경로이며 합성 서명 시험을 실제 모델 측정으로 계산하지 않는다. vLLM0.29.0 source 검토에서 일반 abort 경로만으로 durable tombstone 수용 근거를 확보하지 못했다. 논리 모델 bundle·파일 lock·rank별 tensor shard hash와 reload generation을 구분하는 실제 측정 계약/hook이 다음 핵심 작업이다. 근거와 추론의 범위는 계약서에 링크했다. 기본 serving/catalog/termination/launch gate는 비활성이다.
+
+## 환경·보존
+
+이번 실행 클러스터 접속·설치·변경·GPU 실행0. 개발 호스트 `san-Precision-5820-Tower`의 새 임시 DB·localhost만 사용했다. 과거DB23개 status3(정지), 시작/migrate0. migration001~041·고정45자료·기존 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`를 보존했다.
+
+[workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62 실측이 마지막 원격 근거다. workstation1 워커, workstation2 control-plane·etcd, Volcano/LWS controller4개 workstation1/amd64 고정이었다. SSD UNC/Medium Error·ext4 I/O 이후 건강/재설치/새 UID는 이번에 확인하지 않았다. Ready·여유 공간만으로 GPU 작업을 재개하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **R-04c3b4b-measurement**: 실제 rank별 로드 tensor/shard 측정·논리 모델 결합·reload/weight-update generation·GPU 비동기 완료·독립 signer 계약과 hook을 구현한다. v1 model_sha256를 각 rank의 전체 tensor hash로 가정하지 않는다. 임의 collective RPC/코드 실행을 공개하지 않고 최소 측정 함수만 검토한다.
+2. **R-04c3b4c 내구 ingress fence**: 엔진이 요청을 받는 시점의 durable intent/tombstone·전송 경합, rank별 실제 종료, 지연 요청/재시작/응답 유실/backup rollback을 검증한다. proxy 기록이나 abort 응답만으로 종료 receipt를 발급하지 않는다.
+3. **외부 권한/운영·실제 GPU gate**: 현재 epoch/철회 기록 대조·권한 lease와 API 부하 수용, reader/observer 설치 검토 후 [노드 건강/새 UID](workstation1-rebuild-handoff.md)·GPU/runtime/controller preflight를 진행한다. 실제2노드 모델 생성/복구/정리·fence, 독립 allocation 반환/정산·OIDC/HA/ETA·retention은 별도 수용한다.
+
+Volcano 학습/checkpoint v0.57 실제 수용과 이번 추론 provider의 로컬 수용을 구분한다. 사용자는 큰 구현·시험 묶음의 자율 진행을 요청했다. 다음 세션은 위 계약과 최종 증거에서 이어간다.
+
+---
+
+# v0.66 이력 — 독립 live witness·전체 UID graph 검증
 
 검증: 관련 고유371시험 최종 통과(신규82개), 전체2,455개 수집. ruff/format422파일·mypy267소스·6wheel319자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

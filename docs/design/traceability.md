@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.67: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b4b-transport [provider 계약](serving-provider-contract.md), [분리 TLS·권한·CLI 시험](../../tests/test_serving_provider.py), [기존 API·DB 경계 시험](../../tests/test_serving_provider_integration.py), [검증 JSON](../evidence/serving-provider-2026-09-19.json)을 연결했다. 실제 observer/reader 설치·GPU·내구 fence·처리량 수용은 남으며 원본268행과 운영 완료 판정은 보존한다.
+
 v0.66: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b4a [독립 witness 계약](serving-witness-contract.md), [graph/서명/회수 시험](../../tests/test_serving_witness.py), [DB·TLS·호출 경합 시험](../../tests/test_serving_witness_integration.py), [검증 JSON](../evidence/serving-witness-2026-09-19.json)을 연결했다. 실제 runtime observer·내구 fence·GPU 수용은 후속이며 원본268행과 운영 완료 상태는 유지한다.
 
 v0.65: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3c [요청 종료·복구 계약](invocation-recovery-contract.md), [수용/권한 시험](../../tests/test_invocation_recovery.py), [지연 전송·복원·CLI 시험](../../tests/test_invocation_recovery_boundaries.py), [검증 JSON](../evidence/invocation-recovery-2026-09-19.json)을 연결했다. 독립 provider의 합성 증언 수용이며 실제 GPU 종료·반환/과금의 완료로 올리지 않는다. 원본268행은 보존한다.

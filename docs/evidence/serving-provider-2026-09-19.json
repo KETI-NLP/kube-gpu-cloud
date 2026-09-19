@@ -1,0 +1,130 @@
+{
+  "version": "v0.67",
+  "date_kst": "2026-09-19",
+  "base_commit": "df28330",
+  "ticket": "R-04c3b4b-transport",
+  "status": "DedicatedWitnessProviderTransportAndReaderReviewValidatedRemoteMeasurementUnaccepted",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "verification": {
+    "reports": {
+      "provider-final": {
+        "tests": 60,
+        "passed": 59,
+        "failed": 1,
+        "sha256": "21040f386d9c3050db978785960daecd13c293b5a80e6062216f176f20801f17"
+      },
+      "acceptance-regression": {
+        "tests": 171,
+        "passed": 171,
+        "failed": 0,
+        "sha256": "9e0b2b6893c7c42a0b3789b3331deb5290af9345b1597c5c6def132ce16383ef"
+      }
+    },
+    "unique_final_passed": 171,
+    "unresolved_failures": 0,
+    "new_tests": 72,
+    "collected": 2527,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 429,
+    "mypy_sources": 272,
+    "wheels": 6,
+    "packaged_source_and_data_files": 324,
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "3192035cb7856c1605b9ba203daa14444ef63e311f532758b10a77ffd84ea83b",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "214b9e5e80f532f9e991198e8bf50115325224481deb1fee1742d46c68f7b168",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "29d29110d5df0ca89d4f59db43bb95e688a3df7671243a37b7433c9d1d6f8d95",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "a9c052c08e871c603e4ee1ebd6d93c54329026bae1da54e2ad5a00b5de6da5f1"
+    },
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 41,
+    "existing_openapi_unchanged": true,
+    "added_api_paths": 0,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "interrupted_preview_runs": [
+      {
+        "report": "provider.xml",
+        "completed_tests": 2,
+        "complete_run": false
+      },
+      {
+        "report": "integration.xml",
+        "completed_tests": 2,
+        "complete_run": false
+      }
+    ],
+    "fixture_corrections": [
+      "Bound TLS accept handshake timeout in the local test server after cancellation left fixture shutdown waiting; only these two disposable test processes were interrupted",
+      "A previous run loaded the old permission matrix while its CLI subprocess loaded an updated matrix. Final same-source 171-test run supersedes the one failed CLI case."
+    ],
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1534,
+      "fences": "balanced"
+    }
+  },
+  "implemented": [
+    "Strict fixed-scope operator configuration and three-origin/credential separation",
+    "Pinned TLS with only enumerated routes, bounded JSON, duplicate-key rejection, total 2-second network budget and no retries/redirects/proxy",
+    "Dedicated reader SelfSubjectReview, 37 permission checks and UID scope review before and after witness",
+    "Latched file/credential/authority change rejection and closed-provider rejection",
+    "Five-resource uninstalled least-privilege RBAC proposal and offline schema/rbac/inspect CLI; explicit read-only probe",
+    "Real loopback TLS and temporary DB registry/invocation integration preserving Unknown slots and accounting"
+  ],
+  "limitations": [
+    "No accepted remote actual model measurement/signing observer",
+    "No durable request fence/tombstone provider or physical GPU release proof; default gates remain disabled",
+    "Permission review covers the specified matrix, not every possible RBAC grant; no actual negative mutation requests",
+    "Normal witness makes 99 HTTP requests; production throughput, authority lease/epoch and load acceptance remain open",
+    "Separate origins/credentials do not by themselves establish operational independence",
+    "Root backup rollback and process restart require external latest authority/epoch reconciliation",
+    "Logical model bundle, file lock and rank tensor shard hashes need an explicit measured-model contract before runtime signer acceptance",
+    "No refreshed cluster health facts; workstation1 disk recovery/rejoin UID unknown"
+  ],
+  "upstream_review": {
+    "version": "vllm v0.29.0",
+    "sources": [
+      "https://github.com/vllm-project/vllm/blob/v0.29.0/vllm/v1/engine/async_llm.py#L761",
+      "https://github.com/vllm-project/vllm/blob/v0.29.0/vllm/v1/core/sched/scheduler.py#L2198",
+      "https://github.com/vllm-project/vllm/blob/v0.29.0/vllm/v1/worker/gpu_worker.py#L854"
+    ],
+    "conclusion": "Inspected abort/current-request cleanup paths do not supply acceptance evidence for a restart-durable delayed-request tombstone. collective_rpc/get_model are candidate extension points, not an accepted measurement protocol."
+  },
+  "preserved_unknown_attempt": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "next": [
+    "R-04c3b4b-measurement rank shard/model identity/reload generation contract and minimal hook",
+    "R-04c3b4c durable ingress request fence and independent termination",
+    "External current epoch/authority lease, API load acceptance, node health/rejoin and actual two-node GPU acceptance"
+  ]
+}

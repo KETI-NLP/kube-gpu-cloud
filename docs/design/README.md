@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.66
+# 공용 GPU 플랫폼 상세 설계 — v0.67
+
+현재 v0.67: [전용 provider·권한/TLS 계약](serving-provider-contract.md) → [진행 상태](status.md) → [검증 JSON](../evidence/serving-provider-2026-09-19.json). 실제 HTTPS transport·SA 신원/권한 재검사·미설치 RBAC/CLI를 연결했다. runtime 측정기·외부 epoch·내구 요청 차단과 실제 GPU 수용은 후속이다. 아래 현재/최신 표시는 버전별 이력이다.
 
 현재 v0.66: [독립 live witness·전체 UID graph 계약](serving-witness-contract.md) → [진행 상태](status.md) → [검증 JSON](../evidence/serving-witness-2026-09-19.json). v0.63~65의 등록/catalog/호출 복구에 독립 측정 검증과 키 회수 경로를 추가했다. 실제 observer·내구 fence 및 GPU 추론 수용은 남는다. workstation1은 단순 공간 부족이 아니라 디스크 I/O 건강/새 UID gate를 확인해야 한다. 아래 현재/최신 표시는 각 버전 당시 이력이다.
 

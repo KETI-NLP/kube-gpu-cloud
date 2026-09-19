@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.67: [전용 reader·observer HTTPS provider](docs/design/serving-provider-contract.md), 신원/권한 재검사, 미설치 RBAC 명세·offline CLI/probe를 기존 witness·catalog·호출에 연결했다. 실제 원격 측정기·내구 request fence·GPU 수용은 남는다. 검증과 다음 구현은 [현재 상태](docs/design/status.md)를 따른다.
+
 v0.66: [독립 live witness·전체 UID graph](docs/design/serving-witness-contract.md) 검증과 운영 key/epoch 회수, offline 검토 CLI를 기존 catalog·등록·호출 경로에 연결했다. 실제 모델 측정 observer와 내구 request fence의 운영 수용은 남아 있으며 기본 실행 gate는 유지한다. 검증과 다음 구현은 [현재 상태](docs/design/status.md)에 기록했다.
 
 v0.65: [독립 종료 증거·미확정 호출 복구](docs/design/invocation-recovery-contract.md)를 API/Python/CLI와 DB에 연결했다. 원래 Unknown/Withheld와 Credit/원장을 보존하고, 수용된 요청별 종료·내구 fence 증거로만 호출 slot을 해제한다. 실제 엔진 provider는 없으며 기본 복구는 비활성이다. [현재 상태](docs/design/status.md)에 검증과 인계를 기록했다.

@@ -1,5 +1,7 @@
 # 로컬 개발 — 구현·검증 증거
 
+v0.67: [전용 provider·권한·TLS](serving-provider-contract.md)를 서로 다른3개 localhost TLS origin·별도 credential과 임시 PostgreSQL에서 검증했다. 전후 SA/RBAC 회수·범위 밖 읽기 금지·pin 변경 latch·trickle 기한·Unknown/회계 불변·DB 잠금과 CLI/RBAC 검토를 포함한다. 전체 결과와 초기 TLS fixture 종료 대기/실행 중 policy 버전 불일치 기록은 [최종 JSON](../evidence/serving-provider-2026-09-19.json)에 남긴다. 실제 클러스터 변경이나 모델 측정기 수용은 아니다.
+
 v0.66: [독립 live witness](serving-witness-contract.md)의 새 challenge·전체 UID graph·runtime rank/image/model 서명·회수 latch와 실제 임시 DB/loopback TLS 통합을 검증했다. 신규82시험과 기존 회귀·정적검사·6wheel/319자료·기존41migration/고정45파일 보존 결과는 [최종 JSON](../evidence/serving-witness-2026-09-19.json)을 따른다. 초기 TLS fixture의 namespace 요약 응답 문제는 전체 metadata fixture 경로를 추가하여 수정했으며 실패 기록은 남긴다. 실제 cluster/GPU·운영 observer/fence 수용으로 계산하지 않는다.
 
 v0.52: [전용 agent·실제 GPU 수용](volcano-agent-live-validation.md)과 [검토 범위](volcano-agent-live-review.md)를 추가했다. 실제 SA27SSAR/4HTTP, 정상/실행 중 취소 수치·원장·Credit·UID정리 통과. 최초 미배치 실패와 inventory에 의한 시작 전 만료도 별도 보존했다. source 수정은 RBAC 이름 생성·native Job tracking finalizer·core ServiceList 타입 보충이다. 최종 관련회귀·정적검사·6wheel/261자료·고정45파일은 [실측 JSON](../evidence/volcano-agent-live-2026-09-19.json)을 따른다. 전체1,815개는 수집 수다.
