@@ -1,0 +1,106 @@
+{
+  "version": "v0.64",
+  "date_kst": "2026-09-19",
+  "base_commit": "ae00c70",
+  "ticket": "R-04c3b3",
+  "status": "LocalAcceptanceVerifierAndCatalogValidatedLiveWitnessAndGPUAcceptanceOutstanding",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "verification": {
+    "reports": {
+      "catalog-integration": {
+        "tests": 146,
+        "passed": 146,
+        "failed": 0,
+        "sha256": "93a0ed55f1882a497919e5f08757f7ecb0d1d150784a7babc9db67db1400a815"
+      },
+      "regression": {
+        "tests": 196,
+        "passed": 196,
+        "failed": 0,
+        "sha256": "681e5846071f0936632da0cc29a212a66e2e5296f504ac4e1814fddd37778e4d"
+      },
+      "catalog-final": {
+        "tests": 106,
+        "passed": 106,
+        "failed": 0,
+        "sha256": "e741cdfca694b7c506c191661a3c75772a8b64711bee901897e227ba8a3bf6fa"
+      }
+    },
+    "unique_final_passed": 264,
+    "new_tests": 91,
+    "collected": 2328,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 407,
+    "mypy_sources": 256,
+    "packaged_source_and_data_files": 307,
+    "wheels_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "2c28974d7f7271642e357153fc5c34087c04ae527703e8dd39fe845329e08981",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "cc8872664fe3669a67993def5eeb6db4d8cbbd3ca8f0376aea1647a657b28bac",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "1069b030317fc95bd08f044c49b3352d006f3c48dc0e4d87af0feb80b4f11226",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "c0b58d24bc81ea6bbb9a20483f5d2e0f461ec5e4c616c1eb90fd282df9b1e45e",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "catalog_entrypoint_packaged": true,
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 40,
+    "existing_openapi_unchanged": true,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "historical_databases_started_or_migrated": false,
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1454,
+      "fences": "balanced"
+    }
+  },
+  "review_fixes": [
+    "TLS context uses the exact CA bytes that were verified; engine token pin is checked on the same O_NOFOLLOW read used for Authorization",
+    "Time spent reading credential is included in request send deadline",
+    "Catalog witness errors are sanitized before durable intent; post-send evidence changes retain Unknown without releasing the slot"
+  ],
+  "limitations": [
+    "All acceptance signatures and witnesses in tests are synthetic; no real GPU bundle approved",
+    "The verifier trusts an independently configured reviewer attestation; it does not semantically validate trial logs or perform GPU tests",
+    "No production live witness provider or default server catalog activation; serving/launch gates unchanged",
+    "Historical catalog-root rollback across restart needs external epoch/approval reconciliation",
+    "Local file checks are point-in-time; trusted protected parent directories and host clock required",
+    "No physical request cancellation/allocation release authority; Unknown slot and Credit remain unchanged",
+    "Workstation1 disk health/reinstall/new node UID unverified; remote facts remain v0.62 observations"
+  ],
+  "preserved_unknown_attempt": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "next": [
+    "R-04c3c independent invocation termination/release evidence contract and adapter",
+    "R-04c3b4 independent live witness and operator key/epoch composition",
+    "R-04b-GPU after node health/rejoin preflight: real two-node GPU inference acceptance"
+  ]
+}

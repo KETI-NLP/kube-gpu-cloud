@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.64: [수용 자료 검증·파일 catalog](docs/design/serving-catalog-contract.md)를 구현했다. 검토자 서명/epoch·현재 승인 bundle·원본과 설정/노드 UID/CA/credential을 대조하고, offline schema/review CLI 및 기존 등록/호출에 연결한다. 실제 GPU 자료·운영 live witness는 없으며 기본 활성화는 계속 차단한다. 검증 결과와 다음 작업은 [현재 상태](docs/design/status.md)를 따른다.
+
 v0.63: [backend 등록/회수·전용 호출 credential](docs/design/serving-backends-contract.md)을 API/Python/CLI와 DB에 연결했다. 현재 cluster/node/group 신원·등록 교체·60초 token 회전과 잠금 후 재인증을 검사한다. 신뢰 catalog의 운영 구현과 실제 GPU 수용은 후속이며 기본 실행 gate는 유지한다. 최종 결과와 다음 작업은 [현재 상태](docs/design/status.md)를 따른다.
 
 v0.62: [호출 철회·결과 삭제·복원](docs/design/serving-invocation-disposition-contract.md)을 API/Python/CLI로 추가했다. 현재 권한·중복 실행 방지·미확정 회계를 유지한다. [노드 역할/재등록 인계](docs/design/workstation1-rebuild-handoff.md)에서 workstation1 워커, workstation2 control-plane·etcd를 실측 확인했다. 실제 GPU 추론은 디스크 건강 gate 이후다. 검증과 다음 작업은 [현재 상태](docs/design/status.md)를 따른다.

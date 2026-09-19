@@ -1,4 +1,16 @@
-# 전체 개발·테스트 진행 현황 — v0.63
+# 전체 개발·테스트 진행 현황 — v0.64
+
+검증: 관련 고유264시험 통과(신규91개), 전체2,328개 수집. ruff/format407파일·mypy256소스·6wheel307자료·기존40migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+R-04c3b3 [수용 자료 검증·파일 catalog·offline 검토](serving-catalog-contract.md)를 구현했다. 신뢰 검토자 서명/epoch·현재 승인 bundle·원본·config/UID/CA/credential 결합, 호출 전후 재검증과 새 검토 후 재등록을 기존 API/권한 흐름에 연결했다. [최종 증거](../evidence/serving-catalog-2026-09-19.json)는 임시 DB와 실제 loopback TLS의 합성 서명 fixture 검증이다.
+
+실제 GPU acceptance·운영 live witness provider가 없어 기본 활성화는 차단한다. 서명은 신뢰한 검토자의 증언이며 실제 GPU 연산/물리 취소·반환의 자동 검증이 아니다. Unknown·Credit/원장·기존 migration을 보존했다. 클러스터 접속/변경/GPU0, 과거 DB23개 정지 유지다.
+
+다음은 독립 호출 종료/회수 증거 capability와 replay/복원 계약, 독립 live witness 및 외부 key/epoch 운영이다. 실제 두 노드 GPU 추론은 [노드 건강/재등록 gate](workstation1-rebuild-handoff.md) 이후 수용한다. Volcano 학습/checkpoint v0.57 수용과 구분한다. OIDC/HA/ETA·독립 할당/fencing·retention 운영은 미완료이며 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.63 이력
 
 검증: 관련 고유306시험 통과(신규49개), 전체2,237개 수집. ruff/format401파일·mypy252소스·6wheel303자료·기존39migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

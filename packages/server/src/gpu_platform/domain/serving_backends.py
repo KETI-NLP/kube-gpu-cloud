@@ -1,7 +1,7 @@
 """Trusted server composition, distinct from user supplied registration metadata."""
 
 from dataclasses import dataclass
-from typing import Annotated, Literal, Protocol
+from typing import Annotated, Final, Literal, Protocol
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_invocations import CompletionBackend
 
-INVOCATION_AUDIENCE = "gpu-platform:serving-invocation:v1"
+INVOCATION_AUDIENCE: Final = "gpu-platform:serving-invocation:v1"
 TOKEN_PREFIX = "gpi_"
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 
@@ -41,7 +41,8 @@ class BackendCatalog(Protocol):
     Implementations must verify acceptance provenance and bind the fixed endpoint, CA,
     model, credential epoch and current cluster/node identity. A caller-supplied hash is
     not acceptance. resolve must perform no network I/O; witness runs outside transactions.
-    There is no production catalog implementation or automatic activation in this version.
+    The file adapter requires independent signed review and an explicit live witness provider.
+    Default server composition does not activate it automatically.
     """
 
     def resolve(self, profile_id: str, group: dict) -> ResolvedBackend: ...

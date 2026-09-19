@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.64: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b3 [수용 자료/catalog 계약](serving-catalog-contract.md), [서명/파일 시험](../../tests/test_serving_catalog.py), [DB/TLS 경합 시험](../../tests/test_serving_catalog_integration.py), [검증 JSON](../evidence/serving-catalog-2026-09-19.json)을 연결했다. 검토자의 증언/원본 무결성 검증이며 실제 GPU 시험·독립 live witness 수용을 대체하지 않는다. 원본268행과 운영 완료 판정은 유지한다.
+
 v0.63: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b2 [registry/audience 계약](serving-backends-contract.md), [통합 시험](../../tests/test_serving_backends.py), [경합/TLS/복원](../../tests/test_serving_backend_boundaries.py), [증거 JSON](../evidence/serving-backends-2026-09-19.json)을 연결했다. 모의 수용 catalog·임시 DB/실제 loopback 검증이며 실제 GPU/운영 catalog의 수용을 뜻하지 않는다. 원본268행과 전체 완료 판정은 유지한다.
 
 v0.62: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02와 R-04c3b1의 [철회·삭제 수용 표](serving-invocation-disposition-contract.md), [경합 시험](../../tests/test_serving_invocation_disposition.py), [복원 시험](../../tests/test_serving_invocation_restore.py), [검증 JSON](../evidence/serving-invocation-disposition-2026-09-19.json)을 연결했다. 실제 임시 DB/HTTP와 모의 엔진의 제한 구현이다. 원본268행·운영 완료 판정은 유지한다. 노드 건강 문제는 [실측 인계](workstation1-rebuild-handoff.md)를 따른다.

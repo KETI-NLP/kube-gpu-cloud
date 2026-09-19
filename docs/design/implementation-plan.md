@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.64: R-04c3b3의 [서명 검증·파일 catalog·offline 검토](serving-catalog-contract.md)를 구현했다. 실제 GPU 자료/운영 live witness 수용은 남는다. 다음 큰 묶음은 **R-04c3c 독립 호출 종료·회수 증거 계약/adapter → 노드 건강·새 UID·독립 live witness 및 실제 GPU 수용 → 운영 gate**다. 임의 slot 해제·과거 DB migration·클러스터 변경은 하지 않는다. 아래 버전은 이력이다.
+
 v0.63: R-04c3b2 [backend 등록/회수·전용 호출 인증](serving-backends-contract.md)의 local 계약을 구현했다. 다음은 **R-04c3b3 독립 수용 증거 검증/catalog adapter → 노드 건강·UID 재검증 후 R-04b-GPU 실측 → 독립 호출 종료/반환·운영 gate**다. 운영 catalog/OIDC/외부 회수 epoch가 없다는 제한을 유지한다. 아래 버전은 이력이다.
 
 v0.62 우선순위: **R-04c3b2 backend 등록/회수·전용 audience의 local 계약 → 노드 건강/재등록 후 R-04b-GPU 실제 2노드 수용 → 독립 호출 복구/할당 종료·운영 gate**. R-04c3b1의 [호출 철회·결과 삭제·복원](serving-invocation-disposition-contract.md)을 구현했다. workstation1은 워커이고 control-plane·etcd는 workstation2다. [재등록 인계](workstation1-rebuild-handoff.md)의 디스크 I/O 건강 gate를 공간 확보만으로 해제하지 않는다. C-OBS-03c·보존 TTL/독립 삭제 이력은 후속이다. 아래 버전별 설명은 이력이다.

@@ -1,5 +1,7 @@
 # v0.61 — 추론 호출 API·내구 요청·Python/CLI
 
+후속 v0.64: [수용 자료 검증·파일 catalog](serving-catalog-contract.md)를 추가하고 CA/credential을 검증한 바이트에 고정했다. 기한에 파일 읽기 시간을 포함하며 실제 GPU 수용·운영 witness는 별도 남는다. 아래는 버전별 이력이다.
+
 후속 v0.63: [backend 등록/회수와 전용 호출 credential](serving-backends-contract.md)을 추가했다. 신뢰 catalog port·등록 세대와 invocation 결합을 구현했지만 실제 수용 검증 catalog adapter는 없고 기본 활성화는 차단한다. 아래는 버전별 이력이다.
 
 후속 v0.62: [호출 철회·출력 삭제·복원 계약](serving-invocation-disposition-contract.md)이 이 문서의 결과 보존/삭제 미구현 부분을 갱신한다. [workstation1 재등록 인계](workstation1-rebuild-handoff.md)에 따라 실제 GPU 시험 gate는 공간뿐 아니라 디스크 I/O 건강 확인을 포함한다. 아래는 v0.61 구현 당시 기록이다.

@@ -10,6 +10,7 @@ dependencies = ["httpx>=0.28,<1", "gpu-platform-evidence", "gpu-platform-trainin
 
 [project.scripts]
 gpu-platform-server = "gpu_platform.entrypoints.main:main"
+gpu-platform-catalog = "gpu_platform.entrypoints.serving_catalog:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform"]

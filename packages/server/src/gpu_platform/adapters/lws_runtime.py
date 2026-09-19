@@ -25,7 +25,7 @@ DIGEST = "gpu-platform.dev/manifest-sha256"
 class LwsHTTPS:
     """Explicit fixed-origin TLS with a bounded, privately stored service-account credential."""
 
-    def __init__(self, server, ca_file, ca_sha256, token_file):
+    def __init__(self, server, ca_file, ca_sha256, token_file, *, ca_pem=None):
         parsed = urlsplit(server)
         if (
             parsed.scheme != "https"
@@ -37,12 +37,13 @@ class LwsHTTPS:
             or parsed.fragment
         ):
             raise ValueError("explicit HTTPS origin required")
-        if hashlib.sha256(Path(ca_file).read_bytes()).hexdigest() != ca_sha256:
+        ca_bytes = Path(ca_file).read_bytes() if ca_pem is None else ca_pem
+        if hashlib.sha256(ca_bytes).hexdigest() != ca_sha256:
             raise ValueError("CA pin mismatch")
         self.token_file = Path(token_file)
         self.http = httpx.Client(
             base_url=server.rstrip("/") + "/",
-            verify=ssl.create_default_context(cafile=ca_file),
+            verify=ssl.create_default_context(cadata=ca_bytes.decode("ascii")),
             trust_env=False,
             follow_redirects=False,
             timeout=10,

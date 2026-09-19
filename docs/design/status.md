@@ -1,4 +1,34 @@
-# v0.63 현재 상태 — backend 등록·회수·배포별 호출 credential
+# v0.64 현재 상태 — 수용 자료 검증·파일 catalog·운영 검토 CLI
+
+검증: 관련 고유264시험 통과(신규91개), 전체2,328개 수집. ruff/format407파일·mypy256소스·6wheel307자료·기존40migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-19 KST, 기반 `ae00c70`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [수용/catalog 계약](serving-catalog-contract.md) → [검증 JSON](../evidence/serving-catalog-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+R-04c3b3의 local verifier/adapter를 구현했다. 독립 검토자 Ed25519 서명과 issuer/epoch, 운영자가 현재 승인한 bundle, 모델·두 노드 rank·생성·worker 복구·정리 원본5개를 검증한다. profile/group/LWS/cluster/namespace/node UID와 model/image/고정 IP HTTPS/CA/engine credential epoch·바이트 digest를 결합한다. 최대24시간 수용 기한·잘못된 서명 용도·누락/오래된 자료·파일 변경을 거절한다.
+
+파일 catalog는 기존 등록/호출과 연결되며 resolve는 로컬 검증만 한다. 원격 witness/생성은 기존 DB transaction 밖에서 실행하고 앞뒤에 파일·기한·신원을 재검사한다. CA를 검증한 PEM으로 TLS context를 만들고 token은 O_NOFOLLOW로 읽은 동일 바이트의 pin을 검사하여 보낸다. token 읽기 시간도 전송 기한에 포함한다. 서명 검토·스키마용 `gpu-platform-catalog` console entry point와 `python -m gpu_platform.entrypoints.serving_catalog`를 제공한다.
+
+임시 PostgreSQL·실제 loopback TLS/HTTP·별도 CLI 프로세스에서 등록/발급/호출/재시작/교체 및 자료 변경 경합을 검증했다. 전송 전 실패는 무기록503, 전송 후 불확실성은 Unknown·결과 보류다. 자료 복구·새 catalog·token 회전으로 slot이나 Credit/원장을 해제하지 않는다. 기존 invocation upgrade/restore·group/TLS 경로도 회귀 검증했다. raw `.local/serving-v064`, wheels `.local/wheels-v064`.
+
+**실제 GPU 수용 자료·운영 live witness provider는 아직 없다.** 서버 기본 composition에는 catalog를 활성화하지 않았고 `serving=false`·launch gate도 유지한다. 새 verifier는 신뢰한 검토자의 증언과 파일 무결성을 검증하며 로그 의미/실제 GPU 시험을 자동 판정하지 않는다. 테스트 서명·자료를 운영 수용으로 계산하지 않는다. root까지 과거 backup으로 되돌린 뒤 재시작한 경우는 외부 최신 epoch/승인 기록 대조가 필요하다.
+
+## 환경·보존
+
+이번 클러스터 접속·설치·변경·GPU 실행0. 개발 호스트 `san-Precision-5820-Tower`에서만 작업했다. 과거 DB23개는 status3(정지), 시작/migrate하지 않았다. migration001~040·OpenAPI·고정45자료·기존 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`는 보존한다.
+
+[workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62 실측이 마지막 원격 근거다. workstation1은 워커, workstation2는 control-plane/etcd이며 Volcano/LWS controller4개는 workstation1/amd64 고정이었다. SSD UNC/Medium Error·ext4 I/O failure 이후 건강·재설치·새 UID는 이번에 확인하지 않았다. 노드 Ready/여유 공간만으로 이 gate를 해제하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **R-04c3c 독립 호출 종료/회수 증거 계약·adapter**: durable request lookup/cancel receipt capability를 확인하고 미지원은 유지한다. request/group/Pod/credential epoch·서명·단조 sequence·replay/복원/전송 경합과 Credit 불변을 검증한다. registry/시간 만료/단순 Pod 부재로 Unknown slot을 해제하지 않는다.
+2. **R-04c3b4 독립 live witness와 운영 composition 수용**: 실제 model/image/rank/전체 owner UID graph를 대조하는 reader, 검토자 외부 key/epoch·승인 운영을 구현·검토한다. 현재 port를 모의 echo로 배포하지 않는다.
+3. **R-04b-GPU**: 사용자 노드 복구 후 새 UID·디스크 건강·GPU/runtime·controller 배치/preflight와 실제 두 노드 모델/rank·생성·worker 복구·정리를 수용한다. 새 acceptance 자료를 독립 검토/서명한 뒤 명시적으로 등록한다.
+
+기존 실제 Volcano 학습/checkpoint는 v0.57 수용 이력이다. 추론 GPU 수용·독립 allocation/deadline/fencing·OIDC/HA/ETA·TTL/독립 삭제 이력/C-OBS 운영은 여전히 후속이다. 사용자는 큰 개발·테스트 묶음을 자율 진행하도록 요청했다. 다음 세션은 위 계약과 최종 증거에서 이어가며 실제 미수용 gate를 완료로 올리지 않는다.
+
+---
+
+# v0.63 이력 — backend 등록·회수·배포별 호출 credential
 
 검증: 관련 고유306시험 통과(신규49개), 전체2,237개 수집. ruff/format401파일·mypy252소스·6wheel303자료·기존39migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

@@ -1,5 +1,7 @@
 # v0.63 — backend 등록·회수·전용 호출 credential
 
+후속 v0.64: [서명된 수용 자료 검증·파일 catalog](serving-catalog-contract.md)를 추가했다. 현재 승인·검토자 서명·설정/원본/credential 결합과 offline 검토를 구현했으며, 실제 GPU 자료와 운영 live witness 없이 기본 활성화하지 않는다. 아래는 v0.63 구현 당시의 이력이다.
+
 2026-09-19, 기반 `ec8089d`, R-04c3b2의 local 계약. [호출](serving-invocations-contract.md)과 [철회/삭제](serving-invocation-disposition-contract.md)에 등록된 backend 선택·회수, 배포별 호출 권한을 연결했다. 실제 GPU 엔진 수용·운영 catalog 구현·OIDC·물리 생성 취소는 여전히 후속이다. 기본 catalog는 없고 `serving=false`·공개 launch gate를 유지한다. 클러스터·GPU·노드 디스크를 변경하지 않았다.
 
 ## 신뢰 경계와 모듈

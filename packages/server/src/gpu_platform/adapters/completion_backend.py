@@ -1,20 +1,35 @@
 """Private fixed-origin completion transport. No endpoint discovery or engine acceptance is implied."""
 
+import hashlib
 import json
 import time
 from datetime import UTC, datetime
 from uuid import UUID
 
 from gpu_platform.adapters.lws_runtime import LwsHTTPS
+from gpu_platform.adapters.object_provider import private_read
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_invocations import CompletionInput
 
 
 class PinnedCompletionBackend:
-    def __init__(self, server, ca_file, ca_sha256, token_file, group_id, lws_uid, witness):
+    def __init__(
+        self,
+        server,
+        ca_file,
+        ca_sha256,
+        token_file,
+        group_id,
+        lws_uid,
+        witness,
+        *,
+        token_sha256=None,
+        ca_pem=None,
+    ):
         self.group_id, self.lws_uid = str(UUID(group_id)), str(UUID(lws_uid))
+        self.token_sha256 = token_sha256
         # Reuse the reviewed fixed-origin TLS/CA configuration, never its Kubernetes paths.
-        self.transport = LwsHTTPS(server, ca_file, ca_sha256, token_file)
+        self.transport = LwsHTTPS(server, ca_file, ca_sha256, token_file, ca_pem=ca_pem)
         self.prove = witness
 
     def close(self):
@@ -35,14 +50,23 @@ class PinnedCompletionBackend:
         remaining = (deadline - datetime.now(UTC)).total_seconds()
         if not 0 < remaining <= 30 or deadline > group["deadline"]:
             raise Problem("ServingInvocationExpired", 409, "추론 요청 기한이 만료되었습니다.")
-        file = self.transport.token_file
-        if file.stat().st_mode & 0o077:
-            raise ValueError("private invocation credential file required")
-        with file.open() as stream:
-            credential = stream.read(16385).strip()
-        if not credential or len(credential) > 16384 or any(c.isspace() for c in credential):
-            raise ValueError("invalid invocation credential")
         end = time.monotonic() + remaining
+        try:
+            raw = private_read(self.transport.token_file, 16384)
+        except (OSError, ValueError):
+            raise ValueError("private invocation credential file required") from None
+        if self.token_sha256 and hashlib.sha256(raw).hexdigest() != self.token_sha256:
+            raise ValueError("invocation credential changed")
+        credential = raw.decode("ascii").strip()
+        if (
+            not credential
+            or len(credential) > 16384
+            or any(not 33 <= ord(c) <= 126 for c in credential)
+        ):
+            raise ValueError("invalid invocation credential")
+        remaining = min(end - time.monotonic(), (deadline - datetime.now(UTC)).total_seconds())
+        if remaining <= 0:
+            raise Problem("ServingInvocationExpired", 409, "추론 요청 기한이 만료되었습니다.")
         with self.transport.http.stream(
             "POST",
             "v1/completions",
