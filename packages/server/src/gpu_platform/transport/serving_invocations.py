@@ -39,8 +39,8 @@ class ServingInvocationDispositionView(BaseModel):
     retention_policy: Literal["caller-managed-v1"]
 
 
-def register_serving_invocations(app, service, run, token, key, backend=None):
-    manager = ServingInvocationService(service.uow, backend)
+def register_serving_invocations(app, service, run, token, key, backend=None, catalog=None):
+    manager = ServingInvocationService(service.uow, backend, catalog)
     disposition = ServingInvocationDisposition(service.uow)
     path = "/api/v1/serving-deployments/{deployment_id}"
 

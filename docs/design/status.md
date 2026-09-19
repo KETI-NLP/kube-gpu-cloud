@@ -1,4 +1,34 @@
-# v0.62 현재 상태 — 호출 철회·결과 삭제·노드 재등록 인계
+# v0.63 현재 상태 — backend 등록·회수·배포별 호출 credential
+
+검증: 관련 고유306시험 통과(신규49개), 전체2,237개 수집. ruff/format401파일·mypy252소스·6wheel303자료·기존39migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-19 KST, 기반 `ec8089d`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [등록/인증 계약](serving-backends-contract.md) → [검증 JSON](../evidence/serving-backends-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+R-04c3b2의 local 계약을 구현했다. tenant admin의 등록/교체/회수, 신뢰 catalog port·cluster/node/group/LWS·수용/config hash·engine credential epoch 결합, invocation의 불변 backend binding을 API/Python/CLI에 연결했다. 검증과 엔진 I/O는 DB 잠금 밖에서 수행하고 전송 전·결과 확정 전 현재 등록을 다시 검사한다.
+
+caller별 배포 전용 opaque token(audience `gpu-platform:serving-invocation:v1`, 최대60초/원래 group 기한)을 hash로 보존한다. 새 발급은 이전 token을 회수한다. 현재 신원/소속 revision·승인자·만료·등록 회수를 검사하고 잠금 대기 후에도 재인증한다. 관리 API/다른 배포/타인 결과에는 사용할 수 없다. CLI는 새0600파일에만 저장하고 비밀을 stdout/실패 traceback에 출력하지 않는다. upstream에는 별도 engine credential만 사용한다.
+
+실제 임시 PostgreSQL·loopback HTTP/TLS·별도 CLI, 동시 등록8개/회전8개, 교체/회수·token rotation의 진행 호출 경합, 잠금 대기 후 재인증, populated037/038/039 upgrade와 등록/회수 후 pg_dump/pg_restore를 검증했다. raw `.local/serving-v063`, wheels `.local/wheels-v063`. 예비47시험 뒤 잠금 후 재인증을 포함한 최종 신규48시험을 다시 검증했고, 기존 upgrade에039 case를 추가했다. quota/Credit/원장/group 불변을 확인했다.
+
+기본 catalog는 없으며 실제 수용 자료를 검증하는 운영 catalog 구현은 아직 없다. 사용자 hash/URL/token이나 모의 catalog로 운영 활성화하지 않는다. 공개 serving/launch gate도 유지한다. 등록/토큰 회수는 물리 생성 취소·Unknown 해소·GPU 반환이 아니다. 과거 backup rollback에 대한 독립 epoch 대조와 구형 API binary 혼합 배포는 미수용이다.
+
+## 환경·보존 상태
+
+이번 클러스터 접속/설치/변경/GPU 실행0이다. 개발 호스트는 `san-Precision-5820-Tower`이며 기존 DB23개는 모두 정지, 시작/migrate하지 않았다. 별도 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`도 보존했다.
+
+[workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62 실측이 마지막 환경 근거다. workstation1 워커·workstation2 control-plane/etcd, Volcano/LWS controller4개 workstation1/amd64 고정, PV/Longhorn volume/replica0이었다. 디스크 UNC/Medium Error·ext4 I/O failure 이후 건강·재설치/새 UID는 아직 확인하지 않았다. Ready/공간 증가만으로 GPU 실행을 재개하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **R-04c3b3 수용 자료 검증/catalog adapter**: 독립 GPU 수용 bundle의 schema/출처·profile/config/credential epoch 결합과 운영 설정 검토를 구현한다. 파일 존재/hash만으로 backend를 활성화하지 않는다. 실제 수용 자료가 없는 현재 profile은 비활성이다.
+2. **독립 호출 복구와 회수 완료**: Unknown/Withheld에 독립 종료/취소·할당 반환 근거를 연결한다. registry 교체나 token 회전으로 미확정 slot을 해제하지 않는다. 엔진이 제공하지 않는 request lookup/cancel 완료 증거를 가정하지 않는다.
+3. **R-04b-GPU 실제 두 노드 수용**: 사용자 노드 복구 후 새 UID·디스크 건강·GPU/runtime·컨트롤러 배치/preflight를 새 directory에서 확인한다. 혼합 GPU 모델/rank·생성·worker 복구·정리를 수용한다. allocation authority·독립 deadline/fencing·OIDC/HA/ETA·TTL/독립 삭제 이력/C-OBS 운영은 후속이다.
+
+사용자가 큰 개발·시험 묶음의 자율 진행을 요청했다. 다음 세션은 위 계약과 최종 증거부터 읽고 로컬 작업을 이어간다. 실제 운영 catalog/노드 변경이나 과거 DB migration을 완료한 것으로 보고하지 않는다.
+
+---
+
+# v0.62 이력 — 호출 철회·결과 삭제·노드 재등록 인계
 
 검증: 관련 고유257시험 통과, 전체2,188개 수집(신규30개). ruff/format393파일·mypy247소스·6wheel297자료·기존38migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

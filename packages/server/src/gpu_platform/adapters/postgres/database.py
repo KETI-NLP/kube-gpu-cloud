@@ -35,6 +35,7 @@ from gpu_platform.adapters.postgres.recovery import Recovery
 from gpu_platform.adapters.postgres.reports import Reports
 from gpu_platform.adapters.postgres.repositories import Operations, Workloads
 from gpu_platform.adapters.postgres.serving import Serving
+from gpu_platform.adapters.postgres.serving_backends import ServingBackends
 from gpu_platform.adapters.postgres.serving_groups import ServingGroups
 from gpu_platform.adapters.postgres.serving_invocations import ServingInvocations
 from gpu_platform.adapters.postgres.serving_metering import ServingMetering
@@ -98,6 +99,7 @@ class PgUnitOfWork:
         self.reader_providers = ReaderProviders(self.conn)
         self.workloads = Workloads(self.conn)
         self.serving = Serving(self.conn)
+        self.serving_backends = ServingBackends(self.conn)
         self.serving_groups = ServingGroups(self.conn)
         self.serving_invocations = ServingInvocations(self.conn)
         self.serving_metering = ServingMetering(self.conn)

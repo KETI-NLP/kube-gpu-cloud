@@ -1,4 +1,4 @@
-"""Populated schema037/038 groups, invocations, Unknown holds, and audit survive upgrades."""
+"""Populated schema037/038/039 groups, invocations, erasures, and Unknown holds survive upgrades."""
 
 import hashlib
 from datetime import timedelta
@@ -23,7 +23,7 @@ from test_serving_groups import prepared_group, worker
 from test_serving_invocations import Engine, answer
 
 
-@pytest.mark.parametrize("version", [37, 38])
+@pytest.mark.parametrize("version", [37, 38, 39])
 def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(postgres, version):
     name = "invoke_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -72,7 +72,7 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
             w, _ = worker(h, binding)
             assert w.once()
             prior_invocations = []
-            if version == 38:
+            if version >= 38:
                 # Seed through operations present in schema038; current read queries require039.
                 with db.uow() as u:
                     actor = ServingDeployments.actor(u, h.token)
@@ -91,6 +91,10 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                         request["id"], "Succeeded", response=completion_output(answer(), 8)
                     )
                     u.commit()
+                if version == 39:
+                    ServingInvocationDisposition(db.uow).change(
+                        h.token, row["id"], request["id"], erase=True
+                    )
                 prior_invocations = query(h, "SELECT * FROM control.serving_invocations")
             before = {
                 t: query(h, f"SELECT * FROM control.{t} ORDER BY 1")
@@ -108,6 +112,9 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                     "audit",
                 )
             }
+            if version == 39:
+                for table in ("serving_invocation_withdrawals", "serving_invocation_erasures"):
+                    before[table] = query(h, f"SELECT * FROM control.{table} ORDER BY 1")
             checksums = query(h, "SELECT * FROM public.schema_migrations ORDER BY name")
             assert len(checksums) == version
             migrate(dsn)
@@ -120,7 +127,8 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                 assert query(h, f"SELECT * FROM control.{t} ORDER BY 1") == value
             upgraded = query(h, "SELECT * FROM control.serving_invocations")
             assert [
-                {k: v for k, v in i.items() if k != "response_erased_at"} for i in upgraded
+                {k: v for k, v in i.items() if version == 39 or k != "response_erased_at"}
+                for i in upgraded
             ] == prior_invocations
             if version == 38:
                 assert (
@@ -133,6 +141,11 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                     h.token, row["id"], request["id"], erase=True
                 )
                 assert erased["response_sha256"] and not erased["output_retained"]
+            if version == 39:
+                old = ServingInvocationService(db.uow).get(h.token, row["id"], request["id"])
+                assert old["response"] is None and old["reason"] == "ResponseErased"
+            assert query(h, "SELECT * FROM control.serving_backends") == []
+            assert query(h, "SELECT * FROM control.serving_invocation_credentials") == []
             manager = ServingInvocationService(db.uow, Engine())
             result = manager.complete(h.token, row["id"], {"prompt": "after upgrade"}, "upgrade")
             assert result["state"] == "Succeeded"

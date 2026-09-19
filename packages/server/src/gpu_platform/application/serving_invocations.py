@@ -7,6 +7,7 @@ from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
 from gpu_platform.application.serving import ServingDeployments
 from gpu_platform.domain.models import Problem
+from gpu_platform.domain.serving_backends import TOKEN_PREFIX, require_backend, select_backend
 from gpu_platform.domain.serving_invocations import (
     CompletionBackend,
     CompletionInput,
@@ -43,19 +44,30 @@ def invocation_view(row, now):
 
 
 class ServingInvocationService:
-    def __init__(self, uow, backend: CompletionBackend | None = None):
+    def __init__(self, uow, backend: CompletionBackend | None = None, catalog=None):
+        if backend is not None and catalog is not None:
+            raise ValueError("choose a registered catalog or an explicit isolated test backend")
         self.uow = uow
         self.backend = backend or DisabledCompletionBackend()
+        self.catalog = catalog
 
     @staticmethod
     def access(u, credential, deployment_id, *, lock=False):
-        actor = ServingDeployments.actor(u, credential)
+        actor = (
+            u.serving_backends.authenticate(credential, deployment_id, u.identity)
+            if credential.startswith(TOKEN_PREFIX)
+            else ServingDeployments.actor(u, credential)
+        )
         row = u.serving.get(actor, deployment_id)
         u.identity.authorize(actor, row["project_id"], "submit")
         if lock:
             # Match the serving stop/worker lock order. Release before all backend I/O.
             u.credit_execution.lock(actor.tenant_id)
             row = u.serving.get(actor, deployment_id, lock=True)
+            if credential.startswith(TOKEN_PREFIX):
+                # Rotation uses this same guard. The credential may have changed while
+                # waiting for it, so the pre-lock authentication is not sufficient.
+                actor = u.serving_backends.authenticate(credential, deployment_id, u.identity)
         return actor, row
 
     @staticmethod
@@ -100,11 +112,14 @@ class ServingInvocationService:
                 return replay
             group = u.serving_groups.get(actor.tenant_id, deployment_id)
             self.live(u, actor, deployment, group)
+            registration, backend = select_backend(
+                u.serving_backends, self.catalog, group, self.backend
+            )
             if u.serving_invocations.busy(group["id"]):
                 raise Problem(
                     "ServingInvocationUnresolved", 409, "진행 중 또는 미확정 요청이 있습니다."
                 )
-        witness = self.backend.witness(group)
+        witness = backend.witness(group)
         with self.uow() as u:
             actor, deployment = self.access(u, credential, deployment_id, lock=True)
             group = u.serving_groups.get(actor.tenant_id, deployment_id, lock=True)
@@ -112,6 +127,7 @@ class ServingInvocationService:
             if replay is not None:
                 return replay
             self.live(u, actor, deployment, group)
+            require_backend(u.serving_backends, self.catalog, group, registration)
             now = u.credit_management.now()
             witness = validate_witness(witness, group, now)
             if u.serving_invocations.busy(group["id"]):
@@ -120,6 +136,8 @@ class ServingInvocationService:
                 )
             deadline = min(group["deadline"], now + timedelta(seconds=30))
             row = u.serving_invocations.issue(actor, group, key, digest, witness, deadline, now)
+            if registration is not None:
+                u.serving_backends.bind(row["id"], registration["id"])
             u.operations.audit(
                 actor,
                 group["project_id"],
@@ -131,9 +149,9 @@ class ServingInvocationService:
 
         try:
             output = completion_output(
-                self.backend.complete(group, str(row["id"]), body, deadline), body["max_tokens"]
+                backend.complete(group, str(row["id"]), body, deadline), body["max_tokens"]
             )
-            after = self.backend.witness(group)
+            after = backend.witness(group)
         except Exception:
             # Do not retain upstream exception text, prompts, tokens, or raw engine responses.
             return self.failed(credential, deployment_id, row, "Unknown", "RuntimeOutcomeUnknown")
@@ -143,6 +161,7 @@ class ServingInvocationService:
                 actor, deployment = self.access(u, credential, deployment_id, lock=True)
                 current = u.serving_groups.get(actor.tenant_id, deployment_id, lock=True)
                 self.live(u, actor, deployment, current)
+                require_backend(u.serving_backends, self.catalog, current, registration)
                 now = u.credit_management.now()
                 after = validate_witness(after, current, now)
                 if now >= deadline or any(

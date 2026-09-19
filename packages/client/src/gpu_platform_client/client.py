@@ -632,6 +632,48 @@ class Client:
             "GET", f"/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}"
         )
 
+    def serving_backend(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/backend"
+        )
+
+    def register_serving_backend(self, deployment_id, profile_id, revision, reason, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/backend",
+            json={"profile_id": str(UUID(str(profile_id))), "revision": revision, "reason": reason},
+            headers={"Idempotency-Key": key},
+        )
+
+    def revoke_serving_backend(self, deployment_id, revision, reason, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/backend/revoke",
+            json={"revision": revision, "reason": reason},
+            headers={"Idempotency-Key": key},
+        )
+
+    def issue_invocation_credential(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "POST", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/invocation-credentials"
+        )
+
+    def revoke_invocation_credential(self, deployment_id, credential_id):
+        from uuid import UUID
+
+        return self.request(
+            "DELETE",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/invocation-credentials/{UUID(str(credential_id))}",
+        )
+
     def serving_invocation_disposition(self, deployment_id, invocation_id):
         from uuid import UUID
 

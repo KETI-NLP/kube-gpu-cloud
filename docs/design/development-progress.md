@@ -1,4 +1,16 @@
-# 전체 개발·테스트 진행 현황 — v0.62
+# 전체 개발·테스트 진행 현황 — v0.63
+
+검증: 관련 고유306시험 통과(신규49개), 전체2,237개 수집. ruff/format401파일·mypy252소스·6wheel303자료·기존39migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+R-04c3b2 [backend 등록/회수·전용 호출 인증](serving-backends-contract.md)의 local 계약을 구현했다. 신뢰 profile/실행 신원 결합, CAS/불변 backend binding, caller별60초 token 회전과 잠금 후 재인증을 API/Python/CLI에 연결했다. 실제 DB·HTTP/TLS·CLI·업그레이드/복원 검증이며 [최종 증거](../evidence/serving-backends-2026-09-19.json)를 따른다.
+
+실제 수용 자료 검증 catalog adapter는 아직 없고 기본 등록/실행 활성화는 차단한다. 등록 회수는 생성 취소·미확정 해소·GPU 반환을 보장하지 않는다. quota/Credit/원장을 유지한다. 이번 클러스터 접속/변경/GPU0, 과거DB23개 정지 유지다. 기존 실제 Volcano 학습/checkpoint는 v0.57 수용 이력이며 두 노드 GPU 추론은 별도로 남아 있다.
+
+다음은 R-04c3b3 독립 수용 bundle/catalog adapter와 Unknown/Withheld의 독립 종료/반환 연계다. 실제 GPU 추론은 [노드 건강/재등록 gate](workstation1-rebuild-handoff.md) 후 진행한다. 운영 OIDC/HA/ETA·외부 epoch/rollback·보존 정책이 미완료이며 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.62 이력
 
 검증: 관련 고유257시험 통과, 전체2,188개 수집(신규30개). ruff/format393파일·mypy247소스·6wheel297자료·기존38migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

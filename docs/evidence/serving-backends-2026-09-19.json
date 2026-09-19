@@ -1,0 +1,95 @@
+{
+  "version": "v0.63",
+  "date_kst": "2026-09-19",
+  "base_commit": "ec8089d",
+  "ticket": "R-04c3b2",
+  "status": "ImplementedAndLocallyValidatedTrustedCatalogRequired",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "verification": {
+    "reports": {
+      "backend-final": {
+        "tests": 48,
+        "passed": 48,
+        "failed": 0,
+        "sha256": "559f926bd446361f3423fa0b94c1a49470e5bacdb0e101060cd32787440938c7"
+      },
+      "regression": {
+        "tests": 258,
+        "passed": 258,
+        "failed": 0,
+        "sha256": "76a684f0dc022fc404c87b00963c2e20d9c950753dd67f803fc2358bc50e8872"
+      }
+    },
+    "unique_final_passed": 306,
+    "new_tests": 49,
+    "collected": 2237,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 401,
+    "mypy_sources": 252,
+    "packaged_source_and_data_files": 303,
+    "wheels_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "cc8872664fe3669a67993def5eeb6db4d8cbbd3ca8f0376aea1647a657b28bac",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "827b4bd3271956b28e670e72e606d75326504b38beb50561fc5114fd39987fdd",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "97b566283bdf430fd61003d9e5a73118f351e64511ab170763344fbac6d2f5f2",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "2c28974d7f7271642e357153fc5c34087c04ae527703e8dd39fe845329e08981"
+    },
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 39,
+    "existing_openapi_paths_and_schemas_unchanged": true,
+    "added_api_paths": 4,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "historical_databases_started_or_migrated": false,
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1433,
+      "fences": "balanced"
+    }
+  },
+  "important_review_fix": "Reauthenticate delegated credential after acquiring rotation guard; token could be revoked while waiting. Covered before dispatch and before result commit.",
+  "limitations": [
+    "SyntheticCatalog is a test fixture; production acceptance verifier/catalog not implemented",
+    "default registration and invocation backend unavailable; serving/launch gates unchanged",
+    "opaque API invocation audience is separate from dedicated upstream engine credential; OIDC not implemented",
+    "withdrawal/rotation does not prove physical engine cancellation or release Unknown slot",
+    "old backup rollback requires independent epoch/revocation reconciliation; mixed older API binaries unsupported",
+    "last workstation1 role/storage facts are v0.62 observations; health/reinstall not newly confirmed"
+  ],
+  "preserved_unknown_attempt": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "next": [
+    "R-04c3b3 independent acceptance-bundle validation and catalog adapter",
+    "independent invocation termination/allocation release evidence",
+    "after workstation1 health/rejoin preflight: actual two-node GPU inference acceptance"
+  ]
+}

@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.63: R-04c3b2 [backend 등록/회수·전용 호출 인증](serving-backends-contract.md)의 local 계약을 구현했다. 다음은 **R-04c3b3 독립 수용 증거 검증/catalog adapter → 노드 건강·UID 재검증 후 R-04b-GPU 실측 → 독립 호출 종료/반환·운영 gate**다. 운영 catalog/OIDC/외부 회수 epoch가 없다는 제한을 유지한다. 아래 버전은 이력이다.
+
 v0.62 우선순위: **R-04c3b2 backend 등록/회수·전용 audience의 local 계약 → 노드 건강/재등록 후 R-04b-GPU 실제 2노드 수용 → 독립 호출 복구/할당 종료·운영 gate**. R-04c3b1의 [호출 철회·결과 삭제·복원](serving-invocation-disposition-contract.md)을 구현했다. workstation1은 워커이고 control-plane·etcd는 workstation2다. [재등록 인계](workstation1-rebuild-handoff.md)의 디스크 I/O 건강 gate를 공간 확보만으로 해제하지 않는다. C-OBS-03c·보존 TTL/독립 삭제 이력은 후속이다. 아래 버전별 설명은 이력이다.
 
 v0.61 우선순위: **R-04b-GPU 실제 2노드 추론 → R-04c3b 수용된 backend 등록·호출 철회/복구 → 실제 할당/독립 종료·운영 gate**. R-04c3a의 [호출 API·내구 요청·Python/CLI](serving-invocations-contract.md)를 구현했다. workstation1 이미지 저장 공간은 최신 점검에서도 기준 미달이다. C-OBS-03c는 보존된 후속 운영 티켓이며 실제 GPU 추론의 수용을 대신하지 않는다. 최종 검증 집계는 [현재 상태](status.md)를 따른다. 아래 단계 설명은 버전별 이력이다.
