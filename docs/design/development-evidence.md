@@ -1,5 +1,7 @@
 # 로컬 개발 — 구현·검증 증거
 
+v0.66: [독립 live witness](serving-witness-contract.md)의 새 challenge·전체 UID graph·runtime rank/image/model 서명·회수 latch와 실제 임시 DB/loopback TLS 통합을 검증했다. 신규82시험과 기존 회귀·정적검사·6wheel/319자료·기존41migration/고정45파일 보존 결과는 [최종 JSON](../evidence/serving-witness-2026-09-19.json)을 따른다. 초기 TLS fixture의 namespace 요약 응답 문제는 전체 metadata fixture 경로를 추가하여 수정했으며 실패 기록은 남긴다. 실제 cluster/GPU·운영 observer/fence 수용으로 계산하지 않는다.
+
 v0.52: [전용 agent·실제 GPU 수용](volcano-agent-live-validation.md)과 [검토 범위](volcano-agent-live-review.md)를 추가했다. 실제 SA27SSAR/4HTTP, 정상/실행 중 취소 수치·원장·Credit·UID정리 통과. 최초 미배치 실패와 inventory에 의한 시작 전 만료도 별도 보존했다. source 수정은 RBAC 이름 생성·native Job tracking finalizer·core ServiceList 타입 보충이다. 최종 관련회귀·정적검사·6wheel/261자료·고정45파일은 [실측 JSON](../evidence/volcano-agent-live-2026-09-19.json)을 따른다. 전체1,815개는 수집 수다.
 
 v0.51: [실제 학습 CPU 시험](volcano-training-cpu-validation.md)3시나리오·6rank Job/3PodGroup·독립 최종404 재조회 통과. 관련103개 자동시험(새10개), ruff/format328파일·mypy218제품소스·새 script 타입 검사 통과. 전체1,769개는 수집만 했고 이번 전체 회귀 실행 주장은 하지 않는다. [검증 JSON](../evidence/volcano-training-cpu-2026-09-19.json). 제품 package·migration·OpenAPI·의존성 변경0.

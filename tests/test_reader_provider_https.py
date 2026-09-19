@@ -158,6 +158,8 @@ def tls(tmp_path):
                     data["status"]["evaluationError"] = "sensitive upstream details"
                 if state.fault == "boolean":
                     data["status"]["allowed"] = "true"
+            elif getattr(state, "snapshot_all", None):
+                data = state.snapshot_all(self.path)
             elif self.path.endswith("/kube-system"):
                 data = {"metadata": {"uid": values["cluster_uid"]}}
                 if state.fault == "scope":

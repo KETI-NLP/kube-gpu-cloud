@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.66: R-04c3b4a [독립 witness·전체 UID graph 검증](serving-witness-contract.md)을 구현했다. 다음은 **R-04c3b4b 실제 모델/rank 측정 observer·전용 reader 권한·외부 key/epoch 수용 → R-04c3b4c 엔진 내구 request fence capability 수용 → 노드 건강/새 UID 후 R-04b-GPU → allocation/운영 gate**다. 이번 root loader는 runtime 측정 source용이며 termination authority 등록 기능을 대신하지 않는다. 기존 v0.65 복구는 기본 비활성을 유지한다. 아래는 버전별 이력이다.
+
 v0.65: R-04c3c의 [독립 요청 종료 서명·복구 경로](invocation-recovery-contract.md)를 구현했다. 다음은 **R-04c3b4 독립 live witness·durable request fence capability의 운영 수용 경로 → 노드 건강/새 UID gate 후 R-04b-GPU → allocation 반환·운영 gate**다. 임의 HTTP cancel/Pod404를 증거로 받지 않으며 실제 provider는 미확인·기본 비활성이다. 아래는 버전별 이력이다.
 
 v0.64: R-04c3b3의 [서명 검증·파일 catalog·offline 검토](serving-catalog-contract.md)를 구현했다. 실제 GPU 자료/운영 live witness 수용은 남는다. 다음 큰 묶음은 **R-04c3c 독립 호출 종료·회수 증거 계약/adapter → 노드 건강·새 UID·독립 live witness 및 실제 GPU 수용 → 운영 gate**다. 임의 slot 해제·과거 DB migration·클러스터 변경은 하지 않는다. 아래 버전은 이력이다.

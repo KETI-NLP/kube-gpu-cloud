@@ -1,0 +1,112 @@
+{
+  "version": "v0.66",
+  "date_kst": "2026-09-19",
+  "base_commit": "81af0d2",
+  "ticket": "R-04c3b4a",
+  "status": "IndependentGraphAndSignedRuntimeWitnessVerifierValidatedActualObserverUnaccepted",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "verification": {
+    "reports": {
+      "integration-regression": {
+        "tests": 254,
+        "passed": 248,
+        "failed": 6,
+        "sha256": "c6d5902984066a543a43bb6310e8a93863febea9a5db4ca326f305a2454c6e44"
+      },
+      "integration-final": {
+        "tests": 49,
+        "passed": 49,
+        "failed": 0,
+        "sha256": "95b767bcb9cd106d40c243b2159c0ce9bb940f112e994b6203ce76d4ce9c374d"
+      },
+      "witness-acceptance-final": {
+        "tests": 82,
+        "passed": 82,
+        "failed": 0,
+        "sha256": "a75a3cb7249237272912d8b37e1a0b4b92db88e9adaecfdd6a1b2e718a439448"
+      }
+    },
+    "unique_final_passed": 371,
+    "unresolved_failures": 0,
+    "new_tests": 82,
+    "collected": 2455,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 422,
+    "mypy_sources": 267,
+    "wheels": 6,
+    "packaged_source_and_data_files": 319,
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "3192035cb7856c1605b9ba203daa14444ef63e311f532758b10a77ffd84ea83b",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "0e949f9d6b601d14dad6d23902dc8e3061024d159c663e0aaeb1ed0149eae80c",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "29d29110d5df0ca89d4f59db43bb95e688a3df7671243a37b7433c9d1d6f8d95",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "a9c052c08e871c603e4ee1ebd6d93c54329026bae1da54e2ad5a00b5de6da5f1"
+    },
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 41,
+    "existing_openapi_unchanged": true,
+    "added_api_paths": 0,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "resolved_test_fixture_failure": "Six new integration tests initially failed because the shared TLS fixture intercepted kube-system and returned only UID. Added opt-in full typed namespace snapshot; all seven integrations, 42 existing reader tests and final 82 new witness tests pass.",
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1507,
+      "fences": "balanced"
+    }
+  },
+  "implemented": [
+    "Bounded read-only two-node Kubernetes graph with full controller UID/name/kind/API ancestry",
+    "Challenge-bound domain-separated independent model/image/rank/container generation testimony verification",
+    "Current profile/config-bound authority, private-file checks, expiry and latched observed revocation",
+    "Before/after graph, authority, wall and monotonic freshness checks outside DB transactions",
+    "Offline operator root/schema CLI without activation or signing",
+    "Existing registration/invocation integration; preserve Unknown slots, no resend and unchanged accounting"
+  ],
+  "limitations": [
+    "Actual independently accepted runtime measurement/signing observer and dedicated reader RBAC acceptance are not implemented or deployed",
+    "capability_acceptance_sha256 references operator review; digest alone is not runtime capability proof",
+    "No actual durable request fence/tombstone provider; termination verifier remains disabled by default",
+    "Synthetic signatures and loopback Kubernetes objects do not prove real GPU inference or physical termination/release",
+    "Local root restore and process restart require external latest epoch/approval/revocation reconciliation",
+    "Two graph snapshots are not an atomic Kubernetes transaction or a persistent physical-state guarantee",
+    "Five-second budget rejects late results but cannot forcibly cancel an injected callback; transports must bound their own I/O",
+    "No actual cluster refresh; workstation1 disk health/reinstall/new UID remain unknown"
+  ],
+  "preserved_unknown_attempt": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "next": [
+    "R-04c3b4b actual runtime observer and dedicated reader authority acceptance",
+    "R-04c3b4c durable engine request fence capability and external epoch reconciliation",
+    "R-04b-GPU after node health/rejoin preflight; allocation/deadline/fencing/settlement and operational gates"
+  ]
+}

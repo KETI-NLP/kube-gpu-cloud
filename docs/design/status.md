@@ -1,4 +1,36 @@
-# v0.65 현재 상태 — 독립 요청 종료 증거·미확정 호출 복구
+# v0.66 현재 상태 — 독립 live witness·전체 UID graph 검증
+
+검증: 관련 고유371시험 최종 통과(신규82개), 전체2,455개 수집. ruff/format422파일·mypy267소스·6wheel319자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-19 KST, 기반 `81af0d2`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [witness 계약](serving-witness-contract.md) → [검증 JSON](../evidence/serving-witness-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+R-04c3b4a를 구현했다. namespace/node/LWS/StatefulSet/Pod의 전체 owner UID 관계, 고정 manifest·rank/node·실행 image/container/restart generation을 검증한다. 각 요청의 새256-bit challenge에 대한 별도 runtime 관측자 서명에서 실제 모델 digest·두 rank 신원·현재 source/epoch를 대조하고, 관측 앞뒤 graph·권한·5초 freshness를 재검사한다. 페이지 일부·중복 UID·owner 충돌/순환/삭제·추가 컨테이너·오래되거나 재사용된 증언을 거절한다.
+
+운영자가 지정한 private root의 profile/config·key/epoch·만료를 확인한다. 변경/삭제/권한 오류가 관측되면 해당 인스턴스를 계속 무효로 유지하여 파일 원복만으로 다시 켜지지 않게 했다. offline schema/review CLI는 신뢰 설정만 검사하며 runtime 수용이나 활성화를 선언하지 않는다. 사용자 key/URL/token 등록 API는 없다.
+
+기존 catalog·등록·scoped credential·호출에 연결했다. 등록/전송 전 실패는503이며 새 의도를 만들지 않는다. 전송 후 미확정은 Unknown·응답 보류·동일 key 재전송 금지와 unresolved slot을 유지한다. Credit/원장/예약/그룹에는 새 회계 효과가 없다. 실제 임시 PostgreSQL·loopback TLS에서 이 경계를 검증했다.
+
+초기 통합6시험은 기존 TLS fixture가 kube-system metadata를 UID만 반환하여 실패했다. 전체 typed snapshot을 선택할 수 있도록 fixture를 수정하고 신규7통합+기존42reader 시험, 최종 신규82시험을 통과했다. 실패 raw를 보존하고 최신 test identity 결과로 집계했다. raw `.local/serving-v066`, wheels `.local/wheels-v066`.
+
+**실제 runtime 측정/서명 observer와 내구 request fence provider는 아직 없다.** 이번 검증기는 독립적으로 수용한 주체의 증언을 확인한다. runtime model 측정을 Ready·설정 echo·모델 이름 조회로 대체하지 않는다. capability_acceptance_sha256는 운영자의 검토 참조이며 자체 proof가 아니다. 기본 catalog/termination_verifier·serving/launch gate는 계속 비활성이다. root backup 재시작의 anti-rollback은 외부 최신 epoch/승인/철회 대조가 필요하다.
+
+## 환경·보존
+
+이번 클러스터 접속·설치·변경·GPU 실행0. 개발 호스트 `san-Precision-5820-Tower`의 새 임시 DB와 loopback만 사용했다. 과거DB23개 status3(정지), 시작/migrate0. migration001~041·고정45자료·기존 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`를 보존했고 API/migration 추가0이다.
+
+[workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62 원격 실측이 마지막 근거다. workstation1 워커, workstation2 control-plane·etcd, Volcano/LWS controller4개 workstation1/amd64 고정이었다. SSD UNC/Medium Error·ext4 I/O 이후 디스크 건강·재설치·새 UID는 미확인이다. Ready·여유 용량만으로 GPU 작업을 재개하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **R-04c3b4b 실제 observer/reader 운영 수용**: 실제 엔진에서 rank별 로드 모델·이미지·container generation을 독립 측정하는 방식과 전용 SA·key 소유/권한을 검토한다. 현재 검증기에 제공할 provider와 외부 현재 epoch/철회 대조를 구현하고, 로컬/CPU fault 검증 후 실제 GPU로 수용한다. 사용자가 입력한 hash나 config echo를 측정으로 쓰지 않는다.
+2. **R-04c3b4c 내구 request fence capability**: 엔진 지원을 확인하고 지연 전송·재시작·단절·backup rollback 뒤에도 tombstone을 보존하는 provider를 검증한다. witness root는 termination authority 등록이 아니며 미지원 기능은 비활성이다.
+3. **R-04b-GPU / 운영 gate**: 노드 건강/새 UID·GPU/runtime·controller 배치 preflight 이후 실제2노드 추론 생성·worker 복구·정리/지연 요청 fence를 수용한다. 독립 allocation/deadline/fencing·반환/정산·OIDC/HA/ETA·retention은 별도 완료 기준이다.
+
+Volcano 학습/checkpoint v0.57의 실제 수용과 이번 추론 검증기의 로컬 수용을 구분한다. 사용자는 큰 개발·시험 묶음을 자율 진행하도록 요청했다. 다음 세션은 이 계약과 증거에서 이어간다.
+
+---
+
+# v0.65 이력 — 독립 요청 종료 증거·미확정 호출 복구
 
 검증: 관련 고유259시험의 최종 결과 통과(신규45개), 전체2,373개 수집. ruff/format415파일·mypy262소스·6wheel314자료·기존40migration/고정45파일·기존 OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

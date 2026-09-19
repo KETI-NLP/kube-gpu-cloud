@@ -1,5 +1,7 @@
 # v0.64 — 서명된 추론 수용 자료·파일 catalog
 
+후속 v0.66: [독립 live witness·전체 UID graph 검증기](serving-witness-contract.md)와 운영 root 회수·CLI를 추가했다. 실제 측정 observer/reader 권한과 GPU 수용은 아직 필요하다. 기본 catalog/실행 gate는 비활성이다.
+
 후속 v0.65: [독립 요청 종료·복구](invocation-recovery-contract.md)를 중앙에 연결했다. catalog/registry 교체 자체는 여전히 Unknown을 해소하지 않는다. 별도 수용된 관측자와 durable request fence 증거가 필요하며 실제 provider는 미확인이다. 아래는 v0.64 이력이다.
 
 2026-09-19, 기반 `ae00c70`, R-04c3b3의 **로컬 검증기·adapter·운영 검토 도구**를 구현했다. [등록/호출 권한](serving-backends-contract.md)에 연결한다. 실제 GPU 수용 자료, 독립 live witness 구현, 운영 배포는 아직 없다. `serving=false`와 기존 launch gate는 유지하며 기본 서버는 catalog를 구성하지 않는다.

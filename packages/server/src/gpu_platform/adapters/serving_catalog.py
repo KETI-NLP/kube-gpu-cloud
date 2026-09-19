@@ -164,7 +164,8 @@ class FileBackendCatalog:
 
     witness(configuration, group) runs outside transactions. It must use an independent
     reader, never infer acceptance from Ready or echo this catalog's signed metadata.
-    No production witness implementation is supplied by this adapter.
+    IndependentServingWitness supplies graph/signature verification; an actually accepted
+    independent runtime measurement provider is still required for production use.
     """
 
     def __init__(self, config_file, witness):
