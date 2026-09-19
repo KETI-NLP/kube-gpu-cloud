@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.68
+# 공용 GPU 플랫폼 상세 설계 — v0.69
+
+현재 v0.69: [UW-01 계약](user-workload-contract.md) → [사용자 예제](../../examples/user-workloads/README.md) → [현재 상태](status.md) → [검증 JSON](../evidence/user-workloads-2026-09-20.json). 일반 작업 명세·오프라인 정책 검증·Python/CLI를 구현했다. 실제 제출·compiler·admission/Credit 연결은 UW-02/03 후속이다. 아래 현재/최신 표시는 버전별 이력이다.
 
 현재 v0.68: [사용자 코드·모델·데이터 계약](user-workloads.md) → [rank별 텐서 측정](tensor-measurement-contract.md) → [현재 상태](status.md). CPU 메모리 측정·load/update barrier·v2 별도 서명 관측·offline CLI를 구현했다. 실제 엔진 adapter·원격 신뢰 경로와 일반 작업 제출은 미구현이다. 아래 현재/최신 표시는 버전별 이력이다.
 

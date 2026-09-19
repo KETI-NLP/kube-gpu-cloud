@@ -7,6 +7,7 @@ members = [
     "gpu-platform-agent",
     "gpu-platform-cli",
     "gpu-platform-client",
+    "gpu-platform-contracts",
     "gpu-platform-evidence",
     "gpu-platform-server",
     "gpu-platform-training-sdk",
@@ -179,12 +180,16 @@ version = "0.1.0"
 source = { editable = "packages/cli" }
 dependencies = [
     { name = "gpu-platform-client" },
+    { name = "gpu-platform-contracts" },
+    { name = "pydantic" },
     { name = "typer" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "gpu-platform-client", editable = "packages/client" },
+    { name = "gpu-platform-contracts", editable = "packages/contracts" },
+    { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "typer", specifier = ">=0.21,<1" },
 ]
 
@@ -193,11 +198,26 @@ name = "gpu-platform-client"
 version = "0.1.0"
 source = { editable = "packages/client" }
 dependencies = [
+    { name = "gpu-platform-contracts" },
     { name = "httpx" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "httpx", specifier = ">=0.28,<1" }]
+requires-dist = [
+    { name = "gpu-platform-contracts", editable = "packages/contracts" },
+    { name = "httpx", specifier = ">=0.28,<1" },
+]
+
+[[package]]
+name = "gpu-platform-contracts"
+version = "0.1.0"
+source = { editable = "packages/contracts" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.12,<3" }]
 
 [[package]]
 name = "gpu-platform-evidence"

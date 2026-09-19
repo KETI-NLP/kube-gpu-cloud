@@ -1,3 +1,33 @@
+# v0.69 현재 상태 — 사용자 작업 명세·오프라인 계획·CLI
+
+검증: 관련 고유148시험 통과(신규92개), 전체2,700개 수집. ruff/format442파일·mypy283소스·7wheel335자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-20 KST, 기반 `4d4cd69`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [UW-01 구현 계약](user-workload-contract.md) → [사용자 작업 범위](user-workloads.md) → [예제](../../examples/user-workloads/README.md) → [검증 JSON](../evidence/user-workloads-2026-09-20.json)을 읽는다.
+
+**UW-01을 로컬 명세/정책 비교/자원 계획/Python·CLI 범위에서 완료했다.** 새 `gpu-platform-contracts`는 server/DB/Kubernetes를 의존하지 않고 client/CLI가 재사용한다. 사용자 image digest·argv·공개 환경/Secret key 참조·데이터/model/output/checkpoint mount·node/GPU/CPU/RAM/time·adapter/reporting/checkpoint를 표현한다. 임의 모델명/코드를 선택하며 플랫폼에서 사용자 코드를 import하거나 argv를 shell로 재해석하지 않는다.
+
+strict frozen 계약, canonical revision digest, 전체 node 자원 합계·정수 GPU-seconds/CPU-millicore-seconds, 오프라인 project/pool/기한/registry/architecture/network/참조 권한/상한 검사와 capability 진단을 구현했다. container/torchrun/LWS의 registry는 계약 지원이며 실제 실행 adapter 수용이 아니다. `gpuctl workload schema [--policy]`, `adapters`, `validate FILE [--policy FILE]`를 추가했고 token/CA/네트워크를 사용하지 않는다. 출력은 원문 argv/환경/Secret 참조를 노출하지 않는다.
+
+성공은 `DraftValidatedNotAdmitted`, admission_required=true, execution/reservation/image_resolution_verified=false, credit_quote=null이다. 현재 보고가 없어 ETA는 항상 unknown이다. policy JSON은 사용자가 편집 가능한 오프라인 비교 자료이고 현재 권한·동시 사용량·가용 quota의 증명이 아니다. **일반 작업 서버 제출/저장·Kubernetes compiler·현재 admission/Credit·취소/반환 연결은 아직 없다.** 기존 시험용 submit/API·41migration·OpenAPI는 유지한다.
+
+## 검증·환경
+
+신규92시험: 서로 다른 전처리/사용자 모델 학습, argv 원형·불변 revision·정수 합계·권한/경로/JSON/기한·capability·출력 비노출·서버 import 없는 실제 CLI. 기존 실제 localhost CLI/worker·quota/Credit·serving plan을 포함한 최종148시험은103.24초에 모두 통과했다. raw `.local/workloads-v069`, wheels `.local/wheels-v069`.
+
+7패키지 wheel을 빌드했다. 별도 venv에서 계약/client/CLI3wheel과 server 모듈 부재를 확인했다. 최초 offline resolver는 pydantic-core wheel cache 부족으로 실패했다. 기존 lock 일치 third-party18개를 RECORD hash 검증 후 복사하고 제품 wheel을 설치하여 dependency check 및 실제 CLI를 통과했다. 신규 온라인 설치 수용은 아니다. workspace 추가 패키지 외 기존 registry48개 lock은 불변이며 CI mypy에 contracts를 추가했다.
+
+개발 호스트 `san-Precision-5820-Tower`. 이번 실행 클러스터 접속/설치/변경/GPU0. 과거DB23개 status3·postmaster.pid 없음·시작/migrate0, 기존 Unknown/회계/반환 경로 보존. [workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62가 마지막 원격 실측이며 디스크 건강/재설치/새 UID는 미확인이다.
+
+## 다음 큰 구현 묶음
+
+1. **UW-02 compiler와 실행 binding**: 공용 WorkloadSpec을 single-container/Volcano gang 계획에 연결한다. 승인된 image/architecture·storage/Secret 참조를 실제 cluster/namespace/node/UID에 결합하고 node당 자원·rank/rendezvous·deadline·자동 token mount 차단/실행 권한을 명시한다. 사용자 raw PodSpec을 받지 않는다. torchrun argv/노드별 환경과 CPU/local fault 시험을 묶어서 진행한다.
+2. **UW-03 일반 작업 API/CLI·현재 정책/회계**: immutable revision 저장과 API/client/CLI 제출, 기존 admission의 현재 권한/refs/계층 quota/Credit·멱등/동시성·SDK 미사용 ETA unknown·전체 rank 취소/반환/Unknown 유지에 연결한다. validation 결과나 offline policy로 승인하지 않는다.
+3. **UW-04 및 관리형 추론**: 서로 다른 사용자 프로그램의 실제 CPU/2node GPU 수용은 노드 건강/새 UID·controller/GPU/runtime preflight 후다. 별도로 measurement-engine·독립 layout/signer·v2 provider·내구 ingress fence·외부 epoch/부하, allocation 반환/정산·OIDC/HA/ETA·retention을 이어간다.
+
+Volcano 학습/checkpoint v0.57 실제 수용과 v0.68 CPU tensor core는 유지한다. 사용자 프로그램 일반화의 완료 범위는 위 단계로 구분하며 전체 제품 완료율로 환산하지 않는다. 사용자는 큰 개발·시험 묶음의 자율 진행을 요청했다.
+
+---
+
 # v0.68 현재 상태 — 사용자 모델 범위·rank별 tensor 측정 core
 
 검증: 관련 고유252시험 최종 통과(신규81개), 전체2,608개 수집. ruff/format436파일·mypy278소스·6wheel330자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.

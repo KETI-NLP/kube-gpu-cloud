@@ -1,0 +1,21 @@
+# 사용자 작업 검증 예제
+
+제품 코드 수정 없이 사용자가 코드·모델·명령을 바꾸는 오프라인 예제다. image digest, 프로젝트/pool/storage/Secret UUID와 policy는 **실제 클러스터 자원이 아닌 fixture**다. policy의 2030년 만료는 재현용이며 운영 승인이 아니다. 이미지 다운로드나 작업 실행은 하지 않는다.
+
+저장소 루트에서:
+
+```bash
+gpuctl workload validate examples/user-workloads/batch.json
+gpuctl workload validate examples/user-workloads/training.json --policy examples/user-workloads/policy.json
+gpuctl workload schema
+gpuctl workload schema --policy
+gpuctl workload adapters
+```
+
+- batch.json: 사용자의 전처리 프로그램, GPU0, CPU2코어, RAM2GiB, 최대600초.
+- training.json: 사용자의 모델/학습 script, 2nodes×2GPU, node당CPU8코어/RAM16GiB, 최대600초. 총4GPU·16코어·32GiB·2400GPU-seconds이며 실제 사용/청구가 아니다.
+- policy.json: 예제 프로젝트/pool의 오프라인 자원 상한과 참조별 읽기/쓰기/key 허용 자료.
+
+출력은 `DraftValidatedNotAdmitted`이며 예약/실행되지 않는다. `workload submit`의 일반 사용자 작업 연결은 후속이다. token/CA 파일과 서버가 없어도 위 검증은 가능하다. SDK를 선언해도 실제 보고 전 ETA는 unknown이다. 새 작업 명세의 `argv`, image, model/data/output 참조를 바꾸고 검증할 수 있다.
+
+checkpoint를 선언하려면 `reporting.mode=sdk-v1`, `checkpoint.mode=sdk-v1`, 쓰기 가능한 checkpoint storage와 해당 `checkpoint.storage_id`를 함께 제공한다. 이는 프로그램의 기능 선언이며 자동 복원 수용이 아니다. 상세 필드와 제한은 [계약](../../docs/design/user-workload-contract.md)을 따른다.

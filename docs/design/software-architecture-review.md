@@ -1,5 +1,7 @@
 # 프로그래밍·확장성 관점 설계 검토
 
+v0.69 추가: 공용 `gpu-platform-contracts`(Pydantic/stdlib) 패키지를 추가하여 전체7패키지로 확장했다. [사용자 WorkloadSpec·정책/계획](user-workload-contract.md)을 client/CLI에서 공유하며 server/DB/Kubernetes를 import하지 않는다. 후속 compiler/server가 동일 계약을 재사용한다. 기존 registry dependency 버전은 유지하고 CI 타입 검사에 포함했다.
+
 2026-09-16 / 상세 설계 v0.2 대상 추가 자체 검토 / 제품 코드·부하 시험 없음.
 
 ## v0.3 후속 처리

@@ -15,6 +15,7 @@ from gpu_platform_cli.credits import register_credit_cli
 from gpu_platform_cli.observations import register_observation_cli
 from gpu_platform_cli.recovery import register_recovery_cli
 from gpu_platform_cli.serving import register_serving_cli
+from gpu_platform_cli.workload_plans import register_workload_plans
 
 app = typer.Typer(no_args_is_help=True)
 workload = typer.Typer(no_args_is_help=True)
@@ -578,6 +579,7 @@ def inventory_events(ctx: typer.Context, agent_id: str, after_revision: int = 0,
 
 register_serving_cli(app, connection, emit)
 register_observation_cli(app, connection, emit)
+register_workload_plans(workload, emit)
 
 if __name__ == "__main__":
     app()

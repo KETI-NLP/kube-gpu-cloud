@@ -1,4 +1,16 @@
-# 전체 개발·테스트 진행 현황 — v0.68
+# 전체 개발·테스트 진행 현황 — v0.69
+
+검증: 관련 고유148시험 통과(신규92개), 전체2,700개 수집. ruff/format442파일·mypy283소스·7wheel335자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+[UW-01 사용자 작업 계약](user-workload-contract.md)을 새 공용 contracts 패키지·Python client·오프라인 CLI로 구현했다. 사용자가 image/코드/model/argv/data/자원을 선택하며 로컬 policy scope/grant/상한·adapter capability와 정수 자원시간을 비교한다. [예제](../../examples/user-workloads/README.md)2개를 제품 코드 수정 없이 처리했다. [검증 기록](../evidence/user-workloads-2026-09-20.json)을 따른다.
+
+실제 localhost 기존 CLI/worker·quota/Credit 회귀와 서버 없는 wheel CLI를 확인했다. standalone 의존성의 최초 cache 부족은 기존 lock/RECORD 검증 dependency 재사용으로 검증했으며 신규 온라인 설치 시험은 아니다. 새 workspace package 외 registry48개 lock·기존41migration·45고정자료·OpenAPI 불변이다. cluster/GPU0, 과거DB23개 시작/migrate0이다.
+
+**일반 작업 제출/실행은 아직 미연결**이다. policy snapshot은 live authorization이나 quota 가용량이 아니며 결과는 DraftValidatedNotAdmitted다. 다음 큰 묶음은 UW-02 compiler/runtime binding → UW-03 API/client/CLI·현재 권한/quota/Credit·취소/반환 연결이다. UW-04 actual GPU 및 관리형 추론 측정/내구 fence·운영 gate는 [현재 상태](status.md)를 따른다.
+
+---
+
+# v0.68 이력
 
 검증: 관련 고유252시험 최종 통과(신규81개), 전체2,608개 수집. ruff/format436파일·mypy278소스·6wheel330자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

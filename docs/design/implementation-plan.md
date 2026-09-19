@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.69: **UW-01 [명세·오프라인 정책/자원 계획·Python/CLI](user-workload-contract.md) 완료.** 다음 큰 묶음은 UW-02 single-container/Volcano compiler·image/storage/secret runtime binding → UW-03 immutable revision/API/client/CLI·현재 권한/계층 quota/Credit·취소/반환이다. offline snapshot의 성공을 admission으로 해석하지 않는다. UW-04 actual user-program GPU 수용은 건강/UID preflight 후이며 관리형 추론 engine hook/내구 fence는 별도 유지한다.
+
 v0.68: R-04c3b4b-measurement-core [모델명 독립 tensor 측정/세대/서명 계약](tensor-measurement-contract.md)을 로컬 CPU 범위에서 구현했다. **다음 큰 묶음에 UW-01 사용자 이미지·argv·저장소·자원 계약/validation/CLI를 포함**한다. [UW-01~04](user-workloads.md)는 현재 시험 profile을 일반 사용자 작업으로 확장하는 명시 티켓이며 아직 구현 전이다. 관리형 추론의 실제 PyTorch/vLLM hook·독립 layout 생성/원격 signer·v2 provider 연결, 내구 ingress fence·외부 epoch·실제 GPU 수용은 별도 남는다. 일반 batch 실행에 tensor hash나 모델별 수동 등록을 필수화하지 않는다.
 
 v0.67: R-04c3b4b-transport [전용 provider·권한·RBAC 검토](serving-provider-contract.md)를 구현했다. 다음은 **R-04c3b4b-measurement rank별 실제 모델 측정·reload generation·독립 signer 계약/hook → R-04c3b4c ingress 내구 tombstone/지연 요청 차단 → 외부 권한 epoch와 부하 수용 → 건강/새 UID 후 실제 GPU 수용**이다. 파일 lock·논리 모델 ID·rank tensor hash를 분리하며 일반 abort 성공을 durable fence로 취급하지 않는다. reader/RBAC는 아직 설치하지 않았다.

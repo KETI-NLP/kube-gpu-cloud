@@ -1,5 +1,7 @@
 # 사용자 정의 작업과 실행 어댑터
 
+v0.69 / 2026-09-20: **UW-01 명세·오프라인 검증·계획·Python/CLI 완료**. 실제 필드는 [구현 계약](user-workload-contract.md), [예제](../../examples/user-workloads/README.md)를 따른다. UW-02~04 일반 제출/실행 연결과 실제 수용은 후속이다. 아래는 제품 책임과 후속 설계다.
+
 2026-09-19, 사용자 확인: **작업의 코드·모델·데이터·학습/추론 방식은 사용자가 정한다.** 플랫폼은 공용 자원의 접근, 배치, 사용 한도, 수명과 관측을 관리한다. Python API/CLI만으로 제출·조회·취소·로그·정산이 가능해야 하며 UI는 선택 사항이다.
 
 ## 현재 구현과 제품 목표의 차이
@@ -17,14 +19,14 @@
 
 작업마다 새 플랫폼 코드나 운영자 모델 등록을 요구하지 않는다. 사용자는 검증된 실행 어댑터와 호환되는 임의의 코드를 선택한다. 새 분산 프로토콜·엔진 동작은 어댑터 capability 확장이 필요할 수 있다. Volcano는 학습/추론 공통 배치 계층이며 사용자 코드의 분산 통신을 자동 구현하지 않는다.
 
-## 제출 계약 초안 — 아직 공개 API가 아님
+## 제출 명세 — 오프라인 계약 구현, 서버 제출 API는 후속
 
-다음 불변 `WorkloadRevision`을 제안한다. 기존 시험 API 필드를 변경하지 않고 별도 schema/version으로 추가한다. 새 사용자의 일반 작업은 UW-01~04를 통과한 뒤 활성화한다.
+공용 `WorkloadSpec`과 canonical revision digest를 구현했다. 불변 `WorkloadRevision` DB 저장은 UW-03에서 연결한다. 기존 시험 API 필드를 변경하지 않고 별도 schema/version으로 추가한다. 새 사용자의 일반 작업은 UW-01~04를 통과한 뒤 활성화한다.
 
 | 필드 | 계약 |
 |---|---|
 | `project_id`, `kind` | 현재 프로젝트 권한과 `batch`/`training`/`serving` 선택 |
-| `image` | 사용자가 선택한 OCI 이미지의 확정 digest. 혼합 아키텍처이면 OCI index와 해석한 각 image digest를 기록 |
+| `images` | 사용자가 선택한 OCI 이미지의 확정 digest. 혼합 아키텍처이면 OCI index와 해석한 각 image digest를 기록 |
 | `argv`, `working_directory` | shell 재해석 없이 argv 배열로 전달. 실행 파일/모델 이름 allowlist는 두지 않음 |
 | `environment`, `secret_refs` | 공개 값과 프로젝트 범위 Secret 참조 분리. secret 원문은 제출 기록·로그·감사 응답에서 제외 |
 | `storage_refs` | 사용자 권한이 있는 데이터/model/output 참조와 mount/read-only 설정. hostPath·임의 PV 선택은 노출하지 않음 |
@@ -54,6 +56,6 @@ PyTorch/vLLM의 특정 tensor hook을 지원하지 않는 작업은 일반 batch
 | UW-03 | 기존 API/client/CLI·admission·Credit·취소 연결 | 동시 제출/멱등성·현재 권한·예약/차감·SDK 없는 ETA unknown·실패/취소/전체 rank 반환 검증 |
 | UW-04 | 일반 작업 실제 수용 | 서로 다른 사용자 프로그램 2개, 실제 2노드 사용자 학습, 관리형 추론은 별도 모델 2개; CPU/local 계약 검증 후 건강한 클러스터에서 GPU 시험 |
 
-UW-01을 다음 큰 구현 묶음에 포함한다. 텐서 측정의 원격 신뢰/엔진 연결을 기다리느라 일반 작업 제출 개발 전체를 멈추지 않는다. R-04c3b4b의 [측정 모듈](tensor-measurement-contract.md)과 R-04c3b4c 요청 차단은 관리형 추론 경로로 별도 진행한다.
+UW-01의 로컬 계약/검증을 완료했다. 다음 큰 묶음은 UW-02 compiler와 UW-03 제출/admission 연결이다. 텐서 측정의 원격 신뢰/엔진 연결을 기다리느라 일반 작업 제출 개발 전체를 멈추지 않는다. R-04c3b4b의 [측정 모듈](tensor-measurement-contract.md)과 R-04c3b4c 요청 차단은 관리형 추론 경로로 별도 진행한다.
 
-FR-02/03/07/14/15/16/20/21/24/29/49/50/87·UR-02의 제품 범위를 명확히 한다. 기존 [요구사항 추적표](traceability.md) 원본과 수용 상태는 유지한다. 이 문서는 설계이며 UW-01~04 구현 완료 증거가 아니다.
+FR-02/03/07/14/15/16/20/21/24/29/49/50/87·UR-02의 제품 범위를 명확히 한다. 기존 [요구사항 추적표](traceability.md) 원본과 수용 상태는 유지한다. UW-01의 제한 완료 증거는 구현 계약과 검증 JSON에 연결하며 UW-02~04의 실행 완료로 확대하지 않는다.

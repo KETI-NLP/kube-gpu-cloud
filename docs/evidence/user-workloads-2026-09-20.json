@@ -1,0 +1,198 @@
+{
+  "version": "v0.69",
+  "date_kst": "2026-09-20",
+  "base_commit": "4d4cd69",
+  "ticket": "UW-01",
+  "status": "UserWorkloadDraftContractsPolicyPreviewAndCLIValidatedNotAdmitted",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "cluster_installations": 0,
+  "gpu_runs": 0,
+  "workspace_package_added": "gpu-platform-contracts",
+  "verification": {
+    "reports": {
+      "draft-first": {
+        "tests": 90,
+        "passed": 90,
+        "sha256": "d4a306aef0bc0351adfeee38efc96886dabec6747ca9ff1e3a579fc9bd46abd0"
+      },
+      "draft-final": {
+        "tests": 92,
+        "passed": 92,
+        "sha256": "81738d1f01da744ed8170f9c0fbea84bbfd34f11ef425c450e9d2ac205dd2483"
+      },
+      "acceptance-final": {
+        "tests": 148,
+        "passed": 148,
+        "sha256": "2dddf8d0ac40c437be8bc053f08de21f174cb71c51c052903f984b411740a233"
+      }
+    },
+    "unique_final_passed": 148,
+    "new_tests": 92,
+    "collected": 2700,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 442,
+    "mypy_sources": 283,
+    "wheels": 7,
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 41,
+    "registry_dependency_packages_unchanged": 48,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "8fdf9b3d6b571394d1f73328b8fe8fc0c8604d6b7c9a9804768fb91c0c7b689a",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "8ecb7a1f92a75cfe1a9fe53877ab767dd325489459802a87e250c82f37453ba2",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "8701cbc4d538cb3e283a3ab6365327bba8822337aaf8bfc2fe5b2b0b75cb95c2",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "e902da5b3ab552c474f36f25f6dedae2f5438ce1b3b837935e3c64383a2925c3",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "d3c92b2c944e1b63f387ea2dfdc56a5edd73cc84ed99e7b782e9b2cf53c07279"
+    },
+    "packaged_source_and_data_files": 335,
+    "existing_openapi_unchanged": true,
+    "added_api_paths": 0,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1589,
+      "fences": "balanced"
+    },
+    "final_duration_seconds": 103.24
+  },
+  "standalone_cli": {
+    "server_package_present": false,
+    "project_wheels_installed": 3,
+    "copied_pinned_dependencies": {
+      "annotated-doc": {
+        "version": "0.0.5",
+        "verified_copied_files": 10
+      },
+      "annotated-types": {
+        "version": "0.8.0",
+        "verified_copied_files": 9
+      },
+      "anyio": {
+        "version": "4.15.1",
+        "verified_copied_files": 55
+      },
+      "certifi": {
+        "version": "2026.7.22",
+        "verified_copied_files": 14
+      },
+      "h11": {
+        "version": "0.16.0",
+        "verified_copied_files": 19
+      },
+      "httpcore": {
+        "version": "1.0.9",
+        "verified_copied_files": 38
+      },
+      "httpx": {
+        "version": "0.28.1",
+        "verified_copied_files": 31
+      },
+      "idna": {
+        "version": "3.19",
+        "verified_copied_files": 18
+      },
+      "markdown-it-py": {
+        "version": "4.2.0",
+        "verified_copied_files": 76
+      },
+      "mdurl": {
+        "version": "0.1.2",
+        "verified_copied_files": 13
+      },
+      "pydantic": {
+        "version": "2.13.5",
+        "verified_copied_files": 113
+      },
+      "pydantic-core": {
+        "version": "2.46.5",
+        "verified_copied_files": 12
+      },
+      "pygments": {
+        "version": "2.21.0",
+        "verified_copied_files": 351
+      },
+      "rich": {
+        "version": "15.0.0",
+        "verified_copied_files": 107
+      },
+      "shellingham": {
+        "version": "1.5.4",
+        "verified_copied_files": 15
+      },
+      "typer": {
+        "version": "0.27.2",
+        "verified_copied_files": 43
+      },
+      "typing-extensions": {
+        "version": "4.16.0",
+        "verified_copied_files": 7
+      },
+      "typing-inspection": {
+        "version": "0.4.4",
+        "verified_copied_files": 11
+      }
+    },
+    "dependency_check": "passed",
+    "isolated_plan_sha256": "ee8aecadce619f44f9919c0c2ba41a9042f45067f4312eb613adc2a62dfad6b3",
+    "initial_offline_resolver": "failed: pydantic-core wheel not cached; retained installed RECORD-verified dependencies reused",
+    "fresh_online_install_verified": false
+  },
+  "validated_scope": [
+    "Two different user programs/images/model references without product changes; argv and values preserved.",
+    "Strict frozen portable contract, canonical revision, exact integer node resources and upper bounds.",
+    "Offline project/pool scope, deadline, registry/architecture/network/ref grants and ceiling checks.",
+    "Unknown ETA without runtime reports, explicit no reservation/execution/Credit quote.",
+    "Standalone Python/CLI without server/token/network and output redaction.",
+    "Existing localhost submit/worker/quota/Credit/serving regression."
+  ],
+  "limitations": [
+    "Policy snapshot is user-editable and not live authorization or remaining quota.",
+    "No image pull/index resolution, secret/volume resolution or Kubernetes compiler.",
+    "No generic revision persistence/API admission/Credit/agent/cancellation wiring.",
+    "Generic workloads remain unsupported by existing fixed trial submit API.",
+    "No actual cluster/GPU validation; node health/rejoin and managed inference remain pending."
+  ],
+  "next": [
+    "UW-02 shared spec to container/Volcano compiler and runtime reference binding",
+    "UW-03 revision/API/client/CLI and current admission/quota/Credit/cancel/release",
+    "UW-04 actual user programs after node health/UID preflight"
+  ],
+  "raw_directory": ".local/workloads-v069",
+  "source_sha256": {
+    "packages/contracts/src/gpu_platform_contracts/__init__.py": "bec9aaf5f41cd7667da547edcc1a5dcf9059233cb3f44f2887d777d61edf27d8",
+    "packages/contracts/src/gpu_platform_contracts/planning.py": "fc04daa84a9ead42716d0c7f48a2995c8a9b0c20b323d879104148ab83455a48",
+    "packages/contracts/src/gpu_platform_contracts/workloads.py": "b32e29d56e6198b9ee7d49fd95316faed6c37cb752802ada8f068dcb75196e53",
+    "packages/client/src/gpu_platform_client/workload_plans.py": "0129a74a9f93911d0edf327cad6bc936e18273ac6cf0d0fb19dc10d7f0c0c9fd",
+    "packages/cli/src/gpu_platform_cli/workload_plans.py": "4afbb1ab3d15025f86e447ca4a69dad771917edaee72336e295c1f9b29c0ee98",
+    "packages/cli/src/gpu_platform_cli/main.py": "52a5a7f2a78aa1d7c07c2db0ff92e71331140c89ef7576829473ba1293dce377"
+  }
+}
