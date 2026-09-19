@@ -31,6 +31,33 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.serving_invocation_disposition(deployment_id, invocation_id))
 
+    @serving.command("invocation-recovery")
+    def invocation_recovery(ctx: typer.Context, deployment_id: str, invocation_id: str):
+        with connection(ctx) as client:
+            emit(client.serving_invocation_recovery(deployment_id, invocation_id))
+
+    @serving.command("recover-invocation")
+    def recover_invocation(
+        ctx: typer.Context,
+        deployment_id: str,
+        invocation_id: str,
+        evidence: Path,
+        key: str = typer.Option(...),
+    ):
+        """Accept independent signed request termination evidence; does not cancel an engine."""
+        try:
+            with evidence.open("rb") as stream:
+                raw = stream.read(16385)
+            if len(raw) > 16384:
+                raise ValueError("too large")
+            value = json.loads(raw)
+        except (OSError, ValueError):
+            raise typer.BadParameter(
+                "A valid termination evidence file up to 16 KiB is required"
+            ) from None
+        with connection(ctx) as client:
+            emit(client.recover_serving_invocation(deployment_id, invocation_id, value, key))
+
     @serving.command("withdraw-invocation")
     def withdraw_invocation(ctx: typer.Context, deployment_id: str, invocation_id: str):
         """Withdraw output delivery; engine cancellation and resource release remain unproven."""

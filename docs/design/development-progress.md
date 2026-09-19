@@ -1,4 +1,16 @@
-# 전체 개발·테스트 진행 현황 — v0.64
+# 전체 개발·테스트 진행 현황 — v0.65
+
+검증: 관련 고유259시험의 최종 결과 통과(신규45개), 전체2,373개 수집. ruff/format415파일·mypy262소스·6wheel314자료·기존40migration/고정45파일·기존 OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+R-04c3c [독립 요청 종료·복구](invocation-recovery-contract.md)를 구현했다. 별도 서명 domain·불변 원래 요청/등록/Pod/epoch 결합, 최근성·sequence chain·commit 전 권한 대조, 원자 receipt/slot 해제를 API/Python/CLI에 연결했다. Unknown/Withheld·동일 key 재전송 금지와 Credit/원장은 보존한다. [최종 증거](../evidence/invocation-recovery-2026-09-19.json)는 임시 DB/실제 HTTP·합성 외부 fence의 제한 수용이다.
+
+schema037~040 upgrade,040의 미확정 상태 backfill, restore·late sender/response·동시 수용·audit rollback을 검증했다. 초기 scoped-admin 시험 준비 데이터의 membership revision 오류를 수정하고 경계8시험을 재검증했다. 실제 클러스터/GPU0, 과거 DB23개 정지 유지다.
+
+실제 lookup/cancel/fence provider와 독립 live witness가 없어 기본 복구/실행 gate는 닫혀 있다. 다음은 이 provider들의 운영 수용/철회·외부 key/epoch 경로다. 실제 GPU 추론은 [노드 건강/새 UID gate](workstation1-rebuild-handoff.md) 이후다. Volcano 학습/checkpoint v0.57 수용과 구분하며 GPU allocation 반환·OIDC/HA/ETA·외부 rollback/retention 수용은 남아 있다.
+
+---
+
+# v0.64 이력
 
 검증: 관련 고유264시험 통과(신규91개), 전체2,328개 수집. ruff/format407파일·mypy256소스·6wheel307자료·기존40migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

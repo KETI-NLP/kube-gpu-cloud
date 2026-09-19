@@ -683,6 +683,26 @@ class Client:
             f"/invocations/{UUID(str(invocation_id))}/disposition",
         )
 
+    def serving_invocation_recovery(self, deployment_id, invocation_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}"
+            f"/invocations/{UUID(str(invocation_id))}/recovery",
+        )
+
+    def recover_serving_invocation(self, deployment_id, invocation_id, evidence, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}"
+            f"/invocations/{UUID(str(invocation_id))}/recovery",
+            json=evidence,
+            headers={"Idempotency-Key": key},
+        )
+
     def withdraw_serving_invocation(self, deployment_id, invocation_id):
         from uuid import UUID
 

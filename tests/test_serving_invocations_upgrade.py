@@ -15,6 +15,7 @@ from gpu_platform.application.service import Service
 from gpu_platform.application.serving import ServingDeployments
 from gpu_platform.application.serving_invocation_disposition import ServingInvocationDisposition
 from gpu_platform.application.serving_invocations import ServingInvocationService
+from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_invocations import completion_output
 from gpu_platform.transport.api import create_app
 from psycopg import sql
@@ -23,8 +24,21 @@ from test_serving_groups import prepared_group, worker
 from test_serving_invocations import Engine, answer
 
 
-@pytest.mark.parametrize("version", [37, 38, 39])
-def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(postgres, version):
+@pytest.mark.parametrize(
+    "version,stored_state",
+    [
+        (37, "Succeeded"),
+        (38, "Succeeded"),
+        (39, "Succeeded"),
+        (40, "Succeeded"),
+        (40, "Issued"),
+        (40, "Unknown"),
+        (40, "Withheld"),
+    ],
+)
+def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(
+    postgres, version, stored_state
+):
     name = "invoke_upgrade_" + uuid4().hex[:16]
     with psycopg.connect(postgres, autocommit=True) as c:
         c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
@@ -87,14 +101,22 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                         min(group["deadline"], now + timedelta(seconds=30)),
                         now,
                     )
-                    u.serving_invocations.finish(
-                        request["id"], "Succeeded", response=completion_output(answer(), 8)
-                    )
+                    if stored_state != "Issued":
+                        u.serving_invocations.finish(
+                            request["id"],
+                            stored_state,
+                            response=completion_output(answer(), 8)
+                            if stored_state == "Succeeded"
+                            else None,
+                            reason=None if stored_state == "Succeeded" else "FixtureUnresolved",
+                        )
                     u.commit()
-                if version == 39:
-                    ServingInvocationDisposition(db.uow).change(
-                        h.token, row["id"], request["id"], erase=True
-                    )
+                if version >= 39 and stored_state == "Succeeded":
+                    with db.uow() as u:
+                        actor = ServingDeployments.actor(u, h.token)
+                        u.serving_invocations.withdraw(actor, request["id"])
+                        u.serving_invocations.erase(actor, request["id"])
+                        u.commit()
                 prior_invocations = query(h, "SELECT * FROM control.serving_invocations")
             before = {
                 t: query(h, f"SELECT * FROM control.{t} ORDER BY 1")
@@ -112,7 +134,7 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                     "audit",
                 )
             }
-            if version == 39:
+            if version >= 39:
                 for table in ("serving_invocation_withdrawals", "serving_invocation_erasures"):
                     before[table] = query(h, f"SELECT * FROM control.{table} ORDER BY 1")
             checksums = query(h, "SELECT * FROM public.schema_migrations ORDER BY name")
@@ -127,7 +149,7 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                 assert query(h, f"SELECT * FROM control.{t} ORDER BY 1") == value
             upgraded = query(h, "SELECT * FROM control.serving_invocations")
             assert [
-                {k: v for k, v in i.items() if version == 39 or k != "response_erased_at"}
+                {k: v for k, v in i.items() if version >= 39 or k != "response_erased_at"}
                 for i in upgraded
             ] == prior_invocations
             if version == 38:
@@ -141,12 +163,17 @@ def test_populated_upgrade_preserves_submitted_group_credit_and_invocations(post
                     h.token, row["id"], request["id"], erase=True
                 )
                 assert erased["response_sha256"] and not erased["output_retained"]
-            if version == 39:
+            if version >= 39 and stored_state == "Succeeded":
                 old = ServingInvocationService(db.uow).get(h.token, row["id"], request["id"])
                 assert old["response"] is None and old["reason"] == "ResponseErased"
             assert query(h, "SELECT * FROM control.serving_backends") == []
             assert query(h, "SELECT * FROM control.serving_invocation_credentials") == []
             manager = ServingInvocationService(db.uow, Engine())
+            if stored_state != "Succeeded":
+                assert len(query(h, "SELECT * FROM control.serving_invocation_slots")) == 1
+                with pytest.raises(Problem, match="InvocationUnresolved"):
+                    manager.complete(h.token, row["id"], {"prompt": "after upgrade"}, "upgrade")
+                return
             result = manager.complete(h.token, row["id"], {"prompt": "after upgrade"}, "upgrade")
             assert result["state"] == "Succeeded"
             assert ServingInvocationService(db.uow).get(h.token, row["id"], result["id"]) == result

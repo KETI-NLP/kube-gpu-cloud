@@ -28,6 +28,7 @@ from gpu_platform.transport.credits import register_credits
 from gpu_platform.transport.execution_objects import register_execution_objects
 from gpu_platform.transport.inventory import register_inventory
 from gpu_platform.transport.investigations import register_investigations
+from gpu_platform.transport.invocation_recovery import register_invocation_recovery
 from gpu_platform.transport.kubernetes_reader import register_kubernetes_reader, status_response
 from gpu_platform.transport.observation_archive import register_observation_archive
 from gpu_platform.transport.observation_review import register_observation_review
@@ -152,6 +153,7 @@ def create_app(
     log_factory=None,
     completion_backend=None,
     completion_catalog=None,
+    termination_verifier=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -476,6 +478,7 @@ def create_app(
         app, service, run, token, key, completion_backend, completion_catalog
     )
     register_serving_backends(app, service, run, token, key, completion_catalog)
+    register_invocation_recovery(app, service, run, token, key, termination_verifier)
     register_serving_metering(app, service, run, token, key)
     register_reader_providers(app, service, run, token, key, log_provider, name="log")
     register_pod_logs(app, sessions, log_provider, gateway_tls, log_factory, run, token)

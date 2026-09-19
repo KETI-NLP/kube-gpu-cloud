@@ -1,4 +1,36 @@
-# v0.64 현재 상태 — 수용 자료 검증·파일 catalog·운영 검토 CLI
+# v0.65 현재 상태 — 독립 요청 종료 증거·미확정 호출 복구
+
+검증: 관련 고유259시험의 최종 결과 통과(신규45개), 전체2,373개 수집. ruff/format415파일·mypy262소스·6wheel314자료·기존40migration/고정45파일·기존 OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-19 KST, 기반 `e089dc2`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [복구 계약](invocation-recovery-contract.md) → [검증 JSON](../evidence/invocation-recovery-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+R-04c3c 중앙 경로를 API/Python/CLI·서명 verifier·migration041에 연결했다. 현재 tenant admin의 관리 credential로 독립 관측자의 종료·내구 request fence 서명을 수용한다. 원래 invocation/backend/group/Pod/credential epoch와 context·최근60초·연속 sequence/previous hash를 대조하고, 다른 signature domain·위조·재사용 fence·stale/역순을 거절한다. authority를 commit 직전 다시 확인한다.
+
+Unknown/Withheld의 원래 기록은 불변이며 receipt 추가 후 해당 요청의 slot만 해제한다. 기한 경과 Issued는 유효한 증거가 있을 때만 Unknown 확정과 receipt를 같은 transaction에 저장한다. 동일 request key는 원래 결과를 반환하며 재전송하지 않는다. 새 요청도 현재 권한/backend/group/기한/witness를 통과해야 한다. late sender는 외부 관측기의 내구 fence 계약으로 거절해야 하며 중앙이 HTTP cancel로 이를 가정하지 않는다. Credit/원장/GPU 예약/할당 반환은 변경하지 않는다.
+
+migration041은 원래 invocation 행을 변경하지 않고 terminal receipt·group당1개 slot 테이블을 추가한다. 기존 unresolved partial unique index를 slot PK로 대체하고 Issued/Unknown/Withheld를 backfill한다. SQL에서 임의 slot 삭제/receipt 변경을 차단한다. expired intent·late response·동시 수용·audit rollback·source 변경·schema037~040 upgrade와040 미확정3상태·pg_dump/restore·실제 HTTP/Python/CLI를 검증했다. raw `.local/serving-v065`, wheels `.local/wheels-v065`.
+
+권한 검토에서 policy_admin의 전용 invocation token도 타인 recovery를 조회할 수 없도록 제한했다. 그 시험의 초기 준비 데이터가 기존 membership revision을0으로 가정해 실패했으며 현재 revision/유효한 researcher 역할로 수정하고 경계8시험을 재검증했다. 실패 raw 기록을 삭제하지 않고 최신 test identity 결과로 집계했다. 제품 미해결 시험 실패는 없다.
+
+**실제 durable request lookup/cancel/fence provider와 독립 live witness는 아직 없다.** 기본 termination_verifier=None, 실제 GPU recovery/serving/launch gate는 비활성이다. SignedTerminationVerifier는 신뢰 서버 composition이 제공하는 이미 독립 수용된 authority를 검증하는 local adapter다. 임의 key·capability hash/true 값으로 운영 source를 등록하는 API/파일 loader는 없다. 테스트의 합성 서명/fence를 실제 GPU 수용으로 계산하지 않는다.
+
+## 환경·보존
+
+이번 클러스터 접속·설치·변경·GPU 실행0. 개발 호스트 `san-Precision-5820-Tower`의 임시 PostgreSQL·loopback만 사용했다. 과거 DB23개는 정지(status3), 시작/migrate하지 않았다. migration001~040, 고정45자료, 기존 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`를 보존했다. API는 recovery 경로1개를 추가하고 기존 path/schema는 유지한다.
+
+[workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62 원격 실측이 마지막 근거다. workstation1 워커/workstation2 control-plane·etcd, Volcano/LWS controller4개 workstation1/amd64 고정이었다. SSD UNC/Medium Error·ext4 I/O 이후 건강·재설치/새 UID는 미확인이다. Ready·공간 증가만으로 실행을 재개하지 않는다.
+
+## 다음 큰 구현 묶음
+
+1. **R-04c3b4 독립 live witness·request fence capability 운영 수용 경로**: 실제 모델/image/rank/전체 owner UID graph와 내구 request tombstone을 확인하는 reader/provider, 독립 key/epoch·수용/철회 운영을 설계·구현한다. 엔진 지원이 미확인이면 기본 비활성을 유지하며 단순 cancel 성공/Pod404로 대체하지 않는다.
+2. **R-04b-GPU**: 노드 건강/새 UID·GPU/runtime·controller 배치/preflight 이후 실제2노드 모델/rank·생성·worker 복구·정리 및 지연 전송/재시작 fence 수용을 한다. 실제 증거/독립 관측자 수용 후 명시적으로 연결한다.
+3. **복원·운영 gate**: 오래된 DB/root backup의 외부 journal·최신 epoch/fence 대조, 독립 allocation/deadline/fencing·반환/정산, OIDC/HA/ETA·TTL/독립 삭제 이력/C-OBS를 수용한다. 요청 receipt를 GPU 반환으로 사용하지 않는다.
+
+기존 Volcano 학습/checkpoint는 v0.57 실제 수용 이력이며 추론의 남은 gate와 구분한다. 사용자는 큰 개발·시험 묶음의 자율 진행을 요청했다. 다음 세션은 위 계약/증거에서 이어가고 미확인 runtime capability를 활성화하지 않는다.
+
+---
+
+# v0.64 이력 — 수용 자료 검증·파일 catalog·운영 검토 CLI
 
 검증: 관련 고유264시험 통과(신규91개), 전체2,328개 수집. ruff/format407파일·mypy256소스·6wheel307자료·기존40migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

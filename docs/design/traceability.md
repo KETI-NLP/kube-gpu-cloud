@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.65: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3c [요청 종료·복구 계약](invocation-recovery-contract.md), [수용/권한 시험](../../tests/test_invocation_recovery.py), [지연 전송·복원·CLI 시험](../../tests/test_invocation_recovery_boundaries.py), [검증 JSON](../evidence/invocation-recovery-2026-09-19.json)을 연결했다. 독립 provider의 합성 증언 수용이며 실제 GPU 종료·반환/과금의 완료로 올리지 않는다. 원본268행은 보존한다.
+
 v0.64: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b3 [수용 자료/catalog 계약](serving-catalog-contract.md), [서명/파일 시험](../../tests/test_serving_catalog.py), [DB/TLS 경합 시험](../../tests/test_serving_catalog_integration.py), [검증 JSON](../evidence/serving-catalog-2026-09-19.json)을 연결했다. 검토자의 증언/원본 무결성 검증이며 실제 GPU 시험·독립 live witness 수용을 대체하지 않는다. 원본268행과 운영 완료 판정은 유지한다.
 
 v0.63: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b2 [registry/audience 계약](serving-backends-contract.md), [통합 시험](../../tests/test_serving_backends.py), [경합/TLS/복원](../../tests/test_serving_backend_boundaries.py), [증거 JSON](../evidence/serving-backends-2026-09-19.json)을 연결했다. 모의 수용 catalog·임시 DB/실제 loopback 검증이며 실제 GPU/운영 catalog의 수용을 뜻하지 않는다. 원본268행과 전체 완료 판정은 유지한다.

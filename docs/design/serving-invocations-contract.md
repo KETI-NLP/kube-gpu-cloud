@@ -1,5 +1,7 @@
 # v0.61 — 추론 호출 API·내구 요청·Python/CLI
 
+후속 v0.65: [독립 종료·내구 fence 증거 복구](invocation-recovery-contract.md)를 추가했다. 원래 결과/같은 key의 재전송 금지는 유지하고, 독립 증거 수용 후 그 요청의 slot만 해제한다. 실제 관측/차단 provider 없이 기본 활성화하지 않는다. 아래는 당시 이력이다.
+
 후속 v0.64: [수용 자료 검증·파일 catalog](serving-catalog-contract.md)를 추가하고 CA/credential을 검증한 바이트에 고정했다. 기한에 파일 읽기 시간을 포함하며 실제 GPU 수용·운영 witness는 별도 남는다. 아래는 버전별 이력이다.
 
 후속 v0.63: [backend 등록/회수와 전용 호출 credential](serving-backends-contract.md)을 추가했다. 신뢰 catalog port·등록 세대와 invocation 결합을 구현했지만 실제 수용 검증 catalog adapter는 없고 기본 활성화는 차단한다. 아래는 버전별 이력이다.

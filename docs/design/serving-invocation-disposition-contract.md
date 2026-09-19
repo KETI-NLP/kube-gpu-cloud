@@ -1,5 +1,7 @@
 # v0.62 — 호출 철회·결과 삭제·복원 계약
 
+후속 v0.65: [독립 종료 증거 복구](invocation-recovery-contract.md)를 추가했다. withdrawal 자체는 계속 종료 증거가 아니며, 별도 receipt가 수용된 경우에만 `group_blocked_by_invocation=false`를 반영한다. 원래 Withheld/withdrawal/erasure는 유지한다. 아래는 당시 이력이다.
+
 후속 v0.63: [backend 등록/회수·전용 호출 credential](serving-backends-contract.md)의 local 계약을 추가했다. 전용 토큰도 현재 caller의 철회/삭제 경로에 사용하며 잠금 대기 후 회수 여부를 재검사한다. 아래는 v0.62 구현 당시 기록이다.
 
 2026-09-19, 기반 `2f3af72`. R-04c3b1은 [v0.61 호출](serving-invocations-contract.md)의 caller 소유 철회와 결과 보존 경계를 추가한다. backend 등록·실제 생성 취소·Unknown 해소는 이 구현에 포함되지 않는다. 기본 backend 비활성·공개 serving=false를 유지한다. 실제 GPU 추론은 [workstation1 건강/재등록 gate](workstation1-rebuild-handoff.md)를 먼저 충족해야 한다.

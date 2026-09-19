@@ -1,0 +1,121 @@
+{
+  "version": "v0.65",
+  "date_kst": "2026-09-19",
+  "base_commit": "e089dc2",
+  "ticket": "R-04c3c",
+  "status": "CentralTerminationReceiptAndSlotRecoveryValidatedRuntimeProviderUnaccepted",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "verification": {
+    "reports": {
+      "recovery-final": {
+        "tests": 47,
+        "passed": 46,
+        "failed": 1,
+        "sha256": "8d774d375027692c424f3609b62d5ce8219bb9666e3f5899442df5744f582fe9"
+      },
+      "boundaries-final": {
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "sha256": "ea6830e9cb0fe4475fd7a95b5d155eccca8bafce4980a59ac5fb1d78924a2945"
+      },
+      "upgrade-final": {
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "sha256": "3bf0cca85daeaf92b212009daa8850894b248226269f76af78a3260930daff7f"
+      },
+      "context-final": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "sha256": "597c66845b254c864dbf9b104b74703f8729a90f6483cb5e2a5ddd50f3dbfced"
+      },
+      "regression": {
+        "tests": 211,
+        "passed": 211,
+        "failed": 0,
+        "sha256": "7a31a9bc58a29aecb5710458306334301e66f8e679b829c52991f97f5e104fab"
+      }
+    },
+    "unique_final_passed": 259,
+    "unresolved_failures": 0,
+    "new_tests": 45,
+    "collected": 2373,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 415,
+    "mypy_sources": 262,
+    "packaged_source_and_data_files": 314,
+    "wheels_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "a9c052c08e871c603e4ee1ebd6d93c54329026bae1da54e2ad5a00b5de6da5f1",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "3192035cb7856c1605b9ba203daa14444ef63e311f532758b10a77ffd84ea83b",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "4a119e5379ff2c9ea4c0c002f527e3cc4ef6a70e019c71b29ba10ea43bd658ab",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "f0dfba7c62e1a52d5de087dd574f18d3c051e045216373a782b6cc90e9ab76de",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 40,
+    "existing_openapi_paths_and_schemas_unchanged": true,
+    "added_api_paths": 1,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "historical_databases_started_or_migrated": false,
+    "resolved_test_fixture_failure": "Scoped-admin fixture assumed membership revision 0 and an unsupported role; corrected to current revision and researcher role. All 8 boundary tests reran successfully; per-test latest results supersede earlier failure.",
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1480,
+      "fences": "balanced"
+    }
+  },
+  "review_fixes": [
+    "Scoped invocation credentials never gain tenant-admin recovery-read privileges, even when their principal is a policy admin",
+    "Commit-time authority verification rolls back receipt, audit and slot deletion if source authority changes",
+    "Preserve immutable original outcome while replacing old unresolved partial index with a guarded per-group slot; no automatic resend",
+    "Durable engine request fence is mandatory against delayed senders; HTTP cancel or Pod404 are not sufficient"
+  ],
+  "limitations": [
+    "No accepted real engine durable lookup/cancel/fence provider; default verifier is None",
+    "SignedTerminationVerifier consumes already accepted authority from trusted local composition, not caller-supplied key/hash enrollment",
+    "Synthetic signatures and fence fixtures do not prove GPU execution termination or allocation release",
+    "Recovery only frees one invocation slot; quota/Credit/ledger/reservations/groups unchanged",
+    "Old DB/root backup rollback requires external journal/epoch/fence reconciliation before serving resumes",
+    "Mixed older binaries and schema041 are unsupported; actual historical DBs were not migrated",
+    "Workstation1 disk health/reinstall/new UID remain unverified; remote facts remain v0.62"
+  ],
+  "preserved_unknown_attempt": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "next": [
+    "R-04c3b4 independent live witness and durable-request-fence capability acceptance/authority lifecycle",
+    "R-04b-GPU after node health/rejoin preflight",
+    "external rollback reconciliation and allocation/deadline/fencing/settlement operational gates"
+  ]
+}

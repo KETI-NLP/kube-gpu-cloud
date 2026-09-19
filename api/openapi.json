@@ -4838,6 +4838,101 @@
         "title": "InvocationCredentialView",
         "type": "object"
       },
+      "InvocationRecoveryView": {
+        "properties": {
+          "allocation_release_verified": {
+            "const": false,
+            "title": "Allocation Release Verified",
+            "type": "boolean"
+          },
+          "automatic_resend_allowed": {
+            "const": false,
+            "title": "Automatic Resend Allowed",
+            "type": "boolean"
+          },
+          "backend_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backend Id"
+          },
+          "context_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Sha256"
+          },
+          "deployment_id": {
+            "format": "uuid",
+            "title": "Deployment Id",
+            "type": "string"
+          },
+          "group_blocked_by_invocation": {
+            "title": "Group Blocked By Invocation",
+            "type": "boolean"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "invocation_id": {
+            "format": "uuid",
+            "title": "Invocation Id",
+            "type": "string"
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TerminationReceiptView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stored_state": {
+            "enum": [
+              "Issued",
+              "Succeeded",
+              "Unknown",
+              "Withheld"
+            ],
+            "title": "Stored State",
+            "type": "string"
+          },
+          "termination_verified": {
+            "title": "Termination Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "invocation_id",
+          "deployment_id",
+          "group_id",
+          "stored_state",
+          "backend_id",
+          "context_sha256",
+          "termination_verified",
+          "group_blocked_by_invocation",
+          "receipt",
+          "automatic_resend_allowed",
+          "allocation_release_verified"
+        ],
+        "title": "InvocationRecoveryView",
+        "type": "object"
+      },
       "IssuedInvocationCredential": {
         "properties": {
           "audience": {
@@ -10058,6 +10153,85 @@
           }
         },
         "title": "Template",
+        "type": "object"
+      },
+      "TerminationEvidenceInput": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "additionalProperties": true,
+            "title": "Body",
+            "type": "object"
+          },
+          "signature": {
+            "pattern": "^[a-f0-9]{128}$",
+            "title": "Signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "signature"
+        ],
+        "title": "TerminationEvidenceInput",
+        "type": "object"
+      },
+      "TerminationReceiptView": {
+        "properties": {
+          "body_sha256": {
+            "title": "Body Sha256",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "epoch": {
+            "format": "uuid",
+            "title": "Epoch",
+            "type": "string"
+          },
+          "fence_id": {
+            "format": "uuid",
+            "title": "Fence Id",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "Completed",
+              "Cancelled",
+              "Rejected"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "terminal_at": {
+            "format": "date-time",
+            "title": "Terminal At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "epoch",
+          "sequence",
+          "body_sha256",
+          "created_at",
+          "outcome",
+          "terminal_at",
+          "fence_id"
+        ],
+        "title": "TerminationReceiptView",
         "type": "object"
       },
       "UnregisteredRetirement": {
@@ -19986,6 +20160,162 @@
           }
         },
         "summary": "Erase Output"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}/recovery": {
+      "get": {
+        "operationId": "get_api_v1_serving_deployments__deployment_id__invocations__invocation_id__recovery_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invocation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invocation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvocationRecoveryView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get"
+      },
+      "post": {
+        "operationId": "accept_api_v1_serving_deployments__deployment_id__invocations__invocation_id__recovery_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invocation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invocation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TerminationEvidenceInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvocationRecoveryView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accept"
       }
     },
     "/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}/withdraw": {

@@ -6,10 +6,12 @@ from gpu_platform.domain.models import Problem
 
 
 class ServingInvocations:
-    READ = """SELECT i.*,w.created_at AS withdrawn_at,e.response_sha256 AS erased_response_sha256
+    READ = """SELECT i.*,w.created_at AS withdrawn_at,e.response_sha256 AS erased_response_sha256,
+        t.invocation_id AS terminated_invocation_id
         FROM control.serving_invocations i
         LEFT JOIN control.serving_invocation_withdrawals w ON w.invocation_id=i.id
-        LEFT JOIN control.serving_invocation_erasures e ON e.invocation_id=i.id"""
+        LEFT JOIN control.serving_invocation_erasures e ON e.invocation_id=i.id
+        LEFT JOIN control.serving_invocation_terminations t ON t.invocation_id=i.id"""
 
     def __init__(self, conn):
         self.c = conn
@@ -50,7 +52,7 @@ class ServingInvocations:
     def busy(self, group_id):
         return (
             self.c.execute(
-                "SELECT id FROM control.serving_invocations WHERE group_id=%s AND state<>'Succeeded'",
+                "SELECT invocation_id FROM control.serving_invocation_slots WHERE group_id=%s",
                 (group_id,),
             ).fetchone()
             is not None

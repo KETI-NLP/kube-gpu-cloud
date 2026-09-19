@@ -26,6 +26,7 @@ from gpu_platform.adapters.postgres.identity import Identity
 from gpu_platform.adapters.postgres.inventory import Inventory
 from gpu_platform.adapters.postgres.inventory_links import InventoryLinks
 from gpu_platform.adapters.postgres.investigations import Investigations
+from gpu_platform.adapters.postgres.invocation_recovery import InvocationRecovery
 from gpu_platform.adapters.postgres.observation_archive import ObservationArchive
 from gpu_platform.adapters.postgres.observation_review import ObservationReview
 from gpu_platform.adapters.postgres.observations import Observations
@@ -102,6 +103,7 @@ class PgUnitOfWork:
         self.serving_backends = ServingBackends(self.conn)
         self.serving_groups = ServingGroups(self.conn)
         self.serving_invocations = ServingInvocations(self.conn)
+        self.invocation_recovery = InvocationRecovery(self.conn)
         self.serving_metering = ServingMetering(self.conn)
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)

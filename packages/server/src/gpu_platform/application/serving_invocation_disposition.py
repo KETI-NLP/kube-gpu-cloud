@@ -15,7 +15,8 @@ def disposition_view(row):
             "response_sha256": row["erased_response_sha256"],
             "output_retained": row["response"] is not None,
             "output_deliverable": row["response"] is not None and row["withdrawn_at"] is None,
-            "group_blocked_by_invocation": row["state"] != "Succeeded",
+            "group_blocked_by_invocation": row["state"] != "Succeeded"
+            and row.get("terminated_invocation_id") is None,
             "automatic_resend_allowed": False,
             "engine_cancellation_verified": False,
             "allocation_release_verified": False,
