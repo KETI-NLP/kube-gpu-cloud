@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.67
+# 공용 GPU 플랫폼 상세 설계 — v0.68
+
+현재 v0.68: [사용자 코드·모델·데이터 계약](user-workloads.md) → [rank별 텐서 측정](tensor-measurement-contract.md) → [현재 상태](status.md). CPU 메모리 측정·load/update barrier·v2 별도 서명 관측·offline CLI를 구현했다. 실제 엔진 adapter·원격 신뢰 경로와 일반 작업 제출은 미구현이다. 아래 현재/최신 표시는 버전별 이력이다.
 
 현재 v0.67: [전용 provider·권한/TLS 계약](serving-provider-contract.md) → [진행 상태](status.md) → [검증 JSON](../evidence/serving-provider-2026-09-19.json). 실제 HTTPS transport·SA 신원/권한 재검사·미설치 RBAC/CLI를 연결했다. runtime 측정기·외부 epoch·내구 요청 차단과 실제 GPU 수용은 후속이다. 아래 현재/최신 표시는 버전별 이력이다.
 

@@ -1,0 +1,124 @@
+{
+  "version": "v0.68",
+  "date_kst": "2026-09-19",
+  "base_commit": "cc3a6ac",
+  "ticket": "R-04c3b4b-measurement-core",
+  "status": "CPUTensorBytesGenerationAndV2WitnessValidatedRemoteEngineUnaccepted",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "verification": {
+    "reports": {
+      "tensor-first": {
+        "tests": 77,
+        "passed": 77,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "8ea36b0485f33006e84b676a73862b37d6cd6cad653a1e25b0598bf25fe49293"
+      },
+      "acceptance-regression": {
+        "tests": 252,
+        "passed": 156,
+        "failed": 0,
+        "errors": 96,
+        "skipped": 0,
+        "sha256": "0c1dc38a52fc23e42b9e5f633f2eba7a8f2c0b8f3cbe3738607125df83657027"
+      },
+      "acceptance-final": {
+        "tests": 252,
+        "passed": 252,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "0c84e7c1c00cf0745165ddea020eb458d044024e7eea95d6d8a8a482c883b012"
+      }
+    },
+    "unique_final_passed": 252,
+    "new_tests": 81,
+    "collected": 2608,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 436,
+    "mypy_sources": 278,
+    "wheels": 6,
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 41,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "wheel_sha256": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "3192035cb7856c1605b9ba203daa14444ef63e311f532758b10a77ffd84ea83b",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "8ecb7a1f92a75cfe1a9fe53877ab767dd325489459802a87e250c82f37453ba2",
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "e902da5b3ab552c474f36f25f6dedae2f5438ce1b3b837935e3c64383a2925c3",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "a9c052c08e871c603e4ee1ebd6d93c54329026bae1da54e2ad5a00b5de6da5f1"
+    },
+    "packaged_source_and_data_files": 330,
+    "existing_openapi_unchanged": true,
+    "added_api_paths": 0,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1562,
+      "fences": "balanced"
+    },
+    "final_duration_seconds": 161.0
+  },
+  "initial_issues": [
+    "One mypy constructor argument error fixed by validating the complete envelope before the final run.",
+    "Sandbox run: 156 passed, 96 fixture errors because PostgreSQL/local TLS sockets were denied. Same 252 tests rerun with local sockets allowed; initial XML and log retained."
+  ],
+  "validated_scope": [
+    "Actual CPU struct/bytearray tensor content; portable streamed inventory hash with bounded metadata and chunks.",
+    "Load/update barrier, fences supplied by synthetic callback, failure remains unloaded, generation and worker epoch.",
+    "1/2/4 ranks with distinct content, signed v2 observation, second read, identity/replay/revocation checks.",
+    "Offline CLI and existing v1 catalog/provider/witness/recovery regression with disposable DB and loopback TLS."
+  ],
+  "limitations": [
+    "No PyTorch/vLLM worker adapter, real CUDA fence, remote process authentication or independently installed signer.",
+    "No independent expected layout generator or verified artifact/adapter lock reader.",
+    "No v2 production provider activation, model generation lease through dispatch or durable request tombstone.",
+    "User-defined workloads UW-01..04 are designed but not implemented; existing fixed trial routes remain unchanged.",
+    "Real multi-node inference, node health/rejoin status, external authority epochs, OIDC/HA/load remain unaccepted."
+  ],
+  "next": [
+    "UW-01 user workload schema/offline validation/CLI",
+    "measurement-engine adapter and independent layout generation",
+    "v2 provider, durable ingress fence and real GPU acceptance after node preflight"
+  ],
+  "raw_directory": ".local/serving-v068",
+  "source_sha256": {
+    "packages/evidence/src/gpu_platform_evidence/tensors.py": "e32141c474c6e4e3de20b34293bc947d240e56bf495e2e88b60a0638e18b1955",
+    "packages/evidence/src/gpu_platform_evidence/tensor_witness.py": "e5ffc0a36710c4250930a87d17e54670e88d1580b90c216e01c6046c7deb6098",
+    "packages/agent/src/gpu_platform_agent/tensor_hook.py": "ce5fdad30d13788c52ea6cadf9b2096a25c0997e0469a98953ef7bb5e74f942f",
+    "packages/server/src/gpu_platform/domain/tensor_measurement.py": "ee208f23d313c4621d3e9b0483eaed416c3b9f5d95074a74c63b61fbc571f9a3",
+    "packages/server/src/gpu_platform/adapters/tensor_measurement.py": "01226bf11636547009419dd34916ea67ce1dd5e98a9aef101aa0c9b6fedb5bc2",
+    "packages/server/src/gpu_platform/entrypoints/tensor_measurement.py": "c9c30d3767af7c58878045d5aca7b12864448ebe645e0841c13cf252c0deef8f"
+  }
+}

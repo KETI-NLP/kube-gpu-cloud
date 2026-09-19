@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.68: FR-02/03/07/14/15/16/20/21/24/29/49/50/87·NFR-01/03·UR-02의 범위를 [사용자 정의 작업](user-workloads.md), [tensor 측정 계약](tensor-measurement-contract.md), [CPU 바이트·세대·서명·CLI 시험](../../tests/test_tensor_measurement.py)에 연결했다. UW-01~04는 후속 설계이고 measurement-core만 로컬 구현이다. 기존 v1 API/실행 gate와 원본268행의 운영 완료 상태를 유지한다.
+
 v0.67: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b4b-transport [provider 계약](serving-provider-contract.md), [분리 TLS·권한·CLI 시험](../../tests/test_serving_provider.py), [기존 API·DB 경계 시험](../../tests/test_serving_provider_integration.py), [검증 JSON](../evidence/serving-provider-2026-09-19.json)을 연결했다. 실제 observer/reader 설치·GPU·내구 fence·처리량 수용은 남으며 원본268행과 운영 완료 판정은 보존한다.
 
 v0.66: FR-02/03/05/07/14/15/16/26/49/50/87·NFR-01/03·UR-02에 R-04c3b4a [독립 witness 계약](serving-witness-contract.md), [graph/서명/회수 시험](../../tests/test_serving_witness.py), [DB·TLS·호출 경합 시험](../../tests/test_serving_witness_integration.py), [검증 JSON](../evidence/serving-witness-2026-09-19.json)을 연결했다. 실제 runtime observer·내구 fence·GPU 수용은 후속이며 원본268행과 운영 완료 상태는 유지한다.

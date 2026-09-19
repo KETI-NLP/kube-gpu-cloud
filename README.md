@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.68: [사용자 정의 작업의 제품 범위](docs/design/user-workloads.md)를 명확히 하고, 모델명과 독립적인 [rank별 텐서 측정·세대/서명 검증·offline CLI](docs/design/tensor-measurement-contract.md)를 구현했다. CPU 실제 바이트 검증이며 일반 사용자 작업 제출·PyTorch/vLLM 원격 hook·GPU 추론은 아직 미완료다. 검증과 다음 큰 묶음은 [현재 상태](docs/design/status.md)를 따른다.
+
 v0.67: [전용 reader·observer HTTPS provider](docs/design/serving-provider-contract.md), 신원/권한 재검사, 미설치 RBAC 명세·offline CLI/probe를 기존 witness·catalog·호출에 연결했다. 실제 원격 측정기·내구 request fence·GPU 수용은 남는다. 검증과 다음 구현은 [현재 상태](docs/design/status.md)를 따른다.
 
 v0.66: [독립 live witness·전체 UID graph](docs/design/serving-witness-contract.md) 검증과 운영 key/epoch 회수, offline 검토 CLI를 기존 catalog·등록·호출 경로에 연결했다. 실제 모델 측정 observer와 내구 request fence의 운영 수용은 남아 있으며 기본 실행 gate는 유지한다. 검증과 다음 구현은 [현재 상태](docs/design/status.md)에 기록했다.

@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.68: R-04c3b4b-measurement-core [모델명 독립 tensor 측정/세대/서명 계약](tensor-measurement-contract.md)을 로컬 CPU 범위에서 구현했다. **다음 큰 묶음에 UW-01 사용자 이미지·argv·저장소·자원 계약/validation/CLI를 포함**한다. [UW-01~04](user-workloads.md)는 현재 시험 profile을 일반 사용자 작업으로 확장하는 명시 티켓이며 아직 구현 전이다. 관리형 추론의 실제 PyTorch/vLLM hook·독립 layout 생성/원격 signer·v2 provider 연결, 내구 ingress fence·외부 epoch·실제 GPU 수용은 별도 남는다. 일반 batch 실행에 tensor hash나 모델별 수동 등록을 필수화하지 않는다.
+
 v0.67: R-04c3b4b-transport [전용 provider·권한·RBAC 검토](serving-provider-contract.md)를 구현했다. 다음은 **R-04c3b4b-measurement rank별 실제 모델 측정·reload generation·독립 signer 계약/hook → R-04c3b4c ingress 내구 tombstone/지연 요청 차단 → 외부 권한 epoch와 부하 수용 → 건강/새 UID 후 실제 GPU 수용**이다. 파일 lock·논리 모델 ID·rank tensor hash를 분리하며 일반 abort 성공을 durable fence로 취급하지 않는다. reader/RBAC는 아직 설치하지 않았다.
 
 v0.66: R-04c3b4a [독립 witness·전체 UID graph 검증](serving-witness-contract.md)을 구현했다. 다음은 **R-04c3b4b 실제 모델/rank 측정 observer·전용 reader 권한·외부 key/epoch 수용 → R-04c3b4c 엔진 내구 request fence capability 수용 → 노드 건강/새 UID 후 R-04b-GPU → allocation/운영 gate**다. 이번 root loader는 runtime 측정 source용이며 termination authority 등록 기능을 대신하지 않는다. 기존 v0.65 복구는 기본 비활성을 유지한다. 아래는 버전별 이력이다.

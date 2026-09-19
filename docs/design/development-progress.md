@@ -1,4 +1,18 @@
-# 전체 개발·테스트 진행 현황 — v0.67
+# 전체 개발·테스트 진행 현황 — v0.68
+
+검증: 관련 고유252시험 최종 통과(신규81개), 전체2,608개 수집. ruff/format436파일·mypy278소스·6wheel330자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+[사용자 정의 작업](user-workloads.md)에서 사용자 코드·모델·데이터 선택과 플랫폼 정책/실행 adapter를 분리했다. 고정 trial profile은 현재 구현 제한이며 UW-01~04 일반 제출·컴파일·admission/API·실제 수용은 후속이다. 일반 batch에 tensor 관측을 필수화하지 않는다.
+
+[rank별 tensor 측정 core](tensor-measurement-contract.md)는 실제 CPU byte stream·load/update barrier·실패/unloaded·worker epoch/generation, 모델 파일/논리 bundle/각 rank hash 분리, v2 서명 관측·재관측/현재 정책 대조와 offline CLI를 구현했다. 1/2/4 rank CPU bytearray/struct와 합성 identity/signer 검증이다. [최종 증거](../evidence/tensor-measurement-2026-09-19.json)를 따른다.
+
+sandbox socket 차단의 초기 fixture error96은 허용된 임시 DB/localhost에서 동일252시험 재실행으로 해소했다. 실제 cluster/GPU0, 과거DB23개 정지·기존41migration/고정45자료·OpenAPI 불변이다. 실제 PyTorch/vLLM adapter·원격 signer·독립 layout·v2 provider·generation lease/내구 fence·GPU 추론·운영 gate는 미완료다.
+
+다음 큰 묶음에 UW-01 사용자 작업 schema/validation/CLI를 포함하고 measurement-engine 및 R-04c3b4c를 별도 이어간다. [현재 상태](status.md)와 [workstation1 건강/새 UID](workstation1-rebuild-handoff.md)를 확인한다. v0.57 실제 Volcano 학습/checkpoint 이력과 이번 로컬 수용을 구분하며 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.67 이력
 
 검증: 관련 고유171시험 최종 통과(신규72개), 전체2,527개 수집. ruff/format429파일·mypy272소스·6wheel324자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
 

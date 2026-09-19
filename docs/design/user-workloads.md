@@ -1,0 +1,59 @@
+# 사용자 정의 작업과 실행 어댑터
+
+2026-09-19, 사용자 확인: **작업의 코드·모델·데이터·학습/추론 방식은 사용자가 정한다.** 플랫폼은 공용 자원의 접근, 배치, 사용 한도, 수명과 관측을 관리한다. Python API/CLI만으로 제출·조회·취소·로그·정산이 가능해야 하며 UI는 선택 사항이다.
+
+## 현재 구현과 제품 목표의 차이
+
+현재 CPU/GPU/DDP/checkpoint 작업과 serving v1은 시험용 실행 구성을 사용한다. `EngineConfiguration.model`의 `trial-model`, 고정 Qwen 추론 계획, 고정 GPU 학습 코드는 실제 구현 제한이다. 일반 사용자 모델 제출을 이미 지원한다고 표현하지 않는다. 시험 구성은 scheduler·권한·회계·장애 경계의 검증 자료이며 제품의 모델 허용 목록이 아니다. 이를 단순 문자열 확장으로 공개하면 이미지/명령/볼륨/수명 검증이 빠지므로 새 사용자 작업 계약을 연결한다.
+
+## 책임과 확장 경계
+
+| 주체 | 결정하는 내용 |
+|---|---|
+| 사용자 | 이미지/코드 버전, argv, 공개 환경 변수, 데이터·모델·결과 위치, 프레임워크, 요청 자원/노드 수, 실행시간, 보고·복원 지원 여부 |
+| 플랫폼 정책 | 사용자·팀·프로젝트 권한, quota/Credit/시간, 허용 이미지 출처·네트워크·저장소 참조, node pool과 우선순위 |
+| 실행 어댑터 | 단일 컨테이너, torchrun/DDP, Volcano gang, LWS serving 그룹 등 실행·취소·정리 방법과 명시 capability |
+| 사용자 프로그램 | 실제 학습/추론 계산, 분산 통신 참여, 선택한 SDK의 진행 보고·체크포인트 처리 |
+
+작업마다 새 플랫폼 코드나 운영자 모델 등록을 요구하지 않는다. 사용자는 검증된 실행 어댑터와 호환되는 임의의 코드를 선택한다. 새 분산 프로토콜·엔진 동작은 어댑터 capability 확장이 필요할 수 있다. Volcano는 학습/추론 공통 배치 계층이며 사용자 코드의 분산 통신을 자동 구현하지 않는다.
+
+## 제출 계약 초안 — 아직 공개 API가 아님
+
+다음 불변 `WorkloadRevision`을 제안한다. 기존 시험 API 필드를 변경하지 않고 별도 schema/version으로 추가한다. 새 사용자의 일반 작업은 UW-01~04를 통과한 뒤 활성화한다.
+
+| 필드 | 계약 |
+|---|---|
+| `project_id`, `kind` | 현재 프로젝트 권한과 `batch`/`training`/`serving` 선택 |
+| `image` | 사용자가 선택한 OCI 이미지의 확정 digest. 혼합 아키텍처이면 OCI index와 해석한 각 image digest를 기록 |
+| `argv`, `working_directory` | shell 재해석 없이 argv 배열로 전달. 실행 파일/모델 이름 allowlist는 두지 않음 |
+| `environment`, `secret_refs` | 공개 값과 프로젝트 범위 Secret 참조 분리. secret 원문은 제출 기록·로그·감사 응답에서 제외 |
+| `storage_refs` | 사용자 권한이 있는 데이터/model/output 참조와 mount/read-only 설정. hostPath·임의 PV 선택은 노출하지 않음 |
+| `resources` | 노드/worker 수, worker당 CPU/RAM/GPU, GPU 유형·topology 필요/선호, 최대 실행시간 |
+| `adapter` | 버전 고정된 실행 방식과 최소 구조화 옵션. raw PodSpec·RBAC·scheduler 플러그인 설정은 사용자 payload로 받지 않음 |
+| `reporting`, `checkpoint` | 프로그램의 보고 방식과 복원 capability. SDK 미사용은 ETA=`unknown`, 자동 checkpoint 복원 불가를 명시 |
+| `network_profile` | 프로젝트 정책이 허용한 프로필을 참조. 분산 worker 통신 및 필요 저장소 접근은 실행 어댑터가 구성 |
+
+모델·데이터 참조는 임의 URL을 중앙 서버가 바로 다운로드하거나 코드를 실행하게 만들지 않는다. 이미지/프로젝트 저장소/작업 컨테이너의 허용 egress를 이용한다. 사용자 명령 실행은 작업 컨테이너에서 이루어지고 API·scheduler·관측기는 사용자 모듈을 import하지 않는다.
+
+`validate → policy/quote → atomic admit → compile → reconcile`을 분리한다. 먼저 어댑터 지원/입력/권한을 확인하고 실제 admission에서 현재 quota·Credit·시간을 재검사한다. 재시도는 같은 불변 revision을 참조한다. 취소·만료·노드 단절은 현재의 전체 rank 반환/Unknown 규칙을 따르며 사용자 종료 보고만으로 자원을 반환 처리하지 않는다.
+
+## 관측 기능을 일반 작업 실행의 필수 조건으로 만들지 않는다
+
+일반 작업의 정산은 GPU 자원시간에 기반하며 모델 이름이나 텐서 hash가 필요하지 않다. 텐서 측정은 **관리형 추론 endpoint가 지정한 모델 세대를 제공하는지 확인하는 선택된 엔진 capability**다. 사용자 Python 프로그램 전체의 정직함이나 계산 의미를 증명하는 기능이 아니다.
+
+관리형 추론에서는 제출된 모델 bundle, 로드 방식, 실행 이미지, 병렬/양자화 설정을 묶은 layout을 만든다. rank마다 다른 shard를 가질 수 있다. 새 모델 또는 LoRA/가중치 변경은 새 revision/generation이지만 반드시 수동 운영자 승인이라는 뜻은 아니다. 검증된 adapter의 자동 검증 경로를 사용할 수 있다. 독립 기대값 생성·신뢰 등록은 아직 미구현이며, 현재 측정값을 읽어 즉시 기대값으로 신뢰하는 자동 학습은 허용하지 않는다.
+
+PyTorch/vLLM의 특정 tensor hook을 지원하지 않는 작업은 일반 batch 실행의 후보로 남는다. 해당 hook을 요구하는 관리형 endpoint 기능만 `UnsupportedCapability`로 구분한다. 실행 가능성과 ETA·체크포인트·모델 증명 지원 여부는 API/CLI에서 각각 보고한다.
+
+## 다음 구현 티켓과 검증 기준
+
+| 티켓 | 산출물 | 완료 기준 |
+|---|---|---|
+| UW-01 | 사용자 WorkloadRevision schema·오프라인 validation·CLI 예제 | 서로 다른 두 사용자 코드/모델을 제품 코드 수정 없이 표현; argv 원형 보존; quota/time 상한·권한 없는 참조·privileged 옵션 거절; 지원하지 않는 capability의 명확한 진단 |
+| UW-02 | 컨테이너/Volcano compiler와 adapter registry | 단일 노드/멀티노드 공통 revision; rank·rendezvous·볼륨·신원·기한 결합; raw spec 우회 차단; 재조정 후 중복 생성 방지 |
+| UW-03 | 기존 API/client/CLI·admission·Credit·취소 연결 | 동시 제출/멱등성·현재 권한·예약/차감·SDK 없는 ETA unknown·실패/취소/전체 rank 반환 검증 |
+| UW-04 | 일반 작업 실제 수용 | 서로 다른 사용자 프로그램 2개, 실제 2노드 사용자 학습, 관리형 추론은 별도 모델 2개; CPU/local 계약 검증 후 건강한 클러스터에서 GPU 시험 |
+
+UW-01을 다음 큰 구현 묶음에 포함한다. 텐서 측정의 원격 신뢰/엔진 연결을 기다리느라 일반 작업 제출 개발 전체를 멈추지 않는다. R-04c3b4b의 [측정 모듈](tensor-measurement-contract.md)과 R-04c3b4c 요청 차단은 관리형 추론 경로로 별도 진행한다.
+
+FR-02/03/07/14/15/16/20/21/24/29/49/50/87·UR-02의 제품 범위를 명확히 한다. 기존 [요구사항 추적표](traceability.md) 원본과 수용 상태는 유지한다. 이 문서는 설계이며 UW-01~04 구현 완료 증거가 아니다.

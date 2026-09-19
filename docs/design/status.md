@@ -1,3 +1,31 @@
+# v0.68 현재 상태 — 사용자 모델 범위·rank별 tensor 측정 core
+
+검증: 관련 고유252시험 최종 통과(신규81개), 전체2,608개 수집. ruff/format436파일·mypy278소스·6wheel330자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-19 KST, 기반 `cc3a6ac`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [사용자 정의 작업](user-workloads.md) → [측정 계약](tensor-measurement-contract.md) → [검증 JSON](../evidence/tensor-measurement-2026-09-19.json)을 읽는다.
+
+사용자가 코드·모델·데이터·작업을 선택하고 플랫폼은 권한·quota·시간·Credit·배치/수명을 관리한다는 제품 범위를 명시했다. 현재 `trial-model`/고정 학습·추론 구성은 실제 구현 제한이며 일반 작업 지원 완료가 아니다. UW-01~04 제출 계약·compiler·기존 admission/회계 연결·실제 수용 티켓을 작성했다. 일반 batch 실행에 tensor 측정이나 모델별 수동 운영자 승인을 필수화하지 않는다.
+
+R-04c3b4b-measurement-core: 모델 bundle·파일 lock·실행 layout과 rank별 실제 tensor hash를 분리했다. framework 독립 chunk 측정·dense metadata/byte budget·load/update barrier·worker epoch/model generation·실패 시 unloaded를 구현했다. key/network 없는 agent hook과 별도 v2 observer/verifier·현재 policy·서명 domain·nonce·전체 rank 재관측·5초 기한, offline schema/review CLI를 추가했다. 모델명과 rank2개 고정은 없으며 1/2/4 rank의 서로 다른 CPU 내용으로 검증했다.
+
+**실제 PyTorch/vLLM 엔진 hook·원격 identity/독립 signer·기대 layout 생성·v2 provider 통합은 아직 없다.** 실제 CPU bytearray/struct 측정과 합성 신원/authority의 로컬 수용이다. framework adapter가 모든 update와 GPU stream 완료에 참여해야 하며 arbitrary user process를 이 lock/hash로 신뢰하지 않는다. 측정 후 요청 실행까지 generation lease, blocking callback supervisor/성능, 외부 최신 epoch 및 내구 request fence도 후속이다. 기존 v1 provider·serving/catalog/termination/launch 기본 비활성·API/migration은 유지한다.
+
+## 검증·환경
+
+최초 mypy의 envelope 생성 인자 오류1개를 수정했다. sandbox 회귀는 PostgreSQL/TLS socket 차단으로156통과·fixture error96이었고 동일252시험을 개발 호스트의 허용된 임시 DB/localhost에서 재실행해 모두 통과했다. raw `.local/serving-v068`에 초기 결과와 최종 결과를 보존했다. 새로운 81시험은 실제 CPU 바이트·세대/동시성·서명/재생·CLI이며 GPU 검증이 아니다. wheels `.local/wheels-v068`.
+
+개발 호스트 `san-Precision-5820-Tower`. 이번 실행 클러스터 접속·설치·변경·GPU 실행0. 과거DB23개 status3(정지)·시작/migrate0, migration001~041·고정45자료 보존. 기존 Unknown/회계/예약/할당 반환 경로는 변경하지 않았다. [workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62 실측이 마지막 원격 근거이며 디스크 건강/재설치/새 UID는 미확인이다.
+
+## 다음 큰 구현 묶음
+
+1. **UW-01 사용자 작업 계약**: 이미지·argv·환경/secret 참조·데이터/model/output·worker/GPU/time·adapter capability·보고/checkpoint schema, offline validation과 CLI 예제. 제품 코드 수정 없이 서로 다른 사용자 프로그램을 표현한다. 이어 UW-02/03 compiler·API/client/CLI·기존 권한/quota/Credit/취소 연결. 원격 측정기의 완료를 기다리며 일반 작업 개발을 보류하지 않는다.
+2. **R-04c3b4b-measurement-engine**: 실제 pinned PyTorch/vLLM의 worker hook, 모든 update/device stream 장벽·process 인증, 독립 기대 layout 생성과 signer 운영, v2 provider 연결. 이번 CPU core를 GPU 수용으로 올리지 않는다.
+3. **R-04c3b4c·운영 gate**: 엔진 ingress 내구 intent/tombstone과 실제 rank 종료, 외부 최신 epoch/철회 대조·처리량; 노드 건강/새 UID·controller/GPU/runtime preflight 후 실제2노드 GPU 추론 생성/복구/정리. allocation 반환/정산·OIDC/HA/ETA·retention은 별도다.
+
+Volcano 학습/checkpoint v0.57 실제 수용 이력은 유지하며 이번 tensor 측정과 구분한다. 사용자는 큰 개발·시험 묶음의 자율 진행을 요청했다. 다음 세션은 위 계약과 최종 증거에서 이어간다.
+
+---
+
 # v0.67 현재 상태 — 전용 reader·observer HTTPS provider
 
 검증: 관련 고유171시험 최종 통과(신규72개), 전체2,527개 수집. ruff/format429파일·mypy272소스·6wheel324자료·기존41migration/고정45파일·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
