@@ -1,0 +1,158 @@
+{
+  "version": "v0.61",
+  "date_kst": "2026-09-19",
+  "base_commit": "5c56b9e",
+  "ticket": "R-04c3a",
+  "status": "ImplementedAndLocallyValidatedBackendDisabled",
+  "development_host": "san-Precision-5820-Tower",
+  "execution_cluster": "designated test_cluster.yaml context local",
+  "cluster_inspection": "read-only preflight including GPU process query in existing device-plugin pods",
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "runtime_installations": 0,
+  "preflight": {
+    "ready_for_trial": false,
+    "reasons": [
+      "StoragePreparationRequired"
+    ],
+    "storage": [
+      {
+        "node": "workstation1",
+        "required_bytes": 42324851836,
+        "available_bytes": 38367338496,
+        "fits": false
+      },
+      {
+        "node": "spark-6bd6",
+        "required_bytes": 42694130584,
+        "available_bytes": 3666267426816,
+        "fits": true
+      }
+    ],
+    "as_of": "2026-09-19T01:48:22.295967+00:00",
+    "execution_authorization": false,
+    "uncompressed_image_size_measured": false
+  },
+  "preflight_sha256": "2a6c275c3dd9c8c47ad36795671008010886b2657704e34a914b38cedc4ffdeb",
+  "environment_sha256": "f11079c433945e069763be877434276b89b3c117e884be55538b60453ddcda05",
+  "verification": {
+    "reports": {
+      "regression": {
+        "tests": 348,
+        "passed": 331,
+        "failed": 17,
+        "sha256": "a4994f5c1a1b0ef313e2e8a086e45ec4e8577ea454ecbb2ce7ed13758316bda7"
+      },
+      "training-credit": {
+        "tests": 49,
+        "passed": 49,
+        "failed": 0,
+        "sha256": "4ef0daf4f017170503b8a78859df7bd91556580f00c8db8d5f4df2dd50d55061"
+      },
+      "upgrade-final": {
+        "tests": 31,
+        "passed": 31,
+        "failed": 0,
+        "sha256": "caed5eb9ee3ddfaab506bc482067c5f06ab6ab9f7b84a8a481c3867d781cbb86"
+      }
+    },
+    "unique_final_passed": 397,
+    "new_tests": 58,
+    "collected": 2158,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 390,
+    "mypy_sources": 246,
+    "packaged_source_and_data_files": 295,
+    "wheels_sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "795ba21210de677e0626f2e100d63d01b5bed7e849c06f90cdba7dd27b20a302",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "8cdfc0fcb82f89d5c0b4b583d35fe10ea1f09fbb2e015d82fc598138829bfaf8",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "0cf71fdcf2f0dc0986d5df85d10c69dd2164e56ed27a60d556a0efbbca427fc0",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "97b566283bdf430fd61003d9e5a73118f351e64511ab170763344fbac6d2f5f2",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "d4924d10ed0e6e4f85f933dfa976a8513a5f7b752e61217ea3412fbeec95a30a",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716"
+    },
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 37,
+    "existing_openapi_paths_and_schemas_unchanged": true,
+    "added_api_paths": 2,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "historical_databases_started_or_migrated": false,
+    "design_check": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1383,
+      "fences": "balanced"
+    }
+  },
+  "implemented": [
+    "bounded non-streaming completion API, Python client and CLI",
+    "durable caller-key send intent and immutable success/Unknown/Withheld receipt",
+    "current caller/owner authorization, group deadline and two-Pod witness before/after inference",
+    "default disabled backend and explicitly injected trusted witness port",
+    "fixed-origin CA-pinned HTTPS transport with separate private invocation credential, no proxy/redirect/retry",
+    "response size/model/choice/token validation, no-store headers, caller-private durable output",
+    "group-wide one unresolved request, no replay of external inference after response loss/process exit/DB result failure",
+    "additive schema038 preserves populated037 group/Unknown Credit state"
+  ],
+  "validation_highlights": [
+    "12 concurrent same-key replays during an in-flight request produce one send",
+    "revocation, stop, replacement Pod and elapsed deadline withhold output",
+    "interrupted process and lost or malformed reply retain unresolved slot and never resend",
+    "failure persisting result/audit leaves Issued and suppresses reexecution",
+    "project member cannot read another caller response; caller-specific keys stay isolated",
+    "real loopback TLS engine and HTTP/Python/separate CLI round trips",
+    "existing Credit postings, holds, reservations and usage ledger unchanged",
+    "populated037 upgrade and prior schema/observation/Volcano upgrades"
+  ],
+  "initial_diagnostics": [
+    "Sandbox DNS and PostgreSQL socket startup required scoped elevated execution; no auto-review denial occurred.",
+    "Initial new tests referenced a nonexistent credit_ledger table; corrected to credit_postings.",
+    "Unknown-path test exposed stale synthetic witness after clock advance; unresolved slot is now checked before backend witness I/O and again under the group lock.",
+    "Initial expanded new suite had 53 passes and 1 membership-fixture failure; added same-project membership and verified caller isolation plus independent keys.",
+    "Build without isolation lacked hatchling and offline cache lacked it; declared build dependencies were resolved in an isolated temporary build environment, then all six wheels built.",
+    "Expanded regression: 331 passed and 17 failed, all from one historical migration-count assertion expecting (32,) instead of (38,). Replaced all four related modules count assertions with complete name/checksum validation, then reran those modules; final unique results supersede failures without double counting."
+  ],
+  "limitations": [
+    "actual two-node GPU inference remains unaccepted; workstation1 fails the existing image filesystem capacity gate",
+    "trusted backend witness/registration production path not implemented; default serving remains false",
+    "local HTTP/TLS engine and UID witnesses are synthetic, not real GPU acceptance",
+    "request timeout does not prove server generation cancellation or physical GPU release",
+    "Unknown/Withheld blocks further calls in that group; independent investigation/recovery is future work",
+    "response payload stored for replay; output retention/encryption policy and per-caller rate/token budgets remain future work",
+    "no streaming, arbitrary models/endpoints, OIDC, HA or production deployment acceptance",
+    "database rollback recovery requires frozen dispatch and independent reconciliation"
+  ],
+  "raw_evidence_directory": ".local/serving-v061",
+  "wheel_directory": ".local/wheels-v061",
+  "unknown_preserved": "be7a9e87-a61e-49ae-a622-d96917cd53a2",
+  "next": [
+    "R-04b-GPU fresh capacity preflight and actual two-node model/recreation acceptance",
+    "R-04c3b accepted backend registration, invocation audience and withdrawal/recovery",
+    "real allocation authority, independent fencing/release and production gates"
+  ]
+}

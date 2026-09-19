@@ -6,6 +6,7 @@ from uuid import uuid4
 
 import psycopg
 import pytest
+from conftest import assert_all_migrations_applied
 from gpu_platform.adapters.postgres.bootstrap import PROJECT, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.observations import ObservationService
@@ -86,10 +87,7 @@ def test_populated035_036_upgrade_preserves_receipts_and_old_source_ingest(postg
         migrate(dsn)
         with psycopg.connect(dsn, row_factory=dict_row) as c:
             assert before == {t: c.execute(f"SELECT * FROM control.{t}").fetchall() for t in before}
-            assert (
-                c.execute("SELECT count(*) AS n FROM public.schema_migrations").fetchone()["n"]
-                == 37
-            )
+            assert_all_migrations_applied(c)
             policies = c.execute("SELECT * FROM control.observation_policies").fetchall()
             assert (
                 (len(policies) == 1 and policies[0]["hold"])

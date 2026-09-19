@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.61: [추론 호출 API·Python/CLI·내구 요청](docs/design/serving-invocations-contract.md)을 추가했다. 현재 권한·그룹/Pod 신원과 기한을 재검사하고, 응답 유실·재시작 때 중복 추론을 방지한다. 고정 HTTPS transport를 제공하지만 실제 엔진 등록은 비활성이며 GPU 수용은 남아 있다. workstation1 공간 재측정과 다음 작업은 [현재 상태](docs/design/status.md)를 따른다. 아래 버전별 설명은 당시 이력이다.
+
 v0.60: [관측 archive·삭제 기록·수집기 호환성](docs/design/observation-archive-contract.md)을 구현했다. 전용 local archive의 쓰기/read-back 검증 후 현재 철회·보존기간·hold를 재검사해 DB 원문 바이트만 비운다. 기존 receipt·원문 export·작업별 조회를 유지하고 수집기의 archive 상태 역행을 탐지한다. 운영 설정은 기본 비활성이며 실제 클러스터/보존DB에는 적용하지 않았다.
 
 v0.59: [관측 현재 판정·작업 연결·조사 보존](docs/design/observation-review-contract.md)을 구현했다. 현재 권한·수신 최근성/Gap 판정, 중앙 Pod UID/rank와 관측 연결, 관리자 원문 조회·철회된 source의 독립 증거 보존, 보존기간·hold·삭제 가능성 조회를 API/Python/CLI로 제공한다. 실제 원문 삭제는 archive/tombstone 호환성을 먼저 구현하는 다음 단계다.

@@ -13,6 +13,17 @@ def register_serving_cli(app, connection, emit):
     app.add_typer(serving, name="serving")
     register_metering_cli(serving, connection, emit)
 
+    @serving.command("complete")
+    def complete(ctx: typer.Context, deployment_id: str, spec: Path, key: str = typer.Option(...)):
+        """Submit a bounded completion; reusing the same key never sends inference twice."""
+        with connection(ctx) as client:
+            emit(client.complete_serving(deployment_id, json.loads(spec.read_text()), key))
+
+    @serving.command("invocation")
+    def invocation(ctx: typer.Context, deployment_id: str, invocation_id: str):
+        with connection(ctx) as client:
+            emit(client.serving_invocation(deployment_id, invocation_id))
+
     @serving.command("validate")
     def validate(ctx: typer.Context, spec: Path):
         with connection(ctx) as client:

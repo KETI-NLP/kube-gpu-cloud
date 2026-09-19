@@ -2130,6 +2130,81 @@
         "title": "CommandView",
         "type": "object"
       },
+      "CompletionInput": {
+        "additionalProperties": false,
+        "properties": {
+          "max_tokens": {
+            "default": 8,
+            "maximum": 128.0,
+            "minimum": 1.0,
+            "title": "Max Tokens",
+            "type": "integer"
+          },
+          "prompt": {
+            "maxLength": 16384,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          },
+          "stream": {
+            "const": false,
+            "default": false,
+            "title": "Stream",
+            "type": "boolean"
+          },
+          "temperature": {
+            "default": 0.0,
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Temperature",
+            "type": "number"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "CompletionInput",
+        "type": "object"
+      },
+      "CompletionOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "completion_tokens": {
+            "maximum": 128.0,
+            "minimum": 1.0,
+            "title": "Completion Tokens",
+            "type": "integer"
+          },
+          "finish_reason": {
+            "enum": [
+              "stop",
+              "length"
+            ],
+            "title": "Finish Reason",
+            "type": "string"
+          },
+          "prompt_tokens": {
+            "maximum": 32768.0,
+            "minimum": 1.0,
+            "title": "Prompt Tokens",
+            "type": "integer"
+          },
+          "text": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "finish_reason",
+          "prompt_tokens",
+          "completion_tokens"
+        ],
+        "title": "CompletionOutput",
+        "type": "object"
+      },
       "CorrectionDecision": {
         "additionalProperties": false,
         "properties": {
@@ -9130,6 +9205,97 @@
           "endpoint"
         ],
         "title": "ServingDraftView",
+        "type": "object"
+      },
+      "ServingInvocationView": {
+        "properties": {
+          "automatic_resend_allowed": {
+            "const": false,
+            "title": "Automatic Resend Allowed",
+            "type": "boolean"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "deadline": {
+            "format": "date-time",
+            "title": "Deadline",
+            "type": "string"
+          },
+          "deployment_id": {
+            "format": "uuid",
+            "title": "Deployment Id",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "response": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompletionOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "Issued",
+              "Succeeded",
+              "Unknown",
+              "Withheld"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "deployment_id",
+          "group_id",
+          "state",
+          "deadline",
+          "created_at",
+          "completed_at",
+          "response",
+          "reason",
+          "automatic_resend_allowed"
+        ],
+        "title": "ServingInvocationView",
         "type": "object"
       },
       "ServingPlanRequest": {
@@ -18656,6 +18822,88 @@
         "summary": "Get"
       }
     },
+    "/api/v1/serving-deployments/{deployment_id}/completions": {
+      "post": {
+        "operationId": "complete_api_v1_serving_deployments__deployment_id__completions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompletionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingInvocationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete"
+      }
+    },
     "/api/v1/serving-deployments/{deployment_id}/group": {
       "get": {
         "operationId": "group_api_v1_serving_deployments__deployment_id__group_get",
@@ -18786,6 +19034,72 @@
           }
         },
         "summary": "Group Events"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}": {
+      "get": {
+        "operationId": "get_api_v1_serving_deployments__deployment_id__invocations__invocation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invocation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invocation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingInvocationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get"
       }
     },
     "/api/v1/serving-deployments/{deployment_id}/meter-sources": {

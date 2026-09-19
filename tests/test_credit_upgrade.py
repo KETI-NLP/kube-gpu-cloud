@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import psycopg
+from conftest import assert_all_migrations_applied
 from gpu_platform.adapters.postgres.bootstrap import ALICE, PROJECT, TENANT, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.credits import CreditService
@@ -83,7 +84,7 @@ def test_v010_charge_survives_management_upgrade_and_new_grant(postgres):
             assert c.execute(
                 "SELECT kind,count(*) FROM control.credit_postings GROUP BY kind ORDER BY kind"
             ).fetchall() == [("Charge", 1), ("Grant", 1)]
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 32
+            assert_all_migrations_applied(c)
     finally:
         if db:
             db.close()

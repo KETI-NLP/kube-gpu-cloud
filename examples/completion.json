@@ -1,0 +1,6 @@
+{
+  "prompt": "The capital of France is",
+  "max_tokens": 8,
+  "temperature": 0,
+  "stream": false
+}

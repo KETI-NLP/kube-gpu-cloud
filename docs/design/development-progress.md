@@ -1,4 +1,18 @@
-# 전체 개발·테스트 진행 현황 — v0.60
+# 전체 개발·테스트 진행 현황 — v0.61
+
+검증: 관련 고유397시험 통과(신규58), 전체2,158개 수집. ruff/format390파일·mypy246소스·6wheel295자료·기존37migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 초기 업그레이드17실패는 오래된 migration 개수 단언을 전체 이름·checksum 검사로 바꾸고 관련4모듈 재시험으로 대체했다. 전체 suite 재실행은 아니다.
+
+## v0.61 현재 판정
+
+[R-04c3a 추론 호출](serving-invocations-contract.md)의 API·Python/CLI·고정 TLS·내구 요청 기록을 구현했다. 현재 caller/owner 권한·그룹 기한·전후 두 Pod 신원, 동시 중복·응답 유실·API 중단·결과 저장 실패를 검증했다. 신규58시험을 포함한 [최종 증거](../evidence/serving-invocations-2026-09-19.json)는 실제 임시 DB/loopback HTTP/TLS와 모의 엔진에 한정된다. 기본 backend와 공개 serving 실행은 비활성이다.
+
+실제 클러스터는 읽기 재조사했다. workstation1의 이미지 filesystem 여유는 기존 고정 시험 기준보다약3.69GiB 부족하므로 실제 GPU 추론은 아직 실행하지 않았다. GPU/설치/클러스터 변경0, 과거 DB23개 정지·불변이다. 기존 실제 Volcano 학습/checkpoint 수용은 v0.57 이력을 유지한다.
+
+다음 핵심 이정표는 **공간 확보 후 R-04b-GPU 실제 두 노드 모델·복구 수용**, 이어서 수용된 backend 등록/호출 복구다. 실제 allocation authority·독립 반환·OIDC/HA·운영 ETA와 C-OBS-03c 운영 보완은 남는다. 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.60 이력
 
 검증: 관련 고유335시험의 최종 결과 통과(신규48), 전체2,100개 수집. 초기 migration 개수 검사2실패는 수정 후 두 경로 재검증으로 대체했다. ruff/format381파일·mypy241소스·6wheel289자료·기존36migration/고정45파일·기존 OpenAPI 계약 보존을 확인했다. 전체 suite 재실행은 아니다.
 

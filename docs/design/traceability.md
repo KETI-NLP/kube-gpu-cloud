@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.61: FR-02/03/05/26/49/50/87·FR-75 부분·NFR-01/03·UR-02의 R-04c3a 증거를 [추론 호출 계약과 요구 표](serving-invocations-contract.md), [내구 호출·권한 시험](../../tests/test_serving_invocations.py), [고정 TLS 시험](../../tests/test_completion_backend.py), [HTTP/CLI 시험](../../tests/test_serving_invocations_cli.py), [schema037 업그레이드](../../tests/test_serving_invocations_upgrade.py)에 연결했다. 실제 GPU 모델·독립 deadline/반환·운영 backend 수용은 남는다. 원본268행은 유지한다.
+
 v0.60: FR-02/03/05/07/14/15/16/26·NFR-01/03·UR-02의 C-OBS-03b 부분 증거를 [archive 계약](observation-archive-contract.md), [원문 제거·hold/권한 시험](../../tests/test_observation_archive.py), [수집기/DB restore 시험](../../tests/test_observation_archive_outbox.py), [검증 JSON](../evidence/observation-archive-2026-09-19.json)에 연결했다. 개발용 local profile 수용이며 독립 저장소/실제 authority/전체 운영 완료로 올리지 않는다. 원본268행은 유지한다.
 
 v0.59: FR-02/03/05/07/14/15/16/26·NFR-01/03·UR-02의 C-OBS-03a 부분 증거를 [현재 판정·조사 계약과 요구 표](observation-review-contract.md), [현재 권한·보존 시험](../../tests/test_observation_review.py), [실행 문맥 연결 시험](../../tests/test_observation_bindings.py), [검증 JSON](../evidence/observation-review-2026-09-19.json)에 추가했다. 실제 authority/할당 세대·삭제 GC·운영 완료로 확장하지 않으며 원본268행을 유지한다.

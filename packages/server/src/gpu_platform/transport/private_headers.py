@@ -19,6 +19,7 @@ class PrivateHeaders:
                     "/api/v1/cluster-issuer",
                     "/api/v1/cluster-reader",
                     "/api/v1/reader-provider",
+                    "/api/v1/serving-deployments/",
                 )
             )
             or path.endswith(":credential")

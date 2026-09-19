@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.60
+# 공용 GPU 플랫폼 상세 설계 — v0.61
+
+현재 v0.61: [추론 호출 계약](serving-invocations-contract.md) → [진행 상태](status.md). R-04c3a의 API/Python/CLI·내구 요청·고정 TLS 경로를 추가했다. 실제 GPU 엔진 수용과 backend 등록/운영 공개는 후속이다. 다음 핵심 이정표는 공간 확보 후 실제 2노드 GPU 추론이다. 아래 현재/최신 표시는 각 버전 당시 이력이다.
 
 현재 v0.60: [archive·원문 제거·수집기 계약](observation-archive-contract.md) → [진행 상태](status.md) → [검증 JSON](../evidence/observation-archive-2026-09-19.json). C-OBS-03b local profile을 구현했다. 독립 storage/다중 API 운영·Conflict/RetainedUntrusted 보관 확장과 실제 authority 수용은 남는다. 아래 현재/최신 표시는 각 버전 당시 이력이다.
 

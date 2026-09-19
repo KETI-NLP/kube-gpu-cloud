@@ -1,5 +1,7 @@
+import hashlib
 import importlib.util
 import tempfile
+from importlib.resources import files
 from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
@@ -14,7 +16,20 @@ from gpu_platform.application.service import Service
 from gpu_platform.application.worker import Worker
 from gpu_platform.transport.api import create_app
 from psycopg import sql
-from psycopg.rows import dict_row
+from psycopg.rows import dict_row, tuple_row
+
+
+def assert_all_migrations_applied(conn):
+    expected = {
+        (p.name, hashlib.sha256(p.read_bytes()).hexdigest())
+        for p in files("gpu_platform.adapters.postgres").joinpath("migrations").iterdir()
+        if p.name.endswith(".sql")
+    }
+    with conn.cursor(row_factory=tuple_row) as cursor:
+        actual = set(
+            cursor.execute("SELECT name,checksum FROM public.schema_migrations").fetchall()
+        )
+    assert actual == expected
 
 
 @pytest.fixture(scope="session")

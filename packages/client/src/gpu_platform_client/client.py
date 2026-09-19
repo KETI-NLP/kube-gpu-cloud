@@ -618,6 +618,20 @@ class Client:
             params={"project_id": project_id, "limit": limit, "after_position": after_position},
         )
 
+    def complete_serving(self, deployment_id, values, key):
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{deployment_id}/completions",
+            json=values,
+            headers={"Idempotency-Key": key},
+            timeout=40,
+        )
+
+    def serving_invocation(self, deployment_id, invocation_id):
+        return self.request(
+            "GET", f"/api/v1/serving-deployments/{deployment_id}/invocations/{invocation_id}"
+        )
+
     def serving_group(self, deployment_id):
         from uuid import UUID
 

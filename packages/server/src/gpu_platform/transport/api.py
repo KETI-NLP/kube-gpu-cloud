@@ -50,6 +50,7 @@ from gpu_platform.transport.schemas import (
     WorkloadView,
 )
 from gpu_platform.transport.serving import register_serving_deployments, register_serving_plans
+from gpu_platform.transport.serving_invocations import register_serving_invocations
 from gpu_platform.transport.serving_metering import register_serving_metering
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
 
@@ -67,6 +68,7 @@ CAPABILITIES = {
     "gpu_execution": False,
     "multi_node_training": False,
     "serving": False,
+    "serving_invocations": "experimental-contract-backend-disabled-v1",
     "serving_plan_validation": "experimental-volcano-lws-v1",
     "serving_draft_management": "experimental-intent-preflight-v1",
     "cluster_access": False,
@@ -147,6 +149,7 @@ def create_app(
     watch_factory=None,
     log_provider=None,
     log_factory=None,
+    completion_backend=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -467,6 +470,7 @@ def create_app(
     register_snapshot_follow(app, sessions, run, token, gateway_tls, cluster_reader)
     register_serving_plans(app, service, run, token)
     register_serving_deployments(app, service, run, token, key)
+    register_serving_invocations(app, service, run, token, key, completion_backend)
     register_serving_metering(app, service, run, token, key)
     register_reader_providers(app, service, run, token, key, log_provider, name="log")
     register_pod_logs(app, sessions, log_provider, gateway_tls, log_factory, run, token)

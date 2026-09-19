@@ -4,6 +4,7 @@ from uuid import uuid4
 
 import psycopg
 import pytest
+from conftest import assert_all_migrations_applied
 from gpu_platform.adapters.postgres.bootstrap import ALICE, PROJECT, TENANT, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.application.administration import Administration
@@ -87,7 +88,7 @@ def test_populated_v03_upgrade_preserves_work_and_backfills_billing_team(postgre
                 "legacy",
                 0,
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 32
+            assert_all_migrations_applied(c)
         db = Database(dsn)
         try:
             with db.uow() as u:
@@ -267,7 +268,7 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
             assert c.execute("SELECT count(*) FROM control.cluster_credentials").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.access_credentials").fetchone() == (0,)
             assert c.execute("SELECT count(*) FROM control.access_issuers").fetchone() == (0,)
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone() == (32,)
+            assert_all_migrations_applied(c)
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

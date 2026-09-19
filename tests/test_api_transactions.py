@@ -3,7 +3,7 @@ from uuid import UUID, uuid4
 
 import psycopg
 import pytest
-from conftest import query
+from conftest import assert_all_migrations_applied, query
 from gpu_platform.adapters.postgres.bootstrap import ALICE, TENANT
 from gpu_platform.adapters.postgres.database import migrate
 
@@ -148,7 +148,8 @@ def test_cursor_bound_to_principal_project_and_tamper(h, submit):
 
 def test_migration_checksum_rollback_and_tenant_fk(h):
     migrate(h.dsn)
-    assert query(h, "SELECT count(*) AS n FROM public.schema_migrations")[0]["n"] == 37
+    with psycopg.connect(h.dsn) as c:
+        assert_all_migrations_applied(c)
     with pytest.raises(RuntimeError):
         with h.db.uow() as u:
             a = u.identity.authenticate(__import__("hashlib").sha256(h.token.encode()).hexdigest())

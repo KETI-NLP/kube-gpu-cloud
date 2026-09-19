@@ -1,4 +1,26 @@
-# v0.60 현재 상태 — archive·삭제 기록·수집기 호환성
+# v0.61 현재 상태 — 추론 호출 API·내구 요청·Python/CLI
+
+검증: 관련 고유397시험 통과(신규58), 전체2,158개 수집. ruff/format390파일·mypy246소스·6wheel295자료·기존37migration/고정45파일·기존 OpenAPI path/schema 보존을 확인했다. 초기 업그레이드17실패는 오래된 migration 개수 단언을 전체 이름·checksum 검사로 바꾸고 관련4모듈 재시험으로 대체했다. 전체 suite 재실행은 아니다.
+
+2026-09-19 KST, 기반 `5c56b9e`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [호출 계약](serving-invocations-contract.md) → [검증 JSON](../evidence/serving-invocations-2026-09-19.json) → [전체 진행](development-progress.md)을 읽는다.
+
+R-04c3a의 비스트리밍 completion API/Python/CLI, 고정 HTTPS transport, schema038 내구 intent/result를 구현했다. caller별 key·현재 project/owner 권한·원래 그룹 deadline·두 Pod 신원을 재검사한다. 전송 전 commit하며 응답 유실/프로세스 종료/결과 저장 실패 후 자동 재전송하지 않는다. 실패/철회/교체에는 Unknown 또는 Withheld를 남기고 그룹의 새 호출도 차단한다. quota/Credit/기존 회계 변경0이다.
+
+모의 엔진·실제 임시 PostgreSQL·loopback HTTP/TLS·별도 CLI와 populated037→038 업그레이드를 검증했다. 실제 엔진 등록/공개 gateway는 미완료이며 기본 backend는 비활성, serving=false와 execution_enabled=false를 유지한다. raw 기록은 `.local/serving-v061`, wheels는 `.local/wheels-v061`이다. 과거 DB23개는 정지 상태를 확인했고 시작/migrate하지 않았다. 별도 Unknown `be7a9e87-a61e-49ae-a622-d96917cd53a2`도 그대로다.
+
+## 실제 클러스터 관측과 다음 큰 묶음
+
+읽기 preflight는 2026-09-19 01:48:22 UTC다. 기존 cluster/node/controller UID·Ready·GPU 유휴는 충족했다. workstation1의 관측 여유38,367,338,496bytes가 기존 기준42,324,851,836bytes보다3,957,513,340bytes(약3.69GiB) 작아 `StoragePreparationRequired`다. spark-6bd6는 기준을 충족했다. 설치/객체 생성/image pull/GPU 실행/캐시 삭제0이다. 기준은 실제 압축 해제 크기 실측이 아니며 낮추지 않았다.
+
+1. **R-04b-GPU 실제 두 노드 추론 수용**: 공간 확보 후 새 directory로 [기존 실행기](inference-trial-contract.md)의 preflight를 다시 수행한다. 두 노드 모델 hash/rank, 인증·생성, worker 재생성, UID 정리와 GPU 유휴 재관측을 완료한다. 혼합 GPU 엔진 호환은 여전히 미확인이다. 사용자에게 공간 확보 가능 여부를 비동기로 질문했으며 답변을 공간 확보 완료로 추정하지 않는다.
+2. **R-04c3b backend 등록·호출 철회/복구**: 실측 수용된 profile/cluster에 신뢰할 witness·전용 invocation audience를 연결한다. Unknown/Withheld 조사·호출 중 취소·withdrawal과 결과 보존 정책을 구현한다. 모의 witness를 실제 launch authority로 주입하지 않는다.
+3. **실제 allocation/독립 반환·운영**: 실제 authority·independent deadline/fencing·원장 연결, OIDC/HA/운영 ETA를 검증한다. C-OBS-03c 보관 kind/독립 backup/다중 API 계약도 후속으로 유지한다.
+
+현재 사용자 방향은 큰 구현·시험 묶음의 자율 진행이며 이미 승인된 범위를 반복 질문하지 않는다. 공간 확보를 위해 다른 작업의 파일/cache를 임의 삭제하지 않는다. 이번 단계는 실제 GPU 추론 완료나 전체 제품 완료율로 환산하지 않는다.
+
+---
+
+# v0.60 이력 — archive·삭제 기록·수집기 호환성
 
 검증: 관련 고유335시험의 최종 결과 통과(신규48), 전체2,100개 수집. 초기 migration 개수 검사2실패는 수정 후 두 경로 재검증으로 대체했다. ruff/format381파일·mypy241소스·6wheel289자료·기존36migration/고정45파일·기존 OpenAPI 계약 보존을 확인했다. 전체 suite 재실행은 아니다.
 
