@@ -1,5 +1,9 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.82: **[사용자 학습의 종료 판정·실제 CPU 장애/재시작](docs/design/user-training-fault-validation.md)을 보완했다.** 취소·기한 초과·rank1 예외·시작 확인 후 agent 재시작을 전체 반환/보고/Credit까지 검증했다. 조기 재시작의 StartWindowExpired는 별도 실패 경계로 보존했다. GPU·CSI checkpoint·운영 장애/HA 수용은 남으며 [현재 상태](docs/design/status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.81: **[일반 사용자 CPU 멀티노드 학습 수용](docs/design/user-training-live-validation.md)을 완료했다.** 실제 Volcano·torchrun/DDP/Gloo로 두 사용자 입력의 수치 결과, SDK 보고 ACK·retirement, 전체 반환과 CPU Credit 정산을 검증했다. 초기 실패를 포함한 전용 scope4개를 정리했다. 실제 GPU·CSI checkpoint·장애 조합·실행 중 ETA 수용은 남으며 [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계의 기록이다.

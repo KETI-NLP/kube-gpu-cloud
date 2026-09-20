@@ -1,3 +1,23 @@
+# v0.82 현재 상태 — 사용자 학습 장애·agent 재시작 수용
+
+2026-09-21 KST, 기반 `2ce0b0a`, branch main. [종료 판정·수용 결과](user-training-fault-validation.md) → [검증 JSON](../evidence/user-training-faults-2026-09-21.json) → [시험 검토서](user-training-fault-live-review.md) 순서로 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+사용자 학습의 native deadline이 일반 Failed로 확정되는 경로를 보완했다. 최초 rank/오류 사유를 journal에 보존하고, 시간 초과는 중앙 Stop 세대로 처리한다. 뒤늦은 peer timeout이 최초 rank 실패를 덮어쓰지 않으며 전체 rank 증거가 없으면 반환하지 않는다. 동결 공통 DDP/Volcano 코드는 유지했다.
+
+**실제 CPU 취소·기한·rank1 사용자 예외·확정 Running agent SIGKILL/재시작의4개 수용 항목이 통과했다.** 중앙 결과는 각각 Cancelled/TimedOut/Failed/Succeeded 및 ReleaseVerified다. 재시작 전후 같은2Pod UID를 확인했다. 실행 중 SDK 보고를 ACK하고 정상 sealed stream은 Complete, 강제 종료/불완전 source는 보존 후 Quarantined로 retirement했다. ETA 정확도/SLA 전체 수용은 아니다.
+
+처음의 조기 SIGKILL은 중앙 시작 확인 전에 수행돼 StartWindowExpired/Cancelled로 종료됐다. Succeeded 기대값 미달을 보존했으며, 회계·보고·자원 정리 후 새 scope에서 확정 Running 재시험을 통과했다. 총5attempt/10rank Job·bootstrap28객체·2scope를 모두 UID 조건부 회수/404·SA401 확인했다. 총 CPU327,000,000 millicore-ms·GPU-ms0·Credit327,000μC,5hold Released·보류0을 확인했다. 이번 새 DB2개는 정지/보존했고 최초 scope의 API만 사후 retirement/회계 확인을 위해 재개했으며 작업·worker는 재개하지 않았다.
+
+관련 **266개 시험 최종 통과**(신규19개), 전체3,366개 수집만 확인. Ruff/format521파일·mypy326제품/2harness·7wheel385자료·OpenAPI/설계 검증, 동결45자료·migration001..048·registry48 보존을 확인했다. 초기 DB socket/빌드 환경 실패는 올바른 격리 환경에서 재검증했다. 전체 suite·원격 CI·GPU 수용은 아니다.
+
+과거 DB30개 시작/migrate0, 다음 세션 보존 대상은 총32개다. GPU/PVC/host/기존 controller 변경0. preflight는 두 worker의 UID/Ready/압력·캐시·자원/기존 controller·DNS 신원을 재확인했다. 디스크 I/O 복구·Longhorn package/kernel/NFS 해결은 이번에 검증하지 않았다.
+
+다음 큰 묶음은 **UW-TRAIN-STORAGE-PREP → LIVE-CP**: host/Longhorn 건강 증거·전용 PVC 영향/회수를 확인하고 CPU 쓰기/read-back/remount→사용자 checkpoint 저장/명시 복원을 검증한다. 조건이 충족되면 실제 GPU baseline/save/restore·양 rank 결과/정산으로 확장한다. 실제 node loss/network partition·장기 보고/ETA·사용자 LWS 추론·독립 측정/fence·OIDC/HA도 남는다. 다음 시험은 기존32개 DB/실패 작업을 재시작하지 않고 새 계획·scope에서 진행한다.
+
+아래는 이전 버전 당시의 이력이다.
+
+---
+
 # v0.81 현재 상태 — 일반 사용자 CPU 멀티노드 학습 수용
 
 2026-09-21 KST, 기반 `f1d605e`, branch main. 먼저 [실제 수용 결과·후속 티켓](user-training-live-validation.md) → [검증 JSON](../evidence/user-training-live-2026-09-21.json) → [시험 검토서](user-training-live-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.

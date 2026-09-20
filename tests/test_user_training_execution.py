@@ -61,7 +61,7 @@ def training_execution(h, training):
     return prepare_training(h, training)
 
 
-@pytest.mark.parametrize("ending", ["success", "failed", "cancel", "timeout"])
+@pytest.mark.parametrize("ending", ["success", "failed", "cancel", "timeout", "native-timeout"])
 def test_public_training_journey_all_rank_credit_and_cleanup(h, training_execution, ending):
     r = training_execution
     row = create(h, r.spec).json()
@@ -91,6 +91,8 @@ def test_public_training_journey_all_rank_credit_and_cleanup(h, training_executi
             cycle(journal, r.http)
             worker.cycle()
         r.api.apis[0].finish(ending == "success")
+        if ending == "native-timeout":
+            r.api.apis[0].job["status"]["conditions"][0]["reason"] = "DeadlineExceeded"
         r.now[0] += 2000
         from gpu_platform_agent.main import cycle
 
@@ -111,6 +113,7 @@ def test_public_training_journey_all_rank_credit_and_cleanup(h, training_executi
                 "failed": "Failed",
                 "cancel": "Cancelled",
                 "timeout": "TimedOut",
+                "native-timeout": "TimedOut",
             }[ending]
         )
         assert final["execution"]["release_state"] == "ReleaseVerified"

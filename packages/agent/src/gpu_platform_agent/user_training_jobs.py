@@ -27,7 +27,30 @@ from gpu_platform_agent.workload_dependencies import check_dependencies
 class UserTrainingJobs(CpuJobs):
     runtime = RUNTIME
     supports_suspended = True
-    aggregate = staticmethod(DdpJobs.aggregate)
+
+    @staticmethod
+    def note_stop(state, *, rank=None):
+        # Persist the first observed cause before stopping peers. Their resulting
+        # native DeadlineExceeded must not turn a real rank failure into a timeout.
+        cause = (rank.get("stop_reason") or rank.get("outcome")) if rank else "Failed"
+        if cause in {"Failed", "TimedOut", "StartWindowExpired"}:
+            state.setdefault("training_stop_cause", cause)
+
+    @staticmethod
+    def aggregate(state, *, verified=False):
+        state["outcome"] = None
+        DdpJobs.aggregate(state, verified=verified)
+        cause = state.get("training_stop_cause")
+        if not state["release_verified"]:
+            return
+        if cause in {"TimedOut", "StartWindowExpired"}:
+            # Require the central Stop generation/fence rather than publishing
+            # a natural Failed outcome that bypasses timeout classification.
+            state["stop_reason"], state["outcome"] = cause, None
+        elif cause == "Failed":
+            state["stop_reason"], state["outcome"] = None, "Failed"
+        if state["desired"] == "Cancel":
+            state["outcome"] = None
 
     def save_rank(self, state, index, updated, persist):
         state["ranks"][index] = updated
@@ -412,6 +435,7 @@ class UserTrainingJobs(CpuJobs):
                     self.bind_group(state, persist)
         except ERRORS as error:
             errors.append(error)
+            self.note_stop(state)
             state["group_failed"] = True
             persist(state)
         if "ranks" not in state:
@@ -438,10 +462,12 @@ class UserTrainingJobs(CpuJobs):
                     )
                     self.save_rank(state, index, updated, persist)
                     if updated.get("outcome") == "Failed" or updated.get("stop_reason"):
+                        self.note_stop(state, rank=updated)
                         state["group_failed"] = True
                         persist(state)
                 except ERRORS as error:
                     errors.append(error)
+                    self.note_stop(state)
                     state["group_failed"] = True
                     persist(state)
 
