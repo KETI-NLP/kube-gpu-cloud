@@ -1,5 +1,11 @@
 # workstation1 역할·디스크·워커 재등록 인계
 
+## 2026-09-21 재관측 및 제한된 CPU 학습
+
+[환경 GET](../evidence/storage-readiness-2026-09-21-v081.json)에서 workstation1·spark-6bd6의 기존 UID·Ready/압력 없음·schedulable, 네 controller Ready를 확인했다. workstation1은 워커이며 workstation2는 control-plane/etcd·cordon 상태다. [CPU 사용자 학습](user-training-live-validation.md)의 최종 두 시나리오는 양 worker에서 수치·보고·회계까지 통과했고 시험 자원은 회수됐다. 앞선 실행 한 건의 native DeadlineExceeded도 별도 기록했다.
+
+Longhorn RequiredPackages/NFS/KernelModules 경고는 남고 PV0이다. 이 결과는 SSD I/O 오류 해소·CSI mount/내구성·장시간 GPU 수용의 증거가 아니다. host 수정·재설치·볼륨 생성은 실행하지 않았다.
+
 ## 2026-09-20 현재 상태 재조회
 
 15:47 KST에 [읽기 전용 관측](../evidence/workstation1-readonly-2026-09-20.json)을 갱신했다. workstation1은 Ready=True·DiskPressure=False·schedulable이며 GPU allocatable1이다(미사용 GPU1이라는 뜻은 아니다). root/image filesystem은 약149GiB 중85GiB가 남는다. 해당 노드 Pod23개 중18개 Running/5개 Succeeded, Volcano/LWS controller4개는 Ready이며 restart count0이다. node UID는 기존과 같다.

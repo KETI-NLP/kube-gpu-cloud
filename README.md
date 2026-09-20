@@ -1,5 +1,9 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.81: **[일반 사용자 CPU 멀티노드 학습 수용](docs/design/user-training-live-validation.md)을 완료했다.** 실제 Volcano·torchrun/DDP/Gloo로 두 사용자 입력의 수치 결과, SDK 보고 ACK·retirement, 전체 반환과 CPU Credit 정산을 검증했다. 초기 실패를 포함한 전용 scope4개를 정리했다. 실제 GPU·CSI checkpoint·장애 조합·실행 중 ETA 수용은 남으며 [현재 상태](docs/design/status.md)를 따른다.
+
+아래는 이전 단계의 기록이다.
+
 v0.80: **[사용자 checkpoint·명시 복원](docs/design/user-checkpoints.md)을 SDK/agent/API/Python/CLI에 연결했다.** 양 rank manifest·진척·종료 증거를 결합하고, 새 자식 작업에 남은 시간·현재 정책·quota/Credit을 다시 적용한다. 중앙은 artifact bytes를 직접 읽지 않으며 복원 SDK가 재검증한다. 실제 CSI·torchrun/GPU 수용은 남는다. [검증 JSON](docs/evidence/user-checkpoints-2026-09-21.json)과 [현재 상태](docs/design/status.md)를 따른다.
 
 아래 버전 설명은 당시 이력이다.

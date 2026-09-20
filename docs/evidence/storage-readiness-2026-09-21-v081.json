@@ -1,0 +1,364 @@
+{
+  "observed_at": "2026-09-20T15:33:38.625609+00:00",
+  "development_host": "san-Precision-5820-Tower",
+  "context": "local",
+  "cluster_requests": 8,
+  "cluster_mutations": 0,
+  "errors": {},
+  "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+  "nodes": [
+    {
+      "name": "spark-6bd6",
+      "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "architecture": "arm64",
+      "roles": [],
+      "conditions": {
+        "NetworkUnavailable": "False",
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      },
+      "unschedulable": false,
+      "taints": [],
+      "allocatable": {
+        "cpu": "20",
+        "ephemeral-storage": "3830277972856",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "hugepages-32Mi": "0",
+        "hugepages-64Ki": "0",
+        "memory": "125513944Ki",
+        "nvidia.com/gpu": "1",
+        "pods": "110"
+      },
+      "training_images": [
+        "nvcr.io/nvidia/pytorch@sha256:89172d8ef9c4641aacdcddf02c085bf7a736501b443ce2c4e0a660754f67106b"
+      ]
+    },
+    {
+      "name": "workstation1",
+      "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "architecture": "amd64",
+      "roles": [],
+      "conditions": {
+        "NetworkUnavailable": "False",
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      },
+      "unschedulable": false,
+      "taints": [],
+      "allocatable": {
+        "cpu": "16",
+        "ephemeral-storage": "99834798412",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "65561020Ki",
+        "nvidia.com/gpu": "1",
+        "pods": "110"
+      },
+      "training_images": [
+        "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139"
+      ]
+    },
+    {
+      "name": "workstation2",
+      "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+      "architecture": "amd64",
+      "roles": [
+        "node-role.kubernetes.io/control-plane",
+        "node-role.kubernetes.io/etcd"
+      ],
+      "conditions": {
+        "NetworkUnavailable": "False",
+        "EtcdIsVoter": "True",
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      },
+      "unschedulable": true,
+      "taints": [
+        {
+          "key": "node.kubernetes.io/unschedulable",
+          "effect": "NoSchedule",
+          "timeAdded": "2026-06-11T02:33:20Z"
+        }
+      ],
+      "allocatable": {
+        "cpu": "16",
+        "ephemeral-storage": "99834798412",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "65560996Ki",
+        "pods": "110"
+      },
+      "training_images": []
+    }
+  ],
+  "storageclasses": [
+    {
+      "name": "longhorn",
+      "uid": "5c270405-ca87-40d5-ba50-a9c11e683ee8",
+      "provisioner": "driver.longhorn.io",
+      "reclaimPolicy": "Delete",
+      "volumeBindingMode": "Immediate"
+    },
+    {
+      "name": "longhorn-static",
+      "uid": "5a6a5fd5-aded-45b0-bb7e-945a61351e16",
+      "provisioner": "driver.longhorn.io",
+      "reclaimPolicy": "Delete",
+      "volumeBindingMode": "Immediate"
+    }
+  ],
+  "persistentvolumes": [],
+  "longhorn_nodes": [
+    {
+      "name": "spark-6bd6",
+      "uid": "a95a5dd1-10ce-4544-a7b6-892105c37469",
+      "allowScheduling": true,
+      "conditions": {
+        "Ready": {
+          "status": "True",
+          "reason": ""
+        },
+        "Schedulable": {
+          "status": "True",
+          "reason": ""
+        },
+        "RequiredPackages": {
+          "status": "True",
+          "reason": ""
+        },
+        "Multipathd": {
+          "status": "False",
+          "reason": "MultipathdIsRunning"
+        },
+        "NFSClientInstalled": {
+          "status": "True",
+          "reason": ""
+        },
+        "KernelModulesLoaded": {
+          "status": "False",
+          "reason": "KernelModulesNotLoaded"
+        },
+        "MountPropagation": {
+          "status": "True",
+          "reason": ""
+        }
+      },
+      "disks": {
+        "default-disk-f961b14c08d4ee8c": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true,
+          "status": {
+            "storageAvailable": 3870923161600,
+            "storageMaximum": 4031871553536,
+            "storageScheduled": 0,
+            "healthDataLastCollectedAt": "2026-09-20T15:31:45Z",
+            "conditions": {
+              "Ready": {
+                "status": "True",
+                "reason": ""
+              },
+              "Schedulable": {
+                "status": "True",
+                "reason": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "workstation1",
+      "uid": "9cc3beee-dd98-4864-86fa-aa014f595dea",
+      "allowScheduling": true,
+      "conditions": {
+        "Ready": {
+          "status": "True",
+          "reason": ""
+        },
+        "Schedulable": {
+          "status": "True",
+          "reason": ""
+        },
+        "RequiredPackages": {
+          "status": "False",
+          "reason": "PackagesNotInstalled"
+        },
+        "Multipathd": {
+          "status": "False",
+          "reason": "MultipathdIsRunning"
+        },
+        "NFSClientInstalled": {
+          "status": "False",
+          "reason": "CheckKernelConfigFailed"
+        },
+        "KernelModulesLoaded": {
+          "status": "False",
+          "reason": "CheckKernelConfigFailed"
+        },
+        "MountPropagation": {
+          "status": "True",
+          "reason": ""
+        }
+      },
+      "disks": {
+        "default-disk-c09263fb48ff4f78": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true,
+          "status": {
+            "storageAvailable": 98671001600,
+            "storageMaximum": 160048013312,
+            "storageScheduled": 0,
+            "healthDataLastCollectedAt": "2026-09-20T15:29:41Z",
+            "conditions": {
+              "Ready": {
+                "status": "True",
+                "reason": ""
+              },
+              "Schedulable": {
+                "status": "True",
+                "reason": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "workstation2",
+      "uid": "b33f4731-1aa7-4e85-8e30-82eab6d6d9c9",
+      "allowScheduling": true,
+      "conditions": {
+        "Ready": {
+          "status": "True",
+          "reason": ""
+        },
+        "Schedulable": {
+          "status": "False",
+          "reason": "KubernetesNodeCordoned"
+        },
+        "RequiredPackages": {
+          "status": "False",
+          "reason": "PackagesNotInstalled"
+        },
+        "Multipathd": {
+          "status": "False",
+          "reason": "MultipathdIsRunning"
+        },
+        "NFSClientInstalled": {
+          "status": "True",
+          "reason": ""
+        },
+        "KernelModulesLoaded": {
+          "status": "False",
+          "reason": "KernelModulesNotLoaded"
+        },
+        "MountPropagation": {
+          "status": "True",
+          "reason": ""
+        }
+      },
+      "disks": {
+        "default-disk-97d98db4fc83dec5": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true,
+          "status": {
+            "storageAvailable": 77384908800,
+            "storageMaximum": 105089261568,
+            "storageScheduled": 0,
+            "healthDataLastCollectedAt": "2026-09-20T15:32:06Z",
+            "conditions": {
+              "Ready": {
+                "status": "True",
+                "reason": ""
+              },
+              "Schedulable": {
+                "status": "True",
+                "reason": ""
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "queues": [
+    {
+      "name": "default",
+      "uid": "be57bf5b-8197-4fb3-8897-6f32d4238fb7",
+      "state": "Open",
+      "allocated": {
+        "cpu": "0",
+        "memory": "0"
+      }
+    },
+    {
+      "name": "root",
+      "uid": "0db85549-5d3b-4a44-99be-5617d189866b",
+      "state": "Open",
+      "allocated": {
+        "cpu": "0",
+        "memory": "0"
+      }
+    }
+  ],
+  "controllers": [
+    {
+      "name": "volcano-admission",
+      "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+      "replicas": 1,
+      "ready": 1,
+      "available": 1,
+      "nodeSelector": {
+        "kubernetes.io/arch": "amd64",
+        "kubernetes.io/hostname": "workstation1"
+      }
+    },
+    {
+      "name": "volcano-controllers",
+      "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+      "replicas": 1,
+      "ready": 1,
+      "available": 1,
+      "nodeSelector": {
+        "kubernetes.io/arch": "amd64",
+        "kubernetes.io/hostname": "workstation1"
+      }
+    },
+    {
+      "name": "volcano-scheduler",
+      "uid": "f3616a92-eaa4-4251-8807-865978237067",
+      "replicas": 1,
+      "ready": 1,
+      "available": 1,
+      "nodeSelector": {
+        "kubernetes.io/arch": "amd64",
+        "kubernetes.io/hostname": "workstation1"
+      }
+    }
+  ],
+  "lws": [
+    {
+      "name": "lws-controller-manager",
+      "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+      "replicas": 1,
+      "ready": 1,
+      "available": 1,
+      "nodeSelector": {
+        "kubernetes.io/arch": "amd64",
+        "kubernetes.io/hostname": "workstation1"
+      }
+    }
+  ],
+  "date_kst": "2026-09-21",
+  "successful_get_requests": 8,
+  "host_os_repair_verified": false,
+  "csi_mount_verified": false,
+  "readiness_conclusion": "Disposable cached-image CPU trial eligible after live capacity checks; persistent storage acceptance remains unverified with Longhorn prerequisite warnings."
+}

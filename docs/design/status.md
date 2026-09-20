@@ -1,3 +1,21 @@
+# v0.81 현재 상태 — 일반 사용자 CPU 멀티노드 학습 수용
+
+2026-09-21 KST, 기반 `f1d605e`, branch main. 먼저 [실제 수용 결과·후속 티켓](user-training-live-validation.md) → [검증 JSON](../evidence/user-training-live-2026-09-21.json) → [시험 검토서](user-training-live-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+**사용자가 제출한 Python 프로그램의 실제 Volcano·torchrun/DDP/Gloo 학습을 두 worker에서 수용했다.** target2와3에 대해 양 rank의 weight1.75/2.625를 확인했다. 각 실행 Succeeded/ReleaseVerified, rank당 SDK 보고4개·중앙 confirmed_seq4·Retired, 최종 progress3/3, CPU26,000,000 millicore-ms·GPU-ms0·내부 Credit26,000μC와 보류/예약 반환을 확인했다. 종료 후 수집 시험이므로 실행 중 ETA 품질 수용은 아니다.
+
+추가한 것은 plan-only/명시 실행 검증 도구·사용자 CPU 예제·24개 회귀 시험이다. 초기 pool fixture/unjournaled policy 오류는 Job 생성 전에 고쳤고, 첫 실제2rank의 DeadlineExceeded 이후 DNS endpoint 허용 및 실행 중 로그 보존을 보강했다. 원인을 DNS로 확정하지 않는다. C의 중앙 Failed/native DeadlineExceeded 분류는 후속 계약 티켓이다. 최종 D의4rank Job은 성공했다.
+
+관련 **257개 시험 통과**, Ruff·format516파일, mypy 제품326소스/신규 harness2소스 통과. 전체3,347개는 수집만 했다. 기존7wheel의385파일과 현재 package 원문을 대조했으며 새 wheel을 빌드하지 않았다. migration001..048·동결45자료·uv.lock/registry48개는 그대로다. 전체 suite·원격 CI·운영 배포 수용은 아니다.
+
+테스트 클러스터 scope4개·bootstrap58객체·누적 Job6개를 생성했고 모두 UID 조건부 정리/부재·SA401을 확인했다. 신규 DB4개는 종료하고 `.local/workloads-v081/`에 보존한다. 과거26개 DB 시작/migrate0. 다음 세션에서는 이번4개를 포함한 보존 DB30개를 정지 상태로 유지한다. GPU/PVC/host/기존 controller 변경0이다. workstation1과 spark-6bd6 Ready·압력 없음, workstation2 control-plane/etcd·cordon을 재확인했다. Longhorn 경고와 디스크 복구 미확인 한계는 남는다.
+
+다음 묶음은 **UW-TRAIN-DEADLINE + LIVE-FAULT**: native deadline 분류·취소·rank 손실·agent 재시작·연속 보고와 회계/전체 회수를 연결해 검증한다. 병행 가능한 준비는 Longhorn/host 건강 증거와 전용 PVC 영향 검토다. gate 충족 후 사용자 checkpoint CPU 저장/read-back/remount→실제 GPU baseline/save/restore를 수행한다. 사용자 LWS 추론·독립 측정/fence·OIDC/HA·장기 실행·운영 수용도 남아 있다. 다음 세션은 기존 실패 DB/작업을 다시 시작하지 말고 새 검토 계획·scope에서 진행한다.
+
+아래는 이전 버전 당시의 이력이다.
+
+---
+
 # v0.80 현재 상태 — 사용자 checkpoint·복원
 
 2026-09-21 KST, 기반 `0bff8cd`, branch main. 먼저 [checkpoint 계약](user-checkpoints.md) → [검증 JSON](../evidence/user-checkpoints-2026-09-21.json) → [보고 계약](user-training-reporting.md)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
