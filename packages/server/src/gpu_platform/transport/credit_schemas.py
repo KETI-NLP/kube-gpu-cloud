@@ -12,7 +12,15 @@ Label = Annotated[
     str, Field(strict=True, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}$", max_length=100)
 ]
 Kind = Literal[
-    "training", "cpu-smoke", "gpu-smoke", "ddp-smoke", "ddp-volcano-smoke", "serving-lws"
+    "training",
+    "cpu-smoke",
+    "gpu-smoke",
+    "ddp-smoke",
+    "ddp-volcano-smoke",
+    "serving-lws",
+    "user-container",
+    "user-torchrun",
+    "user-lws",
 ]
 Scope = Literal["tenant", "principal", "team", "project"]
 

@@ -40,6 +40,7 @@ from gpu_platform.adapters.postgres.serving_backends import ServingBackends
 from gpu_platform.adapters.postgres.serving_groups import ServingGroups
 from gpu_platform.adapters.postgres.serving_invocations import ServingInvocations
 from gpu_platform.adapters.postgres.serving_metering import ServingMetering
+from gpu_platform.adapters.postgres.user_workloads import UserWorkloads
 from gpu_platform.domain.models import Problem
 from gpu_platform.modules.observations.ports import ObservationArchiveStore
 
@@ -99,6 +100,7 @@ class PgUnitOfWork:
         self.execution_objects = ExecutionObjects(self.conn)
         self.reader_providers = ReaderProviders(self.conn)
         self.workloads = Workloads(self.conn)
+        self.user_workloads = UserWorkloads(self.conn)
         self.serving = Serving(self.conn)
         self.serving_backends = ServingBackends(self.conn)
         self.serving_groups = ServingGroups(self.conn)

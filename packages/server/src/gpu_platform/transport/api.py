@@ -55,8 +55,10 @@ from gpu_platform.transport.serving_backends import register_serving_backends
 from gpu_platform.transport.serving_invocations import register_serving_invocations
 from gpu_platform.transport.serving_metering import register_serving_metering
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
+from gpu_platform.transport.user_workloads import register_user_workloads, validate_user_json
 
 CAPABILITIES = {
+    "user_workload_submissions": "experimental-durable-not-admitted-v1",
     "observation_archive": "experimental-local-archive-v1",
     "observation_review": "experimental-context-retention-v1",
     "observation_retention": "experimental-signed-projection-v1",
@@ -130,6 +132,15 @@ class BodyLimit:
             if not msg.get("more_body", False):
                 break
 
+        if total and scope.get("path", "").startswith("/api/v1/user-workload"):
+            try:
+                validate_user_json(b"".join(m.get("body", b"") for m in messages))
+            except (ValueError, RecursionError):
+                response = JSONResponse(
+                    {"error": {"code": "InvalidInput", "retryable": False}}, status_code=422
+                )
+                return await response(scope, receive, send)
+
         async def replay():
             if messages:
                 return messages.pop(0)
@@ -191,6 +202,10 @@ def create_app(
 
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request, error):
+        if request.url.path.startswith("/api/v1/user-workload"):
+            return JSONResponse(
+                {"error": {"code": "InvalidInput", "retryable": False}}, status_code=422
+            )
         if request.url.path.startswith("/kubernetes/"):
             return status_response(400, "BadRequest", "잘못된 Kubernetes 요청입니다.")
         return JSONResponse(
@@ -472,6 +487,7 @@ def create_app(
         app, sessions, run, token, gateway_tls, cluster_reader, watch_factory
     )
     register_snapshot_follow(app, sessions, run, token, gateway_tls, cluster_reader)
+    register_user_workloads(app, service, run, token, key)
     register_serving_plans(app, service, run, token)
     register_serving_deployments(app, service, run, token, key)
     register_serving_invocations(

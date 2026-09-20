@@ -236,3 +236,51 @@ class CreditManagement:
             + " ORDER BY p.created_at DESC,p.id DESC LIMIT %s",
             (actor.tenant_id, project, full, actor.id, *(after or ()), limit),
         ).fetchall()
+
+    def capacity(self, actor, project, needed, start):
+        # One repeatable-read snapshot supplied by the application. No buckets are materialized.
+        from gpu_platform.adapters.postgres.credit_execution import CreditExecution
+
+        execution = CreditExecution(self.c)
+        management = self
+        balance = management.balances(actor, project, True)
+        account = balance["account_id"]
+        held = self.c.execute(
+            """SELECT coalesce(sum(h.unconsumed_microcredits+h.provisional_microcredits),0) AS n
+            FROM control.credit_holds h JOIN control.credit_periods p ON p.id=h.period_id
+            WHERE h.account_id=%s AND p.starts_at=%s AND h.state<>'Released'""",
+            (account, start),
+        ).fetchone()["n"]
+        account_fits = account is not None and (
+            int(balance["unreserved_net_microcredits"]) - int(held) >= needed
+        )
+        team = self.c.execute(
+            "SELECT billing_team_id FROM control.projects WHERE tenant_id=%s AND id=%s",
+            (actor.tenant_id, project),
+        ).fetchone()["billing_team_id"]
+        scopes = []
+        for scope, target in [
+            ("tenant", actor.tenant_id),
+            ("principal", actor.id),
+            ("team", team),
+            ("project", project),
+        ]:
+            budget = management.budget(actor, scope, target)
+            fits = None
+            if budget is not None:
+                held = self.c.execute(
+                    """SELECT coalesce(sum(h.unconsumed_microcredits+h.provisional_microcredits),0) AS n
+                    FROM control.credit_holds h JOIN control.credit_hold_budgets b ON b.hold_id=h.id
+                    JOIN control.credit_periods p ON p.id=h.period_id
+                    WHERE b.policy_id=%s AND p.starts_at=%s AND h.state<>'Released'""",
+                    (budget["id"], start),
+                ).fetchone()["n"]
+                spent = execution.charges(actor.tenant_id, start, scope, target)
+                fits = int(budget["limit_microcredits"]) - int(held) - spent >= needed
+            # Do not disclose other principals' balances or shared scope amounts.
+            scopes.append({"scope": scope, "configured": budget is not None, "fits": fits})
+        return {
+            "account_fits": account_fits,
+            "scopes": scopes,
+            "exposure_blocked": execution.uncertain(actor.tenant_id),
+        }

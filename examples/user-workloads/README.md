@@ -28,3 +28,5 @@ gpu-platform-workload-compile binding-schema
 ```
 
 가상 UID·DNS로 suspended Job/NetworkPolicy를 **파일로만** 생성한다. 같은 출력 파일은 덮어쓰지 않는다. 결과는 `CompiledSuspendedNotAdmitted`이며 클러스터 apply/실행은 하지 않는다. Secret/PVC/node의 UID 바인딩·선택 snapshot 대조와 운영자 CLI는 [UW-02a 계약](../../docs/design/user-workload-compiler.md)을 따른다. training.json의 SDK reporting은 아직 일반 compiler에서 거절하므로 시험용 사본과 새 revision/binding으로 reporting=none을 명시해야 한다.
+
+v0.71 서버 경로는 `gpuctl user-workload submit workload.json --key KEY`다. 운영자가 프로젝트/pool의 정책을 먼저 게시해야 하며 이 예제 UUID/이미지는 여전히 fixture다. 저장 성공은 AwaitingAdmission이며 예약/실행하지 않는다. 정책 게시, 조회/원문, 현재 예산 사전 점검과 취소는 [UW-03a 계약](../../docs/design/user-workload-submissions.md)을 따른다. 기존 `gpuctl workload submit`은 trial 계약을 유지한다.

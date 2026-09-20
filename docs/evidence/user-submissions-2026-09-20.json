@@ -1,0 +1,155 @@
+{
+  "version": "v0.71",
+  "date_kst": "2026-09-20",
+  "base_commit": "4e92698",
+  "ticket": "UW-03a",
+  "status": "DurableUserSubmissionPolicyAndBudgetPreflightValidatedNotAdmitted",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "cluster_installations": 0,
+  "gpu_runs": 0,
+  "verification": {
+    "reports": {
+      "submission-first": {
+        "tests": 28,
+        "passed": 26,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "d429506d5b482e1a73e7e5cafb4bee47d5643e56680bf9ba5362dc7a099e3d7c"
+      },
+      "acceptance": {
+        "tests": 268,
+        "passed": 265,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "48ebf07cc8de1479cbaa9c788e7a5a7dfe366c905e45b68f8222827cd135b73a"
+      },
+      "submission-final": {
+        "tests": 37,
+        "passed": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "3a97195dc21625cf82f67b1d77374bd6f01a776d73c0f3dd20b908f0238f02ce"
+      }
+    },
+    "unique_final_passed": 268,
+    "new_tests": 37,
+    "prior_regressions_passed": 231,
+    "final_result_method": "Latest result for each classname/test name: acceptance regression plus final 37-test resubmission run",
+    "collected": 2812,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 455,
+    "mypy_sources": 293,
+    "mypy_mode": "--no-incremental",
+    "openapi_current": true,
+    "podresources_proto_current": true,
+    "nri_proto_current": true,
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 41,
+    "migration_count": 42,
+    "registry_packages_unchanged": 48,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "wheels": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "5e3398776905867b079983b15ecf8c017bdb064c17b6828e5fa13654a6fab46d",
+        "source_data_files": 6
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "8d2aefa75a19f980140616cdeeb48fd0d9a7783fe5e3d20ca0fa13884533c57a",
+        "source_data_files": 241
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "98d91a9937ac9a486c8c9e1ed0f56707644ccdb93f259a0e8aca8a5b0b0a8403",
+        "source_data_files": 4
+      },
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "312235e9284c3928fa19018d3052e5666aed13b2ae97c80dd00c386f50f93114",
+        "source_data_files": 47
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "48890ad2b922fb340c5dea26390e1405290b63c8b7ad80fe170cbb3804120aae",
+        "source_data_files": 13
+      }
+    },
+    "prior_openapi_changes": "Only three additive Credit kind enum values; prior schema names and other content preserved",
+    "new_openapi_paths": [
+      "/api/v1/user-workload-policies",
+      "/api/v1/user-workloads",
+      "/api/v1/user-workloads/{identity}",
+      "/api/v1/user-workloads/{identity}/spec",
+      "/api/v1/user-workloads/{identity}:cancel",
+      "/api/v1/user-workloads/{identity}:preflight"
+    ]
+  },
+  "implemented": [
+    "Immutable WorkloadSpec/plan/policy-revision storage and AwaitingAdmission/Cancelled intent state",
+    "Operator-only append-only policy revision publication, disabled/expired/current policy checks",
+    "API/Python/CLI submit/get/list/raw spec/preflight/cancel/policy; owner/manager privacy",
+    "Canonical idempotency, concurrent write/If-Match, transactional audit rollback, regrant revocation guard",
+    "Shared read-only hierarchical quota/internal Credit estimate and separate per-adapter price bindings",
+    "Strict JSON ambiguity rejection and no-store redacted response paths",
+    "Migration042; preserved old API schema names and all prior schema/route content except additive Credit enum values"
+  ],
+  "initial_findings": [
+    "New map type annotation corrected after two mypy errors",
+    "CPU fixture had zero rates, so changed affordability fixture to priced GPU request",
+    "CLI readiness probe required Bearer authentication; corrected probe",
+    "New test uuid4 import missing during first acceptance run; corrected and reran all 37 new tests",
+    "Two new rate tests expected 404, but existing public contract returns 200/configured=false; corrected assertions",
+    "Transport subclass names prevent shared Reporting/Resources from renaming legacy OpenAPI components"
+  ],
+  "limits": [
+    "No general quota/Credit reservation, control workload/attempt/outbox creation or Kubernetes dispatch",
+    "Preflight is a nonbinding repeatable-read snapshot; admission_ready/execution_enabled/reservation_created always false",
+    "Policy grants cover logical project references, not live Kubernetes UID/RBAC/image/network/storage verification",
+    "No general SDK/checkpoint/LWS execution or actual GPU acceptance",
+    "Local development credentials; production OIDC/HA remain separate",
+    "Existing 23 historical databases remain stopped and were not migrated; existing Unknown/ledger/release paths preserved",
+    "workstation1 health/reinstall/new UID not remeasured; v0.62 remains last remote evidence"
+  ],
+  "next": [
+    "UW-02b/03b authenticated live reference resolver and general coordinator",
+    "Atomic quota/internal Credit hold, immutable price/revision binding and intent/UID journal",
+    "Suspended object comparison, activation deadline recalculation and all-rank stop/Unknown/release/settlement",
+    "User CPU/multinode GPU acceptance after healthy cluster/controller/runtime/network/storage preflight"
+  ],
+  "raw_directory": ".local/workloads-v071",
+  "wheels_directory": ".local/wheels-v071"
+}

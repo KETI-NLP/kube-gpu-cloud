@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.71: **UW-03a [서버 정책·불변 제출/API/client/CLI·취소·현재 예산 점검](user-workload-submissions.md) 완료.** 원자 quota/Credit 예약과 일반 실행은 미연결이다. 다음 UW-02b/03b는 인증된 live 참조 해석·일반 coordinator·예약·생성 intent/UID journal·활성화 직전 기한·전체 rank 취소/정산을 함께 연결한다. migration042는 임시 시험 DB에만 적용한다.
+
 v0.70: **UW-02a [오프라인 compiler·바인딩·snapshot/CLI](user-workload-compiler.md) 완료.** UW-02 전체의 재조정/중복 실행 방지는 미완료다. 다음 큰 묶음 UW-02b/03은 immutable revision/API/client/CLI·인증된 현재 참조 해석·계층 quota/내부 Credit admission·생성 intent/UID journal·활성화 기한 재계산·전체 rank 취소/반환이다. SDK/checkpoint/LWS compiler·이미지/CNI/storage 및 actual GPU 수용은 별도 남는다.
 
 v0.69: **UW-01 [명세·오프라인 정책/자원 계획·Python/CLI](user-workload-contract.md) 완료.** 다음 큰 묶음은 UW-02 single-container/Volcano compiler·image/storage/secret runtime binding → UW-03 immutable revision/API/client/CLI·현재 권한/계층 quota/Credit·취소/반환이다. offline snapshot의 성공을 admission으로 해석하지 않는다. UW-04 actual user-program GPU 수용은 건강/UID preflight 후이며 관리형 추론 engine hook/내구 fence는 별도 유지한다.

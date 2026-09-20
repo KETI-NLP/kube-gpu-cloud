@@ -34,9 +34,11 @@ from gpu_platform.modules.serving.ports import (
     ServingRepository,
 )
 from gpu_platform.modules.workloads.ports import WorkloadRepository
+from gpu_platform.modules.workloads.user_ports import UserWorkloadRepository
 
 
 class UnitOfWork(Protocol):
+    user_workloads: UserWorkloadRepository
     observation_archive: ObservationArchiveRepository
     observation_review: ObservationReviewRepository
     observations: ObservationRepository

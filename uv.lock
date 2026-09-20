@@ -242,6 +242,7 @@ version = "0.1.0"
 source = { editable = "packages/server" }
 dependencies = [
     { name = "fastapi" },
+    { name = "gpu-platform-contracts" },
     { name = "gpu-platform-evidence" },
     { name = "gpu-platform-training-sdk" },
     { name = "httpx" },
@@ -253,6 +254,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115,<1" },
+    { name = "gpu-platform-contracts", editable = "packages/contracts" },
     { name = "gpu-platform-evidence", editable = "packages/evidence" },
     { name = "gpu-platform-training-sdk", editable = "packages/training-sdk" },
     { name = "httpx", specifier = ">=0.28,<1" },

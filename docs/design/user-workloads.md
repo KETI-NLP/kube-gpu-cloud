@@ -1,5 +1,7 @@
 # 사용자 정의 작업과 실행 어댑터
 
+v0.71 / 2026-09-20: **UW-03a 서버 제출·운영자 정책·조회/취소·quota/Credit 사전 점검 완료**. [구현 계약](user-workload-submissions.md)의 AwaitingAdmission은 저장된 의도이며 아직 예약/실행하지 않는다. UW-02b/03b live UID/권한·원자 admission·dispatch/정산과 UW-04 실제 수용은 후속이다.
+
 v0.70 / 2026-09-20: **UW-02a 오프라인 compiler·바인딩·snapshot 대조/운영자 CLI 완료**. [구현 계약](user-workload-compiler.md)은 단일 컨테이너와 Volcano 학습의 suspended 객체를 생성한다. UW-02b/03 live 참조·일반 제출/admission·재조정/취소/회계 및 UW-04 실제 수용은 후속이며 UW-02 전체 완료는 아니다.
 
 v0.69 / 2026-09-20: **UW-01 명세·오프라인 검증·계획·Python/CLI 완료**. 실제 필드는 [구현 계약](user-workload-contract.md), [예제](../../examples/user-workloads/README.md)를 따른다. UW-02~04 일반 제출/실행 연결과 실제 수용은 후속이다. 아래는 제품 책임과 후속 설계다.

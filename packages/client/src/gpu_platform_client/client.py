@@ -110,6 +110,54 @@ class Client:
     def projects(self):
         return self.request("GET", "/api/v1/projects")
 
+    def submit_user_workload(self, spec, key):
+        return self.request(
+            "POST", "/api/v1/user-workloads", json=spec, headers={"Idempotency-Key": key}
+        )
+
+    def user_workload(self, identity):
+        return self.request("GET", f"/api/v1/user-workloads/{identity}")
+
+    def user_workload_spec(self, identity):
+        return self.request("GET", f"/api/v1/user-workloads/{identity}/spec")
+
+    def user_workloads(self, project_id, after_position=0, limit=50):
+        return self.request(
+            "GET",
+            "/api/v1/user-workloads",
+            params={
+                "project_id": str(project_id),
+                "after_position": after_position,
+                "limit": limit,
+            },
+        )
+
+    def preflight_user_workload(self, identity):
+        return self.request("POST", f"/api/v1/user-workloads/{identity}:preflight")
+
+    def cancel_user_workload(self, identity, revision, reason, key):
+        return self.request(
+            "POST",
+            f"/api/v1/user-workloads/{identity}:cancel",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def user_workload_policy(self, project_id, pool_id):
+        return self.request(
+            "GET",
+            "/api/v1/user-workload-policies",
+            params={"project_id": str(project_id), "pool_id": str(pool_id)},
+        )
+
+    def publish_user_workload_policy(self, values, revision, key):
+        return self.request(
+            "PUT",
+            "/api/v1/user-workload-policies",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def submit(self, spec: dict, key: str):
         # Callers must persist a key across retries after an uncertain response.
         return self.request(

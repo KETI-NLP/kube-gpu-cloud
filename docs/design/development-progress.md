@@ -1,3 +1,15 @@
+# 전체 개발·테스트 진행 현황 — v0.71
+
+관련 고유268시험 최종 통과(기존231+신규37), 전체2,812개 수집. ruff/format455파일·clean mypy293소스·7wheel346자료를 확인했다. migration042와 API8개 추가, 기존41migration·45고정자료·API 기존 component 보존. 전체 suite/원격 CI는 아니다.
+
+[UW-03a 서버 정책·불변 제출](user-workload-submissions.md)을 구현했다. 사용자 명세를 운영자 정책과 비교해 저장하고 API/Python/CLI로 목록·요약·원문·현재 quota/내부 Credit 사전 점검·취소를 제공한다. 소유자/manager 접근 제한과 멱등·동시성·철회·불변 이력·감사 rollback을 실제 임시 DB/HTTP/CLI로 검증했다. [검증 기록](../evidence/user-submissions-2026-09-20.json)에 초기 fixture/기대값 수정과 최종 결과를 남겼다.
+
+**사용자 명세→오프라인 compiler→서버 제출/정책/사전 점검까지 구현됐다. 일반 원자 예약·실행·정산은 미연결**이다. AwaitingAdmission은 저장된 의도이고 기존 fake/trial worker가 실행하지 않는다. 사전 점검 통과도 admission_ready=false이며 예약/청구하지 않는다. cluster/GPU0, 과거DB23개 시작/migrate0이다.
+
+다음 UW-02b/03b는 live UID/권한 resolver, 일반 coordinator·quota/Credit 원자 예약, 생성 intent/UID journal·실행 직전 기한·전체 rank 수명/반환을 묶어서 진행한다. SDK/checkpoint/LWS 일반 실행·실제 GPU·관리형 추론/운영 gate는 [현재 상태](status.md)를 따른다. 제품 전체 완료율로 환산하지 않는다.
+
+---
+
 # 전체 개발·테스트 진행 현황 — v0.70
 
 검증: 관련 고유226시험 통과(신규75개), 전체2,775개 수집. ruff/format448파일·clean mypy287소스·7wheel339자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite/원격 CI는 아니다.

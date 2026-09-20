@@ -1,3 +1,35 @@
+# v0.71 현재 상태 — 서버 정책·불변 사용자 제출·API/CLI·예산 사전 점검
+
+검증: 관련 고유268시험의 최종 결과 통과(신규37개), 전체2,812개 수집. ruff/format455파일·clean mypy293소스·7wheel346자료·기존41migration/45고정자료 보존을 확인했다. migration042와 API8개를 추가했으며 전체 suite/원격 CI는 아니다.
+
+2026-09-20 KST, 기반 `4e92698`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [UW-03a 구현 계약](user-workload-submissions.md) → [전체 진행](development-progress.md) → [compiler](user-workload-compiler.md) → [검증 JSON](../evidence/user-submissions-2026-09-20.json)을 읽는다.
+
+**UW-03a 서버 정책·불변 제출·조회/취소·현재 quota/Credit 사전 점검을 API/Python/CLI로 구현했다.** 운영자가 프로젝트/pool별 정책 이력을 게시하고 서버가 현재 활성 정책으로 WorkloadSpec을 검증한다. 사용자 원문/정규 revision SHA256/당시 정책·principal/membership revision을 append-only 저장하며, intent 상태는 AwaitingAdmission→Cancelled다. 일반 명세는 기존 trial/fake 작업 경로에 전달하지 않는다.
+
+`gpuctl user-workload`에 publish-policy/policy/submit/status/list/spec/preflight/cancel을 추가했다. 명령 원문과 개인 예산 조회/취소는 소유자·프로젝트 manager로 제한하며 요약/멱등 receipt에 원문을 넣지 않는다. 신규 API는 no-store 및 duplicate/비유한 JSON·오류 값 비노출을 적용한다. 멱등·동시 제출/취소·정책 변경·audit rollback·권한 철회 후 재부여를 검증했다.
+
+현재 quota와 내부 Credit을 원장 변경 없이 비교한다. serving과 공통 견적/잔액 비교 함수를 사용하며 user-container/user-torchrun/user-lws별 별도 요율 binding을 지원한다. preflight의 known_policy_checks_pass=true도 **admission_ready=false**다. ETA는 보고 전 unknown이다.
+
+**일반 원자 예약·dispatch/재조정·실행/정산은 아직 미연결**이다. 저장된 정책은 논리 참조 허용이며 실제 cluster/namespace/node/PVC/PV/Secret/SA/Queue UID·권한·이미지·CNI 검증은 후속이다. 사용자 작업 테이블은 기존 control.workloads/attempts/outbox를 만들지 않는다. 현재 취소는 실행 전 의도 취소이며 GPU 종료/반환 증거가 아니다. SDK/checkpoint/LWS 일반 실행과 OIDC/HA도 남는다.
+
+## 검증·환경
+
+기존 serving/Credit/업그레이드·UW-01/compiler 회귀231개와 최종 신규37개가 통과했다. 전체 선택268시험 중 초기 신규3건은 uuid import 누락1·미설정 요율 API 기대값2였으며 수정 후 신규37전체를 실제 임시 PostgreSQL·localhost HTTP/CLI로 재실행해95.26초에 통과했다. 최초 별도 신규 시험의 무료 CPU/인증 probe fixture2건도 수정했다. raw `.local/workloads-v071`, wheels `.local/wheels-v071`에 결과를 보존했다.
+
+7wheel의346source/data 일치·registry48개 lock 불변을 확인했다. 기존 OpenAPI component명과 계약을 보존하고 Credit kind enum3개만 기존 API에 추가했다. 신규6개 path의8개 operation을 생성/검사했다. 기존001~041 불변·042 재적용/이전 Credit 이력 upgrade 시험을 통과했다. 신규 독립 설치 검증은 아니다.
+
+개발 호스트 `san-Precision-5820-Tower`. 클러스터 접속/설치/변경/GPU0. 과거DB23개 status3·postmaster.pid 없음·시작/migrate0, 기존 Unknown/회계·반환 보존. [workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62가 마지막 원격 실측이며 디스크 건강/재설치/새 UID는 미확인이다.
+
+## 다음 큰 구현 묶음
+
+1. **UW-02b/03b live 바인딩·원자 admission/dispatch**: 인증된 현재 참조 해석, 일반 coordinator·불변 revision 연결, 기존 계층 quota/내부 Credit 원자 예약과 가격 snapshot, 생성 intent/실제 UID journal을 구현한다. suspended 객체 전체 대조·활성화 직전 deadline 재계산과 create/patch 응답 불명 시 GET 대조·중복 실행 방지를 검증한다.
+2. **일반 작업 수명**: 전체 rank 취소/실패/기한/회수, terminal 증거 전 Unknown/예약 유지, UID 조건부 정리/finalizer·정확히 한 번 반환/정산. 일반 SDK/checkpoint binding·LWS compiler는 명시 capability로 이어간다.
+3. **UW-04·관리형 추론/운영**: 서로 다른 사용자 CPU 프로그램·실제2node 학습은 건강/새 UID·controller/GPU/runtime/CNI/storage preflight 후다. 관리형 추론 engine hook/독립 signer/layout·v2 provider·내구 fence, 외부 epoch/부하·OIDC/HA/ETA/retention은 별도 남는다.
+
+Volcano 학습/checkpoint v0.57 실제 수용과 이번 일반 API의 로컬 수용을 구분한다. UW-03 전체나 제품 운영 완료로 올리지 않는다. 사용자는 큰 구현·시험 묶음의 자율 진행을 요청했다.
+
+---
+
 # v0.70 현재 상태 — 일반 작업 compiler·실행 바인딩·오프라인 CLI
 
 검증: 관련 고유226시험 통과(신규75개), 전체2,775개 수집. ruff/format448파일·clean mypy287소스·7wheel339자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.

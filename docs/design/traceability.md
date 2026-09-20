@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.71: FR-02/03/07/14/15/16/20/21/24/29/49/50/87·NFR-01/03·UR-02의 부분 증거에 [UW-03a 서버 제출 계약](user-workload-submissions.md), [실제 DB/HTTP·권한/동시성/예산 시험](../../tests/test_user_submissions.py), [검증 JSON](../evidence/user-submissions-2026-09-20.json)을 연결했다. 실제 현재 정책 검증과 의도 저장이며 일반 실행/원자 회계 admission 완료는 아니다. 원본268행 판정은 유지한다.
+
 v0.70: FR-02/03/07/14/15/16/20/21/24/29/49/50/87·NFR-01/03·UR-02의 부분 증거에 [UW-02a compiler 계약](user-workload-compiler.md), [바인딩/변조/참조/CLI 시험](../../tests/test_workload_compiler.py), [검증 JSON](../evidence/workload-compiler-2026-09-20.json)을 연결했다. 생성 결과는 suspended이며 live 권한·실행·회계·격리 수용 완료가 아니다. 원본268행과 운영 완료 판정은 유지한다.
 
 v0.69: FR-02/03/07/14/15/16/20/21/24/29/49/50/87·NFR-01/03·UR-02의 부분 증거를 [UW-01 계약](user-workload-contract.md), [명세·정책·CLI 시험](../../tests/test_user_workloads.py), [검증 JSON](../evidence/user-workloads-2026-09-20.json)에 연결했다. 오프라인 schema/정책 비교/자원 계획이며 실제 권한·quota/Credit admission·일반 작업 실행의 완료가 아니다. 원본268행과 운영 완료 판정은 유지한다.

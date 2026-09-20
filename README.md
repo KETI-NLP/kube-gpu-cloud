@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.71: [일반 작업 서버 제출·정책·예산 사전 점검](docs/design/user-workload-submissions.md)을 API/Python/CLI로 구현했다. 불변 명세 저장·조회·취소, 운영자 정책 이력과 현재 quota/내부 Credit 비교를 제공한다. 상태는 AwaitingAdmission이며 실제 예약/dispatch는 후속이다. [현재 상태](docs/design/status.md)에서 이어간다.
+
 v0.70: [사용자 작업 compiler·실행 바인딩](docs/design/user-workload-compiler.md)을 구현했다. 단일 컨테이너/Volcano 멀티노드 학습의 suspended Job·rank·참조 UID·자원/기한·네트워크 계획, snapshot 대조와 별도 운영자 CLI를 제공한다. 관련226시험 통과이며 일반 제출/admission/실제 실행은 아직 미연결이다. [현재 상태](docs/design/status.md)에서 이어간다.
 
 v0.69: [사용자 작업 명세·정책 비교·자원 계획](docs/design/user-workload-contract.md)을 공용 contracts 패키지와 Python/CLI로 구현했다. 사용자 image/argv/data/model을 오프라인 검증하며 아직 예약/실행하지 않는다. [예제](examples/user-workloads/README.md)와 [현재 상태](docs/design/status.md)를 따른다.

@@ -1,5 +1,7 @@
 # UW-02a — 사용자 작업 컴파일러·실행 바인딩
 
+v0.71 후속: [서버 정책·불변 제출·예산 사전 점검](user-workload-submissions.md)을 연결했다. 이 문서의 compiler는 여전히 오프라인이고 일반 Job dispatch/원자 예약/UID journal·정산은 UW-02b/03b에 남는다.
+
 2026-09-20 / v0.70. [UW-01 명세](user-workload-contract.md)를 실제 Kubernetes 객체 형태로 변환하는 **오프라인 구현**이다. 코드: [바인딩 계약](../../packages/contracts/src/gpu_platform_contracts/workload_bindings.py), [컴파일러](../../packages/agent/src/gpu_platform_agent/user_workloads.py), [참조 대조](../../packages/agent/src/gpu_platform_agent/workload_dependencies.py), [운영자 CLI](../../packages/agent/src/gpu_platform_agent/workload_compile.py). [시험](../../tests/test_workload_compiler.py)과 [검증 기록](../evidence/workload-compiler-2026-09-20.json)을 함께 읽는다.
 
 ## 완료 범위와 상태

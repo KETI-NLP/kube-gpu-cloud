@@ -11,6 +11,7 @@ class PrivateHeaders:
             path.startswith(
                 (
                     "/kubernetes/",
+                    "/api/v1/user-workload",
                     "/api/v1/observation-",
                     "/internal/v1/observation-",
                     "/api/v1/access-issuer",

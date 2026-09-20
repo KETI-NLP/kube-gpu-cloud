@@ -1,5 +1,7 @@
 # 프로그래밍·확장성 관점 설계 검토
 
+v0.71 추가: [일반 작업 제출](user-workload-submissions.md)을 repository port·Postgres·application·transport·client/CLI로 나누었다. server가 공용 contracts를 재사용하고 기존 trial coordinator와 별도 테이블/경로를 사용한다. Credit 견적을 공통 application과 CreditManagement.capacity로 추출하여 serving/일반 작업의 계산 중복을 제거했다. 공용 transport 모델명만 구분해 기존 OpenAPI component를 보존했다.
+
 v0.70 추가: agent가 공용 contracts의 WorkloadBinding을 재사용한다. [컴파일러·snapshot 대조·CLI](user-workload-compiler.md)를 모듈로 나누고 server/DB/Kubernetes API 호출 없는 결정적 core를 유지했다. client/CLI에 agent 의존성을 역으로 추가하지 않았다. 권한 있는 참조 해석/admission·UID journal·활성화/전체 rank 수명은 다음 통합 경계다.
 
 v0.69 추가: 공용 `gpu-platform-contracts`(Pydantic/stdlib) 패키지를 추가하여 전체7패키지로 확장했다. [사용자 WorkloadSpec·정책/계획](user-workload-contract.md)을 client/CLI에서 공유하며 server/DB/Kubernetes를 import하지 않는다. 후속 compiler/server가 동일 계약을 재사용한다. 기존 registry dependency 버전은 유지하고 CI 타입 검사에 포함했다.

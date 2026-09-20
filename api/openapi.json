@@ -1365,7 +1365,10 @@
               "gpu-smoke",
               "ddp-smoke",
               "ddp-volcano-smoke",
-              "serving-lws"
+              "serving-lws",
+              "user-container",
+              "user-torchrun",
+              "user-lws"
             ],
             "title": "Kind",
             "type": "string"
@@ -1539,6 +1542,34 @@
           "issuer_id"
         ],
         "title": "Challenge",
+        "type": "object"
+      },
+      "Checkpoint": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "default": "none",
+            "enum": [
+              "none",
+              "sdk-v1"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "storage_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Id"
+          }
+        },
+        "title": "Checkpoint",
         "type": "object"
       },
       "CheckpointCommit": {
@@ -2987,6 +3018,27 @@
         "title": "EntryView",
         "type": "object"
       },
+      "Environment": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "value": {
+            "maxLength": 8192,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ],
+        "title": "Environment",
+        "type": "object"
+      },
       "EtaView": {
         "additionalProperties": false,
         "properties": {
@@ -3687,6 +3739,31 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Image": {
+        "additionalProperties": false,
+        "properties": {
+          "architecture": {
+            "enum": [
+              "amd64",
+              "arm64"
+            ],
+            "title": "Architecture",
+            "type": "string"
+          },
+          "reference": {
+            "maxLength": 512,
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*(?::[1-9][0-9]{0,4})?/[a-z0-9]+(?:[._-][a-z0-9]+)*(?:/[a-z0-9]+(?:[._-][a-z0-9]+)*)*@sha256:[a-f0-9]{64}$",
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "architecture",
+          "reference"
+        ],
+        "title": "Image",
         "type": "object"
       },
       "InventoryAck": {
@@ -7371,6 +7448,122 @@
         "title": "PeriodView",
         "type": "object"
       },
+      "PolicySnapshot": {
+        "additionalProperties": false,
+        "description": "Untrusted offline preview input; authoritative admission must reload current policy.",
+        "properties": {
+          "allowed_adapters": {
+            "items": {
+              "pattern": "^[a-z][a-z0-9-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Allowed Adapters",
+            "type": "array"
+          },
+          "allowed_architectures": {
+            "items": {
+              "enum": [
+                "amd64",
+                "arm64"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Allowed Architectures",
+            "type": "array"
+          },
+          "allowed_gpu_classes": {
+            "items": {
+              "pattern": "^[a-z][a-z0-9-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Allowed Gpu Classes",
+            "type": "array"
+          },
+          "allowed_network_profiles": {
+            "items": {
+              "pattern": "^[a-z][a-z0-9-]{0,62}$",
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Allowed Network Profiles",
+            "type": "array"
+          },
+          "allowed_registries": {
+            "items": {
+              "maxLength": 256,
+              "type": "string"
+            },
+            "maxItems": 64,
+            "title": "Allowed Registries",
+            "type": "array"
+          },
+          "ceiling": {
+            "$ref": "#/components/schemas/ResourceCeiling"
+          },
+          "contract": {
+            "const": "user-workload-policy-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "secret_grants": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SecretGrant"
+            },
+            "maxItems": 256,
+            "title": "Secret Grants",
+            "type": "array"
+          },
+          "storage_grants": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StorageGrant"
+            },
+            "maxItems": 256,
+            "title": "Storage Grants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "contract",
+          "project_id",
+          "pool_id",
+          "revision",
+          "expires_at",
+          "allowed_adapters",
+          "allowed_registries",
+          "allowed_architectures",
+          "allowed_gpu_classes",
+          "allowed_network_profiles",
+          "ceiling"
+        ],
+        "title": "PolicySnapshot",
+        "type": "object"
+      },
       "Preemption": {
         "additionalProperties": false,
         "properties": {
@@ -8331,7 +8524,10 @@
               "gpu-smoke",
               "ddp-smoke",
               "ddp-volcano-smoke",
-              "serving-lws"
+              "serving-lws",
+              "user-container",
+              "user-torchrun",
+              "user-lws"
             ],
             "title": "Kind",
             "type": "string"
@@ -8854,6 +9050,50 @@
         "title": "ReservationView",
         "type": "object"
       },
+      "ResourceCeiling": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_millicores": {
+            "maximum": 1024000000.0,
+            "minimum": 0.0,
+            "title": "Cpu Millicores",
+            "type": "integer"
+          },
+          "gpu": {
+            "maximum": 262144.0,
+            "minimum": 0.0,
+            "title": "Gpu",
+            "type": "integer"
+          },
+          "max_allocated_seconds": {
+            "maximum": 604800.0,
+            "minimum": 0.0,
+            "title": "Max Allocated Seconds",
+            "type": "integer"
+          },
+          "memory_bytes": {
+            "maximum": 1.152921504606847e+18,
+            "minimum": 0.0,
+            "title": "Memory Bytes",
+            "type": "integer"
+          },
+          "nodes": {
+            "maximum": 1024.0,
+            "minimum": 0.0,
+            "title": "Nodes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "nodes",
+          "gpu",
+          "cpu_millicores",
+          "memory_bytes",
+          "max_allocated_seconds"
+        ],
+        "title": "ResourceCeiling",
+        "type": "object"
+      },
       "Resources": {
         "additionalProperties": false,
         "properties": {
@@ -9342,6 +9582,58 @@
           "request_id"
         ],
         "title": "ScopeView",
+        "type": "object"
+      },
+      "SecretGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "keys": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "minItems": 1,
+            "title": "Keys",
+            "type": "array"
+          },
+          "secret_id": {
+            "format": "uuid",
+            "title": "Secret Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "secret_id",
+          "keys"
+        ],
+        "title": "SecretGrant",
+        "type": "object"
+      },
+      "SecretReference": {
+        "additionalProperties": false,
+        "properties": {
+          "environment_name": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$",
+            "title": "Environment Name",
+            "type": "string"
+          },
+          "key": {
+            "pattern": "^[A-Za-z0-9_.-]{1,128}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "secret_id": {
+            "format": "uuid",
+            "title": "Secret Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "environment_name",
+          "secret_id",
+          "key"
+        ],
+        "title": "SecretReference",
         "type": "object"
       },
       "ServingBackendView": {
@@ -10081,6 +10373,63 @@
         "title": "Shard",
         "type": "object"
       },
+      "StorageGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "storage_id": {
+            "format": "uuid",
+            "title": "Storage Id",
+            "type": "string"
+          },
+          "writable": {
+            "title": "Writable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "storage_id",
+          "writable"
+        ],
+        "title": "StorageGrant",
+        "type": "object"
+      },
+      "StorageReference": {
+        "additionalProperties": false,
+        "properties": {
+          "mount_path": {
+            "maxLength": 1024,
+            "title": "Mount Path",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "data",
+              "model",
+              "output",
+              "checkpoint"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "read_only": {
+            "default": true,
+            "title": "Read Only",
+            "type": "boolean"
+          },
+          "storage_id": {
+            "format": "uuid",
+            "title": "Storage Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "storage_id",
+          "purpose",
+          "mount_path"
+        ],
+        "title": "StorageReference",
+        "type": "object"
+      },
       "Submit": {
         "additionalProperties": false,
         "properties": {
@@ -10336,6 +10685,446 @@
           "billing_timezone"
         ],
         "title": "UsageView",
+        "type": "object"
+      },
+      "UserCancel": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "UserCancel",
+        "type": "object"
+      },
+      "UserPolicyUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicySnapshot"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy",
+          "enabled",
+          "reason"
+        ],
+        "title": "UserPolicyUpdate",
+        "type": "object"
+      },
+      "UserPolicyView": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicySnapshot"
+          },
+          "policy_sha256": {
+            "title": "Policy Sha256",
+            "type": "string"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id",
+          "pool_id",
+          "revision",
+          "enabled",
+          "policy",
+          "policy_sha256",
+          "created_at"
+        ],
+        "title": "UserPolicyView",
+        "type": "object"
+      },
+      "UserRevisionView": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "revision_sha256": {
+            "title": "Revision Sha256",
+            "type": "string"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/UserWorkloadSpec"
+          }
+        },
+        "required": [
+          "id",
+          "revision_sha256",
+          "spec"
+        ],
+        "title": "UserRevisionView",
+        "type": "object"
+      },
+      "UserSubmissionPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/UserSubmissionView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after_position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Position"
+          }
+        },
+        "required": [
+          "items",
+          "next_after_position"
+        ],
+        "title": "UserSubmissionPage",
+        "type": "object"
+      },
+      "UserSubmissionView": {
+        "properties": {
+          "admission_required": {
+            "title": "Admission Required",
+            "type": "boolean"
+          },
+          "cancelled_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancelled At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "plan": {
+            "additionalProperties": true,
+            "title": "Plan",
+            "type": "object"
+          },
+          "policy_revision": {
+            "title": "Policy Revision",
+            "type": "integer"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "reservation_created": {
+            "const": false,
+            "title": "Reservation Created",
+            "type": "boolean"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "revision_sha256": {
+            "title": "Revision Sha256",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "AwaitingAdmission",
+              "Cancelled"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "project_id",
+          "owner_id",
+          "pool_id",
+          "policy_revision",
+          "revision_sha256",
+          "state",
+          "revision",
+          "created_at",
+          "cancelled_at",
+          "plan",
+          "execution_enabled",
+          "reservation_created",
+          "admission_required"
+        ],
+        "title": "UserSubmissionView",
+        "type": "object"
+      },
+      "UserWorkloadReporting": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "default": "none",
+            "enum": [
+              "none",
+              "sdk-v1"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "title": "UserWorkloadReporting",
+        "type": "object"
+      },
+      "UserWorkloadResources": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_millicores_per_node": {
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Cpu Millicores Per Node",
+            "type": "integer"
+          },
+          "gpu_class": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Class"
+          },
+          "gpu_per_node": {
+            "maximum": 256.0,
+            "minimum": 0.0,
+            "title": "Gpu Per Node",
+            "type": "integer"
+          },
+          "memory_bytes_per_node": {
+            "maximum": 1125899906842624.0,
+            "minimum": 1.0,
+            "title": "Memory Bytes Per Node",
+            "type": "integer"
+          },
+          "nodes": {
+            "maximum": 1024.0,
+            "minimum": 1.0,
+            "title": "Nodes",
+            "type": "integer"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "processes_per_node": {
+            "default": 1,
+            "maximum": 256.0,
+            "minimum": 1.0,
+            "title": "Processes Per Node",
+            "type": "integer"
+          },
+          "sharing": {
+            "const": "exclusive",
+            "default": "exclusive",
+            "title": "Sharing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pool_id",
+          "nodes",
+          "gpu_per_node",
+          "cpu_millicores_per_node",
+          "memory_bytes_per_node"
+        ],
+        "title": "UserWorkloadResources",
+        "type": "object"
+      },
+      "UserWorkloadSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "adapter": {
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "title": "Adapter",
+            "type": "string"
+          },
+          "argv": {
+            "items": {
+              "maxLength": 8192,
+              "type": "string"
+            },
+            "maxItems": 256,
+            "minItems": 1,
+            "title": "Argv",
+            "type": "array"
+          },
+          "checkpoint": {
+            "$ref": "#/components/schemas/Checkpoint"
+          },
+          "contract": {
+            "const": "user-workload-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "environment": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Environment"
+            },
+            "maxItems": 128,
+            "title": "Environment",
+            "type": "array"
+          },
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Images",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "batch",
+              "training",
+              "serving"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "max_allocated_seconds": {
+            "maximum": 604800.0,
+            "minimum": 1.0,
+            "title": "Max Allocated Seconds",
+            "type": "integer"
+          },
+          "network_profile": {
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "title": "Network Profile",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "reporting": {
+            "$ref": "#/components/schemas/UserWorkloadReporting"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/UserWorkloadResources"
+          },
+          "secret_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SecretReference"
+            },
+            "maxItems": 64,
+            "title": "Secret Refs",
+            "type": "array"
+          },
+          "storage_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StorageReference"
+            },
+            "maxItems": 64,
+            "title": "Storage Refs",
+            "type": "array"
+          },
+          "working_directory": {
+            "default": "/workspace",
+            "maxLength": 1024,
+            "title": "Working Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "project_id",
+          "kind",
+          "adapter",
+          "images",
+          "argv",
+          "resources",
+          "max_allocated_seconds",
+          "network_profile"
+        ],
+        "title": "UserWorkloadSpec",
         "type": "object"
       },
       "ValidationError": {
@@ -14792,7 +15581,10 @@
                 "gpu-smoke",
                 "ddp-smoke",
                 "ddp-volcano-smoke",
-                "serving-lws"
+                "serving-lws",
+                "user-container",
+                "user-torchrun",
+                "user-lws"
               ],
               "title": "Kind",
               "type": "string"
@@ -14908,7 +15700,10 @@
                 "gpu-smoke",
                 "ddp-smoke",
                 "ddp-volcano-smoke",
-                "serving-lws"
+                "serving-lws",
+                "user-container",
+                "user-torchrun",
+                "user-lws"
               ],
               "title": "Kind",
               "type": "string"
@@ -21451,6 +22246,572 @@
           }
         },
         "summary": "Usage"
+      }
+    },
+    "/api/v1/user-workload-policies": {
+      "get": {
+        "operationId": "get_policy_api_v1_user_workload_policies_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pool_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Pool Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPolicyView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Policy"
+      },
+      "put": {
+        "operationId": "publish_policy_api_v1_user_workload_policies_put",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPolicyUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPolicyView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Publish Policy"
+      }
+    },
+    "/api/v1/user-workloads": {
+      "get": {
+        "operationId": "page_api_v1_user_workloads_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_position",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "title": "After Position",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSubmissionPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Page"
+      },
+      "post": {
+        "operationId": "submit_api_v1_user_workloads_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserWorkloadSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSubmissionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit"
+      }
+    },
+    "/api/v1/user-workloads/{identity}": {
+      "get": {
+        "operationId": "get_api_v1_user_workloads__identity__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSubmissionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get"
+      }
+    },
+    "/api/v1/user-workloads/{identity}/spec": {
+      "get": {
+        "operationId": "get_spec_api_v1_user_workloads__identity__spec_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRevisionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Spec"
+      }
+    },
+    "/api/v1/user-workloads/{identity}:cancel": {
+      "post": {
+        "operationId": "cancel_api_v1_user_workloads__identity__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCancel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSubmissionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel"
+      }
+    },
+    "/api/v1/user-workloads/{identity}:preflight": {
+      "post": {
+        "operationId": "preflight_api_v1_user_workloads__identity__preflight_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preflight"
       }
     },
     "/api/v1/workloads": {

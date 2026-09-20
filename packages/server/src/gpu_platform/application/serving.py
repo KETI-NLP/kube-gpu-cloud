@@ -7,7 +7,6 @@ from uuid import UUID
 from gpu_platform.application.admission import release_unissued_serving
 from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
-from gpu_platform.domain.credits import price_usage, rounded, selected_rates, utc_month
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving import plan
 
@@ -196,63 +195,16 @@ class ServingDeployments:
 
     @staticmethod
     def credit_preview(u, actor, row, now):
-        enabled = u.credit_execution.mode(actor.tenant_id)["enabled"]
-        result = {
-            "fits": False,
-            "enforced": enabled,
-            "binding": False,
-            "estimated_hold_microcredits": None,
-            "reason": "Unpriced",
-        }
-        binding = u.credit_management.binding(actor, row["project_id"], "serving-lws")
-        if binding is None:
-            return result
-        header, rates = u.credits.rates(actor.tenant_id, binding["version_id"])
-        if header["effective_at"] > now:
-            return result
+        from gpu_platform.application.budget_preview import credit_preview
+
         resources = row["plan"]["resources"]
-        count = resources["replica_groups"] * resources["nodes_per_group"]
-        duration = row["max_allocated_seconds"] * 1000 + binding["cleanup_margin_ms"]
-        quantities = {
-            "gpu": count * resources["gpu_per_node"],
-            "cpu": count * resources["cpu_millicores_per_node"],
-            "memory": count * resources["memory_bytes_per_node"],
-        }
-        needed = rounded(
-            price_usage(
-                selected_rates(rates, binding["tier"], binding["classes"]),
-                {m: q * duration for m, q in quantities.items()},
-            )
+        return credit_preview(
+            u,
+            actor,
+            row["project_id"],
+            resources,
+            resources["replica_groups"] * resources["nodes_per_group"],
+            row["max_allocated_seconds"],
+            "serving-lws",
+            now,
         )
-        start, end = utc_month(now)
-        capacity = u.serving.credit_capacity(actor, row["project_id"], needed, start)
-        within = now + timedelta(milliseconds=duration + 30000) < end
-        reasons = []
-        if not enabled:
-            reasons.append("CreditEnforcementDisabled")
-        if not within:
-            reasons.append("PeriodBoundary")
-        if capacity["exposure_blocked"]:
-            reasons.append("CreditExposureUncertain")
-        if not capacity["account_fits"]:
-            reasons.append("CreditInsufficient")
-        if any(not s["configured"] for s in capacity["scopes"]):
-            reasons.append("CreditConfigurationMissing")
-        if any(s["fits"] is False for s in capacity["scopes"]):
-            reasons.append("BudgetExceeded")
-        return {
-            **result,
-            **capacity,
-            "fits": not reasons,
-            "reason": reasons[0] if reasons else "AdmissionRevalidationRequired",
-            "reasons": reasons,
-            "estimated_hold_microcredits": str(needed),
-            "version_id": str(binding["version_id"]),
-            "binding_revision": binding["revision"],
-            "cleanup_margin_ms": binding["cleanup_margin_ms"],
-            "start_window_ms": 30000,
-            "period_start": start,
-            "period_end": end,
-            "fits_current_period": within,
-            "expires_at": min(now + timedelta(seconds=30), end),
-        }

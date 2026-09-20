@@ -1,0 +1,95 @@
+"""Durable immutable user revisions, mutable submission state, operator policy history."""
+
+from uuid import uuid4
+
+from psycopg.types.json import Jsonb
+
+from gpu_platform.domain.models import Problem
+
+SELECT = """SELECT s.*,r.owner_id,r.pool_id,r.policy_revision,r.revision_sha256,r.spec,r.plan,
+ r.created_at,r.principal_revision,r.membership_revision
+ FROM control.user_workload_submissions s JOIN control.user_workload_revisions r ON r.id=s.id"""
+
+
+class UserWorkloads:
+    def __init__(self, conn):
+        self.c = conn
+
+    def policy(self, actor, project, pool):
+        return self.c.execute(
+            "SELECT * FROM control.user_workload_policies WHERE tenant_id=%s AND project_id=%s AND pool_id=%s ORDER BY revision DESC LIMIT 1",
+            (actor.tenant_id, project, pool),
+        ).fetchone()
+
+    def publish(self, actor, policy, enabled, digest):
+        if not self.c.execute(
+            "SELECT id FROM control.pools WHERE id=%s", (policy["pool_id"],)
+        ).fetchone():
+            raise Problem("UnsupportedPool", 422, "등록된 pool이 필요합니다.")
+        return self.c.execute(
+            """INSERT INTO control.user_workload_policies
+            (tenant_id,project_id,pool_id,revision,enabled,policy,policy_sha256,actor_id)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
+            (
+                actor.tenant_id,
+                policy["project_id"],
+                policy["pool_id"],
+                policy["revision"],
+                enabled,
+                Jsonb(policy),
+                digest,
+                actor.id,
+            ),
+        ).fetchone()
+
+    def create(self, actor, spec, plan, policy_revision):
+        identity = uuid4()
+        self.c.execute(
+            """INSERT INTO control.user_workload_revisions
+            (id,tenant_id,project_id,owner_id,pool_id,policy_revision,revision_sha256,spec,plan,principal_revision,membership_revision)
+            SELECT %s,%s,%s,%s,%s,%s,%s,%s,%s,p.revision,m.revision
+            FROM control.principals p JOIN control.memberships m ON m.principal_id=p.id AND m.tenant_id=p.tenant_id
+            WHERE p.id=%s AND p.tenant_id=%s AND m.project_id=%s AND m.active AND NOT p.disabled""",
+            (
+                identity,
+                actor.tenant_id,
+                spec["project_id"],
+                actor.id,
+                spec["resources"]["pool_id"],
+                policy_revision,
+                plan["revision_sha256"],
+                Jsonb(spec),
+                Jsonb(plan),
+                actor.id,
+                actor.tenant_id,
+                spec["project_id"],
+            ),
+        )
+        self.c.execute(
+            "INSERT INTO control.user_workload_submissions(id,tenant_id,project_id) VALUES (%s,%s,%s)",
+            (identity, actor.tenant_id, spec["project_id"]),
+        )
+        return self.get(actor, identity)
+
+    def get(self, actor, identity, lock=False):
+        row = self.c.execute(
+            SELECT + " WHERE s.tenant_id=%s AND s.id=%s" + (" FOR UPDATE OF s" if lock else ""),
+            (actor.tenant_id, identity),
+        ).fetchone()
+        if row is None:
+            raise Problem("NotFound", 404, "접근 가능한 사용자 작업이 없습니다.")
+        return row
+
+    def page(self, actor, project, after, limit):
+        return self.c.execute(
+            SELECT
+            + " WHERE s.tenant_id=%s AND s.project_id=%s AND s.position>%s ORDER BY s.position LIMIT %s",
+            (actor.tenant_id, project, after, limit),
+        ).fetchall()
+
+    def cancel(self, actor, identity):
+        self.c.execute(
+            "UPDATE control.user_workload_submissions SET state='Cancelled',revision=revision+1,cancelled_at=clock_timestamp() WHERE tenant_id=%s AND id=%s AND state='AwaitingAdmission'",
+            (actor.tenant_id, identity),
+        )
+        return self.get(actor, identity)
