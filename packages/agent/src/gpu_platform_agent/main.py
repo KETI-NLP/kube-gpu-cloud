@@ -143,6 +143,7 @@ def main():
         choices=[
             "local-simulated",
             "kubernetes-cpu-experimental",
+            "kubernetes-user-cpu-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
             "kubernetes-ddp-volcano-experimental",
@@ -181,9 +182,13 @@ def main():
             runtime = identity.get("runtime", "local-simulated")
             values = json.loads(args.kubernetes_config.read_text())
             backend: CpuJobs
+            from gpu_platform_agent.user_cpu_jobs import UserCpuConfig, UserCpuJobs
             from gpu_platform_agent.volcano_jobs import VolcanoConfig, VolcanoJobs
 
-            if runtime == VolcanoJobs.runtime:
+            if runtime == UserCpuJobs.runtime:
+                user_config = UserCpuConfig(values)
+                backend = UserCpuJobs(KubernetesHTTPS(user_config), user_config)
+            elif runtime == VolcanoJobs.runtime:
                 volcano_config = VolcanoConfig(values)
                 backend = VolcanoJobs(KubernetesHTTPS(volcano_config), volcano_config)
             elif runtime == DdpJobs.runtime:

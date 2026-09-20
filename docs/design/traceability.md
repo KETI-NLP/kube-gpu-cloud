@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.73: **[일반 사용자 CPU 실행](user-cpu-execution.md)을 실제 테스트 클러스터까지 연결했다.** API/CLI 시작·현재 권한/정책·quota/Credit·suspended Job 활성화/복구·취소/기한/정산을 구현했다. 실제 사용자 프로그램2개와 취소/시간 초과를 수용했고 최종4건의 보류0·Credit6,250μC·GPU0·자원 정리를 확인했다. 범위는 single-node CPU≤60초·참조 없는 container-v1이며 일반 Volcano/스토리지/추론 연결은 후속이다. 기존 도메인 Pydantic 의존성 경계 실패1건(변경 전과 동일)은 ARCH-01로 별도 보완한다. [검증 JSON](../evidence/user-cpu-execution-2026-09-20.json)을 따른다.
+
 v0.72: FR-02/03/07/14/15/16/20/21/24/29/49/50/87·NFR-01/03·UR-02의 부분 증거에 [UW-03b1 예약/회수 계약](user-workload-reservations.md), [DB·동시성·회계·Unknown 시험](../../tests/test_user_reservations.py), [API/CLI 수용](../../tests/test_user_submissions.py), [검증 JSON](../evidence/user-reservations-2026-09-20.json)을 연결했다. 원자 회계 준비만 완료이며 실제 일반 실행/물리 반환 증거는 아니다. 원본268행과 운영 완료 판정은 보존한다.
 
 v0.71: FR-02/03/07/14/15/16/20/21/24/29/49/50/87·NFR-01/03·UR-02의 부분 증거에 [UW-03a 서버 제출 계약](user-workload-submissions.md), [실제 DB/HTTP·권한/동시성/예산 시험](../../tests/test_user_submissions.py), [검증 JSON](../evidence/user-submissions-2026-09-20.json)을 연결했다. 실제 현재 정책 검증과 의도 저장이며 일반 실행/원자 회계 admission 완료는 아니다. 원본268행 판정은 유지한다.

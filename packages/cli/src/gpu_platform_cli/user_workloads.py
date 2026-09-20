@@ -37,6 +37,17 @@ def register_user_workloads(app, connection, emit):
         with connection(ctx) as client:
             emit(client.preflight_user_workload(identity))
 
+    @group.command("start")
+    def start(
+        ctx: typer.Context,
+        identity: str,
+        revision: Annotated[int, typer.Option()],
+        key: Annotated[str, typer.Option()],
+    ):
+        """Execute a bounded CPU program using the registered user CPU agent."""
+        with connection(ctx) as client:
+            emit(client.start_user_workload(identity, revision, key))
+
     @group.command("reserve")
     def reserve(
         ctx: typer.Context,

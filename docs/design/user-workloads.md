@@ -1,5 +1,7 @@
 # 사용자 정의 작업과 실행 어댑터
 
+v0.73: **[일반 사용자 CPU 실행](user-cpu-execution.md)을 실제 테스트 클러스터까지 연결했다.** API/CLI 시작·현재 권한/정책·quota/Credit·suspended Job 활성화/복구·취소/기한/정산을 구현했다. 실제 사용자 프로그램2개와 취소/시간 초과를 수용했고 최종4건의 보류0·Credit6,250μC·GPU0·자원 정리를 확인했다. 범위는 single-node CPU≤60초·참조 없는 container-v1이며 일반 Volcano/스토리지/추론 연결은 후속이다. 기존 도메인 Pydantic 의존성 경계 실패1건(변경 전과 동일)은 ARCH-01로 별도 보완한다. [검증 JSON](../evidence/user-cpu-execution-2026-09-20.json)을 따른다.
+
 v0.72 / 2026-09-20: **UW-03b1 일반 원자 quota/Credit 예약·취소·만료/철회 회수 구현.** [계약](user-workload-reservations.md)의 Reserved는 실행 전 예산 보류이며 GPU 점유가 아니다. UW-02b/03b2 live 바인딩·실행 journal/수명/정산과 UW-04 실제 수용은 후속이다.
 
 v0.71 / 2026-09-20: **UW-03a 서버 제출·운영자 정책·조회/취소·quota/Credit 사전 점검 완료**. [구현 계약](user-workload-submissions.md)의 AwaitingAdmission은 저장된 의도이며 아직 예약/실행하지 않는다. UW-02b/03b live UID/권한·원자 admission·dispatch/정산과 UW-04 실제 수용은 후속이다.

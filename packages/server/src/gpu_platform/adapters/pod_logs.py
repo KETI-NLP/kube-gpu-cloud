@@ -15,7 +15,7 @@ async def log_chunks(provider, name, container, follow, tail):
     if (
         provider.config.contract != "restricted-log-v1"
         or not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,252}", name)
-        or container not in {"cpu", "gpu"}
+        or container not in {"cpu", "gpu", "workload"}
         or type(follow) is not bool
         or type(tail) is not int
         or not 1 <= tail <= 1000

@@ -1,7 +1,7 @@
 from collections.abc import Callable
 from uuid import UUID
 
-from gpu_platform.application.admission import require_batch
+from gpu_platform.application.admission import require_dispatchable
 from gpu_platform.application.investigations import (
     EVIDENCE_ERRORS,
     quarantine,
@@ -28,6 +28,13 @@ class Worker:
         if delivery is None:
             return False
         try:
+            from gpu_platform.application.user_execution import before_dispatch
+
+            if not before_dispatch(self.uow, delivery):
+                with self.uow() as u:
+                    u.operations.complete(delivery, False)
+                    u.commit()
+                return True
             result = self.runtime.apply(delivery)
         except Exception as error:
             if isinstance(error, Problem) and error.code in EVIDENCE_ERRORS:
@@ -73,7 +80,7 @@ class Worker:
             actor = Actor(delivery.tenant_id, UUID(delivery.payload["submitter_id"]), "worker")
             u.credit_execution.lock(actor.tenant_id)
             current = u.workloads.get(actor, delivery.workload_id, lock=True)
-            require_batch(current)
+            require_dispatchable(current)
             reservation = u.policy.lock_reservation(delivery.attempt_id)
             if not u.operations.owned(delivery):
                 return True

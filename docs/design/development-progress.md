@@ -1,5 +1,7 @@
 # 전체 개발·테스트 진행 현황 — v0.72
 
+v0.73: **[일반 사용자 CPU 실행](user-cpu-execution.md)을 실제 테스트 클러스터까지 연결했다.** API/CLI 시작·현재 권한/정책·quota/Credit·suspended Job 활성화/복구·취소/기한/정산을 구현했다. 실제 사용자 프로그램2개와 취소/시간 초과를 수용했고 최종4건의 보류0·Credit6,250μC·GPU0·자원 정리를 확인했다. 범위는 single-node CPU≤60초·참조 없는 container-v1이며 일반 Volcano/스토리지/추론 연결은 후속이다. 기존 도메인 Pydantic 의존성 경계 실패1건(변경 전과 동일)은 ARCH-01로 별도 보완한다. [검증 JSON](../evidence/user-cpu-execution-2026-09-20.json)을 따른다.
+
 관련 고유184시험의 최종 결과 통과(신규39개·기존145개), 전체2,851개 수집. ruff/format458파일·clean mypy295소스·7wheel349자료·기존42migration/45고정자료/registry48개 보존을 확인했다. 전체 suite/원격 CI는 아니다.
 
 **사용자 명세→오프라인 compiler→서버 제출/정책/사전 점검→원자 quota·내부 Credit 예약/취소/만료 회수까지 구현됐다.** [UW-03b1 계약](user-workload-reservations.md)은 실행 전 회계 준비이며 `execution_enabled=false`다. API/Python/CLI와 worker를 연결했고 기존 학습·추론과 같은 용량·예산을 경쟁한다. Unknown은 보류하며 GPU 사용량을 만들어 청구하지 않는다.

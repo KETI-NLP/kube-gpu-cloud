@@ -66,3 +66,8 @@ def release_unissued_user(u, actor, row, reason):
     u.credit_execution.sync(w, release=True)
     u.workloads.observe(w["id"], w["generation"], True)
     return u.user_workloads.cancel(actor, row["id"])
+
+
+def require_dispatchable(workload):
+    if workload["coordinator"] not in {"batch", "user-cpu"}:
+        raise Problem("CoordinatorMismatch", 409, "실행 가능한 coordinator가 필요합니다.")

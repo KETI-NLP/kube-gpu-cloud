@@ -58,6 +58,7 @@ from gpu_platform.transport.snapshot_follow import register_snapshot_follow
 from gpu_platform.transport.user_workloads import register_user_workloads, validate_user_json
 
 CAPABILITIES = {
+    "user_cpu_execution": "experimental-dedicated-agent-container-v1-max60s",
     "user_workload_submissions": "experimental-durable-not-admitted-v1",
     "user_workload_reservations": "experimental-accounting-only-v1",
     "observation_archive": "experimental-local-archive-v1",

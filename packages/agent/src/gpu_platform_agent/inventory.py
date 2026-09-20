@@ -76,7 +76,10 @@ def inspect_scope(backend, states):
                 job["spec"].get(k) != manifest["spec"][k]
                 for k in ("parallelism", "completions", "backoffLimit", "podReplacementPolicy")
             )
-            or job["spec"].get("suspend", False)
+            or (
+                job["spec"].get("suspend", False)
+                and not getattr(backend, "supports_suspended", False)
+            )
             or job["spec"].get("managedBy", "kubernetes.io/job-controller")
             != "kubernetes.io/job-controller"
             or job["spec"].get("activeDeadlineSeconds")

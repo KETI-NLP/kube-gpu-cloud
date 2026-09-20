@@ -11,6 +11,7 @@ from fastapi import Header, Query, Response
 from gpu_platform_contracts.workloads import PolicySnapshot, Reporting, Resources, WorkloadSpec
 from pydantic import BaseModel, Field
 
+from gpu_platform.application.user_execution import UserExecutionService
 from gpu_platform.application.user_reservations import UserReservations
 from gpu_platform.application.user_workloads import UserWorkloadService
 from gpu_platform.domain.models import Problem
@@ -88,12 +89,15 @@ class UserSubmissionView(BaseModel):
     pool_id: UUID
     policy_revision: int
     revision_sha256: str
-    state: Literal["AwaitingAdmission", "Reserved", "ReservationUnknown", "Cancelled"]
+    state: Literal[
+        "AwaitingAdmission", "Reserved", "ReservationUnknown", "ExecutionRequested", "Cancelled"
+    ]
     revision: int
     created_at: datetime
     cancelled_at: datetime | None
     plan: dict
-    execution_enabled: Literal[False]
+    execution_enabled: bool
+    execution: dict | None = None
     reservation_created: bool
     # v0.71 historical idempotency receipts predate these additive fields.
     reservation_active: bool = False
@@ -199,6 +203,25 @@ def register_user_workloads(app, service, run, token, key):
     @app.post(path + "/{identity}:preflight")
     def preflight(identity: UUID, authorization: str | None = Header(default=None)):
         return run(lambda: manager.preflight(token(authorization), identity))
+
+    @app.post(path + "/{identity}:start", response_model=UserSubmissionView)
+    def start(
+        identity: UUID,
+        response: Response,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        credential, request_key = token(authorization), key(idempotency_key)
+        revision = revision_header(if_match)
+        return etag(
+            response,
+            run(
+                lambda: UserExecutionService(service.uow).start(
+                    credential, identity, revision, request_key
+                )
+            ),
+        )
 
     @app.post(path + "/{identity}:reserve", response_model=UserSubmissionView)
     def reserve(

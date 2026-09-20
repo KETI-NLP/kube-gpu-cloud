@@ -104,6 +104,7 @@ class DiagnosticsView(BaseModel):
     execution_mode: Literal[
         "fake",
         "kubernetes-cpu-experimental",
+        "kubernetes-user-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
         "kubernetes-ddp-volcano-experimental",

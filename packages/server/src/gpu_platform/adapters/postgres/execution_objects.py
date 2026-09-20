@@ -13,6 +13,7 @@ class ExecutionObjects:
         group, single = result.get("group"), result.get("execution")
         if single and agent["runtime"] not in {
             "kubernetes-cpu-experimental",
+            "kubernetes-user-cpu-experimental",
             "kubernetes-gpu-experimental",
         }:
             raise Problem("ObjectIdentityConflict", 409, "단일 실행 runtime과 다릅니다.")
@@ -134,6 +135,7 @@ class ExecutionObjects:
         ).fetchone()["runtime"]
         container = {
             "kubernetes-cpu-experimental": "cpu",
+            "kubernetes-user-cpu-experimental": "workload",
             "kubernetes-gpu-experimental": "gpu",
             "kubernetes-ddp-experimental": "gpu",
         }.get(runtime)

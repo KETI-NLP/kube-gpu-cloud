@@ -33,9 +33,15 @@ def view(row):
                 )
             },
             "plan": row["plan"],
-            "execution_enabled": False,
-            "reservation_created": row.get("reservation") is not None,
-            "reservation_active": row["state"] in {"Reserved", "ReservationUnknown"},
+            "execution_enabled": row.get("execution") is not None,
+            "execution": row.get("execution"),
+            "reservation_created": row.get("reservation") is not None
+            or row.get("execution") is not None,
+            "reservation_active": (
+                row["execution"]["release_state"] != "ReleaseVerified"
+                if row.get("execution")
+                else row["state"] in {"Reserved", "ReservationUnknown"}
+            ),
             "reservation": row.get("reservation"),
             "admission_required": row["state"] == "AwaitingAdmission",
         }
@@ -203,7 +209,7 @@ class UserWorkloadService:
             row = u.user_workloads.get(actor, identity, lock=True)
             if row["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "작업 revision이 변경되었습니다.")
-            if row["state"] not in {"AwaitingAdmission", "Reserved"}:
+            if row["state"] not in {"AwaitingAdmission", "Reserved", "ExecutionRequested"}:
                 raise Problem(
                     "AlreadyCancelled"
                     if row["state"] == "Cancelled"
@@ -211,11 +217,21 @@ class UserWorkloadService:
                     409,
                     "취소 또는 미확정 상태를 확인하세요.",
                 )
-            row = (
-                release_unissued_user(u, actor, row, "Cancelled")
-                if row["state"] == "Reserved"
-                else u.user_workloads.cancel(actor, identity)
-            )
+            if row["state"] == "ExecutionRequested":
+                w = u.workloads.get(actor, row["execution"]["workload_id"], lock=True)
+                if w["phase"] == "Finished" or w["desired"] == "Cancel":
+                    raise Problem(
+                        "UserExecutionAlreadyStopping", 409, "종료 또는 중지 중인 작업입니다."
+                    )
+                w = u.workloads.cancel(w["id"])
+                u.operations.create(
+                    actor, project, w["id"], w["attempt_id"], "Stop", w["generation"]
+                )
+                row = u.user_workloads.execution_changed(actor, identity)
+            elif row["state"] == "Reserved":
+                row = release_unissued_user(u, actor, row, "Cancelled")
+            else:
+                row = u.user_workloads.cancel(actor, identity)
             response = view(row)
             u.operations.remember(actor, project, action, key, digest, response)
             u.operations.audit(actor, project, "user-workload.cancel", identity, {"reason": reason})

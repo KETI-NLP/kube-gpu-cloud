@@ -106,7 +106,11 @@ class CpuJournal(Journal):
             row = self.c.execute(
                 "SELECT * FROM executions WHERE attempt_id=?", (attempt,)
             ).fetchone()
-            if row is None and body["action"] == "Authorize":
+            if (
+                row is None
+                and body["action"] == "Authorize"
+                and not hasattr(self.jobs, "prepare_user")
+            ):
                 raise ProtocolError("authorize requires prepare")
             state = (
                 json.loads(row["state"])
@@ -148,51 +152,62 @@ class CpuJournal(Journal):
                     else:
                         state["start_before_ms"] = milliseconds(grant["start_before"])
                         state["deadline_ms"] = self.clock() + grant["remaining_ms"]
-                        extra = {}
-                        if grant.get("report_profile"):
-                            if grant["report_profile"] not in {
-                                "pod-log-v1",
-                                "pod-log-v2",
-                            } or self.identity.get("report_profile") not in {
-                                grant["report_profile"],
-                                "pod-log-v2",
-                            }:
-                                raise ProtocolError("unsupported reporting profile")
-                            extra["reporting"] = grant["report_profile"]
-                        if grant.get("volcano_checkpoint_profile"):
-                            if (
-                                grant["volcano_checkpoint_profile"] != "rank-pvc-report-v1"
-                                or self.identity.get("volcano_checkpoint_profile")
-                                != "rank-pvc-report-v1"
-                            ):
-                                raise ProtocolError("unsupported Volcano checkpoint profile")
-                            extra["volcano_checkpoint_profile"] = grant[
-                                "volcano_checkpoint_profile"
-                            ]
-                        if grant.get("fault_probe_profile"):
-                            if (
-                                grant["fault_probe_profile"] != "gpu-ready-delay-v1"
-                                or self.identity.get("fault_probe_profile") != "gpu-ready-delay-v1"
-                            ):
-                                raise ProtocolError("unsupported fault probe profile")
-                            extra["fault_probe_profile"] = grant["fault_probe_profile"]
-                        if grant.get("rendezvous_profile"):
-                            if (
-                                grant["rendezvous_profile"] != "cluster-ip-v1"
-                                or self.identity.get("rendezvous_profile") != "cluster-ip-v1"
-                            ):
-                                raise ProtocolError("unsupported rendezvous profile")
-                            extra["rendezvous_profile"] = grant["rendezvous_profile"]
-                        if grant.get("checkpoint"):
-                            if self.identity.get("checkpoint_profile") != "rank-pvc-v1":
-                                raise ProtocolError("unsupported checkpoint profile")
-                            extra["checkpoint"] = grant["checkpoint"]
-                        state["manifest"] = self.jobs.manifest(
-                            attempt,
-                            grant["resources"],
-                            max(1, math.ceil(grant["remaining_ms"] / 1000)),
-                            **extra,
-                        )
+                        if hasattr(self.jobs, "prepare_user"):
+                            state.update(
+                                self.jobs.prepare_user(
+                                    attempt,
+                                    grant,
+                                    state["deadline_ms"] - grant["remaining_ms"],
+                                    state["deadline_ms"],
+                                )
+                            )
+                        else:
+                            extra = {}
+                            if grant.get("report_profile"):
+                                if grant["report_profile"] not in {
+                                    "pod-log-v1",
+                                    "pod-log-v2",
+                                } or self.identity.get("report_profile") not in {
+                                    grant["report_profile"],
+                                    "pod-log-v2",
+                                }:
+                                    raise ProtocolError("unsupported reporting profile")
+                                extra["reporting"] = grant["report_profile"]
+                            if grant.get("volcano_checkpoint_profile"):
+                                if (
+                                    grant["volcano_checkpoint_profile"] != "rank-pvc-report-v1"
+                                    or self.identity.get("volcano_checkpoint_profile")
+                                    != "rank-pvc-report-v1"
+                                ):
+                                    raise ProtocolError("unsupported Volcano checkpoint profile")
+                                extra["volcano_checkpoint_profile"] = grant[
+                                    "volcano_checkpoint_profile"
+                                ]
+                            if grant.get("fault_probe_profile"):
+                                if (
+                                    grant["fault_probe_profile"] != "gpu-ready-delay-v1"
+                                    or self.identity.get("fault_probe_profile")
+                                    != "gpu-ready-delay-v1"
+                                ):
+                                    raise ProtocolError("unsupported fault probe profile")
+                                extra["fault_probe_profile"] = grant["fault_probe_profile"]
+                            if grant.get("rendezvous_profile"):
+                                if (
+                                    grant["rendezvous_profile"] != "cluster-ip-v1"
+                                    or self.identity.get("rendezvous_profile") != "cluster-ip-v1"
+                                ):
+                                    raise ProtocolError("unsupported rendezvous profile")
+                                extra["rendezvous_profile"] = grant["rendezvous_profile"]
+                            if grant.get("checkpoint"):
+                                if self.identity.get("checkpoint_profile") != "rank-pvc-v1":
+                                    raise ProtocolError("unsupported checkpoint profile")
+                                extra["checkpoint"] = grant["checkpoint"]
+                            state["manifest"] = self.jobs.manifest(
+                                attempt,
+                                grant["resources"],
+                                max(1, math.ceil(grant["remaining_ms"] / 1000)),
+                                **extra,
+                            )
                         state["create_intent"] = True
             controlling = body["command_id"] if current or row is None else row["command_id"]
             self.store_state(attempt, controlling, state)

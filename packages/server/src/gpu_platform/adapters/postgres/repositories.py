@@ -10,8 +10,23 @@ class Workloads:
         self.c = conn
 
     def create(self, actor, spec, coordinator="batch"):
-        if coordinator not in {"batch", "serving-reservation", "serving-lws", "user-reservation"}:
+        if coordinator not in {
+            "batch",
+            "serving-reservation",
+            "serving-lws",
+            "user-reservation",
+            "user-cpu",
+        }:
             raise ValueError("unsupported workload coordinator")
+        if coordinator == "user-cpu":
+            row = self.c.execute(
+                "SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s AND runtime='kubernetes-user-cpu-experimental' AND NOT disabled FOR SHARE",
+                (actor.tenant_id, spec["project_id"]),
+            ).fetchone()
+            if row is None:
+                raise Problem(
+                    "UserExecutionAgentUnavailable", 409, "전용 사용자 CPU agent 등록이 필요합니다."
+                )
         w, a, project = uuid4(), uuid4(), UUID(spec["project_id"])
         self.c.execute(
             "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id,principal_revision,membership_revision,credit_enforced,coordinator,execution_mode) SELECT %s,p.tenant_id,p.id,%s,%s,p.billing_team_id,i.revision,m.revision,EXISTS(SELECT 1 FROM control.credit_enforcement e WHERE e.tenant_id=p.tenant_id),%s,%s FROM control.projects p JOIN control.memberships m ON (m.tenant_id,m.project_id)=(p.tenant_id,p.id) JOIN control.principals i ON i.id=m.principal_id WHERE p.tenant_id=%s AND p.id=%s AND i.id=%s",
@@ -25,6 +40,7 @@ class Workloads:
                     "serving-reservation": "serving-reservation-only",
                     "serving-lws": "kubernetes-serving-experimental",
                     "user-reservation": "user-reservation-only",
+                    "user-cpu": "kubernetes-user-cpu-experimental",
                 }[coordinator],
                 actor.tenant_id,
                 project,
@@ -32,7 +48,7 @@ class Workloads:
             ),
         )
         self.c.execute(
-            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id,phase) VALUES (%s,%s,%s,%s,(SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s AND %s='batch'),%s)",
+            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id,phase) VALUES (%s,%s,%s,%s,(SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s AND %s IN ('batch','user-cpu')),%s)",
             (
                 a,
                 actor.tenant_id,
@@ -173,7 +189,7 @@ class Workloads:
         )
         return self.c.execute(
             "WITH batch AS (SELECT w.id,w.tenant_id,w.submitter_id,a.id AS attempt_id "
-            "FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.coordinator='batch' AND "
+            "FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.coordinator IN ('batch','user-cpu') AND "
             + condition
             + " ORDER BY a.last_checked_at NULLS FIRST,w.created_at,w.id LIMIT %s FOR UPDATE OF a SKIP LOCKED) "
             "UPDATE control.attempts a SET last_checked_at=clock_timestamp() FROM batch "
@@ -228,7 +244,7 @@ class Operations:
             "SELECT coordinator FROM control.workloads WHERE id=%s AND tenant_id=%s",
             (workload, actor.tenant_id),
         ).fetchone()
-        if owner is None or owner["coordinator"] != "batch":
+        if owner is None or owner["coordinator"] not in {"batch", "user-cpu"}:
             raise Problem(
                 "CoordinatorMismatch", 409, "일반 command는 추론 예약에 발급할 수 없습니다."
             )
@@ -274,7 +290,7 @@ class Operations:
         row = self.c.execute(
             """WITH candidate AS (
           SELECT id FROM control.outbox WHERE EXISTS(SELECT 1 FROM control.workloads w
-          WHERE w.id=workload_id AND w.coordinator='batch') AND
+          WHERE w.id=workload_id AND w.coordinator IN ('batch','user-cpu')) AND
           ((state='Ready' AND available_at<=clock_timestamp()) OR
           (state='Claimed' AND lease_until<clock_timestamp()))
           ORDER BY priority + extract(epoch from clock_timestamp()-created_at)/10 DESC,created_at,id
@@ -327,7 +343,7 @@ class Operations:
     def reconcile(self):
         # Desired-state recovery for exhausted delivery; never marks the operation successful.
         rows = self.c.execute(
-            "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE w.coordinator='batch' AND o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
+            "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE w.coordinator IN ('batch','user-cpu') AND o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
         ).fetchall()
         return len(rows)
 

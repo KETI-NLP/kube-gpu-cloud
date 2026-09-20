@@ -135,6 +135,13 @@ class Client:
     def preflight_user_workload(self, identity):
         return self.request("POST", f"/api/v1/user-workloads/{identity}:preflight")
 
+    def start_user_workload(self, identity, revision, key):
+        return self.request(
+            "POST",
+            f"/api/v1/user-workloads/{identity}:start",
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def reserve_user_workload(self, identity, revision, key):
         """Prepare quota/Credit for 30 seconds; does not authorize or dispatch execution."""
         return self.request(

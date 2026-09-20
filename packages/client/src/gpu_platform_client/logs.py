@@ -24,7 +24,7 @@ def decode(chunks, pod_uid):
                 or type(value.get("sequence")) is not int
                 or value["sequence"] != sequence
                 or value.get("pod_uid") != str(pod_uid)
-                or value.get("container") not in ("cpu", "gpu")
+                or value.get("container") not in ("cpu", "gpu", "workload")
             ):
                 raise ValueError("invalid log scope/sequence")
             if container is not None and value["container"] != container:

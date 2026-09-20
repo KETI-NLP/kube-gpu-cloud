@@ -18,6 +18,7 @@ class ScopeReview(Input):
 
 
 class InventoryCounts(Input):
+    networkpolicies: int | None = Field(default=None, strict=True, ge=0, le=1000)
     podgroups: int | None = Field(default=None, strict=True, ge=0, le=1000)
     jobs: int = Field(strict=True, ge=0, le=1000)
     pods: int = Field(strict=True, ge=0, le=1000)
@@ -25,7 +26,7 @@ class InventoryCounts(Input):
 
 
 class InventoryIssue(Input):
-    kind: Literal["Job", "Pod", "Service", "PodGroup"]
+    kind: Literal["Job", "Pod", "Service", "PodGroup", "NetworkPolicy"]
     name: str | None = Field(max_length=253)
     uid: str | None = Field(max_length=128)
     reason: Literal[

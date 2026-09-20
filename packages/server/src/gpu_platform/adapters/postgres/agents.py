@@ -242,6 +242,7 @@ class Agents:
         snapshot = self.snapshot(delivery.attempt_id, delivery.command_id, required=False)
         if snapshot and agent["runtime"] in {
             "kubernetes-cpu-experimental",
+            "kubernetes-user-cpu-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
             "kubernetes-ddp-volcano-experimental",
@@ -267,6 +268,7 @@ class Agents:
     def ingest(self, agent, source_id, seq, command_id, result):
         if result.get("outcome") and agent["runtime"] not in {
             "kubernetes-cpu-experimental",
+            "kubernetes-user-cpu-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
             "kubernetes-ddp-volcano-experimental",

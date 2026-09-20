@@ -64,6 +64,7 @@ def initialize(
     if backend not in {
         "local-simulated",
         "kubernetes-cpu-experimental",
+        "kubernetes-user-cpu-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
         "kubernetes-ddp-volcano-experimental",

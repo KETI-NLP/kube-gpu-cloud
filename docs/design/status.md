@@ -1,3 +1,42 @@
+# v0.73 현재 상태 — 일반 사용자 CPU 실행·실클러스터 수용
+
+2026-09-20 KST, 기반 `b879004`, branch main. 먼저 [실행 계약](user-cpu-execution.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-cpu-execution-2026-09-20.json)을 읽는다. 저장소 `/home/san/backup/gpu_platform/platform`의 최신 commit은 `git log -1`로 확인한다.
+
+**UW-02b/03b2 및 UW-04a의 제한된 CPU 실행 흐름을 구현·실측했다.** 불변 사용자 명세와 전용 agent를 연결하고 시작 시 현재 권한·정책·quota·내부 Credit을 원자적으로 확인한다. 선택적 예약은 안전한 미전송 증거 아래 이전 보류 반환과 새 실행 예약을 같은 트랜잭션으로 교체한다. 기존 예약 subject 자체를 실행 유형으로 바꾸지 않는다.
+
+에이전트는 운영자 고정 cluster/namespace/node/SA UID와 live 의존성을 확인한 후 NetworkPolicy·suspended Job을 만들고 조건부 활성화한다. journal/UID 복구, 명시적 patch409/422 거절 재시도, 불명확 응답/객체 소실 시 보류 유지, 전체 terminal 관측 후 사용량/Credit 정산·UID 정리를 연결했다. API/Python/CLI start, 상태·취소·기한·진단과 기존 명시적 로그 lease 경로의 `workload` container를 지원한다. 웹 UI는 필요하지 않다.
+
+## 로컬 검증
+
+관련 고유394개 중 최종393개 통과, 기존 모듈 경계 실패1개를 확인했다. 신규 실행 시험34개와 추가 로그 transport1개를 포함한다. 전체2,886개는 수집만 했으며 전체 suite/원격 CI 통과를 의미하지 않는다. Ruff/format463파일·clean mypy298소스·7wheel353자료 일치·OpenAPI·요구사항268행/원본 handoff11해시를 확인했다. 기존43migration·45고정자료·registry48개와 과거DB23개를 보존했고 이번 새 DB3개도 정지했다.
+
+## 실제 수용과 환경
+
+workstation1의 현재 UID·Ready·압력 상태·캐시 이미지를 다시 읽고 새 범위에서250m/256Mi·GPU0·최대60초 작업을 순차 실행했다. 이미지 pull 정책은 Never다.
+
+| 시나리오 | 실제 결과 |
+|---|---|
+| 사용자 Python sum + 환경 변수 | Succeeded, `sum=45:literal $(HOME)` |
+| 별도 Python JSON 프로그램 | Succeeded, squares `[0,1,4,9,16]` |
+| 실행 중 사용자 취소 | Cancelled·ReleaseVerified |
+| 8초 제한 초과 | TimedOut·ReleaseVerified |
+
+최종 수용 범위의 CPU 사용량6,250,000 millicore-ms·GPU0·내부 Credit6,250μC가 원장과 일치한다. 해당4개 attempt의 quota/Credit hold0, fake 실행0, Job/Pod/NetworkPolicy 정리와 준비 자원9개404·SA token401·DB 정지를 확인했다. raw 자료는 `.local/user-cpu-live-v073-d`, 로컬 시험은 `.local/workloads-v073`이다.
+
+초기 DNS 이름404는 생성 전 중단했다. `-b`와 `-c` 범위는 API의 빈 env 생략과 controller resourceVersion 경합으로 suspended 상태에서 중단됐다. 두 범위는 Pod 실행 없이 정리하고 DB를 정지했으며 미확인 반환/회계는 보존했다. 이 실패를 성공 수용에 포함하지 않는다. 최초 활성화 관측 지연 시 즉시 중지는 실측 후 합성 회귀로 보완했다.
+
+workstation1 재설치·SMART·최신 커널 I/O 오류 해소는 미확인이다. 이번 CPU 성공을 디스크 건강 또는 GPU/스토리지 수용으로 확대하지 않는다. 기존 Volcano/LWS controller 구성은 변경하지 않았다.
+
+## 다음 구현 묶음
+
+1. **ARCH-01 기존 계약 모델 의존성 정리**: 도메인의 Pydantic 직접 의존7개와 실패한 기존 모듈 경계 시험을 해결한다. 호환 import/서명 바이트/frozen 자료를 유지하며 시험을 완화하지 않는다.
+2. **UW-02b/03b3 사용자 저장소·일반 Volcano 학습**: 승인된 PVC/PV/Secret UID 해석·권한, 일반 torchrun rank별 생성/활성화·전체 rank 취소/기한/정산, SDK/checkpoint를 같은 실행 계약에 연결한다. CPU/GPU 다중 adapter·scope 선택도 현재 프로젝트당 agent1개 제약과 함께 설계한다.
+3. **UW-04b/R-04 및 운영**: 일반 실제 멀티노드 학습·GPU LWS 추론과 독립 측정/fence, OIDC/HA·운영 ETA·보존을 수용한다. Volcano는 학습과 추론의 gang scheduling 모두에 사용한다.
+
+현재 실행 capability는 container-v1·1node·GPU0·≤60초·storage/Secret/SDK/checkpoint 없음이다. 이것을 전체 제품 완료로 표시하지 않는다. 기존 모듈 경계 실패1건은 변경 전 HEAD에도 동일하게 존재하며 별도 미해결로 기록한다. 최종 로컬 시험 수와 package 보존 검사는 아래 검증 JSON을 기준으로 한다.
+
+---
+
 # v0.72 현재 상태 — 일반 작업 quota·Credit 원자 예약·취소·만료 회수
 
 2026-09-20 15:47 KST 추가 환경 조회: [workstation1 최신 관측](../evidence/workstation1-readonly-2026-09-20.json)에서 Ready/DiskPressure 정상·filesystem 여유 약85GiB·Volcano/LWS controller4개 Ready를 확인했다. 전면 테스트 불가가 아니라 제한된 smoke 시험을 검토할 수 있는 상태다. 최신 SMART/커널 I/O·디스크 오류 해소와 실제 새 작업 성공은 미확인이다. 아래 v0.72 구현 세션의 cluster 접속0·마지막 원격 v0.62 표시는 그 세션 당시 이력이며 이번 별도 읽기 조회로 갱신한다. 설치/변경/GPU 실행0.

@@ -11,7 +11,12 @@ SELECT = """SELECT s.*,r.owner_id,r.pool_id,r.policy_revision,r.revision_sha256,
  r.created_at,r.principal_revision,r.membership_revision,
  (SELECT jsonb_build_object('workload_id',b.workload_id,'attempt_id',b.attempt_id,
  'policy_revision',b.policy_revision,'expires_at',b.expires_at)
- FROM control.user_workload_reservations b WHERE b.submission_id=s.id) AS reservation
+ FROM control.user_workload_reservations b WHERE b.submission_id=s.id) AS reservation,
+ (SELECT jsonb_build_object('workload_id',e.workload_id,'attempt_id',e.attempt_id,'agent_id',e.agent_id,
+ 'phase',a.phase,'outcome',a.outcome,'health',a.health,'release_state',a.release_state,
+ 'desired',w.desired,'policy_revision',e.policy_revision,'stop_reason',w.stop_reason)
+ FROM control.user_workload_executions e JOIN control.attempts a ON a.id=e.attempt_id
+ JOIN control.workloads w ON w.id=e.workload_id WHERE e.submission_id=s.id) AS execution
  FROM control.user_workload_submissions s JOIN control.user_workload_revisions r ON r.id=s.id"""
 
 
@@ -136,3 +141,40 @@ class UserWorkloads:
             SELECT + " WHERE s.state='Reserved' AND s.position>%s ORDER BY s.position LIMIT %s",
             (after, limit),
         ).fetchall()
+
+    def execution_agent(self, actor, project):
+        row = self.c.execute(
+            "SELECT * FROM control.agents WHERE tenant_id=%s AND project_id=%s AND runtime='kubernetes-user-cpu-experimental' AND NOT disabled FOR SHARE",
+            (actor.tenant_id, project),
+        ).fetchone()
+        if row is None:
+            raise Problem(
+                "UserExecutionAgentUnavailable", 409, "전용 사용자 CPU agent가 필요합니다."
+            )
+        return row
+
+    def start(self, actor, row, workload, policy, agent):
+        self.c.execute(
+            """INSERT INTO control.user_workload_executions
+        (submission_id,tenant_id,project_id,pool_id,workload_id,attempt_id,agent_id,policy_revision)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (
+                row["id"],
+                actor.tenant_id,
+                row["project_id"],
+                row["pool_id"],
+                workload["id"],
+                workload["attempt_id"],
+                agent["id"],
+                policy["revision"],
+            ),
+        )
+        self.execution_changed(actor, row["id"])
+        return self.get(actor, row["id"])
+
+    def execution_changed(self, actor, identity):
+        self.c.execute(
+            "UPDATE control.user_workload_submissions SET state='ExecutionRequested',revision=revision+1 WHERE tenant_id=%s AND id=%s",
+            (actor.tenant_id, identity),
+        )
+        return self.get(actor, identity)

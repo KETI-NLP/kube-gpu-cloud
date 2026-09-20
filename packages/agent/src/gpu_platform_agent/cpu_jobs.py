@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 
 from gpu_platform_agent.journal import ProtocolError, digest, iso, milliseconds
 from gpu_platform_agent.kubernetes_http import CpuConfig, KubernetesAPI, KubernetesError
-from gpu_platform_agent.quantities import same_resources
+from gpu_platform_agent.quantities import quantity, same_resources
 
 LABEL = "gpu-platform.dev/attempt"
 HASH = "gpu-platform.dev/spec-hash"
@@ -13,11 +13,26 @@ FINALIZER = "gpu-platform.dev/terminal-evidence"
 
 
 def subset(expected, actual, path=()):
+    if path[-2:] == ("emptyDir", "sizeLimit"):
+        try:
+            return quantity(expected) == quantity(actual)
+        except (ValueError, TypeError):
+            return False
     if len(path) >= 2 and path[-2] == "resources" and path[-1] in {"requests", "limits"}:
         return same_resources(expected, actual)
     if isinstance(expected, dict):
         return isinstance(actual, dict) and all(
-            k in actual and subset(v, actual[k], (*path, k)) for k, v in expected.items()
+            (k in actual and subset(v, actual[k], (*path, k)))
+            or (k not in actual and k in {"hostNetwork", "hostPID", "hostIPC"} and v is False)
+            or (k not in actual and k == "env" and v == [])
+            or (
+                k not in actual
+                and k == "value"
+                and v == ""
+                and "env" in path
+                and "valueFrom" not in actual
+            )
+            for k, v in expected.items()
         )
     if isinstance(expected, list):
         return (

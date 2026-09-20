@@ -17,14 +17,15 @@ def provider(tls):
     return KubernetesObjectProvider(ProviderConfig.load(tls.values))
 
 
-def test_dedicated_tls_log_identity_permissions_and_bounded_path(tls):
+@pytest.mark.parametrize("container", ["cpu", "workload"])
+def test_dedicated_tls_log_identity_permissions_and_bounded_path(tls, container):
     logger = provider(tls)
     proof = logger.verify()
     assert proof["permission_checks"] == 23 and logger.account_name == "access-logger"
     tls.log_raw = b"cpu-smoke\n"
 
     async def read():
-        return b"".join([v async for v in log_chunks(logger, "pod-name", "cpu", False, 100)])
+        return b"".join([v async for v in log_chunks(logger, "pod-name", container, False, 100)])
 
     assert asyncio.run(read()) == tls.log_raw
     assert tls.log_accept == "*/*"

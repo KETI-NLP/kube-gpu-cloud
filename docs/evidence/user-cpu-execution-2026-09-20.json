@@ -1,0 +1,314 @@
+{
+  "version": "v0.73",
+  "date_kst": "2026-09-20",
+  "base_commit": "b879004",
+  "tickets": [
+    "UW-02b/03b2",
+    "UW-04a-bounded-CPU"
+  ],
+  "status": "BoundedUserCpuApiCliClusterLifecycleAccepted",
+  "capability": {
+    "adapter": "container-v1",
+    "nodes": 1,
+    "gpu": 0,
+    "max_seconds": 60,
+    "storage_secret_refs": false,
+    "sdk_checkpoint": false,
+    "requires_dedicated_agent": true
+  },
+  "verification": {
+    "reports": {
+      "user-cpu-final-reviewed": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "sha256": "482967b4679e2b34f109ccbb4b66739e67998890364c2037f9e855db97aed274"
+      },
+      "guards-final": {
+        "tests": 109,
+        "failures": 0,
+        "errors": 0,
+        "sha256": "f21767d55aeac9a12e17e6d85e68ced763393239a19dff385ee7725dd651d5ac"
+      },
+      "cpu-normalization": {
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "sha256": "e80bf11e11c1ae17eca0e91d2a26690883c04d062d60020abadcaebf3dfc02b9"
+      },
+      "activation-recovery": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "sha256": "953bcddaf35e52a16a4712c4e683dda2c2c21511893c65e8aca4e6b4fbbf80de"
+      }
+    },
+    "related_unique_tests": 394,
+    "related_final_passed": 393,
+    "known_preexisting_failures": [
+      "tests/test_boundaries_protocol.py::test_package_import_boundaries"
+    ],
+    "full_suite_collected": 2886,
+    "full_suite_executed": false,
+    "remote_ci": false,
+    "ruff_format_files": 463,
+    "mypy_clean_sources": 298,
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "7eac07197d78d0da795009e1327594a764285c2a1cf3dea75440b0065f6f319b",
+        "source_data_files": 48
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "6263fe7ce85069824a3b5f988c4e983511414242843134695a4eeeba96586eb8",
+        "source_data_files": 13
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "fd306baf9d14331d33b4f37a8415e99b5ffc55d2d5ed08fcf990b12d0ee48a68",
+        "source_data_files": 6
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "2b536511c250fba212e3fe0bad5b43ea95693f3a342ba9e836d435637df24c6c",
+        "source_data_files": 5
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "4ef9268a7a1e881522a74d7ca6cc4cbd35c55e7f8de4c67df902a7b78a7ec0b7",
+        "source_data_files": 246
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      }
+    },
+    "old_migrations_unchanged": 43,
+    "frozen_files_unchanged": 45,
+    "registry_packages_unchanged": 48,
+    "databases": {
+      "development_host": "san-Precision-5820-Tower",
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "old_database_count": 23,
+      "new_database_count": 3,
+      "old_database_starts_or_migrations": 0
+    }
+  },
+  "live": {
+    "namespace": "gpu-platform-dev-p-user-v073-73fa09bb55",
+    "programs": [
+      {
+        "name": "sum",
+        "submission_id": "f20faf4c-2692-4e59-803a-4aabf044239b",
+        "phase": "Finished",
+        "health": "Healthy",
+        "desired": "Run",
+        "outcome": "Succeeded",
+        "agent_id": "b356318a-3c98-4422-b8b8-40601b6df615",
+        "attempt_id": "c3677e0d-c63c-490a-911e-323a4aaafe14",
+        "stop_reason": null,
+        "workload_id": "ed2b849f-23e3-429f-98c9-1d7917271af7",
+        "release_state": "ReleaseVerified",
+        "policy_revision": 1
+      },
+      {
+        "name": "json",
+        "submission_id": "8b8784e6-2461-4bb4-99ed-d343517c9a92",
+        "phase": "Finished",
+        "health": "Healthy",
+        "desired": "Run",
+        "outcome": "Succeeded",
+        "agent_id": "b356318a-3c98-4422-b8b8-40601b6df615",
+        "attempt_id": "ec190e26-2b78-47ed-9aa9-f69859a5917b",
+        "stop_reason": null,
+        "workload_id": "3f5cbcdb-af85-4742-8bfb-5c3e29928a4b",
+        "release_state": "ReleaseVerified",
+        "policy_revision": 1
+      },
+      {
+        "name": "cancel",
+        "submission_id": "3d0c839c-906c-4ead-8b16-afa5f27ab1d5",
+        "phase": "Finished",
+        "health": "Healthy",
+        "desired": "Cancel",
+        "outcome": "Cancelled",
+        "agent_id": "b356318a-3c98-4422-b8b8-40601b6df615",
+        "attempt_id": "d1d01322-497c-4d9e-9197-647aa49e7489",
+        "stop_reason": "Cancelled",
+        "workload_id": "f2d354b6-dc55-4e1b-be22-fa607962fbb3",
+        "release_state": "ReleaseVerified",
+        "policy_revision": 1
+      },
+      {
+        "name": "timeout",
+        "submission_id": "eb63a159-83e2-4a7d-b60f-673fbfe2169e",
+        "phase": "Finished",
+        "health": "Healthy",
+        "desired": "Cancel",
+        "outcome": "TimedOut",
+        "agent_id": "b356318a-3c98-4422-b8b8-40601b6df615",
+        "attempt_id": "5afeb3f0-74e2-4527-9674-56c02762a1ce",
+        "stop_reason": "TimedOut",
+        "workload_id": "39db408a-d787-4147-9bf0-1d2a293e8dcd",
+        "release_state": "ReleaseVerified",
+        "policy_revision": 1
+      }
+    ],
+    "started_at": "2026-09-20T07:31:11.094297+00:00",
+    "finished_at": "2026-09-20T07:32:23.106558+00:00",
+    "cpu_millicore_ms": "6250000",
+    "gpu_ms": "0",
+    "charged_microcredits": "6250",
+    "quota_holds_remaining": 0,
+    "credit_holds_remaining": 0,
+    "fake_executions": 0,
+    "created_bootstrap_objects": 9,
+    "runtime_jobs": 4,
+    "runtime_networkpolicies": 4,
+    "remaining_bootstrap_objects": [],
+    "token_after_cleanup_http": {
+      "agent-execution": 401
+    },
+    "database_stopped": true,
+    "image_pull_policy": "Never",
+    "gpu_jobs": 0,
+    "cni_packet_isolation_acceptance": false,
+    "user_log_gateway_live_acceptance": false,
+    "log_capture": "dedicated execution account; independent user log provider path tested locally"
+  },
+  "initial_live_failures": {
+    "dns_name_lookup_404_before_mutation": true,
+    "failed_suspended_scopes": [
+      {
+        "directory": ".local/user-cpu-live-v073-b",
+        "namespace": "gpu-platform-dev-p-user-v073-83eeb60966",
+        "objects_created": 9,
+        "remaining": [],
+        "allocated_intervals": 0,
+        "journal_release_verified": false,
+        "accounting_override": false,
+        "database_stopped": true
+      },
+      {
+        "directory": ".local/user-cpu-live-v073-c",
+        "namespace": "gpu-platform-dev-p-user-v073-ab43113a6a",
+        "objects_created": 9,
+        "remaining": [],
+        "allocated_intervals": 0,
+        "journal_release_verified": false,
+        "accounting_override": false,
+        "database_stopped": true
+      }
+    ],
+    "fixes": [
+      "Resolve DNS Service from observed label/ports/UID",
+      "Normalize Kubernetes omission of empty environment values",
+      "Retry only explicit atomic JSON patch409/422 rejections; retain Unknown for ambiguous responses"
+    ]
+  },
+  "post_live_hardening": "Late first activation observation stops; this additional branch was fixture-tested after the live acceptance.",
+  "known_architecture_debt": {
+    "base_commit": "b879004",
+    "unchanged_pydantic_domain_modules": [
+      {
+        "path": "packages/server/src/gpu_platform/domain/serving_acceptance.py",
+        "sha256": "274a56fedef1cced338722fcf41ec914cc3717a085d3df91f82490340798718d"
+      },
+      {
+        "path": "packages/server/src/gpu_platform/domain/invocation_recovery.py",
+        "sha256": "885458dcd4e259a4c4a8f55f49b0652026aae43e8db44faaab3d9898644b970a"
+      },
+      {
+        "path": "packages/server/src/gpu_platform/domain/serving_witness.py",
+        "sha256": "a4bb7b764e16930a4cffbd8266ed285a6568d01c3d90b1ef16d5e2d4554ec395"
+      },
+      {
+        "path": "packages/server/src/gpu_platform/domain/serving_backends.py",
+        "sha256": "febb9be63a59a338475d66f58ffb86a5532f2a334e317a12ef6b555d125e5206"
+      },
+      {
+        "path": "packages/server/src/gpu_platform/domain/serving_invocations.py",
+        "sha256": "727fef1f60454289ac833e781254c63672b1a4c29a1d32ad6c727057f9e822ad"
+      },
+      {
+        "path": "packages/server/src/gpu_platform/domain/tensor_measurement.py",
+        "sha256": "ee208f23d313c4621d3e9b0483eaed416c3b9f5d95074a74c63b61fbc571f9a3"
+      },
+      {
+        "path": "packages/server/src/gpu_platform/domain/serving_provider.py",
+        "sha256": "5978877a0aa48a35f7def5fd8c301f316734ccdfe6e6655376effec50cc1ef7b"
+      }
+    ]
+  },
+  "scope_preservation": {
+    "existing_controllers_changed": false,
+    "existing_database_starts_or_migrations": 0,
+    "node_disk_repair_attempted": false,
+    "ssd_smart_kernel_health_confirmed": false
+  },
+  "artifact_checksums": {
+    ".local/workloads-v073/integration-tests.log": {
+      "sha256": "f9a30c4e24915ccf37b1e9f105973fefc0665e1a1fee1f40dae9a3c936d14977"
+    },
+    ".local/workloads-v073/new-final.log": {
+      "sha256": "7042e2761baff8cd9fd04a80aa590009a04ee1b4eefd38cc3b1eaa9d099193c0"
+    },
+    ".local/workloads-v073/preservation.json": {
+      "sha256": "1332f19b72cd31d2c6d2ff9d36e665a78f0480c9e49c0ce87d10f28575fa5f68"
+    },
+    ".local/workloads-v073/database-status.json": {
+      "sha256": "e2bd43fd63eaf92088e62a21fe8c58396501455d71501e3239b94c73dc8db7fb"
+    },
+    ".local/workloads-v073/preexisting-boundary-failure.json": {
+      "sha256": "65ad305b26035351bc326bc3b01dd46524fe23b97e212d83d408941148b92413"
+    },
+    ".local/user-cpu-live-v073-d/user-result.json": {
+      "sha256": "4a11b93abf10f0b30df6c0bff301928d0bf188e4bcce7fadbb634ce19ba947f8"
+    },
+    ".local/user-cpu-live-v073-d/accounting-verified.json": {
+      "sha256": "0a6d42e78b963b7868d9d45a57e80c8384845ea0ed42dc97341527c85e5f55a8"
+    },
+    ".local/user-cpu-live-v073-d/scope.json": {
+      "sha256": "5983c950cec6905887490fa36e0be424c78d19eb06ddbea9f365f464803d1450"
+    },
+    ".local/user-cpu-live-v073-d/sum-logs.json": {
+      "sha256": "e0a7f3f76fb6e99d7690157ddeb9b7f2034ee2766912d08b623f4f94cbea2257"
+    },
+    ".local/user-cpu-live-v073-d/json-logs.json": {
+      "sha256": "a8aca88a47c49e593fbe0dfeeebfca35a392bbb437bc0e21fa6b2936804c95a4"
+    }
+  },
+  "next": [
+    "ARCH-01 extract existing domain validation contracts without weakening boundary test",
+    "UW-02b/03b3 live storage/Secret bindings and general Volcano torchrun lifecycle",
+    "General GPU training/LWS inference and SDK/checkpoints",
+    "OIDC/HA/ETA/retention and independent fencing"
+  ]
+}

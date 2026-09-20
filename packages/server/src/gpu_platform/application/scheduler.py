@@ -1,6 +1,6 @@
 """Local fake admission and observation coordinator; all writes through owned ports."""
 
-from gpu_platform.application.admission import require_batch, reserve_resources
+from gpu_platform.application.admission import require_dispatchable, reserve_resources
 from gpu_platform.application.investigations import EVIDENCE_ERRORS, quarantine, recovered
 from gpu_platform.domain.models import Actor, Problem
 
@@ -44,7 +44,7 @@ class Scheduler:
             actor = u.identity.for_admission(candidate["tenant_id"], candidate["submitter_id"])
             u.credit_execution.lock(actor.tenant_id)
             w = u.workloads.get(actor, candidate["id"])
-            require_batch(w)
+            require_dispatchable(w)
             u.identity.authorize(actor, w["project_id"], "submit")
             w = u.workloads.get(actor, candidate["id"], lock=True)
             if (
@@ -78,7 +78,7 @@ class Scheduler:
         with self.uow() as u:
             u.credit_execution.lock(actor.tenant_id)
             w = u.workloads.get(actor, candidate["id"], lock=True)
-            require_batch(w)
+            require_dispatchable(w)
             if w["desired"] == "Cancel" or w["phase"] == "Finished":
                 return False
             w = u.workloads.cancel(w["id"], reason)
@@ -93,7 +93,7 @@ class Scheduler:
         # Admission credentials may be revoked; cleanup must remain possible without them.
         with self.uow() as u:
             actor = Actor(candidate["tenant_id"], candidate["submitter_id"], "scheduler")
-            require_batch(u.workloads.get(actor, candidate["id"]))
+            require_dispatchable(u.workloads.get(actor, candidate["id"]))
         revoked = False
         with self.uow() as u:
             try:
@@ -101,6 +101,9 @@ class Scheduler:
                 w = u.workloads.get(actor, candidate["id"])
                 u.identity.authorize(actor, w["project_id"], "submit")
                 revoked = u.identity.workload_revoked(w)
+                from gpu_platform.application.user_execution import check_execution_policy
+
+                check_execution_policy(u, actor, w)
             except Problem:
                 revoked = True
             expired_start = u.policy.start_expired(candidate["attempt_id"])

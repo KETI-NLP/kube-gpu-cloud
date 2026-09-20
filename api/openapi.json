@@ -647,6 +647,7 @@
             "enum": [
               "local-simulated",
               "kubernetes-cpu-experimental",
+              "kubernetes-user-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
               "kubernetes-ddp-volcano-experimental"
@@ -809,6 +810,7 @@
             "enum": [
               "local-simulated",
               "kubernetes-cpu-experimental",
+              "kubernetes-user-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
               "kubernetes-ddp-volcano-experimental"
@@ -2739,6 +2741,7 @@
             "enum": [
               "fake",
               "kubernetes-cpu-experimental",
+              "kubernetes-user-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
               "kubernetes-ddp-volcano-experimental",
@@ -3823,6 +3826,19 @@
             "title": "Jobs",
             "type": "integer"
           },
+          "networkpolicies": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Networkpolicies"
+          },
           "podgroups": {
             "anyOf": [
               {
@@ -4031,7 +4047,8 @@
               "Job",
               "Pod",
               "Service",
-              "PodGroup"
+              "PodGroup",
+              "NetworkPolicy"
             ],
             "title": "Kind",
             "type": "string"
@@ -9170,6 +9187,7 @@
             "enum": [
               "local-simulated",
               "kubernetes-cpu-experimental",
+              "kubernetes-user-cpu-experimental",
               "kubernetes-gpu-experimental",
               "kubernetes-ddp-experimental",
               "kubernetes-ddp-volcano-experimental"
@@ -10880,8 +10898,19 @@
             "title": "Created At",
             "type": "string"
           },
+          "execution": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Execution"
+          },
           "execution_enabled": {
-            "const": false,
             "title": "Execution Enabled",
             "type": "boolean"
           },
@@ -10950,6 +10979,7 @@
               "AwaitingAdmission",
               "Reserved",
               "ReservationUnknown",
+              "ExecutionRequested",
               "Cancelled"
             ],
             "title": "State",
@@ -22947,6 +22977,94 @@
           }
         },
         "summary": "Reserve"
+      }
+    },
+    "/api/v1/user-workloads/{identity}:start": {
+      "post": {
+        "operationId": "start_api_v1_user_workloads__identity__start_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSubmissionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start"
       }
     },
     "/api/v1/workloads": {

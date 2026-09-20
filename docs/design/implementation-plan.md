@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.73: **[일반 사용자 CPU 실행](user-cpu-execution.md)을 실제 테스트 클러스터까지 연결했다.** API/CLI 시작·현재 권한/정책·quota/Credit·suspended Job 활성화/복구·취소/기한/정산을 구현했다. 실제 사용자 프로그램2개와 취소/시간 초과를 수용했고 최종4건의 보류0·Credit6,250μC·GPU0·자원 정리를 확인했다. 범위는 single-node CPU≤60초·참조 없는 container-v1이며 일반 Volcano/스토리지/추론 연결은 후속이다. 기존 도메인 Pydantic 의존성 경계 실패1건(변경 전과 동일)은 ARCH-01로 별도 보완한다. [검증 JSON](../evidence/user-cpu-execution-2026-09-20.json)을 따른다.
+
 v0.72: **UW-03b1 [일반 원자 quota/Credit 예약·취소·만료/철회 회수](user-workload-reservations.md) 구현.** 다음 UW-02b/03b2는 인증된 live 참조·실행 coordinator·intent/UID journal·중복 생성 방지·활성화 기한·전체 rank 종료/반환/정산이다. 예약 전용 subject의 실행 전환은 금지하며 일반 실행 admission과 중복 hold가 생기지 않는 계약을 먼저 연결한다. migration043은 새 임시 시험 DB에만 적용한다.
 
 v0.71: **UW-03a [서버 정책·불변 제출/API/client/CLI·취소·현재 예산 점검](user-workload-submissions.md) 완료.** 원자 quota/Credit 예약과 일반 실행은 미연결이다. 다음 UW-02b/03b는 인증된 live 참조 해석·일반 coordinator·예약·생성 intent/UID journal·활성화 직전 기한·전체 rank 취소/정산을 함께 연결한다. migration042는 임시 시험 DB에만 적용한다.
