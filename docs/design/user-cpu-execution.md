@@ -1,5 +1,7 @@
 # UW-02b/03b2 — 일반 사용자 CPU 실행
 
+v0.74 추가: [저장소·Secret 계약](user-cpu-references.md)이 이 문서의 v0.73 참조 금지를 대체한다. 운영자 승인 매핑과 두 단계 신원 검사를 갖춘 단일 CPU 참조 실행을 구현했다. 아래 실제 수용 결과는 참조 없는 v0.73 실행의 이력이며 새 storage/Secret의 실제 수용을 뜻하지 않는다. ARCH-01 도메인 의존성 문제도 v0.74에서 해결했다.
+
 v0.73은 불변 WorkloadSpec → 현재 권한/정책 → quota·내부 Credit 예약 → 전용 에이전트 → Kubernetes Job → 관측/취소/기한/정산을 연결한다. 사용자 명령을 고정 smoke 코드로 대체하지 않는다. 실제 수용 여부와 시험 수는 [현재 상태](status.md), [검증 기록](../evidence/user-cpu-execution-2026-09-20.json)을 따른다.
 
 ## 범위와 API

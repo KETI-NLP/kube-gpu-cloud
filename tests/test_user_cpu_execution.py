@@ -221,15 +221,13 @@ def test_user_cpu_vertical_journey(h, user_cpu, ending):
         assert api.job is None
 
 
-@pytest.mark.parametrize("field", ["duration", "gpu", "storage", "report"])
+@pytest.mark.parametrize("field", ["duration", "gpu", "report"])
 def test_unsupported_capability_never_reserves_or_dispatches(h, user_cpu, field):
     body = cpu_spec(h)
     if field == "duration":
         body["max_allocated_seconds"] = 61
     elif field == "gpu":
         body["resources"].update(gpu_per_node=1, gpu_class="nvidia-full")
-    elif field == "storage":
-        body["storage_refs"] = spec(h)["storage_refs"]
     else:
         body["reporting"] = {"mode": "sdk-v1"}
     created = create(h, body)

@@ -1,0 +1,28 @@
+{
+  "storage": [
+    {
+      "storage_id": "33333333-3333-4333-8333-333333333333",
+      "rank": 0,
+      "claim": {"name": "approved-data", "uid": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"},
+      "volume": {"name": "approved-data-pv", "uid": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"},
+      "access_mode": "ReadOnlyMany",
+      "writable": false
+    },
+    {
+      "storage_id": "44444444-4444-4444-8444-444444444444",
+      "rank": 0,
+      "claim": {"name": "approved-output", "uid": "cccccccc-cccc-4ccc-8ccc-cccccccccccc"},
+      "volume": {"name": "approved-output-pv", "uid": "dddddddd-dddd-4ddd-8ddd-dddddddddddd"},
+      "access_mode": "ReadWriteOnce",
+      "writable": true
+    }
+  ],
+  "secrets": [
+    {
+      "secret_id": "55555555-5555-4555-8555-555555555555",
+      "object": {"name": "approved-model-token", "uid": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"},
+      "resource_version": "42",
+      "keys": ["token"]
+    }
+  ]
+}

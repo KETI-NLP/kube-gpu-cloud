@@ -1,0 +1,163 @@
+{
+  "version": "v0.74",
+  "date_kst": "2026-09-20",
+  "base_commit": "e6a199c",
+  "tickets": [
+    "ARCH-01",
+    "UW-02b/03b3-CPU-references"
+  ],
+  "status": "SharedServingContractsAndPinnedCpuReferencesLocallyVerified",
+  "capability": {
+    "adapter": "container-v1",
+    "nodes": 1,
+    "gpu": 0,
+    "max_seconds": 60,
+    "operator_pinned_storage_secret_refs": true,
+    "project_policy_required": true,
+    "secret_values_persisted": false,
+    "reference_objects_mutated_or_deleted": false,
+    "sdk_checkpoint": false,
+    "requires_dedicated_agent": true
+  },
+  "verification": {
+    "related_unique_tests": 653,
+    "related_final_passed": 653,
+    "known_failures": [],
+    "reports": {
+      "arch-final": {
+        "tests": 482,
+        "passed": 482,
+        "failed": 0,
+        "log_sha256": "1c0a30abfaa7a057009b415ca8b5afe6d5d7ffeed6a07c12e7a7e42ddce6e933"
+      },
+      "reference-initial": {
+        "tests": 161,
+        "passed": 158,
+        "failed": 3,
+        "log_sha256": "bd8c262e045f780c0d5f132a2cbe861840fdf01b38960343a5309a3ce17a6faf"
+      },
+      "reference-positive-final": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "log_sha256": "733e67c39c6629ea06b3548e9d7f9496d204d865e544cda18af95e16dd64a4ab"
+      },
+      "reference-guards": {
+        "tests": 10,
+        "passed": 10,
+        "failed": 0,
+        "log_sha256": "fb36029dd84b6a4f9662e1aafd39a56b798e6772624f403db17500b9aeff2ceb"
+      }
+    },
+    "initial_test_failures": {
+      "count": 3,
+      "cause": "New test attempted JSON encoding of sqlite3.Row. Retry also exposed nondeterministic fake terminal-before-deadline ordering; test now observes deadline enforcement before injecting termination. No product relaxation.",
+      "final_failed_test_rerun_passed": 3
+    },
+    "new_tests": 75,
+    "removed_old_storage_unsupported_case": 1,
+    "full_suite_collected": 2960,
+    "full_suite_executed": false,
+    "remote_ci": false,
+    "schema_hashes_preserved": 31,
+    "domain_boundary_test_relaxed": false,
+    "ruff_format_files": 473,
+    "mypy_clean_sources": 305,
+    "openapi_snapshot_unchanged": true,
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "5e1cf5e0aea5647e28349057f66566107c51bae1270f99890541558ccfd0990a",
+        "source_data_files": 48
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "6263fe7ce85069824a3b5f988c4e983511414242843134695a4eeeba96586eb8",
+        "source_data_files": 13
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "fd306baf9d14331d33b4f37a8415e99b5ffc55d2d5ed08fcf990b12d0ee48a68",
+        "source_data_files": 6
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "10a6a9c99f81d8956f578d3e5749c9641ea19a55aa7f7f5945eac0d3426cbf71",
+        "source_data_files": 12
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "a1f453af0b62fdb044aa3e43803c68b2cb0774d0f20433e717e83e741e859da9",
+        "source_data_files": 246
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      }
+    },
+    "old_migrations_unchanged": 44,
+    "frozen_files_unchanged": 45,
+    "registry_packages_unchanged": 48,
+    "model_class_ast_unchanged": 31,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1707,
+      "fences": "balanced"
+    },
+    "databases": {
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "historical_databases": 26,
+      "starts_or_migrations": 0
+    },
+    "raw_directory": ".local/workloads-v074"
+  },
+  "environment": {
+    "actual_cluster_connections_this_session": 0,
+    "cluster_mutations_this_session": 0,
+    "gpu_jobs_this_session": 0,
+    "new_persistent_development_databases": 0,
+    "historical_database_starts_or_migrations": 0,
+    "last_actual_cpu_acceptance": "docs/evidence/user-cpu-execution-2026-09-20.json",
+    "workstation1_disk_health_repaired": "unverified"
+  },
+  "limitations": [
+    "PVC/PV/Secret API is injected in integration tests; actual mount, immutable Secret injection, storage permission/CSI/CNI isolation acceptance remain unverified.",
+    "GET UID checks do not atomically pin native PVC/Secret name resolution. Trusted operators must retain approved reference objects/backing storage; no hostile controller/cluster-admin fence.",
+    "No active reference-change watcher or storage-capacity quota/Credit billing.",
+    "Central admission sees project policy but not agent-local mapping readiness; mapping rejection retains hold until verified unexecuted Stop/expiry.",
+    "One agent per project and bounded CPU runtime remain; general Volcano training and LWS inference dispatch/SDK/checkpoint require further implementation."
+  ],
+  "next_tickets": [
+    "UW-02b/03b3-storage-live",
+    "UW-02b/03b3-routing",
+    "UW-02b/03b3-training",
+    "UW-04b/R-04"
+  ]
+}

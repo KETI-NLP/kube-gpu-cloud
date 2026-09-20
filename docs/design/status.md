@@ -1,3 +1,33 @@
+# v0.74 현재 상태 — 계약 계층 정리·승인된 CPU 저장소/Secret 실행
+
+2026-09-20 KST, 기반 `e6a199c`, branch main. 먼저 [구현·권한·장애 복구 계약](user-cpu-references.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-cpu-references-2026-09-20.json)을 읽는다. 저장소 `/home/san/backup/gpu_platform/platform`의 최신 commit은 `git log -1`로 확인한다.
+
+**ARCH-01을 해결하고 UW-02b/03b3의 CPU 참조 실행 부분을 구현했다.** Pydantic 계약 모델31개를7개 공용 계약 모듈로 이동했고 domain의 직접 의존을 제거했다. Protocol/도메인 동작은 서버에 유지하며 기존 import는 동일 클래스를 재수출한다. 기존 경계 검사를 완화하지 않았다.
+
+운영자가 고정한 논리 ID → PVC/PV UID와 immutable Secret UID/resourceVersion/key 매핑을 기존 API/CLI→quota/Credit→agent→suspended Job→활성화·관측/취소/정산 경로에 연결했다. 중앙 프로젝트 정책과 agent 매핑을 모두 만족해야 한다. 생성 전과 활성화 직전 인증 GET으로 신원을 재검증한다. Secret 값은 journal/중앙 관측에 저장하지 않고 cleanup은 사용자 저장소와 Secret을 삭제하지 않는다. 기존 참조 없는 설정은 그대로 사용할 수 있다.
+
+## 검증
+
+관련 고유653개 시험의 최종 결과가 모두 통과했다. 신규75개(계약 호환32·참조 통합33·변조 방어/예제10)를 포함한다. 초기 신규 시험3건은 SQLite 행 직렬화 검사와 모의 기한 관측 순서를 수정한 뒤 재실행해 통과했다. Ruff/format473파일·clean mypy305소스·7wheel360자료 일치·OpenAPI·요구사항268행/원본 handoff11해시를 확인했다. 전체2,960개는 수집만 했고 전체 suite를 실행한 것은 아니다.
+
+새 migration/외부 dependency 없음. 기존 migration44개·고정자료45개·registry48개와 모델 클래스 AST31개를 보존했다. OpenAPI snapshot도 같다. 전체 suite/원격 CI·실제 PVC mount·Secret 전달 수용을 의미하지 않는다. 시험은 새 `/tmp/gputest-*` DB와 주입 Kubernetes API/로컬 TLS 서버에서만 수행했다.
+
+## 환경·제한
+
+이번 세션의 실제 클러스터 접속/변경·GPU 실행0, 과거 개발 DB26개의 시작/마이그레이션0이다. workstation1 상태를 새로 관측하지 않았으며 마지막 CPU 실측은 아래 v0.73이다. 과거 디스크 오류 해결·storage/CSI 건강은 여전히 미확인이다.
+
+Kubernetes의 이름 기반 PVC/Secret 소비는 GET한 UID에 원자적으로 고정되지 않는다. 일반 사용자에게 참조 객체 변경 권한을 주지 않고 운영자가 실행 종료까지 승인 객체를 유지하는 신뢰 전제가 필요하다. 실행 중 교체 감시/독립 fencing·storage 용량 quota/Credit·중앙 참조 준비 상태 선택은 미구현이다. API start200은 참조 수용 성공이 아니며 매핑 부재로 agent가 거절하면 미실행 Stop/만료 관측 전까지 hold를 유지한다.
+
+## 다음 구현 묶음
+
+1. **UW-02b/03b3-storage-live**: 비파괴 시험 storage/Secret과 최소 get/resourceNames RBAC를 준비해 RO/RW mount·권한 거절·출력 보존·정산을 실제 수용한다. workstation1의 기존 데이터를 임의 포맷/삭제하지 않는다.
+2. **UW-02b/03b3-routing + training**: 프로젝트당 agent1개 제약을 pool/adapter/cluster/scope/capability 선택으로 확장하고, 사용자 torchrun을 기존 Volcano gang/rank 수명·전체 rank 취소/기한/정산·SDK/checkpoint에 연결한다. Volcano는 멀티노드 학습과 추론 양쪽의 scheduling에 사용한다.
+3. **UW-04b/R-04 및 운영**: 일반 실제 멀티노드 GPU 학습·LWS 추론, 독립 측정/fence, OIDC/HA·ETA·보존을 수용한다.
+
+현재 실행 한도는 container-v1·1node·GPU0·≤60초·승인된 storage/Secret이다. SDK/checkpoint·일반 torchrun/LWS 실행은 아직 연결하지 않았다. 제품 전체 완료율로 환산하지 않는다.
+
+---
+
 # v0.73 현재 상태 — 일반 사용자 CPU 실행·실클러스터 수용
 
 2026-09-20 KST, 기반 `b879004`, branch main. 먼저 [실행 계약](user-cpu-execution.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-cpu-execution-2026-09-20.json)을 읽는다. 저장소 `/home/san/backup/gpu_platform/platform`의 최신 commit은 `git log -1`로 확인한다.

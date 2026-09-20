@@ -1,32 +1,16 @@
 """Trusted server composition, distinct from user supplied registration metadata."""
 
 from dataclasses import dataclass
-from typing import Annotated, Final, Literal, Protocol
-from uuid import UUID
+from typing import Final, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
+from gpu_platform_contracts.serving_backends import BackendDescriptor as BackendDescriptor
+from gpu_platform_contracts.serving_backends import Digest as Digest
 
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_invocations import CompletionBackend
 
 INVOCATION_AUDIENCE: Final = "gpu-platform:serving-invocation:v1"
 TOKEN_PREFIX = "gpi_"
-Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
-
-
-class BackendDescriptor(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-    profile_id: UUID
-    group_id: UUID
-    lws_uid: UUID
-    cluster_uid: UUID
-    namespace_uid: UUID
-    node_uids: list[UUID] = Field(min_length=2, max_length=2)
-    acceptance_sha256: Digest
-    configuration_sha256: Digest
-    credential_epoch: UUID
-    audience: Literal["gpu-platform:serving-invocation:v1"]
-    model: Literal["trial-model"]
 
 
 @dataclass(frozen=True)

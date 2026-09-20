@@ -1,5 +1,7 @@
 # 프로그래밍·확장성 관점 설계 검토
 
+v0.74: **[공용 계약 분리·사용자 CPU 저장소/Secret 실행](user-cpu-references.md)을 구현했다.** 기존 domain Pydantic 의존7개를 제거하고 모델31개의 호환 경로/Schema를 보존했다. 운영자 PVC/PV UID·Secret UID/버전/key 매핑, 생성·활성화 전 검사와 비파괴 정리를 연결했다. 실제 mount/Secret 수용과 일반 Volcano 학습·다중 agent 선택은 후속이다. [검증 JSON](../evidence/user-cpu-references-2026-09-20.json)을 따른다.
+
 v0.73: **[일반 사용자 CPU 실행](user-cpu-execution.md)을 실제 테스트 클러스터까지 연결했다.** API/CLI 시작·현재 권한/정책·quota/Credit·suspended Job 활성화/복구·취소/기한/정산을 구현했다. 실제 사용자 프로그램2개와 취소/시간 초과를 수용했고 최종4건의 보류0·Credit6,250μC·GPU0·자원 정리를 확인했다. 범위는 single-node CPU≤60초·참조 없는 container-v1이며 일반 Volcano/스토리지/추론 연결은 후속이다. 기존 도메인 Pydantic 의존성 경계 실패1건(변경 전과 동일)은 ARCH-01로 별도 보완한다. [검증 JSON](../evidence/user-cpu-execution-2026-09-20.json)을 따른다.
 
 v0.72 추가: [일반 예약/회수](user-workload-reservations.md)는 별도 application·repository port와 전용 coordinator를 사용하며 기존 reserve_resources·가격/Credit/quota 계산을 재사용한다. serving/일반 예약의 미전송 증명을 공통 SQL 모듈로 추출했다. 조회 모델에 불변 회계 link를 추가하고 worker는 bounded keyset 순회한다. runtime 실행 binding을 회계 준비와 구분하여 후속 실행 coordinator가 임의 mode 전환으로 회계를 우회하지 못하게 한다.

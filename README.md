@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.74: [도메인 계약 분리와 승인된 사용자 저장소·Secret 실행](docs/design/user-cpu-references.md)을 구현했다. 기존 계층 의존성 문제를 해결하고 PVC/PV·Secret 신원 검사를 CPU 실행/취소/회계 흐름에 연결했다. 이번 검증은 로컬 통합 시험이며 실제 저장소 수용·일반 Volcano 학습 연결은 남아 있다. [현재 상태](docs/design/status.md)에서 이어간다.
+
 v0.73: [일반 사용자 CPU 실행](docs/design/user-cpu-execution.md)을 API/CLI부터 실제 클러스터 실행·취소·시간 제한·quota/Credit 정산까지 연결했다. 사용자 프로그램2개와 취소/시간 초과 수용을 완료했다. [현재 상태](docs/design/status.md)에서 범위·검증·남은 작업을 확인한다.
 
 v0.72: [일반 작업 quota·내부 Credit 예약/회수](docs/design/user-workload-reservations.md)를 API/Python/CLI·worker에 연결했다. 원자 보류·현재 권한/정책 재검사·취소/만료/철회 회수·Unknown 보존을 제공한다. 실행 전 회계 준비이며 일반 클러스터 dispatch는 후속이다. [현재 상태](docs/design/status.md)에서 이어간다.

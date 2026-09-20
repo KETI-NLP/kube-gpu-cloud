@@ -27,6 +27,12 @@ def subset(expected, actual, path=()):
             or (k not in actual and k == "env" and v == [])
             or (
                 k not in actual
+                and k == "readOnly"
+                and v is False
+                and ("volumeMounts" in path or path[-1:] == ("persistentVolumeClaim",))
+            )
+            or (
+                k not in actual
                 and k == "value"
                 and v == ""
                 and "env" in path

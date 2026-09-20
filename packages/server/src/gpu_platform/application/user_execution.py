@@ -41,7 +41,7 @@ class UserExecutionService:
                 spec = require_cpu_execution(row["spec"])
             except DraftError as error:
                 raise Problem(
-                    error.code, 422, "현재 실행 기능은 단일 CPU·60초·참조 없는 작업입니다."
+                    error.code, 422, "현재 실행 기능은 단일 CPU·60초·운영자 승인 참조 작업입니다."
                 ) from None
             policy, _ = UserWorkloadService.evaluate(u, owner, spec)
             agent = u.user_workloads.execution_agent(owner, project)

@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from uuid import UUID
 
 from gpu_platform_contracts.planning import DraftError, plan_workload
-from gpu_platform_contracts.user_cpu import RUNTIME, require_cpu_execution
+from gpu_platform_contracts.user_cpu import RUNTIME, UserCpuReferences, require_cpu_execution
 from gpu_platform_contracts.workload_bindings import NetworkBinding, ObjectRef
 from pydantic import ValidationError
 
@@ -28,7 +28,9 @@ class UserCpuConfig(CpuConfig):
             "agent_service_account_uid",
             "network",
         }
-        base = {k: v for k, v in values.items() if k not in extra | {"image_pull_policy"}}
+        base = {
+            k: v for k, v in values.items() if k not in extra | {"image_pull_policy", "references"}
+        }
         # The image is resolved from the immutable user revision, never this placeholder.
         if "image" in base or "gpu_smoke_hold_seconds" in base or not extra <= values.keys():
             raise ProtocolError("user CPU configuration fields mismatch")
@@ -39,6 +41,7 @@ class UserCpuConfig(CpuConfig):
                 UUID(values[key])
             ObjectRef.model_validate(values["service_account"])
             NetworkBinding.model_validate(values["network"])
+            UserCpuReferences.model_validate(values.get("references", {}))
             if values["architecture"] not in {"amd64", "arm64"}:
                 raise ValueError()
         except (ValueError, TypeError, KeyError):
@@ -82,6 +85,7 @@ class UserCpuJobs(CpuJobs):
                     }
                 ],
                 "network": cfg["network"],
+                **UserCpuReferences.model_validate(cfg.values.get("references", {})).resolve(spec),
                 "issued_at": datetime.fromtimestamp(now / 1000, UTC),
                 "expires_at": min(
                     datetime.fromisoformat(grant["start_before"]),
@@ -142,6 +146,20 @@ class UserCpuJobs(CpuJobs):
                 f"/api/v1/namespaces/{cfg['namespace']}/serviceaccounts/{cfg['service_account']['name']}",
             ),
         ]
+        for ref in state["binding"]["storage"]:
+            paths.extend(
+                [
+                    (
+                        "PersistentVolumeClaim",
+                        f"/api/v1/namespaces/{cfg['namespace']}/persistentvolumeclaims/{ref['claim']['name']}",
+                    ),
+                    ("PersistentVolume", "/api/v1/persistentvolumes/" + ref["volume"]["name"]),
+                ]
+            )
+        for ref in state["binding"]["secrets"]:
+            paths.append(
+                ("Secret", f"/api/v1/namespaces/{cfg['namespace']}/secrets/{ref['object']['name']}")
+            )
         objects = [
             {"apiVersion": "v1", "kind": kind, **self.api.request("GET", path)}
             for kind, path in paths
@@ -338,6 +356,9 @@ class UserCpuJobs(CpuJobs):
             volumes[0]["emptyDir"]["sizeLimit"] = expected["volumes"][0]["emptyDir"]["sizeLimit"]
         except (KeyError, TypeError, ValueError, IndexError):
             return False
+        for volume in volumes:
+            if "persistentVolumeClaim" in volume:
+                volume["persistentVolumeClaim"].setdefault("readOnly", False)
         if (
             volumes != expected["volumes"]
             or spec.get("securityContext") != expected["securityContext"]
@@ -358,9 +379,10 @@ class UserCpuJobs(CpuJobs):
                 )
             ):
                 return False
-            if [{"value": "", **e} for e in actual.get("env", [])] != want["env"] or actual.get(
-                "volumeMounts"
-            ) != want["volumeMounts"]:
+            env = [e if "valueFrom" in e else {"value": "", **e} for e in actual.get("env", [])]
+            mounts = [{"readOnly": False, **mount} for mount in actual.get("volumeMounts", [])]
+            expected_mounts = [{"readOnly": False, **mount} for mount in want["volumeMounts"]]
+            if env != want["env"] or mounts != expected_mounts:
                 return False
         return True
 
