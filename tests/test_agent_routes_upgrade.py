@@ -12,7 +12,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 
-@pytest.mark.parametrize("base", [44, 45, 46])
+@pytest.mark.parametrize("base", [44, 45, 46, 47])
 def test_agent_and_receipt_survive_route_upgrade(postgres, base):
     name = "route_upgrade_" + uuid4().hex[:12]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -60,7 +60,7 @@ def test_agent_and_receipt_survive_route_upgrade(postgres, base):
             )
             receipts = c.execute("SELECT to_jsonb(i) FROM control.admin_commands i").fetchall()
         reporting_before = {}
-        if base == 46:
+        if base >= 46:
             with psycopg.connect(dsn) as c:
                 for source in (
                     "local-spool",
@@ -134,7 +134,7 @@ def test_agent_and_receipt_survive_route_upgrade(postgres, base):
                     ).fetchall()
                     == rows
                 )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 47
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 48
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

@@ -54,6 +54,19 @@ class UserTrainingEvidence:
             (agent["id"], command["attempt_id"]),
         ).fetchone()
         require(grant and grant["payload"]["user_workload"]["route"] == route)
+        checkpoint = grant["payload"]["user_workload"]["spec"]["checkpoint"]
+        storage = group.get("checkpoint_storage")
+        if checkpoint["mode"] == "sdk-v1":
+            require(
+                route.get("checkpoint_profile") == "user-checkpoint-v1"
+                and storage
+                and [r["rank"] for r in storage] == [0, 1]
+                and all(r["storage_id"] == checkpoint["storage_id"] for r in storage)
+            )
+        else:
+            require(storage is None)
+        if old:
+            require(old["body"].get("checkpoint_storage") == storage)
         merged = copy.deepcopy(group)
         if old:
             previous = old["body"]

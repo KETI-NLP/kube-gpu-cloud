@@ -1,0 +1,212 @@
+{
+  "version": "0.80",
+  "base_commit": "0bff8cd",
+  "recorded_at": "2026-09-20T15:32:24.065681+00:00",
+  "status": "completed-local",
+  "product_complete": false,
+  "scope": "UW-TRAIN-CP-1/2: opaque user rank checkpoint SDK, immutable authenticated commit/barrier, API/Python/CLI lineage, remaining time and independent current quota/Credit admission",
+  "capability": {
+    "nodes": 2,
+    "max_allocated_seconds": 60,
+    "checkpoint_profile": "user-checkpoint-v1",
+    "required_report_profile": "user-training-report-v1",
+    "artifacts_per_node_rank": 1,
+    "artifact_max_bytes": 67108864,
+    "checkpoints_per_attempt": 1,
+    "children_per_source": 1,
+    "eligible_source": "Finished/Succeeded/ReleaseVerified with nonprovisional remaining time >=1000ms",
+    "artifact_bytes_read_by_server": false,
+    "verification": "authenticated-sdk-receipts",
+    "restore_creates_intent_only": true,
+    "explicit_start_required": true
+  },
+  "verification": {
+    "tests": {
+      "related_unique_final_passed": 524,
+      "new_tests": 54,
+      "all_suite_collected_only": 3323,
+      "full_suite_run": false,
+      "remote_ci_run": false,
+      "main_regression_passed": 511,
+      "additional_unique": {
+        "SDK strict UUID cases added after main collection": 3,
+        "new checkpoint authority/storage guards": 8,
+        "real allocation budget floor boundaries": 2
+      },
+      "initial_failures_corrected": [
+        "policy fixture placed storage_grants outside policy and omitted new revision; fixed and passed",
+        "storage compiler guard used a journal helper with wrong signature; replaced with read-only SQLite lookup and passed"
+      ],
+      "coverage": [
+        "real local file publication/fsync and opaque bytes restore; no deserialize",
+        "path traversal/symlink/hardlink/FIFO/directory replacement/size/hash/marker rejection",
+        "idempotent immutable save and bounded duplicate receipts; conflicting receipts refused",
+        "SDK-report/Pod/producer/rank/storage identity and same-phase compatibility barrier",
+        "successful all-rank release required; running/failed/missing/unreported/mixed source refused",
+        "UID-checked retained Pod logs and PVC dependencies; log loss/truncation/changed config refused",
+        "durable intent and commit then lost ACK replay without retained source Pods",
+        "concurrent restore yields exactly one child; repeat same key returns same receipt",
+        "separate child admission, new attempt and Credit hold; parent/child final settlement",
+        "policy change, quota full, Credit exhausted and revoked owner do not create partial execution",
+        "actual recorded parent union time leaves <1s => reject, 1.5s => floor1s",
+        "API/Python client/CLI journey via local HTTP subprocess",
+        "append-only metadata/lineage/storage pins and populated schema044/045/046/047 upgrade preservation",
+        "existing compiler/training/references/reporting/ETA/CPU/admission/legacy checkpoints regression"
+      ],
+      "environment": "new temporary PostgreSQL, TestClient and separate loopback HTTP/CLI, injected Kubernetes API/logs, local temporary filesystem; no live Kubernetes/GPU/CSI"
+    },
+    "static": {
+      "ruff": "pass",
+      "format_files": 511,
+      "mypy_sources": 326,
+      "openapi": "current",
+      "design": {
+        "requirement_rows": 268,
+        "handoff_hashes": 11,
+        "local_links": 1912,
+        "fences": "balanced"
+      }
+    },
+    "artifacts": {
+      "wheels": {
+        "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+          "sha256": "d342357716cbec29d66b8cc89bbdcd0b472c80fe01f31239c70133d68a35bbd5",
+          "source_data_files": 56
+        },
+        "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+          "sha256": "a1a69f20f23546020c256131426d691fd7caf3e238da37d01f037103ee8790f1",
+          "source_data_files": 13
+        },
+        "gpu_platform_client-0.1.0-py3-none-any.whl": {
+          "sha256": "4d9dfc39a4022598218ede7fd5b101a5231d228e8d8301d2766260141a647cf2",
+          "source_data_files": 6
+        },
+        "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+          "sha256": "cb903db3384ca8bbc544ef493e17597648236a92dcaf47616e4f5010ef749ba0",
+          "source_data_files": 16
+        },
+        "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+          "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+          "source_data_files": 29
+        },
+        "gpu_platform_server-0.1.0-py3-none-any.whl": {
+          "sha256": "72f7039a9c73e0a3e0378fb0078c35641f62da28b4f645e87becd3c9b8e851f2",
+          "source_data_files": 257
+        },
+        "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+          "sha256": "7976a74a2036aa144cb4bab3dee670bec122f9f931612c8ca2385fa8a9f7ee59",
+          "source_data_files": 8
+        }
+      },
+      "old_migrations_unchanged": 47,
+      "frozen_files_unchanged": 45,
+      "registry_packages_unchanged": 48
+    },
+    "databases": {
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "historical_databases": 26,
+      "starts_or_migrations": 0
+    },
+    "raw_logs": {
+      ".local/workloads-v080/budget-final.log": {
+        "sha256": "142421601ae0e2d8902a4cd82894bbc874d2dee647838a4a9d206d5c50ef5426"
+      },
+      ".local/workloads-v080/build.log": {
+        "sha256": "7a71bf224146bb9f1f78f056f4bcf34cbcb3fc211e43ff91add36cd528e747a6"
+      },
+      ".local/workloads-v080/collection.log": {
+        "sha256": "67e359d3074a493b16c60344b369bbb5aa1c548d27870e7a5f2f80ff2d817345"
+      },
+      ".local/workloads-v080/design.log": {
+        "sha256": "188df57b2a72b371d63a809e841ce346d179f00146eb2fa1dfb44bd1ed5a4fe0"
+      },
+      ".local/workloads-v080/format.log": {
+        "sha256": "295d3c321e8910e248840498db4b2990f6993aeed430f930aa13837d2585c3c0"
+      },
+      ".local/workloads-v080/guard-final.log": {
+        "sha256": "a77ed5ebbeb462089767e52b49729ab8b919757f1adc3cd51492ff1226ee352f"
+      },
+      ".local/workloads-v080/guards.log": {
+        "sha256": "ba278d035a21034a4f7b031856f9ee5f11b11efa4c67f9e11dfdddf3a4d9645b"
+      },
+      ".local/workloads-v080/integration-final.log": {
+        "sha256": "803c4c236419c8e26be5abac445d44b36afdc7677be0bc0953fcafdaef9a95e8"
+      },
+      ".local/workloads-v080/integration-first.log": {
+        "sha256": "b5b2c892855c688012917a6aa08b3f0fd8ee07c703b65afc12ed8b9beb8f3bfb"
+      },
+      ".local/workloads-v080/lint.log": {
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      ".local/workloads-v080/mypy.log": {
+        "sha256": "1af86d1f0066ff830acbdc107524ed419309c7fa6dbe758b2993e61422f5d385"
+      },
+      ".local/workloads-v080/new-collection.log": {
+        "sha256": "864b2656115fd32f9b868273b0db701fd2b6e3f1372e226e253fb69699685665"
+      },
+      ".local/workloads-v080/openapi.log": {
+        "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+      },
+      ".local/workloads-v080/regression-collection.log": {
+        "sha256": "06df4a85677b063555fc9fb7427e012ccc002ead0f4ad163407f290eff77ec18"
+      },
+      ".local/workloads-v080/regression.log": {
+        "sha256": "fb99704bd4c4d2be419bbe132d2da0d6facea558567d4e345843e9a663435032"
+      },
+      ".local/workloads-v080/sdk.log": {
+        "sha256": "23919d08200988a5b24fd189f70f06b92d2fa683efa1bad51761afd74205af55"
+      }
+    }
+  },
+  "environment": {
+    "cluster_requests": 0,
+    "cluster_mutations": 0,
+    "gpu_or_torchrun_runs": 0,
+    "csi_mount_tests": 0,
+    "historical_databases_started_or_migrated": 0,
+    "last_cluster_observation": "v0.75; workstation1 disk and Longhorn current health not reverified"
+  },
+  "next": [
+    "UW-TRAIN-LIVE-PREP: inspect current allowed node/storage scope and prepare reproducible CPU/GPU acceptance documents/specs",
+    "UW-TRAIN-LIVE: actual CPU torchrun/gloo then GPU training/reporting/checkpoint restore, numeric user results, failure/cancel/timeout and accounting evidence",
+    "retention/GC, larger/periodic checkpoints, cooperative preemption/failure restore and long-running capability",
+    "user LWS inference, independent observation/fence, OIDC/HA and operations acceptance"
+  ],
+  "limitations": [
+    "bounded experimental two-node60second capability, one opaque64MiB artifact per node rank per attempt",
+    "central Restorable denotes authenticated consistent SDK receipts plus execution evidence, not independent artifact bytes verification or numeric correctness",
+    "SDK restore rehashes actual files but caller owns serialization, local rank aggregation and honoring failure",
+    "explicit child intent and subsequent start, original owner/agent/config/storage/spec fixed except reduced time; one child even after cancellation",
+    "only successful released source eligible; no timeout/failure/preemption automatic restore",
+    "collector does not gate cleanup; retain source until durable receipt; stdout before durable intent can be lost",
+    "immutable metadata, artifacts and collector intents have no automatic TTL/GC in this batch",
+    "real CSI fsync/restart durability and actual GPU/torchrun acceptance remain unverified"
+  ]
+}

@@ -77,7 +77,15 @@ def compile_workload(spec, policy, binding, *, now=None):
             "LauncherEnvironmentReserved",
         )
     require(
-        s.checkpoint.mode == "none"
+        (
+            s.checkpoint.mode == "none"
+            and b.checkpoint_profile is None
+            and b.checkpoint_restore is None
+            or s.checkpoint.mode == "sdk-v1"
+            and b.checkpoint_profile == "user-checkpoint-v1"
+            and s.adapter == "torchrun-v1"
+            and s.resources.nodes == 2
+        )
         and (
             (s.reporting.mode == "none" and b.report_profile is None)
             or (
@@ -289,6 +297,10 @@ def compile_workload(spec, policy, binding, *, now=None):
                     },
                 ]
             )
+        if b.checkpoint_profile:
+            from gpu_platform_agent.user_checkpoints import checkpoint_environment
+
+            env.extend(checkpoint_environment(s, b, node.rank))
         argv = list(s.argv)
         if b.queue:
             argv = [
@@ -413,7 +425,12 @@ def compile_workload(spec, policy, binding, *, now=None):
         "revision_sha256": b.revision_sha256,
         "compiled_at": now.isoformat(),
         "binding": b.model_dump(
-            mode="json", exclude={"report_profile"} if b.report_profile is None else set()
+            mode="json",
+            exclude={
+                k
+                for k in ("report_profile", "checkpoint_profile", "checkpoint_restore")
+                if getattr(b, k) is None
+            },
         ),
         "objects": objects,
         "execution_enabled": False,

@@ -8,7 +8,7 @@ from pydantic import AwareDatetime, Field, model_validator
 from gpu_platform_contracts.agent_routes import AgentRoute
 from gpu_platform_contracts.planning import DraftError
 from gpu_platform_contracts.user_training import require_training_execution
-from gpu_platform_contracts.workload_bindings import Digest, NodeBinding, ObjectRef
+from gpu_platform_contracts.workload_bindings import Digest, NodeBinding, ObjectRef, StorageBinding
 from gpu_platform_contracts.workloads import Contract, SecretGrant, StorageGrant
 
 
@@ -28,6 +28,7 @@ class TrainingAgentRoute(Contract):
     max_cpu_millicores_per_node: int = Field(strict=True, ge=1, le=32000, default=32000)
     max_memory_bytes_per_node: int = Field(strict=True, ge=1, le=137438953472, default=137438953472)
 
+    checkpoint_profile: Literal["user-checkpoint-v1"] | None = None
     report_profile: Literal["user-training-report-v1"] | None = None
 
     storage_grants: tuple[StorageGrant, ...] | None = Field(default=None, max_length=256)
@@ -41,6 +42,7 @@ class TrainingAgentRoute(Contract):
             or len({n.uid for n in self.nodes}) != 2
             or (self.gpu_class is None) != (self.gpu_resource is None)
             or (self.gpu_class is None and self.max_gpu_per_node != 0)
+            or (self.checkpoint_profile is not None and self.report_profile is None)
         ):
             raise ValueError("distinct ordered ranks and matching GPU capability required")
         if len({g.storage_id for g in self.storage_grants or ()}) != len(
@@ -58,7 +60,8 @@ class TrainingAgentRoute(Contract):
         secrets = {g.secret_id: g for g in self.secret_grants or ()}
         r = spec.resources
         return (
-            (spec.reporting.mode == "none" or self.report_profile == "user-training-report-v1")
+            (spec.checkpoint.mode == "none" or self.checkpoint_profile == "user-checkpoint-v1")
+            and (spec.reporting.mode == "none" or self.report_profile == "user-training-report-v1")
             and self.pool_id == r.pool_id
             and self.valid_until > now
             and {n.architecture for n in self.nodes} <= {i.architecture for i in spec.images}
@@ -92,6 +95,9 @@ class TrainingRankReference(Contract):
 
 
 class TrainingGroupReference(Contract):
+    checkpoint_storage: tuple[StorageBinding, ...] | None = Field(
+        default=None, min_length=2, max_length=2
+    )
     contract: Literal["user-training-group-v1"]
     attempt_id: UUID
     namespace_uid: UUID

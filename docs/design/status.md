@@ -1,3 +1,21 @@
+# v0.80 현재 상태 — 사용자 checkpoint·복원
+
+2026-09-21 KST, 기반 `0bff8cd`, branch main. 먼저 [checkpoint 계약](user-checkpoints.md) → [검증 JSON](../evidence/user-checkpoints-2026-09-21.json) → [보고 계약](user-training-reporting.md)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+v0.80: **[사용자 checkpoint·명시 복원](user-checkpoints.md)을 SDK/agent/API/Python/CLI에 연결했다.** 양 rank manifest·진척·종료 증거를 결합하고, 새 자식 작업에 남은 시간·현재 정책·quota/Credit을 다시 적용한다. 중앙은 artifact bytes를 직접 읽지 않으며 복원 SDK가 재검증한다. 실제 CSI·torchrun/GPU 수용은 남는다. [검증 JSON](../evidence/user-checkpoints-2026-09-21.json)과 [현재 상태](status.md)를 따른다.
+
+정확히2노드·최대60초 capability, attempt당 rank별 opaque 파일 하나≤64MiB다. 원본이 성공 종료·전체 반환된 경우만 explicit restore가 가능하며, source당 자식 의향 하나를 만들고 기존 start로 별도 admission한다. 선점·자동 재시도·실패/timeout checkpoint 재개는 아직 지원하지 않는다. 사용자 데이터가 실제로 읽히는지는 복원 SDK에서 검증하며 실제 CSI 내구성 시험과 구분한다.
+
+관련 고유**524개** 시험의 최종 결과가 통과했다(신규54개: checkpoint53개+schema047 업그레이드1개). 기본 회귀511개와 후속 경계 시험을 포함하며, 두 신규 시험 fixture 오류는 수정·재검증했다. Ruff/format511파일·clean mypy326소스·7wheel385자료·OpenAPI/설계 검사 통과. 전체3,323개는 수집만 했고 전체 suite/원격 CI·실제 GPU 수용은 아니다. 세부 결과·한계·raw log hash는 검증 JSON을 따른다.
+
+새 migration048은 새 `/tmp/gputest-*` 시험 DB에만 적용했다. 기존 migration001..047·동결45자료·uv.lock은 보존한다. 과거26개 DB 시작/migrate0, 실제 클러스터 접속/변경·GPU/torchrun·CSI mount0이다. workstation1/Longhorn은 v0.75 이후 재관측하지 않아 현재 건강은 미확인이다.
+
+다음 큰 묶음은 **UW-TRAIN-LIVE-PREP/LIVE**다. 현재 node/storage·승인 범위를 다시 확인하고 사용자 모델의 실제 CPU torchrun/gloo→GPU 학습·SDK 보고·checkpoint 복원을 검증한다. 파일 내구성·수치적 복원 결과·양 rank 실제 사용량/반환·Credit을 함께 확인한다. 보존/GC·주기 checkpoint·실패 복원·자동 선점·장기 실행은 후속 설계/구현이다. 사용자 LWS 추론·독립 측정/fence·OIDC/HA·운영 수용도 전체 계획에 남는다.
+
+아래는 이전 버전 당시의 이력이다.
+
+---
+
 # v0.79 현재 상태 — 사용자 SDK·수집·ETA
 
 2026-09-21 KST, 기반 `b0e3e73`, branch main. 먼저 [보고 계약](user-training-reporting.md) → [검증 JSON](../evidence/user-training-reporting-2026-09-21.json) → [checkpoint 후속 계약](user-training-reporting-plan.md)을 읽는다. 최신 commit은 `git log -1`로 확인한다.

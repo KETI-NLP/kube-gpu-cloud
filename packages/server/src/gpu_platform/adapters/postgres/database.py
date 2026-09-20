@@ -40,6 +40,7 @@ from gpu_platform.adapters.postgres.serving_backends import ServingBackends
 from gpu_platform.adapters.postgres.serving_groups import ServingGroups
 from gpu_platform.adapters.postgres.serving_invocations import ServingInvocations
 from gpu_platform.adapters.postgres.serving_metering import ServingMetering
+from gpu_platform.adapters.postgres.user_checkpoints import UserCheckpoints
 from gpu_platform.adapters.postgres.user_workloads import UserWorkloads
 from gpu_platform.domain.models import Problem
 from gpu_platform.modules.observations.ports import ObservationArchiveStore
@@ -122,6 +123,7 @@ class PgUnitOfWork:
         self.recovery = Recovery(self.conn)
         self.reports = Reports(self.conn)
         self.checkpoints = Checkpoints(self.conn)
+        self.user_checkpoints = UserCheckpoints(self.conn)
         self.observations = Observations(self.conn, self.archive_store)
         self.observation_archive = ObservationArchive(self.conn, self.archive_store)
         self.observation_review = ObservationReview(self.conn, self.archive_store)

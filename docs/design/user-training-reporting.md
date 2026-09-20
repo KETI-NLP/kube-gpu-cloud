@@ -1,5 +1,7 @@
 # 사용자 학습 SDK·수집·ETA 계약 — v0.79
 
+v0.80 갱신: 사용자 CP-1/2의 로컬 구현과 정확한 제한은 [checkpoint 계약](user-checkpoints.md)을 따른다. 아래 checkpoint=none/후속 문구는 해당 버전 당시 상태다. 실제 CSI/GPU 수용은 남는다.
+
 2026-09-20~21 KST. UW-TRAIN-REPORT-1/2의 로컬 구현이다. 실제 torchrun/CSI/GPU 수용과 사용자 checkpoint/restore는 후속이다. [진행 상태](status.md), [후속 설계](user-training-reporting-plan.md)를 함께 읽는다.
 
 ## 선택과 실행 신원

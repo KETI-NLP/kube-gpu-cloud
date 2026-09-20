@@ -452,6 +452,17 @@ class Client:
             "GET", "/api/v1/accounting/reconciliation", params={"project_id": project}
         )
 
+    def user_checkpoints(self, identity):
+        return self.request("GET", f"/api/v1/user-workloads/{identity}/checkpoints")
+
+    def restore_user_workload(self, identity, revision, reason, key):
+        return self.request(
+            "POST",
+            f"/api/v1/user-workloads/{identity}:restore",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def user_workload_progress(self, identity):
         return self.request("GET", f"/api/v1/user-workloads/{identity}/progress")
 

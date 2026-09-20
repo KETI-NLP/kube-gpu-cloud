@@ -65,6 +65,7 @@ class UserTrainingJobs(CpuJobs):
                 or [n.model_dump(mode="json") for n in route.nodes] != cfg["ranks"]
                 or route.gpu_class != cfg["gpu_class"]
                 or route.report_profile != cfg.values.get("report_profile")
+                or route.checkpoint_profile != cfg.values.get("checkpoint_profile")
                 or route.gpu_resource != cfg["gpu_resource"]
                 or route.valid_until < datetime.fromisoformat(grant["start_before"])
             ):
@@ -77,12 +78,26 @@ class UserTrainingJobs(CpuJobs):
                 or spec.resources.gpu_class != cfg["gpu_class"]
             ):
                 raise ProtocolError("user training authorization/configuration mismatch")
+            if context.get("checkpoint_restore") and context["checkpoint_restore"].get(
+                "configuration_sha256"
+            ) != digest(cfg.values):
+                raise ProtocolError("checkpoint restore configuration mismatch")
             issued = datetime.fromtimestamp(now / 1000, UTC)
             binding = {
                 "contract": "user-workload-binding-v1",
                 **(
                     {"report_profile": route.report_profile}
                     if spec.reporting.mode == "sdk-v1"
+                    else {}
+                ),
+                **(
+                    {"checkpoint_profile": route.checkpoint_profile}
+                    if spec.checkpoint.mode == "sdk-v1"
+                    else {}
+                ),
+                **(
+                    {"checkpoint_restore": context["checkpoint_restore"]}
+                    if context.get("checkpoint_restore")
                     else {}
                 ),
                 "revision_sha256": plan_workload(spec)["revision_sha256"],
@@ -150,6 +165,17 @@ class UserTrainingJobs(CpuJobs):
             # before any shared object or Job creation intent existed.
             ranks = [{"pod_uids": [], "release_verified": True} for _ in range(2)]
         return {
+            **(
+                {
+                    "checkpoint_storage": [
+                        r
+                        for r in state["binding"]["storage"]
+                        if r["storage_id"] == state["user_spec"]["checkpoint"]["storage_id"]
+                    ]
+                }
+                if state["binding"].get("checkpoint_profile")
+                else {}
+            ),
             "contract": "user-training-group-v1",
             "attempt_id": state["binding"]["attempt_id"],
             "revision_sha256": state["binding"]["revision_sha256"],

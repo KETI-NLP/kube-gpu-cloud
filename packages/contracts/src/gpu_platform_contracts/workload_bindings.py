@@ -69,6 +69,8 @@ class WorkloadBinding(Contract):
         ]
         | None
     ) = None
+    checkpoint_profile: Literal["user-checkpoint-v1"] | None = None
+    checkpoint_restore: dict | None = None
     report_profile: Literal["user-training-report-v1"] | None = None
     run_as_user: int = Field(strict=True, ge=1, le=2**31 - 1, default=65532)
     run_as_group: int = Field(strict=True, ge=1, le=2**31 - 1, default=65532)

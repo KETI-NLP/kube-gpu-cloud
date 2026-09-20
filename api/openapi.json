@@ -1728,6 +1728,31 @@
         "title": "CheckpointExecution",
         "type": "object"
       },
+      "CheckpointLineage": {
+        "properties": {
+          "parent_submission_id": {
+            "format": "uuid",
+            "title": "Parent Submission Id",
+            "type": "string"
+          },
+          "remaining_ms": {
+            "title": "Remaining Ms",
+            "type": "integer"
+          },
+          "source_attempt_id": {
+            "format": "uuid",
+            "title": "Source Attempt Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "parent_submission_id",
+          "source_attempt_id",
+          "remaining_ms"
+        ],
+        "title": "CheckpointLineage",
+        "type": "object"
+      },
       "CheckpointManifest": {
         "additionalProperties": false,
         "properties": {
@@ -10573,6 +10598,47 @@
         "title": "Shard",
         "type": "object"
       },
+      "StorageBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "access_mode": {
+            "enum": [
+              "ReadWriteOnce",
+              "ReadWriteOncePod",
+              "ReadOnlyMany",
+              "ReadWriteMany"
+            ],
+            "title": "Access Mode",
+            "type": "string"
+          },
+          "claim": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "rank": {
+            "maximum": 1023.0,
+            "minimum": 0.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "storage_id": {
+            "format": "uuid",
+            "title": "Storage Id",
+            "type": "string"
+          },
+          "volume": {
+            "$ref": "#/components/schemas/ObjectRef"
+          }
+        },
+        "required": [
+          "storage_id",
+          "rank",
+          "claim",
+          "volume",
+          "access_mode"
+        ],
+        "title": "StorageBinding",
+        "type": "object"
+      },
       "StorageGrant": {
         "additionalProperties": false,
         "properties": {
@@ -10786,6 +10852,18 @@
       "TrainingAgentRoute": {
         "additionalProperties": false,
         "properties": {
+          "checkpoint_profile": {
+            "anyOf": [
+              {
+                "const": "user-checkpoint-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Profile"
+          },
           "configuration_sha256": {
             "pattern": "^[a-f0-9]{64}$",
             "title": "Configuration Sha256",
@@ -10943,6 +11021,22 @@
             "format": "uuid",
             "title": "Attempt Id",
             "type": "string"
+          },
+          "checkpoint_storage": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StorageBinding"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Storage"
           },
           "compiled_sha256": {
             "pattern": "^[a-f0-9]{64}$",
@@ -11214,6 +11308,128 @@
         "title": "UserCancel",
         "type": "object"
       },
+      "UserCheckpointCommit": {
+        "additionalProperties": false,
+        "properties": {
+          "manifest": {
+            "additionalProperties": true,
+            "title": "Manifest",
+            "type": "object"
+          }
+        },
+        "required": [
+          "manifest"
+        ],
+        "title": "UserCheckpointCommit",
+        "type": "object"
+      },
+      "UserCheckpointReceipt": {
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "manifest_sha256": {
+            "title": "Manifest Sha256",
+            "type": "string"
+          },
+          "rank": {
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Rank",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "Preparing",
+              "Restorable"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "rank",
+          "manifest_sha256",
+          "state"
+        ],
+        "title": "UserCheckpointReceipt",
+        "type": "object"
+      },
+      "UserCheckpointView": {
+        "properties": {
+          "artifact_bytes_read_by_server": {
+            "const": false,
+            "title": "Artifact Bytes Read By Server",
+            "type": "boolean"
+          },
+          "manifest_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manifest Sha256"
+          },
+          "manifests": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Manifests",
+            "type": "array"
+          },
+          "restored_from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckpointLineage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "NotEnabled",
+              "Requested",
+              "Preparing",
+              "Unverified",
+              "Restorable"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "submission_id": {
+            "format": "uuid",
+            "title": "Submission Id",
+            "type": "string"
+          },
+          "verification": {
+            "const": "authenticated-sdk-receipts",
+            "title": "Verification",
+            "type": "string"
+          }
+        },
+        "required": [
+          "submission_id",
+          "state",
+          "manifests",
+          "manifest_sha256",
+          "restored_from",
+          "verification",
+          "artifact_bytes_read_by_server"
+        ],
+        "title": "UserCheckpointView",
+        "type": "object"
+      },
       "UserPolicyUpdate": {
         "additionalProperties": false,
         "properties": {
@@ -11314,6 +11530,58 @@
           "expires_at"
         ],
         "title": "UserReservationView",
+        "type": "object"
+      },
+      "UserRestore": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "UserRestore",
+        "type": "object"
+      },
+      "UserRestoreView": {
+        "properties": {
+          "execution_started": {
+            "const": false,
+            "title": "Execution Started",
+            "type": "boolean"
+          },
+          "parent_submission_id": {
+            "format": "uuid",
+            "title": "Parent Submission Id",
+            "type": "string"
+          },
+          "remaining_ms": {
+            "title": "Remaining Ms",
+            "type": "integer"
+          },
+          "source_attempt_id": {
+            "format": "uuid",
+            "title": "Source Attempt Id",
+            "type": "string"
+          },
+          "submission": {
+            "$ref": "#/components/schemas/UserSubmissionView"
+          }
+        },
+        "required": [
+          "parent_submission_id",
+          "source_attempt_id",
+          "remaining_ms",
+          "submission",
+          "execution_started"
+        ],
+        "title": "UserRestoreView",
         "type": "object"
       },
       "UserRevisionView": {
@@ -13249,6 +13517,82 @@
           }
         },
         "summary": "Retire Unregistered"
+      }
+    },
+    "/api/v1/agents/{agent_id}/user-checkpoints/{attempt}:commit": {
+      "post": {
+        "operationId": "commit_api_v1_agents__agent_id__user_checkpoints__attempt__commit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Agent Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "attempt",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Attempt",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCheckpointCommit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCheckpointReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commit"
       }
     },
     "/api/v1/audit": {
@@ -23175,6 +23519,62 @@
         "summary": "Get"
       }
     },
+    "/api/v1/user-workloads/{identity}/checkpoints": {
+      "get": {
+        "operationId": "read_api_v1_user_workloads__identity__checkpoints_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCheckpointView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read"
+      }
+    },
     "/api/v1/user-workloads/{identity}/progress": {
       "get": {
         "operationId": "user_latest_api_v1_user_workloads__identity__progress_get",
@@ -23525,6 +23925,104 @@
           }
         },
         "summary": "Reserve"
+      }
+    },
+    "/api/v1/user-workloads/{identity}:restore": {
+      "post": {
+        "operationId": "restore_api_v1_user_workloads__identity__restore_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserRestore"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRestoreView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Restore"
       }
     },
     "/api/v1/user-workloads/{identity}:start": {

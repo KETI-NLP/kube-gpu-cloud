@@ -55,6 +55,7 @@ from gpu_platform.transport.serving_backends import register_serving_backends
 from gpu_platform.transport.serving_invocations import register_serving_invocations
 from gpu_platform.transport.serving_metering import register_serving_metering
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
+from gpu_platform.transport.user_checkpoints import register_user_checkpoints
 from gpu_platform.transport.user_workloads import register_user_workloads, validate_user_json
 
 CAPABILITIES = {
@@ -479,6 +480,7 @@ def create_app(
     register_observation_review(app, service, run, token, key)
     register_reports(app, service, run, token)
     register_checkpoints(app, service, run, token, key)
+    register_user_checkpoints(app, service, run, token, key)
     register_recovery(app, service, run, token, key)
     register_administration(app, service, run, token, key, encode_cursor, decode_cursor)
     register_investigations(app, service, run, token, key)

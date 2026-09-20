@@ -35,6 +35,11 @@ def build_route(values, valid_until, now=None):
                 if cfg.values.get("report_profile")
                 else {}
             ),
+            **(
+                {"checkpoint_profile": cfg["checkpoint_profile"]}
+                if cfg.values.get("checkpoint_profile")
+                else {}
+            ),
             "nodes": cfg["ranks"],
             "max_gpu_per_node": 4 if cfg["gpu_class"] else 0,
             "configuration_sha256": digest(cfg.values),

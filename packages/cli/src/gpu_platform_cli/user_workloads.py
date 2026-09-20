@@ -21,6 +21,22 @@ def register_user_workloads(app, connection, emit):
         with connection(ctx) as client:
             emit(client.user_workload(identity))
 
+    @group.command("checkpoints")
+    def checkpoints(ctx: typer.Context, identity: str):
+        with connection(ctx) as client:
+            emit(client.user_checkpoints(identity))
+
+    @group.command("restore")
+    def restore(
+        ctx: typer.Context,
+        identity: str,
+        revision: Annotated[int, typer.Option()],
+        reason: Annotated[str, typer.Option()],
+        key: Annotated[str, typer.Option()],
+    ):
+        with connection(ctx) as client:
+            emit(client.restore_user_workload(identity, revision, reason, key))
+
     @group.command("progress")
     def progress(ctx: typer.Context, identity: str):
         with connection(ctx) as client:

@@ -18,6 +18,11 @@ class UserTrainingConfig(CpuConfig):
             UserTrainingReferences.model_validate(values.get("references", {}))
             if values.get("report_profile") not in (None, "user-training-report-v1"):
                 raise ValueError()
+            if values.get("checkpoint_profile") not in (None, "user-checkpoint-v1") or (
+                values.get("checkpoint_profile")
+                and values.get("report_profile") != "user-training-report-v1"
+            ):
+                raise ValueError()
             ranks = [NodeBinding.model_validate(r) for r in values["ranks"]]
             ObjectRef.model_validate(values["queue"])
             if (
@@ -41,6 +46,7 @@ class UserTrainingConfig(CpuConfig):
                     "gpu_resource",
                     "references",
                     "report_profile",
+                    "checkpoint_profile",
                 }
             }
             self.rank_configs = [

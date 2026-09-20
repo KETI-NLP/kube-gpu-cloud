@@ -1,5 +1,9 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.80: **[사용자 checkpoint·명시 복원](user-checkpoints.md)을 SDK/agent/API/Python/CLI에 연결했다.** 양 rank manifest·진척·종료 증거를 결합하고, 새 자식 작업에 남은 시간·현재 정책·quota/Credit을 다시 적용한다. 중앙은 artifact bytes를 직접 읽지 않으며 복원 SDK가 재검증한다. 실제 CSI·torchrun/GPU 수용은 남는다. [검증 JSON](../evidence/user-checkpoints-2026-09-21.json)과 [현재 상태](status.md)를 따른다.
+
+아래 버전 설명은 당시 이력이다.
+
 v0.79: **[사용자 학습 SDK·collector·ETA](user-training-reporting.md)를 API/Python/CLI에 연결했다.** 명시적 reporting route, rank 신원 고정, 내구 ACK·종료 watermark·만료/보존을 지원하며 보고는 quota/Credit/실행 기한을 바꾸지 않는다. 실제 torchrun/CSI/GPU와 checkpoint/restore는 후속이다. [검증 JSON](../evidence/user-training-reporting-2026-09-21.json)과 [현재 상태](status.md)를 따른다.
 
 v0.78: **[사용자 학습의 rank별 저장소·Secret](user-training-references.md)을 API/CLI·route 선택·실행·취소·회계에 연결했다.** 공유 mode와 양 rank 권한·UID를 검증하고 참조/출력은 삭제하지 않는다. 초기 실패의 양 rank 미실행 반환도 보완했다. SDK/checkpoint는 [후속 계약](user-training-reporting-plan.md)이며 legacy 보고 우회 등록을 차단한다. 실제 CSI/GPU 수용은 남는다. [검증 JSON](../evidence/user-training-references-2026-09-20.json)을 따른다.
@@ -591,3 +595,14 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-29·31·34·45 / AT-07·17 / UW-TRAIN-REPORT-1/2 | [보고 계약](user-training-reporting.md), [두 rank 신원·ACK·API 시험](../../tests/test_user_training_reporting.py), [실제 HTTP CLI](../../tests/test_user_training_cli.py) | 실제 사용자 이미지/torchrun·GPU SDK hook과 운영 ETA 오차 측정 |
 | FR-26·30·32 / AT-08·17·51 | [중복/만료/철회/GC·ACK 유실 복구](../../tests/test_user_reporting_lifecycle.py), [untrusted stdout 경계](../../tests/test_user_reporting_wire.py), [이전 DB 보고/영수증 보존](../../tests/test_agent_routes_upgrade.py) | mandatory 보고·network partition·장기/대량 보고·운영 보존 |
 | FR-24·25·35 / UW-TRAIN-CP-1/2 | [checkpoint 후속 계약](user-training-reporting-plan.md) | 사용자 artifact/양 rank commit·명시 restore·잔여시간/Credit·실제 CSI 수용 |
+
+
+## v0.80 — 사용자 checkpoint·복원
+
+| 요구사항/티켓 | 구현 증거 | 미완료 경계 |
+|---|---|---|
+| FR-24·35 / UW-TRAIN-CP-1 | `user_checkpoint.py`, 전용 collector, migration048, `test_user_checkpoint_sdk.py`, `test_user_checkpoints.py` | 실제 CSI 내구성·독립 storage 측정 |
+| FR-14·15·24 / UW-TRAIN-CP-2 | 명시 restore/API/client/CLI, 부모 시간 내림·단일 계보, current policy와 quota/Credit 재심사 | 실제 GPU 모델/optimizer/RNG 복원 결과 |
+| FR-25 / AT-05·08 | 성공·전체 반환만 허용하고 실패/불명은 거절 | 선점/timeout 저장·자동 재개는 미구현 |
+
+[상세 계약](user-checkpoints.md)과 [검증 JSON](../evidence/user-checkpoints-2026-09-21.json)을 따른다. 기존 요구사항268행의 전체 완료를 뜻하지 않는다.
