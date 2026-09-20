@@ -583,6 +583,8 @@ def test_configuration_rejects_ambiguous_or_unsupported_scope(training, resource
         values["ranks"].reverse()
     elif resource == "extra-rank":
         values["ranks"].append(copy.deepcopy(values["ranks"][0]))
+    elif resource == "references":
+        values[resource] = {"unapproved": True}
     elif resource == "bad-gpu-resource":
         values["gpu_resource"] = "other.invalid/gpu"
     else:

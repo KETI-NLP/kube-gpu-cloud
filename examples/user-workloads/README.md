@@ -1,5 +1,7 @@
 # 사용자 작업 검증 예제
 
+v0.78: [training-references.json](training-references.json)은 운영자 config의 `references` 예제이며 **이름·UID·resource_version은 가상 값**이다. 인증된 실제 관측으로 교체하고 [실행 계약](../../docs/design/user-training-references.md)을 따른다. 사용자 training.json의600초/sdk-v1은 일반 설계 예제이고 현재 실행 capability는60초 이하·reporting=none/checkpoint=none이다.
+
 [cpu-references.json](cpu-references.json)은 v0.74 전용 CPU agent의 운영자 `references` 설정 예제다. 실제 클러스터 UID/버전으로 검증·승인해 구성해야 하며 사용자 WorkloadSpec에 넣는 값이 아니다. [바인딩·권한·수용 한계](../../docs/design/user-cpu-references.md)를 따른다.
 
 제품 코드 수정 없이 사용자가 코드·모델·명령을 바꾸는 오프라인 예제다. image digest, 프로젝트/pool/storage/Secret UUID와 policy는 **실제 클러스터 자원이 아닌 fixture**다. policy의 2030년 만료는 재현용이며 운영 승인이 아니다. 이미지 다운로드나 작업 실행은 하지 않는다.

@@ -35,6 +35,10 @@ class Reports:
         return self.retirement(agent, producer["id"], body)
 
     def register(self, agent, values, *, expired_only=False):
+        if agent["runtime"] == "kubernetes-user-training-experimental":
+            raise Problem(
+                "UnsupportedReportProfile", 422, "사용자 학습 전용 보고 capability가 필요합니다."
+            )
         values = {"source": "local-spool", **values}
         row = self.c.execute(
             "SELECT a.*,w.desired,g.created_at AS grant_at,g.remaining_ms FROM control.attempts a "

@@ -9,7 +9,7 @@ from gpu_platform_contracts.agent_routes import AgentRoute
 from gpu_platform_contracts.planning import DraftError
 from gpu_platform_contracts.user_training import require_training_execution
 from gpu_platform_contracts.workload_bindings import Digest, NodeBinding, ObjectRef
-from gpu_platform_contracts.workloads import Contract
+from gpu_platform_contracts.workloads import Contract, SecretGrant, StorageGrant
 
 
 class TrainingAgentRoute(Contract):
@@ -28,6 +28,9 @@ class TrainingAgentRoute(Contract):
     max_cpu_millicores_per_node: int = Field(strict=True, ge=1, le=32000, default=32000)
     max_memory_bytes_per_node: int = Field(strict=True, ge=1, le=137438953472, default=137438953472)
 
+    storage_grants: tuple[StorageGrant, ...] | None = Field(default=None, max_length=256)
+    secret_grants: tuple[SecretGrant, ...] | None = Field(default=None, max_length=256)
+
     @model_validator(mode="after")
     def topology(self):
         if (
@@ -38,6 +41,10 @@ class TrainingAgentRoute(Contract):
             or (self.gpu_class is None and self.max_gpu_per_node != 0)
         ):
             raise ValueError("distinct ordered ranks and matching GPU capability required")
+        if len({g.storage_id for g in self.storage_grants or ()}) != len(
+            self.storage_grants or ()
+        ) or len({g.secret_id for g in self.secret_grants or ()}) != len(self.secret_grants or ()):
+            raise ValueError("duplicate route reference grants")
         return self
 
     def accepts(self, spec, now):
@@ -45,6 +52,8 @@ class TrainingAgentRoute(Contract):
             spec = require_training_execution(spec)
         except DraftError:
             return False
+        storage = {g.storage_id: g for g in self.storage_grants or ()}
+        secrets = {g.secret_id: g for g in self.secret_grants or ()}
         r = spec.resources
         return (
             self.pool_id == r.pool_id
@@ -55,6 +64,14 @@ class TrainingAgentRoute(Contract):
             and r.processes_per_node <= self.max_processes_per_node
             and r.cpu_millicores_per_node <= self.max_cpu_millicores_per_node
             and r.memory_bytes_per_node <= self.max_memory_bytes_per_node
+            and all(
+                ref.storage_id in storage and (ref.read_only or storage[ref.storage_id].writable)
+                for ref in spec.storage_refs
+            )
+            and all(
+                ref.secret_id in secrets and ref.key in secrets[ref.secret_id].keys
+                for ref in spec.secret_refs
+            )
         )
 
 

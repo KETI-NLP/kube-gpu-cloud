@@ -1,0 +1,154 @@
+{
+  "version": "v0.78",
+  "date_kst": "2026-09-20",
+  "base_commit": "ef3d8f0",
+  "status": "UserTrainingReferencesAndAccountingLocallyVerifiedReportingCapabilityDesignedButDisabled",
+  "implemented": [
+    "Operator two-rank PVC/PV bindings and group Secret UID/version/key mapping with complete rank coverage and no ambiguous aliases",
+    "Shared ROX/RWX and private RWO/RWOP constraints; per-rank permission intersection advertised by logical training route grants",
+    "Public API/Python/CLI selection, compilation, repeated authenticated dependency GET and all-rank quota/internal Credit settlement",
+    "No deletion of PVC/PV/Secret or user output; secret values excluded from route, binding, journal, observations and ledger",
+    "Explicit two-rank nonexecution evidence and Failed outcome when initial dependency checks fail before rank state creation",
+    "Configuration and reference identity remain pinned through restart; unknown executed ranks retain all reservation and Credit holds",
+    "Legacy reporting registration denied for user training until its dedicated capability exists; SDK/checkpoint implementation tickets and acceptance criteria documented"
+  ],
+  "verification": {
+    "related_unique_tests": 384,
+    "related_final_passed": 384,
+    "new_tests": 64,
+    "known_failures": [],
+    "reports": {
+      "regression": {
+        "tests": 364,
+        "failed": [],
+        "xml_sha256": "db7b8dac9e945a34153dcf1d65a2cef19fe5d926d0916a38fce7bd3ffaeebe78"
+      },
+      "integration-final": {
+        "tests": 13,
+        "failed": [],
+        "xml_sha256": "4c4622b057c9ffe7299aabcaaccb93bc30125af0ede219c1d2691be2be53aa8c"
+      },
+      "report-boundary": {
+        "tests": 6,
+        "failed": [],
+        "xml_sha256": "70a7c9e16f0d62eb2ad77ecd465d2ae810b861a3da25c56ad3432fcd6d2c1d6a"
+      },
+      "example": {
+        "tests": 1,
+        "failed": [],
+        "xml_sha256": "73d5a72b06325cf4a8ea2f7fc07950a3954003a01744d621e1dd95cc23131e82"
+      }
+    },
+    "initial_failure_resolution": [
+      "Adding optional references exposed AttributeError for non-object config JSON. Added explicit object validation; malformed CLI input again exits safely without echo.",
+      "Initial new reference fixtures reused mutable dictionaries across rank mappings and simulated cluster objects; separated snapshots, initialized inventory before creation, and matched existing KubernetesError handling. These changes did not relax UID or scope validation.",
+      "Added strict Secret reference-key and duplicate-key validation using the existing workload reference contract.",
+      "Integrated missing-Secret-before-create test exposed release=true without a group after preflight failure. Added explicit two-rank never_started evidence based on the durable rank-state creation barrier and a Failed outcome; final integration passes.",
+      "Initial before-activation fixture expected a retained hold despite confirmed never-activated Jobs. Updated expectation to explicit all-rank nonexecution and zero-cost release; actual running-rank loss still retains holds until terminal proof.",
+      "Mypy required mapping annotations and separate local names for identity keys and secret keys; final clean check passes."
+    ],
+    "full_suite_collected": 3222,
+    "full_suite_executed": false,
+    "remote_ci": false,
+    "ruff_format_files": 495,
+    "mypy_clean_sources": 315,
+    "openapi_snapshot": "optional reference grants added; existing empty-route registration shape preserved and tested",
+    "migration_added": null,
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "e9d11544943f8e6b90dc66edc74f45147fffb5cf6050e3d0a9171c30625b2823",
+        "source_data_files": 53
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "5d378231388f2d582a75eed4ca3cfa4dc0f3c47ebd677956f0a72d83dd141687",
+        "source_data_files": 13
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "fd306baf9d14331d33b4f37a8415e99b5ffc55d2d5ed08fcf990b12d0ee48a68",
+        "source_data_files": 6
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "a7fcbde884951b151d1ace5ebe70fe574699796075357b65aa2ea222ffa10f85",
+        "source_data_files": 16
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "f1e3816a6fd828389fb1ca2866a73a7586642586d8cdfd1ab2568af817b8c022",
+        "source_data_files": 249
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      }
+    },
+    "old_migrations_unchanged": 46,
+    "frozen_files_unchanged": 45,
+    "registry_packages_unchanged": 48,
+    "databases": {
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "historical_databases": 26,
+      "starts_or_migrations": 0
+    },
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1838,
+      "fences": "balanced"
+    },
+    "raw_directory": ".local/workloads-v078"
+  },
+  "environment": {
+    "cluster_requests": 0,
+    "cluster_mutations": 0,
+    "gpu_jobs": 0,
+    "torchrun_processes": 0,
+    "storage_mount_acceptance_attempted": false,
+    "historical_database_starts_or_migrations": 0,
+    "new_persistent_development_databases": 0,
+    "last_cluster_read_only_observation": "docs/evidence/storage-readiness-2026-09-20-v075.json"
+  },
+  "limitations": [
+    "Exactly two nodes, per-rank GPU0..4/processes<=4/CPU<=32000m/memory<=128GiB, <=60 seconds remain; SDK/checkpoint delivery is not enabled.",
+    "Kubernetes responses and Secret/PVC/PV objects are injected. No actual CSI mount, file permissions, volume topology, torchrun, GPU communication or data consistency acceptance.",
+    "UID/version GET is not atomic pinning of Kubernetes name-based mount consumption. Approved objects and backing storage must remain operator-controlled during execution.",
+    "No continuous reference replacement watcher or independent immediate fence while already running.",
+    "Central accounting trusts authenticated agent intent/UID observations; storage capacity pricing and independent device utilization measurement are not added.",
+    "User programs may print their allowed Secret values. Platform serialization checks do not prevent workload-controlled leakage.",
+    "Historical workstation1 disk and Longhorn issues were not reobserved; OIDC/HA, long-duration/load/ETA accuracy and live operational acceptance remain."
+  ],
+  "next": [
+    "UW-TRAIN-REPORT-1/2: dedicated arbitrary-user SDK contract, compiler identity delivery, producer/collector, ACK lifecycle, API/Python/CLI and ETA",
+    "UW-TRAIN-CP-1/2: rank artifact verification and explicit restore lineage with remaining time and Credit admission",
+    "Environment recheck and scoped actual CPU torchrun then GPU training acceptance; user LWS inference and operational OIDC/HA/retention"
+  ]
+}

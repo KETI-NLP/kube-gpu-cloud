@@ -4,6 +4,7 @@ import argparse
 import json
 from datetime import UTC, datetime
 
+from gpu_platform_contracts.training_references import UserTrainingReferences
 from gpu_platform_contracts.training_routes import TrainingAgentRoute
 
 from gpu_platform_agent.journal import ProtocolError, canonical, digest
@@ -13,6 +14,7 @@ from gpu_platform_agent.workload_compile import read_json, write_private
 
 def build_route(values, valid_until, now=None):
     cfg = UserTrainingConfig(values)
+    grants = UserTrainingReferences.model_validate(cfg.values.get("references", {})).grants()
     route = TrainingAgentRoute.model_validate(
         {
             "contract": "user-training-route-v1",
@@ -27,6 +29,7 @@ def build_route(values, valid_until, now=None):
                     "gpu_resource",
                 )
             },
+            **{key: value for key, value in grants.items() if value},
             "nodes": cfg["ranks"],
             "max_gpu_per_node": 4 if cfg["gpu_class"] else 0,
             "configuration_sha256": digest(cfg.values),
@@ -35,7 +38,7 @@ def build_route(values, valid_until, now=None):
     )
     if route.valid_until <= (now or datetime.now(UTC)):
         raise ValueError("future validity required")
-    return route.model_dump(mode="json")
+    return route.model_dump(mode="json", exclude={k for k in grants if not grants[k]})
 
 
 def main(argv=None):

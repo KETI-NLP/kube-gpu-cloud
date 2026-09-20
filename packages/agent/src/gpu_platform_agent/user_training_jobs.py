@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from uuid import UUID
 
 from gpu_platform_contracts.planning import DraftError, plan_workload
+from gpu_platform_contracts.training_references import UserTrainingReferences
 from gpu_platform_contracts.training_routes import TrainingAgentRoute
 from gpu_platform_contracts.user_training import RUNTIME, require_training_execution
 from pydantic import ValidationError
@@ -88,6 +89,9 @@ class UserTrainingJobs(CpuJobs):
                 "nodes": cfg["ranks"],
                 "queue": cfg["queue"],
                 "network": cfg["network"],
+                **UserTrainingReferences.model_validate(cfg.values.get("references", {})).resolve(
+                    spec
+                ),
                 "gpu_class": cfg["gpu_class"],
                 "gpu_resource": cfg["gpu_resource"],
                 "issued_at": issued,
@@ -131,8 +135,14 @@ class UserTrainingJobs(CpuJobs):
         obj["metadata"]["annotations"][HASH] = digest(obj)
 
     def reference(self, state):
-        if "ranks" not in state:
-            return None
+        ranks = state.get("ranks")
+        if ranks is None:
+            if not state.get("release_verified") or "binding" not in state:
+                return None
+            # Jobs can only be created after bind_group persists both rank states.
+            # Publish explicit two-rank nonexecution even when preflight failed
+            # before any shared object or Job creation intent existed.
+            ranks = [{"pod_uids": [], "release_verified": True} for _ in range(2)]
         return {
             "contract": "user-training-group-v1",
             "attempt_id": state["binding"]["attempt_id"],
@@ -156,7 +166,7 @@ class UserTrainingJobs(CpuJobs):
                     ),
                     "nonexecution_pod_uids": sorted(r.get("nonexecution_proofs", {})),
                 }
-                for r in state["ranks"]
+                for r in ranks
             ],
         }
 
@@ -177,9 +187,32 @@ class UserTrainingJobs(CpuJobs):
             ),
             *[("v1", "Node", "/api/v1/nodes/" + r["name"]) for r in cfg["ranks"]],
         ]
+        for ref in state["binding"]["storage"]:
+            paths.extend(
+                [
+                    (
+                        "v1",
+                        "PersistentVolumeClaim",
+                        f"/api/v1/namespaces/{cfg['namespace']}/persistentvolumeclaims/{ref['claim']['name']}",
+                    ),
+                    (
+                        "v1",
+                        "PersistentVolume",
+                        "/api/v1/persistentvolumes/" + ref["volume"]["name"],
+                    ),
+                ]
+            )
+        for ref in state["binding"]["secrets"]:
+            paths.append(
+                (
+                    "v1",
+                    "Secret",
+                    f"/api/v1/namespaces/{cfg['namespace']}/secrets/{ref['object']['name']}",
+                )
+            )
         objects = [
             {"apiVersion": api, "kind": kind, **self.api.request("GET", path)}
-            for api, kind, path in paths
+            for api, kind, path in dict.fromkeys(paths)
         ]
         try:
             check_dependencies(state["user_spec"], state["binding"], objects)
@@ -329,7 +362,10 @@ class UserTrainingJobs(CpuJobs):
             and not any(state.get(k + "_attempted") for k in self.paths)
         ):
             state["release_verified"] = True
-            state["stop_reason"] = state["stop_reason"] or "StartWindowExpired"
+            if state.get("group_failed"):
+                state["outcome"] = "Failed"
+            else:
+                state["stop_reason"] = state["stop_reason"] or "StartWindowExpired"
             return state
         errors = []
         try:
@@ -351,7 +387,10 @@ class UserTrainingJobs(CpuJobs):
             if errors:
                 raise errors[0]
             state["release_verified"] = True
-            state["stop_reason"] = state["stop_reason"] or "StartWindowExpired"
+            if state.get("group_failed"):
+                state["outcome"] = "Failed"
+            else:
+                state["stop_reason"] = state["stop_reason"] or "StartWindowExpired"
             return state
 
         def sweep():

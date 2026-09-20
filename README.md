@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.78: **[사용자 학습의 rank별 저장소·Secret](docs/design/user-training-references.md)을 API/CLI·route 선택·실행·취소·회계에 연결했다.** 공유 mode와 양 rank 권한·UID를 검증하고 참조/출력은 삭제하지 않는다. 초기 실패의 양 rank 미실행 반환도 보완했다. SDK/checkpoint는 [후속 계약](docs/design/user-training-reporting-plan.md)이며 legacy 보고 우회 등록을 차단한다. 실제 CSI/GPU 수용은 남는다. [검증 JSON](docs/evidence/user-training-references-2026-09-20.json)을 따른다.
+
 v0.77: **[사용자 멀티노드 학습 API·quota/Credit](docs/design/user-training-execution.md)을 연결했다.** 전용 training agent 등록·사용자 API/Python/CLI 시작·취소·전체 rank 반환/정산·복구를 로컬 통합 검증한다. 범위는2노드·60초·참조/report/checkpoint 없는 실험 capability이며 실제 torchrun/GPU 수용은 후속이다. [현재 상태](docs/design/status.md)에서 이어간다. 아래 버전 설명은 당시 이력이다.
 
 v0.76: **[사용자 torchrun 학습 실행 커널](docs/design/user-training-kernel.md)을 구현했다.** Volcano Queue/PodGroup·두 rank의 suspended 생성 barrier·조건부 활성화·전체 중지·자원 구간 집계·재시작/UID 정리를 연결했다. 공개 runtime 등록/start 및 중앙 quota/Credit 정산은 아직 연결하지 않았고422 차단을 검증한다. 다음은 UW-TRAIN-API/ACCOUNT를 함께 연결하는 작업이다. 실제 클러스터/GPU 실행0이며 [검증 JSON](docs/evidence/user-training-kernel-2026-09-20.json)을 따른다.

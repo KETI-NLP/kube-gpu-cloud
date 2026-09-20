@@ -2,6 +2,7 @@
 
 import copy
 
+from gpu_platform_contracts.training_references import UserTrainingReferences
 from gpu_platform_contracts.workload_bindings import NodeBinding, ObjectRef
 
 from gpu_platform_agent.journal import ProtocolError
@@ -12,6 +13,9 @@ from gpu_platform_agent.user_cpu_jobs import UserCpuConfig
 class UserTrainingConfig(CpuConfig):
     def __init__(self, values):
         try:
+            if not isinstance(values, dict):
+                raise ValueError()
+            UserTrainingReferences.model_validate(values.get("references", {}))
             ranks = [NodeBinding.model_validate(r) for r in values["ranks"]]
             ObjectRef.model_validate(values["queue"])
             if (
@@ -21,13 +25,13 @@ class UserTrainingConfig(CpuConfig):
                 or len({r.uid for r in ranks}) != 2
                 or values["gpu_class"] not in {None, "nvidia-full"}
                 or values["gpu_resource"] != ("nvidia.com/gpu" if values["gpu_class"] else None)
-                or set(values) & {"node_name", "node_uid", "architecture", "references"}
+                or set(values) & {"node_name", "node_uid", "architecture"}
             ):
                 raise ValueError()
             common = {
                 k: v
                 for k, v in values.items()
-                if k not in {"ranks", "queue", "gpu_class", "gpu_resource"}
+                if k not in {"ranks", "queue", "gpu_class", "gpu_resource", "references"}
             }
             self.rank_configs = [
                 UserCpuConfig(

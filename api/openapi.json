@@ -10859,6 +10859,36 @@
             "title": "Scope Id",
             "type": "string"
           },
+          "secret_grants": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SecretGrant"
+                },
+                "maxItems": 256,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret Grants"
+          },
+          "storage_grants": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StorageGrant"
+                },
+                "maxItems": 256,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Grants"
+          },
           "valid_until": {
             "format": "date-time",
             "title": "Valid Until",

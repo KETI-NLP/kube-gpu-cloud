@@ -1,0 +1,73 @@
+{
+  "storage": [
+    {
+      "storage_id": "33333333-3333-4333-8333-333333333333",
+      "rank": 0,
+      "claim": {
+        "name": "example-training-data",
+        "uid": "6ded991d-de0f-519b-9666-775235c556e2"
+      },
+      "volume": {
+        "name": "example-training-data-pv",
+        "uid": "e5cb36d7-345f-5a50-a071-f52b236e7aab"
+      },
+      "access_mode": "ReadOnlyMany",
+      "writable": false
+    },
+    {
+      "storage_id": "44444444-4444-4444-8444-444444444444",
+      "rank": 0,
+      "claim": {
+        "name": "example-output-0",
+        "uid": "dab6d6de-3c9c-5f15-9ea2-536e844fe6f6"
+      },
+      "volume": {
+        "name": "example-output-pv-0",
+        "uid": "c69230fb-d11d-52f2-bc36-bd2108921708"
+      },
+      "access_mode": "ReadWriteOnce",
+      "writable": true
+    },
+    {
+      "storage_id": "33333333-3333-4333-8333-333333333333",
+      "rank": 1,
+      "claim": {
+        "name": "example-training-data",
+        "uid": "6ded991d-de0f-519b-9666-775235c556e2"
+      },
+      "volume": {
+        "name": "example-training-data-pv",
+        "uid": "e5cb36d7-345f-5a50-a071-f52b236e7aab"
+      },
+      "access_mode": "ReadOnlyMany",
+      "writable": false
+    },
+    {
+      "storage_id": "44444444-4444-4444-8444-444444444444",
+      "rank": 1,
+      "claim": {
+        "name": "example-output-1",
+        "uid": "2fdf6c73-d910-5335-8996-006736104e33"
+      },
+      "volume": {
+        "name": "example-output-pv-1",
+        "uid": "62781e59-8bfc-5503-a313-2034946cf025"
+      },
+      "access_mode": "ReadWriteOnce",
+      "writable": true
+    }
+  ],
+  "secrets": [
+    {
+      "secret_id": "55555555-5555-4555-8555-555555555555",
+      "object": {
+        "name": "example-dataset-token",
+        "uid": "e422e084-40b9-5e5b-a13a-c9cb24d45503"
+      },
+      "resource_version": "42",
+      "keys": [
+        "token"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,19 @@
+# v0.78 현재 상태 — 사용자 학습 저장소·Secret
+
+2026-09-20 KST, 기반 `ef3d8f0`, branch main. 먼저 [참조 실행 계약](user-training-references.md) → [SDK/checkpoint 후속 계약](user-training-reporting-plan.md) → [검증 JSON](../evidence/user-training-references-2026-09-20.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+v0.78: **[사용자 학습의 rank별 저장소·Secret](user-training-references.md)을 API/CLI·route 선택·실행·취소·회계에 연결했다.** 공유 mode와 양 rank 권한·UID를 검증하고 참조/출력은 삭제하지 않는다. 초기 실패의 양 rank 미실행 반환도 보완했다. SDK/checkpoint는 [후속 계약](user-training-reporting-plan.md)이며 legacy 보고 우회 등록을 차단한다. 실제 CSI/GPU 수용은 남는다. [검증 JSON](../evidence/user-training-references-2026-09-20.json)을 따른다.
+
+관련 고유384개 시험의 최종 결과가 모두 통과했다(신규64개 포함). 초기 설정/fixture 오류 및 rank state 생성 전 미실행 관측 경계를 수정·재검증했다. Ruff/format495파일·clean mypy315소스·7wheel372자료·OpenAPI/설계 검사 통과, 기존46migration·45동결자료·registry48개 보존을 확인했다. 전체3,222개는 수집만 했고 전체 suite/원격 CI·실제 CSI/GPU 수용은 아니다.
+
+정확히2노드·최대60초의 capability다. 실제 클러스터 접속/변경·CSI mount·GPU/torchrun0이며 workstation1/Longhorn은 v0.75 이후 재관측하지 않았다. 과거 DB26개는 상태만 확인하고 시작/migrate하지 않았다. 새 migration·registry dependency 변경 없음.
+
+다음 큰 묶음은 UW-TRAIN-REPORT-1/2: 사용자 전용 보고 계약·compiler 전달·producer/collector·ACK/ETA·API/Python/CLI를 연결하고 검증한다. 이후 checkpoint/restore lineage·잔여시간/Credit과 실제 CPU torchrun/GPU 수용을 진행한다. 상세 티켓과 검증 기준은 [후속 계약](user-training-reporting-plan.md)에 있다. 전체 제품 완료나 운영 배포 수용은 아니다.
+
+아래는 이전 버전 당시의 이력이다.
+
+---
+
 # v0.77 현재 상태 — 사용자 멀티노드 학습 API·회계
 
 2026-09-20 KST, 기반 `bf1e178`, branch main. 먼저 [실행 계약](user-training-execution.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-training-execution-2026-09-20.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.

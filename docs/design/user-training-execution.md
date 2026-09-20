@@ -1,5 +1,7 @@
 # 사용자 멀티노드 학습 API·회계 연결 — v0.77
 
+v0.78 후속: [rank별 저장소·Secret](user-training-references.md)을 연결했다. 아래 참조 없음 제한은 v0.77 당시 이력이며 현재 SDK/checkpoint 경계는 [후속 계약](user-training-reporting-plan.md)을 따른다.
+
 2026-09-20 KST, 기반 `bf1e178`. UW-TRAIN-API와 UW-TRAIN-ACCOUNT를 [v0.76 실행 커널](user-training-kernel.md)에 연결했다. 사용자의 image/argv를 유지하고 Volcano Queue/PodGroup으로 두 노드의 학습을 배치한다. Python API/CLI만으로 등록·제출·시작·조회·취소할 수 있다. 이번 수용은 임시 PostgreSQL·로컬 HTTP·SQLite·주입 Kubernetes API이며 실제 torchrun/GPU 수용은 후속이다.
 
 ## 공개 범위
