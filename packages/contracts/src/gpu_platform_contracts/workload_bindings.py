@@ -69,6 +69,7 @@ class WorkloadBinding(Contract):
         ]
         | None
     ) = None
+    report_profile: Literal["user-training-report-v1"] | None = None
     run_as_user: int = Field(strict=True, ge=1, le=2**31 - 1, default=65532)
     run_as_group: int = Field(strict=True, ge=1, le=2**31 - 1, default=65532)
     issued_at: AwareDatetime

@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 
 from gpu_platform_evidence import digest
 from gpu_platform_sdk.checkpoint_reporting import checkpoint_progress
+from gpu_platform_sdk.user_reporting import MAX_REPORTS, SOURCE
 from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.models import Problem
@@ -35,7 +36,10 @@ class Reports:
         return self.retirement(agent, producer["id"], body)
 
     def register(self, agent, values, *, expired_only=False):
-        if agent["runtime"] == "kubernetes-user-training-experimental":
+        user = agent["runtime"] == "kubernetes-user-training-experimental"
+        if (user and values.get("source") != SOURCE) or (
+            not user and values.get("source") == SOURCE
+        ):
             raise Problem(
                 "UnsupportedReportProfile", 422, "사용자 학습 전용 보고 capability가 필요합니다."
             )
@@ -46,7 +50,11 @@ class Reports:
             "WHERE a.id=%s AND a.agent_id=%s FOR SHARE OF a,w",
             (values["attempt_id"], agent["id"]),
         ).fetchone()
-        pod_source = values["source"] in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"}
+        pod_source = values["source"] in {
+            "kubernetes-pod-log-v1",
+            "kubernetes-checkpoint-log-v1",
+            SOURCE,
+        }
         v4 = values["source"] == "kubernetes-checkpoint-log-v1"
         expected_profile = "pod-log-v2" if v4 else "pod-log-v1"
         contract = None
@@ -60,7 +68,12 @@ class Reports:
         ):
             raise Problem("ReportScopeMismatch", 409, "활성 실행 승인 범위가 필요합니다.")
         # Bind to an already independently addressable allocation, not a caller's workload string.
-        if agent["runtime"] in {
+        if user:
+            from gpu_platform.adapters.postgres.user_training_reports import report_contract
+
+            contract = report_contract(self.c, agent, row, values)
+            valid = True
+        elif agent["runtime"] in {
             "kubernetes-ddp-experimental",
             "kubernetes-ddp-volcano-experimental",
         }:
@@ -76,12 +89,16 @@ class Reports:
                     (row["id"], values["pod_uid"]),
                 ).fetchone()
             )
-        if pod_source and (
-            agent["runtime"]
-            not in {"kubernetes-ddp-experimental", "kubernetes-ddp-volcano-experimental"}
-            or not pins
-            or pins["body"]["scope"].get("report_profile") != expected_profile
-            or agent["report_profile"] not in {expected_profile, "pod-log-v2"}
+        if (
+            pod_source
+            and not user
+            and (
+                agent["runtime"]
+                not in {"kubernetes-ddp-experimental", "kubernetes-ddp-volcano-experimental"}
+                or not pins
+                or pins["body"]["scope"].get("report_profile") != expected_profile
+                or agent["report_profile"] not in {expected_profile, "pod-log-v2"}
+            )
         ):
             raise Problem("ReportScopeMismatch", 409, "고정 Pod 보고 profile이 필요합니다.")
         if agent["runtime"] == "kubernetes-ddp-volcano-experimental" and (
@@ -155,7 +172,7 @@ class Reports:
             "expires_at": expires,
             "source": values["source"],
             "audience": "progress-report",
-            "max_reports": 10000,
+            "max_reports": MAX_REPORTS if user else 10000,
         }
 
     def ingest(self, token_hash, producer_id, body):
@@ -195,7 +212,11 @@ class Reports:
             if str(producer[k]) != str(body[v]):
                 raise Problem("ReportScopeMismatch", 409, "보고 범위가 credential과 다릅니다.")
         contract = producer["progress_contract"] or {"baseline": 0, "end": 3, "total": 3}
-        expected_count = contract["end"] - contract["baseline"] + 1
+        expected_count = (
+            contract.get("max_reports", 0)
+            if producer["source"] == SOURCE
+            else contract["end"] - contract["baseline"] + 1
+        )
         if producer["source"] in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"} and (
             body["seq"] > expected_count
             or body["completed"] != contract["baseline"] + body["seq"] - 1
@@ -205,6 +226,10 @@ class Reports:
             or body["unit"] != "step"
         ):
             raise Problem("ReportScopeMismatch", 409, "고정 Pod 보고 profile과 다른 내용입니다.")
+        if producer["source"] == SOURCE and (
+            body["seq"] > MAX_REPORTS or body["phase_revision"] > MAX_REPORTS
+        ):
+            raise Problem("ReportScopeMismatch", 409, "사용자 보고 상한 초과입니다.")
         attempt = self.c.execute(
             "SELECT epoch,phase FROM control.attempts WHERE id=%s FOR SHARE",
             (producer["attempt_id"],),
@@ -223,6 +248,15 @@ class Reports:
             (producer_id,),
         ).fetchone()
         head = latest["body"]["seq"] if latest else 0
+        if (
+            not old
+            and producer["source"] == SOURCE
+            and self.c.execute(
+                "SELECT producer_id FROM control.report_collection_status WHERE producer_id=%s AND body->>'state'='Complete'",
+                (producer_id,),
+            ).fetchone()
+        ):
+            raise Problem("ReportProducerRetired", 409, "보고 stream이 완료되었습니다.")
         if not old:
             observed = datetime.fromisoformat(body["observed_at"])
             if observed < (producer["not_before"] or producer["created_at"]) - timedelta(
@@ -266,10 +300,18 @@ class Reports:
                 (producer_id,),
             )
             return {"producer_id": str(producer_id), "revoked": True}
-        if producer["source"] not in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"}:
+        if producer["source"] not in {
+            "kubernetes-pod-log-v1",
+            "kubernetes-checkpoint-log-v1",
+            SOURCE,
+        }:
             raise Problem("ReportScopeMismatch", 409, "Pod 수집기 보고자가 필요합니다.")
         contract = producer["progress_contract"] or {"baseline": 0, "end": 3, "total": 3}
-        expected_count = contract["end"] - contract["baseline"] + 1
+        expected_count = (
+            contract.get("max_reports", 0)
+            if producer["source"] == SOURCE
+            else contract["end"] - contract["baseline"] + 1
+        )
         if body["collected_seq"] > expected_count:
             raise Problem("ReportScopeMismatch", 409, "수집 건수가 profile 범위를 벗어났습니다.")
         old = self.c.execute(
@@ -290,6 +332,15 @@ class Reports:
             ):
                 return {"producer_id": str(producer_id), "ack_seq": old["seq"]}
             raise Problem("ReportProducerRetired", 409, "종료된 수집 상태는 변경할 수 없습니다.")
+        if (
+            producer["source"] == SOURCE
+            and old
+            and old["body"]["state"] == "Complete"
+            and (
+                body["state"] != "Complete" or body["collected_seq"] != old["body"]["collected_seq"]
+            )
+        ):
+            raise Problem("CollectionStatusConflict", 409, "완료 watermark는 불변입니다.")
         if body["state"] == "Complete":
             latest = self.c.execute(
                 "SELECT body FROM control.progress_reports WHERE producer_id=%s ORDER BY seq DESC LIMIT 1",
@@ -297,9 +348,15 @@ class Reports:
             ).fetchone()
             if (
                 not latest
-                or latest["body"]["seq"] != expected_count
-                or latest["body"]["completed"] != contract["end"]
-                or body["collected_seq"] != expected_count
+                or (producer["source"] == SOURCE and latest["body"]["seq"] != body["collected_seq"])
+                or (
+                    producer["source"] != SOURCE
+                    and (
+                        latest["body"]["seq"] != expected_count
+                        or latest["body"]["completed"] != contract["end"]
+                        or body["collected_seq"] != expected_count
+                    )
+                )
             ):
                 raise Problem(
                     "IncompleteReportDelivery", 409, "완료 보고의 중앙 저장이 먼저 필요합니다."
@@ -364,6 +421,15 @@ class Reports:
                     "producer_id": str(producer["id"]),
                     "latest": latest,
                     "source": producer["source"],
+                    "eta": estimate(
+                        rows,
+                        now,
+                        workload["phase"] == "Running"
+                        and workload["desired"] == "Run"
+                        and not producer["disabled"]
+                        and not producer["revoked"]
+                        and now < producer["expires_at"],
+                    ),
                     "collection": collection,
                     "retirement": retirement["receipt"] if retirement else None,
                     "health": "disabled"
@@ -411,7 +477,11 @@ class Reports:
             ):
                 eta = {**eta, "seconds": None, "reason": "rank-report-unavailable"}
         for rank_view in ranks:
-            if rank_view.get("source") in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"}:
+            if rank_view.get("source") in {
+                "kubernetes-pod-log-v1",
+                "kubernetes-checkpoint-log-v1",
+                SOURCE,
+            }:
                 collection = rank_view["collection"]
                 if (
                     not collection
@@ -433,11 +503,17 @@ class Reports:
             eta = {**eta, "seconds": None, "reason": "report-credential-revoked"}
         if any(r.get("retirement") and r["retirement"]["state"] != "Complete" for r in ranks):
             eta = {**eta, "seconds": None, "reason": "collector-retired"}
+        if workload.get("coordinator") == "user-training":
+            from gpu_platform.domain.user_reporting import user_phase_eta
+
+            eta = user_phase_eta(ranks, now, eta)
         return {
             "workload_id": str(workload["id"]),
             "attempt_id": str(workload["attempt_id"]),
             "as_of": now,
-            "aggregation": "rank-0-global",
+            "aggregation": "slowest-rank-phase"
+            if workload.get("coordinator") == "user-training"
+            else "rank-0-global",
             "execution_progress": basis,
             "ranks": ranks,
             "progress": global_rows[-1]["body"] if global_rows else None,

@@ -16,7 +16,7 @@ def require_training_execution(spec):
         and s.resources.cpu_millicores_per_node <= 32000
         and s.resources.memory_bytes_per_node <= 137438953472
         and s.max_allocated_seconds <= 60
-        and s.reporting.mode == "none"
+        and s.reporting.mode in {"none", "sdk-v1"}
         and s.checkpoint.mode == "none"
     ):
         raise DraftError("UserTrainingCapabilityUnavailable", ("adapter",))

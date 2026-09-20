@@ -101,9 +101,26 @@ def validate_pod_source(backend, pod, part, rank, uid):
 
 
 class Collector:
+    spool_class = ReportSpool
+    completion_reason = "all fixed-profile reports confirmed"
+
+    @staticmethod
+    def expected_count(row):
+        contract = (
+            json.loads(row["progress_contract"])
+            if row["progress_contract"]
+            else {"baseline": 0, "end": 3}
+        )
+        return contract["end"] - contract["baseline"] + 1
+
     def __init__(self, directory, config, api, *, max_bytes=32 * 1024 * 1024):
         self.directory, self.config, self.api = Path(directory), config, api
         self.backend = training_sources.backend(api, config)
+        if (
+            self.backend.runtime == "kubernetes-user-training-experimental"
+            and type(self) is Collector
+        ):
+            raise ProtocolError("dedicated user training collector required")
         self.root = self.directory / "pod-reports"
         self.root.mkdir(mode=0o700, exist_ok=True)
         if self.root.is_symlink() or self.root.stat().st_mode & 0o077:
@@ -254,7 +271,7 @@ class Collector:
                     _, reports = frames(
                         text, attempt, pod_uid, rank, profile=profile, checkpoint=checkpoint
                     )
-                    with ReportSpool(self.root / (uid + ".sqlite"), identity) as spool:
+                    with self.spool_class(self.root / (uid + ".sqlite"), identity) as spool:
                         for body in reports:
                             spool.accept(body)
                         head = int(
@@ -322,17 +339,12 @@ class Collector:
                     self.lifecycle.prepare(uid, "Expired", "server report credential expired")
                     self.lifecycle.finish(uid, control)
                     continue
-                with ReportSpool(self.root / (uid + ".sqlite"), identity) as spool:
+                with self.spool_class(self.root / (uid + ".sqlite"), identity) as spool:
                     spool.deliver(send_factory(row["token"]))
                     head = int(
                         spool.c.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0]
                     )
-                    contract = (
-                        json.loads(row["progress_contract"])
-                        if row["progress_contract"]
-                        else {"baseline": 0, "end": 3}
-                    )
-                    expected_count = contract["end"] - contract["baseline"] + 1
+                    expected_count = self.expected_count(row)
                     complete = (
                         head == expected_count and not spool.pending() and row["state"] == "Healthy"
                     )
@@ -343,7 +355,7 @@ class Collector:
                 }
                 control.request("/report-producers/" + uid + "/collection", status)
                 if complete:
-                    self.lifecycle.prepare(uid, "Complete", "all fixed-profile reports confirmed")
+                    self.lifecycle.prepare(uid, "Complete", self.completion_reason)
                     self.lifecycle.finish(uid, control)
             except (URLError, OSError, ProtocolError, ValueError, KeyError):
                 errors += 1
@@ -357,7 +369,7 @@ class Collector:
                 receipt = json.loads(row["retirement_receipt"])
                 head, pending = receipt["collected_seq"], receipt["retained_count"]
             else:
-                with ReportSpool(self.root / (row["id"] + ".sqlite"), identity) as spool:
+                with self.spool_class(self.root / (row["id"] + ".sqlite"), identity) as spool:
                     pending = len(spool.pending())
                     head = int(
                         spool.c.execute("SELECT value FROM meta WHERE key='head'").fetchone()[0]
@@ -404,7 +416,7 @@ def collector_cycle(collector, control, send_factory, *, collect_only=False):
     }
 
 
-def main():
+def main(collector_class=Collector):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--kubernetes-config", type=Path, required=True)
@@ -424,7 +436,7 @@ def main():
             directory, json.loads(args.kubernetes_config.read_text())
         )
         if args.action in {"status", "gc", "prepare-retirement"}:
-            with Collector(directory, config, None) as collector:
+            with collector_class(directory, config, None) as collector:
                 if args.action == "prepare-retirement":
                     print(
                         json.dumps(
@@ -443,7 +455,7 @@ def main():
         if token_path.stat().st_mode & 0o077:
             raise ProtocolError("private agent credential required")
         control = Transport(args.url, identity["agent_id"], token_path.read_text().strip())
-        with Collector(directory, config, KubernetesHTTPS(config)) as collector:
+        with collector_class(directory, config, KubernetesHTTPS(config)) as collector:
             if args.action == "retire":
                 collector.lifecycle.prepare(args.producer, args.retire_state, args.reason or "")
                 print(json.dumps(collector.lifecycle.finish(args.producer, control)))

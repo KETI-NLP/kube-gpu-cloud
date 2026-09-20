@@ -1,5 +1,7 @@
 # 사용자 멀티노드 학습의 저장소·Secret — v0.78
 
+v0.79 갱신: 선택형 사용자 SDK는 [보고 계약](user-training-reporting.md)을 따른다. 아래 reporting=none 제한은 v0.78 당시이며 checkpoint는 계속 후속이다.
+
 2026-09-20 KST, 기반 `ef3d8f0`. UW-TRAIN-REF를 [학습 API·회계 경로](user-training-execution.md)에 연결했다. 사용자는 기존 논리 storage_id/secret_id와 mount/key를 요청하고, 운영자가 등록한 두 rank의 물리 참조와 현재 정책·route가 실행 범위를 결정한다. 실제 CSI mount나 GPU 학습 성공을 이번 로컬 검증으로 대신하지 않는다.
 
 ## 구현 및 모듈

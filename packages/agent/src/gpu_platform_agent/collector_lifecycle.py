@@ -6,8 +6,6 @@ import os
 import time
 from datetime import datetime
 
-from gpu_platform_sdk.spool import ReportSpool
-
 from gpu_platform_agent.journal import ProtocolError, digest
 
 
@@ -47,7 +45,7 @@ class CollectorLifecycle:
         path = self.root / (uid + ".sqlite")
         if not path.is_file() or path.is_symlink():
             raise ProtocolError("retirement requires retained spool evidence")
-        with ReportSpool(path, json.loads(row["identity"])) as spool:
+        with self.collector.spool_class(path, json.loads(row["identity"])) as spool:
             meta = dict(spool.c.execute("SELECT key,value FROM meta"))
             body = {
                 "state": state,
@@ -94,7 +92,9 @@ class CollectorLifecycle:
             raise ProtocolError("retirement receipt mismatch")
         # No unconfirmed report is removed. Recovery reuses the original request,
         # including after this SQLite commit but before the registry commit.
-        with ReportSpool(self.root / (uid + ".sqlite"), json.loads(row["identity"])) as spool:
+        with self.collector.spool_class(
+            self.root / (uid + ".sqlite"), json.loads(row["identity"])
+        ) as spool:
             meta = dict(spool.c.execute("SELECT key,value FROM meta"))
             if (
                 int(meta["head"]) != body["collected_seq"]
@@ -142,7 +142,7 @@ class CollectorLifecycle:
         if row["lifecycle"] == "Retired":
             if not path.is_file() or path.is_symlink():
                 raise ProtocolError("retained spool missing or replaced")
-            with ReportSpool(path, json.loads(row["identity"])) as spool:
+            with self.collector.spool_class(path, json.loads(row["identity"])) as spool:
                 if spool.pending():
                     raise ProtocolError("unconfirmed backlog must be retained")
                 meta = dict(spool.c.execute("SELECT key,value FROM meta"))

@@ -30,6 +30,11 @@ def build_route(values, valid_until, now=None):
                 )
             },
             **{key: value for key, value in grants.items() if value},
+            **(
+                {"report_profile": cfg["report_profile"]}
+                if cfg.values.get("report_profile")
+                else {}
+            ),
             "nodes": cfg["ranks"],
             "max_gpu_per_node": 4 if cfg["gpu_class"] else 0,
             "configuration_sha256": digest(cfg.values),
@@ -38,7 +43,9 @@ def build_route(values, valid_until, now=None):
     )
     if route.valid_until <= (now or datetime.now(UTC)):
         raise ValueError("future validity required")
-    return route.model_dump(mode="json", exclude={k for k in grants if not grants[k]})
+    return route.model_dump(
+        mode="json", exclude_none=True, exclude={k for k in grants if not grants[k]}
+    )
 
 
 def main(argv=None):

@@ -1,5 +1,7 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.79: **[사용자 학습 SDK·collector·ETA](user-training-reporting.md)를 API/Python/CLI에 연결했다.** 명시적 reporting route, rank 신원 고정, 내구 ACK·종료 watermark·만료/보존을 지원하며 보고는 quota/Credit/실행 기한을 바꾸지 않는다. 실제 torchrun/CSI/GPU와 checkpoint/restore는 후속이다. [검증 JSON](../evidence/user-training-reporting-2026-09-21.json)과 [현재 상태](status.md)를 따른다.
+
 v0.78: **[사용자 학습의 rank별 저장소·Secret](user-training-references.md)을 API/CLI·route 선택·실행·취소·회계에 연결했다.** 공유 mode와 양 rank 권한·UID를 검증하고 참조/출력은 삭제하지 않는다. 초기 실패의 양 rank 미실행 반환도 보완했다. SDK/checkpoint는 [후속 계약](user-training-reporting-plan.md)이며 legacy 보고 우회 등록을 차단한다. 실제 CSI/GPU 수용은 남는다. [검증 JSON](../evidence/user-training-references-2026-09-20.json)을 따른다.
 
 v0.77: **[사용자 멀티노드 학습 API·quota/Credit 연결](user-training-execution.md)을 구현했다.** 전용 training route·공개 API/Python/CLI·불변 attempt/rank 신원·양 rank 사용 구간/전체 반환·내부 Credit 정산과 migration046을 연결했다. 제한된2노드·60초·참조/report/checkpoint 없는 범위이며 실제 torchrun/GPU 수용은 남는다. [검증 JSON](../evidence/user-training-execution-2026-09-20.json)과 [현재 상태](status.md)를 따른다.
@@ -579,3 +581,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-29·30·31·32 / AT-07 | ACK14/6/10·source철회2개씩·collector 새 프로세스 재개·계보/진행률 | C-OBS 원본/session/중앙ACK·terminal로그내구보존 |
 | FR-34 / AT-20 | 실제 API/CLI·명시실험profile만 수용 표시, [실행기](../../scripts/validate_volcano_checkpoint_live.py)·[경계시험](../../tests/test_volcano_checkpoint_live.py) | OIDC/HA·공개운영gate |
 | NFR-01 / 정리·장애 보존 | 기록52객체404·Longhorn하위객체0·SA401·controller4개 보존·DB23개 정지, 실패정리보존3시험 | journal소실·독립물리반환/C-OBS·실제GPU추론 |
+
+## v0.79 — 사용자 프로그램 SDK·collector·ETA
+
+원본268행의 완료 판정은 유지한다. 고정 시험 template에서 임의 사용자 phase/unit/total의 선택형 보고로 확장한 로컬 구현 증거다.
+
+| 요구/티켓 | 구현·검증 연결 | 남은 수용 |
+|---|---|---|
+| FR-29·31·34·45 / AT-07·17 / UW-TRAIN-REPORT-1/2 | [보고 계약](user-training-reporting.md), [두 rank 신원·ACK·API 시험](../../tests/test_user_training_reporting.py), [실제 HTTP CLI](../../tests/test_user_training_cli.py) | 실제 사용자 이미지/torchrun·GPU SDK hook과 운영 ETA 오차 측정 |
+| FR-26·30·32 / AT-08·17·51 | [중복/만료/철회/GC·ACK 유실 복구](../../tests/test_user_reporting_lifecycle.py), [untrusted stdout 경계](../../tests/test_user_reporting_wire.py), [이전 DB 보고/영수증 보존](../../tests/test_agent_routes_upgrade.py) | mandatory 보고·network partition·장기/대량 보고·운영 보존 |
+| FR-24·25·35 / UW-TRAIN-CP-1/2 | [checkpoint 후속 계약](user-training-reporting-plan.md) | 사용자 artifact/양 rank commit·명시 restore·잔여시간/Credit·실제 CSI 수용 |

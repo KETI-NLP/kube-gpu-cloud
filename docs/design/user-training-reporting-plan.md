@@ -1,5 +1,7 @@
 # 사용자 학습 SDK·checkpoint 후속 설계 — v0.78
 
+v0.79 갱신: REPORT-1/2의 로컬 구현은 [사용자 보고 계약](user-training-reporting.md)을 따른다. 아래 v0.78 문구는 계획 당시 상태이며 CHECKPOINT/LIVE는 여전히 후속이다.
+
 2026-09-20 KST. **아래는 후속 구현 계약이며 아직 활성 capability가 아니다.** [현재 학습 참조 실행](user-training-references.md)은 reporting=none/checkpoint=none만 허용한다. 기존 [고정 v4 checkpoint 보고](checkpoint-reporting-contract.md)의 모델·step·mode 조건을 사용자 작업에 적용하지 않는다.
 
 ## 재사용과 분리

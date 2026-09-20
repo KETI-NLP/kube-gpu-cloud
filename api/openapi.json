@@ -2149,7 +2149,7 @@
         "additionalProperties": false,
         "properties": {
           "collected_seq": {
-            "maximum": 7.0,
+            "maximum": 64.0,
             "minimum": 0.0,
             "title": "Collected Seq",
             "type": "integer"
@@ -7895,7 +7895,8 @@
             "enum": [
               "local-spool",
               "kubernetes-pod-log-v1",
-              "kubernetes-checkpoint-log-v1"
+              "kubernetes-checkpoint-log-v1",
+              "kubernetes-user-training-log-v1"
             ],
             "title": "Source",
             "type": "string"
@@ -7996,7 +7997,8 @@
             "enum": [
               "local-spool",
               "kubernetes-pod-log-v1",
-              "kubernetes-checkpoint-log-v1"
+              "kubernetes-checkpoint-log-v1",
+              "kubernetes-user-training-log-v1"
             ],
             "title": "Source",
             "type": "string"
@@ -8128,7 +8130,10 @@
             "type": "boolean"
           },
           "aggregation": {
-            "const": "rank-0-global",
+            "enum": [
+              "rank-0-global",
+              "slowest-rank-phase"
+            ],
             "title": "Aggregation",
             "type": "string"
           },
@@ -8457,6 +8462,16 @@
               }
             ]
           },
+          "eta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EtaView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "health": {
             "enum": [
               "disabled",
@@ -8511,7 +8526,8 @@
                 "enum": [
                   "local-spool",
                   "kubernetes-pod-log-v1",
-                  "kubernetes-checkpoint-log-v1"
+                  "kubernetes-checkpoint-log-v1",
+                  "kubernetes-user-training-log-v1"
                 ],
                 "type": "string"
               },
@@ -9464,7 +9480,7 @@
             "type": "string"
           },
           "seq": {
-            "maximum": 7.0,
+            "maximum": 64.0,
             "minimum": 1.0,
             "title": "Seq",
             "type": "integer"
@@ -9538,13 +9554,13 @@
         "additionalProperties": false,
         "properties": {
           "acknowledged_seq": {
-            "maximum": 7.0,
+            "maximum": 64.0,
             "minimum": 0.0,
             "title": "Acknowledged Seq",
             "type": "integer"
           },
           "collected_seq": {
-            "maximum": 7.0,
+            "maximum": 64.0,
             "minimum": 0.0,
             "title": "Collected Seq",
             "type": "integer"
@@ -9553,7 +9569,7 @@
             "items": {
               "$ref": "#/components/schemas/RetainedReport"
             },
-            "maxItems": 7,
+            "maxItems": 64,
             "title": "Pending",
             "type": "array"
           },
@@ -10853,6 +10869,18 @@
           },
           "queue": {
             "$ref": "#/components/schemas/ObjectRef"
+          },
+          "report_profile": {
+            "anyOf": [
+              {
+                "const": "user-training-report-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Profile"
           },
           "scope_id": {
             "format": "uuid",
@@ -23145,6 +23173,62 @@
           }
         },
         "summary": "Get"
+      }
+    },
+    "/api/v1/user-workloads/{identity}/progress": {
+      "get": {
+        "operationId": "user_latest_api_v1_user_workloads__identity__progress_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Latest"
       }
     },
     "/api/v1/user-workloads/{identity}/spec": {

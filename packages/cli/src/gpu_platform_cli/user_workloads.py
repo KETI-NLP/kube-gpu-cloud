@@ -21,6 +21,11 @@ def register_user_workloads(app, connection, emit):
         with connection(ctx) as client:
             emit(client.user_workload(identity))
 
+    @group.command("progress")
+    def progress(ctx: typer.Context, identity: str):
+        with connection(ctx) as client:
+            emit(client.user_workload_progress(identity))
+
     @group.command("spec")
     def spec(ctx: typer.Context, identity: str):
         """Explicitly retrieve raw argv/environment; owner or project manager only."""

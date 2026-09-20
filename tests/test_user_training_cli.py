@@ -113,6 +113,10 @@ def test_training_cli_register_submit_start_cancel(h, training_execution, tmp_pa
             == active
         )
         assert cli("user-workload", "status", row["id"])["execution_enabled"]
+        progress = cli("user-workload", "progress", row["id"])
+        assert progress["aggregation"] == "slowest-rank-phase"
+        assert len(progress["ranks"]) == 2 and progress["eta"]["seconds"] is None
+        assert not progress["affects_accounting"] and not progress["affects_deadline"]
         stopped = cli(
             "user-workload",
             "cancel",

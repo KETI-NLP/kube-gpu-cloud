@@ -12,7 +12,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 
-@pytest.mark.parametrize("base", [44, 45])
+@pytest.mark.parametrize("base", [44, 45, 46])
 def test_agent_and_receipt_survive_route_upgrade(postgres, base):
     name = "route_upgrade_" + uuid4().hex[:12]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -42,9 +42,9 @@ def test_agent_and_receipt_survive_route_upgrade(postgres, base):
                 "pool_id": str(uuid4()),
                 "scope_id": str(uuid4()),
             }
-            columns = ",routing" if base == 45 else ""
-            placeholders = ",%s" if base == 45 else ""
-            values = (aid, TENANT, PROJECT, uuid4()) + ((Jsonb(route),) if base == 45 else ())
+            columns = ",routing" if base >= 45 else ""
+            placeholders = ",%s" if base >= 45 else ""
+            values = (aid, TENANT, PROJECT, uuid4()) + ((Jsonb(route),) if base >= 45 else ())
             c.execute(
                 "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime"
                 + columns
@@ -59,6 +59,58 @@ def test_agent_and_receipt_survive_route_upgrade(postgres, base):
                 (TENANT, ALICE),
             )
             receipts = c.execute("SELECT to_jsonb(i) FROM control.admin_commands i").fetchall()
+        reporting_before = {}
+        if base == 46:
+            with psycopg.connect(dsn) as c:
+                for source in (
+                    "local-spool",
+                    "kubernetes-pod-log-v1",
+                    "kubernetes-checkpoint-log-v1",
+                ):
+                    wid, attempt, producer = uuid4(), uuid4(), uuid4()
+                    c.execute(
+                        "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,billing_team_id,spec) VALUES (%s,%s,%s,%s,%s,'{}')",
+                        (wid, TENANT, PROJECT, ALICE, PROJECT),
+                    )
+                    c.execute(
+                        "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id) VALUES (%s,%s,%s,%s,%s)",
+                        (attempt, TENANT, PROJECT, wid, aid),
+                    )
+                    contract = (
+                        Jsonb({"baseline": 0, "end": 2, "total": 6})
+                        if source == "kubernetes-checkpoint-log-v1"
+                        else None
+                    )
+                    c.execute(
+                        "INSERT INTO control.report_producers(id,attempt_id,agent_id,epoch,rank,pod_uid,boot_id,token_hash,expires_at,source,progress_contract) VALUES (%s,%s,%s,1,0,%s,%s,%s,clock_timestamp()+interval '60 seconds',%s,%s)",
+                        (producer, attempt, aid, uuid4(), uuid4(), "a" * 64, source, contract),
+                    )
+                    c.execute(
+                        "INSERT INTO control.progress_reports(producer_id,seq,body,body_hash) VALUES (%s,1,'{\"seq\":1}','old-body-hash')",
+                        (producer,),
+                    )
+                    c.execute(
+                        'INSERT INTO control.report_collection_status(producer_id,seq,body) VALUES (%s,1,\'{"state":"Complete"}\')',
+                        (producer,),
+                    )
+                    c.execute(
+                        "INSERT INTO control.report_revocations(producer_id) VALUES (%s)",
+                        (producer,),
+                    )
+                    c.execute(
+                        "INSERT INTO control.report_retirements(producer_id,state,request,request_hash,receipt) VALUES (%s,'Complete','{}',repeat('a',64),'{\"state\":\"Complete\"}')",
+                        (producer,),
+                    )
+                for table in (
+                    "report_producers",
+                    "progress_reports",
+                    "report_collection_status",
+                    "report_revocations",
+                    "report_retirements",
+                ):
+                    reporting_before[table] = c.execute(
+                        f"SELECT to_jsonb(x) FROM control.{table} x ORDER BY to_jsonb(x)::text"
+                    ).fetchall()
         migrate(dsn)
         migrate(dsn)
         with psycopg.connect(dsn) as c:
@@ -75,7 +127,14 @@ def test_agent_and_receipt_survive_route_upgrade(postgres, base):
             assert (
                 c.execute("SELECT to_jsonb(i) FROM control.admin_commands i").fetchall() == receipts
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 46
+            for table, rows in reporting_before.items():
+                assert (
+                    c.execute(
+                        f"SELECT to_jsonb(x) FROM control.{table} x ORDER BY to_jsonb(x)::text"
+                    ).fetchall()
+                    == rows
+                )
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 47
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

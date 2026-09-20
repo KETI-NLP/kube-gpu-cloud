@@ -64,6 +64,7 @@ class UserTrainingJobs(CpuJobs):
                 or route.queue.model_dump(mode="json") != cfg["queue"]
                 or [n.model_dump(mode="json") for n in route.nodes] != cfg["ranks"]
                 or route.gpu_class != cfg["gpu_class"]
+                or route.report_profile != cfg.values.get("report_profile")
                 or route.gpu_resource != cfg["gpu_resource"]
                 or route.valid_until < datetime.fromisoformat(grant["start_before"])
             ):
@@ -79,6 +80,11 @@ class UserTrainingJobs(CpuJobs):
             issued = datetime.fromtimestamp(now / 1000, UTC)
             binding = {
                 "contract": "user-workload-binding-v1",
+                **(
+                    {"report_profile": route.report_profile}
+                    if spec.reporting.mode == "sdk-v1"
+                    else {}
+                ),
                 "revision_sha256": plan_workload(spec)["revision_sha256"],
                 "policy_sha256": policy_digest(context["policy"]),
                 "attempt_id": attempt,

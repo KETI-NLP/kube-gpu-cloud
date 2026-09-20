@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.79: **[사용자 학습 SDK·collector·ETA](docs/design/user-training-reporting.md)를 API/Python/CLI에 연결했다.** 명시적 reporting route, rank 신원 고정, 내구 ACK·종료 watermark·만료/보존을 지원하며 보고는 quota/Credit/실행 기한을 바꾸지 않는다. 실제 torchrun/CSI/GPU와 checkpoint/restore는 후속이다. [검증 JSON](docs/evidence/user-training-reporting-2026-09-21.json)과 [현재 상태](docs/design/status.md)를 따른다.
+
 v0.78: **[사용자 학습의 rank별 저장소·Secret](docs/design/user-training-references.md)을 API/CLI·route 선택·실행·취소·회계에 연결했다.** 공유 mode와 양 rank 권한·UID를 검증하고 참조/출력은 삭제하지 않는다. 초기 실패의 양 rank 미실행 반환도 보완했다. SDK/checkpoint는 [후속 계약](docs/design/user-training-reporting-plan.md)이며 legacy 보고 우회 등록을 차단한다. 실제 CSI/GPU 수용은 남는다. [검증 JSON](docs/evidence/user-training-references-2026-09-20.json)을 따른다.
 
 v0.77: **[사용자 멀티노드 학습 API·quota/Credit](docs/design/user-training-execution.md)을 연결했다.** 전용 training agent 등록·사용자 API/Python/CLI 시작·취소·전체 rank 반환/정산·복구를 로컬 통합 검증한다. 범위는2노드·60초·참조/report/checkpoint 없는 실험 capability이며 실제 torchrun/GPU 수용은 후속이다. [현재 상태](docs/design/status.md)에서 이어간다. 아래 버전 설명은 당시 이력이다.

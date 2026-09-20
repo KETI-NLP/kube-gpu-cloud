@@ -1,3 +1,19 @@
+# v0.79 현재 상태 — 사용자 SDK·수집·ETA
+
+2026-09-21 KST, 기반 `b0e3e73`, branch main. 먼저 [보고 계약](user-training-reporting.md) → [검증 JSON](../evidence/user-training-reporting-2026-09-21.json) → [checkpoint 후속 계약](user-training-reporting-plan.md)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+v0.79: **[사용자 학습 SDK·collector·ETA](user-training-reporting.md)를 API/Python/CLI에 연결했다.** 명시적 reporting route, rank 신원 고정, 내구 ACK·종료 watermark·만료/보존을 지원하며 보고는 quota/Credit/실행 기한을 바꾸지 않는다. 실제 torchrun/CSI/GPU와 checkpoint/restore는 후속이다. [검증 JSON](../evidence/user-training-reporting-2026-09-21.json)과 [현재 상태](status.md)를 따른다.
+
+정확히2노드·최대60초 capability에서 `reporting=none|sdk-v1`, checkpoint=none을 지원한다. SDK는 rank당64개·유한 stdout frame·명시 seal을 사용한다. 새 migration047을 임시 시험 DB에 적용하며 과거26개 DB를 시작/migrate하지 않는다. workstation1/Longhorn은 v0.75 이후 재관측하지 않았고 현재 디스크/스토리지 건강은 미확인이다. 이번 실제 클러스터 접속/변경·GPU/torchrun·CSI mount는0이다.
+
+관련 고유**463개** 시험의 최종 결과가 모두 통과했다(신규47개). 최초 권한 조회 fixture의403 기대값을 기존404 계약에 맞추고 재검증했다. source/ACK/수명·ETA·참조 실행, 기존 보고/학습·CLI·이전 DB 보존을 포함한다. Ruff/format502파일·clean mypy319소스·7wheel377자료·OpenAPI/설계 검사 통과, 기존46migration·45동결자료·registry48개 보존을 확인했다. 전체3,269개는 수집만 했으며 전체 suite/원격 CI·실제 GPU 수용은 아니다. 자세한 실패 수정과 raw log hash는 검증 JSON을 따른다.
+
+다음 큰 묶음은 **UW-TRAIN-CP-1/2**다. 사용자 checkpoint의 rank별 manifest/경로/size/digest·원자 완료 marker·양 rank barrier·명시 restore lineage·현재 권한/정책·부모의 남은 시간과 Credit admission을 연결한다. 사용자 임의 pickle을 중앙에서 로드하지 않으며 불명 증거로 자동 복원/보류 해제를 하지 않는다. 이후 환경·스토리지 전제 확인→실제 CPU torchrun/gloo→GPU 학습/보고/복원 수용을 진행한다. 사용자 LWS 추론 및 독립 관측/fence·OIDC/HA·장기 실행 운영 수용은 전체 계획에 남는다.
+
+아래는 이전 버전 당시의 이력이다.
+
+---
+
 # v0.78 현재 상태 — 사용자 학습 저장소·Secret
 
 2026-09-20 KST, 기반 `ef3d8f0`, branch main. 먼저 [참조 실행 계약](user-training-references.md) → [SDK/checkpoint 후속 계약](user-training-reporting-plan.md) → [검증 JSON](../evidence/user-training-references-2026-09-20.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.

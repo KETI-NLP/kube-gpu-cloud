@@ -1,0 +1,218 @@
+{
+  "version": "0.79",
+  "base_commit": "b0e3e73",
+  "recorded_at": "2026-09-20T15:00:59.043984+00:00",
+  "status": "completed-local",
+  "product_complete": false,
+  "scope": "UW-TRAIN-REPORT-1/2: optional user SDK, dedicated collector/source, authenticated immutable producer binding, durable ACK/retirement, API/Python/CLI progress and all-rank phase ETA",
+  "capability": {
+    "nodes": 2,
+    "max_allocated_seconds": 60,
+    "report_profile": "user-training-report-v1",
+    "source": "kubernetes-user-training-log-v1",
+    "reports_per_rank": 64,
+    "log_bytes_exclusive_max": 262144,
+    "checkpoint": "none",
+    "reporting_none_supported": true
+  },
+  "verification": {
+    "tests": {
+      "related_unique_final_passed": 463,
+      "new_tests": 47,
+      "all_suite_collected_only": 3269,
+      "full_suite_run": false,
+      "remote_ci_run": false,
+      "main_regression": {
+        "passed": 442,
+        "initial_failed": 1,
+        "failure": "new ACL fixture expected403; existing anti-enumeration contract returns404; corrected and passed in report-final"
+      },
+      "final_followups": {
+        "report-final.log": "56 passed, 2 warnings in 219.11s (0:03:39)",
+        "upgrade-final.log": "1 passed, 2 warnings in 4.00s",
+        "cli-boundaries.log": "5 passed, 2 warnings in 9.19s",
+        "wire-eta-final.log": "9 passed, 2 warnings in 7.15s",
+        "unregistered-expiry.log": "1 passed, 2 warnings in 6.60s",
+        "completion-compatibility.log": "4 passed, 33 deselected, 2 warnings in 20.79s",
+        "eta-revocation.log": "2 passed, 2 warnings in 11.52s"
+      },
+      "environment": "new /tmp PostgreSQL, FastAPI TestClient, injected Kubernetes API/logs; separate local HTTP API/CLI process; no live Kubernetes or torchrun",
+      "coverage": [
+        "two node-rank SDK step/token patterns, arbitrary phases and unknown totals",
+        "source/attempt/epoch/rank/producer/boot/Pod binding rejection",
+        "Pod/Job/config/namespace/Queue evidence checks before and after logs",
+        "UID/spec mutation, log truncation/prefix loss, terminal-unsealed reports",
+        "commit then lost report ACK, collector SQLite reopen, exact duplicate vs changed duplicate, sequence gap",
+        "lost collection/retirement ACK, dynamic seal, post-seal ingest refusal",
+        "expiry before and after registration, retained backlog, confirmed-only 24-hour GC, token removal",
+        "current membership and disabled-agent rejection, slowest-rank ETA, stale collector and mismatched phase",
+        "report operations preserve reservations, grants, usage intervals, ledger and internal Credit holds",
+        "populated schema046 old producer/report/collection/revocation/retirement rows survive upgrade twice",
+        "new progress CLI through local HTTP server and Python client"
+      ],
+      "repairs": [
+        "fixture GET Pod had returned Job; added correct read-only Pod handler",
+        "fixture expected agent HTTP200 for producer registration; accepts documented201",
+        "new ACL assertion corrected to404",
+        "legacy retirement fixture request hash corrected to existing64hex requirement",
+        "normal Kubernetes job-tracking finalizer allowed while foreign finalizers rejected",
+        "same Complete watermark can recover after lost ACK and collector status sequence advance; legacy retirement reason preserved"
+      ]
+    },
+    "static": {
+      "ruff": "pass",
+      "format_files": 502,
+      "mypy_sources": 319,
+      "openapi": "current",
+      "design": {
+        "requirement_rows": 268,
+        "handoff_hashes": 11,
+        "local_links": 1876,
+        "fences": "balanced"
+      }
+    },
+    "artifacts": {
+      "wheels": {
+        "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+          "sha256": "e653ec0a9273bc6c051b3cf42696c89405a100d5d77c3ef12314c0159ebb8948",
+          "source_data_files": 54
+        },
+        "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+          "sha256": "4633a539affc034badd8a1002647cefa8b7997bff5f9e4fdd6bdcd014bc621ca",
+          "source_data_files": 13
+        },
+        "gpu_platform_client-0.1.0-py3-none-any.whl": {
+          "sha256": "e950ccbdde0dbc22d0f386955d5e1b7394cf92dc354a60b4def781b3d6983470",
+          "source_data_files": 6
+        },
+        "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+          "sha256": "4a031500f0ac857be5ae269fff535af3a52004c014ad852d42bcacc8351522df",
+          "source_data_files": 16
+        },
+        "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+          "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+          "source_data_files": 29
+        },
+        "gpu_platform_server-0.1.0-py3-none-any.whl": {
+          "sha256": "0fd5c41142bb12f25adae3be41dacc00d18d1a4f02f892c4191763cce886f21a",
+          "source_data_files": 252
+        },
+        "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+          "sha256": "7ad6843440981dece2f9278ae8e838e843eb3ffe22f24ae8bd69172b5ad7defb",
+          "source_data_files": 7
+        }
+      },
+      "old_migrations_unchanged": 46,
+      "frozen_files_unchanged": 45,
+      "registry_packages_unchanged": 48
+    },
+    "databases": {
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "historical_databases": 26,
+      "starts_or_migrations": 0
+    },
+    "raw_logs": {
+      ".local/workloads-v079/cli-boundaries.log": {
+        "sha256": "8ec50176c0c11f9f7d6649ebfe4b20a9fcd05df5629aa5d678f34151e6d600b2"
+      },
+      ".local/workloads-v079/collection.log": {
+        "sha256": "7be67e7b885db9cbc1f1b3a639bf0b26ea6bbc45a81141b20e3f7f47026ae13b"
+      },
+      ".local/workloads-v079/completion-compatibility.log": {
+        "sha256": "56148e8db9e56284113af4a7ae6005f971f304096e745f2a10aafa94cb25b13c"
+      },
+      ".local/workloads-v079/design.log": {
+        "sha256": "a758652ecc250a136bdb7d38dbc067dfdb6040f16c2fcd1792873e03a033d9a3"
+      },
+      ".local/workloads-v079/eta-api-final.log": {
+        "sha256": "15d89c22c57a8f337dc72d21bf37c2a23802b66ef08fe3c9c7d70b2614ba703f"
+      },
+      ".local/workloads-v079/eta-revocation.log": {
+        "sha256": "3836f364a0928b1e833b2ae6985c9eec73161c93e78ca183297ccc290e2d62bc"
+      },
+      ".local/workloads-v079/format.log": {
+        "sha256": "a7d2b9cf105c4d7d41dda4a60e774308c75fd880fe4b0613ac4961587a79b862"
+      },
+      ".local/workloads-v079/lifecycle-upgrade-final.log": {
+        "sha256": "b11d2b3c5c6cfc294d2a7c61357893d0ec5b4e9ae45eb554216b6046ca13c36f"
+      },
+      ".local/workloads-v079/mypy.log": {
+        "sha256": "3adfda9ee552433e47e3220b3a5316b3c7e195dec5e669938ac553a7f7bf6d71"
+      },
+      ".local/workloads-v079/openapi.log": {
+        "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+      },
+      ".local/workloads-v079/regression.log": {
+        "sha256": "d78d8e1fdd0753d64e5b0b9fda90a9ab24e40f20db4cf8bd8a22557fb001b129"
+      },
+      ".local/workloads-v079/related-collection.log": {
+        "sha256": "69256418849c7a661018add500fbcaf5370b672eed79e8349a059eb615bf826c"
+      },
+      ".local/workloads-v079/report-final.log": {
+        "sha256": "8da8cc6daf979f592ce973164f4116fa6bf4f0cb6262fbfd4b2c19f8a7dcb445"
+      },
+      ".local/workloads-v079/ruff.log": {
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      ".local/workloads-v079/unregistered-expiry.log": {
+        "sha256": "1eba27e41fbf4a8f8b2287bd607ce418ed881a357c240b500d6d38453c89942d"
+      },
+      ".local/workloads-v079/upgrade-final.log": {
+        "sha256": "52734a19b153be376e4fab42812b4ecbe1446dc37da6eb82f91e814d047f1012"
+      },
+      ".local/workloads-v079/wheels.log": {
+        "sha256": "67b755fae9e1be25ef46e96c4a8bf4ddd6286d4579ad59c72a7ea405164f0f09"
+      },
+      ".local/workloads-v079/wire-eta-final.log": {
+        "sha256": "4b57c0cd83e59f593fccfbd377f0648c6ef19a8bc0079e4c519ad7fb37e6a409"
+      }
+    }
+  },
+  "environment": {
+    "cluster_requests": 0,
+    "cluster_mutations": 0,
+    "gpu_or_torchrun_runs": 0,
+    "csi_mount_tests": 0,
+    "historical_databases_started_or_migrated": 0,
+    "last_cluster_observation": "v0.75; workstation1 disk/Longhorn current health not reverified"
+  },
+  "next": [
+    "UW-TRAIN-CP-1/2: user checkpoint manifests/all-rank barrier, explicit restore lineage, remaining time and current Credit/authority",
+    "storage/environment gates, actual CPU torchrun/gloo then GPU training/reporting/checkpoint acceptance",
+    "user LWS inference, independent measurement/fence, OIDC/HA and long-running operational acceptance"
+  ],
+  "limitations": [
+    "bounded experimental two-node60second capability",
+    "stdout before collector spool commit is not durable; missing/truncated source is reported, not reconstructed",
+    "optional reporting does not gate execution cleanup; operator retains source evidence until collection/retirement",
+    "Complete denotes delivered report stream, not training success/release/settlement",
+    "checkpoint/restore and live cluster/GPU acceptance remain unimplemented or unverified in this batch"
+  ]
+}

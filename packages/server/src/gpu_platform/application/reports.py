@@ -32,9 +32,19 @@ class ReportService:
             u.commit()
             return result
 
-    def read(self, token, workload_id, page=None):
+    def read(self, token, workload_id, page=None, *, user=False):
         with self.uow() as u:
             actor = u.identity.authenticate(hashlib.sha256(token.encode()).hexdigest())
+            if user:
+                from gpu_platform.domain.models import Problem
+
+                submission = u.user_workloads.get(actor, workload_id)
+                u.identity.authorize(
+                    actor, submission["project_id"], "view", submission["owner_id"]
+                )
+                if not submission.get("execution"):
+                    raise Problem("ExecutionNotStarted", 409, "실행된 사용자 작업이 필요합니다.")
+                workload_id = submission["execution"]["workload_id"]
             workload = u.workloads.get(actor, workload_id)
             u.identity.authorize(actor, workload["project_id"], "view")
             return u.reports.history(workload, *page) if page else u.reports.latest(workload)

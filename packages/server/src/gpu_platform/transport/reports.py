@@ -9,9 +9,12 @@ from gpu_platform.transport.schemas import Input
 
 
 class Producer(Input):
-    source: Literal["local-spool", "kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"] = (
-        "local-spool"
-    )
+    source: Literal[
+        "local-spool",
+        "kubernetes-pod-log-v1",
+        "kubernetes-checkpoint-log-v1",
+        "kubernetes-user-training-log-v1",
+    ] = "local-spool"
     id: UUID
     attempt_id: UUID
     epoch: int = Field(strict=True, ge=1, le=2**63 - 1)
@@ -45,7 +48,7 @@ class ProgressReport(Input):
 class CollectionStatus(Input):
     seq: int = Field(strict=True, ge=1, le=2**63 - 1)
     state: Literal["Healthy", "LogsUnavailable", "InvalidEvidence", "CapacityExceeded", "Complete"]
-    collected_seq: int = Field(strict=True, ge=0, le=7)
+    collected_seq: int = Field(strict=True, ge=0, le=64)
 
 
 class CollectionView(Input):
@@ -64,7 +67,12 @@ class RevocationView(Input):
 
 
 class ProducerView(Input):
-    source: Literal["local-spool", "kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"]
+    source: Literal[
+        "local-spool",
+        "kubernetes-pod-log-v1",
+        "kubernetes-checkpoint-log-v1",
+        "kubernetes-user-training-log-v1",
+    ]
     id: UUID
     attempt_id: UUID
     rank: int
@@ -80,16 +88,16 @@ class ReportAck(Input):
 
 
 class RetainedReport(Input):
-    seq: int = Field(strict=True, ge=1, le=7)
+    seq: int = Field(strict=True, ge=1, le=64)
     body_hash: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
 class RetirementRequest(Input):
     state: Literal["Complete", "Expired", "Quarantined"]
     reason: str = Field(min_length=1, max_length=256, pattern=r".*\S.*")
-    collected_seq: int = Field(strict=True, ge=0, le=7)
-    acknowledged_seq: int = Field(strict=True, ge=0, le=7)
-    pending: list[RetainedReport] = Field(max_length=7)
+    collected_seq: int = Field(strict=True, ge=0, le=64)
+    acknowledged_seq: int = Field(strict=True, ge=0, le=64)
+    pending: list[RetainedReport] = Field(max_length=64)
 
 
 class RetirementReceipt(Input):
@@ -135,13 +143,20 @@ class EtaView(Input):
 
 
 class RankProgress(Input):
+    eta: EtaView | None = None
     retirement: RetirementReceipt | None = None
     rank: int
     producer_id: UUID | None
     latest: ReceivedReport | None
     health: Literal["disabled", "expired", "revoked", "missing", "stale", "fresh"]
     source: (
-        Literal["local-spool", "kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"] | None
+        Literal[
+            "local-spool",
+            "kubernetes-pod-log-v1",
+            "kubernetes-checkpoint-log-v1",
+            "kubernetes-user-training-log-v1",
+        ]
+        | None
     ) = None
     collection: CollectionView | None = None
 
@@ -160,7 +175,7 @@ class ProgressView(Input):
     workload_id: UUID
     attempt_id: UUID
     as_of: AwareDatetime
-    aggregation: Literal["rank-0-global"]
+    aggregation: Literal["rank-0-global", "slowest-rank-phase"]
     ranks: list[RankProgress]
     progress: ProgressReport | None
     eta: EtaView
@@ -251,6 +266,10 @@ def register_reports(app, service, run, token):
                 token(authorization), agent_id, producer_id, body.model_dump(mode="json")
             )
         )
+
+    @app.get("/api/v1/user-workloads/{identity}/progress", response_model=ProgressView)
+    def user_latest(identity: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: reports.read(token(authorization), identity, user=True))
 
     @app.get("/api/v1/workloads/{workload_id}/progress", response_model=ProgressView)
     def latest(workload_id: UUID, authorization: str | None = Header(default=None)):

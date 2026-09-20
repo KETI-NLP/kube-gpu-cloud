@@ -16,6 +16,8 @@ class UserTrainingConfig(CpuConfig):
             if not isinstance(values, dict):
                 raise ValueError()
             UserTrainingReferences.model_validate(values.get("references", {}))
+            if values.get("report_profile") not in (None, "user-training-report-v1"):
+                raise ValueError()
             ranks = [NodeBinding.model_validate(r) for r in values["ranks"]]
             ObjectRef.model_validate(values["queue"])
             if (
@@ -31,7 +33,15 @@ class UserTrainingConfig(CpuConfig):
             common = {
                 k: v
                 for k, v in values.items()
-                if k not in {"ranks", "queue", "gpu_class", "gpu_resource", "references"}
+                if k
+                not in {
+                    "ranks",
+                    "queue",
+                    "gpu_class",
+                    "gpu_resource",
+                    "references",
+                    "report_profile",
+                }
             }
             self.rank_configs = [
                 UserCpuConfig(

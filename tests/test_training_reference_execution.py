@@ -227,7 +227,13 @@ def test_old_training_route_wire_shape_and_registration_receipt_are_unchanged(h,
 
 
 @pytest.mark.parametrize(
-    "source", ["local-spool", "kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"]
+    "source",
+    [
+        "local-spool",
+        "kubernetes-pod-log-v1",
+        "kubernetes-checkpoint-log-v1",
+        "kubernetes-user-training-log-v1",
+    ],
 )
 @pytest.mark.parametrize("rank", [0, 1])
 def test_legacy_reporting_cannot_bypass_user_training_capability(

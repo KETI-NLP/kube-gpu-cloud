@@ -1,6 +1,7 @@
 """Agent-scoped, irreversible reporting retirement; never closes allocation intervals."""
 
 from gpu_platform_evidence import digest
+from gpu_platform_sdk.user_reporting import MAX_REPORTS, SOURCE
 from psycopg.types.json import Jsonb
 
 from gpu_platform.domain.models import Problem
@@ -38,7 +39,11 @@ class Retirement:
 
     def retire(self, agent, producer_id, body):
         producer = self.producer(agent, producer_id)
-        if producer["source"] not in {"kubernetes-pod-log-v1", "kubernetes-checkpoint-log-v1"}:
+        if producer["source"] not in {
+            "kubernetes-pod-log-v1",
+            "kubernetes-checkpoint-log-v1",
+            SOURCE,
+        }:
             raise Problem("ReportScopeMismatch", 409, "고정 Pod 수집기 보고자가 필요합니다.")
         hashed = digest(body)
         old = self.c.execute(
@@ -55,7 +60,11 @@ class Retirement:
         if body["state"] == "Expired" and now < producer["expires_at"]:
             raise Problem("ReportNotExpired", 409, "서버 기준 보고 기한이 지나지 않았습니다.")
         contract = producer["progress_contract"] or {"baseline": 0, "end": 3}
-        maximum = contract["end"] - contract["baseline"] + 1
+        maximum = (
+            MAX_REPORTS
+            if producer["source"] == SOURCE
+            else contract["end"] - contract["baseline"] + 1
+        )
         head, ack = body["collected_seq"], body["acknowledged_seq"]
         if not 0 <= ack <= head <= maximum or [p["seq"] for p in body["pending"]] != list(
             range(ack + 1, head + 1)
@@ -80,8 +89,9 @@ class Retirement:
             "SELECT body FROM control.report_collection_status WHERE producer_id=%s", (producer_id,)
         ).fetchone()
         if body["state"] == "Complete" and (
-            head != maximum
-            or stored != maximum
+            (head != maximum if producer["source"] != SOURCE else head < 1)
+            or stored != head
+            or (collection and collection["body"]["collected_seq"] != head)
             or not collection
             or collection["body"]["state"] != "Complete"
         ):

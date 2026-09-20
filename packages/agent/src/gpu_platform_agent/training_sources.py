@@ -11,7 +11,12 @@ from gpu_platform_agent.volcano_jobs import VolcanoConfig, VolcanoJobs
 
 
 def configuration(directory, values):
+    from gpu_platform_agent.user_training_config import UserTrainingConfig
+    from gpu_platform_agent.user_training_jobs import UserTrainingJobs
+
     runtime = json.loads((directory / "identity.json").read_text()).get("runtime")
+    if runtime == UserTrainingJobs.runtime:
+        return UserTrainingConfig(values)
     if runtime == VolcanoJobs.runtime:
         return VolcanoConfig(values)
     if runtime == DdpJobs.runtime:
@@ -20,6 +25,11 @@ def configuration(directory, values):
 
 
 def backend(api, config):
+    from gpu_platform_agent.user_training_config import UserTrainingConfig
+    from gpu_platform_agent.user_training_jobs import UserTrainingJobs
+
+    if isinstance(config, UserTrainingConfig):
+        return UserTrainingJobs(api, config)
     return VolcanoJobs(api, config) if isinstance(config, VolcanoConfig) else DdpJobs(api, config)
 
 

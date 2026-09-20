@@ -452,6 +452,9 @@ class Client:
             "GET", "/api/v1/accounting/reconciliation", params={"project_id": project}
         )
 
+    def user_workload_progress(self, identity):
+        return self.request("GET", f"/api/v1/user-workloads/{identity}/progress")
+
     def progress(self, workload_id):
         return self.request("GET", f"/api/v1/workloads/{workload_id}/progress")
 

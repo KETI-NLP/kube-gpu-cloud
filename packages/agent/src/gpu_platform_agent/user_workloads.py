@@ -77,7 +77,16 @@ def compile_workload(spec, policy, binding, *, now=None):
             "LauncherEnvironmentReserved",
         )
     require(
-        s.reporting.mode == "none" and s.checkpoint.mode == "none",
+        s.checkpoint.mode == "none"
+        and (
+            (s.reporting.mode == "none" and b.report_profile is None)
+            or (
+                s.reporting.mode == "sdk-v1"
+                and s.adapter == "torchrun-v1"
+                and s.resources.nodes == 2
+                and b.report_profile == "user-training-report-v1"
+            )
+        ),
         "ReportCheckpointBindingUnavailable",
     )
     require(
@@ -266,6 +275,20 @@ def compile_workload(spec, policy, binding, *, now=None):
             }
             for r in sorted(s.secret_refs, key=lambda r: r.environment_name)
         )
+        if b.report_profile:
+            env.extend(
+                [
+                    {"name": "GPU_PLATFORM_ATTEMPT_ID", "value": str(b.attempt_id)},
+                    {"name": "GPU_PLATFORM_NODE_RANK", "value": str(node.rank)},
+                    {"name": "GPU_PLATFORM_REPORT_PROFILE", "value": b.report_profile},
+                    {
+                        "name": "GPU_PLATFORM_POD_UID",
+                        "valueFrom": {
+                            "fieldRef": {"apiVersion": "v1", "fieldPath": "metadata.uid"}
+                        },
+                    },
+                ]
+            )
         argv = list(s.argv)
         if b.queue:
             argv = [
@@ -389,7 +412,9 @@ def compile_workload(spec, policy, binding, *, now=None):
         "state": "CompiledSuspendedNotAdmitted",
         "revision_sha256": b.revision_sha256,
         "compiled_at": now.isoformat(),
-        "binding": b.model_dump(mode="json"),
+        "binding": b.model_dump(
+            mode="json", exclude={"report_profile"} if b.report_profile is None else set()
+        ),
         "objects": objects,
         "execution_enabled": False,
         "reservation_created": False,

@@ -28,6 +28,8 @@ class TrainingAgentRoute(Contract):
     max_cpu_millicores_per_node: int = Field(strict=True, ge=1, le=32000, default=32000)
     max_memory_bytes_per_node: int = Field(strict=True, ge=1, le=137438953472, default=137438953472)
 
+    report_profile: Literal["user-training-report-v1"] | None = None
+
     storage_grants: tuple[StorageGrant, ...] | None = Field(default=None, max_length=256)
     secret_grants: tuple[SecretGrant, ...] | None = Field(default=None, max_length=256)
 
@@ -56,7 +58,8 @@ class TrainingAgentRoute(Contract):
         secrets = {g.secret_id: g for g in self.secret_grants or ()}
         r = spec.resources
         return (
-            self.pool_id == r.pool_id
+            (spec.reporting.mode == "none" or self.report_profile == "user-training-report-v1")
+            and self.pool_id == r.pool_id
             and self.valid_until > now
             and {n.architecture for n in self.nodes} <= {i.architecture for i in spec.images}
             and r.gpu_class == self.gpu_class
