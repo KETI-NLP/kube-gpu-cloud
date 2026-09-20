@@ -159,6 +159,8 @@ def training(tmp_path):
 
 
 def command(training, attempt, action="Authorize", generation=1):
+    from gpu_platform_agent.user_training_route import build_route
+
     bundle, spec, policy = training
     value = cmd(bundle, attempt, action, generation)
     if action == "Authorize":
@@ -170,6 +172,7 @@ def command(training, attempt, action="Authorize", generation=1):
                 "spec": spec,
                 "policy": policy,
                 "configuration_sha256": digest(bundle[2].values),
+                "route": build_route(bundle[2].values, iso(bundle[3][0] + 3600000)),
             },
         )
     value["body_hash"] = digest(value["body"])
@@ -205,7 +208,7 @@ def test_stages_two_ranks_before_activation_and_aggregates_real_envelopes(traini
         assert len(result["allocations"]) == 2
         assert sum(a["gpu"] for a in result["allocations"]) == 4
         assert sum(a["cpu"] for a in result["allocations"]) == 16000
-        assert result["group"]["contract"] == "user-training-group-kernel-v1"
+        assert result["group"]["contract"] == "user-training-group-v1"
         for i, a in enumerate(api.apis):
             container = a.job["spec"]["template"]["spec"]["containers"][0]
             assert container["command"] == ["torchrun"]
@@ -745,7 +748,7 @@ def test_partial_staging_expires_without_activating_either_rank(training):
         assert state(journal)["allocations"] == []
 
 
-def test_kernel_runtime_is_not_publicly_registerable_or_startable(h, training):
+def test_training_runtime_requires_route_and_matching_execution_agent(h, training):
     from test_user_cpu_execution import start
     from test_user_submissions import create, installed, sql
 
@@ -773,7 +776,7 @@ def test_kernel_runtime_is_not_publicly_registerable_or_startable(h, training):
     row = create(h, spec)
     assert row.status_code == 201, row.text
     response = start(h, row.json())
-    assert response.status_code == 422
+    assert response.status_code == 409
     assert not sql(h, "SELECT * FROM control.outbox")
     assert not sql(h, "SELECT * FROM control.workloads")
 

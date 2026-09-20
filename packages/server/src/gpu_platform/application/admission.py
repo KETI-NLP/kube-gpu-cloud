@@ -69,5 +69,5 @@ def release_unissued_user(u, actor, row, reason):
 
 
 def require_dispatchable(workload):
-    if workload["coordinator"] not in {"batch", "user-cpu"}:
+    if workload["coordinator"] not in {"batch", "user-cpu", "user-training"}:
         raise Problem("CoordinatorMismatch", 409, "실행 가능한 coordinator가 필요합니다.")

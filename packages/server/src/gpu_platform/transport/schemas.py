@@ -140,6 +140,11 @@ class UsageView(BaseModel):
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
         "kubernetes-ddp-volcano-experimental",
+        "serving-reservation-only",
+        "kubernetes-serving-experimental",
+        "user-reservation-only",
+        "kubernetes-user-cpu-experimental",
+        "kubernetes-user-training-experimental",
         "mixed",
     ]
     evidence: str

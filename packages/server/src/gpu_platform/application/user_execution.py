@@ -1,9 +1,10 @@
-"""User CPU start is an atomic replacement of optional preparation, never a mode change."""
+"""User execution start is an atomic replacement of optional preparation, never a mode change."""
 
 from datetime import datetime
 
 from gpu_platform_contracts.planning import DraftError
 from gpu_platform_contracts.user_cpu import require_cpu_execution
+from gpu_platform_contracts.user_training import require_training_execution
 from gpu_platform_contracts.workloads import PolicySnapshot
 
 from gpu_platform.application.admission import reserve_resources
@@ -38,10 +39,13 @@ class UserExecutionService:
             if u.identity.workload_revoked({**row, "submitter_id": row["owner_id"]}):
                 raise Problem("PermissionRevoked", 403, "제출 후 권한이 철회되었습니다.")
             try:
-                spec = require_cpu_execution(row["spec"])
+                training = row["spec"]["adapter"] == "torchrun-v1"
+                spec = (require_training_execution if training else require_cpu_execution)(
+                    row["spec"]
+                )
             except DraftError as error:
                 raise Problem(
-                    error.code, 422, "현재 실행 기능은 단일 CPU·60초·운영자 승인 참조 작업입니다."
+                    error.code, 422, "승인된 CPU 또는 2노드 학습 capability가 필요합니다."
                 ) from None
             policy, _ = UserWorkloadService.evaluate(u, owner, spec)
             agent = u.user_workloads.execution_agent(owner, project, spec)
@@ -65,7 +69,7 @@ class UserExecutionService:
                 u.workloads.observe(old["id"], old["generation"], True)
             accounting = {
                 "project_id": str(project),
-                "kind": "user-container",
+                "kind": "user-torchrun" if training else "user-container",
                 "submission_id": str(identity),
                 "revision_sha256": row["revision_sha256"],
                 "policy_sha256": policy["policy_sha256"],
@@ -73,7 +77,10 @@ class UserExecutionService:
                 "limits": {"max_allocated_ms": spec.max_allocated_seconds * 1000},
             }
             wid, _ = u.workloads.create(
-                owner, accounting, coordinator="user-cpu", agent_id=agent["id"]
+                owner,
+                accounting,
+                coordinator="user-training" if training else "user-cpu",
+                agent_id=agent["id"],
             )
             w = u.workloads.get(owner, wid, lock=True)
             grant = reserve_resources(u, owner, w, accounting["limits"]["max_allocated_ms"])
@@ -84,14 +91,16 @@ class UserExecutionService:
                 raise Problem("PolicyWindowTooShort", 409, "시작 창을 포함하는 정책이 필요합니다.")
             context = {"spec": row["spec"], "policy": policy["policy"]}
             if agent["routing"]:
-                from gpu_platform_contracts.agent_routes import AgentRoute
+                from gpu_platform_contracts.training_routes import parse_route
 
-                route = AgentRoute.model_validate(agent["routing"])
+                route = parse_route(agent["routing"])
                 if route.valid_until < datetime.fromisoformat(grant["start_before"]):
                     raise Problem(
                         "AgentRouteWindowTooShort", 409, "시작 창을 포함하는 route가 필요합니다."
                     )
                 context["route"] = agent["routing"]
+                if training:
+                    context["configuration_sha256"] = route.configuration_sha256
             row = u.user_workloads.start(owner, row, w, policy, agent)
             u.operations.create(
                 owner,
@@ -117,7 +126,7 @@ class UserExecutionService:
 
 def check_execution_policy(u, actor, w):
     """A published replacement fences this attempt; Stop never depends on this check."""
-    if w["coordinator"] != "user-cpu":
+    if w["coordinator"] not in {"user-cpu", "user-training"}:
         return
     from gpu_platform_contracts.workloads import WorkloadSpec
 

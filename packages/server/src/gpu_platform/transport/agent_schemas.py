@@ -3,6 +3,7 @@ from typing import Literal
 from uuid import UUID
 
 from gpu_platform_contracts.agent_routes import AgentRoute
+from gpu_platform_contracts.training_routes import TrainingAgentRoute, TrainingGroupReference
 from pydantic import AwareDatetime, BaseModel, Field
 
 from gpu_platform.transport.group_schemas import GroupReference
@@ -10,7 +11,7 @@ from gpu_platform.transport.schemas import Input
 
 
 class AgentRegistration(Input):
-    routing: AgentRoute | None = None
+    routing: AgentRoute | TrainingAgentRoute | None = None
     volcano_checkpoint_profile: Literal["rank-pvc-report-v1"] | None = None
     fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
@@ -27,6 +28,7 @@ class AgentRegistration(Input):
         "local-simulated",
         "kubernetes-cpu-experimental",
         "kubernetes-user-cpu-experimental",
+        "kubernetes-user-training-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
         "kubernetes-ddp-volcano-experimental",
@@ -39,7 +41,7 @@ class AgentUpdate(Input):
 
 
 class AgentView(BaseModel):
-    routing: AgentRoute | None = None
+    routing: AgentRoute | TrainingAgentRoute | None = None
     volcano_checkpoint_profile: Literal["rank-pvc-report-v1"] | None = None
     fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
@@ -58,6 +60,7 @@ class AgentView(BaseModel):
         "local-simulated",
         "kubernetes-cpu-experimental",
         "kubernetes-user-cpu-experimental",
+        "kubernetes-user-training-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
         "kubernetes-ddp-volcano-experimental",
@@ -81,7 +84,7 @@ class ExecutionReference(Input):
 
 class Result(Input):
     execution: ExecutionReference | None = None
-    group: GroupReference | None = None
+    group: GroupReference | TrainingGroupReference | None = None
     applied_generation: int = Field(strict=True, ge=1, le=2**63 - 1)
     desired: Literal["Run", "Cancel"]
     release_verified: bool = Field(strict=True)
@@ -89,6 +92,7 @@ class Result(Input):
         "local-simulated",
         "kubernetes-cpu-experimental",
         "kubernetes-user-cpu-experimental",
+        "kubernetes-user-training-experimental",
         "kubernetes-gpu-experimental",
         "kubernetes-ddp-experimental",
         "kubernetes-ddp-volcano-experimental",

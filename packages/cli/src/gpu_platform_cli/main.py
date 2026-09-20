@@ -411,7 +411,9 @@ def agent_register(
     namespace: Annotated[str, typer.Option()],
     key: Annotated[str, typer.Option()],
     reason: Annotated[str, typer.Option()],
-    routing: Annotated[Path | None, typer.Option(help="Operator CPU route JSON file")] = None,
+    routing: Annotated[
+        Path | None, typer.Option(help="Operator CPU or training route JSON file")
+    ] = None,
 ):
     with connection(ctx) as client:
         identity = json.loads((directory / "identity.json").read_text())
@@ -429,11 +431,9 @@ def agent_register(
             "runtime": identity.get("runtime", "local-simulated"),
         }
         if routing is not None:
-            from gpu_platform_contracts.agent_routes import AgentRoute
+            from gpu_platform_contracts.training_routes import parse_route
 
-            values["routing"] = AgentRoute.model_validate_json(routing.read_text()).model_dump(
-                mode="json"
-            )
+            values["routing"] = parse_route(json.loads(routing.read_text())).model_dump(mode="json")
         if identity.get("volcano_checkpoint_profile"):
             values["volcano_checkpoint_profile"] = identity["volcano_checkpoint_profile"]
         if identity.get("fault_probe_profile"):

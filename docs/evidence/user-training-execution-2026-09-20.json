@@ -1,0 +1,170 @@
+{
+  "version": "v0.77",
+  "date_kst": "2026-09-20",
+  "base_commit": "bf1e178",
+  "status": "BoundedUserTorchrunPublicAdmissionAndAccountingLocallyVerifiedLiveAcceptancePending",
+  "implemented": [
+    "Dedicated immutable operator training route with Queue, ordered node identities, architecture, GPU class, resource ceilings, configuration digest and expiry",
+    "Public API/Python/CLI register-submit-start-status-cancel and explicit agent backend selection",
+    "Atomic user-training coordinator, quota and internal Credit hold, optional preparation reservation transfer and durable dispatch",
+    "Typed all-rank evidence, immutable identity pins, allocation resource matching and exact aggregate ledger settlement",
+    "Unknown retains capacity and Credit; authenticated negative execution proof cannot erase previous allocations",
+    "Out-of-order observation ACK gaps, replay/ACK loss and journal restart without duplicate jobs or charges",
+    "Migration046 with coordinator, route and evidence history guards; populated schema044/045 upgrades preserve agent identities and receipts"
+  ],
+  "verification": {
+    "related_unique_tests": 492,
+    "related_final_passed": 492,
+    "new_tests": 90,
+    "known_failures": [],
+    "reports": {
+      "integration": {
+        "tests": 54,
+        "failed_in_this_run": [
+          "tests.test_user_training_cli::test_training_cli_register_submit_start_cancel"
+        ],
+        "xml_sha256": "244ac5e63d28b8b2e276951038ddd157fed07670bde48e9a0a0c4a9244dbdc31"
+      },
+      "regression": {
+        "tests": 425,
+        "failed_in_this_run": [],
+        "xml_sha256": "dbeaeada15be055f7b78a404723379185d4ec5216f238eec209fae169e678deb"
+      },
+      "guards": {
+        "tests": 7,
+        "failed_in_this_run": [],
+        "xml_sha256": "78b03c33fd52353cf4d601d22bef69a77776eb575afb932148ccbef5ccfa09ee"
+      },
+      "cli-final": {
+        "tests": 5,
+        "failed_in_this_run": [],
+        "xml_sha256": "80dc8de4f684ca63ae6987744b10ccf6ebb47b01eafdbcd9ee2913931e4e6158"
+      },
+      "http-final": {
+        "tests": 4,
+        "failed_in_this_run": [],
+        "xml_sha256": "e5ec90e0360931bc3acb933e962c8a19721e32711a0414b805684897a42ec09f"
+      },
+      "evidence-final": {
+        "tests": 54,
+        "failed_in_this_run": [],
+        "xml_sha256": "eeaf51bcd299bd3d397e7c99aeb6e5166750e1a654e6c0bbd923aa15d8d3bd6b"
+      },
+      "receipt-final": {
+        "tests": 7,
+        "failed_in_this_run": [],
+        "xml_sha256": "6711fa16551403cfa2fbb2e793e29775521062661dd9656eea8456ae0f9027d0"
+      }
+    },
+    "initial_failure_resolution": [
+      "Receipt/worker race review found that negative execution proof also needs already received allocations, not only usage_intervals. Added received-interval start/end consistency and negative-proof checks; final full training integration rerun covers the new regressions.",
+      "Public usage response schema lacked user/serving/reservation runtime values. Added all persisted accounting modes and verified training settlement through the real HTTP response model.",
+      "Initial combined training run: 95 passed and one CPU-only training route failure. Registration excludes null values, so GPU optional fields now default to None; complete integration rerun passed that case.",
+      "CLI route parser initially only recognized CPU routes. It now validates either shared CPU or training contract; real local HTTP CLI test covers training registration.",
+      "Integration run: 53 passed, CLI test expected submission state Stopping. Existing contract keeps ExecutionRequested and exposes execution.desired=Cancel. Corrected the assertion and documented the state split; final CLI and boundary rerun passed all five.",
+      "First regression command named a nonexistent test_architecture.py and collected no tests. Corrected file list and ran actual package boundary test in cli-final."
+    ],
+    "full_suite_collected": 3158,
+    "full_suite_executed": false,
+    "remote_ci": false,
+    "ruff_format_files": 492,
+    "mypy_clean_sources": 314,
+    "openapi_snapshot": "updated and checked",
+    "migration_added": "046_user_training_execution.sql",
+    "migration_applied_to": "new temporary test databases only",
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "12143df4d995766fbf96bbebd8a95946c146168d96086be504530f4b775536ca",
+        "source_data_files": 53
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "5d378231388f2d582a75eed4ca3cfa4dc0f3c47ebd677956f0a72d83dd141687",
+        "source_data_files": 13
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "fd306baf9d14331d33b4f37a8415e99b5ffc55d2d5ed08fcf990b12d0ee48a68",
+        "source_data_files": 6
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "8bb58d232155d8d5edace29c4a644d357aed286f13d40312188eb14969a4d968",
+        "source_data_files": 15
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "ef4c85a97edd60b44a224212b40e2c31f69c593e954efcd1f26531f5e8056b7b",
+        "source_data_files": 249
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      }
+    },
+    "old_migrations_unchanged": 45,
+    "frozen_files_unchanged": 45,
+    "registry_packages_unchanged": 48,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1794,
+      "fences": "balanced"
+    },
+    "databases": {
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "historical_databases": 26,
+      "starts_or_migrations": 0
+    },
+    "raw_directory": ".local/workloads-v077"
+  },
+  "environment": {
+    "cluster_requests": 0,
+    "cluster_mutations": 0,
+    "gpu_jobs": 0,
+    "torchrun_processes": 0,
+    "storage_mount_acceptance_attempted": false,
+    "historical_database_starts_or_migrations": 0,
+    "new_persistent_development_databases": 0,
+    "last_cluster_read_only_observation": "docs/evidence/storage-readiness-2026-09-20-v075.json"
+  },
+  "limitations": [
+    "Exactly two nodes, per-rank GPU0..4/processes<=4/CPU<=32000m/memory<=128GiB, <=60 seconds; no storage/Secret/SDK report/checkpoint in this capability.",
+    "Kubernetes responses are injected. Real local PostgreSQL/HTTP/CLI/SQLite do not establish live Volcano scheduling, PyTorch all-reduce, GPU or storage acceptance.",
+    "Central server validates authenticated agent evidence and immutable compiler digest consistency; it does not independently recompile or measure device utilization.",
+    "Two Job activations are not atomic. Partial failure stops peers; missing or conflicting release evidence retains holds.",
+    "Existing loopback transport scope and operational OIDC/HA/ETA/retention gaps remain. Disk repair and Longhorn readiness were not reobserved."
+  ],
+  "next": [
+    "UW-TRAIN-REF and REPORT: approved rank references, multi-node volume rules, SDK/checkpoint and remaining-budget integration",
+    "UW-TRAIN-LIVE: confirm environment and scoped real CPU torchrun then GPU all-reduce/cancel/timeout/rank-loss acceptance",
+    "User LWS inference, independent measurement/fence, OIDC/HA/ETA/retention operational acceptance"
+  ]
+}

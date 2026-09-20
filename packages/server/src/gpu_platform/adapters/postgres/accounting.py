@@ -199,6 +199,8 @@ class Accounting:
                 if snapshot["mode"]
                 in {
                     "kubernetes-cpu-experimental",
+                    "kubernetes-user-cpu-experimental",
+                    "kubernetes-user-training-experimental",
                     "kubernetes-gpu-experimental",
                     "kubernetes-ddp-experimental",
                     "kubernetes-ddp-volcano-experimental",

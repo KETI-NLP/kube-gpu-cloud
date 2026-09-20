@@ -1,3 +1,19 @@
+# v0.77 현재 상태 — 사용자 멀티노드 학습 API·회계
+
+2026-09-20 KST, 기반 `bf1e178`, branch main. 먼저 [실행 계약](user-training-execution.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-training-execution-2026-09-20.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+v0.77: **[사용자 멀티노드 학습 API·quota/Credit 연결](user-training-execution.md)을 구현했다.** 전용 training route·공개 API/Python/CLI·불변 attempt/rank 신원·양 rank 사용 구간/전체 반환·내부 Credit 정산과 migration046을 연결했다. 제한된2노드·60초·참조/report/checkpoint 없는 범위이며 실제 torchrun/GPU 수용은 남는다. [검증 JSON](../evidence/user-training-execution-2026-09-20.json)과 [현재 상태](status.md)를 따른다.
+
+관련 고유492개 시험의 최종 결과가 모두 통과했다(신규90개 포함). CPU 전용 route의 null 필드 등록 오류를 수정했고 CLI 시험의 submission 상태 기대값을 기존 계약에 맞춰 재검증했다. Ruff/format492파일·clean mypy314소스·7wheel371자료·OpenAPI 갱신/검증을 확인했다. 기존 migration45개·동결자료45개·registry48개를 보존했다. 전체3,158개는 수집만 했으며 전체 suite/원격 CI·실제 torchrun/GPU 수용은 아니다.
+
+이번 클러스터 접속/변경·GPU/torchrun0, 과거 DB26개 시작/migrate0이다. 신규 migration046은 임시 시험 DB에만 적용했다. workstation1/Longhorn은 v0.75 이후 재관측하지 않았으며 디스크·storage 건강은 미확인이다.
+
+다음 큰 묶음은 UW-TRAIN-REF/REPORT와 실제 CPU torchrun/GPU 수용 준비다. 이후 사용자 LWS 추론·독립 측정/fence·OIDC/HA·ETA/보존 운영 수용을 진행한다. [티켓/수용 기준](user-training-execution.md)에 기록했다.
+
+아래는 이전 버전 당시의 이력이다.
+
+---
+
 # v0.76 현재 상태 — 사용자 torchrun 학습 실행 커널
 
 2026-09-20 KST, 기반 `3382b34`, branch main. 먼저 [실행·장애 복구 계약](user-training-kernel.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-training-kernel-2026-09-20.json)을 읽는다. 최신 commit은 저장소의 `git log -1`로 확인한다.

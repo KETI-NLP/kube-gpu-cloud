@@ -1,16 +1,19 @@
-"""Upgrade populated schema044 without rewriting legacy identities or receipts."""
+"""Upgrade populated schema044/045 without rewriting legacy identities or receipts."""
 
 import hashlib
 from importlib.resources import files
 from uuid import uuid4
 
 import psycopg
+import pytest
 from gpu_platform.adapters.postgres.bootstrap import ALICE, PROJECT, TENANT, seed
 from gpu_platform.adapters.postgres.database import migrate
 from psycopg import sql
+from psycopg.types.json import Jsonb
 
 
-def test_044_agent_and_receipt_survive_route_upgrade(postgres):
+@pytest.mark.parametrize("base", [44, 45])
+def test_agent_and_receipt_survive_route_upgrade(postgres, base):
     name = "route_upgrade_" + uuid4().hex[:12]
     with psycopg.connect(postgres, autocommit=True) as c:
         c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
@@ -24,7 +27,7 @@ def test_044_agent_and_receipt_survive_route_upgrade(postgres):
                 files("gpu_platform.adapters.postgres").joinpath("migrations").iterdir(),
                 key=lambda p: p.name,
             ):
-                if p.name.endswith(".sql") and int(p.name[:3]) <= 44:
+                if p.name.endswith(".sql") and int(p.name[:3]) <= base:
                     body = p.read_text()
                     c.execute(body)
                     c.execute(
@@ -34,9 +37,21 @@ def test_044_agent_and_receipt_survive_route_upgrade(postgres):
         seed(dsn, {"alice": "test-alice", "bob": "test-bob", "operator": "test-operator"}, "local")
         aid = str(uuid4())
         with psycopg.connect(dsn) as c:
+            route = {
+                "contract": "user-cpu-route-v1",
+                "pool_id": str(uuid4()),
+                "scope_id": str(uuid4()),
+            }
+            columns = ",routing" if base == 45 else ""
+            placeholders = ",%s" if base == 45 else ""
+            values = (aid, TENANT, PROJECT, uuid4()) + ((Jsonb(route),) if base == 45 else ())
             c.execute(
-                "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime) VALUES (%s,%s,%s,%s,'old-cluster','old-namespace','old-hash','kubernetes-user-cpu-experimental')",
-                (aid, TENANT, PROJECT, uuid4()),
+                "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime"
+                + columns
+                + ") VALUES (%s,%s,%s,%s,'old-cluster','old-namespace','old-hash','kubernetes-user-cpu-experimental'"
+                + placeholders
+                + ")",
+                values,
             )
             before = c.execute("SELECT to_jsonb(a) FROM control.agents a").fetchone()[0]
             c.execute(
@@ -48,14 +63,19 @@ def test_044_agent_and_receipt_survive_route_upgrade(postgres):
         migrate(dsn)
         with psycopg.connect(dsn) as c:
             assert (
-                c.execute("SELECT to_jsonb(a)-'routing' FROM control.agents a").fetchone()[0]
+                c.execute(
+                    "SELECT to_jsonb(a)"
+                    + ("-'routing'" if base == 44 else "")
+                    + " FROM control.agents a"
+                ).fetchone()[0]
                 == before
             )
-            assert c.execute("SELECT routing FROM control.agents").fetchone()[0] is None
+            if base == 44:
+                assert c.execute("SELECT routing FROM control.agents").fetchone()[0] is None
             assert (
                 c.execute("SELECT to_jsonb(i) FROM control.admin_commands i").fetchall() == receipts
             )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 45
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 46
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

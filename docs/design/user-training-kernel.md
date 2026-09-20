@@ -1,5 +1,7 @@
 # 사용자 torchrun 학습 실행 커널 — v0.76
 
+v0.77 후속: 공개 등록/start·전용 route·중앙 quota/Credit·`user-training-group-v1` 연결은 [실행 계약](user-training-execution.md)에 구현됐다. 아래는 v0.76 당시 커널 범위/검증 이력이다.
+
 2026-09-20 KST. 기반 `3382b34`. UW-02b/03b3-training의 **agent 실행 커널** 구현이며 공개 API/CLI 연결은 다음 티켓이다. Volcano는 멀티노드 학습과 추론의 gang scheduling에 사용한다. LWS는 별도 추론 그룹 수명 관리 경로다.
 
 ## 구현 경계와 모듈

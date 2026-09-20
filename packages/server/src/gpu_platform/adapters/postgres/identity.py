@@ -174,7 +174,7 @@ class Identity:
 
     def revoked_workloads(self, limit=50):
         return self.c.execute(
-            "SELECT w.id,w.tenant_id,w.submitter_id FROM control.workloads w WHERE w.coordinator IN ('batch','user-cpu') AND w.desired='Run' AND EXISTS(SELECT 1 FROM control.attempts a WHERE a.workload_id=w.id AND a.phase<>'Finished') AND EXISTS(SELECT 1 FROM control.revocations r WHERE r.tenant_id=w.tenant_id AND r.principal_id=w.submitter_id AND ((r.project_id IS NULL AND r.cutoff_revision>w.principal_revision) OR (r.project_id=w.project_id AND r.cutoff_revision>w.membership_revision))) ORDER BY w.created_at,w.id LIMIT %s",
+            "SELECT w.id,w.tenant_id,w.submitter_id FROM control.workloads w WHERE w.coordinator IN ('batch','user-cpu','user-training') AND w.desired='Run' AND EXISTS(SELECT 1 FROM control.attempts a WHERE a.workload_id=w.id AND a.phase<>'Finished') AND EXISTS(SELECT 1 FROM control.revocations r WHERE r.tenant_id=w.tenant_id AND r.principal_id=w.submitter_id AND ((r.project_id IS NULL AND r.cutoff_revision>w.principal_revision) OR (r.project_id=w.project_id AND r.cutoff_revision>w.membership_revision))) ORDER BY w.created_at,w.id LIMIT %s",
             (limit,),
         ).fetchall()
 

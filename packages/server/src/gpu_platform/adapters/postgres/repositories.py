@@ -16,20 +16,26 @@ class Workloads:
             "serving-lws",
             "user-reservation",
             "user-cpu",
+            "user-training",
         }:
             raise ValueError("unsupported workload coordinator")
         agent = None
-        if coordinator == "user-cpu":
+        if coordinator in {"user-cpu", "user-training"}:
+            runtime = (
+                "kubernetes-user-training-experimental"
+                if coordinator == "user-training"
+                else "kubernetes-user-cpu-experimental"
+            )
             agent = self.c.execute(
-                "SELECT * FROM control.agents WHERE id=%s AND tenant_id=%s AND project_id=%s AND runtime='kubernetes-user-cpu-experimental' AND NOT disabled FOR SHARE",
-                (agent_id, actor.tenant_id, spec["project_id"]),
+                "SELECT * FROM control.agents WHERE id=%s AND tenant_id=%s AND project_id=%s AND runtime=%s AND NOT disabled FOR SHARE",
+                (agent_id, actor.tenant_id, spec["project_id"], runtime),
             ).fetchone()
             if agent is None:
                 raise Problem(
-                    "UserExecutionAgentUnavailable", 409, "선택된 사용자 CPU agent가 필요합니다."
+                    "UserExecutionAgentUnavailable", 409, "선택된 사용자 실행 agent가 필요합니다."
                 )
         elif agent_id is not None:
-            raise ValueError("explicit agent only allowed for user CPU coordinator")
+            raise ValueError("explicit agent only allowed for user execution coordinator")
         elif coordinator == "batch":
             agent = self.c.execute(
                 "SELECT * FROM control.agents WHERE tenant_id=%s AND project_id=%s AND routing IS NULL FOR SHARE",
@@ -49,6 +55,7 @@ class Workloads:
                     "serving-lws": "kubernetes-serving-experimental",
                     "user-reservation": "user-reservation-only",
                     "user-cpu": "kubernetes-user-cpu-experimental",
+                    "user-training": "kubernetes-user-training-experimental",
                 }[coordinator],
                 actor.tenant_id,
                 project,
@@ -196,7 +203,7 @@ class Workloads:
         )
         return self.c.execute(
             "WITH batch AS (SELECT w.id,w.tenant_id,w.submitter_id,a.id AS attempt_id "
-            "FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.coordinator IN ('batch','user-cpu') AND "
+            "FROM control.workloads w JOIN control.attempts a ON a.workload_id=w.id WHERE w.coordinator IN ('batch','user-cpu','user-training') AND "
             + condition
             + " ORDER BY a.last_checked_at NULLS FIRST,w.created_at,w.id LIMIT %s FOR UPDATE OF a SKIP LOCKED) "
             "UPDATE control.attempts a SET last_checked_at=clock_timestamp() FROM batch "
@@ -251,7 +258,7 @@ class Operations:
             "SELECT coordinator FROM control.workloads WHERE id=%s AND tenant_id=%s",
             (workload, actor.tenant_id),
         ).fetchone()
-        if owner is None or owner["coordinator"] not in {"batch", "user-cpu"}:
+        if owner is None or owner["coordinator"] not in {"batch", "user-cpu", "user-training"}:
             raise Problem(
                 "CoordinatorMismatch", 409, "일반 command는 추론 예약에 발급할 수 없습니다."
             )
@@ -297,7 +304,7 @@ class Operations:
         row = self.c.execute(
             """WITH candidate AS (
           SELECT id FROM control.outbox WHERE EXISTS(SELECT 1 FROM control.workloads w
-          WHERE w.id=workload_id AND w.coordinator IN ('batch','user-cpu')) AND
+          WHERE w.id=workload_id AND w.coordinator IN ('batch','user-cpu','user-training')) AND
           ((state='Ready' AND available_at<=clock_timestamp()) OR
           (state='Claimed' AND lease_until<clock_timestamp()))
           ORDER BY priority + extract(epoch from clock_timestamp()-created_at)/10 DESC,created_at,id
@@ -350,7 +357,7 @@ class Operations:
     def reconcile(self):
         # Desired-state recovery for exhausted delivery; never marks the operation successful.
         rows = self.c.execute(
-            "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE w.coordinator IN ('batch','user-cpu') AND o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
+            "UPDATE control.outbox o SET state='Ready',retries=0,available_at=clock_timestamp()+interval '30 seconds' FROM control.workloads w WHERE w.coordinator IN ('batch','user-cpu','user-training') AND o.workload_id=w.id AND o.generation=w.generation AND o.state='DeadLetter' AND o.available_at<clock_timestamp()-interval '5 minutes' RETURNING o.id"
         ).fetchall()
         return len(rows)
 

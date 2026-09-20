@@ -143,7 +143,14 @@ class UserWorkloads:
         ).fetchall()
 
     def execution_agent(self, actor, project, spec, agent_id=None):
-        from gpu_platform_contracts.agent_routes import AgentRoute
+        from gpu_platform_contracts.training_routes import parse_route
+
+        training = spec.adapter == "torchrun-v1"
+        runtime = (
+            "kubernetes-user-training-experimental"
+            if training
+            else "kubernetes-user-cpu-experimental"
+        )
 
         # Serialize candidate registration with selection; retain the chosen row lock
         # through admission. Disable cannot race past the transaction's shared lock.
@@ -153,10 +160,10 @@ class UserWorkloads:
                 (actor.tenant_id, project),
             )
         rows = self.c.execute(
-            "SELECT * FROM control.agents WHERE tenant_id=%s AND project_id=%s AND runtime='kubernetes-user-cpu-experimental'"
+            "SELECT * FROM control.agents WHERE tenant_id=%s AND project_id=%s AND runtime=%s"
             + (" AND id=%s" if agent_id is not None else "")
             + " ORDER BY id FOR SHARE",
-            (actor.tenant_id, project, *([agent_id] if agent_id is not None else [])),
+            (actor.tenant_id, project, runtime, *([agent_id] if agent_id is not None else [])),
         ).fetchall()
         now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
         if agent_id is not None:
@@ -168,13 +175,16 @@ class UserWorkloads:
             r
             for r in rows
             if not r["disabled"]
-            and (r["routing"] is None or AgentRoute.model_validate(r["routing"]).accepts(spec, now))
+            and (
+                (not training and r["routing"] is None)
+                or (r["routing"] is not None and parse_route(r["routing"]).accepts(spec, now))
+            )
         ]
         if len(candidates) > 1:
             raise Problem("UserExecutionRouteAmbiguous", 409, "실행 route 후보가 여러 개입니다.")
         if not candidates:
             raise Problem(
-                "UserExecutionAgentUnavailable", 409, "조건에 맞는 사용자 CPU agent가 필요합니다."
+                "UserExecutionAgentUnavailable", 409, "조건에 맞는 사용자 실행 agent가 필요합니다."
             )
         return candidates[0]
 

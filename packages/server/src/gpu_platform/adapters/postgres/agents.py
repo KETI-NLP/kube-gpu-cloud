@@ -34,12 +34,21 @@ class Agents:
 
     def register(self, actor, values):
         if values.get("routing"):
-            from gpu_platform_contracts.agent_routes import AgentRoute
+            from gpu_platform_contracts.training_routes import TrainingAgentRoute, parse_route
 
-            route = AgentRoute.model_validate(values["routing"])
+            route = parse_route(values["routing"])
+            expected_runtime = (
+                "kubernetes-user-training-experimental"
+                if isinstance(route, TrainingAgentRoute)
+                else "kubernetes-user-cpu-experimental"
+            )
             now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
-            if values["runtime"] != "kubernetes-user-cpu-experimental" or route.valid_until <= now:
-                raise Problem("AgentRouteInvalid", 422, "유효한 사용자 CPU route가 필요합니다.")
+            if values["runtime"] != expected_runtime or route.valid_until <= now:
+                raise Problem("AgentRouteInvalid", 422, "유효한 사용자 실행 route가 필요합니다.")
+        if values["runtime"] == "kubernetes-user-training-experimental" and not values.get(
+            "routing"
+        ):
+            raise Problem("AgentRouteInvalid", 422, "학습 전용 route가 필요합니다.")
         volcano_cp = values.get("volcano_checkpoint_profile")
         if volcano_cp and (
             values["runtime"] != "kubernetes-ddp-volcano-experimental"
@@ -251,6 +260,7 @@ class Agents:
         if snapshot and agent["runtime"] in {
             "kubernetes-cpu-experimental",
             "kubernetes-user-cpu-experimental",
+            "kubernetes-user-training-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
             "kubernetes-ddp-volcano-experimental",
@@ -277,6 +287,7 @@ class Agents:
         if result.get("outcome") and agent["runtime"] not in {
             "kubernetes-cpu-experimental",
             "kubernetes-user-cpu-experimental",
+            "kubernetes-user-training-experimental",
             "kubernetes-gpu-experimental",
             "kubernetes-ddp-experimental",
             "kubernetes-ddp-volcano-experimental",
@@ -294,11 +305,28 @@ class Agents:
         ).fetchone()
         if command is None:
             raise Problem("NotFound", 404, "이 agent의 명령이 아닙니다.")
+        if agent["runtime"] == "kubernetes-user-training-experimental":
+            duplicate = self.c.execute(
+                "SELECT body_hash FROM control.agent_observations WHERE agent_id=%s AND seq=%s",
+                (agent["id"], seq),
+            ).fetchone()
+            if duplicate:
+                if duplicate["body_hash"] != digest(
+                    {"command_id": str(command_id), "result": result}
+                ):
+                    raise Problem("ObservationConflict", 409, "같은 seq의 관측 내용이 다릅니다.")
+                return {"source_id": str(source_id), "ack_seq": agent["ack_seq"], "stored_seq": seq}
         group = result.get("group")
+        from gpu_platform.adapters.postgres.user_training_evidence import UserTrainingEvidence
         from gpu_platform.domain.volcano_training import validate_observation
 
-        validate_observation(agent["runtime"], result)
-        if group:
+        if agent["runtime"] == "kubernetes-user-training-experimental":
+            UserTrainingEvidence(self.c).record(agent, command, result, seq)
+        else:
+            if group and group.get("contract") == "user-training-group-v1":
+                raise Problem("EvidenceRuntimeMismatch", 409, "학습 전용 그룹 증거입니다.")
+            validate_observation(agent["runtime"], result)
+        if group and agent["runtime"] != "kubernetes-user-training-experimental":
             if agent["runtime"] not in {
                 "kubernetes-ddp-experimental",
                 "kubernetes-ddp-volcano-experimental",

@@ -1,6 +1,6 @@
 """User torchrun kernel: stage all ranks, then activate; ambiguous effects never refund.
 
-This backend is intentionally absent from public agent registration and CLI dispatch.
+Public dispatch requires an immutable dedicated training route and atomic admission.
 """
 
 import copy
@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from uuid import UUID
 
 from gpu_platform_contracts.planning import DraftError, plan_workload
+from gpu_platform_contracts.training_routes import TrainingAgentRoute
 from gpu_platform_contracts.user_training import RUNTIME, require_training_execution
 from pydantic import ValidationError
 
@@ -53,6 +54,19 @@ class UserTrainingJobs(CpuJobs):
         try:
             context, cfg = grant["user_workload"], self.config
             spec = require_training_execution(context["spec"])
+            route = TrainingAgentRoute.model_validate(context["route"])
+            if (
+                not route.accepts(spec, datetime.fromtimestamp(now / 1000, UTC))
+                or route.configuration_sha256 != digest(cfg.values)
+                or str(route.scope_id) != cfg["scope_id"]
+                or str(route.namespace_uid) != cfg["namespace_uid"]
+                or route.queue.model_dump(mode="json") != cfg["queue"]
+                or [n.model_dump(mode="json") for n in route.nodes] != cfg["ranks"]
+                or route.gpu_class != cfg["gpu_class"]
+                or route.gpu_resource != cfg["gpu_resource"]
+                or route.valid_until < datetime.fromisoformat(grant["start_before"])
+            ):
+                raise ProtocolError("registered user training route/configuration mismatch")
             if (
                 context.get("configuration_sha256") != digest(cfg.values)
                 or str(spec.project_id) != cfg["project_id"]
@@ -120,7 +134,10 @@ class UserTrainingJobs(CpuJobs):
         if "ranks" not in state:
             return None
         return {
-            "contract": "user-training-group-kernel-v1",
+            "contract": "user-training-group-v1",
+            "attempt_id": state["binding"]["attempt_id"],
+            "revision_sha256": state["binding"]["revision_sha256"],
+            "policy_sha256": state["binding"]["policy_sha256"],
             "namespace_uid": self.config["namespace_uid"],
             "configuration_sha256": digest(self.config.values),
             "compiled_sha256": state["compiled_sha256"],
@@ -128,7 +145,18 @@ class UserTrainingJobs(CpuJobs):
             "service_uid": state.get("service_uid"),
             "network_uid": state.get("network_uid"),
             "ranks": [
-                {"job_uid": r.get("job_uid"), "pod_uids": r["pod_uids"]} for r in state["ranks"]
+                {
+                    "job_uid": r.get("job_uid"),
+                    "pod_uids": r["pod_uids"],
+                    "release_verified": bool(r.get("release_verified")),
+                    "never_started": bool(
+                        r.get("release_verified")
+                        and not r.get("activation_attempted")
+                        and not r["pod_uids"]
+                    ),
+                    "nonexecution_pod_uids": sorted(r.get("nonexecution_proofs", {})),
+                }
+                for r in state["ranks"]
             ],
         }
 

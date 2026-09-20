@@ -19,7 +19,15 @@ class ExecutionObjects:
             raise Problem("ObjectIdentityConflict", 409, "단일 실행 runtime과 다릅니다.")
         if not group and not single:
             return
-        namespace_uid = UUID(group["scope"]["namespace_uid"] if group else single["namespace_uid"])
+        namespace_uid = UUID(
+            (
+                group["namespace_uid"]
+                if group.get("contract") == "user-training-group-v1"
+                else group["scope"]["namespace_uid"]
+            )
+            if group
+            else single["namespace_uid"]
+        )
         ranks = group["ranks"] if group else [single]
         scope = self.c.execute(
             "SELECT namespace_uid FROM control.inventory_scopes WHERE agent_id=%s", (agent["id"],)
@@ -136,6 +144,7 @@ class ExecutionObjects:
         container = {
             "kubernetes-cpu-experimental": "cpu",
             "kubernetes-user-cpu-experimental": "workload",
+            "kubernetes-user-training-experimental": "workload",
             "kubernetes-gpu-experimental": "gpu",
             "kubernetes-ddp-experimental": "gpu",
         }.get(runtime)

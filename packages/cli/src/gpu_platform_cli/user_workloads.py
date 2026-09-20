@@ -44,7 +44,7 @@ def register_user_workloads(app, connection, emit):
         revision: Annotated[int, typer.Option()],
         key: Annotated[str, typer.Option()],
     ):
-        """Execute a bounded CPU program using the registered user CPU agent."""
+        """Execute a bounded CPU or two-node torchrun program using its registered route."""
         with connection(ctx) as client:
             emit(client.start_user_workload(identity, revision, key))
 
