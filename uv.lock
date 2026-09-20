@@ -162,6 +162,7 @@ name = "gpu-platform-agent"
 version = "0.1.0"
 source = { editable = "packages/agent" }
 dependencies = [
+    { name = "gpu-platform-contracts" },
     { name = "gpu-platform-evidence" },
     { name = "gpu-platform-training-sdk" },
     { name = "grpcio" },
@@ -169,6 +170,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "gpu-platform-contracts", editable = "packages/contracts" },
     { name = "gpu-platform-evidence", editable = "packages/evidence" },
     { name = "gpu-platform-training-sdk", editable = "packages/training-sdk" },
     { name = "grpcio", specifier = "==1.84.0" },

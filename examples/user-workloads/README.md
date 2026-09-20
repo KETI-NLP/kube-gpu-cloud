@@ -19,3 +19,12 @@ gpuctl workload adapters
 출력은 `DraftValidatedNotAdmitted`이며 예약/실행되지 않는다. `workload submit`의 일반 사용자 작업 연결은 후속이다. token/CA 파일과 서버가 없어도 위 검증은 가능하다. SDK를 선언해도 실제 보고 전 ETA는 unknown이다. 새 작업 명세의 `argv`, image, model/data/output 참조를 바꾸고 검증할 수 있다.
 
 checkpoint를 선언하려면 `reporting.mode=sdk-v1`, `checkpoint.mode=sdk-v1`, 쓰기 가능한 checkpoint storage와 해당 `checkpoint.storage_id`를 함께 제공한다. 이는 프로그램의 기능 선언이며 자동 복원 수용이 아니다. 상세 필드와 제한은 [계약](../../docs/design/user-workload-contract.md)을 따른다.
+
+v0.70에서는 agent 패키지의 별도 오프라인 컴파일러도 제공한다:
+
+```bash
+python examples/user-workloads/compile_batch.py --output /tmp/my-offline-compiled.json
+gpu-platform-workload-compile binding-schema
+```
+
+가상 UID·DNS로 suspended Job/NetworkPolicy를 **파일로만** 생성한다. 같은 출력 파일은 덮어쓰지 않는다. 결과는 `CompiledSuspendedNotAdmitted`이며 클러스터 apply/실행은 하지 않는다. Secret/PVC/node의 UID 바인딩·선택 snapshot 대조와 운영자 CLI는 [UW-02a 계약](../../docs/design/user-workload-compiler.md)을 따른다. training.json의 SDK reporting은 아직 일반 compiler에서 거절하므로 시험용 사본과 새 revision/binding으로 reporting=none을 명시해야 한다.

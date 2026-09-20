@@ -1,5 +1,7 @@
 # v0.69 — 사용자 작업 명세·오프라인 검증·자원 계획
 
+v0.70 후속: [UW-02a compiler 계약](user-workload-compiler.md)에서 공용 WorkloadSpec을 suspended Job/Volcano 계획과 이름·UID 바인딩으로 확장했다. 이 문서 아래의 UW-01 시점 설명과 구분한다. 일반 제출/admission/실제 실행, SDK/checkpoint/LWS compiler는 후속이다.
+
 2026-09-20, UW-01. [사용자 정의 작업 설계](user-workloads.md)를 공용 Python 계약 패키지와 client/CLI로 구현했다. 임의 사용자 코드·모델·명령을 표현하고 오프라인 정책 snapshot과 비교한다. **일반 작업의 서버 제출·예약·컨테이너 생성은 아직 연결하지 않았다.** 기존 시험용 HTTP API/OpenAPI와 실행 gate는 유지한다.
 
 ## 패키지와 책임

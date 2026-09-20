@@ -1,3 +1,33 @@
+# v0.70 현재 상태 — 일반 작업 compiler·실행 바인딩·오프라인 CLI
+
+검증: 관련 고유226시험 통과(신규75개), 전체2,775개 수집. ruff/format448파일·clean mypy287소스·7wheel339자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
+
+2026-09-20 KST, 기반 `1e9d08c`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [UW-02a 구현 계약](user-workload-compiler.md) → [전체 진행](development-progress.md) → [사용자 작업 범위](user-workloads.md) → [검증 JSON](../evidence/workload-compiler-2026-09-20.json)을 읽는다.
+
+**UW-02의 오프라인 compiler/바인딩/참조 자료 대조/운영자 CLI 묶음(UW-02a)을 구현했다.** 공용 WorkloadSpec을 단일 node 컨테이너 Job 또는 Volcano PodGroup·rank별 Job·rendezvous Service와 NetworkPolicy로 변환한다. node당 자원·architecture 이미지·명령 원형·rank·기한·PVC/PV/Secret/SA/namespace/node/Queue UID를 결합한다. Job은 모두 suspended이며 결과는 CompiledSuspendedNotAdmitted다.
+
+엄격한 바인딩·exact 재컴파일 검증, 다중 node 공유 volume mode/Secret 충돌 검사, 크기 제한, Kubernetes `$` 확장 방지, non-root·토큰 mount 차단을 구현했다. 선택한 Kubernetes snapshot의 UID/상태/키를 대조하지만 live 권한·신선도·원자 참조 pinning을 증명하지 않는다. 일반 gpuctl은 agent를 의존하지 않고 별도 `gpu-platform-workload-compile` CLI가 schema/compile을 제공한다. 출력 파일은 새0600 파일이며 stdout에 사용자 명령/환경/Secret 값을 넣지 않는다.
+
+**일반 작업 API 저장/제출·현재 admission/Credit·dispatch/재조정/취소·정산은 아직 미연결**이다. SDK reporting/checkpoint와 LWS 일반 compiler는 명시 오류다. OCI 이미지/launcher 호환성·실제 CNI/storage 격리도 미검증이다. Suspended Job의 activeDeadlineSeconds만으로 절대 기한을 보장하지 않으므로 활성화 직전 재계산/감시가 후속이다. 기존 시험 adapter와 API/41migration·원장을 유지한다.
+
+## 검증·환경
+
+신규75시험은 1/2/4node gang·정수 자원 합계, CPU/GPU 명세·혼합 architecture, 실제 로컬 Python 인자/환경 roundtrip, 변조/만료/바인딩 누락, RWO/ROM/RWX, node·claim·Secret 교체/상태, 파일·CLI 오류 비노출을 검증한다. 기존 CPU 작업의 임시 PostgreSQL/회계/취소, Volcano/compiler/checkpoint plan을 포함한 최종226시험은12.56초에 통과했다. 실제 torchrun/Kubernetes 실행 시험은 아니다. raw `.local/workloads-v070`, wheels `.local/wheels-v070`.
+
+초기 fixture 오류2건과 신규 타입 오류를 수정했다. sandbox의 임시 DB socket 제한으로 실패한6회귀는 허용된 로컬 환경에서 동일 최종 선택으로 통과했다. incremental mypy의 기존 evidence 모듈 import4건은 해당 소스 변경 없이 clean 전체 검사에서 해소됐다. 7wheel의339source/data 일치, 기존 registry48개 lock 불변, offline 예제 실행을 확인했다. 신규 별도 환경 설치 수용은 아니다.
+
+개발 호스트 `san-Precision-5820-Tower`. 이번 실행 클러스터 접속/설치/변경/GPU0. 과거DB23개 status3·postmaster.pid 없음·시작/migrate0. [workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62가 마지막 원격 실측이며 디스크 건강/재설치/새 UID는 미확인이다.
+
+## 다음 큰 구현 묶음
+
+1. **UW-02b/03 일반 작업 제출·dispatch**: 불변 revision 저장/API/client/CLI와 인증된 현재 참조 해석, 기존 권한·계층 quota·내부 Credit 원자 admission을 연결한다. 동일 attempt 생성 intent·실제 UID journal, 중지 객체 대조·활성화 직전 deadline 재계산, create/patch 응답 불명 시 GET 대조·중복 전송 방지를 검증한다. 로컬 policy/snapshot을 승인 근거로 사용하지 않는다.
+2. **일반 작업 수명·보고**: 전체 rank 취소/실패/기한·회수, terminal 증거 전 Unknown/예약 유지, UID 조건부 정리/finalizer 해제·정확히 한 번 반환/정산. SDK 없는 ETA unknown; 일반 SDK/checkpoint binding과 LWS serving compiler는 별도 capability로 연결한다.
+3. **UW-04 및 관리형 추론**: 서로 다른 사용자 CPU 프로그램과 실제2node 학습 수용은 노드 건강/새 UID·controller/GPU/runtime/CNI/storage preflight 후다. 관리형 추론 measurement-engine·독립 signer/layout·v2 provider·내구 ingress fence·외부 epoch/부하와 OIDC/HA/ETA/retention은 별도 남는다.
+
+Volcano 학습/checkpoint v0.57 실제 수용과 이번 일반 compiler의 로컬 수용을 구분한다. UW-02 전체나 제품 운영 완료로 올리지 않는다. 사용자는 큰 구현·시험 묶음의 자율 진행을 요청했다.
+
+---
+
 # v0.69 현재 상태 — 사용자 작업 명세·오프라인 계획·CLI
 
 검증: 관련 고유148시험 통과(신규92개), 전체2,700개 수집. ruff/format442파일·mypy283소스·7wheel335자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.

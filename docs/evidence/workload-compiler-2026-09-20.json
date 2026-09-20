@@ -1,0 +1,175 @@
+{
+  "version": "v0.70",
+  "date_kst": "2026-09-20",
+  "base_commit": "1e9d08c",
+  "ticket": "UW-02a",
+  "status": "UserWorkloadCompilerAndDependencySnapshotsValidatedNotAdmitted",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "cluster_installations": 0,
+  "gpu_runs": 0,
+  "verification": {
+    "reports": {
+      "acceptance-before-review": {
+        "tests": 222,
+        "passed": 222,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "007f7611f9a1f8d761d7a6ce3488ee433703c9881c374a9fa219b173bfa2fd9b"
+      },
+      "acceptance-final": {
+        "tests": 226,
+        "passed": 226,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "77ae9e290fa773d280abef0d13d5190a11bf7cbd27910210309d6fd9a2207306"
+      },
+      "acceptance-first": {
+        "tests": 193,
+        "passed": 193,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "03018c3ab5ffbaf6f402cf29ed7b265ce11023c9738b6de0d565500f7cc1d7f6"
+      },
+      "acceptance-sandbox": {
+        "tests": 222,
+        "passed": 215,
+        "failures": 1,
+        "errors": 6,
+        "skipped": 0,
+        "sha256": "f22fada1f9e3a622f411963346cec259b00334fe10367f663f37e072dfe749aa"
+      },
+      "compiler-final": {
+        "tests": 75,
+        "passed": 75,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "e1568f5e65a7817bd7738dacbccabb786d847767f1893678ca313bb0e0175c54"
+      },
+      "compiler-first": {
+        "tests": 64,
+        "passed": 63,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "4e21da1863c779162e300f5d377b0e1241bdfc5b0de5a3349c93db3a141eb4e7"
+      }
+    },
+    "unique_final_passed": 226,
+    "new_tests": 75,
+    "collected": 2775,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 448,
+    "mypy_sources": 287,
+    "mypy_mode": "--no-incremental",
+    "openapi_current": true,
+    "podresources_proto_current": true,
+    "nri_proto_current": true,
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 41,
+    "registry_dependency_packages_unchanged": 48,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "312235e9284c3928fa19018d3052e5666aed13b2ae97c80dd00c386f50f93114",
+        "source_data_files": 47
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "d3c92b2c944e1b63f387ea2dfdc56a5edd73cc84ed99e7b782e9b2cf53c07279",
+        "source_data_files": 12
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "8fdf9b3d6b571394d1f73328b8fe8fc0c8604d6b7c9a9804768fb91c0c7b689a",
+        "source_data_files": 6
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "98d91a9937ac9a486c8c9e1ed0f56707644ccdb93f259a0e8aca8a5b0b0a8403",
+        "source_data_files": 4
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "8ecb7a1f92a75cfe1a9fe53877ab767dd325489459802a87e250c82f37453ba2",
+        "source_data_files": 235
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      }
+    },
+    "source_sha256": {
+      "packages/agent/src/gpu_platform_agent/user_workloads.py": "efd9658516c869dec6ff5246b47033be543e1c246c135ec7bd33ce85ff9cda61",
+      "packages/agent/src/gpu_platform_agent/workload_dependencies.py": "b1ddc5c943303323783d5b9358e35c0cf1020e952781b2af5dd12c95561d24e8",
+      "packages/agent/src/gpu_platform_agent/workload_compile.py": "81e48940512d6b402b920e5443f9084ed9065fe59a7a330d64df3d0613292faa",
+      "packages/contracts/src/gpu_platform_contracts/workload_bindings.py": "b8da537ed7ed816d5aaab33d3d8882440c870279b4397c2dabe972b4cd588db5",
+      "tests/test_workload_compiler.py": "b0faa448bbe2e0c718de3e3cc8d68147c43aff46569e49936bff265935c9f69d"
+    }
+  },
+  "implemented": [
+    "Strict frozen operator binding names/UIDs/ranks/storage/secret/policy/deadline",
+    "Suspended container and torchrun Volcano Job/PodGroup/Service/NetworkPolicy compiler",
+    "Literal Kubernetes argv/env dollar escaping with actual local Python process roundtrip",
+    "Exact compiled bytes revalidation, expiry and fanout bounds",
+    "Optional dependency snapshot identity/health/claim/immutable Secret checks",
+    "Offline operator schema/compile CLI, no-overwrite 0600 output and sanitized errors",
+    "Synthetic offline batch compilation example",
+    "Reject torchrun PET_*/PYTHON_EXEC declared launcher overrides and JSON exponent overflow"
+  ],
+  "initial_findings": [
+    "Initial compiler fixture added a third image: corrected to update existing arm64 image",
+    "Initial fanout fixture exceeded per-argument 8192-character limit: corrected to eight 7500-character arguments",
+    "17 initial new-module mypy issues plus one follow-up mount dict type issue corrected",
+    "Incremental mypy reported four unchanged evidence-module imports; clean --no-incremental whole-workspace check passed without editing those modules",
+    "Sandbox blocked temporary PostgreSQL socket for six regression cases; same final selection passed with authorized local socket access"
+  ],
+  "limits": [
+    "Offline policy/binding/snapshots do not establish current authorization or quota/Credit admission",
+    "All generated Jobs suspended; no general user workload API persistence/admission/dispatch/cleanup integration",
+    "Supplied dependency UID checks are not atomic Kubernetes reference pinning or live authentication",
+    "No image pull/OCI child architecture/signature/runtime validation or actual CNI/storage isolation proof",
+    "No general SDK reporting/checkpoint or LWS compiler; these fail explicitly",
+    "No actual torchrun/Kubernetes/GPU execution in this turn",
+    "Historical 23 databases not started/migrated; existing Unknown/ledger/release paths unchanged",
+    "workstation1 health/reinstall/new UID remain unverified; last remote evidence v0.62"
+  ],
+  "next": [
+    "UW-02b/03 authenticated reference resolution and immutable revision/API/client/CLI",
+    "Current hierarchical quota/internal Credit admission, intent/UID journal, pre-activation deadline update",
+    "All-rank cancellation/terminal evidence, UID-safe cleanup and exactly-once release/settlement",
+    "UW-04 user CPU/multinode GPU acceptance after node/controller/runtime/storage/network preflight"
+  ],
+  "raw_directory": ".local/workloads-v070",
+  "wheels_directory": ".local/wheels-v070"
+}

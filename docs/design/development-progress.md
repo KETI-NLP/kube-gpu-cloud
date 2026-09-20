@@ -1,3 +1,15 @@
+# 전체 개발·테스트 진행 현황 — v0.70
+
+검증: 관련 고유226시험 통과(신규75개), 전체2,775개 수집. ruff/format448파일·clean mypy287소스·7wheel339자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite/원격 CI는 아니다.
+
+[UW-02a 일반 작업 compiler](user-workload-compiler.md)를 구현했다. 사용자 WorkloadSpec을 단일 컨테이너 또는 Volcano 멀티노드 학습 Job/PodGroup·rendezvous·NetworkPolicy로 변환하며 이름/UID·rank·자원·기한·볼륨/Secret을 결합한다. 선택 snapshot 대조와 별도 운영자 CLI/0600 출력 파일을 제공한다. 모든 Job은 suspended, 상태는 CompiledSuspendedNotAdmitted다.
+
+신규75시험과 기존 CPU/Volcano/checkpoint 회귀를 통과했다. snapshot은 live 권한이나 원자 참조 pinning이 아니며 실제 torchrun/Kubernetes/GPU 시험은 하지 않았다. [검증 기록](../evidence/workload-compiler-2026-09-20.json)에 초기 fixture·타입 오류 수정 및 sandbox DB socket 재검증을 남겼다. cluster/GPU0, 과거DB23개 시작/migrate0이다.
+
+**사용자 명세 → 오프라인 실행 계획까지 구현됐고 일반 제출/실행·정산은 미연결**이다. 다음은 UW-02b/03 불변 revision/API·현재 권한/quota/Credit admission·생성 intent/UID journal·실행 직전 기한 재계산·전체 rank 취소/반환이다. SDK/checkpoint/LWS 일반 compiler와 실제 GPU/운영 gate는 [현재 상태](status.md)를 따른다. UW-02 전체 또는 제품 완료율로 환산하지 않는다.
+
+---
+
 # 전체 개발·테스트 진행 현황 — v0.69
 
 검증: 관련 고유148시험 통과(신규92개), 전체2,700개 수집. ruff/format442파일·mypy283소스·7wheel335자료·기존41migration/45고정자료·OpenAPI 보존을 확인했다. 전체 suite 재실행·원격 CI는 아니다.
