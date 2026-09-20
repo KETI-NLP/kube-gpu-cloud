@@ -11,6 +11,7 @@ from fastapi import Header, Query, Response
 from gpu_platform_contracts.workloads import PolicySnapshot, Reporting, Resources, WorkloadSpec
 from pydantic import BaseModel, Field
 
+from gpu_platform.application.user_reservations import UserReservations
 from gpu_platform.application.user_workloads import UserWorkloadService
 from gpu_platform.domain.models import Problem
 from gpu_platform.transport.schemas import Input
@@ -72,6 +73,13 @@ class UserWorkloadSpec(WorkloadSpec):
     reporting: UserWorkloadReporting = Field(default_factory=UserWorkloadReporting)
 
 
+class UserReservationView(BaseModel):
+    workload_id: UUID
+    attempt_id: UUID
+    policy_revision: int
+    expires_at: datetime
+
+
 class UserSubmissionView(BaseModel):
     id: UUID
     position: int
@@ -80,13 +88,16 @@ class UserSubmissionView(BaseModel):
     pool_id: UUID
     policy_revision: int
     revision_sha256: str
-    state: Literal["AwaitingAdmission", "Cancelled"]
+    state: Literal["AwaitingAdmission", "Reserved", "ReservationUnknown", "Cancelled"]
     revision: int
     created_at: datetime
     cancelled_at: datetime | None
     plan: dict
     execution_enabled: Literal[False]
-    reservation_created: Literal[False]
+    reservation_created: bool
+    # v0.71 historical idempotency receipts predate these additive fields.
+    reservation_active: bool = False
+    reservation: UserReservationView | None = None
     admission_required: bool
 
 
@@ -188,6 +199,25 @@ def register_user_workloads(app, service, run, token, key):
     @app.post(path + "/{identity}:preflight")
     def preflight(identity: UUID, authorization: str | None = Header(default=None)):
         return run(lambda: manager.preflight(token(authorization), identity))
+
+    @app.post(path + "/{identity}:reserve", response_model=UserSubmissionView)
+    def reserve(
+        identity: UUID,
+        response: Response,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        credential, request_key = token(authorization), key(idempotency_key)
+        revision = revision_header(if_match)
+        return etag(
+            response,
+            run(
+                lambda: UserReservations(service.uow).reserve(
+                    credential, identity, revision, request_key
+                )
+            ),
+        )
 
     @app.post(path + "/{identity}:cancel", response_model=UserSubmissionView)
     def cancel(

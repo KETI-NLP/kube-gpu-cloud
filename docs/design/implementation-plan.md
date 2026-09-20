@@ -1,5 +1,7 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.72: **UW-03b1 [일반 원자 quota/Credit 예약·취소·만료/철회 회수](user-workload-reservations.md) 구현.** 다음 UW-02b/03b2는 인증된 live 참조·실행 coordinator·intent/UID journal·중복 생성 방지·활성화 기한·전체 rank 종료/반환/정산이다. 예약 전용 subject의 실행 전환은 금지하며 일반 실행 admission과 중복 hold가 생기지 않는 계약을 먼저 연결한다. migration043은 새 임시 시험 DB에만 적용한다.
+
 v0.71: **UW-03a [서버 정책·불변 제출/API/client/CLI·취소·현재 예산 점검](user-workload-submissions.md) 완료.** 원자 quota/Credit 예약과 일반 실행은 미연결이다. 다음 UW-02b/03b는 인증된 live 참조 해석·일반 coordinator·예약·생성 intent/UID journal·활성화 직전 기한·전체 rank 취소/정산을 함께 연결한다. migration042는 임시 시험 DB에만 적용한다.
 
 v0.70: **UW-02a [오프라인 compiler·바인딩·snapshot/CLI](user-workload-compiler.md) 완료.** UW-02 전체의 재조정/중복 실행 방지는 미완료다. 다음 큰 묶음 UW-02b/03은 immutable revision/API/client/CLI·인증된 현재 참조 해석·계층 quota/내부 Credit admission·생성 intent/UID journal·활성화 기한 재계산·전체 rank 취소/반환이다. SDK/checkpoint/LWS compiler·이미지/CNI/storage 및 actual GPU 수용은 별도 남는다.

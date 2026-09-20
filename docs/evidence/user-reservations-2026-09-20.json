@@ -1,0 +1,190 @@
+{
+  "version": "v0.72",
+  "date_kst": "2026-09-20",
+  "base_commit": "8f1c5ae",
+  "ticket": "UW-03b1",
+  "status": "AtomicUserQuotaCreditReservationAndUnissuedReleaseValidatedNotExecutable",
+  "development_host": "san-Precision-5820-Tower",
+  "cluster_connections": 0,
+  "cluster_changes": 0,
+  "cluster_installations": 0,
+  "gpu_runs": 0,
+  "verification": {
+    "reports": {
+      "new": {
+        "tests": 37,
+        "passed": 24,
+        "failures": 13,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "9c1eb486fd8b6c22a9a062e89135f26ba86cb68b98009b4fff49989c419793d6"
+      },
+      "acceptance": {
+        "tests": 182,
+        "passed": 177,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "52e9748daf4cc4f85ffb023ba701fbd72d2b124c00f21c230ff1e2c4da217dcb"
+      },
+      "new-final": {
+        "tests": 37,
+        "passed": 36,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "ac3996b784da534ed97bb4e8eed5277b314bc9c3284c191465a7784a1308504b"
+      },
+      "upgrade": {
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "b366dafe2ee83ddd1c90ccbe96ba20d5449f51cd9a5ad30751083408797d75b0"
+      },
+      "unknown-final": {
+        "tests": 5,
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "1667d8710d711fdad3d8be5cf8ac8d4d571268b8c5adc2b9c23c11101eb39154"
+      },
+      "compat-final": {
+        "tests": 3,
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "d548ba8d2f6aa280855555faad992af7123aaa8ffbfe797538af54ff81e6df8a"
+      },
+      "receipt-final": {
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "aa5abe7e6cde102a02182e31ea9973d9ed412120a52a921622ffd50b1cad2939"
+      },
+      "upgrade-final": {
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "0a90051545c7e6d3d7a5ee29c2e2f5ab7acfbc5fa7b3d7431413126cb541175a"
+      }
+    },
+    "final_unique_tests_passed": 184,
+    "new_tests": 39,
+    "prior_regressions_passed": 145,
+    "final_result_method": "Latest result per classname/test name across acceptance and subsequent focused/final reports; not one 184-test run",
+    "collected": 2851,
+    "full_suite_run": false,
+    "remote_ci": false,
+    "ruff_and_format_files": 458,
+    "mypy_sources": 295,
+    "mypy_mode": "--no-incremental",
+    "openapi_current": true,
+    "podresources_proto_current": true,
+    "nri_proto_current": true,
+    "frozen_files_unchanged": 45,
+    "prior_migrations_unchanged": 42,
+    "migration_count": 43,
+    "registry_packages_unchanged": 48,
+    "historical_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3
+    },
+    "wheels": {
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "3c3cddaf957540bed92e0462845cd45404655507e5fc8f8107a6f09bc9545a95",
+        "source_data_files": 6
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "6fdb98fed26a719f77ddbfa062489e26cf15b17f672c4095a31fe58f2f4db0b7",
+        "source_data_files": 244
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "98d91a9937ac9a486c8c9e1ed0f56707644ccdb93f259a0e8aca8a5b0b0a8403",
+        "source_data_files": 4
+      },
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "312235e9284c3928fa19018d3052e5666aed13b2ae97c80dd00c386f50f93114",
+        "source_data_files": 47
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "0e5b451867223a0bcaa31198cb1d5d4b2054c9474c6ca24e0f77c54f866dadb7",
+        "source_data_files": 13
+      }
+    },
+    "changed_openapi_schemas": [
+      "UserSubmissionView"
+    ],
+    "new_openapi_paths": [
+      "/api/v1/user-workloads/{identity}:reserve"
+    ]
+  },
+  "implemented": [
+    "General workload reserve API/Python/CLI with current owner authority, revocation and server policy validation",
+    "Shared atomic quota six scopes, internal Credit four budgets, pinned price/accounting subject, idempotency and audit",
+    "Immutable revision/current policy/resource/kind/grant binding and dedicated non-executable coordinator",
+    "Cancel/expiry/revocation/policy denial release only with shared strict central non-dispatch proof",
+    "Unknown retains quota/Credit without synthetic GPU usage or refund; worker rotating bounded reconciliation",
+    "Migration043, preserved legacy modes including Volcano, v071 stored intent and historical receipt compatibility"
+  ],
+  "initial_findings": [
+    "Free-form user cancel reason incorrectly reached the existing stop enum; fixed to Cancelled and retained text in audit",
+    "PolicyChanged is audited explicitly and maps to existing PermissionRevoked workload stop reason",
+    "Corrected new test fixtures: SQL LIKE wildcard, GPU/process count agreement, exact reservation buckets instead of first physical row, and a real registered local agent instead of NULL assignment",
+    "Code review found older idempotency receipts lack additive fields; response defaults and API regression preserve them",
+    "Preserved AlreadyCancelled codes for existing cancelled intents; initial failures and rerun reports retained"
+  ],
+  "limits": [
+    "Accounting-only 30-second preparation; execution_enabled remains false and no activate/dispatch endpoint",
+    "No authenticated live namespace/node/SA/Queue/PVC/PV/Secret UID resolver or runtime binding, generated object journal or activation",
+    "No general all-rank execution lifetime, physical release settlement, SDK/checkpoint/LWS compiler or actual GPU acceptance",
+    "Cursor is process-local, restarts rescan safely; stopped worker delays reservation release until next cycle",
+    "Historical receipt replay does not renew reservations; GET is current state",
+    "23 historical development databases remain stopped and unmigrated; no historical Unknown/accounting mutation",
+    "workstation1 health/reinstall/new UID remain unmeasured since v062; production OIDC/HA and managed inference gates remain"
+  ],
+  "next": [
+    "UW-02b/03b2 authenticated live reference resolver and immutable execution bindings",
+    "Dedicated runtime coordinator, atomic admission without duplicate holds, create intent/object UID journal and suspended comparison",
+    "Activation-time authority/policy/deadline checks, response-loss reconciliation, all-rank stop/Unknown/physical release and settlement",
+    "User program CPU/multinode GPU acceptance after health/UID/controller/runtime/network/storage preflight"
+  ],
+  "raw_directory": ".local/workloads-v072",
+  "wheels_directory": ".local/wheels-v072"
+}

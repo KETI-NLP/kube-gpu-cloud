@@ -62,7 +62,7 @@ class Policy:
         return request
 
     def validate(self, actor, project_id, spec):
-        if spec.get("kind") == "serving-lws":
+        if spec.get("kind") in {"serving-lws", "user-container", "user-torchrun", "user-lws"}:
             raise Problem(
                 "CoordinatorMismatch", 409, "추론 계획은 serving coordinator가 필요합니다."
             )

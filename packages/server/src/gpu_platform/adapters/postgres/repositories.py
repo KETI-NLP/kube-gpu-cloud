@@ -10,7 +10,7 @@ class Workloads:
         self.c = conn
 
     def create(self, actor, spec, coordinator="batch"):
-        if coordinator not in {"batch", "serving-reservation", "serving-lws"}:
+        if coordinator not in {"batch", "serving-reservation", "serving-lws", "user-reservation"}:
             raise ValueError("unsupported workload coordinator")
         w, a, project = uuid4(), uuid4(), UUID(spec["project_id"])
         self.c.execute(
@@ -24,6 +24,7 @@ class Workloads:
                     "batch": "fake",
                     "serving-reservation": "serving-reservation-only",
                     "serving-lws": "kubernetes-serving-experimental",
+                    "user-reservation": "user-reservation-only",
                 }[coordinator],
                 actor.tenant_id,
                 project,

@@ -15,7 +15,7 @@ def reserve_resources(u, actor, workload, remaining_ms):
 
 def require_batch(workload):
     if workload["coordinator"] != "batch":
-        raise Problem("CoordinatorMismatch", 409, "추론 예약은 serving coordinator로 처리하세요.")
+        raise Problem("CoordinatorMismatch", 409, "전용 coordinator로 처리해야 하는 작업입니다.")
 
 
 def release_unissued_serving(u, actor, row, reason):
@@ -41,3 +41,28 @@ def release_unissued_serving(u, actor, row, reason):
     u.credit_execution.sync(w, release=True)
     u.workloads.observe(w["id"], w["generation"], True)
     return u.serving.stop(row["id"])
+
+
+def release_unissued_user(u, actor, row, reason):
+    """Caller holds authority, Credit and submission locks; uncertainty retains both holds."""
+    # The generic workload stop enum treats policy denial as revoked permission.
+    stop_reason = "PermissionRevoked" if reason == "PolicyChanged" else reason
+    link = row["reservation"]
+    if link is None:
+        raise Problem("UserReservationMissing", 409, "예약 회계 연결을 확인해야 합니다.")
+    w = u.workloads.get(actor, link["workload_id"], lock=True)
+    if str(w["attempt_id"]) != link["attempt_id"]:
+        raise Problem("UserReservationMismatch", 409, "예약 attempt 연결을 확인해야 합니다.")
+    u.policy.lock_reservation(w["attempt_id"])
+    if not u.user_workloads.unissued(w):
+        if w["desired"] != "Cancel" and w["phase"] != "Finished":
+            u.workloads.cancel(w["id"], stop_reason)
+        u.policy.unknown(w["attempt_id"])
+        u.credit_execution.unknown(w["attempt_id"])
+        u.workloads.release_unknown(w["id"])
+        return u.user_workloads.unknown(actor, row["id"])
+    w = u.workloads.cancel(w["id"], stop_reason)
+    u.policy.release(w["attempt_id"])
+    u.credit_execution.sync(w, release=True)
+    u.workloads.observe(w["id"], w["generation"], True)
+    return u.user_workloads.cancel(actor, row["id"])

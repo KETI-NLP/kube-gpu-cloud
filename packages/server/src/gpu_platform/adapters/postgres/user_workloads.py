@@ -4,10 +4,14 @@ from uuid import uuid4
 
 from psycopg.types.json import Jsonb
 
+from gpu_platform.adapters.postgres.reservation_evidence import unissued
 from gpu_platform.domain.models import Problem
 
 SELECT = """SELECT s.*,r.owner_id,r.pool_id,r.policy_revision,r.revision_sha256,r.spec,r.plan,
- r.created_at,r.principal_revision,r.membership_revision
+ r.created_at,r.principal_revision,r.membership_revision,
+ (SELECT jsonb_build_object('workload_id',b.workload_id,'attempt_id',b.attempt_id,
+ 'policy_revision',b.policy_revision,'expires_at',b.expires_at)
+ FROM control.user_workload_reservations b WHERE b.submission_id=s.id) AS reservation
  FROM control.user_workload_submissions s JOIN control.user_workload_revisions r ON r.id=s.id"""
 
 
@@ -89,7 +93,46 @@ class UserWorkloads:
 
     def cancel(self, actor, identity):
         self.c.execute(
-            "UPDATE control.user_workload_submissions SET state='Cancelled',revision=revision+1,cancelled_at=clock_timestamp() WHERE tenant_id=%s AND id=%s AND state='AwaitingAdmission'",
+            "UPDATE control.user_workload_submissions SET state='Cancelled',revision=revision+1,cancelled_at=clock_timestamp() WHERE tenant_id=%s AND id=%s AND state IN ('AwaitingAdmission','Reserved')",
             (actor.tenant_id, identity),
         )
         return self.get(actor, identity)
+
+    def reserve(self, actor, row, workload, grant, policy):
+        self.c.execute(
+            """INSERT INTO control.user_workload_reservations
+            (submission_id,tenant_id,project_id,pool_id,workload_id,attempt_id,policy_revision,expires_at)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (
+                row["id"],
+                actor.tenant_id,
+                row["project_id"],
+                row["pool_id"],
+                workload["id"],
+                workload["attempt_id"],
+                policy["revision"],
+                grant["start_before"],
+            ),
+        )
+        self.c.execute(
+            "UPDATE control.user_workload_submissions SET state='Reserved',revision=revision+1 WHERE id=%s AND state='AwaitingAdmission'",
+            (row["id"],),
+        )
+        return self.get(actor, row["id"])
+
+    def unissued(self, workload):
+        return unissued(self.c, workload, "user-reservation")
+
+    def unknown(self, actor, identity):
+        self.c.execute(
+            "UPDATE control.user_workload_submissions SET state='ReservationUnknown',revision=revision+1 WHERE id=%s AND state='Reserved'",
+            (identity,),
+        )
+        return self.get(actor, identity)
+
+    def pending_reservations(self, after, limit):
+        # Keyset scan avoids starving revoked owners behind unrelated unexpired reservations.
+        return self.c.execute(
+            SELECT + " WHERE s.state='Reserved' AND s.position>%s ORDER BY s.position LIMIT %s",
+            (after, limit),
+        ).fetchall()

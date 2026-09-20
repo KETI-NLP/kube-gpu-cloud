@@ -59,6 +59,7 @@ from gpu_platform.transport.user_workloads import register_user_workloads, valid
 
 CAPABILITIES = {
     "user_workload_submissions": "experimental-durable-not-admitted-v1",
+    "user_workload_reservations": "experimental-accounting-only-v1",
     "observation_archive": "experimental-local-archive-v1",
     "observation_review": "experimental-context-retention-v1",
     "observation_retention": "experimental-signed-projection-v1",

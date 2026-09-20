@@ -10775,6 +10775,37 @@
         "title": "UserPolicyView",
         "type": "object"
       },
+      "UserReservationView": {
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "policy_revision": {
+            "title": "Policy Revision",
+            "type": "integer"
+          },
+          "workload_id": {
+            "format": "uuid",
+            "title": "Workload Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workload_id",
+          "attempt_id",
+          "policy_revision",
+          "expires_at"
+        ],
+        "title": "UserReservationView",
+        "type": "object"
+      },
       "UserRevisionView": {
         "properties": {
           "id": {
@@ -10887,8 +10918,22 @@
             "title": "Project Id",
             "type": "string"
           },
+          "reservation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserReservationView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservation_active": {
+            "default": false,
+            "title": "Reservation Active",
+            "type": "boolean"
+          },
           "reservation_created": {
-            "const": false,
             "title": "Reservation Created",
             "type": "boolean"
           },
@@ -10903,6 +10948,8 @@
           "state": {
             "enum": [
               "AwaitingAdmission",
+              "Reserved",
+              "ReservationUnknown",
               "Cancelled"
             ],
             "title": "State",
@@ -22812,6 +22859,94 @@
           }
         },
         "summary": "Preflight"
+      }
+    },
+    "/api/v1/user-workloads/{identity}:reserve": {
+      "post": {
+        "operationId": "reserve_api_v1_user_workloads__identity__reserve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSubmissionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reserve"
       }
     },
     "/api/v1/workloads": {

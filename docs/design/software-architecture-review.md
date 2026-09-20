@@ -1,5 +1,7 @@
 # 프로그래밍·확장성 관점 설계 검토
 
+v0.72 추가: [일반 예약/회수](user-workload-reservations.md)는 별도 application·repository port와 전용 coordinator를 사용하며 기존 reserve_resources·가격/Credit/quota 계산을 재사용한다. serving/일반 예약의 미전송 증명을 공통 SQL 모듈로 추출했다. 조회 모델에 불변 회계 link를 추가하고 worker는 bounded keyset 순회한다. runtime 실행 binding을 회계 준비와 구분하여 후속 실행 coordinator가 임의 mode 전환으로 회계를 우회하지 못하게 한다.
+
 v0.71 추가: [일반 작업 제출](user-workload-submissions.md)을 repository port·Postgres·application·transport·client/CLI로 나누었다. server가 공용 contracts를 재사용하고 기존 trial coordinator와 별도 테이블/경로를 사용한다. Credit 견적을 공통 application과 CreditManagement.capacity로 추출하여 serving/일반 작업의 계산 중복을 제거했다. 공용 transport 모델명만 구분해 기존 OpenAPI component를 보존했다.
 
 v0.70 추가: agent가 공용 contracts의 WorkloadBinding을 재사용한다. [컴파일러·snapshot 대조·CLI](user-workload-compiler.md)를 모듈로 나누고 server/DB/Kubernetes API 호출 없는 결정적 core를 유지했다. client/CLI에 agent 의존성을 역으로 추가하지 않았다. 권한 있는 참조 해석/admission·UID journal·활성화/전체 rank 수명은 다음 통합 경계다.

@@ -1,4 +1,4 @@
-"""Authorized durable submissions; quota/Credit assessment does not dispatch or reserve."""
+"""Durable submissions and nonbinding preflight; cancel also closes safe budget holds."""
 
 import hashlib
 from datetime import timedelta
@@ -6,6 +6,7 @@ from datetime import timedelta
 from gpu_platform_contracts.planning import DraftError, canonical, plan_workload, revision_document
 from gpu_platform_contracts.workloads import PolicySnapshot, WorkloadSpec
 
+from gpu_platform.application.admission import release_unissued_user
 from gpu_platform.application.budget_preview import credit_preview
 from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
@@ -33,7 +34,9 @@ def view(row):
             },
             "plan": row["plan"],
             "execution_enabled": False,
-            "reservation_created": False,
+            "reservation_created": row.get("reservation") is not None,
+            "reservation_active": row["state"] in {"Reserved", "ReservationUnknown"},
+            "reservation": row.get("reservation"),
             "admission_required": row["state"] == "AwaitingAdmission",
         }
     )
@@ -191,6 +194,7 @@ class UserWorkloadService:
             row = u.user_workloads.get(actor, identity)
             project = row["project_id"]
             u.identity.authorize(actor, project, "cancel", row["owner_id"])
+            u.credit_execution.lock(actor.tenant_id)
             action = f"user-workload.cancel:{identity}"
             digest = Service.digest({"revision": revision, "reason": reason})
             cached = u.operations.replay(actor, project, action, key, digest)
@@ -199,9 +203,20 @@ class UserWorkloadService:
             row = u.user_workloads.get(actor, identity, lock=True)
             if row["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "작업 revision이 변경되었습니다.")
-            if row["state"] != "AwaitingAdmission":
-                raise Problem("AlreadyCancelled", 409, "이미 취소된 작업입니다.")
-            response = view(u.user_workloads.cancel(actor, identity))
+            if row["state"] not in {"AwaitingAdmission", "Reserved"}:
+                raise Problem(
+                    "AlreadyCancelled"
+                    if row["state"] == "Cancelled"
+                    else "UserWorkloadNotCancellable",
+                    409,
+                    "취소 또는 미확정 상태를 확인하세요.",
+                )
+            row = (
+                release_unissued_user(u, actor, row, "Cancelled")
+                if row["state"] == "Reserved"
+                else u.user_workloads.cancel(actor, identity)
+            )
+            response = view(row)
             u.operations.remember(actor, project, action, key, digest, response)
             u.operations.audit(actor, project, "user-workload.cancel", identity, {"reason": reason})
             u.commit()
@@ -216,7 +231,13 @@ class UserWorkloadService:
             owner = u.identity.for_admission(actor.tenant_id, row["owner_id"])
             u.identity.authorize(owner, row["project_id"], "submit")
             if row["state"] != "AwaitingAdmission":
-                raise Problem("AlreadyCancelled", 409, "취소된 작업입니다.")
+                raise Problem(
+                    "AlreadyCancelled"
+                    if row["state"] == "Cancelled"
+                    else "UserWorkloadNotAwaitingAdmission",
+                    409,
+                    "미예약 작업만 점검할 수 있습니다.",
+                )
             if u.identity.workload_revoked({**row, "submitter_id": row["owner_id"]}):
                 raise Problem("PermissionRevoked", 403, "제출 후 권한 철회가 기록되었습니다.")
             spec = WorkloadSpec.model_validate(row["spec"])

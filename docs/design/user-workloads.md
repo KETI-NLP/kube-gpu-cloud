@@ -1,5 +1,7 @@
 # 사용자 정의 작업과 실행 어댑터
 
+v0.72 / 2026-09-20: **UW-03b1 일반 원자 quota/Credit 예약·취소·만료/철회 회수 구현.** [계약](user-workload-reservations.md)의 Reserved는 실행 전 예산 보류이며 GPU 점유가 아니다. UW-02b/03b2 live 바인딩·실행 journal/수명/정산과 UW-04 실제 수용은 후속이다.
+
 v0.71 / 2026-09-20: **UW-03a 서버 제출·운영자 정책·조회/취소·quota/Credit 사전 점검 완료**. [구현 계약](user-workload-submissions.md)의 AwaitingAdmission은 저장된 의도이며 아직 예약/실행하지 않는다. UW-02b/03b live UID/권한·원자 admission·dispatch/정산과 UW-04 실제 수용은 후속이다.
 
 v0.70 / 2026-09-20: **UW-02a 오프라인 compiler·바인딩·snapshot 대조/운영자 CLI 완료**. [구현 계약](user-workload-compiler.md)은 단일 컨테이너와 Volcano 학습의 suspended 객체를 생성한다. UW-02b/03 live 참조·일반 제출/admission·재조정/취소/회계 및 UW-04 실제 수용은 후속이며 UW-02 전체 완료는 아니다.

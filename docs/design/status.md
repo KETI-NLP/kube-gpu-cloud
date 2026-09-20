@@ -1,3 +1,31 @@
+# v0.72 현재 상태 — 일반 작업 quota·Credit 원자 예약·취소·만료 회수
+
+관련 고유184시험의 최종 결과 통과(신규39개·기존145개), 전체2,851개 수집. ruff/format458파일·clean mypy295소스·7wheel349자료·기존42migration/45고정자료/registry48개 보존을 확인했다. 전체 suite/원격 CI는 아니다.
+
+2026-09-20 KST, 기반 `8f1c5ae`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [UW-03b1 구현 계약](user-workload-reservations.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-reservations-2026-09-20.json)을 읽는다.
+
+**일반 작업 예약을 API/Python/CLI와 worker에 연결했다.** 현재 owner 권한·제출 이후 철회·운영자 정책을 다시 검증하고 공통 quota6범위/내부 Credit4범위·가격 snapshot·불변 회계 연결·멱등 receipt·감사를 한 transaction으로 기록한다. `user-reservation` coordinator는 기존 trial/fake/Volcano 실행 경로와 분리되어 있으며 agent/outbox를 생성하지 않는다.
+
+`gpuctl user-workload reserve ID --revision 1 --key KEY`를 추가했다. 제출 당시 policy revision과 예약 당시 policy revision을 구분하고 상태/만료/attempt 연결을 요약에 표시한다. 취소·만료·권한 철회·정책 부적합 시 미전송 증명이 있는 경우만 정확히 한 번 반환한다. 다른 실행 흔적 또는 quota/Credit 불확실성은 ReservationUnknown/보류로 유지한다. worker의 bounded position 순회로 뒤쪽 철회 예약을 계속 가리는 문제를 피한다.
+
+**현재 완료 범위는 실행 전 회계 준비다. execution_enabled=false이며 activate/dispatch는 없다.** 실제 node/namespace/SA/Queue/PVC/PV/Secret UID·신선도·권한 바인딩, 생성 intent/UID journal·활성화/전체 rank 종료·물리 반환/정산은 아직 후속이다. 30초 예약은 GPU 사용 또는 클러스터 자원 확보 증거가 아니다. 취소 후 같은 멱등 키는 과거 receipt을 반환하며 현재 상태는 GET으로 확인한다.
+
+## 검증·환경
+
+최종 검증 수치는 [증거 JSON](../evidence/user-reservations-2026-09-20.json)을 따른다. 신규 일반 예약 및 기존 제출/CLI·quota/Credit·serving·Volcano 회귀의 고유184개 최종 결과가 통과했다. 단일184개 green 실행은 아니며 최초 선택182개 중 신규 fixture5개 실패를 수정 후 재실행하고 upgrade/receipt2개를 추가한 최신 결과의 합집합이다. 초기 취소 사유 enum 오류·GPU/process/SQL/physical bucket/agent fixture 오류도 수정 이력과 raw XML/log에 남겼다. 추가로 실제 v0.71 DB→043 적용/재적용·구 receipt·CLI·기존 AlreadyCancelled 코드 호환성을 검증했다. raw는 `.local/workloads-v072`, 배포 자료는 `.local/wheels-v072`이며 신규 독립 환경 설치 수용은 아니다. migration043을 추가하고 기존001~042·45고정자료·registry48개를 보존했다. 기존 OpenAPI 변경은 UserSubmissionView의 상태/예약 요약 확장이며 reserve operation을 추가했다.
+
+개발 호스트 `san-Precision-5820-Tower`. 클러스터 접속/설치/변경/GPU0. 과거DB23개 status3·postmaster.pid 없음·시작/migrate0. 기존 Unknown·원장·반환 상태는 보존한다. [workstation1 인계](workstation1-rebuild-handoff.md)의 v0.62가 마지막 원격 실측이며 디스크 건강/재설치/새 UID는 미확인이다.
+
+## 다음 큰 구현 묶음
+
+1. **UW-02b/03b2 live 바인딩·실행 journal**: 인증된 참조 resolver와 현재 UID/권한·이미지/runtime capability를 검증한 뒤 immutable revision→실행 binding→suspended 객체 생성 intent/실제 UID를 연결한다. 회계 전용 subject를 실행 모드로 변경하지 않는다. 일반 실행 coordinator의 admission 시 동일 공통 예약을 적용하고 이번 준비 예약과의 중복 hold를 금지한다.
+2. **재조정·전체 rank 수명**: 응답 유실 후 GET 대조·중복 생성 방지, 활성화 직전 권한/정책/절대 기한 재검증, 전체 rank 취소/실패/기한·Unknown 유지·UID 조건부 정리/반환과 정확히 한 번 정산을 구현한다. SDK/checkpoint/LWS compiler는 별도 capability다.
+3. **UW-04 실제 수용과 운영**: 서로 다른 사용자 CPU 프로그램·실제2node 학습은 건강/새 UID·controller/GPU/runtime/CNI/storage preflight 후다. 관리형 추론 engine hook/독립 signer/layout·v2 provider·내구 fence·OIDC/HA/ETA/retention은 남는다.
+
+Volcano 학습/checkpoint v0.57 실제 수용과 이번 일반 예약의 로컬 수용을 구분한다. UW-03 전체나 제품 운영 완료로 집계하지 않는다. 사용자는 큰 구현·시험 묶음을 자율 진행하도록 요청했다.
+
+---
+
 # v0.71 현재 상태 — 서버 정책·불변 사용자 제출·API/CLI·예산 사전 점검
 
 검증: 관련 고유268시험의 최종 결과 통과(신규37개), 전체2,812개 수집. ruff/format455파일·clean mypy293소스·7wheel346자료·기존41migration/45고정자료 보존을 확인했다. migration042와 API8개를 추가했으며 전체 suite/원격 CI는 아니다.

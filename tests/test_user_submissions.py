@@ -389,7 +389,8 @@ def test_generic_spec_is_not_accepted_by_legacy_trial_endpoint(h):
     assert len(sql(h, "SELECT * FROM control.workloads")) == 0
 
 
-def test_cli_real_http_policy_submit_status_preflight_spec_cancel(h, tmp_path):
+def test_cli_real_http_policy_submit_status_preflight_reserve_spec_cancel(h, tmp_path):
+    configure_credit(h)
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
@@ -470,8 +471,11 @@ def test_cli_real_http_policy_submit_status_preflight_spec_cancel(h, tmp_path):
         assert cli("list", h.project)["items"][0]["id"] == row["id"]
         assert cli("preflight", row["id"])["admission_ready"] is False
         assert cli("policy", h.project, POOL)["revision"] == 1
+        held = cli("reserve", row["id"], "--revision", "1", "--key", "cli-reserve")
+        assert held["state"] == "Reserved" and not held["execution_enabled"]
+        assert cli("reserve", row["id"], "--revision", "1", "--key", "cli-reserve") == held
         assert (
-            cli("cancel", row["id"], "--revision", "1", "--reason", "done", "--key", "cli-cancel")[
+            cli("cancel", row["id"], "--revision", "2", "--reason", "done", "--key", "cli-cancel")[
                 "state"
             ]
             == "Cancelled"

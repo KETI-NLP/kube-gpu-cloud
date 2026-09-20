@@ -37,6 +37,17 @@ def register_user_workloads(app, connection, emit):
         with connection(ctx) as client:
             emit(client.preflight_user_workload(identity))
 
+    @group.command("reserve")
+    def reserve(
+        ctx: typer.Context,
+        identity: str,
+        revision: Annotated[int, typer.Option()],
+        key: Annotated[str, typer.Option()],
+    ):
+        """Reserve quota/Credit for 30 seconds. Execution remains disabled."""
+        with connection(ctx) as client:
+            emit(client.reserve_user_workload(identity, revision, key))
+
     @group.command("cancel")
     def cancel(
         ctx: typer.Context,

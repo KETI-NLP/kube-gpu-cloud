@@ -1,4 +1,6 @@
-# 공용 GPU 플랫폼 상세 설계 — v0.69
+# 공용 GPU 플랫폼 상세 설계 — v0.72
+
+현재 v0.72: [예약/회수 계약](user-workload-reservations.md) → [현재 상태](status.md) → [검증 JSON](../evidence/user-reservations-2026-09-20.json). 일반 제출·정책·공통 quota/Credit 원자 예약을 API/Python/CLI에 연결했다. 실제 참조 바인딩·dispatch·GPU 수용은 미완료다. 아래 현재/최신 표시는 버전별 이력이다.
 
 현재 v0.69: [UW-01 계약](user-workload-contract.md) → [사용자 예제](../../examples/user-workloads/README.md) → [현재 상태](status.md) → [검증 JSON](../evidence/user-workloads-2026-09-20.json). 일반 작업 명세·오프라인 정책 검증·Python/CLI를 구현했다. 실제 제출·compiler·admission/Credit 연결은 UW-02/03 후속이다. 아래 현재/최신 표시는 버전별 이력이다.
 

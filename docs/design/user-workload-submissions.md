@@ -1,5 +1,7 @@
 # UW-03a — 일반 작업 제출·서버 정책·예산 사전 점검
 
+v0.72 후속: [예약/회수 계약](user-workload-reservations.md)이 `:reserve`와 Reserved/ReservationUnknown, 예약 요약을 추가했다. 아래 v0.71의 submit 자체는 여전히 예약 없이 저장한다. 별도 reserve는 control.workloads/attempts 회계 subject를 만들지만 실행하지 않는다.
+
 2026-09-20 / v0.71, 기반 `4e92698`. [UW-02a compiler](user-workload-compiler.md) 다음 단계다. [application](../../packages/server/src/gpu_platform/application/user_workloads.py), [repository](../../packages/server/src/gpu_platform/adapters/postgres/user_workloads.py), [transport](../../packages/server/src/gpu_platform/transport/user_workloads.py), [시험](../../tests/test_user_submissions.py), [증거](../evidence/user-submissions-2026-09-20.json)를 따른다.
 
 ## 제공 기능과 명확한 실행 경계

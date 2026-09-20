@@ -12,12 +12,14 @@ from gpu_platform.application.ports import Runtime, UnitOfWork
 from gpu_platform.application.scheduler import Scheduler
 from gpu_platform.application.serving_groups import ServingGroupWorker
 from gpu_platform.application.serving_reservations import ServingReservations
+from gpu_platform.application.user_reservations import UserReservations
 from gpu_platform.domain.models import Actor, Problem
 
 
 class Worker:
     def __init__(self, uow: Callable[[], UnitOfWork], runtime: Runtime, lease_seconds: int = 30):
         self.uow, self.runtime, self.lease_seconds = uow, runtime, lease_seconds
+        self.user_reservations = UserReservations(uow)
 
     def once(self, after_effect: Callable | None = None) -> bool:
         with self.uow() as u:
@@ -151,7 +153,8 @@ class Worker:
             return n
 
     def cycle(self) -> bool:
-        changed = ServingReservations(self.uow).reconcile()
+        changed = self.user_reservations.reconcile()
+        changed += ServingReservations(self.uow).reconcile()
         changed += ServingGroupWorker(self.uow, None).reconcile()
         Scheduler(self.uow, self.runtime).tick()
         applied = self.once()

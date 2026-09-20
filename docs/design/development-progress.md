@@ -1,3 +1,15 @@
+# 전체 개발·테스트 진행 현황 — v0.72
+
+관련 고유184시험의 최종 결과 통과(신규39개·기존145개), 전체2,851개 수집. ruff/format458파일·clean mypy295소스·7wheel349자료·기존42migration/45고정자료/registry48개 보존을 확인했다. 전체 suite/원격 CI는 아니다.
+
+**사용자 명세→오프라인 compiler→서버 제출/정책/사전 점검→원자 quota·내부 Credit 예약/취소/만료 회수까지 구현됐다.** [UW-03b1 계약](user-workload-reservations.md)은 실행 전 회계 준비이며 `execution_enabled=false`다. API/Python/CLI와 worker를 연결했고 기존 학습·추론과 같은 용량·예산을 경쟁한다. Unknown은 보류하며 GPU 사용량을 만들어 청구하지 않는다.
+
+검증 결과는 [증거 JSON](../evidence/user-reservations-2026-09-20.json)과 [현재 상태](status.md)에 기록한다. migration043·7wheel을 준비했다. 클러스터/GPU0, 과거DB23개 시작/migrate0이다. 전체 suite/원격 CI 또는 운영 설치 수용은 아니다.
+
+다음은 UW-02b/03b2 인증된 live UID/권한 resolver·실행 coordinator·생성 intent/UID journal·활성화 기한·전체 rank 수명/물리 반환/정산이다. 관리형 추론과 OIDC/HA는 별도 남는다. 제품 전체 완료율로 환산하지 않는다.
+
+---
+
 # 전체 개발·테스트 진행 현황 — v0.71
 
 관련 고유268시험 최종 통과(기존231+신규37), 전체2,812개 수집. ruff/format455파일·clean mypy293소스·7wheel346자료를 확인했다. migration042와 API8개 추가, 기존41migration·45고정자료·API 기존 component 보존. 전체 suite/원격 CI는 아니다.
