@@ -55,6 +55,52 @@ def test_plan_bounds_and_private_scope():
         probe_manifest(NS, TAG, 2, "write")
 
 
+def test_cpu_storage_mode_cannot_implicitly_enable_gpu_or_open_database(tmp_path, monkeypatch):
+    import validate_volcano_checkpoint_live as harness
+
+    plan = reviewed_plan(TAG, cpu_storage_only=True)
+    assert plan["limits"]["gpu_attempts_max"] == 0
+    assert plan["execution_limit"] == {"cpu_probes": 4, "gpu_attempts": 0, "database_instances": 0}
+    assert plan != reviewed_plan(TAG)
+    (tmp_path / "plan.json").write_text(json.dumps(plan))
+    stack = tmp_path / "stack.json"
+    stack.write_text("{}")
+    calls = []
+    scope = SimpleNamespace(
+        record={},
+        save=lambda: None,
+        preflight=lambda stack, gpu: calls.append(("preflight", gpu)),
+        prepare_storage=lambda: calls.append("prepare"),
+        probe_all=lambda: calls.append("probe"),
+        cleanup=lambda: calls.append("cleanup"),
+        admin=SimpleNamespace(close=lambda: calls.append("close")),
+    )
+    monkeypatch.setattr(harness, "CheckpointScope", lambda *args: scope)
+    monkeypatch.setattr(
+        harness, "VolcanoCheckpointRun", lambda *args: pytest.fail("GPU/DB forbidden")
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "probe",
+            "run",
+            "--directory",
+            str(tmp_path),
+            "--tag",
+            TAG,
+            "--kubeconfig",
+            "unused",
+            "--stack-record",
+            str(stack),
+            "--cpu-storage-only",
+        ],
+    )
+    harness.main()
+    assert calls == [("preflight", False), "prepare", "probe", "cleanup", "close"]
+    assert json.loads((tmp_path / "summary.json").read_text())["gpu_attempts"] == 0
+
+
 def bound():
     claim = {
         "metadata": {"name": "checkpoint-r0", "namespace": NS, "uid": "claim-uid"},

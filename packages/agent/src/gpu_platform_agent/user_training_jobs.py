@@ -319,6 +319,8 @@ class UserTrainingJobs(CpuJobs):
                 return False
             actual["minResources"] = wanted["minResources"]
         if expected["kind"] == "Service":
+            if wanted.get("type") == "ClusterIP" and not DdpJobs.valid_service(expected, obj):
+                return False
             return (
                 subset(wanted, actual)
                 and actual.get("type", "ClusterIP") == "ClusterIP"
@@ -357,6 +359,11 @@ class UserTrainingJobs(CpuJobs):
             raise ProtocolError(key + " exists without creation intent")
         if not self.valid_object(expected, obj, state.get(key + "_uid")):
             raise ProtocolError(key + " identity/spec conflict")
+        if key == "service" and expected["spec"].get("type") == "ClusterIP":
+            address = obj["spec"]["clusterIP"]
+            if state.get("service_cluster_ip", address) != address:
+                raise ProtocolError("rendezvous ClusterIP changed")
+            state["service_cluster_ip"] = address
         state[key + "_uid"] = obj["metadata"]["uid"]
         persist(state)
 
@@ -368,6 +375,12 @@ class UserTrainingJobs(CpuJobs):
                 expected, obj, state[key + "_uid"]
             ):
                 raise ProtocolError(key + " identity/spec conflict")
+            if key == "service" and state.get("service_cluster_ip") != (
+                obj["spec"].get("clusterIP")
+                if expected["spec"].get("type") == "ClusterIP"
+                else None
+            ):
+                raise ProtocolError("rendezvous ClusterIP changed")
 
     def bind_group(self, state, persist):
         group = state["manifest"]["podgroup"]

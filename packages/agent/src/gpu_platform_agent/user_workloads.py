@@ -226,7 +226,7 @@ def compile_workload(spec, policy, binding, *, now=None):
                     "kind": "Service",
                     "metadata": meta(prefix + "-rdzv"),
                     "spec": {
-                        "clusterIP": "None",
+                        "type": "ClusterIP",
                         "publishNotReadyAddresses": True,
                         "selector": {**labels, RANK: "0"},
                         "ports": [

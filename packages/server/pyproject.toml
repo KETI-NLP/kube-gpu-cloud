@@ -6,11 +6,12 @@ build-backend = "hatchling.build"
 name = "gpu-platform-server"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["gpu-platform-contracts", "httpx>=0.28,<1", "gpu-platform-evidence", "gpu-platform-training-sdk", "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "psycopg[binary,pool]>=3.3,<4", "pydantic>=2.12,<3"]
+dependencies = ["gpu-platform-contracts", "httpx>=0.28,<1", "gpu-platform-evidence", "gpu-platform-training-sdk", "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "psycopg[binary,pool]>=3.3,<4", "pydantic>=2.12,<3", "PyJWT[crypto]>=2.10.1,<3"]
 
 [project.scripts]
 gpu-platform-server = "gpu_platform.entrypoints.main:main"
 gpu-platform-catalog = "gpu_platform.entrypoints.serving_catalog:main"
+gpu-platform-identity = "gpu_platform.entrypoints.identity:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform"]

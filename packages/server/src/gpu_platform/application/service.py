@@ -26,7 +26,7 @@ class Service:
                 "id": str(a.id),
                 "tenant_id": str(a.tenant_id),
                 "subject": a.subject,
-                "auth_mode": "local-development",
+                "auth_mode": u.identity.auth_mode,
             }
 
     def projects(self, token: str) -> dict:

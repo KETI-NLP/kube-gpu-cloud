@@ -169,7 +169,15 @@ class TrainingRun(UserRun):
             project_id=PROJECT,
             pool_id=POOL,
             allowed_registries=["nvcr.io"],
-            storage_grants=[],
+            storage_grants=[
+                {"storage_id": storage_id, "writable": True}
+                for storage_id in sorted(
+                    {
+                        item["storage_id"]
+                        for item in self.cfg.values.get("references", {}).get("storage", [])
+                    }
+                )
+            ],
             secret_grants=[],
         )
         self.request(

@@ -195,6 +195,7 @@ def test_torchrun_rank_gang_and_resource_accounting(nodes):
         assert argv[argv.index("--") + 1 :] == fixture(True)[0]["argv"]
         assert container["resources"]["limits"]["nvidia.com/gpu"] == "2"
     service = next(o for o in plan.body["objects"] if o["kind"] == "Service")
+    assert service["spec"]["type"] == "ClusterIP" and "clusterIP" not in service["spec"]
     assert service["spec"]["selector"]["gpu-platform.dev/node-rank"] == "0"
     assert service["spec"]["publishNotReadyAddresses"] is True
 

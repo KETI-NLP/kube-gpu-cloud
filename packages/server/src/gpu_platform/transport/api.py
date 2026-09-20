@@ -38,6 +38,7 @@ from gpu_platform.transport.private_headers import PrivateHeaders
 from gpu_platform.transport.reader_providers import register_reader_providers
 from gpu_platform.transport.recovery import register_recovery
 from gpu_platform.transport.reports import register_reports
+from gpu_platform.transport.request_credential import RequestCredential
 from gpu_platform.transport.schemas import (
     FAKE_POOL,
     FAKE_TEMPLATE,
@@ -186,6 +187,7 @@ def create_app(
     app = FastAPI(title="GPU Platform local development API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(BodyLimit)
     app.add_middleware(PrivateHeaders)
+    app.add_middleware(RequestCredential)
 
     @app.exception_handler(Problem)
     async def problem_handler(request, error):
@@ -322,10 +324,12 @@ def create_app(
 
     @app.get("/api/v1/capabilities")
     def capabilities(authorization: str | None = Header(default=None)):
-        run(lambda: service.me(token(authorization)))
+        actor = run(lambda: service.me(token(authorization)))
         enabled = run(lambda: CreditService(service.uow).mode(token(authorization)))["enabled"]
         return {
             **CAPABILITIES,
+            "oidc": actor["auth_mode"] == "oidc-access-token",
+            "auth_mode": actor["auth_mode"],
             "cluster_snapshot_follow": "experimental-sampled-ndjson-v1"
             if gateway_tls and cluster_signer and reader_provider and cluster_reader
             else False,

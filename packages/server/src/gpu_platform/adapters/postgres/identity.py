@@ -6,15 +6,26 @@ from gpu_platform.domain.models import Actor, Problem
 
 
 class Identity:
-    def __init__(self, conn):
+    def __init__(self, conn, verifier=None):
         self.c = conn
+        self.verifier = verifier
+        self.auth_mode = "oidc-access-token" if verifier is not None else "local-development"
 
     def authenticate(self, token_hash: str, exclusive: bool = False) -> Actor:
-        row = self.c.execute(
-            "SELECT id,tenant_id,subject FROM control.principals WHERE token_hash=%s", (token_hash,)
-        ).fetchone()
+        if self.verifier is not None:
+            issuer, subject = self.verifier.resolve(token_hash)
+            row = self.c.execute(
+                "SELECT principal_id AS id,tenant_id FROM control.external_identities "
+                "WHERE issuer=%s AND subject=%s",
+                (issuer, subject),
+            ).fetchone()
+        else:
+            row = self.c.execute(
+                "SELECT id,tenant_id,subject FROM control.principals WHERE token_hash=%s",
+                (token_hash,),
+            ).fetchone()
         if not row:
-            raise Problem("Unauthenticated", 401, "유효한 개발 credential이 필요합니다.")
+            raise Problem("Unauthenticated", 401, "등록된 유효한 credential이 필요합니다.")
         self.c.execute(
             "SELECT id FROM control.tenants WHERE id=%s "
             + ("FOR UPDATE" if exclusive else "FOR SHARE"),
@@ -23,7 +34,7 @@ class Identity:
         current = self.c.execute(
             "SELECT * FROM control.principals WHERE id=%s FOR SHARE", (row["id"],)
         ).fetchone()
-        if current["disabled"] or current["token_hash"] != token_hash:
+        if current["disabled"] or (self.verifier is None and current["token_hash"] != token_hash):
             raise Problem("Unauthenticated", 401, "비활성 또는 만료 credential입니다.")
         return Actor(
             current["tenant_id"], current["id"], current["subject"], current["policy_admin"]

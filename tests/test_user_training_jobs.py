@@ -59,6 +59,8 @@ class TrainingApi:
                     raise KubernetesError(409)
                 obj = copy.deepcopy(body)
                 obj["metadata"].update(uid=str(uuid4()), resourceVersion="1")
+                if kind == "services" and obj["spec"].get("type") == "ClusterIP":
+                    obj["spec"]["clusterIP"] = "10.43.20.10"
                 self.objects[kind] = obj
                 return copy.deepcopy(obj)
             if method == "DELETE":
@@ -513,6 +515,47 @@ def test_start_window_does_not_stop_already_active_ranks(training):
         assert not state(journal).get("group_failed")
         assert not state(journal)["release_verified"]
         assert all(a.job["spec"]["activeDeadlineSeconds"] > 1 for a in api.apis)
+
+
+def test_allocated_rendezvous_address_is_persisted_and_cannot_change(training):
+    api, backend = training[0][4:6]
+    with open_journal(training) as journal:
+        journal.apply(command(training, uuid4()))
+        saved = state(journal)
+        assert saved["service_cluster_ip"] == "10.43.20.10"
+        backend.validate_controls(saved)
+        api.objects["services"]["spec"]["clusterIP"] = "10.43.20.11"
+        with pytest.raises(ProtocolError, match="ClusterIP changed"):
+            backend.validate_controls(saved)
+
+
+@pytest.mark.parametrize(
+    "address", [None, "None", "127.0.0.1", "0.0.0.0", "224.0.0.1", "169.254.1.1"]
+)
+def test_new_service_rejects_missing_or_unsafe_cluster_address(training, address):
+    api, backend = training[0][4:6]
+    with open_journal(training) as journal:
+        journal.apply(command(training, uuid4()))
+        saved = state(journal)
+        api.objects["services"]["spec"]["clusterIP"] = address
+        with pytest.raises(ProtocolError):
+            backend.validate_controls(saved)
+
+
+def test_retained_legacy_headless_manifest_still_validates(training):
+    api, backend = training[0][4:6]
+    with open_journal(training) as journal:
+        journal.apply(command(training, uuid4()))
+        saved = state(journal)
+        saved.pop("service_cluster_ip")
+        manifest = saved["manifest"]["service"]
+        manifest["spec"].pop("type")
+        manifest["spec"]["clusterIP"] = "None"
+        backend.seal(manifest)
+        legacy = copy.deepcopy(manifest)
+        legacy["metadata"]["uid"] = saved["service_uid"]
+        api.objects["services"] = legacy
+        backend.validate_controls(saved)
 
 
 def test_stop_before_authorize_and_spool_full_precede_external_mutation(training):

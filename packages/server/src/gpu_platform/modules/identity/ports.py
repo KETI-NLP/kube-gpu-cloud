@@ -5,6 +5,8 @@ from gpu_platform.domain.models import Actor
 
 
 class IdentityRepository(Protocol):
+    auth_mode: str
+
     def authenticate(self, token_hash: str, exclusive: bool = False) -> Actor: ...
     def authorize(
         self, actor: Actor, project_id: UUID, action: str, owner: UUID | None = None

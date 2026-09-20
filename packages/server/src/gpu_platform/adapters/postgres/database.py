@@ -48,9 +48,14 @@ from gpu_platform.modules.observations.ports import ObservationArchiveStore
 
 class Database:
     def __init__(
-        self, dsn: str, max_size: int = 8, archive_store: ObservationArchiveStore | None = None
+        self,
+        dsn: str,
+        max_size: int = 8,
+        archive_store: ObservationArchiveStore | None = None,
+        identity_verifier=None,
     ):
         self.archive_store = archive_store
+        self.identity_verifier = identity_verifier
         self.dsn = dsn
         self.pool = ConnectionPool(
             dsn,
@@ -65,7 +70,7 @@ class Database:
         self.pool.close()
 
     def uow(self):
-        return PgUnitOfWork(self.pool, self.archive_store)
+        return PgUnitOfWork(self.pool, self.archive_store, self.identity_verifier)
 
     def run(self, callback: Callable):
         for attempt in range(3):
@@ -81,9 +86,12 @@ class Database:
 
 
 class PgUnitOfWork:
-    def __init__(self, pool, archive_store: ObservationArchiveStore | None = None):
+    def __init__(
+        self, pool, archive_store: ObservationArchiveStore | None = None, identity_verifier=None
+    ):
         self.pool = pool
         self.archive_store = archive_store
+        self.identity_verifier = identity_verifier
 
     def __enter__(self):
         self.context = self.pool.connection()
@@ -94,7 +102,7 @@ class PgUnitOfWork:
         except BaseException:
             self.context.__exit__(*sys.exc_info())
             raise
-        self.identity = Identity(self.conn)
+        self.identity = Identity(self.conn, self.identity_verifier)
         self.access_leases = AccessLeases(self.conn)
         self.cluster_sessions = ClusterSessions(self.conn)
         self.access_credentials = AccessCredentials(self.conn)

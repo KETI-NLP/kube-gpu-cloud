@@ -1,3 +1,21 @@
+# v0.83 현재 상태 — OIDC 인증·사용자 CPU checkpoint 실제 수용
+
+2026-09-21 KST, 기반 `3dc688c`, branch main. [OIDC 계약](oidc-access-token-contract.md) → [사용자 checkpoint 실측](user-checkpoint-live-validation.md) → [증거 JSON](../evidence/oidc-user-checkpoint-2026-09-21.json) → [실행 범위](storage-probe-2026-09-21-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+사용자는 남은 범위를 묶어서 계속 개발하고 OIDC 제공자는 미정으로 구현하도록 지시했다. JWT 서명/issuer/audience/typ/expiry·JWKS 회전/실패 처리, append-only 외부 신원 매핑과 offline bind CLI를 기존 권한/정책 경로에 연결했다. 현재 계정/멤버십 회수와 idempotency 재검사, agent 인증 분리 및 실제 CLI→HTTP→DB 인증을 검증했다. OIDC mode는 개발 토큰 fallback을 거절한다. 실제 SSO·신규 조직 provisioning·CLI login/refresh·production profile은 미수용이다.
+
+두 워커의 실제 RWO CPU 쓰기/read-back/new-Pod remount를 통과했고 사용자 CPU/Gloo 학습 baseline/save/restore를 수용했다. 양 rank weight1.875→저장1.5→복원1.875, 새 Pod·잔여41,000ms·SDK report5/3/3 ACK/Retired·checkpoint Restorable·3hold Released를 확인했다. 성공 scope는86,000μC/CPU86,000,000millicore-ms다. 첫 scope의 save는 DNS 조회 경고를 동반해 TimedOut이었으며 결과와119,000μC 정산을 보존했다. 새 사용자 학습은 ClusterIP 주소를 journal에 고정하며 기존 headless 이력 검증/정리도 유지한다. 단일 장애 원인을 확정하지 않는다.
+
+세 scope의64bootstrap·12CPU storage Job·10training rank Job·6PVC/PV/Longhorn volume을 모두 소유 UID 기준으로 회수했고 SA401을 확인했다. 합계5attempt·Credit205,000μC/CPU205,000,000millicore-ms, GPU0·host/기존 controller 변경0이다. 첫 새 DB의 API만 사후 retirement/회계 검증을 위해 재개했고 worker/agent를 재개하지 않았다. 기존32DB 시작/migrate0, 새2DB 포함 **34DB 정지/보존**이다.
+
+관련 **506개 고유 시험**을 묶음별로 통과했다. 초기033 업그레이드 시험의 오래된 전체 행 비교는 migration045 routing=NULL을 명시 검증하도록 보완했고 최종 통과했다. sandbox DB socket 실패는 권한을 조정한 새 임시 DB 시험으로 해결했다. Ruff/format528파일·mypy330제품 소스(최종 nonincremental)/harness3·OpenAPI·268요구/원본11hash·7wheel/390source/data 파일을 확인했다. 전체3,429개는 수집만 했다. migration049 추가, 기존001..048와동결45파일 보존, PyJWT2.14.0 추가로 registry49개다.
+
+다음 큰 묶음은 **사용자 GPU checkpoint 수용**: 실제 두 worker UID·GPU 점유·캐시/드라이버를 다시 확인하고 CPU 수용 프로그램을 CUDA/NCCL로 확장한다. 이어 사용자 LWS 추론의 실제 모델 호출/중지/복구/정산, 운영 tenant bootstrap·SSO, 배포/backup/restore·HA·장기 실행/ETA를 진행한다. workstation1 Longhorn disk Ready/Schedulable과 실제 RWO 동작은 확인했지만 package/kernel/NFS/multipath 경고·호스트 filesystem 수리 완료 여부는 별도다. 현행2노드/60초 한도를 운영 규모 완료로 표현하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.82 현재 상태 — 사용자 학습 장애·agent 재시작 수용
 
 2026-09-21 KST, 기반 `2ce0b0a`, branch main. [종료 판정·수용 결과](user-training-fault-validation.md) → [검증 JSON](../evidence/user-training-faults-2026-09-21.json) → [시험 검토서](user-training-fault-live-review.md) 순서로 읽는다. 최신 commit은 `git log -1`로 확인한다.

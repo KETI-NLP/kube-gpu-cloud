@@ -75,7 +75,7 @@ class VolcanoCheckpointRun(CheckpointReportingRun):
         save(output, record)
 
 
-def reviewed_plan(tag):
+def reviewed_plan(tag, *, cpu_storage_only=False):
     value = build(tag)
     namespace = value["items"][0]["metadata"]["name"]
     value["cpu_probe_manifests"] = [
@@ -83,6 +83,9 @@ def reviewed_plan(tag):
         for rank in (0, 1)
         for mode in ("write", "read")
     ]
+    if cpu_storage_only:
+        value["limits"]["gpu_attempts_max"] = 0
+        value["execution_limit"] = {"cpu_probes": 4, "gpu_attempts": 0, "database_instances": 0}
     return value
 
 
@@ -110,13 +113,18 @@ def main():
     parser.add_argument("--tag", required=True)
     parser.add_argument("--kubeconfig", type=Path)
     parser.add_argument("--stack-record", type=Path)
+    parser.add_argument("--cpu-storage-only", action="store_true")
     args = parser.parse_args()
     here = args.directory.resolve()
-    expected = reviewed_plan(args.tag)
+    expected = reviewed_plan(args.tag, cpu_storage_only=args.cpu_storage_only)
     if args.mode == "plan":
         here.mkdir(parents=True, mode=0o700, exist_ok=False)
         save(here / "plan.json", expected)
-        print("Plan written;18 bootstrap objects +4 CPU probes;3 GPU attempts maximum", flush=True)
+        print(
+            "Plan written;18 bootstrap objects +4 named storage RBAC objects +4 CPU probes;"
+            + ("no GPU or database" if args.cpu_storage_only else "3 GPU attempts maximum"),
+            flush=True,
+        )
         return
     require(
         args.kubeconfig is not None and args.stack_record is not None, "explicit cluster required"
@@ -129,10 +137,25 @@ def main():
     scope = CheckpointScope(args.kubeconfig, here, args.tag)
     run, complete = None, False
     try:
-        scope.preflight(json.loads(args.stack_record.read_text()), gpu=True)
+        scope.preflight(json.loads(args.stack_record.read_text()), gpu=not args.cpu_storage_only)
         scope.prepare_storage()
         print("Owned storage Bound and named SA read permissions verified", flush=True)
         scope.probe_all()
+        if args.cpu_storage_only:
+            save(
+                here / "summary.json",
+                {
+                    "finished_at": datetime.now(UTC).isoformat(),
+                    "cpu_gate": "Passed",
+                    "gpu_attempts": 0,
+                    "gpu_rank_jobs": 0,
+                    "database_instances": 0,
+                    "scope": "RWO fsync/read-back and new-Pod remount only; not host repair or HA",
+                },
+            )
+            print("Four CPU write/remount probes passed; cleaning owned scope", flush=True)
+            complete = True
+            return
         print("Four CPU write/remount probes passed; GPU gate open", flush=True)
         scope.preflight(json.loads(args.stack_record.read_text()), gpu=True)
         renew(scope)

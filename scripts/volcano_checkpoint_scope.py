@@ -239,11 +239,14 @@ class CheckpointScope(TrainingScope):
         for body in bound["items"][18:]:
             self.create_owned(body)
         save(self.here / "created.json", self.record["created"])
+        self.configure_storage()
+        self.permission_check()
+        self.storage_permissions()
+
+    def configure_storage(self):
         cfg = {**self.execution(), "checkpoint_storage": self.storage}
         save(self.here / "execution-config.json", cfg)
         verify_storage(KubernetesHTTPS(VolcanoConfig(cfg)), VolcanoConfig(cfg))
-        self.permission_check()
-        self.storage_permissions()
 
     def storage_permissions(self):
         assert self.storage is not None, "observed bindings required"

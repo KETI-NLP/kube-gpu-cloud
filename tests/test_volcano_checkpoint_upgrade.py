@@ -82,6 +82,8 @@ def test_populated033_upgrade_preserves_old_capabilities_and_history(postgres):
         with psycopg.connect(dsn, row_factory=dict_row) as c:
             after = c.execute("SELECT * FROM control.agents ORDER BY id").fetchall()
             assert all(row.pop("volcano_checkpoint_profile") is None for row in after)
+            # Migration045 added an opt-in route; legacy registrations remain unrouted.
+            assert all(row.pop("routing") is None for row in after)
             assert after == before
             assert c.execute("SELECT * FROM control.checkpoints").fetchall() == history
         for ident, change in (

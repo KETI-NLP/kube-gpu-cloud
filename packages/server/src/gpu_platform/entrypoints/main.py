@@ -14,6 +14,7 @@ from gpu_platform.adapters.gateway_tls import GatewayTLS
 from gpu_platform.adapters.native_watch import NativeWatch
 from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
 from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
+from gpu_platform.adapters.oidc import OidcConfig, OidcVerifier
 from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
@@ -26,6 +27,12 @@ from gpu_platform.transport.api import create_app
 def build(config, enable_access_issuer=True):
     if config.get("profile") != "local":
         raise RuntimeError("Production authentication and runtime are not implemented")
+    auth_mode = config.get("auth_mode", "local-development")
+    if auth_mode not in {"local-development", "oidc-access-token"}:
+        raise ValueError("Unknown authentication mode")
+    if (auth_mode == "oidc-access-token") != bool(config.get("oidc")):
+        raise ValueError("OIDC settings and explicit auth_mode must agree")
+    verifier = OidcVerifier(OidcConfig(**config["oidc"])) if config.get("oidc") else None
     signer = (
         LocalAccessSigner.load(config["access_issuer"])
         if enable_access_issuer and config.get("access_issuer")
@@ -68,7 +75,7 @@ def build(config, enable_access_issuer=True):
         if config.get("observation_archive")
         else None
     )
-    db = Database(config["database_url"], archive_store=archive)
+    db = Database(config["database_url"], archive_store=archive, identity_verifier=verifier)
     app = create_app(
         Service(db.uow),
         db.run,
@@ -102,6 +109,10 @@ def main():
     if config.get("profile") != "local":
         parser.error("Only local-development profile is implemented")
     if args.command == "init":
+        if config.get("auth_mode", "local-development") != "local-development" or config.get(
+            "oidc"
+        ):
+            parser.error("OIDC mode cannot create local fixture identities; provision explicitly")
         migrate(config["database_url"])
         seed(config["database_url"], create_tokens(args.config.parent), config["profile"])
         print(
