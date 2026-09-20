@@ -1,5 +1,11 @@
 # workstation1 역할·디스크·워커 재등록 인계
 
+## 2026-09-20 현재 상태 재조회
+
+15:47 KST에 [읽기 전용 관측](../evidence/workstation1-readonly-2026-09-20.json)을 갱신했다. workstation1은 Ready=True·DiskPressure=False·schedulable이며 GPU allocatable1이다(미사용 GPU1이라는 뜻은 아니다). root/image filesystem은 약149GiB 중85GiB가 남는다. 해당 노드 Pod23개 중18개 Running/5개 Succeeded, Volcano/LWS controller4개는 Ready이며 restart count0이다. node UID는 기존과 같다.
+
+**모든 테스트에 활용 불가능한 상태로 단정하지 않는다.** 현재 작동 중이므로 제한된 폐기 가능한 기능/smoke 시험을 검토할 수 있다. 다만 이번에는 새 작업을 실행하지 않았고 SMART/최근 커널 I/O 오류를 조회하지 않았다. 과거 UNC·Medium Error·ext4 실패가 해결됐다는 근거는 아직 없으므로 장시간 GPU·대량 I/O·저장 무결성 수용에는 추가 건강 확인이 필요하다. 재설치를 모든 로컬 개발/가벼운 시험의 일괄 선행 조건으로 취급하지 않는다. 아래 9월19일 기록과 실제 GPU 수용 기준은 이 구분으로 읽는다.
+
 2026-09-19. [읽기 관측 JSON](../evidence/cluster-roles-2026-09-19.json). 개발 저장소는 `san-Precision-5820-Tower`의 `/home/san/backup/gpu_platform/platform`이며 아래 실행 클러스터와 다르다. 사용자는 시간이 될 때 workstation1을 재설치할 예정이라고 했다. 이번에는 조회만 했으며 drain·삭제·재설치·디스크 변경을 실행하지 않았다.
 
 ## 실제 역할

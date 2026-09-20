@@ -1,5 +1,7 @@
 # v0.72 현재 상태 — 일반 작업 quota·Credit 원자 예약·취소·만료 회수
 
+2026-09-20 15:47 KST 추가 환경 조회: [workstation1 최신 관측](../evidence/workstation1-readonly-2026-09-20.json)에서 Ready/DiskPressure 정상·filesystem 여유 약85GiB·Volcano/LWS controller4개 Ready를 확인했다. 전면 테스트 불가가 아니라 제한된 smoke 시험을 검토할 수 있는 상태다. 최신 SMART/커널 I/O·디스크 오류 해소와 실제 새 작업 성공은 미확인이다. 아래 v0.72 구현 세션의 cluster 접속0·마지막 원격 v0.62 표시는 그 세션 당시 이력이며 이번 별도 읽기 조회로 갱신한다. 설치/변경/GPU 실행0.
+
 관련 고유184시험의 최종 결과 통과(신규39개·기존145개), 전체2,851개 수집. ruff/format458파일·clean mypy295소스·7wheel349자료·기존42migration/45고정자료/registry48개 보존을 확인했다. 전체 suite/원격 CI는 아니다.
 
 2026-09-20 KST, 기반 `8f1c5ae`, 저장소 `/home/san/backup/gpu_platform/platform`, branch main. 최신 commit은 `git log -1`로 확인한다. [UW-03b1 구현 계약](user-workload-reservations.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-reservations-2026-09-20.json)을 읽는다.

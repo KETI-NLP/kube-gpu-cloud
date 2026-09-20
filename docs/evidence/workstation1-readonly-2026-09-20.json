@@ -1,0 +1,55 @@
+{
+  "observed_at": "2026-09-20T06:47:55.536535+00:00",
+  "access": "Read-only kubectl GET node, kubelet stats summary and pods on workstation1",
+  "cluster_changes": 0,
+  "gpu_runs": 0,
+  "node": {
+    "name": "workstation1",
+    "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "ready": true,
+    "disk_pressure": false,
+    "memory_pressure": false,
+    "unschedulable": false,
+    "gpu_allocatable": 1,
+    "condition_heartbeat": "2026-09-20T06:46:05Z"
+  },
+  "filesystem": {
+    "observed_at": "2026-09-20T06:47:55Z",
+    "capacity_bytes": 160048013312,
+    "available_bytes": 91079794688
+  },
+  "image_filesystem": {
+    "observed_at": "2026-09-20T06:47:50Z",
+    "capacity_bytes": 160048013312,
+    "available_bytes": 91079794688
+  },
+  "pods": {
+    "total": 23,
+    "running": 18,
+    "succeeded": 5
+  },
+  "controllers": {
+    "volcano_scheduler_ready": true,
+    "volcano_controllers_ready": true,
+    "volcano_admission_ready": true,
+    "lws_controller_ready": true,
+    "reported_restart_counts": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "interpretation": "Node is currently operating; a blanket statement that it is unusable for any testing is unsupported. Bounded disposable smoke testing may be attempted, but has not been run in this observation.",
+  "unknown": [
+    "Fresh SMART and kernel I/O error status",
+    "Resolution of previously observed sda UNC/Medium Error/ext4 resize failures",
+    "Actual currently unused GPU capacity",
+    "Successful new workload execution and disk write integrity"
+  ],
+  "limits": [
+    "Ready/DiskPressure and available space do not establish disk media health",
+    "Same node UID does not prove that no maintenance occurred",
+    "No SSH, SMART, filesystem repair, test Pod or GPU execution performed"
+  ]
+}
