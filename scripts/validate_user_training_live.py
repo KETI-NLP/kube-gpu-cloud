@@ -151,6 +151,10 @@ class TrainingRun(UserRun):
     runtime = UserTrainingJobs.runtime
     profile = "user-torchrun"
 
+    @staticmethod
+    def rate_price(meter):
+        return "3600" if meter == "cpu" else "0"
+
     def cli(self, *args, actor="operator"):
         if args[:2] == ("agent", "register"):
             args = (*args, "--routing", str(self.here / "route.json"))
@@ -201,7 +205,7 @@ class TrainingRun(UserRun):
                         "meter": m,
                         "basis_quantity": "1",
                         "basis_ms": "3600000",
-                        "price_microcredits": "3600" if m == "cpu" else "0",
+                        "price_microcredits": self.rate_price(m),
                     }
                     for m in ("gpu", "cpu", "memory")
                 ],

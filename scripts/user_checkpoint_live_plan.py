@@ -15,14 +15,16 @@ def storage_id(tag):
     return str(uuid5(NAMESPACE_URL, "gpu-platform:user-checkpoint:" + tag))
 
 
-def program():
+def program(source_path=None):
     source = ROOT / "packages/training-sdk/src/gpu_platform_sdk"
     payload = {
         "modules": {
             n: (source / (n + ".py")).read_text()
             for n in ("spool", "user_reporting", "user_checkpoint")
         },
-        "program": (ROOT / "examples/user-workloads/cpu_checkpoint_probe.py").read_text(),
+        "program": (
+            source_path or ROOT / "examples/user-workloads/cpu_checkpoint_probe.py"
+        ).read_text(),
     }
     packed = base64.b64encode(zlib.compress(json.dumps(payload).encode(), 9)).decode()
     bootstrap = """import base64,json,sys,types,zlib
@@ -93,7 +95,7 @@ def plan(tag):
     }
 
 
-def results(logs, mode):
+def results(logs, mode, *, device="cpu", backend="gloo"):
     marker = "USER_CHECKPOINT_RESULT "
     rows = []
     for log in logs:
@@ -116,8 +118,8 @@ def results(logs, mode):
             "start": start,
             "stop": stop,
             "weight": weight,
-            "device": "cpu",
-            "backend": "gloo",
+            "device": device,
+            "backend": backend,
         }
         for r in rows
     ):

@@ -58,6 +58,18 @@ class UserCheckpointScope(CheckpointScope, UserTrainingScope):
 class CheckpointRun(TrainingRun):
     tag: str
 
+    def workload_spec(self, mode):
+        return spec(self.tag, mode)
+
+    @staticmethod
+    def numerical_results(logs, mode):
+        return results(logs, mode)
+
+    @staticmethod
+    def check_accounting(usage, credit, charge):
+        if credit <= 0 or credit != charge or usage[0] <= 0 or usage[1] != 0:
+            raise ValueError("Credit/CPU ledger mismatch")
+
     def open(self, **kwargs):
         if self.directory.exists() or self.db.data.exists():
             raise ValueError("fresh checkpoint DB and agent required")
@@ -66,7 +78,7 @@ class CheckpointRun(TrainingRun):
     def stage(self, mode, row=None):
         if row is None:
             path = self.here / (mode + "-spec.json")
-            save(path, spec(self.tag, mode))
+            save(path, self.workload_spec(mode))
             row = self.cli("user-workload", "submit", str(path), "--key", mode, actor="alice")
         row = self.cli(
             "user-workload",
@@ -119,7 +131,7 @@ class CheckpointRun(TrainingRun):
             self.api.logs(self.cfg["namespace"], p["metadata"]["name"], "workload") for p in pods
         ]
         save(self.here / (mode + "-logs.json"), logs)
-        values = results(logs, mode)
+        values = self.numerical_results(logs, mode)
         with UserTrainingCollector(self.directory, self.cfg, self.api) as collector:
             collector.collect()
             if collector.deliver(control, lambda token: ReportTransport(self.url, token).send):
@@ -203,14 +215,13 @@ class CheckpointRun(TrainingRun):
                 )[0]
             )
             usage = one(conn, "SELECT sum(cpu_millicore_ms),sum(gpu_ms) FROM control.ledger")
-            if credit <= 0 or credit != charge or usage[0] <= 0 or usage[1] != 0:
-                raise ValueError("Credit/CPU ledger mismatch")
+            self.check_accounting(usage, credit, charge)
         save(
             self.here / "summary.json",
             {
                 "accepted": True,
                 "finished_at": datetime.now(UTC).isoformat(),
-                "gpu_ms": 0,
+                "gpu_ms": usage[1],
                 "cpu_millicore_ms": usage[0],
                 "credit_microcredits": credit,
                 "holds_released": 3,
@@ -220,8 +231,10 @@ class CheckpointRun(TrainingRun):
         )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(
+    *, scope_type=UserCheckpointScope, run_type=CheckpointRun, make_plan=plan, description=__doc__
+):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--tag", required=True)
     parser.add_argument("--execute", action="store_true")
@@ -229,7 +242,7 @@ def main():
     parser.add_argument("--kubeconfig", type=Path)
     parser.add_argument("--stack-record", type=Path)
     args = parser.parse_args()
-    reviewed = plan(args.tag)
+    reviewed = make_plan(args.tag)
     if args.execute and (
         args.expected_plan_sha256 != reviewed["sha256"]
         or not args.kubeconfig
@@ -242,7 +255,7 @@ def main():
     if not args.execute:
         print(json.dumps({"sha256": reviewed["sha256"], "bounds": reviewed["body"]["bounds"]}))
         return
-    scope = UserCheckpointScope(args.kubeconfig, here, args.tag)
+    scope = scope_type(args.kubeconfig, here, args.tag)
     run, accepted = None, False
     try:
         scope.preflight(json.loads(args.stack_record.read_text()))
@@ -253,10 +266,16 @@ def main():
             here / "route.json",
             build_route(cfg, (datetime.now(UTC) + timedelta(minutes=15)).isoformat()),
         )
-        run = CheckpointRun(here)
+        run = run_type(here)
         run.tag = args.tag
         run.open()
         run.run()
+        scope.record["gpu_jobs"] = (
+            reviewed["body"]["bounds"]["training_rank_jobs"]
+            if reviewed["body"]["bounds"]["gpu"]
+            else 0
+        )
+        scope.save()
         accepted = True
     finally:
         try:

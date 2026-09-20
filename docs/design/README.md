@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
+v0.84: **[일반 사용자 두 GPU 학습·checkpoint 저장·복원](user-gpu-checkpoint-live-validation.md)을 실제 CUDA/NCCL로 수용했다.** 양 rank baseline/복원1.875, 잔여41초, SDK 보고/Restorable·전체 반환과 GPU/CPU Credit267,000μC를 대조했다. 사용자 LWS 추론·운영 OIDC/배포/HA·장기 실행은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.83: **[OIDC 제공자 독립 인증](oidc-access-token-contract.md)과 [사용자 CPU checkpoint 실제 저장·복원](user-checkpoint-live-validation.md)을 연결했다.** 서명·명시 신원 매핑·현재 권한 검사와 CLI 인증을 검증했고, 두 노드의 baseline/save/restore·SDK 보고·잔여41초·Credit을 수용했다. 첫 DNS 지연 동반 timeout은 보존하고 ClusterIP rendezvous로 보완했다. 실제 SSO·사용자 GPU 학습/추론·운영 배포/HA는 남으며 [현재 상태](status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

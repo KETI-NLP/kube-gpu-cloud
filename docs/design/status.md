@@ -1,3 +1,21 @@
+# v0.84 현재 상태 — 사용자 두 GPU 학습·checkpoint 실제 수용
+
+2026-09-21 KST, 기반 `1e64d3c`, branch main. [GPU 수용 결과](user-gpu-checkpoint-live-validation.md) → [검증 JSON](../evidence/user-gpu-checkpoint-2026-09-21.json) → [시험 범위](user-gpu-checkpoint-live-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+이번 작업은 v0.83의 OIDC core·CPU/CSI checkpoint에서 멈추지 않고 **사용자 CUDA/NCCL 두 GPU baseline/save/restore까지 연속 수용했다.** TITAN RTX/GB10 각1GPU, 사용자 제출 Python/실제 SDK와 Volcano로 실행했다. 양 rank baseline1.875·저장1.5·복원1.875, 새 Pod/attempt, 동일 승인 PVC/PV와 잔여41,000ms를 확인했다. 세 실행 모두 Succeeded/ReleaseVerified, SDK report5/3/3개씩 ACK·Complete/Retired, save/restore Restorable이다.
+
+GPU89,000ms + CPU178,000,000millicore-ms를 시험 가격으로267,000μC 차감했고3hold Released/잔여·보류0을 대조했다. 사전 RWO CPU4probe, GPU6rank Job, 전용21bootstrap/PVC2/PV/Longhorn volume을 UID 기준으로 모두 회수·SA401을 확인했다. 사후 두 GPU compute process 없음/util0%. 호스트·기존 controller·기존34DB 시작/migrate0이다. 새 DB 포함 **35DB 정지/보존** 목록은 증거 JSON에 있다. 다음 검증에서는 이 DB를 재개하지 않는다.
+
+GPU/CPU 실행 계획·수치·회계 확장과 점유 보호의63시험(신규11)을 통과했다. v0.83과 합한 이번 작업의 고유 관련 시험은517개다. Ruff/format531파일·mypy330제품 소스/harness3·OpenAPI·268요구/원본11hash 통과. 전체3,440개는 수집만 했다. 이 단계는 package/schema/dependency 변경 없이 schema049·registry49개·동결45자료를 유지하며 기존7wheel/390source/data와 원문을 재대조했다. 원격 CI/전체 suite/운영 배포 수용은 아니다.
+
+**남은 큰 범위는 사용자 LWS 추론, 운영 인증/초기 구성, 운영 배포/복구/HA와 규모 확장이다.** 다음 구현은 사용자 image/argv의 LWS 실행·중지와 기존 serving 호출/상태/회계의 연결을 한 묶음으로 진행한다. 이어 실제 모델·GPU 호출/장애/정산을 수용한다. 운영 OIDC provider는 사용자 결정상 미정이며 제공자 독립 core만 완료했다. fixture와 분리된 tenant/admin provisioning·CLI login/refresh·실제 SSO/TLS·제한 kubeconfig 운영 수용은 남는다.2노드/60초 한도를 올리기 전 장기 보고/ETA·deadline·CSI/node loss·독립 fence·backup/restore·upgrade·다중 API/worker를 검증한다. 선택 UI는 headless 운영과 분리한다.
+
+원시 자료 `.local/workloads-v084/`와 v0.83 `.local/workloads-v083/`를 보존한다. v0.83 최초 CPU checkpoint timeout/정산/수정 이력도 지우지 않는다. Longhorn package/kernel/NFS/multipath 경고와 호스트 filesystem 수리 완료 여부는 여전히 별도이며, 이 작은 모델의 수용을 모든 모델/장기 실행 SLA로 표현하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.83 현재 상태 — OIDC 인증·사용자 CPU checkpoint 실제 수용
 
 2026-09-21 KST, 기반 `3dc688c`, branch main. [OIDC 계약](oidc-access-token-contract.md) → [사용자 checkpoint 실측](user-checkpoint-live-validation.md) → [증거 JSON](../evidence/oidc-user-checkpoint-2026-09-21.json) → [실행 범위](storage-probe-2026-09-21-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.
