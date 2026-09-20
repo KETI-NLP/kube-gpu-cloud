@@ -1,0 +1,236 @@
+{
+  "date_kst": "2026-09-20",
+  "source": "Authenticated kubectl GET using the user-provided test kubeconfig/context local",
+  "cluster": {
+    "nodes": [
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "roles": [],
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "taints": []
+      },
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "roles": [],
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "taints": []
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "roles": [
+          "node-role.kubernetes.io/control-plane",
+          "node-role.kubernetes.io/etcd"
+        ],
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "EtcdIsVoter": "True",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "taints": [
+          {
+            "effect": "NoSchedule",
+            "key": "node.kubernetes.io/unschedulable",
+            "timeAdded": "2026-06-11T02:33:20Z"
+          }
+        ]
+      }
+    ],
+    "storageclasses": [
+      {
+        "name": "longhorn",
+        "provisioner": "driver.longhorn.io",
+        "reclaimPolicy": "Delete",
+        "bindingMode": "Immediate"
+      },
+      {
+        "name": "longhorn-static",
+        "provisioner": "driver.longhorn.io",
+        "reclaimPolicy": "Delete",
+        "bindingMode": "Immediate"
+      }
+    ],
+    "persistentvolumes": [],
+    "errors": {}
+  },
+  "longhorn_nodes": [
+    {
+      "node": "spark-6bd6",
+      "allowScheduling": true,
+      "conditions": {
+        "Ready": {
+          "status": "True",
+          "reason": ""
+        },
+        "Schedulable": {
+          "status": "True",
+          "reason": ""
+        },
+        "RequiredPackages": {
+          "status": "True",
+          "reason": ""
+        },
+        "Multipathd": {
+          "status": "False",
+          "reason": "MultipathdIsRunning"
+        },
+        "NFSClientInstalled": {
+          "status": "True",
+          "reason": ""
+        },
+        "KernelModulesLoaded": {
+          "status": "False",
+          "reason": "KernelModulesNotLoaded"
+        },
+        "MountPropagation": {
+          "status": "True",
+          "reason": ""
+        }
+      },
+      "disks": {
+        "default-disk-f961b14c08d4ee8c": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true,
+          "storageAvailable": 3870923161600,
+          "storageMaximum": 4031871553536,
+          "conditions": {
+            "Ready": {
+              "status": "True",
+              "reason": ""
+            },
+            "Schedulable": {
+              "status": "True",
+              "reason": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "node": "workstation1",
+      "allowScheduling": true,
+      "conditions": {
+        "Ready": {
+          "status": "True",
+          "reason": ""
+        },
+        "Schedulable": {
+          "status": "True",
+          "reason": ""
+        },
+        "RequiredPackages": {
+          "status": "False",
+          "reason": "PackagesNotInstalled"
+        },
+        "Multipathd": {
+          "status": "False",
+          "reason": "MultipathdIsRunning"
+        },
+        "NFSClientInstalled": {
+          "status": "False",
+          "reason": "CheckKernelConfigFailed"
+        },
+        "KernelModulesLoaded": {
+          "status": "False",
+          "reason": "CheckKernelConfigFailed"
+        },
+        "MountPropagation": {
+          "status": "True",
+          "reason": ""
+        }
+      },
+      "disks": {
+        "default-disk-c09263fb48ff4f78": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true,
+          "storageAvailable": 98671001600,
+          "storageMaximum": 160048013312,
+          "conditions": {
+            "Ready": {
+              "status": "True",
+              "reason": ""
+            },
+            "Schedulable": {
+              "status": "True",
+              "reason": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "node": "workstation2",
+      "allowScheduling": true,
+      "conditions": {
+        "Ready": {
+          "status": "True",
+          "reason": ""
+        },
+        "Schedulable": {
+          "status": "False",
+          "reason": "KubernetesNodeCordoned"
+        },
+        "RequiredPackages": {
+          "status": "False",
+          "reason": "PackagesNotInstalled"
+        },
+        "Multipathd": {
+          "status": "False",
+          "reason": "MultipathdIsRunning"
+        },
+        "NFSClientInstalled": {
+          "status": "True",
+          "reason": ""
+        },
+        "KernelModulesLoaded": {
+          "status": "False",
+          "reason": "KernelModulesNotLoaded"
+        },
+        "MountPropagation": {
+          "status": "True",
+          "reason": ""
+        }
+      },
+      "disks": {
+        "default-disk-97d98db4fc83dec5": {
+          "path": "/var/lib/longhorn/",
+          "allowScheduling": true,
+          "storageAvailable": 77384908800,
+          "storageMaximum": 105089261568,
+          "conditions": {
+            "Ready": {
+              "status": "True",
+              "reason": ""
+            },
+            "Schedulable": {
+              "status": "True",
+              "reason": ""
+            }
+          }
+        }
+      }
+    }
+  ],
+  "mutations": 0,
+  "gpu_jobs": 0,
+  "os_independent_diagnosis": false,
+  "disk_error_repair_verified": false,
+  "conclusion": "Node Ready observed; Longhorn host prerequisite warnings require verification before storage acceptance. No PVC mount was attempted."
+}

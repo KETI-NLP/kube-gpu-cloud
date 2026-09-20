@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.75: [실행 agent 선택·고정 바인딩](docs/design/agent-routing.md)을 추가했다. 같은 프로젝트에 기존 Volcano 시험 agent와 여러 CPU route를 등록하고, 조건이 맞는 단일 후보만 시작한다. 운영자 route 생성/등록 CLI·장애 시 재전송 방지·업그레이드 검증을 포함한다. 실제 storage 환경 관측과 다음 작업은 [현재 상태](docs/design/status.md)를 따른다.
+
 v0.74: [도메인 계약 분리와 승인된 사용자 저장소·Secret 실행](docs/design/user-cpu-references.md)을 구현했다. 기존 계층 의존성 문제를 해결하고 PVC/PV·Secret 신원 검사를 CPU 실행/취소/회계 흐름에 연결했다. 이번 검증은 로컬 통합 시험이며 실제 저장소 수용·일반 Volcano 학습 연결은 남아 있다. [현재 상태](docs/design/status.md)에서 이어간다.
 
 v0.73: [일반 사용자 CPU 실행](docs/design/user-cpu-execution.md)을 API/CLI부터 실제 클러스터 실행·취소·시간 제한·quota/Credit 정산까지 연결했다. 사용자 프로그램2개와 취소/시간 초과 수용을 완료했다. [현재 상태](docs/design/status.md)에서 범위·검증·남은 작업을 확인한다.

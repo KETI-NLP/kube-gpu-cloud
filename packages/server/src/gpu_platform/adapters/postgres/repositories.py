@@ -9,7 +9,7 @@ class Workloads:
     def __init__(self, conn):
         self.c = conn
 
-    def create(self, actor, spec, coordinator="batch"):
+    def create(self, actor, spec, coordinator="batch", agent_id=None):
         if coordinator not in {
             "batch",
             "serving-reservation",
@@ -18,15 +18,23 @@ class Workloads:
             "user-cpu",
         }:
             raise ValueError("unsupported workload coordinator")
+        agent = None
         if coordinator == "user-cpu":
-            row = self.c.execute(
-                "SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s AND runtime='kubernetes-user-cpu-experimental' AND NOT disabled FOR SHARE",
+            agent = self.c.execute(
+                "SELECT * FROM control.agents WHERE id=%s AND tenant_id=%s AND project_id=%s AND runtime='kubernetes-user-cpu-experimental' AND NOT disabled FOR SHARE",
+                (agent_id, actor.tenant_id, spec["project_id"]),
+            ).fetchone()
+            if agent is None:
+                raise Problem(
+                    "UserExecutionAgentUnavailable", 409, "선택된 사용자 CPU agent가 필요합니다."
+                )
+        elif agent_id is not None:
+            raise ValueError("explicit agent only allowed for user CPU coordinator")
+        elif coordinator == "batch":
+            agent = self.c.execute(
+                "SELECT * FROM control.agents WHERE tenant_id=%s AND project_id=%s AND routing IS NULL FOR SHARE",
                 (actor.tenant_id, spec["project_id"]),
             ).fetchone()
-            if row is None:
-                raise Problem(
-                    "UserExecutionAgentUnavailable", 409, "전용 사용자 CPU agent 등록이 필요합니다."
-                )
         w, a, project = uuid4(), uuid4(), UUID(spec["project_id"])
         self.c.execute(
             "INSERT INTO control.workloads(id,tenant_id,project_id,submitter_id,spec,billing_team_id,principal_revision,membership_revision,credit_enforced,coordinator,execution_mode) SELECT %s,p.tenant_id,p.id,%s,%s,p.billing_team_id,i.revision,m.revision,EXISTS(SELECT 1 FROM control.credit_enforcement e WHERE e.tenant_id=p.tenant_id),%s,%s FROM control.projects p JOIN control.memberships m ON (m.tenant_id,m.project_id)=(p.tenant_id,p.id) JOIN control.principals i ON i.id=m.principal_id WHERE p.tenant_id=%s AND p.id=%s AND i.id=%s",
@@ -48,22 +56,21 @@ class Workloads:
             ),
         )
         self.c.execute(
-            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id,phase) VALUES (%s,%s,%s,%s,(SELECT id FROM control.agents WHERE tenant_id=%s AND project_id=%s AND %s IN ('batch','user-cpu')),%s)",
+            "INSERT INTO control.attempts(id,tenant_id,project_id,workload_id,agent_id,phase) VALUES (%s,%s,%s,%s,%s,%s)",
             (
                 a,
                 actor.tenant_id,
                 project,
                 w,
-                actor.tenant_id,
-                project,
-                coordinator,
+                agent["id"] if agent else None,
                 "Queued" if coordinator == "batch" else "Preparing",
             ),
         )
-        self.c.execute(
-            "UPDATE control.workloads SET execution_mode=(SELECT CASE WHEN g.runtime='local-simulated' THEN 'fake' ELSE g.runtime END FROM control.agents g WHERE g.tenant_id=%s AND g.project_id=%s) WHERE id=%s AND coordinator='batch' AND EXISTS(SELECT 1 FROM control.agents WHERE tenant_id=%s AND project_id=%s)",
-            (actor.tenant_id, project, w, actor.tenant_id, project),
-        )
+        if coordinator == "batch" and agent:
+            self.c.execute(
+                "UPDATE control.workloads SET execution_mode=%s WHERE id=%s",
+                ("fake" if agent["runtime"] == "local-simulated" else agent["runtime"], w),
+            )
         return w, a
 
     def get(self, actor, workload_id, lock=False):

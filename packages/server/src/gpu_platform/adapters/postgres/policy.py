@@ -67,7 +67,7 @@ class Policy:
                 "CoordinatorMismatch", 409, "추론 계획은 serving coordinator가 필요합니다."
             )
         agent = self.c.execute(
-            "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s",
+            "SELECT disabled,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile FROM control.agents WHERE tenant_id=%s AND project_id=%s AND routing IS NULL",
             (actor.tenant_id, project_id),
         ).fetchone()
         if agent and agent["disabled"]:

@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
+from gpu_platform_contracts.agent_routes import AgentRoute
 from pydantic import AwareDatetime, BaseModel, Field
 
 from gpu_platform.transport.group_schemas import GroupReference
@@ -9,6 +10,7 @@ from gpu_platform.transport.schemas import Input
 
 
 class AgentRegistration(Input):
+    routing: AgentRoute | None = None
     volcano_checkpoint_profile: Literal["rank-pvc-report-v1"] | None = None
     fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None
@@ -37,6 +39,7 @@ class AgentUpdate(Input):
 
 
 class AgentView(BaseModel):
+    routing: AgentRoute | None = None
     volcano_checkpoint_profile: Literal["rank-pvc-report-v1"] | None = None
     fault_probe_profile: Literal["gpu-ready-delay-v1"] | None = None
     rendezvous_profile: Literal["cluster-ip-v1"] | None = None

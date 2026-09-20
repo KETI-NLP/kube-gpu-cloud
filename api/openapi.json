@@ -642,6 +642,16 @@
             ],
             "title": "Report Profile"
           },
+          "routing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentRoute"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "runtime": {
             "default": "local-simulated",
             "enum": [
@@ -688,6 +698,78 @@
           "reason"
         ],
         "title": "AgentRegistration",
+        "type": "object"
+      },
+      "AgentRoute": {
+        "additionalProperties": false,
+        "properties": {
+          "architecture": {
+            "enum": [
+              "amd64",
+              "arm64"
+            ],
+            "title": "Architecture",
+            "type": "string"
+          },
+          "configuration_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Configuration Sha256",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-cpu-route-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "scope_id": {
+            "format": "uuid",
+            "title": "Scope Id",
+            "type": "string"
+          },
+          "secret_grants": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SecretGrant"
+            },
+            "maxItems": 256,
+            "title": "Secret Grants",
+            "type": "array"
+          },
+          "storage_grants": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StorageGrant"
+            },
+            "maxItems": 256,
+            "title": "Storage Grants",
+            "type": "array"
+          },
+          "valid_until": {
+            "format": "date-time",
+            "title": "Valid Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "pool_id",
+          "scope_id",
+          "namespace_uid",
+          "configuration_sha256",
+          "architecture",
+          "valid_until"
+        ],
+        "title": "AgentRoute",
         "type": "object"
       },
       "AgentUpdate": {
@@ -805,6 +887,16 @@
           "revision": {
             "title": "Revision",
             "type": "integer"
+          },
+          "routing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentRoute"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "runtime": {
             "enum": [

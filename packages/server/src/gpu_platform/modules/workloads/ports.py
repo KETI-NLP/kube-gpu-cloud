@@ -8,7 +8,9 @@ from gpu_platform.domain.models import Actor
 
 
 class WorkloadRepository(Protocol):
-    def create(self, actor: Actor, spec: dict, coordinator: str = "batch") -> tuple[UUID, UUID]: ...
+    def create(
+        self, actor: Actor, spec: dict, coordinator: str = "batch", agent_id=None
+    ) -> tuple[UUID, UUID]: ...
     def get(self, actor: Actor, workload_id: UUID, lock: bool = False) -> dict: ...
     def list(
         self, actor: Actor, project_id: UUID, limit: int, after: tuple | None

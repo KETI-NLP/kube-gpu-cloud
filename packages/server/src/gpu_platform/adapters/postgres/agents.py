@@ -25,7 +25,7 @@ class Agents:
 
     def get(self, actor, agent_id):
         row = self.c.execute(
-            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile FROM control.agents WHERE tenant_id=%s AND id=%s",
+            "SELECT id,project_id,source_id,cluster_uid,namespace,disabled,revision,ack_seq,last_seen_at,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile,routing FROM control.agents WHERE tenant_id=%s AND id=%s",
             (actor.tenant_id, agent_id),
         ).fetchone()
         if row is None:
@@ -33,6 +33,13 @@ class Agents:
         return row
 
     def register(self, actor, values):
+        if values.get("routing"):
+            from gpu_platform_contracts.agent_routes import AgentRoute
+
+            route = AgentRoute.model_validate(values["routing"])
+            now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
+            if values["runtime"] != "kubernetes-user-cpu-experimental" or route.valid_until <= now:
+                raise Problem("AgentRouteInvalid", 422, "유효한 사용자 CPU route가 필요합니다.")
         volcano_cp = values.get("volcano_checkpoint_profile")
         if volcano_cp and (
             values["runtime"] != "kubernetes-ddp-volcano-experimental"
@@ -60,13 +67,13 @@ class Agents:
         ):
             raise Problem("ReportProfileUnavailable", 422, "DDP runtime 전용 보고 profile입니다.")
         project = self.c.execute(
-            "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s",
+            "SELECT id FROM control.projects WHERE tenant_id=%s AND id=%s FOR UPDATE",
             (actor.tenant_id, values["project_id"]),
         ).fetchone()
         if project is None:
             raise Problem("NotFound", 404, "접근 가능한 project가 없습니다.")
         inserted = self.c.execute(
-            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
+            "INSERT INTO control.agents(id,tenant_id,project_id,source_id,cluster_uid,namespace,token_hash,runtime,report_profile,checkpoint_profile,rendezvous_profile,fault_probe_profile,volcano_checkpoint_profile,routing) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",
             (
                 values["id"],
                 actor.tenant_id,
@@ -81,6 +88,7 @@ class Agents:
                 values.get("rendezvous_profile"),
                 values.get("fault_probe_profile"),
                 volcano_cp,
+                Jsonb(values["routing"]) if values.get("routing") else None,
             ),
         ).fetchone()
         if not inserted:

@@ -1,0 +1,152 @@
+{
+  "version": "v0.75",
+  "date_kst": "2026-09-20",
+  "base_commit": "85a984e",
+  "status": "ExplicitCpuAgentRoutingAndLegacyVolcanoCoexistenceLocallyVerified",
+  "implemented": [
+    "Immutable operator CPU route registry, optional API/CLI registration and GET",
+    "Offline 0600 route draft derived from validated local config without credential reads",
+    "Unique pool/architecture/reference/expiry selection and explicit attempt binding",
+    "Configuration/scope/namespace pinning before agent create intent",
+    "Existing selected agent recheck without rerouting on new candidates or disable",
+    "Schema044-to-045 preservation and same-project legacy Volcano/CPU command isolation"
+  ],
+  "verification": {
+    "related_unique_tests": 233,
+    "related_final_passed": 233,
+    "new_tests": 29,
+    "known_failures": [],
+    "reports": {
+      "regression": {
+        "tests": 91,
+        "failed": [
+          "tests.test_agent_transport::test_agent_database_ownership_constraints_and_immutable_commands"
+        ],
+        "xml_sha256": "a2150333a161779949976401e723ff248e07412034f79f357e3f2839f3b54278"
+      },
+      "routing-final": {
+        "tests": 37,
+        "failed": [
+          "tests.test_agent_routes_coexistence::test_legacy_volcano_and_routed_cpu_have_separate_durable_commands"
+        ],
+        "xml_sha256": "ec94252e60856fd93e2c3153b5c15dc3f64eb84d3af28d24fd453f8630ce7bea"
+      },
+      "draft": {
+        "tests": 7,
+        "failed": [],
+        "xml_sha256": "2add73ef703025f08c5ae4b692d3eb49a4f268ae7ec51b26fb145d05b21bd1e1"
+      },
+      "compatibility": {
+        "tests": 110,
+        "failed": [],
+        "xml_sha256": "259002d6a9a5689a0b90e566935802e17edcb84a95cc7e78a963f4478e496743"
+      }
+    },
+    "initial_failure_resolution": [
+      "Initial agent binding trigger intercepted the legacy batch cross-project FK test. Limited the new immutable binding guard to user-cpu, retaining legacy FK behavior; rerun passed.",
+      "CLI test normalized UTC Z and +00:00 representations before comparison.",
+      "Upgrade fixture corrected its receipt table name to control.admin_commands and seeded a receipt.",
+      "Coexistence fixture now acknowledges the older Prepare before making its delivery eligible repeatedly; both command destinations verified."
+    ],
+    "full_suite_collected": 2989,
+    "full_suite_executed": false,
+    "remote_ci": false,
+    "ruff_format_files": 479,
+    "mypy_clean_sources": 307,
+    "openapi_snapshot": "updated and checked",
+    "migration_added": "045_agent_routes.sql",
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "72fdcb8a979cbd6451ed46b80fe4a73f8629fb7176c0e668ed5075bd35b9c268",
+        "source_data_files": 49
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "e2b349cc605530adb7bec0e996d45bdf9a7ec36d7ffcae1691349ed450a448d3",
+        "source_data_files": 13
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "fd306baf9d14331d33b4f37a8415e99b5ffc55d2d5ed08fcf990b12d0ee48a68",
+        "source_data_files": 6
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "18dd9eafde70cfbfcd9bdcf6eb8733fe9eedf98770a46263adfab2913e5dca84",
+        "source_data_files": 13
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "1fa4b7883757a173abbfc06e7a385bae31a1f148a4ba2cf4fa67d23c73066eab",
+        "source_data_files": 247
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      }
+    },
+    "old_migrations_unchanged": 44,
+    "frozen_files_unchanged": 45,
+    "registry_packages_unchanged": 48,
+    "databases": {
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "historical_databases": 26,
+      "starts_or_migrations": 0
+    },
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1731,
+      "fences": "balanced"
+    },
+    "raw_directory": ".local/workloads-v075"
+  },
+  "environment": {
+    "observation": "docs/evidence/storage-readiness-2026-09-20-v075.json",
+    "cluster_read_only": true,
+    "cluster_mutations": 0,
+    "gpu_jobs": 0,
+    "storage_mount_acceptance_attempted": false,
+    "new_persistent_development_databases": 0,
+    "historical_database_starts_or_migrations": 0
+  },
+  "limitations": [
+    "Operator-declared routing capabilities are not a live readiness attestation. Agent config mismatch still retains hold until verified Stop/expiry.",
+    "Explicit routing is CPU container-v1 only. Legacy Volcano trial runtime coexists; general torchrun/LWS dispatch remains unimplemented.",
+    "No route renewal, namespace ownership transfer, automatic load balancing or route liveness heartbeat.",
+    "Disabled selected agents cannot receive Stop until identity is restored; no synthetic refund or substitute agent.",
+    "Longhorn host prerequisite warnings and historical workstation1 disk repair remain unverified. No actual storage/GPU job was run."
+  ],
+  "next": [
+    "UW-02b/03b3-training: general user torchrun route, Volcano gang/rank lifecycle, cancellation/deadline/accounting and SDK/checkpoint",
+    "storage-live: verify reported host/storage prerequisites, then bounded non-destructive RO/RW/Secret acceptance",
+    "UW-04b/R-04: real general multinode GPU training and LWS inference; independent evidence/fence; OIDC/HA/ETA/retention"
+  ]
+}

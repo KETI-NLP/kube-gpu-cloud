@@ -44,7 +44,7 @@ class UserExecutionService:
                     error.code, 422, "현재 실행 기능은 단일 CPU·60초·운영자 승인 참조 작업입니다."
                 ) from None
             policy, _ = UserWorkloadService.evaluate(u, owner, spec)
-            agent = u.user_workloads.execution_agent(owner, project)
+            agent = u.user_workloads.execution_agent(owner, project, spec)
             if not u.credit_execution.mode(actor.tenant_id)["enabled"]:
                 raise Problem("CreditEnforcementDisabled", 409, "Credit 집행 설정이 필요합니다.")
             if row["state"] == "Reserved":
@@ -72,7 +72,9 @@ class UserExecutionService:
                 "resources": spec.resources.model_dump(mode="json"),
                 "limits": {"max_allocated_ms": spec.max_allocated_seconds * 1000},
             }
-            wid, _ = u.workloads.create(owner, accounting, coordinator="user-cpu")
+            wid, _ = u.workloads.create(
+                owner, accounting, coordinator="user-cpu", agent_id=agent["id"]
+            )
             w = u.workloads.get(owner, wid, lock=True)
             grant = reserve_resources(u, owner, w, accounting["limits"]["max_allocated_ms"])
             if (
@@ -80,6 +82,16 @@ class UserExecutionService:
                 > PolicySnapshot.model_validate(policy["policy"]).expires_at
             ):
                 raise Problem("PolicyWindowTooShort", 409, "시작 창을 포함하는 정책이 필요합니다.")
+            context = {"spec": row["spec"], "policy": policy["policy"]}
+            if agent["routing"]:
+                from gpu_platform_contracts.agent_routes import AgentRoute
+
+                route = AgentRoute.model_validate(agent["routing"])
+                if route.valid_until < datetime.fromisoformat(grant["start_before"]):
+                    raise Problem(
+                        "AgentRouteWindowTooShort", 409, "시작 창을 포함하는 route가 필요합니다."
+                    )
+                context["route"] = agent["routing"]
             row = u.user_workloads.start(owner, row, w, policy, agent)
             u.operations.create(
                 owner,
@@ -88,7 +100,7 @@ class UserExecutionService:
                 w["attempt_id"],
                 "Authorize",
                 w["generation"],
-                {**grant, "user_workload": {"spec": row["spec"], "policy": policy["policy"]}},
+                {**grant, "user_workload": context},
             )
             response = view(row)
             u.operations.remember(actor, project, action, key, digest, response)
@@ -110,7 +122,9 @@ def check_execution_policy(u, actor, w):
     from gpu_platform_contracts.workloads import WorkloadSpec
 
     row = u.user_workloads.get(actor, w["spec"]["submission_id"])
-    current, _ = UserWorkloadService.evaluate(u, actor, WorkloadSpec.model_validate(row["spec"]))
+    spec = WorkloadSpec.model_validate(row["spec"])
+    current, _ = UserWorkloadService.evaluate(u, actor, spec)
+    u.user_workloads.execution_agent(actor, w["project_id"], spec, row["execution"]["agent_id"])
     if current["policy_sha256"] != w["spec"]["policy_sha256"]:
         raise Problem("UserExecutionPolicyChanged", 409, "실행 정책이 변경되었습니다.")
 

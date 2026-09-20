@@ -1,5 +1,7 @@
 # v0.74 — 계약 계층 분리와 사용자 CPU 저장소·Secret 바인딩
 
+v0.75 추가: [agent route 계약](agent-routing.md)으로 중앙의 pool·아키텍처·참조 권한 선택과 config hash 대조를 연결했다. 아래 v0.74의 프로젝트당 agent1개·중앙 catalog 미구현 표시는 당시 범위다. 현재 구현도 운영자 선언의 선택이며 live readiness/물리 참조 수용 증거는 아니다.
+
 기반 `e6a199c`, 2026-09-20. **ARCH-01과 UW-02b/03b3의 단일 CPU 참조 실행 경로를 구현했다.** 이 문서는 기존 [CPU 실행 계약](user-cpu-execution.md)의 참조 금지를 확장한다. 검증 결과는 [현재 상태](status.md)와 [검증 JSON](../evidence/user-cpu-references-2026-09-20.json)을 따른다. 이번에는 실제 클러스터 설치·변경·GPU 작업을 하지 않았다.
 
 ## ARCH-01: 도메인과 검증 계약의 분리

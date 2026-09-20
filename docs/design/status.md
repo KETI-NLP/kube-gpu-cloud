@@ -1,3 +1,35 @@
+# v0.75 현재 상태 — 명시적 CPU agent 선택·Volcano 공존
+
+2026-09-20 KST, 기반 `85a984e`, branch main. 먼저 [route 계약·복구·운영 도구](agent-routing.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/agent-routing-2026-09-20.json)을 읽는다. 저장소 `/home/san/backup/gpu_platform/platform`의 최신 commit은 `git log -1`로 확인한다.
+
+**UW-02b/03b3-routing의 제한된 CPU 범위를 구현했다.** 한 프로젝트에 기존 implicit agent1개와 명시적 CPU route 여러 개를 등록할 수 있다. pool·architecture·참조 권한·기한이 맞는 후보가 정확히 하나일 때만 시작한다. 중복 후보는409이며 explicit registry가 있으면 legacy agent로 자동 fallback하지 않는다. 기존 Volcano 시험 workload는 legacy Volcano agent, 사용자 CPU 작업은 선택한 CPU agent로 각각 전달된다.
+
+선택 agent를 quota/Credit·attempt·실행 연결·Authorize/outbox와 같은 트랜잭션에 저장하고 사용자 CPU attempt의 agent_id를 DB에서 불변으로 보호한다. grant는 운영자 route 복사본을 담고 agent는 local config hash·scope·namespace UID·기한을 확인한다. dispatch/관측은 고정된 agent만 재검증한다. 비활성/만료 후 대체 agent로 Stop/Authorize를 넘기지 않고 실제 반환 증거 전까지 hold를 유지한다.
+
+`python -m gpu_platform_agent.user_cpu_route`가 검증한 설정에서 hash/권한을 도출해0600 신규 파일로 출력하며 credential 내용을 읽거나 클러스터에 접속하지 않는다. `gpuctl agent register --routing FILE`로 등록한다. API/client 기존 등록·GET·비활성 기능을 확장하며 웹 UI는 필요 없다.
+
+## 환경·storage 실측 조건
+
+이번 읽기 관측은 테스트 클러스터3개 노드 Ready, workstation1 워커·Disk/Memory/PIDPressure=false, PV0개, Longhorn StorageClass2개였다. Longhorn이 workstation1에서 필수 패키지 미설치 및 커널 설정 확인 실패를 보고했다. spark-6bd6에도 multipathd/kernel-module 조건 실패가 보고됐다. 원인은 OS에서 독립 진단하지 않았으며 과거 디스크 오류 해결도 미확인이다. [환경 JSON](../evidence/storage-readiness-2026-09-20-v075.json)을 따른다.
+
+이 세션은 GET만 수행했고 실제 storage/GPU 작업·설치·클러스터 변경0이다. 기존 데이터를 지우거나 host 경로를 만드는 방식으로 storage 시험을 우회하지 않았다. 개발 호스트의 과거 DB26개는 모두 정지 상태로 보존했고 시작/마이그레이션하지 않았다. migration045는 새 임시 시험 DB에만 적용했다.
+
+## 검증
+
+관련 고유233개 시험의 최종 결과가 모두 통과했다. 신규29개와 기존 Volcano·참조·업그레이드 회귀110개를 포함한다. 초기 FK 오류 분류 및 시험 fixture의 UTC/영수증 테이블/ACK 순서 실패는 수정 후 재검증했다. Ruff/format479파일·clean mypy307소스를 확인했다. 전체2,989개는 수집만 했으며 전체 suite를 실행한 것은 아니다.
+
+기존 migration44개·고정자료45개·registry48개 보존,7wheel363자료 일치와 정적 검사를 확인했다. 등록 route의 선택 필드를 반영해 OpenAPI snapshot을 갱신했다. 원본 요구사항268행/hand-off11해시는 그대로다. 전체 suite/원격 CI·실제 멀티노드/GPU·PVC mount 수용을 의미하지 않는다.
+
+## 다음 구현
+
+1. **UW-02b/03b3-training**: 사용자 torchrun 명세를 Volcano Queue/PodGroup·rank Job/Service·조건부 활성화·전체 rank 취소/기한/정산에 연결한다. CPU route를 일반 GPU capability로 오용하지 않고 별도 실행 capability와 SDK/checkpoint 전달을 설계·구현한다.
+2. **storage-live**: Longhorn의 보고된 host/storage 전제를 독립 확인한 뒤 비파괴 시험 볼륨·최소 RBAC·RO/RW·Secret·non-root 권한·출력 보존을 수용한다. 이번 controller 관측만으로 OS 설치나 복구를 수행하지 않는다.
+3. **UW-04b/R-04 및 운영**: 일반 실제 멀티노드 GPU 학습과 LWS 추론·독립 측정/fence, OIDC/HA·ETA·보존을 수용한다.
+
+이번에는 route 갱신/소유권 이전·자동 부하 분산·live readiness registry를 추가하지 않았다. 기존 implicit agent 호환과 bounded CPU route까지이며 일반 torchrun/LWS 실행·SDK/checkpoint는 아직 연결하지 않았다. 전체 제품 완료율로 환산하지 않는다.
+
+---
+
 # v0.74 현재 상태 — 계약 계층 정리·승인된 CPU 저장소/Secret 실행
 
 2026-09-20 KST, 기반 `e6a199c`, branch main. 먼저 [구현·권한·장애 복구 계약](user-cpu-references.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-cpu-references-2026-09-20.json)을 읽는다. 저장소 `/home/san/backup/gpu_platform/platform`의 최신 commit은 `git log -1`로 확인한다.

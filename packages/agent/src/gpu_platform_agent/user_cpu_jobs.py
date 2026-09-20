@@ -61,6 +61,21 @@ class UserCpuJobs(CpuJobs):
             spec = require_cpu_execution(grant["user_workload"]["spec"])
             policy = grant["user_workload"]["policy"]
             cfg = self.config
+            if grant["user_workload"].get("route"):
+                from gpu_platform_contracts.agent_routes import AgentRoute
+
+                from gpu_platform_agent.journal import digest
+
+                route = AgentRoute.model_validate(grant["user_workload"]["route"])
+                if (
+                    not route.accepts(spec, datetime.fromtimestamp(now / 1000, UTC))
+                    or route.configuration_sha256 != digest(cfg.values)
+                    or str(route.scope_id) != cfg["scope_id"]
+                    or str(route.namespace_uid) != cfg["namespace_uid"]
+                    or route.architecture != cfg["architecture"]
+                    or route.valid_until < datetime.fromisoformat(grant["start_before"])
+                ):
+                    raise ProtocolError("registered user CPU route/configuration mismatch")
             if (
                 str(spec.project_id) != cfg["project_id"]
                 or str(spec.resources.pool_id) != cfg["pool_id"]
