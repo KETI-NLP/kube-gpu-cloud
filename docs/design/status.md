@@ -1,3 +1,29 @@
+# v0.76 현재 상태 — 사용자 torchrun 학습 실행 커널
+
+2026-09-20 KST, 기반 `3382b34`, branch main. 먼저 [실행·장애 복구 계약](user-training-kernel.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/user-training-kernel-2026-09-20.json)을 읽는다. 최신 commit은 저장소의 `git log -1`로 확인한다.
+
+**UW-02b/03b3-training의 agent 커널을 구현했다.** 사용자 image/argv를 기존 compiler와 Volcano Queue/PodGroup·Service·NetworkPolicy·두 rank Job에 연결한다. 양 rank를 suspended로 만든 후 기한·UID 조건부로 활성화한다. 부분 오류 시 정상 peer에도 Stop을 보내고 전체 terminal/미실행 증거가 있어야 반환한다. 생성/활성화 intent·UID 복구, inventory·비파괴 정리, 실제 요청 자원별 구간 집계를 포함한다.
+
+범위는 정확히2node·rank별GPU0~4/process≤4·CPU≤32000m/RAM≤128GiB·≤60초, 참조/report/checkpoint 없음이다. **공개 API/CLI start·training agent route와 중앙 quota/Credit 정산은 미연결**이며 새 runtime 등록/시작을422로 차단한다. 일반 사용자가 지금 임의 GPU 학습을 제출해 실행할 수 있는 단계는 아니다. 기존 CPU와 고정 Volcano 학습 경로는 유지한다.
+
+## 검증
+
+관련 고유372개 시험의 최종 결과가 모두 통과했다(신규79개 포함). 최초 namespace fixture와 미스케줄 Pod 증명용 UID 연결 오류는 수정·재검증했다. 동결 DDP 코드를 변경하지 않는 별도 backend 구조로 정리한 뒤 CPU/Volcano/journal 호환 시험을 다시 통과했다. Ruff/format484파일·clean mypy311소스·7wheel367자료·OpenAPI 동일·요구사항268행/원본 handoff11해시를 확인했다. 기존 migration45개·동결자료45개·registry48개는 모두 보존했다. 전체3,068개는 수집만 했으며 전체 suite/원격 CI·실제 GPU·새 runtime의 중앙 Credit 정산 수용을 의미하지 않는다.
+
+## 환경
+
+이번 실제 클러스터 접속/변경·GPU/torchrun 프로세스 실행0이다. workstation1/Longhorn은 v0.75 관측 이후 재확인하지 않았으며 디스크 복구·storage 건강은 미확인이다. 과거 DB26개의 상태를 읽기 확인했고 시작/마이그레이션하지 않았다. 새 persistent DB·migration·외부 dependency 변경 없음. 시험의 DB는 새 `/tmp/gputest-*`만 사용한다.
+
+## 다음 구현 묶음
+
+1. **UW-TRAIN-API + ACCOUNT**: 별도 training route/등록·immutable agent/rank binding·coordinator/migration·API/client/CLI·quota/Credit 예약·typed group 관측·원장/취소/기한을 이번 커널에 연결한다. CPU route를 GPU 권한으로 사용하지 않는다.
+2. **UW-TRAIN-REF/LIVE**: 승인된 rank별 storage/Secret·SDK/checkpoint 전달, host/storage 전제 확인 후 실제 CPU torchrun 및 멀티노드 GPU 학습 수용. 환경 조사 없이 기존 host 데이터나 볼륨을 변경하지 않는다.
+3. **UW-04b/R-04 및 운영**: LWS 일반 추론·독립 측정/fence, OIDC/HA·ETA·보존/운영 수용.
+
+한 stage의 커널 시험을 중앙 회계·실제 GPU 또는 전체 제품 완료로 환산하지 않는다. 공개 경계와 후속 수용 조건은 [티켓 표](user-training-kernel.md)에 기록했다.
+
+---
+
 # v0.75 현재 상태 — 명시적 CPU agent 선택·Volcano 공존
 
 2026-09-20 KST, 기반 `85a984e`, branch main. 먼저 [route 계약·복구·운영 도구](agent-routing.md) → [전체 진행](development-progress.md) → [검증 JSON](../evidence/agent-routing-2026-09-20.json)을 읽는다. 저장소 `/home/san/backup/gpu_platform/platform`의 최신 commit은 `git log -1`로 확인한다.

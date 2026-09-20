@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.76: **[사용자 torchrun 학습 실행 커널](docs/design/user-training-kernel.md)을 구현했다.** Volcano Queue/PodGroup·두 rank의 suspended 생성 barrier·조건부 활성화·전체 중지·자원 구간 집계·재시작/UID 정리를 연결했다. 공개 runtime 등록/start 및 중앙 quota/Credit 정산은 아직 연결하지 않았고422 차단을 검증한다. 다음은 UW-TRAIN-API/ACCOUNT를 함께 연결하는 작업이다. 실제 클러스터/GPU 실행0이며 [검증 JSON](docs/evidence/user-training-kernel-2026-09-20.json)을 따른다.
+
 v0.75: [실행 agent 선택·고정 바인딩](docs/design/agent-routing.md)을 추가했다. 같은 프로젝트에 기존 Volcano 시험 agent와 여러 CPU route를 등록하고, 조건이 맞는 단일 후보만 시작한다. 운영자 route 생성/등록 CLI·장애 시 재전송 방지·업그레이드 검증을 포함한다. 실제 storage 환경 관측과 다음 작업은 [현재 상태](docs/design/status.md)를 따른다.
 
 v0.74: [도메인 계약 분리와 승인된 사용자 저장소·Secret 실행](docs/design/user-cpu-references.md)을 구현했다. 기존 계층 의존성 문제를 해결하고 PVC/PV·Secret 신원 검사를 CPU 실행/취소/회계 흐름에 연결했다. 이번 검증은 로컬 통합 시험이며 실제 저장소 수용·일반 Volcano 학습 연결은 남아 있다. [현재 상태](docs/design/status.md)에서 이어간다.

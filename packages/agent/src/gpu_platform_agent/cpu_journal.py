@@ -42,9 +42,7 @@ class CpuJournal(Journal):
             raise
 
     def _emit(self, command_id, state):
-        from gpu_platform_agent.ddp_jobs import DdpJobs
-
-        if isinstance(self.jobs, DdpJobs):
+        if hasattr(self.jobs, "reference") and hasattr(self.jobs, "ranks"):
             state["group"] = self.jobs.reference(state)
         else:
             state["execution"] = {

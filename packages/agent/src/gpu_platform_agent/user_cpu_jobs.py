@@ -56,6 +56,10 @@ class UserCpuJobs(CpuJobs):
     container_name = "workload"
     supports_suspended = True
 
+    def activation_allowed(self, state):
+        """Group adapters may stage every suspended rank before allowing activation."""
+        return True
+
     def prepare_user(self, attempt, grant, now, deadline):
         try:
             spec = require_cpu_execution(grant["user_workload"]["spec"])
@@ -285,6 +289,9 @@ class UserCpuJobs(CpuJobs):
             ):
                 state["release_verified"] = True
                 state["stop_reason"] = state["stop_reason"] or "StartWindowExpired"
+                return state
+            if not self.activation_allowed(state):
+                state["release_verified"] = False
                 return state
             self.dependencies(state)
             self.ensure_network(state, persist)

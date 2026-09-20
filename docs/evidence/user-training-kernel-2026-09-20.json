@@ -1,0 +1,144 @@
+{
+  "version": "v0.76",
+  "date_kst": "2026-09-20",
+  "base_commit": "3382b34",
+  "status": "BoundedUserTorchrunAgentKernelLocallyVerifiedPublicAdmissionStillDisabled",
+  "implemented": [
+    "Separate bounded two-node user torchrun agent kernel using existing compiler and user images/argv",
+    "Queue and node/namespace/service-account live dependency guards; configuration hash pinned before durable intent",
+    "Shared NetworkPolicy/PodGroup/Service intent and UID recovery with no unjournaled adoption",
+    "Stage both suspended rank Jobs before conditional activation; stop peers on partial failure",
+    "Per-rank scheduled/terminated allocation aggregation and all-rank release proof; unbound Pod proof without fabricated usage",
+    "SQLite restart/process-death/lost-response recovery; namespace inventory and ordered UID cleanup"
+  ],
+  "verification": {
+    "related_unique_tests": 372,
+    "related_final_passed": 372,
+    "new_tests": 79,
+    "known_failures": [],
+    "reports": {
+      "regression": {
+        "tests": 350,
+        "failed": [],
+        "xml_sha256": "65cf5358056b1843a898cd388bfb0292c430b743f5c6c31da199be3b55b36162"
+      },
+      "compatibility-final": {
+        "tests": 94,
+        "failed": [],
+        "xml_sha256": "d438ab53c4cb4cc34cc40b831fad16a407f8c8d3fb249012564b6761fd04cebf"
+      },
+      "kernel-final": {
+        "tests": 78,
+        "failed": [],
+        "xml_sha256": "391ca596afeff95f64090ff22836b8fcdc20d08abd8d6fb552302b59dd3c0da9"
+      }
+    },
+    "initial_failure_resolution": [
+      "Initial test namespace omitted the existing gpu-platform-dev-p- prefix; corrected fixture without relaxing scope validation.",
+      "Initial DdpJobs rank type annotation touched a frozen source. Restored that file byte-for-byte and reused its static aggregation from a separate CpuJobs backend; journal group observation uses structural reference/ranks support. Final compatibility suite covers this change.",
+      "Added never-scheduled terminal Pod test exposed missing job_uid on the rank API wrapper used by the shared Volcano nonexecution predicate. Added a property forwarding the single pinned rank identity; full kernel rerun passed.",
+      "Wheel build first used the default read-only cache and then an empty temporary cache. Completed offline builds with the existing writable .uv-cache; no installation or dependency changes."
+    ],
+    "full_suite_collected": 3068,
+    "full_suite_executed": false,
+    "remote_ci": false,
+    "ruff_format_files": 484,
+    "mypy_clean_sources": 311,
+    "openapi_snapshot": "unchanged and checked",
+    "migration_added": null,
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "sha256": "3b8b63660657c0d695464380793afc20324530dc2b799d0c92a78947844b8ae9",
+        "source_data_files": 52
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "sha256": "e2b349cc605530adb7bec0e996d45bdf9a7ec36d7ffcae1691349ed450a448d3",
+        "source_data_files": 13
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "sha256": "fd306baf9d14331d33b4f37a8415e99b5ffc55d2d5ed08fcf990b12d0ee48a68",
+        "source_data_files": 6
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "sha256": "cf7357353e5998424d077031fd7074f89862b1ac9ce929a3e5c50cd1e3106542",
+        "source_data_files": 14
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "sha256": "7f3a3ab78cee3dde8f5db1a60a4e391eac2fd283dbe04021293c7d26d89db517",
+        "source_data_files": 29
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "sha256": "1fa4b7883757a173abbfc06e7a385bae31a1f148a4ba2cf4fa67d23c73066eab",
+        "source_data_files": 247
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "sha256": "d4ddce6ce1d90ff6671c3b6b66c0d8212cad4ef4fd4528060891de2ea6be3716",
+        "source_data_files": 6
+      }
+    },
+    "old_migrations_unchanged": 45,
+    "frozen_files_unchanged": 45,
+    "registry_packages_unchanged": 48,
+    "databases": {
+      "status": {
+        ".local/postgres": 3,
+        ".local/cpu-live/postgres": 3,
+        ".local/gpu-live-v015/postgres": 3,
+        ".local/gpu-hold-v015/postgres": 3,
+        ".local/ddp-v016/postgres": 3,
+        ".local/ddp-v017/postgres": 3,
+        ".local/ddp-v018/postgres": 3,
+        ".local/checkpoint-v019/postgres": 3,
+        ".local/checkpoint-v020/postgres": 3,
+        ".local/checkpoint-v021/postgres": 3,
+        ".local/inventory-v025/postgres": 3,
+        ".local/cluster-acceptance-v033/live/postgres": 3,
+        ".local/cluster-acceptance-v033/live-final/postgres": 3,
+        ".local/access33b/postgres": 3,
+        ".local/watch35/postgres": 3,
+        ".local/logs36/postgres": 3,
+        ".local/logs36b/postgres": 3,
+        ".local/logs36c/postgres": 3,
+        ".local/serving-v052/gpu/postgres": 3,
+        ".local/serving-v052/gpu-fixed/postgres": 3,
+        ".local/serving-v054/faults/postgres": 3,
+        ".local/serving-v055/probe/postgres": 3,
+        ".local/serving-v057/live/postgres": 3,
+        ".local/user-cpu-live-v073-b/postgres": 3,
+        ".local/user-cpu-live-v073-c/postgres": 3,
+        ".local/user-cpu-live-v073-d/postgres": 3
+      },
+      "historical_databases": 26,
+      "starts_or_migrations": 0
+    },
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 1755,
+      "fences": "balanced"
+    },
+    "raw_directory": ".local/workloads-v076"
+  },
+  "environment": {
+    "cluster_requests": 0,
+    "cluster_mutations": 0,
+    "gpu_jobs": 0,
+    "torchrun_processes": 0,
+    "storage_mount_acceptance_attempted": false,
+    "historical_database_starts_or_migrations": 0,
+    "new_persistent_development_databases": 0,
+    "last_cluster_read_only_observation": "docs/evidence/storage-readiness-2026-09-20-v075.json"
+  },
+  "limitations": [
+    "The new runtime is Python-kernel-only. Public agent registration, start API/CLI, route selection and central group observation schemas do not enable it; API rejection is tested.",
+    "Allocation intervals are locally aggregated, but this new runtime has no central quota/Credit admission or settlement integration yet. Existing CPU/legacy Volcano accounting regressions remain separate.",
+    "Exactly two nodes, per-rank GPU0..4 and processes<=4, CPU<=32000m and memory<=128GiB, <=60 seconds. No storage/Secret, SDK reporting or checkpoint in this capability.",
+    "Both Job activations are not an atomic Kubernetes transaction. Partial activation errors latch group failure and stop peers; unresolved evidence retains release unknown.",
+    "No live Kubernetes scheduler/PyTorch/GPU/storage acceptance in this turn. Node/Longhorn health and historical disk repair were not reobserved."
+  ],
+  "next": [
+    "UW-TRAIN-API and UW-TRAIN-ACCOUNT together: dedicated route/coordinator/migration/typed group API-client-CLI and atomic quota/Credit admission-settlement",
+    "UW-TRAIN-REF and LIVE: rank references, SDK/checkpoint, bounded real CPU torchrun then multinode GPU acceptance after environment checks",
+    "General LWS inference, independent measurement/fence, OIDC/HA/ETA/retention operational acceptance"
+  ]
+}
