@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.111: **[pilot host materialization](pilot-host-materialization.md)이 process별 v2 bundle을 target의 local account와
+unit/credential 파일에 연결한다.** 격리 root 검증이며 실제 systemd service 수용은 아니다.
+
+| v0.111 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| account resolution | target passwd/group 원문 SHA와 runtime4 이름·UID/GID·home·shell pin | distinct positive UID/GID, locked shell/home, supplementary group·DB drift 거부 |
+| credential 최소 적용 | 기존 v2 verifier의 exact source bytes를 ID별 `/etc/credstore`0600 copy | source/stage/target SHA·mode 변조와 unmanaged collision 거부, 비밀/path 출력0 |
+| 내구 host apply | deployment marker, 준비 단계, request-bound intent, versioned hash-chain event/current receipt | pre-intent 안전 폐기·intent 이후 forward recovery, durable 원문/layout 변조 거부 |
+| 멱등·rollback | explicit execute/real-root EUID, directory lock, expected-current CAS·operation replay | 8동시 writer1회, conflict/stale replay 거부, reviewed prior bundle 재적용 |
+| 운영 경계 | account/systemd 생성·daemon contact/start/health·DB/cluster/accounting 없음 | 세 runtime flag false, 실제 `/`·host/service 변경0, Unknown/Credit/release 변경0 |
+
+아래는 이전 단계 기록이다.
+
 v0.107: **[복원 reconciliation receipt](restore-reconciliation.md)가 외부 anchor bundle과 populated DB 위험을
 같은 비활성 receipt로 결합한다.** 파일/SHA 결합이며 실제 처리 의미나 process 활성화 수용은 아니다.
 

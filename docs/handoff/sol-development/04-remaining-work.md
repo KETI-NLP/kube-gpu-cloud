@@ -346,6 +346,14 @@ artifact/unit/CLI 응답에 복사하지 않고 private source manifest의 path/
 file set과 부분-copy/delete 재시작을 처리한다. 실제 account/UID/GID와 `/etc/credstore` materialize, daemon/service health,
 공유 observation archive ownership/backup은 미수용이며 모든 결과는 `accounts_resolved=false`다.
 
+**v0.111 D1 host materialization 결과:** [pilot host materialization 계약](../../design/pilot-host-materialization.md)에서
+검증된 v2 bundle을 격리 target의 실제 passwd/group 원문에 대조하고 unit4개0644·source credential0600을 원자 적용한다.
+deployment/account/file SHA·mode를 내구 intent/receipt/event에 고정하고 `--execute`/real-root EUID/CAS/operation replay,
+8동시 writer1회, intent·부분 copy·files·receipt 중단 복구와 reviewed bundle rollback을 구현했다. 변조·account drift·
+unmanaged collision은 fail closed한다. 이번 실행은 개발 host의 실제 `/`, account, `/etc/credstore`, systemd bus를 변경하지
+않았고 service-manager contact/start/health는 계속 false다. 승인된 pilot host에서 account 생성·credential owner/access,
+daemon-reload/enable/start, process별 격리·health/log/restart/rollback과 backup을 실제 수용해야 P2-D1을 완료할 수 있다.
+
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 
 ### D0: 지원 규모부터 명시

@@ -1,0 +1,172 @@
+{
+  "version": "0.111",
+  "date": "2026-09-21",
+  "base_commit": "d15cc44",
+  "scope": "P2-D1 isolated target-root account resolution and crash-recoverable systemd unit/credential materialization; local partial acceptance only",
+  "implementation": {
+    "root_contract": "gpu-platform-host-install-root/v1",
+    "event_contract": "gpu-platform-host-install-event/v1",
+    "intent_contract": "gpu-platform-host-install-intent/v1",
+    "receipt_contract": "gpu-platform-host-materialization-receipt/v1",
+    "runtime_account_count": 4,
+    "distinct_positive_uid_gid_required": true,
+    "locked_shell_and_nonlogin_home_required": true,
+    "supplementary_groups_allowed": false,
+    "passwd_and_group_bytes_pinned": true,
+    "unit_mode": "0644",
+    "credential_mode": "0600",
+    "durable_intent_and_hash_chain": true,
+    "expected_current_compare_and_swap": true,
+    "operation_replay_and_conflict_detection": true,
+    "forward_crash_recovery": true,
+    "reviewed_bundle_rollback": true,
+    "unmanaged_file_overwrite_allowed": false,
+    "explicit_execute_required": true,
+    "real_root_requires_euid_zero": true,
+    "accounts_resolved": true,
+    "credentials_materialized": true,
+    "units_materialized": true,
+    "service_manager_contacted": false,
+    "services_started": false,
+    "health_validated": false,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "cluster_contact": 0,
+    "unknown_state_release_authorized": false,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases": 17,
+    "new_only_final_run": {
+      "passed": 17,
+      "failed": 0,
+      "elapsed_seconds": 8.91,
+      "selection": [
+        "tests/test_pilot_host_install.py"
+      ],
+      "database": "none; isolated filesystem fixtures only"
+    },
+    "expanded_related_final_run": {
+      "passed": 91,
+      "failed": 0,
+      "elapsed_seconds": 70.15,
+      "selection": [
+        "tests/test_pilot_host_install.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_operating_bootstrap.py",
+        "tests/test_pilot_release_acceptance.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "intermediate_attempts_not_counted_as_final": [
+      {
+        "passed": 0,
+        "failed": 10,
+        "reason": "the new test helper did not create its bundle parent directory; fixture wiring was corrected before product execution"
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "setup_errors": 1,
+        "reason": "system Python lacked the locked FastAPI dependency; all counted runs use the repository .venv"
+      },
+      {
+        "passed": 75,
+        "failed": 1,
+        "setup_errors": 14,
+        "reason": "sandbox denied the new temporary PostgreSQL Unix socket; the identical selection passed in the approved /tmp fixture environment"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3976,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "read-only planning resolves four distinct locked local accounts without mutating the target",
+      "unit and credential bytes, modes, account rows and passwd/group source digests are pinned in a durable current receipt",
+      "unmanaged file collisions and account, source, stage, intent, receipt or target drift fail closed",
+      "incomplete pre-intent preparation is safely discarded and intent, partial-copy, files-complete and receipt-complete interruptions recover forward without service-manager contact",
+      "eight concurrent writers from one expected current generation produce exactly one successful transition",
+      "same current operation replay is idempotent, conflicting or stale replay is rejected, and a reviewed prior bundle can be reapplied with CAS",
+      "CLI mutation requires --execute and output omits target paths, bundle paths, credential paths and secret bytes"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 633,
+    "mypy_product_files": 390,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "development_host_user": "san",
+    "approved_pilot_host_available": false,
+    "approved_pilot_config_and_account_spec_available": false,
+    "systemd_read_only_bus_probe_attempted": true,
+    "systemd_bus_available": false,
+    "actual_pilot_service_accounts_queried_created_or_changed": 0,
+    "actual_real_root_materializations": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "actual_daemon_reload_enable_start_stop": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "temporary_postgresql_fixtures": 1,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "All successful materialization tests used user-owned isolated target roots, not the real host root",
+    "No pilot service account was created or changed and real UID/GID ownership of credential files was not accepted",
+    "No systemd daemon reload, enable, start, stop, readiness, log, restart or live rollback was observed",
+    "Shared observation archive ownership, retention and backup remain unresolved",
+    "Managed database, archive backup/restore, gateway/access adapters and current cluster were not contacted",
+    "Materialized bytes do not prove GPU allocation return, fence authority, accounting eligibility or Unknown release",
+    "P2-D1 remains incomplete until an explicitly approved pilot host validates account creation, credential access and service-manager health/rollback"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0111-final",
+    "count": 7,
+    "matched_source_data_files": 458,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "674f9658ea04d210dd7c7c383156712da2f2b5beb71a3b159d940ca94c947841",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "On an explicitly approved pilot host with reviewed current config and account specification, create and verify the four service accounts, apply this receipt to the real target, then perform systemd reconcile, per-process credential denial, health/log/restart and rollback acceptance without treating service exit as GPU release",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "933a2a5aa3e545d6d2c973811dcfe979e994823eda2b6a6fe04f0e92a47091da",
+    "packages/server/src/gpu_platform/entrypoints/deployment_host.py": "95f5d51768c366a83dbc48d6aeea99c9d284c11da03f729a28504dc96175ce90",
+    "tests/test_pilot_host_install.py": "1e12761db8d7d77360d011ebeb28609c90654ab5d7d4a46c90c8a1d7190fff33",
+    "docs/design/pilot-host-materialization.md": "9a81daa790ccb0987367b979656ef92c686f2a122a663fba88a18deac7162506",
+    "docs/design/status.md": "c34810b083281e965f0b944d1847c240f77ed0f096f0a364365bd3823c22cf27",
+    "docs/design/traceability.md": "7649e32f47e1fe7dd8a4df04cf4603b7f7c151d2c0f427213b549ae3c9eef39f",
+    "docs/handoff/sol-development/README.md": "dab6980c01959754e0f2add8b64be61ed0c0db35bfbe0ee573933bad53beed8b",
+    "docs/handoff/sol-development/03-code-map.md": "2da395e554abcb803333a851c123e6bf1a8d9531e590c8a3e61354de9522d3a0",
+    "docs/handoff/sol-development/04-remaining-work.md": "e0679ef3f98faac48c2d3981d5186665d4383f51796494508b018090e1b4c0f4",
+    "docs/handoff/sol-development/05-test-runbook.md": "273c943b9db1a6dbced1d6270d23c11dec59ceab3750c57735218e9ef4ace549"
+  }
+}

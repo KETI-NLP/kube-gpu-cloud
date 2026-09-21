@@ -136,10 +136,36 @@ exact account UID/GID와 `/etc/credstore` materialize/owner/mode를 별도 승�
 제자리 변경하면 검증/rollback이 실패하므로 세대별 불변 경로를 사용한다. `observation_archive`가 구성된 v2 plan은
 공유 account/storage/backup 책임이 확정될 때까지 거부한다.
 
+v0.111은 v2 bundle을 target passwd/group 및 unit/credstore 경로에 대조한다. 먼저 비변경 plan을 실행한다.
+
+```bash
+gpu-platform-deploy host-install-plan --directory /private/account-bundle \
+  --bundle-sha256 OPERATOR_RECORDED_SHA256 --target-root /approved/isolated-root
+```
+
+아래 mutation 명령은 격리 fixture에서도 명시적인 `--execute`가 필요하다. 실제 `/`는 root 권한만으로 충분하지 않고
+별도 host 승인, 검토한 current bundle/config/account spec과 영향·rollback 기록이 있어야 한다. 이 명령들은 account를
+생성하거나 systemd daemon을 reload/enable/start하지 않는다.
+
+```bash
+gpu-platform-deploy init-host-install-root --target-root /approved/isolated-root \
+  --deployment-id DEPLOYMENT_UUID --execute
+gpu-platform-deploy apply-host-release --target-root /approved/isolated-root \
+  --directory /private/account-bundle --bundle-sha256 OPERATOR_RECORDED_SHA256 \
+  --expected-current none --operation-id NEW_OPERATION_UUID --execute
+gpu-platform-deploy host-install-status --target-root /approved/isolated-root
+gpu-platform-deploy recover-host-install --target-root /approved/isolated-root --execute
+```
+
+후속 release/rollback은 현재 bundle SHA를 `--expected-current`로 주고 매번 새 operation UUID를 사용한다. recovery는
+pending intent가 있을 때만 forward-complete한다. receipt의 `service_manager_contacted/services_started/
+health_validated=false`를 실제 서비스 수용으로 바꾸어 읽지 않는다. passwd/group, source credential, staged intent 또는
+적용 파일이 바뀌었으면 임의 정리/overwrite하지 말고 drift를 조사한다.
+
 직접 회귀는 다음과 같다.
 
 ```bash
-.venv/bin/pytest -q tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py \
+.venv/bin/pytest -q tests/test_pilot_host_install.py tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py \
   tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
 ```
 

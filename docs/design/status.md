@@ -1,3 +1,36 @@
+# v0.111 현재 상태 — 격리 host unit·credential materialization
+
+2026-09-21 KST, 기반 `d15cc44`, branch main, schema057. [host materialization 계약](pilot-host-materialization.md) →
+[검증 JSON](../evidence/pilot-host-materialization-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 검증된 bundle→host target materialization을 격리 root에서 구현했다.** bundle v2의 네 account를 target
+passwd/group에 대조해 서로 다른 양의 UID/GID, locked shell/home, supplementary group 없음으로 제한한다. unit4개는
+0644, source별 credential은0600으로 원자 적용하고 bytes/mode/account database를 내구 receipt에 고정한다. 신규 경로의
+기존 파일은 unmanaged collision으로 거부하며 installer가 관리한 이전 세대만 exact remove한다.
+
+owner-private state에는 deployment marker, versioned hash-chain event, request-bound intent와 current receipt를 둔다.
+`--execute`, 실제 `/`의 root gate, expected-current CAS, operation replay/conflict, directory lock을 적용한다. intent·부분
+copy·전체 files·receipt 뒤 중단은 forward recovery하며 durable 원문/layout/staged set/account/target drift를 fail closed한다.
+rollback은 보존된 reviewed bundle을 새 CAS operation으로 재적용한다. plan/status/CLI는 path와 secret을 출력하지 않는다.
+
+신규 **17개가 17/17**, 확대 관련 **91개가 91/91** 통과했다. 전체 **3,976개는 수집만** 했고 실행 성공으로
+세지 않는다. 첫 신규 실행 전 시스템 Python은 dependency가 없어 수집 실패했으며 고정 `.venv`로 교정했다. 첫 확대
+회귀는 sandbox Unix socket 제한으로 비-DB75 통과·DB1 failure/14 setup error였고, 승인된 새 `/tmp` PostgreSQL
+fixture에서 같은 선택을 최종 통과했다. 정적390 source, format633 files, compile/descriptor/design, wheel7개/458 source-data,
+SQL001..057·`uv.lock`·원본11문서 hash를 확인했다.
+
+**이는 실제 host/systemd 설치 수용이나 P2-D1 완료가 아니다.** 현재 세션은 일반 사용자이며 systemd bus가 허용되지
+않고 승인된 pilot target/config/account spec도 없었다. 실제 `/`, account, `/etc/credstore`, daemon/service, cluster/GPU는
+변경하지 않았다. `service_manager_contacted`, `services_started`, `health_validated`는 모두 false다. 실제 account 생성·
+credential owner/access, daemon-reload/enable/start, process별 격리·health/log/restart/rollback과 backup은 승인된 host에서
+남는다. unit/credential copy로 GPU 반환/fence, 원장/Credit 또는 Unknown release를 추정하지 않는다. 다음 티켓은 승인된
+pilot host/config를 확보한 뒤 이 receipt를 실제 service-manager reconcile·health·rollback 증거에 연결하는 P2-D1 후속이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.110 현재 상태 — 외부 restore artifact staging receipt
 
 2026-09-21 KST, 기반 `027596e`, branch main, schema057. [외부 artifact 계약](restore-external-artifacts.md) →

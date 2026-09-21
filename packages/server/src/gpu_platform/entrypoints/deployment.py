@@ -598,6 +598,26 @@ def main():
     remove_release_parser.add_argument("--root", type=Path, required=True)
     remove_release_parser.add_argument("--bundle-sha256", required=True)
     remove_release_parser.add_argument("--operation-id", required=True)
+    host_plan = subparsers.add_parser("host-install-plan")
+    host_plan.add_argument("--directory", type=Path, required=True)
+    host_plan.add_argument("--bundle-sha256", required=True)
+    host_plan.add_argument("--target-root", type=Path, required=True)
+    host_init = subparsers.add_parser("init-host-install-root")
+    host_init.add_argument("--target-root", type=Path, required=True)
+    host_init.add_argument("--deployment-id", required=True)
+    host_init.add_argument("--execute", action="store_true")
+    host_apply = subparsers.add_parser("apply-host-release")
+    host_apply.add_argument("--target-root", type=Path, required=True)
+    host_apply.add_argument("--directory", type=Path, required=True)
+    host_apply.add_argument("--bundle-sha256", required=True)
+    host_apply.add_argument("--expected-current", required=True)
+    host_apply.add_argument("--operation-id", required=True)
+    host_apply.add_argument("--execute", action="store_true")
+    host_recover = subparsers.add_parser("recover-host-install")
+    host_recover.add_argument("--target-root", type=Path, required=True)
+    host_recover.add_argument("--execute", action="store_true")
+    host_status = subparsers.add_parser("host-install-status")
+    host_status.add_argument("--target-root", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "manifest":
@@ -868,6 +888,41 @@ def main():
                     directory=args.directory,
                     expected_sha256=args.bundle_sha256,
                 )
+        elif args.command in {
+            "host-install-plan",
+            "init-host-install-root",
+            "apply-host-release",
+            "recover-host-install",
+            "host-install-status",
+        }:
+            from gpu_platform.entrypoints.deployment_host import (
+                apply_host_release,
+                host_install_plan,
+                host_install_status,
+                initialize_host_install_root,
+                recover_host_install,
+            )
+
+            if args.command == "host-install-plan":
+                result = host_install_plan(args.directory, args.bundle_sha256, args.target_root)
+            elif args.command == "init-host-install-root":
+                result = initialize_host_install_root(
+                    args.target_root, args.deployment_id, execute=args.execute
+                )
+            elif args.command == "apply-host-release":
+                expected = None if args.expected_current == "none" else args.expected_current
+                result = apply_host_release(
+                    args.target_root,
+                    args.directory,
+                    args.bundle_sha256,
+                    expected,
+                    args.operation_id,
+                    execute=args.execute,
+                )
+            elif args.command == "recover-host-install":
+                result = recover_host_install(args.target_root, execute=args.execute)
+            else:
+                result = host_install_status(args.target_root)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":
