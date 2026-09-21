@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from importlib.resources import files
 
 import psycopg
+from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
@@ -89,6 +90,11 @@ class Database:
                     ) from None
                 time.sleep(random.uniform(0.01, 0.05) * (attempt + 1))
         raise AssertionError("unreachable")
+
+    def ready(self):
+        with self.pool.connection() as connection:
+            verify_schema_connection(connection)
+        return True
 
 
 class PgUnitOfWork:
@@ -193,3 +199,103 @@ def migrate(dsn: str):
                 c.execute(
                     "INSERT INTO public.schema_migrations VALUES (%s,%s)", (path.name, digest)
                 )
+
+
+def expected_migrations():
+    source = files("gpu_platform.adapters.postgres").joinpath("migrations")
+    return {
+        path.name: hashlib.sha256(path.read_text().encode()).hexdigest()
+        for path in source.iterdir()
+        if path.name.endswith(".sql")
+    }
+
+
+def verify_schema_connection(connection):
+    expected = expected_migrations()
+    rows = connection.execute("SELECT name,checksum FROM public.schema_migrations").fetchall()
+    actual = {
+        row["name"] if isinstance(row, dict) else row[0]: row["checksum"]
+        if isinstance(row, dict)
+        else row[1]
+        for row in rows
+    }
+    if actual != expected:
+        raise RuntimeError("Database schema is not the exact installed release")
+    return len(actual)
+
+
+def verify_schema(dsn: str):
+    with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=3) as connection:
+        return verify_schema_connection(connection)
+
+
+def provision_pilot_roles(dsn: str, principals: dict[str, str]):
+    runtime = {key: value for key, value in principals.items() if key != "migration"}
+    if set(principals) != {
+        "migration",
+        "api",
+        "worker",
+        "user-serving-worker",
+        "serving-scope-worker",
+    } or len(set(principals.values())) != len(principals):
+        raise ValueError("exact distinct pilot database principals required")
+    with psycopg.connect(dsn, autocommit=True) as connection:
+        roles = connection.execute(
+            "SELECT rolname,rolsuper,rolinherit,rolcreaterole,rolcreatedb,rolcanlogin,rolreplication,rolbypassrls "
+            "FROM pg_roles WHERE rolname=ANY(%s)",
+            (list(principals.values()),),
+        ).fetchall()
+        if {row[0] for row in roles} != set(principals.values()) or any(
+            row[1] or not row[2] or row[3] or row[4] or not row[5] or row[6] or row[7]
+            for row in roles
+        ):
+            raise ValueError("unprivileged login pilot database principals must exist")
+        current = connection.execute(
+            "SELECT current_database(),current_user,pg_get_userbyid(datdba) "
+            "FROM pg_database WHERE datname=current_database()"
+        ).fetchone()
+        if current is None:
+            raise RuntimeError("database identity unavailable")
+        database, current_user, owner = current
+        if current_user != principals["migration"] or owner != principals["migration"]:
+            raise ValueError("migration credential must be the current database owner")
+        migration = sql.Identifier(principals["migration"])
+        connection.execute("REVOKE ALL ON SCHEMA control FROM PUBLIC")
+        connection.execute("REVOKE ALL ON ALL TABLES IN SCHEMA control FROM PUBLIC")
+        connection.execute("REVOKE ALL ON ALL SEQUENCES IN SCHEMA control FROM PUBLIC")
+        connection.execute("REVOKE ALL ON ALL FUNCTIONS IN SCHEMA control FROM PUBLIC")
+        connection.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
+        connection.execute("REVOKE ALL ON public.schema_migrations FROM PUBLIC")
+        for principal in runtime.values():
+            role = sql.Identifier(principal)
+            connection.execute(
+                sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(sql.Identifier(database), role)
+            )
+            connection.execute(sql.SQL("GRANT USAGE ON SCHEMA control TO {}").format(role))
+            connection.execute(
+                sql.SQL(
+                    "GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA control TO {}"
+                ).format(role)
+            )
+            connection.execute(
+                sql.SQL(
+                    "GRANT USAGE,SELECT,UPDATE ON ALL SEQUENCES IN SCHEMA control TO {}"
+                ).format(role)
+            )
+            connection.execute(
+                sql.SQL("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA control TO {}").format(role)
+            )
+            connection.execute(
+                sql.SQL("GRANT SELECT ON public.schema_migrations TO {}").format(role)
+            )
+            for kind, privilege in (
+                ("TABLES", "SELECT,INSERT,UPDATE,DELETE"),
+                ("SEQUENCES", "USAGE,SELECT,UPDATE"),
+                ("FUNCTIONS", "EXECUTE"),
+            ):
+                connection.execute(
+                    sql.SQL(
+                        "ALTER DEFAULT PRIVILEGES FOR ROLE {} IN SCHEMA control GRANT {} ON {} TO {}"
+                    ).format(migration, sql.SQL(privilege), sql.SQL(kind), role)
+                )
+            connection.execute(sql.SQL("REVOKE ALL ON SCHEMA fake_runtime FROM {}").format(role))

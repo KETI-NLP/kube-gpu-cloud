@@ -62,6 +62,29 @@ sandbox가 socket/프로세스 실행을 제한하면 그 오류를 테스트 �
 승인된 새 `/tmp` fixture 실행 범위로 권한을 요청/조정하며 SQLite로 중앙 DB 시험을 대체하지 않는다.
 기존 DB 삭제·재초기화나 클러스터 설치로 우회하지 않는다.
 
+## 3A. pilot 배포 core 재현
+
+P2-D1 core는 검토한 wheel과 owner-private pilot config가 준비된 뒤 다음 순서를 사용한다. process 시작은 migration을
+자동 실행하지 않으며 `migrate`는 기존 보존 DB가 아니라 새 전용 DB에만 적용한다.
+
+```bash
+gpu-platform-deploy manifest --wheel-dir /absolute/path/to/reviewed-wheels
+gpu-platform-deploy plan --config /absolute/private/path/pilot.json
+gpu-platform-server migrate --config /absolute/private/path/pilot.json
+gpu-platform-bootstrap apply --config /absolute/private/path/pilot.json --spec /absolute/private/path/bootstrap.json
+gpu-platform-server check --config /absolute/private/path/pilot.json
+```
+
+`plan`은 DB에 연결하지 않고 secret을 출력하지 않는다. `check`는 다섯 role의 TLS/SCRAM 연결과 migration
+이름/checksum의 정확한 집합만 검증한다. 시험의 TLS terminator→Unix-only PostgreSQL 구성은 운영 DB 수용 증거가
+아니다. 현재 pilot config는 별도 private-adapter 수용 전의 `gateway_tls` override를 거부한다.
+
+직접 회귀는 다음과 같다.
+
+```bash
+.venv/bin/pytest -q tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
+```
+
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash

@@ -1,3 +1,39 @@
+# v0.99 현재 상태 — pilot 배포 core
+
+2026-09-21 KST, 기반 `46fb289`, branch main, schema057. [설치 core 계약](pilot-deployment-core.md) →
+[검증 JSON](../evidence/pilot-deployment-core-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 독립적인 core를 부분 구현했다.** 기존 local fixture와 strict `profile=pilot`을 분리했다. pilot은
+7-wheel manifest/Python patch/architecture와 Kubernetes·Volcano·LWS version, OIDC, API cert/key, 하나의
+verify-full DB endpoint/CA를 고정한다. migration/API/common worker/user-serving worker/scope worker는 서로 다른
+0600 DSN와 비권한 LOGIN principal을 사용한다. raw secret은 config/output에 넣지 않는다.
+
+`gpu-platform-deploy manifest|plan`, 명시적인 `gpu-platform-server migrate|check`를 추가했다. migrate만 기존
+checksum/advisory-lock schema를 적용하고 public 접근 회수/runtime grant/exact schema를 확인한다. 기존 A1
+`gpu-platform-bootstrap apply`는 같은 pilot DB-owner credential을 재사용한다. API/worker 시작은 migration이나
+fixture seed를 실행하지 않는다. pilot common worker는 등록 route가 없으면 `RuntimeRouteMissing`이며 fake runtime
+allocation으로 후퇴하지 않는다. `/health/live`는 process만, `/health/ready`는 DB 연결+정확한 001..057 checksum만
+말하며 cluster/GPU/authority readiness를 주장하지 않는다.
+
+관련 선택 **346개** 중 최초 실행은 기존 local config mode 호환 결함으로341통과/5실패였다. pilot 0600 경계를
+낮추지 않고 local-only 탐색을 기존 계약으로 분리한 뒤 실패5개가 모두 재통과했고, 최종 현재 소스의 신규
+**21개도 통과**했다. 신규 시험은 private/hash/release/TLS/cert-key/endpoint/role 부정, deterministic plan,
+role grant replay/fake runtime 거부, live/ready 분리와 시험 TLS1.2/1.3→SCRAM 새 DB의
+`migrate→A1 bootstrap→5role check`를 포함한다. 전체 **3,866개는 수집만** 했다. Ruff/format611파일,
+mypy379제품 소스, compileall/OpenAPI를 확인했다. wheel/설계/보존 최종 결과는 검증 JSON을 따른다.
+
+**P2-D1 전체와 실제 운영 배포 수용은 아직 아니다.** 시험 DB TLS 종단은 개발용이고 managed DB가 아니다.
+네 runtime role의 control DML 폭도 아직 같아 process별 최소권한 세분화가 남는다. 다음 D1 묶음은 실제
+service/container image 배치, catalog/provisioner/access issuer private file 전체 preflight, log retention/disk-full,
+DB backup 책임, restart/rollback/uninstall 실행기와 새 환경 재현이다. 실제 controller/RBAC/CNI/cluster apply는
+승인 전 실행하지 않는다. P1 allocation authority·독립 fence/release 및 V1/V2도 계속 열려 있고 어떤 배포
+명령도 Unknown quota/Credit/호출 slot을 해제하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.98 현재 상태 — provider-independent CLI credential 수명
 
 2026-09-21 KST, 기반 `8322152`, branch main, schema057. [설계·helper/cache 계약](cli-credential-lifecycle.md) →

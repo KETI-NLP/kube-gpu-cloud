@@ -17,7 +17,7 @@
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
-| P2-D1 설치/운영 프로세스 | 미완료 | R2/A1와 실제 DB/TLS | 문서만으로 새 환경 설치·설정 검증·재시작 |
+| P2-D1 설치/운영 프로세스 | core 부분 완료(v0.99) | R2/A1/A2와 실제 DB/TLS | strict pilot config·release/process/DB role/migrate/bootstrap/check; service/backup/live는 후속 |
 | P3-D0 지원 규모/시간 결정 | 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
 | P3-V2 upgrade/backup/restore | 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
@@ -317,6 +317,15 @@ logout/revocation은 미수용이며 P2-D1 설치 여정이 다음 티켓이다.
 
 실제 CPU harness의 개발 호스트 PostgreSQL 앞 SSLRequest TLS terminator는 시험 구성이다.
 그 구성을 그대로 운영 DB/TLS/HA 수용이라고 표시하지 않는다. 운영 DB 공급/백업 책임·인증서 신뢰 체계를 확정한다.
+
+**v0.99 D1 core 결과:** [pilot 배포 core 계약](../../design/pilot-deployment-core.md)에서 local fixture와
+strict pilot profile을 분리했다. 7-wheel release/Python/architecture와 controller version, API TLS, 동일
+verify-full DB endpoint의 migration/API/세 worker별 private credential·비권한 principal을 pin한다. 명시
+`migrate`만 schema를 적용하고 runtime grant·exact checksum을 확인하며, 기존 A1 bootstrap이 같은 pilot config의
+DB-owner credential을 쓸 수 있다. pilot worker는 unbound 실행을 fake runtime으로 처리하지 않는다. 시험 TLS와
+새 `/tmp` PostgreSQL SCRAM으로 `migrate→bootstrap→check`를 검증했지만 이는 운영 DB나 실제 service/cluster
+설치가 아니다. process별 DB 권한 세분화, service/image 배치, 전체 private adapter preflight, log/backup,
+restart/rollback/uninstall과 실제 DB/controller 대조가 남아 있어 D1 전체 완료로 표시하지 않는다.
 
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 

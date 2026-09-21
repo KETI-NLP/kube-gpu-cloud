@@ -8,9 +8,12 @@
 
 | 파일 | 역할 | 주요 현재 symbol |
 | --- | --- | --- |
-| [server/entrypoints/main.py](../../../packages/server/src/gpu_platform/entrypoints/main.py) | API/공통 worker/user-serving/scope worker·local profile gate·catalog/TLS/OIDC 조립 | `build`, `main` |
+| [server/entrypoints/main.py](../../../packages/server/src/gpu_platform/entrypoints/main.py) | API/공통 worker/user-serving/scope worker·local/pilot profile gate·catalog/TLS/OIDC 조립 | `RegisteredOnlyRuntime`, `build`, `main` |
+| [server/entrypoints/deployment_config.py](../../../packages/server/src/gpu_platform/entrypoints/deployment_config.py) | strict pilot config·release/DB role/API TLS pin·private file 경계 | `load`, `PROCESS_ROLES` |
+| [server/entrypoints/deployment.py](../../../packages/server/src/gpu_platform/entrypoints/deployment.py) | 정확한 7-wheel manifest와 secret-free offline 설치 plan | `wheel_manifest`, `deployment_plan`, `main` |
+| [server/entrypoints/operating_bootstrap.py](../../../packages/server/src/gpu_platform/entrypoints/operating_bootstrap.py) | 기존 A1 원자 bootstrap; local 또는 pilot migration credential 해석 | `main` |
 | [server/entrypoints/identity.py](../../../packages/server/src/gpu_platform/entrypoints/identity.py) | 기존 principal의 offline 외부 신원 연결; tenant bootstrap 자체는 아님 | `bind`, `main` |
-| [server/adapters/postgres/database.py](../../../packages/server/src/gpu_platform/adapters/postgres/database.py) | Database/PgUnitOfWork·timeout·retry·migration checksum | `Database`, `PgUnitOfWork`, `migration_connection`, `migrate` |
+| [server/adapters/postgres/database.py](../../../packages/server/src/gpu_platform/adapters/postgres/database.py) | Database/PgUnitOfWork·migration checksum·pilot role grant/exact schema check | `Database`, `PgUnitOfWork`, `migrate`, `provision_pilot_roles`, `verify_schema` |
 | [server/adapters/postgres/bootstrap.py](../../../packages/server/src/gpu_platform/adapters/postgres/bootstrap.py) | 로컬 seed·fixture token; 운영 초기화로 재사용하지 않음 | `seed`, `create_tokens` |
 | [server/adapters/oidc.py](../../../packages/server/src/gpu_platform/adapters/oidc.py) | 고정 issuer/audience/JWKS·bounded 검증·cache | `https_url`, `OidcConfig`, `unavailable`, `denied`, `OidcVerifier` |
 | [server/application/request_credential.py](../../../packages/server/src/gpu_platform/application/request_credential.py) | 요청 credential bridge |  |
@@ -143,5 +146,8 @@ client의 실제 호출은 [Client](../../../packages/client/src/gpu_platform_cl
 ## 시험 탐색
 
 [05의 시험 행렬](05-test-runbook.md)에서 현재 티켓과 직접 연결된 시험부터 선택한다.
+pilot 설치 core는 [test_pilot_deployment.py](../../../tests/test_pilot_deployment.py), 계약과 한계는
+[pilot-deployment-core.md](../../design/pilot-deployment-core.md), 실측은
+[pilot-deployment-core-2026-09-21.json](../../evidence/pilot-deployment-core-2026-09-21.json)을 먼저 본다.
 함수명/예외 code의 호출 지점은 `rg -n`으로 찾는다. 전체 repo grep 출력이나 모든 과거 status를 매번 모델 context에 넣지 않는다.
 테스트 fixture에 주입된 synthetic runtime, fake source, 하드코딩 true를 live adapter의 사실 판정 코드로 복사하지 않는다.

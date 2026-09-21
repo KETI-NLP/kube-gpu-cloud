@@ -1,0 +1,165 @@
+{
+  "version": "0.99",
+  "date": "2026-09-21",
+  "base_commit": "46fb289",
+  "scope": "P2-D1 pilot deployment core, partial",
+  "validation_kind": "offline release/config plan and fresh temporary PostgreSQL through a test TLS terminator with SCRAM",
+  "implementation": {
+    "schema": 57,
+    "new_migrations": 0,
+    "profiles": [
+      "local",
+      "pilot"
+    ],
+    "pilot_contract": "gpu-platform-pilot-deployment/v1",
+    "release_contract": "gpu-platform-wheel-set/v1",
+    "process_database_roles": [
+      "migration",
+      "api",
+      "worker",
+      "user-serving-worker",
+      "serving-scope-worker"
+    ],
+    "automatic_migration_on_process_start": false,
+    "local_fixture_seed_in_pilot": false,
+    "pilot_runtime_fallback": "registered-agents-only; unbound work fails RuntimeRouteMissing",
+    "database_transport": "one exact endpoint, sslmode=verify-full, pinned CA, distinct private DSN and unprivileged login per role",
+    "api_transport": "pinned TLS certificate and matching owner-private key",
+    "bootstrap": "existing P2-A1 DB-owner offline apply accepts the strict pilot config",
+    "health": {
+      "live": "HTTP process only",
+      "ready": "database connection and exact migration name/checksum set only"
+    },
+    "openapi_change": "GET /health/ready with explicit 503 response"
+  },
+  "tests": {
+    "new_cases": 21,
+    "unique_related_passed_after_correction": 346,
+    "initial_related_run": {
+      "passed": 341,
+      "failed": 5,
+      "elapsed_seconds": 591.09,
+      "cause": "legacy local-only subprocess configs inherited host umask 0664 and were incorrectly subjected to the new pilot file-mode discovery rule",
+      "correction": "legacy local discovery keeps its prior bounded regular-file behavior; a file claiming profile=pilot is reopened with owner-private no-follow checks",
+      "junit": ".local/pilot-deployment-v099-related.xml"
+    },
+    "corrected_failures_rerun": {
+      "passed": 5,
+      "failed": 0,
+      "elapsed_seconds": 92.84
+    },
+    "final_current_source": {
+      "passed": 34,
+      "failed": 0,
+      "elapsed_seconds": 38.84,
+      "selection": "21 pilot deployment cases plus 13 operating bootstrap cases",
+      "junit": ".local/pilot-deployment-v099-final2.xml"
+    },
+    "sandbox_attempt_before_final": {
+      "passed": 19,
+      "failed": 1,
+      "errors": 14,
+      "cause": "restricted sandbox denied startup of the newly created /tmp PostgreSQL Unix socket; the identical command then passed in the approved temporary-test scope",
+      "existing_databases_contacted": 0
+    },
+    "warnings": 2,
+    "total_collected_only": 3866,
+    "full_suite_executed": false,
+    "selected_files": [
+      "tests/test_pilot_deployment.py",
+      "tests/test_upgrade.py",
+      "tests/test_operating_bootstrap.py",
+      "tests/test_oidc_identity.py",
+      "tests/test_oidc_verifier.py",
+      "tests/test_cli_http.py",
+      "tests/test_serving_scope_provisioning.py",
+      "tests/test_kubernetes_gateway.py",
+      "tests/test_observation_archive.py",
+      "tests/test_reader_providers.py",
+      "tests/test_cluster_sessions.py",
+      "tests/test_serving_control_network.py",
+      "tests/test_serving_catalog.py"
+    ],
+    "coverage_notes": [
+      "private pilot config, cursor and five DSN files; symlink, hardlink and mode boundaries",
+      "deterministic seven-wheel release manifest and secret-free offline deployment plan",
+      "Python patch, architecture, Kubernetes, Volcano and LWS version pins",
+      "database CA and API certificate/key hash and pair validation",
+      "pilot rejection of legacy gateway TLS override until the private-adapter acceptance contract exists",
+      "TLS downgrade, ambient service/passfile, unreviewed client key, cross-endpoint and shared file/principal rejection",
+      "unprivileged distinct role preconditions, idempotent grants, public access revoke and fake_runtime denial",
+      "process liveness remains 200 while database/schema readiness is 503",
+      "test TLS 1.2/1.3 to SCRAM on fresh Unix-only PostgreSQL",
+      "real subprocess migrate then existing atomic A1 bootstrap then all five role schema check",
+      "legacy local HTTP, agent, reader, cluster session and restricted kubeconfig subprocess compatibility"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 611,
+    "mypy_product_files": 379,
+    "compileall": "passed",
+    "openapi": "updated and current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "new_persistent_databases": 0,
+    "temporary_postgresql_root": "/tmp/gputest-* and pytest tmp paths",
+    "test_database_tls_terminator": true,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "P2-D1 is only partially complete",
+    "The test TLS terminator is not an accepted managed database topology",
+    "Runtime roles have distinct credentials but currently share broad control-schema DML grants",
+    "No service manager, container image install, full private adapter preflight, log retention/disk-full, backup ownership, restart/rollback or uninstall executor was accepted",
+    "Pinned external controller versions were not compared to a live cluster",
+    "No live serving-scope apply, RBAC, CNI, host observer, GPU, allocation, fence or release action occurred",
+    "No Unknown quota, Credit hold or invocation slot was released",
+    "The complete test suite was not executed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v099-final2",
+    "count": 7,
+    "matched_source_data_files": 447,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "61a7214d1e4e07f6cf7e15bed3dfbd13ebf67c3cb32046a131ec3b02c695d450",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "P2-D1 service/image and private-adapter installation, log/backup/restart/rollback/uninstall; live P1 authority remains externally blocked",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "05b4e5952f94e166b0c52f521ccba4a7aedbfa084efc7f20e935feecbb03c6d2",
+    "packages/server/src/gpu_platform/entrypoints/deployment_config.py": "61ef41005ccf6edf233cd94a21b0ccf758ea7e1e4b266dd09205d386cd7f2774",
+    "packages/server/src/gpu_platform/entrypoints/main.py": "0ffb30793b41e23d99254dd18b4e67d7e089d51b6ff676d34cd27fe2bdeddf5c",
+    "packages/server/src/gpu_platform/entrypoints/operating_bootstrap.py": "900561ffde8bc59c4d3b67666e4913adb22fd6f4d45faf85dc5d438371e485f1",
+    "packages/server/src/gpu_platform/adapters/postgres/database.py": "c5aff82ea8658cc58da4a0723ed39d2c841ba5398c279a5341f5c38b4b1f356e",
+    "packages/server/src/gpu_platform/transport/api.py": "ec32ea48eb7fed794658f75fd12eefca20e0d75501b917638e8f84ee45a1151a",
+    "packages/server/pyproject.toml": "653c5d044841647f787890ea83cc5425217ff8c6705bbad741c8833e8fe85517",
+    "api/openapi.json": "c55cb4bf1e6536d984a45b17c422b87a536060b3451a5a814e688a4f0cd21e87",
+    "tests/test_pilot_deployment.py": "578204a60f6206bb61f7c593bf47e43188fd4e5c8b21ce09ec69a653c65eb033",
+    "docs/design/pilot-deployment-core.md": "8f0864848dfa8598b3f796aa0b9a82cb3beed233c60581b68aa779325f788158"
+  }
+}

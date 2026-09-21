@@ -122,6 +122,12 @@ kubeconfig의 token/client key를 출력하지 않는 `kubectl --kubeconfig <경
 
 ## 7. 새 scope 실행/cleanup
 
+pilot process 복구에서는 먼저 새 release/config hash와 DB schema057 exact check를 대조한다. process restart가
+migration이나 local seed를 실행하게 만들지 않는다. 호환되지 않는 schema downgrade를 시도하지 말고 새 process를
+정지한 뒤 schema057과 호환되는 검토된 release로 되돌린다. service/config 제거는 DB·관측 archive·원장·Unknown
+hold·사용자 PVC/모델 삭제나 반환 승인이 아니다. 현재 test TLS terminator 절차를 운영 managed DB 복구 절차로
+재사용하지 않는다.
+
 CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
 다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
 

@@ -1,5 +1,20 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.99: **[pilot 배포 core](pilot-deployment-core.md)를 부분 구현했다.** local fixture와 strict pilot profile을
+분리하고 immutable release/process별 DB credential/명시 migration·bootstrap·schema check/readiness를 연결했다.
+실제 service manager·managed DB/backup·live cluster 설치는 P2-D1 후속이다.
+
+| v0.99 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| FR-56/78 설치 artifact pin | 7-wheel manifest hash, Python patch/architecture, Kubernetes/Volcano/LWS version | missing/extra/mode/hash/platform drift 거부, wheel7/source447 대조 |
+| NFR-03/14 private 운영 설정 | 0600 pilot config, private cursor/5 DSN, CA/cert/key hash | symlink/hardlink/mode/raw secret/TLS downgrade·override/다른 endpoint·공유 role 거부 |
+| migration/bootstrap 주체 | DB-owner migration role, 명시 migrate, 기존 A1 apply, exact checksum check | 시험 TLS→SCRAM 새 DB의 migrate→bootstrap→5role check, 자동 migration/fixture seed0 |
+| process 격리·실행 경계 | API/common/user-serving/scope worker DB identity 분리, registered-agents-only | privileged/shared role 거부, grant replay, fake_runtime 접근·unbound fallback 차단 |
+| health 의미 | live=process, ready=DB 연결+exact schema only | DB/schema 오류503; cluster/GPU/authority readiness 주장0 |
+| 남은 D1 | service/image/private adapter/log/backup/restart/rollback/uninstall | 실제 managed DB·controller/RBAC/CNI·process 재시작 미수용 명시 |
+
+아래는 이전 단계 기록이다.
+
 v0.98: **[provider-independent CLI credential 수명](cli-credential-lifecycle.md)을 구현했다.** 실제 IdP가
 미정인 상태에서 외부 helper가 공급자 refresh credential을 소유하고 CLI는 짧은 access token만 원자 cache한다.
 시험 issuer/loopback까지의 로컬 수용이며 실제 SSO/provider adapter와 운영 설치는 남는다.

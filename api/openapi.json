@@ -30658,6 +30658,25 @@
         "summary": "Health"
       }
     },
+    "/health/ready": {
+      "get": {
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "description": "Database or exact schema is not ready"
+          }
+        },
+        "summary": "Ready"
+      }
+    },
     "/internal/v1/observation-archive-protocol": {
       "get": {
         "operationId": "protocol_internal_v1_observation_archive_protocol_get",

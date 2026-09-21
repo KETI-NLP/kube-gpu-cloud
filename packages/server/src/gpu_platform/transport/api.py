@@ -183,11 +183,10 @@ def create_app(
     completion_catalog=None,
     termination_verifier=None,
     user_serving_catalog=None,
+    readiness=None,
 ) -> FastAPI:
-    if profile != "local" or len(cursor_secret) < 32:
-        raise RuntimeError(
-            "Only explicit local-development profile is implemented; cursor key >=32 required"
-        )
+    if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
+        raise RuntimeError("Explicit supported profile and cursor key >=32 required")
 
     @asynccontextmanager
     async def lifespan(app):
@@ -330,7 +329,19 @@ def create_app(
 
     @app.get("/health/live")
     def health():
-        return {"status": "alive", "profile": "local"}
+        return {"status": "alive", "profile": profile}
+
+    @app.get(
+        "/health/ready",
+        responses={503: {"description": "Database or exact schema is not ready"}},
+    )
+    def ready():
+        try:
+            if readiness is not None:
+                readiness()
+            return {"status": "ready", "profile": profile}
+        except Exception:
+            return JSONResponse({"status": "not-ready", "profile": profile}, status_code=503)
 
     @app.get("/api/v1/me")
     def me(authorization: str | None = Header(default=None)):

@@ -7,6 +7,7 @@ import stat
 from pathlib import Path
 
 from gpu_platform.adapters.postgres.operating_bootstrap import apply, plan
+from gpu_platform.entrypoints.deployment_config import load
 
 MAX_FILE = 4 * 1024 * 1024
 
@@ -35,6 +36,8 @@ def main():
     args = parser.parse_args()
     try:
         config = private_json(args.config)
+        if config.get("profile") == "pilot":
+            config = load(args.config, "migrate")
         values = private_json(args.spec)
         if config.get("auth_mode") != "oidc-access-token":
             raise ValueError("explicit oidc-access-token configuration required")

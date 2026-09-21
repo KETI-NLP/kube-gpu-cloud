@@ -17,7 +17,12 @@ from gpu_platform.adapters.observation_archive_store import LocalObservationArch
 from gpu_platform.adapters.oidc import OidcConfig, OidcVerifier
 from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
-from gpu_platform.adapters.postgres.database import Database, migrate
+from gpu_platform.adapters.postgres.database import (
+    Database,
+    migrate,
+    provision_pilot_roles,
+    verify_schema,
+)
 from gpu_platform.adapters.serving_control_tls import ServingControlTLS
 from gpu_platform.adapters.serving_scope_provisioner import KubernetesServingScopeProvisioner
 from gpu_platform.adapters.user_serving_catalog import RegisteredUserLwsRuntime, UserServingCatalog
@@ -26,17 +31,33 @@ from gpu_platform.application.service import Service
 from gpu_platform.application.serving_scopes import ServingScopeWorker
 from gpu_platform.application.user_serving_routes import RegisteredUserServingWorker
 from gpu_platform.application.worker import Worker
+from gpu_platform.domain.models import Problem
+from gpu_platform.entrypoints.deployment_config import PROCESS_ROLES, load
 from gpu_platform.transport.api import create_app
 
 
+class RegisteredOnlyRuntime:
+    def apply(self, delivery):
+        raise Problem("RuntimeRouteMissing", 409, "현재 등록된 실행 agent route가 필요합니다.")
+
+    def observe(self, attempt_id):
+        raise Problem("RuntimeRouteMissing", 409, "현재 등록된 실행 agent route가 필요합니다.")
+
+
 def build(config, enable_access_issuer=True):
-    if config.get("profile") != "local":
-        raise RuntimeError("Production authentication and runtime are not implemented")
+    if config.get("profile") not in {"local", "pilot"}:
+        raise RuntimeError("Unknown deployment profile")
     auth_mode = config.get("auth_mode", "local-development")
     if auth_mode not in {"local-development", "oidc-access-token"}:
         raise ValueError("Unknown authentication mode")
     if (auth_mode == "oidc-access-token") != bool(config.get("oidc")):
         raise ValueError("OIDC settings and explicit auth_mode must agree")
+    if config["profile"] == "pilot" and (
+        auth_mode != "oidc-access-token"
+        or config.get("runtime_mode") != "registered-agents-only"
+        or not config.get("api_tls")
+    ):
+        raise ValueError("Pilot requires OIDC, API TLS and registered-agent-only runtime")
     verifier = OidcVerifier(OidcConfig(**config["oidc"])) if config.get("oidc") else None
     signer = (
         LocalAccessSigner.load(config["access_issuer"])
@@ -108,6 +129,7 @@ def build(config, enable_access_issuer=True):
         db.run,
         config["cursor_secret"],
         config["profile"],
+        readiness=db.ready,
         user_serving_catalog=user_catalog,
         access_signer=signer,
         cluster_signer=cluster_signer,
@@ -139,16 +161,21 @@ def main():
             "user-serving-worker",
             "serving-scope-worker",
             "openapi",
+            "migrate",
+            "check",
         ],
     )
     parser.add_argument("--config", type=Path, default=Path(".local/config.json"))
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int)
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
-    config = json.loads(args.config.read_text())
-    if config.get("profile") != "local":
-        parser.error("Only local-development profile is implemented")
+    try:
+        config = load(args.config, args.command)
+    except Exception as error:
+        parser.error(type(error).__name__ + ": deployment configuration failed")
     if args.command == "init":
+        if config.get("profile") != "local":
+            parser.error("Pilot initialization requires explicit migrate and bootstrap commands")
         if config.get("auth_mode", "local-development") != "local-development" or config.get(
             "oidc"
         ):
@@ -159,19 +186,72 @@ def main():
             "Local schema and identities ready. Credential files are in " + str(args.config.parent)
         )
         return
+    if args.command == "migrate":
+        if config.get("profile") != "pilot":
+            parser.error("The migration command requires the explicit pilot profile")
+        try:
+            migrate(config["database_url"])
+            provision_pilot_roles(config["database_url"], config["database_principals"])
+            for role in PROCESS_ROLES[1:]:
+                role_config = load(args.config, role)
+                verify_schema(role_config["database_url"])
+        except Exception as error:
+            parser.error(type(error).__name__ + ": pilot migration failed")
+        print(
+            json.dumps(
+                {
+                    "deployment_id": config["deployment_id"],
+                    "schema_version": config["schema_version"],
+                    "runtime_roles_verified": len(PROCESS_ROLES) - 1,
+                },
+                sort_keys=True,
+            )
+        )
+        return
+    if args.command == "check":
+        if config.get("profile") != "pilot":
+            parser.error("The deployment check requires the explicit pilot profile")
+        try:
+            checked = {
+                role: verify_schema(load(args.config, role)["database_url"])
+                for role in PROCESS_ROLES
+            }
+        except Exception as error:
+            parser.error(type(error).__name__ + ": pilot deployment check failed")
+        print(
+            json.dumps(
+                {
+                    "deployment_id": config["deployment_id"],
+                    "profile": "pilot",
+                    "schema_version": config["schema_version"],
+                    "database_roles_ready": len(checked),
+                    "release_manifest_sha256": config["release"]["manifest_sha256"],
+                },
+                sort_keys=True,
+            )
+        )
+        return
     db, app = build(config, enable_access_issuer=args.command == "api")
     scope_runtime = None
     try:
         if args.command == "api":
             tls = {}
-            host, port = "127.0.0.1", args.port
+            host, port = "127.0.0.1", args.port or 8000
+            if config["profile"] == "pilot":
+                if args.port is not None:
+                    raise ValueError("Pilot API listener is pinned by configuration")
+                host, port = config["api_tls"]["listen_host"], config["api_tls"]["listen_port"]
+                tls = {
+                    "ssl_certfile": config["api_tls"]["cert_file"],
+                    "ssl_keyfile": config["api_tls"]["key_file"],
+                }
             control = app.state.serving_control_tls
             if control:
                 host, port = "0.0.0.0", control.binding.control_plane.listen_port
                 tls = {"ssl_certfile": control.cert_file, "ssl_keyfile": control.key_file}
             if config.get("gateway_tls"):
                 gateway = GatewayTLS.load(config["gateway_tls"])
-                if gateway.origin != f"https://127.0.0.1:{args.port}":
+                if gateway.origin != f"https://127.0.0.1:{port}":
                     raise ValueError("Gateway origin must match the API listener port")
                 tls = {"ssl_certfile": gateway.cert_file, "ssl_keyfile": gateway.key_file}
             uvicorn.run(
@@ -214,8 +294,14 @@ def main():
         else:
             db.close()
             db = Database(config["database_url"], max_size=4)
+            fallback = (
+                DurableFakeRuntime(config["database_url"])
+                if config["profile"] == "local"
+                else RegisteredOnlyRuntime()
+            )
             worker = Worker(
-                db.uow, RoutedRuntime(db.uow, DurableFakeRuntime(config["database_url"]))
+                db.uow,
+                RoutedRuntime(db.uow, fallback),
             )
             if args.once:
                 worker.cycle()
