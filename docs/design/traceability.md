@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.102: **[process별 service-account·credential bundle](pilot-service-account-bundle.md)을 구현했다.** 단순
+`User=` 분리가 아니라 process별 config/adapter projection과 systemd credential ID를 묶고 v0.101 복구에 연결했다.
+
+| v0.102 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| OS process 격리 artifact | runtime4개의 distinct unprivileged user와 unit | 중복/root/nobody/잘못된 contract 거부, account 조회·생성0 |
+| private input 최소화 | process별 config·adapter projection, `LoadCredential` target/source ID | unit/CLI raw secret·private source path0, 같은 source도 unit별 ID 분리 |
+| immutable credential generation | source config/executable/release/file/unit/external secret SHA | config/DSN/key/token/projection/unit drift fail closed |
+| 기존 설치 복구 | v1/v2 verifier와 manifest exact file set install/remove | v2 partial-copy/delete 및 files 없는 v0.101 삭제 의도 복구, inactive-only remove, v1 회귀 |
+| 남은 D1 | account resolution·credstore materialize·service health/log/backup | `accounts_resolved=false`, host/systemd/DB/cluster/account mutation0 |
+
+아래는 이전 단계 기록이다.
+
 v0.101: **[pilot 내구 install root](pilot-install-root.md)를 구현했다.** 검증된 v0.100 bundle의 불변 설치,
 append-only receipt, CAS 활성화/rollback과 중단 복구를 연결했다. active는 service-manager 상태가 아닌 로컬 영수증이다.
 

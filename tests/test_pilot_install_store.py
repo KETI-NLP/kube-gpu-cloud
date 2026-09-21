@@ -155,6 +155,28 @@ def test_inactive_removal_crash_recovers_without_touching_data(store, failure, t
     assert remove_release(root, second[1], operation_id)["replay"] is True
 
 
+def test_legacy_removal_intent_without_file_set_recovers(store, monkeypatch):
+    import gpu_platform.entrypoints.deployment_store as deployment_store
+
+    root, first, second = store
+    install(root, first)
+    activate(root, first, None)
+    install(root, second)
+    append = deployment_store._append
+
+    def legacy_append(root, marker, events, kind, operation_id, request_sha256, data):
+        if kind == "RemovalRequested":
+            data = {"bundle_sha256": data["bundle_sha256"]}
+        return append(root, marker, events, kind, operation_id, request_sha256, data)
+
+    monkeypatch.setattr(deployment_store, "_append", legacy_append)
+    with pytest.raises(RuntimeError, match="injected failure"):
+        remove_release(root, second[1], str(uuid4()), fail_after="intent")
+    recovered = recover_install_root(root)
+    assert recovered["pending_removal_bundle_sha256"] == []
+    assert recovered["installed_bundle_sha256"] == [first[1]]
+
+
 def test_event_or_release_tamper_fails_closed(store):
     root, first, _ = store
     install(root, first)

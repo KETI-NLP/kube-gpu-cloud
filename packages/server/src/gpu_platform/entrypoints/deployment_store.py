@@ -15,6 +15,7 @@ from gpu_platform.entrypoints.deployment import (
     SERVICE_COMMANDS,
     _bundle_bytes,
     _safe_path,
+    service_bundle_files,
     verify_service_bundle,
 )
 
@@ -23,7 +24,6 @@ EVENT_CONTRACT = "gpu-platform-install-event/v1"
 EVENT_NAME = re.compile(r"([0-9]{20})-([0-9a-f]{64})\.json")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 INSTALL_STAGING = re.compile(r"\.install-([0-9a-f]{64})")
-BUNDLE_FILES = set(SERVICE_COMMANDS) | {"bundle.json"}
 
 
 def _json(raw):
@@ -371,10 +371,10 @@ def _operation_events(state, operation_id, request_sha256):
     return [event for event, _ in state["events"] if event["operation_id"] == operation_id]
 
 
-def _clear_staging(temporary):
+def _clear_staging(temporary, files):
     _private_directory(temporary)
     names = {item.name for item in temporary.iterdir()}
-    if names - BUNDLE_FILES:
+    if names - files:
         raise ValueError("unexpected install staging file")
     for name in names:
         (temporary / name).unlink()
@@ -382,13 +382,14 @@ def _clear_staging(temporary):
     _sync(temporary.parent)
 
 
-def _copy_release(source, target, *, fail_during_copy=False):
+def _copy_release(source, target, bundle_sha256, *, fail_during_copy=False):
+    files = service_bundle_files(source, bundle_sha256)
     temporary = target.parent / f".install-{target.name}"
     if temporary.exists():
-        _clear_staging(temporary)
+        _clear_staging(temporary, files)
     temporary.mkdir(mode=0o700)
     try:
-        for index, name in enumerate(sorted(BUNDLE_FILES)):
+        for index, name in enumerate(sorted(files)):
             _write_new(temporary / name, _bundle_bytes(source / name))
             if fail_during_copy and index == 0:
                 raise RuntimeError("injected failure during install copy")
@@ -397,7 +398,7 @@ def _copy_release(source, target, *, fail_during_copy=False):
         _sync(target.parent)
     except Exception:
         if temporary.is_dir() and not fail_during_copy:
-            _clear_staging(temporary)
+            _clear_staging(temporary, files)
         raise
 
 
@@ -422,7 +423,12 @@ def _complete_install(
             or document["schema_version"] != marker["schema_version"]
         ):
             raise ValueError("bundle does not belong to this install root")
-        _copy_release(source, target, fail_during_copy=fail_during_copy)
+        _copy_release(
+            source,
+            target,
+            bundle_sha256,
+            fail_during_copy=fail_during_copy,
+        )
     _bundle_document(target, bundle_sha256)
     if fail_after_copy:
         raise RuntimeError("injected failure after install copy")
@@ -557,16 +563,45 @@ def activate_release(
         return _status(marker, _state(root, marker))
 
 
-def _delete_release(path):
+def _delete_release(path, files):
     if path.is_dir():
-        for name in sorted(BUNDLE_FILES):
-            (path / name).unlink(missing_ok=True)
+        if {item.name for item in path.iterdir()} != set(files):
+            raise ValueError("installed release file set changed")
+        for name in sorted(files):
+            (path / name).unlink()
         path.rmdir()
         _sync(path.parent)
 
 
-def _complete_removal(root, marker, state, bundle_sha256, operation_id, request_sha256):
-    _delete_release(root / "releases" / bundle_sha256)
+def _removal_files(path, data):
+    files = data.get("files")
+    if files is not None:
+        if (
+            not isinstance(files, list)
+            or not files
+            or any(
+                not isinstance(name, str) or Path(name).name != name or name in {".", ".."}
+                for name in files
+            )
+            or len(files) != len(set(files))
+        ):
+            raise ValueError("invalid removal file set")
+        return files
+    if path.is_dir():
+        return sorted(service_bundle_files(path, path.name))
+    return sorted(set(SERVICE_COMMANDS) | {"bundle.json"})
+
+
+def _complete_removal(
+    root,
+    marker,
+    state,
+    bundle_sha256,
+    operation_id,
+    request_sha256,
+    files,
+):
+    _delete_release(root / "releases" / bundle_sha256, files)
     _append(
         root,
         marker,
@@ -608,6 +643,7 @@ def remove_release(
         if bundle_sha256 in state["pending_removals"] and not replay:
             raise ValueError("release removal is already pending")
         if not replay:
+            files = sorted(service_bundle_files(root / "releases" / bundle_sha256, bundle_sha256))
             _append(
                 root,
                 marker,
@@ -615,12 +651,17 @@ def remove_release(
                 "RemovalRequested",
                 operation_id,
                 request_sha256,
-                {"bundle_sha256": bundle_sha256},
+                {"bundle_sha256": bundle_sha256, "files": files},
             )
             if fail_after == "intent":
                 raise RuntimeError("injected failure after removal intent")
             state = _state(root, marker)
-        _delete_release(root / "releases" / bundle_sha256)
+        else:
+            files = _removal_files(
+                root / "releases" / bundle_sha256,
+                state["pending_removals"][bundle_sha256],
+            )
+        _delete_release(root / "releases" / bundle_sha256, files)
         if fail_after == "delete":
             raise RuntimeError("injected failure after release deletion")
         _append(
@@ -651,6 +692,7 @@ def recover_install_root(root: Path):
             state = _state(root, marker, verify_releases=False)
         for bundle_sha256 in list(state["pending_removals"]):
             data = state["pending_removals"][bundle_sha256]
+            files = _removal_files(root / "releases" / bundle_sha256, data)
             _complete_removal(
                 root,
                 marker,
@@ -658,6 +700,7 @@ def recover_install_root(root: Path):
                 bundle_sha256,
                 data["_operation_id"],
                 data["_request_sha256"],
+                files,
             )
             state = _state(root, marker, verify_releases=False)
         return _status(marker, _state(root, marker))

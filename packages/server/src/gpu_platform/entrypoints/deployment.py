@@ -309,6 +309,16 @@ def verify_service_bundle(directory: Path, expected_sha256: str):
     directory = _safe_path(directory)
     if re.fullmatch(r"[0-9a-f]{64}", expected_sha256) is None:
         raise ValueError("expected bundle SHA-256 required")
+    try:
+        contract = json.loads(_bundle_bytes(directory / "bundle.json")).get("contract")
+    except (json.JSONDecodeError, AttributeError):
+        raise ValueError("invalid service bundle manifest") from None
+    if contract == "gpu-platform-systemd-bundle/v2":
+        from gpu_platform.entrypoints.deployment_accounts import (
+            verify_isolated_service_bundle,
+        )
+
+        return verify_isolated_service_bundle(directory, expected_sha256)
     info = directory.lstat()
     if (
         not stat.S_ISDIR(info.st_mode)
@@ -350,12 +360,23 @@ def verify_service_bundle(directory: Path, expected_sha256: str):
     }
 
 
+def service_bundle_files(directory: Path, expected_sha256: str):
+    verify_service_bundle(directory, expected_sha256)
+    value = json.loads(_bundle_bytes(Path(directory) / "bundle.json"))
+    if value["contract"] == BUNDLE_CONTRACT:
+        return set(SERVICE_COMMANDS) | {"bundle.json"}
+    from gpu_platform.entrypoints.deployment_accounts import isolated_bundle_files
+
+    return isolated_bundle_files(directory, expected_sha256)
+
+
 def remove_service_bundle(directory: Path, expected_sha256: str):
     result = verify_service_bundle(directory, expected_sha256)
-    for name in sorted(set(SERVICE_COMMANDS) | {"bundle.json"}):
+    files = service_bundle_files(directory, expected_sha256)
+    for name in sorted(files):
         (directory / name).unlink()
     directory.rmdir()
-    return {**result, "removed_files": len(SERVICE_COMMANDS) + 1, "data_removed": False}
+    return {**result, "removed_files": len(files), "data_removed": False}
 
 
 def main():
@@ -375,6 +396,15 @@ def main():
     bundle.add_argument("--bin-dir", type=Path, required=True)
     bundle.add_argument("--output", type=Path, required=True)
     bundle.add_argument("--service-user", required=True)
+    account_plan = subparsers.add_parser("service-account-plan")
+    account_plan.add_argument("--config", type=Path, required=True)
+    account_plan.add_argument("--bin-dir", type=Path, required=True)
+    account_plan.add_argument("--accounts", type=Path, required=True)
+    isolated_bundle = subparsers.add_parser("isolated-service-bundle")
+    isolated_bundle.add_argument("--config", type=Path, required=True)
+    isolated_bundle.add_argument("--bin-dir", type=Path, required=True)
+    isolated_bundle.add_argument("--output", type=Path, required=True)
+    isolated_bundle.add_argument("--accounts", type=Path, required=True)
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -418,6 +448,21 @@ def main():
             result = process_preflight(args.config, args.process)
         elif args.command == "service-bundle":
             result = service_bundle(args.config, args.bin_dir, args.output, args.service_user)
+        elif args.command in {"service-account-plan", "isolated-service-bundle"}:
+            from gpu_platform.entrypoints.deployment_accounts import (
+                isolated_service_bundle,
+                service_account_plan,
+            )
+
+            if args.command == "service-account-plan":
+                result = service_account_plan(args.config, args.bin_dir, args.accounts)
+            else:
+                result = isolated_service_bundle(
+                    args.config,
+                    args.bin_dir,
+                    args.output,
+                    args.accounts,
+                )
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

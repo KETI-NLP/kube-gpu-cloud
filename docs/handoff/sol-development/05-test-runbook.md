@@ -115,10 +115,32 @@ active는 local receipt일 뿐 systemd apply/health가 아니다. 복구할 pend
 참조하는 config/release/executable을 보존한다. `remove-release`는 inactive exact release만 제거하며 user data나
 event history를 삭제하지 않는다.
 
+v0.102의 account bundle은 owner-private account JSON을 입력받지만 host account를 조회하거나 만들지 않는다.
+
+```json
+{"contract":"gpu-platform-service-accounts/v1","accounts":{"api":"gpu_platform_api","worker":"gpu_platform_worker","user-serving-worker":"gpu_platform_serving","serving-scope-worker":"gpu_platform_scope"}}
+```
+
+```bash
+gpu-platform-deploy service-account-plan --config /absolute/private/path/pilot.json \
+  --bin-dir /absolute/reviewed/venv/bin --accounts /absolute/private/path/accounts.json
+gpu-platform-deploy isolated-service-bundle --config /absolute/private/path/pilot.json \
+  --bin-dir /absolute/reviewed/venv/bin --accounts /absolute/private/path/accounts.json \
+  --output /new/private/account-bundle
+gpu-platform-deploy verify-service-bundle --directory /new/private/account-bundle \
+  --bundle-sha256 OPERATOR_RECORDED_SHA256
+```
+
+plan/bundle의 `accounts_resolved=false`가 정상이다. 실제 적용 전에 source manifest와 generated projection을 검토하고
+exact account UID/GID와 `/etc/credstore` materialize/owner/mode를 별도 승인된 절차로 확인한다. source secret을
+제자리 변경하면 검증/rollback이 실패하므로 세대별 불변 경로를 사용한다. `observation_archive`가 구성된 v2 plan은
+공유 account/storage/backup 책임이 확정될 때까지 거부한다.
+
 직접 회귀는 다음과 같다.
 
 ```bash
-.venv/bin/pytest -q tests/test_pilot_install_store.py tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
+.venv/bin/pytest -q tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py \
+  tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
 ```
 
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀

@@ -139,6 +139,12 @@ event/release를 임의 편집하거나 active SHA를 SQL/파일 덮어쓰기로
 systemd process 상태가 아니라 local receipt이므로 별도 승인된 service-manager reconcile과 health 확인이 필요하다.
 active release는 제거하지 않으며 이전 release가 참조하는 config/executable drift가 있으면 rollback을 수용하지 않는다.
 
+v0.102 account bundle도 source config/executable뿐 아니라 외부 DSN/key/token의 세대별 path/hash를 요구한다.
+`accounts_resolved=false` artifact를 실제 account/credstore 설치 완료로 해석하지 않는다. 승인된 host apply 전에는
+계정을 생성·변경하거나 `/etc/credstore`, `/etc/systemd`에 복사하지 않는다. 적용 뒤에는 각 process user가 자기
+credential로만 preflight/start되고 다른 unit credential을 읽지 못하는지 확인한다. observation archive가 있으면
+공유 storage owner·retention·backup/restore 책임이 확정되기 전 v2 우회 생성이나 archive 삭제를 하지 않는다.
+
 CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
 다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
 

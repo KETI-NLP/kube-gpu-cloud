@@ -1,3 +1,33 @@
+# v0.102 현재 상태 — process별 service-account·credential bundle
+
+2026-09-21 KST, 기반 `1a0cf22`, branch main, schema057. [격리 bundle 계약](pilot-service-account-bundle.md) →
+[검증 JSON](../evidence/pilot-service-account-bundle-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 네 번째 독립 로컬 묶음을 구현했다.** 네 runtime process의 canonical service user를 서로 다르게
+고정하고, systemd `LoadCredential` ID와 process별 pilot config/adapter projection을 생성하는 bundle v2를 추가했다.
+raw DSN/key/token은 bundle/unit/CLI output에 넣지 않고 source path+hash는 owner-private source manifest에서만
+검증한다. 동일 source가 필요한 두 process도 별도 credential ID를 사용한다. v1 verifier 호환을 유지하며 v0.101
+install root가 manifest의 동적 exact file set을 설치·복구·inactive remove하도록 확장했다. v0.101에서 삭제 의도만
+기록된 채 중단된 v1 release도 새 `files` 필드 없이 복구한다.
+
+신규 **10개**, install-root와 합친 직접 **20개**, pilot deployment/bootstrap까지 합친 관련 **59개**가 최종
+통과했다. 네 계정/credential projection, private output, source/unit/config drift, 잘못된 account, 8동시 생성1회,
+systemd 정적 검증, 구형 v1 삭제 의도와 v2 부분-copy/delete 재시작을 확인했다. 전체 **3,891개는 수집만** 했다.
+Ruff/format615파일, mypy381제품 소스, compileall/OpenAPI/268요구/원본11hash와 7wheel/449source-data를 확인했다.
+기존35DB는 모두 정지(status3), 동결45·SQL001..057·`uv.lock`을 보존했다.
+
+**계정과 credstore의 실제 host 적용은 아직 아니다.** 모든 결과는 `accounts_resolved=false`이고 계정 조회/생성,
+`/etc/credstore` materialize, unit 설치·daemon reload/enable/start/health는0이다. 공유 observation archive의 account/
+storage/backup 계약은 확정되지 않아 v2 bundle 생성을 거부하며 데이터를 변경하지 않는다. 다음 P2-D1 gate는 승인된
+host에서 exact UID/GID·credential materialize·process간 접근 부정·service health/rollback과 journal/backup 책임을
+실측하는 것이다. 외부 입력이 없으면 P3-D0 지원 규모/시험 예산 확정을 진행한다. P1의 독립 allocation/fence/release와
+Unknown quota/Credit/호출 slot 경계는 그대로다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.101 현재 상태 — pilot 내구 install root
 
 2026-09-21 KST, 기반 `b95893d`, branch main, schema057. [install-root 계약](pilot-install-root.md) →

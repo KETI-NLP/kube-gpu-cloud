@@ -17,7 +17,7 @@
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
-| P2-D1 설치/운영 프로세스 | local install receipt/CAS 부분 완료(v0.101) | R2/A1/A2와 실제 DB/TLS | process별 preflight·pinned bundle·내구 install/rollback/recovery; live service/backup은 후속 |
+| P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
 | P3-V2 upgrade/backup/restore | 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
@@ -339,6 +339,12 @@ owner-private exact root에 불변 설치하고 SHA hash-chain event, operation 
 rollback과 inactive-only remove를 구현했다. intent/copy/delete 중단 뒤 재시작 복구와 8동시 활성화 성공1회,
 변조/기존 경로/active remove 차단을 로컬 시험했다. active SHA는 systemd 상태가 아닌 선택 영수증이며 실제
 service account, daemon reload/enable/start/health/rollback, journal/backup과 live adapter 수용은 남는다.
+
+**v0.102 D1 account bundle 결과:** [process별 service-account·credential bundle 계약](../../design/pilot-service-account-bundle.md)에서
+네 runtime user와 systemd `LoadCredential` ID, process별 config/adapter projection을 bundle v2로 고정했다. raw secret은
+artifact/unit/CLI 응답에 복사하지 않고 private source manifest의 path/hash로 검증한다. 기존 install root는 v1/v2 exact
+file set과 부분-copy/delete 재시작을 처리한다. 실제 account/UID/GID와 `/etc/credstore` materialize, daemon/service health,
+공유 observation archive ownership/backup은 미수용이며 모든 결과는 `accounts_resolved=false`다.
 
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 
