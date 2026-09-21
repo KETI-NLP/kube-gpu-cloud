@@ -17,7 +17,7 @@
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
-| P2-D1 설치/운영 프로세스 | core 부분 완료(v0.99) | R2/A1/A2와 실제 DB/TLS | strict pilot config·release/process/DB role/migrate/bootstrap/check; service/backup/live는 후속 |
+| P2-D1 설치/운영 프로세스 | local bundle 부분 완료(v0.100) | R2/A1/A2와 실제 DB/TLS | process별 preflight·pinned systemd bundle·검증 제거; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
 | P3-V2 upgrade/backup/restore | 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
@@ -326,6 +326,13 @@ DB-owner credential을 쓸 수 있다. pilot worker는 unbound 실행을 fake ru
 새 `/tmp` PostgreSQL SCRAM으로 `migrate→bootstrap→check`를 검증했지만 이는 운영 DB나 실제 service/cluster
 설치가 아니다. process별 DB 권한 세분화, service/image 배치, 전체 private adapter preflight, log/backup,
 restart/rollback/uninstall과 실제 DB/controller 대조가 남아 있어 D1 전체 완료로 표시하지 않는다.
+
+**v0.100 D1 service bundle 결과:** [private adapter·service bundle 계약](../../design/pilot-service-bundle.md)에서
+runtime process가 자기 DSN 하나와 필요한 adapter만 읽도록 분리했다. catalog/scope/access 계열 private file을 실제
+사전검증하고, config/release/executable/unit hash를 고정한 systemd staging bundle4개를 원자 생성·검증·제한 제거한다.
+생성 경합, 변조, 반복 preflight, systemd 정적 검증과 기존 API/worker 회귀를 로컬에서 통과했다. 실제 systemd
+daemon에는 적용하지 않았고 단일 OS service user, journal retention/disk-full, DB/archive backup, managed restore,
+gateway/access 운영 수용과 live cluster 대조가 남아 있어 P2-D1 전체 완료는 아니다.
 
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 

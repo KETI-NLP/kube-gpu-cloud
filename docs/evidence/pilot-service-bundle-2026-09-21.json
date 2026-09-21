@@ -1,0 +1,175 @@
+{
+  "version": "0.100",
+  "date": "2026-09-21",
+  "base_commit": "74c58d7",
+  "scope": "P2-D1 process-private adapter preflight and systemd staging bundle, partial",
+  "implementation": {
+    "schema": 57,
+    "new_migrations": 0,
+    "processes": [
+      "api",
+      "worker",
+      "user-serving-worker",
+      "serving-scope-worker"
+    ],
+    "runtime_database_credentials_read_per_process": 1,
+    "common_worker_private_adapters": [],
+    "catalog_processes": [
+      "api",
+      "user-serving-worker"
+    ],
+    "scope_provisioner_processes": [
+      "serving-scope-worker"
+    ],
+    "administrative_all_role_readers": [
+      "migrate",
+      "check"
+    ],
+    "private_adapter_checks": [
+      "owner-private regular JSON without symlink or hardlink",
+      "fixed HTTPS origin and canonical cluster UID",
+      "pinned CA SHA-256 and bounded owner-private token or key",
+      "adapter-specific contract and reader/log identity separation"
+    ],
+    "bundle_contract": "gpu-platform-systemd-bundle/v1",
+    "bundle_units": 4,
+    "bundle_files": 5,
+    "bundle_mutation": "new staging directory only; no overwrite",
+    "bundle_verification": "operator-recorded manifest SHA-256, exact files, unit/executable/config/release hashes",
+    "uninstall_scope": "verified staging units and manifest only; no data removal",
+    "service_manager_contact": 0,
+    "host_install_contact": 0
+  },
+  "tests": {
+    "new_cases": 5,
+    "pilot_file_cases": 26,
+    "direct_selection_cases": 39,
+    "initial_direct_run": {
+      "passed": 35,
+      "failed": 4,
+      "elapsed_seconds": 44.78,
+      "cause": "the internal normalized Path for a private adapter was incorrectly passed back through the public strict-string path validator",
+      "correction": "private JSON accepts an already normalized absolute Path internally while public deployment fields remain strict absolute strings",
+      "junit": ".local/pilot-service-bundle-v0100-first.xml"
+    },
+    "corrected_direct_run": {
+      "passed": 39,
+      "failed": 0,
+      "elapsed_seconds": 49.05,
+      "junit": ".local/pilot-service-bundle-v0100-final.xml"
+    },
+    "expanded_related_run": {
+      "passed": 300,
+      "failed": 0,
+      "elapsed_seconds": 683.89,
+      "junit": ".local/pilot-service-bundle-v0100-related.xml"
+    },
+    "final_affected_reruns": [
+      {
+        "passed": 2,
+        "failed": 0,
+        "selection": "release manifest/plan and process preflight/systemd bundle cases"
+      },
+      {
+        "passed": 2,
+        "failed": 0,
+        "selection": "process DB isolation and cross-adapter identity validation cases"
+      },
+      {
+        "passed": 1,
+        "failed": 0,
+        "selection": "final private access/cluster/reader/log cross-identity and service bundle case"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3871,
+    "full_suite_executed": false,
+    "expanded_files": [
+      "tests/test_pilot_deployment.py",
+      "tests/test_operating_bootstrap.py",
+      "tests/test_cli_http.py",
+      "tests/test_oidc_identity.py",
+      "tests/test_reader_providers.py",
+      "tests/test_kubernetes_gateway.py",
+      "tests/test_cluster_sessions.py",
+      "tests/test_serving_catalog.py",
+      "tests/test_serving_scope_provisioning.py",
+      "tests/test_observation_archive.py",
+      "tests/test_user_serving.py"
+    ],
+    "coverage_notes": [
+      "runtime process reads its one DB credential; API succeeds while an unrelated worker DSN is unreadable and administrative check fails",
+      "catalog and scope private JSON, token mode, CA digest and contract failures close before network contact",
+      "process preflight is deterministic, secret-free and reports zero DB and cluster contact",
+      "eight concurrent bundle renderers produce exactly one immutable staging bundle",
+      "systemd-analyze verifies all four generated units",
+      "unit tamper blocks verify and removal; exact verified removal preserves adjacent user sentinel",
+      "bounded restart and restart burst, no secret Environment entries and service hardening are present",
+      "fresh temporary TLS/SCRAM PostgreSQL migrate then existing A1 bootstrap then five-role check remains accepted",
+      "existing local API/worker, OIDC, reader/log, gateway, cluster session, serving catalog, scope and user serving regressions pass"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 611,
+    "mypy_product_files": 379,
+    "compileall": "passed",
+    "openapi": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "systemd_analyze": "four generated temporary units passed; no daemon reload or start"
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "temporary_postgresql_root": "/tmp/gputest-* and pytest temporary directories",
+    "actual_systemd_units_installed": 0,
+    "actual_services_started": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "P2-D1 remains partially complete",
+    "The four units use one OS service user; process memory reads are minimized but Unix-user file isolation is not accepted",
+    "Generated units were statically verified but not installed, enabled, started, restarted or rolled back by systemd",
+    "Journal retention and disk-full behavior remain an external operator policy",
+    "Database and observation archive backup ownership and P3-V2 restore gates remain unaccepted",
+    "Pilot gateway/access adapter live operation, managed DB and controller/RBAC/CNI versions were not accepted",
+    "No allocation, fence, release, Unknown quota, Credit hold or invocation slot state was changed",
+    "The complete test suite was not executed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0100-final",
+    "count": 7,
+    "matched_source_data_files": 447,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "ef237fa6e29349cb1209d5cd34b64254d9ae57d42fed6a2d64e98e7f634e481d",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "P2-D1 actual install root/service-account separation, gateway/access live preflight, journal/backup ownership and rollback observation; otherwise P3-D0 support envelope",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "71c6b2933cfc2f38f6399663a7c14ee8bdb395843652bfe3e05d3acc365e6ac3",
+    "packages/server/src/gpu_platform/entrypoints/deployment_config.py": "3fe89dce46fc164d4a2d66b2a442b7f9ac8ed2a604e6dd9c9af2f616ab2bbef5",
+    "packages/server/src/gpu_platform/entrypoints/main.py": "06830c2cbcc86b914a26bc3f78433c570b57d009f1f66dafbceddb4eb4e74afb",
+    "tests/test_pilot_deployment.py": "af18d224b15b5cfdac7dbb819945c431c5a7679fb718798a58fee806616e6b60",
+    "docs/design/pilot-service-bundle.md": "a31b57cdc3abcafaec66a4d5edb7faf384a086947fd09c19789952c027dbc6f7"
+  }
+}

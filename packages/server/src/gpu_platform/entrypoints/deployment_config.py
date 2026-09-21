@@ -9,6 +9,7 @@ import ssl
 import stat
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import UUID
 
 from psycopg.conninfo import conninfo_to_dict
@@ -145,6 +146,11 @@ def _pinned(path, digest, maximum):
     return raw
 
 
+def _private_json(path):
+    resolved = path if isinstance(path, Path) and path.is_absolute() else _absolute(path)
+    return _json(_private_bytes(resolved, MAX_CONFIG))
+
+
 def _release(value):
     _exact(
         value,
@@ -182,7 +188,7 @@ def _release(value):
     }
 
 
-def _database(value):
+def _database(value, selected):
     _exact(value, {"ca_file", "ca_sha256", "dsn_files"})
     ca_file = _absolute(value["ca_file"])
     _pinned(ca_file, _sha(value["ca_sha256"]), 1024 * 1024)
@@ -196,10 +202,15 @@ def _database(value):
     paths = {role: _absolute(files[role]) for role in PROCESS_ROLES}
     if len(set(paths.values())) != len(paths):
         raise ValueError("database credential files cannot be shared by process roles")
+    selected = set(selected)
+    if not selected or selected - set(PROCESS_ROLES):
+        raise ValueError("invalid database process selection")
     resolved: dict[str, str] = {}
     principals: set[str] = set()
     endpoints = set()
     for role, path in paths.items():
+        if role not in selected:
+            continue
         try:
             dsn = _private_bytes(path, 8192).decode().strip()
             parsed = conninfo_to_dict(dsn)
@@ -243,9 +254,132 @@ def _database(value):
             )
         )
         resolved[role] = dsn
-    if len(endpoints) != 1:
+    if len(selected) > 1 and len(endpoints) != 1:
         raise ValueError("all process credentials must name one exact database endpoint")
     return ca_file, paths, resolved
+
+
+def _transport(value, contract=None):
+    required = {"server", "ca_file", "ca_sha256", "token_file", "cluster_uid"}
+    if contract is not None:
+        required.add("contract")
+    _exact(value, required)
+    if contract is not None and value["contract"] != contract:
+        raise ValueError("unexpected private adapter contract")
+    parsed = urlsplit(value["server"])
+    if (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username
+        or parsed.password
+        or parsed.path not in {"", "/"}
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise ValueError("fixed HTTPS adapter origin required")
+    UUID(str(value["cluster_uid"]))
+    ca_file = _absolute(value["ca_file"])
+    _pinned(ca_file, _sha(value["ca_sha256"]), 1024 * 1024)
+    token_file = _absolute(value["token_file"])
+    token = _private_bytes(token_file, 16384).strip()
+    if not token or re.fullmatch(rb"[A-Za-z0-9._~\-]+", token) is None:
+        raise ValueError("bounded private adapter credential required")
+    return {
+        **value,
+        "ca_file": str(ca_file),
+        "token_file": str(token_file),
+        "cluster_uid": str(UUID(str(value["cluster_uid"]))),
+    }
+
+
+def _serving_catalog(path):
+    from gpu_platform.adapters.user_serving_catalog import UserServingCatalog
+
+    path = _absolute(path)
+    value = _private_json(path)
+    _exact(value, {"contract", "clusters"}, {"engines", "placements", "engine_trust"})
+    if value["contract"] != "user-serving-transports-v1" or not isinstance(value["clusters"], list):
+        raise ValueError("explicit private serving catalog required")
+    if not value["clusters"]:
+        raise ValueError("at least one serving cluster transport is required")
+    seen = set()
+    for transport in value["clusters"]:
+        _exact(
+            transport,
+            {"cluster_uid", "server", "ca_file", "ca_sha256", "token_file"},
+        )
+        normalized = _transport(transport)
+        if normalized["cluster_uid"] in seen:
+            raise ValueError("ambiguous serving cluster transport")
+        seen.add(normalized["cluster_uid"])
+    trust = value.get("engine_trust", [])
+    if not isinstance(trust, list):
+        raise ValueError("invalid engine trust catalog")
+    for item in trust:
+        _exact(item, {"ca_sha256", "ca_file"})
+        _pinned(_absolute(item["ca_file"]), _sha(item["ca_sha256"]), 1024 * 1024)
+    catalog = UserServingCatalog.load(str(path))
+    catalog.close()
+    return str(path)
+
+
+def _scope_provisioner(path):
+    from gpu_platform.adapters.serving_scope_provisioner import (
+        KubernetesServingScopeProvisioner,
+    )
+
+    value = _transport(_private_json(path), "serving-scope-provisioner-v1")
+    provisioner = KubernetesServingScopeProvisioner.load(value)
+    provisioner.close()
+    return value
+
+
+def _private_adapter(path, kind):
+    from gpu_platform.adapters.access_signer import LocalAccessSigner
+    from gpu_platform.adapters.cluster_signer import LocalClusterSigner
+    from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+
+    value = _private_json(path)
+    if kind == "access_issuer":
+        LocalAccessSigner.load(value)
+    elif kind == "cluster_issuer":
+        LocalClusterSigner.load(value)
+    else:
+        provider = KubernetesObjectProvider(ProviderConfig.load(value))
+        if (kind == "log_provider") != (provider.config.contract == "restricted-log-v1"):
+            raise ValueError("reader and log provider contracts must remain distinct")
+    return value
+
+
+def _validate_api_adapters(values):
+    from gpu_platform.adapters.access_signer import LocalAccessSigner
+    from gpu_platform.adapters.cluster_signer import LocalClusterSigner
+    from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+    from gpu_platform.application.cluster_sessions import validate_cluster_signers
+
+    access = LocalAccessSigner.load(values["access_issuer"]) if "access_issuer" in values else None
+    cluster = (
+        LocalClusterSigner.load(values["cluster_issuer"]) if "cluster_issuer" in values else None
+    )
+    validate_cluster_signers(access, cluster)
+    reader = (
+        KubernetesObjectProvider(ProviderConfig.load(values["reader_provider"]))
+        if "reader_provider" in values
+        else None
+    )
+    log = (
+        KubernetesObjectProvider(ProviderConfig.load(values["log_provider"]))
+        if "log_provider" in values
+        else None
+    )
+    if log and (
+        not reader
+        or any(
+            log.descriptor()[key] == reader.descriptor()[key]
+            for key in ("id", "service_account_uid", "token_sha256")
+        )
+    ):
+        raise ValueError("independent dedicated log provider required")
 
 
 def _api_tls(value):
@@ -341,15 +475,6 @@ def load(path: Path, process: str):
         raise ValueError("pilot API and serving worker require the private serving catalog")
     if process in {"serving-scope-worker", "check"} and not value.get("serving_scope_provisioner"):
         raise ValueError("pilot scope worker requires its provisioner configuration")
-    release = _release(value["release"])
-    ca_file, dsn_files, dsns = _database(value["database"])
-    try:
-        cursor = _private_bytes(_absolute(value["cursor_secret_file"]), 4096).decode().strip()
-    except UnicodeDecodeError:
-        raise ValueError("invalid private cursor secret") from None
-    if len(cursor) < 32:
-        raise ValueError("owner-private cursor secret of at least 32 characters required")
-    api_tls = _api_tls(value["api_tls"])
     role = (
         "api"
         if process in {"openapi", "check"}
@@ -357,7 +482,42 @@ def load(path: Path, process: str):
         if process == "migrate"
         else process
     )
+    administrative = process in {"check", "migrate"}
+    selected_roles = PROCESS_ROLES if administrative else (role,)
+    release = _release(value["release"])
+    ca_file, dsn_files, dsns = _database(value["database"], selected_roles)
+    cursor = None
+    api_tls = None
+    if process in {"api", "openapi", "check"}:
+        try:
+            cursor = _private_bytes(_absolute(value["cursor_secret_file"]), 4096).decode().strip()
+        except UnicodeDecodeError:
+            raise ValueError("invalid private cursor secret") from None
+        if len(cursor) < 32:
+            raise ValueError("owner-private cursor secret of at least 32 characters required")
+        api_tls = _api_tls(value["api_tls"])
+    adapters = {}
+    if process in {"api", "check"}:
+        for kind in ("access_issuer", "reader_provider", "log_provider", "cluster_issuer"):
+            if value.get(kind):
+                adapters[kind] = _private_adapter(value[kind], kind)
+        _validate_api_adapters(adapters)
+    if process in {"api", "openapi", "user-serving-worker", "check"}:
+        adapters["user_serving_catalog"] = _serving_catalog(value["user_serving_catalog"])
+    if process in {"serving-scope-worker", "check"}:
+        adapters["serving_scope_provisioner"] = _scope_provisioner(
+            value["serving_scope_provisioner"]
+        )
     result = {key: item for key, item in value.items() if key not in {"database", "release"}}
+    for kind in (
+        "access_issuer",
+        "reader_provider",
+        "log_provider",
+        "cluster_issuer",
+        "user_serving_catalog",
+        "serving_scope_provisioner",
+    ):
+        result.pop(kind, None)
     result.update(
         {
             "database_url": dsns[role],
@@ -367,9 +527,12 @@ def load(path: Path, process: str):
             "database_principals": {
                 key: conninfo_to_dict(item)["user"] for key, item in dsns.items()
             },
-            "cursor_secret": cursor,
-            "api_tls": api_tls,
             "release": release,
+            **adapters,
         }
     )
+    if cursor is not None:
+        result["cursor_secret"] = cursor
+    if api_tls is not None:
+        result["api_tls"] = api_tls
     return result

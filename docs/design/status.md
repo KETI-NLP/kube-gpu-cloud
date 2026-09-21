@@ -1,3 +1,35 @@
+# v0.100 현재 상태 — pilot private adapter·service bundle
+
+2026-09-21 KST, 기반 `74c58d7`, branch main, schema057. [service bundle 계약](pilot-service-bundle.md) →
+[검증 JSON](../evidence/pilot-service-bundle-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 두 번째 독립 로컬 묶음을 구현했다.** pilot API/common worker/user-serving worker/scope worker는 이제
+각자 DB DSN 하나와 필요한 private adapter만 읽는다. catalog/scope/access 계열 adapter는 owner-private JSON,
+고정 HTTPS/cluster UID, CA hash와 private token/key를 실제 사전검증한다. 공통 worker가 API/catalog credential을
+조립하던 경로를 제거했다.
+
+`gpu-platform-deploy preflight|service-bundle|verify-service-bundle|remove-service-bundle`을 추가했다. exact 4-unit
+systemd bundle은 config/release/세 executable/unit hash, stop→migrate→bootstrap/check→start 순서와 data 비삭제
+uninstall 경계를 고정한다. 생성 경합은 한 번만 성공하고 pinned manifest가 변조되면 verify/remove 모두 거부한다.
+unit은 secret 환경변수 없이 process별 preflight, bounded restart, hardening과 journal sink를 선언한다.
+
+직접 **39개**, 확대 관련 **300개**가 최종 통과했다. 초기 직접 실행은 내부 `Path`를 strict string 입력으로 다시
+검사한 결함 때문에35통과/4실패였고 내부 path 정규화를 수정한 뒤 전부 통과했다. private adapter mode/hash/contract,
+다른 DSN 미열람, 8동시 bundle 생성, tamper/remove, `systemd-analyze verify`, migrate→A1 bootstrap→5role check와
+기존 API/OIDC/reader/gateway/scope/serving을 검증했다. 전체 **3,871개는 수집만** 했다. 정적/wheel/보존 결과는
+검증 JSON을 따른다.
+
+**실제 운영 service 설치 수용은 아직 아니다.** systemd daemon 변경/시작은0이며 unit 네 개는 현재 하나의 OS
+service user를 사용한다. journald retention/disk-full, DB/archive backup 책임, managed DB/restore, 별도 service
+account 격리, gateway/access adapter와 live controller/RBAC/CNI 대조가 남는다. P1 allocation authority·독립
+fence/release 및 Unknown quota/Credit/호출 slot 경계는 그대로다. 다음은 P2-D1의 실제 설치 root/service-account·
+log/backup 책임을 확정하거나, 외부 입력이 없으면 P3-D0의 첫 팀 지원 규모를 명시하는 단계다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.99 현재 상태 — pilot 배포 core
 
 2026-09-21 KST, 기반 `46fb289`, branch main, schema057. [설치 core 계약](pilot-deployment-core.md) →

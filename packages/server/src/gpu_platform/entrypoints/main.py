@@ -231,10 +231,12 @@ def main():
             )
         )
         return
-    db, app = build(config, enable_access_issuer=args.command == "api")
-    scope_runtime = None
-    try:
-        if args.command == "api":
+    if args.command in {"api", "openapi"}:
+        db, app = build(config, enable_access_issuer=args.command == "api")
+        try:
+            if args.command == "openapi":
+                print(json.dumps(app.openapi(), indent=2, sort_keys=True))
+                return
             tls = {}
             host, port = "127.0.0.1", args.port or 8000
             if config["profile"] == "pilot":
@@ -263,10 +265,22 @@ def main():
                 timeout_graceful_shutdown=5,
                 **tls,
             )
-        elif args.command == "user-serving-worker":
-            catalog = app.state.user_serving_catalog
-            if catalog is None:
+        except KeyboardInterrupt:
+            pass
+        finally:
+            if app.state.user_serving_catalog is not None:
+                app.state.user_serving_catalog.close()
+            db.close()
+        return
+
+    db = Database(config["database_url"], max_size=4)
+    catalog = None
+    scope_runtime = None
+    try:
+        if args.command == "user-serving-worker":
+            if not config.get("user_serving_catalog"):
                 raise ValueError("user_serving_catalog configuration required")
+            catalog = UserServingCatalog.load(config["user_serving_catalog"], uow=db.uow)
             runtime = RegisteredUserLwsRuntime(db.uow, catalog)
             serving_worker = RegisteredUserServingWorker(db.uow, runtime, authority=runtime)
             while True:
@@ -289,11 +303,7 @@ def main():
                     break
                 if not worked:
                     time.sleep(0.25)
-        elif args.command == "openapi":
-            print(json.dumps(app.openapi(), indent=2, sort_keys=True))
         else:
-            db.close()
-            db = Database(config["database_url"], max_size=4)
             fallback = (
                 DurableFakeRuntime(config["database_url"])
                 if config["profile"] == "local"
@@ -318,8 +328,8 @@ def main():
     finally:
         if scope_runtime is not None:
             scope_runtime.close()
-        if app.state.user_serving_catalog is not None:
-            app.state.user_serving_catalog.close()
+        if catalog is not None:
+            catalog.close()
         db.close()
 
 

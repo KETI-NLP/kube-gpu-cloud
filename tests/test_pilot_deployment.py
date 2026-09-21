@@ -1,8 +1,11 @@
 import hashlib
 import json
+import os
 import platform
+import pwd
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from ipaddress import ip_address
 from pathlib import Path
@@ -23,7 +26,14 @@ from gpu_platform.adapters.postgres.database import (
 )
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
-from gpu_platform.entrypoints.deployment import deployment_plan, wheel_manifest
+from gpu_platform.entrypoints.deployment import (
+    deployment_plan,
+    process_preflight,
+    remove_service_bundle,
+    service_bundle,
+    verify_service_bundle,
+    wheel_manifest,
+)
 from gpu_platform.entrypoints.deployment_config import PILOT_CONTRACT, PROCESS_ROLES, load
 from gpu_platform.entrypoints.main import RegisteredOnlyRuntime
 from gpu_platform.transport.api import create_app
@@ -100,6 +110,39 @@ def deployment(tmp_path):
     )
     manifest.chmod(0o644)
     cursor = private(tmp_path / "cursor.secret", "c" * 48)
+    cluster_uid = str(uuid4())
+    serving_token = private(tmp_path / "serving.token", "serving-token-value")
+    scope_token = private(tmp_path / "scope.token", "scope-token-value")
+    catalog = private(
+        tmp_path / "serving-catalog.json",
+        json.dumps(
+            {
+                "contract": "user-serving-transports-v1",
+                "clusters": [
+                    {
+                        "cluster_uid": cluster_uid,
+                        "server": "https://127.0.0.1:6443",
+                        "ca_file": str(ca),
+                        "ca_sha256": hashlib.sha256(ca.read_bytes()).hexdigest(),
+                        "token_file": str(serving_token),
+                    }
+                ],
+            }
+        ),
+    )
+    scope = private(
+        tmp_path / "scope-provisioner.json",
+        json.dumps(
+            {
+                "contract": "serving-scope-provisioner-v1",
+                "cluster_uid": cluster_uid,
+                "server": "https://127.0.0.1:6443",
+                "ca_file": str(ca),
+                "ca_sha256": hashlib.sha256(ca.read_bytes()).hexdigest(),
+                "token_file": str(scope_token),
+            }
+        ),
+    )
     dsn_files = {}
     for index, role in enumerate(PROCESS_ROLES):
         dsn_files[role] = str(
@@ -152,8 +195,8 @@ def deployment(tmp_path):
         },
         "runtime_mode": "registered-agents-only",
         "bootstrap_authority": "database-owner-offline-v1",
-        "user_serving_catalog": str(tmp_path / "serving-catalog.json"),
-        "serving_scope_provisioner": str(tmp_path / "scope-provisioner.json"),
+        "user_serving_catalog": str(catalog),
+        "serving_scope_provisioner": str(scope),
     }
     config = private(tmp_path / "pilot.json", json.dumps(value))
     return config, value
@@ -172,6 +215,13 @@ def test_private_pilot_configuration_resolves_distinct_process_credentials(tmp_p
         seen.add(result["database_principals"][role])
     assert len(seen) == 5
     assert value["database"]["dsn_files"] == load(config, "migration")["database_dsn_files"]
+
+    unrelated = Path(value["database"]["dsn_files"]["worker"])
+    unrelated.chmod(0)
+    assert load(config, "api")["database_role"] == "api"
+    with pytest.raises(ValueError):
+        load(config, "check")
+    unrelated.chmod(0o600)
 
 
 def test_release_manifest_and_offline_plan_are_deterministic_and_secret_free(tmp_path):
@@ -235,6 +285,10 @@ def test_release_manifest_and_offline_plan_are_deterministic_and_secret_free(tmp
         "wrong-python",
         "insecure-issuer",
         "missing-serving-config",
+        "catalog-token-mode",
+        "catalog-ca-drift",
+        "scope-token-mode",
+        "scope-contract",
     ],
 )
 def test_pilot_configuration_faults_fail_closed(tmp_path, fault):
@@ -271,8 +325,20 @@ def test_pilot_configuration_faults_fail_closed(tmp_path, fault):
         value["release"]["python_version"] = "3.12.0"
     elif fault == "insecure-issuer":
         value["oidc"]["issuer"] = "http://identity.example.test"
-    else:
+    elif fault == "missing-serving-config":
         value.pop("user_serving_catalog")
+    elif fault == "catalog-token-mode":
+        Path(tmp_path / "serving.token").chmod(0o644)
+    elif fault == "catalog-ca-drift":
+        catalog = json.loads(Path(value["user_serving_catalog"]).read_text())
+        catalog["clusters"][0]["ca_sha256"] = "0" * 64
+        Path(value["user_serving_catalog"]).write_text(json.dumps(catalog))
+    elif fault == "scope-token-mode":
+        Path(tmp_path / "scope.token").chmod(0o644)
+    else:
+        scope = json.loads(Path(value["serving_scope_provisioner"]).read_text())
+        scope["contract"] = "wrong"
+        Path(value["serving_scope_provisioner"]).write_text(json.dumps(scope))
     if fault in {
         "shared-file",
         "raw-secret",
@@ -282,8 +348,181 @@ def test_pilot_configuration_faults_fail_closed(tmp_path, fault):
     }:
         config.write_text(json.dumps(value))
         config.chmod(0o600)
+    process = (
+        "check"
+        if fault in {"shared-principal", "other-endpoint", "scope-token-mode", "scope-contract"}
+        else "api"
+    )
     with pytest.raises((ValueError, OSError)):
-        load(config, "api")
+        load(config, process)
+
+
+def test_process_preflight_and_systemd_bundle_are_pinned_and_removable(tmp_path):
+    config, value = deployment(tmp_path)
+    for process in ("api", "worker", "user-serving-worker", "serving-scope-worker"):
+        result = process_preflight(config, process)
+        assert result["process"] == process
+        assert result["database_credentials_read"] == 1
+        assert result["database_contacted"] is False
+        assert result["cluster_contacted"] is False
+        assert result == process_preflight(config, process)
+    assert process_preflight(config, "worker")["private_adapters"] == []
+    assert process_preflight(config, "user-serving-worker")["private_adapters"] == [
+        "user_serving_catalog"
+    ]
+    assert process_preflight(config, "serving-scope-worker")["private_adapters"] == [
+        "serving_scope_provisioner"
+    ]
+
+    catalog_value = json.loads(Path(value["user_serving_catalog"]).read_text())
+    cluster_uid = catalog_value["clusters"][0]["cluster_uid"]
+    access_key = private(tmp_path / "access.key", "a" * 32)
+    cluster_key = private(tmp_path / "cluster.key", "b" * 32)
+    value["access_issuer"] = str(
+        private(
+            tmp_path / "access.json",
+            json.dumps(
+                {"issuer_id": str(uuid4()), "epoch": str(uuid4()), "key_file": str(access_key)}
+            ),
+        )
+    )
+    value["cluster_issuer"] = str(
+        private(
+            tmp_path / "cluster.json",
+            json.dumps(
+                {
+                    "issuer_id": str(uuid4()),
+                    "epoch": str(uuid4()),
+                    "key_file": str(cluster_key),
+                }
+            ),
+        )
+    )
+    namespace = "gpu-platform-dev-p-service"
+
+    def provider(kind, token):
+        return {
+            "contract": kind,
+            "id": str(uuid4()),
+            "epoch": str(uuid4()),
+            "agent_id": str(uuid4()),
+            "source_id": str(uuid4()),
+            "cluster_uid": cluster_uid,
+            "namespace": namespace,
+            "namespace_uid": str(uuid4()),
+            "server": "https://127.0.0.1:6443",
+            "ca_sha256": value["database"]["ca_sha256"],
+            "service_account_uid": str(uuid4()),
+            "ca_file": value["database"]["ca_file"],
+            "token_file": str(token),
+        }
+
+    reader_token = private(tmp_path / "reader.token", "reader-token")
+    log_token = private(tmp_path / "log.token", "log-token")
+    reader_value = provider("restricted-watch-v2", reader_token)
+    log_value = provider("restricted-log-v1", log_token)
+    value["reader_provider"] = str(private(tmp_path / "reader.json", json.dumps(reader_value)))
+    value["log_provider"] = str(private(tmp_path / "log.json", json.dumps(log_value)))
+    config.write_text(json.dumps(value))
+    config.chmod(0o600)
+    api_preflight = process_preflight(config, "api")
+    assert api_preflight["private_adapters"] == [
+        "access_issuer",
+        "cluster_issuer",
+        "log_provider",
+        "reader_provider",
+        "user_serving_catalog",
+    ]
+    private(log_token, "reader-token")
+    with pytest.raises(ValueError, match="independent dedicated log provider"):
+        process_preflight(config, "api")
+    private(log_token, "log-token")
+
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "gpu_platform.entrypoints.deployment",
+            "preflight",
+            "--config",
+            str(config),
+            "--process",
+            "api",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "private-password" not in result.stdout + result.stderr
+    assert not any(path in result.stdout for path in value["database"]["dsn_files"].values())
+
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name in ("gpu-platform-server", "gpu-platform-deploy", "gpu-platform-bootstrap"):
+        executable = bin_dir / name
+        executable.write_text("#!/bin/sh\nexit 0\n")
+        executable.chmod(0o755)
+    output = tmp_path / "service-bundle"
+    rendered = service_bundle(
+        config,
+        bin_dir,
+        output,
+        pwd.getpwuid(os.geteuid()).pw_name,
+    )
+    digest = rendered["bundle_sha256"]
+    verified = verify_service_bundle(output, digest)
+    assert verified["units_verified"] == 4
+    assert rendered["logging"]["retention_owner"] == "external-operator-policy-not-accepted"
+    assert rendered["backup"]["restore_gate"] == "P3-V2-not-accepted"
+    assert rendered["lifecycle"]["uninstall"].startswith("remove only verified unit bundle")
+    for unit in rendered["units"]:
+        text = (output / unit).read_text()
+        assert "Restart=on-failure" in text
+        assert "NoNewPrivileges=true" in text
+        assert "Environment=" not in text
+    checked = subprocess.run(
+        ["systemd-analyze", "verify", *[str(output / name) for name in rendered["units"]]],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert checked.returncode == 0, checked.stderr
+
+    target = output / "gpu-platform-worker.service"
+    original = target.read_bytes()
+    target.write_bytes(original + b"# changed\n")
+    with pytest.raises(ValueError, match="unit changed"):
+        verify_service_bundle(output, digest)
+    with pytest.raises(ValueError):
+        remove_service_bundle(output, digest)
+    target.write_bytes(original)
+    sentinel = tmp_path / "user-data"
+    sentinel.write_text("preserve")
+    removed = remove_service_bundle(output, digest)
+    assert removed["removed_files"] == 5 and removed["data_removed"] is False
+    assert sentinel.read_text() == "preserve" and not output.exists()
+
+    race_output = tmp_path / "service-bundle-race"
+
+    def render_once(_):
+        try:
+            return service_bundle(
+                config,
+                bin_dir,
+                race_output,
+                pwd.getpwuid(os.geteuid()).pw_name,
+            )
+        except FileExistsError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        raced = list(executor.map(render_once, range(8)))
+    winners = [item for item in raced if item is not None]
+    assert len(winners) == 1
+    verify_service_bundle(race_output, winners[0]["bundle_sha256"])
+    remove_service_bundle(race_output, winners[0]["bundle_sha256"])
 
 
 def test_cli_deployment_error_redacts_database_credentials(tmp_path):

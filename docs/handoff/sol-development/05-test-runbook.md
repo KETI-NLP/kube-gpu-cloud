@@ -79,6 +79,24 @@ gpu-platform-server check --config /absolute/private/path/pilot.json
 이름/checksum의 정확한 집합만 검증한다. 시험의 TLS terminator→Unix-only PostgreSQL 구성은 운영 DB 수용 증거가
 아니다. 현재 pilot config는 별도 private-adapter 수용 전의 `gateway_tls` override를 거부한다.
 
+v0.100의 process/service staging 검증은 다음 순서다. output은 기존 경로를 덮어쓰지 않으며 실제 `/etc/systemd`에
+복사하거나 daemon을 reload/start하지 않는다.
+
+```bash
+gpu-platform-deploy preflight --config /absolute/private/path/pilot.json --process api
+gpu-platform-deploy preflight --config /absolute/private/path/pilot.json --process worker
+gpu-platform-deploy preflight --config /absolute/private/path/pilot.json --process user-serving-worker
+gpu-platform-deploy preflight --config /absolute/private/path/pilot.json --process serving-scope-worker
+gpu-platform-deploy service-bundle --config /absolute/private/path/pilot.json \
+  --bin-dir /absolute/reviewed/venv/bin --output /new/private/staging/path --service-user gpu-platform
+gpu-platform-deploy verify-service-bundle --directory /new/private/staging/path \
+  --bundle-sha256 OPERATOR_RECORDED_SHA256
+```
+
+`remove-service-bundle`도 같은 SHA가 일치할 때 staging의 exact unit4+manifest만 제거한다. DB/archive/user storage
+uninstall이 아니며 변조나 추가 파일이 있으면 거부한다. 생성 unit은 `systemd-analyze verify`까지의 로컬 증거이고
+실제 service install/restart/rollback 증거가 아니다.
+
 직접 회귀는 다음과 같다.
 
 ```bash

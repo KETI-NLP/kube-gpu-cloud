@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.100: **[pilot private-adapter·service bundle](pilot-service-bundle.md)을 구현했다.** process별 private 입력을
+최소화하고 pinned systemd staging bundle의 생성/검증/제한 제거를 연결했다. 실제 host apply와 backup은 미수용이다.
+
+| v0.100 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| process credential 최소화 | runtime당 DSN1개, 필요한 catalog/provisioner만 load | 다른 DSN mode000에서도 API preflight 성공, administrative check는 실패 |
+| private adapter preflight | private JSON·fixed HTTPS/UID·CA hash·bounded token/key | mode/hash/contract/symlink·placeholder path 거부, DB/cluster contact0 |
+| 설치 artifact | pinned config/release/executable과 exact systemd unit4 | 8동시 생성1회, systemd-analyze, 추가/변조/실행파일 drift 거부 |
+| restart/rollback/uninstall | bounded restart, 명시 stop/migrate/check/start 순서, verified bundle-only remove | 반복 preflight, tamper remove 거부, data/sentinel 보존 |
+| log/backup 경계 | journal sink, 외부 retention/backup 미수용 표기 | secret Environment0; 실제 retention/disk-full/restore 통과로 오표시0 |
+
+아래는 이전 단계 기록이다.
+
 v0.99: **[pilot 배포 core](pilot-deployment-core.md)를 부분 구현했다.** local fixture와 strict pilot profile을
 분리하고 immutable release/process별 DB credential/명시 migration·bootstrap·schema check/readiness를 연결했다.
 실제 service manager·managed DB/backup·live cluster 설치는 P2-D1 후속이다.

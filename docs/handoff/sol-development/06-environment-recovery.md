@@ -128,6 +128,12 @@ migration이나 local seed를 실행하게 만들지 않는다. 호환되지 않
 hold·사용자 PVC/모델 삭제나 반환 승인이 아니다. 현재 test TLS terminator 절차를 운영 managed DB 복구 절차로
 재사용하지 않는다.
 
+v0.100 systemd bundle은 운영자가 기록한 bundle SHA-256 없이 신뢰하거나 제거하지 않는다. unit/executable/config가
+drift하면 새 process를 시작하거나 `remove-service-bundle`로 흔적을 숨기지 말고 새 staging bundle을 검토한다.
+staging 제거는 daemon disable/stop이나 `/etc/systemd` 설치 제거가 아니며 DB, observation archive, 원장, Unknown
+hold, 사용자 PVC/모델을 삭제하지 않는다. journal retention·disk-full과 backup/restore 책임이 확정되지 않은 환경은
+그 항목을 수용 완료로 올리지 않는다.
+
 CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
 다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
 
