@@ -20,7 +20,7 @@
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | 격리 bundle 부분 완료(v0.104), 실제 drill 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -383,6 +383,12 @@ observer raw/head/receipt, checkpoint lineage.
 대조하기 전 새 실행/자격 발급을 막는다. restore 전 활성 토큰/lease·이미 발행된 Create/invoke가 부활하지 않아야 한다.
 DB만 backup하면 충분한지, 별도 journal/보관 raw/CA·서명 키/외부 epoch가 필요한지 목록화한다.
 원장과 balance를 재계산해 일치하는지 확인하고, 불명확한 실행은 Unknown으로 남긴다.
+
+v0.104의 [복구 격리 계약](../../design/restore-quarantine-contract.md)은 schema057 DB dump와 여섯 외부 artifact,
+여덟 backup/current anchor를 hash로 고정하고 rollback/더 최신 외부 상태/동일세대 충돌을 구분한다. API read-only,
+worker dispatch-off, issuer issuance-off가 아니면 입력부터 거부한다. exact match도 process/credential/dispatch/Unknown
+release를 항상 막으므로 실제 활성화 권한은 아니다. 아직 populated graph, pg_dump/pg_restore, 구버전 migration,
+원장/balance 재계산과 token/lease/Create/invoke 비부활을 실행하지 않았으므로 V2는 완료가 아니다.
 
 ### RC: 첫 배포판 종료
 

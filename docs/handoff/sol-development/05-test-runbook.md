@@ -167,6 +167,30 @@ bundle은 evidence byte를 pin하지만 실제 GPU 의미나 운영 승인 서�
   tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py
 ```
 
+## 3C. P3-V2 restore quarantine
+
+실제 backup/restore 전에 [복구 격리 계약](../../design/restore-quarantine-contract.md)의 exact manifest를 만든다.
+덤프나 key bytes를 CLI/stdout/문서에 넣지 않고 owner-private 절대 경로와 SHA-256/byte 수만 사용한다.
+
+```bash
+gpu-platform-deploy restore-quarantine-plan --backup /absolute/private/path/backup.json \
+  --current /absolute/private/path/current.json
+gpu-platform-deploy restore-quarantine-bundle --backup /absolute/private/path/backup.json \
+  --current /absolute/private/path/current.json --output /new/private/restore-bundle
+gpu-platform-deploy verify-restore-quarantine-bundle --directory /new/private/restore-bundle \
+  --bundle-sha256 OPERATOR_RECORDED_SHA256
+gpu-platform-deploy restore-process-gate --directory /new/private/restore-bundle \
+  --bundle-sha256 OPERATOR_RECORDED_SHA256 --process worker
+```
+
+마지막 명령은 exact anchor match여도 실패해야 정상이다. 이 로컬 bundle을 정상 systemd 활성화나 restore 승인으로
+해석하지 않는다. 실제 drill은 새 `/tmp` PostgreSQL과 restore 전용 격리 process만 사용하며 기존35DB를 시작하지 않는다.
+
+```bash
+.venv/bin/pytest -q tests/test_restore_quarantine.py tests/test_pilot_release_acceptance.py \
+  tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py
+```
+
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash

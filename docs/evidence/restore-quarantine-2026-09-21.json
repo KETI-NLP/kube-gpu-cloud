@@ -1,0 +1,151 @@
+{
+  "version": "0.104",
+  "date": "2026-09-21",
+  "base_commit": "545634e",
+  "scope": "P3-V2 backup manifest, external monotonic anchor comparison and fail-closed restore quarantine; local artifact only; partial",
+  "implementation": {
+    "schema": 57,
+    "new_migrations": 0,
+    "backup_contract": "gpu-platform-backup-manifest/v1",
+    "current_state_contract": "gpu-platform-restore-current-state/v1",
+    "plan_contract": "gpu-platform-restore-quarantine-plan/v1",
+    "bundle_contract": "gpu-platform-restore-quarantine-bundle/v1",
+    "required_external_artifacts": 6,
+    "required_external_anchors": 8,
+    "pinned_inputs_per_complete_bundle": 17,
+    "database_dump_stream_hash_max_bytes": 1099511627776,
+    "restore_quarantined": true,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "ledger_balance_recomputed": false,
+    "evidence_semantics_validated": false,
+    "support_accepted": false,
+    "database_restore_performed": false,
+    "database_contact": 0,
+    "cluster_contact": 0,
+    "host_or_service_changes": 0,
+    "accounting_or_user_data_mutations": 0
+  },
+  "tests": {
+    "new_cases": 18,
+    "new_only_run": {
+      "passed": 18,
+      "failed": 0,
+      "elapsed_seconds": 1.42,
+      "selection": [
+        "tests/test_restore_quarantine.py"
+      ]
+    },
+    "direct_run": {
+      "passed": 53,
+      "failed": 0,
+      "elapsed_seconds": 10.5,
+      "selection": [
+        "tests/test_restore_quarantine.py",
+        "tests/test_pilot_release_acceptance.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py"
+      ]
+    },
+    "expanded_related_run": {
+      "passed": 92,
+      "failed": 0,
+      "elapsed_seconds": 59.59,
+      "selection": [
+        "tests/test_restore_quarantine.py",
+        "tests/test_pilot_release_acceptance.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_operating_bootstrap.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "sandbox_attempt_not_counted_as_product_result": {
+      "passed_before_fixture_failure": 77,
+      "failed": 1,
+      "setup_errors": 14,
+      "reason": "sandbox denied the new temporary PostgreSQL Unix socket; the identical selection passed outside that sandbox"
+    },
+    "warnings": 2,
+    "total_collected_only": 3924,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "exact anchor match remains quarantined and never authorizes process start, credential issuance, execution dispatch or Unknown release",
+      "older, newer and same-generation-conflicting external anchors are classified separately",
+      "database-only manifests and missing immutable object, observation, revocation, invocation, policy/runtime or signing-key-reference artifacts are rejected",
+      "API read-only, worker dispatch-off and issuer issuance-off isolation is exact and mandatory",
+      "database dump, artifact, current anchor evidence, source manifest and normalized plan tamper fail closed",
+      "eight concurrent bundle writers produce exactly one complete owner-private bundle",
+      "process gate verifies the bundle and then deliberately denies every runtime process",
+      "CLI responses contain neither source paths nor private evidence content and never claim a restore occurred"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 619,
+    "mypy_product_files": 383,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_backup_created": 0,
+    "actual_database_restores": 0,
+    "actual_external_journals_or_keys_restored": 0,
+    "actual_restore_process_starts": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "P3-V2 remains incomplete because no populated production-like graph, pg_dump/pg_restore, old-to-current migration or restore drill was executed",
+    "Evidence hashes provide byte integrity only; this compiler does not authenticate reviewers or validate cluster, credential, revocation, runtime, allocation or ledger semantics",
+    "declared_anchor_match is not activation authority and newer external state must be reconciled rather than discarded or synthesized into an old database",
+    "No current cluster execution/owner UID/epoch/allocation comparison, ledger and balance recomputation, token or lease invalidation, or issued Create and invoke non-resurrection test was executed",
+    "The restore process gate is not wired into normal systemd units and there is intentionally no activation command",
+    "No allocation, fence, release, Unknown quota, Credit hold or invocation slot state was changed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0104-final",
+    "count": 7,
+    "matched_source_data_files": 451,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "7e5918bee4bc3a0773cb39f65fcfee1b92c8c8b4e413fc25c0cb64a50f7ff8cd",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Use a new /tmp PostgreSQL fixture to build the P3-V2 populated graph, perform current backup and restore, verify migration idempotency and immutable history, recompute the existing ledger and balances, and prove ambiguous state remains Unknown before designing any activation receipt",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "4a6c644e717f83d209b18cf48d3db6241c6e10c9b65d5bb592af155cf751a76e",
+    "packages/server/src/gpu_platform/entrypoints/restore_quarantine.py": "8aa98e0b1c88b9080037566d0fafc18bc3f789d931a5b6d32d9eca46b35e82d3",
+    "tests/test_restore_quarantine.py": "501d0394d4d5e3f67652286c785cddf8b0bc309d144c38c1baaad75795ebbc7c",
+    "docs/design/restore-quarantine-contract.md": "ad7d717007a1efdb0fbb80f7354d981392d9d83ad504a69933740c76b53ba83d"
+  }
+}

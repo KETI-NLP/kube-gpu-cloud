@@ -150,6 +150,12 @@ v0.103 acceptance bundle은 실제 cluster 조작 계획이 아니라 지원/시
 의미를 검토한 파일만 pin한다. `declared_ready_for_acceptance_run=true`도 실행 승인이나 support 수용이 아니며,
 실제 시험 직전에 node/장치/디스크/권한과 생성 자원·GPU-second·wall time·정리 책임을 다시 승인받는다.
 
+v0.104 restore bundle은 복구를 수행하지 않고 오히려 process 시작을 계속 거절한다. DB dump와 immutable object,
+observation archive, revocation/invocation journal, policy/runtime revision, signing-key reference 및 외부 current anchor를
+독립 보존한 뒤 exact hash로 대조한다. anchor exact match도 자동 활성화가 아니며 더 최신 external generation은 과거 DB에
+합성하거나 버리지 않는다. 새 `/tmp` fixture의 restore drill과 원장 재계산·현재 cluster/runtime 대조·운영 승인 receipt가
+없으면 API/worker/issuer를 정상 시작하거나 Unknown quota/Credit/호출 slot을 해제하지 않는다.
+
 CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
 다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
 

@@ -415,6 +415,22 @@ def main():
     verify_acceptance_parser = subparsers.add_parser("verify-acceptance-bundle")
     verify_acceptance_parser.add_argument("--directory", type=Path, required=True)
     verify_acceptance_parser.add_argument("--bundle-sha256", required=True)
+    restore_plan_parser = subparsers.add_parser("restore-quarantine-plan")
+    restore_plan_parser.add_argument("--backup", type=Path, required=True)
+    restore_plan_parser.add_argument("--current", type=Path, required=True)
+    restore_bundle_parser = subparsers.add_parser("restore-quarantine-bundle")
+    restore_bundle_parser.add_argument("--backup", type=Path, required=True)
+    restore_bundle_parser.add_argument("--current", type=Path, required=True)
+    restore_bundle_parser.add_argument("--output", type=Path, required=True)
+    verify_restore_parser = subparsers.add_parser("verify-restore-quarantine-bundle")
+    verify_restore_parser.add_argument("--directory", type=Path, required=True)
+    verify_restore_parser.add_argument("--bundle-sha256", required=True)
+    restore_gate_parser = subparsers.add_parser("restore-process-gate")
+    restore_gate_parser.add_argument("--directory", type=Path, required=True)
+    restore_gate_parser.add_argument("--bundle-sha256", required=True)
+    restore_gate_parser.add_argument(
+        "--process", choices=sorted(set(PROCESS_ROLES) - {"migration"}), required=True
+    )
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -490,6 +506,27 @@ def main():
                 result = acceptance_bundle(args.spec, args.gates, args.output)
             else:
                 result = verify_acceptance_bundle(args.directory, args.bundle_sha256)
+        elif args.command in {
+            "restore-quarantine-plan",
+            "restore-quarantine-bundle",
+            "verify-restore-quarantine-bundle",
+            "restore-process-gate",
+        }:
+            from gpu_platform.entrypoints.restore_quarantine import (
+                restore_process_gate,
+                restore_quarantine_bundle,
+                restore_quarantine_plan,
+                verify_restore_quarantine_bundle,
+            )
+
+            if args.command == "restore-quarantine-plan":
+                result = restore_quarantine_plan(args.backup, args.current)
+            elif args.command == "restore-quarantine-bundle":
+                result = restore_quarantine_bundle(args.backup, args.current, args.output)
+            elif args.command == "verify-restore-quarantine-bundle":
+                result = verify_restore_quarantine_bundle(args.directory, args.bundle_sha256)
+            else:
+                result = restore_process_gate(args.directory, args.bundle_sha256, args.process)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

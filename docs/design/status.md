@@ -1,3 +1,39 @@
+# v0.104 현재 상태 — DB·외부 고수위 복구 격리 bundle
+
+2026-09-21 KST, 기반 `545634e`, branch main, schema057. [복구 격리 계약](restore-quarantine-contract.md) →
+[검증 JSON](../evidence/restore-quarantine-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-V2의 첫 독립 로컬 격리 묶음을 구현했다.** schema057 DB dump/recovery point만이 아니라 immutable object,
+observation archive, revocation/invocation journal, policy/runtime revision, signing-key reference의 여섯 외부 artifact를
+필수 pin한다. backup/current의 access·cluster credential, dispatch, invocation, observation, revocation, runtime inventory,
+serving backend 여덟 generation/digest를 대조해 rollback·더 최신 외부 상태·동일세대 충돌을 분리한다. API read-only,
+worker dispatch-off, issuer issuance-off가 아니면 current 입력을 거부한다.
+
+exact anchor match도 `restore_quarantined=true`이며 process start·credential issuance·execution dispatch·Unknown release는
+항상 false다. process gate는 bundle을 재검증한 뒤 의도적으로 실패한다. DB dump는 최대1TiB stream hash하며 원문을
+메모리에 복사하지 않는다. owner-private exact file/pin 집합, O_EXCL/fsync, 원본 재파싱·plan 재계산과 CLI path/원문
+비노출을 유지했다. 새 회계기나 timeout/SQL 해제 경로는 추가하지 않았다.
+
+신규 **18개**, 이전 P3-D0/P2-D1 local artifact와 합친 직접 **53개**, pilot deployment/bootstrap까지 합친 관련
+**92개**가 최종 통과했다. rollback/전진/동일세대 충돌, DB-only manifest 거절, API/worker/issuer 격리, dump/artifact/
+current evidence/bundle 변조, 8동시 writer1회, exact match process 거절을 확인했다. sandbox 내부 첫 확대 실행은
+PostgreSQL socket 제한으로 77통과/1실패/14 setup error였고 제품 결과로 합산하지 않았다. 승인된 새 `/tmp` fixture로
+92개를 통과했다. 전체 **3,924개는 수집만** 했다. Ruff/format619파일, mypy383제품 소스, compileall/OpenAPI/
+268요구/원본11hash·proto와 7wheel/451source-data를 확인했다. 기존35DB는 모두 정지(status3), 동결45·
+SQL001..057·`uv.lock`을 보존했다.
+
+**이는 backup/restore 수용이 아니다.** synthetic 파일/generation을 대조했을 뿐 pg_dump/pg_restore, 구버전 migration,
+운영 유사 populated graph, 외부 journal/키 복원, current cluster 조회, 기존 ledger/balance 재계산, token/lease와 이미
+발행된 Create/invoke 비부활을 실행하지 않았다. systemd unit에도 아직 gate를 연결하지 않았고 활성화 command는 없다.
+이번 DB restore/cluster/host/service/GPU/Credit/quota/호출 slot 변경은0이다. 다음 독립 티켓은 새 `/tmp` PostgreSQL의
+populated graph backup/restore와 기존 원장 재계산·Unknown 보존 시험이다. 실제 process 재개는 P2-D1 live 설치와
+외부 anchor/운영 승인 receipt가 확보된 뒤 별도 진행한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.103 현재 상태 — 첫 팀 지원 범위·수용 시험 plan
 
 2026-09-21 KST, 기반 `8e2477b`, branch main, schema057. [지원/시험 계획 계약](pilot-release-acceptance-plan.md) →
