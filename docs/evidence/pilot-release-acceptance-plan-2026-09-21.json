@@ -1,0 +1,137 @@
+{
+  "version": "0.103",
+  "date": "2026-09-21",
+  "base_commit": "8e2477b",
+  "scope": "P3-D0 first-team support envelope and acceptance-run budget compiler; local artifact only; partial",
+  "implementation": {
+    "schema": 57,
+    "new_migrations": 0,
+    "support_spec_contract": "gpu-platform-pilot-support-spec/v1",
+    "gate_register_contract": "gpu-platform-pilot-gates/v1",
+    "plan_contract": "gpu-platform-pilot-acceptance-plan/v1",
+    "bundle_contract": "gpu-platform-pilot-acceptance-bundle/v1",
+    "environment_inputs": 11,
+    "prerequisite_gates": [
+      "P1-O3",
+      "P1-V1",
+      "P1-V2",
+      "P2-D1"
+    ],
+    "nullable_support_values": 39,
+    "fixed_fault_scenarios": 7,
+    "declared_readiness_only": true,
+    "support_accepted": false,
+    "evidence_semantics_validated": false,
+    "operator_support_spec_created": false,
+    "operator_gate_register_created": false,
+    "database_contact": 0,
+    "cluster_contact": 0,
+    "host_or_service_changes": 0,
+    "accounting_or_user_data_mutations": 0
+  },
+  "tests": {
+    "new_cases": 15,
+    "direct_run": {
+      "passed": 35,
+      "failed": 0,
+      "elapsed_seconds": 9.23,
+      "junit": ".local/pilot-release-acceptance-v0103-direct.xml",
+      "selection": [
+        "tests/test_pilot_release_acceptance.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py"
+      ]
+    },
+    "expanded_related_run": {
+      "passed": 74,
+      "failed": 0,
+      "elapsed_seconds": 57.33,
+      "junit": ".local/pilot-release-acceptance-v0103-related.xml",
+      "selection": [
+        "tests/test_pilot_release_acceptance.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_operating_bootstrap.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "warnings": 2,
+    "total_collected_only": 3906,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "all unknown support, objective, retention, recovery, budget and ENV values remain explicit blockers without defaults",
+      "complete synthetic declarations compute exact normal, concurrency, seven-fault, upgrade, restore, GPU-second, wall-second and namespace minimums",
+      "two-node, first-release GPU/time, concurrent GPU capacity and queue constraints block unsupported declarations",
+      "insufficient test budgets report their exact minimum and are never silently reduced",
+      "blocked gates cannot claim evidence and resolved or accepted inputs require pinned source bytes",
+      "source, normalized plan, bundle file and pin-set drift fail closed",
+      "eight concurrent bundle writers produce exactly one complete owner-private bundle",
+      "CLI responses contain neither evidence content nor input paths",
+      "declared readiness never changes support_accepted or evidence_semantics_validated from false"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 617,
+    "mypy_product_files": 382,
+    "compileall": "passed",
+    "openapi": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_support_target_decisions": 0,
+    "actual_environment_decisions": 0,
+    "actual_prerequisite_gate_acceptances": 0,
+    "acceptance_runs": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "P3-D0 remains partially complete because no operator support target, ENV-01..11 decision set or accepted prerequisite gate register was supplied",
+    "Evidence file hashes provide byte integrity only; this compiler does not authenticate reviewers or validate GPU, allocation, fence, release, account or backup semantics",
+    "declared_ready_for_acceptance_run is not execution approval, support acceptance, RC status or a claim that current cluster resources exist",
+    "The first-release bounds constrain planning but do not prove GPU inference support or generalize beyond the accepted test matrix",
+    "No P3-V1 or P3-V2 acceptance run, full test suite, remote CI, host installation, backup or restore drill was executed",
+    "No allocation, fence, release, Unknown quota, Credit hold or invocation slot state was changed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0103-final",
+    "count": 7,
+    "matched_source_data_files": 450,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "b2fda4ed97169f0bc05dea68ade7d6dc785d2bf5a9bde8f90cae6b5f3d46e09b",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Obtain operator-owned support targets, ENV-01..11 decisions and authentic P1-O3/V1/V2 plus P2-D1 evidence before freezing an actual P3-D0 bundle; then scope approved P3-V1/V2 runs",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "23ce6304a9052827e59c242d406b0014b866dab97ccf75a7ce297b3133042503",
+    "packages/server/src/gpu_platform/entrypoints/release_acceptance.py": "9c356094397856b1a3a93bc254dc8f934e04e4a43b4128a0ce8b58dc0796090d",
+    "tests/test_pilot_release_acceptance.py": "58003211a173188c687ab82032e4b5b7a51c4b4c12dac2d448edd005ae4334d4",
+    "docs/design/pilot-release-acceptance-plan.md": "0c16b21d7debe13076b945d4c9084b90fb5aaf52741a59728ff29ec613b34c78"
+  }
+}

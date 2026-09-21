@@ -145,6 +145,11 @@ v0.102 account bundle도 source config/executable뿐 아니라 외부 DSN/key/to
 credential로만 preflight/start되고 다른 unit credential을 읽지 못하는지 확인한다. observation archive가 있으면
 공유 storage owner·retention·backup/restore 책임이 확정되기 전 v2 우회 생성이나 archive 삭제를 하지 않는다.
 
+v0.103 acceptance bundle은 실제 cluster 조작 계획이 아니라 지원/시험 입력의 불변 snapshot이다. 과거 environment
+문서나 synthetic fixture hash를 `resolved`/`accepted`로 복사하지 않는다. 현재 담당자가 ENV-01..11과 P1/P2 gate의
+의미를 검토한 파일만 pin한다. `declared_ready_for_acceptance_run=true`도 실행 승인이나 support 수용이 아니며,
+실제 시험 직전에 node/장치/디스크/권한과 생성 자원·GPU-second·wall time·정리 책임을 다시 승인받는다.
+
 CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
 다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
 

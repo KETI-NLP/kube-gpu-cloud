@@ -18,7 +18,7 @@
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
-| P3-D0 지원 규모/시간 결정 | 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
+| P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
 | P3-V2 upgrade/backup/restore | 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
@@ -355,6 +355,12 @@ file set과 부분-copy/delete 재시작을 처리한다. 실제 account/UID/GID
 미확정 값은 ENV 항목으로 기록하고 제공된 요구가 없으면 숫자를 사실처럼 만들지 않는다.
 제한 확장은 기존 timer 한 곳만 수정하는 일이 아니다. grant/agent deadline·source validity·spool/retention·
 report seq·DB backlog·credit overrun·drain·키/인증서 만료를 함께 검증한다.
+
+**v0.103 D0 compiler 결과:** [지원/수용 plan 계약](../../design/pilot-release-acceptance-plan.md)은 모든 target/SLO/
+retention/RPO/RTO/test budget을 양의 정수 또는 null로 받고 ENV-01..11과 P1-O3/V1/V2·P2-D1 evidence를 pin한다.
+첫 release compiler 상한·용량과 최소 정상/동시/장애/upgrade/restore 예산을 계산하되 null을 채우거나 evidence 내용을 실제
+수용하지 않는다. `declared_ready_for_acceptance_run`과 `support_accepted=false`를 분리한다. 운영자의 실제 수치·ENV
+결정과 선행 gate가 없으므로 D0 완료가 아니라 입력/검증 경로의 부분 구현이다.
 
 ### V1: 한 설치에서 전체 사용자 여정
 

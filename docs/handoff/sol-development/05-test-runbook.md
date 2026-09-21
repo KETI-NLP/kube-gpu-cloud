@@ -143,6 +143,30 @@ exact account UID/GID와 `/etc/credstore` materialize/owner/mode를 별도 승�
   tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
 ```
 
+## 3B. P3-D0 support/acceptance plan
+
+실제 지원 수치와 ENV 결정은 운영자 입력이다. 예제나 과거 실측값을 운영 선언으로 복사하지 않는다. 계약의 전체
+필드는 [지원/수용 plan](../../design/pilot-release-acceptance-plan.md)을 따른다.
+
+```bash
+gpu-platform-deploy acceptance-plan --spec /absolute/private/path/support.json \
+  --gates /absolute/private/path/gates.json
+gpu-platform-deploy acceptance-bundle --spec /absolute/private/path/support.json \
+  --gates /absolute/private/path/gates.json --output /new/private/acceptance-bundle
+gpu-platform-deploy verify-acceptance-bundle --directory /new/private/acceptance-bundle \
+  --bundle-sha256 OPERATOR_RECORDED_SHA256
+```
+
+`null`/unresolved와 blocked gate가 있으면 blocker가 정상이다. 완전한 선언도
+`declared_ready_for_acceptance_run`일 뿐 `support_accepted=false`, `evidence_semantics_validated=false`다.
+bundle은 evidence byte를 pin하지만 실제 GPU 의미나 운영 승인 서명을 검증하지 않는다. 수용 시험 전 현재 cluster,
+승인 범위와 정확한 GPU-second/wall-second/namespace 예산을 다시 확인한다.
+
+```bash
+.venv/bin/pytest -q tests/test_pilot_release_acceptance.py \
+  tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py
+```
+
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash

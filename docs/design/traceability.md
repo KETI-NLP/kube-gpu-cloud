@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.103: **[첫 팀 지원 범위·수용 시험 plan](pilot-release-acceptance-plan.md)의 compiler를 구현했다.**
+미정 수치는 null/blocker로 보존하며 입력 evidence의 byte pin을 실제 의미 수용과 구분한다.
+
+| v0.103 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| 지원 범위 명시 | target/SLO/보존/RPO/RTO exact nullable contract | 누락/추가/bool/임의 기본값 거부, ENV-01..11 unresolved 보존 |
+| 시험 예산 | 정상·동시 group, 장애7종, upgrade/restore, GPU/wall/namespace 최소값 | 부족 예산별 blocker, 첫 release 두 node·시간·GPU/capacity 경계 |
+| 선행 증거 | P1-O3/V1/V2·P2-D1 및 ENV 파일 SHA pin | blocked에는 증거 금지, 변경/tamper/원본 binding 실패 |
+| 불변 계획 | owner-private exact bundle·재계산 verifier | 8동시 생성1회, CLI path/content 비노출 |
+| 오표시 방지 | declared readiness와 acceptance/semantic validity 분리 | `support_accepted=false`, `evidence_semantics_validated=false`, 외부 변경0 |
+
+아래는 이전 단계 기록이다.
+
 v0.102: **[process별 service-account·credential bundle](pilot-service-account-bundle.md)을 구현했다.** 단순
 `User=` 분리가 아니라 process별 config/adapter projection과 systemd credential ID를 묶고 v0.101 복구에 연결했다.
 

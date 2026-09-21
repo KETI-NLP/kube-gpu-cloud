@@ -1,3 +1,32 @@
+# v0.103 현재 상태 — 첫 팀 지원 범위·수용 시험 plan
+
+2026-09-21 KST, 기반 `8e2477b`, branch main, schema057. [지원/시험 계획 계약](pilot-release-acceptance-plan.md) →
+[검증 JSON](../evidence/pilot-release-acceptance-plan-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-D0의 독립 로컬 compiler를 구현했다.** support target·SLO·보존·RPO/RTO·시험 예산의 모든 수치를
+양의 정수 또는 명시적 `null`로 받고 ENV-01..11과 P1-O3/V1/V2·P2-D1 evidence path/hash를 exact contract로
+고정한다. 첫 release의 두 node·rank GPU1·training60초·serving870초 compiler 경계, 동시 GPU/queue 용량과 정상/동시/장애7종/
+upgrade/restore 최소 실행·GPU-second/wall-second/namespace 예산을 검사한다. 부족한 값이나 gate는 blocker이며
+자동 기본값이나 임의 지원 수치로 채우지 않는다.
+
+신규 **15개**, 이전 P2-D1과 합친 직접 **35개**, pilot deployment/bootstrap까지 합친 관련 **74개**가 최종
+통과했다. unresolved 보존, exact 최소 예산, 첫 release 상한·용량·예산 부족, schema/hash/tamper, 원본 pin,
+8동시 bundle writer1회와 CLI 비노출을 확인했다. 전체 **3,906개는 수집만** 했다. Ruff/format617파일,
+mypy382제품 소스, compileall/OpenAPI/268요구/원본11hash와 7wheel/450source-data를 확인했다. 기존35DB는 모두
+정지(status3), 동결45·SQL001..057·`uv.lock`을 보존했다.
+
+**이는 지원 범위 수용이나 시험 승인이 아니다.** 출력은 완전한 synthetic 선언에서도
+`support_accepted=false`, `evidence_semantics_validated=false`이고 준비 값도
+`declared_ready_for_acceptance_run`이다. 실제 운영 support spec/gate register를 생성하지 않았으며 현재 P1 독립
+allocation/fence/release·GPU 추론, P2 host account/systemd/backup, ENV 결정이 남아 P3-D0은 부분 완료다.
+이번 DB/cluster/host/계정/서비스/GPU/Credit/quota/호출 slot 변경은0이다. 외부 결정이 확보되면 실제 선언을 검토해
+plan을 고정하고 승인된 P3-V1/V2 범위를 산출한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.102 현재 상태 — process별 service-account·credential bundle
 
 2026-09-21 KST, 기반 `1a0cf22`, branch main, schema057. [격리 bundle 계약](pilot-service-account-bundle.md) →

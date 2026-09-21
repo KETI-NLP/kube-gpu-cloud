@@ -405,6 +405,16 @@ def main():
     isolated_bundle.add_argument("--bin-dir", type=Path, required=True)
     isolated_bundle.add_argument("--output", type=Path, required=True)
     isolated_bundle.add_argument("--accounts", type=Path, required=True)
+    acceptance_plan_parser = subparsers.add_parser("acceptance-plan")
+    acceptance_plan_parser.add_argument("--spec", type=Path, required=True)
+    acceptance_plan_parser.add_argument("--gates", type=Path, required=True)
+    acceptance_bundle_parser = subparsers.add_parser("acceptance-bundle")
+    acceptance_bundle_parser.add_argument("--spec", type=Path, required=True)
+    acceptance_bundle_parser.add_argument("--gates", type=Path, required=True)
+    acceptance_bundle_parser.add_argument("--output", type=Path, required=True)
+    verify_acceptance_parser = subparsers.add_parser("verify-acceptance-bundle")
+    verify_acceptance_parser.add_argument("--directory", type=Path, required=True)
+    verify_acceptance_parser.add_argument("--bundle-sha256", required=True)
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -463,6 +473,23 @@ def main():
                     args.output,
                     args.accounts,
                 )
+        elif args.command in {
+            "acceptance-plan",
+            "acceptance-bundle",
+            "verify-acceptance-bundle",
+        }:
+            from gpu_platform.entrypoints.release_acceptance import (
+                acceptance_bundle,
+                acceptance_plan,
+                verify_acceptance_bundle,
+            )
+
+            if args.command == "acceptance-plan":
+                result = acceptance_plan(args.spec, args.gates)
+            elif args.command == "acceptance-bundle":
+                result = acceptance_bundle(args.spec, args.gates, args.output)
+            else:
+                result = verify_acceptance_bundle(args.directory, args.bundle_sha256)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

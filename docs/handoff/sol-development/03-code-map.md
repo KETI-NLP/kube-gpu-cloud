@@ -13,6 +13,7 @@
 | [server/entrypoints/deployment.py](../../../packages/server/src/gpu_platform/entrypoints/deployment.py) | 7-wheel/설치 plan·process preflight·pinned systemd bundle 생성/검증/제거 | `wheel_manifest`, `process_preflight`, `service_bundle`, `verify_service_bundle` |
 | [server/entrypoints/deployment_accounts.py](../../../packages/server/src/gpu_platform/entrypoints/deployment_accounts.py) | process별 service account·systemd credential/config projection bundle v2 | `service_account_plan`, `isolated_service_bundle`, `verify_isolated_service_bundle` |
 | [server/entrypoints/deployment_store.py](../../../packages/server/src/gpu_platform/entrypoints/deployment_store.py) | owner-private install root·불변 release/event hash-chain·CAS 활성화/rollback·중단 복구 | `initialize_install_root`, `install_release`, `activate_release`, `recover_install_root`, `remove_release` |
+| [server/entrypoints/release_acceptance.py](../../../packages/server/src/gpu_platform/entrypoints/release_acceptance.py) | P3-D0 nullable support/ENV/gate·최소 시험 예산 compiler와 pinned bundle | `acceptance_plan`, `acceptance_bundle`, `verify_acceptance_bundle` |
 | [server/entrypoints/operating_bootstrap.py](../../../packages/server/src/gpu_platform/entrypoints/operating_bootstrap.py) | 기존 A1 원자 bootstrap; local 또는 pilot migration credential 해석 | `main` |
 | [server/entrypoints/identity.py](../../../packages/server/src/gpu_platform/entrypoints/identity.py) | 기존 principal의 offline 외부 신원 연결; tenant bootstrap 자체는 아님 | `bind`, `main` |
 | [server/adapters/postgres/database.py](../../../packages/server/src/gpu_platform/adapters/postgres/database.py) | Database/PgUnitOfWork·migration checksum·pilot role grant/exact schema check | `Database`, `PgUnitOfWork`, `migrate`, `provision_pilot_roles`, `verify_schema` |
@@ -150,9 +151,11 @@ client의 실제 호출은 [Client](../../../packages/client/src/gpu_platform_cl
 [05의 시험 행렬](05-test-runbook.md)에서 현재 티켓과 직접 연결된 시험부터 선택한다.
 pilot 설치 core는 [test_pilot_deployment.py](../../../tests/test_pilot_deployment.py), 내구 install root는
 [test_pilot_install_store.py](../../../tests/test_pilot_install_store.py), account 격리는
-[test_pilot_service_accounts.py](../../../tests/test_pilot_service_accounts.py)를 본다. 계약과 한계는
+[test_pilot_service_accounts.py](../../../tests/test_pilot_service_accounts.py), P3-D0 compiler는
+[test_pilot_release_acceptance.py](../../../tests/test_pilot_release_acceptance.py)를 본다. 계약과 한계는
 [pilot-deployment-core.md](../../design/pilot-deployment-core.md), [pilot-service-bundle.md](../../design/pilot-service-bundle.md),
 [pilot-install-root.md](../../design/pilot-install-root.md), [pilot-service-account-bundle.md](../../design/pilot-service-account-bundle.md),
-최신 실측은 [pilot-service-account-bundle-2026-09-21.json](../../evidence/pilot-service-account-bundle-2026-09-21.json)을 먼저 본다.
+[pilot-release-acceptance-plan.md](../../design/pilot-release-acceptance-plan.md), 최신 실측은
+[pilot-release-acceptance-plan-2026-09-21.json](../../evidence/pilot-release-acceptance-plan-2026-09-21.json)을 먼저 본다.
 함수명/예외 code의 호출 지점은 `rg -n`으로 찾는다. 전체 repo grep 출력이나 모든 과거 status를 매번 모델 context에 넣지 않는다.
 테스트 fixture에 주입된 synthetic runtime, fake source, 하드코딩 true를 live adapter의 사실 판정 코드로 복사하지 않는다.
