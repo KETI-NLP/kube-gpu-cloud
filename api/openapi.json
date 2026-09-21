@@ -9223,24 +9223,6 @@
         "title": "ReportPage",
         "type": "object"
       },
-      "Reporting": {
-        "additionalProperties": false,
-        "properties": {
-          "required": {
-            "default": false,
-            "title": "Required",
-            "type": "boolean"
-          },
-          "schema_version": {
-            "const": "1",
-            "default": "1",
-            "title": "Schema Version",
-            "type": "string"
-          }
-        },
-        "title": "Reporting",
-        "type": "object"
-      },
       "ReservationView": {
         "properties": {
           "cpu": {
@@ -9311,53 +9293,6 @@
           "max_allocated_seconds"
         ],
         "title": "ResourceCeiling",
-        "type": "object"
-      },
-      "Resources": {
-        "additionalProperties": false,
-        "properties": {
-          "cpu_millicores_per_node": {
-            "default": 1000,
-            "maximum": 16000.0,
-            "minimum": 1.0,
-            "title": "Cpu Millicores Per Node",
-            "type": "integer"
-          },
-          "gpu_per_node": {
-            "default": 1,
-            "maximum": 2.0,
-            "minimum": 0.0,
-            "title": "Gpu Per Node",
-            "type": "integer"
-          },
-          "memory_bytes_per_node": {
-            "default": 1073741824,
-            "maximum": 68719476736.0,
-            "minimum": 1.0,
-            "title": "Memory Bytes Per Node",
-            "type": "integer"
-          },
-          "nodes": {
-            "default": 1,
-            "maximum": 2.0,
-            "minimum": 1.0,
-            "title": "Nodes",
-            "type": "integer"
-          },
-          "pool_id": {
-            "default": "33333333-3333-4333-8333-333333333333",
-            "format": "uuid",
-            "title": "Pool Id",
-            "type": "string"
-          },
-          "sharing": {
-            "const": "exclusive",
-            "default": "exclusive",
-            "title": "Sharing",
-            "type": "string"
-          }
-        },
-        "title": "Resources",
         "type": "object"
       },
       "Result": {
@@ -10049,7 +9984,10 @@
             "type": "integer"
           },
           "profile": {
-            "const": "qwen25-05b-lws-v1",
+            "enum": [
+              "qwen25-05b-lws-v1",
+              "user-lws-v1"
+            ],
             "title": "Profile",
             "type": "string"
           },
@@ -10322,6 +10260,49 @@
           "automatic_resend_allowed"
         ],
         "title": "ServingInvocationView",
+        "type": "object"
+      },
+      "ServingOptions": {
+        "additionalProperties": false,
+        "properties": {
+          "contract": {
+            "const": "user-serving-options-v1",
+            "default": "user-serving-options-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "port": {
+            "default": 8080,
+            "maximum": 65535.0,
+            "minimum": 1024.0,
+            "title": "Port",
+            "type": "integer"
+          },
+          "process_guard": {
+            "const": "python3-v1",
+            "default": "python3-v1",
+            "title": "Process Guard",
+            "type": "string"
+          },
+          "worker_argv": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 8192,
+                  "type": "string"
+                },
+                "maxItems": 256,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worker Argv"
+          }
+        },
+        "title": "ServingOptions",
         "type": "object"
       },
       "ServingPlanRequest": {
@@ -10736,10 +10717,10 @@
             "type": "string"
           },
           "reporting": {
-            "$ref": "#/components/schemas/Reporting"
+            "$ref": "#/components/schemas/gpu_platform__transport__schemas__Reporting"
           },
           "resources": {
-            "$ref": "#/components/schemas/Resources"
+            "$ref": "#/components/schemas/gpu_platform__transport__schemas__Resources"
           },
           "template": {
             "$ref": "#/components/schemas/Template"
@@ -11607,6 +11588,30 @@
         "title": "UserRevisionView",
         "type": "object"
       },
+      "UserServingDraft": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Name",
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/ServingOptions"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/WorkloadSpec"
+          }
+        },
+        "required": [
+          "name",
+          "spec"
+        ],
+        "title": "UserServingDraft",
+        "type": "object"
+      },
       "UserSubmissionPage": {
         "properties": {
           "items": {
@@ -12069,6 +12074,120 @@
         "title": "WorkloadPage",
         "type": "object"
       },
+      "WorkloadSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "adapter": {
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "title": "Adapter",
+            "type": "string"
+          },
+          "argv": {
+            "items": {
+              "maxLength": 8192,
+              "type": "string"
+            },
+            "maxItems": 256,
+            "minItems": 1,
+            "title": "Argv",
+            "type": "array"
+          },
+          "checkpoint": {
+            "$ref": "#/components/schemas/Checkpoint"
+          },
+          "contract": {
+            "const": "user-workload-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "environment": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Environment"
+            },
+            "maxItems": 128,
+            "title": "Environment",
+            "type": "array"
+          },
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Images",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "batch",
+              "training",
+              "serving"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "max_allocated_seconds": {
+            "maximum": 604800.0,
+            "minimum": 1.0,
+            "title": "Max Allocated Seconds",
+            "type": "integer"
+          },
+          "network_profile": {
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "title": "Network Profile",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "reporting": {
+            "$ref": "#/components/schemas/gpu_platform_contracts__workloads__Reporting"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/gpu_platform_contracts__workloads__Resources"
+          },
+          "secret_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SecretReference"
+            },
+            "maxItems": 64,
+            "title": "Secret Refs",
+            "type": "array"
+          },
+          "storage_refs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StorageReference"
+            },
+            "maxItems": 64,
+            "title": "Storage Refs",
+            "type": "array"
+          },
+          "working_directory": {
+            "default": "/workspace",
+            "maxLength": 1024,
+            "title": "Working Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "project_id",
+          "kind",
+          "adapter",
+          "images",
+          "argv",
+          "resources",
+          "max_allocated_seconds",
+          "network_profile"
+        ],
+        "title": "WorkloadSpec",
+        "type": "object"
+      },
       "WorkloadView": {
         "properties": {
           "artifact_state": {
@@ -12225,6 +12344,155 @@
           "time"
         ],
         "title": "WorkloadView",
+        "type": "object"
+      },
+      "gpu_platform__transport__schemas__Reporting": {
+        "additionalProperties": false,
+        "properties": {
+          "required": {
+            "default": false,
+            "title": "Required",
+            "type": "boolean"
+          },
+          "schema_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "title": "Reporting",
+        "type": "object"
+      },
+      "gpu_platform__transport__schemas__Resources": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_millicores_per_node": {
+            "default": 1000,
+            "maximum": 16000.0,
+            "minimum": 1.0,
+            "title": "Cpu Millicores Per Node",
+            "type": "integer"
+          },
+          "gpu_per_node": {
+            "default": 1,
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Gpu Per Node",
+            "type": "integer"
+          },
+          "memory_bytes_per_node": {
+            "default": 1073741824,
+            "maximum": 68719476736.0,
+            "minimum": 1.0,
+            "title": "Memory Bytes Per Node",
+            "type": "integer"
+          },
+          "nodes": {
+            "default": 1,
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Nodes",
+            "type": "integer"
+          },
+          "pool_id": {
+            "default": "33333333-3333-4333-8333-333333333333",
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "sharing": {
+            "const": "exclusive",
+            "default": "exclusive",
+            "title": "Sharing",
+            "type": "string"
+          }
+        },
+        "title": "Resources",
+        "type": "object"
+      },
+      "gpu_platform_contracts__workloads__Reporting": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "default": "none",
+            "enum": [
+              "none",
+              "sdk-v1"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "title": "Reporting",
+        "type": "object"
+      },
+      "gpu_platform_contracts__workloads__Resources": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_millicores_per_node": {
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Cpu Millicores Per Node",
+            "type": "integer"
+          },
+          "gpu_class": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Class"
+          },
+          "gpu_per_node": {
+            "maximum": 256.0,
+            "minimum": 0.0,
+            "title": "Gpu Per Node",
+            "type": "integer"
+          },
+          "memory_bytes_per_node": {
+            "maximum": 1125899906842624.0,
+            "minimum": 1.0,
+            "title": "Memory Bytes Per Node",
+            "type": "integer"
+          },
+          "nodes": {
+            "maximum": 1024.0,
+            "minimum": 1.0,
+            "title": "Nodes",
+            "type": "integer"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "processes_per_node": {
+            "default": 1,
+            "maximum": 256.0,
+            "minimum": 1.0,
+            "title": "Processes Per Node",
+            "type": "integer"
+          },
+          "sharing": {
+            "const": "exclusive",
+            "default": "exclusive",
+            "title": "Sharing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pool_id",
+          "nodes",
+          "gpu_per_node",
+          "cpu_millicores_per_node",
+          "memory_bytes_per_node"
+        ],
+        "title": "Resources",
         "type": "object"
       }
     }
@@ -22897,6 +23165,60 @@
         "summary": "Report"
       }
     },
+    "/api/v1/serving-deployments/{deployment_id}/user-spec": {
+      "get": {
+        "operationId": "user_spec_api_v1_serving_deployments__deployment_id__user_spec_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Spec"
+      }
+    },
     "/api/v1/serving-deployments/{deployment_id}:preflight": {
       "post": {
         "operationId": "preflight_api_v1_serving_deployments__deployment_id__preflight_post",
@@ -23159,6 +23481,166 @@
           }
         },
         "summary": "Usage"
+      }
+    },
+    "/api/v1/user-serving-deployments": {
+      "post": {
+        "operationId": "user_create_api_v1_user_serving_deployments_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserServingDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingDraftView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Create"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}:reserve": {
+      "post": {
+        "operationId": "user_reserve_api_v1_user_serving_deployments__deployment_id__reserve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingDraftView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Reserve"
       }
     },
     "/api/v1/user-workload-policies": {

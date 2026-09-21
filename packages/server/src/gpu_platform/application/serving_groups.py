@@ -48,7 +48,7 @@ class ServingGroupService:
     def __init__(self, uow):
         self.uow = uow
 
-    def prepare(self, credential, deployment_id, revision, values, key):
+    def prepare(self, credential, deployment_id, revision, values, key, *, user_runtime=None):
         with self.uow() as u:
             actor = ServingDeployments.actor(u, credential)
             row = u.serving.get(actor, deployment_id)
@@ -56,9 +56,33 @@ class ServingGroupService:
             owner = u.identity.for_admission(actor.tenant_id, row["owner_id"])
             u.identity.authorize(owner, row["project_id"], "submit")
             bound = binding(values, row)
+            execution = None
+            if row["profile"] == "user-lws-v1":
+                from gpu_platform.application.user_serving import current_intent
+
+                draft, policy = current_intent(u, owner, row)
+                if user_runtime is None:
+                    raise Problem(
+                        "UserServingPlacementRequired", 422, "운영자 실행 바인딩이 필요합니다."
+                    )
+                execution = {
+                    "draft": draft.model_dump(mode="json"),
+                    "policy": policy["policy"],
+                    "runtime": user_runtime,
+                }
+            elif user_runtime is not None:
+                raise Problem(
+                    "ServingBindingInvalid", 422, "시험 profile은 사용자 바인딩을 받지 않습니다."
+                )
             u.credit_execution.lock(actor.tenant_id)
             action = f"serving.prepare:{deployment_id}"
-            digest = Service.digest({"revision": revision, "binding": bound})
+            digest = Service.digest(
+                {
+                    "revision": revision,
+                    "binding": bound,
+                    **({"user_runtime": user_runtime} if execution else {}),
+                }
+            )
             replay = u.operations.replay(actor, row["project_id"], action, key, digest)
             if replay is not None:
                 return replay
@@ -88,7 +112,7 @@ class ServingGroupService:
             wid, _ = u.workloads.create(owner, old["spec"], coordinator="serving-lws")
             workload = u.workloads.get(owner, wid, lock=True)
             grant = reserve_resources(u, owner, workload, row["max_allocated_seconds"] * 1000)
-            group = u.serving_groups.create(row, workload, bound, grant)
+            group = u.serving_groups.create(row, workload, bound, grant, execution=execution)
             response = public(
                 {"group_id": group["id"], "deployment": draft_view(u.serving.get(actor, row["id"]))}
             )
@@ -174,6 +198,12 @@ class ServingGroupWorker:
                             raise
                         revoked = True
                 actor, deployment, group, w = self.lock(u, candidate)
+                if command["action"] == "Create" and not revoked:
+                    from gpu_platform.application.user_serving import user_intent_revoked
+
+                    revoked = user_intent_revoked(
+                        u, owner, deployment, group["binding"].get("user_runtime")
+                    )
                 current = u.serving_groups.next_command(group["id"])
                 if current is None or current["id"] != command["id"]:
                     continue
@@ -352,6 +382,12 @@ class ServingGroupWorker:
                     revoked = True
                 actor, deployment, group, w = self.lock(u, candidate)
                 now = u.credit_management.now()
+                if not revoked:
+                    from gpu_platform.application.user_serving import user_intent_revoked
+
+                    revoked = user_intent_revoked(
+                        u, owner, deployment, group["binding"].get("user_runtime")
+                    )
                 expired = u.serving_groups.expired_command(group["id"], now)
                 if expired:
                     u.serving_groups.complete(expired, "Unknown")

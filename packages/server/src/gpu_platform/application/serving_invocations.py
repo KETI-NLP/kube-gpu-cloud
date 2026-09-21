@@ -72,6 +72,12 @@ class ServingInvocationService:
 
     @staticmethod
     def live(u, actor, deployment, group):
+        if deployment["profile"] == "user-lws-v1":
+            raise Problem(
+                "UserServingGatewayNotAccepted",
+                409,
+                "사용자 추론 protocol과 인증된 gateway 수용이 필요합니다.",
+            )
         owner = u.identity.for_admission(actor.tenant_id, deployment["owner_id"])
         u.identity.authorize(owner, deployment["project_id"], "submit")
         workload = u.workloads.get(owner, group["workload_id"])

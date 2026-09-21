@@ -189,6 +189,14 @@ class LwsRuntime:
         UUID(meta["uid"])
 
     def create(self, group):
+        if "user_runtime" in group["binding"]:
+            # The legacy transport validates trial scope only, not user PVC/Secret/network
+            # dependencies. A generic launch authority cannot bypass this boundary.
+            raise Problem(
+                "UserServingRuntimeNotAccepted",
+                409,
+                "사용자 참조·네트워크·gateway 실행 수용이 필요합니다.",
+            )
         self.scope(group, launch=True)
         now = datetime.now(UTC)
         if (

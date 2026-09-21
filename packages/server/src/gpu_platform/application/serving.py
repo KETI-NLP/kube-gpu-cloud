@@ -4,6 +4,8 @@ import hashlib
 from datetime import timedelta
 from uuid import UUID
 
+from gpu_platform_contracts.user_serving import PROFILE
+
 from gpu_platform.application.admission import release_unissued_serving
 from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
@@ -134,6 +136,10 @@ class ServingDeployments:
             u.identity.authorize(actor, row["project_id"], "cancel", row["owner_id"])
             owner = u.identity.for_admission(actor.tenant_id, row["owner_id"])
             u.identity.authorize(owner, row["project_id"], "submit")
+            if row["profile"] == PROFILE:
+                from gpu_platform.application.user_serving import current_intent
+
+                current_intent(u, owner, row)
             if row["state"] != "Draft":
                 raise Problem(
                     "AlreadyStopped" if row["state"] == "Stopped" else "ServingNotDraft",
@@ -205,6 +211,6 @@ class ServingDeployments:
             resources,
             resources["replica_groups"] * resources["nodes_per_group"],
             row["max_allocated_seconds"],
-            "serving-lws",
+            "user-lws" if row["profile"] == PROFILE else "serving-lws",
             now,
         )

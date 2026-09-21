@@ -1,4 +1,6 @@
-"""Internal, non-dispatchable accounting preparation. No public reserve/activate endpoint."""
+"""Quota/Credit preparation. User-profile reservation is public; activation stays gated."""
+
+from gpu_platform_contracts.user_serving import PROFILE
 
 from gpu_platform.application.admission import release_unissued_serving, reserve_resources
 from gpu_platform.application.service import Service
@@ -23,20 +25,28 @@ class ServingReservations:
             digest = Service.digest({"revision": revision})
             previous = u.operations.replay(actor, row["project_id"], action, key, digest)
             if previous is not None:
-                return previous
+                return (
+                    draft_view(u.serving.get(actor, deployment_id))
+                    if row["profile"] == PROFILE
+                    else previous
+                )
             row = u.serving.get(actor, deployment_id, lock=True)
             if row["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
             if row["state"] != "Draft":
                 raise Problem("ServingNotDraft", 409, "초안만 예약할 수 있습니다.")
-            if row["plan"] != plan(row["project_id"], row["max_allocated_seconds"]):
+            if row["profile"] == PROFILE:
+                from gpu_platform.application.user_serving import current_intent
+
+                current_intent(u, owner, row)
+            elif row["plan"] != plan(row["project_id"], row["max_allocated_seconds"]):
                 raise Problem("ServingPlanChanged", 409, "지원되는 고정 계획과 다릅니다.")
             if not u.credit_execution.mode(actor.tenant_id)["enabled"]:
                 raise Problem("CreditEnforcementDisabled", 409, "Credit 집행 설정이 필요합니다.")
             resource = row["plan"]["resources"]
             spec = {
                 "project_id": str(row["project_id"]),
-                "kind": "serving-lws",
+                "kind": "user-lws" if row["profile"] == PROFILE else "serving-lws",
                 "serving_plan": row["plan"],
                 "resources": {
                     "nodes": resource["replica_groups"] * resource["nodes_per_group"],
@@ -95,6 +105,10 @@ class ServingReservations:
                 row = u.serving.get(actor, candidate["id"], lock=True)
                 if row["state"] != "Reserved":
                     continue
+                if not revoked:
+                    from gpu_platform.application.user_serving import user_intent_revoked
+
+                    revoked = user_intent_revoked(u, owner, row)
                 link = u.serving.reservation(row["id"])
                 w = u.workloads.get(actor, link["workload_id"], lock=True)
                 revoked = revoked or u.identity.workload_revoked(w)

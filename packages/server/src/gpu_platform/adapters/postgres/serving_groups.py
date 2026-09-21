@@ -13,12 +13,38 @@ class ServingGroups:
     def __init__(self, conn):
         self.c = conn
 
-    def create(self, deployment, workload, binding, grant):
+    def create(self, deployment, workload, binding, grant, *, execution=None):
         group_id = uuid4()
         deadline = datetime.fromisoformat(grant["start_before"]) + timedelta(
             milliseconds=grant["remaining_ms"]
         )
-        compiled = manifest({"id": group_id, "binding": binding, "deadline": deadline})
+        if execution is None:
+            if deployment["profile"] == "user-lws-v1":
+                raise Problem(
+                    "UserServingPlacementRequired", 422, "사용자 실행 바인딩이 필요합니다."
+                )
+            compiled = manifest({"id": group_id, "binding": binding, "deadline": deadline})
+        else:
+            from gpu_platform_contracts.workload_bindings import WorkloadBinding
+
+            from gpu_platform.adapters.user_lws import compile_user_group
+
+            now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
+            supplied = WorkloadBinding.model_validate(execution["runtime"])
+            if not supplied.issued_at <= now < supplied.expires_at:
+                raise Problem("UserServingPlacementExpired", 409, "실행 바인딩이 만료되었습니다.")
+            runtime = supplied.model_dump(mode="json")
+            runtime.update(attempt_id=str(workload["attempt_id"]), deadline=deadline.isoformat())
+            group = {
+                "id": group_id,
+                "attempt_id": workload["attempt_id"],
+                "binding": binding,
+                "deadline": deadline,
+            }
+            compiled = compile_user_group(
+                group, execution["draft"], execution["policy"], runtime, now=now
+            )
+            binding = {**binding, "user_runtime": runtime}
         row = self.c.execute(
             """INSERT INTO control.serving_groups(id,deployment_id,tenant_id,project_id,
             workload_id,attempt_id,binding,compiled_manifest,start_before,deadline)

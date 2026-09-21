@@ -1,3 +1,25 @@
+# v0.85 현재 상태 — 사용자 LWS 추론 명세·예약·compiler 연결
+
+2026-09-21 KST, 기반 `a620ac7`, branch main. [사용자 추론 계약](user-serving-contract.md) → [검증 JSON](../evidence/user-serving-2026-09-21.json) → [예제](../../examples/user-workloads/serving-draft.json)를 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+사용자가 고른 이미지·leader/worker argv·환경·저장소·자원 명세를 기존 ServingDeployment에 연결했다. 공용 계약, API/Python/CLI, 불변 private intent, 현재 권한/정책, `user-lws` 전용 가격과 quota/Credit 원자 예약, 내부 GroupAttempt 준비·LWS compiler·중지/반환을 구현했다. 일반 조회/감사에는 argv/environment 원문을 싣지 않고 owner/manager가 명시 조회한다. create/reserve 재전송도 중지 상태를 되살리지 않는다.
+
+실제 loopback HTTP/CLI에서 create→preflight→reserve→stop→재전송을 확인했다. 동시 key/예약, 정책 변경·권한 revision 철회, compiler 실패 시 원자 rollback, 미전송 hold 반환, 합성 Create 응답 유실·API404 뒤 Unknown 보존을 검증했다. LWS의 StatefulSet에는 activeDeadlineSeconds를 넣을 수 없어 고정 absolute process guard·중앙 중지 경계를 사용한다. 이를 독립 fence나 물리 반환 증명으로 표현하지 않는다.
+
+**공개 start와 사용자 추론 호출은 아직 열지 않았다.** 기존 LwsRuntime은 시험 scope만 확인하므로 사용자 참조/네트워크 검증 없이 실행하지 못하도록 I/O 전에 차단한다. 고정 trial-model catalog/witness도 사용자 프로그램에 재사용하지 못하도록 gateway live 검사를 차단했다. `execution_enabled=false`·`endpoint=null`·`serving=false`다. 이번2노드/60~870초는 계약 범위이며 새 GPU 실행 수용 수치가 아니다.
+
+검증: 관련 고유 **393개** 최종 통과(신규54개), 전체3,494개는 수집만 했다. Ruff/format537파일·mypy333제품 소스·OpenAPI/268요구/원본11hash·7wheel394source/data를 확인했다. schema050 신규, 기존001..049·동결45자료·uv.lock/registry49개는 보존했다. schema049→050의 기존 trial draft/OIDC 매핑/계정 보존과 반복 migration을 새 임시 DB에서 검증했다. 최초 테스트의 fixture 단언/테이블명 오류는 수정·재검증했고 sandbox PostgreSQL 시작 실패는 새 임시 DB 실행 권한 조정으로 해결했다. 전체 suite·원격 CI·운영 배포 수용은 아니다.
+
+기존35DB는 모두 정지 상태로 유지했고 시작/migrate하지 않았다. 영구 검증 DB 추가0, 클러스터 접속/변경·GPU·host·controller 변경0이다. workstation1/storage/클러스터의 현재 건강은 이번에 재관측하지 않았다. 원시 검증 자료는 `.local/workloads-v085/`, 빌드는 `.local/wheels-v085/`에 보존한다.
+
+다음 큰 묶음은 **UW-LWS-2/3**: 운영자 serving route·현재 SA/PVC/PV/Secret/NetworkPolicy·controller 신원 확인, 사용자 LWS runtime/공개 start, 인증된 사용자 HTTP gateway·중지/drain을 연결한다. 이어 UW-LWS-4에서 서로 다른2사용자 프로그램의 CPU 호출→실제 모델/GPU 호출, 양 rank 실패·재시작·할당/전체 반환과 Credit을 실측한다. 현재 기본 gate를 synthetic authority로 우회해 실제 클러스터에 실행하지 않는다. 실측에는 새 scope/DB를 사용하며 기존35DB를 재개하지 않는다.
+
+운영 OIDC 제공자 선정/실제 SSO·tenant bootstrap/CLI login, 운영 배포/backup restore/HA·장기 작업/ETA·독립 fencing은 전체 계획의 남은 범위다. 사용자 프로그램의 추론 실행은 v0.84 학습 수용과 별도다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.84 현재 상태 — 사용자 두 GPU 학습·checkpoint 실제 수용
 
 2026-09-21 KST, 기반 `1e64d3c`, branch main. [GPU 수용 결과](user-gpu-checkpoint-live-validation.md) → [검증 JSON](../evidence/user-gpu-checkpoint-2026-09-21.json) → [시험 범위](user-gpu-checkpoint-live-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.

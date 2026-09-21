@@ -60,6 +60,7 @@ from gpu_platform.transport.user_checkpoints import register_user_checkpoints
 from gpu_platform.transport.user_workloads import register_user_workloads, validate_user_json
 
 CAPABILITIES = {
+    "user_serving_intents": "experimental-lws-draft-reservation-compiler-v1",
     "user_cpu_execution": "experimental-dedicated-agent-container-v1-max60s",
     "user_cpu_references": "operator-pinned-pvc-pv-immutable-secret-v1",
     "user_cpu_routing": "operator-scoped-immutable-route-v1",
@@ -138,7 +139,9 @@ class BodyLimit:
             if not msg.get("more_body", False):
                 break
 
-        if total and scope.get("path", "").startswith("/api/v1/user-workload"):
+        if total and scope.get("path", "").startswith(
+            ("/api/v1/user-workload", "/api/v1/user-serving-deployments")
+        ):
             try:
                 validate_user_json(b"".join(m.get("body", b"") for m in messages))
             except (ValueError, RecursionError):
@@ -209,7 +212,9 @@ def create_app(
 
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request, error):
-        if request.url.path.startswith("/api/v1/user-workload"):
+        if request.url.path.startswith(
+            ("/api/v1/user-workload", "/api/v1/user-serving-deployments")
+        ):
             return JSONResponse(
                 {"error": {"code": "InvalidInput", "retryable": False}}, status_code=422
             )

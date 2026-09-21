@@ -1,0 +1,158 @@
+{
+  "version": "v0.85",
+  "date": "2026-09-21",
+  "base_commit": "a620ac7",
+  "verification_state": "passed-with-explicit-execution-gates",
+  "scope": "User LWS intent, API/CLI, quota/Credit reservations, internal group preparation and compiler; no live user LWS or gateway acceptance",
+  "implemented": [
+    "UserServingDraft/ServingOptions using unchanged WorkloadSpec canonical revision",
+    "Immutable private intent and explicit owner/manager read",
+    "Current identity revision and policy checks",
+    "User-specific user-lws price binding; no trial price fallback",
+    "Atomic reservation -> group hold transfer; rollback on compiler failure",
+    "Policy revocation reconciliation and stop",
+    "User LWS compiler with pinned identities/references, nonroot containers and absolute guard",
+    "Trial runtime and gateway cannot confer trust on arbitrary user code"
+  ],
+  "limits": {
+    "nodes": 2,
+    "replica_groups": 1,
+    "declared_seconds": [
+      60,
+      870
+    ],
+    "python3_image_required": true,
+    "public_start": false,
+    "user_gateway": false,
+    "actual_user_lws_acceptance": false,
+    "actual_gpu_execution": false,
+    "physical_release_proof": false
+  },
+  "tests": {
+    "new_distinct_passed": 54,
+    "related_distinct_passed": 393,
+    "full_collected": 3494,
+    "full_suite_run": false,
+    "remote_ci_run": false,
+    "new_compiler_passed": 33,
+    "new_api_lifecycle_passed": 20,
+    "upgrade_passed": 1,
+    "architecture_boundary_passed": 4,
+    "regression_bundle_passed": 381,
+    "additional_user_tests_not_in_bundle": 7,
+    "additional_upgrade_tests": 1,
+    "additional_boundary_tests": 4
+  },
+  "checks": {
+    "ruff": true,
+    "format_files": 537,
+    "mypy_sources": 333,
+    "openapi": "current",
+    "schema": 50,
+    "prior_migrations_unchanged": 49,
+    "registry_dependencies": 49,
+    "uv_lock_changed": false,
+    "wheels": 7,
+    "source_data_files": 394,
+    "frozen_files": 45,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 2010,
+      "fences": "balanced"
+    }
+  },
+  "execution_environment": {
+    "development_workspace": "/home/san/backup/gpu_platform/platform",
+    "test_databases": "fresh /tmp/gputest-* only, fixtures stop and remove them",
+    "persistent_databases_added": 0,
+    "cluster_requests": 0,
+    "cluster_mutations": 0,
+    "host_changes": 0,
+    "gpu_jobs": 0,
+    "node_health_reobserved": false
+  },
+  "failure_history": [
+    "Initial sandbox PostgreSQL start failed; fresh isolated tests ran with adjusted permissions. No preserved database was started.",
+    "Test fixtures corrected quota bucket selection, error envelope, valid membership role, audit field and legacy account table name. Final assertions retain stronger checks.",
+    "Compiler review removed unsupported StatefulSet activeDeadlineSeconds; absolute guard is not independent fencing.",
+    "Initial wheel cache unavailable/read-only; used workspace cache and fetched only temporary build tools. Product lock/dependency versions unchanged."
+  ],
+  "next": [
+    "UW-LWS-2 operator placement/SA/PVC/PV/Secret/network identity validation and runtime",
+    "UW-LWS-3 authenticated user HTTP gateway, public start and stop/drain",
+    "UW-LWS-4 CPU then actual model/GPU calls, failure/restart, full rank metering/release/Credit"
+  ],
+  "preserved_databases": {
+    "count": 35,
+    "status": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "instruction": "Do not restart or migrate these databases. Use a fresh scope/DB for subsequent acceptance."
+  },
+  "sources": [
+    "https://lws.sigs.k8s.io/docs/concepts/leaderworkerset/failure-handling/",
+    "https://lws.sigs.k8s.io/docs/concepts/leaderworkerset/startup-policy/",
+    "https://github.com/kubernetes-sigs/lws/blob/v0.10.0/docs/examples/sample/gang-scheduling/README.md",
+    "https://github.com/kubernetes/kubernetes/blob/v1.34.0/pkg/apis/apps/validation/validation.go"
+  ],
+  "recorded_at": "2026-09-21T00:52:39.808565+00:00",
+  "raw_sha256": {
+    ".local/workloads-v085/artifact-verification.json": "2c54e396b41f01a3c9a6c45ed9cbaea89e46a3890203a1b5c42a5a6735b80f2f",
+    ".local/workloads-v085/boundaries.log": "20aa7e17215963c6594f44c0aaf5da8613b52fdd48e35834acc519d762cc8371",
+    ".local/workloads-v085/build.log": "ea13738304fef740f189589e20c88d10e71503158eadeee82ea7f1a48b9cb739",
+    ".local/workloads-v085/collection.log": "ca65cb3b5650b962181df9cb1afc7b621ab6071a4df8236a0300187b902f3158",
+    ".local/workloads-v085/compiler-tests.log": "9806499b47d1c550c36af9f01cee71e8ed72bec14169b2db73d2ec2cb83a2fa6",
+    ".local/workloads-v085/initial-tests.log": "84af5b447d34e02bd6d95f6343af448ec09da9c179463d6ce66996da8335bab8",
+    ".local/workloads-v085/mypy.log": "4e8d7d6ccd18d3fa1c2b1c206e1bf926aa57418cae9b1beb19f50ad9c84fcf8d",
+    ".local/workloads-v085/new-final-tests.log": "53781ae9451c65ad3c7b19c98accf016d944e3a8b26f7d21082619b31959657f",
+    ".local/workloads-v085/regression-collection.log": "055a6eb43e54fd1e3c926dbc790eb4ad178944ff22c7260fdaa1e4a6c109ae8f",
+    ".local/workloads-v085/regression.log": "27a0eae51b80a5ba74bf8040f200518b5dd733ef34746a039da4d8c1955eac53",
+    ".local/workloads-v085/server-rebuild.log": "5f35fbf4637642e0e4cdf83e116754b3301a8300d5ee49790ad8488a94ba1393",
+    ".local/workloads-v085/upgrade-final.log": "b873e37c75bd55d86d8aadc81acadaa893ea8cfd9d20e697460e995182f08b24",
+    ".local/workloads-v085/user-tests.log": "72584a29956fec2dd040e5bf786b9d4529ebc43c4f3b4f0aa16e65ea2001aa25"
+  },
+  "wheel_sha256": {
+    ".local/wheels-v085/gpu_platform_agent-0.1.0-py3-none-any.whl": "655b2d26355e1a2ef471259e5ff8c4d7a18e21ad62808acd6f28c501e9bc8179",
+    ".local/wheels-v085/gpu_platform_cli-0.1.0-py3-none-any.whl": "ef71c1b3141f657037cf06a3bade03d91712b0abddcb2c99a5765b2d464a982e",
+    ".local/wheels-v085/gpu_platform_client-0.1.0-py3-none-any.whl": "328ea4bafbb5b2cd10956ace68905efa70c0930b715cef2dde12d2775c495fdd",
+    ".local/wheels-v085/gpu_platform_contracts-0.1.0-py3-none-any.whl": "ac264c9e990ae7a8e56c3083c89d8a1e17f632c7d70ef399b973d5b810169b83",
+    ".local/wheels-v085/gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+    ".local/wheels-v085/gpu_platform_server-0.1.0-py3-none-any.whl": "2c4ae902c2093949bf663ecd5d679e08bba13fa707637bbcf1f725c59ffade1f",
+    ".local/wheels-v085/gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+  }
+}

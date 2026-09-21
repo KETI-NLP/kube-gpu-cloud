@@ -683,6 +683,30 @@ class Client:
             "POST", "/api/v1/serving-deployments", json=spec, headers={"Idempotency-Key": key}
         )
 
+    def create_user_serving_draft(self, values, key):
+        return self.request(
+            "POST",
+            "/api/v1/user-serving-deployments",
+            json=values,
+            headers={"Idempotency-Key": key},
+        )
+
+    def user_serving_spec(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/user-spec"
+        )
+
+    def reserve_user_serving(self, deployment_id, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}:reserve",
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def serving_deployment(self, deployment_id):
         from uuid import UUID
 

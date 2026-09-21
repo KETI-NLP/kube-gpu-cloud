@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import Header, Query, Response
+from gpu_platform_contracts.user_serving import UserServingDraft
 from pydantic import BaseModel, ConfigDict, Field
 
 from gpu_platform.application.serving import ServingDeployments, ServingPlans
@@ -33,7 +34,7 @@ class ServingDraftView(BaseModel):
     owner_id: UUID
     name: str
     pool_id: UUID
-    profile: Literal["qwen25-05b-lws-v1"]
+    profile: Literal["qwen25-05b-lws-v1", "user-lws-v1"]
     max_allocated_seconds: int
     plan: dict
     state: Literal[
@@ -93,9 +94,55 @@ def register_serving_plans(app, service, run, token):
 
 
 def register_serving_deployments(app, service, run, token, key):
+    from gpu_platform.application.serving_reservations import ServingReservations
+    from gpu_platform.application.user_serving import UserServingService
+    from gpu_platform.transport.user_workloads import revision_header
+
     manager = ServingDeployments(service.uow)
+    users = UserServingService(service.uow)
     groups = ServingGroupService(service.uow)
     path = "/api/v1/serving-deployments"
+
+    @app.post("/api/v1/user-serving-deployments", response_model=ServingDraftView, status_code=201)
+    def user_create(
+        body: UserServingDraft,
+        response: Response,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+    ):
+        row = run(
+            lambda: users.create(
+                token(authorization), body.model_dump(mode="json"), key(idempotency_key)
+            )
+        )
+        response.headers["ETag"] = f'"{row["revision"]}"'
+        return row
+
+    @app.get(path + "/{deployment_id}/user-spec")
+    def user_spec(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: users.intent(token(authorization), deployment_id))
+
+    @app.post(
+        "/api/v1/user-serving-deployments/{deployment_id}:reserve", response_model=ServingDraftView
+    )
+    def user_reserve(
+        deployment_id: UUID,
+        response: Response,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        credential, request_key = token(authorization), key(idempotency_key)
+        revision = revision_header(if_match)
+        # Resolve private intent with current owner/manager authority before reserving.
+        run(lambda: users.intent(credential, deployment_id))
+        row = run(
+            lambda: ServingReservations(service.uow).reserve(
+                credential, deployment_id, revision, request_key
+            )
+        )
+        response.headers["ETag"] = f'"{row["revision"]}"'
+        return row
 
     @app.post(path, response_model=ServingDraftView, status_code=201)
     def create(

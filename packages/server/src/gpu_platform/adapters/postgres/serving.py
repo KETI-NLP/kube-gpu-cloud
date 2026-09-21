@@ -13,6 +13,48 @@ class Serving:
     def __init__(self, conn):
         self.c = conn
 
+    def user_intent(self, deployment_id):
+        return self.c.execute(
+            "SELECT * FROM control.user_serving_intents WHERE deployment_id=%s", (deployment_id,)
+        ).fetchone()
+
+    def create_user_intent(self, actor, row, draft, policy_revision):
+        self.c.execute(
+            """INSERT INTO control.user_serving_intents
+            (deployment_id,tenant_id,project_id,pool_id,policy_revision,
+             principal_revision,membership_revision,draft)
+            SELECT %s,%s,%s,%s,%s,p.revision,m.revision,%s
+            FROM control.principals p JOIN control.memberships m
+            ON m.principal_id=p.id AND m.tenant_id=p.tenant_id
+            WHERE p.id=%s AND p.tenant_id=%s AND m.project_id=%s""",
+            (
+                row["id"],
+                actor.tenant_id,
+                row["project_id"],
+                row["pool_id"],
+                policy_revision,
+                Jsonb(draft),
+                actor.id,
+                actor.tenant_id,
+                row["project_id"],
+            ),
+        )
+
+    def user_authority_current(self, row, intent):
+        return self.c.execute(
+            """SELECT EXISTS(SELECT 1 FROM control.principals p
+            JOIN control.memberships m ON m.principal_id=p.id AND m.tenant_id=p.tenant_id
+            WHERE p.tenant_id=%s AND p.id=%s AND m.project_id=%s
+            AND NOT p.disabled AND m.active AND p.revision=%s AND m.revision=%s) AS ok""",
+            (
+                row["tenant_id"],
+                row["owner_id"],
+                row["project_id"],
+                intent["principal_revision"],
+                intent["membership_revision"],
+            ),
+        ).fetchone()["ok"]
+
     def create(self, actor, values, plan):
         exists = self.c.execute(
             "SELECT 1 FROM control.pools WHERE id=%s", (values["pool_id"],)

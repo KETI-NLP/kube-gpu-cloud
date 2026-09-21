@@ -81,6 +81,31 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.create_serving_draft(json.loads(spec.read_text()), key))
 
+    @serving.command("create-user-draft")
+    def create_user(ctx: typer.Context, spec: Path, key: str = typer.Option(...)):
+        """Save a user image/argv LWS intent without starting the engine."""
+        from gpu_platform_client.workload_plans import read_document
+
+        with connection(ctx) as client:
+            emit(client.create_user_serving_draft(read_document(spec), key))
+
+    @serving.command("user-spec")
+    def user_spec(ctx: typer.Context, deployment_id: str):
+        """Read private user argv/environment as owner or project manager."""
+        with connection(ctx) as client:
+            emit(client.user_serving_spec(deployment_id))
+
+    @serving.command("reserve-user")
+    def reserve_user(
+        ctx: typer.Context,
+        deployment_id: str,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Hold quota/Credit for 30 seconds; this does not start an LWS engine."""
+        with connection(ctx) as client:
+            emit(client.reserve_user_serving(deployment_id, revision, key))
+
     @serving.command("get")
     def get(ctx: typer.Context, deployment_id: str):
         with connection(ctx) as client:
