@@ -1,4 +1,4 @@
-"""Operator-pinned, isolated user LWS execution. No public ingress or inference gateway."""
+"""Operator-pinned user LWS execution with explicit isolated or gateway route."""
 
 import copy
 import hashlib
@@ -8,7 +8,7 @@ from uuid import UUID
 
 from gpu_platform_contracts.dependencies import check_binding_dependencies
 from gpu_platform_contracts.planning import DraftError, canonical
-from gpu_platform_contracts.serving_routes import UserServingRoute
+from gpu_platform_contracts.serving_gateway import serving_route
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from pydantic import ValidationError
 
@@ -91,7 +91,7 @@ class UserLwsRuntime(LwsRuntime):
 
     def __init__(self, api, route, *, clock=None):
         super().__init__(api)
-        self.route = UserServingRoute.model_validate(route)
+        self.route = serving_route(route)
         self.clock = clock or (lambda: datetime.now(UTC))
 
     def bound(self, group, *, launch):
@@ -127,6 +127,11 @@ class UserLwsRuntime(LwsRuntime):
                 for n, v in zip(b.nodes, scope["ranks"], strict=True)
             )
         )
+        has_gateway = "user_gateway" in group["binding"]
+        require(
+            has_gateway == (r.contract == "user-serving-gateway-route-v1"),
+            "UserServingGatewayRouteRequired",
+        )
         if launch:
             now = self.clock()
             require(
@@ -153,8 +158,25 @@ class UserLwsRuntime(LwsRuntime):
                 "실행 의존 객체의 계약/신원을 확인하지 못했습니다.",
             ) from None
 
-    def _check(self, group):
-        b = self.bound(group, launch=True)
+    def check_current(self, group):
+        """Recheck current route dependencies for calls without reopening the start window."""
+        try:
+            require(
+                self.route.issued_at <= self.clock() < self.route.expires_at <= group["deadline"],
+                "UserServingRouteExpired",
+            )
+            value = self._check(group, launch=False)
+            require(self.clock() < self.route.expires_at, "UserServingRouteExpired")
+            return value
+        except (DraftError, ValidationError, KeyError, TypeError, ValueError, AttributeError):
+            raise Problem(
+                "UserServingDependenciesInvalid",
+                409,
+                "현재 gateway 의존 객체를 확인하지 못했습니다.",
+            ) from None
+
+    def _check(self, group, *, launch=True):
+        b = self.bound(group, launch=launch)
         objects = [self.get(path) for path in dependency_paths(b)]
         # Retain only key names, never Secret payload bytes in evidence or errors.
         for obj in objects:
@@ -245,30 +267,33 @@ class UserLwsRuntime(LwsRuntime):
             )
         path = "/apis/networking.k8s.io/v1/namespaces/" + b.namespace.name + "/networkpolicies"
         policies = self.get(path)
-        require(
-            policies.get("apiVersion") == "networking.k8s.io/v1"
-            and policies.get("kind") == "NetworkPolicyList"
-            and not policies.get("metadata", {}).get("continue")
-            and policies.get("metadata", {}).get("remainingItemCount", 0) == 0
-            and isinstance(policies.get("items"), list)
-            and len(policies["items"]) == 1,
-            "UserServingNetworkChanged",
-        )
-        obj = policies["items"][0]
+        from gpu_platform.adapters.serving_gateway_network import check_gateway, check_policy_list
+        from gpu_platform.adapters.serving_gateway_network import policies as gateway_policies
+
         expected = isolated_network_policy(
             group, self.route.network_policy.name, dns_pod_labels=self.route.dns_pod_labels
         )
-        require(
-            obj["metadata"].get("uid") == str(self.route.network_policy.uid)
-            and not obj["metadata"].get("deletionTimestamp")
-            and projected(expected["metadata"], obj["metadata"])
-            # Kubernetes typed lists omit repeated item type metadata.
-            and obj.get("apiVersion", expected["apiVersion"]) == expected["apiVersion"]
-            and obj.get("kind", expected["kind"]) == expected["kind"]
-            and obj.get("spec") == expected["spec"],
-            "UserServingNetworkChanged",
-        )
-        self.bound(group, launch=True)  # Network reads cannot extend the start window.
+        wanted = [(self.route.network_policy, expected)]
+        if self.route.contract == "user-serving-gateway-route-v1":
+            ingress = check_gateway(self.get, group)
+            engine, client = gateway_policies(
+                group,
+                ingress,
+                gateway_name=self.route.gateway_policy.name,
+                client_name=self.route.client_policy.name,
+                dns_pod_labels=self.route.dns_pod_labels,
+            )
+            wanted.append((self.route.gateway_policy, engine))
+            check_policy_list(
+                self.get(
+                    "/apis/networking.k8s.io/v1/namespaces/"
+                    + ingress.namespace.name
+                    + "/networkpolicies"
+                ),
+                [(self.route.client_policy, client)],
+            )
+        check_policy_list(policies, wanted)
+        self.bound(group, launch=launch)  # Network reads cannot extend the start window.
         return {
             **result,
             "state": "UserServingDependenciesMatched",

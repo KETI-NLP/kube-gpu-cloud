@@ -4,7 +4,7 @@ import copy
 import json
 from uuid import UUID
 
-from gpu_platform_contracts.serving_routes import UserServingRoute
+from gpu_platform_contracts.serving_gateway import serving_route
 
 from gpu_platform.adapters.lws_runtime import LwsHTTPS
 from gpu_platform.adapters.object_provider import private_read
@@ -13,13 +13,14 @@ from gpu_platform.domain.models import Problem
 
 
 class UserServingCatalog:
-    def __init__(self, transports, engine_configs=None):
+    def __init__(self, transports, engine_configs=None, *, uow=None):
+        self.uow = uow
         self.transports = dict(transports)
         self.engine_configs = copy.deepcopy(engine_configs or {})
         self.engines = {}
 
     @classmethod
-    def load(cls, path):
+    def load(cls, path, *, uow=None):
         values = json.loads(private_read(path, 65536))
         if (
             set(values) not in ({"contract", "clusters"}, {"contract", "clusters", "engines"})
@@ -43,14 +44,14 @@ class UserServingCatalog:
                 if profile in configs:
                     raise ValueError("ambiguous engine profile")
                 configs[profile] = cfg
-            return cls(transports, configs)
+            return cls(transports, configs, uow=uow)
         except Exception:
             for api in transports.values():
                 api.close()
             raise
 
     def resolve(self, route, group):
-        r = UserServingRoute.model_validate(route)
+        r = serving_route(route)
         api = self.transports.get(group["binding"]["cluster_uid"])
         if api is None:
             raise Problem(
@@ -68,9 +69,19 @@ class UserServingCatalog:
         if any(config[k] != str(group[g]) for k, g in (("group_id", "id"), ("lws_uid", "lws_uid"))):
             raise ValueError("engine profile/group mismatch")
         if profile_id not in self.engines:
-            self.engines[profile_id] = UserHTTPSBackend(
-                config, UserLeaderWitness(self.transports[group["binding"]["cluster_uid"]])
-            )
+            graph = UserLeaderWitness(self.transports[group["binding"]["cluster_uid"]])
+
+            def prove(current):
+                if "user_gateway" in current["binding"]:
+                    if self.uow is None:
+                        raise ValueError("gateway requires a current registered route reader")
+                    with self.uow() as u:
+                        row = u.user_serving_routes.latest(current["tenant_id"], current["id"])
+                        u.user_serving_routes.active(row, u.credit_management.now())
+                    self.resolve(row["route"], current).check_current(current)
+                return graph(current)
+
+            self.engines[profile_id] = UserHTTPSBackend(config, prove)
         if self.engines[profile_id].config != config:
             raise ValueError("cached engine configuration changed; restart required")
         return {

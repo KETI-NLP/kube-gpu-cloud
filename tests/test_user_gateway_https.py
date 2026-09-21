@@ -33,7 +33,7 @@ def engine_tls(tmp_path):
             "-subj",
             "/CN=localhost",
             "-addext",
-            "subjectAltName=IP:127.0.0.1",
+            "subjectAltName=IP:127.0.0.1,DNS:engine.unit.internal",
             "-keyout",
             str(key),
             "-out",
@@ -200,3 +200,76 @@ def test_private_catalog_accepts_engine_config_and_rejects_cache_drift(
     path.chmod(0o644)
     with pytest.raises(ValueError):
         UserServingCatalog.load(path)
+
+
+@pytest.mark.parametrize("wrong_name", [False, True])
+def test_pinned_ip_with_separate_tls_dns_identity(engine_tls, wrong_name):
+    state, g, w, config, _ = engine_tls
+    name = "wrong.unit.internal" if wrong_name else "engine.unit.internal"
+    g["binding"]["user_gateway"] = {"tls_server_name": name, "ca_sha256": config["ca_sha256"]}
+    backend = UserHTTPSBackend({**config, "tls_server_name": name}, lambda _: dict(w))
+    try:
+        if wrong_name:
+            import httpx
+
+            with pytest.raises(httpx.ConnectError):
+                backend.complete(g, str(uuid4()), {}, datetime.now(UTC) + timedelta(seconds=10), w)
+            assert not state.calls
+        else:
+            assert backend.complete(
+                g, str(uuid4()), {"dns": True}, datetime.now(UTC) + timedelta(seconds=10), w
+            ) == {"echo": {"dns": True}}
+            assert len(state.calls) == 1
+    finally:
+        backend.close()
+
+
+def test_catalog_requires_live_route_check_for_gateway_calls(engine_tls, monkeypatch):
+    from contextlib import contextmanager
+
+    from gpu_platform.adapters import user_gateway
+    from gpu_platform.adapters.user_serving_catalog import UserServingCatalog
+
+    state, g, w, config, _ = engine_tls
+    name = "engine.unit.internal"
+    g["binding"]["user_gateway"] = {"tls_server_name": name, "ca_sha256": config["ca_sha256"]}
+    config = {**config, "tls_server_name": name}
+    checks = []
+    monkeypatch.setattr(user_gateway, "UserLeaderWitness", lambda _: lambda _: dict(w))
+    catalog = UserServingCatalog(
+        {g["binding"]["cluster_uid"]: SimpleNamespace(close=lambda: None)},
+        {config["profile_id"]: config},
+    )
+
+    @contextmanager
+    def uow():
+        yield SimpleNamespace(
+            user_serving_routes=SimpleNamespace(
+                latest=lambda *args: {"route": "registered"},
+                active=lambda *args: checks.append("active"),
+            ),
+            credit_management=SimpleNamespace(now=lambda: datetime.now(UTC)),
+        )
+
+    try:
+        _, backend = catalog.engine(config["profile_id"], g)
+        with pytest.raises(ValueError, match="registered route reader"):
+            backend.witness(g)
+        catalog.uow = uow
+        catalog.resolve = lambda route, group: SimpleNamespace(
+            check_current=lambda group: checks.append("current dependencies")
+        )
+        assert backend.complete(
+            g, str(uuid4()), {}, datetime.now(UTC) + timedelta(seconds=10), w
+        ) == {"echo": {}}
+        assert checks == ["active", "current dependencies"] and len(state.calls) == 1
+
+        def unavailable(*args):
+            raise ValueError("policy drift")
+
+        catalog.resolve = unavailable
+        with pytest.raises(ValueError, match="policy drift"):
+            backend.complete(g, str(uuid4()), {}, datetime.now(UTC) + timedelta(seconds=10), w)
+        assert len(state.calls) == 1
+    finally:
+        catalog.close()

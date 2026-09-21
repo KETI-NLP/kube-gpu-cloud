@@ -4,6 +4,7 @@ import hashlib
 from importlib.resources import files
 
 from gpu_platform_contracts.planning import DraftError, canonical
+from gpu_platform_contracts.serving_gateway import TLS_ROOT, ServingGatewayBinding
 from gpu_platform_contracts.user_serving import UserServingDraft, serving_plan
 from gpu_platform_contracts.workload_bindings import SecretBinding, StorageBinding, WorkloadBinding
 from gpu_platform_contracts.workloads import PolicySnapshot
@@ -24,10 +25,27 @@ def literal(value):
     return value.replace("$", "$$")
 
 
-def compile_user_group(group, draft, policy, runtime, *, now):
+def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
     d = UserServingDraft.model_validate(draft)
     b = WorkloadBinding.model_validate(runtime)
     s, scope = d.spec, group["binding"]
+    ingress = ServingGatewayBinding.model_validate(gateway) if gateway is not None else None
+    if ingress:
+        require(
+            ingress.namespace.name != b.namespace.name and ingress.port == d.options.port,
+            "GatewayBindingMismatch",
+        )
+        require(
+            all(
+                not (
+                    r.mount_path == TLS_ROOT
+                    or TLS_ROOT.startswith(r.mount_path + "/")
+                    or r.mount_path.startswith(TLS_ROOT + "/")
+                )
+                for r in s.storage_refs
+            ),
+            "GatewayTLSPathReserved",
+        )
     p = serving_plan(d, policy, now=now)
     require(b.revision_sha256 == p["revision_sha256"], "RevisionBindingMismatch")
     require(
@@ -144,6 +162,21 @@ def compile_user_group(group, draft, policy, runtime, *, now):
                     "readOnly": mount_ref.read_only,
                 }
             )
+        if ingress and node.rank == 0:
+            volumes.append(
+                {
+                    "name": "serving-tls",
+                    "secret": {
+                        "secretName": ingress.tls_secret.name,
+                        "optional": False,
+                        "defaultMode": 288,
+                        "items": [
+                            {"key": key, "path": key} for key in ("tls.crt", "tls.key", "ca.crt")
+                        ],
+                    },
+                }
+            )
+            mounts.append({"name": "serving-tls", "mountPath": TLS_ROOT, "readOnly": True})
         env = [
             {"name": e.name, "value": literal(e.value)}
             for e in sorted(s.environment, key=lambda e: e.name)
@@ -161,6 +194,16 @@ def compile_user_group(group, draft, policy, runtime, *, now):
             }
             for r in sorted(s.secret_refs, key=lambda r: r.environment_name)
         )
+        if ingress and node.rank == 0:
+            env.extend(
+                {"name": name, "value": value}
+                for name, value in (
+                    ("GPU_PLATFORM_TLS_CERT", TLS_ROOT + "/tls.crt"),
+                    ("GPU_PLATFORM_TLS_KEY", TLS_ROOT + "/tls.key"),
+                    ("GPU_PLATFORM_TLS_CA", TLS_ROOT + "/ca.crt"),
+                    ("GPU_PLATFORM_TLS_SERVER_NAME", ingress.tls_server_name),
+                )
+            )
         resources = {
             "cpu": f"{s.resources.cpu_millicores_per_node}m",
             "memory": str(s.resources.memory_bytes_per_node),

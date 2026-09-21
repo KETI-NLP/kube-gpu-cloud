@@ -79,7 +79,7 @@ def build(config, enable_access_issuer=True):
     )
     db = Database(config["database_url"], archive_store=archive, identity_verifier=verifier)
     user_catalog = (
-        UserServingCatalog.load(config["user_serving_catalog"])
+        UserServingCatalog.load(config["user_serving_catalog"], uow=db.uow)
         if config.get("user_serving_catalog")
         else None
     )

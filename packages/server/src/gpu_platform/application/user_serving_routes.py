@@ -1,6 +1,6 @@
 """Operator route approval is separate from user intent and from external dispatch."""
 
-from gpu_platform_contracts.serving_routes import UserServingRoute
+from gpu_platform_contracts.serving_gateway import serving_route
 
 from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
@@ -61,7 +61,7 @@ class UserServingRouteService:
             )
 
     def register(self, credential, deployment_id, values, revision, key):
-        route = UserServingRoute.model_validate(values).model_dump(mode="json")
+        route = serving_route(values).model_dump(mode="json")
         digest = Service.digest({"route": route, "revision": revision})
         action = f"user-serving.route:{deployment_id}"
         with self.uow() as u:

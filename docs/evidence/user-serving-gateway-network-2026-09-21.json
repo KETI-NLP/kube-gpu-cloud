@@ -1,0 +1,466 @@
+{
+  "version": "0.88",
+  "date": "2026-09-21",
+  "base_commit": "c38341c",
+  "scope": "UW-LWS-3c-network: operator gateway binding, NetworkPolicy/TLS and actual two-node CPU network acceptance; not full product API composition",
+  "implementation": [
+    "immutable gateway namespace/SA/Pod spec and leader TLS Secret references in atomic internal group preparation",
+    "leader-only readonly0440 TLS mount and reserved environment variables",
+    "new discriminated gateway route; isolated route retained",
+    "complete engine/client NetworkPolicy set and gateway/TLS identity validation",
+    "current route/approver/dependency check before gateway witness",
+    "literal leader IP with separately pinned TLS DNS identity, no skipped verification or forwarded credentials"
+  ],
+  "validation": {
+    "related_unique_passed": 211,
+    "new_tests": 22,
+    "full_suite_collected_only": 3621,
+    "full_suite_executed": false,
+    "batches": [
+      {
+        "log": "unit.log",
+        "passed": 100
+      },
+      {
+        "log": "regression.log",
+        "passed": 91
+      },
+      {
+        "log": "gateway-final.log",
+        "passed": 19
+      },
+      {
+        "log": "final-gateway.log",
+        "passed": 59,
+        "overlap": true,
+        "note": "Final added catalog-current-route case plus repeated relevant gateway/HTTP/invocation tests"
+      }
+    ],
+    "ruff": "passed",
+    "formatted_files": 558,
+    "mypy_product_files": 346,
+    "mypy_changed_harness_files": 2,
+    "harness_follow_imports": "silent; existing imported harness diagnostics retained separately",
+    "openapi": "updated/current",
+    "requirements": 268,
+    "handoff_hashes": 11,
+    "remote_ci_executed": false
+  },
+  "live": {
+    "gpu_requests": 0,
+    "engine_nodes": 2,
+    "engine_cpu_millicores_each": 250,
+    "engine_memory_bytes_each": 268435456,
+    "caller_pods": 3,
+    "caller_cpu_millicores_each": 25,
+    "caller_memory_bytes_each": 100663296,
+    "engine_absolute_seconds": 150,
+    "caller_active_deadline_seconds": 220,
+    "bootstrap_total_created_and_absent": 69,
+    "namespace_total": 9,
+    "scopes": 3,
+    "successful_program_variants": 2,
+    "variants_same_probe_with_different_calculation_arguments": true,
+    "full_product_api_journey": false,
+    "caller_implementation": "stdlib HTTPS probe; product HTTPS adapter separately tested over loopback TLS",
+    "actual_oidc_provider": false,
+    "credit_settled": false,
+    "runs": [
+      {
+        "name": "live-sum",
+        "source": ".local/workloads-v088/live-sum/result.json",
+        "sha256": "c9f23ac902473ecab75b66a83945566596d2a2e6b8e43df5171d1db43e1a1bc9",
+        "passed": false,
+        "created_and_cleaned": 23,
+        "executor_after_cleanup_status": 401,
+        "started_at": "2026-09-21T02:29:50.652979+00:00",
+        "finished_at": "2026-09-21T02:30:48.901539+00:00",
+        "failure_type": "Problem",
+        "two_rank_result": [],
+        "gateway_reports": [],
+        "negative_probe_strength": "unclassified failures; not relied on for strict CNI acceptance"
+      },
+      {
+        "name": "live-sum-2",
+        "source": ".local/workloads-v088/live-sum-2/result.json",
+        "sha256": "8c09fe01a33de65afbc8f118fb157792f456ee8f33e9c4b5a99c605d94a9a856",
+        "passed": true,
+        "created_and_cleaned": 23,
+        "executor_after_cleanup_status": 401,
+        "started_at": "2026-09-21T02:31:30.736285+00:00",
+        "finished_at": "2026-09-21T02:33:07.710243+00:00",
+        "failure_type": null,
+        "two_rank_result": [
+          {
+            "name": "two-rank-result",
+            "results": [
+              {
+                "user_lws_probe": "sum",
+                "rank": 0,
+                "result": 20
+              },
+              {
+                "user_lws_probe": "sum",
+                "rank": 1,
+                "result": 20
+              }
+            ],
+            "pods": [
+              {
+                "name": "gp-group-2d8781f095464566948b547d077c326b-0",
+                "uid": "03dbc4ab-0178-4d78-8018-5b87b572c815",
+                "node": "workstation1"
+              },
+              {
+                "name": "gp-group-2d8781f095464566948b547d077c326b-0-1",
+                "uid": "687a7664-653b-48c9-bbe3-aff0974c4d72",
+                "node": "spark-6bd6"
+              }
+            ]
+          }
+        ],
+        "gateway_reports": [
+          {
+            "name": "gateway-network-tls",
+            "reports": [
+              {
+                "namespace": "gp-serving-user-707a5ff122-gw",
+                "name": "allowed",
+                "uid": "8a91d696-732c-4938-aaaf-21d4cef843f2",
+                "gateway_probe": "allowed",
+                "success": true,
+                "resolved": true,
+                "attempts": 30,
+                "tls_rejected": false
+              },
+              {
+                "namespace": "gp-serving-user-707a5ff122-gw",
+                "name": "wrong-label",
+                "uid": "29325f06-b065-4167-a1b9-f398ecd4df01",
+                "gateway_probe": "wrong-label",
+                "success": false,
+                "resolved": true,
+                "attempts": 19,
+                "tls_rejected": false
+              },
+              {
+                "namespace": "gp-serving-user-707a5ff122-deny",
+                "name": "wrong-namespace",
+                "uid": "d7b2996f-fe55-4710-9547-798039de9ab8",
+                "gateway_probe": "wrong-namespace",
+                "success": false,
+                "resolved": true,
+                "attempts": 21,
+                "tls_rejected": false
+              }
+            ]
+          }
+        ],
+        "negative_probe_strength": "unclassified failures; not relied on for strict CNI acceptance"
+      },
+      {
+        "name": "live-squares",
+        "source": ".local/workloads-v088/live-squares/result.json",
+        "sha256": "3b75a24ecd57917c7a45b7a0a692aaa865febb512f56aeda43f25a69994b6541",
+        "passed": true,
+        "created_and_cleaned": 23,
+        "executor_after_cleanup_status": 401,
+        "started_at": "2026-09-21T02:33:54.436564+00:00",
+        "finished_at": "2026-09-21T02:35:42.432292+00:00",
+        "failure_type": null,
+        "two_rank_result": [
+          {
+            "name": "two-rank-result",
+            "results": [
+              {
+                "user_lws_probe": "squares",
+                "rank": 0,
+                "result": 60
+              },
+              {
+                "user_lws_probe": "squares",
+                "rank": 1,
+                "result": 60
+              }
+            ],
+            "pods": [
+              {
+                "name": "gp-group-1a9401c8abe345cfa1575035a32b9b5b-0",
+                "uid": "708bb9d2-b8b7-4dfd-bc46-513c811a49bd",
+                "node": "workstation1"
+              },
+              {
+                "name": "gp-group-1a9401c8abe345cfa1575035a32b9b5b-0-1",
+                "uid": "a88acbd2-d35e-474d-806d-a4cb4cf4a9d6",
+                "node": "spark-6bd6"
+              }
+            ]
+          }
+        ],
+        "gateway_reports": [
+          {
+            "name": "gateway-network-tls",
+            "reports": [
+              {
+                "namespace": "gp-serving-user-45d41f18c8-gw",
+                "name": "allowed",
+                "uid": "7b5365b4-9913-479f-868c-fd092538c61d",
+                "gateway_probe": "allowed",
+                "success": true,
+                "resolved": true,
+                "attempts": 31,
+                "tls_rejected": false,
+                "connect_timeouts": 0,
+                "connected": true
+              },
+              {
+                "namespace": "gp-serving-user-45d41f18c8-gw",
+                "name": "wrong-label",
+                "uid": "f1d9d3eb-506c-465a-8255-ee6bb1e70b47",
+                "gateway_probe": "wrong-label",
+                "success": false,
+                "resolved": true,
+                "attempts": 23,
+                "tls_rejected": false,
+                "connect_timeouts": 4,
+                "connected": false
+              },
+              {
+                "namespace": "gp-serving-user-45d41f18c8-deny",
+                "name": "wrong-namespace",
+                "uid": "b835bd45-1e20-4496-8f7f-9ce18f540509",
+                "gateway_probe": "wrong-namespace",
+                "success": false,
+                "resolved": true,
+                "attempts": 22,
+                "tls_rejected": false,
+                "connect_timeouts": 4,
+                "connected": false
+              }
+            ]
+          }
+        ],
+        "negative_probe_strength": "four TCP connect timeouts and no established connection"
+      }
+    ],
+    "postflight": {
+      "source": ".local/workloads-v088/postflight.json",
+      "sha256": "bbe5482b5c56afe6fef9c05cfa5032918bba49d89117cfe97e269209d564ae10",
+      "controllers_unchanged": 4,
+      "webhooks_unchanged": 2,
+      "objects_absent": 69,
+      "nodes": [
+        {
+          "name": "spark-6bd6",
+          "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+          "cordoned": false,
+          "conditions": {
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        },
+        {
+          "name": "workstation1",
+          "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+          "cordoned": false,
+          "conditions": {
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        },
+        {
+          "name": "workstation2",
+          "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+          "cordoned": true,
+          "conditions": {
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        }
+      ]
+    }
+  },
+  "failure_history": [
+    {
+      "source": ".local/workloads-v088/live-sum.log",
+      "note": "NetworkPolicy check rejected before LWS POST; all23 bootstrap objects cleaned. Changed empty ingress array to absent ingress with explicit Ingress isolation; subsequent requested/observed specs recorded and matched."
+    },
+    {
+      "source": ".local/workloads-v088/mypy-harness.log",
+      "note": "Initial broad harness import traversal reported51 existing diagnostics in3 previously imported harness files. Product346 files and changed2 harnesses checked separately and passed."
+    }
+  ],
+  "preservation": {
+    "frozen_files": 45,
+    "unchanged_migrations": 51,
+    "schema": 51,
+    "lock_unchanged": true,
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "historical_db_starts_or_migrations": 0
+  },
+  "packaging": {
+    "wheel_count": 7,
+    "source_data_files_matched": 408,
+    "sha256": {
+      ".local/wheels-v088/gpu_platform_client-0.1.0-py3-none-any.whl": "f24e7bb507f00c96150cbf9535e77c20e4b338f570727c6baf3a3287db69fd4c",
+      ".local/wheels-v088/gpu_platform_server-0.1.0-py3-none-any.whl": "0915356c2ce145e1cc428040bd9e51452c420353c28feb5d21ee6061306318af",
+      ".local/wheels-v088/gpu_platform_contracts-0.1.0-py3-none-any.whl": "7f7edc1e30192422d36578ec139ca89402e8e0e5b4130216d03a878363ae112c",
+      ".local/wheels-v088/gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      ".local/wheels-v088/gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      ".local/wheels-v088/gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+      ".local/wheels-v088/gpu_platform_cli-0.1.0-py3-none-any.whl": "65bce582502bf1a93028b8c0aed25635abebbcddfa0b6c456ae0b653ce81ecc9"
+    }
+  },
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "new_persistent_databases": 0,
+    "historical_db_starts_or_migrations": 0,
+    "gpu_pvc_host_existing_controller_mutations": 0,
+    "host_filesystem_repair_verified": false
+  },
+  "remaining": [
+    "operator placement/reference resolver and prepare API/CLI",
+    "full product API/control/data-plane deployment composition and real cluster user journey",
+    "persistent controller/Pod drift monitoring and independent fencing",
+    "actual user GPU model, drain, usage/termination evidence and Credit settlement",
+    "production OIDC/tenant bootstrap/login, deploy/restore/HA, long jobs and ETA"
+  ],
+  "sources": [
+    {
+      "title": "Kubernetes NetworkPolicy",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+    }
+  ],
+  "raw_logs": {
+    "build.log": {
+      "path": ".local/workloads-v088/build.log",
+      "sha256": "6c4855b834e52f8560044bcc7226d61533f4d3e8381ac0c407547dd9c9dc2d6c"
+    },
+    "collection.log": {
+      "path": ".local/workloads-v088/collection.log",
+      "sha256": "75ee676fe650132c9ff28e1962d099a4a9d989a33bc8e7cc187d26366d9cd88f"
+    },
+    "final-gateway.log": {
+      "path": ".local/workloads-v088/final-gateway.log",
+      "sha256": "35aba4210b3304b2a60e55e53a50f040727082efad7cf6ec3d8f79f4ec95d245"
+    },
+    "format-final.log": {
+      "path": ".local/workloads-v088/format-final.log",
+      "sha256": "1101014cc2e0a1bac3b21df48e2aff15fad3ae0b0518badd08ca8ee2d0fb78f4"
+    },
+    "gateway-final.log": {
+      "path": ".local/workloads-v088/gateway-final.log",
+      "sha256": "f3936f12fc5e4694f6d034b1a2ef2a6fb971c142b8beabdd21a73ba6b5478437"
+    },
+    "gateway-unit.log": {
+      "path": ".local/workloads-v088/gateway-unit.log",
+      "sha256": "2c6ee9f12b69b5f36b86b68e0516716845737ec81c86e70b4ed23a738f366561"
+    },
+    "harness-final.log": {
+      "path": ".local/workloads-v088/harness-final.log",
+      "sha256": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+    },
+    "live-squares.log": {
+      "path": ".local/workloads-v088/live-squares.log",
+      "sha256": "49a9200bc211d21ba6d2b5130f20f7cc83d3411b044fc3f1138b33e06f3634e8"
+    },
+    "live-sum-2.log": {
+      "path": ".local/workloads-v088/live-sum-2.log",
+      "sha256": "49a9200bc211d21ba6d2b5130f20f7cc83d3411b044fc3f1138b33e06f3634e8"
+    },
+    "live-sum.log": {
+      "path": ".local/workloads-v088/live-sum.log",
+      "sha256": "035303f1a8df7612b1fec150e8f51ab89f4f4936a37a9aeb6210922dceff4fe8"
+    },
+    "mypy-final.log": {
+      "path": ".local/workloads-v088/mypy-final.log",
+      "sha256": "1557e9dc60687815812909eae0b44fd878e6b8a8fb56835b76186afad78bee76"
+    },
+    "mypy-harness.log": {
+      "path": ".local/workloads-v088/mypy-harness.log",
+      "sha256": "b295697d840dcb3c78b677f6aef856370f06b940cf558788872a8d16a00c6bba"
+    },
+    "mypy.log": {
+      "path": ".local/workloads-v088/mypy.log",
+      "sha256": "a42483da6eb6abe89372a32f4e9d50d3c5a5b7357a2fccadd80063feaccbce62"
+    },
+    "openapi.log": {
+      "path": ".local/workloads-v088/openapi.log",
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    "regression.log": {
+      "path": ".local/workloads-v088/regression.log",
+      "sha256": "8d57359ba021bf1888f4190eb7935142925da071a010aa2a350e7db342f45b19"
+    },
+    "related-collection.log": {
+      "path": ".local/workloads-v088/related-collection.log",
+      "sha256": "ccb70a3a2dc016f2ba70f5da19f0691085d6d70674bdce86c75a4c4ba19370a6"
+    },
+    "ruff-final.log": {
+      "path": ".local/workloads-v088/ruff-final.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ruff.log": {
+      "path": ".local/workloads-v088/ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "unit.log": {
+      "path": ".local/workloads-v088/unit.log",
+      "sha256": "74f580f503535e74830580191aab871f8c37de1cdd26d7bc5cae64f461aca563"
+    },
+    "design.log": {
+      "path": ".local/workloads-v088/design.log",
+      "sha256": "33bdc38e120e0550e12478507489870d89ac83124ce21942537ab806143a3f57"
+    }
+  },
+  "changed_source_sha256": {
+    "packages/contracts/src/gpu_platform_contracts/serving_gateway.py": "06d858757e185fcfd69baa080042371d7cda2880cc469caaacb3f4e3524c2fac",
+    "packages/server/src/gpu_platform/adapters/serving_gateway_network.py": "e827b65ef997e219ab47dc7d37b2e2222ab9abd429400fabe6f06bd4661cd848",
+    "packages/server/src/gpu_platform/adapters/user_gateway.py": "71ccd3ec42201b1ed3577f570af43c71226625a01e32c759c7be1483287211cb",
+    "packages/server/src/gpu_platform/adapters/user_lws_runtime.py": "c02515420e8f7855b67ade0b766f291984aeb5e4b9ec249ee19dca6393e4ad95",
+    "scripts/user_gateway_live_probe.py": "64fffec4ac306c5eb8ebe10a52ba418ee599453ed3be674882a7cbc36fef8e0c",
+    "scripts/validate_user_lws_runtime_live.py": "00be6918c332ef3cfea63d66b7e7c2aa776038affb10e92846e12a50772a6a0a"
+  }
+}

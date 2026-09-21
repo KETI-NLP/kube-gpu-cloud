@@ -32,6 +32,10 @@ class UserLeaderWitness:
 
     def snapshot(self, group):
         self.runtime.scope(group, launch=True)
+        if "user_gateway" in group["binding"]:
+            from gpu_platform.adapters.serving_gateway_network import check_gateway
+
+            check_gateway(self.runtime.get, group)
         reader = ServingGraphReader(self.runtime)
         ns = group["binding"]["namespace"]
         lws = reader.get(self.runtime.path(group) + "/" + group_name(group["id"]))
@@ -157,9 +161,14 @@ class UserLeaderWitness:
 class UserHTTPSBackend:
     def __init__(self, config, prove):
         required = {"profile_id", "group_id", "lws_uid", "server", "path", "ca_file", "ca_sha256"}
-        if set(config) != required:
+        if set(config) not in (required, required | {"tls_server_name"}):
             raise ValueError("fixed user HTTPS configuration required")
         self.config = dict(config)
+        if "tls_server_name" in config:
+            from gpu_platform_contracts.serving_gateway import DNSName
+            from pydantic import TypeAdapter
+
+            TypeAdapter(DNSName).validate_python(config["tls_server_name"])
         for key in ("profile_id", "group_id", "lws_uid"):
             UUID(config[key])
         origin = urlsplit(config["server"])
@@ -201,6 +210,15 @@ class UserHTTPSBackend:
             str(group[k]) != self.config[c] for k, c in (("id", "group_id"), ("lws_uid", "lws_uid"))
         ):
             raise ValueError("wrong engine group")
+        if "user_gateway" in group["binding"]:
+            gateway = group["binding"]["user_gateway"]
+            if (
+                self.config.get("tls_server_name") != gateway["tls_server_name"]
+                or self.config["ca_sha256"] != gateway["ca_sha256"]
+            ):
+                raise ValueError("TLS identity differs from approved gateway binding")
+        elif "tls_server_name" in self.config:
+            raise ValueError("DNS TLS identity requires an approved gateway binding")
         expected_port = manifest(group)["spec"]["leaderWorkerTemplate"]["leaderTemplate"]["spec"][
             "containers"
         ][0]["readinessProbe"]["tcpSocket"]["port"]
@@ -237,6 +255,9 @@ class UserHTTPSBackend:
                 "X-Request-Id": str(UUID(request_id)),
             },
             timeout=min(10, remaining),
+            extensions={"sni_hostname": self.config["tls_server_name"]}
+            if "tls_server_name" in self.config
+            else {},
         ) as response:
             if (
                 response.status_code != 200

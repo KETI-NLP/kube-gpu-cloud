@@ -1,5 +1,9 @@
 # v0.87 — 사용자 실행 경로 등록·시작·JSON 추론 gateway
 
+v0.88: **[사용자 gateway NetworkPolicy·TLS 바인딩](user-serving-gateway-network.md)을 구현하고 실제 두 노드 CPU HTTPS 결과20/60과 잘못된 label/namespace 차단을 확인했다.** 전체69bootstrap 객체·executor를 정리하고 기존 controller/webhook·35DB를 보존했다. 제품 API 전체 클러스터 여정·운영 resolver·GPU/Credit은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 2026-09-21 KST, 기반 `fbd9258`. [현재 상태](status.md), [실행 커널 계약](user-serving-runtime.md), [검증 기록](../evidence/user-serving-dispatch-gateway-2026-09-21.json)을 함께 읽는다.
 
 운영자가 준비한 사용자 GroupAttempt에 경로를 등록하고, 사용자가 명시적으로 시작하며, 고정된 leader HTTPS로 사용자 JSON을 전달하는 API/Python/CLI와 전용 worker를 구현했다. 운영자 등록만으로 실행하지 않는다. 모델 이름·프로그램·JSON 필드는 사용자가 정한다. 기존 고정 모델 시험의 CompletionOutput/witness를 임의 프로그램에 적용하지 않는다.

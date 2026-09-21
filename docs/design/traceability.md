@@ -1,5 +1,9 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.88: **[사용자 gateway NetworkPolicy·TLS 바인딩](user-serving-gateway-network.md)을 구현하고 실제 두 노드 CPU HTTPS 결과20/60과 잘못된 label/namespace 차단을 확인했다.** 전체69bootstrap 객체·executor를 정리하고 기존 controller/webhook·35DB를 보존했다. 제품 API 전체 클러스터 여정·운영 resolver·GPU/Credit은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.87: **[사용자 실행 경로 등록·공개 실험 start·인증된 JSON gateway](user-serving-dispatch-gateway.md)를 API/Python/CLI와 전용 worker에 연결했다.** 현재 권한·승인 세대·양 Pod UID, 응답 유실/중지 뒤 재전송·결과 차단을 새 DB와 loopback TLS에서 검증했다. 실제 클러스터 gateway ingress/TLS·자동 참조 resolver·사용자 GPU/Credit 수용은 남으며 [현재 상태](status.md)를 따른다.
 
 아래는 이전 단계 기록이다.
@@ -643,3 +647,12 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-49/50/87, UR-01, UW-LWS-2b/3a | [등록/호출 계약](user-serving-dispatch-gateway.md), API/Python/CLI·DB route/start·전용 worker·generic JSON TLS | 운영 resolver/prepare·실제 gateway ingress/TLS·두 사용자 프로그램 여정 |
 | FR-02/03/14/15, UR-02 | 현재 caller/owner/승인자·정책/기한·등록 Pod 세대·Unknown/Withheld·단일 발송·미확정 hold 보존 | 지속 drift 감시·독립 종료/반환 증거·사용자 GPU/Credit |
 | UW-LWS-3b/4 | [새 DB/loopback 증거](../evidence/user-serving-dispatch-gateway-2026-09-21.json), OIDC·동시 요청·감사 rollback·graph/TLS 부정 시험 | 실제 클러스터 drain·양 rank 장애·모델 정확도/분할·운영 SSO/HA |
+
+
+## v0.88 gateway 네트워크/TLS 수용
+
+| 요구·티켓 | 구현·검증 | 남은 수용 |
+| --- | --- | --- |
+| FR-49/50/87, UW-LWS-3c-network | [네트워크/TLS 계약](user-serving-gateway-network.md): 운영 namespace/SA/Pod·Secret pin, leader 전용 mount·정확한 정책 집합·DNS TLS 신원, 실제 CPU 두 노드20/60·CNI 부정 시험 | 전체 제품 API/CLI→클러스터 여정·GPU 모델 |
+| FR-02/03, UR-01, UW-LWS-2c | 현재 route/승인자·Secret·gateway spec·정책 재검사, 원자 prepare binding·TLS 불일치 POST0 | 운영 placement/참조 resolver·control/data-plane 배포 |
+| FR-14/15, UR-02, UW-LWS-3d/4 | [검증 JSON](../evidence/user-serving-gateway-network-2026-09-21.json), 보존35DB·69bootstrap 정리·기존 Credit 회귀 | 독립 사용량/반환·drain·사용자 GPU/Credit 실제 정산 |

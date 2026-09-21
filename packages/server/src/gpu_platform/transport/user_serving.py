@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from fastapi import Header
-from gpu_platform_contracts.serving_routes import UserServingRoute
+from gpu_platform_contracts.serving_gateway import ServingRoute
 from gpu_platform_contracts.user_invocations import UserInvocationInput
 
 from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
@@ -21,7 +21,7 @@ def register_user_serving(app, service, run, token, key, catalog):
     @app.post(path + "/route")
     def register(
         deployment_id: UUID,
-        body: UserServingRoute,
+        body: ServingRoute,
         authorization: str | None = Header(default=None),
         idempotency_key: str | None = Header(default=None),
         if_match: str | None = Header(default=None),

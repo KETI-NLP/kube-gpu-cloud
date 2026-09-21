@@ -11661,6 +11661,127 @@
         "title": "UserServingDraft",
         "type": "object"
       },
+      "UserServingGatewayRoute": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "client_policy": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "contract": {
+            "const": "user-serving-gateway-route-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "controllers": {
+            "items": {
+              "$ref": "#/components/schemas/ControllerPin"
+            },
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Controllers",
+            "type": "array"
+          },
+          "dns_pod_labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "maxProperties": 16,
+            "minProperties": 1,
+            "title": "Dns Pod Labels",
+            "type": "object"
+          },
+          "dns_service": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "dns_spec_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Dns Spec Sha256",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "gateway_policy": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "lws_webhooks": {
+            "items": {
+              "$ref": "#/components/schemas/WebhookPin"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Lws Webhooks",
+            "type": "array"
+          },
+          "manifest_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Manifest Sha256",
+            "type": "string"
+          },
+          "network_policy": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "runtime_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Runtime Sha256",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "tenant_id",
+          "project_id",
+          "pool_id",
+          "group_id",
+          "attempt_id",
+          "runtime_sha256",
+          "manifest_sha256",
+          "network_policy",
+          "dns_service",
+          "dns_spec_sha256",
+          "dns_pod_labels",
+          "controllers",
+          "lws_webhooks",
+          "issued_at",
+          "expires_at",
+          "gateway_policy",
+          "client_policy"
+        ],
+        "title": "UserServingGatewayRoute",
+        "type": "object"
+      },
       "UserServingRoute": {
         "additionalProperties": false,
         "properties": {
@@ -24226,7 +24347,22 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UserServingRoute"
+                "discriminator": {
+                  "mapping": {
+                    "user-serving-gateway-route-v1": "#/components/schemas/UserServingGatewayRoute",
+                    "user-serving-isolated-route-v1": "#/components/schemas/UserServingRoute"
+                  },
+                  "propertyName": "contract"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserServingRoute"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UserServingGatewayRoute"
+                  }
+                ],
+                "title": "Body"
               }
             }
           },

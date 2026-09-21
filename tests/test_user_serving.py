@@ -61,7 +61,7 @@ def reserve(h, row, revision=1, key="reserve"):
     )
 
 
-def prepare(h):
+def prepare(h, *, gateway=None):
     installed(h)
     configure_credit(h, kind="user-lws")
     d = draft(h)
@@ -92,7 +92,7 @@ def prepare(h):
         secrets=[],
     )
     result = ServingGroupService(h.db.uow).prepare(
-        h.token, row["id"], 2, b, "prepare", user_runtime=runtime
+        h.token, row["id"], 2, b, "prepare", user_runtime=runtime, user_gateway=gateway
     )
     return row, b, runtime, result
 

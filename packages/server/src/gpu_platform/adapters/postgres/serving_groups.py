@@ -41,10 +41,19 @@ class ServingGroups:
                 "binding": binding,
                 "deadline": deadline,
             }
+            gateway = execution.get("gateway")
+            if gateway is not None:
+                from gpu_platform_contracts.serving_gateway import ServingGatewayBinding
+
+                gateway = ServingGatewayBinding.model_validate(gateway).model_dump(mode="json")
             compiled = compile_user_group(
-                group, execution["draft"], execution["policy"], runtime, now=now
+                group, execution["draft"], execution["policy"], runtime, now=now, gateway=gateway
             )
-            binding = {**binding, "user_runtime": runtime}
+            binding = {
+                **binding,
+                "user_runtime": runtime,
+                **({"user_gateway": gateway} if gateway is not None else {}),
+            }
         row = self.c.execute(
             """INSERT INTO control.serving_groups(id,deployment_id,tenant_id,project_id,
             workload_id,attempt_id,binding,compiled_manifest,start_before,deadline)

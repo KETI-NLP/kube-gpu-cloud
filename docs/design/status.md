@@ -1,3 +1,23 @@
+# v0.88 현재 상태 — 사용자 gateway 네트워크·TLS 실제 CPU 수용
+
+2026-09-21 KST, 기반 `c38341c`, branch main. [새 계약·실측·다음 티켓](user-serving-gateway-network.md) → [검증 JSON](../evidence/user-serving-gateway-network-2026-09-21.json) → [시험 범위](user-serving-gateway-live-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+**운영 gateway namespace/SA/Pod 신원, leader 전용 TLS Secret mount, 정확한 NetworkPolicy 집합과 TLS DNS 신원을 연결했다.** gateway binding을 내부 prepare의 원자 트랜잭션에 보존하고, route v2에서 engine/client 정책 UID를 고정한다. catalog는 호출 witness 전에 현재 route/승인자·정책/Secret/Pod를 재확인한다. literal leader IP와 TLS 이름을 분리해 Pod IP 할당 전 인증서를 준비할 수 있다. 기존 isolated 경로는 유지한다.
+
+실제 workstation1·spark-6bd6의 사용자 CPU probe에서 두 노드 합산20·제곱합60을 HTTPS로 받았다. 승인 gateway는 연결됐고 다른 label/namespace는 각각 TCP connect timeout4회·연결0을 확인했다. 첫 NetworkPolicy 검사 실패와 초기 부정 probe의 제한도 기록했다. 성공 caller의 DNS 준비 재시도30/31회는 SLA 수용으로 표현하지 않는다.
+
+총3scope/69bootstrap 객체 전부 UID 조건부 정리·사후404, executor3개401, 기존 controller4개/webhook2개 UID/설정 보존을 확인했다. GPU/PVC/host/기존 controller 변경0, 새 persistent DB0, 기존35DB 시작/migrate0·모두 정지다. 개발 호스트 san-Precision-5820-Tower와 실행 클러스터를 구별했다. 두 worker는 사전/사후 Ready·압력 없음이며 workstation2는 control-plane/etcd·cordoned다. 호스트 디스크 수리 완료를 확인한 것은 아니다.
+
+관련 고유 **211시험 최종 통과**(신규22개); 전체3,621개는 수집만 했다. Ruff/format558파일·mypy346제품/변경 harness2·OpenAPI/268요구/원본11hash·7wheel/408source/data를 확인했다. schema051·기존 SQL51개·동결45자료·uv.lock을 보존했다. 원시 자료 `.local/workloads-v088/`, wheel `.local/wheels-v088/`를 보존한다. 초기 harness mypy가 따라간 기존3파일의51진단은 별도 로그로 보존했고 제품 전체와 변경 harness의 범위를 나누어 최종 검증했다.
+
+**전체 제품 API→등록→start→추론→stop의 클러스터 여정은 아직 남는다.** 이번 실제 caller는 권한 없는 표준 라이브러리 CPU probe이고 API/OIDC/journal·제품 HTTPS adapter는 로컬 DB/TLS 시험이다. 현재 client 정책은 외부 API ingress·DB/Kubernetes API egress를 열지 않으므로 전체 API 서버 배포 정책으로 사용할 수 없다. 내부 prepare만 있으며 운영 placement/참조 resolver도 남는다. 기본 일반 운영 gate는 유지한다.
+
+다음 큰 묶음은 **UW-LWS-2c/3c-composition**: 운영 resolver/prepare API·CLI와 control/data-plane 구성을 연결하고 새 DB/scope에서 제품 API 사용자 여정을 수용한다. 이어 **3d/4**: 양 rank 장애/재시작·drain·독립 사용량/종료 증거·실제 GPU 모델/Credit 정산을 대조한다. API404를 물리 반환으로 해석하거나 Unknown hold를 자동 해제하지 않는다. 운영 OIDC 제공자·tenant bootstrap/CLI login, 배포/복구/HA·장기 실행/ETA·선택 UI는 별도 남은 범위다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.87 현재 상태 — 운영 경로 등록·사용자 시작·JSON 추론 gateway
 
 2026-09-21 KST, 기반 `fbd9258`, branch main. [등록·호출 계약/다음 티켓](user-serving-dispatch-gateway.md) → [검증 JSON](../evidence/user-serving-dispatch-gateway-2026-09-21.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.

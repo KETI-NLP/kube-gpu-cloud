@@ -48,7 +48,17 @@ class ServingGroupService:
     def __init__(self, uow):
         self.uow = uow
 
-    def prepare(self, credential, deployment_id, revision, values, key, *, user_runtime=None):
+    def prepare(
+        self,
+        credential,
+        deployment_id,
+        revision,
+        values,
+        key,
+        *,
+        user_runtime=None,
+        user_gateway=None,
+    ):
         with self.uow() as u:
             actor = ServingDeployments.actor(u, credential)
             row = u.serving.get(actor, deployment_id)
@@ -69,8 +79,9 @@ class ServingGroupService:
                     "draft": draft.model_dump(mode="json"),
                     "policy": policy["policy"],
                     "runtime": user_runtime,
+                    "gateway": user_gateway,
                 }
-            elif user_runtime is not None:
+            elif user_runtime is not None or user_gateway is not None:
                 raise Problem(
                     "ServingBindingInvalid", 422, "시험 profile은 사용자 바인딩을 받지 않습니다."
                 )
@@ -80,7 +91,14 @@ class ServingGroupService:
                 {
                     "revision": revision,
                     "binding": bound,
-                    **({"user_runtime": user_runtime} if execution else {}),
+                    **(
+                        {
+                            "user_runtime": user_runtime,
+                            **({"user_gateway": user_gateway} if user_gateway is not None else {}),
+                        }
+                        if execution
+                        else {}
+                    ),
                 }
             )
             replay = u.operations.replay(actor, row["project_id"], action, key, digest)

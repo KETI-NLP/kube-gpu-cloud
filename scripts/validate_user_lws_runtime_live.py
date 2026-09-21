@@ -61,6 +61,11 @@ def main():
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--stack-record", type=Path, required=True)
     parser.add_argument("--variant", choices=("sum", "squares"), required=True)
+    parser.add_argument(
+        "--gateway",
+        action="store_true",
+        help="Bounded CPU gateway ingress/TLS positive and negative probes",
+    )
     args = parser.parse_args()
     args.directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     scope = Scope(args.kubeconfig, args.directory)
@@ -78,6 +83,7 @@ def main():
         "passed": False,
         "public_admission": False,
         "credit_settled": False,
+        "gateway_probe": args.gateway,
     }
     output = args.directory / "result.json"
     api, runtime, group = None, None, None
@@ -91,6 +97,10 @@ def main():
         record["uncertain_create"] = {"path": path + "/" + body["metadata"]["name"]}
         save(output, record)
         obj = scope.call("POST", path, body)
+        if body.get("kind") == "NetworkPolicy":
+            record.setdefault("network_policies", []).append(
+                {"requested": body, "observed_spec": obj["spec"]}
+            )
         record["created"].append(
             {"path": path + "/" + obj["metadata"]["name"], "uid": obj["metadata"]["uid"]}
         )
@@ -262,7 +272,12 @@ def main():
         s["images"] = [
             {"architecture": r["architecture"], "reference": r["probe_image"]} for r in RANKS
         ]
-        s["argv"] = ["python3", "-u", "-c", PROGRAM, args.variant]
+        program = PROGRAM
+        if args.gateway:
+            from user_gateway_live_probe import ENGINE
+
+            program = ENGINE
+        s["argv"] = ["python3", "-u", "-c", program, args.variant]
         draft["options"]["worker_argv"] = s["argv"]
         s["resources"].update(
             gpu_per_node=0,
@@ -314,7 +329,22 @@ def main():
             "deadline": deadline,
             "lws_uid": None,
         }
-        group["compiled_manifest"] = compile_user_group(group, draft, policy, binding, now=now)
+        gateway, gateway_pins, gateway_pods = None, {}, []
+        if args.gateway:
+            from user_gateway_live_probe import prepare as prepare_gateway
+
+            gateway, gateway_pins, gateway_pods = prepare_gateway(
+                create,
+                lambda p: scope.call("GET", p),
+                args.directory,
+                group,
+                binding,
+                dns_service,
+                args.variant,
+            )
+        group["compiled_manifest"] = compile_user_group(
+            group, draft, policy, binding, now=datetime.now(UTC), gateway=gateway
+        )
         bound["user_runtime"] = binding
         net = create(
             "/apis/networking.k8s.io/v1/namespaces/" + namespace + "/networkpolicies",
@@ -345,6 +375,15 @@ def main():
                 },
             ],
         }
+        if args.gateway:
+            role["rules"].append(
+                {
+                    "apiGroups": [""],
+                    "resources": ["secrets"],
+                    "resourceNames": ["engine-tls"],
+                    "verbs": ["get"],
+                }
+            )
         rbac = "/apis/rbac.authorization.k8s.io/v1"
         create(rbac + "/namespaces/" + namespace + "/roles", role)
         subject = {"kind": "ServiceAccount", "name": "executor", "namespace": namespace}
@@ -362,6 +401,44 @@ def main():
                 },
             },
         )
+        if gateway:
+            gateway_ns = gateway["namespace"]["name"]
+            create(
+                rbac + "/namespaces/" + gateway_ns + "/roles",
+                {
+                    "apiVersion": "rbac.authorization.k8s.io/v1",
+                    "kind": "Role",
+                    "metadata": {"name": "gateway-reader", "namespace": gateway_ns},
+                    "rules": [
+                        {
+                            "apiGroups": [""],
+                            "resources": ["serviceaccounts"],
+                            "resourceNames": ["caller"],
+                            "verbs": ["get"],
+                        },
+                        {"apiGroups": [""], "resources": ["pods"], "verbs": ["list"]},
+                        {
+                            "apiGroups": ["networking.k8s.io"],
+                            "resources": ["networkpolicies"],
+                            "verbs": ["list"],
+                        },
+                    ],
+                },
+            )
+            create(
+                rbac + "/namespaces/" + gateway_ns + "/rolebindings",
+                {
+                    "apiVersion": "rbac.authorization.k8s.io/v1",
+                    "kind": "RoleBinding",
+                    "metadata": {"name": "gateway-reader", "namespace": gateway_ns},
+                    "subjects": [subject],
+                    "roleRef": {
+                        "apiGroup": "rbac.authorization.k8s.io",
+                        "kind": "Role",
+                        "name": "gateway-reader",
+                    },
+                },
+            )
         cr = create(
             rbac + "/clusterroles",
             {
@@ -373,7 +450,12 @@ def main():
                         "apiGroups": [""],
                         "resources": ["namespaces"],
                         "resourceNames": sorted(
-                            {namespace, "kube-system", *[p["namespace"]["name"] for p in pins]}
+                            {
+                                namespace,
+                                "kube-system",
+                                *[p["namespace"]["name"] for p in pins],
+                                *([gateway["namespace"]["name"]] if gateway else []),
+                            }
                         ),
                         "verbs": ["get"],
                     },
@@ -462,6 +544,8 @@ def main():
             "issued_at": now.isoformat(),
             "expires_at": deadline.isoformat(),
         }
+        if gateway:
+            route.update(contract="user-serving-gateway-route-v1", **gateway_pins)
         save(args.directory / "route.json", route)
         save(args.directory / "group.json", group)
         runtime = UserLwsRuntime(api, route)
@@ -508,6 +592,10 @@ def main():
                 for p in pods
             ],
         )
+        if gateway:
+            from user_gateway_live_probe import collect
+
+            stage("gateway-network-tls", reports=collect(scope, gateway_pods))
         record["passed"] = True
     except Exception as error:
         record["failure_type"] = type(error).__name__
