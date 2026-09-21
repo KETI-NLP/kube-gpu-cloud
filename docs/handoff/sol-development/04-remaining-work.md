@@ -20,7 +20,7 @@
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | 외부 anchor+current/historical DB Pending receipt 로컬 완료(v0.107), 운영/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | current-authority item disposition receipt 로컬 완료(v0.108), 운영/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -411,6 +411,14 @@ anchor/integrity/risk blocker를 하나의 receipt에 결합한다. exact anchor
 처리, 외부 evidence 의미, dump→DB 복원 결합을 승인하지 않으며 process gate는 계속 실패한다. 이는 합성 로컬 receipt다.
 실제 위험별 current-authority disposition evidence, 운영 dump restore log, 외부 journal/archive/key 복원, current cluster,
 systemd/two-stage 승인과 재개 후 중복 효과0은 남아 P3-V2 전체 완료가 아니다.
+
+**v0.108 disposition 결과:** [current-authority disposition 계약](../../design/restore-disposition.md)은 v0.107의
+위험 count를 item/revision/target inventory로 고정하고 current anchor에 결합된 두 Ed25519 authority의 restore
+binding과 item별 disposition을 검증한다. verifier는 서명 주장이 아니라 현재 DB의 credential tombstone, lease
+Revoke event/CAS generation, command terminal state, invocation termination receipt/slot과 Unknown 잔존으로 결과를
+재계산한다. 기존 제품 처리 경로로 첫 다섯 범주를 완료해도 Unknown reservation/Credit/execution과 독립 restore 실행
+관측 부재 때문에 process gate는 계속 닫힌다. 실제 운영 dump/log, 외부 journal/archive/key 복원, current cluster와
+systemd/two-stage 승인·재개 후 중복 효과0은 남아 P3-V2 전체 완료가 아니다.
 
 ### RC: 첫 배포판 종료
 

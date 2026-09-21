@@ -468,6 +468,39 @@ def main():
                 choices=sorted(set(PROCESS_ROLES) - {"migration"}),
                 required=True,
             )
+    disposition_inventory_parser = subparsers.add_parser("restore-disposition-inventory")
+    disposition_inventory_parser.add_argument(
+        "--reconciliation-directory", type=Path, required=True
+    )
+    disposition_inventory_parser.add_argument("--reconciliation-sha256", required=True)
+    disposition_inventory_parser.add_argument("--database-credential", type=Path, required=True)
+    disposition_inventory_parser.add_argument("--output", type=Path, required=True)
+    for name in (
+        "restore-disposition-bundle",
+        "verify-restore-disposition-bundle",
+        "restore-disposition-process-gate",
+    ):
+        disposition_parser = subparsers.add_parser(name)
+        disposition_parser.add_argument("--quarantine-directory", type=Path, required=True)
+        disposition_parser.add_argument("--quarantine-sha256", required=True)
+        disposition_parser.add_argument("--reconciliation-directory", type=Path, required=True)
+        disposition_parser.add_argument("--reconciliation-sha256", required=True)
+        disposition_parser.add_argument("--database-credential", type=Path, required=True)
+        disposition_parser.add_argument("--inventory", type=Path, required=True)
+        disposition_parser.add_argument("--inventory-sha256", required=True)
+        disposition_parser.add_argument("--restore-binding", type=Path, required=True)
+        disposition_parser.add_argument("--risk-disposition", type=Path, required=True)
+        if name == "restore-disposition-bundle":
+            disposition_parser.add_argument("--output", type=Path, required=True)
+        else:
+            disposition_parser.add_argument("--directory", type=Path, required=True)
+            disposition_parser.add_argument("--bundle-sha256", required=True)
+        if name == "restore-disposition-process-gate":
+            disposition_parser.add_argument(
+                "--process",
+                choices=sorted(set(PROCESS_ROLES) - {"migration"}),
+                required=True,
+            )
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -626,6 +659,53 @@ def main():
                     args.bundle_sha256,
                     process=args.process,
                 )
+        elif args.command in {
+            "restore-disposition-inventory",
+            "restore-disposition-bundle",
+            "verify-restore-disposition-bundle",
+            "restore-disposition-process-gate",
+        }:
+            from gpu_platform.entrypoints.restore_disposition import (
+                restore_disposition_bundle,
+                restore_disposition_inventory,
+                restore_disposition_process_gate,
+                verify_restore_disposition_bundle,
+            )
+
+            if args.command == "restore-disposition-inventory":
+                result = restore_disposition_inventory(
+                    args.reconciliation_directory,
+                    args.reconciliation_sha256,
+                    args.database_credential,
+                    args.output,
+                )
+            else:
+                disposition_common = (
+                    args.quarantine_directory,
+                    args.quarantine_sha256,
+                    args.reconciliation_directory,
+                    args.reconciliation_sha256,
+                    args.database_credential,
+                    args.inventory,
+                    args.inventory_sha256,
+                    args.restore_binding,
+                    args.risk_disposition,
+                )
+                if args.command == "restore-disposition-bundle":
+                    result = restore_disposition_bundle(*disposition_common, output=args.output)
+                elif args.command == "verify-restore-disposition-bundle":
+                    result = verify_restore_disposition_bundle(
+                        *disposition_common,
+                        directory=args.directory,
+                        expected_sha256=args.bundle_sha256,
+                    )
+                else:
+                    result = restore_disposition_process_gate(
+                        *disposition_common,
+                        process=args.process,
+                        directory=args.directory,
+                        expected_sha256=args.bundle_sha256,
+                    )
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

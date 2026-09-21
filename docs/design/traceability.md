@@ -851,3 +851,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-14/15, UR-02, UW-LWS-3d/4 | 단일 invocation/replay·Unknown hold 보존, [실행 신원/default-false 검사](../../tests/test_user_gateway_graph.py) | drain·양 rank 장애/재시작·독립 전체 반환/fence·GPU 모델/Credit 정산 |
 
 실제 클러스터 수용 결과와 실패/정리 이력은 [현재 상태](status.md)를 따른다. 기존268요구의 전체 완료를 뜻하지 않는다.
+
+## v0.108 복원 current-authority disposition
+
+| 요구·티켓 | 구현·검증 | 남은 수용 |
+| --- | --- | --- |
+| NFR-01, P3-V2 | [disposition 계약](restore-disposition.md), item inventory·target pin·current-anchor Ed25519 authority와 불변 bundle/verifier | 실제 운영 dump의 독립 restore 실행 관측·외부 artifact 복원·systemd 격리/승인 |
+| FR-02·03·26, AT-04·08 | 현재 DB의 credential tombstone, lease Revoke event/CAS, command terminal, invocation termination/slot을 signed claim과 exact 대조 | current cluster owner UID/epoch/allocation·재개 후 중복 dispatch0 |
+| FR-14·15·16, UR-02 | 기존 제품 처리 경로만 사용하고 Unknown reservation/Credit hold/execution을 유지; process/issuance/dispatch/release gate는 항상 false | 독립 allocation/accounting/runtime 증거에 따른 운영 Unknown 처분 |
+
+이는 새 `/tmp` PostgreSQL과 합성 외부 authority/artifact의 로컬 검증이다. 원본268행이나 P3-V2 전체 완료를 뜻하지 않는다.

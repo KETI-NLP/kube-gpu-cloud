@@ -1,0 +1,196 @@
+{
+  "version": "0.108",
+  "date": "2026-09-21",
+  "base_commit": "0501ece",
+  "scope": "P3-V2 current-authority dump-to-target binding and per-item restored-risk disposition receipt; synthetic local drill; partial",
+  "implementation": {
+    "inventory_contract": "gpu-platform-restore-disposition-inventory/v1",
+    "bundle_contract": "gpu-platform-restore-disposition-bundle/v1",
+    "receipt_contract": "gpu-platform-restore-disposition-receipt/v1",
+    "current_authority_contract": "gpu-platform-restore-current-authority/v1",
+    "restore_binding_contract": "gpu-platform-database-restore-binding/v1",
+    "risk_disposition_contract": "gpu-platform-restore-risk-disposition/v1",
+    "restored_risk_categories": 8,
+    "current_authority_signatures": 2,
+    "signature_algorithm": "Ed25519 domain separated",
+    "database_target_identity_pinned": true,
+    "command_and_log_content_hash_pinned": true,
+    "live_database_outcomes_recomputed_read_only": true,
+    "signed_claim_can_override_database_outcome": false,
+    "unknown_retention_required": true,
+    "restore_quarantined": true,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "database_restore_execution_independently_observed": false,
+    "activation_command_added": false,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "cluster_contact": 0,
+    "database_mutations_by_verifier": 0,
+    "host_or_service_changes": 0,
+    "support_accepted": false
+  },
+  "outcome_rules": {
+    "restored_access_credentials": "lease revision or revocation generation/state or issuer epoch/key changed; expiry alone is insufficient",
+    "restored_invocation_credentials": "durable revoked_at exists",
+    "restored_approved_access_leases": "Revoked with advanced revision/generation and immutable Revoke event",
+    "restored_pending_or_issued_commands": "kind-specific terminal state",
+    "restored_unresolved_invocation_slots": "slot absent plus termination receipt or pre-existing Succeeded state",
+    "restored_unknown_reservations": "same reservation remains Unknown",
+    "restored_unknown_credit_holds": "same hold remains Unknown",
+    "restored_unknown_executions": "same attempt/group/deployment/invocation remains an Unknown state"
+  },
+  "tests": {
+    "new_cases": 6,
+    "new_only_final_run": {
+      "passed": 6,
+      "failed": 0,
+      "elapsed_seconds": 28.72,
+      "selection": [
+        "tests/test_restore_disposition.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "direct_restore_run": {
+      "passed": 41,
+      "failed": 0,
+      "elapsed_seconds": 112.56,
+      "selection": [
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_restore_disposition.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "expanded_related_final_run": {
+      "passed": 109,
+      "failed": 0,
+      "elapsed_seconds": 255.78,
+      "selection": [
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_upgrade.py",
+        "tests/test_credit_upgrade.py",
+        "tests/test_agent_routes_upgrade.py",
+        "tests/test_observation_review_upgrade.py",
+        "tests/test_serving_invocations_upgrade.py",
+        "tests/test_user_serving_upgrade.py",
+        "tests/test_volcano_checkpoint_upgrade.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_restore_disposition.py",
+        "tests/test_pilot_deployment.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "final_code_scope_note": "The final owner-private, authority-validity and exact-manifest hardening is covered by the final 6-case and final 41-case runs; the 109-case run supplies the unchanged upgrade and pilot regression portion.",
+    "intermediate_attempts_not_counted_as_final": [
+      {
+        "errors": 5,
+        "reason": "sandbox Unix-socket policy prevented the disposable PostgreSQL fixture from starting; the approved /tmp fixture run was used instead"
+      },
+      {
+        "passed": 1,
+        "failed": 4,
+        "reason": "development-time reconciliation/inventory argument wiring error"
+      },
+      {
+        "passed": 4,
+        "failed": 1,
+        "reason": "CLI fail-closed error is intentionally redacted to deployment planning failed with exit code 2"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3947,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "two current anchors bind exact purpose, generation, state digest, authority, epoch, public key and validity",
+      "a signed completion claim cannot override the current database item outcome",
+      "restore command or log drift and signature-domain or bundle tamper fail closed",
+      "existing access lease, invocation credential, serving command and independent termination product paths validate non-Unknown handling",
+      "Unknown reservation, Credit hold and execution remain Unknown and continue to block activation",
+      "eight concurrent writers have exactly one bundle creation winner",
+      "the process gate revalidates all sources and still denies runtime start",
+      "CLI output omits paths, DSN values, private evidence and positive activation claims"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 632,
+    "mypy_product_files": 387,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_v093_backup_used": false,
+    "actual_external_journals_or_keys_restored": 0,
+    "actual_credential_or_lease_dispositions": 0,
+    "synthetic_fixture_product_path_dispositions": true,
+    "actual_command_or_invocation_replays": 0,
+    "actual_unknown_releases": 0,
+    "actual_restore_process_starts": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "The signed restore binding validates the current authority declaration and artifacts but is not an independent observation that pg_restore produced the audited target",
+    "External authority, dump, command, log and database graph inputs are synthetic local fixtures",
+    "Retained Unknown reservation, Credit hold and execution items remain blockers and are not released by this receipt",
+    "No current cluster owner UID, epoch, allocation or independent allocation release fence was contacted",
+    "No restore-specific systemd integration, two-stage operator approval or process resume path exists",
+    "P3-V2 remains incomplete and successful disposition verification does not authorize process start, credential issuance, dispatch or Unknown release"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0108-final3",
+    "count": 7,
+    "matched_source_data_files": 455,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "fc6f38385173f9d536e469f3bdb688612a852f287a4eeddb6a2befc43ce1e641",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "In an explicitly approved isolated restore environment, bind an actual dump and independently observed restore execution to restored external artifacts and current cluster owner/allocation state; keep every runtime process gate closed until P2-D1 live installation and two-stage approval evidence exist",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "7651af7b4c9d6d228763b8627e28c234cd2b6fe140b7f090f16f09fa3a511104",
+    "packages/server/src/gpu_platform/entrypoints/restore_disposition.py": "3c8475e7e68c44797da6cb5f79fa728dc825f577fc9e747625708a989a747dd0",
+    "tests/test_restore_disposition.py": "276d650d5be5ae65164b334b154fb3c840f9a11d334d5adbb4230f4534908c45",
+    "docs/design/restore-disposition.md": "7b8900fe7293ea7d42842799f0552f230c4dd08d7eddd906dad253f7d6ad554d",
+    "docs/design/status.md": "4c91b306a6fe53c41825c22f8262faefbdc0a562b3105de407565cff9e7fe7ee",
+    "docs/design/traceability.md": "c7d6f2b9a48ccfdcef1e856ab5ea353d2a802899823e536a6c94bc2de79ba3a0",
+    "docs/handoff/sol-development/README.md": "ebc167140d5a38049086757e913bf2562322227858a733c37761e864d28209b0",
+    "docs/handoff/sol-development/03-code-map.md": "249dff2d74861d7e0ba02d1077b00fba34dea36519b4e1a659c8f05d098ca0ff",
+    "docs/handoff/sol-development/04-remaining-work.md": "b34408c778e5757311db3ef3c44647e1cc054a3dc3199a4fc963b9f3860c4865",
+    "docs/handoff/sol-development/05-test-runbook.md": "7a9e75ecccdc198cd3941ae575bb0ce91db3426ae98cae544cbe453116724aa8"
+  }
+}

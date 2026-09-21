@@ -223,6 +223,33 @@ gpu-platform-deploy restore-reconciliation-process-gate \
 `database_backup_binding_semantics_validated=false`인 동안 snapshot과 dump가 실제 같은 복원 계보라고 주장하지 않는다.
 직접 회귀는 `tests/test_restore_reconciliation.py`이며 새 `/tmp` PostgreSQL만 사용한다.
 
+v0.108은 먼저 item inventory를 고정하고, current anchor에 결합된 authority가 별도로 생성한 binding/disposition을
+검증한다. `RESTORE_BINDING`에는 owner-private command/log reference와 그 SHA가, `RISK_DISPOSITION`에는 inventory
+ordinal별 결과가 있어야 한다. private key를 이 명령이나 저장소에 넣지 않는다.
+
+```bash
+gpu-platform-deploy restore-disposition-inventory \
+  --reconciliation-directory /absolute/private/reconciliation-bundle \
+  --reconciliation-sha256 RECORDED_RECONCILIATION_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --output /absolute/private/disposition-inventory.json
+gpu-platform-deploy restore-disposition-bundle \
+  --quarantine-directory /absolute/private/restore-bundle \
+  --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --reconciliation-directory /absolute/private/reconciliation-bundle \
+  --reconciliation-sha256 RECORDED_RECONCILIATION_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --inventory /absolute/private/disposition-inventory.json \
+  --inventory-sha256 RECORDED_INVENTORY_SHA256 \
+  --restore-binding /absolute/private/restore-binding.json \
+  --risk-disposition /absolute/private/risk-disposition.json \
+  --output /new/private/disposition-bundle
+```
+
+verify/gate는 같은 입력에 `--directory`와 기록한 `--bundle-sha256`을 더한다. gate는 handling이 모두 검증돼도
+실패해야 정상이다. Unknown을 timeout·SQL로 해제하거나 signed claim을 DB 상태 대신 사용하지 않는다. 직접 회귀는
+`tests/test_restore_disposition.py`이고 실제 제품 처리 경로와 Unknown 잔존을 함께 확인한다.
+
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash

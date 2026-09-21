@@ -1,3 +1,38 @@
+# v0.108 현재 상태 — current-authority 복원 disposition receipt
+
+2026-09-21 KST, 기반 `0501ece`, branch main, schema057. [disposition 계약](restore-disposition.md) →
+[검증 JSON](../evidence/restore-disposition-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-V2의 item별 비활성 disposition 묶음을 구현했다.** `restore-disposition-inventory`는 v0.107 위험8종의 count를
+복원 시점 item ID·revision/generation과 DB target identity로 owner-private 고정한다. current external anchor의
+두 exact authority 문서와 domain-separated Ed25519 서명으로 dump→DB restore binding, command/log hash와 item별
+disposition을 검증한다. verifier는 현재 DB를 repeatable-read/read-only로 읽어 서명 주장과 실제 credential tombstone,
+lease Revoke event/CAS generation, command terminal state, invocation termination receipt/slot을 다시 대조한다.
+
+양성 시험의 변경은 기존 access lease API, invocation credential service, serving command repository와 독립 termination
+receipt만 사용했다. 첫 다섯 범주는 실제 이력이 맞아야 handling validated가 되며 Unknown reservation·Credit hold·
+execution은 그대로 남아야 retention validated다. 서명만으로 완료를 주장하거나 command/log·bundle·현재 source가 바뀌면
+fail closed한다. verifier는 DB를 변경하지 않고 새 회계기·timeout/SQL release·재전송을 추가하지 않는다. 처리 항목이
+모두 완료돼도 retained Unknown과 독립 restore 실행 관측 부재 때문에 process gate는 항상 실패하며 activation command는 없다.
+
+신규 **6개가 6/6**, v0.104~108 직접 **41개가 41/41**, 확대 관련 **109개가 109/109** 통과했다. 전체
+**3,947개는 수집만** 했고 실행 성공으로 세지 않는다. 정적/wheel/보존 최종 값은 검증 JSON을 따른다. 서명/current
+anchor, false completion claim, command/log 위변조, 실제 제품 처리 경로,
+Unknown 보존, 8동시 writer1회, 재검증·process 거절·CLI 비밀 비노출을 포함한다. sandbox 내부 첫 DB 실행은 Unix
+socket 권한으로 5 setup error였고 승인된 새 `/tmp` fixture에서 최종 통과했다. SQL001..057과 `uv.lock`은 변경하지 않았다.
+
+**이는 운영 restore 또는 P3-V2 전체 수용이 아니다.** binding은 current authority의 서명 선언이며 restore 실행의
+독립 관측이 아니다. 외부 파일·DB graph·command/log는 합성이고 실제 v0.93 dump, 외부 journal/archive/key 복원,
+current cluster owner UID/epoch/allocation, systemd 격리·두 단계 승인, process 재개 후 중복 dispatch0는 미실행이다.
+이번 실제 접촉은 새 `/tmp` PostgreSQL뿐이며 기존 보존 DB, cluster, GPU, host, service는 변경하지 않았다. 다음 P3-V2
+티켓은 승인된 restore 환경에서 실제 dump와 독립 restore 실행 관측·외부 artifact 복원·current cluster 대조를 결합하는
+단계다. P2-D1 live 설치와 그 증거 전에는 process gate를 열지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.107 현재 상태 — 외부 anchor·DB 위험 reconciliation receipt
 
 2026-09-21 KST, 기반 `bf7ad35`, branch main, schema057. [reconciliation 계약](restore-reconciliation.md) →

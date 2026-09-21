@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054 P1-O1/O2부터 v0.103 지원/수용 plan까지 구현했고 v0.104/schema057에서 [복구 격리 계약](../../design/restore-quarantine-contract.md)의 로컬 manifest/외부 고수위 대조를 부분 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host account/service 설치·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054 P1-O1/O2부터 v0.103 지원/수용 plan까지 구현했고 v0.104~v0.108/schema057에서 복원 격리, populated/current-historical DB 감사, reconciliation과 current-authority disposition receipt를 로컬 부분 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host account/service 설치·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
@@ -62,6 +62,7 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 | 항목 | 근거 | 정확한 해석 |
 | --- | --- | --- |
+| v0.108 restore disposition | [설계](../../design/restore-disposition.md)·[검증](../../evidence/restore-disposition-2026-09-21.json) | current authority 서명과 현재 DB item 상태를 대조하지만 Unknown·process gate와 실제 운영 restore 수용은 닫힘 |
 | v0.107 restore reconciliation | [설계](../../design/restore-reconciliation.md)·[검증](../../evidence/restore-reconciliation-2026-09-21.json) | 외부 anchor와 current/historical DB 위험을 한 Pending receipt로 재검증하며 처리 의미·활성화 승인은 아님 |
 | v0.104 restore quarantine | [설계](../../design/restore-quarantine-contract.md)·[검증](../../evidence/restore-quarantine-2026-09-21.json) | DB+외부 artifact/anchor pin과 항상 거절하는 process gate이며 실제 backup/restore/원장 대조는 아님 |
 | v0.103 acceptance plan | [설계](../../design/pilot-release-acceptance-plan.md)·[검증](../../evidence/pilot-release-acceptance-plan-2026-09-21.json) | 지원/ENV/gate/시험 예산 compiler이며 실제 support spec·증거 의미·수용 실행은 아님 |
@@ -74,7 +75,7 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 | v0.96 scope provisioning | [설계](../../design/serving-scope-provisioning.md)·[검증](../../evidence/serving-scope-provisioning-2026-09-21.json) | 관련176개 통과·전체3,821개 수집만; 새 임시 DB/합성 Kubernetes이며 live RBAC 적용은 아님 |
 | v0.95 engine registry | [registry 증거](../../evidence/serving-engine-profile-registry-2026-09-21.json) | 고유147개 통과·신규10개, 전체3,800개는 수집만 |
 | v0.93 관련 시험 | [정산 증거](../../evidence/user-serving-metering-2026-09-21.json) | 고유197개 통과·신규25개. 전체3,770개는 수집만 |
-| 정적/패키지 검증 | [v0.107 검증 JSON](../../evidence/restore-reconciliation-2026-09-21.json) | Ruff/format625파일, mypy386제품 소스, OpenAPI, 268요구/원본11hash, 7wheel/454source-data |
+| 정적/패키지 검증 | [v0.108 검증 JSON](../../evidence/restore-disposition-2026-09-21.json) | 정확한 실행·수집·정적/패키지·보존 수치는 JSON을 따름 |
 | 실제 사용자 GPU 학습 | [v0.84](../../design/user-gpu-checkpoint-live-validation.md) | 두 GPU CUDA/NCCL·checkpoint 저장/복원·보고·Credit 대조의 제한 수용 |
 | 실제 사용자 CPU 추론 | [v0.90](../../design/serving-control-plane.md), [v0.92](../../design/user-serving-drain-recovery.md) | 두 노드·제품 API/TLS·호출·중지/drain·각 rank 장애/worker 재시작 |
 | 사용자 추론 정산 | [v0.93](../../design/user-serving-metering.md) | 합성 독립 journal을 사용하는 실제 PostgreSQL/API/CLI 중앙 경로 시험 |
@@ -87,10 +88,10 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적인 P2-R2/A1/A2 로컬 경로와
 P2-D1의 pilot core, local systemd/install receipt와 process별 account/credential v2 artifact는 완료했다.
 P3-D0 compiler는 있으나 실제 지원 수치·ENV·선행 gate는 미정이다. P3-V2는 DB/external anchor 격리,
-populated dump/restore·schema053 migration·원장 재계산과 Pending reconciliation receipt까지 로컬 구현했다.
-실제 위험별 credential/lease/command disposition, dump→DB binding, 외부 복원과 활성화 승인은 없다. 다음 작업은
-승인된 환경에서는 **P2-D1 실제 account/credstore/systemd·health/rollback**, 아니면 독립 로컬 범위에서
-**P3-V2 current-authority disposition evidence 계약과 검증기**를 구현하는 것이다.
+populated dump/restore·schema053 migration·원장 재계산, Pending reconciliation과 current-authority item disposition
+receipt까지 로컬 구현했다. 실제 운영 dump의 독립 restore 실행 관측, 외부 복원과 활성화 승인은 없다. 다음 작업은
+승인된 환경에서는 **P2-D1 실제 account/credstore/systemd·health/rollback**, 아니면 P3-V2 운영 입력/승인 범위를
+확보한 뒤 **실제 dump·외부 artifact·current cluster의 독립 restore 검증**을 수행하는 것이다.
 [상세 티켓](04-remaining-work.md)을 따른다.
 실제 Kubernetes scope apply는 새 Namespace/Queue/cluster RBAC 권한·CNI 영향·정리 범위를 현재 승인과 대조하기
 전에는 실행하지 않는다. 실제 IdP/provider helper도 선택 전이므로 live SSO 완료로 표시하지 않는다.
