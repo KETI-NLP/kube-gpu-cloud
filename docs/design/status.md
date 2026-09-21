@@ -4,11 +4,11 @@
 
 **P1-O1 결정과 P1-O2의 독립적인 로컬 구현을 완료했다.** live NRI는 `runtime_events` 관측만 주장하며 CRI·PodResources·checkpoint는 보조 자료다. allocation/release/fence·정산 권한으로 승격하지 않았다. schema054의 불변 link/revocation은 user-lws group/attempt/rank·LWS/Pod/container/node와 source ID/epoch/revision/build/boot, 보존 session/sequence/hash/head를 고정한다. 현재 admin·deployment CAS·tenant/project·전체 두 Pod graph·rank node·보존 projection을 잠금/원자 대조하며 source/승인자/graph/group/session의 현재성을 조회마다 다시 계산한다.
 
-새 API/Python/CLI는 link 생성·목록·증거 export·철회를 제공한다. 원문과 ACK/재전송은 기존 SQLite `ObservationOutbox`와 PostgreSQL batch/receipt/contiguous head/archive를 재사용한다. private key는 반환하지 않고 allowlist projection을 full wire로 표시하지 않는다. 모든 결과는 `accounting_eligible=false`, `execution_enabled=false`, `release_verified=false`이며 usage/원장/Credit/hold/quota를 쓰지 않는다.
+새 API/Python/CLI는 link 생성·목록·증거 export·철회와 O3 사전 assessment를 제공한다. 원문과 ACK/재전송은 기존 SQLite `ObservationOutbox`와 PostgreSQL batch/receipt/contiguous head/archive를 재사용한다. private key는 반환하지 않고 allowlist projection을 full wire로 표시하지 않는다. assessment는 빠진 rank/capability/currentness를 reason code로 반환하되 usage/release projection은 null이다. 모든 결과는 `accounting_eligible=false`, `execution_enabled=false`, `release_verified=false`이며 usage/원장/Credit/hold/quota를 쓰지 않는다.
 
-관련 고유 **571시험 통과**(신규19개), 그중 최종 schema054/upgrade/API·CLI 묶음23개도 별도 통과했다. 전체 **3,789개는 수집만** 했다. Ruff/format587파일, mypy361제품 소스, OpenAPI, 268요구/원본11hash, PodResources/NRI generated schema, compileall, 7wheel/426source/data를 확인했다. 시험은 합성 NRI projection/Kubernetes graph와 새 `/tmp` PostgreSQL이다. 실제 callback·클러스터/GPU/host 변경0, 기존35DB 시작/migrate0·전부 정지, 새 persistent DB0이다. SQL001..053·uv.lock·동결45·원본11을 보존했다.
+관련 고유 **572시험 통과**(신규20개), 그중 최종 schema054/upgrade/API·CLI 묶음24개도 별도 통과했다. 전체 **3,790개는 수집만** 했다. Ruff/format588파일, mypy362제품 소스, OpenAPI, 268요구/원본11hash, PodResources/NRI generated schema, compileall, 7wheel/427source/data를 확인했다. 시험은 합성 NRI projection/Kubernetes graph와 새 `/tmp` PostgreSQL이다. 실제 callback·클러스터/GPU/host 변경0, 기존35DB 시작/migrate0·전부 정지, 새 persistent DB0이다. SQL001..053·uv.lock·동결45·원본11을 보존했다.
 
-**P1 전체는 열려 있다.** 실제 source 설치 검토 S1은 계속 NotReadyForApproval이며 host socket/RBAC/daemon을 추가하지 않았다. 다음은 P1-O3로, 적격 authority와 독립 fence/release가 제공한 원문만 기존 serving usage/release·원장·Credit 경로에 투영한다. 현재 NRI-only link는 `Ineligible/Unknown`이어야 한다. 이어 별도 승인·현재 환경 확인 뒤 P1-V1 CPU, P1-V2 실제 양 rank GPU 사용자 모델을 수용한다.
+**P1 전체는 열려 있다.** 실제 source 설치 검토 S1은 계속 NotReadyForApproval이며 host socket/RBAC/daemon을 추가하지 않았다. P1-O3의 runtime-only 부적격 guard까지만 구현했다. 다음은 적격 authority와 독립 fence/release가 제공한 원문 validator와 기존 serving usage/release·원장·Credit 연결이다. 현재 NRI-only link는 계속 `Ineligible`이어야 한다. 이어 별도 승인·현재 환경 확인 뒤 P1-V1 CPU, P1-V2 실제 양 rank GPU 사용자 모델을 수용한다.
 
 아래는 이전 버전 이력이다.
 

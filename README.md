@@ -2,7 +2,7 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](docs/design/user-serving-observation-links.md)을 구현했다.** NRI runtime 관측을 group/rank/Pod/container와 source epoch/revision/boot·보존 batch/head에 pin하고 API/Python/CLI에서 현재성을 재검사한다. 기존 outbox/receipt/archive를 재사용하며 회계·실행·release 권한은 만들지 않는다. 실제 callback/host 설치와 P1-O3/V1/V2는 남으며 [현재 상태](docs/design/status.md)를 따른다.
+v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](docs/design/user-serving-observation-links.md)을 구현했다.** NRI runtime 관측을 group/rank/Pod/container와 source epoch/revision/boot·보존 batch/head에 pin하고 API/Python/CLI에서 현재성을 재검사한다. O3 사전 assessment는 부족한 capability를 표시하되 usage/release를 만들지 않는다. 기존 outbox/receipt/archive를 재사용하며 회계·실행·release 권한은 만들지 않는다. 실제 callback/host 설치와 적격 O3/V1/V2는 남으며 [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.
 

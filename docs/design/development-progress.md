@@ -1,6 +1,6 @@
 # 전체 개발·테스트 진행 현황 — v0.94
 
-v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serving-observation-links.md)을 구현했다.** schema054와 API/Python/CLI가 현재 user-lws group/rank를 기존 NRI observation source/session/receipt/head/archive에 불변 연결한다. 관련 고유571시험 통과(신규19), 전체3,789개는 수집만 했다. Ruff/format587파일·mypy361소스·OpenAPI/268요구/원본11hash·7wheel/426source/data를 확인했다. 합성 로컬 검증이며 실제 callback·allocation/fence/release/GPU 수용은 아니다. 다음 티켓은 P1-O3이고 현재 NRI-only 링크는 정산에 부적격이다. [현재 상태](status.md)를 따른다.
+v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serving-observation-links.md)을 구현했다.** schema054와 API/Python/CLI가 현재 user-lws group/rank를 기존 NRI observation source/session/receipt/head/archive에 불변 연결한다. O3 사전 assessment는 runtime-only 링크의 누락 capability를 표시하고 usage/release projection을 만들지 않는다. 관련 고유572시험 통과(신규20), 전체3,790개는 수집만 했다. Ruff/format588파일·mypy362소스·OpenAPI/268요구/원본11hash·7wheel/427source/data를 확인했다. 합성 로컬 검증이며 실제 callback·allocation/fence/release/GPU 수용은 아니다. 다음 티켓은 P1-O3 적격 source validator/기존 정산 연결이다. [현재 상태](status.md)를 따른다.
 
 아래는 이전 단계 기록이다.
 

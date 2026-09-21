@@ -9,6 +9,7 @@ from gpu_platform.adapters.postgres.observation_review import ObservationReview
 from gpu_platform.adapters.postgres.observations import Observations
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_metering import context
+from gpu_platform.domain.serving_observation_bridge import runtime_only_assessment
 
 
 class ServingObservations:
@@ -248,3 +249,12 @@ class ServingObservations:
             "accounting_eligible": False,
             "release_verified": False,
         }
+
+    def assessment(self, group):
+        rows = self.c.execute(
+            """SELECT l.* FROM control.serving_observation_links l
+            LEFT JOIN control.serving_observation_link_revocations r ON r.link_id=l.id
+            WHERE l.group_id=%s AND r.link_id IS NULL ORDER BY l.rank""",
+            (group["id"],),
+        ).fetchall()
+        return runtime_only_assessment(group, [self.view(row) for row in rows])

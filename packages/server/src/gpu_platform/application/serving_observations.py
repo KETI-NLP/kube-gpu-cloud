@@ -90,3 +90,11 @@ class ServingObservationService(CreditService):
                 row = u.serving_observations.link(link_id, group["id"])
                 return public(u.serving_observations.evidence(row))
             return public(u.serving_observations.page(group["id"], after, limit))
+
+    def assess(self, credential, deployment_id):
+        with self.uow() as u:
+            actor = self.actor(u, credential)
+            deployment = u.serving.get(actor, deployment_id)
+            self.project(u, actor, deployment["project_id"])
+            group = u.serving_groups.get(actor.tenant_id, deployment_id)
+            return public(u.serving_observations.assessment(group))

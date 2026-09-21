@@ -16,6 +16,7 @@
       "POST/GET /api/v1/serving-deployments/{deployment_id}/observation-links",
       "GET /api/v1/serving-deployments/{deployment_id}/observation-links/{link_id}",
       "POST /api/v1/serving-deployments/{deployment_id}/observation-links/{link_id}:revoke",
+      "GET /api/v1/serving-deployments/{deployment_id}/observation-assessment",
       "Python client and gpuctl serving observation-link-*"
     ],
     "accounting_eligible": false,
@@ -23,29 +24,30 @@
     "release_verified": false
   },
   "tests": {
-    "unique_related_passed": 571,
+    "unique_related_passed": 572,
     "initial_related_bundle_passed": 570,
     "initial_related_elapsed_seconds": 573.73,
-    "additional_audit_test_passed_in_final_bundle": 1,
-    "new_tests": 19,
-    "final_direct_bundle_passed": 23,
-    "final_direct_elapsed_seconds": 74.56,
+    "additional_o3_bundle_tests_passed": 2,
+    "new_tests": 20,
+    "final_direct_bundle_passed": 24,
+    "final_direct_elapsed_seconds": 79.44,
     "warnings": 2,
-    "total_collected_only": 3789,
+    "total_collected_only": 3790,
     "full_suite_executed": false,
     "coverage_notes": [
       "same link key with 20 concurrent requests creates one immutable link and history",
       "source revoke, epoch/boot/key rotation, stale and Gap heads, graph/group/approver/link changes become non-current",
       "wrong rank, node, Pod, container, sequence, project and third Pod graph are rejected",
       "API, Python client and separate CLI evidence/revocation journey",
+      "runtime-only assessment returns explicit missing capability reasons and null usage/release projections",
       "existing ACK loss, resend, agent recreation, conflict, rollback and archive regression",
       "usage, ledger, Credit, hold and quota accounting tables remain unchanged"
     ]
   },
   "checks": {
     "ruff": "passed",
-    "format_files": 587,
-    "mypy_product_files": 361,
+    "format_files": 588,
+    "mypy_product_files": 362,
     "compileall": "passed",
     "openapi": "current",
     "podresources_schema": "current",
@@ -68,16 +70,16 @@
     "original_handoff_hashes": 11
   },
   "wheels": {
-    "directory": ".local/wheels-v094",
+    "directory": ".local/wheels-v094-o3",
     "count": 7,
-    "matched_source_data_files": 426,
+    "matched_source_data_files": 427,
     "sha256": {
       "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
-      "gpu_platform_cli-0.1.0-py3-none-any.whl": "53960d19add1d7b33ff11d3d6bdcf80b8dea19c6e428c7c9845b92fe537a4848",
-      "gpu_platform_client-0.1.0-py3-none-any.whl": "78551404507036862a4319736f99ccda18dc01b9b9f89c8d31a4b17b95c6f4f2",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "a2c488f850b8d803de771b505eb5222680bd8380d29ed53962c316fbddec6093",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "13b58c2574bafb1220cacb05d394294103cda8a238d8e3567651782aa06dd7a7",
       "gpu_platform_contracts-0.1.0-py3-none-any.whl": "62a2a30d8502869f975912a956124f7cabd23343c530d87632b7cf9f81b0185b",
       "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
-      "gpu_platform_server-0.1.0-py3-none-any.whl": "790f6a079afc991c4e3fe86a678c04dc7da4e070d7d002d524701a248e81b486",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "251978cec33c658d296c2aed60b8ad504fa71b9efc3f1a78f8683db6c408b05e",
       "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
     }
   },
@@ -97,20 +99,21 @@
     "The tests use synthetic NRI projection and Kubernetes graph fixtures, not live cluster authority",
     "S1 host-level observer installation remains NotReadyForApproval",
     "P1-O3 bridge and P1-V1/V2 actual CPU/GPU acceptance remain open",
-    "The complete 3789-test suite and remote CI were not executed"
+    "The complete 3790-test suite and remote CI were not executed"
   ],
   "next": "P1-O3: return Ineligible/Unknown without eligible authority/fence; only eligible retained proof may enter existing serving usage/release, ledger and Credit paths",
   "local_artifacts": {
-    "junit": ".local/user-serving-observations-v094.xml",
-    "wheels": ".local/wheels-v094"
+    "junit": ".local/user-serving-observations-v094-o3.xml",
+    "wheels": ".local/wheels-v094-o3"
   },
   "changed_source_sha256": {
-    "api/openapi.json": "88518b9c38fa4ff6b173263517226312d0f0e588dd6c30b567d0bcf9978cf635",
+    "api/openapi.json": "7a42cfa270e02570e3eaa198cb431f0c59c7132e3401940a7348c8b2496856a6",
     "packages/server/src/gpu_platform/adapters/postgres/migrations/054_serving_observation_links.sql": "6bf10d66bc6e47533aa3dc3fb63869e341ba921a343ce4f8810a4e89a388801d",
-    "packages/server/src/gpu_platform/adapters/postgres/serving_observations.py": "be9399290df0b2074383769b59f4d94723a5547763d4a18503a14d6b96428dc5",
-    "packages/server/src/gpu_platform/application/serving_observations.py": "dd799b1b65027d65b1cb4afd0eb3582e5afb5b907e7c059a5dc6d47b6e635703",
-    "packages/server/src/gpu_platform/transport/serving_observations.py": "8d36f8415f20ea777f053b4a4570c6ff3bc38ba72014579a0e7cca777159776e",
-    "tests/test_user_serving_observations.py": "7a02cdf55c4e1c1a1da454b82f280648c52ce897c1788ec8a1406a439e24b012",
-    "docs/design/user-serving-observation-links.md": "c88f0f6916f73898bde5ee79d44542360dac99aa949c5de37d1c2436e9e18df9"
+    "packages/server/src/gpu_platform/adapters/postgres/serving_observations.py": "541d8c82b6111ae09c3cdcc04acc4b2322ad8e2999e35ee56f250a2f08616b46",
+    "packages/server/src/gpu_platform/application/serving_observations.py": "fe47f9a3c47048b858d18cac59cafd29058b849a3164221429324e00925ec4a5",
+    "packages/server/src/gpu_platform/domain/serving_observation_bridge.py": "4089a99f0c17d786ea363f332375ba9923deb231315cab85912a7c96054228f8",
+    "packages/server/src/gpu_platform/transport/serving_observations.py": "0dd1d94f3a5d9800695a6db398dcd5b7b4c33d24055191c7f5ea699b06cc618f",
+    "tests/test_user_serving_observations.py": "745ab41be09bb8b62a75ffaf28157f3941f07ae526d251928e70d5663e83a941",
+    "docs/design/user-serving-observation-links.md": "118b46478853c2d2a757ddc26bb1ec9371b49301c79f5953336cadcf63fa3caf"
   }
 }

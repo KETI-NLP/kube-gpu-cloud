@@ -46,7 +46,9 @@ API/Python/CLI는 다음을 제공한다.
 - `POST/GET /api/v1/serving-deployments/{id}/observation-links`
 - `GET /api/v1/serving-deployments/{id}/observation-links/{link_id}`: sanitised projection·서명 envelope·receipt export
 - `POST /api/v1/serving-deployments/{id}/observation-links/{link_id}:revoke`
+- `GET /api/v1/serving-deployments/{id}/observation-assessment`: O3 진입 전 missing rank/capability/currentness 판정
 - `gpuctl serving observation-link-create/list/evidence/revoke`
+- `gpuctl serving observation-assessment`
 
 private signing key와 source credential은 응답하지 않는다. NRI wire는 이미 args/env/labels/annotation/device
 원문을 버린 allowlist projection이므로 `wire_preserved=false`를 유지한다. 이 자료를 전체 NRI RPC raw라고
@@ -71,11 +73,26 @@ investigator `RetainedUntrusted` 경로로 보존할 수 있으나 현재 링크
 쓰지 않는다. 기존 중앙 `Accounting.record`와 `CreditExecution.sync`는 P1-O3에서 적격 authority/fence가
 검증된 자료에만 사용하며 두 번째 회계기를 만들지 않는다.
 
+### P1-O3 안전 guard
+
+후속으로 추가한 `user-serving-observation-bridge-v1` assessment는 현재 활성 rank link의 source/session/head와
+Pod/container provenance를 읽고 rank 누락, 비현재 상태, allocation generation 및
+`allocation_authority/launch_fence/independent_deadline/physical_release/accounting_publish` capability 누락을
+reason code로 반환한다. NRI `runtime_events` 링크에는 항상 `state=Ineligible`, `usage_projection=null`,
+`release_projection=null`, `accounting_eligible=false`, `release_verified=false`다. API/Python/CLI 조회는
+read-only이며 기존 usage/release endpoint를 호출하거나 원장·Credit을 쓰지 않는다.
+
+이 guard는 적격 source port나 live fence를 구현한 것이 아니므로 P1-O3 완료가 아니다. 향후 적격 원문을
+받더라도 별도 validator가 정확한 allocation generation/resource/start/end와 challenge 이후 head 불변을
+검증한 뒤 기존 serving metering 서비스로만 전달해야 한다. 현재 assessment의 false/null을 true/report로
+바꾸는 것으로 O3를 구현하지 않는다.
+
 ## 검증 범위와 남은 gate
 
 [통합 시험](../../tests/test_user_serving_observations.py)은 새 `/tmp` PostgreSQL에서 API/Python/실제 loopback
 CLI, 동일 link20동시 replay, source revoke/epoch·boot 교체, stale/Gap, UID graph 교체, 승인자/링크 철회,
-타 scope·미보존 Pod/container 거절, 생성/철회 audit 실패 rollback과 회계 테이블 불변을 검증한다. 기존 ingest/outbox 시험이 동일
+타 scope·미보존 Pod/container 거절, 생성/철회 audit 실패 rollback, runtime-only assessment의 null projection과
+회계 테이블 불변을 검증한다. 기존 ingest/outbox 시험이 동일
 sequence20회, ACK 유실·agent 재생성·로컬/중앙 rollback·oversize/redaction을 검증한다. schema053의
 의미 있는 draft/OIDC/billing 자료가054 뒤 보존되는 업그레이드 시험도 포함한다.
 

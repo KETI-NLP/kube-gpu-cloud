@@ -9,6 +9,7 @@ v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serv
 | 내구 ACK·재전송 | 기존 SQLite outbox와 중앙 batch/receipt/head/archive 재사용 | ACK 유실/restart/same bytes replay, 다른 bytes conflict, Gap/stale/rollback 차단 |
 | 현재 권한·CAS | admin/ACL·deployment revision·source/session/group graph 재검사 | source/approver/link 철회·epoch/boot/graph/state 변경 즉시 비현재 |
 | 회계 경계 | 모든 link/evidence가 accounting/execution/release false | usage/ledger/Credit/hold/quota 테이블 불변; O3와 실제 수용은 후속 |
+| O3 사전 부적격 판정 | observation-assessment API/Python/CLI·순수 runtime-only guard | missing rank/capability/currentness reason, usage/release null, 회계 쓰기0; eligible bridge는 후속 |
 
 아래는 이전 단계 기록이다.
 

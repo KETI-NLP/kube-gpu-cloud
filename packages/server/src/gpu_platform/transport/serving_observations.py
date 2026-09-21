@@ -51,6 +51,36 @@ class ServingObservationEvidence(Input):
     release_verified: Literal[False]
 
 
+class ServingObservationProvenance(Input):
+    link_id: UUID
+    rank: int
+    source_id: UUID
+    source_epoch: UUID
+    source_revision: int
+    session_id: UUID
+    sequence: int
+    head_sequence_at_link: int
+    batch_hash: str
+    pod_uid: UUID
+    container_id: str
+    current_state: str
+
+
+class ServingObservationAssessment(Input):
+    contract: Literal["user-serving-observation-bridge-v1"]
+    group_id: UUID
+    attempt_id: UUID
+    state: Literal["Ineligible"]
+    reason_codes: list[str]
+    required_evidence: list[str]
+    observed_capabilities: list[str]
+    provenance: list[ServingObservationProvenance]
+    usage_projection: None
+    release_projection: None
+    accounting_eligible: Literal[False]
+    release_verified: Literal[False]
+
+
 ZERO_UUID = UUID(int=0)
 
 
@@ -86,6 +116,16 @@ def register_serving_observations(app, service, run, token, key):
         return run(
             lambda: manager.read(token(authorization), deployment_id, after=after, limit=limit)
         )
+
+    @app.get(
+        "/api/v1/serving-deployments/{deployment_id}/observation-assessment",
+        response_model=ServingObservationAssessment,
+    )
+    def assessment(
+        deployment_id: UUID,
+        authorization: str | None = Header(None),
+    ):
+        return run(lambda: manager.assess(token(authorization), deployment_id))
 
     @app.get(path + "/{link_id}", response_model=ServingObservationEvidence)
     def evidence(

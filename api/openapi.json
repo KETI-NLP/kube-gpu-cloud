@@ -10624,6 +10624,93 @@
         "title": "ServingInvocationView",
         "type": "object"
       },
+      "ServingObservationAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-serving-observation-bridge-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "observed_capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Observed Capabilities",
+            "type": "array"
+          },
+          "provenance": {
+            "items": {
+              "$ref": "#/components/schemas/ServingObservationProvenance"
+            },
+            "title": "Provenance",
+            "type": "array"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reason Codes",
+            "type": "array"
+          },
+          "release_projection": {
+            "title": "Release Projection",
+            "type": "null"
+          },
+          "release_verified": {
+            "const": false,
+            "title": "Release Verified",
+            "type": "boolean"
+          },
+          "required_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Required Evidence",
+            "type": "array"
+          },
+          "state": {
+            "const": "Ineligible",
+            "title": "State",
+            "type": "string"
+          },
+          "usage_projection": {
+            "title": "Usage Projection",
+            "type": "null"
+          }
+        },
+        "required": [
+          "contract",
+          "group_id",
+          "attempt_id",
+          "state",
+          "reason_codes",
+          "required_evidence",
+          "observed_capabilities",
+          "provenance",
+          "usage_projection",
+          "release_projection",
+          "accounting_eligible",
+          "release_verified"
+        ],
+        "title": "ServingObservationAssessment",
+        "type": "object"
+      },
       "ServingObservationEvidence": {
         "additionalProperties": false,
         "properties": {
@@ -10826,6 +10913,80 @@
           "release_verified"
         ],
         "title": "ServingObservationLinkView",
+        "type": "object"
+      },
+      "ServingObservationProvenance": {
+        "additionalProperties": false,
+        "properties": {
+          "batch_hash": {
+            "title": "Batch Hash",
+            "type": "string"
+          },
+          "container_id": {
+            "title": "Container Id",
+            "type": "string"
+          },
+          "current_state": {
+            "title": "Current State",
+            "type": "string"
+          },
+          "head_sequence_at_link": {
+            "title": "Head Sequence At Link",
+            "type": "integer"
+          },
+          "link_id": {
+            "format": "uuid",
+            "title": "Link Id",
+            "type": "string"
+          },
+          "pod_uid": {
+            "format": "uuid",
+            "title": "Pod Uid",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "source_epoch": {
+            "format": "uuid",
+            "title": "Source Epoch",
+            "type": "string"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "source_revision": {
+            "title": "Source Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "link_id",
+          "rank",
+          "source_id",
+          "source_epoch",
+          "source_revision",
+          "session_id",
+          "sequence",
+          "head_sequence_at_link",
+          "batch_hash",
+          "pod_uid",
+          "container_id",
+          "current_state"
+        ],
+        "title": "ServingObservationProvenance",
         "type": "object"
       },
       "ServingOptions": {
@@ -23898,6 +24059,62 @@
           }
         },
         "summary": "Metering"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/observation-assessment": {
+      "get": {
+        "operationId": "assessment_api_v1_serving_deployments__deployment_id__observation_assessment_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingObservationAssessment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Assessment"
       }
     },
     "/api/v1/serving-deployments/{deployment_id}/observation-links": {

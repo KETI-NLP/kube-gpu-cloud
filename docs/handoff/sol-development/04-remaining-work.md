@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | P1-O1 관측/authority 연결 결정 | 로컬 완료(v0.94) | v0.93 중앙 경로 | NRI runtime 관측만 선택; allocation/fence와 설치 S1은 미수용 |
 | P1-O2 사용자 scope와 내구 원본 연결 | 로컬 완료(v0.94) | O1의 wire/scope 결정 | schema054 source/group pin·기존 raw/hash/head/ACK·API/CLI·현재성 시험 |
-| P1-O3 전체 반환·fence·원장 bridge | 열림 | O1/O2와 실제 source capability | 허용된 증거만 usage/release로 변환·정산; 불충분하면 Unknown |
+| P1-O3 전체 반환·fence·원장 bridge | 부적격 guard 완료/적격 경로 열림 | O1/O2와 실제 source capability | 허용된 증거만 usage/release로 변환·정산; 불충분하면 Unknown |
 | P1-V1 CPU 실제 통합 | 미실행 | O2/O3·새 범위 배포 검토 | 원시 자료→API→원장/Credit·장애/회수·정리 실측 |
 | P1-V2 GPU 사용자 추론 | 미실행 | V1·GPU/엔진/현재 건강 | 양 rank 모델 결과·시간·장애·독립 반환·Credit 실측 |
 | P2-R1 engine registry | 미구현 | 현재 placement/backend 구조 | 재시작 없는 불변 엔진 등록·현재 승인/세대 pin·철회 |
@@ -169,6 +169,10 @@ legacy v1 read/verify 호환. 지원하지 않는 동안은 Unknown과 조사 �
 audit failure, API/worker 재생성, grant 만료 뒤 여전히 동작하는 runtime.
 
 O3의 로컬 완료와 live authority/fence 수용은 다른 gate다. 합성 fixture 통과를 V1/V2 완료로 계산하지 않는다.
+
+**v0.94 진행:** runtime-only link를 읽는 순수 assessment와 API/Python/CLI를 추가했다. 빠진 rank/currentness 및
+allocation/fence/deadline/release/publish capability를 reason code로 반환하며 usage/release projection은 null이다.
+이 조회는 회계 테이블에 쓰지 않는다. 적격 source port·원문 validator·기존 metering 전달과 live 수용은 여전히 열려 있다.
 
 ## 5. P1-V1/V2 — 실제 CPU/GPU 수용
 

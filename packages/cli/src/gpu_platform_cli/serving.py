@@ -51,6 +51,12 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.serving_observation_evidence(deployment_id, link_id))
 
+    @serving.command("observation-assessment")
+    def observation_assessment(ctx: typer.Context, deployment_id: str):
+        """Show why retained runtime observations are not settlement authority."""
+        with connection(ctx) as client:
+            emit(client.serving_observation_assessment(deployment_id))
+
     @serving.command("observation-link-revoke")
     def observation_link_revoke(
         ctx: typer.Context,

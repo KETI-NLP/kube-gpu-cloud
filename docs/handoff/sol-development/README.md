@@ -72,10 +72,10 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 ## 5. 바로 다음에 할 일
 
-**P1-O3 전체 반환·fence·기존 원장 bridge**를 진행한다. [상세 티켓](04-remaining-work.md)을 따른다.
-v0.94 링크는 runtime 관측 provenance이며 `accounting_eligible=false`, `release_verified=false`다.
+**P1-O3 전체 반환·fence·기존 원장 bridge의 적격 경로**를 진행한다. [상세 티켓](04-remaining-work.md)을 따른다.
+v0.94 링크와 사전 assessment는 runtime 관측 provenance이며 `accounting_eligible=false`, `release_verified=false`다.
 적격 allocation authority와 독립 fence/release의 실제 capability가 없으면 projector는
-`Ineligible/Unknown`을 반환하고 usage/release 보고를 만들지 않아야 한다.
+`Ineligible/Unknown`을 반환하고 usage/release 보고를 만들지 않아야 한다. runtime-only null projection guard는 이미 구현됐다.
 
 새 회계기를 만들지 말고 기존 serving usage/release·`Accounting.record`·`CreditExecution.sync`를 재사용한다.
 실제 host observer/socket/RBAC/daemon 변경은 S1 설치 검토가 여전히 NotReadyForApproval이므로 exact 영향과

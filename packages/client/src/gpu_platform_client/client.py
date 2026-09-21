@@ -1044,6 +1044,14 @@ class Client:
             f"/observation-links/{UUID(str(link_id))}",
         )
 
+    def serving_observation_assessment(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/observation-assessment",
+        )
+
     def revoke_serving_observation_link(self, deployment_id, link_id, revision, reason, key):
         from uuid import UUID
 

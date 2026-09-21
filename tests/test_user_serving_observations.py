@@ -211,6 +211,30 @@ def test_audit_failure_rolls_back_link_revocation_and_idempotency(h, observed, m
     assert accounting_state(h) == before
 
 
+def test_runtime_only_assessment_never_projects_usage_or_release(h, observed):
+    before = accounting_state(h)
+    linked = create_link(h, observed, key="assessment-link").json()
+    path = (
+        f"/api/v1/serving-deployments/{observed['group']['deployment_id']}/observation-assessment"
+    )
+    response = h.client.get(path, headers=h.headers)
+    assert response.status_code == 200, response.text
+    assessment = response.json()
+    assert assessment["state"] == "Ineligible"
+    assert assessment["usage_projection"] is None
+    assert assessment["release_projection"] is None
+    assert not assessment["accounting_eligible"] and not assessment["release_verified"]
+    assert assessment["observed_capabilities"] == ["runtime_events"]
+    assert assessment["provenance"][0]["link_id"] == linked["id"]
+    assert "RankLinkMissing:1" in assessment["reason_codes"]
+    assert "CapabilityMissing:allocation_authority" in assessment["reason_codes"]
+    assert "CapabilityMissing:launch_fence" in assessment["reason_codes"]
+    assert "CapabilityMissing:physical_release" in assessment["reason_codes"]
+    assert "RuntimeProjectionCannotProveRelease" in assessment["reason_codes"]
+    assert h.client.get(path, headers={"Authorization": "Bearer " + h.bob}).status_code == 404
+    assert accounting_state(h) == before
+
+
 def test_observation_link_real_http_python_client_and_cli(h, observed, tmp_path):
     sock = socket.socket()
     sock.bind(("127.0.0.1", 0))
@@ -267,10 +291,13 @@ def test_observation_link_real_http_python_client_and_cli(h, observed, tmp_path)
             assert page["items"][0]["id"] == linked["id"]
             exported = client.serving_observation_evidence(deployment, linked["id"])
             assert exported["receipt"]["sequence"] == 2
+            assessment = client.serving_observation_assessment(deployment)
+            assert assessment["state"] == "Ineligible"
         assert cli("observation-link-list", deployment)["items"][0]["id"] == linked["id"]
         assert (
             cli("observation-link-evidence", deployment, linked["id"])["link"]["id"] == linked["id"]
         )
+        assert cli("observation-assessment", deployment)["state"] == "Ineligible"
         revoked = cli(
             "observation-link-revoke",
             deployment,
