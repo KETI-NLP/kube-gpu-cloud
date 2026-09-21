@@ -1,5 +1,16 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.114: **[pilot journal 운영 계약](pilot-journal-operations.md)이 current service/API health와 namespace 정책,
+bounded redaction scan·합성 ENOSPC 무변경 증거를 불변 bundle로 결합한다. 실제 journald 수용은 아니다.**
+
+| v0.114 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| process log 신원 | unit `LogNamespace`·고유 `SyslogIdentifier` | unit4 exact identity와 journal stdout/stderr, systemd 정적 검증 |
+| 명시 보존 상한 | `deployment_journal._policy`, `_render_policy` | operator UUID/revision·persistent/size/retention/rate/record 값, 모순/미확정 거부 |
+| bounded redaction | `_export`, current credential source 재검사 | unit4/single boot/unique cursor, credential 원문/path·고위험 syntax 누출 거부 |
+| disk-full 경계 | `_fault`, immutable acceptance bundle | ENOSPC 전후 active 동일/restart0, 회계/Unknown/GPU side effect0, source/current drift 거부 |
+| 실제 의미 제한 | synthetic-only evidence와 `real_host_journal_validated=false` | root 문서/real 표기 승격 거부, 실제 host/journald 변경0 |
+
 v0.113: **[pilot API health acceptance](pilot-api-health-acceptance.md)이 current materialization/config/service receipt와
 pinned HTTPS `/health/live`·`/health/ready`를 CAS·내구 receipt로 결합한다. localhost TLS 검증이며 실제 host 수용은 아니다.**
 

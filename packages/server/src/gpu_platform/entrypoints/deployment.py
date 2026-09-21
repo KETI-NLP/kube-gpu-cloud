@@ -646,6 +646,20 @@ def main():
     health_status = subparsers.add_parser("api-health-status")
     health_status.add_argument("--target-root", type=Path, required=True)
     health_status.add_argument("--config", type=Path, required=True)
+    for name in ("journal-acceptance-plan", "journal-acceptance-bundle"):
+        journal_parser = subparsers.add_parser(name)
+        journal_parser.add_argument("--target-root", type=Path, required=True)
+        journal_parser.add_argument("--config", type=Path, required=True)
+        journal_parser.add_argument("--directory", type=Path, required=True)
+        journal_parser.add_argument("--service-bundle-sha256", required=True)
+        journal_parser.add_argument("--policy", type=Path, required=True)
+        journal_parser.add_argument("--journal-export", type=Path, required=True)
+        journal_parser.add_argument("--disk-full-observation", type=Path, required=True)
+        if name == "journal-acceptance-bundle":
+            journal_parser.add_argument("--output", type=Path, required=True)
+    verify_journal_parser = subparsers.add_parser("verify-journal-acceptance-bundle")
+    verify_journal_parser.add_argument("--directory", type=Path, required=True)
+    verify_journal_parser.add_argument("--bundle-sha256", required=True)
     args = parser.parse_args()
     try:
         if args.command == "manifest":
@@ -1021,6 +1035,33 @@ def main():
                     result = recover_api_health(
                         args.target_root, args.config, probe, execute=args.execute
                     )
+        elif args.command in {
+            "journal-acceptance-plan",
+            "journal-acceptance-bundle",
+            "verify-journal-acceptance-bundle",
+        }:
+            from gpu_platform.entrypoints.deployment_journal import (
+                journal_acceptance_bundle,
+                journal_acceptance_plan,
+                verify_journal_acceptance_bundle,
+            )
+
+            if args.command == "verify-journal-acceptance-bundle":
+                result = verify_journal_acceptance_bundle(args.directory, args.bundle_sha256)
+            else:
+                values = (
+                    args.target_root,
+                    args.config,
+                    args.directory,
+                    args.service_bundle_sha256,
+                    args.policy,
+                    args.journal_export,
+                    args.disk_full_observation,
+                )
+                if args.command == "journal-acceptance-plan":
+                    result = journal_acceptance_plan(*values)
+                else:
+                    result = journal_acceptance_bundle(*values, args.output)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

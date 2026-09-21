@@ -1,3 +1,35 @@
+# v0.114 현재 상태 — journal 정책·redaction/disk-full 증거 경계
+
+2026-09-22 KST, 기반 `9c31ced`, branch main, schema057. [journal 운영 계약](pilot-journal-operations.md) →
+[검증 JSON](../evidence/pilot-journal-operations-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 독립 journal 정책과 검증 bundle을 구현했다.** process별 unit4개에 `LogNamespace=gpu-platform`과
+고유 `SyslogIdentifier`를 넣었다. 운영자가 명시한 persistent storage·용량·retention·rate/record 상한만 strict spec으로
+받아 namespace config를 컴파일한다. current materialization/service/API health와 exact service bundle을 다시 검증하고,
+동일 boot의 bounded JSONL cursor가 unit4개를 모두 포함해야 한다.
+
+현재 credential 원문/private path와 Authorization/Bearer·credential URI·private-key syntax가 export에 있으면 거부한다.
+합성 ENOSPC 관측은 전후 active unit 동일/restart0·회계 mutation0·Unknown release=false·GPU return claim=false만 받는다.
+root 소유 문서도 실제 관측으로 승격하지 않으며 `real-systemd-namespace` 입력 자체를 거부한다. 결과 bundle은 current
+service/health, policy/export/fault SHA와 boot를 O_EXCL/fsync manifest에 고정하고 매 verify 때 외부 원문을 다시 읽는다.
+
+신규 **21개가 21/21**, host/service/health/journal 직접 **75개가 75/75**, 확대 관련 **140개가 140/140** 통과했다.
+전체 **4,025개는 수집만** 했고 실행 성공으로 세지 않는다. 시험은 격리 filesystem, fake service manager, 합성 journal/
+ENOSPC 문서와 localhost TLS를 사용했다. 실제 journald/systemd bus, `/`, cluster/GPU, 보존 DB는 변경하지 않았다.
+정적/wheel/보존의 최종 수치는 검증 JSON을 따른다.
+
+**이는 실제 journal 또는 P2-D1 수용 완료가 아니다.** `redaction_scan_passed`는 bounded 합성 표본만 뜻하고
+`real_host_journal_validated=false`다. 실제 host에서 effective merged config, namespace storage/ownership, 전체 승인 창의
+cursor/drop/rate/rotation, 실제 ENOSPC 뒤 service·원장 무변경을 직접 관측해야 한다. journal/API/service 실패로 GPU 반환,
+fence, reservation·Credit·slot·Unknown 해제를 추정하지 않는다. 다음 독립 로컬 티켓은 managed DB와 observation/archive
+backup 책임·RPO/RTO·복원 경로이며, 승인된 host가 있으면 credential 격리·worker restart/rollback과 실제 journal을 먼저
+수용한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.113 현재 상태 — pinned API live/ready acceptance
 
 2026-09-22 KST, 기반 `506d379`, branch main, schema057. [API health 계약](pilot-api-health-acceptance.md) →

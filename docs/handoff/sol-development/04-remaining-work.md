@@ -370,6 +370,13 @@ receipt, 중단 복구, 8동시 writer와 stale service/config 거부를 구현�
 반환·fence·회계/Unknown 권한이 아니다. 실제 credential 격리·worker restart/rollback, journal redaction/retention/
 disk-full과 managed DB/archive backup 책임은 여전히 남는다.
 
+**v0.114 D1 journal 정책·증거 결과:** [pilot journal 운영 계약](../../design/pilot-journal-operations.md)에서 unit4의
+namespace/identifier, 운영자 명시 persistent 용량·retention·rate 상한 compiler, current service/API health에 묶인 bounded
+export redaction scan과 ENOSPC 무변경 증거 bundle을 구현했다. credential 원문/path와 고위험 credential syntax, unit/boot/
+cursor 누락·충돌, service restart나 회계·Unknown·GPU 반환 claim을 거부한다. 단, 이번 evidence는 synthetic만 허용하고
+`real_host_journal_validated=false`다. 실제 host의 effective config·전체 log window·drop/rotation·실제 disk full 수용과
+credential 격리/worker restart/rollback, managed DB/archive backup 책임이 남아 있어 P2-D1 전체 완료는 아니다.
+
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 
 ### D0: 지원 규모부터 명시

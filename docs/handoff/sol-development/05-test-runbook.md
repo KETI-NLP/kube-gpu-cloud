@@ -211,10 +211,32 @@ gpu-platform-deploy api-health-status --target-root / \
 receipt의 API readiness는 pinned `/health/live`와 DB/schema `/health/ready` 범위다. cluster/GPU/worker dispatch 또는
 물리 반환을 증명하지 않으며 실패 시 timeout/SQL로 reservation·Credit·slot·Unknown을 해제하지 않는다.
 
+v0.114 journal 명령은 current service/API health, reviewed service bundle, owner-private policy, bounded JSONL export와
+합성 ENOSPC observation을 함께 받는다. 생성 config를 host에 설치하지 않으며 합성 결과의 real-host flag는 항상 false다.
+
+```bash
+gpu-platform-deploy journal-acceptance-plan --target-root /approved/isolated-root \
+  --config /absolute/private/path/pilot.json \
+  --directory /absolute/reviewed/service-bundle \
+  --service-bundle-sha256 RECORDED_SHA256 \
+  --policy /absolute/private/path/journal-policy.json \
+  --journal-export /absolute/private/path/journal.jsonl \
+  --disk-full-observation /absolute/private/path/disk-full.json
+gpu-platform-deploy journal-acceptance-bundle ... \
+  --output /new/private/journal-acceptance
+gpu-platform-deploy verify-journal-acceptance-bundle \
+  --directory /new/private/journal-acceptance --bundle-sha256 RECORDED_SHA256
+```
+
+실제 host에서는 위 synthetic contract를 이름만 `real-systemd`로 바꾸지 않는다. effective merged namespace config와
+전체 cursor/drop/rate/rotation 창, 격리된 실제 ENOSPC fault에서 service와 원장 무변경을 직접 수집하는 후속 contract가
+필요하다. journal 실패를 GPU 반환이나 reservation/Credit/slot/Unknown 해제 근거로 쓰지 않는다.
+
 직접 회귀는 다음과 같다.
 
 ```bash
-.venv/bin/pytest -q tests/test_pilot_api_health_acceptance.py \
+.venv/bin/pytest -q tests/test_pilot_journal_acceptance.py \
+  tests/test_pilot_api_health_acceptance.py \
   tests/test_pilot_service_reconcile.py tests/test_pilot_host_install.py \
   tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py \
   tests/test_pilot_deployment.py tests/test_operating_bootstrap.py

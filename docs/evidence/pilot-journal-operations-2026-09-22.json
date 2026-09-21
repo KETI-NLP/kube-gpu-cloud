@@ -1,0 +1,182 @@
+{
+  "version": "0.114",
+  "date": "2026-09-22",
+  "base_commit": "9c31ced",
+  "scope": "P2-D1 explicit journald namespace policy compiler, bounded credential-redaction scan and synthetic ENOSPC no-side-effect evidence bound to current service/API health; partial",
+  "implementation": {
+    "policy_contract": "gpu-platform-journal-policy/v1",
+    "disk_full_observation_contract": "gpu-platform-journal-disk-full-observation/v1",
+    "bundle_contract": "gpu-platform-journal-acceptance-bundle/v1",
+    "namespace": "gpu-platform",
+    "managed_units": 4,
+    "unique_syslog_identifiers": true,
+    "persistent_storage_requires_operator_value": true,
+    "explicit_size_retention_rate_and_record_limits": true,
+    "forwarding_sinks_disabled": true,
+    "current_materialization_service_and_health_reverified": true,
+    "service_bundle_must_be_current": true,
+    "single_boot_export_required": true,
+    "all_managed_units_required": true,
+    "unique_cursor_required": true,
+    "credential_bytes_and_private_paths_scanned": true,
+    "high_risk_credential_syntax_scanned": true,
+    "raw_export_copied_to_bundle": false,
+    "source_hashes_reverified": true,
+    "synthetic_disk_full_requires_services_unchanged": true,
+    "synthetic_disk_full_requires_restart_delta_zero": true,
+    "real_systemd_evidence_kind_accepted": false,
+    "real_host_journal_validated": false,
+    "cluster_readiness_validated": false,
+    "gpu_physical_return_validated": false,
+    "unknown_state_release_authorized": false,
+    "accounting_mutations": 0,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases": 21,
+    "new_only_final_run": {
+      "passed": 21,
+      "failed": 0,
+      "elapsed_seconds": 11.95,
+      "selection": [
+        "tests/test_pilot_journal_acceptance.py"
+      ],
+      "environment": "isolated filesystem, durable fake service manager, synthetic journal JSONL and synthetic ENOSPC observation; no PostgreSQL or real journald"
+    },
+    "direct_host_service_health_journal_run": {
+      "passed": 75,
+      "failed": 0,
+      "elapsed_seconds": 37.95,
+      "selection": [
+        "tests/test_pilot_journal_acceptance.py",
+        "tests/test_pilot_api_health_acceptance.py",
+        "tests/test_pilot_service_reconcile.py",
+        "tests/test_pilot_host_install.py",
+        "tests/test_pilot_service_accounts.py"
+      ]
+    },
+    "expanded_related_final_run": {
+      "passed": 140,
+      "failed": 0,
+      "elapsed_seconds": 93.91,
+      "selection": [
+        "tests/test_pilot_journal_acceptance.py",
+        "tests/test_pilot_api_health_acceptance.py",
+        "tests/test_pilot_service_reconcile.py",
+        "tests/test_pilot_host_install.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_operating_bootstrap.py",
+        "tests/test_pilot_release_acceptance.py"
+      ],
+      "database": "two new pytest /tmp PostgreSQL fixtures only; both stopped by their fixture cleanup",
+      "network": "localhost TLS only"
+    },
+    "intermediate_checks_not_counted_as_final": [
+      {
+        "check": "first new-only implementation run",
+        "result": "18 passed and one assertion expected the exact-secret error while the same leaked DSN was rejected earlier by the credential-URI rule",
+        "resolution": "selected a one-line non-URI credential for the exact-byte case; final new-only run passed"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 4025,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "all four units carry the fixed namespace and their own syslog identifier while retaining journal stdout and stderr",
+      "policy UUID/revision and every size, retention, file, rate and record bound are explicit and contradictory bounds fail closed",
+      "current materialization, successful service reconcile, successful API health and the exact reviewed service bundle are reverified",
+      "bounded JSONL requires all units, one boot, exact identifiers and unique cursors",
+      "current credential bytes and source paths plus Authorization, Bearer, credential URI and private-key syntax are rejected",
+      "synthetic ENOSPC cannot omit an active unit, claim a restart, mutate accounting, release Unknown resources or claim physical GPU return",
+      "root-style real-systemd evidence labels are rejected instead of being promoted from a document",
+      "eight concurrent writers create exactly one immutable output directory and verification rereads current external sources",
+      "a losing creator preserves a pre-existing empty output directory and relaxed bundle file permissions fail closed",
+      "CLI plan output omits source paths and private values"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 639,
+    "mypy_product_files": 393,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_systemd_bus_contact": 0,
+    "actual_systemctl_commands": 0,
+    "actual_journald_namespace_contacts": 0,
+    "actual_journald_configuration_changes": 0,
+    "actual_disk_full_injections": 0,
+    "actual_real_root_materializations": 0,
+    "actual_service_starts_or_stops": 0,
+    "fake_service_manager_used": true,
+    "actual_product_api_process_started": 0,
+    "localhost_tls_fixture_servers": 1,
+    "actual_pilot_service_accounts_created_or_changed": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "temporary_postgresql_fixtures": 2,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "The journal export and ENOSPC observation were synthetic contract fixtures, not records read from a systemd journal namespace",
+    "The compiled journald@gpu-platform.conf was not installed, merged, reloaded or exercised on a host",
+    "The bounded redaction scan proves only that the supplied sample lacks the current known credential bytes and forbidden syntax",
+    "No full-window cursor completeness, journal drop/rate-limit behavior, rotation, storage ownership or actual ENOSPC behavior was accepted",
+    "No real service account credential isolation, worker restart, reviewed systemd rollback or managed database/archive backup was accepted",
+    "Journal, service or API failure grants no cluster allocation/fence, GPU physical return, accounting or Unknown-release authority",
+    "P2-D1 remains incomplete until an explicitly approved pilot host validates the real services and operational boundaries"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0114-final2",
+    "count": 7,
+    "matched_source_data_files": 461,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "51d5d956dbc4cc67191cfed6c0dd77992b2420bf48fd7316431d3cf6506e66db",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Without an approved pilot host, implement managed PostgreSQL and observation/archive backup responsibility, explicit RPO/RTO and restore-verification contracts; with an approved host, directly validate effective journald configuration, full-window redaction/drop/rotation, actual isolated ENOSPC, credential isolation, worker restart and reviewed rollback",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "e6905ddb416ccc672bfe96f27c353996d62b7d1903969cb4775382414c63159b",
+    "packages/server/src/gpu_platform/entrypoints/deployment_accounts.py": "d3e132327ef01cf16ea559742d023f24b20da9589cc8b1030a382374e321c35f",
+    "packages/server/src/gpu_platform/entrypoints/deployment_journal.py": "e2feaaf4de1a3471a80c5343c07f909e6b706106581ef139cc4fff0f37d38907",
+    "tests/test_pilot_journal_acceptance.py": "8a9bba92ee205216c166b63dc5ca4f306f805f08f42897f3b9094dd2d6b1a1ed",
+    "docs/design/pilot-journal-operations.md": "e18e07e0b8b3a6d6fd4dbec9105b347739bf5eed5fd6678ba39fb3d30e4150b3",
+    "docs/design/status.md": "ac4e8f2e9beb488203ad7db8c95109a6b460a5851cd9ce332be0c61ce941a6cd",
+    "docs/design/traceability.md": "1287388d3bec0717f765fa31376c3c5e520dbb7ec70f1c27a10559c2b6b9b023",
+    "docs/handoff/sol-development/README.md": "1919d1305ceaa310bdc295845c5f8611bc008f95503a8ae5450e63d80adad82b",
+    "docs/handoff/sol-development/03-code-map.md": "cbbfdb5314e33d0ad3826c7d05fcfc6353ec51dcf84b75546cc9924568190fec",
+    "docs/handoff/sol-development/04-remaining-work.md": "f5c28c210ab9f92f46d44624aa5cb35155f7774727fb60e80738a717f5a8999b",
+    "docs/handoff/sol-development/05-test-runbook.md": "a9525da35fcac98cf5ce4eaacb09cb8c8300a248988a157a6a92fff07603255c",
+    "docs/handoff/sol-development/06-environment-recovery.md": "b80ebe2b5090ce776b5fae06d5e6344a0d789dd2c0e0dca9c1d9eddce9d00d6f"
+  }
+}

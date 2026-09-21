@@ -239,6 +239,8 @@ def _isolated_unit(name, command, executables, service_user, credentials):
         "RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\n"
         "CapabilityBoundingSet=\n"
         "AmbientCapabilities=\n"
+        "LogNamespace=gpu-platform\n"
+        f"SyslogIdentifier={name.removesuffix('.service')}\n"
         "StandardOutput=journal\n"
         "StandardError=journal\n\n"
         "[Install]\n"

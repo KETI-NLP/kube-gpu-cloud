@@ -134,6 +134,11 @@ staging 제거는 daemon disable/stop이나 `/etc/systemd` 설치 제거가 아�
 hold, 사용자 PVC/모델을 삭제하지 않는다. journal retention·disk-full과 backup/restore 책임이 확정되지 않은 환경은
 그 항목을 수용 완료로 올리지 않는다.
 
+v0.114 journal bundle의 `journald@gpu-platform.conf`는 컴파일 산출물이지 설치 영수증이 아니다. 합성 JSONL/ENOSPC
+문서는 `real_host_journal_validated=false`이며 root ownership만으로 실제 관측이 되지 않는다. host 적용 전 namespace
+daemon·persistent directory·disk quota/rotation 영향과 rollback을 검토하고, 실제 fault는 기존 filesystem과 분리된 승인
+범위에서만 수행한다. journal 쓰기 실패로 service를 종료하거나 GPU 반환·회계·Unknown 해제를 수행하지 않는다.
+
 v0.101 install root는 `recover-install-root` 전에 root owner/mode와 pending source bundle의 보존 여부를 확인한다.
 event/release를 임의 편집하거나 active SHA를 SQL/파일 덮어쓰기로 바꾸지 않는다. recovery 뒤 status의 active 값은
 systemd process 상태가 아니라 local receipt이므로 별도 승인된 service-manager reconcile과 health 확인이 필요하다.
