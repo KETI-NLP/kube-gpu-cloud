@@ -75,6 +75,8 @@ def user_gateway(h, route_case):
 
 def test_generic_user_payload_replay_and_caller_private_history(h, user_gateway):
     row, engine, _, service, _ = user_gateway
+    backend = query(h, "SELECT descriptor FROM control.serving_backends")[0]["descriptor"]
+    assert "profile_generation" not in backend and "profile_sha256" not in backend
     payload = {
         "model": "user-chosen/model",
         "messages": [{"role": "user", "content": "private input"}],

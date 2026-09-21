@@ -73,4 +73,6 @@ class UserBackendDescriptor(Contract):
     cluster_uid: UUID
     namespace_uid: UUID
     configuration_sha256: Digest
+    profile_generation: int | None = Field(default=None, strict=True, ge=1, le=2**63 - 1)
+    profile_sha256: Digest | None = None
     audience: Literal["gpu-platform:serving-invocation:v1"]

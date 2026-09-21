@@ -752,6 +752,62 @@ class Client:
             params=params,
         )
 
+    def serving_engine_profiles(self, project_id, *, after_id=None, limit=50):
+        from uuid import UUID
+
+        params: dict = {"limit": limit}
+        if after_id is not None:
+            params["after_id"] = str(UUID(str(after_id)))
+        return self.request(
+            "GET",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-engine-profiles",
+            params=params,
+        )
+
+    def serving_engine_profile(self, project_id, profile_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-engine-profiles/{UUID(str(profile_id))}",
+        )
+
+    def serving_engine_profile_history(
+        self, project_id, profile_id, *, after_generation=0, limit=50
+    ):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-engine-profiles/{UUID(str(profile_id))}/history",
+            params={"after_generation": after_generation, "limit": limit},
+        )
+
+    def publish_serving_engine_profile(self, project_id, profile_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_engine_profiles import ServingEngineProfilePublication
+
+        body = ServingEngineProfilePublication.model_validate(values).model_dump(mode="json")
+        return self.request(
+            "PUT",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-engine-profiles/{UUID(str(profile_id))}",
+            json=body,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def revoke_serving_engine_profile(self, project_id, profile_id, revision, key, reason):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_engine_profiles import ServingEngineProfileRevocation
+
+        return self.request(
+            "POST",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-engine-profiles/{UUID(str(profile_id))}:revoke",
+            json=ServingEngineProfileRevocation(reason=reason).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def user_serving_placement(self, deployment_id, profile_id):
         from uuid import UUID
 

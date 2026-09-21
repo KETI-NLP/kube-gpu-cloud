@@ -1,6 +1,7 @@
 """Private cluster transports; caller bodies never choose an API origin or credential."""
 
 import copy
+import hashlib
 import json
 from uuid import UUID
 
@@ -14,11 +15,14 @@ from gpu_platform.domain.models import Problem
 
 
 class UserServingCatalog:
-    def __init__(self, transports, engine_configs=None, *, uow=None, placements=None):
+    def __init__(
+        self, transports, engine_configs=None, *, uow=None, placements=None, engine_trust=None
+    ):
         self.uow = uow
         self.control_binding = None
         self.transports = dict(transports)
         self.engine_configs = copy.deepcopy(engine_configs or {})
+        self.engine_trust = copy.deepcopy(engine_trust or {})
         self.engines = {}
         self._placements: dict[str, dict] = {}
         for value in placements or []:
@@ -34,7 +38,7 @@ class UserServingCatalog:
         if (
             not {"contract", "clusters"}
             <= set(values)
-            <= {"contract", "clusters", "engines", "placements"}
+            <= {"contract", "clusters", "engines", "placements", "engine_trust"}
             or values["contract"] != "user-serving-transports-v1"
         ):
             raise ValueError("explicit user serving transport contract required")
@@ -55,7 +59,18 @@ class UserServingCatalog:
                 if profile in configs:
                     raise ValueError("ambiguous engine profile")
                 configs[profile] = cfg
-            return cls(transports, configs, uow=uow, placements=values.get("placements"))
+            trust = {}
+            for item in values.get("engine_trust", []):
+                if set(item) != {"ca_sha256", "ca_file"} or item["ca_sha256"] in trust:
+                    raise ValueError("invalid or ambiguous engine trust anchor")
+                trust[item["ca_sha256"]] = item["ca_file"]
+            return cls(
+                transports,
+                configs,
+                uow=uow,
+                placements=values.get("placements"),
+                engine_trust=trust,
+            )
         except Exception:
             for api in transports.values():
                 api.close()
@@ -125,6 +140,19 @@ class UserServingCatalog:
         runtime.bound(group, launch=False)
         return runtime
 
+    def engine_profile_stamp(self, profile):
+        ca_file = self.engine_trust.get(profile["ca_sha256"])
+        if ca_file is None:
+            raise Problem(
+                "UserServingEngineTrustUnavailable", 503, "승인된 로컬 CA 신뢰 앵커가 없습니다."
+            )
+        ca = private_read(ca_file, 65536, private=False)
+        if hashlib.sha256(ca).hexdigest() != profile["ca_sha256"]:
+            raise Problem(
+                "UserServingEngineTrustChanged", 409, "로컬 CA 신뢰 앵커가 변경되었습니다."
+            )
+        return digest({"ca_file": ca_file, "ca_sha256": profile["ca_sha256"]})
+
     def engine(self, profile_id, group):
         from gpu_platform.adapters.user_gateway import UserHTTPSBackend, UserLeaderWitness
         from gpu_platform.adapters.user_lws_runtime import digest
@@ -133,10 +161,55 @@ class UserServingCatalog:
         if gateway and gateway["contract"] == "user-serving-control-gateway-binding-v1":
             if self.control_binding != gateway:
                 raise ValueError("engine gateway differs from locally approved control binding")
-        config = self.engine_configs[profile_id]
-        if any(config[k] != str(group[g]) for k, g in (("group_id", "id"), ("lws_uid", "lws_uid"))):
-            raise ValueError("engine profile/group mismatch")
-        if profile_id not in self.engines:
+        record = None
+        if self.uow is not None:
+            with self.uow() as u:
+                record = u.serving_engine_profiles.any_latest(profile_id)
+                if record is not None:
+                    if (str(record["tenant_id"]), str(record["project_id"])) != (
+                        str(group["tenant_id"]),
+                        str(group["project_id"]),
+                    ):
+                        raise Problem("NotFound", 404, "현재 프로젝트의 engine profile이 없습니다.")
+                    u.serving_engine_profiles.active(record, u.credit_management.now())
+        if record is None:
+            config = self.engine_configs[profile_id]
+            if any(
+                config[k] != str(group[g]) for k, g in (("group_id", "id"), ("lws_uid", "lws_uid"))
+            ):
+                raise ValueError("engine profile/group mismatch")
+            cache_key = "legacy:" + profile_id
+            generation = profile_sha = None
+        else:
+            profile = record["profile"]
+            if self.engine_profile_stamp(profile) != record["catalog_sha256"]:
+                raise Problem(
+                    "UserServingEngineTrustChanged",
+                    409,
+                    "승인된 engine 신뢰 catalog가 변경되었습니다.",
+                )
+            config = {
+                "profile_id": profile_id,
+                "group_id": str(group["id"]),
+                "lws_uid": str(group["lws_uid"]),
+                "server": profile["server"],
+                "path": profile["path"],
+                "ca_file": self.engine_trust[profile["ca_sha256"]],
+                "ca_sha256": profile["ca_sha256"],
+            }
+            if profile.get("tls_server_name") is not None:
+                config["tls_server_name"] = profile["tls_server_name"]
+            cache_key = ":".join(
+                (
+                    "registered",
+                    str(record["id"]),
+                    str(group["id"]),
+                    str(group["lws_uid"]),
+                )
+            )
+            generation = record["generation"]
+            profile_sha = record["profile_sha256"]
+        if cache_key not in self.engines:
             graph = UserLeaderWitness(self.transports[group["binding"]["cluster_uid"]])
 
             def prove(current):
@@ -172,10 +245,10 @@ class UserServingCatalog:
                 observed = graph(current)
                 return {**observed, "observed_at": observed_at.isoformat()}
 
-            self.engines[profile_id] = UserHTTPSBackend(config, prove)
-        if self.engines[profile_id].config != config:
+            self.engines[cache_key] = UserHTTPSBackend(config, prove)
+        if self.engines[cache_key].config != config:
             raise ValueError("cached engine configuration changed; restart required")
-        return {
+        descriptor = {
             "contract": "user-serving-json-backend-v1",
             "profile_id": profile_id,
             "group_id": str(group["id"]),
@@ -184,7 +257,10 @@ class UserServingCatalog:
             "namespace_uid": group["binding"]["namespace_uid"],
             "configuration_sha256": digest(config),
             "audience": "gpu-platform:serving-invocation:v1",
-        }, self.engines[profile_id]
+        }
+        if generation is not None:
+            descriptor.update(profile_generation=generation, profile_sha256=profile_sha)
+        return descriptor, self.engines[cache_key]
 
     def close(self):
         for engine in self.engines.values():

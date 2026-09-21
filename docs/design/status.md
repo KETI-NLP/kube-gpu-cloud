@@ -1,3 +1,19 @@
+# v0.95 현재 상태 — 사용자 추론 engine profile 내구 registry
+
+2026-09-21 KST, 기반 `9a35a01`, branch main, schema055. [설계·API·현재성 계약](serving-engine-profile-registry.md) → [검증 JSON](../evidence/serving-engine-profile-registry-2026-09-21.json) → [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-R1의 독립적인 로컬 구현을 완료했다.** 운영자는 project 범위의 불변 engine profile generation을 API/Python/CLI로 게시·조회·철회한다. schema055는 현재 관리자 revision, UTC lease, profile/config와 로컬 trust catalog hash를 보존한다. API/DB에는 private key/token/CA 파일 경로를 저장하지 않고 private catalog의 CA hash→파일 매핑만 사용한다. 이미 설치된 trust anchor에는 API 재시작 없이 profile을 추가할 수 있다.
+
+게시만으로 실행하거나 호출하지 않는다. 현재 user-LWS group/route에 기존 backend 승인을 다시 수행하며 backend descriptor가 profile generation/hash와 양 rank witness를 고정한다. 호출 전·issue·결과 transaction에서 최신 generation/state/기한/승인자/CA stamp와 exact descriptor를 재검사한다. 갱신은 새 backend 승인이 필요하고 실행 deadline·예약·Credit hold를 연장하지 않는다. 철회/만료/CA drift 중 stale cache와 private file fallback은 차단한다. 전송 중 교체 결과는 Withheld이며 재전송하지 않는다.
+
+관련 고유 **147시험 통과**(주 user-serving 묶음111, 계약/경계36, 신규10). 전체 **3,800개는 수집만** 했다. Ruff/format594파일, mypy367제품 소스, OpenAPI, 268요구/원본11hash를 확인했다. 시험은 합성 Kubernetes graph/HTTPS engine과 새 `/tmp` PostgreSQL이다. 실제 cluster/GPU/host 변경0, 기존35DB 시작/migrate0, 새 persistent DB0이다. SQL001..054·uv.lock·동결45·원본11을 보존했다. wheel 결과는 [검증 JSON](../evidence/serving-engine-profile-registry-2026-09-21.json)을 따른다.
+
+**P1은 여전히 열려 있다.** 실제 allocation authority·독립 fence/release가 없어 O3 적격 정산과 V1/V2 실제 CPU/GPU 수용을 진행하지 않았다. P2도 R1만 닫혔다. 다음 독립 티켓은 P2-R2 scope provisioning의 plan/apply/reconcile/delete·내구 소유 UID·부분 실패/응답 유실 복구다. 실제 Kubernetes 변경 전 권한·생성 객체·영향·정리 범위를 현재 승인과 대조해야 한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.94 현재 상태 — 사용자 LWS 관측 source·내구 원문·head/ACK 연결
 
 2026-09-21 KST, 기반 `e3c6277`, branch main, schema054. [source 결정과 구현 계약](user-serving-observation-links.md) → [검증 JSON](../evidence/user-serving-observation-links-2026-09-21.json) → [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.

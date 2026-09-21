@@ -1,8 +1,8 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**이 문서의 새 타입·테이블·endpoint 이름은 후속 설계 제안이다. 아직 구현된 것으로 사용하지 않는다.**
-기존 schema053·공개 API와 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema055·공개 API와
+충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
 ## 1. 실행 순서와 완료 판정
 
@@ -13,7 +13,7 @@
 | P1-O3 전체 반환·fence·원장 bridge | 부적격 guard 완료/적격 경로 열림 | O1/O2와 실제 source capability | 허용된 증거만 usage/release로 변환·정산; 불충분하면 Unknown |
 | P1-V1 CPU 실제 통합 | 미실행 | O2/O3·새 범위 배포 검토 | 원시 자료→API→원장/Credit·장애/회수·정리 실측 |
 | P1-V2 GPU 사용자 추론 | 미실행 | V1·GPU/엔진/현재 건강 | 양 rank 모델 결과·시간·장애·독립 반환·Credit 실측 |
-| P2-R1 engine registry | 미구현 | 현재 placement/backend 구조 | 재시작 없는 불변 엔진 등록·현재 승인/세대 pin·철회 |
+| P2-R1 engine registry | 로컬 완료(v0.95) | 현재 placement/backend 구조 | schema055 불변 등록·현재 승인/세대 pin·철회/API·CLI·경합 시험 |
 | P2-R2 실행 범위 provisioning | 미구현 | R1 및 current scope 계약 | plan/apply/reconcile/delete·내구 소유 UID·부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 미완료 | 현재 identity·quota·Credit | local fixture 없이 tenant/admin/정책·지갑·사용자 준비 |
 | P2-A2 CLI 인증 수명 | 미완료 | OIDC core·provider 독립 port | 안전한 credential 획득/갱신·logout·오류·실제 CLI 여정 |
@@ -206,6 +206,10 @@ drain/중지·기한·rank failure·source Gap, 동일한 원장/Credit 대조, 
 소유 UID 정리 및 타 작업 영향 없음. V2가 성공해도 미시험 모델/장시간 규모까지 일반화하지 않는다.
 
 ## 6. P2-R1 — engine profile의 내구 registry
+
+**v0.95 로컬 완료:** [확정 계약](../../design/serving-engine-profile-registry.md)과
+[검증 JSON](../../evidence/serving-engine-profile-registry-2026-09-21.json)을 따른다. 아래 “현재 문제/후속 설계
+제안”은 착수 전 기록이며 구현 상태로 반복하지 않는다. 실제 클러스터 engine/GPU 수용은 P1-V2에 남는다.
 
 ### 현재 문제
 

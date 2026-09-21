@@ -1,0 +1,121 @@
+{
+  "version": "0.95",
+  "date": "2026-09-21",
+  "base_commit": "9a35a01",
+  "scope": "P2-R1 durable reusable user-serving engine profile registry",
+  "validation_kind": "fresh temporary PostgreSQL, in-process API, separate Python client and CLI, synthetic Kubernetes graph and HTTPS engine",
+  "implementation": {
+    "schema": 55,
+    "registry": "append-only project-scoped profile generations with revocation tombstones",
+    "private_transport": "local CA SHA-256 to CA file mapping; no key, token or CA path in API/DB profile",
+    "backend_pin": [
+      "profile generation",
+      "profile SHA-256",
+      "effective configuration SHA-256",
+      "group/LWS/cluster/namespace",
+      "two-rank witness"
+    ],
+    "public_surfaces": [
+      "GET/PUT /api/v1/projects/{project_id}/serving-engine-profiles[/{profile_id}]",
+      "GET /api/v1/projects/{project_id}/serving-engine-profiles/{profile_id}/history",
+      "POST /api/v1/projects/{project_id}/serving-engine-profiles/{profile_id}:revoke",
+      "Python client list/get/history/publish/revoke",
+      "gpuctl serving engine-profile-*"
+    ],
+    "accounting_paths_added": 0,
+    "automatic_group_or_invocation_on_publish": false
+  },
+  "tests": {
+    "unique_related_passed": 147,
+    "primary_user_serving_passed": 111,
+    "supplemental_contract_boundary_passed": 36,
+    "supplemental_contract_boundary_elapsed_seconds": 0.84,
+    "new_tests": 10,
+    "final_related_elapsed_seconds": 265.17,
+    "warnings": 2,
+    "total_collected_only": 3800,
+    "full_suite_executed": false,
+    "junit": ".local/serving-engine-profile-v095.xml",
+    "coverage_notes": [
+      "publish to existing trust catalog, backend approval and invoke without API process restart",
+      "same profile reused by distinct group/LWS cache identities",
+      "two-generation CAS concurrency and exact historical idempotency replay",
+      "current approver, project scope, lease expiry and local CA bytes/catalog stamp",
+      "registered UUID revocation cannot fall back to private engines",
+      "profile replacement during one send withholds the result and never resends",
+      "new generation requires a new backend and preserves the pinned generation/hash",
+      "publication/replacement does not extend group deadline or Credit hold",
+      "strict API, actual Python client/CLI, immutable SQL and audit rollback",
+      "schema049..054 upgrade, repeated migration and seeded draft/OIDC/billing preservation"
+    ],
+    "failed_runs_preserved": [
+      "sandbox pg_ctl startup denied: 0 test bodies executed; rerun with fresh /tmp fixture outside sandbox",
+      "initial expectation observed route approval invalidation before profile invalidation; repository-level profile currentness assertion substituted",
+      "four synthetic UoW witness fixtures lacked the newly required registry repository; fixtures were updated without weakening production fail-closed behavior",
+      "final rollback assertion used a literal percent with psycopg parameters; parameterized LIKE fixed the test, then all 111 passed"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 594,
+    "mypy_product_files": 367,
+    "compileall": "passed",
+    "openapi": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status_code": 3,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "unchanged_sql": "001..054",
+    "new_sql": "055_serving_engine_profiles.sql",
+    "lock_unchanged": true,
+    "original_handoff_hashes": 11
+  },
+  "wheels": {
+    "directory": ".local/wheels-v095",
+    "count": 7,
+    "matched_source_data_files": 433,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "474a64ef0bd222b3a06ab3e617b042adf14738593418e02e8c46a4436e960131",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "1da45726ccae888d800de0be12b79798ed42ad95de05b633879d830257e10f49",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "2b38768681a6fbfad5e5d5c0627a14f08fdafcced98287a4445e6c12db8bf4bb",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "772b0b44dbd157596e9a8a14574db49996632ad5b2cc54b7bad5f6077054f608",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "environment": {
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "existing_database_starts_or_migrations": 0,
+    "new_persistent_databases": 0,
+    "temporary_postgresql_root": "/tmp/gputest-*",
+    "node_health_reobserved": false
+  },
+  "limits": [
+    "The HTTPS engine and Kubernetes graph are synthetic; no live engine or GPU model was accepted",
+    "A new CA trust anchor still requires a private deployment configuration change",
+    "Profile revocation or expiry is not physical GPU release and does not settle Unknown Credit holds",
+    "P1-O3 eligible authority/fence and P1-V1/V2 live acceptance remain open",
+    "P2-R2 scope provisioning and the complete 3800-test suite remain open"
+  ],
+  "next": "P2-R2 local durable scope provisioning plan/apply/reconcile/delete; compare exact Kubernetes privileges, resources, impact and cleanup with current approval before live mutation",
+  "changed_source_sha256": {
+    "api/openapi.json": "6940b33f6ab3b0ab877edffafeece48637109d6dc885dac3d66e03d09a26293a",
+    "packages/contracts/src/gpu_platform_contracts/serving_engine_profiles.py": "b6986fa847b398b521c56b98264c4df941ea2dc8e7d685974bd7cc3732eee193",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/055_serving_engine_profiles.sql": "f9e1ec8350bb842c5b226a7924b900e57b906acfe672b4294e7af97b990e191d",
+    "packages/server/src/gpu_platform/adapters/postgres/serving_engine_profiles.py": "cdfe4c3d603b3e5a1689d2816938b39b2003d1ebd88e22ba0356fc6843d61b14",
+    "packages/server/src/gpu_platform/application/serving_engine_profiles.py": "f5fd3b160f457337c54ae6fa936a49a1ae24a5147362b7e13a0e5ce58f6536d0",
+    "packages/server/src/gpu_platform/application/user_invocations.py": "3152c3207737356e3e020f3103945891f1c5d002bcf98d214a5d432ef25cb0c0",
+    "packages/server/src/gpu_platform/adapters/user_serving_catalog.py": "6370cd6a8eb9af82beffdf4ced69a9e5b48748c6232642625dd11e9970988430",
+    "packages/server/src/gpu_platform/transport/serving_engine_profiles.py": "795751f184c8683ed69885251fa7a5f26dc0b5905fafea0090bc6e9df3abd485",
+    "tests/test_serving_engine_profile_registry.py": "12f602ad288ba0d2f2cfd1b4866e82e7c6a985186b0b075d4f9dbd7bbed9b530",
+    "tests/test_user_invocations.py": "94a6c5636f30ab95bdea8fc0b2691e9879b9e5ccaf2c23ea406beecbf31c20d1",
+    "docs/design/serving-engine-profile-registry.md": "af9abd29738121c6e82f91fa037943f14172da22ae5e4ad903a2f901c45985bc"
+  }
+}

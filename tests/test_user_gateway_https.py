@@ -308,6 +308,7 @@ def test_catalog_witness_uses_db_read_start_and_preserves_staleness(
             yield SimpleNamespace(
                 credit_management=SimpleNamespace(now=lambda: state["now"]),
                 serving_placements=SimpleNamespace(active_for_group=lambda *args: None),
+                serving_engine_profiles=SimpleNamespace(any_latest=lambda *args: None),
             )
         finally:
             state["transaction"] = False

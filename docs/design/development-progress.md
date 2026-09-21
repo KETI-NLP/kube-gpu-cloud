@@ -1,3 +1,9 @@
+# 전체 개발·테스트 진행 현황 — v0.95
+
+v0.95: **[사용자 추론 engine profile 내구 registry](serving-engine-profile-registry.md)를 구현했다.** schema055와 운영자 API/Python/CLI가 불변 generation·현재 승인/lease·로컬 CA catalog hash를 보존한다. 기존 backend 승인에 profile generation/hash와 양 rank witness를 pin하고 issue/result에서 재검사한다. 무재시작 게시, CAS·철회/만료·CA drift·private fallback 차단, 호출 중 교체 Withheld를 새 임시 DB에서 검증했다. 실제 cluster/GPU 수용은 아니며 P1은 열려 있고 다음 독립 티켓은 P2-R2다. [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 # 전체 개발·테스트 진행 현황 — v0.94
 
 v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serving-observation-links.md)을 구현했다.** schema054와 API/Python/CLI가 현재 user-lws group/rank를 기존 NRI observation source/session/receipt/head/archive에 불변 연결한다. O3 사전 assessment는 runtime-only 링크의 누락 capability를 표시하고 usage/release projection을 만들지 않는다. 관련 고유572시험 통과(신규20), 전체3,790개는 수집만 했다. Ruff/format588파일·mypy362소스·OpenAPI/268요구/원본11hash·7wheel/427source/data를 확인했다. 합성 로컬 검증이며 실제 callback·allocation/fence/release/GPU 수용은 아니다. 다음 티켓은 P1-O3 적격 source validator/기존 정산 연결이다. [현재 상태](status.md)를 따른다.

@@ -1,5 +1,17 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.95: **[사용자 추론 engine profile 내구 registry](serving-engine-profile-registry.md)를 구현했다.**
+
+| v0.95 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| 재시작 없는 운영자 등록 | schema055 profile generation·API/Python/CLI | publish→기존 group backend 승인→invoke, API process 재시작0 |
+| 공개/private 분리 | DB의 literal IP/path/CA hash + private CA hash→파일 catalog | token/key/CA path/사용자 URL 입력 거절, CA bytes/catalog drift 차단 |
+| 현재 승인·cache | approver revision/lease/tombstone·매 resolve 재검사 | 철회/만료/교체/권한 변경 뒤 stale cache·private fallback 차단 |
+| backend provenance | 기존 serving backend descriptor의 profile generation/hash·rank witness | 새 generation에 새 backend 승인, 호출 중 변경 결과 Withheld·전송1회 |
+| 회계 경계 | 기존 invocation/usage/release·원장·Credit만 유지 | 게시/갱신이 deadline/hold를 연장·반환하지 않음, audit rollback |
+
+아래는 이전 단계 기록이다.
+
 v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serving-observation-links.md)을 구현했다.** NRI runtime 관측을 group/rank/Pod/container와 source epoch/revision/boot·보존 batch/head에 불변 pin하고 조회마다 현재성을 재검사한다. 기존 outbox/receipt/archive를 재사용하며 회계 적격·release/fence 권한은 모두 false다. 실제 callback/host 설치와 P1-O3 정산 bridge·V1/V2 실제 수용은 남으며 [현재 상태](status.md)를 따른다.
 
 | v0.94 요구 | 구현 | 검증 기준 |

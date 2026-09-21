@@ -70,7 +70,9 @@ def descriptor(catalog, profile_id, group):
         )
     try:
         value, engine = catalog.engine(str(profile_id), group)
-        value = UserBackendDescriptor.model_validate(value).model_dump(mode="json")
+        value = UserBackendDescriptor.model_validate(value).model_dump(
+            mode="json", exclude_none=True
+        )
     except Exception:
         raise Problem(
             "UserServingBackendUnavailable", 503, "고정 사용자 backend 구성을 확인하지 못했습니다."
