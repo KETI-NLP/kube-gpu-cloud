@@ -707,6 +707,19 @@ class Client:
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 
+    def prepare_user_serving(self, deployment_id, profile_id, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_placements import ServingPrepareInput
+
+        body = ServingPrepareInput(profile_id=profile_id).model_dump(mode="json")
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}:prepare",
+            json=body,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def user_serving_route(self, deployment_id):
         from uuid import UUID
 

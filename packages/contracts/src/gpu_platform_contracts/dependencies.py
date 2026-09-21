@@ -14,7 +14,7 @@ def require(condition, code):
         raise DraftError(code, ("binding",))
 
 
-def check_dependencies(spec, binding, objects):
+def check_dependencies(spec, binding, objects, *, scope_annotation=SCOPE):
     s, b = WorkloadSpec.model_validate(spec), WorkloadBinding.model_validate(binding)
     require(len(b.nodes) == s.resources.nodes, "NodeCountMismatch")
     require(
@@ -29,7 +29,7 @@ def check_dependencies(spec, binding, objects):
     keys: dict[UUID, set[str]] = {}
     for secret_ref in s.secret_refs:
         keys.setdefault(secret_ref.secret_id, set()).add(secret_ref.key)
-    return check_binding_dependencies(b, objects, keys)
+    return check_binding_dependencies(b, objects, keys, scope_annotation=scope_annotation)
 
 
 def check_binding_dependencies(binding, objects, keys, *, scope_annotation=SCOPE):

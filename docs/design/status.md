@@ -1,3 +1,23 @@
+# v0.89 현재 상태 — 운영 placement resolver·prepare API/CLI
+
+2026-09-21 KST, 기반 `df82e2f`, branch main. [계약·운영 순서·다음 티켓](user-serving-placement.md) → [검증 JSON](../evidence/user-serving-placement-2026-09-21.json)을 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**운영자 전용 prepare를 API/Python/CLI에 연결했다.** private catalog의 배포/revision별 승인 프로필을 고르고, 현재 namespace·SA·두 노드·Volcano Queue·논리 저장소/Secret·선택 gateway/TLS 참조를 GET으로 대조한다. 운영자 이외 호출과 임의 URL/credential/runtime 입력을 막는다. 이는 승인된 참조 resolver이며 자동 최적 배치나 scope 생성기는 아니다.
+
+외부 조회 중 DB 잠금을 유지하지 않는다. 조회 후 현재 운영자/owner 권한·명세/정책·CAS·예약 기한을 다시 검사하고, 기존 미전송 hold 반환과 새 그룹 quota/Credit 예약·manifest·Create intent·audit를 함께 commit한다. 동시 동일 key는 하나의 그룹을 만들고 replay는 현재 배포 상태를 반환한다. prepare 자체는 외부 Create를 하지 않는다.
+
+실제 새 PostgreSQL/API에서 draft→reserve→prepare→route→start→backend→invoke→stop 흐름, 조회 중 owner/admin 철회·중지·정책 교체/만료, 중복 요청과 과거 응답 재생을 시험했다. Kubernetes transport와 engine은 합성 fixture이며 loopback API에 실제 Python client/CLI를 접속했다. 중지 후 API404가 되어도 Unknown hold를 유지하고 임의 Credit 환급을 하지 않는다.
+
+관련 고유 **313시험 통과**(신규31개). 전체3,652개는 수집만 했다. Ruff/format564파일·mypy349제품 파일·OpenAPI/268요구/원본11hash·7wheel/411source/data를 확인했다. schema051·SQL001..051·동결45파일·uv.lock을 보존하고 기존35DB는 전부 정지 상태다. 새 fixture는 `/tmp/gputest-*`에서만 시작/종료했다. 원시 로그 `.local/workloads-v089/`, wheel `.local/wheels-v089/`를 보존한다. 새 persistent DB·클러스터 변경·GPU 실행0이다. 이번에는 workstation1의 현재 건강 상태를 새로 확인하지 않았다.
+
+**실제 클러스터 제품 API 전체 여정은 남는다.** v0.88의 좁은 gateway 정책에는 전체 API 서버의 ingress·DB/Kubernetes API egress가 없다. 이를 그대로 완성된 API 배포로 간주하지 않는다. 현재 placement 프로필은 서버 시작 시 private snapshot이며 hot reload/등록 API/자동 scope 준비는 남는다. 운영자는 scope와 예상 reserve revision의 프로필을 reserve 전에 준비해야 한다. 30초 예약/프로필 기한을 자동 연장하지 않는다. 일반 운영 gate `serving=false`, draft `execution_enabled=false`, `endpoint=null`을 유지한다.
+
+다음 큰 묶음은 **UW-LWS-3c-control-network/composition**: 고정 frontend/DB/Kubernetes API 통신과 exact NetworkPolicy를 별도 version 계약으로 연결하고 새 scope/DB에서 실제 제품 API·worker·HTTPS adapter로 두 CPU 프로그램을 수용한다. 이어 placement registry CAS/폐기·자동 준비 조율, **UW-LWS-3d/4** drain·양 rank 장애/재시작·독립 사용량/전체 반환/fence·실제 GPU 모델/Credit 정산을 진행한다. 운영 OIDC 제공자·배포/복구/HA·장기 실행/ETA·선택 UI도 별도 남은 범위다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.88 현재 상태 — 사용자 gateway 네트워크·TLS 실제 CPU 수용
 
 2026-09-21 KST, 기반 `c38341c`, branch main. [새 계약·실측·다음 티켓](user-serving-gateway-network.md) → [검증 JSON](../evidence/user-serving-gateway-network-2026-09-21.json) → [시험 범위](user-serving-gateway-live-review.md)를 읽는다. 최신 commit은 `git log -1`로 확인한다.

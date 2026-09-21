@@ -106,6 +106,18 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.reserve_user_serving(deployment_id, revision, key))
 
+    @serving.command("prepare-user")
+    def prepare_user(
+        ctx: typer.Context,
+        deployment_id: str,
+        profile_id: str,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Operator: resolve an approved placement and prepare without dispatching."""
+        with connection(ctx) as client:
+            emit(client.prepare_user_serving(deployment_id, profile_id, revision, key))
+
     @serving.command("user-route")
     def user_route(ctx: typer.Context, deployment_id: str):
         with connection(ctx) as client:

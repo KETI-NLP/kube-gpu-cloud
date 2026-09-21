@@ -1,0 +1,194 @@
+{
+  "version": "0.89",
+  "date": "2026-09-21",
+  "base_commit": "df82e2f",
+  "scope": "UW-LWS-2c-prepare: approved reference resolver and operator prepare API/Python/CLI; real DB product lifecycle with synthetic Kubernetes and engine",
+  "implementation": [
+    "deployment/revision/tenant/project/pool scoped private placement profile; public body accepts profile UUID only",
+    "fixed transport GET-only current namespace/SA/node/Volcano queue/PVC/PV/Secret/gateway reference checks",
+    "no transaction during cluster reads; current admin/owner/policy/CAS/reservation checks repeated before atomic quota/Credit replacement",
+    "single durable group under concurrent identical requests; replay reflects current lifecycle without external reads",
+    "operator API, Python client, CLI and experimental capability; no schema migration"
+  ],
+  "validation": {
+    "new_tests_passed": 31,
+    "related_unique_passed": 313,
+    "full_suite_collected_only": 3652,
+    "full_suite_executed": false,
+    "ruff": "passed",
+    "formatted_files": 564,
+    "mypy_product_files": 349,
+    "openapi": "updated/current",
+    "requirements": 268,
+    "handoff_hashes": 11,
+    "remote_ci_executed": false,
+    "batches": [
+      {
+        "log": "regression.log",
+        "passed": 312,
+        "note": "30 new tests plus existing related regression; collected before final policy-revision race test was added"
+      },
+      {
+        "log": "prepare-final.log",
+        "passed": 31,
+        "overlap": 30,
+        "note": "Final preparation implementation after idempotency refactor, including added policy-revision race"
+      }
+    ]
+  },
+  "acceptance": {
+    "database": "fresh /tmp/gputest-* PostgreSQL",
+    "api_journey": "draft/reserve/prepare/route/start/backend/invoke/stop",
+    "cluster_transport": "synthetic",
+    "engine": "synthetic generic JSON",
+    "cli": "separate CLI process against real loopback API; Python replay",
+    "whole_product_live_cluster": false,
+    "live_cluster_reads": 0,
+    "cluster_mutations": 0,
+    "gpu_jobs": 0,
+    "new_persistent_databases": 0,
+    "credit_settled": false,
+    "post_dispatch_unknown_hold_retained": true
+  },
+  "preservation": {
+    "frozen_files": 45,
+    "unchanged_migrations": 51,
+    "schema": 51,
+    "lock_unchanged": true,
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "historical_db_starts_or_migrations": 0
+  },
+  "packaging": {
+    "wheels": [
+      {
+        "wheel": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+        "source_entries": 56
+      },
+      {
+        "wheel": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "sha256": "90f9dfbc690761ae589612941547cffeb547c962f2f861baadd42dc9935ef3ec",
+        "source_entries": 13
+      },
+      {
+        "wheel": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "sha256": "acf6dc5c27bffda51f255e20c051cb9a2c2f71609397ddaeb80a28c47e8cd6af",
+        "source_entries": 6
+      },
+      {
+        "wheel": "gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "sha256": "5e2b972a61af3c52a027cd39de643359e808144289dc1b87d6a76a40ff3bb130",
+        "source_entries": 22
+      },
+      {
+        "wheel": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+        "source_entries": 29
+      },
+      {
+        "wheel": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "sha256": "4a4cf80dfae88e511f11e34bf2960640baad789feb7c1b8a6455f5df08ad7d8e",
+        "source_entries": 277
+      },
+      {
+        "wheel": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+        "source_entries": 8
+      }
+    ],
+    "total_source_entries": 411
+  },
+  "limitations": [
+    "startup-only immutable private placement catalog; no hot reload/profile registration/revocation API",
+    "operator preprovisions scope and profile before reserve; 30-second reservation window unchanged",
+    "reference matching is not automatic node placement or live-cluster execution acceptance",
+    "gateway frontend ingress and DB/Kubernetes API egress composition still required",
+    "independent drain/usage/fence/full-return and user-serving GPU/Credit acceptance remain"
+  ],
+  "initial_test_findings": [
+    "duplicate idempotency lookup inside one transaction caused IncompleteIdempotency; fixed and concurrent/replay tests pass",
+    "test fixtures corrected to append policy history, include backend approval reason and use existing gateway helper return contract"
+  ],
+  "artifacts": [
+    {
+      "path": ".local/workloads-v089/prepare-tests.log",
+      "sha256": "c288d18b78f3b731f93b974a6bfee1e3e6bb89ed00b27db1d0e74d30ca8c8900"
+    },
+    {
+      "path": ".local/workloads-v089/prepare-final.log",
+      "sha256": "92a6021e7aa03d439b4f1a2dce2243bb5693ecaa54eaedd82bce9b8d4e2e18e8"
+    },
+    {
+      "path": ".local/workloads-v089/preservation.json",
+      "sha256": "8f506ccb460cdf3badf3d8aafc73005ca0a7c4bb2f052f3858ec764ac01c2943"
+    },
+    {
+      "path": ".local/workloads-v089/wheel-verification.json",
+      "sha256": "924a75cf02448656202eade1216d56d817d69aeccec94851fda9f1869ef6710c"
+    },
+    {
+      "path": ".local/workloads-v089/mypy.log",
+      "sha256": "fa90f58ea2e40ef5424ec06f8db8a61d4224106976e83585d020fcb4436fc2df"
+    },
+    {
+      "path": ".local/workloads-v089/ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": ".local/workloads-v089/format.log",
+      "sha256": "7bd2cec842b9e4948b1eed99c801b94797e1cfc1fc3bfbf709c523d556d4e56f"
+    },
+    {
+      "path": ".local/workloads-v089/collection.log",
+      "sha256": "90635d02337d700c26b61cc8afd58ec5c210fa10afe2b8dd2db65a896a66c205"
+    },
+    {
+      "path": ".local/workloads-v089/regression.log",
+      "sha256": "17943e18122518af755c0400d41a93b3aa507d6cece11f5ef54a3f4822c0bce2"
+    },
+    {
+      "path": ".local/workloads-v089/related-collection.log",
+      "sha256": "6e844c803011a9e6068a7a50495e833aad794294fa9e6efbcde4a9c147b0c907"
+    },
+    {
+      "path": ".local/workloads-v089/design.log",
+      "sha256": "f1bc421f06990e0f56b306bdbbc592fef6c2967fad5a40caa88d0a6f442c9399"
+    }
+  ]
+}

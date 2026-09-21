@@ -58,9 +58,30 @@ class ServingGroupService:
         *,
         user_runtime=None,
         user_gateway=None,
+        operator_profile=None,
     ):
         with self.uow() as u:
-            actor = ServingDeployments.actor(u, credential)
+            if operator_profile is not None:
+                from gpu_platform.application.user_serving_prepare import (
+                    prepare_operation,
+                    replay_view,
+                )
+                from gpu_platform.application.user_workloads import UserWorkloadService
+
+                actor = UserWorkloadService.actor(u, credential, exclusive=True)
+                u.identity.require_admin(actor)
+                u.credit_execution.lock(actor.tenant_id)
+                row = u.serving.get(actor, deployment_id, lock=True)
+                if row["profile"] != "user-lws-v1":
+                    raise Problem(
+                        "UserServingProfileRequired", 409, "사용자 추론 배포가 필요합니다."
+                    )
+                action, digest = prepare_operation(deployment_id, revision, operator_profile)
+                cached = u.operations.replay(actor, row["project_id"], action, key, digest)
+                if cached is not None:
+                    return replay_view(row, cached)
+            else:
+                actor = ServingDeployments.actor(u, credential)
             row = u.serving.get(actor, deployment_id)
             u.identity.authorize(actor, row["project_id"], "cancel", row["owner_id"])
             owner = u.identity.for_admission(actor.tenant_id, row["owner_id"])
@@ -86,24 +107,29 @@ class ServingGroupService:
                     "ServingBindingInvalid", 422, "시험 profile은 사용자 바인딩을 받지 않습니다."
                 )
             u.credit_execution.lock(actor.tenant_id)
-            action = f"serving.prepare:{deployment_id}"
-            digest = Service.digest(
-                {
-                    "revision": revision,
-                    "binding": bound,
-                    **(
-                        {
-                            "user_runtime": user_runtime,
-                            **({"user_gateway": user_gateway} if user_gateway is not None else {}),
-                        }
-                        if execution
-                        else {}
-                    ),
-                }
-            )
-            replay = u.operations.replay(actor, row["project_id"], action, key, digest)
-            if replay is not None:
-                return replay
+            if operator_profile is None:
+                action = f"serving.prepare:{deployment_id}"
+                digest = Service.digest(
+                    {
+                        "revision": revision,
+                        "binding": bound,
+                        **(
+                            {
+                                "user_runtime": user_runtime,
+                                **(
+                                    {"user_gateway": user_gateway}
+                                    if user_gateway is not None
+                                    else {}
+                                ),
+                            }
+                            if execution
+                            else {}
+                        ),
+                    }
+                )
+                replay = u.operations.replay(actor, row["project_id"], action, key, digest)
+                if replay is not None:
+                    return replay
             row = u.serving.get(actor, deployment_id, lock=True)
             if row["revision"] != revision:
                 raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
@@ -140,7 +166,24 @@ class ServingGroupService:
                 row["project_id"],
                 "serving.group-prepared",
                 row["id"],
-                {"group_id": str(group["id"]), "dispatch_enabled": False},
+                {
+                    "group_id": str(group["id"]),
+                    "dispatch_enabled": False,
+                    **(
+                        {
+                            "placement_profile_id": str(operator_profile),
+                            "placement_sha256": Service.digest(
+                                {
+                                    "binding": bound,
+                                    "runtime": user_runtime,
+                                    "gateway": user_gateway,
+                                }
+                            ),
+                        }
+                        if operator_profile is not None
+                        else {}
+                    ),
+                },
             )
             u.commit()
             return response

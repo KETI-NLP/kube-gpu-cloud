@@ -1,5 +1,9 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.89: **[운영 placement resolver·prepare API/Python/CLI](user-serving-placement.md)를 연결했다.** 현재 참조·권한/정책·CAS와 원자 quota/Credit 교체, 중복 요청·조회 중 철회 및 합성 cluster/engine을 사용한 제품 API 전체 흐름을 검증한다. 실제 클러스터 control/data-plane 배포·GPU/독립 반환 정산은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.88: **[사용자 gateway NetworkPolicy·TLS 바인딩](user-serving-gateway-network.md)을 구현하고 실제 두 노드 CPU HTTPS 결과20/60과 잘못된 label/namespace 차단을 확인했다.** 전체69bootstrap 객체·executor를 정리하고 기존 controller/webhook·35DB를 보존했다. 제품 API 전체 클러스터 여정·운영 resolver·GPU/Credit은 남으며 [현재 상태](status.md)를 따른다.
 
 아래는 이전 단계 기록이다.
@@ -656,3 +660,11 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-49/50/87, UW-LWS-3c-network | [네트워크/TLS 계약](user-serving-gateway-network.md): 운영 namespace/SA/Pod·Secret pin, leader 전용 mount·정확한 정책 집합·DNS TLS 신원, 실제 CPU 두 노드20/60·CNI 부정 시험 | 전체 제품 API/CLI→클러스터 여정·GPU 모델 |
 | FR-02/03, UR-01, UW-LWS-2c | 현재 route/승인자·Secret·gateway spec·정책 재검사, 원자 prepare binding·TLS 불일치 POST0 | 운영 placement/참조 resolver·control/data-plane 배포 |
 | FR-14/15, UR-02, UW-LWS-3d/4 | [검증 JSON](../evidence/user-serving-gateway-network-2026-09-21.json), 보존35DB·69bootstrap 정리·기존 Credit 회귀 | 독립 사용량/반환·drain·사용자 GPU/Credit 실제 정산 |
+
+## v0.89 운영 placement·prepare 추적
+
+| 요구사항/작업 | 이번 구현·증거 | 남은 수용 |
+|---|---|---|
+| FR-49/50/87, UW-LWS-2c-prepare | [운영 placement 계약](user-serving-placement.md), [resolver 참조·gateway·private catalog 시험](../../tests/test_user_serving_placement_resolver.py), API/Python/CLI 준비 | 자동 최적 배치·내구 profile registry/폐기·자동 scope 준비 |
+| FR-02/07/14/15/46, UR-02 | [새 DB prepare 경합 시험](../../tests/test_user_serving_prepare.py): 현재 admin/owner·정책 교체·revision·원자 hold 교체·중지 후 replay·Unknown 유지 | 실제 independent usage/fence와 물리 반환·Credit 정산 |
+| FR-34, AT-13 준비 | [실제 CLI/Python loopback 시험](../../tests/test_user_serving_prepare_cli.py), 제품 API 전체 lifecycle+합성 cluster/engine | 실제 test cluster API/worker/HTTPS adapter 전체 여정·CNI ingress/DB/Kube API 정책 |

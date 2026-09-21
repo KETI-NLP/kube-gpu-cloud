@@ -1,5 +1,9 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.89: **[운영 placement resolver·prepare API/Python/CLI](docs/design/user-serving-placement.md)를 연결했다.** 현재 참조·권한/정책·CAS와 원자 quota/Credit 교체, 중복 요청·조회 중 철회 및 합성 cluster/engine을 사용한 제품 API 전체 흐름을 검증한다. 실제 클러스터 control/data-plane 배포·GPU/독립 반환 정산은 남으며 [현재 상태](docs/design/status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.88: **[사용자 gateway NetworkPolicy·TLS 바인딩](docs/design/user-serving-gateway-network.md)을 구현하고 실제 두 노드 CPU HTTPS 결과20/60과 잘못된 label/namespace 차단을 확인했다.** 전체69bootstrap 객체·executor를 정리하고 기존 controller/webhook·35DB를 보존했다. 제품 API 전체 클러스터 여정·운영 resolver·GPU/Credit은 남으며 [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

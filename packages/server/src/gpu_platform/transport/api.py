@@ -80,6 +80,7 @@ CAPABILITIES = {
     "multi_node_training": False,
     "serving": False,
     "user_serving_dispatch": "experimental-registered-group-start-v1",
+    "user_serving_prepare": "experimental-operator-placement-v1",
     "user_serving_invocations": "experimental-registered-json-https-v1",
     "serving_invocations": "experimental-contract-backend-disabled-v1",
     "serving_plan_validation": "experimental-volcano-lws-v1",

@@ -5,6 +5,7 @@ import json
 from uuid import UUID
 
 from gpu_platform_contracts.serving_gateway import serving_route
+from gpu_platform_contracts.serving_placements import ServingPlacementProfile
 
 from gpu_platform.adapters.lws_runtime import LwsHTTPS
 from gpu_platform.adapters.object_provider import private_read
@@ -13,17 +14,26 @@ from gpu_platform.domain.models import Problem
 
 
 class UserServingCatalog:
-    def __init__(self, transports, engine_configs=None, *, uow=None):
+    def __init__(self, transports, engine_configs=None, *, uow=None, placements=None):
         self.uow = uow
         self.transports = dict(transports)
         self.engine_configs = copy.deepcopy(engine_configs or {})
         self.engines = {}
+        self._placements: dict[str, dict] = {}
+        for value in placements or []:
+            profile = ServingPlacementProfile.model_validate(value)
+            identity = str(profile.profile_id)
+            if identity in self._placements:
+                raise ValueError("ambiguous placement profile")
+            self._placements[identity] = profile.model_dump(mode="json")
 
     @classmethod
     def load(cls, path, *, uow=None):
         values = json.loads(private_read(path, 65536))
         if (
-            set(values) not in ({"contract", "clusters"}, {"contract", "clusters", "engines"})
+            not {"contract", "clusters"}
+            <= set(values)
+            <= {"contract", "clusters", "engines", "placements"}
             or values["contract"] != "user-serving-transports-v1"
         ):
             raise ValueError("explicit user serving transport contract required")
@@ -44,11 +54,19 @@ class UserServingCatalog:
                 if profile in configs:
                     raise ValueError("ambiguous engine profile")
                 configs[profile] = cfg
-            return cls(transports, configs, uow=uow)
+            return cls(transports, configs, uow=uow, placements=values.get("placements"))
         except Exception:
             for api in transports.values():
                 api.close()
             raise
+
+    def placement(self, profile_id, deployment, draft, policy):
+        from gpu_platform.adapters.user_serving_placement import resolve_placement
+
+        profile = self._placements.get(str(profile_id))
+        if profile is None:
+            raise Problem("UserServingPlacementUnavailable", 503, "승인된 실행 위치가 없습니다.")
+        return resolve_placement(self.transports, profile, deployment, draft, policy)
 
     def resolve(self, route, group):
         r = serving_route(route)
