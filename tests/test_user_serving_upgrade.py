@@ -1,4 +1,4 @@
-"""Schema049 populated identities/drafts survive050; old migrations remain immutable."""
+"""Populated user-serving schemas survive later append-only migrations."""
 
 import hashlib
 from importlib.resources import files
@@ -16,7 +16,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 
 
-@pytest.mark.parametrize("version", [49, 50, 51, 52, 53, 54])
+@pytest.mark.parametrize("version", [49, 50, 51, 52, 53, 54, 55])
 def test_upgrade_preserves_legacy_draft_and_oidc_mapping(postgres, version):
     name = "serving_upgrade_" + uuid4().hex[:12]
     with psycopg.connect(postgres, autocommit=True) as c:
@@ -82,6 +82,10 @@ def test_upgrade_preserves_legacy_draft_and_oidc_mapping(postgres, version):
                 "SELECT * FROM control.serving_observation_link_revocations"
             ).fetchall()
             assert not c.execute("SELECT * FROM control.user_serving_engine_profiles").fetchall()
+            assert not c.execute("SELECT * FROM control.user_serving_scopes").fetchall()
+            assert not c.execute("SELECT * FROM control.user_serving_scope_objects").fetchall()
+            assert not c.execute("SELECT * FROM control.user_serving_scope_commands").fetchall()
+            assert not c.execute("SELECT * FROM control.user_serving_scope_events").fetchall()
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

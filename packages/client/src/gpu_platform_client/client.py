@@ -764,6 +764,62 @@ class Client:
             params=params,
         )
 
+    def serving_scopes(self, project_id, *, after_id=None, limit=50):
+        from uuid import UUID
+
+        params: dict = {"limit": limit}
+        if after_id is not None:
+            params["after_id"] = str(UUID(str(after_id)))
+        return self.request(
+            "GET",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes",
+            params=params,
+        )
+
+    def serving_scope(self, project_id, scope_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes/{UUID(str(scope_id))}",
+        )
+
+    def serving_scope_events(self, project_id, scope_id, *, after_position=0, limit=50):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes/{UUID(str(scope_id))}/events",
+            params={"after_position": after_position, "limit": limit},
+        )
+
+    def plan_serving_scope(self, project_id, scope_id, values, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_scopes import ServingScopePlanInput
+
+        body = ServingScopePlanInput.model_validate(values).model_dump(mode="json")
+        return self.request(
+            "PUT",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes/{UUID(str(scope_id))}/plan",
+            json=body,
+            headers={"Idempotency-Key": key},
+        )
+
+    def change_serving_scope(self, project_id, scope_id, action, revision, reason, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_scopes import ServingScopeAction
+
+        if action not in {"apply", "reconcile", "delete"}:
+            raise ValueError("invalid serving scope action")
+        return self.request(
+            "POST",
+            f"/api/v1/projects/{UUID(str(project_id))}/serving-scopes/{UUID(str(scope_id))}:{action}",
+            json=ServingScopeAction(reason=reason).model_dump(mode="json"),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def serving_engine_profile(self, project_id, profile_id):
         from uuid import UUID
 

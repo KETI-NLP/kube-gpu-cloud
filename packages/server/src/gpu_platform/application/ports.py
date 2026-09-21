@@ -58,6 +58,7 @@ class UnitOfWork(Protocol):
     serving_metering: ServingMeteringRepository
     serving_observations: ServingObservationRepository
     serving_engine_profiles: object
+    serving_scopes: object
     operations: OperationsRepository
     accounting: AccountingRepository
     credit_corrections: CreditCorrectionsRepository

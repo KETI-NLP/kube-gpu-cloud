@@ -19,9 +19,11 @@ from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
 from gpu_platform.adapters.serving_control_tls import ServingControlTLS
+from gpu_platform.adapters.serving_scope_provisioner import KubernetesServingScopeProvisioner
 from gpu_platform.adapters.user_serving_catalog import RegisteredUserLwsRuntime, UserServingCatalog
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.service import Service
+from gpu_platform.application.serving_scopes import ServingScopeWorker
 from gpu_platform.application.user_serving_routes import RegisteredUserServingWorker
 from gpu_platform.application.worker import Worker
 from gpu_platform.transport.api import create_app
@@ -129,7 +131,15 @@ def build(config, enable_access_issuer=True):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "command", choices=["init", "api", "worker", "user-serving-worker", "openapi"]
+        "command",
+        choices=[
+            "init",
+            "api",
+            "worker",
+            "user-serving-worker",
+            "serving-scope-worker",
+            "openapi",
+        ],
     )
     parser.add_argument("--config", type=Path, default=Path(".local/config.json"))
     parser.add_argument("--port", type=int, default=8000)
@@ -150,6 +160,7 @@ def main():
         )
         return
     db, app = build(config, enable_access_issuer=args.command == "api")
+    scope_runtime = None
     try:
         if args.command == "api":
             tls = {}
@@ -185,6 +196,19 @@ def main():
                     break
                 if not worked:
                     time.sleep(0.25)
+        elif args.command == "serving-scope-worker":
+            if not config.get("serving_scope_provisioner"):
+                raise ValueError("serving_scope_provisioner configuration required")
+            scope_runtime = KubernetesServingScopeProvisioner.load(
+                config["serving_scope_provisioner"]
+            )
+            scope_worker = ServingScopeWorker(db.uow, scope_runtime)
+            while True:
+                worked = scope_worker.once()
+                if args.once:
+                    break
+                if not worked:
+                    time.sleep(0.25)
         elif args.command == "openapi":
             print(json.dumps(app.openapi(), indent=2, sort_keys=True))
         else:
@@ -206,6 +230,8 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if scope_runtime is not None:
+            scope_runtime.close()
         if app.state.user_serving_catalog is not None:
             app.state.user_serving_catalog.close()
         db.close()

@@ -8,7 +8,7 @@
 
 | 파일 | 역할 | 주요 현재 symbol |
 | --- | --- | --- |
-| [server/entrypoints/main.py](../../../packages/server/src/gpu_platform/entrypoints/main.py) | API/공통 worker/user-serving-worker·local profile gate·catalog/TLS/OIDC 조립 | `build`, `main` |
+| [server/entrypoints/main.py](../../../packages/server/src/gpu_platform/entrypoints/main.py) | API/공통 worker/user-serving/scope worker·local profile gate·catalog/TLS/OIDC 조립 | `build`, `main` |
 | [server/entrypoints/identity.py](../../../packages/server/src/gpu_platform/entrypoints/identity.py) | 기존 principal의 offline 외부 신원 연결; tenant bootstrap 자체는 아님 | `bind`, `main` |
 | [server/adapters/postgres/database.py](../../../packages/server/src/gpu_platform/adapters/postgres/database.py) | Database/PgUnitOfWork·timeout·retry·migration checksum | `Database`, `PgUnitOfWork`, `migration_connection`, `migrate` |
 | [server/adapters/postgres/bootstrap.py](../../../packages/server/src/gpu_platform/adapters/postgres/bootstrap.py) | 로컬 seed·fixture token; 운영 초기화로 재사용하지 않음 | `seed`, `create_tokens` |
@@ -49,6 +49,7 @@
 | [contracts/serving_routes.py](../../../packages/contracts/src/gpu_platform_contracts/serving_routes.py) | 승인 user-serving route | `ControllerPin`, `WebhookPin`, `UserServingRoute` |
 | [contracts/serving_placements.py](../../../packages/contracts/src/gpu_platform_contracts/serving_placements.py) | placement 등록 계약 | `ServingPrepareInput`, `ServingPlacementProfile`, `ServingPlacementPublication`, `ServingPlacementRevocation` |
 | [contracts/serving_engine_profiles.py](../../../packages/contracts/src/gpu_platform_contracts/serving_engine_profiles.py) | 재사용 engine profile·엄격한 endpoint/lease 계약 | `ServingEngineProfile`, `ServingEngineProfilePublication`, `ServingEngineProfileRevocation` |
+| [contracts/serving_scopes.py](../../../packages/contracts/src/gpu_platform_contracts/serving_scopes.py) | scope 자원/node/참조/TTL의 엄격한 dry-plan 입력 | `ServingScopePlanInput`, `ServingScopeResources`, `ServingScopeAction` |
 | [contracts/serving_gateway.py](../../../packages/contracts/src/gpu_platform_contracts/serving_gateway.py) | gateway/TLS/NetworkPolicy 바인딩 | `ServingGatewayBinding`, `UserServingGatewayRoute`, `ControlTLSPeer`, `ServingControlPlane`, `ServingControlGatewayBinding`, `serving_gateway_binding`, `UserServingControlRoute` 등 |
 | [server/application/user_serving.py](../../../packages/server/src/gpu_platform/application/user_serving.py) | 사용자 의도·현재 정책·privacy | `current_intent`, `user_intent_revoked`, `UserServingService` |
 | [server/application/serving_placements.py](../../../packages/server/src/gpu_platform/application/serving_placements.py) | 내구 placement 세대·게시/철회·현재성 | `placement_view`, `ServingPlacementService` |
@@ -57,6 +58,7 @@
 | [server/application/user_serving_routes.py](../../../packages/server/src/gpu_platform/application/user_serving_routes.py) | route 승인/철회·사용자 start·전용 worker | `route_view`, `UserServingRouteService`, `RegisteredUserServingWorker` |
 | [server/application/user_invocations.py](../../../packages/server/src/gpu_platform/application/user_invocations.py) | 사용자 backend·임의 JSON·single-send·결과 현재성 | `live_user`, `witness`, `descriptor`, `current_backend`, `user_backend_view`, `UserBackendService`, `UserInvocationService` |
 | [server/application/serving_engine_profiles.py](../../../packages/server/src/gpu_platform/application/serving_engine_profiles.py) | project 범위 engine profile 세대·CAS·현재 승인·감사 | `engine_profile_view`, `ServingEngineProfileService` |
+| [server/application/serving_scopes.py](../../../packages/server/src/gpu_platform/application/serving_scopes.py) | scope plan/action API와 한 외부 요청씩 수행하는 복구 worker | `scope_view`, `ServingScopeService`, `ServingScopeWorker` |
 | [server/application/serving_drains.py](../../../packages/server/src/gpu_platform/application/serving_drains.py) | 불변 유예 기한·기존 slot·중지 | `drain_view`, `reconcile_drain`, `ServingDrainService` |
 | [server/application/user_serving_health.py](../../../packages/server/src/gpu_platform/application/user_serving_health.py) | 현재 graph·재시작 baseline·교체 stop·정산 UID journal | `reconcile_health` |
 | [server/adapters/user_lws.py](../../../packages/server/src/gpu_platform/adapters/user_lws.py) | 순수 사용자 LWS compiler·process guard 삽입 | `require`, `literal`, `compile_user_group` |
@@ -65,10 +67,14 @@
 | [server/adapters/user_serving_placement.py](../../../packages/server/src/gpu_platform/adapters/user_serving_placement.py) | 현재 운영자 참조 해석 | `resolve_placement` |
 | [server/adapters/user_gateway.py](../../../packages/server/src/gpu_platform/adapters/user_gateway.py) | 고정 HTTPS engine·양 rank witness·bounded JSON | `UserLeaderWitness`, `UserHTTPSBackend` |
 | [server/adapters/serving_control_tls.py](../../../packages/server/src/gpu_platform/adapters/serving_control_tls.py) | 제품 API/DB TLS 구성 계약 | `ServingControlTLS` |
+| [server/adapters/serving_scope_provisioner.py](../../../packages/server/src/gpu_platform/adapters/serving_scope_provisioner.py) | 분리된 fixed-origin/CA-pin Kubernetes provisioner transport | `KubernetesServingScopeProvisioner` |
+| [server/domain/serving_scopes.py](../../../packages/server/src/gpu_platform/domain/serving_scopes.py) | 결정적 10객체/권한 plan·desired digest·projection | `render`, `desired_digest`, `projected` |
 | [server/adapters/postgres/serving_groups.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_groups.py) | group/command/event 저장·불변 계획 | `ServingGroups` |
 | [server/adapters/postgres/serving_drains.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_drains.py) | drain/slot·health 조회 | `ServingDrains` |
 | [server/adapters/postgres/serving_engine_profiles.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_engine_profiles.py) | schema055 append-only engine registry·tombstone | `ServingEngineProfiles` |
+| [server/adapters/postgres/serving_scopes.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_scopes.py) | schema056 scope/object/command/event·lease/TTL cleanup journal | `ServingScopes` |
 | [server/transport/serving_engine_profiles.py](../../../packages/server/src/gpu_platform/transport/serving_engine_profiles.py) | 운영자 engine profile list/get/history/publish/revoke | `register_serving_engine_profiles` |
+| [server/transport/serving_scopes.py](../../../packages/server/src/gpu_platform/transport/serving_scopes.py) | 운영자 scope plan/list/get/events/apply/reconcile/delete | `register_serving_scopes` |
 | [server/transport/user_serving.py](../../../packages/server/src/gpu_platform/transport/user_serving.py) | 공개 사용자 추론 경로 | `register_user_serving`, `register_user_invocations` |
 | [cli/serving.py](../../../packages/cli/src/gpu_platform_cli/serving.py) | gpuctl serving 묶음 | `register_serving_cli` |
 

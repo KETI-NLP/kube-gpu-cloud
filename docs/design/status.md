@@ -1,3 +1,24 @@
+# v0.96 현재 상태 — 사용자 추론 실행 범위 내구 provisioning
+
+2026-09-21 KST, 기반 `599a62e`, branch main, schema056. [설계·상태/복구 계약](serving-scope-provisioning.md) → [검증 JSON](../evidence/serving-scope-provisioning-2026-09-21.json) → [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-R2의 독립적인 로컬 구현을 완료했다.** 운영자는 API/Python/CLI로 결정적 dry plan을 만들고 별도 worker에 apply/reconcile/delete intent를 보낸다. schema056은 scope 상태/TTL·불변 plan과 11개 bootstrap 객체의 exact path/spec hash·owner token·observed UID·attempt/Unknown, command lease/cursor/연속 불명확 횟수와 불변 event를 저장한다. worker는 외부 요청 전 intent를 커밋하며 응답 유실·lease 만료를 동일 쓰기 재전송이 아닌 GET 기반 UID/owner/spec 대조로 복구한다. 회수된 lease의 늦은 결과는 상태를 바꾸지 못하며 정상 진척을 불명확 재시도로 세지 않는다.
+
+restricted:v1.35 Namespace/Quota/LimitRange/default-deny/두 SA/Role/Binding/Volcano Queue/cluster RBAC만 제품 소유다. API 실행용 `agent-execution`과 Role이 없는 token-unmounted `workload`를 분리한다. 이름으로 adoption/delete하지 않고 UID precondition을 사용한다. 사용자 PVC/PV/Secret은 이름 참조일 뿐 삭제하지 않으며 실행/반환 미확정 serving group은 cleanup을 차단한다. TTL cleanup도 active group이 없을 때만 durable Delete intent를 만들고 ledger/usage/reservation/quota/Credit을 쓰지 않는다. 기존 controller/webhook은 변경 대상이 아니다.
+
+관련 고유 **176시험 통과**(신규 scope20+upgrade1). 최종 변경 subset27개와 lease 경합2개도 재통과했다.
+전체 **3,821개는 수집만** 했다. Ruff/format607파일,
+mypy374제품 소스, compileall/OpenAPI/268요구/원본11hash와 7wheel/441source-data를 확인했다. 시험은 합성
+Kubernetes API와 새 `/tmp` PostgreSQL이다. 실제 cluster/GPU/host 변경0, 기존35DB 시작/migrate0이며
+SQL001..055·uv.lock·동결45·원본11을 보존했다. 상세 명령·실패한 sandbox setup과 최종 결과는
+[검증 JSON](../evidence/serving-scope-provisioning-2026-09-21.json)을 따른다.
+
+**live scope 수용은 아직 아니다.** provisioner는 Namespace/Queue/ClusterRole/Binding을 변경하는 새 cluster-scoped 자격이 필요하므로 현재 승인으로 간주하지 않았다. route가 고정한 controller/webhook/DNS와 gateway policy 조회도 P2-D1의 별도 exact binding/credential 설치 조건이다. 실제 권한/CNI/controller 영향과 credential 배치를 대조한 뒤에만 live apply한다. P1의 실제 allocation authority·독립 fence/release와 V1/V2도 계속 열려 있다. 다음 독립 티켓은 P2-A1 운영 초기화와 P2-A2 CLI 인증 수명이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.95 현재 상태 — 사용자 추론 engine profile 내구 registry
 
 2026-09-21 KST, 기반 `9a35a01`, branch main, schema055. [설계·API·현재성 계약](serving-engine-profile-registry.md) → [검증 JSON](../evidence/serving-engine-profile-registry-2026-09-21.json) → [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.

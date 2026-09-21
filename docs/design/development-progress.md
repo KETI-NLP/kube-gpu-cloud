@@ -1,3 +1,9 @@
+# 전체 개발·테스트 진행 현황 — v0.96
+
+v0.96: **[사용자 추론 실행 범위 내구 provisioning](serving-scope-provisioning.md)을 로컬 구현했다.** schema056과 운영자 API/Python/CLI·분리 worker가 결정적 dry plan, exact path/spec hash/owner UID, apply/reconcile/delete, 단계별 실패·응답 유실·worker lease 복구, TTL cleanup을 보존한다. API 실행 SA와 무권한 workload SA, restricted namespace를 분리한다. 사용자 PVC/PV/Secret과 controller/webhook은 소유/삭제하지 않고, 실행/반환 미확정 group은 회수를 차단하며 회계/Credit을 쓰지 않는다. 합성 Kubernetes와 새 임시 DB 검증이며 cluster-scoped RBAC를 실제 적용하지 않았다. 다음 독립 티켓은 P2-A1/A2다. [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 # 전체 개발·테스트 진행 현황 — v0.95
 
 v0.95: **[사용자 추론 engine profile 내구 registry](serving-engine-profile-registry.md)를 구현했다.** schema055와 운영자 API/Python/CLI가 불변 generation·현재 승인/lease·로컬 CA catalog hash를 보존한다. 기존 backend 승인에 profile generation/hash와 양 rank witness를 pin하고 issue/result에서 재검사한다. 무재시작 게시, CAS·철회/만료·CA drift·private fallback 차단, 호출 중 교체 Withheld를 새 임시 DB에서 검증했다. 실제 cluster/GPU 수용은 아니며 P1은 열려 있고 다음 독립 티켓은 P2-R2다. [현재 상태](status.md)를 따른다.

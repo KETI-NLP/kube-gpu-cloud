@@ -1,0 +1,157 @@
+{
+  "version": "0.96",
+  "date": "2026-09-21",
+  "base_commit": "599a62e",
+  "scope": "P2-R2 durable user-serving execution-scope plan/apply/reconcile/delete",
+  "validation_kind": "fresh temporary PostgreSQL, in-process API, actual Python client and CLI, synthetic Kubernetes API",
+  "implementation": {
+    "schema": 56,
+    "owned_objects": 11,
+    "service_account_boundary": "agent-execution has bounded API RBAC; workload has no Role binding and both disable automatic token mounts",
+    "state_model": "Planned -> Applying -> Ready or Failed/Unknown; Deleting -> Absent",
+    "durable_identity": [
+      "logical key and ordinal",
+      "exact collection/object API path",
+      "desired body SHA-256",
+      "unpredictable owner UUID",
+      "observed Kubernetes UID",
+      "create attempt and uncertainty reason"
+    ],
+    "worker_recovery": "one external request per turn; expired lease and response loss reconcile by exact GET before retry; late results require current unexpired lease epoch",
+    "public_surfaces": [
+      "GET/PUT /api/v1/projects/{project_id}/serving-scopes[/{scope_id}][/plan|/events]",
+      "POST /api/v1/projects/{project_id}/serving-scopes/{scope_id}:apply|:reconcile|:delete",
+      "Python client plan/list/get/events/action",
+      "gpuctl serving scope-*",
+      "gpu-platform-server serving-scope-worker"
+    ],
+    "accounting_paths_added": 0,
+    "user_pvc_pv_secret_deletion": false,
+    "controller_or_webhook_mutation": false
+  },
+  "tests": {
+    "unique_related_passed": 176,
+    "new_scope_cases": 20,
+    "new_upgrade_cases": 1,
+    "related_elapsed_seconds": 449.06,
+    "final_changed_subset": "schema subset 27 passed in 83.50s; final scope 20 passed in 62.04s; final lease-CAS pair passed in 7.31s",
+    "warnings": 2,
+    "total_collected_only": 3821,
+    "full_suite_executed": false,
+    "junit": [
+      ".local/serving-scope-v096-regression-final.xml",
+      ".local/serving-scope-v096-final.xml"
+    ],
+    "selected_files": [
+      "tests/test_serving_scope_provisioning.py",
+      "tests/test_user_serving_upgrade.py",
+      "tests/test_serving_engine_profile_registry.py",
+      "tests/test_serving_placement_registry.py",
+      "tests/test_user_serving_prepare.py",
+      "tests/test_user_lws_runtime.py",
+      "tests/test_serving_groups.py",
+      "tests/test_api_transactions.py",
+      "tests/test_cli_http.py"
+    ],
+    "coverage_notes": [
+      "deterministic dry plan and strict rejection of arbitrary manifests or secret data",
+      "failure at each of eleven create steps and cleanup of UID-confirmed owned objects only",
+      "separate bounded executor and unbound workload service accounts plus restricted:v1.35 namespace",
+      "POST and DELETE response loss, API/worker object recreation and expired lease recovery",
+      "repeated cluster transport failure stops after nine consecutive uncertain attempts and remains Unknown; normal progress resets the counter",
+      "expired worker late result cannot mutate object UID or state after lease-epoch recovery",
+      "same-name foreign UID/owner collision and RoleBinding owner-graph drift rejection",
+      "UID-precondition delete and exact GET confirmation",
+      "current approver, CAS/idempotency/audit rollback and immutable event/spec rows",
+      "TTL cleanup only without an active group/command and no ledger mutation",
+      "controller/webhook objects remain byte-for-byte unchanged",
+      "schema049..055 seeded draft/OIDC/billing preservation",
+      "engine registry, placement/prepare, LWS, group journal, API transaction and real CLI HTTP regression"
+    ],
+    "development_failures": [
+      {
+        "result": "18 passed, 2 failed in 64.13s",
+        "cause": "adding the separate workload ServiceAccount exposed that the nine-attempt bound incorrectly used total command lease claims; the eleventh object could not complete after response-loss recovery",
+        "fix": "added a durable consecutive uncertain_attempts counter that resets on verified progress"
+      },
+      {
+        "result": "18 passed, 2 failed in 64.44s",
+        "cause": "increasing test loop bounds did not address the command-wide lease_epoch coupling and confirmed the same root cause",
+        "fix": "kept the failure, replaced the retry model, added stale-worker lease CAS, and reran the final scope/schema/regression subsets"
+      }
+    ],
+    "excluded_failed_setup_run": {
+      "result": "49 non-DB cases passed, 125 DB-dependent setup errors, zero DB test bodies executed",
+      "cause": "sandbox denied the fresh PostgreSQL Unix socket with Operation not permitted",
+      "disposition": "not counted; the expanded selection later ran with the approved /tmp fixture outside that socket restriction and all 176 passed"
+    }
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 607,
+    "mypy_product_files": 374,
+    "compileall": "passed",
+    "openapi": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status_code": 3,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "unchanged_sql": "001..055",
+    "new_sql": "056_serving_scope_provisioning.sql",
+    "lock_unchanged": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_handoff_hashes": 11
+  },
+  "wheels": {
+    "directory": ".local/wheels-v096",
+    "count": 7,
+    "matched_source_data_files": 441,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "e8091b241fdcc98f056df76eb8e768d1bef3a7a7c2658e6a76062cec86eb7d9f",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+        "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+        "gpu_platform_server-0.1.0-py3-none-any.whl": "f22a946994ccd8eb88573d4a4fc1939b515631e16954c2a70b568bb06d329db6",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "environment": {
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "existing_database_starts_or_migrations": 0,
+    "new_persistent_databases": 0,
+    "temporary_postgresql_root": "/tmp/gputest-*",
+    "node_health_reobserved": false
+  },
+  "limits": [
+    "The Kubernetes API is synthetic; no Namespace, Queue, RBAC or NetworkPolicy was changed on a live cluster",
+    "The provisioner needs new cluster-scoped create/get/UID-delete rights that have not been approved or accepted",
+    "Credential deployment, CNI behavior and generated scope to placement publication remain live/deployment gates",
+    "Scope TTL cleanup is not physical GPU release and never settles Unknown quota, Credit, usage or invocation slots",
+    "P1-O3 eligible authority/fence and P1-V1/V2 live acceptance remain open",
+    "The complete 3821-test suite was collected but not executed"
+  ],
+  "next": "P2-A1 operator bootstrap and P2-A2 provider-independent CLI credential lifecycle; P2-R2 live apply only after explicit privilege and impact review",
+  "changed_source_sha256": {
+    "api/openapi.json": "6b8f3b8d8d24b3f06aaafaba77f149184f351a14715acfc8f24b9f9cca6ae088",
+    "packages/contracts/src/gpu_platform_contracts/serving_scopes.py": "8da96e716c489d640dfcd581c7b4a3b5461ef4161166227e495ed85a8413b9c9",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/056_serving_scope_provisioning.sql": "6d2f8b84f3f44f57fe92307892cf5813d0e0e1be7d47dbc7b309b3870b0df730",
+    "packages/server/src/gpu_platform/adapters/postgres/serving_scopes.py": "76535e8d8da0fa0e792fbdd0285ee41be249d6902cc310ee8810e088d2e62928",
+    "packages/server/src/gpu_platform/adapters/serving_scope_provisioner.py": "2f940c0b4dea76c4a82ea491c2b92970b424c533e7a7610e8cde097a1343f193",
+    "packages/server/src/gpu_platform/application/serving_scopes.py": "135e42f8f5d0a17ccd80eef62b4c391dfc62746ec56c8d5073b5a01ce0395000",
+    "packages/server/src/gpu_platform/domain/serving_scopes.py": "a9b97cd7ecbdae8b928a0e3d9b3be3185f9748fce9e90dc78dd1acbf8bb22717",
+    "packages/server/src/gpu_platform/transport/serving_scopes.py": "f291ec6f1ba038d81f7d4a8f35473845c2a6ae290f1db8b93178f3fb051ab867",
+    "packages/client/src/gpu_platform_client/client.py": "cb26a4c05fd1d6bc225ce02465f5f2be586e7f548f5db250adf3c81c87c9385e",
+    "packages/cli/src/gpu_platform_cli/serving_scopes.py": "4a6a6fba155e1ad4372d45a0abc3ac43b887a9b2ca9bc96f1e63ee669d8d6330",
+    "tests/test_serving_scope_provisioning.py": "04f68adc32f30a738d2d3202b97b0a48ae3ebf37238f0a33a609022f1a365c58",
+    "tests/test_user_serving_upgrade.py": "5e1f4c0517d6505651adb7dc1adc6255bb95fd2c4db331e6981000e64908e449",
+    "docs/design/serving-scope-provisioning.md": "efd98b0863e8e43fa2de97c6a160580ced20d08c6e145273c69633d3bb709e97"
+  }
+}

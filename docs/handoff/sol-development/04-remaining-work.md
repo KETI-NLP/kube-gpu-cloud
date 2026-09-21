@@ -1,7 +1,7 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema055·공개 API와
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema056·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
 ## 1. 실행 순서와 완료 판정
@@ -14,7 +14,7 @@
 | P1-V1 CPU 실제 통합 | 미실행 | O2/O3·새 범위 배포 검토 | 원시 자료→API→원장/Credit·장애/회수·정리 실측 |
 | P1-V2 GPU 사용자 추론 | 미실행 | V1·GPU/엔진/현재 건강 | 양 rank 모델 결과·시간·장애·독립 반환·Credit 실측 |
 | P2-R1 engine registry | 로컬 완료(v0.95) | 현재 placement/backend 구조 | schema055 불변 등록·현재 승인/세대 pin·철회/API·CLI·경합 시험 |
-| P2-R2 실행 범위 provisioning | 미구현 | R1 및 current scope 계약 | plan/apply/reconcile/delete·내구 소유 UID·부분 실패 복구 |
+| P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 미완료 | 현재 identity·quota·Credit | local fixture 없이 tenant/admin/정책·지갑·사용자 준비 |
 | P2-A2 CLI 인증 수명 | 미완료 | OIDC core·provider 독립 port | 안전한 credential 획득/갱신·logout·오류·실제 CLI 여정 |
 | P2-D1 설치/운영 프로세스 | 미완료 | R2/A1와 실제 DB/TLS | 문서만으로 새 환경 설치·설정 검증·재시작 |
@@ -235,6 +235,11 @@ placement registry는 DB에 있으나 engine 설정은 private file catalog를 �
 profile 갱신 중 invoke·결과 Withheld, 만료/과거 key replay·private fallback 차단, backend pin 보존.
 
 ## 7. P2-R2 — scope 자동 준비와 회수
+
+**v0.96 로컬 완료:** [확정 계약](../../design/serving-scope-provisioning.md)과
+[검증 JSON](../../evidence/serving-scope-provisioning-2026-09-21.json)을 따른다. 아래 내용은 구현 계약으로
+반영됐지만 실제 cluster-scoped provisioner 권한/CNI 적용은 아직 수용하지 않았다. 이를 로컬 합성 시험 성공과
+혼동하지 않는다.
 
 현재 live harness의 scope 생성은 시험 코드다. 그대로 운영 API의 권한으로 실행하지 않는다.
 제품 provisioning은 계획 생성과 실제 변경을 나누고 모든 소유권을 내구화한다.

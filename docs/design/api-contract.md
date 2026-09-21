@@ -94,6 +94,15 @@ report 토큰으로 user API/다른 attempt 보고/agent command를 호출할 �
 
 사용자별 클러스터 접근은 [cluster-access.md](cluster-access.md)의 AccessLease API/CLI를 같은 `/api/v1` 계약에 추가한다. lease request/approve/renew/revoke는 operation+멱등키+ETag를 따르고, credential 교환은 raw token을 idempotency cache/로그에 저장하지 않는 별도 보안 응답이다. kubeconfig 다운로드는 인증 방법만 포함하며 실제 권한은 gateway/RBAC가 강제한다. 제품 작업 제출 API를 raw Kubernetes create로 우회하지 않는다.
 
+## v0.96 scope provisioning 추가 계약
+
+현재 운영자 전용 `/api/v1/projects/{project_id}/serving-scopes`는 list/get, `/{scope_id}/plan`,
+`/{scope_id}:apply|:reconcile|:delete`, `/{scope_id}/events`를 제공한다. plan은 임의 Kubernetes YAML이 아니라
+고정 [scope 계약](serving-scope-provisioning.md)을 받고 생성 자원/권한/참조/TTL/cleanup과 exact path/hash를
+반환한다. apply/reconcile/delete는 `If-Match`와 멱등키로 내구 command만 만들며 API process가 Kubernetes
+관리자 자격을 갖지 않는다. worker의 Ready는 전 객체 UID/owner/spec 대조 완료이고 Absent는 UID-precondition
+delete 뒤 exact GET 확인이다. 이는 workload allocation/release/정산 operation이 아니다.
+
 ## v0.2 operation/ACK 명확화
 
 submit의 202는 DB commit, submit operation Succeeded는 해당 generation이 local Execution에 지속되고 Applied ACK가 수신됐다는 의미다. Received ACK/command cursor만으로 완료하지 않는다. 실행 phase/outcome은 별도 관측이며, 먼저 적용된 취소 때문에 제출이 무효화되면 submit operation은 Superseded다. 자세한 cancel/미할당 종료 조건은 [transaction 계약](transaction-contract.md)을 따른다. UR-01 credential 교환은 매 요청 신원/lease를 검사해 새 단기 token을 반환하며 Idempotency-Key 필수 규칙의 예외다. token을 idempotency response cache에 저장하지 않는다.

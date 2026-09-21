@@ -9,6 +9,7 @@ from gpu_platform_cli.serving_backends import register_backend_cli
 from gpu_platform_cli.serving_engine_profiles import register_engine_profile_cli
 from gpu_platform_cli.serving_metering import register_metering_cli
 from gpu_platform_cli.serving_placements import register_placement_cli
+from gpu_platform_cli.serving_scopes import register_scope_cli
 
 
 def register_serving_cli(app, connection, emit):
@@ -18,6 +19,7 @@ def register_serving_cli(app, connection, emit):
     register_backend_cli(serving, connection, emit)
     register_placement_cli(serving, connection, emit)
     register_engine_profile_cli(serving, connection, emit)
+    register_scope_cli(serving, connection, emit)
 
     @serving.command("observation-link-create")
     def observation_link_create(

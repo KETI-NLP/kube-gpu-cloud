@@ -98,6 +98,7 @@ boundary 회귀까지 합친 실행 결과는 [최신 증거](../../evidence/use
 | serving 정산 | test_user_serving_metering.py, test_serving_metering.py | 단가·월 경계 관련 credit_math/credit_execution·회계 제약 |
 | user LWS lifecycle | test_user_serving.py, test_user_serving_routes.py, test_user_serving_drain.py, test_user_lws_runtime.py | user_invocations·권한 철회·Create 응답 유실·다른 UID·재시작 |
 | registry/prepare | test_serving_placement_registry.py, test_serving_placement_registry_cli.py, test_user_serving_prepare.py, test_user_serving_placement_resolver.py | 외부 조회 중 갱신/철회·private fallback·승인 deadline |
+| scope provisioning | test_serving_scope_provisioning.py, test_user_serving_upgrade.py | 11단계 실패·POST/DELETE 유실·lease 재시작/늦은 응답 CAS·다른 UID/owner·TTL cleanup·controller/webhook 불변 |
 | gateway/TLS | test_user_invocations.py, test_serving_gateway_network.py, test_serving_control_network.py | certificate/현재 rank·bounded payload·redirect·서버 token 미전달 |
 | 공통 quota/Credit | test_quota_accounting.py, test_credit_math.py, test_credit_execution.py, test_credit_management.py, test_credit_corrections.py | 동시 승인·6quota/4budget·누락 단가·Unknown·원자 감사 |
 | 사용자 학습 | test_user_training_jobs.py, test_user_training_execution.py, test_user_training_evidence.py, test_user_training_deadlines.py | 양 rank/전체 반환·agent/config binding·자연 완료/취소 |

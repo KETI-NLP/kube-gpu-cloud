@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054에서 [P1-O1/O2 로컬 연결](../../design/user-serving-observation-links.md), v0.95/schema055에서 [P2-R1 engine registry](../../design/serving-engine-profile-registry.md)를 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host 설치·allocation/fence/release·GPU 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054에서 [P1-O1/O2 로컬 연결](../../design/user-serving-observation-links.md), v0.95/schema055에서 [P2-R1 engine registry](../../design/serving-engine-profile-registry.md), v0.96/schema056에서 [P2-R2 scope provisioning](../../design/serving-scope-provisioning.md)을 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host 설치·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
@@ -61,8 +61,10 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 | 항목 | 근거 | 정확한 해석 |
 | --- | --- | --- |
+| v0.96 scope provisioning | [설계](../../design/serving-scope-provisioning.md)·[검증](../../evidence/serving-scope-provisioning-2026-09-21.json) | 관련176개 통과·전체3,821개 수집만; 새 임시 DB/합성 Kubernetes이며 live RBAC 적용은 아님 |
+| v0.95 engine registry | [registry 증거](../../evidence/serving-engine-profile-registry-2026-09-21.json) | 고유147개 통과·신규10개, 전체3,800개는 수집만 |
 | v0.93 관련 시험 | [정산 증거](../../evidence/user-serving-metering-2026-09-21.json) | 고유197개 통과·신규25개. 전체3,770개는 수집만 |
-| 정적/패키지 검증 | 같은 JSON | Ruff/format583파일, mypy358제품 소스, OpenAPI, 268요구/원본11hash, 7wheel/422source/data |
+| 정적/패키지 검증 | v0.96 검증 JSON | Ruff/format607파일, mypy374제품 소스, OpenAPI, 268요구/원본11hash, 7wheel/441source-data |
 | 실제 사용자 GPU 학습 | [v0.84](../../design/user-gpu-checkpoint-live-validation.md) | 두 GPU CUDA/NCCL·checkpoint 저장/복원·보고·Credit 대조의 제한 수용 |
 | 실제 사용자 CPU 추론 | [v0.90](../../design/serving-control-plane.md), [v0.92](../../design/user-serving-drain-recovery.md) | 두 노드·제품 API/TLS·호출·중지/drain·각 rank 장애/worker 재시작 |
 | 사용자 추론 정산 | [v0.93](../../design/user-serving-metering.md) | 합성 독립 journal을 사용하는 실제 PostgreSQL/API/CLI 중앙 경로 시험 |
@@ -72,10 +74,10 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 ## 5. 바로 다음에 할 일
 
-P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적으로 가능한 다음 작업은
-**P2-R2 실행 범위 provisioning**이다. [상세 티켓](04-remaining-work.md)을 따른다. plan/apply/reconcile/delete와
-내구 소유 UID·응답 유실/부분 실패 복구를 구현하되 실제 Kubernetes 변경 전 새 권한·객체·영향·정리 범위를
-현재 승인과 대조한다.
+P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적인 P2-R2 로컬 경로는
+완료했으며 다음 작업은 **P2-A1 운영 초기 구성과 P2-A2 CLI 인증 수명**이다. [상세 티켓](04-remaining-work.md)을
+따른다. 실제 Kubernetes scope apply는 새 Namespace/Queue/cluster RBAC 권한·CNI 영향·정리 범위를 현재 승인과
+대조하기 전에는 실행하지 않는다.
 
 P1-O3를 재개할 때는 전체 반환·fence·기존 원장 bridge의 적격 경로를 진행한다.
 v0.94 링크와 사전 assessment는 runtime 관측 provenance이며 `accounting_eligible=false`, `release_verified=false`다.
