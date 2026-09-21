@@ -1,0 +1,133 @@
+# 03 — 코드·시험 수정 위치 지도
+
+[시작점](README.md). 실제 파일 존재와 AST를 확인해 만든 지도다. class 이름이 있어도 실제 수용 완료를 뜻하지 않는다.
+
+경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
+
+## 프로세스·인증·저장소 조립
+
+| 파일 | 역할 | 주요 현재 symbol |
+| --- | --- | --- |
+| [server/entrypoints/main.py](../../../packages/server/src/gpu_platform/entrypoints/main.py) | API/공통 worker/user-serving-worker·local profile gate·catalog/TLS/OIDC 조립 | `build`, `main` |
+| [server/entrypoints/identity.py](../../../packages/server/src/gpu_platform/entrypoints/identity.py) | 기존 principal의 offline 외부 신원 연결; tenant bootstrap 자체는 아님 | `bind`, `main` |
+| [server/adapters/postgres/database.py](../../../packages/server/src/gpu_platform/adapters/postgres/database.py) | Database/PgUnitOfWork·timeout·retry·migration checksum | `Database`, `PgUnitOfWork`, `migration_connection`, `migrate` |
+| [server/adapters/postgres/bootstrap.py](../../../packages/server/src/gpu_platform/adapters/postgres/bootstrap.py) | 로컬 seed·fixture token; 운영 초기화로 재사용하지 않음 | `seed`, `create_tokens` |
+| [server/adapters/oidc.py](../../../packages/server/src/gpu_platform/adapters/oidc.py) | 고정 issuer/audience/JWKS·bounded 검증·cache | `https_url`, `OidcConfig`, `unavailable`, `denied`, `OidcVerifier` |
+| [server/application/request_credential.py](../../../packages/server/src/gpu_platform/application/request_credential.py) | 요청 credential bridge |  |
+| [server/transport/api.py](../../../packages/server/src/gpu_platform/transport/api.py) | 라우터와 인증/에러·capability 조립 | `BodyLimit`, `create_app` |
+| [server/adapters/postgres/identity.py](../../../packages/server/src/gpu_platform/adapters/postgres/identity.py) | 현재 권한·tenant/principal/membership·외부 identity | `Identity` |
+
+## 일반 사용자 작업·학습·참조
+
+| 파일 | 역할 | 주요 현재 symbol |
+| --- | --- | --- |
+| [contracts/workloads.py](../../../packages/contracts/src/gpu_platform_contracts/workloads.py) | WorkloadSpec·PolicySnapshot·자원/참조 DTO | `no_nul`, `Contract`, `absolute_path`, `Image`, `Environment`, `SecretReference`, `StorageReference` 등 |
+| [contracts/planning.py](../../../packages/contracts/src/gpu_platform_contracts/planning.py) | 정규 명세·revision digest·순수 계획/정책 검증 | `Adapter`, `DraftError`, `canonical`, `revision_document`, `adapters`, `plan_workload` |
+| [contracts/workload_bindings.py](../../../packages/contracts/src/gpu_platform_contracts/workload_bindings.py) | 현재 cluster/node/SA/PVC/PV/Secret/network의 운영자 binding | `ObjectRef`, `NodeBinding`, `StorageBinding`, `SecretBinding`, `NetworkBinding`, `WorkloadBinding` |
+| [contracts/dependencies.py](../../../packages/contracts/src/gpu_platform_contracts/dependencies.py) | 공통 참조 snapshot 대조 | `require`, `check_dependencies`, `check_binding_dependencies` |
+| [contracts/user_training.py](../../../packages/contracts/src/gpu_platform_contracts/user_training.py) | 현재 두 노드·60초 등의 실행 capability | `require_training_execution` |
+| [server/application/user_workloads.py](../../../packages/server/src/gpu_platform/application/user_workloads.py) | 제출/현재 정책/개인 명세 조회 | `view`, `policy_view`, `UserWorkloadService` |
+| [server/application/user_execution.py](../../../packages/server/src/gpu_platform/application/user_execution.py) | 사용자 start·agent 선택·원자 admission·실행 의도 | `UserExecutionService`, `check_execution_policy`, `before_dispatch` |
+| [server/application/user_reservations.py](../../../packages/server/src/gpu_platform/application/user_reservations.py) | 미전송 일반 예약·회수 | `UserReservations` |
+| [server/adapters/postgres/user_workloads.py](../../../packages/server/src/gpu_platform/adapters/postgres/user_workloads.py) | 일반 submission과 reservation/execution 연결 | `UserWorkloads` |
+| [server/adapters/postgres/user_training_evidence.py](../../../packages/server/src/gpu_platform/adapters/postgres/user_training_evidence.py) | 양 rank·config·UID의 중앙 수용 | `require`, `UserTrainingEvidence` |
+| [server/adapters/agent_runtime.py](../../../packages/server/src/gpu_platform/adapters/agent_runtime.py) | RoutedRuntime·agent command/observation 변환 | `decode_result`, `_decode_result`, `RoutedRuntime` |
+| [server/application/worker.py](../../../packages/server/src/gpu_platform/application/worker.py) | 공통 outbox·reconcile·반환 적용 | `Worker` |
+| [agent/cpu_journal.py](../../../packages/agent/src/gpu_platform_agent/cpu_journal.py) | agent 명령/관측의 내구 journal과 재기동 | `CpuJournal` |
+| [agent/user_training_jobs.py](../../../packages/agent/src/gpu_platform_agent/user_training_jobs.py) | 양 rank·Volcano·suspended barrier·종료/정리 | `UserTrainingJobs` |
+| [agent/user_training_rank.py](../../../packages/agent/src/gpu_platform_agent/user_training_rank.py) | 사용자 rank 프로그램 실행 경계 | `RankAPI`, `TrainingRank` |
+| [agent/user_training_route.py](../../../packages/agent/src/gpu_platform_agent/user_training_route.py) | 학습 운영 route 검증 | `build_route`, `main` |
+| [agent/user_training_collector.py](../../../packages/agent/src/gpu_platform_agent/user_training_collector.py) | 사용자 학습 보고 수집 | `UserTrainingCollector` |
+| [agent/user_checkpoint_collector.py](../../../packages/agent/src/gpu_platform_agent/user_checkpoint_collector.py) | checkpoint 수집/대조 | `collect`, `submit`, `main` |
+| [server/application/user_checkpoints.py](../../../packages/server/src/gpu_platform/application/user_checkpoints.py) | 명시 restore와 현재 권한·잔여시간 검증 | `remaining`, `guard_restore`, `UserCheckpointService` |
+
+## 사용자 추론 — 다음 작업의 주 경로
+
+| 파일 | 역할 | 주요 현재 symbol |
+| --- | --- | --- |
+| [contracts/user_serving.py](../../../packages/contracts/src/gpu_platform_contracts/user_serving.py) | UserServingDraft·ServingOptions·plan | `ServingOptions`, `UserServingDraft`, `serving_plan` |
+| [contracts/serving_routes.py](../../../packages/contracts/src/gpu_platform_contracts/serving_routes.py) | 승인 user-serving route | `ControllerPin`, `WebhookPin`, `UserServingRoute` |
+| [contracts/serving_placements.py](../../../packages/contracts/src/gpu_platform_contracts/serving_placements.py) | placement 등록 계약 | `ServingPrepareInput`, `ServingPlacementProfile`, `ServingPlacementPublication`, `ServingPlacementRevocation` |
+| [contracts/serving_gateway.py](../../../packages/contracts/src/gpu_platform_contracts/serving_gateway.py) | gateway/TLS/NetworkPolicy 바인딩 | `ServingGatewayBinding`, `UserServingGatewayRoute`, `ControlTLSPeer`, `ServingControlPlane`, `ServingControlGatewayBinding`, `serving_gateway_binding`, `UserServingControlRoute` 등 |
+| [server/application/user_serving.py](../../../packages/server/src/gpu_platform/application/user_serving.py) | 사용자 의도·현재 정책·privacy | `current_intent`, `user_intent_revoked`, `UserServingService` |
+| [server/application/serving_placements.py](../../../packages/server/src/gpu_platform/application/serving_placements.py) | 내구 placement 세대·게시/철회·현재성 | `placement_view`, `ServingPlacementService` |
+| [server/application/user_serving_prepare.py](../../../packages/server/src/gpu_platform/application/user_serving_prepare.py) | 외부 참조 조회 전후 권한/CAS 재검사 | `prepare_operation`, `replay_view`, `UserServingPrepareService` |
+| [server/application/serving_groups.py](../../../packages/server/src/gpu_platform/application/serving_groups.py) | 그룹 준비·Create/Delete journal·stop/UID graph | `exposure_unknown`, `stop_group`, `ServingGroupService`, `ServingGroupWorker` |
+| [server/application/user_serving_routes.py](../../../packages/server/src/gpu_platform/application/user_serving_routes.py) | route 승인/철회·사용자 start·전용 worker | `route_view`, `UserServingRouteService`, `RegisteredUserServingWorker` |
+| [server/application/user_invocations.py](../../../packages/server/src/gpu_platform/application/user_invocations.py) | 사용자 backend·임의 JSON·single-send·결과 현재성 | `live_user`, `witness`, `descriptor`, `current_backend`, `user_backend_view`, `UserBackendService`, `UserInvocationService` |
+| [server/application/serving_drains.py](../../../packages/server/src/gpu_platform/application/serving_drains.py) | 불변 유예 기한·기존 slot·중지 | `drain_view`, `reconcile_drain`, `ServingDrainService` |
+| [server/application/user_serving_health.py](../../../packages/server/src/gpu_platform/application/user_serving_health.py) | 현재 graph·재시작 baseline·교체 stop·정산 UID journal | `reconcile_health` |
+| [server/adapters/user_lws.py](../../../packages/server/src/gpu_platform/adapters/user_lws.py) | 순수 사용자 LWS compiler·process guard 삽입 | `require`, `literal`, `compile_user_group` |
+| [server/adapters/user_lws_runtime.py](../../../packages/server/src/gpu_platform/adapters/user_lws_runtime.py) | 참조·정책·controller·manifest·실제 K8s I/O | `digest`, `require`, `isolated_network_policy`, `dependency_paths`, `UserLwsRuntime` |
+| [server/adapters/user_serving_catalog.py](../../../packages/server/src/gpu_platform/adapters/user_serving_catalog.py) | transport/placement/engine 조립·RegisteredUserLwsRuntime | `UserServingCatalog`, `RegisteredUserLwsRuntime` |
+| [server/adapters/user_serving_placement.py](../../../packages/server/src/gpu_platform/adapters/user_serving_placement.py) | 현재 운영자 참조 해석 | `resolve_placement` |
+| [server/adapters/user_gateway.py](../../../packages/server/src/gpu_platform/adapters/user_gateway.py) | 고정 HTTPS engine·양 rank witness·bounded JSON | `UserLeaderWitness`, `UserHTTPSBackend` |
+| [server/adapters/serving_control_tls.py](../../../packages/server/src/gpu_platform/adapters/serving_control_tls.py) | 제품 API/DB TLS 구성 계약 | `ServingControlTLS` |
+| [server/adapters/postgres/serving_groups.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_groups.py) | group/command/event 저장·불변 계획 | `ServingGroups` |
+| [server/adapters/postgres/serving_drains.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_drains.py) | drain/slot·health 조회 | `ServingDrains` |
+| [server/transport/user_serving.py](../../../packages/server/src/gpu_platform/transport/user_serving.py) | 공개 사용자 추론 경로 | `register_user_serving`, `register_user_invocations` |
+| [cli/serving.py](../../../packages/cli/src/gpu_platform_cli/serving.py) | gpuctl serving 묶음 | `register_serving_cli` |
+
+## 자원·Credit·정산 — 재사용할 중심
+
+| 파일 | 역할 | 주요 현재 symbol |
+| --- | --- | --- |
+| [server/application/admission.py](../../../packages/server/src/gpu_platform/application/admission.py) | reserve_resources·미전송 증명 기반 반환 | `reserve_resources`, `require_batch`, `release_unissued_serving`, `release_unissued_user`, `require_dispatchable` |
+| [server/adapters/postgres/policy.py](../../../packages/server/src/gpu_platform/adapters/postgres/policy.py) | 6scope quota·정렬 lock·grant/반환 | `Policy` |
+| [server/domain/accounting.py](../../../packages/server/src/gpu_platform/domain/accounting.py) | 정수 ms·구간 합집합·UTC 월 분할 | `duration_ms`, `union_ms`, `month_segments`, `resource_request` |
+| [server/adapters/postgres/accounting.py](../../../packages/server/src/gpu_platform/adapters/postgres/accounting.py) | 구간 검증·peak envelope·append-only ledger | `Accounting` |
+| [server/domain/credits.py](../../../packages/server/src/gpu_platform/domain/credits.py) | Fraction 단가·누적 올림 delta | `integer`, `label`, `Rate`, `canonical_rates`, `rate_digest`, `selected_rates`, `price_usage` 등 |
+| [server/adapters/postgres/credit_execution.py](../../../packages/server/src/gpu_platform/adapters/postgres/credit_execution.py) | Credit guard·hold·사용 sync·불확실 노출 | `CreditExecution` |
+| [server/application/credits.py](../../../packages/server/src/gpu_platform/application/credits.py) | 운영자 가격·지급·budget 관리 | `public`, `CreditService` |
+| [server/application/credit_corrections.py](../../../packages/server/src/gpu_platform/application/credit_corrections.py) | 분리 승인·금액 정정 | `CreditCorrectionService` |
+| [server/domain/serving_metering.py](../../../packages/server/src/gpu_platform/domain/serving_metering.py) | usage/release 계약·admitted resources·context hash | `require`, `shape`, `timestamp`, `uuid`, `sha`, `context`, `resources` 등 |
+| [server/application/serving_metering.py](../../../packages/server/src/gpu_platform/application/serving_metering.py) | source·upload·challenge/attest/approve와 원자 정산 | `ServingMeteringService` |
+| [server/adapters/postgres/serving_metering.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_metering.py) | 서명 history·전체 graph·snapshot·challenge/decision | `ServingMetering` |
+| [server/transport/serving_metering.py](../../../packages/server/src/gpu_platform/transport/serving_metering.py) | 기존 공통 추론 metering HTTP | `ServingSource`, `ServingSignedEvidence`, `ServingSettlementDecision`, `register_serving_metering` |
+| [cli/serving_metering.py](../../../packages/cli/src/gpu_platform_cli/serving_metering.py) | usage-upload·settlement-open/evidence/decide | `register_metering_cli` |
+| [evidence/serving.py](../../../packages/evidence/src/gpu_platform_evidence/serving.py) | usage/release 분리 서명 domain | `domain`, `sign`, `verify` |
+
+## 독립 관측·복구 — 재사용 가능성과 한계를 함께 읽을 것
+
+| 파일 | 역할 | 주요 현재 symbol |
+| --- | --- | --- |
+| [agent/node_runtime.py](../../../packages/agent/src/gpu_platform_agent/node_runtime.py) | 제한 CRI 조회·노드/boot/context 현재성 | `bounded_command`, `CrictlReader`, `NodeConfig`, `NodeIdentity`, `failed`, `collect` |
+| [agent/node_journal.py](../../../packages/agent/src/gpu_platform_agent/node_journal.py) | private spool·원자 저장·서명 관측 | `private_read`, `write_new`, `NodeJournal` |
+| [agent/node_observer.py](../../../packages/agent/src/gpu_platform_agent/node_observer.py) | node observer CLI/조합 | `main` |
+| [agent/device_collector.py](../../../packages/agent/src/gpu_platform_agent/device_collector.py) | PodResources/장치의 현재 snapshot 대조 | `failed`, `collect` |
+| [agent/device_checkpoint_collector.py](../../../packages/agent/src/gpu_platform_agent/device_checkpoint_collector.py) | kubelet 장치 checkpoint UID 매핑 | `failed`, `collect` |
+| [agent/boundary_journal.py](../../../packages/agent/src/gpu_platform_agent/boundary_journal.py) | 경계 이벤트 journal; fixture trust 주의 | `AllocationBoundarySource`, `BoundaryJournal` |
+| [agent/callback_inbox.py](../../../packages/agent/src/gpu_platform_agent/callback_inbox.py) | 콜백 중복/충돌·재시작 처리 | `CallbackRequest`, `CallbackSource`, `response_bytes`, `validate_response`, `CallbackInbox` |
+| [agent/nri_observer.py](../../../packages/agent/src/gpu_platform_agent/nri_observer.py) | NRI observer 처리·sink | `ProjectionSink`, `text`, `pod_projection`, `container_projection`, `NriObserverSession` |
+| [agent/observation_outbox.py](../../../packages/agent/src/gpu_platform_agent/observation_outbox.py) | 관측 envelope·중앙 전송/ACK | `ObservationOutbox`, `main` |
+| [evidence/allocation_lifecycle.py](../../../packages/evidence/src/gpu_platform_evidence/allocation_lifecycle.py) | allocation/runtime generation 분리·capability ceiling | `check`, `natural`, `Capability`, `NodeScope`, `SourceRegistration`, `ClaimBinding`, `AllocationIdentity` 등 |
+| [server/application/observations.py](../../../packages/server/src/gpu_platform/application/observations.py) | 중앙 관측 source/session/ingest | `ObservationService` |
+| [server/application/observation_review.py](../../../packages/server/src/gpu_platform/application/observation_review.py) | 관측 검토·currentness·권한 | `ObservationReviewService` |
+| [server/application/observation_archive.py](../../../packages/server/src/gpu_platform/application/observation_archive.py) | raw 보존/아카이브·정책 | `ObservationArchiveService` |
+| [server/application/invocation_recovery.py](../../../packages/server/src/gpu_platform/application/invocation_recovery.py) | 독립 호출 종료 수용; user backend 호환 여부 별도 확인 | `view`, `InvocationRecoveryService` |
+| [server/application/recovery.py](../../../packages/server/src/gpu_platform/application/recovery.py) | DB restore/recovery mode 경계 | `RecoveryService` |
+
+## 제한 kubeconfig·접근
+
+| 파일 | 역할 | 주요 현재 symbol |
+| --- | --- | --- |
+| [server/application/access_leases.py](../../../packages/server/src/gpu_platform/application/access_leases.py) | 요청·승인·회수·현재 대상 권한 | `AccessLeaseService` |
+| [server/application/cluster_sessions.py](../../../packages/server/src/gpu_platform/application/cluster_sessions.py) | provider/session/별도 audience | `ClusterSessionService`, `validate_cluster_signers` |
+| [server/application/access_credentials.py](../../../packages/server/src/gpu_platform/application/access_credentials.py) | 단기 자격·현재 lease/epoch | `AccessGrant`, `AccessCredentialService` |
+| [server/transport/kubernetes_reader.py](../../../packages/server/src/gpu_platform/transport/kubernetes_reader.py) | 제한 Kubernetes 호환 조회 | `GatewayView`, `GatewayCredentialRequest`, `status_response`, `discovery`, `validate_request`, `register_kubernetes_reader` |
+| [server/transport/native_watch.py](../../../packages/server/src/gpu_platform/transport/native_watch.py) | watch와 현재 권한 | `NativeWatchResponse` |
+| [server/transport/pod_logs.py](../../../packages/server/src/gpu_platform/transport/pod_logs.py) | 별도 log 경계 | `PodLogResponse`, `register_pod_logs` |
+| [server/adapters/object_provider.py](../../../packages/server/src/gpu_platform/adapters/object_provider.py) | 승인 upstream·TLS/CA·SA·범위 | `private_read`, `ProviderConfig`, `permissions`, `KubernetesObjectProvider` |
+
+## 교차 수정 순서
+
+새 기능은 보통 `contracts/domain → port → PostgreSQL → application → transport → client → CLI → tests → docs/evidence` 순서로 검토한다.
+모든 층이 반드시 바뀌는 것은 아니다. 기존 API로 해결되는 내부 동작 보완에 새 endpoint/테이블을 만들지 않는다.
+client의 실제 호출은 [Client](../../../packages/client/src/gpu_platform_client/client.py), CLI root는 [main](../../../packages/cli/src/gpu_platform_cli/main.py)에서 확인한다.
+의존 경계는 [test_boundaries_protocol](../../../tests/test_boundaries_protocol.py), 생성된 API는 [OpenAPI](../../../api/openapi.json)으로 점검한다.
+
+## 시험 탐색
+
+[05의 시험 행렬](05-test-runbook.md)에서 현재 티켓과 직접 연결된 시험부터 선택한다.
+함수명/예외 code의 호출 지점은 `rg -n`으로 찾는다. 전체 repo grep 출력이나 모든 과거 status를 매번 모델 context에 넣지 않는다.
+테스트 fixture에 주입된 synthetic runtime, fake source, 하드코딩 true를 live adapter의 사실 판정 코드로 복사하지 않는다.

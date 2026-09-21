@@ -1,5 +1,7 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+**개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 14개 티켓·시험/환경 복구 안내를 읽는다. [새 세션 시작 프롬프트](docs/handoff/sol-development/07-start-prompts.md)를 복사해 이어갈 수 있다. 제품 기준점은 `bae0e6a` / v0.93 / schema053이며, 이번 인계 문서 추가는 제품 기능이나 실제 수용 범위를 늘리지 않는다.
+
 v0.93: **[사용자 LWS 자원량·UID 이력과 중앙 Credit 정산](docs/design/user-serving-metering.md)을 연결했다.** CPU-only/GPU 승인 자원에 맞춘 사용량, 누락·지연·중복 보고와 독립 승인/원자 반환을 검증한다. 합성 증거 시험이며 실제 독립 관측/fence·GPU 정산 수용은 남는다. **[첫 팀 사용판의 완료 기준](docs/design/pilot-release-plan.md)을 P1 추론 완결 → P2 설치/사용자 여정 → P3 배포 수용으로 고정했다.** [현재 상태](docs/design/status.md)의 증거와 미완료 경계를 따른다.
 
 아래는 이전 단계 기록이다.

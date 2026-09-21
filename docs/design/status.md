@@ -1,5 +1,7 @@
 # v0.93 현재 상태 — 사용자 자원량·UID 이력·중앙 Credit 정산과 완료 기준
 
+**2026-09-21 문서 인계 추가:** [GPT-5.6-Sol High 상세 인계서](../handoff/sol-development/README.md)와 [새 세션 시작 프롬프트](../handoff/sol-development/07-start-prompts.md)를 작성했다. 제품 기준 commit은 `bae0e6a`, schema053으로 유지한다. 전체 구조·데이터/API/정책·85개 코드 위치·남은 14개 티켓·시험/환경/복구·201개 API operation 인덱스를 포함한다. 다음 착수는 P1-O1/O2이며 현재 미구현 제안과 기존 동작을 구분했다. 이 문서 작업에서는 제품 코드 변경·DB 시작/migration·클러스터 접속·GPU 실행·제품 시험 재실행을 하지 않았다. [문서 검증 기록](../evidence/sol-development-handoff-2026-09-21.json)을 따른다. 아래 시험 수치는 기존 v0.93 증거다.
+
 2026-09-21 KST, 기반 `485b3a6`, branch main. [설계/정산 계약](user-serving-metering.md) → [검증 JSON](../evidence/user-serving-metering-2026-09-21.json) → **[첫 팀 사용판 완료 기준](pilot-release-plan.md)** 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
 
 **사용자 LWS의 승인된 CPU/GPU/메모리를 기존 서명 증거·원장·Credit 정산에 연결했다.** 고정 시험 모델의 수치를 모든 사용자에게 요구하던 검사를 불변 deployment plan과 양 rank compiler 출력 대조로 바꿨다. CPU-only도 처리하며 API/Python/CLI의 기존 metering 경로에서 노드당 단위 자원을 조회한다. 최종 반환 증거/승인 시에도 자원량을 재검사해 과거 불일치 보고의 자동 승인을 막는다.

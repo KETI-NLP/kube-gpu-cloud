@@ -1,0 +1,333 @@
+# 04 — 남은 구현의 상세 티켓과 검증 기준
+
+[시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
+**이 문서의 새 타입·테이블·endpoint 이름은 후속 설계 제안이다. 아직 구현된 것으로 사용하지 않는다.**
+기존 schema053·공개 API와 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
+
+## 1. 실행 순서와 완료 판정
+
+| 순서/묶음 | 시작 상태 | 선행 | 완료할 결과 |
+| --- | --- | --- | --- |
+| P1-O1 관측/authority 연결 결정 | 열림 | v0.93 중앙 경로 | live source가 주장할 수 있는 사실·공백·선택 문서 |
+| P1-O2 사용자 scope와 내구 원본 연결 | 열림 | O1의 wire/scope 결정 | source/group pin·raw/hash·중복/gap·ACK/재전송 구현 |
+| P1-O3 전체 반환·fence·원장 bridge | 열림 | O1/O2와 실제 source capability | 허용된 증거만 usage/release로 변환·정산; 불충분하면 Unknown |
+| P1-V1 CPU 실제 통합 | 미실행 | O2/O3·새 범위 배포 검토 | 원시 자료→API→원장/Credit·장애/회수·정리 실측 |
+| P1-V2 GPU 사용자 추론 | 미실행 | V1·GPU/엔진/현재 건강 | 양 rank 모델 결과·시간·장애·독립 반환·Credit 실측 |
+| P2-R1 engine registry | 미구현 | 현재 placement/backend 구조 | 재시작 없는 불변 엔진 등록·현재 승인/세대 pin·철회 |
+| P2-R2 실행 범위 provisioning | 미구현 | R1 및 current scope 계약 | plan/apply/reconcile/delete·내구 소유 UID·부분 실패 복구 |
+| P2-A1 초기 구성·사용자 등록 | 미완료 | 현재 identity·quota·Credit | local fixture 없이 tenant/admin/정책·지갑·사용자 준비 |
+| P2-A2 CLI 인증 수명 | 미완료 | OIDC core·provider 독립 port | 안전한 credential 획득/갱신·logout·오류·실제 CLI 여정 |
+| P2-D1 설치/운영 프로세스 | 미완료 | R2/A1와 실제 DB/TLS | 문서만으로 새 환경 설치·설정 검증·재시작 |
+| P3-D0 지원 규모/시간 결정 | 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
+| P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
+| P3-V2 upgrade/backup/restore | 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
+
+작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
+예: O1/O2 로컬 연결을 한 묶음, O3/V1의 배포 가능한 결과를 다음 묶음. 실패한 검증을 생략하여 단위를 키우지 않는다.
+P1에 외부 설치 blocker가 있으면 O2의 로컬 부분과 P2의 독립 작업을 진행할 수 있다. P1을 통과했다고 표시하면 안 된다.
+
+## 2. P1-O1 — 실제 관측/authority 선택
+
+### 해결할 문제
+
+현재 usage/release 중앙 API와 원장은 있으나, user LWS의 실제 독립 source가 승인된 allocation 경계와
+전체 반환/fence를 입증하는 연결은 없다. `allocation_lifecycle.PROFILE_CAPS`의 live NRI는 OBSERVE만 허용한다.
+CRI/PodResources/NRI 자료를 조합했다는 이유만으로 ALLOCATE/FENCE/RELEASE를 만들면 안 된다.
+
+### 반드시 먼저 읽을 코드/설계
+
+- agent의 node_runtime, node_journal, device_collector, device_checkpoint_collector, callback_inbox,
+  nri_observer, observation_outbox. [지도](03-code-map.md)에서 이동한다.
+- evidence의 allocation_lifecycle, boundary_events 및 serving usage/release 서명.
+- [실제 source 조사](../../design/allocation-source-review.md), [설치 영향](../../design/allocation-source-install-review.md),
+  [allocation v2](../../design/allocation-lifecycle-v2-design.md), [NRI wire](../../design/nri-observer-protocol-contract.md),
+  [중앙 ingest](../../design/observation-ingest-contract.md), [현재 사용자 정산](../../design/user-serving-metering.md).
+- 기존 고정 trial serving provider/witness는 user-lws에 자동 상속하지 않는다. 서로 다른 신뢰 승인이다.
+
+### 결정 산출물
+
+각 source별로 다음 행렬을 작성한다. 현재 관측이 필요한 값은 Unknown으로 두고 읽기 전용 조사로 확인한다.
+
+| 질문 | 결정에 필요한 내용 |
+| --- | --- |
+| source 신원 | 실행 주체·source ID/epoch/revision·공개키·build digest·cluster/node UID·boot |
+| 입력 wire | 실제 RPC/event 종류·timestamp 의미·sequence/replay/Gap·raw 크기/보존 |
+| 증명 가능한 사실 | runtime 생성/시작/종료, GPU 장치 현재 매핑, allocation 경계 중 무엇인가 |
+| 증명 불가능한 사실 | 단절 중 할당, kubelet 예약 전후, 다른 container generation, 미래 재시작, host GPU 접근 |
+| 권한·배포 영향 | SA/RBAC·socket/host mount·daemon/sidecar 여부·다른 Pod 영향·rollback |
+| 중앙 연결 | 기존 observation source/session/receipt와 user group 연결, 반환 승인자 독립성 |
+| 통과 시험 | 같은 실제 UID/boot에서 실행 전/중/후·Gap·재기동·API/노드 단절의 기대 결과 |
+
+**기본 방향:** 기존 observation을 내구·현재성 자료로 재사용하고 별도 authority/fence가 필요한 부분을 명시한다.
+현 source로 full contract를 충족할 수 없으면 두 가지를 구분한다.
+
+1. 관측/진단 경로는 구현·배포할 수 있지만 정산 eligibility는 false로 유지한다.
+2. 청구 기준을 GPU allocation에서 container runtime 시간으로 바꾸거나, 전역 장치/노드 fence 방식으로 바꾸는 것은
+   별도 제품/운영 의미 변경이다. 비용 절감을 이유로 구현자가 조용히 바꾸지 않는다. 근거·영향·대안을 검토한다.
+
+설치가 필요한 경우 exact image/digest·생성 자원·권한·노드 영향·정리 계획을 먼저 작성한다.
+기존 Volcano/LWS 설치 승인을 새 host-level observer 설치 승인으로 확대 해석하지 않는다.
+반대로 현재 승인된 CPU 범위의 read-only 조사/로컬 구현을 새 승인 대기 때문에 중단할 필요도 없다.
+
+### O1 종료 조건
+
+구현할 source/port/wire와 증거 범위가 하나의 문서로 고정되고, 불가능한 주장과 외부 의존성이 명시되어야 한다.
+O1 문서가 끝났다는 이유로 P1 전체를 완료하지 않는다. 조사만 반복하지 말고 O2의 구현 가능한 범위를 곧바로 진행한다.
+
+## 3. P1-O2 — group/source 연결과 내구 원문 수집
+
+### 제안 데이터 모델
+
+기존 source/session/receipt를 우선 재사용한다. 추가 연결이 필요하면 예를 들어 `ServingObservationLink`를 도입한다.
+이는 제안 이름이다. 단순히 serving_meter_sources에 private key나 raw node 권한을 넣지 않는다.
+
+- 불변 scope: tenant/project/deployment/group/workload/attempt, cluster/namespace/LWS UID,
+  manifest/context hash, rank별 node UID/boot, source ID/epoch/revision/build/capability, validity.
+- 원문 증거 reference: 허용된 보존 store key, canonical digest, byte size, schema/domain,
+  first/last sequence·previous hash/head, received_at/observed_at, retention/조사 hold.
+- 현재 신뢰 projection: active/revoked/expired, contiguous head, Gap/uncertain/boot change 이유.
+- 승인 변경: 새 세대 또는 불변 history. 과거 source를 새 키로 덮어쓰거나 동일 report hash를 다른 group에 재사용하지 않는다.
+
+‘raw’의 의미는 실제 보존한 bytes/허용 projection을 명시한다. 민감한 환경·mount·command 원문을
+무제한 저장하는 뜻이 아니다. 이미 redaction한 자료를 full raw wire 보존으로 표시하지 않는다.
+
+### 처리 알고리즘
+
+1. group의 immutable context를 읽고 source/current scope와 고정한다.
+2. 관측기는 현재 node/boot/source 권한으로 제한된 입력을 받아 로컬 durable journal에 저장한다.
+3. 저장 후 envelope를 발행한다. ACK 유실은 같은 envelope/hash 재전송으로 해결한다.
+4. 중앙은 현재 source·revision·서명 domain·scope·크기·sequence/hash를 검사한다.
+5. 원문 참조·receipt·contiguous head·감사를 한 transaction에 저장한다.
+6. 동일 sequence+동일 body는 receipt replay, 동일 sequence+다른 body는 conflict/격리다.
+7. Gap/boot 교체/철회/rollback에는 기존 interval을 닫거나 새 usage를 만들지 않는다.
+8. 현재성을 잃은 source의 늦은 자료는 승인된 조사 경로에서 보존할 수 있지만 실행/정산 권한을 복구하지 않는다.
+
+### 수정 지점과 시험
+
+주 지점은 `observation_outbox`, 중앙 `observations` repository/application/transport, serving 연결 repository/port다.
+기존 producer가 새 group scope를 안전하게 표현할 수 없다면 wire version을 추가하고 이전 schema를 유지한다.
+API/client/CLI에는 source link 조회·현재 head/Gap·안전한 증거 export를 제공하되 private key를 반환하지 않는다.
+
+필수 시험:
+
+- local 저장 전 crash / 저장 후 ACK 전 crash / 중앙 commit 후 ACK 유실 / agent 재생성.
+- same sequence 20동시 재전송 시1receipt·1head 전진; 다른 bytes면 conflict.
+- 중앙보다 오래된 로컬 snapshot, raw가 없는 hash, source key/epoch/boot 교체, 타 tenant/group replay.
+- source 철회 뒤 upload/replay, valid cache 이후 만료, oversized JSON/frame·민감 필드 처리.
+- 모든 위 경우에서 **이 단계만으로 usage/ledger/Credit/hold를 변경하지 않음**.
+
+완료 증거는 로컬 source journal과 새 PostgreSQL의 head/receipt 대조다. 실제 callback을 받았는지는 별도로 적는다.
+
+## 4. P1-O3 — 정산용 증거 bridge와 독립 반환
+
+### 계약 결정
+
+관측 보고와 회계 보고 사이에 순수 projector/validator를 둔다. 제안 port:
+`project_usage(scope, source_snapshot, retained_records, accepted_previous)` 및
+`verify_release(challenge, current_sources, retained_release_records)`.
+함수명은 확정 전 제안이며 구현에서 기존 계약과 맞춰 조정한다.
+
+출력은 두 경우로 구분한다.
+
+- Eligible: 정확한 allocation identity/resources/start/end와 참조한 원문 hash/head를 반환한다.
+- Ineligible/Unknown: reason code·누락 source/rank/기간을 반환하고 **보고를 만들지 않는다**.
+
+외부 자료 부재를 report ended_at=now로 바꾸지 않는다. process stop/Pod404/서명 hash만 있는 자료를
+allocation release로 바꾸지 않는다. 변환한 보고와 raw provenance를 영구적으로 연결해 재검토 가능하게 한다.
+
+### v1과 다세대의 경계
+
+현재 serving-usage v1은 최대2rank·rank별 한 Pod/container identity다. health에서 교체 Pod를 관측하면
+전체 graph가2개를 초과하여 기존 자동 정산은 거절한다. 이 제한을 풀려면 `len(graph)==2`만 지우면 안 된다.
+
+다세대가 P1 수용에 필수라면 별도 v2 설계가 필요하다: logical rank, allocation ID, runtime generation,
+동시에 살아 있는 할당, 이전 세대 종료 증거, 모든 generation 열거, 가격/원장 고유 키, latest snapshot/replay,
+legacy v1 read/verify 호환. 지원하지 않는 동안은 Unknown과 조사 경로를 유지한다.
+
+### 반환 승인 불변 조건
+
+- current source/observer/requester/reviewer와 권한 분리를 기존 metering service에서 재검사한다.
+- challenge 이후 새로운 보고·graph·source revision이 생기면 이전 challenge를 승인하지 않는다.
+- allocation/process 부재와 future launch fence는 별도 사실이다. controller 재생성·container 재시작·노드 복귀를 포함해 검증한다.
+- fence가 source와 같은 프로세스의 자체 선언이면 독립성이 성립하는지 검토한다. 프로세스 이름을 둘로 나눈 것만으로 독립성을 주장하지 않는다.
+- 승인 후 원장·Credit·quota·상태/감사 변경은 하나의 UoW다. 중간 failure 때 일부 반환하지 않는다.
+- source가 없어 과거 Unknown을 증명할 수 없다면 이번 adapter가 소급 정산하지 않는다.
+
+필수 시험: rank 일부 누락, container generation 누락, 잘못된 device/boot/Pod/context, source downgrade,
+단절 기간, 늦은 closed report, 월 경계, 과도 사용, 중복 approve, 승인 중 source 철회,
+audit failure, API/worker 재생성, grant 만료 뒤 여전히 동작하는 runtime.
+
+O3의 로컬 완료와 live authority/fence 수용은 다른 gate다. 합성 fixture 통과를 V1/V2 완료로 계산하지 않는다.
+
+## 5. P1-V1/V2 — 실제 CPU/GPU 수용
+
+### V1 CPU
+
+기존 `validate_serving_composition_live.py`의 제품 API/worker/frontend·두 rank TLS 흐름을 기반으로 한다.
+기존 scope/DB를 재개하지 않고 새 이름/UID·새 DB·새 source/key를 사용한다.
+추가 observer/권한은 O1 검토서에 근거하며, 실행 프로그램의 출력만 읽어 독립 반환이라고 표현하지 않는다.
+
+정상/각 rank 장애/worker 재기동/관측 응답 유실 시나리오마다 다음을 하나의 실행 ID로 묶는다.
+
+1. 배포/placement/route/backend/gateway/compiled bundle digest와 current UID.
+2. 한 번 요청한 사용자의 실제 결과와 양 rank 참여.
+3. 원시 allocation/runtime/fence/전체 반환 자료와 해당 source/head.
+4. 중앙 report sequence/context·원장 정수 수량·price snapshot·Credit postings/hold.
+5. 종료/정리한 자원의 UID·404, 자격의401, 기존 controller/webhook 보존.
+
+음성 사례는 예상 Unknown/차단을 성공 기준으로 삼는다. 가짜 ended_at로 정상 종료 수치만 맞추지 않는다.
+
+### V2 GPU
+
+사용자 image/argv를 받는 경로로 작은 검증 모델을 선택한다. 엔진의 공식 버전/두 아키텍처 이미지 digest·
+TITAN RTX/GB10 호환성·CPU/GPU memory·모델 파일 크기·필요 network를 현재 확인한 뒤 계획을 고정한다.
+이 문서의 과거 GPU/driver 정보를 최신 호환성 증거로 쓰지 않는다. 필요하면 공식 upstream 문서를 조사하고 출처/날짜를 보존한다.
+
+정확한 GPU 수·rank 수·실행시간·반복 수·이미지 pull/스토리지·네트워크·정리 범위를 먼저 산정한다.
+일반 사용자의 실행 요구가 특정 모델 하나로 고정되는 것은 아니다. 검증 모델은 지원 adapter 계약의 실측 예제다.
+
+수용 조건: 실제 두 노드 GPU 계산/모델 분할 참여, 독립 결과 기준과 대조, 사용자 API 인증/격리,
+drain/중지·기한·rank failure·source Gap, 동일한 원장/Credit 대조, 미사용 보류 반환, 안전한 Unknown,
+소유 UID 정리 및 타 작업 영향 없음. V2가 성공해도 미시험 모델/장시간 규모까지 일반화하지 않는다.
+
+## 6. P2-R1 — engine profile의 내구 registry
+
+### 현재 문제
+
+placement registry는 DB에 있으나 engine 설정은 private file catalog를 사용하며 실제 v0.90/91 시험에서는
+설정 추가 뒤 프로세스를 재시작했다. backend registration은 현재 group에 대한 호출 승인이므로
+재사용 가능한 engine profile registry와 동일한 개념이 아니다.
+
+### 후속 설계 제안
+
+- 불변 profile ID + generation, tenant/scope, protocol contract, 승인자/승인 revision, config hash, validity/revocation.
+- 공개 필드와 private transport를 분리한다. CA/IP/path·namespace/service reference·Secret reference 등은
+  운영자 설정으로 해석하고 API에 private key/token/임의 사용자 URL을 보관하지 않는다.
+- 현재 group의 backend가 어떤 profile generation/config hash·양 rank witness를 사용했는지 고정한다.
+- profile 게시만으로 실행/호출하지 않는다. 현재 group/route와 별도 backend 승인을 적용한다.
+- cache가 있다면 만료/갱신/철회 범위를 명시한다. stale cache가 새 호출을 허용하지 않도록 issue/result transaction에서 재검사한다.
+- 기존 private catalog UUID가 registry에 한 번 등록된 뒤에는 철회/만료 시 private fallback을 하지 않는다.
+- 갱신은 실행 deadline/hold를 연장하지 않는다. 기존 group에 변경을 적용할지 새 backend 승인이 필요한지 명시한다.
+
+새 API 후보는 운영자 engine profile list/publish/history/revoke이며 이름은 현재 serving_placements와 일관되게 검토한다.
+`UserServingCatalog.engine`, `UserBackendService`, `UserInvocationService`와 기존 backend repository를 우선 수정한다.
+
+시험: API 재시작 없이 등록→backend 승인→invoke, 두 generation 경쟁 CAS, 승인자 철회·scope mismatch,
+profile 갱신 중 invoke·결과 Withheld, 만료/과거 key replay·private fallback 차단, backend pin 보존.
+
+## 7. P2-R2 — scope 자동 준비와 회수
+
+현재 live harness의 scope 생성은 시험 코드다. 그대로 운영 API의 권한으로 실행하지 않는다.
+제품 provisioning은 계획 생성과 실제 변경을 나누고 모든 소유권을 내구화한다.
+
+제안 operation model: Planned → Applying → Ready 또는 Failed/Unknown → Deleting → Absent.
+각 객체에 logical key, exact API path, desired spec digest, 생성 시도, observed UID, 승인 scope,
+생성/변경/삭제 결과·미확정 이유를 저장한다. 이름 prefix만으로 소유권을 판단하지 않는다.
+
+- 먼저 dry plan에서 생성 자원·권한·CPU/GPU/저장·network·TTL·cleanup을 보여 준다.
+- POST 응답 유실은 UID/spec/owner 대조로 조사한다. 다른 객체 adoption/삭제 금지.
+- 일부만 생성되면 요청한 scope의 소유 객체만 정리하고 불확실한 자원은 Unknown으로 남긴다.
+- 필요한 namespace/SA/Role/Binding/Queue/NetworkPolicy/Secret reference/endpoint 구성을 least privilege로 고정한다.
+- 기존 사용자의 PVC/PV/Secret과 제품이 소유한 bootstrap 객체를 구분한다. 사용자 데이터는 scope cleanup에 포함하지 않는다.
+- 두 요청이 같은 scope를 준비할 때 DB unique/CAS와 deterministic logical key로 중복을 막는다.
+
+시험: 생성 각 단계 실패/응답 유실, API/worker 재시작, 이름 충돌/다른 UID, Delete 응답 유실,
+실행 중 profile 철회, 만료 정리, owner graph 변경, 기존 controller/webhook 불변.
+완료: 운영자 명령으로 재현 가능하며 private 파일/DB 수작업·harness monkeypatch가 필요 없어야 한다.
+
+## 8. P2-A1/A2 — 운영 초기화·사용자 인증
+
+### A1 provisioning
+
+`bootstrap.seed`의 ALICE/BOB/test token은 fixture다. 운영 초기 구성은 별도 명령/서비스로 만든다.
+DB 소유자의 offline bootstrap 또는 일회성 보호된 절차 중 하나를 명시적으로 채택한다.
+임의 HTTP 요청이 최초 admin이 되는 방식은 금지한다.
+
+필요 데이터: tenant/admin·project/team·membership·pool/physical quota bucket·Credit 가격/지갑/기간/
+예산/초기 지급·user-workload policy·agent/runtime registration·외부 identity mapping.
+UUID 상수를 여러 tenant에 재사용하지 않는다. 원자성/중간 재개·동일 입력 반복·감사·완료 표식을 설계한다.
+기존 tenant가 있으면 overwrite하지 않는다. admin token/private key를 stdout/log에 자동 출력하지 않는다.
+
+### A2 CLI auth
+
+현재는 access token 파일로 API를 쓸 수 있다. 제공자는 미정이다. provider 독립 credential interface를 먼저 정하고
+시험 issuer/loopback으로 검증한다. device flow/PKCE/외부 credential helper 중 실제 공급자에 맞는 adapter는 후속이다.
+refresh token을 플랫폼 API에 보내지 않는다. private credential 저장·원자 갱신·expiry·동시 CLI·logout·재인증 오류를 다룬다.
+OIDC core의 RS256/access-token typ/issuer/audience/JWKS 제한을 공급자 편의 때문에 조용히 약화하지 않는다.
+
+시험: 빈 DB bootstrap·동시 bootstrap·재실행·타 tenant 격리·부분 실패 rollback,
+계정 disable/membership 철회가 replay에도 적용, 위조 IdP admin claim 무시,
+만료/refresh 실패·JWKS outage·credential file 권한·동시 사용자 context 분리·비밀 로그 유출0.
+실제 SSO issuer/audience가 없으면 해당 live gate만 미확인으로 남기고 나머지 개발은 진행한다.
+
+## 9. P2-D1 — 설치 가능한 배포 구성
+
+현재 `entrypoints.main.build`는 `profile=local`만 허용한다. 이 조건문을 지우는 것만으로 운영 모드를 만들지 않는다.
+설정/신원/권한/실제 transport/DB TLS/epoch·키 lifecycle이 갖춰진 별도 pilot 배포 계약이 필요하다.
+
+필수 산출물:
+
+- immutable image/package digest·Python version·amd64/arm64 build 검증과 외부 controller version pin.
+- API, 공통 worker, user-serving-worker, agent, report/observer의 프로세스 배치와 각각의 자격.
+- 명시 DB 연결·TLS/CA·credentials/Secret reference·pool/timeout·migration 실행 주체.
+- liveness/readiness의 의미: HTTP process 생존과 DB/필수 source/실행 가능성을 구별.
+- API/worker 중지→migration→재기동의 호환 전략, downgrade 금지 조건.
+- 로그 redaction·감사/증거 저장 경로·retention·disk full 동작.
+- installation plan/검토/apply·health·rollback/uninstall; 사용자 데이터 삭제와 분리.
+
+실제 CPU harness의 개발 호스트 PostgreSQL 앞 SSLRequest TLS terminator는 시험 구성이다.
+그 구성을 그대로 운영 DB/TLS/HA 수용이라고 표시하지 않는다. 운영 DB 공급/백업 책임·인증서 신뢰 체계를 확정한다.
+
+## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
+
+### D0: 지원 규모부터 명시
+
+현재 일반 학습 최대60초·추론60~870초 실험 제한을 실제 팀 요구에 충분하다고 가정하지 않는다.
+지원 노드/사용자/동시 작업/최대 실행시간·ETA freshness·latency·raw 보존량·복구 목표를 선언해야 한다.
+미확정 값은 ENV 항목으로 기록하고 제공된 요구가 없으면 숫자를 사실처럼 만들지 않는다.
+제한 확장은 기존 timer 한 곳만 수정하는 일이 아니다. grant/agent deadline·source validity·spool/retention·
+report seq·DB backlog·credit overrun·drain·키/인증서 만료를 함께 검증한다.
+
+### V1: 한 설치에서 전체 사용자 여정
+
+새 admin→두 사용자/프로젝트→서로 다른 예산→사용자 GPU 학습·보고/ETA/checkpoint→사용자 GPU 추론→
+제한 kubeconfig/log/watch→권한 철회·drain/기한→원장·잔액/보류0 또는 설명 가능한 Unknown.
+측정하지 않은 사용자 프로그램의 ETA는 unknown이며, 진행률 보고만으로 예상 완료시간을 보장하지 않는다.
+
+다중 사용자와 동일 physical pool에서 cap/Credit 초과0, 중복 key·동시 취소/승인·source Gap·DB outage·
+worker 재시작·노드/engine 장애를 시험한다. 정의한 workload 수/실행시간/반복 수와 관측 기간을 보고한다.
+단 한 번의 성공을 SLA나 운영 HA로 표현하지 않는다.
+
+### V2: upgrade/backup/restore
+
+새 시험 DB에서 운영과 유사한 graph를 만든다: OIDC mapping, 사용자 spec, pending/issued command,
+open/closed interval, Unknown hold, placement/backend generation, unresolved invocation, access lease,
+observer raw/head/receipt, checkpoint lineage.
+구버전→새 migration의 checksum/idempotency·불변 보존을 검증한다.
+
+복원은 API/worker/issuer를 격리한 상태에서 시작한다. 외부 epoch·현재 runtime·source head·키/회수 이력과
+대조하기 전 새 실행/자격 발급을 막는다. restore 전 활성 토큰/lease·이미 발행된 Create/invoke가 부활하지 않아야 한다.
+DB만 backup하면 충분한지, 별도 journal/보관 raw/CA·서명 키/외부 epoch가 필요한지 목록화한다.
+원장과 balance를 재계산해 일치하는지 확인하고, 불명확한 실행은 Unknown으로 남긴다.
+
+### RC: 첫 배포판 종료
+
+- P1/P2/P3 필수 항목의 실제 증거 링크와 미시험 지원 범위가 모두 적혀 있다.
+- 전체 로컬 suite를 한 번 실행하고 결과를 보존한다. 수집 수를 통과 수로 표시하지 않는다.
+- 관련 protobuf/OpenAPI·NRI/checkpoint oracle·wheel/import·upgrade·권한 부정 시험이 통과한다.
+- 다른 개발자/새 환경에서 문서로 설치/사용/복구할 수 있다. 개발자 개인 `.local` 파일이 숨은 필수값이 아니다.
+- 알려진 실패/지원 제한·rollback·운영자 조치·다음 릴리스가 정리돼 있다.
+- 선택 UI와 운영 HA는 후속으로 남기되, 필수 안전/정산 결함을 선택 기능으로 밀지 않는다.
+
+## 11. 요구 추적
+
+| 요구 영역 | 대응 묶음 | 증거 |
+| --- | --- | --- |
+| FR-02/03/05/26·NFR-01/03 | O1~O3, R1/R2, A1/A2, V1/V2 | 현재 권한·source 분리·감사·복원·타 tenant 부정 |
+| FR-07/14/15/16 | O2/O3/V1/V2, D0 | 시간/자원·원장·내부 Credit·Unknown·정확한 반환 |
+| FR-49/50/87·UR-02 | P1, R1/R2, D1 | 사용자 다중 노드 추론·API/CLI·엔진/배포 |
+| 제한 접근·보고/복원 전체 요구 | A2, D1, P3 | 기존 traceability의 정확한 ID/수용 시험 연결 |
+
+이 표는 [원본268행 추적표](../../design/traceability.md)를 줄이거나 대체하지 않는다.
+새 티켓을 완료할 때 기존 ID별 구현/시험/실측·미완료를 업데이트한다. 문서 작성량을 완료율로 환산하지 않는다.

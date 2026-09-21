@@ -1,0 +1,164 @@
+# 06 — 환경·보존·실제 시험·장애 복구 인계
+
+[시작점](README.md). 이 문서의 과거 클러스터 값은 식별 대조용이다. 현재 healthy/실행 가능하다는 선언이 아니다.
+이번 문서 작성에서는 개발 호스트와 파일 존재만 읽기 확인했으며 클러스터 접속·설치·GPU 실행은 하지 않았다.
+
+## 1. 개발 호스트와 실행 클러스터
+
+| 대상 | 확인/기록 | 의미 |
+| --- | --- | --- |
+| 개발 저장소 | `/home/san/backup/gpu_platform/platform` | 실제 Git root, main의 제품 기준점 bae0e6a |
+| 상위 workspace | `/home/san/backup/gpu_platform` | 첨부에서 시작한 설계/개발 작업 공간 |
+| 개발 호스트 | san-Precision-5820-Tower / x86_64 / Python3.12.10 | 이번 인계 작성 중 read-only 확인 |
+| 개발 호스트 IP | 과거10.1.92.1 | CPU composition의 DB 연결에 사용한 값, 새 실행 전 현재 network 대조 |
+| test kubeconfig | `/home/san/.codex/attachments/2f28e0cb-c19f-4be8-a57b-7e2cf3aeeb32/test_cluster.yaml` | 이번에 파일 존재만 확인. 내용·token을 출력/커밋하지 않음 |
+| API endpoint | 과거 `https://10.1.92.12:6443` | 지정 테스트 클러스터 식별 기준 |
+| cluster 식별 UID | `6ed4093c-ef08-4bab-947c-d60283ac91d1` | 과거 kube-system UID 기준. context 이름만으로 대체하지 않음 |
+| CA SHA256 | `9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86` | 과거 승인 연결의 CA pin |
+| workstation1 | 10.1.92.11 / amd64 / worker / TITAN RTX | UID cc37d04e-4cc6-4613-b278-7b1f5ee6bea2, 최신 GPU/driver/건강 재검사 필요 |
+| spark-6bd6 | 10.1.92.13 / arm64 / worker / NVIDIA GB10 | UID 3b7cf6ae-2634-45f6-9296-55f72f24035e, 최신 GPU/driver/건강 재검사 필요 |
+| workstation2 | control-plane/etcd, 마지막 기록 cordoned | UID ac30ad63-82a6-4248-b35c-9f9a96446ba6. 일반 worker로 가정하지 않음 |
+
+사용자는 workstation1을 재설치할 수 있다고 말했지만 실제 재설치 완료를 확인한 상태는 아니다.
+노드 이름이 같아도 UID/boot가 바뀌면 기존 승인·binding을 재사용하지 않는다.
+
+## 2. 디스크와 네트워크의 알려진 이력
+
+workstation1은 사용자 제공 출력에서 LVM LV를100GiB→500GiB로 늘리는 것은 성공했으나 ext4 online resize가
+I/O error로 실패했다. 이후 Ready/pressure 없음·일부 GPU 학습/CPU 추론 성공은 관측했지만 파일시스템 수리나
+스토리지 내구성의 완료 증거가 아니다. 과거 `df`/free space만으로 image pull·긴 GPU 작업을 승인하지 않는다.
+
+개발자는 이 인계만으로 host filesystem repair, lvextend/resize2fs/e2fsck, 재부팅, 노드 재설치/탈퇴·재등록을 수행하지 않는다.
+이 작업들은 공유 클러스터/데이터에 별도 영향을 준다. 사용자가 실제 지시한 유지보수와 범위를 구분한다.
+
+과거 DNS 지연과 frontend TLS socket timeout을 관측했다. v0.91의 한 squares 실패에서는 직접 TLS socket의
+10초 제한을 의도한40초 응답 대기에 맞춰 수정했다. v0.92 첫 drain 실패는 당시 상세 응답이 없어 근본 원인이 미확인이다.
+두 실패를 같은 원인으로 합쳐 설명하지 않는다. 이후 성공은 네트워크 SLA 보장이 아니다.
+
+## 3. 승인 이력과 현재 행동 범위
+
+사용자는 테스트 클러스터를 개발 대상으로 지정했고, 과거 Volcano1.15.2/LWS0.10.0의63새 자원·14CRD·
+controller4개·RBAC/webhook 설치와 CPU 시험을 명시 허용했다. 관련 변경은 이미 수행된 이력이다.
+이후 제한된 CPU/GPU 수용의 실제 실행 결과도 저장되어 있다.
+
+이미 승인된 같은 범위의 작업을 습관적으로 재확인하지 않는다. 다만 그 승인이 새 privileged observer·
+host socket/노드 daemon/runtime 설정·임의 GPU 수/시간·기존 데이터 삭제까지 포함한다는 뜻도 아니다.
+새 영향은 exact plan/manifest·수량·권한·대상·기한·정리 방법으로 구체화한 뒤 기존 승인과 대조한다.
+자동 승인 검토가 거절하면 우회하지 않고 거절된 행동/이유를 알리고, 독립적인 로컬 개발은 계속한다.
+
+현재 사용자 요청은 **Sol 개발을 위한 상세 문서 작성**이다. 이 문서 자체가 새 cluster 설치/실행 승인은 아니다.
+다음 세션은 그때의 사용자 요청과 기존 승인 이력을 함께 적용한다.
+
+## 4. 보존해야 할 로컬 자료
+
+| 자료 | 기준 위치 | 규칙 |
+| --- | --- | --- |
+| 35개 기존 PostgreSQL | `.local/workloads-v093/preservation.json`의 preserved_databases | 시작/migrate/재초기화/삭제하지 않음. 마지막 상태 exit3 |
+| 동결45파일 | `.local/serving-v050/verification.json`의 immutable_sha256 | 기존 bytes와 SHA 보존 |
+| 기존 SQL001..053 | `packages/server/src/gpu_platform/adapters/postgres/migrations/` | 변경 금지, 필요한 새 SQL만 추가 |
+| exact 의존성 | `uv.lock` | 관련 변경 필요성/호환성 검토 없이 재생성하지 않음 |
+| 원본11 handoff | `docs/handoff/gpu-cluster-research/MANIFEST.sha256` | 원본의 지시와 현재 요청을 구분, bytes/hash 보존 |
+| 최신 raw 검증 | `.local/workloads-v093/` | 시험 log/보존·wheel 확인 자료 |
+| 실제 CPU trace | `.local/workloads-v092/` | 첫 drain 실패·성공 drain/rank0/rank1 scope 모두 보존 |
+| 빌드 | `.local/wheels-v093/` | 7wheel/422source/data 기준, 새 build는 새 디렉터리 |
+
+이 폴더에는 민감한 config/credentials가 있을 수 있다. `cat .local/**/*.json` 같은 전체 출력은 하지 않는다.
+정확한 검증 키만 읽어 count/hash/status로 보고한다. `.local` 전체를 Git에 추가하지 않는다.
+동결 파일의 내용이 없거나 해시가 다르면 그 사실을 기록한다. 현재 값을 새 기준으로 덮어써서 정상처럼 만들지 않는다.
+
+다음은 기존 DB를 **시작하지 않고** 정지 상태만 조회하는 예다. pgserver가 준비된 같은 호스트에서 사용한다.
+
+```bash
+.venv/bin/python - <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+root = Path.cwd()
+sys.path.insert(0, str(root / 'scripts'))
+from local_postgres import LocalPostgres
+saved = json.loads((root / '.local/workloads-v093/preservation.json').read_text())
+statuses = {}
+for relative in saved['preserved_databases']:
+    pg = LocalPostgres(root / relative)
+    result = subprocess.run([str(pg.bin / 'pg_ctl'), '-D', str(pg.data), 'status'], capture_output=True)
+    statuses[relative] = result.returncode
+print({'count': len(statuses), 'status_counts': {s: list(statuses.values()).count(s) for s in set(statuses.values())}})
+assert len(statuses) == 35 and set(statuses.values()) == {3}
+PY
+```
+
+예상과 다르게 살아 있는 DB가 발견되면 소유자/세션을 먼저 확인한다. 이 예에 자동 stop/delete를 붙이지 않는다.
+새 버전에서 승인된 보존 자료가 늘었다면 최신 evidence의 목록을 사용하고35라는 숫자를 맹목 고정하지 않는다.
+
+## 5. 새 환경에 저장소만 있을 때
+
+Git 저장소의 코드·docs·api·lock·시험은 재현 가능한 부분이다. `.venv`, private kubeconfig,
+`.local`의 보존 DB/raw/key와 wheels는 Git clone으로 전달되지 않는다.
+
+1. Python3.12와 lock에서 요구하는 uv를 준비한다. 기존 호스트의 다른 Conda/시스템 환경을 임의 수정하지 않는다.
+2. repo root에서 `uv sync --all-packages --frozen`으로 환경을 만든다. offline cache가 충분하면 `--offline`을 쓸 수 있다.
+   의존성 다운로드가 필요한지와 실행 환경의 network/승인 제한을 확인한다.
+3. product source/lock/OpenAPI baseline hash·원본 MANIFEST를 대조한다.
+4. `tests/conftest.py`의 새 임시 PostgreSQL 시험을 실행한다. 과거 DB 파일이 없어도 단위/통합 fixture 개발은 가능하다.
+5. 실제 cluster 시험은 지정 kubeconfig와 승인된 설치/UID 기록·현재 topology가 확보된 뒤 진행한다.
+   파일이 없으면 새로운 실제 자격/대상 정보를 요청하고, 역사적 fixture 자격으로 대체하지 않는다.
+6. `.local`의 원시 자료가 없으면 tracked evidence의 한계까지 인계한다. raw를 직접 대조하지 않았다는 점을 기록한다.
+
+이 인계는 비밀 포함 archive를 만들지 않는다. kubeconfig/private key를 handoff ZIP이나 Git에 넣지 않는다.
+
+## 6. 클러스터 작업 직전의 읽기 확인
+
+사용 중인 기본 context를 암묵 사용하지 않는다. 명시 kubeconfig로 다음을 확인한다.
+
+- API endpoint/CA·cluster UID가 승인 대상과 같은지.
+- 각 node UID/boot·architecture·Ready/pressure·taint/cordon과 role.
+- 현재 GPU capacity/allocatable/점유와 승인된 자원 요청. GB10의 memory N/A를 임의 숫자로 보충하지 않음.
+- 실행 image의 두 architecture digest·현재 cache/pull 필요성과 디스크 여유/오류.
+- Volcano/LWS controller4/webhook2의 현재 UID/spec·webhook 적용 범위.
+- namespace/SA/Queue·DNS·전체 NetworkPolicy·Secret/PVC/PV UID/mode와 필요한 참조 권한.
+- 실제 authority/observer/fence가 있을 경우 현재 source/epoch/boot/key·raw 보존 경로·Gap 유무.
+
+kubeconfig의 token/client key를 출력하지 않는 `kubectl --kubeconfig <경로> get ... -o json`이나 기존 scoped reader로
+필요한 비밀 없는 필드만 추출한다. output 전체를 채팅/문서에 복사하지 않는다. context 이름만 같다고 같은 cluster가 아니다.
+
+## 7. 새 scope 실행/cleanup
+
+CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
+다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
+
+- 새 namespace/scope ID·새 DB·새 source·새 credential, 현재 bundle hash를 사용한다.
+- create 전에 uncertain intent를 저장한다. 생성 결과의 UID를 받은 뒤 소유 기록을 보존한다.
+- create 응답 유실이면 그 상태를 기록하고 같은 이름 POST를 무조건 반복하지 않는다.
+- cleanup은 저장된 소유 UID 조건으로 한다. prefix 전체 삭제·cluster-wide label delete를 기본으로 하지 않는다.
+- 삭제 후 API404, executor 자격401, controller/webhook 기존 UID/config·노드 상태를 재확인한다.
+- workload 실행 객체, controller 자식, bootstrap 자원, 데이터 PVC/PV를 구분한다.
+- user 데이터/참조 Secret/PVC는 ownership 검증 없이 삭제하지 않는다.
+- cleanup 실패는 시험 미완료 결과에 포함하고 경로/UID·현재 상태와 다음 조치를 남긴다.
+
+## 8. 장애별 조치
+
+| 증상 | 조사/조치 | 금지할 지름길 |
+| --- | --- | --- |
+| tests DB socket 권한 오류 | 새 fixture 경로·PG log·sandbox 범위 확인 | 기존 DB 시작, SQLite 대체 |
+| Create 응답 유실 | issued journal·동일 scope/name/UID·manifest 조사 | 재생성 반복으로 중복 가능성 은폐 |
+| engine 응답 유실 | invocation Unknown·slot·현재 backend, 독립 종료 조사 | timeout만으로 slot 삭제·요청 재전송 |
+| node NotReady/단절 | current UID/boot·독립 runtime/fence·전체 열거, Unknown 유지 | Pod force-delete 후 Credit 반환 |
+| third Pod generation | 전체 graph·runtime generation 조사 | len(graph) 조건만 완화 |
+| source Gap/rollback | raw/head/epoch 비교·격리·조사 | observed_at를 시작/종료 시간으로 합성 |
+| 권한 철회 | 새 요청 거절·기존 실행 내구 stop·결과 차단 | 과거 성공 replay를 권한 복구로 사용 |
+| audit/ledger error | 같은 UoW rollback·로그/원인 분석 | DB trigger 제거·부분 금액 보정 |
+| 디스크 I/O error | host 담당 유지보수·현재 자료와 작업 영향 정리 | 임의 fs repair/재부팅·데이터 삭제 |
+| old backup 복원 | recovery mode·외부 epoch/head/fence·키 대조 | API/worker/issuer를 바로 정상 시작 |
+
+독립 증거가 없으면 Unknown이 정답일 수 있다. 제품은 원장 정합성/자원 회수를 증명해야 하며,
+운영자가 사용하기 불편하다는 이유로 Unknown을 Released로 바꾸는 SQL을 제공하지 않는다.
+
+## 9. 아직 미확정인 환경 입력
+
+- 운영 OIDC issuer/audience/client·실제 로그인 flow/CA.
+- 운영 DB/TLS·backup 저장소·복구 책임과 목표.
+- 노드 장기 사용/정비 계획, workstation1 filesystem 수리/재등록 여부.
+- 사용자 LWS live allocation authority·independent fence의 승인 가능한 설치 방식/영향.
+- 첫 팀 배포판의 최대 실행시간/동시 사용자·작업량·ETA/latency/복구 목표.
+- 운영 저장소 access mode·내구성/장애 허용·원시 증거 보존 기간.
+
+확인되지 않은 값은 ENV 항목으로 남긴다. 독립적인 코드/시험은 진행하고, 해당 값에 의존하는 실제 배포 gate만 미완료로 표시한다.

@@ -1,0 +1,59 @@
+{
+  "schema": "sol-development-handoff-validation-v1",
+  "date": "2026-09-21",
+  "scope": "documentation-only",
+  "product_commit": "bae0e6a99309de11aa06ba11867a605c50fbd28a",
+  "development_milestone": "v0.93",
+  "database_schema": 53,
+  "handoff": "docs/handoff/sol-development/README.md",
+  "start_prompt": "docs/handoff/sol-development/07-start-prompts.md",
+  "documentation_checks": {
+    "documents": 9,
+    "markdown_lines": 1850,
+    "local_links": 205,
+    "bash_blocks_syntax_checked": 12,
+    "python_blocks_syntax_checked": 4,
+    "existing_test_filenames_checked": 49,
+    "explicitly_proposed_test_filenames": [
+      "test_user_serving_observation_bridge.py"
+    ],
+    "product_files_unchanged": 669,
+    "frozen_files_unchanged": 45,
+    "failures": []
+  },
+  "product_baseline_counts": {
+    "packages": 7,
+    "migrations": 53,
+    "openapi_paths": 181,
+    "openapi_operations": 201,
+    "tracked_fingerprinted_files": 669
+  },
+  "execution": {
+    "product_code_changed": false,
+    "product_tests_rerun": false,
+    "database_started_or_migrated": false,
+    "cluster_accessed": false,
+    "gpu_work_executed": false,
+    "model_setting_changed": false
+  },
+  "limitations": [
+    "Historical product test and cluster evidence was referenced, not rerun.",
+    "Shell and Python example syntax checks do not prove future runtime success.",
+    "Cluster health and the workstation1 filesystem were not reobserved.",
+    "Live user-serving allocation authority, fence and GPU settlement remain incomplete."
+  ],
+  "review_corrections": [
+    "The handoff link-check example initially counted a literal fence inside its own code block. It now counts fence lines.",
+    "A proposed future test filename was excluded from the existing-file check; its unimplemented status remains explicit."
+  ],
+  "next_work": [
+    "P1-O1: decide live observer/source authority and its limits",
+    "P1-O2: implement durable user-serving source binding and raw/head/ACK collection"
+  ],
+  "design_check": {
+    "requirement_rows": 268,
+    "handoff_hashes": 11,
+    "local_links": 2160,
+    "fences": "balanced"
+  }
+}

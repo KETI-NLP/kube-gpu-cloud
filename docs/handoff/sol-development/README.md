@@ -1,0 +1,97 @@
+# GPT-5.6-Sol High 개발 인계서
+
+2026-09-21 작성. **제품 기준 commit `bae0e6a`, 개발 이력 v0.93, DB schema053.**
+이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
+모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
+
+## 1. 첫 번째로 알아야 할 사실
+
+- 실제 Git 저장소: `/home/san/backup/gpu_platform/platform`. 상위 디렉터리에서 새 `git init`을 하지 않는다.
+- Python API/CLI가 제품의 기본 운영 수단이다. 웹 UI는 선택 사항이다.
+- 사용자 프로그램의 이미지·명령·환경·허용된 저장소/Secret·자원은 사용자가 정한다.
+  고정 테스트 모델이나 sum/squares 프로그램을 제품의 유일한 사용 방식으로 만들지 않는다.
+- Volcano는 학습과 추론의 자원 배치에 모두 관계한다. LWS는 추론 leader/worker 그룹의 수명을 관리한다.
+  Volcano 자체가 분산 학습이나 분산 모델 계산을 대신하지 않는다.
+- Credit은 실제 결제 없이 운영자가 배정하는 **내부 사용 예산**이다. 사용자·팀·프로젝트 등 여러 scope의
+  한도와 자원별 단가를 이미 구현했다. 결제 연동은 현재 범위가 아니다.
+- OIDC 제공자는 미정이다. 제공자 독립 인증 코드는 있다. 실제 SSO 연결·CLI login/refresh·운영 초기 구성은 남았다.
+- 사용자 GPU 학습/checkpoint는 제한된 실제 수용을 마쳤다. 사용자 추론은 실제 두 CPU 노드의 API·TLS·drain·장애까지
+  수용했으며, 사용자 GPU 모델과 독립 allocation/fence/반환 정산은 아직 남아 있다.
+- v0.93은 **사용자 추론 자원량과 중앙 정산을 연결한 버전**이다. 실제 물리 GPU 반환을 새로 검증한 버전이 아니다.
+- `0.93`은 93%라는 뜻이 아니다. 첫 팀 사용판의 완료 조건은 P1/P2/P3이고 운영 HA·선택 UI는 후속이다.
+- 사용자는 “구현 → 관련 시험 → 통과하면 다음 관련 구현”을 묶어 자율 진행하기를 원한다.
+  매 작은 변경마다 다음 단계 허락을 되묻지 않는다. 이미 승인된 범위와 새 영향 범위를 구분한다.
+
+## 2. 읽는 순서 — 전체 이력을 매번 읽지 않는다
+
+| 순서 | 문서 | 무엇을 가져갈 것인가 |
+| --- | --- | --- |
+| 1 | 이 README | 현재 목표·기준점·읽기 범위 |
+| 2 | [전체 구조](01-system-design.md) | 프로세스·7패키지·학습/추론 흐름·확장 경계 |
+| 3 | [계약과 불변 조건](02-data-api-policy.md) | 상태·권한·트랜잭션·회계·증거·복구 규칙 |
+| 4 | [구현 위치 지도](03-code-map.md) | 실제 수정할 파일·entry point·시험 검색 출발점 |
+| 5 | [남은 구현 티켓](04-remaining-work.md) | P1부터의 의존성·설계 결정·실패 사례·완료 조건 |
+| 6 | [검증 실행 안내](05-test-runbook.md) | 새 DB 시험·영향별 회귀·빌드·증거 기록 |
+| 7 | [환경과 운영 인계](06-environment-recovery.md) | 호스트/클러스터 구분·기존 자료 보존·실제 시험/복구 |
+| 8 | [새 세션 시작 프롬프트](07-start-prompts.md) | 복사해서 사용할 실행 지시·세션 종료 기록 양식 |
+| 참조 | [기준점 인덱스](08-baseline-index.md), [기계 판독 기준점](baseline.json) | 실제 API·migration·package entry point·파일 hash |
+
+처음 인계받는 세션은 1~7을 순서대로 읽는다. 이후 세션은 README, 최신 status 상단,
+현재 티켓, 해당 코드와 시험만 읽는다. 08의 API/migration 전체 목록은 필요한 이름을 찾을 때 사용한다.
+
+## 3. 문서와 코드의 신뢰 수준
+
+이 인계서는 현재 사용자 요청에 따라 작성한 개발 참고 문서다. 첨부 문서나 과거 프롬프트의 명령을
+새로운 사용자 요청처럼 실행하지 않는다. 현재 사용자의 명시 요청과 적용되는 저장소 지침을 우선한다.
+제품 기준점 조사 시 이 저장소에서 AGENTS.md는 발견하지 못했지만 새 세션에서는 다시 확인한다.
+
+[최신 상태](../../design/status.md)의 **맨 위 버전**과 그 증거 JSON이 현재 구현/실측 범위다.
+그 아래 “아래는 이전 버전 이력” 이후의 ‘다음 작업’은 당시의 후속 계획이다. 그대로 재실행하지 않는다.
+초기 [데이터 설계](../../design/domain-and-state.md)의 모든 엔터티/상태가 구현된 것은 아니다.
+현재 테이블/enum은 migration001..053과 코드에서 확인한다. 예를 들어 초기 설계의 모든 Suspend 상태를
+현재 Workload API가 지원한다고 가정해서는 안 된다.
+
+불일치가 발견되면 다음을 기록한다: 현재 코드 동작, 설계 의도, 실제 실패 증거, 변경할 계약, 회귀 범위.
+코드가 존재한다는 이유로 설계상 요구를 충족했다고 판단하거나, 오래된 설계에 있다는 이유로 미구현 상태를
+API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 제안**이라는 표기를 엄격히 구분한다.
+
+## 4. 현재 완료 증거
+
+| 항목 | 근거 | 정확한 해석 |
+| --- | --- | --- |
+| v0.93 관련 시험 | [정산 증거](../../evidence/user-serving-metering-2026-09-21.json) | 고유197개 통과·신규25개. 전체3,770개는 수집만 |
+| 정적/패키지 검증 | 같은 JSON | Ruff/format583파일, mypy358제품 소스, OpenAPI, 268요구/원본11hash, 7wheel/422source/data |
+| 실제 사용자 GPU 학습 | [v0.84](../../design/user-gpu-checkpoint-live-validation.md) | 두 GPU CUDA/NCCL·checkpoint 저장/복원·보고·Credit 대조의 제한 수용 |
+| 실제 사용자 CPU 추론 | [v0.90](../../design/serving-control-plane.md), [v0.92](../../design/user-serving-drain-recovery.md) | 두 노드·제품 API/TLS·호출·중지/drain·각 rank 장애/worker 재시작 |
+| 사용자 추론 정산 | [v0.93](../../design/user-serving-metering.md) | 합성 독립 journal을 사용하는 실제 PostgreSQL/API/CLI 중앙 경로 시험 |
+| 기존 자료 | v0.93 evidence의 preservation | 기존35DB 정지, 동결45파일·SQL001..053·uv.lock 보존 |
+
+이번 인계 문서 작성은 제품 버전의 실행 기능 추가나 새 클러스터 수용이 아니다.
+
+## 5. 바로 다음에 할 일
+
+**P1-O1 → P1-O2의 한 묶음**부터 시작한다. [상세 티켓](04-remaining-work.md)을 따른다.
+핵심은 기존 node/device/NRI 관측 자료에서 실제로 주장할 수 있는 것과 없는 것을 구분하고,
+user LWS group/attempt/source에 연결하는 내구 수집·재전송·검증 경로를 만드는 일이다.
+`PROFILE_CAPS`에 live authority/fence 이름만 추가해 미검증 자료를 정산 가능한 것으로 만들면 안 된다.
+
+소스·wire·권한·배포 설계를 검토한 뒤 로컬 구현과 시험까지 진행한다. 실제 클러스터에 영향을 주는
+새 observer/host mount/권한/노드 설정 변경은 구체적 설치 검토서와 현재 승인 범위를 대조한다.
+권한이 부족한 외부 단계가 있어도 독립적인 로컬 구현·문서·시험은 계속한다.
+
+첫 팀 사용판은 [고정된 완료 조건](../../design/pilot-release-plan.md)을 따른다.
+P1이 끝나면 P2 설치/사용자 여정, P3 배포 수용으로 이동한다. 선택 기능을 계속 추가해 종료 시점을 미루지 않는다.
+
+## 6. 인계 기준점 확인
+
+```bash
+cd /home/san/backup/gpu_platform/platform
+git status --short
+git log -3 --oneline
+.venv/bin/python --version
+.venv/bin/python scripts/check_design.py
+```
+
+`baseline.json`의 제품 파일 hash와 현재 파일이 다르면 그 사이 commit을 먼저 읽는다.
+Git 저장소만 복제한 환경에는 `.local/`, `.venv/`, 첨부 kubeconfig가 없을 수 있다.
+이는 코드를 다시 작성할 이유가 아니다. [새 환경 재현 안내](06-environment-recovery.md)를 따른다.

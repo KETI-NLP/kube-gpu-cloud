@@ -1,0 +1,253 @@
+# 05 — 개발·시험·빌드·증거 기록 실행 안내
+
+[시작점](README.md) · [환경/보존](06-environment-recovery.md).
+아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
+
+## 1. 시험 수준을 구분한다
+
+| 수준 | 무엇을 검사하나 | 무엇을 증명하지 않나 |
+| --- | --- | --- |
+| 순수 계약/수학/컴파일러 | DTO·정수 계산·canonical/hash·결정적 manifest | DB 원자성·실제 배치 |
+| 실제 임시 PostgreSQL | 제약·trigger·lock·원장/회계·rollback·재생성 | Kubernetes/실제 GPU 반환 |
+| in-process HTTP/CLI | 실제 transport/client/CLI·인증·schema | 실제 네트워크 TLS·실제 공급자 |
+| loopback TLS/별도 프로세스 | 인증서/timeout·프로세스 재시작·credential | 클러스터 CNI/멀티노드/GPU |
+| 실제 CPU cluster | 제품 프로세스·CNI/TLS·controller·사용자 프로그램·UID 정리 | GPU 모델/물리 allocation fence |
+| 실제 GPU/독립 관측 | 지원 범위의 계산·원문·사용량/전체 반환·Credit | 무시험 모델/장시간·운영 SLA 전체 |
+
+새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
+`--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
+
+## 2. 시작 점검
+
+```bash
+cd /home/san/backup/gpu_platform/platform
+git status --short
+git log -3 --oneline
+.venv/bin/python --version
+.venv/bin/pytest --version
+```
+
+기존 작업 변경이 있으면 보존하고 누구의 변경인지 확인한다. `git reset --hard`/`git clean -fdx`로 환경을 정리하지 않는다.
+`.venv`가 없으면 [새 환경 안내](06-environment-recovery.md)를 따라 lock 기반 도구를 준비한다.
+
+인계 기준점 drift를 읽기 전용으로 확인할 수 있다. 현재 commit이 제품 기준점 이후라면 mismatch는
+오류가 아니라 검토할 변경 목록이다. manifest 전체를 모델 context에 붙여넣지 않는다.
+
+```bash
+.venv/bin/python - <<'PY'
+import hashlib, json
+from pathlib import Path
+root = Path.cwd()
+data = json.loads((root / 'docs/handoff/sol-development/baseline.json').read_text())
+changed = [name for name, digest in data['tracked_sha256'].items()
+           if not (root / name).is_file()
+           or hashlib.sha256((root / name).read_bytes()).hexdigest() != digest]
+print({'baseline_commit': data['product_commit'], 'changed_count': len(changed)})
+for name in changed[:50]:
+    print(name)
+PY
+```
+
+## 3. 새 PostgreSQL 시험만 사용
+
+`tests/conftest.py`의 session fixture가 `/tmp/gputest-*`에 새 `LocalPostgres`를 만든다.
+각 test는 고유 이름의 DB를 만들고 migration/seed 후 삭제하며 session 종료 시 server도 정지한다.
+현재 이것이 승인된 로컬 검증 경로다. 기존35개 보존 DB를 재사용하지 않는다.
+
+**`python scripts/local_postgres.py`를 습관적으로 실행하지 않는다.** 그 main은 고정 `.local/postgres`를 시작하고
+기존 config를 사용할 수 있다. `LocalPostgres` 클래스를 새 TemporaryDirectory에서 사용하는 fixture와 다르다.
+`gpu-platform-server init`도 실제 config DB를 migrate/seed하므로 기존 보존 config에 사용하지 않는다.
+
+sandbox가 socket/프로세스 실행을 제한하면 그 오류를 테스트 실패와 구분한다.
+승인된 새 `/tmp` fixture 실행 범위로 권한을 요청/조정하며 SQLite로 중앙 DB 시험을 대체하지 않는다.
+기존 DB 삭제·재초기화나 클러스터 설치로 우회하지 않는다.
+
+## 4. v0.93 변경 영역의 기준 회귀
+
+```bash
+mkdir -p .local/handoff-sol-checks
+.venv/bin/pytest -q \
+  tests/test_user_serving_metering.py \
+  tests/test_serving_metering.py \
+  tests/test_user_serving_drain.py \
+  tests/test_user_serving.py \
+  tests/test_user_serving_routes.py \
+  tests/test_user_lws_compiler.py \
+  tests/test_user_lws_runtime.py \
+  > .local/handoff-sol-checks/serving.log 2>&1
+```
+
+**기준점에서 관련 고유197개·신규25개**다.
+이후 추가/삭제되면 실제 수를 다시 센다. 위 숫자에 맞추려고 시험을 빼거나 이름만 늘리지 않는다.
+종료 code와 로그의 passed/failed/error/skip을 확인한다. 로그를 tail만 보고 성공으로 판단하지 않는다.
+
+## 5. 변경 영역별 최소 회귀 지도
+
+아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면
+최종 보고에서는 unique node ID 기준으로 중복을 제거한다.
+
+| 변경 영역 | 우선 시험 | 추가 위험/대조 |
+| --- | --- | --- |
+| allocation/callback/NRI | test_allocation_lifecycle.py, test_callback_inbox.py, test_nri_protocol.py, test_boundary_events.py | fixture capability가 live로 승격되지 않음·Gap·콜백 저장 후 ACK 유실 |
+| node/device 원문 | test_node_observer.py, test_device_observer.py | UID/boot mismatch·private spool·장치 미관측≠0·한정 I/O |
+| 중앙 관측/보존 | test_observation_contract.py, test_observation_ingest.py, test_observation_outbox.py, test_observation_bindings.py, test_observation_review.py, test_observation_archive.py | source 철회·head rollback·보존/GC·회계 불변 |
+| serving 정산 | test_user_serving_metering.py, test_serving_metering.py | 단가·월 경계 관련 credit_math/credit_execution·회계 제약 |
+| user LWS lifecycle | test_user_serving.py, test_user_serving_routes.py, test_user_serving_drain.py, test_user_lws_runtime.py | user_invocations·권한 철회·Create 응답 유실·다른 UID·재시작 |
+| registry/prepare | test_serving_placement_registry.py, test_serving_placement_registry_cli.py, test_user_serving_prepare.py, test_user_serving_placement_resolver.py | 외부 조회 중 갱신/철회·private fallback·승인 deadline |
+| gateway/TLS | test_user_invocations.py, test_serving_gateway_network.py, test_serving_control_network.py | certificate/현재 rank·bounded payload·redirect·서버 token 미전달 |
+| 공통 quota/Credit | test_quota_accounting.py, test_credit_math.py, test_credit_execution.py, test_credit_management.py, test_credit_corrections.py | 동시 승인·6quota/4budget·누락 단가·Unknown·원자 감사 |
+| 사용자 학습 | test_user_training_jobs.py, test_user_training_execution.py, test_user_training_evidence.py, test_user_training_deadlines.py | 양 rank/전체 반환·agent/config binding·자연 완료/취소 |
+| 보고/checkpoint | test_user_training_reporting.py, test_user_checkpoints.py, test_user_checkpoint_guards.py, test_user_checkpoint_sdk.py | SDK 보고≠회계·rank watermark·복원 잔여 시간·불완전 산출물 |
+| OIDC/bootstrap | test_oidc_verifier.py, test_oidc_identity.py, test_oidc_cli.py | current DB 권한·동시 context·JWKS outage·fixture와 운영 분리 |
+| 접근/복구 | test_cluster_sessions.py, test_release_recovery.py, test_recovery_cli.py, test_worker_recovery.py | lease/epoch·UID·현재 권한·restore 뒤 부활 금지 |
+| 경계/API/schema | test_boundaries_protocol.py, test_user_serving_upgrade.py, test_credit_upgrade.py | public schema snapshot·이전 의미 있는 데이터 보존 |
+
+기존 시험이 없는 새 영역은 제안 파일을 만든다. 예를 들어 P1 bridge라면 `test_user_serving_observation_bridge.py`라는
+새 파일 후보를 사용할 수 있지만 현재 존재하는 것으로 명령에 넣지 않는다.
+
+## 6. 의미 있는 실패 시험의 작성법
+
+각 새 경계마다 최소한 아래를 검토한다. implementation 문장을 그대로 assert하는 시험으로 채우지 않는다.
+
+1. 정상 요청이 실제 repository/공용 계산기를 통해 예상 수량과 상태를 만드는가.
+2. 동일 요청 반복/동시 요청이 외부 효과·원장·승인 행을 한 번만 만드는가.
+3. 같은 key의 다른 내용, stale revision, 잘못된 scope/source/UID가 원자적으로 거절되는가.
+4. 외부 조회와 최종 transaction 사이 권한/승인/기한이 바뀌면 실행·노출이 차단되는가.
+5. 외부 효과 전후의 응답 유실·process 재생성에서 의도/실행이 중복되지 않는가.
+6. 일부 rank/다른 generation/Gap/철회가 누락된 반환을 막는가.
+7. 감사/후속 SQL 실패가 구간·Credit·reservation·상태 전체를 rollback하는가.
+8. 실제 상한 초과 사용량을 잘라내지 않고 회계에 반영하면서 Unknown을 유지하는가.
+9. 기존 trial/user 경로와 wire를 서로 바꿔 쓸 수 없는가.
+
+## 7. 정적 검사·API·문서
+
+코드 변경 묶음이 안정화되면 다음을 실행한다. 문서만 바뀐 세션은 문서 링크/해시 검증이면 충분하며
+모든 DB/GPU 회귀를 다시 실행할 필요는 없다.
+
+```bash
+.venv/bin/ruff check packages scripts tests
+.venv/bin/ruff format --check packages scripts tests
+.venv/bin/mypy packages/contracts/src packages/evidence/src packages/server/src packages/agent/src packages/client/src packages/cli/src packages/training-sdk/src
+.venv/bin/python scripts/openapi.py --check
+.venv/bin/python scripts/check_design.py
+```
+
+OpenAPI 변경이 의도된 경우에만 `scripts/openapi.py`로 갱신하고 diff를 검토한다.
+기존 component 이름·error code·public DTO 변화는 호환성 영향으로 취급한다.
+`check_design.py`는 원본11hash·268요구 행·기존 design 링크를 검사한다. 이 인계 하위 폴더의 모든 내부 링크는
+별도로 검사해야 한다. 아래 예는 이 폴더의 link/fence를 검사한다.
+
+```bash
+.venv/bin/python - <<'PY'
+import re
+from pathlib import Path
+base = Path('docs/handoff/sol-development')
+links = 0
+for p in base.glob('*.md'):
+    text = p.read_text()
+    assert len(re.findall(r'^`{3}', text, re.M)) % 2 == 0, p
+    for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', text):
+        if re.match(r'^[a-z]+://', target) or target.startswith('#'):
+            continue
+        assert (p.parent / target.split('#')[0]).exists(), (p, target)
+        links += 1
+print({'documents': len(list(base.glob('*.md'))), 'links': links})
+PY
+```
+
+## 8. wheel·독립 oracle·전체 suite
+
+```bash
+UV_CACHE_DIR=.local/uv-cache .venv/bin/uv build --all-packages --wheel --offline --out-dir .local/wheels-next
+```
+
+현재 home uv cache 접근이 제한될 수 있어 workspace cache를 사용한다.
+의존성 설치/변경 없이 기존 lock/cache에서 빌드하는 명령이다. cache가 없으면 오류를 보존하고
+[환경 재현](06-environment-recovery.md) 절차로 필요한 의존성을 준비한다.
+wheel7개가 만들어졌는지, wheel 안 module/data bytes가 현재 `packages/*/src`와 일치하는지 대조한다.
+기준점은422개지만 새로운 source/data를 추가하면 수가 늘 수 있다.
+
+NRI/protobuf 또는 checkpoint wire를 변경했거나 RC 전체 검증을 할 때는 CI의 명령을 따른다.
+
+```bash
+.venv/bin/python scripts/podresources_proto.py --check
+.venv/bin/python scripts/nri_proto.py --check
+```
+
+Go oracle build는 각 디렉터리의 go.mod/go.sum을 사용한다. 정확한 Go 버전과 build/검증 명령은
+[checks workflow](../../../.github/workflows/checks.yml)에 고정돼 있다. 다른 목적의 system Go나 network 다운로드를
+조용히 추가하지 말고 준비 상태를 확인한다. proto 생성 결과만 비교한 것을 wire 상호운용 통과로 표시하지 않는다.
+
+RC에서 전체 suite를 실행한다.
+
+```bash
+.venv/bin/pytest -q > .local/handoff-sol-checks/full-suite.log 2>&1
+```
+
+실행 결과와 다음 수집 명령을 구분한다.
+
+```bash
+.venv/bin/pytest --collect-only -q > .local/handoff-sol-checks/collected.log 2>&1
+```
+
+관련 시험이 통과한 뒤 코드/실패/미해결 위험이 새로 생기지 않았다면 같은 묶음을 습관적으로 반복하지 않는다.
+규모가 큰 공통 변경/RC에는 전체 회귀가 필요하다. 문서만 보완할 때3,770시험을 재실행하지 않는다.
+
+## 9. 실제 클러스터 검증 절차
+
+우선 [06](06-environment-recovery.md)의 현재 cluster/UID/노드/장치/스토리지와 승인 범위를 대조한다.
+그다음 새 scope와 artifact 경로를 만든다. cluster 검증기는 `--execute`가 필요하며 읽기 전용으로 오인하지 않는다.
+
+기존 CPU composition tool의 flag:
+
+| flag | 의미 |
+| --- | --- |
+| `--kubeconfig` | 사용자가 지정한 테스트 클러스터 파일 |
+| `--directory` | 아직 존재하지 않는 새 scope 결과 디렉터리 |
+| `--stack-record` | 설치된 controller/webhook의 UID와 생성 기록이 있는 승인된 기록 |
+| `--bundle` | 현재 제품 소스로 재생성한 runtime.tar.gz와 같은 stem의 json metadata |
+| `--database-address` | 현재 도구는10.1.92.1만 선택 가능. 다른 환경에 그대로 적용하지 않음 |
+| `--variant` | sum 또는 squares CPU 예제 |
+| `--registry` | placement 등록/철회 경로 사용 |
+| `--lifecycle` | revoke/drain/rank0/rank1 |
+| `--execute` | 실제 생성/실행/정리를 수행 |
+
+`--help`로 현재 interface를 먼저 확인한다. v0.93 이후 소스가 바뀌면 과거 runtime bundle을 사용하지 않는다.
+아래는 **새 CPU 범위 실행 전** current source로 bundle을 만드는 방법이다. GPU 모델/observer 설치를 수행하지 않는다.
+
+```bash
+.venv/bin/python - <<'PY'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from serving_composition_tools import bundle
+p = Path('.local/handoff-sol-checks/runtime.tar.gz')
+result = bundle(p)
+p.with_suffix('.json').write_text(json.dumps(result, indent=2) + '\n')
+PY
+```
+
+실행 전에 도구의 `Composition.run()`과 cleanup·uncertain create 처리를 읽는다.
+중간 실패를 지우고 같은 directory/scope를 재사용하지 않는다. 결과 JSON·stdout/stderr·source hash와
+실패 stage를 보존한 뒤 소유 UID 기준 정리를 확인하고 다음 새 scope로 진행한다.
+
+## 10. 실측 성공과 정리의 증거
+
+- 실제 참여 node/rank/Pod/attempt·bundle/image/model digest.
+- API 결과/원장·Credit/hold·현재 권한과 부정 요청의 상태 code.
+- 외부 부정 NetworkPolicy 시험은 연결 시도·timeout/accepted count 등 관측을 남긴다.
+- API/worker 재시작 횟수·rank fault가 host 신호가 아니라 소유 시험 프로그램에만 적용됐는지 기록한다.
+- 생성한 각 bootstrap 객체 path/UID와 삭제 결과/사후404. controller 자식 객체 수와 bootstrap 수를 혼합하지 않는다.
+- executor 자격 회수 뒤401, 기존 controller4/webhook2 UID/config 보존.
+- raw allocation/fence가 없다면 API404 이후 hold Unknown/Charge 여부를 그대로 기록한다.
+- workstation1 Ready·pressure없음과 디스크 수리·CSI durability 완료를 구분한다.
+
+## 11. 세션 종료 산출물
+
+`docs/evidence/<topic>-<date>.json`에는 baseline commit·scope·test batch/고유 수·실패 원인/미확인·
+artifact/hash·실제 변경/정리·보존·지원 한계·다음 gate를 기록한다. private raw는 `.local/<새 버전>/`에 둔다.
+성공만 모으지 않고 실패한 scope와 수정 전 bundle도 보존한다.
+
+현재 status 상단, 해당 설계·traceability·README의 링크를 업데이트한다.
+후속 단계가 바뀌면 ‘다음은 무엇인지’도 실제 상태에 맞게 갱신한다.
+제품 diff·비밀 유출·`git diff --check`를 확인하고 commit한 뒤 `git status --short`를 기록한다.
