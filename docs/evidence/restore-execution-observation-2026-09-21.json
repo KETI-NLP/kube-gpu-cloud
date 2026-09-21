@@ -1,0 +1,188 @@
+{
+  "version": "0.109",
+  "date": "2026-09-21",
+  "base_commit": "d110d71",
+  "scope": "P3-V2 independent restore execution observer raw journal, contiguous head and deterministic ACK; synthetic local contract validation; partial",
+  "implementation": {
+    "event_contract": "gpu-platform-database-restore-observation-event/v1",
+    "journal_contract": "gpu-platform-database-restore-observation-journal/v1",
+    "ack_contract": "gpu-platform-database-restore-observation-ack/v1",
+    "bundle_contract": "gpu-platform-database-restore-observation-bundle/v1",
+    "event_count": 4,
+    "event_kinds": [
+      "CommandObserved",
+      "DumpReadObserved",
+      "RestoreExited",
+      "TargetObserved"
+    ],
+    "signature_algorithm": "Ed25519 domain separated",
+    "restore_operator_observer_authorities_distinct": true,
+    "raw_event_bytes_preserved": true,
+    "strict_contiguous_sequence_and_hash_chain": true,
+    "current_authority_rechecked": true,
+    "live_database_disposition_rechecked_read_only": true,
+    "deterministic_ack_retransmission": true,
+    "database_restore_execution_independently_observed": true,
+    "evidence_semantics_validated": false,
+    "restore_quarantined": true,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "activation_command_added": false,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "cluster_contact": 0,
+    "database_mutations_by_verifier": 0,
+    "host_or_service_changes": 0,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases": 6,
+    "new_only_final_run": {
+      "passed": 6,
+      "failed": 0,
+      "elapsed_seconds": 28.99,
+      "selection": [
+        "tests/test_restore_execution_observation.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "direct_restore_run": {
+      "passed": 47,
+      "failed": 0,
+      "elapsed_seconds": 141.77,
+      "selection": [
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_restore_disposition.py",
+        "tests/test_restore_execution_observation.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "expanded_related_final_run": {
+      "passed": 115,
+      "failed": 0,
+      "elapsed_seconds": 301.57,
+      "selection": [
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_upgrade.py",
+        "tests/test_credit_upgrade.py",
+        "tests/test_agent_routes_upgrade.py",
+        "tests/test_observation_review_upgrade.py",
+        "tests/test_serving_invocations_upgrade.py",
+        "tests/test_user_serving_upgrade.py",
+        "tests/test_volcano_checkpoint_upgrade.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_restore_disposition.py",
+        "tests/test_restore_execution_observation.py",
+        "tests/test_pilot_deployment.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "intermediate_attempts_not_counted_as_final": [
+      {
+        "passed": 4,
+        "failed": 1,
+        "reason": "the product failed closed as intended, but the test expected a narrower redacted CLI error substring"
+      },
+      {
+        "reason": "a development-time CLI parser indentation syntax error was corrected before final static and test runs"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3953,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "command, dump-read, successful exit and target observation are exact signed events with a contiguous previous-body-SHA chain",
+      "observer authority ID, epoch and public key are distinct from restore-binding and risk-disposition authorities",
+      "raw event, descriptor, signature, sequence gap, chronology or target drift fails closed",
+      "current observer anchor drift and reuse of the restore operator key fail closed",
+      "lost ACK response can be retried to a fresh directory with the same bundle SHA and no new event",
+      "eight concurrent writers have exactly one bundle creation winner",
+      "the restart verifier recomputes v0.108, live database disposition, current authorities, raw journal and output bundle",
+      "the process gate remains denied and CLI output omits paths, DSN values, private evidence and positive semantic acceptance"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 634,
+    "mypy_product_files": 388,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_v093_backup_used": false,
+    "actual_restore_observer_installed_or_run": false,
+    "synthetic_observer_journal_used": true,
+    "actual_external_journals_or_keys_restored": 0,
+    "actual_credential_or_lease_dispositions": 0,
+    "actual_command_or_invocation_replays": 0,
+    "actual_unknown_releases": 0,
+    "actual_restore_process_starts": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "The four observer events and authorities are synthetic fixtures, so independently observed means contract-valid for that journal and not operational semantic acceptance",
+    "No actual v0.93 dump or operational restore observer authority, installation or execution was used",
+    "No external journal, archive or signing key was restored and no current cluster owner UID, epoch or allocation was contacted",
+    "Retained Unknown reservation, Credit hold and execution items remain blockers and are not released by this ACK",
+    "No restore-specific systemd integration, two-stage operator approval or process resume path exists",
+    "P3-V2 remains incomplete and successful observation verification does not authorize process start, credential issuance, dispatch or Unknown release"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0109-final",
+    "count": 7,
+    "matched_source_data_files": 456,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "f6870ecfb1ed526d37c6323c6e1e4f17a13a9c519972681fc5119c99bb88911e",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "In an explicitly approved isolated restore environment, deploy the independent observer around an actual dump restore, restore external journals, archives and key references, and bind them to current cluster owner and allocation state; keep every runtime process gate closed until P2-D1 live installation and two-stage approval evidence exist",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "3b31dab3c3524c9f5302fd914b374ccd2c82c2969caa6da45c5da30ccbcc3137",
+    "packages/server/src/gpu_platform/entrypoints/restore_execution_observation.py": "d07a8129df0d6e542a44b104750594f3cee8eef82c3201755f2a5cd2a31e4e64",
+    "tests/test_restore_disposition.py": "4144b5119daa79ed96450c32ca47a979309c8db1d9017ab823700200f846f95b",
+    "tests/test_restore_execution_observation.py": "d6c8fe7cac3ff5d7a51418b4ad52a5af4f0caac967ff03db640d9792479c7c7c",
+    "docs/design/restore-execution-observation.md": "fa3ed0fe3d17998da9cae0a1e807c6a5a7ac2614f281fcdbb25b33b7436659e1",
+    "docs/design/status.md": "47513053c6943f6d875f1e7966c24870c281a83c1fe5839baf2b656b48feb0dc",
+    "docs/design/traceability.md": "90c76b498e607c22ae7b3425653468fec32a2c620c71f9e482d352b8bed80243",
+    "docs/handoff/sol-development/README.md": "00ef3f3af9da6878a2ecdcb19389ff82f4f6fd449941f554881fdcce31fbdbad",
+    "docs/handoff/sol-development/03-code-map.md": "e4aab0079262c9f375413cd787ccdc73136278393ece83886fe010426b550e78",
+    "docs/handoff/sol-development/04-remaining-work.md": "82ff46fac421b227516b4f69fac43e5fc5648d9971db60800c1d702dd1c2b39a",
+    "docs/handoff/sol-development/05-test-runbook.md": "bc43a6943daf6e5b7656e2c4cfc7c4b6132fb1d7fe01828df030bbdf945b026a"
+  }
+}

@@ -20,7 +20,7 @@
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | current-authority item disposition receipt 로컬 완료(v0.108), 운영/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | 독립 restore 관측 raw/ACK 계약 로컬 완료(v0.109), 운영 observer/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -418,6 +418,14 @@ binding과 item별 disposition을 검증한다. verifier는 서명 주장이 아
 Revoke event/CAS generation, command terminal state, invocation termination receipt/slot과 Unknown 잔존으로 결과를
 재계산한다. 기존 제품 처리 경로로 첫 다섯 범주를 완료해도 Unknown reservation/Credit/execution과 독립 restore 실행
 관측 부재 때문에 process gate는 계속 닫힌다. 실제 운영 dump/log, 외부 journal/archive/key 복원, current cluster와
+systemd/two-stage 승인·재개 후 중복 효과0은 남아 P3-V2 전체 완료가 아니다.
+
+**v0.109 실행 관측 결과:** [독립 restore 실행 관측 계약](../../design/restore-execution-observation.md)은 수행자와
+ID/epoch/key가 모두 다른 current observer가 command, dump read, exit, target 네 사건을 strict sequence·previous SHA·
+Ed25519 signature로 잇고 raw bytes와 contiguous head를 중앙 ACK에 고정한다. v0.108 disposition/live DB와 current
+authority를 재검증하며 ACK 유실 재전송은 같은 bundle SHA를 만든다. 합성 journal 계약의 independently-observed와
+운영 evidence 의미를 구분해 후자는 false이고 모든 process/credential/dispatch/Unknown-release gate는 계속 닫힌다.
+실제 v0.93 dump, 운영 observer 권한·설치, 외부 journal/archive/key 복원, current cluster owner UID/epoch/allocation,
 systemd/two-stage 승인·재개 후 중복 효과0은 남아 P3-V2 전체 완료가 아니다.
 
 ### RC: 첫 배포판 종료

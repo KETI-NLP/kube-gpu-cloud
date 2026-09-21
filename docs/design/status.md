@@ -1,3 +1,36 @@
+# v0.109 현재 상태 — 독립 restore 실행 관측·내구 ACK
+
+2026-09-21 KST, 기반 `d110d71`, branch main, schema057. [실행 관측 계약](restore-execution-observation.md) →
+[검증 JSON](../evidence/restore-execution-observation-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-V2 restore 수행자와 분리된 observer의 로컬 계약을 구현했다.** current external anchor의
+`database-restore-observation` authority는 restore binding·risk disposition authority와 ID, epoch, Ed25519 public
+key가 각각 달라야 한다. `CommandObserved → DumpReadObserved → RestoreExited → TargetObserved` 네 사건은
+source/epoch, exact restore·target reference, strict sequence, previous body SHA와 domain-separated signature로 연결된다.
+owner-private raw journal과 event 원문을 그대로 불변 bundle에 복사하고 중앙 ACK는 contiguous head와 모든 raw SHA를
+고정한다. ACK 응답 유실 뒤 같은 원문 재전송은 같은 bundle SHA를 만들며 동시 writer는 하나만 성공한다.
+
+verifier는 v0.108 disposition과 live DB, current authority, raw journal, 출력 bundle을 모두 다시 계산한다. signature,
+sequence/gap, raw/head, target, 시간 순서, current observer anchor, 수행 key 재사용이 바뀌면 fail closed한다. 합성 journal
+계약을 만족한 범위의 `database_restore_execution_independently_observed=true`와 운영 evidence 의미 검증은 구분하며,
+`evidence_semantics_validated=false`다. process/credential/dispatch/Unknown-release gate와 activation command는 없다.
+
+신규 **6개가 6/6**, v0.104~109 직접 **47개가 47/47** 통과했다. 확대 관련·전체 수집·정적/wheel/보존의 최종 값은
+검증 JSON을 따른다. raw/signature/gap, authority drift·key 재사용, ACK 재전송, 8동시 writer1회, 재시작 verifier,
+CLI 비밀 비노출을 포함한다. 시험은 새 `/tmp` PostgreSQL과 합성 raw journal만 사용했고 SQL001..057과 `uv.lock`은
+변경하지 않았다.
+
+**이는 실제 restore 실행 관측 또는 P3-V2 전체 수용이 아니다.** observer와 네 사건, dump/DB graph·외부 anchor는
+합성 fixture이고 실제 v0.93 dump·운영 observer 설치/권한·외부 journal/archive/key 복원, current cluster owner
+UID/epoch/allocation, systemd 격리·두 단계 승인, process 재개 후 중복 dispatch0는 미실행이다. 기존 보존 DB, cluster,
+GPU, host, service는 변경하지 않았다. 다음 P3-V2 티켓은 승인된 격리 환경에서 실제 독립 observer와 외부 artifact,
+current cluster 상태를 결합해 의미를 수용하는 단계다. 승인 전에는 이 ACK로 process gate를 열지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.108 현재 상태 — current-authority 복원 disposition receipt
 
 2026-09-21 KST, 기반 `0501ece`, branch main, schema057. [disposition 계약](restore-disposition.md) →

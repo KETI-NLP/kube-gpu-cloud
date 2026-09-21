@@ -250,6 +250,48 @@ verify/gate는 같은 입력에 `--directory`와 기록한 `--bundle-sha256`을 
 실패해야 정상이다. Unknown을 timeout·SQL로 해제하거나 signed claim을 DB 상태 대신 사용하지 않는다. 직접 회귀는
 `tests/test_restore_disposition.py`이고 실제 제품 처리 경로와 Unknown 잔존을 함께 확인한다.
 
+v0.109은 v0.108 bundle과 live DB를 다시 검증하고, 별도 current observer가 만든 owner-private `journal.json`과
+네 canonical signed event 원문을 받는다. observer authority ID/epoch/public key는 restore/disposition 수행자와 각각
+달라야 한다. private key나 raw 원문을 CLI 인자로 전달하거나 출력하지 않는다.
+
+```bash
+gpu-platform-deploy restore-execution-observation-bundle \
+  --quarantine-directory /absolute/private/restore-bundle \
+  --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --reconciliation-directory /absolute/private/reconciliation-bundle \
+  --reconciliation-sha256 RECORDED_RECONCILIATION_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --inventory /absolute/private/disposition-inventory.json \
+  --inventory-sha256 RECORDED_INVENTORY_SHA256 \
+  --restore-binding /absolute/private/restore-binding.json \
+  --risk-disposition /absolute/private/risk-disposition.json \
+  --disposition-directory /absolute/private/disposition-bundle \
+  --disposition-sha256 RECORDED_DISPOSITION_SHA256 \
+  --observation-directory /absolute/private/observer-journal \
+  --observation-sha256 RECORDED_JOURNAL_SHA256 \
+  --output /new/private/observation-bundle
+gpu-platform-deploy verify-restore-execution-observation-bundle \
+  --quarantine-directory /absolute/private/restore-bundle \
+  --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --reconciliation-directory /absolute/private/reconciliation-bundle \
+  --reconciliation-sha256 RECORDED_RECONCILIATION_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --inventory /absolute/private/disposition-inventory.json \
+  --inventory-sha256 RECORDED_INVENTORY_SHA256 \
+  --restore-binding /absolute/private/restore-binding.json \
+  --risk-disposition /absolute/private/risk-disposition.json \
+  --disposition-directory /absolute/private/disposition-bundle \
+  --disposition-sha256 RECORDED_DISPOSITION_SHA256 \
+  --observation-directory /absolute/private/observer-journal \
+  --observation-sha256 RECORDED_JOURNAL_SHA256 \
+  --directory /new/private/observation-bundle \
+  --bundle-sha256 RECORDED_OBSERVATION_SHA256
+```
+
+process gate 명령은 같은 검증 인자와 `--process`를 받고 성공한 verifier 뒤에도 실패해야 정상이다. 합성 fixture의
+`database_restore_execution_independently_observed=true`를 실제 운영 의미 수용으로 승격하지 않는다. 직접 회귀는
+`tests/test_restore_execution_observation.py`이며 raw/signature/gap, authority drift/key 재사용, ACK 재전송·경합을 포함한다.
+
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash

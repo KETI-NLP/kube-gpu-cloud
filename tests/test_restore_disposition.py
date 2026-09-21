@@ -75,7 +75,7 @@ def _authority(tmp_path, current, current_value, anchor_name, purpose):
     return key, value
 
 
-def setup(h, tmp_path, registered, obs, managed):
+def setup(h, tmp_path, registered, obs, managed, *, shared_observer=False):
     populate(h, registered, obs, managed)
     credential = private(tmp_path / "database.dsn", h.dsn)
     snapshot = tmp_path / "database-snapshot.json"
@@ -95,6 +95,20 @@ def setup(h, tmp_path, registered, obs, managed):
         "access_credential_epoch",
         "risk-disposition",
     )
+    observation_key, observation_authority = _authority(
+        tmp_path / "external",
+        current,
+        current_value,
+        "runtime_inventory_head",
+        "database-restore-observation",
+    )
+    if shared_observer:
+        observation_key = binding_key
+        observation_authority["public_key"] = binding_authority["public_key"]
+        anchor = current_value["anchors"]["runtime_inventory_head"]
+        evidence = _write_json(Path(anchor["evidence_file"]), observation_authority)
+        anchor["evidence_sha256"] = hashlib.sha256(evidence.read_bytes()).hexdigest()
+        _write_json(current, current_value)
     quarantine_directory = tmp_path / "quarantine"
     quarantine = restore_quarantine_bundle(backup, current, quarantine_directory)
     reconciliation_directory = tmp_path / "reconciliation"
@@ -125,6 +139,8 @@ def setup(h, tmp_path, registered, obs, managed):
         "binding_authority": binding_authority,
         "disposition_key": disposition_key,
         "disposition_authority": disposition_authority,
+        "observation_key": observation_key,
+        "observation_authority": observation_authority,
     }
 
 

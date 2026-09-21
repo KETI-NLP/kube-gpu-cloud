@@ -861,3 +861,14 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-14·15·16, UR-02 | 기존 제품 처리 경로만 사용하고 Unknown reservation/Credit hold/execution을 유지; process/issuance/dispatch/release gate는 항상 false | 독립 allocation/accounting/runtime 증거에 따른 운영 Unknown 처분 |
 
 이는 새 `/tmp` PostgreSQL과 합성 외부 authority/artifact의 로컬 검증이다. 원본268행이나 P3-V2 전체 완료를 뜻하지 않는다.
+
+## v0.109 독립 restore 실행 관측·ACK
+
+| 요구·티켓 | 구현·검증 | 남은 수용 |
+| --- | --- | --- |
+| NFR-01, P3-V2 | [실행 관측 계약](restore-execution-observation.md), 분리된 current observer의 command/read/exit/target raw chain과 contiguous ACK | 실제 v0.93 dump의 운영 observer 설치·권한·의미 수용 |
+| FR-02·03·26, AT-04·08 | disposition/live DB/current authority 재검증, strict sequence·previous SHA·Ed25519 signature·target/time 대조 | 외부 journal/archive/key 복원과 current cluster owner UID/epoch/allocation |
+| FR-14·15·16, UR-02 | 결정적 ACK 재전송·경합/재시작 검증; process/credential/dispatch/Unknown-release gate는 항상 false | systemd 격리·두 단계 승인·재개 후 중복 dispatch0와 운영 Unknown 처분 |
+
+이는 새 `/tmp` PostgreSQL과 합성 observer journal의 계약 검증이다. `independently_observed=true`는 그 journal의
+독립 신원·chain 검증 결과이며 `evidence_semantics_validated=false`라서 실제 restore나 P3-V2 전체 완료를 뜻하지 않는다.
