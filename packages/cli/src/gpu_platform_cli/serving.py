@@ -7,6 +7,7 @@ import typer
 
 from gpu_platform_cli.serving_backends import register_backend_cli
 from gpu_platform_cli.serving_metering import register_metering_cli
+from gpu_platform_cli.serving_placements import register_placement_cli
 
 
 def register_serving_cli(app, connection, emit):
@@ -14,6 +15,7 @@ def register_serving_cli(app, connection, emit):
     app.add_typer(serving, name="serving")
     register_metering_cli(serving, connection, emit)
     register_backend_cli(serving, connection, emit)
+    register_placement_cli(serving, connection, emit)
 
     @serving.command("complete")
     def complete(ctx: typer.Context, deployment_id: str, spec: Path, key: str = typer.Option(...)):

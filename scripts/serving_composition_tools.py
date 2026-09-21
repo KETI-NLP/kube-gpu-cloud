@@ -43,6 +43,7 @@ ctx=ssl.create_default_context(cadata=v['ca'])
 raw=socket.create_connection((v['ip'],v['port']),timeout=10)
 conn=http.client.HTTPConnection(v['ip'],v['port'],timeout=40)
 conn.sock=ctx.wrap_socket(raw,server_hostname=v['name'])
+conn.sock.settimeout(40)
 body=json.dumps(v['body']).encode() if v.get('body') is not None else None
 headers={'Content-Type':'application/json',**v.get('headers',{})}
 conn.request(v['method'],v['path'],body=body,headers=headers)

@@ -9,7 +9,7 @@ from gpu_platform_contracts.serving_placements import ServingPlacementProfile
 
 from gpu_platform.adapters.lws_runtime import LwsHTTPS
 from gpu_platform.adapters.object_provider import private_read
-from gpu_platform.adapters.user_lws_runtime import UserLwsRuntime
+from gpu_platform.adapters.user_lws_runtime import UserLwsRuntime, digest
 from gpu_platform.domain.models import Problem
 
 
@@ -69,6 +69,51 @@ class UserServingCatalog:
             raise Problem("UserServingPlacementUnavailable", 503, "승인된 실행 위치가 없습니다.")
         return resolve_placement(self.transports, profile, deployment, draft, policy)
 
+    def placement_stamp(self, profile):
+        cluster = str(profile["runtime"]["cluster_uid"])
+        api = self.transports.get(cluster)
+        if api is None:
+            raise Problem(
+                "UserServingCatalogUnavailable", 503, "고정 cluster transport가 없습니다."
+            )
+        gateway = profile.get("gateway")
+        if gateway and gateway["contract"] == "user-serving-control-gateway-binding-v1":
+            if gateway != self.control_binding:
+                raise Problem(
+                    "UserServingPlacementCatalogChanged",
+                    409,
+                    "로컬 control gateway 승인이 다릅니다.",
+                )
+        try:
+            descriptor = {
+                "cluster_uid": cluster,
+                "server": str(api.http.base_url),
+                "ca_sha256": api.ca_sha256,
+                "control_binding": self.control_binding,
+            }
+        except AttributeError:
+            raise Problem(
+                "UserServingCatalogUnavailable", 503, "transport 신원 descriptor가 없습니다."
+            ) from None
+        return digest(descriptor)
+
+    def registered_placement(self, record, deployment, draft, policy):
+        from gpu_platform.adapters.user_serving_placement import resolve_placement
+
+        profile = record["profile"]
+        if self.placement_stamp(profile) != record["catalog_sha256"]:
+            raise Problem(
+                "UserServingPlacementCatalogChanged", 409, "승인한 transport catalog와 다릅니다."
+            )
+        result = resolve_placement(self.transports, profile, deployment, draft, policy)
+        if self.placement_stamp(profile) != record["catalog_sha256"]:
+            raise Problem(
+                "UserServingPlacementCatalogChanged",
+                409,
+                "조회 중 transport catalog가 변경되었습니다.",
+            )
+        return result
+
     def resolve(self, route, group):
         r = serving_route(route)
         api = self.transports.get(group["binding"]["cluster_uid"])
@@ -95,6 +140,21 @@ class UserServingCatalog:
             graph = UserLeaderWitness(self.transports[group["binding"]["cluster_uid"]])
 
             def prove(current):
+                if self.uow is not None:
+                    with self.uow() as u:
+                        placement = u.serving_placements.active_for_group(
+                            current, u.credit_management.now()
+                        )
+                        if (
+                            placement
+                            and self.placement_stamp(placement["profile"])
+                            != placement["catalog_sha256"]
+                        ):
+                            raise Problem(
+                                "UserServingPlacementCatalogChanged",
+                                409,
+                                "호출할 transport 승인이 변경되었습니다.",
+                            )
                 if "user_gateway" in current["binding"]:
                     if self.uow is None:
                         raise ValueError("gateway requires a current registered route reader")
@@ -143,6 +203,17 @@ class RegisteredUserLwsRuntime:
             if route is None:
                 raise Problem("UserServingRouteInactive", 409, "등록된 실행 경로가 필요합니다.")
             if launch:
+                placement = u.serving_placements.active_for_group(group, u.credit_management.now())
+                if (
+                    placement
+                    and self.catalog.placement_stamp(placement["profile"])
+                    != placement["catalog_sha256"]
+                ):
+                    raise Problem(
+                        "UserServingPlacementCatalogChanged",
+                        409,
+                        "실행 승인 transport가 변경되었습니다.",
+                    )
                 u.user_serving_routes.active(route, u.credit_management.now())
                 started = u.user_serving_routes.started(group["id"])
                 if started is None or started["route_id"] != route["id"]:

@@ -1,3 +1,27 @@
+# v0.91 현재 상태 — 내구 placement 승인 registry·철회·API/CLI
+
+2026-09-21 KST, 기반 `63070fc`, branch main. [설계·운영 순서·후속 티켓](serving-placement-registry.md) → [검증 JSON](../evidence/serving-placement-registry-2026-09-21.json) → [실제 CPU 시험 범위](serving-placement-registry-live-review.md)를 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**운영자가 placement 프로필을 API/Python/CLI로 등록·교체·조회·철회할 수 있다.** schema052의 불변 세대 이력과 group 연결, generation CAS·현재 상태 replay, 승인자 revision·기한·tenant 범위·local transport hash를 검증한다. 새 등록은 Draft/Reserved에서만 가능하며 준비 이후 승인을 갱신하여 실행 기한을 연장할 수 없다. `active`는 현재 DB 승인 유효성이고 runtime 준비 완료 판정이 아니다.
+
+prepare의 외부 조회 뒤 현재 승인/권한/기한/명세/정책을 다시 검사하고 기존 hold 교체·새 quota/Credit 예약·group provenance·audit를 함께 commit한다. 등록된 UUID는 철회·만료 뒤 기존 private profile로 fallback하지 않는다. 실행 경로 등록도 외부 조회 뒤 승인 기한을 다시 확인한다. 철회는 현재 중지 경로와 원자 연결되며 worker 재시작 후 승인 만료/권한 철회를 재검사한다. 진행 중 응답은 Withheld로 숨기고 같은 요청을 다시 보내지 않는다.
+
+**실제 workstation1·spark-6bd6의 CPU 두 rank에서 제품 API·worker·TLS gateway 여정을 수용했다.** 독립 sum/squares 결과20/60, invocation journal1건/replay, 부정 frontend TCP timeout4회·연결0, placement generation1 등록→generation2 철회·과거 publish의 현재 Revoked 재생을 확인했다. placement 등록/prepare는 API 재시작이 없다. engine backend는 여전히 private 파일이므로 이후 한 번 재시작한다(총 starts2). sum은 마지막 경로 승인 재검사 보완 직전 bundle이고 squares 재시험은 최종 bundle이다. 보완한 경합은 새 DB 회귀 시험으로 별도 검증하며 각 bundle hash를 기록했다.
+
+초기 squares 시험에서는 양 rank가60을 계산했지만 frontend 응답 수신이 시간 초과됐다. 시험 frontend가 직접 주입한 TLS socket에 연결 제한10초가 남아 있었음을 확인했다. 의도한 응답 대기40초를 해당 socket에 명시하고 회귀 시험을 추가했다. 실패 scope와 로그를 보존·정리한 뒤 새 scope에서 수용했다. 이 관측만으로 서버 지연의 전체 원인이나 SLA를 확정하지 않는다.
+
+철회 후 LWS API404와 새 invoke409를 확인한다. 미전송 이전 hold는 Released, 전송된135,000μC hold는 Unknown, Charge0을 유지한다. **graceful drain·독립 물리 반환·Credit 정산이나 GPU 모델 수용을 완료한 것은 아니다.** 임시 DB 네트워크 TLS는 시험용 SSLRequest TLS 종단→private Unix/SCRAM 구성이고 운영 DB/TLS/HA 수용과 구별한다. 이번 실제 caller는 HTTP client이며 CLI는 별도 loopback 실제 API 시험이다.
+
+관련 고유 **134시험 통과**(신규33개), 전체3,724개는 수집만 했다. Ruff/format577파일·mypy354제품/2harness·OpenAPI/268요구/원본11hash·7wheel/417source/data를 확인했다. schema049/050/051에서052 업그레이드·반복 migration과 기존 seeded draft/OIDC/billing 보존을 시험했다. 전체 실행 그래프가 채워진 운영 DB upgrade를 수용한 것은 아니다. 초기 Withheld replay의 잘못된 시험 기대값을 수정했으며 실패 원인과 수정 근거를 검증 JSON에 기록했다.
+
+초기 실패1개와 성공2개의3scope bootstrap75개 모두 UID 조건부 정리·사후404, executor3개401, 기존 controller4/webhook2 UID/설정 보존을 확인했다. 세 노드의 Ready·압력 없음을 관측했고 workstation2는 control-plane/etcd·cordoned다. 개발 호스트와 실행 노드를 구분한다. 기존35DB 모두 정지, SQL001..051·uv.lock·동결45파일을 보존했다. GPU/PVC/host/기존 controller 변경0·기존DB 시작/migrate0·새 persistent DB0이다. workstation1 디스크 수리 완료나 CSI 내구성을 주장하지 않는다. 원시 자료 `.local/workloads-v091/`, wheel `.local/wheels-v091/`를 보존한다.
+
+**다음 구현 묶음은 UW-LWS-3d-drain/3e-recovery**: 새 호출 차단 후 진행 중 요청의 제한된 drain, 양 rank 장애·worker 재시작·지속 dependency drift를 묶어 새 scope에서 검증한다. 이후 **UW-LWS-4-account/gpu** 독립 사용량/전체 반환/fence·Credit 정산과 실제 사용자 GPU 모델 추론을 연결한다. engine profile registry/자동 scope 준비, 운영 SSO·tenant bootstrap/CLI login·배포/backup restore/HA·장기 실행/ETA·선택 UI도 남는다. 일반 운영 gate `serving=false`, draft `execution_enabled=false`, `endpoint=null`을 유지하며 기존35DB는 재개하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.90 현재 상태 — control-plane TLS·실제 제품 API 멀티노드 CPU 수용
 
 2026-09-21 KST, 기반 `e76c6c6`, branch main. [설계·실측 경계·다음 티켓](serving-control-plane.md) → [검증 JSON](../evidence/serving-control-plane-2026-09-21.json) → [시험 범위](serving-composition-live-review.md)를 읽는다. 최종 commit은 `git log -1`로 확인한다.

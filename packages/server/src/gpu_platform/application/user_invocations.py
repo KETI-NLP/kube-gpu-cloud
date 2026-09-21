@@ -20,6 +20,7 @@ from gpu_platform.domain.serving_backends import backend_revision
 
 
 def live_user(u, actor, deployment, group):
+    u.serving_placements.active_for_group(group, u.credit_management.now())
     owner = u.identity.for_admission(actor.tenant_id, deployment["owner_id"])
     u.identity.authorize(owner, deployment["project_id"], "submit")
     workload = u.workloads.get(owner, group["workload_id"])

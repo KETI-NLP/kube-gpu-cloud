@@ -1,5 +1,17 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.91: **[내구 placement 승인 registry·API/Python/CLI](serving-placement-registry.md)를 연결했다.** 승인 세대 CAS·불변 이력·철회·기한/승인자 재검사와 원자 quota/Credit 준비를 지원한다. 프로필 등록 뒤 API 재시작 없이 실행 준비하며 철회는 기존 중지 경로로 이어진다. graceful drain·독립 사용량/전체 반환/GPU 정산과 운영 배포는 남으며 [현재 상태](status.md)를 따른다.
+
+| v0.91 요구 | 구현 | 검증 |
+| --- | --- | --- |
+| API/CLI만으로 승인 위치 운영 | placement publish/list/get/history/revoke, Python client | 실제 loopback API·CLI/Client 여정, operator 권한/엄격한 입력 |
+| tenant 격리·현재 권한·기한 | 승인자 revision/lease·scope·local transport hash | 타 tenant 거절, 준비/경로 조회 중 변경, worker 재시작 |
+| quota/Credit·감사 원자성 | schema052 불변 provenance, 기존 준비/중지 transaction 결합 | audit 실패 rollback·기존 hold 보존·Unknown 유지/Charge0 |
+| 중복 요청과 장애 복구 | generation CAS·현재 replay·철회 tombstone·결과 Withheld | 동시 요청1세대·파일 fallback 차단·호출1회·SQL049/050/051 upgrade |
+| 실제 멀티노드 추론 기반 | Volcano/LWS·TLS 제품 API/worker·registry | bounded CPU 계산·철회·새 scope 정리; GPU/독립 회계는 미수용 |
+
+아래는 이전 단계 기록이다.
+
 v0.89: **[운영 placement resolver·prepare API/Python/CLI](user-serving-placement.md)를 연결했다.** 현재 참조·권한/정책·CAS와 원자 quota/Credit 교체, 중복 요청·조회 중 철회 및 합성 cluster/engine을 사용한 제품 API 전체 흐름을 검증한다. 실제 클러스터 control/data-plane 배포·GPU/독립 반환 정산은 남으며 [현재 상태](status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

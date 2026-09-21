@@ -59,6 +59,8 @@ class ServingGroupService:
         user_runtime=None,
         user_gateway=None,
         operator_profile=None,
+        placement_record=None,
+        placement_catalog=None,
     ):
         with self.uow() as u:
             if operator_profile is not None:
@@ -80,6 +82,29 @@ class ServingGroupService:
                 cached = u.operations.replay(actor, row["project_id"], action, key, digest)
                 if cached is not None:
                     return replay_view(row, cached)
+                latest = u.serving_placements.latest(
+                    actor.tenant_id, deployment_id, operator_profile
+                )
+                if (latest["id"] if latest else None) != (
+                    placement_record["id"] if placement_record else None
+                ):
+                    raise Problem(
+                        "UserServingPlacementChanged",
+                        409,
+                        "조회 중 실행 위치 승인 세대가 변경되었습니다.",
+                    )
+                if latest:
+                    u.serving_placements.active(latest, u.credit_management.now())
+                    if (
+                        placement_catalog is None
+                        or placement_catalog.placement_stamp(latest["profile"])
+                        != latest["catalog_sha256"]
+                    ):
+                        raise Problem(
+                            "UserServingPlacementCatalogChanged",
+                            409,
+                            "준비할 transport가 변경되었습니다.",
+                        )
             else:
                 actor = ServingDeployments.actor(u, credential)
             row = u.serving.get(actor, deployment_id)
@@ -157,6 +182,8 @@ class ServingGroupService:
             workload = u.workloads.get(owner, wid, lock=True)
             grant = reserve_resources(u, owner, workload, row["max_allocated_seconds"] * 1000)
             group = u.serving_groups.create(row, workload, bound, grant, execution=execution)
+            if placement_record:
+                u.serving_placements.bind(group, placement_record)
             response = public(
                 {"group_id": group["id"], "deployment": draft_view(u.serving.get(actor, row["id"]))}
             )
@@ -172,6 +199,12 @@ class ServingGroupService:
                     **(
                         {
                             "placement_profile_id": str(operator_profile),
+                            "placement_record_id": str(placement_record["id"])
+                            if placement_record
+                            else None,
+                            "placement_generation": placement_record["generation"]
+                            if placement_record
+                            else None,
                             "placement_sha256": Service.digest(
                                 {
                                     "binding": bound,

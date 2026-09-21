@@ -89,6 +89,8 @@ class UserServingRouteService:
             raise Problem(
                 "UserServingCatalogUnavailable", 503, "명시적인 운영 실행 catalog가 필요합니다."
             )
+        with self.uow() as u:
+            u.serving_placements.active_for_group(g, u.credit_management.now())
         runtime = self.catalog.resolve(route, g)
         runtime.check(g)
         with self.uow() as u:
@@ -117,6 +119,7 @@ class UserServingRouteService:
                 raise Problem(
                     "PermissionRevoked", 403, "사용자 명세의 현재 권한/정책이 변경되었습니다."
                 )
+            u.serving_placements.active_for_group(current, u.credit_management.now())
             if previous and previous["revoked_at"] is None:
                 u.user_serving_routes.revoke(previous)
             row = u.user_serving_routes.register(
@@ -140,6 +143,7 @@ class UserServingRouteService:
         digest = Service.digest({"revision": revision})
         with self.uow() as u:
             actor, d, g = self.access(u, credential, deployment_id)
+            u.serving_placements.active_for_group(g, u.credit_management.now())
             owner = u.identity.for_admission(actor.tenant_id, d["owner_id"])
             u.identity.authorize(owner, d["project_id"], "submit")
             if user_intent_revoked(u, owner, d, g["binding"]["user_runtime"]):
@@ -216,9 +220,11 @@ class RegisteredUserServingWorker(ServingGroupWorker):
             with self.uow() as u:
                 actor, d, g, w = self.lock(u, candidate)
                 route = u.user_serving_routes.latest(actor.tenant_id, g["id"])
-                if route is not None and w["desired"] == "Run":
+                if w["desired"] == "Run":
                     try:
-                        u.user_serving_routes.active(route, u.credit_management.now())
+                        u.serving_placements.active_for_group(g, u.credit_management.now())
+                        if route is not None:
+                            u.user_serving_routes.active(route, u.credit_management.now())
                     except Problem:
                         stop_group(u, actor, d, "PermissionRevoked")
                 u.commit()

@@ -81,6 +81,7 @@ CAPABILITIES = {
     "serving": False,
     "user_serving_dispatch": "experimental-registered-group-start-v1",
     "user_serving_prepare": "experimental-operator-placement-v1",
+    "user_serving_placement_registry": "experimental-durable-approval-v1",
     "user_serving_invocations": "experimental-registered-json-https-v1",
     "serving_invocations": "experimental-contract-backend-disabled-v1",
     "serving_plan_validation": "experimental-volcano-lws-v1",
@@ -513,8 +514,10 @@ def create_app(
         app, service, run, token, key, completion_backend, completion_catalog
     )
     register_serving_backends(app, service, run, token, key, completion_catalog)
+    from gpu_platform.transport.serving_placements import register_serving_placements
     from gpu_platform.transport.user_serving import register_user_invocations, register_user_serving
 
+    register_serving_placements(app, service, run, token, key, user_serving_catalog)
     register_user_serving(app, service, run, token, key, user_serving_catalog)
     register_user_invocations(app, service, run, token, key, user_serving_catalog)
     register_invocation_recovery(app, service, run, token, key, termination_verifier)

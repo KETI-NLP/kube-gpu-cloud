@@ -32,3 +32,12 @@ class ServingPlacementProfile(Contract):
         if self.gateway and self.gateway.namespace.name == self.runtime.namespace.name:
             raise ValueError("separate gateway namespace required")
         return self
+
+
+class ServingPlacementPublication(Contract):
+    profile: ServingPlacementProfile
+    reason: str = Field(strict=True, min_length=1, max_length=500)
+
+
+class ServingPlacementRevocation(Contract):
+    reason: str = Field(strict=True, min_length=1, max_length=500)

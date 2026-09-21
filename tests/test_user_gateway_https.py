@@ -252,6 +252,7 @@ def test_catalog_requires_live_route_check_for_gateway_calls(engine_tls, monkeyp
     @contextmanager
     def uow():
         yield SimpleNamespace(
+            serving_placements=SimpleNamespace(active_for_group=lambda *args: None),
             user_serving_routes=SimpleNamespace(
                 latest=lambda *args: {"route": "registered"},
                 active=lambda *args: checks.append("active"),
@@ -304,7 +305,10 @@ def test_catalog_witness_uses_db_read_start_and_preserves_staleness(
     def uow():
         state["transaction"] = True
         try:
-            yield SimpleNamespace(credit_management=SimpleNamespace(now=lambda: state["now"]))
+            yield SimpleNamespace(
+                credit_management=SimpleNamespace(now=lambda: state["now"]),
+                serving_placements=SimpleNamespace(active_for_group=lambda *args: None),
+            )
         finally:
             state["transaction"] = False
 

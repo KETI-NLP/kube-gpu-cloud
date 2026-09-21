@@ -45,9 +45,16 @@ class UserServingPrepareService:
             owner = u.identity.for_admission(actor.tenant_id, row["owner_id"])
             u.identity.authorize(owner, row["project_id"], "submit")
             draft, policy = current_intent(u, owner, row)
+            registered = u.serving_placements.latest(actor.tenant_id, deployment_id, profile_id)
+            if registered:
+                u.serving_placements.active(registered, u.credit_management.now())
         if self.catalog is None:
             raise Problem("UserServingCatalogUnavailable", 503, "운영 실행 catalog가 필요합니다.")
-        bound, runtime, gateway = self.catalog.placement(profile_id, row, draft, policy)
+        bound, runtime, gateway = (
+            self.catalog.registered_placement(registered, row, draft, policy)
+            if registered
+            else self.catalog.placement(profile_id, row, draft, policy)
+        )
         # Reauthenticate administrator and owner, CAS, policy validation and quota/Credit
         # replacement all happen again in the same transaction that stores the group.
         try:
@@ -60,6 +67,8 @@ class UserServingPrepareService:
                 user_runtime=runtime,
                 user_gateway=gateway,
                 operator_profile=profile_id,
+                placement_record=registered,
+                placement_catalog=self.catalog,
             )
         except (DraftError, ValidationError):
             raise Problem(

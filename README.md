@@ -1,5 +1,9 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.91: **[내구 placement 승인 registry·API/Python/CLI](docs/design/serving-placement-registry.md)를 연결했다.** 승인 세대 CAS·불변 이력·철회·기한/승인자 재검사와 원자 quota/Credit 준비를 지원한다. 프로필 등록 뒤 API 재시작 없이 실행 준비하며 철회는 기존 중지 경로로 이어진다. graceful drain·독립 사용량/전체 반환/GPU 정산과 운영 배포는 남으며 [현재 상태](docs/design/status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.90: **[control-plane TLS와 실제 제품 API·worker·멀티노드 CPU 흐름](docs/design/serving-control-plane.md)을 연결했다.** 별도 두 scope에서 사용자 프로그램 결과20/60, 단일 invocation/replay·frontend 차단·중단 후 Unknown Credit 보류를 확인했다. 운영 OIDC/DB·registry/drain·독립 반환/GPU 정산은 남으며 [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

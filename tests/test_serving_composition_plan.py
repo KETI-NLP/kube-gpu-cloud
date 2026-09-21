@@ -79,6 +79,61 @@ def test_remote_programs_compile_without_execution():
     )
 
 
+def test_frontend_sets_response_timeout_on_injected_tls_socket(monkeypatch, capsys):
+    import http.client
+    import io
+    import json
+    import socket
+    import ssl
+
+    module()
+    from serving_composition_tools import FRONTEND
+
+    sock = SimpleNamespace(timeout=10)
+    sock.settimeout = lambda seconds: setattr(sock, "timeout", seconds)
+    monkeypatch.setattr(socket, "create_connection", lambda *a, **kw: sock)
+    monkeypatch.setattr(
+        ssl,
+        "create_default_context",
+        lambda **kw: SimpleNamespace(wrap_socket=lambda raw, **kw: raw),
+    )
+
+    class Connection:
+        def __init__(self, *args, **kwargs):
+            self.sock = None
+
+        def request(self, *args, **kwargs):
+            pass
+
+        def getresponse(self):
+            # A manually injected TLS socket keeps its connection timeout unless set explicitly.
+            assert self.sock.timeout == 40
+            return SimpleNamespace(status=200, read=lambda bound: b'{"state":"Succeeded"}')
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(http.client, "HTTPConnection", Connection)
+    monkeypatch.setattr(
+        sys,
+        "stdin",
+        io.StringIO(
+            json.dumps(
+                {
+                    "ip": "127.0.0.1",
+                    "port": 8443,
+                    "name": "test",
+                    "ca": "test",
+                    "method": "GET",
+                    "path": "/api/v1/test",
+                }
+            )
+        ),
+    )
+    exec(compile(FRONTEND, "frontend", "exec"), {})
+    assert json.loads(capsys.readouterr().out)["status"] == 200
+
+
 def test_live_credit_bootstrap_obeys_real_api_preconditions(h):
     import json
 

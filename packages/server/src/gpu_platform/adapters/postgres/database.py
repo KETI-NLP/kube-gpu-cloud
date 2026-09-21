@@ -40,6 +40,7 @@ from gpu_platform.adapters.postgres.serving_backends import ServingBackends
 from gpu_platform.adapters.postgres.serving_groups import ServingGroups
 from gpu_platform.adapters.postgres.serving_invocations import ServingInvocations
 from gpu_platform.adapters.postgres.serving_metering import ServingMetering
+from gpu_platform.adapters.postgres.serving_placements import ServingPlacements
 from gpu_platform.adapters.postgres.user_checkpoints import UserCheckpoints
 from gpu_platform.adapters.postgres.user_serving_routes import UserServingRoutes
 from gpu_platform.adapters.postgres.user_workloads import UserWorkloads
@@ -115,6 +116,7 @@ class PgUnitOfWork:
         self.serving_backends = ServingBackends(self.conn)
         self.serving_groups = ServingGroups(self.conn)
         self.user_serving_routes = UserServingRoutes(self.conn)
+        self.serving_placements = ServingPlacements(self.conn)
         self.serving_invocations = ServingInvocations(self.conn)
         self.invocation_recovery = InvocationRecovery(self.conn)
         self.serving_metering = ServingMetering(self.conn)

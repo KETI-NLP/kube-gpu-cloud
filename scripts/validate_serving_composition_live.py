@@ -896,8 +896,24 @@ class Composition:
             "runtime": self.runtime,
             "gateway": self.gateway_binding,
         }
-        self.catalog["placements"] = [profile]
-        self.restart()
+        if self.args.registry:
+            approval = self.request(
+                "PUT",
+                path + "/placements/" + profile["profile_id"],
+                {"profile": profile, "reason": "CPU durable placement approval"},
+                admin=True,
+                revision=0,
+                key="placement-publish",
+            )
+            self.stage(
+                "placement-published",
+                generation=approval["generation"],
+                profile_id=profile["profile_id"],
+                api_process_starts=self.record["api_process_restarts"],
+            )
+        else:
+            self.catalog["placements"] = [profile]
+            self.restart()
         self.request("POST", path + ":reserve", revision=1, key="reserve")
         prepared = self.request(
             "POST",
@@ -1056,13 +1072,42 @@ print(json.dumps({'connect_timeouts':count,'connected':False}))
             raise ValueError("negative ingress not proven")
         self.stage("frontend-denied", **denied)
         dep = self.request("GET", "serving-deployments/" + row["id"])
-        self.request(
-            "POST",
-            "serving-deployments/" + row["id"] + ":stop",
-            {"reason": "CPU composition completed"},
-            revision=dep["revision"],
-            key="stop",
-        )
+        if self.args.registry:
+            revoked = self.request(
+                "POST",
+                path + "/placements/" + profile["profile_id"] + ":revoke",
+                {"reason": "CPU placement withdrawal"},
+                admin=True,
+                revision=1,
+                key="placement-revoke",
+            )
+            replay = self.request(
+                "PUT",
+                path + "/placements/" + profile["profile_id"],
+                {"profile": profile, "reason": "CPU durable placement approval"},
+                admin=True,
+                revision=0,
+                key="placement-publish",
+            )
+            if (
+                revoked["state"] != "Revoked"
+                or replay != revoked
+                or self.record["api_process_restarts"] != 2
+            ):
+                raise ValueError("registry revoke/replay/process-start assertion")
+            self.stage(
+                "placement-revoked",
+                generation=revoked["generation"],
+                api_process_starts=self.record["api_process_restarts"],
+            )
+        else:
+            self.request(
+                "POST",
+                "serving-deployments/" + row["id"] + ":stop",
+                {"reason": "CPU composition completed"},
+                revision=dep["revision"],
+                key="stop",
+            )
         wait(lambda: self.group(row["id"]), lambda x: x["state"] == "ApiAbsent", 40)
         rejected = self.request(
             "POST", path + "/invoke", {"payload": {"values": [1]}}, key="after-stop", allow=(409,)
@@ -1238,6 +1283,9 @@ def main():
     p.add_argument("--bundle", type=Path, required=True)
     p.add_argument("--database-address", choices=["10.1.92.1"], required=True)
     p.add_argument("--variant", choices=["sum", "squares"], required=True)
+    p.add_argument(
+        "--registry", action="store_true", help="Publish placement through API; revoke it to stop"
+    )
     p.add_argument("--execute", action="store_true", required=True)
     Composition(p.parse_args()).run()
 

@@ -227,7 +227,7 @@ class Client:
         )
 
     def principals(self, limit=50, after_id=None):
-        params = {"limit": limit}
+        params: dict = {"limit": limit}
         if after_id:
             params["after_id"] = str(after_id)
         return self.request("GET", "/api/v1/principals", params=params)
@@ -244,7 +244,7 @@ class Client:
         )
 
     def memberships(self, project_id, limit=50, after_id=None):
-        params = {"limit": limit}
+        params: dict = {"limit": limit}
         if after_id:
             params["after_id"] = str(after_id)
         return self.request("GET", f"/api/v1/projects/{project_id}/memberships", params=params)
@@ -717,6 +717,62 @@ class Client:
             "POST",
             f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}:prepare",
             json=body,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def user_serving_placements(self, deployment_id, *, after_id=None, limit=50):
+        from uuid import UUID
+
+        params: dict = {"limit": limit}
+        if after_id is not None:
+            params["after_id"] = str(UUID(str(after_id)))
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/placements",
+            params=params,
+        )
+
+    def user_serving_placement(self, deployment_id, profile_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/placements/{UUID(str(profile_id))}",
+        )
+
+    def user_serving_placement_history(
+        self, deployment_id, profile_id, *, after_generation=0, limit=50
+    ):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/placements/{UUID(str(profile_id))}/history",
+            params={"after_generation": after_generation, "limit": limit},
+        )
+
+    def publish_user_serving_placement(self, deployment_id, profile_id, values, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_placements import ServingPlacementPublication
+
+        body = ServingPlacementPublication.model_validate(values).model_dump(mode="json")
+        return self.request(
+            "PUT",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/placements/{UUID(str(profile_id))}",
+            json=body,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def revoke_user_serving_placement(self, deployment_id, profile_id, revision, key, reason):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_placements import ServingPlacementRevocation
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/placements/{UUID(str(profile_id))}:revoke",
+            json=ServingPlacementRevocation(reason=reason).model_dump(mode="json"),
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 

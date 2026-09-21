@@ -2495,6 +2495,49 @@
         "title": "CompletionOutput",
         "type": "object"
       },
+      "ControlTLSPeer": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "format": "ipvanyaddress",
+            "title": "Address",
+            "type": "string"
+          },
+          "ca_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ca Sha256",
+            "type": "string"
+          },
+          "port": {
+            "maximum": 65535.0,
+            "minimum": 1024.0,
+            "title": "Port",
+            "type": "integer"
+          },
+          "server_name": {
+            "anyOf": [
+              {
+                "maxLength": 253,
+                "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+                "type": "string"
+              },
+              {
+                "format": "ipvanyaddress",
+                "type": "string"
+              }
+            ],
+            "title": "Server Name"
+          }
+        },
+        "required": [
+          "address",
+          "port",
+          "server_name",
+          "ca_sha256"
+        ],
+        "title": "ControlTLSPeer",
+        "type": "object"
+      },
       "ControllerPin": {
         "additionalProperties": false,
         "properties": {
@@ -5950,6 +5993,38 @@
           "id"
         ],
         "title": "Mismatch",
+        "type": "object"
+      },
+      "NetworkBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "contract": {
+            "const": "attempt-peers-dns-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "dns_addresses": {
+            "items": {
+              "format": "ipvanyaddress",
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Dns Addresses",
+            "type": "array"
+          },
+          "profile": {
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "title": "Profile",
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile",
+          "contract",
+          "dns_addresses"
+        ],
+        "title": "NetworkBinding",
         "type": "object"
       },
       "NodeBinding": {
@@ -9778,6 +9853,32 @@
         "title": "ScopeView",
         "type": "object"
       },
+      "SecretBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "resource_version": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Resource Version",
+            "type": "string"
+          },
+          "secret_id": {
+            "format": "uuid",
+            "title": "Secret Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "secret_id",
+          "object",
+          "resource_version"
+        ],
+        "title": "SecretBinding",
+        "type": "object"
+      },
       "SecretGrant": {
         "additionalProperties": false,
         "properties": {
@@ -9897,6 +9998,140 @@
           "launch_authority"
         ],
         "title": "ServingBackendView",
+        "type": "object"
+      },
+      "ServingControlGatewayBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "ca_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ca Sha256",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-serving-control-gateway-binding-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "control_plane": {
+            "$ref": "#/components/schemas/ServingControlPlane"
+          },
+          "gateway_id": {
+            "format": "uuid",
+            "title": "Gateway Id",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pod": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pod_spec_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Pod Spec Sha256",
+            "type": "string"
+          },
+          "port": {
+            "maximum": 65535.0,
+            "minimum": 1024.0,
+            "title": "Port",
+            "type": "integer"
+          },
+          "service_account": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "tls_resource_version": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Tls Resource Version",
+            "type": "string"
+          },
+          "tls_secret": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "tls_server_name": {
+            "maxLength": 253,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "title": "Tls Server Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "gateway_id",
+          "namespace",
+          "service_account",
+          "pod",
+          "pod_spec_sha256",
+          "tls_secret",
+          "tls_resource_version",
+          "tls_server_name",
+          "ca_sha256",
+          "port",
+          "control_plane"
+        ],
+        "title": "ServingControlGatewayBinding",
+        "type": "object"
+      },
+      "ServingControlPlane": {
+        "additionalProperties": false,
+        "properties": {
+          "ca_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ca Sha256",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-serving-control-plane-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "database": {
+            "$ref": "#/components/schemas/ControlTLSPeer"
+          },
+          "frontend_address": {
+            "format": "ipvanyaddress",
+            "title": "Frontend Address",
+            "type": "string"
+          },
+          "kubernetes": {
+            "$ref": "#/components/schemas/ControlTLSPeer"
+          },
+          "listen_port": {
+            "maximum": 65535.0,
+            "minimum": 1024.0,
+            "title": "Listen Port",
+            "type": "integer"
+          },
+          "server_name": {
+            "maxLength": 253,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "title": "Server Name",
+            "type": "string"
+          },
+          "tls_resource_version": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Tls Resource Version",
+            "type": "string"
+          },
+          "tls_secret": {
+            "$ref": "#/components/schemas/ObjectRef"
+          }
+        },
+        "required": [
+          "contract",
+          "frontend_address",
+          "listen_port",
+          "server_name",
+          "ca_sha256",
+          "tls_secret",
+          "tls_resource_version",
+          "database",
+          "kubernetes"
+        ],
+        "title": "ServingControlPlane",
         "type": "object"
       },
       "ServingDraftPage": {
@@ -10095,6 +10330,76 @@
           "endpoint"
         ],
         "title": "ServingDraftView",
+        "type": "object"
+      },
+      "ServingGatewayBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "ca_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ca Sha256",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-serving-gateway-binding-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "gateway_id": {
+            "format": "uuid",
+            "title": "Gateway Id",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pod": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pod_spec_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Pod Spec Sha256",
+            "type": "string"
+          },
+          "port": {
+            "maximum": 65535.0,
+            "minimum": 1024.0,
+            "title": "Port",
+            "type": "integer"
+          },
+          "service_account": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "tls_resource_version": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Tls Resource Version",
+            "type": "string"
+          },
+          "tls_secret": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "tls_server_name": {
+            "maxLength": 253,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$",
+            "title": "Tls Server Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "gateway_id",
+          "namespace",
+          "service_account",
+          "pod",
+          "pod_spec_sha256",
+          "tls_secret",
+          "tls_resource_version",
+          "tls_server_name",
+          "ca_sha256",
+          "port"
+        ],
+        "title": "ServingGatewayBinding",
         "type": "object"
       },
       "ServingInvocationDispositionView": {
@@ -10337,6 +10642,123 @@
           }
         },
         "title": "ServingOptions",
+        "type": "object"
+      },
+      "ServingPlacementProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "contract": {
+            "const": "user-serving-placement-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "deployment_id": {
+            "format": "uuid",
+            "title": "Deployment Id",
+            "type": "string"
+          },
+          "gateway": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "user-serving-control-gateway-binding-v1": "#/components/schemas/ServingControlGatewayBinding",
+                    "user-serving-gateway-binding-v1": "#/components/schemas/ServingGatewayBinding"
+                  },
+                  "propertyName": "contract"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ServingGatewayBinding"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServingControlGatewayBinding"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gateway"
+          },
+          "pool_id": {
+            "format": "uuid",
+            "title": "Pool Id",
+            "type": "string"
+          },
+          "profile_id": {
+            "format": "uuid",
+            "title": "Profile Id",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/WorkloadBinding"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "profile_id",
+          "tenant_id",
+          "project_id",
+          "pool_id",
+          "deployment_id",
+          "revision",
+          "runtime"
+        ],
+        "title": "ServingPlacementProfile",
+        "type": "object"
+      },
+      "ServingPlacementPublication": {
+        "additionalProperties": false,
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/ServingPlacementProfile"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile",
+          "reason"
+        ],
+        "title": "ServingPlacementPublication",
+        "type": "object"
+      },
+      "ServingPlacementRevocation": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "ServingPlacementRevocation",
         "type": "object"
       },
       "ServingPlanRequest": {
@@ -12485,6 +12907,194 @@
           "webhooks_sha256"
         ],
         "title": "WebhookPin",
+        "type": "object"
+      },
+      "WorkloadBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "checkpoint_profile": {
+            "anyOf": [
+              {
+                "const": "user-checkpoint-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Profile"
+          },
+          "checkpoint_restore": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Restore"
+          },
+          "cluster_uid": {
+            "format": "uuid",
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-workload-binding-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "deadline": {
+            "format": "date-time",
+            "title": "Deadline",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "gpu_class": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Class"
+          },
+          "gpu_resource": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)+/[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Resource"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "network": {
+            "$ref": "#/components/schemas/NetworkBinding"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/NodeBinding"
+            },
+            "maxItems": 1024,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "policy_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Policy Sha256",
+            "type": "string"
+          },
+          "queue": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "report_profile": {
+            "anyOf": [
+              {
+                "const": "user-training-report-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Profile"
+          },
+          "revision_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Revision Sha256",
+            "type": "string"
+          },
+          "run_as_group": {
+            "default": 65532,
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Run As Group",
+            "type": "integer"
+          },
+          "run_as_user": {
+            "default": 65532,
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Run As User",
+            "type": "integer"
+          },
+          "scope_id": {
+            "format": "uuid",
+            "title": "Scope Id",
+            "type": "string"
+          },
+          "secrets": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SecretBinding"
+            },
+            "maxItems": 64,
+            "title": "Secrets",
+            "type": "array"
+          },
+          "service_account": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "storage": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StorageBinding"
+            },
+            "maxItems": 65536,
+            "title": "Storage",
+            "type": "array"
+          }
+        },
+        "required": [
+          "contract",
+          "revision_sha256",
+          "policy_sha256",
+          "attempt_id",
+          "cluster_uid",
+          "namespace",
+          "scope_id",
+          "service_account",
+          "nodes",
+          "network",
+          "issued_at",
+          "deadline",
+          "expires_at"
+        ],
+        "title": "WorkloadBinding",
         "type": "object"
       },
       "WorkloadPage": {
@@ -24362,6 +24972,451 @@
           }
         },
         "summary": "Invoke"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/placements": {
+      "get": {
+        "operationId": "listing_api_v1_user_serving_deployments__deployment_id__placements_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Listing"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/placements/{profile_id}": {
+      "get": {
+        "operationId": "get_api_v1_user_serving_deployments__deployment_id__placements__profile_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Profile Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get"
+      },
+      "put": {
+        "operationId": "publish_api_v1_user_serving_deployments__deployment_id__placements__profile_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Profile Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingPlacementPublication"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Publish"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/placements/{profile_id}/history": {
+      "get": {
+        "operationId": "history_api_v1_user_serving_deployments__deployment_id__placements__profile_id__history_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Profile Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_generation",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "title": "After Generation",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}/placements/{profile_id}:revoke": {
+      "post": {
+        "operationId": "revoke_api_v1_user_serving_deployments__deployment_id__placements__profile_id__revoke_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "profile_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Profile Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingPlacementRevocation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revoke"
       }
     },
     "/api/v1/user-serving-deployments/{deployment_id}/route": {

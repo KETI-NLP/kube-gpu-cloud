@@ -1,0 +1,1228 @@
+{
+  "version": "0.91",
+  "date": "2026-09-21",
+  "base_commit": "63070fc",
+  "scope": "UW-LWS-2d-placement-registry",
+  "validation": {
+    "related_unique_passed": 134,
+    "new_tests_passed": 33,
+    "batches": [
+      {
+        "log": "baseline-regression.log",
+        "passed": 65
+      },
+      {
+        "log": "registry-route-final.log",
+        "passed": 42,
+        "overlap_with_baseline": 8
+      },
+      {
+        "log": "support-regression.log",
+        "passed": 34
+      },
+      {
+        "log": "frontend-timeout-final.log",
+        "passed": 7,
+        "overlap": 6
+      }
+    ],
+    "full_suite_collected_only": 3724,
+    "full_suite_executed": false,
+    "ruff": "passed",
+    "formatted_files": 577,
+    "mypy_product_files": 354,
+    "mypy_harness_files": 2,
+    "openapi": "current",
+    "requirements": 268,
+    "handoff_hashes": 11,
+    "remote_ci_executed": false
+  },
+  "runs": [
+    {
+      "directory": "live-squares",
+      "passed": false,
+      "failure_type": "RuntimeError",
+      "failure_message": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"/usr/lib/python3.12/http/client.py\", line 1428, in getresponse\n    response.begin()\n  File \"/usr/lib/python3.12/http/client.py\", line 331, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/http/client.py\", line 292, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 707, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1252, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1104, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\ncommand termina",
+      "diagnostic_graph": "matched",
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789964664.7886932,
+          "remote": 1789964665.1583393,
+          "local_after": 1789964665.206058,
+          "offset_lower_seconds": -0.04771876335144043,
+          "offset_upper_seconds": 0.3696460723876953
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "af34c2d5-431e-463b-9b41-1d71e04f04b9"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "2735e52f-319b-4de7-b8b2-e752f49bdcef"
+          },
+          "database_port": 39483
+        },
+        {
+          "name": "placement-published",
+          "generation": 1,
+          "profile_id": "02303f75-885e-4d42-a9d1-d9604e12b161",
+          "api_process_starts": 1
+        },
+        {
+          "name": "prepared",
+          "group_id": "0755c2bf-4c87-4bdc-9af4-7d092df3be79",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "64e3a043-4dae-4b09-af4b-447ed58cf817"
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/76e28651-cbdd-47d8-b757-a37c5abe4981:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/df94e84b-a037-4595-a796-2a847c7eebd7/placements/02303f75-885e-4d42-a9d1-d9604e12b161",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/df94e84b-a037-4595-a796-2a847c7eebd7:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/df94e84b-a037-4595-a796-2a847c7eebd7:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/df94e84b-a037-4595-a796-2a847c7eebd7/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/df94e84b-a037-4595-a796-2a847c7eebd7:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/df94e84b-a037-4595-a796-2a847c7eebd7/backend",
+          "status": 200,
+          "error_code": null
+        }
+      ],
+      "runtime_bundle_sha256": "99d89d1367c840dc11bf357f32b4be21b95a98f5862040d0c4ee207a65b837b5",
+      "api_process_starts": 2,
+      "started_at": "2026-09-21T04:24:11.184810+00:00",
+      "finished_at": "2026-09-21T04:26:48.171441+00:00"
+    },
+    {
+      "directory": "live-squares-retry",
+      "passed": true,
+      "failure_type": null,
+      "failure_message": null,
+      "diagnostic_graph": null,
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789964844.0866964,
+          "remote": 1789964844.4439754,
+          "local_after": 1789964844.4860952,
+          "offset_lower_seconds": -0.042119741439819336,
+          "offset_upper_seconds": 0.35727906227111816
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "dbe1be65-677c-4ebb-82f5-7066bec1a5c0"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "f657f1fd-283a-4634-bb87-ec4e41cf78d2"
+          },
+          "database_port": 53205
+        },
+        {
+          "name": "placement-published",
+          "generation": 1,
+          "profile_id": "0522f10a-a70b-4d28-8da9-2531c0ca0e3f",
+          "api_process_starts": 1
+        },
+        {
+          "name": "prepared",
+          "group_id": "5b84309c-baa9-41e2-9a38-af62449e8aa6",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "286442d8-b3b2-4d97-ae65-d36c5ff0b90f"
+        },
+        {
+          "name": "product-invocation",
+          "result": {
+            "id": "1572f760-255e-4d0c-9365-1f2f016df787",
+            "deployment_id": "ed38a0c9-f179-40ba-bb02-277b3c568ea5",
+            "group_id": "5b84309c-baa9-41e2-9a38-af62449e8aa6",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:29:10.670875+09:00",
+            "created_at": "2026-09-21T13:28:40.670875+09:00",
+            "completed_at": "2026-09-21T13:28:41.766965+09:00",
+            "response": {
+              "rank": 0,
+              "result": 60,
+              "user_lws_probe": "squares"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          },
+          "pods": [
+            {
+              "name": "gp-group-5b84309cbaa941e29a38af62449e8aa6-0",
+              "uid": "01d698e5-9af9-44b0-b662-4c12a6a6f43a",
+              "node": "workstation1"
+            },
+            {
+              "name": "gp-group-5b84309cbaa941e29a38af62449e8aa6-0-1",
+              "uid": "2c676f75-c94d-4699-94cb-853ffa9f3cd3",
+              "node": "spark-6bd6"
+            }
+          ]
+        },
+        {
+          "name": "frontend-denied",
+          "connect_timeouts": 4,
+          "connected": false
+        },
+        {
+          "name": "placement-revoked",
+          "generation": 2,
+          "api_process_starts": 2
+        },
+        {
+          "name": "stopped-unknown-retained",
+          "holds": [
+            {
+              "state": "Released",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "0"
+            },
+            {
+              "state": "Unknown",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "135000"
+            }
+          ],
+          "invocations": [
+            {
+              "state": "Succeeded",
+              "group_id": "5b84309c-baa9-41e2-9a38-af62449e8aa6"
+            }
+          ],
+          "database_unix_sessions": [
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            },
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            }
+          ],
+          "network_tls": [
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "charge_postings": 0,
+          "after_stop": {
+            "error": {
+              "code": "UserServingPlacementInactive",
+              "message": "실행 위치 승인 세대/권한/기한이 변경되었습니다.",
+              "retryable": false,
+              "correlation_id": "b4533ee2-85e4-40a8-b266-96369c51d8c4"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/be30c6ed-9a6b-4432-8f4b-a8200d739a9b:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/placements/0522f10a-a70b-4d28-8da9-2531c0ca0e3f",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/placements/0522f10a-a70b-4d28-8da9-2531c0ca0e3f:revoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/placements/0522f10a-a70b-4d28-8da9-2531c0ca0e3f",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ed38a0c9-f179-40ba-bb02-277b3c568ea5/invoke",
+          "status": 409,
+          "error_code": "UserServingPlacementInactive"
+        }
+      ],
+      "runtime_bundle_sha256": "99d89d1367c840dc11bf357f32b4be21b95a98f5862040d0c4ee207a65b837b5",
+      "api_process_starts": 2,
+      "started_at": "2026-09-21T04:27:08.311005+00:00",
+      "finished_at": "2026-09-21T04:30:20.716229+00:00"
+    },
+    {
+      "directory": "live-sum",
+      "passed": true,
+      "failure_type": null,
+      "failure_message": null,
+      "diagnostic_graph": null,
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789964451.9432778,
+          "remote": 1789964452.3137774,
+          "local_after": 1789964452.412808,
+          "offset_lower_seconds": -0.0990304946899414,
+          "offset_upper_seconds": 0.3704996109008789
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "39fabb82-45c1-47c9-8e17-50da639182a4"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "ef65f304-e810-4a02-a915-3aa20a29ce88"
+          },
+          "database_port": 47225
+        },
+        {
+          "name": "placement-published",
+          "generation": 1,
+          "profile_id": "fe838d4d-a525-4298-8dd4-e385ff55cbaf",
+          "api_process_starts": 1
+        },
+        {
+          "name": "prepared",
+          "group_id": "4b0dfe52-197e-4aec-b4a5-74b7f1411678",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "c922d71e-73d3-404e-8a97-10c3906a9db1"
+        },
+        {
+          "name": "product-invocation",
+          "result": {
+            "id": "6ed15e97-0699-432c-9403-6cecf5fd1867",
+            "deployment_id": "88f60688-14a4-4d98-aaf8-06c325d39aa4",
+            "group_id": "4b0dfe52-197e-4aec-b4a5-74b7f1411678",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:22:35.038873+09:00",
+            "created_at": "2026-09-21T13:22:05.038873+09:00",
+            "completed_at": "2026-09-21T13:22:06.354254+09:00",
+            "response": {
+              "rank": 0,
+              "result": 20,
+              "user_lws_probe": "sum"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          },
+          "pods": [
+            {
+              "name": "gp-group-4b0dfe52197e4aecb4a574b7f1411678-0",
+              "uid": "8282ac49-301e-42e1-b25f-69f91566d2c5",
+              "node": "workstation1"
+            },
+            {
+              "name": "gp-group-4b0dfe52197e4aecb4a574b7f1411678-0-1",
+              "uid": "46513c98-1302-4ebe-b1d8-df0c45fc7a98",
+              "node": "spark-6bd6"
+            }
+          ]
+        },
+        {
+          "name": "frontend-denied",
+          "connect_timeouts": 4,
+          "connected": false
+        },
+        {
+          "name": "placement-revoked",
+          "generation": 2,
+          "api_process_starts": 2
+        },
+        {
+          "name": "stopped-unknown-retained",
+          "holds": [
+            {
+              "state": "Released",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "0"
+            },
+            {
+              "state": "Unknown",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "135000"
+            }
+          ],
+          "invocations": [
+            {
+              "state": "Succeeded",
+              "group_id": "4b0dfe52-197e-4aec-b4a5-74b7f1411678"
+            }
+          ],
+          "database_unix_sessions": [
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            },
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            }
+          ],
+          "network_tls": [
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "charge_postings": 0,
+          "after_stop": {
+            "error": {
+              "code": "UserServingPlacementInactive",
+              "message": "실행 위치 승인 세대/권한/기한이 변경되었습니다.",
+              "retryable": false,
+              "correlation_id": "07e9201b-0890-47dc-87ff-14f9895b9915"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/56fc5696-b9a4-49b0-b640-988cdc6c67d3:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/placements/fe838d4d-a525-4298-8dd4-e385ff55cbaf",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/placements/fe838d4d-a525-4298-8dd4-e385ff55cbaf:revoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/placements/fe838d4d-a525-4298-8dd4-e385ff55cbaf",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/88f60688-14a4-4d98-aaf8-06c325d39aa4/invoke",
+          "status": 409,
+          "error_code": "UserServingPlacementInactive"
+        }
+      ],
+      "runtime_bundle_sha256": "b01816825273d1f8e7700e88fbcdb0d81d9abeca39e3060d812bf5af792b1ddf",
+      "api_process_starts": 2,
+      "started_at": "2026-09-21T04:20:38.910911+00:00",
+      "finished_at": "2026-09-21T04:23:46.414524+00:00"
+    }
+  ],
+  "acceptance": {
+    "gpu_jobs": 0,
+    "new_persistent_databases": 0,
+    "schema": 52,
+    "credit_settled": false,
+    "database_network_tls": "verify-full via test-only PostgreSQL SSLRequest TLS terminator; private Unix SCRAM backend",
+    "placement_publish_requires_process_restart": false,
+    "engine_backend_file_requires_process_restart": true,
+    "sum_bundle_note": "sum preceded final post-I/O route lease recheck; final guard tested with fresh-DB race and final-bundle squares retry live run"
+  },
+  "preservation": {
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "frozen_files": 45,
+    "unchanged_sql": 51,
+    "lock_unchanged": true
+  },
+  "wheels": {
+    "wheels": [
+      {
+        "file": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+        "source_data_files": 56
+      },
+      {
+        "file": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "sha256": "f69d6aa9d3ce86ce5a389d5b9a14d303456df847083a50fbf525c564d31bd1b7",
+        "source_data_files": 14
+      },
+      {
+        "file": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "sha256": "7d516eba452ab6f5e1d4bb25c11681af3159ce7c03958a0b071e7f15dd92f9f2",
+        "source_data_files": 6
+      },
+      {
+        "file": "gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "sha256": "ee3f80c21d495f57c722dcb45ef77a0c653b1ea43648b3196728b85ca3605995",
+        "source_data_files": 22
+      },
+      {
+        "file": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+        "source_data_files": 29
+      },
+      {
+        "file": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "sha256": "248ec64e860055bb7a36e3a823f43bad8c02821b0ac76385bb1ac0240a274129",
+        "source_data_files": 282
+      },
+      {
+        "file": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+        "source_data_files": 8
+      }
+    ],
+    "matched_source_data_files": 417
+  },
+  "raw_sha256": {
+    ".local/workloads-v091/baseline-regression.log": "bd793c7445bf7c24009139d9577abc88407ab7c02f035c69f0d0b958bedef31a",
+    ".local/workloads-v091/build.log": "d42ac4de9151628921052be0075d282a9414a237dd53586e23475f7c47f668c7",
+    ".local/workloads-v091/collect.log": "6f171ddadc8bba1e5ec5cfff9256279505d78187baa86d31ef9de5e770ee05bb",
+    ".local/workloads-v091/design.log": "d5bb683151e6c38e78cfa8f37affa9781e08d143c581339b95c0794cb807b251",
+    ".local/workloads-v091/format-final.log": "fbebec239ab15b3c5b21255c1704ebc5780a6c5063176c18b362b014c1204007",
+    ".local/workloads-v091/format.log": "0956af4401e3d546a8881528df1dfbb6c3c5897bee6facd0b43d3552b066d866",
+    ".local/workloads-v091/frontend-timeout-final.log": "30421408bd46a8dad4b39925910a085ac572f81b509a6a56eb28015f8db5d3b7",
+    ".local/workloads-v091/live-squares/result.json": "1ae354656ad0150d2a36c585ca7b38cac7cb595e411d9a409a7b37fdea3a36c6",
+    ".local/workloads-v091/live-squares-retry/result.json": "b18a03884aecad2e1932adc41df03c0b41d4af3fc1fffa901825a23e4c55965a",
+    ".local/workloads-v091/live-squares-retry.log": "dfca4efdee334843b23f5700634504e1631ff3f1e52c2b1b1117bc3a061183c8",
+    ".local/workloads-v091/live-squares.log": "7b699fd6334a179792a7b9189907648ed03abb298c361e9ae60667d9d04f6f8c",
+    ".local/workloads-v091/live-sum/result.json": "b176c0a778d7b593ea83aa0a9648c3b6592d0360d0f6318a12e9d667f3122c73",
+    ".local/workloads-v091/live-sum.log": "dfca4efdee334843b23f5700634504e1631ff3f1e52c2b1b1117bc3a061183c8",
+    ".local/workloads-v091/mypy-final.log": "50cd1c09118fa0c7f48a12bca40b6b72ef27231be2dc452471a72275e358eb2f",
+    ".local/workloads-v091/mypy-harness.log": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8",
+    ".local/workloads-v091/mypy-initial.log": "6f496918d7b8eb99f816dae6a548bb27b859540b75ca0045289fc82aa6a510e3",
+    ".local/workloads-v091/openapi.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    ".local/workloads-v091/postflight.json": "67da23ef5c2f741adc559e58a0505634a81ab96b4f6681525fd71f56d80687d3",
+    ".local/workloads-v091/preflight.json": "98e258429d026e6b8bdf94c36910512b5e9edf1dafdc541b17b3f1d422a869d4",
+    ".local/workloads-v091/preservation.json": "e1cb15705b365cf5b36e58a3e9664890da3583138c01362a5b6a301ea5a13b80",
+    ".local/workloads-v091/registry-final.log": "20595e69572207db37e10dea42bd95b9ec8b21b59bf8bf8cbd2e81ffaf47571d",
+    ".local/workloads-v091/registry-initial.log": "555ef1b9f731d4066f1d1cee9d27488df8d98c945fb03baae6def3549b32eab6",
+    ".local/workloads-v091/registry-route-final.log": "70bef11f4f0ca112e2fa9f333354843714a9a0ea49554aed53e7bf9297c4d085",
+    ".local/workloads-v091/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    ".local/workloads-v091/ruff-initial.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    ".local/workloads-v091/runtime-final.tar.json": "67f3ac98d3973ffd97b7231ca8002d3eefc0d260ade68702711b31867d6d5561",
+    ".local/workloads-v091/runtime.tar.json": "bda2cbed35a6ef35d1b7129d2429bd26ef643eb9aeae22fbad029b55339fe247",
+    ".local/workloads-v091/support-regression.log": "70dba674cf893b48920b463187e9d61edcf795242850c632b6e500b665432d15",
+    ".local/workloads-v091/wheel-verification.json": "3b881d998ad4bd4655327b009a1277b6bff36f423c139bff80daca7fb429f2dc"
+  },
+  "postflight": {
+    "objects_absent": 75,
+    "runs": 3,
+    "stack": [
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+        "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+        "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+        "field": "webhooks",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+        "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+        "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+        "field": "webhooks",
+        "unchanged": true
+      }
+    ],
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "EtcdIsVoter": "True",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": true
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false
+      }
+    ]
+  },
+  "initial_local_failures": [
+    "Withheld invocation replay test incorrectly expected an exception; corrected to assert current Withheld status, empty response and one upstream call"
+  ],
+  "review_correction": "Added current approval lease check in route commit after external I/O, with a race regression test.",
+  "remaining": [
+    "graceful drain, both-rank failure/restart, continuous drift observer",
+    "independent usage/full return/fence and Credit settlement",
+    "real user multi-node GPU model inference",
+    "durable engine profile registry; automated scope preparation",
+    "production OIDC/DB/TLS/deployment/backup/restore/HA and long-running ETA",
+    "optional web UI"
+  ]
+}
