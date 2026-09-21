@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.101: **[pilot 내구 install root](pilot-install-root.md)를 구현했다.** 검증된 v0.100 bundle의 불변 설치,
+append-only receipt, CAS 활성화/rollback과 중단 복구를 연결했다. active는 service-manager 상태가 아닌 로컬 영수증이다.
+
+| v0.101 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| 내구 설치·재시작 | owner-private exact root, release 원자 rename, SHA event chain | intent/copy 중단 뒤 recover, event/unit 변조 fail closed |
+| 멱등·경합 | canonical operation/request digest, directory lock, expected-current CAS | replay 동일 결과, UUID conflict 거부, 8동시 활성화1회 |
+| rollback·제거 | installed/검증 release만 선택, inactive exact files만 제거 | stale CAS/active remove 거부, delete 중단 복구, user sentinel 보존 |
+| 운영 경계 | status 경로/비밀 비출력, service/data/accounting contact0 | CLI lifecycle; systemd/DB/cluster/원장/Credit 변경0 |
+| 남은 D1 | 실제 account/systemd health/log/backup/live adapter | 로컬 active SHA를 실제 service 활성화로 오표시0 |
+
+아래는 이전 단계 기록이다.
+
 v0.100: **[pilot private-adapter·service bundle](pilot-service-bundle.md)을 구현했다.** process별 private 입력을
 최소화하고 pinned systemd staging bundle의 생성/검증/제한 제거를 연결했다. 실제 host apply와 backup은 미수용이다.
 

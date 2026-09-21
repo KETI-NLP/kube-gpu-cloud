@@ -97,10 +97,28 @@ gpu-platform-deploy verify-service-bundle --directory /new/private/staging/path 
 uninstall이 아니며 변조나 추가 파일이 있으면 거부한다. 생성 unit은 `systemd-analyze verify`까지의 로컬 증거이고
 실제 service install/restart/rollback 증거가 아니다.
 
+v0.101의 내구 install receipt는 검증된 staging bundle을 별도 owner-private root에 설치한다.
+
+```bash
+gpu-platform-deploy init-install-root --root /new/private/install \
+  --directory /private/staging --bundle-sha256 OPERATOR_RECORDED_SHA256
+gpu-platform-deploy install-release --root /private/install \
+  --directory /private/staging --bundle-sha256 OPERATOR_RECORDED_SHA256 --operation-id UUID
+gpu-platform-deploy activate-release --root /private/install \
+  --bundle-sha256 OPERATOR_RECORDED_SHA256 --expected-current none --operation-id UUID
+gpu-platform-deploy install-status --root /private/install
+gpu-platform-deploy recover-install-root --root /private/install
+```
+
+각 mutation은 새 operation UUID를 사용하고 후속 activate/rollback은 현재 SHA를 `--expected-current`에 넣는다.
+active는 local receipt일 뿐 systemd apply/health가 아니다. 복구할 pending install의 source bundle과 rollback 대상이
+참조하는 config/release/executable을 보존한다. `remove-release`는 inactive exact release만 제거하며 user data나
+event history를 삭제하지 않는다.
+
 직접 회귀는 다음과 같다.
 
 ```bash
-.venv/bin/pytest -q tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
+.venv/bin/pytest -q tests/test_pilot_install_store.py tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
 ```
 
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀

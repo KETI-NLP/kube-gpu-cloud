@@ -381,6 +381,33 @@ def main():
     remove = subparsers.add_parser("remove-service-bundle")
     remove.add_argument("--directory", type=Path, required=True)
     remove.add_argument("--bundle-sha256", required=True)
+    initialize = subparsers.add_parser("init-install-root")
+    initialize.add_argument("--root", type=Path, required=True)
+    initialize.add_argument("--directory", type=Path, required=True)
+    initialize.add_argument("--bundle-sha256", required=True)
+    install = subparsers.add_parser("install-release")
+    install.add_argument("--root", type=Path, required=True)
+    install.add_argument("--directory", type=Path, required=True)
+    install.add_argument("--bundle-sha256", required=True)
+    install.add_argument("--operation-id", required=True)
+    activate = subparsers.add_parser("activate-release")
+    activate.add_argument("--root", type=Path, required=True)
+    activate.add_argument("--bundle-sha256", required=True)
+    activate.add_argument("--expected-current", required=True)
+    activate.add_argument("--operation-id", required=True)
+    rollback = subparsers.add_parser("rollback-release")
+    rollback.add_argument("--root", type=Path, required=True)
+    rollback.add_argument("--bundle-sha256", required=True)
+    rollback.add_argument("--expected-current", required=True)
+    rollback.add_argument("--operation-id", required=True)
+    status = subparsers.add_parser("install-status")
+    status.add_argument("--root", type=Path, required=True)
+    recover = subparsers.add_parser("recover-install-root")
+    recover.add_argument("--root", type=Path, required=True)
+    remove_release_parser = subparsers.add_parser("remove-release")
+    remove_release_parser.add_argument("--root", type=Path, required=True)
+    remove_release_parser.add_argument("--bundle-sha256", required=True)
+    remove_release_parser.add_argument("--operation-id", required=True)
     args = parser.parse_args()
     try:
         if args.command == "manifest":
@@ -393,8 +420,42 @@ def main():
             result = service_bundle(args.config, args.bin_dir, args.output, args.service_user)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
-        else:
+        elif args.command == "remove-service-bundle":
             result = remove_service_bundle(args.directory, args.bundle_sha256)
+        else:
+            from gpu_platform.entrypoints.deployment_store import (
+                activate_release,
+                initialize_install_root,
+                install_release,
+                install_status,
+                recover_install_root,
+                remove_release,
+            )
+
+            if args.command == "init-install-root":
+                result = initialize_install_root(args.root, args.directory, args.bundle_sha256)
+            elif args.command == "install-release":
+                result = install_release(
+                    args.root,
+                    args.directory,
+                    args.bundle_sha256,
+                    args.operation_id,
+                )
+            elif args.command in {"activate-release", "rollback-release"}:
+                expected = None if args.expected_current == "none" else args.expected_current
+                result = activate_release(
+                    args.root,
+                    args.bundle_sha256,
+                    expected,
+                    args.operation_id,
+                    rollback=args.command == "rollback-release",
+                )
+            elif args.command == "install-status":
+                result = install_status(args.root)
+            elif args.command == "recover-install-root":
+                result = recover_install_root(args.root)
+            else:
+                result = remove_release(args.root, args.bundle_sha256, args.operation_id)
     except Exception as error:
         parser.error(type(error).__name__ + ": deployment planning failed")
     print(json.dumps(result, sort_keys=True, indent=2))

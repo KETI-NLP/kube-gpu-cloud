@@ -1,0 +1,141 @@
+{
+  "version": "0.101",
+  "date": "2026-09-21",
+  "base_commit": "b95893d",
+  "scope": "P2-D1 durable local install root, release receipt, CAS activation, rollback and recovery; partial",
+  "implementation": {
+    "schema": 57,
+    "new_migrations": 0,
+    "store_contract": "gpu-platform-install-root/v1",
+    "event_contract": "gpu-platform-install-event/v1",
+    "root_layout": [
+      "store.json",
+      "events",
+      "releases"
+    ],
+    "durability": [
+      "owner-private exact root and files",
+      "append-only contiguous SHA-256 event chain",
+      "file and directory fsync",
+      "atomic release-directory rename",
+      "canonical operation UUID and request digest replay/conflict",
+      "directory lock and expected-current compare-and-swap"
+    ],
+    "recovery_points": [
+      "after install intent",
+      "after release copy before completion event",
+      "after removal intent",
+      "after release deletion before completion event"
+    ],
+    "removal_scope": "inactive exact verified release files only; active release, event history and user data retained",
+    "active_meaning": "local deployment-selection receipt only; not systemd activation or health",
+    "service_manager_contact": 0,
+    "database_contact_from_install_store": 0,
+    "cluster_contact": 0,
+    "accounting_or_user_data_mutations": 0
+  },
+  "tests": {
+    "new_cases": 10,
+    "direct_run": {
+      "passed": 10,
+      "failed": 0,
+      "elapsed_seconds": 5.72,
+      "junit": ".local/pilot-install-root-v0101-direct.xml"
+    },
+    "initial_expanded_sandbox_run": {
+      "passed": 33,
+      "failed": 1,
+      "setup_errors": 14,
+      "elapsed_seconds": 10.04,
+      "cause": "sandbox denied creation of the new temporary PostgreSQL Unix socket with Operation not permitted",
+      "interpretation": "environment setup failure; not counted as a passing product run"
+    },
+    "successful_expanded_run": {
+      "passed": 49,
+      "failed": 0,
+      "elapsed_seconds": 55.05,
+      "junit": ".local/pilot-install-root-v0101-related.xml",
+      "selection": [
+        "tests/test_pilot_install_store.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_operating_bootstrap.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "warnings": 2,
+    "total_collected_only": 3881,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "durable install, activate, exact replay, stale CAS rejection and rollback survive a fresh status reconstruction",
+      "eight concurrent activations from one expected current SHA produce exactly one winner",
+      "install intent, partial-copy staging and post-rename failures recover without a second release identity or orphaned staging",
+      "removal intent and post-delete failures recover while active release and user sentinel remain",
+      "event digest and installed unit tamper fail closed",
+      "initialization refuses an existing directory without changing its contents",
+      "CLI init/install/activate/rollback/status/recovery/remove paths do not emit the private source path or test secret"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 613,
+    "mypy_product_files": 380,
+    "compileall": "passed",
+    "openapi": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "temporary_postgresql_root": "/tmp/gputest-* and pytest temporary directories",
+    "actual_install_roots_created_outside_test_temporary_directories": 0,
+    "actual_systemd_units_installed": 0,
+    "actual_services_reloaded_enabled_or_started": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "P2-D1 remains partially complete",
+    "An active bundle SHA is a local receipt and does not assert systemd activation, process health or readiness",
+    "Pending install recovery requires the pinned source bundle path and bytes to remain available",
+    "Rollback requires the installed bundle and its pinned config, release and executables to remain verifiable",
+    "The four service units still use one OS service user and actual service-account isolation is unaccepted",
+    "Journal retention, disk-full behavior, database/archive backup ownership and restore remain external unaccepted policies",
+    "No allocation, fence, release, Unknown quota, Credit hold or invocation slot state was changed",
+    "The complete test suite was not executed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0101-final",
+    "count": 7,
+    "matched_source_data_files": 448,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "b77300cc81bf3d46bc6d1f4574b9208845ea6adb21c7ce3fdd882df7c9cbef9b",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "P2-D1 actual service-account/systemd/log/backup and live adapter acceptance when external inputs are available; independently P3-D0 first-team support envelope",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "73510001784045a63bece9c4dd6e017dde059dd6e974e3fc5238605dc55d84cf",
+    "packages/server/src/gpu_platform/entrypoints/deployment_store.py": "18d8d0e010872d2a32c889f3bb0c7564aa0d8a80a158d66b44cb988559b4b7a5",
+    "tests/test_pilot_install_store.py": "82775080abe1ab8ba71180f22447a43df9c40db66a800d07eed413d1493a7f16",
+    "docs/design/pilot-install-root.md": "7820570ebb5aa7202116d1c76cd9602ff833628987949000b81e1f9c8ed5f5c3"
+  }
+}

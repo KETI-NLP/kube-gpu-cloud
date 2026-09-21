@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054 P1-O1/O2부터 v0.99 pilot core를 구현했고 v0.100/schema057에서 [private adapter·systemd service bundle](../../design/pilot-service-bundle.md)을 부분 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host service 설치·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포 전체 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054 P1-O1/O2부터 v0.99 pilot core를 구현했고 v0.100 service bundle에 이어 v0.101/schema057에서 [내구 install root](../../design/pilot-install-root.md)를 부분 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host service 설치·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포 전체 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
@@ -62,6 +62,7 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 | 항목 | 근거 | 정확한 해석 |
 | --- | --- | --- |
+| v0.101 install root | [설계](../../design/pilot-install-root.md)·[검증](../../evidence/pilot-install-root-2026-09-21.json) | 내구 release receipt/CAS/rollback/recovery 로컬 시험이며 systemd 활성화·health 수용은 아님 |
 | v0.100 service bundle | [설계](../../design/pilot-service-bundle.md)·[검증](../../evidence/pilot-service-bundle-2026-09-21.json) | process별 private preflight와 임시 systemd bundle 시험이며 host apply/backup 수용은 아님 |
 | v0.99 pilot 배포 core | [설계](../../design/pilot-deployment-core.md)·[검증](../../evidence/pilot-deployment-core-2026-09-21.json) | strict config/release/DB role/migrate/bootstrap/check의 새 임시 DB/TLS 시험이며 service/backup/live 설치는 미수용 |
 | v0.98 CLI credential 수명 | [설계](../../design/cli-credential-lifecycle.md)·[검증](../../evidence/cli-credential-lifecycle-2026-09-21.json) | helper-owned refresh·원자 access-token cache와 시험 issuer loopback이며 실제 IdP 수용은 아님 |
@@ -69,7 +70,7 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 | v0.96 scope provisioning | [설계](../../design/serving-scope-provisioning.md)·[검증](../../evidence/serving-scope-provisioning-2026-09-21.json) | 관련176개 통과·전체3,821개 수집만; 새 임시 DB/합성 Kubernetes이며 live RBAC 적용은 아님 |
 | v0.95 engine registry | [registry 증거](../../evidence/serving-engine-profile-registry-2026-09-21.json) | 고유147개 통과·신규10개, 전체3,800개는 수집만 |
 | v0.93 관련 시험 | [정산 증거](../../evidence/user-serving-metering-2026-09-21.json) | 고유197개 통과·신규25개. 전체3,770개는 수집만 |
-| 정적/패키지 검증 | [v0.100 검증 JSON](../../evidence/pilot-service-bundle-2026-09-21.json) | Ruff/format611파일, mypy379제품 소스, OpenAPI, 268요구/원본11hash, 7wheel/447source-data |
+| 정적/패키지 검증 | [v0.101 검증 JSON](../../evidence/pilot-install-root-2026-09-21.json) | Ruff/format613파일, mypy380제품 소스, OpenAPI, 268요구/원본11hash, 7wheel/448source-data |
 | 실제 사용자 GPU 학습 | [v0.84](../../design/user-gpu-checkpoint-live-validation.md) | 두 GPU CUDA/NCCL·checkpoint 저장/복원·보고·Credit 대조의 제한 수용 |
 | 실제 사용자 CPU 추론 | [v0.90](../../design/serving-control-plane.md), [v0.92](../../design/user-serving-drain-recovery.md) | 두 노드·제품 API/TLS·호출·중지/drain·각 rank 장애/worker 재시작 |
 | 사용자 추론 정산 | [v0.93](../../design/user-serving-metering.md) | 합성 독립 journal을 사용하는 실제 PostgreSQL/API/CLI 중앙 경로 시험 |
@@ -80,8 +81,8 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 ## 5. 바로 다음에 할 일
 
 P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적인 P2-R2/A1/A2 로컬 경로와
-P2-D1의 pilot config/migration core와 local systemd staging bundle은 완료했다. 다음 작업은 **P2-D1의 실제
-service-account/install root 적용·gateway/access 운영 preflight·log/backup 책임과 rollback 실측**이다.
+P2-D1의 pilot config/migration core, local systemd staging bundle과 내구 install receipt/CAS/복구는 완료했다.
+다음 작업은 **P2-D1의 실제 service-account/systemd 적용·gateway/access 운영 preflight·log/backup 책임과 health/rollback 실측**이다.
 [상세 티켓](04-remaining-work.md)을 따른다.
 실제 Kubernetes scope apply는 새 Namespace/Queue/cluster RBAC 권한·CNI 영향·정리 범위를 현재 승인과 대조하기
 전에는 실행하지 않는다. 실제 IdP/provider helper도 선택 전이므로 live SSO 완료로 표시하지 않는다.

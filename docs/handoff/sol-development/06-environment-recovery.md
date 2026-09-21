@@ -134,6 +134,11 @@ staging 제거는 daemon disable/stop이나 `/etc/systemd` 설치 제거가 아�
 hold, 사용자 PVC/모델을 삭제하지 않는다. journal retention·disk-full과 backup/restore 책임이 확정되지 않은 환경은
 그 항목을 수용 완료로 올리지 않는다.
 
+v0.101 install root는 `recover-install-root` 전에 root owner/mode와 pending source bundle의 보존 여부를 확인한다.
+event/release를 임의 편집하거나 active SHA를 SQL/파일 덮어쓰기로 바꾸지 않는다. recovery 뒤 status의 active 값은
+systemd process 상태가 아니라 local receipt이므로 별도 승인된 service-manager reconcile과 health 확인이 필요하다.
+active release는 제거하지 않으며 이전 release가 참조하는 config/executable drift가 있으면 rollback을 수용하지 않는다.
+
 CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
 다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
 
