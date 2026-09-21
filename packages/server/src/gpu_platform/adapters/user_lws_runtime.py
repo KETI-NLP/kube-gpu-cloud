@@ -129,9 +129,18 @@ class UserLwsRuntime(LwsRuntime):
         )
         has_gateway = "user_gateway" in group["binding"]
         require(
-            has_gateway == (r.contract == "user-serving-gateway-route-v1"),
+            has_gateway
+            == (r.contract in {"user-serving-gateway-route-v1", "user-serving-control-route-v1"}),
             "UserServingGatewayRouteRequired",
         )
+        if has_gateway:
+            expected_route = (
+                "user-serving-control-route-v1"
+                if group["binding"]["user_gateway"]["contract"]
+                == "user-serving-control-gateway-binding-v1"
+                else "user-serving-gateway-route-v1"
+            )
+            require(r.contract == expected_route, "UserServingGatewayRouteRequired")
         if launch:
             now = self.clock()
             require(
@@ -274,7 +283,10 @@ class UserLwsRuntime(LwsRuntime):
             group, self.route.network_policy.name, dns_pod_labels=self.route.dns_pod_labels
         )
         wanted = [(self.route.network_policy, expected)]
-        if self.route.contract == "user-serving-gateway-route-v1":
+        if self.route.contract in {
+            "user-serving-gateway-route-v1",
+            "user-serving-control-route-v1",
+        }:
             ingress = check_gateway(self.get, group)
             engine, client = gateway_policies(
                 group,

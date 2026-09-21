@@ -1,3 +1,25 @@
+# v0.90 현재 상태 — control-plane TLS·실제 제품 API 멀티노드 CPU 수용
+
+2026-09-21 KST, 기반 `e76c6c6`, branch main. [설계·실측 경계·다음 티켓](serving-control-plane.md) → [검증 JSON](../evidence/serving-control-plane-2026-09-21.json) → [시험 범위](serving-composition-live-review.md)를 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**실제 클러스터에서 제품 API·user-serving-worker·HTTPS adapter를 연결했다.** 별도 frontend Pod가 TLS와 사용자/운영자 인증을 거쳐 draft→reserve→prepare→route→start→backend→invoke/replay→stop을 수행했다. workstation1·spark-6bd6의 두 CPU rank에서 사용자 Python 프로그램 sum20·squares60을 확인했다. 이번 실제 caller는 HTTP client이며 CLI의 실제 클러스터 여정을 별도로 시험한 것은 아니다.
+
+새 version 계약은 frontend IP/port ingress, 고정 DB/Kubernetes API egress, API/engine TLS Secret·CA와 완전한 NetworkPolicy 집합을 묶는다. 기존 gateway 경로를 유지하고 downgrade·다른 local binding·정책/Secret drift를 거절한다. 실제 Core Pod의 생략된 host false 기본값만 허용하도록 신원 검사를 보완했다. DB가 gateway보다 약8~10ms 뒤인 것을 측정하고, DB 기준 관측 시작 시각으로 freshness를 판정한다. 외부 조회 중 DB transaction을 유지하지 않으며5초 기준과 느린 조회 거절은 그대로다.
+
+각 성공 시험은 invocation journal1건·같은 key replay·부정 frontend TCP timeout4회/연결0·stop 후 호출409를 확인했다. 미전송 이전 예약은 Released, 전송된 hold135,000μC는 Unknown으로 유지하며 Charge0이다. LWS API404를 독립 물리 반환이나 정산 완료로 해석하지 않는다.
+
+**운영 배포 완료는 아니다.** 개발 호스트의 새 임시 PostgreSQL은 native SSL 미지원이다. 시험 전용 SSLRequest TLS 종단→private Unix/SCRAM DB를 사용했으며, 실제 네트워크 TLS1.3과 내부 Unix `pg_stat_ssl=false`를 구분한다. API/worker는 캐시 이미지의 Python3.12.3에 offline bundle을 전달해 실행했다. catalog는 private snapshot이므로 프로필 변경마다 자식 프로세스를 재시작했다. 운영 OIDC 제공자·내구 catalog registry·운영 DB/TLS/HA는 남는다.
+
+관련 고유 **206시험 통과**(신규39개), 전체3,691개는 수집만 했다. Ruff/format571파일·mypy350제품/3harness·OpenAPI/268요구/원본11hash·7wheel/412source/data를 확인했다. schema051·SQL001..051·동결45파일·uv.lock을 보존하고 기존35DB는 모두 정지 상태다. 새 fixture는 `/tmp`에서만 시작/종료했다. 원시 로그 `.local/workloads-v090/`, wheel `.local/wheels-v090/`를 보존한다.
+
+초기 실패8scope와 최종 성공2scope의 **231bootstrap 객체**를 전부 UID 조건부 정리·사후404로 확인했고 발급된 executor9개는401이다. LWS와 controller 하위 객체는 별도 생성됐으며 이 숫자에 더하지 않는다. 기존 controller4/webhook2의 UID/설정을 보존했고 세 노드의 Ready/압력 없음을 재확인했다. workstation2는 control-plane/etcd·cordoned이며 개발 호스트와 구분한다. GPU/PVC/host/기존 controller 변경·기존DB 시작/migrate0, 새 persistent DB0이다. workstation1 디스크 수리 완료나 CSI 내구성을 주장하지 않는다.
+
+**다음 큰 묶음은 UW-LWS-2d/3d**: 내구 placement registry의 CAS/폐기·준비 조율, drain·양 rank 장애/재시작·지속 drift 검사를 연결한다. 이어 **UW-LWS-4-account/gpu** 독립 사용량/전체 반환/fence·Credit 정산과 실제 사용자 멀티노드 GPU 모델 추론을 수용한다. 일반 운영 gate `serving=false`, draft `execution_enabled=false`, `endpoint=null`을 유지한다. 운영 SSO·tenant bootstrap/CLI login·배포/backup restore/HA·장기 실행/ETA·선택 UI도 별도 남은 범위다. 다음 검증도 새 scope/임시DB를 사용하며 기존35DB를 재개하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.89 현재 상태 — 운영 placement resolver·prepare API/CLI
 
 2026-09-21 KST, 기반 `df82e2f`, branch main. [계약·운영 순서·다음 티켓](user-serving-placement.md) → [검증 JSON](../evidence/user-serving-placement-2026-09-21.json)을 읽는다. 최종 commit은 `git log -1`로 확인한다.

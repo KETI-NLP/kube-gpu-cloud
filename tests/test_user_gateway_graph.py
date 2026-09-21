@@ -158,3 +158,20 @@ def test_changed_or_incomplete_graph_cannot_supply_witness(fault):
     with pytest.raises((ValueError, Problem)):
         UserLeaderWitness(api)(g)
     assert all(method == "GET" for method, _, _ in api.calls)
+
+
+def test_core_api_omits_false_host_namespace_flags():
+    g, api, _, pods = graph()
+    for p in pods:
+        for key in ("hostNetwork", "hostPID", "hostIPC"):
+            assert p["spec"].pop(key) is False
+    assert UserLeaderWitness(api)(g)["group_id"] == str(g["id"])
+
+
+@pytest.mark.parametrize("key", ["hostNetwork", "hostPID", "hostIPC"])
+@pytest.mark.parametrize("value", [True, 0, None])
+def test_default_false_host_flags_never_accept_enabled_or_malformed(key, value):
+    g, api, _, pods = graph()
+    pods[0]["spec"][key] = value
+    with pytest.raises(ValueError):
+        UserLeaderWitness(api)(g)

@@ -4,7 +4,7 @@ import hashlib
 from importlib.resources import files
 
 from gpu_platform_contracts.planning import DraftError, canonical
-from gpu_platform_contracts.serving_gateway import TLS_ROOT, ServingGatewayBinding
+from gpu_platform_contracts.serving_gateway import TLS_ROOT, serving_gateway_binding
 from gpu_platform_contracts.user_serving import UserServingDraft, serving_plan
 from gpu_platform_contracts.workload_bindings import SecretBinding, StorageBinding, WorkloadBinding
 from gpu_platform_contracts.workloads import PolicySnapshot
@@ -29,7 +29,7 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
     d = UserServingDraft.model_validate(draft)
     b = WorkloadBinding.model_validate(runtime)
     s, scope = d.spec, group["binding"]
-    ingress = ServingGatewayBinding.model_validate(gateway) if gateway is not None else None
+    ingress = serving_gateway_binding(gateway) if gateway is not None else None
     if ingress:
         require(
             ingress.namespace.name != b.namespace.name and ingress.port == d.options.port,

@@ -2,16 +2,21 @@
 
 import base64
 import hashlib
+from ipaddress import ip_address
 from types import SimpleNamespace
 
-from gpu_platform_contracts.serving_gateway import GATEWAY_LABEL, ServingGatewayBinding
+from gpu_platform_contracts.serving_gateway import (
+    GATEWAY_LABEL,
+    ServingControlGatewayBinding,
+    serving_gateway_binding,
+)
 
 from gpu_platform.adapters.lws_runtime import OWNER
 from gpu_platform.adapters.user_lws_runtime import digest, isolated_network_policy, require
 
 
 def policies(group, binding, *, gateway_name, client_name, dns_pod_labels):
-    b = ServingGatewayBinding.model_validate(binding)
+    b = serving_gateway_binding(binding)
     ns = group["binding"]["namespace"]
     require(ns != b.namespace.name)
     leader = {OWNER: str(group["id"]), "gpu-platform.dev/role": "leader"}
@@ -41,7 +46,7 @@ def policies(group, binding, *, gateway_name, client_name, dns_pod_labels):
     dns = isolated_network_policy(group, "unused", dns_pod_labels=dns_pod_labels)["spec"]["egress"][
         1
     ]
-    client_policy = {
+    client_policy: dict = {
         "apiVersion": "networking.k8s.io/v1",
         "kind": "NetworkPolicy",
         "metadata": {"name": client_name, "namespace": b.namespace.name},
@@ -64,11 +69,30 @@ def policies(group, binding, *, gateway_name, client_name, dns_pod_labels):
             ],
         },
     }
+    if isinstance(b, ServingControlGatewayBinding):
+        c = b.control_plane
+
+        def host(address):
+            ip = ip_address(str(address))
+            return {"ipBlock": {"cidr": f"{ip}/{ip.max_prefixlen}"}}
+
+        client_policy["spec"]["ingress"] = [
+            {
+                "from": [host(c.frontend_address)],
+                "ports": [{"protocol": "TCP", "port": c.listen_port}],
+            }
+        ]
+        client_policy["spec"]["egress"].extend(
+            [
+                {"to": [host(p.address)], "ports": [{"protocol": "TCP", "port": p.port}]}
+                for p in (c.database, c.kubernetes)
+            ]
+        )
     return engine_policy, client_policy
 
 
 def check_gateway(get, group):
-    b = ServingGatewayBinding.model_validate(group["binding"]["user_gateway"])
+    b = serving_gateway_binding(group["binding"]["user_gateway"])
     ns = group["binding"]["namespace"]
     require(b.namespace.name != ns)
 
@@ -142,6 +166,19 @@ def check_gateway(get, group):
     )
     ca = base64.b64decode(secret["data"]["ca.crt"], validate=True)
     require(0 < len(ca) <= 65536 and hashlib.sha256(ca).hexdigest() == b.ca_sha256)
+    if isinstance(b, ServingControlGatewayBinding):
+        c = b.control_plane
+        api_secret = pinned(
+            base + "/secrets/" + c.tls_secret.name, c.tls_secret, "Secret", b.namespace.name
+        )
+        require(
+            api_secret["metadata"].get("resourceVersion") == c.tls_resource_version
+            and api_secret.get("immutable") is True
+            and api_secret.get("type") == "kubernetes.io/tls"
+            and set(api_secret.get("data", {})) == {"tls.crt", "tls.key", "ca.crt"}
+        )
+        api_ca = base64.b64decode(api_secret["data"]["ca.crt"], validate=True)
+        require(0 < len(api_ca) <= 65536 and hashlib.sha256(api_ca).hexdigest() == c.ca_sha256)
     return b
 
 

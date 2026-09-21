@@ -1,5 +1,9 @@
 # 첫 구현 티켓·후속 단계·완료 기준
 
+v0.90: **[control-plane TLS와 실제 제품 API·worker·멀티노드 CPU 흐름](serving-control-plane.md)을 연결했다.** 별도 두 scope에서 사용자 프로그램 결과20/60, 단일 invocation/replay·frontend 차단·중단 후 Unknown Credit 보류를 확인했다. 운영 OIDC/DB·registry/drain·독립 반환/GPU 정산은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.89: **[운영 placement resolver·prepare API/Python/CLI](user-serving-placement.md)를 연결했다.** 현재 참조·권한/정책·CAS와 원자 quota/Credit 교체, 중복 요청·조회 중 철회 및 합성 cluster/engine을 사용한 제품 API 전체 흐름을 검증한다. 실제 클러스터 control/data-plane 배포·GPU/독립 반환 정산은 남으며 [현재 상태](status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

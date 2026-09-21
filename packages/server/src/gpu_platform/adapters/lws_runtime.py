@@ -40,6 +40,7 @@ class LwsHTTPS:
         ca_bytes = Path(ca_file).read_bytes() if ca_pem is None else ca_pem
         if hashlib.sha256(ca_bytes).hexdigest() != ca_sha256:
             raise ValueError("CA pin mismatch")
+        self.ca_sha256 = ca_sha256
         self.token_file = Path(token_file)
         self.http = httpx.Client(
             base_url=server.rstrip("/") + "/",

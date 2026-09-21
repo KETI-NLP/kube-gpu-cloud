@@ -18,6 +18,7 @@ from gpu_platform.adapters.oidc import OidcConfig, OidcVerifier
 from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
+from gpu_platform.adapters.serving_control_tls import ServingControlTLS
 from gpu_platform.adapters.user_serving_catalog import RegisteredUserLwsRuntime, UserServingCatalog
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.service import Service
@@ -77,12 +78,29 @@ def build(config, enable_access_issuer=True):
         if config.get("observation_archive")
         else None
     )
-    db = Database(config["database_url"], archive_store=archive, identity_verifier=verifier)
     user_catalog = (
-        UserServingCatalog.load(config["user_serving_catalog"], uow=db.uow)
+        UserServingCatalog.load(config["user_serving_catalog"])
         if config.get("user_serving_catalog")
         else None
     )
+    control = None
+    try:
+        if config.get("serving_control_tls"):
+            if config.get("gateway_tls") or config.get("database_url"):
+                raise ValueError("control TLS derives its own database URL and API listener")
+            control = ServingControlTLS.load(config["serving_control_tls"], user_catalog)
+        db = Database(
+            control.database_url if control else config["database_url"],
+            archive_store=archive,
+            identity_verifier=verifier,
+        )
+    except Exception:
+        if user_catalog:
+            user_catalog.close()
+        raise
+    if user_catalog:
+        user_catalog.uow = db.uow
+        user_catalog.control_binding = control.binding.model_dump(mode="json") if control else None
     app = create_app(
         Service(db.uow),
         db.run,
@@ -104,6 +122,7 @@ def build(config, enable_access_issuer=True):
         else None,
     )
     app.state.user_serving_catalog = user_catalog
+    app.state.serving_control_tls = control
     return db, app
 
 
@@ -134,6 +153,11 @@ def main():
     try:
         if args.command == "api":
             tls = {}
+            host, port = "127.0.0.1", args.port
+            control = app.state.serving_control_tls
+            if control:
+                host, port = "0.0.0.0", control.binding.control_plane.listen_port
+                tls = {"ssl_certfile": control.cert_file, "ssl_keyfile": control.key_file}
             if config.get("gateway_tls"):
                 gateway = GatewayTLS.load(config["gateway_tls"])
                 if gateway.origin != f"https://127.0.0.1:{args.port}":
@@ -141,8 +165,8 @@ def main():
                 tls = {"ssl_certfile": gateway.cert_file, "ssl_keyfile": gateway.key_file}
             uvicorn.run(
                 app,
-                host="127.0.0.1",
-                port=args.port,
+                host=host,
+                port=port,
                 access_log=False,
                 proxy_headers=False,
                 timeout_graceful_shutdown=5,

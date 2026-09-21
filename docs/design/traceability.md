@@ -668,3 +668,13 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-49/50/87, UW-LWS-2c-prepare | [운영 placement 계약](user-serving-placement.md), [resolver 참조·gateway·private catalog 시험](../../tests/test_user_serving_placement_resolver.py), API/Python/CLI 준비 | 자동 최적 배치·내구 profile registry/폐기·자동 scope 준비 |
 | FR-02/07/14/15/46, UR-02 | [새 DB prepare 경합 시험](../../tests/test_user_serving_prepare.py): 현재 admin/owner·정책 교체·revision·원자 hold 교체·중지 후 replay·Unknown 유지 | 실제 independent usage/fence와 물리 반환·Credit 정산 |
 | FR-34, AT-13 준비 | [실제 CLI/Python loopback 시험](../../tests/test_user_serving_prepare_cli.py), 제품 API 전체 lifecycle+합성 cluster/engine | 실제 test cluster API/worker/HTTPS adapter 전체 여정·CNI ingress/DB/Kube API 정책 |
+
+## v0.90 control-plane TLS·제품 조합
+
+| 요구·티켓 | 구현·검증 | 남은 수용 |
+|---|---|---|
+| FR-49/50/87, UW-LWS-3c-control-network | [고정 frontend/DB/Kubernetes TLS 계약](serving-control-plane.md), versioned route·정확한 NetworkPolicy 집합·API Secret/CA pin | 운영 ingress/서비스 발견·IPv6·여러 frontend/HA |
+| FR-02/03/34, UR-01 | 실제 API/worker용 config·독립 transport 검증, [시험 harness](../../scripts/validate_serving_composition_live.py), [TLS/정책 부정 시험](../../tests/test_serving_control_network.py) | 실제 OIDC/운영 DB·내구 catalog registry/폐기 |
+| FR-14/15, UR-02, UW-LWS-3d/4 | 단일 invocation/replay·Unknown hold 보존, [실행 신원/default-false 검사](../../tests/test_user_gateway_graph.py) | drain·양 rank 장애/재시작·독립 전체 반환/fence·GPU 모델/Credit 정산 |
+
+실제 클러스터 수용 결과와 실패/정리 이력은 [현재 상태](status.md)를 따른다. 기존268요구의 전체 완료를 뜻하지 않는다.

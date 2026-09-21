@@ -43,9 +43,9 @@ class ServingGroups:
             }
             gateway = execution.get("gateway")
             if gateway is not None:
-                from gpu_platform_contracts.serving_gateway import ServingGatewayBinding
+                from gpu_platform_contracts.serving_gateway import serving_gateway_binding
 
-                gateway = ServingGatewayBinding.model_validate(gateway).model_dump(mode="json")
+                gateway = serving_gateway_binding(gateway).model_dump(mode="json")
             compiled = compile_user_group(
                 group, execution["draft"], execution["policy"], runtime, now=now, gateway=gateway
             )

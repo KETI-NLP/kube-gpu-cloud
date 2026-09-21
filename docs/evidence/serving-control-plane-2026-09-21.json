@@ -1,0 +1,2773 @@
+{
+  "version": "0.90",
+  "date": "2026-09-21",
+  "base_commit": "e76c6c6",
+  "scope": "UW-LWS-3c-control-network/composition",
+  "validation": {
+    "related_unique_passed": 206,
+    "new_tests_passed": 39,
+    "batches": [
+      {
+        "log": "regression-final.log",
+        "passed": 191
+      },
+      {
+        "log": "plan-final-2.log",
+        "passed": 6,
+        "overlap": 5
+      },
+      {
+        "log": "witness-clock-final.log",
+        "passed": 84,
+        "overlap": 70
+      }
+    ],
+    "full_suite_collected_only": 3691,
+    "full_suite_executed": false,
+    "ruff": "passed",
+    "formatted_files": 571,
+    "mypy_product_files": 350,
+    "mypy_harness_files": 3,
+    "openapi": "current",
+    "requirements": 268,
+    "handoff_hashes": 11,
+    "remote_ci_executed": false
+  },
+  "runs": [
+    {
+      "directory": "live-squares",
+      "passed": true,
+      "failure_type": null,
+      "failure_message": null,
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789962807.4765193,
+          "remote": 1789962807.8929543,
+          "local_after": 1789962807.9210188,
+          "offset_lower_seconds": -0.028064489364624023,
+          "offset_upper_seconds": 0.41643500328063965
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "1adc1a8d-0fd9-453d-ba64-ccdb026ef866"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "b533fe5e-fe6e-4dc9-92d4-5219c6e1ce70"
+          },
+          "database_port": 47191
+        },
+        {
+          "name": "prepared",
+          "group_id": "63ede2cb-3573-43b9-aa37-5422133130d4",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "4ee8ecfb-3af8-4810-9728-f452b6b0ab8a"
+        },
+        {
+          "name": "product-invocation",
+          "result": {
+            "id": "22b9fab9-a532-4638-a850-e83734718d16",
+            "deployment_id": "8bcfaa4d-8913-44ba-9bd1-f1862b709a10",
+            "group_id": "63ede2cb-3573-43b9-aa37-5422133130d4",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T12:55:27.837287+09:00",
+            "created_at": "2026-09-21T12:54:57.837287+09:00",
+            "completed_at": "2026-09-21T12:54:59.090960+09:00",
+            "response": {
+              "rank": 0,
+              "result": 60,
+              "user_lws_probe": "squares"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          },
+          "pods": [
+            {
+              "name": "gp-group-63ede2cb357343b9aa375422133130d4-0",
+              "uid": "53b1d362-174b-4356-b773-808fa2b1e1ae",
+              "node": "workstation1"
+            },
+            {
+              "name": "gp-group-63ede2cb357343b9aa375422133130d4-0-1",
+              "uid": "3441934c-fb05-4d0d-8bd3-983fefcdc53d",
+              "node": "spark-6bd6"
+            }
+          ]
+        },
+        {
+          "name": "frontend-denied",
+          "connect_timeouts": 4,
+          "connected": false
+        },
+        {
+          "name": "stopped-unknown-retained",
+          "holds": [
+            {
+              "state": "Released",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "0"
+            },
+            {
+              "state": "Unknown",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "135000"
+            }
+          ],
+          "invocations": [
+            {
+              "state": "Succeeded",
+              "group_id": "63ede2cb-3573-43b9-aa37-5422133130d4"
+            }
+          ],
+          "database_unix_sessions": [
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            },
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            }
+          ],
+          "network_tls": [
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "charge_postings": 0,
+          "after_stop": {
+            "error": {
+              "code": "UserServingNotInvocable",
+              "message": "현재 호출 가능한 사용자 실행 그룹이 없습니다.",
+              "retryable": false,
+              "correlation_id": "7b9d6198-7399-4f17-b364-7d55e7003cce"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/cb7fdfb1-56d5-4ea1-863f-d804648fc1d0:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10:stop",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8bcfaa4d-8913-44ba-9bd1-f1862b709a10/invoke",
+          "status": 409,
+          "error_code": "UserServingNotInvocable"
+        }
+      ],
+      "readiness_failures": [
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        }
+      ],
+      "runtime_bundle_sha256": "0cf43b396e19a48393f77678e65d70a8b183b4a3cd7facc18649c813af019354",
+      "diagnostic_graph": null,
+      "api_process_starts": 3,
+      "started_at": "2026-09-21T03:53:13.362762+00:00",
+      "finished_at": "2026-09-21T03:56:39.423642+00:00"
+    },
+    {
+      "directory": "live-sum",
+      "passed": false,
+      "failure_type": "CalledProcessError",
+      "failure_message": "Command '['/home/san/backup/gpu_platform/platform/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin/pg_ctl', '-D', '/tmp/gp-serving-composition-lnwur9te/data', '-l', '/tmp/gp-serving-composition-lnwur9te/postgres.log', '-o', '-k /tmp/gp-serving-composition-lnwur9te/socket', '-w', 'start']' returned non-zero exit status 1.",
+      "created": 15,
+      "cleaned": 15,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": null,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        }
+      ],
+      "api_requests": [],
+      "readiness_failures": [],
+      "runtime_bundle_sha256": null,
+      "diagnostic_graph": null,
+      "api_process_starts": 0,
+      "started_at": "2026-09-21T03:20:17.545834+00:00",
+      "finished_at": "2026-09-21T03:21:20.453230+00:00"
+    },
+    {
+      "directory": "live-sum-2",
+      "passed": false,
+      "failure_type": "ValueError",
+      "failure_message": "API credit/enforcement:enable 428 PreconditionRequired",
+      "created": 22,
+      "cleaned": 22,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "32487d37-104f-4a69-af2d-c0314b832812"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "406b3dfc-e91e-4d1c-bdb6-22307d632dfd"
+          },
+          "database_port": 58929
+        }
+      ],
+      "api_requests": [],
+      "readiness_failures": [],
+      "runtime_bundle_sha256": "76a591769e5bfd25817fcd91a0de0c39432fe49b370aaf3876949ae0da774b33",
+      "diagnostic_graph": null,
+      "api_process_starts": 1,
+      "started_at": "2026-09-21T03:25:58.415718+00:00",
+      "finished_at": "2026-09-21T03:27:42.991322+00:00"
+    },
+    {
+      "directory": "live-sum-3",
+      "passed": false,
+      "failure_type": "ValueError",
+      "failure_message": "API user-serving-deployments/ff9dafc4-0783-46be-b8d7-8bdf92dab8cb:prepare 503 DatabaseUnavailable",
+      "created": 22,
+      "cleaned": 22,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "3cd9312b-05a2-4dd8-b1b8-d45144b967b0"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "aa342f13-92a2-497a-86ed-90c323d0e2a9"
+          },
+          "database_port": 40249
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/2ddea7cd-e43a-478c-bcaa-4308c897ff60:publish",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ff9dafc4-0783-46be-b8d7-8bdf92dab8cb:reserve",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ff9dafc4-0783-46be-b8d7-8bdf92dab8cb:prepare",
+          "status": 503
+        }
+      ],
+      "readiness_failures": [],
+      "runtime_bundle_sha256": "76a591769e5bfd25817fcd91a0de0c39432fe49b370aaf3876949ae0da774b33",
+      "diagnostic_graph": null,
+      "api_process_starts": 2,
+      "started_at": "2026-09-21T03:31:56.848707+00:00",
+      "finished_at": "2026-09-21T03:34:02.322929+00:00"
+    },
+    {
+      "directory": "live-sum-4",
+      "passed": false,
+      "failure_type": "TimeoutError",
+      "failure_message": "API restart failed",
+      "created": 22,
+      "cleaned": 22,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        }
+      ],
+      "api_requests": [],
+      "readiness_failures": [],
+      "runtime_bundle_sha256": "76a591769e5bfd25817fcd91a0de0c39432fe49b370aaf3876949ae0da774b33",
+      "diagnostic_graph": null,
+      "api_process_starts": 1,
+      "started_at": "2026-09-21T03:34:37.760939+00:00",
+      "finished_at": "2026-09-21T03:36:10.680546+00:00"
+    },
+    {
+      "directory": "live-sum-5",
+      "passed": false,
+      "failure_type": "ValueError",
+      "failure_message": "API user-serving-deployments/1a4df331-25b6-489d-b710-9a706e6baa6d/route 409 UserServingWebhookChanged",
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "e92ffdc9-91f6-44b2-88bf-264b41760898"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "675904cb-08dd-4477-a99a-c54a8993f50a"
+          },
+          "database_port": 33873
+        },
+        {
+          "name": "prepared",
+          "group_id": "8f1c3a35-d36e-4582-9c05-b48cca983564",
+          "deployment_state": "ExecutionPending"
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/1c7f326e-1788-4eb2-94ee-592acfdeb59a:publish",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/1a4df331-25b6-489d-b710-9a706e6baa6d:reserve",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/1a4df331-25b6-489d-b710-9a706e6baa6d:prepare",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/1a4df331-25b6-489d-b710-9a706e6baa6d/route",
+          "status": 409
+        }
+      ],
+      "readiness_failures": [
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        }
+      ],
+      "runtime_bundle_sha256": "76a591769e5bfd25817fcd91a0de0c39432fe49b370aaf3876949ae0da774b33",
+      "diagnostic_graph": null,
+      "api_process_starts": 2,
+      "started_at": "2026-09-21T03:36:53.405041+00:00",
+      "finished_at": "2026-09-21T03:39:00.044754+00:00"
+    },
+    {
+      "directory": "live-sum-6",
+      "passed": false,
+      "failure_type": "ValueError",
+      "failure_message": "API user-serving-deployments/b9958151-ab24-4d7c-ad6c-9844ea57e939/backend 503 UserServingWitnessUnavailable",
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "c8069d05-a456-4f83-aa7d-af4c039ab011"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "b259c7aa-1187-49ed-991f-19344a656fe6"
+          },
+          "database_port": 54183
+        },
+        {
+          "name": "prepared",
+          "group_id": "794811f8-843c-42ea-8f47-3121a5911bc8",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "ec68e4ac-a8d2-4a6a-8284-5943f226acf4"
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/b7daf655-6cb5-4988-9c16-8c66d3df4d40:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/b9958151-ab24-4d7c-ad6c-9844ea57e939:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/b9958151-ab24-4d7c-ad6c-9844ea57e939:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/b9958151-ab24-4d7c-ad6c-9844ea57e939/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/b9958151-ab24-4d7c-ad6c-9844ea57e939:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/b9958151-ab24-4d7c-ad6c-9844ea57e939/backend",
+          "status": 503,
+          "error_code": "UserServingWitnessUnavailable"
+        }
+      ],
+      "readiness_failures": [
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        }
+      ],
+      "runtime_bundle_sha256": "76a591769e5bfd25817fcd91a0de0c39432fe49b370aaf3876949ae0da774b33",
+      "diagnostic_graph": null,
+      "api_process_starts": 3,
+      "started_at": "2026-09-21T03:39:54.654474+00:00",
+      "finished_at": "2026-09-21T03:42:23.228480+00:00"
+    },
+    {
+      "directory": "live-sum-7",
+      "passed": false,
+      "failure_type": "ValueError",
+      "failure_message": "API user-serving-deployments/8d7b72f8-a6f7-4b00-b719-0911e1f14023/backend 409 UserServingWitnessChanged",
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "60d97138-fff0-41df-a538-4363cca8228f"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "00cc3392-21a8-4091-a442-70df115c7d05"
+          },
+          "database_port": 42949
+        },
+        {
+          "name": "prepared",
+          "group_id": "ca283f89-3437-4980-8301-f466b1284caf",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "aa84f4f1-c1a7-4344-8b43-5f6099476b12"
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/8810093c-f490-421b-a0f1-35ef01c5c881:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8d7b72f8-a6f7-4b00-b719-0911e1f14023:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8d7b72f8-a6f7-4b00-b719-0911e1f14023:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8d7b72f8-a6f7-4b00-b719-0911e1f14023/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8d7b72f8-a6f7-4b00-b719-0911e1f14023:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/8d7b72f8-a6f7-4b00-b719-0911e1f14023/backend",
+          "status": 409,
+          "error_code": "UserServingWitnessChanged"
+        }
+      ],
+      "readiness_failures": [
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        }
+      ],
+      "runtime_bundle_sha256": "a14c7a5a24b770cd8e055b763c3eccaeca361b8931014cc49594f46cb7e3651c",
+      "diagnostic_graph": "matched",
+      "api_process_starts": 3,
+      "started_at": "2026-09-21T03:43:15.951294+00:00",
+      "finished_at": "2026-09-21T03:45:46.757161+00:00"
+    },
+    {
+      "directory": "live-sum-8",
+      "passed": false,
+      "failure_type": "ValueError",
+      "failure_message": "API user-serving-deployments/31aa2cab-df11-4de3-af22-45ac0885f472/backend 409 UserServingWitnessChanged",
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789962402.0519457,
+          "remote": 1789962402.4883864,
+          "local_after": 1789962402.5404327,
+          "offset_lower_seconds": -0.05204629898071289,
+          "offset_upper_seconds": 0.43644070625305176
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "dfd62f73-4614-46ab-9a7d-5e3663e70287"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "096bba84-4113-49f9-a7b5-696ed3fa6223"
+          },
+          "database_port": 37723
+        },
+        {
+          "name": "prepared",
+          "group_id": "bb0ee320-43d8-47a3-83f3-ffeb0cf7f6ea",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "4508fd93-9184-4fc5-9541-83bd0c22e641"
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/030004a6-086b-40e8-8bac-14e08c1776d4:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/31aa2cab-df11-4de3-af22-45ac0885f472:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/31aa2cab-df11-4de3-af22-45ac0885f472:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/31aa2cab-df11-4de3-af22-45ac0885f472/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/31aa2cab-df11-4de3-af22-45ac0885f472:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/31aa2cab-df11-4de3-af22-45ac0885f472/backend",
+          "status": 409,
+          "error_code": "UserServingWitnessChanged"
+        }
+      ],
+      "readiness_failures": [
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        }
+      ],
+      "runtime_bundle_sha256": "a14c7a5a24b770cd8e055b763c3eccaeca361b8931014cc49594f46cb7e3651c",
+      "diagnostic_graph": "matched",
+      "api_process_starts": 3,
+      "started_at": "2026-09-21T03:46:29.799013+00:00",
+      "finished_at": "2026-09-21T03:49:04.351877+00:00"
+    },
+    {
+      "directory": "live-sum-9",
+      "passed": true,
+      "failure_type": null,
+      "failure_message": null,
+      "created": 25,
+      "cleaned": 25,
+      "remaining": [],
+      "uncertain_create": null,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789962572.4215534,
+          "remote": 1789962572.8292265,
+          "local_after": 1789962572.8961985,
+          "offset_lower_seconds": -0.06697201728820801,
+          "offset_upper_seconds": 0.4076731204986572
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "b75ec1d6-f250-4d67-902f-2a0ac2ed7411"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "baf3408f-2c5f-42af-a5db-1b443f07db82"
+          },
+          "database_port": 58601
+        },
+        {
+          "name": "prepared",
+          "group_id": "f063a723-f17d-4a4f-91db-1dfce5dc2598",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "33339806-51e1-480f-9010-293062e2df9d"
+        },
+        {
+          "name": "product-invocation",
+          "result": {
+            "id": "63d2990c-8352-4dc9-8cb3-62f7c1b87fd9",
+            "deployment_id": "4914ca62-d5ba-4d82-81a9-835e5968af16",
+            "group_id": "f063a723-f17d-4a4f-91db-1dfce5dc2598",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T12:51:32.422177+09:00",
+            "created_at": "2026-09-21T12:51:02.422177+09:00",
+            "completed_at": "2026-09-21T12:51:03.605731+09:00",
+            "response": {
+              "rank": 0,
+              "result": 20,
+              "user_lws_probe": "sum"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          },
+          "pods": [
+            {
+              "name": "gp-group-f063a723f17d4a4f91db1dfce5dc2598-0",
+              "uid": "b72677c9-2206-4022-8f12-b68d8718fe01",
+              "node": "workstation1"
+            },
+            {
+              "name": "gp-group-f063a723f17d4a4f91db1dfce5dc2598-0-1",
+              "uid": "a91e4256-f7cb-46ce-a2ad-90408113c583",
+              "node": "spark-6bd6"
+            }
+          ]
+        },
+        {
+          "name": "frontend-denied",
+          "connect_timeouts": 4,
+          "connected": false
+        },
+        {
+          "name": "stopped-unknown-retained",
+          "holds": [
+            {
+              "state": "Released",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "0"
+            },
+            {
+              "state": "Unknown",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "135000"
+            }
+          ],
+          "invocations": [
+            {
+              "state": "Succeeded",
+              "group_id": "f063a723-f17d-4a4f-91db-1dfce5dc2598"
+            }
+          ],
+          "database_unix_sessions": [
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            },
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            }
+          ],
+          "network_tls": [
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "charge_postings": 0,
+          "after_stop": {
+            "error": {
+              "code": "UserServingNotInvocable",
+              "message": "현재 호출 가능한 사용자 실행 그룹이 없습니다.",
+              "retryable": false,
+              "correlation_id": "d44bb3e7-8343-4299-a840-b10e3188545b"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/016c0f8b-c927-419a-8003-372148460130:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16:stop",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/4914ca62-d5ba-4d82-81a9-835e5968af16/invoke",
+          "status": 409,
+          "error_code": "UserServingNotInvocable"
+        }
+      ],
+      "readiness_failures": [
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "1",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "2",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        },
+        {
+          "revision": "3",
+          "error": "owned Pod command failed: Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/usr/lib/python3.12/socket.py\", line 852, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/socket.py\", line 837, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\ncommand terminated with exit code 1\n"
+        }
+      ],
+      "runtime_bundle_sha256": "0cf43b396e19a48393f77678e65d70a8b183b4a3cd7facc18649c813af019354",
+      "diagnostic_graph": null,
+      "api_process_starts": 3,
+      "started_at": "2026-09-21T03:49:18.177802+00:00",
+      "finished_at": "2026-09-21T03:52:42.676976+00:00"
+    }
+  ],
+  "acceptance": {
+    "gpu_jobs": 0,
+    "new_persistent_databases": 0,
+    "credit_settled": false,
+    "database_network_tls": "verify-full via test-only PostgreSQL SSLRequest TLS terminator; private Unix SCRAM backend",
+    "whole_product_live_cpu": true
+  },
+  "preservation": {
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "frozen_files": 45,
+    "unchanged_sql": 51,
+    "lock_unchanged": true
+  },
+  "wheels": {
+    "wheels": [
+      {
+        "wheel": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+        "source_entries": 56
+      },
+      {
+        "wheel": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "sha256": "90f9dfbc690761ae589612941547cffeb547c962f2f861baadd42dc9935ef3ec",
+        "source_entries": 13
+      },
+      {
+        "wheel": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "sha256": "acf6dc5c27bffda51f255e20c051cb9a2c2f71609397ddaeb80a28c47e8cd6af",
+        "source_entries": 6
+      },
+      {
+        "wheel": "gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "sha256": "5346ba25a81046a1570b5213a2d0ec80f63041d1b29a7067cffca854dcd13b2c",
+        "source_entries": 22
+      },
+      {
+        "wheel": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+        "source_entries": 29
+      },
+      {
+        "wheel": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "sha256": "cbbff69f5054b96cd26b259c7fb89a534fb715a7fc470cfb7ac8e261ac7b2063",
+        "source_entries": 278
+      },
+      {
+        "wheel": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+        "source_entries": 8
+      }
+    ],
+    "source_entries": 412
+  },
+  "raw_sha256": {
+    ".local/workloads-v090/build-final.log": "34c8735855494b2340501a88f2274a44e334a6325a89467971ef2ad68ae00152",
+    ".local/workloads-v090/build-workspace-cache.log": "9b10e39a8d84aa868d1db7111ebdd857e5c52de4c5b77e6566cfdbf7e981a714",
+    ".local/workloads-v090/clock-diagnostic.json": "8bb124f48e3308091913c3790fbf46e8eab1a015e8998fecbe1b04cae0d2987c",
+    ".local/workloads-v090/collect-final.log": "48bd884aa24b808960d21a09706e8ae1961e87d50cd81d46b701d654a57039b4",
+    ".local/workloads-v090/control-tests.log": "0c2c265ef368302e09cbc1e0a52b340228c3cb5161b253fcebfa3c0ccebf7e8a",
+    ".local/workloads-v090/design-final.log": "42a28d8a9fd144592e1411857bdae0ddfa660e7b2c634cc48a1de78d34c4d960",
+    ".local/workloads-v090/format-final.log": "3ff35318c00d4c2877aa55d0d8f2eb1083df486311bc5ded0e5df901953c13e6",
+    ".local/workloads-v090/graph-final.log": "4ce24f6fa7c59af8f89d67879453f2d4f3ed807e4a62b6bade3f92429ecc3f9d",
+    ".local/workloads-v090/live-squares/result.json": "f3b304e1fdb67bd13a5f452083f8ca91ce3b9f7e4edb31b7e42d699a26500d93",
+    ".local/workloads-v090/live-squares.log": "c4c4d9d1e2a657fcbf108ef196feed6c29a4b60cddfb0dea2e415fd3c848561a",
+    ".local/workloads-v090/live-sum/result.json": "49c20797d5fa49b8b90d461fd678bf1d74797e77b34975b5260866ee2e11ca40",
+    ".local/workloads-v090/live-sum-2/result.json": "56b595d3dfbacee19321d837e0cbd530de44906ef6f50ba53535a20083db3a36",
+    ".local/workloads-v090/live-sum-2.log": "564ceca46995b634d89e255da051eb1cf7b07d4e9acb6d11b34a1cf0699d03cb",
+    ".local/workloads-v090/live-sum-3/result.json": "00e7e8f80c28610eb17fd47613e4a67adb8fadabb1c0ff369440f4165b0e6f24",
+    ".local/workloads-v090/live-sum-3.log": "eacfa8e4ae1315bdd1c7aa4af2f85ec9d1c9384e367f9084ef9e95e1af1a7133",
+    ".local/workloads-v090/live-sum-4/result.json": "15651c4a134a8e20aa4b3af73a524f0ded13a991627dfe7a273c7e4d907e80ef",
+    ".local/workloads-v090/live-sum-4.log": "ea77c7b62c49a03bdcc71a2fd5102df1f39d8b344601dc0dd61a9005ad0a2cac",
+    ".local/workloads-v090/live-sum-5/result.json": "0cea75f453fc4078abc0abb163ed8e25559a391f9aa6c99f1ef3c40fac4b1756",
+    ".local/workloads-v090/live-sum-5.log": "684ce4ff31105d458b091ac04bc333ab76f15daf303e45906b7a0ccc1c393881",
+    ".local/workloads-v090/live-sum-6/result.json": "db537139d671df9383b8ad18bbcc39cfa7c379d292c3bd09bb2e1fccaaa43431",
+    ".local/workloads-v090/live-sum-6.log": "1f26ed95c817d170bbc50bba57cad1f15fa05b15d13880a918fb9bbcb0f73d7a",
+    ".local/workloads-v090/live-sum-7/result.json": "547e8448316e016353c1e8f3746991f09ce79f8e1cb6e7ac827be62008a61de8",
+    ".local/workloads-v090/live-sum-7.log": "5299ec350fd863c506cf842103095df8dae785045400548ed1362079726db276",
+    ".local/workloads-v090/live-sum-8/result.json": "de5e83551d0fc0651348c5c4335481b51a1147fb9183d2d03637476d9548c9ba",
+    ".local/workloads-v090/live-sum-8.log": "9456e0d260b528659c9f4a3c4bc10da93558f79e35656e222e933ff1c1b702f9",
+    ".local/workloads-v090/live-sum-9/result.json": "0dc1f5509c3a95fc830f11ba9666b5f9a1d20eeac5e5175af37bbdb88147a846",
+    ".local/workloads-v090/live-sum-9.log": "c4c4d9d1e2a657fcbf108ef196feed6c29a4b60cddfb0dea2e415fd3c848561a",
+    ".local/workloads-v090/live-sum.log": "1a2e556706b05f30330137bb2a154260d3f6251792f9634b9f96eb1902af9f00",
+    ".local/workloads-v090/mypy-final.log": "7aac2db92946cc3742a3541e647555bd2f49c8a7edc1af8f027686df0dce06f9",
+    ".local/workloads-v090/mypy-harness-final.log": "8228fcc5ce46d42d01caf3cd941f4e9c5f2bcc372bb5b147a2f0572d2dd675a8",
+    ".local/workloads-v090/openapi-final.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    ".local/workloads-v090/plan-final-2.log": "30f9d40eff742a6cec7bed0832b5284229e138a55a5e516cfa728106d88862f6",
+    ".local/workloads-v090/plan-final.log": "e37ba91566ef92b3d13084d1acb78dfea437324274643c32a01dae651af94474",
+    ".local/workloads-v090/plan-tests.log": "93b656c78c028240c829c2a2f7d5d7a48a8740313a4e75462d56181161396efb",
+    ".local/workloads-v090/postflight.json": "b53523bbab1ee8d45f27daf4c369359c7307b9a47c1cfe12e44a7d7159f21a76",
+    ".local/workloads-v090/postgres-ssl-build-check.log": "b26962032e8ed54d4b2f5f8d09449f07baf621a40b4be1c5bfa6370852d1b6da",
+    ".local/workloads-v090/preservation.json": "e1cb15705b365cf5b36e58a3e9664890da3583138c01362a5b6a301ea5a13b80",
+    ".local/workloads-v090/regression-final.log": "ddb32e2785231d548fecb95944f3eb4803e09d25bd0acd9c95c3e2ee069903dd",
+    ".local/workloads-v090/regression.log": "8f52ef58564c8ac952e22928e24f4f1ffed571a4bd8b0bd5975b74fed0ebd3e8",
+    ".local/workloads-v090/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    ".local/workloads-v090/runtime.tar.json": "89db4137633364d7578c40de7cdacf8940b26f108feaa00f57f09baaf0526d04",
+    ".local/workloads-v090/tls-final.log": "6d0ffbe88e5a75dec6b6aedc484547589e700763806b6800673f0a7415bc302c",
+    ".local/workloads-v090/wheel-verification.json": "b1359e156f4d34eac8f9d563876cf1dd12877f71238d823ff2d44543a909d937",
+    ".local/workloads-v090/witness-clock-final.log": "45a4316c5d092216eae3f80256990902cc17678f91c33c06879bf5e1831fb898",
+    ".local/workloads-v090/witness-regression-final.log": "4cbb05b23e44fedc0996f30d0896d67d9a57628da693f10a3927abf4744f815b"
+  },
+  "postflight": {
+    "objects_absent": 231,
+    "runs": 10,
+    "stack": [
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+        "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+        "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+        "field": "webhooks",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+        "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+        "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+        "field": "webhooks",
+        "unchanged": true
+      }
+    ],
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "EtcdIsVoter": "True",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": true
+      }
+    ]
+  },
+  "clock_measurement": {
+    "gateway_before": "2026-09-21T03:47:20.602246+00:00",
+    "database": "2026-09-21T12:47:20.593831+09:00",
+    "gateway_after": "2026-09-21T03:47:20.603700+00:00",
+    "db_minus_before": -0.008415,
+    "db_minus_after": -0.009869
+  },
+  "initial_local_failures": [
+    "one old incomplete fake gateway binding fixed; regression-final passed",
+    "default uv cache unavailable offline; existing workspace cache built seven wheels",
+    "harness optional fetchone typing fixed; final mypy passed"
+  ],
+  "remaining": [
+    "durable placement registry/CAS/revocation and automated preparation",
+    "drain, rank failures/restarts, continuous drift and independent fence",
+    "independent usage/full return and Credit settlement",
+    "real user multi-node GPU model inference",
+    "production OIDC/DB/TLS/deployment/backup/restore/HA and long-running ETA",
+    "optional web UI"
+  ]
+}

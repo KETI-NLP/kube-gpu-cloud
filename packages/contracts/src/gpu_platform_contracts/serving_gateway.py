@@ -3,7 +3,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field, StringConstraints, model_validator
+from pydantic import Field, IPvAnyAddress, StringConstraints, model_validator
 
 from gpu_platform_contracts.serving_routes import UserServingRoute
 from gpu_platform_contracts.workload_bindings import Digest, ObjectRef
@@ -47,8 +47,76 @@ class UserServingGatewayRoute(UserServingRoute):
     client_policy: ObjectRef
 
 
+class ControlTLSPeer(Contract):
+    address: IPvAnyAddress
+    port: int = Field(strict=True, ge=1024, le=65535)
+    server_name: DNSName | IPvAnyAddress
+    ca_sha256: Digest
+
+    @model_validator(mode="after")
+    def unicast(self):
+        if any(
+            (
+                self.address.is_unspecified,
+                self.address.is_multicast,
+                self.address.is_loopback,
+                self.address.is_link_local,
+            )
+        ):
+            raise ValueError("explicit routable unicast peer required")
+        return self
+
+
+class ServingControlPlane(Contract):
+    contract: Literal["user-serving-control-plane-v1"]
+    frontend_address: IPvAnyAddress
+    listen_port: int = Field(strict=True, ge=1024, le=65535)
+    server_name: DNSName
+    ca_sha256: Digest
+    tls_secret: ObjectRef
+    tls_resource_version: str = Field(strict=True, min_length=1, max_length=128)
+    database: ControlTLSPeer
+    kubernetes: ControlTLSPeer
+
+    @model_validator(mode="after")
+    def frontend(self):
+        if any(
+            (
+                self.frontend_address.is_unspecified,
+                self.frontend_address.is_multicast,
+                self.frontend_address.is_loopback,
+                self.frontend_address.is_link_local,
+            )
+        ):
+            raise ValueError("explicit frontend host required")
+        if str(self.kubernetes.server_name) != str(self.kubernetes.address):
+            raise ValueError("Kubernetes transport requires literal-IP TLS identity")
+        return self
+
+
+class ServingControlGatewayBinding(ServingGatewayBinding):
+    contract: Literal["user-serving-control-gateway-binding-v1"]  # type: ignore[assignment]
+    control_plane: ServingControlPlane
+
+
+GatewayBinding = Annotated[
+    ServingGatewayBinding | ServingControlGatewayBinding, Field(discriminator="contract")
+]
+
+
+def serving_gateway_binding(value):
+    from pydantic import TypeAdapter
+
+    return TypeAdapter(GatewayBinding).validate_python(value)
+
+
+class UserServingControlRoute(UserServingGatewayRoute):
+    contract: Literal["user-serving-control-route-v1"]  # type: ignore[assignment]
+
+
 ServingRoute = Annotated[
-    UserServingRoute | UserServingGatewayRoute, Field(discriminator="contract")
+    UserServingRoute | UserServingGatewayRoute | UserServingControlRoute,
+    Field(discriminator="contract"),
 ]
 
 

@@ -16,6 +16,7 @@ from gpu_platform.domain.models import Problem
 class UserServingCatalog:
     def __init__(self, transports, engine_configs=None, *, uow=None, placements=None):
         self.uow = uow
+        self.control_binding = None
         self.transports = dict(transports)
         self.engine_configs = copy.deepcopy(engine_configs or {})
         self.engines = {}
@@ -83,6 +84,10 @@ class UserServingCatalog:
         from gpu_platform.adapters.user_gateway import UserHTTPSBackend, UserLeaderWitness
         from gpu_platform.adapters.user_lws_runtime import digest
 
+        gateway = group["binding"].get("user_gateway")
+        if gateway and gateway["contract"] == "user-serving-control-gateway-binding-v1":
+            if self.control_binding != gateway:
+                raise ValueError("engine gateway differs from locally approved control binding")
         config = self.engine_configs[profile_id]
         if any(config[k] != str(group[g]) for k, g in (("group_id", "id"), ("lws_uid", "lws_uid"))):
             raise ValueError("engine profile/group mismatch")
@@ -97,7 +102,15 @@ class UserServingCatalog:
                         row = u.user_serving_routes.latest(current["tenant_id"], current["id"])
                         u.user_serving_routes.active(row, u.credit_management.now())
                     self.resolve(row["route"], current).check_current(current)
-                return graph(current)
+                if self.uow is None:
+                    return graph(current)
+                # Freshness is judged by the database, which may be slightly behind
+                # the gateway host. Timestamp before graph reads on that same clock;
+                # do not hold a transaction during I/O or refresh stale observations.
+                with self.uow() as u:
+                    observed_at = u.credit_management.now()
+                observed = graph(current)
+                return {**observed, "observed_at": observed_at.isoformat()}
 
             self.engines[profile_id] = UserHTTPSBackend(config, prove)
         if self.engines[profile_id].config != config:

@@ -206,7 +206,11 @@ def test_private_catalog_accepts_engine_config_and_rejects_cache_drift(
 def test_pinned_ip_with_separate_tls_dns_identity(engine_tls, wrong_name):
     state, g, w, config, _ = engine_tls
     name = "wrong.unit.internal" if wrong_name else "engine.unit.internal"
-    g["binding"]["user_gateway"] = {"tls_server_name": name, "ca_sha256": config["ca_sha256"]}
+    g["binding"]["user_gateway"] = {
+        "contract": "user-serving-gateway-binding-v1",
+        "tls_server_name": name,
+        "ca_sha256": config["ca_sha256"],
+    }
     backend = UserHTTPSBackend({**config, "tls_server_name": name}, lambda _: dict(w))
     try:
         if wrong_name:
@@ -232,7 +236,11 @@ def test_catalog_requires_live_route_check_for_gateway_calls(engine_tls, monkeyp
 
     state, g, w, config, _ = engine_tls
     name = "engine.unit.internal"
-    g["binding"]["user_gateway"] = {"tls_server_name": name, "ca_sha256": config["ca_sha256"]}
+    g["binding"]["user_gateway"] = {
+        "contract": "user-serving-gateway-binding-v1",
+        "tls_server_name": name,
+        "ca_sha256": config["ca_sha256"],
+    }
     config = {**config, "tls_server_name": name}
     checks = []
     monkeypatch.setattr(user_gateway, "UserLeaderWitness", lambda _: lambda _: dict(w))
@@ -271,5 +279,54 @@ def test_catalog_requires_live_route_check_for_gateway_calls(engine_tls, monkeyp
         with pytest.raises(ValueError, match="policy drift"):
             backend.complete(g, str(uuid4()), {}, datetime.now(UTC) + timedelta(seconds=10), w)
         assert len(state.calls) == 1
+    finally:
+        catalog.close()
+
+
+@pytest.mark.parametrize("host_skew_seconds", [-3600, 3600])
+@pytest.mark.parametrize("read_delay_seconds", [1, 6])
+def test_catalog_witness_uses_db_read_start_and_preserves_staleness(
+    engine_tls, monkeypatch, host_skew_seconds, read_delay_seconds
+):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from gpu_platform.adapters import user_gateway
+    from gpu_platform.adapters.user_serving_catalog import UserServingCatalog
+    from gpu_platform.application.user_invocations import witness
+    from gpu_platform.domain.models import Problem
+
+    _, g, w, config, _ = engine_tls
+    now = datetime.now(UTC)
+    state = {"transaction": False, "now": now}
+
+    @contextmanager
+    def uow():
+        state["transaction"] = True
+        try:
+            yield SimpleNamespace(credit_management=SimpleNamespace(now=lambda: state["now"]))
+        finally:
+            state["transaction"] = False
+
+    def read_graph(group):
+        assert not state["transaction"]
+        state["now"] += timedelta(seconds=read_delay_seconds)
+        return {**w, "observed_at": (now + timedelta(seconds=host_skew_seconds)).isoformat()}
+
+    monkeypatch.setattr(user_gateway, "UserLeaderWitness", lambda _: read_graph)
+    catalog = UserServingCatalog(
+        {g["binding"]["cluster_uid"]: SimpleNamespace(close=lambda: None)},
+        {config["profile_id"]: config},
+        uow=uow,
+    )
+    try:
+        _, backend = catalog.engine(config["profile_id"], g)
+        proof = backend.witness(g)
+        assert proof["observed_at"] == now.isoformat()
+        if read_delay_seconds > 5:
+            with pytest.raises(Problem, match="UserServingWitnessChanged"):
+                witness(proof, g, state["now"])
+        else:
+            assert witness(proof, g, state["now"])["group_id"] == str(g["id"])
     finally:
         catalog.close()

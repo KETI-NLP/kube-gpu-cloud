@@ -98,15 +98,17 @@ class UserLeaderWitness:
                 "serviceAccountName",
                 "automountServiceAccountToken",
                 "enableServiceLinks",
-                "hostNetwork",
-                "hostPID",
-                "hostIPC",
                 "securityContext",
                 "volumes",
                 "nodeSelector",
             ):
                 if not projected(expected[key], pod.get(key)):
                     raise ValueError("pod isolation changed")
+            # Core Pod API omits these non-pointer bools when false. Other
+            # isolation fields still require explicit equality with the manifest.
+            for key in ("hostNetwork", "hostPID", "hostIPC"):
+                if not projected(expected[key], pod.get(key, False)):
+                    raise ValueError("pod host isolation changed")
             if (
                 container.get("envFrom")
                 or container.get("volumeDevices")

@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import Field, model_validator
 
-from gpu_platform_contracts.serving_gateway import ServingGatewayBinding
+from gpu_platform_contracts.serving_gateway import GatewayBinding
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_contracts.workloads import Contract
 
@@ -23,7 +23,7 @@ class ServingPlacementProfile(Contract):
     deployment_id: UUID
     revision: int = Field(strict=True, ge=1, le=2**63 - 1)
     runtime: WorkloadBinding
-    gateway: ServingGatewayBinding | None = None
+    gateway: GatewayBinding | None = None
 
     @model_validator(mode="after")
     def scope(self):
