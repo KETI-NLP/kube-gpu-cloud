@@ -12,6 +12,7 @@ import secrets
 import subprocess
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import uuid4
@@ -36,6 +37,23 @@ from validate_reader_provider_live import DIRECT_CA, DIRECT_SERVER
 
 ROOT = Path(__file__).resolve().parents[1]
 POOL = "33333333-3333-4333-8333-333333333333"
+# A bounded user-program delay gives the real API time to record drain while a call is in flight.
+ENGINE = ENGINE.replace(
+    "values=json.loads(self.rfile.read(int(self.headers[\"Content-Length\"])))['values']",
+    "payload=json.loads(self.rfile.read(int(self.headers[\"Content-Length\"])));values=payload['values']",
+).replace(
+    "raw=json.dumps(result).encode();self.send_response(200)",
+    'print(json.dumps({"phase":"response-delay","at":time.time()}),flush=True);time.sleep(min(6,max(0,payload.get("delay_seconds",0))));print(json.dumps({"phase":"response-ready","at":time.time()}),flush=True);raw=json.dumps(result).encode();self.send_response(200)',
+)
+
+ENGINE = ENGINE.replace(
+    "def calc(values):",
+    "def controlled_exit():\n"
+    '    while not os.path.exists("/tmp/stop-rank"): time.sleep(.1)\n'
+    '    print(json.dumps({"phase":"controlled-rank-exit","rank":rank}),flush=True);os._exit(17)\n'
+    "threading.Thread(target=controlled_exit,daemon=True).start()\n"
+    "def calc(values):",
+)
 
 
 def ref(obj):
@@ -1031,16 +1049,46 @@ class Composition:
             admin=True,
             key="backend",
         )
-        result = self.request(
-            "POST", path + "/invoke", {"payload": {"values": [1, 2, 3, 4]}}, key="invoke"
-        )
+        payload: dict = {"values": [1, 2, 3, 4]}
+        if self.args.lifecycle == "drain":
+            payload["delay_seconds"] = 6
+            dep = self.request("GET", "serving-deployments/" + row["id"])
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                future = pool.submit(
+                    self.request, "POST", path + "/invoke", {"payload": payload}, key="invoke"
+                )
+
+                def issued():
+                    with psycopg.connect(self.dsn) as c:
+                        found = c.execute(
+                            "SELECT count(*) FROM control.serving_invocations WHERE state='Issued'"
+                        ).fetchone()
+                        assert found is not None
+                        return found[0]
+
+                wait(issued, lambda count: count == 1, 15)
+                draining = self.request(
+                    "POST",
+                    path + ":drain",
+                    {"grace_seconds": 30, "reason": "CPU in-flight drain"},
+                    revision=dep["revision"],
+                    key="drain",
+                )
+                if draining["state"] != "Draining":
+                    raise ValueError("in-flight request was not draining")
+                denied = self.request(
+                    "POST", path + "/invoke", {"payload": {}}, key="during-drain", allow=(409,)
+                )
+                self.stage("inflight-drain", drain=draining, new_call=denied)
+                result = future.result(timeout=50)
+        else:
+            result = self.request("POST", path + "/invoke", {"payload": payload}, key="invoke")
+        self.stage("invocation-outcome", result=result)
         if result["state"] != "Succeeded" or result["response"]["result"] != (
             20 if self.args.variant == "sum" else 60
         ):
             raise ValueError("engine result mismatch")
-        replay = self.request(
-            "POST", path + "/invoke", {"payload": {"values": [1, 2, 3, 4]}}, key="invoke"
-        )
+        replay = self.request("POST", path + "/invoke", {"payload": payload}, key="invoke")
         if result != replay:
             raise ValueError("invocation replay changed")
         self.stage(
@@ -1072,7 +1120,34 @@ print(json.dumps({'connect_timeouts':count,'connected':False}))
             raise ValueError("negative ingress not proven")
         self.stage("frontend-denied", **denied)
         dep = self.request("GET", "serving-deployments/" + row["id"])
-        if self.args.registry:
+        if self.args.lifecycle in {"rank0", "rank1"}:
+
+            def healthy():
+                with psycopg.connect(self.dsn, row_factory=dict_row) as c:
+                    return c.execute(
+                        "SELECT body FROM control.serving_group_events WHERE group_id=%s AND kind='UserHealthObserved' ORDER BY position DESC LIMIT 1",
+                        (g["id"],),
+                    ).fetchone()
+
+            wait(healthy, lambda record: record and record["body"].get("was_ready"), 20)
+            self.restart()  # New worker must use the persisted graph, not an in-memory baseline.
+            rank = self.args.lifecycle[-1]
+            victim = next(
+                p
+                for p in pods
+                if p["metadata"]["labels"]["leaderworkerset.sigs.k8s.io/worker-index"] == rank
+            )
+            owned = OwnedPod(self.scope, self.args.kubeconfig, self.ns, victim)
+            owned.files({"/tmp/stop-rank": b"controlled-exit-17"})
+            self.stage(
+                "rank-fault-injected",
+                rank=int(rank),
+                pod_uid=victim["metadata"]["uid"],
+                api_process_starts=self.record["api_process_restarts"],
+            )
+        elif self.args.lifecycle == "drain":
+            self.stage("drain-result", drain=self.request("GET", path + "/drain"))
+        elif self.args.registry:
             revoked = self.request(
                 "POST",
                 path + "/placements/" + profile["profile_id"] + ":revoke",
@@ -1109,6 +1184,11 @@ print(json.dumps({'connect_timeouts':count,'connected':False}))
                 key="stop",
             )
         wait(lambda: self.group(row["id"]), lambda x: x["state"] == "ApiAbsent", 40)
+        if self.args.lifecycle in {"rank0", "rank1"}:
+            final_health = healthy()
+            if not final_health or final_health["body"].get("healthy") is not False:
+                raise ValueError("rank fault health stop not proven")
+            self.stage("rank-fault-detected", observation=final_health["body"])
         rejected = self.request(
             "POST", path + "/invoke", {"payload": {"values": [1]}}, key="after-stop", allow=(409,)
         )
@@ -1231,6 +1311,22 @@ print(json.dumps({'connect_timeouts':count,'connected':False}))
                     (self.here / "postgres.log").write_bytes(
                         (self.pg.root / "postgres.log").read_bytes()
                     )
+                if self.pg_started:
+                    try:
+                        with psycopg.connect(self.dsn, row_factory=dict_row) as c:
+                            self.record["failure_journal"] = {
+                                "invocations": c.execute(
+                                    "SELECT id,state,reason,created_at,completed_at,deadline FROM control.serving_invocations"
+                                ).fetchall(),
+                                "health": c.execute(
+                                    "SELECT body,created_at FROM control.serving_group_events WHERE kind='UserHealthObserved' ORDER BY position DESC LIMIT 5"
+                                ).fetchall(),
+                                "groups": c.execute(
+                                    "SELECT id,state,lws_uid,deadline FROM control.serving_groups"
+                                ).fetchall(),
+                            }
+                    except Exception:
+                        self.record["failure_journal_unavailable"] = True
                 self.record["failure_type"] = type(error).__name__
                 self.record["failure_message"] = str(error)[:1000]
                 if hasattr(self, "last_group"):
@@ -1286,6 +1382,7 @@ def main():
     p.add_argument(
         "--registry", action="store_true", help="Publish placement through API; revoke it to stop"
     )
+    p.add_argument("--lifecycle", choices=["revoke", "drain", "rank0", "rank1"], default="revoke")
     p.add_argument("--execute", action="store_true", required=True)
     Composition(p.parse_args()).run()
 

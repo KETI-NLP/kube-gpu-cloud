@@ -1,10 +1,12 @@
 from uuid import UUID
 
 from fastapi import Header
+from gpu_platform_contracts.serving_drain import ServingDrainInput
 from gpu_platform_contracts.serving_gateway import ServingRoute
 from gpu_platform_contracts.serving_placements import ServingPrepareInput
 from gpu_platform_contracts.user_invocations import UserInvocationInput
 
+from gpu_platform.application.serving_drains import ServingDrainService
 from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
 from gpu_platform.application.user_serving_prepare import UserServingPrepareService
 from gpu_platform.application.user_serving_routes import UserServingRouteService
@@ -15,6 +17,30 @@ from gpu_platform.transport.user_workloads import revision_header
 def register_user_serving(app, service, run, token, key, catalog):
     manager = UserServingRouteService(service.uow, catalog)
     path = "/api/v1/user-serving-deployments/{deployment_id}"
+
+    @app.get(path + "/drain")
+    def drain_status(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(
+            lambda: ServingDrainService(service.uow).get(token(authorization), deployment_id)
+        )
+
+    @app.post(path + ":drain")
+    def drain(
+        deployment_id: UUID,
+        body: ServingDrainInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: ServingDrainService(service.uow).request(
+                token(authorization),
+                deployment_id,
+                body.model_dump(),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
 
     @app.post(path + ":prepare")
     def prepare(

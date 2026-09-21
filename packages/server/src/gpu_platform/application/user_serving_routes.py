@@ -228,4 +228,15 @@ class RegisteredUserServingWorker(ServingGroupWorker):
                     except Problem:
                         stop_group(u, actor, d, "PermissionRevoked")
                 u.commit()
-        return super().reconcile()
+        # Local import keeps stop/drain services independent of transport composition.
+        from gpu_platform.application.serving_drains import reconcile_drain
+        from gpu_platform.application.user_serving_health import reconcile_health
+
+        changed = super().reconcile()
+        for candidate in self.candidates():
+            with self.uow() as u:
+                actor, d, g, w = self.lock(u, candidate)
+                if w["desired"] == "Run":
+                    changed += int(reconcile_drain(u, actor, d, g))
+                u.commit()
+        return changed + reconcile_health(self)

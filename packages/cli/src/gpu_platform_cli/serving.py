@@ -17,6 +17,24 @@ def register_serving_cli(app, connection, emit):
     register_backend_cli(serving, connection, emit)
     register_placement_cli(serving, connection, emit)
 
+    @serving.command("drain")
+    def drain(
+        ctx: typer.Context,
+        deployment_id: str,
+        grace_seconds: int = typer.Option(...),
+        reason: str = typer.Option(...),
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Block new calls and wait at most 30 seconds for already issued requests."""
+        with connection(ctx) as client:
+            emit(client.drain_user_serving(deployment_id, grace_seconds, reason, revision, key))
+
+    @serving.command("drain-status")
+    def drain_status(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.user_serving_drain(deployment_id))
+
     @serving.command("complete")
     def complete(ctx: typer.Context, deployment_id: str, spec: Path, key: str = typer.Option(...)):
         """Submit a bounded completion; reusing the same key never sends inference twice."""

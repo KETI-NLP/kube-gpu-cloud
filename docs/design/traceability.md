@@ -1,5 +1,17 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.92: **[진행 중 요청 drain·현재 의존 객체/양 rank 관측·재시작 복구](user-serving-drain-recovery.md)를 구현했다.** API/Python/CLI의 불변 drain 기한, 새 호출 차단·기존 호출의 조건부 완료와 worker 중지를 연결한다. 권한 철회·기한·graph 이상은 즉시 중지가 우선하며 전송된 Credit은 독립 반환 증거 전까지 Unknown이다. [현재 상태](status.md)에서 실제 검증과 남은 범위를 확인한다.
+
+| v0.92 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| API/CLI 정상 중지 유예 | drain request/status·Python client·CLI·schema053 | 0..30초·CAS·동일 key 현재 replay·연장 금지·cancel 권한 |
+| 진행 중 호출과 권한 경쟁 | witness 전/issue tx/결과 tx에서 drain 및 현재 권한 재검사 | 새 호출0·기존 호출 완료 또는 Withheld/Unknown·재전송0 |
+| worker 재시작/기한 복구 | 불변 DB deadline·slot·기존 stop/Unknown 회계 | 성공 slot 해제 후 중지·Unknown 기한 대기·권한 철회 즉시 중지 |
+| 양 rank/의존 객체 drift | 외부 GET·DB 관측 baseline·5초 간격/신선도·UID 조건부 stop | rank0/1 변경·소실·Ready 회귀·관측 중 stop·느린 응답 거절 |
+| 실제 수용과 보존 | 별도 CPU drain/rank scope·임시 DB·UID cleanup | 실제 호출·장애·bootstrap404·executor401·기존 stack/35DB 보존; GPU/독립 정산은 후속 |
+
+아래는 이전 단계 기록이다.
+
 v0.91: **[내구 placement 승인 registry·API/Python/CLI](serving-placement-registry.md)를 연결했다.** 승인 세대 CAS·불변 이력·철회·기한/승인자 재검사와 원자 quota/Credit 준비를 지원한다. 프로필 등록 뒤 API 재시작 없이 실행 준비하며 철회는 기존 중지 경로로 이어진다. graceful drain·독립 사용량/전체 반환/GPU 정산과 운영 배포는 남으며 [현재 상태](status.md)를 따른다.
 
 | v0.91 요구 | 구현 | 검증 |

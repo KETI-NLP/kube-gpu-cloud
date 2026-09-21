@@ -1,5 +1,9 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.92: **[진행 중 요청 drain·현재 의존 객체/양 rank 관측·재시작 복구](docs/design/user-serving-drain-recovery.md)를 구현했다.** API/Python/CLI의 불변 drain 기한, 새 호출 차단·기존 호출의 조건부 완료와 worker 중지를 연결한다. 권한 철회·기한·graph 이상은 즉시 중지가 우선하며 전송된 Credit은 독립 반환 증거 전까지 Unknown이다. [현재 상태](docs/design/status.md)에서 실제 검증과 남은 범위를 확인한다.
+
+아래는 이전 단계 기록이다.
+
 v0.91: **[내구 placement 승인 registry·API/Python/CLI](docs/design/serving-placement-registry.md)를 연결했다.** 승인 세대 CAS·불변 이력·철회·기한/승인자 재검사와 원자 quota/Credit 준비를 지원한다. 프로필 등록 뒤 API 재시작 없이 실행 준비하며 철회는 기존 중지 경로로 이어진다. graceful drain·독립 사용량/전체 반환/GPU 정산과 운영 배포는 남으며 [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

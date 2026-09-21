@@ -1,0 +1,1783 @@
+{
+  "version": "0.92",
+  "date": "2026-09-21",
+  "base_commit": "a66107c",
+  "scope": "UW-LWS-3d-drain/3e-recovery",
+  "validation": {
+    "related_unique_passed": 186,
+    "new_tests_passed": 21,
+    "batches": [
+      {
+        "log": "initial-tests.log",
+        "passed": 68,
+        "failed": 1,
+        "passed_overlap_with_drain_final": 15,
+        "failure_resolved_by": "drain-final.log"
+      },
+      {
+        "log": "drain-final.log",
+        "passed": 30
+      },
+      {
+        "log": "runtime-regression.log",
+        "passed": 102
+      },
+      {
+        "log": "foreign-uid-final.log",
+        "passed": 1
+      },
+      {
+        "log": "harness-final.log",
+        "passed": 7,
+        "overlap": 7
+      }
+    ],
+    "full_suite_collected_only": 3745,
+    "full_suite_executed": false,
+    "ruff": "passed",
+    "formatted_files": 582,
+    "mypy_product_files": 358,
+    "mypy_harness_files": 1,
+    "openapi": "current",
+    "requirements": 268,
+    "handoff_hashes": 11,
+    "remote_ci_executed": false
+  },
+  "runs": [
+    {
+      "directory": "live-drain",
+      "passed": false,
+      "failure_type": "ValueError",
+      "failure_message": "engine result mismatch",
+      "failure_journal": null,
+      "diagnostic_graph": "matched",
+      "created": 25,
+      "cleaned": 25,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789965572.0408854,
+          "remote": 1789965572.406333,
+          "local_after": 1789965572.44159,
+          "offset_lower_seconds": -0.03525710105895996,
+          "offset_upper_seconds": 0.3654475212097168
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "6eaeebaa-488e-48ef-8599-caf6dfe85cb8"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "2a60726e-2961-45c7-b5e5-bcd28d6adf4e"
+          },
+          "database_port": 46833
+        },
+        {
+          "name": "placement-published",
+          "generation": 1,
+          "profile_id": "9ff6cd86-63d8-422f-b154-02176ade350d",
+          "api_process_starts": 1
+        },
+        {
+          "name": "prepared",
+          "group_id": "db4eec37-178b-4cf8-94fe-0fd5b2b8b7ad",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "1e7635c3-ee4d-47f4-b3fc-fa19ad6fd62a"
+        },
+        {
+          "name": "inflight-drain",
+          "drain": {
+            "group_id": "db4eec37-178b-4cf8-94fe-0fd5b2b8b7ad",
+            "requested_by": "11111111-1111-4111-8111-111111111112",
+            "requested_at": "2026-09-21T13:40:54.911767+09:00",
+            "deadline": "2026-09-21T13:41:24.911767+09:00",
+            "grace_seconds": 30,
+            "deployment_revision": 4,
+            "reason": "CPU in-flight drain",
+            "state": "Draining",
+            "deployment_state": "Submitted",
+            "new_invocations_allowed": false,
+            "release_verified": false
+          },
+          "new_call": {
+            "error": {
+              "code": "UserServingDraining",
+              "message": "새 호출이 차단되었거나 drain 기한이 지났습니다.",
+              "retryable": false,
+              "correlation_id": "568cb19f-125c-4107-8140-ee424cb60a14"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/d5474c31-9ec1-4481-a55f-227e8273df45:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5/placements/9ff6cd86-63d8-422f-b154-02176ade350d",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5:drain",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5/invoke",
+          "status": 409,
+          "error_code": "UserServingDraining"
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/444df4ed-9318-4c1a-9a9c-2eb15510def5/invoke",
+          "status": 200,
+          "error_code": null
+        }
+      ],
+      "runtime_bundle_sha256": "c0ae7702462f44bc6136a0f00daac0404edb7944dc7beed51e852765c65956ff",
+      "api_process_starts": 2,
+      "started_at": "2026-09-21T04:39:18.608058+00:00",
+      "finished_at": "2026-09-21T04:42:00.551064+00:00"
+    },
+    {
+      "directory": "live-drain-diagnostic",
+      "passed": true,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_journal": null,
+      "diagnostic_graph": null,
+      "created": 25,
+      "cleaned": 25,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789965786.8477674,
+          "remote": 1789965787.324715,
+          "local_after": 1789965787.3691707,
+          "offset_lower_seconds": -0.044455766677856445,
+          "offset_upper_seconds": 0.476947546005249
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "7f5c6e60-3040-49c2-b6a9-3651b8f30f8d"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "5e3b839d-604f-4061-b0ab-22b5122a6a8c"
+          },
+          "database_port": 51843
+        },
+        {
+          "name": "placement-published",
+          "generation": 1,
+          "profile_id": "6e1e3e13-9935-4785-b9fc-c23dd82d4472",
+          "api_process_starts": 1
+        },
+        {
+          "name": "prepared",
+          "group_id": "4c704e6e-91bb-4962-82c3-6f7a51011e51",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "5730bc2a-6991-4938-9431-361c6b502084"
+        },
+        {
+          "name": "inflight-drain",
+          "drain": {
+            "group_id": "4c704e6e-91bb-4962-82c3-6f7a51011e51",
+            "requested_by": "11111111-1111-4111-8111-111111111112",
+            "requested_at": "2026-09-21T13:44:26.324933+09:00",
+            "deadline": "2026-09-21T13:44:56.324933+09:00",
+            "grace_seconds": 30,
+            "deployment_revision": 4,
+            "reason": "CPU in-flight drain",
+            "state": "Draining",
+            "deployment_state": "Submitted",
+            "new_invocations_allowed": false,
+            "release_verified": false
+          },
+          "new_call": {
+            "error": {
+              "code": "UserServingDraining",
+              "message": "새 호출이 차단되었거나 drain 기한이 지났습니다.",
+              "retryable": false,
+              "correlation_id": "277226cf-194d-4f11-9754-705f676fab81"
+            }
+          }
+        },
+        {
+          "name": "invocation-outcome",
+          "result": {
+            "id": "e7828e6e-c943-499d-b441-68619d1310a7",
+            "deployment_id": "0aaeecfa-c0aa-422a-86a6-8932113be9b2",
+            "group_id": "4c704e6e-91bb-4962-82c3-6f7a51011e51",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:44:55.079388+09:00",
+            "created_at": "2026-09-21T13:44:25.079388+09:00",
+            "completed_at": "2026-09-21T13:44:32.310396+09:00",
+            "response": {
+              "rank": 0,
+              "result": 20,
+              "user_lws_probe": "sum"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          }
+        },
+        {
+          "name": "product-invocation",
+          "result": {
+            "id": "e7828e6e-c943-499d-b441-68619d1310a7",
+            "deployment_id": "0aaeecfa-c0aa-422a-86a6-8932113be9b2",
+            "group_id": "4c704e6e-91bb-4962-82c3-6f7a51011e51",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:44:55.079388+09:00",
+            "created_at": "2026-09-21T13:44:25.079388+09:00",
+            "completed_at": "2026-09-21T13:44:32.310396+09:00",
+            "response": {
+              "rank": 0,
+              "result": 20,
+              "user_lws_probe": "sum"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          },
+          "pods": [
+            {
+              "name": "gp-group-4c704e6e91bb496282c36f7a51011e51-0",
+              "uid": "5b9e1e76-0c55-483c-9045-a4175e96eef7",
+              "node": "workstation1"
+            },
+            {
+              "name": "gp-group-4c704e6e91bb496282c36f7a51011e51-0-1",
+              "uid": "9448de95-b8f0-4fbb-8de3-371271899dbb",
+              "node": "spark-6bd6"
+            }
+          ]
+        },
+        {
+          "name": "frontend-denied",
+          "connect_timeouts": 4,
+          "connected": false
+        },
+        {
+          "name": "drain-result",
+          "drain": {
+            "group_id": "4c704e6e-91bb-4962-82c3-6f7a51011e51",
+            "requested_by": "11111111-1111-4111-8111-111111111112",
+            "requested_at": "2026-09-21T13:44:26.324933+09:00",
+            "deadline": "2026-09-21T13:44:56.324933+09:00",
+            "grace_seconds": 30,
+            "deployment_revision": 4,
+            "reason": "CPU in-flight drain",
+            "state": "Stopping",
+            "deployment_state": "ExecutionUnknown",
+            "new_invocations_allowed": false,
+            "release_verified": false
+          }
+        },
+        {
+          "name": "stopped-unknown-retained",
+          "holds": [
+            {
+              "state": "Released",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "0"
+            },
+            {
+              "state": "Unknown",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "135000"
+            }
+          ],
+          "invocations": [
+            {
+              "state": "Succeeded",
+              "group_id": "4c704e6e-91bb-4962-82c3-6f7a51011e51"
+            }
+          ],
+          "database_unix_sessions": [
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            },
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            }
+          ],
+          "network_tls": [
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "charge_postings": 0,
+          "after_stop": {
+            "error": {
+              "code": "UserServingDraining",
+              "message": "새 호출이 차단되었거나 drain 기한이 지났습니다.",
+              "retryable": false,
+              "correlation_id": "b4c8dd64-0170-4f04-bf9e-1020bc09d2cf"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/3ed29526-7e16-42e0-9af0-831ace84c3fa:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/placements/6e1e3e13-9935-4785-b9fc-c23dd82d4472",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2:drain",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/invoke",
+          "status": 409,
+          "error_code": "UserServingDraining"
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/drain",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/0aaeecfa-c0aa-422a-86a6-8932113be9b2/invoke",
+          "status": 409,
+          "error_code": "UserServingDraining"
+        }
+      ],
+      "runtime_bundle_sha256": "c0ae7702462f44bc6136a0f00daac0404edb7944dc7beed51e852765c65956ff",
+      "api_process_starts": 2,
+      "started_at": "2026-09-21T04:42:53.957444+00:00",
+      "finished_at": "2026-09-21T04:45:58.311263+00:00"
+    },
+    {
+      "directory": "live-rank0",
+      "passed": true,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_journal": null,
+      "diagnostic_graph": null,
+      "created": 25,
+      "cleaned": 25,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789965983.799866,
+          "remote": 1789965984.1610293,
+          "local_after": 1789965984.2545164,
+          "offset_lower_seconds": -0.09348702430725098,
+          "offset_upper_seconds": 0.3611633777618408
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "64ea6a62-c2c0-4c22-bab8-9db4742f4363"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "6fec8fe3-21cc-47bd-ad3e-f88cf4d0b2d5"
+          },
+          "database_port": 59027
+        },
+        {
+          "name": "placement-published",
+          "generation": 1,
+          "profile_id": "910893fd-584a-4e1d-9436-e6dc89c4a28f",
+          "api_process_starts": 1
+        },
+        {
+          "name": "prepared",
+          "group_id": "71374b39-2174-4788-9a1f-c2935bbc8579",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "f8a524dc-10a4-4dae-9769-78d83ac56669"
+        },
+        {
+          "name": "invocation-outcome",
+          "result": {
+            "id": "1a30aa5c-a467-46e4-a771-74a22fcf2716",
+            "deployment_id": "ef6a5f26-3810-481e-a14c-0b2159c14d4c",
+            "group_id": "71374b39-2174-4788-9a1f-c2935bbc8579",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:48:07.622577+09:00",
+            "created_at": "2026-09-21T13:47:37.622577+09:00",
+            "completed_at": "2026-09-21T13:47:44.754318+09:00",
+            "response": {
+              "rank": 0,
+              "result": 60,
+              "user_lws_probe": "squares"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          }
+        },
+        {
+          "name": "product-invocation",
+          "result": {
+            "id": "1a30aa5c-a467-46e4-a771-74a22fcf2716",
+            "deployment_id": "ef6a5f26-3810-481e-a14c-0b2159c14d4c",
+            "group_id": "71374b39-2174-4788-9a1f-c2935bbc8579",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:48:07.622577+09:00",
+            "created_at": "2026-09-21T13:47:37.622577+09:00",
+            "completed_at": "2026-09-21T13:47:44.754318+09:00",
+            "response": {
+              "rank": 0,
+              "result": 60,
+              "user_lws_probe": "squares"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          },
+          "pods": [
+            {
+              "name": "gp-group-71374b39217447889a1fc2935bbc8579-0",
+              "uid": "7834ef35-47b0-434a-bfa6-ee3713e944f3",
+              "node": "workstation1"
+            },
+            {
+              "name": "gp-group-71374b39217447889a1fc2935bbc8579-0-1",
+              "uid": "4b9db5c0-57ec-430a-a7e5-77cbc8d33d64",
+              "node": "spark-6bd6"
+            }
+          ]
+        },
+        {
+          "name": "frontend-denied",
+          "connect_timeouts": 4,
+          "connected": false
+        },
+        {
+          "name": "rank-fault-injected",
+          "rank": 0,
+          "pod_uid": "7834ef35-47b0-434a-bfa6-ee3713e944f3",
+          "api_process_starts": 3
+        },
+        {
+          "name": "rank-fault-detected",
+          "observation": {
+            "reason": "CurrentDependenciesOrRanksUnverified",
+            "healthy": false
+          }
+        },
+        {
+          "name": "stopped-unknown-retained",
+          "holds": [
+            {
+              "state": "Released",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "0"
+            },
+            {
+              "state": "Unknown",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "135000"
+            }
+          ],
+          "invocations": [
+            {
+              "state": "Succeeded",
+              "group_id": "71374b39-2174-4788-9a1f-c2935bbc8579"
+            }
+          ],
+          "database_unix_sessions": [
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            },
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            }
+          ],
+          "network_tls": [
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "charge_postings": 0,
+          "after_stop": {
+            "error": {
+              "code": "UserServingNotInvocable",
+              "message": "현재 호출 가능한 사용자 실행 그룹이 없습니다.",
+              "retryable": false,
+              "correlation_id": "92dccbdb-797f-4763-8abf-2c8d871d7c9b"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/0b6f1720-8098-419f-b675-bb5d13bb119a:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c/placements/910893fd-584a-4e1d-9436-e6dc89c4a28f",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/ef6a5f26-3810-481e-a14c-0b2159c14d4c/invoke",
+          "status": 409,
+          "error_code": "UserServingNotInvocable"
+        }
+      ],
+      "runtime_bundle_sha256": "c0ae7702462f44bc6136a0f00daac0404edb7944dc7beed51e852765c65956ff",
+      "api_process_starts": 3,
+      "started_at": "2026-09-21T04:46:11.848263+00:00",
+      "finished_at": "2026-09-21T04:49:46.047030+00:00"
+    },
+    {
+      "directory": "live-rank1",
+      "passed": true,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_journal": null,
+      "diagnostic_graph": null,
+      "created": 25,
+      "cleaned": 25,
+      "executor_after_cleanup_status": 401,
+      "stack_unchanged": true,
+      "stages": [
+        {
+          "name": "preflight",
+          "nodes": [
+            {
+              "name": "workstation1",
+              "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+              "rank": 0,
+              "architecture": "amd64"
+            },
+            {
+              "name": "spark-6bd6",
+              "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+              "rank": 1,
+              "architecture": "arm64"
+            }
+          ],
+          "stack": [
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+              "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+              "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+              "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+              "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+              "uid": "f3616a92-eaa4-4251-8807-865978237067",
+              "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+              "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+              "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+              "field": "spec"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+              "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+              "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+              "field": "webhooks"
+            },
+            {
+              "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+              "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+              "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+              "field": "webhooks"
+            }
+          ]
+        },
+        {
+          "name": "runtime-bundle",
+          "python": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "name": "gateway-clock",
+          "local_before": 1789966209.3682947,
+          "remote": 1789966209.748849,
+          "local_after": 1789966209.7888508,
+          "offset_lower_seconds": -0.040001869201660156,
+          "offset_upper_seconds": 0.38055419921875
+        },
+        {
+          "name": "api-tls-ready",
+          "gateway": {
+            "name": "gateway",
+            "uid": "2ec15183-eaa6-4e3c-9c65-17798fe35db5"
+          },
+          "frontend": {
+            "name": "frontend",
+            "uid": "5ac520d4-96f0-4e51-8e9e-12354f6c6d8e"
+          },
+          "database_port": 33559
+        },
+        {
+          "name": "placement-published",
+          "generation": 1,
+          "profile_id": "f9e38336-b530-4e82-b965-6ab31cae7d28",
+          "api_process_starts": 1
+        },
+        {
+          "name": "prepared",
+          "group_id": "ec411d07-06eb-4d2f-9f67-547c235afe0e",
+          "deployment_state": "ExecutionPending"
+        },
+        {
+          "name": "submitted",
+          "lws_uid": "6f2233c4-ec0b-448f-a425-4148a4940b1d"
+        },
+        {
+          "name": "invocation-outcome",
+          "result": {
+            "id": "170c1237-1be3-45e0-8d74-b7024be5b140",
+            "deployment_id": "f54a7bac-77de-4846-a6b3-42f92d07b3ad",
+            "group_id": "ec411d07-06eb-4d2f-9f67-547c235afe0e",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:51:54.012275+09:00",
+            "created_at": "2026-09-21T13:51:24.012275+09:00",
+            "completed_at": "2026-09-21T13:51:25.393703+09:00",
+            "response": {
+              "rank": 0,
+              "result": 20,
+              "user_lws_probe": "sum"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          }
+        },
+        {
+          "name": "product-invocation",
+          "result": {
+            "id": "170c1237-1be3-45e0-8d74-b7024be5b140",
+            "deployment_id": "f54a7bac-77de-4846-a6b3-42f92d07b3ad",
+            "group_id": "ec411d07-06eb-4d2f-9f67-547c235afe0e",
+            "state": "Succeeded",
+            "deadline": "2026-09-21T13:51:54.012275+09:00",
+            "created_at": "2026-09-21T13:51:24.012275+09:00",
+            "completed_at": "2026-09-21T13:51:25.393703+09:00",
+            "response": {
+              "rank": 0,
+              "result": 20,
+              "user_lws_probe": "sum"
+            },
+            "reason": null,
+            "automatic_resend_allowed": false
+          },
+          "pods": [
+            {
+              "name": "gp-group-ec411d0706eb4d2f9f67547c235afe0e-0",
+              "uid": "d02e276a-70ae-4154-8a03-180730d7e465",
+              "node": "workstation1"
+            },
+            {
+              "name": "gp-group-ec411d0706eb4d2f9f67547c235afe0e-0-1",
+              "uid": "10eb8f7a-c63d-492e-927c-3c10dc957152",
+              "node": "spark-6bd6"
+            }
+          ]
+        },
+        {
+          "name": "frontend-denied",
+          "connect_timeouts": 4,
+          "connected": false
+        },
+        {
+          "name": "rank-fault-injected",
+          "rank": 1,
+          "pod_uid": "10eb8f7a-c63d-492e-927c-3c10dc957152",
+          "api_process_starts": 3
+        },
+        {
+          "name": "rank-fault-detected",
+          "observation": {
+            "reason": "CurrentDependenciesOrRanksUnverified",
+            "healthy": false
+          }
+        },
+        {
+          "name": "stopped-unknown-retained",
+          "holds": [
+            {
+              "state": "Released",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "0"
+            },
+            {
+              "state": "Unknown",
+              "initial_microcredits": "135000",
+              "unconsumed_microcredits": "135000"
+            }
+          ],
+          "invocations": [
+            {
+              "state": "Succeeded",
+              "group_id": "ec411d07-06eb-4d2f-9f67-547c235afe0e"
+            }
+          ],
+          "database_unix_sessions": [
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            },
+            {
+              "ssl": false,
+              "version": null,
+              "cipher": null,
+              "client_addr": null
+            }
+          ],
+          "network_tls": [
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "peer": "10.1.92.11",
+              "tls": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "charge_postings": 0,
+          "after_stop": {
+            "error": {
+              "code": "UserServingNotInvocable",
+              "message": "현재 호출 가능한 사용자 실행 그룹이 없습니다.",
+              "retryable": false,
+              "correlation_id": "657ba0a9-3eb5-44aa-9f49-f3bcb31dec2b"
+            }
+          }
+        }
+      ],
+      "api_requests": [
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-workload-policies",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/rates/3b115d60-e723-407f-9e12-c404d03b981e:publish",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/rate-bindings/11111111-1111-4111-8111-111111111111/user-lws",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/grants",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/tenant/11111111-1111-4111-8111-111111111110",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/principal/11111111-1111-4111-8111-111111111112",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/team/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "credit/budgets/project/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "credit/enforcement:enable",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments",
+          "status": 201,
+          "error_code": null
+        },
+        {
+          "method": "PUT",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad/placements/f9e38336-b530-4e82-b965-6ab31cae7d28",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad:reserve",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad:prepare",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad/route",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad:start",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad/backend",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad/invoke",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "GET",
+          "path": "capabilities",
+          "status": 200,
+          "error_code": null
+        },
+        {
+          "method": "POST",
+          "path": "user-serving-deployments/f54a7bac-77de-4846-a6b3-42f92d07b3ad/invoke",
+          "status": 409,
+          "error_code": "UserServingNotInvocable"
+        }
+      ],
+      "runtime_bundle_sha256": "c0ae7702462f44bc6136a0f00daac0404edb7944dc7beed51e852765c65956ff",
+      "api_process_starts": 3,
+      "started_at": "2026-09-21T04:49:55.876148+00:00",
+      "finished_at": "2026-09-21T04:53:26.686308+00:00"
+    }
+  ],
+  "acceptance": {
+    "gpu_jobs": 0,
+    "new_persistent_databases": 0,
+    "schema": 53,
+    "credit_settled": false,
+    "database_network_tls": "test-only PostgreSQL SSLRequest TLS terminator; private Unix SCRAM backend",
+    "drain_seconds_bound": 30,
+    "health_interval_seconds": 5,
+    "health_max_observation_seconds": 5,
+    "platform_create_retries": 0,
+    "controller_automatic_pod_replacement_prevented": false,
+    "engine_readiness_sla_accepted": false
+  },
+  "preservation": {
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "frozen_files": 45,
+    "unchanged_sql": 52,
+    "lock_unchanged": true
+  },
+  "wheels": {
+    "wheels": [
+      {
+        "file": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+        "source_data_files": 56
+      },
+      {
+        "file": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "sha256": "def3ef9fb77cdd209676298057edee9d2076c6c34c4264680f733bf739d50adb",
+        "source_data_files": 14
+      },
+      {
+        "file": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "sha256": "d1cf3418a58be7f74c97e40bc629d64e951d18720d6fe60c460d27e59c26a30e",
+        "source_data_files": 6
+      },
+      {
+        "file": "gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "sha256": "62a2a30d8502869f975912a956124f7cabd23343c530d87632b7cf9f81b0185b",
+        "source_data_files": 23
+      },
+      {
+        "file": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+        "source_data_files": 29
+      },
+      {
+        "file": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "sha256": "eb5b1805e2344a726b91f589f0f73034f6977b98ec1bc4ec05291d7598d92210",
+        "source_data_files": 286
+      },
+      {
+        "file": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+        "source_data_files": 8
+      }
+    ],
+    "matched_source_data_files": 422
+  },
+  "raw_sha256": {
+    ".local/workloads-v092/auth-test.log": "8016fb5dc2ff15b728ce3a0347070ffa609bd03ad035b6865f808a8023f258d7",
+    ".local/workloads-v092/build.log": "055aa21742d57d52ce8d6bc8e6f32fa7a0cfde31ba2c35d4885333b3deb8904d",
+    ".local/workloads-v092/collect.log": "26db42a00929c7ea8a66ac9c763f8f48e096e3c1650925e711b739c0267206aa",
+    ".local/workloads-v092/design.log": "00a55ce27eb777be62815ee746318d5a8b2d7168cbedd672a859dd2af7fd3ae0",
+    ".local/workloads-v092/drain-final.log": "f7d0107f27d57bb0393b0c7b492037dfe5f56e800eb9e37d729b9e964477026f",
+    ".local/workloads-v092/foreign-uid-final.log": "ba8870e4049611e02a3febe98c29839ac3eb31f80512dd80984beb8145bb5b2b",
+    ".local/workloads-v092/foreign-uid.log": "b9d2fce17d63b6b4c469d99b6b046788f3c0aa6a83b2c1d66edb685d62aac5a7",
+    ".local/workloads-v092/format.log": "92dbf814afca1295560a210209df32bf8fd8e50ba4376de99cef3c86b6714768",
+    ".local/workloads-v092/harness-final.log": "91eabea8e89facbf641da8f5e80e3ce3be4e7893420e6298473443f1d0feb93e",
+    ".local/workloads-v092/initial-tests.log": "609303099be7b7bc2e39397be4a60bd0e68def798240bb10031e97b751c87dc8",
+    ".local/workloads-v092/live-drain/result.json": "5e26f3ca0afb9fb195c4ec3b1c0dd3676fd5c449f69571061aace1d42e6121f2",
+    ".local/workloads-v092/live-drain-diagnostic/result.json": "c8d13f64e5200c3f4b078311eb6ae674b96a99698a2a937d424826fc92a63b83",
+    ".local/workloads-v092/live-drain-diagnostic.log": "141c5672ebc7898d3109e47ea46caa6ae4a2e75f0147396173fa2fe15801884c",
+    ".local/workloads-v092/live-drain.log": "c292604e0c9ec2514ec64ca96ace55bdf7778901ad26bcdbae6c3dbdf5d25cf7",
+    ".local/workloads-v092/live-rank0/result.json": "bfb964b7596617c4afbed1ae052184fc0d0796ff5cc5c4e4a562332e06bf7b85",
+    ".local/workloads-v092/live-rank0.log": "fa4e3eace7ff0861da742470a9e8ac12432cc8425db60949ab45d98eaaa8a6f0",
+    ".local/workloads-v092/live-rank1/result.json": "e49f1dd26a130f6104ea7447e02f1d8aadb5c7f4521506daa97a4cb5ed73279f",
+    ".local/workloads-v092/live-rank1.log": "fa4e3eace7ff0861da742470a9e8ac12432cc8425db60949ab45d98eaaa8a6f0",
+    ".local/workloads-v092/mypy-harness.log": "5d4b6d285b77932e3d08212c3b4974d0a803f98ec60408ac6ccf6a063fa6c19e",
+    ".local/workloads-v092/mypy-initial.log": "268ac14e705449da99a0c9c6e3a90f4e5c502c984d786e7e963797c939ab3619",
+    ".local/workloads-v092/mypy.log": "23809e8f215f5a72fefeb66fdba76e14d6b9759d3cc2d5c3579a9a26e3ed9b71",
+    ".local/workloads-v092/openapi.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    ".local/workloads-v092/postflight.json": "58674a5a12f00834edcaf5187d280d7c004106965c08553ab47f1652ef4ff558",
+    ".local/workloads-v092/preflight.json": "98e258429d026e6b8bdf94c36910512b5e9edf1dafdc541b17b3f1d422a869d4",
+    ".local/workloads-v092/preservation.json": "b054a72f46937d6876b49549abdf6c4033de2519cd96d52470f618db19556f88",
+    ".local/workloads-v092/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    ".local/workloads-v092/runtime-regression.log": "138ab4a62001482e437ea5cd62f9538bd1117f3d4dab23db55fbebf34793696d",
+    ".local/workloads-v092/runtime.tar.json": "62dcd6260c65d01593c773963750e135785348c3b402e2f3296325e7be380050",
+    ".local/workloads-v092/wheel-verification.json": "16c698e9ea242bb71568938b38c424b172cd007f51ad8592b132458944bc0f38"
+  },
+  "postflight": {
+    "objects_absent": 100,
+    "runs": 4,
+    "stack": [
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-admission",
+        "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+        "sha256": "5f0714c316226513cf8f4aaef3b2a334db5731dba8a4b9f4c3063d92111fa9cd",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-controllers",
+        "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+        "sha256": "6f5c4c096a49f3ba78612376ed7ee6b9f23a01a5737cfb36bc0e7a468c7494ac",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/volcano-system/deployments/volcano-scheduler",
+        "uid": "f3616a92-eaa4-4251-8807-865978237067",
+        "sha256": "c0d25d785923cb3e18c4ec01f74a780c53abb82bacf5b1ff953e975dbd53368c",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/apps/v1/namespaces/lws-system/deployments/lws-controller-manager",
+        "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+        "sha256": "7331f223065fba516c95a74c3f522f833ae332ed401ea9d44b8352d114e07b09",
+        "field": "spec",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/lws-mutating-webhook-configuration",
+        "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+        "sha256": "b0207837bd777c616366160761665accdb7027fa06262e27d22678cacb800a10",
+        "field": "webhooks",
+        "unchanged": true
+      },
+      {
+        "path": "/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/lws-validating-webhook-configuration",
+        "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+        "sha256": "49a274b07e40594ea4513c7cecb48668e6e852c28fcdc9b7b518c3bbb1b5dd4d",
+        "field": "webhooks",
+        "unchanged": true
+      }
+    ],
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "EtcdIsVoter": "True",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": true
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "conditions": {
+          "NetworkUnavailable": "False",
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "unschedulable": false
+      }
+    ]
+  },
+  "initial_local_failures": [
+    "API test expected403 for another project; existing authorization correctly returned404; corrected expectation and final drain tests passed",
+    "foreign-UID test referenced nonexistent synthetic api.obj; corrected to existing objects map; final test passed",
+    "harness payload typing and optional fetchone typing corrected; final mypy passed"
+  ],
+  "live_failure_boundary": "First six-second delayed drain blocked new calls but did not satisfy the result check. Detailed request outcome was not captured then; root cause remains unconfirmed. Added outcome and safe journal diagnostics; same six-second condition passed in a new scope without changing product code. Initial failure retained.",
+  "remaining": [
+    "independent usage/full return/fence and Credit settlement",
+    "real user multi-node GPU model inference",
+    "durable engine registry and automatic scope preparation",
+    "production OIDC/tenant bootstrap/CLI login/DB/TLS/deployment/backup/restore/HA and long-running ETA",
+    "optional web UI"
+  ]
+}

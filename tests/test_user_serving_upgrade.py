@@ -16,7 +16,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 
 
-@pytest.mark.parametrize("version", [49, 50, 51])
+@pytest.mark.parametrize("version", [49, 50, 51, 52])
 def test_upgrade_preserves_legacy_draft_and_oidc_mapping(postgres, version):
     name = "serving_upgrade_" + uuid4().hex[:12]
     with psycopg.connect(postgres, autocommit=True) as c:

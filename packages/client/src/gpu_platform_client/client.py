@@ -720,6 +720,26 @@ class Client:
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 
+    def drain_user_serving(self, deployment_id, grace_seconds, reason, revision, key):
+        from uuid import UUID
+
+        from gpu_platform_contracts.serving_drain import ServingDrainInput
+
+        body = ServingDrainInput(grace_seconds=grace_seconds, reason=reason)
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}:drain",
+            json=body.model_dump(),
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def user_serving_drain(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET", f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/drain"
+        )
+
     def user_serving_placements(self, deployment_id, *, after_id=None, limit=50):
         from uuid import UUID
 

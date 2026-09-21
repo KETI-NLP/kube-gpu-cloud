@@ -10332,6 +10332,29 @@
         "title": "ServingDraftView",
         "type": "object"
       },
+      "ServingDrainInput": {
+        "additionalProperties": false,
+        "properties": {
+          "grace_seconds": {
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Grace Seconds",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grace_seconds",
+          "reason"
+        ],
+        "title": "ServingDrainInput",
+        "type": "object"
+      },
       "ServingGatewayBinding": {
         "additionalProperties": false,
         "properties": {
@@ -24830,6 +24853,60 @@
         "summary": "Revoke Backend"
       }
     },
+    "/api/v1/user-serving-deployments/{deployment_id}/drain": {
+      "get": {
+        "operationId": "drain_status_api_v1_user_serving_deployments__deployment_id__drain_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Drain Status"
+      }
+    },
     "/api/v1/user-serving-deployments/{deployment_id}/invocations/{invocation_id}": {
       "get": {
         "operationId": "get_api_v1_user_serving_deployments__deployment_id__invocations__invocation_id__get",
@@ -25670,6 +25747,102 @@
           }
         },
         "summary": "Revoke"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}:drain": {
+      "post": {
+        "operationId": "drain_api_v1_user_serving_deployments__deployment_id__drain_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingDrainInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Drain"
       }
     },
     "/api/v1/user-serving-deployments/{deployment_id}:prepare": {

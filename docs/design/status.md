@@ -1,3 +1,29 @@
+# v0.92 현재 상태 — drain·양 rank 장애 관측·worker 재시작 복구
+
+2026-09-21 KST, 기반 `a66107c`, branch main. [설계·API/상태·운영 규칙·다음 티켓](user-serving-drain-recovery.md) → [검증 JSON](../evidence/user-serving-drain-recovery-2026-09-21.json)을 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**정상 중지의 유예와 현재 상태 관측을 API/Python/CLI·전용 worker에 연결했다.** schema053은 group별 불변 drain 요청·요청자·DB 시각·기존 실행 기한 내 최대30초 deadline을 저장한다. 소유자/project manager의 cancel 권한, 현재 배포 CAS·같은 key 현재 replay를 적용하며 연장/취소/다른 key 덮어쓰기를 금지한다. `serving drain/drain-status`로 조작한다.
+
+drain은 새 호출을 witness 전과 issue transaction에서 차단하고 이미 발행된 요청만 기존 호출/실행/drain 기한 안에서 마무리하게 한다. 현재 사용자·승인·route·backend·양 rank 신원이 유효해야 결과를 반환한다. 성공 slot 해제 후 worker가 stop하고, Unknown/Withheld는 종료가 미확인이므로 deadline까지만 기다린다. 권한 철회·기한·명시 stop은 유예에 우선한다. 요청 재전송이나 quota/Credit 기한 연장은 없다.
+
+전용 worker는 외부 GET으로 현재 의존 객체와 graph를 검사하고, DB transaction 밖의 관측 뒤 current group/의향/event position과5초 신선도를 검증한다.5초 주기와 양 rank UID/Ready baseline이 DB에 남는다. 부분 startup은 허용하지만 Ready 이후 Pending 회귀·rank 소실/교체·현재 의존 객체 불일치/조회 실패는 stop한다. 다른 LWS UID는 삭제하지 않고 Unknown으로 남긴다. 플랫폼의 Create 재전송은 없으며 controller 자체의 Pod 재생성을 예방한다고 주장하지 않는다. `healthy=true`/Pending도 endpoint 준비 완료가 아니고, 클러스터 전체 장애 검출/HA SLA는 미수용이다.
+
+**실제 두 CPU 노드에서 drain과 각 rank 장애를 검증했다.** drain scope는 사용자 응답6초 지연 중 drain→새 호출409→기존 결과20→자동 중지·ApiAbsent를 확인했다. rank0/rank1 scope는 정상 결과60/20과 graph를 기록한 뒤 API/worker를 재시작하고, 해당 rank의 전용 marker로 시험 프로그램만 exit17시켰다. 저장된 baseline으로 이상을 검출하고 기존 그룹을 중지했다. 실제 CLI는 loopback API 시험이며 클러스터 caller는 HTTP client다.
+
+첫 drain scope는 새 호출 차단은 통과했으나 결과 조건이 맞지 않아 실패했다. 당시 상세 요청 응답이 보존되지 않아 근본 원인은 미확인이다. 안전한 journal/health·응답 진단을 보완했고 제품 코드 변경 없이 동일6초 조건의 새 scope가 통과했다. 실패를 성공 횟수에 포함하지 않는다. 원시 자료와 bundle hash는 검증 JSON 및 `.local/workloads-v092/`에 남긴다.
+
+각 성공 시험은 단일 invocation/replay·부정 frontend 차단·중지 후409를 확인했다. 미전송 이전 hold는 Released, 발송된135,000μC는 Unknown, Charge0이다. **ApiAbsent는 독립 물리 반환/정산 완료가 아니며 실제 GPU 추론은 이번 범위가 아니다.** 임시 DB 네트워크 TLS는 시험용 SSLRequest TLS 종단→private Unix/SCRAM이고 운영 DB/TLS/HA와 구분한다.
+
+관련 고유 **186시험 최종 통과**(신규21개). 초기69개 중 권한 기대값1개 실패는 drain 최종30개에서 수정 확인했으며, 타 UID 시험의 fixture 오타도 수정 후 통과했다. runtime/TLS/prepare102개, 실제 CLI·동시 요청·worker 재시작·기한/권한·부분 graph/다른 UID·schema049/050/051/052→053 업그레이드를 포함한다. 전체3,745개는 수집만 했다. Ruff/format582파일·mypy358제품/1harness·OpenAPI/268요구/원본11hash·7wheel/422source/data를 확인했다. 운영 실행 그래프 전체의 upgrade·remote CI·전체 suite 실행을 주장하지 않는다.
+
+실패1scope·성공3scope의 bootstrap100객체를 모두 UID 조건부 정리·사후404로 확인했고 executor4개401·기존 controller4/webhook2 UID/설정을 보존했다. 개발 호스트와 workstation1·spark-6bd6 worker를 구분하며 workstation2는 control-plane/etcd·cordoned다. 세 노드 Ready·압력 없음을 관측했다. 기존35DB 모두 정지, SQL001..052·uv.lock·동결45파일 보존, GPU/PVC/host/기존 controller 변경0·기존DB 시작/migrate0·새 persistent DB0이다. workstation1 디스크 수리나 CSI 내구성을 주장하지 않는다. wheel은 `.local/wheels-v092/`에 있다.
+
+**다음 묶음은 UW-LWS-4-account**: 독립 사용량·전체 반환·fence와 Credit 원장을 연결하고 누락/중복/지연 보고·재시작에서1회 정산을 검증한다. 그다음 실제 사용자 GPU 모델의 양 rank 추론을 수용한다. engine registry/scope 자동 준비·운영 SSO/tenant bootstrap·CLI login·운영 DB/TLS/배포/backup restore/HA·장기 ETA·선택 UI가 별도 남는다. 일반 운영 gate `serving=false`, draft `execution_enabled=false`, `endpoint=null`을 유지하고 기존35DB를 재개하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.91 현재 상태 — 내구 placement 승인 registry·철회·API/CLI
 
 2026-09-21 KST, 기반 `63070fc`, branch main. [설계·운영 순서·후속 티켓](serving-placement-registry.md) → [검증 JSON](../evidence/serving-placement-registry-2026-09-21.json) → [실제 CPU 시험 범위](serving-placement-registry-live-review.md)를 읽는다. 최종 commit은 `git log -1`로 확인한다.

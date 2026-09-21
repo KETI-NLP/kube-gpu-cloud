@@ -233,3 +233,26 @@ class RegisteredUserLwsRuntime:
 
     def observe(self, group):
         return self.resolve(group).observe(group)
+
+    def health(self, group):
+        from gpu_platform.adapters.user_gateway import UserLeaderWitness
+
+        with self.uow() as u:
+            approval = u.serving_placements.active_for_group(group, u.credit_management.now())
+            if (
+                approval
+                and self.catalog.placement_stamp(approval["profile"]) != approval["catalog_sha256"]
+            ):
+                raise Problem(
+                    "UserServingPlacementCatalogChanged", 409, "현재 transport 승인이 다릅니다."
+                )
+        runtime = self.resolve(group)
+        runtime.check_current(group)
+        observed = runtime.observe(group)
+        if observed["state"] == "GroupReady":
+            proof = UserLeaderWitness(runtime.api)(group)
+            if set(proof["pod_uids"]) != set(observed["pod_uids"]):
+                raise Problem(
+                    "UserServingWitnessChanged", 409, "관측 중 rank 신원이 변경되었습니다."
+                )
+        return observed

@@ -19,7 +19,8 @@ from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_backends import backend_revision
 
 
-def live_user(u, actor, deployment, group):
+def live_user(u, actor, deployment, group, invocation=None):
+    u.serving_drains.admissible(group, u.credit_management.now(), invocation)
     u.serving_placements.active_for_group(group, u.credit_management.now())
     owner = u.identity.for_admission(actor.tenant_id, deployment["owner_id"])
     u.identity.authorize(owner, deployment["project_id"], "submit")
@@ -279,7 +280,7 @@ class UserInvocationService(ServingInvocationService):
             with self.uow() as u:
                 actor, d = self.access(u, credential, deployment_id, lock=True)
                 current = u.serving_groups.get(actor.tenant_id, deployment_id, lock=True)
-                live_user(u, actor, d, current)
+                live_user(u, actor, d, current, row)
                 current_backend(u, self.catalog, current, registration)
                 now = u.credit_management.now()
                 after = witness(after, current, now)
