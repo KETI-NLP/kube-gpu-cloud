@@ -1,3 +1,34 @@
+# v0.113 현재 상태 — pinned API live/ready acceptance
+
+2026-09-22 KST, 기반 `506d379`, branch main, schema057. [API health 계약](pilot-api-health-acceptance.md) →
+[검증 JSON](../evidence/pilot-api-health-acceptance-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 current materialization/config/service receipt를 pinned HTTPS health에 연결했다.** host receipt가 source
+config SHA를 보존하고, 같은 lock에서 account/unit/credential와 current successful service receipt를 다시 검증한다.
+operation은 bundle/materialization/service receipt/source config/PEM·leaf identity/listener/expected-current를 CAS로 묶는다.
+real probe는 TLS1.2+, request 전 exact leaf pin, bounded HTTP/JSON으로 `/health/live`와 `/health/ready`를 확인한다.
+
+owner-private intent·별도 hash-chain event·success/failure receipt는 intent/live/success receipt/event와 failure
+receipt/event 중단을 복구한다. 8동시 writer 중 하나만 성공하고 current replay만 멱등이다. service reconcile이 새로
+생기거나 config/service/receipt가 drift하면 과거 health는 stale/fail closed한다. health 실패는 service, migration,
+dispatch, 회계·Credit·Unknown 상태를 변경하지 않는다.
+
+신규 **12개가 12/12**, host/service/health 직접 **45개가 45/45**, 확대 관련 **119개가 119/119** 통과했다.
+전체 **4,004개는 수집만** 했고 실행 성공으로 세지 않는다. 확대 시험은 새 `/tmp` PostgreSQL, 격리 filesystem,
+fake service manager와 실제 localhost TLS handshake만 사용했다. 실제 systemd/API process, `/`, account, cluster/GPU는
+변경하지 않았다. 정적/wheel/보존의 최종 수치는 검증 JSON을 따른다.
+
+**이는 실제 pilot host API 수용이나 P2-D1 완료가 아니다.** `api_readiness_validated=true`는 로컬 계약 시험에서
+pinned endpoint의 process/DB-schema 응답 의미만 검증한 결과다. `cluster_readiness_validated=false`,
+`gpu_physical_return_validated=false`이며 service/API 실패로 반환·fence·원장/Credit·Unknown 해제를 추정하지 않는다.
+승인된 host/config가 있으면 real systemd 뒤 제품 API와 credential 격리·worker restart/rollback을 수용한다. 없으면 다음
+독립 티켓은 journal redaction/retention/disk-full과 managed DB/archive backup 책임·검증 경로다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.112 현재 상태 — 내구 systemd reconcile·process health
 
 2026-09-22 KST, 기반 `884834b`, branch main, schema057. [service reconcile 계약](pilot-service-reconcile.md) →

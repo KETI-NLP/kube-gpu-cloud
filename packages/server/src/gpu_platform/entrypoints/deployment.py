@@ -630,6 +630,22 @@ def main():
     service_recover.add_argument("--execute", action="store_true")
     service_status = subparsers.add_parser("host-service-status")
     service_status.add_argument("--target-root", type=Path, required=True)
+    health_plan = subparsers.add_parser("api-health-acceptance-plan")
+    health_plan.add_argument("--target-root", type=Path, required=True)
+    health_plan.add_argument("--config", type=Path, required=True)
+    health_accept = subparsers.add_parser("accept-api-health")
+    health_accept.add_argument("--target-root", type=Path, required=True)
+    health_accept.add_argument("--config", type=Path, required=True)
+    health_accept.add_argument("--expected-current", required=True)
+    health_accept.add_argument("--operation-id", required=True)
+    health_accept.add_argument("--execute", action="store_true")
+    health_recover = subparsers.add_parser("recover-api-health")
+    health_recover.add_argument("--target-root", type=Path, required=True)
+    health_recover.add_argument("--config", type=Path, required=True)
+    health_recover.add_argument("--execute", action="store_true")
+    health_status = subparsers.add_parser("api-health-status")
+    health_status.add_argument("--target-root", type=Path, required=True)
+    health_status.add_argument("--config", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "manifest":
@@ -968,6 +984,43 @@ def main():
                     )
                 else:
                     result = recover_host_services(args.target_root, manager, execute=args.execute)
+        elif args.command in {
+            "api-health-acceptance-plan",
+            "accept-api-health",
+            "recover-api-health",
+            "api-health-status",
+        }:
+            from gpu_platform.entrypoints.deployment_health import (
+                PinnedTLSAPIHealthProbe,
+                accept_api_health,
+                api_health_acceptance_plan,
+                api_health_status,
+                recover_api_health,
+            )
+
+            if args.command == "api-health-acceptance-plan":
+                result = api_health_acceptance_plan(args.target_root, args.config)
+            elif args.command == "api-health-status":
+                result = api_health_status(args.target_root, args.config)
+            else:
+                if args.target_root != Path("/"):
+                    raise ValueError("CLI API health acceptance requires real host root")
+                checked = load(args.config, "api")
+                probe = PinnedTLSAPIHealthProbe(checked)
+                if args.command == "accept-api-health":
+                    expected = None if args.expected_current == "none" else args.expected_current
+                    result = accept_api_health(
+                        args.target_root,
+                        args.config,
+                        expected,
+                        args.operation_id,
+                        probe,
+                        execute=args.execute,
+                    )
+                else:
+                    result = recover_api_health(
+                        args.target_root, args.config, probe, execute=args.execute
+                    )
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

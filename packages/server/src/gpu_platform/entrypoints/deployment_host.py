@@ -23,8 +23,8 @@ from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 
 ROOT_CONTRACT = "gpu-platform-host-install-root/v1"
 EVENT_CONTRACT = "gpu-platform-host-install-event/v1"
-INTENT_CONTRACT = "gpu-platform-host-install-intent/v1"
-RECEIPT_CONTRACT = "gpu-platform-host-materialization-receipt/v1"
+INTENT_CONTRACT = "gpu-platform-host-install-intent/v2"
+RECEIPT_CONTRACT = "gpu-platform-host-materialization-receipt/v2"
 STATE_NAME = "gpu-platform/host-install"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 EVENT_NAME = re.compile(r"([0-9]{20})-([0-9a-f]{64})\.json")
@@ -385,6 +385,10 @@ def _state(target, *, lock: bool):
         "service-intent.json",
         "service-receipt.json",
         "service-failure.json",
+        "health-events",
+        "health-intent.json",
+        "health-receipt.json",
+        "health-failure.json",
     }
     if (
         not names <= {"state.json", "events", "transactions"} | optional
@@ -474,6 +478,7 @@ def _applied(state: Path, marker):
         "deployment_id",
         "schema_version",
         "bundle_sha256",
+        "source_config_sha256",
         "operation_id",
         "request_sha256",
         "accounts",
@@ -512,7 +517,13 @@ def _applied(state: Path, marker):
         raise ValueError("host materialization deployment changed")
     _uuid(value["operation_id"], "host install operation")
     _account_receipt(value["accounts"])
-    for name in ("bundle_sha256", "request_sha256", "passwd_sha256", "group_sha256"):
+    for name in (
+        "bundle_sha256",
+        "source_config_sha256",
+        "request_sha256",
+        "passwd_sha256",
+        "group_sha256",
+    ):
         _digest(value[name], name)
     for kind in ("units", "credentials"):
         _file_receipts(value[kind], kind)
@@ -611,6 +622,7 @@ def _intent(transaction: Path):
         "operation_id",
         "request_sha256",
         "bundle_sha256",
+        "source_config_sha256",
         "expected_current",
         "accounts",
         "passwd_sha256",
@@ -631,12 +643,19 @@ def _intent(transaction: Path):
     operation_id = _uuid(value["operation_id"], "host install operation")
     if UUID(operation_id).hex != match.group(1):
         raise ValueError("host install transaction operation changed")
-    for name in ("request_sha256", "bundle_sha256", "passwd_sha256", "group_sha256"):
+    for name in (
+        "request_sha256",
+        "bundle_sha256",
+        "source_config_sha256",
+        "passwd_sha256",
+        "group_sha256",
+    ):
         _digest(value[name], f"host install intent {name}")
     if value["expected_current"] is not None:
         _digest(value["expected_current"], "host install expected current bundle")
     request = {
         "bundle_sha256": value["bundle_sha256"],
+        "source_config_sha256": value["source_config_sha256"],
         "expected_current": value["expected_current"],
         "passwd_sha256": value["passwd_sha256"],
         "group_sha256": value["group_sha256"],
@@ -729,6 +748,7 @@ def _finish(state, marker, events, target, transaction, *, fail_after=None):
         "deployment_id": marker["deployment_id"],
         "schema_version": SCHEMA_VERSION,
         "bundle_sha256": intent["bundle_sha256"],
+        "source_config_sha256": intent["source_config_sha256"],
         "operation_id": intent["operation_id"],
         "request_sha256": intent["request_sha256"],
         "accounts": intent["accounts"],
@@ -793,6 +813,7 @@ def apply_host_release(
         current = None if applied is None else applied["bundle_sha256"]
         request = {
             "bundle_sha256": expected_sha256,
+            "source_config_sha256": manifest["source_config_sha256"],
             "expected_current": expected_current,
             "passwd_sha256": target["passwd_sha256"],
             "group_sha256": target["group_sha256"],
@@ -846,6 +867,7 @@ def apply_host_release(
             "operation_id": operation_id,
             "request_sha256": request_sha256,
             "bundle_sha256": expected_sha256,
+            "source_config_sha256": manifest["source_config_sha256"],
             "expected_current": expected_current,
             "accounts": accounts,
             "passwd_sha256": target["passwd_sha256"],

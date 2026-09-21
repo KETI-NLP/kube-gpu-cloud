@@ -1,5 +1,15 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.113: **[pilot API health acceptance](pilot-api-health-acceptance.md)이 current materialization/config/service receipt와
+pinned HTTPS `/health/live`·`/health/ready`를 CAS·내구 receipt로 결합한다. localhost TLS 검증이며 실제 host 수용은 아니다.**
+
+| v0.113 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| current binding | `deployment_health._bindings`, host receipt source config SHA | materialization/config/service receipt drift는 network 전 거부 |
+| pinned transport | `PinnedTLSAPIHealthProbe` | TLS1.2+, request 전 leaf DER pin, bounded exact HTTP/JSON |
+| crash/CAS | health intent/event/success/failure receipt | success/failure 중단 복구, 8 writer1회, replay/conflict |
+| 의미 제한 | receipt의 API/cluster/GPU flag 분리 | API readiness만 true, cluster·physical return은 false |
+
 v0.112: **[pilot service reconcile](pilot-service-reconcile.md)이 v0.111 current materialization을 내구 service
 lifecycle에 연결한다.** fake manager의 상태 기계 검증이며 실제 systemd/health 운영 수용은 아니다.
 

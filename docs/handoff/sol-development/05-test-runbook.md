@@ -185,10 +185,37 @@ source/dispatch, cluster/GPU/authority는 별도 수용한다. 실패하면 stat
 하지 않는다. v0.111 CAS로 reviewed 이전 bundle을 다시 materialize한 다음 `--expected-current none`의 새 operation으로
 reconcile한다. safe-stop failure를 GPU 반환이나 Unknown/Credit 해제 근거로 사용하지 않는다.
 
+v0.113 health plan/status는 current source config와 host/service receipt를 다시 읽지만 network에 접촉하지 않는다.
+
+```bash
+gpu-platform-deploy api-health-acceptance-plan --target-root /approved/isolated-root \
+  --config /absolute/private/path/pilot.json
+gpu-platform-deploy api-health-status --target-root /approved/isolated-root \
+  --config /absolute/private/path/pilot.json
+```
+
+실제 probe/recovery CLI는 target `/`만 허용한다. 승인된 pilot host에서 current service receipt와 config SHA를 기록하고
+systemd reconcile 직후 실행한다. `--expected-current`는 첫 수용이면 `none`, 같은 service generation의 재수용이면 plan의
+`current_accepted_service_receipt_sha256`이다.
+
+```bash
+gpu-platform-deploy accept-api-health --target-root / \
+  --config /absolute/private/path/pilot.json --expected-current none \
+  --operation-id NEW_OPERATION_UUID --execute
+gpu-platform-deploy recover-api-health --target-root / \
+  --config /absolute/private/path/pilot.json --execute
+gpu-platform-deploy api-health-status --target-root / \
+  --config /absolute/private/path/pilot.json
+```
+
+receipt의 API readiness는 pinned `/health/live`와 DB/schema `/health/ready` 범위다. cluster/GPU/worker dispatch 또는
+물리 반환을 증명하지 않으며 실패 시 timeout/SQL로 reservation·Credit·slot·Unknown을 해제하지 않는다.
+
 직접 회귀는 다음과 같다.
 
 ```bash
-.venv/bin/pytest -q tests/test_pilot_service_reconcile.py tests/test_pilot_host_install.py \
+.venv/bin/pytest -q tests/test_pilot_api_health_acceptance.py \
+  tests/test_pilot_service_reconcile.py tests/test_pilot_host_install.py \
   tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py \
   tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
 ```

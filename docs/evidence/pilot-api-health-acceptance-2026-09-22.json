@@ -1,0 +1,184 @@
+{
+  "version": "0.113",
+  "date": "2026-09-22",
+  "base_commit": "506d379",
+  "scope": "P2-D1 current materialization/config/service receipt binding to crash-safe pinned HTTPS API live/ready acceptance; localhost transport validation; partial",
+  "implementation": {
+    "event_contract": "gpu-platform-api-health-event/v1",
+    "intent_contract": "gpu-platform-api-health-intent/v1",
+    "receipt_contract": "gpu-platform-api-health-receipt/v1",
+    "failure_contract": "gpu-platform-api-health-failure/v1",
+    "host_materialization_intent_contract": "gpu-platform-host-install-intent/v2",
+    "host_materialization_receipt_contract": "gpu-platform-host-materialization-receipt/v2",
+    "host_receipt_preserves_source_config_sha256": true,
+    "current_materialization_reverified": true,
+    "current_successful_service_receipt_required": true,
+    "exact_service_receipt_bytes_sha256_bound": true,
+    "expected_current_compare_and_swap": true,
+    "operation_replay_and_conflict_detection": true,
+    "tls_minimum_version": "1.2",
+    "peer_leaf_checked_before_request": true,
+    "pinned_pem_and_leaf_der_sha256_bound": true,
+    "response_maximum_bytes": 65536,
+    "paths": [
+      "/health/live",
+      "/health/ready"
+    ],
+    "durable_success_and_failure_recovery": true,
+    "stale_after_new_service_receipt": true,
+    "api_readiness_validated_by_local_contract": true,
+    "cluster_readiness_validated": false,
+    "gpu_physical_return_validated": false,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "unknown_state_release_authorized": false,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases": 12,
+    "new_only_final_run": {
+      "passed": 12,
+      "failed": 0,
+      "elapsed_seconds": 7.52,
+      "selection": [
+        "tests/test_pilot_api_health_acceptance.py"
+      ],
+      "environment": "isolated filesystem, durable fake service manager and one localhost TLS HTTP server; no PostgreSQL"
+    },
+    "direct_host_service_health_run": {
+      "passed": 45,
+      "failed": 0,
+      "elapsed_seconds": 25.13,
+      "selection": [
+        "tests/test_pilot_api_health_acceptance.py",
+        "tests/test_pilot_service_reconcile.py",
+        "tests/test_pilot_host_install.py"
+      ]
+    },
+    "expanded_related_final_run": {
+      "passed": 119,
+      "failed": 0,
+      "elapsed_seconds": 85.76,
+      "selection": [
+        "tests/test_pilot_api_health_acceptance.py",
+        "tests/test_pilot_service_reconcile.py",
+        "tests/test_pilot_host_install.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_operating_bootstrap.py",
+        "tests/test_pilot_release_acceptance.py"
+      ],
+      "database": "one new /tmp PostgreSQL fixture only",
+      "network": "localhost TLS only"
+    },
+    "intermediate_checks_not_counted_as_final": [
+      {
+        "check": "first new-only sandbox run",
+        "result": "11 passed, one loopback test blocked before socket creation",
+        "resolution": "reran the same selection with localhost socket permission"
+      },
+      {
+        "check": "first localhost adapter runs",
+        "result": "dummy server used HTTP/1.0 and TLS version was sampled after close_notify",
+        "resolution": "made the fixture HTTP/1.1 and captured negotiated TLS version immediately after handshake; final run passed"
+      },
+      {
+        "check": "first wheel build attempt",
+        "result": "all seven builds stopped before build because sandbox uv cache was read-only",
+        "resolution": "reran only uv build with existing cache permission; all seven wheels built"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 4004,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "source config, materialization and exact current service receipt are reverified under the shared host lock before network contact",
+      "TLS 1.2+ localhost handshake, request-before-pin denial, exact peer leaf pin and both health paths are exercised",
+      "intent, live probe, success receipt, success event, failure receipt and failure event interruptions retain recoverable state",
+      "eight concurrent writers have exactly one successful CAS transition and current operation replay is idempotent",
+      "changed config, stale service generation, failed service reconcile and modified health receipt cannot retain readiness",
+      "readiness receipt explicitly denies cluster readiness and GPU physical-return authority",
+      "CLI plan/status redact paths and isolated CLI mutation cannot instantiate the real network path"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 637,
+    "mypy_product_files": 392,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_systemd_bus_contact": 0,
+    "actual_systemctl_commands": 0,
+    "actual_real_root_materializations": 0,
+    "actual_service_starts_or_stops": 0,
+    "fake_service_manager_used": true,
+    "actual_product_api_process_started": 0,
+    "localhost_tls_fixture_servers": 1,
+    "localhost_tls_health_requests": 2,
+    "actual_pilot_service_accounts_created_or_changed": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "temporary_postgresql_fixtures": 1,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "The successful HTTPS transport was a localhost TLS fixture, not the product API running under the real systemd units",
+    "The process and host lifecycle prerequisites were produced by isolated receipts and a fake service manager, not a systemd daemon",
+    "No real service account, credential owner/access denial or cross-process credential isolation was accepted",
+    "API readiness covers the pinned liveness and exact-database-schema readiness responses only",
+    "No worker source/dispatch readiness, cluster allocation/fence, GPU physical return, accounting or Unknown release authority is granted",
+    "No journald redaction, retention, disk-full behavior, managed database/archive backup or real rollback was accepted",
+    "P2-D1 remains incomplete until an explicitly approved pilot host validates the real services and remaining operational boundaries"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0113-final",
+    "count": 7,
+    "matched_source_data_files": 460,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "f34f21d2c3e7f3ccf60dcc2b490d72a97c307f856ef78f711119c9107b1c537d",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "On an explicitly approved pilot host, run the current systemd reconcile followed by the pinned product API health acceptance and validate credential isolation, worker restart and reviewed rollback; without that environment, implement journal redaction/retention/disk-full and managed DB/archive backup responsibility validation",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "5ff4e1d36d9c793cf2be751bc4dc83fae247fdc3ec594de17040a8cadcec6dc0",
+    "packages/server/src/gpu_platform/entrypoints/deployment_config.py": "daa0c9fa05332e109239416aadd26dfe826c638e1adef9cf48644e229bac126f",
+    "packages/server/src/gpu_platform/entrypoints/deployment_host.py": "961295be278d6636a2392c872dae298c7476efee90648b8d36ad2744c372e673",
+    "packages/server/src/gpu_platform/entrypoints/deployment_health.py": "20354e1fc0cd496fdbc119363d7cd2b4fedbafa6343585d948eeada1f92779ad",
+    "tests/test_pilot_api_health_acceptance.py": "6a3c264a8d36c78cc30eadf312a0991673a5a8f68a3b96820636999a9fa9c01f",
+    "docs/design/pilot-api-health-acceptance.md": "0170ee447aa61d99898d610572aaa4803bd0747f59ea830b5c691567968d49a0",
+    "docs/design/status.md": "88574d6c3c3aff696a72e510318266b4197eda70bc9eeab5d541ceeef7c7827e",
+    "docs/design/traceability.md": "9754ed9340618121c4c1800363ff87908a67ebf458302c2541ef37e393697a1d",
+    "docs/handoff/sol-development/README.md": "b9184c1d6d7ee3becc1788af9fa8a6432bd1ad199a8a6e5b23b42d9bd239f911",
+    "docs/handoff/sol-development/03-code-map.md": "4e6f2f3893476a06b38b25ce39d49facc67afcfc8d21795586906079b063c849",
+    "docs/handoff/sol-development/04-remaining-work.md": "db4b5d633af87c2aec8fd59c54f8fdece8af8af93525efa2199bba4df2fc08ad",
+    "docs/handoff/sol-development/05-test-runbook.md": "d5d7b2781749e70782357f8284fb3d807e4d141db45a2f0e0fc7ef4333bbd877"
+  }
+}

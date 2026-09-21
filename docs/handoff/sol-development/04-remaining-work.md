@@ -362,6 +362,14 @@ trusted systemctl만 허용하지만 이번 시험은 격리 fake manager이며 
 credential 접근 격리, API live/ready, worker restart recovery, journal redaction/retention/disk-full과 real rollback을 검증하고
 managed DB/archive backup 책임을 정해야 P2-D1 전체를 완료할 수 있다.
 
+**v0.113 D1 API health acceptance 결과:** [pilot API health 계약](../../design/pilot-api-health-acceptance.md)에서
+host receipt에 source config SHA를 보존하고 current materialization/service receipt와 pinned TLS listener를 한 CAS에
+결합했다. TLS1.2+·request 전 exact leaf pin·bounded HTTP/JSON으로 live/ready를 검사하며 intent/event/success/failure
+receipt, 중단 복구, 8동시 writer와 stale service/config 거부를 구현했다. 실제 localhost TLS adapter까지 시험했지만
+실제 pilot host의 systemd 뒤 제품 API 수용은 아니다. readiness는 DB exact-schema endpoint까지일 뿐 cluster/GPU 물리
+반환·fence·회계/Unknown 권한이 아니다. 실제 credential 격리·worker restart/rollback, journal redaction/retention/
+disk-full과 managed DB/archive backup 책임은 여전히 남는다.
+
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 
 ### D0: 지원 규모부터 명시

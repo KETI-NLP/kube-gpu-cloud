@@ -403,7 +403,8 @@ def _api_tls(value):
     ):
         raise ValueError("explicit API TLS listener required")
     certificate = _absolute(value["certificate_file"])
-    _pinned(certificate, _sha(value["certificate_sha256"]), 1024 * 1024)
+    certificate_sha256 = _sha(value["certificate_sha256"])
+    _pinned(certificate, certificate_sha256, 1024 * 1024)
     key = _absolute(value["private_key_file"])
     _private_bytes(key, 1024 * 1024)
     try:
@@ -415,6 +416,7 @@ def _api_tls(value):
         "listen_host": value["listen_host"],
         "listen_port": value["listen_port"],
         "cert_file": str(certificate),
+        "certificate_sha256": certificate_sha256,
         "key_file": str(key),
     }
 
