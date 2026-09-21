@@ -1,0 +1,169 @@
+{
+  "version": "0.106",
+  "date": "2026-09-21",
+  "base_commit": "0d4ad67",
+  "scope": "P3-V2 exact schema053 populated dump/restore and resumable migration to schema057; synthetic local drill; partial",
+  "implementation": {
+    "source_schema": 53,
+    "target_schema": 57,
+    "new_migrations": 0,
+    "upgrade_snapshot_contract": "gpu-platform-restore-database-upgrade-snapshot/v1",
+    "migration_path_reused": "gpu_platform.adapters.postgres.database.migrate",
+    "migrations_appended": 4,
+    "partial_committed_version_tested": 54,
+    "concurrent_migrators": 2,
+    "idempotent_migrate_replays": 1,
+    "historical_objects_except_migration_journal_exact": true,
+    "new_empty_tables_required": 8,
+    "new_sequences_required_unadvanced": 1,
+    "ledger_credit_balance_exact": true,
+    "restored_risk_set_exact": true,
+    "restore_quarantined": true,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "database_audit_transactions_read_only": true,
+    "cluster_contact": 0,
+    "host_or_service_changes": 0,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases": 4,
+    "new_only_final_run": {
+      "passed": 4,
+      "failed": 0,
+      "elapsed_seconds": 24.66,
+      "selection": [
+        "tests/test_restore_database_upgrade.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "expanded_related_final_run": {
+      "passed": 96,
+      "failed": 0,
+      "elapsed_seconds": 197.92,
+      "selection": [
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_upgrade.py",
+        "tests/test_credit_upgrade.py",
+        "tests/test_agent_routes_upgrade.py",
+        "tests/test_observation_review_upgrade.py",
+        "tests/test_serving_invocations_upgrade.py",
+        "tests/test_user_serving_upgrade.py",
+        "tests/test_volcano_checkpoint_upgrade.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_pilot_deployment.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "intermediate_attempts_not_counted_as_final": [
+      {
+        "result": "new fixture setup error",
+        "reason": "the schema057 data-only assembly dump initially retained the v56 event sequence setval; the new sequence is now excluded from the schema053 fixture"
+      },
+      {
+        "result": "new fault-injection failure",
+        "reason": "the first drift injection targeted an intentionally immutable workload; the test now changes and restores tenant revision to exercise verifier drift detection"
+      },
+      {
+        "passed_before_failures": 92,
+        "failed": 4,
+        "reason": "legacy agent route upgrade tests preserved all product rows but still expected the obsolete fixed migration count 48; they now compare with the installed exact migration set and the final 96-case selection passed"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3934,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "schema053 source requires the exact current bytes and checksums of SQL001 through SQL053 and rejects current, incomplete, extra or checksum-drifted migration journals",
+      "the historical snapshot requires all eleven populated graph categories and recomputes existing ledger, Credit and balance paths read-only",
+      "a custom-format schema053 full dump is restored into a new database before any current migration is applied",
+      "a database stopped after committed migration054 is rejected as an incomplete installed release",
+      "two concurrent existing migrators serialize and complete 055 through 057, and a further migrate call has no effect",
+      "every historical table and sequence except the expected migration journal change remains byte-exact",
+      "the eight new runtime tables stay empty and the new event sequence stays unadvanced",
+      "historical data drift, manufactured operating bootstrap state, snapshot tamper and CLI credential/path disclosure fail closed",
+      "restored immutable observation, ledger, external identity and checkpoint rows still reject deletion",
+      "successful upgrade verification never authorizes process start, credential issuance, execution dispatch or Unknown release"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 623,
+    "mypy_product_files": 385,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "temporary_historical_full_backups_in_final_expanded_run": 1,
+    "temporary_historical_full_restores_in_final_expanded_run": 1,
+    "actual_external_journals_or_keys_restored": 0,
+    "actual_restore_process_starts": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "fixture_boundary": {
+    "source_graph_origin": "current product paths using synthetic observer, engine and access fixtures",
+    "schema053_assembly": "data-only dump excluding schema054-057 tables, their event sequence and the migration journal",
+    "trigger_disable_scope": "fixture assembly only",
+    "historical_full_dump_restore_trigger_bypass": false,
+    "actual_v093_operating_backup_used": false
+  },
+  "limits": [
+    "P3-V2 remains incomplete because external invocation, revocation, archive and signing-key artifacts and current cluster state were not restored or reconciled",
+    "The schema053 database is a synthetic assembly of current-path rows and is not an actual v0.93 operating backup or old binary execution",
+    "Restored credentials, leases, Create/invoke commands and slots remain blockers; this drill does not rotate, revoke, delete or replay them",
+    "No restore-specific systemd gate, two-stage operator approval, activation receipt or process resume path exists",
+    "Successful migration equality does not authorize normal process start, credential issuance, execution dispatch or Unknown release",
+    "No existing database, allocation, fence, quota, Credit hold or invocation slot was changed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0106-final",
+    "count": 7,
+    "matched_source_data_files": 453,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "a0b4df4d7438de0416ede2faa0104c7a8d98dda1f617a3da48cf648a1f82a982",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Combine the external current-anchor comparison and restored database risk inventory into one non-activating reconciliation receipt, keeping the process gate closed until credentials and commands are explicitly handled",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "6f73b354ca72f95e9a8efb79d284294768c40faa1ae47ef587a53521ad48532a",
+    "packages/server/src/gpu_platform/entrypoints/restore_database_audit.py": "ee7bd375232e688699e6605586473d04dedda8f981fcc7e4962f17557397633c",
+    "packages/server/src/gpu_platform/entrypoints/restore_database_upgrade.py": "8370fb23ea86fd73bbdafd1a826bb716e9ac32efef9dddc908bec277f6ee850e",
+    "tests/test_restore_database_upgrade.py": "4cff6dacfbad250dcb6f72f3ddd7c80e2d03724c7aa80a242fa148f65d656e9c",
+    "tests/test_agent_routes_upgrade.py": "66f3f1e33c915371f220873bcfebb84bcf1d34f507377589e540d2fc99a24694",
+    "docs/design/restore-database-upgrade.md": "639e147f0174c08fafb9fea30700ff054be6ef542b7d571d01aaf2e5034ca80d",
+    "docs/design/status.md": "2d43764acd3343d180964316ea381462b5efa39118d8fffe6bcaa1f398ba9b9c",
+    "docs/design/traceability.md": "d8e3818f96fa8778327026f41160efd9548f282e5cc64d70cb859910c308854e",
+    "docs/handoff/sol-development/04-remaining-work.md": "d19206b93485899406bd1386a2cbb09a6b78aaa6677368331886110023937359"
+  }
+}

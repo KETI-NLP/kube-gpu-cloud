@@ -20,7 +20,7 @@
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | populated current-schema drill 로컬 완료(v0.105), 운영/구버전 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | schema053→057 populated drill 로컬 완료(v0.106), 운영/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -396,6 +396,13 @@ sequence 지문, 기존 `month_segments`·Credit 가격 함수로 재계산한 l
 미완료 command·slot·credential·승인 lease가 자동 해제/재전송되지 않는 격리 결과를 확인했다. 이는 synthetic
 current-schema local drill이다. 구버전→057 migration, 외부 journal/archive/key 실제 복원, current cluster/철회/owner
 UID·epoch 대조, restored credential 실제 무효화와 systemd gate·운영 승인·process 재개가 남아 V2 전체 완료는 아니다.
+
+**v0.106 historical upgrade 결과:** [schema053→057 복원 upgrade 계약](../../design/restore-database-upgrade.md)은
+exact SQL001..053 populated DB를 실제 full dump/restore한 뒤 기존 migrator만으로 054..057을 적용한다. 054 완료 뒤
+중단 상태 거부, 두 migrator의 advisory-lock 경합 재개, 재실행 멱등성을 확인했다. migration journal을 제외한 기존
+table/sequence, ledger/Credit/balance, graph와 Unknown·credential·lease·command·slot risk 집합은 exact 보존하며,
+새 table8개는 비어 있어야 한다. 이는 current 경로 데이터의 합성 schema053 조립 drill이며 실제 v0.93 운영 backup,
+외부 artifact/current cluster, credential 회전·폐기, systemd gate·운영 승인·process 재개는 미수용이다.
 
 ### RC: 첫 배포판 종료
 

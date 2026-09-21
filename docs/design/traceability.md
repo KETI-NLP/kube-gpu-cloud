@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.106: **[schema053→057 복원 upgrade drill](restore-database-upgrade.md)을 실제 임시 PostgreSQL
+dump/restore와 기존 migrator로 검증했다.** 합성 historical DB이며 운영 backup이나 활성화 수용은 아니다.
+
+| v0.106 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| exact historical source | SQL001..053 이름/checksum·populated graph read-only snapshot | current/빈 graph/checksum drift 거부, source table·sequence/state SHA pin |
+| 중단·경합 재개 | 기존 transaction/advisory-lock migrator만 사용 | 054-only 불완전 거부, migrator2개 동시 055..057 완결 |
+| 멱등·불변 보존 | 두 번째 migrate 무효과, historical object/회계/risk exact 비교 | existing table·sequence·ledger/Credit/balance/Unknown 동일, 이력 삭제 거부 |
+| 권한 비생성 | 054..057 exact 새 object와 empty table8개 allowlist | 새 runtime/bootstrap 행·예상 밖 object·snapshot/DB drift fail closed |
+| 운영 경계 | 검증 성공도 restore quarantine 유지 | process/issuance/dispatch/Unknown release false, cluster/host 변경0 |
+
+아래는 이전 단계 기록이다.
+
 v0.105: **[populated DB 복원·회계 재대조](restore-database-audit.md)를 실제 임시 PostgreSQL dump/restore로
 검증했다.** current-schema local drill이며 운영 복구나 process 활성화 수용은 아니다.
 

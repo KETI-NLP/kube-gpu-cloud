@@ -7,7 +7,7 @@ from uuid import uuid4
 import psycopg
 import pytest
 from gpu_platform.adapters.postgres.bootstrap import ALICE, PROJECT, TENANT, seed
-from gpu_platform.adapters.postgres.database import migrate
+from gpu_platform.adapters.postgres.database import expected_migrations, migrate
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
@@ -134,7 +134,9 @@ def test_agent_and_receipt_survive_route_upgrade(postgres, base):
                     ).fetchall()
                     == rows
                 )
-            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == 48
+            assert c.execute("SELECT count(*) FROM public.schema_migrations").fetchone()[0] == len(
+                expected_migrations()
+            )
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

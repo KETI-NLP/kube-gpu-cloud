@@ -273,7 +273,14 @@ def _count(connection, statement):
     return int(connection.execute(statement).fetchone()["n"])
 
 
-def _graph(connection):
+def _graph(connection, schema_version=SCHEMA_VERSION):
+    pending_commands = """SELECT (SELECT count(*) FROM control.outbox WHERE state<>'Done')
+        +(SELECT count(*) FROM control.serving_commands WHERE state NOT IN ('Done','Cancelled'))"""
+    if schema_version >= 56:
+        pending_commands += """
+        +(SELECT count(*) FROM control.user_serving_scope_commands
+          WHERE state IN ('Ready','Claimed'))"""
+    pending_commands += " AS n"
     values = {
         "external_identities": _count(
             connection, "SELECT count(*) AS n FROM control.external_identities"
@@ -281,9 +288,7 @@ def _graph(connection):
         "user_specs": _count(connection, "SELECT count(*) AS n FROM control.workloads"),
         "pending_or_issued_commands": _count(
             connection,
-            """SELECT (SELECT count(*) FROM control.outbox WHERE state<>'Done')
-            +(SELECT count(*) FROM control.serving_commands WHERE state NOT IN ('Done','Cancelled'))
-            +(SELECT count(*) FROM control.user_serving_scope_commands WHERE state IN ('Ready','Claimed')) AS n""",
+            pending_commands,
         ),
         "open_intervals": _count(
             connection, "SELECT count(*) AS n FROM control.usage_intervals WHERE ended_at IS NULL"
@@ -318,7 +323,7 @@ def _graph(connection):
     return values
 
 
-def _risks(connection):
+def _risks(connection, schema_version=SCHEMA_VERSION):
     values = {
         "restored_access_credentials": _count(
             connection, "SELECT count(*) AS n FROM control.access_credentials"
@@ -329,7 +334,9 @@ def _risks(connection):
         "restored_approved_access_leases": _count(
             connection, "SELECT count(*) AS n FROM control.access_leases WHERE state='Approved'"
         ),
-        "restored_pending_or_issued_commands": _graph(connection)["pending_or_issued_commands"],
+        "restored_pending_or_issued_commands": _graph(connection, schema_version)[
+            "pending_or_issued_commands"
+        ],
         "restored_unresolved_invocation_slots": _count(
             connection, "SELECT count(*) AS n FROM control.serving_invocation_slots"
         ),

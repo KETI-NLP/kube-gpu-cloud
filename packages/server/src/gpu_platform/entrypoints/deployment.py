@@ -439,6 +439,13 @@ def main():
     verify_database_parser.add_argument("--database-credential", type=Path, required=True)
     verify_database_parser.add_argument("--snapshot", type=Path, required=True)
     verify_database_parser.add_argument("--snapshot-sha256", required=True)
+    upgrade_snapshot_parser = subparsers.add_parser("restore-database-upgrade-snapshot")
+    upgrade_snapshot_parser.add_argument("--database-credential", type=Path, required=True)
+    upgrade_snapshot_parser.add_argument("--output", type=Path, required=True)
+    verify_upgrade_parser = subparsers.add_parser("verify-restored-database-upgrade")
+    verify_upgrade_parser.add_argument("--database-credential", type=Path, required=True)
+    verify_upgrade_parser.add_argument("--snapshot", type=Path, required=True)
+    verify_upgrade_parser.add_argument("--snapshot-sha256", required=True)
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -549,6 +556,21 @@ def main():
                 )
             else:
                 result = verify_restored_database(
+                    args.database_credential, args.snapshot, args.snapshot_sha256
+                )
+        elif args.command in {
+            "restore-database-upgrade-snapshot",
+            "verify-restored-database-upgrade",
+        }:
+            from gpu_platform.entrypoints.restore_database_upgrade import (
+                historical_database_snapshot,
+                verify_upgraded_database,
+            )
+
+            if args.command == "restore-database-upgrade-snapshot":
+                result = historical_database_snapshot(args.database_credential, args.output)
+            else:
+                result = verify_upgraded_database(
                     args.database_credential, args.snapshot, args.snapshot_sha256
                 )
         elif args.command == "verify-service-bundle":

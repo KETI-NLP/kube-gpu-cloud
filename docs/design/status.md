@@ -1,3 +1,39 @@
+# v0.106 현재 상태 — schema053→057 populated restore upgrade
+
+2026-09-21 KST, 기반 `0d4ad67`, branch main, schema057. [upgrade 계약](restore-database-upgrade.md) →
+[검증 JSON](../evidence/restore-database-upgrade-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-V2의 historical migration 로컬 drill을 구현했다.** `restore-database-upgrade-snapshot`은 인계 기준
+SQL001..053의 exact 이름/checksum과 populated graph, table/sequence, 기존 ledger/Credit/balance·risk 집합을
+repeatable-read/read-only로 고정한다. migration은 새 경로가 아니라 기존 `database.migrate`만 사용한다. 실제
+schema053 full dump/restore 뒤 054만 완료된 중단 상태를 거부하고, 두 migrator가 advisory lock으로 055..057을
+완결하며, 다시 migrate해도 동일 결과임을 확인했다.
+
+`verify-restored-database-upgrade`는 migration journal 외의 모든 historical table/sequence 지문과 회계·graph·
+Unknown 위험 집합이 같아야 통과한다. 054..057의 새 object는 allowlist로 제한하고 새 runtime table8개는 모두 비어
+있어야 한다. migration이 scope/command/bootstrap receipt를 만들거나 historical row가 바뀌면 fail closed한다.
+복원 뒤 observation raw, ledger, external identity, checkpoint 불변 trigger도 유지했다. 성공해도 process start,
+credential issuance, execution dispatch, Unknown release는 모두 false다.
+
+신규 **4개를 포함한 최종 관련 96개가 96/96** 통과했다. 실제 dump/restore, 054 중단, migrator2개 경합,
+idempotent replay, checksum/current/빈 graph 거부, snapshot·DB drift, 새 권한 행 생성 차단, CLI 비밀 비노출을
+포함한다. 첫 확대 실행의 기존 agent route upgrade 4개는 제품 이력 보존은 통과했으나 migration 개수를 과거 상수48로
+기대해 실패했고, 현재 exact migration 집합 길이를 사용하도록 시험을 수정한 뒤 전체 선택을 재실행했다. 전체 suite
+수집 수와 정적/wheel/보존 최종 값은 검증 JSON을 따른다. SQL001..057과 `uv.lock`은 변경하지 않았다.
+
+**이는 실제 v0.93 운영 backup 또는 P3-V2 전체 수용이 아니다.** graph는 current 제품 경로의 데이터를 v54+ object를
+제외해 exact schema053 fixture에 합성 적재한 것이며, 조립 단계에서만 superuser trigger disable을 썼다. 그 뒤 full
+dump/restore·migration·불변 검사는 bypass 없이 수행했다. 외부 invocation/revocation/archive/key, current cluster
+owner UID/epoch/allocation, credential·lease 실제 회전/폐기, Create/invoke 비재전송, restore systemd gate·운영 승인·
+process 재개는 남는다. 이번 실제 접촉은 새 `/tmp` PostgreSQL뿐이며 기존 보존 DB, cluster, GPU, host, service는
+변경하지 않았다. 다음 P3-V2 티켓은 외부 current anchor와 DB 위험 집합을 하나의 비활성 reconciliation receipt로
+결합하고, credential/command가 처리되기 전에는 process gate를 계속 닫아 두는 단계다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.105 현재 상태 — populated DB 실복원·원장/Credit 재대조
 
 2026-09-21 KST, 기반 `0a351bf`, branch main, schema057. [복원·회계 재대조 계약](restore-database-audit.md) →
