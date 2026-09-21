@@ -1,0 +1,155 @@
+{
+  "version": "0.105",
+  "date": "2026-09-21",
+  "base_commit": "0a351bf",
+  "scope": "P3-V2 populated current-schema PostgreSQL dump/restore and read-only ledger/Credit reconciliation; synthetic local drill; partial",
+  "implementation": {
+    "schema": 57,
+    "new_migrations": 0,
+    "snapshot_contract": "gpu-platform-restore-database-snapshot/v1",
+    "database_schemas_fingerprinted": [
+      "control",
+      "fake_runtime",
+      "public"
+    ],
+    "sequence_state_fingerprinted": true,
+    "populated_graph_categories_required": 11,
+    "ledger_recomputed_with_existing_month_segments": true,
+    "credit_recomputed_with_existing_rate_and_rounding_functions": true,
+    "balance_digest_recomputed": true,
+    "actual_pg_dump_restore_in_final_run": 1,
+    "restore_quarantined": true,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "database_audit_transaction_read_only": true,
+    "cluster_contact": 0,
+    "host_or_service_changes": 0,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases": 6,
+    "new_only_final_run": {
+      "passed": 6,
+      "failed": 0,
+      "elapsed_seconds": 24.04,
+      "selection": [
+        "tests/test_restore_database_audit.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "related_regression_run": {
+      "passed": 120,
+      "failed": 0,
+      "elapsed_seconds": 268.12,
+      "selection": [
+        "tests/test_restore_quarantine.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_quota_accounting.py",
+        "tests/test_credits.py",
+        "tests/test_serving_backends.py",
+        "tests/test_observation_ingest.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "intermediate_attempts_not_counted_as_final": [
+      {
+        "result": "setup error",
+        "reason": "sandbox denied creation of the new temporary PostgreSQL Unix socket"
+      },
+      {
+        "passed_before_error": 3,
+        "result": "test collection setup error",
+        "reason": "new test initially omitted the imported cpu dependency fixture; test import was corrected"
+      },
+      {
+        "passed_before_failure": 4,
+        "result": "new CLI test failure",
+        "reason": "test resolved the virtualenv Python symlink to the base interpreter; it now preserves the virtualenv path"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3930,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "empty databases can be audited but fail the optional populated graph requirement",
+      "the populated fixture includes external identity, user spec, pending command, open and closed usage, Unknown hold, backend generation, unresolved invocation, approved lease, observer raw receipt and checkpoint lineage",
+      "actual custom-format pg_dump and no-owner/no-privileges pg_restore preserve every base-table and sequence fingerprint",
+      "ledger segment keys, UTC boundaries and GPU/CPU/memory quantities are independently recomputed through the existing domain function",
+      "published rates, exact priced usage, rounding, postings, hold finalized values and period balance aggregates are recomputed through existing Credit functions",
+      "snapshot or restored database drift fails closed and legacy ledger pollution is detected",
+      "restored observation, ledger, external identity and checkpoint history remain immutable",
+      "restored credentials, approved leases, pending commands, unresolved slots and Unknown reservations/holds remain quarantined risk blockers",
+      "CLI output contains no DSN or source/snapshot paths and no process, credential, dispatch or Unknown-release authority is granted"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 621,
+    "mypy_product_files": 384,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "temporary_database_backups_in_final_run": 1,
+    "temporary_database_restores_in_final_run": 1,
+    "actual_external_journals_or_keys_restored": 0,
+    "actual_restore_process_starts": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "P3-V2 remains incomplete because old-to-current migration, external journal/archive/key restoration and current cluster reconciliation were not executed",
+    "The populated graph uses synthetic observer, engine and access fixtures and is not allocation, fence, physical release or live-cluster authority",
+    "Restored credentials, leases, Create/invoke commands and slots are inventoried and quarantined; this drill does not rotate, revoke or replay them",
+    "No systemd restore gate, two-stage operator approval, activation receipt or process resume path exists",
+    "Successful database equality does not authorize normal process start, credential issuance, execution dispatch or Unknown release",
+    "No existing database, allocation, fence, quota, Credit hold or invocation slot was changed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0105-final",
+    "count": 7,
+    "matched_source_data_files": 452,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "6856dbcfab8fe3dbe62fdf14018f341cc6a366dbf9c83984b6ff88aa2133f73c",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Restore a deliberately historical schema backup into a new temporary database, run the exact 057 migration path twice, and verify immutable populated graph and accounting state without adding any activation authority",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "68127cf505c165c58a3578876c905e9d8f697a2332310e57cb70371bc8be62fb",
+    "packages/server/src/gpu_platform/entrypoints/restore_database_audit.py": "573cddc35e1cdb2759b40e3f81211bbbe7636a29481889668926bfca4cc9f759",
+    "tests/test_restore_database_audit.py": "ed6102e51cf19c00a17d6ce9949d4b04e4074e197111b349d14905c86ba77bcd",
+    "docs/design/restore-database-audit.md": "9ee8434866a04788c4be37907155cb1ab02091791f0f38c7e6cef16be7e3158b",
+    "docs/design/status.md": "05f36e4af087c4cac2cc074071d5d5a139dcba590c2f9d2f34c9655fe160d595",
+    "docs/design/traceability.md": "6e4b37a7c7915fcb9afd42704b8235564068fe7b39c5d2bb72b6da66f66db67f",
+    "docs/handoff/sol-development/04-remaining-work.md": "684e80f3ecaee9c8cb6ebe8f0a2b155d682a60752e86866ce2b0ed055ef88424"
+  }
+}

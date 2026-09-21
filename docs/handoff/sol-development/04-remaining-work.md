@@ -20,7 +20,7 @@
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | 격리 bundle 부분 완료(v0.104), 실제 drill 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | populated current-schema drill 로컬 완료(v0.105), 운영/구버전 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -387,8 +387,15 @@ DB만 backup하면 충분한지, 별도 journal/보관 raw/CA·서명 키/외부
 v0.104의 [복구 격리 계약](../../design/restore-quarantine-contract.md)은 schema057 DB dump와 여섯 외부 artifact,
 여덟 backup/current anchor를 hash로 고정하고 rollback/더 최신 외부 상태/동일세대 충돌을 구분한다. API read-only,
 worker dispatch-off, issuer issuance-off가 아니면 입력부터 거부한다. exact match도 process/credential/dispatch/Unknown
-release를 항상 막으므로 실제 활성화 권한은 아니다. 아직 populated graph, pg_dump/pg_restore, 구버전 migration,
-원장/balance 재계산과 token/lease/Create/invoke 비부활을 실행하지 않았으므로 V2는 완료가 아니다.
+release를 항상 막으므로 실제 활성화 권한은 아니다.
+
+**v0.105 populated DB drill 결과:** [복원·회계 재대조 계약](../../design/restore-database-audit.md)은 새 `/tmp`
+PostgreSQL의 운영 유사 graph를 read-only snapshot한 뒤 실제 pg_dump/pg_restore한다. exact SQL001..057, 모든 base table과
+sequence 지문, 기존 `month_segments`·Credit 가격 함수로 재계산한 ledger/priced usage/rounding/posting/hold/balance를
+복원본에서 대조한다. observation/ledger/external identity/checkpoint 불변 이력과 Unknown reservation/hold,
+미완료 command·slot·credential·승인 lease가 자동 해제/재전송되지 않는 격리 결과를 확인했다. 이는 synthetic
+current-schema local drill이다. 구버전→057 migration, 외부 journal/archive/key 실제 복원, current cluster/철회/owner
+UID·epoch 대조, restored credential 실제 무효화와 systemd gate·운영 승인·process 재개가 남아 V2 전체 완료는 아니다.
 
 ### RC: 첫 배포판 종료
 

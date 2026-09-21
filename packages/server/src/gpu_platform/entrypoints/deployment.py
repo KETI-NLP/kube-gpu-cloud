@@ -431,6 +431,14 @@ def main():
     restore_gate_parser.add_argument(
         "--process", choices=sorted(set(PROCESS_ROLES) - {"migration"}), required=True
     )
+    database_snapshot_parser = subparsers.add_parser("restore-database-snapshot")
+    database_snapshot_parser.add_argument("--database-credential", type=Path, required=True)
+    database_snapshot_parser.add_argument("--output", type=Path, required=True)
+    database_snapshot_parser.add_argument("--require-populated-graph", action="store_true")
+    verify_database_parser = subparsers.add_parser("verify-restored-database")
+    verify_database_parser.add_argument("--database-credential", type=Path, required=True)
+    verify_database_parser.add_argument("--snapshot", type=Path, required=True)
+    verify_database_parser.add_argument("--snapshot-sha256", required=True)
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -527,6 +535,22 @@ def main():
                 result = verify_restore_quarantine_bundle(args.directory, args.bundle_sha256)
             else:
                 result = restore_process_gate(args.directory, args.bundle_sha256, args.process)
+        elif args.command in {"restore-database-snapshot", "verify-restored-database"}:
+            from gpu_platform.entrypoints.restore_database_audit import (
+                database_snapshot,
+                verify_restored_database,
+            )
+
+            if args.command == "restore-database-snapshot":
+                result = database_snapshot(
+                    args.database_credential,
+                    args.output,
+                    require_populated_graph=args.require_populated_graph,
+                )
+            else:
+                result = verify_restored_database(
+                    args.database_credential, args.snapshot, args.snapshot_sha256
+                )
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

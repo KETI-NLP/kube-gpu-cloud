@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.105: **[populated DB 복원·회계 재대조](restore-database-audit.md)를 실제 임시 PostgreSQL dump/restore로
+검증했다.** current-schema local drill이며 운영 복구나 process 활성화 수용은 아니다.
+
+| v0.105 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| 연결 graph 복원 | OIDC/spec/command/open·closed usage/Unknown hold/backend/slot/lease/raw/checkpoint exact 지문 | 모든 범주 populated, 실제 pg_dump/pg_restore 뒤 table·sequence state 동일 |
+| 원장·Credit 재대조 | 기존 month segmentation·rate selection/pricing/rounding으로 read-only 재계산 | ledger/price/posting/hold/balance 일치, legacy ledger 오염 탐지 |
+| 이력·Unknown 보존 | observation/ledger/identity/checkpoint append-only, Unknown·미완료 위험 목록 | 복원 뒤 삭제 거부, 임의 release/credential issuance/dispatch0 |
+| fail-closed 운영 경계 | snapshot/state SHA pin, 격리 결과와 CLI 비밀 비노출 | snapshot/DB drift·비공개 credential 실패, process/start/issuance/dispatch 승인 false |
+| 남은 V2 | 구버전 migration·외부 artifact/current cluster·회전/폐기·재개 | `support_accepted=false`, cluster/host/service 변경0 |
+
+아래는 이전 단계 기록이다.
+
 v0.103: **[첫 팀 지원 범위·수용 시험 plan](pilot-release-acceptance-plan.md)의 compiler를 구현했다.**
 미정 수치는 null/blocker로 보존하며 입력 evidence의 byte pin을 실제 의미 수용과 구분한다.
 

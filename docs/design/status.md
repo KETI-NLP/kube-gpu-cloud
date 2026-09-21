@@ -1,3 +1,40 @@
+# v0.105 현재 상태 — populated DB 실복원·원장/Credit 재대조
+
+2026-09-21 KST, 기반 `0a351bf`, branch main, schema057. [복원·회계 재대조 계약](restore-database-audit.md) →
+[검증 JSON](../evidence/restore-database-audit-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-V2의 current-schema populated graph 로컬 drill을 구현했다.** owner-private DSN을 읽는
+`restore-database-snapshot`과 `verify-restored-database`는 repeatable-read/read-only transaction에서 exact
+SQL001..057, 모든 base table과 identity sequence 지문을 고정한다. OIDC mapping, 사용자 spec, 미완료 command,
+open/closed usage, Unknown hold, backend generation, unresolved invocation, access lease, observer raw/head/receipt,
+checkpoint lineage가 모두 있는지를 선택적으로 강제한다. snapshot/state SHA와 DB drift를 fail closed하며 DSN·경로·
+행 원문은 CLI에 출력하지 않는다.
+
+종료 usage는 기존 `month_segments`, published rate와 priced usage는 기존 `Rate`/`selected_rates`/`price_usage`/
+`rounded`로 읽기 전용 재계산한다. ledger segment/resource-time, exact price fraction, rounding group, Charge/Grant
+posting, hold finalized와 account/period balance digest를 대조한다. 별도 회계기·timeout/SQL release는 없다.
+실제 `pg_dump --format=custom`→새 DB `pg_restore` 뒤 전체 state를 다시 대조했고 observation raw, ledger,
+external identity, checkpoint의 불변 trigger가 유지됨을 확인했다. 복원된 credential/승인 lease/미완료 command·slot과
+Unknown reservation/hold/execution은 위험 blocker로 보존되며 process start·발급·dispatch·Unknown release는 모두 false다.
+
+신규 **6개가 6/6**, 별도 관련 회귀 **120개가 120/120** 통과했다. 실제 populated dump/restore, empty graph 거절,
+snapshot/DB drift, private credential, CLI 비밀 비노출, legacy ledger 오염 탐지와 복원 뒤 이력 삭제 거절을 포함한다.
+전체 **3,930개는 수집만** 했고 실행 성공으로 세지 않는다. 정적 검사·wheel·보존 검증의 최종 값은 검증 JSON을
+따른다. 기존 SQL001..057과 `uv.lock`은 변경하지 않았다.
+
+**이는 운영 backup/restore 또는 P3-V2 전체 수용이 아니다.** fixture의 observer/engine/access 범위는 합성이며
+allocation/fence 권한이 아니다. 구버전→057 migration, 외부 journal/archive/signing-key restore, current cluster의
+owner UID/epoch/allocation과 최신 철회 대조, restored credential 실제 회전/폐기, restore 전용 systemd gate·두 단계
+운영 승인·process 재개 후 중복 dispatch0는 미실행이다. 이번 실제 접촉은 새 `/tmp` PostgreSQL뿐이며 기존 보존 DB,
+cluster, GPU, host, service는 변경하지 않았다. 다음 독립 티켓은 historical schema backup을 새 임시 DB에 복원해
+057 migration checksum/idempotency·불변 graph를 검증하는 upgrade drill이다. 외부 승인과 환경이 확보되기 전
+process 활성화 경로는 추가하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.104 현재 상태 — DB·외부 고수위 복구 격리 bundle
 
 2026-09-21 KST, 기반 `545634e`, branch main, schema057. [복구 격리 계약](restore-quarantine-contract.md) →
