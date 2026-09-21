@@ -13,6 +13,8 @@ from uuid import UUID
 
 import typer
 
+from gpu_platform_cli.credentials import CredentialManager
+
 EXEC_VERSION = "client.authentication.k8s.io/v1"
 
 
@@ -48,8 +50,11 @@ def options(ctx, lease, attempt):
         or ctx.obj.get("ca_file") is None
     ):
         raise ValueError("Explicit development HTTPS origin and CA file required")
-    private_token(ctx.obj["token_file"])
-    ctx.obj["private_credential"] = True
+    if ctx.obj.get("credential_context") is not None:
+        CredentialManager(ctx.obj["credential_context"]).access_token()
+    else:
+        private_token(ctx.obj["token_file"])
+        ctx.obj["private_credential"] = True
     ca = base64.b64encode(ctx.obj["ca_file"].read_bytes()).decode("ascii")
     return {
         "server": f"{url}/kubernetes/{lease}/attempts/{attempt}",
@@ -111,7 +116,10 @@ def register_kubeconfig_cli(access, connection, emit):
         try:
             expected = options(ctx, lease_id, attempt_id)
             output = file.absolute()
-            if output.resolve() in {ctx.obj[k].resolve() for k in ("token_file", "ca_file")}:
+            local_inputs = {ctx.obj[k].resolve() for k in ("token_file", "ca_file")}
+            if ctx.obj.get("credential_context") is not None:
+                local_inputs.add(ctx.obj["credential_context"].resolve())
+            if output.resolve() in local_inputs:
                 raise ValueError("Output collides with credential or CA file")
             if output.exists() and not overwrite:
                 raise ValueError("Use explicit --overwrite")
@@ -120,13 +128,17 @@ def register_kubeconfig_cli(access, connection, emit):
             if any(descriptor[k] != v for k, v in expected.items()):
                 raise ValueError("Gateway origin/CA mismatch")
             name = "gpu-platform-" + lease_id + "-" + attempt_id
+            credential_args = (
+                ["--credential-context", str(ctx.obj["credential_context"].absolute())]
+                if ctx.obj.get("credential_context") is not None
+                else ["--token-file", str(ctx.obj["token_file"].absolute())]
+            )
             exec_args = [
                 "-m",
                 "gpu_platform_cli.main",
                 "--url",
                 ctx.obj["url"],
-                "--token-file",
-                str(ctx.obj["token_file"].absolute()),
+                *credential_args,
                 "--ca-file",
                 str(ctx.obj["ca_file"].absolute()),
                 "cluster",

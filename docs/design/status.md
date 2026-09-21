@@ -1,3 +1,40 @@
+# v0.98 현재 상태 — provider-independent CLI credential 수명
+
+2026-09-21 KST, 기반 `8322152`, branch main, schema057. [설계·helper/cache 계약](cli-credential-lifecycle.md) →
+[검증 JSON](../evidence/cli-credential-lifecycle-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-A2의 독립적인 로컬 구현을 완료했다.** 공급자별 login과 refresh credential은 외부 helper가 소유하고
+`gpuctl`은 strict JSON stdin/stdout port에서 짧은 API access token만 받는다. owner-private context/cache/lock,
+helper executable hash, issuer/audience/context fingerprint를 고정한다. 갱신은 파일 lock으로 직렬화하고 0600
+임시 파일 fsync→rename→directory fsync로 게시한다. helper timeout/실패·만료 임박·잘못된 token/권한/hash에는
+fail closed하며, logout은 helper 실패에도 로컬 bearer cache부터 제거한다. refresh token은 CLI cache·argv·환경·
+플랫폼 API에 들어가지 않는다.
+
+CLI의 비서명 JWT 해석은 cache hygiene일 뿐 권한 증거가 아니다. 기존 서버가 RS256, access-token typ,
+issuer/audience/JWKS/서명과 현재 DB principal/membership을 매 요청 다시 검증한다. 시험 issuer 서명 token과
+loopback 제품 API의 실제 CLI process에서 login→whoami→위조 IdP admin claim 거부→principal disable 즉시 반영→
+logout을 확인했다. 제한 kubeconfig exec도 기존 HTTPS origin/CA/lease/attempt 검사를 유지하면서 같은 credential
+context를 전달할 수 있다.
+
+관련 고유 **119개 시험 통과**(신규11개). private file/symlink/hardlink/helper hash, refresh-token 응답 거절,
+8동시 caller의 refresh1회, refresh 실패와 cache 보존, helper 실패 logout의 local 제거, 두 사용자 context 격리,
+비밀 출력0, OIDC JWKS 장애·membership replay·기존 token-file/kubeconfig/bootstrap/CLI HTTP 회귀를 포함한다.
+전체 **3,845개는 수집만** 했다. Ruff/format608파일, mypy377제품 소스, compileall/OpenAPI와
+7wheel/445source-data를 확인했다. `check_design`의 268요구/원본11hash·동결45 확인은 최종 기록을 따른다.
+시험은 새 `/tmp` PostgreSQL과 로컬 helper/loopback이며 기존35DB는 모두 정지(status3), 시작/migrate0이다.
+실제 cluster/GPU/host 변경0, SQL001..057과 `uv.lock`을 보존했다.
+
+**실제 SSO·운영 설치 수용은 아직 아니다.** 실제 issuer/audience/provider helper, browser/device 정책,
+provider logout/revocation, OS keyring은 미확인이다. 다음 독립 티켓은 **P2-D1 설치 가능한 배포 구성**으로,
+context/helper/API CA와 DB TLS·backup/migration 주체·API/worker 배치를 새 환경 사용자 여정에 연결한다. P1의
+실제 allocation authority·독립 fence/release와 V1/V2도 열려 있다. cache나 API404/관측 누락/timeout으로
+Unknown quota/Credit/호출 slot을 해제하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.97 현재 상태 — DB-owner 운영 초기 구성
 
 2026-09-21 KST, 기반 `f4c7ae7`, branch main, schema057. [설계·운영 계약](operating-bootstrap.md) →

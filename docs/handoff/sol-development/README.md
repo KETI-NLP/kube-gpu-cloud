@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054에서 [P1-O1/O2 로컬 연결](../../design/user-serving-observation-links.md), v0.95/schema055에서 [P2-R1 engine registry](../../design/serving-engine-profile-registry.md), v0.96/schema056에서 [P2-R2 scope provisioning](../../design/serving-scope-provisioning.md), v0.97/schema057에서 [P2-A1 DB-owner 운영 초기 구성](../../design/operating-bootstrap.md)을 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host 설치·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054에서 [P1-O1/O2 로컬 연결](../../design/user-serving-observation-links.md), v0.95/schema055에서 [P2-R1 engine registry](../../design/serving-engine-profile-registry.md), v0.96/schema056에서 [P2-R2 scope provisioning](../../design/serving-scope-provisioning.md), v0.97/schema057에서 [P2-A1 DB-owner 운영 초기 구성](../../design/operating-bootstrap.md), v0.98/schema057에서 [P2-A2 provider-independent CLI credential 수명](../../design/cli-credential-lifecycle.md)을 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host 설치·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
@@ -16,7 +16,8 @@
   Volcano 자체가 분산 학습이나 분산 모델 계산을 대신하지 않는다.
 - Credit은 실제 결제 없이 운영자가 배정하는 **내부 사용 예산**이다. 사용자·팀·프로젝트 등 여러 scope의
   한도와 자원별 단가를 이미 구현했다. 결제 연동은 현재 범위가 아니다.
-- OIDC 제공자는 미정이다. 제공자 독립 인증 코드는 있다. 실제 SSO 연결·CLI login/refresh·운영 초기 구성은 남았다.
+- OIDC 제공자는 미정이다. 제공자 독립 서버 검증과 helper 기반 CLI access-token 수명은 있다. 실제 provider
+  helper/SSO 연결과 운영 설치 수용은 남았다.
 - 사용자 GPU 학습/checkpoint는 제한된 실제 수용을 마쳤다. 사용자 추론은 실제 두 CPU 노드의 API·TLS·drain·장애까지
   수용했으며, 사용자 GPU 모델과 독립 allocation/fence/반환 정산은 아직 남아 있다.
 - v0.93은 **사용자 추론 자원량과 중앙 정산을 연결한 버전**이다. 실제 물리 GPU 반환을 새로 검증한 버전이 아니다.
@@ -61,6 +62,7 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 | 항목 | 근거 | 정확한 해석 |
 | --- | --- | --- |
+| v0.98 CLI credential 수명 | [설계](../../design/cli-credential-lifecycle.md)·[검증](../../evidence/cli-credential-lifecycle-2026-09-21.json) | helper-owned refresh·원자 access-token cache와 시험 issuer loopback이며 실제 IdP 수용은 아님 |
 | v0.97 운영 초기 구성 | [설계](../../design/operating-bootstrap.md)·[검증](../../evidence/operating-bootstrap-2026-09-21.json) | 새 임시 DB의 offline 원자 bootstrap/replay/rollback이며 실제 IdP·운영 DB/cluster 수용은 아님 |
 | v0.96 scope provisioning | [설계](../../design/serving-scope-provisioning.md)·[검증](../../evidence/serving-scope-provisioning-2026-09-21.json) | 관련176개 통과·전체3,821개 수집만; 새 임시 DB/합성 Kubernetes이며 live RBAC 적용은 아님 |
 | v0.95 engine registry | [registry 증거](../../evidence/serving-engine-profile-registry-2026-09-21.json) | 고유147개 통과·신규10개, 전체3,800개는 수집만 |
@@ -75,10 +77,10 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 ## 5. 바로 다음에 할 일
 
-P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적인 P2-R2와 P2-A1 로컬 경로는
-완료했으며 다음 작업은 **P2-A2 CLI 인증 수명**이다. [상세 티켓](04-remaining-work.md)을
-따른다. 실제 Kubernetes scope apply는 새 Namespace/Queue/cluster RBAC 권한·CNI 영향·정리 범위를 현재 승인과
-대조하기 전에는 실행하지 않는다.
+P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적인 P2-R2/A1/A2 로컬 경로는
+완료했으며 다음 작업은 **P2-D1 설치 가능한 배포 구성**이다. [상세 티켓](04-remaining-work.md)을 따른다.
+실제 Kubernetes scope apply는 새 Namespace/Queue/cluster RBAC 권한·CNI 영향·정리 범위를 현재 승인과 대조하기
+전에는 실행하지 않는다. 실제 IdP/provider helper도 선택 전이므로 live SSO 완료로 표시하지 않는다.
 
 P1-O3를 재개할 때는 전체 반환·fence·기존 원장 bridge의 적격 경로를 진행한다.
 v0.94 링크와 사전 assessment는 runtime 관측 provenance이며 `accounting_eligible=false`, `release_verified=false`다.

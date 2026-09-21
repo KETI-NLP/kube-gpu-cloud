@@ -1,5 +1,19 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.98: **[provider-independent CLI credential 수명](cli-credential-lifecycle.md)을 구현했다.** 실제 IdP가
+미정인 상태에서 외부 helper가 공급자 refresh credential을 소유하고 CLI는 짧은 access token만 원자 cache한다.
+시험 issuer/loopback까지의 로컬 수용이며 실제 SSO/provider adapter와 운영 설치는 남는다.
+
+| v0.98 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| FR-01 제공자 독립 CLI 로그인 | strict helper stdin/stdout v1, `gpuctl auth login/status/logout` | 실제 CLI subprocess→loopback API whoami/logout, provider token endpoint 내장0 |
+| FR-70 credential 만료·교체 | context별 0600 cache/lock, fsync+rename, refresh 임계 | 8동시 caller에 refresh1회, expiry/refresh 실패 fail closed, 이전 cache 보존 |
+| 현재 권한·claim 비신뢰 | 기존 서버 OIDC 서명과 DB mapping/권한 재검사 유지 | IdP admin claim 무시, cached token 뒤 principal disable·membership revoke 즉시 반영 |
+| 비밀·사용자 격리 | refresh는 helper-owned, context/issuer/audience/helper hash pin | refresh token 응답 거절, 두 context 분리, helper stderr/access token 출력0 |
+| 설치 경계 | 실제 provider helper/issuer/CA 배치는 P2-D1 | 실제 SSO·keyring·provider logout/revocation 미수용을 명시 |
+
+아래는 이전 단계 기록이다.
+
 v0.95: **[사용자 추론 engine profile 내구 registry](serving-engine-profile-registry.md)를 구현했다.**
 
 | v0.95 요구 | 구현 | 검증 기준 |

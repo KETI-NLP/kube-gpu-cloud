@@ -11,6 +11,7 @@ from gpu_platform_client.client import ApiError, Client
 
 from gpu_platform_cli.access_leases import register_access_cli
 from gpu_platform_cli.cluster_config import private_token
+from gpu_platform_cli.credentials import CredentialManager, register_auth_cli
 from gpu_platform_cli.credits import register_credit_cli
 from gpu_platform_cli.observations import register_observation_cli
 from gpu_platform_cli.recovery import register_recovery_cli
@@ -38,20 +39,31 @@ def options(
     ),
     output: Annotated[str, typer.Option()] = "json",
     ca_file: Annotated[Path | None, typer.Option()] = None,
+    credential_context: Annotated[
+        Path | None, typer.Option(envvar="GPU_PLATFORM_CREDENTIAL_CONTEXT")
+    ] = None,
 ):
     if output != "json":
         raise typer.BadParameter("Only json output is supported")
-    ctx.obj = {"url": url, "token_file": token_file, "ca_file": ca_file}
+    ctx.obj = {
+        "url": url,
+        "token_file": token_file,
+        "ca_file": ca_file,
+        "credential_context": credential_context,
+    }
 
 
 @contextmanager
 def connection(ctx):
     try:
-        token = (
-            private_token(ctx.obj["token_file"])
-            if ctx.obj.get("private_credential")
-            else ctx.obj["token_file"].read_text().strip()
-        )
+        if ctx.obj.get("credential_context") is not None:
+            token = CredentialManager(ctx.obj["credential_context"]).access_token()
+        else:
+            token = (
+                private_token(ctx.obj["token_file"])
+                if ctx.obj.get("private_credential")
+                else ctx.obj["token_file"].read_text().strip()
+            )
         verify = (
             ssl.create_default_context(cafile=str(ctx.obj["ca_file"]))
             if ctx.obj.get("ca_file")
@@ -590,6 +602,7 @@ register_observation_cli(app, connection, emit)
 register_workload_plans(workload, emit)
 
 register_user_workloads(app, connection, emit)
+register_auth_cli(app, emit)
 
 if __name__ == "__main__":
     app()

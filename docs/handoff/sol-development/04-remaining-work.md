@@ -16,7 +16,7 @@
 | P2-R1 engine registry | 로컬 완료(v0.95) | 현재 placement/backend 구조 | schema055 불변 등록·현재 승인/세대 pin·철회/API·CLI·경합 시험 |
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
-| P2-A2 CLI 인증 수명 | 미완료 | OIDC core·provider 독립 port | 안전한 credential 획득/갱신·logout·오류·실제 CLI 여정 |
+| P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
 | P2-D1 설치/운영 프로세스 | 미완료 | R2/A1와 실제 DB/TLS | 문서만으로 새 환경 설치·설정 검증·재시작 |
 | P3-D0 지원 규모/시간 결정 | 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
@@ -291,6 +291,14 @@ Credit 가격·계정·기간·예산·grant/posting·enforcement, user policy, 
 principal local token·private key를 만들거나 출력하지 않는다. 새 `/tmp` PostgreSQL의 경합/재실행/두 tenant/
 다섯 단계 rollback 후 재시작과 CLI 비밀 비출력을 검증했다. 실제 IdP credential 획득·refresh/logout은 A2,
 운영 DB TLS/migration/process 배치는 D1이며 실제 agent/cluster readiness나 allocation authority 수용은 아니다.
+
+**v0.98 A2 결과:** [CLI credential 수명 계약](../../design/cli-credential-lifecycle.md)에서 공급자별 인증과
+refresh credential을 외부 helper에 두고 CLI가 access token만 받는 strict JSON port를 구현했다. owner-private
+context/cache/lock과 helper hash를 고정하고, cache fsync+rename, 동시 refresh 단일화, expiry/refresh 실패 차단,
+local-first logout, context 분리, stderr/token 비출력을 시험했다. 시험 issuer 서명 token으로 loopback 제품 API의
+login→whoami→IdP admin claim 무시→DB disable 즉시 반영→logout을 실제 CLI subprocess에서 확인했다. 서버의
+RS256/access-token typ/issuer/audience/JWKS/current DB 권한 검증은 약화하지 않았다. 실제 IdP/helper와 공급자
+logout/revocation은 미수용이며 P2-D1 설치 여정이 다음 티켓이다.
 
 ## 9. P2-D1 — 설치 가능한 배포 구성
 
