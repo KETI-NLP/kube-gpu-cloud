@@ -1,3 +1,25 @@
+# v0.86 현재 상태 — 사용자 LWS 실행 커널·두 노드 CPU 통신
+
+2026-09-21 KST, 기반 `c6f10fb`, branch main. [실행 계약·수용 이력](user-serving-runtime.md) → [검증 JSON](../evidence/user-serving-runtime-2026-09-21.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+**운영자 전용 group route·실제 의존 객체 검사·사용자 LWS runtime을 연결했다.** cluster/namespace/SA/node/Queue/PVC/PV/Secret, DNS·완전한 NetworkPolicy 목록, controller4개와 LWS webhook2개의 UID/설정/적용 범위를 검사한다. 공통 참조 검사는 contracts로 분리해 agent/server 경계를 유지했다. DB journal과 함께 Create 재발송0·타 UID 삭제0·API404만으로 Credit 반환0을 검증했다.
+
+실제 두 worker CPU250m/256Mi씩·GPU0·절대 기한150초로 사용자 Python probe의 두 계산 변형을 실행했다. 양 rank 결과20/60과 같은 LWS owner graph를 확인했다. webhook scope 라벨·typed-list 처리·DNS 서비스 발견을 보완했고 DNS `gaierror` 재시도/15초 관측 timeout과 수정 전 실패도 보존했다. 성공을 DNS SLA나 실제 모델/외부 인증 HTTP 수용으로 표현하지 않는다.
+
+bootstrap60객체/6scope 전부 UID 조건부 정리·404, 각 executor 자격401을 확인했다. 초기 읽기 실패 시도는 생성0이다. 과거35DB 시작/migrate0, 새 persistent DB0, GPU/PVC/host/기존 controller 변경0이다. workstation1·spark-6bd6 Ready/압력 없음, workstation2 control-plane/etcd·cordon을 재확인했으나 호스트 디스크 수리·CSI 수용은 별도다.
+
+관련 고유220시험 최종 통과(신규51개, 최종 DNS selector 반영 후51개 재검증). 전체3,545개 수집만 확인. Ruff/format543파일·mypy337제품/새 harness1·OpenAPI·268요구/원본11hash, schema050/기존 migration50·동결45자료·uv.lock 보존을 확인한다. 7wheel/398source·data 원문 일치와 raw log hash는 증거 JSON을 따른다. 원시 자료 `.local/workloads-v086/`, wheel `.local/wheels-v086/`를 보존한다.
+
+**일반 사용자의 공개 start·인증된 추론 gateway는 아직 열지 않았다.** default launch·trial runtime/gateway 차단, `execution_enabled=false`·`endpoint=null`·`serving=false`를 유지한다. 이번 private route는 한 group에 고정하는 커널 계약이며 운영 등록/선택 catalog·동적 참조 resolver가 아니다. 실제 user-LWS GPU/Credit 정산 수용도 남는다.
+
+다음은 **UW-LWS-2b/3**: 운영 route 등록/선택/폐기·현재 참조 resolver, gateway ingress·인증된 사용자 HTTP 요청·leader UID/세대 고정·중지/drain·공개 start를 연결한다. 이어 UW-LWS-4 실제 모델/GPU·양 rank 실패/재시작·사용량/전체 반환·Credit을 수용한다. CNI 부정 시험, 외부 controller 설정 pin/지속 변경 감시·독립 fence도 남는다. 다음 검증은 새 scope/DB를 사용하며 기존35DB를 재개하지 않는다.
+
+운영 OIDC 제공자/실제 SSO·tenant bootstrap/CLI login, 운영 배포/backup restore/HA·장기 실행/ETA·선택 UI는 전체 계획의 별도 남은 범위다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.85 현재 상태 — 사용자 LWS 추론 명세·예약·compiler 연결
 
 2026-09-21 KST, 기반 `a620ac7`, branch main. [사용자 추론 계약](user-serving-contract.md) → [검증 JSON](../evidence/user-serving-2026-09-21.json) → [예제](../../examples/user-workloads/serving-draft.json)를 읽는다. 최신 commit은 `git log -1`로 확인한다.

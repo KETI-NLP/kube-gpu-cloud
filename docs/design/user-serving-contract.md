@@ -1,5 +1,9 @@
 # v0.85 — 사용자 LWS 추론 명세·예약·실행 그룹 준비
 
+v0.86: **[사용자 LWS 실행 어댑터·현재 의존 객체/webhook 검사](user-serving-runtime.md)를 구현하고 실제 두 노드 CPU 통신을 확인했다.** 양 rank 계산20/60, 응답 유실·중복 생성/타 UID 삭제 방지와 전용 scope 회수를 검증했다. 공개 start·인증된 HTTP gateway·사용자 GPU/Credit 실측은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 2026-09-21, 기반 `a620ac7`. 이번 구현은 고정 Qwen 시험 profile을 수정하지 않고 사용자 image/argv를 기존 ServingDeployment·quota/Credit·GroupAttempt·중지에 연결한다. **공개 start, 실제 사용자 LWS 엔진, gateway 호출, GPU 정산 수용은 아직 완료되지 않았다.** `execution_enabled=false`, `endpoint=null`, `serving=false`를 유지한다. [현재 상태](status.md)와 [검증 JSON](../evidence/user-serving-2026-09-21.json)을 함께 읽는다.
 
 ## 명세와 책임

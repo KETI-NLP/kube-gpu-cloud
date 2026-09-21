@@ -1,0 +1,290 @@
+"""Operator-pinned, isolated user LWS execution. No public ingress or inference gateway."""
+
+import copy
+import hashlib
+from datetime import UTC, datetime
+from ipaddress import ip_address
+from uuid import UUID
+
+from gpu_platform_contracts.dependencies import check_binding_dependencies
+from gpu_platform_contracts.planning import DraftError, canonical
+from gpu_platform_contracts.serving_routes import UserServingRoute
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from pydantic import ValidationError
+
+from gpu_platform.adapters.lws_runtime import DIGEST, OWNER, SCOPE, LwsRuntime, projected
+from gpu_platform.adapters.serving_webhooks import covers
+from gpu_platform.domain.models import Problem
+from gpu_platform.domain.serving_execution import group_name
+
+
+def digest(value):
+    return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def require(condition, code="UserServingRouteChanged"):
+    if not condition:
+        raise Problem(code, 409, "사용자 추론 실행 범위의 현재 신원/설정이 다릅니다.")
+
+
+def isolated_network_policy(group, name, *, dns_pod_labels):
+    """Exact namespace-wide isolation: only same-group peers and pinned DNS egress."""
+    b = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
+    peer = {"podSelector": {"matchLabels": {OWNER: str(group["id"])}}}
+    return {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {"name": name, "namespace": b.namespace.name},
+        "spec": {
+            "podSelector": {},
+            "policyTypes": ["Ingress", "Egress"],
+            "ingress": [{"from": [peer]}],
+            "egress": [
+                {"to": [peer]},
+                {
+                    "to": [
+                        {"ipBlock": {"cidr": f"{ip}/{ip_address(str(ip)).max_prefixlen}"}}
+                        for ip in b.network.dns_addresses
+                    ]
+                    + [
+                        {
+                            "namespaceSelector": {
+                                "matchLabels": {"kubernetes.io/metadata.name": "kube-system"}
+                            },
+                            "podSelector": {"matchLabels": dict(dns_pod_labels)},
+                        }
+                    ],
+                    "ports": [{"protocol": p, "port": 53} for p in ("UDP", "TCP")],
+                },
+            ],
+        },
+    }
+
+
+def dependency_paths(b):
+    ns = "/api/v1/namespaces/" + b.namespace.name
+    paths = [
+        "/api/v1/namespaces/kube-system",
+        ns,
+        ns + "/serviceaccounts/" + b.service_account.name,
+        *["/api/v1/nodes/" + n.name for n in b.nodes],
+    ]
+    if b.queue:
+        paths.append("/apis/scheduling.volcano.sh/v1beta1/queues/" + b.queue.name)
+    for ref in b.storage:
+        paths.extend(
+            [
+                ns + "/persistentvolumeclaims/" + ref.claim.name,
+                "/api/v1/persistentvolumes/" + ref.volume.name,
+            ]
+        )
+    paths.extend(ns + "/secrets/" + s.object.name for s in b.secrets)
+    return list(dict.fromkeys(paths))
+
+
+class UserLwsRuntime(LwsRuntime):
+    """Use with ServingGroupWorker(..., runtime, authority=runtime).
+
+    The worker journals Create before I/O and owns retry/recovery. This adapter never
+    retries POST. Route expiry blocks new launches, not UID-conditional cleanup.
+    """
+
+    def __init__(self, api, route, *, clock=None):
+        super().__init__(api)
+        self.route = UserServingRoute.model_validate(route)
+        self.clock = clock or (lambda: datetime.now(UTC))
+
+    def bound(self, group, *, launch):
+        r = self.route
+        require(
+            all(
+                str(group[k]) == str(getattr(r, k))
+                for k in ("tenant_id", "project_id", "attempt_id")
+            )
+            and str(group["id"]) == str(r.group_id)
+            and group["binding"]["pool_id"] == str(r.pool_id)
+        )
+        b = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
+        require(digest(b.model_dump(mode="json")) == r.runtime_sha256)
+        body = copy.deepcopy(group["compiled_manifest"])
+        sha = body["metadata"]["annotations"].pop(DIGEST)
+        require(digest(body) == sha == r.manifest_sha256, "UserServingManifestChanged")
+        scope = group["binding"]
+        require(
+            str(b.attempt_id) == str(group["attempt_id"])
+            and b.deadline == group["deadline"]
+            and str(b.cluster_uid) == scope["cluster_uid"]
+            and b.namespace.name == scope["namespace"]
+            and str(b.namespace.uid) == scope["namespace_uid"]
+            and str(b.scope_id) == scope["scope_id"]
+            and b.queue is not None
+            and b.queue.name == scope["queue"]
+            and str(b.queue.uid) == scope["queue_uid"]
+            and len(b.nodes) == len(scope["ranks"]) == 2
+            and all(
+                (n.name, str(n.uid), n.architecture)
+                == (v["node_name"], v["node_uid"], v["architecture"])
+                for n, v in zip(b.nodes, scope["ranks"], strict=True)
+            )
+        )
+        if launch:
+            now = self.clock()
+            require(
+                r.issued_at <= now < r.expires_at <= b.deadline
+                and b.issued_at <= now < b.expires_at
+                and now < group["start_before"] < b.deadline
+                and (b.deadline - now).total_seconds() <= 900,
+                "UserServingRouteExpired",
+            )
+        return b
+
+    def scope(self, group, *, launch=False):
+        self.bound(group, launch=launch)
+        super().scope(group, launch=launch)
+
+    def check(self, group):
+        """Live reads before journal issue and again immediately before the only POST."""
+        try:
+            return self._check(group)
+        except (DraftError, ValidationError, KeyError, TypeError, ValueError, AttributeError):
+            raise Problem(
+                "UserServingDependenciesInvalid",
+                409,
+                "실행 의존 객체의 계약/신원을 확인하지 못했습니다.",
+            ) from None
+
+    def _check(self, group):
+        b = self.bound(group, launch=True)
+        objects = [self.get(path) for path in dependency_paths(b)]
+        # Retain only key names, never Secret payload bytes in evidence or errors.
+        for obj in objects:
+            if obj.get("kind") == "Secret":
+                obj["data"] = dict.fromkeys(obj.get("data", {}), "")
+        keys: dict[UUID, set[str]] = {s.secret_id: set() for s in b.secrets}
+        by_name = {s.object.name: s.secret_id for s in b.secrets}
+        for role in ("leaderTemplate", "workerTemplate"):
+            pod = group["compiled_manifest"]["spec"]["leaderWorkerTemplate"][role]["spec"]
+            for env in pod["containers"][0].get("env", []):
+                secret = env.get("valueFrom", {}).get("secretKeyRef")
+                if secret:
+                    keys[by_name[secret["name"]]].add(secret["key"])
+        result = check_binding_dependencies(b, objects, keys, scope_annotation=SCOPE)
+        namespace = next(
+            o
+            for o in objects
+            if o.get("kind") == "Namespace" and o["metadata"]["name"] == b.namespace.name
+        )
+        for pin in self.route.lws_webhooks:
+            plural = (
+                "mutatingwebhookconfigurations"
+                if pin.kind == "MutatingWebhookConfiguration"
+                else "validatingwebhookconfigurations"
+            )
+            webhook = self.get(
+                "/apis/admissionregistration.k8s.io/v1/" + plural + "/" + pin.object.name
+            )
+            require(
+                webhook.get("apiVersion") == "admissionregistration.k8s.io/v1"
+                and webhook.get("kind") == pin.kind
+                and webhook["metadata"].get("name") == pin.object.name
+                and webhook["metadata"].get("uid") == str(pin.object.uid)
+                and not webhook["metadata"].get("deletionTimestamp")
+                and digest(webhook["webhooks"]) == pin.webhooks_sha256
+                and covers(webhook["webhooks"], group, namespace["metadata"].get("labels", {})),
+                "UserServingWebhookChanged",
+            )
+        dns = self.get("/api/v1/namespaces/kube-system/services/" + self.route.dns_service.name)
+        require(
+            dns.get("apiVersion") == "v1"
+            and dns.get("kind") == "Service"
+            and dns["metadata"].get("name") == self.route.dns_service.name
+            and dns["metadata"].get("namespace") == "kube-system"
+            and dns["metadata"].get("uid") == str(self.route.dns_service.uid)
+            and not dns["metadata"].get("deletionTimestamp")
+            and digest(dns["spec"]) == self.route.dns_spec_sha256
+            and dns["spec"].get("selector") == self.route.dns_pod_labels
+            and dns["spec"].get("type", "ClusterIP") == "ClusterIP"
+            and set(dns["spec"].get("clusterIPs", [dns["spec"].get("clusterIP")]))
+            == {str(ip) for ip in b.network.dns_addresses}
+            and {(p.get("protocol", "TCP"), p.get("port")) for p in dns["spec"].get("ports", [])}
+            >= {("UDP", 53), ("TCP", 53)},
+            "UserServingDNSChanged",
+        )
+        for controller_pin in self.route.controllers:
+            ns = self.get("/api/v1/namespaces/" + controller_pin.namespace.name)
+            require(
+                ns["metadata"]["uid"] == str(controller_pin.namespace.uid)
+                and not ns["metadata"].get("deletionTimestamp")
+            )
+            obj = self.get(
+                "/apis/apps/v1/namespaces/"
+                + controller_pin.namespace.name
+                + "/deployments/"
+                + controller_pin.deployment.name
+            )
+            meta, status = obj["metadata"], obj.get("status", {})
+            replicas = obj["spec"].get("replicas", 1)
+            require(
+                obj.get("apiVersion") == "apps/v1"
+                and obj.get("kind") == "Deployment"
+                and meta.get("namespace") == controller_pin.namespace.name
+                and meta.get("name") == controller_pin.deployment.name
+                and meta.get("uid") == str(controller_pin.deployment.uid)
+                and not meta.get("deletionTimestamp")
+                and digest(obj["spec"]) == controller_pin.spec_sha256
+                and type(meta.get("generation")) is int
+                and status.get("observedGeneration") == meta["generation"]
+                and type(replicas) is int
+                and replicas > 0
+                and all(
+                    status.get(k) == replicas
+                    for k in ("replicas", "updatedReplicas", "readyReplicas", "availableReplicas")
+                )
+                and status.get("unavailableReplicas", 0) == 0,
+                "UserServingControllerChanged",
+            )
+        path = "/apis/networking.k8s.io/v1/namespaces/" + b.namespace.name + "/networkpolicies"
+        policies = self.get(path)
+        require(
+            policies.get("apiVersion") == "networking.k8s.io/v1"
+            and policies.get("kind") == "NetworkPolicyList"
+            and not policies.get("metadata", {}).get("continue")
+            and policies.get("metadata", {}).get("remainingItemCount", 0) == 0
+            and isinstance(policies.get("items"), list)
+            and len(policies["items"]) == 1,
+            "UserServingNetworkChanged",
+        )
+        obj = policies["items"][0]
+        expected = isolated_network_policy(
+            group, self.route.network_policy.name, dns_pod_labels=self.route.dns_pod_labels
+        )
+        require(
+            obj["metadata"].get("uid") == str(self.route.network_policy.uid)
+            and not obj["metadata"].get("deletionTimestamp")
+            and projected(expected["metadata"], obj["metadata"])
+            # Kubernetes typed lists omit repeated item type metadata.
+            and obj.get("apiVersion", expected["apiVersion"]) == expected["apiVersion"]
+            and obj.get("kind", expected["kind"]) == expected["kind"]
+            and obj.get("spec") == expected["spec"],
+            "UserServingNetworkChanged",
+        )
+        self.bound(group, launch=True)  # Network reads cannot extend the start window.
+        return {
+            **result,
+            "state": "UserServingDependenciesMatched",
+            "live_verified": True,
+            "admitted": False,
+        }
+
+    def create(self, group):
+        self.check(group)
+        target = self.path(group) + "/" + group_name(group["id"])
+        status, _ = self.api.request("GET", target)
+        require(status == 404, "ServingNameOccupied")
+        self.bound(group, launch=True)
+        body = copy.deepcopy(group["compiled_manifest"])
+        status, obj = self.api.request("POST", self.path(group), body)
+        require(status == 201, "ServingCreateUnverified")
+        self.owned(group, obj)
+        require(projected(body, obj), "ServingManifestChanged")
+        return {"lws_uid": obj["metadata"]["uid"]}

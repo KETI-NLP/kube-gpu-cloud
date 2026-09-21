@@ -1,0 +1,762 @@
+{
+  "version": "0.86",
+  "date": "2026-09-21",
+  "base_commit": "c6f10fb",
+  "scope": "UW-LWS-2a isolated user LWS kernel; not public start/gateway or GPU accounting acceptance",
+  "implementation": [
+    "group-scoped operator route and normalized manifest/runtime pins",
+    "current SA/node/Queue/PVC/PV/Secret dependency validation shared by server and agent",
+    "controller and actual LWS webhook coverage pins",
+    "DNS Service and DNS pod selectors; complete namespace NetworkPolicy set validation",
+    "at-most-once journal integration and UID-conditioned cleanup"
+  ],
+  "validation": {
+    "related_unique_passed": 220,
+    "new_tests": 51,
+    "final_runtime_passed": 51,
+    "full_suite_collected_only": 3545,
+    "full_suite_executed": false,
+    "ruff": "passed",
+    "formatted_files": 543,
+    "mypy_product_files": 337,
+    "mypy_new_harness_files": 1,
+    "openapi": "unchanged/current",
+    "requirements": 268,
+    "handoff_hashes": 11
+  },
+  "live": {
+    "gpu_requests": 0,
+    "cpu_per_node_millicores": 250,
+    "memory_per_node_bytes": 268435456,
+    "nodes": 2,
+    "absolute_deadline_seconds": 150,
+    "successful_program_variants": 2,
+    "variants_are_same_probe_with_different_calculation_arguments": true,
+    "public_admission": false,
+    "authenticated_external_http": false,
+    "credit_settled": false,
+    "total_bootstrap_created_and_absent": 60,
+    "test_scopes_created": 6,
+    "initial_read_only_failure_creates": 0,
+    "runs": [
+      {
+        "name": "live-squares",
+        "source": ".local/workloads-v086/live-squares/result.json",
+        "sha256": "8afbaf9114a3c30994c1a4d61328273501665132f71e63a7bc7ebfb2611dd355",
+        "namespace": "gp-serving-user-9c7d20e38e",
+        "passed": false,
+        "created_bootstrap": 10,
+        "cleaned_bootstrap": 10,
+        "remaining": [],
+        "executor_after_cleanup_status": 401,
+        "failure_note": "Both Pods ready, worker gaierror retries; observation expired at 15 seconds. Increased harness observation to 75 seconds matching existing 70-second program retries, without extending product deadline.",
+        "started_at": "2026-09-21T01:38:31.772852+00:00",
+        "finished_at": "2026-09-21T01:39:15.938963+00:00",
+        "results": [
+          {
+            "name": "created",
+            "lws_uid": "cc431d61-6cfa-4c30-80d4-31064e9e3d10"
+          },
+          {
+            "name": "structural-ready",
+            "observation": {
+              "state": "GroupReady",
+              "pod_uids": [
+                "085c59c2-303c-4c5c-970d-aa7aa52a2e1a",
+                "d554e78c-eb1b-49c8-a548-3f5f71a288ca"
+              ],
+              "endpoint_ready": false,
+              "lws_uid": "cc431d61-6cfa-4c30-80d4-31064e9e3d10"
+            }
+          }
+        ]
+      },
+      {
+        "name": "live-squares-2",
+        "source": ".local/workloads-v086/live-squares-2/result.json",
+        "sha256": "2bd9dbc4b630abc49e187835ba9f6697c2f13ef6c0b0828f77eb1d330024558b",
+        "namespace": "gp-serving-user-83267a4711",
+        "passed": true,
+        "created_bootstrap": 10,
+        "cleaned_bootstrap": 10,
+        "remaining": [],
+        "executor_after_cleanup_status": 401,
+        "failure_note": null,
+        "started_at": "2026-09-21T01:39:31.750345+00:00",
+        "finished_at": "2026-09-21T01:40:29.916396+00:00",
+        "results": [
+          {
+            "name": "created",
+            "lws_uid": "9d62cf15-5ad2-4774-bb95-af52f7231864"
+          },
+          {
+            "name": "structural-ready",
+            "observation": {
+              "state": "GroupReady",
+              "pod_uids": [
+                "417f1093-bce1-4de3-9fb3-661003e92211",
+                "c532775c-2b46-4e24-9794-064a721f3837"
+              ],
+              "endpoint_ready": false,
+              "lws_uid": "9d62cf15-5ad2-4774-bb95-af52f7231864"
+            }
+          },
+          {
+            "name": "two-rank-result",
+            "results": [
+              {
+                "user_lws_probe": "squares",
+                "rank": 0,
+                "result": 60
+              },
+              {
+                "user_lws_probe": "squares",
+                "rank": 1,
+                "result": 60
+              }
+            ],
+            "pods": [
+              {
+                "name": "gp-group-423ea1f57bb8405b90a32674849fafb0-0",
+                "uid": "c532775c-2b46-4e24-9794-064a721f3837",
+                "node": "workstation1"
+              },
+              {
+                "name": "gp-group-423ea1f57bb8405b90a32674849fafb0-0-1",
+                "uid": "417f1093-bce1-4de3-9fb3-661003e92211",
+                "node": "spark-6bd6"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "live-sum",
+        "source": ".local/workloads-v086/live-sum/result.json",
+        "sha256": "4927285c80210986f358aee1461d2d20df550c4bd6232662782414b4a26d3ad4",
+        "namespace": "gp-serving-user-1389baddc5",
+        "passed": false,
+        "created_bootstrap": 0,
+        "cleaned_bootstrap": 0,
+        "remaining": [],
+        "executor_after_cleanup_status": null,
+        "failure_note": "DNS service name assumption returned 404 before any mutation; discover unique kube-dns-labelled service.",
+        "started_at": "2026-09-21T01:31:29.162034+00:00",
+        "finished_at": "2026-09-21T01:31:29.569033+00:00",
+        "results": []
+      },
+      {
+        "name": "live-sum-2",
+        "source": ".local/workloads-v086/live-sum-2/result.json",
+        "sha256": "fc653f45849dcacf148d3f8e0f3d35f526cdae23ca4a5d1d6fd4cb2d4fdc325f",
+        "namespace": "gp-serving-user-fde3ad9bf0",
+        "passed": false,
+        "created_bootstrap": 10,
+        "cleaned_bootstrap": 10,
+        "remaining": [],
+        "executor_after_cleanup_status": 401,
+        "failure_note": "Typed NetworkPolicy list omitted per-item type metadata; rejected before LWS POST; accept omitted repeated type, reject explicit conflict.",
+        "started_at": "2026-09-21T01:32:13.485538+00:00",
+        "finished_at": "2026-09-21T01:32:30.988739+00:00",
+        "results": []
+      },
+      {
+        "name": "live-sum-3",
+        "source": ".local/workloads-v086/live-sum-3/result.json",
+        "sha256": "66334f3a2bd798bbfd4bb69d594ceb80f01db7227a30b190438a3b9536171aef",
+        "namespace": "gp-serving-user-e0d31b9221",
+        "passed": false,
+        "created_bootstrap": 10,
+        "cleaned_bootstrap": 10,
+        "remaining": [],
+        "executor_after_cleanup_status": 401,
+        "failure_note": "Missing test namespace label excluded LWS webhooks; controller rollout nil-pointer logs and no readiness. Added pinned webhook coverage checks and test label.",
+        "started_at": "2026-09-21T01:32:51.995823+00:00",
+        "finished_at": "2026-09-21T01:34:34.174981+00:00",
+        "results": [
+          {
+            "name": "created",
+            "lws_uid": "b0079fb6-559d-4e69-b5fd-f201e0966951"
+          }
+        ]
+      },
+      {
+        "name": "live-sum-4",
+        "source": ".local/workloads-v086/live-sum-4/result.json",
+        "sha256": "31302a2079da6ca52c443602e28d422aa4e3e8dc8494cd7c2dad47556108d9b4",
+        "namespace": "gp-serving-user-80f88bd4e0",
+        "passed": false,
+        "created_bootstrap": 10,
+        "cleaned_bootstrap": 10,
+        "remaining": [],
+        "executor_after_cleanup_status": 401,
+        "failure_note": "Both Pods ready, no result within 15-second observation. No pod logs retained; cause unconfirmed. Added DNS pod-selector allowance and bounded failure diagnostics.",
+        "started_at": "2026-09-21T01:36:31.814961+00:00",
+        "finished_at": "2026-09-21T01:37:17.688857+00:00",
+        "results": [
+          {
+            "name": "created",
+            "lws_uid": "434435a5-3eaa-42a0-9ef2-4265f5bdfcb7"
+          },
+          {
+            "name": "structural-ready",
+            "observation": {
+              "state": "GroupReady",
+              "pod_uids": [
+                "93c045f7-4d87-4a8a-9589-f9ef2c99823a",
+                "ffe5245a-5d57-455c-a6ce-a24ddef3c584"
+              ],
+              "endpoint_ready": false,
+              "lws_uid": "434435a5-3eaa-42a0-9ef2-4265f5bdfcb7"
+            }
+          }
+        ]
+      },
+      {
+        "name": "live-sum-5",
+        "source": ".local/workloads-v086/live-sum-5/result.json",
+        "sha256": "2b336e63de1ba12350e6da817cb23b87dbb304485cf010bbacf4b486f827a1d7",
+        "namespace": "gp-serving-user-2adb1e99ee",
+        "passed": true,
+        "created_bootstrap": 10,
+        "cleaned_bootstrap": 10,
+        "remaining": [],
+        "executor_after_cleanup_status": 401,
+        "failure_note": null,
+        "started_at": "2026-09-21T01:38:05.200412+00:00",
+        "finished_at": "2026-09-21T01:38:33.402441+00:00",
+        "results": [
+          {
+            "name": "created",
+            "lws_uid": "9252a34d-34b8-4867-a3fa-d2ebb9585471"
+          },
+          {
+            "name": "structural-ready",
+            "observation": {
+              "state": "GroupReady",
+              "pod_uids": [
+                "4fd89cca-7788-4074-90eb-4167bdabff92",
+                "f096d9ca-5051-4c7c-8829-af55de4528dc"
+              ],
+              "endpoint_ready": false,
+              "lws_uid": "9252a34d-34b8-4867-a3fa-d2ebb9585471"
+            }
+          },
+          {
+            "name": "two-rank-result",
+            "results": [
+              {
+                "user_lws_probe": "sum",
+                "rank": 0,
+                "result": 20
+              },
+              {
+                "user_lws_probe": "sum",
+                "rank": 1,
+                "result": 20
+              }
+            ],
+            "pods": [
+              {
+                "name": "gp-group-796ab830a6f741bab5f7aad2eaa30fc8-0",
+                "uid": "f096d9ca-5051-4c7c-8829-af55de4528dc",
+                "node": "workstation1"
+              },
+              {
+                "name": "gp-group-796ab830a6f741bab5f7aad2eaa30fc8-0-1",
+                "uid": "4fd89cca-7788-4074-90eb-4167bdabff92",
+                "node": "spark-6bd6"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "postflight": {
+      "observed_at": "2026-09-21T01:43:29.140104+00:00",
+      "absence": [
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-9c7d20e38e",
+          "status": 404
+        },
+        {
+          "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-serving-user-9c7d20e38e",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-9c7d20e38e/serviceaccounts/engine",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-9c7d20e38e/serviceaccounts/executor",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-9c7d20e38e/resourcequotas/bounded",
+          "status": 404
+        },
+        {
+          "path": "/apis/networking.k8s.io/v1/namespaces/gp-serving-user-9c7d20e38e/networkpolicies/isolate",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-9c7d20e38e/roles/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-9c7d20e38e/rolebindings/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-serving-user-9c7d20e38e",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-serving-user-9c7d20e38e",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-83267a4711",
+          "status": 404
+        },
+        {
+          "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-serving-user-83267a4711",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-83267a4711/serviceaccounts/engine",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-83267a4711/serviceaccounts/executor",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-83267a4711/resourcequotas/bounded",
+          "status": 404
+        },
+        {
+          "path": "/apis/networking.k8s.io/v1/namespaces/gp-serving-user-83267a4711/networkpolicies/isolate",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-83267a4711/roles/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-83267a4711/rolebindings/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-serving-user-83267a4711",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-serving-user-83267a4711",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-fde3ad9bf0",
+          "status": 404
+        },
+        {
+          "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-serving-user-fde3ad9bf0",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-fde3ad9bf0/serviceaccounts/engine",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-fde3ad9bf0/serviceaccounts/executor",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-fde3ad9bf0/resourcequotas/bounded",
+          "status": 404
+        },
+        {
+          "path": "/apis/networking.k8s.io/v1/namespaces/gp-serving-user-fde3ad9bf0/networkpolicies/isolate",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-fde3ad9bf0/roles/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-fde3ad9bf0/rolebindings/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-serving-user-fde3ad9bf0",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-serving-user-fde3ad9bf0",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-e0d31b9221",
+          "status": 404
+        },
+        {
+          "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-serving-user-e0d31b9221",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-e0d31b9221/serviceaccounts/engine",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-e0d31b9221/serviceaccounts/executor",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-e0d31b9221/resourcequotas/bounded",
+          "status": 404
+        },
+        {
+          "path": "/apis/networking.k8s.io/v1/namespaces/gp-serving-user-e0d31b9221/networkpolicies/isolate",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-e0d31b9221/roles/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-e0d31b9221/rolebindings/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-serving-user-e0d31b9221",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-serving-user-e0d31b9221",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-80f88bd4e0",
+          "status": 404
+        },
+        {
+          "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-serving-user-80f88bd4e0",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-80f88bd4e0/serviceaccounts/engine",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-80f88bd4e0/serviceaccounts/executor",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-80f88bd4e0/resourcequotas/bounded",
+          "status": 404
+        },
+        {
+          "path": "/apis/networking.k8s.io/v1/namespaces/gp-serving-user-80f88bd4e0/networkpolicies/isolate",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-80f88bd4e0/roles/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-80f88bd4e0/rolebindings/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-serving-user-80f88bd4e0",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-serving-user-80f88bd4e0",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-2adb1e99ee",
+          "status": 404
+        },
+        {
+          "path": "/apis/scheduling.volcano.sh/v1beta1/queues/gp-serving-user-2adb1e99ee",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-2adb1e99ee/serviceaccounts/engine",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-2adb1e99ee/serviceaccounts/executor",
+          "status": 404
+        },
+        {
+          "path": "/api/v1/namespaces/gp-serving-user-2adb1e99ee/resourcequotas/bounded",
+          "status": 404
+        },
+        {
+          "path": "/apis/networking.k8s.io/v1/namespaces/gp-serving-user-2adb1e99ee/networkpolicies/isolate",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-2adb1e99ee/roles/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/namespaces/gp-serving-user-2adb1e99ee/rolebindings/executor",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterroles/gp-serving-user-2adb1e99ee",
+          "status": 404
+        },
+        {
+          "path": "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/gp-serving-user-2adb1e99ee",
+          "status": 404
+        }
+      ],
+      "controllers": [
+        {
+          "name": "volcano-admission",
+          "uid": "7a78ccda-08c3-4371-8a3c-4f4fcb65fac0",
+          "availableReplicas": 1,
+          "spec_unchanged": true
+        },
+        {
+          "name": "volcano-controllers",
+          "uid": "f3e74108-0775-4221-8e39-c60282726ea4",
+          "availableReplicas": 1,
+          "spec_unchanged": true
+        },
+        {
+          "name": "volcano-scheduler",
+          "uid": "f3616a92-eaa4-4251-8807-865978237067",
+          "availableReplicas": 1,
+          "spec_unchanged": true
+        },
+        {
+          "name": "lws-controller-manager",
+          "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+          "availableReplicas": 1,
+          "spec_unchanged": true
+        }
+      ],
+      "webhooks": [
+        {
+          "name": "lws-mutating-webhook-configuration",
+          "uid": "d42acd49-54e1-48a9-9963-9f38d0374786",
+          "configuration_unchanged": true
+        },
+        {
+          "name": "lws-validating-webhook-configuration",
+          "uid": "444a9bc2-f63a-48be-a57d-d965ca212758",
+          "configuration_unchanged": true
+        }
+      ],
+      "nodes": [
+        {
+          "name": "workstation1",
+          "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+          "unschedulable": false,
+          "conditions": {
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        },
+        {
+          "name": "spark-6bd6",
+          "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+          "unschedulable": false,
+          "conditions": {
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        },
+        {
+          "name": "workstation2",
+          "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+          "unschedulable": true,
+          "conditions": {
+            "MemoryPressure": "False",
+            "DiskPressure": "False",
+            "PIDPressure": "False",
+            "Ready": "True"
+          }
+        }
+      ]
+    }
+  },
+  "preservation": {
+    "frozen_files": 45,
+    "historical_migrations": 50,
+    "schema": "050",
+    "lock_unchanged": true,
+    "registry_dependencies": 49,
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "historical_databases_started_or_migrated": 0,
+    "new_persistent_databases": 0,
+    "host_changes": 0,
+    "existing_controller_changes": 0,
+    "pvc_changes": 0
+  },
+  "wheels": {
+    "wheels": [
+      {
+        "path": ".local/wheels-v086/gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+        "source_entries": 56
+      },
+      {
+        "path": ".local/wheels-v086/gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "sha256": "ef71c1b3141f657037cf06a3bade03d91712b0abddcb2c99a5765b2d464a982e",
+        "source_entries": 13
+      },
+      {
+        "path": ".local/wheels-v086/gpu_platform_client-0.1.0-py3-none-any.whl",
+        "sha256": "328ea4bafbb5b2cd10956ace68905efa70c0930b715cef2dde12d2775c495fdd",
+        "source_entries": 6
+      },
+      {
+        "path": ".local/wheels-v086/gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "sha256": "aacf37474903c9faafb2e7ac49fa641ecc9de3c5dd56a184d25e960109272272",
+        "source_entries": 19
+      },
+      {
+        "path": ".local/wheels-v086/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+        "source_entries": 29
+      },
+      {
+        "path": ".local/wheels-v086/gpu_platform_server-0.1.0-py3-none-any.whl",
+        "sha256": "c519a5c884e879d265e004ab024e598baad4e1ff08df75177260fe0cb820838e",
+        "source_entries": 267
+      },
+      {
+        "path": ".local/wheels-v086/gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+        "source_entries": 8
+      }
+    ],
+    "count": 7,
+    "matched_entries": 398
+  },
+  "limitations": [
+    "Private per-group route only; no durable route catalog or public start",
+    "No authenticated user HTTP gateway, model/GPU acceptance or live user-serving Credit settlement",
+    "PVC/Secret checks tested with synthetic API, no live CSI mounts in this turn",
+    "NetworkPolicy reads are not atomic admission; CNI negative tests, external controller config pinning and continuous change monitoring remain",
+    "DNS name resolution retries observed; no DNS SLA or root-cause claim",
+    "Process guard/API absence is not independent physical release evidence",
+    "No host filesystem repair or current CSI health acceptance",
+    "Full suite and remote CI not executed"
+  ],
+  "next": [
+    "UW-LWS-2b operator route catalog/resolver/revocation and continuous checks",
+    "UW-LWS-3 authenticated gateway, leader UID/generation, stop/drain, public start",
+    "UW-LWS-4 real model/GPU faults, complete resource release and Credit accounting"
+  ],
+  "raw_sha256": {
+    ".local/workloads-v086/build-final.log": "d712f17fa1b1015925658723d9efe8483cb9943b1b8ba8a20a5b4024d32a1f0f",
+    ".local/workloads-v086/build.log": "d712f17fa1b1015925658723d9efe8483cb9943b1b8ba8a20a5b4024d32a1f0f",
+    ".local/workloads-v086/collected.log": "c021c483d6b4b01fcb3ff2166dab002e0c07a810b025c0755de74f9e199e40d8",
+    ".local/workloads-v086/database.log": "dd843463a369112cba100da7b8f8cf3ee3bff0d37dcf6254ca4fd4b8a12bfc20",
+    ".local/workloads-v086/format-final.log": "2b0a66dc393d31bf823a9d9f7a6146174ea2df612ffc6cb6fff6ed43743b46d7",
+    ".local/workloads-v086/format.log": "2b0a66dc393d31bf823a9d9f7a6146174ea2df612ffc6cb6fff6ed43743b46d7",
+    ".local/workloads-v086/harness-mypy.log": "5d4b6d285b77932e3d08212c3b4974d0a803f98ec60408ac6ccf6a063fa6c19e",
+    ".local/workloads-v086/live-squares/failed-pods.json": "bf60d98120906f815724755098c3a98522a0db3c7aec6955fbf81ddc7513b99b",
+    ".local/workloads-v086/live-squares/gp-group-55be58025a9b4ea8b49650f547c775a2-0-1.log": "a7eccf2867273274387476990ea04aea9d8c6c39c278956cd2797e212a2f7f31",
+    ".local/workloads-v086/live-squares/gp-group-55be58025a9b4ea8b49650f547c775a2-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".local/workloads-v086/live-squares/group.json": "57bd47a629e480bd61a319b5c9f8cb2ee67df044a133dea6946e9a4c78ebf0e5",
+    ".local/workloads-v086/live-squares/result.json": "8afbaf9114a3c30994c1a4d61328273501665132f71e63a7bc7ebfb2611dd355",
+    ".local/workloads-v086/live-squares/route.json": "cdcbe3d5585e6c06a137f73b56f6e157372905f861e3a5645f51e3e45298c32a",
+    ".local/workloads-v086/live-squares/scope.json": "1af54d25b243a90eb7d66c2310d58025e2e2a4ea564c6782b0729ccc65f51288",
+    ".local/workloads-v086/live-squares-2/group.json": "dcdb1b185cebf4bdfc042fe0568cd314aea8c8f2239f01f1be952e9ce2a6ed76",
+    ".local/workloads-v086/live-squares-2/result.json": "2bd9dbc4b630abc49e187835ba9f6697c2f13ef6c0b0828f77eb1d330024558b",
+    ".local/workloads-v086/live-squares-2/route.json": "47b0079f039ee9243732355a84f60b4fb6067372b0d555ee596d9eca313cce35",
+    ".local/workloads-v086/live-squares-2/scope.json": "8534891780ea9eef6bd291aed91596d7b88b90d568533053d3eb08a6562d1bb5",
+    ".local/workloads-v086/live-squares-2.log": "d8bd7c4cc63d850c3bcc787b7971e4ff527d24af4b99a1b13a5dd2779dc73489",
+    ".local/workloads-v086/live-squares.log": "307a3d9e6783dcf27febd9ecdd15ac4cee1182f9f34eeef1661853ff7c91f4d8",
+    ".local/workloads-v086/live-sum/result.json": "4927285c80210986f358aee1461d2d20df550c4bd6232662782414b4a26d3ad4",
+    ".local/workloads-v086/live-sum/scope.json": "06d245b3e8759de9da3dad4b6156f5c19302b518ed48f851dfa61731e217ccac",
+    ".local/workloads-v086/live-sum-2/group.json": "a21db3482bc1dd48b5eafe79d4bb1a6a92569e0804f29fc575de21017eca555e",
+    ".local/workloads-v086/live-sum-2/result.json": "fc653f45849dcacf148d3f8e0f3d35f526cdae23ca4a5d1d6fd4cb2d4fdc325f",
+    ".local/workloads-v086/live-sum-2/route.json": "75e47a63168591dda081858c00aece55b0dd0054649fc4437f4c6a59ffd096f9",
+    ".local/workloads-v086/live-sum-2/scope.json": "df856891b0fb37a543fb881d5095420feb798dd701183fd93977582aaf7aa24b",
+    ".local/workloads-v086/live-sum-2.log": "34280090559f52e5357bbc71d94ec7cb2204f873aaddfd05ca89d64d2b2ec7bf",
+    ".local/workloads-v086/live-sum-3/controller.log": "49abda8c8ee54305db49179a5edd165fa787a6a1d1b7e8d9c640e86926bda5f7",
+    ".local/workloads-v086/live-sum-3/diagnostic.json": "cc3d0690e7d1d6dae47b2d0e3a18f89d7415a8050a7df4a4773e22170ce85e91",
+    ".local/workloads-v086/live-sum-3/group.json": "8a74152f2e129b8efd104ce777e6527c28a7ea0a4d5514166021c17d2a8042c2",
+    ".local/workloads-v086/live-sum-3/result.json": "66334f3a2bd798bbfd4bb69d594ceb80f01db7227a30b190438a3b9536171aef",
+    ".local/workloads-v086/live-sum-3/route.json": "f979ccac6a14fe9b101e7842f9b8c3240f15a66a39db99e20f896aeb8112590b",
+    ".local/workloads-v086/live-sum-3/scope.json": "aefa52bf87844819109d071b0ca6cc03bdd7002c3edefb3e9c84a102349f44f6",
+    ".local/workloads-v086/live-sum-3.log": "1ca38fec05555154c87b75da90cebf60bab0c2baaf1f6f424e6173bf798728a1",
+    ".local/workloads-v086/live-sum-4/group.json": "4d4efc00f6fe2509e4a34d59dc89ead5cc3ee58fc947310002822eaa7960c32a",
+    ".local/workloads-v086/live-sum-4/result.json": "31302a2079da6ca52c443602e28d422aa4e3e8dc8494cd7c2dad47556108d9b4",
+    ".local/workloads-v086/live-sum-4/route.json": "87e6a4d4a81879ddfe5943ed3d68f8476451de4843e574b5fa832deea0ea5d95",
+    ".local/workloads-v086/live-sum-4/scope.json": "275056d1c75e13214dc1339b037e880ada7e105492b2ff262c65276ace5d11f7",
+    ".local/workloads-v086/live-sum-4.log": "313d629477d8be2e3a9dca425c7bef600ec3df3e58789d4f1539e215b2229616",
+    ".local/workloads-v086/live-sum-5/group.json": "c3016da48ccc208aa3fe35d42ef86956d8c94f702a221aea7ee3097d9eff1aee",
+    ".local/workloads-v086/live-sum-5/result.json": "2b336e63de1ba12350e6da817cb23b87dbb304485cf010bbacf4b486f827a1d7",
+    ".local/workloads-v086/live-sum-5/route.json": "40a0a241f779a8e1c872dcc458bbe039f7894eab3b4a42b719bc1da869fddfd6",
+    ".local/workloads-v086/live-sum-5/scope.json": "99c3fac58af00a6afdd220850298101aee8df0b10e6e0aaf9a3fda6ac6fa14fe",
+    ".local/workloads-v086/live-sum-5.log": "d8bd7c4cc63d850c3bcc787b7971e4ff527d24af4b99a1b13a5dd2779dc73489",
+    ".local/workloads-v086/live-sum.log": "1ea90b4316f892772fa12fdfa4398ab5510d36d60349aa2189baf11470ae62ff",
+    ".local/workloads-v086/mypy-final.log": "5f829f8a6c52f2c1e39324cd8a9204a4eab639ce59fc0037cf43597f47fbab79",
+    ".local/workloads-v086/mypy.log": "158d87132d5dc04d5dd95fef22d87053cc7badcc106dfafd777dad0b105aa008",
+    ".local/workloads-v086/nodes.json": "2b57604afe1e6a33ecc1515d3e80590dc32ecf2aa5e495e6119f12a18b5640cd",
+    ".local/workloads-v086/openapi.log": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+    ".local/workloads-v086/postflight.json": "c13692bd464aae6e6c7a1ac3719c95bebb2c5d2f2315e19c7437d149c755108f",
+    ".local/workloads-v086/preservation.json": "86ef52199774a97e9031e42375c4c145e0e0bd72434684e9097780fa26e0e73d",
+    ".local/workloads-v086/regression-final-2.log": "1c3df1f926b938795369cbf4cc6ba081b7b58b7925ae5aff897f09ded5d9a882",
+    ".local/workloads-v086/regression-final.log": "5431a375a5db1382d6d8527eadaacea2cff74414ff1bcaa8f37e9166fc713d84",
+    ".local/workloads-v086/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    ".local/workloads-v086/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    ".local/workloads-v086/runtime-final.log": "ebf912634056295d1e2a8254c6e821de996b3716923d4ee5c2c231fcd86e14d3",
+    ".local/workloads-v086/runtime-unit-2.log": "fc147d4affa4347417c004b901d108801ec4f200ddd01d7fe6f5eebb85388991",
+    ".local/workloads-v086/runtime-unit-3.log": "868e8da8058d061b39ba88d24a88d3ab61f7b20deed8fadfcce2d785cf973d89",
+    ".local/workloads-v086/runtime-unit.log": "2a26c6a807027c8329ecdbdaff2b494204af10124f785d641d8f57e788c0f3c4",
+    ".local/workloads-v086/unit.log": "ddcbe2318c2144bbca74a7f5e8a77f83a135d8c7c6edb509388369892a9d1b19",
+    ".local/workloads-v086/wheels.json": "a7190e8a34805b761ac5538d60d9e8d3cbc0e31c3fe3e7b43e00564abfa73272"
+  }
+}
