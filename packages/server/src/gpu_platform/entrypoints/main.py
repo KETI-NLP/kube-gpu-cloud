@@ -18,8 +18,10 @@ from gpu_platform.adapters.oidc import OidcConfig, OidcVerifier
 from gpu_platform.adapters.pod_logs import PodLogs
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import Database, migrate
+from gpu_platform.adapters.user_serving_catalog import RegisteredUserLwsRuntime, UserServingCatalog
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.service import Service
+from gpu_platform.application.user_serving_routes import RegisteredUserServingWorker
 from gpu_platform.application.worker import Worker
 from gpu_platform.transport.api import create_app
 
@@ -76,11 +78,17 @@ def build(config, enable_access_issuer=True):
         else None
     )
     db = Database(config["database_url"], archive_store=archive, identity_verifier=verifier)
+    user_catalog = (
+        UserServingCatalog.load(config["user_serving_catalog"])
+        if config.get("user_serving_catalog")
+        else None
+    )
     app = create_app(
         Service(db.uow),
         db.run,
         config["cursor_secret"],
         config["profile"],
+        user_serving_catalog=user_catalog,
         access_signer=signer,
         cluster_signer=cluster_signer,
         cluster_reader=read_cluster_snapshot if cluster_signer and provider else None,
@@ -95,12 +103,15 @@ def build(config, enable_access_issuer=True):
         and provider.config.contract == "restricted-watch-v2"
         else None,
     )
+    app.state.user_serving_catalog = user_catalog
     return db, app
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "api", "worker", "openapi"])
+    parser.add_argument(
+        "command", choices=["init", "api", "worker", "user-serving-worker", "openapi"]
+    )
     parser.add_argument("--config", type=Path, default=Path(".local/config.json"))
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--once", action="store_true")
@@ -137,6 +148,19 @@ def main():
                 timeout_graceful_shutdown=5,
                 **tls,
             )
+        elif args.command == "user-serving-worker":
+            catalog = app.state.user_serving_catalog
+            if catalog is None:
+                raise ValueError("user_serving_catalog configuration required")
+            runtime = RegisteredUserLwsRuntime(db.uow, catalog)
+            serving_worker = RegisteredUserServingWorker(db.uow, runtime, authority=runtime)
+            while True:
+                serving_worker.reconcile()
+                worked = serving_worker.once()
+                if args.once:
+                    break
+                if not worked:
+                    time.sleep(0.25)
         elif args.command == "openapi":
             print(json.dumps(app.openapi(), indent=2, sort_keys=True))
         else:
@@ -158,6 +182,8 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if app.state.user_serving_catalog is not None:
+            app.state.user_serving_catalog.close()
         db.close()
 
 

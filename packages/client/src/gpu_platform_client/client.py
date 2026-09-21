@@ -707,6 +707,90 @@ class Client:
             headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
         )
 
+    def user_serving_route(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET", f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/route"
+        )
+
+    def register_user_serving_route(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/route",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def revoke_user_serving_route(self, deployment_id, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/route:revoke",
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def start_user_serving(self, deployment_id, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}:start",
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def user_serving_backend(self, deployment_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET", f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/backend"
+        )
+
+    def register_user_serving_backend(self, deployment_id, profile_id, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/backend",
+            json={
+                "profile_id": str(UUID(str(profile_id))),
+                "revision": revision,
+                "reason": "operator user engine registration",
+            },
+            headers={"Idempotency-Key": key},
+        )
+
+    def revoke_user_serving_backend(self, deployment_id, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/backend:revoke",
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def invoke_user_serving(self, deployment_id, payload, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/invoke",
+            json={"payload": payload},
+            headers={"Idempotency-Key": key},
+            timeout=40,
+        )
+
+    def user_serving_invocation(self, deployment_id, invocation_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/invocations/{UUID(str(invocation_id))}",
+        )
+
     def serving_deployment(self, deployment_id):
         from uuid import UUID
 

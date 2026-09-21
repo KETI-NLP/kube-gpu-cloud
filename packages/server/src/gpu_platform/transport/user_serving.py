@@ -1,0 +1,126 @@
+from uuid import UUID
+
+from fastapi import Header
+from gpu_platform_contracts.serving_routes import UserServingRoute
+from gpu_platform_contracts.user_invocations import UserInvocationInput
+
+from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
+from gpu_platform.application.user_serving_routes import UserServingRouteService
+from gpu_platform.transport.serving_backends import BackendRegistrationInput
+from gpu_platform.transport.user_workloads import revision_header
+
+
+def register_user_serving(app, service, run, token, key, catalog):
+    manager = UserServingRouteService(service.uow, catalog)
+    path = "/api/v1/user-serving-deployments/{deployment_id}"
+
+    @app.get(path + "/route")
+    def get(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: manager.get(token(authorization), deployment_id))
+
+    @app.post(path + "/route")
+    def register(
+        deployment_id: UUID,
+        body: UserServingRoute,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.register(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match, zero=True),
+                key(idempotency_key),
+            )
+        )
+
+    @app.post(path + "/route:revoke")
+    def revoke(
+        deployment_id: UUID,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.revoke(
+                token(authorization), deployment_id, revision_header(if_match), key(idempotency_key)
+            )
+        )
+
+    @app.post(path + ":start")
+    def start(
+        deployment_id: UUID,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.start(
+                token(authorization), deployment_id, revision_header(if_match), key(idempotency_key)
+            )
+        )
+
+
+def register_user_invocations(app, service, run, token, key, catalog):
+    manager = UserInvocationService(service.uow, catalog)
+    backends = UserBackendService(service.uow, catalog)
+    path = "/api/v1/user-serving-deployments/{deployment_id}"
+
+    @app.post(path + "/backend")
+    def register(
+        deployment_id: UUID,
+        body: BackendRegistrationInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: backends.register(
+                token(authorization),
+                deployment_id,
+                body.profile_id,
+                body.revision,
+                key(idempotency_key),
+                reason=body.reason,
+            )
+        )
+
+    @app.post(path + "/backend:revoke")
+    def revoke_backend(
+        deployment_id: UUID,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: backends.revoke(
+                token(authorization), deployment_id, revision_header(if_match), key(idempotency_key)
+            )
+        )
+
+    @app.get(path + "/backend")
+    def backend(deployment_id: UUID, authorization: str | None = Header(default=None)):
+        return run(lambda: backends.get(token(authorization), deployment_id))
+
+    @app.post(path + "/invoke")
+    def invoke(
+        deployment_id: UUID,
+        body: UserInvocationInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.complete(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                key(idempotency_key),
+            )
+        )
+
+    @app.get(path + "/invocations/{invocation_id}")
+    def get(
+        deployment_id: UUID, invocation_id: UUID, authorization: str | None = Header(default=None)
+    ):
+        return run(lambda: manager.get(token(authorization), deployment_id, invocation_id))

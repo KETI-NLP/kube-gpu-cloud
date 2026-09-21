@@ -106,6 +106,88 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.reserve_user_serving(deployment_id, revision, key))
 
+    @serving.command("user-route")
+    def user_route(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.user_serving_route(deployment_id))
+
+    @serving.command("user-route-register")
+    def register_user_route(
+        ctx: typer.Context,
+        deployment_id: str,
+        spec: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        from gpu_platform_client.workload_plans import read_document
+
+        with connection(ctx) as client:
+            emit(
+                client.register_user_serving_route(
+                    deployment_id, read_document(spec), revision, key
+                )
+            )
+
+    @serving.command("user-route-revoke")
+    def revoke_user_route(
+        ctx: typer.Context,
+        deployment_id: str,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(client.revoke_user_serving_route(deployment_id, revision, key))
+
+    @serving.command("start-user")
+    def start_user(
+        ctx: typer.Context,
+        deployment_id: str,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(client.start_user_serving(deployment_id, revision, key))
+
+    @serving.command("user-backend")
+    def user_backend(ctx: typer.Context, deployment_id: str):
+        with connection(ctx) as client:
+            emit(client.user_serving_backend(deployment_id))
+
+    @serving.command("user-backend-register")
+    def register_user_backend(
+        ctx: typer.Context,
+        deployment_id: str,
+        profile_id: str,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(client.register_user_serving_backend(deployment_id, profile_id, revision, key))
+
+    @serving.command("user-backend-revoke")
+    def revoke_user_backend(
+        ctx: typer.Context,
+        deployment_id: str,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(client.revoke_user_serving_backend(deployment_id, revision, key))
+
+    @serving.command("invoke-user")
+    def invoke_user(
+        ctx: typer.Context, deployment_id: str, payload: Path, key: str = typer.Option(...)
+    ):
+        from gpu_platform_client.workload_plans import read_document
+
+        with connection(ctx) as client:
+            emit(client.invoke_user_serving(deployment_id, read_document(payload), key))
+
+    @serving.command("user-invocation")
+    def user_invocation(ctx: typer.Context, deployment_id: str, invocation_id: str):
+        with connection(ctx) as client:
+            emit(client.user_serving_invocation(deployment_id, invocation_id))
+
     @serving.command("get")
     def get(ctx: typer.Context, deployment_id: str):
         with connection(ctx) as client:

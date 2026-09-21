@@ -5,6 +5,7 @@ from importlib.resources import files
 from uuid import uuid4
 
 import psycopg
+import pytest
 from conftest import assert_all_migrations_applied
 from gpu_platform.adapters.postgres.bootstrap import ALICE, PROJECT, TENANT, seed
 from gpu_platform.adapters.postgres.database import migrate
@@ -15,7 +16,8 @@ from psycopg import sql
 from psycopg.rows import dict_row
 
 
-def test_schema049_upgrade_preserves_legacy_draft_and_oidc_mapping(postgres):
+@pytest.mark.parametrize("version", [49, 50])
+def test_upgrade_preserves_legacy_draft_and_oidc_mapping(postgres, version):
     name = "serving_upgrade_" + uuid4().hex[:12]
     with psycopg.connect(postgres, autocommit=True) as c:
         c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
@@ -29,7 +31,7 @@ def test_schema049_upgrade_preserves_legacy_draft_and_oidc_mapping(postgres):
                 files("gpu_platform.adapters.postgres").joinpath("migrations").iterdir(),
                 key=lambda p: p.name,
             ):
-                if p.name.endswith(".sql") and int(p.name[:3]) <= 49:
+                if p.name.endswith(".sql") and int(p.name[:3]) <= version:
                     body = p.read_text()
                     c.execute(body)
                     c.execute(
@@ -71,6 +73,8 @@ def test_schema049_upgrade_preserves_legacy_draft_and_oidc_mapping(postgres):
                     == rows
                 )
             assert not c.execute("SELECT * FROM control.user_serving_intents").fetchall()
+            assert not c.execute("SELECT * FROM control.user_serving_routes").fetchall()
+            assert not c.execute("SELECT * FROM control.user_serving_starts").fetchall()
     finally:
         with psycopg.connect(postgres, autocommit=True) as c:
             c.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

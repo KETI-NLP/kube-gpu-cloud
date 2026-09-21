@@ -71,6 +71,8 @@ class ServingBackendService:
             row = u.serving_backends.latest(actor.tenant_id, deployment_id)
             if row is None:
                 raise Problem("NotFound", 404, "등록된 backend가 없습니다.")
+            if row["descriptor"].get("contract") == "user-serving-json-backend-v1":
+                raise Problem("NotFound", 404, "사용자 backend 전용 경로를 사용하세요.")
             return backend_view(row)
 
     @staticmethod
@@ -135,6 +137,11 @@ class ServingBackendService:
             if old is not None:
                 return backend_view(u.serving_backends.get(actor.tenant_id, old["id"]))
             row = u.serving_backends.latest(actor.tenant_id, deployment_id)
+            if (
+                row is not None
+                and row["descriptor"].get("contract") == "user-serving-json-backend-v1"
+            ):
+                raise Problem("NotFound", 404, "사용자 backend 전용 경로를 사용하세요.")
             self.expected(row, values["revision"])
             if row is None:
                 raise Problem("NotFound", 404, "등록된 backend가 없습니다.")

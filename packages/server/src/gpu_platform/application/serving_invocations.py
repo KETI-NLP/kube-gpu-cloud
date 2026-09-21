@@ -104,6 +104,8 @@ class ServingInvocationService:
         with self.uow() as u:
             actor, _ = self.access(u, credential, deployment_id)
             row = u.serving_invocations.get(actor, deployment_id, invocation_id)
+            if row["engine_witness"].get("contract") == "user-serving-json-witness-v1":
+                raise Problem("NotFound", 404, "사용자 추론 요청 전용 경로를 사용하세요.")
             return invocation_view(row, u.credit_management.now())
 
     def complete(self, credential, deployment_id, values, key):

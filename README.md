@@ -1,5 +1,9 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+v0.87: **[사용자 실행 경로 등록·공개 실험 start·인증된 JSON gateway](docs/design/user-serving-dispatch-gateway.md)를 API/Python/CLI와 전용 worker에 연결했다.** 현재 권한·승인 세대·양 Pod UID, 응답 유실/중지 뒤 재전송·결과 차단을 새 DB와 loopback TLS에서 검증했다. 실제 클러스터 gateway ingress/TLS·자동 참조 resolver·사용자 GPU/Credit 수용은 남으며 [현재 상태](docs/design/status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.86: **[사용자 LWS 실행 어댑터·현재 의존 객체/webhook 검사](docs/design/user-serving-runtime.md)를 구현하고 실제 두 노드 CPU 통신을 확인했다.** 양 rank 계산20/60, 응답 유실·중복 생성/타 UID 삭제 방지와 전용 scope 회수를 검증했다. 공개 start·인증된 HTTP gateway·사용자 GPU/Credit 실측은 남으며 [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

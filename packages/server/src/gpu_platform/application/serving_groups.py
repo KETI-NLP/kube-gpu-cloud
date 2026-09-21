@@ -177,6 +177,9 @@ class ServingGroupWorker:
         w = u.workloads.get(actor, group["workload_id"], lock=True)
         return actor, deployment, group, w
 
+    def eligible(self, group):
+        return True
+
     def once(self):
         for candidate in self.candidates():
             with self.uow() as u:
@@ -184,6 +187,8 @@ class ServingGroupWorker:
             if command is None:
                 continue
             if command["action"] == "Create":
+                if not self.eligible(candidate):
+                    continue
                 self.authority.check(candidate)  # Outside the DB transaction; default rejects.
             with self.uow() as u:
                 revoked = False

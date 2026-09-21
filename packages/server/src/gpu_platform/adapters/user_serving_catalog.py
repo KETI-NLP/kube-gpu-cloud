@@ -1,0 +1,122 @@
+"""Private cluster transports; caller bodies never choose an API origin or credential."""
+
+import copy
+import json
+from uuid import UUID
+
+from gpu_platform_contracts.serving_routes import UserServingRoute
+
+from gpu_platform.adapters.lws_runtime import LwsHTTPS
+from gpu_platform.adapters.object_provider import private_read
+from gpu_platform.adapters.user_lws_runtime import UserLwsRuntime
+from gpu_platform.domain.models import Problem
+
+
+class UserServingCatalog:
+    def __init__(self, transports, engine_configs=None):
+        self.transports = dict(transports)
+        self.engine_configs = copy.deepcopy(engine_configs or {})
+        self.engines = {}
+
+    @classmethod
+    def load(cls, path):
+        values = json.loads(private_read(path, 65536))
+        if (
+            set(values) not in ({"contract", "clusters"}, {"contract", "clusters", "engines"})
+            or values["contract"] != "user-serving-transports-v1"
+        ):
+            raise ValueError("explicit user serving transport contract required")
+        transports = {}
+        try:
+            for v in values["clusters"]:
+                if set(v) != {"cluster_uid", "server", "ca_file", "ca_sha256", "token_file"}:
+                    raise ValueError("invalid serving transport fields")
+                uid = str(UUID(v["cluster_uid"]))
+                if uid in transports:
+                    raise ValueError("ambiguous cluster transport")
+                transports[uid] = LwsHTTPS(
+                    v["server"], v["ca_file"], v["ca_sha256"], v["token_file"]
+                )
+            configs = {}
+            for cfg in values.get("engines", []):
+                profile = str(UUID(cfg["profile_id"]))
+                if profile in configs:
+                    raise ValueError("ambiguous engine profile")
+                configs[profile] = cfg
+            return cls(transports, configs)
+        except Exception:
+            for api in transports.values():
+                api.close()
+            raise
+
+    def resolve(self, route, group):
+        r = UserServingRoute.model_validate(route)
+        api = self.transports.get(group["binding"]["cluster_uid"])
+        if api is None:
+            raise Problem(
+                "UserServingCatalogUnavailable", 503, "해당 cluster의 고정 transport가 없습니다."
+            )
+        runtime = UserLwsRuntime(api, r)
+        runtime.bound(group, launch=False)
+        return runtime
+
+    def engine(self, profile_id, group):
+        from gpu_platform.adapters.user_gateway import UserHTTPSBackend, UserLeaderWitness
+        from gpu_platform.adapters.user_lws_runtime import digest
+
+        config = self.engine_configs[profile_id]
+        if any(config[k] != str(group[g]) for k, g in (("group_id", "id"), ("lws_uid", "lws_uid"))):
+            raise ValueError("engine profile/group mismatch")
+        if profile_id not in self.engines:
+            self.engines[profile_id] = UserHTTPSBackend(
+                config, UserLeaderWitness(self.transports[group["binding"]["cluster_uid"]])
+            )
+        if self.engines[profile_id].config != config:
+            raise ValueError("cached engine configuration changed; restart required")
+        return {
+            "contract": "user-serving-json-backend-v1",
+            "profile_id": profile_id,
+            "group_id": str(group["id"]),
+            "lws_uid": str(group["lws_uid"]),
+            "cluster_uid": group["binding"]["cluster_uid"],
+            "namespace_uid": group["binding"]["namespace_uid"],
+            "configuration_sha256": digest(config),
+            "audience": "gpu-platform:serving-invocation:v1",
+        }, self.engines[profile_id]
+
+    def close(self):
+        for engine in self.engines.values():
+            engine.close()
+        for api in self.transports.values():
+            api.close()
+
+
+class RegisteredUserLwsRuntime:
+    def __init__(self, uow, catalog):
+        self.uow, self.catalog = uow, catalog
+
+    def resolve(self, group, *, launch=False):
+        with self.uow() as u:
+            route = u.user_serving_routes.latest(group["tenant_id"], group["id"])
+            if route is None:
+                raise Problem("UserServingRouteInactive", 409, "등록된 실행 경로가 필요합니다.")
+            if launch:
+                u.user_serving_routes.active(route, u.credit_management.now())
+                started = u.user_serving_routes.started(group["id"])
+                if started is None or started["route_id"] != route["id"]:
+                    raise Problem(
+                        "UserServingStartRequired", 409, "사용자의 명시적인 시작 요청이 필요합니다."
+                    )
+            return self.catalog.resolve(route["route"], group)
+
+    def check(self, group):
+        return self.resolve(group, launch=True).check(group)
+
+    def create(self, group):
+        return self.resolve(group, launch=True).create(group)
+
+    def delete(self, group):
+        return self.resolve(group).delete(group)
+
+    def observe(self, group):
+        return self.resolve(group).observe(group)

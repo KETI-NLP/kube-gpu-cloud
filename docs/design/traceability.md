@@ -1,5 +1,9 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.87: **[사용자 실행 경로 등록·공개 실험 start·인증된 JSON gateway](user-serving-dispatch-gateway.md)를 API/Python/CLI와 전용 worker에 연결했다.** 현재 권한·승인 세대·양 Pod UID, 응답 유실/중지 뒤 재전송·결과 차단을 새 DB와 loopback TLS에서 검증했다. 실제 클러스터 gateway ingress/TLS·자동 참조 resolver·사용자 GPU/Credit 수용은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.86: **[사용자 LWS 실행 어댑터·현재 의존 객체/webhook 검사](user-serving-runtime.md)를 구현하고 실제 두 노드 CPU 통신을 확인했다.** 양 rank 계산20/60, 응답 유실·중복 생성/타 UID 삭제 방지와 전용 scope 회수를 검증했다. 공개 start·인증된 HTTP gateway·사용자 GPU/Credit 실측은 남으며 [현재 상태](status.md)를 따른다.
 
 아래는 이전 단계 기록이다.
@@ -630,3 +634,12 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 | FR-25 / AT-05·08 | 성공·전체 반환만 허용하고 실패/불명은 거절 | 선점/timeout 저장·자동 재개는 미구현 |
 
 [상세 계약](user-checkpoints.md)과 [검증 JSON](../evidence/user-checkpoints-2026-09-21.json)을 따른다. 기존 요구사항268행의 전체 완료를 뜻하지 않는다.
+
+
+## v0.87 사용자 route·start·JSON gateway
+
+| 요구·티켓 묶음 | 구현·검증 | 남은 수용 |
+| --- | --- | --- |
+| FR-49/50/87, UR-01, UW-LWS-2b/3a | [등록/호출 계약](user-serving-dispatch-gateway.md), API/Python/CLI·DB route/start·전용 worker·generic JSON TLS | 운영 resolver/prepare·실제 gateway ingress/TLS·두 사용자 프로그램 여정 |
+| FR-02/03/14/15, UR-02 | 현재 caller/owner/승인자·정책/기한·등록 Pod 세대·Unknown/Withheld·단일 발송·미확정 hold 보존 | 지속 drift 감시·독립 종료/반환 증거·사용자 GPU/Credit |
+| UW-LWS-3b/4 | [새 DB/loopback 증거](../evidence/user-serving-dispatch-gateway-2026-09-21.json), OIDC·동시 요청·감사 rollback·graph/TLS 부정 시험 | 실제 클러스터 drain·양 rank 장애·모델 정확도/분할·운영 SSO/HA |

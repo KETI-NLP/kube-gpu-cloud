@@ -1,0 +1,216 @@
+{
+  "version": "0.87",
+  "date": "2026-09-21",
+  "base_commit": "fbd9258",
+  "scope": "UW-LWS-2b registry/explicit start/worker and UW-LWS-3a generic JSON gateway; local DB, synthetic Kubernetes and loopback TLS acceptance only",
+  "implementation": [
+    "immutable group route approvals and separate user start records in migration051",
+    "current owner, caller, approver, policy, route expiry and CAS checks",
+    "private fixed-origin transport and engine catalog with no user-supplied endpoint",
+    "dedicated registered user serving worker; no Create resend",
+    "model-independent bounded JSON invocation using durable existing journal/slots",
+    "backend generation and registered two-Pod/leader UID/IP pins",
+    "typed complete double graph reads and manifest/isolation checks",
+    "fixed IP/CA TLS, no caller or Kubernetes token forwarding, no cookies/redirects/ambient proxy",
+    "API/Python/CLI plus provider-independent OIDC request acceptance"
+  ],
+  "validation": {
+    "related_unique_passed": 218,
+    "new_tests": 54,
+    "full_suite_collected_only": 3599,
+    "full_suite_executed": false,
+    "batches": [
+      {
+        "log": "regression.log",
+        "passed": 181,
+        "note": "Existing relevant group/deployment/backend/invocation/boundary/OpenAPI compatibility tests plus initial new route/gateway tests."
+      },
+      {
+        "log": "new-final.log",
+        "passed": 45,
+        "note": "Expanded gateway, graph, HTTPS/catalog and schema049/050 upgrades. Overlaps previous tests."
+      },
+      {
+        "log": "invocations-final.log",
+        "passed": 15,
+        "note": "Final registered Pod pin, OIDC, concurrency, audit rollback, CLI and failure cases. Overlaps previous batches."
+      }
+    ],
+    "related_inventory": "related-collection.log",
+    "ruff": "passed",
+    "formatted_files": 554,
+    "mypy_product_files": 344,
+    "openapi": "updated/current",
+    "requirements": 268,
+    "handoff_hashes": 11,
+    "schema_upgrade_from": [
+      49,
+      50
+    ],
+    "schema_upgrade_to": 51,
+    "repeated_migration": "passed in fresh temporary databases",
+    "remote_ci_executed": false
+  },
+  "failure_history": [
+    {
+      "log": "routes.log",
+      "failure": "Initial custom route revoke reason violated existing stop-reason constraint. Reused PermissionRevoked and retested."
+    },
+    {
+      "log": "service-tests.log",
+      "failure": "Initial generic and legacy lookup used witness instead of engine_witness column. Corrected and retested."
+    }
+  ],
+  "environment": {
+    "development_workspace": "/home/san/backup/gpu_platform/platform",
+    "cluster_access_this_turn": false,
+    "cluster_mutations": 0,
+    "gpu_executions": 0,
+    "new_persistent_databases": 0,
+    "temporary_databases": "pytest /tmp/gputest-* only; fixture cleanup",
+    "historical_db_starts_or_migrations": 0,
+    "workstation1_health_reobserved": false
+  },
+  "preservation": {
+    "frozen_files": 45,
+    "historical_migrations": 50,
+    "new_migration": "051_user_serving_routes.sql",
+    "lock_unchanged": true,
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "historical_db_starts_or_migrations": 0
+  },
+  "packaging": {
+    "wheel_count": 7,
+    "source_data_files_matched": 406,
+    "sha256": {
+      ".local/wheels-v087/gpu_platform_client-0.1.0-py3-none-any.whl": "f24e7bb507f00c96150cbf9535e77c20e4b338f570727c6baf3a3287db69fd4c",
+      ".local/wheels-v087/gpu_platform_server-0.1.0-py3-none-any.whl": "86b107c026b06a838ab25470f724c29d368b85aff942c80a57d97bab5ae4995c",
+      ".local/wheels-v087/gpu_platform_contracts-0.1.0-py3-none-any.whl": "32946ccf3420f2460e67848b4c643eb9595858e860216908118d7a0313b33b01",
+      ".local/wheels-v087/gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      ".local/wheels-v087/gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      ".local/wheels-v087/gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+      ".local/wheels-v087/gpu_platform_cli-0.1.0-py3-none-any.whl": "65bce582502bf1a93028b8c0aed25635abebbcddfa0b6c456ae0b653ce81ecc9"
+    }
+  },
+  "remaining": [
+    "operator placement/reference resolver and public preparation workflow",
+    "gateway workload identity, explicitly compiled NetworkPolicy ingress and engine TLS credential injection",
+    "actual test-cluster two user CPU program API/start/HTTPS/stop journey",
+    "persistent controller and Pod drift monitoring, drain and independent termination/usage proof",
+    "actual user model/GPU multi-node inference and resource/Credit settlement",
+    "production OIDC provider, tenant bootstrap/CLI login, deploy/restore/HA and long-running ETA"
+  ],
+  "claims_not_made": [
+    "actual cluster HTTPS/CNI acceptance",
+    "model load or correct inference based on Ready/witness",
+    "physical resource release from API404",
+    "automatic credit refund for unknown outcome",
+    "production serving launch readiness"
+  ],
+  "raw_logs": {
+    "build.log": {
+      "path": ".local/workloads-v087/build.log",
+      "sha256": "433751edf98bc3eec2d0aca56a16f1640beb46d5f27ef22b2155a0690071ce68"
+    },
+    "collection.log": {
+      "path": ".local/workloads-v087/collection.log",
+      "sha256": "0c561079d7848b5870ee30e9766033e16afc9be08ec8d321fa5c0a59d54bcaa3"
+    },
+    "format-final.log": {
+      "path": ".local/workloads-v087/format-final.log",
+      "sha256": "e7d7b93e17b0fd7179f1e099120c25fb1bd8a3437d0a04ddaae4c7b34afff4a7"
+    },
+    "graph.log": {
+      "path": ".local/workloads-v087/graph.log",
+      "sha256": "be4fda2184dd731924e85a842a3441f4fbde8a5db963f311f9695d838b9b8eac"
+    },
+    "https.log": {
+      "path": ".local/workloads-v087/https.log",
+      "sha256": "f5251c79ad95858281245a07428c618de40468d860a5e4fce06320aec111c9ac"
+    },
+    "invocations-final.log": {
+      "path": ".local/workloads-v087/invocations-final.log",
+      "sha256": "549050ff3bd5dd7828b75c02aec6bf916da584855b38ff51490f5ca54220482d"
+    },
+    "mypy-final.log": {
+      "path": ".local/workloads-v087/mypy-final.log",
+      "sha256": "03cf05de77aaffb8bdff2e97d276ad904a931ebc9e8056766d86657e43f76961"
+    },
+    "mypy.log": {
+      "path": ".local/workloads-v087/mypy.log",
+      "sha256": "03cf05de77aaffb8bdff2e97d276ad904a931ebc9e8056766d86657e43f76961"
+    },
+    "new-final.log": {
+      "path": ".local/workloads-v087/new-final.log",
+      "sha256": "4f872eecbb9a0e797f2fcc8c4e33ca9bc7d8040e904b5b35af7e553bfe160055"
+    },
+    "openapi.log": {
+      "path": ".local/workloads-v087/openapi.log",
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    "regression.log": {
+      "path": ".local/workloads-v087/regression.log",
+      "sha256": "ad57fb6e6b22ae420b06888b91489a4b1182afb49114200749a6f1c4a6a1c07f"
+    },
+    "related-collection.log": {
+      "path": ".local/workloads-v087/related-collection.log",
+      "sha256": "b3bf0184b7d7d4455beee2c61fbfb412d46f60faf75fc5247e2c478cb6d03333"
+    },
+    "routes.log": {
+      "path": ".local/workloads-v087/routes.log",
+      "sha256": "9c83903ce8d7ab45a996d75ba622e09b5e9856fffeb3f1513e645e5c9cbc31e0"
+    },
+    "ruff-final.log": {
+      "path": ".local/workloads-v087/ruff-final.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ruff.log": {
+      "path": ".local/workloads-v087/ruff.log",
+      "sha256": "6f4e3c8cb6a43f32a8b47add0b65207f17bd814c84308623b3720ad789c0d769"
+    },
+    "service-tests.log": {
+      "path": ".local/workloads-v087/service-tests.log",
+      "sha256": "291da3971e3845da6d0af5e639906124503fea8282968eff8652b67285887a99"
+    },
+    "design.log": {
+      "path": ".local/workloads-v087/design.log",
+      "sha256": "ed361f8d76f48aba72656fb7c5118f69f7ad50d9a09d0166416acad5ae64a52d"
+    }
+  }
+}

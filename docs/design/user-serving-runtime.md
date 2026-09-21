@@ -1,5 +1,9 @@
 # v0.86 — 사용자 LWS 실행 어댑터·현재 의존 객체 검사
 
+v0.87: **[사용자 실행 경로 등록·공개 실험 start·인증된 JSON gateway](user-serving-dispatch-gateway.md)를 API/Python/CLI와 전용 worker에 연결했다.** 현재 권한·승인 세대·양 Pod UID, 응답 유실/중지 뒤 재전송·결과 차단을 새 DB와 loopback TLS에서 검증했다. 실제 클러스터 gateway ingress/TLS·자동 참조 resolver·사용자 GPU/Credit 수용은 남으며 [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 2026-09-21 KST, 기반 `c6f10fb`. [명세·예약 계약](user-serving-contract.md)에 운영자 전용 route와 격리된 사용자 실행 어댑터를 연결했다. [검증 JSON](../evidence/user-serving-runtime-2026-09-21.json)과 [현재 상태](status.md)를 함께 읽는다.
 
 **실제 두 노드 CPU 실행·통신을 확인했다. 공개 start, 인증된 HTTP 추론 endpoint, 사용자 LWS의 실제 GPU·Credit 정산은 아직 열지 않았다.** 제품의 기본 `DisabledServingLaunch`, 기존 trial runtime의 사용자 profile 차단, `execution_enabled=false`·`endpoint=null`·`serving=false`는 유지한다. 이번 adapter는 새 전용 scope에서 명시적으로 구성하는 실행 커널이다.

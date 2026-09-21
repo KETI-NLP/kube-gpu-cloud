@@ -79,6 +79,8 @@ CAPABILITIES = {
     "gpu_execution": False,
     "multi_node_training": False,
     "serving": False,
+    "user_serving_dispatch": "experimental-registered-group-start-v1",
+    "user_serving_invocations": "experimental-registered-json-https-v1",
     "serving_invocations": "experimental-contract-backend-disabled-v1",
     "serving_plan_validation": "experimental-volcano-lws-v1",
     "serving_draft_management": "experimental-intent-preflight-v1",
@@ -174,6 +176,7 @@ def create_app(
     completion_backend=None,
     completion_catalog=None,
     termination_verifier=None,
+    user_serving_catalog=None,
 ) -> FastAPI:
     if profile != "local" or len(cursor_secret) < 32:
         raise RuntimeError(
@@ -509,6 +512,10 @@ def create_app(
         app, service, run, token, key, completion_backend, completion_catalog
     )
     register_serving_backends(app, service, run, token, key, completion_catalog)
+    from gpu_platform.transport.user_serving import register_user_invocations, register_user_serving
+
+    register_user_serving(app, service, run, token, key, user_serving_catalog)
+    register_user_invocations(app, service, run, token, key, user_serving_catalog)
     register_invocation_recovery(app, service, run, token, key, termination_verifier)
     register_serving_metering(app, service, run, token, key)
     register_reader_providers(app, service, run, token, key, log_provider, name="log")

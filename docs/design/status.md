@@ -1,3 +1,23 @@
+# v0.87 현재 상태 — 운영 경로 등록·사용자 시작·JSON 추론 gateway
+
+2026-09-21 KST, 기반 `fbd9258`, branch main. [등록·호출 계약/다음 티켓](user-serving-dispatch-gateway.md) → [검증 JSON](../evidence/user-serving-dispatch-gateway-2026-09-21.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
+
+**운영 route 등록/조회/철회, 사용자 start, 등록 그룹 전용 worker와 임의 JSON 추론 gateway를 한 묶음으로 구현했다.** API/Python/CLI로 운영하며 운영자 승인만으로 실행하지 않는다. 모델·JSON 필드는 사용자가 정한다. private catalog가 cluster transport와 현재 group/LWS/leader HTTPS를 선택하고, 일반 사용자가 실행 URL이나 credential을 제출하지 않는다. backend 승인 당시의 양 Pod UID/leader IP를 고정해 교체 후 무승인 호출을 막는다.
+
+현재 owner/호출자·승인자 revision·정책·기한을 재검사한다. Issued/감사/미확정 슬롯을 commit한 뒤 한 번만 호출하며, 동시 재전송은 기존 상태를 반환한다. 응답 유실은 Unknown, 호출 중 중지·권한/UID 변경은 Withheld로 보존하고 결과를 숨긴다. 실제 loopback TLS에서 CA/IP·고정 path, token/Cookie 전달 없음, 크기/JSON/redirect 제한을 검증했다. 제공자 독립 OIDC 요청과 현재 호출자 격리도 확인했다.
+
+관련 고유 **218시험 최종 통과**(신규54개). 전체3,599개는 수집만 했다. Ruff/format554파일·mypy344제품 소스·OpenAPI·268요구/원본11hash와 7wheel/406source·data 원문 일치를 확인했다. schema051 신규, 기존001..050·동결45자료·uv.lock은 보존했다. schema049/050→051 업그레이드/재적용은 새 임시 DB에서 확인했다. 초기 stop reason 제약/요청 witness 열 이름 오류는 수정·재검증했으며 원시 로그를 보존한다.
+
+**실제 클러스터의 사용자 HTTPS·GPU 추론·Credit 정산 수용은 아직 아니다.** 이번 Kubernetes graph는 합성이며 클러스터 접속/변경·GPU 실행0이다. 기존35DB를 시작/migrate하지 않았고 모두 정지 상태다. 원시 로그 `.local/workloads-v087/`, wheel `.local/wheels-v087/`를 보존한다. workstation1/storage/노드 상태는 이번에 재관측하지 않았다.
+
+prepare는 아직 내부 운영 작업이며 동적 placement/참조 resolver가 없다. 기존 isolated NetworkPolicy에는 gateway ingress가 없어 실제 클러스터에 새 HTTP 경로를 그대로 적용할 수 없다. 기존 일반 운영 gate `serving=false`·draft `execution_enabled=false`·`endpoint=null`을 유지하며 별도 experimental capability로 새 API 범위를 표시한다. user-serving-worker는 현재 권한·기한/명령을 reconcile하지만 지속적인 전체 controller/Pod drift 감시·독립 fence까지 완성한 것은 아니다.
+
+다음 큰 묶음은 **UW-LWS-2c/3c**: 운영 resolver/prepare·gateway ingress/엔진 TLS 구성과 새 test scope의 CPU 두 프로그램 사용자 여정 수용이다. 이어 **3d/4**: 사용자 종료/사용량 observer·drain·양 rank 실패/재시작·실제 GPU 모델/Credit을 대조한다. API404를 물리 반환으로 간주하거나 미확정 요청/hold를 자동 해제하지 않는다. 운영 OIDC 제공자·tenant bootstrap/CLI login, 배포/복구/HA·장기 실행/ETA·선택 UI는 별도 남은 범위다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.86 현재 상태 — 사용자 LWS 실행 커널·두 노드 CPU 통신
 
 2026-09-21 KST, 기반 `c6f10fb`, branch main. [실행 계약·수용 이력](user-serving-runtime.md) → [검증 JSON](../evidence/user-serving-runtime-2026-09-21.json)을 읽는다. 최신 commit은 `git log -1`로 확인한다.
