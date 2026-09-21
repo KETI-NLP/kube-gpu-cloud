@@ -446,6 +446,28 @@ def main():
     verify_upgrade_parser.add_argument("--database-credential", type=Path, required=True)
     verify_upgrade_parser.add_argument("--snapshot", type=Path, required=True)
     verify_upgrade_parser.add_argument("--snapshot-sha256", required=True)
+    for name in (
+        "restore-reconciliation-bundle",
+        "verify-restore-reconciliation-bundle",
+        "restore-reconciliation-process-gate",
+    ):
+        reconciliation_parser = subparsers.add_parser(name)
+        reconciliation_parser.add_argument("--quarantine-directory", type=Path, required=True)
+        reconciliation_parser.add_argument("--quarantine-sha256", required=True)
+        reconciliation_parser.add_argument("--database-credential", type=Path, required=True)
+        reconciliation_parser.add_argument("--database-snapshot", type=Path, required=True)
+        reconciliation_parser.add_argument("--database-snapshot-sha256", required=True)
+        if name == "restore-reconciliation-bundle":
+            reconciliation_parser.add_argument("--output", type=Path, required=True)
+        else:
+            reconciliation_parser.add_argument("--directory", type=Path, required=True)
+            reconciliation_parser.add_argument("--bundle-sha256", required=True)
+        if name == "restore-reconciliation-process-gate":
+            reconciliation_parser.add_argument(
+                "--process",
+                choices=sorted(set(PROCESS_ROLES) - {"migration"}),
+                required=True,
+            )
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -572,6 +594,37 @@ def main():
             else:
                 result = verify_upgraded_database(
                     args.database_credential, args.snapshot, args.snapshot_sha256
+                )
+        elif args.command in {
+            "restore-reconciliation-bundle",
+            "verify-restore-reconciliation-bundle",
+            "restore-reconciliation-process-gate",
+        }:
+            from gpu_platform.entrypoints.restore_reconciliation import (
+                restore_reconciliation_bundle,
+                restore_reconciliation_process_gate,
+                verify_restore_reconciliation_bundle,
+            )
+
+            common = (
+                args.quarantine_directory,
+                args.quarantine_sha256,
+                args.database_credential,
+                args.database_snapshot,
+                args.database_snapshot_sha256,
+            )
+            if args.command == "restore-reconciliation-bundle":
+                result = restore_reconciliation_bundle(*common, args.output)
+            elif args.command == "verify-restore-reconciliation-bundle":
+                result = verify_restore_reconciliation_bundle(
+                    *common, args.directory, args.bundle_sha256
+                )
+            else:
+                result = restore_reconciliation_process_gate(
+                    *common,
+                    args.directory,
+                    args.bundle_sha256,
+                    process=args.process,
                 )
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)

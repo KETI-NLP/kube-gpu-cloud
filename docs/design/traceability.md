@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.107: **[복원 reconciliation receipt](restore-reconciliation.md)가 외부 anchor bundle과 populated DB 위험을
+같은 비활성 receipt로 결합한다.** 파일/SHA 결합이며 실제 처리 의미나 process 활성화 수용은 아니다.
+
+| v0.107 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| 원본 동시 재검증 | quarantine bundle + current/historical DB snapshot + live read-only DB | artifact/anchor/snapshot/DB drift와 빈 current snapshot 거부 |
+| 위험 보존 | restored risk8종 count와 고정 required action의 Pending register | credential/lease/command/slot/Unknown 삭제·재전송·해제0 |
+| 불변 receipt | owner-private exact file5+manifest, source 재계산 verifier | file/source tamper 실패, 8동시 writer1회, current·upgrade 양 분기 |
+| 의미 경계 | external·DB restore binding·credential handling semantic validity 분리 | exact anchor/회계 일치에도 세 semantic flag false |
+| process 경계 | 모든 입력 재검증 후 의도적으로 실패하는 gate | process/issuance/dispatch/Unknown release false, cluster/host/DB 변경0 |
+
+아래는 이전 단계 기록이다.
+
 v0.106: **[schema053→057 복원 upgrade drill](restore-database-upgrade.md)을 실제 임시 PostgreSQL
 dump/restore와 기존 migrator로 검증했다.** 합성 historical DB이며 운영 backup이나 활성화 수용은 아니다.
 

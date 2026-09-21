@@ -1,3 +1,38 @@
+# v0.107 현재 상태 — 외부 anchor·DB 위험 reconciliation receipt
+
+2026-09-21 KST, 기반 `bf7ad35`, branch main, schema057. [reconciliation 계약](restore-reconciliation.md) →
+[검증 JSON](../evidence/restore-reconciliation-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-V2의 비활성 reconciliation 묶음을 구현했다.** `restore-reconciliation-bundle`은 v0.104 quarantine
+bundle과 원본 dump/artifact/current-anchor pin을 다시 검증하고, v0.105 current populated snapshot 또는 v0.106
+schema053 historical snapshot 및 현재 schema057 DB를 같은 호출에서 read-only로 재대조한다. 결과 파일5개와 manifest는
+owner-private O_EXCL/fsync bundle이며 verifier는 원본·DB·receipt를 전부 재계산한다. 경로·DSN·행 원문은 출력하지 않는다.
+
+복원 위험8종의 nonzero count를 credential epoch 회전, invocation credential 폐기, lease 재승인, command/slot 효과
+대조, allocation/accounting/runtime 증거 전 Unknown 유지라는 고정 조치와 함께 모두 `Pending`으로 기록한다. 외부
+rollback/전진/동일세대 충돌, DB integrity, restored risk를 하나의 blocker 목록으로 합치되 삭제·재전송·release하거나
+새 회계기를 만들지 않는다. exact anchor와 기존 ledger/Credit/balance 일치도 credential/command 처리 의미, 외부 증거
+의미, snapshot과 backup dump의 실제 복원 계보를 증명하지 않으므로 세 semantic flag는 false다. process gate는 모든
+원본을 다시 검증한 뒤에도 의도적으로 실패하며 활성화 command는 없다.
+
+신규 **7개가 7/7**, v0.104~107 직접 **35개가 35/35**, 이전 v0.106 확대 선택에 신규를 합친 관련
+**103개가 103/103** 통과했다. current/historical 양 분기, 빈 current snapshot, 외부 anchor drift, 원본/bundle/DB
+변조, 8동시 writer1회, 재검증·process 거절·CLI 비밀 비노출을 포함한다. sandbox 내부 첫 DB 실행은 Unix socket
+권한으로 제품 시험 전 setup error였고 승인된 새 `/tmp` fixture에서 최종 통과했다. 전체 suite 수집 수와 정적/wheel/
+보존 최종 값은 검증 JSON을 따른다. SQL001..057과 `uv.lock`은 변경하지 않았다.
+
+**이는 운영 backup/restore 또는 P3-V2 전체 수용이 아니다.** 외부 파일과 DB graph는 합성이며 실제 v0.93 dump,
+외부 journal/archive/key 복원, current cluster owner UID/epoch/allocation, credential·lease 실제 회전/폐기,
+Create/invoke effect 대조, systemd 연결·두 단계 승인·재개 후 중복 dispatch0는 미실행이다. 이번 실제 접촉은 새 `/tmp`
+PostgreSQL뿐이며 기존 보존 DB, cluster, GPU, host, service는 변경하지 않았다. 다음 P3-V2 티켓은 현재 권한으로 수행한
+위험별 disposition evidence와 authoritative dump→DB restore binding을 불변 receipt로 검증하는 단계다. 해당 의미
+validator와 운영 승인 전에는 process gate를 열지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.106 현재 상태 — schema053→057 populated restore upgrade
 
 2026-09-21 KST, 기반 `0d4ad67`, branch main, schema057. [upgrade 계약](restore-database-upgrade.md) →

@@ -1,0 +1,192 @@
+{
+  "version": "0.107",
+  "date": "2026-09-21",
+  "base_commit": "bf7ad35",
+  "scope": "P3-V2 external current-anchor and current/historical restored database risk reconciliation receipt; synthetic local drill; partial",
+  "implementation": {
+    "reconciliation_bundle_contract": "gpu-platform-restore-reconciliation-bundle/v1",
+    "reconciliation_receipt_contract": "gpu-platform-restore-reconciliation-receipt/v1",
+    "risk_register_contract": "gpu-platform-restore-risk-register/v1",
+    "supported_database_snapshot_contracts": [
+      "gpu-platform-restore-database-snapshot/v1",
+      "gpu-platform-restore-database-upgrade-snapshot/v1"
+    ],
+    "bundle_payload_files": 5,
+    "restored_risk_categories": 8,
+    "risk_state": "Pending",
+    "quarantine_sources_reverified": true,
+    "database_state_reverified_read_only": true,
+    "ledger_credit_balance_recomputed": true,
+    "restore_quarantined": true,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "credential_and_command_handling_validated": false,
+    "external_evidence_semantics_validated": false,
+    "database_backup_binding_semantics_validated": false,
+    "activation_command_added": false,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "cluster_contact": 0,
+    "database_mutations_by_reconciliation_tool": 0,
+    "host_or_service_changes": 0,
+    "support_accepted": false
+  },
+  "risk_actions": {
+    "restored_access_credentials": "rotate-access-credential-epoch",
+    "restored_invocation_credentials": "revoke-invocation-credentials",
+    "restored_approved_access_leases": "revoke-or-reapprove-current-lease",
+    "restored_pending_or_issued_commands": "reconcile-command-effect",
+    "restored_unresolved_invocation_slots": "reconcile-invocation-termination",
+    "restored_unknown_reservations": "retain-unknown-until-allocation-proof",
+    "restored_unknown_credit_holds": "retain-unknown-until-accounting-proof",
+    "restored_unknown_executions": "retain-unknown-until-runtime-proof"
+  },
+  "tests": {
+    "new_cases": 7,
+    "new_only_final_run": {
+      "passed": 7,
+      "failed": 0,
+      "elapsed_seconds": 36.45,
+      "selection": [
+        "tests/test_restore_reconciliation.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "direct_restore_final_run": {
+      "passed": 35,
+      "failed": 0,
+      "elapsed_seconds": 87.82,
+      "selection": [
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_reconciliation.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "expanded_related_final_run": {
+      "passed": 103,
+      "failed": 0,
+      "elapsed_seconds": 233.69,
+      "selection": [
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_upgrade.py",
+        "tests/test_credit_upgrade.py",
+        "tests/test_agent_routes_upgrade.py",
+        "tests/test_observation_review_upgrade.py",
+        "tests/test_serving_invocations_upgrade.py",
+        "tests/test_user_serving_upgrade.py",
+        "tests/test_volcano_checkpoint_upgrade.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_pilot_deployment.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "intermediate_attempts_not_counted_as_final": [
+      {
+        "passed": 1,
+        "errors": 5,
+        "reason": "the new test module initially did not expose imported registered, observation and inventory fixtures to pytest"
+      },
+      {
+        "errors": 6,
+        "reason": "sandbox Unix-socket policy prevented the disposable PostgreSQL fixture from starting; the approved /tmp fixture run was used instead"
+      },
+      {
+        "passed": 1,
+        "errors": 5,
+        "reason": "the inventory fixture dependency on the CPU fixture was initially not exposed by the new test module"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3941,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "current schema057 populated snapshots and schema053 snapshots verified after upgrade both produce the same reconciliation bundle contract",
+      "empty current-schema snapshots are rejected instead of being promoted to a restore drill",
+      "external newer-state anchor drift is preserved as a distinct unresolved blocker",
+      "all nonzero credential, lease, command, invocation and Unknown risks remain Pending with fixed required actions",
+      "quarantine source drift, bundle file tamper and live restored database drift fail closed",
+      "eight concurrent writers have exactly one bundle creation winner",
+      "the process gate revalidates all sources and still denies runtime start",
+      "CLI output omits input paths, DSN values and positive activation claims"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 625,
+    "mypy_product_files": 386,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_v093_backup_used": false,
+    "actual_external_journals_or_keys_restored": 0,
+    "actual_credential_or_lease_dispositions": 0,
+    "actual_command_or_invocation_replays": 0,
+    "actual_unknown_releases": 0,
+    "actual_restore_process_starts": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "The receipt binds hashes and recomputed local results but does not prove that the audited database was restored from the dump pinned by the quarantine bundle",
+    "External anchor evidence files are synthetic and their operational semantics were not independently validated",
+    "Restored credentials, leases, commands, invocation slots and Unknown state are listed as Pending; none were rotated, revoked, replayed, deleted or released",
+    "No current cluster owner UID, epoch, allocation or independent fence was contacted",
+    "No restore-specific systemd integration, two-stage operator approval or process resume path exists",
+    "P3-V2 remains incomplete and successful reconciliation does not authorize process start, credential issuance, dispatch or Unknown release"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0107-final2",
+    "count": 7,
+    "matched_source_data_files": 454,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "956290f6f1513dcb0289e875eaed828a99ccbf6b1d3c5903e87a13e446492f32",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Validate current-authority disposition evidence for every restored credential, lease, command, invocation and Unknown risk plus an authoritative dump-to-database restore binding, without adding an activation path",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "301482a3e6fed592ca0d8289d00a0331a303aa1b91df2e181ada2e8c146db0d8",
+    "packages/server/src/gpu_platform/entrypoints/restore_reconciliation.py": "e333ee54cb835656a0ed823e4320d19d32bc7933c37f0a3784c87346db542918",
+    "tests/test_restore_reconciliation.py": "e7175904f8695d2092ceb0d0569f15f50bbc156040ab74c5b2a0f64dde010ddc",
+    "docs/design/restore-reconciliation.md": "e72ed03b69e9bcb1de496f5ce98fc4a416c2f333f4de62817e2447649571bebc",
+    "docs/design/status.md": "305b76ed88e4fd7c8996e98125f0fa9d9d21667b04107f6193a6640fd4cb004b",
+    "docs/design/traceability.md": "d0e421e2f9602cc3fcb18e8a9a1c5ab409385046b799bf71d32349c0f4725fb6",
+    "docs/handoff/sol-development/README.md": "3988620959d5a8e95154ad5f996a65289ffddc516c57757248aa8058b1e05229",
+    "docs/handoff/sol-development/03-code-map.md": "1d64a3a28bc5bdbce4032cca278c4b66027f5df3d68e7692045df206d83f1daa",
+    "docs/handoff/sol-development/04-remaining-work.md": "b5cfb2f2b0e3ea61340b82b71de56a4d3135c242d2feb740196e25c57eee9a2e",
+    "docs/handoff/sol-development/05-test-runbook.md": "8b0741a10e5ccd0b8f0bcb9a748c027f9721be3cb36df78c313b742fa25dcb92"
+  }
+}

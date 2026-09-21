@@ -20,7 +20,7 @@
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | schema053→057 populated drill 로컬 완료(v0.106), 운영/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | 외부 anchor+current/historical DB Pending receipt 로컬 완료(v0.107), 운영/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -403,6 +403,14 @@ exact SQL001..053 populated DB를 실제 full dump/restore한 뒤 기존 migrato
 table/sequence, ledger/Credit/balance, graph와 Unknown·credential·lease·command·slot risk 집합은 exact 보존하며,
 새 table8개는 비어 있어야 한다. 이는 current 경로 데이터의 합성 schema053 조립 drill이며 실제 v0.93 운영 backup,
 외부 artifact/current cluster, credential 회전·폐기, systemd gate·운영 승인·process 재개는 미수용이다.
+
+**v0.107 reconciliation 결과:** [비활성 reconciliation receipt 계약](../../design/restore-reconciliation.md)은
+v0.104 quarantine bundle 원본과 v0.105 current populated 또는 v0.106 historical-upgrade snapshot, 현재 schema057 DB를
+한 호출에서 다시 검증한다. restored risk8종의 nonzero count를 고정 필수 조치와 `Pending` register로 만들고 외부
+anchor/integrity/risk blocker를 하나의 receipt에 결합한다. exact anchor와 ledger/Credit/balance 일치도 credential·command
+처리, 외부 evidence 의미, dump→DB 복원 결합을 승인하지 않으며 process gate는 계속 실패한다. 이는 합성 로컬 receipt다.
+실제 위험별 current-authority disposition evidence, 운영 dump restore log, 외부 journal/archive/key 복원, current cluster,
+systemd/two-stage 승인과 재개 후 중복 효과0은 남아 P3-V2 전체 완료가 아니다.
 
 ### RC: 첫 배포판 종료
 

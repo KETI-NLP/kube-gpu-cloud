@@ -191,6 +191,38 @@ gpu-platform-deploy restore-process-gate --directory /new/private/restore-bundle
   tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py
 ```
 
+populated DB snapshot/upgrade와 외부 bundle을 결합한 v0.107 receipt는 원본을 매번 다시 검증한다.
+
+```bash
+gpu-platform-deploy restore-reconciliation-bundle \
+  --quarantine-directory /absolute/private/restore-bundle \
+  --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --database-snapshot /absolute/private/database-snapshot.json \
+  --database-snapshot-sha256 RECORDED_SNAPSHOT_SHA256 \
+  --output /new/private/reconciliation-bundle
+gpu-platform-deploy verify-restore-reconciliation-bundle \
+  --quarantine-directory /absolute/private/restore-bundle \
+  --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --database-snapshot /absolute/private/database-snapshot.json \
+  --database-snapshot-sha256 RECORDED_SNAPSHOT_SHA256 \
+  --directory /new/private/reconciliation-bundle \
+  --bundle-sha256 RECORDED_RECONCILIATION_SHA256
+gpu-platform-deploy restore-reconciliation-process-gate \
+  --quarantine-directory /absolute/private/restore-bundle \
+  --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --database-snapshot /absolute/private/database-snapshot.json \
+  --database-snapshot-sha256 RECORDED_SNAPSHOT_SHA256 \
+  --directory /new/private/reconciliation-bundle \
+  --bundle-sha256 RECORDED_RECONCILIATION_SHA256 --process worker
+```
+
+마지막 명령은 성공한 verifier 뒤에도 실패해야 정상이다. receipt의 `Pending`은 처리 완료 증거가 아니며
+`database_backup_binding_semantics_validated=false`인 동안 snapshot과 dump가 실제 같은 복원 계보라고 주장하지 않는다.
+직접 회귀는 `tests/test_restore_reconciliation.py`이며 새 `/tmp` PostgreSQL만 사용한다.
+
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash
