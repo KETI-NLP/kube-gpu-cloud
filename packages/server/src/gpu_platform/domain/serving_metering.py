@@ -66,7 +66,47 @@ def context(group):
     )
 
 
-def usage(body, group, source, previous, graph, earliest, now):
+def resources(group, deployment):
+    """Use the immutable admitted plan; never infer quantities from an observer report."""
+    plan = deployment["plan"]["resources"]
+    expected = {
+        "gpu": plan["gpu_per_node"],
+        "cpu": plan["cpu_millicores_per_node"],
+        "memory": plan["memory_bytes_per_node"],
+    }
+    require(
+        plan["replica_groups"] == 1
+        and plan["nodes_per_group"] == 2
+        and all(type(v) is int and v >= (0 if k == "gpu" else 1) for k, v in expected.items()),
+        "ServingResourcePlanMismatch",
+    )
+    if deployment["profile"] == "user-lws-v1":
+        # This is our canonical compiler output, not arbitrary Kubernetes quantities.
+        try:
+            gpu_resource = group["binding"]["user_runtime"]["gpu_resource"]
+            require(bool(gpu_resource) == bool(expected["gpu"]), "ServingResourcePlanMismatch")
+            quantities = {"cpu": f"{expected['cpu']}m", "memory": str(expected["memory"])}
+            if gpu_resource:
+                quantities[gpu_resource] = str(expected["gpu"])
+            template = group["compiled_manifest"]["spec"]["leaderWorkerTemplate"]
+            for name in ("leaderTemplate", "workerTemplate"):
+                pod = template[name]["spec"]
+                containers = pod["containers"]
+                require(
+                    len(containers) == 1
+                    and not pod.get("initContainers")
+                    and containers[0]["resources"]
+                    == {"requests": quantities, "limits": quantities},
+                    "ServingResourcePlanMismatch",
+                )
+        except (KeyError, TypeError, IndexError):
+            raise Problem(
+                "ServingResourcePlanMismatch", 409, "승인 자원과 실행 명세가 다릅니다."
+            ) from None
+    return expected
+
+
+def usage(body, group, source, previous, graph, earliest, now, expected_resources):
     shape(
         body,
         "schema_version kind group_id source_id source_revision sequence previous_hash context_hash observed_at ranks",
@@ -118,12 +158,7 @@ def usage(body, group, source, previous, graph, earliest, now):
         require(r["container_id"] not in containers)
         pods.add(r["pod_uid"])
         containers.add(r["container_id"])
-        require(
-            all(
-                type(r[k]) is int and r[k] == v
-                for k, v in {"gpu": 1, "cpu": 2000, "memory": 8589934592}.items()
-            )
-        )
+        require(all(type(r[k]) is int and r[k] == v for k, v in expected_resources.items()))
         start = timestamp(r["started_at"])
         end = timestamp(r["ended_at"]) if r["ended_at"] is not None else None
         require(earliest <= start <= observed and (end is None or start <= end <= observed))

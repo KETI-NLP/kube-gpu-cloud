@@ -9,7 +9,14 @@ from gpu_platform.application.credits import CreditService, public
 from gpu_platform.application.investigations import recovered
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem, RuntimeResult
-from gpu_platform.domain.serving_metering import bounded, context, release, require, usage
+from gpu_platform.domain.serving_metering import (
+    bounded,
+    context,
+    release,
+    require,
+    resources,
+    usage,
+)
 
 
 class ServingMeteringService(CreditService):
@@ -55,6 +62,7 @@ class ServingMeteringService(CreditService):
                     "release_verified": group["state"] == "Settled",
                     "endpoint_ready": False,
                     "evidence_contract": "serving-node-journal-v1",
+                    "resources_per_rank": resources(group, deployment),
                 }
             )
 
@@ -118,7 +126,7 @@ class ServingMeteringService(CreditService):
                 )
                 result = u.serving_metering.revoke(source)
             elif action == "report":
-                result = self.report(u, group, w, source, values, revision, now)
+                result = self.report(u, group, w, source, values, revision, now, deployment)
             elif action == "challenge":
                 require(deployment["revision"] == revision, "RevisionMismatch")
                 snapshot = u.serving_metering.snapshot(group, w)
@@ -188,7 +196,7 @@ class ServingMeteringService(CreditService):
             u.commit()
             return response
 
-    def report(self, u, group, w, source, values, revision, now):
+    def report(self, u, group, w, source, values, revision, now, deployment):
         body = values["body"]
         require(type(body.get("sequence")) is int and 1 <= body["sequence"] <= 10000)
         require(revision == body["sequence"] - 1, "RevisionMismatch")
@@ -213,6 +221,7 @@ class ServingMeteringService(CreditService):
             u.serving_metering.graph(group["id"]),
             u.serving_metering.grant_start(group["attempt_id"]),
             now,
+            resources(group, deployment),
         )
         reservation = u.policy.lock_reservation(w["attempt_id"])
         require(
@@ -249,6 +258,15 @@ class ServingMeteringService(CreditService):
     def validate_release(self, u, actor, group, w, row, body, signature, now):
         snapshot = u.serving_metering.snapshot(group, w)
         require(digest(snapshot) == row["source_hash"], "ServingSettlementSourceChanged")
+        expected = resources(group, u.serving.get(actor, group["deployment_id"]))
+        require(
+            all(
+                type(rank[k]) is int and rank[k] == value
+                for rank in snapshot["allocations"]
+                for k, value in expected.items()
+            ),
+            "ServingResourcePlanMismatch",
+        )
         for s in u.serving_metering.sources(group["id"]):
             self.active(u, actor, s)
         source = u.serving_metering.source(group["id"], row["release_source_id"])

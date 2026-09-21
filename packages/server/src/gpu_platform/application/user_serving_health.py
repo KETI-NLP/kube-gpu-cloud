@@ -24,6 +24,7 @@ def reconcile_health(worker):
         # No database transaction or lock spans these external reads.
         reason = None
         observation = None
+        valid_graph = None
         try:
             observation = worker.runtime.health(group)
             if (
@@ -40,6 +41,7 @@ def reconcile_health(worker):
                 UUID(uid)
             if observation["state"] == "GroupReady" and len(observation["pod_uids"]) != 2:
                 raise ValueError("incomplete ready graph")
+            valid_graph = observation
             pinned = previous["body"].get("pinned_pod_uids", []) if previous else []
             if backend and backend["descriptor"].get("contract") == "user-serving-json-backend-v1":
                 pinned = backend["witness"]["pod_uids"]
@@ -67,6 +69,11 @@ def reconcile_health(worker):
                 continue
             if u.credit_management.now() >= now + timedelta(seconds=5):
                 reason = "HealthObservationExpired"
+            # Preserve even a structurally valid replacement graph that triggers stop.
+            # Metering must enumerate every observed Pod, including after worker restart.
+            # This journal proves identity only, never allocation times or physical release.
+            if valid_graph is not None:
+                u.serving_groups.event(current["id"], "UidGraphObserved", valid_graph)
             if reason:
                 stop_group(u, actor, d, "Cancelled")
                 body = {"healthy": False, "reason": reason}

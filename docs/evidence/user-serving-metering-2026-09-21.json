@@ -1,0 +1,184 @@
+{
+  "version": "0.93",
+  "date": "2026-09-21",
+  "base_commit": "485b3a61ef7976f15ee50e7d80faa00da1920b29",
+  "scope": "UW-LWS-4-account-central: admitted user resources, durable UID graph and existing signed settlement",
+  "validation_kind": "fresh PostgreSQL and in-process API/CLI; synthetic Kubernetes and independent journals",
+  "tests": {
+    "unique_related_passed": 197,
+    "new_tests": 25,
+    "batches": {
+      "metering-tests.log": 82,
+      "user-final-tests.log": 136,
+      "settlement-final-tests.log": 65
+    },
+    "total_collected_only": 3770,
+    "batch_notes": {
+      "metering-tests.log": "before mixed-rate fixture and final historical-resource recheck",
+      "user-final-tests.log": "mixed rates and user compiler/runtime regression; started before final resource recheck",
+      "settlement-final-tests.log": "final code including historical resource check; all user and trial metering tests"
+    }
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 583,
+    "mypy_product_files": 358,
+    "openapi": "current",
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 2152,
+      "fences": "balanced"
+    }
+  },
+  "preservation": {
+    "preserved_databases": {
+      ".local/postgres": 3,
+      ".local/cpu-live/postgres": 3,
+      ".local/gpu-live-v015/postgres": 3,
+      ".local/gpu-hold-v015/postgres": 3,
+      ".local/ddp-v016/postgres": 3,
+      ".local/ddp-v017/postgres": 3,
+      ".local/ddp-v018/postgres": 3,
+      ".local/checkpoint-v019/postgres": 3,
+      ".local/checkpoint-v020/postgres": 3,
+      ".local/checkpoint-v021/postgres": 3,
+      ".local/inventory-v025/postgres": 3,
+      ".local/cluster-acceptance-v033/live/postgres": 3,
+      ".local/cluster-acceptance-v033/live-final/postgres": 3,
+      ".local/access33b/postgres": 3,
+      ".local/watch35/postgres": 3,
+      ".local/logs36/postgres": 3,
+      ".local/logs36b/postgres": 3,
+      ".local/logs36c/postgres": 3,
+      ".local/serving-v052/gpu/postgres": 3,
+      ".local/serving-v052/gpu-fixed/postgres": 3,
+      ".local/serving-v054/faults/postgres": 3,
+      ".local/serving-v055/probe/postgres": 3,
+      ".local/serving-v057/live/postgres": 3,
+      ".local/user-cpu-live-v073-b/postgres": 3,
+      ".local/user-cpu-live-v073-c/postgres": 3,
+      ".local/user-cpu-live-v073-d/postgres": 3,
+      ".local/workloads-v081/live/postgres": 3,
+      ".local/workloads-v081/live-dns/postgres": 3,
+      ".local/workloads-v081/live-fixed/postgres": 3,
+      ".local/workloads-v081/live-inventory/postgres": 3,
+      ".local/workloads-v082/live/postgres": 3,
+      ".local/workloads-v082/live-restart/postgres": 3,
+      ".local/workloads-v083/checkpoint/postgres": 3,
+      ".local/workloads-v083/checkpoint-retry/postgres": 3,
+      ".local/workloads-v084/live/postgres": 3
+    },
+    "frozen_files": 45,
+    "unchanged_sql": 53,
+    "lock_unchanged": true
+  },
+  "wheels": {
+    "wheels": [
+      {
+        "file": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+        "source_data_files": 56
+      },
+      {
+        "file": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "sha256": "def3ef9fb77cdd209676298057edee9d2076c6c34c4264680f733bf739d50adb",
+        "source_data_files": 14
+      },
+      {
+        "file": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "sha256": "d1cf3418a58be7f74c97e40bc629d64e951d18720d6fe60c460d27e59c26a30e",
+        "source_data_files": 6
+      },
+      {
+        "file": "gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "sha256": "62a2a30d8502869f975912a956124f7cabd23343c530d87632b7cf9f81b0185b",
+        "source_data_files": 23
+      },
+      {
+        "file": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+        "source_data_files": 29
+      },
+      {
+        "file": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "sha256": "08e647494b666e2d88eb7434579f935970e5b168922635bf61e0a8888a43475d",
+        "source_data_files": 286
+      },
+      {
+        "file": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939",
+        "source_data_files": 8
+      }
+    ],
+    "matched_source_data_files": 422
+  },
+  "environment": {
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "existing_database_starts_or_migrations": 0,
+    "new_persistent_databases": 0,
+    "schema": 53,
+    "node_health_reobserved": false
+  },
+  "limits": [
+    "No physical allocation, GPU inference or independent fence acceptance in this change",
+    "Signatures in tests use synthetic journals",
+    "Multiple observed Pod generations remain Unknown; no historical backfill or refunds",
+    "Default general serving gate remains closed",
+    "Full test suite and remote CI not run"
+  ],
+  "release_plan": "docs/design/pilot-release-plan.md",
+  "next": "P1-observer and P1-gpu before P2/P3; no further optional scope added to pilot gates",
+  "raw_artifact_directory": ".local/workloads-v093",
+  "log_files": {
+    "format.log": {
+      "sha256": "f3861be76423e8f4ce9222cc71bbbac7ba73ce49b26c3d904959a444697b589f",
+      "bytes": 28
+    },
+    "ruff.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "design.log": {
+      "sha256": "6cc7e89ce9bc0aca32c775a0d7522018f905a880c670cdbc266fad7d96bf6ce5",
+      "bytes": 91
+    },
+    "build.log": {
+      "sha256": "4fffcb3d8723d9e64e09a57296fa360d2379ae90f265afb8db3c882edd3c25d4",
+      "bytes": 861
+    },
+    "user-final-tests.log": {
+      "sha256": "f6a28c55282015bd28830247be780762ffd5c332ce4372b62435cb8ea51938d6",
+      "bytes": 1071
+    },
+    "mypy.log": {
+      "sha256": "23809e8f215f5a72fefeb66fdba76e14d6b9759d3cc2d5c3579a9a26e3ed9b71",
+      "bytes": 45
+    },
+    "openapi.log": {
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+      "bytes": 26
+    },
+    "collection.log": {
+      "sha256": "ef724f69a53833587b6e7f586ee1e94b104ffc11952cb4758bc9399b1e149eb5",
+      "bytes": 690051
+    },
+    "settlement-final-tests.log": {
+      "sha256": "0fc18cd741e19c8e6aa6a20e83ad713d8b2b16bf2f3302aca4bf22046cb63d74",
+      "bytes": 990
+    },
+    "metering-tests.log": {
+      "sha256": "d366aeb35f9f42c05e081012398b85297b836bfcba989baaa5f555be24abdcc9",
+      "bytes": 1070
+    }
+  },
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/application/serving_metering.py": "c34a68673c8981b5aaa4b976f9b413bbc1c443d31b5674d07afb7f0f301e1092",
+    "packages/server/src/gpu_platform/application/user_serving_health.py": "90fb17a4e8cecabc80b7e6353b73fe66dcf9481c9bfb246cbd33f64083328dfe",
+    "packages/server/src/gpu_platform/domain/serving_metering.py": "421480609027a780992016720ea42671f50557349c6decd965676e5e0196eb03",
+    "tests/test_user_serving_metering.py": "b827f456e22c1c51f7c66795b5773a58d56c9efc7b8fc67a72276f4279266376",
+    "tests/test_user_serving.py": "836101f5d944aabbd4c01ab9a6e8cf3787d9f6bf60b000bd225a0a7da58b3968"
+  }
+}

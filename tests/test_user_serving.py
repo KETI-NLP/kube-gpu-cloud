@@ -61,10 +61,10 @@ def reserve(h, row, revision=1, key="reserve"):
     )
 
 
-def prepare(h, *, gateway=None):
+def prepare(h, *, gateway=None, values=None):
     installed(h)
     configure_credit(h, kind="user-lws")
-    d = draft(h)
+    d = values or draft(h)
     row = create(h, d).json()
     response = reserve(h, row)
     assert response.status_code == 200, response.text
@@ -91,6 +91,8 @@ def prepare(h, *, gateway=None):
         storage=[],
         secrets=[],
     )
+    if d["spec"]["resources"]["gpu_per_node"] == 0:
+        runtime.update(gpu_class=None, gpu_resource=None)
     result = ServingGroupService(h.db.uow).prepare(
         h.token, row["id"], 2, b, "prepare", user_runtime=runtime, user_gateway=gateway
     )

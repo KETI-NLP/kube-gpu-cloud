@@ -1,3 +1,23 @@
+# v0.93 현재 상태 — 사용자 자원량·UID 이력·중앙 Credit 정산과 완료 기준
+
+2026-09-21 KST, 기반 `485b3a6`, branch main. [설계/정산 계약](user-serving-metering.md) → [검증 JSON](../evidence/user-serving-metering-2026-09-21.json) → **[첫 팀 사용판 완료 기준](pilot-release-plan.md)** 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**사용자 LWS의 승인된 CPU/GPU/메모리를 기존 서명 증거·원장·Credit 정산에 연결했다.** 고정 시험 모델의 수치를 모든 사용자에게 요구하던 검사를 불변 deployment plan과 양 rank compiler 출력 대조로 바꿨다. CPU-only도 처리하며 API/Python/CLI의 기존 metering 경로에서 노드당 단위 자원을 조회한다. 최종 반환 증거/승인 시에도 자원량을 재검사해 과거 불일치 보고의 자동 승인을 막는다.
+
+새 health worker는 구조 검증된 Pod graph를 기존 정산 journal에도 기록한다. Pod 교체를 발견해 stop한 경우에도 이력이 남아 재시작 후 최초 두 Pod만으로 자동 반환할 수 없다. 여러 세대·누락/미확정 증거는 Unknown이며, 기존 보존 데이터를 backfill하거나 반환하지 않는다.
+
+**관련 고유197시험 통과, 신규25개.** 초기82개는 기존 정산/drain을 포함하며, 사용자 최종136개는 복합 단가·CLI·compiler/runtime 회귀다. 마지막65개는 과거 자원 재검사까지 반영한 사용자/기존 정산 전체다. 겹치는 시험을 중복 집계하지 않는다. CPU-only 3,016μC·GPU 10,008μC의 정수 단가 대조, 동시 승인1회·재전송·서비스/worker 재생성·순서 누락 복구·늦은 종료/초과 사용량·source/fence/process/전체 rank·감사 rollback·Pod 교체 이력을 검증했다. 전체3,770개는 수집만 했다. Ruff/format583파일·mypy358제품 소스·OpenAPI/268요구/원본11hash·7wheel/422source/data를 확인했다.
+
+이 시험의 Kubernetes·health·독립 usage/release journal은 **합성**이다. 실제 user-LWS allocation/전체 반환/독립 fence·GPU 모델 정산은 아직 수용하지 않았다. 클러스터 접속/변경·GPU 작업·호스트 변경0, 기존35DB 시작/migrate0·모두 정지, 새 persistent DB0이며 새 `/tmp` PostgreSQL fixture만 사용·종료했다. schema053·SQL001..053·uv.lock·동결45파일을 보존했다. workstation1/클러스터 건강을 이번에 재관측하지 않았다. 원시 로그 `.local/workloads-v093/`, wheel `.local/wheels-v093/`를 따른다.
+
+**이제 완료 판정은 버전 증가가 아니라 고정된 P1/P2/P3다.** P1 사용자 추론의 실제 관측/반환/GPU 완결 → P2 engine registry·실행 범위 자동 준비·fixture 없는 초기 구성/사용자 인증/CLI·설치 통합 → P3 지원 범위의 장시간/다중 사용자/장애·upgrade·backup restore·전체 회귀 수용이다. 사용자 GPU 학습/저장 복원은 기존 실제 수용 이력을 유지한다. 선택 UI와 운영 HA/SLA는 별도이며 첫 배포판의 완료 범위를 계속 늘리지 않는다. 제공자 독립 OIDC 개발은 계속하고 실제 SSO 선정은 미정이다.
+
+**다음 구현은 P1-observer**: 기존 node/device observer·allocation lifecycle과 사용자 LWS scope의 연결 및 독립 원시 증거/fence 수용 경로다. 이어 P1-gpu에서 실제 양 rank 사용자 모델 결과·기한/장애·Credit 대조를 수용한다. 합성 true나 API404를 물리 반환으로 제출하지 않는다. 일반 gate `serving=false`, draft `execution_enabled=false`, `endpoint=null`을 유지하고 기존35DB는 재개하지 않는다. 첫 팀 사용판까지는 며칠보다 주 단위 통합/검증 작업이라는 계획 판단이며, 근거 없는 완료율·확정 날짜를 제시하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.92 현재 상태 — drain·양 rank 장애 관측·worker 재시작 복구
 
 2026-09-21 KST, 기반 `a66107c`, branch main. [설계·API/상태·운영 규칙·다음 티켓](user-serving-drain-recovery.md) → [검증 JSON](../evidence/user-serving-drain-recovery-2026-09-21.json)을 읽는다. 최종 commit은 `git log -1`로 확인한다.
