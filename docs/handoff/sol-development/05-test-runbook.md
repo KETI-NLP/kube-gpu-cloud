@@ -162,10 +162,34 @@ pending intent가 있을 때만 forward-complete한다. receipt의 `service_mana
 health_validated=false`를 실제 서비스 수용으로 바꾸어 읽지 않는다. passwd/group, source credential, staged intent 또는
 적용 파일이 바뀌었으면 임의 정리/overwrite하지 말고 drift를 조사한다.
 
+v0.112의 plan/status는 service manager에 접촉하지 않고 current materialization과 내구 service receipt만 읽는다.
+
+```bash
+gpu-platform-deploy service-reconcile-plan --target-root /approved/isolated-root
+gpu-platform-deploy host-service-status --target-root /approved/isolated-root
+```
+
+실제 mutation CLI는 target `/`만 허용하며 EUID0, trusted `/usr/bin/systemctl`, `--execute`가 모두 필요하다. 아래 명령은
+승인된 pilot host에서 current account/credential access, 영향·rollback, DB/schema preflight를 검토한 뒤에만 실행한다.
+개발 host나 격리 root를 실제 systemd 접촉으로 우회하지 않는다.
+
+```bash
+gpu-platform-deploy reconcile-host-services --target-root / \
+  --expected-current none --operation-id NEW_OPERATION_UUID --execute
+gpu-platform-deploy recover-host-services --target-root / --execute
+gpu-platform-deploy host-service-status --target-root /
+```
+
+성공 receipt의 process health는 systemd loaded/enabled/active/running과 fragment SHA 범위다. API `/health/ready`, worker
+source/dispatch, cluster/GPU/authority는 별도 수용한다. 실패하면 status의 current running은 null이며 자동 file downgrade를
+하지 않는다. v0.111 CAS로 reviewed 이전 bundle을 다시 materialize한 다음 `--expected-current none`의 새 operation으로
+reconcile한다. safe-stop failure를 GPU 반환이나 Unknown/Credit 해제 근거로 사용하지 않는다.
+
 직접 회귀는 다음과 같다.
 
 ```bash
-.venv/bin/pytest -q tests/test_pilot_host_install.py tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py \
+.venv/bin/pytest -q tests/test_pilot_service_reconcile.py tests/test_pilot_host_install.py \
+  tests/test_pilot_service_accounts.py tests/test_pilot_install_store.py \
   tests/test_pilot_deployment.py tests/test_operating_bootstrap.py
 ```
 

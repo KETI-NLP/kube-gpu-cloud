@@ -14,6 +14,7 @@
 | [server/entrypoints/deployment_accounts.py](../../../packages/server/src/gpu_platform/entrypoints/deployment_accounts.py) | process별 service account·systemd credential/config projection bundle v2 | `service_account_plan`, `isolated_service_bundle`, `verify_isolated_service_bundle` |
 | [server/entrypoints/deployment_store.py](../../../packages/server/src/gpu_platform/entrypoints/deployment_store.py) | owner-private install root·불변 release/event hash-chain·CAS 활성화/rollback·중단 복구 | `initialize_install_root`, `install_release`, `activate_release`, `recover_install_root`, `remove_release` |
 | [server/entrypoints/deployment_host.py](../../../packages/server/src/gpu_platform/entrypoints/deployment_host.py) | target passwd/group account 대조·unit/credstore 원자 materialization·내구 intent/event/CAS/rollback·중단 복구 | `host_install_plan`, `initialize_host_install_root`, `apply_host_release`, `recover_host_install`, `host_install_status` |
+| [server/entrypoints/deployment_services.py](../../../packages/server/src/gpu_platform/entrypoints/deployment_services.py) | current host receipt 기반 systemd stop/reload/start·process health·내구 성공/실패·재시작/rollback 상태 기계 | `SystemctlManager`, `service_reconcile_plan`, `reconcile_host_services`, `recover_host_services`, `host_service_status` |
 | [server/entrypoints/release_acceptance.py](../../../packages/server/src/gpu_platform/entrypoints/release_acceptance.py) | P3-D0 nullable support/ENV/gate·최소 시험 예산 compiler와 pinned bundle | `acceptance_plan`, `acceptance_bundle`, `verify_acceptance_bundle` |
 | [server/entrypoints/restore_quarantine.py](../../../packages/server/src/gpu_platform/entrypoints/restore_quarantine.py) | P3-V2 DB/external artifact·anchor pin, rollback/전진/충돌 대조와 항상 거절하는 복구 process gate | `restore_quarantine_plan`, `restore_quarantine_bundle`, `verify_restore_quarantine_bundle`, `restore_process_gate` |
 | [server/entrypoints/restore_reconciliation.py](../../../packages/server/src/gpu_platform/entrypoints/restore_reconciliation.py) | P3-V2 외부 anchor+current/historical DB 위험의 불변 Pending receipt와 항상 거절하는 재검증 gate | `restore_reconciliation_bundle`, `verify_restore_reconciliation_bundle`, `restore_reconciliation_process_gate` |
@@ -158,7 +159,8 @@ client의 실제 호출은 [Client](../../../packages/client/src/gpu_platform_cl
 pilot 설치 core는 [test_pilot_deployment.py](../../../tests/test_pilot_deployment.py), 내구 install root는
 [test_pilot_install_store.py](../../../tests/test_pilot_install_store.py), account 격리는
 [test_pilot_service_accounts.py](../../../tests/test_pilot_service_accounts.py), host materialization은
-[test_pilot_host_install.py](../../../tests/test_pilot_host_install.py), P3-D0 compiler는
+[test_pilot_host_install.py](../../../tests/test_pilot_host_install.py), service reconcile은
+[test_pilot_service_reconcile.py](../../../tests/test_pilot_service_reconcile.py), P3-D0 compiler는
 [test_pilot_release_acceptance.py](../../../tests/test_pilot_release_acceptance.py)를 본다. 계약과 한계는
 [pilot-deployment-core.md](../../design/pilot-deployment-core.md), [pilot-service-bundle.md](../../design/pilot-service-bundle.md),
 [pilot-install-root.md](../../design/pilot-install-root.md), [pilot-service-account-bundle.md](../../design/pilot-service-account-bundle.md),

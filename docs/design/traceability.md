@@ -1,5 +1,18 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.112: **[pilot service reconcile](pilot-service-reconcile.md)이 v0.111 current materialization을 내구 service
+lifecycle에 연결한다.** fake manager의 상태 기계 검증이며 실제 systemd/health 운영 수용은 아니다.
+
+| v0.112 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| current binding | host lock 아래 account/unit/credential·materialization SHA 재검사 | host/intent/unit drift와 stale expected-current 거부 |
+| lifecycle | reverse stop→daemon-reload→ordered enable/start→unit state/fragment health | 정확한 순서, loaded/enabled/active/running/result/status/SHA 불일치 거부 |
+| 중단 복구 | owner-private intent·success/failure receipt·append-only hash-chain event | intent/stop/reload/partial-start/양 receipt/event 중단 복구, manager 중복 호출 제한 |
+| 실패·rollback | 전 unit safe-stop, first-install disable, current=null·previous healthy 보존 | failure/health 오류, reviewed 재-materialization 뒤 rollback, 반환/해제 추정0 |
+| 운영 경계 | real adapter `/`·EUID0·trusted systemctl, API/cluster readiness false | 격리 CLI mutation 거부, 실제 systemd/host/cluster/회계 변경0 |
+
+아래는 이전 단계 기록이다.
+
 v0.111: **[pilot host materialization](pilot-host-materialization.md)이 process별 v2 bundle을 target의 local account와
 unit/credential 파일에 연결한다.** 격리 root 검증이며 실제 systemd service 수용은 아니다.
 

@@ -618,6 +618,18 @@ def main():
     host_recover.add_argument("--execute", action="store_true")
     host_status = subparsers.add_parser("host-install-status")
     host_status.add_argument("--target-root", type=Path, required=True)
+    service_plan = subparsers.add_parser("service-reconcile-plan")
+    service_plan.add_argument("--target-root", type=Path, required=True)
+    service_apply = subparsers.add_parser("reconcile-host-services")
+    service_apply.add_argument("--target-root", type=Path, required=True)
+    service_apply.add_argument("--expected-current", required=True)
+    service_apply.add_argument("--operation-id", required=True)
+    service_apply.add_argument("--execute", action="store_true")
+    service_recover = subparsers.add_parser("recover-host-services")
+    service_recover.add_argument("--target-root", type=Path, required=True)
+    service_recover.add_argument("--execute", action="store_true")
+    service_status = subparsers.add_parser("host-service-status")
+    service_status.add_argument("--target-root", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "manifest":
@@ -923,6 +935,39 @@ def main():
                 result = recover_host_install(args.target_root, execute=args.execute)
             else:
                 result = host_install_status(args.target_root)
+        elif args.command in {
+            "service-reconcile-plan",
+            "reconcile-host-services",
+            "recover-host-services",
+            "host-service-status",
+        }:
+            from gpu_platform.entrypoints.deployment_services import (
+                SystemctlManager,
+                host_service_status,
+                reconcile_host_services,
+                recover_host_services,
+                service_reconcile_plan,
+            )
+
+            if args.command == "service-reconcile-plan":
+                result = service_reconcile_plan(args.target_root)
+            elif args.command == "host-service-status":
+                result = host_service_status(args.target_root)
+            else:
+                if args.target_root != Path("/"):
+                    raise ValueError("CLI service reconciliation requires real host root")
+                manager = SystemctlManager()
+                if args.command == "reconcile-host-services":
+                    expected = None if args.expected_current == "none" else args.expected_current
+                    result = reconcile_host_services(
+                        args.target_root,
+                        expected,
+                        args.operation_id,
+                        manager,
+                        execute=args.execute,
+                    )
+                else:
+                    result = recover_host_services(args.target_root, manager, execute=args.execute)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

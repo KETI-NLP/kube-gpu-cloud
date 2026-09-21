@@ -379,8 +379,15 @@ def _append(state: Path, marker, events, kind, operation_id, request_sha256, dat
 def _state(target, *, lock: bool):
     state = _directory(target["state"], "host install state", private=True)
     names = {path.name for path in state.iterdir()}
+    optional = {
+        "applied.json",
+        "service-events",
+        "service-intent.json",
+        "service-receipt.json",
+        "service-failure.json",
+    }
     if (
-        not names <= {"state.json", "events", "transactions", "applied.json"}
+        not names <= {"state.json", "events", "transactions"} | optional
         or not {
             "state.json",
             "events",

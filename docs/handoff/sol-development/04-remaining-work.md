@@ -354,6 +354,14 @@ unmanaged collision은 fail closed한다. 이번 실행은 개발 host의 실제
 않았고 service-manager contact/start/health는 계속 false다. 승인된 pilot host에서 account 생성·credential owner/access,
 daemon-reload/enable/start, process별 격리·health/log/restart/rollback과 backup을 실제 수용해야 P2-D1을 완료할 수 있다.
 
+**v0.112 D1 service reconcile 결과:** [pilot service reconcile 계약](../../design/pilot-service-reconcile.md)에서
+v0.111 current receipt를 같은 lock 아래 재검사하고 역순 stop→daemon-reload→순차 enable/start→fragment/process-health
+검증을 내구 intent/event/receipt에 연결했다. 성공/실패 양쪽 중단 복구, safe-stop·first-install disable, current=null 실패
+표시, previous healthy를 이용한 명시적 reviewed rollback, CAS/replay/8동시 writer를 구현했다. real adapter는 `/`·root·
+trusted systemctl만 허용하지만 이번 시험은 격리 fake manager이며 실제 daemon 접촉0이다. 승인된 host에서 account/
+credential 접근 격리, API live/ready, worker restart recovery, journal redaction/retention/disk-full과 real rollback을 검증하고
+managed DB/archive backup 책임을 정해야 P2-D1 전체를 완료할 수 있다.
+
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 
 ### D0: 지원 규모부터 명시

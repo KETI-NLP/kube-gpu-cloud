@@ -1,3 +1,36 @@
+# v0.112 현재 상태 — 내구 systemd reconcile·process health
+
+2026-09-22 KST, 기반 `884834b`, branch main, schema057. [service reconcile 계약](pilot-service-reconcile.md) →
+[검증 JSON](../evidence/pilot-service-reconcile-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 v0.111 materialization→service lifecycle 실행기를 구현했다.** 같은 host-install lock에서 current
+account/unit/credential receipt를 재검사하고 desired/materialization/expected-current를 operation request에 고정한다.
+managed unit4개를 역순 stop→daemon-reload→API부터 enable/start하고 loaded/enabled/active/running/result/exit status와
+fragment SHA를 current unit bytes에 대조한다. real `SystemctlManager`는 target `/`·EUID0·trusted `/usr/bin/systemctl`만
+허용하며 CLI mutation에는 `--execute`가 필요하다.
+
+owner-private intent와 별도 immutable hash-chain event가 intent/stop/reload/partial-start/success receipt/event 중단을
+복구한다. manager/health 실패는 unit을 안전 정지하고 첫 설치 enable을 되돌린 뒤 current running=null, previous healthy,
+bounded error와 rollback-required를 내구 기록한다. failure receipt/event 직후 중단도 잃지 않는다. rollback은 자동
+downgrade가 아니라 v0.111로 reviewed 이전 bundle을 재-materialize한 뒤 새 CAS reconcile을 수행한다. 8동시 writer는
+하나만 성공하고 current operation replay만 멱등이다.
+
+신규 **16개가 16/16**, host/install/account 직접 **53개가 53/53**, 확대 관련 **107개가 107/107** 통과했다.
+전체 suite 실행과 전체 수집·정적/wheel/보존의 최종 수치는 검증 JSON을 따른다. 시험은 내구 fake service manager,
+격리 filesystem과 새 `/tmp` PostgreSQL만 사용했다. 실제 systemd bus·service, `/`, account, cluster/GPU는 변경하지 않았다.
+
+**이는 실제 service health 수용이나 P2-D1 완료가 아니다.** fake adapter의 contact/start/process-health receipt는 상태 기계
+검증이지 실제 systemd 증거가 아니다. `api_readiness_validated=false`, `cluster_readiness_validated=false`다. 승인된 pilot
+host에서 account credential 접근·다른 process credential 거부, real daemon reload/start, API live/ready, worker 복구,
+journal redaction/retention/disk-full과 실제 rollback을 검증해야 한다. service exit/inactive로 GPU 반환/fence·원장/Credit·
+Unknown release를 추정하지 않는다. 다음 티켓은 승인된 host/config가 있으면 이 실행기의 live 수용, 없으면 독립적인
+journal/backup 정책과 검증 경로다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.111 현재 상태 — 격리 host unit·credential materialization
 
 2026-09-21 KST, 기반 `d15cc44`, branch main, schema057. [host materialization 계약](pilot-host-materialization.md) →

@@ -1,0 +1,179 @@
+{
+  "version": "0.112",
+  "date": "2026-09-22",
+  "base_commit": "884834b",
+  "scope": "P2-D1 durable systemd reconcile, process-health receipt, failure containment and reviewed rollback state machine; isolated fake-manager validation; partial",
+  "implementation": {
+    "event_contract": "gpu-platform-service-reconcile-event/v1",
+    "intent_contract": "gpu-platform-service-reconcile-intent/v1",
+    "receipt_contract": "gpu-platform-service-reconcile-receipt/v1",
+    "failure_contract": "gpu-platform-service-reconcile-failure/v1",
+    "managed_unit_count": 4,
+    "shared_host_materialization_lock": true,
+    "current_materialization_reverified": true,
+    "expected_current_compare_and_swap": true,
+    "operation_replay_and_conflict_detection": true,
+    "stop_order_reversed": true,
+    "daemon_reload_before_ordered_start": true,
+    "persistent_enable_required": true,
+    "fragment_sha256_reverified": true,
+    "process_health_fields": [
+      "LoadState=loaded",
+      "UnitFileState=enabled",
+      "ActiveState=active",
+      "SubState=running",
+      "Result=success",
+      "ExecMainStatus=0"
+    ],
+    "durable_success_and_failure_recovery": true,
+    "failure_safe_stop": true,
+    "first_install_failure_disable": true,
+    "failed_current_running_bundle_is_null": true,
+    "reviewed_rematerialization_required_for_rollback": true,
+    "real_adapter_target": "/ only",
+    "real_adapter_requires_euid_zero": true,
+    "real_adapter_requires_trusted_systemctl": true,
+    "explicit_execute_required": true,
+    "process_health_validated_by_fake_manager": true,
+    "api_readiness_validated": false,
+    "cluster_readiness_validated": false,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "unknown_state_release_authorized": false,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases": 16,
+    "new_only_final_run": {
+      "passed": 16,
+      "failed": 0,
+      "elapsed_seconds": 9.62,
+      "selection": [
+        "tests/test_pilot_service_reconcile.py"
+      ],
+      "database": "none; isolated filesystem and durable fake service-manager fixtures only"
+    },
+    "direct_p2d1_run": {
+      "passed": 53,
+      "failed": 0,
+      "elapsed_seconds": 27.15,
+      "selection": [
+        "tests/test_pilot_service_reconcile.py",
+        "tests/test_pilot_host_install.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py"
+      ],
+      "database": "none; isolated filesystem fixtures only"
+    },
+    "expanded_related_final_run": {
+      "passed": 107,
+      "failed": 0,
+      "elapsed_seconds": 79.39,
+      "selection": [
+        "tests/test_pilot_service_reconcile.py",
+        "tests/test_pilot_host_install.py",
+        "tests/test_pilot_service_accounts.py",
+        "tests/test_pilot_install_store.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_operating_bootstrap.py",
+        "tests/test_pilot_release_acceptance.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "intermediate_checks_not_counted_as_final": [
+      {
+        "check": "design links",
+        "reason": "the first combined static run occurred after adding the v0.112 link but before creating this evidence file; the final design check includes the completed evidence"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3992,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "current host account, unit, credential and materialization receipt bytes are reverified under the shared host lock before side effects",
+      "reverse stop, daemon reload, ordered enable/start and exact process-health inspection are exercised",
+      "intent, stop, daemon-reload, partial-start, success receipt, success event, failure receipt and failure event interruptions recover without losing terminal state",
+      "manager command and process-health failures stop every managed unit and disable first-install units without claiming a running bundle",
+      "eight concurrent writers have exactly one successful CAS transition and current operation replay is idempotent",
+      "failed upgrade preserves previous healthy identity, requires reviewed host rematerialization and then reconciles from null current state",
+      "intent and receipt drift fail closed and isolated CLI mutation cannot instantiate the real systemctl path",
+      "durable status does not contact the manager and does not claim API, cluster, GPU, allocation or release readiness"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 635,
+    "mypy_product_files": 391,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_systemd_bus_contact": 0,
+    "actual_systemctl_commands": 0,
+    "actual_real_root_materializations": 0,
+    "actual_service_starts_or_stops": 0,
+    "fake_service_manager_used": true,
+    "actual_pilot_service_accounts_created_or_changed": 0,
+    "actual_credential_access_isolation_validated": false,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "temporary_postgresql_fixtures": 1,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "All service-manager side effects were produced by the in-memory durable fake, not a systemd daemon",
+    "No real service account, credential owner/access denial or cross-process credential isolation was accepted",
+    "Process health covers systemd unit state and fragment identity only; API database readiness and worker execution readiness remain false",
+    "No journald redaction, retention, disk-full behavior, API availability or request drain was observed",
+    "No managed database or observation archive backup responsibility and restore run was accepted",
+    "A stopped or failed service never proves GPU physical return, allocation fence, accounting eligibility or Unknown release",
+    "P2-D1 remains incomplete until an explicitly approved pilot host runs the real adapter and validates credentials, health, logs, restart and rollback"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0112-final",
+    "count": 7,
+    "matched_source_data_files": 459,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "2227f55d20e54beb453e0060da1997ac31b5b43d8270d3483ec75d574b65efa4",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "On an explicitly approved pilot host, validate real service accounts and credential access, run the trusted systemctl adapter, prove API live/ready and worker restart/rollback behavior, and accept journal redaction/retention/disk-full without treating service state as GPU release authority",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "ae629ea34180e267ba9bbed2f16b2179e527410346698b6c59b49eef9475d83e",
+    "packages/server/src/gpu_platform/entrypoints/deployment_host.py": "9215a5c21f4df46dae7e2365641f74d6a684c7de80f06df74e4d0732daa8c7f4",
+    "packages/server/src/gpu_platform/entrypoints/deployment_services.py": "7f2dede78f96db3eefdbc55291918e88f401843d0c96e7145529f0e4cce56ba0",
+    "tests/test_pilot_service_reconcile.py": "486f9567a8f26a3cc2e49019a26589a78407f7a89618b0206984f2619ccdc964",
+    "docs/design/pilot-service-reconcile.md": "51593e2bc530eb6c448be0078a2bb75eb008462d484685105148a06ab8aa4821",
+    "docs/design/status.md": "2eba01683b329e4906fea1f654bcab0cf9c16ed86664907031d73271f3344643",
+    "docs/design/traceability.md": "725e8b18e82954f293c0ec0e435a9d6f9a44b3329eacdf09c79743604822e230",
+    "docs/handoff/sol-development/README.md": "6c3bb5934b992bf4dfe5e55b5b8f0a67c88cbc885d88c2e443d0b2b0eed38d99",
+    "docs/handoff/sol-development/03-code-map.md": "fbc843f607c0bc5e6aa3807d57e770c10acb4f0b4551c439c91abc183f98a011",
+    "docs/handoff/sol-development/04-remaining-work.md": "277e1d017144995ebdb1bc9c03657a7f7c7e8b7c6d29a08f99ff4dbc3ec66d5f",
+    "docs/handoff/sol-development/05-test-runbook.md": "ef0f1e0ec819c66d49837ef578ce0ffe3d2ccc147ce16d6f13889f51887448c5"
+  }
+}
