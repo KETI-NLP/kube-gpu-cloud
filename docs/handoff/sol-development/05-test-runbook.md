@@ -292,6 +292,37 @@ process gate 명령은 같은 검증 인자와 `--process`를 받고 성공한 v
 `database_restore_execution_independently_observed=true`를 실제 운영 의미 수용으로 승격하지 않는다. 직접 회귀는
 `tests/test_restore_execution_observation.py`이며 raw/signature/gap, authority drift/key 재사용, ACK 재전송·경합을 포함한다.
 
+v0.110은 v0.109까지의 모든 입력에 외부 artifact staging catalog와 observation bundle을 더한다. catalog는 canonical
+JSON이며 여섯 artifact의 별도 owner-private absolute path, SHA-256, bytes를 포함한다. 원 backup path/inode나 hardlink를
+복원본으로 재사용하지 않는다.
+
+```bash
+gpu-platform-deploy restore-external-artifact-bundle \
+  --quarantine-directory /absolute/private/restore-bundle \
+  --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --reconciliation-directory /absolute/private/reconciliation-bundle \
+  --reconciliation-sha256 RECORDED_RECONCILIATION_SHA256 \
+  --database-credential /absolute/private/restored.dsn \
+  --inventory /absolute/private/disposition-inventory.json \
+  --inventory-sha256 RECORDED_INVENTORY_SHA256 \
+  --restore-binding /absolute/private/restore-binding.json \
+  --risk-disposition /absolute/private/risk-disposition.json \
+  --disposition-directory /absolute/private/disposition-bundle \
+  --disposition-sha256 RECORDED_DISPOSITION_SHA256 \
+  --observation-directory /absolute/private/observer-journal \
+  --observation-sha256 RECORDED_JOURNAL_SHA256 \
+  --observation-bundle-directory /absolute/private/observation-bundle \
+  --observation-bundle-sha256 RECORDED_OBSERVATION_BUNDLE_SHA256 \
+  --restored-artifact-catalog /absolute/private/restored-artifact-catalog.json \
+  --restored-artifact-catalog-sha256 RECORDED_CATALOG_SHA256 \
+  --output /new/private/external-artifact-bundle
+```
+
+verify는 같은 source 인자에 `--directory`와 `--bundle-sha256`을 더한다. process gate는 `--process`까지 받고 검증
+성공 뒤에도 실패해야 정상이다. `StagedArchive`를 replay하거나 signing-key reference를 private-key 활성화 증거로
+취급하지 않는다. 직접 회귀는 `tests/test_restore_external_artifacts.py`이며 bytes/catalog/anchor drift, source alias,
+재전송·8 writer 경합과 CLI 비밀 비노출을 포함한다.
+
 ## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash

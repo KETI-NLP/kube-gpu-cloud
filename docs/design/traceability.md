@@ -872,3 +872,14 @@ v0.20 실패는 그대로 두고 새v5 고정여정의 수용을 별도로 추�
 
 이는 새 `/tmp` PostgreSQL과 합성 observer journal의 계약 검증이다. `independently_observed=true`는 그 journal의
 독립 신원·chain 검증 결과이며 `evidence_semantics_validated=false`라서 실제 restore나 P3-V2 전체 완료를 뜻하지 않는다.
+
+## v0.110 외부 restore artifact staging
+
+| 요구·티켓 | 구현·검증 | 남은 수용 |
+| --- | --- | --- |
+| NFR-01, P3-V2 | [외부 artifact 계약](restore-external-artifacts.md), 여섯 backup artifact의 별도 owner-private path/inode·exact bytes와 current 8-anchor receipt | 실제 운영 archive/journal/key store의 독립 restore 관측·의미 수용 |
+| FR-02·03·26, AT-04·08 | v0.104~109 chain 재검증, source/staging/catalog/current evidence drift와 같은 inode·누락/추가 거부 | current cluster owner UID/epoch/allocation과 외부 authority reconciliation |
+| FR-14·15·16, UR-02 | journal replay·signing-key 활성화·process/credential/dispatch/Unknown-release gate=false, 결정적 재전송·경합 | systemd 격리·두 단계 승인·재개 후 중복 dispatch0와 운영 Unknown 처분 |
+
+이는 새 `/tmp` PostgreSQL과 합성 외부 bytes의 staging 계약 검증이다. bytes 일치는 external evidence 의미나 실제
+restore 수용이 아니며 P3-V2 전체 완료를 뜻하지 않는다.

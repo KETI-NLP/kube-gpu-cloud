@@ -1,3 +1,36 @@
+# v0.110 현재 상태 — 외부 restore artifact staging receipt
+
+2026-09-21 KST, 기반 `027596e`, branch main, schema057. [외부 artifact 계약](restore-external-artifacts.md) →
+[검증 JSON](../evidence/restore-external-artifacts-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P3-V2 외부 artifact staging의 비활성 로컬 receipt를 구현했다.** v0.104 backup에 pin된 immutable object,
+invocation request journal, observation archive, policy/runtime revisions, revocation journal, signing-key reference 여섯
+artifact를 원본과 다른 owner-private path/inode의 regular single-link copy로 요구한다. canonical catalog의 SHA·bytes는
+backup과 exact해야 하고 copy끼리 inode를 공유할 수 없다. receipt는 각 item을 current 여덟 anchor generation/digest에
+묶고 v0.109까지의 DB restore/disposition/current authority/observer raw chain을 전부 다시 검증한다.
+
+모든 item은 `StagedArchive`이며 replay·activation은 false다. signing-key artifact는 reference copy일 뿐 private key
+복원/활성화가 아니다. source/staging/catalog/current evidence drift, 누락·추가, 원본 alias를 fail closed한다. 같은
+catalog의 ACK 유실 재전송은 같은 bundle SHA를 만들고 동시 writer는 하나만 성공한다. bytes staging은 독립 restore
+관측이나 운영 evidence 의미가 아니므로 두 semantic flag는 false이고 process/credential/dispatch/Unknown-release
+gate는 계속 닫힌다.
+
+신규 **6개가 6/6**, v0.104~110 직접 **53개가 53/53** 통과했다. 확대 관련·전체 수집·정적/wheel/보존의 최종 값은
+검증 JSON을 따른다. bytes/catalog/anchor drift, source alias, owner-private staging, 결정적 재전송, 8동시 writer1회,
+재시작 verifier·CLI 비밀 비노출을 포함한다. 시험은 새 `/tmp` PostgreSQL과 합성 외부 bytes만 사용했고
+SQL001..057과 `uv.lock`은 변경하지 않았다.
+
+**이는 실제 외부 artifact 복원 또는 P3-V2 전체 수용이 아니다.** 실제 v0.93 backup, 운영 archive/journal/key store,
+독립 외부 restore observer, current cluster owner UID/epoch/allocation, systemd 격리·두 단계 승인, process 재개 후 중복
+dispatch0는 미실행이다. 기존 보존 DB, cluster, GPU, host, service는 변경하지 않았다. 다음 P3-V2 단계는 승인된 격리
+환경과 실제 authority를 확보해 DB/외부 restore 관측·current cluster를 결합하는 것이다. 승인 전에는 이 receipt로
+journal/key/process를 활성화하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.109 현재 상태 — 독립 restore 실행 관측·내구 ACK
 
 2026-09-21 KST, 기반 `d110d71`, branch main, schema057. [실행 관측 계약](restore-execution-observation.md) →

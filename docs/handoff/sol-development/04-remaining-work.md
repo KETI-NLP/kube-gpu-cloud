@@ -20,7 +20,7 @@
 | P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | 독립 restore 관측 raw/ACK 계약 로컬 완료(v0.109), 운영 observer/외부 복원 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | 외부 artifact staging receipt 로컬 완료(v0.110), 운영 독립 복원/활성화 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -427,6 +427,14 @@ authority를 재검증하며 ACK 유실 재전송은 같은 bundle SHA를 만든
 운영 evidence 의미를 구분해 후자는 false이고 모든 process/credential/dispatch/Unknown-release gate는 계속 닫힌다.
 실제 v0.93 dump, 운영 observer 권한·설치, 외부 journal/archive/key 복원, current cluster owner UID/epoch/allocation,
 systemd/two-stage 승인·재개 후 중복 효과0은 남아 P3-V2 전체 완료가 아니다.
+
+**v0.110 외부 artifact staging 결과:** [외부 restore artifact 계약](../../design/restore-external-artifacts.md)은
+v0.104의 여섯 artifact를 원본과 다른 owner-private path/inode의 staging copy로 exact hash/bytes 대조하고 current
+여덟 anchor generation/digest에 묶는다. v0.109까지의 DB/live disposition/current authority/observer chain을 모두
+재검증하며 source·staging·anchor drift와 catalog 누락을 fail closed한다. 모든 item은 StagedArchive이고 journal replay,
+signing-key 활성화, process/credential/dispatch/Unknown release는 금지된다. 합성 bytes staging은 실제 archive/journal/
+key store 복원이나 독립 관측이 아니다. 실제 운영 외부 artifact, current cluster, systemd/two-stage 승인·재개 후
+중복 효과0은 남아 P3-V2 전체 완료가 아니다.
 
 ### RC: 첫 배포판 종료
 

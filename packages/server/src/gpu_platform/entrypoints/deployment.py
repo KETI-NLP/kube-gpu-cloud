@@ -531,6 +531,40 @@ def main():
                 choices=sorted(set(PROCESS_ROLES) - {"migration"}),
                 required=True,
             )
+    for name in (
+        "restore-external-artifact-bundle",
+        "verify-restore-external-artifact-bundle",
+        "restore-external-artifact-process-gate",
+    ):
+        artifact_parser = subparsers.add_parser(name)
+        artifact_parser.add_argument("--quarantine-directory", type=Path, required=True)
+        artifact_parser.add_argument("--quarantine-sha256", required=True)
+        artifact_parser.add_argument("--reconciliation-directory", type=Path, required=True)
+        artifact_parser.add_argument("--reconciliation-sha256", required=True)
+        artifact_parser.add_argument("--database-credential", type=Path, required=True)
+        artifact_parser.add_argument("--inventory", type=Path, required=True)
+        artifact_parser.add_argument("--inventory-sha256", required=True)
+        artifact_parser.add_argument("--restore-binding", type=Path, required=True)
+        artifact_parser.add_argument("--risk-disposition", type=Path, required=True)
+        artifact_parser.add_argument("--disposition-directory", type=Path, required=True)
+        artifact_parser.add_argument("--disposition-sha256", required=True)
+        artifact_parser.add_argument("--observation-directory", type=Path, required=True)
+        artifact_parser.add_argument("--observation-sha256", required=True)
+        artifact_parser.add_argument("--observation-bundle-directory", type=Path, required=True)
+        artifact_parser.add_argument("--observation-bundle-sha256", required=True)
+        artifact_parser.add_argument("--restored-artifact-catalog", type=Path, required=True)
+        artifact_parser.add_argument("--restored-artifact-catalog-sha256", required=True)
+        if name == "restore-external-artifact-bundle":
+            artifact_parser.add_argument("--output", type=Path, required=True)
+        else:
+            artifact_parser.add_argument("--directory", type=Path, required=True)
+            artifact_parser.add_argument("--bundle-sha256", required=True)
+        if name == "restore-external-artifact-process-gate":
+            artifact_parser.add_argument(
+                "--process",
+                choices=sorted(set(PROCESS_ROLES) - {"migration"}),
+                required=True,
+            )
     verify = subparsers.add_parser("verify-service-bundle")
     verify.add_argument("--directory", type=Path, required=True)
     verify.add_argument("--bundle-sha256", required=True)
@@ -779,6 +813,57 @@ def main():
                 result = restore_execution_observation_process_gate(
                     *observation_common,
                     **observation_keywords,
+                    process=args.process,
+                    directory=args.directory,
+                    expected_sha256=args.bundle_sha256,
+                )
+        elif args.command in {
+            "restore-external-artifact-bundle",
+            "verify-restore-external-artifact-bundle",
+            "restore-external-artifact-process-gate",
+        }:
+            from gpu_platform.entrypoints.restore_external_artifacts import (
+                restore_external_artifact_bundle,
+                restore_external_artifact_process_gate,
+                verify_restore_external_artifact_bundle,
+            )
+
+            artifact_common = (
+                args.quarantine_directory,
+                args.quarantine_sha256,
+                args.reconciliation_directory,
+                args.reconciliation_sha256,
+                args.database_credential,
+                args.inventory,
+                args.inventory_sha256,
+                args.restore_binding,
+                args.risk_disposition,
+            )
+            artifact_keywords = {
+                "disposition_directory": args.disposition_directory,
+                "disposition_sha256": args.disposition_sha256,
+                "observation_directory": args.observation_directory,
+                "observation_sha256": args.observation_sha256,
+                "observation_bundle_directory": args.observation_bundle_directory,
+                "observation_bundle_sha256": args.observation_bundle_sha256,
+                "restored_catalog": args.restored_artifact_catalog,
+                "restored_catalog_sha256": args.restored_artifact_catalog_sha256,
+            }
+            if args.command == "restore-external-artifact-bundle":
+                result = restore_external_artifact_bundle(
+                    *artifact_common, **artifact_keywords, output=args.output
+                )
+            elif args.command == "verify-restore-external-artifact-bundle":
+                result = verify_restore_external_artifact_bundle(
+                    *artifact_common,
+                    **artifact_keywords,
+                    directory=args.directory,
+                    expected_sha256=args.bundle_sha256,
+                )
+            else:
+                result = restore_external_artifact_process_gate(
+                    *artifact_common,
+                    **artifact_keywords,
                     process=args.process,
                     directory=args.directory,
                     expected_sha256=args.bundle_sha256,

@@ -1,0 +1,213 @@
+{
+  "version": "0.110",
+  "date": "2026-09-21",
+  "base_commit": "027596e",
+  "scope": "P3-V2 owner-private staging copies for six external restore artifacts, current-anchor binding and non-activating receipt; synthetic local validation; partial",
+  "implementation": {
+    "catalog_contract": "gpu-platform-external-artifact-restore-catalog/v1",
+    "receipt_contract": "gpu-platform-external-artifact-restore-receipt/v1",
+    "bundle_contract": "gpu-platform-external-artifact-restore-bundle/v1",
+    "external_artifact_count": 6,
+    "current_anchor_count": 8,
+    "owner_private_catalog_and_staging_required": true,
+    "regular_single_link_files_required": true,
+    "source_and_staging_path_or_inode_reuse_allowed": false,
+    "staging_inode_reuse_across_items_allowed": false,
+    "backup_sha256_and_bytes_exact": true,
+    "current_anchor_evidence_reverified": true,
+    "prior_restore_observation_chain_reverified": true,
+    "external_artifact_staging_bytes_verified": true,
+    "journal_replay_allowed": false,
+    "signing_key_reference_only": true,
+    "external_artifact_activation_allowed": false,
+    "external_artifact_restore_independently_observed": false,
+    "external_evidence_semantics_validated": false,
+    "restore_quarantined": true,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "activation_command_added": false,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "cluster_contact": 0,
+    "database_mutations_by_verifier": 0,
+    "host_or_service_changes": 0,
+    "support_accepted": false
+  },
+  "artifact_anchor_bindings": {
+    "immutable_objects": [],
+    "invocation_request_journal": [
+      "invocation_request_head"
+    ],
+    "observation_archive": [
+      "observation_source_head"
+    ],
+    "policy_runtime_revisions": [
+      "cluster_dispatch_epoch",
+      "runtime_inventory_head",
+      "serving_backend_epoch"
+    ],
+    "revocation_tombstone_journal": [
+      "revocation_tombstone_head"
+    ],
+    "signing_key_references": [
+      "access_credential_epoch",
+      "cluster_credential_epoch"
+    ]
+  },
+  "tests": {
+    "new_cases": 6,
+    "new_only_final_run": {
+      "passed": 6,
+      "failed": 0,
+      "elapsed_seconds": 28.19,
+      "selection": [
+        "tests/test_restore_external_artifacts.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "direct_restore_run": {
+      "passed": 53,
+      "failed": 0,
+      "elapsed_seconds": 164.71,
+      "selection": [
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_restore_disposition.py",
+        "tests/test_restore_execution_observation.py",
+        "tests/test_restore_external_artifacts.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "expanded_related_final_run": {
+      "passed": 121,
+      "failed": 0,
+      "elapsed_seconds": 304.06,
+      "selection": [
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_upgrade.py",
+        "tests/test_credit_upgrade.py",
+        "tests/test_agent_routes_upgrade.py",
+        "tests/test_observation_review_upgrade.py",
+        "tests/test_serving_invocations_upgrade.py",
+        "tests/test_user_serving_upgrade.py",
+        "tests/test_volcano_checkpoint_upgrade.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_restore_disposition.py",
+        "tests/test_restore_execution_observation.py",
+        "tests/test_restore_external_artifacts.py",
+        "tests/test_pilot_deployment.py"
+      ],
+      "database": "new /tmp PostgreSQL fixture only"
+    },
+    "intermediate_attempts_not_counted_as_final": [
+      {
+        "passed": 5,
+        "failed": 1,
+        "reason": "the test built the populated restore fixture twice in one database and hit the expected idempotency conflict; the duplicate setup was removed"
+      },
+      {
+        "passed": 5,
+        "failed": 1,
+        "reason": "the product rejected a source alias earlier at the owner-private staging-directory boundary; validation order was made explicit and the final assertions were rerun"
+      }
+    ],
+    "warnings": 2,
+    "total_collected_only": 3959,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "all six staged files match backup SHA-256 and byte counts and remain pinned for restart verification",
+      "original source path or inode cannot be reused as a staged copy and staging items cannot share an inode",
+      "catalog omission, staged byte drift and current anchor evidence drift fail closed",
+      "all current generation and digest anchors are fixed into the receipt without replaying external journals",
+      "signing-key artifacts remain references and never grant credential issuance or key activation",
+      "same-catalog retransmission is deterministic and eight concurrent writers have exactly one winner",
+      "the process gate revalidates the complete v0.104 through v0.110 chain and still denies runtime start",
+      "CLI output omits paths, DSN values and private evidence and reports semantic acceptance as false"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 636,
+    "mypy_product_files": 389,
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_descriptor": "current",
+    "nri_descriptor": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_v093_backup_used": false,
+    "actual_external_artifact_restore_used": false,
+    "synthetic_external_staging_copies_used": true,
+    "actual_restore_observer_installed_or_run": false,
+    "actual_journal_replays": 0,
+    "actual_signing_keys_restored_or_activated": 0,
+    "actual_credential_or_lease_dispositions": 0,
+    "actual_command_or_invocation_replays": 0,
+    "actual_unknown_releases": 0,
+    "actual_restore_process_starts": 0,
+    "actual_host_accounts_queried_created_or_changed": 0,
+    "actual_systemd_or_credstore_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "managed_database_contact": 0,
+    "real_identity_provider_contact": 0
+  },
+  "limits": [
+    "All six staged artifacts and current anchors are synthetic fixtures, so byte equality is not operational external-evidence semantic acceptance",
+    "No actual v0.93 backup, production archive, invocation or revocation journal, or key store was restored",
+    "No independent observer attested the external restore and no journal replay or signing-key activation path exists",
+    "No current cluster owner UID, epoch, allocation or independent allocation release fence was contacted",
+    "Retained Unknown reservation, Credit hold and execution items remain blockers and are not released by this receipt",
+    "No restore-specific systemd integration, two-stage operator approval or process resume path exists",
+    "P3-V2 remains incomplete and successful staging verification does not authorize process start, credential issuance, dispatch or Unknown release"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0110-final",
+    "count": 7,
+    "matched_source_data_files": 457,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "0971f209936dbaa19f88b32028674ff0f173ea72db0c5961b30771341d98a572",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Do not add another synthetic P3-V2 acceptance layer. In an explicitly approved isolated restore environment, use the actual dump and external artifact stores with independent observers, bind them to current cluster owner and allocation state, and require P2-D1 live systemd isolation plus two-stage approval before any process resume",
+  "changed_source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/deployment.py": "5095193544412004ef35487a79a93ce645ab50fde699d15f5a186d6dead44d96",
+    "packages/server/src/gpu_platform/entrypoints/restore_external_artifacts.py": "7c76aad00fb8ac2c425b78fe55f34702767e72b99d0267b75d41b51a60032efd",
+    "tests/test_restore_external_artifacts.py": "8a81226dff01a83c7f56047f5d5d3bdcef25a5994d9ae6593e3411ebc2f8ada6",
+    "docs/design/restore-external-artifacts.md": "a7db63cbcc13c900b7658cb0cf089cc530fd3cfa965b98e981fd069b40bb94d8",
+    "docs/design/status.md": "07603a17e77e3a3e36f86d9331dd9c99aed6e7bebb92305505440ca4bdb537db",
+    "docs/design/traceability.md": "4ef610afeb217a899fd13f9afe80bcd0345a892b96e7809521809e77b3a5c3ea",
+    "docs/handoff/sol-development/README.md": "673cdf57b5021d7ec2860808a2cbd1c45ab7c091cb29d0381fa416c4a4671c9c",
+    "docs/handoff/sol-development/03-code-map.md": "ebc95c4456022b29090611a07e260680b21b9d14bca17475cfb7a3f3c565d5b4",
+    "docs/handoff/sol-development/04-remaining-work.md": "86ab9f04aa14e19ff34dbee94e9be5cd259cde49f2270029eddd40c2d634c08b",
+    "docs/handoff/sol-development/05-test-runbook.md": "ddf3effd372d1e0e2d213d43ddc4b5c55da40255d4e0df5c720a62565edfc4cc"
+  }
+}
