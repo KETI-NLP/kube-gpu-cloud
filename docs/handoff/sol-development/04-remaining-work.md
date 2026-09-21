@@ -8,8 +8,8 @@
 
 | 순서/묶음 | 시작 상태 | 선행 | 완료할 결과 |
 | --- | --- | --- | --- |
-| P1-O1 관측/authority 연결 결정 | 열림 | v0.93 중앙 경로 | live source가 주장할 수 있는 사실·공백·선택 문서 |
-| P1-O2 사용자 scope와 내구 원본 연결 | 열림 | O1의 wire/scope 결정 | source/group pin·raw/hash·중복/gap·ACK/재전송 구현 |
+| P1-O1 관측/authority 연결 결정 | 로컬 완료(v0.94) | v0.93 중앙 경로 | NRI runtime 관측만 선택; allocation/fence와 설치 S1은 미수용 |
+| P1-O2 사용자 scope와 내구 원본 연결 | 로컬 완료(v0.94) | O1의 wire/scope 결정 | schema054 source/group pin·기존 raw/hash/head/ACK·API/CLI·현재성 시험 |
 | P1-O3 전체 반환·fence·원장 bridge | 열림 | O1/O2와 실제 source capability | 허용된 증거만 usage/release로 변환·정산; 불충분하면 Unknown |
 | P1-V1 CPU 실제 통합 | 미실행 | O2/O3·새 범위 배포 검토 | 원시 자료→API→원장/Credit·장애/회수·정리 실측 |
 | P1-V2 GPU 사용자 추론 | 미실행 | V1·GPU/엔진/현재 건강 | 양 rank 모델 결과·시간·장애·독립 반환·Credit 실측 |
@@ -75,6 +75,10 @@ CRI/PodResources/NRI 자료를 조합했다는 이유만으로 ALLOCATE/FENCE/RE
 구현할 source/port/wire와 증거 범위가 하나의 문서로 고정되고, 불가능한 주장과 외부 의존성이 명시되어야 한다.
 O1 문서가 끝났다는 이유로 P1 전체를 완료하지 않는다. 조사만 반복하지 말고 O2의 구현 가능한 범위를 곧바로 진행한다.
 
+**v0.94 결과:** [결정 문서](../../design/user-serving-observation-links.md)에서 NRI 0.11 allowlist projection을
+`runtime_events` 관측 source로만 고정했다. CRI/PodResources/checkpoint는 보조이며 fixture는 합성이다.
+allocation/release/fence/정산 capability는 추가하지 않았다. 새 host 설치는 없고 S1은 계속 NotReadyForApproval이다.
+
 ## 3. P1-O2 — group/source 연결과 내구 원문 수집
 
 ### 제안 데이터 모델
@@ -118,6 +122,12 @@ API/client/CLI에는 source link 조회·현재 head/Gap·안전한 증거 expor
 - 모든 위 경우에서 **이 단계만으로 usage/ledger/Credit/hold를 변경하지 않음**.
 
 완료 증거는 로컬 source journal과 새 PostgreSQL의 head/receipt 대조다. 실제 callback을 받았는지는 별도로 적는다.
+
+**v0.94 결과:** schema054의 불변 link/revocation, API/Python/CLI와 currentness 재검사를 구현했다.
+기존 SQLite outbox와 중앙 batch/receipt/head/archive를 재사용하며 source epoch/revision/boot, group/rank/node,
+LWS/Pod/container, session/sequence/hash를 pin한다. 동일 link 20동시 replay, Gap/stale/철회/교체/타 scope,
+ACK 유실·agent 재생성 회귀와 회계 테이블 불변을 새 `/tmp` PostgreSQL에서 검증했다.
+합성 NRI projection이며 실제 callback은 0이다. P1-O3/V1/V2 완료로 계산하지 않는다.
 
 ## 4. P1-O3 — 정산용 증거 bridge와 독립 반환
 

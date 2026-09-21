@@ -1,5 +1,17 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serving-observation-links.md)을 구현했다.** NRI runtime 관측을 group/rank/Pod/container와 source epoch/revision/boot·보존 batch/head에 불변 pin하고 조회마다 현재성을 재검사한다. 기존 outbox/receipt/archive를 재사용하며 회계 적격·release/fence 권한은 모두 false다. 실제 callback/host 설치와 P1-O3 정산 bridge·V1/V2 실제 수용은 남으며 [현재 상태](status.md)를 따른다.
+
+| v0.94 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| source 신원·능력 ceiling | NRI source/epoch/revision/key/build·cluster/node/boot, `runtime_events` only | CRI/PodResources/checkpoint/fixture를 allocation·fence 권한으로 승격하지 않음 |
+| group/rank 원문 pin | schema054 link/revocation·context/LWS/Pod/container·session/sequence/hash/head | 잘못된 tenant/rank/node/graph/raw 거절, active rank/Pod/container 직렬화 |
+| 내구 ACK·재전송 | 기존 SQLite outbox와 중앙 batch/receipt/head/archive 재사용 | ACK 유실/restart/same bytes replay, 다른 bytes conflict, Gap/stale/rollback 차단 |
+| 현재 권한·CAS | admin/ACL·deployment revision·source/session/group graph 재검사 | source/approver/link 철회·epoch/boot/graph/state 변경 즉시 비현재 |
+| 회계 경계 | 모든 link/evidence가 accounting/execution/release false | usage/ledger/Credit/hold/quota 테이블 불변; O3와 실제 수용은 후속 |
+
+아래는 이전 단계 기록이다.
+
 v0.93: **[사용자 LWS 자원량·UID 이력과 중앙 Credit 정산](user-serving-metering.md)을 연결했다.** CPU-only/GPU 승인 자원에 맞춘 사용량, 누락·지연·중복 보고와 독립 승인/원자 반환을 검증한다. 합성 증거 시험이며 실제 독립 관측/fence·GPU 정산 수용은 남는다. **[첫 팀 사용판의 완료 기준](pilot-release-plan.md)을 P1 추론 완결 → P2 설치/사용자 여정 → P3 배포 수용으로 고정했다.** [현재 상태](status.md)의 증거와 미완료 경계를 따른다.
 
 아래는 이전 단계 기록이다.

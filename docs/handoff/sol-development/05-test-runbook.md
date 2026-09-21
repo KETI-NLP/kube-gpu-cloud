@@ -62,7 +62,7 @@ sandbox가 socket/프로세스 실행을 제한하면 그 오류를 테스트 �
 승인된 새 `/tmp` fixture 실행 범위로 권한을 요청/조정하며 SQLite로 중앙 DB 시험을 대체하지 않는다.
 기존 DB 삭제·재초기화나 클러스터 설치로 우회하지 않는다.
 
-## 4. v0.93 변경 영역의 기준 회귀
+## 4. v0.93 기준과 v0.94 관측 연결 회귀
 
 ```bash
 mkdir -p .local/handoff-sol-checks
@@ -80,6 +80,10 @@ mkdir -p .local/handoff-sol-checks
 **기준점에서 관련 고유197개·신규25개**다.
 이후 추가/삭제되면 실제 수를 다시 센다. 위 숫자에 맞추려고 시험을 빼거나 이름만 늘리지 않는다.
 종료 code와 로그의 passed/failed/error/skip을 확인한다. 로그를 tail만 보고 성공으로 판단하지 않는다.
+
+v0.94의 직접 묶음은 `tests/test_user_serving_observations.py`와
+`tests/test_user_serving_upgrade.py`다. allocation/NRI·node/device·observation/outbox/archive·serving metering·
+boundary 회귀까지 합친 실행 결과는 [최신 증거](../../evidence/user-serving-observation-links-2026-09-21.json)를 따른다.
 
 ## 5. 변경 영역별 최소 회귀 지도
 

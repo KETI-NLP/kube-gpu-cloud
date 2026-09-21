@@ -17,6 +17,56 @@ def register_serving_cli(app, connection, emit):
     register_backend_cli(serving, connection, emit)
     register_placement_cli(serving, connection, emit)
 
+    @serving.command("observation-link-create")
+    def observation_link_create(
+        ctx: typer.Context,
+        deployment_id: str,
+        evidence: Path,
+        revision: int = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Pin one retained runtime projection to an admitted user-LWS rank."""
+        from gpu_platform_client.workload_plans import read_document
+
+        with connection(ctx) as client:
+            emit(
+                client.create_serving_observation_link(
+                    deployment_id, read_document(evidence), revision, key
+                )
+            )
+
+    @serving.command("observation-link-list")
+    def observation_link_list(
+        ctx: typer.Context,
+        deployment_id: str,
+        after: str | None = None,
+        limit: int = 50,
+    ):
+        with connection(ctx) as client:
+            emit(client.serving_observation_links(deployment_id, after=after, limit=limit))
+
+    @serving.command("observation-link-evidence")
+    def observation_link_evidence(ctx: typer.Context, deployment_id: str, link_id: str):
+        """Export the sanitised signed projection and its central receipt."""
+        with connection(ctx) as client:
+            emit(client.serving_observation_evidence(deployment_id, link_id))
+
+    @serving.command("observation-link-revoke")
+    def observation_link_revoke(
+        ctx: typer.Context,
+        deployment_id: str,
+        link_id: str,
+        revision: int = typer.Option(...),
+        reason: str = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        with connection(ctx) as client:
+            emit(
+                client.revoke_serving_observation_link(
+                    deployment_id, link_id, revision, reason, key
+                )
+            )
+
     @serving.command("drain")
     def drain(
         ctx: typer.Context,

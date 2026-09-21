@@ -1,3 +1,9 @@
+# 전체 개발·테스트 진행 현황 — v0.94
+
+v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serving-observation-links.md)을 구현했다.** schema054와 API/Python/CLI가 현재 user-lws group/rank를 기존 NRI observation source/session/receipt/head/archive에 불변 연결한다. 관련 고유571시험 통과(신규19), 전체3,789개는 수집만 했다. Ruff/format587파일·mypy361소스·OpenAPI/268요구/원본11hash·7wheel/426source/data를 확인했다. 합성 로컬 검증이며 실제 callback·allocation/fence/release/GPU 수용은 아니다. 다음 티켓은 P1-O3이고 현재 NRI-only 링크는 정산에 부적격이다. [현재 상태](status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
 # 전체 개발·테스트 진행 현황 — v0.93
 
 v0.93: **[사용자 LWS 자원량·UID 이력과 중앙 Credit 정산](user-serving-metering.md)을 연결했다.** CPU-only/GPU 승인 자원에 맞춘 사용량, 누락·지연·중복 보고와 독립 승인/원자 반환을 검증한다. 합성 증거 시험이며 실제 독립 관측/fence·GPU 정산 수용은 남는다. **[첫 팀 사용판의 완료 기준](pilot-release-plan.md)을 P1 추론 완결 → P2 설치/사용자 여정 → P3 배포 수용으로 고정했다.** [현재 상태](status.md)의 증거와 미완료 경계를 따른다.

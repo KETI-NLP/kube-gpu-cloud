@@ -41,6 +41,7 @@ from gpu_platform.adapters.postgres.serving_drains import ServingDrains
 from gpu_platform.adapters.postgres.serving_groups import ServingGroups
 from gpu_platform.adapters.postgres.serving_invocations import ServingInvocations
 from gpu_platform.adapters.postgres.serving_metering import ServingMetering
+from gpu_platform.adapters.postgres.serving_observations import ServingObservations
 from gpu_platform.adapters.postgres.serving_placements import ServingPlacements
 from gpu_platform.adapters.postgres.user_checkpoints import UserCheckpoints
 from gpu_platform.adapters.postgres.user_serving_routes import UserServingRoutes
@@ -122,6 +123,7 @@ class PgUnitOfWork:
         self.serving_invocations = ServingInvocations(self.conn)
         self.invocation_recovery = InvocationRecovery(self.conn)
         self.serving_metering = ServingMetering(self.conn)
+        self.serving_observations = ServingObservations(self.conn, self.archive_store)
         self.operations = Operations(self.conn)
         self.accounting = Accounting(self.conn)
         self.credits = Credits(self.conn)

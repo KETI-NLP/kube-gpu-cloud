@@ -10624,6 +10624,210 @@
         "title": "ServingInvocationView",
         "type": "object"
       },
+      "ServingObservationEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "envelope": {
+            "$ref": "#/components/schemas/ObservationEnvelope"
+          },
+          "link": {
+            "$ref": "#/components/schemas/ServingObservationLinkView"
+          },
+          "projection": {
+            "additionalProperties": true,
+            "title": "Projection",
+            "type": "object"
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/ObservationReceipt"
+          },
+          "registration": {
+            "additionalProperties": true,
+            "title": "Registration",
+            "type": "object"
+          },
+          "release_verified": {
+            "const": false,
+            "title": "Release Verified",
+            "type": "boolean"
+          },
+          "wire_preserved": {
+            "const": false,
+            "title": "Wire Preserved",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "link",
+          "registration",
+          "envelope",
+          "projection",
+          "receipt",
+          "wire_preserved",
+          "accounting_eligible",
+          "release_verified"
+        ],
+        "title": "ServingObservationEvidence",
+        "type": "object"
+      },
+      "ServingObservationLinkCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "container_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Container Id",
+            "type": "string"
+          },
+          "pod_uid": {
+            "format": "uuid",
+            "title": "Pod Uid",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "sequence": {
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "session_id",
+          "sequence",
+          "rank",
+          "pod_uid",
+          "container_id",
+          "reason"
+        ],
+        "title": "ServingObservationLinkCreate",
+        "type": "object"
+      },
+      "ServingObservationLinkPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ServingObservationLinkView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After"
+          }
+        },
+        "required": [
+          "items",
+          "next_after"
+        ],
+        "title": "ServingObservationLinkPage",
+        "type": "object"
+      },
+      "ServingObservationLinkRevoke": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "ServingObservationLinkRevoke",
+        "type": "object"
+      },
+      "ServingObservationLinkView": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting_eligible": {
+            "const": false,
+            "title": "Accounting Eligible",
+            "type": "boolean"
+          },
+          "body": {
+            "additionalProperties": true,
+            "title": "Body",
+            "type": "object"
+          },
+          "current_state": {
+            "title": "Current State",
+            "type": "string"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "release_verified": {
+            "const": false,
+            "title": "Release Verified",
+            "type": "boolean"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "session_decision": {
+            "$ref": "#/components/schemas/ObservationCurrentDecision"
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "body",
+          "current_state",
+          "session_decision",
+          "accounting_eligible",
+          "execution_enabled",
+          "release_verified"
+        ],
+        "title": "ServingObservationLinkView",
+        "type": "object"
+      },
       "ServingOptions": {
         "additionalProperties": false,
         "properties": {
@@ -23694,6 +23898,355 @@
           }
         },
         "summary": "Metering"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/observation-links": {
+      "get": {
+        "operationId": "page_api_v1_serving_deployments__deployment_id__observation_links_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": "00000000-0000-0000-0000-000000000000",
+              "format": "uuid",
+              "title": "After",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingObservationLinkPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Page"
+      },
+      "post": {
+        "operationId": "create_api_v1_serving_deployments__deployment_id__observation_links_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingObservationLinkCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingObservationLinkView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/observation-links/{link_id}": {
+      "get": {
+        "operationId": "evidence_api_v1_serving_deployments__deployment_id__observation_links__link_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingObservationEvidence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Evidence"
+      }
+    },
+    "/api/v1/serving-deployments/{deployment_id}/observation-links/{link_id}:revoke": {
+      "post": {
+        "operationId": "revoke_api_v1_serving_deployments__deployment_id__observation_links__link_id__revoke_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingObservationLinkRevoke"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingObservationLinkView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revoke"
       }
     },
     "/api/v1/serving-deployments/{deployment_id}/settlements": {

@@ -1,0 +1,250 @@
+"""Immutable user-serving links to retained observation batches; no accounting writes."""
+
+from uuid import uuid4
+
+from gpu_platform_evidence import digest
+from psycopg.types.json import Jsonb
+
+from gpu_platform.adapters.postgres.observation_review import ObservationReview
+from gpu_platform.adapters.postgres.observations import Observations
+from gpu_platform.domain.models import Problem
+from gpu_platform.domain.serving_metering import context
+
+
+class ServingObservations:
+    def __init__(self, conn, archive_store=None):
+        self.c = conn
+        self.obs = Observations(conn, archive_store)
+        self.review = ObservationReview(conn, archive_store)
+
+    def graph(self, group_id):
+        rows = self.c.execute(
+            "SELECT body->'pod_uids' AS ids FROM control.serving_group_events "
+            "WHERE group_id=%s AND kind='UidGraphObserved'",
+            (group_id,),
+        ).fetchall()
+        return {pod for row in rows for pod in row["ids"]}
+
+    def create(self, actor, deployment, group, source, values):
+        if deployment["profile"] != "user-lws-v1" or group["state"] != "Submitted":
+            raise Problem("ServingObservationNotReady", 409, "실행 중인 사용자 LWS가 필요합니다.")
+        if group["lws_uid"] is None or (source["tenant_id"], source["project_id"]) != (
+            group["tenant_id"],
+            group["project_id"],
+        ):
+            raise Problem("ServingObservationScopeMismatch", 409, "관측 source 범위가 다릅니다.")
+
+        rank = values["rank"]
+        registered = source["body"]
+        registration = registered["registration"]
+        scope = registration["scope"]
+        expected_node = group["binding"]["ranks"][rank]["node_uid"]
+        if (
+            registration["profile"] != "nri-observation-v2"
+            or registration["capabilities"] != ["runtime_events"]
+            or scope["cluster_uid"] != group["binding"]["cluster_uid"]
+            or scope["node_uid"] != expected_node
+        ):
+            raise Problem("ServingObservationScopeMismatch", 409, "rank와 node source가 다릅니다.")
+
+        session = self.obs.source_session(source, values["session_id"])
+        current = self.review.current(source, session["id"])
+        if current["state"] != "RecentReceipt" or values["sequence"] > current["head_sequence"]:
+            raise Problem("ServingObservationNotCurrent", 409, "최근 연속 관측 head가 필요합니다.")
+        material = self.review.raw(session["id"], values["sequence"])
+        batch = material["raw"]
+        items = [
+            item
+            for item in batch["projection"]
+            if item.get("pod", {}).get("uid") == str(values["pod_uid"])
+            and item.get("container", {}).get("id") == values["container_id"]
+        ]
+        if batch["kind"] in {"Configure", "Gap"} or len(items) != 1:
+            raise Problem(
+                "ServingObservationScopeMismatch", 409, "정확한 Pod/container 원문이 필요합니다."
+            )
+        item = items[0]
+        pod, container = item["pod"], item["container"]
+        graph = self.graph(group["id"])
+        if (
+            len(graph) != 2
+            or pod["uid"] not in graph
+            or pod["namespace"] != group["binding"]["namespace"]
+            or pod["uid"] not in registered["pod_uids"]
+        ):
+            raise Problem(
+                "ServingObservationScopeMismatch", 409, "현재 전체 LWS Pod graph와 다릅니다."
+            )
+
+        active = self.c.execute(
+            """SELECT l.rank,l.pod_uid,l.container_id FROM control.serving_observation_links l
+            LEFT JOIN control.serving_observation_link_revocations r ON r.link_id=l.id
+            WHERE l.group_id=%s AND r.link_id IS NULL FOR SHARE OF l""",
+            (group["id"],),
+        ).fetchall()
+        if any(
+            old["rank"] == rank
+            or str(old["pod_uid"]) == pod["uid"]
+            or old["container_id"] == container["id"]
+            for old in active
+        ):
+            raise Problem("ServingObservationLinkExists", 409, "현재 rank 연결이 이미 있습니다.")
+
+        receipt = material["receipt"]
+        body = {
+            "contract": "user-serving-observation-link-v1",
+            "tenant_id": str(group["tenant_id"]),
+            "project_id": str(group["project_id"]),
+            "deployment_id": str(group["deployment_id"]),
+            "group_id": str(group["id"]),
+            "workload_id": str(group["workload_id"]),
+            "attempt_id": str(group["attempt_id"]),
+            "lws_uid": str(group["lws_uid"]),
+            "manifest_sha256": digest(group["compiled_manifest"]),
+            "context_hash": context(group),
+            "rank": rank,
+            "node_uid": expected_node,
+            "pod_uid": pod["uid"],
+            "namespace": pod["namespace"],
+            "sandbox_id": pod["id"],
+            "container_id": container["id"],
+            "container_name": container["name"],
+            "runtime_handler": pod["runtime_handler"],
+            "source_id": str(source["id"]),
+            "source_epoch": str(source["epoch"]),
+            "source_revision": source["revision"],
+            "source_profile": registration["profile"],
+            "source_build_digest": registration["build_digest"],
+            "source_authority_binding": registration["authority_binding"],
+            "source_capabilities": registration["capabilities"],
+            "cluster_uid": scope["cluster_uid"],
+            "boot_id": scope["boot_id"],
+            "session_id": str(session["id"]),
+            "sequence": values["sequence"],
+            "batch_hash": receipt["batch_hash"],
+            "envelope_hash": receipt["envelope_hash"],
+            "registration_digest": receipt["registration_digest"],
+            "head_sequence_at_link": current["head_sequence"],
+            "head_hash_at_link": current["head_hash"],
+            "assessment": item.get("assessment", "CallbackObserved"),
+            "wire_preserved": False,
+            "allocation_generation": None,
+        }
+        ident = uuid4()
+        self.c.execute(
+            """INSERT INTO control.serving_observation_links
+            (id,tenant_id,project_id,deployment_id,group_id,attempt_id,rank,source_id,
+             source_epoch,source_revision,session_id,sequence,pod_uid,container_id,actor_id,body)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (
+                ident,
+                group["tenant_id"],
+                group["project_id"],
+                group["deployment_id"],
+                group["id"],
+                group["attempt_id"],
+                rank,
+                source["id"],
+                source["epoch"],
+                source["revision"],
+                session["id"],
+                values["sequence"],
+                pod["uid"],
+                container["id"],
+                actor.id,
+                Jsonb(body),
+            ),
+        )
+        return self.link(ident, group["id"])
+
+    def link(self, ident, group_id):
+        row = self.c.execute(
+            "SELECT * FROM control.serving_observation_links WHERE id=%s AND group_id=%s",
+            (ident, group_id),
+        ).fetchone()
+        if row is None:
+            raise Problem("NotFound", 404, "접근 가능한 관측 연결이 없습니다.")
+        return row
+
+    def revoke(self, actor, row, reason, expected):
+        revoked = self.c.execute(
+            "SELECT 1 FROM control.serving_observation_link_revocations WHERE link_id=%s",
+            (row["id"],),
+        ).fetchone()
+        revision = 2 if revoked else 1
+        if expected != revision or revoked:
+            raise Problem("RevisionMismatch", 412, "관측 연결 revision이 변경되었습니다.")
+        self.c.execute(
+            "INSERT INTO control.serving_observation_link_revocations VALUES (%s,%s,%s)",
+            (row["id"], actor.id, reason),
+        )
+        return self.view(row)
+
+    def view(self, row):
+        source = self.c.execute(
+            "SELECT * FROM control.observation_sources WHERE id=%s", (row["source_id"],)
+        ).fetchone()
+        group = self.c.execute(
+            "SELECT * FROM control.serving_groups WHERE id=%s", (row["group_id"],)
+        ).fetchone()
+        approver = self.c.execute(
+            "SELECT disabled,policy_admin FROM control.principals WHERE id=%s",
+            (row["actor_id"],),
+        ).fetchone()
+        revoked = self.c.execute(
+            "SELECT 1 FROM control.serving_observation_link_revocations WHERE link_id=%s",
+            (row["id"],),
+        ).fetchone()
+        decision = self.review.current(source, row["session_id"])
+        graph = self.graph(row["group_id"])
+        state = (
+            "LinkRevoked"
+            if revoked
+            else "ApproverRevoked"
+            if not approver or approver["disabled"] or not approver["policy_admin"]
+            else "SourceRevokedOrSuperseded"
+            if source["revoked"]
+            or source["epoch"] != row["source_epoch"]
+            or source["revision"] != row["source_revision"]
+            else "GroupContextChanged"
+            if group is None or context(group) != row["body"]["context_hash"]
+            else "PodGraphChanged"
+            if len(graph) != 2 or str(row["pod_uid"]) not in graph
+            else "GroupNotRunning"
+            if group["state"] != "Submitted"
+            else decision["state"]
+        )
+        return {
+            "id": str(row["id"]),
+            "revision": 2 if revoked else 1,
+            "body": row["body"],
+            "current_state": state,
+            "session_decision": decision,
+            "accounting_eligible": False,
+            "execution_enabled": False,
+            "release_verified": False,
+        }
+
+    def page(self, group_id, after, limit):
+        rows = self.c.execute(
+            "SELECT * FROM control.serving_observation_links WHERE group_id=%s AND id>%s "
+            "ORDER BY id LIMIT %s",
+            (group_id, after, limit + 1),
+        ).fetchall()
+        return {
+            "items": [self.view(row) for row in rows[:limit]],
+            "next_after": str(rows[limit - 1]["id"]) if len(rows) > limit else None,
+        }
+
+    def evidence(self, row):
+        material = self.review.raw(row["session_id"], row["sequence"])
+        return {
+            "link": self.view(row),
+            "registration": material["registration"],
+            "envelope": material["envelope"],
+            "projection": material["raw"],
+            "receipt": material["receipt"],
+            "wire_preserved": False,
+            "accounting_eligible": False,
+            "release_verified": False,
+        }

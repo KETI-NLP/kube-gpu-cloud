@@ -55,6 +55,7 @@ from gpu_platform.transport.serving import register_serving_deployments, registe
 from gpu_platform.transport.serving_backends import register_serving_backends
 from gpu_platform.transport.serving_invocations import register_serving_invocations
 from gpu_platform.transport.serving_metering import register_serving_metering
+from gpu_platform.transport.serving_observations import register_serving_observations
 from gpu_platform.transport.snapshot_follow import register_snapshot_follow
 from gpu_platform.transport.user_checkpoints import register_user_checkpoints
 from gpu_platform.transport.user_workloads import register_user_workloads, validate_user_json
@@ -69,6 +70,7 @@ CAPABILITIES = {
     "observation_archive": "experimental-local-archive-v1",
     "observation_review": "experimental-context-retention-v1",
     "observation_retention": "experimental-signed-projection-v1",
+    "user_serving_observation_links": "experimental-runtime-observation-link-v1",
     "reader_provider_management": "experimental-verified-upstream-v1",
     "inventory_attempt_links": "experimental-operator-context-v1",
     "inventory_management": "experimental-reviewed-scope-v1",
@@ -523,6 +525,7 @@ def create_app(
     register_user_invocations(app, service, run, token, key, user_serving_catalog)
     register_invocation_recovery(app, service, run, token, key, termination_verifier)
     register_serving_metering(app, service, run, token, key)
+    register_serving_observations(app, service, run, token, key)
     register_reader_providers(app, service, run, token, key, log_provider, name="log")
     register_pod_logs(app, sessions, log_provider, gateway_tls, log_factory, run, token)
     register_access_leases(

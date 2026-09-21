@@ -1,3 +1,19 @@
+# v0.94 현재 상태 — 사용자 LWS 관측 source·내구 원문·head/ACK 연결
+
+2026-09-21 KST, 기반 `e3c6277`, branch main, schema054. [source 결정과 구현 계약](user-serving-observation-links.md) → [검증 JSON](../evidence/user-serving-observation-links-2026-09-21.json) → [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P1-O1 결정과 P1-O2의 독립적인 로컬 구현을 완료했다.** live NRI는 `runtime_events` 관측만 주장하며 CRI·PodResources·checkpoint는 보조 자료다. allocation/release/fence·정산 권한으로 승격하지 않았다. schema054의 불변 link/revocation은 user-lws group/attempt/rank·LWS/Pod/container/node와 source ID/epoch/revision/build/boot, 보존 session/sequence/hash/head를 고정한다. 현재 admin·deployment CAS·tenant/project·전체 두 Pod graph·rank node·보존 projection을 잠금/원자 대조하며 source/승인자/graph/group/session의 현재성을 조회마다 다시 계산한다.
+
+새 API/Python/CLI는 link 생성·목록·증거 export·철회를 제공한다. 원문과 ACK/재전송은 기존 SQLite `ObservationOutbox`와 PostgreSQL batch/receipt/contiguous head/archive를 재사용한다. private key는 반환하지 않고 allowlist projection을 full wire로 표시하지 않는다. 모든 결과는 `accounting_eligible=false`, `execution_enabled=false`, `release_verified=false`이며 usage/원장/Credit/hold/quota를 쓰지 않는다.
+
+관련 고유 **571시험 통과**(신규19개), 그중 최종 schema054/upgrade/API·CLI 묶음23개도 별도 통과했다. 전체 **3,789개는 수집만** 했다. Ruff/format587파일, mypy361제품 소스, OpenAPI, 268요구/원본11hash, PodResources/NRI generated schema, compileall, 7wheel/426source/data를 확인했다. 시험은 합성 NRI projection/Kubernetes graph와 새 `/tmp` PostgreSQL이다. 실제 callback·클러스터/GPU/host 변경0, 기존35DB 시작/migrate0·전부 정지, 새 persistent DB0이다. SQL001..053·uv.lock·동결45·원본11을 보존했다.
+
+**P1 전체는 열려 있다.** 실제 source 설치 검토 S1은 계속 NotReadyForApproval이며 host socket/RBAC/daemon을 추가하지 않았다. 다음은 P1-O3로, 적격 authority와 독립 fence/release가 제공한 원문만 기존 serving usage/release·원장·Credit 경로에 투영한다. 현재 NRI-only link는 `Ineligible/Unknown`이어야 한다. 이어 별도 승인·현재 환경 확인 뒤 P1-V1 CPU, P1-V2 실제 양 rank GPU 사용자 모델을 수용한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.93 현재 상태 — 사용자 자원량·UID 이력·중앙 Credit 정산과 완료 기준
 
 **2026-09-21 문서 인계 추가:** [GPT-5.6-Sol High 상세 인계서](../handoff/sol-development/README.md)와 [새 세션 시작 프롬프트](../handoff/sol-development/07-start-prompts.md)를 작성했다. 제품 기준 commit은 `bae0e6a`, schema053으로 유지한다. 전체 구조·데이터/API/정책·85개 코드 위치·남은 14개 티켓·시험/환경/복구·201개 API operation 인덱스를 포함한다. 다음 착수는 P1-O1/O2이며 현재 미구현 제안과 기존 동작을 구분했다. 이 문서 작업에서는 제품 코드 변경·DB 시작/migration·클러스터 접속·GPU 실행·제품 시험 재실행을 하지 않았다. [문서 검증 기록](../evidence/sol-development-handoff-2026-09-21.json)을 따른다. 아래 시험 수치는 기존 v0.93 증거다.

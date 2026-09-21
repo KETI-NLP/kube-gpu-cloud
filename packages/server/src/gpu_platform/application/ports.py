@@ -32,6 +32,7 @@ from gpu_platform.modules.reporting.ports import ReportRepository
 from gpu_platform.modules.serving.ports import (
     ServingGroupRepository,
     ServingMeteringRepository,
+    ServingObservationRepository,
     ServingRepository,
 )
 from gpu_platform.modules.workloads.ports import WorkloadRepository
@@ -55,6 +56,7 @@ class UnitOfWork(Protocol):
     serving: ServingRepository
     serving_groups: ServingGroupRepository
     serving_metering: ServingMeteringRepository
+    serving_observations: ServingObservationRepository
     operations: OperationsRepository
     accounting: AccountingRepository
     credit_corrections: CreditCorrectionsRepository

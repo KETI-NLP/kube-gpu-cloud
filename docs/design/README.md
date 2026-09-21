@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
-**현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [GPT-5.6-Sol High 상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계서는 제품 기준 `bae0e6a` / v0.93 / schema053의 전체 구조·현재 계약·코드 지도·P1/P2/P3 남은 구현·검증 절차를 정리한다. [새 세션 시작 프롬프트](../handoff/sol-development/07-start-prompts.md)로 바로 이어갈 수 있다.
+**현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
+
+v0.94: **[사용자 LWS 관측 source·내구 원문·head/ACK 연결](user-serving-observation-links.md)을 구현했다.** 기존 NRI observation outbox/receipt/head/archive와 group/rank scope를 연결했으며 정산·release/fence 권한은 추가하지 않았다. 다음은 P1-O3와 별도 실제 V1/V2 수용이다.
+
+아래는 이전 단계 기록이다.
 
 v0.85: **[사용자 LWS 추론 명세·API/CLI·원자 quota/Credit 예약·compiler·내부 그룹 준비](user-serving-contract.md)를 연결했다.** 현재 정책/권한 재검사, 미전송 중지/반환과 전송 불확실성의 Unknown 보존을 검증한다. 공개 start·사용자 gateway·실제 LWS/GPU 수용은 남으며 [현재 상태](status.md)를 따른다.
 

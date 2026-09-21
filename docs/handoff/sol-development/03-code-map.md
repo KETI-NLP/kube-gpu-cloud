@@ -104,6 +104,9 @@
 | [server/application/observations.py](../../../packages/server/src/gpu_platform/application/observations.py) | 중앙 관측 source/session/ingest | `ObservationService` |
 | [server/application/observation_review.py](../../../packages/server/src/gpu_platform/application/observation_review.py) | 관측 검토·currentness·권한 | `ObservationReviewService` |
 | [server/application/observation_archive.py](../../../packages/server/src/gpu_platform/application/observation_archive.py) | raw 보존/아카이브·정책 | `ObservationArchiveService` |
+| [server/adapters/postgres/serving_observations.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_observations.py) | user LWS rank와 보존 관측 원문/head의 불변 연결·현재성 | `ServingObservations` |
+| [server/application/serving_observations.py](../../../packages/server/src/gpu_platform/application/serving_observations.py) | 현재 admin/ACL·deployment CAS·source/group lock·감사/멱등성 | `ServingObservationService` |
+| [server/transport/serving_observations.py](../../../packages/server/src/gpu_platform/transport/serving_observations.py) | observation link 생성·조회·evidence export·철회 API | `register_serving_observations` |
 | [server/application/invocation_recovery.py](../../../packages/server/src/gpu_platform/application/invocation_recovery.py) | 독립 호출 종료 수용; user backend 호환 여부 별도 확인 | `view`, `InvocationRecoveryService` |
 | [server/application/recovery.py](../../../packages/server/src/gpu_platform/application/recovery.py) | DB restore/recovery mode 경계 | `RecoveryService` |
 

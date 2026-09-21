@@ -1016,6 +1016,45 @@ class Client:
             "GET", f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/metering"
         )
 
+    def create_serving_observation_link(self, deployment_id, values, revision, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/observation-links",
+            json=values,
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
+    def serving_observation_links(self, deployment_id, *, after=None, limit=50):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}/observation-links",
+            params={"limit": limit, **({"after": str(UUID(str(after)))} if after else {})},
+        )
+
+    def serving_observation_evidence(self, deployment_id, link_id):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}"
+            f"/observation-links/{UUID(str(link_id))}",
+        )
+
+    def revoke_serving_observation_link(self, deployment_id, link_id, revision, reason, key):
+        from uuid import UUID
+
+        return self.request(
+            "POST",
+            f"/api/v1/serving-deployments/{UUID(str(deployment_id))}"
+            f"/observation-links/{UUID(str(link_id))}:revoke",
+            json={"reason": reason},
+            headers={"If-Match": f'"{revision}"', "Idempotency-Key": key},
+        )
+
     def serving_meter_source(self, deployment_id, values, key):
         return self._serving_meter_write(deployment_id, "meter-sources", values, 0, key)
 
