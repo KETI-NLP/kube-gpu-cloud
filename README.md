@@ -2,6 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.97: **[DB-owner offline 운영 초기 구성](docs/design/operating-bootstrap.md)을 구현했다.** fixture token/UUID 없이 tenant·관리자/OIDC mapping·project/membership·전체 quota·기존 Credit 가격/지갑/기간/예산/초기 지급·user policy·agent route를 한 트랜잭션에서 준비한다. 완료 receipt/audit, 동일 입력 replay, 경합 직렬화, 부분 실패 rollback과 비밀 비출력을 새 임시 DB에서 검증했다. 실제 SSO credential 수명은 P2-A2, 설치/DB TLS는 P2-D1로 남는다. [현재 상태](docs/design/status.md)를 따른다.
+
+아래는 이전 단계 기록이다.
+
+v0.96: **[사용자 추론 실행 scope 내구 provisioning](docs/design/serving-scope-provisioning.md)을 구현했다.** 결정적 plan과 UID/spec/owner 기반 apply/reconcile/delete, 응답 유실·worker lease 복구, 제한 namespace와 분리 SA/RBAC를 연결했다. 합성 Kubernetes 수용이며 실제 cluster-scoped 권한은 아직 승인/검증하지 않았다.
+
+아래는 이전 단계 기록이다.
+
 v0.95: **[사용자 추론 engine profile 내구 registry](docs/design/serving-engine-profile-registry.md)를 구현했다.** 운영자 API/Python/CLI의 불변 generation, 현재 승인/lease와 private CA trust pin을 기존 backend·양 rank witness에 연결했다. profile 게시만으로 호출하지 않으며 갱신은 새 backend 승인이 필요하다. 철회/만료/CA drift·stale cache/private fallback을 차단하고 호출 중 교체 결과는 Withheld로 보존한다. 로컬 합성 수용이며 P1 실제 authority/GPU와 P2-R2는 남는다. [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

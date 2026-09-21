@@ -1,0 +1,121 @@
+{
+  "version": "0.97",
+  "date": "2026-09-21",
+  "base_commit": "f4c7ae7",
+  "scope": "P2-A1 database-owner offline operating bootstrap",
+  "validation_kind": "fresh temporary PostgreSQL and offline CLI",
+  "implementation": {
+    "schema": 57,
+    "authority": "database-owner-offline-v1",
+    "http_first_administrator_endpoint": false,
+    "atomic_graph": [
+      "tenant and external identity mappings",
+      "projects, teams, memberships and complete quota scopes",
+      "existing Credit rates, bindings, accounts, periods, budgets, grants, postings and enforcement",
+      "user workload policies and explicit agent routes",
+      "append-only completion receipt and audit"
+    ],
+    "accounting_paths_added": 0,
+    "raw_local_tokens_or_private_keys_created": 0,
+    "replay": "same bootstrap, tenant and canonical plan hash returns the durable completion receipt without new writes",
+    "conflict": "changed input or an existing tenant without the exact receipt is never overwritten or adopted"
+  },
+  "tests": {
+    "new_bootstrap_cases": 13,
+    "unique_related_passed": 275,
+    "related_elapsed_seconds": "274-selection 511.04; final current-source bootstrap 13-selection 28.86",
+    "warnings": 2,
+    "total_collected_only": 3834,
+    "full_suite_executed": false,
+    "junit": [
+      ".local/operating-bootstrap-v097-related.xml",
+      ".local/operating-bootstrap-v097-final.xml"
+    ],
+    "selected_files": [
+      "tests/test_operating_bootstrap.py",
+      "tests/test_oidc_identity.py",
+      "tests/test_credits.py",
+      "tests/test_credit_management.py",
+      "tests/test_credit_execution.py",
+      "tests/test_credit_corrections.py",
+      "tests/test_user_workloads.py",
+      "tests/test_user_reservations.py",
+      "tests/test_agent_routes.py",
+      "tests/test_agent_transport.py",
+      "tests/test_upgrade.py"
+    ],
+    "coverage_notes": [
+      "empty database complete graph and durable receipt",
+      "same-input replay and changed-input conflict",
+      "concurrent apply serialization with one grant posting and audit",
+      "five injected failure points roll back all rows and allow a clean retry",
+      "existing tenant refusal and distinct tenant identity isolation",
+      "expired runtime route rollback",
+      "append-only receipt",
+      "private regular input files and CLI DSN/token-hash/error redaction"
+    ],
+    "excluded_failed_setup_run": {
+      "result": "1 non-DB case passed, 1 case failed before DB use, 10 DB-dependent setup errors",
+      "cause": "sandbox denied startup of the fresh PostgreSQL Unix socket; the one failure was an independently corrected UUID JSON serialization error in the new test fixture",
+      "disposition": "not counted; the approved /tmp fixture rerun passed"
+    }
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 605,
+    "mypy_product_files": 376,
+    "compileall": "passed",
+    "openapi": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..056",
+    "new_sql": "057_operating_bootstrap.sql",
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "host_changes": 0,
+    "new_persistent_databases": 0,
+    "temporary_postgresql_root": "/tmp/gputest-*",
+    "identity_provider_contact": 0
+  },
+  "limits": [
+    "No real issuer, audience, access/refresh credential, JWKS outage or logout lifecycle was accepted; that is P2-A2",
+    "No production DB TLS, backup, migration principal or API/worker process deployment was accepted; that is P2-D1",
+    "Registered routes are configuration, not live cluster readiness or allocation/fence/release authority",
+    "No Unknown quota, Credit hold or invocation slot is released by bootstrap",
+    "The complete test suite was not executed"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v097",
+    "count": 7,
+    "matched_source_data_files": 444,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "e8091b241fdcc98f056df76eb8e768d1bef3a7a7c2658e6a76062cec86eb7d9f",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "da52ea0c6d6f5166da6b03263d6100012b7d92d970fadac9301733bb6740fe1c",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "P2-A2 provider-independent CLI credential lifecycle, then P2-D1 install and operator journey; live P1 authority remains externally blocked",
+  "changed_source_sha256": {
+    "packages/server/pyproject.toml": "dbb77ab16050ce39750ed4dac388e86523b90d2e24c5d7e483e064a749d21d65",
+    "packages/server/src/gpu_platform/adapters/postgres/migrations/057_operating_bootstrap.sql": "cf7e8ff29433a5e3dba8be64a3c4f76956f1c861cc4b245cc1d3eebc54af1ac4",
+    "packages/server/src/gpu_platform/adapters/postgres/operating_bootstrap.py": "fc661c8a2c8a8288495f5f5a393bead47bb320eb4270dd460a0d52d42f57fb11",
+    "packages/server/src/gpu_platform/entrypoints/operating_bootstrap.py": "99e59f4ffde5cda7000cf6b0ba84bef93e10a57b559574cbc6a6d5bf609739d7",
+    "tests/test_operating_bootstrap.py": "e118ab3c3b4f5a2088ae8cb1858e209ca761f2aa17a3e61abfb6f5859f83b247",
+    "docs/design/operating-bootstrap.md": "5b22ce556b8c29bd1149ddaa4c19fbc1f6c38d2b1b00cf500141edb73718d303"
+  }
+}

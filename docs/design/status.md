@@ -1,3 +1,40 @@
+# v0.97 현재 상태 — DB-owner 운영 초기 구성
+
+2026-09-21 KST, 기반 `f4c7ae7`, branch main, schema057. [설계·운영 계약](operating-bootstrap.md) →
+[검증 JSON](../evidence/operating-bootstrap-2026-09-21.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-A1의 독립적인 로컬 구현을 완료했다.** 로컬 ALICE/BOB fixture와 분리한 DB-owner offline
+`gpu-platform-bootstrap plan|apply`가 배포별 UUID를 가진 tenant/admin/OIDC mapping, project/team/membership,
+pool/physical과 정확한 quota, 기존 Credit 가격·binding·wallet/UTC period·예산·초기 grant/posting·영구
+enforcement, revision1 user policy와 명시 agent route를 한 PostgreSQL 트랜잭션에서 준비한다. 최초 admin을
+만드는 HTTP 경로는 추가하지 않았다. principal local token/private key를 만들거나 출력하지 않으며 agent
+credential 원문도 받지 않는다.
+
+schema057의 append-only 완료 receipt는 canonical plan hash와 actor/요약을 보존한다. bootstrap/tenant advisory
+transaction lock으로 경합을 직렬화하고, 같은 input은 기존 완료 시각을 반환하며 다른 input이나 receipt 없는
+기존 tenant는 overwrite/adopt하지 않는다. 다섯 중간 지점의 실패는 tenant부터 Credit posting/audit까지 모두
+rollback하며 같은 입력으로 재시작한다. 가격·wallet·기간·grant/posting·budget·enforcement는 기존
+`Credits`/`CreditManagement`/`CreditExecution`, 정책은 기존 `UserWorkloads`를 재사용해 중복 회계기를 만들지 않았다.
+
+관련 고유 **275개 시험 통과**(신규13개). 최종 신규13개는 빈 DB, replay, 동시 적용, 기존 tenant/변경
+plan 거부, 두 tenant 격리, 다섯 단계 rollback 후 재시작, expired route rollback, receipt 불변, 설정 issuer
+일치와 private file/symlink·DSN/token-hash 비출력을 포함한다. OIDC·Credit·정책·agent·upgrade 274개 묶음 뒤
+최종 소스의 신규13개를 재실행했으며 겹치는12개는 중복 합산하지 않았다. 전체 **3,834개는 수집만** 했다.
+Ruff/format605파일, mypy376제품 소스, compileall/OpenAPI/268요구/원본11hash와 7wheel/444source-data를
+확인했다. 시험은 새 `/tmp` PostgreSQL이며 기존35DB 시작/migrate0, 실제 cluster/GPU/host 변경0이다.
+SQL001..056, `uv.lock`, 동결45자료, 원본11hash를 보존한다.
+
+**운영 설치 수용은 아직 아니다.** 실제 issuer/audience/credential 획득·refresh/logout과 사용자 context는
+P2-A2, DB TLS/backup/migration 주체/API-worker 배치는 P2-D1이다. 등록 agent route와 합성 정책은 실제
+cluster readiness나 allocation/fence/release 권한이 아니다. P1의 실제 authority·독립 fence/release와
+V1/V2도 열려 있으며 API404/관측 누락이나 timeout으로 Unknown quota/Credit/호출 slot을 해제하지 않는다.
+다음 독립 티켓은 **P2-A2 provider-independent CLI credential lifecycle**이고 이후 P2-D1 설치 여정으로 간다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.96 현재 상태 — 사용자 추론 실행 범위 내구 provisioning
 
 2026-09-21 KST, 기반 `599a62e`, branch main, schema056. [설계·상태/복구 계약](serving-scope-provisioning.md) → [검증 JSON](../evidence/serving-scope-provisioning-2026-09-21.json) → [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.

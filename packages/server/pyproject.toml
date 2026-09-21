@@ -12,6 +12,7 @@ dependencies = ["gpu-platform-contracts", "httpx>=0.28,<1", "gpu-platform-eviden
 gpu-platform-server = "gpu_platform.entrypoints.main:main"
 gpu-platform-catalog = "gpu_platform.entrypoints.serving_catalog:main"
 gpu-platform-identity = "gpu_platform.entrypoints.identity:main"
+gpu-platform-bootstrap = "gpu_platform.entrypoints.operating_bootstrap:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform"]

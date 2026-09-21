@@ -1,7 +1,7 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema056·공개 API와
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
 ## 1. 실행 순서와 완료 판정
@@ -15,7 +15,7 @@
 | P1-V2 GPU 사용자 추론 | 미실행 | V1·GPU/엔진/현재 건강 | 양 rank 모델 결과·시간·장애·독립 반환·Credit 실측 |
 | P2-R1 engine registry | 로컬 완료(v0.95) | 현재 placement/backend 구조 | schema055 불변 등록·현재 승인/세대 pin·철회/API·CLI·경합 시험 |
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
-| P2-A1 초기 구성·사용자 등록 | 미완료 | 현재 identity·quota·Credit | local fixture 없이 tenant/admin/정책·지갑·사용자 준비 |
+| P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 미완료 | OIDC core·provider 독립 port | 안전한 credential 획득/갱신·logout·오류·실제 CLI 여정 |
 | P2-D1 설치/운영 프로세스 | 미완료 | R2/A1와 실제 DB/TLS | 문서만으로 새 환경 설치·설정 검증·재시작 |
 | P3-D0 지원 규모/시간 결정 | 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
@@ -283,6 +283,14 @@ OIDC core의 RS256/access-token typ/issuer/audience/JWKS 제한을 공급자 편
 계정 disable/membership 철회가 replay에도 적용, 위조 IdP admin claim 무시,
 만료/refresh 실패·JWKS outage·credential file 권한·동시 사용자 context 분리·비밀 로그 유출0.
 실제 SSO issuer/audience가 없으면 해당 live gate만 미확인으로 남기고 나머지 개발은 진행한다.
+
+**v0.97 A1 결과:** [운영 초기 구성 계약](../../design/operating-bootstrap.md)에서 DB-owner offline
+`gpu-platform-bootstrap plan|apply`를 구현했다. schema057 완료 receipt와 단일 audit를 기존 tenant/identity/quota,
+Credit 가격·계정·기간·예산·grant/posting·enforcement, user policy, agent route와 같은 트랜잭션에서 만든다.
+같은 입력은 기존 receipt를 반환하고 기존 tenant/변경 입력은 거부한다. 로컬 fixture seed를 재사용하지 않으며
+principal local token·private key를 만들거나 출력하지 않는다. 새 `/tmp` PostgreSQL의 경합/재실행/두 tenant/
+다섯 단계 rollback 후 재시작과 CLI 비밀 비출력을 검증했다. 실제 IdP credential 획득·refresh/logout은 A2,
+운영 DB TLS/migration/process 배치는 D1이며 실제 agent/cluster readiness나 allocation authority 수용은 아니다.
 
 ## 9. P2-D1 — 설치 가능한 배포 구성
 
