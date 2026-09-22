@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import math
 import os
 import re
 import ssl
@@ -14,6 +13,7 @@ from pathlib import Path
 from typing import Protocol
 
 from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.strict_json import decode_json
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -27,36 +27,8 @@ class KubernetesError(Exception):
         super().__init__(f"Kubernetes API status {status}")
 
 
-def _unique_json_pairs(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ProtocolError("Kubernetes JSON response has duplicate field")
-        result[key] = value
-    return result
-
-
-def _nonfinite_json_number(_value):
-    raise ProtocolError("Kubernetes JSON response has non-finite number")
-
-
-def _finite_json_float(value):
-    number = float(value)
-    if not math.isfinite(number):
-        raise ProtocolError("Kubernetes JSON response has non-finite number")
-    return number
-
-
 def _decode_json_response(data):
-    try:
-        return json.loads(
-            data.decode("utf-8"),
-            object_pairs_hook=_unique_json_pairs,
-            parse_constant=_nonfinite_json_number,
-            parse_float=_finite_json_float,
-        )
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise ProtocolError("Kubernetes JSON response invalid") from error
+    return decode_json(data, "Kubernetes JSON response")
 
 
 def read_private_token(path):

@@ -1,6 +1,5 @@
 """Bounded local CRI reads and authenticated Kubernetes identity snapshots."""
 
-import json
 import os
 import re
 import selectors
@@ -14,6 +13,7 @@ from gpu_platform_evidence.node_observation import derive, require, scope, sha
 
 from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import KubernetesError, KubernetesHTTPS
+from gpu_platform_agent.strict_json import decode_json
 
 LABELS = "io.kubernetes.pod.uid io.kubernetes.pod.name io.kubernetes.pod.namespace io.kubernetes.container.name".split()
 
@@ -72,7 +72,9 @@ class CrictlReader:
     def version(self):
         lines = self.run([*self.args, "version"]).decode().splitlines()
         require(len(lines) == 4)
-        raw = dict(line.split(":", 1) for line in lines)
+        fields = [line.split(":", 1) for line in lines]
+        require(all(len(field) == 2 for field in fields))
+        raw = dict(fields)
         require(set(raw) == {"Version", "RuntimeName", "RuntimeVersion", "RuntimeApiVersion"})
         raw = {key: value.strip() for key, value in raw.items()}
         return {
@@ -82,7 +84,7 @@ class CrictlReader:
         }
 
     def containers(self, binding):
-        raw = json.loads(
+        raw = decode_json(
             self.run(
                 [
                     *self.args,
@@ -93,7 +95,8 @@ class CrictlReader:
                     "--label",
                     "io.kubernetes.pod.uid=" + binding["pod_uid"],
                 ]
-            )
+            ),
+            "CRI containers JSON",
         )
         items = raw.get("containers", [])
         require(type(items) is list and len(items) <= 16)
@@ -108,9 +111,10 @@ class CrictlReader:
 
     def status(self, container_id):
         sha(container_id)
-        raw = json.loads(self.run([*self.args, "inspect", "--quiet", "-o", "json", container_id]))[
-            "status"
-        ]
+        raw = decode_json(
+            self.run([*self.args, "inspect", "--quiet", "-o", "json", container_id]),
+            "CRI status JSON",
+        )["status"]
         return {
             k: raw[k] for k in ("id", "metadata", "state", "createdAt", "startedAt", "finishedAt")
         } | {"labels": {k: raw["labels"][k] for k in LABELS}}

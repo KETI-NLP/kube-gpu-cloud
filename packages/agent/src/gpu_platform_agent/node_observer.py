@@ -12,6 +12,7 @@ from gpu_platform_evidence import node_observation as runtime_contract
 from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.node_journal import MAX_SPOOL, NodeJournal, private_read, write_new
 from gpu_platform_agent.node_runtime import CrictlReader, NodeConfig, NodeIdentity, collect
+from gpu_platform_agent.strict_json import decode_json
 
 
 def main(argv=None):
@@ -49,7 +50,7 @@ def main(argv=None):
             write_new(args.key_file, private.encode() + b"\n")
             print(json.dumps({"public_key": public}))
             return
-        binding = json.loads(private_read(args.binding, 16384))
+        binding = decode_json(private_read(args.binding, 16384), "Node binding JSON")
         contract: ModuleType = runtime_contract
         if args.profile == "device":
             from gpu_platform_evidence import device_observation
@@ -60,7 +61,7 @@ def main(argv=None):
 
             contract = checkpoint_observation
         if args.command == "verify":
-            bundle = json.loads(private_read(args.bundle, MAX_SPOOL + 1048576))
+            bundle = decode_json(private_read(args.bundle, MAX_SPOOL + 1048576), "Node bundle JSON")
             result = contract.verify_bundle(
                 bundle, binding, args.trusted_public_key, expected_head=args.expected_head
             )
@@ -70,7 +71,9 @@ def main(argv=None):
                 args.directory, binding, private, create=args.command == "init", contract=contract
             ) as journal:
                 if args.command == "collect":
-                    config = NodeConfig(json.loads(private_read(args.config, 16384)))
+                    config = NodeConfig(
+                        decode_json(private_read(args.config, 16384), "Node config JSON")
+                    )
                     identity = NodeIdentity.connect(config)
                     runtime = CrictlReader(args.crictl, args.endpoint)
                     if args.profile in {"device", "checkpoint"}:

@@ -6,6 +6,7 @@ import sys
 from uuid import uuid4
 
 import pytest
+from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import KubernetesError
 from gpu_platform_agent.node_journal import NodeJournal, private_read, write_new
 from gpu_platform_agent.node_observer import main
@@ -412,6 +413,140 @@ def test_crictl_allowlist_and_secret_projection(observation):
     with pytest.raises(ValueError):
         runtime.status("--remove")
     assert len(calls) == before
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b'{"containers":[],"containers":[{}]}',
+        b'{"containers":[{"labels":{"pod":"first","pod":"second"}}]}',
+        b'{"containers":[{"metadata":{"attempt":NaN}}]}',
+        b'{"containers":[{"metadata":{"attempt":1e999}}]}',
+        b'{"containers":\xff}',
+        b'{"containers":',
+    ],
+)
+def test_ambiguous_cri_containers_fail_closed_before_observation(observation, payload):
+    binding, raw = observation
+
+    def run(args):
+        if args[-1] == "version":
+            return b"Version: 0.1\nRuntimeName: containerd\nRuntimeVersion: v2\nRuntimeApiVersion: v1\n"
+        return payload
+
+    runtime = CrictlReader("/usr/bin/crictl", "unix:///run/containerd/containerd.sock", run=run)
+    sample = collect(
+        binding, Identity(raw), runtime, boot=lambda: binding["boot_id"], clock=lambda: NOW
+    )
+    assert sample[2] == failed("SourceInvalid")
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b'{"status":{"id":"first","id":"second"}}',
+        b'{"status":{"startedAt":-Infinity}}',
+        b'{"status":{"metadata":{"attempt":1e999}}}',
+        b'{"status":\xff}',
+    ],
+)
+def test_ambiguous_cri_status_rejected(payload):
+    runtime = CrictlReader(
+        "/usr/bin/crictl", "unix:///run/containerd/containerd.sock", run=lambda _args: payload
+    )
+    with pytest.raises(ProtocolError):
+        runtime.status("a" * 64)
+
+
+def test_duplicate_cri_version_field_rejected():
+    runtime = CrictlReader(
+        "/usr/bin/crictl",
+        "unix:///run/containerd/containerd.sock",
+        run=lambda _args: (
+            b"Version: 0.1\nRuntimeName: first\nRuntimeName: second\nRuntimeApiVersion: v1\n"
+        ),
+    )
+    with pytest.raises(ValueError):
+        runtime.version()
+
+
+@pytest.mark.parametrize(
+    "field,payload",
+    [
+        ("binding", b'{"source_id":"first","source_id":"second"}'),
+        ("binding", b'{"source_id":NaN}'),
+        ("binding", b'{"source_id":1e999}'),
+        ("binding", b'{"source_id":\xff}'),
+    ],
+)
+def test_ambiguous_local_binding_fails_before_journal(tmp_path, field, payload):
+    source = tmp_path / field
+    write_new(source, payload)
+    with pytest.raises(SystemExit) as error:
+        main(
+            [
+                "init",
+                "--directory",
+                str(tmp_path / "journal"),
+                "--binding",
+                str(source),
+                "--key-file",
+                str(tmp_path / "absent-key"),
+            ]
+        )
+    assert error.value.code == 2
+    assert not (tmp_path / "journal").exists()
+
+
+def test_ambiguous_local_config_and_bundle_do_not_advance_journal(tmp_path, observation):
+    binding, _raw = observation
+    key, public = generate()
+    binding_path, key_path = tmp_path / "binding", tmp_path / "key"
+    write_new(binding_path, canonical(binding))
+    write_new(key_path, key.encode())
+    base = [
+        "--directory",
+        str(tmp_path / "journal"),
+        "--binding",
+        str(binding_path),
+        "--key-file",
+        str(key_path),
+    ]
+    main(["init", *base])
+    config, bundle = tmp_path / "config", tmp_path / "bundle"
+    write_new(config, b'{"server":"https://first","server":"https://second"}')
+    write_new(bundle, b'{"records":[],"records":[{}]}')
+    with pytest.raises(SystemExit) as collect_error:
+        main(
+            [
+                "collect",
+                *base,
+                "--config",
+                str(config),
+                "--crictl",
+                "/usr/bin/crictl",
+                "--endpoint",
+                "unix:///run/containerd/containerd.sock",
+            ]
+        )
+    assert collect_error.value.code == 2
+    with pytest.raises(SystemExit) as verify_error:
+        main(
+            [
+                "verify",
+                "--binding",
+                str(binding_path),
+                "--bundle",
+                str(bundle),
+                "--trusted-public-key",
+                public,
+                "--expected-head",
+                "0" * 64,
+            ]
+        )
+    assert verify_error.value.code == 2
+    with NodeJournal(tmp_path / "journal", binding, key) as journal:
+        assert journal.bundle()["records"] == []
 
 
 @pytest.mark.parametrize(

@@ -1,3 +1,26 @@
+# v0.151 현재 상태 — node/CRI 관측 JSON 경계와 새 S1 이미지 재스캔
+
+2026-09-22 KST, 기반 `d6ea544`, branch main, schema057. [입력 경계·재스캔](nri-s1-observer-json-boundary.md) →
+[검증 JSON](../evidence/nri-s1-observer-json-boundary-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+node observer의 CRI `ps`/`inspect`, binding/config/bundle JSON 중복 키·비유한 숫자·
+깨진 입력을 거부하도록 Kubernetes와 공유 파서를 적용했다. 모호한 CRI 원문은
+`SourceInvalid`로 처리되며 합성 증거에 물리 반환 권한을 부여하지 않는다.
+변경된 소스를 무네트워크 amd64 로컬 이미지 `sha256:e994264b1a686ba9913e477f49a57dc5e3c09bbc1efc92d15e9a7877ab41feb5`에
+반영했다. Syft 일반 파일/hardlink 해시 6,110개와 Grype 같은 DB 275 match row/
+132 ID(Critical10/High63)를 대조했고 Critical/High 34개 검토 내용도 재생했다.
+관련 회귀 281건 통과(경고 2), 전체 4,363건은 수집만 했다. 대표 다섯 CVE는
+Debian Bookworm 취약 상태/동일 배포판 수정판 부재를 확인했지만 위험 수용은 아니다.
+first-party license 정책, 나머지 CVE 수정·실제 도달성, registry/target/권한/host
+영향은 미해결이다. 기존 보존 DB·실제 cluster/host NRI·중앙 회계 변경 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 잔여 CVE 입력·수정판과
+license 소유자 결정, 별도 승인된 registry/target 검증이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.150 현재 상태 — JSON 경계 포함 S1 이미지 오프라인 재빌드·재스캔
 
 2026-09-22 KST, 기반 `38a3b55`, branch main, schema057. [재빌드·스캔 기록](nri-s1-json-offline-rescan.md) →
