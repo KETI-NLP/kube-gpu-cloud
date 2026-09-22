@@ -1,3 +1,25 @@
+# v0.149 현재 상태 — S1 고정 이미지 archive 입력 표면 대조
+
+2026-09-22 KST, 기반 `d87bdcf`, branch main, schema057. [archive 표면·한계](nri-s1-archive-input-surface.md) →
+[검증 JSON](../evidence/nri-s1-archive-input-surface-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+v0.145 고정 로컬 이미지의 agent/evidence 두 first-party 패키지 소스 82개를 private 최종
+인벤토리 해시에 대조하고,
+canary/identity import 모듈 15개에서 archive·프로세스 실행의 직접 참조가 없음을 확인했다.
+검사한 패키지의 `node_runtime.py`에는 범위 밖 `subprocess` import가 있으며 이미지에는
+gzip/perl/tar와 Python tarfile이 남아 있다. Perl Archive::Tar/Unzip 파일은 인벤토리에
+없지만 패키지 CVE를 면제하지 않는다. archive 6건은 pending이고 Python 3.12 백포트 PR은
+조회 시 open이다. 관련 회귀 154건 통과(경고 2), 전체 4,346건은 수집만 했다.
+이 probe는 v0.148 JSON 변경 전 이미지의 import/static 범위로, 동적/native 비도달성이나
+새 이미지 배포 승인이 아니다. 기존 보존 DB·cluster/host NRI·중앙 회계 변경 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 현재 코드 이미지의 오프라인
+재빌드·독립 재스캔과 잔여 입력/수정·license 결정이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.148 현재 상태 — S1 Kubernetes 신원 응답 JSON 모호성 거부
 
 2026-09-22 KST, 기반 `d26520e`, branch main, schema057. [입력 경계·공급자 검토](nri-s1-kubernetes-json-input-boundary.md) →

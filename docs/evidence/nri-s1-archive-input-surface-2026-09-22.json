@@ -1,0 +1,59 @@
+{
+  "schema": "nri-s1-archive-input-surface-v1",
+  "date": "2026-09-22",
+  "base_commit": "d87bdcf",
+  "scope": "Pinned local-image first-party source hash and import-closure lexical archive audit; no crafted archive execution or CVE clearance",
+  "inputs": {
+    "image_tag": "gpu-platform-nri-s1:local-v0145-outbox",
+    "image_id": "sha256:be21e41cddab5d8e031d42c9975fad44f6d7920c687d1a951ed786226a1ef2ba",
+    "repo_digests": [],
+    "inventory_path_private": "/tmp/gpu-s1-outbox-scan-nXboDM8M/inventory.json",
+    "inventory_sha256": "b7d3aba91177e72858bdebeaf09556c4c3b633cfca8228ecc8abf925b448a4c1",
+    "probe": "scripts/probe_nri_s1_archive_surface.py"
+  },
+  "isolated_image_probe": {
+    "network": "none",
+    "user": "10001:10001",
+    "read_only_rootfs": true,
+    "capabilities_dropped": "ALL",
+    "no_new_privileges": true,
+    "host_mounts": ["read-only probe script"],
+    "inventory_input": "stdin",
+    "credentials_nri_socket_or_preserved_db_mounted": false,
+    "scanned_first_party_packages": ["gpu_platform_agent", "gpu_platform_evidence"],
+    "first_party_source_files_hashed": 82,
+    "first_party_modules_in_import_closure": 15,
+    "active_direct_archive_or_process_references": [],
+    "inactive_direct_archive_or_process_references": [
+      {"source": "usr/local/lib/python3.12/site-packages/gpu_platform_agent/node_runtime.py", "line": 8, "kind": "import", "name": "subprocess"}
+    ],
+    "installed_archive_command_tools": {"gzip": true, "perl": true, "tar": true},
+    "installed_archive_modules": {"python_tarfile": true, "perl_archive_tar": false, "perl_io_uncompress_unzip": false},
+    "dynamic_or_native_reachability": "unproven",
+    "archive_cve_acceptance": false,
+    "install_authorized": false
+  },
+  "current_source_direct_reference_test": "Only gpu_platform_agent/node_runtime.py imports subprocess in agent/evidence source trees; not an image rebuild",
+  "vendor_review_at_utc": "2026-09-22T10:11:42Z",
+  "archive_ids": ["CVE-2026-41992", "CVE-2026-42496", "CVE-2026-42497", "CVE-2026-48959", "CVE-2026-82049", "CVE-2026-9538"],
+  "debian_bookworm_pending_ids": ["CVE-2026-41992", "CVE-2026-42496", "CVE-2026-42497", "CVE-2026-48959", "CVE-2026-9538"],
+  "cpython_3_12_backport_pr": "https://github.com/python/cpython/pull/157454",
+  "cpython_3_12_backport_pr_state": "open at review time",
+  "risk_waivers": 0,
+  "same_release_fixed_candidate_verified": false,
+  "tests": {
+    "related_passed": 154,
+    "related_warnings": 2,
+    "total_collected_only": 4346,
+    "full_suite_executed": false,
+    "first_container_attempt": "Image default canary ENTRYPOINT consumed probe arguments; reran with Python ENTRYPOINT",
+    "first_sandbox_test_attempt": "124 passed, 30 socketpair setup errors; same local suite rerun in permitted host scope passed"
+  },
+  "image_contains_v0148_json_change": false,
+  "cluster_host_nri_or_existing_db_mutations": 0,
+  "central_accounting_changed": false,
+  "s1_state": "NotReadyForApproval",
+  "p1_o3_v1_v2_accepted": false,
+  "next_development": "Rebuild current v0.148+ source into an offline pinned S1 image and independently rescan; continue actual input/fix review and first-party license policy",
+  "next_tests": "Independent full-file SBOM and Grype scan of rebuilt image, then separately approved registry pull digest/target architecture/PSA/RBAC/host impact and S1 canary"
+}

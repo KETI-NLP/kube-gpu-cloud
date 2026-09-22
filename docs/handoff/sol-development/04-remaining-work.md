@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.149: [S1 archive 입력 표면](../../design/nri-s1-archive-input-surface.md)은
+고정 로컬 이미지의 agent/evidence 두 first-party 패키지 82 소스 hash와
+canary/identity 15 import 모듈을 대조했다.
+직접 archive/프로세스 참조는 import 범위에 없지만 gzip/perl/tar·Python tarfile은 설치돼
+있고 동적/native 도달성은 미증명이다. 관련 회귀 154건 통과, 전체 4,346건은 수집만 했다.
+archive CVE 6건은 pending/waiver 0이며 v0.148 JSON 변경은 이 이미지에 아직 없다.
+다음은 현재 코드 이미지의 오프라인 재빌드·독립 재스캔, 잔여 실제 입력/같은 배포판
+수정·first-party license 결정이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.148: [S1 Kubernetes JSON 신원 경계](../../design/nri-s1-kubernetes-json-input-boundary.md)는
 공유 HTTPS 응답의 중복 키·비유한 숫자·깨진 JSON/UTF-8을 거부하고 합성 중복 UID가 outbox
 생성 전에 중단됨을 시험했다. 관련 회귀 80건 통과, 전체 4,342건은 수집만 했다.
