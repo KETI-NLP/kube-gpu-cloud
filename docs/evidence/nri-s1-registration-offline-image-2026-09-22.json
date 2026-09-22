@@ -1,0 +1,82 @@
+{
+  "schema": "nri-s1-registration-offline-image-v1",
+  "date": "2026-09-22",
+  "source_commit": "617e08e",
+  "scope": "Current S1 outbox registration source in offline local amd64 image and fixed independent same-DB rescan; no deployment acceptance",
+  "build": {
+    "context_private": "/tmp/gpu-nri-s1-context-js6qtr33",
+    "context_files_digest": "9a986ab3c2ab01d0a2ac1929094a86fbe158dead4a819a2bf4beacbe563813a5",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheelhouse_verified": true,
+    "pcre2_patch_verified": true,
+    "network": "none",
+    "pull": false,
+    "architecture": "amd64",
+    "image_tag": "gpu-platform-nri-s1:local-v0157-registration-json",
+    "image_id": "sha256:ec3ff1f3b9b8314fde88aec575116f05f45299afecfc8d1056dba0406e214909",
+    "repo_digests": [],
+    "user": "10001:10001",
+    "docker_save_path_private": "/tmp/gpu-s1-v0157-scan-MzsmcT/image.tar",
+    "docker_save_sha256": "50c368907a15de75c08dd936db1cd7238c93c302db61cf99d9fd32b2af5e93c7",
+    "docker_save_bytes": 195968000,
+    "dpkg_packages": 105,
+    "python_packages": 15,
+    "final_entries": 7793,
+    "final_regular_and_hardlink": 6110,
+    "agent_source_sha256_matches_repository": {
+      "observation_outbox.py": "91afe90334459c04bfe50fd4e53b03479cf20d415b4400197ed5b66517c349e0",
+      "strict_json.py": "8af930a6e4b52b3bc2d7b05fee05f0e6add6045dd168ced6760167e4dc6c0873"
+    },
+    "common_source_client_in_image": false
+  },
+  "independent_scan": {
+    "syft_version": "1.52.0",
+    "syft_image_ref_digest": "sha256:8b1c0cdeaa859b4553a1f499ef30f5173f5b4deb0f6e7ce5849632c7ac4b9c1b",
+    "grype_version": "0.119.0",
+    "grype_image_ref_digest": "sha256:06b263f0348d53c5fca19b0e64798247b6e92eed30f642c7cf0680dfdf9d1f44",
+    "scanner_network": "none",
+    "scanner_signatures_verified": false,
+    "db_schema": "v6.1.9",
+    "db_path_private": "/tmp/gpu-s1-grype-6Sxnwg/6/vulnerability.db",
+    "db_sha256": "0cec2b963a4c348c5a3bb7cc0b5181113b25d85cdb79eb29f1fe4c9f4cec41f2",
+    "inventory_path_private": "/tmp/gpu-s1-v0157-scan-MzsmcT/inventory.json",
+    "inventory_sha256": "ebf598230195f2d9b340be5f584341a3e6fe6ca3423ac7dc3e19e2c2a928a38d",
+    "local_packages_path_private": "/tmp/gpu-s1-v0157-scan-MzsmcT/packages.json",
+    "local_packages_sha256": "0d02087b8070e62e3e0b34f273d450a22ec544881fa031802a40990da1299f23",
+    "sbom_path_private": "/tmp/gpu-s1-v0157-scan-MzsmcT/sbom.pinned.json",
+    "sbom_sha256": "e1c8e2034e84d7e182398f377d54e83fdf326c10f43b10abc8cbc4a122ef79f1",
+    "matched_file_hashes": 6110,
+    "python_license_rows": 11,
+    "report_path_private": "/tmp/gpu-s1-v0157-scan-MzsmcT/report.pinned.json",
+    "report_sha256": "c3053614e93771280d257ef539ef2e4678ff6cfb2471d41f20657d3a0fc36527",
+    "match_rows": 275,
+    "unique_vulnerability_ids": 132,
+    "critical_rows": 10,
+    "high_rows": 63,
+    "matches_exactly_equal_to_v0154_report": true,
+    "vulnerability_acceptance": false
+  },
+  "isolated_image_probe": {
+    "nonroot_network_none_readonly_rootfs": true,
+    "duplicate_registration_rejected": true,
+    "actual_allocation_or_fence_verified": false
+  },
+  "intermediate_attempts_excluded_from_final_evidence": [
+    "First Docker build used default Dockerfile name and failed before image creation; corrected by explicitly selecting the locked Containerfile",
+    "Syft emitted a read-only cache warning but exited 0; the private output was separately hash- and content-verified"
+  ],
+  "tests": {
+    "image_scanner_regression_passed": 64,
+    "image_scanner_regression_warnings": 2,
+    "previous_source_outbox_related_passed": 160,
+    "total_collected_only": 4402,
+    "full_suite_executed_this_revision": false,
+    "fresh_tmp_postgres_only": true
+  },
+  "cluster_host_nri_or_existing_db_mutations": 0,
+  "central_accounting_changed": false,
+  "s1_state": "NotReadyForApproval",
+  "p1_o3_v1_v2_accepted": false,
+  "next_development": "Fix approved registry/target/retention, first-party license and Critical/High risk decisions; review exact PSA/RBAC/host socket/journal/other workload impact, then independent allocation/fence source",
+  "next_tests": "Scoped server admission and S1 CPU canary only after target authorization, followed by actual GPU inference/full physical release and central ledger/Credit settlement"
+}

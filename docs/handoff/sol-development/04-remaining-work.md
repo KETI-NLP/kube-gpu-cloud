@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.157: [S1 registration 경계 포함 로컬 이미지·재스캔](../../design/nri-s1-registration-offline-image.md)은
+현재 agent 소스 hash와 독립 Syft 일반 파일/hardlink 6,110개를 대조했다.
+같은 Grype DB의 275 match row/132 ID(Critical10/High63)는 v0.154와 같고
+`RepoDigests=[]`다. 비루트 격리 이미지 중복 registration 거부와 관련 64건
+통과, 전체 4,402건은 수집만 했다. first-party license·취약점 수용·registry/
+target·PSA/RBAC/host 영향과 독립 allocation/fence·GPU 반환·중앙 정산은 남았다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다. 다음은 허용 범위가
+지정된 pilot 대상에서 위 영향을 대조하고 별도 S1 canary와 O3/V1/V2를 수용한다.
+
 2026-09-22 v0.156: [S1 outbox CLI registration 경계](../../design/nri-s1-outbox-registration-boundary.md)는
 원격 head/ACK 전에 source 신원 파일의 owner-only/단일 regular/크기/엄격 JSON을
 확인한다. 중복·비유한·초과·링크/FIFO/권한 위반은 outbox 생성 전에 거부한다.
