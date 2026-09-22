@@ -1,0 +1,48 @@
+{
+  "version": "0.153",
+  "date": "2026-09-22",
+  "base_commit": "883db8d",
+  "scope": "S1 retained SQLite rows and shared observation source HTTP JSON boundary",
+  "implementation": {
+    "retained_batch_raw_envelope_receipt_and_archive_witness_strict": true,
+    "source_client_response_limit_bytes": 131072,
+    "duplicate_fields_nonfinite_numbers_invalid_utf8_and_oversize_rejected": true,
+    "post_commit_ambiguous_response_ack_without_lookup": false,
+    "receipt_lookup_before_retry_preserved": true,
+    "new_sql_migrations": 0,
+    "central_usage_release_ledger_credit_changed": false,
+    "actual_cluster_host_or_preserved_db_mutations": 0
+  },
+  "tests": {
+    "new_cases": 19,
+    "selected_run_one": "outbox + source client + archive outbox: 61 passed, 2 warnings, 75.67 seconds",
+    "selected_run_two": "observation ingest + contract + review + bindings + NRI canary + archive: 125 passed, 2 warnings, 226.68 seconds",
+    "selected_runs_total_passed": 186,
+    "selected_runs_total_failed": 0,
+    "total_collected_only": 4394,
+    "full_suite_executed_after_change": false,
+    "first_sandbox_attempt": "18 passed, 1 fixture setup error: new /tmp PostgreSQL socket blocked; rerun in approved local-socket environment passed",
+    "environment": "synthetic tampered SQLite/HTTP and fresh disposable /tmp PostgreSQL; no preserved DB or live cluster accounting"
+  },
+  "actual_target_scope": {
+    "ambient_kubeconfig_has_pinned_local_context": false,
+    "exact_get_probe_result": "S1TargetContextMissing before any API GET",
+    "actual_api_gets_this_change": 0,
+    "install_or_server_dry_run": false,
+    "pilot_host_managed_db_registry_scope_identified": false
+  },
+  "checks": {
+    "ruff_changed_sources_and_tests": "passed",
+    "ruff_format_changed_sources_and_tests": "passed",
+    "mypy_changed_sources": "5 source files, passed",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "limits": [
+    "Strict JSON parsing is not allocation, future-launch fence, independent deadline, full physical release or accounting authority",
+    "No current local image rebuild or new Grype risk decision; RepoDigests remains empty",
+    "The shell kubeconfig does not select the historical pinned local target; no fallback context or live cluster change was attempted",
+    "S1 NotReadyForApproval; P1-O3/V1/V2 and P2-D1/P3 live acceptance remain open"
+  ],
+  "next_development": "Identify the exact isolated pilot host, managed DB, registry image target and authorized changes; review image risk/license and PSA/RBAC/host impact, then separately execute S1 canary and independent allocation/fence integration",
+  "next_tests": "Pinned live target/permission and host preflight within approved scope, server admission only after review, CPU S1 canary, then actual GPU inference/release/ledger/Credit and pilot install/restore acceptance"
+}

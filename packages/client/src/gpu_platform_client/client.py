@@ -1,3 +1,5 @@
+import json
+import math
 import time
 
 import httpx
@@ -9,8 +11,50 @@ class ApiError(Exception):
         super().__init__(f"{code}: {message}")
 
 
+def _strict_response_json(response, limit):
+    data = response.content
+    if len(data) > limit:
+        raise ValueError("SourceResponseLimit")
+
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("SourceResponseDuplicateField")
+            result[key] = value
+        return result
+
+    def nonfinite(_value):
+        raise ValueError("SourceResponseNonFinite")
+
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError("SourceResponseNonFinite")
+        return number
+
+    try:
+        return json.loads(
+            data.decode("utf-8"),
+            object_pairs_hook=unique_pairs,
+            parse_constant=nonfinite,
+            parse_float=finite_float,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError("SourceResponseInvalid") from error
+
+
 class Client:
-    def __init__(self, url: str, token: str, timeout: float = 10, transport=None, verify=True):
+    def __init__(
+        self,
+        url: str,
+        token: str,
+        timeout: float = 10,
+        transport=None,
+        verify=True,
+        strict_response_limit=None,
+    ):
+        self.strict_response_limit = strict_response_limit
         self.http = httpx.Client(
             base_url=url,
             headers={"Authorization": "Bearer " + token},
@@ -34,7 +78,8 @@ class Client:
         response = self.http.request(method, path, **kwargs)
         if response.is_error:
             try:
-                error = response.json().get("error", {})
+                value = self._response_json(response)
+                error = value.get("error", {}) if isinstance(value, dict) else {}
             except ValueError:
                 error = {}
             raise ApiError(
@@ -42,6 +87,11 @@ class Client:
                 error.get("code", "HttpError"),
                 error.get("message", "Request failed"),
             )
+        return self._response_json(response)
+
+    def _response_json(self, response):
+        if self.strict_response_limit is not None:
+            return _strict_response_json(response, self.strict_response_limit)
         return response.json()
 
     def link_inventory_attempt(self, agent_id, values, revision, key):

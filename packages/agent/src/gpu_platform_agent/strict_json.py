@@ -37,3 +37,16 @@ def decode_json(data: bytes, label: str):
         )
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
         raise ProtocolError(f"{label} invalid") from error
+
+
+def decode_retained_json(raw, *, limit=131072):
+    """Bound and strictly decode a stored SQLite text row before replay."""
+    if type(raw) is not str or len(raw) > limit:
+        raise ProtocolError("retained observation invalid")
+    try:
+        data = raw.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ProtocolError("retained observation invalid") from error
+    if len(data) > limit:
+        raise ProtocolError("retained observation invalid")
+    return decode_json(data, "retained observation")

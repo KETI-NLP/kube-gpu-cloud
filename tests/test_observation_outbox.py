@@ -258,6 +258,85 @@ def test_cli_ambiguous_post_receipt_restarts_with_lookup_without_repost(
     )
 
 
+def test_common_source_client_bad_post_response_recovers_by_receipt_lookup(tmp_path):
+    key, reg = registration()
+    body = batches(reg)[0]
+    envelope = signed(key, reg, body)
+    receipt = {
+        name: envelope["body"][name]
+        for name in (
+            "source_id",
+            "epoch",
+            "registration_revision",
+            "registration_digest",
+            "batch_hash",
+        )
+    }
+    receipt.update(
+        session_id=body["session_id"],
+        sequence=1,
+        envelope_hash=digest(envelope),
+        accounting_eligible=False,
+        execution_enabled=False,
+        decision="Accepted",
+    )
+    state = {"committed": False, "posts": 0}
+    prefix = f"/internal/v1/observation-sessions/{body['session_id']}"
+
+    def reply(request):
+        path = request.url.path
+        if path == "/internal/v1/observation-sessions":
+            items = (
+                [{"session_id": body["session_id"], "maximum_sequence": 1}]
+                if state["committed"]
+                else []
+            )
+            return httpx.Response(200, json={"items": items})
+        if path == prefix:
+            if state["committed"]:
+                return httpx.Response(
+                    200,
+                    json={
+                        "source_id": reg["registration"]["source_id"],
+                        "epoch": reg["registration"]["epoch"],
+                        "current_registration": True,
+                        "state": "Observing",
+                        "maximum_sequence": 1,
+                        "head_sequence": 1,
+                        "head_hash": digest(body),
+                    },
+                )
+            return httpx.Response(404)
+        if path == prefix + "/receipts/1":
+            return httpx.Response(200, json=receipt) if state["committed"] else httpx.Response(404)
+        if path == "/internal/v1/observation-batches":
+            assert request.method == "POST"
+            state["posts"] += 1
+            state["committed"] = True
+            return httpx.Response(200, content=canonical(receipt)[:-1] + b',"decision":"Gap"}')
+        pytest.fail("unexpected source request")
+
+    directory = tmp_path / "outbox"
+    box = ObservationOutbox(directory, reg, key)
+    source = ObservationSourceClient(
+        "https://source.example", "test-token", transport=httpx.MockTransport(reply)
+    )
+    try:
+        put(box, body)
+        with pytest.raises(ValueError, match="SourceResponseDuplicateField"):
+            box.flush(source)
+        assert box.status()["acknowledged"] == 0
+    finally:
+        box.close()
+    box = ObservationOutbox(directory, reg)
+    try:
+        assert box.flush(source)["acknowledged"] == 1
+        assert state["posts"] == 1
+    finally:
+        box.close()
+        source.close()
+
+
 def test_sink_is_durable_before_real_nri_callback_ack(tmp_path, peer):
     session, _, _, pod, _ = peer
     key, reg = registration()
@@ -479,6 +558,70 @@ def test_signed_local_tail_survives_schema_preflight_restart(tmp_path):
         assert reopened.status()["retained"] == 1
     finally:
         reopened.close()
+
+
+@pytest.mark.parametrize("column", ["raw", "envelope", "receipt"])
+@pytest.mark.parametrize("damage", ["duplicate", "nonfinite", "oversized"])
+def test_retained_json_tamper_rejects_before_replay_or_ack(tmp_path, column, damage):
+    key, reg = registration()
+    body = batches(reg)[0]
+    envelope = signed(key, reg, body)
+    directory = tmp_path / "outbox"
+    box = ObservationOutbox(directory, reg, key)
+    try:
+        put(box, body)
+        receipt = {
+            name: envelope["body"][name]
+            for name in (
+                "source_id",
+                "epoch",
+                "registration_revision",
+                "registration_digest",
+                "batch_hash",
+            )
+        }
+        receipt.update(
+            session_id=body["session_id"],
+            sequence=1,
+            envelope_hash=digest(envelope),
+            accounting_eligible=False,
+            execution_enabled=False,
+            decision="Accepted",
+        )
+        with box.c:
+            box.c.execute(
+                "INSERT INTO acks VALUES (?,?,?)",
+                (body["session_id"], 1, canonical(receipt).decode()),
+            )
+    finally:
+        box.close()
+    path = directory / "observation.sqlite"
+    table = "acks" if column == "receipt" else "batches"
+    with sqlite3.connect(path) as connection:
+        original = connection.execute(f"SELECT {column} FROM {table}").fetchone()[0]
+        if damage == "duplicate":
+            field = (
+                "decision" if column == "receipt" else "body" if column == "envelope" else "schema"
+            )
+            duplicate = json.dumps(json.loads(original)[field], separators=(",", ":"))
+            changed = original[:-1] + f',"{field}":{duplicate}' + "}"
+        elif damage == "nonfinite":
+            changed = original[:-1] + ',"ambiguous":NaN}'
+        else:
+            changed = original + " " * (HTTP_JSON_LIMIT + 1)
+        trigger = "ack_update" if table == "acks" else "batch_update"
+        definition = connection.execute(
+            "SELECT sql FROM sqlite_schema WHERE type='trigger' AND name=?", (trigger,)
+        ).fetchone()[0]
+        connection.execute(f"DROP TRIGGER {trigger}")
+        connection.execute(f"UPDATE {table} SET {column}=?", (changed,))
+        connection.execute(definition)
+    with pytest.raises((ValueError, ProtocolError)):
+        ObservationOutbox(directory, reg)
+    with sqlite3.connect(path) as connection:
+        assert connection.execute(f"SELECT {column} FROM {table}").fetchone()[0] == changed
+        assert connection.execute("SELECT count(*) FROM batches").fetchone() == (1,)
+        assert connection.execute("SELECT count(*) FROM acks").fetchone() == (1,)
 
 
 def test_legacy_base_schema_adds_archive_objects_without_losing_tail(tmp_path):

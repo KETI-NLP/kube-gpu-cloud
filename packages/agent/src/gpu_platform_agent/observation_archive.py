@@ -1,10 +1,11 @@
 """Optional archive read-back and durable monotonic witnesses; never local raw GC."""
 
-import json
-
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import uuid
 from gpu_platform_evidence.observation import check, verify
+
+from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.strict_json import decode_retained_json
 
 SCHEMA = """
         CREATE TABLE IF NOT EXISTS archive_witnesses(session TEXT,seq INTEGER,state INTEGER CHECK(state IN (1,2)),body TEXT NOT NULL,
@@ -74,7 +75,7 @@ def inspect(box, remote, sid, seq, receipt):
             "ArchiveBundleBinding",
         )
         body = verify(bundle["envelope"], box.registered)
-        local = json.loads(
+        local = decode_retained_json(
             box.c.execute(
                 "SELECT envelope FROM batches WHERE session=? AND seq=?", (sid, seq)
             ).fetchone()[0]
@@ -88,13 +89,13 @@ def inspect(box, remote, sid, seq, receipt):
         )
         witness = {k: d[k] for k in ("archive_id", "store_id", "object_hash", "object_bytes")}
         if previous:
-            check(json.loads(previous[1]) == witness, "CentralArchiveRollback")
+            check(decode_retained_json(previous[1]) == witness, "CentralArchiveRollback")
         with box.c:
             box.c.execute(
                 "INSERT OR IGNORE INTO archive_witnesses VALUES (?,?,?,?)",
                 (sid, seq, state, canonical(witness).decode()),
             )
-    except (ValueError, KeyError, TypeError) as error:
+    except (ValueError, KeyError, TypeError, ProtocolError) as error:
         box.quarantine(
             "CentralArchiveRollback"
             if str(error) == "CentralArchiveRollback"

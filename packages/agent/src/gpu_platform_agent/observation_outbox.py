@@ -11,7 +11,7 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.observation import ZERO, check, registration, signed, verify
 
 from gpu_platform_agent import observation_archive
-from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_agent.strict_json import decode_json, decode_retained_json
 
 HTTP_JSON_LIMIT = 131072
 
@@ -123,10 +123,10 @@ class ObservationOutbox:
         for sid, seq, raw, envelope in self.c.execute(
             "SELECT session,seq,raw,envelope FROM batches ORDER BY session,seq"
         ):
-            b = verify(json.loads(envelope), self.registered)
+            b = verify(decode_retained_json(envelope), self.registered)
             previous = heads.get(sid, (0, ZERO))
             check(
-                b == json.loads(raw)
+                b == decode_retained_json(raw)
                 and b["session_id"] == sid
                 and b["sequence"] == seq == previous[0] + 1
                 and b["previous_hash"] == previous[1],
@@ -134,7 +134,7 @@ class ObservationOutbox:
             )
             heads[sid] = (seq, digest(b))
         for sid, seq, receipt in self.c.execute("SELECT session,seq,receipt FROM acks"):
-            self.validate_receipt(sid, seq, json.loads(receipt))
+            self.validate_receipt(sid, seq, decode_retained_json(receipt))
 
     def append(self, record):
         check(
@@ -160,7 +160,8 @@ class ObservationOutbox:
                 ).fetchone()
                 check(
                     seq == (last[0] + 1 if last else 1)
-                    and b["previous_hash"] == (digest(json.loads(last[1])) if last else ZERO),
+                    and b["previous_hash"]
+                    == (digest(decode_retained_json(last[1])) if last else ZERO),
                     "LocalSequenceGap",
                 )
                 check(
@@ -180,7 +181,9 @@ class ObservationOutbox:
         row = self.c.execute(
             "SELECT raw FROM batches WHERE session=? AND seq=?", (session, sequence)
         ).fetchone()
-        check(not row or digest(json.loads(row[0])) == batch_hash, "LocalSequenceConflict")
+        check(
+            not row or digest(decode_retained_json(row[0])) == batch_hash, "LocalSequenceConflict"
+        )
         return bool(row)
 
     def validate_receipt(self, session, sequence, receipt):
@@ -188,7 +191,7 @@ class ObservationOutbox:
             "SELECT envelope FROM batches WHERE session=? AND seq=?", (session, sequence)
         ).fetchone()
         check(row is not None, "UnknownLocalReceipt")
-        e = json.loads(row[0])
+        e = decode_retained_json(row[0])
         body = e["body"]
         expected = {
             k: body[k]
@@ -258,7 +261,10 @@ class ObservationOutbox:
                     "SELECT raw FROM batches WHERE session=? AND seq=?", (sid, head)
                 ).fetchone()
                 if central["maximum_sequence"] > maximum or (
-                    head and (not local or digest(json.loads(local[0])) != central["head_hash"])
+                    head
+                    and (
+                        not local or digest(decode_retained_json(local[0])) != central["head_hash"]
+                    )
                 ):
                     self.quarantine("CentralHeadAheadOrDiverged")
             for seq, envelope in self.c.execute(
@@ -268,10 +274,10 @@ class ObservationOutbox:
                     "SELECT receipt FROM acks WHERE session=? AND seq=?", (sid, seq)
                 ).fetchone()
                 receipt = remote.get_receipt(sid, seq)
-                if ack and (receipt is None or json.loads(ack[0]) != receipt):
+                if ack and (receipt is None or decode_retained_json(ack[0]) != receipt):
                     self.quarantine("CentralReceiptRollback")
                 if receipt is None:
-                    receipt = remote.append_batch(json.loads(envelope))
+                    receipt = remote.append_batch(decode_retained_json(envelope))
                 try:
                     self.validate_receipt(sid, seq, receipt)
                 except ValueError:

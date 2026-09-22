@@ -5,6 +5,7 @@ import copy
 import importlib.util
 import json
 import socket
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -57,6 +58,36 @@ def test_legacy_receipts_and_archive_witness_survive_process_restart(h, archived
         with pytest.raises(ValueError, match="ArchiveProtocolUnavailable"):
             box.flush(Remote(h, archived[0]))
         assert not box.status()["quarantined"]
+    finally:
+        box.close()
+
+
+def test_ambiguous_retained_archive_witness_quarantines_without_reupload(h, archived, tmp_path):
+    verify(h, archived)
+    box = box_for(tmp_path, archived)
+    remote = ArchiveRemote(h, archived[0])
+    try:
+        box.flush(remote, verify_archives=True)
+    finally:
+        box.close()
+    path = tmp_path / "outbox" / "observation.sqlite"
+    with sqlite3.connect(path) as connection:
+        original = connection.execute("SELECT body FROM archive_witnesses LIMIT 1").fetchone()[0]
+        witness = json.loads(original)
+        changed = original[:-1] + ',"object_hash":' + json.dumps(witness["object_hash"]) + "}"
+        definition = connection.execute(
+            "SELECT sql FROM sqlite_schema WHERE name='archive_witness_update'"
+        ).fetchone()[0]
+        connection.execute("DROP TRIGGER archive_witness_update")
+        connection.execute("UPDATE archive_witnesses SET body=?", (changed,))
+        connection.execute(definition)
+    box = ObservationOutbox(tmp_path / "outbox", archived[0][1])
+    remote.append_batch = lambda _envelope: pytest.fail("must not re-upload on witness ambiguity")
+    try:
+        with pytest.raises(ValueError, match="ArchiveReceiptConflict"):
+            box.flush(remote)
+        assert box.status()["quarantined"]
+        assert box.status()["acknowledged"] == 3
     finally:
         box.close()
 

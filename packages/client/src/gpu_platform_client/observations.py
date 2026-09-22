@@ -5,6 +5,7 @@ from gpu_platform_client.client import ApiError, Client
 
 class ObservationSourceClient:
     def __init__(self, url, token, **kwargs):
+        kwargs["strict_response_limit"] = 131072
         self.client = Client(url, token, **kwargs)
 
     def append_batch(self, envelope):

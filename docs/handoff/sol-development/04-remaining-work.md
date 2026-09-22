@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.153: [S1 보존행·source client JSON 경계](../../design/nri-s1-retained-source-json-boundary.md)는
+SQLite batch/ACK/archive witness 재시작과 공용 source HTTP 응답에서 중복·비유한·
+초과 입력을 거부한다. 합성 POST 반영 후 깨진 응답은 ACK하지 않고 재시작 receipt
+조회로 재POST 없이 회복했다. 관련 186건 통과, 전체 4,394건은 수집만 했다.
+현재 셸의 고정 `local` context 부재로 실제 GET 전에 중단한 세부 내용은 검증 JSON을 따른다.
+S1 설치/독립 allocation·fence·GPU 반환/중앙 정산은 수행하지 않았다. 다음 필수
+단계는 격리 pilot host·managed DB·registry/허용 변경 범위 확정, 이미지 위험·license와
+PSA/RBAC·host 영향 대조, 별도 실제 S1 canary 및 P1-O3/V1/V2 수용이다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.152: [S1 중앙 응답 경계](../../design/nri-s1-central-response-boundary.md)는
 outbox CLI의 중앙 head·receipt HTTP JSON 중복/비유한/초과 길이를 ACK 전에 거부한다.
 합성 POST 반영 후 깨진 응답은 로컬 ACK 없이 보존하고 재시작 receipt 조회로
