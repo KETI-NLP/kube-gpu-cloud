@@ -10,7 +10,8 @@ SELF_SUBJECT_REVIEW = "/apis/authentication.k8s.io/v1/selfsubjectreviews"
 SELF_SUBJECT_ACCESS_REVIEW = "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews"
 
 
-def _current_authority(api, row, expected_subject):
+def _current_authority(api, row, expected_subject, *, verb="create"):
+    check(verb in {"create", "delete"}, "S1PilotWriteVerbInvalid")
     check(
         type(expected_subject) is str
         and 0 < len(expected_subject) <= 256
@@ -35,8 +36,10 @@ def _current_authority(api, row, expected_subject):
     attributes = {
         "group": version.rsplit("/", 1)[0] if "/" in version else "",
         "resource": _object_path(row).rsplit("/", 2)[-2],
-        "verb": "create",
+        "verb": verb,
     }
+    if verb == "delete":
+        attributes["name"] = row["metadata"]["name"]
     namespace = row["metadata"].get("namespace")
     if namespace is not None:
         attributes["namespace"] = namespace

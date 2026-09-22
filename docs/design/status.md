@@ -1,3 +1,25 @@
+# v0.170 현재 상태 — S1 pilot 첫 UID 조건부 DELETE 로컬 포트
+
+2026-09-23 KST, 기반 `a89419c`, branch main, schema057.
+[첫 DELETE 포트 계약·구현](nri-s1-pilot-first-uid-delete-port.md) →
+[검증 JSON](../evidence/nri-s1-pilot-first-uid-delete-port-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+8객체 CREATE 내구 응답에 묶인 별도 DELETE 저널과 역순 첫 Job의 UID
+precondition 삭제 port를 로컬 구현했다. 합성 응답 유실·409·교체 UID·Node
+drift·재시작·경합에서 중단하며 API 이름 404도 GPU 반환/정산 권한이 아니다.
+관련 8파일 **192/192 통과**(경고2), 전체 **4,521건 수집만** 했다. 실제
+cluster/host/DB/GPU/회계 변경0, live transport/승인 및 나머지 일곱 객체의
+검증된 rollback은 미완료다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3
+미수용. 다음은 child/host cleanup 증거·나머지 UID rollback 경계와 정확한
+격리 대상·자격/registry/DB·host 영향 확인 후 S1 canary→독립 source·중앙
+정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.169 현재 상태 — S1 pilot 단일 객체 CREATE 로컬 포트
 
 2026-09-23 KST, 기반 `392f033`, branch main, schema057.

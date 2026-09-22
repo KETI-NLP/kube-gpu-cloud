@@ -1,0 +1,69 @@
+{
+  "revision": "v0.170-nri-s1-pilot-first-uid-delete-port",
+  "date": "2026-09-23",
+  "base_commit": "a89419c",
+  "scope": "Private first-object UID-precondition DELETE journal and injected local execution port; no live transport",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_create.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_delete_journal.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_delete.py"
+  ],
+  "tests": {
+    "related_eight_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_pilot_create.py",
+      "tests/test_nri_s1_pilot_delete.py",
+      "tests/test_probe_nri_s1_pilot_target.py"
+    ],
+    "related_passed": 192,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4521,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "delete_port": {
+    "first_reverse_order_object": "Job",
+    "preexisting_namespaces_deleted": false,
+    "uid_precondition_retained_in_private_journal": true,
+    "unknown_delete_outcome_retried": false,
+    "current_subject_and_delete_access_reviewed_on_fake_api": true,
+    "scope_verified_by_actual_transport": false,
+    "live_approval_gate_wired": false,
+    "actual_kubernetes_delete_issued": false,
+    "child_or_host_cleanup_verified": false,
+    "name_404_proves_gpu_release": false,
+    "cleanup_complete": false,
+    "gpu_released": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2613 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "h200_live_delete": false,
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Build independent child/host cleanup verification and remaining seven UID rollback boundaries, then fix isolated pilot target and verified transport/approval before live S1 canary and source-to-central accounting acceptance"
+}
