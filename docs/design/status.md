@@ -1,3 +1,24 @@
+# v0.119 현재 상태 — disposable WAL의 정확한 복구점 고정
+
+2026-09-22 KST, 기반 `5fedf6d`, branch main, schema057. [복구점 계약](pilot-local-wal-recovery-point.md) →
+[검증 JSON](../evidence/pilot-local-wal-recovery-point-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+v0.118 로컬 WAL drill에서 snapshot 뒤 commit까지 무제한 재생할 수 있는 공백을 닫았다. 같은 새 `/tmp` source에서
+snapshot 직후 LSN을 고정하고 뒤의 별도 transaction을 archive한 후, 새 후보를 그 LSN에서 승격해야만 성공한다.
+단순 read-only 연결 가능은 승격 증거가 아니라는 재시작 경합을 시험에서 발견해 `pg_is_in_recovery()=false`를
+성공 조건에 추가했다. base backup만 적용하거나 WAL을 끝까지 재생하면 기존 DB snapshot 대조가 실패한다.
+정확한 복구점 후보는 늦은 commit이 없고 재시작 뒤에도 동일하다. 새 회계기·migration·권한 해제는 없다.
+
+이번 관련 시험·전체 수집 수와 보존 검사는 [검증 JSON](../evidence/pilot-local-wal-recovery-point-2026-09-22.json)을
+따른다. 이는 단일 writer 개발 fixture의 로컬 증거다. 실제 managed DB target/off-host custody, 외부 artifact의
+같은 시점, RPO/RTO, host credential/systemd/journald/worker와 P1 allocation/fence·CPU/GPU serving 통합은
+미수용이다. 현재 클러스터의 지정 pilot managed DB 대상도 없다. 새 host/cluster 변경을 하지 않았다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.118 현재 상태 — disposable DB의 post-backup WAL 재생
 
 2026-09-22 KST, 기반 `a11fe09`, branch main, schema057. [로컬 WAL 계약](pilot-local-wal-recovery.md) →

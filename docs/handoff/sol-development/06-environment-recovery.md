@@ -148,6 +148,10 @@ WAL을 재생한다. 공급자 backup이나 보존 DB 입력을 받지 않고, �
 권한이 아니다. 현재 test cluster preflight는 UID/Ready 일치만 확인했고 PostgreSQL image cache/operator가
 없었다. `workstation2`는 cordoned, `workstation1`의 과거 I/O 오류는 해결되지 않았다. 격리 pilot의 정확한
 provider/host/storage/권한 변경 범위를 특정하기 전에 image pull·operator·PVC를 암묵 설치하지 않는다.
+v0.119에서는 같은 fixture의 snapshot 뒤 transaction을 추가해, WAL을 끝까지 재생한 후보와 정확한 target LSN에서
+승격한 후보를 구분한다. `pg_is_in_recovery()`가 true인 동안의 snapshot 조회 성공은 복원 성공이 아니다.
+운영 provider에서는 현재 백업/외부 artifact와 같은 recovery point, 승격 후 재시작·자격 폐기·현재 authority를
+별도로 검증해야 한다. 이 로컬 LSN을 운영 활성화 승인으로 재사용하지 않는다.
 
 v0.100 systemd bundle은 운영자가 기록한 bundle SHA-256 없이 신뢰하거나 제거하지 않는다. unit/executable/config가
 drift하면 새 process를 시작하거나 `remove-service-bundle`로 흔적을 숨기지 말고 새 staging bundle을 검토한다.

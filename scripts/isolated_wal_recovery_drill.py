@@ -29,22 +29,37 @@ from local_postgres import LocalPostgres
 CONTRACT = "gpu-platform-local-disposable-wal-recovery/v1"
 
 
-def _archive_after_switch(archive: Path, before: set[str]):
+def _archive_after_switch(source: LocalPostgres, archive: Path, segment: str):
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:
-        names = {path.name for path in archive.iterdir() if path.is_file()}
-        if names - before:
-            return names - before
+        if (archive / segment).is_file() and (
+            source.data / "pg_wal" / "archive_status" / (segment + ".done")
+        ).is_file():
+            return
         time.sleep(0.1)
-    raise ValueError("post-backup WAL was not archived")
+    raise ValueError("post-backup WAL segment was not fully archived")
 
 
-def _candidate(backup: Path, archive: Path, local: LocalPostgres):
+def _wait_for_promotion(dsn: str):
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        with psycopg.connect(dsn) as connection:
+            if connection.execute("SELECT NOT pg_is_in_recovery()").fetchone()[0]:
+                return
+        time.sleep(0.1)
+    raise ValueError("recovery target was not reached and promoted")
+
+
+def _candidate(backup: Path, archive: Path, local: LocalPostgres, target_lsn: str):
     local.root.mkdir(mode=0o700)
     # Both trees were produced within this process's owner-private TemporaryDirectory.
     shutil.copytree(backup, local.data)
     with (local.data / "postgresql.conf").open("a") as config:
-        config.write(f"\narchive_mode = off\nrestore_command = 'cp {archive}/%f %p'\n")
+        config.write(
+            f"\narchive_mode = off\nrestore_command = 'cp {archive}/%f %p'\n"
+            f"recovery_target_lsn = '{target_lsn}'\n"
+            "recovery_target_inclusive = on\nrecovery_target_action = promote\n"
+        )
     (local.data / "recovery.signal").touch(mode=0o600)
     return local.start()
 
@@ -108,11 +123,25 @@ def execute_local_wal_drill(output: Path):
             snapshot = root / "snapshot.json"
             expected = database_snapshot(credential, snapshot)
             with psycopg.connect(source.dsn, autocommit=True) as connection:
+                target_lsn = connection.execute("SELECT pg_current_wal_lsn()::text").fetchone()[0]
+            later_marker = "after-snapshot-" + uuid4().hex
+            with psycopg.connect(source.dsn) as connection:
+                connection.execute(
+                    "INSERT INTO control.external_identities VALUES (%s,%s,%s,%s)",
+                    ("https://wal-fixture.example", later_marker, TENANT, ALICE),
+                )
+            with psycopg.connect(source.dsn, autocommit=True) as connection:
+                segment = connection.execute(
+                    "SELECT pg_walfile_name(pg_current_wal_lsn())"
+                ).fetchone()[0]
                 connection.execute("SELECT pg_switch_wal()")
-            archived = _archive_after_switch(archive, before)
+            if segment in before:
+                raise ValueError("post-snapshot WAL segment was already archived")
+            _archive_after_switch(source, archive, segment)
             source.stop()
 
-            candidate_dsn = _candidate(backup, archive, candidate)
+            candidate_dsn = _candidate(backup, archive, candidate, target_lsn)
+            _wait_for_promotion(candidate_dsn)
             candidate_credential = root / "candidate.dsn"
             _write_new(candidate_credential, candidate_dsn.encode(), 0o600)
             result = verify_restored_database(
@@ -126,15 +155,25 @@ def execute_local_wal_drill(output: Path):
                     ).fetchone()[0]
                     == 1
                 )
-            if not marker_present:
-                raise ValueError("post-backup WAL marker missing")
+                later_marker_absent = (
+                    connection.execute(
+                        "SELECT count(*) FROM control.external_identities WHERE subject=%s",
+                        (later_marker,),
+                    ).fetchone()[0]
+                    == 0
+                )
+            if not marker_present or not later_marker_absent:
+                raise ValueError("recovery target did not isolate the snapshot point")
             receipt = {
                 "contract": CONTRACT,
                 "schema_version": result["schema_version"],
                 "database_state_sha256": result["database_state_sha256"],
                 "snapshot_sha256": expected["snapshot_sha256"],
-                "post_backup_wal_archive_count": len(archived),
+                "recovery_target_lsn": target_lsn,
+                "recovery_target_promoted": True,
+                "post_backup_wal_archive_count": 1,
                 "post_backup_wal_marker_replayed": True,
+                "post_snapshot_wal_commit_excluded": True,
                 "ledger_recomputed": result["ledger_recomputed"],
                 "credit_recomputed": result["credit_recomputed"],
                 "balance_recomputed": result["balance_recomputed"],

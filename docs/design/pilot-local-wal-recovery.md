@@ -1,5 +1,8 @@
 # v0.118 개발 fixture의 물리 backup/WAL 재생
 
+후속 [v0.119 복구점 고정](pilot-local-wal-recovery-point.md)이 현재 구현이다. 아래의 전체 WAL 재생 경로는
+snapshot 이후 변경을 제외하지 못했던 이력이며 현재 CLI 계약으로 사용하지 않는다.
+
 2026-09-22. [현재 상태](status.md) · [검증 자료](../evidence/pilot-local-wal-recovery-2026-09-22.json).
 P2-D1/P3-V2의 운영 managed DB backup/WAL 복원을 수용한 문서가 아니다.
 

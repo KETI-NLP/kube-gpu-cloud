@@ -1,0 +1,99 @@
+{
+  "version": "0.119",
+  "date": "2026-09-22",
+  "base_commit": "5fedf6d",
+  "scope": "P2-D1/P3-V2 disposable generated-fixture exact-LSN recovery point; operational provider and host acceptance incomplete",
+  "implementation": {
+    "contract": "gpu-platform-local-disposable-wal-recovery/v1",
+    "schema_version": 57,
+    "snapshot_lsn_pinned_before_later_transaction": true,
+    "exact_post_snapshot_wal_segment_archive_done_checked": true,
+    "recovery_target_lsn_inclusive": true,
+    "recovery_target_action": "promote",
+    "pg_is_in_recovery_false_required_before_success": true,
+    "pre_snapshot_marker_replayed": true,
+    "post_snapshot_commit_excluded": true,
+    "base_only_and_unbounded_replay_rejected_by_existing_snapshot_audit": true,
+    "restarted_promoted_candidate_matches_snapshot": true,
+    "existing_read_only_database_ledger_credit_balance_audit_reused": true,
+    "new_accounting_engine": false,
+    "accounting_mutations": 0,
+    "new_migrations": 0,
+    "operational_backup_provenance_validated": false,
+    "off_host_custody_validated": false,
+    "actual_rpo_validated": false,
+    "actual_rto_validated": false,
+    "current_authority_validated": false,
+    "normal_process_start_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "gpu_physical_return_validated": false,
+    "support_accepted": false
+  },
+  "tests": {
+    "new_cases_collected": 0,
+    "modified_wal_cases": 2,
+    "first_run": "1 failed, 1 passed: a read-only connection was available before target promotion; restart then replayed a later transaction and snapshot audit rejected it",
+    "post_fix_wal_run": {
+      "selected_cases": 2,
+      "passed": 2,
+      "failed": 0,
+      "elapsed_seconds": 13.33
+    },
+    "post_fix_related_run": {
+      "selected_cases": 36,
+      "passed": 36,
+      "failed": 0,
+      "elapsed_seconds": 149.99,
+      "selection": [
+        "tests/test_pilot_wal_recovery.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_pilot_backup_custody.py",
+        "tests/test_pilot_restore_drill_handoff.py",
+        "tests/test_isolated_restore_drill.py"
+      ],
+      "environment": "new /tmp PostgreSQL fixtures only; physical base backup, exact archived segment and recovery target promotion"
+    },
+    "warnings": 2,
+    "total_collected_only": 4055,
+    "full_suite_executed_after_this_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 across four nonoverlapping local shards; does not include the two WAL cases added at v0.118"
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 647,
+    "mypy_source_files": 395,
+    "openapi_snapshot": "current",
+    "compileall_changed_python": "passed",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed"
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3; none started or migrated",
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "baseline_sql_hashes_checked": "001..053, no mismatch",
+    "unchanged_sql": "001..057",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "temporary_postgres_left_running": 0
+  },
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "new_cluster_preflight_this_change": false,
+    "managed_database_target_defined": false,
+    "cluster_mutations": 0,
+    "host_mutations": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0
+  },
+  "limits": [
+    "The exact LSN is from a single-writer self-generated local fixture, not a provider-controlled backup and external artifact recovery point",
+    "Read-only connectivity before promotion was observed and is explicitly not accepted as recovery completion",
+    "Receipt is unsigned and the temporary DB is deleted; no independent operational replay or RPO/RTO measurement is proven",
+    "Actual P1 allocation/fence/release and CPU/GPU serving, P2-D1 host/managed DB operations, P3-V2 provider restore and P3-RC remain unaccepted"
+  ],
+  "next_development": "With an exact isolated pilot managed DB/host/storage target and reviewed change scope, bind provider backup/WAL and external artifacts to one recovery point using the existing custody/quarantine/audit chain, keeping normal processes disabled",
+  "next_tests": "Independently restore that provider backup and external artifacts at the same point, measure actual RPO/RTO, verify credential/systemd/journald/worker restart without stale dispatch; separately execute P1 actual source and CPU/GPU serving integration"
+}

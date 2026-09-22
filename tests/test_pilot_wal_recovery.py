@@ -33,23 +33,39 @@ def _stop_if_running(local):
         assert status.returncode == 3
 
 
-def _wait_for_new_archive(directory: Path, before: set[str]):
+def _wait_for_archive(source, directory: Path, segment: str):
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:
-        current = {path.name for path in directory.iterdir() if path.is_file()}
-        if current - before:
-            return current - before
+        if (directory / segment).is_file() and (
+            source.data / "pg_wal" / "archive_status" / (segment + ".done")
+        ).is_file():
+            return
         time.sleep(0.1)
-    raise AssertionError("post-backup WAL was not archived")
+    raise AssertionError("post-backup WAL segment was not fully archived")
 
 
-def _copy_backup(backup: Path, target, *, archive: Path | None):
+def _wait_for_promotion(dsn: str):
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        with psycopg.connect(dsn) as connection:
+            if connection.execute("SELECT NOT pg_is_in_recovery()").fetchone()[0]:
+                return
+        time.sleep(0.1)
+    raise AssertionError("recovery target did not promote")
+
+
+def _copy_backup(backup: Path, target, *, archive: Path | None, target_lsn: str | None = None):
     target.root.mkdir(mode=0o700)
     shutil.copytree(backup, target.data)
     with (target.data / "postgresql.conf").open("a") as config:
         config.write("\narchive_mode = off\n")
         if archive is not None:
             config.write(f"restore_command = 'cp {archive}/%f %p'\n")
+            if target_lsn is not None:
+                config.write(
+                    f"recovery_target_lsn = '{target_lsn}'\n"
+                    "recovery_target_inclusive = on\nrecovery_target_action = promote\n"
+                )
             (target.data / "recovery.signal").touch(mode=0o600)
     return target.start()
 
@@ -67,6 +83,7 @@ def test_local_physical_basebackup_replays_post_backup_wal_without_authority(tmp
     archive.mkdir(mode=0o700)
     source = local_postgres(tmp_path / "source")
     base_only = local_postgres(tmp_path / "base-only")
+    unbounded = local_postgres(tmp_path / "unbounded")
     replayed = local_postgres(tmp_path / "replayed")
     try:
         source.start()
@@ -112,8 +129,20 @@ def test_local_physical_basebackup_replays_post_backup_wal_without_authority(tmp
         snapshot = tmp_path / "snapshot.json"
         expected = database_snapshot(source_credential, snapshot)
         with psycopg.connect(source.dsn, autocommit=True) as connection:
+            target_lsn = connection.execute("SELECT pg_current_wal_lsn()::text").fetchone()[0]
+        later_marker = "after-snapshot-" + uuid4().hex
+        with psycopg.connect(source.dsn) as connection:
+            connection.execute(
+                "INSERT INTO control.external_identities VALUES (%s,%s,%s,%s)",
+                ("https://wal-fixture.example", later_marker, TENANT, ALICE),
+            )
+        with psycopg.connect(source.dsn, autocommit=True) as connection:
+            segment = connection.execute("SELECT pg_walfile_name(pg_current_wal_lsn())").fetchone()[
+                0
+            ]
             connection.execute("SELECT pg_switch_wal()")
-        assert _wait_for_new_archive(archive, before)
+        assert segment not in before
+        _wait_for_archive(source, archive, segment)
         source.stop()
 
         base_dsn = _copy_backup(backup, base_only, archive=None)
@@ -129,7 +158,22 @@ def test_local_physical_basebackup_replays_post_backup_wal_without_authority(tmp
             verify_restored_database(base_credential, snapshot, expected["snapshot_sha256"])
         base_only.stop()
 
-        replayed_dsn = _copy_backup(backup, replayed, archive=archive)
+        unbounded_dsn = _copy_backup(backup, unbounded, archive=archive)
+        with psycopg.connect(unbounded_dsn) as connection:
+            assert (
+                connection.execute(
+                    "SELECT count(*) FROM control.external_identities WHERE subject=%s",
+                    (later_marker,),
+                ).fetchone()[0]
+                == 1
+            )
+        unbounded_credential = private(tmp_path / "unbounded.dsn", unbounded_dsn)
+        with pytest.raises(ValueError, match="state differs"):
+            verify_restored_database(unbounded_credential, snapshot, expected["snapshot_sha256"])
+        unbounded.stop()
+
+        replayed_dsn = _copy_backup(backup, replayed, archive=archive, target_lsn=target_lsn)
+        _wait_for_promotion(replayed_dsn)
         replayed_credential = private(tmp_path / "replayed.dsn", replayed_dsn)
         verified = verify_restored_database(
             replayed_credential, snapshot, expected["snapshot_sha256"]
@@ -146,6 +190,13 @@ def test_local_physical_basebackup_replays_post_backup_wal_without_authority(tmp
                 ).fetchone()[0]
                 == 1
             )
+            assert (
+                connection.execute(
+                    "SELECT count(*) FROM control.external_identities WHERE subject=%s",
+                    (later_marker,),
+                ).fetchone()[0]
+                == 0
+            )
         replayed.stop()
         replayed.start()
         assert (
@@ -155,7 +206,7 @@ def test_local_physical_basebackup_replays_post_backup_wal_without_authority(tmp
             == expected["database_state_sha256"]
         )
     finally:
-        for local in (replayed, base_only, source):
+        for local in (replayed, unbounded, base_only, source):
             _stop_if_running(local)
 
 
@@ -171,6 +222,9 @@ def test_local_wal_cli_receipt_is_private_and_never_claims_operational_acceptanc
     assert output.stat().st_mode & 0o777 == 0o600
     assert hashlib.sha256(output.read_bytes()).hexdigest() == result["receipt_sha256"]
     assert result["post_backup_wal_marker_replayed"] is True
+    assert result["post_snapshot_wal_commit_excluded"] is True
+    assert result["recovery_target_promoted"] is True
+    assert "/" in result["recovery_target_lsn"]
     assert result["post_backup_wal_archive_count"] >= 1
     assert result["local_candidate_equals_snapshot"] is True
     assert result["ledger_recomputed"] and result["credit_recomputed"]
