@@ -1,0 +1,75 @@
+{
+  "revision": "v0.161-h200-pilot-readonly-scope",
+  "date": "2026-09-23",
+  "base_commit": "fc2eedb",
+  "scope": "User-approved H200 cluster read-only pilot identity and permission discovery; no workload or host changes",
+  "context": "5a068f30-1b7c-11f1-9ccf-246e96592200@mlx-kpb4r/p-keti-airc-h200-128",
+  "api_version": "v1.33.4",
+  "principal_from_api_forbidden_response": "system:serviceaccount:a-5a068f30-1b7c-11f1-9ccf-246e96592200:default",
+  "actual_gets": {
+    "kube_system_namespace": "403 Forbidden",
+    "node_list": "403 Forbidden",
+    "namespace_list": "403 Forbidden",
+    "current_namespace": {
+      "name": "p-keti-airc-h200-128",
+      "uid": "a9edc4ac-6699-41ea-9d3c-0eb550a91028",
+      "deleting": false,
+      "psa_enforce_label": null
+    },
+    "current_namespace_pods": {
+      "total": 842,
+      "running": 16,
+      "pending": 9,
+      "succeeded": 815,
+      "failed": 2
+    },
+    "current_namespace_resourcequotas": 11,
+    "current_namespace_networkpolicy_list": "403 Forbidden"
+  },
+  "self_subject_access_reviews": {
+    "get_nodes": false,
+    "create_namespaces": false,
+    "create_clusterroles": false,
+    "create_clusterrolebindings": false,
+    "create_daemonsets_in_current_namespace": false,
+    "create_roles_in_current_namespace": false,
+    "create_pods_in_current_namespace": true,
+    "create_jobs_in_current_namespace": true,
+    "get_pods_in_current_namespace": true,
+    "namespace_get_specific_reported_yes_but_actual_kube_system_get_forbidden": true
+  },
+  "environment": {
+    "kubectl_first_sandbox_attempt": "DNS socket denied by local sandbox; explicit read-only API retry succeeded",
+    "historical_local_context_available": false,
+    "h200_node_uid_boot_or_gpu_verified": false,
+    "dedicated_pilot_namespace_verified": false,
+    "host_nri_socket_or_journal_verified": false,
+    "managed_database_target_supplied": false,
+    "registry_pull_digest_verified": false,
+    "self_subject_access_review_posts": true,
+    "persistent_kubernetes_resource_mutations": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0
+  },
+  "tests": {
+    "product_tests_run_this_revision": 0,
+    "previous_clean_local_full_suite": "v0.160: 4,411/4,411 before this read-only discovery; product code unchanged"
+  },
+  "checks": {
+    "design_requirement_rows": 268,
+    "design_handoff_hashes": 11,
+    "design_local_links": 2566,
+    "design_fences": "balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false,
+    "self_subject_access_review_authorizes_actual_admission_or_host_change": false
+  },
+  "next": "Identify a dedicated H200 pilot namespace and exact node/host, managed DB and registry, narrow allowed RBAC/PSA/host changes and rollback; then S1 canary and independent allocation/fence-to-ledger/Credit acceptance"
+}

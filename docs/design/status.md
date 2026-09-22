@@ -1,3 +1,25 @@
+# v0.161 현재 상태 — H200 격리 pilot 읽기 전용 범위 대조
+
+2026-09-23 KST, 기반 `fc2eedb`, branch main, schema057.
+[대상·권한 대조](h200-pilot-readonly-scope.md) →
+[검증 JSON](../evidence/h200-pilot-readonly-scope-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+사용자 승인에 따라 현재 H200 context를 읽기 전용 확인했다. API v1.33.4는
+응답했으나 `kube-system`·Node LIST·Namespace LIST는 403이고, 현재
+`p-keti-airc-h200-128` namespace에는 Pod 842개가 있다. 새 Namespace·
+DaemonSet·Role·ClusterRole 생성 권한은 없고 NetworkPolicy 조회도 403이다.
+기존 namespace의 Pod/Job CREATE만으로는 격리 pilot이나 host NRI 영향
+검증이 성립하지 않는다. Kubernetes 변경·GPU 작업·managed DB 접촉 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다. 다음은 전용
+pilot namespace·정확한 node/host·managed DB·registry 및 좁은 권한·host
+변경/rollback 범위를 확정하고 S1 canary→실제 독립 반환·정산을 검증한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.160 현재 상태 — S1 자격 경계 포함 4,411건 로컬 전수 회귀
 
 2026-09-22 KST, 기반 `3782beb`, branch main, schema057.

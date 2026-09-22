@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.161: [H200 pilot 읽기 전용 범위 대조](../../design/h200-pilot-readonly-scope.md)는
+사용자 승인 H200 context에 접속해 API 버전을 확인했으나 Node/Namespace
+LIST와 `kube-system` GET은 403이었다. 기존 context namespace의 Pod 842개,
+ResourceQuota 11개를 확인했고 NetworkPolicy LIST는 403이다. 새 Namespace·
+DaemonSet·Role·ClusterRole 생성 권한은 없으며 기존 namespace Pod/Job CREATE는
+격리 승인과 다르다. 실제 설치·GPU·DB·회계 변경 0. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용이다. 다음은 H200 전용 namespace·node/host·managed
+DB·registry와 허용 권한/host 영향·rollback을 특정한 뒤 S1 canary 및 실제
+독립 allocation/fence→중앙 usage/release·원장·Credit을 수용한다.
+
 2026-09-22 v0.160: [S1 자격 경계 포함 현재 소스 로컬 전수 회귀](../../design/local-full-regression-v0160.md)는
 214개 파일·4,411건을 비중복 4묶음으로 실행해 **4,411/4,411 통과**,
 실패·오류·건너뜀 0을 확인했다. 새 `/tmp` PostgreSQL fixture만 사용했고
