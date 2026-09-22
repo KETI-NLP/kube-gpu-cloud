@@ -8,12 +8,14 @@ import hashlib
 import json
 import os
 import shutil
+import signal
 import stat
 import subprocess
 import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from threading import current_thread, main_thread
 
 import psycopg
 from gpu_platform.entrypoints.deployment import _safe_path, _write_new
@@ -62,6 +64,42 @@ def _tree_bytes(root: Path):
         for name in files:
             total += (Path(directory) / name).stat().st_size
     return total
+
+
+def _stop_if_running(local: LocalPostgres):
+    """Also cover a server that started before start() returned or was interrupted."""
+    if not (local.data / "PG_VERSION").exists():
+        return
+    status = subprocess.run(
+        [str(local.bin / "pg_ctl"), "-D", str(local.data), "status"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+        timeout=10,
+    )
+    if status.returncode == 0:
+        local.stop()
+    elif status.returncode != 3:
+        raise RuntimeError("temporary PostgreSQL state is unknown")
+
+
+class _TerminationGuard:
+    """Turn a CLI SIGTERM into normal stack unwinding and private DB cleanup."""
+
+    def __enter__(self):
+        if current_thread() is not main_thread():
+            raise ValueError("main-thread local restore required")
+        self.previous = signal.getsignal(signal.SIGTERM)
+
+        def terminate(_number, _frame):
+            signal.signal(signal.SIGTERM, signal.SIG_IGN)
+            raise InterruptedError("local restore interrupted")
+
+        signal.signal(signal.SIGTERM, terminate)
+        return self
+
+    def __exit__(self, _type, _value, _traceback):
+        signal.signal(signal.SIGTERM, self.previous)
 
 
 def _local_fixture_dump(path: Path):
@@ -142,12 +180,13 @@ def execute_local_restore(
         raise ValueError("local dump budget or binding mismatch")
     started_at = datetime.now(UTC)
     started = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="gpurestore-", dir="/tmp") as directory:
+    with (
+        _TerminationGuard(),
+        tempfile.TemporaryDirectory(prefix="gpurestore-", dir="/tmp") as directory,
+    ):
         local = LocalPostgres(Path(directory))
-        active = False
         try:
             admin_dsn = local.start()
-            active = True
             with psycopg.connect(admin_dsn, autocommit=True) as connection:
                 connection.execute("CREATE DATABASE drill")
             candidate_dsn = admin_dsn.replace("dbname=postgres", "dbname=drill")
@@ -236,8 +275,7 @@ def execute_local_restore(
                 "accounting_mutations": 0,
             }
         finally:
-            if active:
-                local.stop()
+            _stop_if_running(local)
     raw = _canonical(receipt)
     _write_new(output, raw, 0o600)
     return {**receipt, "receipt_sha256": _sha(raw)}

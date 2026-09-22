@@ -299,6 +299,8 @@ v0.117은 이전 인계 receipt가 관측하지 못한 실제 `pg_restore`를 **
 
 `local_disposable_restore_executed=true`는 스크립트가 새 `/tmp` Unix-socket DB에 그 dump를 성공 적용했음을
 뜻할 뿐 운영 dump 출처·RTO나 process gate 증거가 아니다. 실패하면 성공 파일은 남지 않으며 임시 DB를 정지·정리한다.
+포착 가능한 SIGTERM은 주 스레드에서 중단으로 처리해 복원 자식과 임시 server를 정리하고, 다음 시도는 새
+출력 파일로 수행한다. SIGKILL·전원 단절·server 정지 실패의 자동 정리는 보장하지 않는다.
 
 ```bash
 .venv/bin/pytest -q tests/test_isolated_restore_drill.py \

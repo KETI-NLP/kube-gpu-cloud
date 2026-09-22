@@ -397,6 +397,8 @@ read-only audit로 대조한다. 명시 용량/시간 예산과 소스·출력 �
 정리되며 결과 파일은 운영 서명/독립 재검증 증거가 아니므로 실제 managed DB·off-host/WAL/RPO/RTO·host
 service/credential·current authority·복원 활성화 미수용 상태는 변하지 않았다. 다음은 추가 로컬 wrapper가 아니라
 현재 대상·승인 범위를 확정한 pilot 운영 수용이다.
+후속 [SIGTERM 중단 검증](../../evidence/pilot-local-restore-cancellation-2026-09-22.json)은 임시 server·복원
+자식 정리와 동일 입력 재시작을 보강했지만 운영 target/승인을 대체하지 않는다.
 
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 

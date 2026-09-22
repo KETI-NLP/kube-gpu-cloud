@@ -16,6 +16,12 @@ timeout, 표본 추적 임시 용량 초과는 실패로 기록 없이 종료한
 schema057 모든 table/sequence·원장/Credit/balance·Unknown 상태가 source snapshot과 같은지 확인한다. 새
 cluster는 정상/실패 모두 정지·삭제되고, 성공 결과만 owner-private 파일에 O_EXCL로 남긴다.
 
+후속 중단 경계 보강: CLI의 주 스레드가 받는 첫 SIGTERM은 예외로 전환하고, 정리 중 두 번째 SIGTERM은
+무시한다. `LocalPostgres.start()`가 server 기동 뒤 반환하기 전 중단돼도 해당 새 `/tmp` data directory의
+`pg_ctl status`를 확인해 살아 있는 server를 정지한다. 복원 중 중단은 자식 `pg_restore`를 kill/wait한 뒤
+server를 정지한다. 주 스레드가 아닌 호출은 거부한다. 이는 포착 가능한 SIGTERM/예외 경계이며 SIGKILL,
+호스트 전원 단절, `pg_ctl` 자체 정지 실패까지 자동 정리됐다는 증거는 아니다.
+
 임시 용량은 주기적으로 표본 추적하는 **soft cap**이며 압축 dump의 순간 팽창을 절대적으로 격리하는 cgroup/quota가
 아니다. `pg_restore`는 archive SQL을 실행하므로 **자신이 생성한 신뢰 가능한 로컬 fixture dump에만** 사용한다.
 경로·소유권 검사만으로 임의 SQL이 안전해지지 않는다. 보존 DB 또는 외부/운영 provider dump를 이 개발 스크립트에

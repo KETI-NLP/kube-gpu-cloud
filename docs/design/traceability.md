@@ -1,5 +1,8 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.117 후속: **[SIGTERM 중단 보강](../evidence/pilot-local-restore-cancellation-2026-09-22.json)**은
+임시 DB 기동 반환 직전·복원 중 중단의 server/자식 정리와 재시작을 확인한다. SIGKILL·운영 복원 수용은 아니다.
+
 v0.117: **[disposable PostgreSQL 복원 실행](pilot-local-restore-execution.md)은 지정 dump를 새 `/tmp` DB에 실제
 pg_restore하고 기존 custody/quarantine/read-only audit와 연결한다. 개발 fixture 실행이며 운영 출처/권한은 아니다.**
 

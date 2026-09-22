@@ -1,0 +1,81 @@
+{
+  "revision": "v0.117-local-cancellation-hardening",
+  "date": "2026-09-22",
+  "base_commit": "1ea11c2",
+  "scope": "SIGTERM cleanup and restart safety for the existing trusted-fixture-only disposable restore drill",
+  "implementation": {
+    "schema_version": 57,
+    "main_thread_sigterm_converted_to_exception": true,
+    "second_sigterm_ignored_during_unwind": true,
+    "partially_started_temporary_postgresql_status_checked": true,
+    "running_temporary_postgresql_stopped": true,
+    "restore_child_killed_and_reaped_on_interrupt": true,
+    "success_receipt_on_interrupt": false,
+    "operational_restore_or_activation_authority_added": false,
+    "accounting_mutations": 0,
+    "new_migrations": 0
+  },
+  "tests": {
+    "new_cases": 2,
+    "new_test_file_run": {
+      "selected": 7,
+      "passed": 7,
+      "failed": 0,
+      "elapsed_seconds": 43.0
+    },
+    "related_run": {
+      "selected": 52,
+      "passed": 52,
+      "failed": 0,
+      "elapsed_seconds": 146.2,
+      "selection": [
+        "tests/test_isolated_restore_drill.py",
+        "tests/test_pilot_restore_drill_handoff.py",
+        "tests/test_pilot_backup_custody.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_database_audit.py"
+      ],
+      "environment": "new private /tmp PostgreSQL, synthetic external artifacts, subprocess SIGTERM and restart; no preserved database or operational cluster"
+    },
+    "warnings": 2,
+    "total_collected_only": 4053,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "SIGTERM immediately after the temporary server starts but before start() returns stops the server and leaves no receipt",
+      "SIGTERM while a restore child is running kills and reaps that child, stops the temporary server and leaves no receipt",
+      "The exact same custody and quarantine sources can restore successfully in a subsequent new temporary server"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 645,
+    "mypy_source_files": 397,
+    "compileall": "passed",
+    "git_diff_check": "passed"
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "baseline_sql_hashes_checked": "001..053",
+    "all_sql_count": 57,
+    "frozen_files_checked": 45,
+    "original_handoff_hashes_checked": 11,
+    "lock_unchanged": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_pilot_host_or_systemd_changes": 0,
+    "cluster_contacts_or_mutations": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "temporary_restore_directories_remaining": 0
+  },
+  "limits": [
+    "This is a local trusted-fixture-only development drill, not an operational dump provenance or RPO/RTO witness",
+    "SIGKILL, machine power loss and failure of pg_ctl shutdown are not proven to clean up automatically",
+    "The main-thread-only signal guard does not authorize a host service or managed database restore",
+    "P2-D1 and P3-V2 operational acceptance still require a named, approved isolated pilot host and managed database target"
+  ],
+  "next": "Confirm pilot target and approved changes, then independently validate real provider backup/WAL/off-host custody, restore RPO/RTO, external artifacts and host credential/systemd/journald/worker recovery"
+}

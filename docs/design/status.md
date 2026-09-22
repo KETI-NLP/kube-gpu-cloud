@@ -4,6 +4,12 @@
 [검증 JSON](../evidence/pilot-local-restore-execution-2026-09-22.json) →
 [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
 
+**후속 중단 경계 보강:** SIGTERM이 임시 DB 기동 반환 직전 또는 복원 중 발생해도 살아 있는 임시 server를
+상태 확인 후 정지하고 복원 자식을 kill/wait하는 경로를 추가했다. 중단 뒤 동일 입력 재시작도 시험했다.
+[추가 검증 기록](../evidence/pilot-local-restore-cancellation-2026-09-22.json)의 신규 2개 포함 관련 **52/52**가
+통과했고 전체 **4,053개는 수집만** 했다. SIGKILL·전원 단절·
+`pg_ctl` 정지 실패의 자동 정리는 입증하지 않으며 아래 운영 미수용 상태는 그대로다.
+
 **v0.116의 dump 실행 출처 공백에 개발 fixture 전용 실행 경로를 추가했다.** 기존 custody/quarantine exact source와
 원문 SHA를 확인하고, 현재 사용자 전용 `/tmp` dump에 한해 명시 dump/temp/time 예산으로 새 private Unix-socket
 PostgreSQL·`drill` DB를 만든다. 동일 dump를 `pg_restore`로 직접 적용하고 전후 SHA와 기존 read-only DB 상태·

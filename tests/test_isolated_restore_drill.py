@@ -195,3 +195,96 @@ def test_tiny_temporary_storage_budget_stops_new_cluster_without_receipt(tmp_pat
         )
     assert not output.exists()
     assert set(Path("/tmp").glob("gpurestore-*")) == before
+
+
+@pytest.mark.parametrize("stage", ["startup", "restore"])
+def test_sigterm_cleans_partial_start_or_restore_and_restart_succeeds(tmp_path, h, stage):
+    inputs, dump = sources(tmp_path, h, real_dump=True)
+    output = tmp_path / "local-execution.json"
+    before = set(Path("/tmp").glob("gpurestore-*"))
+    runner = r"""
+import importlib.util
+import os
+import signal
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+script = Path(sys.argv[1])
+sys.path.insert(0, str(script.parent))
+spec = importlib.util.spec_from_file_location("drill", script)
+drill = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(drill)
+original_start = drill.LocalPostgres.start
+stage = sys.argv[2]
+
+def start(self):
+    dsn = original_start(self)
+    if stage == "startup":
+        os.kill(os.getpid(), signal.SIGTERM)
+    else:
+        original_popen = drill.subprocess.Popen
+
+        def slow_restore(*args, **kwargs):
+            drill.subprocess.Popen = original_popen
+            process = original_popen(
+                [sys.executable, "-c", "import time; time.sleep(5)"],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            print(f"RESTORE_PID:{process.pid}", flush=True)
+            threading.Timer(0.25, lambda: os.kill(os.getpid(), signal.SIGTERM)).start()
+            return process
+
+        drill.subprocess.Popen = slow_restore
+    return dsn
+
+drill.LocalPostgres.start = start
+try:
+    drill.execute_local_restore(
+        Path(sys.argv[3]), sys.argv[4], Path(sys.argv[5]), sys.argv[6], Path(sys.argv[7]),
+        max_dump_bytes=int(sys.argv[8]), timeout_seconds=30, max_temp_bytes=512 * 1024 * 1024,
+    )
+except InterruptedError:
+    print("INTERRUPTED", flush=True)
+else:
+    raise AssertionError("SIGTERM must interrupt local restore")
+"""
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            runner,
+            str(SCRIPT),
+            stage,
+            str(inputs[0]),
+            inputs[1],
+            str(inputs[2]),
+            inputs[3],
+            str(output),
+            str(dump.stat().st_size),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.strip().splitlines()
+    assert lines[-1] == "INTERRUPTED"
+    if stage == "restore":
+        assert lines[0].startswith("RESTORE_PID:")
+        assert not Path(f"/proc/{int(lines[0].split(':', 1)[1])}").exists()
+    assert not output.exists()
+    assert set(Path("/tmp").glob("gpurestore-*")) == before
+    receipt = drill.execute_local_restore(
+        *inputs,
+        output,
+        max_dump_bytes=dump.stat().st_size,
+        timeout_seconds=60,
+        max_temp_bytes=512 * 1024 * 1024,
+    )
+    assert receipt["local_disposable_restore_executed"] is True
+    assert output.exists()
