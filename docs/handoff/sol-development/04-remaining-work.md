@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.135: [S1 최종 명시 파일 인벤토리](../../design/nri-s1-final-file-inventory-contract.md)는
+고정 로컬 amd64 이미지의 8 layer hash를 재검증하고 whiteout/교체를 접어 최종 7,791개 엔트리의
+경로·일반 파일 해시를 private `/tmp` JSON으로 남겼다. 자체 parser이며 독립 OCI/OS 전체 SBOM,
+취약점/라이선스 검토나 registry pull digest는 아니다. 승인된 registry/보존 범위와 독립 scanner,
+정확한 PSA·RBAC·host 영향이 남아 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.134: [S1 cluster-scope RBAC 이름 점검](../../design/nri-s1-cluster-rbac-name-review.md)은
 지정 `local`의 후보 ClusterRole/Binding 정확한 이름과 두 Namespace를 전후 cluster/node UID·boot·Ready
 대조 사이에서 GET했다. 실제 4개 이름 모두 부재지만 CREATE/`bind`/`escalate` 권한·PSA/hostPath 수용이나

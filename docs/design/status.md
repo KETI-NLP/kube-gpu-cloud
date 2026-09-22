@@ -1,3 +1,24 @@
+# v0.135 현재 상태 — 고정 S1 이미지의 최종 파일 인벤토리
+
+2026-09-22 KST, 기반 `434b8c0`, branch main, schema057. [최종 파일 계약](nri-s1-final-file-inventory-contract.md) →
+[검증 JSON](../evidence/nri-s1-final-file-inventory-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+고정 로컬 amd64 S1 이미지의 config·8 layer hash를 재검증하고 whiteout/교체를 접어 최종 명시 엔트리
+7,791개와 일반 파일 6,106개의 내용 해시를 private `/tmp` 인벤토리로 남겼다. 생성 파일 0600·
+1,144,812 byte와 canonical SHA256을 재대조했다. 관련 로컬 시험 171개 통과, 전체 4,237개는
+수집만 했다. 초기 parser의 루트 표기 실패와 잘못된 합성 시험 기대값은 수정 후 재시험했다.
+
+이는 자체 로컬 파일 인벤토리이지 독립 전체 SBOM·취약점/라이선스 심사나 registry pull digest가 아니다.
+PSA·RBAC·host socket/journal·타 workload 영향도 미검증이고, 실제 cluster/host NRI·DB·중앙 회계
+변경은 0이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다. 다음은 승인된 registry
+대상/보존 범위와 독립 scanner 증거, 정확한 권한·PSA·host 영향 범위를 확보한 뒤 server admission과
+별도 S1 canary를 검토하는 것이다. 독립 allocation/fence·반환·정산은 그 후에도 별도 수용 조건이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.134 현재 상태 — S1 cluster-scope RBAC 이름 읽기 전용 점검
 
 2026-09-22 KST, 기반 `0e50573`, branch main, schema057. [RBAC 이름 검토](nri-s1-cluster-rbac-name-review.md) →

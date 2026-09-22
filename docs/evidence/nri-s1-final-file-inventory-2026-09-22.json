@@ -1,0 +1,69 @@
+{
+  "version": "0.135",
+  "date": "2026-09-22",
+  "base_commit": "434b8c0",
+  "scope": "Pinned local S1 Docker-save final explicit file and regular-content inventory; not independent SBOM, registry or install proof",
+  "implementation": {
+    "config_and_all_layer_diffids_reverified_before_fold": true,
+    "ordinary_and_opaque_whiteouts_apply_to_lower_layers_only": true,
+    "same_layer_additions_preserved_independent_of_whiteout_order": true,
+    "regular_file_contents_sha256_recorded": true,
+    "hardlink_content_pinned_at_creation_and_symlink_not_followed": true,
+    "path_duplicate_escape_unsupported_type_and_invalid_parent_fail_closed": true,
+    "private_new_tmp_output_exclusive_mode": "owner-only parent directory; O_EXCL file mode 0600",
+    "ownership_mode_xattr_package_license_or_vulnerability_covered": false,
+    "independent_sbom_or_registry_pull_verified": false,
+    "install_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "actual_local_image": {
+    "development_host": "san-Precision-5820-Tower",
+    "image_id": "sha256:6fc642cdd592f3037bf0e358b0ccf90888bcb98a62ede3c6a82b8a95beab56da",
+    "architecture": "amd64",
+    "layers_verified": 8,
+    "final_explicit_entries": 7791,
+    "entry_types": {"file": 6106, "directory": 840, "symlink": 843, "hardlink": 2},
+    "inventory_output": "/tmp/gpu-s1-inventory-ribC75/inventory.json",
+    "inventory_output_mode": "0600",
+    "inventory_output_bytes": 1144812,
+    "canonical_inventory_sha256": "73d61f533f8e4cb1fc1ce7f0947d4de592028649d65a79141c4d3b552f5b8aec",
+    "repo_digests": [],
+    "registry_push_or_pull": false,
+    "container_created_or_run": false,
+    "arm64_or_target_node_execution": false,
+    "cluster_host_nri_or_db_mutations": 0,
+    "existing_35_databases_started_or_migrated": false
+  },
+  "tests": {
+    "new_cases": 13,
+    "selected_run_passed": 171,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "total_collected_only": 4237,
+    "full_suite_executed_after_change": false,
+    "environment": "Synthetic Docker-save layers plus S1 local regression with scoped AF_UNIX/loopback permission; actual pinned development-host Docker image read-only",
+    "initial_failures_and_resolution": [
+      "First actual image fold rejected tar root directory '.', then parser accepted it only as a directory and passed",
+      "Initial new test expected child-before-parent replacement to fail; OCI replacement removes the earlier child, so corrected assertion and full selected rerun passed"
+    ]
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed, 672 files already formatted",
+    "mypy_new_script": "1 source file, passed",
+    "design_check": "268 requirement rows, 11 original handoff hashes, 2438 local links, balanced fences",
+    "openapi_snapshot": "current",
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "limits": [
+    "Self-built explicit-entry inventory is not an independently scanned complete image SBOM",
+    "Implicit directories, ownership, mode, extended attributes, file capabilities, package attribution, vulnerabilities and licenses are not covered",
+    "No registry digest, approved destination or target-node pull/run proof",
+    "PSA defaults, exact RBAC subject/rights and host socket/journal impact on other workloads remain unverified",
+    "S1 NotReadyForApproval and P1-O3/V1/V2 independent allocation/fence/full physical GPU return and settlement unaccepted"
+  ],
+  "next_development": "Define approved registry destination/retention and obtain pullable digest plus independent complete OCI/OS SBOM, vulnerability/license review; inspect exact PSA/RBAC and host impact against scope",
+  "next_tests": "Target-architecture pull by digest and independent scanner cross-check; separately scoped server admission, UID-recorded S1 NRI canary/stop, independent release/accounting acceptance"
+}
