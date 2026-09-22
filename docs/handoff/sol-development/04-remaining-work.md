@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.147: [S1 CVE 검토 재생](../../design/nri-s1-cve-review-replay.md)은 두 로컬 이미지의
+고정 private SBOM·Grype 보고서·동일 DB를 읽기 전용으로 대조해 전체 match와 패키지
+source/license metadata가 같음을 확인하고 Critical/High 34개 검토 내용을 새 이미지에 재생했다.
+관련 회귀 65건 통과, 전체 4,333건은 수집만 했다. 실행 도달성·같은 배포판 수정·first-party
+license 정책, registry pull digest/target/PSA/RBAC/host 영향은 남아 S1 `NotReadyForApproval`,
+P1-O3/V1/V2 미수용이다. 다음은 실제 source/입력 경로와 수정판 근거 및 license 결정을 검증한다.
+
 2026-09-22 v0.146: [S1 이미지 내 FTS5 원장 경계·공급자 충돌](../../design/nri-s1-sqlite-boundary-and-vendor-conflicts.md)은
 무해한 합성 FTS5 스키마의 outbox 재개방을 고정 이미지 SQLite 3.40.1에서 거부하고
 거부 DB byte 불변을 확인했다. Perl/glibc/zlib의 Debian 상태·상류 범위 충돌 3건은

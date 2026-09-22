@@ -1,3 +1,21 @@
+# v0.147 현재 상태 — 재빌드 S1 이미지에 CVE 검토 내용 재생
+
+2026-09-22 KST, 기반 `9a5734e`, branch main, schema057. [재생 계약](nri-s1-cve-review-replay.md) →
+[검증 JSON](../evidence/nri-s1-cve-review-replay-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+v0.139와 v0.145의 서로 다른 로컬 S1 이미지에 대한 고정 private SBOM·Grype 보고서·DB를
+읽기 전용으로 대조했다. 전체 match 원문과 패키지 source/license metadata가 같아서 34개
+Critical/High 검토 내용을 새 이미지에 재생했다. 실제 자료 검증과 합성 실패/변조 시험을 분리했고
+관련 회귀 65건 통과(경고 2), 전체 4,333건은 수집만 했다. 검토 재생은 취약 함수 도달성이나
+위험 수용·배포 승인이 아니다. 같은 배포판 수정·first-party license 결정 및 승인된
+registry/target·PSA/RBAC·host 영향은 남았다. 기존 DB·cluster/host NRI·중앙 회계 변경은 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.146 현재 상태 — 이미지 내 FTS5 원장 거부와 공급자 범위 충돌 재확인
 
 2026-09-22 KST, 기반 `dada713`, branch main, schema057. [입력·공급자 검토](nri-s1-sqlite-boundary-and-vendor-conflicts.md) →
