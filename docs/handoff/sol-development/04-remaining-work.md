@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.137: [독립 Syft SBOM 대조](../../design/nri-s1-independent-syft-sbom.md)는
+개발 호스트에서 scanner digest를 고정하고 제품 Docker-save를 비루트·무네트워크로 검사했다.
+기본값 3,270개 파일 해시의 공백을 확인하고 공식 `all` 설정으로 재검사해 dpkg105·Python15
+이름/버전과 일반 파일·hardlink 6,108개 해시를 기존 독립 조회/자체 인벤토리에 모두 대조했다.
+이는 완전 OCI/OS 속성·서명·취약점/라이선스 심사나 제품 registry pull digest가 아니다.
+네 first-party Python license 항목이 없고 target/PSA/RBAC·host 영향이 남아 S1
+`NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 license 정책·취약점 DB 시점과
+승인 registry/대상 pull 및 권한·host 영향이다.
+
 2026-09-22 v0.136: [S1 Docker 평탄화 교차검증](../../design/nri-s1-docker-export-crosscheck.md)은
 개발 호스트의 고정 image에서 미시작·네트워크 없는 임시 컨테이너의 export를 v0.135 private 인벤토리와
 대조했다. Docker 물질화 6경로를 명시 제외한 내용 6,106개·symlink 843개가 일치했고 임시 자료는

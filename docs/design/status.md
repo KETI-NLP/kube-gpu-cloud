@@ -1,3 +1,25 @@
+# v0.137 현재 상태 — 독립 Syft의 S1 패키지·일반 파일 해시 대조
+
+2026-09-22 KST, 기반 `d9bf706`, branch main, schema057. [독립 SBOM 검증](nri-s1-independent-syft-sbom.md) →
+[검증 JSON](../evidence/nri-s1-independent-syft-sbom-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+공식 digest로 고정한 nonroot Syft v1.52.0을 개발 호스트에서 무네트워크·읽기 전용으로 실행했다.
+기본 SBOM은 패키지 소유 파일 해시 3,270개만 담아 공백 2,838개가 확인됐다. 공식 `all` 설정으로
+재스캔한 CycloneDX1.7에서는 dpkg 105·Python 15개 이름/버전과 최종 일반 파일·hardlink 해시
+6,108개가 기존 이미지 내부 조회/자체 인벤토리와 전부 일치했다. 관련 로컬 시험 193개 통과,
+전체 4,259개는 수집만 했다. 첫 128MB tmpfs 스캔 실패 후 1GB로 재실행해 성공한 경위를 보존한다.
+
+scanner digest pin은 서명 검증이 아니고, SBOM 자체에는 제품 image ID가 들어 있지 않다.
+symlink/모드/xattr 및 scanner 완전성, 네 first-party Python 패키지 license 표기, 취약점 심사와
+제품 registry pull digest/target 실행은 미완료다. 실제 cluster/host NRI·기존 DB·중앙 회계 변경은 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다. 다음은 license 정책·독립 취약점 DB
+검증과 승인된 registry/대상 pull, 정확한 PSA/RBAC·host 영향 대조다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.136 현재 상태 — S1 자체 파일 인벤토리·Docker 평탄화 교차검증
 
 2026-09-22 KST, 기반 `7aaed73`, branch main, schema057. [Docker export 대조](nri-s1-docker-export-crosscheck.md) →
