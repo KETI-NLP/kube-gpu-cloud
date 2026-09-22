@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.162: [H200 pilot 노드 가시성 대조](../../design/h200-pilot-node-visibility.md)에서
+현재 namespace의 실행 Pod 16개 중 15개가 서로 다른 H200 노드에 각 GPU
+8개를 요청함을 확인했다. 선언적 요청이며 물리 점유·전체 여유량은 아니다.
+특정 Node GET도 403이라 UID/boot/host 영향은 미확인이다. 공유 namespace에
+시험 workload를 추가하지 않았다. 다음 필수 티켓은 **전용 격리 pilot
+namespace와 정확한 비공유 node/host·관리 주체/권한·managed DB/registry 및
+host 변경·rollback 범위 확정**이다. 그 범위에서 S1 공급망·PSA/RBAC·host
+영향을 대조하고 실제 S1 canary→독립 allocation/fence→중앙 usage/release·
+원장·Credit을 검증한다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용.
+
 2026-09-23 v0.161: [H200 pilot 읽기 전용 범위 대조](../../design/h200-pilot-readonly-scope.md)는
 사용자 승인 H200 context에 접속해 API 버전을 확인했으나 Node/Namespace
 LIST와 `kube-system` GET은 403이었다. 기존 context namespace의 Pod 842개,

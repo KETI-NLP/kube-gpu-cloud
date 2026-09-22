@@ -1,0 +1,50 @@
+{
+  "revision": "v0.162-h200-pilot-node-visibility",
+  "date": "2026-09-23",
+  "base_commit": "d2a2623",
+  "scope": "Read-only running Pod GPU request aggregate, exact Node GET and ResourceQuota GPU fields in the approved H200 context",
+  "context": "5a068f30-1b7c-11f1-9ccf-246e96592200@mlx-kpb4r/p-keti-airc-h200-128",
+  "namespace": "p-keti-airc-h200-128",
+  "running_pod_snapshot": {
+    "total": 16,
+    "h200_prefix_nodes_with_one_running_pod_requesting_eight_gpus_each": 15,
+    "declared_gpu_requests_on_those_pods": 120,
+    "cpu_node_pods_with_no_gpu_request": 1,
+    "all_cluster_nodes_enumerated": false,
+    "physical_gpu_occupancy_verified": false,
+    "node_allocatable_verified": false,
+    "other_namespace_workloads_verified": false
+  },
+  "node_permission": {
+    "sample_name": "h200-03-w-4109",
+    "self_subject_access_review_get_specific": false,
+    "actual_get": "403 Forbidden",
+    "node_uid_boot_or_nri_verified": false
+  },
+  "resourcequota_snapshot": {
+    "total": 11,
+    "quota_with_gpu_request_field": "test-zone-quota",
+    "requests_nvidia_com_gpu_hard": "0",
+    "requests_nvidia_com_gpu_used": "0",
+    "quota_applicability_to_pilot_workload_verified": false,
+    "gpu_admission_inferred": false
+  },
+  "mutations": {
+    "persistent_kubernetes_resources": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0
+  },
+  "tests": {
+    "product_tests_run_this_revision": 0,
+    "previous_clean_local_full_suite": "v0.160: 4,411/4,411 before this read-only discovery; product code unchanged"
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Provide dedicated isolated H200 pilot namespace/node, scoped principal/RBAC and host impact/rollback, managed DB and pullable registry digest; then S1 canary and independent source-to-central accounting acceptance"
+}

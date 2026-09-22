@@ -1,3 +1,24 @@
+# v0.162 현재 상태 — H200 pilot 노드 가시성·GPU 요청 대조
+
+2026-09-23 KST, 기반 `d2a2623`, branch main, schema057.
+[노드 가시성 대조](h200-pilot-node-visibility.md) →
+[검증 JSON](../evidence/h200-pilot-node-visibility-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+현재 namespace의 실행 Pod 16개 중 15개가 서로 다른 H200 노드에서 각각
+GPU 8개를 요청한다. 이는 선언적 요청이며 물리 점유나 클러스터 전체 여유량
+증거가 아니다. 특정 Node GET도 403이다. 전용 격리 node/namespace·권한·
+host 영향 범위가 확인되지 않아 공유 namespace에 새 GPU/host 작업을 만들지
+않았다. Kubernetes/host/DB/GPU/회계 변경 0, 제품 시험 0건(변경 전 로컬
+전수 4,411/4,411 통과). S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용.
+다음은 전용 격리 대상과 관리 주체·RBAC, managed DB·registry 및 host 변경·
+rollback 범위를 특정한 후 S1 canary→실제 독립 반환·정산을 수용한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.161 현재 상태 — H200 격리 pilot 읽기 전용 범위 대조
 
 2026-09-23 KST, 기반 `fc2eedb`, branch main, schema057.
