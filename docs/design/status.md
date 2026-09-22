@@ -1,3 +1,26 @@
+# v0.144 현재 상태 — S1 SQLite outbox 기존 파일 입력 사전 검증
+
+2026-09-22 KST, 기반 `ea967a8`, branch main, schema057. [설계·경계](nri-s1-outbox-input-boundary.md) →
+[검증 JSON](../evidence/nri-s1-outbox-input-boundary-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+S1 canary의 실제 등록·TLS 응답·SQLite·NRI socket 순서를 대조했다. 기존 SQLite 원장을
+다시 열 때 owner/단일 링크 정규 파일을 검사하고 `trusted_schema=OFF`, 고정 스키마
+사전 검증을 추가했다. 변조 FTS5/view/trigger/table·필수 trigger 누락 및 링크 파일
+거부와 정상 부분 생성·과거 archive 스키마·서명 tail 재시작을 합성 시험했다.
+관련 로컬 회귀 56건 통과(경고 2), 전체 4,323건은
+수집만 했다. 최초 기본 샌드박스의 socket 거부와 `PYTHONPATH` 누락 수집 오류는
+수정 후 별도 시험으로 재확인했다. 기존 DB·cluster/host NRI·중앙 회계 변경은 0이다.
+
+이 변경은 SQLite parser 전체 격리나 FTS5 CVE 수정·34개 비노출 판정이 아니다.
+고정 v0.139 이미지는 아직 재빌드/재스캔하지 않았다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2 미수용. 다음은 변경 이미지의 잠금 빌드·독립 스캔, 남은 CVE/라이선스
+결정 및 승인된 registry/target·PSA/RBAC·host 영향 대조다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.143 현재 상태 — S1 Critical/High 34개 원문 발동 조건 고정
 
 2026-09-22 KST, 기반 `359d103`, branch main, schema057. [입력 조건 카탈로그](nri-s1-cve-prerequisite-catalog.md) →

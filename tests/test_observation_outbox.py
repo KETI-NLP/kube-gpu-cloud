@@ -4,8 +4,10 @@
 
 import copy
 import json
+import os
 import shutil
 import socket
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -198,6 +200,105 @@ def test_receipt_mismatch_and_private_paths(h, obs, tmp_path):
     other["runtime_version"] = "changed"
     with pytest.raises(ValueError):
         ObservationOutbox(tmp_path / "outbox", other)
+
+
+@pytest.mark.parametrize("change", ["fts5", "view", "trigger", "table", "missing-trigger"])
+def test_restart_rejects_unexpected_or_rewritten_sqlite_schema(tmp_path, change):
+    key, reg = registration()
+    directory = tmp_path / "outbox"
+    box = ObservationOutbox(directory, reg, key)
+    box.close()
+    path = directory / "observation.sqlite"
+    with sqlite3.connect(path) as connection:
+        if change == "fts5":
+            connection.execute("CREATE VIRTUAL TABLE injected USING fts5(content)")
+        elif change == "view":
+            connection.execute("CREATE VIEW injected AS SELECT * FROM batches")
+        elif change == "trigger":
+            connection.execute("DROP TRIGGER batch_delete")
+            connection.execute(
+                "CREATE TRIGGER batch_delete BEFORE DELETE ON batches BEGIN SELECT 1; END"
+            )
+        elif change == "missing-trigger":
+            connection.execute("DROP TRIGGER batch_delete")
+        else:
+            connection.execute("DROP TABLE quarantine")
+            connection.execute("CREATE TABLE quarantine(reason TEXT, extra TEXT)")
+    expected = "OutboxSchemaIncomplete" if change == "missing-trigger" else "OutboxSchemaChanged"
+    with pytest.raises(ValueError, match=expected):
+        ObservationOutbox(directory, reg)
+    with sqlite3.connect(path) as connection:
+        assert connection.execute("SELECT count(*) FROM batches").fetchone() == (0,)
+
+
+def test_outbox_file_identity_rejects_hardlink_and_symlink(tmp_path):
+    key, reg = registration()
+    directory = tmp_path / "outbox"
+    directory.mkdir(mode=0o700)
+    target = tmp_path / "target"
+    target.touch(mode=0o600)
+    path = directory / "observation.sqlite"
+    os.link(target, path)
+    with pytest.raises(ValueError, match="PrivateOutboxRequired"):
+        ObservationOutbox(directory, reg, key)
+    path.unlink()
+    path.symlink_to(target)
+    with pytest.raises(ValueError, match="OutboxSymlink"):
+        ObservationOutbox(directory, reg, key)
+
+
+def test_partial_outbox_schema_restarts_and_disables_trusted_schema(tmp_path):
+    key, reg = registration()
+    directory = tmp_path / "outbox"
+    directory.mkdir(mode=0o700)
+    path = directory / "observation.sqlite"
+    with sqlite3.connect(path) as connection:
+        connection.execute("CREATE TABLE scope(body TEXT PRIMARY KEY)")
+    path.chmod(0o600)
+    box = ObservationOutbox(directory, reg, key)
+    try:
+        assert box.c.execute("PRAGMA trusted_schema").fetchone() == (0,)
+        assert box.status()["retained"] == 0
+    finally:
+        box.close()
+
+
+def test_signed_local_tail_survives_schema_preflight_restart(tmp_path):
+    key, reg = registration()
+    directory = tmp_path / "outbox"
+    body = batches(reg)[0]
+    box = ObservationOutbox(directory, reg, key)
+    try:
+        put(box, body)
+    finally:
+        box.close()
+    reopened = ObservationOutbox(directory, reg)
+    try:
+        assert reopened.lookup(body["session_id"], body["sequence"], digest(body))
+        assert reopened.status()["retained"] == 1
+    finally:
+        reopened.close()
+
+
+def test_legacy_base_schema_adds_archive_objects_without_losing_tail(tmp_path):
+    key, reg = registration()
+    directory = tmp_path / "outbox"
+    body = batches(reg)[0]
+    box = ObservationOutbox(directory, reg, key)
+    try:
+        put(box, body)
+    finally:
+        box.close()
+    with sqlite3.connect(directory / "observation.sqlite") as connection:
+        connection.execute("DROP TRIGGER archive_witness_update")
+        connection.execute("DROP TRIGGER archive_witness_delete")
+        connection.execute("DROP TABLE archive_witnesses")
+    reopened = ObservationOutbox(directory, reg)
+    try:
+        assert reopened.lookup(body["session_id"], body["sequence"], digest(body))
+        assert reopened.c.execute("SELECT count(*) FROM archive_witnesses").fetchone() == (0,)
+    finally:
+        reopened.close()
 
 
 def test_local_sequence_conflict_no_overwrite(tmp_path):

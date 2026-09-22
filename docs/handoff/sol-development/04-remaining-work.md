@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.144: [S1 SQLite outbox 입력 경계](../../design/nri-s1-outbox-input-boundary.md)는
+기존 파일의 owner/단일 링크·고정 스키마 및 `trusted_schema=OFF`를 NRI socket 전
+확인한다. 필수 불변 trigger 누락은 거부하고 과거 archive 스키마는 tail을 보존한다.
+합성 변조/재시작 시험과 관련 회귀 56건 통과, 전체 4,323건은 수집만 했다.
+이 변경은 FTS5 CVE 수정·전체 reachability 판정이 아니며 고정 이미지 재빌드/재스캔,
+남은 CVE/first-party license 결정과 승인된 registry/target·PSA/RBAC·host 영향이 남았다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.143: [S1 34개 발동 조건 카탈로그](../../design/nri-s1-cve-prerequisite-catalog.md)는
 고정 Grype 원문·공급자 스냅샷에 각 ID의 입력 조건을 누락 없이 연결하고 임의 waiver/문구 변조를
 거부한다. 격리 이미지에서 SQLite FTS5 기능 및 glibc/Perl/zlib 설치 버전을 실측했지만 취약

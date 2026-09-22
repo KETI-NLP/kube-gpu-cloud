@@ -1,0 +1,23 @@
+{
+  "schema": "nri-s1-outbox-input-boundary-v1",
+  "date": "2026-09-22",
+  "scope": "local source-only SQLite outbox preflight; no cluster or retained DB mutation",
+  "source_base": "ea967a8",
+  "synthetic_tests_passed": 9,
+  "related_regression_passed": 56,
+  "related_regression_warnings": 2,
+  "suite_collected_only": 4323,
+  "commands": [
+    ".venv/bin/pytest -q tests/test_observation_outbox.py -k 'restart_rejects or file_identity or partial_outbox or signed_local_tail or legacy_base_schema'",
+    "PYTHONPATH=. .venv/bin/pytest -q tests/test_observation_outbox.py tests/test_observation_archive_outbox.py tests/test_nri_canary.py",
+    "PYTHONPATH=. .venv/bin/pytest --collect-only -q tests",
+    ".venv/bin/ruff check packages/agent/src/gpu_platform_agent/observation_outbox.py packages/agent/src/gpu_platform_agent/observation_archive.py tests/test_observation_outbox.py"
+  ],
+  "initial_sandbox_socket_errors": 2,
+  "initial_unset_pythonpath_collection_errors": 12,
+  "fixed_local_image_rebuilt": false,
+  "fixed_local_image_rescanned": false,
+  "s1_ready_for_approval": false,
+  "allocation_or_release_authority": false,
+  "cve_waiver": false
+}

@@ -6,14 +6,16 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import uuid
 from gpu_platform_evidence.observation import check, verify
 
-
-def initialize(connection):
-    connection.executescript("""
+SCHEMA = """
         CREATE TABLE IF NOT EXISTS archive_witnesses(session TEXT,seq INTEGER,state INTEGER CHECK(state IN (1,2)),body TEXT NOT NULL,
          PRIMARY KEY(session,seq,state),FOREIGN KEY(session,seq) REFERENCES batches(session,seq));
         CREATE TRIGGER IF NOT EXISTS archive_witness_update BEFORE UPDATE ON archive_witnesses BEGIN SELECT RAISE(ABORT,'immutable archive witness'); END;
         CREATE TRIGGER IF NOT EXISTS archive_witness_delete BEFORE DELETE ON archive_witnesses BEGIN SELECT RAISE(ABORT,'retained archive witness'); END;
-    """)
+    """
+
+
+def initialize(connection):
+    connection.executescript(SCHEMA)
 
 
 def negotiate(remote):

@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sqlite3
+import stat
 from pathlib import Path
 
 from gpu_platform_evidence import canonical, digest
@@ -11,29 +12,7 @@ from gpu_platform_evidence.observation import ZERO, check, registration, signed,
 
 from gpu_platform_agent import observation_archive
 
-
-class ObservationOutbox:
-    def __init__(self, directory, registered, private_key=None):
-        registration(registered)
-        self.directory = Path(directory)
-        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-        check(
-            not self.directory.is_symlink() and self.directory.stat().st_mode & 0o077 == 0,
-            "PrivateOutboxRequired",
-        )
-        path = self.directory / "observation.sqlite"
-        check(not path.is_symlink(), "OutboxSymlink")
-        if not path.exists():
-            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-            os.close(fd)
-        check(path.stat().st_mode & 0o077 == 0, "PrivateOutboxRequired")
-        self.registered, self.private_key = registered, private_key
-        self.c = sqlite3.connect(path, timeout=5)
-        self.c.execute("PRAGMA journal_mode=DELETE")
-        self.c.execute("PRAGMA synchronous=FULL")
-        self.c.execute("PRAGMA foreign_keys=ON")
-        self.c.execute("PRAGMA max_page_count=16384")
-        self.c.executescript("""
+SCHEMA = """
           CREATE TABLE IF NOT EXISTS scope(body TEXT PRIMARY KEY);
           CREATE TABLE IF NOT EXISTS batches(session TEXT,seq INTEGER,raw TEXT NOT NULL,envelope TEXT NOT NULL,PRIMARY KEY(session,seq));
           CREATE TABLE IF NOT EXISTS acks(session TEXT,seq INTEGER,receipt TEXT NOT NULL,PRIMARY KEY(session,seq),FOREIGN KEY(session,seq) REFERENCES batches(session,seq));
@@ -42,9 +21,79 @@ class ObservationOutbox:
           CREATE TRIGGER IF NOT EXISTS batch_delete BEFORE DELETE ON batches BEGIN SELECT RAISE(ABORT,'retained observation'); END;
           CREATE TRIGGER IF NOT EXISTS ack_update BEFORE UPDATE ON acks BEGIN SELECT RAISE(ABORT,'immutable receipt'); END;
           CREATE TRIGGER IF NOT EXISTS ack_delete BEFORE DELETE ON acks BEGIN SELECT RAISE(ABORT,'retained receipt'); END;
-        """)
-        observation_archive.initialize(self.c)
+        """
+
+
+def _schema_rows(connection):
+    return {
+        row[1]: row
+        for row in connection.execute("SELECT type,name,tbl_name,sql FROM sqlite_schema")
+    }
+
+
+def _expected_schema_rows():
+    with sqlite3.connect(":memory:") as expected:
+        expected.executescript(SCHEMA)
+        base = _schema_rows(expected)
+        expected.executescript(observation_archive.SCHEMA)
+        return base, _schema_rows(expected)
+
+
+class ObservationOutbox:
+    def __init__(self, directory, registered, private_key=None):
+        registration(registered)
+        self.directory = Path(directory)
+        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        directory_stat = self.directory.lstat()
+        check(
+            stat.S_ISDIR(directory_stat.st_mode)
+            and directory_stat.st_uid == os.geteuid()
+            and directory_stat.st_mode & 0o077 == 0,
+            "PrivateOutboxRequired",
+        )
+        path = self.directory / "observation.sqlite"
+        check(not path.is_symlink(), "OutboxSymlink")
+        if not path.exists():
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            os.close(fd)
+        path_stat = path.lstat()
+        check(
+            stat.S_ISREG(path_stat.st_mode)
+            and path_stat.st_uid == os.geteuid()
+            and path_stat.st_nlink == 1
+            and path_stat.st_mode & 0o077 == 0,
+            "PrivateOutboxRequired",
+        )
+        self.registered, self.private_key = registered, private_key
+        self.c = sqlite3.connect(path, timeout=5)
         try:
+            self.c.execute("PRAGMA trusted_schema=OFF")
+            check(self.c.execute("PRAGMA trusted_schema").fetchone() == (0,), "UntrustedSchema")
+            base, expected = _expected_schema_rows()
+            found = _schema_rows(self.c)
+            check(
+                all(expected.get(name) == row for name, row in found.items()),
+                "OutboxSchemaChanged",
+            )
+            if not base.keys() <= found.keys():
+                check(
+                    not found
+                    or (
+                        "scope" in found
+                        and not self.c.execute("SELECT 1 FROM scope LIMIT 1").fetchone()
+                        and (
+                            "batches" not in found
+                            or not self.c.execute("SELECT 1 FROM batches LIMIT 1").fetchone()
+                        )
+                    ),
+                    "OutboxSchemaIncomplete",
+                )
+            self.c.execute("PRAGMA journal_mode=DELETE")
+            self.c.execute("PRAGMA synchronous=FULL")
+            self.c.execute("PRAGMA foreign_keys=ON")
+            self.c.execute("PRAGMA max_page_count=16384")
+            self.c.executescript(SCHEMA)
+            observation_archive.initialize(self.c)
             with self.c:
                 old = self.c.execute("SELECT body FROM scope").fetchall()
                 value = canonical(registered).decode()
