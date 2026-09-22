@@ -1,0 +1,74 @@
+{
+  "version": "0.122",
+  "date": "2026-09-22",
+  "base_commit": "312b24f",
+  "scope": "P1-O1/O2 S0 injected-connection NRI canary source preflight and bounded durable session; S1 live installation unaccepted",
+  "implementation": {
+    "owner_only_registration_and_key_file_checked": true,
+    "duplicate_json_and_final_symlink_rejected": true,
+    "registered_public_key_matches_private_key": true,
+    "registered_boot_matches_local_proc_boot": true,
+    "existing_private_outbox_head_and_registration_checked_before_register": true,
+    "single_session_max_seconds": 300,
+    "local_expiry_retains_gap": true,
+    "automatic_reconnect_or_central_upload": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases_collected": 8,
+    "expanded_run": {
+      "selected_cases": 155,
+      "passed": 155,
+      "failed": 0,
+      "elapsed_seconds": 214.77,
+      "selection": [
+        "tests/test_nri_canary.py",
+        "tests/test_nri_protocol.py",
+        "tests/test_observation_outbox.py",
+        "tests/test_observation_ingest.py",
+        "tests/test_observation_bindings.py",
+        "tests/test_user_serving_observations.py",
+        "tests/test_observation_contract.py",
+        "tests/test_observation_archive_outbox.py"
+      ],
+      "environment": "local scripted transport and AF_UNIX socketpair, private temporary SQLite outbox, local API and disposable PostgreSQL fixtures; no live NRI host socket"
+    },
+    "sandbox_attempt_before_local_socket_permission": {
+      "selected_cases": 74,
+      "passed": 35,
+      "setup_errors": 39,
+      "reason": "local AF_UNIX socket send returned EPERM in restricted sandbox; same selection later passed in locally permitted test execution",
+      "counted_as_success": false
+    },
+    "warnings": 2,
+    "total_collected_only": 4075,
+    "full_suite_executed_after_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 local tests, before newer changes"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 650,
+    "mypy_source_files": 396,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "live": {
+    "cluster_or_host_mutations": 0,
+    "nri_host_socket_access_or_plugin_registration": false,
+    "current_cluster_and_node_uid_independently_verified": false,
+    "gpu_allocation_fence_or_physical_return_verified": false,
+    "managed_database_contact": false
+  },
+  "limits": [
+    "No OCI image digest/SBOM, deployable manifest, host socket dialer, or independent current cluster/node UID provider exists for S1",
+    "The retained NRI projection is sanitized, not original RPC wire, and never proves allocation, fence, release or accounting eligibility",
+    "This local canary cannot establish runtime impact, live source freshness, P1-O3/V1/V2 acceptance or P2-D1/P3 operational recovery"
+  ],
+  "next_development": "Add independently authenticated current cluster/node UID pin and prepare exact S1 image/manifest, socket and journal access, RBAC impact, UID-guarded rollback as an offline reviewed artifact; do not register plugin under existing CPU approval",
+  "next_tests": "Offline image/manifest render and permissions checks, then separately scoped live NRI sanitized projection/head/ACK/Gap/restart and runtime-impact canary; independently prove allocation/fence/full release before existing usage/release ledger/Credit settlement, then two-node GPU user model and managed DB/host restore"
+}

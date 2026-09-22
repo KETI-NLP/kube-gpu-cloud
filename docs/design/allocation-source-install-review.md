@@ -1,5 +1,7 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+후속 v0.122의 [로컬 canary 사전검사](nri-canary-preflight-contract.md)는 등록/key/boot/outbox를 확인하는 주입 연결 실행기만 추가한다. image/manifest·현재 node UID provider·socket 권한 검토가 아직 없으므로 이 문서의 S1 `NotReadyForApproval` 판정과 host-level 변경 범위는 유지한다.
+
 2026-09-18. [source 조사](allocation-source-review.md)와 [다음 구현](allocation-lifecycle-v2-design.md)에 대한 배포 검토다. **판정: 실제 authority 설치는 NoGo, NRI 관측 canary는 NotReadyForApproval.** 배포 가능한 image/manifest는 아직 없으며 이번에 설치/등록/설정 변경을 하지 않았다. 아래 객체/자원은 설계 상한이지 렌더링 완료된 manifest 실측 수가 아니다.
 
 ## 범위별 결정

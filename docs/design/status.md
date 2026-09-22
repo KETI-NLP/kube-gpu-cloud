@@ -1,3 +1,24 @@
+# v0.122 현재 상태 — NRI canary 등록 전 사전검사와 단일 세션
+
+2026-09-22 KST, 기반 `312b24f`, branch main, schema057. [사전검사 계약](nri-canary-preflight-contract.md) →
+[검증 JSON](../evidence/nri-canary-preflight-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+owner-only 등록·개인키의 공개키 일치, 현재 boot ID, 기존 private outbox 등록/head를 NRI 등록 전 확인하는
+주입 연결 canary 실행기를 추가했다. 단일 세션 최대300초·로컬 종료 Gap, EOF 실패·재접속 없음, 로컬 commit 뒤
+projection ACK만 허용한다. 관련 시험의 실제 실행 수와 전체 수집 수는 검증 JSON에 분리한다. 개발 sandbox의
+AF_UNIX 송신 EPERM으로 최초 확대 회귀가 setup 실패했고, 같은 로컬 socketpair 범위의 허용 실행에서 재검증했다.
+
+이것은 S0 로컬 증거다. host socket dialer/OCI image·manifest·현재 cluster/node UID provider가 없어서
+S1은 설치 준비 완료가 아니며 실제 plugin 등록·노드 변경은 없었다. 독립 allocation/fence/전체 GPU 반환,
+P1-V1/V2·P2-D1/P3-V2 운영 수용도 그대로 미완료다. 다음 개발은 UID provider 및 배포 artifact의 offline
+권한/영향/rollback 고정이고, 다음 시험은 실제 source의 sanitised projection 원문/head/ACK/Gap·재시작 canary를 승인 범위 대조 후
+수행하는 것이다. 기존 중앙 usage/release·원장·Credit은 변경하지 않았다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.121 현재 상태 — NRI 정상 idle과 내구 outbox 경계
 
 2026-09-22 KST, 기반 `f705cb5`, branch main, schema057. [idle 계약](nri-observer-idle-contract.md) →

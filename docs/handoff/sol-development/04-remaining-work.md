@@ -4,6 +4,8 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.122: [NRI 로컬 canary 사전검사](../../design/nri-canary-preflight-contract.md)는 등록/key/boot/outbox pin과 300초 단일 세션·Gap을 구현했다. 실제 socket dialer·image/manifest·현재 cluster/node UID 조회가 없어 S1 설치는 아직 `NotReadyForApproval`이다. 다음은 독립 UID provider와 배포 artifact의 offline 권한/영향/rollback 검증이며, 기존 CPU 승인으로 plugin 등록하지 않는다.
+
 2026-09-22 v0.121: [NRI 정상 idle 경계](../../design/nri-observer-idle-contract.md)를 로컬 구현·시험했다. 이는 P1-O1/O2의 S0 관측 안정성 보강일 뿐 S1 실제 plugin 등록이나 P1-O3 allocation/fence 수용이 아니다. 다음은 S1 배포 image/manifest·정확한 host socket/journal 권한·현재 UID/boot·영향/rollback을 고정하고 승인 범위와 대조하는 작업이다. 실제 canary와 독립 source/반환 검증 없이는 V1/V2를 완료로 바꾸지 않는다.
 
 ## 1. 실행 순서와 완료 판정
