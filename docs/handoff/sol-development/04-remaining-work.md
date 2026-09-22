@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.126: [S1 읽기 전용 사전점검](../../design/nri-s1-readonly-preflight-contract.md)은
+UID10001 socket/journal/key·로컬 boot와 등록 cluster/node UID/boot·10객체 이름 충돌을 별도 조회한다.
+CLI/포트와 fake API·임시 socket 시험은 로컬 완료다. 실제 workstation1/cluster 조회, 다른 workload 영향,
+PSA/RBAC·token/소켓 접근, server dry-run, pullable image/전체 SBOM, 생성 UID/rollback은 여전히 미수용이다.
+다음은 대상·허용 조회 범위를 현재 승인과 대조한 실제 읽기 전용 snapshot과 공급망·dry-run 증거다.
+
 2026-09-22 v0.125: [S1 비루트 토큰·로컬 image](../../design/nri-s1-image-token-contract.md)는
 token reader를 열린 파일 단위로 강화하고 UID10001 후보, lock 기반 wheel/의존성 컨텍스트와 개발 호스트
 amd64 로컬 OCI build를 검증했다. registry pull digest·전체 OCI/OS SBOM·현재 kubelet token/host socket/

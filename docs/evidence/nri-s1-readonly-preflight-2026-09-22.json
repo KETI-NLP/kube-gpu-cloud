@@ -1,0 +1,87 @@
+{
+  "version": "0.126",
+  "date": "2026-09-22",
+  "base_commit": "6bf676c",
+  "scope": "P1 S1 local read-only host and cluster preflight ports; no live target access or install authority",
+  "implementation": {
+    "host_fixed_socket_and_source_journal_paths": true,
+    "host_local_boot_socket_parent_posix_mode_uid10001_private_files_and_attempt_checked": true,
+    "host_socket_connect_or_key_bytes_read": false,
+    "cluster_expected_uid_boot_ready_runtime_and_ten_exact_names_get_only": true,
+    "cluster_404_treated_only_as_instant_name_absence": true,
+    "cluster_403_or_uid_boot_mismatch_fail_closed": true,
+    "host_cli_fixed_targets_and_review_only_output": true,
+    "install_authorized_by_either_report": false,
+    "uid_guarded_rollback_ready": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases_since_previous_commit": 14,
+    "total_collected_only": 4140,
+    "expanded_run": {
+      "selection": [
+        "tests/test_nri_s1_preflight.py",
+        "tests/test_nri_s1_review.py",
+        "tests/test_nri_canary.py",
+        "tests/test_nri_s1_image.py",
+        "tests/test_kubernetes_https.py",
+        "tests/test_observation_outbox.py",
+        "tests/test_nri_protocol.py"
+      ],
+      "passed": 142,
+      "failed": 0,
+      "warnings": 2,
+      "elapsed_seconds": 24.45,
+      "environment": "temporary local AF_UNIX socket, fake Kubernetes GET/404/403 and synthetic registration; no real cluster/target node"
+    },
+    "initial_runner_error": "First rerun omitted PYTHONPATH=. and could not import the repository-local scripts package during collection; corrected invocation passed 142/142. No product assertion failed.",
+    "full_suite_executed_after_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 local tests before newer changes"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 658,
+    "mypy_product_and_build_script_source_files": 401,
+    "supplemental_unscoped_mypy_packages_plus_all_scripts": "134 existing diagnostics in 26 unmodified script files; scoped product and S1 build script check passed",
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "local_package": {
+    "build_context": "/tmp/gpu-nri-s1-context-ontzfaww",
+    "agent_wheel_sha256": "2d40c788680e3343783c24048d6a0a18721ee0acffef93f56ec6bc7537d67652",
+    "image_tag": "gpu-platform-nri-s1:local-v0126-final",
+    "local_image_id": "sha256:ca7c9357357fa0eb86ab0dbc408807ddcf8246dbe1311782f0d875b6ec4907a6",
+    "architecture": "amd64",
+    "user": "10001:10001",
+    "repo_digests": [],
+    "offline_wheels_and_hash_pinned_dependencies": true,
+    "pip_check_and_import_at_build": "passed",
+    "no_network_no_mount_read_only_host_preflight_help": "passed",
+    "complete_oci_os_sbom_or_multiarch_registry_digest": false
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "development_host_nri_socket_present": false,
+    "intended_s1_node": "workstation1",
+    "target_host_or_cluster_get_executed": false,
+    "target_principal_rbac_psa_token_or_egress_verified": false,
+    "server_dry_run_or_apply": false,
+    "node_or_nri_socket_mutations": 0,
+    "development_host_changes": ["created two new local S1 image tags and temporary /tmp build contexts"],
+    "existing_35_databases_started_or_migrated": false,
+    "managed_database_contact": false
+  },
+  "limits": [
+    "Host POSIX metadata snapshot is not socket connect, ACL/LSM, projected-token or key-content verification",
+    "Cluster GET-only name snapshot does not prove credential subject, RBAC, Pod Security, dry-run admission or absence after the snapshot",
+    "Synthetic candidate and fake API are not allocation/fence, full GPU return, UID-owned rollback or settlement authority",
+    "Local image ID has no pullable RepoDigest or complete OCI/OS SBOM"
+  ],
+  "next_development": "Identify exact workstation1/cluster read-only credential and approved scope, then capture current source UID/boot/socket/journal/PSA/RBAC/impact snapshot; complete pullable image/SBOM and UID-guarded install/rollback plan",
+  "next_tests": "Read-only target host and cluster preflight plus server dry-run when exact credential/scope is confirmed; only after reviewed S1 approval, live sanitized projection/head/ACK/Gap/restart with UID cleanup and independently verified allocation/fence/full release before central settlement"
+}

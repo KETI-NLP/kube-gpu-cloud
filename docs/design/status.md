@@ -1,3 +1,25 @@
+# v0.126 현재 상태 — S1 노드·클러스터 읽기 전용 사전점검 포트
+
+2026-09-22 KST, 기반 `6bf676c`, branch main, schema057. [사전점검 계약](nri-s1-readonly-preflight-contract.md) →
+[검증 JSON](../evidence/nri-s1-readonly-preflight-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+고정 host socket/journal/key 메타데이터·로컬 boot와 cluster/node UID/boot·후보10객체 이름 충돌을 분리해
+읽기 전용으로 검사하는 S1 포트를 추가했다. host CLI는 소켓 connect·key 읽기·파일 변경을 하지 않고,
+cluster 포트는 reviewer 후 GET만 수행한다. 두 결과 모두 설치 미승인으로 고정한다. 새 CLI가 포함된
+개발 호스트 amd64 로컬 이미지를 빌드해 무네트워크·무mount 도움말을 확인했다. 실제 시험 수·전체 수집 수는
+검증 JSON에 분리했다.
+
+현재 개발 호스트는 workstation1이 아니며 NRI socket도 없다. 실제 target host/cluster UID·권한·PSA·
+다른 workload 영향·server dry-run·생성 UID/rollback은 조사하지 않았다. 로컬 image ID는 registry digest가
+아니고 완전 OCI SBOM·multiarch도 없다. 기존 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다.
+다음은 정확한 대상·읽기 범위와 승인 이력을 대조해 실제 metadata/cluster snapshot 및 공급망·dry-run 자료를
+확보하는 일이다. 새 host-level 설치·NRI 등록/회계/원장은 변경하지 않았다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.125 현재 상태 — S1 비루트 토큰 경계와 로컬 OCI image
 
 2026-09-22 KST, 기반 `47ea3e6`, branch main, schema057. [이미지·토큰 계약](nri-s1-image-token-contract.md) →
