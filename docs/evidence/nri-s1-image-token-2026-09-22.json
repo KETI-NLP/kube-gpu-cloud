@@ -1,0 +1,92 @@
+{
+  "version": "0.125",
+  "date": "2026-09-22",
+  "base_commit": "47ea3e6",
+  "scope": "P1 S1 non-root projected-token boundary and local amd64 OCI image; no cluster install, NRI registration, allocation or settlement",
+  "implementation": {
+    "projected_token_pod_and_container_uid": 10001,
+    "projected_token_pod_and_container_run_as_non_root": true,
+    "open_descriptor_token_owner_mode_regular_link_size_and_rotation_checked": true,
+    "frozen_lock_hash_pinned_third_party_requirements_and_four_workspace_wheels": true,
+    "offline_build_context_and_restricted_dependency_inventory": true,
+    "local_oci_image_built": true,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases_since_previous_commit": 9,
+    "total_collected_only": 4126,
+    "expanded_run": {
+      "selection": [
+        "tests/test_cpu_jobs.py",
+        "tests/test_kubernetes_gateway.py",
+        "tests/test_kubernetes_https.py",
+        "tests/test_nri_canary.py",
+        "tests/test_nri_s1_review.py",
+        "tests/test_nri_s1_image.py",
+        "tests/test_observation_outbox.py"
+      ],
+      "passed": 125,
+      "failed": 0,
+      "warnings": 2,
+      "elapsed_seconds": 172.04,
+      "environment": "fake Kubernetes/CPU/NRI peers, local TLS/AF_UNIX and private SQLite; no live cluster source"
+    },
+    "initial_changed_modules_run": {
+      "passed": 60,
+      "failed": 0,
+      "overlaps_expanded_run": true
+    },
+    "initial_sandbox_failure": "Unprivileged sandbox denied 127.0.0.1 test socket creation (EPERM); same local-only test selection passed under scoped permitted execution",
+    "full_suite_executed_after_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 local tests before newer changes"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 656,
+    "mypy_product_and_build_script_source_files": 400,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "local_supply_chain": {
+    "build_context": "/tmp/gpu-nri-s1-context-_kn9lxbd",
+    "base_digest": "sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+    "agent_wheel_sha256": "1a11edd0641776229c8aa36e2606abeac89d6684ea1059f063df5837c4615a53",
+    "hash_pinned_requirements_sha256": "204cc505d9a19957ecc46cf9936e0d1fabf74d03c0c59b3b398a0ad0cf62519c",
+    "cyclonedx_lock_dependencies_sha256": "dee47e263bc5e28bd8dbe9d19991ce210e491d964c53d9253665a45bcae50177",
+    "cyclonedx_components": 10,
+    "cyclonedx_scope": "third-party lock dependency graph only; not OS or full OCI layer SBOM",
+    "image_tag": "gpu-platform-nri-s1:local-v0125-final",
+    "local_image_id": "sha256:8487b831453df37b13446b1a08b80c389d2c51fdca1ede8a2f2e3122467dccc8",
+    "architecture_tested": "amd64",
+    "container_user": "10001:10001",
+    "repo_digests": [],
+    "build_pip_check_and_product_import": "passed",
+    "no_network_no_mount_read_only_container_cli_help": "passed",
+    "registry_push_or_cluster_pull": false,
+    "complete_oci_os_sbom": false,
+    "first_docker_build_failure": "Initial command omitted -f for Containerfile; explicit -f build succeeded"
+  },
+  "live": {
+    "development_host_changes": ["pulled pinned Python base into Docker cache", "created two local S1 image tags and temporary build contexts"],
+    "cluster_node_or_nri_socket_changes": 0,
+    "actual_projected_token_uid_mode_or_readability_verified": false,
+    "kubernetes_server_dry_run_or_apply": false,
+    "actual_psa_rbac_socket_journal_or_workload_impact_verified": false,
+    "gpu_allocation_fence_or_physical_return_verified": false,
+    "existing_35_databases_started_or_migrated": false,
+    "managed_database_contact": false
+  },
+  "limits": [
+    "Kubernetes documented projected-token ownership is a candidate contract, not a measurement of the current kubelet",
+    "Local image ID without RepoDigest cannot be used as a verified pullable manifest image",
+    "Lock-dependency CycloneDX does not inventory base OS or final OCI layers; multiarch and registry provenance remain open",
+    "Synthetic candidate and local tests are not independent allocation/fence/full-release evidence or central settlement authority"
+  ],
+  "next_development": "Read-only current target host/cluster preflight for socket, journal, token, PSA, RBAC and impact; complete OS/layer SBOM and pullable multiarch image digest plus UID-guarded install/rollback plan within the approved scope",
+  "next_tests": "Current node UID/boot and projected token mode, socket/journal permissions, server dry-run and image pull/access; only after scope approval, live NRI sanitized raw/head/ACK/Gap/restart with UID cleanup, then independent allocation/fence/full release and existing central settlement"
+}

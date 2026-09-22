@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import ssl
 import subprocess
 import threading
@@ -10,11 +11,57 @@ import pytest
 from gpu_platform_agent.cpu_jobs import CpuJobs
 from gpu_platform_agent.cpu_journal import CpuJournal
 from gpu_platform_agent.journal import ProtocolError
-from gpu_platform_agent.kubernetes_http import CpuConfig, KubernetesError, KubernetesHTTPS
+from gpu_platform_agent.kubernetes_http import (
+    CpuConfig,
+    KubernetesError,
+    KubernetesHTTPS,
+    read_private_token,
+)
 from test_cpu_jobs import cmd
 from test_cpu_jobs import cpu as cpu_fixture
 
 cpu = cpu_fixture
+
+
+def test_private_projected_token_rotation_and_file_boundary(tmp_path, monkeypatch):
+    from gpu_platform_agent import kubernetes_http
+
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    alias = tmp_path / "token"
+    first.write_text("first-token\n")
+    second.write_text("second-token\n")
+    first.chmod(0o600)
+    second.chmod(0o600)
+    alias.symlink_to(first)
+    assert read_private_token(alias) == "first-token"
+    alias.unlink()
+    alias.symlink_to(second)
+    assert read_private_token(alias) == "second-token"
+
+    second.chmod(0o644)
+    with pytest.raises(ProtocolError, match="owner-only"):
+        read_private_token(alias)
+    second.chmod(0o600)
+    current_uid = os.geteuid()
+    monkeypatch.setattr(kubernetes_http.os, "geteuid", lambda: current_uid + 1)
+    with pytest.raises(ProtocolError, match="owner-only"):
+        read_private_token(alias)
+    monkeypatch.setattr(kubernetes_http.os, "geteuid", lambda: current_uid)
+    hardlink = tmp_path / "hardlink"
+    os.link(second, hardlink)
+    with pytest.raises(ProtocolError, match="owner-only"):
+        read_private_token(alias)
+    hardlink.unlink()
+    second.write_bytes(b"x" * 16385)
+    with pytest.raises(ProtocolError, match="owner-only"):
+        read_private_token(alias)
+    second.write_bytes(b"")
+    with pytest.raises(ProtocolError, match="owner-only"):
+        read_private_token(alias)
+    second.write_text("part1\npart2")
+    with pytest.raises(ProtocolError, match="invalid"):
+        read_private_token(alias)
 
 
 def test_real_tls_http_transport_uses_explicit_credentials_and_no_redirects(

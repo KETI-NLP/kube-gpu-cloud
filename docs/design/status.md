@@ -1,3 +1,25 @@
+# v0.125 현재 상태 — S1 비루트 토큰 경계와 로컬 OCI image
+
+2026-09-22 KST, 기반 `47ea3e6`, branch main, schema057. [이미지·토큰 계약](nri-s1-image-token-contract.md) →
+[검증 JSON](../evidence/nri-s1-image-token-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+S1 관측기를 Pod/container UID10001 비루트로 고정했고, 공유 Kubernetes HTTPS token reader가 매 요청의
+열린 파일 소유·mode·크기·link와 교체를 검사한다. lock에서 네 workspace wheel·hash 고정 의존성과 제한된
+CycloneDX inventory를 만드는 재현용 컨텍스트와 Containerfile을 추가했다. 개발 호스트 amd64 로컬 이미지는
+`pip check`와 네트워크·mount 없는 읽기 전용 `--help`를 통과했다. 실제 회귀 수는 검증 JSON에 기록한다.
+
+이는 registry digest·전체 OCI SBOM·multiarch/클러스터 수용이 아니다. projected token UID/mode는 공식
+Kubernetes 계약에 근거한 후보이며 현재 kubelet에서 읽기 가능하다는 증거가 없다. host socket/journal,
+PSA/RBAC/egress, 다른 workload 영향, server dry-run과 UID rollback도 미검증이다. 개발 호스트 Docker
+cache에 base·로컬 image만 추가했고 클러스터/NRI socket/기존 DB는 변경하지 않았다. 다음은 현재 대상의
+읽기 전용 권한·영향 점검, image/OS SBOM·registry digest와 수용 계획을 완성해 기존 승인과 대조하는 것이다.
+독립 allocation/fence/full release·P1-V1/V2는 미수용이고 중앙 사용량·원장·Credit은 그대로다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.124 현재 상태 — S1 단일 시도 실행기와 검토 전용 manifest
 
 2026-09-22 KST, 기반 `501888b`, branch main, schema057. [실행 후보 계약](nri-s1-runnable-candidate-contract.md) →

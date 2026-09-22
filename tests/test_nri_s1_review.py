@@ -41,6 +41,7 @@ def container(image, mounts=None):
             "readOnlyRootFilesystem": True,
             "capabilities": {"drop": ["ALL"]},
             "runAsUser": 10001,
+            "runAsNonRoot": True,
         },
         "resources": {
             "requests": {"cpu": "100m", "memory": "128Mi"},
@@ -67,6 +68,7 @@ def candidate(registered):
             "template": {
                 "spec": {
                     "serviceAccountName": "boundary-observer1",
+                    "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
                     "automountServiceAccountToken": True,
                     "hostNetwork": False,
                     "hostPID": False,
@@ -143,6 +145,7 @@ def candidate(registered):
             "template": {
                 "spec": {
                     "restartPolicy": "Never",
+                    "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
                     "affinity": observer["spec"]["template"]["spec"]["affinity"],
                     "schedulingGates": [{"name": "gpu-platform.dev/source-ready"}],
                     "automountServiceAccountToken": False,
@@ -300,6 +303,21 @@ def test_candidate_rejects_execution_boundary_changes(change):
     else:
         ds["spec"]["selector"] = {"matchLabels": {"app": "other"}}
     with pytest.raises(ValueError, match="S1ExecutionBoundary|S1SelectorBoundary"):
+        review_candidate(rows, registered, node_name="workstation1")
+
+
+@pytest.mark.parametrize("field", ["pod_uid", "container_uid", "non_root"])
+def test_candidate_requires_one_non_root_projected_token_owner(field):
+    _, registered = registration()
+    rows = candidate(registered)
+    pod = next(row for row in rows if row["kind"] == "DaemonSet")["spec"]["template"]["spec"]
+    if field == "pod_uid":
+        pod["securityContext"]["runAsUser"] = 0
+    elif field == "container_uid":
+        pod["containers"][0]["securityContext"]["runAsUser"] = 0
+    else:
+        pod["containers"][0]["securityContext"]["runAsNonRoot"] = False
+    with pytest.raises(ValueError, match="S1PodBoundary|S1ContainerBoundary"):
         review_candidate(rows, registered, node_name="workstation1")
 
 

@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.125: [S1 비루트 토큰·로컬 image](../../design/nri-s1-image-token-contract.md)는
+token reader를 열린 파일 단위로 강화하고 UID10001 후보, lock 기반 wheel/의존성 컨텍스트와 개발 호스트
+amd64 로컬 OCI build를 검증했다. registry pull digest·전체 OCI/OS SBOM·현재 kubelet token/host socket/
+journal/PSA/RBAC·영향/UID rollback은 미수용이다. 다음은 현재 대상의 읽기 전용 사전점검과 공급망·서버 수용
+자료를 고정하고 정확한 승인 범위와 대조하는 일이다. S1 실제 등록이나 P1-O3/V1 완료로 승격하지 않는다.
+
 2026-09-22 v0.124: [S1 단일 시도 실행기·검토 전용 후보](../../design/nri-s1-runnable-candidate-contract.md)는
 진입점/인수, `O_EXCL`·fsync 재등록 차단, 10객체 render/review 및 로컬 wheel을 만들었다. 실제 OCI image,
 projected token의 owner-only 읽기, socket/journal/PSA·RBAC·영향, 서버 수용과 UID rollback이 없어 여전히

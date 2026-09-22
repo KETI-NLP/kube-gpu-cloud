@@ -52,6 +52,7 @@ def _metadata(row, namespace):
 def _pod(spec, service_account):
     check(
         spec.get("serviceAccountName") == service_account
+        and spec.get("securityContext") == {"runAsUser": 10001, "runAsNonRoot": True}
         and spec.get("hostNetwork", False) is False
         and spec.get("hostPID", False) is False
         and spec.get("hostIPC", False) is False
@@ -68,8 +69,8 @@ def _pod(spec, service_account):
         and container["securityContext"].get("allowPrivilegeEscalation") is False
         and container["securityContext"].get("readOnlyRootFilesystem") is True
         and container["securityContext"].get("capabilities", {}).get("drop") == ["ALL"]
-        and type(container["securityContext"].get("runAsUser")) is int
-        and container["securityContext"]["runAsUser"] >= 0,
+        and container["securityContext"].get("runAsUser") == 10001
+        and container["securityContext"].get("runAsNonRoot") is True,
         "S1ContainerBoundary",
     )
     resources = container["resources"]

@@ -2,8 +2,10 @@
 
 import hashlib
 import json
+import os
 import re
 import ssl
+import stat
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -22,6 +24,30 @@ class KubernetesError(Exception):
     def __init__(self, status):
         self.status = status
         super().__init__(f"Kubernetes API status {status}")
+
+
+def read_private_token(path):
+    """Read a rotating projected token through one verified descriptor."""
+    fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC)
+    try:
+        info = os.fstat(fd)
+        if not (
+            stat.S_ISREG(info.st_mode)
+            and info.st_uid == os.geteuid()
+            and info.st_nlink == 1
+            and info.st_mode & 0o077 == 0
+            and 0 < info.st_size <= 16384
+        ):
+            raise ProtocolError("Kubernetes token must be owner-only regular file")
+        value = os.read(fd, 16385)
+        if not (0 < len(value) == info.st_size <= 16384):
+            raise ProtocolError("Kubernetes token size invalid")
+        token = value.decode("utf-8").strip()
+        if not token or any(character.isspace() for character in token):
+            raise ProtocolError("Kubernetes token invalid")
+        return token
+    finally:
+        os.close(fd)
 
 
 class KubernetesAPI(Protocol):
@@ -111,10 +137,7 @@ class KubernetesHTTPS:
     def _request(self, method, path, body=None, *, patch=False, text=False):
         if not path.startswith(("/api/", "/apis/")) or ".." in path:
             raise ProtocolError("invalid API path")
-        token_path = Path(self.config["token_file"])
-        if token_path.stat().st_mode & 0o077:
-            raise ProtocolError("Kubernetes token must be owner-only")
-        token = token_path.read_text().strip()
+        token = read_private_token(self.config["token_file"])
         req = urllib.request.Request(
             self.config["server"].rstrip("/") + path,
             method=method,

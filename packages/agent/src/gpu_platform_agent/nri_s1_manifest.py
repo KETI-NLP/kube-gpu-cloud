@@ -39,6 +39,7 @@ def _container(image, mounts=None):
             "readOnlyRootFilesystem": True,
             "capabilities": {"drop": ["ALL"]},
             "runAsUser": 10001,
+            "runAsNonRoot": True,
         },
         "resources": {
             "requests": {"cpu": "100m", "memory": "128Mi"},
@@ -120,6 +121,7 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
                     "metadata": {"labels": {"app": service_account}},
                     "spec": {
                         "serviceAccountName": service_account,
+                        "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
                         "automountServiceAccountToken": True,
                         "hostNetwork": False,
                         "hostPID": False,
@@ -196,6 +198,7 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
                 "template": {
                     "spec": {
                         "restartPolicy": "Never",
+                        "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
                         "affinity": affinity,
                         "schedulingGates": [{"name": "gpu-platform.dev/source-ready"}],
                         "automountServiceAccountToken": False,
