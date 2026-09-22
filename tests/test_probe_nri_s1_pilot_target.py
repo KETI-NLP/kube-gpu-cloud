@@ -68,6 +68,39 @@ def scenario(tmp_path):
     return kubeconfig, target, pins, [config, cluster, namespace, node, cluster, namespace, node]
 
 
+def s1_scope_scenario(tmp_path):
+    kubeconfig, target, pins, responses = scenario(tmp_path)
+    system_name, system_uid = pins.pop("namespace"), pins.pop("namespace_uid")
+    pins.update(
+        contract=pilot.S1_SCOPE_CONTRACT,
+        system_namespace=system_name,
+        system_namespace_uid=system_uid,
+        trial_namespace="isolated-trial",
+        trial_namespace_uid=str(uuid4()),
+    )
+    target.write_text(json.dumps(pins))
+    trial = {
+        "kind": "Namespace",
+        "metadata": {"name": pins["trial_namespace"], "uid": pins["trial_namespace_uid"]},
+    }
+    return (
+        kubeconfig,
+        target,
+        pins,
+        [
+            responses[0],
+            responses[1],
+            responses[2],
+            trial,
+            responses[3],
+            responses[4],
+            responses[5],
+            trial,
+            responses[6],
+        ],
+    )
+
+
 class Runner:
     def __init__(self, responses, *, fail_at=None):
         self.responses = responses
@@ -102,10 +135,81 @@ def test_exact_gets_twice_are_read_only_and_non_authoritative(tmp_path):
     assert all(call[call.index("--context") + 1] == pins["context"] for call in runner.calls[1:])
     assert all("get" in call and "post" not in call for call in runner.calls[1:])
     assert report["exact_identity_snapshot"] is True
+    assert report["namespace"] == pins["namespace"]
+    assert report["namespace_uid"] == pins["namespace_uid"]
     assert report["install_authorized"] is False
     assert report["namespace_isolation_verified"] is False
     assert report["gpu_capacity_or_occupancy_verified"] is False
     assert "synthetic secret" not in json.dumps(report)
+
+
+def test_s1_scope_gets_both_pinned_namespaces_before_node_twice(tmp_path):
+    kubeconfig, target, pins, responses = s1_scope_scenario(tmp_path)
+    runner = Runner(responses)
+    report = pilot.probe(kubeconfig, target, runner=runner)
+    assert [call[-1] for call in runner.calls[1:]] == [
+        "/api/v1/namespaces/kube-system",
+        "/api/v1/namespaces/isolated-pilot",
+        "/api/v1/namespaces/isolated-trial",
+        "/api/v1/nodes/pilot-node-1",
+    ] * 2
+    assert report["contract"] == pilot.S1_SCOPE_CONTRACT
+    assert report["namespaces"] == [
+        {"name": pins["system_namespace"], "uid": pins["system_namespace_uid"]},
+        {"name": pins["trial_namespace"], "uid": pins["trial_namespace_uid"]},
+    ]
+    assert report["install_authorized"] is False
+    assert report["namespace_isolation_verified"] is False
+
+
+@pytest.mark.parametrize("field", ["trial_namespace", "trial_namespace_uid"])
+def test_s1_scope_rejects_duplicate_namespace_pins_before_get(tmp_path, field):
+    kubeconfig, target, pins, responses = s1_scope_scenario(tmp_path)
+    pins[field] = pins[field.replace("trial_", "system_", 1)]
+    target.write_text(json.dumps(pins))
+    runner = Runner(responses)
+    with pytest.raises(ValueError, match="PilotTargetInvalid"):
+        pilot.probe(kubeconfig, target, runner=runner)
+    assert not runner.calls
+
+
+@pytest.mark.parametrize("name", ["default", "kube-system", "kube-public", "kube-node-lease"])
+def test_s1_scope_rejects_system_namespace_names_before_get(tmp_path, name):
+    kubeconfig, target, pins, responses = s1_scope_scenario(tmp_path)
+    pins["trial_namespace"] = name
+    target.write_text(json.dumps(pins))
+    runner = Runner(responses)
+    with pytest.raises(ValueError, match="PilotTargetInvalid"):
+        pilot.probe(kubeconfig, target, runner=runner)
+    assert not runner.calls
+
+
+def test_s1_scope_trial_uid_drift_stops_before_node_get(tmp_path):
+    kubeconfig, target, _, responses = s1_scope_scenario(tmp_path)
+    responses[3] = deepcopy(responses[3])
+    responses[3]["metadata"]["uid"] = str(uuid4())
+    runner = Runner(responses)
+    with pytest.raises(ValueError, match="PilotIdentityMismatch"):
+        pilot.probe(kubeconfig, target, runner=runner)
+    assert len(runner.calls) == 5
+
+
+def test_s1_scope_trial_uid_change_between_rounds_is_rejected(tmp_path):
+    kubeconfig, target, _, responses = s1_scope_scenario(tmp_path)
+    responses[7] = deepcopy(responses[7])
+    responses[7]["metadata"]["uid"] = str(uuid4())
+    runner = Runner(responses)
+    with pytest.raises(ValueError, match="PilotIdentityMismatch"):
+        pilot.probe(kubeconfig, target, runner=runner)
+    assert len(runner.calls) == 9
+
+
+def test_s1_scope_trial_get_forbidden_is_not_absence(tmp_path):
+    kubeconfig, target, _, responses = s1_scope_scenario(tmp_path)
+    runner = Runner(responses, fail_at=4)
+    with pytest.raises(ValueError, match="PilotReadOnlyRequestFailed"):
+        pilot.probe(kubeconfig, target, runner=runner)
+    assert len(runner.calls) == 4
 
 
 def test_replacing_kubeconfig_path_does_not_replace_inherited_descriptor(tmp_path):

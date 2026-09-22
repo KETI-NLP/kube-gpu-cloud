@@ -15,6 +15,7 @@ import subprocess
 from uuid import UUID
 
 CONTRACT = "gpu-platform-nri-s1-pilot-target/v1"
+S1_SCOPE_CONTRACT = "gpu-platform-nri-s1-pilot-target/v2"
 MAX_TARGET_BYTES = 16 * 1024
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 FIELDS = {
@@ -29,8 +30,15 @@ FIELDS = {
     "node_uid",
     "boot_id",
 }
+S1_SCOPE_FIELDS = FIELDS - {"namespace", "namespace_uid"} | {
+    "system_namespace",
+    "system_namespace_uid",
+    "trial_namespace",
+    "trial_namespace_uid",
+}
 DNS_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+SYSTEM_NAMESPACES = {"default", "kube-system", "kube-public", "kube-node-lease"}
 
 
 def _private_regular(path):
@@ -71,15 +79,36 @@ def _target(path):
         value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
     except (UnicodeDecodeError, ValueError):
         raise ValueError("PilotTargetInvalid") from None
-    if not isinstance(value, dict) or set(value) != FIELDS or value["contract"] != CONTRACT:
+    if not isinstance(value, dict):
         raise ValueError("PilotTargetInvalid")
-    for key in FIELDS - {"contract"}:
+    fields = (
+        FIELDS
+        if value.get("contract") == CONTRACT
+        else S1_SCOPE_FIELDS
+        if value.get("contract") == S1_SCOPE_CONTRACT
+        else None
+    )
+    if fields is None or set(value) != fields:
+        raise ValueError("PilotTargetInvalid")
+    for key in fields - {"contract"}:
         if not isinstance(value[key], str) or not value[key]:
             raise ValueError("PilotTargetInvalid")
+    namespaces = (
+        [(value["namespace"], value["namespace_uid"])]
+        if value["contract"] == CONTRACT
+        else [
+            (value["system_namespace"], value["system_namespace_uid"]),
+            (value["trial_namespace"], value["trial_namespace_uid"]),
+        ]
+    )
     if (
         not value["server"].startswith("https://")
         or not SHA256.fullmatch(value["ca_sha256"])
-        or not DNS_LABEL.fullmatch(value["namespace"])
+        or any(not DNS_LABEL.fullmatch(name) for name, _ in namespaces)
+        or any(name in SYSTEM_NAMESPACES for name, _ in namespaces)
+        or len({name for name, _ in namespaces}) != len(namespaces)
+        or len({uid for _, uid in namespaces}) != len(namespaces)
+        or any(uid == value["cluster_uid"] for _, uid in namespaces)
         or not DNS_LABEL.fullmatch(value["node"])
         or len(value["context"]) > 256
         or value["context"].startswith("-")
@@ -87,13 +116,28 @@ def _target(path):
         or len(value["boot_id"]) > 128
     ):
         raise ValueError("PilotTargetInvalid")
-    for key in ("cluster_uid", "namespace_uid", "node_uid"):
+    for key in ("cluster_uid", "node_uid"):
         try:
             if str(UUID(value[key])) != value[key]:
                 raise ValueError
         except (ValueError, AttributeError):
             raise ValueError("PilotTargetInvalid") from None
+    for _, uid in namespaces:
+        try:
+            if str(UUID(uid)) != uid:
+                raise ValueError
+        except (ValueError, AttributeError):
+            raise ValueError("PilotTargetInvalid") from None
     return value
+
+
+def _namespace_pins(target):
+    if target["contract"] == CONTRACT:
+        return [(target["namespace"], target["namespace_uid"])]
+    return [
+        (target["system_namespace"], target["system_namespace_uid"]),
+        (target["trial_namespace"], target["trial_namespace_uid"]),
+    ]
 
 
 def _json_command(args, runner, descriptor):
@@ -165,32 +209,38 @@ def probe(kubeconfig, target_file, *, runner=subprocess.run):
             "get",
             "--raw",
         ]
+        namespaces = _namespace_pins(target)
         paths = (
             "/api/v1/namespaces/kube-system",
-            "/api/v1/namespaces/" + target["namespace"],
+            *("/api/v1/namespaces/" + name for name, _ in namespaces),
             "/api/v1/nodes/" + target["node"],
         )
 
         def snapshot():
-            cluster, namespace, node = (_json_command([*base, item], runner, fd) for item in paths)
+            rows = [_json_command([*base, item], runner, fd) for item in paths]
+            cluster, node = rows[0], rows[-1]
             cm = cluster.get("metadata", {})
-            nm = namespace.get("metadata", {})
             dm = node.get("metadata", {})
             status = node.get("status", {})
             node_info = status.get("nodeInfo", {})
+            namespace_matches = all(
+                row.get("kind") == "Namespace"
+                and row.get("metadata", {}).get("name") == name
+                and row.get("metadata", {}).get("uid") == uid
+                and row.get("metadata", {}).get("deletionTimestamp") is None
+                for row, (name, uid) in zip(rows[1:-1], namespaces, strict=True)
+            )
             if (
                 cluster.get("kind") != "Namespace"
-                or namespace.get("kind") != "Namespace"
+                or not namespace_matches
                 or node.get("kind") != "Node"
                 or cm.get("name") != "kube-system"
                 or cm.get("uid") != target["cluster_uid"]
-                or nm.get("name") != target["namespace"]
-                or nm.get("uid") != target["namespace_uid"]
                 or dm.get("name") != target["node"]
                 or dm.get("uid") != target["node_uid"]
                 or node_info.get("bootID") != target["boot_id"]
                 or not node_info.get("containerRuntimeVersion")
-                or any(row.get("deletionTimestamp") is not None for row in (cm, nm, dm))
+                or any(row.get("deletionTimestamp") is not None for row in (cm, dm))
                 or node.get("spec", {}).get("unschedulable") is True
                 or not any(
                     row.get("type") == "Ready" and row.get("status") == "True"
@@ -205,12 +255,11 @@ def probe(kubeconfig, target_file, *, runner=subprocess.run):
             raise ValueError("PilotIdentityChanged")
     finally:
         os.close(fd)
-    return {
-        "contract": CONTRACT,
+    report = {
+        "contract": target["contract"],
         "context": target["context"],
         "cluster_uid": target["cluster_uid"],
-        "namespace": target["namespace"],
-        "namespace_uid": target["namespace_uid"],
+        "namespaces": [{"name": name, "uid": uid} for name, uid in _namespace_pins(target)],
         "node": target["node"],
         "node_uid": target["node_uid"],
         "boot_id": target["boot_id"],
@@ -221,6 +270,10 @@ def probe(kubeconfig, target_file, *, runner=subprocess.run):
         "credential_subject_or_create_rights_verified": False,
         "install_authorized": False,
     }
+    if target["contract"] == CONTRACT:
+        report["namespace"] = target["namespace"]
+        report["namespace_uid"] = target["namespace_uid"]
+    return report
 
 
 def main(argv=None):

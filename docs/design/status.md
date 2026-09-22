@@ -1,3 +1,25 @@
+# v0.164 현재 상태 — S1 pilot 두 namespace 신원 범위
+
+2026-09-23 KST, 기반 `5c753b4`, branch main, schema057.
+[두 namespace 계약·구현](nri-s1-pilot-two-namespace-scope.md) →
+[검증 JSON](../evidence/nri-s1-pilot-two-namespace-scope-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+S1 system·trial 두 namespace를 서로 다른 고정 이름·UID로 전후 정확히 GET하는
+v2 target을 추가하고 기존 v1을 유지했다. 예약된 system namespace·중복 지정,
+403·UID drift는 중단하며 설치 권한은 항상 false다. 관련 **56/56 통과**,
+전체 **4,444건 수집만**; 실제 cluster/host/DB/GPU/회계 변경 0. H200의
+전용 두 namespace·비공유 node/권한이 아직 없고 기존 10객체 후보는 과거
+`local/workstation1` pin이므로 설치 불가다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용. 다음은 정확한 격리 대상·권한·managed DB/registry·
+host 영향/rollback 확정 후 새 대상에 맞춘 후보 검토와 live S1 canary,
+독립 allocation/fence→중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.163 현재 상태 — S1 새 pilot 대상 신원 확인 로컬 포트
 
 2026-09-23 KST, 기반 `ecd0ca1`, branch main, schema057.

@@ -1,0 +1,57 @@
+{
+  "revision": "v0.164-nri-s1-pilot-two-namespace-scope",
+  "date": "2026-09-23",
+  "base_commit": "5c753b4",
+  "scope": "Local exact GET-only S1 system/trial namespace identity extension; no live pilot install",
+  "code": "scripts/probe_nri_s1_pilot_target.py",
+  "contract_added": "gpu-platform-nri-s1-pilot-target/v2",
+  "v1_input_and_return_fields_preserved": true,
+  "v2_exact_get_order_per_round": [
+    "kube-system namespace",
+    "pinned system namespace",
+    "pinned trial namespace",
+    "pinned node"
+  ],
+  "tests": {
+    "new_target_test_file_passed": 33,
+    "historical_target_test_file_passed": 23,
+    "related_actual_passed": 56,
+    "related_failed": 0,
+    "related_warning_kinds": 2,
+    "whole_suite_collected": 4444,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2581 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "h200_live": {
+    "context_unchanged": true,
+    "kubeconfig_mode": "0664",
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "v2_live_probe_run": false,
+    "s1_candidate_renderer_adapted_to_new_target": false
+  },
+  "mutations": {
+    "persistent_kubernetes_resources": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false,
+    "identity_snapshot_authorizes_install": false
+  },
+  "next": "Acquire dedicated H200 system/trial namespaces, nonshared node, scoped credential, managed DB/registry and host impact/rollback; then adapt and review ten-object candidate for those exact identities before live S1 canary"
+}

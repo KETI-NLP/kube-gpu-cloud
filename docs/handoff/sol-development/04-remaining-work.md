@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.164: [S1 pilot 두 namespace 신원 범위](../../design/nri-s1-pilot-two-namespace-scope.md)는
+system/trial 이름·UID를 각각 고정하고 정확한 GET을 전후 수행한다. 예약 namespace·
+중복·403·drift를 거부하며 기존 단일 namespace v1은 유지한다. 관련 56/56
+통과, 전체 4,444건은 수집만 했다. H200 전용 system/trial namespace·비공유
+node/권한은 미확인이고 기존 10객체 후보는 `local/workstation1` 고정이다.
+다음 필수 티켓은 대상/권한·managed DB/registry·host 영향/rollback 확정,
+그 대상에 맞춘 후보 renderer/reviewer 검토 및 실제 S1 canary→독립
+allocation/fence→중앙 usage/release·원장·Credit 수용이다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.163: [새 pilot 대상 신원 확인 포트](../../design/nri-s1-pilot-target-probe.md)를
 로컬 구현해 과거 `local/workstation1` pin을 H200에 재사용하지 않도록 했다.
 명시 owner-only target/kubeconfig와 endpoint·CA·cluster/namespace/node UID·
