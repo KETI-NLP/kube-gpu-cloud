@@ -1,8 +1,11 @@
 """Offline S1 candidate surface rejects privilege, socket and accounting expansion."""
 
 import copy
+import json
 
 import pytest
+from gpu_platform_agent.nri_s1_manifest import main as render_main
+from gpu_platform_agent.nri_s1_manifest import render_candidate
 from gpu_platform_agent.nri_s1_review import SYSTEM, TRIAL, review_candidate
 from gpu_platform_evidence import canonical
 from test_observation_ingest import registration
@@ -109,6 +112,28 @@ def candidate(registered):
             }
         },
     )
+    observer["spec"]["selector"] = {"matchLabels": {"app": "boundary-observer1"}}
+    observer["spec"]["template"]["metadata"] = {"labels": {"app": "boundary-observer1"}}
+    observer_container = observer["spec"]["template"]["spec"]["containers"][0]
+    observer_container["command"] = ["/usr/local/bin/gpu-platform-nri-canary"]
+    observer_container["args"] = [
+        "--registration-file",
+        journal + "/registration.json",
+        "--key-file",
+        journal + "/private.key",
+        "--outbox-directory",
+        journal + "/outbox",
+        "--api-server",
+        "https://kubernetes.default.svc",
+        "--ca-file",
+        "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt",
+        "--ca-sha256",
+        "c" * 64,
+        "--token-file",
+        "/var/run/secrets/kubernetes.io/serviceaccount/token",
+        "--duration-seconds",
+        "300",
+    ]
     job = object_(
         "Job",
         "cpu-canary1",
@@ -118,6 +143,7 @@ def candidate(registered):
             "template": {
                 "spec": {
                     "restartPolicy": "Never",
+                    "affinity": observer["spec"]["template"]["spec"]["affinity"],
                     "schedulingGates": [{"name": "gpu-platform.dev/source-ready"}],
                     "automountServiceAccountToken": False,
                     "containers": [container(CPU_IMAGE)],
@@ -192,12 +218,89 @@ def test_candidate_reports_exact_surface_without_authorizing_apply():
     assert report["apply_authorized"] is False and report["uid_guarded_rollback_ready"] is False
     assert report["pod_security_admission_review_required"] is True
     assert report["image_artifact_verified"] is False
+    assert report["projected_token_readability_verified"] is False
     assert report["host_paths"] == [
         "/run/nri/nri.sock",
         "/var/lib/gpu-platform/boundary-observer/" + registered["registration"]["source_id"],
     ]
     with pytest.raises(ValueError, match="S1ObjectCount"):
         review_candidate(rows, registered, node_name="spark-6bd6")
+
+
+def test_renderer_matches_reviewed_shape_and_rejects_unpinned_inputs():
+    _, registered = registration()
+    rows = render_candidate(
+        registered, observer_image=IMAGE, cpu_image=CPU_IMAGE, ca_sha256="c" * 64
+    )
+    assert rows == candidate(registered)
+    assert review_candidate(rows, registered, node_name="workstation1")["apply_authorized"] is False
+    for field, value in (
+        ("observer_image", "observer:latest"),
+        ("cpu_image", "cpu:latest"),
+        ("ca_sha256", "bad"),
+    ):
+        options = {"observer_image": IMAGE, "cpu_image": CPU_IMAGE, "ca_sha256": "c" * 64}
+        options[field] = value
+        with pytest.raises(ValueError):
+            render_candidate(registered, **options)
+
+
+def test_render_cli_emits_review_bundle_not_apply_list(tmp_path, capsys):
+    _, registered = registration()
+    path = tmp_path / "registration.json"
+    path.write_text(json.dumps(registered))
+    path.chmod(0o600)
+    render_main(
+        [
+            "--registration-file",
+            str(path),
+            "--observer-image",
+            IMAGE,
+            "--cpu-image",
+            CPU_IMAGE,
+            "--ca-sha256",
+            "c" * 64,
+        ]
+    )
+    bundle = json.loads(capsys.readouterr().out)
+    assert bundle["review_only"] is True
+    assert bundle["objects"] == candidate(registered)
+    assert bundle["review"]["apply_authorized"] is False
+    path.chmod(0o644)
+    with pytest.raises(ValueError, match="PrivateSourceFileRequired"):
+        render_main(
+            [
+                "--registration-file",
+                str(path),
+                "--observer-image",
+                IMAGE,
+                "--cpu-image",
+                CPU_IMAGE,
+                "--ca-sha256",
+                "c" * 64,
+            ]
+        )
+
+
+@pytest.mark.parametrize("change", ["command", "api_server", "ca", "extra_env", "selector"])
+def test_candidate_rejects_execution_boundary_changes(change):
+    _, registered = registration()
+    rows = candidate(registered)
+    ds = next(row for row in rows if row["kind"] == "DaemonSet")
+    pod = ds["spec"]["template"]["spec"]
+    container = pod["containers"][0]
+    if change == "command":
+        container["command"] = ["/bin/sh"]
+    elif change == "api_server":
+        container["args"][7] = "https://other.example"
+    elif change == "ca":
+        container["args"][11] = "not-pinned"
+    elif change == "extra_env":
+        container["env"] = [{"name": "LEAK", "value": "x"}]
+    else:
+        ds["spec"]["selector"] = {"matchLabels": {"app": "other"}}
+    with pytest.raises(ValueError, match="S1ExecutionBoundary|S1SelectorBoundary"):
+        review_candidate(rows, registered, node_name="workstation1")
 
 
 @pytest.mark.parametrize(
@@ -217,6 +320,7 @@ def test_candidate_reports_exact_surface_without_authorizing_apply():
         "gpu_job",
         "other_gpu_job",
         "ungated_job",
+        "job_other_node",
         "job_hostpath",
     ],
 )
@@ -266,6 +370,8 @@ def test_candidate_rejects_scope_or_privilege_expansion(change):
         ] = "1"
     elif change == "ungated_job":
         by_kind["Job"]["spec"]["template"]["spec"]["schedulingGates"] = []
+    elif change == "job_other_node":
+        by_kind["Job"]["spec"]["template"]["spec"]["affinity"] = {}
     else:
         by_kind["Job"]["spec"]["template"]["spec"]["volumes"] = [
             {"name": "host", "hostPath": {"path": "/etc", "type": "Directory"}}

@@ -1,3 +1,24 @@
+# v0.124 현재 상태 — S1 단일 시도 실행기와 검토 전용 manifest
+
+2026-09-22 KST, 기반 `501888b`, branch main, schema057. [실행 후보 계약](nri-s1-runnable-candidate-contract.md) →
+[검증 JSON](../evidence/nri-s1-runnable-candidate-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+고정 S1 신원·등록/key/outbox 확인 뒤 내구 `canary-attempt` 표식을 확정해야만 한 번 NRI socket에 연결하는
+CLI를 추가했다. 자동 재시작은 같은 source로 재등록하지 못한다. 10객체 후보 렌더러는 고정 실행 인수·CA pin과
+권한/hostPath를 검토하되 `review_only`이며 설치·UID rollback을 승인하지 않는다. agent wheel은 오프라인으로
+빌드해 두 새 entrypoint의 패키징을 확인했다. 관련 시험·전체 수집 수는 검증 JSON에 분리해 기록한다.
+
+이번 검증은 fake API·합성 후보·로컬 회귀다. OCI 이미지/SBOM, 실제 API server dry-run, 현재 token 투영
+owner-only 가독성, socket/journal 권한, PSA/RBAC·노드 영향, 생성 객체 UID·rollback은 미확인이다. 실제 NRI
+등록·cluster/host 변경·독립 allocation/fence/full release·정산은 없었다. 다음은 이 미확인 조건을 현재
+승인 범위와 대조하고 image/토큰/권한·서버 수용을 완성하는 일이다. 별도 승인 없이 S1을 apply하지 않는다.
+중앙 usage/release·원장·Credit는 변경하지 않았다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.123 현재 상태 — NRI source 현재 신원과 S1 후보 안전 표면
 
 2026-09-22 KST, 기반 `d8d0ea1`, branch main, schema057. [S1 오프라인 계약](nri-s1-offline-review-contract.md) →

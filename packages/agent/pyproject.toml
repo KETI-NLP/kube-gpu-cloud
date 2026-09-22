@@ -16,6 +16,8 @@ gpu-platform-report-relay = "gpu_platform_agent.report_relay:main"
 gpu-platform-observer = "gpu_platform_agent.recovery_observer:main"
 gpu-platform-node-observer = "gpu_platform_agent.node_observer:main"
 gpu-platform-boundary = "gpu_platform_agent.boundary_cli:main"
+gpu-platform-nri-canary = "gpu_platform_agent.nri_canary:main"
+gpu-platform-nri-s1-render = "gpu_platform_agent.nri_s1_manifest:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform_agent"]

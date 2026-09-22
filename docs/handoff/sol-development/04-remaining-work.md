@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.124: [S1 단일 시도 실행기·검토 전용 후보](../../design/nri-s1-runnable-candidate-contract.md)는
+진입점/인수, `O_EXCL`·fsync 재등록 차단, 10객체 render/review 및 로컬 wheel을 만들었다. 실제 OCI image,
+projected token의 owner-only 읽기, socket/journal/PSA·RBAC·영향, 서버 수용과 UID rollback이 없어 여전히
+설치 미승인이다. 다음 구현·시험은 이를 정확한 대상에서 read-only 확인하고 승인 범위에 대조한 뒤,
+승인된 경우에만 S1 live 원문/head/Gap/재시작 검증이다. 독립 allocation/fence/full release·정산은 P1-O3/V1에 남는다.
+
 2026-09-22 v0.123: [S1 현재 신원·오프라인 후보 검토](../../design/nri-s1-offline-review-contract.md)는 TLS pin·자기 주체/cluster/node/boot 조회와 등록 전 중단, 10객체 후보의 권한/hostPath/digest/GPU0 거절 시험을 추가했다. 새 `kube-system get`·SelfSubjectReview create·SA token/API egress는 기존 S1 RBAC 초안의 추가 영향이다. 실제 이미지·Kubernetes 수용 manifest·socket 권한·Pod Security·UID 기록이 없어 S1 승인/설치는 여전히 미완료다.
 
 2026-09-22 v0.122: [NRI 로컬 canary 사전검사](../../design/nri-canary-preflight-contract.md)는 등록/key/boot/outbox pin과 300초 단일 세션·Gap을 구현했다. 실제 socket dialer·image/manifest·현재 cluster/node UID 조회가 없어 S1 설치는 아직 `NotReadyForApproval`이다. 다음은 독립 UID provider와 배포 artifact의 offline 권한/영향/rollback 검증이며, 기존 CPU 승인으로 plugin 등록하지 않는다.

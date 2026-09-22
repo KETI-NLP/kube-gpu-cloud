@@ -1,12 +1,14 @@
-"""Bounded, injected-connection NRI observation canary; never opens a host socket.
+"""Bounded NRI observation canary; the CLI opens only the pinned S1 socket.
 
 Source files and the retained outbox are checked before the caller may connect.
 This is not a node identity provider, installer, uploader, or allocation authority.
 """
 
+import argparse
 import json
 import os
 import re
+import socket
 import stat
 import time
 from pathlib import Path
@@ -120,3 +122,91 @@ def observe(connection, outbox, registered, *, duration_seconds: float = 300):
                 session.close()
         finally:
             connection.close()
+
+
+S1_SOCKET = "/run/nri/nri.sock"
+
+
+def _dial_s1():
+    """Reject a symlink or non-socket before one bounded local connection."""
+    check(stat.S_ISSOCK(os.lstat(S1_SOCKET).st_mode), "SourceSocketRequired")
+    connection = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        connection.settimeout(2)
+        connection.connect(S1_SOCKET)
+        return connection
+    except BaseException:
+        connection.close()
+        raise
+
+
+def _claim_one_attempt(directory):
+    """Burn this source's single registration attempt before socket connection."""
+    directory = Path(directory)
+    try:
+        fd = os.open(
+            directory / "canary-attempt",
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+            0o600,
+        )
+    except FileExistsError as error:
+        raise ValueError("SourceAttemptUsed") from error
+    try:
+        os.write(fd, b"single-attempt\n")
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    parent = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+    try:
+        os.fsync(parent)
+    finally:
+        os.close(parent)
+
+
+def run_s1(registration_file, key_file, outbox_directory, identity_config, *, duration_seconds=300):
+    """Preflight current identity and retained tail before any NRI socket access."""
+    # Import here to keep the fake-peer observation port independent of the HTTP port.
+    from gpu_platform_agent.nri_identity import SourceIdentity
+
+    check(type(duration_seconds) is int and 0 < duration_seconds <= 300, "InvalidCanaryScope")
+    identity = SourceIdentity.connect(identity_config)
+    registered, outbox = open_source(
+        registration_file, key_file, outbox_directory, identity=identity
+    )
+    try:
+        outbox.validate()
+        _claim_one_attempt(outbox.directory)
+        return observe(_dial_s1(), outbox, registered, duration_seconds=duration_seconds)
+    finally:
+        outbox.close()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="One bounded S1 NRI observation session")
+    for name in (
+        "registration-file",
+        "key-file",
+        "outbox-directory",
+        "api-server",
+        "ca-file",
+        "ca-sha256",
+        "token-file",
+    ):
+        parser.add_argument("--" + name, required=True)
+    parser.add_argument("--duration-seconds", type=int, default=300)
+    args = parser.parse_args(argv)
+    result = run_s1(
+        args.registration_file,
+        args.key_file,
+        args.outbox_directory,
+        {
+            "server": args.api_server,
+            "ca_file": args.ca_file,
+            "ca_sha256": args.ca_sha256,
+            "token_file": args.token_file,
+            "node_name": "workstation1",
+            "principal": "system:serviceaccount:gpu-platform-source-system1:boundary-observer1",
+        },
+        duration_seconds=args.duration_seconds,
+    )
+    print(json.dumps(result, sort_keys=True))

@@ -3,6 +3,7 @@
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
 import pytest
@@ -356,3 +357,106 @@ def test_fake_peer_callback_is_durable_before_ack_and_canary_stops(material):
         assert os.stat(path / "observation.sqlite").st_mode & 0o077 == 0
     finally:
         reopened.close()
+
+
+def test_run_s1_preflights_before_dial_and_closes_outbox(material, monkeypatch):
+    source, secret, path, registered, _, identity = material
+    calls = []
+    connection = ScriptedConnection([])
+
+    def connect(config):
+        calls.append("identity")
+        assert config == {"test": "config"}
+        return identity
+
+    def dial():
+        calls.append("dial")
+        assert path.exists()
+        return connection
+
+    monkeypatch.setattr(SourceIdentity, "connect", connect)
+    monkeypatch.setattr(nri_canary, "_dial_s1", dial)
+    monkeypatch.setattr(
+        nri_canary,
+        "observe",
+        lambda conn, box, reg, **kw: (
+            calls.append("observe"),
+            assert_observation_args(conn, box, reg, connection, registered, kw),
+            {"state": "Gap"},
+        )[-1],
+    )
+    assert nri_canary.run_s1(source, secret, path, {"test": "config"}, duration_seconds=1) == {
+        "state": "Gap"
+    }
+    assert calls == ["identity", "dial", "observe"]
+    assert (path / "canary-attempt").read_text() == "single-attempt\n"
+    with pytest.raises(ValueError, match="SourceAttemptUsed"):
+        nri_canary.run_s1(source, secret, path, {"test": "config"}, duration_seconds=1)
+    assert calls == ["identity", "dial", "observe", "identity"]
+    changed = json.loads(source.read_text())
+    changed["registration"]["scope"]["boot_id"] = str(uuid4())
+    source.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match="SourceBootChanged"):
+        nri_canary.run_s1(source, secret, path, {"test": "config"}, duration_seconds=1)
+    assert calls == ["identity", "dial", "observe", "identity", "identity"]
+
+
+def assert_observation_args(conn, box, reg, connection, registered, kwargs):
+    assert conn is connection and reg == registered and box.registered == registered
+    assert kwargs == {"duration_seconds": 1}
+
+
+def test_run_s1_rejects_duration_without_identity_or_socket(material, monkeypatch):
+    source, secret, path, _, _, _ = material
+    monkeypatch.setattr(SourceIdentity, "connect", lambda _: pytest.fail("identity called"))
+    monkeypatch.setattr(nri_canary, "_dial_s1", lambda: pytest.fail("dial called"))
+    with pytest.raises(ValueError, match="InvalidCanaryScope"):
+        nri_canary.run_s1(source, secret, path, {}, duration_seconds=301)
+    assert not path.exists()
+
+
+def test_run_s1_socket_failure_burns_source_without_register(material, monkeypatch):
+    source, secret, path, _, _, identity = material
+    calls = []
+    monkeypatch.setattr(SourceIdentity, "connect", lambda _: identity)
+
+    def unavailable():
+        calls.append("dial")
+        raise FileNotFoundError("NRI socket absent")
+
+    monkeypatch.setattr(nri_canary, "_dial_s1", unavailable)
+    with pytest.raises(FileNotFoundError, match="NRI socket absent"):
+        nri_canary.run_s1(source, secret, path, {}, duration_seconds=1)
+    assert (path / "canary-attempt").exists()
+    with pytest.raises(ValueError, match="SourceAttemptUsed"):
+        nri_canary.run_s1(source, secret, path, {}, duration_seconds=1)
+    assert calls == ["dial"]
+
+
+def test_dial_s1_rejects_non_socket_before_connect(tmp_path, monkeypatch):
+    path = tmp_path / "socket"
+    path.write_text("not a socket")
+    monkeypatch.setattr(nri_canary, "S1_SOCKET", str(path))
+    monkeypatch.setattr(nri_canary.socket, "socket", lambda *_: pytest.fail("socket called"))
+    with pytest.raises(ValueError, match="SourceSocketRequired"):
+        nri_canary._dial_s1()
+    alias = tmp_path / "alias"
+    alias.symlink_to(path)
+    monkeypatch.setattr(nri_canary, "S1_SOCKET", str(alias))
+    with pytest.raises(ValueError, match="SourceSocketRequired"):
+        nri_canary._dial_s1()
+
+
+def test_single_attempt_claim_is_atomic_under_concurrent_restarts(tmp_path):
+    def claim(_):
+        try:
+            nri_canary._claim_one_attempt(tmp_path)
+            return "won"
+        except ValueError as error:
+            return str(error)
+
+    with ThreadPoolExecutor(max_workers=20) as pool:
+        results = list(pool.map(claim, range(20)))
+    assert results.count("won") == 1
+    assert results.count("SourceAttemptUsed") == 19
+    assert (tmp_path / "canary-attempt").stat().st_mode & 0o077 == 0

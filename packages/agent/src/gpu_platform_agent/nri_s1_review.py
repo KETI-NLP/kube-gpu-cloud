@@ -112,6 +112,11 @@ def review_candidate(items, registered, *, node_name):
     )
     ds = _one(items, "DaemonSet")
     check(_metadata(ds, SYSTEM) == "boundary-observer1", "S1ObjectScope")
+    check(
+        ds["spec"].get("selector") == {"matchLabels": {"app": "boundary-observer1"}}
+        and ds["spec"]["template"].get("metadata") == {"labels": {"app": "boundary-observer1"}},
+        "S1SelectorBoundary",
+    )
     pod = ds["spec"]["template"]["spec"]
     observer = _pod(pod, sa_name)
     check(pod.get("automountServiceAccountToken") is True, "S1IdentityTokenRequired")
@@ -142,6 +147,37 @@ def review_candidate(items, registered, *, node_name):
             for name, value in paths.items()
         ),
         "S1MountBoundary",
+    )
+    args = observer.get("args")
+    check(
+        observer.get("command") == ["/usr/local/bin/gpu-platform-nri-canary"]
+        and type(args) is list
+        and len(args) == 16
+        and args[:12]
+        == [
+            "--registration-file",
+            journal + "/registration.json",
+            "--key-file",
+            journal + "/private.key",
+            "--outbox-directory",
+            journal + "/outbox",
+            "--api-server",
+            "https://kubernetes.default.svc",
+            "--ca-file",
+            "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt",
+            "--ca-sha256",
+            args[11],
+        ]
+        and re.fullmatch(r"[a-f0-9]{64}", args[11]) is not None
+        and args[12:]
+        == [
+            "--token-file",
+            "/var/run/secrets/kubernetes.io/serviceaccount/token",
+            "--duration-seconds",
+            "300",
+        ]
+        and not any(observer.get(field) for field in ("env", "envFrom", "lifecycle", "ports")),
+        "S1ExecutionBoundary",
     )
     role = _one(items, "Role")
     role_name = _metadata(role, TRIAL)
@@ -202,6 +238,7 @@ def review_candidate(items, registered, *, node_name):
         type(job_spec.get("activeDeadlineSeconds")) is int
         and 0 < job_spec["activeDeadlineSeconds"] <= 300
         and job_pod.get("restartPolicy") == "Never"
+        and job_pod.get("affinity") == pod.get("affinity")
         and job_pod.get("schedulingGates") == [{"name": "gpu-platform.dev/source-ready"}]
         and job_pod.get("serviceAccountName", "default") == "default"
         and job_pod.get("automountServiceAccountToken") is False
@@ -232,4 +269,5 @@ def review_candidate(items, registered, *, node_name):
         "pod_security_admission_review_required": True,
         "image_artifact_verified": False,
         "socket_permissions_verified": False,
+        "projected_token_readability_verified": False,
     }

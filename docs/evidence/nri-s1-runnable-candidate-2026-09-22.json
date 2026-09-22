@@ -1,0 +1,94 @@
+{
+  "version": "0.124",
+  "date": "2026-09-22",
+  "base_commit": "501888b",
+  "scope": "P1 S1 local single-attempt NRI canary CLI and review-only manifest renderer; no live installation or allocation authority",
+  "implementation": {
+    "fixed_s1_node_principal_socket_and_300_second_limit": true,
+    "current_identity_key_boot_and_retained_outbox_checked_before_socket": true,
+    "durable_exclusive_fsynced_one_attempt_marker_before_socket": true,
+    "same_source_automatic_restart_rejected": true,
+    "ten_object_manifest_review_bundle_not_apply_list": true,
+    "daemonset_and_gated_cpu_job_pinned_to_workstation1": true,
+    "ca_hash_digested_images_command_rbac_and_hostpaths_reviewed": true,
+    "apply_authorized": false,
+    "uid_guarded_rollback_ready": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "total_collected_only_final": 4117,
+    "full_suite_executed_after_change": false,
+    "expanded_run_before_final_affinity_and_failure_case": {
+      "selection": [
+        "tests/test_nri_canary.py",
+        "tests/test_nri_s1_review.py",
+        "tests/test_nri_protocol.py",
+        "tests/test_observation_outbox.py",
+        "tests/test_observation_ingest.py",
+        "tests/test_observation_bindings.py",
+        "tests/test_user_serving_observations.py",
+        "tests/test_observation_contract.py",
+        "tests/test_observation_archive_outbox.py",
+        "tests/test_kubernetes_https.py"
+      ],
+      "passed": 196,
+      "failed": 0,
+      "warnings": 2,
+      "elapsed_seconds": 226.61,
+      "environment": "fake Kubernetes API and synthetic candidate, local AF_UNIX/SQLite, disposable /tmp PostgreSQL fixtures"
+    },
+    "final_changed_modules_run": {
+      "selection": ["tests/test_nri_canary.py", "tests/test_nri_s1_review.py"],
+      "passed": 50,
+      "failed": 0,
+      "warnings": 2,
+      "elapsed_seconds": 1.60
+    },
+    "distinct_cases_in_expanded_selection_at_final_collection": 198,
+    "initial_local_failure": "A newly inserted symlink test assertion was placed in the wrong test and raised NameError; moved into the correct test and the final changed-module run passed",
+    "prior_full_suite": "a11fe09: 4053/4053 local tests, before newer changes"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 654,
+    "mypy_source_files": 399,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "local_package": {
+    "offline_agent_wheel_built": true,
+    "wheel_path": "/tmp/gpu-nri-s1-wheel-v0124-final/gpu_platform_agent-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "201613c54de765a99b4586a8b12d6168832441c7c7374f27edda3e6a55266396",
+    "new_entrypoints_present": ["gpu-platform-nri-canary", "gpu-platform-nri-s1-render"],
+    "first_attempt": "sandbox could not write existing uv cache; offline build succeeded with scoped elevated build and /tmp output",
+    "oci_image_or_sbom_built": false
+  },
+  "live": {
+    "cluster_or_node_mutations": 0,
+    "nri_host_socket_access_or_plugin_registration": false,
+    "current_cluster_node_uid_verified_on_real_cluster": false,
+    "kubernetes_server_dry_run_or_apply": false,
+    "gpu_allocation_fence_or_physical_return_verified": false,
+    "managed_database_contact": false,
+    "existing_35_databases_started_or_migrated": false
+  },
+  "unaccepted_deployment_conditions": [
+    "Exact OCI digest/SBOM and runnable image, not just the local wheel",
+    "Current ServiceAccount projected token readability under owner-only transport and non-root UID 10001",
+    "Current NRI socket and precreated journal owner/mode, Pod Security Admission, RBAC, API egress and other workload impact",
+    "Current cluster/node UID and boot, namespace name conflicts, server-side dry-run, created object UIDs and UID-guarded stop/rollback"
+  ],
+  "limits": [
+    "A review-only synthetic manifest and fake API are not live source or cluster validation",
+    "The one-attempt marker prevents automatic re-registration but burns the source on a failed dial; it cannot prove allocation/fence or full GPU return",
+    "No timeout, API404, Pod termination or missing observation releases Unknown/Credit/call slots",
+    "P1-O3/V1/V2, P2-D1/P3 operational recovery and release candidate remain unaccepted"
+  ],
+  "next_development": "Resolve projected-token owner mode and produce/pin an OCI image and SBOM, then prepare exact S1 host journal/socket/PSA/RBAC/egress and UID-guarded install/rollback plan against the current approved scope",
+  "next_tests": "Read-only current target preflight and server dry-run; only after exact approval, live sanitized NRI projection/head/ACK/Gap/restart with impact/UID cleanup; then independent allocation/fence/full-release evidence before existing central usage/release ledger/Credit settlement"
+}
