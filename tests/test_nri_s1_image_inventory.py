@@ -38,6 +38,7 @@ def fixture(tmp_path):
         "sbom_scope": "lock dependency graph, not built OCI layers",
         "image_digest_verified": False,
         "offline_wheelhouse_verified": False,
+        "offline_os_patch_verified": False,
     }
     (context / "provenance.json").write_text(json.dumps(provenance))
     info = {
@@ -132,6 +133,49 @@ def test_context_hash_tamper_fails_before_docker(tmp_path):
     with pytest.raises(ValueError, match="S1ImageBuildContextMismatch"):
         inventory.inspect(context, "gpu-platform-nri-s1:test", IMAGE_ID, runner=docker)
     assert docker.calls == []
+
+
+def test_staged_os_patch_requires_installed_version(tmp_path, monkeypatch):
+    context, info, python = fixture(tmp_path)
+    source = tmp_path / "source"
+    source.mkdir()
+    package = source / inventory.build.OS_PATCH_FILE
+    package.write_bytes(b"synthetic patch")
+    monkeypatch.setattr(inventory.build, "OS_PATCH_SIZE", package.stat().st_size)
+    monkeypatch.setattr(
+        inventory.build,
+        "OS_PATCH_SHA256",
+        inventory.build.sha256(package),
+    )
+    monkeypatch.setattr(
+        inventory.build, "_deb_fields", lambda path: inventory.build.OS_PATCH_FIELDS
+    )
+    inventory.build.stage_os_patch(context, package)
+
+    class PatchedDocker(FakeDocker):
+        os_version = inventory.build.OS_PATCH_FIELDS[1]
+
+        def __call__(self, args, **kwargs):
+            result = super().__call__(args, **kwargs)
+            if "/usr/bin/dpkg-query" in args:
+                result = subprocess.CompletedProcess(
+                    args,
+                    0,
+                    result.stdout + f"ii \tlibpcre2-8-0\t{self.os_version}\tamd64\n",
+                    "",
+                )
+            return result
+
+    docker = PatchedDocker(info, python)
+    assert (
+        inventory.inspect(context, "gpu-platform-nri-s1:test", IMAGE_ID, runner=docker)[
+            "offline_os_patch_verified"
+        ]
+        is True
+    )
+    docker.os_version = "10.42-1"
+    with pytest.raises(ValueError, match="S1ImageOSPatchMismatch"):
+        inventory.inspect(context, "gpu-platform-nri-s1:test", IMAGE_ID, runner=docker)
 
 
 def test_uninstalled_os_package_fails_closed(tmp_path):

@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.139: [S1 pcre2 고정 보안 수정·재스캔](../../design/nri-s1-pcre2-offline-remediation.md)은
+Debian Bookworm security `.deb`의 서명된 APT 인덱스·공식 SHA256·amd64·버전을 고정해
+기존 lock wheelhouse와 네트워크 없이 새 로컬 S1 이미지를 빌드했다. 실제 dpkg 105/Python 15와
+Syft 일반 파일/hardlink 6,108개 해시가 일치했다. 같은 Grype DB에서 281→275 match rows,
+High 66→63/Medium 99→96이며 pcre2 6건만 제거되고 신규 매칭은 없다. Critical 10/High 63,
+Python binary CPE·first-party license, registry pull digest/target·PSA/RBAC·host 영향은 남아 S1
+`NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 남은 취약점/라이선스 triage와 승인된
+registry·대상/권한/host 범위의 독립 검증이다.
+
 2026-09-22 v0.138: [독립 Grype 취약점 스캔](../../design/nri-s1-independent-grype-scan.md)은
 v0.137 고정 Syft SBOM을 공개 DB v6.1.9(생성 2026-09-22 06:30:41Z)로 비루트·무네트워크
 검사하고 DB/보고서 해시·설정·SBOM 패키지 대응을 검증했다. 281 match rows/고유 ID 138,

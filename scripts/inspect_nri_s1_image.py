@@ -66,6 +66,7 @@ def _context(context):
             "sbom_scope",
             "image_digest_verified",
             "offline_wheelhouse_verified",
+            "offline_os_patch_verified",
         }
         or provenance["review_only"] is not True
         or provenance["base"] != build.BASE
@@ -76,12 +77,14 @@ def _context(context):
     files = provenance["files"]
     wheels = sorted((context / "wheels").glob("*.whl"))
     dependencies = sorted((context / "deps").glob("*.whl"))
+    os_patches = sorted((context / "os-debs").glob("*.deb"))
     expected = {
         "Containerfile",
         "requirements.txt",
         "lock-dependencies.cdx.json",
         *("wheels/" + path.name for path in wheels),
         *("deps/" + path.name for path in dependencies),
+        *("os-debs/" + path.name for path in os_patches),
     }
     if (
         set(files) != expected
@@ -104,6 +107,15 @@ def _context(context):
             raise ValueError("S1ImageDependencyPinMismatch") from exc
     if provenance["offline_wheelhouse_verified"] is not bool(dependencies):
         raise ValueError("S1ImageBuildContextMismatch")
+    if provenance["offline_os_patch_verified"] is not bool(os_patches):
+        raise ValueError("S1ImageBuildContextMismatch")
+    if os_patches:
+        if len(os_patches) != 1:
+            raise ValueError("S1ImageOSPatchMismatch")
+        try:
+            build._verified_os_patch(os_patches[0])
+        except ValueError as exc:
+            raise ValueError("S1ImageOSPatchMismatch") from exc
     pins = {}
     for line in (context / "requirements.txt").read_text().splitlines():
         match = re.match(r"^([A-Za-z0-9_.-]+)==([^\s;]+)", line)
@@ -119,7 +131,7 @@ def _context(context):
         pins[_name(name)] = version
     if not pins:
         raise ValueError("S1ImageDependencyPinMismatch")
-    return provenance, pins, bool(dependencies)
+    return provenance, pins, bool(dependencies), bool(os_patches)
 
 
 def _os_inventory(raw):
@@ -164,7 +176,7 @@ def inspect(context, image_ref, expected_image_id, *, runner=subprocess.run):
     """Verify local package metadata against a hash-pinned context and image ID."""
     if IMAGE_ID.fullmatch(expected_image_id) is None or not image_ref or image_ref.startswith("-"):
         raise ValueError("S1ImageIDRequired")
-    provenance, pins, offline_wheelhouse_verified = _context(context)
+    provenance, pins, offline_wheelhouse_verified, offline_os_patch_verified = _context(context)
     info = json.loads(
         _command(["docker", "image", "inspect", image_ref, "--format", "{{json .}}"], runner)
     )
@@ -198,6 +210,11 @@ def inspect(context, image_ref, expected_image_id, *, runner=subprocess.run):
             runner,
         )
     )
+    if offline_os_patch_verified and not any(
+        row["name"] == build.OS_PATCH_FIELDS[0] and row["version"] == build.OS_PATCH_FIELDS[1]
+        for row in os_packages
+    ):
+        raise ValueError("S1ImageOSPatchMismatch")
     python_packages = _python_inventory(
         _command(
             [
@@ -222,6 +239,7 @@ def inspect(context, image_ref, expected_image_id, *, runner=subprocess.run):
         "lock_sha256": provenance["lock_sha256"],
         "build_context_files_digest": _digest(provenance["files"]),
         "offline_wheelhouse_verified": offline_wheelhouse_verified,
+        "offline_os_patch_verified": offline_os_patch_verified,
         "rootfs_layers_digest": _digest(info["RootFS"]["Layers"]),
         "repo_digests_recorded": repo_digests,
         "os_package_count": len(os_packages),

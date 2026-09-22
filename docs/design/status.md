@@ -1,3 +1,49 @@
+# v0.139 현재 상태 — S1 pcre2 보안 수정 오프라인 이미지·재스캔
+
+2026-09-22 KST, 기반 `8dd72fc`, branch main, schema057. [pcre2 수정·재스캔](nri-s1-pcre2-offline-remediation.md) →
+[검증 JSON](../evidence/nri-s1-pcre2-offline-remediation-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+Debian Bookworm security `libpcre2-8-0=10.42-1+deb12u1`의 signed APT download/공식 SHA를 고정하고
+기존 Python lock wheelhouse와 함께 새 로컬 amd64 S1 이미지를 `--network none --pull=false`로 빌드했다.
+image ID `sha256:f18dab7dbb317c080de6a29f4db5f188702ccc9809a42fd8ad947eb733f91f92`,
+dpkg 105/Python 15·최종 일반 파일/hardlink 6,108개를 실제 조회·독립 Syft로 대조했다. 같은
+Grype DB v6.1.9에서 281→275 match rows, High 66→63, Medium 99→96; 사라진 6건은 모두
+pcre2이며 신규 매칭은 0이다. 관련 로컬 시험 207건 통과(경고 2), 전체 4,275건은 수집만 했다.
+
+Critical 10/High 63, Python CPE·first-party license, scanner 서명·registry pull digest/target,
+PSA/RBAC·host 영향은 남았다. 실제 cluster/host NRI·기존 DB·중앙 회계 변경은 0이고 S1
+`NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 남은 취약점·license triage와 승인된
+registry/target·권한·host 범위 대조다.
+
+아래는 이전 버전 이력이다.
+
+---
+
+# v0.138 현재 상태 — 독립 Grype DB로 고정 S1 SBOM 취약점 매칭
+
+2026-09-22 KST, 기반 `c2ff550`, branch main, schema057. [독립 Grype 스캔](nri-s1-independent-grype-scan.md) →
+[검증 JSON](../evidence/nri-s1-independent-grype-scan-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+공식 digest로 고정한 Grype v0.119.0 nonroot scanner와 2026-09-22 06:30:41Z 생성 DB v6.1.9를
+개발 호스트에 별도 확보하고, v0.137 Syft SBOM을 비루트·무네트워크로 검사했다. 원시 DB/보고서의
+SHA256과 source·DB validity/age·무필터 설정·매치된 SBOM 패키지를 검증한다. 최종 결과는
+281 match rows/고유 ID 138, Critical 10/High 66 등이다. `libpcre2-8-0=10.42-1`의 수정판이
+있는 High 3건과 Python binary CPE High 1건이 우선 심사 대상이다. 이 수치는 노출·배포 수용이 아니다.
+관련 로컬 205시험 통과(경고 2), 전체 4,273개는 수집만 했다. 첫 샌드박스 실행의 합성 Unix socket
+`bind` EPERM 11건은 같은 관련 시험을 허용 환경에서 재실행해 모두 통과한 경위를 보존한다.
+
+scanner 서명, DB feed의 독립 정확성, 네 first-party Python license, 취약점 개별 triage,
+제품 registry pull digest/target, PSA/RBAC·host 영향은 미완료다. 실제 cluster/host NRI·기존 DB·
+중앙 회계 변경은 0이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다.
+다음은 pcre2 수정판 이미지의 오프라인 재빌드·재스캔, Python CPE/Critical 심사와 license 정책,
+그 뒤 승인된 registry/대상·권한·host 범위 대조다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.137 현재 상태 — 독립 Syft의 S1 패키지·일반 파일 해시 대조
 
 2026-09-22 KST, 기반 `d9bf706`, branch main, schema057. [독립 SBOM 검증](nri-s1-independent-syft-sbom.md) →
@@ -2700,26 +2746,3 @@ v0.25의 `.local/inventory-v025/postgres`는schema020/중지 상태다. CPU work
 3. 이전 R-07b4-c GPU/DDP 로그 실측·mandatory report/ETA와 운영 OIDC/HA/복구·독립 deadline은 후속으로 유지한다. Volcano/GPU 관련 중앙 admission을 테스트 harness의 관리자 bootstrap 권한으로 대신하지 않는다.
 
 사용자는 구현→테스트→수정→후속 의존 작업을 묶어 진행하도록 요청했다. 이미 승인된 설치/CPU 시험의 재확인은 불필요하다. GPU 저장소 준비·실제 모델 요청·서비스/Credit 연결 등 미완료 항목은 명확히 남긴다.
-# v0.138 현재 상태 — 독립 Grype DB로 고정 S1 SBOM 취약점 매칭
-
-2026-09-22 KST, 기반 `c2ff550`, branch main, schema057. [독립 Grype 스캔](nri-s1-independent-grype-scan.md) →
-[검증 JSON](../evidence/nri-s1-independent-grype-scan-2026-09-22.json) →
-[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
-
-공식 digest로 고정한 Grype v0.119.0 nonroot scanner와 2026-09-22 06:30:41Z 생성 DB v6.1.9를
-개발 호스트에 별도 확보하고, v0.137 Syft SBOM을 비루트·무네트워크로 검사했다. 원시 DB/보고서의
-SHA256과 source·DB validity/age·무필터 설정·매치된 SBOM 패키지를 검증한다. 최종 결과는
-281 match rows/고유 ID 138, Critical 10/High 66 등이다. `libpcre2-8-0=10.42-1`의 수정판이
-있는 High 3건과 Python binary CPE High 1건이 우선 심사 대상이다. 이 수치는 노출·배포 수용이 아니다.
-관련 로컬 205시험 통과(경고 2), 전체 4,273개는 수집만 했다. 첫 샌드박스 실행의 합성 Unix socket
-`bind` EPERM 11건은 같은 관련 시험을 허용 환경에서 재실행해 모두 통과한 경위를 보존한다.
-
-scanner 서명, DB feed의 독립 정확성, 네 first-party Python license, 취약점 개별 triage,
-제품 registry pull digest/target, PSA/RBAC·host 영향은 미완료다. 실제 cluster/host NRI·기존 DB·
-중앙 회계 변경은 0이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다.
-다음은 pcre2 수정판 이미지의 오프라인 재빌드·재스캔, Python CPE/Critical 심사와 license 정책,
-그 뒤 승인된 registry/대상·권한·host 범위 대조다.
-
-아래는 이전 버전 이력이다.
-
----
