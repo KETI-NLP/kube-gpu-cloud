@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.143: [S1 34개 발동 조건 카탈로그](../../design/nri-s1-cve-prerequisite-catalog.md)는
+고정 Grype 원문·공급자 스냅샷에 각 ID의 입력 조건을 누락 없이 연결하고 임의 waiver/문구 변조를
+거부한다. 격리 이미지에서 SQLite FTS5 기능 및 glibc/Perl/zlib 설치 버전을 실측했지만 취약
+함수 도달성과 버전 충돌 3건은 미해결이다. Python 3.12 백포트 PR도 현재 open이다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이며 다음은 실제 입력 경로·동일 배포판
+수정/완화, 공급자 정정, license 소유자 결정과 승인된 registry/target·권한/host 대조다.
+
 2026-09-22 v0.142: [S1 import-only 라이브러리 실측](../../design/nri-s1-runtime-import-surface.md)은
 고정 로컬 amd64 이미지의 canary/identity 모듈 import를 비루트·무네트워크·마운트 없는
 일회성 컨테이너에서 각각 실행해 SQLite·libcrypto·zlib 및 TLS libssl 적재를 확인했다.

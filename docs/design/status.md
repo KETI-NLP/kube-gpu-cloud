@@ -1,3 +1,26 @@
+# v0.143 현재 상태 — S1 Critical/High 34개 원문 발동 조건 고정
+
+2026-09-22 KST, 기반 `359d103`, branch main, schema057. [입력 조건 카탈로그](nri-s1-cve-prerequisite-catalog.md) →
+[검증 JSON](../evidence/nri-s1-cve-prerequisite-catalog-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+고정 private Grype report/SBOM/DB와 공급자 스냅샷의 Critical/High 34 ID를 누락 없이 대조하고,
+각 ID의 발동 조건 문구가 원시 설명에 존재하는지 검사하는 카탈로그·거부 시험을 추가했다.
+분류는 archive6/SQL·DB3/interpreter7/native API7/local command1/network4/privileged path6이다.
+전체 runtime reachability는 미증명, 위험 수용·설치 승인은 false다. 같은 격리 로컬 이미지에서
+SQLite 3.40.1의 새 메모리 FTS5 테이블 생성과 glibc2.36/Perl5.36.0/zlib1.2.13 버전을
+실측했다. 세 버전 범위 충돌은 여전히 Debian 추적기 정정/소스 검증 전 미해결이다. Python
+`CVE-2026-82049`의 3.12 백포트 PR은 조회 시점 open이며 3.12.14를 수정판으로 보지 않는다.
+
+관련 로컬 회귀 304건 통과(경고 2), 전체 4,314건은 수집만 했다. 실제 cluster/host NRI·
+기존 DB·중앙 회계 변경은 0이고 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+다음은 세 충돌의 공급자/소스 근거, 실제 tar/SQL/네트워크/도구 입력 경계와 동일 배포판 수정판,
+first-party license 소유자 결정을 확인하고 승인된 registry/target·PSA/RBAC·host 영향에 대조한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.142 현재 상태 — 고정 S1 이미지의 import-only 네이티브 라이브러리 실측
 
 2026-09-22 KST, 기반 `5eb8854`, branch main, schema057. [runtime import 실측](nri-s1-runtime-import-surface.md) →
