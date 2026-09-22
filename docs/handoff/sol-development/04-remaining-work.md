@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.127: [S1 UID rollback 오프라인 검토](../../design/nri-s1-rollback-review-contract.md)는
+10객체·등록 scope·manifest와 주장형 CREATE UID를 대조해 역순 UID-precondition DELETE 형식만 만든다.
+응답 유실·재시작/교체 UID·2xx/404/409는 정리 완료나 GPU 반환이 아니며 실제 API DELETE는 없다.
+내구 설치 원장·현재 UID/자식/CRI/NRI 확인, pullable image/전체 SBOM·실제 target snapshot·server dry-run과
+승인 범위 대조는 미완료다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다.
+
 2026-09-22 v0.126: [S1 읽기 전용 사전점검](../../design/nri-s1-readonly-preflight-contract.md)은
 UID10001 socket/journal/key·로컬 boot와 등록 cluster/node UID/boot·10객체 이름 충돌을 별도 조회한다.
 CLI/포트와 fake API·임시 socket 시험은 로컬 완료다. 실제 workstation1/cluster 조회, 다른 workload 영향,

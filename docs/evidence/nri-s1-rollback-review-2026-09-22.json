@@ -1,0 +1,68 @@
+{
+  "version": "0.127",
+  "date": "2026-09-22",
+  "base_commit": "a6ed3f1",
+  "scope": "S1 offline claimed CREATE response and UID-precondition rollback review only",
+  "implementation": {
+    "candidate_and_registered_manifest_cluster_node_boot_rechecked": true,
+    "per_object_claimed_uid_and_request_digest_required": true,
+    "missing_create_response_blocks_all_proposed_deletes": true,
+    "dependency_order_independent_of_manifest_array_foreground_uid_precondition_shapes": true,
+    "prior_absence_and_namespace_child_inventory_flags": true,
+    "api_request_or_actual_delete": false,
+    "claim_is_durable_install_proof": false,
+    "delete_authorized": false,
+    "cleanup_or_gpu_release_inferred_from_2xx_404_409": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases": 20,
+    "selected_run_passed": 162,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "selected_run_elapsed_seconds": 23.87,
+    "selected_files": [
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_canary.py",
+      "tests/test_nri_s1_image.py",
+      "tests/test_kubernetes_https.py",
+      "tests/test_observation_outbox.py",
+      "tests/test_nri_protocol.py"
+    ],
+    "total_collected_only": 4160,
+    "full_suite_executed_after_change": false,
+    "environment": "local pure-function claimed receipts, fake Kubernetes and temporary AF_UNIX fixtures; no real cluster or target node"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 660,
+    "mypy_product_and_s1_build_script_source_files": 402,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "intended_s1_node": "workstation1",
+    "target_host_or_cluster_get_executed": false,
+    "server_dry_run_or_apply": false,
+    "host_nri_or_node_mutations": 0,
+    "actual_kubernetes_delete": false,
+    "existing_35_databases_started_or_migrated": false,
+    "managed_database_contact": false
+  },
+  "limits": [
+    "Caller-provided CREATE responses are not authenticated durable install receipts or ownership proof",
+    "UID-precondition DeleteOptions are offline shapes, not permission or safe execution of rollback",
+    "HTTP 2xx/404/409 and replacement UID never prove Pod/CRI/NRI quiescence, physical GPU return or settlement",
+    "Local synthetic tests do not authorize S1 host installation or P1-O3/V1/V2 acceptance"
+  ],
+  "next_development": "Confirm current workstation1/cluster read-only scope and target; capture live snapshot; obtain full OCI/OS SBOM and pullable digest; implement durable create-intent/response records only after reviewed install scope",
+  "next_tests": "Read-only target preflight and admission server dry-run under confirmed credential/scope; after separate S1 approval test UID replacement, response loss and child quiescence against live target without treating deletion as GPU release"
+}

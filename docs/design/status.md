@@ -1,3 +1,24 @@
+# v0.127 현재 상태 — S1 UID rollback 오프라인 검토 경계
+
+2026-09-22 KST, 기반 `a6ed3f1`, branch main, schema057. [rollback 계약](nri-s1-rollback-review-contract.md) →
+[검증 JSON](../evidence/nri-s1-rollback-review-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+S1 10객체 후보와 등록 신원·manifest digest에 묶인 주장형 CREATE 응답으로 UID-precondition DELETE 형식만
+검토하는 순수 로컬 포트를 추가했다. 응답 유실이면 전체 삭제안을 보류하고, 2xx/404/409 또는 교체 UID를
+정리·GPU 반환으로 취급하지 않는다. 실제 API DELETE·설치/중단, 중앙 회계·원장·Credit 변경은 없다.
+관련 162시험은 로컬 통과, 전체 4,160시험은 수집만 했다. 세부 근거는 검증 JSON을 따른다.
+
+실제 CREATE intent/response 내구 기록·현장 UID/자식/CRI/NRI 확인이 없으므로 이 검토기는 소유권이나
+rollback 준비 완료의 증거가 아니다. workstation1/cluster 접촉, 신규 host 권한, registry push, server
+dry-run도 수행하지 않았다. S1은 `NotReadyForApproval`, P1-O3/V1/V2는 미수용이다. 다음은 현재 대상·허용
+범위를 확인한 실제 읽기 전용 snapshot 및 이미지/OS SBOM·pullable digest, server dry-run을 확보하고,
+승인된 경우에만 내구 설치 기록과 UID 기반 중단 경로를 검증하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.126 현재 상태 — S1 노드·클러스터 읽기 전용 사전점검 포트
 
 2026-09-22 KST, 기반 `6bf676c`, branch main, schema057. [사전점검 계약](nri-s1-readonly-preflight-contract.md) →
