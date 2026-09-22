@@ -1,3 +1,24 @@
+# v0.128 현재 상태 — S1 로컬 이미지 설치 패키지 inventory
+
+2026-09-22 KST, 기반 `6075156`, branch main, schema057. [이미지 inventory 계약](nri-s1-image-inventory-contract.md) →
+[검증 JSON](../evidence/nri-s1-image-inventory-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+고정 로컬 image ID를 비-root·무네트워크·읽기 전용으로 실행해 Debian/Python 설치 목록을 수집하고,
+빌드 컨텍스트 hash·lock·workspace wheel/의존성 pin과 대조하는 스크립트를 추가했다. 현재 소스의 새
+개발 호스트 amd64 이미지에서 dpkg 105개·Python 15개가 일치했다. 관련 173시험은 로컬 통과했으며
+전체 수집 수와 원문 digest는 검증 JSON을 따른다. 기존 SQL·원장·Credit/API 경로는 변경하지 않았다.
+
+이는 패키지 metadata inventory일 뿐 전체 OCI/OS 파일 SBOM·취약점 수용이 아니다. 로컬 image의
+`RepoDigests=[]`이고 registry pull·arm64·실제 node image 실행·server dry-run은 확인하지 않았다.
+workstation1/cluster나 기존 DB에 접속하지 않았다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다.
+다음은 정확한 현재 대상/허용 조회 범위를 확인한 host·cluster snapshot과 독립 SBOM 스캐너·pullable
+image digest 확보, server dry-run이다. 별도 검토 없이 NRI plugin을 등록하거나 기존 회계를 해제하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.127 현재 상태 — S1 UID rollback 오프라인 검토 경계
 
 2026-09-22 KST, 기반 `a6ed3f1`, branch main, schema057. [rollback 계약](nri-s1-rollback-review-contract.md) →

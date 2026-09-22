@@ -1,0 +1,91 @@
+{
+  "version": "0.128",
+  "date": "2026-09-22",
+  "base_commit": "6075156",
+  "scope": "development-host local S1 OCI image installed package metadata inventory",
+  "implementation": {
+    "context_file_and_lock_sha256_rechecked": true,
+    "tag_inspected_then_exact_image_id_run": true,
+    "container_network": "none",
+    "container_root_filesystem": "read-only",
+    "container_user": "10001:10001",
+    "container_capabilities": "ALL dropped",
+    "container_mounts": 0,
+    "debian_installed_status_and_python_pins_compared": true,
+    "image_built_from_context_independently_proven": false,
+    "full_oci_file_or_layer_sbom": false,
+    "registry_pull_verified": false,
+    "install_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "local_image": {
+    "build_context": "/tmp/gpu-nri-s1-context-r6dxd5nr",
+    "image_tag": "gpu-platform-nri-s1:local-v0128-inventory",
+    "image_id": "sha256:c0597ef030697ede62a3acd195de7d76db8cdc35bb3f9e9148b135674ccf8f0a",
+    "architecture": "amd64",
+    "base": "docker.io/library/python:3.12-slim-bookworm@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+    "agent_wheel_sha256": "64e36801f19139d087eae4009e54c8acf546d88144f8bcdef024135c20d2c68d",
+    "build_context_files_digest": "db2e1a3ec945cbd8866d030615c49f19c98fb8b9bf97d7bd9ba0e25b0ff3f073",
+    "rootfs_layers_digest": "a4eda91700463588e0136149b7d980c1d6bbd6fac6db8b4eda81bb69fe8ef5a1",
+    "dpkg_installed_packages": 105,
+    "dpkg_package_list_sha256": "dd56660b0da50c7c8eb1ecfd2377422e405c5182590ecfc42b96c68244c8e01e",
+    "python_distributions": 15,
+    "python_distribution_list_sha256": "d76108c170c8e11a06cb0cf3e2e95ab108da5b125ce4b467062d14893eb7e7ee",
+    "python_unpinned_exception": "pip from pinned base image",
+    "repo_digests": []
+  },
+  "tests": {
+    "new_cases": 11,
+    "selected_run_passed": 173,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "selected_run_elapsed_seconds": 24.19,
+    "selected_files": [
+      "tests/test_nri_s1_image_inventory.py",
+      "tests/test_nri_s1_image.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_canary.py",
+      "tests/test_kubernetes_https.py",
+      "tests/test_observation_outbox.py",
+      "tests/test_nri_protocol.py"
+    ],
+    "total_collected_only": 4171,
+    "full_suite_executed_after_change": false,
+    "environment": "fake Docker failure tests and isolated local Docker image; no target host/cluster/DB"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 662,
+    "mypy_product_and_s1_build_inventory_source_files": 403,
+    "mypy_invocation": "products plus inventory: 402, build script separately: 1; combined scripts invocation had duplicate module mapping and was split",
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "intended_s1_node": "workstation1",
+    "new_local_image_tag_created": true,
+    "registry_push_or_pull": false,
+    "target_host_or_cluster_get_executed": false,
+    "server_dry_run_or_apply": false,
+    "host_nri_or_node_mutations": 0,
+    "existing_35_databases_started_or_migrated": false,
+    "managed_database_contact": false,
+    "initial_build_context_attempt": "sandboxed UV cache access failed before any Docker build; the same offline /tmp context build succeeded with permitted local cache access"
+  },
+  "limits": [
+    "Package-manager metadata inventory omits arbitrary OCI files, embedded binaries, vulnerabilities and license review",
+    "Image ID and RootFS diffID digest are local identities, not a verified registry-pullable image digest",
+    "Only amd64 development-host execution was measured; no arm64 or workstation1 execution",
+    "No S1 installation, NRI connection, allocation/fence/full GPU release or accounting authority"
+  ],
+  "next_development": "Confirm current read-only target scope, acquire independent full OCI/OS scanner output and registry-pullable image digest, then perform scoped admission dry-run before S1 install review",
+  "next_tests": "Current target host/cluster read-only preflight, independent scanner cross-check, arm64 and registry pull, admission server dry-run; only separately approved S1 live canary thereafter"
+}

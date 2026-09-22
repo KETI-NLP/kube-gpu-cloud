@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.128: [S1 이미지 패키지 inventory](../../design/nri-s1-image-inventory-contract.md)는
+현재 로컬 amd64 이미지의 dpkg/Python 설치 목록을 잠긴 컨텍스트·image ID에 대조했다. 이는 전체 OCI/OS
+파일 SBOM이나 registry pull digest가 아니다. arm64·실제 target/PSA/RBAC·server dry-run/UID 소유 기록은
+여전히 미완료이고 S1 `NotReadyForApproval`이다. 다음은 현재 대상·허용 범위를 대조한 읽기 전용 점검과
+독립 scanner/registry·서버 수용 증거다. P1-O3/V1/V2의 반환·fence·정산 수용으로 승격하지 않는다.
+
 2026-09-22 v0.127: [S1 UID rollback 오프라인 검토](../../design/nri-s1-rollback-review-contract.md)는
 10객체·등록 scope·manifest와 주장형 CREATE UID를 대조해 역순 UID-precondition DELETE 형식만 만든다.
 응답 유실·재시작/교체 UID·2xx/404/409는 정리 완료나 GPU 반환이 아니며 실제 API DELETE는 없다.
