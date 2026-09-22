@@ -1,5 +1,7 @@
 # NRI 관측 canary의 로컬 사전검사·수명 경계 — v0.122
 
+후속 [v0.123 신원·후보 검토](nri-s1-offline-review-contract.md)는 현재 cluster/node UID 조회를 `open_source`의 필수 포트로 추가한다. 아래의 “UID provider 없음”은 v0.122 당시 상태다.
+
 2026-09-22. P1-O1/O2에서 S1 설치를 준비하는 **S0 로컬 실행기**다. [설치 영향 검토](allocation-source-install-review.md)의 S1 승인·실행을 의미하지 않는다.
 
 `nri_canary.open_source`는 연결 이전에 owner-only 정규 registration/key 파일을 읽는다. 최종 경로 symlink·복수 hard link, group/other 권한, 과대 입력·중복 JSON 키를 거절한다. 기존 `nri-observation-v2` 등록 스키마·allowlist·`runtime_events`만 수용하고, 개인키에서 얻은 공개키를 등록값과 비교한다. 등록의 boot ID를 실행 호스트 `/proc/sys/kernel/random/boot_id`와 대조한다. 기존 `ObservationOutbox`의 private 경로·등록 pin·전체 서명/head/receipt 검사에 실패하면 연결을 시작하지 않는다. 상위 경로 symlink·key 원본의 운영 보관 정책과 source 등록의 현재 승인 상태는 이 함수만으로 증명하지 않는다.

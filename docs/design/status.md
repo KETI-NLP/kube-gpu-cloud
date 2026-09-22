@@ -1,3 +1,27 @@
+# v0.123 현재 상태 — NRI source 현재 신원과 S1 후보 안전 표면
+
+2026-09-22 KST, 기반 `d8d0ea1`, branch main, schema057. [S1 오프라인 계약](nri-s1-offline-review-contract.md) →
+[검증 JSON](../evidence/nri-s1-offline-review-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+NRI canary의 등록 전 포트에 명시 TLS/CA/token 신원 조회를 추가했다. 자기 SA principal과 `kube-system`/지정
+node UID, 로컬·API boot, Ready/runtime을 등록값과 대조해야 개인키/outbox를 열 수 있다. 오프라인 후보 검토는
+10객체·고정 affinity/RBAC·digest 이미지·두 hostPath·GPU0 Job을 좁게 검사하지만 항상 설치 미승인·UID 없는
+rollback 계획으로 반환한다. 관련 실제 시험·전체 수집 수와 정적/보존 검사는 검증 JSON에 기록한다.
+S1 node는 workstation1, SA는 전용 boundary-observer1로 고정해 S2/다른 주체로 조용히 확대하지 않는다.
+
+추가 `kube-system get`/SelfSubjectReview create와 SA token/API egress, hostPath에 따른 Pod Security 영향은
+기존 node-only S1 초안보다 넓다. 실제 OCI image/SBOM·실행 CLI·Kubernetes 수용 manifest·socket/journal
+소유권·실제 RBAC/PSA·현재 workload 영향·UID 소유 기록은 아직 없다. 이번 검증은 fake API/합성 manifest 및
+로컬 socket/DB 회귀일 뿐 cluster/host 변경이나 plugin 등록이 아니며 P1-O3/V1/V2·P2-D1/P3 운영 수용은
+그대로 미완료다. 다음은 이 정확한 추가 권한과 host 영향을 현재 승인 범위에 대조할 수 있는 완전한 artifact,
+설치·중단·UID rollback 계획을 만드는 것이다. 중앙 usage/release·원장·Credit은 변경하지 않았다.
+개발 sandbox의 Docker socket은 read-only 이미지 조회도 거절해 이번에는 build/pull/push를 시도하지 않았다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.122 현재 상태 — NRI canary 등록 전 사전검사와 단일 세션
 
 2026-09-22 KST, 기반 `312b24f`, branch main, schema057. [사전검사 계약](nri-canary-preflight-contract.md) →

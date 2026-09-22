@@ -8,6 +8,7 @@ from uuid import uuid4
 import pytest
 from gpu_platform_agent import nri_canary
 from gpu_platform_agent.nri_canary import observe, open_source
+from gpu_platform_agent.nri_identity import SourceIdentity
 from gpu_platform_agent.observation_outbox import ObservationOutbox
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.nri_wire import PLUGIN, RUNTIME, Decoder, Frame, decode, message, pack
@@ -27,7 +28,37 @@ def material(tmp_path, monkeypatch):
     secret.chmod(0o600)
     boot_id = registered["registration"]["scope"]["boot_id"]
     monkeypatch.setattr(nri_canary, "current_boot_id", lambda: boot_id)
-    return source, secret, tmp_path / "outbox", registered, pod_uid
+    scope = registered["registration"]["scope"]
+    principal = "system:serviceaccount:gpu-platform-source-system1:boundary-observer1"
+
+    class API:
+        def __init__(self):
+            self.calls = []
+            self.responses = {
+                "/apis/authentication.k8s.io/v1/selfsubjectreviews": {
+                    "status": {"userInfo": {"username": principal}}
+                },
+                "/api/v1/namespaces/kube-system": {"metadata": {"uid": scope["cluster_uid"]}},
+                "/api/v1/nodes/workstation1": {
+                    "metadata": {"uid": scope["node_uid"], "name": "workstation1"},
+                    "spec": {"unschedulable": False},
+                    "status": {
+                        "nodeInfo": {
+                            "bootID": boot_id,
+                            "containerRuntimeVersion": "containerd://test-build",
+                        },
+                        "conditions": [{"type": "Ready", "status": "True"}],
+                    },
+                },
+            }
+
+        def request(self, method, path, body=None):
+            self.calls.append((method, path, body))
+            return self.responses[path]
+
+    api = API()
+    identity = SourceIdentity(api, "workstation1", principal, boot_reader=lambda: boot_id)
+    return source, secret, tmp_path / "outbox", registered, pod_uid, identity
 
 
 def callback_frame(stream, method, body):
@@ -64,53 +95,140 @@ class ScriptedConnection:
 
 
 def test_invalid_source_fails_before_creating_outbox(material):
-    source, secret, path, registered, _ = material
+    source, secret, path, registered, _, identity = material
     wrong = json.loads(source.read_text())
     wrong["registration"]["scope"]["boot_id"] = str(uuid4())
     source.write_text(json.dumps(wrong))
     with pytest.raises(ValueError, match="SourceBootChanged"):
-        open_source(source, secret, path)
+        open_source(source, secret, path, identity=identity)
     assert not path.exists()
     source.write_text(json.dumps(registered))
 
     secret.write_text("0" * 64)
     with pytest.raises(ValueError, match="SourceKeyMismatch"):
-        open_source(source, secret, path)
+        open_source(source, secret, path, identity=identity)
     assert not path.exists()
 
     secret.chmod(0o644)
     with pytest.raises(ValueError, match="PrivateSourceFileRequired"):
-        open_source(source, secret, path)
+        open_source(source, secret, path, identity=identity)
     assert not path.exists()
 
 
 def test_source_files_reject_symlink_and_duplicate_json(material, tmp_path):
-    source, secret, path, registered, _ = material
+    source, secret, path, registered, _, identity = material
     alias = tmp_path / "alias.key"
     alias.symlink_to(secret)
     with pytest.raises(OSError):
-        open_source(source, alias, path)
+        open_source(source, alias, path, identity=identity)
     assert not path.exists()
     source.write_text('{"pod_uids":[],"pod_uids":[]}')
     with pytest.raises(ValueError, match="DuplicateSourceField"):
-        open_source(source, secret, path)
+        open_source(source, secret, path, identity=identity)
     assert not path.exists()
 
 
+@pytest.mark.parametrize(
+    "change,reason",
+    [
+        ("principal", "SourcePrincipalChanged"),
+        ("cluster", "SourceClusterChanged"),
+        ("node_uid", "SourceNodeChanged"),
+        ("node_name", "SourceNodeChanged"),
+        ("boot", "SourceBootChanged"),
+        ("not_ready", "SourceNodeNotReady"),
+        ("runtime", "SourceRuntimeChanged"),
+    ],
+)
+def test_authenticated_scope_mismatch_blocks_outbox_before_register(material, change, reason):
+    source, secret, path, registered, _, identity = material
+    values = identity.api.responses
+    who = values["/apis/authentication.k8s.io/v1/selfsubjectreviews"]
+    cluster = values["/api/v1/namespaces/kube-system"]
+    node = values["/api/v1/nodes/workstation1"]
+    if change == "principal":
+        who["status"]["userInfo"]["username"] = "system:serviceaccount:other:observer"
+    elif change == "cluster":
+        cluster["metadata"]["uid"] = str(uuid4())
+    elif change == "node_uid":
+        node["metadata"]["uid"] = str(uuid4())
+    elif change == "node_name":
+        node["metadata"]["name"] = "workstation2"
+    elif change == "boot":
+        node["status"]["nodeInfo"]["bootID"] = str(uuid4())
+    elif change == "not_ready":
+        node["status"]["conditions"][0]["status"] = "False"
+    else:
+        node["status"]["nodeInfo"]["containerRuntimeVersion"] = "cri-o://test"
+    with pytest.raises(ValueError, match=reason):
+        open_source(source, secret, path, identity=identity)
+    assert not path.exists()
+    assert [(method, name) for method, name, _ in identity.api.calls] == [
+        ("POST", "/apis/authentication.k8s.io/v1/selfsubjectreviews"),
+        ("GET", "/api/v1/namespaces/kube-system"),
+        ("GET", "/api/v1/nodes/workstation1"),
+    ]
+
+
+def test_identity_required_and_boot_swap_during_three_requests_fails(material):
+    source, secret, path, registered, _, identity = material
+    with pytest.raises(ValueError, match="SourceIdentityRequired"):
+        open_source(source, secret, path, identity=None)
+    current = registered["registration"]["scope"]["boot_id"]
+    identity.boot_reader = iter([current, str(uuid4())]).__next__
+    with pytest.raises(ValueError, match="SourceBootChanged"):
+        open_source(source, secret, path, identity=identity)
+    assert not path.exists()
+
+
+@pytest.mark.parametrize(
+    "server",
+    [
+        "http://kubernetes.default.svc",
+        "https://user@kubernetes.default.svc",
+        "https://kubernetes.default.svc/other",
+    ],
+)
+def test_identity_transport_requires_fixed_https_origin_before_io(tmp_path, server):
+    config = {
+        "server": server,
+        "ca_file": str(tmp_path / "ca.crt"),
+        "ca_sha256": "0" * 64,
+        "token_file": str(tmp_path / "token"),
+        "node_name": "workstation1",
+        "principal": "system:serviceaccount:gpu-platform-source-system1:boundary-observer1",
+    }
+    with pytest.raises(ValueError, match="InvalidSourceIdentityConfig"):
+        SourceIdentity.connect(config)
+    assert not (tmp_path / "ca.crt").exists()
+
+
+@pytest.mark.parametrize(
+    "node,principal",
+    [
+        ("spark-6bd6", "system:serviceaccount:gpu-platform-source-system1:boundary-observer1"),
+        ("workstation1", "system:serviceaccount:other:observer"),
+    ],
+)
+def test_s1_identity_cannot_expand_to_other_node_or_principal(node, principal):
+    with pytest.raises(ValueError, match="InvalidSourceIdentityConfig"):
+        SourceIdentity(object(), node, principal)
+
+
 def test_existing_outbox_registration_conflict_blocks_start(material):
-    source, secret, path, registered, _ = material
-    _, box = open_source(source, secret, path)
+    source, secret, path, registered, _, identity = material
+    _, box = open_source(source, secret, path, identity=identity)
     box.close()
     registered["registration"]["revision"] += 1
     source.write_text(json.dumps(registered))
     with pytest.raises(ValueError, match="OutboxRegistrationChanged"):
-        open_source(source, secret, path)
+        open_source(source, secret, path, identity=identity)
 
 
 @pytest.mark.parametrize("mode", ["registration", "duration"])
 def test_canary_preflight_failure_closes_connection_without_register(material, mode):
-    source, secret, path, registered, _ = material
-    _, box = open_source(source, secret, path)
+    source, secret, path, registered, _, identity = material
+    _, box = open_source(source, secret, path, identity=identity)
     connection = ScriptedConnection([])
     try:
         changed = json.loads(json.dumps(registered))
@@ -129,8 +247,8 @@ def test_canary_preflight_failure_closes_connection_without_register(material, m
 
 
 def test_corrupt_retained_tail_blocks_registration(material):
-    source, secret, path, registered, _ = material
-    _, box = open_source(source, secret, path)
+    source, secret, path, registered, _, identity = material
+    _, box = open_source(source, secret, path, identity=identity)
     body = batches(registered)[0]
     box.append({"body": body, "head": digest(body)})
     with box.c:
@@ -146,7 +264,7 @@ def test_corrupt_retained_tail_blocks_registration(material):
 
 
 def test_transport_eof_keeps_gap_without_reconnect(material):
-    source, secret, path, registered, _ = material
+    source, secret, path, registered, _, identity = material
     connection = ScriptedConnection(
         [
             pack(Frame(RUNTIME, 1, 2, message("ttrpc.Response")().SerializeToString())),
@@ -162,7 +280,7 @@ def test_transport_eof_keeps_gap_without_reconnect(material):
             b"",
         ]
     )
-    _, box = open_source(source, secret, path)
+    _, box = open_source(source, secret, path, identity=identity)
     try:
         with pytest.raises(EOFError):
             observe(connection, box, registered, duration_seconds=1)
@@ -178,7 +296,7 @@ def test_transport_eof_keeps_gap_without_reconnect(material):
 
 
 def test_fake_peer_callback_is_durable_before_ack_and_canary_stops(material):
-    source, secret, path, registered, pod_uid = material
+    source, secret, path, registered, pod_uid, identity = material
     pod = message("PodSandbox")(
         id="a" * 64,
         uid=pod_uid,
@@ -213,7 +331,7 @@ def test_fake_peer_callback_is_durable_before_ack_and_canary_stops(material):
             ),
         ]
     )
-    _, box = open_source(source, secret, path)
+    _, box = open_source(source, secret, path, identity=identity)
     try:
         result = observe(connection, box, registered, duration_seconds=0.08)
         writes = [Decoder().feed(raw)[0] for raw in connection.writes]

@@ -1,0 +1,81 @@
+{
+  "version": "0.123",
+  "date": "2026-09-22",
+  "base_commit": "d8d0ea1",
+  "scope": "P1 source S1 local identity preflight and offline candidate surface review; no live NRI installation or allocation authority",
+  "implementation": {
+    "explicit_https_ca_hash_and_token_transport_reused": true,
+    "self_subject_principal_cluster_namespace_uid_node_uid_boot_ready_runtime_checked": true,
+    "registration_key_outbox_open_after_identity_checks": true,
+    "candidate_top_level_object_count": 10,
+    "candidate_image_digest_hostpath_rbac_gpu_zero_checks": true,
+    "name_only_rollback_is_not_uid_rollback": true,
+    "apply_authorized_by_review": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases_collected": 29,
+    "expanded_run": {
+      "selected_cases": 185,
+      "passed": 185,
+      "failed": 0,
+      "elapsed_seconds": 226.52,
+      "selection": [
+        "tests/test_nri_canary.py",
+        "tests/test_nri_s1_review.py",
+        "tests/test_nri_protocol.py",
+        "tests/test_observation_outbox.py",
+        "tests/test_observation_ingest.py",
+        "tests/test_observation_bindings.py",
+        "tests/test_user_serving_observations.py",
+        "tests/test_observation_contract.py",
+        "tests/test_observation_archive_outbox.py",
+        "tests/test_kubernetes_https.py"
+      ],
+      "environment": "fake Kubernetes identity API, synthetic candidate JSON, local TLS/AF_UNIX socketpair, private temporary SQLite outbox and disposable /tmp PostgreSQL fixtures"
+    },
+    "warnings": 2,
+    "total_collected_only": 4104,
+    "full_suite_executed_after_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 local tests, before newer changes"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 653,
+    "mypy_source_files": 398,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "live": {
+    "cluster_or_host_mutations": 0,
+    "nri_host_socket_access_or_plugin_registration": false,
+    "current_cluster_node_uid_verified_on_real_cluster": false,
+    "oci_image_digest_or_kubernetes_manifest_server_accepted": false,
+    "gpu_allocation_fence_or_physical_return_verified": false,
+    "managed_database_contact": false
+  },
+  "local_image_probe": {
+    "docker_binary_present": true,
+    "cached_pinned_python_image_inspected": false,
+    "reason": "development sandbox denied read-only connection to /var/run/docker.sock; no build, pull or push attempted"
+  },
+  "new_deployment_impact_to_review": [
+    "ServiceAccount token and API egress for selfsubjectreviews create, kube-system namespace get and workstation1 node get, beyond the old node-only draft",
+    "NRI host socket callback registration and precreated host journal with owner-only key/registration",
+    "Pod Security Admission policy needed for hostPath even when the container privileged flag is false",
+    "Image/SBOM, runnable CLI, real host socket permissions, name conflicts, UID custody and rollback not yet fixed"
+  ],
+  "limits": [
+    "Fake API and synthetic manifest candidate are not live cluster identity, server dry-run, allocation or fence evidence",
+    "The one-time identity snapshot is not continuous freshness; NRI projection is sanitized and cannot prove physical GPU release",
+    "Candidate review always returns apply_authorized=false and name-only rollback candidates; no UID-based deletion is authorized",
+    "P1-O3/V1/V2, P2-D1/P3 operational recovery and release candidate remain unaccepted"
+  ],
+  "next_development": "Build and pin runnable OCI image/SBOM and exact S1 manifest, precreated owner-only host journal/registration, socket and Pod Security permissions, service-account RBAC/egress and UID-guarded install/rollback within a reviewed scope",
+  "next_tests": "Offline full render and API server dry-run plus current host socket/PSA/owner read-only preflight; after exact approval compare, live NRI sanitized projection/head/ACK/Gap/restart and runtime impact; then independently prove allocation/fence/full release before existing usage/release ledger/Credit settlement"
+}

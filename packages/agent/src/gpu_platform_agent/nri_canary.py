@@ -51,12 +51,14 @@ def current_boot_id():
     return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 
 
-def open_source(registration_file, key_file, outbox_directory):
-    """Pin registration, private key and current boot before any NRI connection."""
+def open_source(registration_file, key_file, outbox_directory, *, identity):
+    """Pin current cluster/node/boot, key and retained tail before NRI connection."""
     registered = json.loads(
         _owner_file(Path(registration_file), 32768), object_pairs_hook=_unique_pairs
     )
     registration(registered)
+    check(identity is not None, "SourceIdentityRequired")
+    identity.verify(registered)
     check(
         registered["registration"]["scope"]["boot_id"] == current_boot_id(),
         "SourceBootChanged",
