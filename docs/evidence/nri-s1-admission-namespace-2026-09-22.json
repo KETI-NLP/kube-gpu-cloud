@@ -1,0 +1,75 @@
+{
+  "version": "0.132",
+  "date": "2026-09-22",
+  "base_commit": "598026b",
+  "scope": "Pinned GET-only S1 namespace PSA snapshot and offline candidate guard, not admission or install",
+  "implementation": {
+    "explicit_local_context_bootstrap_ca_pin_reused": true,
+    "new_exact_namespace_get_paths": [
+      "/api/v1/namespaces/gpu-platform-source-system1",
+      "/api/v1/namespaces/gpu-platform-source-trial1"
+    ],
+    "identity_gets_before_and_after_namespace_snapshot": 4,
+    "exact_404_only_means_name_absent_at_snapshot": true,
+    "forbidden_or_ambiguous_error_treated_as_absence": false,
+    "node_uid_boot_runtime_ready_race_rejected": true,
+    "namespace_psa_label_injection_rejected_by_offline_reviewer": true,
+    "candidate_psa_enforce_policy_declared": false,
+    "candidate_hostpath_baseline_restricted_compatible": false,
+    "post_create_patch_delete_or_dryrun": 0,
+    "install_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "development_host_nri_socket_present": false,
+    "execution_cluster_context": "local",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node_name": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "node_boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "node_ready": true,
+    "identity_stable_during_second_six_get_snapshot": true,
+    "namespaces": [
+      {"name": "gpu-platform-source-system1", "exists": false, "psa_enforce": null},
+      {"name": "gpu-platform-source-trial1", "exists": false, "psa_enforce": null}
+    ],
+    "credential_file_mode": "0664",
+    "credential_file_owner_only": false,
+    "actual_namespace_psa_defaults_or_pod_admission_verified": false,
+    "actual_sa_rbac_or_create_rights_verified": false,
+    "actual_host_nri_or_node_mutations": 0,
+    "existing_35_databases_started_or_migrated": false
+  },
+  "tests": {
+    "new_cases": 9,
+    "selected_run_passed": 211,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "selected_run_elapsed_seconds": 24.27,
+    "total_collected_only": 4209,
+    "full_suite_executed_after_change": false,
+    "environment": "fake kubectl/candidate unit tests with local AF_UNIX/loopback allowed; actual target for six exact read-only GETs only",
+    "first_run_sandbox_failure": "12 failed, 160 passed, 39 errors: AF_UNIX socket and loopback TLS EPERM under default sandbox; same selection passed 211 under scoped local-test escalation"
+  },
+  "checks": {
+    "ruff_changed_files": "passed",
+    "ruff_format_changed_files": "passed",
+    "mypy_changed_product_and_probe": "2 source files, passed",
+    "design_check": "268 requirement rows, 11 original handoff hashes, 2423 local links, balanced fences",
+    "openapi_snapshot": "current",
+    "git_diff_check": "passed",
+    "ruff_packages_scripts_tests": "passed, 668 files already formatted",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "limits": [
+    "Two absent namespaces do not reveal actual future PSA defaults, exemptions or admission policy",
+    "Offline reviewer does not select privileged PSA labels or authorize hostPath; explicit impact and approval review remains",
+    "Image registry pull digest/full OCI and OS SBOM, S1 host socket/journal and other-workload effects remain unverified",
+    "S1 NotReadyForApproval and P1-O3/V1/V2 independent allocation/fence/full release and settlement unaccepted"
+  ],
+  "next_development": "Obtain registry pullable image digest and complete OCI/OS SBOM; inspect exact PSA defaults, RBAC and host socket/journal scope against approval before server dry-run or installation",
+  "next_tests": "Scoped server admission/PSA verification only after CREATE-dry-run authority is reviewed; separately approved UID-recorded live NRI canary/stop and independent release/accounting acceptance"
+}

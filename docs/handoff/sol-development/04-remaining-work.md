@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.132: [S1 Namespace·PSA 경계](../../design/nri-s1-admission-namespace-review.md)는
+지정 `local`의 두 S1 Namespace가 실제 GET에서 모두 부재임을 전후 cluster/node UID·boot 재검사와
+함께 확인했다. 후보의 hostPath는 Kubernetes Baseline/Restricted와 양립하지 않고 Namespace 후보에는
+PSA 정책이 없으므로, 실제 admission/기본 정책이나 새 privileged 범위의 승인이 된 것은 아니다.
+임의 PSA 라벨 삽입을 오프라인 reviewer가 거절한다. 공급망 전체 SBOM·pull digest, 정확한 RBAC/권한,
+host socket/journal·타 workload 영향은 미완료다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.131: [지정 S1 대상 GET-only snapshot](../../design/nri-s1-target-identity-contract.md)은
 첨부 `local`의 Rancher bootstrap endpoint/CA를 과거 직접 API pin과 구분하고 정확한 두 GET으로
 cluster/workstation1 UID 일치·Ready를 확인했다. kubeconfig mode `0664`는 owner-only가 아니다.

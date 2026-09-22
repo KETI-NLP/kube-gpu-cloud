@@ -101,6 +101,19 @@ def review_candidate(items, registered, *, node_name):
     )
     namespaces = [row["metadata"]["name"] for row in items if row["kind"] == "Namespace"]
     check(set(namespaces) == {SYSTEM, TRIAL}, "S1ObjectScope")
+    check(
+        all(
+            row
+            == {
+                "apiVersion": "v1",
+                "kind": "Namespace",
+                "metadata": {"name": row["metadata"]["name"]},
+            }
+            for row in items
+            if row["kind"] == "Namespace"
+        ),
+        "S1NamespacePolicyUndeclared",
+    )
     account = _one(items, "ServiceAccount")
     sa_name = _metadata(account, SYSTEM)
     check(sa_name == "boundary-observer1", "S1ObjectScope")
@@ -268,6 +281,8 @@ def review_candidate(items, registered, *, node_name):
         "uid_guarded_rollback_ready": False,
         "host_journal_precreate_required": True,
         "pod_security_admission_review_required": True,
+        "namespace_psa_policy_undeclared": True,
+        "hostpath_incompatible_with_baseline_and_restricted": True,
         "image_artifact_verified": False,
         "socket_permissions_verified": False,
         "projected_token_readability_verified": False,

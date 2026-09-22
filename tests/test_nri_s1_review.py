@@ -220,6 +220,8 @@ def test_candidate_reports_exact_surface_without_authorizing_apply():
     assert len(report["rollback_candidates_without_uids"]) == 10
     assert report["apply_authorized"] is False and report["uid_guarded_rollback_ready"] is False
     assert report["pod_security_admission_review_required"] is True
+    assert report["namespace_psa_policy_undeclared"] is True
+    assert report["hostpath_incompatible_with_baseline_and_restricted"] is True
     assert report["image_artifact_verified"] is False
     assert report["projected_token_readability_verified"] is False
     assert report["host_paths"] == [
@@ -228,6 +230,22 @@ def test_candidate_reports_exact_surface_without_authorizing_apply():
     ]
     with pytest.raises(ValueError, match="S1ObjectCount"):
         review_candidate(rows, registered, node_name="spark-6bd6")
+
+
+@pytest.mark.parametrize("namespace", [SYSTEM, TRIAL])
+@pytest.mark.parametrize("injection", ["psa", "finalizer"])
+def test_candidate_rejects_unreviewed_namespace_policy(namespace, injection):
+    _, registered = registration()
+    rows = candidate(registered)
+    target = next(
+        row for row in rows if row["kind"] == "Namespace" and row["metadata"]["name"] == namespace
+    )
+    if injection == "psa":
+        target["metadata"]["labels"] = {"pod-security.kubernetes.io/enforce": "privileged"}
+    else:
+        target["spec"] = {"finalizers": ["unexpected.example/retain"]}
+    with pytest.raises(ValueError, match="S1NamespacePolicyUndeclared"):
+        review_candidate(rows, registered, node_name="workstation1")
 
 
 def test_renderer_matches_reviewed_shape_and_rejects_unpinned_inputs():

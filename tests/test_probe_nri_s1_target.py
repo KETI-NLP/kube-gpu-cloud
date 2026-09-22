@@ -60,6 +60,32 @@ class FakeRunner:
         )
 
 
+class NamespaceRunner(FakeRunner):
+    def __init__(self, config, namespace, node, results):
+        super().__init__(config, namespace, node)
+        self.results = results
+        self.after_namespace = namespace
+        self.after_node = node
+
+    def __call__(self, args, **kwargs):
+        if len(self.calls) < 3:
+            return super().__call__(args, **kwargs)
+        if len(self.calls) >= 5:
+            self.calls.append(args)
+            value = self.after_namespace if args[-1].endswith("kube-system") else self.after_node
+            return subprocess.CompletedProcess(args, 0, json.dumps(value), "")
+        self.calls.append(args)
+        name = args[-1].rsplit("/", 1)[-1]
+        value = self.results[name]
+        if value is None:
+            return subprocess.CompletedProcess(
+                args, 1, "", f'Error from server (NotFound): namespaces "{name}" not found'
+            )
+        if value == "forbidden":
+            return subprocess.CompletedProcess(args, 1, "", "secret forbidden detail")
+        return subprocess.CompletedProcess(args, 0, json.dumps(value), "")
+
+
 def test_exact_read_only_snapshot_is_non_authoritative(tmp_path, monkeypatch):
     path, config, namespace, node = fixture(tmp_path, monkeypatch)
     runner = FakeRunner(config, namespace, node)
@@ -169,3 +195,71 @@ def test_malformed_api_response_stops_before_node_get(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="S1TargetReadOnlyResponseInvalid"):
         probe.probe(path, runner=runner)
     assert len(runner.calls) == 2
+
+
+def test_admission_namespace_exact_gets_report_absence_without_approval(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    results = {name: None for name in probe.ADMISSION_NAMESPACES}
+    runner = NamespaceRunner(config, namespace, node, results)
+    report = probe.probe(path, admission_namespaces=True, runner=runner)
+    assert [row["exists"] for row in report["admission_namespace_snapshots"]] == [False, False]
+    assert [call[-1] for call in runner.calls[3:]] == [
+        "/api/v1/namespaces/" + probe.ADMISSION_NAMESPACES[0],
+        "/api/v1/namespaces/" + probe.ADMISSION_NAMESPACES[1],
+        "/api/v1/namespaces/kube-system",
+        "/api/v1/nodes/workstation1",
+    ]
+    assert report["namespace_psa_or_workload_admission_verified"] is False
+    assert report["install_authorized"] is False
+
+
+def test_admission_namespace_existing_psa_label_is_only_snapshot(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    system, trial = probe.ADMISSION_NAMESPACES
+    results = {
+        system: {
+            "kind": "Namespace",
+            "metadata": {
+                "name": system,
+                "uid": "ns-uid",
+                "labels": {"pod-security.kubernetes.io/enforce": "baseline"},
+            },
+        },
+        trial: None,
+    }
+    report = probe.probe(
+        path, admission_namespaces=True, runner=NamespaceRunner(config, namespace, node, results)
+    )
+    assert report["admission_namespace_snapshots"][0]["psa_enforce"] == "baseline"
+    assert report["namespace_psa_or_workload_admission_verified"] is False
+    assert report["install_authorized"] is False
+
+
+def test_admission_namespace_forbidden_is_not_404(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    results = {name: "forbidden" for name in probe.ADMISSION_NAMESPACES}
+    runner = NamespaceRunner(config, namespace, node, results)
+    with pytest.raises(ValueError, match="S1NamespaceReadOnlyRequestFailed"):
+        probe.probe(path, admission_namespaces=True, runner=runner)
+    assert len(runner.calls) == 4
+
+
+def test_admission_namespace_get_requires_identity_and_ready(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    node["metadata"]["uid"] = "replacement"
+    results = {name: None for name in probe.ADMISSION_NAMESPACES}
+    runner = NamespaceRunner(config, namespace, node, results)
+    with pytest.raises(ValueError, match="S1TargetIdentityNotCurrent"):
+        probe.probe(path, admission_namespaces=True, runner=runner)
+    assert len(runner.calls) == 3
+
+
+def test_admission_namespace_snapshot_rejects_node_reboot_race(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    results = {name: None for name in probe.ADMISSION_NAMESPACES}
+    runner = NamespaceRunner(config, namespace, node, results)
+    runner.after_node = json.loads(json.dumps(node))
+    runner.after_node["status"]["nodeInfo"]["bootID"] = "new-boot"
+    with pytest.raises(ValueError, match="S1TargetChangedDuringNamespaceSnapshot"):
+        probe.probe(path, admission_namespaces=True, runner=runner)
+    assert len(runner.calls) == 7

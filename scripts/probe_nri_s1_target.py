@@ -22,6 +22,7 @@ CLUSTER_UID = "6ed4093c-ef08-4bab-947c-d60283ac91d1"
 NODE_UID = "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2"
 NODE_NAME = "workstation1"
 CONTEXT_NAME = "local"
+ADMISSION_NAMESPACES = ("gpu-platform-source-system1", "gpu-platform-source-trial1")
 
 
 def _run(args, runner):
@@ -60,7 +61,37 @@ def _selected_config(config):
     return context_name
 
 
-def probe(kubeconfig, *, runner=subprocess.run):
+def _namespace_snapshot(base, name, runner):
+    args = [*base, "/api/v1/namespaces/" + name]
+    result = runner(args, capture_output=True, text=True, timeout=15, check=False)
+    if result.returncode:
+        expected = f'Error from server (NotFound): namespaces "{name}" not found'
+        if result.stderr.strip() == expected and not result.stdout:
+            return {"name": name, "exists": False, "psa_enforce": None}
+        raise ValueError("S1NamespaceReadOnlyRequestFailed")
+    if len(result.stdout) > 4 * 1024 * 1024:
+        raise ValueError("S1NamespaceReadOnlyResponseInvalid")
+    try:
+        row = json.loads(result.stdout)
+    except ValueError as exc:
+        raise ValueError("S1NamespaceReadOnlyResponseInvalid") from exc
+    if (
+        not isinstance(row, dict)
+        or row.get("kind") != "Namespace"
+        or row.get("metadata", {}).get("name") != name
+    ):
+        raise ValueError("S1NamespaceReadOnlyResponseInvalid")
+    metadata = row["metadata"]
+    return {
+        "name": name,
+        "exists": True,
+        "uid": metadata.get("uid"),
+        "deleting": metadata.get("deletionTimestamp") is not None,
+        "psa_enforce": metadata.get("labels", {}).get("pod-security.kubernetes.io/enforce"),
+    }
+
+
+def probe(kubeconfig, *, admission_namespaces=False, runner=subprocess.run):
     """GET only kube-system and workstation1 after exact endpoint/CA pin."""
     path = Path(kubeconfig)
     info = os.lstat(path)
@@ -98,7 +129,7 @@ def probe(kubeconfig, *, runner=subprocess.run):
         row.get("type") == "Ready" and row.get("status") == "True"
         for row in status.get("conditions", [])
     )
-    return {
+    report = {
         "context_name": context,
         "server": SERVER,
         "ca_sha256": CA_SHA256,
@@ -116,13 +147,51 @@ def probe(kubeconfig, *, runner=subprocess.run):
         "credential_subject_or_create_rights_verified": False,
         "install_authorized": False,
     }
+    if admission_namespaces:
+        if (
+            not matches
+            or not ready
+            or report["node_unschedulable"]
+            or not report["node_boot_id"]
+            or not report["node_container_runtime"]
+        ):
+            raise ValueError("S1TargetIdentityNotCurrent")
+        report["admission_namespace_snapshots"] = [
+            _namespace_snapshot(base, name, runner) for name in ADMISSION_NAMESPACES
+        ]
+        final_cluster = _run([*base, "/api/v1/namespaces/kube-system"], runner)
+        final_node = _run([*base, "/api/v1/nodes/" + NODE_NAME], runner)
+        final_meta = final_node.get("metadata", {})
+        final_status = final_node.get("status", {})
+        if (
+            final_cluster.get("metadata", {}).get("uid") != CLUSTER_UID
+            or final_cluster.get("metadata", {}).get("deletionTimestamp") is not None
+            or final_meta.get("uid") != NODE_UID
+            or final_meta.get("deletionTimestamp") is not None
+            or final_status.get("nodeInfo", {}).get("bootID") != report["node_boot_id"]
+            or final_status.get("nodeInfo", {}).get("containerRuntimeVersion")
+            != report["node_container_runtime"]
+            or final_node.get("spec", {}).get("unschedulable") is True
+            or not any(
+                row.get("type") == "Ready" and row.get("status") == "True"
+                for row in final_status.get("conditions", [])
+            )
+        ):
+            raise ValueError("S1TargetChangedDuringNamespaceSnapshot")
+        report["namespace_psa_or_workload_admission_verified"] = False
+    return report
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Exact GET-only S1 target identity snapshot")
     parser.add_argument("--kubeconfig", required=True)
+    parser.add_argument("--admission-namespaces", action="store_true")
     args = parser.parse_args(argv)
-    print(json.dumps(probe(args.kubeconfig), sort_keys=True))
+    print(
+        json.dumps(
+            probe(args.kubeconfig, admission_namespaces=args.admission_namespaces), sort_keys=True
+        )
+    )
 
 
 if __name__ == "__main__":

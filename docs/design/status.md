@@ -1,3 +1,25 @@
+# v0.132 현재 상태 — S1 Namespace·PSA 경계 점검
+
+2026-09-22 KST, 기반 `598026b`, branch main, schema057. [Namespace·PSA 검토](nri-s1-admission-namespace-review.md) →
+[검증 JSON](../evidence/nri-s1-admission-namespace-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+지정 `local`의 S1 두 Namespace를 정확한 이름으로 GET하고, 전후 cluster/node UID·boot·Ready를
+재확인하는 읽기 전용 포트를 추가했다. 실제 두 Namespace 모두 현재 404로 부재했다. 이는 미래 PSA
+기본값이나 Pod admission 확인이 아니다. 후보 reviewer는 Namespace에 임의 PSA 라벨·주석을 넣으면
+거절하며 hostPath가 Baseline/Restricted와 양립하지 않음을 명시한다. 관련 211시험 통과, 전체 4,209개는
+수집만 했다. 실제 POST/dry-run/설치·host·DB·중앙 회계 변경은 0이다.
+첫 회귀는 sandbox의 AF_UNIX/loopback EPERM으로 12실패·39오류였고 동일 시험을 로컬 통신 허용
+환경에서 재실행해 211개 모두 통과했다. 초기 실패를 제품 성공으로 숨기지 않는다.
+
+첨부 kubeconfig `0664`, 공급망 pull digest/전체 SBOM, 정확한 PSA 기본값·RBAC/CREATE, 실제 host
+socket·journal/타 workload 영향은 미확인이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을
+유지한다. 다음은 공급망/권한/host 영향 증거 확보와 범위 대조 후 server admission 검증이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.131 현재 상태 — 지정 S1 대상 읽기 전용 신원 재확인
 
 2026-09-22 KST, 기반 `8877243`, branch main, schema057. [대상 신원 계약](nri-s1-target-identity-contract.md) →
