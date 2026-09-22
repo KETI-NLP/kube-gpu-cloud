@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.140: [S1 취약점 심사 대기열](../../design/nri-s1-vulnerability-review-queue.md)은
+고정 private SBOM·Grype report·DB의 해시/owner-only·source identity를 다시 대조해 Critical/High
+73행·34 ID를 전부 `pending`으로 정렬했다. Debian exact 72행/Python CPE 1행을 분리하고 네
+first-party wheel의 license metadata 공백을 확인했다. 실제 노출·위험 수용은 아직 미판정이며
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 34 ID별 공급자·실행 경로·수정/완화
+판정과 license 정책, 승인된 registry/target·PSA/RBAC·host 영향 대조다.
+
 2026-09-22 v0.139: [S1 pcre2 고정 보안 수정·재스캔](../../design/nri-s1-pcre2-offline-remediation.md)은
 Debian Bookworm security `.deb`의 서명된 APT 인덱스·공식 SHA256·amd64·버전을 고정해
 기존 lock wheelhouse와 네트워크 없이 새 로컬 S1 이미지를 빌드했다. 실제 dpkg 105/Python 15와

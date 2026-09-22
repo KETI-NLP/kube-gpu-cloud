@@ -1,3 +1,27 @@
+# v0.140 현재 상태 — S1 고정 취약점 심사 대기열·라이선스 메타데이터 확인
+
+2026-09-22 KST, 기반 `f778a36`, branch main, schema057. [심사 대기열](nri-s1-vulnerability-review-queue.md) →
+[검증 JSON](../evidence/nri-s1-vulnerability-review-queue-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+v0.139의 private SBOM·Grype report·DB를 SHA256과 owner-only 조건으로 다시 검증하고 source의
+imageID/manifestDigest와 SBOM container identity를 교차 대조했다. Critical 10행/8 ID,
+High 63행/26 ID를 중복 없는 73행·34 ID 심사 대기열로 만들고 전부 `pending`으로 유지했다.
+Debian exact 72행과 Python binary CPE 1행, DB fix-state fixed1/not-fixed49/wont-fix23을
+구분했으며 네 first-party wheel의 license metadata 누락을 확인했다. `wont-fix`나 Python
+`3.14.0b1` CPE 제안을 승인/수정 지시로 자동 승격하지 않는다. 관련 S1 회귀 275건 통과(경고 2),
+전체 4,285건은 수집만 했다. 첫 샌드박스 실행의 합성 Unix socket EPERM 11실패/30오류는
+동일 시험을 허용 환경에서 재실행해 274통과로 분리 기록했다.
+
+34 ID의 실행 경로·공급자 수정 상태·위험 소유자 결정, first-party license 정책, scanner 서명,
+제품 registry/target pull digest, 현재 PSA/RBAC·host 영향은 남았다. 실제 cluster/host NRI·기존
+DB·중앙 회계 변경은 0이고 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 개별
+triage와 라이선스 정책 확정 및 승인된 registry/대상·권한/host 범위 대조다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.139 현재 상태 — S1 pcre2 보안 수정 오프라인 이미지·재스캔
 
 2026-09-22 KST, 기반 `8dd72fc`, branch main, schema057. [pcre2 수정·재스캔](nri-s1-pcre2-offline-remediation.md) →
