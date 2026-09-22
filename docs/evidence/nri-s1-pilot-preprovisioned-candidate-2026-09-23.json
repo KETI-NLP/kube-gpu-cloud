@@ -1,0 +1,70 @@
+{
+  "revision": "v0.165-nri-s1-pilot-preprovisioned-candidate",
+  "date": "2026-09-23",
+  "base_commit": "f4f771e",
+  "scope": "Offline eight-object review candidate for administrator-preprovisioned S1 pilot namespaces; no install authority",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_manifest.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_review.py"
+  ],
+  "tests": {
+    "related_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_install_journal.py"
+    ],
+    "first_sandbox_run": {
+      "passed": 85,
+      "failed": 11,
+      "failure_cause": "AF_UNIX bind denied by local sandbox in existing host preflight tests"
+    },
+    "authorized_local_retry": {
+      "passed": 97,
+      "failed": 0,
+      "warnings": 2
+    },
+    "whole_suite_collected": 4459,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "candidate": {
+    "historical_ten_object_default_preserved": true,
+    "pilot_target_contract": "gpu-platform-nri-s1-pilot-target/v2",
+    "pilot_top_level_objects": 8,
+    "namespace_creates": 0,
+    "namespace_deletes_in_rollback_candidates": 0,
+    "gpu_requests": 0,
+    "node_name_and_registration_identity_pinned": true,
+    "offline_review_only": true,
+    "apply_authorized": false,
+    "historical_preflight_dryrun_install_rollback_adapted": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2586 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission": "403 Forbidden in v0.162",
+    "live_candidate_rendered_or_applied": false,
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "After exact administrator-preprovisioned pilot target and scoped credential are supplied, reconcile live namespace/node/PSA/RBAC/host/image impact; adapt the historical preflight/install/rollback ports to the eight-object scope with UID guards before any canary"
+}

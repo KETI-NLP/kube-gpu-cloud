@@ -9,7 +9,7 @@ from gpu_platform_evidence import canonical
 from gpu_platform_evidence.observation import check, registration
 
 from gpu_platform_agent.nri_canary import _owner_file, _unique_pairs
-from gpu_platform_agent.nri_s1_review import SYSTEM, TRIAL, review_candidate
+from gpu_platform_agent.nri_s1_review import SYSTEM, TRIAL, pilot_scope, review_candidate
 
 
 def _object(kind, name, namespace=None, **fields):
@@ -51,16 +51,19 @@ def _container(image, mounts=None):
     return value
 
 
-def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
-    """Return exact ten-object S1 candidate with an inert, gated CPU Job."""
+def render_candidate(registered, *, observer_image, cpu_image, ca_sha256, pilot_target=None):
+    """Return review-only S1 candidate with an inert, gated CPU Job."""
     registration(registered)
+    system, trial, node = SYSTEM, TRIAL, "workstation1"
+    if pilot_target is not None:
+        system, trial, node = pilot_scope(pilot_target, registered)
     check(
         type(ca_sha256) is str and re.fullmatch(r"[a-f0-9]{64}", ca_sha256) is not None,
         "S1CAPinRequired",
     )
     journal = "/var/lib/gpu-platform/boundary-observer/" + registered["registration"]["source_id"]
     service_account = "boundary-observer1"
-    subject = [{"kind": "ServiceAccount", "name": service_account, "namespace": SYSTEM}]
+    subject = [{"kind": "ServiceAccount", "name": service_account, "namespace": system}]
     observer = _container(
         observer_image,
         [
@@ -91,30 +94,26 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
         "nodeAffinity": {
             "requiredDuringSchedulingIgnoredDuringExecution": {
                 "nodeSelectorTerms": [
-                    {
-                        "matchFields": [
-                            {"key": "metadata.name", "operator": "In", "values": ["workstation1"]}
-                        ]
-                    }
+                    {"matchFields": [{"key": "metadata.name", "operator": "In", "values": [node]}]}
                 ]
             }
         }
     }
-    objects = [
-        _object("Namespace", SYSTEM),
-        _object("Namespace", TRIAL),
-        _object("ServiceAccount", service_account, SYSTEM),
+    objects = (
+        [_object("Namespace", system), _object("Namespace", trial)] if pilot_target is None else []
+    ) + [
+        _object("ServiceAccount", service_account, system),
         _object(
             "ConfigMap",
             "boundary-observer-config1",
-            SYSTEM,
+            system,
             immutable=True,
             data={"registration.json": canonical(registered).decode()},
         ),
         _object(
             "DaemonSet",
             service_account,
-            SYSTEM,
+            system,
             spec={
                 "selector": {"matchLabels": {"app": service_account}},
                 "template": {
@@ -142,13 +141,13 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
         _object(
             "Role",
             "trial-pods1",
-            TRIAL,
+            trial,
             rules=[{"apiGroups": [""], "resources": ["pods"], "verbs": ["get", "list", "watch"]}],
         ),
         _object(
             "RoleBinding",
             "trial-pods1",
-            TRIAL,
+            trial,
             subjects=subject,
             roleRef={
                 "apiGroup": "rbac.authorization.k8s.io",
@@ -163,7 +162,7 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
                 {
                     "apiGroups": [""],
                     "resources": ["nodes"],
-                    "resourceNames": ["workstation1"],
+                    "resourceNames": [node],
                     "verbs": ["get"],
                 },
                 {
@@ -192,7 +191,7 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
         _object(
             "Job",
             "cpu-canary1",
-            TRIAL,
+            trial,
             spec={
                 "activeDeadlineSeconds": 300,
                 "template": {
@@ -208,7 +207,7 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256):
             },
         ),
     ]
-    review_candidate(objects, registered, node_name="workstation1")
+    review_candidate(objects, registered, node_name=node, pilot_target=pilot_target)
     return objects
 
 
@@ -216,15 +215,29 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Print an unapproved S1 manifest review bundle")
     for name in ("registration-file", "observer-image", "cpu-image", "ca-sha256"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--pilot-target-file")
     args = parser.parse_args(argv)
     registered = json.loads(
         _owner_file(Path(args.registration_file), 32768), object_pairs_hook=_unique_pairs
+    )
+    pilot_target = (
+        json.loads(
+            _owner_file(Path(args.pilot_target_file), 16384), object_pairs_hook=_unique_pairs
+        )
+        if args.pilot_target_file
+        else None
     )
     items = render_candidate(
         registered,
         observer_image=args.observer_image,
         cpu_image=args.cpu_image,
         ca_sha256=args.ca_sha256,
+        pilot_target=pilot_target,
     )
-    review = review_candidate(items, registered, node_name="workstation1")
+    review = review_candidate(
+        items,
+        registered,
+        node_name=pilot_target["node"] if pilot_target is not None else "workstation1",
+        pilot_target=pilot_target,
+    )
     print(json.dumps({"review_only": True, "objects": items, "review": review}, sort_keys=True))

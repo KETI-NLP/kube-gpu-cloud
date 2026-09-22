@@ -1,3 +1,25 @@
+# v0.165 현재 상태 — 사전 준비 namespace용 S1 8객체 검토 후보
+
+2026-09-23 KST, 기반 `f4f771e`, branch main, schema057.
+[8객체 후보 계약·구현](nri-s1-pilot-preprovisioned-candidate.md) →
+[검증 JSON](../evidence/nri-s1-pilot-preprovisioned-candidate-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+v2 target의 사전 준비된 system·trial namespace UID 가정에 맞춰 Namespace
+CREATE/DELETE를 제외한 S1 8객체 오프라인 후보를 추가했다. source의
+cluster/node/boot 불일치와 scope·권한 확대를 거부하며 과거 10객체 기본
+후보는 유지한다. 관련 **97/97 통과**(첫 샌드박스 AF_UNIX 차단
+85통과·11실패 후 허용된 로컬 재실행), 전체 **4,459건 수집만** 했다.
+실제 cluster/host/DB/GPU/회계 변경 0. H200 전용 대상·권한과 8객체용
+preflight/install/rollback은 미완료라 적용 불가다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용. 다음은 정확한 대상·managed DB/registry·host
+영향/rollback 확정 후 8객체 설치 경계와 live S1 canary→독립 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.164 현재 상태 — S1 pilot 두 namespace 신원 범위
 
 2026-09-23 KST, 기반 `5c753b4`, branch main, schema057.

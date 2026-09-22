@@ -1,6 +1,7 @@
 """Offline critical-surface review of an S1 candidate, never an apply decision."""
 
 import re
+from uuid import UUID
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.observation import check, registration
@@ -30,6 +31,67 @@ VERSIONS = {
     "Job": "batch/v1",
 }
 IMAGE = r"[a-zA-Z0-9./:_-]+@sha256:[a-f0-9]{64}"
+PILOT_TARGET_CONTRACT = "gpu-platform-nri-s1-pilot-target/v2"
+PILOT_TARGET_FIELDS = {
+    "contract",
+    "context",
+    "server",
+    "ca_sha256",
+    "cluster_uid",
+    "system_namespace",
+    "system_namespace_uid",
+    "trial_namespace",
+    "trial_namespace_uid",
+    "node",
+    "node_uid",
+    "boot_id",
+}
+RESERVED_NAMESPACES = {"default", "kube-system", "kube-public", "kube-node-lease"}
+
+
+def pilot_scope(target, registered):
+    """Validate offline target pins against the source registration, never live authority."""
+    registration(registered)
+    check(
+        type(target) is dict
+        and set(target) == PILOT_TARGET_FIELDS
+        and target.get("contract") == PILOT_TARGET_CONTRACT
+        and all(type(value) is str and value for value in target.values()),
+        "S1PilotTargetInvalid",
+    )
+    for name in (target["system_namespace"], target["trial_namespace"], target["node"]):
+        check(
+            re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", name) is not None,
+            "S1PilotTargetInvalid",
+        )
+    check(
+        target["system_namespace"] != target["trial_namespace"]
+        and target["system_namespace"] not in RESERVED_NAMESPACES
+        and target["trial_namespace"] not in RESERVED_NAMESPACES
+        and target["server"].startswith("https://")
+        and re.fullmatch(r"[a-f0-9]{64}", target["ca_sha256"]) is not None,
+        "S1PilotTargetInvalid",
+    )
+    ids = ("cluster_uid", "system_namespace_uid", "trial_namespace_uid", "node_uid")
+    for key in ids:
+        try:
+            check(str(UUID(target[key])) == target[key], "S1PilotTargetInvalid")
+        except ValueError:
+            raise ValueError("S1PilotTargetInvalid") from None
+    check(
+        len({target[key] for key in ids}) == len(ids)
+        and target["context"][0] != "-"
+        and len(target["context"]) <= 256
+        and all(33 <= ord(char) <= 126 for char in target["context"])
+        and len(target["boot_id"]) <= 128,
+        "S1PilotTargetInvalid",
+    )
+    scope = registered["registration"]["scope"]
+    check(
+        all(target[key] == scope[key] for key in ("cluster_uid", "node_uid", "boot_id")),
+        "S1PilotRegistrationScopeMismatch",
+    )
+    return target["system_namespace"], target["trial_namespace"], target["node"]
 
 
 def _one(rows, kind):
@@ -85,22 +147,32 @@ def _pod(spec, service_account):
     return container
 
 
-def review_candidate(items, registered, *, node_name):
+def review_candidate(items, registered, *, node_name, pilot_target=None):
     """Reject obvious privilege/scope expansion; always return an unapproved review."""
     registration(registered)
+    system, trial = SYSTEM, TRIAL
+    expected_kinds = KINDS
+    if pilot_target is not None:
+        system, trial, pinned_node = pilot_scope(pilot_target, registered)
+        check(node_name == pinned_node, "S1PilotTargetInvalid")
+        expected_kinds = {kind: count for kind, count in KINDS.items() if kind != "Namespace"}
     check(
-        type(items) is list and len(items) == 10 and node_name == "workstation1",
+        type(items) is list
+        and len(items) == sum(expected_kinds.values())
+        and (pilot_target is not None or node_name == "workstation1"),
         "S1ObjectCount",
     )
     check(
-        {kind: sum(row["kind"] == kind for row in items) for kind in KINDS} == KINDS
+        {kind: sum(row["kind"] == kind for row in items) for kind in expected_kinds}
+        == expected_kinds
         and all(
-            row["kind"] in KINDS and row["apiVersion"] == VERSIONS[row["kind"]] for row in items
+            row["kind"] in expected_kinds and row["apiVersion"] == VERSIONS[row["kind"]]
+            for row in items
         ),
         "S1ObjectCount",
     )
     namespaces = [row["metadata"]["name"] for row in items if row["kind"] == "Namespace"]
-    check(set(namespaces) == {SYSTEM, TRIAL}, "S1ObjectScope")
+    check(set(namespaces) == ({SYSTEM, TRIAL} if pilot_target is None else set()), "S1ObjectScope")
     check(
         all(
             row
@@ -115,17 +187,17 @@ def review_candidate(items, registered, *, node_name):
         "S1NamespacePolicyUndeclared",
     )
     account = _one(items, "ServiceAccount")
-    sa_name = _metadata(account, SYSTEM)
+    sa_name = _metadata(account, system)
     check(sa_name == "boundary-observer1", "S1ObjectScope")
     cm = _one(items, "ConfigMap")
-    check(_metadata(cm, SYSTEM) == "boundary-observer-config1", "S1ObjectScope")
+    check(_metadata(cm, system) == "boundary-observer-config1", "S1ObjectScope")
     check(
         cm.get("immutable") is True
         and cm.get("data") == {"registration.json": canonical(registered).decode()},
         "S1RegistrationConfig",
     )
     ds = _one(items, "DaemonSet")
-    check(_metadata(ds, SYSTEM) == "boundary-observer1", "S1ObjectScope")
+    check(_metadata(ds, system) == "boundary-observer1", "S1ObjectScope")
     check(
         ds["spec"].get("selector") == {"matchLabels": {"app": "boundary-observer1"}}
         and ds["spec"]["template"].get("metadata") == {"labels": {"app": "boundary-observer1"}},
@@ -194,7 +266,7 @@ def review_candidate(items, registered, *, node_name):
         "S1ExecutionBoundary",
     )
     role = _one(items, "Role")
-    role_name = _metadata(role, TRIAL)
+    role_name = _metadata(role, trial)
     check(
         role_name == "trial-pods1"
         and role["rules"]
@@ -227,9 +299,9 @@ def review_candidate(items, registered, *, node_name):
         ],
         "S1RBACBoundary",
     )
-    subject = [{"kind": "ServiceAccount", "name": sa_name, "namespace": SYSTEM}]
+    subject = [{"kind": "ServiceAccount", "name": sa_name, "namespace": system}]
     for kind, namespace, target in (
-        ("RoleBinding", TRIAL, role_name),
+        ("RoleBinding", trial, role_name),
         ("ClusterRoleBinding", None, cr_name),
     ):
         binding = _one(items, kind)
@@ -245,7 +317,7 @@ def review_candidate(items, registered, *, node_name):
             "S1RBACBoundary",
         )
     job = _one(items, "Job")
-    check(_metadata(job, TRIAL) == "cpu-canary1", "S1ObjectScope")
+    check(_metadata(job, trial) == "cpu-canary1", "S1ObjectScope")
     job_spec = job["spec"]
     job_pod = job_spec["template"]["spec"]
     check(
@@ -262,11 +334,24 @@ def review_candidate(items, registered, *, node_name):
     _pod(job_pod, job_pod.get("serviceAccountName"))
     return {
         "manifest_digest": digest(items),
-        "top_level_objects": 10,
+        "top_level_objects": len(items),
+        "preexisting_namespace_uids": (
+            None
+            if pilot_target is None
+            else {
+                system: pilot_target["system_namespace_uid"],
+                trial: pilot_target["trial_namespace_uid"],
+            }
+        ),
         "host_paths": ["/run/nri/nri.sock", journal],
         "required_identity_calls": [
             "selfsubjectreviews:create",
             "namespaces/kube-system:get",
+            *(
+                [f"namespaces/{system}:get", f"namespaces/{trial}:get"]
+                if pilot_target is not None
+                else []
+            ),
             f"nodes/{node_name}:get",
         ],
         "rollback_candidates_without_uids": [

@@ -4,6 +4,18 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.165: [사전 준비 namespace용 S1 8객체 후보](../../design/nri-s1-pilot-preprovisioned-candidate.md)는
+v2 target의 system/trial UID가 이미 존재한다는 가정에 맞춰 Namespace CREATE/
+DELETE를 제외한다. source cluster/node/boot와 node affinity·RBAC·hostPath·
+GPU0 gate를 오프라인 검토한다. 관련 97/97 통과(첫 샌드박스 AF_UNIX 차단
+11실패 후 재실행), 전체 4,459건은 수집만 했다. 기존 10객체 설치·복구
+포트는 이 후보를 받지 않으며 H200 live 대상/권한도 미확인이다. 다음 필수
+티켓은 관리자가 사전 준비한 전용 system/trial namespace·비공유 node,
+좁은 자격, managed DB/registry·host 영향/rollback을 고정한 뒤 8객체
+preflight/install/UID rollback을 대조하고 실제 S1 canary→독립 source→
+중앙 usage/release·원장·Credit을 수용하는 것이다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.164: [S1 pilot 두 namespace 신원 범위](../../design/nri-s1-pilot-two-namespace-scope.md)는
 system/trial 이름·UID를 각각 고정하고 정확한 GET을 전후 수행한다. 예약 namespace·
 중복·403·drift를 거부하며 기존 단일 namespace v1은 유지한다. 관련 56/56

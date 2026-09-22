@@ -2,16 +2,46 @@
 
 import copy
 import json
+from uuid import uuid4
 
 import pytest
 from gpu_platform_agent.nri_s1_manifest import main as render_main
 from gpu_platform_agent.nri_s1_manifest import render_candidate
-from gpu_platform_agent.nri_s1_review import SYSTEM, TRIAL, review_candidate
+from gpu_platform_agent.nri_s1_review import (
+    PILOT_TARGET_FIELDS,
+    SYSTEM,
+    TRIAL,
+    review_candidate,
+)
 from gpu_platform_evidence import canonical
 from test_observation_ingest import registration
 
+from scripts.probe_nri_s1_pilot_target import S1_SCOPE_FIELDS
+
 IMAGE = "registry.example/observer@sha256:" + "a" * 64
 CPU_IMAGE = "registry.example/cpu-probe@sha256:" + "b" * 64
+
+
+def pilot_target(registered):
+    scope = registered["registration"]["scope"]
+    return {
+        "contract": "gpu-platform-nri-s1-pilot-target/v2",
+        "context": "pilot-context",
+        "server": "https://pilot.invalid/k8s",
+        "ca_sha256": "c" * 64,
+        "cluster_uid": scope["cluster_uid"],
+        "system_namespace": "gpu-source-pilot",
+        "system_namespace_uid": str(uuid4()),
+        "trial_namespace": "gpu-trial-pilot",
+        "trial_namespace_uid": str(uuid4()),
+        "node": "h200-pilot-01",
+        "node_uid": scope["node_uid"],
+        "boot_id": scope["boot_id"],
+    }
+
+
+def test_pilot_renderer_and_readonly_probe_share_exact_target_fields():
+    assert PILOT_TARGET_FIELDS == S1_SCOPE_FIELDS
 
 
 def object_(kind, name, namespace=None, **rest):
@@ -264,6 +294,146 @@ def test_renderer_matches_reviewed_shape_and_rejects_unpinned_inputs():
         options[field] = value
         with pytest.raises(ValueError):
             render_candidate(registered, **options)
+
+
+def test_preexisting_pilot_namespaces_render_eight_objects_without_namespace_create():
+    _, registered = registration()
+    target = pilot_target(registered)
+    rows = render_candidate(
+        registered,
+        observer_image=IMAGE,
+        cpu_image=CPU_IMAGE,
+        ca_sha256="c" * 64,
+        pilot_target=target,
+    )
+    report = review_candidate(rows, registered, node_name=target["node"], pilot_target=target)
+    assert len(rows) == report["top_level_objects"] == 8
+    assert not any(row["kind"] == "Namespace" for row in rows)
+    assert all(row["kind"] != "Namespace" for row in report["rollback_candidates_without_uids"])
+    assert report["preexisting_namespace_uids"] == {
+        target["system_namespace"]: target["system_namespace_uid"],
+        target["trial_namespace"]: target["trial_namespace_uid"],
+    }
+    assert report["apply_authorized"] is False
+    assert report["namespace_psa_policy_undeclared"] is True
+    assert f"namespaces/{target['system_namespace']}:get" in report["required_identity_calls"]
+    assert f"namespaces/{target['trial_namespace']}:get" in report["required_identity_calls"]
+    by_kind = {row["kind"]: row for row in rows}
+    assert by_kind["DaemonSet"]["metadata"]["namespace"] == target["system_namespace"]
+    assert by_kind["Job"]["metadata"]["namespace"] == target["trial_namespace"]
+    assert by_kind["ClusterRole"]["rules"][0]["resourceNames"] == [target["node"]]
+    affinity = by_kind["DaemonSet"]["spec"]["template"]["spec"]["affinity"]
+    assert affinity["nodeAffinity"]["requiredDuringSchedulingIgnoredDuringExecution"][
+        "nodeSelectorTerms"
+    ][0]["matchFields"][0]["values"] == [target["node"]]
+    with pytest.raises(ValueError, match="S1ObjectCount"):
+        review_candidate(rows, registered, node_name="workstation1")
+    with pytest.raises(ValueError, match="S1ObjectCount"):
+        review_candidate(
+            candidate(registered), registered, node_name=target["node"], pilot_target=target
+        )
+
+
+@pytest.mark.parametrize("field", ["cluster_uid", "node_uid", "boot_id"])
+def test_pilot_target_registration_scope_drift_fails_before_render(field):
+    _, registered = registration()
+    target = pilot_target(registered)
+    target[field] = str(uuid4())
+    with pytest.raises(ValueError, match="S1PilotRegistrationScopeMismatch"):
+        render_candidate(
+            registered,
+            observer_image=IMAGE,
+            cpu_image=CPU_IMAGE,
+            ca_sha256="c" * 64,
+            pilot_target=target,
+        )
+
+
+@pytest.mark.parametrize(
+    "change", ["reserved_namespace", "duplicate_namespace", "bad_uid", "wrong_node"]
+)
+def test_pilot_target_invalid_scope_fails_before_render(change):
+    _, registered = registration()
+    target = pilot_target(registered)
+    if change == "reserved_namespace":
+        target["trial_namespace"] = "kube-system"
+    elif change == "duplicate_namespace":
+        target["trial_namespace"] = target["system_namespace"]
+    elif change == "bad_uid":
+        target["system_namespace_uid"] = "not-a-uid"
+    else:
+        target["node"] = "OTHER_NODE"
+    with pytest.raises(ValueError, match="S1PilotTargetInvalid"):
+        render_candidate(
+            registered,
+            observer_image=IMAGE,
+            cpu_image=CPU_IMAGE,
+            ca_sha256="c" * 64,
+            pilot_target=target,
+        )
+
+
+@pytest.mark.parametrize("change", ["node", "namespace", "rbac", "gpu", "hostpath"])
+def test_pilot_reviewer_rejects_scope_or_privilege_expansion(change):
+    _, registered = registration()
+    target = pilot_target(registered)
+    rows = render_candidate(
+        registered,
+        observer_image=IMAGE,
+        cpu_image=CPU_IMAGE,
+        ca_sha256="c" * 64,
+        pilot_target=target,
+    )
+    by_kind = {row["kind"]: row for row in rows}
+    if change == "node":
+        by_kind["DaemonSet"]["spec"]["template"]["spec"]["affinity"]["nodeAffinity"][
+            "requiredDuringSchedulingIgnoredDuringExecution"
+        ]["nodeSelectorTerms"][0]["matchFields"][0]["values"] = ["other-node"]
+    elif change == "namespace":
+        by_kind["DaemonSet"]["metadata"]["namespace"] = "default"
+    elif change == "rbac":
+        by_kind["ClusterRole"]["rules"][0]["resourceNames"] = ["other-node"]
+    elif change == "gpu":
+        by_kind["Job"]["spec"]["template"]["spec"]["containers"][0]["resources"]["requests"][
+            "nvidia.com/gpu"
+        ] = "1"
+    else:
+        by_kind["DaemonSet"]["spec"]["template"]["spec"]["volumes"].append(
+            {"name": "root", "hostPath": {"path": "/", "type": "Directory"}}
+        )
+    with pytest.raises(ValueError):
+        review_candidate(rows, registered, node_name=target["node"], pilot_target=target)
+
+
+def test_pilot_render_cli_requires_private_target_and_remains_review_only(tmp_path, capsys):
+    _, registered = registration()
+    target = pilot_target(registered)
+    registration_file = tmp_path / "registration.json"
+    registration_file.write_text(json.dumps(registered))
+    registration_file.chmod(0o600)
+    target_file = tmp_path / "target.json"
+    target_file.write_text(json.dumps(target))
+    target_file.chmod(0o600)
+    args = [
+        "--registration-file",
+        str(registration_file),
+        "--observer-image",
+        IMAGE,
+        "--cpu-image",
+        CPU_IMAGE,
+        "--ca-sha256",
+        "c" * 64,
+        "--pilot-target-file",
+        str(target_file),
+    ]
+    render_main(args)
+    bundle = json.loads(capsys.readouterr().out)
+    assert bundle["review_only"] is True
+    assert bundle["review"]["top_level_objects"] == 8
+    assert bundle["review"]["apply_authorized"] is False
+    target_file.chmod(0o644)
+    with pytest.raises(ValueError, match="PrivateSourceFileRequired"):
+        render_main(args)
 
 
 def test_render_cli_emits_review_bundle_not_apply_list(tmp_path, capsys):
