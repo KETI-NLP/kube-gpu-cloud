@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.160: [S1 자격 경계 포함 현재 소스 로컬 전수 회귀](../../design/local-full-regression-v0160.md)는
+214개 파일·4,411건을 비중복 4묶음으로 실행해 **4,411/4,411 통과**,
+실패·오류·건너뜀 0을 확인했다. 새 `/tmp` PostgreSQL fixture만 사용했고
+보존35DB·실제 cluster/host/managed DB/GPU·중앙 회계 접촉은 없다. 이는
+P3 로컬 회귀 준비이지 S1 등록/독립 allocation/fence/물리 반환 수용이 아니다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다. 다음 필수 티켓은
+대상·변경 범위가 명시된 격리 pilot host·managed DB·registry에서 S1
+공급망·license/CVE·PSA/RBAC·host 영향을 대조하고 실제 독립 source 원문→
+중앙 usage/release·원장·Credit을 수용하는 것이다. 그 뒤 P2 동일 설치
+사용자 여정과 P3 운영 배포·복원을 검증한다.
+
 2026-09-22 v0.159: [S1 outbox 전송 자격 파일 경계](../../design/nri-s1-outbox-token-boundary.md)는
 `flush --token-file`을 owner-private 단일 descriptor/16KiB/ASCII 검증으로
 outbox 생성·중앙 전송 전에 고정했다. 경로 교체·링크/FIFO·비정상 내용 음성

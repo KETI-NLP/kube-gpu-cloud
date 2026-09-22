@@ -1,3 +1,25 @@
+# v0.160 현재 상태 — S1 자격 경계 포함 4,411건 로컬 전수 회귀
+
+2026-09-22 KST, 기반 `3782beb`, branch main, schema057.
+[실행 기록](local-full-regression-v0160.md) →
+[검증 JSON](../evidence/local-full-regression-v0160-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+현재 214개 시험 파일의 4,411건을 비중복 4묶음으로 모두 실행해
+**4,411/4,411 통과, 실패·오류·건너뜀 0**을 확인했다. 각 묶음은
+1,103/1,103·1,103/1,103·1,103/1,103·1,102/1,102이고 경고 두 종류가
+각 프로세스에서 반복됐다. 새 `/tmp` PostgreSQL fixture만 사용했고 보존35DB·
+실제 cluster/host/managed DB/GPU·중앙 회계 변경은 없다. 이는 v0.159 S1
+자격 경계를 포함한 현재 소스의 로컬 회귀 근거이며 실제 독립 source/fence·
+GPU 물리 반환·중앙 원장/Credit 수용이 아니다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용이다. 다음은 범위가 지정된 격리 pilot 대상의
+공급망·PSA/RBAC·host 영향과 실제 source→중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.159 현재 상태 — S1 outbox 전송 자격 파일 경계
 
 2026-09-22 KST, 기반 `4b02e1c`, branch main, schema057.
