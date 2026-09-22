@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.168: [S1 pilot 8객체 UID 저널·rollback 검토](../../design/nri-s1-pilot-eight-object-uid-journal.md)은
+기존 불변 SQLite intent/response·UID 조건부 삭제 형식을 target의 두
+namespace UID·전체 digest에 묶었다. namespace 삭제는 없고 응답 유실·
+재시작·경합·target 변경에 fail-closed다. 관련 158/158 통과, 전체 4,487건
+수집만 했다. 실제 CREATE/DELETE 실행, live UID/host·원장/Credit 증거는
+없다. 다음 필수 티켓은 정확한 격리 대상·자격·host/registry/managed DB
+영향 대조, 실제 실행 경계의 로컬 실패·재시작 시험, 격리 S1 canary와 독립
+source→기존 중앙 usage/release·원장·Credit 수용이다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.167: [S1 pilot 8객체 개별 dry-run](../../design/nri-s1-pilot-preexisting-scope-dryrun.md)은
 사전 준비된 두 namespace·Node 신원과 객체 이름을 전후 재검사하며, 정확한
 dry-run POST 응답과 직후 이름 부재를 검사한다. 관련 153/153 통과, 전체

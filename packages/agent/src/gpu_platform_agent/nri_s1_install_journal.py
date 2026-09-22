@@ -11,7 +11,7 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.observation import check, registration
 
 from gpu_platform_agent.nri_s1_preflight import _directory_chain
-from gpu_platform_agent.nri_s1_review import review_candidate
+from gpu_platform_agent.nri_s1_review import pilot_scope, review_candidate
 from gpu_platform_agent.nri_s1_rollback import _identity, _uuid, review_rollback
 
 CREATE_ORDER = {
@@ -53,9 +53,12 @@ def _private_database(path):
 class S1InstallJournal:
     """One attempt per pre-created private directory; no automatic CREATE retry."""
 
-    def __init__(self, directory, registered, items, attempt_id):
+    def __init__(self, directory, registered, items, attempt_id, *, pilot_target=None):
         registration(registered)
-        review = review_candidate(items, registered, node_name="workstation1")
+        node_name = (
+            pilot_scope(pilot_target, registered)[2] if pilot_target is not None else "workstation1"
+        )
+        review = review_candidate(items, registered, node_name=node_name, pilot_target=pilot_target)
         _uuid(attempt_id)
         self.candidate_items = copy.deepcopy(items)
         self.items = sorted(
@@ -71,6 +74,10 @@ class S1InstallJournal:
             "node_uid": scope["node_uid"],
             "boot_id": scope["boot_id"],
         }
+        if pilot_target is not None:
+            self.header["pilot_target_digest"] = digest(pilot_target)
+            self.header["preexisting_namespace_uids"] = review["preexisting_namespace_uids"]
+        self.pilot_target = copy.deepcopy(pilot_target)
         self.registered = copy.deepcopy(registered)
         self.directory = Path(directory)
         _private_directory(self.directory)
@@ -309,4 +316,6 @@ class S1InstallJournal:
                 if (key := _identity(row)) in states and states[key]["response"] is not None
             ],
         }
-        return review_rollback(self.candidate_items, self.registered, claim)
+        return review_rollback(
+            self.candidate_items, self.registered, claim, pilot_target=self.pilot_target
+        )

@@ -1,0 +1,63 @@
+{
+  "revision": "v0.168-nri-s1-pilot-eight-object-uid-journal",
+  "date": "2026-09-23",
+  "base_commit": "ab6fb6c",
+  "scope": "Extend existing private install journal and unapproved UID rollback review to eight-object preprovisioned-namespace pilot target",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_install_journal.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_rollback.py"
+  ],
+  "tests": {
+    "related_six_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_probe_nri_s1_pilot_target.py"
+    ],
+    "related_passed": 158,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4487,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "journal": {
+    "candidate_objects": 8,
+    "preexisting_namespaces_deleted": false,
+    "target_and_namespace_uids_bound_to_header": true,
+    "unknown_request_outcome_retried": false,
+    "missing_response_allows_delete_review": false,
+    "actual_create_or_delete_issued": false,
+    "create_authorized": false,
+    "delete_authorized": false,
+    "cleanup_complete": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2602 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "h200_live_create_or_delete": false,
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Fix exact isolated pilot target, credential and host/registry/DB impact, implement local failure/restart-tested create/delete execution boundary, then run scoped live S1 canary and independent source-to-central accounting acceptance"
+}

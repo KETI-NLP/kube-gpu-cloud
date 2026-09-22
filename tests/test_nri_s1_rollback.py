@@ -7,6 +7,7 @@ import pytest
 from gpu_platform_agent.nri_s1_review import review_candidate
 from gpu_platform_agent.nri_s1_rollback import classify_delete_response, review_rollback
 from gpu_platform_evidence import digest
+from test_nri_s1_preflight import pilot_fixture
 from test_nri_s1_review import candidate
 from test_observation_ingest import registration
 
@@ -171,3 +172,50 @@ def test_non_delete_status_is_not_silently_accepted():
         classify_delete_response(500)
     with pytest.raises(ValueError, match="S1RollbackUIDPair"):
         classify_delete_response(404, current_uid=str(uuid4()))
+
+
+def test_pilot_rollback_review_is_eight_owned_objects_only():
+    registered, target, items = pilot_fixture()
+    scope = registered["registration"]["scope"]
+    claim = {
+        "attempt_id": str(uuid4()),
+        "manifest_digest": review_candidate(
+            items, registered, node_name=target["node"], pilot_target=target
+        )["manifest_digest"],
+        "cluster_uid": scope["cluster_uid"],
+        "node_uid": scope["node_uid"],
+        "boot_id": scope["boot_id"],
+        "pilot_target_digest": digest(target),
+        "preexisting_namespace_uids": {
+            target["system_namespace"]: target["system_namespace_uid"],
+            target["trial_namespace"]: target["trial_namespace_uid"],
+        },
+        "create_responses": [
+            {
+                "kind": row["kind"],
+                "namespace": row["metadata"].get("namespace"),
+                "name": row["metadata"]["name"],
+                "uid": str(uuid4()),
+                "request_digest": digest(row),
+            }
+            for row in items
+        ],
+    }
+    report = review_rollback(items, registered, claim, pilot_target=target)
+    assert len(report["proposed_uid_precondition_deletes"]) == 8
+    assert [row["kind"] for row in report["proposed_uid_precondition_deletes"]] == [
+        "Job",
+        "DaemonSet",
+        "ClusterRoleBinding",
+        "RoleBinding",
+        "ClusterRole",
+        "Role",
+        "ConfigMap",
+        "ServiceAccount",
+    ]
+    assert all(row["kind"] != "Namespace" for row in report["proposed_uid_precondition_deletes"])
+    assert report["delete_authorized"] is False
+    assert report["claim_is_durable_install_proof"] is False
+    claim["pilot_target_digest"] = "0" * 64
+    with pytest.raises(ValueError, match="S1RollbackScopeChanged"):
+        review_rollback(items, registered, claim, pilot_target=target)

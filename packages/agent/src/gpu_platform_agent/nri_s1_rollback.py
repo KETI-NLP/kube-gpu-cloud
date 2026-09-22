@@ -6,7 +6,7 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence.observation import check, registration
 
 from gpu_platform_agent.nri_s1_preflight import _object_path
-from gpu_platform_agent.nri_s1_review import review_candidate
+from gpu_platform_agent.nri_s1_review import pilot_scope, review_candidate
 
 DELETE_ORDER = {
     "Job": 0,
@@ -36,7 +36,7 @@ def _identity(row):
     return (row["kind"], metadata.get("namespace"), metadata["name"])
 
 
-def review_rollback(items, registered, claim):
+def review_rollback(items, registered, claim, *, pilot_target=None):
     """Render conditional DELETE shapes from *claimed* CREATE responses only.
 
     A caller-supplied claim is not an immutable installation journal or proof of
@@ -44,19 +44,23 @@ def review_rollback(items, registered, claim):
     GET/404 as evidence that an unacknowledged CREATE had no effect.
     """
     registration(registered)
-    review = review_candidate(items, registered, node_name="workstation1")
+    node_name = (
+        pilot_scope(pilot_target, registered)[2] if pilot_target is not None else "workstation1"
+    )
+    review = review_candidate(items, registered, node_name=node_name, pilot_target=pilot_target)
     scope = registered["registration"]["scope"]
+    claim_keys = {
+        "attempt_id",
+        "manifest_digest",
+        "cluster_uid",
+        "node_uid",
+        "boot_id",
+        "create_responses",
+    }
+    if pilot_target is not None:
+        claim_keys |= {"pilot_target_digest", "preexisting_namespace_uids"}
     check(
-        type(claim) is dict
-        and set(claim)
-        == {
-            "attempt_id",
-            "manifest_digest",
-            "cluster_uid",
-            "node_uid",
-            "boot_id",
-            "create_responses",
-        },
+        type(claim) is dict and set(claim) == claim_keys,
         "S1RollbackClaimShape",
     )
     _uuid(claim["attempt_id"])
@@ -67,6 +71,12 @@ def review_rollback(items, registered, claim):
         and claim["boot_id"] == scope["boot_id"],
         "S1RollbackScopeChanged",
     )
+    if pilot_target is not None:
+        check(
+            claim["pilot_target_digest"] == digest(pilot_target)
+            and claim["preexisting_namespace_uids"] == review["preexisting_namespace_uids"],
+            "S1RollbackScopeChanged",
+        )
     responses = claim["create_responses"]
     check(type(responses) is list and len(responses) <= len(items), "S1RollbackClaimShape")
     expected = {_identity(row): row for row in items}
@@ -117,7 +127,7 @@ def review_rollback(items, registered, claim):
                     },
                 }
             )
-    return {
+    report = {
         "attempt_id": claim["attempt_id"],
         "manifest_digest": review["manifest_digest"],
         "missing_create_responses": missing,
@@ -127,6 +137,10 @@ def review_rollback(items, registered, claim):
         "delete_authorized": False,
         "cleanup_complete": False,
     }
+    if pilot_target is not None:
+        report["pilot_target_digest"] = digest(pilot_target)
+        report["preexisting_namespace_uids"] = review["preexisting_namespace_uids"]
+    return report
 
 
 def classify_delete_response(status, *, current_uid=None, expected_uid=None):

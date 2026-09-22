@@ -1,3 +1,24 @@
+# v0.168 현재 상태 — S1 pilot 8객체 UID 저널·rollback 검토
+
+2026-09-23 KST, 기반 `ab6fb6c`, branch main, schema057.
+[8객체 UID 저널 계약·구현](nri-s1-pilot-eight-object-uid-journal.md) →
+[검증 JSON](../evidence/nri-s1-pilot-eight-object-uid-journal-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+기존 사설 불변 설치 저널과 UID-precondition rollback reviewer를 사전 준비
+namespace의 8객체 pilot target에 확장했다. 두 namespace는 삭제 대상이 아니며,
+응답 유실·재시작·경합·target 재바인딩을 보수적으로 처리한다. 실제 CREATE/
+DELETE 실행, live UID·host·정산 증거는 아직 없다. 관련 6파일 **158/158 통과**
+(경고2), 전체 **4,487건 수집만** 했다. 실제 cluster/host/DB/GPU/회계
+변경0. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용. 다음은
+정확한 격리 대상·권한·host/registry/DB 영향 확인과 실제 CREATE/DELETE
+실행 경계·canary→독립 source·중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.167 현재 상태 — S1 pilot 8객체 개별 dry-run 로컬 포트
 
 2026-09-23 KST, 기반 `a2e3ca9`, branch main, schema057.

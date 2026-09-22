@@ -9,6 +9,7 @@ from uuid import uuid4
 
 import pytest
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
+from test_nri_s1_preflight import pilot_fixture
 from test_nri_s1_review import candidate
 from test_observation_ingest import registration
 
@@ -187,3 +188,95 @@ def test_failed_write_rolls_back_intent_without_partial_history(tmp_path):
     assert reopened.snapshot()["event_head"] == "0" * 64
     assert reopened.begin_create(reopened.items[0]) == "IntentDurable"
     reopened.close()
+
+
+def test_pilot_eight_responses_survive_restart_and_never_delete_preexisting_namespaces(tmp_path):
+    registered, target, items = pilot_fixture()
+    directory = tmp_path / "pilot-install"
+    directory.mkdir(mode=0o700)
+    attempt = str(uuid4())
+    journal = S1InstallJournal(directory, registered, items, attempt, pilot_target=target)
+    assert len(journal.items) == 8
+    assert "Namespace" not in {row["kind"] for row in journal.items}
+    for row in journal.items:
+        assert journal.begin_create(row) == "IntentDurable"
+        assert journal.record_response(row, response(row)) == "ResponseDurable"
+    snapshot = journal.snapshot()
+    report = journal.rollback_review()
+    journal.close()
+    assert snapshot["created_responses"] == 8
+    assert snapshot["create_authorized"] is False
+    assert report["missing_create_responses"] == []
+    assert len(report["proposed_uid_precondition_deletes"]) == 8
+    assert all(row["kind"] != "Namespace" for row in report["proposed_uid_precondition_deletes"])
+    assert all(
+        not row["requires_child_inventory_before_namespace_cleanup"]
+        for row in report["proposed_uid_precondition_deletes"]
+    )
+    assert all(
+        row["body"]["preconditions"]["uid"] for row in report["proposed_uid_precondition_deletes"]
+    )
+    assert report["delete_authorized"] is False
+    assert report["cleanup_complete"] is False
+    reopened = S1InstallJournal(directory, registered, items, attempt, pilot_target=target)
+    assert reopened.snapshot() == snapshot
+    assert reopened.rollback_review() == report
+    reopened.close()
+
+
+def test_pilot_unknown_request_outcome_survives_restart_and_blocks_rollback(tmp_path):
+    registered, target, items = pilot_fixture()
+    directory = tmp_path / "pilot-install"
+    directory.mkdir(mode=0o700)
+    attempt = str(uuid4())
+    journal = S1InstallJournal(directory, registered, items, attempt, pilot_target=target)
+    first, second = journal.items[:2]
+    assert journal.begin_create(first) == "IntentDurable"
+    journal.close()
+    reopened = S1InstallJournal(directory, registered, items, attempt, pilot_target=target)
+    assert reopened.begin_create(first) == "UnknownRequestOutcome"
+    with pytest.raises(ValueError, match="S1InstallCreateOrderOrUnknown"):
+        reopened.begin_create(second)
+    report = reopened.rollback_review()
+    assert len(report["missing_create_responses"]) == 8
+    assert report["proposed_uid_precondition_deletes"] == []
+    assert reopened.snapshot()["unknown_request_outcome"] is True
+    reopened.close()
+
+
+def test_pilot_target_uid_or_mode_cannot_be_rebound_to_existing_journal(tmp_path):
+    registered, target, items = pilot_fixture()
+    directory = tmp_path / "pilot-install"
+    directory.mkdir(mode=0o700)
+    attempt = str(uuid4())
+    journal = S1InstallJournal(directory, registered, items, attempt, pilot_target=target)
+    journal.close()
+    altered = copy.deepcopy(target)
+    altered["trial_namespace_uid"] = str(uuid4())
+    with pytest.raises(ValueError, match="S1InstallScopeChanged"):
+        S1InstallJournal(directory, registered, items, attempt, pilot_target=altered)
+    with pytest.raises(ValueError, match="S1ObjectCount"):
+        S1InstallJournal(directory, registered, items, attempt)
+
+
+def test_pilot_two_writers_commit_one_intent(tmp_path):
+    registered, target, items = pilot_fixture()
+    directory = tmp_path / "pilot-install"
+    directory.mkdir(mode=0o700)
+    attempt = str(uuid4())
+    seed = S1InstallJournal(directory, registered, items, attempt, pilot_target=target)
+    row = copy.deepcopy(seed.items[0])
+    seed.close()
+    barrier = Barrier(2)
+
+    def writer():
+        journal = S1InstallJournal(directory, registered, items, attempt, pilot_target=target)
+        barrier.wait()
+        try:
+            return journal.begin_create(row)
+        finally:
+            journal.close()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda _: writer(), range(2)))
+    assert sorted(results) == ["IntentDurable", "UnknownRequestOutcome"]
