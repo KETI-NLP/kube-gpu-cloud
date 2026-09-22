@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.138: [독립 Grype 취약점 스캔](../../design/nri-s1-independent-grype-scan.md)은
+v0.137 고정 Syft SBOM을 공개 DB v6.1.9(생성 2026-09-22 06:30:41Z)로 비루트·무네트워크
+검사하고 DB/보고서 해시·설정·SBOM 패키지 대응을 검증했다. 281 match rows/고유 ID 138,
+Critical 10/High 66이며 `libpcre2-8-0=10.42-1`의 수정판이 있는 High 3건과 Python binary CPE
+High 1건이 우선 triage다. 스캔은 취약점 수용이나 배포 승인이 아니며, 네 first-party license,
+나머지 Critical/High, registry/target/PSA/RBAC·host 영향도 남았다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2 미수용이다. 다음은 pcre2 수정판의 잠금 오프라인 빌드·재스캔과 개별 triage,
+그 후 승인 범위에 따른 registry/대상 검증이다.
+
 2026-09-22 v0.137: [독립 Syft SBOM 대조](../../design/nri-s1-independent-syft-sbom.md)는
 개발 호스트에서 scanner digest를 고정하고 제품 Docker-save를 비루트·무네트워크로 검사했다.
 기본값 3,270개 파일 해시의 공백을 확인하고 공식 `all` 설정으로 재검사해 dpkg105·Python15
