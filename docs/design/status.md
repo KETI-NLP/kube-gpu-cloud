@@ -1,3 +1,25 @@
+# v0.136 현재 상태 — S1 자체 파일 인벤토리·Docker 평탄화 교차검증
+
+2026-09-22 KST, 기반 `7aaed73`, branch main, schema057. [Docker export 대조](nri-s1-docker-export-crosscheck.md) →
+[검증 JSON](../evidence/nri-s1-docker-export-crosscheck-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+개발 호스트의 고정 로컬 S1 이미지를 네트워크·pull·실행 없는 임시 컨테이너로 Docker 평탄화 export하고,
+v0.135 private 인벤토리와 대조했다. Docker가 물질화한 정확한 6개 경로를 제외한 내용 해시 6,106개와
+symlink 843개가 일치했다. 최종 코드로 두 번째 실제 비교를 통과했고 임시 컨테이너·175MB tar는
+정확한 ID/경로만 제거했다. 관련 로컬 시험 182개 통과, 전체 4,248개는 수집만 했다.
+
+이는 자체 parser와 로컬 Docker engine의 교차검증이다. 두 export tar 전체 hash는 실행마다 달랐고
+이를 registry digest로 취급하지 않는다. 독립 전체 SBOM·취약점/라이선스·registry pull digest,
+PSA/RBAC·host NRI socket/journal·타 workload 영향은 미검증이다. 실제 클러스터/host NRI·기존 DB·
+중앙 회계 변경은 0이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 승인된 registry
+대상/보존 범위와 독립 scanner 증거, 정확한 권한·PSA·host 영향 범위를 확보한 뒤 server admission과
+별도 canary를 검토하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.135 현재 상태 — 고정 S1 이미지의 최종 파일 인벤토리
 
 2026-09-22 KST, 기반 `434b8c0`, branch main, schema057. [최종 파일 계약](nri-s1-final-file-inventory-contract.md) →

@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.136: [S1 Docker 평탄화 교차검증](../../design/nri-s1-docker-export-crosscheck.md)은
+개발 호스트의 고정 image에서 미시작·네트워크 없는 임시 컨테이너의 export를 v0.135 private 인벤토리와
+대조했다. Docker 물질화 6경로를 명시 제외한 내용 6,106개·symlink 843개가 일치했고 임시 자료는
+정확한 ID/경로로 정리했다. 자체 parser와 Docker engine의 로컬 교차검증일 뿐 독립 SBOM·registry
+pull digest/target 실행이 아니다. PSA/RBAC·host 영향도 남아 S1 `NotReadyForApproval`, P1-O3/V1/V2
+미수용이다. 다음은 승인된 registry/독립 scanner와 정확한 권한·host 영향 검증이다.
+
 2026-09-22 v0.135: [S1 최종 명시 파일 인벤토리](../../design/nri-s1-final-file-inventory-contract.md)는
 고정 로컬 amd64 이미지의 8 layer hash를 재검증하고 whiteout/교체를 접어 최종 7,791개 엔트리의
 경로·일반 파일 해시를 private `/tmp` JSON으로 남겼다. 자체 parser이며 독립 OCI/OS 전체 SBOM,
