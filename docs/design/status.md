@@ -4,6 +4,11 @@
 [검증 JSON](../evidence/pilot-local-restore-execution-2026-09-22.json) →
 [남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
 
+**전체 로컬 회귀 보강:** 코드 변경 없이 `0bad34c` 기준 전체 수집 4,053개를 중복 없는 190개 시험 파일의
+4개 샤드에서 **4,053/4,053 실제 실행 통과**했다. [샤드·보존 검증 기록](../evidence/local-full-regression-2026-09-22.json)을
+따른다. 이는 새 `/tmp` DB와 로컬 fake/synthetic 경로의 회귀이며 실제 동일 배포 사용자 여정·allocation/fence·
+GPU 물리 반환·managed DB/host 복원 또는 P3-RC 수용이 아니다. 아래 필수 pilot 대상·승인 blocker는 그대로다.
+
 **후속 중단 경계 보강:** SIGTERM이 임시 DB 기동 반환 직전 또는 복원 중 발생해도 살아 있는 임시 server를
 상태 확인 후 정지하고 복원 자식을 kill/wait하는 경로를 추가했다. 중단 뒤 동일 입력 재시작도 시험했다.
 [추가 검증 기록](../evidence/pilot-local-restore-cancellation-2026-09-22.json)의 신규 2개 포함 관련 **52/52**가

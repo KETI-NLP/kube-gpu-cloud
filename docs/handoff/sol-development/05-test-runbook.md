@@ -621,6 +621,10 @@ Go oracle build는 각 디렉터리의 go.mod/go.sum을 사용한다. 정확한 
 
 RC에서 전체 suite를 실행한다.
 
+2026-09-22에는 [전체 로컬 회귀 기록](../../evidence/local-full-regression-2026-09-22.json)의 정확한
+190개 파일을 4개 비중복 샤드로 나눠 실행해 4,053/4,053을 확인했다. 여러 새 `/tmp` DB가 필요한
+로컬 실행 결과이며 아래 단일 명령이나 실제 pilot/원격 CI의 실행으로 바꾸어 보고하지 않는다.
+
 ```bash
 .venv/bin/pytest -q > .local/handoff-sol-checks/full-suite.log 2>&1
 ```

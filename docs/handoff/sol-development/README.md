@@ -62,6 +62,7 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 | 항목 | 근거 | 정확한 해석 |
 | --- | --- | --- |
+| 전체 로컬 회귀 | [4샤드 검증](../../evidence/local-full-regression-2026-09-22.json) | `0bad34c`의 4,053개 실제 실행 통과; 실제 pilot/RC 수용 아님 |
 | v0.117 disposable DB 복원 실행 | [설계](../../design/pilot-local-restore-execution.md)·[검증](../../evidence/pilot-local-restore-execution-2026-09-22.json) | 신뢰 가능한 `/tmp` fixture dump 실복원·read-only 대조; 운영 dump/DB 증거 또는 활성화 권한은 아님 |
 | v0.116 격리 복원 drill 인계 | [설계](../../design/pilot-restore-drill-handoff.md)·[검증](../../evidence/pilot-restore-drill-handoff-2026-09-22.json) | custody→quarantine exact source와 후보 DB read-only 일치 receipt; dump 출처·활성화 권한은 아님 |
 | v0.115 backup custody | [설계](../../design/pilot-backup-custody.md)·[검증](../../evidence/pilot-backup-custody-2026-09-22.json) | 책임/RPO/RTO 명시·기존 backup manifest/private bundle 인계이며 실제 운영 RPO/RTO·off-host custody는 아님 |
