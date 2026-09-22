@@ -1,3 +1,32 @@
+# v0.117 현재 상태 — disposable DB의 동일 dump 로컬 실행
+
+2026-09-22 KST, 기반 `ab70bcb`, branch main, schema057. [로컬 실행 계약](pilot-local-restore-execution.md) →
+[검증 JSON](../evidence/pilot-local-restore-execution-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**v0.116의 dump 실행 출처 공백에 개발 fixture 전용 실행 경로를 추가했다.** 기존 custody/quarantine exact source와
+원문 SHA를 확인하고, 현재 사용자 전용 `/tmp` dump에 한해 명시 dump/temp/time 예산으로 새 private Unix-socket
+PostgreSQL·`drill` DB를 만든다. 동일 dump를 `pg_restore`로 직접 적용하고 전후 SHA와 기존 read-only DB 상태·
+ledger/Credit/balance 대조를 통과해야 local 성공 파일을 O_EXCL로 쓴다. 잘못된 dump·예산 초과·원문 변조와 기존
+출력은 성공 기록 없이 거부하며 임시 DB는 정지·정리한다. 신규 5개를 포함한 직접 관련 시험 **50/50**을
+실행했고 전체 **4,051개는 수집만** 했다.
+
+이 파일은 서명된 운영 증거가 아니고 종료된 임시 DB를 사후 독립 검증할 수 없다. 경로 제한도 archive SQL의
+샌드박스가 아니므로 **자신이 생성한 신뢰 가능한 fixture dump 전용**이다. 로컬 elapsed를 운영 RTO로 간주하지
+않으며 `operational_dump_provenance_validated=false`, `actual_rpo_validated=false`,
+`actual_rto_validated=false`, `evidence_semantics_validated=false`다. 외부 artifact·current authority·process/
+credential/dispatch·Unknown 해제·GPU 반환/fence도 계속 미검증/거절이다. 관련 시험 수와 보존 검사는 검증 JSON에 남긴다.
+
+읽기 전용 대조에서 역사적 test cluster UID·세 node UID는 일치했다. 그러나 현재는 개발 호스트 일반 사용자이며
+승인된 pilot host config/account spec·managed DB 대상이 없다. 테스트 클러스터 일치만으로 새로운 host-level
+service·권한·노드 또는 운영 DB 변경을 승인받은 것은 아니다. **P2-D1/P3-V2 실제 수용은 미완료**이고 다음 티켓은
+대상·영향·승인 범위를 확정한 격리 pilot 환경의 실제 backup/WAL/off-host·복원/RPO/RTO와 host credential/
+systemd/journald/worker 복구 검증이다. 선택 기능을 더해 이 조건을 대체하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.116 현재 상태 — 격리 복원 drill 인계
 
 2026-09-22 KST, 기반 `ae11b2e`, branch main, schema057. [격리 drill 인계 계약](pilot-restore-drill-handoff.md) →

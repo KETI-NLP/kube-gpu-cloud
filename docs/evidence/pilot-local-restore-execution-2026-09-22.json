@@ -1,0 +1,115 @@
+{
+  "version": "0.117",
+  "date": "2026-09-22",
+  "base_commit": "ab70bcb",
+  "scope": "P2-D1/P3-V2 local disposable restore execution for a trusted self-generated fixture dump; operational acceptance incomplete",
+  "implementation": {
+    "contract": "gpu-platform-local-disposable-restore-execution/v1",
+    "schema_version": 57,
+    "exact_custody_quarantine_source_reverified": true,
+    "private_tmp_fixture_dump_only": true,
+    "fresh_private_unix_socket_postgresql": true,
+    "same_dump_pg_restore_executed_locally": true,
+    "dump_sha256_checked_before_and_after": true,
+    "existing_read_only_database_and_ledger_credit_audit_reused": true,
+    "explicit_dump_temporary_storage_and_restore_time_budgets": true,
+    "temporary_storage_limit_is_sampling_soft_cap": true,
+    "operational_dump_provenance_validated": false,
+    "actual_rpo_validated": false,
+    "actual_rto_validated": false,
+    "external_artifact_semantics_validated": false,
+    "current_authority_validated": false,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "gpu_physical_return_validated": false,
+    "support_accepted": false,
+    "new_accounting_engine": false,
+    "accounting_mutations": 0,
+    "new_migrations": 0
+  },
+  "tests": {
+    "new_cases_collected": 5,
+    "related_run": {
+      "selected_cases": 50,
+      "passed": 50,
+      "failed": 0,
+      "elapsed_seconds": 126.96,
+      "selection": [
+        "tests/test_isolated_restore_drill.py",
+        "tests/test_pilot_restore_drill_handoff.py",
+        "tests/test_pilot_backup_custody.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_database_audit.py"
+      ],
+      "environment": "new /tmp PostgreSQL fixtures, private local filesystem, trusted generated custom dump; no preserved database or managed provider contact"
+    },
+    "warnings": 2,
+    "total_collected_only": 4051,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "CLI restores the exact source dump into a fresh temporary database, compares the existing read-only snapshot, and omits private DSN and dump path from output",
+      "invalid archive and tiny temporary-storage budget leave no success receipt or temporary cluster",
+      "dump budget, existing output, invalid timeout, non-/tmp dump, wrong quarantine and source drift fail closed",
+      "local execution receipt explicitly denies operational provenance, RPO/RTO, current authority, dispatch, Unknown release and physical GPU return"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 645,
+    "mypy_source_files": 397,
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "historical_test_cluster_uid_read_only_match": true,
+    "historical_test_cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "historical_node_uids_read_only_match": 3,
+    "approved_pilot_host_config_or_account_spec_present": false,
+    "managed_database_target_defined": false,
+    "actual_pilot_host_or_systemd_changes": 0,
+    "actual_journald_changes": 0,
+    "cluster_mutations": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "production_backup_or_restore_runs": 0
+  },
+  "limits": [
+    "pg_restore executes archive SQL; a private path is not a SQL sandbox, so the harness is restricted by procedure to trusted self-generated fixtures",
+    "The temporary byte budget is a sampled soft cap, not a cgroup or filesystem quota; the timeout bounds pg_restore, not every audit step",
+    "The local success file is not signed operational evidence and its deleted candidate database cannot be independently audited later",
+    "No provider backup/WAL or off-host custody, operational RPO/RTO, external artifact meaning, current authority, two-stage approval or host process recovery was accepted",
+    "P2-D1/P3-V2 remain incomplete pending an explicitly scoped and approved isolated pilot environment"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0117-final",
+    "count": 7,
+    "matched_source_data_files": 463,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "3723bec5987205e7b4c2a3c73e3bce0353c2adf239b804c090446d0de792175e",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "With a named and approved isolated pilot target, independently validate provider backup/WAL/off-host custody, same-point dump/snapshot, actual RPO/RTO and external artifacts, then host credential/systemd/journald/worker recovery; do not activate from this local receipt"
+}

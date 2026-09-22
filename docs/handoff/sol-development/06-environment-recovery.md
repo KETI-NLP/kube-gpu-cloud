@@ -136,6 +136,11 @@ v0.116 drill handoff는 custody→quarantine의 exact backup file path/SHA와 �
 승인된 새 격리 target을 사전 확인하고 실제 dump/WAL restore 명령·시각/로그, snapshot 동일 시점, 외부 artifact/
 current authority/credential 폐기 근거를 별도로 수집한다. 이 receipt는 그런 단계의 실행이나 두 단계 승인을 대신하지
 않는다.
+v0.117의 `scripts/isolated_restore_drill.py`는 현재 사용자가 만든 private `/tmp` fixture dump만 별도 새
+Unix-socket PostgreSQL에 적용하는 개발 도구다. 실행 전에 dump/temp/time 예산과 디스크 여유를 확인한다. 표본 용량
+한계는 hard quota가 아니며 archive SQL은 host sandbox가 아니므로 운영/외부 dump로 사용하지 않는다. 성공 뒤에도
+임시 DB는 지워져 독립 운영 복원 증거가 되지 않는다. 현재 읽기 전용 확인은 역사적 test cluster와 node UID 일치에
+한정되고, 승인된 pilot host config/account spec·managed DB 대상은 없다.
 
 v0.100 systemd bundle은 운영자가 기록한 bundle SHA-256 없이 신뢰하거나 제거하지 않는다. unit/executable/config가
 drift하면 새 process를 시작하거나 `remove-service-bundle`로 흔적을 숨기지 말고 새 staging bundle을 검토한다.

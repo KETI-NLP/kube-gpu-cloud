@@ -284,6 +284,28 @@ dump·복원 log·candidate DB를 별도 보관해 의미 검토를 진행한다
   tests/test_restore_database_audit.py
 ```
 
+v0.117은 이전 인계 receipt가 관측하지 못한 실제 `pg_restore`를 **신뢰 가능한 현재 사용자 `/tmp` fixture dump**에만
+실행하는 개발 harness다. dump archive SQL은 OS sandbox가 아니므로 공급자/외부/운영 dump로 실행하지 않는다. 출력
+부모는 새 0700 디렉터리여야 하며 기존 파일 덮어쓰기는 거부된다. dump·임시 디스크·복원 시간 예산은 모두 명시한다.
+
+```bash
+.venv/bin/python scripts/isolated_restore_drill.py \
+  --custody-directory /absolute/private/backup-custody --custody-sha256 RECORDED_CUSTODY_SHA256 \
+  --quarantine-directory /absolute/private/restore-bundle --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --output /new/private/local-drill/execution.json \
+  --max-dump-bytes OPERATOR_FIXTURE_BUDGET_BYTES \
+  --max-temp-bytes OPERATOR_TEMP_BUDGET_BYTES --timeout-seconds OPERATOR_TIMEOUT_SECONDS
+```
+
+`local_disposable_restore_executed=true`는 스크립트가 새 `/tmp` Unix-socket DB에 그 dump를 성공 적용했음을
+뜻할 뿐 운영 dump 출처·RTO나 process gate 증거가 아니다. 실패하면 성공 파일은 남지 않으며 임시 DB를 정지·정리한다.
+
+```bash
+.venv/bin/pytest -q tests/test_isolated_restore_drill.py \
+  tests/test_pilot_restore_drill_handoff.py tests/test_pilot_backup_custody.py \
+  tests/test_restore_quarantine.py tests/test_restore_database_audit.py
+```
+
 직접 회귀는 다음과 같다.
 
 ```bash

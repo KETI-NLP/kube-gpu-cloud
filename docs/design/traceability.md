@@ -1,5 +1,15 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.117: **[disposable PostgreSQL 복원 실행](pilot-local-restore-execution.md)은 지정 dump를 새 `/tmp` DB에 실제
+pg_restore하고 기존 custody/quarantine/read-only audit와 연결한다. 개발 fixture 실행이며 운영 출처/권한은 아니다.**
+
+| v0.117 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| exact source·격리 | `isolated_restore_drill._sources`, `_local_fixture_dump` | custody/quarantine path/SHA·owner-private `/tmp` dump, wrong source/변조 거부 |
+| 실제 local restore | `execute_local_restore` | fresh Unix socket cluster·drill DB, 동일 dump 전후 SHA, pg_restore0와 기존 v0.116 DB audit |
+| 자원·실패 경계 | 명시 dump/temp/time 예산·새 출력 O_EXCL | 잘못된 dump·작은 예산·기존 출력 실패 시 성공 기록0, 임시 cluster 정리 |
+| 권한 구분 | local-only receipt의 모든 운영 검증/활성화 flag false | 로컬 시간·합성 외부 자료를 운영 RTO, authority, release로 승격하지 않음 |
+
 v0.116: **[pilot restore drill handoff](pilot-restore-drill-handoff.md)이 v0.115 custody를 기존 quarantine 및
 read-only DB snapshot verifier에 결합한다. 실제 dump 복원 출처·운영 활성화 수용은 아니다.**
 

@@ -14,7 +14,10 @@ class LocalPostgres:
         self.root = path.resolve()
         self.data = self.root / "data"
         self.socket = self.root / "socket"
-        self.bin = Path(find_spec("pgserver").origin).parent / "pginstall" / "bin"
+        package = find_spec("pgserver")
+        if package is None or package.origin is None:
+            raise RuntimeError("isolated PostgreSQL package is unavailable")
+        self.bin = Path(package.origin).parent / "pginstall" / "bin"
         self.dsn = f"host={self.socket} user=postgres dbname=postgres"
 
     def start(self):

@@ -17,10 +17,10 @@
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
-| P2-D1 설치/운영 프로세스 | 로컬 격리 drill 인계까지 부분 완료(v0.116), 실제 host/DB 운영 미수용 | R2/A1/A2와 실제 DB/TLS | process별 격리·내구 install/rollback/recovery와 실제 service/journal/backup/restore 수용 |
+| P2-D1 설치/운영 프로세스 | disposable DB 실행까지 로컬 부분 완료(v0.117), 실제 host/DB 운영 미수용 | R2/A1/A2와 실제 DB/TLS | process별 격리·내구 install/rollback/recovery와 실제 service/journal/backup/restore 수용 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | custody→격리 drill 인계 로컬 완료(v0.116), 운영 독립 복원/활성화 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | disposable DB 실행 로컬 완료(v0.117), 운영 독립 복원/활성화 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 미완료 | 모든 필수 gate | 전체 회귀·배포 artifact·운영/복구 문서·알려진 제한 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -390,6 +390,13 @@ custody의 exact backup path/SHA가 quarantine의 pinned source와 같아야만 
 DB에 복원해 시험했지만 receipt는 복원 명령의 출처를 관측하지 않으므로 dump provenance·운영 RPO/RTO·외부 archive/
 journal/key 의미·current authority와 모든 process/해제 권한은 닫혀 있다. 다음은 승인된 pilot 환경에서 이 증거들을
 독립 수집하고 host/managed DB 운영 수용을 진행하는 것이다.
+
+**v0.117 D1/V2 local dump 실행 결과:** [disposable restore harness](../../design/pilot-local-restore-execution.md)는
+신뢰 가능한 현재 사용자 `/tmp` fixture dump만 새 Unix-socket DB에 `pg_restore`하고 기존 custody→quarantine→
+read-only audit로 대조한다. 명시 용량/시간 예산과 소스·출력 무결 실패는 성공 기록 없이 종료한다. 임시 DB는
+정리되며 결과 파일은 운영 서명/독립 재검증 증거가 아니므로 실제 managed DB·off-host/WAL/RPO/RTO·host
+service/credential·current authority·복원 활성화 미수용 상태는 변하지 않았다. 다음은 추가 로컬 wrapper가 아니라
+현재 대상·승인 범위를 확정한 pilot 운영 수용이다.
 
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 
