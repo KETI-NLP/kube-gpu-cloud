@@ -1,3 +1,23 @@
+# v0.130 현재 상태 — S1 CREATE intent·응답 내구 저널
+
+2026-09-22 KST, 기반 `5e7a718`, branch main, schema057. [설치 저널 계약](nri-s1-install-journal-contract.md) →
+[검증 JSON](../evidence/nri-s1-install-journal-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+S1 후보10객체의 순서·등록 scope에 묶인 private SQLite intent/전체 응답 이벤트와 hash head를 추가했다.
+응답 유실·재시작은 Unknown으로 보존하고 자동 CREATE 재전송·다음 intent를 막는다. 동일 응답은 멱등,
+다른 UID/본문은 충돌이며 쓰기 실패 rollback·동시 writer 경쟁·재개방/변조 시험을 포함했다. 전부 새
+`/tmp` fixture의 로컬 시험이고 관련 최종 실행 수·전체 수집 수는 검증 JSON을 따른다.
+
+이 기록은 호출자 제공 응답을 보존할 뿐 실제 API 서버의 생성/소유 증명이나 설치 권한은 아니다.
+실제 POST/DELETE·host NRI 변경·기존 DB/중앙 회계/원장·Credit 조작은 0이다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2 미수용을 유지한다. 다음은 현재 대상·허용 범위와 이미지 digest/전체 SBOM·PSA/RBAC를
+확인한 실제 read-only snapshot 및 server dry-run, 그 뒤 별도 승인된 S1 생성 UID/중단·영향 시험이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.129 현재 상태 — S1 server dry-run 단계 포트
 
 2026-09-22 KST, 기반 `f9aec48`, branch main, schema057. [dry-run 계약](nri-s1-server-dryrun-contract.md) →

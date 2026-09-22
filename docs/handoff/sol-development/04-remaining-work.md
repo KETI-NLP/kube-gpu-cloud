@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.130: [S1 CREATE intent·응답 내구 저널](../../design/nri-s1-install-journal-contract.md)은
+사전 생성 private 디렉터리의 로컬 SQLite에 attempt scope·canonical request/응답·UID·hash head를
+보존한다. 응답 유실/재시작은 Unknown으로 두어 같은 CREATE 재전송과 다음 intent를 막고 rollback
+reviewer도 실제 소유권/삭제 권한으로 승격하지 않는다. 실제 API POST/host NRI 설치는 0이며 대상
+승인 범위·image pull digest/전체 SBOM·PSA/RBAC·서버 admission·타 workload 영향은 미완료다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다.
+
 2026-09-22 v0.129: [S1 server dry-run 단계 포트](../../design/nri-s1-server-dryrun-contract.md)는
 GET-only 신원/이름 점검 전후에 cluster-scope 4객체만 `dryRun=All&fieldValidation=Strict`로 검증한다.
 로컬 fake API 시험은 완료했으나 실제 서버 요청은 0이고, 새 namespace가 없는 namespaced 6객체는

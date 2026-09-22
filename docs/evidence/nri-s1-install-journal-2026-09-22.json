@@ -1,0 +1,75 @@
+{
+  "version": "0.130",
+  "date": "2026-09-22",
+  "base_commit": "5e7a718",
+  "scope": "S1 local durable CREATE intent and caller-supplied response journal only",
+  "implementation": {
+    "precreated_owner_private_directory_required": true,
+    "owner_only_sqlite_synchronous_extra_and_parent_fsync": true,
+    "attempt_manifest_cluster_node_boot_scope_immutable": true,
+    "canonical_request_and_full_response_hash_chain": true,
+    "one_inflight_create_intent_at_a_time": true,
+    "lost_response_after_intent_kept_unknown_after_restart": true,
+    "automatic_create_retry": false,
+    "matching_response_replay_idempotent": true,
+    "conflicting_response_rejected": true,
+    "rollback_reviewer_reused": true,
+    "response_source_independently_authenticated": false,
+    "actual_kubernetes_create_or_delete": false,
+    "install_or_rollback_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases": 8,
+    "selected_run_passed": 190,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "selected_run_elapsed_seconds": 24.34,
+    "selected_files": [
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_image_inventory.py",
+      "tests/test_nri_s1_image.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_canary.py",
+      "tests/test_kubernetes_https.py",
+      "tests/test_observation_outbox.py",
+      "tests/test_nri_protocol.py"
+    ],
+    "total_collected_only": 4188,
+    "full_suite_executed_after_change": false,
+    "environment": "new /tmp private SQLite fixtures, fake Kubernetes, local AF_UNIX; no actual target or retained DB"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 666,
+    "mypy_product_source_files": 403,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "intended_s1_node": "workstation1",
+    "target_host_or_cluster_get_executed": false,
+    "target_server_dry_run_or_apply": false,
+    "host_nri_or_node_mutations": 0,
+    "registry_push_or_pull": false,
+    "existing_35_databases_started_or_migrated": false,
+    "managed_database_contact": false
+  },
+  "limits": [
+    "The journal persists caller-supplied responses and has no independently authenticated API provenance or external tamper anchor",
+    "Unknown intent may have effected a CREATE; GET/404 cannot automatically fill the missing response or release resources",
+    "UID rollback reviewer remains unapproved without current ownership, children, CRI/NRI and other-workload verification",
+    "Synthetic fixtures are not allocation/fence/full physical GPU release or central settlement authority"
+  ],
+  "next_development": "Confirm workstation1/cluster current read-only and CREATE-dry-run scope, full image/OS SBOM and pullable digest, then assess PSA/RBAC/socket/journal and other-workload impact before any approved S1 install adapter",
+  "next_tests": "Target read-only preflight and scoped server dry-run, then separately approved live NRI canary and UID-recorded creation/stop; independent allocation/fence/full-release and ledger/Credit acceptance remain P1-O3/V1/V2"
+}
