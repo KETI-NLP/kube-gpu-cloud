@@ -1,0 +1,7 @@
+# S1 server dry-run 단계 포트 — v0.129
+
+2026-09-22. [S1 읽기 전용 사전점검](nri-s1-readonly-preflight-contract.md)·[로컬 이미지 inventory](nri-s1-image-inventory-contract.md) 다음의 독립 로컬 구현이다. Kubernetes [API Concepts의 dry-run 계약](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run)은 `dryRun=All`에서 admission/validation을 평가하되 저장하지 않으며, 반환 UID는 실제 CREATE의 UID가 아니고 dry-run에도 일반 요청과 같은 권한이 필요하다고 명시한다. 따라서 여기서 dry-run 성공은 설치 승인·생성 객체 소유 증거가 아니다.
+
+`nri_s1_dryrun.dry_run_cluster_scope(api, registered, items)`는 기존 10객체 reviewer와 현재 cluster/node UID·boot·Ready/runtime 및 모든 후보 이름의 GET-only snapshot을 먼저 통과시킨다. 이름 충돌·403·신원 변경은 요청 전에 중단한다. Namespace 2개, ClusterRole, ClusterRoleBinding의 네 cluster-scope 객체만 고정 순서로 `POST ?dryRun=All&fieldValidation=Strict` 요청한다. API 응답의 kind/apiVersion/name/scope를 대조하고 각 이름의 GET 404를 다시 확인한 뒤, 마지막에 전체 신원·이름을 재조회한다. 응답 UID·resourceVersion은 기록하지 않는다. 오류·응답 유실에서는 자동 재시도하거나 create/rollback으로 전환하지 않는다.
+
+나머지 ServiceAccount·ConfigMap·DaemonSet·Role·RoleBinding·Job 여섯 namespaced 객체는 두 새 Namespace가 실제로 존재하지 않으므로 이 단계에서 admission 성공을 주장하지 않는다. ClusterRoleBinding의 참조 SA 존재·실제 webhook/PSA·hostPath·token·socket, 현재 credential subject, 다른 workload 영향도 미검증이다. 포트는 자격 취득·실제 CREATE/PATCH/DELETE·중앙 회계 동작을 제공하지 않으며 `all_ten_admission_verified=false`, `credential_subject_verified=false`, `install_authorized=false`다. 현재 시험은 fake API만 사용했고 workstation1/실제 API 서버에 접촉하지 않았다. 실제 server dry-run은 현재 대상과 create 권한에 따른 승인 범위를 먼저 대조해야 한다.

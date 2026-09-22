@@ -1,3 +1,24 @@
+# v0.129 현재 상태 — S1 server dry-run 단계 포트
+
+2026-09-22 KST, 기반 `f9aec48`, branch main, schema057. [dry-run 계약](nri-s1-server-dryrun-contract.md) →
+[검증 JSON](../evidence/nri-s1-server-dryrun-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+후보10객체·cluster/node 신원과 이름 부재를 GET 재검사하고 cluster-scope 4객체만 고정 query로
+server dry-run하는 주입 API 포트를 추가했다. 이름 충돌·403·응답 유실·불일치·dry-run 후 객체 출현·
+node UID 변경을 fail-closed로 시험했다. 새 Namespace가 없는 동안 namespaced 6객체 admission은 차단 상태다.
+관련 182시험은 로컬 fake API/AF_UNIX 환경에서 통과했으며 전체 수집 수는 검증 JSON에 분리한다.
+
+실제 cluster POST나 host/NRI 변경은 0이다. 현재 credential의 CREATE 권한은 dry-run에도 필요하므로
+승인 범위 대조 전 실제 서버에서 실행하지 않았다. dry-run UID는 실제 생성 UID가 아니며 설치·rollback·
+GPU 반환/중앙 회계 권한이 아니다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다. 다음은
+실제 대상·허용 조회/CREATE-dry-run 범위를 확인하고 전용 namespace/PSA/RBAC, 독립 SBOM·pullable
+image digest를 확보해 나머지 admission과 설치 영향·UID 내구 기록을 검토하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.128 현재 상태 — S1 로컬 이미지 설치 패키지 inventory
 
 2026-09-22 KST, 기반 `6075156`, branch main, schema057. [이미지 inventory 계약](nri-s1-image-inventory-contract.md) →

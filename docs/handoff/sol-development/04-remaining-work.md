@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.129: [S1 server dry-run 단계 포트](../../design/nri-s1-server-dryrun-contract.md)는
+GET-only 신원/이름 점검 전후에 cluster-scope 4객체만 `dryRun=All&fieldValidation=Strict`로 검증한다.
+로컬 fake API 시험은 완료했으나 실제 서버 요청은 0이고, 새 namespace가 없는 namespaced 6객체는
+admission 미검증이다. 현재 create 권한·PSA/RBAC/host 영향·전체 SBOM/pull digest와 UID 내구 기록을
+승인 범위에 대조해야 한다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다.
+
 2026-09-22 v0.128: [S1 이미지 패키지 inventory](../../design/nri-s1-image-inventory-contract.md)는
 현재 로컬 amd64 이미지의 dpkg/Python 설치 목록을 잠긴 컨텍스트·image ID에 대조했다. 이는 전체 OCI/OS
 파일 SBOM이나 registry pull digest가 아니다. arm64·실제 target/PSA/RBAC·server dry-run/UID 소유 기록은

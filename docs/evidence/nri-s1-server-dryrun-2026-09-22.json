@@ -1,0 +1,72 @@
+{
+  "version": "0.129",
+  "date": "2026-09-22",
+  "base_commit": "f9aec48",
+  "scope": "S1 injected Kubernetes API port and synthetic four-object cluster-scope dry-run only",
+  "implementation": {
+    "candidate_review_before_api_contact": true,
+    "cluster_node_uid_boot_ready_runtime_and_ten_names_get_before_and_after": true,
+    "cluster_scope_dry_run_count": 4,
+    "dry_run_query": "?dryRun=All&fieldValidation=Strict",
+    "post_response_identity_and_name_absence_checked": true,
+    "namespaced_objects_blocked": 6,
+    "generated_uid_recorded": false,
+    "auto_retry_on_response_loss": false,
+    "actual_create_patch_delete": false,
+    "all_ten_admission_verified": false,
+    "install_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases": 9,
+    "selected_run_passed": 182,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "selected_run_elapsed_seconds": 24.26,
+    "selected_files": [
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_image_inventory.py",
+      "tests/test_nri_s1_image.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_canary.py",
+      "tests/test_kubernetes_https.py",
+      "tests/test_observation_outbox.py",
+      "tests/test_nri_protocol.py"
+    ],
+    "total_collected_only": 4180,
+    "full_suite_executed_after_change": false,
+    "environment": "fake Kubernetes GET/POST/404/403, synthetic manifest and local AF_UNIX fixtures; no real API server"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed",
+    "ruff_format_files": 664,
+    "mypy_product_source_files": 402,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "intended_s1_node": "workstation1",
+    "target_host_or_cluster_get_executed": false,
+    "target_server_dry_run_or_apply": false,
+    "host_nri_or_node_mutations": 0,
+    "registry_push_or_pull": false,
+    "existing_35_databases_started_or_migrated": false,
+    "managed_database_contact": false
+  },
+  "limits": [
+    "Kubernetes dry-run needs normal CREATE authorization; present target credential and approved scope were not verified",
+    "Namespaces dry-run without persistence leaves six namespaced objects and their PSA/admission untested",
+    "Dry-run generated UID is not actual CREATE UID or rollback ownership evidence",
+    "Fake API tests do not prove live admission, allocation/fence/full GPU release or settlement"
+  ],
+  "next_development": "Confirm workstation1/cluster current identities and approved GET/CREATE-dry-run scope; acquire independent complete OCI/OS SBOM and pullable image digest; plan namespaced admission only with owned namespaces",
+  "next_tests": "Read-only target snapshot and scoped server dry-run, then separately approved UID-recorded install/stop with target workload and NRI impact checks; P1-O3 allocation/fence/full release remains independent"
+}
