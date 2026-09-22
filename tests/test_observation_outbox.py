@@ -12,14 +12,26 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
+from io import BytesIO
 
 import httpx
 import pytest
 import uvicorn
-from gpu_platform_agent.observation_outbox import ObservationOutbox
+from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.observation_outbox import (
+    HTTP_JSON_LIMIT,
+    ObservationOutbox,
+    decode_observation_response,
+)
+from gpu_platform_agent.observation_outbox import (
+    main as outbox_main,
+)
 from gpu_platform_client.observations import ObservationSourceClient
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.nri_wire import message
+from gpu_platform_evidence.observation import signed
 from test_nri_protocol import callback, peer, ready, response  # noqa: F401
 from test_observation_ingest import append, batches, obs, registration  # noqa: F401
 
@@ -55,6 +67,195 @@ class Remote:
 
 def put(box, b):
     box.append({"body": b, "head": digest(b)})
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b'{"items":[],"items":[{}]}',
+        b'{"items":[{"head_sequence":0,"head_sequence":1}]}',
+        b'{"items":[{"head_sequence":NaN}]}',
+        b'{"items":[{"head_sequence":1e999}]}',
+        b'{"items":\xff}',
+        b'{"items":',
+        b'{"items":[]}' + b" " * HTTP_JSON_LIMIT,
+    ],
+)
+def test_ambiguous_or_oversized_central_response_rejected(raw):
+    with pytest.raises((ProtocolError, ValueError)):
+        decode_observation_response(BytesIO(raw))
+
+
+def test_valid_bounded_central_response_decodes():
+    assert decode_observation_response(BytesIO(b'{"items":[]}')) == {"items": []}
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b'{"items":[],"items":[{}]}',
+        b'{"items":[{"head_sequence":NaN}]}',
+        b'{"items":[]}' + b" " * HTTP_JSON_LIMIT,
+    ],
+)
+def test_cli_bad_central_head_does_not_upload_or_ack(tmp_path, monkeypatch, raw):
+    key, reg = registration()
+    body = batches(reg)[0]
+    directory = tmp_path / "outbox"
+    box = ObservationOutbox(directory, reg, key)
+    try:
+        put(box, body)
+    finally:
+        box.close()
+    registration_path = tmp_path / "registration.json"
+    registration_path.write_bytes(canonical(reg))
+    token_path = tmp_path / "token"
+    token_path.write_text("scoped-test-token")
+    token_path.chmod(0o600)
+    requests = []
+
+    class Opener:
+        def open(self, request, *, timeout):
+            requests.append((request.get_method(), request.full_url, timeout))
+            return BytesIO(raw)
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: Opener())
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "observation-outbox",
+            "flush",
+            "--directory",
+            str(directory),
+            "--registration",
+            str(registration_path),
+            "--url",
+            "http://127.0.0.1:8765",
+            "--token-file",
+            str(token_path),
+        ],
+    )
+    with pytest.raises((ProtocolError, ValueError)):
+        outbox_main()
+    assert requests == [("GET", "http://127.0.0.1:8765/internal/v1/observation-sessions", 10)]
+    reopened = ObservationOutbox(directory, reg)
+    try:
+        assert reopened.status()["retained"] == 1
+        assert reopened.status()["acknowledged"] == 0
+        assert reopened.lookup(body["session_id"], 1, digest(body))
+    finally:
+        reopened.close()
+
+
+def test_cli_ambiguous_post_receipt_restarts_with_lookup_without_repost(
+    tmp_path, monkeypatch, capsys
+):
+    key, reg = registration()
+    body = batches(reg)[0]
+    envelope = signed(key, reg, body)
+    directory = tmp_path / "outbox"
+    box = ObservationOutbox(directory, reg, key)
+    try:
+        put(box, body)
+    finally:
+        box.close()
+    registration_path, token_path = tmp_path / "registration", tmp_path / "token"
+    registration_path.write_bytes(canonical(reg))
+    token_path.write_text("scoped-test-token")
+    token_path.chmod(0o600)
+    receipt = {
+        key: envelope["body"][key]
+        for key in (
+            "source_id",
+            "epoch",
+            "registration_revision",
+            "registration_digest",
+            "batch_hash",
+        )
+    }
+    receipt.update(
+        session_id=body["session_id"],
+        sequence=1,
+        envelope_hash=digest(envelope),
+        accounting_eligible=False,
+        execution_enabled=False,
+        decision="Accepted",
+    )
+    state = {"committed": False, "posts": 0}
+    requests = []
+
+    class Opener:
+        def open(self, request, *, timeout):
+            assert timeout == 10
+            path = request.full_url.split(":8765", 1)[1]
+            requests.append((request.get_method(), path))
+            if path == "/internal/v1/observation-sessions":
+                items = (
+                    [{"session_id": body["session_id"], "maximum_sequence": 1}]
+                    if state["committed"]
+                    else []
+                )
+                return BytesIO(canonical({"items": items}))
+            if path == f"/internal/v1/observation-sessions/{body['session_id']}":
+                if state["committed"]:
+                    return BytesIO(
+                        canonical(
+                            {
+                                "source_id": reg["registration"]["source_id"],
+                                "epoch": reg["registration"]["epoch"],
+                                "current_registration": True,
+                                "state": "Observing",
+                                "maximum_sequence": 1,
+                                "head_sequence": 1,
+                                "head_hash": digest(body),
+                            }
+                        )
+                    )
+            if path == f"/internal/v1/observation-sessions/{body['session_id']}/receipts/1":
+                if state["committed"]:
+                    return BytesIO(canonical(receipt))
+            if path == "/internal/v1/observation-batches":
+                assert request.get_method() == "POST"
+                assert json.loads(request.data) == envelope
+                state["posts"] += 1
+                state["committed"] = True
+                return BytesIO(canonical(receipt)[:-1] + b',"decision":"Gap"}')
+            raise urllib.error.HTTPError(request.full_url, 404, "not found", None, None)
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *_handlers: Opener())
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "observation-outbox",
+            "flush",
+            "--directory",
+            str(directory),
+            "--registration",
+            str(registration_path),
+            "--url",
+            "http://127.0.0.1:8765",
+            "--token-file",
+            str(token_path),
+        ],
+    )
+    with pytest.raises(ProtocolError, match="duplicate field"):
+        outbox_main()
+    assert state["posts"] == 1
+    reopened = ObservationOutbox(directory, reg)
+    try:
+        assert reopened.status()["acknowledged"] == 0
+        assert reopened.lookup(body["session_id"], 1, digest(body))
+    finally:
+        reopened.close()
+    outbox_main()
+    assert json.loads(capsys.readouterr().out)["acknowledged"] == 1
+    assert state["posts"] == 1
+    assert requests[-1] == (
+        "GET",
+        f"/internal/v1/observation-sessions/{body['session_id']}/receipts/1",
+    )
 
 
 def test_sink_is_durable_before_real_nri_callback_ack(tmp_path, peer):

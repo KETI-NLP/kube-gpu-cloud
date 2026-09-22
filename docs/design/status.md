@@ -1,3 +1,25 @@
+# v0.152 현재 상태 — S1 중앙 head·receipt HTTP 응답 경계
+
+2026-09-22 KST, 기반 `ce294f9`, branch main, schema057. [응답 경계·재스캔](nri-s1-central-response-boundary.md) →
+[검증 JSON](../evidence/nri-s1-central-response-boundary-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+S1 outbox CLI는 중앙 head·receipt HTTP JSON의 중복 필드·비유한 수·깨진 원문과
+131,072바이트 초과 응답을 ACK 판단 전에 거부한다. 합성 POST 반영 후 응답 변조에서는
+ACK 없이 보존하고 재시작 receipt 조회로 재전송 없이 회복했다. 관련 회귀 128건
+통과(경고 2), 전체 4,375건은 수집만 했다. 현재 소스의 무네트워크 로컬 이미지
+`sha256:51cecb6913fa65594acbe8ee819c30923dae6d22d6c7809d7a0700224052b3f0`은
+Syft 파일 해시 6,110개, 같은 DB Grype 275 match row/132 ID(Critical10/High63)를
+확인했다. `RepoDigests=[]`, 나머지 중앙/보존 입력, CVE 실제 수정·도달성,
+first-party license 정책과 registry/target/권한/host 영향은 미해결이다.
+기존 보존 DB·실제 cluster/host NRI·중앙 회계 변경 0, S1 `NotReadyForApproval`,
+P1-O3/V1/V2 미수용이다. 다음은 잔여 입력 경계·수정판·license 결정 및 별도 승인된
+registry/target 검증이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.151 현재 상태 — node/CRI 관측 JSON 경계와 새 S1 이미지 재스캔
 
 2026-09-22 KST, 기반 `d6ea544`, branch main, schema057. [입력 경계·재스캔](nri-s1-observer-json-boundary.md) →

@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.152: [S1 중앙 응답 경계](../../design/nri-s1-central-response-boundary.md)는
+outbox CLI의 중앙 head·receipt HTTP JSON 중복/비유한/초과 길이를 ACK 전에 거부한다.
+합성 POST 반영 후 깨진 응답은 로컬 ACK 없이 보존하고 재시작 receipt 조회로
+재전송 없이 회복했다. 관련 회귀 128건 통과, 전체 4,375건은 수집만 했다. 새 잠금
+로컬 이미지의 Syft 파일 해시 6,110개와 같은 DB Grype 275 match row/132 ID
+(Critical10/High63)는 이전과 같다. 공통 client·보존행의 다른 JSON 경로,
+실제 CVE 수정·도달성, first-party license 정책과 registry/target/PSA/RBAC/host
+영향은 남았다. 다음은 해당 입력 경로와 수정·license 근거, 별도 승인된 수용 시험이다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.151: [node/CRI JSON 관측 경계와 S1 재스캔](../../design/nri-s1-observer-json-boundary.md)은
 CRI 출력·로컬 binding/config/bundle의 모호한 JSON을 거부하고 실패 관측을 `SourceInvalid`로
 고정했다. 새 잠금 로컬 이미지의 파일 해시 6,110개를 독립 Syft로 대조했고 같은 DB Grype

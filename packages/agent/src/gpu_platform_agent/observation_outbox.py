@@ -11,6 +11,9 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.observation import ZERO, check, registration, signed, verify
 
 from gpu_platform_agent import observation_archive
+from gpu_platform_agent.strict_json import decode_json
+
+HTTP_JSON_LIMIT = 131072
 
 SCHEMA = """
           CREATE TABLE IF NOT EXISTS scope(body TEXT PRIMARY KEY);
@@ -37,6 +40,13 @@ def _expected_schema_rows():
         base = _schema_rows(expected)
         expected.executescript(observation_archive.SCHEMA)
         return base, _schema_rows(expected)
+
+
+def decode_observation_response(response):
+    """Reject oversized or ambiguous central JSON before head/receipt decisions."""
+    data = response.read(HTTP_JSON_LIMIT + 1)
+    check(len(data) <= HTTP_JSON_LIMIT, "ObservationResponseLimit")
+    return decode_json(data, "Observation HTTP response")
 
 
 class ObservationOutbox:
@@ -343,7 +353,7 @@ def main():
                     )
                     try:
                         with opener.open(req, timeout=10) as response:
-                            return json.loads(response.read(131073))
+                            return decode_observation_response(response)
                     except urllib.error.HTTPError as error:
                         if body is None and error.code == 404:
                             return None
