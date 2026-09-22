@@ -1,0 +1,45 @@
+{
+  "version": "0.142",
+  "date": "2026-09-22",
+  "base_commit": "5eb8854",
+  "scope": "Import-only native library map of pinned local S1 image; no vulnerable-function or deployment authority",
+  "actual_local_image_probe": {
+    "image_id": "sha256:f18dab7dbb317c080de6a29f4db5f188702ccc9809a42fd8ad947eb733f91f92",
+    "architecture": "amd64",
+    "os": "linux",
+    "repo_digests": [],
+    "pull": "never",
+    "network": "none",
+    "host_mounts": 0,
+    "read_only_rootfs": true,
+    "capabilities": "ALL dropped",
+    "user": "10001:10001",
+    "entrypoint_module": {
+      "sqlite_imported": true,
+      "ssl_imported": false,
+      "libraries": ["/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libcrypto.so.3", "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6", "/usr/lib/x86_64-linux-gnu/libz.so.1.2.13"]
+    },
+    "identity_port_import": {
+      "sqlite_imported": true,
+      "ssl_imported": true,
+      "libraries": ["/usr/lib/x86_64-linux-gnu/libc.so.6", "/usr/lib/x86_64-linux-gnu/libcrypto.so.3", "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6", "/usr/lib/x86_64-linux-gnu/libssl.so.3", "/usr/lib/x86_64-linux-gnu/libz.so.1.2.13"]
+    },
+    "kubernetes_or_nri_connection_made": false,
+    "vulnerable_function_reachability_proven": false,
+    "other_package_non_exposure_proven": false,
+    "vulnerability_acceptance": false,
+    "install_authorized": false
+  },
+  "verification": {
+    "new_synthetic_cases": 8,
+    "related_regression_passed": 295,
+    "related_regression_warnings": 2,
+    "total_collected_only": 4305,
+    "full_suite_executed_after_change": false,
+    "first_default_sandbox": "Docker socket permission denied; identical local image read-only inspection and isolated import probe completed in Docker-permitted environment"
+  },
+  "actual_cluster_host_or_db_mutations": 0,
+  "s1_state": "NotReadyForApproval",
+  "p1_o3_v1_v2_accepted": false,
+  "next": "Per-ID vulnerable-function/input reachability and same-release remediation; resolve three version conflicts and product license ownership before registry/target/PSA/RBAC/host approval"
+}

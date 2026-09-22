@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.142: [S1 import-only 라이브러리 실측](../../design/nri-s1-runtime-import-surface.md)은
+고정 로컬 amd64 이미지의 canary/identity 모듈 import를 비루트·무네트워크·마운트 없는
+일회성 컨테이너에서 각각 실행해 SQLite·libcrypto·zlib 및 TLS libssl 적재를 확인했다.
+취약 함수 실행/비노출이나 registry/target 수용은 아니다. 34 CVE의 입력 경로·수정 가능성,
+3개 버전 충돌, 제품 license 정책과 승인된 권한/host 영향 검증이 남아 S1
+`NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.141: [S1 공급자 상태·소스 패키지 검토](../../design/nri-s1-vendor-status-review.md)는
 고정 원시 자료의 34개 Critical/High ID를 Debian Bookworm 33건·CPython 1건의 공식 상태와
 Syft source package metadata에 대조했다. 3개 ID의 추적기 상태/영향 버전 설명 충돌을 미해결로

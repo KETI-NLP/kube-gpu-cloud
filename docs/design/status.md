@@ -1,3 +1,26 @@
+# v0.142 현재 상태 — 고정 S1 이미지의 import-only 네이티브 라이브러리 실측
+
+2026-09-22 KST, 기반 `5eb8854`, branch main, schema057. [runtime import 실측](nri-s1-runtime-import-surface.md) →
+[검증 JSON](../evidence/nri-s1-runtime-import-surface-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+고정 로컬 amd64 S1 image ID와 빈 RepoDigests를 다시 검사하고, 무네트워크·읽기 전용·
+capability 제거·비루트·호스트 마운트 없는 일회성 컨테이너 2개에서 import 단계만 실행했다.
+canary 모듈은 libc/libcrypto/libsqlite3/libz를, identity 포트 import는 libssl도 적재했다.
+이는 실제 취약 함수 호출이나 다른 패키지 비노출 증거가 아니다. 관련 로컬 회귀 295건 통과
+(경고 2), 전체 4,305건은 수집만 했다. 첫 기본 샌드박스의 Docker socket 거부는 허용된
+로컬 Docker 범위에서 재검증한 것으로 구분한다.
+
+34 CVE의 취약 함수·입력 경로/동일 배포판 수정, 버전 범위 충돌 3건, first-party license
+소유자 결정, scanner 서명·제품 registry/target pull digest·현재 PSA/RBAC/host 영향은 남았다.
+실제 cluster/host NRI·기존 DB·중앙 회계 변경은 0이고 S1 `NotReadyForApproval`,
+P1-O3/V1/V2 미수용이다. 다음은 개별 CVE 검증과 라이선스 결정 근거를 확보하고 승인된
+registry/target·권한/host 범위를 대조하는 일이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.141 현재 상태 — S1 34개 취약점의 공급자 상태·소스 패키지 교차검토
 
 2026-09-22 KST, 기반 `c78e52a`, branch main, schema057. [공급자 상태 검토](nri-s1-vendor-status-review.md) →
