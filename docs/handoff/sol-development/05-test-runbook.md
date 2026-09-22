@@ -664,6 +664,11 @@ RC에서 전체 suite를 실행한다.
 
 우선 [06](06-environment-recovery.md)의 현재 cluster/UID/노드/장치/스토리지와 승인 범위를 대조한다.
 그다음 새 scope와 artifact 경로를 만든다. cluster 검증기는 `--execute`가 필요하며 읽기 전용으로 오인하지 않는다.
+v0.120은 local control TLS API와 user-serving-worker가 같은 고정 DB peer를 파생하도록 수정했다. 이전
+bundle의 worker는 `database_url` KeyError로 종료되므로 **현재 소스 bundle을 새로 만들고 새 scope**에서만
+재검증한다. 첫 live 실패 scope는 실패로 보존하고 재사용하지 않는다. 성공한 sum/squares CPU 시험의
+원시 private 자료는 `.local/workloads-v120/`에 있으며 tracked 결과는
+[검증 기록](../../evidence/pilot-serving-worker-control-live-2026-09-22.json)이다.
 
 기존 CPU composition tool의 flag:
 

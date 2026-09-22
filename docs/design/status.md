@@ -1,3 +1,26 @@
+# v0.120 현재 상태 — 실제 CPU serving worker DB 경로 복구
+
+2026-09-22 KST, 기반 `0c2dd17`, branch main, schema057. [실제 CPU/worker 계약](pilot-serving-worker-control-live.md) →
+[검증 JSON](../evidence/pilot-serving-worker-control-live-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+지정 test cluster를 읽기 전용 preflight한 뒤 기존 GPU 0 CPU 승인 범위의 새 scope를 실행했다. 첫 실행에서
+control TLS API는 시작했으나 user-serving-worker가 없는 `database_url`을 읽어 종료되는 최신 진입점 회귀를
+확인했다. 소유 객체25/25를 정리하고 기존 controller/webhook 불변·executor401을 확인했다. worker가 기존
+control TLS의 고정 DB peer와 catalog binding을 파생하도록 수정하고 충돌 설정·pin 실패의 부정 시험을
+추가했다. 새 bundle/새 scope의 sum=20, squares=60과 rank-1 장애 경로가 실제 API/worker·두 rank HTTPS로
+통과했다. 각 scope 생성25/정리25·잔여0, GPU 요청0, Charge0·Unknown hold 유지다.
+
+관련 로컬 시험·전체 수집·보존 수치는 [검증 JSON](../evidence/pilot-serving-worker-control-live-2026-09-22.json)을
+따른다. NRI S1·독립 allocation/fence/전체 반환이 없어 P1-O3/V1 전체 수용은 아니며, GPU V2도 미실행이다.
+managed DB/host pilot 대상은 현재 없어서 P2-D1/P3-V2 운영 수용도 열려 있다. 다음은 P1 source S1의
+배포 가능 artifact/권한·영향/rollback을 고정한 후 실제 원문·Gap/재시작과 중앙 회계 경계를 검증하고,
+이어 GPU 사용자 모델 및 운영 DB/host 복원을 수용하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.119 현재 상태 — disposable WAL의 정확한 복구점 고정
 
 2026-09-22 KST, 기반 `5fedf6d`, branch main, schema057. [복구점 계약](pilot-local-wal-recovery-point.md) →

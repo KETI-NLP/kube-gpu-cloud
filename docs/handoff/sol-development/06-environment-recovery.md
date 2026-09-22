@@ -188,6 +188,11 @@ observation archive, revocation/invocation journal, policy/runtime revision, sig
 
 CPU composition은 과거 scope당 bootstrap25개·GPU0을 사용했다. 이는 다음 observer/GPU 시험의 자원 예산이 아니다.
 다음 계획에서 정확한 생성 수·CPU/memory/GPU·Pod 수·시간·network·storage를 다시 계산한다.
+v0.120의 최신 CPU 여정에서는 첫 실패가 control TLS worker의 `database_url` KeyError였고 소유25/25를
+정리했다. 수정 후 새 두 scope에서 실제 sum/squares·rank-1 장애가 통과했고 각각25/25 정리됐다.
+`.local/workloads-v120/`은 private credential/key를 포함할 수 있어 Git에 추가하거나 전체 내용을 출력하지
+않는다. 기존 CPU 승인 범위를 새로운 NRI host socket·GPU/노드 변경 또는 managed DB 설치 승인으로
+해석하지 않는다.
 
 - 새 namespace/scope ID·새 DB·새 source·새 credential, 현재 bundle hash를 사용한다.
 - create 전에 uncertain intent를 저장한다. 생성 결과의 UID를 받은 뒤 소유 기록을 보존한다.

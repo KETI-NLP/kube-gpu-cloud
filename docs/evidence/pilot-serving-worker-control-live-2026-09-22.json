@@ -1,0 +1,128 @@
+{
+  "version": "0.120",
+  "date": "2026-09-22",
+  "base_commit": "0c2dd17",
+  "scope": "P1-V1 partial actual GPU-zero two-rank CPU API/worker serving integration and local control TLS worker DB regression; independent allocation/fence/accounting unaccepted",
+  "implementation": {
+    "control_tls_worker_database_derived_from_pinned_peer": true,
+    "ambiguous_database_url_or_gateway_tls_rejected_before_open": true,
+    "catalog_control_binding_pinned_for_worker": true,
+    "catalog_closed_after_control_or_db_open_failure": true,
+    "legacy_local_database_url_preserved": true,
+    "new_accounting_engine": false,
+    "new_migrations": 0,
+    "unknown_release_or_credit_settlement_added": false
+  },
+  "tests": {
+    "new_cases_collected": 5,
+    "focused_run": {
+      "selected_cases": 23,
+      "passed": 23,
+      "failed": 0,
+      "selection": [
+        "tests/test_user_serving_worker_config.py",
+        "tests/test_serving_control_network.py"
+      ]
+    },
+    "expanded_run": {
+      "selected_cases": 123,
+      "passed": 123,
+      "failed": 0,
+      "elapsed_seconds": 242.02,
+      "selection": [
+        "tests/test_user_serving_worker_config.py",
+        "tests/test_serving_control_network.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_user_serving_routes.py",
+        "tests/test_serving_placement_registry.py",
+        "tests/test_serving_engine_profile_registry.py",
+        "tests/test_user_serving_drain.py",
+        "tests/test_serving_composition_plan.py"
+      ],
+      "environment": "new /tmp PostgreSQL fixtures and local fake/synthetic adapters"
+    },
+    "warnings": 2,
+    "total_collected_only": 4060,
+    "full_suite_executed_after_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 across four nonoverlapping local shards; excludes the seven tests added in v0.118 and v0.120"
+  },
+  "live_cpu": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node_uid_matches": 2,
+    "nodes": ["workstation1", "spark-6bd6"],
+    "both_nodes_ready_without_pressure_and_schedulable": true,
+    "cached_probe_images_both_architectures": true,
+    "gpu_requests_each_scope": 0,
+    "runtime_bundle_after_fix_sha256": "45e2d3ca839c081d4b0f847d8ef2be9ca963dea1dc7183aa468e220c63134093",
+    "first_attempt": {
+      "scope": "live-sum",
+      "passed": false,
+      "failure": "user-serving-worker KeyError database_url; group remained Pending and Submitted wait timed out",
+      "bootstrap_objects_created": 25,
+      "bootstrap_objects_cleaned": 25,
+      "remaining": 0,
+      "stack_unchanged": true,
+      "executor_after_cleanup_status": 401
+    },
+    "corrected_sum": {
+      "scope": "live-sum-worker-fix",
+      "passed": true,
+      "user_result": 20,
+      "participating_pods": 2,
+      "nodes": ["workstation1", "spark-6bd6"],
+      "bootstrap_objects_created": 25,
+      "bootstrap_objects_cleaned": 25,
+      "remaining": 0,
+      "unknown_hold_retained": true,
+      "charge_postings": 0,
+      "stack_unchanged": true,
+      "executor_after_cleanup_status": 401
+    },
+    "corrected_squares_rank1_fault": {
+      "scope": "live-squares-rank1",
+      "passed": true,
+      "user_result": 60,
+      "participating_pods": 2,
+      "nodes": ["workstation1", "spark-6bd6"],
+      "rank1_fault_injected_and_detected": true,
+      "bootstrap_objects_created": 25,
+      "bootstrap_objects_cleaned": 25,
+      "remaining": 0,
+      "unknown_hold_retained": true,
+      "charge_postings": 0,
+      "stack_unchanged": true,
+      "executor_after_cleanup_status": 401
+    },
+    "namespace_queue_cluster_rbac_residue_read_only_query": 0,
+    "controller_webhook_uid_and_spec_changed_during_scopes": false,
+    "node_or_host_level_observer_mutations": 0,
+    "managed_database_contacts": 0,
+    "private_raw_directory": ".local/workloads-v120"
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 648,
+    "mypy_source_files": 395,
+    "openapi_snapshot": "current",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed"
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3; none started or migrated",
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "baseline_sql_hashes_checked": "001..053, no mismatch",
+    "unchanged_sql": "001..057",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "limits": [
+    "Live CPU user results and rank fault do not establish independent allocation, deadline fence, complete physical release, or eligible GPU usage",
+    "API404 and bootstrap cleanup were not treated as physical return; Unknown hold and zero Charge remain intentional",
+    "Temporary development-host PostgreSQL plus SSLRequest TLS terminator is not an operational managed DB/TLS/HA or backup/restore acceptance",
+    "NRI S1 source canary, P1-O3 eligible bridge, P1-V1 full accounting, P1-V2 actual GPU model, P2-D1 host/DB pilot, and P3 release remain open"
+  ],
+  "next_development": "Complete P1 source S1 deployable image/manifest, socket/RBAC impact and UID-guarded rollback within a newly reviewed scope; then connect only independently authorized allocation/fence/release evidence to existing central usage/release and ledger/Credit path",
+  "next_tests": "Actual NRI callback/raw head/ACK/Gap/restart plus complete independent fence/release on a fresh CPU scope; then two-node GPU user model, rank faults, result, ledger/Credit and owned cleanup; separately identify a managed DB/host pilot for real backup/WAL/off-host RPO/RTO"
+}

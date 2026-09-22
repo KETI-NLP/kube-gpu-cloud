@@ -11,7 +11,7 @@
 | P1-O1 관측/authority 연결 결정 | 로컬 완료(v0.94) | v0.93 중앙 경로 | NRI runtime 관측만 선택; allocation/fence와 설치 S1은 미수용 |
 | P1-O2 사용자 scope와 내구 원본 연결 | 로컬 완료(v0.94) | O1의 wire/scope 결정 | schema054 source/group pin·기존 raw/hash/head/ACK·API/CLI·현재성 시험 |
 | P1-O3 전체 반환·fence·원장 bridge | 부적격 guard 완료/적격 경로 열림 | O1/O2와 실제 source capability | 허용된 증거만 usage/release로 변환·정산; 불충분하면 Unknown |
-| P1-V1 CPU 실제 통합 | 미실행 | O2/O3·새 범위 배포 검토 | 원시 자료→API→원장/Credit·장애/회수·정리 실측 |
+| P1-V1 CPU 실제 통합 | 실제 API/worker 두 프로그램·rank 장애 부분 재검증(v0.120), 독립 source/정산 미수용 | O2/O3·새 범위 배포 검토 | 원시 자료→API→원장/Credit·장애/회수·정리 실측 |
 | P1-V2 GPU 사용자 추론 | 미실행 | V1·GPU/엔진/현재 건강 | 양 rank 모델 결과·시간·장애·독립 반환·Credit 실측 |
 | P2-R1 engine registry | 로컬 완료(v0.95) | 현재 placement/backend 구조 | schema055 불변 등록·현재 승인/세대 pin·철회/API·CLI·경합 시험 |
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
@@ -30,6 +30,10 @@ P1에 외부 설치 blocker가 있으면 O2의 로컬 부분과 P2의 독립 작
 2026-09-22 [전체 로컬 회귀](../../evidence/local-full-regression-2026-09-22.json)는 4개 비중복 파일 샤드에서
 4,053개를 모두 실행·통과한 자료다. 실제 동일 배포 사용자 여정, 독립 반환/fence, managed DB/host 복원,
 지원 범위 확정이 빠져 P3-V1/V2/RC 완료 판정을 바꾸지 않는다.
+
+2026-09-22 [실제 CPU worker 경로](../../evidence/pilot-serving-worker-control-live-2026-09-22.json)는 최신
+control TLS 설정에서 종료되던 worker를 복구하고, 새 GPU 0 두 scope의 sum/squares·rank-1 장애 여정을
+확인했다. 첫 실패 scope까지 UID 정리됐으나 독립 allocation/fence·회계 source는 없어 P1-O3/V1 완료는 아니다.
 
 2026-09-22 [로컬 물리 WAL 검증](../../evidence/pilot-local-wal-recovery-2026-09-22.json)은 자체 생성한
 새 `/tmp` PostgreSQL에서 base backup 이후 marker를 WAL로 재생하고 기존 DB·원장·Credit audit와

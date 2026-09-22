@@ -150,6 +150,31 @@ def build(config, enable_access_issuer=True):
     return db, app
 
 
+def _user_serving_worker_context(config):
+    if not config.get("user_serving_catalog"):
+        raise ValueError("user_serving_catalog configuration required")
+    if "serving_control_tls" in config:
+        if config.get("gateway_tls") or config.get("database_url"):
+            raise ValueError("control TLS derives its own database URL")
+        catalog = UserServingCatalog.load(config["user_serving_catalog"])
+        try:
+            control = ServingControlTLS.load(config["serving_control_tls"], catalog)
+            db = Database(control.database_url, max_size=4)
+        except Exception:
+            catalog.close()
+            raise
+        catalog.uow = db.uow
+        catalog.control_binding = control.binding.model_dump(mode="json")
+        return db, catalog
+    db = Database(config["database_url"], max_size=4)
+    try:
+        catalog = UserServingCatalog.load(config["user_serving_catalog"], uow=db.uow)
+    except Exception:
+        db.close()
+        raise
+    return db, catalog
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -273,14 +298,15 @@ def main():
             db.close()
         return
 
-    db = Database(config["database_url"], max_size=4)
-    catalog = None
+    if args.command == "user-serving-worker":
+        db, catalog = _user_serving_worker_context(config)
+    else:
+        db = Database(config["database_url"], max_size=4)
+        catalog = None
     scope_runtime = None
     try:
         if args.command == "user-serving-worker":
-            if not config.get("user_serving_catalog"):
-                raise ValueError("user_serving_catalog configuration required")
-            catalog = UserServingCatalog.load(config["user_serving_catalog"], uow=db.uow)
+            assert catalog is not None
             runtime = RegisteredUserLwsRuntime(db.uow, catalog)
             serving_worker = RegisteredUserServingWorker(db.uow, runtime, authority=runtime)
             while True:
