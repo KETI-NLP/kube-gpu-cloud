@@ -58,7 +58,15 @@ def _context(context):
     provenance = json.loads((context / "provenance.json").read_text())
     if (
         set(provenance)
-        != {"review_only", "base", "lock_sha256", "files", "sbom_scope", "image_digest_verified"}
+        != {
+            "review_only",
+            "base",
+            "lock_sha256",
+            "files",
+            "sbom_scope",
+            "image_digest_verified",
+            "offline_wheelhouse_verified",
+        }
         or provenance["review_only"] is not True
         or provenance["base"] != build.BASE
         or provenance["lock_sha256"] != build.sha256(build.ROOT / "uv.lock")
@@ -67,11 +75,13 @@ def _context(context):
         raise ValueError("S1ImageBuildContextMismatch")
     files = provenance["files"]
     wheels = sorted((context / "wheels").glob("*.whl"))
+    dependencies = sorted((context / "deps").glob("*.whl"))
     expected = {
         "Containerfile",
         "requirements.txt",
         "lock-dependencies.cdx.json",
         *("wheels/" + path.name for path in wheels),
+        *("deps/" + path.name for path in dependencies),
     }
     if (
         set(files) != expected
@@ -87,6 +97,13 @@ def _context(context):
             or build.sha256(context / relative) != expected_hash
         ):
             raise ValueError("S1ImageBuildContextMismatch")
+    if dependencies:
+        try:
+            build._verified_dependency_wheels(context / "requirements.txt", context / "deps")
+        except ValueError as exc:
+            raise ValueError("S1ImageDependencyPinMismatch") from exc
+    if provenance["offline_wheelhouse_verified"] is not bool(dependencies):
+        raise ValueError("S1ImageBuildContextMismatch")
     pins = {}
     for line in (context / "requirements.txt").read_text().splitlines():
         match = re.match(r"^([A-Za-z0-9_.-]+)==([^\s;]+)", line)
@@ -102,7 +119,7 @@ def _context(context):
         pins[_name(name)] = version
     if not pins:
         raise ValueError("S1ImageDependencyPinMismatch")
-    return provenance, pins
+    return provenance, pins, bool(dependencies)
 
 
 def _os_inventory(raw):
@@ -147,7 +164,7 @@ def inspect(context, image_ref, expected_image_id, *, runner=subprocess.run):
     """Verify local package metadata against a hash-pinned context and image ID."""
     if IMAGE_ID.fullmatch(expected_image_id) is None or not image_ref or image_ref.startswith("-"):
         raise ValueError("S1ImageIDRequired")
-    provenance, pins = _context(context)
+    provenance, pins, offline_wheelhouse_verified = _context(context)
     info = json.loads(
         _command(["docker", "image", "inspect", image_ref, "--format", "{{json .}}"], runner)
     )
@@ -204,6 +221,7 @@ def inspect(context, image_ref, expected_image_id, *, runner=subprocess.run):
         "base": provenance["base"],
         "lock_sha256": provenance["lock_sha256"],
         "build_context_files_digest": _digest(provenance["files"]),
+        "offline_wheelhouse_verified": offline_wheelhouse_verified,
         "rootfs_layers_digest": _digest(info["RootFS"]["Layers"]),
         "repo_digests_recorded": repo_digests,
         "os_package_count": len(os_packages),

@@ -37,6 +37,7 @@ def fixture(tmp_path):
         "files": files,
         "sbom_scope": "lock dependency graph, not built OCI layers",
         "image_digest_verified": False,
+        "offline_wheelhouse_verified": False,
     }
     (context / "provenance.json").write_text(json.dumps(provenance))
     info = {

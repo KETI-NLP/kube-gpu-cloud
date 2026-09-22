@@ -1,0 +1,80 @@
+{
+  "version": "0.133",
+  "date": "2026-09-22",
+  "base_commit": "348a7f1",
+  "scope": "Current-source local amd64 S1 offline build and Docker-save config/layer byte integrity, not deployment SBOM or registry proof",
+  "implementation": {
+    "containerfile_requires_no_index_and_hashed_offline_wheels": true,
+    "dependency_wheelhouse_exact_name_version_sha256_gate": true,
+    "workspace_wheels_from_frozen_lock_context": 4,
+    "third_party_locked_wheels_staged": 10,
+    "context_file_hashes_include_dependency_wheels": true,
+    "docker_save_config_sha256_and_internal_diffids_verified": true,
+    "all_eight_layer_tar_byte_hashes_verified": true,
+    "nested_archive_members_counted_without_extraction": true,
+    "local_image_built_from_context_independently_proven": false,
+    "full_oci_os_file_sbom_or_vulnerability_license_review": false,
+    "registry_pull_verified": false,
+    "install_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "actual_local_build": {
+    "development_host": "san-Precision-5820-Tower",
+    "architecture": "amd64",
+    "source_state": "current through 348a7f1 agent reviewer; this commit changes build tooling and Containerfile only",
+    "build_context": "/tmp/gpu-nri-s1-context-uu57c3zn",
+    "context_files_digest": "3d909d08cb0104c56c1a43984b46eb9548522a0da7c05b6a662e40211d903107",
+    "image_tag": "gpu-platform-nri-s1:local-v0133-offline",
+    "image_id": "sha256:6fc642cdd592f3037bf0e358b0ccf90888bcb98a62ede3c6a82b8a95beab56da",
+    "base_digest": "sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+    "build_network": "none",
+    "build_pull": false,
+    "python_package_count": 15,
+    "python_packages_sha256": "d76108c170c8e11a06cb0cf3e2e95ab108da5b125ce4b467062d14893eb7e7ee",
+    "dpkg_package_count": 105,
+    "dpkg_packages_sha256": "dd56660b0da50c7c8eb1ecfd2377422e405c5182590ecfc42b96c68244c8e01e",
+    "oci_layers": 8,
+    "oci_layer_members": 7900,
+    "oci_layer_regular_entries": 6149,
+    "oci_layer_whiteouts": 3,
+    "repo_digests": [],
+    "registry_push_or_pull": false,
+    "arm64_or_workstation1_image_execution": false,
+    "host_nri_or_cluster_mutations": 0,
+    "existing_35_databases_started_or_migrated": false
+  },
+  "tests": {
+    "new_cases": 9,
+    "selected_run_passed": 220,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "selected_run_elapsed_seconds": 24.74,
+    "total_collected_only": 4218,
+    "full_suite_executed_after_change": false,
+    "environment": "synthetic Docker-save and wheelhouse failures, local AF_UNIX/loopback with scoped test permission, actual development-host Docker image only"
+  },
+  "initial_failures_and_resolution": [
+    "First current-source build under --network none failed for missing third-party wheels; corrected Containerfile and staged SHA256-checked wheelhouse",
+    "Initial docker build omitted -f Containerfile and stopped before build; explicit file used afterward",
+    "First new wheelhouse fixture had malformed requirement continuation; fixture corrected and final tests passed",
+    "Direct inspect_nri_s1_image.py invocation lacked package import path; module invocation succeeded"
+  ],
+  "checks": {
+    "ruff_packages_scripts_tests": "passed, 670 files already formatted",
+    "mypy_new_build_and_archive_scripts": "2 source files, passed",
+    "design_check": "268 requirement rows, 11 original handoff hashes, 2428 local links, balanced fences",
+    "openapi_snapshot": "current",
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "limits": [
+    "Local image ID and Docker diffIDs do not establish a registry pullable manifest digest",
+    "Layer byte hashing and package inventory are not a complete installed OCI/OS file SBOM or vulnerability/license review",
+    "Only amd64 development host built; no arm64 or target node execution",
+    "S1 NotReadyForApproval, P1-O3/V1/V2 independent source/allocation/fence/full physical GPU return and central settlement unaccepted"
+  ],
+  "next_development": "Choose an approved registry destination and obtain pullable digest plus independent full OCI/OS SBOM; separately inspect exact PSA/RBAC, host socket/journal and other-workload scope before server dry-run",
+  "next_tests": "Registry push/pull by digest from intended target architecture, independent scanner cross-check, arm64 build, then scoped PSA/RBAC server admission and separately approved S1 live canary/stop"
+}

@@ -1,3 +1,25 @@
+# v0.133 현재 상태 — 현재 소스 S1 오프라인 amd64 이미지·layer 검사
+
+2026-09-22 KST, 기반 `348a7f1`, branch main, schema057. [오프라인 OCI 계약](nri-s1-offline-oci-build-contract.md) →
+[검증 JSON](../evidence/nri-s1-offline-oci-build-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+기존 v0.128 이미지는 현재 reviewer 코드를 포함하지 않아 재사용하지 않았다. 첫 `--network none` 빌드가
+제3자 wheel 부재로 실패한 뒤, lock SHA256 검증 wheelhouse 10개·workspace wheel 4개를 포함하고
+`--no-index`를 강제하는 컨텍스트/Containerfile로 고쳤다. 현재 소스 amd64 로컬 이미지가 무네트워크
+빌드됐고 고정 ID에서 dpkg 105·Python 15 package inventory, config/rootfs diffID·8개 layer 전체
+바이트 hash/7,900 member를 확인했다. 관련 220시험 통과, 전체 4,218개는 수집만 했다.
+
+이는 로컬 image 무결성으로, 독립 전체 OCI·OS SBOM/취약점·라이선스 검토나 registry pull digest·
+arm64/target node 실행 증거가 아니다. `RepoDigests=[]`이고 registry push/pull·cluster/host NRI·기존
+DB/중앙 회계 변경은 0이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다. 다음은
+승인된 registry 대상·권한·보존 범위를 정해 pull digest/독립 SBOM을 확보하고 별도로 PSA/RBAC·host
+영향을 확인한 뒤 server admission을 검토하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.132 현재 상태 — S1 Namespace·PSA 경계 점검
 
 2026-09-22 KST, 기반 `598026b`, branch main, schema057. [Namespace·PSA 검토](nri-s1-admission-namespace-review.md) →

@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.133: [현재 소스 S1 오프라인 OCI 빌드](../../design/nri-s1-offline-oci-build-contract.md)는
+첫 무네트워크 빌드에서 제3자 wheel 누락을 확인·수정하고 잠긴 SHA256 wheelhouse를 강제했다.
+현재 amd64 로컬 image의 config/rootfs·8 layer 바이트와 패키지 inventory를 확인했다. 독립 전체
+SBOM/취약점·라이선스 검토, registry pull digest, arm64/대상 노드 실행은 여전히 없다. registry 게시·
+cluster/host 변경 없이 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다. 다음은 승인된
+registry와 독립 scanner/target arch 증거, PSA/RBAC·host 영향 범위다.
+
 2026-09-22 v0.132: [S1 Namespace·PSA 경계](../../design/nri-s1-admission-namespace-review.md)는
 지정 `local`의 두 S1 Namespace가 실제 GET에서 모두 부재임을 전후 cluster/node UID·boot 재검사와
 함께 확인했다. 후보의 hostPath는 Kubernetes Baseline/Restricted와 양립하지 않고 Namespace 후보에는
