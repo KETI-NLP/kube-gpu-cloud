@@ -17,10 +17,10 @@
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
-| P2-D1 설치/운영 프로세스 | disposable DB 실행까지 로컬 부분 완료(v0.117), 실제 host/DB 운영 미수용 | R2/A1/A2와 실제 DB/TLS | process별 격리·내구 install/rollback/recovery와 실제 service/journal/backup/restore 수용 |
+| P2-D1 설치/운영 프로세스 | disposable dump 복원·물리 WAL 재생까지 로컬 부분 완료(v0.118), 실제 host/DB 운영 미수용 | R2/A1/A2와 실제 DB/TLS | process별 격리·내구 install/rollback/recovery와 실제 service/journal/backup/restore 수용 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
-| P3-V2 upgrade/backup/restore | disposable DB 실행 로컬 완료(v0.117), 운영 독립 복원/활성화 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
+| P3-V2 upgrade/backup/restore | disposable dump·WAL 재생 로컬 검증(v0.118), 운영 독립 복원/활성화 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
 | P3-RC release candidate | 전체 로컬 회귀 4,053/4,053 통과, RC 미완료 | 모든 필수 gate | 배포 artifact·운영/복구 실제 수용·알려진 제한·최종 회귀 |
 
 작업량을 늘리는 방법은 한 줄씩 구현을 승인받는 대신 연결된 계약·코드·부정 시험·증거를 한 묶음으로 끝내는 것이다.
@@ -30,6 +30,11 @@ P1에 외부 설치 blocker가 있으면 O2의 로컬 부분과 P2의 독립 작
 2026-09-22 [전체 로컬 회귀](../../evidence/local-full-regression-2026-09-22.json)는 4개 비중복 파일 샤드에서
 4,053개를 모두 실행·통과한 자료다. 실제 동일 배포 사용자 여정, 독립 반환/fence, managed DB/host 복원,
 지원 범위 확정이 빠져 P3-V1/V2/RC 완료 판정을 바꾸지 않는다.
+
+2026-09-22 [로컬 물리 WAL 검증](../../evidence/pilot-local-wal-recovery-2026-09-22.json)은 자체 생성한
+새 `/tmp` PostgreSQL에서 base backup 이후 marker를 WAL로 재생하고 기존 DB·원장·Credit audit와
+대조한다. 실제 provider backup·off-host custody·운영 RPO/RTO 또는 현재 allocation/fence 수용은 아니다.
+다음 미완료 티켓은 P1-V1/V2 실제 source/serving 통합과 P2-D1/P3-V2의 대상이 식별된 격리 pilot 복원이다.
 
 ## 2. P1-O1 — 실제 관측/authority 선택
 

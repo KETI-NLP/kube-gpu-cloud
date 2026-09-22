@@ -1,0 +1,103 @@
+{
+  "version": "0.118",
+  "date": "2026-09-22",
+  "base_commit": "a11fe09",
+  "scope": "P2-D1/P3-V2 local generated-fixture physical base-backup and post-backup WAL replay; operational acceptance incomplete",
+  "implementation": {
+    "contract": "gpu-platform-local-disposable-wal-recovery/v1",
+    "schema_version": 57,
+    "source_and_candidate": "fresh private /tmp Unix-socket PostgreSQL; no supplied backup or DSN",
+    "physical_base_backup_executed": true,
+    "post_backup_marker_committed_and_wal_archived": true,
+    "candidate_wal_replay_and_restart_checked": true,
+    "base_only_candidate_snapshot_mismatch_rejected": true,
+    "existing_read_only_database_ledger_credit_balance_audit_reused": true,
+    "receipt_private_0600_new_file_only": true,
+    "operational_backup_provenance_validated": false,
+    "off_host_custody_validated": false,
+    "actual_rpo_validated": false,
+    "actual_rto_validated": false,
+    "current_authority_validated": false,
+    "normal_process_start_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "gpu_physical_return_validated": false,
+    "support_accepted": false,
+    "new_accounting_engine": false,
+    "accounting_mutations": 0,
+    "new_migrations": 0
+  },
+  "tests": {
+    "new_cases_collected": 2,
+    "related_run": {
+      "selected_cases": 36,
+      "passed": 36,
+      "failed": 0,
+      "elapsed_seconds": 156.23,
+      "selection": [
+        "tests/test_pilot_wal_recovery.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_pilot_backup_custody.py",
+        "tests/test_pilot_restore_drill_handoff.py",
+        "tests/test_isolated_restore_drill.py"
+      ],
+      "environment": "new /tmp PostgreSQL fixtures; physical pg_basebackup, archive and recovery.signal; no preserved database or managed provider"
+    },
+    "new_cases_final_rerun": {
+      "selected_cases": 2,
+      "passed": 2,
+      "failed": 0,
+      "elapsed_seconds": 12.74
+    },
+    "warnings": 2,
+    "total_collected_only": 4055,
+    "full_suite_executed_after_this_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 across four nonoverlapping local shards; does not include the two new cases"
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 647,
+    "mypy_source_files": 395,
+    "openapi_snapshot": "current",
+    "compileall_changed_python": "passed",
+    "design_requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "git_diff_check": "passed"
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3; none started or migrated",
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "baseline_sql_hashes_checked": "001..053, no mismatch",
+    "unchanged_sql": "001..057",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "temporary_postgres_left_running": 0
+  },
+  "environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "test_cluster_read_only_preflight": true,
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "historical_node_uids_matched": 3,
+    "node_ready_count": 3,
+    "workstation2_cordoned": true,
+    "workstation1_historical_ext4_io_issue_unresolved": true,
+    "postgres_image_cached_on_checked_nodes": false,
+    "postgres_operator_or_crd_present": false,
+    "longhorn_reclaim_policy": "Delete",
+    "approved_pilot_host_config_or_account_spec_present": false,
+    "managed_database_target_defined": false,
+    "cluster_mutations": 0,
+    "host_mutations": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0
+  },
+  "limits": [
+    "This script generates its own seed fixture; it does not restore or validate a provider backup, off-host archive, or populated user workload graph",
+    "The receipt is unsigned local evidence and the temporary DB is deleted after execution; local elapsed seconds are not an operational RTO",
+    "The current cluster preflight was read-only; creating a self-managed PostgreSQL operator/image/PVC there would be a new operational change and would not validate a managed DB provider",
+    "P1 independent allocation/fence/release, P2-D1 actual host and DB operations, P3-V2 actual restore/RPO/RTO, and P3-RC remain unaccepted"
+  ],
+  "next_development": "Identify the exact isolated pilot provider/host/storage target and reviewed change scope, then connect the existing custody/quarantine/audit chain to a real provider backup/WAL recovery without enabling normal processes",
+  "next_tests": "On that pilot, validate off-host custody and same-point snapshot, actual RPO/RTO, external artifact meaning, host credential/systemd/journald/worker recovery; separately complete P1 real source allocation/fence and CPU/GPU serving integration"
+}

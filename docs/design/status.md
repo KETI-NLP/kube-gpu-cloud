@@ -1,3 +1,27 @@
+# v0.118 현재 상태 — disposable DB의 post-backup WAL 재생
+
+2026-09-22 KST, 기반 `a11fe09`, branch main, schema057. [로컬 WAL 계약](pilot-local-wal-recovery.md) →
+[검증 JSON](../evidence/pilot-local-wal-recovery-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+새 `/tmp` DB fixture에서 실제 `pg_basebackup` 뒤 commit한 marker를 WAL로 archive/replay하고, 새 후보 DB의
+기존 read-only snapshot·원장·Credit/balance 대조를 통과해야 하는 로컬 CLI/0600 receipt를 추가했다.
+base backup만 복원하면 marker가 없고 상태 대조가 실패한다. WAL 재생 후보는 정지/재시작 뒤에도 동일하다.
+이번 관련 시험·전체 수집 수와 정적/보존 검사는 검증 JSON에 기록한다. 기존 전체 로컬 회귀 4,053/4,053은
+`a11fe09` 시점의 실행 결과이지 새 시험을 포함한 전체 실행 결과가 아니다.
+
+명시 test cluster의 읽기 전용 preflight에서 역사적 cluster/node UID와 현재 Ready 상태를 확인했다.
+`workstation2`는 cordoned, `workstation1`의 과거 ext4 I/O 오류는 미해결이며, node cache에 PostgreSQL image가
+없고 cluster PostgreSQL operator/CRD도 없다. 이 상태에서 새 image/operator/PVC를 만들어 자체 PostgreSQL을
+띄워도 managed DB 수용이 되지 않으므로 클러스터 변경은 하지 않았다. 이 시험은 개발 host 새 `/tmp` DB만
+사용했고 실제 backup 제공자·off-host·RPO/RTO·host 복구·현재 권한/fence를 입증하지 않는다. P1 실제
+allocation/release 및 P2-D1/P3-V2 운영 수용은 미완료다. 다음은 대상·영향이 확인된 격리 pilot의 실제
+provider backup/WAL/off-host/복원과 host credential/systemd/journald/worker 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.117 현재 상태 — disposable DB의 동일 dump 로컬 실행
 
 2026-09-22 KST, 기반 `ab70bcb`, branch main, schema057. [로컬 실행 계약](pilot-local-restore-execution.md) →

@@ -142,6 +142,13 @@ Unix-socket PostgreSQL에 적용하는 개발 도구다. 실행 전에 dump/temp
 임시 DB는 지워져 독립 운영 복원 증거가 되지 않는다. 현재 읽기 전용 확인은 역사적 test cluster와 node UID 일치에
 한정되고, 승인된 pilot host config/account spec·managed DB 대상은 없다.
 
+v0.118 `scripts/isolated_wal_recovery_drill.py`는 스스로 만든 새 `/tmp` PostgreSQL에서만 base backup 이후
+WAL을 재생한다. 공급자 backup이나 보존 DB 입력을 받지 않고, 새 `gpuwal-*` 임시 cluster는 성공/실패 후
+정지·제거한다. receipt의 local elapsed·WAL marker는 실제 RPO/RTO, off-host 보관 또는 정상 process 재시작
+권한이 아니다. 현재 test cluster preflight는 UID/Ready 일치만 확인했고 PostgreSQL image cache/operator가
+없었다. `workstation2`는 cordoned, `workstation1`의 과거 I/O 오류는 해결되지 않았다. 격리 pilot의 정확한
+provider/host/storage/권한 변경 범위를 특정하기 전에 image pull·operator·PVC를 암묵 설치하지 않는다.
+
 v0.100 systemd bundle은 운영자가 기록한 bundle SHA-256 없이 신뢰하거나 제거하지 않는다. unit/executable/config가
 drift하면 새 process를 시작하거나 `remove-service-bundle`로 흔적을 숨기지 말고 새 staging bundle을 검토한다.
 staging 제거는 daemon disable/stop이나 `/etc/systemd` 설치 제거가 아니며 DB, observation archive, 원장, Unknown

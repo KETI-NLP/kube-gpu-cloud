@@ -308,6 +308,23 @@ v0.117은 이전 인계 receipt가 관측하지 못한 실제 `pg_restore`를 **
   tests/test_restore_quarantine.py tests/test_restore_database_audit.py
 ```
 
+v0.118은 외부 backup을 받지 않는 개발 fixture 전용 물리 WAL drill이다. 새 `/tmp` source에서 실제 base backup을
+받은 후 marker를 commit/snapshot하고 WAL을 archive한다. 새 private DB에 이를 replay해 기존 read-only
+DB/ledger/Credit verifier로 대조한다. 출력은 새 0700 부모의 새 0600 파일만 허용한다. 새 host/operator/PVC나
+managed DB를 만들지 않으며, elapsed를 RTO로 해석하지 않는다.
+
+```bash
+.venv/bin/python scripts/isolated_wal_recovery_drill.py \
+  --output /tmp/OWNER_PRIVATE_DIR/local-wal.json
+.venv/bin/pytest -q tests/test_pilot_wal_recovery.py \
+  tests/test_restore_database_audit.py tests/test_pilot_backup_custody.py \
+  tests/test_pilot_restore_drill_handoff.py tests/test_isolated_restore_drill.py
+```
+
+시험은 base backup 단독 후보의 marker/상태 불일치 거절, WAL 후보의 정지/재기동 후 동일 상태, CLI receipt의
+운영 허용 flag 전부 false 및 기존 출력 거절을 포함한다. 실제 provider/WAL/off-host/동일 복구점 RPO/RTO 시험은
+별도 pilot 대상·영향 확인 후 진행한다.
+
 직접 회귀는 다음과 같다.
 
 ```bash
