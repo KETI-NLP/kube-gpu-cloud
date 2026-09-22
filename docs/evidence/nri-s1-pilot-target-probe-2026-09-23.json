@@ -1,0 +1,55 @@
+{
+  "revision": "v0.163-nri-s1-pilot-target-probe",
+  "date": "2026-09-23",
+  "base_commit": "ecd0ca1",
+  "scope": "Local exact GET-only identity probe for a separately pinned S1 pilot target; no live S1 install",
+  "code": "scripts/probe_nri_s1_pilot_target.py",
+  "tests": {
+    "new_test_file": "tests/test_probe_nri_s1_pilot_target.py",
+    "new_file_passed": 23,
+    "existing_target_file_passed": 23,
+    "related_actual_passed": 46,
+    "related_failed": 0,
+    "related_warning_kinds": 2,
+    "whole_suite_collected": 4434,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2576 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "current_h200": {
+    "node_get_permission": "403 Forbidden in v0.162",
+    "current_kubeconfig_mode": "0664",
+    "dedicated_namespace_and_nonshared_node_supplied": false,
+    "target_pin_file_supplied": false,
+    "live_probe_run": false
+  },
+  "descriptor_transport_local_check": {
+    "command": "kubectl config view --raw using inherited /proc/self/fd/N on existing KUBECONFIG",
+    "exit_code": 0,
+    "contexts_count": 1,
+    "credential_or_config_contents_printed": false,
+    "kubernetes_api_contacted": false
+  },
+  "mutations": {
+    "persistent_kubernetes_resources": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false,
+    "identity_snapshot_authorizes_install": false
+  },
+  "next": "Acquire a dedicated isolated pilot namespace/node and scoped token kubeconfig, managed DB and pullable registry digest, compare PSA/RBAC/host impact and rollback, then run this exact GET probe and S1 canary before source-to-central accounting acceptance"
+}

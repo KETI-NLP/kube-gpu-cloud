@@ -1,3 +1,25 @@
+# v0.163 현재 상태 — S1 새 pilot 대상 신원 확인 로컬 포트
+
+2026-09-23 KST, 기반 `ecd0ca1`, branch main, schema057.
+[신원 확인 계약·구현](nri-s1-pilot-target-probe.md) →
+[검증 JSON](../evidence/nri-s1-pilot-target-probe-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+과거 `local/workstation1` 후보를 H200으로 치환하지 않도록 별도 pilot target의
+context/endpoint/CA·cluster/namespace/node UID/boot를 전후 정확한 GET으로
+확인하는 로컬 포트를 구현했다. 경로·자격·신원/재시작 실패 시 중단하고
+설치 권한은 항상 false다. 관련 **46/46 통과**, 전체 **4,434건 수집만**;
+실제 H200 Node GET·설치·GPU/host/DB/회계 변경 0. 현재 계정은 Node GET
+403, kubeconfig 0664이며 전용 격리 대상도 없다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용. 다음은 관리자 범위의 전용 비공유 대상·좁은 권한,
+managed DB·registry/host 영향·rollback을 확정하고 이 포트를 live 실행한 뒤
+S1 canary→실제 독립 반환·정산을 수용한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.162 현재 상태 — H200 pilot 노드 가시성·GPU 요청 대조
 
 2026-09-23 KST, 기반 `d2a2623`, branch main, schema057.

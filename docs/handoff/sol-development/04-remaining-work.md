@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.163: [새 pilot 대상 신원 확인 포트](../../design/nri-s1-pilot-target-probe.md)를
+로컬 구현해 과거 `local/workstation1` pin을 H200에 재사용하지 않도록 했다.
+명시 owner-only target/kubeconfig와 endpoint·CA·cluster/namespace/node UID·
+boot를 정확한 GET 두 회차로 대조하고 실패 시 중단한다. 관련 46/46 통과,
+전체 4,434건은 수집만 했다. 현 H200 Node GET 403·공유 namespace·자격
+mode0664이므로 live probe/설치 0이다. 다음 필수 티켓은 전용 격리 node/namespace·
+scope 권한·managed DB/registry·host 영향/rollback을 확정한 뒤 이 포트 live
+조회, S1 canary와 실제 독립 source→중앙 usage/release·원장·Credit 수용이다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.162: [H200 pilot 노드 가시성 대조](../../design/h200-pilot-node-visibility.md)에서
 현재 namespace의 실행 Pod 16개 중 15개가 서로 다른 H200 노드에 각 GPU
 8개를 요청함을 확인했다. 선언적 요청이며 물리 점유·전체 여유량은 아니다.
