@@ -1,3 +1,26 @@
+# v0.154 현재 상태 — S1 보존 JSON 경계 포함 이미지 재빌드·재스캔
+
+2026-09-22 KST, 기반 `664251c`, branch main, schema057.
+[이미지·스캔 기록](nri-s1-retained-json-offline-image.md) →
+[검증 JSON](../evidence/nri-s1-retained-json-offline-image-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+v0.153 agent 소스가 포함된 무네트워크 로컬 amd64 이미지를 잠금 wheelhouse·pcre2
+패치로 재빌드했다. ID `sha256:b4ae06497f1426239dfc64493d0573df75866334dce1e67fc1d57e0813b87722`,
+`RepoDigests=[]`. Syft 최종 파일 해시 6,110개가 맞고 Grype 같은 고정 DB의
+275 match row/132 ID(Critical10/High63)는 v0.152 원문과 같다. 설치 agent
+세 소스 hash는 저장소와 일치한다. client 패키지는 이 S1 이미지에 포함되지 않는다.
+격리 이미지 파서 정상1/변조3 시험과 관련 회귀 115건 통과(경고2), 전체 4,394건은
+수집만 했다. 네 first-party license·취약점 판정/registry/대상·PSA/RBAC/host 영향은
+미해결이다. 기존 보존 DB·실제 cluster/host NRI·중앙 회계 변경 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 승인된 대상·공급망·host
+영향을 확정하고 실제 수용으로 진행한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.153 현재 상태 — S1 보존행·공용 source JSON 경계
 
 2026-09-22 KST, 기반 `883db8d`, branch main, schema057.

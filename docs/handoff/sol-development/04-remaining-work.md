@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.154: [S1 보존 JSON 경계 포함 이미지·재스캔](../../design/nri-s1-retained-json-offline-image.md)은
+잠금 wheelhouse·pcre2 패치의 무네트워크 amd64 로컬 이미지를 만들고 설치 agent
+세 소스와 Syft 파일 해시 6,110개를 대조했다. 같은 Grype DB의 275 match row/132 ID
+(Critical10/High63)는 이전과 같으며 `RepoDigests=[]`다. 관련 115시험 통과,
+전체 4,394건은 수집만 했다. first-party license·취약점 수용·registry/target·
+PSA/RBAC/host 영향과 독립 allocation/fence·GPU 반환·중앙 정산은 남았다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 허용 범위가 지정된
+pilot 대상에서 공급망·권한·host 영향을 대조한 뒤 별도 S1 canary와 O3/V1/V2를 수용한다.
+
 2026-09-22 v0.153: [S1 보존행·source client JSON 경계](../../design/nri-s1-retained-source-json-boundary.md)는
 SQLite batch/ACK/archive witness 재시작과 공용 source HTTP 응답에서 중복·비유한·
 초과 입력을 거부한다. 합성 POST 반영 후 깨진 응답은 ACK하지 않고 재시작 receipt
