@@ -24,6 +24,7 @@ from gpu_platform_agent.observation_outbox import (
     HTTP_JSON_LIMIT,
     ObservationOutbox,
     decode_observation_response,
+    read_private_token,
     read_registration,
 )
 from gpu_platform_agent.observation_outbox import (
@@ -151,6 +152,112 @@ def test_cli_registration_requires_owner_private_single_regular_file(tmp_path, m
     alias.unlink()
     assert read_registration(source) == reg
     assert not target.exists()
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [b"", b" \n", b"first\nsecond", b"first\tsecond", b"first\x00second", b"\xff", b"x" * 16385],
+)
+def test_cli_bad_token_contents_fail_before_outbox_creation(tmp_path, monkeypatch, raw):
+    _, reg = registration()
+    source = tmp_path / "registration.json"
+    source.write_bytes(canonical(reg))
+    source.chmod(0o600)
+    token_file = tmp_path / "token"
+    token_file.write_bytes(raw)
+    token_file.chmod(0o600)
+    target = tmp_path / "outbox"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "observation-outbox",
+            "flush",
+            "--directory",
+            str(target),
+            "--registration",
+            str(source),
+            "--url",
+            "http://127.0.0.1:8765",
+            "--token-file",
+            str(token_file),
+        ],
+    )
+    with pytest.raises(ValueError, match="PrivateCredentialRequired"):
+        outbox_main()
+    assert not target.exists()
+
+
+def test_cli_token_requires_owner_private_single_regular_file(tmp_path, monkeypatch):
+    _, reg = registration()
+    source = tmp_path / "registration.json"
+    source.write_bytes(canonical(reg))
+    source.chmod(0o600)
+    target = tmp_path / "outbox"
+    token_file = tmp_path / "token"
+    token_file.write_text("scoped-test-token\n")
+    token_file.chmod(0o600)
+    assert read_private_token(token_file) == "scoped-test-token"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "observation-outbox",
+            "flush",
+            "--directory",
+            str(target),
+            "--registration",
+            str(source),
+            "--url",
+            "http://127.0.0.1:8765",
+            "--token-file",
+            str(token_file),
+        ],
+    )
+    alias = tmp_path / "alias"
+    token_file.chmod(0o640)
+    with pytest.raises(ValueError, match="PrivateCredentialRequired"):
+        outbox_main()
+    token_file.chmod(0o600)
+    alias.symlink_to(token_file)
+    monkeypatch.setattr(sys, "argv", [*sys.argv[:-1], str(alias)])
+    with pytest.raises(ValueError, match="PrivateCredentialRequired"):
+        outbox_main()
+    alias.unlink()
+    os.link(token_file, alias)
+    with pytest.raises(ValueError, match="PrivateCredentialRequired"):
+        outbox_main()
+    alias.unlink()
+    alias.mkdir()
+    with pytest.raises(ValueError, match="PrivateCredentialRequired"):
+        outbox_main()
+    alias.rmdir()
+    os.mkfifo(alias, 0o600)
+    with pytest.raises(ValueError, match="PrivateCredentialRequired"):
+        outbox_main()
+    alias.unlink()
+    assert not target.exists()
+
+
+def test_private_token_path_swap_after_open_cannot_change_read_value(tmp_path, monkeypatch):
+    token_file = tmp_path / "token"
+    token_file.write_text("original-token")
+    token_file.chmod(0o600)
+    replacement = tmp_path / "replacement"
+    replacement.write_text("other-token")
+    replacement.chmod(0o600)
+    opened = os.open
+
+    def swap_after_open(path, flags):
+        descriptor = opened(path, flags)
+        if path == token_file:
+            token_file.rename(tmp_path / "opened-token")
+            token_file.symlink_to(replacement)
+        return descriptor
+
+    monkeypatch.setattr(os, "open", swap_after_open)
+    assert read_private_token(token_file) == "original-token"
+    assert token_file.is_symlink()
 
 
 @pytest.mark.parametrize(

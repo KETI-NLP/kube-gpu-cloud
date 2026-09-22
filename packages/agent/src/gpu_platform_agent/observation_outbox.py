@@ -15,6 +15,7 @@ from gpu_platform_agent.strict_json import decode_json, decode_retained_json
 
 HTTP_JSON_LIMIT = 131072
 REGISTRATION_JSON_LIMIT = 32768
+TOKEN_FILE_LIMIT = 16384
 
 SCHEMA = """
           CREATE TABLE IF NOT EXISTS scope(body TEXT PRIMARY KEY);
@@ -71,6 +72,37 @@ def read_registration(path):
         value = decode_json(raw, "source registration")
         registration(value)
         return value
+    finally:
+        os.close(descriptor)
+
+
+def read_private_token(path):
+    """Read one bounded owner-private bearer token without a path re-open race."""
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK)
+    except OSError:
+        raise ValueError("PrivateCredentialRequired") from None
+    try:
+        info = os.fstat(descriptor)
+        check(
+            stat.S_ISREG(info.st_mode)
+            and info.st_uid == os.geteuid()
+            and info.st_nlink == 1
+            and info.st_mode & 0o077 == 0
+            and 0 < info.st_size <= TOKEN_FILE_LIMIT,
+            "PrivateCredentialRequired",
+        )
+        raw = os.read(descriptor, TOKEN_FILE_LIMIT + 1)
+        check(len(raw) == info.st_size and not os.read(descriptor, 1), "PrivateCredentialRequired")
+        try:
+            token = raw.decode("ascii").strip()
+        except UnicodeDecodeError:
+            raise ValueError("PrivateCredentialRequired") from None
+        check(
+            bool(token) and all(0x21 <= ord(character) <= 0x7E for character in token),
+            "PrivateCredentialRequired",
+        )
+        return token
     finally:
         os.close(descriptor)
 
@@ -342,36 +374,34 @@ def main():
     p.add_argument("--verify-archives", action="store_true")
     p.add_argument("--token-file", type=Path)
     a = p.parse_args()
-    box = ObservationOutbox(a.directory, read_registration(a.registration))
+    registered = read_registration(a.registration)
+    token = None
+    if a.action == "flush":
+        check(a.token_file is not None, "PrivateCredentialRequired")
+        token = read_private_token(a.token_file)
+        url = urlparse(a.url or "")
+        check(
+            url.scheme == "https"
+            or url.scheme == "http"
+            and url.hostname in {"localhost", "127.0.0.1", "::1"},
+            "TLSRequired",
+        )
+        check(
+            not url.username
+            and not url.password
+            and not url.query
+            and not url.fragment
+            and url.path in {"", "/"},
+            "FixedOriginRequired",
+        )
+    box = ObservationOutbox(a.directory, registered)
     try:
         if a.action == "status":
             result = box.status()
         else:
-            check(
-                a.token_file is not None
-                and not a.token_file.is_symlink()
-                and a.token_file.stat().st_mode & 0o077 == 0,
-                "PrivateCredentialRequired",
-            )
-            url = urlparse(a.url or "")
-            check(
-                url.scheme == "https"
-                or url.scheme == "http"
-                and url.hostname in {"localhost", "127.0.0.1", "::1"},
-                "TLSRequired",
-            )
-            check(
-                not url.username
-                and not url.password
-                and not url.query
-                and not url.fragment
-                and url.path in {"", "/"},
-                "FixedOriginRequired",
-            )
             from gpu_platform_agent.kubernetes_http import NoRedirect
 
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
-            token = a.token_file.read_text().strip()
 
             class Remote:
                 def request(self, path, body=None):

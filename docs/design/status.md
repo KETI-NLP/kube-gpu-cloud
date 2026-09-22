@@ -1,3 +1,28 @@
+# v0.159 현재 상태 — S1 outbox 전송 자격 파일 경계
+
+2026-09-22 KST, 기반 `4b02e1c`, branch main, schema057.
+[계약·구현](nri-s1-outbox-token-boundary.md) →
+[검증 JSON](../evidence/nri-s1-outbox-token-boundary-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+S1 outbox `flush --token-file`을 단일 descriptor의 owner-private·single regular·
+16KiB 제한·ASCII/control 검증으로 고정하고 경로 교체·링크/FIFO·내용 오류를
+outbox 생성/원격 전송 전에 거부한다. 관련 7개 파일 **169/169 통과**(경고2),
+전체 **4,411건은 수집만** 했다. v0.158 전수 4,402/4,402는 변경 전 결과다.
+새 소스 포함 무네트워크 로컬 이미지 `sha256:a3c7dec942a7c7030aa6953a5d18485ee56c03a70db76360fa22fc04c555eb1f`의
+설치 해시·Syft 파일 6,110개·Grype 275행/132 ID를 재검증했다. scanner 관련
+66/66도 통과했다. `RepoDigests=[]`이며 license/CVE 판정과 pilot 대상·권한·host
+영향은 미해결이다.
+보존35DB·실제 cluster/host/managed DB/GPU·중앙 회계 변경 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다. 다음은 범위가
+명시된 pilot 대상의 공급망·권한·host 영향/실제 독립 source→
+중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.158 현재 상태 — 최신 소스 4,402건 로컬 전수 회귀
 
 2026-09-22 KST, 기반 `51b5ed8`, branch main, schema057.

@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.159: [S1 outbox 전송 자격 파일 경계](../../design/nri-s1-outbox-token-boundary.md)는
+`flush --token-file`을 owner-private 단일 descriptor/16KiB/ASCII 검증으로
+outbox 생성·중앙 전송 전에 고정했다. 경로 교체·링크/FIFO·비정상 내용 음성
+시험과 관련 169건 통과, 전체 4,411건은 수집만 했다. v0.158 전수 통과는
+변경 전 결과다. 새 outbox 소스 포함 무네트워크 로컬 이미지의 설치 해시·
+Syft 최종 파일 6,110개·Grype 275행/132 ID와 scanner 관련 66건을 확인했다.
+`RepoDigests=[]`이며 CVE/license 판정은 아니다. 다음은 범위가 명시된 pilot host/managed DB/
+registry의 공급망·PSA/RBAC·host 영향, 실제 source allocation/fence→중앙
+usage/release·원장·Credit 수용이다. S1 `NotReadyForApproval`, P1-O3/V1/V2·
+P2·P3 미수용을 유지한다.
+
 2026-09-22 v0.158: [최신 소스 로컬 전수 회귀](../../design/local-full-regression-v0158.md)는
 214개 파일·4,402건을 비중복 4묶음으로 재실행해 **4,402/4,402 통과**,
 실패·오류·건너뜀 0을 확인했다. 새 `/tmp` PostgreSQL fixture만 사용했고
