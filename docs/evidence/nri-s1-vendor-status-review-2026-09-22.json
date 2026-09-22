@@ -1,0 +1,56 @@
+{
+  "version": "0.141",
+  "date": "2026-09-22",
+  "base_commit": "c78e52a",
+  "scope": "Per-CVE Debian Bookworm/CPython vendor-status transcription and SBOM source-package cross-check; no vulnerability waiver or install authority",
+  "vendor_snapshot": {
+    "path": "docs/evidence/nri-s1-vendor-status-snapshot-2026-09-22.json",
+    "sha256": "4f2515325f1549ae4dfe1ed8ca03d205c052f47b1a17296c85032f01bf65b619",
+    "observed_at_utc": "2026-09-22T08:15:38Z",
+    "debian_bookworm_ids": 33,
+    "cpython_advisory_ids": 1,
+    "vendor_status_ids": {
+      "affected in CPython advisory": 1,
+      "vulnerable": 17,
+      "vulnerable (no DSA)": 7,
+      "vulnerable (no DSA, postponed)": 9
+    },
+    "source_version_conflict_ids": ["CVE-2026-13221", "CVE-2026-19499", "CVE-2026-85091"],
+    "all_review_states": "pending",
+    "vulnerability_acceptance": false,
+    "install_authorized": false
+  },
+  "private_source_rechecked": {
+    "sbom_sha256": "708449deccf0a2694431e96d394f96c3595fe45e245ced0095d0a0d419992637",
+    "grype_report_sha256": "e30f5aef2f701f4db73b0c6ba2f24ac06a7e9105827693181d3343d9a00de817",
+    "grype_db_sha256": "0cec2b963a4c348c5a3bb7cc0b5181113b25d85cdb79eb29f1fe4c9f4cec41f2",
+    "grype_db_bytes_verified": 2245820416,
+    "critical_high_ids_matched": 34,
+    "source_package_metadata_checked": true
+  },
+  "runtime_surface_observation": {
+    "s1_entrypoint": "gpu-platform-nri-canary",
+    "sqlite_outbox_import": "packages/agent/src/gpu_platform_agent/observation_outbox.py",
+    "tls_identity_import": "packages/agent/src/gpu_platform_agent/kubernetes_http.py",
+    "vulnerable_function_reachability_proven": false,
+    "other_package_non_exposure_proven": false
+  },
+  "first_party_license": {
+    "missing_sbom_metadata_count": 4,
+    "missing_pyproject_license_field_count": 4,
+    "top_level_product_license_found": false,
+    "owner_or_legal_decision_made": false
+  },
+  "verification": {
+    "new_synthetic_cases": 12,
+    "related_regression_passed": 287,
+    "related_regression_warnings": 2,
+    "total_collected_only": 4297,
+    "full_suite_executed_after_change": false,
+    "first_cli_attempt": "Rejected consistent duplicate Simple Launcher SBOM binary components; source map adjusted to allow identical source only, final private-source command passed"
+  },
+  "actual_cluster_host_or_db_mutations": 0,
+  "s1_state": "NotReadyForApproval",
+  "p1_o3_v1_v2_accepted": false,
+  "next": "Resolve three source-version conflicts, assess runtime prerequisites and same-release remediations for all 34 IDs, obtain product license decision, then current registry/target/PSA/RBAC/host scope approval"
+}

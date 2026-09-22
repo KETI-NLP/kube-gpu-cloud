@@ -1,3 +1,27 @@
+# v0.141 현재 상태 — S1 34개 취약점의 공급자 상태·소스 패키지 교차검토
+
+2026-09-22 KST, 기반 `c78e52a`, branch main, schema057. [공급자 상태 검토](nri-s1-vendor-status-review.md) →
+[검증 JSON](../evidence/nri-s1-vendor-status-review-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+고정 private SBOM·Grype report·DB를 다시 해시 검사하고 34개 Critical/High ID 전부를
+2026-09-22 Debian Bookworm 추적기 33건/CPython 공지 1건과 Syft 소스 패키지 metadata에
+대조했다. 공급자 상태는 vulnerable 17, vulnerable(no DSA) 7, vulnerable(no DSA, postponed) 9,
+CPython affected 1이다. `CVE-2026-13221`, `19499`, `85091`은 추적기 취약 판정과 설명의
+영향 버전 범위가 충돌해 **미해결**로 고정했다. S1 entrypoint는 SQLite outbox와 TLS를 사용하므로
+패키지 설치 여부만으로 비노출을 가정하지 않는다. 네 first-party wheel의 license 선언/제품
+정책은 아직 없다. 모든 CVE는 `pending`, 위험 수용·설치 승인은 false다.
+
+관련 로컬 S1 회귀 287건 통과(경고 2), 전체 4,297건은 수집만 했다. 실제 cluster/host NRI·
+기존 DB·중앙 회계 변경은 0이며 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+다음은 충돌 3건의 공급자/코드 범위 확인과 나머지 항목의 위험 함수·입력 경로·같은 배포판
+수정/완화 근거, 제품 라이선스 정책 결정이다. 이후 승인 범위의 registry/target pull digest,
+PSA/RBAC·host 영향 검증을 진행한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.140 현재 상태 — S1 고정 취약점 심사 대기열·라이선스 메타데이터 확인
 
 2026-09-22 KST, 기반 `f778a36`, branch main, schema057. [심사 대기열](nri-s1-vulnerability-review-queue.md) →

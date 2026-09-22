@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.141: [S1 공급자 상태·소스 패키지 검토](../../design/nri-s1-vendor-status-review.md)는
+고정 원시 자료의 34개 Critical/High ID를 Debian Bookworm 33건·CPython 1건의 공식 상태와
+Syft source package metadata에 대조했다. 3개 ID의 추적기 상태/영향 버전 설명 충돌을 미해결로
+분리했고 S1 SQLite outbox·TLS 사용 경로를 확인했다. 34개 모두 위험 수용·배포 승인 전이며 네
+first-party wheel의 license 정책도 미정이다. 다음은 버전 충돌/실행 경로/같은 배포판 수정·완화
+증거와 라이선스 소유자 결정, 그 뒤 승인된 registry/target·PSA/RBAC·host 영향 검증이다.
+
 2026-09-22 v0.140: [S1 취약점 심사 대기열](../../design/nri-s1-vulnerability-review-queue.md)은
 고정 private SBOM·Grype report·DB의 해시/owner-only·source identity를 다시 대조해 Critical/High
 73행·34 ID를 전부 `pending`으로 정렬했다. Debian exact 72행/Python CPE 1행을 분리하고 네
