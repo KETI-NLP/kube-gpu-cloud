@@ -232,6 +232,31 @@ gpu-platform-deploy verify-journal-acceptance-bundle \
 전체 cursor/drop/rate/rotation 창, 격리된 실제 ENOSPC fault에서 service와 원장 무변경을 직접 수집하는 후속 contract가
 필요하다. journal 실패를 GPU 반환이나 reservation/Credit/slot/Unknown 해제 근거로 쓰지 않는다.
 
+v0.115 backup custody는 운영자가 준비한 0600 spec, read-only DB snapshot, 기존 exact backup manifest의 dump·외부
+artifact 원문을 검사해 새 owner-private bundle을 만든다. 명령은 backup/WAL 실행, off-host 복제, 실제 RPO/RTO 측정이나
+복원 승인을 하지 않는다. 사전에 [책임·목표 계약](../../design/pilot-backup-custody.md)을 읽고 다섯 책임 주체와 목표 값을
+운영 환경별로 확정한다. 입력에는 실제 비밀 bytes가 아니라 절대 경로와 SHA/크기만 둔다.
+
+```bash
+gpu-platform-deploy backup-custody-plan --spec /absolute/private/path/custody.json
+gpu-platform-deploy backup-custody-bundle --spec /absolute/private/path/custody.json \
+  --output /new/private/backup-custody
+gpu-platform-deploy verify-backup-custody-bundle \
+  --directory /new/private/backup-custody --bundle-sha256 RECORDED_SHA256
+gpu-platform-deploy restore-quarantine-plan \
+  --backup /new/private/backup-custody/backup-manifest.json \
+  --current /absolute/private/path/current.json
+```
+
+`restore-quarantine-plan`도 격리 계획일 뿐 process/credential/dispatch 허가가 아니다. 생성 중 중단되어 불완전한
+output directory가 남으면 verifier가 거부한다. 기존 경로를 자동 삭제하거나 덮어쓰지 말고 조사 후 새 경로를 쓴다.
+시험은 새 `/tmp` PostgreSQL에서만 `pg_dump`/`pg_restore`하고 기존35DB에는 접촉하지 않는다.
+
+```bash
+.venv/bin/pytest -q tests/test_pilot_backup_custody.py \
+  tests/test_restore_quarantine.py tests/test_restore_database_audit.py
+```
+
 직접 회귀는 다음과 같다.
 
 ```bash

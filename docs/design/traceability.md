@@ -1,5 +1,15 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.115: **[pilot backup custody](pilot-backup-custody.md)이 명시 provider·operator 책임/RPO·RTO 정책과 기존
+schema057 backup manifest·restore-quarantine/DB audit 경로를 연결한다. 운영 backup/복원 수용은 아니다.**
+
+| v0.115 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| 책임·목표 | `deployment_backup._compile` | 다섯 책임, RPO/RTO/주기/보존 명시, 주기·declared lag 경계 거부 |
+| 기존 복원 재사용 | `restore_database_audit._validate_snapshot`, `restore_quarantine._normalize_backup` | exact schema/ledger/Credit, dump·artifact6·anchor8 SHA, 기존 quarantine 직접 인계 |
+| private 불변 인계 | `backup_custody_bundle`, `verify_backup_custody_bundle` | 0600 source·O_EXCL/fsync, source/bundle tamper·동시 writer·재검증 |
+| 의미 제한 | 모든 실제 RPO/RTO/off-host/dump-match/활성화 flag false | 새 `/tmp` DB 동일 dump restore fixture와 합성 archive를 운영 권한으로 승격하지 않음 |
+
 v0.114: **[pilot journal 운영 계약](pilot-journal-operations.md)이 current service/API health와 namespace 정책,
 bounded redaction scan·합성 ENOSPC 무변경 증거를 불변 bundle로 결합한다. 실제 journald 수용은 아니다.**
 

@@ -660,6 +660,14 @@ def main():
     verify_journal_parser = subparsers.add_parser("verify-journal-acceptance-bundle")
     verify_journal_parser.add_argument("--directory", type=Path, required=True)
     verify_journal_parser.add_argument("--bundle-sha256", required=True)
+    for name in ("backup-custody-plan", "backup-custody-bundle"):
+        backup_parser = subparsers.add_parser(name)
+        backup_parser.add_argument("--spec", type=Path, required=True)
+        if name == "backup-custody-bundle":
+            backup_parser.add_argument("--output", type=Path, required=True)
+    verify_backup_parser = subparsers.add_parser("verify-backup-custody-bundle")
+    verify_backup_parser.add_argument("--directory", type=Path, required=True)
+    verify_backup_parser.add_argument("--bundle-sha256", required=True)
     args = parser.parse_args()
     try:
         if args.command == "manifest":
@@ -1062,6 +1070,23 @@ def main():
                     result = journal_acceptance_plan(*values)
                 else:
                     result = journal_acceptance_bundle(*values, args.output)
+        elif args.command in {
+            "backup-custody-plan",
+            "backup-custody-bundle",
+            "verify-backup-custody-bundle",
+        }:
+            from gpu_platform.entrypoints.deployment_backup import (
+                backup_custody_bundle,
+                backup_custody_plan,
+                verify_backup_custody_bundle,
+            )
+
+            if args.command == "backup-custody-plan":
+                result = backup_custody_plan(args.spec)
+            elif args.command == "backup-custody-bundle":
+                result = backup_custody_bundle(args.spec, args.output)
+            else:
+                result = verify_backup_custody_bundle(args.directory, args.bundle_sha256)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

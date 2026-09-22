@@ -46,8 +46,8 @@ host socket/노드 daemon/runtime 설정·임의 GPU 수/시간·기존 데이�
 새 영향은 exact plan/manifest·수량·권한·대상·기한·정리 방법으로 구체화한 뒤 기존 승인과 대조한다.
 자동 승인 검토가 거절하면 우회하지 않고 거절된 행동/이유를 알리고, 독립적인 로컬 개발은 계속한다.
 
-현재 사용자 요청은 **Sol 개발을 위한 상세 문서 작성**이다. 이 문서 자체가 새 cluster 설치/실행 승인은 아니다.
-다음 세션은 그때의 사용자 요청과 기존 승인 이력을 함께 적용한다.
+최신 사용자 요청은 제품 개발 지속이다. 이 문서 자체나 로컬 backup custody 계약이 새 cluster/host 설치·실행
+승인은 아니다. 다음 세션은 그때의 사용자 요청과 기존 승인 이력을 함께 적용한다.
 
 ## 4. 보존해야 할 로컬 자료
 
@@ -126,7 +126,11 @@ pilot process 복구에서는 먼저 새 release/config hash와 DB schema057 exa
 migration이나 local seed를 실행하게 만들지 않는다. 호환되지 않는 schema downgrade를 시도하지 말고 새 process를
 정지한 뒤 schema057과 호환되는 검토된 release로 되돌린다. service/config 제거는 DB·관측 archive·원장·Unknown
 hold·사용자 PVC/모델 삭제나 반환 승인이 아니다. 현재 test TLS terminator 절차를 운영 managed DB 복구 절차로
-재사용하지 않는다.
+재사용하지 않는다. v0.115의 custody bundle은 지정 dump·외부 artifact의 hash와 operator가 선언한 목표만 묶는다.
+운영 managed DB provider, backup/WAL·off-host 보관, key custodian, 실제 recovery point/복원 소요시간은 수용하지
+않았다. 복원할 때는 새 격리 DB에 동일 dump를 복원해 `verify-restored-database`와 기존 restore-quarantine/current
+authority 경로를 별도로 실행하고, worker·credential·dispatch는 잠근 상태로 둔다. 그 전에는 Unknown/Credit/slot
+해제, GPU 반환/fence 또는 정상 process 재시작을 추정하지 않는다.
 
 v0.100 systemd bundle은 운영자가 기록한 bundle SHA-256 없이 신뢰하거나 제거하지 않는다. unit/executable/config가
 drift하면 새 process를 시작하거나 `remove-service-bundle`로 흔적을 숨기지 말고 새 staging bundle을 검토한다.

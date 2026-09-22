@@ -17,7 +17,7 @@
 | P2-R2 실행 범위 provisioning | 로컬 완료(v0.96), live 권한 미수용 | R1 및 current scope 계약 | schema056 plan/apply/reconcile/delete·내구 UID·응답 유실/부분 실패 복구 |
 | P2-A1 초기 구성·사용자 등록 | 로컬 완료(v0.97) | 현재 identity·quota·Credit | schema057 DB-owner offline 원자 bootstrap·receipt/audit·replay/rollback |
 | P2-A2 CLI 인증 수명 | 로컬 완료(v0.98), 실제 IdP 미수용 | OIDC core·provider 독립 port | helper-owned refresh·원자 access-token cache·logout·loopback CLI |
-| P2-D1 설치/운영 프로세스 | account/credential bundle 부분 완료(v0.102) | R2/A1/A2와 실제 DB/TLS | process별 account/credential artifact·내구 install/rollback/recovery; live service/backup은 후속 |
+| P2-D1 설치/운영 프로세스 | 로컬 custody까지 부분 완료(v0.115), 실제 host/DB 운영 미수용 | R2/A1/A2와 실제 DB/TLS | process별 격리·내구 install/rollback/recovery와 실제 service/journal/backup/restore 수용 |
 | P3-D0 지원 규모/시간 결정 | compiler 부분 완료(v0.103), 실제 입력 미확정 | P1 성능/시간 자료 | 첫 배포판의 구체 지원 범위와 시험 예산 확정 |
 | P3-V1 통합/장애/부하 | 미수용 | P2/D0 | 같은 배포에서 사용자 전체 여정·부하/기한/장애 |
 | P3-V2 upgrade/backup/restore | 외부 artifact staging receipt 로컬 완료(v0.110), 운영 독립 복원/활성화 미수용 | D1·상태/외부 epoch 계약 | 과거 실행/자격 부활 없는 복원·원장 대조 |
@@ -376,6 +376,13 @@ export redaction scan과 ENOSPC 무변경 증거 bundle을 구현했다. credent
 cursor 누락·충돌, service restart나 회계·Unknown·GPU 반환 claim을 거부한다. 단, 이번 evidence는 synthetic만 허용하고
 `real_host_journal_validated=false`다. 실제 host의 effective config·전체 log window·drop/rotation·실제 disk full 수용과
 credential 격리/worker restart/rollback, managed DB/archive backup 책임이 남아 있어 P2-D1 전체 완료는 아니다.
+
+**v0.115 D1 backup custody 결과:** [pilot backup custody 계약](../../design/pilot-backup-custody.md)은 명시 managed DB
+provider/backup·artifact/key·restore 책임, RPO/RTO·주기·보존 spec을 기존 read-only schema057 DB snapshot과
+v0.104 backup manifest에 연결한다. dump·artifact6·anchor8을 hash하고 private 불변 bundle을 만들어 기존
+restore-quarantine에 직접 전달한다. 새 `/tmp` PostgreSQL fixture의 동일 dump를 별도 DB로 복원해 기존 snapshot
+verifier와 대조했지만 실제 RPO/RTO·off-host custody·운영 DB/외부 artifact 의미는 모두 미수용이다. P2-D1 실제
+service/journal·credential/worker 복구·운영 backup/restore 인계와 P3-V2 current authority 검증은 남는다.
 
 ## 10. P3-D0/V1/V2/RC — 종료 가능한 배포 수용
 

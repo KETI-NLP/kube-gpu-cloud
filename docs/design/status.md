@@ -1,3 +1,33 @@
+# v0.115 현재 상태 — backup 책임·RPO/RTO 격리 인계
+
+2026-09-22 KST, 기반 `d964b2c`, branch main, schema057. [backup custody 계약](pilot-backup-custody.md) →
+[검증 JSON](../evidence/pilot-backup-custody-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**P2-D1의 managed DB·외부 artifact 백업 인계 공백을 기존 restore 계약에 연결했다.** operator가 명시한 provider/
+backup/artifact/key/restore 책임과 RPO/RTO·주기·보존 값을 strict spec으로 받고, 선언된 recovery point와 완료 시각의
+간격만 계산한다. 기존 read-only DB snapshot의 schema057·ledger/Credit/balance 무결성을 검사하고 v0.104의 DB dump/
+외부 artifact6·anchor8 manifest 원문·SHA를 재사용한다. 0600 source와 owner-private O_EXCL/fsync bundle을 검증하고,
+그 `backup-manifest.json`을 기존 restore-quarantine에 직접 전달한다.
+
+새 `/tmp` PostgreSQL의 실제 custom dump를 **동일 파일로** 새 DB에 pg_restore한 뒤 기존 snapshot verifier로
+대조했다. 이 fixture는 local seed만 있는 제품 DB와 합성 외부 artifact여서 운영 backup이나 populated workload graph
+수용은 아니다.
+신규 13개를 포함한 직접 복원 시험은 **37/37**, 확대 관련 시험은 **177/177** 통과했다. 전체 **4,038개는 수집만**
+했고 실행 성공으로 세지 않는다. 정적/패키지/보존 검사와 시험 경계는 검증 JSON에 남겼다.
+선언된 목표 산술과 실제 달성은 분리되어 `actual_rpo_validated=false`, `actual_rto_validated=false`,
+`off_host_custody_validated=false`, `database_dump_matches_snapshot=false`다. process/credential/dispatch·Unknown 해제와
+GPU 물리 반환/fence 권한도 계속 닫혀 있다. 관련 시험의 실제 수치와 보존 검사는 검증 JSON을 따른다.
+
+**P2-D1 완료는 아니다.** 승인된 pilot 환경에서 managed DB 공급자·backup/WAL·off-host 보관 및 실제 RPO/RTO,
+외부 archive/journal/key 복원 책임, process credential 격리·worker restart·실제 journald/systemd rollback을 수용해야
+한다. 다음 독립 티켓은 이 custody bundle과 기존 restore-quarantine/DB audit를 승인된 격리 운영 복원 절차에 결합하고,
+P3-V2의 current authority/두 단계 승인 전에는 활성화하지 않는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.114 현재 상태 — journal 정책·redaction/disk-full 증거 경계
 
 2026-09-22 KST, 기반 `9c31ced`, branch main, schema057. [journal 운영 계약](pilot-journal-operations.md) →
