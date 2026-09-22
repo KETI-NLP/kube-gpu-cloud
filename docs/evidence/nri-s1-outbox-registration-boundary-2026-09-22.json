@@ -1,0 +1,62 @@
+{
+  "revision": "v0.156-s1-outbox-registration-boundary",
+  "date": "2026-09-22",
+  "base_commit": "12a1398",
+  "schema": "057-unchanged",
+  "scope": "S1 observation outbox CLI registration file/JSON input before local outbox creation or remote head/ACK; no allocation authority",
+  "implementation": {
+    "file": "packages/agent/src/gpu_platform_agent/observation_outbox.py",
+    "source_sha256": "91afe90334459c04bfe50fd4e53b03479cf20d415b4400197ed5b66517c349e0",
+    "maximum_registration_bytes": 32768,
+    "requires_current_uid_owner": true,
+    "requires_single_regular_owner_only_file": true,
+    "no_final_symlink_follow": true,
+    "nonblocking_file_open": true,
+    "strict_utf8_unique_keys_finite_numbers": true,
+    "existing_registration_contract_checked": true,
+    "outbox_created_on_invalid_registration": false,
+    "central_usage_release_ledger_credit_changed": false
+  },
+  "negative_cases": [
+    "duplicate top-level and nested fields",
+    "NaN and overflowing JSON float",
+    "invalid UTF-8 or incomplete JSON",
+    "oversized file",
+    "group-readable file",
+    "symlink and hardlink",
+    "directory and FIFO"
+  ],
+  "tests": {
+    "outbox_and_archive_initial": {"collected": 61, "passed": 61, "warnings": 2, "elapsed_seconds": 79.19},
+    "s1_canary_review_image_ingest_archive": {"collected": 99, "passed": 99, "warnings": 2, "elapsed_seconds": 109.04},
+    "outbox_and_archive_final": {"collected": 61, "passed": 61, "warnings": 2, "elapsed_seconds": 75.07},
+    "related_unique_passed": 160,
+    "full_suite_collected": 4402,
+    "full_suite_executed_this_revision": false,
+    "new_tmp_postgresql_fixtures_only": true
+  },
+  "previous_local_image": {
+    "image_id_recorded_v0154": "sha256:b4ae06497f1426239dfc64493d0573df75866334dce1e67fc1d57e0813b87722",
+    "image_outbox_source_sha256_recorded_v0154": "a221e35bf575dae1351c0988e8e213ebed6abacf766d343a0a45cd70480dafc6",
+    "current_source_in_that_image": false,
+    "current_source_image_rebuilt_or_rescanned": false,
+    "registry_digest_verified": false
+  },
+  "environment": {
+    "available_kubeconfig_context": "5a068f30-1b7c-11f1-9ccf-246e96592200@mlx-kpb4r/p-keti-airc-h200-128",
+    "required_historical_s1_context_local_available": false,
+    "actual_cluster_api_contacts": 0,
+    "host_nri_socket_or_systemd_changes": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false,
+    "synthetic_evidence_grants_allocation_or_fence_authority": false
+  },
+  "next": "Rebuild and independently rescan current S1 image, then use an explicitly scoped isolated pilot host, managed DB and registry to validate supply-chain/PSA/RBAC/host impact, independent allocation/fence and central usage/release/ledger/Credit acceptance"
+}

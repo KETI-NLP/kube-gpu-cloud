@@ -1,3 +1,25 @@
+# v0.156 현재 상태 — S1 outbox CLI 등록 신원 입력 경계
+
+2026-09-22 KST, 기반 `12a1398`, branch main, schema057.
+[계약·구현](nri-s1-outbox-registration-boundary.md) →
+[검증 JSON](../evidence/nri-s1-outbox-registration-boundary-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+S1 outbox CLI의 registration 파일을 outbox 생성 전에 owner-only 단일 파일·
+32,768바이트·엄격 UTF-8/JSON·기존 source 계약으로 확인하도록 연결했다.
+중복 키·비유한 수·과대/깨진 입력, symlink/hardlink/FIFO·권한 위반은 생성/전송
+전에 거부한다. 관련 고유 160건 통과(61+99, 각 경고2), 전체 4,402건은 수집만
+했다. 현 v0.154 로컬 이미지는 이 소스 변경 전 해시이므로 새 경계의 이미지
+실행·재스캔/registry pull 증거는 없다. 실제 cluster/host NRI·기존 보존 DB·
+중앙 회계 변경 0, S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+다음은 현 소스 이미지 재빌드·재스캔과 대상/변경 범위 확정 후 공급망·권한/host
+영향 및 실제 독립 allocation/fence→원장·Credit 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.155 현재 상태 — 최신 로컬 전수 회귀와 복원 중단 시험 경합 수정
 
 2026-09-22 KST, 기반 `b952710`, branch main, schema057.

@@ -315,6 +315,7 @@ def test_real_http_cli_archive_and_collector_verification(h, archived, tmp_path)
         box.close()
         conf = tmp_path / "registration.json"
         conf.write_text(json.dumps(obs[1]))
+        conf.chmod(0o600)
         source_token = tmp_path / "source.token"
         source_token.write_text(obs[2])
         source_token.chmod(0o600)

@@ -14,6 +14,7 @@ from gpu_platform_agent import observation_archive
 from gpu_platform_agent.strict_json import decode_json, decode_retained_json
 
 HTTP_JSON_LIMIT = 131072
+REGISTRATION_JSON_LIMIT = 32768
 
 SCHEMA = """
           CREATE TABLE IF NOT EXISTS scope(body TEXT PRIMARY KEY);
@@ -47,6 +48,31 @@ def decode_observation_response(response):
     data = response.read(HTTP_JSON_LIMIT + 1)
     check(len(data) <= HTTP_JSON_LIMIT, "ObservationResponseLimit")
     return decode_json(data, "Observation HTTP response")
+
+
+def read_registration(path):
+    """Pin a bounded owner-private source identity before opening an outbox."""
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK)
+    except OSError:
+        raise ValueError("PrivateRegistrationRequired") from None
+    try:
+        info = os.fstat(descriptor)
+        check(
+            stat.S_ISREG(info.st_mode)
+            and info.st_uid == os.geteuid()
+            and info.st_nlink == 1
+            and info.st_mode & 0o077 == 0
+            and 0 < info.st_size <= REGISTRATION_JSON_LIMIT,
+            "PrivateRegistrationRequired",
+        )
+        raw = os.read(descriptor, REGISTRATION_JSON_LIMIT + 1)
+        check(0 < len(raw) <= REGISTRATION_JSON_LIMIT, "RegistrationLimit")
+        value = decode_json(raw, "source registration")
+        registration(value)
+        return value
+    finally:
+        os.close(descriptor)
 
 
 class ObservationOutbox:
@@ -316,7 +342,7 @@ def main():
     p.add_argument("--verify-archives", action="store_true")
     p.add_argument("--token-file", type=Path)
     a = p.parse_args()
-    box = ObservationOutbox(a.directory, json.loads(a.registration.read_text()))
+    box = ObservationOutbox(a.directory, read_registration(a.registration))
     try:
         if a.action == "status":
             result = box.status()

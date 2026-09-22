@@ -24,6 +24,7 @@ from gpu_platform_agent.observation_outbox import (
     HTTP_JSON_LIMIT,
     ObservationOutbox,
     decode_observation_response,
+    read_registration,
 )
 from gpu_platform_agent.observation_outbox import (
     main as outbox_main,
@@ -93,6 +94,68 @@ def test_valid_bounded_central_response_decodes():
 @pytest.mark.parametrize(
     "raw",
     [
+        b'{"registration":{},"registration":{}}',
+        b'{"registration":{"revision":1,"revision":2}}',
+        b'{"registration":{"revision":NaN}}',
+        b'{"registration":{"revision":1e999}}',
+        b'{"registration":\xff}',
+        b'{"registration":',
+        b"{}" + b" " * 32768,
+    ],
+)
+def test_cli_rejects_ambiguous_registration_before_outbox_creation(tmp_path, monkeypatch, raw):
+    source = tmp_path / "registration.json"
+    source.write_bytes(raw)
+    source.chmod(0o600)
+    target = tmp_path / "outbox"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["observation-outbox", "status", "--directory", str(target), "--registration", str(source)],
+    )
+    with pytest.raises((ProtocolError, ValueError)):
+        outbox_main()
+    assert not target.exists()
+
+
+def test_cli_registration_requires_owner_private_single_regular_file(tmp_path, monkeypatch):
+    _, reg = registration()
+    source = tmp_path / "registration.json"
+    source.write_bytes(canonical(reg))
+    target = tmp_path / "outbox"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["observation-outbox", "status", "--directory", str(target), "--registration", str(source)],
+    )
+    with pytest.raises(ValueError, match="PrivateRegistrationRequired"):
+        outbox_main()
+    source.chmod(0o600)
+    alias = tmp_path / "alias.json"
+    alias.symlink_to(source)
+    monkeypatch.setattr(sys, "argv", [*sys.argv[:-1], str(alias)])
+    with pytest.raises(ValueError, match="PrivateRegistrationRequired"):
+        outbox_main()
+    alias.unlink()
+    os.link(source, alias)
+    with pytest.raises(ValueError, match="PrivateRegistrationRequired"):
+        outbox_main()
+    alias.unlink()
+    alias.mkdir()
+    with pytest.raises(ValueError, match="PrivateRegistrationRequired"):
+        outbox_main()
+    alias.rmdir()
+    os.mkfifo(alias, 0o600)
+    with pytest.raises(ValueError, match="PrivateRegistrationRequired"):
+        outbox_main()
+    alias.unlink()
+    assert read_registration(source) == reg
+    assert not target.exists()
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
         b'{"items":[],"items":[{}]}',
         b'{"items":[{"head_sequence":NaN}]}',
         b'{"items":[]}' + b" " * HTTP_JSON_LIMIT,
@@ -109,6 +172,7 @@ def test_cli_bad_central_head_does_not_upload_or_ack(tmp_path, monkeypatch, raw)
         box.close()
     registration_path = tmp_path / "registration.json"
     registration_path.write_bytes(canonical(reg))
+    registration_path.chmod(0o600)
     token_path = tmp_path / "token"
     token_path.write_text("scoped-test-token")
     token_path.chmod(0o600)
@@ -162,6 +226,7 @@ def test_cli_ambiguous_post_receipt_restarts_with_lookup_without_repost(
         box.close()
     registration_path, token_path = tmp_path / "registration", tmp_path / "token"
     registration_path.write_bytes(canonical(reg))
+    registration_path.chmod(0o600)
     token_path.write_text("scoped-test-token")
     token_path.chmod(0o600)
     receipt = {
@@ -709,6 +774,7 @@ def test_real_http_source_client_outbox_and_user_cli(h, obs, tmp_path):
         source_token.chmod(0o600)
         conf = tmp_path / "registration.json"
         conf.write_text(json.dumps(reg))
+        conf.chmod(0o600)
         box.close()
         r = subprocess.run(
             [

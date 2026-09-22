@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.156: [S1 outbox CLI registration 경계](../../design/nri-s1-outbox-registration-boundary.md)는
+원격 head/ACK 전에 source 신원 파일의 owner-only/단일 regular/크기/엄격 JSON을
+확인한다. 중복·비유한·초과·링크/FIFO/권한 위반은 outbox 생성 전에 거부한다.
+관련 고유 160건 통과, 전체 4,402건은 수집만 했다. 현 v0.154 로컬 이미지는
+변경 전 소스라 재빌드·재스캔이 필요하다. 승인된 pilot 대상·registry/managed DB,
+license/CVE·PSA/RBAC/host 영향, 독립 allocation/fence·GPU 반환·중앙 정산은
+미해결이며 S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-22 v0.155: [최신 로컬 전수 회귀·격리 복원 중단 시험](../../design/local-full-regression-current.md)은
 214개 파일·4,394건을 비중복 실행했다. 최초 결과는 **4,393통과·1실패**이며,
 복원 SIGTERM 시험의 timer 경합을 수정한 뒤 해당 파일 **7/7통과**했다. 수정 후
