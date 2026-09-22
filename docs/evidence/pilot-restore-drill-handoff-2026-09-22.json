@@ -1,0 +1,130 @@
+{
+  "version": "0.116",
+  "date": "2026-09-22",
+  "base_commit": "ae11b2e",
+  "scope": "P2-D1/P3-V2 local fail-closed handoff binding backup custody, exact quarantine source and read-only candidate database audit; partial",
+  "implementation": {
+    "contract": "gpu-platform-pilot-restore-drill-handoff/v1",
+    "existing_custody_contract": "gpu-platform-pilot-backup-custody-bundle/v1",
+    "existing_quarantine_contract": "gpu-platform-restore-quarantine-bundle/v1",
+    "existing_snapshot_contract": "gpu-platform-restore-database-snapshot/v1",
+    "schema_version": 57,
+    "custody_and_quarantine_original_sources_reverified": true,
+    "quarantine_pinned_backup_path_and_sha_must_equal_custody_file": true,
+    "backup_and_deployment_identity_rechecked": true,
+    "candidate_database_repeatable_read_read_only_audit": true,
+    "ledger_credit_balance_existing_audit_reused": true,
+    "credential_bytes_pinned_but_not_copied": true,
+    "owner_private_bundle_with_restart_verification": true,
+    "candidate_database_equals_snapshot": true,
+    "database_dump_restored_provenance_validated": false,
+    "actual_rpo_validated": false,
+    "actual_rto_validated": false,
+    "external_artifact_semantics_validated": false,
+    "current_authority_validated": false,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "gpu_physical_return_validated": false,
+    "support_accepted": false,
+    "new_accounting_engine": false,
+    "accounting_mutations": 0,
+    "new_migrations": 0
+  },
+  "tests": {
+    "new_cases_collected": 8,
+    "new_only_run": {
+      "passed": 8,
+      "failed": 0,
+      "elapsed_seconds": 33.57,
+      "selection": ["tests/test_pilot_restore_drill_handoff.py"],
+      "environment": "new /tmp PostgreSQL only, synthetic external artifact/current anchor files, same actual custom dump restored to a separate new DB"
+    },
+    "expanded_related_run": {
+      "selected_cases": 115,
+      "passed": 115,
+      "failed": 0,
+      "elapsed_seconds": 262.87,
+      "selection": [
+        "tests/test_pilot_restore_drill_handoff.py",
+        "tests/test_pilot_backup_custody.py",
+        "tests/test_restore_quarantine.py",
+        "tests/test_restore_database_audit.py",
+        "tests/test_restore_database_upgrade.py",
+        "tests/test_restore_reconciliation.py",
+        "tests/test_restore_disposition.py",
+        "tests/test_restore_execution_observation.py",
+        "tests/test_restore_external_artifacts.py",
+        "tests/test_pilot_deployment.py",
+        "tests/test_pilot_release_acceptance.py"
+      ],
+      "environment": "fresh /tmp PostgreSQL fixtures and isolated filesystem; no preserved database, real host or cluster"
+    },
+    "warnings": 2,
+    "total_collected_only": 4046,
+    "full_suite_executed": false,
+    "coverage_notes": [
+      "a candidate pointed at the original source database can match the snapshot while dump provenance remains false",
+      "quarantine must pin the exact custody backup-manifest path and SHA rather than merely matching an identifier",
+      "custody artifact, current anchor, candidate credential and live candidate database drift fail on re-verification",
+      "external anchor conflict remains an unresolved blocker even with database equality",
+      "private output tampering, relaxed permissions and interrupted output fail closed without deletion",
+      "eight concurrent creators have one winner; plan/bundle/verify CLI output omits private credential path and bytes",
+      "a real temporary PostgreSQL custom dump was restored from that same file into a separate new DB, yet no product receipt claims operational dump provenance or process authority"
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "format_files": 643,
+    "mypy_product_files": 395,
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "original_handoff_hashes": 11
+  },
+  "preservation": {
+    "preserved_databases": 35,
+    "preserved_database_status": "all 35 pg_ctl status return code 3",
+    "existing_database_starts_or_migrations": 0,
+    "unchanged_sql": "001..057",
+    "baseline_sql_hashes_checked": "001..053",
+    "new_sql": null,
+    "lock_unchanged": true,
+    "frozen_files_checked": 45,
+    "frozen_file_mismatches": 0,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+  },
+  "environment": {
+    "actual_pilot_host_or_systemd_changes": 0,
+    "actual_journald_changes": 0,
+    "cluster_access_or_mutations": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "production_backup_or_restore_runs": 0,
+    "real_identity_provider_contacts": 0
+  },
+  "limits": [
+    "The candidate address can be the original source database; read-only equality is not evidence that the supplied dump was restored",
+    "The same-dump pg_dump/pg_restore test used only a new temporary PostgreSQL fixture and synthetic external artifacts",
+    "No managed provider backup/WAL, off-host immutable custody, actual RPO/RTO, current cluster authority, external journal/key semantics or two-stage approval was accepted",
+    "This handoff does not replace existing P3-V2 reconciliation, disposition, execution observation or external artifact stages",
+    "No process, credential, dispatch, Unknown-release, GPU return or fence authority is issued by this bundle",
+    "P2-D1/P3-V2 remain incomplete pending approved operational validation"
+  ],
+  "wheels": {
+    "directory": ".local/wheels-v0116-final",
+    "count": 7,
+    "matched_source_data_files": 463,
+    "missing_or_mismatched": 0,
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "855440eead66c1aa4835777e51f412467983af4b328b866c8144891eced49d34",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "7600e0ce9d841f51992c7add13321ea6af51a7f263adca828a6cbb89bb2a159a",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "68b561365afd6ddd63785ca2992116c43df63aa293cdabb68fbfc50493acae68",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "3723bec5987205e7b4c2a3c73e3bce0353c2adf239b804c090446d0de792175e",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "next": "Validate managed database backup/WAL/off-host custody, same-point dump and snapshot, actual RPO/RTO, external archive/journal/key semantics and pilot host credential/systemd/journald/worker recovery in an explicitly approved isolated environment; do not activate from this local receipt"
+}

@@ -131,6 +131,11 @@ hold·사용자 PVC/모델 삭제나 반환 승인이 아니다. 현재 test TLS
 않았다. 복원할 때는 새 격리 DB에 동일 dump를 복원해 `verify-restored-database`와 기존 restore-quarantine/current
 authority 경로를 별도로 실행하고, worker·credential·dispatch는 잠근 상태로 둔다. 그 전에는 Unknown/Credit/slot
 해제, GPU 반환/fence 또는 정상 process 재시작을 추정하지 않는다.
+v0.116 drill handoff는 custody→quarantine의 exact backup file path/SHA와 후보 DB의 read-only 상태 동등성만 묶는다.
+후보가 원본 DB여도 상태 동등성은 참일 수 있어 `database_dump_restored_provenance_validated=false`다. 운영 복원에서는
+승인된 새 격리 target을 사전 확인하고 실제 dump/WAL restore 명령·시각/로그, snapshot 동일 시점, 외부 artifact/
+current authority/credential 폐기 근거를 별도로 수집한다. 이 receipt는 그런 단계의 실행이나 두 단계 승인을 대신하지
+않는다.
 
 v0.100 systemd bundle은 운영자가 기록한 bundle SHA-256 없이 신뢰하거나 제거하지 않는다. unit/executable/config가
 drift하면 새 process를 시작하거나 `remove-service-bundle`로 흔적을 숨기지 말고 새 staging bundle을 검토한다.

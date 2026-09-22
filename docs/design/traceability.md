@@ -1,5 +1,15 @@
 # 요구사항 → 설계 → 구현 티켓 → 검증 추적표
 
+v0.116: **[pilot restore drill handoff](pilot-restore-drill-handoff.md)이 v0.115 custody를 기존 quarantine 및
+read-only DB snapshot verifier에 결합한다. 실제 dump 복원 출처·운영 활성화 수용은 아니다.**
+
+| v0.116 요구 | 구현 | 검증 기준 |
+| --- | --- | --- |
+| 정확한 custody→quarantine | `deployment_restore_drill._compile` | pinned backup path/SHA, backup/deployment 신원, 외부 원문 drift 재검증 |
+| 후보 DB 상태·회계 | 기존 `verify_restored_database` 재사용 | repeatable-read/read-only schema057 table/sequence·ledger/Credit/balance 일치, 후보 drift 거부 |
+| 내구 인계 | `restore_drill_handoff_bundle`, `verify_restore_drill_handoff_bundle` | private O_EXCL/fsync, source/credential/output 변조·중단·8동시 writer·CLI redaction |
+| 의미 분리 | dump provenance/RPO/RTO/current authority/활성화 false | 동일 dump의 새 `/tmp` DB 실제 복원도 운영 권한으로 승격하지 않음 |
+
 v0.115: **[pilot backup custody](pilot-backup-custody.md)이 명시 provider·operator 책임/RPO·RTO 정책과 기존
 schema057 backup manifest·restore-quarantine/DB audit 경로를 연결한다. 운영 backup/복원 수용은 아니다.**
 

@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054 P1-O1/O2부터 v0.103 지원/수용 plan까지 구현했고 v0.104~v0.110/schema057에서 복원 격리부터 외부 artifact staging receipt까지, v0.111~115에서 격리 host-root materialization, 내구 systemd reconcile, pinned API live/ready, 합성 journal 정책/증거와 backup custody 경계를 로컬 부분 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host account 생성·systemd/journald service 설치/health 수용·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054 P1-O1/O2부터 v0.103 지원/수용 plan까지 구현했고 v0.104~v0.110/schema057에서 복원 격리부터 외부 artifact staging receipt까지, v0.111~116에서 격리 host-root materialization, 내구 systemd reconcile, pinned API live/ready, 합성 journal 정책/증거, backup custody 및 격리 drill 인계를 로컬 부분 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host account 생성·systemd/journald service 설치/health 수용·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
@@ -62,6 +62,7 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 
 | 항목 | 근거 | 정확한 해석 |
 | --- | --- | --- |
+| v0.116 격리 복원 drill 인계 | [설계](../../design/pilot-restore-drill-handoff.md)·[검증](../../evidence/pilot-restore-drill-handoff-2026-09-22.json) | custody→quarantine exact source와 후보 DB read-only 일치 receipt; dump 출처·활성화 권한은 아님 |
 | v0.115 backup custody | [설계](../../design/pilot-backup-custody.md)·[검증](../../evidence/pilot-backup-custody-2026-09-22.json) | 책임/RPO/RTO 명시·기존 backup manifest/private bundle 인계이며 실제 운영 RPO/RTO·off-host custody는 아님 |
 | v0.114 journal 정책·증거 | [설계](../../design/pilot-journal-operations.md)·[검증](../../evidence/pilot-journal-operations-2026-09-22.json) | namespace policy compiler·bounded redaction/합성 ENOSPC bundle이며 실제 journald/disk-full 수용은 아님 |
 | v0.113 API health acceptance | [설계](../../design/pilot-api-health-acceptance.md)·[검증](../../evidence/pilot-api-health-acceptance-2026-09-22.json) | current config/service receipt와 pinned live/ready의 내구 결합이며 localhost TLS 시험이고 실제 host API 수용은 아님 |
@@ -82,29 +83,28 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 | v0.96 scope provisioning | [설계](../../design/serving-scope-provisioning.md)·[검증](../../evidence/serving-scope-provisioning-2026-09-21.json) | 관련176개 통과·전체3,821개 수집만; 새 임시 DB/합성 Kubernetes이며 live RBAC 적용은 아님 |
 | v0.95 engine registry | [registry 증거](../../evidence/serving-engine-profile-registry-2026-09-21.json) | 고유147개 통과·신규10개, 전체3,800개는 수집만 |
 | v0.93 관련 시험 | [정산 증거](../../evidence/user-serving-metering-2026-09-21.json) | 고유197개 통과·신규25개. 전체3,770개는 수집만 |
-| 정적/패키지 검증 | [v0.115 검증 JSON](../../evidence/pilot-backup-custody-2026-09-22.json) | 정확한 실행·수집·정적/패키지·보존 수치는 JSON을 따름 |
+| 정적/패키지 검증 | [v0.116 검증 JSON](../../evidence/pilot-restore-drill-handoff-2026-09-22.json) | 정확한 실행·수집·정적/패키지·보존 수치는 JSON을 따름 |
 | 실제 사용자 GPU 학습 | [v0.84](../../design/user-gpu-checkpoint-live-validation.md) | 두 GPU CUDA/NCCL·checkpoint 저장/복원·보고·Credit 대조의 제한 수용 |
 | 실제 사용자 CPU 추론 | [v0.90](../../design/serving-control-plane.md), [v0.92](../../design/user-serving-drain-recovery.md) | 두 노드·제품 API/TLS·호출·중지/drain·각 rank 장애/worker 재시작 |
 | 사용자 추론 정산 | [v0.93](../../design/user-serving-metering.md) | 합성 독립 journal을 사용하는 실제 PostgreSQL/API/CLI 중앙 경로 시험 |
 | 기존 자료 | v0.93 evidence의 preservation | 기존35DB 정지, 동결45파일·SQL001..053·uv.lock 보존 |
 
 원래 인계 문서 작성 자체는 제품 기능 추가나 새 클러스터 수용이 아니었다. 이후 버전의 로컬 기능·시험은 위 최신
-status/검증 자료를 우선하며, 이번 v0.115 역시 실제 클러스터 수용은 아니다.
+status/검증 자료를 우선하며, 이번 v0.116 역시 실제 클러스터 수용은 아니다.
 
 ## 5. 바로 다음에 할 일
 
 P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적인 P2-R2/A1/A2 로컬 경로와
 P2-D1의 pilot core, local systemd/install receipt와 process별 account/credential v2 artifact, 격리 host-root
 materialization, systemd reconcile·실패/rollback 복구 상태 기계와 pinned API health receipt는 완료했다.
-namespace policy compiler와 bounded redaction/합성 ENOSPC 증거 bundle, 명시 책임·RPO/RTO backup custody bundle도
-로컬 구현했지만 실제 journald·managed DB backup/restore 수용은 아니다.
+namespace policy compiler와 bounded redaction/합성 ENOSPC 증거 bundle, 명시 책임·RPO/RTO backup custody 및
+격리 restore drill 인계 bundle도 로컬 구현했지만 실제 journald·managed DB backup/restore 수용은 아니다.
 P3-D0 compiler는 있으나 실제 지원 수치·ENV·선행 gate는 미정이다. P3-V2는 DB/external anchor 격리,
 populated dump/restore·schema053 migration·원장 재계산, Pending reconciliation, current-authority item disposition,
 분리 observer의 내구 raw/ACK와 외부 artifact staging까지 로컬 구현했다. 실제 운영 dump/외부 복원의 독립 관측·의미
-수용과 활성화 승인은 없다. 다음 작업은
-승인된 환경에서는 **P2-D1 실제 account/credential 격리·systemd/API/journald/worker restart·rollback 수용**, 아니면
-독립 로컬 **custody bundle과 기존 복원 격리/DB audit를 결합한 fail-closed restore drill 인계**를 구현한다. P3-V2
-운영 입력/승인 범위를 확보한 뒤 **실제 dump·observer raw·외부 artifact·current cluster의 독립 restore 검증**을 수행한다.
+수용과 활성화 승인은 없다. 다음 작업은 현재 승인 대상/영향을 확인한 뒤 **P2-D1 실제 account/credential 격리·
+systemd/API/journald/worker restart·rollback 및 managed DB backup/WAL/off-host 복원 수용**이다. P3-V2 운영 입력과
+승인 범위를 확보한 뒤 **실제 dump·observer raw·외부 artifact·current cluster의 독립 restore 검증**을 수행한다.
 [상세 티켓](04-remaining-work.md)을 따른다.
 실제 Kubernetes scope apply는 새 Namespace/Queue/cluster RBAC 권한·CNI 영향·정리 범위를 현재 승인과 대조하기
 전에는 실행하지 않는다. 실제 IdP/provider helper도 선택 전이므로 live SSO 완료로 표시하지 않는다.

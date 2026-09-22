@@ -1,3 +1,31 @@
+# v0.116 현재 상태 — 격리 복원 drill 인계
+
+2026-09-22 KST, 기반 `ae11b2e`, branch main, schema057. [격리 drill 인계 계약](pilot-restore-drill-handoff.md) →
+[검증 JSON](../evidence/pilot-restore-drill-handoff-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+**v0.115 custody와 기존 quarantine·DB audit를 exact source로 결합했다.** quarantine이 pinned한 backup manifest의
+경로·SHA가 custody bundle의 파일이어야 하며 backup/deployment 신원이 같아야 한다. 두 기존 verifier가 dump·외부
+artifact·current anchor 원문을 재검사하고, 후보 DB에는 기존 schema057 repeatable-read/read-only audit로 table/sequence와
+ledger/Credit/balance·Unknown 상태를 snapshot과 대조한다. 후보 credential 전후 원문과 모든 source를 다시 검사하는
+private O_EXCL/fsync 인계 bundle 및 plan/verify CLI를 추가했다.
+
+새 `/tmp` PostgreSQL의 **동일 custom dump**를 다른 새 DB에 실제 pg_restore해 시험했지만, 제품 receipt는 그 명령의
+수행 출처를 관측하지 않는다. 따라서 `candidate_database_equals_snapshot=true`와
+`database_dump_restored_provenance_validated=false`를 분리한다. source DB를 후보로 가리켜도 전자는 참일 수 있다.
+신규 시험 **8/8**, 복원·배포 관련 확대 시험 **115/115**가 통과했고 전체 **4,046개는 수집만** 했다.
+anchor drift·기존 DB 위험은 unresolved blocker로 남고, RPO/RTO·외부 의미·current authority·두 단계 승인 및
+process/credential/dispatch·Unknown 해제·GPU 물리 반환/fence는 모두 미검증/거절이다. 관련 시험과 보존 검사의 정확한
+수치는 검증 JSON에 기록했다. 실제 host/cluster/managed DB나 보존35DB는 변경하지 않았다.
+
+**P2-D1/P3-V2 운영 수용은 아니다.** 다음 티켓은 승인된 격리 pilot 환경의 managed DB backup/WAL·off-host 보관과
+동일 복구점 dump/snapshot·실제 RPO/RTO, 외부 artifact 의미 및 host credential/systemd/journald·worker 복구의
+독립 수용이다. 현재 target/영향·권한을 재확인하기 전에는 실제 복원·process 활성화를 실행하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.115 현재 상태 — backup 책임·RPO/RTO 격리 인계
 
 2026-09-22 KST, 기반 `d964b2c`, branch main, schema057. [backup custody 계약](pilot-backup-custody.md) →

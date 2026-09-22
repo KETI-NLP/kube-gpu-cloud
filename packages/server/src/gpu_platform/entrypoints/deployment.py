@@ -668,6 +668,18 @@ def main():
     verify_backup_parser = subparsers.add_parser("verify-backup-custody-bundle")
     verify_backup_parser.add_argument("--directory", type=Path, required=True)
     verify_backup_parser.add_argument("--bundle-sha256", required=True)
+    for name in ("restore-drill-handoff-plan", "restore-drill-handoff-bundle"):
+        drill_parser = subparsers.add_parser(name)
+        drill_parser.add_argument("--custody-directory", type=Path, required=True)
+        drill_parser.add_argument("--custody-sha256", required=True)
+        drill_parser.add_argument("--quarantine-directory", type=Path, required=True)
+        drill_parser.add_argument("--quarantine-sha256", required=True)
+        drill_parser.add_argument("--candidate-credential", type=Path, required=True)
+        if name == "restore-drill-handoff-bundle":
+            drill_parser.add_argument("--output", type=Path, required=True)
+    verify_drill_parser = subparsers.add_parser("verify-restore-drill-handoff-bundle")
+    verify_drill_parser.add_argument("--directory", type=Path, required=True)
+    verify_drill_parser.add_argument("--bundle-sha256", required=True)
     args = parser.parse_args()
     try:
         if args.command == "manifest":
@@ -1087,6 +1099,31 @@ def main():
                 result = backup_custody_bundle(args.spec, args.output)
             else:
                 result = verify_backup_custody_bundle(args.directory, args.bundle_sha256)
+        elif args.command in {
+            "restore-drill-handoff-plan",
+            "restore-drill-handoff-bundle",
+            "verify-restore-drill-handoff-bundle",
+        }:
+            from gpu_platform.entrypoints.deployment_restore_drill import (
+                restore_drill_handoff_bundle,
+                restore_drill_handoff_plan,
+                verify_restore_drill_handoff_bundle,
+            )
+
+            if args.command == "verify-restore-drill-handoff-bundle":
+                result = verify_restore_drill_handoff_bundle(args.directory, args.bundle_sha256)
+            else:
+                drill_values = (
+                    args.custody_directory,
+                    args.custody_sha256,
+                    args.quarantine_directory,
+                    args.quarantine_sha256,
+                    args.candidate_credential,
+                )
+                if args.command == "restore-drill-handoff-plan":
+                    result = restore_drill_handoff_plan(*drill_values)
+                else:
+                    result = restore_drill_handoff_bundle(*drill_values, args.output)
         elif args.command == "verify-service-bundle":
             result = verify_service_bundle(args.directory, args.bundle_sha256)
         elif args.command == "remove-service-bundle":

@@ -257,6 +257,33 @@ output directory가 남으면 verifier가 거부한다. 기존 경로를 자동 
   tests/test_restore_quarantine.py tests/test_restore_database_audit.py
 ```
 
+v0.116 격리 drill handoff는 custody bundle과 **그 파일을 pinned backup source로 사용해 만든** quarantine bundle,
+후보 DB의 0600 credential을 받는다. 후보 DB는 기존 read-only audit로 스냅샷과 대조하지만 이 명령은 덤프를 복원하지
+않는다. 원본 DB를 후보로 넣어도 상태 일치는 참일 수 있으므로 dump provenance는 항상 false다. 실제 사용 전에
+[격리 인계 계약](../../design/pilot-restore-drill-handoff.md)의 미완료 근거를 확인한다.
+
+```bash
+gpu-platform-deploy restore-drill-handoff-plan \
+  --custody-directory /absolute/private/backup-custody --custody-sha256 RECORDED_CUSTODY_SHA256 \
+  --quarantine-directory /absolute/private/restore-bundle --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --candidate-credential /absolute/private/candidate.dsn
+gpu-platform-deploy restore-drill-handoff-bundle \
+  --custody-directory /absolute/private/backup-custody --custody-sha256 RECORDED_CUSTODY_SHA256 \
+  --quarantine-directory /absolute/private/restore-bundle --quarantine-sha256 RECORDED_QUARANTINE_SHA256 \
+  --candidate-credential /absolute/private/candidate.dsn --output /new/private/drill-handoff
+gpu-platform-deploy verify-restore-drill-handoff-bundle \
+  --directory /new/private/drill-handoff --bundle-sha256 RECORDED_HANDOFF_SHA256
+```
+
+bundle 성공은 process gate 해제가 아니다. 실제 시험은 현재 환경·승인 범위를 확인한 뒤 새 `/tmp` PostgreSQL만 쓰고,
+dump·복원 log·candidate DB를 별도 보관해 의미 검토를 진행한다. 중단된 output이나 변조를 자동 삭제/덮어쓰지 않는다.
+
+```bash
+.venv/bin/pytest -q tests/test_pilot_restore_drill_handoff.py \
+  tests/test_pilot_backup_custody.py tests/test_restore_quarantine.py \
+  tests/test_restore_database_audit.py
+```
+
 직접 회귀는 다음과 같다.
 
 ```bash
