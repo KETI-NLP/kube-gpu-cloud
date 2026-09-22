@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.169: [S1 pilot 한 객체 CREATE 로컬 포트](../../design/nri-s1-pilot-one-object-create-port.md)는
+기존 UID 저널의 내구 intent 이후에만 비-dry-run POST를 한 번 보낸다.
+이전 응답 UID와 cluster/namespace/node 신원·현재 주체/CREATE 접근권을
+합성 API에서 전후 확인했고, 409·유실·교체·재시작은 중단한다. 관련 173/173
+통과, 전체 4,502건 수집만 했다. 포트의 scope 선언은 독립 TLS/승인 증거가
+아니며 live 연결/DELETE 실행·host/DB/GPU/회계 변경0이다. 다음 필수 티켓은
+UID 조건부 DELETE의 내구 실행 경계, 정확한 격리 대상·자격/권한·registry/
+managed DB·host 영향 확정 후 S1 canary→독립 source→기존 중앙 usage/release·
+원장·Credit 수용이다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.168: [S1 pilot 8객체 UID 저널·rollback 검토](../../design/nri-s1-pilot-eight-object-uid-journal.md)은
 기존 불변 SQLite intent/response·UID 조건부 삭제 형식을 target의 두
 namespace UID·전체 digest에 묶었다. namespace 삭제는 없고 응답 유실·

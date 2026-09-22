@@ -299,6 +299,23 @@ class S1InstallJournal:
             "rollback_authorized": False,
         }
 
+    def create_progress(self):
+        """Expose retained response UIDs for an external, still-unapproved pilot port."""
+        states, _ = self._validate()
+        return {
+            "created": [
+                {
+                    "kind": key[0],
+                    "namespace": key[1],
+                    "name": key[2],
+                    "uid": states[key]["response"]["metadata"]["uid"],
+                }
+                for row in self.items
+                if (key := _identity(row)) in states and states[key]["response"] is not None
+            ],
+            "unknown_request_outcome": any(value["response"] is None for value in states.values()),
+        }
+
     def rollback_review(self):
         """Feed retained responses to existing unapproved UID rollback reviewer."""
         states, _ = self._validate()

@@ -1,0 +1,66 @@
+{
+  "revision": "v0.169-nri-s1-pilot-one-object-create-port",
+  "date": "2026-09-23",
+  "base_commit": "392f033",
+  "scope": "Injected local one-object pilot CREATE port with retained intent and current identity/subject/access checks; no live wiring",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_create.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_install_journal.py"
+  ],
+  "tests": {
+    "related_seven_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_pilot_create.py",
+      "tests/test_probe_nri_s1_pilot_target.py"
+    ],
+    "related_passed": 173,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4502,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "create_port": {
+    "candidate_objects": 8,
+    "post_per_new_intent": 1,
+    "automatic_retry_after_ambiguous_response": false,
+    "current_subject_and_access_reviewed_on_fake_api": true,
+    "scope_verified_by_actual_transport": false,
+    "live_approval_gate_wired": false,
+    "uid_current_get_checked_on_fake_api": true,
+    "post_create_identity_snapshot_checked_on_fake_api": true,
+    "actual_kubernetes_create_issued": false,
+    "actual_delete_issued": false,
+    "pilot_install_accepted": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2607 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "h200_live_post": false,
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Implement local durable UID-precondition DELETE execution boundary and tests; separately establish exact isolated pilot scope, verified transport and approval before any live S1 canary or source-to-central accounting acceptance"
+}
