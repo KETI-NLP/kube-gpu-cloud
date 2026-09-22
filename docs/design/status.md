@@ -1,3 +1,25 @@
+# v0.158 현재 상태 — 최신 소스 4,402건 로컬 전수 회귀
+
+2026-09-22 KST, 기반 `51b5ed8`, branch main, schema057.
+[실행 기록](local-full-regression-v0158.md) →
+[검증 JSON](../evidence/local-full-regression-v0158-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+현재 214개 시험 파일의 4,402건을 비중복 4묶음으로 모두 실행해
+**4,402/4,402 통과, 실패·오류·건너뜀 0**을 확인했다. 각 묶음의 결과는
+1,101/1,101·1,101/1,101·1,100/1,100·1,100/1,100이며 경고 두 종류가
+각 프로세스에서 반복됐다. 새 `/tmp` PostgreSQL fixture만 사용했고 보존35DB·
+실제 cluster/host/managed DB/GPU·중앙 회계 변경은 없다. 이는 현 v0.157
+제품 소스의 로컬 회귀 근거이지 실제 독립 allocation/fence·물리 GPU 반환·
+중앙 원장/Credit 수용이 아니다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3
+미수용이다. 다음은 범위가 지정된 격리 pilot 대상의 S1 공급망·PSA/RBAC·host
+영향과 실제 source→중앙 정산을 검증한 후 동일 설치 P2/P3 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.157 현재 상태 — S1 등록 신원 경계 포함 이미지 재빌드·재스캔
 
 2026-09-22 KST, 기반 `617e08e`, branch main, schema057.

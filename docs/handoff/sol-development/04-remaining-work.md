@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.158: [최신 소스 로컬 전수 회귀](../../design/local-full-regression-v0158.md)는
+214개 파일·4,402건을 비중복 4묶음으로 재실행해 **4,402/4,402 통과**,
+실패·오류·건너뜀 0을 확인했다. 새 `/tmp` PostgreSQL fixture만 사용했고
+보존35DB·실제 cluster/host/managed DB/GPU·중앙 회계 접촉은 없다. 이는
+P3 로컬 회귀 준비 근거일 뿐 S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3
+미수용이다. 다음 필수 티켓은 명시된 격리 pilot 대상·registry·변경 범위에서
+S1 공급망/PSA/RBAC/host 영향을 대조하고 실제 독립 allocation/fence 원문→
+중앙 usage/release·원장·Credit을 수용한 뒤 P2 동일 설치 여정·P3 배포 복원
+수용을 진행하는 것이다. 합성 fixture를 물리 반환 권한으로 취급하지 않는다.
+
 2026-09-22 v0.157: [S1 registration 경계 포함 로컬 이미지·재스캔](../../design/nri-s1-registration-offline-image.md)은
 현재 agent 소스 hash와 독립 Syft 일반 파일/hardlink 6,110개를 대조했다.
 같은 Grype DB의 275 match row/132 ID(Critical10/High63)는 v0.154와 같고
