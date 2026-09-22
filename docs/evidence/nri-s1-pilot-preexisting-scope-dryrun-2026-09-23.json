@@ -1,0 +1,63 @@
+{
+  "revision": "v0.167-nri-s1-pilot-preexisting-scope-dryrun",
+  "date": "2026-09-23",
+  "base_commit": "a2e3ca9",
+  "scope": "Local individual server-side dry-run port for eight pilot objects in two administrator-preprovisioned namespaces",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_dryrun.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_preflight.py"
+  ],
+  "tests": {
+    "related_six_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_probe_nri_s1_pilot_target.py"
+    ],
+    "related_passed": 153,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4482,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "dry_run": {
+    "candidate_objects": 8,
+    "individual_post_dry_run_all_strict": 8,
+    "identity_gets_per_preflight": 8,
+    "candidate_name_gets_per_preflight": 8,
+    "immediate_name_gets_after_post": 8,
+    "persistent_mutations": 0,
+    "combined_admission_or_dependency_order_verified": false,
+    "generated_uids_recorded": false,
+    "install_authorized": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2597 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "h200_live_dry_run_post": false,
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Implement separate eight-object UID install journal and ownership-guarded rollback locally, then verify exact isolated pilot target/credential/host/registry/DB scope before any live admission POST or canary"
+}

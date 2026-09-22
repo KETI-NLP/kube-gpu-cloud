@@ -1,3 +1,24 @@
+# v0.167 현재 상태 — S1 pilot 8객체 개별 dry-run 로컬 포트
+
+2026-09-23 KST, 기반 `a2e3ca9`, branch main, schema057.
+[8객체 dry-run 계약·구현](nri-s1-pilot-preexisting-scope-dryrun.md) →
+[검증 JSON](../evidence/nri-s1-pilot-preexisting-scope-dryrun-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+사전 준비된 두 namespace의 8객체에 대해 정확한 신원·이름 GET 전후 검사와
+객체별 server-side dry-run POST의 별도 로컬 포트를 구현했다. 합성 8객체
+개별 응답만 검증하며 결합 설치·실제 admission/host/정산 증거는 아니다.
+관련 6파일 **153/153 통과**(경고2), 전체 **4,482건 수집만** 했다.
+실제 H200 POST/cluster/host/DB/GPU/회계 변경0. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용. 다음은 별도 8객체 UID 설치·rollback 저널
+경계와 정확한 격리 대상·자격·host/registry/DB 영향 확인 후 live S1
+canary→독립 source·중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.166 현재 상태 — S1 pilot 8객체 읽기 전용 사전점검
 
 2026-09-23 KST, 기반 `231b9fa`, branch main, schema057.

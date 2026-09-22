@@ -281,6 +281,7 @@ def inspect_pilot_cluster(api, registered, items, pilot_target):
         "node_name": node_name,
         "node_uid": scope["node_uid"],
         "boot_id": scope["boot_id"],
+        "runtime_version": runtime,
         "preexisting_namespace_uids": review["preexisting_namespace_uids"],
         "inspected_object_names": len(items),
         "name_conflicts": conflicts,

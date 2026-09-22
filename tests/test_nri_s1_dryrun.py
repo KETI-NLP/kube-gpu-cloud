@@ -5,8 +5,14 @@ from uuid import uuid4
 
 import pytest
 from gpu_platform_agent.kubernetes_http import KubernetesError
-from gpu_platform_agent.nri_s1_dryrun import DRY_RUN_QUERY, dry_run_cluster_scope
-from test_nri_s1_preflight import API
+from gpu_platform_agent.nri_s1_dryrun import (
+    DRY_RUN_QUERY,
+    PILOT_ORDER,
+    dry_run_cluster_scope,
+    dry_run_pilot_candidate,
+)
+from gpu_platform_agent.nri_s1_preflight import _object_path
+from test_nri_s1_preflight import API, PilotAPI, pilot_fixture
 from test_nri_s1_review import candidate
 from test_observation_ingest import registration
 
@@ -118,3 +124,150 @@ def test_invalid_manifest_is_rejected_before_api_contact():
     with pytest.raises(ValueError, match="S1PodBoundary"):
         dry_run_cluster_scope(api, registered, items)
     assert api.calls == []
+
+
+class PilotDryRunAPI(PilotAPI):
+    def __init__(self, registered, target):
+        super().__init__(registered, target)
+        self.responses = []
+        self.fault = None
+        self.fault_at = 1
+
+    def request(self, method, path, body=None):
+        if method == "POST":
+            self.calls.append((method, path))
+            assert path.endswith(DRY_RUN_QUERY)
+            assert body["kind"] in PILOT_ORDER
+            if len(self.responses) + 1 == self.fault_at:
+                if self.fault == "forbidden":
+                    raise KubernetesError(403)
+                if self.fault == "lost_response":
+                    raise TimeoutError("dry-run response lost")
+            answer = copy.deepcopy(body)
+            answer["metadata"]["uid"] = str(uuid4())
+            if len(self.responses) + 1 == self.fault_at:
+                if self.fault == "mismatch":
+                    answer["kind"] = "Pod"
+                if self.fault == "persist":
+                    self.conflicts[path.split("?", 1)[0] + "/" + body["metadata"]["name"]] = answer
+                if self.fault == "drift":
+                    self.node["metadata"]["uid"] = str(uuid4())
+                if self.fault == "runtime_drift":
+                    self.node["status"]["nodeInfo"]["containerRuntimeVersion"] = (
+                        self.node["status"]["nodeInfo"]["containerRuntimeVersion"] + ".new"
+                    )
+            self.responses.append(answer)
+            return answer
+        return super().request(method, path)
+
+
+def test_pilot_eight_individual_dry_runs_have_exact_order_and_no_persistent_uid():
+    registered, target, items = pilot_fixture()
+    items.reverse()
+    api = PilotDryRunAPI(registered, target)
+    report = dry_run_pilot_candidate(api, registered, items, target)
+    posts = [path for method, path in api.calls if method == "POST"]
+    assert len(posts) == 8
+    assert [row["kind"] for row in report["individual_dry_runs_passed"]] == list(PILOT_ORDER)
+    assert all(path.endswith(DRY_RUN_QUERY) for path in posts)
+    assert all(method in {"GET", "POST"} for method, _ in api.calls)
+    assert len([1 for method, _ in api.calls if method == "GET"]) == 40
+    assert len({path for path in posts}) == 8
+    for row in sorted(items, key=lambda item: PILOT_ORDER[item["kind"]]):
+        post = _object_path(row).rsplit("/", 1)[0] + DRY_RUN_QUERY
+        index = api.calls.index(("POST", post))
+        assert api.calls[index + 1] == ("GET", _object_path(row))
+    assert not api.conflicts
+    assert report["all_eight_individual_dry_runs_passed"] is True
+    assert report["combined_admission_or_dependency_order_verified"] is False
+    assert report["generated_uids_recorded"] is False
+    assert report["credential_subject_verified"] is False
+    assert report["host_socket_or_journal_verified"] is False
+    assert report["install_authorized"] is False
+    assert all(answer["metadata"]["uid"] not in str(report) for answer in api.responses)
+
+
+def test_pilot_collision_and_invalid_manifest_preclude_admission_posts():
+    registered, target, items = pilot_fixture()
+    api = PilotDryRunAPI(registered, target)
+    api.conflicts[
+        "/apis/apps/v1/namespaces/" + target["system_namespace"] + "/daemonsets/boundary-observer1"
+    ] = {"metadata": {"uid": str(uuid4())}}
+    with pytest.raises(ValueError, match="S1PilotDryRunNameConflict"):
+        dry_run_pilot_candidate(api, registered, items, target)
+    assert not any(method == "POST" for method, _ in api.calls)
+    items[2]["spec"]["template"]["spec"]["hostPID"] = True
+    api = PilotDryRunAPI(registered, target)
+    with pytest.raises(ValueError, match="S1PodBoundary"):
+        dry_run_pilot_candidate(api, registered, items, target)
+    assert api.calls == []
+
+
+@pytest.mark.parametrize(
+    "fault, reason",
+    [
+        ("forbidden", KubernetesError),
+        ("lost_response", TimeoutError),
+        ("mismatch", ValueError),
+        ("persist", ValueError),
+        ("drift", ValueError),
+    ],
+)
+def test_pilot_dry_run_faults_fail_closed_without_retry(fault, reason):
+    registered, target, items = pilot_fixture()
+    api = PilotDryRunAPI(registered, target)
+    api.fault = fault
+    api.fault_at = 5
+    with pytest.raises(reason):
+        dry_run_pilot_candidate(api, registered, items, target)
+    posts = [path for method, path in api.calls if method == "POST"]
+    assert len(posts) <= 8
+    assert len(posts) == len(set(posts))
+    assert all(path.endswith(DRY_RUN_QUERY) for path in posts)
+
+
+def test_pilot_runtime_drift_across_dry_run_is_detected():
+    registered, target, items = pilot_fixture()
+    api = PilotDryRunAPI(registered, target)
+    api.fault = "runtime_drift"
+    api.fault_at = 8
+    with pytest.raises(ValueError, match="S1PilotDryRunIdentityChanged"):
+        dry_run_pilot_candidate(api, registered, items, target)
+    assert len([1 for method, _ in api.calls if method == "POST"]) == 8
+
+
+def test_pilot_namespace_identity_failure_precludes_post():
+    registered, target, items = pilot_fixture()
+    api = PilotDryRunAPI(registered, target)
+    api.namespaces["/api/v1/namespaces/" + target["trial_namespace"]]["metadata"]["uid"] = str(
+        uuid4()
+    )
+    with pytest.raises(ValueError, match="S1PilotNamespaceIdentityChanged"):
+        dry_run_pilot_candidate(api, registered, items, target)
+    assert not any(method == "POST" for method, _ in api.calls)
+
+
+def test_pilot_invalid_target_precludes_api_contact():
+    registered, target, items = pilot_fixture()
+    api = PilotDryRunAPI(registered, target)
+    target.pop("node")
+    with pytest.raises(ValueError, match="S1PilotTargetInvalid"):
+        dry_run_pilot_candidate(api, registered, items, target)
+    assert api.calls == []
+
+
+def test_pilot_forbidden_exact_get_after_post_is_not_absence():
+    registered, target, items = pilot_fixture()
+
+    class Forbidden(PilotDryRunAPI):
+        def request(self, method, path, body=None):
+            if method == "GET" and any(call[0] == "POST" for call in self.calls):
+                self.calls.append((method, path))
+                raise KubernetesError(403)
+            return super().request(method, path, body)
+
+    api = Forbidden(registered, target)
+    with pytest.raises(KubernetesError) as error:
+        dry_run_pilot_candidate(api, registered, items, target)
+    assert error.value.status == 403
+    assert len([1 for method, _ in api.calls if method == "POST"]) == 1
