@@ -1,8 +1,10 @@
 """Local S1 image inventory is pinned, bounded and explicitly non-authoritative."""
 
 import copy
+import hashlib
 import json
 import subprocess
+import sys
 
 import pytest
 
@@ -90,6 +92,41 @@ def test_local_inventory_pins_context_id_and_no_network_or_mount(tmp_path):
         assert IMAGE_ID in call
         assert "--volume" not in call and "-v" not in call
     assert report == inventory.inspect(context, "gpu-platform-nri-s1:test", IMAGE_ID, runner=docker)
+
+
+def test_cli_writes_private_full_package_report_without_stdout_package_list(
+    tmp_path, monkeypatch, capsys
+):
+    output = tmp_path / "packages.json"
+    report = {
+        "image_id": IMAGE_ID,
+        "os_packages": [{"name": "base-files", "version": "12"}],
+        "python_packages": [{"name": "gpu-platform-agent", "version": "0.1.0"}],
+    }
+    monkeypatch.setattr(inventory, "inspect", lambda *_: report.copy())
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "inspect",
+            "--context",
+            "unused",
+            "--image",
+            "unused",
+            "--expected-image-id",
+            IMAGE_ID,
+            "--packages-output",
+            str(output),
+        ],
+    )
+    inventory.main()
+    printed = json.loads(capsys.readouterr().out)
+    assert "os_packages" not in printed and "python_packages" not in printed
+    assert json.loads(output.read_text()) == report
+    assert printed["packages_output_sha256"] == hashlib.sha256(output.read_bytes()).hexdigest()
+    assert output.stat().st_mode & 0o077 == 0
+    with pytest.raises(FileExistsError):
+        inventory.main()
 
 
 @pytest.mark.parametrize(

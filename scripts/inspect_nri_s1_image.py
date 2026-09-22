@@ -12,6 +12,7 @@ import subprocess
 from pathlib import Path
 
 from scripts import prepare_nri_s1_image as build
+from scripts.inspect_nri_s1_final_files import write_inventory
 
 IMAGE_ID = re.compile(r"sha256:[a-f0-9]{64}\Z")
 PACKAGE_NAME = re.compile(r"[-_.]+")
@@ -261,8 +262,11 @@ def main(argv=None):
     parser.add_argument("--image", required=True)
     parser.add_argument("--expected-image-id", required=True)
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--packages-output", help="new owner-only package report under /tmp")
     args = parser.parse_args(argv)
     report = inspect(args.context, args.image, args.expected_image_id)
+    if args.packages_output:
+        report["packages_output_sha256"] = write_inventory(args.packages_output, report)
     if not args.full:
         report.pop("os_packages")
         report.pop("python_packages")

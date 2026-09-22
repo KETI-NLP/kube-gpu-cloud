@@ -1,3 +1,25 @@
+# v0.150 현재 상태 — JSON 경계 포함 S1 이미지 오프라인 재빌드·재스캔
+
+2026-09-22 KST, 기반 `38a3b55`, branch main, schema057. [재빌드·스캔 기록](nri-s1-json-offline-rescan.md) →
+[검증 JSON](../evidence/nri-s1-json-offline-rescan-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+v0.148 Kubernetes JSON 경계를 포함한 현재 소스를 잠금 재료로 무네트워크 amd64
+로컬 이미지 `sha256:b0317e050e1f5cc0f64a29a33b6cdab0475d954757bebdae8cc1f28352d4ace5`에
+반영했다. 독립 Syft 파일 hash 6,108개와 같은 DB Grype 275 match row/132 ID
+(Critical10/High63)를 확인했고 v0.145 보고서의 match 원문과 동일하다.
+새 이미지 archive probe와 합성 JSON 거부도 통과했다. 관련 회귀 127건 통과
+(경고 2), 전체 4,347건은 수집만 했다. 첫 기본 샌드박스의 socket/새 `/tmp`
+PostgreSQL 차단은 별도 허용 로컬 재실행으로 해소했다. `RepoDigests=[]`, 위험
+수용·first-party license 결정·scanner 서명/attestation·제품 registry/target/권한/host
+영향 검증은 없다. 기존 보존 DB·실제 cluster/host NRI·중앙 회계 변경 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다. 다음은 남은 Critical/High의
+같은 배포판 수정·실제 입력 도달성과 license 결정, 승인된 registry/target 검증이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.149 현재 상태 — S1 고정 이미지 archive 입력 표면 대조
 
 2026-09-22 KST, 기반 `d87bdcf`, branch main, schema057. [archive 표면·한계](nri-s1-archive-input-surface.md) →

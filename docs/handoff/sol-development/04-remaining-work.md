@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.150: [S1 JSON 경계 포함 이미지 재빌드·독립 재스캔](../../design/nri-s1-json-offline-rescan.md)은
+잠금 로컬 amd64 이미지의 최종 파일 해시 6,108개를 Syft와 대조했고 같은 고정 DB의
+Grype 275 match row/132 ID(Critical10/High63)는 v0.145 보고서 원문과 같다.
+새 이미지의 archive probe·합성 JSON 경계도 통과했다. 관련 회귀 127건 통과,
+전체 4,347건은 수집만 했다. Critical/High 수정·실제 입력 도달성 및 first-party
+license 정책은 미해결이고 `RepoDigests=[]`다. 다음은 같은 배포판 수정판/입력 경로·
+license 결정을 검증하고 별도 승인 범위의 registry pull digest·target/PSA/RBAC/host
+영향을 대조한다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.149: [S1 archive 입력 표면](../../design/nri-s1-archive-input-surface.md)은
 고정 로컬 이미지의 agent/evidence 두 first-party 패키지 82 소스 hash와
 canary/identity 15 import 모듈을 대조했다.
