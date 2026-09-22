@@ -1,3 +1,25 @@
+# v0.145 현재 상태 — S1 outbox 변경 이미지 오프라인 재빌드·재스캔
+
+2026-09-22 KST, 기반 `0f572ea`, branch main, schema057. [로컬 이미지·스캔 기록](nri-s1-outbox-offline-rescan.md) →
+[검증 JSON](../evidence/nri-s1-outbox-offline-rescan-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+v0.144 outbox 변경을 현재 소스로 오프라인 amd64 로컬 이미지
+`sha256:be21e41cddab5d8e031d42c9975fad44f6d7920c687d1a951ed786226a1ef2ba`에
+반영했다. 기존 고정 wheelhouse·pcre2 패치 및 105 dpkg/15 Python을 확인했다.
+독립 Syft는 최종 파일 6,108개 hash를 일치시켰고, 같은 DB의 Grype 275 match row/132 ID
+(Critical10/High63)는 이전과 정확히 같다. 관련 회귀 253건 통과(경고 2), 전체
+4,323건은 수집만 했다. `RepoDigests=[]`, registry/target 검증과 위험 수용은 없다.
+
+이미지 내부 SQLite 설정 확인은 실제 클러스터 NRI 수용이 아니다. 남은 34 ID의
+공급자 소스·수정/실행 경로와 first-party license 결정, 승인된 registry/target·
+PSA/RBAC·host 영향 대조가 필요하다. 기존 DB·cluster/host NRI·중앙 회계 변경은 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.144 현재 상태 — S1 SQLite outbox 기존 파일 입력 사전 검증
 
 2026-09-22 KST, 기반 `ea967a8`, branch main, schema057. [설계·경계](nri-s1-outbox-input-boundary.md) →

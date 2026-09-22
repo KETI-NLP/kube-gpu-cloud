@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.145: [S1 outbox 변경 이미지 로컬 재빌드·재스캔](../../design/nri-s1-outbox-offline-rescan.md)은
+잠금 wheelhouse·pcre2 패치로 새 amd64 image를 만들고 독립 Syft 파일 hash 6,108개 및
+같은 Grype DB 275 match row/132 ID를 확인했다. 관련 시험 253건 통과, 전체 4,323건은
+수집만 했다. Critical10/High63·34 ID 위험 판정, first-party license, registry pull digest,
+대상/PSA/RBAC/host 영향이 남아 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.144: [S1 SQLite outbox 입력 경계](../../design/nri-s1-outbox-input-boundary.md)는
 기존 파일의 owner/단일 링크·고정 스키마 및 `trusted_schema=OFF`를 NRI socket 전
 확인한다. 필수 불변 trigger 누락은 거부하고 과거 archive 스키마는 tail을 보존한다.
