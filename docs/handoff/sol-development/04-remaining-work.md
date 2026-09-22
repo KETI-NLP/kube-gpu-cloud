@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.131: [지정 S1 대상 GET-only snapshot](../../design/nri-s1-target-identity-contract.md)은
+첨부 `local`의 Rancher bootstrap endpoint/CA를 과거 직접 API pin과 구분하고 정확한 두 GET으로
+cluster/workstation1 UID 일치·Ready를 확인했다. kubeconfig mode `0664`는 owner-only가 아니다.
+자격 주체/CREATE·PSA/RBAC, image pull/전체 SBOM·host socket/journal/타 workload 영향은 미검증이며
+실제 dry-run/설치0이다. 이 현재성은 시점 한정이고 S1 `NotReadyForApproval`, P1-O3/V1/V2
+미수용이다. 다음은 노출 범위·권한·공급망·host 영향을 검토하고 허용 범위 내 server admission을
+별도 확인하는 것이다.
+
 2026-09-22 v0.130: [S1 CREATE intent·응답 내구 저널](../../design/nri-s1-install-journal-contract.md)은
 사전 생성 private 디렉터리의 로컬 SQLite에 attempt scope·canonical request/응답·UID·hash head를
 보존한다. 응답 유실/재시작은 Unknown으로 두어 같은 CREATE 재전송과 다음 intent를 막고 rollback

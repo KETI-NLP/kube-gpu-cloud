@@ -1,3 +1,25 @@
+# v0.131 현재 상태 — 지정 S1 대상 읽기 전용 신원 재확인
+
+2026-09-22 KST, 기반 `8877243`, branch main, schema057. [대상 신원 계약](nri-s1-target-identity-contract.md) →
+[검증 JSON](../evidence/nri-s1-target-identity-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+지정 첨부의 `local` context와 Rancher bootstrap TLS pin을 직접 API pin과 구별해 고정한 GET-only
+프로브를 추가했다. 실제 읽기 두 번에서 과거 cluster/workstation1 UID 일치·노드 Ready를 확인했다.
+현재 kubeconfig mode는 `0664`로 owner-only가 아니다. 관련 202시험을 실행·통과했고 전체 4,200개는
+수집만 했다. 오류 본문/자격 원문은 출력·커밋하지 않았다. 처음 두 endpoint pin 실패는 API GET 전에
+멈췄고, sandbox 네트워크 차단 뒤 허용된 읽기 전용 재시도만 성공했다.
+
+이 snapshot은 credential subject/CREATE·PSA/RBAC, image pull/전체 SBOM, host NRI socket/journal,
+타 workload 영향·UID rollback이나 독립 allocation/fence/물리 반환·정산을 검증하지 않는다.
+실제 POST/dry-run/설치/host·DB·중앙 회계 변경은 0이다. S1 `NotReadyForApproval`, P1-O3/V1/V2
+미수용을 유지한다. 다음은 자격 파일 노출 범위와 정확한 S1 권한·PSA·공급망·host 영향 검토 후,
+별도 범위의 server dry-run/실제 canary 및 독립 반환·정산 수용 시험이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.130 현재 상태 — S1 CREATE intent·응답 내구 저널
 
 2026-09-22 KST, 기반 `5e7a718`, branch main, schema057. [설치 저널 계약](nri-s1-install-journal-contract.md) →

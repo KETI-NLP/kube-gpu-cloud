@@ -1,0 +1,171 @@
+"""The S1 target probe is narrow, credential-safe and never installation authority."""
+
+import base64
+import hashlib
+import json
+import subprocess
+
+import pytest
+
+from scripts import probe_nri_s1_target as probe
+
+
+def fixture(tmp_path, monkeypatch):
+    ca = b"synthetic test CA"
+    monkeypatch.setattr(probe, "CA_SHA256", hashlib.sha256(ca).hexdigest())
+    path = tmp_path / "kubeconfig"
+    path.write_text("secret; never include in output")
+    path.chmod(0o600)
+    config = {
+        "current-context": "rancher",
+        "contexts": [{"name": "local", "context": {"cluster": "target", "user": "private"}}],
+        "clusters": [
+            {
+                "name": "target",
+                "cluster": {
+                    "server": probe.SERVER,
+                    "certificate-authority-data": base64.b64encode(ca).decode(),
+                },
+            }
+        ],
+    }
+    namespace = {"metadata": {"uid": probe.CLUSTER_UID}}
+    node = {
+        "metadata": {"name": probe.NODE_NAME, "uid": probe.NODE_UID},
+        "status": {
+            "nodeInfo": {
+                "bootID": "boot-1",
+                "architecture": "amd64",
+                "containerRuntimeVersion": "containerd://fixture",
+            },
+            "conditions": [{"type": "Ready", "status": "True"}],
+        },
+    }
+    return path, config, namespace, node
+
+
+class FakeRunner:
+    def __init__(self, config, namespace, node):
+        self.responses = [config, namespace, node]
+        self.calls = []
+        self.fail_at = None
+
+    def __call__(self, args, **kwargs):
+        self.calls.append(args)
+        assert kwargs == {"capture_output": True, "text": True, "timeout": 15, "check": False}
+        if len(self.calls) == self.fail_at:
+            return subprocess.CompletedProcess(args, 1, "", "secret server error")
+        return subprocess.CompletedProcess(
+            args, 0, json.dumps(self.responses[len(self.calls) - 1]), ""
+        )
+
+
+def test_exact_read_only_snapshot_is_non_authoritative(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    runner = FakeRunner(config, namespace, node)
+    result = probe.probe(path, runner=runner)
+    assert result["historical_cluster_and_node_uid_match"] is True
+    assert result["node_ready"] is True
+    assert result["credential_file_owner_only"] is True
+    assert result["host_socket_or_journal_verified"] is False
+    assert result["credential_subject_or_create_rights_verified"] is False
+    assert result["install_authorized"] is False
+    assert len(runner.calls) == 3
+    assert runner.calls[1][-2:] == ["--raw", "/api/v1/namespaces/kube-system"]
+    assert runner.calls[2][-2:] == ["--raw", "/api/v1/nodes/workstation1"]
+    assert all(call[call.index("--context") + 1] == "local" for call in runner.calls[1:])
+    assert all("post" not in call and "delete" not in call for call in runner.calls)
+    assert "secret" not in json.dumps(result)
+
+
+@pytest.mark.parametrize(
+    "change,reason",
+    [
+        ("server", "S1TargetEndpointChanged"),
+        ("ca", "S1TargetCAChanged"),
+        ("context", "S1TargetContextMissing"),
+        ("insecure", "S1TargetEndpointChanged"),
+    ],
+)
+def test_pin_failure_prevents_api_get(tmp_path, monkeypatch, change, reason):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    cluster = config["clusters"][0]["cluster"]
+    if change == "server":
+        cluster["server"] = "https://changed.invalid"
+    elif change == "ca":
+        cluster["certificate-authority-data"] = base64.b64encode(b"other CA").decode()
+    elif change == "context":
+        config["contexts"][0]["name"] = "changed"
+    else:
+        cluster["insecure-skip-tls-verify"] = True
+    runner = FakeRunner(config, namespace, node)
+    with pytest.raises(ValueError, match=reason):
+        probe.probe(path, runner=runner)
+    assert len(runner.calls) == 1
+
+
+def test_uid_drift_and_unready_are_reported_not_upgraded(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    node["metadata"]["uid"] = "replacement"
+    node["status"]["conditions"][0]["status"] = "False"
+    result = probe.probe(path, runner=FakeRunner(config, namespace, node))
+    assert result["historical_cluster_and_node_uid_match"] is False
+    assert result["node_ready"] is False
+    assert result["install_authorized"] is False
+
+
+def test_deleting_namespace_invalidates_historical_identity(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    namespace["metadata"]["deletionTimestamp"] = "2026-09-22T00:00:00Z"
+    result = probe.probe(path, runner=FakeRunner(config, namespace, node))
+    assert result["historical_cluster_and_node_uid_match"] is False
+    assert result["install_authorized"] is False
+
+
+def test_missing_ca_stops_before_api_get(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    del config["clusters"][0]["cluster"]["certificate-authority-data"]
+    runner = FakeRunner(config, namespace, node)
+    with pytest.raises(ValueError, match="S1TargetCARequired"):
+        probe.probe(path, runner=runner)
+    assert len(runner.calls) == 1
+
+
+def test_invalid_ca_encoding_stops_before_api_get(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    config["clusters"][0]["cluster"]["certificate-authority-data"] = "!invalid!"
+    runner = FakeRunner(config, namespace, node)
+    with pytest.raises(ValueError, match="S1TargetCAInvalid"):
+        probe.probe(path, runner=runner)
+    assert len(runner.calls) == 1
+
+
+def test_credential_mode_reported_and_symlink_rejected(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    path.chmod(0o644)
+    result = probe.probe(path, runner=FakeRunner(config, namespace, node))
+    assert result["credential_file_owner_only"] is False
+    link = tmp_path / "alias"
+    link.symlink_to(path)
+    with pytest.raises(ValueError, match="S1TargetCredentialFileInvalid"):
+        probe.probe(link, runner=FakeRunner(config, namespace, node))
+
+
+def test_failed_get_is_generic_and_never_leaks_server_error(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    runner = FakeRunner(config, namespace, node)
+    runner.fail_at = 2
+    with pytest.raises(ValueError) as exc:
+        probe.probe(path, runner=runner)
+    assert str(exc.value) == "S1TargetReadOnlyRequestFailed"
+    assert "secret" not in str(exc.value)
+    assert len(runner.calls) == 2
+
+
+def test_malformed_api_response_stops_before_node_get(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    runner = FakeRunner(config, namespace, node)
+    runner.responses[1] = "not an object"
+    with pytest.raises(ValueError, match="S1TargetReadOnlyResponseInvalid"):
+        probe.probe(path, runner=runner)
+    assert len(runner.calls) == 2

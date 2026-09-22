@@ -1,0 +1,75 @@
+{
+  "version": "0.131",
+  "date": "2026-09-22",
+  "base_commit": "8877243",
+  "scope": "Exact GET-only snapshot of designated local context and workstation1; no installation",
+  "implementation": {
+    "script": "scripts/probe_nri_s1_target.py",
+    "explicit_kubeconfig_and_local_context": true,
+    "bootstrap_transport_endpoint_and_ca_pinned_separately_from_direct_api": true,
+    "exact_get_paths": [
+      "/api/v1/namespaces/kube-system",
+      "/api/v1/nodes/workstation1"
+    ],
+    "post_dry_run_create_patch_delete": 0,
+    "host_socket_or_journal_reads": 0,
+    "credential_or_raw_api_response_written": false,
+    "install_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "sql_migrations_added": 0
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "execution_cluster_context": "local",
+    "bootstrap_server": "https://rancher.10.1.92.12.sslip.io/k8s/clusters/local",
+    "bootstrap_ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+    "historical_direct_server_not_used": "https://10.1.92.12:6443",
+    "first_attempt_current_context_pin_failed_before_api_get": true,
+    "second_attempt_local_context_direct_server_pin_failed_before_api_get": true,
+    "initial_exact_get_blocked_by_sandbox_network": true,
+    "escalated_exact_read_only_gets_succeeded": 2,
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node_name": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "node_boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "node_architecture": "amd64",
+    "node_container_runtime": "containerd://2.2.3-k3s1",
+    "node_ready": true,
+    "node_unschedulable": false,
+    "historical_cluster_and_node_uid_match": true,
+    "credential_file_mode": "0664",
+    "credential_file_owner_only": false,
+    "credential_subject_or_create_rights_verified": false,
+    "actual_host_nri_or_node_mutations": 0,
+    "existing_35_databases_started_or_migrated": false
+  },
+  "tests": {
+    "new_cases": 12,
+    "selected_run_passed": 202,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "selected_run_elapsed_seconds": 24.72,
+    "total_collected_only": 4200,
+    "full_suite_executed_after_change": false,
+    "environment": "fake kubectl responses for local unit tests; actual target only for two read-only GETs"
+  },
+  "checks": {
+    "ruff_changed_files": "passed",
+    "ruff_format_changed_files": "passed",
+    "mypy_probe": "1 source file, passed",
+    "design_check": "268 requirement rows, 11 original handoff hashes, 2418 local links, balanced fences",
+    "openapi_snapshot": "current",
+    "git_diff_check": "passed",
+    "ruff_packages_scripts_tests": "passed, 668 files already formatted",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "limits": [
+    "Two GETs are a point-in-time identity/Ready snapshot, not NRI socket, journal or installation evidence",
+    "Kubeconfig mode 0664 is not owner-only; no permission change was made to the attachment",
+    "Neither credential subject/CREATE rights nor PSA/RBAC, image digest/full SBOM, host impact or rollback is validated",
+    "S1 NotReadyForApproval; P1-O3/V1/V2 independent allocation/fence/full-release and settlement remain unaccepted"
+  ],
+  "next_development": "Review credential exposure and exact S1 RBAC/PSA, pullable image digest/full SBOM and host/socket/journal impact against approval scope before any CREATE dry-run or install",
+  "next_tests": "Approved scoped server admission dry-run and, separately, UID-recorded S1 live canary/stop and independent allocation/fence/release plus central settlement"
+}
