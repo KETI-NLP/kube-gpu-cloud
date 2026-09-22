@@ -208,7 +208,6 @@ import os
 import signal
 import subprocess
 import sys
-import threading
 from pathlib import Path
 
 script = Path(sys.argv[1])
@@ -229,13 +228,20 @@ def start(self):
         def slow_restore(*args, **kwargs):
             drill.subprocess.Popen = original_popen
             process = original_popen(
-                [sys.executable, "-c", "import time; time.sleep(5)"],
+                [sys.executable, "-c", "import time; time.sleep(60)"],
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
             print(f"RESTORE_PID:{process.pid}", flush=True)
-            threading.Timer(0.25, lambda: os.kill(os.getpid(), signal.SIGTERM)).start()
+            original_poll = process.poll
+
+            def interrupt_on_first_poll():
+                process.poll = original_poll
+                os.kill(os.getpid(), signal.SIGTERM)
+                return original_poll()
+
+            process.poll = interrupt_on_first_poll
             return process
 
         drill.subprocess.Popen = slow_restore
@@ -268,7 +274,7 @@ else:
         ],
         capture_output=True,
         text=True,
-        timeout=15,
+        timeout=30,
         check=False,
     )
     assert result.returncode == 0, result.stderr

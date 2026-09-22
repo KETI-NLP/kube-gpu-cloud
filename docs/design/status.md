@@ -1,3 +1,26 @@
+# v0.155 현재 상태 — 최신 로컬 전수 회귀와 복원 중단 시험 경합 수정
+
+2026-09-22 KST, 기반 `b952710`, branch main, schema057.
+[설계·실행 기록](local-full-regression-current.md) →
+[검증 JSON](../evidence/local-full-regression-current-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+현재 214개 시험 파일의 4,394건을 비중복 4묶음으로 모두 실행한 최초 결과는
+**4,393통과·1실패**였다. 실패는 격리 복원 SIGTERM 시험의 timer 경합으로,
+단독 재현/비재현을 확인한 뒤 첫 `poll()` 동기 신호로 시험을 수정했다.
+수정 파일 **7/7건 통과**, Ruff/형식·설계 무결성 확인. 전체 묶음을 수정 후
+다시 실행한 것은 아니므로 최초 전수를 전수 성공으로 표시하지 않는다. 모든
+4,394개 고유 시험에는 적어도 한 번의 통과 증거가 있다. 새 `/tmp` PostgreSQL만
+사용하고 기존 보존 DB·실제 cluster/host/managed DB/GPU·중앙 회계 변경은 없다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다. 다음은 범위가 지정된
+격리 pilot 대상의 공급망·권한/host 영향, 실제 독립 allocation/fence source와
+중앙 usage/release·원장·Credit 대조 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.154 현재 상태 — S1 보존 JSON 경계 포함 이미지 재빌드·재스캔
 
 2026-09-22 KST, 기반 `664251c`, branch main, schema057.

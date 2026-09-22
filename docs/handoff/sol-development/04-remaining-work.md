@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.155: [최신 로컬 전수 회귀·격리 복원 중단 시험](../../design/local-full-regression-current.md)은
+214개 파일·4,394건을 비중복 실행했다. 최초 결과는 **4,393통과·1실패**이며,
+복원 SIGTERM 시험의 timer 경합을 수정한 뒤 해당 파일 **7/7통과**했다. 수정 후
+전체 묶음 재실행은 없으므로 전수 성공으로 표시하지 않는다. 새 `/tmp` fixture만
+사용했고 실제 allocation/fence·GPU 반환·중앙 정산·동일 설치 사용자 여정 및
+배포 복원 수용은 수행하지 않았다. 다음 필수 티켓은 승인 범위가 명시된 격리
+pilot host·managed DB·registry와 S1 공급망/PSA/RBAC/host 영향 대조, 실제
+P1-O3/V1/V2 수용이다. S1 `NotReadyForApproval`, P1·P2·P3 미수용이다.
+
 2026-09-22 v0.154: [S1 보존 JSON 경계 포함 이미지·재스캔](../../design/nri-s1-retained-json-offline-image.md)은
 잠금 wheelhouse·pcre2 패치의 무네트워크 amd64 로컬 이미지를 만들고 설치 agent
 세 소스와 Syft 파일 해시 6,110개를 대조했다. 같은 Grype DB의 275 match row/132 ID
