@@ -1,3 +1,24 @@
+# v0.134 현재 상태 — S1 cluster-scope RBAC 이름 읽기 전용 점검
+
+2026-09-22 KST, 기반 `0e50573`, branch main, schema057. [RBAC 이름 검토](nri-s1-cluster-rbac-name-review.md) →
+[검증 JSON](../evidence/nri-s1-cluster-rbac-name-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+기존 endpoint/CA·cluster/node pin에 두 S1 Namespace와 후보 ClusterRole/Binding의 정확한 이름 GET을
+묶고 전후 UID·boot·Ready를 재검사했다. 실제 8개 API GET에서 4개 이름 모두 부재, cluster/node
+신원은 전후 일치했다. 로컬 관련 158시험 통과, 전체 4,224개는 수집만 했다. 자격 파일 mode `0664`는
+owner-only가 아니다. 이름 부재는 CREATE/`bind`/`escalate` 권한·PSA/Pod admission·host NRI 안전성의
+증거가 아니다. 실제 POST/dry-run/설치·host·DB·중앙 회계 변경은 0이다.
+
+registry pull digest/독립 전체 SBOM, 정확한 PSA 기본값·RBAC 주체/권한, host socket/journal·타 workload
+지연/중단 영향은 미검증이다. S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용을 유지한다. 다음은
+공급망과 권한·host 영향/승인 범위를 확정하고, 그 뒤 별도 허용 범위의 server admission 및 실제 canary를
+검증하는 것이다. 독립 allocation/fence·GPU 반환·정산은 그 후에도 별도 수용 조건이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.133 현재 상태 — 현재 소스 S1 오프라인 amd64 이미지·layer 검사
 
 2026-09-22 KST, 기반 `348a7f1`, branch main, schema057. [오프라인 OCI 계약](nri-s1-offline-oci-build-contract.md) →

@@ -23,6 +23,11 @@ NODE_UID = "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2"
 NODE_NAME = "workstation1"
 CONTEXT_NAME = "local"
 ADMISSION_NAMESPACES = ("gpu-platform-source-system1", "gpu-platform-source-trial1")
+CLUSTER_SCOPE_NAMES = (
+    ("ClusterRole", "clusterroles", "clusterroles.rbac.authorization.k8s.io"),
+    ("ClusterRoleBinding", "clusterrolebindings", "clusterrolebindings.rbac.authorization.k8s.io"),
+)
+CLUSTER_SCOPE_NAME = "boundary-observer-scope1"
 
 
 def _run(args, runner):
@@ -91,7 +96,40 @@ def _namespace_snapshot(base, name, runner):
     }
 
 
-def probe(kubeconfig, *, admission_namespaces=False, runner=subprocess.run):
+def _cluster_scope_snapshot(base, kind, plural, error_resource, runner):
+    path = f"/apis/rbac.authorization.k8s.io/v1/{plural}/{CLUSTER_SCOPE_NAME}"
+    args = [*base, path]
+    result = runner(args, capture_output=True, text=True, timeout=15, check=False)
+    if result.returncode:
+        expected = (
+            f'Error from server (NotFound): {error_resource} "{CLUSTER_SCOPE_NAME}" not found'
+        )
+        if result.stderr.strip() == expected and not result.stdout:
+            return {"kind": kind, "name": CLUSTER_SCOPE_NAME, "exists": False}
+        raise ValueError("S1ClusterScopeNameReadOnlyRequestFailed")
+    if len(result.stdout) > 4 * 1024 * 1024:
+        raise ValueError("S1ClusterScopeNameReadOnlyResponseInvalid")
+    try:
+        row = json.loads(result.stdout)
+    except ValueError as exc:
+        raise ValueError("S1ClusterScopeNameReadOnlyResponseInvalid") from exc
+    if not isinstance(row, dict) or not isinstance(row.get("metadata"), dict):
+        raise ValueError("S1ClusterScopeNameReadOnlyResponseInvalid")
+    metadata = row["metadata"]
+    if row.get("kind") != kind or metadata.get("name") != CLUSTER_SCOPE_NAME:
+        raise ValueError("S1ClusterScopeNameReadOnlyResponseInvalid")
+    return {
+        "kind": kind,
+        "name": CLUSTER_SCOPE_NAME,
+        "exists": True,
+        "uid": metadata.get("uid"),
+        "deleting": metadata.get("deletionTimestamp") is not None,
+    }
+
+
+def probe(
+    kubeconfig, *, admission_namespaces=False, cluster_scope_names=False, runner=subprocess.run
+):
     """GET only kube-system and workstation1 after exact endpoint/CA pin."""
     path = Path(kubeconfig)
     info = os.lstat(path)
@@ -147,7 +185,7 @@ def probe(kubeconfig, *, admission_namespaces=False, runner=subprocess.run):
         "credential_subject_or_create_rights_verified": False,
         "install_authorized": False,
     }
-    if admission_namespaces:
+    if admission_namespaces or cluster_scope_names:
         if (
             not matches
             or not ready
@@ -156,9 +194,20 @@ def probe(kubeconfig, *, admission_namespaces=False, runner=subprocess.run):
             or not report["node_container_runtime"]
         ):
             raise ValueError("S1TargetIdentityNotCurrent")
-        report["admission_namespace_snapshots"] = [
-            _namespace_snapshot(base, name, runner) for name in ADMISSION_NAMESPACES
-        ]
+        if admission_namespaces:
+            report["admission_namespace_snapshots"] = [
+                _namespace_snapshot(base, name, runner) for name in ADMISSION_NAMESPACES
+            ]
+            report["namespace_psa_or_workload_admission_verified"] = False
+        if cluster_scope_names:
+            report["cluster_scope_name_snapshots"] = [
+                _cluster_scope_snapshot(base, kind, plural, error_resource, runner)
+                for kind, plural, error_resource in CLUSTER_SCOPE_NAMES
+            ]
+            report["cluster_scope_name_snapshot_clear"] = all(
+                not row["exists"] for row in report["cluster_scope_name_snapshots"]
+            )
+            report["namespaced_candidate_objects_checked"] = False
         final_cluster = _run([*base, "/api/v1/namespaces/kube-system"], runner)
         final_node = _run([*base, "/api/v1/nodes/" + NODE_NAME], runner)
         final_meta = final_node.get("metadata", {})
@@ -178,7 +227,6 @@ def probe(kubeconfig, *, admission_namespaces=False, runner=subprocess.run):
             )
         ):
             raise ValueError("S1TargetChangedDuringNamespaceSnapshot")
-        report["namespace_psa_or_workload_admission_verified"] = False
     return report
 
 
@@ -186,10 +234,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Exact GET-only S1 target identity snapshot")
     parser.add_argument("--kubeconfig", required=True)
     parser.add_argument("--admission-namespaces", action="store_true")
+    parser.add_argument("--cluster-scope-names", action="store_true")
     args = parser.parse_args(argv)
     print(
         json.dumps(
-            probe(args.kubeconfig, admission_namespaces=args.admission_namespaces), sort_keys=True
+            probe(
+                args.kubeconfig,
+                admission_namespaces=args.admission_namespaces,
+                cluster_scope_names=args.cluster_scope_names,
+            ),
+            sort_keys=True,
         )
     )
 

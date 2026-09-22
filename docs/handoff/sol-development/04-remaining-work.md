@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.134: [S1 cluster-scope RBAC 이름 점검](../../design/nri-s1-cluster-rbac-name-review.md)은
+지정 `local`의 후보 ClusterRole/Binding 정확한 이름과 두 Namespace를 전후 cluster/node UID·boot·Ready
+대조 사이에서 GET했다. 실제 4개 이름 모두 부재지만 CREATE/`bind`/`escalate` 권한·PSA/hostPath 수용이나
+다른 workload 안전성은 증명하지 않는다. 자격 mode `0664`, registry pull digest/독립 전체 SBOM,
+host socket/journal 영향과 중단 범위가 남아 S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+다음은 공급망·정확한 권한/PSA·host 영향의 승인 대조 후 별도 범위의 server admission과 canary다.
+
 2026-09-22 v0.133: [현재 소스 S1 오프라인 OCI 빌드](../../design/nri-s1-offline-oci-build-contract.md)는
 첫 무네트워크 빌드에서 제3자 wheel 누락을 확인·수정하고 잠긴 SHA256 wheelhouse를 강제했다.
 현재 amd64 로컬 image의 config/rootfs·8 layer 바이트와 패키지 inventory를 확인했다. 독립 전체

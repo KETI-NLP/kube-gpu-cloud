@@ -1,0 +1,78 @@
+{
+  "version": "0.134",
+  "date": "2026-09-22",
+  "base_commit": "0e50573",
+  "scope": "Pinned exact GET-only S1 Namespace and cluster-scope RBAC name snapshot; not CREATE, admission or NRI install authority",
+  "implementation": {
+    "new_exact_cluster_scope_get_paths": [
+      "/apis/rbac.authorization.k8s.io/v1/clusterroles/boundary-observer-scope1",
+      "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/boundary-observer-scope1"
+    ],
+    "reused_exact_namespace_get_paths": [
+      "/api/v1/namespaces/gpu-platform-source-system1",
+      "/api/v1/namespaces/gpu-platform-source-trial1"
+    ],
+    "api_get_count_combined_snapshot": 8,
+    "exact_404_only_means_name_absent_at_snapshot": true,
+    "forbidden_or_ambiguous_error_treated_as_absence": false,
+    "identity_uid_boot_runtime_ready_bracketed": true,
+    "namespaced_candidate_objects_checked": false,
+    "post_create_patch_delete_or_dryrun": 0,
+    "install_authorized": false,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "actual_environment": {
+    "development_host": "san-Precision-5820-Tower",
+    "execution_cluster_context": "local",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node_name": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "node_boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "node_ready": true,
+    "identity_stable_during_eight_get_snapshot": true,
+    "candidate_namespaces": [
+      {"name": "gpu-platform-source-system1", "exists": false},
+      {"name": "gpu-platform-source-trial1", "exists": false}
+    ],
+    "candidate_cluster_scope_names": [
+      {"kind": "ClusterRole", "name": "boundary-observer-scope1", "exists": false},
+      {"kind": "ClusterRoleBinding", "name": "boundary-observer-scope1", "exists": false}
+    ],
+    "credential_file_mode": "0664",
+    "credential_file_owner_only": false,
+    "actual_psa_or_pod_admission_verified": false,
+    "actual_sa_rbac_bind_escalate_or_create_rights_verified": false,
+    "host_socket_journal_or_other_workload_impact_verified": false,
+    "actual_cluster_or_host_mutations": 0,
+    "existing_35_databases_started_or_migrated": false
+  },
+  "tests": {
+    "new_cases": 6,
+    "selected_run_passed": 158,
+    "selected_run_failed": 0,
+    "selected_run_warnings": 2,
+    "total_collected_only": 4224,
+    "full_suite_executed_after_change": false,
+    "environment": "Synthetic kubectl response and S1 local regression with scoped AF_UNIX/loopback permission; actual target only for eight read-only GETs",
+    "initial_test_invocation_issue": "The pytest executable did not include repository root on sys.path; python -m pytest ran the selected tests successfully"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed, 670 files already formatted",
+    "mypy_probe": "1 source file, passed",
+    "design_check": "268 requirement rows, 11 original handoff hashes, 2433 local links, balanced fences",
+    "openapi_snapshot": "current",
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "limits": [
+    "GET 404 is a point-in-time name snapshot, not authorization, reservation, or admission",
+    "Missing namespaces prevent namespaced ServiceAccount/Role/Binding/Pod object checks and future PSA default determination",
+    "ClusterRole/Binding creation and bind/escalate authority, projected token and actual SA rights are unverified",
+    "NRI socket/journal permissions, registration effect on other node workloads, rollback and full image supply-chain proof remain unverified",
+    "S1 NotReadyForApproval and P1-O3/V1/V2 independent allocation/fence/full physical GPU return and central settlement unaccepted"
+  ],
+  "next_development": "Obtain approved registry pullable digest and independent complete image SBOM; inspect exact PSA defaults, caller/SA RBAC and host socket/journal/other-workload impact against approval",
+  "next_tests": "Only after scoped authority review, server admission dry-run; separately approved UID-recorded S1 NRI canary/stop and independent release/accounting acceptance"
+}

@@ -86,6 +86,41 @@ class NamespaceRunner(FakeRunner):
         return subprocess.CompletedProcess(args, 0, json.dumps(value), "")
 
 
+class CandidateRunner(FakeRunner):
+    def __init__(self, config, namespace, node, *, rbac=None):
+        super().__init__(config, namespace, node)
+        self.rbac = rbac or {}
+        self.after_namespace = namespace
+        self.after_node = node
+
+    def __call__(self, args, **kwargs):
+        if len(self.calls) < 3:
+            return super().__call__(args, **kwargs)
+        self.calls.append(args)
+        assert kwargs == {"capture_output": True, "text": True, "timeout": 15, "check": False}
+        path = args[-1]
+        for kind, plural, error_resource in probe.CLUSTER_SCOPE_NAMES:
+            if path == f"/apis/rbac.authorization.k8s.io/v1/{plural}/{probe.CLUSTER_SCOPE_NAME}":
+                value = self.rbac.get(kind)
+                if value is None:
+                    return subprocess.CompletedProcess(
+                        args,
+                        1,
+                        "",
+                        f'Error from server (NotFound): {error_resource} "{probe.CLUSTER_SCOPE_NAME}" not found',
+                    )
+                if value == "forbidden":
+                    return subprocess.CompletedProcess(args, 1, "", "secret RBAC denial detail")
+                return subprocess.CompletedProcess(args, 0, json.dumps(value), "")
+        if path.startswith("/api/v1/namespaces/gpu-platform-source-"):
+            name = path.rsplit("/", 1)[-1]
+            return subprocess.CompletedProcess(
+                args, 1, "", f'Error from server (NotFound): namespaces "{name}" not found'
+            )
+        value = self.after_namespace if path.endswith("kube-system") else self.after_node
+        return subprocess.CompletedProcess(args, 0, json.dumps(value), "")
+
+
 def test_exact_read_only_snapshot_is_non_authoritative(tmp_path, monkeypatch):
     path, config, namespace, node = fixture(tmp_path, monkeypatch)
     runner = FakeRunner(config, namespace, node)
@@ -262,4 +297,76 @@ def test_admission_namespace_snapshot_rejects_node_reboot_race(tmp_path, monkeyp
     runner.after_node["status"]["nodeInfo"]["bootID"] = "new-boot"
     with pytest.raises(ValueError, match="S1TargetChangedDuringNamespaceSnapshot"):
         probe.probe(path, admission_namespaces=True, runner=runner)
+    assert len(runner.calls) == 7
+
+
+def test_cluster_scope_exact_gets_are_bracketed_and_non_authoritative(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    runner = CandidateRunner(config, namespace, node)
+    report = probe.probe(path, admission_namespaces=True, cluster_scope_names=True, runner=runner)
+    assert report["cluster_scope_name_snapshot_clear"] is True
+    assert [row["exists"] for row in report["cluster_scope_name_snapshots"]] == [False, False]
+    assert report["namespaced_candidate_objects_checked"] is False
+    assert report["install_authorized"] is False
+    assert [call[-1] for call in runner.calls[3:]] == [
+        *(f"/api/v1/namespaces/{name}" for name in probe.ADMISSION_NAMESPACES),
+        *(
+            f"/apis/rbac.authorization.k8s.io/v1/{plural}/{probe.CLUSTER_SCOPE_NAME}"
+            for _, plural, _ in probe.CLUSTER_SCOPE_NAMES
+        ),
+        "/api/v1/namespaces/kube-system",
+        "/api/v1/nodes/workstation1",
+    ]
+    assert len(runner.calls) == 9
+    assert "secret" not in json.dumps(report)
+
+
+def test_cluster_scope_existing_name_blocks_clear_snapshot(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    runner = CandidateRunner(
+        config,
+        namespace,
+        node,
+        rbac={
+            "ClusterRole": {
+                "kind": "ClusterRole",
+                "metadata": {"name": probe.CLUSTER_SCOPE_NAME, "uid": "existing-uid"},
+            }
+        },
+    )
+    report = probe.probe(path, cluster_scope_names=True, runner=runner)
+    assert report["cluster_scope_name_snapshot_clear"] is False
+    assert report["cluster_scope_name_snapshots"][0]["uid"] == "existing-uid"
+    assert report["install_authorized"] is False
+
+
+@pytest.mark.parametrize(
+    "value,reason",
+    [
+        ("forbidden", "S1ClusterScopeNameReadOnlyRequestFailed"),
+        (
+            {"kind": "Role", "metadata": {"name": probe.CLUSTER_SCOPE_NAME}},
+            "S1ClusterScopeNameReadOnlyResponseInvalid",
+        ),
+        ([], "S1ClusterScopeNameReadOnlyResponseInvalid"),
+    ],
+)
+def test_cluster_scope_read_denial_or_invalid_response_fails_closed(
+    tmp_path, monkeypatch, value, reason
+):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    runner = CandidateRunner(config, namespace, node, rbac={"ClusterRole": value})
+    with pytest.raises(ValueError, match=reason) as exc:
+        probe.probe(path, cluster_scope_names=True, runner=runner)
+    assert "secret" not in str(exc.value)
+    assert len(runner.calls) == 4
+
+
+def test_cluster_scope_snapshot_rejects_identity_race(tmp_path, monkeypatch):
+    path, config, namespace, node = fixture(tmp_path, monkeypatch)
+    runner = CandidateRunner(config, namespace, node)
+    runner.after_node = json.loads(json.dumps(node))
+    runner.after_node["status"]["nodeInfo"]["bootID"] = "rebooted"
+    with pytest.raises(ValueError, match="S1TargetChangedDuringNamespaceSnapshot"):
+        probe.probe(path, cluster_scope_names=True, runner=runner)
     assert len(runner.calls) == 7
