@@ -1,3 +1,23 @@
+# v0.146 현재 상태 — 이미지 내 FTS5 원장 거부와 공급자 범위 충돌 재확인
+
+2026-09-22 KST, 기반 `dada713`, branch main, schema057. [입력·공급자 검토](nri-s1-sqlite-boundary-and-vendor-conflicts.md) →
+[검증 JSON](../evidence/nri-s1-sqlite-boundary-vendor-conflicts-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+v0.145 고정 로컬 이미지에서 무해한 FTS5 테이블이 추가된 합성 outbox의 재개방은
+`OutboxSchemaChanged`로 거부됐고 DB 바이트는 그대로였다. 손상 페이지·`MATCH`는
+실행하지 않아 SQLite parser 안전성이나 CVE 수정 증거가 아니다. 공식 Debian/상류
+기록과 이미지 패키지 버전을 대조한 Perl·glibc·zlib 충돌 3건은 여전히 pending/waiver 0이다.
+관련 회귀 86건 통과(경고 2), 전체 4,324건은 수집만 했다.
+
+first-party license 결정과 나머지 CVE 수정/입력 경로, 승인된 registry/target·
+PSA/RBAC·host 영향 수용이 남았다. 기존 DB·cluster/host NRI·중앙 회계 변경은 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.145 현재 상태 — S1 outbox 변경 이미지 오프라인 재빌드·재스캔
 
 2026-09-22 KST, 기반 `0f572ea`, branch main, schema057. [로컬 이미지·스캔 기록](nri-s1-outbox-offline-rescan.md) →

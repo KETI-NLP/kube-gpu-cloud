@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.146: [S1 이미지 내 FTS5 원장 경계·공급자 충돌](../../design/nri-s1-sqlite-boundary-and-vendor-conflicts.md)은
+무해한 합성 FTS5 스키마의 outbox 재개방을 고정 이미지 SQLite 3.40.1에서 거부하고
+거부 DB byte 불변을 확인했다. Perl/glibc/zlib의 Debian 상태·상류 범위 충돌 3건은
+여전히 pending/waiver 0이며 관련 회귀 86건 통과, 전체 4,324건은 수집만 했다.
+malformed FTS5 parser 안전성, 남은 CVE 수정/실행 경로, first-party license 정책,
+registry pull digest/대상/PSA/RBAC/host 영향이 남아 S1 `NotReadyForApproval`, P1-O3/V1/V2
+미수용이다.
+
 2026-09-22 v0.145: [S1 outbox 변경 이미지 로컬 재빌드·재스캔](../../design/nri-s1-outbox-offline-rescan.md)은
 잠금 wheelhouse·pcre2 패치로 새 amd64 image를 만들고 독립 Syft 파일 hash 6,108개 및
 같은 Grype DB 275 match row/132 ID를 확인했다. 관련 시험 253건 통과, 전체 4,323건은
