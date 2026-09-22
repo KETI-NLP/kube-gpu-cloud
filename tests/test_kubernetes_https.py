@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import os
 import ssl
@@ -21,6 +22,55 @@ from test_cpu_jobs import cmd
 from test_cpu_jobs import cpu as cpu_fixture
 
 cpu = cpu_fixture
+
+
+@pytest.mark.parametrize(
+    "raw,reason",
+    [
+        (b'{"metadata":{"uid":"first","uid":"second"}}', "duplicate field"),
+        (b'{"kind":"Node","kind":"Namespace"}', "duplicate field"),
+        (b'{"status":{"value":NaN}}', "non-finite number"),
+        (b'{"status":{"value":Infinity}}', "non-finite number"),
+        (b'{"status":{"value":1e999}}', "non-finite number"),
+        (b'{"status":', "invalid"),
+        (b"\xff", "invalid"),
+    ],
+)
+def test_kubernetes_json_response_rejects_ambiguous_identity_fields(tmp_path, raw, reason):
+    token = tmp_path / "token"
+    token.write_text("scoped-token")
+    token.chmod(0o600)
+
+    class Opener:
+        def open(self, request, timeout):
+            assert request.get_header("Authorization") == "Bearer scoped-token"
+            assert timeout == 5
+            return io.BytesIO(raw)
+
+    transport = KubernetesHTTPS.__new__(KubernetesHTTPS)
+    transport.config = {"server": "https://kubernetes.default.svc", "token_file": str(token)}
+    transport.http = Opener()
+    with pytest.raises(ProtocolError, match=reason):
+        transport.request("GET", "/api/v1/nodes/workstation1")
+
+
+def test_kubernetes_json_response_accepts_unambiguous_nested_object(tmp_path):
+    token = tmp_path / "token"
+    token.write_text("scoped-token")
+    token.chmod(0o600)
+
+    class Opener:
+        def open(self, _request, timeout):
+            assert timeout == 5
+            return io.BytesIO(b'{"metadata":{"uid":"one"},"status":{"ready":true}}')
+
+    transport = KubernetesHTTPS.__new__(KubernetesHTTPS)
+    transport.config = {"server": "https://kubernetes.default.svc", "token_file": str(token)}
+    transport.http = Opener()
+    assert transport.request("GET", "/api/v1/nodes/workstation1") == {
+        "metadata": {"uid": "one"},
+        "status": {"ready": True},
+    }
 
 
 def test_private_projected_token_rotation_and_file_boundary(tmp_path, monkeypatch):

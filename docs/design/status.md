@@ -1,3 +1,23 @@
+# v0.148 현재 상태 — S1 Kubernetes 신원 응답 JSON 모호성 거부
+
+2026-09-22 KST, 기반 `d26520e`, branch main, schema057. [입력 경계·공급자 검토](nri-s1-kubernetes-json-input-boundary.md) →
+[검증 JSON](../evidence/nri-s1-kubernetes-json-input-boundary-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은 `git log -1`로 확인한다.
+
+S1 시작 시 Kubernetes SelfSubjectReview·Namespace·Node 신원 응답을 처리하는 공유 HTTPS JSON
+경계에서 중복 객체 키·비유한 숫자·깨진 UTF-8/JSON을 거부한다. 합성 중복 UID는 outbox 생성과
+NRI 연결 전에 중단됐다. 로컬 TLS·S1/CPU 관련 회귀 80건 통과(경고 2), 전체 4,342건은
+수집만 했다. 기본 샌드박스 socket/새 `/tmp` PostgreSQL 차단은 허용된 로컬 재실행에서
+별도로 해소했다. 공식 Debian 추적기에서 현재 이미지 OpenSSL 4건·SQLite FTS5 2건의
+Bookworm 상태는 여전히 vulnerable이다. 이 입력 보강은 6건의 CVE 수정·비도달성 증거가
+아니다. 같은 배포판 수정판·나머지 입력 경로·first-party license 결정과 승인된 registry/
+target·PSA/RBAC·host 영향이 남았다. 기존 보존 DB·cluster/host NRI·중앙 회계 변경은 0,
+S1 `NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.147 현재 상태 — 재빌드 S1 이미지에 CVE 검토 내용 재생
 
 2026-09-22 KST, 기반 `9a5734e`, branch main, schema057. [재생 계약](nri-s1-cve-review-replay.md) →

@@ -4,10 +4,13 @@ import json
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
 from uuid import uuid4
 
 import pytest
 from gpu_platform_agent import nri_canary
+from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
 from gpu_platform_agent.nri_canary import observe, open_source
 from gpu_platform_agent.nri_identity import SourceIdentity
 from gpu_platform_agent.observation_outbox import ObservationOutbox
@@ -169,6 +172,34 @@ def test_authenticated_scope_mismatch_blocks_outbox_before_register(material, ch
         ("GET", "/api/v1/namespaces/kube-system"),
         ("GET", "/api/v1/nodes/workstation1"),
     ]
+
+
+def test_duplicate_kubernetes_identity_field_blocks_source_before_outbox(material, tmp_path):
+    source, secret, path, registered, _, identity = material
+    token = tmp_path / "token"
+    token.write_text("scoped-token")
+    token.chmod(0o600)
+    principal = identity.principal
+    cluster_uid = registered["registration"]["scope"]["cluster_uid"]
+    responses = iter(
+        [
+            json.dumps({"status": {"userInfo": {"username": principal}}}).encode(),
+            ('{"metadata":{"uid":"' + cluster_uid + '","uid":"' + cluster_uid + '"}}').encode(),
+        ]
+    )
+
+    class Opener:
+        def open(self, _request, timeout):
+            assert timeout == 5
+            return BytesIO(next(responses))
+
+    transport = KubernetesHTTPS.__new__(KubernetesHTTPS)
+    transport.config = {"server": "https://kubernetes.default.svc", "token_file": str(token)}
+    transport.http = Opener()
+    identity.api = transport
+    with pytest.raises(ProtocolError, match="duplicate field"):
+        open_source(source, secret, path, identity=identity)
+    assert not path.exists()
 
 
 def test_identity_required_and_boot_swap_during_three_requests_fails(material):

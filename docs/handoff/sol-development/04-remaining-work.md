@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-22 v0.148: [S1 Kubernetes JSON 신원 경계](../../design/nri-s1-kubernetes-json-input-boundary.md)는
+공유 HTTPS 응답의 중복 키·비유한 숫자·깨진 JSON/UTF-8을 거부하고 합성 중복 UID가 outbox
+생성 전에 중단됨을 시험했다. 관련 회귀 80건 통과, 전체 4,342건은 수집만 했다.
+현재 이미지 OpenSSL 4건·SQLite FTS5 2건은 공식 Debian 추적기에서 Bookworm vulnerable이고,
+입력 경계 강화는 CVE 수정·전체 비도달성 근거가 아니다. 나머지 실제 입력 경로·같은 배포판
+수정판·first-party license, registry pull digest/target/PSA/RBAC/host 영향이 남아 S1
+`NotReadyForApproval`, P1-O3/V1/V2 미수용이다.
+
 2026-09-22 v0.147: [S1 CVE 검토 재생](../../design/nri-s1-cve-review-replay.md)은 두 로컬 이미지의
 고정 private SBOM·Grype 보고서·동일 DB를 읽기 전용으로 대조해 전체 match와 패키지
 source/license metadata가 같음을 확인하고 Critical/High 34개 검토 내용을 새 이미지에 재생했다.

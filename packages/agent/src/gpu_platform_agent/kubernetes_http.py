@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 import re
 import ssl
@@ -24,6 +25,38 @@ class KubernetesError(Exception):
     def __init__(self, status):
         self.status = status
         super().__init__(f"Kubernetes API status {status}")
+
+
+def _unique_json_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ProtocolError("Kubernetes JSON response has duplicate field")
+        result[key] = value
+    return result
+
+
+def _nonfinite_json_number(_value):
+    raise ProtocolError("Kubernetes JSON response has non-finite number")
+
+
+def _finite_json_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise ProtocolError("Kubernetes JSON response has non-finite number")
+    return number
+
+
+def _decode_json_response(data):
+    try:
+        return json.loads(
+            data.decode("utf-8"),
+            object_pairs_hook=_unique_json_pairs,
+            parse_constant=_nonfinite_json_number,
+            parse_float=_finite_json_float,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ProtocolError("Kubernetes JSON response invalid") from error
 
 
 def read_private_token(path):
@@ -153,6 +186,6 @@ class KubernetesHTTPS:
                 data = response.read(limit + 1)
                 if len(data) > limit or (text and len(data) == limit):
                     raise ProtocolError("Kubernetes response exceeds limit")
-                return data.decode("utf-8") if text else json.loads(data)
+                return data.decode("utf-8") if text else _decode_json_response(data)
         except urllib.error.HTTPError as error:
             raise KubernetesError(error.code) from None
