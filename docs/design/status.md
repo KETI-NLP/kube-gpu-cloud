@@ -1,3 +1,23 @@
+# v0.121 현재 상태 — NRI 정상 idle과 내구 outbox 경계
+
+2026-09-22 KST, 기반 `f705cb5`, branch main, schema057. [idle 계약](nri-observer-idle-contract.md) →
+[검증 JSON](../evidence/nri-observer-idle-2026-09-22.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md) 순서로 읽는다. 최종 commit은 `git log -1`로 확인한다.
+
+등록·동기화된 NRI 세션의 정상 무이벤트 대기는 Gap이나 새 head를 만들지 않도록 로컬 구현했다. 등록 중 timeout,
+잘린 mux/ttrpc frame, EOF 및 sink 불확정은 기존 Gap/닫힘을 유지한다. socketpair와 private SQLite outbox의
+idle→callback 성공 ACK→재시작 조회·민감 필드 제거를 시험했다. 관련 실행 수와 전체 수집 수는 검증 JSON에
+분리해 기록한다. 실제 NRI socket/plugin 등록·노드 변경·GPU 물리 반환·독립 allocation/fence/정산은 없고,
+기존 CPU live 시험·managed DB/host 미수용 상태는 유지된다.
+
+다음은 P1 source S1 배포 가능 artifact, host socket/journal의 정확한 권한·영향/rollback과 현재 UID/boot를
+고정한 뒤 승인 범위와 대조하고 실제 canary를 검증하는 것이다. 승인 전에는 등록하지 않는다. 이후 독립
+allocation/fence/full release와 P1-V1/V2, P2-D1/P3-V2 실제 수용을 진행한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.120 현재 상태 — 실제 CPU serving worker DB 경로 복구
 
 2026-09-22 KST, 기반 `0c2dd17`, branch main, schema057. [실제 CPU/worker 계약](pilot-serving-worker-control-live.md) →

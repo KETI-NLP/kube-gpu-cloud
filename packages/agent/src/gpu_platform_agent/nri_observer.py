@@ -171,18 +171,28 @@ class NriObserverSession:
         self._gap("LocalClose")
         self.connection.close()
 
-    def poll(self, *, timeout: float = 2.0) -> int:
+    def poll(self, *, timeout: float = 2.0, allow_idle: bool = False) -> int:
         require(
-            self.state not in ("New", "Gap", "Closed") and 0 < timeout <= 30, "SessionNotActive"
+            self.state not in ("New", "Gap", "Closed")
+            and 0 < timeout <= 30
+            and type(allow_idle) is bool,
+            "SessionNotActive",
         )
         deadline = time.monotonic() + timeout
         try:
             while True:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
+                    if allow_idle and self.ready and not self.decoder.partial:
+                        return 0
                     raise TimeoutError
                 self.connection.settimeout(remaining)
-                raw = self.connection.recv(16384)
+                try:
+                    raw = self.connection.recv(16384)
+                except TimeoutError:
+                    if allow_idle and self.ready and not self.decoder.partial:
+                        return 0
+                    raise
                 if not raw:
                     self.decoder.eof()
                     raise EOFError

@@ -1,0 +1,58 @@
+{
+  "version": "0.121",
+  "date": "2026-09-22",
+  "base_commit": "f705cb5",
+  "scope": "P1-O1/O2 S0 local NRI observer idle and durable projection boundary; no live plugin registration or allocation authority",
+  "implementation": {
+    "ready_session_idle_returns_zero_without_new_head": true,
+    "default_probe_timeout_still_gaps": true,
+    "handshake_or_partial_frame_timeout_still_gaps": true,
+    "sink_timeout_not_treated_as_idle_or_acked": true,
+    "durable_outbox_reopen_and_head_lookup": true,
+    "central_usage_release_ledger_credit_changed": false,
+    "new_sql_migrations": 0
+  },
+  "tests": {
+    "new_cases_collected": 7,
+    "expanded_run": {
+      "selected_cases": 147,
+      "passed": 147,
+      "failed": 0,
+      "elapsed_seconds": 219.89,
+      "selection": [
+        "tests/test_nri_protocol.py",
+        "tests/test_observation_outbox.py",
+        "tests/test_observation_ingest.py",
+        "tests/test_observation_bindings.py",
+        "tests/test_user_serving_observations.py",
+        "tests/test_observation_contract.py",
+        "tests/test_observation_archive_outbox.py"
+      ],
+      "environment": "development-host socketpair, private temporary SQLite outbox, local API and disposable PostgreSQL fixtures"
+    },
+    "warnings": 2,
+    "total_collected_only": 4067,
+    "full_suite_executed_after_change": false,
+    "prior_full_suite": "a11fe09: 4053/4053 local tests, before newer changes"
+  },
+  "checks": {
+    "ruff_changed_python_files": "passed",
+    "ruff_format_changed_python_files": "passed",
+    "git_diff_check": "passed",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "protected_sql_001_053_uv_lock_original_11_and_frozen_45_modified": false
+  },
+  "live": {
+    "cluster_or_host_mutations": 0,
+    "nri_host_socket_access_or_plugin_registration": false,
+    "gpu_allocation_fence_or_physical_return_verified": false,
+    "managed_database_contact": false
+  },
+  "limits": [
+    "An idle return is not a heartbeat, source freshness proof, GPU release, or accounting eligibility",
+    "S0 socketpair and local outbox are not live NRI runtime or node evidence",
+    "P1-O3/V1 full allocation/fence/accounting, V2 GPU model, P2-D1/P3-V2 operational recovery, and P3-RC remain unaccepted"
+  ],
+  "next_development": "Prepare the P1 source S1 deployable image and bounded manifest with exact NRI socket/journal permissions, source/node/boot pins, impact and UID-guarded rollback; compare with current approval before any plugin registration",
+  "next_tests": "Offline render and security/rollback checks, then approved actual NRI raw/head/ACK/Gap/restart and runtime impact canary; separately prove independent allocation/fence/full release before existing central usage/release and ledger/Credit settlement, followed by two-node GPU user model and managed DB/host restore acceptance"
+}

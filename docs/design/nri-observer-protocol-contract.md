@@ -1,5 +1,7 @@
 # v0.49 NRI 관측 프로토콜 구현·호환 검증
 
+후속 v0.121의 정상 idle/부분 frame timeout 계약은 [idle 경계](nri-observer-idle-contract.md)를 따른다. 아래의 timeout 설명은 당시 기본 probe 동작이며 현재 `allow_idle=True` 호출의 정상 idle 반환을 포함하지 않는다.
+
 2026-09-18 / P-01. [v0.48](allocation-lifecycle-v2-contract.md)의 다음 관측 transport를 Python으로 구현했다. 실제 노드 socket 등록·plugin 배포·GPU 실행은 하지 않았다. [M-04 중앙 계약](observation-ingest-contract.md)은 설계이며 이번 서버 API/DB 구현이 아니다.
 
 ## 원본과 wire

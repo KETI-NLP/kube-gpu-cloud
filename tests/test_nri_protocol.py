@@ -306,6 +306,65 @@ def test_connection_loss_preserves_gap_and_requires_new_session(peer, mode):
         session.poll()
 
 
+def test_ready_idle_does_not_invent_gap_or_lose_next_callback(peer):
+    ready(peer)
+    session, runtime, sink, pod, container = peer
+    previous = session.head
+    for _ in range(2):
+        assert session.poll(timeout=0.01, allow_idle=True) == 0
+    assert session.ready and session.head == previous and len(sink.records) == 2
+    callback(
+        runtime,
+        5,
+        "StateChange",
+        message("StateChangeEvent")(event=6, pod=pod, container=container),
+    )
+    assert session.poll(timeout=0.3, allow_idle=True) == 1
+    assert not response(runtime, "Empty").ListFields()
+    assert sink.records[-1]["body"]["previous_hash"] == previous
+
+
+def test_idle_policy_never_accepts_partial_frame_or_handshake_timeout(peer):
+    session, runtime, sink, _, _ = peer
+    assert not session.ready
+    with pytest.raises(TimeoutError):
+        session.poll(timeout=0.01, allow_idle=True)
+    assert session.state == "Gap" and sink.records[-1]["body"]["kind"] == "Gap"
+
+
+@pytest.mark.parametrize("cut", [2, 8, 17])
+def test_idle_policy_treats_incomplete_wire_as_gap(peer, cut):
+    ready(peer)
+    session, runtime, sink, _, _ = peer
+    runtime.sendall(pack(Frame(PLUGIN, 5, 1, b"abc"))[:cut])
+    with pytest.raises(TimeoutError):
+        session.poll(timeout=0.01, allow_idle=True)
+    assert session.state == "Gap" and sink.records[-1]["body"]["kind"] == "Gap"
+    assert sink.records[-1]["body"]["projection"] == [{"reason": "TransportTimeout"}]
+
+
+def test_idle_policy_does_not_hide_sink_timeout_or_ack(peer):
+    ready(peer)
+    session, runtime, sink, pod, container = peer
+    prior = len(sink.records)
+
+    def unavailable(_record):
+        raise TimeoutError("sink commit outcome unknown")
+
+    sink.append = unavailable
+    callback(
+        runtime,
+        5,
+        "StateChange",
+        message("StateChangeEvent")(event=6, pod=pod, container=container),
+    )
+    with pytest.raises(TimeoutError, match="sink commit outcome unknown"):
+        session.poll(timeout=0.3, allow_idle=True)
+    assert session.state == "Gap" and session.sink_uncertain
+    assert session.pending_record is not None and len(sink.records) == prior
+    assert runtime.recv(8192) == b""
+
+
 def test_new_connection_has_new_session_and_no_synthesized_history(peer):
     ready(peer)
     previous = peer[0].session_id

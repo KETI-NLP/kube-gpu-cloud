@@ -17,7 +17,8 @@ import uvicorn
 from gpu_platform_agent.observation_outbox import ObservationOutbox
 from gpu_platform_client.observations import ObservationSourceClient
 from gpu_platform_evidence import canonical, digest
-from test_nri_protocol import peer, ready  # noqa: F401
+from gpu_platform_evidence.nri_wire import message
+from test_nri_protocol import callback, peer, ready, response  # noqa: F401
 from test_observation_ingest import append, batches, obs, registration  # noqa: F401
 
 
@@ -75,6 +76,40 @@ def test_sink_is_durable_before_real_nri_callback_ack(tmp_path, peer):
             again.lookup(session.session_id, 2, "0" * 64)
     finally:
         again.close()
+
+
+def test_idle_then_callback_survives_private_outbox_restart(tmp_path, peer):
+    session, runtime, _, pod, container = peer
+    key, reg = registration()
+    reg["pod_uids"] = [pod.uid]
+    path = tmp_path / "outbox"
+    box = ObservationOutbox(path, reg, key)
+    session.sink = box
+    try:
+        ready(peer)
+        head = session.head
+        assert session.poll(timeout=0.01, allow_idle=True) == 0
+        assert session.ready and session.head == head
+        callback(
+            runtime,
+            5,
+            "StateChange",
+            message("StateChangeEvent")(event=6, pod=pod, container=container),
+        )
+        assert session.poll(timeout=0.3, allow_idle=True) == 1
+        assert not response(runtime, "Empty").ListFields()
+        assert box.status()["retained"] == 3
+    finally:
+        box.close()
+    reopened = ObservationOutbox(path, reg)
+    try:
+        assert reopened.lookup(session.session_id, 3, session.head)
+        assert reopened.status()["acknowledged"] == 0
+        assert "secret" not in "".join(
+            row[0] for row in reopened.c.execute("SELECT raw FROM batches ORDER BY seq")
+        )
+    finally:
+        reopened.close()
 
 
 def test_response_loss_restarts_with_receipt_lookup_and_no_repost(h, obs, tmp_path):

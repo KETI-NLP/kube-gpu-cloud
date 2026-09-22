@@ -70,6 +70,11 @@ class Decoder:
         self.channels = {PLUGIN: bytearray(), RUNTIME: bytearray()}
         self.failed = False
 
+    @property
+    def partial(self) -> bool:
+        """Whether an incomplete mux or RPC frame is awaiting more bytes."""
+        return bool(self.trunk) or any(self.channels.values())
+
     def feed(self, data: bytes) -> list[Frame]:
         require(not self.failed, "DecoderClosed")
         try:
@@ -109,7 +114,7 @@ class Decoder:
             raise
 
     def eof(self) -> None:
-        partial = bool(self.trunk) or any(self.channels.values())
+        partial = self.partial
         self.failed = True
         self.trunk.clear()
         for buffer in self.channels.values():
