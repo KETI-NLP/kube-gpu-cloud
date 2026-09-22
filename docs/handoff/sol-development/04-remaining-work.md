@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.166: [S1 pilot 사전 준비 범위 사전점검](../../design/nri-s1-pilot-preexisting-scope-preflight.md)은
+system/trial namespace·Node 신원을 8객체 이름 조회 전후 GET하고 403·drift를
+거부한다. 404는 이름 부재로만 남기며 설치 권한을 만들지 않는다. 관련
+142/142 통과(초기 시험 기대값 오류1건 수정), 전체 4,471건은 수집만 했다.
+H200 live 호출·설치/host/DB/GPU/회계 변경0, S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용이다. 다음은 사전 준비 namespace용 별도
+8객체 dry-run·UID 설치/rollback 계약의 로컬 구현과 정확한 전용 대상·
+권한·registry/DB·host 영향 확인 후 S1 canary·독립 원장/Credit 수용이다.
+
 2026-09-23 v0.165: [사전 준비 namespace용 S1 8객체 후보](../../design/nri-s1-pilot-preprovisioned-candidate.md)는
 v2 target의 system/trial UID가 이미 존재한다는 가정에 맞춰 Namespace CREATE/
 DELETE를 제외한다. source cluster/node/boot와 node affinity·RBAC·hostPath·

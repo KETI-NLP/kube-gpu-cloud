@@ -10,7 +10,7 @@ from gpu_platform_evidence.observation import check, registration
 
 from gpu_platform_agent.kubernetes_http import KubernetesError
 from gpu_platform_agent.nri_canary import _owner_file, _unique_pairs, current_boot_id
-from gpu_platform_agent.nri_s1_review import review_candidate
+from gpu_platform_agent.nri_s1_review import pilot_scope, review_candidate
 
 S1_SOCKET = Path("/run/nri/nri.sock")
 S1_JOURNAL_ROOT = Path("/var/lib/gpu-platform/boundary-observer")
@@ -200,6 +200,95 @@ def inspect_cluster(api, registered, items):
         "inspected_object_names": len(items),
         "name_conflicts": conflicts,
         "name_snapshot_clear": not conflicts,
+        "credential_subject_verified": False,
+        "rbac_psa_egress_or_server_dry_run_verified": False,
+        "install_authorized": False,
+    }
+
+
+def inspect_pilot_cluster(api, registered, items, pilot_target):
+    """Exact GET-only snapshot for eight objects in two pre-existing namespaces."""
+    system, trial, node_name = pilot_scope(pilot_target, registered)
+    review = review_candidate(items, registered, node_name=node_name, pilot_target=pilot_target)
+    scope = registered["registration"]["scope"]
+    identity_paths = (
+        "/api/v1/namespaces/kube-system",
+        "/api/v1/namespaces/" + system,
+        "/api/v1/namespaces/" + trial,
+        "/api/v1/nodes/" + node_name,
+    )
+
+    def identity_snapshot():
+        cluster, system_row, trial_row, node = (api.request("GET", path) for path in identity_paths)
+        try:
+            for row, name, uid in (
+                (cluster, "kube-system", scope["cluster_uid"]),
+                (system_row, system, pilot_target["system_namespace_uid"]),
+                (trial_row, trial, pilot_target["trial_namespace_uid"]),
+            ):
+                check(
+                    row["kind"] == "Namespace"
+                    and row["metadata"]["name"] == name
+                    and row["metadata"]["uid"] == uid
+                    and row["metadata"].get("deletionTimestamp") is None,
+                    "S1PilotNamespaceIdentityChanged",
+                )
+            check(
+                node["kind"] == "Node"
+                and node["metadata"]["name"] == node_name
+                and node["metadata"]["uid"] == scope["node_uid"]
+                and node["metadata"].get("deletionTimestamp") is None,
+                "S1PilotNodeIdentityChanged",
+            )
+            info = node["status"]["nodeInfo"]
+            runtime = info["containerRuntimeVersion"]
+            check(info["bootID"] == scope["boot_id"], "S1PilotNodeBootChanged")
+            check(
+                runtime.startswith(registered["runtime_name"] + "://")
+                and node.get("spec", {}).get("unschedulable") is not True
+                and any(
+                    value["type"] == "Ready" and value["status"] == "True"
+                    for value in node["status"]["conditions"]
+                ),
+                "S1PilotNodeNotReady",
+            )
+        except (KeyError, TypeError, AttributeError) as error:
+            raise ValueError("InvalidS1PilotClusterSnapshot") from error
+        return runtime
+
+    runtime = identity_snapshot()
+    conflicts = []
+    for row in items:
+        try:
+            existing = api.request("GET", _object_path(row))
+        except KubernetesError as error:
+            if error.status == 404:
+                continue
+            raise
+        check(type(existing) is dict, "InvalidS1PilotObjectSnapshot")
+        conflicts.append(
+            {
+                "kind": row["kind"],
+                "namespace": row["metadata"].get("namespace"),
+                "name": row["metadata"]["name"],
+                "uid": existing.get("metadata", {}).get("uid"),
+            }
+        )
+    check(identity_snapshot() == runtime, "S1PilotRuntimeChangedDuringSnapshot")
+    return {
+        "manifest_digest": review["manifest_digest"],
+        "cluster_uid": scope["cluster_uid"],
+        "node_name": node_name,
+        "node_uid": scope["node_uid"],
+        "boot_id": scope["boot_id"],
+        "preexisting_namespace_uids": review["preexisting_namespace_uids"],
+        "inspected_object_names": len(items),
+        "name_conflicts": conflicts,
+        "name_snapshot_clear": not conflicts,
+        "identity_current_snapshot": True,
+        "api_endpoint_and_ca_verified": False,
+        "source_registration_live_verified": False,
+        "namespace_isolation_verified": False,
         "credential_subject_verified": False,
         "rbac_psa_egress_or_server_dry_run_verified": False,
         "install_authorized": False,

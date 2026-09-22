@@ -1,3 +1,24 @@
+# v0.166 현재 상태 — S1 pilot 8객체 읽기 전용 사전점검
+
+2026-09-23 KST, 기반 `231b9fa`, branch main, schema057.
+[사전점검 계약·구현](nri-s1-pilot-preexisting-scope-preflight.md) →
+[검증 JSON](../evidence/nri-s1-pilot-preexisting-scope-preflight-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+사전 준비된 두 namespace의 UID와 Node 신원을 8개 후보 이름 조회 전후
+정확한 GET으로 재검사하는 로컬 port를 추가했다. 403·신원 변경은 실패,
+404는 이름 부재일 뿐 설치·반환 권한이 아니다. 관련 6파일 **142/142 통과**,
+전체 **4,471건 수집만** 했다(초기 pilot 시험 기대값 오류 1건 수정).
+실제 cluster/host/DB/GPU/회계 변경0. H200 전용 대상/권한과 8객체
+dry-run·설치/rollback은 미완료다. S1 `NotReadyForApproval`, P1-O3/V1/V2·
+P2·P3 미수용. 다음은 별도 8객체 dry-run·UID 복구 경계와 정확한 live 대상
+확인 후 canary→독립 source·정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.165 현재 상태 — 사전 준비 namespace용 S1 8객체 검토 후보
 
 2026-09-23 KST, 기반 `f4f771e`, branch main, schema057.

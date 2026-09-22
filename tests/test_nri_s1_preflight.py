@@ -9,8 +9,13 @@ from uuid import uuid4
 import pytest
 from gpu_platform_agent import nri_s1_preflight
 from gpu_platform_agent.kubernetes_http import KubernetesError
-from gpu_platform_agent.nri_s1_preflight import inspect_cluster, inspect_host
-from test_nri_s1_review import candidate
+from gpu_platform_agent.nri_s1_manifest import render_candidate
+from gpu_platform_agent.nri_s1_preflight import (
+    inspect_cluster,
+    inspect_host,
+    inspect_pilot_cluster,
+)
+from test_nri_s1_review import CPU_IMAGE, IMAGE, candidate, pilot_target
 from test_observation_ingest import registration
 
 
@@ -174,6 +179,209 @@ class API:
         if path in self.conflicts:
             return self.conflicts[path]
         raise KubernetesError(404)
+
+
+class PilotAPI:
+    def __init__(self, registered, target):
+        scope = registered["registration"]["scope"]
+        self.calls = []
+        self.conflicts = {}
+        self.cluster = {
+            "kind": "Namespace",
+            "metadata": {"name": "kube-system", "uid": scope["cluster_uid"]},
+        }
+        self.namespaces = {
+            "/api/v1/namespaces/" + target[key]: {
+                "kind": "Namespace",
+                "metadata": {"name": target[key], "uid": target[key + "_uid"]},
+            }
+            for key in ("system_namespace", "trial_namespace")
+        }
+        self.node = {
+            "kind": "Node",
+            "metadata": {"name": target["node"], "uid": scope["node_uid"]},
+            "spec": {"unschedulable": False},
+            "status": {
+                "nodeInfo": {
+                    "bootID": scope["boot_id"],
+                    "containerRuntimeVersion": registered["runtime_name"] + "://test",
+                },
+                "conditions": [{"type": "Ready", "status": "True"}],
+            },
+        }
+
+    def request(self, method, path):
+        self.calls.append((method, path))
+        if path == "/api/v1/namespaces/kube-system":
+            return copy.deepcopy(self.cluster)
+        if path in self.namespaces:
+            return copy.deepcopy(self.namespaces[path])
+        if path == "/api/v1/nodes/" + self.node["metadata"]["name"]:
+            return copy.deepcopy(self.node)
+        if path in self.conflicts:
+            return copy.deepcopy(self.conflicts[path])
+        raise KubernetesError(404)
+
+
+def pilot_fixture():
+    _, registered = registration()
+    target = pilot_target(registered)
+    rows = render_candidate(
+        registered,
+        observer_image=IMAGE,
+        cpu_image=CPU_IMAGE,
+        ca_sha256="c" * 64,
+        pilot_target=target,
+    )
+    return registered, target, rows
+
+
+def test_pilot_cluster_reads_two_existing_namespaces_and_eight_exact_names():
+    registered, target, rows = pilot_fixture()
+    api = PilotAPI(registered, target)
+    report = inspect_pilot_cluster(api, registered, rows, target)
+    identity_paths = [
+        "/api/v1/namespaces/kube-system",
+        "/api/v1/namespaces/" + target["system_namespace"],
+        "/api/v1/namespaces/" + target["trial_namespace"],
+        "/api/v1/nodes/" + target["node"],
+    ]
+    assert len(api.calls) == 16
+    assert [path for method, path in api.calls[:4]] == identity_paths
+    assert [path for method, path in api.calls[-4:]] == identity_paths
+    assert all(method == "GET" for method, _ in api.calls)
+    assert len({path for _, path in api.calls[4:12]}) == 8
+    assert report["inspected_object_names"] == 8
+    assert report["preexisting_namespace_uids"] == {
+        target["system_namespace"]: target["system_namespace_uid"],
+        target["trial_namespace"]: target["trial_namespace_uid"],
+    }
+    assert report["name_snapshot_clear"] is True
+    assert report["api_endpoint_and_ca_verified"] is False
+    assert report["source_registration_live_verified"] is False
+    assert report["namespace_isolation_verified"] is False
+    assert report["install_authorized"] is False
+
+
+def test_pilot_conflict_records_uid_but_does_not_authorize_create():
+    registered, target, rows = pilot_fixture()
+    api = PilotAPI(registered, target)
+    path = (
+        "/apis/apps/v1/namespaces/" + target["system_namespace"] + "/daemonsets/boundary-observer1"
+    )
+    uid = str(uuid4())
+    api.conflicts[path] = {"metadata": {"uid": uid}}
+    report = inspect_pilot_cluster(api, registered, rows, target)
+    assert report["name_snapshot_clear"] is False
+    assert report["name_conflicts"] == [
+        {
+            "kind": "DaemonSet",
+            "namespace": target["system_namespace"],
+            "name": "boundary-observer1",
+            "uid": uid,
+        }
+    ]
+    assert report["install_authorized"] is False
+
+
+def test_pilot_trial_uid_drift_on_second_read_blocks_snapshot():
+    registered, target, rows = pilot_fixture()
+
+    class Drift(PilotAPI):
+        def request(self, method, path):
+            if len(self.calls) >= 12 and path.endswith("/" + target["trial_namespace"]):
+                self.namespaces[path]["metadata"]["uid"] = str(uuid4())
+            return super().request(method, path)
+
+    api = Drift(registered, target)
+    with pytest.raises(ValueError, match="S1PilotNamespaceIdentityChanged"):
+        inspect_pilot_cluster(api, registered, rows, target)
+    assert len(api.calls) == 16
+
+
+def test_pilot_runtime_change_between_rounds_blocks_snapshot():
+    registered, target, rows = pilot_fixture()
+
+    class Drift(PilotAPI):
+        def request(self, method, path):
+            if len(self.calls) >= 12 and path == "/api/v1/nodes/" + target["node"]:
+                self.node["status"]["nodeInfo"]["containerRuntimeVersion"] = (
+                    registered["runtime_name"] + "://changed"
+                )
+            return super().request(method, path)
+
+    with pytest.raises(ValueError, match="S1PilotRuntimeChangedDuringSnapshot"):
+        inspect_pilot_cluster(Drift(registered, target), registered, rows, target)
+
+
+def test_pilot_forbidden_namespace_is_not_absence():
+    registered, target, rows = pilot_fixture()
+
+    class Forbidden(PilotAPI):
+        def request(self, method, path):
+            if path == "/api/v1/namespaces/" + target["trial_namespace"]:
+                raise KubernetesError(403)
+            return super().request(method, path)
+
+    api = Forbidden(registered, target)
+    with pytest.raises(KubernetesError) as error:
+        inspect_pilot_cluster(api, registered, rows, target)
+    assert error.value.status == 403
+    assert len(api.calls) == 2
+
+
+def test_pilot_namespace_404_cannot_be_treated_as_preexisting():
+    registered, target, rows = pilot_fixture()
+
+    class Missing(PilotAPI):
+        def request(self, method, path):
+            if path == "/api/v1/namespaces/" + target["trial_namespace"]:
+                raise KubernetesError(404)
+            return super().request(method, path)
+
+    with pytest.raises(KubernetesError) as error:
+        inspect_pilot_cluster(Missing(registered, target), registered, rows, target)
+    assert error.value.status == 404
+
+
+def test_pilot_forbidden_candidate_object_is_not_absence():
+    registered, target, rows = pilot_fixture()
+
+    class Forbidden(PilotAPI):
+        def request(self, method, path):
+            if path.endswith("/daemonsets/boundary-observer1"):
+                raise KubernetesError(403)
+            return super().request(method, path)
+
+    with pytest.raises(KubernetesError) as error:
+        inspect_pilot_cluster(Forbidden(registered, target), registered, rows, target)
+    assert error.value.status == 403
+
+
+@pytest.mark.parametrize("change", ["uid", "boot", "cordon", "runtime"])
+def test_pilot_node_or_runtime_drift_fails_before_object_get(change):
+    registered, target, rows = pilot_fixture()
+    api = PilotAPI(registered, target)
+    if change == "uid":
+        api.node["metadata"]["uid"] = str(uuid4())
+    elif change == "boot":
+        api.node["status"]["nodeInfo"]["bootID"] = str(uuid4())
+    elif change == "cordon":
+        api.node["spec"]["unschedulable"] = True
+    else:
+        api.node["status"]["nodeInfo"]["containerRuntimeVersion"] = "other://test"
+    with pytest.raises(ValueError, match="S1PilotNode"):
+        inspect_pilot_cluster(api, registered, rows, target)
+    assert len(api.calls) == 4
+
+
+def test_pilot_candidate_mutation_is_rejected_before_api_get():
+    registered, target, rows = pilot_fixture()
+    rows[2]["spec"]["template"]["spec"]["hostPID"] = True
+    api = PilotAPI(registered, target)
+    with pytest.raises(ValueError, match="S1PodBoundary"):
+        inspect_pilot_cluster(api, registered, rows, target)
+    assert api.calls == []
 
 
 def test_cluster_snapshot_gets_exact_names_and_never_authorizes_create():

@@ -1,0 +1,71 @@
+{
+  "revision": "v0.166-nri-s1-pilot-preexisting-scope-preflight",
+  "date": "2026-09-23",
+  "base_commit": "231b9fa",
+  "scope": "Local GET-only preflight for eight-object pilot candidate in two administrator-preprovisioned namespaces",
+  "code": "packages/agent/src/gpu_platform_agent/nri_s1_preflight.py",
+  "tests": {
+    "new_cases_file": "tests/test_nri_s1_preflight.py",
+    "initial_pilot_subset": {
+      "passed": 8,
+      "failed": 1,
+      "failure_cause": "Test expected 15 GETs but implementation deliberately completed all four identity GETs before comparing second snapshot"
+    },
+    "corrected_pilot_subset": {
+      "passed": 12,
+      "failed": 0,
+      "deselected": 14
+    },
+    "related_six_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_probe_nri_s1_pilot_target.py"
+    ],
+    "related_passed": 142,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4471,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "preflight": {
+    "candidate_objects": 8,
+    "identity_gets_before_and_after": 4,
+    "exact_candidate_name_gets": 8,
+    "persistent_mutations": 0,
+    "namespace_404_grants_install": false,
+    "name_404_grants_install": false,
+    "api_endpoint_and_ca_verified_by_this_port": false,
+    "namespace_isolation_verified": false,
+    "install_authorized": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2591 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "h200_live_preflight_run": false,
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Implement separate eight-object dry-run and UID-guarded install/rollback contracts locally; only after exact isolated H200 target, scoped credential and host/registry/DB impact are supplied, run live identity/admission preflight and S1 canary"
+}
