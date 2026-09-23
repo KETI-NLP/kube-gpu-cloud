@@ -1,3 +1,29 @@
+# v0.184 현재 상태 — P1-O3 private authority transport·pilot provider 조립
+
+2026-09-23 KST, 기반 `400c1f3`, branch main, schema061.
+[private transport 계약](serving-o3-private-authority-transport.md) →
+[검증 JSON](../evidence/serving-o3-private-authority-transport-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+tenant/project custody가 있는 allocation/release source 등록·회전·철회, source credential 전용
+ingest/session/receipt API, pinned CA/고정 origin의 owner-private relay를 구현했다. schema061은 과거
+scope 없는 source의 API 채택을 닫는다. pilot의 명시 `postgres-current-head-v1` 설정만 기존
+metering UoW에 current providers를 주입하며 기본은 비활성이다. CPU allocation/release는 빈 device
+목록과 GPU0을 사용하고 가짜 GPU UUID를 만들지 않는다.
+
+focused **11/11**, authority/serving/deployment/restore 관련 10파일 **105/105**,
+schema/upgrade/deployment 4파일 **58/58 통과**(경고2).
+전체 suite 수집·정적·패키지 최종 수치는 검증 JSON을 따른다. 새 `/tmp` PostgreSQL/SQLite만 사용했고
+보존35DB와 live cluster/host/managed DB/GPU/production accounting 변경은 0이다. local source·receipt는
+실제 물리 반환 권한이 아니다. 다음은 격리 pilot 현재 target/credential을 재확인하고 exact user LWS의
+source→기존 usage/settlement/원장/Credit live 수용(P1-O3 live/P1-V1)을 실행하는 것이다.
+P1-V2·P2·P3는 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.183 현재 상태 — P1-O3 독립 release authority·settlement 결합
 
 2026-09-23 KST, 기반 `13ef340`, branch main, schema060.

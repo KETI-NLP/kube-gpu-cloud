@@ -299,7 +299,7 @@ def _build(config, bin_dir, accounts_file):
             "apply": "copy verified generated and external credentials into root-owned /etc/credstore only after account resolution and host approval",
             "start_order": list(SERVICE_COMMANDS),
             "stop_order": list(reversed(list(SERVICE_COMMANDS))),
-            "rollback": "stop processes; restore reviewed schema060-compatible unit and credential generation; never downgrade schema",
+            "rollback": "stop processes; restore reviewed schema061-compatible unit and credential generation; never downgrade schema",
             "uninstall": "remove only verified units and credential copies; preserve DB, archive, ledger, holds and user storage",
         },
         "service_manager_contacted": False,

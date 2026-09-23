@@ -22,6 +22,7 @@ from gpu_platform.transport.access_credentials import register_access_credential
 from gpu_platform.transport.access_leases import register_access_leases
 from gpu_platform.transport.administration import register_administration
 from gpu_platform.transport.agents import register_agents
+from gpu_platform.transport.authority_sources import register_authority_sources
 from gpu_platform.transport.checkpoints import register_checkpoints
 from gpu_platform.transport.cluster_access import register_cluster_access
 from gpu_platform.transport.credits import register_credits
@@ -184,6 +185,8 @@ def create_app(
     termination_verifier=None,
     user_serving_catalog=None,
     readiness=None,
+    serving_usage_candidates=None,
+    serving_release_candidates=None,
 ) -> FastAPI:
     if profile not in {"local", "pilot"} or len(cursor_secret) < 32:
         raise RuntimeError("Explicit supported profile and cursor key >=32 required")
@@ -506,6 +509,7 @@ def create_app(
 
     register_observation_archive(app, service, run, token, key)
     register_observations(app, service, run, token, key)
+    register_authority_sources(app, service, run, token, key)
     register_observation_review(app, service, run, token, key)
     register_reports(app, service, run, token)
     register_checkpoints(app, service, run, token, key)
@@ -540,7 +544,15 @@ def create_app(
     register_user_serving(app, service, run, token, key, user_serving_catalog)
     register_user_invocations(app, service, run, token, key, user_serving_catalog)
     register_invocation_recovery(app, service, run, token, key, termination_verifier)
-    register_serving_metering(app, service, run, token, key)
+    register_serving_metering(
+        app,
+        service,
+        run,
+        token,
+        key,
+        serving_usage_candidates,
+        serving_release_candidates,
+    )
     register_serving_observations(app, service, run, token, key)
     register_reader_providers(app, service, run, token, key, log_provider, name="log")
     register_pod_logs(app, sessions, log_provider, gateway_tls, log_factory, run, token)

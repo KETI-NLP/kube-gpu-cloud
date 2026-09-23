@@ -1,8 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema060·공개 API와
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
+
+2026-09-23 v0.184: [P1-O3 private authority transport·pilot provider 조립](../../design/serving-o3-private-authority-transport.md)은
+tenant/project custody의 allocation/release source 관리 API, source credential internal ingest/session/
+receipt API와 pinned CA fixed-origin relay를 추가했다. 명시 pilot config만 current providers를 기존
+metering UoW에 주입하며 기본은 비활성이다. CPU GPU0은 빈 device 목록을 사용한다. focused 11/11,
+관련 **105/105**, schema/upgrade/deployment **58/58 통과**했고 live cluster/host/managed DB/GPU/
+production accounting 변경0이다. 다음은
+격리 pilot의 현재 target/credential 재확인과 exact user LWS source→기존 settlement/원장/Credit live
+수용이다. P1-O3 live/P1-V1/V2·P2·P3 미수용이다.
 
 2026-09-23 v0.183: [P1-O3 독립 release authority·settlement 결합](../../design/serving-o3-release-authority-provider.md)은
 launch-fence/deadline/physical-release를 capability별 독립 source로 분리하고 exact 두 rank

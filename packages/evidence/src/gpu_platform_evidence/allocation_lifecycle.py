@@ -85,7 +85,7 @@ class SourceRegistration:
         check(all(type(c) is Capability for c in self.capabilities), "InvalidCapability")
         check(self.capabilities <= PROFILE_CAPS[self.profile], "CapabilityEscalation")
         check(type(self.revoked) is bool, "InvalidRevocation")
-        check(type(self.devices) is tuple and 0 < len(self.devices) <= 256, "InvalidDevices")
+        check(type(self.devices) is tuple and len(self.devices) <= 256, "InvalidDevices")
         check(len(set(self.devices)) == len(self.devices), "DuplicateDevice")
         for device in self.devices:
             check(isinstance(device, str) and device.startswith("GPU-"), "FullGPURequired")

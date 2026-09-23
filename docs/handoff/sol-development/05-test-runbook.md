@@ -617,6 +617,22 @@ schema053→060/배포/upgrade 4파일은 68/68이다. stopped group에서는 NR
 head drift·audit 실패 시 decide 또는 전체 transaction이 닫혀야 한다. 전체 4,681건은 collect-only이며
 실행 성공 수에 더하지 않는다. 합성/local source는 live physical release 권한이 아니다.
 
+v0.184 private authority transport와 pilot provider 조립의 focused 묶음은 다음과 같다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_authority_relay.py \
+  tests/test_authority_source_transport.py
+```
+
+기준 결과는 **11/11**이다. 관련 authority/outbox/usage/release/metering/pilot/restore 10파일은
+**105/105**, schema/upgrade/deployment 4파일은 **58/58**이다. source 관리 시험은 admin 현재
+권한·tenant/project custody·If-Match·idempotency·audit,
+credential 회전 직후 구 token 401, 다른 project 404를 확인한다. relay는 fixed origin, HTTPS의 명시
+CA+SHA, owner-private token, no proxy/redirect와 response bound를 검사한다. CPU GPU0은 빈 device 목록으로
+서명·수집되며 가짜 GPU UUID를 만들지 않는다. schema053→061은 migration 8개를 append하고 기존
+history/ledger/Credit을 그대로 보존해야 한다. 이 결과는 live cluster authority 수용이 아니다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

@@ -1,0 +1,71 @@
+{
+  "revision": "v0.184-serving-o3-private-authority-transport",
+  "date": "2026-09-23",
+  "base_commit": "400c1f3",
+  "schema": 61,
+  "scope": "Tenant/project-custodied private allocation/release authority APIs, pinned relay, explicit pilot provider assembly, and zero-GPU device-free evidence",
+  "contract": {
+    "management_current_admin_project_recheck": true,
+    "management_if_match_idempotency_audit_atomic": true,
+    "source_tenant_project_custody": true,
+    "unscoped_historical_source_api_adoption": false,
+    "source_token_currentness_per_request": true,
+    "owner_private_token_and_pinned_ca_relay": true,
+    "fixed_origin_no_proxy_no_redirect": true,
+    "lookup_before_retry_existing_outbox_reused": true,
+    "pilot_provider_contract": "postgres-current-head-v1",
+    "default_provider_enabled": false,
+    "request_selected_provider_or_profile": false,
+    "cpu_zero_gpu_empty_devices": true,
+    "synthetic_gpu_uuid_for_cpu": false,
+    "existing_settlement_accounting_credit_quota_audit_reused": true,
+    "receipt_confers_physical_release_or_accounting": false
+  },
+  "tests": {
+    "focused_files": 2,
+    "focused_passed": 11,
+    "focused_failed": 0,
+    "related_files": 10,
+    "related_passed": 105,
+    "related_failed": 0,
+    "schema_upgrade_and_deployment_files": 4,
+    "schema_upgrade_and_deployment_passed": 58,
+    "schema_upgrade_and_deployment_failed": 0,
+    "warnings": 2,
+    "whole_suite_collected": 4693,
+    "whole_suite_passed_this_revision": null,
+    "temporary_postgresql_and_sqlite_only": true,
+    "initial_schema_expectation_failure_corrected": "schema053 to schema061 appends 8 migrations, not 7",
+    "sandbox_postgresql_socket_attempt": "EPERM setup errors; approved fresh /tmp rerun passed 11/11"
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed: 740 files",
+    "ruff_format_packages_scripts_tests": "passed: 740 files",
+    "mypy_packages": "passed: 428 source files",
+    "compileall_packages_scripts": "passed",
+    "openapi_snapshot": "current after reviewed authority endpoint additions",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2678 fences=balanced; handoff documents=9 links=426",
+    "uv_lock_changed": false,
+    "uv_lock_check_offline": "passed: 57 packages",
+    "wheel_build_offline": "passed: 7 wheels in /tmp/gpu-platform-v0184-wheels",
+    "wheel_contains_authority_relay_transport_provider_and_schema061": true,
+    "existing_sql_001_through_060_changed": false
+  },
+  "external": {
+    "live_authority_sources": 0,
+    "cluster_changes": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_production_accounting_writes": 0
+  },
+  "acceptance": {
+    "p1_o3_private_transport_and_provider_assembly": true,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Reconfirm the approved isolated pilot target and credentials, then run one exact user-LWS source-to-existing-usage-and-settlement acceptance without inferring release from API or Pod absence"
+}

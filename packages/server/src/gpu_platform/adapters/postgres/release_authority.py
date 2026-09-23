@@ -19,7 +19,7 @@ class ReleaseAuthority:
     def __init__(self, conn):
         self.c = conn
 
-    def register(self, registered, token_hash, expected):
+    def register(self, registered, token_hash, expected, actor=None, project_id=None):
         registration(registered)
         r = registered["registration"]
         capability = r["capabilities"][0]
@@ -28,6 +28,12 @@ class ReleaseAuthority:
             "SELECT * FROM control.release_authority_sources WHERE id=%s FOR UPDATE",
             (r["source_id"],),
         ).fetchone()
+        if old:
+            if actor is None:
+                if old["tenant_id"] is not None:
+                    _problem("SourceCustodyMismatch", 404)
+            elif old["tenant_id"] != actor.tenant_id or old["project_id"] != project_id:
+                _problem("SourceCustodyMismatch", 404)
         if (old["revision"] if old else 0) != expected or r["revision"] != expected + 1:
             _problem("RevisionMismatch", 412)
         if old and (
@@ -42,7 +48,8 @@ class ReleaseAuthority:
             _problem("SourceConflict")
         self.c.execute(
             """INSERT INTO control.release_authority_sources
-            (id,epoch,revision,capability,token_hash,body) VALUES (%s,%s,%s,%s,%s,%s)
+            (id,epoch,revision,capability,token_hash,body,tenant_id,project_id)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
             ON CONFLICT(id) DO UPDATE SET epoch=excluded.epoch,revision=excluded.revision,
             capability=excluded.capability,token_hash=excluded.token_hash,
             body=excluded.body,revoked=false""",
@@ -53,6 +60,8 @@ class ReleaseAuthority:
                 capability,
                 token_hash,
                 Jsonb(registered),
+                actor.tenant_id if actor is not None else None,
+                project_id,
             ),
         )
         self.c.execute(
@@ -72,12 +81,29 @@ class ReleaseAuthority:
             "settlement_authorized": False,
         }
 
-    def revoke(self, source_id, expected):
+    def managed_source(self, actor, project_id, source_id):
+        row = self.c.execute(
+            """SELECT * FROM control.release_authority_sources
+            WHERE id=%s AND tenant_id=%s AND project_id=%s FOR UPDATE""",
+            (source_id, actor.tenant_id, project_id),
+        ).fetchone()
+        if not row:
+            _problem("NotFound", 404)
+        return row
+
+    def revoke(self, source_id, expected, actor=None, project_id=None):
         row = self.c.execute(
             "SELECT * FROM control.release_authority_sources WHERE id=%s FOR UPDATE", (source_id,)
         ).fetchone()
         if not row:
             _problem("NotFound", 404)
+        if row["tenant_id"] is not None and (
+            actor is None
+            or project_id is None
+            or row["tenant_id"] != actor.tenant_id
+            or row["project_id"] != project_id
+        ):
+            _problem("SourceCustodyMismatch", 404)
         if row["revision"] != expected:
             _problem("RevisionMismatch", 412)
         self.c.execute(

@@ -4,6 +4,7 @@ import time
 from pathlib import Path
 
 import uvicorn
+from gpu_platform_evidence.release_authority import PROFILES as RELEASE_PROFILES
 
 from gpu_platform.adapters.access_signer import LocalAccessSigner
 from gpu_platform.adapters.agent_runtime import RoutedRuntime
@@ -16,6 +17,9 @@ from gpu_platform.adapters.object_provider import KubernetesObjectProvider, Prov
 from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
 from gpu_platform.adapters.oidc import OidcConfig, OidcVerifier
 from gpu_platform.adapters.pod_logs import PodLogs
+from gpu_platform.adapters.postgres.allocation_authority import (
+    PostgresAllocationSnapshotProvider,
+)
 from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import (
     Database,
@@ -23,12 +27,15 @@ from gpu_platform.adapters.postgres.database import (
     provision_pilot_roles,
     verify_schema,
 )
+from gpu_platform.adapters.postgres.release_authority import PostgresReleaseFactProvider
 from gpu_platform.adapters.serving_control_tls import ServingControlTLS
 from gpu_platform.adapters.serving_scope_provisioner import KubernetesServingScopeProvisioner
 from gpu_platform.adapters.user_serving_catalog import RegisteredUserLwsRuntime, UserServingCatalog
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.application.service import Service
+from gpu_platform.application.serving_release_candidates import ServingReleaseCandidateAdapter
 from gpu_platform.application.serving_scopes import ServingScopeWorker
+from gpu_platform.application.serving_usage_candidates import ServingUsageCandidateAdapter
 from gpu_platform.application.user_serving_routes import RegisteredUserServingWorker
 from gpu_platform.application.worker import Worker
 from gpu_platform.domain.models import Problem
@@ -42,6 +49,26 @@ class RegisteredOnlyRuntime:
 
     def observe(self, attempt_id):
         raise Problem("RuntimeRouteMissing", 409, "현재 등록된 실행 agent route가 필요합니다.")
+
+
+def serving_authority_adapters(uow, contract):
+    if contract is None:
+        return None, None
+    if contract != "postgres-current-head-v1":
+        raise ValueError("unsupported serving authority provider")
+    usage = ServingUsageCandidateAdapter(
+        PostgresAllocationSnapshotProvider(uow), frozenset({"allocation-authority-v1"})
+    )
+    release = ServingReleaseCandidateAdapter(
+        usage,
+        PostgresReleaseFactProvider(uow),
+        {
+            "launch_fence": frozenset({RELEASE_PROFILES["launch_fence"]}),
+            "independent_deadline": frozenset({RELEASE_PROFILES["independent_deadline"]}),
+            "physical_release": frozenset({RELEASE_PROFILES["physical_release"]}),
+        },
+    )
+    return usage, release
 
 
 def build(config, enable_access_issuer=True):
@@ -124,6 +151,9 @@ def build(config, enable_access_issuer=True):
     if user_catalog:
         user_catalog.uow = db.uow
         user_catalog.control_binding = control.binding.model_dump(mode="json") if control else None
+    usage_candidates, release_candidates = serving_authority_adapters(
+        db.uow, config.get("serving_authority")
+    )
     app = create_app(
         Service(db.uow),
         db.run,
@@ -131,6 +161,8 @@ def build(config, enable_access_issuer=True):
         config["profile"],
         readiness=db.ready,
         user_serving_catalog=user_catalog,
+        serving_usage_candidates=usage_candidates,
+        serving_release_candidates=release_candidates,
         access_signer=signer,
         cluster_signer=cluster_signer,
         cluster_reader=read_cluster_snapshot if cluster_signer and provider else None,

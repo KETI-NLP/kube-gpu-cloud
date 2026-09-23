@@ -164,7 +164,7 @@ def deployment(tmp_path):
         "contract": PILOT_CONTRACT,
         "profile": "pilot",
         "deployment_id": str(uuid4()),
-        "schema_version": 60,
+        "schema_version": 61,
         "auth_mode": "oidc-access-token",
         "oidc": {
             "issuer": "https://identity.example.test/realm/gpu",
@@ -195,6 +195,7 @@ def deployment(tmp_path):
         },
         "runtime_mode": "registered-agents-only",
         "bootstrap_authority": "database-owner-offline-v1",
+        "serving_authority": "postgres-current-head-v1",
         "user_serving_catalog": str(catalog),
         "serving_scope_provisioner": str(scope),
     }
@@ -208,6 +209,7 @@ def test_private_pilot_configuration_resolves_distinct_process_credentials(tmp_p
     for index, role in enumerate(PROCESS_ROLES):
         result = load(config, role)
         assert result["profile"] == "pilot" and result["database_role"] == role
+        assert result["serving_authority"] == "postgres-current-head-v1"
         assert f"user=pilot_{index}" in result["database_url"]
         assert result["database_url"] not in json.dumps(
             {key: item for key, item in result.items() if key != "database_url"}
@@ -289,6 +291,7 @@ def test_release_manifest_and_offline_plan_are_deterministic_and_secret_free(tmp
         "catalog-ca-drift",
         "scope-token-mode",
         "scope-contract",
+        "wrong-serving-authority",
     ],
 )
 def test_pilot_configuration_faults_fail_closed(tmp_path, fault):
@@ -335,6 +338,8 @@ def test_pilot_configuration_faults_fail_closed(tmp_path, fault):
         Path(value["user_serving_catalog"]).write_text(json.dumps(catalog))
     elif fault == "scope-token-mode":
         Path(tmp_path / "scope.token").chmod(0o644)
+    elif fault == "wrong-serving-authority":
+        value["serving_authority"] = "request-body-evidence"
     else:
         scope = json.loads(Path(value["serving_scope_provisioner"]).read_text())
         scope["contract"] = "wrong"
@@ -345,6 +350,7 @@ def test_pilot_configuration_faults_fail_closed(tmp_path, fault):
         "wrong-python",
         "insecure-issuer",
         "missing-serving-config",
+        "wrong-serving-authority",
     }:
         config.write_text(json.dumps(value))
         config.chmod(0o600)
@@ -550,9 +556,9 @@ def test_cli_deployment_error_redacts_database_credentials(tmp_path):
 
 
 def test_schema_verification_readiness_and_registered_only_fallback(h):
-    assert verify_schema(h.dsn) == 60
+    assert verify_schema(h.dsn) == 61
     with psycopg.connect(h.dsn, row_factory=dict_row) as connection:
-        assert verify_schema_connection(connection) == 60
+        assert verify_schema_connection(connection) == 61
         connection.execute(
             "UPDATE public.schema_migrations SET checksum='tampered' WHERE name='057_operating_bootstrap.sql'"
         )
@@ -600,7 +606,7 @@ def test_pilot_database_roles_are_distinct_idempotent_and_cannot_use_fake_runtim
     provision_pilot_roles(migration_dsn, principals)
     for role in PROCESS_ROLES[1:]:
         dsn = h.dsn + f" user={principals[role]} dbname={database} password=password-{suffix}"
-        assert verify_schema(dsn) == 60
+        assert verify_schema(dsn) == 61
         with psycopg.connect(dsn) as connection:
             assert connection.execute("SELECT count(*) FROM control.tenants").fetchone()[0] == 0
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
@@ -697,7 +703,7 @@ def test_pilot_migrate_and_check_use_verify_full_tls_and_distinct_roles(tmp_path
             return json.loads(result.stdout)
 
         migrated = command("migrate")
-        assert migrated["schema_version"] == 60 and migrated["runtime_roles_verified"] == 4
+        assert migrated["schema_version"] == 61 and migrated["runtime_roles_verified"] == 4
         spec_file = private(tmp_path / "bootstrap.json", json.dumps(bootstrap))
         applied = subprocess.run(
             [

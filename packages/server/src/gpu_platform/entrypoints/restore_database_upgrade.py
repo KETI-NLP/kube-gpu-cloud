@@ -1,4 +1,4 @@
-"""Fail-closed schema 053 to 060 restore-upgrade reconciliation."""
+"""Fail-closed schema 053 to 061 restore-upgrade reconciliation."""
 
 from pathlib import Path
 
@@ -19,7 +19,7 @@ from gpu_platform.entrypoints.restore_database_audit import (
 from gpu_platform.entrypoints.restore_quarantine import _canonical, _file, _json, _sha
 
 SOURCE_SCHEMA_VERSION = 53
-TARGET_SCHEMA_VERSION = 60
+TARGET_SCHEMA_VERSION = 61
 UPGRADE_SNAPSHOT_CONTRACT = "gpu-platform-restore-database-upgrade-snapshot/v1"
 NEW_EMPTY_TABLES = frozenset(
     {

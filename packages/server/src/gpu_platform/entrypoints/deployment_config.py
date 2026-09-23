@@ -17,7 +17,7 @@ from psycopg.conninfo import conninfo_to_dict
 from gpu_platform.adapters.oidc import OidcConfig
 
 PILOT_CONTRACT = "gpu-platform-pilot-deployment/v1"
-SCHEMA_VERSION = 60
+SCHEMA_VERSION = 61
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PROCESS_ROLES = (
     "migration",
@@ -451,6 +451,7 @@ def load(path: Path, process: str):
         "observation_archive",
         "user_serving_catalog",
         "serving_scope_provisioner",
+        "serving_authority",
     }
     _exact(value, required, optional)
     if (
@@ -471,6 +472,8 @@ def load(path: Path, process: str):
     OidcConfig(**value["oidc"])
     if value.get("gateway_tls"):
         raise ValueError("pilot gateway TLS requires the private-adapter acceptance contract")
+    if value.get("serving_authority") not in {None, "postgres-current-head-v1"}:
+        raise ValueError("unsupported serving authority provider")
     if process in {"api", "openapi", "check", "user-serving-worker"} and not value.get(
         "user_serving_catalog"
     ):

@@ -52,6 +52,13 @@ head를 다시 대조하고 capability별 여섯 source를 조립한 검토 입�
 quota를 풀지 않으며 decide의 독립 reviewer와 현재성 재검사를 통과한 경우에만 기존 settlement UoW가
 해제한다. `serving_release_candidate_provenance`를 직접 수정하거나 별도 release SQL로 우회하지 않는다.
 
+schema061 private authority transport는 source를 등록 tenant/project custody에 고정한다. 관리 API의
+등록·회전·철회는 현재 admin/project 권한, If-Match, idempotency와 audit를 같은 transaction에서 요구한다.
+source ingest/session/receipt API는 별도 opaque credential의 현재 token hash와 철회를 매 요청 재검사한다.
+pilot `postgres-current-head-v1` 설정만 서버 provider를 기존 metering UoW에 주입하며 request body나 source가
+profile을 선택할 수 없다. source ACK/receipt는 계속 accounting/release/settlement/execution 권한이 아니다.
+GPU0 allocation은 빈 device 목록을 사용하고 가짜 GPU UUID를 만들지 않는다.
+
 ## 3. 현재 상태 모델
 
 ### 공통 실행

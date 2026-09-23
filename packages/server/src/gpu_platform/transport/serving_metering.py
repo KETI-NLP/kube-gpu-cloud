@@ -28,8 +28,10 @@ class ServingSettlementDecision(Reason):
     decision: Literal["Approved", "Rejected"]
 
 
-def register_serving_metering(app, service, run, token, key):
-    manager = ServingMeteringService(service.uow)
+def register_serving_metering(
+    app, service, run, token, key, usage_candidates=None, release_candidates=None
+):
+    manager = ServingMeteringService(service.uow, usage_candidates, release_candidates)
     path = "/api/v1/serving-deployments/{deployment_id}"
 
     def mutate(deployment, action, body, authorization, if_match, idempotency_key, target=None):

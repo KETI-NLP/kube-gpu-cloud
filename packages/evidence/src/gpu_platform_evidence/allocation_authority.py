@@ -69,7 +69,7 @@ def allocation(a, registered, observed_at):
     number(a["cpu"], 1)
     number(a["memory"], 1)
     check(re.fullmatch(r"[a-f0-9]{64}", a["container_id"]) is not None)
-    check(type(a["device_uuids"]) is list and 0 < len(a["device_uuids"]) <= 256)
+    check(type(a["device_uuids"]) is list and len(a["device_uuids"]) <= 256)
     check(len(set(a["device_uuids"])) == len(a["device_uuids"]))
     check(a["gpu"] == len(a["device_uuids"]), "AllocationResourceMismatch")
     for device in a["device_uuids"]:

@@ -122,9 +122,9 @@ kubeconfig의 token/client key를 출력하지 않는 `kubectl --kubeconfig <경
 
 ## 7. 새 scope 실행/cleanup
 
-pilot process 복구에서는 먼저 새 release/config hash와 DB schema060 exact check를 대조한다. process restart가
+pilot process 복구에서는 먼저 새 release/config hash와 DB schema061 exact check를 대조한다. process restart가
 migration이나 local seed를 실행하게 만들지 않는다. 호환되지 않는 schema downgrade를 시도하지 말고 새 process를
-정지한 뒤 schema060과 호환되는 검토된 release로 되돌린다. service/config 제거는 DB·관측 archive·원장·Unknown
+정지한 뒤 schema061과 호환되는 검토된 release로 되돌린다. service/config 제거는 DB·관측 archive·원장·Unknown
 hold·사용자 PVC/모델 삭제나 반환 승인이 아니다. 현재 test TLS terminator 절차를 운영 managed DB 복구 절차로
 재사용하지 않는다. v0.115의 custody bundle은 지정 dump·외부 artifact의 hash와 operator가 선언한 목표만 묶는다.
 운영 managed DB provider, backup/WAL·off-host 보관, key custodian, 실제 recovery point/복원 소요시간은 수용하지
