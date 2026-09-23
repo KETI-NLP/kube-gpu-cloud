@@ -100,7 +100,7 @@ def inspect_retained_outbox(directory, registered, *, expected_uid):
                 == [(canonical(registered).decode(),)],
                 "LocalTailCorrupt",
             )
-            heads = {}
+            heads: dict[str, tuple[int, str]] = {}
             batches = connection.execute(
                 "SELECT session,seq,raw,envelope FROM batches ORDER BY session,seq"
             ).fetchall()
@@ -116,6 +116,7 @@ def inspect_retained_outbox(directory, registered, *, expected_uid):
                 )
                 heads[sid] = (seq, digest(body))
             acknowledgements = connection.execute("SELECT session,seq,receipt FROM acks").fetchall()
+            receipts: dict[tuple[str, int], dict] = {}
             envelopes = {
                 (sid, seq): decode_retained_json(envelope)
                 for sid, seq, envelope in connection.execute(
@@ -124,8 +125,10 @@ def inspect_retained_outbox(directory, registered, *, expected_uid):
             }
             for sid, seq, raw_receipt in acknowledgements:
                 receipt = decode_retained_json(raw_receipt)
+                receipts[(sid, seq)] = receipt
                 envelope = envelopes.get((sid, seq))
-                check(envelope is not None, "UnknownLocalReceipt")
+                if envelope is None:
+                    raise ValueError("UnknownLocalReceipt")
                 body = envelope["body"]
                 expected_receipt = {
                     key: body[key]
@@ -148,6 +151,45 @@ def inspect_retained_outbox(directory, registered, *, expected_uid):
                     all(receipt.get(key) == value for key, value in expected_receipt.items())
                     and receipt.get("decision") in {"Accepted", "Gap"},
                     "ReceiptConflict",
+                )
+            sessions = []
+            for sid, (head_sequence, head_hash) in sorted(heads.items()):
+                acknowledged_prefix = 0
+                while (sid, acknowledged_prefix + 1) in receipts:
+                    acknowledged_prefix += 1
+                acknowledged_head_hash = ZERO
+                if acknowledged_prefix:
+                    acknowledged_head_hash = digest(
+                        decode_retained_json(
+                            next(
+                                raw
+                                for batch_sid, sequence, raw, _envelope in batches
+                                if batch_sid == sid and sequence == acknowledged_prefix
+                            )
+                        )
+                    )
+                sessions.append(
+                    {
+                        "session_id": sid,
+                        "head_sequence": head_sequence,
+                        "head_hash": head_hash,
+                        "acknowledged_prefix": acknowledged_prefix,
+                        "acknowledged_head_hash": acknowledged_head_hash,
+                        "receipt_count": sum(
+                            1 for receipt_sid, _sequence in receipts if receipt_sid == sid
+                        ),
+                        "gap_receipts": sum(
+                            1
+                            for (receipt_sid, _sequence), receipt in receipts.items()
+                            if receipt_sid == sid and receipt["decision"] == "Gap"
+                        ),
+                        "head_decision": (
+                            receipts[(sid, head_sequence)]["decision"]
+                            if (sid, head_sequence) in receipts
+                            else None
+                        ),
+                        "fully_acknowledged": acknowledged_prefix == head_sequence,
+                    }
                 )
             quarantined = bool(connection.execute("SELECT 1 FROM quarantine").fetchone())
             archive_witnesses = connection.execute(
@@ -183,6 +225,8 @@ def inspect_retained_outbox(directory, registered, *, expected_uid):
             "acknowledged": len(acknowledgements),
             "archive_witnesses": archive_witnesses,
             "quarantined": quarantined,
+            "sessions": sessions,
+            "lookup_before_retry_state_retained": True,
         }
     finally:
         os.close(descriptor)
@@ -545,6 +589,9 @@ def main():
         else:
             from gpu_platform_agent.kubernetes_http import NoRedirect
 
+            if token is None:
+                raise ValueError("PrivateCredentialRequired")
+            auth_token = token
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
 
             class Remote:
@@ -553,7 +600,7 @@ def main():
                         a.url.rstrip("/") + path,
                         data=canonical(body) if body else None,
                         headers={
-                            "Authorization": "Bearer " + token,
+                            "Authorization": "Bearer " + auth_token,
                             "Content-Type": "application/json",
                         },
                     )

@@ -22,6 +22,7 @@ gpu-platform-nri-s1-host-preflight = "gpu_platform_agent.nri_s1_preflight:main"
 gpu-platform-nri-s1-pilot-admission = "gpu_platform_agent.nri_s1_pilot_admission:main"
 gpu-platform-nri-s1-pilot-install-step = "gpu_platform_agent.nri_s1_pilot_install:main"
 gpu-platform-nri-s1-pilot-rollback-step = "gpu_platform_agent.nri_s1_pilot_rollback:main"
+gpu-platform-nri-s1-pilot-lifecycle = "gpu_platform_agent.nri_s1_pilot_lifecycle:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform_agent"]

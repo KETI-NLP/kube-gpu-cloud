@@ -4,6 +4,18 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.179: [pilot lifecycle receipt](../../design/nri-s1-pilot-lifecycle-receipt.md)는
+admission SHA, 8 CREATE install head, owner-private source raw/session head·contiguous ACK,
+8 rollback head를 read-only로 재검증하고 snapshot CAS/O_EXCL receipt로 결합한다.
+빈 원문·미ACK·Gap·quarantine·중앙 currentness 및 allocation/fence/deadline/physical
+release/accounting capability 누락을 이유 코드로 남긴다. receipt는 항상 회계·반환
+부적격이고 projection/handoff가 null이며 새 회계 경로를 만들지 않는다. S1·outbox
+31파일 **461/461 통과**(경고2), 전체 4,625건은 수집만 했다. live cluster/host/DB/
+GPU/회계 변경0이다. 다음은 조건을 만족하는 격리 target에서 실제 전체 lifecycle과
+raw/head/ACK/replay를 실행하고, exact user LWS group의 독립 allocation/fence/release
+증거를 기존 중앙 observation bridge·metering에 수용하는 것이다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.178: [receipt-bound 한 전이 rollback CLI](../../design/nri-s1-pilot-rollback-step-cli.md)는
 완료된 install journal과 기존 8객체 UID rollback/cleanup chain을 조립한다. 명시
 operation index+event-head CAS 뒤 호출당 DELETE 하나 또는 cleanup 증거 하나만

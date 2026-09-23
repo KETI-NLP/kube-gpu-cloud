@@ -830,6 +830,42 @@ gpu-platform-nri-s1-pilot-rollback-step \
 Credit/slot/예약 해제를 반복하지 않는다. `rollback_chain_complete=true`는 API UID
 chain 완료일 뿐 Namespace 삭제, Unix peer FD 부재, GPU 반환·fence·정산 완료가 아니다.
 
+## 9D. S1 pilot lifecycle receipt
+
+[v0.179 계약](../../design/nri-s1-pilot-lifecycle-receipt.md)은 9B·9C의 완료 journal과
+실행 node의 보존 source journal을 외부 접촉 없이 결합한다. 먼저 status로 exact
+snapshot과 reason code를 읽는다.
+
+```bash
+gpu-platform-nri-s1-pilot-lifecycle \
+  --registration-file /absolute/private/path/registration.json \
+  --target-file /absolute/private/path/pilot-target.json \
+  --observer-image registry.example/observer@sha256:... \
+  --cpu-image registry.example/cpu-probe@sha256:... \
+  --expected-subject system:serviceaccount:pilot-system:installer \
+  --admission-receipt-file /absolute/private/path/admission-receipt.json \
+  --journal-directory /absolute/private/path/install-attempt \
+  --source-journal-root /var/lib/gpu-platform/boundary-observer \
+  --expected-host-uid 10001 \
+  --status
+```
+
+검토한 `snapshot_digest`가 유지될 때만 새 private path에 한 번 기록한다.
+
+```bash
+gpu-platform-nri-s1-pilot-lifecycle \
+  <위와-같은-입력> \
+  --expected-snapshot-digest <status의-64hex-digest> \
+  --write-receipt /absolute/private/path/lifecycle-receipt.json
+```
+
+기존 파일은 덮어쓰지 않는다. `SourceObservationMissing`, `SourceAckIncomplete`,
+`SourceGapAcknowledged`, `SourceOutboxQuarantined`, 중앙 currentness/필수 capability
+누락은 성공으로 바꾸지 않는다. receipt 자체는 allocation/fence/GPU 반환/정산 권한이
+아니며 기존 중앙 serving observation·metering 경로 없이 제출하지 않는다.
+재시작 뒤에는 같은 입력과 `--verify-receipt /absolute/private/path/lifecycle-receipt.json`
+으로 receipt canonical digest와 현재 local snapshot의 exact match를 다시 확인한다.
+
 ## 10. 실측 성공과 정리의 증거
 
 - 실제 참여 node/rank/Pod/attempt·bundle/image/model digest.

@@ -24,12 +24,14 @@ from gpu_platform_agent.observation_outbox import (
     HTTP_JSON_LIMIT,
     ObservationOutbox,
     decode_observation_response,
+    inspect_retained_outbox,
     read_private_token,
     read_registration,
 )
 from gpu_platform_agent.observation_outbox import (
     main as outbox_main,
 )
+from gpu_platform_agent.strict_json import decode_retained_json
 from gpu_platform_client.observations import ObservationSourceClient
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.nri_wire import message
@@ -69,6 +71,65 @@ class Remote:
 
 def put(box, b):
     box.append({"body": b, "head": digest(b)})
+
+
+def test_closed_outbox_reports_per_session_durable_head_and_ack_prefix(tmp_path):
+    key, reg = registration()
+    rows = batches(reg)[:2]
+    directory = tmp_path / "outbox"
+    box = ObservationOutbox(directory, reg, key)
+    try:
+        for body in rows:
+            put(box, body)
+        raw_envelope = box.c.execute(
+            "SELECT envelope FROM batches WHERE session=? AND seq=1",
+            (rows[0]["session_id"],),
+        ).fetchone()[0]
+        envelope = decode_retained_json(raw_envelope)
+        signed_body = envelope["body"]
+        receipt = {
+            **{
+                name: signed_body[name]
+                for name in (
+                    "source_id",
+                    "epoch",
+                    "registration_revision",
+                    "registration_digest",
+                    "batch_hash",
+                )
+            },
+            "session_id": rows[0]["session_id"],
+            "sequence": 1,
+            "envelope_hash": digest(envelope),
+            "decision": "Gap",
+            "accounting_eligible": False,
+            "execution_enabled": False,
+        }
+        with box.c:
+            box.c.execute(
+                "INSERT INTO acks VALUES (?,?,?)",
+                (rows[0]["session_id"], 1, canonical(receipt).decode()),
+            )
+    finally:
+        box.close()
+
+    report = inspect_retained_outbox(directory, reg, expected_uid=os.geteuid())
+    assert report["lookup_before_retry_state_retained"] is True
+    assert report["retained"] == 2
+    assert report["acknowledged"] == 1
+    assert report["sessions"] == [
+        {
+            "session_id": rows[0]["session_id"],
+            "head_sequence": 2,
+            "head_hash": digest(rows[1]),
+            "acknowledged_prefix": 1,
+            "acknowledged_head_hash": digest(rows[0]),
+            "receipt_count": 1,
+            "gap_receipts": 1,
+            "head_decision": None,
+            "fully_acknowledged": False,
+        }
+    ]
 
 
 @pytest.mark.parametrize(

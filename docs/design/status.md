@@ -1,3 +1,30 @@
+# v0.179 현재 상태 — S1 pilot lifecycle receipt·P1-O3 안전 경계
+
+2026-09-23 KST, 기반 `10c6405`, branch main, schema057.
+[lifecycle receipt 계약](nri-s1-pilot-lifecycle-receipt.md) →
+[검증 JSON](../evidence/nri-s1-pilot-lifecycle-receipt-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+admission receipt, 8 CREATE install head, retained source raw/session head·contiguous
+ACK, 8 UID rollback heads를 credential/API 접촉 없이 재검증하는 status와
+snapshot-digest CAS/O_EXCL/fsync lifecycle receipt를 추가했다. outbox는 세션별
+durable head·ACK prefix/head·Gap 수를 보고한다. 변조·미완료·동시 writer·재시작은
+fail-closed다. 집중 **84/84**, S1·outbox 31파일 **461/461 통과**(경고2), 전체
+**4,625건은 수집만** 했다.
+
+빈 outbox와 중앙 source 현재성/필수 capability 누락은 reason code이며 receipt는 항상
+회계·반환 부적격, projection/handoff null이다. node-wide 증거를 임의 user group에
+연결하거나 두 번째 회계기를 만들지 않았다. 이번 작업의 실제 cluster/host/managed
+DB/GPU/회계 변경은 0이다. 다음은 조건을 만족하는 격리 target에서 실제 raw/head/ACK/
+재전송과 전체 lifecycle을 실행하고 독립 allocation/fence/deadline/physical release를
+exact LWS group에 묶어 기존 중앙 bridge·metering에서 수용하는 것이다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.178 현재 상태 — S1 pilot receipt-bound 한 전이 rollback CLI
 
 2026-09-23 KST, 기반 `6483af6`, branch main, schema057.
