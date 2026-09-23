@@ -128,6 +128,9 @@
 | [agent/callback_inbox.py](../../../packages/agent/src/gpu_platform_agent/callback_inbox.py) | 콜백 중복/충돌·재시작 처리 | `CallbackRequest`, `CallbackSource`, `response_bytes`, `validate_response`, `CallbackInbox` |
 | [agent/nri_observer.py](../../../packages/agent/src/gpu_platform_agent/nri_observer.py) | NRI observer 처리·sink | `ProjectionSink`, `text`, `pod_projection`, `container_projection`, `NriObserverSession` |
 | [agent/observation_outbox.py](../../../packages/agent/src/gpu_platform_agent/observation_outbox.py) | 관측 envelope·중앙 전송/ACK | `ObservationOutbox`, `main` |
+| [agent/kubernetes_http.py](../../../packages/agent/src/gpu_platform_agent/kubernetes_http.py) | 명시 TLS/token Kubernetes transport·bounded JSON·실제 DELETE status 반환 | `KubernetesHTTPS`, `delete_with_status` |
+| [agent/nri_s1_preflight.py](../../../packages/agent/src/gpu_platform_agent/nri_s1_preflight.py) | S1 host/cluster와 pilot exact identity read-only snapshot | `inspect_host`, `inspect_pilot_identity`, `inspect_pilot_cluster` |
+| [agent/nri_s1_pilot_transport.py](../../../packages/agent/src/gpu_platform_agent/nri_s1_pilot_transport.py) | v2 target·CA/token 고정 transport; 두 round 신원 후 scope claim, 설치 승인 아님 | `PilotTLSConfig`, `PilotKubernetesHTTPS` |
 | [evidence/allocation_lifecycle.py](../../../packages/evidence/src/gpu_platform_evidence/allocation_lifecycle.py) | allocation/runtime generation 분리·capability ceiling | `check`, `natural`, `Capability`, `NodeScope`, `SourceRegistration`, `ClaimBinding`, `AllocationIdentity` 등 |
 | [server/application/observations.py](../../../packages/server/src/gpu_platform/application/observations.py) | 중앙 관측 source/session/ingest | `ObservationService` |
 | [server/application/observation_review.py](../../../packages/server/src/gpu_platform/application/observation_review.py) | 관측 검토·currentness·권한 | `ObservationReviewService` |

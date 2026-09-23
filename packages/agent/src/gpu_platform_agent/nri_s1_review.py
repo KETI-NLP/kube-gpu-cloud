@@ -49,9 +49,8 @@ PILOT_TARGET_FIELDS = {
 RESERVED_NAMESPACES = {"default", "kube-system", "kube-public", "kube-node-lease"}
 
 
-def pilot_scope(target, registered):
-    """Validate offline target pins against the source registration, never live authority."""
-    registration(registered)
+def validate_pilot_target(target):
+    """Validate the complete offline v2 target shape, without granting authority."""
     check(
         type(target) is dict
         and set(target) == PILOT_TARGET_FIELDS
@@ -86,12 +85,19 @@ def pilot_scope(target, registered):
         and len(target["boot_id"]) <= 128,
         "S1PilotTargetInvalid",
     )
+    return target["system_namespace"], target["trial_namespace"], target["node"]
+
+
+def pilot_scope(target, registered):
+    """Validate offline target pins against the source registration, never live authority."""
+    registration(registered)
+    system, trial, node = validate_pilot_target(target)
     scope = registered["registration"]["scope"]
     check(
         all(target[key] == scope[key] for key in ("cluster_uid", "node_uid", "boot_id")),
         "S1PilotRegistrationScopeMismatch",
     )
-    return target["system_namespace"], target["trial_namespace"], target["node"]
+    return system, trial, node
 
 
 def _one(rows, kind):

@@ -139,7 +139,23 @@ class KubernetesHTTPS:
     def request(self, method, path, body=None, *, patch=False):
         return self._request(method, path, body, patch=patch)
 
+    def delete_with_status(self, path, body):
+        """Return the actual DELETE status with its bounded JSON Status body.
+
+        Callers that durably journal a mutating request must not reconstruct an
+        HTTP status from a decoded response body.  A 204 response is the sole
+        successful empty-body form supported here.
+        """
+        status, value = self._request_with_status("DELETE", path, body)
+        if not isinstance(status, int):
+            raise ProtocolError("Kubernetes response status unavailable")
+        return status, value
+
     def _request(self, method, path, body=None, *, patch=False, text=False):
+        _, value = self._request_with_status(method, path, body, patch=patch, text=text)
+        return value
+
+    def _request_with_status(self, method, path, body=None, *, patch=False, text=False):
         if not path.startswith(("/api/", "/apis/")) or ".." in path:
             raise ProtocolError("invalid API path")
         token = read_private_token(self.config["token_file"])
@@ -154,10 +170,17 @@ class KubernetesHTTPS:
         )
         try:
             with self.http.open(req, timeout=5) as response:
+                status = getattr(response, "status", None)
                 limit = 262144 if text else 4 * 1024 * 1024
                 data = response.read(limit + 1)
                 if len(data) > limit or (text and len(data) == limit):
                     raise ProtocolError("Kubernetes response exceeds limit")
-                return data.decode("utf-8") if text else _decode_json_response(data)
+                if text:
+                    value = data.decode("utf-8")
+                elif status == 204 and not data:
+                    value = None
+                else:
+                    value = _decode_json_response(data)
+                return status, value
         except urllib.error.HTTPError as error:
             raise KubernetesError(error.code) from None

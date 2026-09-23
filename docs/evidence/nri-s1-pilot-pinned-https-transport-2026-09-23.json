@@ -1,0 +1,124 @@
+{
+  "revision": "v0.174-nri-s1-pilot-pinned-https-transport",
+  "date": "2026-09-23",
+  "base_commit": "d731cc3",
+  "scope": "Pinned explicit HTTPS transport and double exact-identity verification for the existing S1 pilot create/delete ports",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/kubernetes_http.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_review.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_preflight.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_transport.py"
+  ],
+  "transport": {
+    "ambient_kubeconfig_or_exec_plugin": false,
+    "explicit_v2_target_ca_and_token": true,
+    "ca_descriptor_no_follow_regular_bounded_and_digest_pinned": true,
+    "token_rechecked_per_request_owner_private": true,
+    "proxy_and_redirect_disabled": true,
+    "exact_identity_rounds": 2,
+    "scope_verified_before_rounds": false,
+    "scope_verified_after_equal_rounds": true,
+    "mutation_blocked_before_scope_verification": true,
+    "delete_actual_http_status_preserved": true,
+    "durable_create_port_integration_verified": true,
+    "current_subject_and_access_rechecked_by_mutation_ports": true,
+    "install_authorized": false,
+    "gpu_release_or_accounting_authority": false
+  },
+  "tests": {
+    "initial_related_run": {
+      "passed": 125,
+      "failed": 1,
+      "cause": "Existing runtime-drift error string changed during identity helper refactor",
+      "resolution": "Restored S1PilotRuntimeChangedDuringSnapshot before final regression"
+    },
+    "post_fix_core_passed": 40,
+    "transport_focused_passed": 6,
+    "delete_202_and_204_responses_verified": true,
+    "sandbox_socket_blocked_rerun": {
+      "passed": 28,
+      "environment_failed": 12,
+      "reason": "AF_UNIX and loopback socket creation denied by the default sandbox",
+      "approved_same_command_passed": 40
+    },
+    "related_fifteen_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_pilot_create.py",
+      "tests/test_nri_s1_pilot_delete.py",
+      "tests/test_nri_s1_pilot_job_cleanup.py",
+      "tests/test_nri_s1_pilot_daemonset_cleanup.py",
+      "tests/test_nri_s1_pilot_remaining_rollback.py",
+      "tests/test_probe_nri_s1_pilot_target.py",
+      "tests/test_node_observer.py",
+      "tests/test_observation_outbox.py",
+      "tests/test_nri_s1_pilot_transport.py",
+      "tests/test_kubernetes_https.py"
+    ],
+    "related_passed": 379,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4560,
+    "whole_suite_passed_this_revision": null,
+    "local_transport_fixture_only": true
+  },
+  "live_read_only_recheck": {
+    "client_version": "v1.35.3",
+    "server_version": "v1.33.4",
+    "version_skew_warning": true,
+    "context": "5a068f30-1b7c-11f1-9ccf-246e96592200@mlx-kpb4r/p-keti-airc-h200-128",
+    "default_namespace": "p-keti-airc-h200-128",
+    "namespace_phase": "Active",
+    "namespace_existing_kubeflow_scope": true,
+    "kubeconfig_mode": "0664",
+    "owner_private_v2_target_supplied": false,
+    "can_i": {
+      "get_namespaces": true,
+      "list_namespaces": true,
+      "get_nodes": false,
+      "list_nodes": false,
+      "create_namespaces": false,
+      "create_delete_configmaps_in_default_namespace": true,
+      "create_delete_jobs_in_default_namespace": true,
+      "create_delete_daemonsets": false,
+      "create_delete_serviceaccounts": false,
+      "create_delete_roles": false,
+      "create_delete_rolebindings": false,
+      "create_delete_clusterroles": false,
+      "create_delete_clusterrolebindings": false
+    },
+    "namespace_gets": 1,
+    "self_subject_access_reviews": 21,
+    "live_posts_or_deletes": 0,
+    "persistent_kubernetes_resources_changed": 0
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed after formatting new files",
+    "compileall": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2632 fences=balanced",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_current": false,
+    "narrow_install_and_rollback_rights_complete": false,
+    "pullable_digest_verified": false,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Supply an owner-private v2 target with dedicated namespaces, nonshared node, complete narrow rights, registry digest, host rollback and managed DB scope; then run transport scope verification and eight-object server dry-run before any live create"
+}

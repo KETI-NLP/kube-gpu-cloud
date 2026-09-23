@@ -206,10 +206,9 @@ def inspect_cluster(api, registered, items):
     }
 
 
-def inspect_pilot_cluster(api, registered, items, pilot_target):
-    """Exact GET-only snapshot for eight objects in two pre-existing namespaces."""
+def _pilot_identity_snapshot(api, registered, pilot_target):
+    """Read one exact pilot identity snapshot without conferring authority."""
     system, trial, node_name = pilot_scope(pilot_target, registered)
-    review = review_candidate(items, registered, node_name=node_name, pilot_target=pilot_target)
     scope = registered["registration"]["scope"]
     identity_paths = (
         "/api/v1/namespaces/kube-system",
@@ -217,46 +216,75 @@ def inspect_pilot_cluster(api, registered, items, pilot_target):
         "/api/v1/namespaces/" + trial,
         "/api/v1/nodes/" + node_name,
     )
-
-    def identity_snapshot():
-        cluster, system_row, trial_row, node = (api.request("GET", path) for path in identity_paths)
-        try:
-            for row, name, uid in (
-                (cluster, "kube-system", scope["cluster_uid"]),
-                (system_row, system, pilot_target["system_namespace_uid"]),
-                (trial_row, trial, pilot_target["trial_namespace_uid"]),
-            ):
-                check(
-                    row["kind"] == "Namespace"
-                    and row["metadata"]["name"] == name
-                    and row["metadata"]["uid"] == uid
-                    and row["metadata"].get("deletionTimestamp") is None,
-                    "S1PilotNamespaceIdentityChanged",
-                )
+    cluster, system_row, trial_row, node = (api.request("GET", path) for path in identity_paths)
+    try:
+        for row, name, uid in (
+            (cluster, "kube-system", scope["cluster_uid"]),
+            (system_row, system, pilot_target["system_namespace_uid"]),
+            (trial_row, trial, pilot_target["trial_namespace_uid"]),
+        ):
             check(
-                node["kind"] == "Node"
-                and node["metadata"]["name"] == node_name
-                and node["metadata"]["uid"] == scope["node_uid"]
-                and node["metadata"].get("deletionTimestamp") is None,
-                "S1PilotNodeIdentityChanged",
+                row["kind"] == "Namespace"
+                and row["metadata"]["name"] == name
+                and row["metadata"]["uid"] == uid
+                and row["metadata"].get("deletionTimestamp") is None,
+                "S1PilotNamespaceIdentityChanged",
             )
-            info = node["status"]["nodeInfo"]
-            runtime = info["containerRuntimeVersion"]
-            check(info["bootID"] == scope["boot_id"], "S1PilotNodeBootChanged")
-            check(
-                runtime.startswith(registered["runtime_name"] + "://")
-                and node.get("spec", {}).get("unschedulable") is not True
-                and any(
-                    value["type"] == "Ready" and value["status"] == "True"
-                    for value in node["status"]["conditions"]
-                ),
-                "S1PilotNodeNotReady",
-            )
-        except (KeyError, TypeError, AttributeError) as error:
-            raise ValueError("InvalidS1PilotClusterSnapshot") from error
-        return runtime
+        check(
+            node["kind"] == "Node"
+            and node["metadata"]["name"] == node_name
+            and node["metadata"]["uid"] == scope["node_uid"]
+            and node["metadata"].get("deletionTimestamp") is None,
+            "S1PilotNodeIdentityChanged",
+        )
+        info = node["status"]["nodeInfo"]
+        runtime = info["containerRuntimeVersion"]
+        check(info["bootID"] == scope["boot_id"], "S1PilotNodeBootChanged")
+        check(
+            runtime.startswith(registered["runtime_name"] + "://")
+            and node.get("spec", {}).get("unschedulable") is not True
+            and any(
+                value["type"] == "Ready" and value["status"] == "True"
+                for value in node["status"]["conditions"]
+            ),
+            "S1PilotNodeNotReady",
+        )
+    except (KeyError, TypeError, AttributeError) as error:
+        raise ValueError("InvalidS1PilotClusterSnapshot") from error
+    return {
+        "cluster_uid": scope["cluster_uid"],
+        "node_name": node_name,
+        "node_uid": scope["node_uid"],
+        "boot_id": scope["boot_id"],
+        "runtime_version": runtime,
+        "preexisting_namespace_uids": {
+            system: pilot_target["system_namespace_uid"],
+            trial: pilot_target["trial_namespace_uid"],
+        },
+    }
 
-    runtime = identity_snapshot()
+
+def inspect_pilot_identity(api, registered, pilot_target):
+    """Require two equal exact-GET identity rounds; never authorize installation."""
+    first = _pilot_identity_snapshot(api, registered, pilot_target)
+    second = _pilot_identity_snapshot(api, registered, pilot_target)
+    check(first == second, "S1PilotIdentityChangedDuringSnapshot")
+    return {
+        **first,
+        "exact_identity_snapshot": True,
+        "api_endpoint_and_ca_verified": False,
+        "credential_subject_verified": False,
+        "namespace_isolation_verified": False,
+        "install_authorized": False,
+    }
+
+
+def inspect_pilot_cluster(api, registered, items, pilot_target):
+    """Exact GET-only snapshot for eight objects in two pre-existing namespaces."""
+    _, _, node_name = pilot_scope(pilot_target, registered)
+    review = review_candidate(items, registered, node_name=node_name, pilot_target=pilot_target)
+
+    before = _pilot_identity_snapshot(api, registered, pilot_target)
     conflicts = []
     for row in items:
         try:
@@ -274,15 +302,15 @@ def inspect_pilot_cluster(api, registered, items, pilot_target):
                 "uid": existing.get("metadata", {}).get("uid"),
             }
         )
-    check(identity_snapshot() == runtime, "S1PilotRuntimeChangedDuringSnapshot")
+    after = _pilot_identity_snapshot(api, registered, pilot_target)
+    check(
+        before["runtime_version"] == after["runtime_version"],
+        "S1PilotRuntimeChangedDuringSnapshot",
+    )
+    check(before == after, "S1PilotIdentityChangedDuringSnapshot")
     return {
         "manifest_digest": review["manifest_digest"],
-        "cluster_uid": scope["cluster_uid"],
-        "node_name": node_name,
-        "node_uid": scope["node_uid"],
-        "boot_id": scope["boot_id"],
-        "runtime_version": runtime,
-        "preexisting_namespace_uids": review["preexisting_namespace_uids"],
+        **before,
         "inspected_object_names": len(items),
         "name_conflicts": conflicts,
         "name_snapshot_clear": not conflicts,

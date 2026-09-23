@@ -1,3 +1,31 @@
+# v0.174 현재 상태 — S1 pilot 고정 HTTPS transport·H200 재확인
+
+2026-09-23 KST, 기반 `d731cc3`, branch main, schema057.
+[고정 transport 계약·현 환경](nri-s1-pilot-pinned-https-transport.md) →
+[검증 JSON](../evidence/nri-s1-pilot-pinned-https-transport-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+명시 v2 target·CA·owner-private token만 사용하는 실제 HTTPS port를 추가했다.
+CA descriptor/hash와 두 번의 exact namespace/node identity GET이 모두 같아야
+`scope_verified`가 되고, 실제 DELETE HTTP status/body를 기존 내구 저널에
+전달한다. mutation 직전 주체·접근권·신원 재검사와 unknown 무재전송은 기존
+port를 그대로 쓴다. 초기 오류 계약 회귀 1건을 고친 뒤 관련 15파일
+**379/379 통과**(경고2), 전체 **4,560건 수집만** 했다.
+
+현재 H200은 API server v1.33.4에 접속됐지만 kubeconfig mode0664, 기존 공유
+Kubeflow namespace, Node get/list no, DaemonSet·SA·RBAC create/delete no이고
+owner-private v2 target도 없다. ConfigMap/Job 일부 권한은 격리 승인으로
+간주하지 않았다. live write/host/DB/GPU/회계 변경0. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용. 다음은 전용 두 namespace·
+비공유 Node·완전한 좁은 권한·registry digest·host rollback·managed DB 범위를
+공급받아 transport read-only 검증과 8객체 server dry-run을 한 뒤에만 live S1
+canary→독립 source 원문·head/ACK/replay→기존 중앙 정산을 수용하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.173 현재 상태 — S1 pilot 8객체 UID rollback chain 로컬 완결
 
 2026-09-23 KST, 기반 `291b3fd`, branch main, schema057.

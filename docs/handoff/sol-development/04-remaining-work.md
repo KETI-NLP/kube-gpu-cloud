@@ -4,6 +4,21 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.174: [S1 pilot 고정 HTTPS transport](../../design/nri-s1-pilot-pinned-https-transport.md)는
+ambient kubeconfig/exec plugin 없이 명시 v2 target·CA·token을 고정한다. CA
+descriptor/hash와 exact namespace/node identity 두 round가 같아야 기존
+CREATE/DELETE port에 `scope_verified`를 제공하며 실제 DELETE status/body를
+저널 경계에 전달한다. mutation 직전 주체/접근권·UID/currentness 검사와 unknown
+무재전송은 유지된다. 관련 **379/379 통과**(경고2), 전체 4,560건은 수집만
+했다. 현재 H200 재확인은 shared Kubeflow namespace, kubeconfig mode0664,
+Node·DaemonSet·SA·RBAC 권한 없음과 별도 v2 target 부재를 확인했다. 일부
+ConfigMap/Job 권한은 격리 pilot 권한이 아니므로 live write/host/DB/GPU/회계
+변경은 0이다. 다음은 전용 system/trial namespace·비공유 Node·완전한 좁은
+권한·pullable digest·host rollback·managed DB 범위를 받아 read-only transport
+검증과 8객체 server dry-run을 수행한 뒤 live S1 canary와 독립 source 원문·
+head/ACK/replay→기존 중앙 usage/release·원장·Credit 수용이다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.173: [S1 pilot 8객체 UID rollback chain](../../design/nri-s1-pilot-complete-uid-rollback-chain.md)은
 나머지 RoleBinding·ClusterRole·Role·ConfigMap·ServiceAccount 삭제를 각각
 별도 intent/reply/`ObjectAbsence` journal에 묶었다. CREATE UID에서 남은 집합
