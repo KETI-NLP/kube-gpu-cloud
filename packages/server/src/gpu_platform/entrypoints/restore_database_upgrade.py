@@ -1,4 +1,4 @@
-"""Fail-closed schema 053 to 059 restore-upgrade reconciliation."""
+"""Fail-closed schema 053 to 060 restore-upgrade reconciliation."""
 
 from pathlib import Path
 
@@ -19,7 +19,7 @@ from gpu_platform.entrypoints.restore_database_audit import (
 from gpu_platform.entrypoints.restore_quarantine import _canonical, _file, _json, _sha
 
 SOURCE_SCHEMA_VERSION = 53
-TARGET_SCHEMA_VERSION = 59
+TARGET_SCHEMA_VERSION = 60
 UPGRADE_SNAPSHOT_CONTRACT = "gpu-platform-restore-database-upgrade-snapshot/v1"
 NEW_EMPTY_TABLES = frozenset(
     {
@@ -38,6 +38,12 @@ NEW_EMPTY_TABLES = frozenset(
         "control.allocation_authority_sessions",
         "control.allocation_authority_snapshots",
         "control.allocation_authority_conflicts",
+        "control.release_authority_sources",
+        "control.release_authority_registrations",
+        "control.release_authority_sessions",
+        "control.release_authority_facts",
+        "control.release_authority_conflicts",
+        "control.serving_release_candidate_provenance",
     }
 )
 NEW_SEQUENCES = frozenset({"sequence:control.user_serving_scope_events_position_seq"})

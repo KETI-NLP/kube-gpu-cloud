@@ -321,6 +321,70 @@ class ServingObservations:
             "metering_body": body,
         }
 
+    def release_candidate_sources_current(self, group, candidate):
+        """Recheck pinned runtime-source heads after the group has stopped.
+
+        ``view`` intentionally reports ``GroupNotRunning`` after stop, so release
+        review compares the immutable accepted provenance to current source/link
+        rows directly instead of pretending a stopped group is still runnable.
+        """
+        provenance = candidate.get("provenance") if type(candidate) is dict else None
+        runtime = [
+            row for row in provenance or () if type(row) is dict and row.get("kind") == "runtime"
+        ]
+        if len(runtime) != 2 or {row.get("rank") for row in runtime} != {0, 1}:
+            return {"reasons": ["PinnedRuntimeCoverageIncomplete"], "sources": []}
+        reasons = []
+        sources = []
+        for item in runtime:
+            row = self.c.execute(
+                """SELECT l.* FROM control.serving_observation_links l
+                LEFT JOIN control.serving_observation_link_revocations r ON r.link_id=l.id
+                WHERE l.id=%s AND l.group_id=%s AND r.link_id IS NULL FOR SHARE OF l""",
+                (item.get("link_id"), group["id"]),
+            ).fetchone()
+            source = (
+                self.c.execute(
+                    "SELECT * FROM control.observation_sources WHERE id=%s FOR SHARE",
+                    (row["source_id"],),
+                ).fetchone()
+                if row
+                else None
+            )
+            current = self.review.current(source, row["session_id"]) if source and row else None
+            body = row["body"] if row else {}
+            if (
+                not row
+                or not source
+                or source["revoked"]
+                or source["epoch"] != row["source_epoch"]
+                or source["revision"] != row["source_revision"]
+                or not current
+                or current["state"] != "RecentReceipt"
+                or item.get("source_id") != str(row["source_id"])
+                or item.get("registration_digest") != digest(source["body"])
+                or item.get("session_id") != str(row["session_id"])
+                or item.get("sequence") != row["sequence"]
+                or item.get("batch_hash") != body.get("batch_hash")
+                or item.get("envelope_hash") != body.get("envelope_hash")
+                or item.get("registration_digest") != body.get("registration_digest")
+                or item.get("head_sequence") != body.get("head_sequence_at_link")
+                or item.get("head_hash") != body.get("head_hash_at_link")
+            ):
+                reasons.append(f"PinnedRuntimeSourceChanged:{item.get('rank')}")
+            if source:
+                registered = source["body"]["registration"]
+                sources.append(
+                    {
+                        "rank": item.get("rank"),
+                        "source_id": registered.get("source_id"),
+                        "principal": registered.get("principal"),
+                        "public_key": registered.get("public_key"),
+                        "authority_binding": registered.get("authority_binding"),
+                    }
+                )
+        return {"reasons": reasons, "sources": sources}
+
     def assessment(self, group):
         rows = self.c.execute(
             """SELECT l.* FROM control.serving_observation_links l

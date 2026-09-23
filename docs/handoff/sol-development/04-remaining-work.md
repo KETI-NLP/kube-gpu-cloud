@@ -1,8 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema059·공개 API와
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema060·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
+
+2026-09-23 v0.183: [P1-O3 독립 release authority·settlement 결합](../../design/serving-o3-release-authority-provider.md)은
+launch-fence/deadline/physical-release를 capability별 독립 source로 분리하고 exact 두 rank
+allocation·현재 pinned NRI usage provenance에 묶는다. owner-private outbox와 schema060
+raw/head/ACK/Gap/Conflict current provider, 불변 candidate를 기존 attest/decide UoW에 연결했으며
+최종 승인은 기존 원장/Credit/quota/audit만 사용한다. focused 9/9, 관련 **201/201**,
+schema/deployment **68/68 통과**, 전체 4,681건은 수집만 했다. live cluster/host/managed DB/GPU/
+production accounting 변경0이고 공개 endpoint/default live provider도 없다. 다음은 private source
+transport·provider 배포 조립과 격리 exact user LWS의 source→기존 settlement live 수용이다.
+P1-O3 live/P1-V1/V2·P2·P3 미수용이다.
 
 2026-09-23 v0.182: [P1-O3 allocation authority 내구 provider](../../design/serving-o3-allocation-authority-provider.md)는
 도메인 분리 서명 snapshot, owner-private raw/outbox, lookup-before-retry ACK, schema059

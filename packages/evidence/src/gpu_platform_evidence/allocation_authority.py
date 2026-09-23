@@ -56,19 +56,7 @@ def registration(value):
     check(len(canonical(value)) <= MAX_BYTES)
 
 
-def snapshot(value, registered):
-    shape(
-        value,
-        "schema session_id sequence previous_hash observed_at allocation accounting_eligible release_verified execution_enabled",
-    )
-    check(value["schema"] == "allocation-authority-snapshot-v1")
-    uuid(value["session_id"])
-    number(value["sequence"], 1, MAX_SEQUENCE)
-    sha(value["previous_hash"])
-    timestamp(value["observed_at"])
-    for flag in ("accounting_eligible", "release_verified", "execution_enabled"):
-        check(value[flag] is False, "AuthorityEscalation")
-    a = value["allocation"]
+def allocation(a, registered, observed_at):
     shape(
         a,
         "rank allocation_id generation group_id attempt_id node_uid boot_id pod_uid container_id device_uuids gpu cpu memory started_at ended_at",
@@ -98,8 +86,23 @@ def snapshot(value, registered):
     if a["ended_at"] is not None:
         timestamp(a["ended_at"])
         check(datetime.fromisoformat(a["ended_at"]) >= datetime.fromisoformat(a["started_at"]))
-        check(datetime.fromisoformat(value["observed_at"]) >= datetime.fromisoformat(a["ended_at"]))
-    check(datetime.fromisoformat(value["observed_at"]) >= datetime.fromisoformat(a["started_at"]))
+        check(datetime.fromisoformat(observed_at) >= datetime.fromisoformat(a["ended_at"]))
+    check(datetime.fromisoformat(observed_at) >= datetime.fromisoformat(a["started_at"]))
+
+
+def snapshot(value, registered):
+    shape(
+        value,
+        "schema session_id sequence previous_hash observed_at allocation accounting_eligible release_verified execution_enabled",
+    )
+    check(value["schema"] == "allocation-authority-snapshot-v1")
+    uuid(value["session_id"])
+    number(value["sequence"], 1, MAX_SEQUENCE)
+    sha(value["previous_hash"])
+    timestamp(value["observed_at"])
+    for flag in ("accounting_eligible", "release_verified", "execution_enabled"):
+        check(value[flag] is False, "AuthorityEscalation")
+    allocation(value["allocation"], registered, value["observed_at"])
     check(len(canonical(value)) <= MAX_BYTES)
 
 

@@ -39,12 +39,18 @@
 | 추론 호출 | serving_backends, serving_invocations, serving_invocation_slots, serving_invocation_terminations | 한 번 호출·불확실 결과·독립 종료 검토 |
 | 추론 회계 | serving_meter_sources, serving_usage_reports, serving_settlements, serving_release_evidence, serving_settlement_decisions | source 서명·누적 보고·최신 challenge·독립 승인 |
 | allocation authority | allocation_authority_sources/registrations/sessions/snapshots/conflicts | 서명 raw·current session head·ACK/Gap/Conflict와 사용 후보 입력; 물리 반환·회계 권한은 아님 |
+| release authority | release_authority_sources/registrations/sessions/facts/conflicts, serving_release_candidate_provenance | 독립 fence/deadline/physical-release raw와 current head·불변 review 후보; 자체로 반환/정산 권한 없음 |
 | 접근 | access lease/credential, reader provider, cluster session, execution_objects | 대상 attempt/UID·audience·만료·회수·restricted gateway |
 | 노드 관측 | observation source/session/receipt/review/archive 계열 | 출처·원문·hash·연속 head·보존·조사·철회 |
 
 테이블명을 추측해 SQL을 쓰지 않는다. ‘묶음’으로 적은 부분의 정확한 이름은 migration 인덱스를 사용한다.
 공개 사용자 submission ID, 내부 workload ID, attempt ID, LWS group ID는 각각 별도다.
 한 ID로 모든 행을 찾는 우회 SQL을 만들지 말고 repository의 연결을 이용한다.
+
+schema060 release candidate는 최신 pinned usage provenance의 current NRI source와 current allocation
+head를 다시 대조하고 capability별 여섯 source를 조립한 검토 입력이다. attest만으로 reservation/Credit/
+quota를 풀지 않으며 decide의 독립 reviewer와 현재성 재검사를 통과한 경우에만 기존 settlement UoW가
+해제한다. `serving_release_candidate_provenance`를 직접 수정하거나 별도 release SQL로 우회하지 않는다.
 
 ## 3. 현재 상태 모델
 

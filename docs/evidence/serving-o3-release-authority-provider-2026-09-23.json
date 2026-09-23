@@ -1,0 +1,71 @@
+{
+  "revision": "v0.183-serving-o3-release-authority-provider",
+  "date": "2026-09-23",
+  "base_commit": "13ef340",
+  "schema": 60,
+  "scope": "Independent signed launch-fence, deadline, and physical-release facts with durable raw/head/ACK and immutable candidate provenance in the existing settlement path",
+  "contract": {
+    "profiles": [
+      "launch-fence-v1",
+      "independent-deadline-v1",
+      "physical-release-v1"
+    ],
+    "one_capability_per_source": true,
+    "exact_two_rank_allocation_binding": true,
+    "runtime_allocation_release_source_identity_separation": true,
+    "owner_private_durable_outbox": true,
+    "lookup_before_retry_ack": true,
+    "gap_conflict_and_receipt_immutable": true,
+    "current_source_rechecked_on_attest_and_decide": true,
+    "immutable_candidate_provenance": true,
+    "existing_settlement_accounting_credit_quota_audit_reused": true,
+    "duplicate_accounting_or_release_path_added": false,
+    "candidate_confers_physical_release": false,
+    "public_endpoint_added": false,
+    "default_live_provider_configured": false
+  },
+  "tests": {
+    "focused_passed": 9,
+    "focused_failed": 0,
+    "related_files": 12,
+    "related_passed": 201,
+    "related_failed": 0,
+    "schema_upgrade_and_deployment_files": 4,
+    "schema_upgrade_and_deployment_passed": 68,
+    "schema_upgrade_and_deployment_failed": 0,
+    "warnings": 2,
+    "whole_suite_collected": 4681,
+    "whole_suite_passed_this_revision": null,
+    "temporary_postgresql_and_sqlite_only": true
+  },
+  "checks": {
+    "ruff_packages_scripts_tests": "passed: 735 files",
+    "ruff_format_packages_scripts_tests": "passed: 735 files",
+    "mypy_packages": "passed: 425 source files",
+    "compileall_packages_scripts": "passed",
+    "openapi_snapshot": "current",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2672 fences=balanced",
+    "uv_lock_changed": false,
+    "uv_lock_check_offline": "passed: 57 packages",
+    "wheel_build_offline": "passed: 7 wheels",
+    "wheel_contains_release_outbox_wire_provider_candidate_and_schema060": true,
+    "existing_sql_001_through_059_changed": false
+  },
+  "external": {
+    "live_release_sources": 0,
+    "cluster_changes": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_production_accounting_writes": 0
+  },
+  "acceptance": {
+    "p1_o3_release_durable_local_provider": true,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Wire private source transport and configured providers into the pilot deployment, then run isolated exact user-LWS source-to-existing-settlement acceptance"
+}

@@ -35,6 +35,7 @@ from gpu_platform.adapters.postgres.observations import Observations
 from gpu_platform.adapters.postgres.policy import Policy
 from gpu_platform.adapters.postgres.reader_providers import ReaderProviders
 from gpu_platform.adapters.postgres.recovery import Recovery
+from gpu_platform.adapters.postgres.release_authority import ReleaseAuthority
 from gpu_platform.adapters.postgres.reports import Reports
 from gpu_platform.adapters.postgres.repositories import Operations, Workloads
 from gpu_platform.adapters.postgres.serving import Serving
@@ -149,6 +150,7 @@ class PgUnitOfWork:
         self.inventory = Inventory(self.conn)
         self.inventory_links = InventoryLinks(self.conn)
         self.recovery = Recovery(self.conn)
+        self.release_authority = ReleaseAuthority(self.conn)
         self.reports = Reports(self.conn)
         self.checkpoints = Checkpoints(self.conn)
         self.user_checkpoints = UserCheckpoints(self.conn)

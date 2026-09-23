@@ -122,9 +122,9 @@ kubeconfig의 token/client key를 출력하지 않는 `kubectl --kubeconfig <경
 
 ## 7. 새 scope 실행/cleanup
 
-pilot process 복구에서는 먼저 새 release/config hash와 DB schema059 exact check를 대조한다. process restart가
+pilot process 복구에서는 먼저 새 release/config hash와 DB schema060 exact check를 대조한다. process restart가
 migration이나 local seed를 실행하게 만들지 않는다. 호환되지 않는 schema downgrade를 시도하지 말고 새 process를
-정지한 뒤 schema059와 호환되는 검토된 release로 되돌린다. service/config 제거는 DB·관측 archive·원장·Unknown
+정지한 뒤 schema060과 호환되는 검토된 release로 되돌린다. service/config 제거는 DB·관측 archive·원장·Unknown
 hold·사용자 PVC/모델 삭제나 반환 승인이 아니다. 현재 test TLS terminator 절차를 운영 managed DB 복구 절차로
 재사용하지 않는다. v0.115의 custody bundle은 지정 dump·외부 artifact의 hash와 operator가 선언한 목표만 묶는다.
 운영 managed DB provider, backup/WAL·off-host 보관, key custodian, 실제 recovery point/복원 소요시간은 수용하지
@@ -226,7 +226,7 @@ v0.120의 최신 CPU 여정에서는 첫 실패가 control TLS worker의 `databa
 - 운영 OIDC issuer/audience/client·실제 로그인 flow/CA.
 - 운영 DB/TLS·backup 저장소·복구 책임과 목표.
 - 노드 장기 사용/정비 계획, workstation1 filesystem 수리/재등록 여부.
-- 사용자 LWS live allocation authority·independent fence의 승인 가능한 설치 방식/영향.
+- 사용자 LWS live allocation/fence/deadline/physical-release source의 private transport·credential·설치 방식/영향.
 - 첫 팀 배포판의 최대 실행시간/동시 사용자·작업량·ETA/latency/복구 목표.
 - 운영 저장소 access mode·내구성/장애 허용·원시 증거 보존 기간.
 

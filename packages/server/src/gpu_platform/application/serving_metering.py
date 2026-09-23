@@ -20,9 +20,10 @@ from gpu_platform.domain.serving_metering import (
 
 
 class ServingMeteringService(CreditService):
-    def __init__(self, uow, usage_candidates=None):
+    def __init__(self, uow, usage_candidates=None, release_candidates=None):
         super().__init__(uow)
         self.usage_candidates = usage_candidates
+        self.release_candidates = release_candidates
 
     @staticmethod
     def active(u, actor, source):
@@ -286,9 +287,22 @@ class ServingMeteringService(CreditService):
         )
         for s in u.serving_metering.sources(group["id"]):
             self.active(u, actor, s)
-        source = u.serving_metering.source(group["id"], row["release_source_id"])
+        source = u.serving_metering.source(group["id"], row["release_source_id"], lock=True)
         self.signature(source, "release", body, signature)
         release(body, row, source, now)
+        if self.release_candidates is not None:
+            deployment = u.serving.get(actor, group["deployment_id"])
+            assessment = self.release_candidates.assess(
+                u, group, deployment, row, source, body, now
+            )
+            if assessment["state"] != "EligibleForSettlementReview":
+                raise Problem(
+                    "ServingReleaseCandidateIneligible",
+                    409,
+                    "반환 후보 증거가 부적격입니다.",
+                    details={"reason_codes": assessment.get("reason_codes", ["Unknown"])},
+                )
+            u.serving_metering.pin_release_candidate(group, row, source, assessment)
 
     def settle(self, u, actor, group, w, row, reason):
         # All measurements are already in the common ledger; absence cannot invent intervals.

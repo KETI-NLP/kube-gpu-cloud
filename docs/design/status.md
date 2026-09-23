@@ -1,3 +1,30 @@
+# v0.183 현재 상태 — P1-O3 독립 release authority·settlement 결합
+
+2026-09-23 KST, 기반 `13ef340`, branch main, schema060.
+[release authority 계약](serving-o3-release-authority-provider.md) →
+[검증 JSON](../evidence/serving-o3-release-authority-provider-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+launch-fence/deadline/physical-release를 capability별 독립 Ed25519 source로 분리하고 exact
+두 rank allocation에 묶었다. owner-private raw/outbox, lookup-before-retry ACK, schema060
+session head/Gap/Conflict/current provider와 불변 release candidate provenance를 추가했다.
+멈춘 LWS는 이미 수용한 NRI usage provenance의 current source/epoch/head를 재검사하며,
+attest/decide 모두 현재 source를 잠근다. 최종 승인은 기존 settlement·원장·Credit·quota·감사
+UoW만 사용한다.
+
+focused **9/9**, 관련 12파일 **201/201**, schema/upgrade/deployment 4파일 **68/68 통과**
+(경고2), 전체 **4,681건은 수집만** 했다. ruff/format 735파일, mypy 425 source,
+compileall을 통과했다. 새 `/tmp` PostgreSQL/SQLite만 사용했고 보존35DB와 live cluster/host/
+managed DB/GPU/production accounting 변경은 0이다. 공개 source endpoint·배포 credential·기본
+live provider는 없고 합성/local receipt는 실제 물리 반환 권한이 아니다. 다음은 private source
+transport와 provider 조립을 pilot 배포에 고정한 뒤 격리 exact user LWS의 source→기존
+usage/settlement/원장/Credit live 수용(P1-O3 live/P1-V1)이다. P1-V1/V2·P2·P3는 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.182 현재 상태 — P1-O3 allocation authority 내구 provider
 
 2026-09-23 KST, 기반 `7032477`, branch main, schema059.

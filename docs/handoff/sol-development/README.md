@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 v0.94/schema054 P1-O1/O2부터 v0.103 지원/수용 plan까지 구현했고 v0.104~v0.110/schema057에서 복원 격리부터 외부 artifact staging receipt까지, v0.111~117에서 격리 host-root materialization, 내구 systemd reconcile, pinned API live/ready, 합성 journal 정책/증거, backup custody·격리 drill 인계·disposable DB 실행을 로컬 부분 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 [status 상단](../../design/status.md)과 `git log -1`을 우선한다. 실제 callback/host account 생성·systemd/journald service 설치/health 수용·allocation/fence/release·GPU 및 새 cluster-scoped provisioning 권한·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신 v0.183/schema060은 NRI usage·allocation authority에 이어 독립 launch-fence/deadline/physical-release의 로컬 내구 provider와 기존 settlement 결합까지 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 status 상단과 `git log -1`을 우선한다. 실제 pilot source transport·host 설치·GPU 반환 수용·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

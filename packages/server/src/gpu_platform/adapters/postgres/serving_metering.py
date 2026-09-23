@@ -128,6 +128,63 @@ class ServingMetering:
         )
         return row
 
+    @staticmethod
+    def _verified_release_candidate(row):
+        if row is None:
+            return None
+        snapshot = row["snapshot"]
+        projection = snapshot.get("release_projection") if type(snapshot) is dict else None
+        require(
+            type(projection) is dict
+            and digest(projection.get("body")) == row["body_hash"]
+            and digest(snapshot.get("provenance")) == row["provenance_digest"]
+            and digest(snapshot) == row["candidate_digest"],
+            "ServingReleaseCandidateHistoryChanged",
+        )
+        return row
+
+    def release_candidate(self, settlement_id):
+        row = self.c.execute(
+            "SELECT * FROM control.serving_release_candidate_provenance WHERE settlement_id=%s",
+            (settlement_id,),
+        ).fetchone()
+        return self._verified_release_candidate(row)
+
+    def pin_release_candidate(self, group, settlement, source, assessment):
+        require(
+            assessment.get("state") == "EligibleForSettlementReview"
+            and assessment.get("accounting_eligible") is False
+            and assessment.get("release_verified") is False
+            and assessment.get("settlement_authorized") is False,
+            "ServingReleaseCandidateIneligible",
+        )
+        projection = assessment["release_projection"]
+        candidate_digest = digest(assessment)
+        self.c.execute(
+            """INSERT INTO control.serving_release_candidate_provenance
+            (settlement_id,group_id,source_id,source_revision,body_hash,
+             provenance_digest,candidate_digest,snapshot)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(settlement_id) DO NOTHING""",
+            (
+                settlement["id"],
+                group["id"],
+                source["id"],
+                source["revision"],
+                projection["body_hash"],
+                assessment["provenance_digest"],
+                candidate_digest,
+                Jsonb(assessment),
+            ),
+        )
+        row = self.release_candidate(settlement["id"])
+        require(
+            row is not None
+            and row["candidate_digest"] == candidate_digest
+            and row["body_hash"] == projection["body_hash"],
+            "ServingReleaseCandidateConflict",
+        )
+        return row
+
     def revoke(self, row):
         self.c.execute(
             "UPDATE control.serving_meter_sources SET disabled=true,revision=revision+1 WHERE id=%s",

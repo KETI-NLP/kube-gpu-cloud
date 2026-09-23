@@ -601,6 +601,22 @@ Gap/Conflict receipt를 Accepted로 변경하거나 회전된 epoch의 raw를 cu
 allocation 권한을 backfill하지 않는다. 이 로컬 profile은 live source 승인이나
 physical release 증거가 아니다.
 
+v0.183 release authority와 기존 settlement 결합의 focused 묶음은 다음과 같다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_release_authority.py \
+  tests/test_release_outbox.py \
+  tests/test_serving_release_candidate_adapter.py
+```
+
+기준 결과는 9/9다. 관련 allocation/NRI/serving 12파일은 201/201,
+schema053→060/배포/upgrade 4파일은 68/68이다. stopped group에서는 NRI link를 다시
+`Submitted`로 간주하지 말고 pinned usage provenance의 current source/epoch/head를 직접 잠금
+대조한다. attest 뒤에도 Credit hold와 group은 Unknown/ApiAbsent이고, current fact source 철회·
+head drift·audit 실패 시 decide 또는 전체 transaction이 닫혀야 한다. 전체 4,681건은 collect-only이며
+실행 성공 수에 더하지 않는다. 합성/local source는 live physical release 권한이 아니다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면
