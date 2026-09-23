@@ -1,0 +1,80 @@
+{
+  "revision": "v0.180-serving-o3-usage-candidate-validator",
+  "date": "2026-09-23",
+  "base_commit": "52a6ef8",
+  "scope": "Pure exact user-LWS usage candidate validation against current runtime links, independent allocation sources, a publisher, raw provenance, and the existing serving metering contract",
+  "code": [
+    "packages/server/src/gpu_platform/domain/serving_observation_bridge.py",
+    "tests/test_serving_observation_bridge_usage.py"
+  ],
+  "contract": {
+    "database_or_external_io": false,
+    "accepted_profile_policy_injected_by_trusted_adapter": true,
+    "mutable_or_empty_profile_policy_rejected": true,
+    "runtime_sources_required": 2,
+    "allocation_authority_sources_required": 2,
+    "accounting_publish_sources_required": 1,
+    "source_id_principal_public_key_separation_required": true,
+    "common_authority_binding_required": true,
+    "current_nonrevoked_source_required": true,
+    "exact_cluster_node_boot_scope_required": true,
+    "exact_group_attempt_rank_identity_required": true,
+    "exact_pod_container_and_device_coverage_required": true,
+    "exact_admitted_resources_required": true,
+    "ended_at_fabricated": false,
+    "runtime_batch_envelope_registration_head_hashes_required": true,
+    "allocation_raw_head_receipt_hashes_required": true,
+    "allocation_raw_source_epoch_revision_binding_required": true,
+    "allocation_signature_current_head_and_accepted_receipt_required": true,
+    "existing_serving_metering_usage_function_reused": true,
+    "ineligible_report_or_handoff_created": false,
+    "candidate_signature_created": false,
+    "candidate_accounting_eligible": false,
+    "release_projection_created": false,
+    "duplicate_accounting_or_credit_path_added": false
+  },
+  "tests": {
+    "new_pure_passed": 31,
+    "related_files": 5,
+    "related_passed": 166,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4656,
+    "whole_suite_passed_this_revision": null,
+    "initial_sandbox_pure_passed": 18,
+    "initial_sandbox_database_setup_errors": 44,
+    "initial_failure_reason": "new temporary PostgreSQL Unix socket startup denied in sandbox",
+    "permitted_temporary_database_rerun_passed": 62,
+    "synthetic_profiles_and_evidence_only": true
+  },
+  "checks": {
+    "ruff_changed_files": "passed",
+    "ruff_format_changed_files": "passed",
+    "mypy_changed_source": "passed: 1 source file",
+    "compileall_changed_source": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2656 fences=balanced",
+    "uv_lock_changed": false,
+    "uv_lock_check_offline": "passed: 57 packages",
+    "server_wheel_build_offline": "passed",
+    "server_wheel_validator_module_verified": true,
+    "sql_migrations_changed": false
+  },
+  "external": {
+    "live_source_registrations": 0,
+    "cluster_changes": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "p1_o3_usage_local_candidate": true,
+    "p1_o3_release": false,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Add a trusted current-source adapter and immutable provenance CAS, then validate launch-fence, independent-deadline and physical-release candidates exclusively through the existing settlement challenge, attest and decide path"
+}

@@ -543,6 +543,24 @@ v0.94의 직접 묶음은 `tests/test_user_serving_observations.py`와
 `tests/test_user_serving_upgrade.py`다. allocation/NRI·node/device·observation/outbox/archive·serving metering·
 boundary 회귀까지 합친 실행 결과는 [최신 증거](../../evidence/user-serving-observation-links-2026-09-21.json)를 따른다.
 
+v0.180 P1-O3 usage candidate의 순수 직접 시험은
+`tests/test_serving_observation_bridge_usage.py`다. 기존 의미 회귀와 함께 실행할 때는
+새 `/tmp` PostgreSQL fixture만 사용한다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_serving_observation_bridge_usage.py \
+  tests/test_user_serving_observations.py \
+  tests/test_user_serving_metering.py \
+  tests/test_serving_metering.py \
+  tests/test_allocation_lifecycle.py
+```
+
+합성 `accepted_profiles`로 얻은 `EligibleForMeteringValidation`은 live source 승인이
+아니다. 출력 body는 반드시 기존 `ServingMeteringService.report`의 current source·
+서명·sequence·reservation/UoW 검증을 다시 통과해야 하며 candidate만으로 SQL을
+쓰거나 Credit/hold를 바꾸지 않는다. release projection은 이 단계에서 계속 null이다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

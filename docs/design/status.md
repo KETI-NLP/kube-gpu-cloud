@@ -1,3 +1,29 @@
+# v0.180 현재 상태 — P1-O3 exact usage candidate validator
+
+2026-09-23 KST, 기반 `52a6ef8`, branch main, schema057.
+[usage candidate 계약](serving-o3-usage-candidate-validator.md) →
+[검증 JSON](../evidence/serving-o3-usage-candidate-validator-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+두 runtime source·두 allocation authority·한 publisher의 현재 profile/scope/boot와
+신원 분리, exact raw/head/receipt, group/rank/Pod/container/device/resources/start/end를
+검증하는 순수 usage 후보 projector를 추가했다. 기존 serving metering의 `usage()`를
+직접 재사용하며, 적격 후보도 서명·현재 권한·UoW 재검사 전에는
+`accounting_eligible=false`다. Ineligible은 report/handoff를 만들지 않는다.
+
+순수 **31/31**, 관련 5파일 **166/166 통과**(경고2), 전체 **4,656건은 수집만** 했다.
+첫 sandbox DB 확장은 `/tmp` PostgreSQL socket 차단으로 44 setup error였고 허용
+환경의 새 임시 DB에서 전부 통과했다. 보존35DB와 실제 cluster/host/managed DB/GPU/
+회계 변경은 0이다. 다음은 trusted current-source adapter·불변 provenance/CAS와
+fence/deadline/physical-release candidate를 기존 challenge/attest/decide에 연결하는
+것이다. P1-O3 usage 로컬 일부만 완료됐고 release/live authority·P1-V1/V2·P2·P3는
+미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.179 현재 상태 — S1 pilot lifecycle receipt·P1-O3 안전 경계
 
 2026-09-23 KST, 기반 `10c6405`, branch main, schema057.

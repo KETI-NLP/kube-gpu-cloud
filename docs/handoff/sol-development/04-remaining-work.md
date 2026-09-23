@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.180: [P1-O3 exact usage candidate validator](../../design/serving-o3-usage-candidate-validator.md)는
+현재 두 runtime source·두 allocation authority·한 publisher의 신원 분리와 exact
+group/allocation/device/resources/start/nullable-end·raw/head/receipt를 검증한다. 기존
+serving metering `usage()`를 직접 호출해 candidate body를 재검증하며 Ineligible은
+report/handoff null, Eligible도 기존 service의 서명·현재성·원자 UoW 전에는 회계
+부적격이다. 순수 31/31, 관련 **166/166 통과**(경고2), 전체 4,656건은 수집만 했다.
+보존 DB/live cluster/host/GPU/회계 변경0이다. 다음은 trusted current-source adapter와
+불변 provenance/CAS, fence/deadline/physical-release candidate를 기존 settlement
+challenge/attest/decide 경로에 연결하고 격리 live source로 수용하는 것이다. P1-O3
+usage 로컬 일부만 완료됐고 release/live authority·P1-V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.179: [pilot lifecycle receipt](../../design/nri-s1-pilot-lifecycle-receipt.md)는
 admission SHA, 8 CREATE install head, owner-private source raw/session head·contiguous ACK,
 8 rollback head를 read-only로 재검증하고 snapshot CAS/O_EXCL receipt로 결합한다.

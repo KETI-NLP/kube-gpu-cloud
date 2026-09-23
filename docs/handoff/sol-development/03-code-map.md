@@ -144,7 +144,7 @@
 | [server/application/observations.py](../../../packages/server/src/gpu_platform/application/observations.py) | 중앙 관측 source/session/ingest | `ObservationService` |
 | [server/application/observation_review.py](../../../packages/server/src/gpu_platform/application/observation_review.py) | 관측 검토·currentness·권한 | `ObservationReviewService` |
 | [server/application/observation_archive.py](../../../packages/server/src/gpu_platform/application/observation_archive.py) | raw 보존/아카이브·정책 | `ObservationArchiveService` |
-| [server/domain/serving_observation_bridge.py](../../../packages/server/src/gpu_platform/domain/serving_observation_bridge.py) | runtime-only link의 O3 부적격 reason/null projection | `runtime_only_assessment` |
+| [server/domain/serving_observation_bridge.py](../../../packages/server/src/gpu_platform/domain/serving_observation_bridge.py) | runtime-only O3 부적격 판단과 exact allocation/raw/current source를 기존 metering `usage()`로 재검증하는 순수 candidate projector; 직접 회계하지 않음 | `runtime_only_assessment`, `usage_candidate_assessment` |
 | [server/adapters/postgres/serving_observations.py](../../../packages/server/src/gpu_platform/adapters/postgres/serving_observations.py) | user LWS rank와 보존 관측 원문/head의 불변 연결·현재성 | `ServingObservations` |
 | [server/application/serving_observations.py](../../../packages/server/src/gpu_platform/application/serving_observations.py) | 현재 admin/ACL·deployment CAS·source/group lock·감사/멱등성 | `ServingObservationService` |
 | [server/transport/serving_observations.py](../../../packages/server/src/gpu_platform/transport/serving_observations.py) | observation link 생성·조회·evidence export·철회 API | `register_serving_observations` |
