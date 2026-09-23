@@ -1,3 +1,27 @@
+# v0.177 현재 상태 — S1 pilot receipt-bound 한 객체 설치 CLI
+
+2026-09-23 KST, 기반 `6cc2a95`, branch main, schema057.
+[한 객체 설치 CLI 계약](nri-s1-pilot-one-step-install-cli.md) →
+[검증 JSON](../evidence/nri-s1-pilot-one-step-install-cli-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+검증 receipt와 기존 CREATE journal/pinned transport를 조립한 실제 write CLI를
+추가했다. 한 호출은 caller가 제시한 직전 event head와 CAS한 뒤 다음 객체 하나만
+생성한다. Unknown·8객체 완료·`--status`는 CA/token/API 접촉 전 종료하며, 같은
+head 경쟁·응답 유실·재시작에서도 재전송하지 않는다. 집중 **19/19**, S1 관련
+29파일 **385/385 통과**(경고2), 전체 **4,609건은 수집만** 했다.
+
+합성 HTTPS/API 범위이며 실제 admission/CREATE/cluster/host/DB/GPU/회계 변경0이다.
+`create_sequence_complete`와 status는 설치 수용·GPU 반환·allocation/fence 권한이
+아니다. H200 격리 target/권한은 여전히 없어 S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용이다. 다음은 격리 대상에서 admission receipt→명시 head
+8단계 canary→기존 UID rollback을 실행하고 source→중앙 정산 수용을 검증하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.176 현재 상태 — S1 pilot admission receipt·설치 journal handoff
 
 2026-09-23 KST, 기반 `97ffb62`, branch main, schema057.

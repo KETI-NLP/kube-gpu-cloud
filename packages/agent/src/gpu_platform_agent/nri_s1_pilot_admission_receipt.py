@@ -262,7 +262,14 @@ def read_admission_receipt(path, registered, target, items, expected_subject):
 
 
 def prepare_install_journal(
-    directory, receipt_file, registered, target, items, *, expected_subject
+    directory,
+    receipt_file,
+    registered,
+    target,
+    items,
+    *,
+    expected_subject,
+    read_only=False,
 ):
     """Open a fresh/restarted journal bound to the exact durable receipt."""
     receipt, receipt_sha256 = read_admission_receipt(
@@ -276,6 +283,7 @@ def prepare_install_journal(
         pilot_target=target,
         admission_receipt_sha256=receipt_sha256,
         admission_expected_subject=expected_subject,
+        read_only=read_only,
     )
     journal.admission_receipt_verified = True
     return journal

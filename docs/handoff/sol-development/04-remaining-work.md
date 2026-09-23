@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.177: [receipt-bound 한 객체 설치 CLI](../../design/nri-s1-pilot-one-step-install-cli.md)는
+검증 receipt SHA/subject와 기존 설치 journal을 pinned HTTPS transport에 연결한다.
+명시 event-head CAS 뒤 호출당 다음 객체 하나만 intent→POST→UID 응답→현재 GET
+순으로 진행하고, Unknown·완료·read-only status는 credential/API 전에 종료한다.
+같은 head 경쟁, 응답 유실, 권한/신원/이름 drift는 재전송 없이 중단한다. 집중
+19/19, S1 관련 **385/385 통과**(경고2), 전체 4,609건은 수집만 했다. live
+admission/CREATE/cluster/host/DB/GPU/회계 변경은 0이다. 다음은 격리 범위에서
+admission receipt와 명시 head 8단계 canary를 실행하고 기존 UID rollback→독립
+source 원문·head/ACK/replay→기존 중앙 usage/release·원장·Credit 수용을 진행하는
+것이다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.176: [admission receipt·설치 journal handoff](../../design/nri-s1-pilot-admission-receipt.md)는
 8객체 admission 성공을 exact registration/target/manifest/subject/attempt에 묶은
 owner-private O_EXCL/fsync receipt로 보존한다. receipt를 strict 재검증한 경로만

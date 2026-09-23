@@ -739,6 +739,52 @@ hostPath/NRI socket, allocation/fence, GPU 반환 또는 중앙 정산 증거가
 실패한 target/credential은 원인을 보존하고 임의 chmod·권한 확대·다른 namespace
 대입으로 우회하지 않는다.
 
+## 9B. S1 pilot receipt-bound 한 객체 설치 단계
+
+[v0.177 계약](../../design/nri-s1-pilot-one-step-install-cli.md)은 실제 Kubernetes
+CREATE를 보낸다. 9A의 live admission receipt가 같은 격리 target에서 성공했고
+host/registry/rollback 범위가 여전히 승인된 경우에만 사용한다. 공유 namespace,
+다른 target, 과거 receipt 또는 임의로 고친 journal에 실행하지 않는다.
+
+먼저 cluster credential 없이 local durable state와 현재 head를 읽는다.
+
+```bash
+gpu-platform-nri-s1-pilot-install-step \
+  --registration-file /absolute/private/path/registration.json \
+  --target-file /absolute/private/path/pilot-target.json \
+  --observer-image registry.example/observer@sha256:... \
+  --cpu-image registry.example/cpu-probe@sha256:... \
+  --expected-subject system:serviceaccount:pilot-system:installer \
+  --receipt-file /absolute/private/path/admission-receipt.json \
+  --journal-directory /absolute/private/path/install-attempt \
+  --status
+```
+
+`status=NotStarted` 또는 `Ready`이고 operator가 출력의 `journal_event_head`와 `next_object`를 검토한
+경우에만 같은 head를 명시해 객체 하나를 실행한다.
+
+```bash
+gpu-platform-nri-s1-pilot-install-step \
+  --registration-file /absolute/private/path/registration.json \
+  --target-file /absolute/private/path/pilot-target.json \
+  --observer-image registry.example/observer@sha256:... \
+  --cpu-image registry.example/cpu-probe@sha256:... \
+  --expected-subject system:serviceaccount:pilot-system:installer \
+  --receipt-file /absolute/private/path/admission-receipt.json \
+  --journal-directory /absolute/private/path/install-attempt \
+  --ca-file /absolute/path/ca.pem \
+  --token-file /absolute/private/path/token \
+  --expected-event-head <status에서-확인한-64hex-head> \
+  --execute
+```
+
+성공할 때마다 새 head를 보존하고 다시 `--status`로 다음 객체를 확인한다. 한 번에
+8호출을 shell loop로 자동 실행하지 않는다. `UnknownRequestOutcome`이면 같은
+receipt/journal을 그대로 보존하고 POST·DELETE·Credit/slot 해제를 수행하지 않는다.
+8번째 `create_sequence_complete=true`도 API CREATE sequence 완료일 뿐 host/GPU/
+allocation/fence/정산 수용이 아니다. 다음은 보존 UID와 기존 rollback journal로
+조건부 역순 정리를 수행하는 별도 단계다.
+
 ## 10. 실측 성공과 정리의 증거
 
 - 실제 참여 node/rank/Pod/attempt·bundle/image/model digest.

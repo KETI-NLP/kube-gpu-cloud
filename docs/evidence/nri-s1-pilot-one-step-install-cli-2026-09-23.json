@@ -1,0 +1,84 @@
+{
+  "revision": "v0.177-nri-s1-pilot-one-step-install-cli",
+  "date": "2026-09-23",
+  "base_commit": "6cc2a95",
+  "scope": "Wire the durable admission receipt to a pinned one-object CREATE CLI with journal-head CAS and local recovery status",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_install.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_install_journal.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_admission_receipt.py",
+    "packages/agent/pyproject.toml"
+  ],
+  "execute_contract": {
+    "explicit_execute_required": true,
+    "admission_receipt_revalidated": true,
+    "journal_receipt_sha_and_subject_bound": true,
+    "expected_event_head_cas_required": true,
+    "unknown_checked_before_credentials_or_api": true,
+    "complete_checked_before_credentials_or_api": true,
+    "pinned_transport_scope_reverified": true,
+    "subject_and_create_access_reverified": true,
+    "maximum_objects_created_per_call": 1,
+    "intent_durable_before_post": true,
+    "lost_response_automatically_retried": false,
+    "generated_uid_durable": true,
+    "automatic_apply_or_rollback": false,
+    "central_accounting_touched": false
+  },
+  "status_contract": {
+    "cluster_credentials_required": false,
+    "kubernetes_contact": false,
+    "missing_journal_created": false,
+    "existing_sqlite_open_mode": "read-only",
+    "head_uid_unknown_single_validated_view": true,
+    "states": [
+      "NotStarted",
+      "Ready",
+      "UnknownRequestOutcome",
+      "AlreadyComplete"
+    ],
+    "durable_head_and_created_uids_reported": true,
+    "remote_currentness_claimed": false,
+    "install_or_rollback_authorized": false
+  },
+  "tests": {
+    "focused_file_passed": 19,
+    "related_twenty_nine_files_passed": 385,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4609,
+    "whole_suite_passed_this_revision": null,
+    "synthetic_transport_and_api_only": true,
+    "pinned_https_port_composed": true,
+    "concurrent_same_head_trials": 3
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "mypy_changed_sources": "passed",
+    "compileall": "passed",
+    "uv_lock_check_offline": "passed: 57 packages using /tmp cache",
+    "offline_wheel_build": "passed: 7 fresh wheels in /tmp/gpu-platform-v0177-release-wheels using existing workspace cache",
+    "agent_wheel_module_and_entrypoint_verified": true,
+    "cli_help_execute_status_split_verified": true,
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2644 fences=balanced",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "live_admission_requests": 0,
+    "live_create_requests": 0,
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Run admission receipt and eight explicit-head one-object canary steps only in an owner-private isolated target, then execute the existing UID rollback chain and central source acceptance"
+}

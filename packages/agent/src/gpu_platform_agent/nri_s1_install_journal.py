@@ -63,7 +63,9 @@ class S1InstallJournal:
         pilot_target=None,
         admission_receipt_sha256=None,
         admission_expected_subject=None,
+        read_only=False,
     ):
+        check(type(read_only) is bool, "S1InstallReadOnlyInvalid")
         registration(registered)
         node_name = (
             pilot_scope(pilot_target, registered)[2] if pilot_target is not None else "workstation1"
@@ -103,27 +105,34 @@ class S1InstallJournal:
         self.pilot_target = copy.deepcopy(pilot_target)
         self.registered = copy.deepcopy(registered)
         self.admission_receipt_verified = False
+        self.read_only = read_only
         self.directory = Path(directory)
         _private_directory(self.directory)
         path = self.directory / "s1-install.sqlite"
-        try:
-            fd = os.open(
-                path,
-                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
-                0o600,
-            )
-        except FileExistsError:
-            pass
-        else:
-            os.close(fd)
-            parent = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        if not read_only:
             try:
-                os.fsync(parent)
-            finally:
-                os.close(parent)
+                fd = os.open(
+                    path,
+                    os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                    0o600,
+                )
+            except FileExistsError:
+                pass
+            else:
+                os.close(fd)
+                parent = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+                try:
+                    os.fsync(parent)
+                finally:
+                    os.close(parent)
         _private_database(path)
-        self.c = sqlite3.connect(path, timeout=5, isolation_level=None)
+        database = path.as_uri() + "?mode=ro" if read_only else path
+        self.c = sqlite3.connect(database, timeout=5, isolation_level=None, uri=read_only)
         try:
+            if read_only:
+                self.c.execute("PRAGMA query_only=ON")
+                self._validate()
+                return
             self.c.execute("PRAGMA journal_mode=DELETE")
             self.c.execute("PRAGMA synchronous=EXTRA")
             self.c.execute("PRAGMA max_page_count=16384")
@@ -243,6 +252,7 @@ class S1InstallJournal:
 
     def begin_create(self, row):
         """Persist an intent; a repeated call never authorizes another POST."""
+        check(not self.read_only, "S1InstallJournalReadOnly")
         key = _identity(row)
         check(key in self.rows and row == self.rows[key], "S1InstallObjectMismatch")
         self.c.execute("BEGIN IMMEDIATE")
@@ -281,6 +291,7 @@ class S1InstallJournal:
 
     def record_response(self, row, response):
         """Persist only a matching returned CREATE object, or replay exactly."""
+        check(not self.read_only, "S1InstallJournalReadOnly")
         key = _identity(row)
         check(key in self.rows and row == self.rows[key], "S1InstallObjectMismatch")
         self._validate_response(row, response)
@@ -337,6 +348,26 @@ class S1InstallJournal:
                 for row in self.items
                 if (key := _identity(row)) in states and states[key]["response"] is not None
             ],
+            "unknown_request_outcome": any(value["response"] is None for value in states.values()),
+        }
+
+    def durable_status(self):
+        """Return one internally consistent event head, UID set and unknown state."""
+        states, head = self._validate()
+        created = [
+            {
+                "kind": key[0],
+                "namespace": key[1],
+                "name": key[2],
+                "uid": states[key]["response"]["metadata"]["uid"],
+            }
+            for row in self.items
+            if (key := _identity(row)) in states and states[key]["response"] is not None
+        ]
+        return {
+            "event_head": head,
+            "created": created,
+            "created_responses": len(created),
             "unknown_request_outcome": any(value["response"] is None for value in states.values()),
         }
 

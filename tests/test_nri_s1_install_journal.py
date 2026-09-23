@@ -155,6 +155,30 @@ def test_private_directory_and_file_boundaries(tmp_path):
     assert os.stat(database).st_nlink == 1
 
 
+def test_read_only_open_never_creates_or_writes_install_journal(tmp_path):
+    directory, registered, items, attempt = fixture(tmp_path)
+    with pytest.raises(FileNotFoundError):
+        S1InstallJournal(directory, registered, items, attempt, read_only=True)
+    assert list(directory.iterdir()) == []
+
+    writer = S1InstallJournal(directory, registered, items, attempt)
+    writer.close()
+    database = directory / "s1-install.sqlite"
+    before = database.read_bytes()
+    reader = S1InstallJournal(directory, registered, items, attempt, read_only=True)
+    assert reader.snapshot()["event_head"] == "0" * 64
+    assert reader.durable_status() == {
+        "event_head": "0" * 64,
+        "created": [],
+        "created_responses": 0,
+        "unknown_request_outcome": False,
+    }
+    with pytest.raises(ValueError, match="S1InstallJournalReadOnly"):
+        reader.begin_create(reader.items[0])
+    reader.close()
+    assert database.read_bytes() == before
+
+
 def test_immutable_rows_and_hash_chain_detect_inserted_corruption(tmp_path):
     directory, registered, items, attempt = fixture(tmp_path)
     journal = S1InstallJournal(directory, registered, items, attempt)
