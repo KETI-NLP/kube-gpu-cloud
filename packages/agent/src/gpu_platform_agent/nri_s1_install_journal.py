@@ -374,8 +374,9 @@ class S1InstallJournal:
     def rollback_review(self):
         """Feed retained responses to existing unapproved UID rollback reviewer."""
         states, _ = self._validate()
+        claim_keys = ("attempt_id", "manifest_digest", "cluster_uid", "node_uid", "boot_id")
         claim = {
-            **self.header,
+            **{key: self.header[key] for key in claim_keys},
             "create_responses": [
                 {
                     "kind": key[0],
@@ -388,6 +389,11 @@ class S1InstallJournal:
                 if (key := _identity(row)) in states and states[key]["response"] is not None
             ],
         }
+        if self.pilot_target is not None:
+            claim.update(
+                pilot_target_digest=self.header["pilot_target_digest"],
+                preexisting_namespace_uids=self.header["preexisting_namespace_uids"],
+            )
         return review_rollback(
             self.candidate_items, self.registered, claim, pilot_target=self.pilot_target
         )

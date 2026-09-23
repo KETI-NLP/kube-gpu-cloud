@@ -785,6 +785,51 @@ receipt/journal을 그대로 보존하고 POST·DELETE·Credit/slot 해제를 �
 allocation/fence/정산 수용이 아니다. 다음은 보존 UID와 기존 rollback journal로
 조건부 역순 정리를 수행하는 별도 단계다.
 
+## 9C. S1 pilot receipt-bound 한 전이 rollback 단계
+
+[v0.178 계약](../../design/nri-s1-pilot-rollback-step-cli.md)은 9B에서 8개 CREATE
+응답이 모두 내구화된 같은 receipt/install directory만 받는다. 먼저 credential 없이
+다음 전이와 CAS 값을 읽는다.
+
+```bash
+gpu-platform-nri-s1-pilot-rollback-step \
+  --registration-file /absolute/private/path/registration.json \
+  --target-file /absolute/private/path/pilot-target.json \
+  --observer-image registry.example/observer@sha256:... \
+  --cpu-image registry.example/cpu-probe@sha256:... \
+  --expected-subject system:serviceaccount:pilot-system:installer \
+  --receipt-file /absolute/private/path/admission-receipt.json \
+  --journal-directory /absolute/private/path/install-attempt \
+  --status
+```
+
+출력의 `status`, `expected_operation_index`, `rollback_event_head`, exact
+`next_operation`을 검토한 뒤 같은 값으로 한 전이만 실행한다.
+
+```bash
+gpu-platform-nri-s1-pilot-rollback-step \
+  --registration-file /absolute/private/path/registration.json \
+  --target-file /absolute/private/path/pilot-target.json \
+  --observer-image registry.example/observer@sha256:... \
+  --cpu-image registry.example/cpu-probe@sha256:... \
+  --expected-subject system:serviceaccount:pilot-system:installer \
+  --receipt-file /absolute/private/path/admission-receipt.json \
+  --journal-directory /absolute/private/path/install-attempt \
+  --ca-file /absolute/path/ca.pem \
+  --token-file /absolute/private/path/token \
+  --expected-operation-index <status의-index> \
+  --expected-event-head <status의-64hex-head> \
+  --execute
+```
+
+`VerifyDaemonSetHost`와 그 다음 ClusterRoleBinding DELETE에는 실행 node에서 명시한
+`--crictl`, `--cri-endpoint`, `--runtime-socket`, `--source-journal-root`,
+`--expected-host-uid`를 함께 제공한다. 경로를 개발 호스트의 유사 파일로 대체하지
+않는다. 총 16전이를 shell loop로 자동 실행하지 않고 매번 status/currentness를
+검토한다. `UnknownDeleteOutcome`이면 journal과 원 응답 상태를 보존하고 DELETE,
+Credit/slot/예약 해제를 반복하지 않는다. `rollback_chain_complete=true`는 API UID
+chain 완료일 뿐 Namespace 삭제, Unix peer FD 부재, GPU 반환·fence·정산 완료가 아니다.
+
 ## 10. 실측 성공과 정리의 증거
 
 - 실제 참여 node/rank/Pod/attempt·bundle/image/model digest.

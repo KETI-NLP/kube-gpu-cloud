@@ -1,0 +1,102 @@
+{
+  "revision": "v0.178-nri-s1-pilot-rollback-step-cli",
+  "date": "2026-09-23",
+  "base_commit": "6483af6",
+  "scope": "Bind the completed receipt-backed install journal to one-transition UID rollback CLI and recheck the current H200 target",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_rollback.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_delete_journal.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_install_journal.py",
+    "packages/agent/pyproject.toml"
+  ],
+  "rollback_contract": {
+    "completed_receipt_bound_install_required": true,
+    "credential_free_read_only_status": true,
+    "expected_operation_and_event_head_cas": true,
+    "maximum_delete_requests_per_call": 1,
+    "maximum_cleanup_evidence_commits_per_call": 1,
+    "delete_intent_durable_before_request": true,
+    "lost_response_automatically_retried": false,
+    "uid_precondition_required": true,
+    "current_identity_subject_access_rechecked": true,
+    "delete_operations": 8,
+    "cleanup_evidence_operations": 8,
+    "namespace_deleted": false,
+    "automatic_loop": false,
+    "cleanup_complete_claimed": false,
+    "gpu_release_or_fence_claimed": false,
+    "central_accounting_touched": false
+  },
+  "live_read_only_recheck": {
+    "client_version": "v1.35.3",
+    "server_version": "v1.33.4",
+    "version_skew_warning": true,
+    "context": "5a068f30-1b7c-11f1-9ccf-246e96592200@mlx-kpb4r/p-keti-airc-h200-128",
+    "namespace": "p-keti-airc-h200-128",
+    "namespace_phase": "Active",
+    "namespace_shared_kubeflow_istio_scope": true,
+    "credential_file_mode": "0664",
+    "subject_kind": "project service account",
+    "preliminary_historical_local_context_namespace_get_404": 1,
+    "can_i": {
+      "get_namespaces": true,
+      "list_namespaces": true,
+      "get_nodes": false,
+      "list_nodes": false,
+      "create_namespaces": false,
+      "create_delete_configmaps_in_default_namespace": true,
+      "create_delete_jobs_in_default_namespace": true,
+      "create_delete_daemonsets": false,
+      "create_delete_serviceaccounts": false,
+      "create_delete_roles": false,
+      "create_delete_rolebindings": false,
+      "create_delete_clusterroles": false,
+      "create_delete_clusterrolebindings": false
+    },
+    "self_subject_review_requests": 1,
+    "self_subject_access_review_requests": 21,
+    "persistent_kubernetes_mutations": 0
+  },
+  "tests": {
+    "focused_passed": 12,
+    "related_thirty_files_passed": 397,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "initial_sandbox_related_passed": 355,
+    "initial_sandbox_environment_failed": 40,
+    "initial_failure_reason": "AF_UNIX and loopback socket creation denied with EPERM",
+    "whole_suite_collected": 4621,
+    "whole_suite_passed_this_revision": null,
+    "concurrent_same_head_trials": 3,
+    "synthetic_api_cri_and_transport_only": true
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "mypy_changed_sources": "passed: 3 source files",
+    "compileall": "passed",
+    "uv_lock_check_offline": "passed: 57 packages using /tmp cache",
+    "offline_wheel_build": "passed: 7 fresh wheels in /tmp/gpu-platform-v0178-release-wheels using existing workspace cache",
+    "agent_wheel_module_and_entrypoint_verified": true,
+    "cli_help_execute_status_split_verified": true,
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2648 fences=balanced",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "live_admission_requests": 0,
+    "live_create_requests": 0,
+    "live_delete_requests": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "On a target satisfying dedicated namespace, nonshared Node, narrow RBAC, image and host gates, run admission, eight creates, source evidence and sixteen explicit rollback transitions before central settlement acceptance"
+}

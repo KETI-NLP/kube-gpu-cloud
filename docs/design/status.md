@@ -1,3 +1,29 @@
+# v0.178 현재 상태 — S1 pilot receipt-bound 한 전이 rollback CLI
+
+2026-09-23 KST, 기반 `6483af6`, branch main, schema057.
+[rollback CLI 계약·H200 재검증](nri-s1-pilot-rollback-step-cli.md) →
+[검증 JSON](../evidence/nri-s1-pilot-rollback-step-cli-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+완료된 receipt-bound install journal을 기존 UID-precondition DELETE/cleanup
+journal에 연결했다. 새 CLI는 status의 operation index+event head와 CAS한 뒤 한
+DELETE 또는 한 cleanup 증거만 내구화한다. 8 DELETE+8 evidence 재시작, 응답 유실
+Unknown, 세 차례 경쟁, 무자격증명 read-only status를 포함해 집중 **12/12**,
+S1 관련 30파일 **397/397 통과**(경고2)했다. 전체 **4,621건은 수집만** 했다.
+
+사용자 pilot 승인을 반영해 H200을 다시 조회했으나 기존 공유 Kubeflow/Istio
+namespace, mode0664 kubeconfig, Node/Namespace/DaemonSet/SA/RBAC 권한 부재가
+동일했다. SelfSubjectReview/AccessReview와 GET만 수행했고 admission/CREATE/DELETE,
+cluster/host/DB/GPU/회계 변경은 0이다. rollback chain 완료도 GPU 반환·fence·정산
+권한이 아니다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다. 다음은
+조건을 만족하는 격리 target에서 admission→8 CREATE→source 관측→16 rollback과
+기존 중앙 usage/release·원장·Credit 수용을 실측하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.177 현재 상태 — S1 pilot receipt-bound 한 객체 설치 CLI
 
 2026-09-23 KST, 기반 `6cc2a95`, branch main, schema057.

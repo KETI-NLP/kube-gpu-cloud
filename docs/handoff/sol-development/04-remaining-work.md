@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.178: [receipt-bound 한 전이 rollback CLI](../../design/nri-s1-pilot-rollback-step-cli.md)는
+완료된 install journal과 기존 8객체 UID rollback/cleanup chain을 조립한다. 명시
+operation index+event-head CAS 뒤 호출당 DELETE 하나 또는 cleanup 증거 하나만
+내구화하고 Unknown은 재전송하지 않는다. 집중 12/12, S1 관련 **397/397 통과**
+(경고2), 전체 4,621건은 수집만 했다. 사용자 승인 뒤 H200을 재확인했으나 공유
+namespace, mode0664, Node/Namespace/DaemonSet/SA/RBAC 권한 부재가 동일해 live
+admission/CREATE/DELETE는 0이다. 다음은 조건을 만족하는 격리 target에서
+admission→8 CREATE→source 원문/head/ACK→16 rollback→기존 중앙 usage/release·
+원장·Credit 수용이다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.177: [receipt-bound 한 객체 설치 CLI](../../design/nri-s1-pilot-one-step-install-cli.md)는
 검증 receipt SHA/subject와 기존 설치 journal을 pinned HTTPS transport에 연결한다.
 명시 event-head CAS 뒤 호출당 다음 객체 하나만 intent→POST→UID 응답→현재 GET

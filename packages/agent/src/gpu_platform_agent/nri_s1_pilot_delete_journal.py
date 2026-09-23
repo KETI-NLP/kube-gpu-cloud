@@ -30,7 +30,8 @@ DELETE_KINDS = (
 class S1PilotDeleteJournal:
     """Bind one reverse-order UID delete to CREATE and predecessor evidence."""
 
-    def __init__(self, install, *, operation_index=0, predecessor=None):
+    def __init__(self, install, *, operation_index=0, predecessor=None, read_only=False):
+        check(type(read_only) is bool, "S1PilotDeleteReadOnlyInvalid")
         check(type(install.pilot_target) is dict, "S1PilotDeleteTargetRequired")
         check(
             type(operation_index) is int
@@ -70,6 +71,7 @@ class S1PilotDeleteJournal:
         self.install = install
         self.predecessor = predecessor
         self.operation_index = operation_index
+        self.read_only = read_only
         self.prior_operations = copy.deepcopy(operations[:operation_index])
         self.operation = copy.deepcopy(operations[operation_index])
         check(
@@ -94,24 +96,30 @@ class S1PilotDeleteJournal:
             if operation_index == 0
             else f"s1-pilot-delete-{operation_index + 1}.sqlite"
         )
-        try:
-            fd = os.open(
-                path,
-                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
-                0o600,
-            )
-        except FileExistsError:
-            pass
-        else:
-            os.close(fd)
-            parent = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        if not read_only:
             try:
-                os.fsync(parent)
-            finally:
-                os.close(parent)
+                fd = os.open(
+                    path,
+                    os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                    0o600,
+                )
+            except FileExistsError:
+                pass
+            else:
+                os.close(fd)
+                parent = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+                try:
+                    os.fsync(parent)
+                finally:
+                    os.close(parent)
         _private_database(path)
-        self.c = sqlite3.connect(path, timeout=5, isolation_level=None)
+        database = path.as_uri() + "?mode=ro" if read_only else path
+        self.c = sqlite3.connect(database, timeout=5, isolation_level=None, uri=read_only)
         try:
+            if read_only:
+                self.c.execute("PRAGMA query_only=ON")
+                self._validate()
+                return
             self.c.execute("PRAGMA journal_mode=DELETE")
             self.c.execute("PRAGMA synchronous=EXTRA")
             self.c.execute("PRAGMA max_page_count=16384")
@@ -385,6 +393,7 @@ class S1PilotDeleteJournal:
 
     def begin_delete(self):
         """Persist the exact UID-precondition request before any DELETE; never retry."""
+        check(not self.read_only, "S1PilotDeleteJournalReadOnly")
         self.c.execute("BEGIN IMMEDIATE")
         try:
             intent, reply, _cleanup, head = self._validate()
@@ -407,6 +416,7 @@ class S1PilotDeleteJournal:
             raise
 
     def record_reply(self, status, body):
+        check(not self.read_only, "S1PilotDeleteJournalReadOnly")
         self._validate_reply(status, body)
         self.c.execute("BEGIN IMMEDIATE")
         try:
@@ -450,6 +460,7 @@ class S1PilotDeleteJournal:
         return self._record_cleanup(evidence, "ObjectAbsence")
 
     def _record_cleanup(self, evidence, phase):
+        check(not self.read_only, "S1PilotDeleteJournalReadOnly")
         self._validate_cleanup(evidence)
         self.c.execute("BEGIN IMMEDIATE")
         try:
