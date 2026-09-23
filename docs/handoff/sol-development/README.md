@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신 v0.185/schema061은 NRI usage·allocation/release authority의 내구 provider와 private API·pinned relay에 이어 exact 8-source raw/head/ACK/currentness·restart를 검증하는 수용 실행기까지 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 status 상단과 `git log -1`을 우선한다. 현재 H200은 공유 namespace·불충분 RBAC 때문에 `NotReadyForAuthorityAcceptance`이며 실제 pilot source/사용자 LWS live 수용·host 설치·GPU 반환·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신 v0.186/schema061은 NRI usage·allocation/release authority의 내구 provider와 private API·pinned relay에 이어 exact 8-source receipt를 동일 user LWS의 기존 settlement·ledger·Credit 결과와 read-only로 봉인하는 bridge까지 구현했다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 status 상단과 `git log -1`을 우선한다. 현재 H200은 공유 namespace·불충분 RBAC 때문에 `NotReadyForAuthorityAcceptance`이며 실제 pilot source/사용자 LWS live 수용·host 설치·GPU 반환·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
@@ -95,6 +95,12 @@ API 요청에 추가하지 않는다. 이 문서에서 **현재**와 **후속 �
 status/검증 자료를 우선하며, 이번 v0.117 역시 실제 클러스터 수용은 아니다.
 
 ## 5. 바로 다음에 할 일
+
+v0.186은 authority receipt와 동일 user LWS의 기존 settlement·ledger·Credit 결과를 read-only로 묶는
+로컬 bridge까지 완료했다. 현재 최우선 미완료는 추가 wrapper가 아니라, 전용 격리 target과 좁은
+host/source 권한·schema061 managed DB/API custody에서 real relay→동일 user LWS→bridge를 정상·rank 장애·
+worker 재시작·응답 유실별로 실행하는 P1-O3 live/P1-V1 수용이다. 현재 확인된 공유 H200 namespace와
+불충분 RBAC는 이 전용 target 조건을 충족하지 않는다.
 
 P1-O3 적격 경로는 실제 authority/fence blocker가 남아 있다. 그 승인과 독립적인 P2-R2/A1/A2 로컬 경로와
 P2-D1의 pilot core, local systemd/install receipt와 process별 account/credential v2 artifact, 격리 host-root

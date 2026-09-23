@@ -16,6 +16,9 @@ from uuid import UUID
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import registration as allocation_registration
+from gpu_platform_evidence.authority_acceptance import (
+    validate_authority_acceptance_receipt,
+)
 from gpu_platform_evidence.release_authority import registration as release_registration
 
 from gpu_platform_agent.allocation_outbox import AllocationOutbox
@@ -278,126 +281,7 @@ def read_authority_acceptance_receipt(path, expected_sha256):
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise ValueError("InvalidAuthorityAcceptanceReceipt") from None
     _check(canonical(receipt) == raw, "InvalidAuthorityAcceptanceReceipt")
-    _check(
-        type(receipt) is dict
-        and set(receipt)
-        == {
-            "contract",
-            "run_id",
-            "spec_sha256",
-            "cluster_uid",
-            "authority_binding",
-            "source_count",
-            "first_pass_delivered",
-            "restart_pass_delivered",
-            "sources",
-            "central_currentness_verified",
-            "raw_head_ack_verified",
-            "restart_lookup_before_retry_verified",
-            "user_lws_execution_verified",
-            "accounting_eligible",
-            "release_verified",
-            "settlement_authorized",
-            "physical_gpu_release_claimed",
-            "p1_o3_live_accepted",
-        }
-        and receipt["contract"] == RECEIPT_CONTRACT
-        and receipt["source_count"] == 8
-        and type(receipt["first_pass_delivered"]) is int
-        and 0 <= receipt["first_pass_delivered"] <= 8
-        and receipt["restart_pass_delivered"] == 0
-        and receipt["central_currentness_verified"] is True
-        and receipt["raw_head_ack_verified"] is True
-        and receipt["restart_lookup_before_retry_verified"] is True
-        and receipt["user_lws_execution_verified"] is False
-        and receipt["accounting_eligible"] is False
-        and receipt["release_verified"] is False
-        and receipt["settlement_authorized"] is False
-        and receipt["physical_gpu_release_claimed"] is False
-        and receipt["p1_o3_live_accepted"] is False,
-        "InvalidAuthorityAcceptanceReceipt",
-    )
-    _uuid(receipt["run_id"], "InvalidAuthorityAcceptanceReceipt")
-    _uuid(receipt["cluster_uid"], "InvalidAuthorityAcceptanceReceipt")
-    for field in ("spec_sha256", "authority_binding"):
-        _check(
-            type(receipt[field]) is str
-            and len(receipt[field]) == 64
-            and all(character in "0123456789abcdef" for character in receipt[field]),
-            "InvalidAuthorityAcceptanceReceipt",
-        )
-    sources = receipt["sources"]
-    _check(type(sources) is list and len(sources) == 8, "InvalidAuthorityAcceptanceReceipt")
-    for source in sources:
-        _check(
-            type(source) is dict
-            and set(source)
-            == {
-                "kind",
-                "source_id",
-                "epoch",
-                "registration_revision",
-                "registration_digest",
-                "node_uid",
-                "capabilities",
-                "sessions",
-            }
-            and source["kind"] in {"allocation", "release"}
-            and type(source["registration_revision"]) is int
-            and source["registration_revision"] >= 1
-            and type(source["registration_digest"]) is str
-            and len(source["registration_digest"]) == 64
-            and all(character in "0123456789abcdef" for character in source["registration_digest"])
-            and type(source["sessions"]) is list
-            and source["sessions"],
-            "InvalidAuthorityAcceptanceReceipt",
-        )
-        for field in ("source_id", "epoch", "node_uid"):
-            _uuid(source[field], "InvalidAuthorityAcceptanceReceipt")
-        for session in source["sessions"]:
-            _check(
-                type(session) is dict
-                and set(session)
-                == {
-                    "session_id",
-                    "head_sequence",
-                    "head_hash",
-                    "retained",
-                    "acknowledged",
-                    "fully_acknowledged",
-                }
-                and type(session["head_sequence"]) is int
-                and session["head_sequence"] >= 1
-                and type(session["retained"]) is int
-                and session["retained"] == session["head_sequence"]
-                and session["acknowledged"] == session["retained"]
-                and session["fully_acknowledged"] is True
-                and type(session["head_hash"]) is str
-                and len(session["head_hash"]) == 64
-                and all(character in "0123456789abcdef" for character in session["head_hash"]),
-                "InvalidAuthorityAcceptanceReceipt",
-            )
-            _uuid(session["session_id"], "InvalidAuthorityAcceptanceReceipt")
-    _check(
-        len({source["source_id"] for source in sources}) == 8
-        and len({source["epoch"] for source in sources}) == 8
-        and len({source["node_uid"] for source in sources}) == 2,
-        "InvalidAuthorityAcceptanceReceipt",
-    )
-    for node in {source["node_uid"] for source in sources}:
-        rows = [source for source in sources if source["node_uid"] == node]
-        _check(
-            len(rows) == 4
-            and {(source["kind"], tuple(source["capabilities"])) for source in rows}
-            == {
-                ("allocation", ("allocation_authority",)),
-                ("release", ("launch_fence",)),
-                ("release", ("independent_deadline",)),
-                ("release", ("physical_release",)),
-            },
-            "InvalidAuthorityAcceptanceReceipt",
-        )
-    return receipt
+    return validate_authority_acceptance_receipt(receipt)
 
 
 def _accept_authority_relay(spec_file, receipt_path, receipt_parent, remote_factory):

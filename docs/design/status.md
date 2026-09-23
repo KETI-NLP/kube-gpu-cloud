@@ -1,3 +1,27 @@
+# v0.186 현재 상태 — P1-O3 authority→기존 정산 bridge receipt
+
+2026-09-23 KST. 기준 commit `7338f59`, DB schema061. [설계](serving-o3-settlement-bridge.md)와
+[검증 기록](../evidence/serving-o3-settlement-bridge-2026-09-23.json)을 추가했다.
+
+`gpu-platform-serving-settlement-bridge`가 v0.185 receipt의 exact allocation2+release6 source/session/head를
+최종 user LWS usage/release candidate provenance와 같은 run으로 묶는다. `SERIALIZABLE READ ONLY` snapshot에서
+현재 runtime/authority/publisher/reviewer, Settled·ReleaseVerified·reservation/Credit Released, attempt ledger
+세그먼트·Charge/finalized 금액과 전체 ledger/Credit reconciliation, 감사4종을 재검증하고 private
+O_EXCL/fsync receipt를 남긴다. 기존 `ServingMeteringService` UoW만 사용하며 새 회계 write 경로는 없다.
+
+focused **13/13**, 관련 9파일 **82/82 통과**(경고2), 전체 **4,706건은 수집만** 했다. ruff/format
+745파일, mypy 431 source, compileall·design check·offline lock57·7 wheel을 통과했다. 새 `/tmp`
+PostgreSQL만 사용했고 보존35DB와 cluster/host/managed DB/GPU/production accounting 변경은 0이다.
+합성/local source와 LWS이므로 receipt의
+live execution·물리 GPU 반환·P1-O3/P1-V1 수용 플래그는 false다. 실제 전용 target/권한은 v0.185
+preflight 이후 제공되지 않아 `NotReadyForAuthorityAcceptance`도 유지한다. 다음은 전용 target과
+schema061 managed DB/API/CA·credential에서 real relay→동일 user LWS→이 bridge를 정상/장애/재시작/
+응답 유실 시나리오로 실행해 P1-O3 live/P1-V1을 수용하는 것이다. P1-V2·P2 live·P3는 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.185 현재 상태 — P1-O3 authority relay 수용 실행기
 
 2026-09-23 KST. 기준 commit `ec7451d`, DB schema061. [설계](serving-o3-authority-relay-acceptance.md)와

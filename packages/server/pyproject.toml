@@ -14,6 +14,7 @@ gpu-platform-catalog = "gpu_platform.entrypoints.serving_catalog:main"
 gpu-platform-identity = "gpu_platform.entrypoints.identity:main"
 gpu-platform-bootstrap = "gpu_platform.entrypoints.operating_bootstrap:main"
 gpu-platform-deploy = "gpu_platform.entrypoints.deployment:main"
+gpu-platform-serving-settlement-bridge = "gpu_platform.entrypoints.serving_settlement_bridge:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform"]

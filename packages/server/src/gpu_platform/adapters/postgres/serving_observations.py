@@ -321,12 +321,13 @@ class ServingObservations:
             "metering_body": body,
         }
 
-    def release_candidate_sources_current(self, group, candidate):
+    def release_candidate_sources_current(self, group, candidate, *, lock=True):
         """Recheck pinned runtime-source heads after the group has stopped.
 
         ``view`` intentionally reports ``GroupNotRunning`` after stop, so release
         review compares the immutable accepted provenance to current source/link
         rows directly instead of pretending a stopped group is still runnable.
+        ``lock=False`` is reserved for a serializable read-only acceptance snapshot.
         """
         provenance = candidate.get("provenance") if type(candidate) is dict else None
         runtime = [
@@ -340,12 +341,14 @@ class ServingObservations:
             row = self.c.execute(
                 """SELECT l.* FROM control.serving_observation_links l
                 LEFT JOIN control.serving_observation_link_revocations r ON r.link_id=l.id
-                WHERE l.id=%s AND l.group_id=%s AND r.link_id IS NULL FOR SHARE OF l""",
+                WHERE l.id=%s AND l.group_id=%s AND r.link_id IS NULL"""
+                + (" FOR SHARE OF l" if lock else ""),
                 (item.get("link_id"), group["id"]),
             ).fetchone()
             source = (
                 self.c.execute(
-                    "SELECT * FROM control.observation_sources WHERE id=%s FOR SHARE",
+                    "SELECT * FROM control.observation_sources WHERE id=%s"
+                    + (" FOR SHARE" if lock else ""),
                     (row["source_id"],),
                 ).fetchone()
                 if row

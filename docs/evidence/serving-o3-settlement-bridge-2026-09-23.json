@@ -1,0 +1,67 @@
+{
+  "revision": "v0.186-serving-o3-settlement-bridge",
+  "date": "2026-09-23",
+  "base_commit": "7338f59",
+  "schema": 61,
+  "scope": "Read-only binding of one durable authority relay receipt to the same user-LWS settlement, ledger, and Credit result",
+  "contract": {
+    "authority_receipt_shared_strict_validator": true,
+    "exact_allocation_sources": 2,
+    "exact_release_sources": 6,
+    "final_usage_and_release_candidate_provenance_bound": true,
+    "source_epoch_revision_registration_session_and_head_exact": true,
+    "runtime_authority_publisher_and_reviewer_currentness_rechecked": true,
+    "database_transaction": "serializable-read-only",
+    "existing_serving_metering_uow_reused": true,
+    "new_accounting_write_path": false,
+    "attempt_ledger_and_credit_hold_reconciled": true,
+    "whole_database_ledger_and_credit_reconciliation_reused": true,
+    "receipt_owner_private_o_excl_fsync": true,
+    "receipt_contains_credentials_paths_tokens_or_raw": false,
+    "receipt_claims_live_execution_or_physical_gpu_release": false
+  },
+  "tests": {
+    "focused_files": 2,
+    "focused_passed": 13,
+    "focused_failed": 0,
+    "related_files": 9,
+    "related_passed": 82,
+    "related_failed": 0,
+    "warnings": 2,
+    "whole_suite_collected": 4706,
+    "whole_suite_passed_this_revision": null,
+    "temporary_postgresql_only": true,
+    "initial_sandbox_run": "10 non-DB tests passed and 3 PostgreSQL tests had sandbox Unix-socket setup errors",
+    "approved_fresh_tmp_postgresql_rerun": "13 focused and 82 related passed"
+  },
+  "checks": {
+    "ruff_changed_files": "passed",
+    "ruff_format_packages_scripts_tests": "passed: 745 files",
+    "mypy_packages_no_incremental": "passed: 431 source files",
+    "compileall_packages_scripts": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2688 fences=balanced",
+    "uv_lock_changed": false,
+    "uv_lock_check_offline": "passed: 57 packages",
+    "wheel_build_offline": "passed: 7 wheels in /tmp/gpu-platform-v0186-wheels.G71903",
+    "server_wheel_contains_bridge_module_and_entrypoint": true,
+    "evidence_wheel_contains_shared_authority_receipt_validator": true,
+    "existing_sql_001_through_061_changed": false
+  },
+  "environment": {
+    "cluster_contacted_this_revision": false,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "production_source_registrations": 0,
+    "gpu_workloads": 0,
+    "central_production_accounting_writes": 0,
+    "last_live_preflight_result": "NotReadyForAuthorityAcceptance"
+  },
+  "acceptance": {
+    "p1_o3_local_authority_to_settlement_bridge": true,
+    "p1_o3_live_authority_and_settlement": false,
+    "p1_v1_v2": false,
+    "p2_live": false,
+    "p3": false
+  },
+  "next": "Run real authority relay and the same exact user-LWS through this read-only bridge on a dedicated target with schema061 managed DB/API custody, including normal, rank-failure, worker-restart, and response-loss scenarios"
+}

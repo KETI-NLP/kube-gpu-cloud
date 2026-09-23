@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.186: [P1-O3 authority→기존 정산 bridge](../../design/serving-o3-settlement-bridge.md)는
+v0.185 receipt의 exact 8 authority source/session/head를 동일 user LWS의 최종 usage/release provenance와
+묶고, read-only DB snapshot에서 현재 runtime/source/reviewer, Settled·ReleaseVerified·Released,
+기존 ledger/Credit 재계산과 감사까지 private receipt로 봉인한다. 새 회계기는 없고 기존 metering UoW
+결과만 읽는다. focused 13/13, 관련 9파일 **82/82 통과**. 합성/local fixture이며 live execution·물리
+GPU 반환·P1-O3/P1-V1 수용은 아니다. 다음은 전용 격리 target/managed DB에서 real relay와 동일 run의
+user LWS를 정상·rank 장애·worker 재시작·응답 유실별로 실행하는 P1-O3 live/P1-V1이다.
+
 2026-09-23 v0.185: [P1-O3 authority relay 수용 실행기](../../design/serving-o3-authority-relay-acceptance.md)는
 기존 outbox/private API만 사용해 exact allocation2+release6 source의 scope/custody, raw/head/ACK,
 central currentness와 keyless restart delivery0을 대조하고 private 불변 receipt를 남긴다. focused 10/10,
