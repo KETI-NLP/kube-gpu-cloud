@@ -131,6 +131,8 @@
 | [agent/kubernetes_http.py](../../../packages/agent/src/gpu_platform_agent/kubernetes_http.py) | 명시 TLS/token Kubernetes transport·bounded JSON·실제 DELETE status 반환 | `KubernetesHTTPS`, `delete_with_status` |
 | [agent/nri_s1_preflight.py](../../../packages/agent/src/gpu_platform_agent/nri_s1_preflight.py) | S1 host/cluster와 pilot exact identity read-only snapshot | `inspect_host`, `inspect_pilot_identity`, `inspect_pilot_cluster` |
 | [agent/nri_s1_pilot_transport.py](../../../packages/agent/src/gpu_platform_agent/nri_s1_pilot_transport.py) | v2 target·CA/token 고정 transport; 두 round 신원 후 scope claim, 설치 승인 아님 | `PilotTLSConfig`, `PilotKubernetesHTTPS` |
+| [agent/nri_s1_dryrun.py](../../../packages/agent/src/gpu_platform_agent/nri_s1_dryrun.py) | 8객체 strict dry-run과 객체별 현재 주체/CREATE access 재검사 | `dry_run_pilot_candidate`, `verify_pilot_admission` |
+| [agent/nri_s1_pilot_admission.py](../../../packages/agent/src/gpu_platform_agent/nri_s1_pilot_admission.py) | owner-private target/registration·고정 transport·admission-only CLI 조립 | `run_pilot_admission`, `main` |
 | [evidence/allocation_lifecycle.py](../../../packages/evidence/src/gpu_platform_evidence/allocation_lifecycle.py) | allocation/runtime generation 분리·capability ceiling | `check`, `natural`, `Capability`, `NodeScope`, `SourceRegistration`, `ClaimBinding`, `AllocationIdentity` 등 |
 | [server/application/observations.py](../../../packages/server/src/gpu_platform/application/observations.py) | 중앙 관측 source/session/ingest | `ObservationService` |
 | [server/application/observation_review.py](../../../packages/server/src/gpu_platform/application/observation_review.py) | 관측 검토·currentness·권한 | `ObservationReviewService` |

@@ -4,6 +4,18 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.175: [현재 권한 8객체 admission-only CLI](../../design/nri-s1-pilot-admission-cli.md)는
+검증된 transport scope에서 객체마다 현재 주체/CREATE 권한을 재검사한 뒤 strict
+server dry-run과 즉시 이름 부재·전후 신원을 확인한다. owner-private registration/
+target, 명시 CA/token, immutable image만 받고 실제 CREATE·UID 저널·rollback·
+회계 경로는 없다. 집중 40/40, 관련 **393/393 통과**(경고2), 전체 4,574건은
+수집만 했다. 현재 H200에는 격리 target/namespace/node와 완전한 권한이 없어
+live admission/cluster write/host/DB/GPU/회계 변경은 0이다. 다음은 pullable
+digest·host 복구·managed DB까지 고정한 격리 범위에서 이 CLI를 실행하고,
+통과할 때만 한 번의 내구 S1 canary create/UID rollback→독립 source 원문·
+head/ACK/replay→기존 중앙 usage/release·원장·Credit 수용이다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.174: [S1 pilot 고정 HTTPS transport](../../design/nri-s1-pilot-pinned-https-transport.md)는
 ambient kubeconfig/exec plugin 없이 명시 v2 target·CA·token을 고정한다. CA
 descriptor/hash와 exact namespace/node identity 두 round가 같아야 기존

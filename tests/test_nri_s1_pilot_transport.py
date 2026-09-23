@@ -8,12 +8,14 @@ from uuid import uuid4
 
 import pytest
 from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.nri_s1_dryrun import verify_pilot_admission
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
 from gpu_platform_agent.nri_s1_pilot_create import create_next_pilot_object
 from gpu_platform_agent.nri_s1_pilot_transport import (
     PilotKubernetesHTTPS,
     PilotTLSConfig,
 )
+from test_nri_s1_dryrun import AuthorizedPilotDryRunAPI
 from test_nri_s1_pilot_create import SUBJECT, PilotCreateAPI
 from test_nri_s1_preflight import PilotAPI, pilot_fixture
 
@@ -194,3 +196,16 @@ def test_verified_transport_drives_existing_durable_create_port(tmp_path):
         assert any(method == "POST" for method, _ in opener.calls)
     finally:
         journal.close()
+
+
+def test_verified_https_transport_drives_current_authority_admission_only(tmp_path):
+    registered, target, items, _, _, transport, opener = transport_fixture(
+        tmp_path, AuthorizedPilotDryRunAPI
+    )
+    transport.verify_scope(registered)
+    report = verify_pilot_admission(transport, registered, items, target, expected_subject=SUBJECT)
+    assert report["all_eight_individual_dry_runs_passed"] is True
+    assert report["current_create_access_verified"] is True
+    assert report["actual_create_issued"] is False
+    assert report["install_authorized"] is False
+    assert len([path for method, path in opener.calls if "dryRun=All" in path]) == 8

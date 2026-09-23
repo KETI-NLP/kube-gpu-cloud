@@ -4,6 +4,7 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence.observation import check, registration
 
 from gpu_platform_agent.kubernetes_http import KubernetesError
+from gpu_platform_agent.nri_s1_pilot_create import _current_authority
 from gpu_platform_agent.nri_s1_preflight import _object_path, inspect_cluster, inspect_pilot_cluster
 from gpu_platform_agent.nri_s1_review import pilot_scope, review_candidate
 
@@ -95,7 +96,7 @@ def dry_run_cluster_scope(api, registered, items):
     }
 
 
-def dry_run_pilot_candidate(api, registered, items, pilot_target):
+def _dry_run_pilot_candidate(api, registered, items, pilot_target, *, expected_subject=None):
     """Individually dry-run eight CREATEs in two pre-existing pilot namespaces.
 
     No credential discovery, real CREATE, retry, UID recording, apply, rollback,
@@ -110,6 +111,8 @@ def dry_run_pilot_candidate(api, registered, items, pilot_target):
     for row in sorted(items, key=lambda item: PILOT_ORDER[item["kind"]]):
         metadata = row["metadata"]
         path = _object_path(row)
+        if expected_subject is not None:
+            _current_authority(api, row, expected_subject)
         answer = api.request("POST", path.rsplit("/", 1)[0] + DRY_RUN_QUERY, row)
         check(
             type(answer) is dict
@@ -156,7 +159,53 @@ def dry_run_pilot_candidate(api, registered, items, pilot_target):
         "all_eight_individual_dry_runs_passed": True,
         "combined_admission_or_dependency_order_verified": False,
         "generated_uids_recorded": False,
-        "credential_subject_verified": False,
+        "credential_subject_verified": expected_subject is not None,
+        "current_create_access_verified": expected_subject is not None,
         "host_socket_or_journal_verified": False,
         "install_authorized": False,
+    }
+
+
+def dry_run_pilot_candidate(api, registered, items, pilot_target):
+    """Review-only injected port retained for local fixtures and offline composition."""
+    return _dry_run_pilot_candidate(api, registered, items, pilot_target)
+
+
+def verify_pilot_admission(api, registered, items, pilot_target, *, expected_subject):
+    """Run eight individual server dry-runs with current subject/access checks.
+
+    The transport must already have verified its endpoint/CA and exact target
+    identity.  This never issues a non-dry-run CREATE, records generated UIDs,
+    authorizes installation, or touches accounting.
+    """
+    registration(registered)
+    _, _, node_name = pilot_scope(pilot_target, registered)
+    review_candidate(items, registered, node_name=node_name, pilot_target=pilot_target)
+    check(
+        type(expected_subject) is str
+        and 0 < len(expected_subject) <= 256
+        and expected_subject.strip() == expected_subject,
+        "S1PilotDryRunSubjectInvalid",
+    )
+    check(
+        getattr(api, "scope_verified", False) is True,
+        "S1PilotDryRunTransportUnverified",
+    )
+    check(
+        getattr(api, "scope", None)
+        == {key: pilot_target[key] for key in ("context", "server", "ca_sha256")},
+        "S1PilotDryRunTransportScopeMismatch",
+    )
+    report = _dry_run_pilot_candidate(
+        api,
+        registered,
+        items,
+        pilot_target,
+        expected_subject=expected_subject,
+    )
+    return {
+        **report,
+        "server_dry_run_only": True,
+        "actual_create_issued": False,
+        "central_accounting_touched": False,
     }

@@ -19,6 +19,7 @@ gpu-platform-boundary = "gpu_platform_agent.boundary_cli:main"
 gpu-platform-nri-canary = "gpu_platform_agent.nri_canary:main"
 gpu-platform-nri-s1-render = "gpu_platform_agent.nri_s1_manifest:main"
 gpu-platform-nri-s1-host-preflight = "gpu_platform_agent.nri_s1_preflight:main"
+gpu-platform-nri-s1-pilot-admission = "gpu_platform_agent.nri_s1_pilot_admission:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform_agent"]

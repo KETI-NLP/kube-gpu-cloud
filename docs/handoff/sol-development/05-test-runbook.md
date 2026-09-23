@@ -703,6 +703,33 @@ PY
 중간 실패를 지우고 같은 directory/scope를 재사용하지 않는다. 결과 JSON·stdout/stderr·source hash와
 실패 stage를 보존한 뒤 소유 UID 기준 정리를 확인하고 다음 새 scope로 진행한다.
 
+## 9A. S1 pilot admission-only 단계
+
+[v0.175 계약](../../design/nri-s1-pilot-admission-cli.md)의 CLI는 GET-only가 아니라
+Kubernetes server-side dry-run POST 8개와 SelfSubjectReview/AccessReview를 보낸다.
+따라서 owner-private v2 target, 전용 system/trial namespace, 비공유 Node,
+expected subject와 정확한 좁은 권한, CA/token, pullable image digest, host 영향·
+rollback 범위를 승인받은 뒤에만 실행한다. 공유 기본 namespace나 과거 target에
+대입하지 않는다.
+
+```bash
+gpu-platform-nri-s1-pilot-admission \
+  --registration-file /absolute/private/path/registration.json \
+  --target-file /absolute/private/path/pilot-target.json \
+  --ca-file /absolute/path/ca.pem \
+  --token-file /absolute/private/path/token \
+  --observer-image registry.example/observer@sha256:... \
+  --cpu-image registry.example/cpu-probe@sha256:... \
+  --expected-subject system:serviceaccount:pilot-system:installer
+```
+
+성공 보고서의 `dry_run_request_count=8`, `actual_create_issued=false`,
+`generated_uids_recorded=false`, `install_authorized=false`를 확인한다. 이 성공은
+개별 admission과 현재 권한 증거일 뿐 combined dependency order, image pull,
+hostPath/NRI socket, allocation/fence, GPU 반환 또는 중앙 정산 증거가 아니다.
+실패한 target/credential은 원인을 보존하고 임의 chmod·권한 확대·다른 namespace
+대입으로 우회하지 않는다.
+
 ## 10. 실측 성공과 정리의 증거
 
 - 실제 참여 node/rank/Pod/attempt·bundle/image/model digest.

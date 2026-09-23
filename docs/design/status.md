@@ -1,3 +1,28 @@
+# v0.175 현재 상태 — S1 pilot 현재 권한 8객체 admission-only CLI
+
+2026-09-23 KST, 기반 `cff5b73`, branch main, schema057.
+[admission CLI 계약](nri-s1-pilot-admission-cli.md) →
+[검증 JSON](../evidence/nri-s1-pilot-admission-cli-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+검증된 pinned transport에서 각 8객체 직전 현재 주체와 CREATE access를 다시
+확인하고 strict server dry-run·즉시 이름 부재·전후 exact identity를 검사하는
+경계를 추가했다. owner-private registration/target과 명시 CA/token·immutable
+images만 받는 CLI는 실제 CREATE/UID 기록/회계 경로가 없다. 집중 40/40,
+관련 16파일 **393/393 통과**(경고2), 전체 **4,574건 수집만** 했다.
+
+현재 H200에는 전용 target/namespace/node와 완전한 좁은 권한이 없어 live CLI를
+실행하지 않았다. cluster write/host/DB/GPU/회계 변경0. 합성 admission은 실제
+PSA/webhook/registry/host 수용이 아니다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용. 다음은 격리 target·pullable digest·host rollback·
+managed DB 범위를 고정하고 live admission-only CLI를 실행한 뒤, 통과할 때만
+한 번의 내구 S1 canary create/UID rollback과 source→기존 중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.174 현재 상태 — S1 pilot 고정 HTTPS transport·H200 재확인
 
 2026-09-23 KST, 기반 `d731cc3`, branch main, schema057.
