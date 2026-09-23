@@ -13,7 +13,7 @@ def _pod_pages(api, namespace):
     continuation = ""
     resource_version = None
     for page_number in range(1, 11):
-        query = {"limit": 100}
+        query: dict[str, int | str] = {"limit": 100}
         if continuation:
             query["continue"] = continuation
         page = api.request("GET", "/api/v1/namespaces/" + namespace + "/pods?" + urlencode(query))

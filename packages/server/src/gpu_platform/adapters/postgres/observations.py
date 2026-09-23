@@ -72,11 +72,20 @@ class Observations:
             "INSERT INTO control.observation_registrations VALUES (%s,%s,%s,%s)",
             (r["source_id"], r["epoch"], r["revision"], Jsonb(values)),
         )
-        self.c.execute(
-            "INSERT INTO control.observation_source_registration_times(source_id,epoch) "
-            "VALUES (%s,%s)",
-            (r["source_id"], r["epoch"]),
-        )
+        # Historical upgrade tests intentionally exercise the schema035 API before
+        # migration058 exists. Only post-058 registrations receive a durable time;
+        # legacy rows are deliberately never backfilled.
+        if (
+            self.c.execute(
+                "SELECT to_regclass('control.observation_source_registration_times') AS name"
+            ).fetchone()["name"]
+            is not None
+        ):
+            self.c.execute(
+                "INSERT INTO control.observation_source_registration_times(source_id,epoch) "
+                "VALUES (%s,%s)",
+                (r["source_id"], r["epoch"]),
+            )
         return {
             "source_id": r["source_id"],
             "epoch": r["epoch"],

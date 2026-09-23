@@ -38,6 +38,7 @@
 | 사용자 추론 승인 | user_serving_intents, user_serving_routes, user_serving_starts, placement tables | 사용자 spec와 운영자 승인·사용자 start 분리 |
 | 추론 호출 | serving_backends, serving_invocations, serving_invocation_slots, serving_invocation_terminations | 한 번 호출·불확실 결과·독립 종료 검토 |
 | 추론 회계 | serving_meter_sources, serving_usage_reports, serving_settlements, serving_release_evidence, serving_settlement_decisions | source 서명·누적 보고·최신 challenge·독립 승인 |
+| allocation authority | allocation_authority_sources/registrations/sessions/snapshots/conflicts | 서명 raw·current session head·ACK/Gap/Conflict와 사용 후보 입력; 물리 반환·회계 권한은 아님 |
 | 접근 | access lease/credential, reader provider, cluster session, execution_objects | 대상 attempt/UID·audience·만료·회수·restricted gateway |
 | 노드 관측 | observation source/session/receipt/review/archive 계열 | 출처·원문·hash·연속 head·보존·조사·철회 |
 

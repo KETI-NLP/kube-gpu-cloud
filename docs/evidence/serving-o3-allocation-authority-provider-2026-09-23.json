@@ -1,0 +1,69 @@
+{
+  "revision": "v0.182-serving-o3-allocation-authority-provider",
+  "date": "2026-09-23",
+  "base_commit": "7032477",
+  "schema": 59,
+  "scope": "Domain-separated signed allocation snapshots, owner-private durable outbox, PostgreSQL raw/session head/receipt store, current-head provider, and same-UoW source locking for the existing usage candidate/accounting path",
+  "contract": {
+    "profile": "allocation-authority-v1",
+    "signature": "Ed25519 domain-separated canonical JSON",
+    "raw_envelope_retained": true,
+    "session_hash_head": true,
+    "lookup_before_retry_ack": true,
+    "gap_and_conflict_immutable": true,
+    "source_rotation_and_revocation_fail_closed": true,
+    "candidate_uow_locks_source_and_session": true,
+    "existing_usage_report_accounting_credit_audit_reused": true,
+    "duplicate_accounting_path_added": false,
+    "release_projection_created": false,
+    "public_endpoint_added": false,
+    "default_live_provider_configured": false,
+    "synthetic_or_local_receipt_confers_live_authority": false
+  },
+  "tests": {
+    "focused_passed": 16,
+    "focused_failed": 0,
+    "related_files": 11,
+    "related_passed": 276,
+    "related_failed": 0,
+    "schema_upgrade_and_deployment_files": 4,
+    "schema_upgrade_and_deployment_passed": 52,
+    "schema_upgrade_and_deployment_failed": 0,
+    "supplementary_nri_job_cleanup_passed": 14,
+    "warnings": 2,
+    "whole_suite_collected": 4672,
+    "whole_suite_passed_this_revision": null,
+    "collection_command_requires_pythonpath_root": true,
+    "temporary_postgresql_and_sqlite_only": true
+  },
+  "checks": {
+    "ruff_packages_and_tests": "passed: 652 files",
+    "ruff_format_packages_and_tests": "passed: 652 files",
+    "mypy_packages": "passed: 420 source files",
+    "compileall_packages": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2666 fences=balanced",
+    "uv_lock_changed": false,
+    "uv_lock_check_offline": "passed: 57 packages",
+    "wheel_build_offline": "passed: 7 wheels",
+    "wheel_contains_allocation_outbox_wire_provider_and_schema059": true,
+    "existing_sql_001_through_058_changed": false
+  },
+  "external": {
+    "live_allocation_sources": 0,
+    "cluster_changes": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_production_accounting_writes": 0
+  },
+  "acceptance": {
+    "p1_o3_usage_durable_local_provider": true,
+    "p1_o3_live_allocation_provider": false,
+    "p1_o3_release": false,
+    "p1_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Implement independently signed current launch-fence, deadline, and physical-release candidates and connect them only to the existing settlement challenge, attest, and decide path"
+}

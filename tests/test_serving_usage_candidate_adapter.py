@@ -10,12 +10,24 @@ from uuid import uuid4
 
 import psycopg
 import pytest
+from gpu_platform.adapters.postgres.allocation_authority import (
+    PostgresAllocationSnapshotProvider,
+)
 from gpu_platform.adapters.postgres.repositories import Operations
 from gpu_platform.application.serving_metering import ServingMeteringService
 from gpu_platform.application.serving_usage_candidates import ServingUsageCandidateAdapter
 from gpu_platform.domain.models import Problem
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.serving import sign
+from test_allocation_authority_provider import (
+    append as append_allocation,
+)
+from test_allocation_authority_provider import (
+    register as register_allocation,
+)
+from test_allocation_authority_provider import (
+    source_registration as allocation_registration,
+)
 from test_observation_ingest import admin, append, batches, registration
 from test_quota_accounting import query
 from test_user_serving_metering import metered_user  # noqa: F401
@@ -346,3 +358,57 @@ def test_audit_rollback_and_stale_candidate_cas_are_fail_closed(h, observed, mon
         source = u.serving_metering.source(group["id"], f["usage"]["id"], lock=True)
         with pytest.raises(Problem, match="ServingUsageCandidateCASChanged"):
             u.serving_metering.pin_candidate(group, source, row["snapshot"], "0" * 64)
+
+
+def test_durable_signed_allocation_provider_reaches_existing_accounting_uow(h, observed):
+    f, fixture_adapter = candidate_case(h, observed)
+    started = datetime.now(f["now"].tzinfo) + timedelta(seconds=1)
+    f["now"] = started + timedelta(seconds=4)
+    for row in f["body"]["ranks"]:
+        row["started_at"] = started.isoformat()
+    for allocation in fixture_adapter.allocations.rows:
+        key, registered = allocation_registration(
+            allocation["node_uid"], allocation["boot_id"], allocation["device_uuids"][0]
+        )
+        registered["registration"]["scope"]["cluster_uid"] = f["binding"]["cluster_uid"]
+        registered["registration"]["principal"] += f"-rank-{allocation['rank']}"
+        token = "durable-allocation-" + uuid4().hex
+        register_allocation(h, registered, token)
+        body = {
+            "schema": "allocation-authority-snapshot-v1",
+            "session_id": str(uuid4()),
+            "sequence": 1,
+            "previous_hash": "0" * 64,
+            "observed_at": f["now"].isoformat(),
+            "allocation": {
+                key: value
+                for key, value in allocation.items()
+                if key not in {"source", "raw", "started_at", "ended_at"}
+            }
+            | {"started_at": started.isoformat(), "ended_at": None},
+            "accounting_eligible": False,
+            "release_verified": False,
+            "execution_enabled": False,
+        }
+        assert append_allocation(h, registered, token, key, body)["decision"] == "Accepted"
+    adapter = ServingUsageCandidateAdapter(
+        PostgresAllocationSnapshotProvider(h.db.uow),
+        frozenset({"allocation-authority-v1"}),
+    )
+    with h.db.uow() as u:
+        publisher = u.serving_metering.source(f["group"]["id"], f["usage"]["id"], lock=True)
+        assessment = adapter.assess(
+            u, f["group"], f["deployment"], publisher, f["body"], None, f["now"]
+        )
+    assert assessment["state"] == "EligibleForMeteringValidation", assessment["reason_codes"]
+    result = candidate_report(h, f, adapter, key="durable-allocation-candidate")
+    candidate = query(h, "SELECT * FROM control.serving_usage_candidate_provenance")[0]
+    assert result["body_hash"] == digest(f["body"])
+    assert len(candidate["snapshot"]["provenance"]) == 4
+    assert all(
+        row["source"]["profile"] == "allocation-authority-v1"
+        for row in adapter.allocations.current(f["group"])
+    )
+    assert sum(item["kind"] == "allocation" for item in candidate["snapshot"]["provenance"]) == 2
+    assert candidate["snapshot"]["accounting_eligible"] is False
+    assert candidate["snapshot"]["release_verified"] is False

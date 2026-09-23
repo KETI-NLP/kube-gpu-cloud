@@ -15,6 +15,7 @@ from gpu_platform.adapters.postgres.access_credentials import AccessCredentials
 from gpu_platform.adapters.postgres.access_leases import AccessLeases
 from gpu_platform.adapters.postgres.accounting import Accounting
 from gpu_platform.adapters.postgres.agents import Agents
+from gpu_platform.adapters.postgres.allocation_authority import AllocationAuthority
 from gpu_platform.adapters.postgres.checkpoints import Checkpoints
 from gpu_platform.adapters.postgres.cluster_sessions import ClusterSessions
 from gpu_platform.adapters.postgres.credit_corrections import CreditCorrections
@@ -116,6 +117,7 @@ class PgUnitOfWork:
             raise
         self.identity = Identity(self.conn, self.identity_verifier)
         self.access_leases = AccessLeases(self.conn)
+        self.allocation_authority = AllocationAuthority(self.conn)
         self.cluster_sessions = ClusterSessions(self.conn)
         self.access_credentials = AccessCredentials(self.conn)
         self.execution_objects = ExecutionObjects(self.conn)

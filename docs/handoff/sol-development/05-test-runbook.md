@@ -581,6 +581,26 @@ PYTHONPATH=. .venv/bin/pytest -q \
 rollback을 시험할 뿐 live allocation 권한이 아니다. schema053→058 시험은 기존 행·
 원장·Credit을 보존하고 새 registration time/candidate 표가 비어 있음을 확인해야 한다.
 
+v0.182 allocation authority 내구 provider의 직접 시험은
+`tests/test_allocation_outbox.py`, `tests/test_allocation_authority_provider.py`,
+`tests/test_serving_usage_candidate_adapter.py`다. 현재 source/session lock은 candidate와
+같은 UoW에서 시험해야 하며 별도 provider 연결의 조회 성공만으로 충분하지 않다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_allocation_outbox.py \
+  tests/test_allocation_authority_provider.py \
+  tests/test_serving_usage_candidate_adapter.py
+```
+
+기준 결과는 16/16 통과다. 관련 allocation/NRI/observation/serving 11파일은 276/276,
+schema053→059/배포/upgrade 4파일은 52/52다. 응답 유실 시험은 중앙 PostgreSQL commit 뒤
+agent ACK 전 실패를 주입하고 재시작한 outbox가 receipt lookup만으로 수렴해야 한다.
+Gap/Conflict receipt를 Accepted로 변경하거나 회전된 epoch의 raw를 current provider가
+반환하면 실패다. schema059 표5개는 historical upgrade에서 비어 있어야 하고 과거
+allocation 권한을 backfill하지 않는다. 이 로컬 profile은 live source 승인이나
+physical release 증거가 아니다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

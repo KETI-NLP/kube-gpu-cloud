@@ -164,7 +164,7 @@ def deployment(tmp_path):
         "contract": PILOT_CONTRACT,
         "profile": "pilot",
         "deployment_id": str(uuid4()),
-        "schema_version": 58,
+        "schema_version": 59,
         "auth_mode": "oidc-access-token",
         "oidc": {
             "issuer": "https://identity.example.test/realm/gpu",
@@ -550,9 +550,9 @@ def test_cli_deployment_error_redacts_database_credentials(tmp_path):
 
 
 def test_schema_verification_readiness_and_registered_only_fallback(h):
-    assert verify_schema(h.dsn) == 58
+    assert verify_schema(h.dsn) == 59
     with psycopg.connect(h.dsn, row_factory=dict_row) as connection:
-        assert verify_schema_connection(connection) == 58
+        assert verify_schema_connection(connection) == 59
         connection.execute(
             "UPDATE public.schema_migrations SET checksum='tampered' WHERE name='057_operating_bootstrap.sql'"
         )
@@ -600,7 +600,7 @@ def test_pilot_database_roles_are_distinct_idempotent_and_cannot_use_fake_runtim
     provision_pilot_roles(migration_dsn, principals)
     for role in PROCESS_ROLES[1:]:
         dsn = h.dsn + f" user={principals[role]} dbname={database} password=password-{suffix}"
-        assert verify_schema(dsn) == 58
+        assert verify_schema(dsn) == 59
         with psycopg.connect(dsn) as connection:
             assert connection.execute("SELECT count(*) FROM control.tenants").fetchone()[0] == 0
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
@@ -697,7 +697,7 @@ def test_pilot_migrate_and_check_use_verify_full_tls_and_distinct_roles(tmp_path
             return json.loads(result.stdout)
 
         migrated = command("migrate")
-        assert migrated["schema_version"] == 58 and migrated["runtime_roles_verified"] == 4
+        assert migrated["schema_version"] == 59 and migrated["runtime_roles_verified"] == 4
         spec_file = private(tmp_path / "bootstrap.json", json.dumps(bootstrap))
         applied = subprocess.run(
             [

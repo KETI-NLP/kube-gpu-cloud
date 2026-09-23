@@ -1,8 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema058·공개 API와
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema059·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
+
+2026-09-23 v0.182: [P1-O3 allocation authority 내구 provider](../../design/serving-o3-allocation-authority-provider.md)는
+도메인 분리 서명 snapshot, owner-private raw/outbox, lookup-before-retry ACK, schema059
+session head/Gap/Conflict/불변 receipt와 current-head provider를 구현했다. candidate 조립은
+기존 report UoW에서 source/session을 잠가 철회·회전 경쟁을 닫고 기존 provenance CAS·원장·
+Credit·감사를 재사용한다. 핵심 16/16, 관련 **276/276**, schema/deployment **52/52 통과**,
+전체 4,672건은 수집만 했다. 공개 endpoint/배포 credential/default live provider는 없고
+실제 cluster/host/managed DB/GPU/회계 변경0이다. 다음은 독립 launch-fence/deadline/
+physical-release 서명 후보를 기존 settlement challenge/attest/decide에만 연결하는 것이다.
+P1-O3 release/live authority·P1-V1/V2·P2·P3 미수용이다.
 
 2026-09-23 v0.181: [P1-O3 current-source adapter·provenance CAS](../../design/serving-o3-usage-candidate-adapter.md)는
 서버에만 주입되는 allocation snapshot port와 잠근 중앙 runtime source/link·기존 usage

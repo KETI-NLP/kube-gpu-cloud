@@ -31,6 +31,7 @@ class Capability(StrEnum):
 
 # Build-time ceilings, not a client-controlled profile registry. No live authority exists.
 PROFILE_CAPS = {
+    "allocation-authority-v1": frozenset({Capability.ALLOCATE}),
     "fixture-authority-v2": frozenset({Capability.ALLOCATE}),
     "fixture-observer-v2": frozenset({Capability.OBSERVE}),
     "fixture-fence-v2": frozenset({Capability.FENCE, Capability.DEADLINE}),

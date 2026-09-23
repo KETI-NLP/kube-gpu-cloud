@@ -27,7 +27,12 @@ class ServingUsageCandidateAdapter:
         }
 
     def assess(self, u, group, deployment, publisher, body, previous, now):
-        allocation_snapshot = copy.deepcopy(self.allocations.current(copy.deepcopy(group)))
+        transactional = getattr(self.allocations, "current_in_uow", None)
+        allocation_snapshot = copy.deepcopy(
+            transactional(u, copy.deepcopy(group))
+            if transactional is not None
+            else self.allocations.current(copy.deepcopy(group))
+        )
         links, bundle = u.serving_observations.usage_candidate_inputs(
             group, publisher, allocation_snapshot, body
         )
