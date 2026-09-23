@@ -1,0 +1,73 @@
+{
+  "revision": "v0.176-nri-s1-pilot-admission-receipt",
+  "date": "2026-09-23",
+  "base_commit": "97ffb62",
+  "scope": "Durably bind one completed pilot admission report to the exact install journal scope before any real CREATE port can be used",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_admission.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_admission_receipt.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_install_journal.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_create.py"
+  ],
+  "receipt": {
+    "owner_private_mode": "0600",
+    "single_create_no_overwrite": true,
+    "file_and_parent_fsync": true,
+    "strict_canonical_json": true,
+    "registration_target_manifest_subject_bound": true,
+    "ordered_eight_request_digests_bound": true,
+    "attempt_uuid_bound": true,
+    "install_journal_scope_contains_receipt_sha256_and_subject": true,
+    "partial_write_promoted_or_overwritten": false,
+    "actual_create_issued": false,
+    "install_authorized": false,
+    "allocation_or_fence_authority": false,
+    "gpu_or_accounting_state_verified": false
+  },
+  "tests": {
+    "focused_two_files_passed": 21,
+    "related_twenty_eight_files_passed": 365,
+    "related_failed_after_socket_enabled_rerun": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4589,
+    "whole_suite_passed_this_revision": null,
+    "synthetic_transport_and_api_only": true
+  },
+  "failures_and_recovery": {
+    "first_related_sandbox_run": "334 passed, 30 failed because AF_UNIX and local TLS socket creation returned EPERM",
+    "initial_socket_enabled_related_rerun": "364 passed, 0 failed",
+    "final_socket_enabled_related_rerun_after_parent_fd_test": "365 passed, 0 failed",
+    "partial_receipt_write": "retained fail-closed; repeat blocked before transport",
+    "concurrent_receipt_writers": "one O_EXCL winner; no overwrite",
+    "receipt_or_current_input_drift": "rejected before install journal creation or API contact"
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "mypy_new_sources": "passed: 4 source files",
+    "compileall": "passed",
+    "uv_lock_check_offline": "passed: 57 packages using /tmp cache and .venv/bin/uv",
+    "initial_uv_lookup": "failed before lock check because bare uv was not on PATH; rerun used the repository virtualenv binary",
+    "offline_wheel_build": "passed: 7 wheels using existing workspace cache",
+    "agent_wheel_receipt_module_and_entrypoint_verified": true,
+    "cli_help_receipt_arguments_verified": true,
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2640 fences=balanced",
+    "git_diff_check": "passed before final review"
+  },
+  "external": {
+    "live_admission_requests": 0,
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Run the receipt-producing admission CLI only against an explicitly supplied isolated target, then use that exact receipt for one durable create and UID rollback canary before central source acceptance"
+}

@@ -4,6 +4,19 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.176: [admission receipt·설치 journal handoff](../../design/nri-s1-pilot-admission-receipt.md)는
+8객체 admission 성공을 exact registration/target/manifest/subject/attempt에 묶은
+owner-private O_EXCL/fsync receipt로 보존한다. receipt를 strict 재검증한 경로만
+그 SHA와 subject를 기존 불변 설치 journal scope에 넣고 공개 CREATE port를 열며,
+부분 쓰기·동시 writer·변조·입력 drift·재시작은 fail-closed다. 집중 21/21,
+S1 관련 **365/365 통과**(경고2), 전체 4,589건은 수집만 했다. live admission/
+CREATE/cluster/host/DB/GPU/회계 변경은 0이며 receipt는 승인이나 allocation/fence·
+물리 반환 증거가 아니다. 다음은 pullable digest·host 복구·managed DB를 포함한
+격리 범위에서 receipt CLI를 실행하고, 그 receipt로만 한 번의 내구 S1 create/
+UID rollback→독립 source 원문·head/ACK/replay→기존 중앙 usage/release·원장·
+Credit 수용을 진행하는 것이다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3
+미수용이다.
+
 2026-09-23 v0.175: [현재 권한 8객체 admission-only CLI](../../design/nri-s1-pilot-admission-cli.md)는
 검증된 transport scope에서 객체마다 현재 주체/CREATE 권한을 재검사한 뒤 strict
 server dry-run과 즉시 이름 부재·전후 신원을 확인한다. owner-private registration/

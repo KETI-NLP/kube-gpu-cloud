@@ -9,7 +9,9 @@ from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
 from gpu_platform_agent.nri_s1_pilot_create import (
     SELF_SUBJECT_ACCESS_REVIEW,
     SELF_SUBJECT_REVIEW,
-    create_next_pilot_object,
+)
+from gpu_platform_agent.nri_s1_pilot_create import (
+    _create_next_pilot_object as create_next_pilot_object,
 )
 from gpu_platform_agent.nri_s1_preflight import _object_path
 from test_nri_s1_preflight import PilotAPI, pilot_fixture

@@ -53,7 +53,17 @@ def _private_database(path):
 class S1InstallJournal:
     """One attempt per pre-created private directory; no automatic CREATE retry."""
 
-    def __init__(self, directory, registered, items, attempt_id, *, pilot_target=None):
+    def __init__(
+        self,
+        directory,
+        registered,
+        items,
+        attempt_id,
+        *,
+        pilot_target=None,
+        admission_receipt_sha256=None,
+        admission_expected_subject=None,
+    ):
         registration(registered)
         node_name = (
             pilot_scope(pilot_target, registered)[2] if pilot_target is not None else "workstation1"
@@ -77,8 +87,22 @@ class S1InstallJournal:
         if pilot_target is not None:
             self.header["pilot_target_digest"] = digest(pilot_target)
             self.header["preexisting_namespace_uids"] = review["preexisting_namespace_uids"]
+        if admission_receipt_sha256 is not None or admission_expected_subject is not None:
+            check(
+                pilot_target is not None
+                and type(admission_receipt_sha256) is str
+                and len(admission_receipt_sha256) == 64
+                and all(value in "0123456789abcdef" for value in admission_receipt_sha256)
+                and type(admission_expected_subject) is str
+                and 0 < len(admission_expected_subject) <= 256
+                and admission_expected_subject.strip() == admission_expected_subject,
+                "S1InstallAdmissionReceiptBindingInvalid",
+            )
+            self.header["admission_receipt_sha256"] = admission_receipt_sha256
+            self.header["admission_expected_subject"] = admission_expected_subject
         self.pilot_target = copy.deepcopy(pilot_target)
         self.registered = copy.deepcopy(registered)
+        self.admission_receipt_verified = False
         self.directory = Path(directory)
         _private_directory(self.directory)
         path = self.directory / "s1-install.sqlite"

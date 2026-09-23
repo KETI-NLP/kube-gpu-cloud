@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from uuid import uuid4
 
 import pytest
 from gpu_platform_agent.journal import ProtocolError
@@ -65,6 +66,8 @@ def fixture(tmp_path):
         "observer_image": IMAGE,
         "cpu_image": CPU_IMAGE,
         "expected_subject": SUBJECT,
+        "attempt_id": str(uuid4()),
+        "receipt_file": str(tmp_path / "admission-receipt.json"),
         "transport_factory": factory,
     }
     return registered, target, source, target_file, options, factory
@@ -74,6 +77,7 @@ def test_private_cli_composition_verifies_scope_authority_and_eight_dry_runs(tmp
     _, _, source, target_file, options, factory = fixture(tmp_path)
     report = run_pilot_admission(source, target_file, **options)
     assert report["contract"] == CONTRACT
+    assert report["registration_digest"]
     assert report["dry_run_request_count"] == 8
     assert report["transport"]["transport_scope_verified"] is True
     assert report["admission"]["all_eight_individual_dry_runs_passed"] is True
@@ -83,6 +87,10 @@ def test_private_cli_composition_verifies_scope_authority_and_eight_dry_runs(tmp
     assert report["host_or_gpu_state_verified"] is False
     assert report["central_accounting_touched"] is False
     assert report["install_authorized"] is False
+    assert report["admission_receipt"]["durable"] is True
+    receipt = tmp_path / "admission-receipt.json"
+    assert receipt.stat().st_mode & 0o777 == 0o600
+    assert hashlib.sha256(receipt.read_bytes()).hexdigest() == report["admission_receipt"]["sha256"]
     assert len(factory.calls) == 1
     assert factory.api.authority_checks == 8
     assert len(factory.api.responses) == 8

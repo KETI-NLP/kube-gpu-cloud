@@ -66,7 +66,7 @@ def _current_authority(api, row, expected_subject, *, verb="create"):
     )
 
 
-def create_next_pilot_object(api, journal, row, *, expected_subject):
+def _create_next_pilot_object(api, journal, row, *, expected_subject):
     """POST one validated candidate only after durable intent and current checks.
 
     `api.scope_verified` and `api.scope` are a transport port's claims, not
@@ -160,3 +160,19 @@ def create_next_pilot_object(api, journal, row, *, expected_subject):
         "pilot_install_complete": False,
         "host_or_gpu_state_verified": False,
     }
+
+
+def create_next_pilot_object(api, journal, row, *, expected_subject):
+    """Require the durable admission handoff before using the raw CREATE port."""
+    receipt_sha256 = journal.header.get("admission_receipt_sha256")
+    check(
+        getattr(journal, "admission_receipt_verified", False) is True
+        and type(receipt_sha256) is str
+        and len(receipt_sha256) == 64,
+        "S1PilotAdmissionReceiptRequired",
+    )
+    check(
+        journal.header.get("admission_expected_subject") == expected_subject,
+        "S1PilotAdmissionReceiptRequired",
+    )
+    return _create_next_pilot_object(api, journal, row, expected_subject=expected_subject)

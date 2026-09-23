@@ -1,3 +1,29 @@
+# v0.176 현재 상태 — S1 pilot admission receipt·설치 journal handoff
+
+2026-09-23 KST, 기반 `97ffb62`, branch main, schema057.
+[receipt·journal 계약](nri-s1-pilot-admission-receipt.md) →
+[검증 JSON](../evidence/nri-s1-pilot-admission-receipt-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+8객체 admission 성공을 registration·target·manifest·expected subject·attempt에
+묶인 owner-private O_EXCL/fsync receipt로 내구화했다. strict 재검증된 receipt
+SHA와 subject만 기존 설치 journal 불변 scope에 연결되며 공개 CREATE 포트는 이
+handoff 없이는 API 접촉 전에 중단한다. 부분 쓰기·동시 writer·변조·재시작·입력
+drift 시험을 포함해 집중 **21/21**, S1 관련 28파일 **365/365 통과**(경고2)했다.
+첫 sandbox 실행 30실패는 socket EPERM이었고 허용 환경 재실행으로 전부 통과했다.
+전체 **4,589건은 수집만** 했다.
+
+실제 admission/CREATE/cluster/host/DB/GPU/회계 변경0이다. receipt는 승인·물리
+반환·allocation/fence 증거가 아니다. H200의 격리 target/권한은 여전히 없어
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다. 다음은 격리 대상에서
+receipt CLI를 live 실행하고 그 정확한 receipt로 한 번의 create/UID rollback
+canary를 수행한 뒤 source→기존 중앙 정산 수용을 검증하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.175 현재 상태 — S1 pilot 현재 권한 8객체 admission-only CLI
 
 2026-09-23 KST, 기반 `cff5b73`, branch main, schema057.

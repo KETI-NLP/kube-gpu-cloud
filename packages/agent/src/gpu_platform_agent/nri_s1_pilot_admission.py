@@ -1,4 +1,4 @@
-"""Explicit S1 pilot scope verification and eight-object server dry-run CLI."""
+"""Explicit S1 pilot scope, eight server dry-runs, and durable receipt CLI."""
 
 import argparse
 import json
@@ -10,6 +10,10 @@ from gpu_platform_evidence.observation import check, registration
 from gpu_platform_agent.nri_canary import _owner_file
 from gpu_platform_agent.nri_s1_dryrun import verify_pilot_admission
 from gpu_platform_agent.nri_s1_manifest import render_candidate
+from gpu_platform_agent.nri_s1_pilot_admission_receipt import (
+    preflight_admission_receipt_path,
+    write_admission_receipt,
+)
 from gpu_platform_agent.nri_s1_pilot_transport import PilotKubernetesHTTPS, PilotTLSConfig
 from gpu_platform_agent.strict_json import decode_json
 
@@ -29,9 +33,11 @@ def run_pilot_admission(
     observer_image,
     cpu_image,
     expected_subject,
+    attempt_id,
+    receipt_file,
     transport_factory=PilotKubernetesHTTPS,
 ):
-    """Verify pinned scope and individual admission only; never persist objects."""
+    """Verify admission and persist only its receipt, never Kubernetes objects."""
     registered = _private_json(registration_file, 32768, "pilot registration")
     target = _private_json(target_file, 16384, "pilot target")
     registration(registered)
@@ -49,6 +55,7 @@ def run_pilot_admission(
         ca_sha256=target["ca_sha256"],
         pilot_target=target,
     )
+    preflight_admission_receipt_path(receipt_file)
     transport = transport_factory(config)
     scope = transport.verify_scope(registered)
     check(
@@ -72,10 +79,12 @@ def run_pilot_admission(
         and admission.get("install_authorized") is False,
         "S1PilotAdmissionReportInvalid",
     )
-    return {
+    report = {
         "contract": CONTRACT,
+        "registration_digest": digest(registered),
         "target_digest": digest(target),
         "manifest_digest": admission["manifest_digest"],
+        "expected_subject": expected_subject,
         "transport": scope,
         "admission": admission,
         "dry_run_request_count": len(admission["individual_dry_runs_passed"]),
@@ -84,6 +93,24 @@ def run_pilot_admission(
         "host_or_gpu_state_verified": False,
         "central_accounting_touched": False,
         "install_authorized": False,
+    }
+    _, receipt_sha256 = write_admission_receipt(
+        receipt_file,
+        report,
+        registered,
+        target,
+        items,
+        attempt_id,
+        expected_subject,
+    )
+    return {
+        **report,
+        "admission_receipt": {
+            "contract": "gpu-platform-nri-s1-pilot-admission-receipt/v1",
+            "sha256": receipt_sha256,
+            "durable": True,
+            "install_authorized": False,
+        },
     }
 
 
@@ -99,6 +126,8 @@ def main(argv=None):
         "observer-image",
         "cpu-image",
         "expected-subject",
+        "attempt-id",
+        "receipt-file",
     ):
         parser.add_argument("--" + name, required=True)
     args = parser.parse_args(argv)
@@ -110,6 +139,8 @@ def main(argv=None):
         observer_image=args.observer_image,
         cpu_image=args.cpu_image,
         expected_subject=args.expected_subject,
+        attempt_id=args.attempt_id,
+        receipt_file=args.receipt_file,
     )
     print(json.dumps(report, sort_keys=True))
 

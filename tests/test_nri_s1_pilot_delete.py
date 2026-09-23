@@ -9,7 +9,9 @@ from uuid import uuid4
 import pytest
 from gpu_platform_agent.kubernetes_http import KubernetesError
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
-from gpu_platform_agent.nri_s1_pilot_create import create_next_pilot_object
+from gpu_platform_agent.nri_s1_pilot_create import (
+    _create_next_pilot_object as create_next_pilot_object,
+)
 from gpu_platform_agent.nri_s1_pilot_delete import delete_first_pilot_object
 from gpu_platform_agent.nri_s1_pilot_delete_journal import S1PilotDeleteJournal
 from test_nri_s1_pilot_create import SUBJECT, PilotCreateAPI

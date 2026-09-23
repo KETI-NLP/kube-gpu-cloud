@@ -703,9 +703,9 @@ PY
 중간 실패를 지우고 같은 directory/scope를 재사용하지 않는다. 결과 JSON·stdout/stderr·source hash와
 실패 stage를 보존한 뒤 소유 UID 기준 정리를 확인하고 다음 새 scope로 진행한다.
 
-## 9A. S1 pilot admission-only 단계
+## 9A. S1 pilot admission receipt 단계
 
-[v0.175 계약](../../design/nri-s1-pilot-admission-cli.md)의 CLI는 GET-only가 아니라
+[v0.176 계약](../../design/nri-s1-pilot-admission-receipt.md)의 CLI는 GET-only가 아니라
 Kubernetes server-side dry-run POST 8개와 SelfSubjectReview/AccessReview를 보낸다.
 따라서 owner-private v2 target, 전용 system/trial namespace, 비공유 Node,
 expected subject와 정확한 좁은 권한, CA/token, pullable image digest, host 영향·
@@ -720,11 +720,20 @@ gpu-platform-nri-s1-pilot-admission \
   --token-file /absolute/private/path/token \
   --observer-image registry.example/observer@sha256:... \
   --cpu-image registry.example/cpu-probe@sha256:... \
-  --expected-subject system:serviceaccount:pilot-system:installer
+  --expected-subject system:serviceaccount:pilot-system:installer \
+  --attempt-id 00000000-0000-4000-8000-000000000000 \
+  --receipt-file /absolute/private/new-directory/admission-receipt.json
 ```
 
+`receipt-file`의 상위 directory는 미리 만든 현재 사용자 소유 0700 경로여야 하며
+최종 파일은 존재하지 않아야 한다. attempt UUID와 새 경로는 이 한 번의 실행에만
+사용한다. 부분 파일이나 기존 receipt를 삭제·덮어써 같은 attempt를 재시도하지
+말고 실패 원문으로 보존한다.
+
 성공 보고서의 `dry_run_request_count=8`, `actual_create_issued=false`,
-`generated_uids_recorded=false`, `install_authorized=false`를 확인한다. 이 성공은
+`generated_uids_recorded=false`, `install_authorized=false`와
+`admission_receipt.durable=true`를 확인하고 출력 SHA-256을 receipt 파일과
+대조한다. 이 성공은
 개별 admission과 현재 권한 증거일 뿐 combined dependency order, image pull,
 hostPath/NRI socket, allocation/fence, GPU 반환 또는 중앙 정산 증거가 아니다.
 실패한 target/credential은 원인을 보존하고 임의 chmod·권한 확대·다른 namespace

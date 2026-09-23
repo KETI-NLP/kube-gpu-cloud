@@ -10,7 +10,9 @@ import pytest
 from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.nri_s1_dryrun import verify_pilot_admission
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
-from gpu_platform_agent.nri_s1_pilot_create import create_next_pilot_object
+from gpu_platform_agent.nri_s1_pilot_create import (
+    _create_next_pilot_object as create_next_pilot_object,
+)
 from gpu_platform_agent.nri_s1_pilot_transport import (
     PilotKubernetesHTTPS,
     PilotTLSConfig,
