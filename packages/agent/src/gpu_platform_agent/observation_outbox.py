@@ -1,6 +1,7 @@
 """Private durable NRI ProjectionSink with immutable envelopes and lookup-before-retry ACK."""
 
 import argparse
+import hashlib
 import json
 import os
 import sqlite3
@@ -42,6 +43,149 @@ def _expected_schema_rows():
         base = _schema_rows(expected)
         expected.executescript(observation_archive.SCHEMA)
         return base, _schema_rows(expected)
+
+
+def inspect_retained_outbox(directory, registered, *, expected_uid):
+    """Verify a closed, owner-private outbox without creating or updating it."""
+    registration(registered)
+    check(type(expected_uid) is int and expected_uid >= 0, "PrivateOutboxRequired")
+    directory = Path(directory)
+    path = directory / "observation.sqlite"
+    directory_info = directory.lstat()
+    path_info = path.lstat()
+    check(
+        stat.S_ISDIR(directory_info.st_mode)
+        and directory_info.st_uid == expected_uid
+        and directory_info.st_mode & 0o077 == 0
+        and stat.S_ISREG(path_info.st_mode)
+        and path_info.st_uid == expected_uid
+        and path_info.st_nlink == 1
+        and path_info.st_mode & 0o077 == 0
+        and 0 < path_info.st_size <= 134217728,
+        "PrivateOutboxRequired",
+    )
+    check(
+        all(not Path(str(path) + suffix).exists() for suffix in ("-journal", "-wal", "-shm")),
+        "OutboxWriterOrRecoveryStatePresent",
+    )
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        pinned = os.fstat(descriptor)
+        check(
+            (pinned.st_dev, pinned.st_ino, pinned.st_size)
+            == (path_info.st_dev, path_info.st_ino, path_info.st_size),
+            "OutboxChangedDuringInspection",
+        )
+        hasher = hashlib.sha256()
+        remaining = 134217729
+        while remaining:
+            part = os.read(descriptor, min(1048576, remaining))
+            if not part:
+                break
+            hasher.update(part)
+            remaining -= len(part)
+        check(remaining > 0, "PrivateOutboxRequired")
+        pinned_uri = Path("/proc/self/fd") / str(descriptor)
+        with sqlite3.connect(pinned_uri.as_uri() + "?mode=ro&immutable=1", uri=True) as connection:
+            connection.execute("PRAGMA trusted_schema=OFF")
+            _base, expected = _expected_schema_rows()
+            check(_schema_rows(connection) == expected, "OutboxSchemaChanged")
+            check(
+                connection.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+                and connection.execute("PRAGMA foreign_key_check").fetchall() == []
+                and pinned.st_size
+                == connection.execute("PRAGMA page_size").fetchone()[0]
+                * connection.execute("PRAGMA page_count").fetchone()[0]
+                and connection.execute("SELECT body FROM scope").fetchall()
+                == [(canonical(registered).decode(),)],
+                "LocalTailCorrupt",
+            )
+            heads = {}
+            batches = connection.execute(
+                "SELECT session,seq,raw,envelope FROM batches ORDER BY session,seq"
+            ).fetchall()
+            for sid, seq, raw, envelope in batches:
+                body = verify(decode_retained_json(envelope), registered)
+                previous = heads.get(sid, (0, ZERO))
+                check(
+                    body == decode_retained_json(raw)
+                    and body["session_id"] == sid
+                    and body["sequence"] == seq == previous[0] + 1
+                    and body["previous_hash"] == previous[1],
+                    "LocalTailCorrupt",
+                )
+                heads[sid] = (seq, digest(body))
+            acknowledgements = connection.execute("SELECT session,seq,receipt FROM acks").fetchall()
+            envelopes = {
+                (sid, seq): decode_retained_json(envelope)
+                for sid, seq, envelope in connection.execute(
+                    "SELECT session,seq,envelope FROM batches"
+                )
+            }
+            for sid, seq, raw_receipt in acknowledgements:
+                receipt = decode_retained_json(raw_receipt)
+                envelope = envelopes.get((sid, seq))
+                check(envelope is not None, "UnknownLocalReceipt")
+                body = envelope["body"]
+                expected_receipt = {
+                    key: body[key]
+                    for key in (
+                        "source_id",
+                        "epoch",
+                        "registration_revision",
+                        "registration_digest",
+                        "batch_hash",
+                    )
+                }
+                expected_receipt.update(
+                    session_id=sid,
+                    sequence=seq,
+                    envelope_hash=digest(envelope),
+                    accounting_eligible=False,
+                    execution_enabled=False,
+                )
+                check(
+                    all(receipt.get(key) == value for key, value in expected_receipt.items())
+                    and receipt.get("decision") in {"Accepted", "Gap"},
+                    "ReceiptConflict",
+                )
+            quarantined = bool(connection.execute("SELECT 1 FROM quarantine").fetchone())
+            archive_witnesses = connection.execute(
+                "SELECT count(*) FROM archive_witnesses"
+            ).fetchone()[0]
+        after = os.fstat(descriptor)
+        current = os.lstat(path)
+        check(
+            (
+                after.st_dev,
+                after.st_ino,
+                after.st_size,
+                after.st_mtime_ns,
+                after.st_ctime_ns,
+            )
+            == (
+                pinned.st_dev,
+                pinned.st_ino,
+                pinned.st_size,
+                pinned.st_mtime_ns,
+                pinned.st_ctime_ns,
+            )
+            and (current.st_dev, current.st_ino, current.st_size)
+            == (pinned.st_dev, pinned.st_ino, pinned.st_size)
+            and all(
+                not Path(str(path) + suffix).exists() for suffix in ("-journal", "-wal", "-shm")
+            ),
+            "OutboxChangedDuringInspection",
+        )
+        return {
+            "database_sha256": hasher.hexdigest(),
+            "retained": len(batches),
+            "acknowledged": len(acknowledgements),
+            "archive_witnesses": archive_witnesses,
+            "quarantined": quarantined,
+        }
+    finally:
+        os.close(descriptor)
 
 
 def decode_observation_response(response):

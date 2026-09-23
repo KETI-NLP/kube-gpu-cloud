@@ -415,6 +415,30 @@ def test_crictl_allowlist_and_secret_projection(observation):
     assert len(calls) == before
 
 
+def test_crictl_namespace_cleanup_view_is_labeled_and_bounded(observation):
+    _binding, raw = observation
+    calls = []
+
+    def run(args):
+        calls.append(args)
+        return canonical({"containers": raw["containers"]})
+
+    runtime = CrictlReader("/usr/bin/crictl", "unix:///run/containerd/containerd.sock", run=run)
+    assert runtime.containers_in_namespace("gpu-source-pilot") == raw["containers"]
+    assert calls[0][-1] == "io.kubernetes.pod.namespace=gpu-source-pilot"
+    with pytest.raises(ValueError):
+        runtime.containers_in_namespace("--all")
+    assert len(calls) == 1
+
+    runtime = CrictlReader(
+        "/usr/bin/crictl",
+        "unix:///run/containerd/containerd.sock",
+        run=lambda _args: canonical({"containers": raw["containers"] * 1025}),
+    )
+    with pytest.raises(ValueError):
+        runtime.containers_in_namespace("gpu-source-pilot")
+
+
 @pytest.mark.parametrize(
     "payload",
     [

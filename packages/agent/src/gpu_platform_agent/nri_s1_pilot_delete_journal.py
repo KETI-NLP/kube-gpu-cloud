@@ -23,7 +23,7 @@ class S1PilotDeleteJournal:
         check(type(install.pilot_target) is dict, "S1PilotDeleteTargetRequired")
         check(
             type(operation_index) is int
-            and operation_index in {0, 1}
+            and operation_index in {0, 1, 2}
             and ((operation_index == 0) == (predecessor is None)),
             "S1PilotDeleteSequenceInvalid",
         )
@@ -36,7 +36,8 @@ class S1PilotDeleteJournal:
         operations = review["proposed_uid_precondition_deletes"]
         check(
             len(operations) == 8
-            and [operations[index]["kind"] for index in range(2)] == ["Job", "DaemonSet"]
+            and [operations[index]["kind"] for index in range(3)]
+            == ["Job", "DaemonSet", "ClusterRoleBinding"]
             and all(operation["kind"] != "Namespace" for operation in operations),
             "S1PilotDeleteReviewIncomplete",
         )
@@ -201,8 +202,8 @@ class S1PilotDeleteJournal:
                 check(
                     event.get("phase") == "ChildCleanup"
                     and set(event) == {"phase", "operation_digest", "evidence"}
-                    and self.operation_index == 0
-                    and self.operation["kind"] == "Job"
+                    and self.operation_index in {0, 1}
+                    and self.operation["kind"] in {"Job", "DaemonSet"}
                     and reply is not None
                     and cleanup is None,
                     "S1PilotDeleteJournalCorrupt",
@@ -213,6 +214,59 @@ class S1PilotDeleteJournal:
         return intent, reply, cleanup, previous
 
     def _validate_cleanup(self, evidence):
+        if self.operation_index == 1 and self.operation["kind"] == "DaemonSet":
+            nullable_hash = evidence.get("retained_outbox_sha256")
+            check(
+                type(evidence) is dict
+                and set(evidence)
+                == {
+                    "daemonset_uid",
+                    "daemonset_name_absent",
+                    "pod_list_resource_version",
+                    "pod_list_pages",
+                    "inspected_pods",
+                    "owned_pod_uids",
+                    "identity_digest",
+                    "host_evidence_digest",
+                    "source_journal_state",
+                    "retained_outbox_sha256",
+                    "observer_runtime_absent",
+                    "runtime_socket_preserved",
+                    "nri_client_connection_absence_verified",
+                }
+                and evidence["daemonset_uid"] == self.operation["body"]["preconditions"]["uid"]
+                and evidence["daemonset_name_absent"] is True
+                and type(evidence["pod_list_resource_version"]) is str
+                and 0 < len(evidence["pod_list_resource_version"]) <= 256
+                and type(evidence["pod_list_pages"]) is int
+                and 1 <= evidence["pod_list_pages"] <= 10
+                and type(evidence["inspected_pods"]) is int
+                and 0 <= evidence["inspected_pods"] <= 1000
+                and evidence["owned_pod_uids"] == []
+                and evidence["source_journal_state"] in {"NeverAttempted", "AttemptedRetained"}
+                and (
+                    evidence["source_journal_state"] == "NeverAttempted"
+                    and nullable_hash is None
+                    or evidence["source_journal_state"] == "AttemptedRetained"
+                    and type(nullable_hash) is str
+                    and len(nullable_hash) == 64
+                )
+                and evidence["observer_runtime_absent"] is True
+                and evidence["runtime_socket_preserved"] is True
+                and evidence["nri_client_connection_absence_verified"] is False
+                and all(
+                    type(evidence[key]) is str
+                    and len(evidence[key]) == 64
+                    and all(character in "0123456789abcdef" for character in evidence[key])
+                    for key in ("identity_digest", "host_evidence_digest")
+                )
+                and (
+                    nullable_hash is None
+                    or all(character in "0123456789abcdef" for character in nullable_hash)
+                ),
+                "S1PilotDeleteCleanupEvidenceInvalid",
+            )
+            return
         check(
             self.operation_index == 0
             and self.operation["kind"] == "Job"
@@ -321,9 +375,9 @@ class S1PilotDeleteJournal:
             raise
 
     def record_child_cleanup(self, evidence):
-        """Retain a bounded Job child snapshot; never infer host or GPU cleanup."""
+        """Retain bounded child/host evidence; never infer physical GPU cleanup."""
         check(
-            self.operation_index == 0 and self.operation["kind"] == "Job",
+            self.operation_index in {0, 1} and self.operation["kind"] in {"Job", "DaemonSet"},
             "S1PilotDeleteCleanupEvidenceInvalid",
         )
         self._validate_cleanup(evidence)
@@ -360,6 +414,10 @@ class S1PilotDeleteJournal:
             "reply_durable": reply is not None,
             "unknown_delete_outcome": intent and reply is None,
             "child_cleanup_verified": cleanup is not None,
+            "cleanup_evidence_digest": None if cleanup is None else digest(cleanup),
+            "host_evidence_digest": (
+                cleanup.get("host_evidence_digest") if type(cleanup) is dict else None
+            ),
             "delete_authorized": False,
             "cleanup_complete": False,
             "gpu_released": False,

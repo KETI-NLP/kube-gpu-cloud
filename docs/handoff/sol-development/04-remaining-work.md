@@ -4,6 +4,20 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.172: [S1 pilot DaemonSet·host 보존 확인·세 번째 DELETE](../../design/nri-s1-pilot-daemonset-host-cleanup-and-third-delete.md)는
+system namespace의 DaemonSet 소유 Pod 부재와 동일 boot의 bounded CRI
+observer container 부재를 결합하고, runtime socket은 보존한다. source
+attempt/outbox가 모두 없거나 모두 owner-private로 남아야 하며, 실행된 outbox는
+fd-pinned read-only SQLite에서 schema/FK·서명 hash chain·ACK·file digest를
+검증한다. 증거를 두 번째 저널에 불변 보존하고 직전 재검사해야 세 번째
+ClusterRoleBinding UID DELETE를 허용한다. 관련 355/355 통과, 전체 4,546건
+수집만 했다. live cluster/host/DB/GPU/회계 변경0이다. CRI 부재는 Unix peer
+FD·GPU 반환/fence·Unknown/Credit/slot 해제 근거가 아니다. 다음은 나머지
+RoleBinding·ClusterRole·Role·ConfigMap·ServiceAccount UID rollback chain,
+정확한 격리 대상·자격/registry/managed DB/host 범위의 live S1 canary와 독립
+source→기존 중앙 usage/release·원장·Credit 수용이다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.171: [S1 pilot Job 자식 현재성·두 번째 DELETE](../../design/nri-s1-pilot-job-child-and-second-delete.md)는
 삭제 Job UID/이름을 owner로 둔 Pod가 bounded 일관 snapshot에 없고 전후
 신원·나머지 UID가 같을 때만 증거를 불변 보존한다. 두 번째 DaemonSet

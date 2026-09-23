@@ -8,7 +8,7 @@ from gpu_platform_agent.nri_s1_pilot_create import _current_authority
 from gpu_platform_agent.nri_s1_preflight import _object_path, inspect_pilot_cluster
 
 
-def delete_next_pilot_object(api, delete_journal, *, expected_subject):
+def delete_next_pilot_object(api, delete_journal, *, expected_subject, host=None):
     """Issue one reverse-order DELETE only after durable UID-bound prerequisites.
 
     An accepted reply and name 404 are neither host cleanup nor GPU return.
@@ -41,6 +41,18 @@ def delete_next_pilot_object(api, delete_journal, *, expected_subject):
             current_cleanup["child_cleanup_verified"] is True,
             "S1PilotDeletePredecessorNotCurrent",
         )
+    elif delete_journal.operation_index == 2:
+        from gpu_platform_agent.nri_s1_pilot_daemonset_cleanup import (
+            inspect_daemonset_cleanup,
+        )
+
+        check(host is not None, "S1PilotHostCleanupReaderRequired")
+        current_cleanup = inspect_daemonset_cleanup(api, host, delete_journal.predecessor)
+        check(
+            current_cleanup["child_cleanup_verified"] is True
+            and current_cleanup["host_cleanup_contract_verified"] is True,
+            "S1PilotDeletePredecessorNotCurrent",
+        )
     operation = delete_journal.operation
     expected = {
         (item["kind"], item["namespace"], item["name"]): item["uid"] for item in progress["created"]
@@ -51,7 +63,8 @@ def delete_next_pilot_object(api, delete_journal, *, expected_subject):
     check(
         key in expected
         and operation["body"]["preconditions"]["uid"] == expected[key]
-        and operation["kind"] in {"Job", "DaemonSet"},
+        and operation["kind"]
+        == {0: "Job", 1: "DaemonSet", 2: "ClusterRoleBinding"}.get(delete_journal.operation_index),
         "S1PilotDeleteOperationChanged",
     )
     row = install.rows[key]

@@ -83,7 +83,7 @@ class CrictlReader:
             "runtimeApiVersion": raw["RuntimeApiVersion"],
         }
 
-    def containers(self, binding):
+    def _containers_with_label(self, label, *, maximum):
         raw = decode_json(
             self.run(
                 [
@@ -93,21 +93,35 @@ class CrictlReader:
                     "-o",
                     "json",
                     "--label",
-                    "io.kubernetes.pod.uid=" + binding["pod_uid"],
+                    label,
                 ]
             ),
             "CRI containers JSON",
         )
         items = raw.get("containers", [])
-        require(type(items) is list and len(items) <= 16)
+        require(type(items) is list and len(items) <= maximum)
         result = []
         for item in items:
+            require(type(item) is dict and type(item.get("labels")) is dict)
             sha(item["id"])
             result.append(
                 {k: item[k] for k in ("id", "podSandboxId", "metadata")}
                 | {"labels": {k: item["labels"][k] for k in LABELS}}
             )
         return sorted(result, key=lambda item: item["id"])
+
+    def containers(self, binding):
+        return self._containers_with_label(
+            "io.kubernetes.pod.uid=" + binding["pod_uid"], maximum=16
+        )
+
+    def containers_in_namespace(self, namespace):
+        """List a bounded namespace CRI view for post-DaemonSet cleanup checks."""
+        require(
+            isinstance(namespace, str)
+            and re.fullmatch(r"[a-z0-9](?:[-a-z0-9.]{0,251}[a-z0-9])?", namespace) is not None
+        )
+        return self._containers_with_label("io.kubernetes.pod.namespace=" + namespace, maximum=1024)
 
     def status(self, container_id):
         sha(container_id)

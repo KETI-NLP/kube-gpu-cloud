@@ -1,3 +1,26 @@
+# v0.172 현재 상태 — S1 pilot DaemonSet·host 보존 확인·세 번째 DELETE 경계
+
+2026-09-23 KST, 기반 `9da579c`, branch main, schema057.
+[DaemonSet·host 보존·세 번째 삭제 계약](nri-s1-pilot-daemonset-host-cleanup-and-third-delete.md) →
+[검증 JSON](../evidence/nri-s1-pilot-daemonset-host-cleanup-and-third-delete-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+DaemonSet 이름/소유 Pod 부재, 동일 boot의 bounded CRI namespace container
+부재, runtime socket 보존, source attempt/outbox 원문 무결성을 결합해 두 번째
+삭제 저널에 보존하고 직전 재검사해야 세 번째 ClusterRoleBinding UID 삭제로
+진행하는 로컬 경계를 구현했다. 관련 12파일 **355/355 통과**(경고2), 전체
+**4,546건 수집만** 했다. 실제 cluster/host/DB/GPU/회계 변경0. CRI 부재는
+Unix peer FD·GPU 반환/fence/정산 권한이 아니며 `cleanup_complete=false`다.
+나머지 5객체 rollback과 live transport/host 검증은 미완료다. S1
+`NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용. 다음은 나머지 UID rollback
+chain을 완결하고, 정확한 격리 대상·자격/registry/DB/host 범위에서 S1
+canary→독립 source·기존 중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.171 현재 상태 — S1 pilot Job 자식 현재성·두 번째 DELETE 경계
 
 2026-09-23 KST, 기반 `99d24e8`, branch main, schema057.
