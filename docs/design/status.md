@@ -1,3 +1,25 @@
+# v0.171 현재 상태 — S1 pilot Job 자식 현재성·두 번째 DELETE 경계
+
+2026-09-23 KST, 기반 `99d24e8`, branch main, schema057.
+[Job 자식·두 번째 삭제 계약](nri-s1-pilot-job-child-and-second-delete.md) →
+[검증 JSON](../evidence/nri-s1-pilot-job-child-and-second-delete-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+첫 Job 삭제 후 bounded/paginated Pod owner inventory를 전후 신원과 함께
+불변 보존하고, DELETE 직전 다시 현재성을 확인해야 두 번째 DaemonSet UID
+삭제로 진행하는 로컬 경계를 구현했다. 늦은 Pod·목록 drift·응답 유실·409·
+교체 UID는 중단한다. 관련 9파일 **206/206 통과**(경고2), 전체 **4,535건
+수집만** 했다. 실제 cluster/host/DB/GPU/회계 변경0. API child 0은 host
+정리·GPU 반환 증거가 아니며 세 번째 이후 rollback/live transport도 미완료다.
+S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용. 다음은 DaemonSet Pod·
+host socket/outbox/journal 정리 증거와 나머지 UID rollback, 정확한 격리 대상·
+자격/registry/DB 영향 확인 후 S1 canary→독립 source·중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.170 현재 상태 — S1 pilot 첫 UID 조건부 DELETE 로컬 포트
 
 2026-09-23 KST, 기반 `a89419c`, branch main, schema057.

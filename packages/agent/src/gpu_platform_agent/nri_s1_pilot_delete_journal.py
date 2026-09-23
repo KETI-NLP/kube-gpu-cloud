@@ -17,10 +17,16 @@ from gpu_platform_agent.nri_s1_install_journal import (
 
 
 class S1PilotDeleteJournal:
-    """Bind the first reverse-order UID delete to one complete CREATE journal."""
+    """Bind one reverse-order UID delete to CREATE and predecessor evidence."""
 
-    def __init__(self, install):
+    def __init__(self, install, *, operation_index=0, predecessor=None):
         check(type(install.pilot_target) is dict, "S1PilotDeleteTargetRequired")
+        check(
+            type(operation_index) is int
+            and operation_index in {0, 1}
+            and ((operation_index == 0) == (predecessor is None)),
+            "S1PilotDeleteSequenceInvalid",
+        )
         progress = install.create_progress()
         check(
             len(progress["created"]) == 8 and not progress["unknown_request_outcome"],
@@ -30,26 +36,53 @@ class S1PilotDeleteJournal:
         operations = review["proposed_uid_precondition_deletes"]
         check(
             len(operations) == 8
-            and operations[0]["kind"] == "Job"
-            and operations[0]["method"] == "DELETE"
-            and operations[0]["requires_previous_absence_verification"] is False
-            and operations[0]["requires_child_inventory_before_namespace_cleanup"] is False
+            and [operations[index]["kind"] for index in range(2)] == ["Job", "DaemonSet"]
             and all(operation["kind"] != "Namespace" for operation in operations),
             "S1PilotDeleteReviewIncomplete",
         )
+        predecessor_head = ZERO
+        if predecessor is not None:
+            check(
+                predecessor.install is install
+                and predecessor.operation_index == operation_index - 1,
+                "S1PilotDeleteSequenceInvalid",
+            )
+            prior = predecessor.snapshot()
+            check(
+                prior["reply_durable"] is True
+                and prior["child_cleanup_verified"] is True
+                and prior["unknown_delete_outcome"] is False,
+                "S1PilotDeletePredecessorIncomplete",
+            )
+            predecessor_head = prior["event_head"]
         snapshot = install.snapshot()
         self.install = install
-        self.operation = copy.deepcopy(operations[0])
+        self.predecessor = predecessor
+        self.operation_index = operation_index
+        self.prior_operations = copy.deepcopy(operations[:operation_index])
+        self.operation = copy.deepcopy(operations[operation_index])
+        check(
+            self.operation["method"] == "DELETE"
+            and self.operation["requires_previous_absence_verification"] is (operation_index > 0)
+            and self.operation["requires_child_inventory_before_namespace_cleanup"] is False,
+            "S1PilotDeleteReviewIncomplete",
+        )
         self.header = {
             "attempt_id": snapshot["attempt_id"],
             "manifest_digest": snapshot["manifest_digest"],
             "pilot_target_digest": review["pilot_target_digest"],
             "create_event_head": snapshot["event_head"],
+            "operation_index": operation_index,
+            "predecessor_event_head": predecessor_head,
             "operation_digest": digest(self.operation),
         }
         directory = Path(install.directory)
         _private_directory(directory)
-        path = directory / "s1-pilot-delete.sqlite"
+        path = directory / (
+            "s1-pilot-delete.sqlite"
+            if operation_index == 0
+            else f"s1-pilot-delete-{operation_index + 1}.sqlite"
+        )
         try:
             fd = os.open(
                 path,
@@ -105,8 +138,15 @@ class S1PilotDeleteJournal:
 
     def _assert_install_current(self):
         snapshot = self.install.snapshot()
+        predecessor_current = (
+            self.predecessor is None
+            and self.header["predecessor_event_head"] == ZERO
+            or self.predecessor is not None
+            and self.predecessor.snapshot()["event_head"] == self.header["predecessor_event_head"]
+        )
         check(
             digest(self.operation) == self.header["operation_digest"]
+            and predecessor_current
             and snapshot["attempt_id"] == self.header["attempt_id"]
             and snapshot["manifest_digest"] == self.header["manifest_digest"]
             and snapshot["event_head"] == self.header["create_event_head"]
@@ -125,6 +165,7 @@ class S1PilotDeleteJournal:
         previous = ZERO
         intent = False
         reply = None
+        cleanup = None
         rows = self.c.execute(
             "SELECT seq,body,previous_hash,event_hash FROM events ORDER BY seq"
         ).fetchall()
@@ -147,18 +188,59 @@ class S1PilotDeleteJournal:
                     "S1PilotDeleteJournalCorrupt",
                 )
                 intent = True
-            else:
+            elif event.get("phase") == "Reply":
                 check(
-                    event.get("phase") == "Reply"
-                    and set(event) == {"phase", "operation_digest", "status", "body"}
+                    set(event) == {"phase", "operation_digest", "status", "body"}
                     and intent
                     and reply is None,
                     "S1PilotDeleteJournalCorrupt",
                 )
                 self._validate_reply(event["status"], event["body"])
                 reply = {"status": event["status"], "body": event["body"]}
+            else:
+                check(
+                    event.get("phase") == "ChildCleanup"
+                    and set(event) == {"phase", "operation_digest", "evidence"}
+                    and self.operation_index == 0
+                    and self.operation["kind"] == "Job"
+                    and reply is not None
+                    and cleanup is None,
+                    "S1PilotDeleteJournalCorrupt",
+                )
+                self._validate_cleanup(event["evidence"])
+                cleanup = event["evidence"]
             previous = head
-        return intent, reply, previous
+        return intent, reply, cleanup, previous
+
+    def _validate_cleanup(self, evidence):
+        check(
+            self.operation_index == 0
+            and self.operation["kind"] == "Job"
+            and type(evidence) is dict
+            and set(evidence)
+            == {
+                "job_uid",
+                "job_name_absent",
+                "pod_list_resource_version",
+                "pod_list_pages",
+                "inspected_pods",
+                "owned_pod_uids",
+                "identity_digest",
+            }
+            and evidence["job_uid"] == self.operation["body"]["preconditions"]["uid"]
+            and evidence["job_name_absent"] is True
+            and type(evidence["pod_list_resource_version"]) is str
+            and 0 < len(evidence["pod_list_resource_version"]) <= 256
+            and type(evidence["pod_list_pages"]) is int
+            and 1 <= evidence["pod_list_pages"] <= 10
+            and type(evidence["inspected_pods"]) is int
+            and 0 <= evidence["inspected_pods"] <= 1000
+            and evidence["owned_pod_uids"] == []
+            and type(evidence["identity_digest"]) is str
+            and len(evidence["identity_digest"]) == 64
+            and all(character in "0123456789abcdef" for character in evidence["identity_digest"]),
+            "S1PilotDeleteCleanupEvidenceInvalid",
+        )
 
     @staticmethod
     def _validate_reply(status, body):
@@ -193,7 +275,7 @@ class S1PilotDeleteJournal:
         """Persist the exact UID-precondition request before any DELETE; never retry."""
         self.c.execute("BEGIN IMMEDIATE")
         try:
-            intent, reply, head = self._validate()
+            intent, reply, _cleanup, head = self._validate()
             if intent:
                 result = "AlreadyRecorded" if reply is not None else "UnknownRequestOutcome"
             else:
@@ -216,7 +298,7 @@ class S1PilotDeleteJournal:
         self._validate_reply(status, body)
         self.c.execute("BEGIN IMMEDIATE")
         try:
-            intent, reply, head = self._validate()
+            intent, reply, _cleanup, head = self._validate()
             check(intent, "S1PilotDeleteIntentRequired")
             if reply is not None:
                 check(reply == {"status": status, "body": body}, "S1PilotDeleteReplyConflict")
@@ -238,14 +320,46 @@ class S1PilotDeleteJournal:
             self.c.rollback()
             raise
 
+    def record_child_cleanup(self, evidence):
+        """Retain a bounded Job child snapshot; never infer host or GPU cleanup."""
+        check(
+            self.operation_index == 0 and self.operation["kind"] == "Job",
+            "S1PilotDeleteCleanupEvidenceInvalid",
+        )
+        self._validate_cleanup(evidence)
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            intent, reply, cleanup, head = self._validate()
+            check(intent and reply is not None, "S1PilotDeleteReplyRequired")
+            if cleanup is not None:
+                check(cleanup == evidence, "S1PilotDeleteCleanupEvidenceConflict")
+                result = "AlreadyRecorded"
+            else:
+                self._append(
+                    {
+                        "phase": "ChildCleanup",
+                        "operation_digest": self.header["operation_digest"],
+                        "evidence": evidence,
+                    },
+                    head,
+                )
+                result = "CleanupEvidenceDurable"
+            self.c.commit()
+            return result
+        except BaseException:
+            self.c.rollback()
+            raise
+
     def snapshot(self):
-        intent, reply, head = self._validate()
+        intent, reply, cleanup, head = self._validate()
         return {
+            "operation_index": self.operation_index,
             "operation_digest": self.header["operation_digest"],
             "event_head": head,
             "intent_durable": intent,
             "reply_durable": reply is not None,
             "unknown_delete_outcome": intent and reply is None,
+            "child_cleanup_verified": cleanup is not None,
             "delete_authorized": False,
             "cleanup_complete": False,
             "gpu_released": False,

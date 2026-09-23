@@ -1,0 +1,79 @@
+{
+  "revision": "v0.171-nri-s1-pilot-job-child-and-second-delete",
+  "date": "2026-09-23",
+  "base_commit": "99d24e8",
+  "scope": "Durable bounded Job child Pod inventory and currentness-gated second DaemonSet UID delete on injected local API",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_job_cleanup.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_delete_journal.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_delete.py"
+  ],
+  "tests": {
+    "related_nine_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_pilot_create.py",
+      "tests/test_nri_s1_pilot_delete.py",
+      "tests/test_nri_s1_pilot_job_cleanup.py",
+      "tests/test_probe_nri_s1_pilot_target.py"
+    ],
+    "related_passed": 206,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4535,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "child_inventory": {
+    "namespace": "pinned trial namespace",
+    "page_limit": 100,
+    "maximum_pages": 10,
+    "maximum_pods": 1000,
+    "resource_version_consistency_checked": true,
+    "duplicate_name_and_uid_rejected": true,
+    "job_uid_or_name_owner_match_rejected": true,
+    "identity_and_object_uid_snapshot_before_and_after": true,
+    "durable_evidence_rechecked_before_second_delete": true,
+    "host_nri_cleanup_verified": false,
+    "gpu_released": false
+  },
+  "delete_sequence": {
+    "durable_operations_supported": 2,
+    "first": "Job",
+    "second": "DaemonSet",
+    "second_requires_first_reply_and_child_evidence": true,
+    "second_unknown_outcome_retried": false,
+    "remaining_operations_implemented": false,
+    "actual_kubernetes_delete_issued": false,
+    "cleanup_complete": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2618 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "h200_live_list_or_delete": false,
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Implement DaemonSet-owned Pod and host socket/outbox/journal cleanup evidence, gate remaining UID rollback steps, then establish exact isolated pilot transport/approval for live S1 and source-to-central accounting acceptance"
+}

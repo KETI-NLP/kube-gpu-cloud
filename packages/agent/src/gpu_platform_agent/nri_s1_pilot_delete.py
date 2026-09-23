@@ -8,8 +8,8 @@ from gpu_platform_agent.nri_s1_pilot_create import _current_authority
 from gpu_platform_agent.nri_s1_preflight import _object_path, inspect_pilot_cluster
 
 
-def delete_first_pilot_object(api, delete_journal, *, expected_subject):
-    """Issue one first reverse-order DELETE only after durable UID-bound intent.
+def delete_next_pilot_object(api, delete_journal, *, expected_subject):
+    """Issue one reverse-order DELETE only after durable UID-bound prerequisites.
 
     An accepted reply and name 404 are neither host cleanup nor GPU return.
     The injected port's scope claim is not independent approval evidence.
@@ -33,15 +33,25 @@ def delete_first_pilot_object(api, delete_journal, *, expected_subject):
         "S1PilotDeleteCreateResponsesIncomplete",
     )
     check(not delete_journal.snapshot()["intent_durable"], "S1PilotDeleteAlreadyAttempted")
+    if delete_journal.operation_index == 1:
+        from gpu_platform_agent.nri_s1_pilot_job_cleanup import inspect_job_child_cleanup
+
+        current_cleanup = inspect_job_child_cleanup(api, delete_journal.predecessor)
+        check(
+            current_cleanup["child_cleanup_verified"] is True,
+            "S1PilotDeletePredecessorNotCurrent",
+        )
     operation = delete_journal.operation
     expected = {
         (item["kind"], item["namespace"], item["name"]): item["uid"] for item in progress["created"]
     }
+    for prior in delete_journal.prior_operations:
+        expected.pop((prior["kind"], prior["namespace"], prior["name"]))
     key = (operation["kind"], operation["namespace"], operation["name"])
     check(
         key in expected
         and operation["body"]["preconditions"]["uid"] == expected[key]
-        and operation["kind"] == "Job",
+        and operation["kind"] in {"Job", "DaemonSet"},
         "S1PilotDeleteOperationChanged",
     )
     row = install.rows[key]
@@ -123,3 +133,12 @@ def delete_first_pilot_object(api, delete_journal, *, expected_subject):
         "gpu_released": False,
         "unknown_reservation_or_credit_released": False,
     }
+
+
+def delete_first_pilot_object(api, delete_journal, *, expected_subject):
+    """Compatibility wrapper restricted to the first reverse-order Job DELETE."""
+    check(
+        delete_journal.operation_index == 0 and delete_journal.operation["kind"] == "Job",
+        "S1PilotDeleteSequenceInvalid",
+    )
+    return delete_next_pilot_object(api, delete_journal, expected_subject=expected_subject)

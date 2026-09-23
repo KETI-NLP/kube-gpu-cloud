@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.171: [S1 pilot Job 자식 현재성·두 번째 DELETE](../../design/nri-s1-pilot-job-child-and-second-delete.md)는
+삭제 Job UID/이름을 owner로 둔 Pod가 bounded 일관 snapshot에 없고 전후
+신원·나머지 UID가 같을 때만 증거를 불변 보존한다. 두 번째 DaemonSet
+DELETE 직전에도 다시 조회하며 late Pod·목록 drift·유실·409·교체를 중단한다.
+관련 206/206 통과, 전체 4,535건 수집만 했다. live cluster/host/DB/GPU/
+회계 변경0이며 API child 0은 host NRI·물리 GPU 반환 증거가 아니다. 다음은
+DaemonSet 소유 Pod와 host socket/outbox/journal의 독립 정리 증거, 세 번째
+이후 UID rollback, 정확한 격리 대상·자격·registry/managed DB·host 영향/
+복구 확정 후 S1 canary→독립 source→기존 중앙 usage/release·원장·Credit
+수용이다. S1 `NotReadyForApproval`, P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.170: [S1 pilot 첫 UID 조건부 DELETE 로컬 포트](../../design/nri-s1-pilot-first-uid-delete-port.md)는
 완전한 8객체 CREATE 원문·첫 Job UID를 사설 불변 삭제 intent에 묶고,
 현재 신원·주체/DELETE 권한을 대조한 뒤 합성 API에 한 번만 요청한다.
