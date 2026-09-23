@@ -18,6 +18,7 @@ from gpu_platform.entrypoints.deployment import (
     service_bundle_files,
     verify_service_bundle,
 )
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 
 STORE_CONTRACT = "gpu-platform-install-root/v1"
 EVENT_CONTRACT = "gpu-platform-install-event/v1"
@@ -112,8 +113,8 @@ def _sha(value):
 def _bundle_document(directory, digest):
     verify_service_bundle(directory, digest)
     value = _json(_bundle_bytes(Path(directory) / "bundle.json"))
-    if value.get("schema_version") != 57 or value.get("deployment_id") is None:
-        raise ValueError("schema057 deployment bundle required")
+    if value.get("schema_version") != SCHEMA_VERSION or value.get("deployment_id") is None:
+        raise ValueError("current-schema deployment bundle required")
     return value
 
 
@@ -123,7 +124,7 @@ def _marker(root):
         not isinstance(value, dict)
         or set(value) != {"contract", "deployment_id", "schema_version"}
         or value["contract"] != STORE_CONTRACT
-        or value["schema_version"] != 57
+        or value["schema_version"] != SCHEMA_VERSION
         or str(UUID(value["deployment_id"])) != value["deployment_id"]
     ):
         raise ValueError("invalid install-root marker")

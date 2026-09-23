@@ -1,5 +1,10 @@
 # v0.106 schema053→057 복원 upgrade drill 계약
 
+> 현재 v0.181 제품 코드는 schema053→058로 확장됐다. schema058의
+> `observation_source_registration_times`와 `serving_usage_candidate_provenance`는
+> historical upgrade에서 빈 표여야 하며 과거 source 등록 시각을 backfill하지 않는다.
+> 아래 schema057 표기는 v0.106 당시 계약 이력이다.
+
 2026-09-21. [populated DB 복원·회계 재대조](restore-database-audit.md)의 historical migration 후속이며,
 [검증 기록](../evidence/restore-database-upgrade-2026-09-21.json), [현재 상태](status.md),
 [남은 티켓](../handoff/sol-development/04-remaining-work.md)을 함께 본다. 제품 인계 기준 schema053을 새 `/tmp`

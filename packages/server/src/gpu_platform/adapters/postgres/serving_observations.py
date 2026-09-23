@@ -1,5 +1,6 @@
 """Immutable user-serving links to retained observation batches; no accounting writes."""
 
+from datetime import UTC
 from uuid import uuid4
 
 from gpu_platform_evidence import digest
@@ -248,6 +249,76 @@ class ServingObservations:
             "wire_preserved": False,
             "accounting_eligible": False,
             "release_verified": False,
+        }
+
+    def usage_candidate_inputs(self, group, publisher, allocations, body):
+        """Build candidate inputs only from locked current central source rows.
+
+        ``allocations`` is supplied by the separately configured allocation-source
+        port.  This repository never derives allocation authority from NRI data.
+        """
+        rows = self.c.execute(
+            """SELECT l.* FROM control.serving_observation_links l
+            LEFT JOIN control.serving_observation_link_revocations r ON r.link_id=l.id
+            WHERE l.group_id=%s AND r.link_id IS NULL ORDER BY l.rank FOR SHARE OF l""",
+            (group["id"],),
+        ).fetchall()
+        links = []
+        runtime_sources = []
+        for row in rows:
+            source = self.c.execute(
+                "SELECT * FROM control.observation_sources WHERE id=%s FOR SHARE",
+                (row["source_id"],),
+            ).fetchone()
+            view = self.view(row)
+            links.append(view)
+            registered = source["body"]["registration"] if source else {}
+            registered_at_row = (
+                self.c.execute(
+                    "SELECT registered_at FROM control.observation_source_registration_times "
+                    "WHERE source_id=%s AND epoch=%s FOR SHARE",
+                    (source["id"], source["epoch"]),
+                ).fetchone()
+                if source
+                else None
+            )
+            registered_at = registered_at_row["registered_at"] if registered_at_row else None
+            runtime_sources.append(
+                {
+                    "rank": row["rank"],
+                    "source": {
+                        "source_id": str(source["id"]) if source else None,
+                        "epoch": str(source["epoch"]) if source else None,
+                        "revision": source["revision"] if source else None,
+                        "profile": registered.get("profile"),
+                        "principal": registered.get("principal"),
+                        "public_key": registered.get("public_key"),
+                        "authority_binding": registered.get("authority_binding"),
+                        "capabilities": registered.get("capabilities"),
+                        "current": view["current_state"] == "RecentReceipt",
+                        "revoked": source["revoked"] if source else True,
+                        "scope": registered.get("scope"),
+                        "created_at": registered_at.astimezone(UTC).isoformat()
+                        if registered_at
+                        else None,
+                    },
+                }
+            )
+        return links, {
+            "contract": "user-serving-o3-usage-candidate-v1",
+            "runtime_sources": runtime_sources,
+            "allocations": allocations,
+            "publisher": {
+                "source_id": str(publisher["id"]),
+                "revision": publisher["revision"],
+                "contract": publisher["contract"],
+                "kind": publisher["kind"],
+                "principal": str(publisher["owner_id"]),
+                "public_key": publisher["public_key"],
+                "current": not publisher["disabled"],
+                "created_at": publisher["created_at"].astimezone(UTC).isoformat(),
+            },
+            "metering_body": body,
         }
 
     def assessment(self, group):

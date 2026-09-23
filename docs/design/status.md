@@ -1,3 +1,28 @@
+# v0.181 현재 상태 — P1-O3 current-source adapter·provenance CAS
+
+2026-09-23 KST, 기반 `4f71596`, branch main, schema058.
+[adapter·CAS 계약](serving-o3-usage-candidate-adapter.md) →
+[검증 JSON](../evidence/serving-o3-usage-candidate-adapter-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+서버 주입형 allocation snapshot port와 중앙 runtime link/source·기존 usage meter source
+조립을 추가했다. 적격 candidate provenance는 schema058 append-only hash-chain/CAS에
+고정되고 기존 report·accounting·Credit Unknown·감사와 한 UoW에서만 커밋된다. 과거
+source 등록 시각은 backfill하지 않으며 audit 실패·철회·경쟁·재시작은 fail-closed다.
+
+집중 **5/5**, schema upgrade/deployment **30/30**, 관련 8파일 **160/160 통과**(경고2),
+전체 **4,661건은 수집만** 했다. 새 `/tmp` PostgreSQL만 사용했고 보존35DB와 실제
+cluster/host/managed DB/GPU/중앙 회계 변경은 0이다. 기본 live allocation provider는
+없고 시험 profile은 합성 권한뿐이다. 다음은 서명된 allocation authority의 내구 raw/
+head/ACK/replay provider와 fence/deadline/physical-release candidate를 기존 settlement
+challenge/attest/decide에 연결하는 것이다. P1-O3 release/live authority·P1-V1/V2·P2·
+P3는 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.180 현재 상태 — P1-O3 exact usage candidate validator
 
 2026-09-23 KST, 기반 `52a6ef8`, branch main, schema057.

@@ -6,7 +6,7 @@ from psycopg.types.json import Jsonb
 
 from gpu_platform.application.credits import public
 from gpu_platform.domain.models import Problem
-from gpu_platform.domain.serving_metering import context, require
+from gpu_platform.domain.serving_metering import ZERO, context, require
 
 
 class ServingMetering:
@@ -39,13 +39,93 @@ class ServingMetering:
         )
         return self.source(group["id"], values["id"])
 
-    def source(self, group_id, source_id):
+    def source(self, group_id, source_id, lock=False):
         row = self.c.execute(
-            "SELECT * FROM control.serving_meter_sources WHERE group_id=%s AND id=%s",
+            "SELECT * FROM control.serving_meter_sources WHERE group_id=%s AND id=%s"
+            + (" FOR UPDATE" if lock else ""),
             (group_id, source_id),
         ).fetchone()
         if row is None:
             raise Problem("NotFound", 404, "추론 증거 관측자가 없습니다.")
+        return row
+
+    @staticmethod
+    def _verified_candidate(row):
+        if row is None:
+            return None
+        snapshot = row["snapshot"]
+        projection = snapshot.get("usage_projection") if type(snapshot) is dict else None
+        require(
+            type(projection) is dict
+            and digest(projection.get("body")) == row["body_hash"]
+            and digest(snapshot.get("provenance")) == row["provenance_digest"]
+            and digest(
+                {
+                    "previous_candidate_digest": row["previous_candidate_digest"],
+                    "snapshot": snapshot,
+                }
+            )
+            == row["candidate_digest"],
+            "ServingUsageCandidateHistoryChanged",
+        )
+        return row
+
+    def candidate_head(self, group_id):
+        row = self.c.execute(
+            "SELECT * FROM control.serving_usage_candidate_provenance "
+            "WHERE group_id=%s ORDER BY sequence DESC LIMIT 1",
+            (group_id,),
+        ).fetchone()
+        row = self._verified_candidate(row)
+        return row["candidate_digest"] if row else ZERO
+
+    def candidate(self, group_id, sequence):
+        row = self.c.execute(
+            "SELECT * FROM control.serving_usage_candidate_provenance "
+            "WHERE group_id=%s AND sequence=%s",
+            (group_id, sequence),
+        ).fetchone()
+        return self._verified_candidate(row)
+
+    def pin_candidate(self, group, source, assessment, expected_head):
+        require(
+            assessment.get("state") == "EligibleForMeteringValidation"
+            and assessment.get("accounting_eligible") is False
+            and assessment.get("release_verified") is False,
+            "ServingUsageCandidateIneligible",
+        )
+        projection = assessment["usage_projection"]
+        body = projection["body"]
+        require(
+            self.candidate_head(group["id"]) == expected_head, "ServingUsageCandidateCASChanged"
+        )
+        candidate_digest = digest(
+            {"previous_candidate_digest": expected_head, "snapshot": assessment}
+        )
+        self.c.execute(
+            """INSERT INTO control.serving_usage_candidate_provenance
+            (group_id,sequence,source_id,source_revision,body_hash,provenance_digest,
+             previous_candidate_digest,candidate_digest,snapshot)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT(group_id,sequence) DO NOTHING""",
+            (
+                group["id"],
+                body["sequence"],
+                source["id"],
+                source["revision"],
+                projection["body_hash"],
+                projection["provenance_digest"],
+                expected_head,
+                candidate_digest,
+                Jsonb(assessment),
+            ),
+        )
+        row = self.candidate(group["id"], body["sequence"])
+        require(
+            row is not None
+            and row["candidate_digest"] == candidate_digest
+            and row["body_hash"] == projection["body_hash"],
+            "ServingUsageCandidateConflict",
+        )
         return row
 
     def revoke(self, row):

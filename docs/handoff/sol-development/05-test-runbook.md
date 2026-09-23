@@ -561,6 +561,26 @@ PYTHONPATH=. .venv/bin/pytest -q \
 서명·sequence·reservation/UoW 검증을 다시 통과해야 하며 candidate만으로 SQL을
 쓰거나 Credit/hold를 바꾸지 않는다. release projection은 이 단계에서 계속 null이다.
 
+v0.181 중앙 current-source adapter와 schema058 provenance CAS의 직접 시험은
+`tests/test_serving_usage_candidate_adapter.py`다. fresh/upgrade schema와 기존 회계까지
+함께 확인하는 최종 관련 묶음은 다음과 같다. 모두 새 `/tmp` PostgreSQL만 사용한다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_serving_usage_candidate_adapter.py \
+  tests/test_serving_observation_bridge_usage.py \
+  tests/test_observation_ingest.py \
+  tests/test_user_serving_observations.py \
+  tests/test_serving_metering.py \
+  tests/test_user_serving_metering.py \
+  tests/test_restore_database_upgrade.py \
+  tests/test_pilot_deployment.py
+```
+
+기준 결과는 160/160 통과다. `fixture-authority-v2` provider는 서버 주입 경계·CAS·원자
+rollback을 시험할 뿐 live allocation 권한이 아니다. schema053→058 시험은 기존 행·
+원장·Credit을 보존하고 새 registration time/candidate 표가 비어 있음을 확인해야 한다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

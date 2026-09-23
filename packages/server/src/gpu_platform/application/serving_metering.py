@@ -20,6 +20,10 @@ from gpu_platform.domain.serving_metering import (
 
 
 class ServingMeteringService(CreditService):
+    def __init__(self, uow, usage_candidates=None):
+        super().__init__(uow)
+        self.usage_candidates = usage_candidates
+
     @staticmethod
     def active(u, actor, source):
         owner = u.identity.principal(actor, source["owner_id"])
@@ -88,7 +92,7 @@ class ServingMeteringService(CreditService):
                     raise Problem(
                         "ServingEvidenceInvalid", 422, "관측자 식별자가 필요합니다."
                     ) from None
-                source = u.serving_metering.source(group["id"], source_id)
+                source = u.serving_metering.source(group["id"], source_id, lock=True)
                 require(
                     actor.policy_admin or actor.id == source["owner_id"], "ServingObserverRequired"
                 )
@@ -120,7 +124,7 @@ class ServingMeteringService(CreditService):
                 )
                 result = u.serving_metering.register(actor, group, values)
             elif action == "revoke":
-                source = u.serving_metering.source(group["id"], target)
+                source = u.serving_metering.source(group["id"], target, lock=True)
                 require(
                     source["revision"] == revision and not source["disabled"], "RevisionMismatch"
                 )
@@ -213,6 +217,20 @@ class ServingMeteringService(CreditService):
             "ServingMeteringClosed",
         )
         previous = u.serving_metering.latest(group["id"])
+        candidate = None
+        if self.usage_candidates is not None:
+            expected_head = u.serving_metering.candidate_head(group["id"])
+            assessment = self.usage_candidates.assess(
+                u, group, deployment, source, body, previous, now
+            )
+            if assessment["state"] != "EligibleForMeteringValidation":
+                raise Problem(
+                    "ServingUsageCandidateIneligible",
+                    409,
+                    "사용 후보 증거가 부적격입니다.",
+                    details={"reason_codes": assessment.get("reason_codes", ["Unknown"])},
+                )
+            candidate = u.serving_metering.pin_candidate(group, source, assessment, expected_head)
         allocations, observed = usage(
             body,
             group,
@@ -238,11 +256,10 @@ class ServingMeteringService(CreditService):
         u.accounting.record(w, proof, reservation)
         u.credit_execution.sync(w, unknown=True)
         row = u.serving_metering.append(group, source, body, values["signature"])
-        u.serving_groups.event(
-            group["id"],
-            "UsageEvidenceAccepted",
-            {"sequence": row["sequence"], "body_hash": row["body_hash"]},
-        )
+        event = {"sequence": row["sequence"], "body_hash": row["body_hash"]}
+        if candidate:
+            event["candidate_digest"] = candidate["candidate_digest"]
+        u.serving_groups.event(group["id"], "UsageEvidenceAccepted", event)
         return self.receipt(row)
 
     @staticmethod

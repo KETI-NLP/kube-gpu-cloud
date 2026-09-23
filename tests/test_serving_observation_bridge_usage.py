@@ -55,7 +55,6 @@ def fixture():
     profiles = {
         "runtime_events": frozenset({"nri-observation-v2"}),
         "allocation_authority": frozenset({"test-live-allocation-v1"}),
-        "accounting_publish": frozenset({"test-live-publisher-v1"}),
     }
     links = []
     runtime_sources = []
@@ -157,15 +156,16 @@ def fixture():
             }
         )
         graph.add(pod_uid)
-    publisher = source(
-        "accounting_publish",
-        "test-live-publisher-v1",
-        cluster_uid,
-        None,
-        None,
-        "f",
-        earliest,
-    )
+    publisher = {
+        "source_id": uid(),
+        "revision": 1,
+        "contract": "serving-node-journal-v1",
+        "kind": "usage",
+        "principal": "independent-accounting-publisher",
+        "public_key": "f" * 64,
+        "current": True,
+        "created_at": earliest.isoformat(),
+    }
     body = {
         "schema_version": 1,
         "kind": "serving-usage",
@@ -286,7 +286,7 @@ def test_mismatch_never_produces_a_report_or_handoff(fault, reason):
     elif fault == "independence":
         bundle["publisher"]["principal"] = bundle["allocations"][0]["source"]["principal"]
     else:
-        bundle["publisher"]["authority_binding"] = "e" * 64
+        bundle["allocations"][1]["source"]["authority_binding"] = "e" * 64
     result = usage_candidate_assessment(group, links, bundle, **kwargs)
     assert result["state"] == "Ineligible"
     assert reason in result["reason_codes"]
@@ -316,7 +316,6 @@ def test_profile_policy_is_injected_and_cannot_be_empty_or_mutable():
     kwargs["accepted_profiles"] = {
         "runtime_events": {"nri-observation-v2"},
         "allocation_authority": frozenset({"test-live-allocation-v1"}),
-        "accounting_publish": frozenset({"test-live-publisher-v1"}),
     }
     result = usage_candidate_assessment(group, links, bundle, **kwargs)
     assert result["reason_codes"] == ["AcceptedProfilePolicyInvalid"]

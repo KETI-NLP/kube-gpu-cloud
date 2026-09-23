@@ -32,6 +32,16 @@ SOURCE_KEYS = {
     "scope",
     "created_at",
 }
+PUBLISHER_KEYS = {
+    "source_id",
+    "revision",
+    "contract",
+    "kind",
+    "principal",
+    "public_key",
+    "current",
+    "created_at",
+}
 RAW_KEYS = {
     "source_id",
     "source_epoch",
@@ -148,6 +158,32 @@ def _raw_reasons(raw, rank, source):
     return []
 
 
+def _publisher_reasons(source):
+    reasons = []
+    if type(source) is not dict or set(source) != PUBLISHER_KEYS:
+        return ["PublisherShapeInvalid"]
+    if not _uuid(source["source_id"]):
+        reasons.append("PublisherIdentityInvalid")
+    if type(source["revision"]) is not int or source["revision"] <= 0:
+        reasons.append("PublisherRevisionInvalid")
+    if source["contract"] != "serving-node-journal-v1" or source["kind"] != "usage":
+        reasons.append("PublisherContractInvalid")
+    if (
+        type(source["principal"]) is not str
+        or not source["principal"]
+        or len(source["principal"]) > 256
+        or not _sha(source["public_key"])
+    ):
+        reasons.append("PublisherPrincipalInvalid")
+    if source["current"] is not True:
+        reasons.append("PublisherNotCurrent")
+    try:
+        timestamp(source["created_at"])
+    except Problem:
+        reasons.append("PublisherTimeInvalid")
+    return reasons
+
+
 def _ineligible(group, reasons, provenance=()):
     return {
         "contract": "user-serving-observation-bridge-v2",
@@ -245,8 +281,7 @@ def usage_candidate_assessment(
         return _ineligible(group, ["CandidateShapeInvalid"])
     if (
         type(accepted_profiles) is not dict
-        or set(accepted_profiles)
-        != {"runtime_events", "allocation_authority", "accounting_publish"}
+        or set(accepted_profiles) != {"runtime_events", "allocation_authority"}
         or any(type(value) is not frozenset or not value for value in accepted_profiles.values())
     ):
         return _ineligible(group, ["AcceptedProfilePolicyInvalid"])
@@ -495,15 +530,7 @@ def usage_candidate_assessment(
         )
 
     publisher_value = bundle["publisher"]
-    reasons.extend(
-        _source_reasons(
-            publisher_value,
-            "accounting_publish",
-            accepted_profiles,
-            cluster_uid=cluster_uid,
-            node_uid=None,
-        )
-    )
+    reasons.extend(_publisher_reasons(publisher_value))
     publisher = publisher_value if type(publisher_value) is dict else {}
     if type(body) is dict and (
         body.get("source_id") != publisher.get("source_id")
@@ -525,7 +552,6 @@ def usage_candidate_assessment(
         for source in [
             *runtime_sources.values(),
             *(row["source"] for row in allocations.values()),
-            publisher,
         ]
         if type(source) is dict and type(source.get("authority_binding")) is str
     }

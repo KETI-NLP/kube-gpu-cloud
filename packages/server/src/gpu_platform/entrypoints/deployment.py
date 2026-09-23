@@ -263,7 +263,7 @@ def service_bundle(config: Path, bin_dir: Path, output: Path, service_user: str)
             ],
             "check": [executables["server"][0], "check", "--config", str(config)],
             "start_order": list(SERVICE_COMMANDS),
-            "rollback": "stop processes; use a reviewed schema057-compatible bundle; never downgrade schema",
+            "rollback": "stop processes; use a reviewed schema058-compatible bundle; never downgrade schema",
             "uninstall": "remove only verified unit bundle; preserve DB, archive, ledger, holds and user storage",
         },
         "logging": {

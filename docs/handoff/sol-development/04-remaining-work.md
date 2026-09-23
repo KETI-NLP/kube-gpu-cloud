@@ -1,8 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema058·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
+
+2026-09-23 v0.181: [P1-O3 current-source adapter·provenance CAS](../../design/serving-o3-usage-candidate-adapter.md)는
+서버에만 주입되는 allocation snapshot port와 잠근 중앙 runtime source/link·기존 usage
+meter source를 조립한다. 적격 candidate를 schema058 append-only hash-chain/CAS에 저장하고
+기존 report·회계·Credit Unknown·감사 UoW에서 원자 커밋한다. 과거 registration time은
+backfill하지 않는다. 집중 5/5, schema 30/30, 관련 **160/160 통과**(경고2), 전체
+4,661건은 수집만 했다. 시험 provider는 합성이며 live allocation 권한이 아니다. 다음은
+서명된 allocation authority raw/head/ACK/replay provider, 이어 fence/deadline/physical
+release candidate와 기존 settlement 연결이다. P1-O3 release/live authority·P1-V1/V2·
+P2·P3 미수용이다.
 
 2026-09-23 v0.180: [P1-O3 exact usage candidate validator](../../design/serving-o3-usage-candidate-validator.md)는
 현재 두 runtime source·두 allocation authority·한 publisher의 신원 분리와 exact
