@@ -5,6 +5,7 @@ from gpu_platform_evidence.observation import check
 
 from gpu_platform_agent.kubernetes_http import KubernetesError
 from gpu_platform_agent.nri_s1_pilot_create import _current_authority
+from gpu_platform_agent.nri_s1_pilot_delete_journal import DELETE_KINDS
 from gpu_platform_agent.nri_s1_preflight import _object_path, inspect_pilot_cluster
 
 
@@ -53,6 +54,16 @@ def delete_next_pilot_object(api, delete_journal, *, expected_subject, host=None
             and current_cleanup["host_cleanup_contract_verified"] is True,
             "S1PilotDeletePredecessorNotCurrent",
         )
+    elif delete_journal.operation_index >= 3:
+        from gpu_platform_agent.nri_s1_pilot_object_cleanup import inspect_object_absence
+
+        current_cleanup = inspect_object_absence(api, delete_journal.predecessor)
+        check(
+            current_cleanup["predecessor_absence_verified"] is True
+            and current_cleanup["cleanup_evidence_digest"]
+            == delete_journal.predecessor.snapshot()["cleanup_evidence_digest"],
+            "S1PilotDeletePredecessorNotCurrent",
+        )
     operation = delete_journal.operation
     expected = {
         (item["kind"], item["namespace"], item["name"]): item["uid"] for item in progress["created"]
@@ -63,8 +74,7 @@ def delete_next_pilot_object(api, delete_journal, *, expected_subject, host=None
     check(
         key in expected
         and operation["body"]["preconditions"]["uid"] == expected[key]
-        and operation["kind"]
-        == {0: "Job", 1: "DaemonSet", 2: "ClusterRoleBinding"}.get(delete_journal.operation_index),
+        and operation["kind"] == DELETE_KINDS[delete_journal.operation_index],
         "S1PilotDeleteOperationChanged",
     )
     row = install.rows[key]

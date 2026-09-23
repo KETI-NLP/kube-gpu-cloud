@@ -15,6 +15,17 @@ from gpu_platform_agent.nri_s1_install_journal import (
     _private_directory,
 )
 
+DELETE_KINDS = (
+    "Job",
+    "DaemonSet",
+    "ClusterRoleBinding",
+    "RoleBinding",
+    "ClusterRole",
+    "Role",
+    "ConfigMap",
+    "ServiceAccount",
+)
+
 
 class S1PilotDeleteJournal:
     """Bind one reverse-order UID delete to CREATE and predecessor evidence."""
@@ -23,7 +34,7 @@ class S1PilotDeleteJournal:
         check(type(install.pilot_target) is dict, "S1PilotDeleteTargetRequired")
         check(
             type(operation_index) is int
-            and operation_index in {0, 1, 2}
+            and 0 <= operation_index < len(DELETE_KINDS)
             and ((operation_index == 0) == (predecessor is None)),
             "S1PilotDeleteSequenceInvalid",
         )
@@ -36,8 +47,7 @@ class S1PilotDeleteJournal:
         operations = review["proposed_uid_precondition_deletes"]
         check(
             len(operations) == 8
-            and [operations[index]["kind"] for index in range(3)]
-            == ["Job", "DaemonSet", "ClusterRoleBinding"]
+            and tuple(operation["kind"] for operation in operations) == DELETE_KINDS
             and all(operation["kind"] != "Namespace" for operation in operations),
             "S1PilotDeleteReviewIncomplete",
         )
@@ -51,7 +61,7 @@ class S1PilotDeleteJournal:
             prior = predecessor.snapshot()
             check(
                 prior["reply_durable"] is True
-                and prior["child_cleanup_verified"] is True
+                and prior["cleanup_evidence_verified"] is True
                 and prior["unknown_delete_outcome"] is False,
                 "S1PilotDeletePredecessorIncomplete",
             )
@@ -199,11 +209,12 @@ class S1PilotDeleteJournal:
                 self._validate_reply(event["status"], event["body"])
                 reply = {"status": event["status"], "body": event["body"]}
             else:
+                phase = "ChildCleanup" if self.operation_index < 2 else "ObjectAbsence"
                 check(
-                    event.get("phase") == "ChildCleanup"
+                    event.get("phase") == phase
                     and set(event) == {"phase", "operation_digest", "evidence"}
-                    and self.operation_index in {0, 1}
-                    and self.operation["kind"] in {"Job", "DaemonSet"}
+                    and 0 <= self.operation_index < len(DELETE_KINDS)
+                    and self.operation["kind"] == DELETE_KINDS[self.operation_index]
                     and reply is not None
                     and cleanup is None,
                     "S1PilotDeleteJournalCorrupt",
@@ -214,6 +225,53 @@ class S1PilotDeleteJournal:
         return intent, reply, cleanup, previous
 
     def _validate_cleanup(self, evidence):
+        if self.operation_index >= 2:
+            remaining = {
+                (item["kind"], item["namespace"], item["name"]): item["uid"]
+                for item in self.install.create_progress()["created"]
+            }
+            for operation in [*self.prior_operations, self.operation]:
+                remaining.pop((operation["kind"], operation["namespace"], operation["name"]))
+            order = {kind: index for index, kind in enumerate(DELETE_KINDS)}
+            remaining_rows = [
+                {"kind": key[0], "namespace": key[1], "name": key[2], "uid": uid}
+                for key, uid in sorted(
+                    remaining.items(), key=lambda item: (order[item[0][0]], item[0][2])
+                )
+            ]
+            check(
+                type(evidence) is dict
+                and set(evidence)
+                == {
+                    "kind",
+                    "namespace",
+                    "name",
+                    "object_uid",
+                    "name_absent",
+                    "remaining_objects",
+                    "remaining_objects_digest",
+                    "identity_digest",
+                    "api_snapshot_only",
+                }
+                and evidence["kind"] == self.operation["kind"]
+                and evidence["namespace"] == self.operation["namespace"]
+                and evidence["name"] == self.operation["name"]
+                and evidence["object_uid"] == self.operation["body"]["preconditions"]["uid"]
+                and evidence["name_absent"] is True
+                and type(evidence["remaining_objects"]) is int
+                and evidence["remaining_objects"] == len(DELETE_KINDS) - self.operation_index - 1
+                and evidence["remaining_objects"] == len(remaining_rows)
+                and evidence["remaining_objects_digest"] == digest(remaining_rows)
+                and evidence["api_snapshot_only"] is True
+                and all(
+                    type(evidence[key]) is str
+                    and len(evidence[key]) == 64
+                    and all(character in "0123456789abcdef" for character in evidence[key])
+                    for key in ("remaining_objects_digest", "identity_digest")
+                ),
+                "S1PilotDeleteCleanupEvidenceInvalid",
+            )
+            return
         if self.operation_index == 1 and self.operation["kind"] == "DaemonSet":
             nullable_hash = evidence.get("retained_outbox_sha256")
             check(
@@ -380,6 +438,18 @@ class S1PilotDeleteJournal:
             self.operation_index in {0, 1} and self.operation["kind"] in {"Job", "DaemonSet"},
             "S1PilotDeleteCleanupEvidenceInvalid",
         )
+        return self._record_cleanup(evidence, "ChildCleanup")
+
+    def record_object_absence(self, evidence):
+        """Retain API name/UID absence; never infer host or physical cleanup."""
+        check(
+            2 <= self.operation_index < len(DELETE_KINDS)
+            and self.operation["kind"] == DELETE_KINDS[self.operation_index],
+            "S1PilotDeleteCleanupEvidenceInvalid",
+        )
+        return self._record_cleanup(evidence, "ObjectAbsence")
+
+    def _record_cleanup(self, evidence, phase):
         self._validate_cleanup(evidence)
         self.c.execute("BEGIN IMMEDIATE")
         try:
@@ -391,7 +461,7 @@ class S1PilotDeleteJournal:
             else:
                 self._append(
                     {
-                        "phase": "ChildCleanup",
+                        "phase": phase,
                         "operation_digest": self.header["operation_digest"],
                         "evidence": evidence,
                     },
@@ -414,11 +484,15 @@ class S1PilotDeleteJournal:
             "reply_durable": reply is not None,
             "unknown_delete_outcome": intent and reply is None,
             "child_cleanup_verified": cleanup is not None,
+            "cleanup_evidence_verified": cleanup is not None,
+            "predecessor_absence_verified": cleanup is not None and self.operation_index >= 2,
             "cleanup_evidence_digest": None if cleanup is None else digest(cleanup),
             "host_evidence_digest": (
                 cleanup.get("host_evidence_digest") if type(cleanup) is dict else None
             ),
             "delete_authorized": False,
             "cleanup_complete": False,
+            "rollback_chain_complete": self.operation_index == len(DELETE_KINDS) - 1
+            and cleanup is not None,
             "gpu_released": False,
         }

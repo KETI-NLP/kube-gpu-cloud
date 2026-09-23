@@ -4,6 +4,19 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema057·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.173: [S1 pilot 8객체 UID rollback chain](../../design/nri-s1-pilot-complete-uid-rollback-chain.md)은
+나머지 RoleBinding·ClusterRole·Role·ConfigMap·ServiceAccount 삭제를 각각
+별도 intent/reply/`ObjectAbsence` journal에 묶었다. CREATE UID에서 남은 집합
+digest를 저널이 직접 재계산하고 다음 intent 직전 현재 이름/UID·cluster/node/
+boot를 다시 대조한다. 응답 유실·409·late replacement·UID drift는 중단하며
+재시작 후 8 journal head chain을 검증한다. 합성 API rollback chain만 완결됐고
+Namespace 삭제, live cluster/host/DB/GPU/회계 변경은 0이다. 관련 363/363
+통과, 전체 4,554건 수집만 했다. API 객체 부재는 GPU 반환/fence·Unknown/
+Credit/slot 해제 근거가 아니다. 다음은 정확한 격리 대상·자격/registry/managed
+DB/host 범위 재확인, live S1 canary와 독립 source 원문·head/ACK/replay→기존
+중앙 usage/release·원장·Credit 수용이다. S1 `NotReadyForApproval`,
+P1-O3/V1/V2·P2·P3 미수용이다.
+
 2026-09-23 v0.172: [S1 pilot DaemonSet·host 보존 확인·세 번째 DELETE](../../design/nri-s1-pilot-daemonset-host-cleanup-and-third-delete.md)는
 system namespace의 DaemonSet 소유 Pod 부재와 동일 boot의 bounded CRI
 observer container 부재를 결합하고, runtime socket은 보존한다. source

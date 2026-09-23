@@ -1,3 +1,25 @@
+# v0.173 현재 상태 — S1 pilot 8객체 UID rollback chain 로컬 완결
+
+2026-09-23 KST, 기반 `291b3fd`, branch main, schema057.
+[전체 UID rollback chain 계약](nri-s1-pilot-complete-uid-rollback-chain.md) →
+[검증 JSON](../evidence/nri-s1-pilot-complete-uid-rollback-chain-2026-09-23.json) →
+[남은 티켓](../handoff/sol-development/04-remaining-work.md)을 따른다. 최종 commit은
+`git log -1`로 확인한다.
+
+RoleBinding·ClusterRole·Role·ConfigMap·ServiceAccount의 API-only absence를
+CREATE UID 집합·전후 신원에 묶어 불변 보존하고 다음 DELETE 직전 재검사하는
+경계를 추가했다. 합성 API에서 Job부터 ServiceAccount까지 8단계 UID rollback
+chain이 재시작 후에도 완결된다. Namespace는 삭제하지 않는다. 관련 13파일
+**363/363 통과**(경고2), 전체 **4,554건 수집만** 했다. 실제 cluster/host/DB/
+GPU/회계 변경0. `rollback_chain_complete`는 API fixture 범위이며 GPU 반환·
+fence·정산 `cleanup_complete`가 아니다. S1 `NotReadyForApproval`, P1-O3/V1/V2·
+P2·P3 미수용. 다음은 정확한 격리 대상/자격/registry/DB/host 범위를 재확인하고
+live S1 canary→독립 source 원문·head/ACK/replay→기존 중앙 정산 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.172 현재 상태 — S1 pilot DaemonSet·host 보존 확인·세 번째 DELETE 경계
 
 2026-09-23 KST, 기반 `9da579c`, branch main, schema057.

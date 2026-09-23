@@ -1,0 +1,84 @@
+{
+  "revision": "v0.173-nri-s1-pilot-complete-uid-rollback-chain",
+  "date": "2026-09-23",
+  "base_commit": "291b3fd",
+  "scope": "Durable current absence evidence gates all five remaining UID-precondition deletes and final API-only rollback completion on injected local ports",
+  "code": [
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_object_cleanup.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_delete_journal.py",
+    "packages/agent/src/gpu_platform_agent/nri_s1_pilot_delete.py"
+  ],
+  "tests": {
+    "related_thirteen_files": [
+      "tests/test_nri_s1_review.py",
+      "tests/test_nri_s1_preflight.py",
+      "tests/test_nri_s1_dryrun.py",
+      "tests/test_nri_s1_install_journal.py",
+      "tests/test_nri_s1_rollback.py",
+      "tests/test_nri_s1_pilot_create.py",
+      "tests/test_nri_s1_pilot_delete.py",
+      "tests/test_nri_s1_pilot_job_cleanup.py",
+      "tests/test_nri_s1_pilot_daemonset_cleanup.py",
+      "tests/test_nri_s1_pilot_remaining_rollback.py",
+      "tests/test_probe_nri_s1_pilot_target.py",
+      "tests/test_node_observer.py",
+      "tests/test_observation_outbox.py"
+    ],
+    "related_passed": 363,
+    "related_failed": 0,
+    "related_warnings": 2,
+    "whole_suite_collected": 4554,
+    "whole_suite_passed_this_revision": null,
+    "fixture_only": true
+  },
+  "delete_chain": {
+    "operations": [
+      "Job",
+      "DaemonSet",
+      "ClusterRoleBinding",
+      "RoleBinding",
+      "ClusterRole",
+      "Role",
+      "ConfigMap",
+      "ServiceAccount"
+    ],
+    "durable_operations_supported": 8,
+    "preprovisioned_namespaces_deleted": false,
+    "generic_absence_events": "ObjectAbsence",
+    "remaining_uid_digest_recomputed_by_journal": true,
+    "current_absence_rechecked_before_next_intent": true,
+    "unknown_delete_outcome_retried": false,
+    "restart_chain_verified": true,
+    "local_fixture_rollback_chain_complete": true,
+    "actual_kubernetes_delete_issued": false,
+    "cleanup_complete": false,
+    "gpu_released": false,
+    "central_accounting_authority": false
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2628 fences=balanced",
+    "json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "external": {
+    "h200_live_list_or_delete": false,
+    "dedicated_system_trial_namespaces_supplied": false,
+    "nonshared_node_supplied": false,
+    "node_get_permission_last_actual": "403 Forbidden in v0.162",
+    "persistent_kubernetes_resources_changed": 0,
+    "host_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "preserved_database_starts_or_migrations": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "s1": "NotReadyForApproval",
+    "p1_o3_v1_v2": false,
+    "p2": false,
+    "p3": false
+  },
+  "next": "Re-probe the exact isolated pilot transport and allowed host scope, then run the live S1 canary and accept source raw head ACK replay through the existing central accounting path"
+}
