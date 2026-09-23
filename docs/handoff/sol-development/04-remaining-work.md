@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-23 v0.185: [P1-O3 authority relay 수용 실행기](../../design/serving-o3-authority-relay-acceptance.md)는
+기존 outbox/private API만 사용해 exact allocation2+release6 source의 scope/custody, raw/head/ACK,
+central currentness와 keyless restart delivery0을 대조하고 private 불변 receipt를 남긴다. focused 10/10,
+관련 10파일 **77/77 통과**, 전체 4,703건은 수집만 했다. H200 read-only preflight는 API 접속 가능하나
+kubeconfig0664, 공유 namespace, Node/새 namespace/DaemonSet/SA/RBAC 권한 부재로
+`NotReadyForAuthorityAcceptance`다. live write/host/DB/source/GPU/회계 변경0이며 receipt는 정산·물리 반환
+권한이 아니다. 다음은 실제 격리 target/managed DB/source에서 real receipt를 얻고 같은 user LWS를 기존
+settlement·원장·Credit까지 수용하는 P1-O3 live/P1-V1이다. P1-V1/V2·P2 live·P3 미수용이다.
+
 2026-09-23 v0.184: [P1-O3 private authority transport·pilot provider 조립](../../design/serving-o3-private-authority-transport.md)은
 tenant/project custody의 allocation/release source 관리 API, source credential internal ingest/session/
 receipt API와 pinned CA fixed-origin relay를 추가했다. 명시 pilot config만 current providers를 기존

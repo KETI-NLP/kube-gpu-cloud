@@ -633,6 +633,20 @@ CA+SHA, owner-private token, no proxy/redirect와 response bound를 검사한다
 서명·수집되며 가짜 GPU UUID를 만들지 않는다. schema053→061은 migration 8개를 append하고 기존
 history/ledger/Credit을 그대로 보존해야 한다. 이 결과는 live cluster authority 수용이 아니다.
 
+v0.185 authority relay 수용 실행기의 focused 묶음은 다음과 같다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q tests/test_authority_acceptance.py
+```
+
+기준 결과는 **10/10**이다. authority/outbox/usage/release 후보 관련 10파일은 새 `/tmp` PostgreSQL과
+SQLite에서 **77/77**이다. exact allocation2+release6 source, node별 scope/device 일치, 서로 다른
+source/epoch/principal/custody를 network 전에 검사한다. 응답 유실 뒤 lookup 복구, keyless reopen 뒤
+delivery0, central current head drift/철회, 잘못된 origin/source set/private mode, receipt 동시 writer를
+실패 시험에 포함한다. receipt의 회계·settlement·physical release flag는 계속 false여야 한다.
+전체 suite는 4,703건을 collect-only 했으며 실행 통과 수와 합산하지 않는다. live read-only preflight의
+`NotReadyForAuthorityAcceptance`는 로컬 10/10이나 77/77로 승격하지 않는다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

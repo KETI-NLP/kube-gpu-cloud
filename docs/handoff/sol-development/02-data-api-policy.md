@@ -59,6 +59,13 @@ pilot `postgres-current-head-v1` 설정만 서버 provider를 기존 metering Uo
 profile을 선택할 수 없다. source ACK/receipt는 계속 accounting/release/settlement/execution 권한이 아니다.
 GPU0 allocation은 빈 device 목록을 사용하고 가짜 GPU UUID를 만들지 않는다.
 
+v0.185 authority acceptance receipt는 schema나 회계 상태가 아니다. exact 두 node의 allocation2와
+release6 source가 기존 outbox raw/ACK를 central current head에 대조하고 keyless reopen 뒤 delivery0을
+확인했다는 transport evidence다. source ID/epoch/principal과 local directory/registration/token custody는
+서로 달라야 한다. receipt가 있어도 `accounting_eligible`, `release_verified`, `settlement_authorized`,
+`physical_gpu_release_claimed`는 false이며, user LWS의 실제 group/attempt/rank·usage candidate·현재 reviewer
+결정을 별도로 통과하기 전 Unknown/Credit/slot을 해제하지 않는다.
+
 ## 3. 현재 상태 모델
 
 ### 공통 실행

@@ -244,3 +244,29 @@ class ReleaseOutbox:
             "settlement_authorized": False,
             "execution_enabled": False,
         }
+
+    def accepted_sessions(self):
+        """Return validated local heads without exposing retained envelopes."""
+        self.validate()
+        result = []
+        for (session,) in self.c.execute(
+            "SELECT DISTINCT session FROM facts ORDER BY session"
+        ).fetchall():
+            rows = self.c.execute(
+                "SELECT seq,raw FROM facts WHERE session=? ORDER BY seq", (session,)
+            ).fetchall()
+            acknowledged = self.c.execute(
+                "SELECT count(*) FROM acks WHERE session=?", (session,)
+            ).fetchone()[0]
+            sequence, raw = rows[-1]
+            result.append(
+                {
+                    "session_id": session,
+                    "head_sequence": sequence,
+                    "head_hash": digest(decode(raw)),
+                    "retained": len(rows),
+                    "acknowledged": acknowledged,
+                    "fully_acknowledged": acknowledged == len(rows),
+                }
+            )
+        return result

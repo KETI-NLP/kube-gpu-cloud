@@ -148,6 +148,14 @@ WAL을 재생한다. 공급자 backup이나 보존 DB 입력을 받지 않고, �
 권한이 아니다. 현재 test cluster preflight는 UID/Ready 일치만 확인했고 PostgreSQL image cache/operator가
 없었다. `workstation2`는 cordoned, `workstation1`의 과거 I/O 오류는 해결되지 않았다. 격리 pilot의 정확한
 provider/host/storage/권한 변경 범위를 특정하기 전에 image pull·operator·PVC를 암묵 설치하지 않는다.
+
+v0.185 시점 H200 current context는 API read-only 접속은 되지만 kubeconfig mode0664, 공유 namespace의
+기존 workload, Node GET과 새 namespace/DaemonSet/SA/Role/RoleBinding CREATE 권한 부재 때문에 격리
+authority 대상이 아니다. 현재 namespace의 Job/Pod CREATE 허용만으로 host observer/source 설치 권한을
+추정하지 않는다. 전용 target이 제공되면 node/boot·namespace UID·주체와 exact 권한을 다시 읽고,
+schema061 managed DB/API/CA·owner-private token을 고정한 뒤 `gpu-platform-authority-acceptance`를 실행한다.
+그 receipt는 relay 복구 자료일 뿐 process 재시작, Unknown/Credit/slot 해제나 물리 GPU 반환 승인이 아니다.
+
 v0.119에서는 같은 fixture의 snapshot 뒤 transaction을 추가해, WAL을 끝까지 재생한 후보와 정확한 target LSN에서
 승격한 후보를 구분한다. `pg_is_in_recovery()`가 true인 동안의 snapshot 조회 성공은 복원 성공이 아니다.
 운영 provider에서는 현재 백업/외부 artifact와 같은 recovery point, 승격 후 재시작·자격 폐기·현재 authority를

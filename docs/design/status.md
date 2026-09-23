@@ -1,3 +1,23 @@
+# v0.185 현재 상태 — P1-O3 authority relay 수용 실행기
+
+2026-09-23 KST. 기준 commit `ec7451d`, DB schema061. [설계](serving-o3-authority-relay-acceptance.md)와
+[검증 기록](../evidence/serving-o3-authority-relay-acceptance-2026-09-23.json)을 추가했다.
+
+기존 allocation/release outbox와 v0.184 private API를 재사용하는
+`gpu-platform-authority-acceptance`를 구현했다. exact 두 node의 allocation 2 source와
+launch-fence/deadline/physical-release 6 source를 scope/custody까지 검사하고, 첫 flush 뒤 keyless reopen·
+두 번째 delivery 0·local ACK/head와 central current head 재대조를 수행한다. 성공 receipt는 private
+O_EXCL/fsync이며 credential/path/raw를 담지 않고 회계·settlement·물리 반환 권한을 모두 false로 유지한다.
+응답 유실 재시작, currentness drift, 잘못된 source 집합/origin/custody, 동시 writer를 포함한 focused
+**10/10**, 관련 10파일 **77/77**을 통과했다. 전체 suite **4,703건은 수집만** 했고 실행 성공으로 세지 않는다.
+
+현재 H200 API read-only 재검증에서는 kubeconfig 0664, 공유 namespace의 기존 workload, Node/새 namespace/
+DaemonSet/SA/Role/RoleBinding 권한 부재를 확인했다. 현재 namespace의 Job/Pod CREATE 권한은 있으나 이를
+격리 승인으로 확대하지 않았다. cluster write/host/managed DB/source/GPU/production accounting 변경은 0이다.
+따라서 S1/P1-O3 live/P1-V1은 여전히 미수용이다. 다음은 실제 전용 target과 좁은 host/source 권한,
+schema061 managed DB/API/CA·credential을 고정해 real raw relay receipt를 얻은 뒤, 같은 실행 ID의 user LWS를
+기존 usage/challenge/attest/decide→원장/Credit까지 수용하는 것이다.
+
 # v0.184 현재 상태 — P1-O3 private authority transport·pilot provider 조립
 
 2026-09-23 KST, 기반 `400c1f3`, branch main, schema061.
