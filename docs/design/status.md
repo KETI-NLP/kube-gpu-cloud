@@ -1,3 +1,25 @@
+# v0.187 현재 상태 — H200 authority 수용 준비상태 재검증
+
+2026-09-27 KST. 기준 commit `f0b015f`, DB schema061. [재검증 기록](h200-authority-acceptance-readiness-recheck.md)과
+[증거 JSON](../evidence/h200-authority-acceptance-readiness-recheck-2026-09-27.json)을 추가했다.
+
+현재 H200 API를 read-only로 다시 조회했다. server v1.33.4, 기존 context/namespace UID와
+workspace `default` ServiceAccount는 그대로이고 namespace는 Kubeflow/Istio 공유 대상이며 기존 Pod가 있다.
+Job/Pod CREATE는 허용되지만 Node GET, Namespace·DaemonSet·ServiceAccount·Role·RoleBinding CREATE는
+거절됐고 kubeconfig도 mode0664다. Kubernetes write/dry-run, host/managed DB/source/GPU/production accounting
+변경은 모두 0이므로 `NotReadyForAuthorityAcceptance`를 유지한다.
+
+target probe·authority relay·settlement bridge 3파일은 새 `/tmp` PostgreSQL로 **46/46 통과**(경고2)했다.
+앞선 시스템 Python 의존성 실패와 `PYTHONPATH` 누락 수집 실패는 통과로 세지 않는다. 전체 suite는 수집·실행하지
+않았다. 제품 코드/schema061/SQL001..061/`uv.lock` 변경은 없다. 다음은 전용 system/trial namespace와 두 node
+UID/boot, 좁은 host/source 권한, immutable image/rollback, schema061 managed DB/private API/CA와 8 source
+custody를 제공한 같은 target에서 real relay→user LWS 정상/장애/재시작/응답 유실→기존 settlement bridge를
+실행하는 P1-O3 live/P1-V1이다. P1-V2·P2 live·P3는 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.186 현재 상태 — P1-O3 authority→기존 정산 bridge receipt
 
 2026-09-23 KST. 기준 commit `7338f59`, DB schema061. [설계](serving-o3-settlement-bridge.md)와

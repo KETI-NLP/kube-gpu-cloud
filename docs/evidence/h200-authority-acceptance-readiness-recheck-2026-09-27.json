@@ -1,0 +1,80 @@
+{
+  "revision": "v0.187-h200-authority-acceptance-readiness-recheck",
+  "date": "2026-09-27",
+  "base_commit": "f0b015f",
+  "schema": 61,
+  "scope": "Read-only revalidation of the currently available H200 context before P1-O3/P1-V1 authority acceptance",
+  "live_read_only_preflight": {
+    "api_reachable": true,
+    "server_version": "v1.33.4",
+    "client_version": "v1.35.3",
+    "context_unchanged_from_v0185": true,
+    "namespace_uid_unchanged_from_v0185": true,
+    "subject_kind": "namespaced-default-service-account",
+    "namespace_dedicated": false,
+    "kubeflow_profile_labels_present": true,
+    "istio_injection_enabled": true,
+    "preexisting_pod_count": 1,
+    "kubeconfig_owner_private": false,
+    "kubeconfig_mode": "0664",
+    "get_nodes_allowed": false,
+    "get_namespaces_allowed": true,
+    "create_namespaces_allowed": false,
+    "create_daemonsets_allowed": false,
+    "create_serviceaccounts_allowed": false,
+    "create_roles_allowed": false,
+    "create_rolebindings_allowed": false,
+    "create_jobs_in_current_namespace_allowed": true,
+    "create_pods_in_current_namespace_allowed": true,
+    "cluster_writes": 0,
+    "admission_dry_runs": 0,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "source_registrations": 0,
+    "gpu_workloads": 0,
+    "central_production_accounting_writes": 0,
+    "result": "NotReadyForAuthorityAcceptance"
+  },
+  "workspace_input_check": {
+    "search_scope": "repository and bounded /tmp filename/metadata inspection",
+    "credential_contents_read_or_recorded": false,
+    "new_private_pilot_target_found": false,
+    "real_authority_acceptance_receipt_found": false,
+    "schema061_managed_database_custody_found": false
+  },
+  "tests": {
+    "command": "PYTHONPATH=. .venv/bin/pytest -q tests/test_probe_nri_s1_pilot_target.py tests/test_authority_acceptance.py tests/test_serving_settlement_bridge.py",
+    "files": 3,
+    "passed": 46,
+    "failed": 0,
+    "warnings": 2,
+    "whole_suite_collected": null,
+    "whole_suite_passed": null,
+    "temporary_postgresql_only": true,
+    "preserved_database_contacts": 0,
+    "failed_attempts": [
+      "system python stopped during conftest import because FastAPI was unavailable",
+      "venv pytest stopped during collection because repository PYTHONPATH was omitted"
+    ]
+  },
+  "checks": {
+    "json_syntax": "passed",
+    "git_diff_check": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2693 fences=balanced"
+  },
+  "changes": {
+    "product_code_changed": false,
+    "database_schema_changed": false,
+    "sql_001_through_061_changed": false,
+    "uv_lock_changed": false,
+    "documentation_and_evidence_only": true
+  },
+  "acceptance": {
+    "p1_o3_local_contract": true,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2_live": false,
+    "p3": false
+  },
+  "next": "Provide a dedicated system/trial namespace, readable exact node and boot identities, narrow host/source RBAC, immutable observer image and rollback custody, and schema061 managed DB/private API/CA/source credentials; then execute real authority relay plus the same-run user LWS settlement matrix"
+}

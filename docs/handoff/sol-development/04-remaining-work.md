@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.187: [H200 준비상태 재검증](../../design/h200-authority-acceptance-readiness-recheck.md)은
+현재 API/context/namespace UID와 주체·권한을 read-only로 다시 대조했다. 대상은 여전히 Kubeflow/Istio 공유
+namespace이고 default ServiceAccount에는 Job/Pod CREATE만 있으며 Node GET과 Namespace·DaemonSet·SA·Role·
+RoleBinding CREATE가 없다. live write/host/DB/source/GPU/회계 변경0, 관련 3파일 **46/46 통과**이고
+`NotReadyForAuthorityAcceptance`다. 다음 티켓은 새 wrapper가 아니라 전용 target·8 source custody·schema061
+managed DB/API를 고정해 real relay와 동일 user LWS 정상/장애/재시작/응답 유실을 기존 settlement까지 실행하는
+P1-O3 live/P1-V1이다. P1-V2·P2 live·P3는 미수용이다.
+
 2026-09-23 v0.186: [P1-O3 authority→기존 정산 bridge](../../design/serving-o3-settlement-bridge.md)는
 v0.185 receipt의 exact 8 authority source/session/head를 동일 user LWS의 최종 usage/release provenance와
 묶고, read-only DB snapshot에서 현재 runtime/source/reviewer, Settled·ReleaseVerified·Released,

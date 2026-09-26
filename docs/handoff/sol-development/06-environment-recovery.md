@@ -156,6 +156,12 @@ authority 대상이 아니다. 현재 namespace의 Job/Pod CREATE 허용만으�
 schema061 managed DB/API/CA·owner-private token을 고정한 뒤 `gpu-platform-authority-acceptance`를 실행한다.
 그 receipt는 relay 복구 자료일 뿐 process 재시작, Unknown/Credit/slot 해제나 물리 GPU 반환 승인이 아니다.
 
+v0.187(2026-09-27) 재확인에서도 server v1.33.4, context/namespace UID와 default ServiceAccount가 같고
+Kubeflow/Istio 공유 label과 기존 Pod가 남아 있다. Job/Pod CREATE 외 Node GET, Namespace·DaemonSet·SA·Role·
+RoleBinding CREATE는 없다. 따라서 현재 namespace에 workload만 추가하거나 mode0664 kubeconfig를 pilot
+credential로 재사용하지 않는다. 전용 target·node UID/boot·owner-private credential·host rollback과
+schema061 managed DB/private authority custody가 같이 제공될 때 위 절차를 처음부터 다시 수행한다.
+
 v0.119에서는 같은 fixture의 snapshot 뒤 transaction을 추가해, WAL을 끝까지 재생한 후보와 정확한 target LSN에서
 승격한 후보를 구분한다. `pg_is_in_recovery()`가 true인 동안의 snapshot 조회 성공은 복원 성공이 아니다.
 운영 provider에서는 현재 백업/외부 artifact와 같은 recovery point, 승격 후 재시작·자격 폐기·현재 authority를
