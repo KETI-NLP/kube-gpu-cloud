@@ -1,3 +1,25 @@
+# v0.188 현재 상태 — H200 LWS·Volcano 수용 권한 gate
+
+2026-09-27 KST. 기준 commit `97407e3`, DB schema061. [권한 gate](h200-serving-acceptance-permission-gate.md)와
+[증거 JSON](../evidence/h200-serving-acceptance-permission-gate-2026-09-27.json)을 추가했다.
+
+현재 H200 namespace의 CRD와 권한을 read-only로 추가 대조했다. LWS v1과 Volcano PodGroup v1beta1은
+설치됐지만 현재 주체는 LWS GET만 가능하고 CREATE/DELETE는 거절된다. PodGroup은 CREATE/GET/DELETE가
+가능해도 LWS 수명 계약을 대신하지 않는다. NetworkPolicy·ResourceQuota·LimitRange CREATE도 거절되어
+수동 Pod/Job을 제품 추론 수용으로 우회할 수 없다. 현재 LWS/PodGroup 객체는 0이며 Kubernetes write/dry-run,
+host/managed DB/source/GPU/production accounting 변경도 모두 0이다.
+
+serving scope·inference trial·composition plan 3파일은 새 `/tmp` PostgreSQL로 **102/102 통과**(경고2)했다.
+전체 suite는 수집·실행하지 않았고 제품 코드/schema061/SQL001..061/`uv.lock` 변경은 없다. 다음은 전용
+system/trial target과 최소 주체에 LWS·격리·host source·node identity 권한, immutable image/rollback,
+schema061 managed DB/private API/CA와 8 source custody를 함께 고정한 뒤 real relay→동일 user LWS→기존
+settlement bridge의 정상/장애/재시작/응답 유실을 실행하는 P1-O3 live/P1-V1이다. P1-V2·P2 live·P3는
+미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.187 현재 상태 — H200 authority 수용 준비상태 재검증
 
 2026-09-27 KST. 기준 commit `f0b015f`, DB schema061. [재검증 기록](h200-authority-acceptance-readiness-recheck.md)과

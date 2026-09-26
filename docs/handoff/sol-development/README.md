@@ -4,7 +4,7 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신 v0.187/schema061은 v0.186의 exact 8-source→동일 user LWS settlement bridge 구현 뒤 현재 H200 준비상태를 다시 확인했다. API는 접속되지만 Kubeflow/Istio 공유 namespace·default ServiceAccount·불충분 RBAC·mode0664 kubeconfig가 그대로여서 `NotReadyForAuthorityAcceptance`다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 status 상단과 `git log -1`을 우선한다. 실제 pilot source/사용자 LWS live 수용·host 설치·GPU 반환·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신 v0.188/schema061은 v0.186의 exact 8-source→동일 user LWS settlement bridge 구현 뒤 H200 authority와 serving 권한을 다시 확인했다. API와 LWS/Volcano CRD는 있지만 Kubeflow/Istio 공유 namespace·default ServiceAccount이고 LWS CREATE/DELETE, NetworkPolicy·ResourceQuota CREATE와 host/source 권한이 없어 `NotReadyForAuthorityAcceptance`와 `NotReadyForServingAcceptance`다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 status 상단과 `git log -1`을 우선한다. 실제 pilot source/사용자 LWS live 수용·host 설치·GPU 반환·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

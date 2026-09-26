@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.188: [H200 serving 권한 gate](../../design/h200-serving-acceptance-permission-gate.md)는
+LWS/Volcano CRD와 현재 유효 권한을 read-only로 대조했다. LWS GET만 가능하고 CREATE/DELETE는 거절되며
+NetworkPolicy·ResourceQuota·LimitRange CREATE도 없다. PodGroup CREATE 권한만으로 LWS 수명·격리 계약을
+우회하지 않았고 live write/host/DB/source/GPU/회계 변경0이다. 관련 3파일 **102/102 통과**이며 다음 티켓은
+전용 target/최소 주체에 LWS·격리·host source 권한과 schema061 managed DB/API·8 source custody를 함께
+고정한 P1-O3 live/P1-V1 동일 run 수용이다. P1-V2·P2 live·P3는 미수용이다.
+
 2026-09-27 v0.187: [H200 준비상태 재검증](../../design/h200-authority-acceptance-readiness-recheck.md)은
 현재 API/context/namespace UID와 주체·권한을 read-only로 다시 대조했다. 대상은 여전히 Kubeflow/Istio 공유
 namespace이고 default ServiceAccount에는 Job/Pod CREATE만 있으며 Node GET과 Namespace·DaemonSet·SA·Role·

@@ -1,0 +1,82 @@
+{
+  "revision": "v0.188-h200-serving-acceptance-permission-gate",
+  "date": "2026-09-27",
+  "base_commit": "97407e3",
+  "schema": 61,
+  "scope": "Read-only CRD and effective permission gate for the currently available H200 namespace",
+  "discovery": {
+    "leaderworkerset_api": "leaderworkerset.x-k8s.io/v1",
+    "volcano_podgroup_api": "scheduling.volcano.sh/v1beta1",
+    "leaderworkerset_objects_present": 0,
+    "podgroup_objects_present": 0
+  },
+  "effective_permissions": {
+    "leaderworkersets": {
+      "create": false,
+      "get": true,
+      "delete": false
+    },
+    "podgroups": {
+      "create": true,
+      "get": true,
+      "delete": true
+    },
+    "create": {
+      "services": true,
+      "configmaps": true,
+      "secrets": true,
+      "persistentvolumeclaims": true,
+      "poddisruptionbudgets": true,
+      "networkpolicies": false,
+      "resourcequotas": false,
+      "limitranges": false
+    }
+  },
+  "live_effects": {
+    "self_subject_access_reviews_only": true,
+    "api_discovery_and_namespaced_lists_only": true,
+    "admission_dry_runs": 0,
+    "cluster_writes": 0,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "source_registrations": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0
+  },
+  "decision": {
+    "manual_pod_or_job_fallback_allowed": false,
+    "volcano_podgroup_substitutes_for_lws_lifecycle": false,
+    "namespace_isolation_sufficient": false,
+    "result": "NotReadyForServingAcceptance"
+  },
+  "tests": {
+    "command": "PYTHONPATH=. .venv/bin/pytest -q tests/test_serving_scope_provisioning.py tests/test_inference_trial.py tests/test_serving_composition_plan.py",
+    "files": 3,
+    "passed": 102,
+    "failed": 0,
+    "warnings": 2,
+    "whole_suite_collected": null,
+    "whole_suite_passed": null,
+    "temporary_postgresql_only": true,
+    "preserved_database_contacts": 0
+  },
+  "checks": {
+    "json_syntax": "passed",
+    "git_diff_check": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2698 fences=balanced"
+  },
+  "changes": {
+    "product_code_changed": false,
+    "database_schema_changed": false,
+    "sql_001_through_061_changed": false,
+    "uv_lock_changed": false,
+    "documentation_and_evidence_only": true
+  },
+  "acceptance": {
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2_live": false,
+    "p3": false
+  },
+  "next": "Provision a dedicated system/trial target and narrowly scoped identity with LWS lifecycle, isolation, host observer/source and exact node-read permissions plus schema061 managed DB/private authority custody, then run the same-run authority-to-settlement acceptance matrix"
+}

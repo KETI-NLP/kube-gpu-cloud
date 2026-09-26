@@ -162,6 +162,12 @@ RoleBinding CREATE는 없다. 따라서 현재 namespace에 workload만 추가�
 credential로 재사용하지 않는다. 전용 target·node UID/boot·owner-private credential·host rollback과
 schema061 managed DB/private authority custody가 같이 제공될 때 위 절차를 처음부터 다시 수행한다.
 
+v0.188의 namespace 권한 대조에서는 LWS/Volcano CRD는 설치됐으나 LeaderWorkerSet CREATE/DELETE와
+NetworkPolicy·ResourceQuota·LimitRange CREATE가 거절됐다. PodGroup·Pod·Job CREATE만으로 수동 실행을
+구성하거나 그 결과를 사용자 LWS 수용으로 기록하지 않는다. 전용 target의 최소 주체에는 LWS 수명·격리
+객체와 UID 조건 cleanup 권한을 object/name 범위로 포함하고, 별도의 host source 권한과 혼합하지 않은 채
+각 현재 주체를 mutation 직전에 다시 확인한다.
+
 v0.119에서는 같은 fixture의 snapshot 뒤 transaction을 추가해, WAL을 끝까지 재생한 후보와 정확한 target LSN에서
 승격한 후보를 구분한다. `pg_is_in_recovery()`가 true인 동안의 snapshot 조회 성공은 복원 성공이 아니다.
 운영 provider에서는 현재 백업/외부 artifact와 같은 recovery point, 승격 후 재시작·자격 폐기·현재 authority를
