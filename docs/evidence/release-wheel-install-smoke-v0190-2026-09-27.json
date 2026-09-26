@@ -1,0 +1,110 @@
+{
+  "revision": "v0.190-release-wheel-install-smoke",
+  "date": "2026-09-27",
+  "base_commit": "b4e62e7",
+  "schema": 61,
+  "scope": "Local P3-RC package gate: install the seven reviewed product wheels into a fresh temporary venv, prove product module provenance, and execute every console entry point",
+  "implementation": {
+    "script": "scripts/verify_release_install.py",
+    "contract": "gpu-platform-release-install-smoke/v1",
+    "ambient_python_environment_removed": [
+      "PYTHONHOME",
+      "PYTHONPATH",
+      "VIRTUAL_ENV"
+    ],
+    "subprocess_umask": "0022",
+    "subprocess_timeout_seconds": 120,
+    "subprocess_output_limit_bytes": 1048576,
+    "receipt_create_exclusive_owner_private_fsync": true
+  },
+  "actual_install_smoke": {
+    "source_wheel_set": ".local/wheels-v0189 (untracked local evidence from the b4e62e7 product source)",
+    "wheel_manifest_sha256": "6f951d808911940ab1b824bb21307e580ea0244c19469e07b2ab61e65e2423de",
+    "receipt_sha256": "7abb7a370531cb1c47ab8d8d63a2d7944e3156d95cfa77c844fd6ff5557b6e7a",
+    "receipt_mode": "0600",
+    "python_version": "3.12.10",
+    "architecture": "x86_64",
+    "product_wheels_installed": 7,
+    "product_modules_imported_from_fresh_environment": 7,
+    "console_entry_points_executed": 23,
+    "offline_product_install": true,
+    "fresh_virtual_environment": true,
+    "third_party_dependencies_installed_from_wheelhouse": false,
+    "development_dependency_bridge_used": true
+  },
+  "failures_preserved": [
+    {
+      "stage": "offline dependency resolution",
+      "outcome": "failed",
+      "reason": "grpcio==1.84.0 was absent from the selected empty/local uv cache",
+      "counted_as_success": false
+    },
+    {
+      "stage": "system-site dependency fallback",
+      "outcome": "failed",
+      "reason": "base system site did not expose 13 required product dependency constraints",
+      "counted_as_success": false
+    },
+    {
+      "stage": "first verifier execution",
+      "outcome": "failed closed and fixed",
+      "reason": "ambient PYTHONPATH shadowed the freshly installed server module",
+      "fix": "remove ambient Python environment variables from every child"
+    },
+    {
+      "stage": "second verifier execution",
+      "outcome": "failed closed and fixed",
+      "reason": "host umask produced group-writable 0775 console scripts",
+      "fix": "run venv and installer children with umask 0022"
+    },
+    {
+      "stage": "dependency bridge omitted negative execution",
+      "outcome": "failed as required",
+      "reason": "a product-only wheel set cannot claim a complete third-party offline wheelhouse"
+    }
+  ],
+  "tests": {
+    "new_test_file": "tests/test_release_install_smoke.py",
+    "focused_passed": 14,
+    "focused_failed": 0,
+    "related_final_passed": 49,
+    "related_final_failed": 0,
+    "related_final_errors": 0,
+    "related_warnings": 2,
+    "temporary_postgresql_only": true,
+    "initial_sandbox_run": {
+      "passed": 44,
+      "failed": 1,
+      "errors": 3,
+      "cause": "sandbox denied the new temporary PostgreSQL Unix socket with Operation not permitted",
+      "product_failure": false
+    },
+    "latest_collection_files": 238,
+    "latest_collection_tests": 4720,
+    "latest_collection_executed_as_full_suite": false,
+    "previous_full_suite_reference": "v0.189: 4706/4706 passed before these 13 isolated packaging tests were added"
+  },
+  "checks": {
+    "ruff": "passed",
+    "ruff_format": "passed: 747 files",
+    "mypy_no_incremental": "passed: 432 source files",
+    "compileall": "passed"
+  },
+  "live_effects": {
+    "cluster_writes": 0,
+    "host_service_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "p3_rc_local_package_gate_passed": true,
+    "third_party_offline_wheelhouse_accepted": false,
+    "p2_d1_live_host": false,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p3_live_or_rc": false
+  },
+  "next": "Use dedicated pilot target, schema061 managed DB, and private authority inputs for P1-O3/P1-V1; then P1-V2 GPU, P2 same-install journey including a complete hash-pinned dependency wheelhouse, and P3 deployment/restore acceptance"
+}

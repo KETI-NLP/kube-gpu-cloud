@@ -67,6 +67,19 @@ sandbox가 socket/프로세스 실행을 제한하면 그 오류를 테스트 �
 P2-D1 core는 검토한 wheel과 owner-private pilot config가 준비된 뒤 다음 순서를 사용한다. process 시작은 migration을
 자동 실행하지 않으며 `migrate`는 기존 보존 DB가 아니라 새 전용 DB에만 적용한다.
 
+v0.190의 제품 wheel 설치 smoke는 새 `/tmp` venv에서 7개 제품 module과 모든 console entry point를 확인한다.
+`--dependency-site`는 로컬 개발 bridge이며 완전한 offline wheelhouse 수용이 아니다. 생략 실행이 실패하면 정상이고,
+운영 수용 때는 hash-pinned 제3자 wheelhouse를 별도로 제공해야 한다.
+
+```bash
+PYTHONPATH=packages/server/src .venv/bin/python scripts/verify_release_install.py \
+  --wheel-dir /absolute/reviewed/wheels --uv .venv/bin/uv --python .venv/bin/python \
+  --dependency-site /absolute/locked/development/site-packages \
+  --output /new/private/release-install-receipt.json
+```
+
+성공 receipt도 `pilot_host_accepted=false`, `release_candidate_accepted=false`이며 cluster/DB/systemd에 접촉하지 않는다.
+
 ```bash
 gpu-platform-deploy manifest --wheel-dir /absolute/path/to/reviewed-wheels
 gpu-platform-deploy plan --config /absolute/private/path/pilot.json

@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.190: [release wheel 설치 smoke](../../design/release-wheel-install-smoke-v0190.md)는 제품 wheel
+7개를 ambient Python 환경이 제거된 새 `/tmp` venv에 실제 설치하고, 제품 module 7/7의 설치 경로와 console
+entry point 23/23 실행을 검증했다. 신규 **14/14**, 관련 **49/49** 통과이며 최신 전체는 238파일·4,720건을
+수집만 했다. 제3자 dependency는 잠긴 개발 venv bridge라 완전한 offline wheelhouse/P2 host/P3 RC 수용은 아니다.
+다음 티켓은 실제 입력의 P1-O3/P1-V1→P1-V2 GPU→P2 동일 설치 사용자 여정과 dependency wheelhouse→P3 수용이다.
+
 2026-09-27 v0.189: [최신 전체 로컬 회귀](../../design/local-full-regression-v0189.md)는 237파일·4,706건을
 비중복 4 shard로 실행했다. 최초 4,705통과·1실패에서 allocation outbox의 불필요한 동적 JSON import를
 archive surface 검사가 탐지했고, 허용 목록 확대 없이 정적 import로 수정했다. 집중 **24/24** 뒤 수정 소스

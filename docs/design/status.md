@@ -1,3 +1,25 @@
+# v0.190 현재 상태 — release wheel 새 환경 설치 smoke
+
+2026-09-27 KST. 기준 commit `b4e62e7`, DB schema061. [설계](release-wheel-install-smoke-v0190.md)와
+[증거 JSON](../evidence/release-wheel-install-smoke-v0190-2026-09-27.json)을 추가했다.
+
+v0.189 제품 wheel 7개를 ambient Python 환경을 제거한 새 `/tmp` venv에 offline/no-deps로 실제 설치했다.
+7개 제품 module 모두 새 venv에서 로드되고 console entry point **23/23**이 non-writable executable로
+`--help`를 통과했다. 최초 source-tree `PYTHONPATH` shadow와 host umask의 0775 script를 검출해 각각 환경 제거와
+자식 umask022로 수정했다. dependency bridge 없는 음성 실행은 실패한다. 제3자 dependency는 잠긴 개발 venv를
+임시 bridge로 사용했으므로 완전한 offline wheelhouse 수용은 false다.
+
+신규 **14/14**, pilot deployment/boundary/archive 관련 **49/49 통과**(경고2), 최신 전체 수집은
+238파일·4,720건이다. 4,720건 전체를 이번 단계에서 실행한 것은 아니며 직전 v0.189의 전체 4,706/4,706과
+구분한다. ruff/format747파일, mypy432 source, compileall을 통과했다. 새 `/tmp` PostgreSQL만 사용했고
+보존35DB·cluster/host service/managed DB/GPU/production accounting 변경은 0이다. 이는 P3-RC 로컬 package
+gate이지 RC/P2 host 수용이 아니다. 다음은 실제 입력의 P1-O3/P1-V1→P1-V2 GPU→P2 동일 설치 사용자 여정
+및 완전한 dependency wheelhouse→P3 배포/복원 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.189 현재 상태 — 최신 소스 전체 로컬 회귀·archive surface 수정
 
 2026-09-27 KST. 기준 commit `7bb2d6e`, DB schema061. [회귀 기록](local-full-regression-v0189.md)과
