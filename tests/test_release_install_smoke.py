@@ -146,6 +146,16 @@ def test_dependency_modes_are_complete_and_mutually_exclusive(tmp_path):
         )
 
 
+def test_user_journey_requires_complete_dependency_wheelhouse(tmp_path):
+    with pytest.raises(ValueError, match="complete dependency wheelhouse"):
+        verify_release_install(
+            tmp_path,
+            tmp_path / "uv",
+            tmp_path / "python",
+            run_user_journey=True,
+        )
+
+
 @pytest.mark.parametrize(
     ("fault", "message"),
     [

@@ -327,6 +327,7 @@ def verify_release_install(
     project_root=None,
     dependency_requirements=None,
     dependency_wheelhouse=None,
+    run_user_journey=False,
 ):
     wheel_dir = Path(wheel_dir).resolve()
     uv = Path(uv).resolve()
@@ -338,6 +339,8 @@ def verify_release_install(
         raise ValueError("complete release dependency wheelhouse inputs required")
     if dependency_site is not None and complete_wheelhouse:
         raise ValueError("release dependency bridge and wheelhouse are mutually exclusive")
+    if run_user_journey and not complete_wheelhouse:
+        raise ValueError("release user journey requires the complete dependency wheelhouse")
     project_root = Path(project_root).resolve() if project_root else None
     dependency_requirements = (
         Path(dependency_requirements).resolve() if dependency_requirements else None
@@ -349,6 +352,7 @@ def verify_release_install(
     if dependency_site is not None and not dependency_site.is_dir():
         raise ValueError("release dependency site is unavailable")
     source_wheels = sorted(wheel_dir.glob("*.whl"))
+    journey = None
     with tempfile.TemporaryDirectory(prefix="gpu-platform-release-install-", dir="/tmp") as raw:
         root = Path(raw)
         environment = root / "venv"
@@ -445,13 +449,24 @@ def verify_release_install(
             executable = environment / "bin" / entry
             _regular_executable(executable)
             _run([executable, "--help"], env=smoke_env)
+        if run_user_journey:
+            if __package__:
+                from scripts.release_user_journey import verify_release_user_journey
+            else:
+                from release_user_journey import verify_release_user_journey
+
+            journey = verify_release_user_journey(
+                environment,
+                root / "user-journey",
+                base_env=command_env,
+            )
         if (
             complete_wheelhouse
             and _bounded_regular(project_root / "uv.lock", MAX_REQUIREMENTS, allow_group_write=True)
             != lock_bytes
         ):
             raise ValueError("release lock changed during install verification")
-    return {
+    result = {
         "contract": CONTRACT,
         "wheel_manifest_sha256": hashlib.sha256(_canonical(manifest)).hexdigest(),
         "python_version": manifest["python_version"],
@@ -478,6 +493,14 @@ def verify_release_install(
         "pilot_host_accepted": False,
         "release_candidate_accepted": False,
     }
+    if journey is not None:
+        result = {
+            "contract": "gpu-platform-installed-release-user-journey/v1",
+            "release_install_contract": CONTRACT,
+            **{key: value for key, value in result.items() if key != "contract"},
+            "user_journey": journey,
+        }
+    return result
 
 
 def main():
@@ -489,6 +512,7 @@ def main():
     parser.add_argument("--project-root", type=Path)
     parser.add_argument("--dependency-requirements", type=Path)
     parser.add_argument("--dependency-wheelhouse", type=Path)
+    parser.add_argument("--run-user-journey", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     result = verify_release_install(
@@ -499,6 +523,7 @@ def main():
         project_root=args.project_root,
         dependency_requirements=args.dependency_requirements,
         dependency_wheelhouse=args.dependency_wheelhouse,
+        run_user_journey=args.run_user_journey,
     )
     encoded = json.dumps(result, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     if args.output:

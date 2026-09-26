@@ -1,0 +1,99 @@
+{
+  "revision": "v0.192-installed-release-local-user-journey",
+  "date": "2026-09-27",
+  "base_commit": "5592df9",
+  "schema": 61,
+  "scope": "fully offline same-venv installation followed by a fresh PostgreSQL API/CLI/worker local user journey",
+  "contract": "gpu-platform-installed-release-user-journey/v1",
+  "install": {
+    "network_used": false,
+    "source_bridge_used": false,
+    "python_version": "3.12.10",
+    "architecture": "x86_64",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "wheel_manifest_sha256": "6f951d808911940ab1b824bb21307e580ea0244c19469e07b2ab61e65e2423de",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "product_wheels_installed": 7,
+    "product_modules_imported": 7,
+    "console_entry_points_executed": 23,
+    "dependency_check": "passed",
+    "temporary_environment_removed": true
+  },
+  "journey": {
+    "fresh_tmp_postgresql": true,
+    "schema_and_local_identity_bootstrap": true,
+    "installed_api_process": true,
+    "installed_cli_process": true,
+    "installed_worker_once_processes": 2,
+    "operator_policy_revision_cas": true,
+    "user_submission_redaction": true,
+    "private_spec_authorization": true,
+    "cross_project_404": true,
+    "read_only_preflight_unpriced": true,
+    "execution_enabled": false,
+    "cancel_cas": true,
+    "stale_cas_rejected": true,
+    "api_restart_current_state": true,
+    "idempotency_historical_replay": true,
+    "credit_hold_or_ledger_writes": 0,
+    "cluster_contacts": 0,
+    "gpu_execution_attempts": 0
+  },
+  "receipt": {
+    "path": ".local/release-user-journey-v0192/receipt-final.json",
+    "sha256": "87fda9cd3231a343c06d018f68cbeed852bd0fb65b672dde453f0ca3e66ecbf3",
+    "mode": "0600",
+    "contains_credentials_or_dsn": false
+  },
+  "negative_and_failure_evidence": [
+    "The user journey is rejected unless all lock export, project root, and dependency wheelhouse inputs are present",
+    "Private argv in a normal submission response fails the journey",
+    "Cross-project visibility, execution-enabled preflight, non-cancelled restart state, and changed idempotency identity fail closed",
+    "A different-key stale cancellation must fail while the original CAS cancellation succeeds",
+    "The first sandbox run could not create a /tmp Unix socket and was not counted; the same tests were rerun with the approved local fixture capability",
+    "The first harness draft used the wrong policy envelope and direct-script import path; both failed before acceptance and the final suite was rerun"
+  ],
+  "tests": {
+    "focused_passed": 29,
+    "focused_failed": 0,
+    "related_passed": 107,
+    "related_failed": 0,
+    "related_errors": 0,
+    "related_warnings": 2,
+    "temporary_postgresql_only": true,
+    "latest_collection_files": 239,
+    "latest_collection_tests": 4735,
+    "latest_collection_executed_as_full_suite": false,
+    "previous_full_suite_reference": "v0.189: 4706/4706 passed before the v0.190-v0.192 packaging and journey tests"
+  },
+  "checks": {
+    "ruff": "passed",
+    "ruff_format": "passed: 749 files",
+    "mypy_packages": "passed: 431 source files",
+    "mypy_changed_verifiers": "passed: 2 source files with imports skipped after package sources were checked",
+    "compileall": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2718 fences=balanced",
+    "uv_lock_check_offline": "passed: 57 packages"
+  },
+  "live_effects": {
+    "cluster_reads": 0,
+    "cluster_writes": 0,
+    "host_service_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "p2_same_install_local_foundation": true,
+    "p2_full_user_execution_journey": false,
+    "p2_d1_live_host_or_managed_database": false,
+    "oidc_provider_or_live_sso": false,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p3_live_or_release_candidate": false
+  },
+  "next": "Extend the same installed environment through operator Credit/rates, bounded CPU execution, progress/ETA, worker restart and final settlement; use real dedicated inputs first if they arrive for P1-O3/P1-V1 then P1-V2 GPU"
+}

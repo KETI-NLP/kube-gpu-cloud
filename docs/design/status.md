@@ -1,3 +1,24 @@
+# v0.192 현재 상태 — 동일 offline 설치의 로컬 사용자 여정
+
+2026-09-27 KST. 기준 commit `5592df9`, DB schema061. [설계](release-installed-user-journey-v0192.md)와
+[증거 JSON](../evidence/release-installed-user-journey-v0192-2026-09-27.json)을 추가했다.
+
+dependency31+제품 wheel7을 source bridge 없는 새 venv에 완전 offline 설치한 뒤, 같은 설치의 실제 console
+entry point로 새 `/tmp` PostgreSQL init, API, 운영자 정책 게시, 사용자 draft/redaction/private spec/preflight,
+worker 2회, CAS 취소·stale 경쟁 거절, API 재시작, idempotency replay를 통과했다. 일반 응답은 private argv를
+숨기고 다른 프로젝트 조회는 404이며 Credit/원장/usage/release write는 없다.
+
+신규/확장 **29/29**, 관련 install·user workload·pilot TLS/bootstrap·Credit CLI **107/107 통과**(경고2),
+최신 전체 수집은 239파일·4,735건이다. 4,735건 전체를 이번 단계에서 실행한 것은 아니며 v0.189의 전체
+4,706/4,706과 구분한다. 이는 P2 동일 설치의 로컬 기반일 뿐 실제 실행·LWS/GPU·OIDC·pilot host/managed DB·
+정산·P3 수용이 아니다. 다음 독립 로컬 티켓은 같은 설치의 Credit/rate→bounded CPU 실행·진척/ETA→worker
+재시작·최종 정산이며, 실제 입력이 오면 P1-O3/P1-V1→P1-V2 GPU를 우선한다. 이후 P2-D1 live와 P3
+배포/복원을 수용한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.191 현재 상태 — lock-bound offline dependency wheelhouse
 
 2026-09-27 KST. 기준 commit `b570c51`, DB schema061. [설계](release-offline-wheelhouse-v0191.md)와

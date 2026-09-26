@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.192: [동일 offline 설치 사용자 여정](../../design/release-installed-user-journey-v0192.md)은
+dependency31+제품7을 빈 venv에 설치한 뒤 그 설치의 console entry point만으로 새 `/tmp` PostgreSQL init,
+API/CLI/worker, 정책·draft/redaction/private spec/preflight, CAS 취소·stale 거절, API 재시작과 idempotency replay를
+실행했다. 신규/확장 **29/29**, 관련 **107/107** 통과, 전체 4,735건은 수집만 했다. 이는 P2 동일 설치의 로컬
+기반이며 실제 실행/ETA/정산·OIDC·LWS/GPU·host/managed DB 수용은 아니다. 다음 독립 로컬 티켓은 같은 설치의
+Credit/rate→bounded CPU 실행·진척/ETA→worker 재시작·최종 정산이고, 실제 전용 입력이 오면 P1-O3/P1-V1→
+P1-V2를 우선한다.
+
 2026-09-27 v0.191: [offline dependency wheelhouse](../../design/release-offline-wheelhouse-v0191.md)는
 lock export requirements33 중 현재 x86_64 Linux 활성 wheel31과 제품 wheel7을 source bridge 없는 새 `/tmp` venv에
 offline/hash-only 설치했다. `pip check`, module7, CLI23, 신규 **20/20**, 관련 **55/55**를 통과했다. 최신 전체
