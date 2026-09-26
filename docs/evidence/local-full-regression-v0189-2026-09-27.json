@@ -1,0 +1,119 @@
+{
+  "revision": "v0.189-current-clean-local-full-regression",
+  "date": "2026-09-27",
+  "base_commit": "7bb2d6e",
+  "schema": 61,
+  "scope": "All 4,706 collected local tests after removing an unreviewed dynamic import from allocation_outbox, in four disjoint file shards",
+  "collection": {
+    "unique_file_count": 237,
+    "collected_total": 4706,
+    "collection_log_sha256": "58778575dd639db213fb46f6349f760efe6c99697f8446783030a885fb7e1bb8",
+    "shard_algorithm": "test files sorted by per-file case count descending and greedily assigned to the least-loaded of four disjoint shards",
+    "duplicate_file_count": 0,
+    "sorted_shard_file_union_sha256": "a260e266611bbb09fdb702937bcad7df1d0a2c4cc369b4f90c12e1f0b628047e"
+  },
+  "initial_run": {
+    "executed_total": 4706,
+    "passed_total": 4705,
+    "failed_total": 1,
+    "errors_total": 0,
+    "failed_test": "tests/test_nri_s1_archive_surface.py::test_current_first_party_archive_reference_inventory_is_reviewed",
+    "failure": "allocation_outbox.py exposed an unreviewed dynamic_call __import__ archive-surface reference",
+    "clean_full_suite": false
+  },
+  "fix": {
+    "file": "packages/agent/src/gpu_platform_agent/allocation_outbox.py",
+    "change": "replace dynamic __import__(\"json\") with static import json and json.loads",
+    "archive_inventory_allowlist_expanded": false,
+    "runtime_or_persistence_contract_changed": false,
+    "focused_files": 4,
+    "focused_passed": 24,
+    "focused_failed": 0,
+    "focused_warnings": 2
+  },
+  "post_fix_full_rerun": {
+    "executed_total": 4706,
+    "passed_total": 4706,
+    "failed_total": 0,
+    "errors_total": 0,
+    "skipped_total": 0,
+    "clean_full_suite": true,
+    "single_pytest_invocation": false,
+    "temporary_postgresql_only": true,
+    "preserved_database_contacts": 0,
+    "wall_elapsed_seconds": 2723,
+    "shards": [
+      {
+        "shard": 1,
+        "file_count": 59,
+        "collected": 1177,
+        "passed": 1177,
+        "failed": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 2311.91,
+        "file_list_sha256": "577a3fcada7619dc119bcbffaa119aa777fff41f94c36e1559bc4a69f3257696"
+      },
+      {
+        "shard": 2,
+        "file_count": 60,
+        "collected": 1177,
+        "passed": 1177,
+        "failed": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 2659.51,
+        "file_list_sha256": "1aa16af361b79774dd8fc511a9a58a90d4e6cec07fd6b1268d1fa0153d18982f"
+      },
+      {
+        "shard": 3,
+        "file_count": 59,
+        "collected": 1176,
+        "passed": 1176,
+        "failed": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 2718.03,
+        "file_list_sha256": "897d25e2cf77e7a3d45238221775514c134f539871b3079afe57fc6cb062a897"
+      },
+      {
+        "shard": 4,
+        "file_count": 59,
+        "collected": 1176,
+        "passed": 1176,
+        "failed": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 2644.24,
+        "file_list_sha256": "8501c13ff49f3106172ab598744f882c469d8ea527c4429f589b28e9327f498c"
+      }
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "ruff_format": "passed: 745 files",
+    "mypy_no_incremental": "passed: 431 source files",
+    "compileall": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2703 fences=balanced",
+    "podresources_proto": "current",
+    "nri_proto": "current",
+    "uv_lock_check_offline": "passed: 57 packages",
+    "wheel_build_offline": "passed: 7 wheels",
+    "agent_wheel_static_json_import_verified": true
+  },
+  "live_effects": {
+    "cluster_writes": 0,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0
+  },
+  "acceptance": {
+    "p3_rc_local_regression_gate_passed": true,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2_live": false,
+    "p3_live_or_rc": false
+  },
+  "next": "When dedicated target and private inputs are provided, run P1-O3/P1-V1 live authority-to-settlement acceptance; then P1-V2 GPU, P2 same-install user journey, and P3 deployment/restore acceptance"
+}

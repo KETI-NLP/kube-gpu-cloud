@@ -1,5 +1,6 @@
 """Owner-private allocation snapshot outbox with lookup-before-retry ACK."""
 
+import json
 import os
 import sqlite3
 import stat
@@ -26,7 +27,7 @@ def check(value, reason):
 
 
 def decode(raw):
-    value = __import__("json").loads(raw)
+    value = json.loads(raw)
     check(canonical(value).decode() == raw, "NonCanonicalRetainedJSON")
     return value
 

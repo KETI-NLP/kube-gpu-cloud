@@ -751,6 +751,11 @@ RC에서 전체 suite를 실행한다.
 190개 파일을 4개 비중복 샤드로 나눠 실행해 4,053/4,053을 확인했다. 여러 새 `/tmp` DB가 필요한
 로컬 실행 결과이며 아래 단일 명령이나 실제 pilot/원격 CI의 실행으로 바꾸어 보고하지 않는다.
 
+2026-09-27 [v0.189 최신 전체 회귀](../../evidence/local-full-regression-v0189-2026-09-27.json)는 237개 파일·
+4,706건을 같은 방식의 네 비중복 shard로 실행했다. 최초 1실패와 원인 수정 뒤 focused 24/24 및 네 shard
+전체 4,706/4,706 재실행을 분리해 기록했다. `.local/full-regression-v0189/`의 raw log와 shard 목록은
+private 개발 자료이며 tracked 증거에는 수치·목록 hash·실패 원인만 보존한다.
+
 ```bash
 .venv/bin/pytest -q > .local/handoff-sol-checks/full-suite.log 2>&1
 ```

@@ -1,3 +1,25 @@
+# v0.189 현재 상태 — 최신 소스 전체 로컬 회귀·archive surface 수정
+
+2026-09-27 KST. 기준 commit `7bb2d6e`, DB schema061. [회귀 기록](local-full-regression-v0189.md)과
+[증거 JSON](../evidence/local-full-regression-v0189-2026-09-27.json)을 추가했다.
+
+최신 237개 테스트 파일·4,706건을 비중복 4 shard로 실제 실행했다. 최초 실행은
+**4,705통과·1실패**였고 allocation outbox의 불필요한 `__import__("json")`을 archive surface 검사가
+탐지했다. 허용 목록을 넓히지 않고 대응 release outbox와 같이 정적 `import json`/`json.loads`로 수정했다.
+집중 **24/24 통과** 뒤 동일 수정 소스에서 네 shard 전체를 다시 실행해 **4,706/4,706 통과**,
+실패·오류·건너뜀 0을 확인했다.
+
+ruff/format 745파일, mypy 431 source, compileall, design check, PodResources/NRI proto, offline lock57과
+wheel7개를 통과했다. 새 `/tmp` PostgreSQL만 사용했고 보존35DB·cluster/host/managed DB/GPU/production
+accounting 변경은 0이다. 이는 P3-RC 로컬 회귀 준비 근거이지 실제 배포 수용은 아니다. 전용 target/RBAC와
+schema061 managed DB/private authority/source 입력이 없어 P1-O3/P1-V1/V2·P2 live·P3 live/restore는
+계속 미수용이다. 다음은 입력 제공 시 real relay→동일 user LWS→기존 settlement bridge의 정상/장애/
+재시작/응답 유실 P1 수용이며, 그 뒤 P1-V2 GPU→P2 동일 설치 사용자 여정→P3 배포/복원 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.188 현재 상태 — H200 LWS·Volcano 수용 권한 gate
 
 2026-09-27 KST. 기준 commit `97407e3`, DB schema061. [권한 gate](h200-serving-acceptance-permission-gate.md)와

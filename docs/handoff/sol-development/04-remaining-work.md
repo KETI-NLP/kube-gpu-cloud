@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.189: [최신 전체 로컬 회귀](../../design/local-full-regression-v0189.md)는 237파일·4,706건을
+비중복 4 shard로 실행했다. 최초 4,705통과·1실패에서 allocation outbox의 불필요한 동적 JSON import를
+archive surface 검사가 탐지했고, 허용 목록 확대 없이 정적 import로 수정했다. 집중 **24/24** 뒤 수정 소스
+전체를 재실행해 **4,706/4,706 통과**, 실패·오류·건너뜀0을 확인했다. P3-RC 로컬 회귀 준비일 뿐 live
+수용은 아니며, 다음 티켓은 전용 target/managed DB/source 입력에서 P1-O3 live/P1-V1 동일 run 수용이다.
+그 뒤 P1-V2 GPU→P2 동일 설치 사용자 여정→P3 배포/복원 수용을 진행한다.
+
 2026-09-27 v0.188: [H200 serving 권한 gate](../../design/h200-serving-acceptance-permission-gate.md)는
 LWS/Volcano CRD와 현재 유효 권한을 read-only로 대조했다. LWS GET만 가능하고 CREATE/DELETE는 거절되며
 NetworkPolicy·ResourceQuota·LimitRange CREATE도 없다. PodGroup CREATE 권한만으로 LWS 수명·격리 계약을
