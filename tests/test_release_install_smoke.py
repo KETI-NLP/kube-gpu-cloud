@@ -1,5 +1,6 @@
 """The release install smoke remains local packaging evidence, not host acceptance."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,10 +10,14 @@ import pytest
 from scripts.verify_release_install import (
     ENTRY_POINTS,
     MODULES,
+    _bounded_regular,
+    _dependency_wheel_manifest,
     _regular_executable,
     _run,
+    _stage_wheels,
     _validate_probe,
     _write_new,
+    verify_release_install,
 )
 
 
@@ -26,7 +31,7 @@ def fixture():
         for package, module in MODULES.items()
     }
     entry_points = {package: sorted(entries) for package, entries in ENTRY_POINTS.items()}
-    probe = {"packages": packages, "entry_points": entry_points}
+    probe = {"packages": packages, "entry_points": entry_points, "dependencies": {}}
     manifest = {"packages": {package: "a" * 64 for package in MODULES}}
     return probe, manifest
 
@@ -36,6 +41,109 @@ def test_probe_binds_exact_product_modules_and_unique_entry_points():
     assert _validate_probe(probe, manifest) == sorted(
         entry for entries in ENTRY_POINTS.values() for entry in entries
     )
+
+
+def test_probe_binds_exact_dependency_wheel_versions():
+    probe, manifest = fixture()
+    dependency_manifest = {
+        "packages": {
+            "anyio": {"version": "4.15.1"},
+            "grpcio": {"version": "1.84.0"},
+        }
+    }
+    probe["dependencies"] = {"anyio": "4.15.1", "grpcio": "1.84.0"}
+    assert len(_validate_probe(probe, manifest, dependency_manifest)) == 23
+    probe["dependencies"]["grpcio"] = "1.83.0"
+    with pytest.raises(ValueError, match="dependency set changed"):
+        _validate_probe(probe, manifest, dependency_manifest)
+
+
+def test_dependency_wheel_manifest_requires_exact_hash_pinned_wheels(tmp_path):
+    wheel = tmp_path / "anyio-4.15.1-py3-none-any.whl"
+    wheel.write_bytes(b"wheel")
+    wheel.chmod(0o644)
+    digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+    requirements = f"anyio==4.15.1 --hash=sha256:{digest}\n".encode()
+    result = _dependency_wheel_manifest(tmp_path, requirements)
+    assert result["packages"] == {
+        "anyio": {"filename": wheel.name, "sha256": digest, "version": "4.15.1"}
+    }
+    wheel.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="hash is not pinned"):
+        _dependency_wheel_manifest(tmp_path, requirements)
+
+
+def test_dependency_wheel_manifest_rejects_extra_duplicate_or_writable(tmp_path):
+    wheel = tmp_path / "anyio-4.15.1-py3-none-any.whl"
+    wheel.write_bytes(b"one")
+    wheel.chmod(0o644)
+    other = tmp_path / "anyio-4.15.1-1-py3-none-any.whl"
+    other.write_bytes(b"two")
+    other.chmod(0o644)
+    requirements = (
+        f"anyio==4.15.1 --hash=sha256:{hashlib.sha256(b'one').hexdigest()} "
+        f"--hash=sha256:{hashlib.sha256(b'two').hexdigest()}\n"
+    ).encode()
+    with pytest.raises(ValueError, match="exactly one"):
+        _dependency_wheel_manifest(tmp_path, requirements)
+    other.unlink()
+    wheel.chmod(0o664)
+    with pytest.raises(ValueError, match="owner non-writable"):
+        _dependency_wheel_manifest(tmp_path, requirements)
+    wheel.chmod(0o644)
+    (tmp_path / "unexpected.txt").write_text("unexpected")
+    with pytest.raises(ValueError, match="wheel-only"):
+        _dependency_wheel_manifest(tmp_path, requirements)
+
+
+def test_mutable_development_lock_is_bounded_but_release_inputs_are_not(tmp_path):
+    source = tmp_path / "uv.lock"
+    source.write_bytes(b"locked")
+    source.chmod(0o664)
+    assert _bounded_regular(source, 64, allow_group_write=True) == b"locked"
+    with pytest.raises(ValueError, match="owner non-writable"):
+        _bounded_regular(source, 64)
+    source.chmod(0o666)
+    with pytest.raises(ValueError, match="owner non-writable"):
+        _bounded_regular(source, 64, allow_group_write=True)
+
+
+def test_staging_copies_only_the_exact_reviewed_wheel_bytes(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    one = source / "one.whl"
+    two = source / "two.whl"
+    one.write_bytes(b"one")
+    two.write_bytes(b"two")
+    one.chmod(0o644)
+    two.chmod(0o644)
+    hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in (one, two)}
+    staged = _stage_wheels([one, two], tmp_path / "staged", hashes)
+    assert [path.read_bytes() for path in staged] == [b"one", b"two"]
+    assert all((os.stat(path).st_mode & 0o777) == 0o600 for path in staged)
+    one.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="staging input changed"):
+        _stage_wheels([one, two], tmp_path / "changed", hashes)
+
+
+def test_dependency_modes_are_complete_and_mutually_exclusive(tmp_path):
+    with pytest.raises(ValueError, match="complete release dependency wheelhouse inputs"):
+        verify_release_install(
+            tmp_path,
+            tmp_path / "uv",
+            tmp_path / "python",
+            project_root=tmp_path,
+        )
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        verify_release_install(
+            tmp_path,
+            tmp_path / "uv",
+            tmp_path / "python",
+            dependency_site=tmp_path,
+            project_root=tmp_path,
+            dependency_requirements=tmp_path / "requirements.txt",
+            dependency_wheelhouse=tmp_path / "wheels",
+        )
 
 
 @pytest.mark.parametrize(

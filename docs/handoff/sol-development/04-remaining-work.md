@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.191: [offline dependency wheelhouse](../../design/release-offline-wheelhouse-v0191.md)는
+lock export requirements33 중 현재 x86_64 Linux 활성 wheel31과 제품 wheel7을 source bridge 없는 새 `/tmp` venv에
+offline/hash-only 설치했다. `pip check`, module7, CLI23, 신규 **20/20**, 관련 **55/55**를 통과했다. 최신 전체
+4,726건은 수집만 했다. aarch64·취약점/license·pilot host 수용은 아니며 다음은 실제 P1-O3/P1-V1 입력 또는
+선언 target artifact와 P2 동일 설치 사용자 여정이다.
+
 2026-09-27 v0.190: [release wheel 설치 smoke](../../design/release-wheel-install-smoke-v0190.md)는 제품 wheel
 7개를 ambient Python 환경이 제거된 새 `/tmp` venv에 실제 설치하고, 제품 module 7/7의 설치 경로와 console
 entry point 23/23 실행을 검증했다. 신규 **14/14**, 관련 **49/49** 통과이며 최신 전체는 238파일·4,720건을

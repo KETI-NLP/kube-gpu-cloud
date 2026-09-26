@@ -1,3 +1,23 @@
+# v0.191 현재 상태 — lock-bound offline dependency wheelhouse
+
+2026-09-27 KST. 기준 commit `b570c51`, DB schema061. [설계](release-offline-wheelhouse-v0191.md)와
+[증거 JSON](../evidence/release-offline-wheelhouse-v0191-2026-09-27.json)을 추가했다.
+
+현재 `uv.lock` runtime graph의 hash-pinned requirements33에서 Linux 활성 wheel31을 binary-only로 취득했다.
+취득은 PyPI network를 사용했지만 최종 검증은 빈 cache, `--offline --no-index --require-hashes`에서 dependency31+
+제품7을 새 `/tmp` venv에 설치했다. source bridge 없이 `pip check`, 제품 module7, 고정 CLI23을 통과했다.
+검증 bytes는 설치 전에 private staging으로 복사하고 원본 경로 교체를 차단한다. lock은 변경하지 않고 전후 bytes를
+재검사한다.
+
+신규/확장 **20/20**, 관련 배포·경계 **55/55 통과**(경고2), 최신 전체 수집은 238파일·4,726건이다.
+4,726건 전체를 이번 단계에서 실행한 것은 아니며 v0.189의 전체 4,706/4,706과 구분한다. 현재 target은
+CPython3.12/x86_64 GNU Linux뿐이며 aarch64·취약점/license·실제 pilot host/DB/cluster/GPU/RC 수용이 아니다.
+다음은 실제 입력의 P1-O3/P1-V1→P1-V2 GPU→P2 동일 설치 사용자 여정→P3 배포/복원 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.190 현재 상태 — release wheel 새 환경 설치 smoke
 
 2026-09-27 KST. 기준 commit `b4e62e7`, DB schema061. [설계](release-wheel-install-smoke-v0190.md)와

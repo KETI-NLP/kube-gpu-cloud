@@ -1,0 +1,98 @@
+{
+  "revision": "v0.191-lock-bound-offline-dependency-wheelhouse",
+  "date": "2026-09-27",
+  "base_commit": "b570c51",
+  "schema": 61,
+  "scope": "CPython 3.12 x86_64 GNU/Linux runtime dependency wheelhouse and fully offline fresh-venv installation of 31 third-party plus 7 product wheels",
+  "contract": "gpu-platform-release-install-smoke/v2",
+  "lock": {
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "uv_lock_modified": false,
+    "export_arguments": "--all-packages --no-dev --no-emit-workspace --frozen --format requirements.txt --no-header --no-annotate",
+    "requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "requirements_rows": 33,
+    "inactive_windows_marker_rows": 2,
+    "active_linux_dependency_rows": 31
+  },
+  "acquisition": {
+    "network_used": true,
+    "source": "PyPI default simple index through isolated pip download",
+    "require_hashes": true,
+    "only_binary": true,
+    "dependency_resolution_disabled": true,
+    "downloaded_wheels": 31,
+    "downloaded_bytes_approximate": "23 MiB",
+    "product_or_lock_files_downloaded": false
+  },
+  "actual_offline_install": {
+    "network_used": false,
+    "source_wheel_set": ".local/wheels-v0189",
+    "dependency_wheelhouse": ".local/wheelhouse-v0191/dependencies",
+    "wheel_manifest_sha256": "6f951d808911940ab1b824bb21307e580ea0244c19469e07b2ab61e65e2423de",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "receipt_sha256": "1d0b916835f86ac1da87d48c2726eb814fdd80cf46e287982d5d678cd1d0aeba",
+    "receipt_mode": "0600",
+    "python_version": "3.12.10",
+    "architecture": "x86_64",
+    "dependency_wheels_installed": 31,
+    "product_wheels_installed": 7,
+    "product_modules_from_fresh_environment": 7,
+    "console_entry_points_executed": 23,
+    "uv_pip_check": "passed",
+    "development_dependency_bridge_used": false,
+    "verified_inputs_staged_owner_private_before_install": true,
+    "temporary_install_environment_removed": true
+  },
+  "negative_and_failure_evidence": [
+    "Partial dependency wheelhouse arguments are rejected",
+    "Development dependency bridge and complete wheelhouse are mutually exclusive",
+    "Missing, extra, duplicate, wrong-version, wrong-module, and source-shadow product surfaces are rejected",
+    "Dependency version drift is rejected",
+    "Unpinned hash, duplicate package wheel, writable wheel, and non-wheel files are rejected",
+    "Staging rejects bytes outside the reviewed digest set",
+    "Subprocess failure and output overflow fail closed",
+    "Existing output receipt is never overwritten",
+    "First complete run rejected mode0664 release wheel inputs; wheelhouse was changed to 0644 while uv.lock remained byte-preserved"
+  ],
+  "tests": {
+    "focused_passed": 20,
+    "focused_failed": 0,
+    "related_final_passed": 55,
+    "related_final_failed": 0,
+    "related_final_errors": 0,
+    "related_warnings": 2,
+    "temporary_postgresql_only": true,
+    "latest_collection_files": 238,
+    "latest_collection_tests": 4726,
+    "latest_collection_executed_as_full_suite": false,
+    "previous_full_suite_reference": "v0.189: 4706/4706 passed before the v0.190-v0.191 packaging tests"
+  },
+  "checks": {
+    "ruff": "passed",
+    "ruff_format": "passed: 747 files",
+    "mypy_no_incremental": "passed: 432 source files",
+    "compileall": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2713 fences=balanced",
+    "uv_lock_check_offline": "passed: 57 packages"
+  },
+  "live_effects": {
+    "cluster_reads": 0,
+    "cluster_writes": 0,
+    "host_service_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "x86_64_runtime_dependency_wheelhouse": true,
+    "p3_rc_local_package_gate_passed": true,
+    "aarch64_or_other_platform_wheelhouse": false,
+    "vulnerability_and_license_policy": false,
+    "p2_d1_live_host": false,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p3_live_or_rc": false
+  },
+  "next": "Use dedicated pilot target, schema061 managed DB, and private authority inputs for P1-O3/P1-V1; otherwise continue the declared-target artifact and same-install P2 journey without treating x86_64 local packaging as live acceptance"
+}

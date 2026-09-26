@@ -80,6 +80,21 @@ PYTHONPATH=packages/server/src .venv/bin/python scripts/verify_release_install.p
 
 성공 receipt도 `pilot_host_accepted=false`, `release_candidate_accepted=false`이며 cluster/DB/systemd에 접촉하지 않는다.
 
+v0.191의 선호 경로는 현재 lock export와 exact한 requirements 및 target별 binary wheelhouse를 사용한다. wheel 취득
+단계의 network 사용과 최종 offline 설치를 구분한다. 아래 최종 검증은 network를 사용하지 않으며 검증된 bytes를
+private `/tmp` staging에 복사한 뒤 설치한다.
+
+```bash
+PYTHONPATH=packages/server/src .venv/bin/python scripts/verify_release_install.py \
+  --wheel-dir /absolute/reviewed/product-wheels --uv .venv/bin/uv --python .venv/bin/python \
+  --project-root /home/san/backup/gpu_platform/platform \
+  --dependency-requirements /absolute/private/requirements.txt \
+  --dependency-wheelhouse /absolute/reviewed/dependency-wheels \
+  --output /new/private/release-install-receipt.json
+```
+
+성공은 receipt의 Python/architecture에만 해당한다. 다른 architecture나 image, 실제 host service 수용으로 확대하지 않는다.
+
 ```bash
 gpu-platform-deploy manifest --wheel-dir /absolute/path/to/reviewed-wheels
 gpu-platform-deploy plan --config /absolute/private/path/pilot.json
