@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.193: [동일 설치 Credit·정산 여정](../../design/release-installed-accounting-journey-v0193.md)은
+dependency31+제품7을 offline 설치한 같은 venv에서 rate/binding/grant/budget/enforcement→central admission→
+명시적 `DurableFakeRuntime` Running→API 재시작→취소/멱등 replay→기존 settlement로 hold Released·reservation0·
+Charge1·resource ledger 불변 재실행을 검증했다. 등록 agent 없는 user-workload start는 reservation 없이 실패한다.
+신규/확장 **39/39**, 관련 **155/155** 통과, 전체 4,745건은 수집만 했다. fixture 회계는 변경됐지만 실제 user
+program/agent/cluster/GPU/P1/P2 live/P3 증거는 아니다. 다음 독립 로컬 티켓은 동일 설치물의 pilot TLS
+`migrate→DB-owner bootstrap→distinct-role check`이며 실제 전용 입력이 오면 P1-O3/P1-V1→P1-V2를 우선한다.
+
 2026-09-27 v0.192: [동일 offline 설치 사용자 여정](../../design/release-installed-user-journey-v0192.md)은
 dependency31+제품7을 빈 venv에 설치한 뒤 그 설치의 console entry point만으로 새 `/tmp` PostgreSQL init,
 API/CLI/worker, 정책·draft/redaction/private spec/preflight, CAS 취소·stale 거절, API 재시작과 idempotency replay를

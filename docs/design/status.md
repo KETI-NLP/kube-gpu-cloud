@@ -1,3 +1,26 @@
+# v0.193 현재 상태 — 동일 offline 설치의 Credit·원장 정산 여정
+
+2026-09-27 KST. 기준 commit `f529d41`, DB schema061.
+[설계](release-installed-accounting-journey-v0193.md)와
+[증거 JSON](../evidence/release-installed-accounting-journey-v0193-2026-09-27.json)을 추가했다.
+
+dependency31+제품7을 완전 offline 설치한 같은 venv에서 운영자 rate/binding/grant/4-scope budget/enforcement,
+사용자 quote, 기존 central admission과 worker를 거쳐 모의 allocation을 Running으로 만들었다. progress/ETA는
+`missing-report`이며 회계·기한 권한이 아니다. API 재시작 뒤 상태를 복구하고 CLI 취소·멱등 replay→기존
+settlement UoW로 hold Released·reservation0·Charge1·resource ledger를 확인했으며 후속 worker 재실행은 불변이다.
+등록 agent 없는 `user-workload:start`는 계속 실패하고 reservation을 만들지 않는다.
+
+신규/확장 **39/39**, 관련 Credit·CPU agent·progress/ETA·HTTP process **155/155 통과**(경고2), 최신 전체
+수집은 239파일·4,745건이다. 4,745건 전체를 이번 단계에서 실행한 것은 아니며 v0.189의 4,706/4,706과
+구분한다. fixture Credit/원장은 변경됐지만 production accounting·보존DB·cluster/host/GPU 변경은 0이다.
+이는 `DurableFakeRuntime` 정산 수용이며 실제 user program/agent/Kubernetes/LWS/GPU/P1/P2 live/P3 수용이 아니다.
+다음 독립 로컬 티켓은 동일 설치물의 pilot TLS `migrate→DB-owner bootstrap→distinct-role check`다. 실제 전용
+입력이 오면 P1-O3/P1-V1→P1-V2 GPU를 우선한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.192 현재 상태 — 동일 offline 설치의 로컬 사용자 여정
 
 2026-09-27 KST. 기준 commit `5592df9`, DB schema061. [설계](release-installed-user-journey-v0192.md)와

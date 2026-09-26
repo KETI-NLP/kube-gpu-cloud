@@ -328,6 +328,7 @@ def verify_release_install(
     dependency_requirements=None,
     dependency_wheelhouse=None,
     run_user_journey=False,
+    run_execution_journey=False,
 ):
     wheel_dir = Path(wheel_dir).resolve()
     uv = Path(uv).resolve()
@@ -339,8 +340,10 @@ def verify_release_install(
         raise ValueError("complete release dependency wheelhouse inputs required")
     if dependency_site is not None and complete_wheelhouse:
         raise ValueError("release dependency bridge and wheelhouse are mutually exclusive")
-    if run_user_journey and not complete_wheelhouse:
+    if (run_user_journey or run_execution_journey) and not complete_wheelhouse:
         raise ValueError("release user journey requires the complete dependency wheelhouse")
+    if run_user_journey and run_execution_journey:
+        raise ValueError("choose one release user journey depth")
     project_root = Path(project_root).resolve() if project_root else None
     dependency_requirements = (
         Path(dependency_requirements).resolve() if dependency_requirements else None
@@ -449,7 +452,7 @@ def verify_release_install(
             executable = environment / "bin" / entry
             _regular_executable(executable)
             _run([executable, "--help"], env=smoke_env)
-        if run_user_journey:
+        if run_user_journey or run_execution_journey:
             if __package__:
                 from scripts.release_user_journey import verify_release_user_journey
             else:
@@ -459,6 +462,7 @@ def verify_release_install(
                 environment,
                 root / "user-journey",
                 base_env=command_env,
+                include_execution=run_execution_journey,
             )
         if (
             complete_wheelhouse
@@ -495,7 +499,11 @@ def verify_release_install(
     }
     if journey is not None:
         result = {
-            "contract": "gpu-platform-installed-release-user-journey/v1",
+            "contract": (
+                "gpu-platform-installed-release-execution-journey/v1"
+                if run_execution_journey
+                else "gpu-platform-installed-release-user-journey/v1"
+            ),
             "release_install_contract": CONTRACT,
             **{key: value for key, value in result.items() if key != "contract"},
             "user_journey": journey,
@@ -513,6 +521,7 @@ def main():
     parser.add_argument("--dependency-requirements", type=Path)
     parser.add_argument("--dependency-wheelhouse", type=Path)
     parser.add_argument("--run-user-journey", action="store_true")
+    parser.add_argument("--run-execution-journey", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     result = verify_release_install(
@@ -524,6 +533,7 @@ def main():
         dependency_requirements=args.dependency_requirements,
         dependency_wheelhouse=args.dependency_wheelhouse,
         run_user_journey=args.run_user_journey,
+        run_execution_journey=args.run_execution_journey,
     )
     encoded = json.dumps(result, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     if args.output:

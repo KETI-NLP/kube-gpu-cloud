@@ -156,6 +156,20 @@ def test_user_journey_requires_complete_dependency_wheelhouse(tmp_path):
         )
 
 
+def test_user_journey_depth_is_explicit_and_exclusive(tmp_path):
+    with pytest.raises(ValueError, match="choose one"):
+        verify_release_install(
+            tmp_path,
+            tmp_path / "uv",
+            tmp_path / "python",
+            project_root=tmp_path,
+            dependency_requirements=tmp_path / "requirements.txt",
+            dependency_wheelhouse=tmp_path / "wheels",
+            run_user_journey=True,
+            run_execution_journey=True,
+        )
+
+
 @pytest.mark.parametrize(
     ("fault", "message"),
     [
