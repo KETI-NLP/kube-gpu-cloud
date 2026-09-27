@@ -146,17 +146,29 @@ def test_dependency_modes_are_complete_and_mutually_exclusive(tmp_path):
         )
 
 
-def test_user_journey_requires_complete_dependency_wheelhouse(tmp_path):
+@pytest.mark.parametrize(
+    "journey",
+    ["run_user_journey", "run_execution_journey", "run_pilot_database_journey"],
+)
+def test_journey_requires_complete_dependency_wheelhouse(tmp_path, journey):
     with pytest.raises(ValueError, match="complete dependency wheelhouse"):
         verify_release_install(
             tmp_path,
             tmp_path / "uv",
             tmp_path / "python",
-            run_user_journey=True,
+            **{journey: True},
         )
 
 
-def test_user_journey_depth_is_explicit_and_exclusive(tmp_path):
+@pytest.mark.parametrize(
+    "journeys",
+    [
+        {"run_user_journey": True, "run_execution_journey": True},
+        {"run_execution_journey": True, "run_pilot_database_journey": True},
+        {"run_user_journey": True, "run_pilot_database_journey": True},
+    ],
+)
+def test_user_journey_depth_is_explicit_and_exclusive(tmp_path, journeys):
     with pytest.raises(ValueError, match="choose one"):
         verify_release_install(
             tmp_path,
@@ -165,8 +177,7 @@ def test_user_journey_depth_is_explicit_and_exclusive(tmp_path):
             project_root=tmp_path,
             dependency_requirements=tmp_path / "requirements.txt",
             dependency_wheelhouse=tmp_path / "wheels",
-            run_user_journey=True,
-            run_execution_journey=True,
+            **journeys,
         )
 
 

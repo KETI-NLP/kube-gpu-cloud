@@ -1,3 +1,28 @@
+# v0.194 현재 상태 — 동일 offline 설치의 pilot TLS DB 역할 여정
+
+2026-09-27 KST. 기준 commit `85cb519`, DB schema061.
+[설계](release-installed-pilot-database-journey-v0194.md)와
+[증거 JSON](../evidence/release-installed-pilot-database-journey-v0194-2026-09-27.json)을 추가했다.
+
+dependency31+제품7을 완전 offline 설치한 새 venv의 실제 deploy/server/bootstrap entry point로
+`plan→migrate→DB-owner bootstrap→check`를 실행했다. 새 `/tmp` PostgreSQL 앞 시험 TLS terminator에서 서로 다른
+SCRAM/verify-full role5개를 사용했고 schema061, migration owner, runtime 비특권·fake_runtime 제외를 확인했다.
+기존 bootstrap/Credit 경로의 tenant·Grant·posting·audit는 각 1개이며 bootstrap/migration/check replay 뒤 불변이다.
+plaintext startup과 TLS downgrade도 거절됐다.
+
+신규/확장 **35/35**, 관련 pilot deployment·bootstrap·DB TLS **76/76 통과**(경고2), 최신 전체 수집은
+240파일·4,758건이다. 전체 4,758건을 이번 단계에서 실행한 것은 아니며 v0.189의 4,706/4,706과 구분한다.
+실제 offline receipt는 TLS 연결 36회를 기록했다. 이는 package→DB fixture gate이며 test TLS proxy는 managed DB가
+아니다. 실제 host/systemd·API listener·IdP·backup/WAL·cluster/GPU·production accounting·P3 수용은 0이다.
+
+다음 독립 로컬 티켓은 동일 설치물의 pilot API TLS와 네 runtime process를 existing service bundle→isolated
+install root→reconcile receipt에 연결해 preflight/start/restart/readiness를 검증하는 것이다. 실제 전용 managed
+DB/host 또는 P1 authority 입력이 확보되면 해당 live 수용을 우선한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.193 현재 상태 — 동일 offline 설치의 Credit·원장 정산 여정
 
 2026-09-27 KST. 기준 commit `f529d41`, DB schema061.

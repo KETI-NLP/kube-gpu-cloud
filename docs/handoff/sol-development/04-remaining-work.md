@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.194: [동일 설치 pilot DB 여정](../../design/release-installed-pilot-database-journey-v0194.md)은
+dependency31+제품7의 새 offline venv에서 실제 deploy/server/bootstrap entry point로
+`plan→migrate→DB-owner bootstrap→check`를 수행했다. 시험 TLS PostgreSQL에서 distinct role5·schema061·runtime
+비특권/fake_runtime 제외, 기존 Credit Grant/posting/audit 각 1개와 bootstrap/migration/check replay 불변,
+plaintext/TLS downgrade 거절을 확인했다. 신규/확장 **35/35**, 관련 **76/76** 통과, 전체 4,758건은 수집만 했다.
+이는 package→DB local fixture gate이며 managed DB/host/API listener/IdP/cluster/GPU/P3 수용은 아니다. 다음은 같은
+설치의 service bundle→isolated install root→process reconcile과 pilot API TLS/runtime process readiness 여정이다.
+
 2026-09-27 v0.193: [동일 설치 Credit·정산 여정](../../design/release-installed-accounting-journey-v0193.md)은
 dependency31+제품7을 offline 설치한 같은 venv에서 rate/binding/grant/budget/enforcement→central admission→
 명시적 `DurableFakeRuntime` Running→API 재시작→취소/멱등 replay→기존 settlement로 hold Released·reservation0·
