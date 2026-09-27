@@ -17,6 +17,13 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.227 current image gate는 현재 source wheel4+고정 dependency10+pcre2 patch를 `--network none --pull=false`로
+AMD64 image에 빌드했다. image/install 계약 **106/106**과 import/smoke 관련7파일 **129/129**를 실제 실행·통과했다.
+전체5,088건은 수집만 했으며 최신 전체 실행은 v0.224의5,070/5,070이다. actual 증거는 dry-run4/4, durable transfer
+ACK, import terminal, 독립 `ctr images list/check`, GPU0 smoke terminal/log, 두 cleanup receipt와 최종 다섯 이름 부재를
+모두 요구한다. cleanup 뒤 ref/content 확인은 정확한 RKE2 socket `/run/k3s/containerd/containerd.sock`을 명시해야 한다.
+API absence만으로 node image/GPU/회계 반환을 선언하지 않는다. RepoDigest·signature·full SBOM/multi-arch도 별도다.
+
 v0.226의 synchronized socket-session 집중 범위는 **51/51**, 전체 NRI+사용자 LWS는 **676/676** 통과했다.
 현재 전체5,088건은 수집만 했고 최신 전체 실행은 v0.224의5,070/5,070이다. 제한 sandbox에서 Unix socket bind가
 EPERM으로 실패한 16건은 제품 실패와 분리하고 같은 목록을 socket 허용 환경에서 재실행했다. 정상 ready, Configure만

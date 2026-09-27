@@ -2,6 +2,10 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.227: **[current NRI image actual import와 CPU 수용](nri-s1-current-image-import-v0227.md)을 완료했다.** 현재
+source image를 offline build/inspect하고 승인된 pilot에서 TLS import·독립 ref/content·GPU0 smoke·UID cleanup을 실제
+검증했다. 다음은 별도 영향 대조를 거친 actual socket lease/raw/ACK와 기존 settlement다.
+
 v0.97: **[DB-owner offline 운영 초기 구성](operating-bootstrap.md)을 구현했다.** 기존 Credit/policy 저장 경로를 한 트랜잭션에서 재사용하며 완료 receipt, replay/경합/rollback, 비밀 비출력을 새 임시 DB에서 검증했다. P2-A2 CLI credential 수명과 P2-D1 설치는 남는다.
 
 아래는 이전 단계 기록이다.

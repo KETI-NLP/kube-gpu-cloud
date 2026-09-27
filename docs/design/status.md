@@ -1,3 +1,29 @@
+# v0.227 현재 상태 — current NRI image actual import와 CPU 수용
+
+2026-09-28 KST. 기준 commit `dae6dcb`, DB schema061.
+[설계](nri-s1-current-image-import-v0227.md)와
+[증거 JSON](../evidence/nri-s1-current-image-import-v0227-2026-09-28.json)을 추가했다.
+
+현재 source wheel4+dependency10+pcre2 patch를 network 없이 AMD64 image ID `0246588d…f0274`로 빌드하고
+restricted local runtime과 image source hash를 검증했다. 승인된 격리 pilot에서 Secret 포함 dry-run4/4,
+78,358,690-byte TLS+bearer exact transfer와 durable ACK, `workstation1` containerd import를 수행했다. import Pod는
+exit0/restart0이고 독립 helper가 qualified ref, OCI index `4906b08c…0912`, current content ready를 확인했다.
+
+hostPath/GPU0 smoke도 strict dry-run 뒤 실제 Succeeded/Completed/exit0/restart0, exact imageID와 단일 marker를
+통과했다. smoke1+import4 객체는 immutable journal의 event-head CAS와 known UID precondition으로 모두 정리했고,
+다섯 이름 부재와 별도로 node ref/content 보존·listener0·target UID/boot 불변을 확인했다. API404를 node image/GPU/
+회계 반환으로 해석하지 않았다. runtime restart/image GC/NRI socket·host permission/GPU/DB·회계 변경은0이다.
+
+image/install 계약 **106/106**, import/smoke 관련 **129/129** 통과(각 경고2). 전체 **5,088건은 수집만** 했고 최신
+전체 실행은 v0.224의 **5,070/5,070**이다. RepoDigest·새 full SBOM/signature/multi-arch는 미수용이다. actual socket
+lease/raw/head/ACK·Gap/replay/restart와 allocation/fence/전체 반환·settlement/GPU도 남았다. 다음은 새 user LWS/source에
+current image를 묶고 exact socket inode/owner/mode와 host journal 영향을 승인 범위와 대조한 뒤 bounded lease→즉시
+원복→기존 central settlement를 실제 검증하는 것이다. 이어 현재 지원 GPU로 P1-V2를 수행하며 H200은 필수가 아니다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.226 현재 상태 — NRI 동기화 완료와 소켓 lease 원복 결합
 
 2026-09-28 KST. 기준 commit `8564080`, DB schema061.

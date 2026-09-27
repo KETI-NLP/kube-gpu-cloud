@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.227: [current image actual import와 CPU 수용](../../design/nri-s1-current-image-import-v0227.md)은
+v0.226 source를 network 없이 AMD64 image로 만들고 제한 runtime/image source를 검증한 뒤, 승인된 격리 pilot에서
+Secret 포함 dry-run4/4→TLS/ACK→`workstation1` containerd import→독립 ref/content→hostPath/GPU0 CPU smoke→
+known UID cleanup을 실제 완료했다. image/install106/106과 import/smoke129/129가 통과했고 전체5,088건은 수집만 했다.
+임시 객체5개와 listener는0, 새 node image ref/content는 보존됐다. NRI socket/host permission·GPU·DB·회계 변경은0이며
+P1-O3/V1/V2는 미수용이다. 다음 필수 티켓은 새 실제 user LWS/source와 exact socket/host journal 영향을 현재 승인에
+대조해 bounded ready/lease/원복→raw/head/ACK·Gap/replay/restart→기존 중앙 settlement를 수행하는 것이다. 이어 현재
+지원 GPU로 P1-V2를 검증하며 H200은 필수가 아니다.
+
 2026-09-28 v0.226: [NRI 동기화 완료와 socket lease 원복 결합](../../design/nri-s1-synchronized-socket-session-v0226.md)은
 Register/Configure/final Synchronize 응답 뒤 source UID가 쓰는 내구 ready receipt와 root helper의 bounded plan/decision/
 same-inode restore/final receipt를 구현했다. timeout·invalid ready·apply unknown·결정 뒤 crash/restart·두 coordinator
