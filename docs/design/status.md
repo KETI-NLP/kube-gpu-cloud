@@ -1,3 +1,27 @@
+# v0.223 현재 상태 — 최신 wheel offline 설치·정산·복구 재수용
+
+2026-09-28 KST. 기준 commit `4477771`, DB schema061.
+[설계](current-offline-release-journey-v0223.md)와
+[증거 JSON](../evidence/current-offline-release-journey-v0223-2026-09-28.json)을 추가했다.
+
+최신 wheel의 실제 console script24개 중 v0.205 socket-lease가 release verifier의 과거23개 계약에서 누락된 회귀를
+실제 fresh install이 탐지했다. exact 목록을 보완하고 총계 이중 상수를 제거했으며 package7개 `pyproject.toml` scripts와
+verifier 계약을 직접 대조하는 시험을 추가했다.
+
+수정 뒤 dependency31+제품7을 source bridge·network 없이 새 venv에 설치해 module7·CLI24/24, 새 `/tmp` PostgreSQL의
+API·CLI·worker6 restart와 기존 중앙 정산·원장·Credit, actual dump/restore·candidate 동일성·합성 disposition 재시작과
+닫힌 process gate를 통과했다. focused57/57, 관련153/153 통과(경고2). 현재 전체5,070건은 수집만 했고 최신 전체 실행은
+v0.219의5,069/5,069다.
+
+actual current authority/독립 restore observer/off-host custody/managed DB/cluster/GPU/production accounting은0이며
+P2 live/P3 RC 수용이 아니다. H200은 이 gate에 필요하지 않다. 다음은 credential 회전+exact import 승인→actual import/
+verify/smoke/cleanup→새 LWS/source/socket lease→기존 중앙 settlement와 현재 GPU P1-V2다. 이후 실제 pilot host/managed
+DB P2/P3와 원격 CI를 완료한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.222 현재 상태 — current local release gate
 
 2026-09-28 KST. 기준 commit `0047f47`, DB schema061.

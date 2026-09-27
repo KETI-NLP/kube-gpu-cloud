@@ -1,0 +1,140 @@
+{
+  "revision": "v0.223-current-offline-release-disposition-journey",
+  "date": "2026-09-28",
+  "base_commit": "4477771",
+  "schema": 61,
+  "scope": "Current seven product wheels installed fully offline with 31 hash-pinned dependency wheels, followed by installed API/CLI/worker accounting, populated restore and synthetic disposition recovery",
+  "regression_found": {
+    "initial_result": "failed closed before database startup: installed release distribution changed",
+    "cause": "gpu-platform-nri-s1-socket-lease was added to the agent package metadata in v0.205 while the release verifier still expected the prior 23-entry-point contract",
+    "product_wheel_invalid": false,
+    "fix": [
+      "Add the socket-lease console script to the exact verifier contract",
+      "Derive the unique total from the per-package contract instead of a second numeric constant",
+      "Compare the verifier contract with all seven package pyproject project.scripts declarations"
+    ],
+    "current_console_entry_point_count": 24
+  },
+  "install": {
+    "network_used": false,
+    "source_bridge_used": false,
+    "python_version": "3.12.10",
+    "architecture": "x86_64",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "wheel_manifest_sha256": "aa0034a679263d74e1db98d0ddfd7b6be66baad28f607cea862b851124509875",
+    "dependency_wheels_installed": 31,
+    "product_wheels_installed": 7,
+    "product_modules_imported": 7,
+    "console_entry_points_executed": 24,
+    "pip_check": "passed",
+    "fresh_virtual_environment": true,
+    "temporary_environment_removed": true
+  },
+  "installed_journey": {
+    "fresh_postgresql_fixture": true,
+    "schema_migrated_and_local_identities_bootstrapped": true,
+    "installed_api_process_started": true,
+    "installed_cli_process_executed": true,
+    "installed_worker_restart_cycles": 6,
+    "existing_central_admission_and_settlement": true,
+    "central_ledger_settled": true,
+    "credit_hold_consumed_and_released": true,
+    "fixture_accounting_mutated": true,
+    "production_accounting_mutated": false,
+    "gpu_execution_attempted": false,
+    "live_user_program_executed": false
+  },
+  "restore_and_disposition": {
+    "populated_operational_graph_verified": true,
+    "actual_custom_pg_dump_created": true,
+    "actual_local_pg_restore_executed": true,
+    "candidate_database_equals_snapshot": true,
+    "reconciliation_restart_reverified": true,
+    "synthetic_restore_authorities_validated": true,
+    "actual_current_authority_validated": false,
+    "disposition_bundle_created_and_verified": true,
+    "disposition_restart_reverified": true,
+    "process_gate_closed_before_and_after_restart": true,
+    "database_restore_execution_independently_observed": false,
+    "off_host_custody_validated": false,
+    "external_artifact_semantics_validated": false,
+    "gpu_physical_return_validated": false,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false
+  },
+  "sandbox_diagnostic": {
+    "corrected_verifier_install_and_cli_probe_passed": true,
+    "temporary_postgresql_started": false,
+    "failure": "sandbox Unix-socket PostgreSQL pg_ctl start failure",
+    "product_result": "not judged",
+    "remaining_processes": 0,
+    "remaining_fixture_directories": 0,
+    "final_rerun_used_new_fixture": true
+  },
+  "receipt": {
+    "mode": "0600",
+    "hard_links": 1,
+    "bytes": 5166,
+    "sha256": "93bbbca2f7063b7eaa969959931392b6c28a9cf26f558d69a05bff91b1383e4b",
+    "temporary_copy_remaining_after_cleanup": false
+  },
+  "tests": {
+    "focused_collected": 57,
+    "focused_passed": 57,
+    "focused_failed": 0,
+    "focused_warnings": 2,
+    "related_collected": 153,
+    "related_passed": 153,
+    "related_failed": 0,
+    "related_errors": 0,
+    "related_skipped": 0,
+    "related_warnings": 2,
+    "related_elapsed_seconds": 202.34,
+    "current_whole_collection": 5070,
+    "current_whole_collection_log_sha256": "1fb8a3ea90c4ea30d6afdf0b4f6fe2487d2350a337a6b939fb6fb14bc00f1c63",
+    "current_whole_suite_executed": false,
+    "latest_full_suite_reference": "v0.219: 5069/5069 passed before the v0.223 verifier and one-test change"
+  },
+  "checks": {
+    "ruff": "passed: packages scripts tests",
+    "ruff_format": "passed: 783 files",
+    "compileall": "passed: packages scripts tests",
+    "openapi": "current",
+    "podresources_proto": "current",
+    "nri_proto": "current",
+    "uv_lock_check_offline": "passed: 57 packages",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2875 fences=balanced"
+  },
+  "preservation": {
+    "schema": 61,
+    "sql_001_through_061_changed": false,
+    "uv_lock_changed": false,
+    "preserved_database_contacts": 0,
+    "temporary_postgresql_processes_remaining": 0,
+    "temporary_release_parent_remaining_after_cleanup": false
+  },
+  "live_effects": {
+    "cluster_contacts": 0,
+    "cluster_writes": 0,
+    "host_account_or_systemd_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0,
+    "network_downloads": 0
+  },
+  "acceptance": {
+    "p2_offline_installed_local_accounting_fixture": true,
+    "p2_live_same_deployment_user_journey": false,
+    "p3_local_populated_restore_reconciliation": true,
+    "p3_local_synthetic_disposition_gate": true,
+    "p3_actual_current_authority_or_activation": false,
+    "p3_full_regression_current_head": false,
+    "p3_live_or_release_candidate": false,
+    "h200_required_for_this_gate": false
+  },
+  "next": "After credential rotation and exact import approval, run the actual node import/ref-content/no-hostPath smoke cleanup chain, then fresh LWS source/socket lease through existing settlement and current-GPU P1-V2; complete the live pilot-host/managed-DB P2/P3 journey and remote CI separately."
+}

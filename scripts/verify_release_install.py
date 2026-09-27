@@ -44,6 +44,7 @@ ENTRY_POINTS = {
         "gpu-platform-nri-s1-pilot-lifecycle",
         "gpu-platform-nri-s1-pilot-rollback-step",
         "gpu-platform-nri-s1-render",
+        "gpu-platform-nri-s1-socket-lease",
         "gpu-platform-observer",
         "gpu-platform-pod-reports",
         "gpu-platform-report-relay",
@@ -287,7 +288,8 @@ def _validate_probe(probe, manifest, dependency_manifest=None):
         ):
             raise ValueError("installed release distribution changed")
         all_entries.extend(entries)
-    if len(all_entries) != len(set(all_entries)) or len(all_entries) != 23:
+    expected_entry_count = sum(len(entries) for entries in ENTRY_POINTS.values())
+    if len(all_entries) != len(set(all_entries)) or len(all_entries) != expected_entry_count:
         raise ValueError("release console entry point set is invalid")
     dependencies = probe["dependencies"]
     if not isinstance(dependencies, dict) or any(

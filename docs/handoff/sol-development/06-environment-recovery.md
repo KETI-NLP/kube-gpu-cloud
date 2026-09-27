@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.222의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.223의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -46,6 +46,10 @@ v0.221은 보존 Go toolchain/module cache로 checkpoint/NRI oracle을 offline �
 v0.222는 현재 tree 정적·생성물·offline lock과 제품 wheel7개/archive7/7/payload505/505 source-byte 일치를 재수용하고
 `/tmp` build/추출 directory를 삭제했다. Git remote가 없어 원격 CI는 실행하지 않았으며 cluster/host/managed DB/GPU·
 회계 변경은0이다. H200은 이 로컬 gate나 일반 NVIDIA GPU pilot의 선행 조건이 아니다.
+v0.223은 최신 wheel의 current console entry point24개를 fresh offline venv에서 실행하고 새 `/tmp` PostgreSQL로
+API·CLI·worker·중앙 정산·actual local dump/restore·합성 disposition 재시작을 다시 수용했다. 제한 sandbox의 최초
+`pg_ctl` 실패는 제품 판정에서 제외하고 socket 허용 환경의 새 fixture 결과와 분리했다. 실제 cluster/host/managed DB/
+GPU·production accounting 변경은0이고 exact 임시 parent는 삭제했다.
 
 ## 1. 개발 호스트와 실행 클러스터
 

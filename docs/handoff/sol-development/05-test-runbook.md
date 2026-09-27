@@ -17,6 +17,12 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.223부터 current 제품 console entry point 계약은 24개다. `gpu-platform-nri-s1-socket-lease`를 포함하며
+`tests/test_release_install_smoke.py`가 package7개 `pyproject.toml`의 실제 scripts와 verifier exact 목록을 대조한다.
+과거 v0.190~v0.199 기록의 CLI23은 당시 실행 결과로 보존하되 최신 install gate에 재사용하지 않는다. current wheel은
+dependency31+제품7/module7/CLI24/24, installed API·CLI·worker·중앙 정산·local dump/restore·합성 disposition을
+통과했다. 실제 authority/managed DB/GPU/P2 live/P3 RC 수용으로 확대하지 않는다.
+
 v0.222 current local release gate는 Ruff/format/mypy/compileall, OpenAPI·PodResources/NRI proto, design check,
 offline lock과 새 `/tmp` offline 제품 wheel7개를 재검사했다. wheel archive7/7과 dist-info 제외 payload505/505를
 각 package `src` 원문과 바이트 단위로 대조했다. 이는 v0.219 전체5,069/5,069와 v0.221 Go oracle의 현재

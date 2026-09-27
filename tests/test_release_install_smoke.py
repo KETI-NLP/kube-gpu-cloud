@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -38,9 +39,19 @@ def fixture():
 
 def test_probe_binds_exact_product_modules_and_unique_entry_points():
     probe, manifest = fixture()
-    assert _validate_probe(probe, manifest) == sorted(
-        entry for entries in ENTRY_POINTS.values() for entry in entries
-    )
+    entries = _validate_probe(probe, manifest)
+    assert entries == sorted(entry for entries in ENTRY_POINTS.values() for entry in entries)
+    assert len(entries) == 24
+    assert "gpu-platform-nri-s1-socket-lease" in entries
+
+
+def test_release_entry_point_contract_matches_package_metadata():
+    root = Path(__file__).resolve().parents[1]
+    declared = {}
+    for pyproject in sorted((root / "packages").glob("*/pyproject.toml")):
+        project = tomllib.loads(pyproject.read_text())["project"]
+        declared[project["name"]] = set(project.get("scripts", {}))
+    assert declared == ENTRY_POINTS
 
 
 def test_probe_binds_exact_dependency_wheel_versions():
@@ -52,7 +63,7 @@ def test_probe_binds_exact_dependency_wheel_versions():
         }
     }
     probe["dependencies"] = {"anyio": "4.15.1", "grpcio": "1.84.0"}
-    assert len(_validate_probe(probe, manifest, dependency_manifest)) == 23
+    assert len(_validate_probe(probe, manifest, dependency_manifest)) == 24
     probe["dependencies"]["grpcio"] = "1.83.0"
     with pytest.raises(ValueError, match="dependency set changed"):
         _validate_probe(probe, manifest, dependency_manifest)

@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.223: [current offline release journey](../../design/current-offline-release-journey-v0223.md)는
+v0.205 socket-lease CLI가 release verifier의 과거23개 계약에서 빠진 회귀를 실제 fresh install로 발견하고 package
+metadata 대조+현재24개 계약으로 수정했다. dependency31+제품7/module7/CLI24, 새 `/tmp` DB의 API·CLI·worker6회,
+기존 중앙 settlement·원장·Credit, actual local dump/restore와 합성 disposition 재시작을 통과했다. focused57/57,
+관련153/153이며 전체5,070건은 수집만 했다. actual authority/managed DB/cluster/GPU/production accounting은0이고
+다음 필수 조건은 v0.220 actual import 승인 chain이다. H200은 이 gate의 선행 조건이 아니다.
+
 2026-09-28 v0.222: [current local release gate](../../design/local-release-gate-v0222.md)는 현재 tree의 Ruff/format783,
 mypy433, compileall, OpenAPI·proto·design, offline lock57과 새 `/tmp` offline wheel7개/archive7/7/payload505/505
 source-byte 일치를 통과했다. v0.219 이후 product/test/workflow diff0이라 전체5,069/5,069 및 v0.221 Go oracle과
