@@ -1,3 +1,33 @@
+# v0.213 현재 상태 — exact transfer의 pre-204 내구 ACK
+
+2026-09-27 KST. 기준 commit `d2d11ae`, DB schema061.
+[설계](nri-s1-durable-transfer-ack-v0213.md)와
+[증거 JSON](../evidence/nri-s1-durable-transfer-ack-v0213-2026-09-27.json)을 추가했다.
+
+`serve_exact_artifact.py`의 stdout-only ACK 구간을 owner-private immutable receipt chain으로 교체했다. exact artifact/
+certificate/bearer·endpoint를 고정한 `Prepared`, socket bind 뒤 `Ready`, receiver ACK의 `AckCommitted` 또는 deadline의
+`TransferIncomplete`를 새0700 directory의 O_EXCL0600 event로 fsync한다. authenticated ACK event가 내구화되기 전에는
+HTTP204를 반환하지 않으며 event 기록 실패에서도 ACK count를 올리지 않는다. same-path 경쟁은 mkdir winner 하나만
+허용하고 기존/terminal path 재사용, receipt 변조·추가 file·chain drift를 offline verifier가 거절한다. stdout summary에는
+bearer 원문/hash가 없다.
+
+`AckCommitted`는 server가 receiver ACK를 보존했다는 뜻만 가진다. client의204 수신, 이후 `ctr import`, node
+content/ref, GPU·물리 반환, Credit/slot 권한은 모두 false다. 이를 명시적으로 분리해 전송 ACK를 import나 회계 수용으로
+승격하지 않는다.
+
+집중 **21/21**, NRI/renderer/lifecycle/transfer/materializer/probe 고유 관련 **635/635 통과**(경고2). 전체는
+**4,994건 수집만** 했고 최신 전체 실행은 v0.200의4,867/4,867이다. Ruff/format, mypy436 source, compileall,
+design check를 통과했다. 로컬 fixture만 사용했고 actual transfer, cluster object, node image, host permission, GPU,
+DB/회계 변경은0이다. H200은 이 gate의 필수 조건이 아니다.
+
+다음은 v0.212의 exact node-containerd 범위를 승인받아 새 credential/certificate/plan/attempt/transfer receipt로
+4 create→TLS/ACK→import Pod terminal/log→독립 node content/ref→no-hostPath smoke→journal UID 역순 cleanup을 실제
+수행하는 것이다. runtime restart, old image/content delete/GC, NRI chmod, GPU, DB/회계는 그 import 단계에 포함하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.212 현재 상태 — current credential custody와 import readiness
 
 2026-09-27 KST. 기준 commit `e813525`, DB schema061.

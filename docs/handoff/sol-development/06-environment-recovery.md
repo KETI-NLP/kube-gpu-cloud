@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.212의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.213의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -19,6 +19,8 @@ v0.211은 이 journal에 pinned HTTPS 한 객체 실행 CLI를 연결했지만 �
 v0.212는 current owner-only Rancher kubeconfig로 target 두 round와 SelfSubjectReview를 actual read-only 실행하고
 CA/token/private receipt 물질화와 offline verify를 마쳤다. 임시 credential directory는 삭제해 잔존0이고 actual
 object create/delete, image import, host permission, GPU, DB/회계 변경은0이다.
+v0.213은 exact transfer ACK를204 전 private hash-chain에 fsync하도록 로컬 구현·시험했다. actual transfer/server/
+cluster/node/host/GPU/DB 변경은0이다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -66,6 +68,11 @@ tar를 직접 제공하지 않는다. bind0.0.0.0, public CIDR, unprivate parent
 검사를 끄지 않는다. actual 실행의 ephemeral CA/key/token은 새 mode0700 directory/mode0600 files에 만들고, public
 CA만 ConfigMap, bearer만 Secret으로 투영한다. receiver ACK 뒤 server를 종료하고 key/token/수신 임시 bytes를
 삭제한다. ACK나 import 실패를 node image ready로 합성하지 않으며 old image/content를 지우지 않는다.
+
+v0.213부터 actual transfer CLI는 새 owner-private receipt directory도 필수다. `01-prepared`/`02-ready` 뒤 receiver
+ACK가 내구화돼야 `03-ack`과204가 나오며 timeout은 `03-failure`다. existing/terminal directory를 재사용하거나 event
+head를 편집하지 않는다. `AckCommitted`도 client가204를 받았거나 import가 실행됐다는 증거가 아니므로 import Pod와
+node content/ref/no-hostPath smoke를 별도로 확인한다.
 
 v0.209 dry-run plan hash `f3748a9c…9284`는 삭제한 임시 credential을 포함하므로 actual create에 재사용하지 않는다.
 재개할 때 current target과 helper `@sha256:c927adbc…029c`를 다시 읽고 새 owner-private credential/plan/hash를 만든다.

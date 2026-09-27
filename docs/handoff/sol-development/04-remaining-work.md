@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.213: [exact transfer 내구 ACK](../../design/nri-s1-durable-transfer-ack-v0213.md)는 기존 stdout-only
+결과 구간을 Prepared→Ready→AckCommitted/TransferIncomplete owner-private O_EXCL/fsync hash-chain으로 바꿨다. ACK
+event 기록 전204를 반환하지 않고 기록 실패·timeout·변조·path 재사용·동시 server를 닫는다. 집중21/21, 관련635/635,
+전체4,994건 수집이다. local fixture뿐이며 actual transfer/cluster/node/host/GPU/DB/회계 변경은0이다. durable ACK도
+client204 수신·node import/content·GPU/회계 권한은 아니다. 다음 필수 조건은 승인된 exact node-containerd 범위에서
+새 attempt의 actual4 create→TLS/ACK→import Pod terminal/log→독립 content/ref→no-hostPath smoke→UID cleanup이다.
+H200은 이 gate의 선행 조건이 아니다.
+
 2026-09-27 v0.212: [current credential·import readiness](../../design/nri-s1-current-import-readiness-v0212.md)는
 owner-only kubeconfig를 inherited descriptor로만 읽고 current target 두 round와 SelfSubjectReview 뒤에 새0700/0600
 경로로 CA/token/private receipt를 물질화하고 offline exact verify한다. stdout에는 token 원문/base64/hash가 없다.

@@ -1,0 +1,73 @@
+{
+  "revision": "v0.213-nri-s1-durable-transfer-ack",
+  "date": "2026-09-27",
+  "base_commit": "d2d11ae",
+  "schema": 61,
+  "scope": "Durable pre-204 receiver ACK evidence for one exact authenticated artifact server instance",
+  "implementation": {
+    "script": "scripts/serve_exact_artifact.py",
+    "contract": "gpu-platform-exact-artifact-transfer/v1",
+    "receipt_directory_owner_private": true,
+    "events": ["Prepared", "Ready", "AckCommitted", "TransferIncomplete"],
+    "o_excl_fsync_hash_chain": true,
+    "ack_event_durable_before_http_204": true,
+    "ack_write_failure_returns_204": false,
+    "existing_or_competing_directory_reused": false,
+    "offline_exact_verify": true,
+    "bearer_or_bearer_hash_in_stdout": false
+  },
+  "semantics": {
+    "ack_committed_means_server_persisted_receiver_ack": true,
+    "client_received_ack_response_verified": false,
+    "node_import_performed": false,
+    "node_content_or_reference_verified": false,
+    "gpu_or_accounting_authority": false,
+    "api_absence_or_pod_terminal_is_physical_release": false
+  },
+  "tests": {
+    "focused_transfer": {"collected": 21, "passed": 21, "warnings": 2},
+    "nri_renderer_lifecycle_transfer_materializer_probe_related": {
+      "collected": 635,
+      "passed": 635,
+      "warnings": 2,
+      "socket_permitted_environment": true
+    },
+    "whole_suite_collected": 4994,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "static": {
+      "ruff_check_changed_files": "pass",
+      "ruff_format_changed_files": "pass",
+      "mypy_sources": 436,
+      "compileall_changed_files": "pass",
+      "design_check": "pass"
+    },
+    "preserved_database_contacts": 0
+  },
+  "effects": {
+    "actual_transfer_performed": false,
+    "actual_cluster_objects_created": 0,
+    "actual_cluster_objects_deleted": 0,
+    "node_images_imported": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "durable_local_transfer_ack_contract": true,
+    "actual_secure_transfer": false,
+    "actual_node_import": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "h200_required_for_this_gate": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "After exact approval, use a fresh receipt directory for the current TLS transfer; review each lifecycle head; verify import Pod success independently from ACK; verify node content/ref and no-hostPath smoke; UID-clean objects and remove credentials"
+}

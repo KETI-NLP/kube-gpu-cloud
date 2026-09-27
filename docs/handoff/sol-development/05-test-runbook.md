@@ -833,13 +833,27 @@ v0.208부터 clear HTTP server는 사용하지 않는다. 새 owner-private dire
   --expected-bytes EXACT_BYTES --expected-sha256 EXACT_SHA256 \
   --certificate /absolute/private/server.crt --private-key /absolute/private/server.key \
   --token-file /absolute/private/bearer --bind EXACT_DEVELOPMENT_HOST_IP --port EXACT_PORT \
-  --allowed-client-cidr EXACT_PRIVATE_CIDR --timeout-seconds 420
+  --allowed-client-cidr EXACT_PRIVATE_CIDR --timeout-seconds 420 \
+  --receipt-directory NEW_PRIVATE_TRANSFER_RECEIPT_DIRECTORY
 ```
 
 receiver는 TLS CA validation과 bearer header를 사용해 `/artifact/<sha256>`를 최대3회 안에 받고 size/SHA를 확인한
 뒤 `/ack/<sha256>`에 exact digest body를 POST한다. ACK 전에는 import하지 않는다. actual cached BusyBox wget에는
 별도 CA option이 없으므로 public CA ConfigMap을 기본 CA bundle path에 read-only mount하고
-`--no-check-certificate`를 쓰지 않는다. 집중15/15, 관련120/120와 실제78MB loopback 전송/ACK가 현재 기준이다.
+`--no-check-certificate`를 쓰지 않는다.
+
+v0.213부터 `Ready` stdout 전에 private receipt의 Prepared/Ready가 fsync되고, authenticated ACK event가 fsync된 뒤에만
+server가204를 보낸다. server 종료 뒤 다음 command로 exact file/mode/hash-chain을 offline 검증한다.
+
+```bash
+.venv/bin/python scripts/serve_exact_artifact.py verify-receipt \
+  --directory SAME_PRIVATE_TRANSFER_RECEIPT_DIRECTORY
+```
+
+`AckCommitted`는 server-side ACK 보존만 뜻한다. client가204를 받았는지는 false이고 import Pod terminal/log, node
+content/ref와 no-hostPath smoke를 별도로 확인한다. `Ready`나 `TransferIncomplete` path를 재사용하지 않고 새 attempt는
+새 credential/certificate/receipt를 사용한다. 집중21/21과 관련635/635가 현재 local durable ACK 기준이며 v0.208의
+실제78MB loopback TLS/SHA/ACK는 stdout-only 과거 전송 증거로 구분한다.
 
 v0.209부터 actual create용 객체는 임시 YAML을 손으로 고치지 않고 `render_nri_s1_secure_import.py`로 새 private
 directory에 만든다. current target, exact artifact/tar/image ID, 현재 node에서 읽은 cached helper digest와 최대1시간
@@ -939,10 +953,12 @@ PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
   --write-receipt /absolute/same-private-directory/cleanup-receipt.json
 ```
 
-v0.212 credential materializer+target probe 직접 회귀는41건이고, 넓은 회귀는 NRI/renderer/transfer/materializer/
-probe의 고유629건이다. socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
+v0.213 transfer 직접 회귀는21건이고, 넓은 회귀는 NRI/renderer/lifecycle/transfer/materializer/probe의 고유635건이다.
+socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
 
 ```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_serve_exact_artifact.py
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_materialize_nri_s1_pilot_credentials.py \
   tests/test_probe_nri_s1_pilot_target.py

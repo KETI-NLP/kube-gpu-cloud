@@ -1,9 +1,12 @@
 """The ACK-gated transfer serves only an immutable exact artifact over authenticated TLS."""
 
 import hashlib
+import http.client
 import ipaddress
+import json
 import socket
 import ssl
+import stat
 import threading
 import urllib.error
 import urllib.request
@@ -60,6 +63,8 @@ def scenario(tmp_path, *, artifact_raw=b"exact image archive bytes"):
     token = private(tmp_path / "bearer", ("a" * 64 + "\n").encode())
     certificate, key = tls_files(tmp_path)
     digest = hashlib.sha256(artifact_raw).hexdigest()
+    receipt_parent = tmp_path / "receipt-root"
+    receipt_parent.mkdir(mode=0o700)
     options = {
         "artifact": artifact,
         "expected_bytes": len(artifact_raw),
@@ -70,6 +75,7 @@ def scenario(tmp_path, *, artifact_raw=b"exact image archive bytes"):
         "bind": "127.0.0.1",
         "port": 0,
         "allowed_client_cidrs": ["127.0.0.1/32"],
+        "receipt_directory": receipt_parent / "transfer-receipt",
     }
     return artifact_raw, token.read_text().strip(), certificate, options
 
@@ -137,6 +143,7 @@ def test_tls_bearer_one_ack_uses_immutable_snapshot_and_hides_bad_requests(tmp_p
             "tls": True,
             "bearer_authenticated": True,
             "immutable_memory_snapshot": True,
+            "receipt": transfer.verify_transfer_receipt(options["receipt_directory"]),
         }
     finally:
         server.server_close()
@@ -169,6 +176,164 @@ def test_download_retries_are_bounded_until_one_ack(tmp_path):
     finally:
         server.server_close()
         thread.join(5)
+
+
+def test_ack_is_durable_before_204_and_receipt_is_offline_verifiable(tmp_path):
+    original, token, certificate, options = scenario(tmp_path)
+    receipt_directory = tmp_path / "transfer-receipt"
+    options["receipt_directory"] = receipt_directory
+    server = transfer.prepare_server(**options)
+    ready = transfer.verify_transfer_receipt(receipt_directory)
+    assert ready["state"] == "Ready"
+    assert ready["receiver_ack_durable"] is False
+    assert "bearer" not in str(ready)
+    outcome = {}
+
+    def serve():
+        outcome["report"] = server.serve_one(5)
+
+    thread = threading.Thread(target=serve)
+    thread.start()
+    try:
+        with request(server, certificate, token) as response:
+            assert response.read() == original
+        with acknowledge(server, certificate, token) as response:
+            assert response.status == 204
+        thread.join(5)
+        assert not thread.is_alive()
+        verified = transfer.verify_transfer_receipt(receipt_directory)
+        assert verified == outcome["report"]["receipt"]
+        assert verified["state"] == "AckCommitted"
+        assert verified["receiver_ack_durable"] is True
+        assert verified["client_received_ack_response_verified"] is False
+        assert verified["node_import_performed"] is False
+        assert verified["gpu_or_accounting_authority"] is False
+        assert "a" * 64 not in str(verified)
+        assert stat.S_IMODE(receipt_directory.stat().st_mode) == 0o700
+        assert all(
+            stat.S_IMODE(path.stat().st_mode) == 0o600 for path in receipt_directory.iterdir()
+        )
+    finally:
+        server.server_close()
+        thread.join(5)
+
+
+def test_timeout_is_durable_failure_and_directory_cannot_be_reused(tmp_path):
+    _original, _token, _certificate, options = scenario(tmp_path)
+    receipt_directory = tmp_path / "transfer-receipt"
+    options["receipt_directory"] = receipt_directory
+    server = transfer.prepare_server(**options)
+    try:
+        with pytest.raises(ValueError, match="ExactArtifactTransferIncomplete"):
+            server.serve_one(0.05)
+        failed = transfer.verify_transfer_receipt(receipt_directory)
+        assert failed["state"] == "TransferIncomplete"
+        assert failed["receiver_ack_durable"] is False
+        with pytest.raises(ValueError, match="ReceiptOutputExists"):
+            transfer.prepare_server(**options)
+    finally:
+        server.server_close()
+
+
+def test_receipt_verify_cli_outputs_only_safe_summary(tmp_path, capsys):
+    _original, token, _certificate, options = scenario(tmp_path)
+    receipt_directory = tmp_path / "transfer-receipt"
+    options["receipt_directory"] = receipt_directory
+    server = transfer.prepare_server(**options)
+    try:
+        transfer.main(["verify-receipt", "--directory", str(receipt_directory)])
+        summary = json.loads(capsys.readouterr().out)
+        assert summary == transfer.verify_transfer_receipt(receipt_directory)
+        assert summary["state"] == "Ready"
+        assert token not in json.dumps(summary)
+        assert hashlib.sha256(token.encode()).hexdigest() not in json.dumps(summary)
+    finally:
+        server.server_close()
+
+
+def test_same_receipt_directory_competitors_have_one_server(tmp_path):
+    _original, _token, _certificate, options = scenario(tmp_path)
+    receipt_directory = tmp_path / "transfer-receipt"
+    options["receipt_directory"] = receipt_directory
+    barrier = threading.Barrier(2)
+    results = []
+
+    def prepare():
+        barrier.wait()
+        try:
+            results.append(transfer.prepare_server(**options))
+        except BaseException as error:
+            results.append(error)
+
+    competitors = [threading.Thread(target=prepare) for _index in range(2)]
+    for competitor in competitors:
+        competitor.start()
+    for competitor in competitors:
+        competitor.join(5)
+    servers = [value for value in results if isinstance(value, transfer.ExactArtifactServer)]
+    failures = [value for value in results if isinstance(value, ValueError)]
+    try:
+        assert len(servers) == 1
+        assert len(failures) == 1
+        assert str(failures[0]) == "ExactArtifactReceiptOutputExists"
+        assert transfer.verify_transfer_receipt(receipt_directory)["state"] == "Ready"
+    finally:
+        for server in servers:
+            server.server_close()
+
+
+def test_receipt_tamper_or_extra_file_is_rejected(tmp_path):
+    _original, _token, _certificate, options = scenario(tmp_path)
+    receipt_directory = tmp_path / "transfer-receipt"
+    options["receipt_directory"] = receipt_directory
+    server = transfer.prepare_server(**options)
+    try:
+        ready = receipt_directory / "02-ready.json"
+        ready.write_bytes(ready.read_bytes() + b"x")
+        with pytest.raises(ValueError, match="ExactArtifactReceiptInvalid"):
+            transfer.verify_transfer_receipt(receipt_directory)
+        (receipt_directory / "unexpected").write_text("x")
+        with pytest.raises(ValueError, match="ExactArtifactReceiptInvalid"):
+            transfer.verify_transfer_receipt(receipt_directory)
+    finally:
+        server.server_close()
+
+
+def test_ack_receipt_failure_never_returns_204(tmp_path, monkeypatch):
+    original, token, certificate, options = scenario(tmp_path)
+    receipt_directory = tmp_path / "transfer-receipt"
+    options["receipt_directory"] = receipt_directory
+    server = transfer.prepare_server(**options)
+
+    def fail(*_args):
+        raise ValueError("synthetic receipt failure")
+
+    monkeypatch.setattr(server.receipt, "record_ack", fail)
+    outcome = {}
+
+    def serve():
+        try:
+            server.serve_one(0.3)
+        except BaseException as error:
+            outcome["error"] = error
+
+    thread = threading.Thread(target=serve)
+    thread.start()
+    try:
+        with request(server, certificate, token) as response:
+            assert response.read() == original
+        with pytest.raises((http.client.RemoteDisconnected, urllib.error.URLError)):
+            acknowledge(server, certificate, token)
+        thread.join(3)
+        assert not thread.is_alive()
+        assert isinstance(outcome["error"], ValueError)
+        failed = transfer.verify_transfer_receipt(receipt_directory)
+        assert failed["state"] == "TransferIncomplete"
+        assert failed["receiver_ack_durable"] is False
+        assert server.acknowledgements == 0
+    finally:
+        server.server_close()
+        thread.join(3)
 
 
 @pytest.mark.parametrize("changed", ["bytes", "digest"])

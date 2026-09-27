@@ -5,15 +5,15 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.212/schema061은 current owner-only Rancher kubeconfig를 inherited descriptor로만 읽고 two-round target identity와
-SelfSubjectReview 뒤에 CA/token/private receipt를 새0700 directory의0600 파일로 물질화·offline 검증한다. stdout에는
-token 원문/base64/hash가 없다. actual read-only target은 두 round 일치하고 subject `user-25cp2`, 필요한 네 종류의
-create/delete 권한은8/8 yes, workstation1은 Ready·pressure false·GPU1이며 exact ctr file/socket과 disk budget도
-확인했다. 집중41/41, 관련629/629가 통과했고 전체4,988건은 수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다.
-임시 credential은 삭제했고 실제 cluster object/node image/host permission/GPU/DB 변경은0이다. H200은 P1 source/import
-기능 pilot의 선행 조건이 아니고 driver/NCCL·메모리·성능 수용으로 분리한다. 기준 hash/index는 과거 재현용으로
-보존하고 status 상단과 `git log -1`을 우선한다. 다음은 새 credential/certificate/plan/attempt로 exact TLS 전송과
-4 create→ACK/import/content/no-hostPath smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→중앙 settlement다.
+v0.213/schema061은 exact TLS transfer의 stdout-only ACK를 owner-private `Prepared→Ready→AckCommitted/
+TransferIncomplete` O_EXCL/fsync hash-chain으로 바꿨다. ACK event를 내구화하기 전에는204를 반환하지 않으며 기록 실패,
+timeout, 변조, path 재사용과 concurrent server를 fail closed한다. 안전한 stdout/offline summary에는 bearer 원문/hash가
+없다. 집중21/21, 관련635/635가 통과했고 전체4,994건은 수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다.
+로컬 fixture만 사용해 actual transfer/cluster/node/host/GPU/DB 변경은0이다. ACK는 client204 수신·node import·GPU·회계
+권한이 아니다. H200은 P1 source/import 기능 pilot의 선행 조건이 아니고 driver/NCCL·메모리·성능 수용으로 분리한다.
+기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 새 credential/certificate/
+plan/attempt/receipt로 actual4 create→TLS/ACK→import/content/no-hostPath smoke→UID cleanup, 이어 새 LWS/source→별도
+socket lease→중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
