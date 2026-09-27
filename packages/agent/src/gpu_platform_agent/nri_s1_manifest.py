@@ -87,6 +87,10 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256, pilot_
         ca_sha256,
         "--token-file",
         "/var/run/secrets/kubernetes.io/serviceaccount/token",
+        "--node-name",
+        node,
+        "--principal",
+        f"system:serviceaccount:{system}:{service_account}",
         "--duration-seconds",
         "300",
     ]

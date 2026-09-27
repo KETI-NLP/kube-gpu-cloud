@@ -249,7 +249,7 @@ def review_candidate(items, registered, *, node_name, pilot_target=None):
     check(
         observer.get("command") == ["/usr/local/bin/gpu-platform-nri-canary"]
         and type(args) is list
-        and len(args) == 16
+        and len(args) == 20
         and args[:12]
         == [
             "--registration-file",
@@ -270,6 +270,10 @@ def review_candidate(items, registered, *, node_name, pilot_target=None):
         == [
             "--token-file",
             "/var/run/secrets/kubernetes.io/serviceaccount/token",
+            "--node-name",
+            node_name,
+            "--principal",
+            f"system:serviceaccount:{system}:{sa_name}",
             "--duration-seconds",
             "300",
         ]

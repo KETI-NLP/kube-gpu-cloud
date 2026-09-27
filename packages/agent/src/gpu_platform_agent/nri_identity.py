@@ -8,8 +8,8 @@ from gpu_platform_evidence.observation import check, registration
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
 from gpu_platform_agent.nri_canary import current_boot_id
 
-S1_NODE = "workstation1"
-S1_PRINCIPAL = "system:serviceaccount:gpu-platform-source-system1:boundary-observer1"
+NODE_NAME = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+SOURCE_PRINCIPAL = rf"system:serviceaccount:{NODE_NAME}:boundary-observer1"
 
 
 class SourceIdentity:
@@ -17,7 +17,10 @@ class SourceIdentity:
 
     def __init__(self, api, node_name, principal, *, boot_reader=current_boot_id):
         check(
-            node_name == S1_NODE and principal == S1_PRINCIPAL,
+            type(node_name) is str
+            and re.fullmatch(NODE_NAME, node_name) is not None
+            and type(principal) is str
+            and re.fullmatch(SOURCE_PRINCIPAL, principal) is not None,
             "InvalidSourceIdentityConfig",
         )
         self.api, self.node_name, self.principal = api, node_name, principal

@@ -191,6 +191,8 @@ def main(argv=None):
         "ca-file",
         "ca-sha256",
         "token-file",
+        "node-name",
+        "principal",
     ):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--duration-seconds", type=int, default=300)
@@ -204,8 +206,8 @@ def main(argv=None):
             "ca_file": args.ca_file,
             "ca_sha256": args.ca_sha256,
             "token_file": args.token_file,
-            "node_name": "workstation1",
-            "principal": "system:serviceaccount:gpu-platform-source-system1:boundary-observer1",
+            "node_name": args.node_name,
+            "principal": args.principal,
         },
         duration_seconds=args.duration_seconds,
     )

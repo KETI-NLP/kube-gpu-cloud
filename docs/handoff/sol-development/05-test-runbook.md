@@ -940,6 +940,12 @@ hostPath/NRI socket, allocation/fence, GPU 반환 또는 중앙 정산 증거가
 실패한 target/credential은 원인을 보존하고 임의 chmod·권한 확대·다른 namespace
 대입으로 우회하지 않는다.
 
+v0.202부터 renderer가 `--node-name <target.node>`와
+`--principal system:serviceaccount:<target.system_namespace>:boundary-observer1`을 canary에 전달한다. live
+admission receipt의 manifest digest가 이 두 인수 이전 버전이면 actual install 입력으로 쓰지 않는다. local
+Docker config digest와 containerd manifest digest를 혼동하지 않는다. node-local digest는 registry pull이나 다른
+node의 availability가 아니며 실제 설치 직전 target node의 CRI content ready를 다시 확인한다.
+
 ## 9B. S1 pilot receipt-bound 한 객체 설치 단계
 
 [v0.177 계약](../../design/nri-s1-pilot-one-step-install-cli.md)은 실제 Kubernetes

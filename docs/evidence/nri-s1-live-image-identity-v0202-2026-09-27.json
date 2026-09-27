@@ -1,0 +1,152 @@
+{
+  "revision": "v0.202-nri-s1-live-image-identity",
+  "date": "2026-09-27",
+  "base_commit": "9c6224b",
+  "schema": 61,
+  "identity_change": {
+    "canary_node_argument_required": true,
+    "canary_principal_argument_required": true,
+    "renderer_pins_target_node": true,
+    "renderer_pins_target_service_account_subject": true,
+    "reviewer_exactly_checks_both": true,
+    "runtime_rechecks_subject_cluster_node_uid_boot_ready_and_runtime": true,
+    "historical_hardcode_removed": true
+  },
+  "build": {
+    "network": "none",
+    "pull": false,
+    "architecture": "amd64",
+    "base": "docker.io/library/python:3.12-slim-bookworm@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+    "lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "first_party_wheels": 4,
+    "dependency_wheels": 10,
+    "offline_wheelhouse_verified": true,
+    "os_patch": {
+      "file": "libpcre2-8-0_10.42-1+deb12u1_amd64.deb",
+      "size": 261352,
+      "sha256": "81c5502941118a24d47af69a17b8b0b9548d75cc6d72b3eb3fe01047b46fa10e",
+      "metadata_verified": true
+    },
+    "context_files_digest": "b062d53c54517de15c7e189537ff7fcae1b4eb8e63fdb5d5e5e70d5630cea50c",
+    "image_id": "sha256:62a81e72c39ed345e87f6fa90cd7df3dde112ef3a522fd1afbc442315e87f915",
+    "repo_digests": [],
+    "os_package_count": 105,
+    "os_packages_sha256": "2bc1d00152586e936e5936d4a4c2890e189ccd9a2b0004c33f90673f82edba41",
+    "python_package_count": 15,
+    "python_packages_sha256": "d76108c170c8e11a06cb0cf3e2e95ab108da5b125ce4b467062d14893eb7e7ee",
+    "non_root_read_only_no_network_smoke": true,
+    "registry_pull_verified": false,
+    "multi_arch_verified": false
+  },
+  "target": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "gpu_product": "NVIDIA-TITAN-RTX",
+    "ready": true,
+    "disk_pressure": false,
+    "memory_pressure": false,
+    "pid_pressure": false,
+    "containerd_available_before_import": "84.8 GiB reported by df -h"
+  },
+  "transfer": {
+    "single_exec_stream": "rejected: websocket unexpected EOF and gzip rejected incomplete input",
+    "chunked_exec_stream": "rejected: expected 78630056 bytes but received 7241728 bytes; sha256 mismatch",
+    "invalid_transfer_imported": false,
+    "final_transport": "temporary one-file HTTP server with pod-label-only egress to 10.1.92.1/32 TCP 18765",
+    "gzip_size": 78630056,
+    "gzip_sha256": "60c9e3e3058d8b40f24858a6fbb8e953138f934c049e6999261a97b09c6f6db7",
+    "final_size_and_sha256_matched": true,
+    "temporary_http_server_stopped": true,
+    "temporary_egress_deleted_with_uid_precondition": true
+  },
+  "node_image": {
+    "source_reference": "docker.io/library/gpu-platform-nri-s1:local-v0202-identity",
+    "manifest_digest": "sha256:a98c452e4a84432799af50ed5517ee9f040ceb030606874047179c0a22803553",
+    "exact_reference": "local.invalid/gpu-platform-nri-s1@sha256:a98c452e4a84432799af50ed5517ee9f040ceb030606874047179c0a22803553",
+    "platform": "linux/amd64",
+    "content_ready_after_helper_cleanup": true,
+    "cri_image_id_prefix": "62a81e72c39e",
+    "node_local_only": true
+  },
+  "live_smoke": {
+    "pod_uid": "8b00096b-a5ee-496b-b373-44c4763cb1a3",
+    "node": "workstation1",
+    "run_as_user": 10001,
+    "read_only_root": true,
+    "service_account_token": false,
+    "host_paths": 0,
+    "gpu_requested": 0,
+    "exit_code": 0,
+    "exact_image_id_observed": true,
+    "node_and_principal_cli_observed": true,
+    "deleted_with_uid_precondition": true
+  },
+  "temporary_cluster_objects": {
+    "transfer_pod_uid": "bd63a5aa-5102-4baf-987b-9472a9ac9d33",
+    "import_pod_uid": "2d5e03d8-513c-4da3-909b-c60f28466467",
+    "smoke_pod_uid": "8b00096b-a5ee-496b-b373-44c4763cb1a3",
+    "egress_network_policy_uid": "e23d5f9d-5cd5-4890-b2d5-e826d7e6aa10",
+    "all_pods_deleted": true,
+    "all_egress_policies_deleted": true,
+    "candidate_objects_remaining": 0
+  },
+  "preflight_registration": {
+    "source_id": "b54f315a-c99a-4785-9413-15d28ea5feba",
+    "digest": "eef1bfa3f9d7b056374d5b978e5383b32160d5b4e0a44ce81cac3484643be805",
+    "build_digest_matches_image_id": true,
+    "pod_uid_basis": "current NVIDIA device-plugin pod on workstation1",
+    "preflight_only": true,
+    "actual_user_lws_source": false,
+    "private_key_printed_or_tracked": false
+  },
+  "live_admission": {
+    "individual_dry_runs": 8,
+    "passed": 8,
+    "manifest_digest": "0be7220502b46736076d3d1b566b72010911c62640b859b1baa45f6252024ee6",
+    "receipt_sha256": "4627a61ea9297fcf40555286131cde276967fda39472ad1047de493443b9e492",
+    "actual_create_issued": false,
+    "candidate_objects_persisted": 0,
+    "install_authorized": false
+  },
+  "host_state": {
+    "nri_directory": "root:root 0700 unchanged",
+    "nri_socket": "root:root 0755 unchanged",
+    "source_journal_created": false,
+    "runtime_configuration_changed": false,
+    "observer_canary_installed": false
+  },
+  "tests": {
+    "sandbox": "137 passed, 13 failed only because AF_UNIX bind was denied; not judged as product result",
+    "final_related": "150/150 passed with 2 warnings",
+    "all_nri_files": "31 files, 486/486 passed with 2 warnings",
+    "post_format_direct_files": "83/83 passed with 2 warnings",
+    "current_collected_total": 4878,
+    "full_suite_last_run": "v0.200: 4867/4867",
+    "full_suite_run_for_v0202": false
+  },
+  "effects": {
+    "persistent_node_image_references": 2,
+    "persistent_new_cluster_objects": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "central_accounting_writes": 0,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "target_bound_runtime_identity": true,
+    "current_amd64_observer_built_and_node_executed": true,
+    "actual_digest_live_admission": true,
+    "registry_pull_or_multi_arch": false,
+    "host_socket_and_journal": false,
+    "actual_user_lws_source": false,
+    "raw_head_ack_replay": false,
+    "p1_o3_v1": false,
+    "p1_v2_gpu": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "Create a fresh registration from an actual user LWS Pod and current allocation authority, prepare rollback-safe UID10001 socket and journal access with original inode/owner/mode pins, then run one receipt-bound canary and reuse the existing central observation-to-settlement path"
+}

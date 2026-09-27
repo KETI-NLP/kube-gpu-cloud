@@ -25,6 +25,13 @@ Ready/schedulable, `workstation2`는 GPU0·cordoned였다. LWS controller와 Vol
 H200은 없으며 일반 기능 pilot은 이 두 GPU 모델로 진행할 수 있다. H200 driver/NCCL·메모리·성능·실기종 호환은
 H200 target이 생긴 뒤 별도 실행한다.
 
+v0.202에서 workstation1에만 current AMD64 observer manifest
+`sha256:a98c452e4a84432799af50ed5517ee9f040ceb030606874047179c0a22803553`를 node-local로 import했다.
+registry pull이나 spark-6bd6/ARM64 availability가 아니다. 실제 canary 전 `ctr images check`와 node UID/boot를
+다시 확인한다. import helper·smoke Pod와 임시 egress 정책은 UID 조건 삭제됐고 host staging 파일도 남기지 않았다.
+node-local image를 정리할 때는 실행 container가 없고 해당 두 image reference가 같은 manifest를 가리키는지
+확인한 뒤 reference 단위로 제거한다. content garbage collection을 수동 강제하거나 다른 cached image를 지우지 않는다.
+
 사용자는 workstation1을 재설치할 수 있다고 말했지만 실제 재설치 완료를 확인한 상태는 아니다.
 노드 이름이 같아도 UID/boot가 바뀌면 기존 승인·binding을 재사용하지 않는다.
 

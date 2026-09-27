@@ -1,3 +1,33 @@
+# v0.202 현재 상태 — target-bound canary 신원·node-local observer 실행
+
+2026-09-27 KST. 기준 commit `9c6224b`, DB schema061.
+[설계](nri-s1-live-image-identity-v0202.md)와
+[증거 JSON](../evidence/nri-s1-live-image-identity-v0202-2026-09-27.json)을 추가했다.
+
+pilot renderer와 달리 canary runtime이 과거 node/namespace를 하드코딩하던 결함을 수정했다. CLI가 target
+node와 exact ServiceAccount 주체를 필수로 받고 reviewer가 두 값을 고정한다. 실행 때 token subject·cluster UID·
+Node name/UID/boot/Ready/runtime을 다시 검사하는 경계는 유지한다. 변조 node/principal과 CLI 연결 시험을 추가했다.
+
+현재 lock/source wheel4, 해시 검증 dependency wheel10, 고정 pcre2 patch로 AMD64 observer를
+`--network none --pull=false` 빌드했다. image ID는 `62a81e72…f915`, workstation1 containerd manifest는
+`a98c452e…3553`이다. Rancher exec의 잘린 전송2회는 크기/SHA 불일치로 차단했고, 단일 파일 임시 HTTP와 exact
+egress로 검증 전송한 뒤 서버·정책을 제거했다. node-local exact digest의 non-root/read-only 실제 Pod smoke는
+exit0했고 helper/smoke Pod3과 egress는 UID 조건으로 삭제했다. node image reference만 다음 canary용으로 남겼다.
+
+actual digest·동적 node/principal 매니페스트의 live Strict dry-run은 **8/8 통과**, 후보 객체는0이다. NRI 전체31파일
+**486/486 통과**(경고2), format 후 직접 변경2파일 **83/83 통과**했고 최신 전체 수집은 **4,878건**이다.
+변경 후 전체4,878건은 아직 실행하지 않았고
+v0.200의 4,867/4,867과 구분한다. image는 AMD64 node-local이며 registry pull·ARM64/H200 수용이 아니다.
+registration도 device-plugin UID를 쓴 preflight-only라 실제 user LWS source가 아니다.
+
+NRI socket/journal 권한은 바꾸지 않았고 actual source·raw/head/ACK/replay·회계·GPU는 미수용이다. 다음 티켓은
+실제 user LWS Pod UID와 current allocation authority의 fresh registration, 원래 inode/owner/mode를 고정한
+rollback 가능한 UID10001 socket/journal 준비, receipt-bound canary와 기존 central settlement 연결이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.201 현재 상태 — 실제 S1 target 최소 권한·8객체 admission
 
 2026-09-27 KST. 기준 commit `627985b`, DB schema061.

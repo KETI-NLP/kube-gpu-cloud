@@ -238,13 +238,78 @@ def test_identity_transport_requires_fixed_https_origin_before_io(tmp_path, serv
 @pytest.mark.parametrize(
     "node,principal",
     [
-        ("spark-6bd6", "system:serviceaccount:gpu-platform-source-system1:boundary-observer1"),
+        ("Spark-6bd6", "system:serviceaccount:gpu-platform-source-system1:boundary-observer1"),
         ("workstation1", "system:serviceaccount:other:observer"),
+        ("workstation1", "system:serviceaccount:Other:boundary-observer1"),
     ],
 )
-def test_s1_identity_cannot_expand_to_other_node_or_principal(node, principal):
+def test_s1_identity_rejects_unscoped_node_or_principal(node, principal):
     with pytest.raises(ValueError, match="InvalidSourceIdentityConfig"):
         SourceIdentity(object(), node, principal)
+
+
+def test_s1_identity_accepts_a_target_pinned_node_and_namespace():
+    principal = "system:serviceaccount:gpu-platform-pilot-system-v0201:boundary-observer1"
+    identity = SourceIdentity(object(), "spark-6bd6", principal)
+    assert identity.node_name == "spark-6bd6"
+    assert identity.principal == principal
+
+
+def test_canary_cli_passes_explicit_target_identity(monkeypatch, capsys):
+    captured = {}
+
+    def run(registration_file, key_file, outbox_directory, identity_config, **options):
+        captured.update(
+            registration_file=registration_file,
+            key_file=key_file,
+            outbox_directory=outbox_directory,
+            identity_config=identity_config,
+            options=options,
+        )
+        return {"state": "Gap"}
+
+    monkeypatch.setattr(nri_canary, "run_s1", run)
+    nri_canary.main(
+        [
+            "--registration-file",
+            "/private/registration.json",
+            "--key-file",
+            "/private/private.key",
+            "--outbox-directory",
+            "/private/outbox",
+            "--api-server",
+            "https://kubernetes.default.svc",
+            "--ca-file",
+            "/private/ca.crt",
+            "--ca-sha256",
+            "a" * 64,
+            "--token-file",
+            "/private/token",
+            "--node-name",
+            "workstation1",
+            "--principal",
+            "system:serviceaccount:gpu-platform-pilot-system-v0201:boundary-observer1",
+            "--duration-seconds",
+            "17",
+        ]
+    )
+    assert json.loads(capsys.readouterr().out) == {"state": "Gap"}
+    assert captured == {
+        "registration_file": "/private/registration.json",
+        "key_file": "/private/private.key",
+        "outbox_directory": "/private/outbox",
+        "identity_config": {
+            "server": "https://kubernetes.default.svc",
+            "ca_file": "/private/ca.crt",
+            "ca_sha256": "a" * 64,
+            "token_file": "/private/token",
+            "node_name": "workstation1",
+            "principal": (
+                "system:serviceaccount:gpu-platform-pilot-system-v0201:boundary-observer1"
+            ),
+        },
+        "options": {"duration_seconds": 17},
+    }
 
 
 def test_existing_outbox_registration_conflict_blocks_start(material):

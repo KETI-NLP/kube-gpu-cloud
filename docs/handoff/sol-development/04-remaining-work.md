@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.202: [target-bound canary와 node-local image](../../design/nri-s1-live-image-identity-v0202.md)는
+과거 node/namespace runtime hardcode를 제거하고 target node·ServiceAccount 주체→SelfSubjectReview·cluster/
+Node UID/boot/Ready/runtime 재검사를 연결했다. 현재 source/lock으로 AMD64 observer를 무네트워크 빌드하고
+workstation1 containerd exact digest에서 non-root/read-only actual Pod smoke exit0, live admission8/8을 확인했다.
+잘린 전송은 SHA 불일치로 차단했고 임시 helper/egress는 UID 조건 정리했다. registry pull·ARM64/H200은 미수용이고
+preflight registration은 user LWS source가 아니다. 다음 필수 티켓은 actual user LWS/current allocation authority
+registration→rollback 가능한 UID10001 NRI socket/journal→한 번의 canary→raw/head/ACK/replay와 기존
+settlement의 P1-O3/V1 수용이다.
+
 2026-09-27 v0.201: [실제 S1 admission](../../design/nri-s1-live-admission-v0201.md)은 Rancher local의
 direct API/CA·전용 두 namespace·`workstation1` UID/boot와 최소 권한 ServiceAccount를 고정했다. 실제 token
 SelfSubjectReview/AccessReview13건과8객체 Strict dry-run이 통과했고 candidate/Pod는0이다. live에서 발견한 core

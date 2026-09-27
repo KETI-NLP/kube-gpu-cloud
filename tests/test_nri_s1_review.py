@@ -167,6 +167,10 @@ def candidate(registered):
         "c" * 64,
         "--token-file",
         "/var/run/secrets/kubernetes.io/serviceaccount/token",
+        "--node-name",
+        "workstation1",
+        "--principal",
+        "system:serviceaccount:gpu-platform-source-system1:boundary-observer1",
         "--duration-seconds",
         "300",
     ]
@@ -481,7 +485,10 @@ def test_render_cli_emits_review_bundle_not_apply_list(tmp_path, capsys):
         )
 
 
-@pytest.mark.parametrize("change", ["command", "api_server", "ca", "extra_env", "selector"])
+@pytest.mark.parametrize(
+    "change",
+    ["command", "api_server", "ca", "node_arg", "principal_arg", "extra_env", "selector"],
+)
 def test_candidate_rejects_execution_boundary_changes(change):
     _, registered = registration()
     rows = candidate(registered)
@@ -494,12 +501,34 @@ def test_candidate_rejects_execution_boundary_changes(change):
         container["args"][7] = "https://other.example"
     elif change == "ca":
         container["args"][11] = "not-pinned"
+    elif change == "node_arg":
+        container["args"][15] = "spark-6bd6"
+    elif change == "principal_arg":
+        container["args"][17] = "system:serviceaccount:other:boundary-observer1"
     elif change == "extra_env":
         container["env"] = [{"name": "LEAK", "value": "x"}]
     else:
         ds["spec"]["selector"] = {"matchLabels": {"app": "other"}}
     with pytest.raises(ValueError, match="S1ExecutionBoundary|S1SelectorBoundary"):
         review_candidate(rows, registered, node_name="workstation1")
+
+
+def test_pilot_candidate_pins_canary_identity_to_the_target():
+    _, registered = registration()
+    target = pilot_target(registered)
+    rows = render_candidate(
+        registered,
+        observer_image=IMAGE,
+        cpu_image=CPU_IMAGE,
+        ca_sha256=target["ca_sha256"],
+        pilot_target=target,
+    )
+    observer = next(row for row in rows if row["kind"] == "DaemonSet")
+    args = observer["spec"]["template"]["spec"]["containers"][0]["args"]
+    assert args[args.index("--node-name") + 1] == target["node"]
+    assert args[args.index("--principal") + 1] == (
+        "system:serviceaccount:gpu-source-pilot:boundary-observer1"
+    )
 
 
 @pytest.mark.parametrize("field", ["pod_uid", "container_uid", "non_root"])
