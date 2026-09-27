@@ -1,0 +1,129 @@
+{
+  "revision": "v0.215-nri-s1-no-hostpath-smoke",
+  "date": "2026-09-28",
+  "base_commit": "8544cbd",
+  "schema": 61,
+  "scope": "Import-receipt-bound non-root no-hostPath smoke plan and durable one-Pod lifecycle",
+  "implementation": {
+    "renderer": "scripts/render_nri_s1_no_hostpath_smoke.py",
+    "lifecycle": "scripts/nri_s1_no_hostpath_smoke_lifecycle.py",
+    "plan_contract": "gpu-platform-nri-s1-no-hostpath-smoke/v1",
+    "lifecycle_contract": "gpu-platform-nri-s1-no-hostpath-smoke-lifecycle/v1",
+    "bound_inputs": [
+      "current target digest and UIDs",
+      "secure import plan SHA256",
+      "node import receipt SHA256",
+      "image ref and config ID",
+      "node manifest digest"
+    ],
+    "pod": {
+      "namespace": "pinned trial namespace",
+      "node_name_pinned": true,
+      "image_pull_policy": "Never",
+      "run_as_user_group": "10001:10001",
+      "read_only_root_filesystem": true,
+      "runtime_default_seccomp": true,
+      "capabilities_drop_all": true,
+      "privileged": false,
+      "allow_privilege_escalation": false,
+      "automount_service_account_token": false,
+      "host_network_pid_ipc": false,
+      "host_paths": 0,
+      "gpu_requested": 0,
+      "active_deadline_seconds": 60
+    },
+    "journal_events": [
+      "CreateIntent",
+      "CreateResponse",
+      "CreateCurrent",
+      "TerminalObserved",
+      "DeleteIntent",
+      "DeleteReply",
+      "DeleteAbsence"
+    ],
+    "event_head_cas": true,
+    "unknown_post_retried": false,
+    "durable_response_followup_get_reconcile": true,
+    "uid_precondition_cleanup": true,
+    "terminal_evidence_in_receipt": true,
+    "pinned_namespace_bounded_log_transport": true
+  },
+  "actual_local_image": {
+    "image_id": "sha256:0eddcaa122830e6385a1cb2619d482fbde942f194c4de2471e23f4dba539574d",
+    "architecture": "amd64",
+    "user": "10001:10001",
+    "repo_digests": [],
+    "network": "none",
+    "read_only_root_filesystem": true,
+    "capabilities_drop_all": true,
+    "no_new_privileges": true,
+    "host_mounts": 0,
+    "installed_canary_import_marker_observed": true,
+    "transient_container_removed": true,
+    "cluster_acceptance": false
+  },
+  "tests": {
+    "focused_renderer_lifecycle_transport": {
+      "collected": 32,
+      "passed": 32,
+      "new_tests": 25,
+      "warnings": 2
+    },
+    "nri_renderer_lifecycle_transfer_materializer_probe_verifier_smoke_related": {
+      "collected": 673,
+      "passed": 673,
+      "warnings": 2,
+      "socket_permitted_environment": true
+    },
+    "whole_suite_collected": 5032,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "static": {
+      "ruff_check_all": "pass",
+      "ruff_format_all_files": 779,
+      "mypy_package_sources": 433,
+      "mypy_changed_script_sources": 2,
+      "compileall_changed_files": "pass",
+      "design_check": "pass"
+    },
+    "preserved_database_contacts": 0
+  },
+  "semantics": {
+    "local_plan_and_lifecycle_contract_complete": true,
+    "actual_local_restricted_image_start": true,
+    "actual_kubernetes_smoke": false,
+    "node_image_removed": false,
+    "physical_or_gpu_release_verified": false,
+    "allocation_or_fence_authority": false,
+    "accounting_or_credit_authority": false,
+    "api_absence_is_physical_release": false
+  },
+  "effects": {
+    "local_transient_containers_created_and_removed": 1,
+    "actual_cluster_objects_created": 0,
+    "actual_cluster_objects_deleted": 0,
+    "node_images_imported": 0,
+    "node_images_removed": 0,
+    "host_permission_changes": 0,
+    "runtime_restarts": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "local_no_hostpath_smoke_contract": true,
+    "actual_secure_import": false,
+    "actual_node_content_or_reference_verified": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "h200_required_for_this_gate": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "Run one fresh approved secure import, accept node ref/content, server-dry-run and execute the smoke Pod with per-head review, UID-clean the smoke and four import objects, then bind the accepted image/target to a fresh user LWS source"
+}

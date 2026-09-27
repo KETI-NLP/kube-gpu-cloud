@@ -7,6 +7,7 @@ equal, exact identity snapshots succeed through the pinned endpoint and CA.
 
 import hashlib
 import os
+import re
 import ssl
 import stat
 import urllib.parse
@@ -115,6 +116,21 @@ class PilotKubernetesHTTPS(KubernetesHTTPS):
         if self.scope_verified is not True:
             raise ProtocolError("pilot transport scope not verified")
         return super().delete_with_status(path, body)
+
+    def logs_scoped(self, namespace, pod, container):
+        """Read bounded logs only inside either namespace pinned by this target."""
+        if (
+            self.scope_verified is not True
+            or namespace not in {self.target["system_namespace"], self.target["trial_namespace"]}
+            or not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,252}", pod)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", container)
+        ):
+            raise ProtocolError("pilot log scope not verified")
+        return self._request(
+            "GET",
+            f"/api/v1/namespaces/{namespace}/pods/{pod}/log?container={container}&limitBytes=65536",
+            text=True,
+        )
 
     def verify_scope(self, registered):
         """Verify current target identity twice; this is not install approval."""

@@ -29,8 +29,8 @@ Credit·usage/release·slot 권한은 모두 `false`다. 후속 정산은 기존
 
 결과는 owner-private parent의 새 absolute path에 O_EXCL mode0600으로 쓰고 file과 parent를 fsync한다. 같은 출력 path의
 경쟁자는 하나만 이기며 기존 결과를 덮어쓰지 않는다. strict offline verifier는 exact field set, UUID/hash/image/helper,
-authority false flag와 optional current target binding을 다시 계산하므로 재시작한 후에도 변조나 다른 boot/node에 영수증을
-재사용할 수 없다.
+authority false flag와 optional current target binding을 다시 계산하므로 재시작한 후 구조·형식 mismatch나 다른 boot/node에
+영수증을 재사용할 수 없다. 영수증 SHA를 원래 import plan과 외부에서 다시 묶는 것은 v0.215 smoke handoff가 수행한다.
 
 plan/transfer/lifecycle가 불완전하면 kubeconfig를 열기 전에 중단한다. 이후 Pod 실패, subject/access 변경, helper 교체,
 manifest digest 형식 오류, content 미준비, closing target drift 중 하나라도 발생하면 영수증을 쓰지 않는다. verifier의

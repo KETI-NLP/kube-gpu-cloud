@@ -973,6 +973,39 @@ inspection부터 시작한다.
 
 v0.214 verifier 직접 회귀는13건이고, 넓은 회귀는 NRI/renderer/lifecycle/transfer/materializer/probe/verifier의
 고유648건이다. socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
+
+v0.215 smoke는 v0.214 actual receipt가 생성된 뒤 같은 source plan과 target으로 새 private plan/journal path를 사용한다.
+render/verify는 cluster mutation이 없고 Pod는 trial namespace의 one-shot CPU 실행이다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/render_nri_s1_no_hostpath_smoke.py render \
+  --target CURRENT_TARGET_JSON --import-plan-directory SAME_IMPORT_PLAN_DIRECTORY \
+  --import-receipt NODE_IMPORT_RECEIPT_JSON \
+  --output-directory NEW_PRIVATE_SMOKE_PLAN_DIRECTORY
+PYTHONPATH=. .venv/bin/python scripts/render_nri_s1_no_hostpath_smoke.py verify \
+  --target CURRENT_TARGET_JSON --import-plan-directory SAME_IMPORT_PLAN_DIRECTORY \
+  --import-receipt NODE_IMPORT_RECEIPT_JSON \
+  --output-directory SAME_PRIVATE_SMOKE_PLAN_DIRECTORY
+```
+
+actual create 전에 exact Pod를 current API에 server-side dry-run하고 warning/admission을 검토한다. journal을 새 mode0700
+directory에서 initialize한 뒤 매 호출 전 credential-free `--status`의 event head를 사람이 확인한다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_no_hostpath_smoke_lifecycle.py \
+  --journal-directory NEW_PRIVATE_SMOKE_JOURNAL --plan-directory SAME_SMOKE_PLAN \
+  --target CURRENT_TARGET_JSON --import-plan-directory SAME_IMPORT_PLAN_DIRECTORY \
+  --import-receipt NODE_IMPORT_RECEIPT_JSON --attempt-id NEW_UUID \
+  --expected-subject SAME_SUBJECT --initialize
+```
+
+이어 `--execute-create`, terminal까지 `--observe`, `--execute-delete`를 각각 새 current CA/token과 직전
+`--expected-event-head`로 한 번씩 실행한다. create response가 내구화됐지만 follow-up GET만 유실됐을 때만
+`--reconcile-create`를 사용한다. Unknown create outcome에는 POST/이름 채택/cleanup을 반복하지 않는다. failed 또는
+미관측 terminal도 known UID cleanup은 할 수 있지만 `smoke_accepted`는 false다. cleanup 후 journal directory 안의 새
+path에 `--write-receipt`를 실행한다. API absence를 image/GPU/물리 반환·Credit/slot 해제로 해석하지 않는다.
+
+v0.215 직접 변경 세 파일 회귀는32건(신규25)이고, 넓은 회귀는 smoke renderer를 추가한 고유673건이다.
 socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
 
 ```bash
@@ -989,6 +1022,7 @@ PYTHONPATH=. .venv/bin/pytest -q \
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_nri*.py \
   tests/test_render_nri_s1_secure_import.py \
+  tests/test_render_nri_s1_no_hostpath_smoke.py \
   tests/test_serve_exact_artifact.py \
   tests/test_materialize_nri_s1_pilot_credentials.py \
   tests/test_probe_nri_s1_pilot_target.py \

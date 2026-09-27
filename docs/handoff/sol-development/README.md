@@ -5,16 +5,15 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.214/schema061은 current plan+durable transfer ACK+lifecycle journal을 import Pod UID/spec/terminal/log와 독립 node
-image ref/content check에 결합하는 read-only verifier를 구현했다. target·subject/access와 toolkit helper UID/digest/
-read-only host mount를 재검사하고, 고정된 `ctr images list/check` 외 import/remove/GC 명령은 실행하지 않는다. 결과는
-O_EXCL/fsync와 offline strict verify로 restart/경쟁/변조를 닫는다. 집중13/13, 관련648/648가 통과했고 전체5,007건은
-수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다. actual current helper/read-only ctr 출력 형식은 확인했지만 후보
-image import, cluster object/host/GPU/DB 변경은0이다. node ref/content 성공도 no-hostPath smoke·GPU·회계 권한이 아니다.
-H200은 P1 source/import 기능 pilot의 선행 조건이 아니고 driver/NCCL·메모리·성능 수용으로 분리한다. 기준 hash/index는
-과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 새 credential/certificate/plan/attempt/receipt의
-승인된 actual import→verifier→non-root/no-hostPath CPU smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→기존
-중앙 settlement다.
+v0.215/schema061은 v0.214 node-import receipt를 exact trial Pod에 묶는 non-root/no-hostPath plan과 create→terminal/log→
+UID cleanup lifecycle을 구현했다. token/host network·PID·IPC/volume/hostPath/GPU0, UID10001, read-only/seccomp/cap-drop,
+pull Never/deadline60초를 고정하고 current target·subject/access, event-head CAS, unknown POST no-retry, terminal evidence를
+보존한다. 집중32/32(신규25), 관련673/673가 통과했고 전체5,032건은 수집만 했다. 최신 전체 실행은 v0.200의
+4,867/4,867이다. exact local Docker image를 동일 restricted 조건으로 실제 시작했지만 cluster import/Pod/GPU/DB 변경은0이다.
+node ref/content나 local start도 user LWS source·GPU·회계 권한이 아니다. H200은 이 CPU 기능 pilot의 선행 조건이 아니고
+driver/NCCL·메모리·성능 수용으로 분리한다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을
+우선한다. 다음은 새 credential/certificate/plan/attempt의 승인된 actual import→v0.214 verifier→v0.215 smoke→UID
+cleanup, 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

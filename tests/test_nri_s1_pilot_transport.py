@@ -28,6 +28,25 @@ class Response(io.BytesIO):
         self.status = status
 
 
+class TextResponse(io.BytesIO):
+    def __init__(self, value):
+        super().__init__(value.encode())
+        self.status = 200
+
+
+class LogOpener:
+    def __init__(self, target):
+        self.target = target
+        self.calls = []
+
+    def open(self, request, timeout):
+        assert timeout == 5
+        assert request.get_header("Authorization") == "Bearer scoped-pilot-token"
+        path = request.full_url[len(self.target["server"].rstrip("/")) :]
+        self.calls.append((request.method, path))
+        return TextResponse("bounded smoke log\n")
+
+
 class Opener:
     def __init__(self, target, api):
         self.target = target
@@ -181,6 +200,29 @@ def test_target_endpoint_and_ca_inputs_fail_closed_before_api_contact(tmp_path):
     assert transport.target["node"] != target["node"]
     assert transport.scope_verified is False
     assert registered["registration"]["scope"]["node_uid"] == transport.target["node_uid"]
+
+
+def test_scoped_logs_require_verified_transport_and_pinned_namespace(tmp_path):
+    _, target, _, _, _, transport, _ = transport_fixture(tmp_path)
+    opener = LogOpener(target)
+    transport.http = opener
+    with pytest.raises(ProtocolError, match="log scope"):
+        transport.logs_scoped(target["trial_namespace"], "nri-image-smoke-v0215", "smoke")
+    transport.scope_verified = True
+    assert (
+        transport.logs_scoped(target["trial_namespace"], "nri-image-smoke-v0215", "smoke")
+        == "bounded smoke log\n"
+    )
+    assert opener.calls == [
+        (
+            "GET",
+            "/api/v1/namespaces/"
+            + target["trial_namespace"]
+            + "/pods/nri-image-smoke-v0215/log?container=smoke&limitBytes=65536",
+        )
+    ]
+    with pytest.raises(ProtocolError, match="log scope"):
+        transport.logs_scoped("other", "nri-image-smoke-v0215", "smoke")
 
 
 def test_verified_transport_drives_existing_durable_create_port(tmp_path):

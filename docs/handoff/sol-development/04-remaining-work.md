@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.215: [no-hostPath smoke 수명주기](../../design/nri-s1-no-hostpath-smoke-v0215.md)는 v0.214 receipt와
+import plan/target/image identity를 trial namespace의 exact non-root/read-only/tokenless/hostPath0/GPU0 Pod에 묶고,
+create intent/UID→terminal imageID/log marker→UID cleanup을 immutable journal과 head CAS로 보존한다. unknown POST no-retry,
+durable response 뒤 GET reconcile, failure/미관측 cleanup과 success 분리를 구현했다. 집중32/32(신규25), 관련673/673,
+전체5,032건 수집이다. exact local image restricted start는 통과했지만 actual node import/Kubernetes Pod는0이다. 다음 필수
+조건은 fresh actual import→ref/content verify→smoke dry-run/create/terminal/log/UID cleanup→import4객체 cleanup이다.
+H200은 이 gate의 선행 조건이 아니다.
+
 2026-09-28 v0.214: [node import 독립 검증](../../design/nri-s1-node-import-verification-v0214.md)은 current exact
 plan+durable ACK+lifecycle current UID를 network 전에 묶고, import Pod의 planned spec/terminal/log/helper image와 current
 target·subject/access를 확인한 뒤 current toolkit helper에서 read-only ctr list/check로 node ref/content를 독립 확인한다.

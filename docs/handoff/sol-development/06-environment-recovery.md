@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.214의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.215의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -24,6 +24,9 @@ cluster/node/host/GPU/DB 변경은0이다.
 v0.214는 import Pod terminal/log와 독립 node ref/content verifier를 로컬 구현·시험했다. actual current toolkit helper의
 UID/digest/read-only `/host`와 기존 helper image의 ctr list/check 출력 형식만 read-only 확인했다. 후보 image import,
 cluster object/host permission/runtime/GPU/DB·회계 변경은0이다.
+v0.215는 node-import receipt에 고정된 no-hostPath smoke plan과 create/terminal/cleanup lifecycle을 로컬 구현·시험했다.
+개발 host의 기존 exact image를 network none/read-only/non-root/cap-drop/host-mount0으로 transient 실행하고 `--rm` 정리했다.
+actual cluster Pod, node image, host permission, GPU, DB·회계 변경은0이다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -83,6 +86,12 @@ toolkit helper에서 허용된 node 명령은 exact ref의 `ctr images list`와 
 owner-private O_EXCL path로 만들고 재시작은 offline verifier로 읽는다. 이 receipt가 있어도 no-hostPath smoke, GPU,
 physical release, allocation/fence, Credit/usage/release는 수용되지 않는다. candidate import 전에 과거 helper image에 대한
 read-only 출력 확인을 candidate 수용으로 재사용하지 않는다.
+
+v0.215 smoke plan은 v0.214 receipt를 복사·편집하지 않고 같은 private path에서 읽어 source plan SHA, target, image ref/config
+ID와 node manifest digest를 재대조한다. plan/journal directory를 재사용하거나 event head를 자동 갱신하지 않는다. actual
+create 전 server-side dry-run, current trial namespace Pod create/delete와 pods/log access, target boot/health를 다시 확인한다.
+success terminal을 보존한 뒤에도 known UID cleanup 전 receipt를 완료하지 않는다. cleanup receipt의 API absence는 node
+image 삭제나 GPU/Credit 반환이 아니며 old reference/content GC를 이 흐름에서 수행하지 않는다.
 
 v0.209 dry-run plan hash `f3748a9c…9284`는 삭제한 임시 credential을 포함하므로 actual create에 재사용하지 않는다.
 재개할 때 current target과 helper `@sha256:c927adbc…029c`를 다시 읽고 새 owner-private credential/plan/hash를 만든다.
