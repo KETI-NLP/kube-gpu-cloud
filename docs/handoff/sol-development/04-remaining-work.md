@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.230: [exact 7객체 NRI session 내구 수명주기](../../design/nri-s1-live-session-lifecycle-v0230.md)는
+create/reconcile, source Job terminal barrier, session canary 원문과 reverse known-UID cleanup을 owner-private 불변
+head-CAS journal로 묶었다. Unknown create는 재전송/입양/cleanup 금지, response 뒤 GET 유실은 같은 UID reconcile,
+replacement UID와 subject/access/node/runtime drift는 fail-closed다. 집중18/18, 직접 관련100/100 통과, 전체5,138건은
+수집만 했다. actual cluster/host/socket/GPU/DB·회계 변경은0이다. 다음 필수 티켓은 another fresh LWS/source와 새
+private credential/plan/lifecycle의 actual 7객체 실행→exact child stage→bounded same-inode lease→ready 즉시 원복을
+독립 host final receipt로 확인하는 것이다. 그 raw/head/ACK·Gap/replay/restart만 기존 P1-O3 bridge에 보낸다.
+
 2026-09-28 v0.229: [fresh LWS source와 one-shot session plan](../../design/nri-s1-live-session-plan-v0229.md)은 actual
 CPU LWS source를 current target에 묶고 source/identity stage, coordinator/gate, exact 7객체 renderer를 구현해 server
 dry-run7/7을 통과했다. 현재 image secure import·node ref/content·GPU0 smoke와 LWS10+bootstrap1+import4+smoke1의

@@ -1,0 +1,676 @@
+"""Fresh live-session objects keep durable UID and terminal boundaries."""
+
+import copy
+import json
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from uuid import uuid4
+
+import pytest
+from gpu_platform_agent.kubernetes_http import KubernetesError
+from gpu_platform_evidence import canonical
+from test_render_nri_s1_live_session import fixture
+
+from scripts import nri_s1_live_session_lifecycle as lifecycle
+from scripts import render_nri_s1_live_session as renderer
+
+SUBJECT = "user-fixture"
+
+
+def namespace(name, uid):
+    return {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {"name": name, "uid": uid},
+    }
+
+
+class API:
+    def __init__(self, target):
+        self.target = copy.deepcopy(target)
+        self.scope_verified = True
+        self.scope = {key: target[key] for key in ("context", "server", "ca_sha256")}
+        self.subject = SUBJECT
+        self.allowed = True
+        self.objects = {}
+        self.stage_pods = []
+        self.logs = {}
+        self.calls = []
+        self.access_requests = []
+        self.create_response_loss = None
+        self.get_response_loss = None
+        self.delete_response_loss = None
+        self.async_delete = False
+        self.keep_stage_children = False
+        self.namespaces = {
+            "kube-system": namespace("kube-system", target["cluster_uid"]),
+            target["system_namespace"]: namespace(
+                target["system_namespace"], target["system_namespace_uid"]
+            ),
+            target["trial_namespace"]: namespace(
+                target["trial_namespace"], target["trial_namespace_uid"]
+            ),
+        }
+        self.node = {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {"name": target["node"], "uid": target["node_uid"]},
+            "spec": {},
+            "status": {
+                "nodeInfo": {
+                    "bootID": target["boot_id"],
+                    "architecture": "amd64",
+                    "containerRuntimeVersion": "containerd://2.2.3-k3s1",
+                },
+                "conditions": [
+                    {"type": "Ready", "status": "True"},
+                    {"type": "MemoryPressure", "status": "False"},
+                    {"type": "DiskPressure", "status": "False"},
+                    {"type": "PIDPressure", "status": "False"},
+                ],
+            },
+        }
+
+    def request(self, method, path, body=None, *, patch=False):
+        assert patch is False
+        self.calls.append((method, path))
+        if method == "GET" and path == "/api/v1/nodes/" + self.target["node"]:
+            return copy.deepcopy(self.node)
+        if method == "GET" and path.startswith("/api/v1/namespaces/") and "/pods?" not in path:
+            name = path.rsplit("/", 1)[-1]
+            if name in self.namespaces:
+                return copy.deepcopy(self.namespaces[name])
+        if method == "GET" and "/pods?labelSelector=" in path:
+            return {"apiVersion": "v1", "kind": "PodList", "items": copy.deepcopy(self.stage_pods)}
+        if method == "POST" and path == lifecycle.SELF_SUBJECT_REVIEW:
+            return {
+                "apiVersion": "authentication.k8s.io/v1",
+                "kind": "SelfSubjectReview",
+                "status": {"userInfo": {"username": self.subject}},
+            }
+        if method == "POST" and path == lifecycle.SELF_SUBJECT_ACCESS_REVIEW:
+            self.access_requests.append(copy.deepcopy(body["spec"]["resourceAttributes"]))
+            return {
+                "apiVersion": "authorization.k8s.io/v1",
+                "kind": "SelfSubjectAccessReview",
+                "spec": copy.deepcopy(body["spec"]),
+                "status": {"allowed": self.allowed},
+            }
+        if method == "GET":
+            if path not in self.objects:
+                raise KubernetesError(404)
+            item = self.objects[path]
+            if self.get_response_loss == item["kind"]:
+                self.get_response_loss = None
+                raise OSError("simulated current GET response loss")
+            return copy.deepcopy(item)
+        if method == "POST":
+            item = copy.deepcopy(body)
+            path = lifecycle._path(item)
+            if path in self.objects:
+                raise KubernetesError(409)
+            item["metadata"]["uid"] = str(uuid4())
+            item["metadata"]["resourceVersion"] = str(100 + len(self.objects))
+            self.objects[path] = item
+            if self.create_response_loss == item["kind"]:
+                self.create_response_loss = None
+                raise OSError("simulated create response loss")
+            return copy.deepcopy(item)
+        raise AssertionError((method, path))
+
+    def delete_with_status(self, path, body):
+        self.calls.append(("DELETE", path))
+        item = self.objects[path]
+        assert body["preconditions"] == {"uid": item["metadata"]["uid"]}
+        kind = item["kind"]
+        if self.async_delete:
+            item["metadata"]["deletionTimestamp"] = "2026-09-28T00:00:00Z"
+        else:
+            del self.objects[path]
+            if kind == "Job" and not self.keep_stage_children:
+                self.stage_pods.clear()
+        if self.delete_response_loss == kind:
+            self.delete_response_loss = None
+            raise OSError("simulated delete response loss")
+        return 200, {
+            "apiVersion": "v1",
+            "kind": "Status",
+            "status": "Success",
+            "code": 200,
+        }
+
+    def logs_scoped(self, namespace, pod, container):
+        self.calls.append(("LOG", f"{namespace}/{pod}/{container}"))
+        return self.logs[(namespace, pod, container)]
+
+
+def setup(tmp_path):
+    target, source, options = fixture(tmp_path)
+    plan = tmp_path / "plan"
+    renderer.render_plan(plan, **options)
+    journal_directory = tmp_path / "journal"
+    journal_directory.mkdir(mode=0o700)
+    journal = lifecycle.LiveSessionLifecycleJournal(
+        journal_directory,
+        plan,
+        options,
+        SUBJECT,
+    )
+    return target, source, options, plan, journal_directory, journal
+
+
+def reopen(options, plan, directory, *, read_only=False):
+    return lifecycle.LiveSessionLifecycleJournal(
+        directory,
+        plan,
+        options,
+        SUBJECT,
+        read_only=read_only,
+    )
+
+
+def create_to_stage(api, journal):
+    return [
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+        for _index in range(lifecycle.STAGE_INDEX + 1)
+    ]
+
+
+def stage_terminal(api, journal, *, success=True, image_id=None):
+    job = api.objects[lifecycle._path(journal.plan[lifecycle.STAGE_INDEX])]
+    job["status"] = {
+        "conditions": [{"type": "Complete" if success else "Failed", "status": "True"}],
+        "succeeded": 1 if success else 0,
+        "failed": 0 if success else 1,
+    }
+    pod_name = job["metadata"]["name"] + "-fixture"
+    pod = {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+            "name": pod_name,
+            "namespace": job["metadata"]["namespace"],
+            "uid": str(uuid4()),
+            "resourceVersion": "501",
+            "ownerReferences": [
+                {
+                    "apiVersion": "batch/v1",
+                    "kind": "Job",
+                    "name": job["metadata"]["name"],
+                    "uid": job["metadata"]["uid"],
+                    "controller": True,
+                }
+            ],
+        },
+        "spec": {"nodeName": journal.target["node"]},
+        "status": {
+            "phase": "Succeeded" if success else "Failed",
+            "containerStatuses": [
+                {
+                    "name": "source-stage",
+                    "image": journal.header["image_ref"],
+                    "imageID": image_id or journal.header["image_id"],
+                    "restartCount": 0,
+                    "state": {
+                        "terminated": {
+                            "exitCode": 0 if success else 17,
+                            "reason": "Completed" if success else "Error",
+                            "finishedAt": "2026-09-28T01:02:03Z",
+                        }
+                    },
+                }
+            ],
+        },
+    }
+    api.stage_pods = [pod]
+    result = {
+        "contract": "gpu-platform-nri-s1-live-source-stage/v1",
+        "source_id": journal.header["source_id"],
+        "registration_digest": journal.header["registration_digest"],
+        "journal_directory": renderer.JOURNAL_ROOT + "/" + journal.header["source_id"],
+        "socket_changed": False,
+        "allocation_or_fence_authority": False,
+        "accounting_or_credit_authority": False,
+        "session_prepared": False,
+    }
+    api.logs[(journal.target["system_namespace"], pod_name, "source-stage")] = (
+        json.dumps(result, sort_keys=True) + "\n"
+    )
+    return pod
+
+
+def observe_stage(api, journal):
+    return lifecycle.observe_stage(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+
+
+def create_session(api, journal):
+    return lifecycle.create_next_object(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+
+
+def session_terminal(api, journal, *, success=True):
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    pod["status"] = {
+        "phase": "Succeeded" if success else "Failed",
+        "containerStatuses": [
+            {
+                "name": "observer",
+                "image": journal.header["image_ref"],
+                "imageID": journal.header["image_id"],
+                "restartCount": 0,
+                "state": {
+                    "terminated": {
+                        "exitCode": 0 if success else 9,
+                        "reason": "Completed" if success else "Error",
+                        "finishedAt": "2026-09-28T01:03:04Z",
+                    }
+                },
+            }
+        ],
+    }
+    result = {
+        "session_id": str(uuid4()),
+        "state": "Closed" if success else "Gap",
+        "gap_reason": None if success else "FixtureGap",
+        "sequence": 2,
+        "head": "a" * 64,
+        "accounting_eligible": False,
+        "release_verified": False,
+        "execution_enabled": False,
+        "runtime_synchronized": success,
+        "ready_receipt_sha256": "b" * 64 if success else None,
+    }
+    api.logs[(journal.target["system_namespace"], pod["metadata"]["name"], "observer")] = (
+        json.dumps(result, sort_keys=True) + "\n"
+    )
+
+
+def delete_all(api, journal):
+    results = []
+    while journal.cleanup_plan():
+        results.append(
+            lifecycle.delete_next_object(
+                api,
+                journal,
+                expected_subject=SUBJECT,
+                expected_event_head=journal.snapshot()["event_head"],
+            )
+        )
+    return results
+
+
+def test_stage_barrier_full_create_terminal_and_reverse_uid_cleanup(tmp_path):
+    _target, source, options, plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    created = create_to_stage(api, journal)
+    assert [row["kind"] for row in created] == list(lifecycle.KINDS[:6])
+    with pytest.raises(ValueError, match="StageNotAccepted"):
+        create_session(api, journal)
+
+    stage_terminal(api, journal)
+    assert observe_stage(api, journal)["stage_accepted"] is True
+    session = create_session(api, journal)
+    assert session["kind"] == "Pod"
+    session_terminal(api, journal)
+    observed = lifecycle.observe_session(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+    assert observed["session_api_terminal_success"] is True
+    snapshot = journal.snapshot()
+    assert snapshot["plan_fully_created"] is True
+    assert snapshot["socket_restore_verified"] is False
+    assert snapshot["runtime_synchronized_verified"] is False
+    journal.close()
+
+    journal = reopen(options, plan, directory)
+    deleted = delete_all(api, journal)
+    assert [row["index"] for row in deleted] == list(reversed(range(7)))
+    assert journal.snapshot()["api_objects_cleanup_complete"] is True
+    receipt_path = directory / "receipt.json"
+    receipt, receipt_sha256 = journal.write_receipt(receipt_path)
+    assert len(receipt_sha256) == 64
+    assert receipt["header"]["secret_value_or_hash_recorded"] is False
+    journal.close()
+
+    secret = json.loads((plan / renderer.PLAN_FILES[1]).read_text())
+    private_key_encoded = secret["data"]["private.key"].encode()
+    assert private_key_encoded not in (directory / "live-session-lifecycle.sqlite").read_bytes()
+    assert private_key_encoded not in receipt_path.read_bytes()
+    assert api.objects == {}
+    assert api.stage_pods == []
+    assert source["directory"].exists()
+
+
+def test_unknown_create_response_blocks_retry_and_cleanup(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    api.create_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="create response loss"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    assert journal.snapshot()["unknown_create_outcome"] is True
+    with pytest.raises(ValueError, match="UnknownCreateOutcome"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    with pytest.raises(ValueError, match="UnknownCreateOutcome"):
+        journal.cleanup_plan()
+    assert len([row for row in api.calls if row[0] == "POST" and "serviceaccounts" in row[1]]) == 1
+    journal.close()
+
+
+def test_durable_response_lost_get_reconciles_without_second_post(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    api.get_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="current GET response loss"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    assert journal.snapshot()["unconfirmed_create_current"] is True
+    head = journal.snapshot()["event_head"]
+    result = lifecycle.reconcile_create_response(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=head,
+    )
+    assert result["current_get_reconciled"] is True
+    assert len([row for row in api.calls if row[0] == "POST" and "serviceaccounts" in row[1]]) == 1
+    delete_all(api, journal)
+    journal.close()
+
+
+def test_two_writers_record_one_create_intent(tmp_path):
+    _target, _source, options, plan, directory, journal = setup(tmp_path)
+    journal.close()
+    barrier = Barrier(2)
+
+    def writer():
+        current = reopen(options, plan, directory)
+        barrier.wait()
+        try:
+            return current.begin_create(0)
+        finally:
+            current.close()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda _index: writer(), range(2)))
+    assert sorted(results) == ["IntentDurable", "UnknownCreateOutcome"]
+
+
+def test_failed_or_wrong_image_stage_is_durable_and_blocks_session(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal, image_id="sha256:" + "f" * 64)
+    result = observe_stage(api, journal)
+    assert result["stage_accepted"] is False
+    assert journal.snapshot()["stage_terminal"]["accepted"] is False
+    with pytest.raises(ValueError, match="StageNotAccepted"):
+        create_session(api, journal)
+    delete_all(api, journal)
+    journal.close()
+
+
+def test_stage_job_absence_waits_for_child_absence_without_delete_reissue(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    api.keep_stage_children = True
+
+    first = lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    assert first["api_object_absent"] is True
+    assert first["children_absent"] is False
+    deletes = len([row for row in api.calls if row[0] == "DELETE"])
+
+    second = lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    assert second["children_absent"] is False
+    assert len([row for row in api.calls if row[0] == "DELETE"]) == deletes
+    api.stage_pods.clear()
+    third = lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    assert third["children_absent"] is True
+    assert len([row for row in api.calls if row[0] == "DELETE"]) == deletes
+    delete_all(api, journal)
+    journal.close()
+
+
+def test_delete_response_loss_reconciles_absence_without_release_claim(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    api.delete_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="delete response loss"):
+        lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    deletes = len([row for row in api.calls if row[0] == "DELETE"])
+    result = lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    assert result["api_object_absent"] is True
+    assert result["delete_reissued"] is False
+    assert len([row for row in api.calls if row[0] == "DELETE"]) == deletes
+    snapshot = journal.snapshot()
+    assert snapshot["physical_or_gpu_release_verified"] is False
+    assert snapshot["accounting_or_credit_authority"] is False
+    journal.close()
+
+
+def test_replacement_uid_and_authority_drift_fail_closed(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    path = lifecycle._path(journal.plan[0])
+    api.objects[path]["metadata"]["uid"] = str(uuid4())
+    with pytest.raises(ValueError, match="ReplacementProtected|UIDChanged"):
+        lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    api.objects[path]["metadata"]["uid"] = journal.snapshot()["created"][0]["uid"]
+    api.subject = "different"
+    with pytest.raises(ValueError, match="SubjectChanged"):
+        lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    journal.close()
+
+
+def test_plan_secret_change_scope_change_and_journal_tamper_are_rejected(tmp_path):
+    _target, _source, options, plan, directory, journal = setup(tmp_path)
+    journal.close()
+    secret_path = plan / renderer.PLAN_FILES[1]
+    secret = json.loads(secret_path.read_text())
+    secret["data"]["private.key"] = "changed"
+    secret_path.write_bytes(canonical(secret))
+    with pytest.raises(ValueError, match="PlanInvalid|ReceiptInvalid"):
+        reopen(options, plan, directory)
+
+    fresh = tmp_path / "fresh"
+    fresh.mkdir(mode=0o700)
+    _target, _source, options, plan, directory, journal = setup(fresh)
+    journal.close()
+    changed = {**options, "image_id": "sha256:" + "e" * 64}
+    with pytest.raises(ValueError, match="CurrentBindingMismatch|PlanInvalid"):
+        reopen(changed, plan, directory)
+    database = sqlite3.connect(directory / "live-session-lifecycle.sqlite")
+    database.execute("DROP TRIGGER scope_update")
+    database.execute("UPDATE scope SET body='{}'")
+    database.commit()
+    database.close()
+    with pytest.raises(ValueError, match="ScopeChanged"):
+        reopen(options, plan, directory, read_only=True)
+
+
+def test_session_terminal_is_api_evidence_not_socket_restore(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal)
+    result = lifecycle.observe_session(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+    assert result["session_api_terminal_success"] is True
+    snapshot = journal.snapshot()
+    assert snapshot["session_api_terminal_success"] is True
+    assert snapshot["socket_restore_verified"] is False
+    assert snapshot["runtime_synchronized_verified"] is False
+    assert snapshot["allocation_or_fence_authority"] is False
+    journal.close()
+
+
+def test_nonterminal_stage_is_read_only_and_uses_log_subresource_review(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    job = api.objects[lifecycle._path(journal.plan[lifecycle.STAGE_INDEX])]
+    job["status"] = {"active": 1}
+    before = journal.snapshot()["event_head"]
+
+    result = lifecycle.observe_stage(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=before,
+    )
+
+    assert result == {
+        "terminal_observed": False,
+        "event_head": before,
+        "cluster_mutation_performed": False,
+    }
+    assert journal.snapshot()["event_head"] == before
+    assert {
+        "group": "",
+        "resource": "pods",
+        "verb": "get",
+        "namespace": journal.target["system_namespace"],
+        "subresource": "log",
+    } in api.access_requests
+    journal.close()
+
+
+def test_malformed_session_report_is_durably_rejected(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    key = (journal.target["system_namespace"], pod["metadata"]["name"], "observer")
+    report = json.loads(api.logs[key])
+    report["accounting_eligible"] = True
+    api.logs[key] = json.dumps(report, sort_keys=True) + "\n"
+
+    result = lifecycle.observe_session(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+
+    assert result["session_api_terminal_success"] is False
+    assert result["evidence"]["runtime_synchronized_reported"] is True
+    assert journal.snapshot()["session_terminal"]["accepted"] is False
+    journal.close()
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    (
+        ("name", "replacement-node"),
+        ("architecture", "arm64"),
+        ("runtime", "containerd://2.2.4"),
+    ),
+)
+def test_target_node_identity_architecture_and_runtime_drift_fail_closed(tmp_path, field, value):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    if field == "name":
+        api.node["metadata"]["name"] = value
+    elif field == "architecture":
+        api.node["status"]["nodeInfo"]["architecture"] = value
+    else:
+        api.node["status"]["nodeInfo"]["containerRuntimeVersion"] = value
+
+    with pytest.raises(ValueError, match="TargetChanged"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    assert journal.snapshot()["created_count"] == 0
+    journal.close()
+
+
+@pytest.mark.parametrize("drift", ("subject", "access"))
+def test_reconcile_rechecks_bound_subject_and_current_get_access(tmp_path, drift):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    api.get_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="current GET response loss"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    before = journal.snapshot()["event_head"]
+    if drift == "subject":
+        api.subject = "different"
+        error = "SubjectChanged"
+    else:
+        api.allowed = False
+        error = "AccessDenied"
+
+    with pytest.raises(ValueError, match=error):
+        lifecycle.reconcile_create_response(
+            api,
+            journal,
+            expected_subject=SUBJECT,
+            expected_event_head=before,
+        )
+    assert journal.snapshot()["event_head"] == before
+    journal.close()
+
+
+def test_reviewed_step_reverifies_transport_and_reports_only_actual_create(tmp_path, monkeypatch):
+    _target, _source, options, plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    api.scope_verified = False
+    head = journal.snapshot()["event_head"]
+    journal.close()
+    monkeypatch.setattr(
+        lifecycle,
+        "PilotTLSConfig",
+        lambda target, *, ca_file, token_file: {
+            "target": target,
+            "ca_file": ca_file,
+            "token_file": token_file,
+        },
+    )
+
+    result = lifecycle.run_lifecycle_step(
+        directory,
+        plan,
+        options,
+        SUBJECT,
+        ca_file="/private/ca.crt",
+        token_file="/private/token",
+        expected_event_head=head,
+        action="CreateNext",
+        transport_factory=lambda _config: api,
+    )
+
+    assert result["action"] == "CreateNext"
+    assert result["transport"]["two_equal_target_snapshots"] is True
+    assert result["actual_create_issued"] is True
+    assert result["actual_delete_issued"] is False
+    assert result["cluster_mutation_performed"] is True
+    assert result["host_source_cleanup_verified"] is False
+    assert result["socket_restore_verified"] is False
+    assert result["accounting_or_credit_authority"] is False
+    status = reopen(options, plan, directory, read_only=True)
+    assert status.snapshot()["created_count"] == 1
+    status.close()

@@ -1,3 +1,27 @@
+# v0.230 현재 상태 — exact 7객체 NRI session 내구 수명주기
+
+2026-09-28 KST. 기준 commit `63d24eb`, DB schema061.
+[설계](nri-s1-live-session-lifecycle-v0230.md)와
+[증거 JSON](../evidence/nri-s1-live-session-lifecycle-v0230-2026-09-28.json)을 추가했다.
+
+v0.229 exact plan에 owner-private SQLite 불변 scope/hash-chain을 붙여 7객체 순차 create, source Job terminal barrier,
+session terminal 원문, 응답 유실 reconcile, event-head CAS와 reverse known-UID cleanup을 구현했다. Unknown POST는 재전송·
+입양·정리를 금지하고 durable response 뒤 GET 유실만 같은 UID로 조정한다. 모든 단계가 current subject/access와 source-bound
+node UID/boot/runtime을 재검사하며 Job child가 남으면 정리를 진행하지 않는다.
+
+합성 lifecycle 집중 **18/18**, v0.229 renderer/source/socket/import/smoke 직접 관련 **100/100**이 socket 허용 환경에서
+통과했다(경고2). 전체 **5,138건은 수집만** 했고 최신 전체 실행은 v0.224의 **5,070/5,070**이다. actual cluster API,
+host child/socket/GPU/보존35DB·managed DB·중앙 회계 변경은0이다. Pod terminal/log는 host socket 원복이나 물리 반환·
+allocation/fence·Credit 권한이 아니다.
+
+다음은 another fresh LWS/source와 새 private credential/plan/lifecycle으로 actual 7객체를 실행하고 bounded same-inode
+lease→ready 즉시 원복을 독립 host final receipt로 확인하는 것이다. 그 raw/head/ACK·Gap/replay/restart만 기존 P1-O3
+settlement bridge에 넣고, 이어 현재 지원 GPU P1-V2와 P2/P3 수용으로 진행한다. H200은 이 관측 gate의 필수가 아니다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.229 현재 상태 — fresh LWS source와 one-shot NRI session plan
 
 2026-09-28 KST. 기준 commit `0dd0768`, DB schema061.

@@ -17,6 +17,13 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.230 lifecycle은 새 owner-private journal directory를 먼저 initialize하고 매 actual API 단계마다 직전 status의
+event head를 명시한다. create 순서6까지는 source-stage Job이며 terminal accepted 전 session Pod create를 호출하지 않는다.
+Unknown create는 재호출하지 않고, durable response/current GET 유실만 `--reconcile-create`로 처리한다. cleanup은 항상
+`--execute-delete` 한 객체씩이며 기록 UID precondition과 Job child absence를 통과해야 한다. Pod terminal은 host restore가
+아니므로 final host receipt 전 `socket_restore_verified`를 true로 바꾸지 않는다. 합성 집중18/18, 직접 관련100/100이
+socket 허용 환경에서 통과했고 전체5,138건은 수집만 했다.
+
 v0.229 source/session 범위는 실제 CPU LWS source를 만들고 7객체 server dry-run을 수행한 뒤, 승인된 secure import와
 GPU0 smoke를 기존 durable lifecycle로 실행한다. source Secret/key와 projected token은 stdout·Git에 쓰지 않는다.
 실제 source stage/socket lease 승인이 없으면 Job/Pod를 create하지 않는다. 관련 NRI+user LWS **765/765**가 socket 허용

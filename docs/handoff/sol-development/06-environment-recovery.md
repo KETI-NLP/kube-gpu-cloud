@@ -58,6 +58,11 @@ session Pod는 실제 생성하지 않아 host child/socket permission/NRI conne
 GPU0 smoke는 수행했으며 임시 LWS10+bootstrap SA1+import4+smoke1은 known UID로 정리했다. workstation1에는
 `gpu-platform-nri-s1:local-v0229-live-session` OCI index `sha256:7508f08f…67bb`의 ref/content만 보존된다. 새 actual
 lease는 이 source를 재사용하지 말고 another fresh LWS/source와 새 private credential/plan/lifecycle로 시작한다.
+v0.230은 그 7객체 plan의 create/reconcile/terminal/UID cleanup lifecycle을 로컬 구현했다. actual API·host/socket은
+호출하지 않았다. journal이 Unknown create를 표시하면 같은 이름을 재POST하거나 임의로 입양·삭제하지 않는다. cleanup
+완료 receipt도 API 객체 범위일 뿐 host source 제거·socket 원복·GPU/회계 반환이 아니다. 새 actual 시도는 another fresh
+LWS/source, 새0700 journal/credential/plan을 쓰며, source binding의 node UID/boot/runtime과 current subject/access가
+달라지면 중단한다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
