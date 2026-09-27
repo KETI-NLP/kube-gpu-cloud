@@ -1,3 +1,32 @@
+# v0.209 현재 상태 — digest-pinned secure import 4객체 plan
+
+2026-09-27 KST. 기준 commit `6564ffb`, DB schema061.
+[설계](nri-s1-secure-import-plan-v0209.md)와
+[증거 JSON](../evidence/nri-s1-secure-import-plan-v0209-2026-09-27.json)을 추가했다.
+
+`render_nri_s1_secure_import.py`는 current target UID/boot/CA, exact gzip/tar/image, IP-SAN CA와 bearer를 동일 pin한
+immutable ConfigMap+Secret, ingress deny/한 endpoint egress NetworkPolicy, digest-pinned cached helper Pod를
+owner-private O_EXCL plan/receipt로 만든다. Pod는 TLS download 최대3회→gzip/tar 이중 size/SHA→ACK→ctr import
+순서이며 host mount는 exact ctr File/socket 두 read-only뿐이다. verifier는 receipt hash를 다시 만든 구조 변조까지
+거절하고 raw/base64 bearer는 Secret manifest 외 spec/receipt/stdout에 없다.
+
+집중 **26/26**, transfer/image/release 관련 **146/146 통과**(경고2). 전체는 **4,958건 수집**만 했고 최신 전체
+실행은 v0.200의4,867/4,867이다. current Rancher read-only probe에서 workstation1/system namespace UID와 boot가
+target과 같고 node AMD64/Ready/pressure false/GPU1, cached helper digest `c927adbc…029c`를 확인했다. 관련 첫
+sandbox 실행142통과·4실패는 loopback socket EPERM이라 제외하고 권한 환경의 동일146건 재실행을 수용했다. 새 ephemeral
+credential의 최종 digest-pinned plan hash `f3748a9c…9284`는 server-side dry-run4/4를 통과했다. restricted PSA의
+hostPath/root warn은 예상됐고 actual 객체0, listener0, node import0이며 key/token/cert/plan은 삭제했다. dry-run
+NetworkPolicy는 data-plane 격리 증거가 아니다.
+
+다음은 exact payload·endpoint·4객체와 node containerd import 효과의 명시 승인 뒤 새 credential/plan으로 actual
+TLS/ACK/import→node content/ref→no-hostPath smoke→UID cleanup을 수행하는 것이다. 그 digest를 새 CPU LWS/source에
+묶은 뒤 socket lease는 별도 승인으로 원복까지 실행하고 기존 중앙 settlement에 잇는다. H200은 이 P1 기능 gate의
+필수 조건이 아니며 별도 hardware acceptance다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.208 현재 상태 — exact image의 TLS·bearer·receiver ACK 전송
 
 2026-09-27 KST. 기준 commit `b36808f`, DB schema061.

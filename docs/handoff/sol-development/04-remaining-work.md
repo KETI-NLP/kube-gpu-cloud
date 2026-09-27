@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.209: [secure import 4객체 plan](../../design/nri-s1-secure-import-plan-v0209.md)은 current target과
+exact payload, IP-SAN CA/bearer, cached helper `@sha256:c927…029c`를 immutable ConfigMap/Secret+한 endpoint
+NetworkPolicy+bounded Pod에 고정하고 secret-free receipt/구조 재검증을 제공한다. 집중26/26, 관련146/146,
+전체4,958건 수집이며 current read-only target/helper 확인과 server-side dry-run4/4가 통과했다. actual 객체/listener/
+node import는0이고 fixture를 삭제했다. 다음 필수 조건은 exact node-containerd 효과 명시 승인→새 plan actual
+TLS/ACK/import→content/ref/no-hostPath smoke→UID cleanup이다. H200은 이 단계의 선행 조건이 아니다.
+
 2026-09-27 v0.208: [exact artifact TLS·bearer·ACK 전송](../../design/nri-s1-authenticated-transfer-v0208.md)은
 v0.207의 clear HTTP/wildcard 위험을 제거하고 owner-private exact bytes를 immutable snapshot, TLS1.2+, bearer,
 private CIDR, download3회, receiver hash ACK,420초로 제한한다. 집중15/15, 관련120/120 및 실제78MB loopback

@@ -1,0 +1,117 @@
+{
+  "revision": "v0.209-nri-s1-secure-import-plan",
+  "date": "2026-09-27",
+  "base_commit": "6564ffb",
+  "schema": 61,
+  "scope": "Approval-gated deterministic four-object secure import plan for the exact NRI S1 observer image",
+  "implementation": {
+    "script": "scripts/render_nri_s1_secure_import.py",
+    "shared_private_file_module": "scripts/exact_artifact_files.py",
+    "contract": "gpu-platform-nri-s1-secure-import/v1",
+    "objects": ["ConfigMap", "Secret", "NetworkPolicy", "Pod"],
+    "owner_private_o_excl_output": true,
+    "target_pins_on_every_object": true,
+    "secret_isolated_to_secret_manifest": true,
+    "certificate": {
+      "single_pem": true,
+      "rsa_minimum_bits": 2048,
+      "self_signed_ca": true,
+      "exact_ip_san": true,
+      "maximum_lifetime_seconds": 3600,
+      "minimum_remaining_seconds": 420
+    },
+    "endpoint_rfc1918_only": true,
+    "helper_image": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+    "helper_pull_policy": "Never",
+    "download_attempts_max": 3,
+    "ack_after_gzip_and_tar_verification": true,
+    "pod_deadline_seconds": 420,
+    "host_mounts": {
+      "/var/lib/rancher/rke2/bin/ctr": "File read-only",
+      "/run/k3s/containerd/containerd.sock": "Socket read-only"
+    },
+    "runtime_restart_or_delete_or_gc": false,
+    "cluster_or_node_mutation_by_renderer": false
+  },
+  "current_read_only_probe": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "system_namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+    "system_namespace_resource_version": "30001434",
+    "node": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "node_resource_version": "30080608",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "architecture": "amd64",
+    "runtime": "containerd://2.2.3-k3s1",
+    "ready": true,
+    "memory_disk_pid_pressure": false,
+    "gpu_capacity": 1,
+    "gpu_allocatable": 1,
+    "helper_running_on_node": true,
+    "helper_image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c"
+  },
+  "exact_payload": {
+    "gzip_bytes": 78337830,
+    "gzip_sha256": "b71795f158e4fde981a7d904ad2dfe4cf350c2d0b976405632519f67f8abd20b",
+    "tar_bytes": 196661760,
+    "tar_sha256": "a1569da59fc58a4a7af237eb8da80792ae7876686f69f5f3b6e645322db9c7b8",
+    "image_ref": "gpu-platform-nri-s1:local-v0206-socket-lease",
+    "image_id": "sha256:0eddcaa122830e6385a1cb2619d482fbde942f194c4de2471e23f4dba539574d"
+  },
+  "actual_dry_run": {
+    "plan_sha256": "f3748a9c71744763a129fc3dc613a5d0130b963ebcbf43302475dec97c139284",
+    "certificate_sha256": "8b1821f78805b9e659c93db148e00b9f422e24fa4c46abdeafac7c622ee3f01b",
+    "objects_submitted": 4,
+    "objects_admitted": 4,
+    "dry_run_all": true,
+    "expected_restricted_psa_warning": ["hostPath", "runAsNonRoot=false", "runAsUser=0"],
+    "objects_persisted_after": 0,
+    "port_18766_listener_after": 0,
+    "temporary_key_token_certificate_and_plan_removed": true,
+    "network_policy_data_plane_verified": false,
+    "future_create_plan_hash_same": false
+  },
+  "tests": {
+    "focused": {"collected": 26, "passed": 26, "warnings": 2},
+    "restricted_sandbox_related_attempt": {
+      "collected": 146,
+      "passed": 142,
+      "failed": 4,
+      "reason": "loopback socket(AF_INET) was denied with EPERM before server construction",
+      "counted_as_acceptance": false
+    },
+    "secure_transfer_image_release_related": {"collected": 146, "passed": 146, "warnings": 2},
+    "whole_suite_collected": 4958,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "preserved_database_contacts": 0
+  },
+  "effects": {
+    "read_only_cluster_get_or_exec": true,
+    "server_side_dry_run_requests": 4,
+    "cluster_objects_created": 0,
+    "node_images_imported": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "deterministic_secure_import_plan": true,
+    "secret_free_receipt_and_output": true,
+    "current_target_and_helper_digest_rechecked": true,
+    "server_side_dry_run": true,
+    "actual_secure_transfer": false,
+    "actual_node_import": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "After explicit approval of the exact node-containerd effect, regenerate ephemeral credentials and a newly hashed plan, recheck target/helper currentness, create the four UID-journaled objects, require TLS hash ACK, verify node image content and a no-hostPath smoke, UID-clean the objects, and remove all credentials"
+}

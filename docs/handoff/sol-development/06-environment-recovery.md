@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.208의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.209의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -10,6 +10,8 @@ v0.207은 current Rancher transport target과 exact archive/import plan까지 �
 경계에서 거절돼 cluster/node 변경0이다.
 v0.208은 clear HTTP를 local TLS/bearer/hash ACK server로 교체하고 실제78MB loopback 전송을 검증했지만 actual
 cluster helper/import는 시작하지 않았다.
+v0.209는 현재 target/helper digest를 read-only 재확인하고 secure 4객체 plan의 server dry-run4/4만 수행했다.
+실제 객체와 node image는0이며 임시 key/token/certificate/plan은 삭제했다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -57,6 +59,12 @@ tar를 직접 제공하지 않는다. bind0.0.0.0, public CIDR, unprivate parent
 검사를 끄지 않는다. actual 실행의 ephemeral CA/key/token은 새 mode0700 directory/mode0600 files에 만들고, public
 CA만 ConfigMap, bearer만 Secret으로 투영한다. receiver ACK 뒤 server를 종료하고 key/token/수신 임시 bytes를
 삭제한다. ACK나 import 실패를 node image ready로 합성하지 않으며 old image/content를 지우지 않는다.
+
+v0.209 dry-run plan hash `f3748a9c…9284`는 삭제한 임시 credential을 포함하므로 actual create에 재사용하지 않는다.
+재개할 때 current target과 helper `@sha256:c927adbc…029c`를 다시 읽고 새 owner-private credential/plan/hash를 만든다.
+renderer verify와 server dry-run 뒤에도 실제 create는 exact node-containerd 영향 승인이 있어야 한다. dry-run 객체는
+잔존0이고 port18766 listener도0이다. 승인 뒤 실패하더라도 알 수 없는 UID를 이름만으로 삭제하지 않으며 journal한
+UID만 precondition cleanup한다. node ref/content와 no-hostPath smoke 전에는 import 수용을 표시하지 않는다.
 
 v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은 이름의 Queue는 삭제 확인됐다.
 private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은

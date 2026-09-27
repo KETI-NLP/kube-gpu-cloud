@@ -12,67 +12,28 @@ import json
 import os
 import re
 import ssl
-import stat
+import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-MAX_ARTIFACT_BYTES = 128 * 1024 * 1024
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.exact_artifact_files import (  # noqa: E402, I001
+    MAX_ARTIFACT_BYTES,
+    TOKEN,
+    private_fd as _private_fd,
+    read_private as _read_private,
+)
+
 MAX_TIMEOUT_SECONDS = 420
-TOKEN = re.compile(rb"[a-f0-9]{64}\n?\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 
 
 def check(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def _private_fd(path, *, maximum, nonempty=True):
-    path = Path(path)
-    try:
-        parent = os.lstat(path.parent)
-        before = os.lstat(path)
-        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
-    except OSError as error:
-        raise ValueError("ExactArtifactPrivateFileRequired") from error
-    try:
-        opened = os.fstat(descriptor)
-        check(
-            path.is_absolute()
-            and ".." not in path.parts
-            and stat.S_ISDIR(parent.st_mode)
-            and parent.st_uid == os.geteuid()
-            and stat.S_IMODE(parent.st_mode) == 0o700
-            and stat.S_ISREG(opened.st_mode)
-            and (opened.st_dev, opened.st_ino) == (before.st_dev, before.st_ino)
-            and opened.st_uid == os.geteuid()
-            and opened.st_nlink == 1
-            and opened.st_mode & 0o077 == 0
-            and (not nonempty or opened.st_size > 0)
-            and opened.st_size <= maximum,
-            "ExactArtifactPrivateFileRequired",
-        )
-        return descriptor, opened
-    except BaseException:
-        os.close(descriptor)
-        raise
-
-
-def _read_private(path, *, maximum):
-    descriptor, opened = _private_fd(path, maximum=maximum)
-    try:
-        chunks = []
-        total = 0
-        while chunk := os.read(descriptor, min(4096, maximum + 1 - total)):
-            total += len(chunk)
-            check(total <= maximum, "ExactArtifactFileChanged")
-            chunks.append(chunk)
-        raw = b"".join(chunks)
-        check(len(raw) == opened.st_size, "ExactArtifactFileChanged")
-        return raw
-    finally:
-        os.close(descriptor)
 
 
 def _snapshot_artifact(path, *, expected_bytes, expected_sha256):

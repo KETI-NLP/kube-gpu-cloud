@@ -841,6 +841,27 @@ receiver는 TLS CA validation과 bearer header를 사용해 `/artifact/<sha256>`
 별도 CA option이 없으므로 public CA ConfigMap을 기본 CA bundle path에 read-only mount하고
 `--no-check-certificate`를 쓰지 않는다. 집중15/15, 관련120/120와 실제78MB loopback 전송/ACK가 현재 기준이다.
 
+v0.209부터 actual create용 객체는 임시 YAML을 손으로 고치지 않고 `render_nri_s1_secure_import.py`로 새 private
+directory에 만든다. current target, exact artifact/tar/image ID, 현재 node에서 읽은 cached helper digest와 최대1시간
+IP-SAN CA/64hex bearer를 입력한다. render와 verify stdout에는 secret이 없어야 하며 `02-secret.json`만 raw plan의
+base64 bearer를 포함한다.
+
+```bash
+.venv/bin/python scripts/render_nri_s1_secure_import.py render \
+  --target TARGET_JSON --ca-certificate SERVER_CA --token-file BEARER_FILE \
+  --endpoint-ip EXACT_RFC1918_IP --endpoint-port EXACT_PORT \
+  --artifact-bytes EXACT_GZIP_BYTES --artifact-sha256 EXACT_GZIP_SHA256 \
+  --tar-bytes EXACT_TAR_BYTES --tar-sha256 EXACT_TAR_SHA256 \
+  --image-ref EXACT_IMAGE_REF --image-id EXACT_IMAGE_ID \
+  --helper-image-id EXACT_CURRENT_HELPER_DIGEST --output-directory NEW_PRIVATE_DIRECTORY
+.venv/bin/python scripts/render_nri_s1_secure_import.py verify --directory NEW_PRIVATE_DIRECTORY
+```
+
+server-side dry-run은 네 파일을 각각 `kubectl create --dry-run=server -f ... -o name`으로 확인하되 실제 create나
+NetworkPolicy data-plane 증거로 세지 않는다. actual 전에는 target UID/boot/helper digest를 다시 읽고 새 plan hash를
+기록한다. 생성 성공 응답 UID를 journal한 뒤에만 다음 객체를 만들며, Pod 성공도 node content/ref와 no-hostPath
+smoke를 대신하지 않는다. 완료/실패 모두 exact UID cleanup과 key/token/certificate/plan 삭제를 수행한다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면
