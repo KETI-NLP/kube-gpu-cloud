@@ -4,6 +4,11 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.220: [current read-only readiness](../../design/nri-s1-current-readiness-v0220.md)는 새 Rancher
+kubeconfig로 target/subject·권한12/12·객체5개 부재·workstation1/helper/disk·artifact/image를 다시 확인하고 private
+사본 잔존0을 확인했다. actual Secret/API mutation/node import/GPU/DB·회계 변경0이다. 다음 필수 조건은 prior credential
+회전 확인+exact Secret delivery/import 승인→fresh actual chain이며 H200은 이 CPU gate에 필요하지 않다.
+
 2026-09-28 v0.219: [최신 전체 로컬 회귀](../../design/local-full-regression-v0219.md)는 v0.218까지의 256개
 테스트 파일·5,069건을 네 비중복 shard로 실행해 **5,069/5,069 통과**, 실패·오류·건너뜀0을 확인했다. 각 process는
 새 `/tmp` PostgreSQL만 사용했고 종료 후 잔존0이다. actual cluster/node/GPU/managed DB/회계 변경0이며 P1/P2/P3 live

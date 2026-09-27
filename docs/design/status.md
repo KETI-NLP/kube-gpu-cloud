@@ -1,3 +1,26 @@
+# v0.220 현재 상태 — actual import 직전 current read-only readiness
+
+2026-09-28 KST. 기준 commit `9c98122`, DB schema061.
+[설계](nri-s1-current-readiness-v0220.md)와
+[증거 JSON](../evidence/nri-s1-current-readiness-v0220-2026-09-28.json)을 추가했다.
+
+사용자가 다시 제공한 Rancher kubeconfig는 원본 mode0664라 owner-private 임시 사본으로만 사용했다. current target 두
+round, subject `user-25cp2`, 권한12/12, import/smoke 객체5개 부재, workstation1 Ready/pressure false/GPU1/request0,
+helper UID/digest+read-only `/host`, disk88,476,688KiB, candidate ref 부재, local artifact/image hash가 모두 유지됐다.
+private kubeconfig/CA/token/receipt/target 사본은 offline verify 뒤 parent까지 삭제해 잔존0이다.
+
+v0.216의 unrelated Rancher machine credential 회전 완료는 확인되지 않았다. actual Secret delivery/server dry-run,
+cluster create/delete, transfer, node import, host permission, GPU, DB·회계 변경은0이다. H200은 이 CPU gate에 필요하지 않다.
+제품 code/test 변경은 없고 최신 전체는 v0.219의5,069/5,069다.
+
+다음은 credential 회전 확인과 exact Secret delivery+workstation1 import 범위 명시 승인 후 fresh credentials/plan/attempt로
+v0.218 actual dry-run→lifecycle create→TLS/ACK→v0.214 verifier→v0.215 smoke→known UID cleanup이다. 이어 새 LWS/source→
+별도 socket lease→기존 중앙 settlement와 현재 GPU 수용을 수행한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.219 현재 상태 — 최신 전체 로컬 회귀
 
 2026-09-28 KST. 기준 commit `faad2e6`, DB schema061.
