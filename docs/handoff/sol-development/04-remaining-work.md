@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.225: [actual secure import와 CPU smoke](../../design/nri-s1-actual-import-v0225.md)는 승인된 격리
+pilot에서 Secret 포함 server dry-run, exact TLS/ACK 전송, `workstation1` containerd import, qualified ref/content와
+non-root/no-hostPath/GPU0 CPU smoke를 실제 검증했다. 임시 객체26개는 exact UID로 정리됐고 이미지 ref/content만
+보존했다. 관련129/129 통과, 전체5,077건은 수집만 했다. H200은 이 gate에 필요하지 않다. actual socket lease와
+NRI raw/head/ACK·Gap/replay/restart, 독립 allocation/fence/전체 반환, 기존 중앙 settlement, GPU 실행은 미수용이다.
+다음 필수 티켓은 새 user LWS/source를 별도 승인된 socket lease로 관측해 기존 P1-O3 bridge에 연결하는 것이다.
+
 2026-09-28 v0.224: [current HEAD 전체 로컬 회귀](../../design/local-full-regression-v0224.md)는 v0.223 변경을
 포함한 256개 테스트 파일·5,070건을 네 비중복 shard로 실행해 **5,070/5,070 통과**, 실패·오류·건너뜀0을
 확인했다. 각 process는 새 `/tmp` PostgreSQL만 사용했고 종료 후 잔존0이다. actual cluster/host/GPU/managed DB·

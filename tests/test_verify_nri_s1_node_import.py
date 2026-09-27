@@ -245,6 +245,42 @@ def test_current_pod_log_and_independent_node_content_are_bound(tmp_path):
     assert restarted == receipt
 
 
+def test_helper_list_item_may_omit_type_meta_but_exact_get_may_not(tmp_path):
+    value = scenario(tmp_path)
+    exact = copy.deepcopy(value["helper"])
+    list_item = value["responses"][14]["items"][0]
+    list_item.pop("apiVersion")
+    list_item.pop("kind")
+
+    receipt = run(value, Runner(value["responses"]))
+    assert receipt["helper"]["uid"] == value["helper"]["metadata"]["uid"]
+
+    exact.pop("apiVersion")
+    exact.pop("kind")
+    with pytest.raises(ValueError, match="HelperChanged"):
+        verification._helper_evidence(exact, value["target"])
+
+
+def test_api_added_cni_annotations_and_cached_helper_tag_are_accepted(tmp_path):
+    value = scenario(tmp_path)
+    pod = value["responses"][10]
+    pod["metadata"]["annotations"]["cni.projectcalico.org/containerID"] = "a" * 64
+    pod["metadata"]["annotations"]["cni.projectcalico.org/podIP"] = ""
+    pod["status"]["containerStatuses"][0]["image"] = verification.HELPER_IMAGE_TAG
+
+    receipt = run(value, Runner(value["responses"]))
+    assert receipt["node_reference_verified"] is True
+
+
+def test_unknown_helper_status_tag_is_rejected_even_with_pinned_image_id(tmp_path):
+    value = scenario(tmp_path)
+    value["responses"][10]["status"]["containerStatuses"][0]["image"] = "example.invalid/wrong:tag"
+    runner = Runner(value["responses"])
+    with pytest.raises(ValueError, match="PodNotAccepted"):
+        run(value, runner)
+    assert len(runner.calls) == 11
+
+
 def test_incomplete_transfer_or_lifecycle_stops_before_network(tmp_path):
     transfer_incomplete = scenario(tmp_path / "transfer-incomplete", transfer_ack=False)
     transfer_runner = Runner([])

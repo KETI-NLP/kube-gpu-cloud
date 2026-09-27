@@ -57,6 +57,8 @@ class API:
         self.get_response_loss = None
         self.delete_response_loss = None
         self.async_delete = False
+        self.vanish_after_delete_get = False
+        self.deleted_pending = set()
         self.node = {
             "apiVersion": "v1",
             "kind": "Node",
@@ -111,6 +113,10 @@ class API:
         if method == "GET":
             if path not in self.objects:
                 raise KubernetesError(404)
+            if path in self.deleted_pending:
+                self.deleted_pending.remove(path)
+                item = self.objects.pop(path)
+                return copy.deepcopy(item)
             if self.get_response_loss == self.objects[path]["kind"]:
                 self.get_response_loss = None
                 raise OSError("simulated current GET response loss")
@@ -136,6 +142,9 @@ class API:
         kind = item["kind"]
         if self.async_delete:
             item["metadata"]["deletionTimestamp"] = "2026-09-27T00:00:00Z"
+        elif self.vanish_after_delete_get:
+            item["metadata"]["deletionTimestamp"] = "2026-09-27T00:00:00Z"
+            self.deleted_pending.add(path)
         else:
             del self.objects[path]
         if self.delete_response_loss == kind:
@@ -316,6 +325,24 @@ def test_delete_response_loss_reconciles_only_api_absence_after_restart(tmp_path
         len([call for call in api.calls if call == ("DELETE", lifecycle._path(journal.plan[3]))])
         == 1
     )
+    journal.close()
+
+
+def test_delete_disappearance_between_followup_get_and_inventory_is_reconciled(tmp_path):
+    _plan, _journal_dir, _attempt, journal = setup(tmp_path)
+    api = API(target())
+    create_all(api, journal)
+    api.vanish_after_delete_get = True
+
+    first = lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    assert first["api_object_absent"] is False
+    assert journal.snapshot()["unknown_delete_outcome"] is True
+    deletes = len([call for call in api.calls if call[0] == "DELETE"])
+
+    complete = lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    assert complete["reconciled_after_response_loss"] is True
+    assert complete["api_object_absent"] is True
+    assert len([call for call in api.calls if call[0] == "DELETE"]) == deletes
     journal.close()
 
 

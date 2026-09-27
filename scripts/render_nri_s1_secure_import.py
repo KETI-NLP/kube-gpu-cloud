@@ -266,29 +266,66 @@ def _metadata(name, target, annotations):
 def _command(
     *, endpoint_ip, endpoint_port, artifact_bytes, artifact_sha256, tar_bytes, tar_sha256, image_ref
 ):
-    artifact_url = f"https://{endpoint_ip}:{endpoint_port}/artifact/{artifact_sha256}"
-    ack_url = f"https://{endpoint_ip}:{endpoint_port}/ack/{artifact_sha256}"
+    endpoint = f"{endpoint_ip}:{endpoint_port}"
+    artifact_path = f"/artifact/{artifact_sha256}"
+    ack_path = f"/ack/{artifact_sha256}"
+    ack_body = f"sha256={artifact_sha256}"
     return f"""test -x /host/ctr
+test -x /usr/bin/openssl
 token="$(/busybox/cat /run/import-auth/bearer)"
 test "${{#token}}" -eq 64
 case "$token" in *[!0-9a-f]*) exit 41;; esac
 attempt=1
 while true; do
-  /busybox/rm -f /work/image.tar.gz
-  if /busybox/wget -q -T 120 -O /work/image.tar.gz --header "Authorization: Bearer $token" '{artifact_url}'; then
-    break
+  /busybox/rm -f /work/download.response /work/image.tar.gz
+  if {{
+    /busybox/printf 'GET {artifact_path} HTTP/1.1\\r\\nHost: {endpoint}\\r\\nAuthorization: Bearer %s\\r\\nConnection: close\\r\\n\\r\\n' "$token"
+  }} | /usr/bin/openssl s_client -quiet -ignore_unexpected_eof \
+      -connect '{endpoint}' -verify 100 -verify_return_error \
+      -verify_ip '{endpoint_ip}' -CAfile /etc/ssl/certs/ca-certificates.crt \
+      > /work/download.response; then
+    exec 3< /work/download.response
+    status=''
+    IFS= read -r status <&3 || true
+    headers_complete=false
+    if test "$status" = "$(/busybox/printf 'HTTP/1.1 200 OK\\r')"; then
+      while IFS= read -r header <&3; do
+        if test "$header" = "$(/busybox/printf '\\r')"; then
+          headers_complete=true
+          break
+        fi
+      done
+    fi
+    if test "$headers_complete" = true; then
+      /busybox/cat <&3 > /work/image.tar.gz
+      exec 3<&-
+      break
+    fi
+    exec 3<&-
   fi
   test "$attempt" -lt 3
   attempt=$((attempt + 1))
 done
+/busybox/rm -f /work/download.response
 test "$(/busybox/stat -c %s /work/image.tar.gz)" = {artifact_bytes}
 echo '{artifact_sha256}  /work/image.tar.gz' | /busybox/sha256sum -c -
 /busybox/gzip -dc /work/image.tar.gz > /work/image.tar
 test "$(/busybox/stat -c %s /work/image.tar)" = {tar_bytes}
 echo '{tar_sha256}  /work/image.tar' | /busybox/sha256sum -c -
-/busybox/wget -q -T 30 -O /dev/null --header "Authorization: Bearer $token" --post-data 'sha256={artifact_sha256}' '{ack_url}'
+{{
+  /busybox/printf 'POST {ack_path} HTTP/1.1\\r\\nHost: {endpoint}\\r\\nAuthorization: Bearer %s\\r\\nContent-Type: application/x-www-form-urlencoded\\r\\nContent-Length: {len(ack_body)}\\r\\nConnection: close\\r\\n\\r\\n{ack_body}' "$token"
+}} | /usr/bin/openssl s_client -quiet -ignore_unexpected_eof \
+    -connect '{endpoint}' -verify 100 -verify_return_error \
+    -verify_ip '{endpoint_ip}' -CAfile /etc/ssl/certs/ca-certificates.crt \
+    > /work/ack.response
+exec 4< /work/ack.response
+ack_status=''
+IFS= read -r ack_status <&4 || true
+exec 4<&-
+test "$ack_status" = "$(/busybox/printf 'HTTP/1.1 204 No Content\\r')"
+/busybox/rm -f /work/ack.response
 unset token
-/host/ctr --address /run/containerd.sock --namespace k8s.io images import /work/image.tar
+/host/ctr --address /run/containerd.sock --namespace k8s.io images import --index-name '{image_ref}' /work/image.tar
 /host/ctr --address /run/containerd.sock --namespace k8s.io images inspect '{image_ref}'
 echo 'GPU_PLATFORM_IMPORT_COMPLETE artifact={artifact_sha256} image={image_ref}'
 """
@@ -360,7 +397,6 @@ def render_plan(
         "spec": {
             "podSelector": {"matchLabels": {"gpu-platform.dev/pilot": LABEL}},
             "policyTypes": ["Ingress", "Egress"],
-            "ingress": [],
             "egress": [
                 {
                     "to": [{"ipBlock": {"cidr": endpoint_ip + "/32"}}],
@@ -538,7 +574,6 @@ def validate_plan(plan, *, target, bearer=None, now=None):
         == {
             "podSelector": {"matchLabels": {"gpu-platform.dev/pilot": LABEL}},
             "policyTypes": ["Ingress", "Egress"],
-            "ingress": [],
             "egress": [
                 {
                     "to": [{"ipBlock": {"cidr": endpoint_ip + "/32"}}],
@@ -558,6 +593,24 @@ def validate_plan(plan, *, target, bearer=None, now=None):
         }
     except (KeyError, IndexError, TypeError) as error:
         raise ValueError("SecureImportPlanInvalid") from error
+    current_command = _command(
+        endpoint_ip=endpoint_ip,
+        endpoint_port=endpoint_port,
+        artifact_bytes=artifact_bytes,
+        artifact_sha256=artifact_sha256,
+        tar_bytes=tar_bytes,
+        tar_sha256=tar_sha256,
+        image_ref=image_ref,
+    )
+    # Cleanup must remain possible for the exact OpenSSL plan produced just
+    # before --index-name was added.  New renders always use current_command;
+    # this one-line predecessor is accepted only as an immutable existing
+    # plan and cannot be produced by render_plan.
+    predecessor_command = current_command.replace(
+        f"images import --index-name '{image_ref}' /work/image.tar",
+        "images import /work/image.tar",
+        1,
+    )
     check(
         set(pod) == {"apiVersion", "kind", "metadata", "spec"}
         and pod.get("apiVersion") == "v1"
@@ -627,18 +680,7 @@ def validate_plan(plan, *, target, bearer=None, now=None):
                 "readOnly": True,
             },
         ]
-        and container["args"]
-        == [
-            _command(
-                endpoint_ip=endpoint_ip,
-                endpoint_port=endpoint_port,
-                artifact_bytes=artifact_bytes,
-                artifact_sha256=artifact_sha256,
-                tar_bytes=tar_bytes,
-                tar_sha256=tar_sha256,
-                image_ref=image_ref,
-            )
-        ]
+        and container["args"] in ([current_command], [predecessor_command])
         and IMAGE_ID.fullmatch(image_id)
         and IMAGE_ID.fullmatch(helper_image_id)
         and host_paths == {CTR_PATH: "File", SOCKET_PATH: "Socket"}

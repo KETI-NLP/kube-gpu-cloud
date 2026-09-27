@@ -129,18 +129,27 @@ def test_pod_is_exact_bounded_and_ack_precedes_containerd_import():
         if "hostPath" in volume
     }
     assert host_paths == {secure.CTR_PATH: "File", secure.SOCKET_PATH: "Socket"}
-    assert command.count("/busybox/wget") == 2
+    assert "/busybox/wget" not in command
+    assert command.count("/usr/bin/openssl s_client") == 2
+    assert command.count("-verify_return_error") == 2
+    assert command.count("-verify_ip '10.1.92.1'") == 2
+    assert command.count("-CAfile /etc/ssl/certs/ca-certificates.crt") == 2
+    assert "HTTP/1.1 200 OK" in command and "HTTP/1.1 204 No Content" in command
     assert "--no-check-certificate" not in command
     assert command.index("/ack/") < command.index("images import")
     assert str(78337830) in command and ARTIFACT_SHA in command
     assert str(196661760) in command and TAR_SHA in command
+    assert "images import --index-name 'gpu-platform-nri-s1:local-v0206-socket-lease'" in command
     assert "images rm" not in command and "content rm" not in command
 
 
 def test_policy_denies_ingress_and_all_egress_except_one_ip_port():
     policy = secure.render_plan(**options())[2]["spec"]
     assert policy["policyTypes"] == ["Ingress", "Egress"]
-    assert policy["ingress"] == []
+    # The Kubernetes API omits an empty ingress slice when serializing the
+    # dry-run response.  With Ingress in policyTypes, omission still means
+    # deny all ingress and keeps request/response structural verification exact.
+    assert "ingress" not in policy
     assert policy["egress"] == [
         {
             "to": [{"ipBlock": {"cidr": "10.1.92.1/32"}}],

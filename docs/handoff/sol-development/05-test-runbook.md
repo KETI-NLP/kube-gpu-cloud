@@ -22,6 +22,12 @@ v0.224 current HEAD 전체 회귀는 256개 테스트 파일·5,070건을 비중
 각 경고2다. 이 최신 수치를 과거 v0.219의5,069건이나 v0.223의 collect-only와 구분한다. local 전체 통과도
 실제 cluster/managed DB/GPU 또는 원격 CI 성공은 아니다.
 
+v0.225 actual import/CPU smoke 뒤 현재 전체 수집은 5,077건이다. 변경 관련 7파일 129/129는 실제 실행·통과했고
+전체5,077건은 수집만 했으므로 v0.224 전체5,070/5,070과 합산하거나 최신 전체 통과로 표시하지 않는다. actual
+증거는 server dry-run Complete, transfer AckCommitted, import terminal/ref/content, smoke terminal/log와 두 UID cleanup
+receipt를 모두 요구한다. API 객체 부재만으로 node image/GPU/회계 반환을 선언하지 않고, cleanup 뒤 exact ref의
+`ctr images list`와 `check --quiet`를 별도로 확인한다. H200은 이 CPU gate에 필요하지 않다.
+
 v0.223부터 current 제품 console entry point 계약은 24개다. `gpu-platform-nri-s1-socket-lease`를 포함하며
 `tests/test_release_install_smoke.py`가 package7개 `pyproject.toml`의 실제 scripts와 verifier exact 목록을 대조한다.
 과거 v0.190~v0.199 기록의 CLI23은 당시 실행 결과로 보존하되 최신 install gate에 재사용하지 않는다. current wheel은

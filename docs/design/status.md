@@ -1,3 +1,27 @@
+# v0.225 현재 상태 — actual secure import와 CPU smoke
+
+2026-09-28 KST. 기준 commit `c880269`, DB schema061.
+[설계](nri-s1-actual-import-v0225.md)와
+[증거 JSON](../evidence/nri-s1-actual-import-v0225-2026-09-28.json)을 추가했다.
+
+운영자가 Rancher machine/registration credential 회전 완료를 진술하고 exact mutation 범위를 승인했다. current
+subject/target/access를 재검사해 Secret 포함 4객체 server dry-run, `10.1.92.1:18766` TLS+bearer exact artifact 전송과
+durable ACK, `workstation1` containerd import를 실제 수행했다. qualified ref, OCI manifest와 current-platform content를
+독립 read-only helper로 검증했다. 이어 non-root·read-only·hostPath/GPU0 CPU smoke가 Succeeded/exit0/restart0/exact
+imageID·marker를 통과했다. 임시 객체26개는 known UID precondition으로 모두 삭제했고 exact 다섯 이름 부재, image
+ref/content 보존, listener0을 확인했다. runtime restart/image GC/NRI socket/GPU/DB·중앙 회계 변경은0이다.
+
+실제 API/CNI/containerd 차이로 empty ingress 생략, BusyBox TLS helper, CNI source IP, null RepoTags, CNI metadata,
+false PodSpec 생략, delete inventory race와 TLS timeout을 수정했다. 관련 **129/129 통과**(경고2), 현재 전체
+**5,077건은 수집만** 했고 최신 전체 실행은 v0.224의5,070/5,070이다. H200은 필요하지 않았다. actual import/CPU
+smoke는 수용했지만 NRI socket/raw/head/ACK·allocation/fence/전체 반환·settlement/GPU는 미수용이다. 다음은 새 user
+LWS/source와 별도 승인된 socket lease의 실제 raw/replay/restart를 기존 중앙 settlement에 연결하고, 사용 가능한 GPU로
+P1-V2를 검증하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.224 현재 상태 — current HEAD 전체 로컬 회귀
 
 2026-09-28 KST. 기준 commit `c2c1a90`, DB schema061.

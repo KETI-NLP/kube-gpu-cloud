@@ -46,6 +46,7 @@ HELPER_IMAGE_ID = (
     "nvcr.io/nvidia/k8s/container-toolkit@"
     "sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c"
 )
+HELPER_IMAGE_TAG = "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1"
 CTR = "/var/lib/rancher/rke2/bin/ctr"
 SOCKET = "/run/k3s/containerd/containerd.sock"
 SHA256 = re.compile(r"sha256:[a-f0-9]{64}\Z")
@@ -182,13 +183,14 @@ def _pod_evidence(pod, expected, uid, target):
         and metadata.get("namespace") == target["system_namespace"]
         and metadata.get("uid") == uid
         and metadata.get("deletionTimestamp") is None
-        and metadata.get("annotations") == expected["metadata"]["annotations"]
+        and _contains_expected(metadata.get("annotations"), expected["metadata"]["annotations"])
+        and _contains_expected(metadata.get("labels"), expected["metadata"]["labels"])
         and pod.get("spec", {}).get("nodeName") == target["node"]
         and _contains_expected(pod.get("spec"), expected["spec"])
         and status.get("phase") == "Succeeded"
         and len(statuses) == 1
         and statuses[0].get("name") == "importer"
-        and statuses[0].get("image") == HELPER_IMAGE
+        and statuses[0].get("image") in {HELPER_IMAGE, HELPER_IMAGE_TAG}
         and statuses[0].get("imageID") == HELPER_IMAGE_ID
         and statuses[0].get("restartCount") == 0
         and statuses[0].get("state", {}).get("terminated", {}).get("exitCode") == 0
@@ -208,7 +210,7 @@ def _pod_evidence(pod, expected, uid, target):
     }
 
 
-def _helper_evidence(value, target, *, expected_uid=None):
+def _helper_evidence(value, target, *, expected_uid=None, allow_missing_type_meta=False):
     metadata = value.get("metadata", {})
     spec = value.get("spec", {})
     status = value.get("status", {})
@@ -223,8 +225,15 @@ def _helper_evidence(value, target, *, expected_uid=None):
         else {}
     )
     check(
-        value.get("apiVersion") == "v1"
-        and value.get("kind") == "Pod"
+        type(allow_missing_type_meta) is bool
+        and (
+            (value.get("apiVersion") == "v1" and value.get("kind") == "Pod")
+            or (
+                allow_missing_type_meta
+                and value.get("apiVersion") is None
+                and value.get("kind") is None
+            )
+        )
         and metadata.get("namespace") == HELPER_NAMESPACE
         and metadata.get("labels", {}).get("app") == "nvidia-container-toolkit-daemonset"
         and metadata.get("deletionTimestamp") is None
@@ -264,7 +273,7 @@ def _select_helper(response, target):
     accepted = []
     for item in response["items"]:
         try:
-            accepted.append(_helper_evidence(item, target))
+            accepted.append(_helper_evidence(item, target, allow_missing_type_meta=True))
         except (KeyError, TypeError, ValueError):
             continue
     check(len(accepted) == 1, "NodeImportHelperChanged")

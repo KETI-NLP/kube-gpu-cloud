@@ -32,6 +32,8 @@ from scripts.exact_artifact_files import (  # noqa: E402, I001
 )
 
 MAX_TIMEOUT_SECONDS = 420
+MAX_CONNECTION_IO_SECONDS = 10.0
+ACCEPT_POLL_SECONDS = 0.25
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 RECEIPT_CONTRACT = "gpu-platform-exact-artifact-transfer/v1"
 RECEIPT_FILES = ("01-prepared.json", "02-ready.json")
@@ -587,7 +589,24 @@ class ExactArtifactServer(HTTPServer):
             secure = self.tls_context.wrap_socket(connection, server_side=True)
             secure.settimeout(self.request_timeout)
             return secure, address
-        except BaseException:
+        except BaseException as error:
+            # TLS failures occur before HTTP logging is available.  Emit only
+            # the peer IP and exception class/reason; never headers, bearer
+            # values, certificate paths, or request bytes.
+            reason = getattr(error, "reason", None)
+            print(
+                json.dumps(
+                    {
+                        "event": "tls-connection-rejected",
+                        "peer": address[0],
+                        "error_type": type(error).__name__,
+                        "ssl_reason": reason if type(reason) is str else None,
+                    },
+                    sort_keys=True,
+                ),
+                file=sys.stderr,
+                flush=True,
+            )
             connection.close()
             raise
 
@@ -602,8 +621,12 @@ class ExactArtifactServer(HTTPServer):
         deadline = time.monotonic() + timeout_seconds
         while self.acknowledgements == 0 and time.monotonic() < deadline:
             remaining = deadline - time.monotonic()
-            self.request_timeout = max(0.001, min(0.25, remaining))
-            self.timeout = self.request_timeout
+            # Poll for new connections frequently without imposing the same
+            # 250 ms ceiling on TLS handshakes and socket I/O.  The latter was
+            # too short across the pilot CNI path and caused the server to
+            # reset otherwise valid clients before receiving HTTP headers.
+            self.request_timeout = max(0.001, min(MAX_CONNECTION_IO_SECONDS, remaining))
+            self.timeout = max(0.001, min(ACCEPT_POLL_SECONDS, remaining))
             self.handle_request()
         if self.acknowledgements != 1:
             if self.receipt.state == "Ready":

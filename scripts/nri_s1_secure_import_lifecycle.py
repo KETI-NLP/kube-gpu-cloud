@@ -970,6 +970,13 @@ def _check_inventory(api, journal, states, *, pending_current=None):
         if expected_uid is None or state["absence"] is not None:
             check(current is None, "SecureImportLifecycleNameConflict")
             continue
+        # A delete response is durable before the follow-up inventory walk.
+        # The object may disappear between the immediately preceding GET and
+        # this GET.  Treat that as a pending absence to be journaled by the
+        # next same-UID reconciliation, never as a replacement or authority
+        # to infer node/GPU release.
+        if current is None and state["delete_intent"] and state["delete_reply"] is not None:
+            continue
         safe = _safe_response(
             item,
             current,

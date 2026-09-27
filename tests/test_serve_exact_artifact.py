@@ -432,3 +432,23 @@ def test_stalled_tls_handshake_cannot_outlive_transfer_deadline(tmp_path):
         stalled.close()
         server.server_close()
         thread.join(2)
+
+
+def test_accept_poll_timeout_is_separate_from_connection_io_timeout(tmp_path):
+    _raw, _token, _certificate, options = scenario(tmp_path)
+    server = transfer.prepare_server(**options)
+    captured = {}
+
+    def handle_once():
+        captured["accept"] = server.timeout
+        captured["connection"] = server.request_timeout
+        server.acknowledgements = 1
+
+    server.handle_request = handle_once
+    try:
+        server.serve_one(1)
+        assert 0 < captured["accept"] <= transfer.ACCEPT_POLL_SECONDS
+        assert captured["connection"] > captured["accept"]
+        assert captured["connection"] <= transfer.MAX_CONNECTION_IO_SECONDS
+    finally:
+        server.server_close()

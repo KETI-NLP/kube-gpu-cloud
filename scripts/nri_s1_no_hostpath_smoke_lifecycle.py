@@ -106,10 +106,23 @@ def _collection_path(item):
 
 def _safe_current(item, response, *, allow_deleting=False):
     safe = _safe_response(item, response, allow_deleting=allow_deleting)
+    expected_spec = copy.deepcopy(item["spec"])
+    current_spec = response.get("spec")
+    check(type(current_spec) is dict, "NoHostPathSmokeCurrentPodChanged")
+    # The API server omits explicit false values for these PodSpec booleans.
+    # Treat omission as the Kubernetes false default, while still rejecting true.
+    for field in ("hostIPC", "hostNetwork", "hostPID"):
+        check(current_spec.get(field, False) is False, "NoHostPathSmokeCurrentPodChanged")
+        expected_spec.pop(field, None)
     check(
-        response.get("metadata", {}).get("annotations") == item["metadata"]["annotations"]
-        and response.get("metadata", {}).get("labels") == item["metadata"]["labels"]
-        and _contains_expected(response.get("spec"), item["spec"]),
+        _contains_expected(
+            response.get("metadata", {}).get("annotations"),
+            item["metadata"]["annotations"],
+        )
+        and _contains_expected(
+            response.get("metadata", {}).get("labels"), item["metadata"]["labels"]
+        )
+        and _contains_expected(current_spec, expected_spec),
         "NoHostPathSmokeCurrentPodChanged",
     )
     return safe

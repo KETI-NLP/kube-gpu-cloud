@@ -155,6 +155,55 @@ def test_success_restart_terminal_and_uid_cleanup_receipt(tmp_path):
     assert api.objects == {}
 
 
+def test_api_added_cni_annotations_do_not_change_expected_smoke_identity(tmp_path):
+    value, _plan, _directory, _attempt, journal = setup(tmp_path)
+
+    class CNIAPI(API):
+        def request(self, method, path, body=None, *, patch=False):
+            response = super().request(method, path, body, patch=patch)
+            if method == "POST" and path.endswith("/pods"):
+                extras = {
+                    "cni.projectcalico.org/containerID": "a" * 64,
+                    "cni.projectcalico.org/podIP": "",
+                }
+                response["metadata"].setdefault("annotations", {}).update(extras)
+                self.objects[lifecycle._path(journal.pod)]["metadata"].setdefault(
+                    "annotations", {}
+                ).update(extras)
+            return response
+
+    api = CNIAPI(value["target"])
+    created = create(api, journal)
+    assert created["cluster_object_current"] is True
+    delete(api, journal)
+    journal.close()
+
+
+def test_api_omitted_false_host_flags_are_defaults_but_true_is_rejected(tmp_path):
+    value, _plan, _directory, _attempt, journal = setup(tmp_path)
+
+    class DefaultingAPI(API):
+        def request(self, method, path, body=None, *, patch=False):
+            response = super().request(method, path, body, patch=patch)
+            if method == "POST" and path.endswith("/pods"):
+                stored = self.objects[lifecycle._path(journal.pod)]
+                for field in ("hostIPC", "hostNetwork", "hostPID"):
+                    response["spec"].pop(field, None)
+                    stored["spec"].pop(field, None)
+            return response
+
+    api = DefaultingAPI(value["target"])
+    created = create(api, journal)
+    assert created["cluster_object_current"] is True
+    item = api.objects[lifecycle._path(journal.pod)]
+    item["spec"]["hostPID"] = True
+    with pytest.raises(ValueError, match="NoHostPathSmokeCurrentPodChanged"):
+        observe(api, journal)
+    item["spec"].pop("hostPID")
+    delete(api, journal)
+    journal.close()
+
+
 def test_unknown_create_response_blocks_retry_and_cleanup(tmp_path):
     value, _plan, _directory, _attempt, journal = setup(tmp_path)
     api = API(value["target"])
