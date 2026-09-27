@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.229: [fresh LWS source와 one-shot session plan](../../design/nri-s1-live-session-plan-v0229.md)은 actual
+CPU LWS source를 current target에 묶고 source/identity stage, coordinator/gate, exact 7객체 renderer를 구현해 server
+dry-run7/7을 통과했다. 현재 image secure import·node ref/content·GPU0 smoke와 LWS10+bootstrap1+import4+smoke1의
+known-UID cleanup도 actual 완료했다. 관련765/765, 전체5,120건은 수집만 했다. 실제 source Job/session Pod·host child/
+socket lease/raw ACK·allocation/fence/settlement/GPU는 미수용이다. 다음 필수 티켓은 7객체 durable create/reconcile/
+cleanup lifecycle과 fresh source 재생성 뒤 exact child stage→bounded same-inode lease→ready 즉시 원복의 actual 검증이다.
+그 원문/head/ACK·Gap/replay/restart만 기존 P1-O3 bridge로 보낸다.
+
 2026-09-28 v0.228: [current host 영향 preflight](../../design/nri-s1-current-host-impact-v0228.md)는 current
 target/subject와 pinned helper를 재검사하고 실제 socket device26/inode2076240 root:root0755, `/run/nri`0700,
 journal root root:root0755를 read-only exact stat receipt로 고정했다. 집중14/14, 관련107/107, NRI+user LWS690/690

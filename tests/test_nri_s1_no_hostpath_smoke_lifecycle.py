@@ -155,6 +155,33 @@ def test_success_restart_terminal_and_uid_cleanup_receipt(tmp_path):
     assert api.objects == {}
 
 
+def test_terminal_accepts_only_docker_canonical_spelling_of_pinned_image(tmp_path):
+    value, _plan, _directory, _attempt, journal = setup(tmp_path)
+    api = API(value["target"])
+    create(api, journal)
+    make_terminal(api, journal)
+    status = api.objects[lifecycle._path(journal.pod)]["status"]["containerStatuses"][0]
+    status["image"] = "docker.io/library/" + journal.header["image_ref"]
+
+    assert observe(api, journal)["smoke_accepted"] is True
+    delete(api, journal)
+    journal.close()
+
+
+def test_terminal_rejects_different_image_name_even_with_matching_config_id(tmp_path):
+    value, _plan, _directory, _attempt, journal = setup(tmp_path)
+    api = API(value["target"])
+    create(api, journal)
+    make_terminal(api, journal)
+    status = api.objects[lifecycle._path(journal.pod)]["status"]["containerStatuses"][0]
+    status["image"] = "docker.io/library/different:tag"
+
+    with pytest.raises(ValueError, match="NoHostPathSmokeLifecycleTerminalInvalid"):
+        observe(api, journal)
+    delete(api, journal)
+    journal.close()
+
+
 def test_api_added_cni_annotations_do_not_change_expected_smoke_identity(tmp_path):
     value, _plan, _directory, _attempt, journal = setup(tmp_path)
 

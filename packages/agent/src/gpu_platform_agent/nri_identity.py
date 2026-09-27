@@ -63,7 +63,13 @@ class SourceIdentity:
         boot_after = self.boot_reader()
         try:
             check(
-                who["status"]["userInfo"]["username"] == self.principal,
+                (
+                    not registered["registration"]["principal"].startswith(
+                        "system:serviceaccount:"
+                    )
+                    or registered["registration"]["principal"] == self.principal
+                )
+                and who["status"]["userInfo"]["username"] == self.principal,
                 "SourcePrincipalChanged",
             )
             check(

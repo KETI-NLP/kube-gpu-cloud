@@ -17,6 +17,13 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.229 source/session 범위는 실제 CPU LWS source를 만들고 7객체 server dry-run을 수행한 뒤, 승인된 secure import와
+GPU0 smoke를 기존 durable lifecycle로 실행한다. source Secret/key와 projected token은 stdout·Git에 쓰지 않는다.
+실제 source stage/socket lease 승인이 없으면 Job/Pod를 create하지 않는다. 관련 NRI+user LWS **765/765**가 socket 허용
+환경에서 통과했고 전체5,120건은 수집만 했다. import/smoke cleanup 뒤에도 exact node ref/content를 별도 재확인한다.
+kubelet status의 familiar image ref는 pinned ref의 정확한 Docker canonical spelling만 허용하며 config ID/manifest
+digest 일치는 계속 필수다.
+
 v0.228 host-impact probe는 집중 **14/14**, target/helper/lease 관련6파일 **107/107**, socket 허용 환경의 NRI+
 user LWS **690/690**을 통과했다. 제한 sandbox의 같은 목록은 Unix socket EPERM으로 597통과·61실패·setup error32였고
 제품 실패에서 제외했다. 전체5,102건은 수집만 했고 최신 전체 실행은 v0.224의5,070/5,070이다. actual probe는

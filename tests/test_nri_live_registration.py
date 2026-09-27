@@ -4,7 +4,11 @@ from copy import deepcopy
 from uuid import uuid4
 
 import pytest
-from gpu_platform_agent.nri_live_registration import current_lws_snapshot, prepare_live_registration
+from gpu_platform_agent.nri_live_registration import (
+    current_lws_snapshot,
+    prepare_live_registration,
+    validate_live_source_bundle,
+)
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.observation import registration
 
@@ -144,6 +148,34 @@ def test_live_lws_registration_is_private_exact_and_non_authoritative(tmp_path):
     assert "private" not in json.dumps(result)
     with pytest.raises(ValueError, match="DirectoryExists"):
         prepare_live_registration(**values)
+
+
+def test_live_source_bundle_revalidates_binding_and_private_key(tmp_path):
+    values = inputs(tmp_path)
+    prepare_live_registration(**values)
+    source = values["directory"]
+    binding, registered, private_key = validate_live_source_bundle(
+        (source / "binding.json").read_bytes(),
+        (source / "registration.json").read_bytes(),
+        (source / "private.key").read_bytes(),
+    )
+    assert registered["registration"]["authority_binding"] == digest(binding)
+    assert private_key.endswith("\n")
+
+    changed = json.loads((source / "binding.json").read_bytes())
+    changed["execution_enabled"] = True
+    with pytest.raises(ValueError, match="InvalidLiveSourceBundle"):
+        validate_live_source_bundle(
+            json.dumps(changed, sort_keys=True, separators=(",", ":")).encode(),
+            (source / "registration.json").read_bytes(),
+            (source / "private.key").read_bytes(),
+        )
+    with pytest.raises(ValueError, match="InvalidLiveSourceBundle"):
+        validate_live_source_bundle(
+            (source / "binding.json").read_bytes(),
+            (source / "registration.json").read_bytes(),
+            ("0" * 64 + "\n").encode(),
+        )
 
 
 @pytest.mark.parametrize(

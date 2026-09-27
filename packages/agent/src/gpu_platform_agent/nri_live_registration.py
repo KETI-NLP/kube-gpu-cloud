@@ -5,12 +5,15 @@ or accounting authority.  Callers must still recheck Kubernetes and node identit
 when the canary opens the NRI socket.
 """
 
+import json
 import os
 import re
 import stat
 from pathlib import Path
 from uuid import UUID, uuid4
 
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from gpu_platform_evidence import canonical, digest, generate
 from gpu_platform_evidence.observation import registration
 
@@ -22,6 +25,7 @@ PRINCIPAL = re.compile(
 )
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 CONTAINER_ID = re.compile(r"containerd://([a-f0-9]{64})\Z")
+PRIVATE_KEY = re.compile(r"[a-f0-9]{64}\Z")
 
 
 def _check(value, reason):
@@ -78,6 +82,66 @@ def _write(path, raw):
         )
     finally:
         os.close(descriptor)
+
+
+def validate_live_source_bundle(binding_raw, registration_raw, private_key_raw):
+    """Validate one complete source bundle without creating files or granting authority."""
+    try:
+        binding = json.loads(binding_raw)
+        registered = json.loads(registration_raw)
+        private_key = private_key_raw.decode("ascii")
+    except (json.JSONDecodeError, UnicodeDecodeError, TypeError) as error:
+        raise ValueError("InvalidLiveSourceBundle") from error
+    _check(canonical(binding) == binding_raw, "InvalidLiveSourceBundle")
+    _check(canonical(registered) == registration_raw, "InvalidLiveSourceBundle")
+    _check(
+        private_key.endswith("\n") and PRIVATE_KEY.fullmatch(private_key[:-1]),
+        "InvalidLiveSourceBundle",
+    )
+    registration(registered)
+    required = {
+        "contract",
+        "cluster_uid",
+        "namespace",
+        "group",
+        "manifest_sha256",
+        "node",
+        "pods",
+        "accounting_eligible",
+        "release_verified",
+        "execution_enabled",
+    }
+    _check(type(binding) is dict and set(binding) == required, "InvalidLiveSourceBundle")
+    source = registered["registration"]
+    _check(
+        binding["contract"] == CONTRACT
+        and binding["accounting_eligible"] is False
+        and binding["release_verified"] is False
+        and binding["execution_enabled"] is False
+        and source["authority_binding"] == digest(binding)
+        and source["scope"]
+        == {
+            "cluster_uid": binding["cluster_uid"],
+            "node_uid": binding["node"]["uid"],
+            "boot_id": binding["node"]["boot_id"],
+        }
+        and registered["pod_uids"] == sorted(row["uid"] for row in binding["pods"])
+        and registered["runtime_name"] == "containerd"
+        and binding["node"]["runtime"]
+        == registered["runtime_name"] + "://" + registered["runtime_version"],
+        "InvalidLiveSourceBundle",
+    )
+    try:
+        public = (
+            Ed25519PrivateKey.from_private_bytes(bytes.fromhex(private_key[:-1]))
+            .public_key()
+            .public_bytes(Encoding.Raw, PublicFormat.Raw)
+            .hex()
+        )
+    except ValueError as error:
+        raise ValueError("InvalidLiveSourceBundle") from error
+    _check(public == source["public_key"], "InvalidLiveSourceBundle")
+    return binding, registered, private_key
 
 
 def current_lws_snapshot(

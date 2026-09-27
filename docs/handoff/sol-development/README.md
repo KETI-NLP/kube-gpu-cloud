@@ -5,11 +5,13 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.228/schema061은 current target/subject/pinned helper를 재검사하는 read-only host-impact probe와 strict receipt를
-구현하고 actual socket device/inode·root:root0755, `/run/nri`0700, journal root0755를 고정했다. host/socket/source/
-Kubernetes object/GPU/DB·회계 mutation은0이다. 집중14/14, 관련107/107, NRI+user LWS690/690 통과했고 전체5,102건은
-수집만 했다. 다음은 fresh LWS-bound exact-child stage와 current image one-shot session manifest/lifecycle을 구현·dry-run한
-뒤 구체 영향과 승인 범위가 일치할 때만 actual lease를 수행하는 것이다. v0.227은 v0.226 source를 network 없이 새
+v0.229/schema061은 fresh actual CPU LWS source를 current target과 묶고 owner-private source/identity stage,
+coordinator/gate와 one-shot 7객체 plan을 구현해 server dry-run7/7을 통과했다. current image를 다시 offline build하고
+승인된 secure import·독립 ref/content·GPU0 smoke·known-UID cleanup도 실제 완료했다. 관련765/765 통과, 전체5,120건은
+수집만 했으며 최신 전체 실행은 v0.224의5,070/5,070이다. 실제 source Job/session Pod·host child/socket lease/raw ACK·
+allocation/fence/settlement/GPU는 아직 미수용이다. 다음은 7객체 durable lifecycle과 또 다른 fresh LWS로 bounded actual
+lease/즉시 원복을 검증하는 것이다. v0.228은 current target/subject/pinned helper를 재검사하는 read-only host-impact
+probe로 socket device/inode·원래 권한과 journal root를 고정했다. v0.227은 v0.226 source를 network 없이 새
 AMD64 image로 만들고, 승인된 격리 pilot에서 Secret dry-run,
 TLS/ACK, `workstation1` containerd import, 독립 ref/content와 no-hostPath/GPU0 CPU smoke를 실제 통과했다. 임시 객체5개는
 known UID로 정리했고 node ref/content만 보존했다. image/install106/106, import/smoke129/129 통과, 전체5,088건은
@@ -29,9 +31,9 @@ Rancher kubeconfig로 target/subject·권한12/12·객체5개 부재·workstatio
 확인했다. cluster/node/GPU/DB·회계 변경0이며 H200은 필요하지 않다. v0.219 전체는 **5,069/5,069 통과**했다.
 v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher
 machine credential 회전 전 단계였다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을
-우선한다. 다음은 새 LWS/source exact-child stage와 one-shot session의 private token·root/non-root 분리·UID cleanup을
-구현하고, server dry-run 뒤 승인 범위와 대조한 actual bounded lease·즉시 원복→raw/head/ACK·Gap/replay/restart→
-기존 중앙 settlement→현재 사용 가능한 GPU 수용이다.
+우선한다. 다음은 7객체 durable create/reconcile/known-UID cleanup lifecycle을 구현하고 또 다른 fresh LWS/source로
+actual exact-child stage와 bounded lease·즉시 원복→raw/head/ACK·Gap/replay/restart→기존 중앙 settlement→현재
+사용 가능한 GPU 수용을 진행하는 것이다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

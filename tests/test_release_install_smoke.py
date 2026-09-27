@@ -41,7 +41,7 @@ def test_probe_binds_exact_product_modules_and_unique_entry_points():
     probe, manifest = fixture()
     entries = _validate_probe(probe, manifest)
     assert entries == sorted(entry for entries in ENTRY_POINTS.values() for entry in entries)
-    assert len(entries) == 24
+    assert len(entries) == 25
     assert "gpu-platform-nri-s1-socket-lease" in entries
 
 
@@ -63,7 +63,7 @@ def test_probe_binds_exact_dependency_wheel_versions():
         }
     }
     probe["dependencies"] = {"anyio": "4.15.1", "grpcio": "1.84.0"}
-    assert len(_validate_probe(probe, manifest, dependency_manifest)) == 24
+    assert len(_validate_probe(probe, manifest, dependency_manifest)) == 25
     probe["dependencies"]["grpcio"] = "1.83.0"
     with pytest.raises(ValueError, match="dependency set changed"):
         _validate_probe(probe, manifest, dependency_manifest)

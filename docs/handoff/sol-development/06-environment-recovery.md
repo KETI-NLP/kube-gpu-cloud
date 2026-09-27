@@ -53,6 +53,11 @@ GPU·production accounting 변경은0이고 exact 임시 parent는 삭제했다.
 v0.224는 v0.223 변경 뒤 current HEAD 전체5,070건을 네 새 `/tmp` PostgreSQL shard에서 모두 통과하고 종료 뒤
 fixture process/directory 잔존0을 확인했다. 보존35DB·cluster·host·GPU·managed DB·production accounting 접촉이나
 실제 수용 증거는 아니다.
+v0.229는 fresh actual CPU LWS source와 exact 7객체 plan을 만들고 server dry-run7/7을 통과했다. source-stage Job과
+session Pod는 실제 생성하지 않아 host child/socket permission/NRI connection은0이다. 별도 승인된 current image import와
+GPU0 smoke는 수행했으며 임시 LWS10+bootstrap SA1+import4+smoke1은 known UID로 정리했다. workstation1에는
+`gpu-platform-nri-s1:local-v0229-live-session` OCI index `sha256:7508f08f…67bb`의 ref/content만 보존된다. 새 actual
+lease는 이 source를 재사용하지 말고 another fresh LWS/source와 새 private credential/plan/lifecycle로 시작한다.
 
 ## 1. 개발 호스트와 실행 클러스터
 

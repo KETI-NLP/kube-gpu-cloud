@@ -2,6 +2,10 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.229: **[fresh LWS source와 one-shot NRI session plan](nri-s1-live-session-plan-v0229.md)을 구현·검증했다.** actual
+CPU LWS source, 7객체 server dry-run, current image secure import와 GPU0 smoke/UID cleanup까지 완료했다. 실제 host
+source stage/socket lease/raw·ACK는 다음 gate다.
+
 v0.228: **[current NRI host 영향 preflight](nri-s1-current-host-impact-v0228.md)를 구현·실측했다.** target/helper를
 재검사한 read-only exact stat receipt로 socket inode·원래 권한과 journal root를 고정했다. 실제 lease나 host 변경은
 하지 않았으며 다음은 fresh LWS-bound exact-child session manifest/lifecycle이다.

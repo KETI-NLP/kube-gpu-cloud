@@ -832,6 +832,21 @@ def _runtime_image_ids(journal):
     }
 
 
+def _runtime_image_names(journal):
+    """Accept only the Docker canonical spelling of the pinned familiar name."""
+    image_ref = journal.header["image_ref"]
+    repository = image_ref.rsplit(":", 1)[0]
+    first_component = repository.split("/", 1)[0]
+    names = {image_ref}
+    if "/" not in repository:
+        names.add("docker.io/library/" + image_ref)
+    elif (
+        "." not in first_component and ":" not in first_component and first_component != "localhost"
+    ):
+        names.add("docker.io/" + image_ref)
+    return names
+
+
 def observe_smoke(api, journal, *, expected_subject, expected_head):
     _plan_current(journal)
     state, head = journal._validate()
@@ -870,7 +885,7 @@ def observe_smoke(api, journal, *, expected_subject, expected_head):
     runtime_image_id = current.get("imageID")
     resource_version = pod.get("metadata", {}).get("resourceVersion")
     check(
-        current.get("image") == journal.header["image_ref"]
+        current.get("image") in _runtime_image_names(journal)
         and runtime_image_id in _runtime_image_ids(journal)
         and type(resource_version) is str
         and resource_version

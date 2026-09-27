@@ -39,6 +39,7 @@ ENTRY_POINTS = {
         "gpu-platform-node-observer",
         "gpu-platform-nri-canary",
         "gpu-platform-nri-s1-host-preflight",
+        "gpu-platform-nri-s1-live-stage",
         "gpu-platform-nri-s1-pilot-admission",
         "gpu-platform-nri-s1-pilot-install-step",
         "gpu-platform-nri-s1-pilot-lifecycle",

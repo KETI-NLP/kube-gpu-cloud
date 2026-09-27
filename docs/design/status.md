@@ -1,3 +1,29 @@
+# v0.229 현재 상태 — fresh LWS source와 one-shot NRI session plan
+
+2026-09-28 KST. 기준 commit `0dd0768`, DB schema061.
+[설계](nri-s1-live-session-plan-v0229.md)와
+[증거 JSON](../evidence/nri-s1-live-session-plan-v0229-2026-09-28.json)을 추가했다.
+
+fresh actual CPU user LWS 두 rank에서 source ID/registration을 current Pod·node UID/boot에 묶고 결과20/20, 생성10/
+known-UID cleanup10을 확인했다. owner-private source bundle validator/stager, projected identity copier, v0.226 coordinator/gate와
+7객체 one-shot renderer를 구현했다. current API server dry-run7/7을 통과했고 exact SA 하나만 bootstrap create/delete했다.
+실제 source Job/session Pod·host child·socket permission/NRI connect는0이다.
+
+현재 AMD64 image ID `7a969201…933c6`을 offline build하고 승인된 Secret dry-run4/4→78,715,229-byte TLS/ACK→
+`workstation1` containerd import→독립 ref/content→GPU0/no-hostPath CPU smoke를 실제 통과했다. kubelet의
+`docker.io/library/` canonical spelling 차이를 strict config ID/manifest 검사는 유지한 채 수정·회귀했다. import4+smoke1과
+LWS10+bootstrap SA1은 모두 기록 UID로 정리됐고 node ref/content만 보존, listener0이다. runtime restart/image GC,
+host/socket/GPU/DB·중앙 회계 변경은0이다.
+
+관련 **765/765** 통과(경고2), 전체 **5,120건은 수집만** 했고 최신 전체 실행은 v0.224의 **5,070/5,070**이다.
+actual socket lease/raw/head/ACK·Gap/replay/restart, allocation/fence/전체 반환과 기존 settlement/GPU는 아직 미수용이다.
+다음은 7객체 durable create/reconcile/known-UID cleanup lifecycle을 구현하고 또 다른 fresh LWS/source로 exact child stage→
+bounded same-inode lease→ready 즉시 원복을 실제 수행한 뒤 기존 P1-O3 bridge에 투입하는 것이다. H200은 필수가 아니다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.228 현재 상태 — current NRI socket·journal host 영향 preflight
 
 2026-09-28 KST. 기준 commit `a2276af`, DB schema061.
