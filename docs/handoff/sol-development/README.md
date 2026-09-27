@@ -5,10 +5,11 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.220/schema061은 새 Rancher kubeconfig로 current target/subject, 권한12/12, 객체5개 부재, workstation1/helper/disk,
-local artifact/image를 actual read-only 재확인하고 private 사본을 삭제했다. actual Secret delivery·cluster/node/GPU/DB·회계
-변경0이며 H200은 필요하지 않다. 제품 code/test 변경은 없고 v0.219에서 현재256파일·5,069건을 네 비중복 shard로
-**5,069/5,069 통과**했다. v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher
+v0.221/schema061은 보존 Go1.25.0/toolchain cache만으로 checkpoint32/32와 NRI wire를 완전 offline 재수용하고 fresh
+cache 재빌드 byte 일치까지 확인했다. 임시 binary/cache 잔존0이고 원격 CI/live source 증거는 아니다. v0.220은 새
+Rancher kubeconfig로 target/subject·권한12/12·객체5개 부재·workstation1/helper/disk·artifact를 actual read-only
+확인했다. cluster/node/GPU/DB·회계 변경0이며 H200은 필요하지 않다. v0.219 전체는 **5,069/5,069 통과**했다.
+v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher
 machine credential 회전 완료와 exact Secret delivery+node-containerd 명시 승인이
 남았다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 회전+승인→fresh
 dry-run/import→v0.214 verifier→v0.215 smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement다.

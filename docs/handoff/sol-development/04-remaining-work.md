@@ -4,6 +4,11 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.221: [offline Go wire oracles](../../design/go-wire-oracles-v0221.md)은 보존 Go1.25.0과 module cache만
+사용해 checkpoint32/32와 NRI callbacks10/projection9/mutation0/chain verify를 통과하고 fresh cache rebuild byte 일치,
+임시 잔존0을 확인했다. sandbox socket EPERM은 허용 환경 재실행과 분리했다. 실제 source/cluster/GPU/DB·회계·원격 CI
+증거는 아니며 다음 필수 조건은 v0.220 actual import 승인 chain이다.
+
 2026-09-28 v0.220: [current read-only readiness](../../design/nri-s1-current-readiness-v0220.md)는 새 Rancher
 kubeconfig로 target/subject·권한12/12·객체5개 부재·workstation1/helper/disk·artifact/image를 다시 확인하고 private
 사본 잔존0을 확인했다. actual Secret/API mutation/node import/GPU/DB·회계 변경0이다. 다음 필수 조건은 prior credential

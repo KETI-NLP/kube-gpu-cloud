@@ -1,3 +1,25 @@
+# v0.221 현재 상태 — offline Go wire oracle 재수용
+
+2026-09-28 KST. 기준 commit `8ebc2aa`, DB schema061.
+[설계](go-wire-oracles-v0221.md)와
+[증거 JSON](../evidence/go-wire-oracles-v0221-2026-09-28.json)을 추가했다.
+
+보존된 공식 Go1.25.0 toolchain과 oracle별 module cache를 `GOPROXY=off`, `-mod=readonly`, 새 `/tmp` cache로 사용해
+checkpoint/NRI oracle을 빌드했다. checkpoint upstream vector32/32, NRI callbacks10·projection9·mutation0·chain verified·
+sensitive excluded·live connections0이 통과했다. 제한 sandbox NRI socket EPERM은 제품 실패에서 분리하고 같은 binary를
+socket 허용 환경에서 재실행했다. 별도 fresh cache 재빌드도 두 binary 모두 byte-identical이었다.
+
+제품 code/Go source/module lock/uv.lock 변경0, network download0이며 임시 binary/cache 잔존0이다. actual cluster/host/
+managed DB/GPU/회계 변경도0이고 원격 CI·live NRI source 수용은 아니다. 최신 전체는 v0.219의5,069/5,069다.
+
+다음은 v0.220의 credential 회전 확인과 exact Secret delivery/containerd import 승인→actual import/verify/smoke/cleanup→
+fresh LWS/source/socket lease→기존 중앙 settlement와 현재 GPU 수용이다. 이후 실제 pilot host/managed DB P2/P3와 원격
+CI를 완료한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.220 현재 상태 — actual import 직전 current read-only readiness
 
 2026-09-28 KST. 기준 commit `9c98122`, DB schema061.

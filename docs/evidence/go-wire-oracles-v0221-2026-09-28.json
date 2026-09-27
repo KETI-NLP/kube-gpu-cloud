@@ -1,0 +1,109 @@
+{
+  "revision": "v0.221-offline-go-wire-oracles",
+  "date": "2026-09-28",
+  "base_commit": "8ebc2aa",
+  "schema": 61,
+  "scope": "Offline rebuild and execution of the current checkpoint and NRI independent Go wire oracles",
+  "toolchain": {
+    "version": "go1.25.0 linux/amd64",
+    "binary_sha256": "b93cdfdbc72f1afc3f21498c80bf3d155a44a9b95e2d690c940511051574bc25",
+    "source": "preserved .local v0.45 official toolchain",
+    "system_install_performed": false,
+    "network_downloads_allowed": false,
+    "goproxy": "off",
+    "gotoolchain": "local"
+  },
+  "inputs": {
+    "checkpoint_main_go_sha256": "8a38b0cb0f469c39f993be6ab165c7a1e4571fa49fc1c2dace5a7cb609941bfb",
+    "checkpoint_go_mod_sha256": "49b15c429cd9337ba44dad358a90ac87d91af8a65941627181bec715f464c0c7",
+    "checkpoint_go_sum_sha256": "8e9bb12ceaf4afe0ca9a868009b2f67b908b574844f044b1dab473a32495bc98",
+    "checkpoint_vectors_py_sha256": "21494e44acc3f71ce40ba4c1bca7463caf5858f6676f16f8338d91eb92c4e793",
+    "nri_main_go_sha256": "dc21aaa48c6c8ab59214b637140f94e3b076517127f713000b8529720b938107",
+    "nri_go_mod_sha256": "9705c0610d840b5651ed33b82091a01d78268bbe043407826cd26fa9331bc6af",
+    "nri_go_sum_sha256": "56960e99c8b0be15c0dc0c0f5cebf574e8b25786e98eec7db01da6497eda0a2d",
+    "nri_compatibility_py_sha256": "8b20c3dfe123c0b1671841c57c80fa798a2a270cb1f9d8dc818ad5e2a1728062",
+    "checkpoint_module_cache": "preserved v0.45 cache",
+    "nri_module_cache": "preserved v0.49 cache",
+    "source_or_lock_changes": 0
+  },
+  "preliminary_failures": [
+    {
+      "phase": "build",
+      "exit_code": 127,
+      "reason": "relative toolchain path was resolved from each oracle subdirectory",
+      "product_failure": false
+    },
+    {
+      "phase": "build",
+      "exit_code": 1,
+      "reason": "default /home/san/go module cache was read-only before an explicit preserved cache was selected",
+      "product_failure": false
+    },
+    {
+      "phase": "nri_wire",
+      "exit_code": 1,
+      "reason": "restricted sandbox denied Unix socket connect with EPERM",
+      "product_failure": false
+    }
+  ],
+  "builds": {
+    "mod_readonly": true,
+    "temporary_build_cache_only": true,
+    "checkpoint_exit_code": 0,
+    "checkpoint_binary_bytes": 3313307,
+    "checkpoint_binary_sha256": "9d3204d8261e20db6862ebb076e72d1b4475a0a6942a17a90e94240a6db3234a",
+    "nri_exit_code": 0,
+    "nri_binary_bytes": 8224720,
+    "nri_binary_sha256": "6ffee115c7f54b6f39de995a16c7f8ac6afb61928fc965cbd1d631926d82889d",
+    "second_fresh_cache_builds_passed": true,
+    "checkpoint_rebuild_byte_identical": true,
+    "nri_rebuild_byte_identical": true,
+    "temporary_binaries_and_caches_remaining": 0
+  },
+  "checkpoint_oracle": {
+    "exit_code": 0,
+    "vectors_total": 32,
+    "vectors_matched": 32,
+    "upstream_go_checkpoint_compatibility": true
+  },
+  "nri_oracle": {
+    "socket_permitted_rerun_exit_code": 0,
+    "callbacks": 10,
+    "projection_records": 9,
+    "mutation_responses": 0,
+    "nri_version": "v0.11.0",
+    "ttrpc_version": "v1.2.7",
+    "chain_verified": true,
+    "sensitive_fields_excluded": true,
+    "live_connections_after": 0,
+    "wire_compatibility": true
+  },
+  "verification": {
+    "product_code_changes": 0,
+    "pytest_executed": 0,
+    "latest_whole_suite_passed": "v0.219: 5069/5069",
+    "json_parse": "passed",
+    "design_and_link_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2865 fences=balanced",
+    "diff_check": "passed"
+  },
+  "effects": {
+    "cluster_api_requests": 0,
+    "cluster_writes": 0,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0
+  },
+  "acceptance": {
+    "checkpoint_go_oracle_local_gate_passed": true,
+    "nri_go_oracle_local_gate_passed": true,
+    "remote_ci_gate_passed": false,
+    "actual_nri_source_or_authority": false,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2_live": false,
+    "p3_live_or_rc": false,
+    "h200_required_for_this_gate": false
+  },
+  "next": "Complete the approval-gated actual import and fresh user-LWS source settlement, then validate the available GPU and perform same-deployment pilot-host/managed-DB/remote-CI acceptance"
+}

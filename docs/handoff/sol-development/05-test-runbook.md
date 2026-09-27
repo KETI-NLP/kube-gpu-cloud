@@ -1172,6 +1172,11 @@ Go oracle build는 각 디렉터리의 go.mod/go.sum을 사용한다. 정확한 
 [checks workflow](../../../.github/workflows/checks.yml)에 고정돼 있다. 다른 목적의 system Go나 network 다운로드를
 조용히 추가하지 말고 준비 상태를 확인한다. proto 생성 결과만 비교한 것을 wire 상호운용 통과로 표시하지 않는다.
 
+2026-09-28 [v0.221 offline Go oracle](../../evidence/go-wire-oracles-v0221-2026-09-28.json)은 PATH의 Go 대신 보존된
+공식 Go1.25.0과 checkpoint/NRI별 module cache를 `GOPROXY=off`, `-mod=readonly`로 사용했다. checkpoint32/32와
+socket 허용 NRI wire가 통과했고 별도 fresh build cache의 binary byte 일치까지 확인했다. 제한 sandbox NRI `EPERM`과
+최종 통과를 섞지 않으며 이 결과를 원격 CI나 live NRI source 수용으로 승격하지 않는다.
+
 RC에서 전체 suite를 실행한다.
 
 2026-09-22에는 [전체 로컬 회귀 기록](../../evidence/local-full-regression-2026-09-22.json)의 정확한
