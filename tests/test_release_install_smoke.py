@@ -148,7 +148,12 @@ def test_dependency_modes_are_complete_and_mutually_exclusive(tmp_path):
 
 @pytest.mark.parametrize(
     "journey",
-    ["run_user_journey", "run_execution_journey", "run_pilot_database_journey"],
+    [
+        "run_user_journey",
+        "run_execution_journey",
+        "run_pilot_database_journey",
+        "run_pilot_process_journey",
+    ],
 )
 def test_journey_requires_complete_dependency_wheelhouse(tmp_path, journey):
     with pytest.raises(ValueError, match="complete dependency wheelhouse"):
@@ -166,6 +171,9 @@ def test_journey_requires_complete_dependency_wheelhouse(tmp_path, journey):
         {"run_user_journey": True, "run_execution_journey": True},
         {"run_execution_journey": True, "run_pilot_database_journey": True},
         {"run_user_journey": True, "run_pilot_database_journey": True},
+        {"run_user_journey": True, "run_pilot_process_journey": True},
+        {"run_execution_journey": True, "run_pilot_process_journey": True},
+        {"run_pilot_database_journey": True, "run_pilot_process_journey": True},
     ],
 )
 def test_user_journey_depth_is_explicit_and_exclusive(tmp_path, journeys):

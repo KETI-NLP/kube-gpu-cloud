@@ -1,3 +1,27 @@
+# v0.195 현재 상태 — 동일 offline 설치의 pilot process 여정
+
+2026-09-27 KST. 기준 commit `d0affa6`, DB schema061.
+[설계](release-installed-pilot-process-journey-v0195.md)와
+[증거 JSON](../evidence/release-installed-pilot-process-journey-v0195-2026-09-27.json)을 추가했다.
+
+dependency31+제품7의 새 offline venv에서 v0.194 DB 여정 뒤 실제 deploy로 isolated systemd bundle v2와 내구
+install-root install/activate/replay/recovery를 통과했다. 이어 설치된 pilot TLS API·common/user-serving/scope worker
+4개를 직접 두 번 start/restart했다. DB 중단 중 live200·ready503, DB 복구 뒤 ready200을 확인했고 loopback
+OIDC/cluster sentinel contact는 0이었다. worker `--once` 3개와 process preflight4도 통과했다.
+
+신규/확장 **49/49**, 관련 service account·install-root·deployment·bootstrap·DB TLS·API health **122/122 통과**
+(경고2), 최신 전체 수집은 241파일·4,772건이다. 전체 4,772건을 이번 단계에서 실행한 것은 아니며 v0.189의
+4,706/4,706과 구분한다. bundle은 account4를 선언했지만 생성하지 않았고 service manager 접촉, host materialization,
+systemd reconcile, managed DB/IdP/cluster/GPU/production accounting/P3 수용은 0이다.
+
+다음 독립 로컬 티켓은 installed v2 bundle을 account-resolved 격리 host root에 materialize하고 기존
+host-install→service reconcile→API health receipt에 이번 실제 process 증거를 결합하는 것이다. 이후 승인된 실제
+pilot host/managed DB에서 동일 chain과 journal/backup 책임을 수용한다. 실제 P1 authority 입력이 먼저 오면 우선한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.194 현재 상태 — 동일 offline 설치의 pilot TLS DB 역할 여정
 
 2026-09-27 KST. 기준 commit `85cb519`, DB schema061.

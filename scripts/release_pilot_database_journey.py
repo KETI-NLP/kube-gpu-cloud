@@ -352,7 +352,9 @@ def _validate(plan, migrated, bootstrap, replay, checked, probe, stable):
         raise ValueError("installed pilot database journey contract changed")
 
 
-def verify_release_pilot_database_journey(environment, root, manifest, *, base_env=None):
+def verify_release_pilot_database_journey(
+    environment, root, manifest, *, base_env=None, include_process=False
+):
     environment = Path(environment).resolve()
     root = Path(root).resolve()
     if not root.is_relative_to(Path("/tmp")):
@@ -378,7 +380,15 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
     postgres = LocalPostgres(Path(database_fixture.name))
     owner_dsn = postgres.start()
     proxy = None
+    sentinel = None
     try:
+        if include_process:
+            if __package__:
+                from scripts.release_pilot_process_journey import NoContactListener
+            else:
+                from release_pilot_process_journey import NoContactListener
+
+            sentinel = NoContactListener()
         suffix = uuid4().hex[:12]
         database = "release_pilot_" + suffix
         roles = [
@@ -434,6 +444,7 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
         serving_token = _write(root / "serving.token", "serving-token-value")
         scope_token = _write(root / "scope.token", "scope-token-value")
         cluster_uid = str(uuid4())
+        external_origin = sentinel.origin if sentinel is not None else "https://127.0.0.1:6443"
         catalog = _write(
             root / "serving-catalog.json",
             json.dumps(
@@ -442,7 +453,7 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
                     "clusters": [
                         {
                             "cluster_uid": cluster_uid,
-                            "server": "https://127.0.0.1:6443",
+                            "server": external_origin,
                             "ca_file": str(ca),
                             "ca_sha256": hashlib.sha256(ca.read_bytes()).hexdigest(),
                             "token_file": str(serving_token),
@@ -458,7 +469,7 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
                 {
                     "contract": "serving-scope-provisioner-v1",
                     "cluster_uid": cluster_uid,
-                    "server": "https://127.0.0.1:6443",
+                    "server": external_origin,
                     "ca_file": str(ca),
                     "ca_sha256": hashlib.sha256(ca.read_bytes()).hexdigest(),
                     "token_file": str(scope_token),
@@ -466,7 +477,16 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
                 sort_keys=True,
             ),
         )
-        issuer = "https://identity.release.example.test/realm/gpu"
+        issuer = (
+            sentinel.origin + "/issuer"
+            if sentinel is not None
+            else "https://identity.release.example.test/realm/gpu"
+        )
+        api_port = 8443
+        if include_process:
+            with socket.socket() as listener:
+                listener.bind(("127.0.0.1", 0))
+                api_port = listener.getsockname()[1]
         config_value = {
             "contract": "gpu-platform-pilot-deployment/v1",
             "profile": "pilot",
@@ -476,7 +496,7 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
             "oidc": {
                 "issuer": issuer,
                 "audience": "gpu-platform-api",
-                "jwks_url": issuer + "/keys",
+                "jwks_url": (sentinel.origin if sentinel is not None else issuer) + "/keys",
             },
             "release": {
                 "manifest_file": str(release_manifest),
@@ -495,7 +515,7 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
             "cursor_secret_file": str(cursor),
             "api_tls": {
                 "listen_host": "127.0.0.1",
-                "listen_port": 8443,
+                "listen_port": api_port,
                 "certificate_file": str(ca),
                 "certificate_sha256": hashlib.sha256(ca.read_bytes()).hexdigest(),
                 "private_key_file": str(key),
@@ -568,7 +588,7 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
             event.get("tls") not in {"TLSv1.2", "TLSv1.3"} for event in proxy.events
         ):
             raise ValueError("installed pilot database TLS evidence changed")
-        return {
+        result = {
             "contract": CONTRACT,
             "fresh_tmp_postgresql_fixture": True,
             "test_only_tls_terminator": True,
@@ -594,7 +614,36 @@ def verify_release_pilot_database_journey(environment, root, manifest, *, base_e
             "cluster_contacted": False,
             "gpu_execution_attempted": False,
         }
+        if include_process:
+            if __package__:
+                from scripts.release_pilot_process_journey import (
+                    verify_release_pilot_process_journey,
+                )
+            else:
+                from release_pilot_process_journey import (
+                    verify_release_pilot_process_journey,
+                )
+
+            assert sentinel is not None
+            process_result = verify_release_pilot_process_journey(
+                environment=environment,
+                root=root,
+                env=env,
+                config=config,
+                ca=ca,
+                postgres=postgres,
+                private_values=private_values,
+                sentinel=sentinel,
+            )
+            result = {
+                **result,
+                "contract": "gpu-platform-release-pilot-process-journey/v1",
+                "process_journey": process_result,
+            }
+        return result
     finally:
+        if sentinel is not None:
+            sentinel.close()
         if proxy is not None:
             proxy.close()
         postgres.stop()

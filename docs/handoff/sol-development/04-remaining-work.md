@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.195: [동일 설치 pilot process 여정](../../design/release-installed-pilot-process-journey-v0195.md)은
+v0.194 DB 여정 뒤 offline 설치 entry point로 isolated bundle v2→내구 install-root activation/replay/recovery를
+수행하고 pilot TLS API·worker4를 직접 2회 start/restart했다. DB outage에서 live200·ready503, 복구 뒤 ready200,
+OIDC/cluster sentinel contact0을 확인했다. 신규/확장 **49/49**, 관련 **122/122** 통과, 전체 4,772건은 수집만 했다.
+account4는 선언만 했고 실제 account/host materialization/systemd/managed DB/IdP/cluster/GPU/P3 수용은 아니다.
+다음은 격리 host root의 existing host-install→service reconcile→API health receipt 결합과 실제 pilot 수용이다.
+
 2026-09-27 v0.194: [동일 설치 pilot DB 여정](../../design/release-installed-pilot-database-journey-v0194.md)은
 dependency31+제품7의 새 offline venv에서 실제 deploy/server/bootstrap entry point로
 `plan→migrate→DB-owner bootstrap→check`를 수행했다. 시험 TLS PostgreSQL에서 distinct role5·schema061·runtime

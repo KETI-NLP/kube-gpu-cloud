@@ -1,0 +1,118 @@
+{
+  "revision": "v0.195-installed-release-pilot-process-journey",
+  "date": "2026-09-27",
+  "base_commit": "d0affa6",
+  "schema": 61,
+  "scope": "fully offline installed isolated bundle and install-root followed by direct pilot TLS API and worker start, restart and database outage readiness",
+  "contract": "gpu-platform-installed-release-pilot-process-journey/v1",
+  "install": {
+    "network_used": false,
+    "source_bridge_used": false,
+    "python_version": "3.12.10",
+    "architecture": "x86_64",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "wheel_manifest_sha256": "6f951d808911940ab1b824bb21307e580ea0244c19469e07b2ab61e65e2423de",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "product_wheels_installed": 7,
+    "product_modules_imported": 7,
+    "console_entry_points_executed": 23,
+    "temporary_environment_removed": true
+  },
+  "database_journey": {
+    "fresh_tmp_postgresql": true,
+    "test_only_loopback_tls_terminator": true,
+    "schema_version": 61,
+    "distinct_database_roles": 5,
+    "migration_role_is_database_owner": true,
+    "runtime_roles_unprivileged": true,
+    "runtime_roles_exclude_fake_runtime": true,
+    "operating_bootstrap_created_once": true,
+    "operating_bootstrap_replay_stable": true,
+    "central_credit_paths_bootstrapped_once": true,
+    "fixture_accounting_mutated": true,
+    "production_accounting_mutated": false
+  },
+  "process_journey": {
+    "isolated_service_bundle_version": 2,
+    "isolated_service_bundle_units": 4,
+    "distinct_service_accounts_declared": 4,
+    "service_accounts_created": false,
+    "install_root_initialized": true,
+    "bundle_installed_and_activated": true,
+    "install_and_activation_replay_stable": true,
+    "install_root_recovery_stable": true,
+    "process_preflights": 4,
+    "worker_once_runs": 3,
+    "direct_installed_processes_started": 4,
+    "direct_process_start_restart_cycles": 2,
+    "api_tls_versions": [
+      "TLSv1.3"
+    ],
+    "api_liveness_during_database_outage": true,
+    "api_readiness_failed_during_database_outage": true,
+    "api_readiness_recovered": true,
+    "external_adapter_contacts": 0,
+    "service_manager_contacted": false,
+    "host_materialized": false,
+    "systemd_reconciled": false,
+    "cluster_contacted": false,
+    "gpu_execution_attempted": false
+  },
+  "receipt": {
+    "path": ".local/release-pilot-process-journey-v0195/receipt-final.json",
+    "sha256": "6a61d51bc2f3d2207a28b8f2a35d7eb8129cc1132fe562a6b9a992615d29a7ca",
+    "mode": "0600",
+    "contains_credentials_dsn_or_entity_identity": false
+  },
+  "negative_and_failure_evidence": [
+    "Journey depths are mutually exclusive and require the complete lock-bound dependency wheelhouse",
+    "Installed process preflight reads one process DB credential without database or cluster contact",
+    "The API stays live but readiness fails closed while PostgreSQL is unavailable",
+    "Readiness recovers only after PostgreSQL is restarted and exact schema verification succeeds",
+    "OIDC JWKS and cluster adapters are pinned to a loopback sentinel and recorded zero contacts",
+    "Bundle activation explicitly records service_manager_contacted=false and is not treated as process execution",
+    "The initial offline attempt failed before product mutation because script-mode import resolution was incomplete; conditional imports now cover both entry modes",
+    "The first process integration rejected an invented schema_version readiness field and now uses the existing public health contract"
+  ],
+  "tests": {
+    "focused_passed": 49,
+    "focused_failed": 0,
+    "related_passed": 122,
+    "related_failed": 0,
+    "related_errors": 0,
+    "related_warnings": 2,
+    "temporary_postgresql_only": true,
+    "latest_collection_files": 241,
+    "latest_collection_tests": 4772,
+    "latest_collection_executed_as_full_suite": false,
+    "previous_full_suite_reference": "v0.189: 4706/4706 passed before the v0.190-v0.195 packaging and journey tests"
+  },
+  "checks": {
+    "ruff": "passed: full repository",
+    "ruff_format": "passed: 758 files",
+    "mypy_changed_verifiers": "passed: 3 source files with imports skipped",
+    "compileall_changed_verifiers": "passed",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2733 fences=balanced",
+    "uv_lock_check_offline": "passed: 57 packages"
+  },
+  "live_effects": {
+    "cluster_reads": 0,
+    "cluster_writes": 0,
+    "host_service_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "p2_offline_installed_direct_process_fixture": true,
+    "p2_host_materialization_and_systemd": false,
+    "p2_managed_database": false,
+    "p2_same_install_real_user_execution": false,
+    "p1_o3_v1_v2": false,
+    "p3_live_or_release_candidate": false
+  },
+  "next": "Materialize the installed v2 bundle into an isolated account-resolved host root and bind existing host-install, service-reconcile and API-health receipts to this direct process evidence, then run the same chain on an approved pilot host and managed database"
+}
