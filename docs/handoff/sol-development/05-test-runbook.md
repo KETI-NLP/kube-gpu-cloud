@@ -1189,6 +1189,12 @@ private 개발 자료이며 tracked 증거에는 수치·목록 hash·실패 원
 shard 목록, 최초·최종 log/JUnit이 있고 tracked 증거에는 각 SHA-256을 보존한다. Go 실행 파일이 없는 host에서
 proto check만 통과했다고 독립 oracle 통과로 표시하지 않는다.
 
+2026-09-28 [v0.219 최신 전체 회귀](../../evidence/local-full-regression-v0219-2026-09-28.json)는 v0.218까지의
+256개 테스트 파일·5,069건을 파일 case 수로 균형화한 네 비중복 shard에서 **5,069/5,069 통과**했다. 각 shard는
+64파일, 1,268/1,267/1,267/1,267건이며 실패·오류·건너뜀0이다. `.local/full-regression-v0219/`의 collection,
+count, shard list, JUnit hash를 tracked 증거에 고정했다. 선행 단일 process의 의도적 interrupt 93통과를 최종 합계에
+섞지 않으며 actual pilot/managed DB/GPU 수용으로 승격하지 않는다.
+
 ```bash
 .venv/bin/pytest -q > .local/handoff-sol-checks/full-suite.log 2>&1
 ```

@@ -1,3 +1,25 @@
+# v0.219 현재 상태 — 최신 전체 로컬 회귀
+
+2026-09-28 KST. 기준 commit `faad2e6`, DB schema061.
+[설계](local-full-regression-v0219.md)와
+[증거 JSON](../evidence/local-full-regression-v0219-2026-09-28.json)을 추가했다.
+
+v0.218까지의 현재 소스 전체를 256개 테스트 파일·5,069건으로 수집하고 case 수 기준 네 비중복 shard
+1,268/1,267/1,267/1,267로 실행해 **5,069/5,069 통과**했다. 실패·오류·건너뜀0, 각 shard 경고2이며
+새 `/tmp` PostgreSQL만 사용하고 종료 후 fixture process 잔존0을 확인했다. 단일 선행 실행은 93통과 뒤 병렬 전환을
+위해 의도 중단했으며 최종 결과에 포함하지 않는다.
+
+제품 code/schema061/SQL001..061/uv.lock과 원본·동결 자료는 변경하지 않았다. actual Kubernetes API/cluster/node/
+host/GPU/managed DB/production accounting 변경은0이며 실제 pilot 수용 증거가 아니다. H200은 이 gate에 필요하지 않다.
+
+다음은 v0.216의 unrelated Rancher machine credential 회전과 exact Secret delivery+workstation1 import 범위 명시 승인 후
+fresh v0.217 credentials/plan/attempt로 v0.218 actual dry-run→lifecycle create→TLS/ACK→v0.214 verifier→v0.215 smoke→
+known UID cleanup이다. 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement와 현재 GPU 수용을 수행한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.218 현재 상태 — secure-import dry-run 내구 실행기
 
 2026-09-28 KST. 기준 commit `3628e91`, DB schema061.

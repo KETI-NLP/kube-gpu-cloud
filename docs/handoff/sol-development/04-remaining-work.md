@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.219: [최신 전체 로컬 회귀](../../design/local-full-regression-v0219.md)는 v0.218까지의 256개
+테스트 파일·5,069건을 네 비중복 shard로 실행해 **5,069/5,069 통과**, 실패·오류·건너뜀0을 확인했다. 각 process는
+새 `/tmp` PostgreSQL만 사용했고 종료 후 잔존0이다. actual cluster/node/GPU/managed DB/회계 변경0이며 P1/P2/P3 live
+수용은 아니다. 다음 필수 조건은 credential 회전+exact import 승인→actual dry-run/import/verify/smoke/cleanup→fresh
+LWS/source/socket lease→기존 중앙 settlement와 현재 GPU 수용이다.
+
 2026-09-28 v0.218: [secure-import dry-run journal](../../design/nri-s1-secure-import-dryrun-v0218.md)은 exact
 plan/target/attempt/subject를 Prepared→TargetVerified→객체별 intent/accepted→Complete private canonical chain에 고정한다.
 매 POST 전 current plan/certificate/target/subject/access/name absence를 재검사하고 response subset/API absence/target 불변을

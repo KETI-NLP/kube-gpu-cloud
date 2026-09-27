@@ -5,11 +5,11 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.218/schema061은 secure-import 네 server dry-run을 Prepared/TargetVerified/객체별 intent+accepted/Complete의 private
-canonical hash chain으로 내구화했다. 매 요청 전 plan/target/certificate·subject/access·name absence를 재검사하고 응답
-subset/API absence/target 불변을 확인한다. response 유실은 재전송하지 않고 Secret intent를 실제 전송으로 단정하지 않으며
-secret/UID를 receipt/stdout에 남기지 않는다. 집중16/16·관련710/710, 전체5,069건 수집이고 최신 전체는 v0.200의
-4,867/4,867이다. actual Kubernetes/cluster/node/GPU/DB 변경0이며 H200은 필요하지 않다. v0.216 current target/권한은
+v0.219/schema061은 v0.218 secure-import dry-run 실행기를 포함한 현재 256개 테스트 파일·5,069건을 네 비중복 shard로
+실행해 **5,069/5,069 통과**했다. 실패·오류·건너뜀0, 새 `/tmp` PostgreSQL만 사용하고 fixture process 잔존0을
+확인했다. 제품 code/schema/lock 변경이나 actual Kubernetes/cluster/node/GPU/managed DB/production accounting 변경은
+0이며 H200은 필요하지 않다. v0.218은 plan/target/current authority·intent/accepted의 private dry-run hash chain과
+unknown no-retry를 구현했다. v0.216 current target/권한은
 actual read-only 확인됐지만 unrelated Rancher machine credential 회전과 exact Secret delivery+node-containerd 명시 승인이
 남았다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 회전+승인→fresh
 dry-run/import→v0.214 verifier→v0.215 smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement다.

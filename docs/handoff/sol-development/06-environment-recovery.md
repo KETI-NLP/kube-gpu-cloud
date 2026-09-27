@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.218의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.219의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -37,6 +37,8 @@ Rancher credential 회전, cluster cleanup, node image/GPU 반환 증거가 아�
 v0.218은 import4 server dry-run을 immutable event chain과 current plan/target/subject/access/absence에 묶었다. actual API에는
 실행하지 않았고 합성 response loss/persistence/drift/restart만 시험했다. incomplete/intent chain은 재사용하지 않으며 Secret
 intent를 payload 전송으로 단정하거나 dry-run API absence를 real cleanup/node 반환으로 해석하지 않는다.
+v0.219는 v0.218까지의 전체5,069건을 네 새 `/tmp` PostgreSQL shard에서 모두 통과하고 종료 뒤 fixture process 잔존0을
+확인했다. 보존35DB·cluster·host·GPU·managed DB·production accounting 접촉이나 실제 수용 증거는 아니다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
