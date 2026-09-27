@@ -1008,6 +1008,16 @@ path에 `--write-receipt`를 실행한다. API absence를 image/GPU/물리 반�
 v0.215 직접 변경 세 파일 회귀는32건(신규25)이고, 넓은 회귀는 smoke renderer를 추가한 고유673건이다.
 socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
 
+v0.216 current preflight부터 Secret manifest의 server-side dry-run도 ephemeral bearer payload를 pinned Kubernetes API에
+전송하는 행위로 분류한다. 일반 pilot 사용 승인과 별도로 exact Secret delivery, system namespace4객체, 개발 host TLS
+listener, workstation1 containerd import와 UID cleanup 범위를 명시 승인받기 전에는 실행하지 않는다. 승인 전에 만든
+certificate/bearer/plan은 삭제하고 승인 후 fresh path/hash/attempt로 다시 만든다.
+
+cluster-wide Pod JSON을 tool output으로 먼저 내보낸 뒤 client에서 필터링하지 않는다. 응답이 출력 한도에서 잘리면 filter가
+실패해 workload 환경 변수 credential이 노출될 수 있다. `kubectl ... -o json | jq SAFE_PROJECTION`처럼 동일 shell에서
+namespace/name/UID/imageID/mount 등 필요한 필드만 먼저 투영한다. 이미 노출된 Rancher machine/registration credential은
+완료 Pod 삭제나 local 파일 삭제로 해소됐다고 보지 않고 Rancher에서 회전한 별도 증거를 남긴다.
+
 ```bash
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_serve_exact_artifact.py

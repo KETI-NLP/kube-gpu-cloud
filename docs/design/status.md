@@ -1,3 +1,33 @@
+# v0.216 현재 상태 — actual import 직전 current readiness
+
+2026-09-28 KST. 기준 commit `939c885`, DB schema061.
+[설계](nri-s1-actual-import-readiness-v0216.md)와
+[증거 JSON](../evidence/nri-s1-actual-import-readiness-v0216-2026-09-28.json)을 추가했다.
+
+새 Rancher kubeconfig의 context/endpoint/CA와 exact target을 대조해 cluster·두 namespace·workstation1 UID/boot 두 round
+GET을 통과했다. subject `user-25cp2`, system import4객체 create/delete와 trial smoke Pod create/delete/get/log 권한은
+12/12 yes다. exact import4+smoke 객체는 부재하고 node는 AMD64/Ready/pressure false/GPU1/request0이다. current toolkit
+helper UID/digest/privileged+read-only `/host`, containerd available88,482,964KiB, 후보 ref 부재, local archive gzip/tar hash와
+image ID를 재확인했다. H200은 이 CPU gate에 필요하지 않다.
+
+새 private credential/certificate/bearer와 plan4객체를 로컬 render/verify했지만, Secret bearer를 Kubernetes API에 보내는
+dry-run부터는 별도 명시 승인이 필요해 요청 전에 중단했다. cluster create/delete, listener, node import, smoke, host/GPU/DB·
+회계 변경은0이다. 임시 kubeconfig/CA/token/key/cert/bearer/secret plan을 모두 삭제해 parent 부재를 확인했다. broad Pod GET
+진단 한 번에서 unrelated 완료 Rancher machine-cleanup Pod의 credential이 transcript에 노출됐으므로 값은 기록하지 않고 해당
+machine/registration credential 회전을 필수로 남겼다. platform kubeconfig token과 fresh import bearer는 노출되지 않았다.
+
+제품 code/SQL 변경과 pytest 실행은0이다. v0.215의 집중32/32·관련673/673·전체5,032건 수집을 새 결과로 재계산하지
+않았고 JSON parse, design/link check, diff check만 통과했다.
+
+다음은 exposed Rancher machine credential을 회전하고, fresh ephemeral Secret payload의 dry-run/CREATE, system namespace
+4객체, 개발 host TLS78,337,830-byte transfer, workstation1 containerd import, node ref/content, trial CPU smoke, known UID
+cleanup 범위를 명시 승인받아 새 credential/certificate/plan/attempt로 실행하는 것이다. runtime restart, old image GC,
+NRI socket lease, GPU, DB/회계는 그 승인에 포함하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.215 현재 상태 — import 후 non-root/no-hostPath 실행 수명주기
 
 2026-09-28 KST. 기준 commit `8544cbd`, DB schema061.

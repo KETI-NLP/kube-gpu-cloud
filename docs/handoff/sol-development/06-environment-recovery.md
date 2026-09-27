@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.215의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.216의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -27,6 +27,10 @@ cluster object/host permission/runtime/GPU/DB·회계 변경은0이다.
 v0.215는 node-import receipt에 고정된 no-hostPath smoke plan과 create/terminal/cleanup lifecycle을 로컬 구현·시험했다.
 개발 host의 기존 exact image를 network none/read-only/non-root/cap-drop/host-mount0으로 transient 실행하고 `--rm` 정리했다.
 actual cluster Pod, node image, host permission, GPU, DB·회계 변경은0이다.
+v0.216은 새 Rancher kubeconfig로 target/subject/권한/helper/disk/artifact를 actual read-only 재확인했다. ephemeral
+credential/plan은 Secret API 전송 승인 gate에서 중단한 뒤 parent 전체를 삭제했다. broad Pod GET transcript에 나온 unrelated
+Rancher machine credential은 값 없이 incident로 기록했으며 Rancher에서 회전해야 한다. 완료 Pod 삭제나 local file 삭제는
+credential 무효화 증거가 아니다.
 
 ## 1. 개발 호스트와 실행 클러스터
 

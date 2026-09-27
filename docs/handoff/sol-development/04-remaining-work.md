@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.216: 새 Rancher kubeconfig로 exact target identity 두 round, subject, import/smoke 최소 권한12/12,
+객체5개 부재, workstation1 Ready/pressure/GPU request0, current helper digest+read-only `/host`, disk, candidate ref 부재,
+local artifact/image를 actual read-only 재확인했다. 새 private plan4객체는 render/verify했지만 Secret payload를 API에 보내는
+dry-run부터 별도 명시 승인이 필요해 실행 전 중단했고 임시 자격/plan은 전부 삭제했다. cluster/node/GPU/DB·회계 mutation은
+0이다. broad Pod GET 출력에서 unrelated Rancher machine credential이 transcript에 노출돼 값 미보존과 회전 필요를 기록했다.
+다음 필수 조건은 그 credential 회전과 exact Secret delivery+node-containerd import 범위 승인 후 fresh actual import→v0.214
+verify→v0.215 smoke→두 journal UID cleanup이다. H200은 이 gate의 선행 조건이 아니다.
+
 2026-09-28 v0.215: [no-hostPath smoke 수명주기](../../design/nri-s1-no-hostpath-smoke-v0215.md)는 v0.214 receipt와
 import plan/target/image identity를 trial namespace의 exact non-root/read-only/tokenless/hostPath0/GPU0 Pod에 묶고,
 create intent/UID→terminal imageID/log marker→UID cleanup을 immutable journal과 head CAS로 보존한다. unknown POST no-retry,

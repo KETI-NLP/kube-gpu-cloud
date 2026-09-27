@@ -1,0 +1,126 @@
+{
+  "revision": "v0.216-nri-s1-actual-import-readiness",
+  "date": "2026-09-28",
+  "base_commit": "939c885",
+  "schema": 61,
+  "scope": "Current read-only authority and node readiness immediately before approval-gated secure import",
+  "current_target": {
+    "context": "local",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "system_namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+    "trial_namespace_uid": "486d981e-c04b-4fc2-b7f7-6dfc127aa2c0",
+    "node": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "two_round_exact_identity": true,
+    "subject": "user-25cp2",
+    "credential_expiry_verified": false
+  },
+  "current_authority": {
+    "system_configmap_create_delete": true,
+    "system_secret_create_delete": true,
+    "system_network_policy_create_delete": true,
+    "system_pod_create_delete": true,
+    "trial_pod_create_delete_get": true,
+    "trial_pod_log_get": true,
+    "checks_total": 12,
+    "checks_allowed": 12
+  },
+  "node": {
+    "architecture": "amd64",
+    "runtime": "containerd://2.2.3-k3s1",
+    "ready": true,
+    "schedulable": true,
+    "memory_disk_pid_pressure": false,
+    "gpu_capacity": 1,
+    "gpu_allocatable": 1,
+    "declared_gpu_requests": 0,
+    "containerd_available_kib": 88482964,
+    "candidate_image_ref_present_before": false
+  },
+  "toolkit_helper": {
+    "namespace": "gpu-operator",
+    "uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+    "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+    "ready": true,
+    "privileged": true,
+    "host_root_mount_path": "/host",
+    "host_root_read_only": true
+  },
+  "local_artifact": {
+    "gzip_bytes": 78337830,
+    "gzip_sha256": "b71795f158e4fde981a7d904ad2dfe4cf350c2d0b976405632519f67f8abd20b",
+    "tar_bytes": 196661760,
+    "tar_sha256": "a1569da59fc58a4a7af237eb8da80792ae7876686f69f5f3b6e645322db9c7b8",
+    "image_ref": "gpu-platform-nri-s1:local-v0206-socket-lease",
+    "image_id": "sha256:0eddcaa122830e6385a1cb2619d482fbde942f194c4de2471e23f4dba539574d",
+    "architecture": "amd64",
+    "user": "10001:10001",
+    "repo_digests": []
+  },
+  "fresh_private_material": {
+    "credential_subject_verified": true,
+    "credential_receipt_sha256": "74e36d22e6c068377e9fc2b97cf22f64137edfcf0b5e9305d520b1853b7a6f48",
+    "plan_sha256": "be9090657c18b6136a3e7f8a7b529df3f1b0809e7fdd2dd9a4722a24d8955268",
+    "objects_rendered_and_verified": 4,
+    "server_side_dry_run_completed": false,
+    "future_plan_hash_same": false,
+    "all_temporary_private_material_removed": true
+  },
+  "objects_absent_before": {
+    "import_configmap": true,
+    "import_secret": true,
+    "import_network_policy": true,
+    "import_pod": true,
+    "smoke_pod": true
+  },
+  "credential_output_incident": {
+    "unrelated_rancher_machine_credential_appeared_in_tool_transcript": true,
+    "credential_value_recorded_in_repository_or_evidence": false,
+    "platform_kubeconfig_token_exposed": false,
+    "fresh_import_bearer_exposed": false,
+    "rancher_machine_or_registration_credential_rotation_required": true
+  },
+  "verification": {
+    "product_code_changes": 0,
+    "pytest_executed": 0,
+    "prior_focused_result_not_rerun": "v0.215: 32/32",
+    "prior_related_result_not_rerun": "v0.215: 673/673",
+    "prior_whole_collection_not_rerun": "v0.215: 5032 collected",
+    "json_parse": "pass",
+    "design_and_link_check": "pass",
+    "diff_check": "pass"
+  },
+  "effects": {
+    "get_or_self_subject_access_review_requests": true,
+    "read_only_helper_exec": true,
+    "server_side_dry_run_completed": false,
+    "cluster_objects_created": 0,
+    "cluster_objects_deleted": 0,
+    "transfer_servers_started": 0,
+    "node_images_imported": 0,
+    "node_images_removed": 0,
+    "host_permission_changes": 0,
+    "runtime_restarts": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "actual_import_readiness_current": true,
+    "explicit_secret_payload_delivery_and_node_import_approval": false,
+    "actual_secure_import": false,
+    "actual_node_content_or_reference_verified": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "h200_required_for_this_gate": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "Rotate the exposed unrelated Rancher machine credential, obtain explicit approval to transmit a fresh ephemeral Secret and perform the exact workstation1 containerd import scope, regenerate all private material, then dry-run, create, verify, smoke, and UID-clean"
+}
