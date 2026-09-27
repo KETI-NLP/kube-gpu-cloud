@@ -1,3 +1,25 @@
+# v0.222 현재 상태 — current local release gate
+
+2026-09-28 KST. 기준 commit `0047f47`, DB schema061.
+[설계](local-release-gate-v0222.md)와
+[증거 JSON](../evidence/local-release-gate-v0222-2026-09-28.json)을 추가했다.
+
+현재 tree의 Ruff/format783, mypy433, compileall, OpenAPI·PodResources/NRI proto, design check, offline lock57을
+통과했다. 새 `/tmp`에서 제품 wheel7개를 완전 offline build하고 archive7/7과 payload **505/505**를 package source와
+바이트 단위로 대조했다. 임시 build/추출 directory는 삭제했고 제품 code/schema061/SQL001..061/uv.lock 변경0이다.
+
+v0.219 이후 product/test/workflow diff는0이므로 최신 전체5,069/5,069와 v0.221 Go oracle을 현재 정적·패키지 gate에
+결합한다. Git remote가 없어 원격 CI는 실행하지 않았고 actual cluster/host/managed DB/GPU/회계 변경도0이다. H200은
+이 gate에 필요하지 않다. 이는 P1/P2/P3 live 또는 RC 수용이 아니다.
+
+다음은 v0.220의 credential 회전 확인과 exact Secret delivery/containerd import 승인→fresh actual import/verify/smoke/
+cleanup→새 LWS/source/socket lease→기존 중앙 settlement와 현재 GPU P1-V2다. 이후 실제 pilot host/managed DB P2/P3와
+원격 CI를 완료한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.221 현재 상태 — offline Go wire oracle 재수용
 
 2026-09-28 KST. 기준 commit `8ebc2aa`, DB schema061.

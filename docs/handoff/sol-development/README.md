@@ -5,8 +5,10 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.221/schema061은 보존 Go1.25.0/toolchain cache만으로 checkpoint32/32와 NRI wire를 완전 offline 재수용하고 fresh
-cache 재빌드 byte 일치까지 확인했다. 임시 binary/cache 잔존0이고 원격 CI/live source 증거는 아니다. v0.220은 새
+v0.222/schema061은 현재 tree의 정적·생성물·offline lock을 통과하고 제품 wheel7개/archive7/7/payload505/505를
+source와 바이트 단위로 대조했다. Git remote가 없어 원격 CI는 실행하지 않았고 live 수용 증거도 아니다. v0.221은
+보존 Go1.25.0/toolchain cache만으로 checkpoint32/32와 NRI wire를 완전 offline 재수용하고 fresh cache 재빌드 byte
+일치까지 확인했다. 임시 binary/cache 잔존0이다. v0.220은 새
 Rancher kubeconfig로 target/subject·권한12/12·객체5개 부재·workstation1/helper/disk·artifact를 actual read-only
 확인했다. cluster/node/GPU/DB·회계 변경0이며 H200은 필요하지 않다. v0.219 전체는 **5,069/5,069 통과**했다.
 v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher

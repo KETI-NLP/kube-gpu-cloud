@@ -1,0 +1,125 @@
+{
+  "revision": "v0.222-current-local-release-gate",
+  "date": "2026-09-28",
+  "base_commit": "0047f47db4f3bfa4eaf59333dfa5846d15dd7c27",
+  "schema": 61,
+  "scope": "Current-tree Python static/generated/lock checks and fully offline seven-product-wheel source-byte verification",
+  "environment": {
+    "python": "3.12.10",
+    "ruff": "0.15.22",
+    "mypy": "1.20.2",
+    "uv": "0.12.15",
+    "architecture": "x86_64",
+    "git_remote_count": 0
+  },
+  "source_relation": {
+    "latest_full_regression_revision": "v0.219",
+    "latest_full_regression_base_commit": "faad2e6",
+    "product_test_workflow_diff_since_v0219": 0,
+    "changed_scope_since_v0219": "documentation only",
+    "latest_full_regression_collected": 5069,
+    "latest_full_regression_passed": 5069,
+    "latest_full_regression_failed": 0,
+    "latest_full_regression_errors": 0,
+    "latest_full_regression_skipped": 0,
+    "latest_go_oracle_revision": "v0.221",
+    "checkpoint_vectors_matched": 32,
+    "nri_callbacks": 10,
+    "nri_projection_records": 9,
+    "nri_mutation_responses": 0
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format_check": "passed: 783 files",
+    "mypy": "passed: 433 source files across seven package roots",
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_proto": "current",
+    "nri_proto": "current",
+    "design_check": {
+      "result": "passed",
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 2870,
+      "fences": "balanced"
+    },
+    "uv_lock_check_offline": "passed: 57 packages",
+    "wheel_build_offline": "passed: 7 wheels",
+    "wheel_archive_integrity": "passed: 7/7",
+    "wheel_source_data_match": "passed: 505/505 items"
+  },
+  "wheel_payload_counts": {
+    "gpu_platform_agent": 83,
+    "gpu_platform_cli": 17,
+    "gpu_platform_client": 6,
+    "gpu_platform_contracts": 25,
+    "gpu_platform_evidence": 32,
+    "gpu_platform_server": 334,
+    "gpu_platform_training_sdk": 8,
+    "total": 505
+  },
+  "wheels": {
+    "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+      "bytes": 214238,
+      "sha256": "e6b609e793fa2fc68db588a3f118f6e0ec08e9a4ed648aa4d731ed25f56dbdcf"
+    },
+    "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+      "bytes": 26065,
+      "sha256": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a"
+    },
+    "gpu_platform_client-0.1.0-py3-none-any.whl": {
+      "bytes": 11968,
+      "sha256": "5bc7fb22ac0dc45c8127f92126e1107b4cb8567065223245ee6da5108e4c0a94"
+    },
+    "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+      "bytes": 31990,
+      "sha256": "4f1be1de690e6442f431c22a6235708312ae73ab8c6282d569bf6b10865c4bdf"
+    },
+    "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+      "bytes": 61491,
+      "sha256": "f7f8b0e0c1da42b267e967f8fc420191b61c614bbf5c282aa3c76c1d5522be3e"
+    },
+    "gpu_platform_server-0.1.0-py3-none-any.whl": {
+      "bytes": 610118,
+      "sha256": "024553a4d36bf60e6d0cf9b63ffe71dff2c864debe335bb52b9b4d096d3a28fd"
+    },
+    "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+      "bytes": 14507,
+      "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "procedural_notes": [
+    "The first source comparison mapped training-sdk to the nonexistent packages/training_sdk path and stopped before comparing that wheel.",
+    "The corrected exact packages/training-sdk path matched all eight payload files and produced the 505-item total.",
+    "No product failure or archive-integrity failure occurred."
+  ],
+  "preservation": {
+    "schema": 61,
+    "sql_001_through_061_changed": false,
+    "uv_lock_changed": false,
+    "preserved_database_contacts": 0,
+    "temporary_postgresql_directories_remaining": 0,
+    "temporary_wheel_build_directories_remaining_after_cleanup": 0
+  },
+  "live_effects": {
+    "cluster_api_contacts": 0,
+    "cluster_writes": 0,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0,
+    "network_downloads": 0
+  },
+  "acceptance": {
+    "current_local_release_gate_passed": true,
+    "remote_ci_run": false,
+    "remote_ci_passed": false,
+    "reason_remote_ci_not_run": "No Git remote is configured in the current repository.",
+    "h200_required_for_this_gate": false,
+    "p1_live_authority_settlement_accepted": false,
+    "p1_gpu_accepted": false,
+    "p2_live_pilot_accepted": false,
+    "p3_release_candidate_accepted": false
+  },
+  "next": "Confirm rotation of the previously exposed unrelated Rancher machine credential and obtain exact Secret-delivery/containerd-import scope approval; run a fresh actual dry-run/import/ref-content/no-hostPath-smoke/known-UID-cleanup chain, then fresh LWS source/socket lease through existing central settlement and current-GPU P1-V2; complete live pilot-host/managed-DB P2/P3 and remote CI separately."
+}

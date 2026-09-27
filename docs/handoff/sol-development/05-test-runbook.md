@@ -17,6 +17,12 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.222 current local release gate는 Ruff/format/mypy/compileall, OpenAPI·PodResources/NRI proto, design check,
+offline lock과 새 `/tmp` offline 제품 wheel7개를 재검사했다. wheel archive7/7과 dist-info 제외 payload505/505를
+각 package `src` 원문과 바이트 단위로 대조했다. 이는 v0.219 전체5,069/5,069와 v0.221 Go oracle의 현재
+product source가 그대로임을 보강하지만 Git remote가 없는 상태의 원격 CI 성공으로 표시하지 않는다. 실제 pilot
+cluster/host/managed DB/GPU 수용으로도 확대하지 않는다.
+
 ## 2. 시작 점검
 
 ```bash
