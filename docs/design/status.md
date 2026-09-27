@@ -1,3 +1,28 @@
+# v0.218 현재 상태 — secure-import dry-run 내구 실행기
+
+2026-09-28 KST. 기준 commit `3628e91`, DB schema061.
+[설계](nri-s1-secure-import-dryrun-v0218.md)와
+[증거 JSON](../evidence/nri-s1-secure-import-dryrun-v0218-2026-09-28.json)을 추가했다.
+
+`nri_s1_secure_import_dryrun.py`는 exact plan/target/attempt/subject를 Prepared→TargetVerified→객체별
+DryRunIntent/DryRunAccepted→Complete canonical O_EXCL/fsync hash chain에 묶는다. 매 객체 전 plan/target/certificate,
+target/name absence, current subject/create access를 재검사하고 intent 뒤 dryRun Strict POST를 한 번만 보낸다. response
+identity/request subset, API absence와 target before/after를 확인하며 Secret data/base64/generated UID를 receipt/stdout에
+남기지 않는다. response 유실은 unknown intent로 내구화하고 같은 path를 재사용하지 않는다. Secret intent만으로 payload
+전송을 단정하지 않고 accepted response와 분리한다.
+
+집중16/16, 관련710/710 통과(경고2). 전체5,069건은 수집만 했고 최신 전체 실행은 v0.200의4,867/4,867이다.
+Ruff/format783, package mypy433+새 script1, compileall, design check를 통과했다. actual Kubernetes API/cluster/node/host/GPU/
+DB·회계 변경은0이고 합성 transport 시험뿐이다. H200은 필요하지 않다.
+
+다음은 v0.216의 unrelated Rancher machine credential 회전과 exact Secret delivery+workstation1 import 범위 명시 승인 후
+fresh v0.217 credentials/plan/attempt로 이 dry-run actual Complete→lifecycle create→TLS/ACK→v0.214 verifier→v0.215 smoke→
+두 journal UID cleanup이다. runtime restart, old image GC, NRI socket lease, GPU, DB·회계는 그 범위 밖이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.217 현재 상태 — transfer credential 생성·재시작 검증
 
 2026-09-28 KST. 기준 commit `56c59da`, DB schema061.

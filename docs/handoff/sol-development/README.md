@@ -5,14 +5,14 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.217/schema061은 actual import의 ephemeral RSA2048 IP-SAN CA/private key/random bearer를 새0700/0600 O_EXCL/fsync
-path에 생성하고 restart 때 certificate/key/token/receipt 전체를 strict verify하는 도구를 구현했다. 기존·부분·symlink
-path와 competing writer, 변조·만료·다른 endpoint를 닫고 stdout에는 secret 원문/hash를 내보내지 않는다. 실제 local
-generate/verify/삭제를 완료했고 집중21/21·관련694/694, 전체5,053건 수집이다. 최신 전체는 v0.200의4,867/4,867이다.
-cluster/node/GPU/DB 변경0이며 H200은 이 gate에 필요하지 않다. v0.216에서 current target/권한12/12/helper/disk/artifact는
-actual read-only 확인됐지만 unrelated Rancher machine credential 회전과 Secret API delivery+node-containerd 명시 승인이
+v0.218/schema061은 secure-import 네 server dry-run을 Prepared/TargetVerified/객체별 intent+accepted/Complete의 private
+canonical hash chain으로 내구화했다. 매 요청 전 plan/target/certificate·subject/access·name absence를 재검사하고 응답
+subset/API absence/target 불변을 확인한다. response 유실은 재전송하지 않고 Secret intent를 실제 전송으로 단정하지 않으며
+secret/UID를 receipt/stdout에 남기지 않는다. 집중16/16·관련710/710, 전체5,069건 수집이고 최신 전체는 v0.200의
+4,867/4,867이다. actual Kubernetes/cluster/node/GPU/DB 변경0이며 H200은 필요하지 않다. v0.216 current target/권한은
+actual read-only 확인됐지만 unrelated Rancher machine credential 회전과 exact Secret delivery+node-containerd 명시 승인이
 남았다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 회전+승인→fresh
-import→v0.214 verifier→v0.215 smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement다.
+dry-run/import→v0.214 verifier→v0.215 smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

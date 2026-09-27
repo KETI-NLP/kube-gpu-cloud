@@ -887,10 +887,26 @@ base64 bearer를 포함한다.
 .venv/bin/python scripts/render_nri_s1_secure_import.py verify --directory NEW_PRIVATE_DIRECTORY
 ```
 
-server-side dry-run은 네 파일을 각각 `kubectl create --dry-run=server -f ... -o name`으로 확인하되 실제 create나
-NetworkPolicy data-plane 증거로 세지 않는다. actual 전에는 target UID/boot/helper digest를 다시 읽고 새 plan hash를
-기록한다. 생성 성공 응답 UID를 journal한 뒤에만 다음 객체를 만들며, Pod 성공도 node content/ref와 no-hostPath
-smoke를 대신하지 않는다. 완료/실패 모두 exact UID cleanup과 key/token/certificate/plan 삭제를 수행한다.
+v0.218부터 server-side dry-run은 raw `kubectl` 네 호출 대신 아래 실행기로 새 receipt directory에 기록한다. 이 호출은
+Secret bearer payload를 API에 보내므로 v0.216의 exact scope 명시 승인 뒤에만 실행한다. `Complete` receipt도 실제 CREATE나
+NetworkPolicy data-plane 증거가 아니다. actual 전에는 target UID/boot/helper digest를 다시 읽고 새 plan hash를 기록한다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_dryrun.py run \
+  --receipt-directory NEW_PRIVATE_DRYRUN_RECEIPT_DIRECTORY \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target CURRENT_TARGET_JSON \
+  --attempt-id NEW_UUID --expected-subject EXACT_CURRENT_SUBJECT \
+  --ca-file CURRENT_CLUSTER_CA --token-file CURRENT_PRIVATE_CLUSTER_TOKEN
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_dryrun.py verify \
+  --receipt-directory SAME_PRIVATE_DRYRUN_RECEIPT_DIRECTORY \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target SAME_TARGET_JSON \
+  --attempt-id SAME_UUID --expected-subject SAME_SUBJECT
+```
+
+intent terminal chain은 response를 모르는 것이므로 같은 path에서 다시 run하지 않는다. fresh credential/plan/attempt/path로
+operator review부터 다시 시작한다. 생성 성공 응답 UID를 lifecycle journal한 뒤에만 다음 real 객체를 만들며, Pod 성공도
+node content/ref와 no-hostPath smoke를 대신하지 않는다. 완료/실패 모두 known UID cleanup과 key/token/certificate/plan
+삭제를 수행한다. dry-run 실행기 직접 회귀는16건이다.
 
 v0.212부터 첨부 원본 kubeconfig를 command argument나 임시 변환 출력으로 풀지 않는다. owner-only single-link
 mode0600 kubeconfig와 target을 current two-round GET+SelfSubjectReview 뒤 새 absolute mode0700 directory에
@@ -1037,6 +1053,7 @@ namespace/name/UID/imageID/mount 등 필요한 필드만 먼저 투영한다. �
 ```bash
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_generate_nri_s1_transfer_credentials.py \
+  tests/test_nri_s1_secure_import_dryrun.py \
   tests/test_serve_exact_artifact.py
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_materialize_nri_s1_pilot_credentials.py \
