@@ -1,3 +1,27 @@
+# v0.217 현재 상태 — transfer credential 생성·재시작 검증
+
+2026-09-28 KST. 기준 commit `56c59da`, DB schema061.
+[설계](nri-s1-transfer-credential-generator-v0217.md)와
+[증거 JSON](../evidence/nri-s1-transfer-credential-generator-v0217-2026-09-28.json)을 추가했다.
+
+`generate_nri_s1_transfer_credentials.py`는 exact RFC1918 endpoint의 RSA2048 self-signed CA/IP SAN certificate, private key,
+random64hex bearer와 private receipt를 새0700 directory/0600 O_EXCL files에 생성하고 fsync한다. 480~3,540초 remaining,
+전체1시간 이하와 downstream 최소420초를 고정한다. restart verifier는 file set/mode/single-link/hash, cert self-signature,
+key/public-key, CN/IP SAN/CA/lifetime/token을 재계산한다. 기존·부분·symlink path는 재사용하지 않고 competing writer는 하나만
+성공한다. stdout에는 secret 원문이나 bearer/private-key hash가 없다.
+
+실제 local CLI generate→독립 verify→mode 확인 후 exact 임시 path를 삭제해 잔존0을 확인했다. cluster API/node/host/GPU/
+DB·회계 변경은0이고 H200은 필요하지 않다. 집중21/21, 관련694/694 통과(경고2). 전체5,053건은 수집만 했고 최신 전체
+실행은 v0.200의4,867/4,867이다. Ruff/format781, package mypy433+새 script1, compileall, design check를 통과했다.
+
+다음은 v0.216의 unrelated Rancher machine credential 회전과 exact Secret delivery+node-containerd import 범위 명시 승인
+후 fresh generator output으로 actual import→v0.214 verifier→v0.215 smoke→두 journal UID cleanup이다. runtime restart,
+old image GC, NRI socket lease, GPU, DB·회계는 그 범위 밖이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.216 현재 상태 — actual import 직전 current readiness
 
 2026-09-28 KST. 기준 commit `939c885`, DB schema061.

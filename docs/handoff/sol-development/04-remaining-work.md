@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.217: [transfer credential generator](../../design/nri-s1-transfer-credential-generator-v0217.md)는 exact
+RFC1918 endpoint의 bounded RSA2048 self-signed IP-SAN CA/private key/random bearer를 새0700/0600 O_EXCL/fsync path에
+생성하고 strict restart verify한다. 기존/부분/symlink path, competing writer, 변조/만료/다른 endpoint를 닫고 stdout에는
+secret 원문/hash가 없다. 실제 local generate→verify→삭제를 완료했고 집중21/21, 관련694/694, 전체5,053건 수집이다.
+cluster/node/GPU/DB·회계 변경0이다. 다음 필수 조건은 v0.216의 Rancher machine credential 회전과 exact Secret delivery+
+node-containerd import 명시 승인→fresh actual import→v0.214 verify→v0.215 smoke→두 journal UID cleanup이다.
+
 2026-09-28 v0.216: 새 Rancher kubeconfig로 exact target identity 두 round, subject, import/smoke 최소 권한12/12,
 객체5개 부재, workstation1 Ready/pressure/GPU request0, current helper digest+read-only `/host`, disk, candidate ref 부재,
 local artifact/image를 actual read-only 재확인했다. 새 private plan4객체는 render/verify했지만 Secret payload를 API에 보내는

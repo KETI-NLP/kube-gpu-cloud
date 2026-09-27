@@ -827,6 +827,22 @@ v0.208부터 clear HTTP server는 사용하지 않는다. 새 owner-private dire
 64-hex bearer를 만들고 exact gzip에 다음 전송기를 사용한다. token/key/header를 command output이나 Git에 넣지
 않으며 bind는 target에서 실제 접근할 개발 host IP 하나여야 한다.
 
+v0.217부터 certificate/key/bearer를 ad-hoc 명령으로 만들지 않고 새 private path에 아래 generator를 사용한다. generate와
+verify stdout은 secret-free이며 receipt hash가 같아야 한다. 기존/부분 directory를 고치거나 재사용하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/generate_nri_s1_transfer_credentials.py generate \
+  --directory NEW_PRIVATE_TRANSFER_CREDENTIAL_DIRECTORY \
+  --endpoint-ip EXACT_DEVELOPMENT_HOST_IP --valid-for-seconds 900
+PYTHONPATH=. .venv/bin/python scripts/generate_nri_s1_transfer_credentials.py verify \
+  --directory SAME_PRIVATE_TRANSFER_CREDENTIAL_DIRECTORY \
+  --endpoint-ip SAME_DEVELOPMENT_HOST_IP
+```
+
+actual plan/server에는 그 directory의 `server.crt`, `server.key`, `bearer` 경로만 넘긴다. attempt 종료/실패 뒤 exact
+directory를 삭제하고 부재를 확인하지만, local credential 삭제를 cluster object/node image/Rancher credential 회전으로
+해석하지 않는다. generator 직접 회귀는21건이다.
+
 ```bash
 .venv/bin/python scripts/serve_exact_artifact.py \
   --artifact /absolute/private/image.tar.gz \
@@ -1020,6 +1036,7 @@ namespace/name/UID/imageID/mount 등 필요한 필드만 먼저 투영한다. �
 
 ```bash
 PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_generate_nri_s1_transfer_credentials.py \
   tests/test_serve_exact_artifact.py
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_materialize_nri_s1_pilot_credentials.py \
@@ -1031,6 +1048,7 @@ PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_nri_s1_secure_import_lifecycle.py
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_nri*.py \
+  tests/test_generate_nri_s1_transfer_credentials.py \
   tests/test_render_nri_s1_secure_import.py \
   tests/test_render_nri_s1_no_hostpath_smoke.py \
   tests/test_serve_exact_artifact.py \

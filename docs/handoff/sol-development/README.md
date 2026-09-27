@@ -5,14 +5,14 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.216/schema061은 새 Rancher kubeconfig로 exact target 두 round, subject와 import/smoke 권한12/12, 객체 부재,
-workstation1/helper/disk/artifact를 actual read-only 재확인했다. H200은 이 CPU 기능 gate에 필요하지 않다. 새 private
-credential/certificate/bearer와 plan4객체는 로컬 verify했지만 Secret payload의 API dry-run부터 별도 명시 승인이 필요해
-실행 전 중단했고 임시 material은 전부 삭제했다. cluster/node/GPU/DB 변경0이다. broad Pod GET에서 unrelated Rancher
-machine credential이 transcript에 노출돼 값은 보존하지 않았고 회전이 필요하다. v0.215의 집중32/32·관련673/673,
-전체5,032건 수집과 최신 전체 v0.200의4,867/4,867은 그대로다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과
-`git log -1`을 우선한다. 다음은 credential 회전과 exact Secret delivery+node-containerd 범위 명시 승인→fresh import→
-v0.214 verifier→v0.215 smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement다.
+v0.217/schema061은 actual import의 ephemeral RSA2048 IP-SAN CA/private key/random bearer를 새0700/0600 O_EXCL/fsync
+path에 생성하고 restart 때 certificate/key/token/receipt 전체를 strict verify하는 도구를 구현했다. 기존·부분·symlink
+path와 competing writer, 변조·만료·다른 endpoint를 닫고 stdout에는 secret 원문/hash를 내보내지 않는다. 실제 local
+generate/verify/삭제를 완료했고 집중21/21·관련694/694, 전체5,053건 수집이다. 최신 전체는 v0.200의4,867/4,867이다.
+cluster/node/GPU/DB 변경0이며 H200은 이 gate에 필요하지 않다. v0.216에서 current target/권한12/12/helper/disk/artifact는
+actual read-only 확인됐지만 unrelated Rancher machine credential 회전과 Secret API delivery+node-containerd 명시 승인이
+남았다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 회전+승인→fresh
+import→v0.214 verifier→v0.215 smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→기존 중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
