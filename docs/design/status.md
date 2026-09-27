@@ -1,3 +1,22 @@
+# v0.224 현재 상태 — current HEAD 전체 로컬 회귀
+
+2026-09-28 KST. 기준 commit `c2c1a90`, DB schema061.
+[설계](local-full-regression-v0224.md)와
+[증거 JSON](../evidence/local-full-regression-v0224-2026-09-28.json)을 추가했다.
+
+v0.223 verifier 수정과 새 metadata 대조 시험을 포함한 현재 256개 테스트 파일·5,070건을 비중복 네 shard
+1,268/1,267/1,267/1,268로 실행해 **5,070/5,070 통과**했다. 실패·오류·건너뜀0, 각 shard 경고2이며
+새 `/tmp` PostgreSQL만 사용하고 종료 후 process/directory 잔존0을 확인했다.
+
+보존35DB·actual cluster/host/managed DB/GPU/production accounting 접촉0이며 실제 P1/P2/P3 live 또는 RC 수용이
+아니다. H200은 이 gate에 필요하지 않다. 다음은 credential 회전+exact Secret delivery/containerd import 승인→actual
+import/verify/smoke/cleanup→새 LWS/source/socket lease→기존 중앙 settlement와 현재 GPU P1-V2다. 이후 실제 pilot
+host/managed DB P2/P3와 원격 CI를 완료한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.223 현재 상태 — 최신 wheel offline 설치·정산·복구 재수용
 
 2026-09-28 KST. 기준 commit `4477771`, DB schema061.

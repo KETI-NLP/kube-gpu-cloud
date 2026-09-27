@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.223의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.224의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -50,6 +50,9 @@ v0.223은 최신 wheel의 current console entry point24개를 fresh offline venv
 API·CLI·worker·중앙 정산·actual local dump/restore·합성 disposition 재시작을 다시 수용했다. 제한 sandbox의 최초
 `pg_ctl` 실패는 제품 판정에서 제외하고 socket 허용 환경의 새 fixture 결과와 분리했다. 실제 cluster/host/managed DB/
 GPU·production accounting 변경은0이고 exact 임시 parent는 삭제했다.
+v0.224는 v0.223 변경 뒤 current HEAD 전체5,070건을 네 새 `/tmp` PostgreSQL shard에서 모두 통과하고 종료 뒤
+fixture process/directory 잔존0을 확인했다. 보존35DB·cluster·host·GPU·managed DB·production accounting 접촉이나
+실제 수용 증거는 아니다.
 
 ## 1. 개발 호스트와 실행 클러스터
 

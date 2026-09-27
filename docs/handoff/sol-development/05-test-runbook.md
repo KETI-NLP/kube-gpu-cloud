@@ -17,6 +17,11 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.224 current HEAD 전체 회귀는 256개 테스트 파일·5,070건을 비중복 네 shard로 실제 실행해
+**5,070/5,070 통과**했다. 각 shard는 독립된 새 `/tmp` PostgreSQL fixture를 사용했고 실패·오류·건너뜀0,
+각 경고2다. 이 최신 수치를 과거 v0.219의5,069건이나 v0.223의 collect-only와 구분한다. local 전체 통과도
+실제 cluster/managed DB/GPU 또는 원격 CI 성공은 아니다.
+
 v0.223부터 current 제품 console entry point 계약은 24개다. `gpu-platform-nri-s1-socket-lease`를 포함하며
 `tests/test_release_install_smoke.py`가 package7개 `pyproject.toml`의 실제 scripts와 verifier exact 목록을 대조한다.
 과거 v0.190~v0.199 기록의 CLI23은 당시 실행 결과로 보존하되 최신 install gate에 재사용하지 않는다. current wheel은

@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.224: [current HEAD 전체 로컬 회귀](../../design/local-full-regression-v0224.md)는 v0.223 변경을
+포함한 256개 테스트 파일·5,070건을 네 비중복 shard로 실행해 **5,070/5,070 통과**, 실패·오류·건너뜀0을
+확인했다. 각 process는 새 `/tmp` PostgreSQL만 사용했고 종료 후 잔존0이다. actual cluster/host/GPU/managed DB·
+production accounting 변경0이며 P1/P2/P3 live 수용은 아니다. 다음 필수 조건은 v0.220 actual import 승인 chain이며
+H200은 이 gate나 일반 GPU pilot의 선행 조건이 아니다.
+
 2026-09-28 v0.223: [current offline release journey](../../design/current-offline-release-journey-v0223.md)는
 v0.205 socket-lease CLI가 release verifier의 과거23개 계약에서 빠진 회귀를 실제 fresh install로 발견하고 package
 metadata 대조+현재24개 계약으로 수정했다. dependency31+제품7/module7/CLI24, 새 `/tmp` DB의 API·CLI·worker6회,

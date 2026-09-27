@@ -5,10 +5,12 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.223/schema061은 v0.205 socket-lease CLI가 release verifier의 과거23개 계약에서 누락된 회귀를 고치고 package
+v0.224/schema061은 v0.223 변경을 포함한 현재 전체 **5,070/5,070 통과**, 실패·오류·건너뜀0을 확인했다. 새 `/tmp`
+PostgreSQL만 사용했고 실제 cluster/host/managed DB/GPU·회계 접촉은0이다. v0.223은 v0.205 socket-lease CLI가
+release verifier의 과거23개 계약에서 누락된 회귀를 고치고 package
 metadata와 직접 대조한다. dependency31+제품7의 fresh offline 설치, module7·CLI24/24, API·CLI·worker·기존 중앙
 정산과 actual local dump/restore·합성 disposition을 재수용했으며 관련153/153이 통과했다. 현재 전체5,070건은
-수집만 했고 최신 전체 실행은 v0.219의5,069/5,069다. v0.222는 현재 tree의 정적·생성물·offline lock을 통과하고
+v0.224에서 모두 실행했다. v0.222는 현재 tree의 정적·생성물·offline lock을 통과하고
 제품 wheel7개/archive7/7/payload505/505를
 source와 바이트 단위로 대조했다. Git remote가 없어 원격 CI는 실행하지 않았고 live 수용 증거도 아니다. v0.221은
 보존 Go1.25.0/toolchain cache만으로 checkpoint32/32와 NRI wire를 완전 offline 재수용하고 fresh cache 재빌드 byte
