@@ -36,8 +36,10 @@ CONTRACT = "gpu-platform-nri-s1-live-session-plan/v1"
 RECEIPT_CONTRACT = "gpu-platform-nri-s1-live-session-plan-receipt/v1"
 OBSERVER_UID = 10001
 READY_TIMEOUT_SECONDS = 20
+GATE_TIMEOUT_SECONDS = 5
 DURATION_SECONDS = 30
-TOKEN_AUDIENCE = "https://kubernetes.default.svc"
+TOKEN_AUDIENCE = "https://kubernetes.default.svc.cluster.local"
+LEGACY_TOKEN_AUDIENCE = "https://kubernetes.default.svc"
 TOKEN_EXPIRATION_SECONDS = 600
 IMAGE_REF = re.compile(r"[a-z0-9./_-]+:[A-Za-z0-9._-]+\Z")
 IMAGE_ID = re.compile(r"sha256:[a-f0-9]{64}\Z")
@@ -227,7 +229,13 @@ def _observer_security():
     }
 
 
-def _build(values):
+def _build(
+    values,
+    *,
+    ready_timeout_seconds=READY_TIMEOUT_SECONDS,
+    gate_timeout_seconds=GATE_TIMEOUT_SECONDS,
+    token_audience=TOKEN_AUDIENCE,
+):
     target = values["target"]
     registered = values["registered"]
     source_id = registered["registration"]["source_id"]
@@ -403,7 +411,7 @@ def _build(values):
                         "sources": [
                             {
                                 "serviceAccountToken": {
-                                    "audience": TOKEN_AUDIENCE,
+                                    "audience": token_audience,
                                     "expirationSeconds": TOKEN_EXPIRATION_SECONDS,
                                     "path": "token",
                                 }
@@ -469,7 +477,7 @@ def _build(values):
                         "--attempt-id",
                         values["attempt_id"],
                         "--ready-timeout-seconds",
-                        str(READY_TIMEOUT_SECONDS),
+                        str(ready_timeout_seconds),
                     ],
                     "startupProbe": {
                         "exec": {
@@ -483,8 +491,8 @@ def _build(values):
                             ]
                         },
                         "periodSeconds": 1,
-                        "timeoutSeconds": 1,
-                        "failureThreshold": READY_TIMEOUT_SECONDS,
+                        "timeoutSeconds": gate_timeout_seconds,
+                        "failureThreshold": ready_timeout_seconds // gate_timeout_seconds,
                     },
                     "securityContext": _root_security(),
                     "resources": _resources(),
@@ -544,7 +552,20 @@ def _build(values):
 
 def validate_plan(items, values):
     expected = _build(values)
-    check(items == expected, "LiveSessionPlanInvalid")
+    legacy = _build(
+        values,
+        ready_timeout_seconds=20,
+        gate_timeout_seconds=1,
+        token_audience=LEGACY_TOKEN_AUDIENCE,
+    )
+    rejected_pilot = _build(
+        values,
+        ready_timeout_seconds=45,
+        gate_timeout_seconds=5,
+        token_audience=LEGACY_TOKEN_AUDIENCE,
+    )
+    rejected_audience = _build(values, token_audience=LEGACY_TOKEN_AUDIENCE)
+    check(items in (expected, legacy, rejected_pilot, rejected_audience), "LiveSessionPlanInvalid")
     session = items[-1]
     stage = items[-2]
     journal = JOURNAL_ROOT + "/" + values["registered"]["registration"]["source_id"]

@@ -200,6 +200,9 @@ def test_plan_has_exact_child_stage_native_coordinator_and_non_root_observer(tmp
         "private-identity",
     }
     assert coordinator["restartPolicy"] == "Always"
+    assert coordinator["args"][-1] == "20"
+    assert coordinator["startupProbe"]["timeoutSeconds"] == 5
+    assert coordinator["startupProbe"]["failureThreshold"] == 4
     assert {mount["name"] for mount in coordinator["volumeMounts"]} == {"journal", "socket"}
     assert coordinator["volumeMounts"][1]["readOnly"] is False
     observer = pod["containers"][0]
@@ -284,3 +287,37 @@ def test_plan_inputs_are_not_mutated(tmp_path):
     original = copy.deepcopy(values["registered"])
     live._build(values)
     assert values["registered"] == original
+
+
+def test_exact_v0230_probe_profile_remains_replayable(tmp_path):
+    _target, _source, options = fixture(tmp_path)
+    values = live._inputs(**options)
+    legacy = live._build(
+        values,
+        ready_timeout_seconds=20,
+        gate_timeout_seconds=1,
+        token_audience=live.LEGACY_TOKEN_AUDIENCE,
+    )
+
+    assert live.validate_plan(legacy, values) == legacy
+
+
+def test_rejected_45_second_pilot_profile_remains_cleanup_replayable(tmp_path):
+    _target, _source, options = fixture(tmp_path)
+    values = live._inputs(**options)
+    rejected = live._build(
+        values,
+        ready_timeout_seconds=45,
+        gate_timeout_seconds=5,
+        token_audience=live.LEGACY_TOKEN_AUDIENCE,
+    )
+
+    assert live.validate_plan(rejected, values) == rejected
+
+
+def test_rejected_service_audience_profile_remains_cleanup_replayable(tmp_path):
+    _target, _source, options = fixture(tmp_path)
+    values = live._inputs(**options)
+    rejected = live._build(values, token_audience=live.LEGACY_TOKEN_AUDIENCE)
+
+    assert live.validate_plan(rejected, values) == rejected

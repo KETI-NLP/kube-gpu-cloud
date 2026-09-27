@@ -2,6 +2,11 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.231: **[actual NRI session 실패 격리와 socket 복구 경계](nri-s1-actual-session-recovery-v0231.md)를
+구현·실측했다.** actual source stage와 bounded lease 실패 경로를 실행해 sidecar 조기 종료가 같은 inode socket을
+lease 권한으로 남기는 결함을 발견했다. API 객체는 UID 정리됐지만 socket 복구는 명시 승인 전 미완료이며 새 session은
+차단한다. SIGTERM durable restore와 coordinator final receipt 전 cleanup 금지를 로컬 구현했다.
+
 v0.230: **[exact 7객체 NRI session 내구 수명주기](nri-s1-live-session-lifecycle-v0230.md)를 구현·검증했다.**
 create/reconcile/stage·session terminal/known-UID cleanup을 불변 head-CAS 원장으로 묶고 Unknown 재전송, 권한·target drift,
 교체 UID를 fail-closed로 막았다. actual host source/socket 실행은 다음 gate다.

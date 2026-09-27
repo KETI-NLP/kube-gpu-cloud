@@ -30,6 +30,9 @@ from gpu_platform_agent.nri_s1_pilot_transport import (  # noqa: E402
     PilotKubernetesHTTPS,
     PilotTLSConfig,
 )
+from gpu_platform_agent.nri_s1_socket_lease_session import (  # noqa: E402
+    RECEIPT_CONTRACT as SOCKET_SESSION_RECEIPT_CONTRACT,
+)
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 from gpu_platform_evidence.observation import check  # noqa: E402
 
@@ -46,6 +49,7 @@ from scripts.render_nri_s1_live_session import (
 
 CONTRACT = "gpu-platform-nri-s1-live-session-lifecycle/v1"
 RECEIPT_CONTRACT = "gpu-platform-nri-s1-live-session-lifecycle-receipt/v1"
+QUARANTINE_RECEIPT_CONTRACT = "gpu-platform-nri-s1-live-session-lifecycle-quarantine-receipt/v1"
 STEP_CONTRACT = "gpu-platform-nri-s1-live-session-lifecycle-step/v1"
 ZERO = "0" * 64
 KINDS = (
@@ -187,8 +191,38 @@ def _subset(expected, actual):
     return expected == actual
 
 
+def _normalise_volume_mount_defaults(expected, actual):
+    if type(expected) is dict and type(actual) is dict:
+        expected_mounts = expected.get("volumeMounts")
+        actual_mounts = actual.get("volumeMounts")
+        if type(expected_mounts) is list and type(actual_mounts) is list:
+            actual_by_name = {row.get("name"): row for row in actual_mounts if type(row) is dict}
+            for mount in expected_mounts:
+                if (
+                    type(mount) is dict
+                    and mount.get("readOnly") is False
+                    and type(actual_by_name.get(mount.get("name"))) is dict
+                    and "readOnly" not in actual_by_name[mount["name"]]
+                ):
+                    actual_by_name[mount["name"]]["readOnly"] = False
+        for key in expected.keys() & actual.keys():
+            _normalise_volume_mount_defaults(expected[key], actual[key])
+    elif type(expected) is list and type(actual) is list:
+        for left, right in zip(expected, actual, strict=False):
+            _normalise_volume_mount_defaults(left, right)
+
+
 def _safe_response(item, response, *, allow_deleting=False):
     check(type(response) is dict, "LiveSessionLifecycleObjectInvalid")
+    response = copy.deepcopy(response)
+    if (
+        item["kind"] == "NetworkPolicy"
+        and item.get("spec", {}).get("ingress") == []
+        and type(response.get("spec")) is dict
+        and "ingress" not in response["spec"]
+    ):
+        response["spec"]["ingress"] = []
+    _normalise_volume_mount_defaults(item, response)
     metadata = response.get("metadata")
     deletion = metadata.get("deletionTimestamp") if type(metadata) is dict else None
     check(
@@ -228,6 +262,9 @@ def _new_state():
         "response": None,
         "current": None,
         "terminal": None,
+        "quarantine_intent": None,
+        "quarantine_reply": None,
+        "quarantine_absence": None,
         "delete_intent": False,
         "delete_reply": None,
         "absence": None,
@@ -448,6 +485,62 @@ class LiveSessionLifecycleJournal:
                     "LiveSessionLifecycleJournalCorrupt",
                 )
                 state["terminal"] = event["evidence"]
+            elif phase == "UnknownCreateQuarantineIntent":
+                check(
+                    set(event)
+                    == common
+                    | {
+                        "uid",
+                        "target_snapshot_digest",
+                        "delete_options_digest",
+                        "containment_only",
+                    }
+                    and state["create_intent"]
+                    and state["response"] is None
+                    and state["current"] is None
+                    and state["quarantine_intent"] is None
+                    and sum(
+                        value["create_intent"] and value["response"] is None for value in states
+                    )
+                    == 1
+                    and _is_digest(event["target_snapshot_digest"])
+                    and event["delete_options_digest"] == digest(_delete_options(event["uid"]))
+                    and event["containment_only"] is True,
+                    "LiveSessionLifecycleJournalCorrupt",
+                )
+                _uuid(event["uid"], "LiveSessionLifecycleJournalCorrupt")
+                state["quarantine_intent"] = {
+                    "uid": event["uid"],
+                    "target_snapshot_digest": event["target_snapshot_digest"],
+                }
+            elif phase == "UnknownCreateQuarantineReply":
+                check(
+                    set(event) == common | {"uid", "status", "reply_kind"}
+                    and state["quarantine_intent"] is not None
+                    and state["quarantine_reply"] is None
+                    and event["uid"] == state["quarantine_intent"]["uid"]
+                    and event["status"] in {200, 202}
+                    and event["reply_kind"] in {"Status", "Object"},
+                    "LiveSessionLifecycleJournalCorrupt",
+                )
+                state["quarantine_reply"] = {
+                    "status": event["status"],
+                    "reply_kind": event["reply_kind"],
+                }
+            elif phase == "UnknownCreateQuarantineAbsence":
+                check(
+                    set(event) == common | {"uid", "target_snapshot_digest", "containment_only"}
+                    and state["quarantine_intent"] is not None
+                    and state["quarantine_absence"] is None
+                    and event["uid"] == state["quarantine_intent"]["uid"]
+                    and _is_digest(event["target_snapshot_digest"])
+                    and event["containment_only"] is True,
+                    "LiveSessionLifecycleJournalCorrupt",
+                )
+                state["quarantine_absence"] = {
+                    "uid": event["uid"],
+                    "target_snapshot_digest": event["target_snapshot_digest"],
+                }
             elif phase == "DeleteIntent":
                 remaining = [
                     position
@@ -457,7 +550,9 @@ class LiveSessionLifecycleJournal:
                 check(
                     set(event) == common | {"uid", "delete_options_digest"}
                     and all(
-                        not value["create_intent"] or value["current"] is not None
+                        not value["create_intent"]
+                        or value["current"] is not None
+                        or value["quarantine_absence"] is not None
                         for value in states
                     )
                     and remaining
@@ -641,6 +736,107 @@ class LiveSessionLifecycleJournal:
 
         return self._transaction(write)
 
+    def begin_unknown_quarantine(
+        self, index, uid, target_snapshot_digest, *, expected_event_head=None
+    ):
+        check(not self.read_only, "LiveSessionLifecycleReadOnly")
+        _uuid(uid, "LiveSessionLifecycleQuarantineInvalid")
+        check(_is_digest(target_snapshot_digest), "LiveSessionLifecycleQuarantineInvalid")
+
+        def write():
+            states, head = self._validate()
+            if expected_event_head is not None:
+                check(head == expected_event_head, "LiveSessionLifecycleHeadChanged")
+            state = states[index]
+            check(
+                state["create_intent"]
+                and state["response"] is None
+                and state["current"] is None
+                and sum(value["create_intent"] and value["response"] is None for value in states)
+                == 1,
+                "LiveSessionLifecycleQuarantineStateInvalid",
+            )
+            if state["quarantine_intent"] is not None:
+                check(
+                    state["quarantine_intent"]["uid"] == uid,
+                    "LiveSessionLifecycleQuarantineUIDChanged",
+                )
+                return "RetrySameUIDAllowed"
+            self._append(
+                {
+                    "phase": "UnknownCreateQuarantineIntent",
+                    "index": index,
+                    "request_identity_sha256": self.descriptors[index]["request_identity_sha256"],
+                    "uid": uid,
+                    "target_snapshot_digest": target_snapshot_digest,
+                    "delete_options_digest": digest(_delete_options(uid)),
+                    "containment_only": True,
+                },
+                head,
+            )
+            return "IntentDurable"
+
+        return self._transaction(write)
+
+    def record_unknown_quarantine_reply(self, index, uid, status, reply_kind):
+        check(not self.read_only, "LiveSessionLifecycleReadOnly")
+
+        def write():
+            states, head = self._validate()
+            state = states[index]
+            check(
+                state["quarantine_intent"] is not None and state["quarantine_intent"]["uid"] == uid,
+                "LiveSessionLifecycleQuarantineIntentRequired",
+            )
+            value = {"status": status, "reply_kind": reply_kind}
+            if state["quarantine_reply"] is not None:
+                check(
+                    state["quarantine_reply"] == value,
+                    "LiveSessionLifecycleQuarantineReplyConflict",
+                )
+                return "AlreadyRecorded"
+            self._append(
+                {
+                    "phase": "UnknownCreateQuarantineReply",
+                    "index": index,
+                    "request_identity_sha256": self.descriptors[index]["request_identity_sha256"],
+                    "uid": uid,
+                    **value,
+                },
+                head,
+            )
+            return "ReplyDurable"
+
+        return self._transaction(write)
+
+    def record_unknown_quarantine_absence(self, index, uid, target_snapshot_digest):
+        check(not self.read_only, "LiveSessionLifecycleReadOnly")
+        check(_is_digest(target_snapshot_digest), "LiveSessionLifecycleQuarantineInvalid")
+
+        def write():
+            states, head = self._validate()
+            state = states[index]
+            check(
+                state["quarantine_intent"] is not None and state["quarantine_intent"]["uid"] == uid,
+                "LiveSessionLifecycleQuarantineIntentRequired",
+            )
+            if state["quarantine_absence"] is not None:
+                return "AlreadyRecorded"
+            self._append(
+                {
+                    "phase": "UnknownCreateQuarantineAbsence",
+                    "index": index,
+                    "request_identity_sha256": self.descriptors[index]["request_identity_sha256"],
+                    "uid": uid,
+                    "target_snapshot_digest": target_snapshot_digest,
+                    "containment_only": True,
+                },
+                head,
+            )
+            return "AbsenceDurable"
+
+        return self._transaction(write)
+
     def begin_delete(self, index, *, expected_event_head=None):
         check(not self.read_only, "LiveSessionLifecycleReadOnly")
 
@@ -650,7 +846,10 @@ class LiveSessionLifecycleJournal:
                 check(head == expected_event_head, "LiveSessionLifecycleHeadChanged")
             check(
                 all(
-                    not value["create_intent"] or value["response"] is not None for value in states
+                    not value["create_intent"]
+                    or value["response"] is not None
+                    or value["quarantine_absence"] is not None
+                    for value in states
                 ),
                 "LiveSessionLifecycleUnknownCreateOutcome",
             )
@@ -747,13 +946,25 @@ class LiveSessionLifecycleJournal:
     def cleanup_plan(self):
         states, _head = self._validate()
         check(
-            all(not value["create_intent"] or value["response"] is not None for value in states),
+            all(
+                not value["create_intent"]
+                or value["response"] is not None
+                or value["quarantine_absence"] is not None
+                for value in states
+            ),
             "LiveSessionLifecycleUnknownCreateOutcome",
         )
         check(
             all(not value["response"] or value["current"] is not None for value in states),
             "LiveSessionLifecycleCreateCurrentUnconfirmed",
         )
+        session = states[SESSION_INDEX]
+        if session["current"] is not None and session["absence"] is None:
+            check(
+                session["terminal"] is not None
+                and session["terminal"].get("coordinator_restore_reported") is True,
+                "LiveSessionLifecycleSessionRestoreReportRequired",
+            )
         return [
             {
                 **self.descriptors[index],
@@ -780,6 +991,15 @@ class LiveSessionLifecycleJournal:
         unknown_create = any(
             state["create_intent"] and state["response"] is None for state in states
         )
+        quarantined_unknown = [
+            {
+                **self.descriptors[index],
+                "uid": state["quarantine_intent"]["uid"],
+                "absent": state["quarantine_absence"] is not None,
+            }
+            for index, state in enumerate(states)
+            if state["quarantine_intent"] is not None
+        ]
         unconfirmed = any(
             state["response"] is not None and state["current"] is None for state in states
         )
@@ -808,6 +1028,9 @@ class LiveSessionLifecycleJournal:
             "session_terminal": session,
             "session_api_terminal_success": session is not None and session["accepted"] is True,
             "unknown_create_outcome": unknown_create,
+            "unknown_create_quarantined": bool(quarantined_unknown)
+            and all(row["absent"] for row in quarantined_unknown),
+            "quarantined_unknown": quarantined_unknown,
             "unconfirmed_create_current": unconfirmed,
             "unknown_delete_outcome": unknown_delete,
             "api_objects_cleanup_complete": api_cleanup,
@@ -829,6 +1052,56 @@ class LiveSessionLifecycleJournal:
             "LiveSessionLifecycleCleanupIncomplete",
         )
         receipt = {"contract": RECEIPT_CONTRACT, "header": self.header, "snapshot": snapshot}
+        path = Path(path)
+        check(
+            path.is_absolute() and path.parent == self.directory,
+            "LiveSessionLifecycleReceiptPathInvalid",
+        )
+        raw = canonical(receipt) + b"\n"
+        descriptor = os.open(
+            path,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+            0o600,
+        )
+        try:
+            offset = 0
+            while offset < len(raw):
+                written = os.write(descriptor, raw[offset:])
+                check(written > 0, "LiveSessionLifecycleReceiptWriteFailed")
+                offset += written
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+        parent = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        try:
+            os.fsync(parent)
+        finally:
+            os.close(parent)
+        return receipt, digest(receipt)
+
+    def write_quarantine_receipt(self, path):
+        snapshot = self.snapshot()
+        check(
+            snapshot["unknown_create_outcome"] is True
+            and snapshot["unknown_create_quarantined"] is True
+            and len(snapshot["quarantined_unknown"]) == 1
+            and all(row["absent"] for row in snapshot["created"])
+            and snapshot["unconfirmed_create_current"] is False
+            and snapshot["unknown_delete_outcome"] is False,
+            "LiveSessionLifecycleQuarantineIncomplete",
+        )
+        receipt = {
+            "contract": QUARANTINE_RECEIPT_CONTRACT,
+            "header": self.header,
+            "snapshot": snapshot,
+            "lifecycle_accepted": False,
+            "containment_complete": True,
+            "unknown_create_adopted": False,
+            "host_source_cleanup_verified": False,
+            "socket_restore_verified": False,
+            "physical_or_gpu_release_verified": False,
+            "accounting_or_credit_authority": False,
+        }
         path = Path(path)
         check(
             path.is_absolute() and path.parent == self.directory,
@@ -1138,6 +1411,155 @@ def reconcile_create_response(api, journal, *, expected_subject, expected_event_
     return {"index": index, "uid": uid, "current_get_reconciled": True}
 
 
+def quarantine_unknown_create(
+    api,
+    journal,
+    *,
+    expected_subject,
+    expected_uid,
+    expected_event_head=None,
+):
+    """Contain one exact unknown create without adopting it as a successful create."""
+    check(
+        expected_subject == journal.header["expected_subject"],
+        "LiveSessionLifecycleSubjectChanged",
+    )
+    _uuid(expected_uid, "LiveSessionLifecycleQuarantineUIDInvalid")
+    _current_plan(journal)
+    states, _head = journal._validate()
+    unknown = [
+        index
+        for index, state in enumerate(states)
+        if state["create_intent"] and state["response"] is None
+    ]
+    check(len(unknown) == 1, "LiveSessionLifecycleQuarantineStateInvalid")
+    index = unknown[0]
+    state = states[index]
+    item = journal.plan[index]
+    if state["quarantine_intent"] is not None:
+        check(
+            state["quarantine_intent"]["uid"] == expected_uid,
+            "LiveSessionLifecycleQuarantineUIDChanged",
+        )
+    before, before_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    _authority(api, expected_subject, verb="get", item=item)
+    _authority(api, expected_subject, verb="delete", item=item)
+    if index == STAGE_INDEX:
+        _authority(
+            api,
+            expected_subject,
+            verb="list",
+            resource=("", "pods"),
+            namespace=journal.target["system_namespace"],
+        )
+    if index == SESSION_INDEX:
+        _authority(
+            api,
+            expected_subject,
+            verb="get",
+            resource=("", "pods"),
+            namespace=journal.target["system_namespace"],
+            subresource="log",
+        )
+    current_unknown = None
+    for position, planned in enumerate(journal.plan):
+        current = _get_optional(api, planned)
+        if position == index:
+            current_unknown = current
+        elif states[position]["current"] is not None and states[position]["absence"] is None:
+            safe = _safe_response(
+                planned,
+                current,
+                allow_deleting=states[position]["delete_intent"],
+            )
+            check(
+                safe["uid"] == states[position]["current"]["uid"],
+                "LiveSessionLifecycleUIDChanged",
+            )
+        else:
+            check(current is None, "LiveSessionLifecycleNameConflict")
+    if current_unknown is None:
+        check(
+            state["quarantine_intent"] is not None,
+            "LiveSessionLifecycleQuarantineCurrentRequired",
+        )
+        children_absent = index != STAGE_INDEX or _children_absent(api, journal)
+        if children_absent and state["quarantine_absence"] is None:
+            check(
+                journal.record_unknown_quarantine_absence(index, expected_uid, before_digest)
+                == "AbsenceDurable",
+                "LiveSessionLifecycleQuarantineAbsenceNotNew",
+            )
+        after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+        check(
+            before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged"
+        )
+        return {
+            "index": index,
+            "uid": expected_uid,
+            "api_object_absent": True,
+            "children_absent": children_absent,
+            "delete_request_issued": False,
+            "unknown_create_adopted": False,
+            "containment_complete": children_absent,
+        }
+    safe = _safe_response(
+        item, current_unknown, allow_deleting=state["quarantine_intent"] is not None
+    )
+    check(safe["uid"] == expected_uid, "LiveSessionLifecycleQuarantineUIDChanged")
+    if index == SESSION_INDEX:
+        check(
+            _coordinator_final(api, journal, current_unknown) is not None,
+            "LiveSessionLifecycleSessionRestoreReportRequired",
+        )
+    begin = journal.begin_unknown_quarantine(
+        index,
+        expected_uid,
+        before_digest,
+        expected_event_head=expected_event_head,
+    )
+    check(
+        begin in {"IntentDurable", "RetrySameUIDAllowed"},
+        "LiveSessionLifecycleQuarantineIntentInvalid",
+    )
+    status, body = api.delete_with_status(_path(item), _delete_options(expected_uid))
+    reply_kind = _delete_reply_kind(item, expected_uid, body)
+    check(
+        journal.record_unknown_quarantine_reply(index, expected_uid, status, reply_kind)
+        in {"ReplyDurable", "AlreadyRecorded"},
+        "LiveSessionLifecycleQuarantineReplyNotDurable",
+    )
+    observed = _get_optional(api, item)
+    after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    check(before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged")
+    children_absent = index != STAGE_INDEX or _children_absent(api, journal)
+    absent = observed is None and children_absent
+    if absent:
+        check(
+            journal.record_unknown_quarantine_absence(index, expected_uid, after_digest)
+            == "AbsenceDurable",
+            "LiveSessionLifecycleQuarantineAbsenceNotNew",
+        )
+    elif observed is not None:
+        check(
+            _safe_response(item, observed, allow_deleting=True)["uid"] == expected_uid,
+            "LiveSessionLifecycleQuarantineUIDChanged",
+        )
+    return {
+        "index": index,
+        "uid": expected_uid,
+        "api_object_absent": observed is None,
+        "children_absent": children_absent,
+        "delete_request_issued": True,
+        "delete_reissued": begin == "RetrySameUIDAllowed",
+        "unknown_create_adopted": False,
+        "containment_complete": absent,
+        "host_source_cleanup_verified": False,
+        "socket_restore_verified": False,
+        "physical_or_gpu_release_verified": False,
+    }
+
+
 def _canonical_image_names(image_ref):
     repository = image_ref.rsplit(":", 1)[0]
     first = repository.split("/", 1)[0]
@@ -1301,6 +1723,96 @@ def observe_stage(api, journal, *, expected_subject, expected_event_head=None):
     return {"terminal_observed": True, "stage_accepted": accepted, "evidence": evidence}
 
 
+def _coordinator_final(api, journal, pod):
+    init_statuses = pod.get("status", {}).get("initContainerStatuses", [])
+    coordinators = [row for row in init_statuses if row.get("name") == "socket-coordinator"]
+    check(len(coordinators) <= 1, "LiveSessionLifecycleSessionPodInvalid")
+    if not coordinators:
+        return None
+    coordinator = coordinators[0]
+    terminated = coordinator.get("state", {}).get("terminated", {})
+    if not terminated:
+        return None
+    logs = api.logs_scoped(
+        journal.target["system_namespace"],
+        journal.plan[SESSION_INDEX]["metadata"]["name"],
+        "socket-coordinator",
+    )
+    check(
+        type(logs) is str and len(logs.encode()) <= 65536,
+        "LiveSessionLifecycleCoordinatorLogInvalid",
+    )
+    lines = [line for line in logs.splitlines() if line]
+    try:
+        result = json.loads(lines[0]) if len(lines) == 1 else None
+    except json.JSONDecodeError:
+        result = None
+    fields = {
+        "contract",
+        "attempt_id",
+        "source_id",
+        "registration_digest",
+        "node_uid",
+        "boot_id",
+        "plan_sha256",
+        "decision_sha256",
+        "decision",
+        "ready_receipt_sha256",
+        "lease_event_head",
+        "socket_restored",
+        "runtime_synchronized",
+        "accepted",
+        "runtime_authority",
+        "allocation_or_fence_authority",
+        "gpu_released",
+        "accounting_touched",
+        "receipt_sha256",
+    }
+    body = (
+        {key: value for key, value in result.items() if key != "receipt_sha256"}
+        if type(result) is dict
+        else None
+    )
+    valid = (
+        type(result) is dict
+        and set(result) == fields
+        and result.get("contract") == SOCKET_SESSION_RECEIPT_CONTRACT
+        and result.get("attempt_id") == journal.header["attempt_id"]
+        and result.get("source_id") == journal.header["source_id"]
+        and result.get("registration_digest") == journal.header["registration_digest"]
+        and result.get("node_uid") == journal.target["node_uid"]
+        and result.get("boot_id") == journal.target["boot_id"]
+        and _is_digest(result.get("plan_sha256"))
+        and _is_digest(result.get("decision_sha256"))
+        and _is_digest(result.get("lease_event_head"))
+        and result.get("decision")
+        in {"ReadyObserved", "TimedOut", "ApplyOutcomeUnknown", "ReadyInvalid"}
+        and result.get("socket_restored") is True
+        and type(result.get("accepted")) is bool
+        and type(result.get("runtime_synchronized")) is bool
+        and result.get("runtime_synchronized") is result.get("accepted")
+        and (
+            (result.get("accepted") is True and _is_digest(result.get("ready_receipt_sha256")))
+            or (result.get("accepted") is False and result.get("ready_receipt_sha256") is None)
+        )
+        and result.get("runtime_authority") is False
+        and result.get("allocation_or_fence_authority") is False
+        and result.get("gpu_released") is False
+        and result.get("accounting_touched") is False
+        and _is_digest(result.get("receipt_sha256"))
+        and digest(body) == result.get("receipt_sha256")
+        and coordinator.get("image") in _canonical_image_names(journal.header["image_ref"])
+        and coordinator.get("imageID") == journal.header["image_id"]
+        and type(coordinator.get("restartCount")) is int
+        and coordinator.get("restartCount") >= 0
+        and terminated.get("exitCode") == 0
+        and terminated.get("reason") == "Completed"
+    )
+    if not valid:
+        return None
+    return {"result": result, "status": coordinator, "terminated": terminated, "logs": logs}
+
+
 def observe_session(api, journal, *, expected_subject, expected_event_head=None):
     check(
         expected_subject == journal.header["expected_subject"],
@@ -1338,6 +1850,23 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
             "event_head": expected_event_head,
             "cluster_mutation_performed": False,
         }
+    coordinator_final = _coordinator_final(api, journal, pod)
+    if coordinator_final is None:
+        after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+        check(
+            before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged"
+        )
+        return {
+            "terminal_observed": False,
+            "pod_phase": phase,
+            "coordinator_final_observed": False,
+            "event_head": expected_event_head,
+            "cluster_mutation_performed": False,
+        }
+    coordinator_result = coordinator_final["result"]
+    coordinator = coordinator_final["status"]
+    coordinator_terminated = coordinator_final["terminated"]
+    coordinator_logs = coordinator_final["logs"]
     statuses = pod.get("status", {}).get("containerStatuses", [])
     check(
         len(statuses) == 1 and statuses[0].get("name") == "observer",
@@ -1399,6 +1928,11 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         and terminated.get("exitCode") == 0
         and terminated.get("reason") == "Completed"
         and report_valid
+        and coordinator_result["accepted"] is True
+        and coordinator_result["decision"] == "ReadyObserved"
+        and coordinator_result["runtime_synchronized"] is True
+        and coordinator_result["ready_receipt_sha256"]
+        == (result.get("ready_receipt_sha256") if type(result) is dict else None)
     )
     evidence = {
         "accepted": success,
@@ -1419,6 +1953,13 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         "ready_receipt_sha256": (
             result.get("ready_receipt_sha256") if type(result) is dict else None
         ),
+        "coordinator_decision": coordinator_result["decision"],
+        "coordinator_accepted": coordinator_result["accepted"],
+        "coordinator_restart_count": coordinator.get("restartCount"),
+        "coordinator_finished_at": coordinator_terminated.get("finishedAt"),
+        "coordinator_log_sha256": hashlib.sha256(coordinator_logs.encode()).hexdigest(),
+        "coordinator_receipt_sha256": coordinator_result["receipt_sha256"],
+        "coordinator_restore_reported": True,
         "socket_restore_verified": False,
         "runtime_synchronized_verified": False,
         "allocation_or_fence_authority": False,
@@ -1595,11 +2136,20 @@ def run_lifecycle_step(
     token_file,
     expected_event_head,
     action,
+    expected_unknown_uid=None,
     transport_factory=PilotKubernetesHTTPS,
 ):
     """Perform one reviewed API transition through a newly verified transport."""
     check(
-        action in {"CreateNext", "ReconcileCreate", "ObserveStage", "ObserveSession", "DeleteNext"},
+        action
+        in {
+            "CreateNext",
+            "ReconcileCreate",
+            "ObserveStage",
+            "ObserveSession",
+            "DeleteNext",
+            "QuarantineUnknown",
+        },
         "LiveSessionLifecycleActionInvalid",
     )
     check(_is_digest(expected_event_head), "LiveSessionLifecycleExpectedHeadInvalid")
@@ -1627,12 +2177,25 @@ def run_lifecycle_step(
             "ObserveSession": observe_session,
             "DeleteNext": delete_next_object,
         }
-        result = functions[action](
-            api,
-            journal,
-            expected_subject=expected_subject,
-            expected_event_head=expected_event_head,
-        )
+        if action == "QuarantineUnknown":
+            check(
+                type(expected_unknown_uid) is str,
+                "LiveSessionLifecycleQuarantineUIDInvalid",
+            )
+            result = quarantine_unknown_create(
+                api,
+                journal,
+                expected_subject=expected_subject,
+                expected_uid=expected_unknown_uid,
+                expected_event_head=expected_event_head,
+            )
+        else:
+            result = functions[action](
+                api,
+                journal,
+                expected_subject=expected_subject,
+                expected_event_head=expected_event_head,
+            )
         after = journal.snapshot()
         return {
             "contract": STEP_CONTRACT,
@@ -1688,11 +2251,13 @@ def main(argv=None):
     action.add_argument("--initialize", action="store_true")
     action.add_argument("--status", action="store_true")
     action.add_argument("--write-receipt")
+    action.add_argument("--write-quarantine-receipt")
     action.add_argument("--execute-create", action="store_true")
     action.add_argument("--reconcile-create", action="store_true")
     action.add_argument("--observe-stage", action="store_true")
     action.add_argument("--observe-session", action="store_true")
     action.add_argument("--execute-delete", action="store_true")
+    action.add_argument("--quarantine-unknown-uid")
     parser.add_argument("--ca-file")
     parser.add_argument("--token-file")
     parser.add_argument("--expected-event-head")
@@ -1705,6 +2270,7 @@ def main(argv=None):
             args.observe_stage,
             args.observe_session,
             args.execute_delete,
+            args.quarantine_unknown_uid,
         )
     )
     if execution:
@@ -1719,6 +2285,8 @@ def main(argv=None):
             if args.observe_stage
             else "ObserveSession"
             if args.observe_session
+            else "QuarantineUnknown"
+            if args.quarantine_unknown_uid
             else "DeleteNext"
         )
         result = run_lifecycle_step(
@@ -1730,6 +2298,7 @@ def main(argv=None):
             token_file=args.token_file,
             expected_event_head=args.expected_event_head,
             action=selected,
+            expected_unknown_uid=args.quarantine_unknown_uid,
         )
         print(json.dumps(result, sort_keys=True))
         return
@@ -1749,8 +2318,13 @@ def main(argv=None):
             }
         elif args.status:
             result = journal.snapshot()
-        else:
+        elif args.write_receipt:
             receipt, receipt_sha256 = journal.write_receipt(args.write_receipt)
+            result = {**receipt, "receipt_sha256": receipt_sha256}
+        else:
+            receipt, receipt_sha256 = journal.write_quarantine_receipt(
+                args.write_quarantine_receipt
+            )
             result = {**receipt, "receipt_sha256": receipt_sha256}
         print(json.dumps(result, sort_keys=True))
     finally:

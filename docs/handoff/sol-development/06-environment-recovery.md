@@ -63,6 +63,11 @@ v0.230은 그 7객체 plan의 create/reconcile/terminal/UID cleanup lifecycle을
 완료 receipt도 API 객체 범위일 뿐 host source 제거·socket 원복·GPU/회계 반환이 아니다. 새 actual 시도는 another fresh
 LWS/source, 새0700 journal/credential/plan을 쓰며, source binding의 node UID/boot/runtime과 current subject/access가
 달라지면 중단한다.
+v0.231 actual 시도에서 API default omission과 sidecar cleanup 결함을 발견했다. 현재 workstation1 `/run/nri/nri.sock`은
+device26/inode2076240을 유지하지만 root:10001 mode0770이며, 관련 API/LWS 객체는 정리됐어도 host 복원은 미완료다.
+새 session을 시작하거나 임의 chmod/chown하지 않는다. source5 exact journal의 CAS restore를 수행하는 일회성 root hostPath
+Pod는 CHOWN/DAC_OVERRIDE/FOWNER, token/network 없음, 동일 inode root:root0755 독립 확인과 exact UID cleanup 범위를
+명시 승인받은 뒤에만 실행한다. source child 제거는 복구 receipt 보존 뒤 별도 exact-file/rmdir 절차다.
 
 ## 1. 개발 호스트와 실행 클러스터
 

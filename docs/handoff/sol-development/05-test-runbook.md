@@ -17,6 +17,12 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.231 actual 시도 뒤 workstation1 socket은 같은 device/inode지만 root:10001 mode0770이라 새 session을 실행하면 안 된다.
+API404/Pod terminal/coordinator 과거 log로 복원을 선언하지 않는다. source5 exact durable recovery는 별도 root hostPath 승인,
+journal source/attempt/device/inode CAS, CHOWN/DAC_OVERRIDE/FOWNER만 사용, token/network/GPU/DB 없음, 독립 root:root0755 stat,
+recovery Pod UID cleanup을 모두 요구한다. 현재 로컬 집중43/43·직접 관련113/113이 통과했고 전체5,148건은 수집만 했다.
+coordinator final receipt 전 normal cleanup과 Unknown session quarantine DELETE는 실패해야 한다.
+
 v0.230 lifecycle은 새 owner-private journal directory를 먼저 initialize하고 매 actual API 단계마다 직전 status의
 event head를 명시한다. create 순서6까지는 source-stage Job이며 terminal accepted 전 session Pod create를 호출하지 않는다.
 Unknown create는 재호출하지 않고, durable response/current GET 유실만 `--reconcile-create`로 처리한다. cleanup은 항상

@@ -7,6 +7,7 @@ import stat
 from uuid import uuid4
 
 import pytest
+from gpu_platform_agent import nri_s1_live_source_stage as source_stage
 from gpu_platform_agent.nri_live_registration import prepare_live_registration
 from gpu_platform_agent.nri_s1_live_source_stage import (
     IDENTITY_MARKER,
@@ -180,3 +181,42 @@ def test_observer_gate_requires_exact_leased_current_state(monkeypatch):
     ready["lease"]["physical_state"] = "Original"
     with pytest.raises(ValueError, match="NotStarted"):
         live_session_started(registration_file="/x", journal_directory="/y")
+
+
+def test_coordinator_sigterm_resumes_durable_restore_with_second_signal_ignored(
+    tmp_path, monkeypatch
+):
+    journal = tmp_path / "journal"
+    journal.mkdir()
+    (journal / source_stage.PLAN_NAME).touch()
+    calls = []
+    handlers = []
+
+    monkeypatch.setattr(source_stage, "_source_registration", lambda _path: {})
+    monkeypatch.setattr(source_stage.signal, "getsignal", lambda _signal: "previous")
+    monkeypatch.setattr(
+        source_stage.signal,
+        "signal",
+        lambda signal_number, handler: handlers.append((signal_number, handler)),
+    )
+
+    def run_session(*_args, **_kwargs):
+        calls.append("run")
+        if len(calls) == 1:
+            raise source_stage._TerminationRequested
+        return {"socket_restored": True, "accepted": False}
+
+    monkeypatch.setattr(source_stage, "run_session", run_session)
+
+    result = source_stage.coordinate_live_session(
+        registration_file=tmp_path / "registration.json",
+        journal_directory=journal,
+        attempt_id=str(uuid4()),
+        ready_timeout_seconds=20,
+    )
+
+    assert result == {"socket_restored": True, "accepted": False}
+    assert calls == ["run", "run"]
+    assert handlers[0][0] == source_stage.signal.SIGTERM
+    assert handlers[1] == (source_stage.signal.SIGTERM, source_stage.signal.SIG_IGN)
+    assert handlers[-1] == (source_stage.signal.SIGTERM, "previous")

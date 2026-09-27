@@ -26,6 +26,18 @@ def namespace(name, uid):
     }
 
 
+def omit_server_defaulted_false_volume_mounts(value):
+    if type(value) is dict:
+        for mount in value.get("volumeMounts", []):
+            if mount.get("readOnly") is False:
+                del mount["readOnly"]
+        for child in value.values():
+            omit_server_defaulted_false_volume_mounts(child)
+    elif type(value) is list:
+        for child in value:
+            omit_server_defaulted_false_volume_mounts(child)
+
+
 class API:
     def __init__(self, target):
         self.target = copy.deepcopy(target)
@@ -112,6 +124,9 @@ class API:
                 raise KubernetesError(409)
             item["metadata"]["uid"] = str(uuid4())
             item["metadata"]["resourceVersion"] = str(100 + len(self.objects))
+            if item["kind"] == "NetworkPolicy" and item["spec"].get("ingress") == []:
+                del item["spec"]["ingress"]
+            omit_server_defaulted_false_volume_mounts(item)
             self.objects[path] = item
             if self.create_response_loss == item["kind"]:
                 self.create_response_loss = None
@@ -262,6 +277,34 @@ def session_terminal(api, journal, *, success=True):
     pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
     pod["status"] = {
         "phase": "Succeeded" if success else "Failed",
+        "initContainerStatuses": [
+            {
+                "name": "identity-stage",
+                "image": journal.header["image_ref"],
+                "imageID": journal.header["image_id"],
+                "restartCount": 0,
+                "state": {
+                    "terminated": {
+                        "exitCode": 0,
+                        "reason": "Completed",
+                        "finishedAt": "2026-09-28T01:02:59Z",
+                    }
+                },
+            },
+            {
+                "name": "socket-coordinator",
+                "image": journal.header["image_ref"],
+                "imageID": journal.header["image_id"],
+                "restartCount": 0,
+                "state": {
+                    "terminated": {
+                        "exitCode": 0,
+                        "reason": "Completed",
+                        "finishedAt": "2026-09-28T01:03:05Z",
+                    }
+                },
+            },
+        ],
         "containerStatuses": [
             {
                 "name": "observer",
@@ -293,6 +336,30 @@ def session_terminal(api, journal, *, success=True):
     api.logs[(journal.target["system_namespace"], pod["metadata"]["name"], "observer")] = (
         json.dumps(result, sort_keys=True) + "\n"
     )
+    coordinator = {
+        "contract": lifecycle.SOCKET_SESSION_RECEIPT_CONTRACT,
+        "attempt_id": journal.header["attempt_id"],
+        "source_id": journal.header["source_id"],
+        "registration_digest": journal.header["registration_digest"],
+        "node_uid": journal.target["node_uid"],
+        "boot_id": journal.target["boot_id"],
+        "plan_sha256": "c" * 64,
+        "decision_sha256": "d" * 64,
+        "decision": "ReadyObserved" if success else "TimedOut",
+        "ready_receipt_sha256": result["ready_receipt_sha256"] if success else None,
+        "lease_event_head": "e" * 64,
+        "socket_restored": True,
+        "runtime_synchronized": success,
+        "accepted": success,
+        "runtime_authority": False,
+        "allocation_or_fence_authority": False,
+        "gpu_released": False,
+        "accounting_touched": False,
+    }
+    coordinator["receipt_sha256"] = lifecycle.digest(coordinator)
+    api.logs[
+        (journal.target["system_namespace"], pod["metadata"]["name"], "socket-coordinator")
+    ] = json.dumps(coordinator, sort_keys=True) + "\n"
 
 
 def delete_all(api, journal):
@@ -527,6 +594,65 @@ def test_session_terminal_is_api_evidence_not_socket_restore(tmp_path):
     journal.close()
 
 
+def test_session_cleanup_waits_for_coordinator_final_restore_report(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal, success=False)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    coordinator = next(
+        row for row in pod["status"]["initContainerStatuses"] if row["name"] == "socket-coordinator"
+    )
+    coordinator["state"] = {"running": {"startedAt": "2026-09-28T01:02:58Z"}}
+    before = journal.snapshot()["event_head"]
+
+    observed = lifecycle.observe_session(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=before,
+    )
+
+    assert observed["terminal_observed"] is False
+    assert observed["coordinator_final_observed"] is False
+    assert journal.snapshot()["event_head"] == before
+    with pytest.raises(ValueError, match="SessionRestoreReportRequired"):
+        journal.cleanup_plan()
+    journal.close()
+
+
+def test_session_cleanup_rejects_coordinator_receipt_without_restore(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal, success=False)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    key = (journal.target["system_namespace"], pod["metadata"]["name"], "socket-coordinator")
+    report = json.loads(api.logs[key])
+    report["socket_restored"] = False
+    body = {name: value for name, value in report.items() if name != "receipt_sha256"}
+    report["receipt_sha256"] = lifecycle.digest(body)
+    api.logs[key] = json.dumps(report, sort_keys=True) + "\n"
+
+    observed = lifecycle.observe_session(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+
+    assert observed["terminal_observed"] is False
+    with pytest.raises(ValueError, match="SessionRestoreReportRequired"):
+        journal.cleanup_plan()
+    journal.close()
+
+
 def test_nonterminal_stage_is_read_only_and_uses_log_subresource_review(tmp_path):
     _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
     api = API(journal.target)
@@ -674,3 +800,153 @@ def test_reviewed_step_reverifies_transport_and_reports_only_actual_create(tmp_p
     status = reopen(options, plan, directory, read_only=True)
     assert status.snapshot()["created_count"] == 1
     status.close()
+
+
+def test_unknown_create_can_only_be_uid_quarantined_not_adopted(tmp_path):
+    _target, _source, options, plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    api.create_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="create response loss"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    item = journal.plan[0]
+    uid = api.objects[lifecycle._path(item)]["metadata"]["uid"]
+    head = journal.snapshot()["event_head"]
+    deletes = len([row for row in api.calls if row[0] == "DELETE"])
+
+    with pytest.raises(ValueError, match="QuarantineUIDChanged"):
+        lifecycle.quarantine_unknown_create(
+            api,
+            journal,
+            expected_subject=SUBJECT,
+            expected_uid=str(uuid4()),
+            expected_event_head=head,
+        )
+    assert len([row for row in api.calls if row[0] == "DELETE"]) == deletes
+
+    result = lifecycle.quarantine_unknown_create(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_uid=uid,
+        expected_event_head=head,
+    )
+    assert result["containment_complete"] is True
+    assert result["unknown_create_adopted"] is False
+    snapshot = journal.snapshot()
+    assert snapshot["unknown_create_outcome"] is True
+    assert snapshot["unknown_create_quarantined"] is True
+    assert snapshot["created_count"] == 0
+    assert journal.cleanup_plan() == []
+    with pytest.raises(ValueError, match="CleanupIncomplete"):
+        journal.write_receipt(directory / "normal-receipt.json")
+    receipt, receipt_sha256 = journal.write_quarantine_receipt(
+        directory / "quarantine-receipt.json"
+    )
+    assert len(receipt_sha256) == 64
+    assert receipt["lifecycle_accepted"] is False
+    assert receipt["containment_complete"] is True
+    journal.close()
+
+    status = reopen(options, plan, directory, read_only=True)
+    assert status.snapshot()["unknown_create_quarantined"] is True
+    status.close()
+
+
+def test_unknown_quarantine_delete_response_loss_reconciles_without_reissue(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    api.create_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="create response loss"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    uid = api.objects[lifecycle._path(journal.plan[0])]["metadata"]["uid"]
+    api.delete_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="delete response loss"):
+        lifecycle.quarantine_unknown_create(
+            api,
+            journal,
+            expected_subject=SUBJECT,
+            expected_uid=uid,
+            expected_event_head=journal.snapshot()["event_head"],
+        )
+    deletes = len([row for row in api.calls if row[0] == "DELETE"])
+
+    result = lifecycle.quarantine_unknown_create(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_uid=uid,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+
+    assert result["containment_complete"] is True
+    assert result["delete_request_issued"] is False
+    assert len([row for row in api.calls if row[0] == "DELETE"]) == deletes
+    assert journal.snapshot()["unknown_create_quarantined"] is True
+    journal.close()
+
+
+def test_quarantined_later_create_allows_reverse_cleanup_of_known_prefix(tmp_path):
+    _target, _source, _options, _plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    for _index in range(4):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    api.create_response_loss = "NetworkPolicy"
+    with pytest.raises(OSError, match="create response loss"):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    uid = api.objects[lifecycle._path(journal.plan[4])]["metadata"]["uid"]
+
+    result = lifecycle.quarantine_unknown_create(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_uid=uid,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+    assert result["containment_complete"] is True
+    deleted = delete_all(api, journal)
+    assert [row["index"] for row in deleted] == [3, 2, 1, 0]
+    receipt, _digest = journal.write_quarantine_receipt(
+        directory / "prefix-quarantine-receipt.json"
+    )
+    assert receipt["containment_complete"] is True
+    assert receipt["lifecycle_accepted"] is False
+    assert api.objects == {}
+    journal.close()
+
+
+def test_unknown_session_create_cannot_be_quarantined_before_restore_report(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    api.create_response_loss = "Pod"
+    with pytest.raises(OSError, match="create response loss"):
+        create_session(api, journal)
+    item = journal.plan[lifecycle.SESSION_INDEX]
+    path = lifecycle._path(item)
+    uid = api.objects[path]["metadata"]["uid"]
+    head = journal.snapshot()["event_head"]
+
+    with pytest.raises(ValueError, match="SessionRestoreReportRequired"):
+        lifecycle.quarantine_unknown_create(
+            api,
+            journal,
+            expected_subject=SUBJECT,
+            expected_uid=uid,
+            expected_event_head=head,
+        )
+    assert path in api.objects
+    assert not any(call[0] == "DELETE" and call[1] == path for call in api.calls)
+
+    session_terminal(api, journal, success=False)
+    result = lifecycle.quarantine_unknown_create(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        expected_uid=uid,
+        expected_event_head=head,
+    )
+    assert result["containment_complete"] is True
+    assert path not in api.objects
+    journal.close()

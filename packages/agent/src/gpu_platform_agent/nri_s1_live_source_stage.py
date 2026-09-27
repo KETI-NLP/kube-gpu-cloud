@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import stat
 from pathlib import Path
 
@@ -41,6 +42,10 @@ SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 MAX_SOURCE_FILE = 64 * 1024
 MAX_CA_FILE = 64 * 1024
 MAX_TOKEN_FILE = 32 * 1024
+
+
+class _TerminationRequested(BaseException):
+    """Turn kubelet SIGTERM into a restart of the durable restore path."""
 
 
 def _absolute(path, reason):
@@ -440,7 +445,23 @@ def coordinate_live_session(
             attempt_id=attempt_id,
             timeout_seconds=ready_timeout_seconds,
         )
-    result = run_session(directory, registered, attempt_id=attempt_id)
+    previous_handler = signal.getsignal(signal.SIGTERM)
+
+    def termination_requested(_signum, _frame):
+        raise _TerminationRequested
+
+    signal.signal(signal.SIGTERM, termination_requested)
+    try:
+        try:
+            result = run_session(directory, registered, attempt_id=attempt_id)
+        except _TerminationRequested:
+            # A native sidecar is terminated after the main observer exits.  Ignore
+            # another SIGTERM during the bounded recovery pass and resume from the
+            # immutable plan/hash-chain instead of leaving the socket leased.
+            signal.signal(signal.SIGTERM, signal.SIG_IGN)
+            result = run_session(directory, registered, attempt_id=attempt_id)
+    finally:
+        signal.signal(signal.SIGTERM, previous_handler)
     check(result["socket_restored"] is True, "S1LiveSessionRestoreIncomplete")
     return result
 

@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.231: [actual NRI session 실패 격리와 socket 복구 경계](../../design/nri-s1-actual-session-recovery-v0231.md)는
+fresh CPU LWS/source와 exact lifecycle을 actual 실행해 API default omission2종, startup gate budget, RKE2 token audience와
+native sidecar 조기 cleanup 결함을 확인했다. Unknown 객체는 exact UID quarantine, 나머지 API/LWS 객체는 known UID로
+정리했지만 socket은 같은 inode에서 root:10001 mode0770으로 남아 있다. SIGTERM durable restore와 coordinator final receipt
+전 normal/Unknown session DELETE 금지는 집중43/43·직접 관련113/113을 통과했다. 전체5,148건은 수집만 했다. 다음 필수
+티켓은 승인된 exact source5 recovery→독립 root:root0755 확인→UID cleanup이며, 그 전 새 session/P1-O3 settlement/GPU로
+진행하지 않는다. 복구 뒤 current image rebuild/import와 fresh actual session을 다시 수용해야 한다.
+
 2026-09-28 v0.230: [exact 7객체 NRI session 내구 수명주기](../../design/nri-s1-live-session-lifecycle-v0230.md)는
 create/reconcile, source Job terminal barrier, session canary 원문과 reverse known-UID cleanup을 owner-private 불변
 head-CAS journal로 묶었다. Unknown create는 재전송/입양/cleanup 금지, response 뒤 GET 유실은 같은 UID reconcile,

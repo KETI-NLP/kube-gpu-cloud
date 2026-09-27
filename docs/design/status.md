@@ -1,3 +1,34 @@
+# v0.231 현재 상태 — actual session 실패 격리와 socket 복구 경계
+
+2026-09-28 KST. 기준 commit `bf153f8`, DB schema061.
+[설계](nri-s1-actual-session-recovery-v0231.md)와
+[증거 JSON](../evidence/nri-s1-actual-session-recovery-v0231-2026-09-28.json)을 추가했다.
+
+승인된 격리 pilot에서 six fresh CPU LWS/source와 exact 7객체 lifecycle을 실제 실행했다. Kubernetes 응답이 생략한 빈
+NetworkPolicy ingress와 volumeMount `readOnly:false`만 bounded normalization하고, 그 전에 Unknown이 된 NetworkPolicy/
+Job은 재전송·입양 없이 exact UID quarantine receipt로 정리했다. source-stage Job은 actual 5회 exact child/imageID/exit0
+원문을 통과했다. startup gate1초, 잘못 확장한 coordinator45초, 현재 RKE2가 거부한 legacy token audience401을 각각
+fail-closed로 확인하고 current manifest를 coordinator20초/gate5초/current issuer audience로 보정했다.
+
+401 실패 Pod를 coordinator deadline 전에 삭제한 기존 cleanup 결함 때문에 socket은 device26/inode2076240을 유지한 채
+`root:10001` mode0770에 남았다. 이후 source는 original CAS mismatch로 차단됐고 모든 API/LWS 객체는 known UID로
+정리했다. API404·Pod terminal·과거 log를 복원 증거로 승격하지 않았으며 독립 read-only host stat이 drift를 확인했다.
+실제 root hostPath recovery는 추가 명시 승인 전 수행하지 않았고 새 session도 차단한다.
+
+코드는 coordinator SIGTERM 시 immutable plan/hash-chain에서 bounded restore를 재개하고, exact coordinator final receipt의
+`socket_restored:true` 전 normal cleanup과 Unknown session quarantine DELETE를 모두 거절한다. 이 Pod 원문도 독립 host
+restore 증거는 아니다. 집중 **43/43**, 직접 관련 **113/113** 통과(경고2), Ruff/mypy/compileall/OpenAPI가 통과했다.
+전체 **5,148건은 수집만** 했고 최신 전체 실행은 v0.224의 **5,070/5,070**이다. 보존35DB·managed DB·중앙 회계·GPU
+변경은0이다.
+
+다음 필수 작업은 별도 승인된 source5 exact recovery Pod로 journal CAS restore→same-inode root:root0755 독립 확인→Pod
+UID cleanup을 먼저 완료하는 것이다. 그 뒤 현재 SIGTERM-safe source image를 rebuild/import하고 another fresh LWS/source의
+coordinator-final-gated session을 재수용한다. 성공 전 P1-O3/V1/V2와 raw/head/ACK settlement로 진행하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.230 현재 상태 — exact 7객체 NRI session 내구 수명주기
 
 2026-09-28 KST. 기준 commit `63d24eb`, DB schema061.
