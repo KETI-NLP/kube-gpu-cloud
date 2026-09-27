@@ -1,3 +1,32 @@
+# v0.214 현재 상태 — import Pod와 node ref/content의 독립 검증
+
+2026-09-28 KST. 기준 commit `57133f2`, DB schema061.
+[설계](nri-s1-node-import-verification-v0214.md)와
+[증거 JSON](../evidence/nri-s1-node-import-verification-v0214-2026-09-28.json)을 추가했다.
+
+`verify_nri_s1_node_import.py`는 current plan, durable `AckCommitted` transfer, 네 current UID의 lifecycle journal을
+network 전에 결합한다. 이후 pinned target 전후 대조, journal UID의 import Pod exact planned spec·terminal exit0·digest
+helper image/imageID·completion marker, current subject/access, current toolkit helper UID/node/digest/privileged+read-only
+`/host`를 검사한다. helper에서 허용하는 명령은 read-only `ctr images list name==REF`와
+`ctr images check --quiet name==REF`뿐이고 각 exec 뒤 같은 helper UID를 다시 읽는다. 결과는 O_EXCL0600/fsync하며 strict
+offline verifier가 restart/tamper/target drift를 닫는다.
+
+성공은 node reference와 current-platform content ready만 뜻한다. no-hostPath smoke, GPU/물리 반환, allocation/fence,
+Credit/usage/release/slot 권한은 false이며 새 회계기를 만들지 않는다. actual read-only inspection에서 workstation1의 current
+toolkit helper digest·read-only `/host`와 기존 helper image에 대한 ctr list/check 출력 형식을 확인했지만 후보 image import,
+cluster object/GPU/DB·회계 변경은0이다. H200은 이 gate에 필요하지 않다.
+
+집중 **13/13**, 검증기를 포함한 관련 **648/648 통과**(경고2). 제한 sandbox의 선행541통과·64실패·30오류는
+socket/file-metadata EPERM 진단으로 분리했다. 전체는 **5,007건 수집만** 했고 최신 전체 실행은 v0.200의4,867/4,867이다.
+Ruff/format, package mypy433 source+새 script1 source, compileall, design check를 통과했다. 다음은 새 credential/
+certificate/plan/attempt/receipt로 승인된 exact import를 수행해 이 verifier로 actual ref/content를 수용하고, 별도
+non-root/no-hostPath CPU smoke 후 journal known UID를 역순 정리하는 것이다. runtime restart, old image/content delete/GC,
+NRI chmod/lease, GPU, DB/회계는 그 단계에 포함하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.213 현재 상태 — exact transfer의 pre-204 내구 ACK
 
 2026-09-27 KST. 기준 commit `d2d11ae`, DB schema061.

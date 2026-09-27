@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.214: [node import 독립 검증](../../design/nri-s1-node-import-verification-v0214.md)은 current exact
+plan+durable ACK+lifecycle current UID를 network 전에 묶고, import Pod의 planned spec/terminal/log/helper image와 current
+target·subject/access를 확인한 뒤 current toolkit helper에서 read-only ctr list/check로 node ref/content를 독립 확인한다.
+영수증은 O_EXCL/fsync와 strict restart verifier를 제공하고 no-hostPath/GPU/물리 반환/회계 권한은 false다. 집중13/13,
+관련648/648, 전체5,007건 수집이다. actual current helper와 기존 image의 read-only 출력 형식만 확인했고 후보 import/
+cluster mutation은0이다. 다음 필수 조건은 새 attempt의 승인된 actual4 create→TLS/ACK→import Pod를 이 verifier로 수용→
+non-root/no-hostPath CPU smoke→known UID cleanup이다. H200은 이 gate의 선행 조건이 아니다.
+
 2026-09-27 v0.213: [exact transfer 내구 ACK](../../design/nri-s1-durable-transfer-ack-v0213.md)는 기존 stdout-only
 결과 구간을 Prepared→Ready→AckCommitted/TransferIncomplete owner-private O_EXCL/fsync hash-chain으로 바꿨다. ACK
 event 기록 전204를 반환하지 않고 기록 실패·timeout·변조·path 재사용·동시 server를 닫는다. 집중21/21, 관련635/635,

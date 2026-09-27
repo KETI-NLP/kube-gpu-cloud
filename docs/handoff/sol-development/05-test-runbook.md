@@ -953,7 +953,26 @@ PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
   --write-receipt /absolute/same-private-directory/cleanup-receipt.json
 ```
 
-v0.213 transfer 직접 회귀는21건이고, 넓은 회귀는 NRI/renderer/lifecycle/transfer/materializer/probe의 고유635건이다.
+v0.214 node-import verifier는 actual import 뒤에만 실행한다. plan, transfer receipt, lifecycle journal은 private 원본 경로를
+그대로 쓰며 output parent는 owner mode0700, output은 아직 존재하지 않아야 한다. 이 호출은 import/remove/GC를 하지 않고
+current Pod/log와 helper의 read-only ctr list/check만 수행한다. 성공 JSON도 no-hostPath/GPU/회계 권한은 false다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/verify_nri_s1_node_import.py \
+  --kubeconfig CURRENT_OWNER_PRIVATE_KUBECONFIG --target CURRENT_TARGET_JSON \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY \
+  --journal-directory SAME_PRIVATE_JOURNAL_DIRECTORY \
+  --transfer-receipt-directory SAME_PRIVATE_TRANSFER_RECEIPT_DIRECTORY \
+  --attempt-id SAME_UUID --expected-subject SAME_SUBJECT \
+  --output /absolute/owner-private/node-import-receipt.json
+```
+
+`AckCommitted`만 있거나 Pod가 종료됐다는 이유로 이 영수증을 합성하지 않는다. verifier 결과는 후보 ref/content 수용이며
+별도 non-root/no-hostPath smoke 전에는 runnable 수용이 아니다. helper image/UID 또는 node boot가 바뀌면 새 current
+inspection부터 시작한다.
+
+v0.214 verifier 직접 회귀는13건이고, 넓은 회귀는 NRI/renderer/lifecycle/transfer/materializer/probe/verifier의
+고유648건이다. socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
 socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
 
 ```bash
@@ -972,7 +991,8 @@ PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_render_nri_s1_secure_import.py \
   tests/test_serve_exact_artifact.py \
   tests/test_materialize_nri_s1_pilot_credentials.py \
-  tests/test_probe_nri_s1_pilot_target.py
+  tests/test_probe_nri_s1_pilot_target.py \
+  tests/test_verify_nri_s1_node_import.py
 ```
 
 ## 5. 변경 영역별 최소 회귀 지도

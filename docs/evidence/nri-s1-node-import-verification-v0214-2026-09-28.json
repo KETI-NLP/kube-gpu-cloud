@@ -1,0 +1,98 @@
+{
+  "revision": "v0.214-nri-s1-node-import-verification",
+  "date": "2026-09-28",
+  "base_commit": "57133f2",
+  "schema": 61,
+  "scope": "Independent current Pod, node image reference, and content readiness verification for one durable secure-import attempt",
+  "implementation": {
+    "script": "scripts/verify_nri_s1_node_import.py",
+    "contract": "gpu-platform-nri-s1-node-import-verification/v1",
+    "plan_transfer_lifecycle_checked_before_network": true,
+    "current_target_checked_before_and_after": true,
+    "current_subject_and_access_checked_before_privileged_io": true,
+    "import_pod_uid_terminal_spec_log_and_helper_image_checked": true,
+    "helper_uid_node_digest_privilege_and_read_only_host_mount_checked": true,
+    "allowed_ctr_commands": [
+      "images list name==IMAGE_REF",
+      "images check --quiet name==IMAGE_REF"
+    ],
+    "output_o_excl_mode_0600_and_fsync": true,
+    "offline_strict_receipt_verifier": true
+  },
+  "actual_read_only_inspection": {
+    "node": "workstation1",
+    "helper_namespace": "gpu-operator",
+    "helper_pod": "nvidia-container-toolkit-daemonset-rthgb",
+    "helper_container": "nvidia-container-toolkit-ctr",
+    "helper_image_digest_suffix": "c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+    "host_root_mount_read_only": true,
+    "fixed_read_only_ctr_output_shapes_checked": true,
+    "candidate_image_imported": false,
+    "candidate_image_verified": false
+  },
+  "tests": {
+    "focused_node_import_verifier": {"collected": 13, "passed": 13, "warnings": 2},
+    "nri_renderer_lifecycle_transfer_materializer_probe_verifier_related": {
+      "collected": 648,
+      "passed": 648,
+      "warnings": 2,
+      "socket_permitted_environment": true
+    },
+    "restricted_sandbox_diagnostic_not_accepted": {
+      "passed": 541,
+      "failed": 64,
+      "errors": 30,
+      "cause": "Unix/TCP socket and host-metadata fixture operations denied with EPERM"
+    },
+    "whole_suite_collected": 5007,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "static": {
+      "ruff_check_all": "pass",
+      "ruff_format_all_files": 775,
+      "mypy_package_sources": 433,
+      "mypy_changed_script_sources": 1,
+      "compileall_changed_files": "pass",
+      "design_check": "pass"
+    },
+    "preserved_database_contacts": 0
+  },
+  "semantics": {
+    "node_reference_verified_by_local_contract": true,
+    "current_platform_content_ready_verified_by_local_contract": true,
+    "verifier_imports_or_removes_images": false,
+    "no_host_path_smoke_verified": false,
+    "physical_or_gpu_release_verified": false,
+    "accounting_or_credit_authority": false,
+    "api_absence_or_pod_terminal_is_physical_release": false
+  },
+  "effects": {
+    "actual_cluster_read_only_inspection": true,
+    "actual_transfer_performed": false,
+    "actual_cluster_objects_created": 0,
+    "actual_cluster_objects_deleted": 0,
+    "node_images_imported": 0,
+    "node_images_removed": 0,
+    "host_permission_changes": 0,
+    "runtime_restarts": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "local_node_import_verification_contract": true,
+    "actual_secure_transfer": false,
+    "actual_node_import": false,
+    "actual_node_content_or_reference_verified": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "h200_required_for_this_gate": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "Run one fresh approved secure import on the current pinned target; accept Pod/log and node ref/content with this verifier; then run a separate non-root no-hostPath CPU smoke and UID-precondition cleanup"
+}
