@@ -32,11 +32,11 @@
 [추론 CPU 통합](serving-control-plane.md), [drain/장애](user-serving-drain-recovery.md),
 [사용자 추론 회계](user-serving-metering.md)를 따른다.
 
-2026-09-27 v0.197에서 동일 offline 설치의 격리 host receipt를 synthetic journal acceptance와 local custody,
-actual disposable dump restore/restart handoff까지 연결했다. 이는 P3 package→복구 로컬 gate를 보강하지만 bootstrap
-DB의 populated reconciliation은 정확히 거절됐고 실제 host/managed DB/current authority/activation 수용은 아니다.
-다음 로컬 종료 작업은 실제 사용자·회계 graph를 같은 설치에서 생성한 populated reconciliation과 disposition gate,
-그 뒤 전체 회귀다. 실제 승인 입력이 먼저 오면 이 합성 경로를 늘리지 않고 live P1/P2/P3 수용을 우선한다.
+2026-09-27 v0.198에서 동일 offline 설치의 실제 로컬 사용자·회계 graph를 기존 central settlement로 만들고 actual
+dump/restore/restart 뒤 populated reconciliation까지 연결했다. 정상 DB에 위험 행을 만들지 않았고 risk item0이어도
+합성 external/current authority 때문에 activation은 닫혀 있다. 이는 P3 local recovery gate 보강이지 실제
+host/managed DB/current authority 수용이 아니다. 다음 로컬 종료 작업은 기존 disposition/current-authority 비활성
+gate 연결과 전체 회귀다. 실제 승인 입력이 먼저 오면 합성 경로를 늘리지 않고 live P1/P2/P3 수용을 우선한다.
 
 ## 남은 세 묶음 — 순서와 종료 조건
 

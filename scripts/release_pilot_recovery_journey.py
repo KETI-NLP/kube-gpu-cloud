@@ -49,7 +49,11 @@ from gpu_platform.entrypoints.restore_quarantine import (
     restore_quarantine_plan,
     verify_restore_quarantine_bundle,
 )
-from gpu_platform.entrypoints.restore_reconciliation import restore_reconciliation_bundle
+from gpu_platform.entrypoints.restore_reconciliation import (
+    restore_reconciliation_bundle,
+    restore_reconciliation_process_gate,
+    verify_restore_reconciliation_bundle,
+)
 from psycopg.conninfo import conninfo_to_dict
 
 if __package__:
@@ -281,12 +285,24 @@ def _pg_environment(credential: Path, source_socket: Path):
     return env
 
 
-def _backup(root, config, binaries, source_socket):
+def _backup(
+    root,
+    source_credential,
+    deployment_id,
+    schema_version,
+    binaries,
+    source_socket,
+    *,
+    require_populated_graph,
+):
     _stage("database-snapshot")
-    configuration = json.loads(config.read_text())
-    source_credential = Path(configuration["database"]["dsn_files"]["migration"])
+    source_credential = Path(source_credential)
     snapshot = root / "database-snapshot.json"
-    snapshot_result = database_snapshot(source_credential, snapshot)
+    snapshot_result = database_snapshot(
+        source_credential,
+        snapshot,
+        require_populated_graph=require_populated_graph,
+    )
     dump = root / "database.dump"
     _stage("database-dump")
     _run(
@@ -324,12 +340,11 @@ def _backup(root, config, binaries, source_socket):
             "evidence_sha256": _sha(evidence),
         }
     backup_id = str(uuid4())
-    deployment_id = configuration["deployment_id"]
     manifest = {
         "contract": BACKUP_CONTRACT,
         "backup_id": backup_id,
         "deployment_id": deployment_id,
-        "schema_version": configuration["schema_version"],
+        "schema_version": schema_version,
         "database": {
             "dump_file": str(dump),
             "dump_sha256": _sha(dump),
@@ -382,12 +397,18 @@ def _backup(root, config, binaries, source_socket):
     return source_credential, snapshot, snapshot_result, dump, spec, current
 
 
-def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_socket):
-    _stage("journal-acceptance")
-    journal = _journal(root, target, config, bundle, bundle_sha256)
-    source_credential, snapshot, snapshot_result, dump, spec, current = _backup(
-        root, config, binaries, source_socket
-    )
+def _restore_chain(
+    root,
+    source_credential,
+    snapshot,
+    snapshot_result,
+    dump,
+    spec,
+    current,
+    binaries,
+    *,
+    expect_reconciliation,
+):
     _stage("backup-custody")
     custody_plan = backup_custody_plan(spec)
     interrupted = root / "interrupted-custody"
@@ -456,26 +477,15 @@ def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_sock
             handoff_directory,
         )
         verify_restore_drill_handoff_bundle(handoff_directory, handoff["bundle_sha256"])
-        _stage("candidate-restart")
-        candidate.stop()
-        candidate.start()
-        verify_restore_drill_handoff_bundle(handoff_directory, handoff["bundle_sha256"])
-        handoff_restart_verified = True
         _stage("reconciliation-precondition")
-        populated = root / "populated-database-snapshot.json"
         reconciliation_precondition_rejected = False
-        try:
-            database_snapshot(source_credential, populated, require_populated_graph=True)
-        except ValueError as error:
-            reconciliation_precondition_rejected = (
-                str(error) == "restore drill graph is incomplete" and not populated.exists()
-            )
-        if not reconciliation_precondition_rejected:
-            raise ValueError("incomplete restore graph was not rejected")
         reconciliation_output = root / "restore-reconciliation"
         reconciliation_bundle_rejected = False
-        try:
-            restore_reconciliation_bundle(
+        reconciliation = None
+        reconciliation_restart_verified = False
+        reconciliation_process_gate_closed = False
+        if expect_reconciliation:
+            reconciliation = restore_reconciliation_bundle(
                 quarantine_directory,
                 quarantine["bundle_sha256"],
                 credential,
@@ -483,20 +493,80 @@ def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_sock
                 snapshot_result["snapshot_sha256"],
                 reconciliation_output,
             )
-        except ValueError as error:
-            reconciliation_bundle_rejected = (
-                str(error) == "populated restore database snapshot required"
-                and not reconciliation_output.exists()
+            verify_restore_reconciliation_bundle(
+                quarantine_directory,
+                quarantine["bundle_sha256"],
+                credential,
+                snapshot,
+                snapshot_result["snapshot_sha256"],
+                reconciliation_output,
+                reconciliation["bundle_sha256"],
             )
-        if not reconciliation_bundle_rejected:
-            raise ValueError("reconciliation accepted an unpopulated snapshot")
+            try:
+                restore_reconciliation_process_gate(
+                    quarantine_directory,
+                    quarantine["bundle_sha256"],
+                    credential,
+                    snapshot,
+                    snapshot_result["snapshot_sha256"],
+                    reconciliation_output,
+                    reconciliation["bundle_sha256"],
+                    process="api",
+                )
+            except ValueError as error:
+                reconciliation_process_gate_closed = (
+                    str(error) == "restore reconciliation remains pending"
+                )
+            if not reconciliation_process_gate_closed:
+                raise ValueError("reconciliation process gate unexpectedly opened")
+        else:
+            populated = root / "populated-database-snapshot.json"
+            try:
+                database_snapshot(source_credential, populated, require_populated_graph=True)
+            except ValueError as error:
+                reconciliation_precondition_rejected = (
+                    str(error) == "restore drill graph is incomplete" and not populated.exists()
+                )
+            if not reconciliation_precondition_rejected:
+                raise ValueError("incomplete restore graph was not rejected")
+            try:
+                restore_reconciliation_bundle(
+                    quarantine_directory,
+                    quarantine["bundle_sha256"],
+                    credential,
+                    snapshot,
+                    snapshot_result["snapshot_sha256"],
+                    reconciliation_output,
+                )
+            except ValueError as error:
+                reconciliation_bundle_rejected = (
+                    str(error) == "populated restore database snapshot required"
+                    and not reconciliation_output.exists()
+                )
+            if not reconciliation_bundle_rejected:
+                raise ValueError("reconciliation accepted an unpopulated snapshot")
+        _stage("candidate-restart")
+        candidate.stop()
+        candidate.start()
+        verify_restore_drill_handoff_bundle(handoff_directory, handoff["bundle_sha256"])
+        handoff_restart_verified = True
+        if reconciliation is not None:
+            verify_restore_reconciliation_bundle(
+                quarantine_directory,
+                quarantine["bundle_sha256"],
+                credential,
+                snapshot,
+                snapshot_result["snapshot_sha256"],
+                reconciliation_output,
+                reconciliation["bundle_sha256"],
+            )
+            reconciliation_restart_verified = True
     finally:
         try:
             candidate.stop()
         finally:
             candidate_fixture.cleanup()
-    checks = (
-        journal["real_host_journal_validated"] is False,
+    common_checks = (
         custody_plan["database_dump_restored"] is False,
         custody_verified["actual_rpo_validated"] is False,
         quarantine_plan["restore_quarantined"] is True,
@@ -504,18 +574,27 @@ def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_sock
         handoff_plan["candidate_database_equals_snapshot"] is True,
         handoff["normal_process_start_allowed"] is False,
         handoff_restart_verified,
-        reconciliation_precondition_rejected,
-        reconciliation_bundle_rejected,
     )
-    if not all(checks):
+    reconciliation_checks = (
+        (
+            reconciliation is not None,
+            reconciliation_restart_verified,
+            reconciliation_process_gate_closed,
+            not reconciliation_precondition_rejected,
+            not reconciliation_bundle_rejected,
+        )
+        if expect_reconciliation
+        else (
+            reconciliation is None,
+            not reconciliation_restart_verified,
+            not reconciliation_process_gate_closed,
+            reconciliation_precondition_rejected,
+            reconciliation_bundle_rejected,
+        )
+    )
+    if not all((*common_checks, *reconciliation_checks)):
         raise ValueError("installed pilot recovery contract changed")
     return {
-        "contract": CONTRACT,
-        "current_host_service_health_bound": True,
-        "journal_bundle_sha256": journal["bundle_sha256"],
-        "synthetic_journal_export": True,
-        "synthetic_enospc_observation": True,
-        "real_host_journal_validated": False,
         "database_snapshot_read_only": True,
         "actual_custom_pg_dump_created": True,
         "database_dump_transport": "local-fixture-unix-socket",
@@ -528,8 +607,17 @@ def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_sock
         "candidate_restart_handoff_reverified": True,
         "restore_handoff_bundle_sha256": handoff["bundle_sha256"],
         "interrupted_bundle_rejected_and_preserved": True,
-        "reconciliation_precondition_rejected": True,
-        "reconciliation_bundle_created": False,
+        "reconciliation_precondition_rejected": reconciliation_precondition_rejected,
+        "reconciliation_bundle_rejected": reconciliation_bundle_rejected,
+        "reconciliation_bundle_created": reconciliation is not None,
+        "reconciliation_bundle_sha256": (
+            reconciliation["bundle_sha256"] if reconciliation is not None else None
+        ),
+        "reconciliation_restart_reverified": reconciliation_restart_verified,
+        "reconciliation_process_gate_closed": reconciliation_process_gate_closed,
+        "reconciliation_pending_risk_count": (
+            reconciliation["pending_risk_count"] if reconciliation is not None else None
+        ),
         "actual_rpo_validated": False,
         "actual_rto_validated": False,
         "external_artifact_semantics_validated": False,
@@ -548,6 +636,32 @@ def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_sock
     }
 
 
+def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_socket):
+    _stage("journal-acceptance")
+    journal = _journal(root, target, config, bundle, bundle_sha256)
+    configuration = json.loads(config.read_text())
+    source_credential = Path(configuration["database"]["dsn_files"]["migration"])
+    backup = _backup(
+        root,
+        source_credential,
+        configuration["deployment_id"],
+        configuration["schema_version"],
+        binaries,
+        source_socket,
+        require_populated_graph=False,
+    )
+    chain = _restore_chain(root, *backup, binaries, expect_reconciliation=False)
+    return {
+        "contract": CONTRACT,
+        "current_host_service_health_bound": True,
+        "journal_bundle_sha256": journal["bundle_sha256"],
+        "synthetic_journal_export": True,
+        "synthetic_enospc_observation": True,
+        "real_host_journal_validated": False,
+        **chain,
+    }
+
+
 def _validate(result, external_contacts):
     true_fields = {
         "current_host_service_health_bound",
@@ -561,12 +675,15 @@ def _validate(result, external_contacts):
         "candidate_restart_handoff_reverified",
         "interrupted_bundle_rejected_and_preserved",
         "reconciliation_precondition_rejected",
+        "reconciliation_bundle_rejected",
         "restore_quarantined",
     }
     false_fields = {
         "real_host_journal_validated",
         "off_host_custody_validated",
         "reconciliation_bundle_created",
+        "reconciliation_restart_reverified",
+        "reconciliation_process_gate_closed",
         "actual_rpo_validated",
         "actual_rto_validated",
         "external_artifact_semantics_validated",
@@ -586,6 +703,8 @@ def _validate(result, external_contacts):
         or result.get("database_dump_transport") != "local-fixture-unix-socket"
         or any(result.get(name) is not True for name in true_fields)
         or any(result.get(name) is not False for name in false_fields)
+        or result.get("reconciliation_bundle_sha256") is not None
+        or result.get("reconciliation_pending_risk_count") is not None
         or result.get("accounting_mutations") != 0
         or external_contacts != 0
         or any(

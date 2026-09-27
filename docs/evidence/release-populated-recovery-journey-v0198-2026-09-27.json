@@ -1,0 +1,110 @@
+{
+  "revision": "v0.198-installed-populated-recovery-journey",
+  "date": "2026-09-27",
+  "base_commit": "a3092844d4c08977402c6224f8fecb5d462edb94",
+  "schema": 61,
+  "scope": "fully offline installed user and central accounting journey into populated snapshot, actual disposable dump restore, restart and non-activating reconciliation",
+  "contract": "gpu-platform-installed-release-populated-recovery-journey/v1",
+  "install": {
+    "network_used": false,
+    "source_bridge_used": false,
+    "python_version": "3.12.10",
+    "architecture": "x86_64",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "wheel_manifest_sha256": "910bcfb598719ac61023fb6b7aec0c78b48446fa12120ee934fa9377aaea8570",
+    "dependency_wheels_installed": 31,
+    "product_wheels_installed": 7,
+    "product_modules_imported": 7,
+    "console_entry_points_executed": 23,
+    "temporary_environment_removed": true
+  },
+  "source_journey": {
+    "installed_api_cli_worker": true,
+    "existing_central_admission_and_settlement": true,
+    "simulated_runtime_explicit": true,
+    "api_restart_and_cancel_replay": true,
+    "hold_released": true,
+    "charge_and_resource_ledger": true,
+    "fixture_accounting_mutated": true,
+    "production_accounting_mutated": false,
+    "live_user_program_executed": false
+  },
+  "recovery_journey": {
+    "populated_operational_graph_verified": true,
+    "manufactured_restore_risks": false,
+    "database_snapshot_read_only": true,
+    "actual_custom_pg_dump_created": true,
+    "database_dump_transport": "local-fixture-unix-socket",
+    "actual_local_pg_restore_executed": true,
+    "candidate_database_equals_snapshot": true,
+    "candidate_restart_handoff_reverified": true,
+    "reconciliation_bundle_created": true,
+    "reconciliation_restart_reverified": true,
+    "reconciliation_pending_risk_count": 0,
+    "reconciliation_process_gate_closed": true,
+    "accounting_mutations": 0,
+    "normal_process_start_allowed": false,
+    "credential_issuance_allowed": false,
+    "execution_dispatch_allowed": false,
+    "unknown_state_release_authorized": false,
+    "gpu_physical_return_validated": false,
+    "current_authority_validated": false
+  },
+  "receipt": {
+    "path": ".local/release-populated-recovery-journey-v0198/receipt-final.json",
+    "sha256": "b67e9b4a664cdc8a6ded561a1e4c722668ded5182d40d0bd981cc9d040047614",
+    "mode": "0600",
+    "contains_credentials_dsn_or_entity_identity": false
+  },
+  "negative_and_failure_evidence": [
+    "The populated recovery depth is mutually exclusive and requires the complete lock-bound dependency wheelhouse",
+    "Recovery cannot run without the installed execution and settlement source journey",
+    "A healthy settled database need not manufacture Unknown, pending command, lease, invocation or checkpoint risks",
+    "The candidate database is stopped, restarted and the same handoff and reconciliation bundles are reverified",
+    "A zero-item restored risk register does not open the process gate while external and current authority evidence remains synthetic",
+    "The first offline run was stopped by sandbox Unix-socket denial before PostgreSQL startup and was rerun only with new /tmp fixtures"
+  ],
+  "tests": {
+    "focused_passed": 16,
+    "focused_failed": 0,
+    "related_passed": 150,
+    "related_failed": 0,
+    "related_errors": 0,
+    "related_warnings": 2,
+    "temporary_postgresql_only": true,
+    "latest_collection_files": 246,
+    "latest_collection_tests": 4835,
+    "latest_collection_executed_as_full_suite": false,
+    "previous_full_suite_reference": "v0.189: 4706/4706 passed before the v0.190-v0.198 packaging and journey tests"
+  },
+  "checks": {
+    "ruff": "passed: full repository",
+    "ruff_format": "passed: 759 files",
+    "mypy": "passed: 431 source files",
+    "compileall": "passed: scripts packages tests",
+    "openapi": "current",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2748 fences=balanced"
+  },
+  "live_effects": {
+    "cluster_reads": 0,
+    "cluster_writes": 0,
+    "host_account_changes": 0,
+    "host_service_changes": 0,
+    "systemd_or_real_journal_contacts": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "p2_offline_installed_local_accounting_fixture": true,
+    "p2_live_same_deployment_user_journey": false,
+    "p1_o3_v1_v2": false,
+    "p3_local_populated_restore_reconciliation": true,
+    "p3_disposition_current_authority_or_activation": false,
+    "p3_live_or_release_candidate": false
+  },
+  "next": "Connect the populated reconciliation to the existing disposition and current-authority fail-closed gate, then run the full local regression; actual P1/P2/P3 acceptance still requires approved live inputs"
+}

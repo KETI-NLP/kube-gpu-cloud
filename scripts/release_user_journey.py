@@ -341,9 +341,18 @@ def _validate_execution(
     return workload_id
 
 
-def verify_release_user_journey(environment, root, *, base_env=None, include_execution=False):
+def verify_release_user_journey(
+    environment,
+    root,
+    *,
+    base_env=None,
+    include_execution=False,
+    include_recovery=False,
+):
     environment = Path(environment).resolve()
     root = Path(root).resolve()
+    if include_recovery and not include_execution:
+        raise ValueError("populated recovery journey requires execution journey")
     if not root.is_relative_to(Path("/tmp")):
         raise ValueError("release user journey root must be under /tmp")
     root.mkdir(mode=0o700)
@@ -727,6 +736,37 @@ def verify_release_user_journey(environment, root, *, base_env=None, include_exe
                     "live_cluster_contacted": False,
                     "gpu_execution_attempted": False,
                 },
+            }
+        if include_recovery:
+            if __package__:
+                from scripts.release_populated_recovery_journey import (
+                    CONTRACT as POPULATED_RECOVERY_CONTRACT,
+                )
+                from scripts.release_populated_recovery_journey import (
+                    verify_release_populated_recovery_journey,
+                )
+            else:
+                from release_populated_recovery_journey import (
+                    CONTRACT as POPULATED_RECOVERY_CONTRACT,
+                )
+                from release_populated_recovery_journey import (
+                    verify_release_populated_recovery_journey,
+                )
+
+            source_credential = root / "populated-recovery-source.dsn"
+            _write_private(source_credential, dsn.encode())
+            recovery = verify_release_populated_recovery_journey(
+                environment=environment,
+                root=root / "populated-recovery",
+                env=env,
+                source_credential=source_credential,
+                postgres_bin=postgres.bin,
+                source_socket=postgres.socket,
+            )
+            result = {
+                **result,
+                "contract": POPULATED_RECOVERY_CONTRACT,
+                "populated_recovery_journey": recovery,
             }
         return result
     finally:

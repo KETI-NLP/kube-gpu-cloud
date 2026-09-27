@@ -17,6 +17,8 @@ def result_fixture():
         "restore_quarantine_bundle_sha256": "c" * 64,
         "restore_handoff_bundle_sha256": "d" * 64,
         "database_dump_transport": "local-fixture-unix-socket",
+        "reconciliation_bundle_sha256": None,
+        "reconciliation_pending_risk_count": None,
         "accounting_mutations": 0,
     }
     for name in (
@@ -31,6 +33,7 @@ def result_fixture():
         "candidate_restart_handoff_reverified",
         "interrupted_bundle_rejected_and_preserved",
         "reconciliation_precondition_rejected",
+        "reconciliation_bundle_rejected",
         "restore_quarantined",
     ):
         result[name] = True
@@ -38,6 +41,8 @@ def result_fixture():
         "real_host_journal_validated",
         "off_host_custody_validated",
         "reconciliation_bundle_created",
+        "reconciliation_restart_reverified",
+        "reconciliation_process_gate_closed",
         "actual_rpo_validated",
         "actual_rto_validated",
         "external_artifact_semantics_validated",

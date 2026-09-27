@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.198: [설치형 populated 복원 여정](../../design/release-populated-recovery-journey-v0198.md)은
+설치된 API·CLI·worker와 기존 central settlement가 만든 같은 사용자·회계 DB를 snapshot→actual dump/restore→
+candidate restart→reconciliation에 연결했다. user/closed usage·ledger/rate/priced usage/hold/balance를 populated
+조건으로 삼고 정상 DB에 Unknown·pending 위험을 임의로 만들지 않는다. 집중 **16/16**, 관련 **150/150**, 전체
+4,835건은 수집만 했다. risk item0이어도 합성 external/current authority 때문에 process gate는 닫혀 있다. 다음
+로컬 티켓은 기존 disposition/current-authority 비활성 gate 연결과 전체 회귀다. 실제 P1 source/fence·GPU,
+P2 동일 배포 사용자 여정, P3 host/managed DB/복원 수용은 여전히 별도다.
+
 2026-09-27 v0.197: [동일 설치 package→복구 여정](../../design/release-installed-pilot-recovery-journey-v0197.md)은
 v0.196 current host/service/health에 합성 journal/ENOSPC를 묶고 schema061 read-only snapshot→actual custom dump→
 custody→quarantine→별도 `/tmp` DB actual restore→handoff를 실행했다. candidate restart 재검증과 중단 destination

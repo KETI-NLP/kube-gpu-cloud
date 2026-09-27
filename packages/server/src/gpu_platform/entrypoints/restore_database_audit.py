@@ -358,6 +358,26 @@ def _risks(connection, schema_version=SCHEMA_VERSION):
     return {"counts": values, "blockers": blockers}
 
 
+def _populated_operational_graph(graph, ledger, credit):
+    """Require real user/accounting history, not manufactured pending risks.
+
+    A healthy deployment can legitimately have no Unknown hold, open interval,
+    pending command, access lease, invocation, checkpoint, or serving backend.
+    Those categories remain captured as restore risks when present, but are not
+    prerequisites for proving that a database contains an operational graph.
+    """
+    return (
+        graph["user_specs"] >= 1
+        and graph["closed_intervals"] >= 1
+        and ledger["closed_intervals"] >= 1
+        and ledger["stored_segments"] >= 1
+        and credit["published_rate_versions"] >= 1
+        and credit["priced_usage_rows"] >= 1
+        and credit["hold_rows"] >= 1
+        and credit["balance_periods"] >= 1
+    )
+
+
 def _audit(dsn, *, require_populated_graph):
     with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=3) as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
@@ -372,7 +392,7 @@ def _audit(dsn, *, require_populated_graph):
         credit = _credit(connection)
         graph = _graph(connection)
         risks = _risks(connection)
-        if require_populated_graph and any(count < 1 for count in graph.values()):
+        if require_populated_graph and not _populated_operational_graph(graph, ledger, credit):
             raise ValueError("restore drill graph is incomplete")
         integrity_blockers = []
         if not ledger["ledger_recomputed"]:

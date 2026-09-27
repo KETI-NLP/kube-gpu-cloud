@@ -15,6 +15,7 @@ from gpu_platform.adapters.postgres.bootstrap import ALICE, TENANT
 from gpu_platform.domain.models import Actor, AllocationEvidence, RuntimeResult
 from gpu_platform.entrypoints.restore_database_audit import (
     SNAPSHOT_CONTRACT,
+    _populated_operational_graph,
     database_snapshot,
     verify_restored_database,
 )
@@ -41,6 +42,46 @@ def private(path: Path, value: str):
     path.write_text(value)
     path.chmod(0o600)
     return path
+
+
+def test_populated_requirement_needs_user_accounting_not_manufactured_risks():
+    graph = {
+        "external_identities": 0,
+        "user_specs": 1,
+        "pending_or_issued_commands": 0,
+        "open_intervals": 0,
+        "closed_intervals": 1,
+        "unknown_holds": 0,
+        "placement_or_backend_generations": 0,
+        "unresolved_invocations": 0,
+        "access_leases": 0,
+        "observer_raw_batches": 0,
+        "checkpoint_lineage": 0,
+    }
+    ledger = {"closed_intervals": 1, "stored_segments": 1}
+    credit = {
+        "published_rate_versions": 1,
+        "priced_usage_rows": 1,
+        "hold_rows": 1,
+        "balance_periods": 1,
+    }
+    assert _populated_operational_graph(graph, ledger, credit)
+    graph["unknown_holds"] = 1
+    assert _populated_operational_graph(graph, ledger, credit)
+    for collection, field in (
+        (graph, "user_specs"),
+        (graph, "closed_intervals"),
+        (ledger, "closed_intervals"),
+        (ledger, "stored_segments"),
+        (credit, "published_rate_versions"),
+        (credit, "priced_usage_rows"),
+        (credit, "hold_rows"),
+        (credit, "balance_periods"),
+    ):
+        original = collection[field]
+        collection[field] = 0
+        assert not _populated_operational_graph(graph, ledger, credit)
+        collection[field] = original
 
 
 def pg_bin():

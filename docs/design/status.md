@@ -1,3 +1,33 @@
+# v0.198 현재 상태 — 설치형 사용자·회계 DB의 populated 복원·재조정
+
+2026-09-27 KST. 기준 commit `a309284`, DB schema061.
+[설계](release-populated-recovery-journey-v0198.md)와
+[증거 JSON](../evidence/release-populated-recovery-journey-v0198-2026-09-27.json)을 추가했다.
+
+dependency31+제품7의 새 offline venv에서 설치된 API·CLI·worker와 기존 central admission/settlement가 만든 같은
+신규 `/tmp` 사용자·회계 DB를 read-only populated snapshot→actual custom dump→custody/quarantine→별도 신규
+`/tmp` PostgreSQL restore→handoff→reconciliation에 연결했다. 임의 SQL과 중복 회계기는 없으며 candidate 재시작
+뒤 handoff/reconciliation을 다시 검증했다.
+
+populated 조건은 user spec, closed usage/ledger, published rate, priced usage, hold, balance의 실제 이력이다. 정상
+종료 DB에 불필요한 Unknown/pending/lease/invocation/checkpoint 위험 행을 만들지 않는다. 이번 restored risk item은
+0개였지만 외부 artifact/current authority는 합성이므로 process gate는 계속 닫히고 activation·credential·dispatch·
+Unknown release·GPU 반환은 모두 false다.
+
+집중 **16/16**, 복구·회계 관련 **150/150 통과**(경고2), 최신 전체 수집은 246파일·4,835건이다. 전체 4,835건을
+이번 단계에서 실행한 것은 아니며 v0.189의 4,706/4,706과 구분한다. Ruff/format759, mypy431, compileall,
+OpenAPI/design 검사를 통과했다. offline receipt SHA-256은
+`b67e9b4a664cdc8a6ded561a1e4c722668ded5182d40d0bd981cc9d040047614`다.
+
+이는 실제 user program·cluster/LWS/Volcano/GPU, pilot host/systemd/journal, managed DB/WAL/RPO/RTO, off-host
+custody, current authority, production accounting, P3 RC 수용이 아니다. 다음 로컬 티켓은 populated reconciliation을
+기존 disposition/current-authority 비활성 gate에 연결한 뒤 전체 회귀를 실행하는 것이다. 승인된 실제 P1/P2/P3
+입력이 확보되면 합성 권한을 확대하지 않고 live 수용을 우선한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.197 현재 상태 — 동일 offline 설치의 package→복구 receipt chain
 
 2026-09-27 KST. 기준 commit `59050af`, DB schema061.
