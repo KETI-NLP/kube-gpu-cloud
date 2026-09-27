@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.196: [동일 설치 격리 host 여정](../../design/release-installed-pilot-host-journey-v0196.md)은
+v2 bundle을 account-resolved `/tmp` host root에 materialize하고 실제 unit/credential projection으로 API·worker4를
+성공3 cycle, preflight/start14회 실행했다. health3/TLS probe6, replay·stale CAS, 후보 부분 실패 중단,
+last-known-healthy와 reviewed rollback/재수용을 확인했다. 집중 **67/67**, 관련 **173/173**, 전체 4,790건은 수집만
+했다. 실제 account/UID 전환/systemd/journal/managed DB/cluster/GPU/P3 수용은 아니다. 다음 로컬 티켓은 기존
+journal acceptance→backup custody→restore-drill chain 결합이며 실제 pilot host/managed DB 입력이 오면 우선한다.
+
 2026-09-27 v0.195: [동일 설치 pilot process 여정](../../design/release-installed-pilot-process-journey-v0195.md)은
 v0.194 DB 여정 뒤 offline 설치 entry point로 isolated bundle v2→내구 install-root activation/replay/recovery를
 수행하고 pilot TLS API·worker4를 직접 2회 start/restart했다. DB outage에서 live200·ready503, 복구 뒤 ready200,

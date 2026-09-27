@@ -353,7 +353,13 @@ def _validate(plan, migrated, bootstrap, replay, checked, probe, stable):
 
 
 def verify_release_pilot_database_journey(
-    environment, root, manifest, *, base_env=None, include_process=False
+    environment,
+    root,
+    manifest,
+    *,
+    base_env=None,
+    include_process=False,
+    include_host=False,
 ):
     environment = Path(environment).resolve()
     root = Path(root).resolve()
@@ -382,7 +388,7 @@ def verify_release_pilot_database_journey(
     proxy = None
     sentinel = None
     try:
-        if include_process:
+        if include_process or include_host:
             if __package__:
                 from scripts.release_pilot_process_journey import NoContactListener
             else:
@@ -483,7 +489,7 @@ def verify_release_pilot_database_journey(
             else "https://identity.release.example.test/realm/gpu"
         )
         api_port = 8443
-        if include_process:
+        if include_process or include_host:
             with socket.socket() as listener:
                 listener.bind(("127.0.0.1", 0))
                 api_port = listener.getsockname()[1]
@@ -614,7 +620,7 @@ def verify_release_pilot_database_journey(
             "cluster_contacted": False,
             "gpu_execution_attempted": False,
         }
-        if include_process:
+        if include_process or include_host:
             if __package__:
                 from scripts.release_pilot_process_journey import (
                     verify_release_pilot_process_journey,
@@ -634,10 +640,15 @@ def verify_release_pilot_database_journey(
                 postgres=postgres,
                 private_values=private_values,
                 sentinel=sentinel,
+                include_host=include_host,
             )
             result = {
                 **result,
-                "contract": "gpu-platform-release-pilot-process-journey/v1",
+                "contract": (
+                    "gpu-platform-release-pilot-host-journey/v1"
+                    if include_host
+                    else "gpu-platform-release-pilot-process-journey/v1"
+                ),
                 "process_journey": process_result,
             }
         return result

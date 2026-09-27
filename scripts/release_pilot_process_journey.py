@@ -207,6 +207,7 @@ def verify_release_pilot_process_journey(
     postgres,
     private_values,
     sentinel,
+    include_host=False,
 ):
     environment = Path(environment)
     root = Path(root)
@@ -401,7 +402,7 @@ def verify_release_pilot_process_journey(
             process_cycles,
             sentinel.contacts,
         )
-        return {
+        result = {
             "contract": CONTRACT,
             "isolated_service_bundle_verified": True,
             "distinct_service_accounts_declared": 4,
@@ -427,6 +428,31 @@ def verify_release_pilot_process_journey(
             "systemd_reconciled": False,
             "pilot_host_accepted": False,
         }
+        if include_host:
+            if __package__:
+                from scripts.release_pilot_host_journey import (
+                    verify_release_pilot_host_journey,
+                )
+            else:
+                from release_pilot_host_journey import verify_release_pilot_host_journey
+
+            host_result = verify_release_pilot_host_journey(
+                environment=environment,
+                root=root,
+                env=env,
+                config=config,
+                bundle_directory=bundle_directory,
+                bundle_sha256=digest,
+                private_values=private_values,
+                sentinel=sentinel,
+            )
+            result = {
+                **result,
+                "host_materialized": True,
+                "service_manager_contacted": True,
+                "host_journey": host_result,
+            }
+        return result
     finally:
         for process in reversed(processes):
             _stop(process)

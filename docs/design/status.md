@@ -1,3 +1,27 @@
+# v0.196 현재 상태 — 동일 offline 설치의 격리 host receipt chain
+
+2026-09-27 KST. 기준 commit `1ad8b3c`, DB schema061.
+[설계](release-installed-pilot-host-journey-v0196.md)와
+[증거 JSON](../evidence/release-installed-pilot-host-journey-v0196-2026-09-27.json)을 추가했다.
+
+dependency31+제품7의 새 offline venv에서 DB/process 여정 뒤 v2 bundle을 account-resolved `/tmp` 격리 host root에
+materialize했다. 실제 materialized unit/credential bytes로 API·worker4를 세 번 reconcile하고 pinned TLS health를
+세 번 수용했다. preflight/start14, TLS probe6, stale CAS 거절, 후보 user-serving start 실패의 전 process 중단,
+last-known-healthy 보존, reviewed bundle rollback/replay와 최종 host/service/health current를 확인했다.
+
+집중 **67/67**, 기존 host install·service failure/recovery·health CAS 관련 **173/173 통과**(경고2), 최신 전체 수집은
+244파일·4,790건이다. 전체 4,790건을 이번 단계에서 실행한 것은 아니며 v0.189의 4,706/4,706과 구분한다. 격리
+account는 해석만 했고 host account 생성·실제 UID 전환·systemd/journal/managed DB/IdP/cluster/GPU/production
+accounting/P3 수용은 0이다.
+
+다음 독립 로컬 티켓은 installed host/service/health receipt를 기존 journal acceptance→backup custody→restore-drill
+handoff/reconciliation과 결합하는 P3 package→복구 여정이다. 전용 실제 pilot host/managed DB 또는 실제 P1 authority
+입력이 확보되면 해당 live 수용을 우선한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.195 현재 상태 — 동일 offline 설치의 pilot process 여정
 
 2026-09-27 KST. 기준 commit `d0affa6`, DB schema061.

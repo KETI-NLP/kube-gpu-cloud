@@ -331,6 +331,7 @@ def verify_release_install(
     run_execution_journey=False,
     run_pilot_database_journey=False,
     run_pilot_process_journey=False,
+    run_pilot_host_journey=False,
 ):
     wheel_dir = Path(wheel_dir).resolve()
     uv = Path(uv).resolve()
@@ -347,6 +348,7 @@ def verify_release_install(
         run_execution_journey,
         run_pilot_database_journey,
         run_pilot_process_journey,
+        run_pilot_host_journey,
     )
     if any(journey_depths) and not complete_wheelhouse:
         raise ValueError("release journey requires the complete dependency wheelhouse")
@@ -472,7 +474,7 @@ def verify_release_install(
                 base_env=command_env,
                 include_execution=run_execution_journey,
             )
-        elif run_pilot_database_journey or run_pilot_process_journey:
+        elif run_pilot_database_journey or run_pilot_process_journey or run_pilot_host_journey:
             if __package__:
                 from scripts.release_pilot_database_journey import (
                     verify_release_pilot_database_journey,
@@ -487,7 +489,8 @@ def verify_release_install(
                 root / "pilot-database-journey",
                 manifest,
                 base_env=command_env,
-                include_process=run_pilot_process_journey,
+                include_process=run_pilot_process_journey or run_pilot_host_journey,
+                include_host=run_pilot_host_journey,
             )
         if (
             complete_wheelhouse
@@ -523,7 +526,10 @@ def verify_release_install(
         "release_candidate_accepted": False,
     }
     if journey is not None:
-        if run_pilot_process_journey:
+        if run_pilot_host_journey:
+            journey_contract = "gpu-platform-installed-release-pilot-host-journey/v1"
+            journey_key = "pilot_host_journey"
+        elif run_pilot_process_journey:
             journey_contract = "gpu-platform-installed-release-pilot-process-journey/v1"
             journey_key = "pilot_process_journey"
         elif run_pilot_database_journey:
@@ -557,6 +563,7 @@ def main():
     parser.add_argument("--run-execution-journey", action="store_true")
     parser.add_argument("--run-pilot-database-journey", action="store_true")
     parser.add_argument("--run-pilot-process-journey", action="store_true")
+    parser.add_argument("--run-pilot-host-journey", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     result = verify_release_install(
@@ -571,6 +578,7 @@ def main():
         run_execution_journey=args.run_execution_journey,
         run_pilot_database_journey=args.run_pilot_database_journey,
         run_pilot_process_journey=args.run_pilot_process_journey,
+        run_pilot_host_journey=args.run_pilot_host_journey,
     )
     encoded = json.dumps(result, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     if args.output:
