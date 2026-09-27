@@ -1,8 +1,9 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.201의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.203의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
-수행했다. 후보 객체·Pod·GPU 실행·host 변경·DB/회계 접촉은 없었다.
+수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
+조건으로 모두 정리했다. host NRI·GPU·DB/회계 접촉은 없었다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -31,6 +32,11 @@ registry pull이나 spark-6bd6/ARM64 availability가 아니다. 실제 canary �
 다시 확인한다. import helper·smoke Pod와 임시 egress 정책은 UID 조건 삭제됐고 host staging 파일도 남기지 않았다.
 node-local image를 정리할 때는 실행 container가 없고 해당 두 image reference가 같은 manifest를 가리키는지
 확인한 뒤 reference 단위로 제거한다. content garbage collection을 수동 강제하거나 다른 cached image를 지우지 않는다.
+
+v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은 이름의 Queue는 삭제 확인됐다.
+private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은
+새 directory를 사용하고 기존 결과를 덮어쓰지 않는다. H200 부재는 CPU/source 기능 검증의 복구 장애가 아니며,
+H200 특화 수용을 현재 TITAN RTX/GB10 결과로 대체해서도 안 된다.
 
 사용자는 workstation1을 재설치할 수 있다고 말했지만 실제 재설치 완료를 확인한 상태는 아니다.
 노드 이름이 같아도 UID/boot가 바뀌면 기존 승인·binding을 재사용하지 않는다.

@@ -1,3 +1,30 @@
+# v0.203 현재 상태 — H200 비의존 실제 두 rank 사용자 LWS CPU 수용
+
+2026-09-27 KST. 기준 commit `841228f`, DB schema061.
+[설계](h200-independent-user-lws-v0203.md)와
+[증거 JSON](../evidence/h200-independent-user-lws-v0203-2026-09-27.json)을 추가했다.
+
+현재 Rancher local에는 H200이 없지만 H200은 P1 source/LWS/정산 기능 gate의 필수 조건이 아니다.
+기존 live runner를 현재 Cluster Owner kubeconfig로 실행해 새 전용 namespace/Queue/짧은 executor token과
+product compiler/runtime으로 사용자 Python 프로그램을 실제 LWS+Volcano 두 rank에 띄웠다. amd64
+`workstation1`과 arm64 `spark-6bd6`의 Pod UID를 관측했고 두 rank 모두 합산 결과20을 냈다. GPU request는0이다.
+
+LWS UID `e651f3d6…e89f`, Pod UID2개와 controller/node currentness를 기록했다. 생성 객체10개는 UID 조건으로
+모두 정리했고 namespace/Queue/LWS/Pod 잔존0, executor token은 정리 후401이다. 첫 실행은 잘못된 과거
+manifest List를 stack receipt로 넣어 cluster write 전 KeyError로 끝났고 수용 결과에서 제외했다.
+
+관련 compiler/runtime/user-serving 3파일은 sandbox의 `/tmp` PostgreSQL socket 제한 실행을 제외하고
+**104/104 통과**(경고2)했다. 최신 전체 수집은 v0.202의4,878건이고 이번 변경 후 전체 실행은 하지 않았다.
+
+이는 실제 CPU LWS 기능 재수용이지만 NRI raw/head/ACK/replay, current allocation/fence/physical release,
+중앙 usage/release·원장·Credit, GPU 실행은 아직 아니다. 다음 티켓은 같은 H200 비의존 경로에서 user LWS가
+살아 있는 동안 fresh registration과 owner-private journal→한 번짜리 workstation1 NRI canary→기존 중앙
+settlement를 연결하는 것이다. 현재 TITAN RTX/GB10 기능 GPU 수용 뒤 H200 driver/NCCL·메모리·성능은 별도다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.202 현재 상태 — target-bound canary 신원·node-local observer 실행
 
 2026-09-27 KST. 기준 commit `9c6224b`, DB schema061.

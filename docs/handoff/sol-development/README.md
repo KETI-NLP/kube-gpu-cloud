@@ -5,13 +5,13 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.202/schema061은 canary node/ServiceAccount runtime 신원을 target-bound로 고치고 현재 source의 AMD64 observer를
-무네트워크 빌드해 TITAN RTX `workstation1` containerd exact digest에서 실제 non-root/read-only smoke와8객체
-admission을 통과했다. 임시 Pod·egress는 UID 조건 정리했고 node-local image만 남았다. 실제 NRI source·host 권한·GPU·
-회계는 아직 실행하지 않았다. H200은 이 기능 pilot의 선행 조건이 아니며 H200/ARM64·registry pull은 별도 수용한다.
-최신 전체 실행은 v0.200의4,867/4,867이고 현재 수집4,878건 전체 재실행은 아직이다. 기준 hash/index는 과거 재현용으로
-보존하며 status 상단과 `git log -1`을 우선한다. 다음은 actual user LWS registration→rollback 가능한 UID10001
-socket/journal→receipt-bound canary→raw/head/ACK/replay의 기존 settlement 수용이다.
+v0.203/schema061은 H200 없는 현재 Rancher local에서 product compiler/runtime으로 amd64+arm64 실제 사용자 LWS
+두 rank CPU 프로그램을 실행해 두 결과20, GPU request0, 생성/UID조건 정리10/10과 잔존0을 확인했다. 따라서 H200은
+P1 기능 pilot의 선행 조건이 아니며 마지막 H200 driver/NCCL·메모리·성능 수용으로 분리한다. v0.202의 target-bound
+observer image/admission은 유지되지만 실제 NRI source·host journal·authority·회계는 아직 실행하지 않았다. 최신 전체
+실행은 v0.200의4,867/4,867이고 현재 수집4,878건 전체 재실행은 아직이다. 기준 hash/index는 과거 재현용으로 보존하며
+status 상단과 `git log -1`을 우선한다. 다음은 실제 LWS가 살아 있는 동안 fresh registration→UID10001 journal→
+한 번짜리 canary→raw/head/ACK/replay의 기존 settlement 수용이다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

@@ -1,0 +1,133 @@
+{
+  "revision": "v0.203-h200-independent-user-lws",
+  "date": "2026-09-27",
+  "base_commit": "841228f",
+  "schema": 61,
+  "scope": "Actual two-rank CPU user LWS acceptance on the current non-H200 Rancher cluster",
+  "cluster": {
+    "uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "server_version": "v1.35.5+rke2r2",
+    "client_version": "v1.35.3",
+    "node_inventory_count": 3,
+    "h200_label_matches": 0,
+    "h200_present": false,
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "architecture": "amd64",
+        "ready": true,
+        "gpu_product": "NVIDIA-TITAN-RTX",
+        "gpu_capacity": 1
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "architecture": "arm64",
+        "ready": true,
+        "gpu_product": "NVIDIA-GB10",
+        "gpu_capacity": 1
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "boot_id": "8ad38e0d-3c6d-4fe6-96dd-515d025c6a64",
+        "architecture": "amd64",
+        "ready": true,
+        "gpu_product": null,
+        "gpu_capacity": null
+      }
+    ]
+  },
+  "live_execution": {
+    "runner": "scripts/validate_user_lws_runtime_live.py",
+    "variant": "sum",
+    "started_at": "2026-09-27T11:40:28.983827+00:00",
+    "finished_at": "2026-09-27T11:41:28.192402+00:00",
+    "namespace": "gp-serving-user-a6a89ba9eb",
+    "namespace_uid": "bfa6bd11-d77d-4ec4-8ad3-b2e7e7b902aa",
+    "queue_uid": "72ba79db-a79e-4cd9-830f-83ae4c5b6290",
+    "lws_uid": "e651f3d6-7d88-40ac-93ec-98ae22efe89f",
+    "gpu_requests": 0,
+    "state": "GroupReady",
+    "pods": [
+      {
+        "rank": 0,
+        "name": "gp-group-a72b9305bafe4634b18eb67a13d046ea-0",
+        "uid": "a86573e6-d01a-4ba7-b499-c127b7c2d4cd",
+        "node": "workstation1",
+        "result": 20
+      },
+      {
+        "rank": 1,
+        "name": "gp-group-a72b9305bafe4634b18eb67a13d046ea-0-1",
+        "uid": "9115b7d5-ffa5-45fc-b925-5dfd9212f0fe",
+        "node": "spark-6bd6",
+        "result": 20
+      }
+    ],
+    "passed": true,
+    "public_admission": false,
+    "credit_settled": false
+  },
+  "artifacts": {
+    "private_directory": "/tmp/gpu-platform-user-lws-v0203a",
+    "result_sha256": "41c1236f3cd178cd31c134c5adf023526542a5ad8f78634447a413a8b6bbd4ba",
+    "route_sha256": "fd3e25c4ed78bc74bacacedd7e2c6f18282ed64a9245eb3952ca8534b536d3ce",
+    "group_sha256": "4052dbbbcaad26c42f163effe502a93d0ab3f7c33ea2f3e21442d99420b42ebd",
+    "credential_committed": false,
+    "secret_output_recorded": false
+  },
+  "cleanup": {
+    "created_objects": 10,
+    "uid_guarded_cleanup_objects": 10,
+    "remaining_objects": 0,
+    "namespace_absent": true,
+    "queue_absent": true,
+    "owned_lws_absent": true,
+    "owned_pods_absent": true,
+    "executor_after_cleanup_status": 401,
+    "host_changes": 0,
+    "existing_pilot_bootstrap_changed": false
+  },
+  "failed_attempts": [
+    {
+      "reason": "A manifest List rather than the stack installation receipt was supplied as --stack-record",
+      "result": "KeyError before any cluster object creation",
+      "created_objects": 0,
+      "counted_as_acceptance": false
+    },
+    {
+      "reason": "Sandbox denied the temporary PostgreSQL Unix socket",
+      "result": "82 passed and 22 setup errors; excluded from product verdict",
+      "counted_as_acceptance": false
+    }
+  ],
+  "tests": {
+    "files": 3,
+    "cases": 104,
+    "passed": 104,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 2,
+    "temporary_postgresql_only": true,
+    "preserved_database_contacts": 0,
+    "whole_suite_collected": 4878,
+    "whole_suite_passed": null
+  },
+  "acceptance": {
+    "h200_required_for_cpu_user_lws": false,
+    "actual_user_lws_cpu_execution": true,
+    "actual_two_rank_result": true,
+    "p1_o3_live_authority": false,
+    "nri_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_functional_acceptance": false,
+    "h200_specific_acceptance": false,
+    "p2_live": false,
+    "p3": false
+  },
+  "next": "Keep an actual user LWS UID alive while running a fresh workstation1 NRI registration and one-shot observer, then verify durable raw/head/ACK/replay and reuse the existing central settlement path"
+}

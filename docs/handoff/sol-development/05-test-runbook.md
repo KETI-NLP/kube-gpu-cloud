@@ -727,6 +727,26 @@ delivery0, central current head drift/철회, 잘못된 origin/source set/privat
 전체 suite는 4,703건을 collect-only 했으며 실행 통과 수와 합산하지 않는다. live read-only preflight의
 `NotReadyForAuthorityAcceptance`는 로컬 10/10이나 77/77로 승격하지 않는다.
 
+v0.203의 H200 비의존 실제 사용자 LWS CPU 재수용은 Cluster Owner kubeconfig를 owner-private `/tmp` 경로에서만
+사용하고, 이전 LWS/Volcano 설치 receipt를 명시한다. 새 전용 namespace/Queue와 GPU request0의 두 rank를 만들고
+마지막에 기록 UID로 모두 정리하므로 실제 cluster 쓰기다. 실행 전 node/controller/image currentness와 허용 범위를
+확인한다.
+
+```bash
+PYTHONPATH=packages/server/src:packages/agent/src:packages/contracts/src:packages/evidence/src \
+  .venv/bin/python scripts/validate_user_lws_runtime_live.py \
+  --kubeconfig /tmp/gpu-platform-pilot-v0201/kubeconfig \
+  --directory /tmp/gpu-platform-user-lws-v0203a \
+  --stack-record .local/serving-v037/stack-install.json \
+  --variant sum
+```
+
+현재 결과는 `preflight→dependencies→created→structural-ready→two-rank-result→passed and cleaned`이며 두 rank
+결과20, 생성/정리10/10, 잔존0이다. `stack.json`은 manifest List이고 `stack-install.json`만 설치 receipt다. 첫
+잘못된 입력은 cluster write 전 KeyError로 중단됐으며 통과 수에 포함하지 않는다. result의 `passed=true`만 보지 말고
+`remaining=[]`, namespace/Queue/LWS/Pod 부재와 cleanup UID를 별도 대조한다. 이 시험은 NRI/authority/정산이나
+H200/GPU 수용이 아니다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

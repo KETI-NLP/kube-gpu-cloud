@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.203: [H200 비의존 실제 사용자 LWS CPU 수용](../../design/h200-independent-user-lws-v0203.md)은
+현재 H200 없는 Rancher local에서 새 전용 namespace/Queue와 product compiler/runtime을 사용해
+`workstation1` amd64 + `spark-6bd6` arm64 두 rank 사용자 Python 프로그램을 실제 실행했다. GroupReady와
+Pod UID2개, 두 rank 결과20을 확인했고 GPU request0, 생성/UID조건 정리10/10, 잔존0이다. H200은 이 기능
+gate의 필수가 아니며 별도 driver/NCCL·메모리·성능 수용으로 남긴다. 이는 NRI/authority/정산 수용은 아니다.
+관련 compiler/runtime/user-serving 3파일은 새 `/tmp` PostgreSQL에서 104/104 통과했다.
+다음 필수 티켓은 실제 LWS가 살아 있는 동안 fresh NRI registration/journal→한 번짜리 Sync/StateChange→
+raw/head/ACK/replay→기존 settlement의 P1-O3/V1 수용이다.
+
 2026-09-27 v0.202: [target-bound canary와 node-local image](../../design/nri-s1-live-image-identity-v0202.md)는
 과거 node/namespace runtime hardcode를 제거하고 target node·ServiceAccount 주체→SelfSubjectReview·cluster/
 Node UID/boot/Ready/runtime 재검사를 연결했다. 현재 source/lock으로 AMD64 observer를 무네트워크 빌드하고
