@@ -1,7 +1,8 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 이 문서의 과거 클러스터 값은 식별 대조용이다. 현재 healthy/실행 가능하다는 선언이 아니다.
-이번 문서 작성에서는 개발 호스트와 파일 존재만 읽기 확인했으며 클러스터 접속·설치·GPU 실행은 하지 않았다.
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.201의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
+수행했다. 후보 객체·Pod·GPU 실행·host 변경·DB/회계 접촉은 없었다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -11,13 +12,18 @@
 | 상위 workspace | `/home/san/backup/gpu_platform` | 첨부에서 시작한 설계/개발 작업 공간 |
 | 개발 호스트 | san-Precision-5820-Tower / x86_64 / Python3.12.10 | 이번 인계 작성 중 read-only 확인 |
 | 개발 호스트 IP | 과거10.1.92.1 | CPU composition의 DB 연결에 사용한 값, 새 실행 전 현재 network 대조 |
-| test kubeconfig | `/home/san/.codex/attachments/2f28e0cb-c19f-4be8-a57b-7e2cf3aeeb32/test_cluster.yaml` | 이번에 파일 존재만 확인. 내용·token을 출력/커밋하지 않음 |
+| 현재 Rancher kubeconfig | 사용자 첨부를 owner-private `/tmp`로 복사 | Cluster Owner 확인. 내용·token은 출력/커밋하지 않으며 영구 경로로 간주하지 않음 |
 | API endpoint | 과거 `https://10.1.92.12:6443` | 지정 테스트 클러스터 식별 기준 |
 | cluster 식별 UID | `6ed4093c-ef08-4bab-947c-d60283ac91d1` | 과거 kube-system UID 기준. context 이름만으로 대체하지 않음 |
 | CA SHA256 | `9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86` | 과거 승인 연결의 CA pin |
 | workstation1 | 10.1.92.11 / amd64 / worker / TITAN RTX | UID cc37d04e-4cc6-4613-b278-7b1f5ee6bea2, 최신 GPU/driver/건강 재검사 필요 |
 | spark-6bd6 | 10.1.92.13 / arm64 / worker / NVIDIA GB10 | UID 3b7cf6ae-2634-45f6-9296-55f72f24035e, 최신 GPU/driver/건강 재검사 필요 |
 | workstation2 | control-plane/etcd, 마지막 기록 cordoned | UID ac30ad63-82a6-4248-b35c-9f9a96446ba6. 일반 worker로 가정하지 않음 |
+
+v0.201 current 확인에서 `workstation1`은 TITAN RTX1·Ready/schedulable, `spark-6bd6`은 GB10 1·
+Ready/schedulable, `workstation2`는 GPU0·cordoned였다. LWS controller와 Volcano deployment3은 각 1/1 Ready다.
+H200은 없으며 일반 기능 pilot은 이 두 GPU 모델로 진행할 수 있다. H200 driver/NCCL·메모리·성능·실기종 호환은
+H200 target이 생긴 뒤 별도 실행한다.
 
 사용자는 workstation1을 재설치할 수 있다고 말했지만 실제 재설치 완료를 확인한 상태는 아니다.
 노드 이름이 같아도 UID/boot가 바뀌면 기존 승인·binding을 재사용하지 않는다.

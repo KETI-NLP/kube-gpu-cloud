@@ -1,0 +1,153 @@
+{
+  "revision": "v0.201-nri-s1-live-admission",
+  "date": "2026-09-27",
+  "base_commit": "627985b",
+  "schema": 61,
+  "cluster": {
+    "context": "local-direct-s1-v0201",
+    "server": "https://10.1.92.12:6443",
+    "ca_sha256": "9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86",
+    "uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "lws_controller": {
+      "uid": "1fcaea6e-988b-4ce1-9f6f-0211e3120a56",
+      "ready": 1,
+      "desired": 1
+    },
+    "volcano_deployments_ready": "3/3"
+  },
+  "nodes": [
+    {
+      "name": "workstation1",
+      "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "architecture": "amd64",
+      "gpu_product": "NVIDIA-TITAN-RTX",
+      "gpu_allocatable": 1,
+      "ready": true,
+      "schedulable": true,
+      "pilot_target": true
+    },
+    {
+      "name": "spark-6bd6",
+      "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+      "architecture": "arm64",
+      "gpu_product": "NVIDIA-GB10",
+      "gpu_allocatable": 1,
+      "ready": true,
+      "schedulable": true,
+      "pilot_target": false
+    },
+    {
+      "name": "workstation2",
+      "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+      "gpu_allocatable": 0,
+      "ready": true,
+      "schedulable": false,
+      "pilot_target": false
+    }
+  ],
+  "hardware_acceptance": {
+    "functional_pilot_requires_h200": false,
+    "h200_present": false,
+    "h200_driver_nccl_memory_performance_validated": false
+  },
+  "bootstrap": {
+    "label": "gpu-platform.dev/pilot=v0201",
+    "persistent_object_count": 13,
+    "candidate_object_count": 0,
+    "pod_count": 0,
+    "long_lived_token_secret_count": 0,
+    "objects": [
+      ["Namespace", "", "gpu-platform-pilot-system-v0201", "1d01e9a3-f032-4b42-bdb7-26fa31961818"],
+      ["Namespace", "", "gpu-platform-pilot-trial-v0201", "486d981e-c04b-4fc2-b7f7-6dfc127aa2c0"],
+      ["ServiceAccount", "gpu-platform-pilot-system-v0201", "s1-admission", "f39085c2-501f-45a9-be43-1569ad1f7ea8"],
+      ["Role", "gpu-platform-pilot-system-v0201", "s1-admission", "0365735b-22cb-40e0-a5ce-50e0a1f1e882"],
+      ["RoleBinding", "gpu-platform-pilot-system-v0201", "s1-admission", "44ab4092-8bf0-4aac-93eb-205a7a16314e"],
+      ["ResourceQuota", "gpu-platform-pilot-system-v0201", "bounded", "ca07f090-af09-42ad-9565-8893d1156b98"],
+      ["NetworkPolicy", "gpu-platform-pilot-system-v0201", "default-deny", "95404823-4f7e-4175-9e8e-8737c44c6034"],
+      ["Role", "gpu-platform-pilot-trial-v0201", "s1-admission", "f84963f7-8135-4813-8c7e-696c724abc72"],
+      ["RoleBinding", "gpu-platform-pilot-trial-v0201", "s1-admission", "20f48283-5b0f-4a9f-9c2d-1fc4ab86e62c"],
+      ["ResourceQuota", "gpu-platform-pilot-trial-v0201", "bounded", "c531936c-7b4b-4e76-9833-5f71c94fc4ab"],
+      ["NetworkPolicy", "gpu-platform-pilot-trial-v0201", "default-deny", "1304f3a6-b600-43f1-abf0-19ce0cad50cd"],
+      ["ClusterRole", "", "s1-pilot-installer-v0201", "d2654775-a7bf-48ce-af84-163506e3ac29"],
+      ["ClusterRoleBinding", "", "s1-pilot-installer-v0201", "8292337c-fc59-4b11-8bc8-ab1750ae0076"]
+    ]
+  },
+  "credential_boundary": {
+    "expected_subject": "system:serviceaccount:gpu-platform-pilot-system-v0201:s1-admission",
+    "short_lived_token_duration": "1h",
+    "token_printed_or_tracked": false,
+    "rancher_admin_impersonation_result_used_as_evidence": false,
+    "direct_self_subject_review_passed": true,
+    "access_review_cases": 13,
+    "access_review_expected_results": 13
+  },
+  "registration": {
+    "source_id": "619fca09-944d-479d-b40c-c97d95499ade",
+    "digest": "c714158c83a50787d577c148560aef674f7eb374ed60d20b9671648c07fcb657",
+    "target_digest": "d8146880a5ec769ad7bc671ca168e2f476f594097f93caec9977b9112e9b6fc5",
+    "preflight_only": true,
+    "actual_source_authority": false,
+    "pod_uid_basis": "current NVIDIA device-plugin pod on workstation1",
+    "private_key_printed_or_tracked": false
+  },
+  "images": {
+    "observer_reference": "local.invalid/gpu-platform-nri-s1@sha256:a3c7dec942a7c7030aa6953a5d18485ee56c03a70db76360fa22fc04c555eb1f",
+    "observer_local_content_id_verified": true,
+    "observer_registry_repo_digest_verified": false,
+    "observer_pullable": false,
+    "cpu_reference": "nvcr.io/nvidia/pytorch@sha256:4bf906c628d572681a977681765a44a3c1d7e34b39633b7160a84de707608139"
+  },
+  "live_admission": {
+    "first_attempt": "failed_closed_before_dry_run_on_core_group_response_omission",
+    "compatibility_fix": "normalize only an omitted core API group to the requested empty group before exact attribute comparison",
+    "final_individual_dry_runs": 8,
+    "final_passed": 8,
+    "field_validation": "Strict",
+    "manifest_digest": "07d969f1c5112f4a2cc62928004dc12d66842ba00418c30d9c38c958e5707039",
+    "receipt_sha256": "e61c13b1735c3cc4ac119fe11ec25a71db246487ddf21475898a6e325870a6df",
+    "receipt_mode": "0600",
+    "actual_create_issued": false,
+    "candidate_objects_persisted": 0,
+    "generated_uids_recorded": false
+  },
+  "host_preflight": {
+    "nri_parent": "/run/nri root:root 0700",
+    "nri_socket": "/run/nri/nri.sock root:root 0755",
+    "journal_root_present": false,
+    "uid_10001_can_connect": false,
+    "host_changes": 0
+  },
+  "tests": {
+    "focused_after_compatibility_fix": "114/114 passed with 2 warnings",
+    "expanded_related_after_all_changes": "148/148 passed with 2 warnings",
+    "current_collected_total": 4872,
+    "full_suite_last_run": "v0.200: 4867/4867",
+    "full_suite_run_for_v0201": false
+  },
+  "effects": {
+    "persistent_bootstrap_objects": 13,
+    "candidate_objects": 0,
+    "pods": 0,
+    "gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "central_accounting_writes": 0,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "live_target_identity": true,
+    "live_minimum_subject_boundary": true,
+    "live_kubernetes_admission": true,
+    "observer_image_pullable": false,
+    "host_socket_and_journal": false,
+    "actual_nri_source": false,
+    "same_lws_raw_head_ack_replay": false,
+    "p1_o3_v1": false,
+    "p1_v2_gpu": false,
+    "p2_live": false,
+    "p3_live": false,
+    "install_authorized": false
+  },
+  "next": "Publish or otherwise supply a reviewed pullable multi-arch observer digest and prepare rollback-safe UID10001 NRI socket/journal access on the isolated pilot node; then run one receipt-bound canary and connect its durable raw/head/ACK/replay to the existing observation-to-settlement path"
+}

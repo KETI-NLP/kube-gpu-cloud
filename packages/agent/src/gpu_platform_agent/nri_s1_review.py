@@ -120,7 +120,12 @@ def _metadata(row, namespace):
 def _pod(spec, service_account):
     check(
         spec.get("serviceAccountName") == service_account
-        and spec.get("securityContext") == {"runAsUser": 10001, "runAsNonRoot": True}
+        and spec.get("securityContext")
+        == {
+            "runAsUser": 10001,
+            "runAsNonRoot": True,
+            "seccompProfile": {"type": "RuntimeDefault"},
+        }
         and spec.get("hostNetwork", False) is False
         and spec.get("hostPID", False) is False
         and spec.get("hostIPC", False) is False

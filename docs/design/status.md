@@ -1,3 +1,31 @@
+# v0.201 현재 상태 — 실제 S1 target 최소 권한·8객체 admission
+
+2026-09-27 KST. 기준 commit `627985b`, DB schema061.
+[설계](nri-s1-live-admission-v0201.md)와
+[증거 JSON](../evidence/nri-s1-live-admission-v0201-2026-09-27.json)을 추가했다.
+
+Rancher local 클러스터의 direct API·CA, 두 전용 namespace UID와 `workstation1` UID/boot를 고정하고
+1시간 전용 ServiceAccount token으로 실제 주체와13개 허용/차단 권한을 검증했다. 격리 bootstrap 객체13개는
+UID와 함께 보존했고 candidate 객체·Pod·장기 token Secret은0이다. TITAN RTX·GB10은 Ready이며 H200은 없지만
+이번 신원/RBAC/admission 기능 pilot에는 H200이 필요하지 않다. H200 driver/NCCL·메모리·성능 수용은 별도다.
+
+첫 live admission은 Kubernetes가 core API의 빈 group을 응답에서 생략해 fail-closed했다. 누락된 core group만
+빈 값으로 정상화하고 나머지 access attributes를 exact 비교하도록 수정했다. DaemonSet/Job에는 Pod-level
+RuntimeDefault seccomp를 추가하고 reviewer가 누락·Unconfined를 거절한다. 수정 뒤 현재 주체/access를 객체마다
+재검사한 ServiceAccount·ConfigMap·Role·ClusterRole·RoleBinding·ClusterRoleBinding·DaemonSet·Job
+server-side Strict dry-run **8/8 통과**했다. 후보 객체와 Pod는 최종0이고 실제 CREATE·GPU·회계·DB 접촉은 없다.
+
+관련8파일 **148/148 통과**(경고2), 최신 전체 수집은 **4,872건**이다. v0.200 전체 회귀는
+**4,867/4,867**이며 이번 변경 후 4,872건 전체 재실행은 아직 아니다. registration은 preflight-only이고
+observer image는 로컬 content ID만 있어 pullable=false다. host의
+`/run/nri` 0700과 journal root 부재 때문에 UID10001 source는 아직 실행할 수 없고 host 변경도 하지 않았다.
+따라서 P1-O3/V1/V2·P2/P3는 미완료다. 다음 티켓은 pullable multi-arch observer와 rollback 가능한 UID10001
+NRI socket/journal 준비→receipt-bound canary→동일 LWS raw/head/ACK/replay의 기존 settlement 수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.200 현재 상태 — 최신 소스 4,867건 전체 로컬 회귀
 
 2026-09-27 KST. 기준 commit `45d280c`, DB schema061.

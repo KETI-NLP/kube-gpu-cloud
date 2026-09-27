@@ -98,7 +98,11 @@ def candidate(registered):
             "template": {
                 "spec": {
                     "serviceAccountName": "boundary-observer1",
-                    "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
+                    "securityContext": {
+                        "runAsUser": 10001,
+                        "runAsNonRoot": True,
+                        "seccompProfile": {"type": "RuntimeDefault"},
+                    },
                     "automountServiceAccountToken": True,
                     "hostNetwork": False,
                     "hostPID": False,
@@ -175,7 +179,11 @@ def candidate(registered):
             "template": {
                 "spec": {
                     "restartPolicy": "Never",
-                    "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
+                    "securityContext": {
+                        "runAsUser": 10001,
+                        "runAsNonRoot": True,
+                        "seccompProfile": {"type": "RuntimeDefault"},
+                    },
                     "affinity": observer["spec"]["template"]["spec"]["affinity"],
                     "schedulingGates": [{"name": "gpu-platform.dev/source-ready"}],
                     "automountServiceAccountToken": False,
@@ -506,6 +514,20 @@ def test_candidate_requires_one_non_root_projected_token_owner(field):
     else:
         pod["containers"][0]["securityContext"]["runAsNonRoot"] = False
     with pytest.raises(ValueError, match="S1PodBoundary|S1ContainerBoundary"):
+        review_candidate(rows, registered, node_name="workstation1")
+
+
+@pytest.mark.parametrize("kind", ["DaemonSet", "Job"])
+@pytest.mark.parametrize("change", ["missing", "unconfined"])
+def test_candidate_requires_runtime_default_seccomp_for_every_pod(kind, change):
+    _, registered = registration()
+    rows = candidate(registered)
+    pod = next(row for row in rows if row["kind"] == kind)["spec"]["template"]["spec"]
+    if change == "missing":
+        pod["securityContext"].pop("seccompProfile")
+    else:
+        pod["securityContext"]["seccompProfile"] = {"type": "Unconfined"}
+    with pytest.raises(ValueError, match="S1PodBoundary"):
         review_candidate(rows, registered, node_name="workstation1")
 
 

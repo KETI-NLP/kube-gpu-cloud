@@ -907,6 +907,12 @@ expected subject와 정확한 좁은 권한, CA/token, pullable image digest, ho
 rollback 범위를 승인받은 뒤에만 실행한다. 공유 기본 namespace나 과거 target에
 대입하지 않는다.
 
+v0.201에서 실제 Kubernetes SelfSubjectAccessReview 응답은 core API group의 빈 문자열을 생략했다. 현재 코드는
+그 **누락 한 경우만** 요청의 빈 core group으로 정상화하고 다른 속성은 exact 비교한다. Rancher 관리자 자격의
+`kubectl auth can-i --as` 결과를 하위 ServiceAccount 권한 증거로 쓰지 말고, 짧은 수명 TokenRequest 자격으로
+direct API의 SelfSubjectReview/AccessReview를 실행한다. H200은 이 admission 단계의 선행 조건이 아니다.
+실제 GPU 계산/H200 특화 수용은 이후 별도 gate다.
+
 ```bash
 gpu-platform-nri-s1-pilot-admission \
   --registration-file /absolute/private/path/registration.json \

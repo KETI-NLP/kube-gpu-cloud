@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.201: [실제 S1 admission](../../design/nri-s1-live-admission-v0201.md)은 Rancher local의
+direct API/CA·전용 두 namespace·`workstation1` UID/boot와 최소 권한 ServiceAccount를 고정했다. 실제 token
+SelfSubjectReview/AccessReview13건과8객체 Strict dry-run이 통과했고 candidate/Pod는0이다. live에서 발견한 core
+API group 응답 생략을 fail-closed 상태에서 수정하고 exact 정상화 회귀와 Pod RuntimeDefault seccomp 경계를
+추가했다. H200은 없지만 admission 기능 검증에는 필요하지 않으며 H200 특화 수용은 별도다. preflight-only
+registration, pullable=false observer와 `/run/nri` 0700·journal root 부재 때문에 실제 source/host/GPU/회계
+수용은 아니다. 다음 필수 티켓은 pullable multi-arch observer와 rollback 가능한 UID10001 host 준비 후 한 번의
+receipt-bound canary, 이어 동일 LWS raw/head/ACK/replay→기존 settlement의 P1-O3/V1 수용이다.
+
 2026-09-27 v0.200: [최신 전체 로컬 회귀](../../design/local-full-regression-v0200.md)는 245개 테스트 파일·
 4,867건을 네 비중복 shard로 실행했다. 최초 sandbox의 socket/localhost/PostgreSQL 권한 실패는 제품 판정에서
 제외하고 보존했으며, 같은 목록을 새 `/tmp` fixture 환경에서 재실행해 **4,867/4,867 통과**, 실패·오류·건너뜀0을

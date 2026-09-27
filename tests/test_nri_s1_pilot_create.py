@@ -9,6 +9,7 @@ from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
 from gpu_platform_agent.nri_s1_pilot_create import (
     SELF_SUBJECT_ACCESS_REVIEW,
     SELF_SUBJECT_REVIEW,
+    _current_authority,
 )
 from gpu_platform_agent.nri_s1_pilot_create import (
     _create_next_pilot_object as create_next_pilot_object,
@@ -34,6 +35,8 @@ class PilotCreateAPI(PilotAPI):
         self.node_drift_after_result_get = False
         self.create_posts = []
         self.access_attributes = []
+        self.omit_empty_group = False
+        self.returned_group = None
 
     def request(self, method, path, body=None):
         if method == "POST" and path == SELF_SUBJECT_REVIEW:
@@ -46,10 +49,16 @@ class PilotCreateAPI(PilotAPI):
         if method == "POST" and path == SELF_SUBJECT_ACCESS_REVIEW:
             self.calls.append((method, path))
             self.access_attributes.append(copy.deepcopy(body["spec"]["resourceAttributes"]))
+            response_spec = copy.deepcopy(body["spec"])
+            attributes = response_spec["resourceAttributes"]
+            if self.omit_empty_group and attributes.get("group") == "":
+                attributes.pop("group")
+            if self.returned_group is not None:
+                attributes["group"] = self.returned_group
             return {
                 "apiVersion": "authorization.k8s.io/v1",
                 "kind": "SelfSubjectAccessReview",
-                "spec": copy.deepcopy(body["spec"]),
+                "spec": response_spec,
                 "status": {"allowed": self.allow, "denied": not self.allow},
             }
         if method == "POST":
@@ -158,6 +167,21 @@ def test_all_eight_create_port_calls_have_scoped_access_checks(tmp_path):
             _object_path(row).rsplit("/", 1)[0] for row in journal.items
         }
         assert target["system_namespace"] != target["trial_namespace"]
+    finally:
+        journal.close()
+
+
+def test_current_authority_accepts_only_kubernetes_core_group_omission(tmp_path):
+    _, _, _, journal, api = fixture(tmp_path)
+    try:
+        core = next(row for row in journal.items if row["kind"] == "ServiceAccount")
+        api.omit_empty_group = True
+        _current_authority(api, core, SUBJECT)
+
+        non_core = next(row for row in journal.items if row["kind"] == "DaemonSet")
+        api.returned_group = ""
+        with pytest.raises(ValueError, match="S1PilotCreateAccessDenied"):
+            _current_authority(api, non_core, SUBJECT)
     finally:
         journal.close()
 

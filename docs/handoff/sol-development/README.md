@@ -4,7 +4,13 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신 v0.196/schema061은 dependency wheel31과 제품 wheel7을 source bridge 없는 새 venv에 완전 offline 설치하고 TLS DB role5·API/worker 뒤 v2 bundle을 account-resolved `/tmp` host root에 materialize했다. 실제 materialized unit/credential로 성공 reconcile3·health3, 후보 부분 실패 중단과 reviewed rollback을 통과했다. 최신 4,790건은 수집 수이며 전체 실행 수가 아니다. 이는 P2 package→isolated-host local fixture gate일 뿐 실제 host account/UID 전환/systemd/journal/managed DB/IdP/cluster/GPU/P3 RC 수용은 아니다. H200 API와 LWS/Volcano CRD는 있지만 Kubeflow/Istio 공유 namespace·default ServiceAccount이고 LWS CREATE/DELETE, NetworkPolicy·ResourceQuota CREATE와 host/source 권한이 없어 `NotReadyForAuthorityAcceptance`와 `NotReadyForServingAcceptance`다. 이 인계의 기준 hash/index는 과거 재현용으로 보존하며, 현재 작업은 status 상단과 `git log -1`을 우선한다. 실제 pilot source/사용자 LWS live 수용·host 설치·GPU 반환·실제 SSO/운영 배포·restore drill 전체 수용은 아직 아니다.
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
+v0.201/schema061은 Rancher local의 direct API/CA·전용 두 namespace·TITAN RTX `workstation1` 신원과 최소 권한
+ServiceAccount를 고정하고 실제8객체 server-side admission을 통과했다. candidate/Pod는0이고 실제 source·host·GPU·
+회계는 아직 실행하지 않았다. H200은 현재 클러스터에 없지만 이 기능 pilot에는 필요하지 않으며 H200 특화 호환·성능은
+별도 수용한다. 최신 전체 실행은 v0.200의 4,867/4,867이고 v0.201 변경 후 전체 재실행은 아직 아니다. 이 인계의 기준
+hash/index는 과거 재현용으로 보존하며 현재 작업은 status 상단과 `git log -1`을 우선한다. 다음은 pullable observer와
+UID10001 host socket/journal 준비→receipt-bound canary→동일 LWS raw/head/ACK/replay의 기존 settlement 수용이다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

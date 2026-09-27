@@ -52,12 +52,20 @@ def _current_authority(api, row, expected_subject, *, verb="create"):
             "spec": {"resourceAttributes": attributes},
         },
     )
+    returned_attributes = (
+        access.get("spec", {}).get("resourceAttributes") if type(access) is dict else None
+    )
+    if type(returned_attributes) is dict:
+        returned_attributes = dict(returned_attributes)
+        # The Kubernetes API uses `omitempty` for the core API group and may
+        # therefore omit the empty group that was explicit in our request.
+        returned_attributes.setdefault("group", "")
     check(
         type(access) is dict
         and access.get("apiVersion") == "authorization.k8s.io/v1"
         and access.get("kind") == "SelfSubjectAccessReview"
         and type(access.get("spec")) is dict
-        and access["spec"].get("resourceAttributes") == attributes
+        and returned_attributes == attributes
         and type(access.get("status")) is dict
         and access["status"].get("allowed") is True
         and access["status"].get("denied") is not True

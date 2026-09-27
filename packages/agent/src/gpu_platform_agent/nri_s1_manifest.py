@@ -120,7 +120,11 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256, pilot_
                     "metadata": {"labels": {"app": service_account}},
                     "spec": {
                         "serviceAccountName": service_account,
-                        "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
+                        "securityContext": {
+                            "runAsUser": 10001,
+                            "runAsNonRoot": True,
+                            "seccompProfile": {"type": "RuntimeDefault"},
+                        },
                         "automountServiceAccountToken": True,
                         "hostNetwork": False,
                         "hostPID": False,
@@ -197,7 +201,11 @@ def render_candidate(registered, *, observer_image, cpu_image, ca_sha256, pilot_
                 "template": {
                     "spec": {
                         "restartPolicy": "Never",
-                        "securityContext": {"runAsUser": 10001, "runAsNonRoot": True},
+                        "securityContext": {
+                            "runAsUser": 10001,
+                            "runAsNonRoot": True,
+                            "seccompProfile": {"type": "RuntimeDefault"},
+                        },
                         "affinity": affinity,
                         "schedulingGates": [{"name": "gpu-platform.dev/source-ready"}],
                         "automountServiceAccountToken": False,
