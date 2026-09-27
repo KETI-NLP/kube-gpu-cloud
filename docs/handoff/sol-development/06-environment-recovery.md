@@ -1,11 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.205의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.206의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
 세 번째 시도의 host NRI·GPU·DB/회계 접촉은 없었다. v0.205는 socket lease와 원복 gate를 로컬 구현·시험했으며
-실제 host 변경은 여전히0이다.
+실제 host 변경은 여전히0이다. v0.206은 lease CLI 포함 AMD64 image를 개발 host Docker에만 빌드했다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -34,6 +34,13 @@ registry pull이나 spark-6bd6/ARM64 availability가 아니다. 실제 canary �
 다시 확인한다. import helper·smoke Pod와 임시 egress 정책은 UID 조건 삭제됐고 host staging 파일도 남기지 않았다.
 node-local image를 정리할 때는 실행 container가 없고 해당 두 image reference가 같은 manifest를 가리키는지
 확인한 뒤 reference 단위로 제거한다. content garbage collection을 수동 강제하거나 다른 cached image를 지우지 않는다.
+
+v0.206 개발 host local 후보는 tag `gpu-platform-nri-s1:local-v0206-socket-lease`, image ID
+`sha256:0eddcaa122830e6385a1cb2619d482fbde942f194c4de2471e23f4dba539574d`다. RepoDigests가 없으므로 이
+값을 workstation1의 containerd manifest digest로 쓰지 않는다. 반입 전 exact ID로 새 archive를 만들고 size/SHA,
+current node UID/boot/runtime/disk를 기록한다. partial transfer를 import하지 않고, 성공 import 뒤 containerd가 만든
+manifest digest와 content ready를 별도로 읽어 새 admission에 사용한다. 과거 `a98c…3553` reference를 새 image처럼
+덮어쓰거나 content GC로 제거하지 않는다. 이번 local build 자체는 node image나 실행 승인이 아니다.
 
 v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은 이름의 Queue는 삭제 확인됐다.
 private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은

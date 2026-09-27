@@ -801,6 +801,22 @@ actual lease를 시작하지 않는다. `root:10001 0770` 적용과 동일 objec
 전 실행하지 않는다. `/run/nri` 상위 chmod, 전체 `/var/lib` mount, containerd restart는 범위 밖이다.
 admission8/8, 로컬 socket 시험 또는 helper 미실행은 raw/head/ACK/replay·회계 수용이 아니다.
 
+v0.206 image는 fresh `/tmp` context에 현재 wheel을 만들고 검증된 dependency wheelhouse와 pcre2 patch만 stage한 뒤
+`docker build --network none --pull=false --platform linux/amd64`로 빌드한다. tag가 아니라 inspect에서 얻은 exact
+image ID를 아래 검사에 사용한다.
+
+```bash
+.venv/bin/python -m scripts.inspect_nri_s1_image \
+  --context /new/private/context --image REVIEWED_LOCAL_TAG --expected-image-id sha256:EXACT
+.venv/bin/python -m scripts.inspect_nri_s1_oci_layers --image-id sha256:EXACT
+.venv/bin/python -m scripts.inspect_nri_s1_final_files --image-id sha256:EXACT
+.venv/bin/python -m scripts.probe_nri_s1_runtime_imports --image-id sha256:EXACT
+```
+
+현재 local 결과는 image `0eddcaa1…574d`, layer10, final entries7,842이며 lease CLI/source hash도 대조했다.
+관련 image/release 계약은105/105다. 검사는 registry digest·SBOM/위험 수용·cluster import·helper 권한·actual NRI를
+증명하지 않는다. node 반입은 current UID/boot/disk와 archive size/hash 및 정리 범위를 다시 대조한 뒤 진행한다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

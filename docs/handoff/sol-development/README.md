@@ -5,16 +5,14 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.205/schema061은 v0.204의 fresh actual LWS source에 이어 exact NRI socket의 임시 권한 변경을 intent-before-
-mutation, immutable hash-chain, event-head CAS, crash/restart restore와 동일 object 원복으로 제한하는 로컬 lease를
-구현했다. cleanup도 lease journal이 있으면 Restored/Original/current metadata를 요구한다. 실제 pilot socket,
-helper, cluster object, DB는 이번 단계에서 변경하지 않았고 기존 node-local image에는 새 CLI가 없다. 따라서 actual
-raw/head/ACK/replay·allocation/fence·settlement·GPU는 미완료다. H200은 P1 source/CPU 기능 pilot의 선행 조건이
-아니며 H200 driver/NCCL·메모리·성능 수용으로 분리한다. 집중22/22, NRI525/525, NRI+user LWS609/609가
-통과했고 전체4,917건은 수집만 했다. 최신 전체 실행 통과는 v0.200의4,867/4,867이다. 기준 hash/index는 과거
-재현용으로 보존하고 status 상단과 `git log -1`을 우선한다.
-다음은 새 observer image build/review 후 새 LWS/source의 승인된 socket lease→connection→즉시 원복→단일
-raw/head/ACK/replay를 기존 settlement에 연결하는 것이다.
+v0.206/schema061은 v0.205의 내구 socket lease CLI를 포함한 AMD64 observer를 현재 source+lock+검증 wheel/patch로
+network 없이 빌드했다. local image ID `0eddcaa1…574d`의10 layer, package/file inventory, 비루트·read-only
+runtime과 설치 source hash를 검증했다. 개발 host local image일 뿐 cluster import/helper/socket/GPU/DB/회계는
+변경하지 않았다. 따라서 actual raw/head/ACK/replay·allocation/fence·settlement·GPU는 미완료다. H200은 P1
+source/CPU 기능 pilot의 선행 조건이 아니며 H200 driver/NCCL·메모리·성능 수용으로 분리한다. image 계약
+105/105가 통과했고 전체4,917건은 수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다. 기준 hash/index는
+과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 current node 재확인→exact image
+export/import/no-hostPath smoke→새 LWS/source binding→승인된 socket lease와 단일 중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

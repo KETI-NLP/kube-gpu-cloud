@@ -1,3 +1,26 @@
+# v0.206 현재 상태 — socket lease 포함 offline AMD64 observer
+
+2026-09-27 KST. 기준 commit `49e0d85`, DB schema061.
+[설계](nri-s1-socket-lease-image-v0206.md)와
+[증거 JSON](../evidence/nri-s1-socket-lease-image-v0206-2026-09-27.json)을 추가했다.
+
+현재 source wheel4, hash 검증 dependency wheel10, 고정 pcre2 patch와 base digest로
+`--network none --pull=false --platform linux/amd64` 빌드했다. local image ID는
+`sha256:0eddcaa1…574d`, RepoDigests는 빈 배열이다. config와10 layer의 모든 byte/diffID, dpkg105·Python15,
+최종 file inventory7,842개를 검사했다. 비루트10001/read-only/network-none/capability-drop import와 새
+`gpu-platform-nri-s1-socket-lease --help`가 통과했고 image 안 lease source hash가 저장소와 같다.
+
+image/release 계약 **105/105 통과**(경고2). 전체 suite는4,917건으로 v0.205에서 수집만 했고 최신 전체 실행은
+v0.200의4,867/4,867이다. 이번 단계의 외부 효과는 개발 host local Docker image1개뿐이며 cluster import/helper,
+host socket, GPU, DB/회계 접촉은0이다. 이 image ID는 registry/pull digest·서명·ARM64/H200·설치 승인이 아니다.
+다음은 current pilot node/transfer budget을 재확인하고 exact image export hash→node-local import/no-hostPath smoke→
+새 LWS/source/admission digest binding을 한 뒤 승인된 socket lease→connection→즉시 원복→단일 outbox를 기존
+settlement에 연결하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.205 현재 상태 — NRI 소켓 권한 lease 내구 CAS·원복 gate
 
 2026-09-27 KST. 기준 commit `96b8537`, DB schema061.

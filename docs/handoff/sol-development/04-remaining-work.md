@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.206: [socket lease 포함 offline AMD64 observer](../../design/nri-s1-socket-lease-image-v0206.md)는
+현재 source wheel4+검증 dependency10+pcre2 patch를 network 없이 빌드해 local image ID `0eddcaa1…574d`를
+만들었다.10 layer/config, package105+15, final entries7,842, non-root/read-only runtime과 image 안 lease source/
+entry point를 검증했다. 계약105/105 통과. registry/pull digest나 cluster import·설치 승인이 아니며 host/GPU/DB
+변경은0이다. 다음 필수 티켓은 current node 재확인→exact export hash/import/no-hostPath smoke→새 LWS/source
+digest binding→승인된 socket lease/원복과 단일 outbox의 기존 중앙 settlement 수용이다.
+
 2026-09-27 v0.205: [NRI socket lease 내구 CAS와 원복 gate](../../design/nri-s1-socket-lease-v0205.md)는
 exact source/node/boot/registration과 최초 socket device/inode/uid/gid/mode/ctime을 immutable SQLite
 hash-chain에 고정하고 ApplyIntent→Applied→RestoreIntent→Restored를 event-head CAS로 수행한다. intent 뒤 apply를

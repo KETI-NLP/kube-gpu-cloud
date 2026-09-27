@@ -1,0 +1,92 @@
+{
+  "revision": "v0.206-nri-s1-socket-lease-image",
+  "date": "2026-09-27",
+  "base_commit": "49e0d85",
+  "schema": 61,
+  "scope": "Offline local AMD64 observer image containing the durable NRI socket lease CLI",
+  "build": {
+    "tag": "gpu-platform-nri-s1:local-v0206-socket-lease",
+    "image_id": "sha256:0eddcaa122830e6385a1cb2619d482fbde942f194c4de2471e23f4dba539574d",
+    "architecture": "amd64",
+    "network": "none",
+    "pull": false,
+    "base": "docker.io/library/python:3.12-slim-bookworm@sha256:9c47360a2a0355e2da18516d0b1c2126ec22c195d2185e97347c9d98398c5bef",
+    "lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "first_party_wheels": 4,
+    "dependency_wheels": 10,
+    "offline_wheelhouse_verified": true,
+    "os_patch": {
+      "file": "libpcre2-8-0_10.42-1+deb12u1_amd64.deb",
+      "size": 261352,
+      "sha256": "81c5502941118a24d47af69a17b8b0b9548d75cc6d72b3eb3fe01047b46fa10e",
+      "metadata_verified": true
+    },
+    "context_files_digest": "a12907eb7fb33951c8098e47adbe611b866c1ed06061aacd511000da2aced5c6",
+    "repo_digests": [],
+    "registry_pull_verified": false,
+    "image_built_from_context_proven_by_inspector": false
+  },
+  "inventory": {
+    "user": "10001:10001",
+    "entrypoint": "/usr/local/bin/gpu-platform-nri-canary",
+    "layers": 10,
+    "all_layer_bytes_and_config_hash_matched": true,
+    "final_entries": 7842,
+    "entry_types": {"directory": 840, "file": 6157, "hardlink": 2, "symlink": 843},
+    "final_inventory_sha256": "e3a47407071e46f20e6934f1446b0e60c0bbff23675ff9c01e6ebac2b24548b3",
+    "os_package_count": 105,
+    "os_packages_sha256": "2bc1d00152586e936e5936d4a4c2890e189ccd9a2b0004c33f90673f82edba41",
+    "python_package_count": 15,
+    "python_packages_sha256": "d76108c170c8e11a06cb0cf3e2e95ab108da5b125ce4b467062d14893eb7e7ee",
+    "runtime_import_probe": {
+      "non_root": true,
+      "read_only_rootfs": true,
+      "network": "none",
+      "capabilities": "ALL dropped",
+      "host_mounts": 0,
+      "passed": true
+    }
+  },
+  "socket_lease_artifact": {
+    "module_in_wheel": true,
+    "console_entry_point_in_wheel": true,
+    "console_entry_point_in_image": "gpu_platform_agent.nri_s1_socket_lease:main",
+    "source_sha256_in_repository": "27bd552b546a6a8ba1e06c4b33ddc86c912d8ccca364fdb950bbdee76a722776",
+    "source_sha256_in_image": "27bd552b546a6a8ba1e06c4b33ddc86c912d8ccca364fdb950bbdee76a722776",
+    "restricted_help_smoke": true,
+    "actual_socket_lease_executed_in_image": false
+  },
+  "tests": {
+    "image_and_install_contracts": {"collected": 105, "passed": 105, "warnings": 2},
+    "whole_suite_collected": 4917,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "preserved_database_contacts": 0
+  },
+  "effects": {
+    "local_docker_images_created": 1,
+    "cluster_objects_created": 0,
+    "node_images_imported": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "current_source_offline_amd64_image": true,
+    "lease_cli_present_and_source_matched": true,
+    "local_non_root_read_only_smoke": true,
+    "registry_pull_or_signature": false,
+    "node_local_import": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "allocation_or_fence_authority": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "Recheck the current pilot node and transfer budget, export and hash this exact image, import it under a reviewed node-local manifest digest, run the no-hostPath smoke, and bind that digest to a fresh LWS/source before the explicitly scoped temporary socket lease helper"
+}
