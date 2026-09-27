@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.199: [설치형 disposition 복원 여정](../../design/release-disposition-recovery-journey-v0199.md)은
+v0.198 candidate에서 inventory→synthetic current-authority signed binding/disposition→immutable bundle을 실행하고
+재시작 뒤 authority·DB outcome·bundle과 닫힌 process gate를 다시 검증했다. risk item/blocker0도 activation을 열지
+않는다. 집중 **16/16**, 관련 **182/182**, 전체 4,867건은 수집만 했다. 합성 authority와 실제 current authority,
+local restore와 독립 관측을 분리했다. 다음 로컬 티켓은 4,867건 전체 비중복 회귀와 RC 자료 갱신이다. 실제
+P1 source/fence·GPU, P2 동일 배포 사용자 여정, P3 host/managed DB/current authority 수용은 여전히 별도다.
+
 2026-09-27 v0.198: [설치형 populated 복원 여정](../../design/release-populated-recovery-journey-v0198.md)은
 설치된 API·CLI·worker와 기존 central settlement가 만든 같은 사용자·회계 DB를 snapshot→actual dump/restore→
 candidate restart→reconciliation에 연결했다. user/closed usage·ledger/rate/priced usage/hold/balance를 populated

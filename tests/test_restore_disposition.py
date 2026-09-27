@@ -32,6 +32,9 @@ from gpu_platform.entrypoints.restore_disposition import (
     restore_disposition_process_gate,
     verify_restore_disposition_bundle,
 )
+from gpu_platform.entrypoints.restore_disposition import (
+    _authority as validate_restore_authority,
+)
 from gpu_platform.entrypoints.restore_quarantine import _canonical, _sha, restore_quarantine_bundle
 from gpu_platform.entrypoints.restore_reconciliation import restore_reconciliation_bundle
 from gpu_platform_evidence import canonical, digest
@@ -47,6 +50,47 @@ from test_restore_quarantine import inputs
 from test_serving_backends import registered  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize(
+    "fault",
+    ("generation", "digest", "purpose", "deployment", "expired", "future", "epoch", "key"),
+)
+def test_current_restore_authority_is_anchor_time_and_identity_bound(fault):
+    now = datetime.now(UTC)
+    anchor = {"generation": 3, "digest": "a" * 64}
+    value = {
+        "contract": AUTHORITY_CONTRACT,
+        "deployment_id": "deployment",
+        "purpose": "database-restore-binding",
+        "generation": 3,
+        "state_digest": "a" * 64,
+        "authority_id": str(uuid4()),
+        "epoch": str(uuid4()),
+        "public_key": Ed25519PrivateKey.generate().public_key().public_bytes_raw().hex(),
+        "valid_from": (now - timedelta(minutes=5)).isoformat(),
+        "valid_until": (now + timedelta(minutes=5)).isoformat(),
+    }
+    if fault == "generation":
+        value["generation"] = 2
+    elif fault == "digest":
+        value["state_digest"] = "b" * 64
+    elif fault == "purpose":
+        value["purpose"] = "risk-disposition"
+    elif fault == "deployment":
+        value["deployment_id"] = "other"
+    elif fault == "expired":
+        value["valid_from"] = (now - timedelta(hours=2)).isoformat()
+        value["valid_until"] = (now - timedelta(hours=1)).isoformat()
+    elif fault == "future":
+        value["valid_from"] = (now + timedelta(hours=1)).isoformat()
+        value["valid_until"] = (now + timedelta(hours=2)).isoformat()
+    elif fault == "epoch":
+        value["epoch"] = "not-a-uuid"
+    else:
+        value["public_key"] = "short"
+    with pytest.raises(ValueError):
+        validate_restore_authority(value, "database-restore-binding", anchor, "deployment")
 
 
 def _write_json(path, value):

@@ -1,3 +1,32 @@
+# v0.199 현재 상태 — 설치형 복원의 disposition/current-authority 비활성 gate
+
+2026-09-27 KST. 기준 commit `d022235`, DB schema061.
+[설계](release-disposition-recovery-journey-v0199.md)와
+[증거 JSON](../evidence/release-disposition-recovery-journey-v0199-2026-09-27.json)을 추가했다.
+
+v0.198의 동일 offline 설치·사용자/회계 DB·actual dump/restore/reconciliation candidate가 살아 있는 동안 기존
+제품 inventory→signed restore binding/risk disposition→immutable bundle→process gate를 실행했다. candidate
+PostgreSQL 재시작 뒤 current authority의 anchor/time/identity/signature, DB outcome과 같은 bundle을 다시 검증했다.
+변조 binding은 destination 생성 없이 거절됐다.
+
+Ed25519 authority2는 삭제되는 `/tmp` fixture current-state 안에서만 생성됐고 private key는 저장하지 않았다.
+따라서 synthetic authority 계약 검증은 true지만 actual current authority와 독립 restore 관측은 false다. 정상 정산
+DB의 risk item·blocker는0이지만 disposition process gate는 재시작 전후 모두 닫혀 있고 activation·credential·
+dispatch·Unknown release·GPU 반환은 전부 false다. 위험 행이나 새 회계기는 만들지 않았다.
+
+집중 **16/16**, 복구·회계·disposition 관련 **182/182 통과**(경고2), 최신 전체 수집은 247파일·4,867건이다.
+전체 4,867건을 이번 단계에서 실행한 것은 아니며 v0.189의 4,706/4,706과 구분한다. Ruff/format760, mypy431,
+compileall, OpenAPI/design 검사를 통과했다. offline receipt SHA-256은
+`b8e576ff3248145a9cae1e14aab367efc15b89cb333392b240ca482660cef414`다.
+
+실제 pilot current authority·host/managed DB·cluster/GPU·production accounting·P3 RC 수용은 아니다. 다음 로컬
+티켓은 현 4,867건 전체를 비중복 shard로 실행하고 RC 자료를 갱신하는 것이다. 이후 실제 P1 source/fence·GPU,
+P2 동일 배포 사용자 여정과 P3 host/managed DB 복원 증거가 여전히 필요하다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.198 현재 상태 — 설치형 사용자·회계 DB의 populated 복원·재조정
 
 2026-09-27 KST. 기준 commit `a309284`, DB schema061.

@@ -348,11 +348,14 @@ def verify_release_user_journey(
     base_env=None,
     include_execution=False,
     include_recovery=False,
+    include_disposition=False,
 ):
     environment = Path(environment).resolve()
     root = Path(root).resolve()
     if include_recovery and not include_execution:
         raise ValueError("populated recovery journey requires execution journey")
+    if include_disposition and not include_recovery:
+        raise ValueError("restore disposition journey requires populated recovery journey")
     if not root.is_relative_to(Path("/tmp")):
         raise ValueError("release user journey root must be under /tmp")
     root.mkdir(mode=0o700)
@@ -740,15 +743,9 @@ def verify_release_user_journey(
         if include_recovery:
             if __package__:
                 from scripts.release_populated_recovery_journey import (
-                    CONTRACT as POPULATED_RECOVERY_CONTRACT,
-                )
-                from scripts.release_populated_recovery_journey import (
                     verify_release_populated_recovery_journey,
                 )
             else:
-                from release_populated_recovery_journey import (
-                    CONTRACT as POPULATED_RECOVERY_CONTRACT,
-                )
                 from release_populated_recovery_journey import (
                     verify_release_populated_recovery_journey,
                 )
@@ -762,10 +759,11 @@ def verify_release_user_journey(
                 source_credential=source_credential,
                 postgres_bin=postgres.bin,
                 source_socket=postgres.socket,
+                include_disposition=include_disposition,
             )
             result = {
                 **result,
-                "contract": POPULATED_RECOVERY_CONTRACT,
+                "contract": recovery["contract"],
                 "populated_recovery_journey": recovery,
             }
         return result

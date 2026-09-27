@@ -334,6 +334,7 @@ def verify_release_install(
     run_pilot_host_journey=False,
     run_pilot_recovery_journey=False,
     run_populated_recovery_journey=False,
+    run_disposition_recovery_journey=False,
 ):
     wheel_dir = Path(wheel_dir).resolve()
     uv = Path(uv).resolve()
@@ -353,6 +354,7 @@ def verify_release_install(
         run_pilot_host_journey,
         run_pilot_recovery_journey,
         run_populated_recovery_journey,
+        run_disposition_recovery_journey,
     )
     if any(journey_depths) and not complete_wheelhouse:
         raise ValueError("release journey requires the complete dependency wheelhouse")
@@ -466,7 +468,12 @@ def verify_release_install(
             executable = environment / "bin" / entry
             _regular_executable(executable)
             _run([executable, "--help"], env=smoke_env)
-        if run_user_journey or run_execution_journey or run_populated_recovery_journey:
+        if (
+            run_user_journey
+            or run_execution_journey
+            or run_populated_recovery_journey
+            or run_disposition_recovery_journey
+        ):
             if __package__:
                 from scripts.release_user_journey import verify_release_user_journey
             else:
@@ -476,8 +483,15 @@ def verify_release_install(
                 environment,
                 root / "user-journey",
                 base_env=command_env,
-                include_execution=run_execution_journey or run_populated_recovery_journey,
-                include_recovery=run_populated_recovery_journey,
+                include_execution=(
+                    run_execution_journey
+                    or run_populated_recovery_journey
+                    or run_disposition_recovery_journey
+                ),
+                include_recovery=(
+                    run_populated_recovery_journey or run_disposition_recovery_journey
+                ),
+                include_disposition=run_disposition_recovery_journey,
             )
         elif (
             run_pilot_database_journey
@@ -541,7 +555,10 @@ def verify_release_install(
         "release_candidate_accepted": False,
     }
     if journey is not None:
-        if run_populated_recovery_journey:
+        if run_disposition_recovery_journey:
+            journey_contract = "gpu-platform-installed-release-disposition-recovery-journey/v1"
+            journey_key = "disposition_recovery_journey"
+        elif run_populated_recovery_journey:
             journey_contract = "gpu-platform-installed-release-populated-recovery-journey/v1"
             journey_key = "populated_recovery_journey"
         elif run_pilot_recovery_journey:
@@ -587,6 +604,7 @@ def main():
     parser.add_argument("--run-pilot-host-journey", action="store_true")
     parser.add_argument("--run-pilot-recovery-journey", action="store_true")
     parser.add_argument("--run-populated-recovery-journey", action="store_true")
+    parser.add_argument("--run-disposition-recovery-journey", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     result = verify_release_install(
@@ -604,6 +622,7 @@ def main():
         run_pilot_host_journey=args.run_pilot_host_journey,
         run_pilot_recovery_journey=args.run_pilot_recovery_journey,
         run_populated_recovery_journey=args.run_populated_recovery_journey,
+        run_disposition_recovery_journey=args.run_disposition_recovery_journey,
     )
     encoded = json.dumps(result, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     if args.output:

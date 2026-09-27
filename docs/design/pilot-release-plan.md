@@ -32,11 +32,11 @@
 [추론 CPU 통합](serving-control-plane.md), [drain/장애](user-serving-drain-recovery.md),
 [사용자 추론 회계](user-serving-metering.md)를 따른다.
 
-2026-09-27 v0.198에서 동일 offline 설치의 실제 로컬 사용자·회계 graph를 기존 central settlement로 만들고 actual
-dump/restore/restart 뒤 populated reconciliation까지 연결했다. 정상 DB에 위험 행을 만들지 않았고 risk item0이어도
-합성 external/current authority 때문에 activation은 닫혀 있다. 이는 P3 local recovery gate 보강이지 실제
-host/managed DB/current authority 수용이 아니다. 다음 로컬 종료 작업은 기존 disposition/current-authority 비활성
-gate 연결과 전체 회귀다. 실제 승인 입력이 먼저 오면 합성 경로를 늘리지 않고 live P1/P2/P3 수용을 우선한다.
+2026-09-27 v0.199에서 동일 offline 설치의 populated recovery를 기존 disposition/current-authority gate에 연결하고
+candidate 재시작 뒤 다시 검증했다. 합성 authority 계약은 검증했지만 actual current authority·독립 restore 관측은
+false이고 risk item/blocker0이어도 activation은 닫혀 있다. 이는 P3 local recovery gate 보강이지 실제
+host/managed DB/current authority 수용이 아니다. 다음 로컬 종료 작업은 현4,867건 전체 비중복 회귀와 RC 자료
+갱신이다. 실제 승인 입력이 먼저 오면 합성 경로를 늘리지 않고 live P1/P2/P3 수용을 우선한다.
 
 ## 남은 세 묶음 — 순서와 종료 조건
 

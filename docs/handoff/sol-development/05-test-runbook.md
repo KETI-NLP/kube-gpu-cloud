@@ -130,6 +130,23 @@ v0.198의 populated recovery gate는 설치된 API·CLI·worker와 기존 centra
 risk item이 0이어도 합성 external/current authority를 승인하거나 normal process/credential/dispatch를 열지 않는다.
 이 로컬 fixture를 managed DB, off-host backup, 실제 cluster/GPU 또는 release candidate 수용으로 표시하지 않는다.
 
+v0.199 disposition gate는 같은 candidate가 살아 있을 때 inventory와 서명 evidence를 생성하고 재시작 뒤 재검증한다.
+시험이 만든 authority private key는 저장하지 않으며 합성/실제를 receipt에서 분리한다.
+
+```bash
+.venv/bin/python scripts/verify_release_install.py \
+  --wheel-dir /absolute/reviewed/product-wheels --uv .venv/bin/uv --python .venv/bin/python \
+  --project-root /home/san/backup/gpu_platform/platform \
+  --dependency-requirements /absolute/private/requirements.txt \
+  --dependency-wheelhouse /absolute/reviewed/dependency-wheels \
+  --run-disposition-recovery-journey \
+  --output /new/private/release-disposition-recovery-receipt.json
+```
+
+성공은 `synthetic_restore_authorities_validated=true`, `actual_current_authority_validated=false`,
+`database_restore_execution_independently_observed=false`, 재시작 전후 disposition process gate closed를 모두
+요구한다. risk item/blocker0을 activation 허가로 해석하거나 실제 pilot authority/managed DB 수용으로 보고하지 않는다.
+
 ```bash
 gpu-platform-deploy manifest --wheel-dir /absolute/path/to/reviewed-wheels
 gpu-platform-deploy plan --config /absolute/private/path/pilot.json

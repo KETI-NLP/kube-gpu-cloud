@@ -408,7 +408,10 @@ def _restore_chain(
     binaries,
     *,
     expect_reconciliation,
+    reconciliation_lifecycle=None,
 ):
+    if reconciliation_lifecycle is not None and not expect_reconciliation:
+        raise ValueError("reconciliation lifecycle requires populated reconciliation")
     _stage("backup-custody")
     custody_plan = backup_custody_plan(spec)
     interrupted = root / "interrupted-custody"
@@ -519,6 +522,14 @@ def _restore_chain(
                 )
             if not reconciliation_process_gate_closed:
                 raise ValueError("reconciliation process gate unexpectedly opened")
+            if reconciliation_lifecycle is not None:
+                reconciliation_lifecycle.before_restart(
+                    quarantine_directory=quarantine_directory,
+                    quarantine_sha256=quarantine["bundle_sha256"],
+                    database_credential=credential,
+                    reconciliation_directory=reconciliation_output,
+                    reconciliation_sha256=reconciliation["bundle_sha256"],
+                )
         else:
             populated = root / "populated-database-snapshot.json"
             try:
@@ -561,6 +572,8 @@ def _restore_chain(
                 reconciliation["bundle_sha256"],
             )
             reconciliation_restart_verified = True
+            if reconciliation_lifecycle is not None:
+                reconciliation_lifecycle.after_restart()
     finally:
         try:
             candidate.stop()
@@ -594,7 +607,7 @@ def _restore_chain(
     )
     if not all((*common_checks, *reconciliation_checks)):
         raise ValueError("installed pilot recovery contract changed")
-    return {
+    result = {
         "database_snapshot_read_only": True,
         "actual_custom_pg_dump_created": True,
         "database_dump_transport": "local-fixture-unix-socket",
@@ -634,6 +647,9 @@ def _restore_chain(
         "preserved_database_contacted": False,
         "accounting_mutations": 0,
     }
+    if reconciliation_lifecycle is not None:
+        result["reconciliation_extension"] = reconciliation_lifecycle.result()
+    return result
 
 
 def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_socket):
