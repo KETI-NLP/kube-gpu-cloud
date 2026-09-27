@@ -1,3 +1,28 @@
+# v0.228 현재 상태 — current NRI socket·journal host 영향 preflight
+
+2026-09-28 KST. 기준 commit `a2276af`, DB schema061.
+[설계](nri-s1-current-host-impact-v0228.md)와
+[증거 JSON](../evidence/nri-s1-current-host-impact-v0228-2026-09-28.json)을 추가했다.
+
+새 read-only probe가 current target을 앞뒤 두 라운드, subject `user-25cp2`와 pinned NVIDIA helper/exec 권한을
+재검사하고 exact host stat3개를 mode0600 O_EXCL/fsync receipt로 고정했다. actual socket은 device26/inode2076240,
+root:root0755, `/run/nri`는 root:root0700, journal root는 device64512/inode1851364 root:root0755다. helper의
+read-only `/host` mount만 사용했고 connect/create/chown/chmod나 Kubernetes object·GPU·DB·회계 변경은0이다.
+
+다음 mutation 최대 범위는 새 source child1개 UID/GID10001 mode0700과 같은 socket inode의 root:10001 0770
+lease→ready 결정 직후 root:root0755 원복이다. capability는 CHOWN/DAC_OVERRIDE/FOWNER이며 `/run/nri` parent chmod,
+전체 `/host` RW, runtime restart와 기존 source 변경은 제외한다. 이 receipt는 실행 승인이 아니다.
+
+집중 **14/14**, target/helper/lease 관련 **107/107**, socket 허용 환경의 전체 NRI+user LWS **690/690** 통과(경고2).
+제한 sandbox의 597통과·61실패·setup error32는 Unix socket EPERM이라 제품 결과에서 제외했다. 전체 **5,102건은
+수집만** 했고 최신 전체 실행은 v0.224의 **5,070/5,070**이다. 다음은 fresh LWS source ID를 먼저 고정한 exact child
+DirectoryOrCreate stage와 current image one-shot session manifest/lifecycle, private token, root/non-root 분리,
+apply→observer→ready→same-inode restore·재시작·UID cleanup을 구현·dry-run한 뒤 actual lease 범위를 대조하는 것이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.227 현재 상태 — current NRI image actual import와 CPU 수용
 
 2026-09-28 KST. 기준 commit `dae6dcb`, DB schema061.

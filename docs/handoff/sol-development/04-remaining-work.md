@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.228: [current host 영향 preflight](../../design/nri-s1-current-host-impact-v0228.md)는 current
+target/subject와 pinned helper를 재검사하고 실제 socket device26/inode2076240 root:root0755, `/run/nri`0700,
+journal root root:root0755를 read-only exact stat receipt로 고정했다. 집중14/14, 관련107/107, NRI+user LWS690/690
+통과, 전체5,102건은 수집만 했다. host/socket/source/Kubernetes object/GPU/DB·회계 mutation0이며 실행 승인이 아니다.
+다음 필수 티켓은 fresh LWS source ID를 먼저 고정한 exact-child DirectoryOrCreate stage와 current image one-shot session
+manifest/lifecycle을 구현해 private token, root coordinator/non-root observer, apply→start→ready→same-inode restore,
+failure/restart와 UID cleanup을 로컬·server dry-run으로 닫는 것이다. 그 뒤에만 구체 범위 actual lease를 수행한다.
+
 2026-09-28 v0.227: [current image actual import와 CPU 수용](../../design/nri-s1-current-image-import-v0227.md)은
 v0.226 source를 network 없이 AMD64 image로 만들고 제한 runtime/image source를 검증한 뒤, 승인된 격리 pilot에서
 Secret 포함 dry-run4/4→TLS/ACK→`workstation1` containerd import→독립 ref/content→hostPath/GPU0 CPU smoke→

@@ -5,7 +5,12 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.227/schema061은 v0.226 source를 network 없이 새 AMD64 image로 만들고, 승인된 격리 pilot에서 Secret dry-run,
+v0.228/schema061은 current target/subject/pinned helper를 재검사하는 read-only host-impact probe와 strict receipt를
+구현하고 actual socket device/inode·root:root0755, `/run/nri`0700, journal root0755를 고정했다. host/socket/source/
+Kubernetes object/GPU/DB·회계 mutation은0이다. 집중14/14, 관련107/107, NRI+user LWS690/690 통과했고 전체5,102건은
+수집만 했다. 다음은 fresh LWS-bound exact-child stage와 current image one-shot session manifest/lifecycle을 구현·dry-run한
+뒤 구체 영향과 승인 범위가 일치할 때만 actual lease를 수행하는 것이다. v0.227은 v0.226 source를 network 없이 새
+AMD64 image로 만들고, 승인된 격리 pilot에서 Secret dry-run,
 TLS/ACK, `workstation1` containerd import, 독립 ref/content와 no-hostPath/GPU0 CPU smoke를 실제 통과했다. 임시 객체5개는
 known UID로 정리했고 node ref/content만 보존했다. image/install106/106, import/smoke129/129 통과, 전체5,088건은
 수집만 했으며 최신 전체 실행은 v0.224의 **5,070/5,070**이다. runtime restart/image GC/NRI socket·host permission/
@@ -24,8 +29,9 @@ Rancher kubeconfig로 target/subject·권한12/12·객체5개 부재·workstatio
 확인했다. cluster/node/GPU/DB·회계 변경0이며 H200은 필요하지 않다. v0.219 전체는 **5,069/5,069 통과**했다.
 v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher
 machine credential 회전 전 단계였다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을
-우선한다. 다음은 새 LWS/source에 current image를 묶고 exact socket/host journal 영향을 승인 범위와 대조한 actual
-bounded lease·즉시 원복→raw/head/ACK·Gap/replay/restart→기존 중앙 settlement→현재 사용 가능한 GPU 수용이다.
+우선한다. 다음은 새 LWS/source exact-child stage와 one-shot session의 private token·root/non-root 분리·UID cleanup을
+구현하고, server dry-run 뒤 승인 범위와 대조한 actual bounded lease·즉시 원복→raw/head/ACK·Gap/replay/restart→
+기존 중앙 settlement→현재 사용 가능한 GPU 수용이다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

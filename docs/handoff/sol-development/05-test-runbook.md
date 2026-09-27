@@ -17,6 +17,23 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.228 host-impact probe는 집중 **14/14**, target/helper/lease 관련6파일 **107/107**, socket 허용 환경의 NRI+
+user LWS **690/690**을 통과했다. 제한 sandbox의 같은 목록은 Unix socket EPERM으로 597통과·61실패·setup error32였고
+제품 실패에서 제외했다. 전체5,102건은 수집만 했고 최신 전체 실행은 v0.224의5,070/5,070이다. actual probe는
+owner-private target/kubeconfig/output과 expected subject를 사용하며 host command는 exact stat3개뿐이어야 한다.
+receipt의 planned lease는 권한이 아니고 host mutation·socket connect·source create가 모두 false여야 한다.
+
+```bash
+.venv/bin/python scripts/probe_nri_s1_host_impact.py \
+  --kubeconfig /absolute/private/kubeconfig \
+  --target /absolute/private/target.json \
+  --expected-subject EXACT_SUBJECT \
+  --output /new/private/host-impact.json
+.venv/bin/python scripts/probe_nri_s1_host_impact.py \
+  --verify --target /absolute/private/target.json \
+  --output /new/private/host-impact.json
+```
+
 v0.227 current image gate는 현재 source wheel4+고정 dependency10+pcre2 patch를 `--network none --pull=false`로
 AMD64 image에 빌드했다. image/install 계약 **106/106**과 import/smoke 관련7파일 **129/129**를 실제 실행·통과했다.
 전체5,088건은 수집만 했으며 최신 전체 실행은 v0.224의5,070/5,070이다. actual 증거는 dry-run4/4, durable transfer

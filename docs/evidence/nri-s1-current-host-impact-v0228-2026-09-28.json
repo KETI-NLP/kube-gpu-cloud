@@ -1,0 +1,137 @@
+{
+  "revision": "v0.228-nri-s1-current-host-impact",
+  "date": "2026-09-28",
+  "base_commit": "a2276af",
+  "schema": 61,
+  "scope": "Current read-only pilot target, helper, NRI socket, parent, and boundary-observer journal-root impact receipt",
+  "implementation": {
+    "script": "scripts/probe_nri_s1_host_impact.py",
+    "target_two_rounds_before_and_after": true,
+    "current_subject_and_pods_exec_access_rechecked": true,
+    "helper_uid_image_ready_and_read_only_host_mount_rechecked_after_each_stat": true,
+    "exact_host_commands": [
+      "/usr/bin/stat /run/nri/nri.sock",
+      "/usr/bin/stat /run/nri",
+      "/usr/bin/stat /var/lib/gpu-platform/boundary-observer"
+    ],
+    "receipt_o_excl_fsync_mode": "0600",
+    "offline_strict_restart_verifier": true,
+    "secret_value_or_hash_in_receipt": false
+  },
+  "current_target": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "system_namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+    "trial_namespace_uid": "486d981e-c04b-4fc2-b7f7-6dfc127aa2c0",
+    "node": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "subject": "user-25cp2",
+    "target_digest": "917139786e6b0272f1d4d9cba60c607673c368b03c7ebe083bf338f2511386e7"
+  },
+  "helper": {
+    "namespace": "gpu-operator",
+    "name": "nvidia-container-toolkit-daemonset-rthgb",
+    "uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+    "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+    "host_root_read_only": true
+  },
+  "host_snapshot": {
+    "socket": {
+      "path": "/run/nri/nri.sock",
+      "device": 26,
+      "inode": 2076240,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "type": "socket"
+    },
+    "socket_parent": {
+      "path": "/run/nri",
+      "device": 26,
+      "inode": 2354,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0700",
+      "type": "directory"
+    },
+    "journal_root": {
+      "path": "/var/lib/gpu-platform/boundary-observer",
+      "device": 64512,
+      "inode": 1851364,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0755",
+      "type": "directory"
+    }
+  },
+  "bounded_next_effect": {
+    "new_source_child": {"uid": 10001, "gid": 10001, "mode": "0700"},
+    "socket_original": {"uid": 0, "gid": 0, "mode": "0755"},
+    "socket_lease": {"uid": 0, "gid": 10001, "mode": "0770"},
+    "same_device_inode_restore_required": true,
+    "required_capabilities": ["CHOWN", "DAC_OVERRIDE", "FOWNER"],
+    "socket_parent_chmod": false,
+    "whole_host_rw_mount": false,
+    "runtime_restart": false,
+    "existing_source_change": false
+  },
+  "actual_receipt": {
+    "receipt_sha256": "46fc39093fe340fad90fa06be57717303a2bc87e9d72eb4d92dad79e1c0e4ca8",
+    "file_sha256": "d5ac61fadcfbd64f0e86b0bc266e4dc1486b080a64aaf542901423011e7a1d67",
+    "offline_verify_passed": true
+  },
+  "tests": {
+    "focused_executed": 14,
+    "focused_passed": 14,
+    "target_helper_lease_related_executed": 107,
+    "target_helper_lease_related_passed": 107,
+    "nri_and_user_lws_executed": 690,
+    "nri_and_user_lws_passed": 690,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "restricted_socket_run_excluded": {"passed": 597, "failed": 61, "errors": 32},
+    "current_collected_total": 5102,
+    "current_full_suite_executed": false,
+    "latest_full_suite": "v0.224: 5070/5070",
+    "preserved_database_contacts": 0
+  },
+  "checks": {
+    "ruff_changed_files": "passed",
+    "ruff_format_changed_files": "passed: 2 files",
+    "mypy_changed_script": "passed: 1 source file",
+    "compileall_changed_files": "passed",
+    "json_parse": "passed",
+    "design_and_link_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2903 fences=balanced",
+    "diff_check": "passed"
+  },
+  "effects": {
+    "actual_read_only_cluster_contacts": true,
+    "actual_privileged_helper_execs": 3,
+    "actual_cluster_objects_created": 0,
+    "actual_cluster_objects_deleted": 0,
+    "actual_host_permission_changes": 0,
+    "actual_source_files_created": 0,
+    "actual_nri_socket_connections": 0,
+    "actual_gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "current_host_impact_preflight": true,
+    "actual_source_stage": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "independent_allocation_fence_or_full_release": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p1_v2_complete": false,
+    "p2_live": false,
+    "p3_live": false,
+    "h200_required_for_this_gate": false
+  },
+  "next": "Implement a fresh-LWS-bound exact-source DirectoryOrCreate stage and a one-shot current-image session manifest/lifecycle with private projected token, root coordinator/non-root observer separation, apply-start-ready-restore ordering, restart tests, server dry-run, and UID cleanup before seeking the exact host mutation execution approval."
+}
