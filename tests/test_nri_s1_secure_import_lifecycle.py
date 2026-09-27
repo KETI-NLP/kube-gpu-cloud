@@ -493,3 +493,125 @@ def test_cli_initializes_explicitly_and_status_is_read_only(tmp_path, capsys):
     status = json.loads(capsys.readouterr().out)
     assert status["event_head"] == lifecycle.ZERO
     assert database.read_bytes() == before
+
+
+def test_step_runner_verifies_two_snapshots_and_head_before_create_delete(tmp_path):
+    plan, journal_dir, attempt, journal = setup(tmp_path)
+    journal.close()
+    api = API(target())
+    ca_file = private(tmp_path / "cluster-ca.pem", b"test-ca")
+    token_file = private(tmp_path / "cluster-token", b"test-token")
+    factories = []
+
+    def factory(config):
+        assert config.target == target()
+        api.scope_verified = False
+        factories.append(config)
+        return api
+
+    created = lifecycle.run_lifecycle_step(
+        journal_dir,
+        plan,
+        target(),
+        attempt,
+        SUBJECT,
+        ca_file=str(ca_file),
+        token_file=str(token_file),
+        expected_event_head=lifecycle.ZERO,
+        action="CreateNext",
+        now=NOW,
+        transport_factory=factory,
+    )
+    assert created["contract"] == lifecycle.STEP_CONTRACT
+    assert created["transport"]["two_equal_target_snapshots"] is True
+    assert created["actual_create_issued"] is True
+    assert created["actual_delete_issued"] is False
+    assert created["current_subject_and_access_verified"] is True
+    assert created["accounting_or_credit_authority"] is False
+    assert "test-token" not in json.dumps(created)
+    assert len(factories) == 1
+
+    with pytest.raises(ValueError, match="HeadChanged"):
+        lifecycle.run_lifecycle_step(
+            journal_dir,
+            plan,
+            target(),
+            attempt,
+            SUBJECT,
+            ca_file=str(ca_file),
+            token_file=str(token_file),
+            expected_event_head=lifecycle.ZERO,
+            action="DeleteNext",
+            transport_factory=factory,
+        )
+    assert len(factories) == 1
+
+    deleted = lifecycle.run_lifecycle_step(
+        journal_dir,
+        plan,
+        target(),
+        attempt,
+        SUBJECT,
+        ca_file=str(ca_file),
+        token_file=str(token_file),
+        expected_event_head=created["event_head_after"],
+        action="DeleteNext",
+        transport_factory=factory,
+    )
+    assert deleted["actual_create_issued"] is False
+    assert deleted["actual_delete_issued"] is True
+    assert deleted["current_subject_and_access_verified"] is True
+    assert deleted["result"]["api_object_absent"] is True
+    assert deleted["physical_or_gpu_release_verified"] is False
+    assert api.objects == {}
+
+
+def test_step_runner_requires_explicit_initialization_before_network(tmp_path):
+    plan = tmp_path / "plan"
+    renderer.write_plan(plan, renderer.render_plan(**options()), target=target())
+    journal_dir = tmp_path / "journal"
+    journal_dir.mkdir(mode=0o700)
+    called = False
+
+    def factory(_config):
+        nonlocal called
+        called = True
+        return API(target())
+
+    with pytest.raises(ValueError, match="InitializationRequired"):
+        lifecycle.run_lifecycle_step(
+            journal_dir,
+            plan,
+            target(),
+            str(uuid4()),
+            SUBJECT,
+            ca_file=str(tmp_path / "unused-ca"),
+            token_file=str(tmp_path / "unused-token"),
+            expected_event_head=lifecycle.ZERO,
+            action="CreateNext",
+            now=NOW,
+            transport_factory=factory,
+        )
+    assert called is False
+    assert list(journal_dir.iterdir()) == []
+
+
+def test_transport_target_drift_during_two_snapshot_promotion_fails_closed():
+    class DriftingAPI(API):
+        def __init__(self, target_value):
+            super().__init__(target_value)
+            self.scope_verified = False
+            self.node_reads = 0
+
+        def request(self, method, path, body=None, *, patch=False):
+            if method == "GET" and path == "/api/v1/nodes/" + self.target["node"]:
+                self.node_reads += 1
+                if self.node_reads == 2:
+                    self.node["status"]["nodeInfo"]["bootID"] = str(uuid4())
+            return super().request(method, path, body, patch=patch)
+
+    api = DriftingAPI(target())
+    with pytest.raises(ValueError, match="TargetChanged"):
+        lifecycle.verify_transport_target(api, target())
+    assert api.scope_verified is False
+    assert not any(call[0] in {"POST", "DELETE"} for call in api.calls)

@@ -1,0 +1,80 @@
+{
+  "revision": "v0.211-nri-s1-secure-import-step",
+  "date": "2026-09-27",
+  "base_commit": "7abd3b4",
+  "schema": 61,
+  "scope": "One-object secure import execution CLI with pinned transport promotion and journal-head CAS",
+  "implementation": {
+    "script": "scripts/nri_s1_secure_import_lifecycle.py",
+    "step_contract": "gpu-platform-nri-s1-secure-import-step/v1",
+    "actions": ["CreateNext", "ReconcileCreate", "DeleteNext"],
+    "explicit_initialize_required_before_network": true,
+    "credential_free_status": true,
+    "expected_event_head_required": true,
+    "pinned_https_ca_and_private_token": true,
+    "proxy_and_redirect_disabled_by_transport": true,
+    "two_equal_target_snapshots_before_scope_promotion": true,
+    "target_pins": [
+      "cluster_uid",
+      "system_namespace_uid",
+      "trial_namespace_uid",
+      "node_uid",
+      "boot_id",
+      "runtime",
+      "ready_and_pressure"
+    ],
+    "subject_and_access_rechecked_before_api_mutation": true,
+    "event_head_rechecked_in_journal_transaction": true,
+    "one_external_mutation_maximum_per_call": true,
+    "unknown_create_post_retried": false,
+    "terminating_uid_delete_reissued": false,
+    "secret_or_token_in_report": false
+  },
+  "tests": {
+    "focused": {"collected": 48, "passed": 48, "warnings": 2},
+    "nri_renderer_transfer_related": {
+      "collected": 588,
+      "passed": 588,
+      "warnings": 2,
+      "socket_permitted_environment": true
+    },
+    "whole_suite_collected": 4980,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "static": {
+      "ruff_changed_files": true,
+      "mypy_sources": 434,
+      "compileall_changed_files": true
+    },
+    "preserved_database_contacts": 0
+  },
+  "effects": {
+    "synthetic_transport_create_and_delete_calls": true,
+    "actual_cluster_reads": 0,
+    "actual_cluster_objects_created": 0,
+    "actual_cluster_objects_deleted": 0,
+    "node_images_imported": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "one_step_execution_path_local": true,
+    "stale_head_blocked_before_api_mutation": true,
+    "target_drift_blocked_before_scope_promotion": true,
+    "actual_secure_transfer": false,
+    "actual_node_import": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "h200_required_for_this_gate": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "Recheck current target, helper and disk; generate a fresh credential, plan and attempt; then execute each reviewed create head, verify TLS ACK plus node content/ref and no-hostPath smoke, execute UID cleanup heads, and remove credentials before binding the digest to a fresh CPU LWS/source"
+}

@@ -863,9 +863,9 @@ NetworkPolicy data-plane 증거로 세지 않는다. actual 전에는 target UID
 smoke를 대신하지 않는다. 완료/실패 모두 exact UID cleanup과 key/token/certificate/plan 삭제를 수행한다.
 
 v0.210부터 actual 4객체 CREATE/cleanup은 `nri_s1_secure_import_lifecycle.py`의 한 plan/target/attempt/subject 전용
-journal을 사용한다. 먼저 새 mode0700 directory에 journal을 만들고 credential 없이 local status를 읽는다. 현재 CLI는
-status와 완료 receipt만 제공하며 실제 API 호출기는 같은 모듈의 `create_next_object`/`delete_next_object` port를
-사용한다. API transport를 연결하기 전 current endpoint/CA scope 검증과 exact 실행 승인이 별도 필요하다.
+journal을 사용한다. 먼저 새 mode0700 directory에 journal을 만들고 credential 없이 local status를 읽는다. v0.211은
+같은 CLI에 pinned transport 한 객체 실행 action을 연결했다. API transport를 연결하기 전 current endpoint/CA scope
+검증과 exact 실행 승인이 별도 필요하다.
 
 ```bash
 PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
@@ -876,6 +876,34 @@ PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
   --journal-directory SAME_PRIVATE_JOURNAL_DIRECTORY \
   --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target SAME_TARGET_JSON \
   --attempt-id SAME_UUID --expected-subject SAME_SUBJECT --status
+```
+
+actual 승인 뒤에는 status의 exact `event_head`를 복사해 action 하나만 실행한다. 매 action은 새 transport에서 target을
+두 번 읽고 mutation 직전 subject/access를 다시 검사한다. head를 shell command substitution으로 자동 추출하거나 네
+create/delete를 loop하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
+  --journal-directory SAME_PRIVATE_JOURNAL_DIRECTORY \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target SAME_TARGET_JSON \
+  --attempt-id SAME_UUID --expected-subject SAME_SUBJECT \
+  --ca-file CURRENT_CA --token-file CURRENT_PRIVATE_TOKEN \
+  --expected-event-head REVIEWED_64HEX_HEAD --execute-create
+
+# CreateResponse는 내구화됐지만 follow-up GET만 유실된 경우에만 사용한다.
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
+  --journal-directory SAME_PRIVATE_JOURNAL_DIRECTORY \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target SAME_TARGET_JSON \
+  --attempt-id SAME_UUID --expected-subject SAME_SUBJECT \
+  --ca-file CURRENT_CA --token-file CURRENT_PRIVATE_TOKEN \
+  --expected-event-head REVIEWED_64HEX_HEAD --reconcile-create
+
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
+  --journal-directory SAME_PRIVATE_JOURNAL_DIRECTORY \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target SAME_TARGET_JSON \
+  --attempt-id SAME_UUID --expected-subject SAME_SUBJECT \
+  --ca-file CURRENT_CA --token-file CURRENT_PRIVATE_TOKEN \
+  --expected-event-head REVIEWED_64HEX_HEAD --execute-delete
 ```
 
 한 create마다 current certificate, target UID/boot/runtime/health, SelfSubjectReview/AccessReview와 네 이름 inventory를
@@ -893,7 +921,7 @@ PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
   --write-receipt /absolute/same-private-directory/cleanup-receipt.json
 ```
 
-로컬 직접 회귀는 아래45건이고, 넓은 회귀는 NRI542+renderer28+transfer15의 고유585건이다. socket EPERM으로
+v0.211 로컬 직접 회귀는 아래48건이고, 넓은 회귀는 NRI545+renderer28+transfer15의 고유588건이다. socket EPERM으로
 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
 
 ```bash

@@ -1,3 +1,30 @@
+# v0.211 현재 상태 — pinned transport·event-head CAS 한 객체 실행기
+
+2026-09-27 KST. 기준 commit `7abd3b4`, DB schema061.
+[설계](nri-s1-secure-import-step-v0211.md)와
+[증거 JSON](../evidence/nri-s1-secure-import-step-v0211-2026-09-27.json)을 추가했다.
+
+v0.210 lifecycle CLI에 `--execute-create/--reconcile-create/--execute-delete`를 연결했다. actual action은 기존
+private journal과 operator가 status에서 확인한 event head를 필수로 요구하고 journal을 암묵 생성하지 않는다. 매
+step 새 pinned HTTPS transport가 아직 mutation 불가 상태에서 cluster/system/trial/node identity·boot/runtime/health를
+두 번 exact match한 뒤에만 scope를 승격한다. action port는 target/inventory와 subject/access를 다시 읽으며 최초
+head를 intent/absence append transaction에서 CAS한다. 따라서 두 snapshot 사이 drift와 network 검사 중 stale head는
+POST/DELETE 전 차단된다. 출력은 safe UID/head/digest뿐이고 token·Secret body는 없다.
+
+집중 **48/48**, NRI+renderer+TLS transfer 고유 관련 **588/588 통과**(경고2). 전체는 **4,980건 수집만** 했고 최신
+전체 실행은 v0.200의4,867/4,867이다. Ruff/format, mypy434 source, compileall을 통과했다. 합성 transport/local
+SQLite 시험이며 실제 cluster 객체/node image/host/GPU/DB·중앙 회계 변경은0이다. 한 객체 create/delete 성공도 node
+image import·GPU/물리 반환·Credit/slot 해제 근거가 아니고 관련 authority flag는 계속 false다.
+
+다음은 current target/helper/disk를 다시 확인하고 새 credential/plan/attempt의 정확한 node-containerd 영향 범위를
+승인된 actual 실행에 사용해 각 status head별 4 create→TLS/ACK→node content/ref→no-hostPath smoke→역순 UID
+cleanup을 수행하는 것이다. 그 digest를 새 CPU LWS/source에 묶은 뒤 socket lease는 별도 exact 승인으로 원복까지
+실행하고 기존 중앙 settlement에 잇는다. H200은 이 P1 기능 gate의 필수 조건이 아니다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.210 현재 상태 — secure import 4객체의 내구 수명주기
 
 2026-09-27 KST. 기준 commit `38dd35f`, DB schema061.

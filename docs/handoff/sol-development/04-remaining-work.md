@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.211: [secure import 한 객체 실행기](../../design/nri-s1-secure-import-step-v0211.md)는 기존 private
+journal과 operator-reviewed event head, pinned CA/token을 요구하고 두 번의 exact target identity/boot/runtime/health
+snapshot 뒤에만 transport scope를 승격한다. action port는 subject/access와 target/inventory를 다시 검사하고 최초
+head를 intent/absence transaction에서 CAS해 drift/stale head를 POST/DELETE 전에 막는다. 한 호출 mutation은 최대1개,
+unknown POST 반복은0이다. 집중48/48, 관련588/588, 전체4,980건 수집이다. 합성 transport/local journal 시험이므로
+실제 객체/node/host/GPU/DB/회계 변경은0이다. 다음 필수 조건은 current target/helper/disk와 exact node-containerd
+효과 승인→새 plan/attempt의 4 create→TLS/ACK/import→content/ref/no-hostPath smoke→journal UID cleanup이다.
+
 2026-09-27 v0.210: [secure import 객체 내구 수명주기](../../design/nri-s1-secure-import-lifecycle-v0210.md)는
 exact plan/target/attempt/subject와 네 request hash를 immutable SQLite chain에 고정하고 create intent/UID/current,
 역순 UID-precondition delete/reply/API absence를 재시작·동시 writer·응답 유실에 보존한다. unknown POST는 반복/채택/

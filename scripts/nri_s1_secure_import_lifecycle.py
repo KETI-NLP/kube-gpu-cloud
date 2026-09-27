@@ -19,6 +19,10 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gpu_platform_agent.kubernetes_http import KubernetesError  # noqa: E402
+from gpu_platform_agent.nri_s1_pilot_transport import (  # noqa: E402
+    PilotKubernetesHTTPS,
+    PilotTLSConfig,
+)
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 from gpu_platform_evidence.observation import check  # noqa: E402
 
@@ -34,6 +38,7 @@ from scripts.render_nri_s1_secure_import import (
 
 CONTRACT = "gpu-platform-nri-s1-secure-import-lifecycle/v1"
 RECEIPT_CONTRACT = "gpu-platform-nri-s1-secure-import-lifecycle-receipt/v1"
+STEP_CONTRACT = "gpu-platform-nri-s1-secure-import-step/v1"
 ZERO = "0" * 64
 FILES = ("01-ca.json", "02-secret.json", "03-network-policy.json", "04-pod.json")
 KINDS = ("ConfigMap", "Secret", "NetworkPolicy", "Pod")
@@ -425,7 +430,7 @@ class SecureImportLifecycleJournal:
             previous = event_hash
         return states, previous
 
-    def begin_create(self, index):
+    def begin_create(self, index, *, expected_event_head=None):
         check(not self.read_only, "SecureImportLifecycleReadOnly")
         check(
             type(index) is int and 0 <= index < len(self.descriptors),
@@ -434,6 +439,11 @@ class SecureImportLifecycleJournal:
         self.c.execute("BEGIN IMMEDIATE")
         try:
             states, head = self._validate()
+            if expected_event_head is not None:
+                check(
+                    _is_digest(expected_event_head) and head == expected_event_head,
+                    "SecureImportLifecycleHeadChanged",
+                )
             state = states[index]
             if state["create_intent"]:
                 if state["current"] is not None:
@@ -496,13 +506,25 @@ class SecureImportLifecycleJournal:
             self.c.rollback()
             raise
 
-    def record_create_current(self, index, uid, target_snapshot_digest):
+    def record_create_current(
+        self,
+        index,
+        uid,
+        target_snapshot_digest,
+        *,
+        expected_event_head=None,
+    ):
         check(not self.read_only, "SecureImportLifecycleReadOnly")
         _uuid(uid, "SecureImportLifecycleCurrentInvalid")
         check(_is_digest(target_snapshot_digest), "SecureImportLifecycleCurrentInvalid")
         self.c.execute("BEGIN IMMEDIATE")
         try:
             states, head = self._validate()
+            if expected_event_head is not None:
+                check(
+                    _is_digest(expected_event_head) and head == expected_event_head,
+                    "SecureImportLifecycleHeadChanged",
+                )
             state = states[index]
             check(
                 state["response"] is not None and state["response"]["uid"] == uid,
@@ -552,11 +574,16 @@ class SecureImportLifecycleJournal:
             if states[index]["current"] is not None and states[index]["absence"] is None
         ]
 
-    def begin_delete(self, index):
+    def begin_delete(self, index, *, expected_event_head=None):
         check(not self.read_only, "SecureImportLifecycleReadOnly")
         self.c.execute("BEGIN IMMEDIATE")
         try:
             states, head = self._validate()
+            if expected_event_head is not None:
+                check(
+                    _is_digest(expected_event_head) and head == expected_event_head,
+                    "SecureImportLifecycleHeadChanged",
+                )
             check(
                 all(
                     not value["create_intent"] or value["response"] is not None for value in states
@@ -634,13 +661,25 @@ class SecureImportLifecycleJournal:
             self.c.rollback()
             raise
 
-    def record_absence(self, index, uid, target_snapshot_digest):
+    def record_absence(
+        self,
+        index,
+        uid,
+        target_snapshot_digest,
+        *,
+        expected_event_head=None,
+    ):
         check(not self.read_only, "SecureImportLifecycleReadOnly")
         _uuid(uid, "SecureImportLifecycleAbsenceInvalid")
         check(_is_digest(target_snapshot_digest), "SecureImportLifecycleAbsenceInvalid")
         self.c.execute("BEGIN IMMEDIATE")
         try:
             states, head = self._validate()
+            if expected_event_head is not None:
+                check(
+                    _is_digest(expected_event_head) and head == expected_event_head,
+                    "SecureImportLifecycleHeadChanged",
+                )
             state = states[index]
             check(
                 state["delete_intent"]
@@ -773,8 +812,13 @@ def _delete_options(uid):
     }
 
 
-def _target_snapshot(api, target):
-    check(getattr(api, "scope_verified", False) is True, "SecureImportLifecycleTransportUnverified")
+def _target_snapshot(api, target, *, require_verified=True):
+    check(type(require_verified) is bool, "SecureImportLifecycleTransportUnverified")
+    if require_verified:
+        check(
+            getattr(api, "scope_verified", False) is True,
+            "SecureImportLifecycleTransportUnverified",
+        )
     check(
         getattr(api, "scope", None)
         == {key: target[key] for key in ("context", "server", "ca_sha256")},
@@ -830,6 +874,28 @@ def _target_snapshot(api, target):
         "pressure": False,
     }
     return safe, digest(safe)
+
+
+def verify_transport_target(api, target):
+    """Promote one pinned transport only after two equal exact target reads."""
+    check(
+        getattr(api, "scope_verified", None) is False,
+        "SecureImportLifecycleTransportAlreadyVerified",
+    )
+    first, first_digest = _target_snapshot(api, target, require_verified=False)
+    second, second_digest = _target_snapshot(api, target, require_verified=False)
+    check(
+        first == second and first_digest == second_digest,
+        "SecureImportLifecycleTargetChanged",
+    )
+    api.scope_verified = True
+    return {
+        "target_snapshot_digest": second_digest,
+        "two_equal_target_snapshots": True,
+        "transport_scope_verified": True,
+        "credential_subject_verified": False,
+        "mutation_authorized": False,
+    }
 
 
 def _authority(api, item, expected_subject, verb):
@@ -912,7 +978,13 @@ def _check_inventory(api, journal, states, *, pending_current=None):
         check(safe["uid"] == expected_uid, "SecureImportLifecycleUIDChanged")
 
 
-def reconcile_create_response(api, journal, *, expected_subject):
+def reconcile_create_response(
+    api,
+    journal,
+    *,
+    expected_subject,
+    expected_event_head=None,
+):
     """Confirm a durable CREATE response after only its follow-up GET was lost."""
     check(
         expected_subject == journal.header["expected_subject"],
@@ -946,7 +1018,13 @@ def reconcile_create_response(api, journal, *, expected_subject):
     after, after_digest = _target_snapshot(api, journal.target)
     check(before == after and before_digest == after_digest, "SecureImportLifecycleTargetChanged")
     check(
-        journal.record_create_current(index, uid, after_digest) == "CurrentDurable",
+        journal.record_create_current(
+            index,
+            uid,
+            after_digest,
+            expected_event_head=expected_event_head,
+        )
+        == "CurrentDurable",
         "SecureImportLifecycleCreateCurrentNotNew",
     )
     return {
@@ -958,7 +1036,14 @@ def reconcile_create_response(api, journal, *, expected_subject):
     }
 
 
-def create_next_object(api, journal, *, expected_subject, now=None):
+def create_next_object(
+    api,
+    journal,
+    *,
+    expected_subject,
+    expected_event_head=None,
+    now=None,
+):
     """Create exactly one next object after durable intent and current checks."""
     check(
         expected_subject == journal.header["expected_subject"],
@@ -996,7 +1081,10 @@ def create_next_object(api, journal, *, expected_subject, now=None):
     _check_inventory(api, journal, states)
     item = plan[index]
     _authority(api, item, expected_subject, "create")
-    check(journal.begin_create(index) == "IntentDurable", "SecureImportLifecycleCreateIntentNotNew")
+    check(
+        journal.begin_create(index, expected_event_head=expected_event_head) == "IntentDurable",
+        "SecureImportLifecycleCreateIntentNotNew",
+    )
     response = api.request("POST", _collection_path(item), item)
     check(
         journal.record_create_response(index, response) == "ResponseDurable",
@@ -1039,7 +1127,13 @@ def _delete_reply_kind(item, uid, body):
     return "Object"
 
 
-def delete_next_object(api, journal, *, expected_subject):
+def delete_next_object(
+    api,
+    journal,
+    *,
+    expected_subject,
+    expected_event_head=None,
+):
     """Delete one known UID; retry only the same precondition after response loss."""
     check(
         expected_subject == journal.header["expected_subject"],
@@ -1066,7 +1160,13 @@ def delete_next_object(api, journal, *, expected_subject):
     if current is None:
         check(operation["delete_intent"], "SecureImportLifecycleMissingBeforeDeleteIntent")
         check(
-            journal.record_absence(index, operation["uid"], before_digest) == "AbsenceDurable",
+            journal.record_absence(
+                index,
+                operation["uid"],
+                before_digest,
+                expected_event_head=expected_event_head,
+            )
+            == "AbsenceDurable",
             "SecureImportLifecycleAbsenceNotNew",
         )
         after, after_digest = _target_snapshot(api, journal.target)
@@ -1105,7 +1205,7 @@ def delete_next_object(api, journal, *, expected_subject):
             "physical_or_node_release_verified": False,
         }
     _authority(api, item, expected_subject, "delete")
-    begin = journal.begin_delete(index)
+    begin = journal.begin_delete(index, expected_event_head=expected_event_head)
     check(
         begin in {"IntentDurable", "RetrySameUIDAllowed"},
         "SecureImportLifecycleDeleteIntentInvalid",
@@ -1140,6 +1240,95 @@ def delete_next_object(api, journal, *, expected_subject):
     }
 
 
+def run_lifecycle_step(
+    journal_directory,
+    plan_directory,
+    target,
+    attempt_id,
+    expected_subject,
+    *,
+    ca_file,
+    token_file,
+    expected_event_head,
+    action,
+    now=None,
+    transport_factory=PilotKubernetesHTTPS,
+):
+    """Run one reviewed API step through a newly scope-verified transport."""
+    check(
+        action in {"CreateNext", "ReconcileCreate", "DeleteNext"},
+        "SecureImportLifecycleActionInvalid",
+    )
+    check(_is_digest(expected_event_head), "SecureImportLifecycleExpectedHeadInvalid")
+    directory = _private_directory(journal_directory)
+    try:
+        os.lstat(directory / "secure-import-lifecycle.sqlite")
+    except FileNotFoundError:
+        raise ValueError("SecureImportLifecycleInitializationRequired") from None
+    journal = SecureImportLifecycleJournal(
+        directory,
+        plan_directory,
+        target,
+        attempt_id,
+        expected_subject,
+    )
+    try:
+        before = journal.snapshot()
+        check(
+            before["event_head"] == expected_event_head,
+            "SecureImportLifecycleHeadChanged",
+        )
+        config = PilotTLSConfig(target, ca_file=ca_file, token_file=token_file)
+        api = transport_factory(config)
+        transport = verify_transport_target(api, target)
+        if action == "CreateNext":
+            result = create_next_object(
+                api,
+                journal,
+                expected_subject=expected_subject,
+                expected_event_head=expected_event_head,
+                now=now,
+            )
+        elif action == "ReconcileCreate":
+            result = reconcile_create_response(
+                api,
+                journal,
+                expected_subject=expected_subject,
+                expected_event_head=expected_event_head,
+            )
+        else:
+            result = delete_next_object(
+                api,
+                journal,
+                expected_subject=expected_subject,
+                expected_event_head=expected_event_head,
+            )
+        after = journal.snapshot()
+        actual_create = action == "CreateNext"
+        actual_delete = (
+            action == "DeleteNext"
+            and result.get("reconciled_after_response_loss") is False
+            and result.get("delete_reissued") is not False
+        )
+        return {
+            "contract": STEP_CONTRACT,
+            "action": action,
+            "attempt_id": attempt_id,
+            "event_head_before": before["event_head"],
+            "event_head_after": after["event_head"],
+            "transport": transport,
+            "result": result,
+            "actual_create_issued": actual_create,
+            "actual_delete_issued": actual_delete,
+            "current_subject_and_access_verified": actual_create or actual_delete,
+            "node_image_import_verified": False,
+            "physical_or_gpu_release_verified": False,
+            "accounting_or_credit_authority": False,
+        }
+    finally:
+        journal.close()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--journal-directory", required=True)
@@ -1150,9 +1339,39 @@ def main(argv=None):
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--initialize", action="store_true")
     action.add_argument("--status", action="store_true")
+    action.add_argument("--execute-create", action="store_true")
+    action.add_argument("--reconcile-create", action="store_true")
+    action.add_argument("--execute-delete", action="store_true")
     action.add_argument("--write-receipt")
+    parser.add_argument("--ca-file")
+    parser.add_argument("--token-file")
+    parser.add_argument("--expected-event-head")
     args = parser.parse_args(argv)
     target = load_target(args.target)
+    execution = args.execute_create or args.reconcile_create or args.execute_delete
+    if execution:
+        if not args.ca_file or not args.token_file or not args.expected_event_head:
+            parser.error("execution requires --ca-file, --token-file and --expected-event-head")
+        selected = (
+            "CreateNext"
+            if args.execute_create
+            else "ReconcileCreate"
+            if args.reconcile_create
+            else "DeleteNext"
+        )
+        result = run_lifecycle_step(
+            args.journal_directory,
+            args.plan_directory,
+            target,
+            args.attempt_id,
+            args.expected_subject,
+            ca_file=args.ca_file,
+            token_file=args.token_file,
+            expected_event_head=args.expected_event_head,
+            action=selected,
+        )
+        print(json.dumps(result, sort_keys=True))
+        return
     journal = SecureImportLifecycleJournal(
         args.journal_directory,
         args.plan_directory,

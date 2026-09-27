@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.210의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.211의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -14,6 +14,8 @@ v0.209는 현재 target/helper digest를 read-only 재확인하고 secure 4객�
 실제 객체와 node image는0이며 임시 key/token/certificate/plan은 삭제했다.
 v0.210은 네 객체의 exact scope create/cleanup journal을 로컬 구현·시험했다. 실제 API create/delete, node import,
 host/GPU/DB 변경은0이다.
+v0.211은 이 journal에 pinned HTTPS 한 객체 실행 CLI를 연결했지만 합성 transport로만 시험했다. actual credential을
+읽거나 cluster API를 호출하지 않았고 node/host/GPU/DB 변경은 계속0이다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -74,6 +76,12 @@ digest와 expected subject, plan/request hash를 고정하므로 endpoint/contex
 `CreateCurrentUnconfirmed`은 response UID가 이미 내구화된 뒤 GET만 유실된 상태이므로 exact UID/inventory reconciliation만
 허용한다. 만료 certificate는 새 create에 쓰지 않지만 known UID cleanup을 막기 위해 삭제하거나 journal을 새로 만들지
 않는다. cleanup receipt는 API 객체 부재만 뜻하며 node image/GPU/physical release/Credit 반환으로 해석하지 않는다.
+
+v0.211 execute는 먼저 `--initialize`, 이어 credential-free `--status`에서 확인한 exact event head가 있어야 한다.
+각 step은 새 transport와 current CA/token을 사용하고 두 target snapshot이 같을 때만 create/reconcile/delete 하나를
+수행한다. status head를 shell에서 자동으로 읽어 네 단계를 loop하지 않고 객체마다 출력 UID/head와 target currentness를
+검토한다. stale head를 새 값으로 무조건 바꾸거나 unknown create journal을 삭제해 재시작하지 않는다. terminating UID는
+404 전까지 pending이며 DELETE를 반복하지 않는다. CA/token/plan/journal은 Git에 넣거나 stdout에 출력하지 않는다.
 
 v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은 이름의 Queue는 삭제 확인됐다.
 private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은
