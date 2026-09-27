@@ -473,6 +473,11 @@ def validate_plan(plan, *, target, bearer=None, now=None):
         and annotations.get("gpu-platform.dev/boot-id") == target["boot_id"],
         "SecureImportPlanInvalid",
     )
+    check(
+        target.get("ca_sha256") is None
+        or annotations.get("gpu-platform.dev/target-ca-sha256") == target["ca_sha256"],
+        "SecureImportPlanInvalid",
+    )
     try:
         endpoint_ip, endpoint_port_raw = annotations["gpu-platform.dev/endpoint"].rsplit(":", 1)
         endpoint_address = ipaddress.ip_address(endpoint_ip)
@@ -714,6 +719,7 @@ def write_plan(directory, plan, *, target):
         "namespace_uid": target["system_namespace_uid"],
         "node_uid": target["node_uid"],
         "boot_id": target["boot_id"],
+        "target_ca_sha256": target["ca_sha256"],
         "objects": files,
         "plan_sha256": _sha(canonical([entry["sha256"] for entry in files])),
         "cluster_mutation_performed": False,
@@ -729,7 +735,8 @@ def write_plan(directory, plan, *, target):
     return receipt
 
 
-def verify_directory(directory, *, now=None):
+def verify_directory(directory, *, now=None, require_current=True):
+    check(type(require_current) is bool, "SecureImportReceiptInvalid")
     directory = Path(directory)
     check(directory.is_absolute() and ".." not in directory.parts, "SecureImportOutputInvalid")
     opened = os.lstat(directory)
@@ -782,9 +789,11 @@ def verify_directory(directory, *, now=None):
         "system_namespace_uid": receipt.get("namespace_uid"),
         "node_uid": receipt.get("node_uid"),
         "boot_id": receipt.get("boot_id"),
+        "ca_sha256": receipt.get("target_ca_sha256"),
     }
     try:
-        validate_plan(plan, target=verification_target, now=now or datetime.now(UTC))
+        validation_time = (now or datetime.now(UTC)) if require_current else None
+        validate_plan(plan, target=verification_target, now=validation_time)
     except (IndexError, KeyError, ValueError, TypeError) as error:
         raise ValueError("SecureImportReceiptInvalid") from error
     return {

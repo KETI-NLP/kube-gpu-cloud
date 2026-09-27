@@ -5,14 +5,15 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.209/schema061은 current target·exact image와 TLS credential을 immutable CA/Secret+한 endpoint NetworkPolicy+
-digest-pinned helper Pod 4객체로 결정화하고 secret-free hash receipt/구조 검증을 추가했다. 실제 current target과
-helper digest 재조회, server-side dry-run4/4가 통과했지만 create/import는 구체 승인 전 실행하지 않아 객체/node
-변경0이고 fixture도 삭제했다. 따라서 actual raw/head/ACK/replay·allocation/fence·settlement·GPU는 미완료다.
-H200은 P1 source/CPU 기능 pilot의 선행 조건이 아니며 H200 driver/NCCL·메모리·성능 수용으로 분리한다. 집중26/26,
-관련146/146가 통과했고 전체4,958건은 수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다. 기준 hash/index는
-과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 exact 4객체/import 영향 명시 승인→actual
-TLS/ACK/content/no-hostPath smoke→새 LWS/source→별도 socket lease 승인→단일 중앙 settlement다.
+v0.210/schema061은 v0.209의 secure import 4객체 plan에 exact target/attempt/subject 전용 immutable SQLite
+hash-chain을 연결했다. CREATE intent/UID response/current와 역순 UID-precondition DELETE/reply/API absence를
+재시작·동시 writer·응답 유실에도 fail-closed로 보존한다. unknown POST는 재전송·이름 채택·cleanup하지 않고,
+내구 response 뒤 GET만 유실된 경우만 exact UID/current inventory로 복구한다. 집중45/45, NRI/renderer/transfer
+관련585/585가 통과했고 전체4,977건은 수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다. 실제 cluster/node/
+host/GPU/DB 변경은0이며 API absence도 물리 반환·Credit 권한이 아니다. H200은 P1 source/CPU 기능 pilot의 선행
+조건이 아니고 driver/NCCL·메모리·성능 수용으로 분리한다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과
+`git log -1`을 우선한다. 다음은 새 credential/plan/attempt로 승인된 actual TLS/ACK/import/content/no-hostPath
+smoke→UID cleanup→새 LWS/source→별도 socket lease 승인→단일 중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

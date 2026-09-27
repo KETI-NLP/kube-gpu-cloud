@@ -1,3 +1,31 @@
+# v0.210 현재 상태 — secure import 4객체의 내구 수명주기
+
+2026-09-27 KST. 기준 commit `38dd35f`, DB schema061.
+[설계](nri-s1-secure-import-lifecycle-v0210.md)와
+[증거 JSON](../evidence/nri-s1-secure-import-lifecycle-v0210-2026-09-27.json)을 추가했다.
+
+`nri_s1_secure_import_lifecycle.py`는 exact plan/target/attempt/subject와 네 request hash를 owner-private SQLite
+immutable hash-chain에 고정한다. CREATE는 intent→safe UID response→current, cleanup은 역순 UID-precondition
+intent→reply→API absence로 내구화한다. POST 응답 유실은 재전송·이름 채택·cleanup을 모두 막고, 응답이 이미
+내구화된 뒤 follow-up GET만 유실된 경우에만 exact UID와 전체 inventory/전후 target을 읽어 복구한다. 매 mutation 전
+current subject/access와 cluster/namespace/node UID·boot/runtime/Ready/pressure를 재검사한다. 만료 certificate는
+구조 재개/known-UID cleanup만 허용하고 새 create는 막으며 다른 target CA/endpoint/context journal 재사용도 막는다.
+
+집중 **45/45**, NRI+renderer+TLS transfer 고유 관련 **585/585 통과**(경고2). sandbox 진단75통과·1오류는 Unix
+socket sendall EPERM이라 제외하고 동일585건의 권한 환경 재실행만 수용했다. 전체는 **4,977건 수집만** 했고 최신
+전체 실행은 v0.200의4,867/4,867이다. Ruff/format, mypy434 source, compileall을 통과했다. 이번 단계는 로컬 상태
+기계만 구현해 cluster 객체/node image/host/GPU/DB·중앙 회계 변경은0이다. API404/Pod 종료는 image/GPU/물리 반환이나
+Credit/slot 해제 근거가 아니며 receipt의 관련 authority flag는 모두 false다.
+
+다음은 current target/helper/disk를 다시 확인하고 새 credential/plan/attempt와 exact node-containerd 효과 범위를
+승인된 actual 실행에 사용해 TLS/ACK/import→node content/ref→no-hostPath smoke→UID cleanup을 수행하는 것이다.
+그 digest를 새 CPU LWS/source에 묶은 뒤 socket lease는 별도 exact 승인으로 원복까지 실행하고 기존 중앙 settlement에
+잇는다. H200은 이 P1 기능 gate의 필수 조건이 아니며 H200 driver/NCCL·메모리·성능은 별도 hardware acceptance다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.209 현재 상태 — digest-pinned secure import 4객체 plan
 
 2026-09-27 KST. 기준 commit `6564ffb`, DB schema061.

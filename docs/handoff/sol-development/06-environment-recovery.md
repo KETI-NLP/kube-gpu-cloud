@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.209의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.210의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -12,6 +12,8 @@ v0.208은 clear HTTP를 local TLS/bearer/hash ACK server로 교체하고 실제7
 cluster helper/import는 시작하지 않았다.
 v0.209는 현재 target/helper digest를 read-only 재확인하고 secure 4객체 plan의 server dry-run4/4만 수행했다.
 실제 객체와 node image는0이며 임시 key/token/certificate/plan은 삭제했다.
+v0.210은 네 객체의 exact scope create/cleanup journal을 로컬 구현·시험했다. 실제 API create/delete, node import,
+host/GPU/DB 변경은0이다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -65,6 +67,13 @@ v0.209 dry-run plan hash `f3748a9c…9284`는 삭제한 임시 credential을 포
 renderer verify와 server dry-run 뒤에도 실제 create는 exact node-containerd 영향 승인이 있어야 한다. dry-run 객체는
 잔존0이고 port18766 listener도0이다. 승인 뒤 실패하더라도 알 수 없는 UID를 이름만으로 삭제하지 않으며 journal한
 UID만 precondition cleanup한다. node ref/content와 no-hostPath smoke 전에는 import 수용을 표시하지 않는다.
+
+v0.210 actual attempt는 새 mode0700 lifecycle directory와 새 attempt UUID를 사용한다. journal header는 target 전체
+digest와 expected subject, plan/request hash를 고정하므로 endpoint/context/CA나 UID/boot를 바꿔 같은 DB를 열지 않는다.
+`UnknownCreateOutcome`이면 같은 이름 POST, 이름만 보고 채택, known UID cleanup 또는 receipt 생성을 하지 않는다.
+`CreateCurrentUnconfirmed`은 response UID가 이미 내구화된 뒤 GET만 유실된 상태이므로 exact UID/inventory reconciliation만
+허용한다. 만료 certificate는 새 create에 쓰지 않지만 known UID cleanup을 막기 위해 삭제하거나 journal을 새로 만들지
+않는다. cleanup receipt는 API 객체 부재만 뜻하며 node image/GPU/physical release/Credit 반환으로 해석하지 않는다.
 
 v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은 이름의 Queue는 삭제 확인됐다.
 private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은

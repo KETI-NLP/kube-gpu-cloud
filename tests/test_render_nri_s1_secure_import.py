@@ -250,6 +250,14 @@ def test_plan_structural_tamper_is_rejected():
         secure.validate_plan(changed, target=target(), bearer=b"a" * 64 + b"\n")
 
 
+def test_plan_cannot_be_rebound_to_another_target_ca():
+    plan = secure.render_plan(**options())
+    changed_target = target()
+    changed_target["ca_sha256"] = "8" * 64
+    with pytest.raises(ValueError, match="SecureImportPlanInvalid"):
+        secure.validate_plan(plan, target=changed_target, bearer=b"a" * 64 + b"\n")
+
+
 def test_load_target_requires_private_exact_contract(tmp_path):
     source = private(tmp_path / "target.json", secure.canonical(target()))
     assert secure.load_target(source) == target()
@@ -270,3 +278,14 @@ def test_receipt_hash_matches_exact_file_digests(tmp_path):
         raw = (output / entry["file"]).read_bytes()
         assert entry["bytes"] == len(raw)
         assert entry["sha256"] == hashlib.sha256(raw).hexdigest()
+
+
+def test_expired_plan_is_structurally_reopenable_but_not_current(tmp_path):
+    output = tmp_path / "plan"
+    secure.write_plan(output, secure.render_plan(**options()), target=target())
+    expired = NOW + timedelta(hours=2)
+    with pytest.raises(ValueError, match="SecureImportReceiptInvalid"):
+        secure.verify_directory(output, now=expired)
+    assert (
+        secure.verify_directory(output, now=expired, require_current=False)["objects_verified"] == 4
+    )

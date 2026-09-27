@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.210: [secure import 객체 내구 수명주기](../../design/nri-s1-secure-import-lifecycle-v0210.md)는
+exact plan/target/attempt/subject와 네 request hash를 immutable SQLite chain에 고정하고 create intent/UID/current,
+역순 UID-precondition delete/reply/API absence를 재시작·동시 writer·응답 유실에 보존한다. unknown POST는 반복/채택/
+cleanup하지 않고 durable response 뒤 GET 유실만 exact UID inventory로 복구한다. 집중45/45, 관련585/585,
+전체4,977건 수집이다. 로컬 구현이므로 실제 객체/node/host/GPU/DB/회계 변경은0이다. 다음 필수 조건은 current
+target/helper/disk 재확인과 exact node-containerd 효과 승인→새 plan/attempt actual TLS/ACK/import→content/ref/
+no-hostPath smoke→journal UID cleanup이다. H200은 이 단계의 선행 조건이 아니다.
+
 2026-09-27 v0.209: [secure import 4객체 plan](../../design/nri-s1-secure-import-plan-v0209.md)은 current target과
 exact payload, IP-SAN CA/bearer, cached helper `@sha256:c927…029c`를 immutable ConfigMap/Secret+한 endpoint
 NetworkPolicy+bounded Pod에 고정하고 secret-free receipt/구조 재검증을 제공한다. 집중26/26, 관련146/146,

@@ -862,6 +862,50 @@ NetworkPolicy data-plane 증거로 세지 않는다. actual 전에는 target UID
 기록한다. 생성 성공 응답 UID를 journal한 뒤에만 다음 객체를 만들며, Pod 성공도 node content/ref와 no-hostPath
 smoke를 대신하지 않는다. 완료/실패 모두 exact UID cleanup과 key/token/certificate/plan 삭제를 수행한다.
 
+v0.210부터 actual 4객체 CREATE/cleanup은 `nri_s1_secure_import_lifecycle.py`의 한 plan/target/attempt/subject 전용
+journal을 사용한다. 먼저 새 mode0700 directory에 journal을 만들고 credential 없이 local status를 읽는다. 현재 CLI는
+status와 완료 receipt만 제공하며 실제 API 호출기는 같은 모듈의 `create_next_object`/`delete_next_object` port를
+사용한다. API transport를 연결하기 전 current endpoint/CA scope 검증과 exact 실행 승인이 별도 필요하다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
+  --journal-directory NEW_PRIVATE_JOURNAL_DIRECTORY \
+  --plan-directory NEW_PRIVATE_PLAN_DIRECTORY --target TARGET_JSON \
+  --attempt-id NEW_UUID --expected-subject EXACT_CURRENT_SUBJECT --initialize
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
+  --journal-directory SAME_PRIVATE_JOURNAL_DIRECTORY \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target SAME_TARGET_JSON \
+  --attempt-id SAME_UUID --expected-subject SAME_SUBJECT --status
+```
+
+한 create마다 current certificate, target UID/boot/runtime/health, SelfSubjectReview/AccessReview와 네 이름 inventory를
+다시 확인한다. `UnknownCreateOutcome`에서는 POST나 cleanup을 반복하지 않는다. `CreateCurrentUnconfirmed`은 durable
+response UID를 exact current GET으로 복구하는 별도 경로이며 두 번째 POST가 아니다. cleanup은 Pod→NetworkPolicy→
+Secret→ConfigMap 역순과 같은 UID DeleteOptions precondition만 허용한다. DELETE 응답 유실 뒤404는 API absence일
+뿐 node image/GPU/Credit 반환이 아니다. 모든 known UID가 absent이고 unknown/unconfirmed 상태가 없을 때만 새 private
+path에 receipt를 쓴다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
+  --journal-directory SAME_PRIVATE_JOURNAL_DIRECTORY \
+  --plan-directory SAME_PRIVATE_PLAN_DIRECTORY --target SAME_TARGET_JSON \
+  --attempt-id SAME_UUID --expected-subject SAME_SUBJECT \
+  --write-receipt /absolute/same-private-directory/cleanup-receipt.json
+```
+
+로컬 직접 회귀는 아래45건이고, 넓은 회귀는 NRI542+renderer28+transfer15의 고유585건이다. socket EPERM으로
+중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_render_nri_s1_secure_import.py \
+  tests/test_nri_s1_secure_import_lifecycle.py
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_nri*.py \
+  tests/test_render_nri_s1_secure_import.py \
+  tests/test_serve_exact_artifact.py
+```
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

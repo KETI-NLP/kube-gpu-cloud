@@ -1,0 +1,94 @@
+{
+  "revision": "v0.210-nri-s1-secure-import-lifecycle",
+  "date": "2026-09-27",
+  "base_commit": "38dd35f",
+  "schema": 61,
+  "scope": "Durable exact-scope create/current/delete/absence journal for the four secure import objects",
+  "implementation": {
+    "renderer": "scripts/render_nri_s1_secure_import.py",
+    "lifecycle": "scripts/nri_s1_secure_import_lifecycle.py",
+    "contract": "gpu-platform-nri-s1-secure-import-lifecycle/v1",
+    "receipt_contract": "gpu-platform-nri-s1-secure-import-lifecycle-receipt/v1",
+    "objects": ["ConfigMap", "Secret", "NetworkPolicy", "Pod"],
+    "create_order": ["ConfigMap", "Secret", "NetworkPolicy", "Pod"],
+    "cleanup_order": ["Pod", "NetworkPolicy", "Secret", "ConfigMap"],
+    "header_pins": [
+      "attempt_id",
+      "expected_subject",
+      "plan_sha256",
+      "cluster_and_namespace_uids",
+      "node_uid_and_boot_id",
+      "target_ca_sha256",
+      "target_digest",
+      "four_request_sha256_values"
+    ],
+    "immutable_hash_chain": true,
+    "owner_private_sqlite": true,
+    "create_events": ["CreateIntent", "CreateResponse", "CreateCurrent"],
+    "delete_events": ["DeleteIntent", "DeleteReply", "DeleteAbsence"],
+    "unknown_post_never_retried_or_adopted": true,
+    "durable_response_lost_get_reconciliation": true,
+    "uid_precondition_cleanup": true,
+    "terminating_uid_polled_without_delete_reissue": true,
+    "target_subject_access_and_inventory_rechecked": true,
+    "expired_plan_structural_reopen_for_cleanup": true,
+    "current_certificate_required_for_new_create": true,
+    "secret_response_body_persisted": false
+  },
+  "tests": {
+    "focused": {"collected": 45, "passed": 45, "warnings": 2},
+    "restricted_sandbox_diagnostic": {
+      "collected_before_stop": 76,
+      "passed": 75,
+      "errors": 1,
+      "reason": "Unix socket sendall was denied with EPERM",
+      "counted_as_acceptance": false
+    },
+    "nri_renderer_transfer_related": {
+      "collected": 585,
+      "passed": 585,
+      "warnings": 2,
+      "socket_permitted_environment": true
+    },
+    "whole_suite_collected": 4977,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "static": {
+      "ruff_changed_files": true,
+      "mypy_sources": 434,
+      "compileall_changed_files": true
+    },
+    "preserved_database_contacts": 0
+  },
+  "effects": {
+    "cluster_reads": 0,
+    "cluster_objects_created": 0,
+    "cluster_objects_deleted": 0,
+    "node_images_imported": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "durable_four_object_lifecycle_local": true,
+    "restart_and_concurrent_writer_handling": true,
+    "create_response_loss_fail_closed": true,
+    "durable_response_followup_get_recovery": true,
+    "delete_response_loss_uid_recovery": true,
+    "api_absence_is_physical_release": false,
+    "actual_secure_transfer": false,
+    "actual_node_import": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "h200_required_for_this_gate": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "After current target and exact impact approval, regenerate credentials and plan, execute the four journaled creates and TLS import, verify node content/ref and a no-hostPath smoke, UID-clean all four objects, then bind the digest to a fresh CPU LWS/source before a separately scoped socket lease"
+}
