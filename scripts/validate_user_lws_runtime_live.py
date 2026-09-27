@@ -16,6 +16,7 @@ from gpu_platform.adapters.lws_runtime import DIGEST, SCOPE, LwsHTTPS
 from gpu_platform.adapters.user_lws import compile_user_group
 from gpu_platform.adapters.user_lws_runtime import UserLwsRuntime, digest, isolated_network_policy
 from gpu_platform.domain.serving_execution import group_name
+from gpu_platform_agent.nri_live_registration import current_lws_snapshot, prepare_live_registration
 from gpu_platform_contracts.planning import plan_workload
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from validate_lws_live import RANKS
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROGRAM = """import json,os,socket,time,sys
 rank=int(os.environ["LWS_WORKER_INDEX"])
 variant=sys.argv[1]
+keepalive=int(sys.argv[2])
 value=sum(range(5)) if variant=="sum" else sum(i*i for i in range(5))
 if rank==0:
     server=socket.socket();server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
@@ -51,7 +53,7 @@ else:
             print(json.dumps({"user_lws_event":"peer-retry","error":type(error).__name__}),flush=True)
             if time.monotonic()>end: raise
             time.sleep(1)
-    time.sleep(180)
+    time.sleep(keepalive)
 """
 
 
@@ -66,7 +68,18 @@ def main():
         action="store_true",
         help="Bounded CPU gateway ingress/TLS positive and negative probes",
     )
+    parser.add_argument("--nri-handoff-directory", type=Path)
+    parser.add_argument("--nri-build-digest")
+    parser.add_argument("--nri-principal")
+    parser.add_argument("--hold-seconds", type=int, default=0)
     args = parser.parse_args()
+    if not 0 <= args.hold_seconds <= 300:
+        parser.error("--hold-seconds must be between 0 and 300")
+    handoff = args.nri_handoff_directory is not None
+    if handoff != bool(args.nri_build_digest) or handoff != bool(args.nri_principal):
+        parser.error("NRI handoff directory, build digest, and principal are required together")
+    if handoff and args.hold_seconds < 30:
+        parser.error("NRI handoff requires at least 30 hold seconds")
     args.directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     scope = Scope(args.kubeconfig, args.directory)
     tag = uuid4().hex[:10]
@@ -268,16 +281,18 @@ def main():
         draft = json.loads((ROOT / "examples/user-workloads/serving-draft.json").read_text())
         s = draft["spec"]
         s["working_directory"] = "/tmp"
-        s["max_allocated_seconds"] = 120
+        s["max_allocated_seconds"] = 120 + args.hold_seconds
         s["images"] = [
             {"architecture": r["architecture"], "reference": r["probe_image"]} for r in RANKS
         ]
         program = PROGRAM
+        program_args = [args.variant, str(180 + args.hold_seconds)]
         if args.gateway:
             from user_gateway_live_probe import ENGINE
 
             program = ENGINE
-        s["argv"] = ["python3", "-u", "-c", program, args.variant]
+            program_args = [args.variant]
+        s["argv"] = ["python3", "-u", "-c", program, *program_args]
         draft["options"]["worker_argv"] = s["argv"]
         s["resources"].update(
             gpu_per_node=0,
@@ -286,7 +301,7 @@ def main():
             memory_bytes_per_node=268435456,
         )
         now = datetime.now(UTC)
-        deadline = now + timedelta(seconds=150)
+        deadline = now + timedelta(seconds=150 + args.hold_seconds)
         bound = {
             "tenant_id": str(uuid4()),
             "project_id": s["project_id"],
@@ -316,7 +331,7 @@ def main():
                 "dns_addresses": dns,
             },
             "issued_at": now.isoformat(),
-            "expires_at": (now + timedelta(seconds=120)).isoformat(),
+            "expires_at": (now + timedelta(seconds=120 + args.hold_seconds)).isoformat(),
             "deadline": deadline.isoformat(),
         }
         group = {
@@ -592,6 +607,42 @@ def main():
                 for p in pods
             ],
         )
+        if handoff:
+            current_namespace = scope.call("GET", base)
+            current_lws = scope.call("GET", runtime.path(group) + "/" + group_name(group["id"]))
+            current_node = scope.call("GET", "/api/v1/nodes/workstation1")
+            current_pods = [
+                scope.call("GET", base + "/pods/" + pod["metadata"]["name"]) for pod in pods
+            ]
+            expected_group = {
+                "group_id": str(group["id"]),
+                "attempt_id": str(group["attempt_id"]),
+                "lws_name": group_name(group["id"]),
+                "lws_uid": str(group["lws_uid"]),
+            }
+            snapshot = current_lws_snapshot(
+                expected_namespace=ref(ns),
+                expected_group=expected_group,
+                expected_pods=pods,
+                expected_manifest_sha256=route["manifest_sha256"],
+                namespace=current_namespace,
+                lws=current_lws,
+                pods=current_pods,
+                node=current_node,
+            )
+            handoff_result = prepare_live_registration(
+                args.nri_handoff_directory,
+                cluster_uid=CLUSTER_UID,
+                node=snapshot["node"],
+                namespace=ref(ns),
+                group=expected_group,
+                pods=snapshot["pods"],
+                manifest_sha256=route["manifest_sha256"],
+                build_digest=args.nri_build_digest,
+                principal=args.nri_principal,
+            )
+            stage("nri-handoff-ready", handoff=handoff_result, hold_seconds=args.hold_seconds)
+            time.sleep(args.hold_seconds)
         if gateway:
             from user_gateway_live_probe import collect
 

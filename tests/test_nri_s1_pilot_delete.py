@@ -205,6 +205,60 @@ def test_204_without_body_still_requires_independent_cleanup_evidence(tmp_path):
         install.close()
 
 
+@pytest.mark.parametrize("status", [200, 202])
+def test_exact_deleted_object_reply_is_durable_but_not_cleanup(tmp_path, status):
+    _, _, _, _, install, journal, api = fixture(tmp_path)
+    try:
+        operation = journal.operation
+        body = copy.deepcopy(api.conflicts[operation["path"]])
+        body["metadata"]["deletionTimestamp"] = "2026-09-27T12:00:00Z"
+        api.delete_status = status
+        api.delete_body = body
+        report = delete_first_pilot_object(api, journal, expected_subject=SUBJECT)
+        assert report["reply_status"] == status
+        assert report["object_observation"] == "NameAbsentAtInstant"
+        assert journal.snapshot()["reply_durable"] is True
+        assert report["cleanup_complete"] is False
+        assert report["gpu_released"] is False
+    finally:
+        journal.close()
+        install.close()
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["api_version", "kind", "name", "namespace", "uid", "timestamp", "status"],
+)
+def test_deleted_object_reply_requires_exact_operation_identity(tmp_path, change):
+    _, _, _, _, install, journal, api = fixture(tmp_path)
+    try:
+        operation = journal.operation
+        body = copy.deepcopy(api.conflicts[operation["path"]])
+        body["metadata"]["deletionTimestamp"] = "2026-09-27T12:00:00Z"
+        if change == "api_version":
+            body["apiVersion"] = "v1"
+        elif change == "kind":
+            body["kind"] = "Pod"
+        elif change == "name":
+            body["metadata"]["name"] = "replacement"
+        elif change == "namespace":
+            body["metadata"]["namespace"] = "other"
+        elif change == "uid":
+            body["metadata"]["uid"] = str(uuid4())
+        elif change == "timestamp":
+            body["metadata"].pop("deletionTimestamp")
+        else:
+            api.delete_status = 204
+        api.delete_body = body
+        with pytest.raises(ValueError, match="S1PilotDeleteReplyInvalid"):
+            delete_first_pilot_object(api, journal, expected_subject=SUBJECT)
+        assert journal.snapshot()["unknown_delete_outcome"] is True
+        assert len(api.delete_calls) == 1
+    finally:
+        journal.close()
+        install.close()
+
+
 @pytest.mark.parametrize(
     "fault, reason",
     [

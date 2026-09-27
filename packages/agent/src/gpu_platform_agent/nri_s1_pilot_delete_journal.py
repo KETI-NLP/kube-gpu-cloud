@@ -26,6 +26,17 @@ DELETE_KINDS = (
     "ServiceAccount",
 )
 
+DELETE_API_VERSIONS = {
+    "Job": "batch/v1",
+    "DaemonSet": "apps/v1",
+    "ClusterRoleBinding": "rbac.authorization.k8s.io/v1",
+    "RoleBinding": "rbac.authorization.k8s.io/v1",
+    "ClusterRole": "rbac.authorization.k8s.io/v1",
+    "Role": "rbac.authorization.k8s.io/v1",
+    "ConfigMap": "v1",
+    "ServiceAccount": "v1",
+}
+
 
 class S1PilotDeleteJournal:
     """Bind one reverse-order UID delete to CREATE and predecessor evidence."""
@@ -362,8 +373,20 @@ class S1PilotDeleteJournal:
             "S1PilotDeleteCleanupEvidenceInvalid",
         )
 
-    @staticmethod
-    def _validate_reply(status, body):
+    def _validate_reply(self, status, body):
+        metadata = body.get("metadata") if type(body) is dict else None
+        deleted_object = (
+            status in {200, 202}
+            and type(body) is dict
+            and body.get("apiVersion") == DELETE_API_VERSIONS[self.operation["kind"]]
+            and body.get("kind") == self.operation["kind"]
+            and type(metadata) is dict
+            and metadata.get("name") == self.operation["name"]
+            and metadata.get("namespace") == self.operation["namespace"]
+            and metadata.get("uid") == self.operation["body"]["preconditions"]["uid"]
+            and type(metadata.get("deletionTimestamp")) is str
+            and 0 < len(metadata["deletionTimestamp"]) <= 64
+        )
         check(
             type(status) is int
             and status in {200, 202, 204}
@@ -377,6 +400,7 @@ class S1PilotDeleteJournal:
                     and body.get("status") == "Success"
                     and body.get("code", status) == status
                 )
+                or deleted_object
             )
             and len(canonical(body)) <= 131072,
             "S1PilotDeleteReplyInvalid",

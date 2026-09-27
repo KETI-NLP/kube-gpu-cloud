@@ -747,6 +747,45 @@ PYTHONPATH=packages/server/src:packages/agent/src:packages/contracts/src:package
 `remaining=[]`, namespace/Queue/LWS/Pod 부재와 cleanup UID를 별도 대조한다. 이 시험은 NRI/authority/정산이나
 H200/GPU 수용이 아니다.
 
+v0.204의 live source handoff는 위 runner에 fresh directory/build/principal/hold를 더한다. hold 동안 Pod를 살려
+두 rank의 current namespace/LWS generation·UID, node boot/runtime, Pod/container ID를 재조회한다. directory와
+source ID는 매 실행 새 값이어야 하며 실패한 outbox/attempt를 재사용하지 않는다.
+
+```bash
+.venv/bin/python scripts/validate_user_lws_runtime_live.py \
+  --kubeconfig /absolute/private/cluster-owner.yaml \
+  --directory /new/private/user-lws-result \
+  --stack-record /absolute/reviewed/stack-install.json \
+  --variant sum \
+  --nri-handoff-directory /new/private/nri-source \
+  --nri-build-digest EXACT_64_HEX_IMAGE_ID \
+  --nri-principal system:serviceaccount:EXACT_SYSTEM_NAMESPACE:boundary-observer1 \
+  --hold-seconds 300
+```
+
+등록 집중 시험과 관련 회귀는 다음과 같다. 직접 `.venv/bin/pytest` console script는 저장소 `scripts` import를
+놓칠 수 있으므로 `python -m pytest`를 사용한다. Unix socket이 차단된 sandbox 결과는 제품 실패와 섞지 않고 같은
+목록을 허용된 새 `/tmp` 환경에서 재실행한다.
+
+```bash
+.venv/bin/python -m pytest -q \
+  tests/test_nri_live_registration.py \
+  tests/test_nri_s1_pilot_delete.py \
+  tests/test_nri_canary.py \
+  tests/test_nri_s1_review.py
+
+.venv/bin/python -m pytest -q \
+  tests/test_nri*.py \
+  tests/test_user_lws_runtime.py \
+  tests/test_user_lws_compiler.py
+```
+
+현재 결과는 각각129/129,597/597이다. 실제 host helper는 exact source directory와 exact NRI socket만 mount하고
+원래 socket device/inode/owner/group/mode를 journal에 고정해야 한다. `root:10001 0770` 적용과 동일 inode의
+`root:root 0755` 원복은 별도 구체 승인 전 실행하지 않는다. `/run/nri` 상위 chmod, 전체 `/var/lib` mount,
+containerd restart는 이 runbook 범위가 아니다. admission8/8이나 host helper 미실행은 raw/head/ACK/replay 또는
+회계 수용이 아니다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

@@ -1,0 +1,130 @@
+{
+  "revision": "v0.204-nri-live-lws-binding",
+  "date": "2026-09-27",
+  "base_commit": "112ed5b",
+  "schema": 61,
+  "scope": "Fresh live user LWS identity binding and fail-closed NRI handoff on the non-H200 pilot cluster",
+  "implementation": {
+    "live_registration_module": "packages/agent/src/gpu_platform_agent/nri_live_registration.py",
+    "runner": "scripts/validate_user_lws_runtime_live.py",
+    "kubernetes_currentness_rechecked": [
+      "namespace name/UID/deletionTimestamp",
+      "LWS name/namespace/UID/generation/Available",
+      "node name/UID/boot/runtime/Ready",
+      "two exact Pod names/UIDs/nodes/labels/Running engine container IDs"
+    ],
+    "private_directory_mode": "0700",
+    "private_file_mode": "0600",
+    "exclusive_create_and_fsync": true,
+    "capabilities": ["runtime_events"],
+    "accounting_eligible": false,
+    "release_verified": false,
+    "execution_enabled": false,
+    "delete_reply_compatibility": "Accept bounded exact deleted Kubernetes object on 200/202 in addition to Status/204, without cleanup or release inference"
+  },
+  "live_v0204c": {
+    "h200_required": false,
+    "namespace": "gp-serving-user-77420b9232",
+    "namespace_uid": "9f1df6f1-9307-4d4a-a519-7f5ce1c38387",
+    "lws_name": "gp-group-cb4728b4ae364bff857d73d351d6aa7e",
+    "lws_uid": "32ad2085-6863-4d81-b23a-6bfa4cdc3097",
+    "source_id": "50fd285e-2fc3-498b-b131-b8cecac085a3",
+    "epoch": "bb980238-6776-468d-a2ec-4f50fb9d8e76",
+    "registration_sha256": "19dd3c108fc7f3da9182b5280a287831c61290aa8df5af0bbcbeea3ed3371d98",
+    "binding_sha256": "2096e71fbe9092714dbdae0a548bc5112847f4c196509f189bce6299aad089f6",
+    "currentness_evidence": {
+      "source_created_before_independent_requery": true,
+      "hold_window_independent_lws_and_pod_requery_matched": true,
+      "admission_rechecked_node_after_source": true,
+      "final_current_lws_snapshot_runner_code_executed_live": false,
+      "final_current_lws_snapshot_runner_code_tested_locally": true
+    },
+    "pods": [
+      {
+        "rank": 0,
+        "node": "workstation1",
+        "uid": "d475b6c4-d065-441e-8199-ee06cfe09785"
+      },
+      {
+        "rank": 1,
+        "node": "spark-6bd6",
+        "uid": "4541687d-b046-4730-ab9e-590e78b871f8"
+      }
+    ],
+    "expired_token_attempt": {
+      "status": 401,
+      "object_writes": 0,
+      "counted_as_acceptance": false
+    },
+    "admission": {
+      "attempt_id": "b5ff929c-9487-405b-81bf-e502dbad8137",
+      "strict_dry_runs_passed": 8,
+      "strict_dry_runs_total": 8,
+      "receipt_sha256": "6dd8aa25ed07d3f62ae9b0a6532c1483864110aac12ed2c31d4e95f96f44c524",
+      "candidate_objects_created": 0
+    },
+    "host_helper": {
+      "create_issued": false,
+      "reason": "Execution approval required for a root helper with CHOWN/DAC_OVERRIDE/FOWNER over the exact source directory and NRI socket",
+      "network_policy_created": false,
+      "socket_changed": false
+    },
+    "cleanup": {
+      "lws_runner_created_objects": 10,
+      "uid_guarded_cleanup_objects": 10,
+      "remaining": 0,
+      "namespace_absent": true,
+      "queue_absent": true,
+      "lws_and_pods_absent": true,
+      "executor_after_cleanup_status": 401,
+      "s1_candidate_objects_absent": true,
+      "helper_and_temporary_policy_absent": true
+    },
+    "result_sha256": "f2db20c3f0894d4fd67b8f17398b06a8a501157d8d6d1cb3d97cdc05c41aedc0"
+  },
+  "failed_live_attempts": [
+    {
+      "name": "v0204",
+      "reason": "Worker keepalive ended before the requested handoff hold and LWS recreated Pods",
+      "currentness_check_stopped_before_daemonset": true,
+      "counted_as_acceptance": false
+    },
+    {
+      "name": "v0204b",
+      "reason": "UID10001 could not connect to the root:root 0755 host NRI socket",
+      "identity_and_api_egress_passed": true,
+      "outbox_created": true,
+      "batches": 0,
+      "acks": 0,
+      "source_reused": false,
+      "candidate_objects_and_private_source_files_cleaned": true,
+      "socket_changed": false,
+      "counted_as_acceptance": false
+    }
+  ],
+  "tests": {
+    "focused": {"collected": 129, "passed": 129, "warnings": 2},
+    "related": {"collected": 597, "passed": 597, "warnings": 2},
+    "excluded_restricted_socket_run": {"passed": 522, "failed": 42, "errors": 32},
+    "whole_suite_collected": 4905,
+    "whole_suite_passed": null,
+    "preserved_database_contacts": 0
+  },
+  "acceptance": {
+    "fresh_live_lws_identity_binding_with_hold_window_recheck": true,
+    "final_pre_registration_currentness_runner_executed_live": false,
+    "owner_private_source_material": true,
+    "live_admission_8_of_8": true,
+    "actual_nri_batch": false,
+    "raw_head_ack_replay": false,
+    "allocation_or_fence_authority": false,
+    "physical_release": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "After explicit approval of the exact temporary host helper, use a new LWS/source/attempt, pin the NRI socket inode and original root:root 0755 metadata, temporarily apply root:10001 0770, restore the same inode immediately after connection, then verify one outbox raw/head/ACK/restart path through the existing central settlement bridge"
+}

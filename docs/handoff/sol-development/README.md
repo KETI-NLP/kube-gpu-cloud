@@ -5,13 +5,15 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.203/schema061은 H200 없는 현재 Rancher local에서 product compiler/runtime으로 amd64+arm64 실제 사용자 LWS
-두 rank CPU 프로그램을 실행해 두 결과20, GPU request0, 생성/UID조건 정리10/10과 잔존0을 확인했다. 따라서 H200은
-P1 기능 pilot의 선행 조건이 아니며 마지막 H200 driver/NCCL·메모리·성능 수용으로 분리한다. v0.202의 target-bound
-observer image/admission은 유지되지만 실제 NRI source·host journal·authority·회계는 아직 실행하지 않았다. 최신 전체
-실행은 v0.200의4,867/4,867이고 현재 수집4,878건 전체 재실행은 아직이다. 기준 hash/index는 과거 재현용으로 보존하며
-status 상단과 `git log -1`을 우선한다. 다음은 실제 LWS가 살아 있는 동안 fresh registration→UID10001 journal→
-한 번짜리 canary→raw/head/ACK/replay의 기존 settlement 수용이다.
+v0.204/schema061은 H200 없는 현재 Rancher local의 actual 두 rank LWS에서 fresh owner-private source를 만든 뒤
+hold 중 namespace/LWS/node/Pod/container currentness를 별도 재조회하고 새 제한 SA admission8/8까지 확인했다.
+최종 runner에는 이 재조회를 registration 직전으로 옮겼고 로컬 실패 시험을 통과했지만 네 번째 live 실행은 하지 않았다. 앞선 actual
+observer는 identity/API egress와 outbox까지 갔지만 UID10001의 root:root0755 NRI socket connect가 거절돼 batch0으로
+끝났고 source를 재사용하지 않았다. host helper는 exact socket owner/mode 변경의 구체 승인이 없어 create 전 거절돼
+세 번째 시도의 host 변경0, LWS 객체10/10 정리·잔존0이다. H200은 P1 기능 pilot의 선행 조건이 아니며 마지막 H200
+driver/NCCL·메모리·성능 수용으로 분리한다. 관련597/597, 현재 전체 수집4,905건이며 최신 전체 실행은 v0.200의
+4,867/4,867이다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 새
+LWS/source에서 승인된 임시 socket lease→단일 raw/head/ACK/replay→기존 settlement 수용이다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

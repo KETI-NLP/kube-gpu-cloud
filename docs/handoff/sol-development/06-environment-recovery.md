@@ -1,9 +1,10 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.203의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.204의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
-조건으로 모두 정리했다. host NRI·GPU·DB/회계 접촉은 없었다.
+조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
+세 번째 시도의 host NRI·GPU·DB/회계 접촉은 없었다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -37,6 +38,14 @@ v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은
 private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은
 새 directory를 사용하고 기존 결과를 덮어쓰지 않는다. H200 부재는 CPU/source 기능 검증의 복구 장애가 아니며,
 H200 특화 수용을 현재 TITAN RTX/GB10 결과로 대체해서도 안 된다.
+
+v0.204의 최신 임시 namespace `gp-serving-user-77420b9232`와 Queue/LWS/Pod는 삭제 확인됐고 helper
+`nri-host-prepare-v0204c`, egress `nri-observer-egress-v0204c`, S1 후보8개는 생성되지 않았거나 최종 부재다.
+private 결과는 `/tmp/gpu-platform-user-lws-v0204c`, registration/receipt/token은
+`/tmp/gpu-platform-nri-live-v0204c`에만 있으며 Git에 넣지 않는다. 재시도는 이 source/attempt를 재사용하지 않는다.
+승인될 제한 helper는 exact 새 source directory와 `/run/nri/nri.sock`만 mount하고 socket device/inode/uid/gid/mode를
+변경 직전 재확인한다. 원래 `root:root 0755`와 같은 inode를 connection 직후 복원하지 못하면 canary를 중단하고
+Unknown host mutation으로 조사한다. containerd restart, `/run/nri` 상위 chmod, 전체 `/var/lib` mount는 범위 밖이다.
 
 사용자는 workstation1을 재설치할 수 있다고 말했지만 실제 재설치 완료를 확인한 상태는 아니다.
 노드 이름이 같아도 UID/boot가 바뀌면 기존 승인·binding을 재사용하지 않는다.

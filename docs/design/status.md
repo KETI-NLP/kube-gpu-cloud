@@ -1,3 +1,37 @@
+# v0.204 현재 상태 — 실제 LWS source binding·NRI handoff currentness
+
+2026-09-27 KST. 기준 commit `112ed5b`, DB schema061.
+[설계](nri-live-lws-binding-v0204.md)와
+[증거 JSON](../evidence/nri-live-lws-binding-v0204-2026-09-27.json)을 추가했다.
+
+새 `nri_live_registration.py`와 actual LWS runner는 namespace/LWS UID·generation, node UID/boot/runtime/Ready,
+두 rank Pod UID/node/label/Running·engine container ID를 등록 직전에 재조회하고 fresh source directory에
+binding/registration/key를 O_EXCL·fsync·0700/0600으로 보존한다. runtime_events 외 capability와
+accounting/release/execution 권한은 없다. hold보다 worker가 먼저 끝나 Pod가 재생성된 첫 실패를 currentness가
+차단했고, bounded keepalive/deadline을 함께 연장했다.
+
+세 번째 실제 LWS는 H200 없이 workstation1+spark-6bd6 두 rank 결과를 낸 뒤 source `50fd285e…85a3`를 만들고,
+hold 중 별도 GET으로 같은 LWS UID/generation과 Pod UID/node/container를 대조했다. 최종 pre-registration 재조회
+코드를 연결한 runner 자체의 네 번째 live 실행은 하지 않았고 로컬 실패 시험으로 검증했다.
+만료 token의 401은 write 전 제외했고 새 제한 SA token/attempt로 S1 admission **8/8**을 통과했다. host helper는
+exact source와 NRI socket의 owner/mode를 바꾸는 구체 승인이 필요해 create 전 거절됐고 우회하지 않았다.
+helper/egress/S1 후보 객체는0, LWS 생성 객체10개는 UID 조건 정리되어 잔존0이다.
+
+앞선 actual observer 시도는 API identity/egress와 outbox 생성까지 갔으나 UID10001이 root:root0755 NRI socket에
+connect하지 못해 batch0으로 fail-closed했다. 여기서 Kubernetes DELETE가 `Status` 대신 삭제 원 객체를 반환하는
+호환성 결함을 발견해 exact API version/kind/name/namespace/UID/deletionTimestamp 응답만 내구 reply로 수용했다.
+그 자체는 child/host/GPU 반환·회계 해제 근거가 아니다.
+
+집중 **129/129**, NRI+user LWS 관련 **597/597 통과**(경고2), 최신 전체 수집은4,905건이다. socket 차단
+sandbox의 522통과·42실패·error32 실행은 제외하고 같은 범위를 허용 환경에서 재실행했다. 전체4,905건은 이번
+변경 뒤 실행하지 않았다. 다음 티켓은 구체 승인 뒤 새 source로 socket inode/원래 root:root0755를 고정하고
+root:10001 0770을 connection까지만 적용·원복한 뒤 단일 outbox raw/head/ACK/restart를 기존 settlement에 잇는
+것이다. P1-O3/V1, GPU, P2/P3는 아직 미완료다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.203 현재 상태 — H200 비의존 실제 두 rank 사용자 LWS CPU 수용
 
 2026-09-27 KST. 기준 commit `841228f`, DB schema061.

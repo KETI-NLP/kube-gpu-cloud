@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.204: [실제 LWS source binding과 fail-closed handoff](../../design/nri-live-lws-binding-v0204.md)는
+namespace/LWS generation·UID, node UID/boot/runtime, 두 Pod UID/node/container currentness를 재조회해 fresh
+owner-private registration/binding/key를 만든다. actual H200 비의존 LWS에서 source와 새 제한 SA admission8/8을
+확인했고 객체10/10을 UID 조건 정리했다. 앞선 observer는 identity/API egress·outbox까지 갔지만 root:root0755
+NRI socket의 UID10001 connect가 거절돼 batch0으로 끝났다. 이때 발견한 Kubernetes deleted-object 응답은 exact
+operation identity일 때만 내구 reply로 수용하도록 수정했다. 관련597/597 통과, 전체 수집4,905다. 실제 host
+helper는 구체 승인이 없어 create0이며 raw/head/ACK/replay·authority·settlement는 미완료다. 다음 필수 티켓은
+새 LWS/source에서 socket inode와 원래 root:root0755를 고정하고 승인된 root:10001 0770 임시 lease→즉시 원복→
+단일 outbox의 기존 central ingest/settlement 수용이다.
+
 2026-09-27 v0.203: [H200 비의존 실제 사용자 LWS CPU 수용](../../design/h200-independent-user-lws-v0203.md)은
 현재 H200 없는 Rancher local에서 새 전용 namespace/Queue와 product compiler/runtime을 사용해
 `workstation1` amd64 + `spark-6bd6` arm64 두 rank 사용자 Python 프로그램을 실제 실행했다. GroupReady와

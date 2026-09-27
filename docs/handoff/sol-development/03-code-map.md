@@ -141,6 +141,7 @@
 | [agent/boundary_journal.py](../../../packages/agent/src/gpu_platform_agent/boundary_journal.py) | 경계 이벤트 journal; fixture trust 주의 | `AllocationBoundarySource`, `BoundaryJournal` |
 | [agent/callback_inbox.py](../../../packages/agent/src/gpu_platform_agent/callback_inbox.py) | 콜백 중복/충돌·재시작 처리 | `CallbackRequest`, `CallbackSource`, `response_bytes`, `validate_response`, `CallbackInbox` |
 | [agent/nri_observer.py](../../../packages/agent/src/gpu_platform_agent/nri_observer.py) | NRI observer 처리·sink | `ProjectionSink`, `text`, `pod_projection`, `container_projection`, `NriObserverSession` |
+| [agent/nri_live_registration.py](../../../packages/agent/src/gpu_platform_agent/nri_live_registration.py) | actual user LWS namespace/LWS/node/Pod/container currentness 재조회와 비권한 owner-private source binding | `current_lws_snapshot`, `prepare_live_registration` |
 | [agent/observation_outbox.py](../../../packages/agent/src/gpu_platform_agent/observation_outbox.py) | 관측 envelope·중앙 전송/ACK | `ObservationOutbox`, `main` |
 | [agent/allocation_outbox.py](../../../packages/agent/src/gpu_platform_agent/allocation_outbox.py) | owner-private allocation raw/envelope·순차 tail·lookup-before-retry ACK와 재시작/quarantine·redacted accepted head | `AllocationOutbox`, `accepted_sessions` |
 | [agent/release_outbox.py](../../../packages/agent/src/gpu_platform_agent/release_outbox.py) | owner-private release fact raw/envelope·순차 tail·lookup-before-retry ACK와 재시작/quarantine·redacted accepted head | `ReleaseOutbox`, `accepted_sessions` |
