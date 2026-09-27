@@ -5,15 +5,15 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.211/schema061은 v0.210의 내구 4객체 lifecycle에 pinned HTTPS transport와 operator-reviewed event-head CAS의
-한 객체 실행 CLI를 연결했다. 기존 journal, CA/token/head가 모두 있어야 하며 두 번의 exact target snapshot 뒤에만
-transport scope를 승격하고 mutation 직전 subject/access를 재검사한다. drift/stale head는 POST/DELETE 전에 닫히고
-한 호출의 외부 mutation은 최대1개다. 집중48/48, NRI/renderer/transfer 관련588/588이 통과했고 전체4,980건은
-수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다. 실제 cluster/node/host/GPU/DB 변경은0이며 API absence도
-물리 반환·Credit 권한이 아니다. H200은 P1 source/CPU 기능 pilot의 선행 조건이 아니고 driver/NCCL·메모리·성능
-수용으로 분리한다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 새
-credential/plan/attempt로 승인된 actual 4 create→TLS/ACK/import/content/no-hostPath smoke→UID cleanup→새
-LWS/source→별도 socket lease 승인→단일 중앙 settlement다.
+v0.212/schema061은 current owner-only Rancher kubeconfig를 inherited descriptor로만 읽고 two-round target identity와
+SelfSubjectReview 뒤에 CA/token/private receipt를 새0700 directory의0600 파일로 물질화·offline 검증한다. stdout에는
+token 원문/base64/hash가 없다. actual read-only target은 두 round 일치하고 subject `user-25cp2`, 필요한 네 종류의
+create/delete 권한은8/8 yes, workstation1은 Ready·pressure false·GPU1이며 exact ctr file/socket과 disk budget도
+확인했다. 집중41/41, 관련629/629가 통과했고 전체4,988건은 수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다.
+임시 credential은 삭제했고 실제 cluster object/node image/host permission/GPU/DB 변경은0이다. H200은 P1 source/import
+기능 pilot의 선행 조건이 아니고 driver/NCCL·메모리·성능 수용으로 분리한다. 기준 hash/index는 과거 재현용으로
+보존하고 status 상단과 `git log -1`을 우선한다. 다음은 새 credential/certificate/plan/attempt로 exact TLS 전송과
+4 create→ACK/import/content/no-hostPath smoke→UID cleanup, 이어 새 LWS/source→별도 socket lease→중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

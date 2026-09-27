@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.211의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.212의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -16,6 +16,9 @@ v0.210은 네 객체의 exact scope create/cleanup journal을 로컬 구현·시
 host/GPU/DB 변경은0이다.
 v0.211은 이 journal에 pinned HTTPS 한 객체 실행 CLI를 연결했지만 합성 transport로만 시험했다. actual credential을
 읽거나 cluster API를 호출하지 않았고 node/host/GPU/DB 변경은 계속0이다.
+v0.212는 current owner-only Rancher kubeconfig로 target 두 round와 SelfSubjectReview를 actual read-only 실행하고
+CA/token/private receipt 물질화와 offline verify를 마쳤다. 임시 credential directory는 삭제해 잔존0이고 actual
+object create/delete, image import, host permission, GPU, DB/회계 변경은0이다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -76,6 +79,13 @@ digest와 expected subject, plan/request hash를 고정하므로 endpoint/contex
 `CreateCurrentUnconfirmed`은 response UID가 이미 내구화된 뒤 GET만 유실된 상태이므로 exact UID/inventory reconciliation만
 허용한다. 만료 certificate는 새 create에 쓰지 않지만 known UID cleanup을 막기 위해 삭제하거나 journal을 새로 만들지
 않는다. cleanup receipt는 API 객체 부재만 뜻하며 node image/GPU/physical release/Credit 반환으로 해석하지 않는다.
+
+v0.212 credential materializer는 owner-only kubeconfig와 target을 입력받아 live target 두 round와 current subject가
+검증된 뒤에만 새0700 directory의 `cluster-ca.pem`, `token`, `receipt.json`을0600으로 쓴다. stdout은 token-free이고
+offline verify는 세 파일/mode/hash/target digest를 검사한다. token expiry는 검증되지 않는다. 이번 actual dry
+materialization은 subject `user-25cp2`, current Rancher CA hash와 target identity로 성공한 뒤 directory까지 삭제됐다.
+재실행은 기존 output을 덮지 말고 새 경로를 사용한다. 첨부 원본 mode0664나 삭제된 fixture를 actual credential로
+사용하지 않는다.
 
 v0.211 execute는 먼저 `--initialize`, 이어 credential-free `--status`에서 확인한 exact event head가 있어야 한다.
 각 step은 새 transport와 current CA/token을 사용하고 두 target snapshot이 같을 때만 create/reconcile/delete 하나를

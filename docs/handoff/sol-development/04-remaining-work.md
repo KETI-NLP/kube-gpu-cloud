@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.212: [current credential·import readiness](../../design/nri-s1-current-import-readiness-v0212.md)는
+owner-only kubeconfig를 inherited descriptor로만 읽고 current target 두 round와 SelfSubjectReview 뒤에 새0700/0600
+경로로 CA/token/private receipt를 물질화하고 offline exact verify한다. stdout에는 token 원문/base64/hash가 없다.
+actual read-only target identity와 workstation1 Ready/pressure/GPU1, exact ctr file/socket·disk budget, subject
+`user-25cp2`, system namespace create/delete SSAR8/8을 확인했다. v0.206 image ref와 import 객체4개, listener는0이며
+임시 credential도 삭제했다. 집중41/41, 관련629/629, 전체4,988건 수집이다. 실제 cluster/node/host/GPU/DB/회계
+mutation은0이다. 다음 필수 조건은 문서화한 exact node-containerd 범위에서 새 credential/certificate/plan/attempt의
+4 create→TLS/ACK/import→content/ref/no-hostPath smoke→journal UID cleanup이다. H200은 이 gate의 선행 조건이 아니다.
+
 2026-09-27 v0.211: [secure import 한 객체 실행기](../../design/nri-s1-secure-import-step-v0211.md)는 기존 private
 journal과 operator-reviewed event head, pinned CA/token을 요구하고 두 번의 exact target identity/boot/runtime/health
 snapshot 뒤에만 transport scope를 승격한다. action port는 subject/access와 target/inventory를 다시 검사하고 최초

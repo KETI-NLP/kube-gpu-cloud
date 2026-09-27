@@ -862,6 +862,24 @@ NetworkPolicy data-plane 증거로 세지 않는다. actual 전에는 target UID
 기록한다. 생성 성공 응답 UID를 journal한 뒤에만 다음 객체를 만들며, Pod 성공도 node content/ref와 no-hostPath
 smoke를 대신하지 않는다. 완료/실패 모두 exact UID cleanup과 key/token/certificate/plan 삭제를 수행한다.
 
+v0.212부터 첨부 원본 kubeconfig를 command argument나 임시 변환 출력으로 풀지 않는다. owner-only single-link
+mode0600 kubeconfig와 target을 current two-round GET+SelfSubjectReview 뒤 새 absolute mode0700 directory에
+물질화한다. `--materialize`의 stdout은 token-free summary이고 private receipt에만 token SHA가 있다. Rancher token
+만료 시각은 검증되지 않으므로 expiry false를 유지하며, actual action마다 current subject/access를 다시 검사한다.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/materialize_nri_s1_pilot_credentials.py \
+  --materialize --kubeconfig OWNER_ONLY_KUBECONFIG --target TARGET_JSON \
+  --directory NEW_PRIVATE_CREDENTIAL_DIRECTORY
+PYTHONPATH=. .venv/bin/python scripts/materialize_nri_s1_pilot_credentials.py \
+  --verify --target SAME_TARGET_JSON --directory SAME_PRIVATE_CREDENTIAL_DIRECTORY
+```
+
+output이 일부라도 이미 있으면 덮어쓰거나 재사용하지 않는다. exact 세 파일/mode/hash 검증이 실패하면 새 경로와
+current credential로 처음부터 다시 준비한다. token을 shell 변수·command substitution·로그에 넣지 않고 lifecycle에는
+`cluster-ca.pem`과 `token`의 경로만 전달한다. 사용이 끝나면 cluster cleanup 상태와 별도로 private credential 파일을
+삭제하고 잔존 수를 확인한다. credential 삭제는 API 객체·node image·GPU·Credit 반환의 증거가 아니다.
+
 v0.210부터 actual 4객체 CREATE/cleanup은 `nri_s1_secure_import_lifecycle.py`의 한 plan/target/attempt/subject 전용
 journal을 사용한다. 먼저 새 mode0700 directory에 journal을 만들고 credential 없이 local status를 읽는다. v0.211은
 같은 CLI에 pinned transport 한 객체 실행 action을 연결했다. API transport를 연결하기 전 current endpoint/CA scope
@@ -921,17 +939,24 @@ PYTHONPATH=. .venv/bin/python scripts/nri_s1_secure_import_lifecycle.py \
   --write-receipt /absolute/same-private-directory/cleanup-receipt.json
 ```
 
-v0.211 로컬 직접 회귀는 아래48건이고, 넓은 회귀는 NRI545+renderer28+transfer15의 고유588건이다. socket EPERM으로
-중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
+v0.212 credential materializer+target probe 직접 회귀는41건이고, 넓은 회귀는 NRI/renderer/transfer/materializer/
+probe의 고유629건이다. socket EPERM으로 중단된 sandbox 실행과 허용 환경의 성공을 섞지 않는다.
 
 ```bash
 PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_materialize_nri_s1_pilot_credentials.py \
+  tests/test_probe_nri_s1_pilot_target.py
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_materialize_nri_s1_pilot_credentials.py \
+  tests/test_probe_nri_s1_pilot_target.py \
   tests/test_render_nri_s1_secure_import.py \
   tests/test_nri_s1_secure_import_lifecycle.py
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_nri*.py \
   tests/test_render_nri_s1_secure_import.py \
-  tests/test_serve_exact_artifact.py
+  tests/test_serve_exact_artifact.py \
+  tests/test_materialize_nri_s1_pilot_credentials.py \
+  tests/test_probe_nri_s1_pilot_target.py
 ```
 
 ## 5. 변경 영역별 최소 회귀 지도

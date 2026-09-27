@@ -1,0 +1,120 @@
+{
+  "revision": "v0.212-nri-s1-current-import-readiness",
+  "date": "2026-09-27",
+  "base_commit": "e813525",
+  "schema": 61,
+  "scope": "Private Rancher credential materialization and current read-only readiness for the exact secure image import",
+  "implementation": {
+    "script": "scripts/materialize_nri_s1_pilot_credentials.py",
+    "contract": "gpu-platform-nri-s1-pilot-credential/v1",
+    "summary_contract": "gpu-platform-nri-s1-pilot-credential-summary/v1",
+    "owner_private_inputs": true,
+    "inherited_kubeconfig_descriptor": true,
+    "ambient_context_used": false,
+    "two_round_target_identity_required": true,
+    "self_subject_review_required": true,
+    "new_o_excl_directory_and_files": true,
+    "private_receipt_pins_token_hash": true,
+    "token_or_token_hash_in_stdout": false,
+    "offline_exact_verify": true,
+    "credential_expiry_verified": false
+  },
+  "current_read_only": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "system_namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+    "trial_namespace_uid": "486d981e-c04b-4fc2-b7f7-6dfc127aa2c0",
+    "node": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "architecture": "amd64",
+    "runtime": "containerd://2.2.3-k3s1",
+    "ready": true,
+    "memory_disk_pid_pressure": false,
+    "gpu_capacity": 1,
+    "gpu_allocatable": 1,
+    "pod_gpu_requests": 0,
+    "subject": "user-25cp2",
+    "create_delete_access_checks": {"checked": 8, "allowed": 8},
+    "helper_image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+    "containerd_filesystem": {
+      "total_kib": 156296888,
+      "available_kib": 88478308,
+      "capacity_percent": 41
+    },
+    "kubernetes_ephemeral_capacity_kib": 156296888,
+    "kubernetes_ephemeral_allocatable": 152045612528,
+    "ctr_file_and_socket_get_only_check": true,
+    "exact_v0206_image_reference_present": false,
+    "exact_import_objects_present": 0,
+    "development_host_ipv4": "10.1.92.1",
+    "port_18766_listener_present": false
+  },
+  "exact_payload": {
+    "gzip_bytes": 78337830,
+    "gzip_sha256": "b71795f158e4fde981a7d904ad2dfe4cf350c2d0b976405632519f67f8abd20b",
+    "tar_bytes": 196661760,
+    "tar_sha256": "a1569da59fc58a4a7af237eb8da80792ae7876686f69f5f3b6e645322db9c7b8",
+    "image_ref": "gpu-platform-nri-s1:local-v0206-socket-lease",
+    "image_id": "sha256:0eddcaa122830e6385a1cb2619d482fbde942f194c4de2471e23f4dba539574d"
+  },
+  "actual_credential_dry_materialization": {
+    "expected_subject": "user-25cp2",
+    "ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+    "receipt_sha256": "55130e7428aee8ac91b42ebe5ea4b591add19691761d7808a6bd12a024f29378",
+    "offline_verify": true,
+    "directory_mode": "0700",
+    "file_modes": "0600",
+    "temporary_directory_removed": true,
+    "credential_files_present_after": 0,
+    "cluster_mutation_performed": false
+  },
+  "tests": {
+    "focused_materializer_and_target_probe": {"collected": 41, "passed": 41, "warnings": 2},
+    "nri_renderer_transfer_materializer_probe_related": {
+      "collected": 629,
+      "passed": 629,
+      "warnings": 2,
+      "socket_permitted_environment": true
+    },
+    "whole_suite_collected": 4988,
+    "whole_suite_passed": null,
+    "latest_whole_suite_passed": "v0.200: 4867/4867",
+    "static": {
+      "ruff_check_changed_files": "pass",
+      "ruff_format_changed_files": "pass",
+      "mypy_sources": 435,
+      "compileall_changed_files": "pass",
+      "design_check": "pass"
+    },
+    "preserved_database_contacts": 0
+  },
+  "effects": {
+    "actual_cluster_get_ssr_ssar_and_existing_pod_exec": true,
+    "actual_cluster_objects_created": 0,
+    "actual_cluster_objects_deleted": 0,
+    "node_images_imported": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "private_current_credential_materialization": true,
+    "current_target_identity": true,
+    "current_subject_and_eight_permissions": true,
+    "current_helper_and_disk_budget": true,
+    "actual_secure_transfer": false,
+    "actual_node_import": false,
+    "actual_no_host_path_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "h200_required_for_this_gate": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "After exact approval of the documented node-containerd mutation, generate a fresh credential/certificate/plan/attempt; create four objects one reviewed head at a time; require TLS ACK; verify node content/ref plus no-hostPath smoke; UID-clean objects and remove all credentials"
+}

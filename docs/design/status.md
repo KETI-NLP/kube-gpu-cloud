@@ -1,3 +1,35 @@
+# v0.212 현재 상태 — current credential custody와 import readiness
+
+2026-09-27 KST. 기준 commit `e813525`, DB schema061.
+[설계](nri-s1-current-import-readiness-v0212.md)와
+[증거 JSON](../evidence/nri-s1-current-import-readiness-v0212-2026-09-27.json)을 추가했다.
+
+`materialize_nri_s1_pilot_credentials.py`는 owner-only kubeconfig와 pinned target을 받아 cluster/namespace/node
+UID·boot/runtime/health 두 round와 SelfSubjectReview를 통과한 뒤에만 새 mode0700 directory에 CA, token, private
+receipt를 O_EXCL mode0600으로 쓴다. kubeconfig는 inherited descriptor로만 전달하고 ambient context를 쓰지 않는다.
+stdout에는 subject·public CA hash·receipt hash만 있으며 token 원문/base64/hash는 없다. offline verifier는 exact 세
+파일, mode, CA/token hash, target digest를 다시 검사한다. Rancher token 만료 시각은 이 입력만으로 검증할 수 없어
+`credential_expiry_verified=false`로 유지한다.
+
+current actual read-only probe에서 cluster/system/trial/node UID와 workstation1 boot/runtime가 두 round 일치했고
+subject는 `user-25cp2`, system namespace의 ConfigMap/Secret/NetworkPolicy/Pod create/delete SSAR은 **8/8 yes**다.
+node는 AMD64·Ready·pressure false·GPU capacity/allocatable1·현재 Pod GPU request0이다. existing privileged toolkit
+Pod의 read-only `/host`와 `chroot /host`로 containerd filesystem available88,478,308KiB와 exact ctr file/socket을
+확인했고 v0.206 image ref는 아직 없다. import 객체4개와 개발 host port18766 listener도0이다. actual credential
+materialize+offline verify 후 임시 CA/token/receipt와 parent는 삭제해 잔존0이다. Kubernetes mutation, image import,
+host permission, GPU workload, DB/회계 변경은0이다.
+
+집중 **41/41**, NRI/renderer/transfer/materializer/probe 고유 관련 **629/629 통과**(경고2). 전체는 **4,988건
+수집만** 했고 최신 전체 실행은 v0.200의4,867/4,867이다. Ruff/format, mypy435 source, compileall을 통과했다.
+다음 exact mutation 범위는 새 credential/certificate/plan/attempt, 개발 host10.1.92.1:18766의78,337,830-byte
+TLS 전송 최대420초, system namespace 4객체, workstation1의 exact ctr File/socket read-only mount와 containerd import,
+node content/ref·no-hostPath smoke, journal UID 역순 cleanup과 credential 삭제다. runtime restart, old image/content
+delete/GC, NRI chmod, GPU, DB/회계는 이 단계에 포함하지 않는다. H200은 이 gate의 필수 조건이 아니다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.211 현재 상태 — pinned transport·event-head CAS 한 객체 실행기
 
 2026-09-27 KST. 기준 commit `7abd3b4`, DB schema061.
