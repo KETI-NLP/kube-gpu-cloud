@@ -304,3 +304,45 @@ def test_cli_prepare_apply_restore_uses_cas_and_never_prints_key(tmp_path, monke
         assert "private" not in json.dumps(restored).lower()
     finally:
         bound.close()
+
+
+def test_cli_coordinate_prepare_delegates_exact_attempt_and_timeout(tmp_path, monkeypatch, capsys):
+    from gpu_platform_agent import nri_s1_socket_lease_session
+
+    _, registered = registration()
+    source = tmp_path / "registration.json"
+    source.write_bytes(canonical(registered))
+    source.chmod(0o600)
+    directory = tmp_path / "source"
+    directory.mkdir(mode=0o700)
+    captured = {}
+
+    def prepare(path, value, **options):
+        captured.update({"path": path, "registered": value, **options})
+        return {"contract": "test", "lease_prepared": True}
+
+    monkeypatch.setattr(nri_s1_socket_lease_session, "prepare_session", prepare)
+    attempt = "a42ce4b1-8504-4ec9-a658-a6a402228882"
+    nri_s1_socket_lease.main(
+        [
+            "--registration-file",
+            str(source),
+            "--journal-directory",
+            str(directory),
+            "--coordinate-prepare",
+            "--attempt-id",
+            attempt,
+            "--ready-timeout-seconds",
+            "17",
+        ]
+    )
+    assert json.loads(capsys.readouterr().out) == {
+        "contract": "test",
+        "lease_prepared": True,
+    }
+    assert captured == {
+        "path": str(directory),
+        "registered": registered,
+        "attempt_id": attempt,
+        "timeout_seconds": 17,
+    }

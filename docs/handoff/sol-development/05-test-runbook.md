@@ -17,6 +17,13 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.226의 synchronized socket-session 집중 범위는 **51/51**, 전체 NRI+사용자 LWS는 **676/676** 통과했다.
+현재 전체5,088건은 수집만 했고 최신 전체 실행은 v0.224의5,070/5,070이다. 제한 sandbox에서 Unix socket bind가
+EPERM으로 실패한 16건은 제품 실패와 분리하고 같은 목록을 socket 허용 환경에서 재실행했다. 정상 ready, Configure만
+수신한 EOF, timeout, invalid ready, apply syscall unknown, 결정 직후 crash/restart, 경쟁 coordinator와 read-only replay를
+검사한다. actual 실행 전 현재 source의 offline image build/독립 inspect/import가 필요하며 v0.206 import image를 그대로
+사용하지 않는다.
+
 v0.224 current HEAD 전체 회귀는 256개 테스트 파일·5,070건을 비중복 네 shard로 실제 실행해
 **5,070/5,070 통과**했다. 각 shard는 독립된 새 `/tmp` PostgreSQL fixture를 사용했고 실패·오류·건너뜀0,
 각 경고2다. 이 최신 수치를 과거 v0.219의5,069건이나 v0.223의 collect-only와 구분한다. local 전체 통과도

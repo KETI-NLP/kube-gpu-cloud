@@ -1,3 +1,25 @@
+# v0.226 현재 상태 — NRI 동기화 완료와 소켓 lease 원복 결합
+
+2026-09-28 KST. 기준 commit `8564080`, DB schema061.
+[설계](nri-s1-synchronized-socket-session-v0226.md)와
+[증거 JSON](../evidence/nri-s1-synchronized-socket-session-v0226-2026-09-28.json)을 추가했다.
+
+observer가 Register/Configure/final Synchronize 응답을 마친 뒤에만 source UID의 내구 ready receipt를 쓰고, root
+coordinator가 exact registration/source/epoch/revision/node/boot/attempt/socket/deadline을 대조해 결정을 먼저 내구화한 뒤
+v0.205 same-inode CAS로 즉시 원복하도록 연결했다. timeout·invalid ready·apply unknown은 accepted=false이고 결정 뒤
+crash/restart와 두 coordinator 경쟁에서도 재apply하지 않는다. allocation/fence/release/회계 권한은 전부 false다.
+
+로컬 Unix socket·합성 NRI 집중 **51/51**, 전체 NRI+사용자 LWS **676/676** 통과(경고2), agent mypy84·compileall·
+Ruff/format과 offline wheel 포함을 확인했다. 현재 전체 **5,088건은 수집만** 했고 최신 전체 실행은 v0.224의
+5,070/5,070이다. actual cluster/host/socket/GPU/DB·회계 변경0이며 실제 P1-O3/V1 수용이 아니다. 현재 node에 import된
+v0.206 image는 이 소스를 포함하지 않는다. 다음은 current offline image build/review/import 후 새 user LWS/source의
+명시 범위 actual socket lease→raw/head/ACK·Gap/replay/restart→기존 중앙 settlement이고, 이어 사용 가능한 지원 GPU로
+P1-V2를 검증한다. H200은 필수가 아니다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.225 현재 상태 — actual secure import와 CPU smoke
 
 2026-09-28 KST. 기준 commit `c880269`, DB schema061.

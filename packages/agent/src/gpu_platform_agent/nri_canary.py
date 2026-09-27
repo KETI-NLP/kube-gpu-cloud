@@ -78,7 +78,15 @@ def open_source(registration_file, key_file, outbox_directory, *, identity):
     return registered, ObservationOutbox(outbox_directory, registered, key)
 
 
-def observe(connection, outbox, registered, *, duration_seconds: float = 300):
+def observe(
+    connection,
+    outbox,
+    registered,
+    *,
+    duration_seconds: float = 300,
+    ready_receipt_path=None,
+    ready_clock=None,
+):
     """Run one session, retain a terminal Gap, and never reconnect or upload."""
     session = None
     try:
@@ -100,12 +108,25 @@ def observe(connection, outbox, registered, *, duration_seconds: float = 300):
         )
         deadline = time.monotonic() + duration_seconds
         session.start(timeout=min(2, duration_seconds))
+        ready_receipt = None
         while session.state not in ("Closed", "Gap"):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 session.close()
                 break
             session.poll(timeout=min(2, remaining), allow_idle=True)
+            if session.ready and ready_receipt_path is not None and ready_receipt is None:
+                from gpu_platform_agent.nri_s1_socket_lease_session import (
+                    write_runtime_ready_receipt,
+                )
+
+                ready_receipt = write_runtime_ready_receipt(
+                    ready_receipt_path,
+                    registered,
+                    session,
+                    outbox_directory=outbox.directory,
+                    now=None if ready_clock is None else ready_clock(),
+                )
         return {
             "session_id": session.session_id,
             "state": session.state,
@@ -115,6 +136,10 @@ def observe(connection, outbox, registered, *, duration_seconds: float = 300):
             "accounting_eligible": False,
             "release_verified": False,
             "execution_enabled": False,
+            "runtime_synchronized": ready_receipt is not None,
+            "ready_receipt_sha256": (
+                None if ready_receipt is None else ready_receipt["receipt_sha256"]
+            ),
         }
     finally:
         try:
@@ -163,7 +188,15 @@ def _claim_one_attempt(directory):
         os.close(parent)
 
 
-def run_s1(registration_file, key_file, outbox_directory, identity_config, *, duration_seconds=300):
+def run_s1(
+    registration_file,
+    key_file,
+    outbox_directory,
+    identity_config,
+    *,
+    duration_seconds=300,
+    ready_receipt_path=None,
+):
     """Preflight current identity and retained tail before any NRI socket access."""
     # Import here to keep the fake-peer observation port independent of the HTTP port.
     from gpu_platform_agent.nri_identity import SourceIdentity
@@ -176,7 +209,10 @@ def run_s1(registration_file, key_file, outbox_directory, identity_config, *, du
     try:
         outbox.validate()
         _claim_one_attempt(outbox.directory)
-        return observe(_dial_s1(), outbox, registered, duration_seconds=duration_seconds)
+        options = {"duration_seconds": duration_seconds}
+        if ready_receipt_path is not None:
+            options["ready_receipt_path"] = ready_receipt_path
+        return observe(_dial_s1(), outbox, registered, **options)
     finally:
         outbox.close()
 
@@ -196,7 +232,11 @@ def main(argv=None):
     ):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--duration-seconds", type=int, default=300)
+    parser.add_argument("--ready-receipt-file")
     args = parser.parse_args(argv)
+    options = {"duration_seconds": args.duration_seconds}
+    if args.ready_receipt_file is not None:
+        options["ready_receipt_path"] = args.ready_receipt_file
     result = run_s1(
         args.registration_file,
         args.key_file,
@@ -209,6 +249,6 @@ def main(argv=None):
             "node_name": args.node_name,
             "principal": args.principal,
         },
-        duration_seconds=args.duration_seconds,
+        **options,
     )
     print(json.dumps(result, sort_keys=True))

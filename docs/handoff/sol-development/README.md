@@ -5,10 +5,13 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.225/schema061은 승인된 격리 pilot에서 actual Secret dry-run/TLS transfer/`workstation1` containerd import,
-qualified ref/content와 non-root/no-hostPath/GPU0 CPU smoke를 통과하고 임시 객체26개를 UID 조건부 정리했다. 관련
-129/129 통과, 현재 전체5,077건은 수집만 했으며 최신 전체 실행은 v0.224의 **5,070/5,070**이다. H200은 이 gate에
-필요하지 않았다. actual NRI socket/raw/head/ACK·allocation/fence/settlement/GPU는 남았다. v0.223은 v0.205 socket-lease CLI가
+v0.226/schema061은 NRI Register/Configure/final Synchronize 뒤 내구 ready receipt와 bounded socket-lease coordinator를
+로컬 구현해 결정 전 원복 금지, 결정 뒤 crash/restart, timeout/invalid/apply unknown과 경쟁을 닫았다. 집중51/51,
+NRI+user LWS676/676 통과, 현재 전체5,088건은 수집만 했으며 최신 전체 실행은 v0.224의 **5,070/5,070**이다. actual
+cluster/host/socket/GPU/DB·회계 변경은0이고 현재 import된 v0.206 image에는 이 소스가 없다. v0.225는 승인된 격리
+pilot에서 actual Secret dry-run/TLS transfer/`workstation1` containerd import, qualified ref/content와
+non-root/no-hostPath/GPU0 CPU smoke를 통과하고 임시 객체26개를 UID 조건부 정리했다. H200은 이 gate에 필요하지 않았다.
+actual NRI raw/head/ACK·allocation/fence/settlement/GPU는 남았다. v0.223은 v0.205 socket-lease CLI가
 release verifier의 과거23개 계약에서 누락된 회귀를 고치고 package
 metadata와 직접 대조한다. dependency31+제품7의 fresh offline 설치, module7·CLI24/24, API·CLI·worker·기존 중앙
 정산과 actual local dump/restore·합성 disposition을 재수용했으며 관련153/153이 통과했다. 현재 전체5,070건은
@@ -21,8 +24,8 @@ Rancher kubeconfig로 target/subject·권한12/12·객체5개 부재·workstatio
 확인했다. cluster/node/GPU/DB·회계 변경0이며 H200은 필요하지 않다. v0.219 전체는 **5,069/5,069 통과**했다.
 v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher
 machine credential 회전 전 단계였다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을
-우선한다. 다음은 새 LWS/source→별도 승인된 socket lease의 actual raw/replay/restart→기존 중앙 settlement와 현재
-사용 가능한 GPU 수용이다.
+우선한다. 다음은 current offline image build/review/import→새 LWS/source의 명시 범위 socket lease와 actual
+raw/replay/restart→기존 중앙 settlement→현재 사용 가능한 GPU 수용이다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

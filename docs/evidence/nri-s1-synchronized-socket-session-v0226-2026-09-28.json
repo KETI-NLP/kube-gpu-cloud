@@ -1,0 +1,90 @@
+{
+  "revision": "v0.226-nri-s1-synchronized-socket-session",
+  "date": "2026-09-28",
+  "base_commit": "8564080",
+  "schema": 61,
+  "scope": "Local durable runtime-ready receipt and restart-safe exact NRI socket lease coordinator",
+  "implementation": {
+    "runtime_ready_after_register_configure_final_synchronize_response": true,
+    "ready_receipt_o_excl_fsync": true,
+    "plan_binds_registration_source_epoch_revision_node_boot_attempt_socket_policy": true,
+    "absolute_ready_deadline_seconds": "1..30",
+    "decision_durable_before_restore": true,
+    "same_inode_restore_reuses_v0205_cas": true,
+    "coordinator_flock_serialization": true,
+    "restart_never_reapplies_after_intent": true,
+    "existing_observation_outbox_reused": true,
+    "new_accounting_engine_added": false
+  },
+  "failure_and_concurrency": {
+    "configure_without_final_synchronize_ready": false,
+    "timeout_accepted": false,
+    "invalid_ready_accepted": false,
+    "apply_outcome_unknown_accepted": false,
+    "decision_crash_restart_restores": true,
+    "competing_coordinators_one_receipt": true,
+    "restoration_required_for_final_receipt": true
+  },
+  "authority": {
+    "runtime_ready_is_allocation_or_fence_authority": false,
+    "api_absence_or_pod_termination_used_as_gpu_release": false,
+    "gpu_released": false,
+    "accounting_touched": false,
+    "unknown_released_by_timeout_or_sql": false
+  },
+  "tests": {
+    "focused_executed": 51,
+    "focused_passed": 51,
+    "related_nri_and_user_lws_executed": 676,
+    "related_nri_and_user_lws_passed": 676,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "current_collected_total": 5088,
+    "current_full_suite_executed": false,
+    "latest_full_suite": "v0.224: 5070/5070",
+    "sandbox_bind_denial_excluded_from_product_result": 16,
+    "preserved_database_contacts": 0
+  },
+  "checks": {
+    "ruff_changed_files": "passed",
+    "ruff_format_changed_files": "passed: 6 files",
+    "mypy_agent": "passed: 84 source files",
+    "compileall_agent": "passed",
+    "offline_agent_wheel_build": "passed",
+    "wheel_contains_ready_coordinator_and_canary": true,
+    "design_and_link_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2890 fences=balanced",
+    "temporary_build_and_junit_artifacts_remaining": 0,
+    "git_diff_check": "passed"
+  },
+  "effects": {
+    "actual_cluster_contacts": 0,
+    "actual_cluster_objects_created": 0,
+    "actual_host_permission_changes": 0,
+    "actual_nri_socket_connections": 0,
+    "actual_gpu_workloads": 0,
+    "managed_database_contacts": 0,
+    "central_accounting_writes": 0,
+    "local_synthetic_unix_socket_only": true
+  },
+  "acceptance": {
+    "local_synchronized_socket_session_contract": true,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "independent_allocation_fence_or_full_release": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p1_v2_complete": false,
+    "p2_live": false,
+    "p3_live": false,
+    "h200_required_for_this_gate": false
+  },
+  "image_state": {
+    "currently_imported_v0206_contains_v0226_source": false,
+    "fresh_build_review_and_import_required_before_actual_socket_run": true
+  },
+  "next": "Build and independently review a current offline observer image, import the exact digest, then run a freshly registered user LWS/source through an explicitly bounded actual socket lease and raw/head/ACK/Gap/replay/restart into the existing central P1-O3 settlement path; use any supported available GPU for P1-V2."
+}

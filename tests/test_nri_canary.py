@@ -312,6 +312,47 @@ def test_canary_cli_passes_explicit_target_identity(monkeypatch, capsys):
     }
 
 
+def test_canary_cli_passes_explicit_runtime_ready_receipt(monkeypatch, capsys):
+    captured = {}
+
+    def run(_registration, _key, _outbox, _identity, **options):
+        captured.update(options)
+        return {"state": "Gap"}
+
+    monkeypatch.setattr(nri_canary, "run_s1", run)
+    nri_canary.main(
+        [
+            "--registration-file",
+            "/private/registration.json",
+            "--key-file",
+            "/private/private.key",
+            "--outbox-directory",
+            "/private/outbox",
+            "--api-server",
+            "https://kubernetes.default.svc",
+            "--ca-file",
+            "/private/ca.crt",
+            "--ca-sha256",
+            "a" * 64,
+            "--token-file",
+            "/private/token",
+            "--node-name",
+            "workstation1",
+            "--principal",
+            "system:serviceaccount:gpu-platform-pilot-system-v0201:boundary-observer1",
+            "--duration-seconds",
+            "17",
+            "--ready-receipt-file",
+            "/private/nri-runtime-ready.json",
+        ]
+    )
+    assert json.loads(capsys.readouterr().out) == {"state": "Gap"}
+    assert captured == {
+        "duration_seconds": 17,
+        "ready_receipt_path": "/private/nri-runtime-ready.json",
+    }
+
+
 def test_existing_outbox_registration_conflict_blocks_start(material):
     source, secret, path, registered, _, identity = material
     _, box = open_source(source, secret, path, identity=identity)
@@ -453,6 +494,65 @@ def test_fake_peer_callback_is_durable_before_ack_and_canary_stops(material):
         assert os.stat(path / "observation.sqlite").st_mode & 0o077 == 0
     finally:
         reopened.close()
+
+
+def test_synchronized_runtime_writes_one_durable_ready_receipt(material):
+    source, secret, path, registered, _, identity = material
+    connection = ScriptedConnection(
+        [
+            pack(Frame(RUNTIME, 1, 2, message("ttrpc.Response")().SerializeToString())),
+            callback_frame(
+                1,
+                "Configure",
+                message("ConfigureRequest")(
+                    runtime_name=registered["runtime_name"],
+                    runtime_version=registered["runtime_version"],
+                ),
+            ),
+            callback_frame(3, "Synchronize", message("SynchronizeRequest")()),
+        ]
+    )
+    ready_path = path.parent / "nri-runtime-ready.json"
+    _, box = open_source(source, secret, path, identity=identity)
+    try:
+        result = observe(
+            connection,
+            box,
+            registered,
+            duration_seconds=0.05,
+            ready_receipt_path=ready_path,
+        )
+        receipt = json.loads(ready_path.read_text())
+        assert result["runtime_synchronized"] is True
+        assert result["ready_receipt_sha256"] == digest(receipt)
+        assert receipt["runtime_synchronized"] is True
+        assert receipt["sequence"] == 2
+        assert receipt["head"] != "0" * 64
+        assert receipt["accounting_eligible"] is False
+        assert os.stat(ready_path).st_mode & 0o077 == 0
+    finally:
+        box.close()
+
+
+def test_runtime_never_synchronized_never_writes_ready_receipt(material):
+    source, secret, path, registered, _, identity = material
+    connection = ScriptedConnection(
+        [pack(Frame(RUNTIME, 1, 2, message("ttrpc.Response")().SerializeToString())), b""]
+    )
+    ready_path = path.parent / "nri-runtime-ready.json"
+    _, box = open_source(source, secret, path, identity=identity)
+    try:
+        with pytest.raises(EOFError):
+            observe(
+                connection,
+                box,
+                registered,
+                duration_seconds=1,
+                ready_receipt_path=ready_path,
+            )
+        assert not ready_path.exists()
+    finally:
+        box.close()
 
 
 def test_run_s1_preflights_before_dial_and_closes_outbox(material, monkeypatch):

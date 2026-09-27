@@ -598,9 +598,56 @@ def main(argv=None):
     actions.add_argument("--apply", action="store_true")
     actions.add_argument("--restore", action="store_true")
     actions.add_argument("--status", action="store_true")
+    actions.add_argument("--coordinate-prepare", action="store_true")
+    actions.add_argument("--coordinate-run", action="store_true")
+    actions.add_argument("--coordinate-status", action="store_true")
+    parser.add_argument("--attempt-id")
+    parser.add_argument("--ready-timeout-seconds", type=int)
     args = parser.parse_args(argv)
     registered = json.loads(
         _owner_file(Path(args.registration_file), 32768), object_pairs_hook=_unique_pairs
+    )
+    coordinate = args.coordinate_prepare or args.coordinate_run or args.coordinate_status
+    if coordinate:
+        from gpu_platform_agent.nri_s1_socket_lease_session import (
+            prepare_session,
+            run_session,
+            session_status,
+        )
+
+        check(args.expected_event_head is None, "S1SocketLeaseEventHeadUnexpected")
+        if args.coordinate_prepare:
+            check(
+                args.attempt_id is not None and args.ready_timeout_seconds is not None,
+                "S1SocketLeaseSessionArgumentsRequired",
+            )
+            result = prepare_session(
+                args.journal_directory,
+                registered,
+                attempt_id=args.attempt_id,
+                timeout_seconds=args.ready_timeout_seconds,
+            )
+        elif args.coordinate_run:
+            check(
+                args.attempt_id is not None and args.ready_timeout_seconds is None,
+                "S1SocketLeaseSessionArgumentsRequired",
+            )
+            result = run_session(
+                args.journal_directory,
+                registered,
+                attempt_id=args.attempt_id,
+            )
+        else:
+            check(
+                args.attempt_id is None and args.ready_timeout_seconds is None,
+                "S1SocketLeaseSessionArgumentsRequired",
+            )
+            result = session_status(args.journal_directory, registered)
+        print(json.dumps(result, sort_keys=True))
+        return
+    check(
+        args.attempt_id is None and args.ready_timeout_seconds is None,
+        "S1SocketLeaseSessionArgumentsUnexpected",
     )
     if args.prepare:
         check(args.expected_event_head is None, "S1SocketLeaseEventHeadUnexpected")

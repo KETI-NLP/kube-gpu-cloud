@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.226: [NRI 동기화 완료와 socket lease 원복 결합](../../design/nri-s1-synchronized-socket-session-v0226.md)은
+Register/Configure/final Synchronize 응답 뒤 source UID가 쓰는 내구 ready receipt와 root helper의 bounded plan/decision/
+same-inode restore/final receipt를 구현했다. timeout·invalid ready·apply unknown·결정 뒤 crash/restart·두 coordinator
+경쟁을 닫고 권한/반환/회계는 모두 false로 유지했다. 집중51/51, 전체 NRI+user LWS676/676 통과, 전체5,088건은
+수집만 했다. actual cluster/host/socket/GPU/DB·회계 변경0이며 현재 import image는 새 소스를 포함하지 않는다. 다음
+필수 티켓은 current offline image build/review/import 후 새 LWS/source의 명시 범위 actual lease와 raw/head/ACK·Gap/
+replay/restart를 기존 P1-O3 settlement에 연결하는 것이다. H200은 필요하지 않다.
+
 2026-09-28 v0.225: [actual secure import와 CPU smoke](../../design/nri-s1-actual-import-v0225.md)는 승인된 격리
 pilot에서 Secret 포함 server dry-run, exact TLS/ACK 전송, `workstation1` containerd import, qualified ref/content와
 non-root/no-hostPath/GPU0 CPU smoke를 실제 검증했다. 임시 객체26개는 exact UID로 정리됐고 이미지 ref/content만
