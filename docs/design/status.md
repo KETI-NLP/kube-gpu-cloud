@@ -1,3 +1,28 @@
+# v0.200 현재 상태 — 최신 소스 4,867건 전체 로컬 회귀
+
+2026-09-27 KST. 기준 commit `45d280c`, DB schema061.
+[설계](local-full-regression-v0200.md)와
+[증거 JSON](../evidence/local-full-regression-v0200-2026-09-27.json)을 추가했다.
+
+현재 245개 테스트 파일·4,867건을 case 수 기준 네 비중복 shard 1,217·1,217·1,217·1,216건으로
+나눴다. 최초 sandbox 실행은 Unix socket/localhost `Operation not permitted`와 임시 PostgreSQL 시작 거절로
+2,820통과·65실패·setup error1,982였으며 제품 판정에서 제외하고 원본 log/JUnit을 보존했다. 같은 shard를
+새 `/tmp` fixture만 허용한 환경에서 다시 실행해 **4,867/4,867 통과**, 실패·오류·건너뜀0을 확인했다.
+
+Ruff/format760, mypy431, compileall, OpenAPI/design(268요구·원본11hash·링크2,758), proto2,
+offline lock57이 통과했다. 현재 source에서 제품 wheel7을 다시 만들고 503 source/data 원문 일치를 확인했다.
+이 호스트에는 `go`가 없어 CI의 checkpoint/NRI 독립 oracle 재빌드는 exit127로 미실행이며 원격 CI/수용 host에서
+남아 있다. 제품 코드·schema061·SQL001..061·`uv.lock`은 변경하지 않았다.
+
+이는 P3-RC 로컬 회귀 gate일 뿐 actual current authority·host/managed DB·cluster/GPU·production accounting
+수용은 아니다. 다음 티켓은 전용 격리 target과 현재 source/fence credential을 고정한 P1-O3/P1-V1 동일 LWS
+실행→기존 settlement 수용이다. 이어 P1-V2 실제 GPU, P2 같은 배포 사용자 여정, P3 host/managed DB 배포·복원과
+Go oracle/원격 CI를 완료한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.199 현재 상태 — 설치형 복원의 disposition/current-authority 비활성 gate
 
 2026-09-27 KST. 기준 commit `d022235`, DB schema061.

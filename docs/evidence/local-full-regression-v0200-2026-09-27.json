@@ -1,0 +1,143 @@
+{
+  "revision": "v0.200-current-clean-local-full-regression",
+  "date": "2026-09-27",
+  "base_commit": "45d280c",
+  "schema": 61,
+  "scope": "All 4,867 collected local tests from the v0.199 source in four disjoint file shards",
+  "collection": {
+    "python_file_count": 247,
+    "unique_test_file_count": 245,
+    "collected_total": 4867,
+    "collection_log_sha256": "9064173e20408c6e589ead41735ba75c5886fd7c1b67a829abb7fb9b11ac20c6",
+    "shard_algorithm": "test files sorted by per-file case count descending and greedily assigned to the least-loaded of four disjoint shards",
+    "duplicate_file_count": 0,
+    "sorted_shard_file_union_sha256": "cfd1abd2b7bfc5d1f1b7f5f3668e1802936f650a5ee9bdfa1fd4139ebf8fc845"
+  },
+  "sandbox_run": {
+    "executed_total": 4867,
+    "passed_total": 2820,
+    "failed_total": 65,
+    "errors_total": 1982,
+    "skipped_total": 0,
+    "product_result": "not_judged",
+    "root_environment_failures": [
+      "Unix socket and localhost bind returned Operation not permitted",
+      "temporary PostgreSQL pg_ctl could not start under the sandbox"
+    ],
+    "artifact_sha256": {
+      "shard_1_log": "7835dfc2871714f547e8da5c72e3b829c3deb3a275de037e7bbb2e047074f4fc",
+      "shard_1_junit": "ab387e9ab2ab526977222c28318969764664585e835b456bf5320d985b80af91",
+      "shard_2_log": "08d41acca637dbd619ce897aa1632ace2818145fbbd439452a726b20a46a5d45",
+      "shard_2_junit": "7d9c9b35ac5378afaab8bba7d7d9d48ac940509c36a1676f5e487c4ac974331d",
+      "shard_3_log": "c74d9e739b877dbdda866a3baffafc25c888d6b3958178844e5a663a6cb5ec0b",
+      "shard_3_junit": "f270405c20d06e6e6cb29164c50cd3f738e02c575588ce1c0c0454d3ba238b03",
+      "shard_4_log": "74977680ea0ee3e42c912218da7872ab556a3dd23b7ec2f230b7637b553fb677",
+      "shard_4_junit": "213d9651b265f9850b161a5b3f3713e4dc1a38a6f2b778269aa0001d819f2b6d"
+    }
+  },
+  "final_run": {
+    "executed_total": 4867,
+    "passed_total": 4867,
+    "failed_total": 0,
+    "errors_total": 0,
+    "skipped_total": 0,
+    "clean_full_suite": true,
+    "single_pytest_invocation": false,
+    "temporary_postgresql_only": true,
+    "preserved_database_contacts": 0,
+    "wall_elapsed_seconds": 2804,
+    "shards": [
+      {
+        "shard": 1,
+        "file_count": 61,
+        "collected": 1217,
+        "passed": 1217,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 2748.91,
+        "file_list_sha256": "b160f1cfb6ec8c7139554e705268cd6aae1bb0bf9560e9d893140952fad6d03a",
+        "log_sha256": "0b9177e62d725d138c0ae14eda5bd4c3c517a1a05992ecd74b975a24dd085a00",
+        "junit_sha256": "3fd7444f1c6f89d21a1deb5edadcb521013e7e4350030413758224f1cf9521f2"
+      },
+      {
+        "shard": 2,
+        "file_count": 61,
+        "collected": 1217,
+        "passed": 1217,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 2803.67,
+        "file_list_sha256": "29c7379bb502e4e1ef11c0165c23903e4517e1a0e48003eb76e2d642c9e350c3",
+        "log_sha256": "01a8e7fe05c3d314afc2e94dc2e7115f5649f894819e652d5cb6f0e829887eb8",
+        "junit_sha256": "d5ce8faaf715f5587cc79b18cc1c516a5115063ef254f0533740018d7298ecdd"
+      },
+      {
+        "shard": 3,
+        "file_count": 62,
+        "collected": 1217,
+        "passed": 1217,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 2587.28,
+        "file_list_sha256": "8eb1540adc971a2acec8692547668c6c6ff6d6af787450721f247758e2307f1c",
+        "log_sha256": "6f2f138c14df55c88905b1278d02ded134a14b78f76013b1ec673beaae97fe77",
+        "junit_sha256": "aa3658767df0a908a07231db7d1ed8ba46c3045065b5ae124a1635a33f230341"
+      },
+      {
+        "shard": 4,
+        "file_count": 61,
+        "collected": 1216,
+        "passed": 1216,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "warnings": 2,
+        "exit_code": 0,
+        "elapsed_seconds": 1886.33,
+        "file_list_sha256": "596a5b61e8fb19f1aeb8811b382216747c4ef7668b6fec40963333d3258414ff",
+        "log_sha256": "23da817eddafeaf5074e935406a1cea3941000b334ad3aefa207e335e4f5e1a0",
+        "junit_sha256": "9af17ed4116c6aae0df261fd3aab74f4470266310b97812a23a88838e868d73a"
+      }
+    ]
+  },
+  "checks": {
+    "ruff": "passed",
+    "ruff_format": "passed: 760 files",
+    "mypy_no_incremental": "passed: 431 source files",
+    "compileall": "passed",
+    "openapi": "current",
+    "design_check": "passed: requirement_rows=268 handoff_hashes=11 local_links=2758 fences=balanced",
+    "podresources_proto": "current",
+    "nri_proto": "current",
+    "uv_lock_check_offline": "passed: 57 packages",
+    "wheel_build_offline": "passed: 7 wheels",
+    "wheel_source_data_match": "passed: 503 items",
+    "go_checkpoint_oracle": "not_run: go executable unavailable, exit 127",
+    "go_nri_oracle": "not_run: go executable unavailable, exit 127"
+  },
+  "live_effects": {
+    "cluster_writes": 0,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0
+  },
+  "acceptance": {
+    "p3_rc_local_regression_gate_passed": true,
+    "go_oracle_or_remote_ci_gate_passed": false,
+    "p1_o3_live_authority": false,
+    "p1_v1_v2": false,
+    "p2_live": false,
+    "p3_live_or_rc": false
+  },
+  "next": "Run P1-O3/P1-V1 on a dedicated target with current authority and the existing settlement path; then P1-V2 GPU, P2 same-deployment user journey, P3 host/managed-DB deployment and restore, and Go-oracle/remote-CI acceptance"
+}

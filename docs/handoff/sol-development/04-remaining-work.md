@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.200: [최신 전체 로컬 회귀](../../design/local-full-regression-v0200.md)는 245개 테스트 파일·
+4,867건을 네 비중복 shard로 실행했다. 최초 sandbox의 socket/localhost/PostgreSQL 권한 실패는 제품 판정에서
+제외하고 보존했으며, 같은 목록을 새 `/tmp` fixture 환경에서 재실행해 **4,867/4,867 통과**, 실패·오류·건너뜀0을
+확인했다. 정적·API·design·proto·offline lock과 7wheel/503 source-data 일치도 통과했다. 개발 host에 `go`가 없어
+두 독립 oracle은 미실행이며 원격 CI/수용 host gate로 남는다. 다음 필수 티켓은 새 합성 경로가 아니라 전용 target의
+P1-O3/P1-V1 current source/fence→동일 LWS→기존 settlement 실수용이다. 이후 P1-V2 GPU→P2 동일 배포 사용자
+여정→P3 host/managed DB 복원·원격 CI 순서다.
+
 2026-09-27 v0.199: [설치형 disposition 복원 여정](../../design/release-disposition-recovery-journey-v0199.md)은
 v0.198 candidate에서 inventory→synthetic current-authority signed binding/disposition→immutable bundle을 실행하고
 재시작 뒤 authority·DB outcome·bundle과 닫힌 process gate를 다시 검증했다. risk item/blocker0도 activation을 열지

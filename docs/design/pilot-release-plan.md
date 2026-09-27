@@ -32,11 +32,12 @@
 [추론 CPU 통합](serving-control-plane.md), [drain/장애](user-serving-drain-recovery.md),
 [사용자 추론 회계](user-serving-metering.md)를 따른다.
 
-2026-09-27 v0.199에서 동일 offline 설치의 populated recovery를 기존 disposition/current-authority gate에 연결하고
-candidate 재시작 뒤 다시 검증했다. 합성 authority 계약은 검증했지만 actual current authority·독립 restore 관측은
-false이고 risk item/blocker0이어도 activation은 닫혀 있다. 이는 P3 local recovery gate 보강이지 실제
-host/managed DB/current authority 수용이 아니다. 다음 로컬 종료 작업은 현4,867건 전체 비중복 회귀와 RC 자료
-갱신이다. 실제 승인 입력이 먼저 오면 합성 경로를 늘리지 않고 live P1/P2/P3 수용을 우선한다.
+2026-09-27 v0.200에서 현재 245개 테스트 파일·4,867건을 네 비중복 shard로 전부 실행해 4,867/4,867 통과했다.
+최초 sandbox socket/localhost/PostgreSQL 권한 실패와 최종 제품 결과를 분리해 보존했다. 정적/API/design/proto,
+offline lock, 7wheel/503 source-data 일치도 통과했지만 개발 host에 `go`가 없어 독립 oracle/원격 CI는 미수용이다.
+이는 P3 local regression gate이지 actual current authority·host/managed DB·cluster/GPU 수용이 아니다. 다음 필수
+작업은 전용 target의 P1-O3/P1-V1 동일 LWS→기존 settlement 실수용이며, 이어 P1-V2 GPU→P2 동일 배포 사용자
+여정→P3 배포·복원·원격 CI를 진행한다.
 
 ## 남은 세 묶음 — 순서와 종료 조건
 

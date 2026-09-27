@@ -836,6 +836,12 @@ RC에서 전체 suite를 실행한다.
 전체 4,706/4,706 재실행을 분리해 기록했다. `.local/full-regression-v0189/`의 raw log와 shard 목록은
 private 개발 자료이며 tracked 증거에는 수치·목록 hash·실패 원인만 보존한다.
 
+2026-09-27 [v0.200 최신 전체 회귀](../../evidence/local-full-regression-v0200-2026-09-27.json)는 245개 테스트
+파일·4,867건을 네 비중복 shard로 실행했다. 최초 sandbox 실행의 socket/localhost/PostgreSQL 권한 실패와 같은
+목록의 최종 재실행 **4,867/4,867 통과**를 분리해 기록했다. `.local/full-regression-v0200/`에는 collection,
+shard 목록, 최초·최종 log/JUnit이 있고 tracked 증거에는 각 SHA-256을 보존한다. Go 실행 파일이 없는 host에서
+proto check만 통과했다고 독립 oracle 통과로 표시하지 않는다.
+
 ```bash
 .venv/bin/pytest -q > .local/handoff-sol-checks/full-suite.log 2>&1
 ```
