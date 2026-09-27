@@ -1,0 +1,97 @@
+{
+  "revision": "v0.207-nri-s1-current-target-import",
+  "date": "2026-09-27",
+  "base_commit": "a2e1f9a",
+  "schema": 61,
+  "scope": "Current Rancher transport target, exact v0.206 image archive, and dry-run-only node import plan",
+  "target": {
+    "endpoint": "https://rancher.10.1.92.12.sslip.io/k8s/clusters/local",
+    "ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "system_namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+    "trial_namespace_uid": "486d981e-c04b-4fc2-b7f7-6dfc127aa2c0",
+    "node": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "runtime": "containerd://2.2.3-k3s1",
+    "architecture": "amd64",
+    "ready": true,
+    "schedulable": true,
+    "gpu_capacity": 1,
+    "gpu_allocatable": 1,
+    "gpu_pod_requests": 0,
+    "memory_pressure": false,
+    "disk_pressure": false,
+    "pid_pressure": false,
+    "exact_identity_double_get": true,
+    "credential_subject_or_create_rights_verified_by_probe": false,
+    "allocation_or_fence_authority": false
+  },
+  "failed_old_target_probes": [
+    {"reason": "PilotContextMismatch", "api_identity_gets": 0},
+    {"reason": "PilotEndpointMismatch", "api_identity_gets": 0}
+  ],
+  "disk_free_probe": {
+    "fresh_numeric_value": null,
+    "nfd_df_failure": "df executable absent",
+    "dcgm_df_failure": "/bin/df absent",
+    "counted_as_acceptance": false
+  },
+  "archive": {
+    "image_id": "sha256:0eddcaa122830e6385a1cb2619d482fbde942f194c4de2471e23f4dba539574d",
+    "tar_bytes": 196661760,
+    "tar_sha256": "a1569da59fc58a4a7af237eb8da80792ae7876686f69f5f3b6e645322db9c7b8",
+    "gzip_bytes": 78337830,
+    "gzip_sha256": "b71795f158e4fde981a7d904ad2dfe4cf350c2d0b976405632519f67f8abd20b",
+    "owner_private": true
+  },
+  "import_plan": {
+    "network_policies": 1,
+    "pods": 1,
+    "node": "workstation1",
+    "cached_helper_image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+    "image_pull_policy": "Never",
+    "service_account_token": false,
+    "gpu_requested": 0,
+    "empty_dir_limit": "400Mi",
+    "host_mounts": [
+      {"path": "/var/lib/rancher/rke2/bin/ctr", "type": "File", "read_only": true},
+      {"path": "/run/k3s/containerd/containerd.sock", "type": "Socket", "read_only": true}
+    ],
+    "egress": "10.1.92.1/32 TCP 18766 only",
+    "runtime_restart": false,
+    "old_image_or_content_deletion": false,
+    "server_side_dry_run_passed": 2,
+    "server_side_dry_run_total": 2,
+    "restricted_audit_warning_expected": true
+  },
+  "execution": {
+    "actual_create_issued": false,
+    "rejection": "Explicit user approval required for the concrete clear-HTTP payload/destination and host containerd image-store mutation",
+    "workaround_attempted": false,
+    "temporary_http_server_running": false,
+    "port_18766_listener_present": false,
+    "pod_present_after_rejection": false,
+    "network_policy_present_after_rejection": false,
+    "node_image_imported": false,
+    "host_permission_changes": 0,
+    "cluster_objects_created": 0,
+    "database_contacts": 0
+  },
+  "acceptance": {
+    "current_rancher_target_identity": true,
+    "exact_local_archive": true,
+    "server_side_import_admission": true,
+    "actual_node_import": false,
+    "actual_node_image_smoke": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "After explicit approval of the exact 78,337,830-byte payload, 10.1.92.1:18766 temporary transfer, and the two exact read-only host mounts that can mutate the workstation1 containerd image store, import and clean up the UID-bound helper objects, then verify manifest/content and a no-hostPath smoke"
+}

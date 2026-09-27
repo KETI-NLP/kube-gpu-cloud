@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.207: [current Rancher target과 exact image import 준비](../../design/nri-s1-current-target-import-v0207.md)는
+현재 endpoint/CA·cluster/namespace/node UID/boot/runtime을 다시 고정하고 exact image tar/gzip size·SHA를 만들었다.
+exact ctr File+containerd Socket mount, emptyDir, cached image, SA token/pull/GPU0, 한 IP/port egress의
+NetworkPolicy1+Pod1은 dry-run2/2다. 실제 create는 clear HTTP payload/destination과 node image-store mutation의
+구체 명시 승인이 없어 API 전 거절됐고 server/객체/image 변경0이다. 다음 필수 조건은 문서의 exact78MB payload·
+10.1.92.1:18766 최대420초·두 host mount/import/UID cleanup 승인 후 content/no-hostPath smoke다.
+
 2026-09-27 v0.206: [socket lease 포함 offline AMD64 observer](../../design/nri-s1-socket-lease-image-v0206.md)는
 현재 source wheel4+검증 dependency10+pcre2 patch를 network 없이 빌드해 local image ID `0eddcaa1…574d`를
 만들었다.10 layer/config, package105+15, final entries7,842, non-root/read-only runtime과 image 안 lease source/

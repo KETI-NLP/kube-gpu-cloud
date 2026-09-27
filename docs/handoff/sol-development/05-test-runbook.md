@@ -817,6 +817,12 @@ image ID를 아래 검사에 사용한다.
 관련 image/release 계약은105/105다. 검사는 registry digest·SBOM/위험 수용·cluster import·helper 권한·actual NRI를
 증명하지 않는다. node 반입은 current UID/boot/disk와 archive size/hash 및 정리 범위를 다시 대조한 뒤 진행한다.
 
+v0.207에서 현재 Rancher transport target은 과거 direct target과 별도다. context/endpoint/CA mismatch를 target
+편집으로 우회하지 말고 새 owner-private target에서 `probe_nri_s1_pilot_target.py`의 두 round GET을 통과해야 한다.
+현재 archive와 import plan의 exact 값은 v0.207 evidence에 있다. dry-run2/2는 실제 create가 아니며 clear HTTP
+payload/destination과 containerd mutation의 명시 승인이 없으면 server나 객체를 다시 시작하지 않는다. 승인 후에도
+gzip/tar size+SHA 모두 검증하고, import 결과 manifest digest를 node에서 새로 읽으며 UID 조건 cleanup을 확인한다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

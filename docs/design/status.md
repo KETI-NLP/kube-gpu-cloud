@@ -1,3 +1,29 @@
+# v0.207 현재 상태 — current Rancher target·exact image import 준비
+
+2026-09-27 KST. 기준 commit `a2e1f9a`, DB schema061.
+[설계](nri-s1-current-target-import-v0207.md)와
+[증거 JSON](../evidence/nri-s1-current-target-import-v0207-2026-09-27.json)을 추가했다.
+
+과거 direct API target과 현재 Rancher proxy kubeconfig의 context/endpoint/CA 차이는 두 번의 probe가 API GET 전
+차단했다. 현재 endpoint/CA로 새 owner-private target을 만들고 cluster·두 namespace·workstation1 UID/boot/runtime을
+두 번 GET해 exact match를 확인했다. node는 AMD64 Ready/schedulable, pressure 없음, GPU1 allocatable/request0이다.
+기존 container 두 곳의 fresh numeric disk probe는 df 부재로 실패해 수용하지 않았다.
+
+v0.206 exact image archive는 tar196,661,760 bytes/SHA `a1569da5…c7b8`, deterministic gzip78,337,830
+bytes/SHA `b71795f1…20b`다. exact host ctr File+containerd Socket read-only mount, emptyDir400Mi, cached helper
+image, SA token/pull/GPU0, 개발 host 한 IP/port egress만 쓰는 NetworkPolicy1+Pod1은 server-side dry-run2/2를
+통과했다. restricted audit/warn은 hostPath/root 때문에 예상된 결과다.
+
+실제 create는 clear HTTP payload/destination과 containerd image-store mutation의 구체적 명시 승인이 필요하다는
+정책 판정으로 API 호출 전에 거절됐고 우회하지 않았다. 임시 server는 종료·port listener0, Pod/NetworkPolicy도
+조회0이며 node import/host socket/GPU/DB 변경은 없다. 다음은 사용자가 문서에 적은 exact78MB payload·
+10.1.92.1:18766 최대420초·두 host mount/import/UID cleanup 영향을 승인한 뒤 import/content/no-hostPath smoke를
+수행하는 것이다. socket permission lease helper는 그 뒤 별도 exact 승인이 필요하다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.206 현재 상태 — socket lease 포함 offline AMD64 observer
 
 2026-09-27 KST. 기준 commit `49e0d85`, DB schema061.

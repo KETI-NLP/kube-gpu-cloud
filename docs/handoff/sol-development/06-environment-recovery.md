@@ -1,11 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.206의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.207의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
 세 번째 시도의 host NRI·GPU·DB/회계 접촉은 없었다. v0.205는 socket lease와 원복 gate를 로컬 구현·시험했으며
 실제 host 변경은 여전히0이다. v0.206은 lease CLI 포함 AMD64 image를 개발 host Docker에만 빌드했다.
+v0.207은 current Rancher transport target과 exact archive/import plan까지 만들었지만 실제 create/import는 승인
+경계에서 거절돼 cluster/node 변경0이다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -41,6 +43,12 @@ v0.206 개발 host local 후보는 tag `gpu-platform-nri-s1:local-v0206-socket-l
 current node UID/boot/runtime/disk를 기록한다. partial transfer를 import하지 않고, 성공 import 뒤 containerd가 만든
 manifest digest와 content ready를 별도로 읽어 새 admission에 사용한다. 과거 `a98c…3553` reference를 새 image처럼
 덮어쓰거나 content GC로 제거하지 않는다. 이번 local build 자체는 node image나 실행 승인이 아니다.
+
+v0.207 current kubeconfig는 Rancher proxy endpoint를 사용해 v0.201 direct endpoint target과 섞을 수 없다. private
+target `/tmp/gpu-platform-pilot-v0206/target.json`은 current endpoint/CA와 같은 기존 cluster/node UID/boot를
+고정했고 GET-only probe를 통과했다. 재사용 전 kubeconfig/target mode0600과 probe를 다시 확인한다. exact gzip은
+78,337,830 bytes/SHA `b71795f1…20b`이며, 실제 전송/import는 사용자에게 구체 영향 승인을 받은 새 실행에서만 한다.
+현재 port18766 server, import Pod/NetworkPolicy, 새 node image는 없다. 과거 dry-run을 create/cleanup 증거로 쓰지 않는다.
 
 v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은 이름의 Queue는 삭제 확인됐다.
 private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은
