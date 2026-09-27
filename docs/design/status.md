@@ -1,3 +1,33 @@
+# v0.197 현재 상태 — 동일 offline 설치의 package→복구 receipt chain
+
+2026-09-27 KST. 기준 commit `59050af`, DB schema061.
+[설계](release-installed-pilot-recovery-journey-v0197.md)와
+[증거 JSON](../evidence/release-installed-pilot-recovery-journey-v0197-2026-09-27.json)을 추가했다.
+
+dependency31+제품7의 새 offline venv에서 v0.196 host/service/health current를 합성 journal export·ENOSPC에
+정확히 묶고 기존 journal acceptance를 생성했다. 같은 새 `/tmp` DB의 read-only snapshot과 실제 custom
+`pg_dump`를 custody→quarantine에 연결하고, 별도 새 `/tmp` PostgreSQL에 `pg_restore`한 뒤 candidate DB가
+snapshot과 같음을 확인했다. candidate 중단/재시작 후 같은 handoff bundle도 다시 검증했다. 중단 custody
+destination은 덮어쓰지 않고 거절됐다.
+
+집중 **56/56**, journal/custody/quarantine/handoff/reconciliation과 설치 여정 관련 **161/161 통과**(경고2),
+최신 전체 수집은 245파일·4,811건이다. 전체 4,811건을 이번 단계에서 실행한 것은 아니며 v0.189의
+4,706/4,706과 구분한다. offline receipt SHA-256은
+`4d03fb61d19e9df66ff423c6bc1ac5b53836f5a8722e29c2ffde437a17f349ff`다.
+
+journal/ENOSPC와 artifact6/anchor8은 합성이며 dump transport는 local fixture Unix socket이다. bootstrap DB는
+populated restore graph가 아니므로 reconciliation snapshot과 bundle이 정확히 거절됐고 activation·credential·dispatch·
+Unknown release·GPU 반환은 모두 false다. 실제 systemd/journal, off-host custody, managed DB RPO/RTO, current
+authority, cluster/GPU, production accounting, P3 RC 수용은 0이다.
+
+다음 로컬 티켓은 같은 설치의 **실제 사용자/회계로 채워진** DB 여정에서 populated snapshot→reconciliation→
+disposition/current-authority gate를 연결하고 전체 회귀/RC 자료를 갱신하는 것이다. 전용 pilot host/managed DB 또는
+P1 authority 입력이 확보되면 합성 source를 확대하지 않고 해당 live 수용을 우선한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.196 현재 상태 — 동일 offline 설치의 격리 host receipt chain
 
 2026-09-27 KST. 기준 commit `1ad8b3c`, DB schema061.

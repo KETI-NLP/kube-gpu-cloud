@@ -95,6 +95,24 @@ PYTHONPATH=packages/server/src .venv/bin/python scripts/verify_release_install.p
 
 성공은 receipt의 Python/architecture에만 해당한다. 다른 architecture나 image, 실제 host service 수용으로 확대하지 않는다.
 
+v0.197의 package→복구 로컬 gate는 기존 DB/process/host 여정을 선행하고 새 `/tmp` source fixture의 actual custom
+dump를 별도 새 `/tmp` PostgreSQL에 복원한다. 출력은 반드시 새 absolute owner-private 경로여야 한다.
+
+```bash
+.venv/bin/python scripts/verify_release_install.py \
+  --wheel-dir /absolute/reviewed/product-wheels --uv .venv/bin/uv --python .venv/bin/python \
+  --project-root /home/san/backup/gpu_platform/platform \
+  --dependency-requirements /absolute/private/requirements.txt \
+  --dependency-wheelhouse /absolute/reviewed/dependency-wheels \
+  --run-pilot-recovery-journey \
+  --output /new/private/release-pilot-recovery-receipt.json
+```
+
+성공해도 journal/ENOSPC·artifact/anchor는 합성이며 local fixture socket dump다. receipt의
+`reconciliation_precondition_rejected=true`, `reconciliation_bundle_created=false`는 bootstrap DB가 populated
+restore graph가 아님을 뜻한다. 이를 P3 reconciliation/activation 성공으로 바꾸거나 실제 RPO/RTO·off-host
+custody·managed DB/systemd/journal 수용으로 보고하지 않는다.
+
 ```bash
 gpu-platform-deploy manifest --wheel-dir /absolute/path/to/reviewed-wheels
 gpu-platform-deploy plan --config /absolute/private/path/pilot.json

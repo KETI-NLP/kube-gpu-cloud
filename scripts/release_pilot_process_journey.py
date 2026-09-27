@@ -208,6 +208,7 @@ def verify_release_pilot_process_journey(
     private_values,
     sentinel,
     include_host=False,
+    include_recovery=False,
 ):
     environment = Path(environment)
     root = Path(root)
@@ -428,7 +429,7 @@ def verify_release_pilot_process_journey(
             "systemd_reconciled": False,
             "pilot_host_accepted": False,
         }
-        if include_host:
+        if include_host or include_recovery:
             if __package__:
                 from scripts.release_pilot_host_journey import (
                     verify_release_pilot_host_journey,
@@ -452,6 +453,29 @@ def verify_release_pilot_process_journey(
                 "service_manager_contacted": True,
                 "host_journey": host_result,
             }
+        if include_recovery:
+            if __package__:
+                from scripts.release_pilot_recovery_journey import (
+                    verify_release_pilot_recovery_journey,
+                )
+            else:
+                from release_pilot_recovery_journey import (
+                    verify_release_pilot_recovery_journey,
+                )
+
+            recovery_result = verify_release_pilot_recovery_journey(
+                environment=environment,
+                root=root,
+                env=env,
+                config=config,
+                bundle_directory=bundle_directory,
+                bundle_sha256=digest,
+                postgres_bin=postgres.bin,
+                source_socket=postgres.socket,
+                private_values=private_values,
+                sentinel=sentinel,
+            )
+            result = {**result, "recovery_journey": recovery_result}
         return result
     finally:
         for process in reversed(processes):

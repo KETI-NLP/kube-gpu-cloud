@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.197: [동일 설치 package→복구 여정](../../design/release-installed-pilot-recovery-journey-v0197.md)은
+v0.196 current host/service/health에 합성 journal/ENOSPC를 묶고 schema061 read-only snapshot→actual custom dump→
+custody→quarantine→별도 `/tmp` DB actual restore→handoff를 실행했다. candidate restart 재검증과 중단 destination
+보존도 통과했다. 집중 **56/56**, 관련 **161/161**, 전체 4,811건은 수집만 했다. bootstrap DB는 populated graph가
+아니므로 reconciliation snapshot/bundle을 fail closed했고 임의 SQL로 채우지 않았다. 다음 로컬 티켓은 실제
+사용자/회계 graph를 같은 설치에서 만든 populated reconciliation→disposition/current-authority gate이며, 실제
+pilot host/managed DB/P1 authority 입력이 오면 합성 범위를 늘리지 않고 live 수용을 우선한다.
+
 2026-09-27 v0.196: [동일 설치 격리 host 여정](../../design/release-installed-pilot-host-journey-v0196.md)은
 v2 bundle을 account-resolved `/tmp` host root에 materialize하고 실제 unit/credential projection으로 API·worker4를
 성공3 cycle, preflight/start14회 실행했다. health3/TLS probe6, replay·stale CAS, 후보 부분 실패 중단,

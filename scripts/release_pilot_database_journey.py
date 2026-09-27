@@ -360,6 +360,7 @@ def verify_release_pilot_database_journey(
     base_env=None,
     include_process=False,
     include_host=False,
+    include_recovery=False,
 ):
     environment = Path(environment).resolve()
     root = Path(root).resolve()
@@ -388,7 +389,7 @@ def verify_release_pilot_database_journey(
     proxy = None
     sentinel = None
     try:
-        if include_process or include_host:
+        if include_process or include_host or include_recovery:
             if __package__:
                 from scripts.release_pilot_process_journey import NoContactListener
             else:
@@ -489,7 +490,7 @@ def verify_release_pilot_database_journey(
             else "https://identity.release.example.test/realm/gpu"
         )
         api_port = 8443
-        if include_process or include_host:
+        if include_process or include_host or include_recovery:
             with socket.socket() as listener:
                 listener.bind(("127.0.0.1", 0))
                 api_port = listener.getsockname()[1]
@@ -620,7 +621,7 @@ def verify_release_pilot_database_journey(
             "cluster_contacted": False,
             "gpu_execution_attempted": False,
         }
-        if include_process or include_host:
+        if include_process or include_host or include_recovery:
             if __package__:
                 from scripts.release_pilot_process_journey import (
                     verify_release_pilot_process_journey,
@@ -640,14 +641,19 @@ def verify_release_pilot_database_journey(
                 postgres=postgres,
                 private_values=private_values,
                 sentinel=sentinel,
-                include_host=include_host,
+                include_host=include_host or include_recovery,
+                include_recovery=include_recovery,
             )
             result = {
                 **result,
                 "contract": (
-                    "gpu-platform-release-pilot-host-journey/v1"
-                    if include_host
-                    else "gpu-platform-release-pilot-process-journey/v1"
+                    "gpu-platform-release-pilot-recovery-journey/v1"
+                    if include_recovery
+                    else (
+                        "gpu-platform-release-pilot-host-journey/v1"
+                        if include_host
+                        else "gpu-platform-release-pilot-process-journey/v1"
+                    )
                 ),
                 "process_journey": process_result,
             }

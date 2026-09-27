@@ -154,6 +154,7 @@ def test_dependency_modes_are_complete_and_mutually_exclusive(tmp_path):
         "run_pilot_database_journey",
         "run_pilot_process_journey",
         "run_pilot_host_journey",
+        "run_pilot_recovery_journey",
     ],
 )
 def test_journey_requires_complete_dependency_wheelhouse(tmp_path, journey):
@@ -179,6 +180,11 @@ def test_journey_requires_complete_dependency_wheelhouse(tmp_path, journey):
         {"run_execution_journey": True, "run_pilot_host_journey": True},
         {"run_pilot_database_journey": True, "run_pilot_host_journey": True},
         {"run_pilot_process_journey": True, "run_pilot_host_journey": True},
+        {"run_user_journey": True, "run_pilot_recovery_journey": True},
+        {"run_execution_journey": True, "run_pilot_recovery_journey": True},
+        {"run_pilot_database_journey": True, "run_pilot_recovery_journey": True},
+        {"run_pilot_process_journey": True, "run_pilot_recovery_journey": True},
+        {"run_pilot_host_journey": True, "run_pilot_recovery_journey": True},
     ],
 )
 def test_user_journey_depth_is_explicit_and_exclusive(tmp_path, journeys):
