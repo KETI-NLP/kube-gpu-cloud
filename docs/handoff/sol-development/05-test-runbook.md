@@ -780,11 +780,26 @@ source ID는 매 실행 새 값이어야 하며 실패한 outbox/attempt를 재�
   tests/test_user_lws_compiler.py
 ```
 
-현재 결과는 각각129/129,597/597이다. 실제 host helper는 exact source directory와 exact NRI socket만 mount하고
-원래 socket device/inode/owner/group/mode를 journal에 고정해야 한다. `root:10001 0770` 적용과 동일 inode의
-`root:root 0755` 원복은 별도 구체 승인 전 실행하지 않는다. `/run/nri` 상위 chmod, 전체 `/var/lib` mount,
-containerd restart는 이 runbook 범위가 아니다. admission8/8이나 host helper 미실행은 raw/head/ACK/replay 또는
-회계 수용이 아니다.
+v0.204 결과는 각각129/129,597/597이다. v0.205 socket lease 집중/cleanup 시험과 전체 NRI 회귀는 다음처럼
+실행한다. 실제 Unix socket bind/chown/chmod가 sandbox에서 차단되면 그 실행은 제외하고 승인된 새 `/tmp` 범위에서
+같은 명령을 재실행한다.
+
+```bash
+.venv/bin/python -m pytest -q \
+  tests/test_nri_s1_socket_lease.py \
+  tests/test_nri_s1_pilot_daemonset_cleanup.py
+
+.venv/bin/python -m pytest -q tests/test_nri*.py
+```
+
+v0.205 결과는 집중22/22, NRI525/525, NRI+user LWS609/609이며 전체4,917건은 수집만 했다.
+apply/restart/restore/replay, 두 intent crash point, partial syscall, two-writer CAS,
+immutable rows, boot/head drift, unlink/recreate와 terminal drift, CLI, cleanup Restored gate를 검사한다. 실제 helper는
+exact source directory와 exact NRI socket만 mount하고 CLI의 journal에 최초 device/inode/uid/gid/mode/ctime을
+고정해야 한다. 기존 v0.202 node-local image에는 CLI가 없으므로 새 exact image digest를 review/import하기 전
+actual lease를 시작하지 않는다. `root:10001 0770` 적용과 동일 object의 `root:root 0755` 원복은 별도 구체 승인
+전 실행하지 않는다. `/run/nri` 상위 chmod, 전체 `/var/lib` mount, containerd restart는 범위 밖이다.
+admission8/8, 로컬 socket 시험 또는 helper 미실행은 raw/head/ACK/replay·회계 수용이 아니다.
 
 ## 5. 변경 영역별 최소 회귀 지도
 

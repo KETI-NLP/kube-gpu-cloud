@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.205: [NRI socket lease 내구 CAS와 원복 gate](../../design/nri-s1-socket-lease-v0205.md)는
+exact source/node/boot/registration과 최초 socket device/inode/uid/gid/mode/ctime을 immutable SQLite
+hash-chain에 고정하고 ApplyIntent→Applied→RestoreIntent→Restored를 event-head CAS로 수행한다. intent 뒤 apply를
+반복하지 않고 crash/partial syscall은 허용된 상태에서만 원복하며 inode 즉시 재사용도 차단한다. DaemonSet cleanup은
+lease가 있으면 Restored/Original/current metadata를 필수로 요구한다. 집중22/22 통과. 실제 pilot socket/helper/
+cluster/DB는 변경하지 않았고 기존 image에는 CLI가 없으므로 actual raw/head/ACK/replay·authority·settlement는
+미완료다. 다음 필수 티켓은 새 observer image offline build/review 후 새 LWS/source/attempt에서 승인된 임시
+socket lease→connection→즉시 원복→단일 outbox의 기존 central ingest/settlement 수용이다. 집중22/22,
+NRI525/525, NRI+user LWS609/609가 통과했고 전체4,917건은 수집만 했다.
+
 2026-09-27 v0.204: [실제 LWS source binding과 fail-closed handoff](../../design/nri-live-lws-binding-v0204.md)는
 namespace/LWS generation·UID, node UID/boot/runtime, 두 Pod UID/node/container currentness를 재조회해 fresh
 owner-private registration/binding/key를 만든다. actual H200 비의존 LWS에서 source와 새 제한 SA admission8/8을

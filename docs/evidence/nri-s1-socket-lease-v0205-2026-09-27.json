@@ -1,0 +1,85 @@
+{
+  "revision": "v0.205-nri-s1-socket-lease",
+  "date": "2026-09-27",
+  "base_commit": "96b8537",
+  "schema": 61,
+  "scope": "Durable exact-object NRI socket permission lease and restoration gate, locally verified without pilot host mutation",
+  "implementation": {
+    "module": "packages/agent/src/gpu_platform_agent/nri_s1_socket_lease.py",
+    "cleanup_integration": "packages/agent/src/gpu_platform_agent/nri_s1_pilot_daemonset_cleanup.py",
+    "console_entry_point": "gpu-platform-nri-s1-socket-lease",
+    "journal": "socket-lease.sqlite",
+    "journal_mode": "0600",
+    "event_phases": ["ApplyIntent", "Applied", "RestoreIntent", "Restored"],
+    "immutable_hash_chain": true,
+    "event_head_cas": true,
+    "registration_node_boot_bound": true,
+    "socket_identity_fields": ["device", "inode", "uid", "gid", "mode", "ctime_ns"],
+    "production_socket_path": "/run/nri/nri.sock",
+    "production_original": {"uid": 0, "gid": 0, "mode": "0755"},
+    "production_lease": {"uid": 0, "gid": 10001, "mode": "0770"},
+    "apply_replay_forbidden_after_intent": true,
+    "restore_removes_group_write_before_owner_restore": true,
+    "terminal_replay_requires_exact_last_socket_event": true,
+    "runtime_authority": false,
+    "allocation_or_fence_authority": false,
+    "gpu_released": false,
+    "accounting_touched": false
+  },
+  "cleanup_gate": {
+    "legacy_journal_absence_reported_as": "NotPresent",
+    "lease_execution_required_state": "Restored",
+    "required_physical_state": "Original",
+    "required_currentness": true,
+    "required_metadata_match": ["device", "inode", "uid", "gid", "mode"],
+    "event_head_in_host_evidence": true,
+    "unrestored_lease_blocks_cleanup": true
+  },
+  "tests": {
+    "focused": {"collected": 22, "passed": 22, "warnings": 2},
+    "first_nri_regression_before_error_classification_fix": {
+      "collected": 525,
+      "passed": 524,
+      "failed": 1,
+      "failure": "socket replacement was blocked as RestoreCASFailed instead of the more specific TargetChanged"
+    },
+    "direct_pytest_script_collection_error": {
+      "counted_as_product_result": false,
+      "reason": "repository scripts module was not on sys.path; rerun with python -m pytest"
+    },
+    "nri_regression_after_fix": {"collected": 525, "passed": 525, "warnings": 2},
+    "related_user_lws_after_fix": {"collected": 609, "passed": 609, "warnings": 2},
+    "whole_suite_collected": 4917,
+    "whole_suite_passed": null,
+    "preserved_database_contacts": 0
+  },
+  "actual_environment": {
+    "pilot_host_socket_changed": false,
+    "host_helper_created": false,
+    "new_observer_image_built_or_imported": false,
+    "actual_nri_connection": false,
+    "actual_nri_batch": false,
+    "raw_head_ack_replay": false,
+    "cluster_objects_created": 0,
+    "database_contacts": 0,
+    "h200_required_for_this_contract": false
+  },
+  "acceptance": {
+    "local_durable_socket_lease_contract": true,
+    "local_crash_restart_and_competition": true,
+    "local_socket_replacement_detection": true,
+    "cleanup_requires_durable_restoration_when_lease_exists": true,
+    "actual_pilot_socket_lease": false,
+    "actual_observer_image_contains_v0205_cli": false,
+    "actual_raw_head_ack_replay": false,
+    "allocation_or_fence_authority": false,
+    "physical_release": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "Build and review a new AMD64 observer image containing the lease CLI; then, under the exact temporary host-helper scope, use a fresh LWS/source/attempt to apply and immediately restore the lease around one NRI connection before sending one durable outbox through the existing central settlement path"
+}

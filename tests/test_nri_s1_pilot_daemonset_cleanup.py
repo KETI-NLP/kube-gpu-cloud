@@ -14,6 +14,7 @@ from gpu_platform_agent.nri_s1_pilot_daemonset_cleanup import (
 from gpu_platform_agent.nri_s1_pilot_delete import delete_next_pilot_object
 from gpu_platform_agent.nri_s1_pilot_delete_journal import S1PilotDeleteJournal
 from gpu_platform_agent.nri_s1_pilot_job_cleanup import verify_job_child_cleanup
+from gpu_platform_agent.nri_s1_socket_lease import ZERO, S1SocketLease
 from gpu_platform_agent.observation_outbox import ObservationOutbox
 from gpu_platform_evidence import canonical
 from test_nri_s1_pilot_create import SUBJECT
@@ -98,7 +99,7 @@ def daemonset_pod(target, owner_uid, *, owner_name="boundary-observer1"):
     return value
 
 
-def host_fixture(tmp_path, registered, target, *, attempted=True):
+def host_fixture(tmp_path, registered, target, *, attempted=True, socket_lease="absent"):
     root = tmp_path / "host" / "boundary-observer"
     journal = root / registered["registration"]["source_id"]
     journal.mkdir(parents=True, mode=0o700)
@@ -115,12 +116,44 @@ def host_fixture(tmp_path, registered, target, *, attempted=True):
     socket_path = tmp_path / "host" / "nri.sock"
     bound = socket.socket(socket.AF_UNIX)
     bound.bind(str(socket_path))
+    socket_path.chmod(0o600)
+    alternate_groups = [value for value in os.getgroups() if value != os.getegid()]
+    if socket_lease != "absent" and os.geteuid() != 0 and not alternate_groups:
+        pytest.skip("socket group-transition test requires a supplementary group")
+    leased_gid = (
+        10001
+        if os.geteuid() == 0
+        else alternate_groups[0]
+        if alternate_groups
+        else os.getegid() + 1
+    )
+    lease_policy = {
+        "original_uid": os.geteuid(),
+        "original_gid": os.getegid(),
+        "original_mode": 0o600,
+        "leased_gid": leased_gid,
+        "leased_mode": 0o660,
+    }
+    if socket_lease != "absent":
+        lease = S1SocketLease.prepare(
+            journal,
+            registered,
+            socket_path=socket_path,
+            expected_source_uid=os.geteuid(),
+            policy=lease_policy,
+            boot_reader=lambda: registered["registration"]["scope"]["boot_id"],
+        )
+        applied = lease.apply(expected_event_head=ZERO)
+        if socket_lease == "restored":
+            lease.restore(expected_event_head=applied["event_head"])
+        lease.close()
     runtime = Runtime(registered)
     reader = S1HostCleanupReader(
         runtime,
         socket_path=socket_path,
         journal_root=root,
         expected_uid=os.geteuid(),
+        socket_lease_policy=lease_policy,
         boot_reader=lambda: registered["registration"]["scope"]["boot_id"],
     )
     return bound, reader, runtime, journal
@@ -166,6 +199,63 @@ def test_daemonset_cleanup_gates_third_clusterrolebinding_delete(tmp_path, attem
         finally:
             third.close()
     finally:
+        bound.close()
+        second.close()
+        first.close()
+        install.close()
+
+
+def test_daemonset_cleanup_binds_restored_socket_lease(tmp_path):
+    registered, target, items, install, first, original = job_fixture(tmp_path)
+    api = DaemonSetCleanupAPI(registered, target)
+    api.conflicts = copy.deepcopy(original.conflicts)
+    api.create_posts = copy.deepcopy(original.create_posts)
+    first.close()
+    first = S1PilotDeleteJournal(install)
+    verify_job_child_cleanup(api, first)
+    second = S1PilotDeleteJournal(install, operation_index=1, predecessor=first)
+    delete_next_pilot_object(api, second, expected_subject=SUBJECT)
+    bound, reader, _runtime, _journal = host_fixture(
+        tmp_path, registered, target, socket_lease="restored"
+    )
+    try:
+        report = verify_daemonset_cleanup(api, reader, second)
+        assert report["host_cleanup_contract_verified"] is True
+        assert (
+            reader.inspect(
+                registered,
+                namespace=target["system_namespace"],
+                daemonset_name="boundary-observer1",
+            )["socket_lease"]["state"]
+            == "Restored"
+        )
+    finally:
+        bound.close()
+        second.close()
+        first.close()
+        install.close()
+
+
+def test_daemonset_cleanup_rejects_unrestored_socket_lease(tmp_path):
+    registered, target, _items, install, first, original = job_fixture(tmp_path)
+    api = DaemonSetCleanupAPI(registered, target)
+    api.conflicts = copy.deepcopy(original.conflicts)
+    api.create_posts = copy.deepcopy(original.create_posts)
+    first.close()
+    first = S1PilotDeleteJournal(install)
+    verify_job_child_cleanup(api, first)
+    second = S1PilotDeleteJournal(install, operation_index=1, predecessor=first)
+    delete_next_pilot_object(api, second, expected_subject=SUBJECT)
+    bound, reader, _runtime, _journal = host_fixture(
+        tmp_path, registered, target, socket_lease="leased"
+    )
+    try:
+        with pytest.raises(ValueError, match="S1PilotSocketLeaseNotRestored"):
+            verify_daemonset_cleanup(api, reader, second)
+        assert second.snapshot()["child_cleanup_verified"] is False
+    finally:
+        socket_path = reader.socket_path
+        socket_path.chmod(0o600)
         bound.close()
         second.close()
         first.close()

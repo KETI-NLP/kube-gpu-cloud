@@ -1,10 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.204의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.205의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
-세 번째 시도의 host NRI·GPU·DB/회계 접촉은 없었다.
+세 번째 시도의 host NRI·GPU·DB/회계 접촉은 없었다. v0.205는 socket lease와 원복 gate를 로컬 구현·시험했으며
+실제 host 변경은 여전히0이다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -46,6 +47,16 @@ private 결과는 `/tmp/gpu-platform-user-lws-v0204c`, registration/receipt/toke
 승인될 제한 helper는 exact 새 source directory와 `/run/nri/nri.sock`만 mount하고 socket device/inode/uid/gid/mode를
 변경 직전 재확인한다. 원래 `root:root 0755`와 같은 inode를 connection 직후 복원하지 못하면 canary를 중단하고
 Unknown host mutation으로 조사한다. containerd restart, `/run/nri` 상위 chmod, 전체 `/var/lib` mount는 범위 밖이다.
+
+v0.205의 `gpu-platform-nri-s1-socket-lease`는 위 제한 helper가 사용할 로컬 상태 기계다. source directory의
+`socket-lease.sqlite`가 registration/node/boot, exact `/run/nri/nri.sock`, 최초 root:root0755 metadata와
+임시 root:10001 0770 정책을 고정한다. 실제 적용 순서는 새 source에서 `prepare`→현재 event head를 넣은 `apply`→
+observer connection 확인→현재 event head를 넣은 `restore`→read-only `status`다. apply/restore 사이의 프로세스
+중단은 새 apply가 아니라 status의 Unknown/partial을 확인하고 같은 head로 restore한다. socket이 없어졌거나
+device/inode/ctime 전이가 허용 범위를 벗어나면 임의 chmod/chown으로 맞추지 말고 host mutation Unknown으로
+격리한다. `Restored` 뒤에도 실제 current metadata가 event와 다르면 cleanup을 진행하지 않는다. 기존 v0.202
+node-local image에는 이 CLI가 없으므로 새 image를 build/review/import해야 한다. 이번 로컬 시험은 실제 helper,
+NRI connection, raw/head/ACK 또는 GPU/회계 수용이 아니다.
 
 사용자는 workstation1을 재설치할 수 있다고 말했지만 실제 재설치 완료를 확인한 상태는 아니다.
 노드 이름이 같아도 UID/boot가 바뀌면 기존 승인·binding을 재사용하지 않는다.

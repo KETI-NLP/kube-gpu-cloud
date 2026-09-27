@@ -1,3 +1,33 @@
+# v0.205 현재 상태 — NRI 소켓 권한 lease 내구 CAS·원복 gate
+
+2026-09-27 KST. 기준 commit `96b8537`, DB schema061.
+[설계](nri-s1-socket-lease-v0205.md)와
+[증거 JSON](../evidence/nri-s1-socket-lease-v0205-2026-09-27.json)을 추가했다.
+
+새 `nri_s1_socket_lease.py`는 v0.204에서 UID10001 observer의 connection을 막은 exact NRI Unix socket에 대해
+registration/node/boot/policy와 최초 device/inode/uid/gid/mode/ctime을 owner-private immutable SQLite
+hash-chain에 고정한다. `ApplyIntent→Applied→RestoreIntent→Restored`를 event-head CAS로 전이하며 intent 뒤 apply
+재실행을 금지하고, syscall 중단은 허용된 partial에서만 원복한다. group write를 먼저 제거한 뒤 원 owner/group으로
+복원하고 terminal replay도 마지막 event의 exact metadata가 같아야 한다. inode 즉시 재사용은 ctime과 권한 전이로
+차단한다. 모든 authority·GPU release·accounting 표시는 false다.
+
+DaemonSet cleanup reader는 lease journal이 있으면 read-only로 전체 chain을 검증하고 `Restored`·`Original`·현재
+device/inode/uid/gid/mode 일치가 아니면 rollback을 열지 않는다. 기존 lease 미사용 source는 `NotPresent`로 구분한다.
+console entry point `gpu-platform-nri-s1-socket-lease`의 prepare/apply/restore/status도 추가했다.
+
+집중 **22/22 통과**(경고2). 최초 NRI 전체 실행은 524통과·1실패로, 교체 소켓을 안전하게 차단했지만 일반 CAS
+오류로 분류한 결함을 찾았고 명시 TargetChanged로 수정했다. 수정 후 NRI **525/525**, NRI+user LWS 관련
+**609/609** 통과(경고2), 전체 suite는 **4,917건 수집**만 했다. 최신 전체 실행 통과는 v0.200의
+4,867/4,867이다. 실제 pilot socket/helper/cluster/DB는 이번 변경에서 건드리지 않았고 기존
+node-local observer image에는 새 CLI가 없다. 따라서 actual NRI batch/raw/head/ACK/replay, current
+allocation/fence, 중앙 settlement, GPU와 P1-O3/V1은 미완료다. 다음은 새 image를 offline build/review하고,
+exact 제한 helper 승인 범위에서 새 LWS/source/attempt의 소켓 lease→connection→즉시 원복→단일 outbox를 기존
+중앙 경로에 연결하는 것이다. H200은 이 단계의 필수 조건이 아니다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.204 현재 상태 — 실제 LWS source binding·NRI handoff currentness
 
 2026-09-27 KST. 기준 commit `112ed5b`, DB schema061.

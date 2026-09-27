@@ -18,6 +18,10 @@ from gpu_platform_agent.nri_s1_preflight import (
     _private_file,
     inspect_pilot_cluster,
 )
+from gpu_platform_agent.nri_s1_socket_lease import (
+    JOURNAL_NAME as SOCKET_LEASE_JOURNAL,
+)
+from gpu_platform_agent.nri_s1_socket_lease import S1_POLICY, S1SocketLease
 from gpu_platform_agent.observation_outbox import inspect_retained_outbox
 from gpu_platform_agent.strict_json import decode_json
 
@@ -51,12 +55,14 @@ class S1HostCleanupReader:
         socket_path=S1_SOCKET,
         journal_root=S1_JOURNAL_ROOT,
         expected_uid=S1_UID,
+        socket_lease_policy=S1_POLICY,
         boot_reader,
     ):
         self.runtime = runtime
         self.socket_path = Path(socket_path)
         self.journal_root = Path(journal_root)
         self.expected_uid = expected_uid
+        self.socket_lease_policy = socket_lease_policy
         self.boot_reader = boot_reader
 
     def inspect(self, registered, *, namespace, daemonset_name):
@@ -102,6 +108,51 @@ class S1HostCleanupReader:
             "retained source registration",
         )
         check(retained_registration == registered, "S1PilotSourceJournalChanged")
+
+        lease_path = journal / SOCKET_LEASE_JOURNAL
+        if _lstat(lease_path) is None:
+            socket_lease = {"state": "NotPresent"}
+        else:
+            lease = S1SocketLease.open(
+                journal,
+                registered,
+                socket_path=self.socket_path,
+                expected_source_uid=self.expected_uid,
+                policy=self.socket_lease_policy,
+                boot_reader=self.boot_reader,
+                read_only=True,
+            )
+            try:
+                lease_snapshot = lease.snapshot()
+            finally:
+                lease.close()
+            check(
+                lease_snapshot["state"] == "Restored"
+                and lease_snapshot["physical_state"] == "Original"
+                and lease_snapshot["currentness_verified"] is True
+                and lease_snapshot["restored_durable"] is True
+                and all(
+                    lease_snapshot["actual_socket"][key] == lease_snapshot["original"][key]
+                    for key in ("device", "inode", "uid", "gid", "mode")
+                ),
+                "S1PilotSocketLeaseNotRestored",
+            )
+            socket_lease = {
+                key: lease_snapshot[key]
+                for key in (
+                    "contract",
+                    "source_id",
+                    "node_uid",
+                    "boot_id",
+                    "state",
+                    "physical_state",
+                    "event_head",
+                    "original",
+                    "leased",
+                    "currentness_verified",
+                    "restored_durable",
+                )
+            }
 
         attempt = journal / "canary-attempt"
         outbox = journal / "outbox"
@@ -158,12 +209,14 @@ class S1HostCleanupReader:
                 socket_after.st_dev,
                 socket_after.st_ino,
                 socket_after.st_uid,
+                socket_after.st_gid,
                 stat.S_IMODE(socket_after.st_mode),
             )
             == (
                 socket_info.st_dev,
                 socket_info.st_ino,
                 socket_info.st_uid,
+                socket_info.st_gid,
                 stat.S_IMODE(socket_info.st_mode),
             )
             and self.boot_reader() == boot_id,
@@ -180,9 +233,11 @@ class S1HostCleanupReader:
                 "device": socket_info.st_dev,
                 "inode": socket_info.st_ino,
                 "owner_uid": socket_info.st_uid,
+                "owner_gid": socket_info.st_gid,
                 "mode": stat.S_IMODE(socket_info.st_mode),
             },
             "runtime_socket_preserved": True,
+            "socket_lease": socket_lease,
             "source_journal_state": source_state,
             "attempt_sha256": attempt_digest,
             "outbox": outbox_report,
@@ -263,6 +318,7 @@ def inspect_daemonset_cleanup(api, host, delete_journal):
             "active_observer_container_ids",
             "runtime_socket",
             "runtime_socket_preserved",
+            "socket_lease",
             "source_journal_state",
             "attempt_sha256",
             "outbox",

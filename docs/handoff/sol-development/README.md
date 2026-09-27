@@ -5,15 +5,16 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.204/schema061은 H200 없는 현재 Rancher local의 actual 두 rank LWS에서 fresh owner-private source를 만든 뒤
-hold 중 namespace/LWS/node/Pod/container currentness를 별도 재조회하고 새 제한 SA admission8/8까지 확인했다.
-최종 runner에는 이 재조회를 registration 직전으로 옮겼고 로컬 실패 시험을 통과했지만 네 번째 live 실행은 하지 않았다. 앞선 actual
-observer는 identity/API egress와 outbox까지 갔지만 UID10001의 root:root0755 NRI socket connect가 거절돼 batch0으로
-끝났고 source를 재사용하지 않았다. host helper는 exact socket owner/mode 변경의 구체 승인이 없어 create 전 거절돼
-세 번째 시도의 host 변경0, LWS 객체10/10 정리·잔존0이다. H200은 P1 기능 pilot의 선행 조건이 아니며 마지막 H200
-driver/NCCL·메모리·성능 수용으로 분리한다. 관련597/597, 현재 전체 수집4,905건이며 최신 전체 실행은 v0.200의
-4,867/4,867이다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다. 다음은 새
-LWS/source에서 승인된 임시 socket lease→단일 raw/head/ACK/replay→기존 settlement 수용이다.
+v0.205/schema061은 v0.204의 fresh actual LWS source에 이어 exact NRI socket의 임시 권한 변경을 intent-before-
+mutation, immutable hash-chain, event-head CAS, crash/restart restore와 동일 object 원복으로 제한하는 로컬 lease를
+구현했다. cleanup도 lease journal이 있으면 Restored/Original/current metadata를 요구한다. 실제 pilot socket,
+helper, cluster object, DB는 이번 단계에서 변경하지 않았고 기존 node-local image에는 새 CLI가 없다. 따라서 actual
+raw/head/ACK/replay·allocation/fence·settlement·GPU는 미완료다. H200은 P1 source/CPU 기능 pilot의 선행 조건이
+아니며 H200 driver/NCCL·메모리·성능 수용으로 분리한다. 집중22/22, NRI525/525, NRI+user LWS609/609가
+통과했고 전체4,917건은 수집만 했다. 최신 전체 실행 통과는 v0.200의4,867/4,867이다. 기준 hash/index는 과거
+재현용으로 보존하고 status 상단과 `git log -1`을 우선한다.
+다음은 새 observer image build/review 후 새 LWS/source의 승인된 socket lease→connection→즉시 원복→단일
+raw/head/ACK/replay를 기존 settlement에 연결하는 것이다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

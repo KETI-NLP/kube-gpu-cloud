@@ -23,6 +23,7 @@ gpu-platform-nri-s1-pilot-admission = "gpu_platform_agent.nri_s1_pilot_admission
 gpu-platform-nri-s1-pilot-install-step = "gpu_platform_agent.nri_s1_pilot_install:main"
 gpu-platform-nri-s1-pilot-rollback-step = "gpu_platform_agent.nri_s1_pilot_rollback:main"
 gpu-platform-nri-s1-pilot-lifecycle = "gpu_platform_agent.nri_s1_pilot_lifecycle:main"
+gpu-platform-nri-s1-socket-lease = "gpu_platform_agent.nri_s1_socket_lease:main"
 gpu-platform-authority-relay = "gpu_platform_agent.authority_relay:main"
 gpu-platform-authority-acceptance = "gpu_platform_agent.authority_acceptance:main"
 
