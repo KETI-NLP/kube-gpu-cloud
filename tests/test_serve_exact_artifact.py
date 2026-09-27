@@ -1,0 +1,269 @@
+"""The ACK-gated transfer serves only an immutable exact artifact over authenticated TLS."""
+
+import hashlib
+import ipaddress
+import socket
+import ssl
+import threading
+import urllib.error
+import urllib.request
+from datetime import UTC, datetime, timedelta
+
+import pytest
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.x509.oid import NameOID
+
+from scripts import serve_exact_artifact as transfer
+
+
+def private(path, raw):
+    path.write_bytes(raw)
+    path.chmod(0o600)
+    return path
+
+
+def tls_files(tmp_path):
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "127.0.0.1")])
+    now = datetime.now(UTC)
+    certificate = (
+        x509.CertificateBuilder()
+        .subject_name(subject)
+        .issuer_name(subject)
+        .public_key(key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(now - timedelta(minutes=1))
+        .not_valid_after(now + timedelta(minutes=10))
+        .add_extension(
+            x509.SubjectAlternativeName([x509.IPAddress(ipaddress.ip_address("127.0.0.1"))]),
+            critical=False,
+        )
+        .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
+        .sign(key, hashes.SHA256())
+    )
+    cert = private(tmp_path / "server.crt", certificate.public_bytes(serialization.Encoding.PEM))
+    key_file = private(
+        tmp_path / "server.key",
+        key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        ),
+    )
+    return cert, key_file
+
+
+def scenario(tmp_path, *, artifact_raw=b"exact image archive bytes"):
+    artifact = private(tmp_path / "image.tar.gz", artifact_raw)
+    token = private(tmp_path / "bearer", ("a" * 64 + "\n").encode())
+    certificate, key = tls_files(tmp_path)
+    digest = hashlib.sha256(artifact_raw).hexdigest()
+    options = {
+        "artifact": artifact,
+        "expected_bytes": len(artifact_raw),
+        "expected_sha256": digest,
+        "certificate": certificate,
+        "private_key": key,
+        "token_file": token,
+        "bind": "127.0.0.1",
+        "port": 0,
+        "allowed_client_cidrs": ["127.0.0.1/32"],
+    }
+    return artifact_raw, token.read_text().strip(), certificate, options
+
+
+def request(server, certificate, token, *, path=None):
+    context = ssl.create_default_context(cafile=str(certificate))
+    url = f"https://127.0.0.1:{server.server_address[1]}{path or server.artifact_path}"
+    source = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
+    return urllib.request.urlopen(source, context=context, timeout=2)
+
+
+def acknowledge(server, certificate, token):
+    context = ssl.create_default_context(cafile=str(certificate))
+    source = urllib.request.Request(
+        f"https://127.0.0.1:{server.server_address[1]}{server.ack_path}",
+        headers={"Authorization": "Bearer " + token},
+        data=("sha256=" + server.artifact_sha256).encode(),
+        method="POST",
+    )
+    return urllib.request.urlopen(source, context=context, timeout=2)
+
+
+def test_tls_bearer_one_ack_uses_immutable_snapshot_and_hides_bad_requests(tmp_path):
+    original, token, certificate, options = scenario(tmp_path, artifact_raw=b"x" * 1_100_000)
+    server = transfer.prepare_server(**options)
+    outcome = {}
+
+    def serve():
+        try:
+            outcome["report"] = server.serve_one(5)
+        except BaseException as error:
+            outcome["error"] = error
+
+    thread = threading.Thread(target=serve)
+    thread.start()
+    try:
+        with pytest.raises(urllib.error.HTTPError) as wrong_path:
+            request(server, certificate, token, path="/wrong")
+        assert wrong_path.value.code == 404
+        with pytest.raises(urllib.error.HTTPError) as wrong_token:
+            request(server, certificate, "b" * 64)
+        assert wrong_token.value.code == 404
+        with pytest.raises(urllib.error.HTTPError) as premature_ack:
+            acknowledge(server, certificate, token)
+        assert premature_ack.value.code == 404
+
+        # The server must retain the already hashed immutable bytes, not reopen this path.
+        options["artifact"].write_bytes(b"y" * len(original))
+        with request(server, certificate, token) as response:
+            assert response.status == 200
+            assert response.headers["X-Artifact-SHA256"] == hashlib.sha256(original).hexdigest()
+            assert response.read() == original
+        assert thread.is_alive()
+        assert server.downloads == 1
+        with acknowledge(server, certificate, token) as response:
+            assert response.status == 204
+        thread.join(5)
+        assert not thread.is_alive()
+        assert "error" not in outcome
+        assert outcome["report"] == {
+            "completed_downloads": 1,
+            "acknowledged": True,
+            "bytes": len(original),
+            "sha256": hashlib.sha256(original).hexdigest(),
+            "tls": True,
+            "bearer_authenticated": True,
+            "immutable_memory_snapshot": True,
+        }
+    finally:
+        server.server_close()
+        thread.join(5)
+
+
+def test_download_retries_are_bounded_until_one_ack(tmp_path):
+    original, token, certificate, options = scenario(tmp_path)
+    server = transfer.prepare_server(**options)
+    outcome = {}
+
+    def serve():
+        outcome["report"] = server.serve_one(5)
+
+    thread = threading.Thread(target=serve)
+    thread.start()
+    try:
+        for _index in range(3):
+            with request(server, certificate, token) as response:
+                assert response.read() == original
+        with pytest.raises(urllib.error.HTTPError) as exhausted:
+            request(server, certificate, token)
+        assert exhausted.value.code == 404
+        with acknowledge(server, certificate, token) as response:
+            assert response.status == 204
+        thread.join(5)
+        assert not thread.is_alive()
+        assert outcome["report"]["completed_downloads"] == 3
+        assert outcome["report"]["acknowledged"] is True
+    finally:
+        server.server_close()
+        thread.join(5)
+
+
+@pytest.mark.parametrize("changed", ["bytes", "digest"])
+def test_expectation_mismatch_stops_before_bind(tmp_path, changed):
+    _raw, _token, _certificate, options = scenario(tmp_path)
+    if changed == "bytes":
+        options["expected_bytes"] += 1
+        message = "ExactArtifactSizeMismatch"
+    else:
+        options["expected_sha256"] = "f" * 64
+        message = "ExactArtifactDigestMismatch"
+    with pytest.raises(ValueError, match=message):
+        transfer.prepare_server(**options)
+
+
+@pytest.mark.parametrize("field", ["artifact", "certificate", "private_key", "token_file"])
+def test_unprivate_or_linked_inputs_are_rejected(tmp_path, field):
+    _raw, _token, _certificate, options = scenario(tmp_path)
+    path = options[field]
+    path.chmod(0o640)
+    with pytest.raises(ValueError, match="ExactArtifactPrivateFileRequired"):
+        transfer.prepare_server(**options)
+    path.chmod(0o600)
+    link = tmp_path / (field + "-link")
+    link.symlink_to(path)
+    options[field] = link
+    with pytest.raises(ValueError, match="ExactArtifactPrivateFileRequired"):
+        transfer.prepare_server(**options)
+
+
+def test_unprivate_parent_is_rejected(tmp_path):
+    _raw, _token, _certificate, options = scenario(tmp_path)
+    tmp_path.chmod(0o750)
+    try:
+        with pytest.raises(ValueError, match="ExactArtifactPrivateFileRequired"):
+            transfer.prepare_server(**options)
+    finally:
+        tmp_path.chmod(0o700)
+
+
+@pytest.mark.parametrize(
+    "field,value,message",
+    [
+        ("bind", "0.0.0.0", "ExactArtifactBindInvalid"),
+        ("allowed_client_cidrs", ["0.0.0.0/0"], "ExactArtifactClientCIDRInvalid"),
+        ("allowed_client_cidrs", ["8.8.8.0/24"], "ExactArtifactClientCIDRInvalid"),
+        ("port", -1, "ExactArtifactPortInvalid"),
+    ],
+)
+def test_network_scope_must_be_explicit_and_private(tmp_path, field, value, message):
+    _raw, _token, _certificate, options = scenario(tmp_path)
+    options[field] = value
+    with pytest.raises(ValueError, match=message):
+        transfer.prepare_server(**options)
+
+
+def test_invalid_token_and_timeout_fail_closed(tmp_path):
+    _raw, _token, _certificate, options = scenario(tmp_path)
+    options["token_file"].write_text("not-a-token")
+    with pytest.raises(ValueError, match="ExactArtifactTokenInvalid"):
+        transfer.prepare_server(**options)
+
+    options["token_file"].write_text("a" * 64)
+    server = transfer.prepare_server(**options)
+    try:
+        with pytest.raises(ValueError, match="ExactArtifactTransferIncomplete"):
+            server.serve_one(0.05)
+        assert server.downloads == 0
+        assert server.acknowledgements == 0
+    finally:
+        server.server_close()
+
+
+def test_stalled_tls_handshake_cannot_outlive_transfer_deadline(tmp_path):
+    _raw, _token, _certificate, options = scenario(tmp_path)
+    server = transfer.prepare_server(**options)
+    outcome = {}
+
+    def serve():
+        try:
+            server.serve_one(0.2)
+        except BaseException as error:
+            outcome["error"] = error
+
+    thread = threading.Thread(target=serve)
+    thread.start()
+    stalled = socket.create_connection(server.server_address, timeout=1)
+    try:
+        thread.join(2)
+        assert not thread.is_alive()
+        assert isinstance(outcome["error"], ValueError)
+        assert str(outcome["error"]) == "ExactArtifactTransferIncomplete"
+        assert server.downloads == 0
+        assert server.acknowledgements == 0
+    finally:
+        stalled.close()
+        server.server_close()
+        thread.join(2)

@@ -1,6 +1,6 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-[시작점](README.md). 과거 값은 식별 대조용이고 v0.207의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
+[시작점](README.md). 과거 값은 식별 대조용이고 v0.208의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID
 조건으로 모두 정리했다. v0.204는 새 LWS source와 admission8/8까지 확인했지만 host helper는 create 전 거절돼
@@ -8,6 +8,8 @@ local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 boot
 실제 host 변경은 여전히0이다. v0.206은 lease CLI 포함 AMD64 image를 개발 host Docker에만 빌드했다.
 v0.207은 current Rancher transport target과 exact archive/import plan까지 만들었지만 실제 create/import는 승인
 경계에서 거절돼 cluster/node 변경0이다.
+v0.208은 clear HTTP를 local TLS/bearer/hash ACK server로 교체하고 실제78MB loopback 전송을 검증했지만 actual
+cluster helper/import는 시작하지 않았다.
 
 ## 1. 개발 호스트와 실행 클러스터
 
@@ -49,6 +51,12 @@ target `/tmp/gpu-platform-pilot-v0206/target.json`은 current endpoint/CA와 같
 고정했고 GET-only probe를 통과했다. 재사용 전 kubeconfig/target mode0600과 probe를 다시 확인한다. exact gzip은
 78,337,830 bytes/SHA `b71795f1…20b`이며, 실제 전송/import는 사용자에게 구체 영향 승인을 받은 새 실행에서만 한다.
 현재 port18766 server, import Pod/NetworkPolicy, 새 node image는 없다. 과거 dry-run을 create/cleanup 증거로 쓰지 않는다.
+
+v0.208의 transfer server는 artifact를 최대128MiB immutable memory snapshot으로 읽으므로 gzip만 제공하고196MiB
+tar를 직접 제공하지 않는다. bind0.0.0.0, public CIDR, unprivate parent/file, hash/size mismatch를 고치기 위해
+검사를 끄지 않는다. actual 실행의 ephemeral CA/key/token은 새 mode0700 directory/mode0600 files에 만들고, public
+CA만 ConfigMap, bearer만 Secret으로 투영한다. receiver ACK 뒤 server를 종료하고 key/token/수신 임시 bytes를
+삭제한다. ACK나 import 실패를 node image ready로 합성하지 않으며 old image/content를 지우지 않는다.
 
 v0.203 actual CPU LWS의 임시 namespace `gp-serving-user-a6a89ba9eb`과 같은 이름의 Queue는 삭제 확인됐다.
 private 결과는 `/tmp/gpu-platform-user-lws-v0203a`에만 있고 executor token을 커밋하거나 출력하지 않았다. 재실행은

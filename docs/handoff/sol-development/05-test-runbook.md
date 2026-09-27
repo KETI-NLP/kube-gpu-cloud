@@ -823,6 +823,24 @@ v0.207에서 현재 Rancher transport target은 과거 direct target과 별도�
 payload/destination과 containerd mutation의 명시 승인이 없으면 server나 객체를 다시 시작하지 않는다. 승인 후에도
 gzip/tar size+SHA 모두 검증하고, import 결과 manifest digest를 node에서 새로 읽으며 UID 조건 cleanup을 확인한다.
 
+v0.208부터 clear HTTP server는 사용하지 않는다. 새 owner-private directory에 IP-SAN certificate/private key와
+64-hex bearer를 만들고 exact gzip에 다음 전송기를 사용한다. token/key/header를 command output이나 Git에 넣지
+않으며 bind는 target에서 실제 접근할 개발 host IP 하나여야 한다.
+
+```bash
+.venv/bin/python scripts/serve_exact_artifact.py \
+  --artifact /absolute/private/image.tar.gz \
+  --expected-bytes EXACT_BYTES --expected-sha256 EXACT_SHA256 \
+  --certificate /absolute/private/server.crt --private-key /absolute/private/server.key \
+  --token-file /absolute/private/bearer --bind EXACT_DEVELOPMENT_HOST_IP --port EXACT_PORT \
+  --allowed-client-cidr EXACT_PRIVATE_CIDR --timeout-seconds 420
+```
+
+receiver는 TLS CA validation과 bearer header를 사용해 `/artifact/<sha256>`를 최대3회 안에 받고 size/SHA를 확인한
+뒤 `/ack/<sha256>`에 exact digest body를 POST한다. ACK 전에는 import하지 않는다. actual cached BusyBox wget에는
+별도 CA option이 없으므로 public CA ConfigMap을 기본 CA bundle path에 read-only mount하고
+`--no-check-certificate`를 쓰지 않는다. 집중15/15, 관련120/120와 실제78MB loopback 전송/ACK가 현재 기준이다.
+
 ## 5. 변경 영역별 최소 회귀 지도
 
 아래 파일명은 기준점에서 존재를 확인한다. 실제 변경 영향에 맞게 선택하고, 같은 시험을 여러 번 실행하면

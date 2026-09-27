@@ -1,3 +1,30 @@
+# v0.208 현재 상태 — exact image의 TLS·bearer·receiver ACK 전송
+
+2026-09-27 KST. 기준 commit `b36808f`, DB schema061.
+[설계](nri-s1-authenticated-transfer-v0208.md)와
+[증거 JSON](../evidence/nri-s1-authenticated-transfer-v0208-2026-09-27.json)을 추가했다.
+
+v0.207 create 거절의 clear HTTP/wildcard 노출을 우회하지 않고 `serve_exact_artifact.py`로 제거했다. owner-private
+file/parent, exact size/SHA를 검사한 gzip을 최대128MiB immutable memory snapshot으로 고정하고 명시 private IPv4/
+CIDR, TLS1.2+, single bearer, hash path만 수용한다. download는 connection failure용 최대3회지만 receiver가 전체
+hash를 확인한 뒤 authenticated digest ACK를 보내야 최대420초 server가 성공 종료한다. 잘못된 method/path/token/
+client/range/ACK는 동일404로 닫고 secret을 출력하지 않는다. accept/TLS/HTTP에도 남은 전체 deadline 이하 timeout을 건다.
+
+집중 **15/15 통과**(경고2). 최초 memfd 가정은 이 Python build에서9통과·3실패해 불수용했고, 보호를 낮추지 않고
+immutable bytes snapshot으로 수정했다. 실제 v0.206 gzip78,337,830 bytes를 loopback TLS/CA 검증+bearer로
+전송해 size/SHA 재확인 뒤 ACK204, server downloads1/ACK true를 얻었다. 시험 key/token/수신 copy는 삭제했다.
+
+transfer+image/release 관련 **120/120 통과**(경고2), 전체 suite는 **4,932건 수집**만 했고 최신 전체 실행은
+v0.200의4,867/4,867이다. workstation1 cached helper는 HTTPS/custom header, 기본 CA bundle과 OpenSSL을 갖지만 wget의 별도 CA option은 없다.
+actual에서는 public CA ConfigMap을 기본 bundle path에 read-only mount하고 인증 검사를 끄지 않는다. 이번 단계의
+cluster 작업은 기존 container read-only exec뿐이며 객체/node image/host/GPU/DB 변경은0이다. 다음은 exact payload/TLS endpoint와 CA ConfigMap1+bearer Secret1+
+NetworkPolicy1+Pod1의 containerd import 효과를 명시 승인받아 actual transfer/content/no-hostPath smoke를 수행하는
+것이다. socket lease helper는 fresh source path가 생긴 뒤 별도 exact 승인 대상이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.207 현재 상태 — current Rancher target·exact image import 준비
 
 2026-09-27 KST. 기준 commit `a2e1f9a`, DB schema061.

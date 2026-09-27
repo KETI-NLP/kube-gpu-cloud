@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-27 v0.208: [exact artifact TLS·bearer·ACK 전송](../../design/nri-s1-authenticated-transfer-v0208.md)은
+v0.207의 clear HTTP/wildcard 위험을 제거하고 owner-private exact bytes를 immutable snapshot, TLS1.2+, bearer,
+private CIDR, download3회, receiver hash ACK,420초로 제한한다. 집중15/15, 관련120/120 및 실제78MB loopback
+TLS+SHA+ACK204가 통과했고 전체4,932건은 수집만 했다. 비밀 fixture는 삭제했고 cluster/node 변경은0이다. 다음 필수 조건은 public CA ConfigMap1+bearer Secret1+
+exact egress NetworkPolicy1+import Pod1의 payload/containerd 효과 명시 승인 후 actual import/content/no-hostPath smoke다.
+
 2026-09-27 v0.207: [current Rancher target과 exact image import 준비](../../design/nri-s1-current-target-import-v0207.md)는
 현재 endpoint/CA·cluster/namespace/node UID/boot/runtime을 다시 고정하고 exact image tar/gzip size·SHA를 만들었다.
 exact ctr File+containerd Socket mount, emptyDir, cached image, SA token/pull/GPU0, 한 IP/port egress의

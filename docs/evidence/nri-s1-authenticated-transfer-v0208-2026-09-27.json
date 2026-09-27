@@ -1,0 +1,89 @@
+{
+  "revision": "v0.208-nri-s1-authenticated-transfer",
+  "date": "2026-09-27",
+  "base_commit": "b36808f",
+  "schema": 61,
+  "scope": "Authenticated bounded TLS transfer and receiver ACK for one exact observer image artifact",
+  "implementation": {
+    "script": "scripts/serve_exact_artifact.py",
+    "artifact_max_bytes": 134217728,
+    "timeout_max_seconds": 420,
+    "download_attempts_max": 3,
+    "explicit_receiver_ack_required": true,
+    "tls_minimum": "TLSv1.2",
+    "bearer": "64 lowercase hexadecimal bytes from an owner-private file",
+    "artifact_path": "/artifact/<exact-sha256>",
+    "ack_path": "/ack/<exact-sha256>",
+    "ack_body": "sha256=<exact-sha256>",
+    "wildcard_bind_allowed": false,
+    "public_client_cidr_allowed": false,
+    "range_or_transfer_encoding_allowed": false,
+    "input_parent_mode": "0700",
+    "input_file_mode": "0600",
+    "nofollow_single_link": true,
+    "immutable_in_memory_snapshot": true,
+    "stalled_connection_bounded_by_remaining_deadline": true,
+    "secrets_in_report_or_log": false,
+    "cluster_or_node_mutation": false
+  },
+  "tests": {
+    "first_memfd_implementation": {
+      "collected": 12,
+      "passed": 9,
+      "failed": 3,
+      "reason": "Python build did not expose memfd_create or seal constants",
+      "counted_as_acceptance": false
+    },
+    "focused_after_fix": {"collected": 15, "passed": 15, "warnings": 2},
+    "transfer_and_image_related": {"collected": 120, "passed": 120, "warnings": 2},
+    "whole_suite_collected": 4932,
+    "whole_suite_passed": null,
+    "preserved_database_contacts": 0
+  },
+  "actual_local_transfer": {
+    "artifact_bytes": 78337830,
+    "artifact_sha256": "b71795f158e4fde981a7d904ad2dfe4cf350c2d0b976405632519f67f8abd20b",
+    "bind": "127.0.0.1",
+    "tls_ca_validation": true,
+    "bearer_authenticated": true,
+    "completed_downloads": 1,
+    "receiver_size_and_sha256_verified_before_ack": true,
+    "ack_status": 204,
+    "server_acknowledged": true,
+    "temporary_private_key_token_and_received_copy_removed": true,
+    "original_archive_retained_owner_private": true
+  },
+  "actual_helper_capability": {
+    "image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+    "busybox_wget_https": true,
+    "busybox_wget_custom_header": true,
+    "busybox_wget_ca_certificate_option": false,
+    "default_ca_bundle_present": "/etc/ssl/certs/ca-certificates.crt",
+    "openssl_present": "/usr/bin/openssl",
+    "actual_tls_download_from_cluster": false
+  },
+  "effects": {
+    "cluster_objects_created": 0,
+    "node_images_imported": 0,
+    "host_permission_changes": 0,
+    "gpu_workloads": 0,
+    "database_contacts": 0,
+    "central_accounting_writes": 0
+  },
+  "acceptance": {
+    "local_exact_tls_bearer_transfer": true,
+    "local_receiver_hash_ack": true,
+    "bounded_retry_and_timeout": true,
+    "actual_cluster_secure_transfer": false,
+    "actual_node_import": false,
+    "actual_pilot_socket_lease": false,
+    "actual_raw_head_ack_replay": false,
+    "central_settlement": false,
+    "gpu_execution": false,
+    "p1_o3_complete": false,
+    "p1_v1_complete": false,
+    "p2_live": false,
+    "p3_live": false
+  },
+  "next": "After explicit approval, generate an ephemeral IP-SAN certificate and bearer in owner-private storage, create public CA ConfigMap plus bearer Secret plus exact egress policy and import Pod, serve only the pinned 78,337,830-byte gzip on 10.1.92.1 for at most 420 seconds, require hash ACK, import through the two exact read-only host mounts, and UID-clean all four objects"
+}

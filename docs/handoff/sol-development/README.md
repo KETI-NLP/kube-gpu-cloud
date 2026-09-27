@@ -5,15 +5,14 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.207/schema061은 현재 Rancher proxy endpoint/CA와 cluster·두 namespace·workstation1 UID/boot/runtime을 새
-private target에 고정하고 두 번 GET했다. v0.206 image의 exact gzip78,337,830 bytes/SHA와 host ctr/socket만
-read-only mount하는 NetworkPolicy1+Pod1 import plan은 dry-run2/2를 통과했다. 실제 create는 clear HTTP
-payload/destination과 containerd mutation의 구체 승인이 없어 실행 전에 거절됐고, server/객체/image 변경은0이다.
-따라서 actual raw/head/ACK/replay·allocation/fence·settlement·GPU는 미완료다. H200은 P1 source/CPU 기능 pilot의
-선행 조건이 아니며 H200 driver/NCCL·메모리·성능 수용으로 분리한다. 전체4,917건은 수집만 했고 최신 전체 실행은
-v0.200의4,867/4,867이다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을 우선한다.
-다음은 exact transfer/import 영향의 명시 승인→content/no-hostPath smoke→새 LWS/source→별도 socket lease 승인→
-단일 중앙 settlement다.
+v0.208/schema061은 clear HTTP import 계획을 TLS1.2+·bearer·exact hash path·최대3 download·receiver hash ACK·
+420초 제한 전송기로 교체했다. 실제78,337,830-byte image를 loopback TLS로 전송하고 SHA 재확인+ACK204까지
+검증했으며 key/token/copy를 삭제했다. 실제 cluster/node import는 구체 승인 전 재시도하지 않아 변경0이다. 따라서
+actual raw/head/ACK/replay·allocation/fence·settlement·GPU는 미완료다. H200은 P1 source/CPU 기능 pilot의 선행
+조건이 아니며 H200 driver/NCCL·메모리·성능 수용으로 분리한다. 집중15/15, 관련120/120가 통과했고 전체4,932건은
+수집만 했다. 최신 전체 실행은 v0.200의4,867/4,867이다. 기준 hash/index는 과거 재현용으로 보존하고
+status 상단과 `git log -1`을 우선한다. 다음은 TLS transfer+4객체 import 영향의 명시 승인→content/no-hostPath
+smoke→새 LWS/source→별도 socket lease 승인→단일 중앙 settlement다.
 
 ## 1. 첫 번째로 알아야 할 사실
 
