@@ -1,3 +1,30 @@
+# v0.233 현재 상태 — 보정 image actual import와 source Secret 경계
+
+2026-09-28 KST. 기준 commit `f4f9516`, DB schema061.
+[설계](nri-s1-fixed-image-import-boundary-v0233.md)와
+[증거 JSON](../evidence/nri-s1-fixed-image-import-boundary-v0233-2026-09-28.json)을 추가했다.
+
+f4f9516 runtime-prefix/SIGTERM 보정을 포함한 AMD64 image `b964c6e7…97f186`을 network 없이 빌드했다. 첫 actual
+import attempt는 TLS allowlist에 개발 host IP를 넣어 실제 workstation1 peer를 HTTP404로 거절했고 import/ACK0이었다.
+POST 재전송·입양 없이 네 UID를 정리한 뒤 새 credential/plan/attempt로 dry-run4/4→TLS download1+durable ACK→import
+Pod exit0→독립 ref/OCI index/content→GPU0/no-hostPath smoke를 통과했다. smoke1+import4 객체는 UID 정리됐고 고정 이름5개
+부재, listener0, node ref/content 보존, socket same-inode root:root0755를 재확인했다.
+
+새 CPU LWS/source는 두 rank 결과20/20, 생성10/정리10, 잔존0으로 끝났고 exact session plan7을 local 검증했다. 그러나
+session Secret에는 fresh source signing private key가 들어 있어 import Secret 승인과 구별되는 구체 payload/destination
+승인이 필요했다. 정책 거절 뒤 server-side dry-run/create를 우회하지 않았으므로 session 객체·host child·socket lease·
+NRI connect/raw/head/ACK는 모두0이다. 관련 **322/322** 통과(경고2), 전체 **5,157건은 수집만** 했고 최신 전체 실행은
+v0.224의 **5,070/5,070**이다. 보존35DB·managed DB·GPU·중앙 usage/release·원장·Credit 변경은0이다.
+
+다음 필수 조건은 fresh NRI source signing private key를 exact system namespace Secret으로 dry-run/create하고 reviewed
+SA·Secret·ClusterRole·ClusterRoleBinding·NetworkPolicy·Job·Pod를 실행하는 명시 승인이다. 승인 뒤 another fresh
+LWS/source/credential/plan으로 actual Configure/Synchronize→독립 same-inode restore→raw/head/ACK·Gap/replay/restart를
+수용한다. 성공 전 P1-O3/V1/V2·중앙 settlement로 진행하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.232 현재 상태 — actual socket 복구와 runtime pin 보정
 
 2026-09-28 KST. 기준 commit `a2461a3`, DB schema061.

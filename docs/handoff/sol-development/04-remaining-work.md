@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.233: [보정 image actual import와 source Secret 경계](../../design/nri-s1-fixed-image-import-boundary-v0233.md)는
+runtime-prefix/SIGTERM 보정 image를 actual secure import/ref/content와 GPU0 CPU smoke로 수용했다. 잘못된 client CIDR의
+첫 attempt는 import0으로 UID cleanup하고 새 attempt에서 download1/ACK/import/smoke를 완료했다. fresh CPU LWS20/20,
+생성10/정리10과 session plan7 local 검증도 끝났지만 source signing private key를 담은 system namespace Secret의 구체
+payload/destination 승인이 없어 actual dry-run/create 전에 중단했다. 관련322/322 통과, 전체5,157건은 수집만 했다.
+다음 필수 티켓은 그 exact Secret과 reviewed 7객체 범위 승인→another fresh source actual Configure/Synchronize→독립
+same-inode restore→raw/head/ACK·Gap/replay/restart다. 성공 전 P1-O3/V1/V2·중앙 settlement로 진행하지 않는다.
+
 2026-09-28 v0.232: [actual socket 복구와 runtime pin 보정](../../design/nri-s1-actual-recovery-runtime-pin-v0232.md)은
 v0.231 source5와 새 source의 socket을 각각 same-inode root:root0755로 독립 복구하고 exact recovery/API UID cleanup을
 완료했다. current image secure import/ref/content와 GPU0 CPU smoke, 새 CPU LWS20/20와 stage Job도 actual 통과했다.
@@ -15,7 +23,8 @@ raw/head/ACK·Gap/replay/restart다. 성공 전 P1-O3/V1/V2·중앙 settlement�
 2026-09-28 v0.231: [actual NRI session 실패 격리와 socket 복구 경계](../../design/nri-s1-actual-session-recovery-v0231.md)는
 fresh CPU LWS/source와 exact lifecycle을 actual 실행해 API default omission2종, startup gate budget, RKE2 token audience와
 native sidecar 조기 cleanup 결함을 확인했다. Unknown 객체는 exact UID quarantine, 나머지 API/LWS 객체는 known UID로
-정리했지만 당시 socket은 같은 inode에서 root:10001 mode0770으로 남았고 v0.232에서 복구했다. SIGTERM durable restore와 coordinator final receipt
+정리했지만 당시 socket은 같은 inode에서 root:10001 mode0770으로 남았고 v0.232에서 복구했다. SIGTERM durable restore와
+coordinator final receipt
 전 normal/Unknown session DELETE 금지는 집중43/43·직접 관련113/113을 통과했다. 전체5,148건은 수집만 했다. 다음 필수
 티켓이던 exact source5 recovery→독립 root:root0755 확인→UID cleanup은 v0.232에서 완료했다. fresh actual session 수용은
 계속 남아 있다.

@@ -17,6 +17,12 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.233 fixed image는 첫 import attempt의 wrong client CIDR 실패를 POST 재전송 없이 exact UID cleanup하고 새 credential/
+plan/attempt로 다시 시작했다. 두 번째 attempt의 dry-run4/4, TLS download1/ACK, import terminal/ref/content, GPU0 smoke와
+두 cleanup receipt가 actual 증거다. fresh LWS/source와 session plan local 검증은 source signing Secret의 실제 API 전송
+승인이 아니다. `02-source-secret.json`의 fresh private key와 exact system namespace destination 승인이 없으면 dry-run도
+실행하지 않으며 raw API/ConfigMap/과거 source로 우회하지 않는다. 관련322/322 통과, 전체5,157건은 수집만 했다.
+
 v0.232 actual recovery는 Pod terminal/API404/과거 log가 아니라 private plan→decision→receipt digest chain과 current
 source/attempt/registration/epoch/node/boot, exact device/inode/permission, 별도 post-recovery host receipt가 모두 맞아야
 `--record-recovery`를 허용한다. 이 action은 API mutation 없이 terminal head만 기록하고 그 뒤 exact failed Pod UID cleanup을

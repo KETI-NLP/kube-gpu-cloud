@@ -5,7 +5,10 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.232/schema061은 v0.231에서 남은 source5와 새 실패 source의 socket을 각각 same-inode root:root0755로 독립 복구하고,
+v0.233/schema061은 f4f9516 보정 image를 actual secure import/ref/content·GPU0 CPU smoke로 수용하고 fresh CPU LWS/source와
+session plan7까지 준비했다. source signing private key가 든 system namespace Secret은 import Secret 승인과 다른 구체
+payload/destination 승인이 필요해 actual dry-run/create 전에 fail-closed로 중단했다. 관련322/322가 통과했고 전체5,157건은
+수집만 했다. v0.232는 v0.231에서 남은 source5와 새 실패 source의 socket을 각각 same-inode root:root0755로 독립 복구하고,
 current image actual import/ref/content·GPU0 CPU smoke와 recovery-gated exact UID cleanup을 완료했다. 새 source stage는
 통과했지만 동일 containerd의 node status `2.2.3-k3s1`/NRI build `v2.2.3-k3s1` spelling 차이로 session은 미수용이다.
 strict 단일-prefix 보정과 non-unwinding SIGTERM을 구현해 집중97/97·관련718/718이 통과했고 전체5,157건은 수집만 했다.
@@ -38,9 +41,9 @@ Rancher kubeconfig로 target/subject·권한12/12·객체5개 부재·workstatio
 확인했다. cluster/node/GPU/DB·회계 변경0이며 H200은 필요하지 않다. v0.219 전체는 **5,069/5,069 통과**했다.
 v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher
 machine credential 회전 전 단계였다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을
-우선한다. 다음은 v0.232 보정을 포함한 새 image rebuild/import와 another fresh LWS/source actual session이다. 독립
-same-inode restore와 raw/head/ACK·Gap/replay/restart가 성공한 뒤에만 기존 중앙 settlement와 현재 사용 가능한 GPU
-수용으로 진행한다.
+우선한다. 다음은 fresh source signing private key를 exact system namespace Secret으로 전송하는 명시 승인 뒤 another
+fresh LWS/source actual session이다. 독립 same-inode restore와 raw/head/ACK·Gap/replay/restart가 성공한 뒤에만 기존
+중앙 settlement와 현재 사용 가능한 GPU 수용으로 진행한다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

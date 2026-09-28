@@ -2,6 +2,10 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.233: **[보정 image actual import와 source Secret 경계](nri-s1-fixed-image-import-boundary-v0233.md)를 실측했다.**
+f4f9516 image의 secure import/ref/content와 GPU0 CPU smoke, fresh LWS/source 준비까지 완료했다. source signing private key를
+담은 session Secret 전송은 import Secret 승인과 구별해 fail-closed로 중단했으며 explicit payload/destination 승인이 다음 gate다.
+
 v0.232: **[actual socket 복구와 runtime pin 보정](nri-s1-actual-recovery-runtime-pin-v0232.md)을 구현·실측했다.**
 두 실패 source의 same-inode root:root0755 독립 복구와 recovery-gated UID cleanup, current image actual import/CPU smoke를
 완료했다. fresh session에서 확인한 동일 containerd의 `v` spelling 차이와 SIGTERM async unwind를 로컬 보정했으며,
