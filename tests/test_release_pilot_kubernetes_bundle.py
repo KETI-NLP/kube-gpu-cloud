@@ -24,6 +24,11 @@ def arguments(tmp_path, manifest):
         cluster_uid="6ed4093c-ef08-4bab-947c-d60283ac91d1",
         route_namespace="gpu-platform-pilot-trial-v0201",
         route_namespace_uid="486d981e-c04b-4fc2-b7f7-6dfc127aa2c0",
+        kubernetes_service_uid="6ca9fa67-24d5-4e36-b470-fa3dccf935c5",
+        kubernetes_service_ip="10.43.0.1",
+        kubernetes_endpoint_slice_uid="fb6c9bbc-d265-4695-a0c2-4aa321a28b47",
+        kubernetes_endpoint_ip="10.1.92.12",
+        kubernetes_endpoint_port=6443,
         product_image="gpu-platform-pilot-runtime:local-v0235",
         postgres_image="postgres:16-alpine",
         kubernetes_version="v1.35.5+rke2r2",
@@ -175,7 +180,15 @@ def test_route_identity_uses_rotating_projected_token_without_static_secret(tmp_
         )
         assert projection == {
             "defaultMode": 0o440,
-            "sources": [{"serviceAccountToken": {"path": "token", "expirationSeconds": 3600}}],
+            "sources": [
+                {"serviceAccountToken": {"path": "token", "expirationSeconds": 3600}},
+                {
+                    "configMap": {
+                        "name": "kube-root-ca.crt",
+                        "items": [{"key": "ca.crt", "path": "ca.crt"}],
+                    }
+                },
+            ],
         }
         assert pod["initContainers"][-1]["name"] == "materialize-route-token"
         assert pod["containers"][-1]["name"] == "refresh-route-token"
@@ -183,10 +196,15 @@ def test_route_identity_uses_rotating_projected_token_without_static_secret(tmp_
             "mv /runtime/.route.token.next /runtime/route.token"
             in pod["containers"][-1]["command"][-1]
         )
+        assert (
+            "mv /runtime/.cluster-ca.pem.next /runtime/cluster-ca.pem"
+            in pod["containers"][-1]["command"][-1]
+        )
     worker = deployments["gpu-platform-worker"]["spec"]["template"]["spec"]
     assert worker["serviceAccountName"] == "gpu-platform-runtime"
     assert not any(volume["name"] == "projected-route-token" for volume in worker["volumes"])
     assert result["route_rbac_installed"] is False
+    assert result["route_ca_source"] == ("projected-kube-root-ca-with-hash-pin-and-atomic-refresh")
 
 
 def test_runtime_network_policy_keeps_existing_database_identity_selector(tmp_path, manifest):
@@ -208,6 +226,44 @@ def test_runtime_network_policy_keeps_existing_database_identity_selector(tmp_pa
     )
     assert allow["spec"]["podSelector"]["matchLabels"] == labels
     assert egress["spec"]["egress"][0]["to"][0]["podSelector"]["matchLabels"] == labels
+
+
+def test_route_api_egress_is_pinned_to_service_and_current_endpoint(tmp_path, manifest):
+    result = render(arguments(tmp_path, manifest))
+    runtime = load(tmp_path / "bundle" / "50-runtime.json")["items"]
+    policy = next(
+        item
+        for item in runtime
+        if item["kind"] == "NetworkPolicy"
+        and item["metadata"]["name"] == "allow-route-kubernetes-api"
+    )
+    assert policy["spec"]["podSelector"] == {
+        "matchExpressions": [
+            {
+                "key": "app.kubernetes.io/component",
+                "operator": "In",
+                "values": ["api", "serving-scope-worker", "user-serving-worker"],
+            }
+        ]
+    }
+    assert policy["spec"]["egress"] == [
+        {
+            "to": [{"ipBlock": {"cidr": "10.43.0.1/32"}}],
+            "ports": [{"protocol": "TCP", "port": 443}],
+        },
+        {
+            "to": [{"ipBlock": {"cidr": "10.1.92.12/32"}}],
+            "ports": [{"protocol": "TCP", "port": 6443}],
+        },
+    ]
+    assert result["kubernetes_api_network_pin"] == {
+        "service_uid": "6ca9fa67-24d5-4e36-b470-fa3dccf935c5",
+        "service_ip": "10.43.0.1",
+        "service_port": 443,
+        "endpoint_slice_uid": "fb6c9bbc-d265-4695-a0c2-4aa321a28b47",
+        "endpoint_ip": "10.1.92.12",
+        "endpoint_port": 6443,
+    }
 
 
 def test_rejects_reuse_and_bad_route_identity(tmp_path, manifest):

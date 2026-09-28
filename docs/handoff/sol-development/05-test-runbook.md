@@ -3,6 +3,17 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.237 route gate는 Rancher kubeconfig의 impersonation `can-i`를 SA 권한 증거로 사용하지 않는다. 제품 Pod에 투영된
+token과 namespace `kube-root-ca.crt`로 SelfSubjectAccessReview를 호출한다. API egress는 current Kubernetes Service와
+EndpointSlice UID/IP/port를 다시 확인한 exact CIDR만 허용한다. 기존 Secret은 DB/OIDC/API/release 값을 보존하고 route
+CA/catalog/provisioner 세 값만 UID/resourceVersion CAS로 교체한다.
+
+권한 수명 시험은 새 restricted probe namespace에서 전체 manifest server dry-run/create→16 positive/13 negative→
+binding5개 UID-precondition DELETE→29/29 denied→binding-only manifest dry-run/create→16/13 복원 순서다. `kubectl delete`
+버전에 UID precondition flag가 없으면 일반 delete로 낮추지 말고 Kubernetes `DeleteOptions.preconditions.uid`를 사용한다.
+LWS·Pod·StatefulSet0을 확인한 뒤 모든 RBAC과 namespace를 current UID로 정리하고 최종29/29 denied와 label 객체0을
+확인한다. 이 probe 성공은 실제 제품 execution scope 권한, LWS 실행, 정산 또는 GPU 수용이 아니다.
+
 ## 1. 시험 수준을 구분한다
 
 | 수준 | 무엇을 검사하나 | 무엇을 증명하지 않나 |
@@ -47,10 +58,15 @@ runtime 순으로 server dry-run 후 실행한다. renderer receipt는 apply 증
 .venv/bin/python scripts/release_pilot_kubernetes_bundle.py \
   --output-directory /tmp/NEW_PRIVATE_DIRECTORY \
   --release-manifest /absolute/release-manifest.json \
-  --kubernetes-ca-file /absolute/current-cluster-ca.pem \
+  --kubernetes-ca-file /absolute/current-namespace-kube-root-ca.pem \
   --namespace DEDICATED_NAMESPACE --cluster-uid CURRENT_CLUSTER_UID \
   --route-namespace REVIEWED_ROUTE_NAMESPACE \
   --route-namespace-uid REVIEWED_ROUTE_NAMESPACE_UID \
+  --kubernetes-service-uid CURRENT_KUBERNETES_SERVICE_UID \
+  --kubernetes-service-ip CURRENT_KUBERNETES_SERVICE_IP \
+  --kubernetes-endpoint-slice-uid CURRENT_ENDPOINT_SLICE_UID \
+  --kubernetes-endpoint-ip CURRENT_READY_ENDPOINT_IP \
+  --kubernetes-endpoint-port CURRENT_ENDPOINT_PORT \
   --product-image REVIEWED_LOCAL_PRODUCT_REF --postgres-image REVIEWED_LOCAL_POSTGRES_REF \
   --kubernetes-version CURRENT_VERSION --volcano-version CURRENT_VERSION \
   --lws-version CURRENT_VERSION

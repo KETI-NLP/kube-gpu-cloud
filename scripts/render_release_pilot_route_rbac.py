@@ -1,0 +1,356 @@
+"""Render one exact user-LWS route RBAC scope for the pilot ServiceAccount."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import stat
+from collections import defaultdict
+from pathlib import Path
+from uuid import UUID
+
+SAFE = set("abcdefghijklmnopqrstuvwxyz0123456789-.")
+
+
+def check(value: bool, reason: str) -> None:
+    if not value:
+        raise ValueError(reason)
+
+
+def name(value: str) -> str:
+    check(
+        isinstance(value, str)
+        and 0 < len(value) <= 63
+        and value[0].isalnum()
+        and value[-1].isalnum()
+        and set(value) <= SAFE,
+        "safe Kubernetes name required",
+    )
+    return value
+
+
+def private_directory(path: Path) -> Path:
+    check(path.is_absolute() and path.is_relative_to(Path("/tmp")), "private /tmp output required")
+    path.mkdir(mode=0o700, parents=False, exist_ok=False)
+    info = path.stat()
+    check(
+        stat.S_ISDIR(info.st_mode)
+        and info.st_uid == os.geteuid()
+        and stat.S_IMODE(info.st_mode) == 0o700,
+        "owner-private output required",
+    )
+    return path
+
+
+def write_new(path: Path, value: bytes) -> None:
+    descriptor = os.open(
+        path,
+        os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+        0o600,
+    )
+    try:
+        offset = 0
+        while offset < len(value):
+            written = os.write(descriptor, value[offset:])
+            check(written > 0, "route RBAC write failed")
+            offset += written
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def pinned(values: list[str], *, pair=False) -> list[dict[str, str]]:
+    result = []
+    for raw in values:
+        identity, uid = raw.rsplit("=", 1)
+        UUID(uid)
+        if pair:
+            namespace, resource = identity.split("/", 1)
+            result.append({"namespace": name(namespace), "name": name(resource), "uid": uid})
+        else:
+            result.append({"name": name(identity), "uid": uid})
+    check(
+        len({json.dumps(item, sort_keys=True) for item in result}) == len(result), "duplicate pin"
+    )
+    return result
+
+
+def render(args) -> dict:
+    cluster_uid = str(UUID(args.cluster_uid))
+    product_namespace_uid = str(UUID(args.product_namespace_uid))
+    route_service_account_uid = str(UUID(args.route_service_account_uid))
+    execution_namespace_uid = str(UUID(args.execution_namespace_uid))
+    product_namespace = name(args.product_namespace)
+    execution_namespace = name(args.execution_namespace)
+    route_service_account = name(args.route_service_account)
+    queue = name(args.queue)
+    dns = pinned([args.dns_service], pair=True)[0]
+    nodes = pinned(args.node)
+    controllers = pinned(args.controller, pair=True)
+    webhooks = pinned(args.webhook)
+    check(
+        bool(nodes) and bool(controllers) and len(webhooks) == 2,
+        "complete dependency pins required",
+    )
+    suffix = hashlib.sha256(
+        f"{cluster_uid}\0{execution_namespace}\0{execution_namespace_uid}".encode()
+    ).hexdigest()[:12]
+    role_name = "gpu-platform-user-lws-route"
+    identity_name = "gpu-platform-user-lws-read-" + suffix
+    labels = {
+        "app.kubernetes.io/name": "gpu-platform",
+        "app.kubernetes.io/component": "route-rbac",
+        "gpu-platform.example/execution-namespace-uid": execution_namespace_uid,
+    }
+    subject = {
+        "kind": "ServiceAccount",
+        "name": route_service_account,
+        "namespace": product_namespace,
+    }
+    role = {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "Role",
+        "metadata": {"name": role_name, "namespace": execution_namespace, "labels": labels},
+        "rules": [
+            {
+                "apiGroups": ["leaderworkerset.x-k8s.io"],
+                "resources": ["leaderworkersets"],
+                "verbs": ["get", "create", "delete"],
+            },
+            {"apiGroups": [""], "resources": ["pods"], "verbs": ["get", "list"]},
+            {
+                "apiGroups": ["apps"],
+                "resources": ["statefulsets"],
+                "verbs": ["get", "list"],
+            },
+            {
+                "apiGroups": ["networking.k8s.io"],
+                "resources": ["networkpolicies"],
+                "verbs": ["list"],
+            },
+            {
+                "apiGroups": [""],
+                "resources": ["serviceaccounts"],
+                "resourceNames": ["workload"],
+                "verbs": ["get"],
+            },
+        ],
+    }
+    binding = {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "RoleBinding",
+        "metadata": {"name": role_name, "namespace": execution_namespace, "labels": labels},
+        "subjects": [subject],
+        "roleRef": {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "kind": "Role",
+            "name": role_name,
+        },
+    }
+    dns_role = {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "Role",
+        "metadata": {
+            "name": "gpu-platform-route-dns-read",
+            "namespace": dns["namespace"],
+            "labels": labels,
+        },
+        "rules": [
+            {
+                "apiGroups": [""],
+                "resources": ["services"],
+                "resourceNames": [dns["name"]],
+                "verbs": ["get"],
+            }
+        ],
+    }
+    dns_binding = {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "RoleBinding",
+        "metadata": {
+            "name": "gpu-platform-route-dns-read",
+            "namespace": dns["namespace"],
+            "labels": labels,
+        },
+        "subjects": [subject],
+        "roleRef": {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "kind": "Role",
+            "name": "gpu-platform-route-dns-read",
+        },
+    }
+    controllers_by_namespace: dict[str, list[str]] = defaultdict(list)
+    for controller in controllers:
+        controllers_by_namespace[controller["namespace"]].append(controller["name"])
+    controller_objects = []
+    for controller_namespace, controller_names in sorted(controllers_by_namespace.items()):
+        controller_role_name = "gpu-platform-route-controller-read"
+        controller_objects.extend(
+            [
+                {
+                    "apiVersion": "rbac.authorization.k8s.io/v1",
+                    "kind": "Role",
+                    "metadata": {
+                        "name": controller_role_name,
+                        "namespace": controller_namespace,
+                        "labels": labels,
+                    },
+                    "rules": [
+                        {
+                            "apiGroups": ["apps"],
+                            "resources": ["deployments"],
+                            "resourceNames": sorted(controller_names),
+                            "verbs": ["get"],
+                        }
+                    ],
+                },
+                {
+                    "apiVersion": "rbac.authorization.k8s.io/v1",
+                    "kind": "RoleBinding",
+                    "metadata": {
+                        "name": controller_role_name,
+                        "namespace": controller_namespace,
+                        "labels": labels,
+                    },
+                    "subjects": [subject],
+                    "roleRef": {
+                        "apiGroup": "rbac.authorization.k8s.io",
+                        "kind": "Role",
+                        "name": controller_role_name,
+                    },
+                },
+            ]
+        )
+    cluster_role = {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRole",
+        "metadata": {"name": identity_name, "labels": labels},
+        "rules": [
+            {
+                "apiGroups": [""],
+                "resources": ["namespaces"],
+                "resourceNames": sorted(
+                    {execution_namespace, "kube-system", *[x["namespace"] for x in controllers]}
+                ),
+                "verbs": ["get"],
+            },
+            {
+                "apiGroups": [""],
+                "resources": ["nodes"],
+                "resourceNames": sorted(x["name"] for x in nodes),
+                "verbs": ["get"],
+            },
+            {
+                "apiGroups": ["scheduling.volcano.sh"],
+                "resources": ["queues"],
+                "resourceNames": [queue],
+                "verbs": ["get"],
+            },
+            {
+                "apiGroups": ["admissionregistration.k8s.io"],
+                "resources": [
+                    "mutatingwebhookconfigurations",
+                    "validatingwebhookconfigurations",
+                ],
+                "resourceNames": sorted(x["name"] for x in webhooks),
+                "verbs": ["get"],
+            },
+        ],
+    }
+    cluster_binding = {
+        "apiVersion": "rbac.authorization.k8s.io/v1",
+        "kind": "ClusterRoleBinding",
+        "metadata": {"name": identity_name, "labels": labels},
+        "subjects": [subject],
+        "roleRef": {
+            "apiGroup": "rbac.authorization.k8s.io",
+            "kind": "ClusterRole",
+            "name": identity_name,
+        },
+    }
+    items: list[dict] = [
+        role,
+        binding,
+        dns_role,
+        dns_binding,
+        *controller_objects,
+        cluster_role,
+        cluster_binding,
+    ]
+    document = {
+        "apiVersion": "v1",
+        "kind": "List",
+        "items": items,
+    }
+    raw = json.dumps(document, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    binding_document = {
+        "apiVersion": "v1",
+        "kind": "List",
+        "items": [item for item in items if item["kind"].endswith("RoleBinding")],
+    }
+    binding_raw = (
+        json.dumps(binding_document, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    )
+    output = private_directory(Path(args.output_directory))
+    write_new(output / "route-rbac.json", raw)
+    write_new(output / "route-bindings.json", binding_raw)
+    receipt = {
+        "contract": "gpu-platform-release-pilot-route-rbac/v1",
+        "cluster_uid": cluster_uid,
+        "product_namespace": product_namespace,
+        "product_namespace_uid": product_namespace_uid,
+        "route_service_account": route_service_account,
+        "route_service_account_uid": route_service_account_uid,
+        "execution_namespace": execution_namespace,
+        "execution_namespace_uid": execution_namespace_uid,
+        "queue": queue,
+        "nodes": nodes,
+        "dns_service": dns,
+        "controllers": controllers,
+        "webhooks": webhooks,
+        "objects": [
+            {
+                "kind": item["kind"],
+                "namespace": item["metadata"].get("namespace"),
+                "name": item["metadata"]["name"],
+            }
+            for item in items
+        ],
+        "manifest_sha256": hashlib.sha256(raw).hexdigest(),
+        "binding_manifest_sha256": hashlib.sha256(binding_raw).hexdigest(),
+        "secret_read": False,
+        "pod_exec": False,
+        "pod_create_delete": False,
+        "namespace_or_rbac_write": False,
+        "lws_create_delete_scope": execution_namespace,
+        "actual_apply_performed": False,
+    }
+    receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    write_new(output / "receipt.json", receipt_raw)
+    return {**receipt, "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest()}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-directory", required=True)
+    parser.add_argument("--cluster-uid", required=True)
+    parser.add_argument("--product-namespace", required=True)
+    parser.add_argument("--product-namespace-uid", required=True)
+    parser.add_argument("--route-service-account", default="gpu-platform-route")
+    parser.add_argument("--route-service-account-uid", required=True)
+    parser.add_argument("--execution-namespace", required=True)
+    parser.add_argument("--execution-namespace-uid", required=True)
+    parser.add_argument("--queue", required=True)
+    parser.add_argument("--node", action="append", required=True, metavar="NAME=UID")
+    parser.add_argument("--dns-service", required=True, metavar="NAMESPACE/NAME=UID")
+    parser.add_argument(
+        "--controller", action="append", required=True, metavar="NAMESPACE/NAME=UID"
+    )
+    parser.add_argument("--webhook", action="append", required=True, metavar="NAME=UID")
+    print(json.dumps(render(parser.parse_args()), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,11 @@
-# 전체 개발·테스트 진행 현황 — v0.236
+# 전체 개발·테스트 진행 현황 — v0.237
+
+v0.237: **[route API 전송과 최소권한 수명주기](release-pilot-route-authority-v0237.md)를 구현·실측했다.** current
+Kubernetes Service/EndpointSlice egress와 namespace CA projection·CAS updater를 추가하고, 실제 projected SA token으로
+29개 SSAR를 부여16/거부13→회수29거부→복원16/13→최종 정리29거부까지 검증했다. 임시 LWS/Pod/StatefulSet과
+DB/회계 write는0이며 API/serving worker3개는 Ready/restart0이다. 집중12/12, 전체 **5,175/5,175** 통과이며 결과는
+[현재 상태](status.md)와 [증거](../evidence/release-pilot-route-authority-v0237-2026-09-28.json)를 따른다. 실제 제품 scope의
+route 권한·CPU user LWS·진행/ETA·중지/정산, GPU와 P3는 다음 필수 범위다.
 
 v0.236: **[pinned OIDC와 실제 API/CLI 사용자 여정](release-pilot-oidc-cli-v0236.md)을 구현·실측했다.** 시험 issuer의
 public-only JWKS, pinned CA verifier, signing key/token cluster 미반입, static route token 제거와 projected token rotation,

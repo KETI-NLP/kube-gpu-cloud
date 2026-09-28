@@ -1,0 +1,187 @@
+{
+  "accounting_or_credit_writes": false,
+  "actual_cluster": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "namespace": "gpu-platform-pilot-release-v0235",
+    "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "route_service_account": "gpu-platform-route",
+    "route_service_account_uid": "76fcb6a9-43b2-49e8-a4e4-1d9e0d143d28"
+  },
+  "actual_failures_preserved": [
+    {
+      "accounting_writes": false,
+      "lws_creates": 0,
+      "reason": "default-deny NetworkPolicy had no Kubernetes API egress",
+      "stage": "projected-token SelfSubjectAccessReview before API egress"
+    },
+    {
+      "accounting_writes": false,
+      "lws_creates": 0,
+      "reason": "Rancher kubeconfig CA could not validate the in-cluster Kubernetes Service certificate",
+      "stage": "SelfSubjectAccessReview after API egress"
+    },
+    {
+      "mutation_performed": false,
+      "reason": "current kubectl does not implement the delete --preconditions flag",
+      "stage": "first binding revocation command"
+    },
+    {
+      "mutation_performed": false,
+      "reason": "API Pod container is named product, not api",
+      "stage": "first in-Pod SSAR exec"
+    }
+  ],
+  "actual_route_transport": {
+    "cluster_ca_mode": "0644",
+    "cluster_ca_sha256": "9ec55674a2fd95cd13d891b6d19679e6f9dcc80c136076fbc8ab192297b44a86",
+    "database_and_other_secret_inputs_preserved": true,
+    "final_pod_uids": {
+      "api": "e8ed0c22-89aa-48aa-983a-6705529e30c4",
+      "serving_scope_worker": "8012ff52-89e7-45f6-ba56-2a21ab3a6a09",
+      "user_serving_worker": "ce377f3d-bcc7-4388-9287-5466147dcdc1"
+    },
+    "final_ready": true,
+    "final_restart_count_zero": true,
+    "kubernetes_endpoint": {
+      "address": "10.1.92.12",
+      "endpoint_slice_uid": "fb6c9bbc-d265-4695-a0c2-4aa321a28b47",
+      "port": 6443,
+      "service_ip": "10.43.0.1",
+      "service_uid": "6ca9fa67-24d5-4e36-b470-fa3dccf935c5"
+    },
+    "network_policy_uid": "47f5619d-b562-4d38-bcdf-3a946649a49a",
+    "projected_ca_config_map_uid": "c75cf1a0-7778-470f-ad9c-55e0af301b75",
+    "route_token_mode": "0600",
+    "secret_resource_version_after": "30752894",
+    "secret_uid_preserved": "5b788f85-9615-44f6-acbe-d2b1b17bf458"
+  },
+  "actual_ssar_lifecycle": {
+    "after_first_grant": {
+      "expected_allowed": 16,
+      "expected_denied": 13,
+      "mismatches": 0
+    },
+    "after_restore": {
+      "expected_allowed": 16,
+      "expected_denied": 13,
+      "mismatches": 0
+    },
+    "before_grant": {
+      "allowed": 0,
+      "denied": 29
+    },
+    "binding_manifest_sha256": "fd70eab2740f1764051ad4ad754d44b76c05b4db148549c1f2b1c74419598bcc",
+    "dangerous_denials": [
+      "secret list/get",
+      "pod create/delete/exec",
+      "namespace create",
+      "role create and rolebinding update",
+      "node list",
+      "queue create/delete",
+      "LWS create outside the probe namespace"
+    ],
+    "final_after_cleanup": {
+      "allowed": 0,
+      "denied": 29
+    },
+    "first_binding_uids": {
+      "cluster": "fd03bb58-62b4-48b9-8163-2c21c40e7530",
+      "dns": "c3f5635d-6d69-413b-a5a7-7f0a0b795f7a",
+      "lws_controller": "c4fa1e06-b16d-4c8f-8f79-dfdcea069d8a",
+      "probe": "fb37b037-1625-41c9-83ca-4b49f55e7e31",
+      "volcano_controller": "9e228a90-a5ba-4dc9-a83b-f2a63770efbc"
+    },
+    "manifest_sha256": "1cc769a8c485dd7e8452ddbc4c136bce11bd7669554ef9a7168573b0f74e245e",
+    "probe_namespace_uid": "792150a0-1253-4bc7-8c5e-461bea5e52cf",
+    "restored_binding_uids": {
+      "cluster": "c06f381d-caab-4211-b6e4-7cf2254da296",
+      "dns": "237636de-0542-4c47-9791-b2f81f5413f6",
+      "lws_controller": "af825f8d-1291-4b02-9f04-11c2a7584a36",
+      "probe": "5c98d17f-0681-44ec-b418-69325401084a",
+      "volcano_controller": "faa8b749-5823-4def-90d0-fceb5786620f"
+    },
+    "revoked_with_uid_preconditions": true,
+    "role_uids": {
+      "cluster": "f78fc16a-f9ab-4817-86b5-fbbd6ba6b07a",
+      "dns": "4bad9521-b5b1-4c60-98a8-ff3af0e14ad4",
+      "lws_controller": "422723d9-80c6-4302-818b-1453bfc56b1a",
+      "probe": "2fda68e5-96fd-4e09-b8d4-fd6b9183fb3a",
+      "volcano_controller": "087bb32c-46ad-4903-9a95-3a27d3b7e70a"
+    },
+    "roles_created": 5,
+    "bindings_created": 5,
+    "temporary_lws_pods_statefulsets_created": 0,
+    "temporary_namespace_and_rbac_absent": true
+  },
+  "contract": "gpu-platform-release-pilot-route-authority-evidence/v1",
+  "full_suite_after_change": {
+    "collected": 5175,
+    "errors": 0,
+    "executed": true,
+    "failed": 0,
+    "passed": 5175,
+    "preserved_database_contacts": 0,
+    "shards": [
+      {
+        "file_count": 101,
+        "passed": 1956,
+        "warnings": 2
+      },
+      {
+        "file_count": 65,
+        "passed": 1005,
+        "warnings": 2
+      },
+      {
+        "file_count": 44,
+        "passed": 1051,
+        "warnings": 2
+      },
+      {
+        "file_count": 55,
+        "passed": 1163,
+        "warnings": 2
+      }
+    ],
+    "skipped": 0,
+    "temporary_postgresql_directories_remaining": 0,
+    "temporary_postgresql_only": true,
+    "temporary_postgresql_processes_remaining": 0,
+    "unique_test_files": 265
+  },
+  "local_verification": {
+    "compileall": "passed",
+    "design_check": {
+      "handoff_hashes": 11,
+      "local_links": 2963,
+      "requirement_rows": 268,
+      "status": "passed"
+    },
+    "focused_route_renderer_transport_bundle": {
+      "passed": 12,
+      "warnings": 2
+    },
+    "mypy_deployment_scripts": 3,
+    "mypy_product_sources": 435,
+    "ruff_check": "passed",
+    "ruff_format_files": 801,
+    "ruff_format_status": "passed"
+  },
+  "local_private_workspace_removed": true,
+  "managed_database_or_backup_accepted": false,
+  "non_counted_restricted_sandbox_run": {
+    "completed_shard": {
+      "errors": 566,
+      "failed": 11,
+      "passed": 474,
+      "reason": "PostgreSQL and loopback TLS socket creation was denied by the restricted sandbox"
+    },
+    "other_shards_interrupted": 3,
+    "preserved_database_contacts": 0,
+    "temporary_fixture_processes_and_directories_after_interrupt": 0
+  },
+  "physical_gpu_return_or_fence_authority": false,
+  "route_rbac_installed_final": false,
+  "schema_version": 61,
+  "user_lws_actual": false
+}

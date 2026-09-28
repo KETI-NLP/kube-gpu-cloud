@@ -243,11 +243,18 @@ def _volume_materializer(image: str, input_secret: str):
 
 def _route_token_materializer(image: str, *, sidecar: bool) -> dict:
     script = (
-        "while true; do cp /projected/token /runtime/.route.token.next; "
+        "while true; do cp /projected/ca.crt /runtime/.cluster-ca.pem.next; "
+        "chmod 0644 /runtime/.cluster-ca.pem.next; "
+        "mv /runtime/.cluster-ca.pem.next /runtime/cluster-ca.pem; "
+        "cp /projected/token /runtime/.route.token.next; "
         "chmod 0600 /runtime/.route.token.next; "
         "mv /runtime/.route.token.next /runtime/route.token; sleep 30; done"
         if sidecar
-        else "cp /projected/token /runtime/route.token; chmod 0600 /runtime/route.token"
+        else (
+            "cp /projected/ca.crt /runtime/cluster-ca.pem; "
+            "chmod 0644 /runtime/cluster-ca.pem; "
+            "cp /projected/token /runtime/route.token; chmod 0600 /runtime/route.token"
+        )
     )
     value = {
         "name": "refresh-route-token" if sidecar else "materialize-route-token",
@@ -342,7 +349,13 @@ def _product_pod_spec(
                                 "path": "token",
                                 "expirationSeconds": 3600,
                             }
-                        }
+                        },
+                        {
+                            "configMap": {
+                                "name": "kube-root-ca.crt",
+                                "items": [{"key": "ca.crt", "path": "ca.crt"}],
+                            }
+                        },
                     ],
                 },
             }
@@ -552,6 +565,16 @@ def render(args) -> dict:
     )
     UUID(args.cluster_uid)
     UUID(args.route_namespace_uid)
+    UUID(args.kubernetes_service_uid)
+    UUID(args.kubernetes_endpoint_slice_uid)
+    kubernetes_service_ip = ip_address(args.kubernetes_service_ip)
+    kubernetes_endpoint_ip = ip_address(args.kubernetes_endpoint_ip)
+    _check(
+        kubernetes_service_ip.version == 4
+        and kubernetes_endpoint_ip.version == 4
+        and 1 <= args.kubernetes_endpoint_port <= 65535,
+        "bounded IPv4 Kubernetes API endpoints required",
+    )
     release_raw = Path(args.release_manifest).read_bytes()
     release = json.loads(release_raw)
     _check(release.get("contract") == "gpu-platform-wheel-set/v1", "release manifest required")
@@ -561,7 +584,7 @@ def render(args) -> dict:
     try:
         x509.load_pem_x509_certificate(cluster_ca)
     except ValueError:
-        raise ValueError("valid Kubernetes CA required") from None
+        raise ValueError("valid in-cluster Kubernetes route CA required") from None
     output = _private_output_directory(Path(args.output_directory))
 
     passwords = {role: secrets.token_hex(24) for role in PROCESS_ROLES}
@@ -1137,6 +1160,42 @@ EOSQL
             _object(
                 "networking.k8s.io/v1",
                 "NetworkPolicy",
+                _metadata("allow-route-kubernetes-api", namespace, "network"),
+                spec={
+                    "podSelector": {
+                        "matchExpressions": [
+                            {
+                                "key": "app.kubernetes.io/component",
+                                "operator": "In",
+                                "values": [
+                                    "api",
+                                    "serving-scope-worker",
+                                    "user-serving-worker",
+                                ],
+                            }
+                        ]
+                    },
+                    "policyTypes": ["Egress"],
+                    "egress": [
+                        {
+                            "to": [{"ipBlock": {"cidr": f"{kubernetes_service_ip}/32"}}],
+                            "ports": [{"protocol": "TCP", "port": 443}],
+                        },
+                        {
+                            "to": [{"ipBlock": {"cidr": f"{kubernetes_endpoint_ip}/32"}}],
+                            "ports": [
+                                {
+                                    "protocol": "TCP",
+                                    "port": args.kubernetes_endpoint_port,
+                                }
+                            ],
+                        },
+                    ],
+                },
+            ),
+            _object(
+                "networking.k8s.io/v1",
+                "NetworkPolicy",
                 _metadata("allow-identity-ingress", namespace, "network"),
                 spec={
                     "podSelector": {"matchLabels": {"app.kubernetes.io/component": "identity"}},
@@ -1214,7 +1273,16 @@ EOSQL
         "actual_apply_performed": False,
         "accounting_or_credit_authority": False,
         "route_token_source": "projected-service-account-token-with-atomic-refresh",
+        "route_ca_source": "projected-kube-root-ca-with-hash-pin-and-atomic-refresh",
         "route_rbac_installed": False,
+        "kubernetes_api_network_pin": {
+            "service_uid": args.kubernetes_service_uid,
+            "service_ip": str(kubernetes_service_ip),
+            "service_port": 443,
+            "endpoint_slice_uid": args.kubernetes_endpoint_slice_uid,
+            "endpoint_ip": str(kubernetes_endpoint_ip),
+            "endpoint_port": args.kubernetes_endpoint_port,
+        },
     }
     receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     _write_new(output / "oidc-signing.key", signing_key_raw, 0o600)
@@ -1240,6 +1308,11 @@ def main():
     parser.add_argument("--cluster-uid", required=True)
     parser.add_argument("--route-namespace", required=True)
     parser.add_argument("--route-namespace-uid", required=True)
+    parser.add_argument("--kubernetes-service-uid", required=True)
+    parser.add_argument("--kubernetes-service-ip", required=True)
+    parser.add_argument("--kubernetes-endpoint-slice-uid", required=True)
+    parser.add_argument("--kubernetes-endpoint-ip", required=True)
+    parser.add_argument("--kubernetes-endpoint-port", type=int, required=True)
     parser.add_argument("--product-image", required=True)
     parser.add_argument("--postgres-image", required=True)
     parser.add_argument("--kubernetes-version", required=True)

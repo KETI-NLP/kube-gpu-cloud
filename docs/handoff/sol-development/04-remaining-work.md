@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.237: [route API 전송과 최소권한 수명주기](../../design/release-pilot-route-authority-v0237.md)는
+current Service/EndpointSlice 고정 egress, namespace CA projection과 UID/RV CAS updater를 구현했다. 실제 projected token
+29개 SSAR는 부여 전 전체 거부, probe 최소권한 부여 뒤 정확한16허용/위험13거부, binding UID 조건부 회수 뒤 전체 거부,
+새 UID 복원 뒤16/13, 최종 조건부 정리 뒤 전체 거부였다. 실행 객체·DB/회계 write는0이고 임시 namespace/RBAC은 부재한다.
+이는 실제 제품 scope 권한이나 user LWS 수용이 아니다. 다음 P2 티켓은 실제 scope/Queue/workload SA를 준비해 exact RBAC을
+설치하고 제품 API/CLI CPU LWS 생성→진척/ETA→중지→기존 중앙 usage/release·원장·Credit 정산을 재시작/응답유실과 함께
+검증하는 것이다. 이후 지원 GPU P1-V2, 제한 kubeconfig와 P3 수용을 진행한다.
+
 2026-09-28 v0.236: [pinned OIDC와 실제 API/CLI 사용자 여정](../../design/release-pilot-oidc-cli-v0236.md)은
 public-only JWKS 시험 issuer, CA hash 재검사, signing key/token cluster 미반입, static route token 제거와 projected token
 rotation, 기존 Secret UID/RV CAS update를 구현했다. v0.236 image actual import/ref/content/GPU0 smoke와 operator·user

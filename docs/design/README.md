@@ -2,6 +2,11 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.237: **[route API 전송과 최소권한 수명주기](release-pilot-route-authority-v0237.md)를 구현·실측했다.**
+in-cluster CA projection과 Kubernetes API egress를 보정하고 실제 projected token의29항목 SSAR를 부여→UID 조건부 회수→
+새 UID 복원→조건부 정리했다. exact16개만 허용되고 위험13개는 계속 거부됐으며 임시 실행 객체와 최종 authority는0이다.
+다음은 실제 제품 scope 권한 설치와 API/CLI CPU LWS·진행/ETA·중지·기존 중앙 정산 여정이다.
+
 v0.236: **[pinned OIDC와 실제 API/CLI 사용자 여정](release-pilot-oidc-cli-v0236.md)을 수용했다.** public-only JWKS와
 pinned CA, projected route identity, 기존 Secret CAS update를 구현하고 v0.236 image import/CPU smoke, operator·user 인증,
 project/Credit 조회와 invalid-token 거절을 actual 검증했다. route RBAC과 실제 user LWS는 다음 티켓이다.

@@ -1,3 +1,32 @@
+# v0.237 현재 상태 — route API 전송과 최소권한 수명 검증
+
+2026-09-28 KST. 구현 전 기준 commit `386b073`, DB schema061.
+[설계](release-pilot-route-authority-v0237.md)와
+[증거 JSON](../evidence/release-pilot-route-authority-v0237-2026-09-28.json)을 추가했다.
+
+default-deny 제품 namespace에 current Kubernetes Service/EndpointSlice IP만 허용하는 route egress를 추가하고,
+Rancher CA가 아닌 namespace `kube-root-ca.crt`와 projected token을 제품 memory volume에 원자 교체하도록 고쳤다. 기존
+Secret은 namespace/SA/ConfigMap/Service/EndpointSlice/Secret UID와 RV를 다시 확인해 세 route 값만 CAS 갱신했고 DB CA·
+DSN·OIDC/API/release 입력은 보존했다. API와 serving worker2개는 최종 Ready/restart0, CA hash 일치, CA0644/token0600이다.
+
+실제 route token은 부여 전29/29 거부였다. restricted probe namespace의 최소권한 Role/Binding10개를 dry-run/create하자
+정확한 LWS/의존성 읽기16개만 허용되고 Secret·Pod 쓰기/exec·Namespace/RBAC·Node list·Queue 쓰기·다른 namespace LWS
+13개는 거부됐다. binding5개를 UID precondition으로 회수하면 다시29/29 거부, 새 UID로 복원하면16/13 경계가 복원됐다.
+실행 객체는0이었고 마지막에 RBAC10개와 namespace를 UID 조건부 정리해 최종 route 권한은29/29 거부다.
+
+최초 API egress timeout과 잘못된 Rancher CA의 TLS 실패는 LWS/DB/회계 write0으로 보존했다. Rancher owner impersonation
+`can-i`는 증거로 쓰지 않았고 실제 Pod projected token SelfSubjectAccessReview만 사용했다. 이번 수용은 route transport와
+권한 수명주기이며 실제 user LWS·진행/ETA·중지/정산은 아니다. 다음 티켓은 실제 scope/Queue/SA를 준비하고 exact RBAC을
+설치한 뒤 제품 API/CLI CPU LWS 전체 여정을 기존 중앙 usage/release·원장·Credit 경로로 실행하는 것이다.
+
+renderer/updater/bundle 집중12/12, 전체265파일·**5,175/5,175**가 네 비중복 shard에서 통과했다. 실패·오류·건너뜀0,
+각 경고2이며 종료 뒤 임시 PostgreSQL process/directory0이다. Ruff/format801·제품 mypy435+script3·compileall·design
+11hash/268요구/2,963링크도 통과했다. GPU/allocation/fence, managed backup/RPO/RTO와 P3는 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.236 현재 상태 — pinned OIDC와 실제 API/CLI 사용자 여정
 
 2026-09-28 KST. 구현 기준 commit `fc328ce` 이후 DB selector 보정, DB schema061.
