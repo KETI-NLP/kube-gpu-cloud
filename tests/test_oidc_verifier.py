@@ -1,6 +1,10 @@
 import hashlib
 import json
+import ssl
+import subprocess
+import threading
 import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import httpx
 import jwt
@@ -176,3 +180,88 @@ def test_bad_jwks(signing_keys, mode):
 def test_insecure_config(url):
     with pytest.raises(ValueError):
         OidcConfig(url, AUDIENCE, ISSUER + "/keys")
+
+
+def test_private_ca_is_pinned_and_rechecked_for_actual_jwks_tls(signing_keys, tmp_path):
+    ca = tmp_path / "oidc-ca.pem"
+    key = tmp_path / "oidc.key"
+    subprocess.run(
+        [
+            "openssl",
+            "req",
+            "-x509",
+            "-newkey",
+            "rsa:2048",
+            "-nodes",
+            "-days",
+            "1",
+            "-subj",
+            "/CN=127.0.0.1",
+            "-addext",
+            "subjectAltName=IP:127.0.0.1",
+            "-keyout",
+            str(key),
+            "-out",
+            str(ca),
+        ],
+        capture_output=True,
+        check=True,
+        timeout=15,
+    )
+    ca.chmod(0o644)
+    key.chmod(0o600)
+    calls = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            calls.append(self.path)
+            raw = json.dumps({"keys": [jwk(signing_keys[0])]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(ca, key)
+    server.socket = context.wrap_socket(server.socket, server_side=True)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    issuer = f"https://127.0.0.1:{server.server_port}"
+    digest = hashlib.sha256(ca.read_bytes()).hexdigest()
+    try:
+        config = OidcConfig(
+            issuer,
+            AUDIENCE,
+            issuer + "/keys",
+            ca_file=str(ca),
+            ca_sha256=digest,
+        )
+        token = access_token(signing_keys[0], overrides={"iss": issuer})
+        assert OidcVerifier(config).verify(token) == (issuer, "external-alice")
+        assert calls == ["/keys"]
+        ca.write_text("changed")
+        with pytest.raises(Problem) as error:
+            OidcVerifier(config).verify(token)
+        assert error.value.status == 503 and calls == ["/keys"]
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(3)
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"ca_file": "/missing"},
+        {"ca_sha256": "0" * 64},
+        {"ca_file": "relative.pem", "ca_sha256": "0" * 64},
+    ],
+)
+def test_private_ca_configuration_fails_closed(values):
+    with pytest.raises(ValueError):
+        OidcConfig(ISSUER, AUDIENCE, ISSUER + "/keys", **values)

@@ -14,11 +14,14 @@ import json
 import os
 import secrets
 import stat
+import time
+from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from ipaddress import ip_address
 from pathlib import Path
 from uuid import UUID, uuid4
 
+import jwt
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -34,6 +37,46 @@ PROCESS_ROLES = (
     "serving-scope-worker",
 )
 SAFE_NAME = set("abcdefghijklmnopqrstuvwxyz0123456789-.")
+RELEASE = "v0.236"
+INSTANCE = "pilot-v0236"
+OIDC_SERVER = """import ssl
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+JWKS = open("/issuer/jwks.json", "rb").read()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        return
+
+    def do_GET(self):
+        if self.path == "/keys":
+            body = JWKS
+            status = 200
+            content_type = "application/json"
+        elif self.path == "/health/live":
+            body = b"ok\\n"
+            status = 200
+            content_type = "text/plain"
+        else:
+            body = b"not found\\n"
+            status = 404
+            content_type = "text/plain"
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+
+server = ThreadingHTTPServer(("0.0.0.0", 9443), Handler)
+context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+context.minimum_version = ssl.TLSVersion.TLSv1_2
+context.load_cert_chain("/issuer/tls.crt", "/issuer/tls.key")
+server.socket = context.wrap_socket(server.socket, server_side=True)
+server.serve_forever()
+"""
 
 
 def _check(condition: bool, reason: str) -> None:
@@ -94,7 +137,7 @@ def _certificate(common_name: str, dns_names: list[str], *, ca: bool = False):
         .not_valid_after(datetime.now(UTC) + timedelta(days=30))
         .add_extension(x509.BasicConstraints(ca=ca, path_length=None), critical=True)
     )
-    names = [x509.DNSName(value) for value in dns_names]
+    names: list[x509.GeneralName] = [x509.DNSName(value) for value in dns_names]
     if common_name == "localhost":
         names.append(x509.IPAddress(ip_address("127.0.0.1")))
     certificate = builder.add_extension(x509.SubjectAlternativeName(names), critical=False).sign(
@@ -136,12 +179,12 @@ def _signed_server_certificate(common_name: str, dns_names: list[str]):
 
 
 def _metadata(name: str, namespace: str | None = None, component: str | None = None):
-    value = {
+    value: dict = {
         "name": name,
         "labels": {
             "app.kubernetes.io/name": "gpu-platform",
-            "app.kubernetes.io/instance": "pilot-v0235",
-            "gpu-platform.example/release": "v0.235",
+            "app.kubernetes.io/instance": INSTANCE,
+            "gpu-platform.example/release": RELEASE,
         },
     }
     if namespace is not None:
@@ -155,7 +198,7 @@ def _object(api: str, kind: str, metadata: dict, **fields):
     return {"apiVersion": api, "kind": kind, "metadata": metadata, **fields}
 
 
-def _secret(name: str, namespace: str, values: dict[str, bytes | str], component: str):
+def _secret(name: str, namespace: str, values: Mapping[str, bytes | str], component: str):
     return _object(
         "v1",
         "Secret",
@@ -185,9 +228,10 @@ def _volume_materializer(image: str, input_secret: str):
         "command": [
             "/bin/sh",
             "-ec",
-            "cp /input/* /runtime/; chmod 0600 /runtime/*; "
+            "umask 077; cp /input/* /runtime/; : > /runtime/route.token; "
+            "chmod 0600 /runtime/*; "
             "chmod 0644 /runtime/release.json "
-            "/runtime/db-ca.pem /runtime/cluster-ca.pem /runtime/api.crt",
+            "/runtime/db-ca.pem /runtime/cluster-ca.pem /runtime/oidc-ca.pem /runtime/api.crt",
         ],
         "volumeMounts": [
             {"name": "private-inputs", "mountPath": "/input", "readOnly": True},
@@ -196,8 +240,51 @@ def _volume_materializer(image: str, input_secret: str):
     }
 
 
-def _product_pod_spec(image: str, input_secret: str, command: list[str], *, restart="Never"):
-    return {
+def _route_token_materializer(image: str, *, sidecar: bool) -> dict:
+    script = (
+        "while true; do cp /projected/token /runtime/.route.token.next; "
+        "chmod 0600 /runtime/.route.token.next; "
+        "mv /runtime/.route.token.next /runtime/route.token; sleep 30; done"
+        if sidecar
+        else "cp /projected/token /runtime/route.token; chmod 0600 /runtime/route.token"
+    )
+    value = {
+        "name": "refresh-route-token" if sidecar else "materialize-route-token",
+        "image": image,
+        "imagePullPolicy": "Never",
+        "command": ["/bin/sh", "-ec", script],
+        "securityContext": {
+            "runAsUser": 10001,
+            "runAsGroup": 10001,
+            "runAsNonRoot": True,
+            "allowPrivilegeEscalation": False,
+            "readOnlyRootFilesystem": True,
+            "capabilities": {"drop": ["ALL"]},
+            "seccompProfile": {"type": "RuntimeDefault"},
+        },
+        "resources": {
+            "requests": {"cpu": "5m", "memory": "16Mi"},
+            "limits": {"cpu": "50m", "memory": "32Mi"},
+        },
+        "volumeMounts": [
+            {"name": "projected-route-token", "mountPath": "/projected", "readOnly": True},
+            {"name": "runtime", "mountPath": "/runtime"},
+        ],
+    }
+    if not sidecar:
+        value.pop("resources")
+    return value
+
+
+def _product_pod_spec(
+    image: str,
+    input_secret: str,
+    command: list[str],
+    *,
+    restart="Never",
+    route_identity=False,
+):
+    value = {
         "automountServiceAccountToken": False,
         "nodeName": "workstation1",
         "restartPolicy": restart,
@@ -239,6 +326,27 @@ def _product_pod_spec(image: str, input_secret: str, command: list[str], *, rest
             {"name": "runtime", "emptyDir": {"medium": "Memory", "sizeLimit": "16Mi"}},
         ],
     }
+    if route_identity:
+        value["serviceAccountName"] = "gpu-platform-route"
+        value["initContainers"].append(_route_token_materializer(image, sidecar=False))
+        value["containers"].append(_route_token_materializer(image, sidecar=True))
+        value["volumes"].append(
+            {
+                "name": "projected-route-token",
+                "projected": {
+                    "defaultMode": 0o440,
+                    "sources": [
+                        {
+                            "serviceAccountToken": {
+                                "path": "token",
+                                "expirationSeconds": 3600,
+                            }
+                        }
+                    ],
+                },
+            }
+        )
+    return value
 
 
 def _job(namespace: str, name: str, component: str, spec: dict):
@@ -458,7 +566,7 @@ def render(args) -> dict:
     passwords = {role: secrets.token_hex(24) for role in PROCESS_ROLES}
     postgres_password = secrets.token_hex(24)
     cursor_secret = secrets.token_urlsafe(48)
-    route_token = secrets.token_urlsafe(48)
+    agent_registration_token = secrets.token_urlsafe(48)
     db_host = f"postgres.{namespace}.svc.cluster.local"
     db_ca, db_cert, db_key = _signed_server_certificate(
         db_host, ["postgres", f"postgres.{namespace}", f"postgres.{namespace}.svc", db_host]
@@ -473,6 +581,21 @@ def render(args) -> dict:
             api_host,
         ],
     )
+    oidc_host = f"pilot-oidc.{namespace}.svc.cluster.local"
+    oidc_ca, oidc_cert, oidc_key = _signed_server_certificate(
+        oidc_host,
+        ["pilot-oidc", f"pilot-oidc.{namespace}", f"pilot-oidc.{namespace}.svc", oidc_host],
+    )
+    signing_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    signing_key_raw = signing_key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    signing_kid = "pilot-v0236-key-1"
+    signing_jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key()))
+    signing_jwk.update({"kid": signing_kid, "alg": "RS256", "use": "sig", "key_ops": ["verify"]})
+    jwks_raw = json.dumps({"keys": [signing_jwk]}, sort_keys=True, separators=(",", ":"))
     principals = {role: "gp_" + role.replace("-", "_") for role in PROCESS_ROLES}
     dsn = {
         role: (
@@ -483,8 +606,33 @@ def render(args) -> dict:
         for role in PROCESS_ROLES
     }
     issuer = f"https://pilot-issuer.{namespace}.invalid"
+    jwks_url = f"https://{oidc_host}:9443/keys"
+    issued_at = int(time.time())
+
+    def access_token(subject: str, client_id: str) -> str:
+        return jwt.encode(
+            {
+                "iss": issuer,
+                "sub": subject,
+                "aud": "gpu-platform-api",
+                "iat": issued_at,
+                "exp": issued_at + 3600,
+                "jti": str(uuid4()),
+                "client_id": client_id,
+            },
+            signing_key,
+            algorithm="RS256",
+            headers={"kid": signing_kid, "typ": "at+jwt"},
+        )
+
+    operator_token = access_token("pilot-operator-subject", "pilot-operator-cli")
+    user_token = access_token("pilot-user-subject", "pilot-user-cli")
     bootstrap = _bootstrap_spec(
-        issuer, args.cluster_uid, args.route_namespace, args.route_namespace_uid, route_token
+        issuer,
+        args.cluster_uid,
+        args.route_namespace,
+        args.route_namespace_uid,
+        agent_registration_token,
     )
     release_digest = _sha(release_raw)
     catalog = {
@@ -513,7 +661,13 @@ def render(args) -> dict:
         "deployment_id": str(uuid4()),
         "schema_version": SCHEMA_VERSION,
         "auth_mode": "oidc-access-token",
-        "oidc": {"issuer": issuer, "audience": "gpu-platform-api", "jwks_url": issuer + "/keys"},
+        "oidc": {
+            "issuer": issuer,
+            "audience": "gpu-platform-api",
+            "jwks_url": jwks_url,
+            "ca_file": "/runtime/oidc-ca.pem",
+            "ca_sha256": _sha(oidc_ca),
+        },
         "release": {
             "manifest_file": "/runtime/release.json",
             "manifest_sha256": release_digest,
@@ -547,11 +701,11 @@ def render(args) -> dict:
         "release.json": release_raw,
         "db-ca.pem": db_ca,
         "cluster-ca.pem": cluster_ca,
+        "oidc-ca.pem": oidc_ca,
         "api-ca.pem": api_ca,
         "api.crt": api_cert,
         "api.key": api_key,
         "cursor.secret": cursor_secret,
-        "route.token": route_token,
         "serving-catalog.json": json.dumps(catalog, sort_keys=True),
         "scope-provisioner.json": json.dumps(scope, sort_keys=True),
         "bootstrap.json": json.dumps(bootstrap, sort_keys=True),
@@ -595,9 +749,114 @@ EOSQL
         _metadata("gpu-platform-runtime", namespace, "runtime"),
         automountServiceAccountToken=False,
     )
+    route_service_account = _object(
+        "v1",
+        "ServiceAccount",
+        _metadata("gpu-platform-route", namespace, "route-identity"),
+        automountServiceAccountToken=False,
+    )
+    identity_labels = {
+        "app.kubernetes.io/name": "gpu-platform",
+        "app.kubernetes.io/instance": INSTANCE,
+        "app.kubernetes.io/component": "identity",
+        "gpu-platform.example/release": RELEASE,
+    }
+    identity_objects = [
+        _secret(
+            "pilot-oidc-material",
+            namespace,
+            {"tls.crt": oidc_cert, "tls.key": oidc_key, "jwks.json": jwks_raw},
+            "identity",
+        ),
+        _object(
+            "v1",
+            "ConfigMap",
+            _metadata("pilot-oidc-server", namespace, "identity"),
+            data={"server.py": OIDC_SERVER},
+        ),
+        _object(
+            "v1",
+            "Service",
+            _metadata("pilot-oidc", namespace, "identity"),
+            spec={
+                "selector": {"app.kubernetes.io/component": "identity"},
+                "ports": [{"name": "https", "port": 9443, "targetPort": "https"}],
+            },
+        ),
+        _object(
+            "apps/v1",
+            "Deployment",
+            _metadata("pilot-oidc", namespace, "identity"),
+            spec={
+                "replicas": 1,
+                "strategy": {"type": "Recreate"},
+                "selector": {"matchLabels": {"app.kubernetes.io/component": "identity"}},
+                "template": {
+                    "metadata": {"labels": identity_labels},
+                    "spec": {
+                        "automountServiceAccountToken": False,
+                        "nodeName": "workstation1",
+                        "securityContext": {
+                            "runAsNonRoot": True,
+                            "runAsUser": 10001,
+                            "runAsGroup": 10001,
+                            "fsGroup": 10001,
+                            "fsGroupChangePolicy": "OnRootMismatch",
+                            "seccompProfile": {"type": "RuntimeDefault"},
+                        },
+                        "containers": [
+                            {
+                                "name": "issuer",
+                                "image": args.product_image,
+                                "imagePullPolicy": "Never",
+                                "command": ["python", "/server/server.py"],
+                                "env": [{"name": "PYTHONDONTWRITEBYTECODE", "value": "1"}],
+                                "ports": [{"name": "https", "containerPort": 9443}],
+                                "readinessProbe": {
+                                    "tcpSocket": {"port": "https"},
+                                    "initialDelaySeconds": 2,
+                                    "periodSeconds": 3,
+                                    "failureThreshold": 20,
+                                },
+                                "securityContext": {
+                                    "runAsNonRoot": True,
+                                    "runAsUser": 10001,
+                                    "runAsGroup": 10001,
+                                    "allowPrivilegeEscalation": False,
+                                    "readOnlyRootFilesystem": True,
+                                    "capabilities": {"drop": ["ALL"]},
+                                },
+                                "resources": {
+                                    "requests": {"cpu": "10m", "memory": "32Mi"},
+                                    "limits": {"cpu": "250m", "memory": "128Mi"},
+                                },
+                                "volumeMounts": [
+                                    {"name": "server", "mountPath": "/server", "readOnly": True},
+                                    {"name": "issuer", "mountPath": "/issuer", "readOnly": True},
+                                ],
+                            }
+                        ],
+                        "volumes": [
+                            {
+                                "name": "server",
+                                "configMap": {"name": "pilot-oidc-server", "defaultMode": 0o444},
+                            },
+                            {
+                                "name": "issuer",
+                                "secret": {
+                                    "secretName": "pilot-oidc-material",
+                                    "defaultMode": 0o440,
+                                },
+                            },
+                        ],
+                    },
+                },
+            },
+        ),
+    ]
     postgres_labels = {
         "app.kubernetes.io/name": "gpu-platform-postgres",
-        "app.kubernetes.io/instance": "pilot-v0235",
+        "app.kubernetes.io/instance": INSTANCE,
     }
     postgres_objects = [
         _secret("postgres-credentials", namespace, postgres_env, "database"),
@@ -776,7 +1035,7 @@ EOSQL
             ["gpu-platform-server", "check", "--config", "/runtime/config.json"],
         ),
     )
-    runtime = [service_account, runtime_secret]
+    runtime = [service_account, route_service_account, runtime_secret]
     for process in ("api", "worker", "user-serving-worker", "serving-scope-worker"):
         name = "gpu-platform-" + process
         spec = _product_pod_spec(
@@ -784,8 +1043,10 @@ EOSQL
             runtime_secret["metadata"]["name"],
             ["gpu-platform-server", process, "--config", "/runtime/config.json"],
             restart="Always",
+            route_identity=process in {"api", "user-serving-worker", "serving-scope-worker"},
         )
-        spec["serviceAccountName"] = "gpu-platform-runtime"
+        if "serviceAccountName" not in spec:
+            spec["serviceAccountName"] = "gpu-platform-runtime"
         runtime.append(
             _deployment(namespace, name, process, spec, port=8443 if process == "api" else None)
         )
@@ -847,6 +1108,16 @@ EOSQL
                         {
                             "to": [
                                 {
+                                    "podSelector": {
+                                        "matchLabels": {"app.kubernetes.io/component": "identity"}
+                                    }
+                                }
+                            ],
+                            "ports": [{"protocol": "TCP", "port": 9443}],
+                        },
+                        {
+                            "to": [
+                                {
                                     "namespaceSelector": {
                                         "matchLabels": {
                                             "kubernetes.io/metadata.name": "kube-system"
@@ -865,6 +1136,27 @@ EOSQL
             _object(
                 "networking.k8s.io/v1",
                 "NetworkPolicy",
+                _metadata("allow-identity-ingress", namespace, "network"),
+                spec={
+                    "podSelector": {"matchLabels": {"app.kubernetes.io/component": "identity"}},
+                    "policyTypes": ["Ingress"],
+                    "ingress": [
+                        {
+                            "from": [
+                                {
+                                    "podSelector": {
+                                        "matchLabels": {"app.kubernetes.io/name": "gpu-platform"}
+                                    }
+                                }
+                            ],
+                            "ports": [{"protocol": "TCP", "port": 9443}],
+                        }
+                    ],
+                },
+            ),
+            _object(
+                "networking.k8s.io/v1",
+                "NetworkPolicy",
                 _metadata("allow-api-ingress", namespace, "network"),
                 spec={
                     "podSelector": {"matchLabels": {"app.kubernetes.io/component": "api"}},
@@ -877,13 +1169,14 @@ EOSQL
     phases = {
         "00-namespace.json": _list([namespace_object]),
         "10-database.json": _list(postgres_objects),
+        "15-identity.json": _list(identity_objects),
         "20-migrate.json": _list([runtime_secret, migration]),
         "30-bootstrap.json": _list([bootstrap_job]),
         "40-check.json": _list([check]),
         "50-runtime.json": _list([item for item in runtime if item is not runtime_secret]),
     }
     digests = {}
-    inventory = []
+    inventory: list[dict[str, str]] = []
     for filename, document in phases.items():
         raw = json.dumps(document, sort_keys=True, separators=(",", ":")).encode() + b"\n"
         _write_new(output / filename, raw, 0o600)
@@ -905,6 +1198,13 @@ EOSQL
         "kubernetes_ca_sha256": _sha(cluster_ca),
         "api_ca_sha256": _sha(api_ca),
         "api_certificate_sha256": _sha(api_cert),
+        "oidc_issuer": issuer,
+        "oidc_jwks_url": jwks_url,
+        "oidc_ca_sha256": _sha(oidc_ca),
+        "oidc_certificate_sha256": _sha(oidc_cert),
+        "oidc_signing_kid": signing_kid,
+        "operator_token_sha256": _sha(operator_token.encode()),
+        "user_token_sha256": _sha(user_token.encode()),
         "phases": digests,
         "objects": inventory,
         "managed_database": False,
@@ -912,8 +1212,13 @@ EOSQL
         "backup_rpo_rto_accepted": False,
         "actual_apply_performed": False,
         "accounting_or_credit_authority": False,
+        "route_token_source": "projected-service-account-token-with-atomic-refresh",
+        "route_rbac_installed": False,
     }
     receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    _write_new(output / "oidc-signing.key", signing_key_raw, 0o600)
+    _write_new(output / "operator.token", operator_token.encode(), 0o600)
+    _write_new(output / "user.token", user_token.encode(), 0o600)
     _write_new(output / "receipt.json", receipt_raw, 0o600)
     parent = os.open(output, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
     try:
