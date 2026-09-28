@@ -17,6 +17,13 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.234는 261개 고유 테스트 파일·5,157건을 네 비중복 shard로 실제 실행해 **5,157/5,157** 통과했고
+실패·오류·건너뜀0, 각 경고2였다. 각 process는 새 `/tmp/gputest-*` PostgreSQL만 사용했고 종료 뒤 pytest·postgres·
+fixture directory 잔존0이다. 그 뒤 정적 gate가 찾은 format1·mypy attr-defined4를 보정하고 영향 device/checkpoint/NRI
+identity179/179과 Ruff/format793·mypy435·compileall·OpenAPI·PodResources/NRI proto를 통과했다. 5,157 전체 실행은
+보정 직전, 179 집중 실행은 보정 뒤이므로 합산하거나 보정 뒤 full rerun으로 표기하지 않는다. actual cluster/GPU/
+managed DB/회계 수용도 아니다.
+
 v0.233 fixed image는 첫 import attempt의 wrong client CIDR 실패를 POST 재전송 없이 exact UID cleanup하고 새 credential/
 plan/attempt로 다시 시작했다. 두 번째 attempt의 dry-run4/4, TLS download1/ACK, import terminal/ref/content, GPU0 smoke와
 두 cleanup receipt가 actual 증거다. fresh LWS/source와 session plan local 검증은 source signing Secret의 실제 API 전송

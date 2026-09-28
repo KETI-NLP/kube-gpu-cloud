@@ -53,11 +53,11 @@ def main(argv=None):
         binding = decode_json(private_read(args.binding, 16384), "Node binding JSON")
         contract: ModuleType = runtime_contract
         if args.profile == "device":
-            from gpu_platform_evidence import device_observation
+            import gpu_platform_evidence.device_observation as device_observation
 
             contract = device_observation
         if args.profile == "checkpoint":
-            from gpu_platform_evidence import checkpoint_observation
+            import gpu_platform_evidence.checkpoint_observation as checkpoint_observation
 
             contract = checkpoint_observation
         if args.command == "verify":

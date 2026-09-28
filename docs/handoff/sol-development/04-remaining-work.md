@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.234: [전체 로컬 회귀와 정적 gate 보정](../../design/local-full-regression-static-repair-v0234.md)은
+v0.233까지 261파일·5,157건을 네 비중복 shard에서 **5,157/5,157** 실행·통과했다. 정적 gate의 format1·mypy4를
+보정하고 영향179/179과 현재 Ruff/format/mypy/compileall·생성물 검사를 통과했다. 전체 실행은 보정 직전이고 보정 뒤
+full rerun은 하지 않았음을 분리한다. 이 로컬 결과로 actual P1/P2/P3를 승격하지 않는다. 다음 필수 티켓은 v0.233의
+exact source signing Secret/7객체 구체 승인→fresh actual session→same-inode restore→raw/head/ACK·Gap/replay/restart다.
+
 2026-09-28 v0.233: [보정 image actual import와 source Secret 경계](../../design/nri-s1-fixed-image-import-boundary-v0233.md)는
 runtime-prefix/SIGTERM 보정 image를 actual secure import/ref/content와 GPU0 CPU smoke로 수용했다. 잘못된 client CIDR의
 첫 attempt는 import0으로 UID cleanup하고 새 attempt에서 download1/ACK/import/smoke를 완료했다. fresh CPU LWS20/20,

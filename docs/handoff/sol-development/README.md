@@ -5,7 +5,10 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.233/schema061은 f4f9516 보정 image를 actual secure import/ref/content·GPU0 CPU smoke로 수용하고 fresh CPU LWS/source와
+v0.234/schema061은 v0.233까지의 전체 261파일·5,157건을 네 shard로 실행해 **5,157/5,157** 통과했고, 정적 gate의
+format1·mypy attr-defined4를 보정한 뒤 영향179/179과 Ruff/format/mypy/compileall·생성물 검사를 통과했다. cluster/host/
+GPU/managed DB·회계 변경은0이며 전체 실행은 보정 직전, 영향179는 보정 뒤 결과로 구분한다. v0.233은 f4f9516 보정
+image를 actual secure import/ref/content·GPU0 CPU smoke로 수용하고 fresh CPU LWS/source와
 session plan7까지 준비했다. source signing private key가 든 system namespace Secret은 import Secret 승인과 다른 구체
 payload/destination 승인이 필요해 actual dry-run/create 전에 fail-closed로 중단했다. 관련322/322가 통과했고 전체5,157건은
 수집만 했다. v0.232는 v0.231에서 남은 source5와 새 실패 source의 socket을 각각 same-inode root:root0755로 독립 복구하고,

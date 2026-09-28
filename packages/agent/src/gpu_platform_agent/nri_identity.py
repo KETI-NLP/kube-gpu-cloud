@@ -64,9 +64,7 @@ class SourceIdentity:
         try:
             check(
                 (
-                    not registered["registration"]["principal"].startswith(
-                        "system:serviceaccount:"
-                    )
+                    not registered["registration"]["principal"].startswith("system:serviceaccount:")
                     or registered["registration"]["principal"] == self.principal
                 )
                 and who["status"]["userInfo"]["username"] == self.principal,

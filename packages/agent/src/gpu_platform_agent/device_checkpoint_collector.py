@@ -3,7 +3,7 @@
 import time
 from pathlib import Path
 
-from gpu_platform_evidence import checkpoint_observation as contract
+import gpu_platform_evidence.checkpoint_observation as contract
 from gpu_platform_evidence.node_observation import require
 
 from gpu_platform_agent.device_collector import collect as collect_device

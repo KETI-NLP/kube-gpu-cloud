@@ -1,0 +1,114 @@
+{
+  "revision": "v0.234-local-full-regression-static-repair",
+  "date": "2026-09-28",
+  "base_commit": "47c0cab6fed9fb3884b25f31837a5302f02ac3d2",
+  "schema": 61,
+  "collection": {
+    "unique_test_file_count": 261,
+    "collected_total": 5157,
+    "collection_log_sha256": "0b97ac23c79d956be0e03e5c0d5c37d8ed1e99964777b938af1f8dcb5aa7f5ee",
+    "file_counts_sha256": "db30e50fd21cffadb04a397b77bcf5e18395758666ed60b8bd3163576f343631",
+    "sorted_file_set_sha256": "5448fd8a823e2514370d54e1717dd1f11081d503960196354500311c9bcf28c9",
+    "duplicate_file_count": 0,
+    "shard_case_counts": [1290, 1289, 1289, 1289]
+  },
+  "full_run_before_static_repair": {
+    "executed_total": 5157,
+    "passed_total": 5157,
+    "failed_total": 0,
+    "errors_total": 0,
+    "skipped_total": 0,
+    "temporary_postgresql_only": true,
+    "preserved_database_contacts": 0,
+    "temporary_postgresql_processes_remaining": 0,
+    "temporary_postgresql_directories_remaining": 0,
+    "shards": [
+      {
+        "shard": 1,
+        "file_count": 66,
+        "tests": 1290,
+        "passed": 1290,
+        "warnings": 2,
+        "exit_code": 0,
+        "process_elapsed_seconds": 2327,
+        "junit_time_seconds": 2323.001,
+        "file_list_sha256": "7531780f9d94d60f62a6e9e31709a3fcca420cd6edd17fecae5b2932265bf50d",
+        "log_sha256": "f94630a13b4db353c6ef9773811524954db22f393c267cea8eff64fb3ac63b7c",
+        "junit_sha256": "a405e1dfb3b8b81fe6fead87b309a131cacc5e9aa38844a9288bf28c1dde1102"
+      },
+      {
+        "shard": 2,
+        "file_count": 65,
+        "tests": 1289,
+        "passed": 1289,
+        "warnings": 2,
+        "exit_code": 0,
+        "process_elapsed_seconds": 2318,
+        "junit_time_seconds": 2313.279,
+        "file_list_sha256": "190a60004a65f343226690b84f3389faf9ebe09774f1dcd328d5fe74937365b3",
+        "log_sha256": "90320077b612689d33a45aaf9a52c65dd7f99df2f79e3f978747d4a380b189f5",
+        "junit_sha256": "93d25376a33279be0695f837d13b4f54afe6163c95ce9fb5335608071c24a821"
+      },
+      {
+        "shard": 3,
+        "file_count": 65,
+        "tests": 1289,
+        "passed": 1289,
+        "warnings": 2,
+        "exit_code": 0,
+        "process_elapsed_seconds": 2773,
+        "junit_time_seconds": 2768.607,
+        "file_list_sha256": "277aba264918e6cb2e10f3468ce8f3918258a3baea625e59cead5abcd19e28e7",
+        "log_sha256": "c3a012126d8159adcbe1b815d02ff58428cc2bf5e791c33471158097b444c209",
+        "junit_sha256": "aed1c0a8d83803f0978445f2525dc52fff863d4f0515491da31701a4351e9c4d"
+      },
+      {
+        "shard": 4,
+        "file_count": 65,
+        "tests": 1289,
+        "passed": 1289,
+        "warnings": 2,
+        "exit_code": 0,
+        "process_elapsed_seconds": 2692,
+        "junit_time_seconds": 2687.990,
+        "file_list_sha256": "56a53704d5d7eaee65d2088804040db828b532ce464ec8ed39c24128c2d86da7",
+        "log_sha256": "c3a61f767dc0bd300bc0d8dada422ef24b5e574371522efe14241acd22677287",
+        "junit_sha256": "419d47d5764d969a28df6be9cb9d0eb789bb328bc107283ad2cc1d0727da774a"
+      }
+    ]
+  },
+  "static_repair": {
+    "files_changed": 4,
+    "behavioral_contract_changed": false,
+    "ruff_check": "passed",
+    "ruff_format": "passed: 793 files",
+    "mypy": "passed: 435 source files",
+    "compileall": "passed",
+    "openapi": "current",
+    "podresources_proto": "current",
+    "nri_proto": "current",
+    "post_repair_focused_tests": 179,
+    "post_repair_focused_passed": 179,
+    "post_repair_warnings": 2,
+    "post_repair_full_suite_rerun": false
+  },
+  "live_effects": {
+    "cluster_api_requests": 0,
+    "cluster_writes": 0,
+    "host_changes": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0
+  },
+  "acceptance": {
+    "local_full_regression_at_base_passed": true,
+    "current_static_gate_passed": true,
+    "actual_nri_session": false,
+    "p1_live_authority_settlement": false,
+    "p1_gpu": false,
+    "p2_live": false,
+    "p3_live_or_release_candidate": false,
+    "remote_ci": false
+  },
+  "next": "Obtain explicit source-private-key Secret payload/destination approval, then run a fresh exact seven-object NRI session through Configure/Synchronize, independent same-inode restore, raw/head/ACK, Gap/replay/restart, and the existing central settlement path."
+}

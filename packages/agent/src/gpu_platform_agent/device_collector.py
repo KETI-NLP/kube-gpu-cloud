@@ -3,7 +3,7 @@
 import time
 from pathlib import Path
 
-from gpu_platform_evidence import device_observation as contract
+import gpu_platform_evidence.device_observation as contract
 from gpu_platform_evidence.node_observation import require
 
 from gpu_platform_agent.journal import ProtocolError

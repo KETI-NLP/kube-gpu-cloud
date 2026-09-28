@@ -1,3 +1,25 @@
+# v0.234 현재 상태 — 전체 로컬 회귀와 정적 gate 보정
+
+2026-09-28 KST. 기준 commit `47c0cab`, DB schema061.
+[설계](local-full-regression-static-repair-v0234.md)와
+[증거 JSON](../evidence/local-full-regression-static-repair-v0234-2026-09-28.json)을 추가했다.
+
+v0.233까지 누적된 261개 테스트 파일·5,157건을 네 비중복 shard로 실제 실행해 **5,157/5,157** 통과했고
+실패·오류·건너뜀0, 각 경고2였다. 네 process는 새 `/tmp/gputest-*` PostgreSQL만 사용했고 종료 뒤 pytest·postgres·
+fixture directory 잔존0이다. 전체 실행 뒤 정적 gate가 찾은 Ruff format1과 evidence submodule mypy attr-defined4를
+동작 변경 없이 보정했다. 보정 뒤 영향 device/checkpoint/NRI identity **179/179**, Ruff/format793·mypy435·compileall·
+OpenAPI·PodResources/NRI proto가 통과했다. 전체5,157건은 보정 직전 tree 결과이고 보정 뒤 full rerun은 하지 않았음을
+분리한다.
+
+cluster/API/host/GPU/managed DB·중앙 회계 변경은0이다. source signing private key가 든 exact system namespace Secret과
+reviewed 7객체의 구체 payload/destination 승인은 여전히 필요하다. 승인 뒤 another fresh LWS/source의 actual
+Configure/Synchronize→독립 same-inode restore→raw/head/ACK·Gap/replay/restart를 수행하며, 성공 전 P1-O3/V1/V2와
+기존 중앙 settlement actual 수용으로 진행하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.233 현재 상태 — 보정 image actual import와 source Secret 경계
 
 2026-09-28 KST. 기준 commit `f4f9516`, DB schema061.

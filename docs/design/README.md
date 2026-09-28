@@ -2,6 +2,10 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.234: **[전체 로컬 회귀와 정적 gate 보정](local-full-regression-static-repair-v0234.md)을 완료했다.**
+v0.233까지 5,157/5,157 전체 회귀를 실행하고 정적 gate에서 찾은 format1·mypy4를 보정했다. 보정 뒤 영향179/179과
+Ruff/format/mypy/compileall·생성물 검사가 통과했다. actual source Secret/session 승인은 다음 gate다.
+
 v0.233: **[보정 image actual import와 source Secret 경계](nri-s1-fixed-image-import-boundary-v0233.md)를 실측했다.**
 f4f9516 image의 secure import/ref/content와 GPU0 CPU smoke, fresh LWS/source 준비까지 완료했다. source signing private key를
 담은 session Secret 전송은 import Secret 승인과 구별해 fail-closed로 중단했으며 explicit payload/destination 승인이 다음 gate다.
