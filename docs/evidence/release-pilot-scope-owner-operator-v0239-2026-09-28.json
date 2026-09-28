@@ -1,0 +1,87 @@
+{
+  "accounting_or_credit_writes": false,
+  "actual_cluster_proxy_check": {
+    "allowed_paths": 1,
+    "cluster_mutation_performed": false,
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "get_requests": 1,
+    "subject": "user-25cp2"
+  },
+  "contract": "gpu-platform-release-pilot-scope-owner-operator-evidence/v1",
+  "full_suite_after_change": {
+    "collected": 5184,
+    "errors": 0,
+    "executed": true,
+    "failed": 0,
+    "passed": 5184,
+    "preserved_database_contacts": 0,
+    "shards": [
+      {
+        "file_count": 101,
+        "passed": 1956,
+        "warnings": 2
+      },
+      {
+        "file_count": 66,
+        "passed": 1008,
+        "warnings": 2
+      },
+      {
+        "file_count": 45,
+        "passed": 1057,
+        "warnings": 2
+      },
+      {
+        "file_count": 55,
+        "passed": 1163,
+        "warnings": 2
+      }
+    ],
+    "skipped": 0,
+    "temporary_postgresql_directories_remaining": 0,
+    "temporary_postgresql_only": true,
+    "temporary_postgresql_processes_remaining": 0,
+    "unique_test_files": 267
+  },
+  "local_verification": {
+    "compileall": "passed",
+    "design_check": {
+      "handoff_hashes": 11,
+      "local_links": 2978,
+      "requirement_rows": 268,
+      "status": "passed"
+    },
+    "focused_scope_lifecycle_and_owner_operator": {
+            "passed": 29,
+      "warnings": 2
+    },
+    "mypy_changed_sources": 7,
+    "mypy_product_sources": 436,
+    "ruff_format_files": 805,
+    "ruff_changed_sources": 7,
+    "status": "passed"
+  },
+  "local_private_workspace_removed": true,
+  "final_cli_error_redaction_after_full_suite": {
+    "focused_release_script_tests_passed": 3,
+    "output": "exception type only",
+    "success_path_changed": false
+  },
+  "non_counted_restricted_sandbox_run": {
+    "errors": 20,
+    "reason": "restricted sandbox denied the temporary PostgreSQL Unix socket before tests executed",
+    "tests_executed": 0
+  },
+  "non_counted_development_test_run": {
+    "failed": 1,
+    "passed": 28,
+    "reason": "new assertion used the nonexistent event data column; corrected to immutable event body and rerun",
+    "product_external_requests_before_failure": 0
+  },
+  "owner_credential_copied_to_cluster_or_database": false,
+  "temporary_proxy_directories_remaining": 0,
+  "physical_gpu_return_or_fence_authority": false,
+  "schema_version": 61,
+  "scope_objects_actual": false,
+  "user_lws_actual": false
+}

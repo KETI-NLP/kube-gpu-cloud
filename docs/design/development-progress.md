@@ -1,3 +1,13 @@
+# 전체 개발·테스트 진행 현황 — v0.239
+
+v0.239: **[owner-mediated exact scope operator](release-pilot-scope-owner-operator-v0239.md)를 구현했다.** 제품 SA 권한을
+확대하지 않고 DB의 단일 승인 command, 재렌더된 manifest/path/hash, current subject/cluster와 UID를 고정해 기존 scope
+worker만 구동한다. kubeconfig는 private FD/Unix socket 밖으로 복사하지 않고 exact path·GET/POST/DELETE만 허용한다.
+로컬 기존+신규29/29과 actual pilot subject/cluster GET1회가 통과했으며 actual mutation은0이다. 전체267파일
+**5,184/5,184**도 통과했다. 다음은 제품 API가 만든 CPU scope의 실제 11객체→route→사용자 LWS와 기존 중앙 정산 여정이다.
+
+아래는 이전 단계 기록이다.
+
 # 전체 개발·테스트 진행 현황 — v0.238
 
 v0.238: **[scope provisioner 신원 격리](release-pilot-scope-identity-v0238.md)를 구현·실측했다.** automount-off 전용 SA를

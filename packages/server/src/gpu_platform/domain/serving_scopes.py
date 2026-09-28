@@ -25,6 +25,22 @@ def desired_digest(body):
     ).hexdigest()
 
 
+def plan_digest(plan, objects):
+    return hashlib.sha256(
+        json.dumps(
+            {
+                "plan": plan,
+                "objects": [
+                    {"logical_key": item["logical_key"], "sha256": item["desired_sha256"]}
+                    for item in objects
+                ],
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode()
+    ).hexdigest()
+
+
 def _metadata(name, scope_id, owner, namespace=None):
     result = {
         "name": name,
@@ -364,6 +380,80 @@ def render(scope_id, project_id, owner, values):
         "object_count": len(objects),
     }
     return plan, objects
+
+
+def verify_stored_plan(row, objects):
+    """Re-render immutable DB input and reject any path/body/hash substitution."""
+    try:
+        plan = row["plan"]
+        request = {
+            "contract": "user-serving-scope-plan-v1",
+            "cluster_uid": plan["cluster_uid"],
+            "resources": plan["resources"],
+            "gateway_namespace": plan["network"]["gateway_namespace"],
+            "engine_port": plan["network"]["engine_port"],
+            "node_names": plan["nodes"],
+            "secret_names": plan["secret_references"],
+            "persistent_volume_claim_names": plan["persistent_volume_claim_references"],
+            "persistent_volume_names": plan["persistent_volume_references"],
+            "expires_at": plan["ttl"]["expires_at"],
+            "reason": "stored plan integrity verification",
+        }
+        expected_plan, expected_objects = render(
+            row["id"], row["project_id"], row["ownership_token"], request
+        )
+        immutable = (
+            "logical_key",
+            "ordinal",
+            "api_version",
+            "kind",
+            "name",
+            "collection_path",
+            "object_path",
+            "desired_body",
+            "desired_sha256",
+        )
+        ordered = sorted(objects, key=lambda item: item["ordinal"])
+        if (
+            plan != expected_plan
+            or str(row["cluster_uid"]) != expected_plan["cluster_uid"]
+            or row["namespace"] != expected_plan["namespace"]
+            or row["queue"] != expected_plan["queue"]
+            or len(ordered) != len(expected_objects)
+            or any(
+                any(actual[key] != expected[key] for key in immutable)
+                for actual, expected in zip(ordered, expected_objects, strict=True)
+            )
+            or any(
+                item["desired_sha256"] != desired_digest(item["desired_body"])
+                or item["desired_body"]["metadata"]["annotations"].get(DIGEST)
+                != item["desired_sha256"]
+                for item in ordered
+            )
+            or row["plan_sha256"] != plan_digest(expected_plan, expected_objects)
+        ):
+            raise ValueError
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("ServingScopePlanIntegrityChanged") from None
+    return {
+        "plan_sha256": row["plan_sha256"],
+        "objects_sha256": hashlib.sha256(
+            canonical(
+                [{key: item[key] for key in immutable if key != "desired_body"} for item in ordered]
+            )
+        ).hexdigest(),
+        "objects": [
+            {
+                "logical_key": item["logical_key"],
+                "ordinal": item["ordinal"],
+                "kind": item["kind"],
+                "collection_path": item["collection_path"],
+                "object_path": item["object_path"],
+                "desired_sha256": item["desired_sha256"],
+            }
+            for item in ordered
+        ],
+    }
 
 
 def projected(desired, observed):

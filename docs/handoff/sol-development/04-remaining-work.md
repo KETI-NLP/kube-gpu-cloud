@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.239: [owner-mediated exact scope operator](../../design/release-pilot-scope-owner-operator-v0239.md)는 제품 SA 권한
+확대 없이 DB의 단일 승인 command만 claim하고 저장 plan을11개 manifest로 재렌더해 path/body/hash를 매 외부 요청 전
+검사한다. owner kubeconfig는 private FD/0700 UDS proxy에만 남고 plan exact path의 GET/POST/DELETE만 허용한다. 로컬
+기존+신규29/29, actual owner subject/cluster GET1회·mutation0을 확인했다. 다음 P2 actual 티켓은 제품 OIDC API/CLI의 새
+CPU scope plan/Apply→private DB tunnel descriptor→11객체 owner 실행→UID/spec 독립 GET→actual route RBAC→사용자 LWS
+진척/ETA/중지→기존 중앙 usage/release·원장·Credit 정산이며 response loss/restart/cleanup을 함께 검증한다.
+
 2026-09-28 v0.238: [scope provisioner 신원 격리](../../design/release-pilot-scope-identity-v0238.md)는 automount-off 전용
 SA를 bundle/updater에 추가하고 실제 scope worker를 route/runtime 신원과 분리했다. 제품 Deployment4개는 Available/
 restart0, 새 token의34개 SSAR는 모두 거부이며 관련 ClusterRole/Binding·probe namespace는0이다. 자동 만료 없는

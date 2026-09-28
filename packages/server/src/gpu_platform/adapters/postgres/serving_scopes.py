@@ -170,11 +170,43 @@ class ServingScopes:
         )
         return updated, command
 
-    def claim(self):
+    def command(self, scope_id, command_id):
+        row = self.c.execute(
+            "SELECT * FROM control.user_serving_scope_commands WHERE scope_id=%s AND id=%s",
+            (scope_id, command_id),
+        ).fetchone()
+        if row is None:
+            raise Problem("ServingScopeCommandMissing", 404, "실행 범위 command가 없습니다.")
+        return row
+
+    def active_commands(self, scope_id):
+        return self.c.execute(
+            """SELECT * FROM control.user_serving_scope_commands
+            WHERE scope_id=%s AND state IN ('Ready','Claimed') ORDER BY created_at,id""",
+            (scope_id,),
+        ).fetchall()
+
+    def superseding_command(self, scope_id, command):
+        return self.c.execute(
+            """SELECT EXISTS(SELECT 1 FROM control.user_serving_scope_commands
+            WHERE scope_id=%s AND id<>%s AND created_at>=%s) AS found""",
+            (scope_id, command["id"], command["created_at"]),
+        ).fetchone()["found"]
+
+    def event_head(self, scope_id):
+        return self.c.execute(
+            "SELECT COALESCE(max(position),0) AS position FROM control.user_serving_scope_events WHERE scope_id=%s",
+            (scope_id,),
+        ).fetchone()["position"]
+
+    def claim(self, scope_id=None, command_id=None):
         command = self.c.execute(
             """SELECT * FROM control.user_serving_scope_commands
-            WHERE state='Ready' OR (state='Claimed' AND lease_until<=clock_timestamp())
-            ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1"""
+            WHERE (%s::uuid IS NULL OR scope_id=%s)
+            AND (%s::uuid IS NULL OR id=%s)
+            AND (state='Ready' OR (state='Claimed' AND lease_until<=clock_timestamp()))
+            ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1""",
+            (scope_id, scope_id, command_id, command_id),
         ).fetchone()
         if command is None:
             return None
@@ -207,10 +239,11 @@ class ServingScopes:
             )
         return command
 
-    def expire_one(self):
+    def expire_one(self, scope_id=None):
         row = self.c.execute(
             """SELECT s.* FROM control.user_serving_scopes s
             WHERE s.expires_at<=clock_timestamp()
+            AND (%s::uuid IS NULL OR s.id=%s)
             AND s.state NOT IN ('Deleting','Absent')
             AND NOT EXISTS(SELECT 1 FROM control.user_serving_scope_commands c
               WHERE c.scope_id=s.id AND c.state IN ('Ready','Claimed'))
@@ -219,7 +252,8 @@ class ServingScopes:
               AND g.binding->'user_runtime'->>'cluster_uid'=s.cluster_uid::text
               AND g.binding->'user_runtime'->'namespace'->>'name'=s.namespace
               AND g.state NOT IN ('Stopped','Settled'))
-            ORDER BY s.expires_at,s.id FOR UPDATE SKIP LOCKED LIMIT 1"""
+            ORDER BY s.expires_at,s.id FOR UPDATE SKIP LOCKED LIMIT 1""",
+            (scope_id, scope_id),
         ).fetchone()
         if row is None:
             return None
@@ -363,6 +397,21 @@ class ServingScopes:
             {"error_code": code},
             command=command["id"],
             logical_key=obj["logical_key"],
+        )
+
+    def integrity_failed(self, command, code):
+        self.require_claimed(command)
+        self.c.execute(
+            """UPDATE control.user_serving_scopes SET state='Failed',revision=revision+1,
+            updated_at=clock_timestamp() WHERE id=%s""",
+            (command["scope_id"],),
+        )
+        self.command_failed(command)
+        self.event(
+            command["scope_id"],
+            "PlanIntegrityFailed",
+            {"error_code": code},
+            command=command["id"],
         )
 
     def finish(self, command, state):

@@ -9,7 +9,7 @@ from gpu_platform.application.credits import public
 from gpu_platform.application.service import Service
 from gpu_platform.application.user_workloads import UserWorkloadService
 from gpu_platform.domain.models import Problem
-from gpu_platform.domain.serving_scopes import projected, render
+from gpu_platform.domain.serving_scopes import plan_digest, projected, render, verify_stored_plan
 
 
 def scope_view(u, row):
@@ -98,15 +98,7 @@ class ServingScopeService:
                 )
             owner = uuid4()
             plan, objects = render(scope_id, project_id, owner, request)
-            plan_sha = Service.digest(
-                {
-                    "plan": plan,
-                    "objects": [
-                        {"logical_key": o["logical_key"], "sha256": o["desired_sha256"]}
-                        for o in objects
-                    ],
-                }
-            )
+            plan_sha = plan_digest(plan, objects)
             row = u.serving_scopes.insert(
                 actor,
                 project_id,
@@ -221,15 +213,25 @@ class ServingScopeWorker:
     def __init__(self, uow, runtime):
         self.uow, self.runtime = uow, runtime
 
-    def once(self):
+    def once(
+        self,
+        *,
+        scope_id=None,
+        command_id=None,
+        expected_plan_sha256=None,
+        expected_objects=None,
+    ):
+        if (expected_plan_sha256 is None) != (expected_objects is None):
+            raise ValueError("ServingScopeWorkerPreparedPlanIncomplete")
         with self.uow() as u:
-            u.serving_scopes.expire_one()
-            command = u.serving_scopes.claim()
+            if command_id is None:
+                u.serving_scopes.expire_one(scope_id)
+            command = u.serving_scopes.claim(scope_id, command_id)
             if command is None:
                 return False
             u.commit()
         try:
-            self._drive(command)
+            self._drive(command, expected_plan_sha256, expected_objects)
         except Exception as error:
             if isinstance(error, Problem) and error.code == "ServingScopeWorkerLeaseLost":
                 return True
@@ -240,13 +242,26 @@ class ServingScopeWorker:
                     raise
         return True
 
-    def _load(self, command):
+    def _load(self, command, expected_plan_sha256=None, expected_objects=None):
         with self.uow() as u:
             u.serving_scopes.require_claimed(command)
             scope = u.serving_scopes.any(command["scope_id"], lock=True)
             if scope is None:
                 return None, None
             objects = u.serving_scopes.objects(scope["id"], reverse=command["goal"] == "Delete")
+            try:
+                integrity = verify_stored_plan(scope, objects)
+            except ValueError:
+                u.serving_scopes.integrity_failed(command, "PlanIntegrityChanged")
+                u.commit()
+                return None, None
+            if expected_plan_sha256 is not None and (
+                integrity["plan_sha256"] != expected_plan_sha256
+                or integrity["objects"] != expected_objects
+            ):
+                u.serving_scopes.integrity_failed(command, "PreparedPlanChanged")
+                u.commit()
+                return None, None
             if not command["automatic"] and not u.serving_scopes.current_approver(scope):
                 self._fail_in(
                     u, command, objects[min(command["cursor"], len(objects) - 1)], "ApprovalChanged"
@@ -273,8 +288,8 @@ class ServingScopeWorker:
                 return None, None
             return scope, objects[command["cursor"]]
 
-    def _drive(self, command):
-        scope, obj = self._load(command)
+    def _drive(self, command, expected_plan_sha256=None, expected_objects=None):
+        scope, obj = self._load(command, expected_plan_sha256, expected_objects)
         if scope is None:
             return
         self.runtime.assert_cluster(scope)

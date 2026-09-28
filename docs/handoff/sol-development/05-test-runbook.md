@@ -3,6 +3,33 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.239 owner scope operator는 먼저 `proxy-check`로 exact subject/cluster UID GET만 확인한다. `prepare`에는 API가 반환한
+scope ID·plan SHA·current cluster UID와 예상 subject를 명시하고 새 0700 directory만 사용한다. 생성된 `plan.json`을 검토한
+뒤 같은 private kubeconfig/DB URL file로 `execute`하며, terminal receipt는 `verify`로 독립 확인한다. kubeconfig와 DB URL을
+명령 인자 값이나 stdout·receipt에 넣지 않는다. prepare 이후 다른 command가 생기거나 live lease가 있으면 실행하지 않는다.
+Unknown create는 POST 재전송 없이 GET reconcile하고, delete는 observed UID precondition을 유지한다. 실제 실행 전 DB tunnel,
+제품 API action, 11개 exact path와 cleanup 영향 범위를 현재 cluster에 다시 대조한다.
+
+```bash
+.venv/bin/python scripts/run_release_pilot_scope_operator.py proxy-check \
+  --kubeconfig /absolute/private/kubeconfig \
+  --expected-cluster-uid CURRENT_CLUSTER_UID --expected-subject CURRENT_SUBJECT
+.venv/bin/python scripts/run_release_pilot_scope_operator.py prepare \
+  --kubeconfig /absolute/private/kubeconfig --database-url-file /absolute/private/database-url \
+  --directory /new/private/operator-directory --scope-id REVIEWED_SCOPE_ID \
+  --expected-cluster-uid CURRENT_CLUSTER_UID --expected-plan-sha256 REVIEWED_PLAN_SHA \
+  --expected-subject CURRENT_SUBJECT
+.venv/bin/python scripts/run_release_pilot_scope_operator.py execute \
+  --kubeconfig /absolute/private/kubeconfig --database-url-file /absolute/private/database-url \
+  --directory /absolute/private/operator-directory
+.venv/bin/python scripts/run_release_pilot_scope_operator.py verify \
+  --directory /absolute/private/operator-directory
+```
+
+v0.239 전체 회귀는 테스트 파일267개를 `[a-n]`101, `[o-r]`66, `[s-t]`45, `[u-w]`55의 비중복 shard로 실행했고
+각각1,956/1,008/1,057/1,163, 합계 **5,184/5,184** 통과했다. 실패·오류·건너뜀0, shard별 경고2이며 종료 뒤 임시
+PostgreSQL process/directory와 `gpu-scope-owner-*` proxy directory는0이다. 관련 기존+신규29/29도 별도 통과했다.
+
 v0.238 scope identity gate는 scope worker가 exact `gpu-platform-scope-provisioner` SA를 쓰고 automount가 false인지 current
 UID로 확인한다. API/user-serving은 route SA, 일반 worker는 runtime SA여야 한다. Pod 내부 projected token으로 scope
 positive 후보와 Secret/Pod/LWS/list/foreign mutation/impersonation을 포함한34개 SSAR가 전부 거부돼야 한다. 이 단계에서는

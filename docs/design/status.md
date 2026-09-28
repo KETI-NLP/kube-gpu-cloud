@@ -1,3 +1,27 @@
+# v0.239 현재 상태 — owner-mediated exact scope operator
+
+2026-09-28 KST. 구현 전 기준 commit `249ce4d`, DB schema061.
+[설계](release-pilot-scope-owner-operator-v0239.md)와
+[증거 JSON](../evidence/release-pilot-scope-owner-operator-v0239-2026-09-28.json)을 추가했다.
+
+제품 SA에 cluster-wide create를 위임하지 않고, 제품 API가 DB에 승인·enqueue한 단일 scope command만 owner kubeconfig로
+실행하는 prepare/execute/verify CLI를 구현했다. 저장 plan을 11개 manifest로 재렌더해 path/body/hash를 매 요청 전 검사하고,
+exact scope/command claim, response-loss GET reconcile, lease/후속 command/UID CAS를 기존 worker와 불변 event에서 재사용한다.
+kubeconfig는 private FD→0700 Unix socket proxy로만 전달하고 plan exact path의 GET/POST/DELETE만 허용한다.
+
+새 임시 DB/Fake Kubernetes의 기존+신규 **29/29**이 통과했다. 실제 pilot에서는 owner subject `user-25cp2`와 current cluster
+UID를 새 proxy의 exact GET1회로 확인했고 mutation0이다. 실제 scope command·namespace/Queue/RBAC/LWS·중앙 회계·GPU는
+아직 실행하지 않았다. 전체267파일·**5,184/5,184**는 네 비중복 shard에서 통과했고 실패·오류·건너뜀0, 각 경고2다.
+종료 뒤 임시 PostgreSQL process/directory와 proxy directory는0이다.
+
+다음 티켓은 제품 OIDC API/CLI로 CPU scope/Apply를 만들고 private DB tunnel에서 descriptor를 고정해 실제 11객체와 route
+RBAC을 설치한 뒤 사용자 LWS→진척/ETA→중지→기존 usage/release·원장·Credit을 재시작/응답유실과 함께 수용하는 것이다.
+지원 GPU P1-V2, 제한 kubeconfig, managed backup/RPO/RTO와 P3는 그 다음 필수 범위다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.238 현재 상태 — scope provisioner 신원 격리
 
 2026-09-28 KST. 구현 전 기준 commit `26fac68`, DB schema061.
