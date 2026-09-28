@@ -2,6 +2,10 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.235: **[전용 Kubernetes pilot DB와 runtime](release-pilot-kubernetes-database-v0235.md)을 실제 배치했다.**
+TLS/SCRAM role5·Longhorn PVC·schema061·bootstrap/replay·API/worker restart와 DB outage live/ready를 수용했다. 이는
+managed DB/P3나 사용자 API/CLI 여정 완료가 아니며, 다음은 시험 issuer와 최소권한 route credential을 붙인 동일 배포 여정이다.
+
 v0.234: **[전체 로컬 회귀와 정적 gate 보정](local-full-regression-static-repair-v0234.md)을 완료했다.**
 v0.233까지 5,157/5,157 전체 회귀를 실행하고 정적 gate에서 찾은 format1·mypy4를 보정했다. 보정 뒤 영향179/179과
 Ruff/format/mypy/compileall·생성물 검사가 통과했다. actual source Secret/session 승인은 다음 gate다.

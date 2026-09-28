@@ -1,0 +1,116 @@
+{
+  "accounting_or_credit_authority": false,
+  "actual_cluster": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "current_subject": "user-25cp2",
+    "namespace": "gpu-platform-pilot-release-v0235",
+    "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "node_name": "workstation1"
+  },
+  "actual_database": {
+    "check_after_restart": {
+      "database_roles_ready": 5,
+      "schema_version": 61
+    },
+    "managed_database": false,
+    "postgres_image_config_id": "sha256:fff3594bf464bea0f502788874403882d8bbbe618b3250f8649e7e42fd118020",
+    "postgres_pod_uid_after_restart": "26fbe1dc-a5ed-4afc-8f41-1627dcf49858",
+    "pvc_capacity": "5Gi",
+    "pvc_uid": "3bbad068-865c-4608-aec5-fec21c086ab2",
+    "pvc_volume": "pvc-3bbad068-865c-4608-aec5-fec21c086ab2",
+    "schema_version": 61,
+    "statefulset_uid": "2f733c52-a1f5-47da-a2fe-dc13569e6ae2",
+    "tls_verify_full": true
+  },
+  "actual_failures_preserved": [
+    {
+      "database_writes": false,
+      "job_uid": "cd45fcb5-f876-4fd0-b01f-a7f89f57f2a4",
+      "reason": "pod runAsNonRoot inherited by root materializer",
+      "stage": "CreateContainerConfigError"
+    },
+    {
+      "database_writes": false,
+      "job_uid": "90778e0a-769f-4876-8f50-7eb0df8d8b02",
+      "reason": "CHOWN removed from materializer",
+      "stage": "init exit 1"
+    }
+  ],
+  "actual_health": {
+    "api_restart_count_during_database_outage": 0,
+    "database_down": {
+      "live_status": 200,
+      "live_value": "alive",
+      "ready_status": 503,
+      "ready_value": "not-ready"
+    },
+    "database_recovered": {
+      "ready_status": 200,
+      "ready_value": "ready"
+    },
+    "worker_restart_counts_during_database_outage": {
+      "serving-scope-worker": 3,
+      "user-serving-worker": 3,
+      "worker": 3
+    }
+  },
+  "actual_jobs": {
+    "bootstrap_created": true,
+    "bootstrap_database_writes": true,
+    "bootstrap_job_uid": "72af6a1d-112d-4c59-b049-9910d3ccf19c",
+    "bootstrap_plan_sha256": "22384b9bcc011359fd9c65ea795b7b249b70216f31d1e92e008d46643a03121b",
+    "bootstrap_replay_created": false,
+    "bootstrap_replay_database_writes": false,
+    "bootstrap_replay_job_uid": "1245bbc0-0be3-4c24-8650-b388ad91a235",
+    "check_after_restart_job_uid": "3096f031-1cbe-4d9e-b61f-cf9dbde8ac92",
+    "check_job_uid": "682eb37d-ebc7-42cc-8a80-79dfcf6c3b9c",
+    "migration_job_uid": "f03a4745-7486-46d7-ac5c-923855df730b",
+    "runtime_roles_verified": 4
+  },
+  "actual_runtime": {
+    "all_available_after_final_rollout": true,
+    "all_final_restart_count_zero": true,
+    "api_deployment_uid": "29730f46-a282-4b4b-8768-54eceefce490",
+    "final_pod_uids": {
+      "api": "7c217a35-b1e5-48f5-a879-69a0436c2ef6",
+      "serving-scope-worker": "d34c827c-4d90-45f8-ab72-65d3a475d0b5",
+      "user-serving-worker": "dd6ffeb4-f0b2-4374-9962-93f69dddba9e",
+      "worker": "172d2f16-3cae-4abf-995e-474bb176f0ee"
+    },
+    "kubernetes_ca_sha256": "72bdf0d8d933bd9e07df69b3399ff589b0c133c47a23df21c58a1045e86b23e3",
+    "product_image_config_id": "sha256:4b9fbd375c372df0c2f221fb0dcf65c8b346acf9ed57cfd77d006dbe30c8b7eb",
+    "secret_uid": "5b788f85-9615-44f6-acbe-d2b1b17bf458"
+  },
+  "backup_rpo_rto_accepted": false,
+  "cluster_controller_versions": {
+    "kubernetes": "v1.35.5+rke2r2",
+    "lws": "v0.10.0",
+    "volcano": "v1.15.2"
+  },
+  "contract": "gpu-platform-release-pilot-kubernetes-database-evidence/v1",
+  "full_suite_after_change": {
+    "executed": false,
+    "latest_prior_result": "5157/5157 at v0.234 before this change"
+  },
+  "local_verification": {
+    "compileall": "passed",
+    "pytest": {
+      "failed": 0,
+      "passed": 49,
+      "warnings": 2
+    },
+    "pytest_prior_restricted_attempt": {
+      "errors": 3,
+      "failed": 3,
+      "passed": 43,
+      "reason": "local PostgreSQL failed to start in the restricted repeat; no residual process or fixture remained"
+    },
+    "ruff_check": "passed",
+    "ruff_format_check": "passed"
+  },
+  "production_accounting_mutated": false,
+  "release_manifest_sha256": "4cd2361e50cb395dcd8b6a0d8fafe2785bd4a0eb589966881ea5363fb6d8bc89",
+  "route_token_authority": "placeholder-only",
+  "schema_version": 61,
+  "user_api_cli_journey_accepted": false
+}

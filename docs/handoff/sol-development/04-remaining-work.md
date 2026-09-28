@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.235: [전용 Kubernetes pilot DB와 runtime](../../design/release-pilot-kubernetes-database-v0235.md)은
+current controller pin, offline product/PostgreSQL image, 새 namespace, TLS/SCRAM role5, Longhorn PVC5GiB, schema061,
+기존 Credit/원장 bootstrap/replay, API+worker3 restart와 DB outage live/ready를 actual 수용했다. 관련49/49과 정적 gate가
+통과했고 전체5,157건은 이번 변경 뒤 재실행하지 않았다. dedicated PostgreSQL은 managed DB/RPO/RTO/P3가 아니며 route
+token은 비권한 placeholder다. 다음 P2 티켓은 provider-independent 시험 issuer와 최소권한 route SA/token을 붙여 같은
+배포의 operator→사용자 API/CLI→CPU workload/LWS→진행/ETA→중지/정산→제한 kubeconfig 발급·철회를 실행하는 것이다.
+NRI source signing Secret/7객체 실제 승인과 P1 관측 gate는 이 P2 진행으로 완료 처리하지 않는다.
+
 2026-09-28 v0.234: [전체 로컬 회귀와 정적 gate 보정](../../design/local-full-regression-static-repair-v0234.md)은
 v0.233까지 261파일·5,157건을 네 비중복 shard에서 **5,157/5,157** 실행·통과했다. 정적 gate의 format1·mypy4를
 보정하고 영향179/179과 현재 Ruff/format/mypy/compileall·생성물 검사를 통과했다. 전체 실행은 보정 직전이고 보정 뒤

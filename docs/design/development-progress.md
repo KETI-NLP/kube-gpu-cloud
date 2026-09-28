@@ -1,3 +1,12 @@
+# 전체 개발·테스트 진행 현황 — v0.235
+
+v0.235: **[전용 Kubernetes pilot DB와 runtime](release-pilot-kubernetes-database-v0235.md)을 구현·실측했다.**
+current controller pin과 offline image를 사용해 새 namespace의 TLS/SCRAM PostgreSQL+Longhorn PVC, schema061,
+기존 Credit/원장 bootstrap/replay, API와 worker3개, rollout restart, DB outage live200/ready503/복구를 검증했다.
+managed DB/P3와 시험 issuer·최소권한 route token을 사용하는 실제 API/CLI 사용자 여정은 남는다.
+
+아래는 이전 단계 기록이다.
+
 # 전체 개발·테스트 진행 현황 — v0.96
 
 v0.96: **[사용자 추론 실행 범위 내구 provisioning](serving-scope-provisioning.md)을 로컬 구현했다.** schema056과 운영자 API/Python/CLI·분리 worker가 결정적 dry plan, exact path/spec hash/owner UID, apply/reconcile/delete, 단계별 실패·응답 유실·worker lease 복구, TTL cleanup을 보존한다. API 실행 SA와 무권한 workload SA, restricted namespace를 분리한다. 사용자 PVC/PV/Secret과 controller/webhook은 소유/삭제하지 않고, 실행/반환 미확정 group은 회수를 차단하며 회계/Credit을 쓰지 않는다. 합성 Kubernetes와 새 임시 DB 검증이며 cluster-scoped RBAC를 실제 적용하지 않았다. 다음 독립 티켓은 P2-A1/A2다. [현재 상태](status.md)를 따른다.

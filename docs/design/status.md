@@ -1,3 +1,25 @@
+# v0.235 현재 상태 — 전용 Kubernetes pilot DB와 runtime 실수용
+
+2026-09-28 KST. 기준 commit `aca99db`, DB schema061.
+[설계](release-pilot-kubernetes-database-v0235.md)와
+[증거 JSON](../evidence/release-pilot-kubernetes-database-v0235-2026-09-28.json)을 추가했다.
+
+현재 controller를 Kubernetes v1.35.5+rke2r2·Volcano v1.15.2·LWS v0.10.0으로 다시 pin하고, 제품과 PostgreSQL
+image를 `workstation1` containerd에 실제 반입했다. 새 namespace에서 TLS/SCRAM distinct role5, Longhorn PVC5GiB,
+schema061 migration, 기존 Credit/원장 operating bootstrap과 replay 멱등성, check를 실제 통과했다. API+worker3개는
+동일 product image로 Available/rollout restart를 통과했다. DB0 replica 동안 pinned TLS API live200/ready503, 복구 뒤
+ready200과 schema061/role5 재검증을 확인했다. 최종 네 runtime Pod는 Ready/restart0이다.
+
+새 private phased renderer와 시험을 추가했고 관련49/49, Ruff/format/compileall이 통과했다. 전체5,157건은 v0.234 변경 전
+결과이며 v0.235 뒤 full rerun은 하지 않았다. 이 DB는 cluster Longhorn의 dedicated PostgreSQL이지 managed provider가
+아니므로 backup custody/RPO/RTO/P3는 미수용이다. route token도 비권한 placeholder라 실제 사용자 LWS/회계 권한이 없다.
+다음 티켓은 provider-independent 시험 issuer와 최소권한 route SA/token을 붙인 동일 배포 API/CLI 사용자 여정이며,
+NRI source signing Secret의 구체 승인은 별도 경계를 유지한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.234 현재 상태 — 전체 로컬 회귀와 정적 gate 보정
 
 2026-09-28 KST. 기준 commit `47c0cab`, DB schema061.

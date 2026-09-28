@@ -17,6 +17,29 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.235 Kubernetes bundle은 반드시 새 owner-private `/tmp` output, exact release manifest, current cluster CA와 controller
+version을 사용한다. phase 전체를 한 번에 apply하지 않고 namespace/database readiness→migration→bootstrap/replay→check→
+runtime 순으로 server dry-run 후 실행한다. renderer receipt는 apply 증거가 아니다. actual은 object UID/imageID/PVC bind,
+제품 receipt와 pinned TLS health를 별도 수집한다. failed Job은 DB write 여부를 확인하고 current GET 뒤 UID precondition으로만
+정리한다. runtime route token placeholder는 cluster 권한이 아니며 owner token으로 대체하지 않는다.
+
+```bash
+.venv/bin/python scripts/release_pilot_kubernetes_bundle.py \
+  --output-directory /tmp/NEW_PRIVATE_DIRECTORY \
+  --release-manifest /absolute/release-manifest.json \
+  --kubernetes-ca-file /absolute/current-cluster-ca.pem \
+  --namespace DEDICATED_NAMESPACE --cluster-uid CURRENT_CLUSTER_UID \
+  --route-namespace REVIEWED_ROUTE_NAMESPACE \
+  --route-namespace-uid REVIEWED_ROUTE_NAMESPACE_UID \
+  --product-image REVIEWED_LOCAL_PRODUCT_REF --postgres-image REVIEWED_LOCAL_POSTGRES_REF \
+  --kubernetes-version CURRENT_VERSION --volcano-version CURRENT_VERSION \
+  --lws-version CURRENT_VERSION
+```
+
+이번 actual 결과는 TLS DB role5/schema061, bootstrap create/replay no-write, API+worker Available/restart, DB down
+live200/ready503와 복구 ready200/check를 포함한다. managed DB/backup/RPO/RTO, 실제 OIDC, route 권한, 사용자 LWS/GPU,
+production accounting과 P3 수용은 포함하지 않는다. 관련 로컬 묶음은 49/49이며 v0.235 뒤 전체 suite는 미실행이다.
+
 v0.234는 261개 고유 테스트 파일·5,157건을 네 비중복 shard로 실제 실행해 **5,157/5,157** 통과했고
 실패·오류·건너뜀0, 각 경고2였다. 각 process는 새 `/tmp/gputest-*` PostgreSQL만 사용했고 종료 뒤 pytest·postgres·
 fixture directory 잔존0이다. 그 뒤 정적 gate가 찾은 format1·mypy attr-defined4를 보정하고 영향 device/checkpoint/NRI
