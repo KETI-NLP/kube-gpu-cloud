@@ -250,17 +250,24 @@ class NriObserverSession:
         if method == "Configure":
             require(self.state == "Registering", "ConfigureOutOfOrder")
             request = decode("ConfigureRequest", payload)
+            # kubelet reports ``containerd://2.x`` while containerd's NRI
+            # ConfigureRequest uses its build version ``v2.x``.  Bind both to
+            # the same already-pinned node version and project only the
+            # registration spelling; do not accept arbitrary normalization.
+            runtime_version_matches = request.runtime_version == self.runtime_version or (
+                not self.runtime_version.startswith("v")
+                and request.runtime_version == "v" + self.runtime_version
+            )
             require(
-                (request.runtime_name, request.runtime_version)
-                == (self.runtime_name, self.runtime_version),
+                request.runtime_name == self.runtime_name and runtime_version_matches,
                 "RuntimePinMismatch",
             )
             self._emit(
                 "Configure",
                 [
                     {
-                        "runtime_name": request.runtime_name,
-                        "runtime_version": request.runtime_version,
+                        "runtime_name": self.runtime_name,
+                        "runtime_version": self.runtime_version,
                     }
                 ],
             )

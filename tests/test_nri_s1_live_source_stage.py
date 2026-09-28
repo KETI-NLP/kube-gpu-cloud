@@ -183,7 +183,7 @@ def test_observer_gate_requires_exact_leased_current_state(monkeypatch):
         live_session_started(registration_file="/x", journal_directory="/y")
 
 
-def test_coordinator_sigterm_resumes_durable_restore_with_second_signal_ignored(
+def test_coordinator_sigterm_finishes_current_bounded_restore_with_second_signal_ignored(
     tmp_path, monkeypatch
 ):
     journal = tmp_path / "journal"
@@ -202,8 +202,7 @@ def test_coordinator_sigterm_resumes_durable_restore_with_second_signal_ignored(
 
     def run_session(*_args, **_kwargs):
         calls.append("run")
-        if len(calls) == 1:
-            raise source_stage._TerminationRequested
+        handlers[0][1](source_stage.signal.SIGTERM, None)
         return {"socket_restored": True, "accepted": False}
 
     monkeypatch.setattr(source_stage, "run_session", run_session)
@@ -216,7 +215,7 @@ def test_coordinator_sigterm_resumes_durable_restore_with_second_signal_ignored(
     )
 
     assert result == {"socket_restored": True, "accepted": False}
-    assert calls == ["run", "run"]
+    assert calls == ["run"]
     assert handlers[0][0] == source_stage.signal.SIGTERM
     assert handlers[1] == (source_stage.signal.SIGTERM, source_stage.signal.SIG_IGN)
     assert handlers[-1] == (source_stage.signal.SIGTERM, "previous")

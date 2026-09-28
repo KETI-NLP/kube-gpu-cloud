@@ -5,9 +5,13 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
-v0.231/schema061은 actual fresh LWS/source session 시도에서 API default omission, startup gate budget, RKE2 token audience와
-native-sidecar 조기 cleanup의 socket lease 잔류를 확인했다. API/LWS 객체는 UID 정리됐지만 현재 socket은 같은 inode의
-root:10001 mode0770이라 명시 승인된 source5 exact journal CAS recovery 전 새 session을 금지한다. coordinator SIGTERM
+v0.232/schema061은 v0.231에서 남은 source5와 새 실패 source의 socket을 각각 same-inode root:root0755로 독립 복구하고,
+current image actual import/ref/content·GPU0 CPU smoke와 recovery-gated exact UID cleanup을 완료했다. 새 source stage는
+통과했지만 동일 containerd의 node status `2.2.3-k3s1`/NRI build `v2.2.3-k3s1` spelling 차이로 session은 미수용이다.
+strict 단일-prefix 보정과 non-unwinding SIGTERM을 구현해 집중97/97·관련718/718이 통과했고 전체5,157건은 수집만 했다.
+v0.231은 actual fresh LWS/source session 시도에서 API default omission, startup gate budget, RKE2 token audience와
+native-sidecar 조기 cleanup의 socket lease 잔류를 확인했다. 당시 API/LWS 객체는 UID 정리됐지만 socket은 같은 inode의
+root:10001 mode0770이라 source5 exact journal CAS recovery 전 새 session을 금지했다. coordinator SIGTERM
 durable restore와 final receipt 전 normal/Unknown DELETE 금지는 로컬113/113을 통과했고 전체5,148건은 수집만 했다.
 v0.230은 exact 7객체 plan의 순차 create/reconcile, source Job terminal barrier, session 원문과 reverse known-UID cleanup을
 owner-private 불변 head-CAS journal로 묶은 로컬 선행 단계다. Unknown POST 재전송·입양, replacement UID, subject/access와
@@ -34,9 +38,9 @@ Rancher kubeconfig로 target/subject·권한12/12·객체5개 부재·workstatio
 확인했다. cluster/node/GPU/DB·회계 변경0이며 H200은 필요하지 않다. v0.219 전체는 **5,069/5,069 통과**했다.
 v0.218은 private dry-run hash chain과 unknown no-retry를 구현했다. unrelated Rancher
 machine credential 회전 전 단계였다. 기준 hash/index는 과거 재현용으로 보존하고 status 상단과 `git log -1`을
-우선한다. 다음은 다른 fresh session이 아니라 source5 exact journal의 승인된 CAS recovery와 독립 same-inode 원복 확인이다.
-그 복구와 current image rebuild/import가 끝난 뒤에만 fresh actual session→raw/head/ACK·Gap/replay/restart→기존 중앙
-settlement→현재 사용 가능한 GPU 수용을 진행한다.
+우선한다. 다음은 v0.232 보정을 포함한 새 image rebuild/import와 another fresh LWS/source actual session이다. 독립
+same-inode restore와 raw/head/ACK·Gap/replay/restart가 성공한 뒤에만 기존 중앙 settlement와 현재 사용 가능한 GPU
+수용으로 진행한다.
 
 ## 1. 첫 번째로 알아야 할 사실
 

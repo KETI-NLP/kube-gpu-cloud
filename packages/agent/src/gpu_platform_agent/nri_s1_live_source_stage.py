@@ -44,10 +44,6 @@ MAX_CA_FILE = 64 * 1024
 MAX_TOKEN_FILE = 32 * 1024
 
 
-class _TerminationRequested(BaseException):
-    """Turn kubelet SIGTERM into a restart of the durable restore path."""
-
-
 def _absolute(path, reason):
     path = Path(path)
     check(path.is_absolute() and ".." not in path.parts, reason)
@@ -447,19 +443,15 @@ def coordinate_live_session(
         )
     previous_handler = signal.getsignal(signal.SIGTERM)
 
-    def termination_requested(_signum, _frame):
-        raise _TerminationRequested
+    def finish_bounded_restore(_signum, _frame):
+        # Do not asynchronously unwind SQLite/flock/socket restore code.  The
+        # immutable plan is bounded to at most 30 seconds (20 in the rendered
+        # Pod), so let that pass finish and ignore duplicate kubelet signals.
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
 
-    signal.signal(signal.SIGTERM, termination_requested)
+    signal.signal(signal.SIGTERM, finish_bounded_restore)
     try:
-        try:
-            result = run_session(directory, registered, attempt_id=attempt_id)
-        except _TerminationRequested:
-            # A native sidecar is terminated after the main observer exits.  Ignore
-            # another SIGTERM during the bounded recovery pass and resume from the
-            # immutable plan/hash-chain instead of leaving the socket leased.
-            signal.signal(signal.SIGTERM, signal.SIG_IGN)
-            result = run_session(directory, registered, attempt_id=attempt_id)
+        result = run_session(directory, registered, attempt_id=attempt_id)
     finally:
         signal.signal(signal.SIGTERM, previous_handler)
     check(result["socket_restored"] is True, "S1LiveSessionRestoreIncomplete")

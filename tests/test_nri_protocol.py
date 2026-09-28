@@ -88,6 +88,36 @@ def configure(peer):
     assert response(runtime, "ConfigureResponse").events == EVENT_MASK
 
 
+def test_containerd_wire_v_prefix_maps_only_to_registered_runtime_pin(peer):
+    session, runtime, sink, _, _ = peer
+    callback(
+        runtime,
+        1,
+        "Configure",
+        message("ConfigureRequest")(
+            runtime_name="containerd", runtime_version="vtest-build", config="secret-config"
+        ),
+    )
+    session.poll(timeout=0.3)
+    assert response(runtime, "ConfigureResponse").events == EVENT_MASK
+    assert sink.records[0]["body"]["projection"] == [
+        {"runtime_name": "containerd", "runtime_version": "test-build"}
+    ]
+
+
+@pytest.mark.parametrize("runtime_version", ["vvtest-build", "Vtest-build", "vtest-build+drift"])
+def test_containerd_wire_version_normalization_rejects_other_drift(peer, runtime_version):
+    session, runtime, _, _, _ = peer
+    callback(
+        runtime,
+        1,
+        "Configure",
+        message("ConfigureRequest")(runtime_name="containerd", runtime_version=runtime_version),
+    )
+    with pytest.raises(ValueError, match="RuntimePinMismatch"):
+        session.poll(timeout=0.3)
+
+
 def ready(peer):
     session, runtime, _, _, _ = peer
     configure(peer)

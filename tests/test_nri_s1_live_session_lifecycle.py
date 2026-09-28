@@ -4,12 +4,13 @@ import copy
 import json
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from threading import Barrier
 from uuid import uuid4
 
 import pytest
 from gpu_platform_agent.kubernetes_http import KubernetesError
-from gpu_platform_evidence import canonical
+from gpu_platform_evidence import canonical, digest
 from test_render_nri_s1_live_session import fixture
 
 from scripts import nri_s1_live_session_lifecycle as lifecycle
@@ -362,6 +363,83 @@ def session_terminal(api, journal, *, success=True):
     ] = json.dumps(coordinator, sort_keys=True) + "\n"
 
 
+def recovery_files(tmp_path, journal):
+    source_id = journal.header["source_id"]
+    registration = json.loads(
+        (Path(journal.options["source_directory"]) / "registration.json").read_text()
+    )
+    plan = {
+        "contract": lifecycle.SOCKET_SESSION_PLAN_CONTRACT,
+        "revision": 1,
+        "source_id": source_id,
+        "epoch": registration["registration"]["epoch"],
+        "registration_digest": journal.header["registration_digest"],
+        "node_uid": journal.target["node_uid"],
+        "boot_id": journal.target["boot_id"],
+        "attempt_id": journal.header["attempt_id"],
+        "issued_at": "2026-09-28T01:00:00+00:00",
+        "deadline": "2026-09-28T01:00:20+00:00",
+        "socket_path": "/run/nri/nri.sock",
+        "original_socket": {
+            "device": 26,
+            "inode": 123,
+            "uid": 0,
+            "gid": 0,
+            "mode": 0o755,
+            "ctime_ns": 1,
+        },
+        "policy": {
+            "original_uid": 0,
+            "original_gid": 0,
+            "original_mode": 0o755,
+            "leased_gid": 10001,
+            "leased_mode": 0o770,
+        },
+        "ready_file": f"{renderer.JOURNAL_ROOT}/{source_id}/nri-runtime-ready.json",
+        "timeout_seconds": 20,
+        "runtime_authority": False,
+        "allocation_or_fence_authority": False,
+        "gpu_released": False,
+        "accounting_touched": False,
+    }
+    decision = {
+        "contract": lifecycle.SOCKET_SESSION_DECISION_CONTRACT,
+        "decision": "TimedOut",
+        "plan_sha256": digest(plan),
+        "lease_event_head": "1" * 64,
+        "ready_receipt_sha256": None,
+        "accounting_eligible": False,
+        "release_verified": False,
+    }
+    receipt = {
+        "contract": lifecycle.SOCKET_SESSION_RECEIPT_CONTRACT,
+        "source_id": source_id,
+        "attempt_id": journal.header["attempt_id"],
+        "registration_digest": journal.header["registration_digest"],
+        "node_uid": journal.target["node_uid"],
+        "boot_id": journal.target["boot_id"],
+        "plan_sha256": digest(plan),
+        "decision_sha256": digest(decision),
+        "decision": "TimedOut",
+        "ready_receipt_sha256": None,
+        "lease_event_head": "2" * 64,
+        "socket_restored": True,
+        "runtime_synchronized": False,
+        "accepted": False,
+        "runtime_authority": False,
+        "allocation_or_fence_authority": False,
+        "gpu_released": False,
+        "accounting_touched": False,
+    }
+    paths = []
+    for name, value in (("plan", plan), ("decision", decision), ("receipt", receipt)):
+        path = tmp_path / f"recovery-{name}.json"
+        path.write_bytes(canonical(value))
+        path.chmod(0o600)
+        paths.append(path)
+    return (*paths, journal.options["host_impact_file"])
+
+
 def delete_all(api, journal):
     results = []
     while journal.cleanup_plan():
@@ -619,6 +697,130 @@ def test_session_cleanup_waits_for_coordinator_final_restore_report(tmp_path):
     assert observed["terminal_observed"] is False
     assert observed["coordinator_final_observed"] is False
     assert journal.snapshot()["event_head"] == before
+    with pytest.raises(ValueError, match="SessionRestoreReportRequired"):
+        journal.cleanup_plan()
+    journal.close()
+
+
+def test_independent_recovery_chain_allows_only_failed_session_uid_cleanup(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal, success=False)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    coordinator = next(
+        row for row in pod["status"]["initContainerStatuses"] if row["name"] == "socket-coordinator"
+    )
+    coordinator["state"] = {
+        "terminated": {
+            "exitCode": 137,
+            "reason": "Error",
+            "finishedAt": "2026-09-28T01:03:05Z",
+        }
+    }
+    api.logs[
+        (journal.target["system_namespace"], pod["metadata"]["name"], "socket-coordinator")
+    ] = ""
+    plan_path, decision_path, receipt_path, impact_path = recovery_files(tmp_path, journal)
+
+    result = lifecycle.record_session_recovery(
+        api,
+        journal,
+        expected_subject=SUBJECT,
+        recovery_plan=plan_path,
+        recovery_decision=decision_path,
+        recovery_receipt=receipt_path,
+        post_recovery_host_impact=impact_path,
+        expected_event_head=journal.snapshot()["event_head"],
+    )
+
+    assert result["recovery_restore_verified"] is True
+    snapshot = journal.snapshot()
+    assert snapshot["socket_restore_verified"] is True
+    assert snapshot["session_api_terminal_success"] is False
+    assert journal.cleanup_plan()[0]["uid"] == pod["metadata"]["uid"]
+    journal.close()
+
+
+def test_recovery_chain_source_or_receipt_drift_keeps_cleanup_blocked(tmp_path):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal, success=False)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    api.logs[
+        (journal.target["system_namespace"], pod["metadata"]["name"], "socket-coordinator")
+    ] = ""
+    plan_path, decision_path, receipt_path, impact_path = recovery_files(tmp_path, journal)
+    receipt = json.loads(receipt_path.read_text())
+    receipt["source_id"] = str(uuid4())
+    receipt_path.write_bytes(canonical(receipt))
+
+    with pytest.raises(ValueError, match="RecoveryEvidenceInvalid"):
+        lifecycle.record_session_recovery(
+            api,
+            journal,
+            expected_subject=SUBJECT,
+            recovery_plan=plan_path,
+            recovery_decision=decision_path,
+            recovery_receipt=receipt_path,
+            post_recovery_host_impact=impact_path,
+            expected_event_head=journal.snapshot()["event_head"],
+        )
+    with pytest.raises(ValueError, match="SessionRestoreReportRequired"):
+        journal.cleanup_plan()
+    journal.close()
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("epoch", str(uuid4())),
+        ("deadline", "2026-09-28T01:00:21+00:00"),
+        ("ready_file", "/var/lib/gpu-platform/nri-s1/other/nri-runtime-ready.json"),
+    ],
+)
+def test_recovery_chain_rejects_unbound_plan_identity_or_window(tmp_path, field, value):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal, success=False)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    api.logs[
+        (journal.target["system_namespace"], pod["metadata"]["name"], "socket-coordinator")
+    ] = ""
+    plan_path, decision_path, receipt_path, impact_path = recovery_files(tmp_path, journal)
+    plan = json.loads(plan_path.read_text())
+    decision = json.loads(decision_path.read_text())
+    receipt = json.loads(receipt_path.read_text())
+    plan[field] = value
+    decision["plan_sha256"] = digest(plan)
+    receipt["plan_sha256"] = digest(plan)
+    receipt["decision_sha256"] = digest(decision)
+    plan_path.write_bytes(canonical(plan))
+    decision_path.write_bytes(canonical(decision))
+    receipt_path.write_bytes(canonical(receipt))
+
+    with pytest.raises(ValueError, match="RecoveryEvidenceInvalid"):
+        lifecycle.record_session_recovery(
+            api,
+            journal,
+            expected_subject=SUBJECT,
+            recovery_plan=plan_path,
+            recovery_decision=decision_path,
+            recovery_receipt=receipt_path,
+            post_recovery_host_impact=impact_path,
+            expected_event_head=journal.snapshot()["event_head"],
+        )
     with pytest.raises(ValueError, match="SessionRestoreReportRequired"):
         journal.cleanup_plan()
     journal.close()

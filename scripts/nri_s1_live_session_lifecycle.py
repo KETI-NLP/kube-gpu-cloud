@@ -16,6 +16,7 @@ import sqlite3
 import stat
 import sys
 import urllib.parse
+from datetime import datetime, timedelta
 from pathlib import Path
 from uuid import UUID
 
@@ -31,12 +32,19 @@ from gpu_platform_agent.nri_s1_pilot_transport import (  # noqa: E402
     PilotTLSConfig,
 )
 from gpu_platform_agent.nri_s1_socket_lease_session import (  # noqa: E402
+    DECISION_CONTRACT as SOCKET_SESSION_DECISION_CONTRACT,
+)
+from gpu_platform_agent.nri_s1_socket_lease_session import (
+    PLAN_CONTRACT as SOCKET_SESSION_PLAN_CONTRACT,
+)
+from gpu_platform_agent.nri_s1_socket_lease_session import (
     RECEIPT_CONTRACT as SOCKET_SESSION_RECEIPT_CONTRACT,
 )
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 from gpu_platform_evidence.observation import check  # noqa: E402
 
 from scripts.exact_artifact_files import read_private  # noqa: E402
+from scripts.probe_nri_s1_host_impact import verify_host_impact_receipt  # noqa: E402
 from scripts.render_nri_s1_live_session import (  # noqa: E402
     JOURNAL_ROOT,
     PLAN_FILES,
@@ -83,6 +91,30 @@ def _is_digest(value):
         and len(value) == 64
         and all(character in "0123456789abcdef" for character in value)
     )
+
+
+def _unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        check(key not in result, "LiveSessionLifecycleRecoveryEvidenceInvalid")
+        result[key] = value
+    return result
+
+
+def _private_json(path):
+    try:
+        return json.loads(read_private(Path(path), maximum=65536), object_pairs_hook=_unique_pairs)
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise ValueError("LiveSessionLifecycleRecoveryEvidenceInvalid") from error
+
+
+def _recovery_time(value):
+    try:
+        parsed = datetime.fromisoformat(value)
+    except (TypeError, ValueError) as error:
+        raise ValueError("LiveSessionLifecycleRecoveryEvidenceInvalid") from error
+    check(parsed.tzinfo is not None, "LiveSessionLifecycleRecoveryEvidenceInvalid")
+    return parsed
 
 
 def _private_directory(path):
@@ -962,7 +994,10 @@ class LiveSessionLifecycleJournal:
         if session["current"] is not None and session["absence"] is None:
             check(
                 session["terminal"] is not None
-                and session["terminal"].get("coordinator_restore_reported") is True,
+                and (
+                    session["terminal"].get("coordinator_restore_reported") is True
+                    or session["terminal"].get("recovery_restore_verified") is True
+                ),
                 "LiveSessionLifecycleSessionRestoreReportRequired",
             )
         return [
@@ -1035,7 +1070,9 @@ class LiveSessionLifecycleJournal:
             "unknown_delete_outcome": unknown_delete,
             "api_objects_cleanup_complete": api_cleanup,
             "host_source_cleanup_verified": False,
-            "socket_restore_verified": False,
+            "socket_restore_verified": bool(
+                session is not None and session.get("recovery_restore_verified") is True
+            ),
             "runtime_synchronized_verified": False,
             "allocation_or_fence_authority": False,
             "physical_or_gpu_release_verified": False,
@@ -1984,6 +2021,233 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
     }
 
 
+def record_session_recovery(
+    api,
+    journal,
+    *,
+    expected_subject,
+    recovery_plan,
+    recovery_decision,
+    recovery_receipt,
+    post_recovery_host_impact,
+    expected_event_head=None,
+):
+    """Record an independently probed restore after the sidecar final log was lost."""
+    check(
+        expected_subject == journal.header["expected_subject"],
+        "LiveSessionLifecycleSubjectChanged",
+    )
+    _current_plan(journal)
+    states, _head = journal._validate()
+    state = states[SESSION_INDEX]
+    check(
+        state["current"] is not None and state["terminal"] is None and not state["delete_intent"],
+        "LiveSessionLifecycleSessionRecoveryStateInvalid",
+    )
+    before, before_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    _authority(api, expected_subject, verb="get", item=journal.plan[SESSION_INDEX])
+    pod = api.request("GET", _path(journal.plan[SESSION_INDEX]))
+    safe = _safe_response(journal.plan[SESSION_INDEX], pod)
+    check(
+        safe["uid"] == state["current"]["uid"]
+        and pod.get("status", {}).get("phase") in {"Succeeded", "Failed"}
+        and _coordinator_final(api, journal, pod) is None,
+        "LiveSessionLifecycleSessionRecoveryStateInvalid",
+    )
+
+    plan = _private_json(recovery_plan)
+    decision = _private_json(recovery_decision)
+    receipt = _private_json(recovery_receipt)
+    registration_raw = read_private(
+        Path(journal.options["source_directory"]) / "registration.json", maximum=65536
+    )
+    try:
+        registration = json.loads(registration_raw, object_pairs_hook=_unique_pairs)
+        source_registration = registration["registration"]
+    except (json.JSONDecodeError, KeyError, TypeError) as error:
+        raise ValueError("LiveSessionLifecycleRecoveryEvidenceInvalid") from error
+    impact = verify_host_impact_receipt(
+        post_recovery_host_impact, target_file=journal.options["target_file"]
+    )
+    plan_fields = {
+        "contract",
+        "revision",
+        "source_id",
+        "epoch",
+        "registration_digest",
+        "node_uid",
+        "boot_id",
+        "attempt_id",
+        "issued_at",
+        "deadline",
+        "socket_path",
+        "original_socket",
+        "policy",
+        "ready_file",
+        "timeout_seconds",
+        "runtime_authority",
+        "allocation_or_fence_authority",
+        "gpu_released",
+        "accounting_touched",
+    }
+    decision_fields = {
+        "contract",
+        "decision",
+        "plan_sha256",
+        "lease_event_head",
+        "ready_receipt_sha256",
+        "accounting_eligible",
+        "release_verified",
+    }
+    receipt_fields = {
+        "contract",
+        "source_id",
+        "attempt_id",
+        "registration_digest",
+        "node_uid",
+        "boot_id",
+        "plan_sha256",
+        "decision_sha256",
+        "decision",
+        "ready_receipt_sha256",
+        "lease_event_head",
+        "socket_restored",
+        "runtime_synchronized",
+        "accepted",
+        "runtime_authority",
+        "allocation_or_fence_authority",
+        "gpu_released",
+        "accounting_touched",
+    }
+    original = plan.get("original_socket")
+    policy = plan.get("policy")
+    socket = impact.get("socket")
+    issued = _recovery_time(plan.get("issued_at"))
+    deadline = _recovery_time(plan.get("deadline"))
+    check(
+        type(plan) is dict
+        and set(plan) == plan_fields
+        and plan.get("contract") == SOCKET_SESSION_PLAN_CONTRACT
+        and plan.get("revision") == 1
+        and canonical(registration) == registration_raw
+        and digest(registration) == journal.header["registration_digest"]
+        and type(source_registration) is dict
+        and plan.get("source_id") == journal.header["source_id"]
+        and plan.get("epoch") == source_registration.get("epoch")
+        and _uuid(plan.get("epoch"), "LiveSessionLifecycleRecoveryEvidenceInvalid")
+        and plan.get("attempt_id") == journal.header["attempt_id"]
+        and plan.get("registration_digest") == journal.header["registration_digest"]
+        and plan.get("node_uid") == journal.target["node_uid"]
+        and plan.get("boot_id") == journal.target["boot_id"]
+        and type(original) is dict
+        and set(original) == {"device", "inode", "uid", "gid", "mode", "ctime_ns"}
+        and all(type(value) is int and value >= 0 for value in original.values())
+        and type(policy) is dict
+        and policy
+        == {
+            "original_uid": 0,
+            "original_gid": 0,
+            "original_mode": 0o755,
+            "leased_gid": 10001,
+            "leased_mode": 0o770,
+        }
+        and plan.get("socket_path") == "/run/nri/nri.sock"
+        and plan.get("ready_file")
+        == JOURNAL_ROOT + "/" + journal.header["source_id"] + "/nri-runtime-ready.json"
+        and type(plan.get("timeout_seconds")) is int
+        and 1 <= plan["timeout_seconds"] <= 30
+        and deadline == issued + timedelta(seconds=plan["timeout_seconds"])
+        and all(
+            plan.get(key) is False
+            for key in (
+                "runtime_authority",
+                "allocation_or_fence_authority",
+                "gpu_released",
+                "accounting_touched",
+            )
+        )
+        and type(decision) is dict
+        and set(decision) == decision_fields
+        and decision.get("contract") == SOCKET_SESSION_DECISION_CONTRACT
+        and decision.get("decision") in {"TimedOut", "ApplyOutcomeUnknown", "ReadyInvalid"}
+        and decision.get("plan_sha256") == digest(plan)
+        and _is_digest(decision.get("lease_event_head"))
+        and decision.get("ready_receipt_sha256") is None
+        and decision.get("accounting_eligible") is False
+        and decision.get("release_verified") is False
+        and type(receipt) is dict
+        and set(receipt) == receipt_fields
+        and receipt.get("contract") == SOCKET_SESSION_RECEIPT_CONTRACT
+        and receipt.get("source_id") == journal.header["source_id"]
+        and receipt.get("attempt_id") == journal.header["attempt_id"]
+        and receipt.get("registration_digest") == journal.header["registration_digest"]
+        and receipt.get("node_uid") == journal.target["node_uid"]
+        and receipt.get("boot_id") == journal.target["boot_id"]
+        and receipt.get("plan_sha256") == digest(plan)
+        and receipt.get("decision_sha256") == digest(decision)
+        and receipt.get("decision") == decision["decision"]
+        and receipt.get("ready_receipt_sha256") is None
+        and _is_digest(receipt.get("lease_event_head"))
+        and receipt.get("socket_restored") is True
+        and receipt.get("runtime_synchronized") is False
+        and receipt.get("accepted") is False
+        and all(
+            receipt.get(key) is False
+            for key in (
+                "runtime_authority",
+                "allocation_or_fence_authority",
+                "gpu_released",
+                "accounting_touched",
+            )
+        )
+        and impact.get("expected_subject") == expected_subject
+        and impact.get("target_current_before_and_after") is True
+        and type(socket) is dict
+        and socket.get("device") == original["device"]
+        and socket.get("inode") == original["inode"]
+        and socket.get("uid") == original["uid"] == policy["original_uid"]
+        and socket.get("gid") == original["gid"] == policy["original_gid"]
+        and socket.get("mode") == original["mode"] == policy["original_mode"],
+        "LiveSessionLifecycleRecoveryEvidenceInvalid",
+    )
+    evidence = {
+        "accepted": False,
+        "pod_phase": pod["status"]["phase"],
+        "resource_version": safe["resourceVersion"],
+        "coordinator_restore_reported": False,
+        "recovery_restore_verified": True,
+        "recovery_decision": receipt["decision"],
+        "recovery_plan_sha256": digest(plan),
+        "recovery_decision_sha256": digest(decision),
+        "recovery_receipt_sha256": digest(receipt),
+        "post_recovery_host_impact_sha256": impact["receipt_sha256"],
+        "socket_device": socket["device"],
+        "socket_inode": socket["inode"],
+        "socket_restore_verified": True,
+        "runtime_synchronized_verified": False,
+        "allocation_or_fence_authority": False,
+        "accounting_or_credit_authority": False,
+    }
+    after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    check(before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged")
+    check(
+        journal.record_terminal(
+            SESSION_INDEX,
+            state["current"]["uid"],
+            evidence,
+            expected_event_head=expected_event_head,
+        )
+        == "TerminalDurable",
+        "LiveSessionLifecycleSessionTerminalNotNew",
+    )
+    return {
+        "terminal_observed": True,
+        "session_api_terminal_success": False,
+        "recovery_restore_verified": True,
+        "evidence": evidence,
+    }
+
+
 def _children_absent(api, journal):
     return len(_stage_pods(api, journal)) == 0
 
@@ -2137,6 +2401,10 @@ def run_lifecycle_step(
     expected_event_head,
     action,
     expected_unknown_uid=None,
+    recovery_plan=None,
+    recovery_decision=None,
+    recovery_receipt=None,
+    post_recovery_host_impact=None,
     transport_factory=PilotKubernetesHTTPS,
 ):
     """Perform one reviewed API transition through a newly verified transport."""
@@ -2147,6 +2415,7 @@ def run_lifecycle_step(
             "ReconcileCreate",
             "ObserveStage",
             "ObserveSession",
+            "RecordRecovery",
             "DeleteNext",
             "QuarantineUnknown",
         },
@@ -2189,6 +2458,29 @@ def run_lifecycle_step(
                 expected_uid=expected_unknown_uid,
                 expected_event_head=expected_event_head,
             )
+        elif action == "RecordRecovery":
+            check(
+                all(
+                    type(value) is str and value
+                    for value in (
+                        recovery_plan,
+                        recovery_decision,
+                        recovery_receipt,
+                        post_recovery_host_impact,
+                    )
+                ),
+                "LiveSessionLifecycleRecoveryEvidenceRequired",
+            )
+            result = record_session_recovery(
+                api,
+                journal,
+                expected_subject=expected_subject,
+                recovery_plan=recovery_plan,
+                recovery_decision=recovery_decision,
+                recovery_receipt=recovery_receipt,
+                post_recovery_host_impact=post_recovery_host_impact,
+                expected_event_head=expected_event_head,
+            )
         else:
             result = functions[action](
                 api,
@@ -2210,7 +2502,7 @@ def run_lifecycle_step(
             "cluster_mutation_performed": action == "CreateNext"
             or result.get("delete_request_issued", False),
             "host_source_cleanup_verified": False,
-            "socket_restore_verified": False,
+            "socket_restore_verified": result.get("recovery_restore_verified", False),
             "allocation_or_fence_authority": False,
             "accounting_or_credit_authority": False,
         }
@@ -2256,11 +2548,16 @@ def main(argv=None):
     action.add_argument("--reconcile-create", action="store_true")
     action.add_argument("--observe-stage", action="store_true")
     action.add_argument("--observe-session", action="store_true")
+    action.add_argument("--record-recovery", action="store_true")
     action.add_argument("--execute-delete", action="store_true")
     action.add_argument("--quarantine-unknown-uid")
     parser.add_argument("--ca-file")
     parser.add_argument("--token-file")
     parser.add_argument("--expected-event-head")
+    parser.add_argument("--recovery-plan")
+    parser.add_argument("--recovery-decision")
+    parser.add_argument("--recovery-receipt")
+    parser.add_argument("--post-recovery-host-impact")
     args = parser.parse_args(argv)
     options = _journal_options(args)
     execution = any(
@@ -2269,6 +2566,7 @@ def main(argv=None):
             args.reconcile_create,
             args.observe_stage,
             args.observe_session,
+            args.record_recovery,
             args.execute_delete,
             args.quarantine_unknown_uid,
         )
@@ -2285,6 +2583,8 @@ def main(argv=None):
             if args.observe_stage
             else "ObserveSession"
             if args.observe_session
+            else "RecordRecovery"
+            if args.record_recovery
             else "QuarantineUnknown"
             if args.quarantine_unknown_uid
             else "DeleteNext"
@@ -2299,6 +2599,10 @@ def main(argv=None):
             expected_event_head=args.expected_event_head,
             action=selected,
             expected_unknown_uid=args.quarantine_unknown_uid,
+            recovery_plan=args.recovery_plan,
+            recovery_decision=args.recovery_decision,
+            recovery_receipt=args.recovery_receipt,
+            post_recovery_host_impact=args.post_recovery_host_impact,
         )
         print(json.dumps(result, sort_keys=True))
         return

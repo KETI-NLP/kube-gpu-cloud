@@ -1,3 +1,33 @@
+# v0.232 현재 상태 — actual socket 복구와 runtime pin 보정
+
+2026-09-28 KST. 기준 commit `a2461a3`, DB schema061.
+[설계](nri-s1-actual-recovery-runtime-pin-v0232.md)와
+[증거 JSON](../evidence/nri-s1-actual-recovery-runtime-pin-v0232-2026-09-28.json)을 추가했다.
+
+v0.231에서 남은 source5 socket을 immutable journal CAS recovery로 같은 device26/inode2076240의 root:root0755로
+원복하고 독립 host stat 뒤 recovery Pod2+ConfigMap1을 exact UID로 정리했다. 현재 source image
+`a07adb14…ab47fb`도 dry-run4/4→TLS durable ACK→workstation1 import/ref/content→GPU0 CPU smoke→import4+smoke1
+UID cleanup을 actual 완료했다. runtime restart/image GC는 없고 node ref/content는 보존됐다.
+
+새 CPU LWS/source는 결과20/20·생성10/정리10, source-stage current imageID/exit0을 통과했지만 NRI Configure의
+`v2.2.3-k3s1`와 node status의 `2.2.3-k3s1` spelling 차이를 RuntimePinMismatch로 거절해 session은 미수용이다.
+같은 source도 exact recovery와 독립 same-inode root:root0755 확인을 마쳤다. 새 `RecordRecovery` action이 private
+plan/decision/receipt와 source/attempt/registration/epoch/node/boot/device/inode/current host receipt를 대조한 뒤에만
+실패 Pod와 나머지 7객체의 UID cleanup을 허용했다. host source child는 아직 보존한다.
+
+로컬 코드는 등록 version과 그 값에만 붙인 단일 `v` prefix를 동일 current runtime으로 허용하되 다른 drift를 거절하고,
+SIGTERM이 SQLite/flock/restore를 비동기 unwind하지 않게 했다. 집중 **97/97**, NRI+user LWS 관련 **718/718** 통과
+(경고2), Ruff/format/mypy/compileall이 통과했다. 전체 **5,157건은 수집만** 했고 최신 전체 실행은 v0.224의
+**5,070/5,070**이다. 보존35DB·managed DB·GPU·중앙 usage/release·원장·Credit 변경은0이다.
+
+다음 필수 작업은 이 두 보정을 포함한 새 image rebuild/import와 another fresh LWS/source session actual 수락이다.
+독립 same-inode restore와 raw/head/ACK·Gap/replay/restart가 성공하기 전 P1-O3/V1/V2나 기존 중앙 settlement로
+진행하지 않는다. 그 뒤 현재 지원 GPU P1-V2, P2 설치/사용자 여정, P3 배포 수용 순서다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.231 현재 상태 — actual session 실패 격리와 socket 복구 경계
 
 2026-09-28 KST. 기준 commit `bf153f8`, DB schema061.
