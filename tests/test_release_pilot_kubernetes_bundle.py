@@ -189,6 +189,27 @@ def test_route_identity_uses_rotating_projected_token_without_static_secret(tmp_
     assert result["route_rbac_installed"] is False
 
 
+def test_runtime_network_policy_keeps_existing_database_identity_selector(tmp_path, manifest):
+    render(arguments(tmp_path, manifest))
+    root = tmp_path / "bundle"
+    database = load(root / "10-database.json")["items"]
+    stateful = next(item for item in database if item["kind"] == "StatefulSet")
+    labels = stateful["spec"]["template"]["metadata"]["labels"]
+    runtime = load(root / "50-runtime.json")["items"]
+    allow = next(
+        item
+        for item in runtime
+        if item["kind"] == "NetworkPolicy" and item["metadata"]["name"] == "allow-postgres"
+    )
+    egress = next(
+        item
+        for item in runtime
+        if item["kind"] == "NetworkPolicy" and item["metadata"]["name"] == "allow-runtime-egress"
+    )
+    assert allow["spec"]["podSelector"]["matchLabels"] == labels
+    assert egress["spec"]["egress"][0]["to"][0]["podSelector"]["matchLabels"] == labels
+
+
 def test_rejects_reuse_and_bad_route_identity(tmp_path, manifest):
     args = arguments(tmp_path, manifest)
     render(args)

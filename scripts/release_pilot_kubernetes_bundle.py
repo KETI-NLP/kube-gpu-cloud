@@ -39,6 +39,7 @@ PROCESS_ROLES = (
 SAFE_NAME = set("abcdefghijklmnopqrstuvwxyz0123456789-.")
 RELEASE = "v0.236"
 INSTANCE = "pilot-v0236"
+DATABASE_INSTANCE = "pilot-v0235"
 OIDC_SERVER = """import ssl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -856,7 +857,7 @@ EOSQL
     ]
     postgres_labels = {
         "app.kubernetes.io/name": "gpu-platform-postgres",
-        "app.kubernetes.io/instance": INSTANCE,
+        "app.kubernetes.io/instance": DATABASE_INSTANCE,
     }
     postgres_objects = [
         _secret("postgres-credentials", namespace, postgres_env, "database"),

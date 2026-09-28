@@ -1,0 +1,179 @@
+{
+  "accounting_or_credit_mutated_by_cli_journey": false,
+  "actual_cluster": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "current_subject": "user-25cp2",
+    "namespace": "gpu-platform-pilot-release-v0235",
+    "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "node_boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "node_name": "workstation1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2"
+  },
+  "actual_failures_preserved": [
+    {
+      "authority_changed": false,
+      "reason": "local smoke command named a module that is not part of the installed product",
+      "stage": "local image smoke harness"
+    },
+    {
+      "artifact_transfer_started": false,
+      "reason": "listener timeout argument exceeded its bounded maximum",
+      "stage": "first artifact listener invocation"
+    },
+    {
+      "reason": "independent verifier ran before the import Pod terminal status propagated",
+      "stage": "first node import verification"
+    },
+    {
+      "accounting_writes": false,
+      "api_error": "DatabaseUnavailable",
+      "failed_cli_pod_uids": [
+        "211e1c73-e371-450b-9f93-32c1b86f05ae",
+        "1a4b4a86-eeb2-4dd5-9b21-8038d079bea2"
+      ],
+      "reason": "v0.236 product instance was incorrectly used as the existing v0.235 database NetworkPolicy selector",
+      "stage": "first runtime rollout",
+      "worker_restart_count_each": 6
+    }
+  ],
+  "actual_image_import": {
+    "artifact_bytes": 120037077,
+    "artifact_gzip_sha256": "38bc61f05b16da5624990c964fd180dabbd0c04c524c56b4458215574c595dd0",
+    "artifact_tar_sha256": "db8db22798fd08a06a4ee84c87afca5de1c180ba8c9efaf78531797ad3debd64",
+    "cpu_smoke_accepted": true,
+    "cpu_smoke_cleanup_receipt_sha256": "d585c418ec45f5719dc6615552f4d86e4c7d343ff14f6c1704641d45ada52ab8",
+    "durable_transfer_ack": true,
+    "import_cleanup_receipt_sha256": "08d321e3ad334309cb43f5c3b0ca21aa86d1a215b5c2502e6040b4d52b2a4e44",
+    "import_pod_uid": "e64e9144-8e02-458a-b5e4-f7690dfcec53",
+    "import_receipt_sha256": "ae29548d1ddcb56e6f7eea8b53f96f1363980264614bbed7e3c9a7f97485f722",
+    "imported_manifest_digest": "sha256:92202c29394a9015ccc962c6b8b62c4c0301c9f1fe7be3c5bd87d9f82791126d",
+    "product_image_config_id": "sha256:e2a742f798483f9f8df80ef99c393e42a1d12d026c70ad73319acc473cb71b33",
+    "temporary_objects_absent": true
+  },
+  "actual_oidc": {
+    "cluster_contains_signing_private_key": false,
+    "deployment_uid": "1ae28da7-05b0-4741-a5e6-de5693ecef82",
+    "jwks_alg": "RS256",
+    "jwks_key_ops": [
+      "verify"
+    ],
+    "jwks_private_parameters_absent": true,
+    "oidc_ca_sha256": "b96a212bbc157d7fc0982e04c46a8bdef57887f608c694669aaf54bcc151b99a",
+    "pod_uid": "c9f4d11b-18e9-44ea-9ae2-7d2f351117c0",
+    "ready": true,
+    "restart_count": 0,
+    "test_issuer_only": true
+  },
+  "actual_runtime": {
+    "all_final_restart_count_zero": true,
+    "all_ready": true,
+    "database_network_policy_instance": "pilot-v0235",
+    "final_pod_uids": {
+      "api": "42ba8bf1-0617-40c9-9178-0c5e1f4921d3",
+      "serving-scope-worker": "0ecddfc2-7eda-4d70-9a8d-2df9129a3d6f",
+      "user-serving-worker": "987e6aa1-46f5-46f9-aece-a4de460c1dde",
+      "worker": "aa44265a-83ff-449c-a79a-f3e69a5842c4"
+    },
+    "projected_route_token": {
+      "atomic_refresh_observed": true,
+      "file_gid": 10001,
+      "file_mode": "0600",
+      "file_uid": 10001,
+      "static_secret_token_absent": true
+    },
+    "route_rbac_installed": false,
+    "secret_database_inputs_preserved": true,
+    "secret_uid": "5b788f85-9615-44f6-acbe-d2b1b17bf458"
+  },
+  "actual_user_api_cli_journey": {
+    "capabilities": {
+      "cluster_access": false,
+      "gpu_execution": false,
+      "kubernetes": false,
+      "serving": false
+    },
+    "credit": {
+      "available": 1000000,
+      "charged": 0,
+      "enforced": true,
+      "grant": 1000000,
+      "held": 0,
+      "provisional": 0
+    },
+    "invalid_token_http_status": 401,
+    "invalid_token_cli_exit": 3,
+    "operator_subject": "pilot-operator",
+    "project_id": "46748e5e-85ce-4574-a7ae-9c6bd62c90ad",
+    "project_name": "pilot-project",
+    "successful_cli_pod_uid": "f757c6c8-1bcf-4e7d-8a70-55bfa9f2db58",
+    "temporary_network_policy_uid": "456b7e33-f904-4d78-b6ee-6162bdedb14b",
+    "temporary_objects_absent": true,
+    "temporary_token_secret_uid": "6b350389-16c6-49a8-94f2-335fbfed43e4",
+    "user_subject": "pilot-user"
+  },
+  "backup_rpo_rto_accepted": false,
+  "contract": "gpu-platform-release-pilot-oidc-cli-evidence/v1",
+  "full_suite_after_change": {
+    "collected": 5169,
+    "errors": 0,
+    "executed": true,
+    "failed": 0,
+    "passed": 5169,
+    "preserved_database_contacts": 0,
+    "shards": [
+      {
+        "file_count": 101,
+        "passed": 1956,
+        "warnings": 2
+      },
+      {
+        "file_count": 64,
+        "passed": 1001,
+        "warnings": 2
+      },
+      {
+        "file_count": 44,
+        "passed": 1051,
+        "warnings": 2
+      },
+      {
+        "file_count": 54,
+        "passed": 1161,
+        "warnings": 2
+      }
+    ],
+    "skipped": 0,
+    "temporary_postgresql_directories_remaining": 0,
+    "temporary_postgresql_only": true,
+    "temporary_postgresql_processes_remaining": 0,
+    "unique_test_files": 263
+  },
+  "local_verification": {
+    "compileall": "passed",
+    "design_check": {
+      "handoff_hashes": 11,
+      "local_links": 2953,
+      "requirement_rows": 268,
+      "status": "passed"
+    },
+    "focused_oidc_renderer_and_secret_updater": {
+      "passed": 45,
+      "warnings": 2
+    },
+    "mypy": "passed",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed"
+  },
+  "local_private_workspace_removed": true,
+  "non_counted_sequential_run": {
+    "passed_before_interrupt": 587,
+    "reason": "replaced by four disjoint shards to reduce wall time"
+  },
+  "managed_database": false,
+  "physical_gpu_return_or_fence_authority": false,
+  "production_oidc_provider_accepted": false,
+  "test_signing_key_and_tokens_retired": true,
+  "release_manifest_sha256": "1ecb925f5eac683c7feb6ea4ff28590d1712c92f1691a255d6090092b1a1de51",
+  "schema_version": 61,
+  "user_lws_actual": false
+}

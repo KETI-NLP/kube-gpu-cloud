@@ -17,6 +17,26 @@
 새 시험마다 사용하는 fake/synthetic/source fixture를 docstring과 증거에 적는다.
 `--collect-only`는 실행이 아니고 로컬 성공은 remote CI 성공이 아니다.
 
+v0.236은 기존 namespace/DB를 유지하므로 renderer의 database StatefulSet label과 runtime의 ingress/egress PostgreSQL
+selector가 정확히 같아야 한다. release label을 기존 DB selector에 적용하지 않는다. 기존 Secret 갱신은 namespace UID,
+Secret UID와 resourceVersion을 고정한 `update_release_pilot_secret.py --dry-run` 뒤 `--apply`만 사용하며 DB CA, `*.dsn`,
+cursor 보존과 `route.token` 부재를 확인한다. Secret 원문이나 token hash를 transcript에 출력하지 않는다.
+
+OIDC actual 증거는 issuer Pod Ready만이 아니라 cluster Secret의 private JWK 부재, API CA hash pin, operator/user `whoami`,
+project/Credit, invalid-token 401/CLI exit3을 포함한다. route projected token은 원문/hash 없이 owner/mode와 refresh 전후
+inode/mtime만 확인한다. `route_rbac_installed=false`에서는 SA token 존재를 LWS 권한으로 해석하지 않는다. image import는
+durable ACK, terminal Pod, 독립 ref/content/config ID, GPU0 smoke와 두 exact UID cleanup을 각각 요구한다. API404나 Pod
+terminal은 node content, GPU 반환, allocation/fence, 회계 권한의 증거가 아니다.
+
+다음 actual CPU LWS 전에 route SA의 현재 SelfSubjectAccessReview positive/negative matrix, namespace UID, RBAC UID와 회수
+뒤 실패를 고정한다. 제품 API를 통한 예약·실행·진행/ETA·중지·release가 기존 중앙 usage/release·원장·Credit을 사용함을
+DB transaction과 API 결과로 대조하며 별도 회계기를 만들지 않는다.
+
+v0.236 current 전체 회귀는 테스트 파일263개를 `[a-n]`101, `[o-r]`64, `[s-t]`44, `[u-w]`54의 비중복 shard로
+실행했고 각각 1,956/1,001/1,051/1,161, 합계 **5,169/5,169** 통과했다. 실패·오류·건너뜀0, shard별 기존 경고2이며
+각 process는 새 `/tmp/gputest-*` PostgreSQL만 사용했다. 종료 뒤 pytest/PostgreSQL process와 fixture directory는0이다.
+먼저 시작한 단일 process의 587 passed는 병렬 전환을 위해 중단한 부분 실행이며 이 합계에 넣지 않는다.
+
 v0.235 Kubernetes bundle은 반드시 새 owner-private `/tmp` output, exact release manifest, current cluster CA와 controller
 version을 사용한다. phase 전체를 한 번에 apply하지 않고 namespace/database readiness→migration→bootstrap/replay→check→
 runtime 순으로 server dry-run 후 실행한다. renderer receipt는 apply 증거가 아니다. actual은 object UID/imageID/PVC bind,

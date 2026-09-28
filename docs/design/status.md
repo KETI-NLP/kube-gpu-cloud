@@ -1,3 +1,33 @@
+# v0.236 현재 상태 — pinned OIDC와 실제 API/CLI 사용자 여정
+
+2026-09-28 KST. 구현 기준 commit `fc328ce` 이후 DB selector 보정, DB schema061.
+[설계](release-pilot-oidc-cli-v0236.md)와
+[증거 JSON](../evidence/release-pilot-oidc-cli-v0236-2026-09-28.json)을 추가했다.
+
+제공자 독립 시험 issuer의 공개 JWKS·TLS만 cluster에 두고 API는 owner-pinned CA hash를 매 refresh마다 재검사한다.
+서명 private key와 사용자 token은 cluster에 넣지 않았다. static route token은 제거하고 automount-off 전용 route SA의
+1시간 projected token을 memory volume에 mode0600으로 30초마다 원자 교체한다. route RBAC은 아직 설치하지 않았다.
+기존 Secret은 UID/resourceVersion CAS로 release/OIDC/API TLS만 갱신하고 DB CA·DSN·cursor를 byte 보존했다.
+
+v0.236 image를 실제 workstation1에 TLS durable ACK로 반입하고 독립 ref/content, GPU0 CPU smoke, exact UID cleanup을
+완료했다. 첫 rollout에서 기존 DB label과 NetworkPolicy selector가 어긋난 회귀를 실제 발견해 DB/회계 write 없이 보존했고,
+DB 배포 신원을 release와 분리하는 시험·수정 뒤 API/worker3/OIDC는 최종 Ready/restart0이다. 실제 CLI Pod에서 operator와
+user OIDC `whoami`, project/Credit 조회, invalid token 401/exit3을 통과했으며 임시 객체는 모두 exact UID로 정리했다.
+
+이는 인증과 읽기 API/CLI의 P2 일부 수용이다. route RBAC·실제 user LWS·진행/ETA·중지/정산·제한 kubeconfig, 지원 GPU
+P1/P2, managed backup/RPO/RTO/P3는 남았다. 다음 티켓은 route SA의 최소권한 positive/negative/revoke matrix를 actual
+검증한 뒤 제품 API를 통한 CPU LWS 전체 여정을 기존 중앙 usage/release·원장·Credit 경로로 실행하는 것이다. NRI
+allocation/fence와 물리 반환은 별도 actual 증거 없이는 수용하지 않는다.
+
+현재 tree의 263파일·**5,169/5,169** 전체 로컬 회귀가 네 비중복 shard에서 통과했고 실패·오류·건너뜀0, shard별
+기존 경고2다. 집중 OIDC/renderer/updater는 45/45, Ruff/format797·mypy435+script2·compileall·design check도
+통과했으며 종료 뒤 임시 PostgreSQL process/directory는0이다. 이 로컬 전체 통과를 route 권한, LWS/GPU 또는 P3 실제
+수용으로 확대하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.235 현재 상태 — 전용 Kubernetes pilot DB와 runtime 실수용
 
 2026-09-28 KST. 기준 commit `aca99db`, DB schema061.

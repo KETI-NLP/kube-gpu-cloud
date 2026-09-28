@@ -1,3 +1,14 @@
+# 전체 개발·테스트 진행 현황 — v0.236
+
+v0.236: **[pinned OIDC와 실제 API/CLI 사용자 여정](release-pilot-oidc-cli-v0236.md)을 구현·실측했다.** 시험 issuer의
+public-only JWKS, pinned CA verifier, signing key/token cluster 미반입, static route token 제거와 projected token rotation,
+기존 Secret CAS 갱신을 구현했다. offline image actual import/CPU smoke 뒤 operator·user OIDC, project/Credit 조회,
+invalid-token 거절을 실제 통과했다. DB NetworkPolicy selector 회귀도 실제 발견·보정해 최종 runtime/issuer restart0이다.
+현재 전체 로컬 회귀는 263파일·5,169/5,169 통과했다. route RBAC과 user LWS/진행·ETA/중지·정산/제한 kubeconfig,
+지원 GPU, managed DB/P3는 남는다.
+
+아래는 이전 단계 기록이다.
+
 # 전체 개발·테스트 진행 현황 — v0.235
 
 v0.235: **[전용 Kubernetes pilot DB와 runtime](release-pilot-kubernetes-database-v0235.md)을 구현·실측했다.**

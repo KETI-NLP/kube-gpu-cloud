@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.236: [pinned OIDC와 실제 API/CLI 사용자 여정](../../design/release-pilot-oidc-cli-v0236.md)은
+public-only JWKS 시험 issuer, CA hash 재검사, signing key/token cluster 미반입, static route token 제거와 projected token
+rotation, 기존 Secret UID/RV CAS update를 구현했다. v0.236 image actual import/ref/content/GPU0 smoke와 operator·user
+OIDC, project/Credit 조회, invalid token 거절, exact UID cleanup을 통과했다. 첫 rollout의 DB NetworkPolicy selector 회귀는
+DB/회계 write 없이 보존하고 stable DB identity와 회귀시험으로 보정해 최종 runtime/OIDC restart0이다. route RBAC은
+의도대로 false이며 LWS authority가 아니다. 다음 P2 티켓은 route SA exact 최소권한의 actual positive/negative/revoke
+matrix→제품 API CPU user LWS→진행/ETA→중지→기존 중앙 usage/release·원장·Credit 정산→제한 kubeconfig 발급·철회다.
+그 뒤 현재 지원 GPU P1/P2와 managed backup/RPO/RTO/P3다. NRI actual allocation/fence는 별도 미수용 상태를 유지한다.
+집중45/45와 현재 전체263파일·5,169/5,169가 통과했고 임시 PostgreSQL 잔존0이다. 이 로컬 결과는 남은 actual gate를
+대체하지 않는다.
+
 2026-09-28 v0.235: [전용 Kubernetes pilot DB와 runtime](../../design/release-pilot-kubernetes-database-v0235.md)은
 current controller pin, offline product/PostgreSQL image, 새 namespace, TLS/SCRAM role5, Longhorn PVC5GiB, schema061,
 기존 Credit/원장 bootstrap/replay, API+worker3 restart와 DB outage live/ready를 actual 수용했다. 관련49/49과 정적 gate가

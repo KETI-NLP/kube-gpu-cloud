@@ -2,6 +2,10 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.236: **[pinned OIDC와 실제 API/CLI 사용자 여정](release-pilot-oidc-cli-v0236.md)을 수용했다.** public-only JWKS와
+pinned CA, projected route identity, 기존 Secret CAS update를 구현하고 v0.236 image import/CPU smoke, operator·user 인증,
+project/Credit 조회와 invalid-token 거절을 actual 검증했다. route RBAC과 실제 user LWS는 다음 티켓이다.
+
 v0.235: **[전용 Kubernetes pilot DB와 runtime](release-pilot-kubernetes-database-v0235.md)을 실제 배치했다.**
 TLS/SCRAM role5·Longhorn PVC·schema061·bootstrap/replay·API/worker restart와 DB outage live/ready를 수용했다. 이는
 managed DB/P3나 사용자 API/CLI 여정 완료가 아니며, 다음은 시험 issuer와 최소권한 route credential을 붙인 동일 배포 여정이다.
