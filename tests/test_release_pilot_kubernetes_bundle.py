@@ -166,13 +166,21 @@ def test_route_identity_uses_rotating_projected_token_without_static_secret(tmp_
     result = render(arguments(tmp_path, manifest))
     runtime = load(tmp_path / "bundle" / "50-runtime.json")["items"]
     accounts = {item["metadata"]["name"] for item in runtime if item["kind"] == "ServiceAccount"}
-    assert accounts == {"gpu-platform-route", "gpu-platform-runtime"}
+    assert accounts == {
+        "gpu-platform-route",
+        "gpu-platform-runtime",
+        "gpu-platform-scope-provisioner",
+    }
     deployments = {
         item["metadata"]["name"]: item for item in runtime if item["kind"] == "Deployment"
     }
     for process in ("api", "user-serving-worker", "serving-scope-worker"):
         pod = deployments["gpu-platform-" + process]["spec"]["template"]["spec"]
-        assert pod["serviceAccountName"] == "gpu-platform-route"
+        assert pod["serviceAccountName"] == (
+            "gpu-platform-scope-provisioner"
+            if process == "serving-scope-worker"
+            else "gpu-platform-route"
+        )
         projection = next(
             volume["projected"]
             for volume in pod["volumes"]
@@ -204,6 +212,7 @@ def test_route_identity_uses_rotating_projected_token_without_static_secret(tmp_
     assert worker["serviceAccountName"] == "gpu-platform-runtime"
     assert not any(volume["name"] == "projected-route-token" for volume in worker["volumes"])
     assert result["route_rbac_installed"] is False
+    assert result["scope_provisioner_rbac_installed"] is False
     assert result["route_ca_source"] == ("projected-kube-root-ca-with-hash-pin-and-atomic-refresh")
 
 

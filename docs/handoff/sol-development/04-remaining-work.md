@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-28 v0.238: [scope provisioner 신원 격리](../../design/release-pilot-scope-identity-v0238.md)는 automount-off 전용
+SA를 bundle/updater에 추가하고 실제 scope worker를 route/runtime 신원과 분리했다. 제품 Deployment4개는 Available/
+restart0, 새 token의34개 SSAR는 모두 거부이며 관련 ClusterRole/Binding·probe namespace는0이다. 자동 만료 없는
+cluster-wide create ClusterRole은 정책 검토에서 거절돼 dry-run/create0이고 우회하지 않았다. 다음 필수 P2 티켓은 owner
+kubeconfig를 제품 Pod나 Secret에 위임하지 않는 로컬 one-shot operator가 중앙 DB의 current immutable exact plan 한 건만
+기존 scope UID/spec-hash/create/reconcile/delete 수명주기로 실행하도록 구현·시험하는 것이다. 그 뒤 실제 CPU scope/route와
+제품 API/CLI LWS→진척/ETA→중지→기존 중앙 usage/release·원장·Credit을 재시작/응답유실과 함께 검증한다.
+
 2026-09-28 v0.237: [route API 전송과 최소권한 수명주기](../../design/release-pilot-route-authority-v0237.md)는
 current Service/EndpointSlice 고정 egress, namespace CA projection과 UID/RV CAS updater를 구현했다. 실제 projected token
 29개 SSAR는 부여 전 전체 거부, probe 최소권한 부여 뒤 정확한16허용/위험13거부, binding UID 조건부 회수 뒤 전체 거부,

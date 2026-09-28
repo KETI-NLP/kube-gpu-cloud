@@ -1,3 +1,27 @@
+# v0.238 현재 상태 — scope provisioner 신원 격리
+
+2026-09-28 KST. 구현 전 기준 commit `26fac68`, DB schema061.
+[설계](release-pilot-scope-identity-v0238.md)와
+[증거 JSON](../evidence/release-pilot-scope-identity-v0238-2026-09-28.json)을 추가했다.
+
+pilot bundle과 route updater에 automount-off 전용 `gpu-platform-scope-provisioner` SA를 추가하고 scope worker만 이 신원을
+사용하게 했다. API/user-serving은 route SA, 일반 worker는 runtime SA를 유지한다. 실제 pilot의 제품 Deployment4개는
+Available, Pod restart0이며 새 SA UID·automount false를 확인했다. 새 projected token의 scope/RBAC/위험 경계 SSAR는
+**34/34 거부**이고 관련 ClusterRole/Binding·probe namespace는0이다.
+
+cluster-wide create를 주는 transient ClusterRole은 자동 만료가 없어 정책 검토에서 거절됐고 dry-run/create 모두0이다.
+우회하지 않았으며 scope/LWS/Pod·DB usage/release·원장·Credit·GPU 변경도0이다. 다음 티켓은 owner kubeconfig를 제품 Pod에
+위임하지 않는 로컬 one-shot operator가 중앙 DB의 불변 exact plan만 기존 scope 수명주기로 실행하게 하는 것이다. 이후
+실제 CPU scope/route와 제품 API/CLI LWS→진척/ETA→중지→기존 중앙 정산을 검증한다.
+
+bundle/updater 집중9/9와 전체265파일·**5,175/5,175**가 네 비중복 shard에서 통과했다. 실패·오류·건너뜀0, 각 경고2이며
+종료 뒤 임시 PostgreSQL process/directory는0이다. 최초 명령의 PYTHONPATH 누락 수집 오류56건은 실행 결과와 분리했다.
+GPU/allocation/fence, managed backup/RPO/RTO와 P3는 미수용이다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.237 현재 상태 — route API 전송과 최소권한 수명 검증
 
 2026-09-28 KST. 구현 전 기준 commit `386b073`, DB schema061.

@@ -1,3 +1,14 @@
+# 전체 개발·테스트 진행 현황 — v0.238
+
+v0.238: **[scope provisioner 신원 격리](release-pilot-scope-identity-v0238.md)를 구현·실측했다.** automount-off 전용 SA를
+bundle/updater에 넣고 scope worker를 API/user-serving route 신원과 분리했다. 실제 제품 Deployment4개는 Available/
+restart0이고 새 token의 namespace·Queue·RBAC와 위험 경계 SSAR는34/34 거부다. 자동 만료 없는 cluster-wide create
+ClusterRole은 정책 검토에서 거절돼 dry-run/create0이며 scope/LWS/DB/회계 write도0이다. 집중9/9와 전체265파일
+**5,175/5,175**가 통과했다. 다음은 owner credential을 제품 Pod에 위임하지 않는 중앙 DB exact-plan one-shot operator와
+실제 CPU 사용자 여정이다.
+
+아래는 이전 단계 기록이다.
+
 # 전체 개발·테스트 진행 현황 — v0.237
 
 v0.237: **[route API 전송과 최소권한 수명주기](release-pilot-route-authority-v0237.md)를 구현·실측했다.** current

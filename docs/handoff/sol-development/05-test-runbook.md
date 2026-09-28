@@ -3,6 +3,18 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.238 scope identity gate는 scope worker가 exact `gpu-platform-scope-provisioner` SA를 쓰고 automount가 false인지 current
+UID로 확인한다. API/user-serving은 route SA, 일반 worker는 runtime SA여야 한다. Pod 내부 projected token으로 scope
+positive 후보와 Secret/Pod/LWS/list/foreign mutation/impersonation을 포함한34개 SSAR가 전부 거부돼야 한다. 이 단계에서는
+ClusterRole/Binding, scope namespace/Queue/LWS를 생성하지 않는다. 자동 만료 없는 cluster-wide create 권한을 다른 이름이나
+직접 API로 우회하지 않는다. 다음 one-shot operator도 owner kubeconfig를 cluster Secret/Pod에 넣지 않고 DB exact plan,
+current 권한·UID·CAS, Unknown POST no-retry와 기존 scope worker 수명주기를 재사용해야 한다.
+
+v0.238 전체 회귀는 테스트 파일265개를 `[a-n]`101, `[o-r]`65, `[s-t]`44, `[u-w]`55의 비중복 shard로 실행했고
+각각1,956/1,005/1,051/1,163, 합계 **5,175/5,175** 통과했다. 실패·오류·건너뜀0, shard별 경고2이며 종료 뒤
+임시 PostgreSQL process와 `gputest-*` directory는0이다. 첫 명령의 저장소 `PYTHONPATH` 누락으로 생긴 수집 오류56건은
+테스트 실행 전 환경 오류이며 최종 합계에 포함하지 않는다.
+
 v0.237 route gate는 Rancher kubeconfig의 impersonation `can-i`를 SA 권한 증거로 사용하지 않는다. 제품 Pod에 투영된
 token과 namespace `kube-root-ca.crt`로 SelfSubjectAccessReview를 호출한다. API egress는 current Kubernetes Service와
 EndpointSlice UID/IP/port를 다시 확인한 exact CIDR만 허용한다. 기존 Secret은 DB/OIDC/API/release 값을 보존하고 route

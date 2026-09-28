@@ -1,0 +1,111 @@
+{
+  "accounting_or_credit_writes": false,
+  "actual_cluster": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "namespace": "gpu-platform-pilot-release-v0235",
+    "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "scope_provisioner_service_account": "gpu-platform-scope-provisioner",
+    "scope_provisioner_service_account_automount": false,
+    "scope_provisioner_service_account_uid": "28c7dc08-bd99-4f53-abf2-c0583d7af89b"
+  },
+  "actual_failures_preserved": [
+    {
+      "mutation_performed": false,
+      "reason": "cluster-wide create authority had no enforced automatic expiry",
+      "stage": "transient scope ClusterRole policy review"
+    },
+    {
+      "mutation_performed": false,
+      "reason": "requested container route-runtime did not exist; refresh-route-token is the token holder",
+      "stage": "first scope identity SSAR exec"
+    }
+  ],
+  "actual_identity_separation": {
+    "api": "gpu-platform-route",
+    "serving_scope_worker": "gpu-platform-scope-provisioner",
+    "user_serving_worker": "gpu-platform-route",
+    "worker": "gpu-platform-runtime"
+  },
+  "actual_runtime": {
+    "available_deployments": 4,
+    "product_pods_ready": true,
+    "product_restart_count_zero": true,
+    "scope_worker_pod": "gpu-platform-serving-scope-worker-6fd7597d89-k96bf",
+    "scope_worker_pod_uid": "ff51e819-a515-456e-8cb5-6dd04ef0c627"
+  },
+  "actual_scope_authority": {
+    "allowed": 0,
+    "checked": 34,
+    "denied": 34,
+    "probe_namespaces_remaining": 0,
+    "scope_authority_cluster_role_bindings_remaining": 0,
+    "scope_authority_cluster_roles_remaining": 0,
+    "scope_rbac_installed": false
+  },
+  "contract": "gpu-platform-release-pilot-scope-identity-evidence/v1",
+  "full_suite_after_change": {
+    "collected": 5175,
+    "errors": 0,
+    "executed": true,
+    "failed": 0,
+    "passed": 5175,
+    "preserved_database_contacts": 0,
+    "shards": [
+      {
+        "file_count": 101,
+        "passed": 1956,
+        "warnings": 2
+      },
+      {
+        "file_count": 65,
+        "passed": 1005,
+        "warnings": 2
+      },
+      {
+        "file_count": 44,
+        "passed": 1051,
+        "warnings": 2
+      },
+      {
+        "file_count": 55,
+        "passed": 1163,
+        "warnings": 2
+      }
+    ],
+    "skipped": 0,
+    "temporary_postgresql_directories_remaining": 0,
+    "temporary_postgresql_only": true,
+    "temporary_postgresql_processes_remaining": 0,
+    "unique_test_files": 265
+  },
+  "local_verification": {
+    "compileall": "passed",
+    "design_check": {
+      "handoff_hashes": 11,
+      "local_links": 2971,
+      "requirement_rows": 268,
+      "status": "passed"
+    },
+    "focused_bundle_and_transport_updater": {
+      "passed": 9,
+      "warnings": 2
+    },
+    "mypy_deployment_scripts": 2,
+    "mypy_product_sources": 435,
+    "ruff_check": "passed",
+    "ruff_format_files": 801,
+    "ruff_format_status": "passed"
+  },
+  "local_private_workspace_removed": true,
+  "managed_database_or_backup_accepted": false,
+  "non_counted_collection_attempt": {
+    "collection_errors": 56,
+    "reason": "repository PYTHONPATH was omitted from the first four-shard command",
+    "tests_executed": 0
+  },
+  "physical_gpu_return_or_fence_authority": false,
+  "rejected_cluster_authority_created": false,
+  "schema_version": 61,
+  "scope_objects_actual": false,
+  "user_lws_actual": false
+}

@@ -2,6 +2,13 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.238: **[scope provisioner 신원 격리](docs/design/release-pilot-scope-identity-v0238.md)를 구현·실측했다.** 전용
+automount-off SA로 scope worker를 route/runtime 신원과 분리하고 실제 token의34개 권한이 모두 거부됨을 확인했다. 제품
+Deployment4개는 Available/restart0이고 위험한 transient ClusterRole은 정책 검토에서 거절돼 생성0이다. 다음은 owner
+kubeconfig를 제품 Pod에 위임하지 않는 중앙 DB exact-plan one-shot operator와 실제 CPU LWS/기존 중앙 정산 여정이다.
+
+아래는 이전 단계 기록이다.
+
 v0.97: **[DB-owner offline 운영 초기 구성](docs/design/operating-bootstrap.md)을 구현했다.** fixture token/UUID 없이 tenant·관리자/OIDC mapping·project/membership·전체 quota·기존 Credit 가격/지갑/기간/예산/초기 지급·user policy·agent route를 한 트랜잭션에서 준비한다. 완료 receipt/audit, 동일 입력 replay, 경합 직렬화, 부분 실패 rollback과 비밀 비출력을 새 임시 DB에서 검증했다. 실제 SSO credential 수명은 P2-A2, 설치/DB TLS는 P2-D1로 남는다. [현재 상태](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

@@ -290,7 +290,7 @@ def _product_pod_spec(
     command: list[str],
     *,
     restart="Never",
-    route_identity=False,
+    route_identity: str | None = None,
 ):
     value = {
         "automountServiceAccountToken": False,
@@ -335,7 +335,7 @@ def _product_pod_spec(
         ],
     }
     if route_identity:
-        value["serviceAccountName"] = "gpu-platform-route"
+        value["serviceAccountName"] = route_identity
         value["initContainers"].append(_route_token_materializer(image, sidecar=False))
         value["containers"].append(_route_token_materializer(image, sidecar=True))
         value["volumes"].append(
@@ -779,6 +779,12 @@ EOSQL
         _metadata("gpu-platform-route", namespace, "route-identity"),
         automountServiceAccountToken=False,
     )
+    scope_provisioner_service_account = _object(
+        "v1",
+        "ServiceAccount",
+        _metadata("gpu-platform-scope-provisioner", namespace, "scope-provisioner-identity"),
+        automountServiceAccountToken=False,
+    )
     identity_labels = {
         "app.kubernetes.io/name": "gpu-platform",
         "app.kubernetes.io/instance": INSTANCE,
@@ -1059,7 +1065,12 @@ EOSQL
             ["gpu-platform-server", "check", "--config", "/runtime/config.json"],
         ),
     )
-    runtime = [service_account, route_service_account, runtime_secret]
+    runtime = [
+        service_account,
+        route_service_account,
+        scope_provisioner_service_account,
+        runtime_secret,
+    ]
     for process in ("api", "worker", "user-serving-worker", "serving-scope-worker"):
         name = "gpu-platform-" + process
         spec = _product_pod_spec(
@@ -1067,7 +1078,13 @@ EOSQL
             runtime_secret["metadata"]["name"],
             ["gpu-platform-server", process, "--config", "/runtime/config.json"],
             restart="Always",
-            route_identity=process in {"api", "user-serving-worker", "serving-scope-worker"},
+            route_identity=(
+                "gpu-platform-scope-provisioner"
+                if process == "serving-scope-worker"
+                else "gpu-platform-route"
+                if process in {"api", "user-serving-worker"}
+                else None
+            ),
         )
         if "serviceAccountName" not in spec:
             spec["serviceAccountName"] = "gpu-platform-runtime"
@@ -1275,6 +1292,8 @@ EOSQL
         "route_token_source": "projected-service-account-token-with-atomic-refresh",
         "route_ca_source": "projected-kube-root-ca-with-hash-pin-and-atomic-refresh",
         "route_rbac_installed": False,
+        "scope_provisioner_service_account": "gpu-platform-scope-provisioner",
+        "scope_provisioner_rbac_installed": False,
         "kubernetes_api_network_pin": {
             "service_uid": args.kubernetes_service_uid,
             "service_ip": str(kubernetes_service_ip),

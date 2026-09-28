@@ -151,6 +151,7 @@ def update(args, *, runner=subprocess.run):
         args.namespace_uid,
         args.secret_uid,
         args.route_service_account_uid,
+        args.scope_provisioner_service_account_uid,
         args.route_ca_configmap_uid,
         args.kubernetes_service_uid,
         args.kubernetes_endpoint_slice_uid,
@@ -176,6 +177,16 @@ def update(args, *, runner=subprocess.run):
         account.get("metadata", {}).get("uid") == args.route_service_account_uid
         and account.get("automountServiceAccountToken") is False,
         "route ServiceAccount identity changed",
+    )
+    scope_account = object_get(
+        base,
+        prefix + "/serviceaccounts/gpu-platform-scope-provisioner",
+        runner=runner,
+    )
+    check(
+        scope_account.get("metadata", {}).get("uid") == args.scope_provisioner_service_account_uid
+        and scope_account.get("automountServiceAccountToken") is False,
+        "scope provisioner ServiceAccount identity changed",
     )
     ca_object = object_get(base, prefix + "/configmaps/kube-root-ca.crt", runner=runner)
     check(
@@ -239,6 +250,7 @@ def main():
     parser.add_argument("--namespace-uid", required=True)
     parser.add_argument("--secret-uid", required=True)
     parser.add_argument("--route-service-account-uid", required=True)
+    parser.add_argument("--scope-provisioner-service-account-uid", required=True)
     parser.add_argument("--route-ca-configmap-uid", required=True)
     parser.add_argument("--kubernetes-service-uid", required=True)
     parser.add_argument("--kubernetes-service-ip", required=True)
