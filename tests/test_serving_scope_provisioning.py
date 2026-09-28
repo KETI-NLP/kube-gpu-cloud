@@ -15,7 +15,8 @@ from gpu_platform.application.service import Service
 from gpu_platform.application.serving_scopes import ServingScopeService, ServingScopeWorker
 from gpu_platform.application.user_workloads import UserWorkloadService
 from gpu_platform.domain.models import Problem
-from gpu_platform.domain.serving_scopes import render
+from gpu_platform.domain.serving_execution import binding as execution_binding
+from gpu_platform.domain.serving_scopes import projected, render
 from gpu_platform.transport.api import create_app
 from gpu_platform_cli.serving import register_serving_cli
 from gpu_platform_client.client import Client
@@ -143,6 +144,78 @@ def drain(worker, limit=100):
         turns += 1
     assert turns < limit
     return turns
+
+
+def test_kubernetes_canonical_resource_quantities_preserve_owned_projection():
+    scope_id, project_id, owner = uuid4(), uuid4(), uuid4()
+    _, objects = render(scope_id, project_id, owner, request())
+    for logical_key, replacements in {
+        "resource-quota": {
+            ("spec", "hard", "requests.cpu"): "8",
+            ("spec", "hard", "limits.cpu"): "8e0",
+            ("spec", "hard", "requests.memory"): "16Gi",
+            ("spec", "hard", "limits.ephemeral-storage"): "8Gi",
+        },
+        "limit-range": {
+            ("spec", "limits", 0, "max", "cpu"): "8",
+            ("spec", "limits", 0, "max", "memory"): "16Gi",
+        },
+    }.items():
+        desired = next(
+            item["desired_body"] for item in objects if item["logical_key"] == logical_key
+        )
+        observed = copy.deepcopy(desired)
+        for path, value in replacements.items():
+            target = observed
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+        assert projected(desired, observed)
+        target = observed
+        drift_path = next(iter(replacements))
+        for key in drift_path[:-1]:
+            target = target[key]
+        target[drift_path[-1]] = "9"
+        assert not projected(desired, observed)
+
+
+def test_network_policy_empty_rules_may_be_api_omitted_but_isolation_may_not():
+    scope_id, project_id, owner = uuid4(), uuid4(), uuid4()
+    _, objects = render(scope_id, project_id, owner, request())
+    desired = next(
+        item["desired_body"] for item in objects if item["logical_key"] == "default-deny"
+    )
+    observed = copy.deepcopy(desired)
+    observed["spec"].pop("ingress")
+    observed["spec"].pop("egress")
+    assert projected(desired, observed)
+    observed["spec"].pop("policyTypes")
+    assert not projected(desired, observed)
+
+
+def test_scope_planner_namespace_is_a_dedicated_user_lws_binding():
+    tenant, project, pool, scope = uuid4(), uuid4(), uuid4(), uuid4()
+    plan_body, _ = render(scope, project, uuid4(), request())
+    value = {
+        "tenant_id": str(tenant),
+        "project_id": str(project),
+        "pool_id": str(pool),
+        "cluster_uid": plan_body["cluster_uid"],
+        "namespace": plan_body["namespace"],
+        "namespace_uid": str(uuid4()),
+        "queue": plan_body["queue"],
+        "queue_uid": str(uuid4()),
+        "scope_id": str(scope),
+        "ranks": [
+            {"node_name": f"node-{index}", "node_uid": str(uuid4()), "architecture": arch}
+            for index, arch in enumerate(("amd64", "arm64"))
+        ],
+    }
+    deployment = {"tenant_id": tenant, "project_id": project, "pool_id": pool}
+    assert execution_binding(value, deployment) == value
+    value["namespace"] = "default"
+    with pytest.raises(Problem, match="ServingBindingInvalid"):
+        execution_binding(value, deployment)
 
 
 def test_plan_is_deterministic_bounded_and_contains_no_user_secret_data(h):

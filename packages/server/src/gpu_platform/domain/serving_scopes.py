@@ -3,12 +3,38 @@
 import copy
 import hashlib
 import json
+import re
+from decimal import Decimal, InvalidOperation
 
 from gpu_platform_contracts.serving_scopes import ServingScopePlanInput
 
 SCOPE = "gpu-platform.dev/serving-scope"
 OWNER = "gpu-platform.dev/provisioning-owner"
 DIGEST = "gpu-platform.dev/desired-sha256"
+
+_QUANTITY = re.compile(
+    r"^([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+))"
+    r"((?:[eE][+-]?[0-9]+)|(?:[EPTGMKkmun]|[EPTGM]i)?)$"
+)
+_QUANTITY_MULTIPLIER = {
+    "": Decimal(1),
+    "n": Decimal("1e-9"),
+    "u": Decimal("1e-6"),
+    "m": Decimal("1e-3"),
+    "k": Decimal("1e3"),
+    "K": Decimal("1e3"),
+    "M": Decimal("1e6"),
+    "G": Decimal("1e9"),
+    "T": Decimal("1e12"),
+    "P": Decimal("1e15"),
+    "E": Decimal("1e18"),
+    "Ki": Decimal(1024),
+    "Mi": Decimal(1024**2),
+    "Gi": Decimal(1024**3),
+    "Ti": Decimal(1024**4),
+    "Pi": Decimal(1024**5),
+    "Ei": Decimal(1024**6),
+}
 
 
 def canonical(value):
@@ -459,13 +485,54 @@ def verify_stored_plan(row, objects):
 def projected(desired, observed):
     """Accept API-added fields, but require every submitted field and ownership marker."""
 
-    def subset(wanted, actual):
+    def resource_quantity(path):
+        return (len(path) == 3 and path[:2] == ("spec", "hard")) or (
+            len(path) == 5
+            and path[:2] == ("spec", "limits")
+            and isinstance(path[2], int)
+            and path[3] in {"max", "min", "default", "defaultRequest", "maxLimitRequestRatio"}
+        )
+
+    def quantity(value):
+        if not isinstance(value, str) or not (match := _QUANTITY.fullmatch(value)):
+            return None
+        try:
+            suffix = match.group(2)
+            if suffix.startswith(("e", "E")):
+                return Decimal(match.group(1)) * (Decimal(10) ** int(suffix[1:]))
+            return Decimal(match.group(1)) * _QUANTITY_MULTIPLIER[suffix]
+        except (InvalidOperation, KeyError, OverflowError, ValueError):
+            return None
+
+    def subset(wanted, actual, path=()):
         if isinstance(wanted, dict):
-            return isinstance(actual, dict) and all(
-                key in actual and subset(value, actual[key]) for key, value in wanted.items()
-            )
+            if not isinstance(actual, dict):
+                return False
+            for key, value in wanted.items():
+                if key not in actual:
+                    network_policy_empty_rule = (
+                        desired.get("kind") == "NetworkPolicy"
+                        and path == ("spec",)
+                        and key in {"ingress", "egress"}
+                        and value == []
+                    )
+                    if not network_policy_empty_rule:
+                        return False
+                elif not subset(value, actual[key], (*path, key)):
+                    return False
+            return True
         if isinstance(wanted, list):
-            return wanted == actual
+            return (
+                isinstance(actual, list)
+                and len(wanted) == len(actual)
+                and all(
+                    subset(expected, current, (*path, position))
+                    for position, (expected, current) in enumerate(zip(wanted, actual, strict=True))
+                )
+            )
+        if resource_quantity(path):
+            expected_quantity, actual_quantity = quantity(wanted), quantity(actual)
+            return expected_quantity is not None and expected_quantity == actual_quantity
         return wanted == actual
 
     return subset(desired, observed) and desired_digest(desired) == observed.get(

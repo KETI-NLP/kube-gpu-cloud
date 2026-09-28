@@ -1,0 +1,140 @@
+{
+  "actual_oidc_rotation": {
+    "cluster_private_signing_key_stored": false,
+    "controller_chain_hardening_actual_reexecuted": false,
+    "deployment_uid": "1ae28da7-05b0-4741-a5e6-de5693ecef82",
+    "descriptor_sha256": "027fc31e9825b6f3a912d93782b80bca438acd0130852f43ae5a363530e0a227",
+    "operator_identity": "2467ab57-7543-4a0c-b075-09202dfce50c",
+    "public_jwks_only_in_cluster": true,
+    "receipt_sha256": "ada054628c5701578a0991baa6262c8f0e4177d3834e236c62d8d86066dedb26",
+    "replacement_pod_ready": true,
+    "replacement_pod_restart_count": 0,
+    "replacement_pod_uid": "b47b9155-e30a-4485-82c1-639a29f619fd",
+    "secret_uid": "ba106b2d-45e2-49e3-9e62-aa2e913e6e4e",
+    "signing_key_or_token_committed": false,
+    "subject": "user-25cp2",
+    "tenant_id": "8138e6bd-e15d-4788-ac65-5a17bfbfd222",
+    "tls_preserved": true,
+    "user_identity": "01b78469-0528-4540-8ffb-7749084f54a7"
+  },
+  "actual_route_rbac": {
+    "created_objects": 10,
+    "dry_run_objects": 10,
+    "final_objects_present": 0,
+    "initial_incomplete_controller_pins_detected": true,
+    "required_controller_pins": 4,
+    "required_webhook_pins": 2,
+    "uid_precondition_cleanup_objects": 10,
+    "volcano_role_cas_preserved_uid": "9dfde35b-6ae6-4ce4-af5d-943dd9cbfe71"
+  },
+  "actual_scope_lifecycle": {
+    "apply_receipt_sha256": "bddfddfd80a381fbf8eb91152828962afff4c11b3aa9c66564631868cff0417d",
+    "delete_receipt_sha256": "ca6ca56c737954a1bdc934d00dbcd1a4cba0caa0fff7a2a0708d15a3cc622b09",
+    "external_mutations_by_unprivileged_worker": 0,
+    "final_objects_present": 0,
+    "final_revision": 72,
+    "final_state": "Absent",
+    "object_uids_matched_database_and_exact_get": 11,
+    "owner_apply_failures_before_compatibility_fix": 2,
+    "plan_sha256": "ac4d4329c82bc37c47e1f2b07eff14c884190be38c1209e194a4e814515601f1",
+    "project_id": "46748e5e-85ce-4574-a7ae-9c6bd62c90ad",
+    "ready_objects": 11,
+    "ready_revision": 17,
+    "scope_id": "abfacdb0-3035-40c2-a87a-a2dc376a3dd3",
+    "unprivileged_worker_unknown_attempts": 9
+  },
+  "actual_user_draft": {
+    "cpu_millicore_seconds_upper_bound": 30000,
+    "final_revision": 2,
+    "final_state": "Stopped",
+    "gpu_seconds_upper_bound": 0,
+    "reservation_created": false,
+    "user_lws_created": false,
+    "workload_id": "9b1d4bea-68db-4225-8ecc-95871aa5c72f"
+  },
+  "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+  "contract": "gpu-platform-release-pilot-oidc-scope-actual-evidence/v1",
+  "credit_after_cleanup": {
+    "charged": "0",
+    "held": "0",
+    "open_usage_intervals": 0,
+    "provisional": "0"
+  },
+  "development_failures_preserved": [
+    "raw token writer initially called the JSON writer; four local tests failed before correction",
+    "actual PodList items omitted TypeMeta; prepare failed without mutation before correction",
+    "restricted sandbox denied temporary PostgreSQL and Unix sockets; the counted run used a fresh approved /tmp fixture",
+    "owner apply failed closed on ResourceQuota canonical quantity and NetworkPolicy omitted empty rules before bounded compatibility fixes",
+    "route cleanup stopped after one deletion on a fail-closed assertion and completed by current-UID requery and restart",
+    "scope delete reached the 64-turn asynchronous namespace bound and completed by restarting the same descriptor"
+  ],
+  "final_cluster_state": {
+    "oidc_available_replicas": 1,
+    "oidc_pod_restart_count": 0,
+    "product_available_deployments": 4,
+    "product_pod_restart_count": 0,
+    "route_rbac_objects_present": 0,
+    "scope_objects_present": 0,
+    "scope_worker_available_replicas": 1,
+    "scope_worker_deployment_uid": "10c2f12f-7a96-456d-959e-3f78257bbfa7",
+    "scope_worker_pod_uid": "64e1a948-d7cd-43a8-a5b8-562a5b969ec3"
+  },
+  "full_suite_after_change": {
+    "collected": 5193,
+    "errors": 0,
+    "executed": true,
+    "failed": 0,
+    "passed": 5193,
+    "shards": [
+      {
+        "file_count": 101,
+        "passed": 1956,
+        "warnings": 2
+      },
+      {
+        "file_count": 67,
+        "passed": 1014,
+        "warnings": 2
+      },
+      {
+        "file_count": 45,
+        "passed": 1060,
+        "warnings": 2
+      },
+      {
+        "file_count": 55,
+        "passed": 1163,
+        "warnings": 2
+      }
+    ],
+    "skipped": 0,
+    "temporary_postgresql_directories_remaining": 0,
+    "temporary_postgresql_only": true,
+    "temporary_postgresql_processes_remaining": 0,
+    "unique_test_files": 268
+  },
+  "local_verification": {
+    "compileall": "passed",
+    "design_check": {
+      "fences": "balanced",
+      "handoff_hashes": 11,
+      "local_links": 2984,
+      "requirement_rows": 268,
+      "status": "passed"
+    },
+    "focused_tests": {
+      "passed": 41,
+      "warnings": 2
+    },
+    "mypy_changed_scripts": 3,
+    "mypy_product_sources": 436,
+    "ruff_files": 807,
+    "status": "passed"
+  },
+  "physical_gpu_allocation_fence_or_return_accepted": false,
+  "port_forwards_remaining": 0,
+  "schema_version": 61,
+  "temporary_private_workspace_removed": true,
+  "usage_release_ledger_settlement_actual": false,
+  "user_lws_actual": false
+}

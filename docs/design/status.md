@@ -1,3 +1,38 @@
+# v0.240 현재 상태 — actual OIDC 회전과 owner scope 수명
+
+2026-09-29 KST. 구현 전 기준 commit `7ecbf17`, DB schema061.
+[설계](release-pilot-oidc-scope-actual-v0240.md)와
+[증거 JSON](../evidence/release-pilot-oidc-scope-actual-v0240-2026-09-29.json)을 추가했다.
+
+public-only JWKS와 1시간 operator/user token을 owner-private로 회전하는 prepare/dry-run/execute/verify CLI를 구현했다.
+Secret UID/resourceVersion CAS로 JWKS만 바꾸고 TLS를 보존하며, Deployment→ReplicaSet→Pod controller UID와 대체 Pod
+Ready/restart0을 고정한다. 서명 private key와 token은 cluster에 저장하지 않는다. 실제 pilot에서 JWKS 회전과 두 OIDC
+`whoami`를 통과했고 추가 controller-chain pin은 회전 뒤 로컬 하드닝으로 구분한다.
+
+제품 API로 CPU0 scope를 만들고 owner operator로 actual 11객체를 Ready까지 실행했다. Kubernetes의 quantity canonicalization과
+NetworkPolicy 빈 rule 생략을 strict ownership을 유지한 채 좁게 호환했고, 11개 DB observed UID와 exact-path GET의 UID·
+scope/owner/digest를 모두 대조했다. actual route RBAC10개도 dry-run/create했고 controller4개 완전성을 강제했다. GPU0
+user draft는 생성됐지만 새 namespace binding 수정이 든 제품 image가 아직 배포되지 않아 reserve 전에 `Stopped`로 종결했다.
+따라서 user LWS/진척/ETA/usage-release·원장·Credit 정산 actual은 아직 아니다.
+
+route RBAC10개와 scope11개는 UID precondition으로 정리했고 scope는 revision72 `Absent`, 실제 namespace/Queue/RBAC도0이다.
+delete의 비동기 namespace 종료가 64-turn 상한을 넘겼지만 같은 descriptor 재시작으로 완료했다. scope worker는 원래
+Deployment UID의 replicas1/available1, container2 Ready/restart0이다. draft reservation0, Credit charged/held/provisional0,
+open interval0이다. 전체 회귀와 정적 gate의 정확한 수는 위 증거 JSON을 따른다.
+
+현재 전체268파일·**5,193/5,193**은 네 비중복 shard에서1,956/1,014/1,060/1,163 통과했고 실패·오류·건너뜀0,
+각 경고2다. 변경 집중41/41, Ruff/format807, 제품 mypy436+script3, compileall, design 11hash/268요구/2,984링크도
+통과했다. 시험은 새 `/tmp` PostgreSQL만 사용했고 종료 뒤 해당 process/directory0이다.
+
+다음 필수 티켓은 현재 source의 v0.240 AMD64 제품 image를 offline build→승인된 TLS/ACK→workstation1 containerd import→
+독립 ref/content/GPU0 smoke하고 Deployment4개를 같은 digest로 clean rollout하는 것이다. 그 뒤 새 actual scope에서
+placement/route/start→진척/ETA→stop/drain→기존 중앙 정산을 수행한다. 지원 GPU P1-V2, 제한 kubeconfig, managed
+backup/RPO/RTO와 P3는 이어지는 필수 범위다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.239 현재 상태 — owner-mediated exact scope operator
 
 2026-09-28 KST. 구현 전 기준 commit `249ce4d`, DB schema061.

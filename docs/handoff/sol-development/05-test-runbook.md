@@ -3,6 +3,24 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.240 OIDC 회전은 namespace/Secret/Deployment뿐 아니라 현재 ReplicaSet과 Pod controller UID를 prepare descriptor에
+고정한다. dry-run 뒤 execute하며 JWKS Secret의 TLS hash 보존, 같은 ReplicaSet의 replacement Ready/restart0과 회전 token의
+실제 API `whoami`를 별도로 확인한다. signing key/token 원문 또는 hash를 transcript와 cluster에 남기지 않는다. scope actual은
+제품 API CAS action→owner prepare/execute 순서를 지키고, 제품 scope worker에는 cluster create 권한을 주지 않는다.
+ResourceQuota/LimitRange quantity의 API canonical form과 NetworkPolicy empty-rule omission은 새 projection 시험을 통과해야 하며
+ownership/digest drift는 계속 거부돼야 한다. delete turn 상한이면 receipt 없는 같은 descriptor만 재시작하고 새 DELETE나 SQL로
+상태를 해제하지 않는다. route RBAC은 controller4개+webhook2개가 아니면 렌더 전 실패해야 한다.
+
+actual user LWS는 v0.240 코드가 든 새 image의 offline build·digest import·독립 ref/content/GPU0 smoke와 제품4개 clean
+rollout 전에는 시작하지 않는다. draft만 생성된 경우 reservation false를 확인하고 공개 API CAS stop으로 종결한다. 종료 시
+route RBAC과 scope 객체를 UID precondition으로 정리하고 scope Absent, worker Ready/restart0, Credit held/provisional/open
+interval0을 각각 재조회한다.
+
+v0.240 전체 회귀는 테스트 파일268개를 `[a-n]`101, `[o-r]`67, `[s-t]`45, `[u-w]`55의 비중복 shard로 실행했고
+각각1,956/1,014/1,060/1,163, 합계 **5,193/5,193** 통과했다. 실패·오류·건너뜀0, shard별 경고2이며 관련 집중
+41/41도 별도 통과했다. Ruff/format807, 제품 mypy436+script3, compileall, design 11hash/268요구/2,984링크가 통과했고
+종료 뒤 이번 실행의 `/tmp/gputest-*` PostgreSQL process/directory와 pilot port-forward/private workspace는0이다.
+
 v0.239 owner scope operator는 먼저 `proxy-check`로 exact subject/cluster UID GET만 확인한다. `prepare`에는 API가 반환한
 scope ID·plan SHA·current cluster UID와 예상 subject를 명시하고 새 0700 directory만 사용한다. 생성된 `plan.json`을 검토한
 뒤 같은 private kubeconfig/DB URL file로 `execute`하며, terminal receipt는 `verify`로 독립 확인한다. kubeconfig와 DB URL을

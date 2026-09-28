@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-29 v0.240: [actual OIDC 회전과 owner scope 수명](../../design/release-pilot-oidc-scope-actual-v0240.md)은 공개
+JWKS/token 회전과 실제 CPU0 scope11객체 Ready→exact UID 검증→route RBAC10개 수명→UID cleanup→scope revision72
+Absent를 완료했다. Kubernetes quantity/빈 NetworkPolicy 정규화와 scope namespace binding, controller4개 pin을 보정했다.
+user draft는 실제 OIDC로 생성했지만 보정 source의 새 제품 image가 pilot에 아직 없으므로 reserve 전 Stopped했고 중앙
+정산과 LWS actual은 열려 있다. 다음 티켓은 v0.240 image의 offline build/TLS-ACK import/ref-content/GPU0 smoke와 제품4개
+clean rollout, 이어 새 scope의 placement/route/start/progress/ETA/stop/drain/기존 usage-release·원장·Credit actual이다.
+
 2026-09-28 v0.239: [owner-mediated exact scope operator](../../design/release-pilot-scope-owner-operator-v0239.md)는 제품 SA 권한
 확대 없이 DB의 단일 승인 command만 claim하고 저장 plan을11개 manifest로 재렌더해 path/body/hash를 매 외부 요청 전
 검사한다. owner kubeconfig는 private FD/0700 UDS proxy에만 남고 plan exact path의 GET/POST/DELETE만 허용한다. 로컬

@@ -90,3 +90,11 @@ def test_rejects_bad_pin_before_output(tmp_path):
     with pytest.raises(ValueError):
         render(values)
     assert not (tmp_path / "rbac").exists()
+
+
+def test_rejects_incomplete_controller_set_before_output(tmp_path):
+    values = args(tmp_path)
+    values.controller = values.controller[:2]
+    with pytest.raises(ValueError, match="complete dependency pins required"):
+        render(values)
+    assert not (tmp_path / "rbac").exists()

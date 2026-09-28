@@ -91,7 +91,10 @@ def render(args) -> dict:
     controllers = pinned(args.controller, pair=True)
     webhooks = pinned(args.webhook)
     check(
-        bool(nodes) and bool(controllers) and len(webhooks) == 2,
+        bool(nodes)
+        and len(controllers) == 4
+        and len({(item["namespace"], item["name"]) for item in controllers}) == 4
+        and len(webhooks) == 2,
         "complete dependency pins required",
     )
     suffix = hashlib.sha256(

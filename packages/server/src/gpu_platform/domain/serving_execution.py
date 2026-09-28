@@ -30,7 +30,7 @@ def binding(value, deployment):
         for key in ("tenant_id", "project_id", "pool_id"):
             if value[key] != str(deployment[key]):
                 raise ValueError("deployment scope mismatch")
-        if not re.fullmatch(r"gp-serving-[a-z0-9-]{1,40}", value["namespace"]):
+        if not re.fullmatch(r"(?:gp-serving|gpu-platform-p)-[a-z0-9-]{1,40}", value["namespace"]):
             raise ValueError("dedicated namespace required")
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", value["queue"]):
             raise ValueError("queue name")

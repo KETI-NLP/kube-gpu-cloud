@@ -5,6 +5,14 @@
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
 **기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
+v0.240/schema061은 제공자 독립 public-only JWKS/token 회전과 실제 CPU0 owner scope11객체 Ready→독립 UID 검증→
+UID 조건부 cleanup→revision72 `Absent`, route RBAC10개 수명을 완료했다. 실제 user draft는 새 source가 든 제품 image가
+아직 배포되지 않아 reservation/LWS 전에 공개 API로 `Stopped` 처리했고 Credit held/provisional/open interval은0이다.
+따라서 다음 필수 작업은 v0.240 image의 offline build·TLS/ACK import·독립 ref/content/GPU0 smoke·제품4개 clean rollout,
+이어 새 scope에서 user LWS의 placement/route/start→progress/ETA→stop/drain→기존 중앙 usage/release·원장·Credit actual이다.
+이번 실제 시험은 GPU 실행·allocation/fence·물리 반환 또는 managed backup/RPO/RTO/P3 수용이 아니다. 정확한 최신 시험 수와
+실패 경계는 [status](../../design/status.md) 및 v0.240 증거 JSON을 우선한다. 아래 v0.234 이전 설명은 장기 이력이다.
+
 v0.234/schema061은 v0.233까지의 전체 261파일·5,157건을 네 shard로 실행해 **5,157/5,157** 통과했고, 정적 gate의
 format1·mypy attr-defined4를 보정한 뒤 영향179/179과 Ruff/format/mypy/compileall·생성물 검사를 통과했다. cluster/host/
 GPU/managed DB·회계 변경은0이며 전체 실행은 보정 직전, 영향179는 보정 뒤 결과로 구분한다. v0.233은 f4f9516 보정
