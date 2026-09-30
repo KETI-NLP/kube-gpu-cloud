@@ -17,7 +17,7 @@ from psycopg.conninfo import conninfo_to_dict
 from gpu_platform.adapters.oidc import OidcConfig
 
 PILOT_CONTRACT = "gpu-platform-pilot-deployment/v1"
-SCHEMA_VERSION = 61
+SCHEMA_VERSION = 62
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PROCESS_ROLES = (
     "migration",

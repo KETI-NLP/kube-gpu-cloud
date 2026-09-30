@@ -441,7 +441,7 @@ def test_current_approver_and_expiry_stop_apply_before_next_external_effect(h, m
     assert expired["state"] == "Failed" and not [c for c in runtime2.calls if c[0] == "POST"]
 
 
-def test_expired_unapplied_plan_is_cleaned_without_touching_accounting(h):
+def expired_scope(h):
     scope_id, owner = uuid4(), uuid4()
     expired_request = request(expires_at=(datetime.now(UTC) - timedelta(seconds=1)).isoformat())
     with h.db.uow() as u:
@@ -468,6 +468,11 @@ def test_expired_unapplied_plan_is_cleaned_without_touching_accounting(h):
             objects,
         )
         u.commit()
+    return scope_id, expired_request
+
+
+def test_expired_unapplied_plan_is_cleaned_without_touching_accounting(h):
+    scope_id, expired_request = expired_scope(h)
     runtime = FakeKubernetes(expired_request["cluster_uid"])
     drain(ServingScopeWorker(h.db.uow, runtime))
     result = ServingScopeService(h.db.uow).get(h.operator, PROJECT, scope_id)
@@ -482,6 +487,43 @@ def test_expired_unapplied_plan_is_cleaned_without_touching_accounting(h):
         == 1
     )
     assert not query(h, "SELECT * FROM control.ledger")
+
+
+def test_expired_cleanup_exhaustion_cannot_mint_unbounded_retry_commands(h):
+    scope_id, values = expired_scope(h)
+
+    class Denied(FakeKubernetes):
+        def assert_cluster(self, scope):
+            raise PermissionError("synthetic access denied; no external request")
+
+    runtime = Denied(values["cluster_uid"])
+    worker = ServingScopeWorker(h.db.uow, runtime)
+    assert drain(worker) == 9
+    before = ServingScopeService(h.db.uow).get(h.operator, PROJECT, scope_id)
+    assert before["state"] == "Unknown"
+    commands = query(
+        h,
+        "SELECT state,uncertain_attempts FROM control.user_serving_scope_commands WHERE scope_id=%s",
+        (scope_id,),
+    )
+    assert commands == [{"state": "Failed", "uncertain_attempts": 9}]
+    # Restart and concurrent pollers cannot reset that bounded budget. Recovery is
+    # a separate, current-authorized manual command, not a TTL retry or SQL edit.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: ServingScopeWorker(h.db.uow, runtime).once(), range(24)))
+    assert results == [False] * 24
+    assert ServingScopeService(h.db.uow).get(h.operator, PROJECT, scope_id) == before
+    assert (
+        query(
+            h,
+            "SELECT count(*) AS n FROM control.user_serving_scope_commands WHERE scope_id=%s",
+            (scope_id,),
+        )[0]["n"]
+        == 1
+    )
+    assert runtime.calls == []
+    assert not query(h, "SELECT * FROM control.ledger")
+    assert not query(h, "SELECT * FROM control.reservations")
 
 
 def test_plan_cas_api_cli_history_and_immutable_events(h, tmp_path):

@@ -16,6 +16,8 @@ import subprocess
 from pathlib import Path
 from uuid import UUID
 
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
+
 MAX_RESPONSE = 4 * 1024 * 1024
 SECRET = "gpu-platform-private-inputs"
 REPLACED = {"release.json", "oidc-ca.pem", "api-ca.pem", "api.crt", "api.key"}
@@ -124,9 +126,9 @@ def prepare(current: dict, candidate: dict, namespace: str, expected_uid: str) -
         raise ValueError("pilot config contract changed")
     check(
         current_config.get("contract") == "gpu-platform-pilot-deployment/v1"
-        and current_config.get("schema_version") == 61
+        and current_config.get("schema_version") == SCHEMA_VERSION
         and candidate_config.get("contract") == current_config["contract"]
-        and candidate_config.get("schema_version") == 61,
+        and candidate_config.get("schema_version") == SCHEMA_VERSION,
         "pilot config contract changed",
     )
     merged_config = dict(current_config)

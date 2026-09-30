@@ -1,3 +1,50 @@
+# v0.242 현재 상태 — 실제 rollout 후 예약 권한·TTL 실패 복구
+
+2026-09-30 KST. 기준 commit `b604a5c`. **source/actual pilot schema062**.
+[설계](release-pilot-reservation-repair-v0242.md)와
+[검증 기록](../evidence/release-pilot-reservation-repair-v0242-2026-09-30.json)을 함께 본다.
+
+v0.241 제품 image의 actual TLS/ACK→containerd import→독립 ref/content→GPU0 smoke→UID cleanup과 당시 제품4개
+Ready/restart0 rollout·멱등 재실행을 완료했다. 새 OIDC와 CPU0 scope11객체/route RBAC10개, user draft reserve까지
+진행했지만 30초 예약 창 뒤 stop이 DB 권한 오류503으로 실패했고 LWS/group·usage interval·원장은0이다.
+
+runtime role의 fake_runtime 직접 조회를 최소 boolean definer 함수로 바꾸는062 migration과 중앙 판정 두 경로를 구현했다.
+직접 합성 schema 접근은 계속 거부하며 기존 회계·Credit·미발행 조건을 재사용한다. 또한 만료 scope의 9회 실패가 새 자동
+명령을 계속 만드는 TTL 상한 초기화 결함을 수정했다. 실패 뒤에는 별도 현재 승인·CAS 수동 복구가 필요하다.
+새 rollout 도구는 네 대상 preflight, 매 쓰기 신원/UID/boot 재검사, Secret 비release 보존, 응답 유실 재시작과 완전한
+Pod/RS/Deployment graph·imageID·sidecar/init 상태를 검증한다. paused worker 복귀는 명시 intent로만 수행한다.
+
+진단 시 pilot 일반 worker는 권한 오류 CrashLoop/restart447, scope는 Unknown/revision3,463,431이었다. 두 worker를
+동일 UID/RV CAS로 replicas0 정지해 폭증을 차단했고 API/user-serving/DB/예약은 건드리지 않았다. Held reservation1,
+Held Credit hold1(초기0), open usage0/ledger0/group0을 보존해 실제 원인을 확인했다.
+
+이어 v0.242 actual TLS/ACK/import/ref/content/GPU0 smoke와 임시5객체 UID cleanup을 완료하고 제품4개 quiesce,
+private verify-full backup(62,932,051 bytes/TOC1,289), 표준062 migrate/provision/check를 통과했다. distinct role5개와
+runtime4개의 fake_runtime 거부·boolean 조회 허용을 확인했고 중앙14테이블 hash와 command346,522/event3,811,832
+이력이 전환 전후 동일했다. Secret+제품4개 dry-run5/5 뒤 exact CAS/명시 resume rollout으로 모두 Ready/restart0 복구됐다.
+일반 worker는 기존 미발행 증거 경로로 reservation/hold1건을 Released로 정리했으며 group/open usage/ledger는0이다.
+scope는 Unknown/revision3,465,164, command 수는 동일하고 제한된 event7개만 추가됐다. scope/route는 잔존한다.
+이는 예약 오류 복구이며 실제 user LWS·정산·GPU 물리 반환 수용은 아니다.
+
+새 OIDC 공개 JWKS 회전 뒤 operator/user의 현재 공개 API 신원과 위 draft Stopped/revision3·활성 예약 없음,
+Credit held/charged/provisional0·open interval0을 hostname/CA 검증 TLS로 독립 확인했다. 제품4개는 마지막 독립
+조회에서도 동일 UID·현재 generation 관측 일치·Ready/restart0이며 scope 이력은 수분 간격에도 안정적이다.
+
+로컬 권한/restore14, 중앙 제한 role2, TTL/scope/operator/runtime49, 최종 runtime18은 각각 통과했고 겹치는 시험은 합산하지
+않는다. 전체270파일·5,214건 실행은 최초5,206통과/8실패/오류·건너뜀0이었다. 구버전 fixture setup8건을 운영 fallback
+없이 보정해8/8 및 관련67/67 재시험했고, 마지막 strict-schema Secret/runtime20/20도 통과했다. 수정 후 전체 재실행으로
+표현하지 않으며 중복 shard도 제외한다. Ruff/format816·제품 mypy436·변경 script3·design gate도 통과했다.
+수정된7 wheel과 v0.242 image는 offline build,
+pip check, non-root/network0 schema062/CLI smoke와 위 actual node import·pilot migration·rollout까지 완료했다.
+
+다음 티켓은 owner scope/route UID cleanup이다. 이어 fresh scope의 시간 창 내
+placement/route/start/progress/ETA/stop/drain·기존 중앙 settlement actual, P1 독립 authority/지원 GPU, P2 제한 kubeconfig,
+P3 managed backup/RPO/RTO/배포 수용을 진행한다. 이전 버전의 완료 rollout을 현재 건강으로 재사용하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.240 현재 상태 — actual OIDC 회전과 owner scope 수명
 
 2026-09-29 KST. 구현 전 기준 commit `7ecbf17`, DB schema061.

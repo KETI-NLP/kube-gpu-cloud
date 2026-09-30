@@ -17,6 +17,6 @@ def unissued(conn, workload, coordinator):
         AND NOT EXISTS(SELECT 1 FROM control.ledger l WHERE l.attempt_id=a.id)
         AND NOT EXISTS(SELECT 1 FROM control.execution_objects e WHERE e.attempt_id=a.id)
         AND NOT EXISTS(SELECT 1 FROM control.agent_commands c WHERE c.attempt_id=a.id)
-        AND NOT EXISTS(SELECT 1 FROM fake_runtime.executions e WHERE e.attempt_id=a.id)) AS ok""",
+        AND NOT control.reservation_has_fake_execution(a.id)) AS ok""",
         (workload["attempt_id"], coordinator),
     ).fetchone()["ok"]

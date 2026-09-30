@@ -1,8 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
-**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 schema061·공개 API와
+**완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
+
+2026-09-30 v0.242: [실제 rollout 후 예약 권한·TTL 실패 복구](../../design/release-pilot-reservation-repair-v0242.md).
+v0.241 actual image/import/smoke/당시4개 rollout과 새 OIDC/scope/user reserve를 완료했지만 stop503·일반 worker
+권한 오류·scope TTL 재시도 상한 초기화 결함을 확인했다. source062 boolean 증거 함수와 자동 TTL command1회 상한을
+로컬 구현·실패/경쟁/재시작 시험했다. 새062 image actual import/smoke/UID cleanup→제품4개 quiesce/private backup→
+전용 pilot 표준062 upgrade/role5/중앙 상태·이력 보존→exact rollout/명시 resume/Ready4를 완료했다. 기존 미발행 증거 경로가
+hold1건을 정상 Released로 정리했고 group/usage/ledger0, scope는 Unknown·command 수 안정으로 보존됐다. fresh OIDC로
+공개 API Stopped/revision3·활성 예약 없음·Credit held/charged/provisional0을 독립 확인했다. 다음은 owner scope/route
+UID cleanup→fresh actual 사용자 LWS 전체 여정이다. P1 authority/GPU·P2·P3는 열린다.
 
 2026-09-29 v0.240: [actual OIDC 회전과 owner scope 수명](../../design/release-pilot-oidc-scope-actual-v0240.md)은 공개
 JWKS/token 회전과 실제 CPU0 scope11객체 Ready→exact UID 검증→route RBAC10개 수명→UID cleanup→scope revision72

@@ -28,7 +28,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
 CONTRACT = "gpu-platform-release-pilot-kubernetes-bundle/v1"
-SCHEMA_VERSION = 61
+SCHEMA_VERSION = 62
 PROCESS_ROLES = (
     "migration",
     "api",
@@ -37,8 +37,8 @@ PROCESS_ROLES = (
     "serving-scope-worker",
 )
 SAFE_NAME = set("abcdefghijklmnopqrstuvwxyz0123456789-.")
-RELEASE = "v0.236"
-INSTANCE = "pilot-v0236"
+RELEASE = "v0.242"
+INSTANCE = "pilot-v0242"
 DATABASE_INSTANCE = "pilot-v0235"
 OIDC_SERVER = """import ssl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -616,7 +616,7 @@ def render(args) -> dict:
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     )
-    signing_kid = "pilot-v0236-key-1"
+    signing_kid = "pilot-v0242-key-1"
     signing_jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key()))
     signing_jwk.update({"kid": signing_kid, "alg": "RS256", "use": "sig", "key_ops": ["verify"]})
     jwks_raw = json.dumps({"keys": [signing_jwk]}, sort_keys=True, separators=(",", ":"))
@@ -1266,6 +1266,7 @@ EOSQL
         "contract": CONTRACT,
         "namespace": namespace,
         "schema_version": SCHEMA_VERSION,
+        "release": RELEASE,
         "node_name": "workstation1",
         "cluster_uid": args.cluster_uid,
         "product_image": args.product_image,

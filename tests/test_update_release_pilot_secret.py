@@ -13,10 +13,10 @@ def encoded(value):
     return base64.b64encode(value).decode()
 
 
-def config(*, release="old", oidc="old", api="old"):
+def config(*, release="old", oidc="old", api="old", schema_version=62):
     return {
         "contract": "gpu-platform-pilot-deployment/v1",
-        "schema_version": 61,
+        "schema_version": schema_version,
         "deployment_id": str(uuid4()),
         "release": {"value": release},
         "oidc": {"value": oidc},
@@ -29,7 +29,7 @@ def objects():
     namespace = "pilot"
     uid = str(uuid4())
     old = config()
-    new = config(release="new", oidc="new", api="new")
+    new = config(release="new", oidc="new", api="new", schema_version=62)
     current = {
         "apiVersion": "v1",
         "kind": "Secret",
@@ -81,6 +81,7 @@ def test_prepare_replaces_only_auth_release_tls_and_removes_static_route_token()
     assert data["db-ca.pem"] == current["data"]["db-ca.pem"]
     assert data["migration.dsn"] == current["data"]["migration.dsn"]
     assert data["cursor.secret"] == current["data"]["cursor.secret"]
+    assert merged["schema_version"] == 62
     assert "route.token" not in data
     assert summary["database_ca_preserved"] is True
     assert summary["dsn_values_preserved"] is True
@@ -88,7 +89,15 @@ def test_prepare_replaces_only_auth_release_tls_and_removes_static_route_token()
     assert summary["static_route_token_absent"] is True
 
 
-def test_prepare_rejects_secret_uid_change():
+def test_prepare_rejects_secret_uid_change_and_implicit_schema_upgrade():
     current, candidate, namespace, _ = objects()
     with pytest.raises(ValueError, match="identity changed"):
         prepare(current, candidate, namespace, str(uuid4()))
+    for current_schema, candidate_schema in ((61, 62), (62, 61), (61, 61)):
+        current, candidate, namespace, uid = objects()
+        for obj, version in ((current, current_schema), (candidate, candidate_schema)):
+            value = json.loads(base64.b64decode(obj["data"]["config.json"]))
+            value["schema_version"] = version
+            obj["data"]["config.json"] = encoded(json.dumps(value))
+        with pytest.raises(ValueError, match="config contract changed"):
+            prepare(current, candidate, namespace, uid)

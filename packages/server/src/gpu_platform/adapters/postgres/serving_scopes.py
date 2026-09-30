@@ -247,6 +247,8 @@ class ServingScopes:
             AND s.state NOT IN ('Deleting','Absent')
             AND NOT EXISTS(SELECT 1 FROM control.user_serving_scope_commands c
               WHERE c.scope_id=s.id AND c.state IN ('Ready','Claimed'))
+            AND NOT EXISTS(SELECT 1 FROM control.user_serving_scope_commands c
+              WHERE c.scope_id=s.id AND c.automatic AND c.goal='Delete')
             AND NOT EXISTS(SELECT 1 FROM control.serving_groups g
               WHERE g.tenant_id=s.tenant_id AND g.project_id=s.project_id
               AND g.binding->'user_runtime'->>'cluster_uid'=s.cluster_uid::text

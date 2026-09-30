@@ -221,6 +221,6 @@ class ServingGroups:
             AND NOT EXISTS(SELECT 1 FROM control.usage_intervals i WHERE i.attempt_id=a.id)
             AND NOT EXISTS(SELECT 1 FROM control.ledger l WHERE l.attempt_id=a.id)
             AND NOT EXISTS(SELECT 1 FROM control.outbox o WHERE o.workload_id=w.id)
-            AND NOT EXISTS(SELECT 1 FROM fake_runtime.executions e WHERE e.attempt_id=a.id)) AS ok""",
+            AND NOT control.reservation_has_fake_execution(a.id)) AS ok""",
             (group["id"],),
         ).fetchone()["ok"]

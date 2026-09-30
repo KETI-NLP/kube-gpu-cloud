@@ -144,6 +144,8 @@ def test_private_test_issuer_exposes_only_public_jwks_and_pinned_ca(tmp_path, ma
     assert (root / "oidc-signing.key").read_text() not in rendered
     assert (root / "operator.token").read_text() not in rendered
     assert (root / "user.token").read_text() not in rendered
+    assert result["release"] == "v0.242"
+    assert result["oidc_signing_kid"] == "pilot-v0242-key-1"
 
 
 def test_secret_has_distinct_scram_roles_and_no_plaintext_in_receipt(tmp_path, manifest):

@@ -164,7 +164,7 @@ def deployment(tmp_path):
         "contract": PILOT_CONTRACT,
         "profile": "pilot",
         "deployment_id": str(uuid4()),
-        "schema_version": 61,
+        "schema_version": 62,
         "auth_mode": "oidc-access-token",
         "oidc": {
             "issuer": "https://identity.example.test/realm/gpu",
@@ -556,9 +556,9 @@ def test_cli_deployment_error_redacts_database_credentials(tmp_path):
 
 
 def test_schema_verification_readiness_and_registered_only_fallback(h):
-    assert verify_schema(h.dsn) == 61
+    assert verify_schema(h.dsn) == 62
     with psycopg.connect(h.dsn, row_factory=dict_row) as connection:
-        assert verify_schema_connection(connection) == 61
+        assert verify_schema_connection(connection) == 62
         connection.execute(
             "UPDATE public.schema_migrations SET checksum='tampered' WHERE name='057_operating_bootstrap.sql'"
         )
@@ -604,11 +604,32 @@ def test_pilot_database_roles_are_distinct_idempotent_and_cannot_use_fake_runtim
     migrate(migration_dsn)
     provision_pilot_roles(migration_dsn, principals)
     provision_pilot_roles(migration_dsn, principals)
+    synthetic_attempt = uuid4()
+    with psycopg.connect(migration_dsn) as connection:
+        connection.execute(
+            "INSERT INTO fake_runtime.executions(attempt_id,epoch,generation,desired) "
+            "VALUES (%s,1,1,'Run')",
+            (synthetic_attempt,),
+        )
     for role in PROCESS_ROLES[1:]:
         dsn = h.dsn + f" user={principals[role]} dbname={database} password=password-{suffix}"
-        assert verify_schema(dsn) == 61
+        assert verify_schema(dsn) == 62
         with psycopg.connect(dsn) as connection:
             assert connection.execute("SELECT count(*) FROM control.tenants").fetchone()[0] == 0
+            assert (
+                connection.execute(
+                    "SELECT control.reservation_has_fake_execution(%s)",
+                    (synthetic_attempt,),
+                ).fetchone()[0]
+                is True
+            )
+            assert (
+                connection.execute(
+                    "SELECT control.reservation_has_fake_execution(%s)",
+                    (uuid4(),),
+                ).fetchone()[0]
+                is False
+            )
             with pytest.raises(psycopg.errors.InsufficientPrivilege):
                 connection.execute("SELECT count(*) FROM fake_runtime.executions").fetchone()
             connection.rollback()
@@ -703,7 +724,7 @@ def test_pilot_migrate_and_check_use_verify_full_tls_and_distinct_roles(tmp_path
             return json.loads(result.stdout)
 
         migrated = command("migrate")
-        assert migrated["schema_version"] == 61 and migrated["runtime_roles_verified"] == 4
+        assert migrated["schema_version"] == 62 and migrated["runtime_roles_verified"] == 4
         spec_file = private(tmp_path / "bootstrap.json", json.dumps(bootstrap))
         applied = subprocess.run(
             [
