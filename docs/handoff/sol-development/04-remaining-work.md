@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-30 기준 `808c6d9` 이후 재검사: source signing Secret/reviewed7 NRI lease·원복과 새 빈 admin Unknown scope11 UID
+cleanup의 구체 승인 대기는 계속된다. 독립 현재 schema062 READ ONLY backup→새 private `/tmp` restore도 전체 민감 DB의
+반출 목적지 승인 부족으로 실행 전에 안전 검토가 거절했다. snapshot/dump/restore0·실제 변경0이며 우회하지 않는다.
+[최신 차단 감사](../../evidence/release-pilot-blocked-audit-v0244-2026-09-30.json)를 따른다. 다음은 이 세 exact 범위 승인과
+fresh 환경/권한 재검사이며 기존 실행 Unknown 예약/Credit 해제는 제외한다. 이미 통과한 전수 회귀를 반복하거나 기능을 늘리지 않는다.
+
 2026-09-30 v0.244 독립 local 검증: [실제 backup 격리 복원](../../design/release-pilot-backup-local-restore-v0244.md)은
 보존된 v0.242 schema061 actual archive를 해시 재검증 후 새 `/tmp` PostgreSQL에 복원하고 기존 migrator의061→062/멱등
 재실행에서142테이블/4,158,471행 SHA·sequence6·회계/위험집합 exact 보존을 확인했다. 복원본 pending command1은 재발행하지

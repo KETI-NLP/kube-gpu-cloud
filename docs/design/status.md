@@ -1,5 +1,21 @@
 # v0.244 현재 상태 — 불변 자원 계약·actual scope·기존 진척 경로
 
+2026-09-30 다음 actual 진행 조건 재검사, 기준 commit `808c6d9`.
+제품 code/SQL/lock/API/image와 직전5,318/5,318 전수 결과는 변경하지 않았다. 독립 대안으로 현재 전용 pilot schema062의
+READ ONLY exported snapshot→동일 snapshot pg_dump→새 private `/tmp` UDS 복원/회계·Unknown 이력 대조를 준비했으나,
+전체 DB의 민감 데이터 반출과 구체적 목적지에 대한 명시 승인이 부족하다는 안전 검토 판정으로 **프로세스 실행 전에 거절**됐다.
+목적지는 `/tmp/gpu-platform-v0244-current-restore.Nti3wF/current-schema062.dump`(0600, parent0700)이며 사용자·인증·명령·
+회계 정보가 포함될 수 있다. 현재 snapshot/dump/receipt/복원 fixture가 없음을 확인했다. 백업/복원 실행0·DB/cluster 변경0이며
+거절된 명령은 재시도하거나 다른 경로로 우회하지 않았다. 새 managed/off-host backup·RPO/RTO 수용은 없다.
+[진행 차단 감사](../evidence/release-pilot-blocked-audit-v0244-2026-09-30.json)를 따른다. 기존 exact source signing Secret/
+reviewed7 NRI lease·same-inode 독립 원복 및 새 빈 admin Unknown scope11 UID cleanup의 구체 승인 대기는 직전 두 goal turn과
+이번 turn에서 반복됐다. 최신 전수 회귀·보존 actual archive local restore는 이미 종료됐으며, 같은 결과를 반복하거나 선택 기능을
+추가해 실제 gate의 정체를 진척으로 세지 않는다. 이번 turn은 제품 수용 진척이 아닌 실행 전 차단 확인이다.
+첫 배포판은 여전히 미완료다. 다음은 위 source/새 빈 scope와 현재062 민감 backup의 정확한 승인 확인→fresh target/권한 재검사다.
+기존 실행 Unknown 예약/Credit 해제는 이들 승인의 대상이 아니며 실제 독립 이력/current reviewer 없이 해제하지 않는다.
+
+아래는 직전 완료한 독립 검증 이력이다. 마지막 actual 조회는12:39:21 UTC이며 이번 차단 확인을 새 cluster health로 세지 않는다.
+
 2026-09-30 추가 독립 local 검증, 기준 commit `d1b42b9`.
 [보존된 실제 backup의 격리 복원](release-pilot-backup-local-restore-v0244.md)과
 [증거](../evidence/release-pilot-backup-local-restore-v0244-2026-09-30.json)를 함께 본다.

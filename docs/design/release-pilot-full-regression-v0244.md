@@ -68,3 +68,13 @@ group/attempt/rank/allocation generation·원문/연속 head·current source를 
 기존 Unknown 복구는 **필요한 실제 이력이 있는 경우에만** 중앙 reviewer 경로로 수행한다. 그 뒤에도 새 사용자 여정은 현재
 권한·예산·TTL·UID·프로그램·source부터 다시 pin하고 P1→P2→P3 실제 종료 조건을 순서대로 수용한다.
 H200·선택 웹 UI·임의 규모 확대나 새 기능은 이번 종료 조건에 추가하지 않는다.
+
+## 다음 turn 실행 전 차단 확인
+
+기준 `808c6d9` 이후 현재 schema062 actual Unknown1까지 포함하는 backup/격리 local restore를 독립 대안으로 준비했다.
+verify-full READ ONLY exported snapshot으로 source와 dump를 같은 MVCC에 묶고 worker pause 없이 모든 row/이력·회계·위험집합,
+관측한 sequence를 대조하는 계획이다. 그러나 전체 DB의 민감 데이터 반출 및 exact private `/tmp` 목적지에 대한 명시 승인이
+없다는 안전 검토로 실행 전에 거절됐다. source snapshot/dump/receipt/복원 fixture가 없음을 확인했으며 실행/변경0이다.
+현재 backup을 수용했다고 기록하지 않는다. 과거 actual archive 복원과 전수 회귀의 완료 결과만 유지한다.
+기존 source/새 빈 Unknown scope 권한 대기가 세 연속 goal turn에서 유지됐고 이 독립 대안도 차단돼 현재 안전하게 수행할 필수
+actual 단계가 없다. 필요한 구체 승인 또는 외부 상태 변화 전에는 전체 목표를 달성했다고 표시하거나 같은 검증을 반복하지 않는다.

@@ -1,0 +1,54 @@
+{
+  "contract": "gpu-platform-release-pilot-blocked-audit/v1",
+  "date_kst": "2026-09-30",
+  "baseline_commit": "808c6d9",
+  "source_release": "v0.244",
+  "schema": 62,
+  "previous_goal_turn": "progress: latest 5318-test full suite and preserved actual schema061 archive local restore completed",
+  "current_goal_turn": "no product acceptance progress: exact authorization revalidated; independent current database backup denied before execution",
+  "primary_blocker": "Exact source signing Secret/reviewed7 NRI lease and independent same-inode restore approval, plus new empty admin Unknown scope known11 UID cleanup approval remain unavailable",
+  "primary_blocker_observed_in_consecutive_goal_turns": [
+    "d1b42b9 actual route and Unknown admission turn",
+    "808c6d9 full regression and legacy archive restore turn",
+    "current continuation based on 808c6d9"
+  ],
+  "independent_alternative": {
+    "planned": "Current dedicated pilot schema062 READ ONLY exported snapshot and same-snapshot pg_dump, then inactive fresh /tmp UDS PostgreSQL restore with complete table/history/accounting/risk equality",
+    "destination": "/tmp/gpu-platform-v0244-current-restore.Nti3wF/current-schema062.dump",
+    "parent_mode": "0700",
+    "archive_mode_if_approved": "0600",
+    "sensitive_payload": "Whole database may include user, authentication, command and accounting data",
+    "auto_review_denied_before_process_launch": true,
+    "denial_reason": "Sensitive full database export lacks explicit approval for payload and exact destination",
+    "source_snapshot_created": false,
+    "dump_created": false,
+    "restore_receipt_created": false,
+    "local_restore_fixture_created": false,
+    "execution_count": 0,
+    "denied_action_retried_or_bypassed": false
+  },
+  "retained_verified_evidence": {
+    "full_tests_collected_executed_passed": [5318, 5318, 5318],
+    "full_tests_rerun_this_turn": false,
+    "legacy_actual_archive_local_restore_completed": true,
+    "current_schema062_unknown1_backup_restore_accepted": false,
+    "last_actual_health_observed_at_utc": "2026-09-30T12:39:21.078832+00:00",
+    "fresh_actual_health_claimed_this_turn": false
+  },
+  "remaining_requirements": [
+    "Actual independent source transport/raw/head/ACK/replay/currentness acceptance",
+    "Eligible actual allocation/runtime/fence/release history and current central reviewer settlement",
+    "Same-install CPU and supported GPU user journey with progress/ETA, drain and accounting",
+    "Same-install restricted credential issue, access rejection and revocation",
+    "Actual managed backup target/custody/retention/RPO/RTO, restore and deployment acceptance"
+  ],
+  "safety": {
+    "product_code_sql_lock_api_image_changed": false,
+    "actual_database_cluster_changes": 0,
+    "preserved35_database_started_or_migrated": false,
+    "old_execution_unknown_reservation_credit_release_approved": false,
+    "new_source_retroactively_proves_missing_old_execution_history": false,
+    "secrets_credentials_or_raw_user_data_committed": false,
+    "overall_goal_achieved": false
+  }
+}
