@@ -112,7 +112,7 @@ def render(args) -> dict:
         "name": route_service_account,
         "namespace": product_namespace,
     }
-    role = {
+    role: dict = {
         "apiVersion": "rbac.authorization.k8s.io/v1",
         "kind": "Role",
         "metadata": {"name": role_name, "namespace": execution_namespace, "labels": labels},
@@ -141,6 +141,18 @@ def render(args) -> dict:
             },
         ],
     }
+    resource_reads = getattr(args, "resource_budget_reads", False)
+    check(type(resource_reads) is bool, "explicit resource budget read selection required")
+    if resource_reads:
+        role["rules"].append(
+            {
+                "apiGroups": [""],
+                "resources": ["resourcequotas", "limitranges"],
+                "resourceNames": ["user-serving"],
+                "verbs": ["get"],
+            }
+        )
+    dns_role_name = "gpu-platform-route-dns-read" + ("-" + suffix if resource_reads else "")
     binding = {
         "apiVersion": "rbac.authorization.k8s.io/v1",
         "kind": "RoleBinding",
@@ -156,7 +168,7 @@ def render(args) -> dict:
         "apiVersion": "rbac.authorization.k8s.io/v1",
         "kind": "Role",
         "metadata": {
-            "name": "gpu-platform-route-dns-read",
+            "name": dns_role_name,
             "namespace": dns["namespace"],
             "labels": labels,
         },
@@ -173,7 +185,7 @@ def render(args) -> dict:
         "apiVersion": "rbac.authorization.k8s.io/v1",
         "kind": "RoleBinding",
         "metadata": {
-            "name": "gpu-platform-route-dns-read",
+            "name": dns_role_name,
             "namespace": dns["namespace"],
             "labels": labels,
         },
@@ -181,7 +193,7 @@ def render(args) -> dict:
         "roleRef": {
             "apiGroup": "rbac.authorization.k8s.io",
             "kind": "Role",
-            "name": "gpu-platform-route-dns-read",
+            "name": dns_role_name,
         },
     }
     controllers_by_namespace: dict[str, list[str]] = defaultdict(list)
@@ -189,7 +201,9 @@ def render(args) -> dict:
         controllers_by_namespace[controller["namespace"]].append(controller["name"])
     controller_objects = []
     for controller_namespace, controller_names in sorted(controllers_by_namespace.items()):
-        controller_role_name = "gpu-platform-route-controller-read"
+        controller_role_name = "gpu-platform-route-controller-read" + (
+            "-" + suffix if resource_reads else ""
+        )
         controller_objects.extend(
             [
                 {
@@ -331,6 +345,9 @@ def render(args) -> dict:
         "actual_apply_performed": False,
     }
     receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    if resource_reads:
+        receipt["resource_budget_reads"] = True
+        receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     write_new(output / "receipt.json", receipt_raw)
     return {**receipt, "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest()}
 
@@ -346,6 +363,7 @@ def main() -> None:
     parser.add_argument("--execution-namespace", required=True)
     parser.add_argument("--execution-namespace-uid", required=True)
     parser.add_argument("--queue", required=True)
+    parser.add_argument("--resource-budget-reads", action="store_true")
     parser.add_argument("--node", action="append", required=True, metavar="NAME=UID")
     parser.add_argument("--dns-service", required=True, metavar="NAMESPACE/NAME=UID")
     parser.add_argument(

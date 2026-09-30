@@ -32,6 +32,7 @@ def scope_view(u, row):
             "approver_revision": row["approver_revision"],
             "expires_at": row["expires_at"],
             "resources": plan["resources"],
+            **({"pod_defaults": plan["pod_defaults"]} if "pod_defaults" in plan else {}),
             "network": plan["network"],
             "permissions": plan["permissions"],
             "nodes": plan["nodes"],

@@ -6,12 +6,11 @@ import argparse
 import copy
 import json
 from datetime import UTC, datetime
-from decimal import Decimal
 
 from gpu_platform.adapters.lws_runtime import DIGEST
+from gpu_platform.domain.serving_resource_budget import assess_pods
+from gpu_platform.domain.serving_resource_budget import quantity as quantity
 from gpu_platform.domain.serving_scopes import (
-    _QUANTITY,
-    _QUANTITY_MULTIPLIER,
     plan_digest,
     projected,
     render,
@@ -35,25 +34,8 @@ CONTRACT = "gpu-platform-release-pilot-resource-budget/v1"
 LIMIT = 1024 * 1024
 
 
-def quantity(value):
-    _check(type(value) is str and len(value) <= 64, "ResourceBudgetQuantityInvalid")
-    match = _QUANTITY.fullmatch(value)
-    _check(match is not None, "ResourceBudgetQuantityInvalid")
-    assert match is not None
-    suffix = match.group(2)
-    exponent = suffix.startswith(("e", "E")) and len(suffix) > 1
-    _check(
-        not exponent or abs(int(suffix[1:])) <= 18,
-        "ResourceBudgetQuantityInvalid",
-    )
-    factor = Decimal(10) ** int(suffix[1:]) if exponent else _QUANTITY_MULTIPLIER[suffix]
-    result = Decimal(match.group(1)) * factor
-    _check(result.is_finite() and 0 <= result <= 2**60, "ResourceBudgetQuantityInvalid")
-    return result
-
-
 def assess(draft, manifest, quota, limit_range):
-    """Use API-stored defaults, not assumptions about Max-only LimitRange admission."""
+    """Validate immutable compilation, then use the shared product budget calculator."""
     d = UserServingDraft.model_validate(draft)
     body = copy.deepcopy(manifest)
     marker = body["metadata"]["annotations"].pop(DIGEST)
@@ -65,102 +47,11 @@ def assess(draft, manifest, quota, limit_range):
         and body["spec"]["leaderWorkerTemplate"]["size"] == 2,
         "ResourceBudgetManifestInvalid",
     )
-    limits = limit_range["spec"]["limits"]
-    _check(len(limits) == 1 and limits[0]["type"] == "Container", "ResourceBudgetLimitsInvalid")
-    rule = limits[0]
-    hard = quota["spec"]["hard"]
-    _check(
-        {
-            "requests.cpu",
-            "limits.cpu",
-            "requests.memory",
-            "limits.memory",
-            "requests.ephemeral-storage",
-            "limits.ephemeral-storage",
-            "requests.nvidia.com/gpu",
-            "pods",
-            "count/leaderworkersets.leaderworkerset.x-k8s.io",
-        }
-        <= set(hard),
-        "ResourceBudgetUnbounded",
-    )
-    used = quota.get("status", {}).get("used")
-    _check(isinstance(used, dict), "ResourceBudgetUsageUnknown")
-    totals: dict[str, Decimal] = {}
-    reasons = []
-    roles = []
-    for role in ("leaderTemplate", "workerTemplate"):
-        pod = body["spec"]["leaderWorkerTemplate"][role]["spec"]
-        _check(
-            len(pod["containers"]) == 1 and not pod.get("initContainers"),
-            "ResourceBudgetContainerShapeUnsupported",
-        )
-        container = pod["containers"][0]
-        effective: dict[str, dict[str, Decimal]] = {}
-        raw_limits: dict[str, str] = {}
-        for field in ("limits", "requests"):
-            defaults = rule.get("default" if field == "limits" else "defaultRequest", {})
-            resources = {**defaults, **container["resources"].get(field, {})}
-            # A request omitted by both the template and defaultRequest inherits its limit.
-            if field == "requests":
-                resources = {**raw_limits, **resources}
-            else:
-                raw_limits = resources
-            effective[field] = {k: quantity(v) for k, v in resources.items()}
-            for resource in ("cpu", "memory", "ephemeral-storage"):
-                _check(resource in effective[field], "ResourceBudgetUnbounded")
-            for resource, amount in effective[field].items():
-                key = field + "." + resource
-                totals[key] = totals.get(key, Decimal(0)) + amount
-        for resource in set(effective["limits"]) | set(effective["requests"]):
-            maximum = rule.get("max", {}).get(resource)
-            if maximum is not None and effective["limits"].get(resource, 0) > quantity(maximum):
-                reasons.append("ContainerLimitExceeded:" + resource)
-            minimum = rule.get("min", {}).get(resource)
-            if minimum is not None and effective["requests"].get(resource, 0) < quantity(minimum):
-                reasons.append("ContainerRequestBelowMinimum:" + resource)
-            if effective["requests"].get(resource, 0) > effective["limits"].get(resource, 0):
-                reasons.append("RequestExceedsLimit:" + resource)
-            if "/" in resource and (
-                resource != "nvidia.com/gpu"
-                or effective["limits"].get(resource, 0) != d.spec.resources.gpu_per_node
-                or effective["requests"].get(resource, 0) != d.spec.resources.gpu_per_node
-            ):
-                reasons.append("UnexpectedExtendedResourceDefault:" + resource)
-        for field in ("limits", "requests"):
-            if effective[field].get("nvidia.com/gpu", 0) != d.spec.resources.gpu_per_node:
-                reasons.append("UnexpectedExtendedResourceDefault:nvidia.com/gpu")
-            _check(
-                effective[field]["cpu"] == Decimal(d.spec.resources.cpu_millicores_per_node) / 1000
-                and effective[field]["memory"] == d.spec.resources.memory_bytes_per_node,
-                "ResourceBudgetIntentMismatch",
-            )
-        roles.append(
-            {
-                "role": role,
-                "effective": {
-                    f: {k: str(v) for k, v in values.items()} for f, values in effective.items()
-                },
-            }
-        )
-    totals["pods"] = Decimal(2)
-    totals["count/leaderworkersets.leaderworkerset.x-k8s.io"] = Decimal(1)
-    for key, maximum in hard.items():
-        _check(key in used, "ResourceBudgetUsageUnknown")
-        if quantity(used[key]) + totals.get(key, Decimal(0)) > quantity(maximum):
-            reasons.append("AggregateQuotaExceeded:" + key)
-    return {
-        "contract": CONTRACT,
-        "two_rank_budget_fits": not reasons,
-        "reasons": sorted(set(reasons)),
-        "roles": roles,
-        "aggregate": {k: str(v) for k, v in totals.items()},
-        "snapshot_is_not_reservation": True,
-        "admission_authority": False,
-        "allocation_or_fence_authority": False,
-        "accounting_or_credit_authority": False,
-        "cluster_mutation_performed": False,
-    }
+    pods = [
+        body["spec"]["leaderWorkerTemplate"][role]["spec"]
+        for role in ("leaderTemplate", "workerTemplate")
+    ]
+    return {"contract": CONTRACT, **assess_pods(d.spec.resources, pods, quota, limit_range)}
 
 
 def read(path):
@@ -196,6 +87,7 @@ def run(args):
         scope.scope_id, scope.project_id, descriptor["ownership_token"], read(args.scope_input)
     )
     _check(plan_digest(plan, expected) == scope.plan_sha256, "ResourceBudgetScopePlanChanged")
+    _check(scope.pod_defaults == plan.get("pod_defaults"), "ResourceBudgetScopePlanChanged")
     _check(
         all(raw_scope[k] == plan[k] for k in extras if k in raw_scope),
         "ResourceBudgetScopePlanChanged",

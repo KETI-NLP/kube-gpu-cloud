@@ -1,3 +1,38 @@
+# v0.244 현재 상태 — 불변 자원 계약과 actual v2 scope
+
+2026-09-30 KST. 기준 commit `43a96b0`, source/actual pilot schema062.
+[설계](release-pilot-resource-contract-v0244.md)와
+[검증 기록](../evidence/release-pilot-resource-contract-v0244-2026-09-30.json)을 함께 본다.
+
+기존 scope v1 body/JSON/hash를 보존하는 새 v2 Pod defaults 계약과 quota/LimitRange UID pin, 명시 ephemeral/GPU0 compiler,
+placement/dispatch의 현재 예산 두 라운드 검사와 health의 자기 Pod 이중 합산 방지를 구현했다. shared 순수 진단을 재사용하며
+중앙 quota/Credit·CAS·멱등성·감사 경로는 그대로다. 신규 계약/실패/경쟁/응답 유실/재시작 시험32개와 최종 집중92/92 통과다.
+
+actual v0.244 TLS/ACK/containerd 반입·독립 ref/content·GPU0 smoke·임시5객체 UID cleanup과 동일062 제품4개 CAS rollout,
+Ready/restart0·멱등 추가 Replace0을 완료했다. fresh public-only OIDC operator/user TLS 신원과 새 v2 scope11객체 Ready를
+확인했다. 실제 quota/LimitRange UID/spec/default/used를 두 번 읽어 준비 Pod2개의 합계 ephemeral256Mi/namespace2Gi 예산
+진단을 통과했다. 이는 실제 사용자 LWS 실행·allocation/fence·반환 증거가 아니다.
+
+새 route RBAC10개 생성은 안전 검토에서 실행 전 차단돼 dry-run/create0이다. 읽기 전용 렌더로 Role4/Binding4/ClusterRole1/
+ClusterBinding1의 exact 범위를 확인하고 명시 승인을 요청했다. 추가 권한은 새 namespace의 named quota/LimitRange GET이며
+cluster identity도 지정 객체 GET만이다. Secret read/host·node·webhook 변경/cluster-wide write 권한은 없다. 우회하지 않았다.
+scope worker는 owner 작업 뒤 동일 UID/full-spec/RV CAS로 replicas1/Available1 복귀했다. 11:18:51 UTC 독립 GET/READ ONLY
+DB에서도 제품4개 Ready/restart0, 새 scope Ready/11UID/TTL·route10 부재, 기존 group ApiAbsent/배포 ExecutionUnknown·
+예약/hold Unknown1·usage/ledger0을 확인했다.
+
+전체274파일 수집5,306건을 final source 고정4 비중복 shard에서 각각1,349/1,237/1,247/1,473건 모두 실행·통과했다.
+현재 전체 실제 통과5,306/5,306, 실패·오류·건너뜀0이고 shard별 경고2다. 중복 집중 시험92건은 합산하지 않는다.
+Ruff/format824·제품 mypy438+script5·compileall·OpenAPI·두 proto·design268요구/11hash/2,997링크·diff 검사는 통과했다.
+시험 종료 뒤 임시 PostgreSQL/process/directory·owner proxy·이번 port-forward 잔존0이며 보존35DB와 SQL/lock/원본·동결 자료는 유지한다.
+
+다음 필수 티켓은 정확한 route RBAC 승인과 current TTL/UID/dependency/권한 재검사 뒤 실제 CPU2rank Ready/프로그램 결과,
+전용 API 진척/ETA·stop/drain·기존 중앙 settlement다. 기존 Unknown은 독립 authority로만 복구한다. P1 actual source/GPU,
+P2 제한 kubeconfig, P3 managed backup/restore/RPO/RTO·배포 수용은 미완료이며 전체 제품 완료로 표시하지 않는다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.243 현재 상태 — owner cleanup과 실제 사용자 LWS dispatch
 
 2026-09-30 KST. 기준 commit `0f0118a`, source/actual pilot schema062.

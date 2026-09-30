@@ -84,6 +84,7 @@ def _rendered(directory):
             }
         )
         values.output_directory = str(Path(root) / "render")
+        values.resource_budget_reads = receipt.get("resource_budget_reads", False)
         values.node = [pin(x) for x in receipt["nodes"]]
         values.controller = [pin(x, True) for x in receipt["controllers"]]
         values.webhook = [pin(x) for x in receipt["webhooks"]]

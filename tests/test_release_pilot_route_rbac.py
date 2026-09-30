@@ -1,3 +1,4 @@
+import copy
 import json
 import stat
 from argparse import Namespace
@@ -98,3 +99,58 @@ def test_rejects_incomplete_controller_set_before_output(tmp_path):
     with pytest.raises(ValueError, match="complete dependency pins required"):
         render(values)
     assert not (tmp_path / "rbac").exists()
+
+
+def test_named_resource_budget_reads_are_opt_in_and_legacy_manifest_is_unchanged(tmp_path):
+    legacy_args = args(tmp_path)
+    legacy = render(legacy_args)
+    original = json.loads((tmp_path / "rbac/route-rbac.json").read_text())
+    explicit = copy.deepcopy(legacy_args)
+    explicit.output_directory = str(tmp_path / "explicit-false")
+    explicit.resource_budget_reads = False
+    same = render(explicit)
+    assert same == legacy
+    fresh = copy.deepcopy(legacy_args)
+    fresh.output_directory = str(tmp_path / "budget")
+    fresh.resource_budget_reads = True
+    result = render(fresh)
+    body = json.loads((tmp_path / "budget/route-rbac.json").read_text())
+    added = body["items"][0]["rules"].pop()
+    assert added == {
+        "apiGroups": [""],
+        "resources": ["resourcequotas", "limitranges"],
+        "resourceNames": ["user-serving"],
+        "verbs": ["get"],
+    }
+    # Shared dependency reads must coexist with a retained Unknown scope's legacy RBAC.
+    for item in body["items"]:
+        for field in (item["metadata"], item.get("roleRef", {})):
+            for prefix in ("gpu-platform-route-dns-read", "gpu-platform-route-controller-read"):
+                if field.get("name", "").startswith(prefix + "-"):
+                    assert len(field["name"]) == len(prefix) + 13
+                    field["name"] = prefix
+    assert body == original
+    assert result["resource_budget_reads"] is True
+    assert result["binding_manifest_sha256"] != legacy["binding_manifest_sha256"]
+    assert result["secret_read"] is result["namespace_or_rbac_write"] is False
+
+
+def test_budget_route_scopes_have_disjoint_dependency_rbac_names(tmp_path):
+    first = args(tmp_path)
+    first.resource_budget_reads = True
+    a = render(first)
+    second = copy.deepcopy(first)
+    second.output_directory = str(tmp_path / "second-scope")
+    second.execution_namespace = "gpu-platform-p-fresh-scope"
+    second.execution_namespace_uid = "00000000-0000-0000-0000-000000000099"
+    b = render(second)
+
+    def shared_objects(receipt):
+        return {
+            (item["kind"], item["namespace"], item["name"])
+            for item in receipt["objects"]
+            if item["namespace"] != receipt["execution_namespace"]
+        }
+
+    assert shared_objects(a).isdisjoint(shared_objects(b))
+    assert len(a["objects"]) == len(b["objects"]) == 10

@@ -5,6 +5,7 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, Field, IPvAnyAddress, StringConstraints, model_validator
 
+from gpu_platform_contracts.serving_scopes import ServingScopePodDefaults, ServingScopeResources
 from gpu_platform_contracts.workloads import Architecture, Contract, Name
 
 KubeName = Annotated[
@@ -43,6 +44,22 @@ class NetworkBinding(Contract):
     dns_addresses: tuple[IPvAnyAddress, ...] = Field(min_length=1, max_length=4)
 
 
+class ScopeResourceBinding(Contract):
+    contract: Literal["user-serving-scope-resources-v1"]
+    quota: ObjectRef
+    limit_range: ObjectRef
+    resources: ServingScopeResources
+    pod_defaults: ServingScopePodDefaults
+
+    @model_validator(mode="after")
+    def bounded(self):
+        if self.quota.name != "user-serving" or self.limit_range.name != "user-serving":
+            raise ValueError("product-owned resource objects required")
+        if not self.pod_defaults.within(self.resources):
+            raise ValueError("two Pod defaults exceed aggregate scope budget")
+        return self
+
+
 class WorkloadBinding(Contract):
     contract: Literal["user-workload-binding-v1"]
     revision_sha256: Digest
@@ -58,6 +75,9 @@ class WorkloadBinding(Contract):
     secrets: tuple[SecretBinding, ...] = Field(default=(), max_length=64)
     network: NetworkBinding
     scope_baseline_policy: ObjectRef | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    scope_resource_budget: ScopeResourceBinding | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
     gpu_class: Name | None = None
@@ -92,6 +112,14 @@ class WorkloadBinding(Contract):
             or self.scope_baseline_policy.name != "default-deny"
         ):
             raise ValueError("baseline policy belongs only to a product-owned scope")
+        if self.scope_resource_budget is not None and (
+            self.scope_baseline_policy is None
+            or self.gpu_resource not in {None, "nvidia.com/gpu"}
+            or len(self.nodes) != 2
+        ):
+            raise ValueError(
+                "resource budget requires a two-rank product scope and NVIDIA resource"
+            )
         if [n.rank for n in self.nodes] != list(range(len(self.nodes))):
             raise ValueError("complete ordered node ranks required")
         if len({n.uid for n in self.nodes}) != len(self.nodes) or len(

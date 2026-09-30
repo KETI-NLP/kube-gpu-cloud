@@ -140,10 +140,10 @@ def test_placement_reads_and_rechecks_pinned_baseline_before_reservation_replace
         UserServingDraft.model_validate(draft),
         {"policy_sha256": profile["runtime"]["policy_sha256"]},
     )
-    assert (
-        resolve_placement(*args, clock=lambda: NOW)[1]["scope_baseline_policy"]
-        == profile["runtime"]["scope_baseline_policy"]
-    )
+    # Historical v1 runtime remains usable for health/delete, not for new unsafe placement.
+    with pytest.raises(Problem) as error:
+        resolve_placement(*args, clock=lambda: NOW)
+    assert error.value.code == "UserServingScopeResourcesRequired"
     body["metadata"]["uid"] = str(uuid4())
     with pytest.raises(Problem):
         resolve_placement(*args, clock=lambda: NOW)

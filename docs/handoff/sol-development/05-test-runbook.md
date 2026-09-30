@@ -3,7 +3,26 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
-v0.243 current actual 기록은 [scope baseline/dispatch](../../design/release-pilot-scope-baseline-v0243.md)와
+v0.244 current 기록은 [resource 계약/actual v2 scope](../../design/release-pilot-resource-contract-v0244.md)와
+[증거](../../evidence/release-pilot-resource-contract-v0244-2026-09-30.json)를 따른다. 기존 v1 plan/hash에 defaults를 덧붙이지
+않는다. 새 plan-v2는 명시 pod_defaults를 받고 aggregate와 구분하며 ephemeral 양수/GPU0/두 Pod 기본 합계 한도를 강제한다.
+새 제품 placement의 scope_resource_budget는 actual named quota/LimitRange UID와 aggregate/defaults를 pin한다. compiler의
+explicit ephemeral/GPU0·current status.hard/used·두 라운드 drift·health 자기 Pod 이중 합산 금지를 각각 시험한다.
+
+route renderer의 `--resource-budget-reads`는 optional이며 named user-serving quota/LimitRange GET만 추가한다. legacy receipt
+hash를 유지하고 true의 DNS/controller 이름은 새 scope suffix를 써 기존 Unknown 권한을 덮어쓰지 않는다. 실제 생성은 정확한
+10개 Role/Binding·GET-only cluster identity와 제품 route SA subject 범위 승인 후 수행한다. 이 v0.244 actual 생성은 안전 검토
+차단으로0이며 우회하지 않았다. current scope expires_at/UID/owner/cluster/권한을 새로 확인한 뒤에만 재개한다.
+
+최종 집중92/92와 broad213/213, route/cleanup20/20은 중복 수를 더하지 않는다. sandbox PG setup3오류(89통과)는 fresh
+/tmp loopback 허용 재실행92/92와 분리한다. 전체274파일5,306건은 sorted 파일 `[i::4]` 네 비중복 shard로 고정해
+각각1,349/1,237/1,247/1,473건 모두 통과했다. 현재 수집/실제 실행/통과5,306/5,306/5,306, 실패·오류·건너뜀0,
+shard별 경고2다. SIGINT 취소 cohort/rollback 부수 오류를 완료 회귀로 세지 않는다. API404·Pod absence·
+CPU0 smoke·예산 snapshot을 allocation/fence/반환 증거로 바꾸지 않는다. Unknown 예약/hold1은 독립 증거와 중앙 경로로만 복구한다.
+
+아래 v0.243 등은 과거 실행 이력이다.
+
+v0.243 당시 actual 기록은 [scope baseline/dispatch](../../design/release-pilot-scope-baseline-v0243.md)와
 [증거](../../evidence/release-pilot-scope-baseline-v0243-2026-09-30.json)를 따른다. 제품4개의 새 offline image/ref-content/
 GPU0 smoke·동일062 rollout을 검증한 뒤에만 현재 사용자 여정을 수행한다. owner route cleanup은 기존 renderer receipt를
 입력으로 prepare→execute하며, 매 DELETE 전 current owner/cluster/namespace/SA와 exact privileges·UID/RV를 확인한다.

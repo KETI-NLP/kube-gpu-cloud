@@ -9915,6 +9915,37 @@
         "title": "ScopeBind",
         "type": "object"
       },
+      "ScopeResourceBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "contract": {
+            "const": "user-serving-scope-resources-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "limit_range": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "pod_defaults": {
+            "$ref": "#/components/schemas/ServingScopePodDefaults"
+          },
+          "quota": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ServingScopeResources"
+          }
+        },
+        "required": [
+          "contract",
+          "quota",
+          "limit_range",
+          "resources",
+          "pod_defaults"
+        ],
+        "title": "ScopeResourceBinding",
+        "type": "object"
+      },
       "ScopeReview": {
         "additionalProperties": false,
         "properties": {
@@ -11615,8 +11646,11 @@
             "type": "string"
           },
           "contract": {
-            "const": "user-serving-scope-plan-v1",
             "default": "user-serving-scope-plan-v1",
+            "enum": [
+              "user-serving-scope-plan-v1",
+              "user-serving-scope-plan-v2"
+            ],
             "title": "Contract",
             "type": "string"
           },
@@ -11672,6 +11706,16 @@
             "title": "Persistent Volume Names",
             "type": "array"
           },
+          "pod_defaults": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServingScopePodDefaults"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "reason": {
             "maxLength": 500,
             "minLength": 1,
@@ -11702,6 +11746,43 @@
           "reason"
         ],
         "title": "ServingScopePlanInput",
+        "type": "object"
+      },
+      "ServingScopePodDefaults": {
+        "additionalProperties": false,
+        "properties": {
+          "cpu_millicores": {
+            "maximum": 256000.0,
+            "minimum": 1.0,
+            "title": "Cpu Millicores",
+            "type": "integer"
+          },
+          "ephemeral_storage_bytes": {
+            "maximum": 1125899906842624.0,
+            "minimum": 1.0,
+            "title": "Ephemeral Storage Bytes",
+            "type": "integer"
+          },
+          "gpu": {
+            "default": 0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "title": "Gpu",
+            "type": "integer"
+          },
+          "memory_bytes": {
+            "maximum": 1125899906842624.0,
+            "minimum": 1.0,
+            "title": "Memory Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cpu_millicores",
+          "memory_bytes",
+          "ephemeral_storage_bytes"
+        ],
+        "title": "ServingScopePodDefaults",
         "type": "object"
       },
       "ServingScopeResources": {
@@ -13937,6 +14018,16 @@
             "format": "uuid",
             "title": "Scope Id",
             "type": "string"
+          },
+          "scope_resource_budget": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScopeResourceBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "secrets": {
             "default": [],

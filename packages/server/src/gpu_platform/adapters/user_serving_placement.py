@@ -10,6 +10,8 @@ from pydantic import ValidationError
 
 from gpu_platform.adapters.lws_runtime import SCOPE, LwsRuntime
 from gpu_platform.adapters.serving_gateway_network import check_gateway
+from gpu_platform.adapters.serving_scope_resources import observe as observe_resources
+from gpu_platform.adapters.user_lws import pod_resources
 from gpu_platform.adapters.user_lws_runtime import dependency_paths, scope_baseline_policy
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_execution import binding
@@ -61,6 +63,13 @@ def resolve_placement(transports, profile, deployment, draft, policy, *, clock=N
                 obj = {**obj, "data": dict.fromkeys(obj.get("data", {}), "")}
             objects.append(obj)
         check_dependencies(draft.spec, b, objects, scope_annotation=SCOPE)
+        namespace = next(
+            o
+            for o in objects
+            if o.get("kind") == "Namespace" and o["metadata"]["name"] == b.namespace.name
+        )
+        resources = pod_resources(draft.spec, b)
+        pods = [{"containers": [{"resources": {"requests": resources, "limits": resources}}]}] * 2
         if b.scope_baseline_policy is not None:
             namespace = next(
                 o
@@ -74,9 +83,29 @@ def resolve_placement(transports, profile, deployment, draft, policy, *, clock=N
                     f"/apis/networking.k8s.io/v1/namespaces/{b.namespace.name}/networkpolicies"
                 ),
             )
+        if b.namespace.name.startswith("gpu-platform-p-") and b.scope_resource_budget is None:
+            raise Problem(
+                "UserServingScopeResourcesRequired",
+                409,
+                "새 placement에는 명시 자원 정책 pin이 필요합니다.",
+            )
+        before_budget = observe_resources(
+            reader.get, b, namespace, pods, draft.spec.resources, launch=True
+        )
         gateway = p.gateway.model_dump(mode="json") if p.gateway else None
         if gateway:
             check_gateway(reader.get, {"binding": {**scope, "user_gateway": gateway}})
+        if before_budget is not None:
+            current_ns = reader.get("/api/v1/namespaces/" + b.namespace.name)
+            if (
+                observe_resources(
+                    reader.get, b, current_ns, pods, draft.spec.resources, launch=True
+                )
+                != before_budget
+            ):
+                raise Problem(
+                    "UserServingScopeBudgetChanged", 409, "자원 예산 조회 중 변경되었습니다."
+                )
         if not b.issued_at <= clock() < b.expires_at:
             raise Problem("UserServingPlacementExpired", 409, "실행 위치 확인 중 승인 만료입니다.")
         return scope, b.model_dump(mode="json"), gateway

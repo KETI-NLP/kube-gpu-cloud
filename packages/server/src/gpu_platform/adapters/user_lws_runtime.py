@@ -4,6 +4,7 @@ import copy
 import hashlib
 from datetime import UTC, datetime
 from ipaddress import ip_address
+from types import SimpleNamespace
 from uuid import UUID
 
 from gpu_platform_contracts.dependencies import check_binding_dependencies
@@ -13,9 +14,11 @@ from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from pydantic import ValidationError
 
 from gpu_platform.adapters.lws_runtime import DIGEST, OWNER, SCOPE, LwsRuntime, projected
+from gpu_platform.adapters.serving_scope_resources import observe as observe_resources
 from gpu_platform.adapters.serving_webhooks import covers
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_execution import group_name
+from gpu_platform.domain.serving_resource_budget import quantity
 
 
 def digest(value):
@@ -246,6 +249,20 @@ class UserLwsRuntime(LwsRuntime):
             for o in objects
             if o.get("kind") == "Namespace" and o["metadata"]["name"] == b.namespace.name
         )
+        pods = [
+            group["compiled_manifest"]["spec"]["leaderWorkerTemplate"][role]["spec"]
+            for role in ("leaderTemplate", "workerTemplate")
+        ]
+        # The route pins this immutable compilation; no new draft/ledger is introduced.
+        intent = None
+        if b.scope_resource_budget is not None:
+            resources = pods[0]["containers"][0]["resources"]["requests"]
+            intent = SimpleNamespace(
+                cpu_millicores_per_node=quantity(resources["cpu"]) * 1000,
+                memory_bytes_per_node=quantity(resources["memory"]),
+                gpu_per_node=quantity(resources["nvidia.com/gpu"]),
+            )
+        before_budget = observe_resources(self.get, b, namespace, pods, intent, launch=launch)
         for pin in self.route.lws_webhooks:
             plural = (
                 "mutatingwebhookconfigurations"
@@ -349,6 +366,13 @@ class UserLwsRuntime(LwsRuntime):
                 [(self.route.client_policy, client)],
             )
         check_policy_list(policies, wanted)
+        if before_budget is not None:
+            current_ns = self.get("/api/v1/namespaces/" + b.namespace.name)
+            require(
+                observe_resources(self.get, b, current_ns, pods, intent, launch=launch)
+                == before_budget,
+                "UserServingScopeBudgetChanged",
+            )
         self.bound(group, launch=launch)  # Network reads cannot extend the start window.
         return {
             **result,

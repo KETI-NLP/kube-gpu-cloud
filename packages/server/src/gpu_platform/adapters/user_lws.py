@@ -25,6 +25,26 @@ def literal(value):
     return value.replace("$", "$$")
 
 
+def pod_resources(spec, binding):
+    resources = {
+        "cpu": f"{spec.resources.cpu_millicores_per_node}m",
+        "memory": str(spec.resources.memory_bytes_per_node),
+    }
+    if binding.gpu_resource:
+        resources[binding.gpu_resource] = str(spec.resources.gpu_per_node)
+    budget = binding.scope_resource_budget
+    if budget is not None:
+        resources["ephemeral-storage"] = str(budget.pod_defaults.ephemeral_storage_bytes)
+        resources["nvidia.com/gpu"] = str(spec.resources.gpu_per_node)
+        require(
+            2 * spec.resources.cpu_millicores_per_node <= budget.resources.cpu_millicores
+            and 2 * spec.resources.memory_bytes_per_node <= budget.resources.memory_bytes
+            and 2 * spec.resources.gpu_per_node <= budget.resources.gpu,
+            "ServingScopeResourceBudgetExceeded",
+        )
+    return resources
+
+
 def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
     d = UserServingDraft.model_validate(draft)
     b = WorkloadBinding.model_validate(runtime)
@@ -204,12 +224,7 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
                     ("GPU_PLATFORM_TLS_SERVER_NAME", ingress.tls_server_name),
                 )
             )
-        resources = {
-            "cpu": f"{s.resources.cpu_millicores_per_node}m",
-            "memory": str(s.resources.memory_bytes_per_node),
-        }
-        if b.gpu_resource:
-            resources[b.gpu_resource] = str(s.resources.gpu_per_node)
+        resources = pod_resources(s, b)
         argv = d.options.worker_argv if node.rank and d.options.worker_argv is not None else s.argv
         container = {
             "name": "engine",

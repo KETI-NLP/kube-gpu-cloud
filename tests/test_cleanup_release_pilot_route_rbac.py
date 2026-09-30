@@ -11,8 +11,9 @@ from scripts import cleanup_release_pilot_route_rbac as cleanup
 from scripts.render_release_pilot_route_rbac import render
 
 
-def fixture(tmp_path, monkeypatch):
+def fixture(tmp_path, monkeypatch, resource_budget_reads=False):
     values = render_args(tmp_path)
+    values.resource_budget_reads = resource_budget_reads
     receipt = render(values)
     bodies = json.loads((tmp_path / "rbac/route-rbac.json").read_text())["items"]
     objects = {
@@ -94,8 +95,11 @@ def fixture(tmp_path, monkeypatch):
     return args, state, bodies
 
 
-def test_cleanup_is_uid_rv_conditional_bindings_first_and_rerun_read_only(tmp_path, monkeypatch):
-    args, state, bodies = fixture(tmp_path, monkeypatch)
+@pytest.mark.parametrize("resource_budget_reads", [False, True])
+def test_cleanup_is_uid_rv_conditional_bindings_first_and_rerun_read_only(
+    tmp_path, monkeypatch, resource_budget_reads
+):
+    args, state, bodies = fixture(tmp_path, monkeypatch, resource_budget_reads)
     result = cleanup.execute(args)
     assert result["accepted"] is True and result["execution_release_authority"] is False
     assert len(state.deletes) == 10

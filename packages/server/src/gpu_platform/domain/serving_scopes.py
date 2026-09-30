@@ -99,6 +99,46 @@ def default_deny(scope_id, owner, namespace):
     )
 
 
+def resource_policy(scope_id, owner, namespace, resources, pod_defaults=None):
+    """Immutable aggregate quota and explicit v2 per-container admission defaults."""
+    maximum = {
+        "cpu": f"{resources['cpu_millicores']}m",
+        "memory": str(resources["memory_bytes"]),
+        "ephemeral-storage": str(resources["ephemeral_storage_bytes"]),
+        "nvidia.com/gpu": str(resources["gpu"]),
+    }
+    hard = {
+        prefix + key: value
+        for prefix in ("requests.", "limits.")
+        for key, value in maximum.items()
+        if key != "nvidia.com/gpu"
+    }
+    hard.update(
+        {
+            "requests.nvidia.com/gpu": maximum["nvidia.com/gpu"],
+            "pods": str(resources["pods"]),
+            "count/leaderworkersets.leaderworkerset.x-k8s.io": str(resources["groups"]),
+        }
+    )
+    rule = {"type": "Container", "max": maximum}
+    if pod_defaults is not None:
+        defaults = {
+            "cpu": f"{pod_defaults['cpu_millicores']}m",
+            "memory": str(pod_defaults["memory_bytes"]),
+            "ephemeral-storage": str(pod_defaults["ephemeral_storage_bytes"]),
+            "nvidia.com/gpu": "0",
+        }
+        rule.update(default=defaults, defaultRequest=dict(defaults))
+    return (
+        _object(
+            "v1", "ResourceQuota", "user-serving", scope_id, owner, namespace, spec={"hard": hard}
+        ),
+        _object(
+            "v1", "LimitRange", "user-serving", scope_id, owner, namespace, spec={"limits": [rule]}
+        ),
+    )
+
+
 def render(scope_id, project_id, owner, values):
     """Return an immutable plan. No input can inject API paths or arbitrary manifests."""
     request = ServingScopePlanInput.model_validate(values)
@@ -122,49 +162,19 @@ def render(scope_id, project_id, owner, values):
             "pod-security.kubernetes.io/enforce-version": "v1.35",
         }
     )
+    defaults = request.pod_defaults.model_dump(mode="json") if request.pod_defaults else None
+    if defaults is not None:
+        namespace_body["metadata"]["annotations"]["gpu-platform.dev/pod-resources"] = "bounded-v1"
+    quota_body, limit_body = resource_policy(scope_id, owner, namespace, resources, defaults)
     items = [
         ("namespace", namespace_body),
         (
             "resource-quota",
-            namespaced(
-                "v1",
-                "ResourceQuota",
-                "user-serving",
-                spec={
-                    "hard": {
-                        "requests.cpu": f"{resources['cpu_millicores']}m",
-                        "limits.cpu": f"{resources['cpu_millicores']}m",
-                        "requests.memory": str(resources["memory_bytes"]),
-                        "limits.memory": str(resources["memory_bytes"]),
-                        "requests.ephemeral-storage": str(resources["ephemeral_storage_bytes"]),
-                        "limits.ephemeral-storage": str(resources["ephemeral_storage_bytes"]),
-                        "requests.nvidia.com/gpu": str(resources["gpu"]),
-                        "pods": str(resources["pods"]),
-                        "count/leaderworkersets.leaderworkerset.x-k8s.io": str(resources["groups"]),
-                    }
-                },
-            ),
+            quota_body,
         ),
         (
             "limit-range",
-            namespaced(
-                "v1",
-                "LimitRange",
-                "user-serving",
-                spec={
-                    "limits": [
-                        {
-                            "type": "Container",
-                            "max": {
-                                "cpu": f"{resources['cpu_millicores']}m",
-                                "memory": str(resources["memory_bytes"]),
-                                "ephemeral-storage": str(resources["ephemeral_storage_bytes"]),
-                                "nvidia.com/gpu": str(resources["gpu"]),
-                            },
-                        }
-                    ]
-                },
-            ),
+            limit_body,
         ),
         (
             "default-deny",
@@ -362,7 +372,7 @@ def render(scope_id, project_id, owner, values):
             }
         )
     plan = {
-        "contract": "user-serving-scope-plan-v1",
+        "contract": request.contract,
         "scope_id": str(scope_id),
         "project_id": str(project_id),
         "cluster_uid": str(request.cluster_uid),
@@ -407,6 +417,8 @@ def render(scope_id, project_id, owner, values):
         },
         "object_count": len(objects),
     }
+    if defaults is not None:
+        plan["pod_defaults"] = defaults
     return plan, objects
 
 
@@ -415,7 +427,7 @@ def verify_stored_plan(row, objects):
     try:
         plan = row["plan"]
         request = {
-            "contract": "user-serving-scope-plan-v1",
+            "contract": plan["contract"],
             "cluster_uid": plan["cluster_uid"],
             "resources": plan["resources"],
             "gateway_namespace": plan["network"]["gateway_namespace"],
@@ -427,6 +439,8 @@ def verify_stored_plan(row, objects):
             "expires_at": plan["ttl"]["expires_at"],
             "reason": "stored plan integrity verification",
         }
+        if "pod_defaults" in plan:
+            request["pod_defaults"] = plan["pod_defaults"]
         expected_plan, expected_objects = render(
             row["id"], row["project_id"], row["ownership_token"], request
         )

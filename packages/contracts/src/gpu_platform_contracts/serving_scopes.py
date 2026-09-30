@@ -18,10 +18,28 @@ class ServingScopeResources(Contract):
     groups: int = Field(strict=True, ge=1, le=128)
 
 
+class ServingScopePodDefaults(Contract):
+    cpu_millicores: int = Field(strict=True, ge=1, le=256_000)
+    memory_bytes: int = Field(strict=True, ge=1, le=2**50)
+    ephemeral_storage_bytes: int = Field(strict=True, ge=1, le=2**50)
+    gpu: int = Field(default=0, strict=True, ge=0, le=0)
+
+    def within(self, resources):
+        return all(
+            2 * getattr(self, key) <= getattr(resources, key)
+            for key in ("cpu_millicores", "memory_bytes", "ephemeral_storage_bytes")
+        )
+
+
 class ServingScopePlanInput(Contract):
-    contract: Literal["user-serving-scope-plan-v1"] = "user-serving-scope-plan-v1"
+    contract: Literal["user-serving-scope-plan-v1", "user-serving-scope-plan-v2"] = (
+        "user-serving-scope-plan-v1"
+    )
     cluster_uid: UUID
     resources: ServingScopeResources
+    pod_defaults: ServingScopePodDefaults | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     gateway_namespace: Name
     engine_port: int = Field(strict=True, ge=1024, le=65535)
     node_names: tuple[Name, Name]
@@ -33,6 +51,10 @@ class ServingScopePlanInput(Contract):
 
     @model_validator(mode="after")
     def unique_refs(self):
+        if (self.contract == "user-serving-scope-plan-v2") != (self.pod_defaults is not None):
+            raise ValueError("v2 requires explicit Pod defaults; v1 must remain unchanged")
+        if self.pod_defaults is not None and not self.pod_defaults.within(self.resources):
+            raise ValueError("two Pod defaults exceed aggregate scope budget")
         if len(set(self.node_names)) != 2:
             raise ValueError("two distinct node names required")
         for values in (
@@ -81,6 +103,7 @@ class ServingScopeView(Contract):
     approver_revision: int
     expires_at: datetime
     resources: dict
+    pod_defaults: dict | None = Field(default=None, exclude_if=lambda value: value is None)
     network: dict
     secret_references: list[str]
     cleanup: dict

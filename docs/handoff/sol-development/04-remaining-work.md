@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-30 v0.244: [불변 resource 계약과 actual v2 scope](../../design/release-pilot-resource-contract-v0244.md)는 기존 v1
+hash/body 보존·새 Pod defaults/UID budget pin·compiler·placement/dispatch/health 현재성·실패/경쟁/재시작 구현을 완료했다.
+actual 새 image/import/ref-content/GPU0 smoke/임시5 UID cleanup과 제품4개 동일062 rollout/Ready/restart0·멱등성을 검증했다.
+새 v2 scope11 Ready·actual 자원 두 라운드 snapshot의 두 준비 Pod256Mi/namespace2Gi 진단도 통과했다. 새 route10 생성은
+실행 전 안전 검토 차단으로0이며 exact Role4/Binding4/ClusterRole1/ClusterBinding1 승인 요청 중이다. 사용자 LWS/예약은
+이번 scope에 생성하지 않았고 기존 Unknown 예약/hold1은 보존한다. 다음 티켓은 정확한 RBAC 승인→현재 권한/TTL 재검사→
+actual CPU2rank 사용자 전체 여정과 독립 authority Unknown 복구다. 현재274파일 수집/실제 실행/통과5,306/5,306/5,306,
+실패·오류·건너뜀0을4 비중복 shard로 검증했으며 집중92건은 중복 합산하지 않는다. P1 source/GPU·제한 kubeconfig·managed/P3는 열린다.
+
 2026-09-30 v0.243: [scope baseline과 actual 사용자 dispatch](../../design/release-pilot-scope-baseline-v0243.md)는
 old owner route10/scope11 UID cleanup과 공개 Absent, pinned default-deny 연결/실패 시험, 기존400Mi 내 streaming import,
 actual v0.243 image/CPU0 smoke/임시5객체 정리와 제품4개 same-schema CAS rollout/Ready/멱등 재실행을 완료했다.
