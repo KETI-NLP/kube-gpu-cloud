@@ -3,7 +3,16 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
-v0.244 current 기록은 [resource 계약/actual v2 scope](../../design/release-pilot-resource-contract-v0244.md)와
+v0.244 추가 [진척 API/CLI 검증](../../design/release-pilot-progress-read-paths-v0244.md)은 전용 group에서 workload ID를 얻어
+기존 `/api/v1/workloads/{workload_id}/progress`와 `/reports`를 사용한다. 일반 상세 GET/CLI `workload status`의409/exit4는
+batch 경계의 정상 거절이지 progress API 부재가 아니다. `gpuctl workload progress WORKLOAD_ID`, `workload reports WORKLOAD_ID`
+는 실제 user TLS에서 exit0이었다. 원래 Service hostname/CA TLS를 유지하는 단일 local DNS→자신의 port-forward만 사용했고
+host/cluster DNS나 제품 설정은 변경하지 않았다. 미보고 rank/진척 null/ETA null+missing-report를 숫자로 대체하지 않는다.
+drain GET404는 요청 부재일 뿐 실제 drain 검증이 아니다. 신규8개는 fresh `/tmp` PostgreSQL 및 synthetic I/O로 current 권한과
+반복 GET의 Unknown/Credit/원장 불변을 시험한다. 제품과 기존 시험 source가 그대로인 이전 전체5,306건+신규8건의 비중복
+커버리지와 현재275파일 수집5,314건을 구분하며 이번 전체5,314건 재실행으로 쓰지 않는다. 관련57개의 기존49건은 중복이다.
+
+v0.244 구현·배포 기록은 [resource 계약/actual v2 scope](../../design/release-pilot-resource-contract-v0244.md)와
 [증거](../../evidence/release-pilot-resource-contract-v0244-2026-09-30.json)를 따른다. 기존 v1 plan/hash에 defaults를 덧붙이지
 않는다. 새 plan-v2는 명시 pod_defaults를 받고 aggregate와 구분하며 ephemeral 양수/GPU0/두 Pod 기본 합계 한도를 강제한다.
 새 제품 placement의 scope_resource_budget는 actual named quota/LimitRange UID와 aggregate/defaults를 pin한다. compiler의

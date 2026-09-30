@@ -1,4 +1,20 @@
-# v0.244 현재 상태 — 불변 자원 계약과 actual v2 scope
+# v0.244 현재 상태 — 불변 자원 계약·actual scope·기존 진척 경로
+
+2026-09-30 추가 검증, 기준 commit `35af4de`. 제품 source/actual v0.244/schema062는 변경하지 않았다.
+[진척 경로 검증](release-pilot-progress-read-paths-v0244.md)과
+[추가 증거](../evidence/release-pilot-progress-read-paths-v0244-2026-09-30.json)를 함께 본다.
+일반 workload GET의 CoordinatorMismatch409와 달리 기존 workload progress/reports는 실제 사용자 TLS로200이었다.
+같은 두 rank의 missing·진척 null·ETA null/missing-report와 회계/기한 영향false, group/events200·미요청 drain404를 확인했다.
+로컬 standalone CLI도 progress/reports exit0·일반 status exit4를 확인했다. 단일 Service FQDN만 자신의 port-forward에
+해석했으며 원래 hostname/CA TLS를 유지했다. 이는 실제 프로그램 보고나 수치 ETA·drain·정산 수용은 아니다.
+새 endpoint/회계기/배포를 추가하지 않고 기존 API/CLI를 다음 실제 여정에서 재사용한다. 신규 읽기/권한/회계 불변8/8을
+통과했고 format 뒤 최종 관련57/57(189.06초)도 통과했다. 실패·오류·건너뜀0, 각 경고2다. 현재 수집275파일5,314건이며
+이전 unchanged 전체5,306+신규8의 비중복 커버리지로 연결한다. 이번5,314건 전체 재실행은 아니다. 정확한 RBAC 승인 대기는
+유지하며 차단된 쓰기를 재시도/우회하지 않았다. 11:34:22 UTC verify-full READ ONLY DB에서도 예약/hold Released4/Unknown1,
+usage/ledger0/schema62가 읽기 전과 동일했고 임의 해제는0이다. 임시 PostgreSQL/owner proxy/이번 port-forward 잔존도0이다.
+Ruff/format825·제품 mypy438·compileall·OpenAPI·두 proto·design268요구/11hash/3,001링크·diff 검사도 통과했다.
+
+아래는 같은 v0.244 구현·배포 증거다.
 
 2026-09-30 KST. 기준 commit `43a96b0`, source/actual pilot schema062.
 [설계](release-pilot-resource-contract-v0244.md)와

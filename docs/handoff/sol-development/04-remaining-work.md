@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-30 v0.244 추가 검증: [기존 진척 API/CLI](../../design/release-pilot-progress-read-paths-v0244.md)는 actual user TLS에서
+group-linked workload progress/reports200·missing/null/ETA missing-report와 일반 batch GET409를 구분했다. local standalone CLI의
+progress/reports exit0·status exit4도 확인했다. 새 endpoint/회계기/제품 배포 없이 현재 경로를 재사용한다. 신규8/8은 현재 권한
+재검사와 Pending/Submitted/ApiAbsent 반복 GET의 Unknown·Credit·원장 불변을 검증했다. 실제 프로그램 보고·수치 ETA·drain·
+settlement는 여전히 미수용이며 exact RBAC 승인→current TTL/UID/dependency/권한→actual 사용자 여정이 다음 필수 티켓이다.
+최종 관련57/57과 정적 gate가 통과했고 verify-full READ ONLY DB의 Unknown 예약/hold1·usage/ledger0도 그대로였다.
+
 2026-09-30 v0.244: [불변 resource 계약과 actual v2 scope](../../design/release-pilot-resource-contract-v0244.md)는 기존 v1
 hash/body 보존·새 Pod defaults/UID budget pin·compiler·placement/dispatch/health 현재성·실패/경쟁/재시작 구현을 완료했다.
 actual 새 image/import/ref-content/GPU0 smoke/임시5 UID cleanup과 제품4개 동일062 rollout/Ready/restart0·멱등성을 검증했다.
