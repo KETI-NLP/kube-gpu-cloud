@@ -270,7 +270,8 @@ def _command(
     artifact_path = f"/artifact/{artifact_sha256}"
     ack_path = f"/ack/{artifact_sha256}"
     ack_body = f"sha256={artifact_sha256}"
-    return f"""test -x /host/ctr
+    return f"""set -o pipefail
+test -x /host/ctr
 test -x /usr/bin/openssl
 token="$(/busybox/cat /run/import-auth/bearer)"
 test "${{#token}}" -eq 64
@@ -309,9 +310,10 @@ done
 /busybox/rm -f /work/download.response
 test "$(/busybox/stat -c %s /work/image.tar.gz)" = {artifact_bytes}
 echo '{artifact_sha256}  /work/image.tar.gz' | /busybox/sha256sum -c -
-/busybox/gzip -dc /work/image.tar.gz > /work/image.tar
-test "$(/busybox/stat -c %s /work/image.tar)" = {tar_bytes}
-echo '{tar_sha256}  /work/image.tar' | /busybox/sha256sum -c -
+tar_size="$(/busybox/gzip -dc /work/image.tar.gz | /busybox/wc -c)"
+test "$tar_size" -eq {tar_bytes}
+tar_digest="$(/busybox/gzip -dc /work/image.tar.gz | /busybox/sha256sum)"
+test "$tar_digest" = '{tar_sha256}  -'
 {{
   /busybox/printf 'POST {ack_path} HTTP/1.1\\r\\nHost: {endpoint}\\r\\nAuthorization: Bearer %s\\r\\nContent-Type: application/x-www-form-urlencoded\\r\\nContent-Length: {len(ack_body)}\\r\\nConnection: close\\r\\n\\r\\n{ack_body}' "$token"
 }} | /usr/bin/openssl s_client -quiet -ignore_unexpected_eof \
@@ -325,7 +327,9 @@ exec 4<&-
 test "$ack_status" = "$(/busybox/printf 'HTTP/1.1 204 No Content\\r')"
 /busybox/rm -f /work/ack.response
 unset token
-/host/ctr --address /run/containerd.sock --namespace k8s.io images import --index-name '{image_ref}' /work/image.tar
+test "$(/busybox/stat -c %s /work/image.tar.gz)" = {artifact_bytes}
+echo '{artifact_sha256}  /work/image.tar.gz' | /busybox/sha256sum -c -
+/busybox/gzip -dc /work/image.tar.gz | /host/ctr --address /run/containerd.sock --namespace k8s.io images import --index-name '{image_ref}' -
 /host/ctr --address /run/containerd.sock --namespace k8s.io images inspect '{image_ref}'
 echo 'GPU_PLATFORM_IMPORT_COMPLETE artifact={artifact_sha256} image={image_ref}'
 """

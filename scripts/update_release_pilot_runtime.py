@@ -1,6 +1,6 @@
 """CAS-roll the four pilot product deployments to one offline-imported image.
 
-Only the release manifest and schema061→062 config fields in the existing Secret
+Only the release manifest and schema061→062 (or unchanged062) config fields in the existing Secret
 are changed. Database, OIDC, API TLS, cursor, catalog and scope material is preserved
 byte-for-byte. Every Deployment keeps its UID and is replaced with its current
 resourceVersion. A rerun reconciles an already-applied Secret or Deployment after
@@ -146,7 +146,8 @@ def prepare_secret(
         and current_manifest == candidate
         and config["schema_version"] == 62
         else "original"
-        if current_sha256 == expected_current_release_sha256 and config["schema_version"] == 61
+        if current_sha256 == expected_current_release_sha256
+        and config["schema_version"] in {61, 62}
         else None
     )
     check(state is not None, "PilotSecretReleaseDrift")
@@ -556,7 +557,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         "PilotDeploymentResumeInvalid",
     )
     check(
-        args.release == "v0.242"
+        args.release in {"v0.242", "v0.243"}
         and args.expected_current_image != args.desired_image
         and args.desired_image_id.startswith("sha256:")
         and len(args.desired_image_id) == 71

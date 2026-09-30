@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-30 v0.243: [scope baseline과 actual 사용자 dispatch](../../design/release-pilot-scope-baseline-v0243.md)는
+old owner route10/scope11 UID cleanup과 공개 Absent, pinned default-deny 연결/실패 시험, 기존400Mi 내 streaming import,
+actual v0.243 image/CPU0 smoke/임시5객체 정리와 제품4개 same-schema CAS rollout/Ready/멱등 재실행을 완료했다.
+새 scope11/route10 설치 뒤 첫 route webhook selector409는 미발행 정상 stop으로 정리하고 한 pilot namespace label만
+CAS로 추가했다. 다음 새 draft는 공개 reserve→prepare→route→start2.51983초·제품 worker actual LWS 생성까지 성공했으나
+각 Pod의 임시 저장소 default2Gi가 namespace 전체2Gi quota를 차지해 worker가 거부됐다. 실제 두-rank Ready/프로그램/
+진척·ETA/drain·중앙 정산은 미수용이다. group ApiAbsent/배포 ExecutionUnknown/Unknown 예약·hold1은 보존하며 사용량·원장0.
+새 read-only resource preflight는 실제4Gi 대2Gi 실패를 current UID/spec 두 번 읽기로 재현했다. 다음 필수 P2 티켓은
+역사적 scope hash를 보존하는 새 Pod별 ephemeral/GPU-default 명시 계약·pre-admission 검사, 독립 authority를 통한 Unknown
+복구와 fresh actual 사용자 전체 여정이다. P1 authority/지원 GPU·제한 kubeconfig·managed/P3도 열린다.
+
 2026-09-30 v0.242: [실제 rollout 후 예약 권한·TTL 실패 복구](../../design/release-pilot-reservation-repair-v0242.md).
 v0.241 actual image/import/smoke/당시4개 rollout과 새 OIDC/scope/user reserve를 완료했지만 stop503·일반 worker
 권한 오류·scope TTL 재시도 상한 초기화 결함을 확인했다. source062 boolean 증거 함수와 자동 TTL command1회 상한을

@@ -87,6 +87,18 @@ def _object(version, kind, name, scope_id, owner, namespace=None, **values):
     }
 
 
+def default_deny(scope_id, owner, namespace):
+    return _object(
+        "networking.k8s.io/v1",
+        "NetworkPolicy",
+        "default-deny",
+        scope_id,
+        owner,
+        namespace,
+        spec={"podSelector": {}, "policyTypes": ["Ingress", "Egress"], "ingress": [], "egress": []},
+    )
+
+
 def render(scope_id, project_id, owner, values):
     """Return an immutable plan. No input can inject API paths or arbitrary manifests."""
     request = ServingScopePlanInput.model_validate(values)
@@ -156,17 +168,7 @@ def render(scope_id, project_id, owner, values):
         ),
         (
             "default-deny",
-            namespaced(
-                "networking.k8s.io/v1",
-                "NetworkPolicy",
-                "default-deny",
-                spec={
-                    "podSelector": {},
-                    "policyTypes": ["Ingress", "Egress"],
-                    "ingress": [],
-                    "egress": [],
-                },
-            ),
+            default_deny(scope_id, owner, namespace),
         ),
         (
             "executor-service-account",

@@ -1,6 +1,7 @@
 """Exact gateway/leader policies and live immutable gateway/TLS identity checks."""
 
 import base64
+import copy
 import hashlib
 from ipaddress import ip_address
 from types import SimpleNamespace
@@ -197,12 +198,17 @@ def check_policy_list(value, expected):
     for ref, body in expected:
         obj = actual.get(ref.name, {})
         meta = obj.get("metadata", {})
+        spec = copy.deepcopy(obj.get("spec"))
+        if isinstance(spec, dict) and body["spec"].get("policyTypes") == ["Ingress", "Egress"]:
+            for field in ("ingress", "egress"):
+                if body["spec"].get(field) == [] and field not in spec:
+                    spec[field] = []
         require(
             meta.get("uid") == str(ref.uid)
             and not meta.get("deletionTimestamp")
             and all(meta.get(k) == v for k, v in body["metadata"].items())
             and obj.get("apiVersion", body["apiVersion"]) == body["apiVersion"]
             and obj.get("kind", body["kind"]) == body["kind"]
-            and obj.get("spec") == body["spec"],
+            and spec == body["spec"],
             "UserServingNetworkChanged",
         )

@@ -1,3 +1,46 @@
+# v0.243 현재 상태 — owner cleanup과 실제 사용자 LWS dispatch
+
+2026-09-30 KST. 기준 commit `0f0118a`, source/actual pilot schema062.
+[설계](release-pilot-scope-baseline-v0243.md)와
+[검증 기록](../evidence/release-pilot-scope-baseline-v0243-2026-09-30.json)을 함께 본다.
+
+old route10개의 owner/UID/RV 내구 cleanup과 멱등 재실행, 공개 API→owner scope11객체 delete→revision3,465,211
+`Absent`/독립 exact GET404를 완료했다. 제품 scope의 default-deny UID/owner/digest/spec pin을 placement/dispatch/health에
+연결했고 legacy binding JSON/hash는 유지했다. 추가 allow policy·pagination·UID/owner/spec drift는 계속 거부한다.
+
+기존400Mi 한도에서 tar를 저장하지 않는 CRC/size/SHA/pipefail streaming import를 구현하고 실제 v0.243 TLS/ACK→
+containerd import→독립 ref/content→non-root/no-hostPath/GPU0 smoke→임시5객체 UID cleanup을 완료했다. DB 변경 없는
+schema062→062 Secret 비release 보존/CAS rollout·명시 scope resume로 제품4개 Ready/restart0, 멱등 재실행도 통과했다.
+
+새 CPU 전용/GPU0 scope11객체 Ready와 route RBAC10개를 설치했다. 첫 user prepare의 webhook selector409는 actual Create0,
+기존 중앙 미발행 stop/예약 정상 반환 뒤 전용 namespace 한 UID에만 pilot label을 CAS로 추가해 해결했다. webhook/host
+변경은0이다. 다음 새 draft는 reserve→prepare→route→start2.51983초, 제품 worker가 실제 LWS를 생성했다.
+그러나 각 Pod의 LimitRange default2Gi가 전체 namespace2Gi 예산을 차지해 worker Pod가 quota로 거부됐고 leader는
+nodeName 없는 Pending/Volcano minMember2 미충족이었다. two-rank Ready/프로그램 결과/진척·ETA/drain은 미수용이다.
+
+현재 group `ApiAbsent`, 배포 revision6 `ExecutionUnknown`, Unknown 예약/hold 각각1건·usage/ledger0이다. 공개 API와
+verify-full READ ONLY DB로 확인했으며 API404/Pod 부재를 반환 증거로 쓰거나 임의 SQL·timeout 해제하지 않았다.
+새 scope/route는 반환 미확정 그룹 때문에 보존한다. read-only 예산 preflight를 구현하고 실제4Gi 대2Gi 실패를 같은
+snapshot SHA로 두 번 재현했다. 새 OIDC public-only JWKS/token 회전 뒤 두 공개 TLS 신원을 독립 확인했다.
+
+baseline13/13, 관련128/128, cleanup/route17/17, streaming 관련69/69, 최종 집중110/110과 preflight27/27을 통과했다.
+중복 결과는 합산하지 않는다. 전체272파일5,244건을4 비중복 shard로 실행해 각각1,221/1,201/1,483/1,339건 모두 통과했다.
+신규 진단1파일27건은 별도 실행·통과했다. 현재273파일 수집5,271건과 비중복 실제 통과5,271건이 일치하며 실패·오류·
+건너뜀0, 각 shard/신규 시험 경고2다. Ruff/format816, 제품 mypy436+변경 script5, compileall, OpenAPI·두 proto,
+design268요구/11hash/2,993링크와 diff 검사가 통과했다. SQL001..062/uv.lock/원본11hash·동결 자료와 보존35DB는 유지한다.
+
+09:53:37 UTC의 독립 GET 재검사에서도 제품4개 Ready/restart0, scope Ready/revision3, group ApiAbsent와 예약 미반환을
+확인했다. Unknown scope에 Delete를 요청해 거절을 확인하려던 선택 검사는 안전 검토에서 차단되어 요청 자체를 보내지
+않았다. 읽기 전용 검사로 대체했으며 scope/route를 삭제하지 않았다. OpenAPI의 선택 baseline 참조 스냅샷도 갱신했다.
+
+다음 필수 티켓은 기존 scope plan/hash를 보존하는 새 Pod별 ephemeral/GPU-default 명시 계약과 pre-admission 검사다.
+Unknown은 독립 source/allocation/fence와 기존 중앙 경로로만 복구한다. 이어 fresh actual two-rank Ready→진척/ETA→
+stop/drain→정산, P1 지원 GPU, P2 제한 kubeconfig, P3 managed backup/RPO/RTO/배포 수용을 진행한다.
+
+아래는 이전 버전 이력이다.
+
+---
+
 # v0.242 현재 상태 — 실제 rollout 후 예약 권한·TTL 실패 복구
 
 2026-09-30 KST. 기준 commit `b604a5c`. **source/actual pilot schema062**.

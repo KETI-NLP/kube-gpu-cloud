@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from gpu_platform.adapters.lws_runtime import SCOPE, LwsRuntime
 from gpu_platform.adapters.serving_gateway_network import check_gateway
-from gpu_platform.adapters.user_lws_runtime import dependency_paths
+from gpu_platform.adapters.user_lws_runtime import dependency_paths, scope_baseline_policy
 from gpu_platform.domain.models import Problem
 from gpu_platform.domain.serving_execution import binding
 
@@ -61,6 +61,19 @@ def resolve_placement(transports, profile, deployment, draft, policy, *, clock=N
                 obj = {**obj, "data": dict.fromkeys(obj.get("data", {}), "")}
             objects.append(obj)
         check_dependencies(draft.spec, b, objects, scope_annotation=SCOPE)
+        if b.scope_baseline_policy is not None:
+            namespace = next(
+                o
+                for o in objects
+                if o.get("kind") == "Namespace" and o["metadata"]["name"] == b.namespace.name
+            )
+            scope_baseline_policy(
+                b,
+                namespace,
+                reader.get(
+                    f"/apis/networking.k8s.io/v1/namespaces/{b.namespace.name}/networkpolicies"
+                ),
+            )
         gateway = p.gateway.model_dump(mode="json") if p.gateway else None
         if gateway:
             check_gateway(reader.get, {"binding": {**scope, "user_gateway": gateway}})

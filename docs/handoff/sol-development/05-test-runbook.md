@@ -3,6 +3,40 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.243 current actual 기록은 [scope baseline/dispatch](../../design/release-pilot-scope-baseline-v0243.md)와
+[증거](../../evidence/release-pilot-scope-baseline-v0243-2026-09-30.json)를 따른다. 제품4개의 새 offline image/ref-content/
+GPU0 smoke·동일062 rollout을 검증한 뒤에만 현재 사용자 여정을 수행한다. owner route cleanup은 기존 renderer receipt를
+입력으로 prepare→execute하며, 매 DELETE 전 current owner/cluster/namespace/SA와 exact privileges·UID/RV를 확인한다.
+hash-chain/head·exclusive lock·response-loss GET reconcile와 완료 뒤 현재 absence 재검사를 생략하지 않는다.
+
+제품 namespace의 placement에는 `scope_baseline_policy`의 actual default-deny UID가 필요하며 baseline을 삭제하지 않는다.
+actual pilot webhook selector가 제품 scope label을 선택하는지도 reserve 전에 검증한다. 시험용 selector를 일반 범위로
+넓히지 않는다. scope/route/controller/DNS/current policy를 먼저 준비한 다음 공개 placement/reserve/prepare/route/start를
+연속 수행해야 두30초 창을 지킬 수 있다. immutable group의 실 UID/body hash를 다시 pin한다.
+
+scope resource preflight는 다음 read-only 명령을 사용한다. 입력은 owner-private 파일이며 current scope view와 원문 input,
+owner operator의 불변 descriptor, 해당 draft/compiled manifest가 서로 일치해야 한다.
+
+```sh
+.venv/bin/python -m scripts.preflight_release_pilot_resource_budget \
+  --kubeconfig /owner-private/kubeconfig --expected-subject EXPECTED_OWNER \
+  --scope-view /owner-private/scope-view.json --scope-input /owner-private/scope-input.json \
+  --scope-descriptor /owner-private/scope-operator/plan.json \
+  --draft /owner-private/draft.json --manifest /owner-private/manifest.json \
+  --output /owner-private/new-budget-receipt.json
+```
+
+API에 저장된 LimitRange default/defaultRequest, quota used와 두 rank를 합산한다. budget true여도 snapshot일 뿐 current
+중앙 승인/CAS/예약을 대신하지 않는다. 실제 v0.243은 각2Gi/총2Gi라 false였으며 worker Pod가 거부됐다. nodeName 없는
+Pending/Pod 부재/API404로 allocation/fence·물리 반환을 판정하지 않는다. 현재 Unknown 예약/hold1과 새 scope/route는
+독립 증거 및 기존 중앙 경로 복구 전 보존한다. 일반 workload GET의 CoordinatorMismatch를 진척/ETA 성공으로 쓰지 않는다.
+최종 전체4 shard의 기존5,244건과 실행 중 새로 추가한 preflight27건은 각각 기록하고 중복 집중 시험을 합산하지 않는다.
+v0.243의 최종 기존4 shard는 각각1,221/1,201/1,483/1,339건, 신규1파일은27건 모두 통과했다. 현재273파일 수집과
+비중복 실제 통과는5,271/5,271, 실패·오류·건너뜀0, 각 묶음 경고2다. 최종 집중110/110은 별도 중복 결과다.
+Ruff/format816·제품 mypy436+변경 script5·compileall·OpenAPI·두 proto·design268요구/11hash/2,993링크도 통과했다.
+
+아래 v0.240 등은 과거 실행 이력이다.
+
 v0.240 OIDC 회전은 namespace/Secret/Deployment뿐 아니라 현재 ReplicaSet과 Pod controller UID를 prepare descriptor에
 고정한다. dry-run 뒤 execute하며 JWKS Secret의 TLS hash 보존, 같은 ReplicaSet의 replacement Ready/restart0과 회전 token의
 실제 API `whoami`를 별도로 확인한다. signing key/token 원문 또는 hash를 transcript와 cluster에 남기지 않는다. scope actual은

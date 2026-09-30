@@ -131,6 +131,19 @@ def test_secret_update_preserves_non_release_material_and_rerun_reconciles():
         expected_current_release_sha256=hashlib.sha256(old_manifest).hexdigest(),
     )
     assert rerun["state"] == "desired"
+    # A release-only update of an already migrated062 pilot must not change its DB contract.
+    config = json.loads(base64.b64decode(current["data"]["config.json"]))
+    config["schema_version"] = 62
+    current["data"]["config.json"] = encoded(json.dumps(config))
+    request, summary = runtime.prepare_secret(
+        current,
+        candidate,
+        namespace="pilot",
+        secret_uid=uid,
+        expected_current_release_sha256=hashlib.sha256(old_manifest).hexdigest(),
+    )
+    assert summary["state"] == "original"
+    assert json.loads(base64.b64decode(request["data"]["config.json"]))["schema_version"] == 62
 
 
 def test_secret_rejects_foreign_release_instead_of_overwriting_it():

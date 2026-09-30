@@ -82,6 +82,47 @@ def dependency_paths(b):
     return list(dict.fromkeys(paths))
 
 
+def scope_baseline_policy(b, namespace, policies):
+    """A pinned, exact product-owned deny-all baseline is not an extra allow policy."""
+    from gpu_platform.adapters.serving_gateway_network import check_policy_list
+    from gpu_platform.domain.serving_scopes import DIGEST as BASELINE_DIGEST
+    from gpu_platform.domain.serving_scopes import OWNER as BASELINE_OWNER
+    from gpu_platform.domain.serving_scopes import default_deny, desired_digest
+
+    if b.scope_baseline_policy is None:
+        return []
+    metadata = namespace["metadata"]
+    annotations = metadata.get("annotations", {})
+    require(
+        metadata.get("name") == b.namespace.name
+        and metadata.get("uid") == str(b.namespace.uid)
+        and annotations.get(SCOPE) == str(b.scope_id),
+        "UserServingScopeBaselineChanged",
+    )
+    owner = str(UUID(annotations[BASELINE_OWNER]))
+    expected = default_deny(b.scope_id, owner, b.namespace.name)
+    expected["metadata"]["annotations"][BASELINE_DIGEST] = desired_digest(expected)
+    require(
+        policies.get("apiVersion") == "networking.k8s.io/v1"
+        and policies.get("kind") == "NetworkPolicyList"
+        and not policies.get("metadata", {}).get("continue")
+        and policies.get("metadata", {}).get("remainingItemCount", 0) == 0
+        and isinstance(policies.get("items"), list),
+        "UserServingNetworkChanged",
+    )
+    selected = {
+        **policies,
+        "items": [
+            item
+            for item in policies["items"]
+            if item.get("metadata", {}).get("name") == b.scope_baseline_policy.name
+        ],
+    }
+    wanted = [(b.scope_baseline_policy, expected)]
+    check_policy_list(selected, wanted)
+    return wanted
+
+
 class UserLwsRuntime(LwsRuntime):
     """Use with ServingGroupWorker(..., runtime, authority=runtime).
 
@@ -282,7 +323,10 @@ class UserLwsRuntime(LwsRuntime):
         expected = isolated_network_policy(
             group, self.route.network_policy.name, dns_pod_labels=self.route.dns_pod_labels
         )
-        wanted = [(self.route.network_policy, expected)]
+        wanted = [
+            (self.route.network_policy, expected),
+            *scope_baseline_policy(b, namespace, policies),
+        ]
         if self.route.contract in {
             "user-serving-gateway-route-v1",
             "user-serving-control-route-v1",

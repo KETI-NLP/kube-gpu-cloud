@@ -57,6 +57,9 @@ class WorkloadBinding(Contract):
     storage: tuple[StorageBinding, ...] = Field(default=(), max_length=65536)
     secrets: tuple[SecretBinding, ...] = Field(default=(), max_length=64)
     network: NetworkBinding
+    scope_baseline_policy: ObjectRef | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     gpu_class: Name | None = None
     gpu_resource: (
         Annotated[
@@ -82,6 +85,13 @@ class WorkloadBinding(Contract):
     def consistent(self):
         if self.namespace.name == "default" or self.namespace.name.startswith("kube-"):
             raise ValueError("dedicated workload namespace required")
+        if self.namespace.name.startswith("gpu-platform-p-") and self.scope_baseline_policy is None:
+            raise ValueError("product-owned scope requires its pinned default-deny policy")
+        if self.scope_baseline_policy is not None and (
+            not self.namespace.name.startswith("gpu-platform-p-")
+            or self.scope_baseline_policy.name != "default-deny"
+        ):
+            raise ValueError("baseline policy belongs only to a product-owned scope")
         if [n.rank for n in self.nodes] != list(range(len(self.nodes))):
             raise ValueError("complete ordered node ranks required")
         if len({n.uid for n in self.nodes}) != len(self.nodes) or len(

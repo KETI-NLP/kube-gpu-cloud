@@ -13923,6 +13923,16 @@
             "title": "Run As User",
             "type": "integer"
           },
+          "scope_baseline_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "scope_id": {
             "format": "uuid",
             "title": "Scope Id",

@@ -2,9 +2,12 @@
 
 import base64
 import copy
+import gzip
 import hashlib
 import ipaddress
 import json
+import shutil
+import subprocess
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -141,6 +144,43 @@ def test_pod_is_exact_bounded_and_ack_precedes_containerd_import():
     assert str(196661760) in command and TAR_SHA in command
     assert "images import --index-name 'gpu-platform-nri-s1:local-v0206-socket-lease'" in command
     assert "images rm" not in command and "content rm" not in command
+    assert "set -o pipefail" in command
+    assert "> /work/image.tar\n" not in command
+    assert "'/work/image.tar'" not in command
+    assert "' -\n" in command
+    assert command.index("tar_digest=") < command.index("POST /ack/")
+    assert command.rindex("sha256sum -c -") < command.index("images import")
+
+
+@pytest.mark.parametrize("fault", [None, "size", "digest", "gzip-crc"])
+def test_streamed_tar_verification_executes_without_materializing_tar(tmp_path, fault):
+    payload = b"local fixture only: no containerd or network" * 4096
+    compressed = gzip.compress(payload, mtime=0)
+    if fault == "gzip-crc":
+        compressed = compressed[:-8] + bytes([compressed[-8] ^ 1]) + compressed[-7:]
+    artifact = tmp_path / "image.tar.gz"
+    artifact.write_bytes(compressed)
+    command = secure._command(
+        endpoint_ip="10.1.92.1",
+        endpoint_port=18766,
+        artifact_bytes=len(compressed),
+        artifact_sha256=hashlib.sha256(compressed).hexdigest(),
+        tar_bytes=len(payload) + (fault == "size"),
+        tar_sha256="f" * 64 if fault == "digest" else hashlib.sha256(payload).hexdigest(),
+        image_ref="fixture:never-imported",
+    )
+    verify = command.split("done\n/busybox/rm -f /work/download.response\n", 1)[1].split("{\n", 1)[
+        0
+    ]
+    # Execute exactly the emitted assignments/pipelines using local system tools.
+    verify = "set -o pipefail\n" + verify.replace("/work", str(tmp_path))
+    for name in ("stat", "sha256sum", "gzip", "wc"):
+        executable = shutil.which(name)
+        assert executable
+        verify = verify.replace("/busybox/" + name, executable)
+    result = subprocess.run(["bash", "-ec", verify], capture_output=True)
+    assert (result.returncode == 0) == (fault is None)
+    assert artifact.exists() and not (tmp_path / "image.tar").exists()
 
 
 def test_policy_denies_ingress_and_all_egress_except_one_ip_port():
