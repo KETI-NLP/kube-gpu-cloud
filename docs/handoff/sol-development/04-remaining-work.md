@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-30 v0.244 추가 actual: [승인 route/Unknown admission](../../design/release-pilot-unknown-admission-v0244.md).
+exact route10은 사용자 승인 뒤 실제 dry-run/생성/UID-spec/조건부 정리·멱등 추가 DELETE0을 완료했다. 새 user draft/placement의
+reserve는 기존 Unknown exposure 때문에409 CreditExposureUncertain으로 거절돼 새 예약/group/LWS0이며 미발행 공개 stop으로
+종결했다. 이 경계의 신규 실패 rollback·재시도/서비스 재생성·경쟁/CPU0/GPU1 시험4/4와 최종 관련49/49·cleanup/OIDC19/19를
+통과했다. 새 빈 admin scope는 Delete/Reconcile 실패 상한 뒤 Unknown/revision23이고 owner cleanup 재개는 안전 검토에서
+실행 전 거절돼11객체를 보존한다. 별도 READ ONLY 감사의 새 group/reservation0과 기존 Unknown 예약/hold1·usage/ledger0을
+구분한다. 제품4개 Ready/restart0과 scope worker 복귀를 확인했다. 다음은 이 새 scope만의 명시 cleanup 승인 및 P1 source
+signing Secret/reviewed7객체·NRI lease/동일 inode 원복 승인→actual raw/head/ACK·현재 allocation/fence·중앙 reviewer를 통한
+기존 Unknown 복구다. 다른 프로젝트나 Credit SQL/timeout으로 bypass하지 않는다. 복구 뒤 fresh actual 사용자 여정·지원 GPU·
+제한 kubeconfig·managed/P3를 따른다. 현재276파일5,318건은 수집이고 이번 full rerun은 아니다.
+
 2026-09-30 v0.244 추가 검증: [기존 진척 API/CLI](../../design/release-pilot-progress-read-paths-v0244.md)는 actual user TLS에서
 group-linked workload progress/reports200·missing/null/ETA missing-report와 일반 batch GET409를 구분했다. local standalone CLI의
 progress/reports exit0·status exit4도 확인했다. 새 endpoint/회계기/제품 배포 없이 현재 경로를 재사용한다. 신규8/8은 현재 권한

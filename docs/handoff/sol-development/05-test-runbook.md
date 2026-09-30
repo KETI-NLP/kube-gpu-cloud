@@ -3,6 +3,24 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.244 추가 actual은 [승인 route/Unknown admission](../../design/release-pilot-unknown-admission-v0244.md)을 따른다.
+RBAC10개는 정확한 승인 뒤 dry-run/create/UID-spec→bindings-first UID/RV cleanup→현재 부재/멱등 추가 DELETE0을 검증했다.
+기존 같은 프로젝트의 Unknown exposure가 남으면 새 CPU0도 reserve409 CreditExposureUncertain으로 거절된다. 새 프로젝트/
+계정/SQL Credit 변경으로 실제 여정을 우회하지 않는다. reserve 전 기존 공개 preflight의 credit reason/fit을 확인하고,
+실패 뒤 reservation false·group 생성0을 다시 읽은 다음 미발행 draft만 공개 CAS stop으로 종결한다.
+
+owner cleanup을 위해 scope worker를 pause할 때 replicas0 응답만으로 정지를 가정하지 않는다. 동일 Deployment UID/full-spec/RV
+CAS 뒤 해당 selector의 **worker** Pod0을 확인한다. 이 barrier는 command 경쟁 방지용이며 사용자 GPU 반환 근거가 아니다.
+새 빈 admin scope와 실행반환 Unknown scope를 구분하고, 안전 검토에서 Unknown 상태 정리가 거절되면 정확한 scope/UID 범위의
+명시 승인을 요청하고 보존한다. 중앙 group/reservation0 감사만으로 승인을 확대하지 않는다. 기존 Unknown의 실제 정산은
+독립 source/current allocation/fence와 중앙 reviewer를 필요로 한다. source private key를 system Secret에 전달하는 범위는
+임시 import bearer Secret이나 route RBAC 승인과 별개다. stale scope TTL/동명 private harness module도 재사용하지 않는다.
+
+신규 `tests/test_user_serving_unknown_admission.py`4개는 fresh `/tmp` PostgreSQL/synthetic LWS로 CPU0/GPU1, atomic rollback,
+same/new key retry·service 재생성·동시 reserve·미발행 stop 보존을 검증한다. 실제4/4, 최종 관련49/49, cleanup/OIDC19/19를
+통과했고 중복 신규4는 합산하지 않는다. 현재276파일5,318건은 수집, prior unchanged5,306+직전8+이번4의 비중복 커버리지이며
+이번 전체 재실행이 아니다. fixture를 actual allocation/fence·정산 권한으로 승격하지 않는다.
+
 v0.244 추가 [진척 API/CLI 검증](../../design/release-pilot-progress-read-paths-v0244.md)은 전용 group에서 workload ID를 얻어
 기존 `/api/v1/workloads/{workload_id}/progress`와 `/reports`를 사용한다. 일반 상세 GET/CLI `workload status`의409/exit4는
 batch 경계의 정상 거절이지 progress API 부재가 아니다. `gpuctl workload progress WORKLOAD_ID`, `workload reports WORKLOAD_ID`

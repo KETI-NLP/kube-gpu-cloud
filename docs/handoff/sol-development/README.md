@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. 최신
+**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. source/actual pilot은
+v0.244/schema062다. [최신 actual 승인 route/Unknown admission](../../design/release-pilot-unknown-admission-v0244.md)에서
+route RBAC10개 실제 생성/검증/UID 정리·멱등성을 완료했다. 새 사용자 reserve는 기존 Unknown exposure로409였고 미발행
+draft만 Stopped로 종결했다. 새 빈 admin scope는 Unknown/revision23·11객체 보존으로 정확한 cleanup 승인을 요청했고,
+기존 실행 Unknown 예약/Credit1은 그대로다. 다음은 독립 source signing Secret/reviewed7 NRI lease·원복의 명시 승인과
+실제 raw/head/ACK·현재 allocation/fence·중앙 reviewer 기반 복구이며, 그 뒤 fresh 사용자 여정·지원 GPU·제한 kubeconfig·
+managed/P3 수용이다. 현재276파일5,318건은 수집, 이번 full rerun은 아니다. 최신 시험/미완료는 status 상단을 우선한다.
+
+아래는 v0.240 당시 인계 이력이다.
+
 v0.240/schema061은 제공자 독립 public-only JWKS/token 회전과 실제 CPU0 owner scope11객체 Ready→독립 UID 검증→
 UID 조건부 cleanup→revision72 `Absent`, route RBAC10개 수명을 완료했다. 실제 user draft는 새 source가 든 제품 image가
 아직 배포되지 않아 reservation/LWS 전에 공개 API로 `Stopped` 처리했고 Credit held/provisional/open interval은0이다.

@@ -1,5 +1,32 @@
 # v0.244 현재 상태 — 불변 자원 계약·actual scope·기존 진척 경로
 
+2026-09-30 추가 actual, 기준 commit `677db94`. [승인 route/Unknown admission](release-pilot-unknown-admission-v0244.md)과
+[증거](../evidence/release-pilot-unknown-admission-v0244-2026-09-30.json)를 함께 본다. source/actual v0.244/schema062는 그대로다.
+사용자의 승인을 받아 정확한 route RBAC10개 dry-run/생성/UID-spec 검증→UID/RV 정리10→멱등 추가 DELETE0을 완료했다.
+fresh public-only OIDC와 current scope Ready/TTL/11UID를 확인하고 새 user draft/placement를 게시했으나 reserve409
+CreditExposureUncertain으로 새 예약/group/LWS0이다. 기존 같은 프로젝트의 Unknown exposure를 우회하지 않았고
+공개 preflight도 fits=false/같은 reason이었다. 새 미발행 draft는 공개 CAS/멱등 stop으로 Stopped/revision2에 종결했다.
+
+새 빈 scope11의 cleanup은 미완료다. 공개 Delete 뒤 owner prepare 오류와 기존 scope worker의 Delete/Reconcile 상한으로
+scope Unknown/revision23·Failed command2가 됐다. 첫 private harness의 pause 직후 worker Pod 종료 barrier가 없었으며
+뒤의 read-only prepare는 ServingScopeCommandAmbiguous였다. 별도 독립 READ ONLY 감사에서 새 group/reservation0·11UID
+보존을 확인했지만 Unknown 상태 scope의 cleanup은 안전 검토에서 실행 전 두 번 거절돼 owner execute/delete0으로 보존했다.
+이 정확한 새 admin scope만의 승인을 요청했고 기존 실행반환 Unknown scope/예약/hold는 제외한다. worker는 finally 복귀했다.
+11:51:12 UTC verify-full READ ONLY DB의 Released4/Unknown1 예약·hold, usage/ledger0/schema62는 직전과 동일하다.
+11:53:04 UTC 제품4개 Ready/restart0/current image·generation과 scope worker replicas1/Available1/generation25,
+기존 배포 ExecutionUnknown/revision6·group ApiAbsent·예약 활성/namespace UID, 새 scope Unknown/revision23을 독립 확인했다.
+신규 atomic 거부/CPU0/GPU1·멱등 재시도·서비스 재생성·동시 요청·미발행 stop4/4(17.22초), 최종 관련49/49(173.06초),
+cleanup/OIDC19/19(2.88초)는 통과했다. 실패·오류·건너뜀0, 각 경고2이며 중복 신규4는 합산하지 않는다.
+현재276파일5,318건은 수집이며 이번 전체 재실행이 아니다. 이전 unchanged5,306+직전 신규8+이번 신규4의 비중복 커버리지다.
+Ruff/format826·제품 mypy438·compileall·OpenAPI·두 proto·design268요구/11hash/3,005링크·diff 검사는 통과했다.
+증거/receipt hash5개와 비중복 coverage 합계를 대조했고 종료 뒤 이번 `/tmp` PostgreSQL/process/directory·owner proxy·API/DB
+port-forward 잔존0이다. 제품 code/SQL/lock/image 변경은 없다.
+다음은 새 빈 scope 승인/UID cleanup과 P1 독립 source actual이다. source key의 전용 system Secret/7객체·기존 NRI socket lease/
+same-inode 복원은 이번 route 승인과 구분해 요청했다. 실제 source/current allocation/fence·중앙 reviewer 없이는 Unknown을
+해제하지 않는다. 그 뒤 fresh 사용자 전체 여정·지원 GPU·제한 kubeconfig·managed/P3를 수용한다. 제품 전체 완료는 아니다.
+
+아래는 직전 진척 읽기 증분과 동일 v0.244 구현 이력이다.
+
 2026-09-30 추가 검증, 기준 commit `35af4de`. 제품 source/actual v0.244/schema062는 변경하지 않았다.
 [진척 경로 검증](release-pilot-progress-read-paths-v0244.md)과
 [추가 증거](../evidence/release-pilot-progress-read-paths-v0244-2026-09-30.json)를 함께 본다.
