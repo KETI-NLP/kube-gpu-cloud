@@ -1,5 +1,27 @@
 # v0.244 현재 상태 — 불변 자원 계약·actual scope·기존 진척 경로
 
+2026-09-30 추가 독립 local 검증, 기준 commit `d1b42b9`.
+[보존된 실제 backup의 격리 복원](release-pilot-backup-local-restore-v0244.md)과
+[증거](../evidence/release-pilot-backup-local-restore-v0244-2026-09-30.json)를 함께 본다.
+v0.242 actual schema061 backup62,932,051 bytes/기존 SHA를 다시 검증하고 새 owner-private `/tmp` PostgreSQL에
+pg_restore exit0 뒤 기존 migrator로061→062·멱등 재실행을 완료했다. 비migration142테이블/4,158,471행의 모든 row SHA와
+sequence6·기존 원장/Credit 재계산·위험집합은 exact 보존했다. 당시 usage/ledger0·hold1·pending command1이며 command는
+재발행/해제하지 않았다. 복원 API/worker/issuer 미기동, fixture 종료/정리, 원본 backup 보존, 클러스터/원본DB/보존35DB 접촉0이다.
+실제 과거 backup의 local restore 증거이지 현재062 새 snapshot·현재 Unknown1·populated billing graph·managed ACL/role/
+custody/RPO/RTO/P3 수용은 아니다. 수행118.30초를 운영 RTO로 사용하지 않는다. 제품 source/SQL/lock/API/image는 그대로다.
+최신276파일5,318건 전체 회귀는 네 비중복 shard1,391/1,144/1,375/1,408건 모두 exit0으로 종료했다.
+수집/실행/통과5,318/5,318/5,318, 실패·오류·건너뜀0, shard별 경고2, wall2,884.45초이며 source915파일 byte hash가 같다.
+[전수 실행 증거](../evidence/local-full-regression-v0244-2026-09-30.json)를 따른다. 과거 coverage 합계가 아닌 최신 전체 실행이다.
+별도12:39:21 UTC actual GET/verify-full READ ONLY 감사의 제품4개 Ready/restart0·scope worker generation25/Available1,
+새 빈 scope Unknown/revision23·11UID 보존·route10 부재, 기존 ExecutionUnknown/revision6·group ApiAbsent와 namespace UID,
+중앙 schema62·Released4/Unknown1 예약/hold·usage/ledger0은 직전과 같다. 조회 시점 이후 상태나 물리 반환은 증명하지 않는다.
+Ruff/format821·제품 mypy438·compileall·OpenAPI·두 proto를 재검사했고 보존35DB/SQL/lock·제품 image는 변경하지 않았다.
+design268요구/11원본hash/3,017링크·diff 검사도 통과했다. 전체 시험/복원 child directory와 해당 PostgreSQL·owner proxy·
+이번 API/DB port-forward process 잔존0을 확인했고 원본 backup/private 로그·receipt는 보존했다.
+[P1/P2/P3 필수 gate 감사](release-pilot-full-regression-v0244.md)의 실제 미완료 조건도 그대로 유지한다.
+
+아래는 직전 actual 및 증분 시험 이력이다. 당시의 수집-only와 다음 작업은 최신 위 기록/필수 gate를 우선한다.
+
 2026-09-30 추가 actual, 기준 commit `677db94`. [승인 route/Unknown admission](release-pilot-unknown-admission-v0244.md)과
 [증거](../evidence/release-pilot-unknown-admission-v0244-2026-09-30.json)를 함께 본다. source/actual v0.244/schema062는 그대로다.
 사용자의 승인을 받아 정확한 route RBAC10개 dry-run/생성/UID-spec 검증→UID/RV 정리10→멱등 추가 DELETE0을 완료했다.

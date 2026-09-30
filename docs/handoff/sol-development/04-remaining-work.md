@@ -4,6 +4,18 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-09-30 v0.244 독립 local 검증: [실제 backup 격리 복원](../../design/release-pilot-backup-local-restore-v0244.md)은
+보존된 v0.242 schema061 actual archive를 해시 재검증 후 새 `/tmp` PostgreSQL에 복원하고 기존 migrator의061→062/멱등
+재실행에서142테이블/4,158,471행 SHA·sequence6·회계/위험집합 exact 보존을 확인했다. 복원본 pending command1은 재발행하지
+않았으며 API/worker/issuer 미기동·fixture 종료/정리·원본 backup 보존·클러스터/원본DB/보존35DB 접촉0이다. 당시 usage/ledger0인
+과거 backup이므로 현행 Unknown1·비영 billing graph·managed target/role/ACL·custody/RPO/RTO를 수용한 결과는 아니다.
+최신276파일5,318건은4비중복 shard 전수 실행/통과5,318/5,318, exit0·실패/오류/건너뜀0, source915파일 byte 일치다.
+[전수 회귀와 필수 gate 감사](../../design/release-pilot-full-regression-v0244.md)의 로컬 성공은 actual P1/P2/P3 수용을 대신하지 않는다.
+다음 필수 작업은 exact source/새 빈 Unknown scope 승인과 실제 source/current allocation/fence·중앙 reviewer다.
+**새 source가 과거 누락 이력을 소급 증명하지 않는다.** 과거 적격 자료가 없으면 O3 규칙대로 기존 Unknown을 보존한다.
+
+아래 v0.244 증분 및 이전 버전은 실행 당시의 이력이다. 현재 다음 티켓은 위 감사의 미완료 actual gate를 우선한다.
+
 2026-09-30 v0.244 추가 actual: [승인 route/Unknown admission](../../design/release-pilot-unknown-admission-v0244.md).
 exact route10은 사용자 승인 뒤 실제 dry-run/생성/UID-spec/조건부 정리·멱등 추가 DELETE0을 완료했다. 새 user draft/placement의
 reserve는 기존 Unknown exposure 때문에409 CreditExposureUncertain으로 거절돼 새 예약/group/LWS0이며 미발행 공개 stop으로

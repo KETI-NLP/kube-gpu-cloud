@@ -10,7 +10,10 @@ route RBAC10개 실제 생성/검증/UID 정리·멱등성을 완료했다. 새 
 draft만 Stopped로 종결했다. 새 빈 admin scope는 Unknown/revision23·11객체 보존으로 정확한 cleanup 승인을 요청했고,
 기존 실행 Unknown 예약/Credit1은 그대로다. 다음은 독립 source signing Secret/reviewed7 NRI lease·원복의 명시 승인과
 실제 raw/head/ACK·현재 allocation/fence·중앙 reviewer 기반 복구이며, 그 뒤 fresh 사용자 여정·지원 GPU·제한 kubeconfig·
-managed/P3 수용이다. 현재276파일5,318건은 수집, 이번 full rerun은 아니다. 최신 시험/미완료는 status 상단을 우선한다.
+managed/P3 수용이다. 이후 [최신 전체 회귀](../../design/release-pilot-full-regression-v0244.md)는276파일5,318건을 모두 실행·통과했고
+source915파일 byte 일치를 확인했다. [보존 actual backup의 local restore](../../design/release-pilot-backup-local-restore-v0244.md)는
+새 `/tmp` DB의061→062/멱등 재실행 전후142테이블/4,158,471행·sequence6을 보존했다. 관리형 복구·현재 Unknown 수용은 아니다.
+최신 실제 상태/미완료 gate는 status 상단을 우선한다.
 
 아래는 v0.240 당시 인계 이력이다.
 

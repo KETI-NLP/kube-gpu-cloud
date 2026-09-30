@@ -3,6 +3,21 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.244 [실제 보존 backup의 격리 복원](../../design/release-pilot-backup-local-restore-v0244.md)은 prior actual archive의
+exact bytes/SHA·private mode·기존 receipt/list validation부터 확인한다. 원본 backup은 수정하지 않고 새 owner-private `/tmp`
+UDS PostgreSQL에 `pg_restore --exit-on-error --no-owner --no-privileges`한다. 역사적 migration name/checksum을 확인하고 기존
+migrator의061→062와 멱등 재실행 전후 모든 비migration table row count/SHA·sequence와 기존 ledger/Credit/graph/risk를
+READ ONLY/REPEATABLE READ로 대조한다. 큰 이력 table은 canonical 정렬의 server cursor/512행 chunk로 bounded hash한다.
+새 회계기를 만들거나 이력·미완료 command·hold를 변경하지 않는다. API/worker/issuer를 시작하지 않고 fixture를 종료/정리한다.
+이번142테이블/4,158,471행·sequence6 exact 보존은 과거 usage/ledger0·pending command1의 actual backup에 대한 local 결과다.
+no-owner/no-privileges이므로 managed role/ACL 복원, current Unknown1·비영 billing graph·RPO/RTO로 승격하지 않는다.
+현재 전체276파일5,318건은 네 fresh `/tmp` shard1,391/1,144/1,375/1,408건이 모두 terminal exit0이다.
+수집/실행/통과5,318/5,318/5,318·실패/오류/건너뜀0, 각 경고2, wall2,884.45초·source915파일 byte 일치를 확인했다.
+[최신 전체 실행](../../design/release-pilot-full-regression-v0244.md)을 과거 unchanged coverage 합계와 구분한다.
+fixture/복원 child directory 잔존0이며 private 원본 로그/receipt/backup은 보존한다. 실제 currentness/권한·반환 수용은 별도다.
+
+아래 증분 시험 및 이전 버전의 수집-only는 실행 당시의 이력이다.
+
 v0.244 추가 actual은 [승인 route/Unknown admission](../../design/release-pilot-unknown-admission-v0244.md)을 따른다.
 RBAC10개는 정확한 승인 뒤 dry-run/create/UID-spec→bindings-first UID/RV cleanup→현재 부재/멱등 추가 DELETE0을 검증했다.
 기존 같은 프로젝트의 Unknown exposure가 남으면 새 CPU0도 reserve409 CreditExposureUncertain으로 거절된다. 새 프로젝트/
