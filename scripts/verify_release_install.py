@@ -11,13 +11,16 @@ import hashlib
 import json
 import os
 import platform
+import re
 import stat
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 from gpu_platform.entrypoints.deployment import wheel_manifest
 from gpu_platform.entrypoints.deployment_config import RELEASE_PACKAGES
+from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name, parse_wheel_filename
 
 CONTRACT = "gpu-platform-release-install-smoke/v2"
@@ -79,6 +82,221 @@ DEPENDENCY_EXPORT_ARGS = (
     "--no-header",
     "--no-annotate",
 )
+RUNTIME_IMAGE_ID = re.compile(r"sha256:[a-f0-9]{64}\Z")
+RUNTIME_PYTHON = "3.12.14"
+RUNTIME_INSTALLERS = {"pip": "25.0.1"}
+
+RUNTIME_PROBE = r"""
+import contextlib, hashlib, io, os, platform
+capture = io.StringIO()
+with contextlib.redirect_stdout(capture):
+    exec(sys.argv[3])
+probe = json.loads(capture.getvalue())
+payload = {}
+for module in expected.values():
+    package_root = Path(importlib.import_module(module).__file__).resolve().parent
+    for path in sorted(package_root.rglob('*')):
+        if '__pycache__' in path.parts or path.suffix == '.pyc':
+            continue
+        if path.is_symlink():
+            raise SystemExit('RuntimePayloadNotRegular')
+        if path.is_dir():
+            continue
+        if not path.is_file():
+            raise SystemExit('RuntimePayloadNotRegular')
+        payload[path.relative_to(package_root.parent).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+release = json.loads(Path('/opt/gpu-platform-release/release.json').read_text())
+print(json.dumps({'probe': probe, 'payload': payload, 'release': release, 'python_version': platform.python_version(),
+                  'architecture': platform.machine(), 'uid': os.geteuid(), 'gid': os.getegid()}, sort_keys=True))
+"""
+
+
+def _runtime_payload(wheel_dir, project_root):
+    """Bind all package data, including SQL/protobuf, to wheels and current source."""
+    payload = {}
+    for path in sorted(Path(wheel_dir).glob("*.whl")):
+        with zipfile.ZipFile(path) as archive:
+            for item in archive.infolist():
+                if item.is_dir() or ".dist-info/" in item.filename:
+                    continue
+                name = item.filename
+                if (
+                    name in payload
+                    or name.split("/", 1)[0] not in MODULES.values()
+                    or ".." in Path(name).parts
+                    or item.file_size > MAX_WHEEL
+                ):
+                    raise ValueError("release runtime wheel payload is invalid")
+                payload[name] = hashlib.sha256(archive.read(item)).hexdigest()
+    source = {}
+    for module in MODULES.values():
+        matches = list((Path(project_root) / "packages").glob("*/src/" + module))
+        if len(matches) != 1 or matches[0].is_symlink():
+            raise ValueError("release runtime source is unavailable")
+        for path in sorted(matches[0].rglob("*")):
+            if "__pycache__" in path.parts or path.suffix == ".pyc":
+                continue
+            if path.is_symlink():
+                raise ValueError("release runtime source is not regular")
+            if path.is_dir():
+                continue
+            if not path.is_file():
+                raise ValueError("release runtime source is not regular")
+            source[path.relative_to(matches[0].parent).as_posix()] = hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
+    if not payload or payload != source:
+        raise ValueError("release runtime wheels differ from current source")
+    return payload
+
+
+def _runtime_dependencies(requirements):
+    pins: dict[str, dict[str, str]] = {}
+    for line in requirements.decode().splitlines():
+        if not line.strip() or line[0].isspace() or line.startswith("#"):
+            continue
+        requirement = Requirement(line.split(" --hash=", 1)[0].rstrip("\\").strip())
+        versions = list(requirement.specifier)
+        if len(versions) != 1 or versions[0].operator != "==":
+            raise ValueError("release runtime dependency pin is invalid")
+        if requirement.marker and not requirement.marker.evaluate(
+            {
+                "python_full_version": RUNTIME_PYTHON,
+                "python_version": "3.12",
+                "sys_platform": "linux",
+                "platform_machine": "x86_64",
+                "platform_python_implementation": "CPython",
+                "implementation_name": "cpython",
+            }
+        ):
+            continue
+        name = canonicalize_name(requirement.name)
+        if name in pins or name in MODULES or name in RUNTIME_INSTALLERS:
+            raise ValueError("release runtime dependency pin is invalid")
+        pins[name] = {"version": versions[0].version}
+    if not pins:
+        raise ValueError("release runtime dependency pin is invalid")
+    pins.update({name: {"version": version} for name, version in RUNTIME_INSTALLERS.items()})
+    return {"packages": pins}
+
+
+def _image_run(command, runner):
+    try:
+        result = runner(command, capture_output=True, text=True, timeout=120, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        raise ValueError("release runtime subprocess failed") from None
+    if result.returncode or len(result.stdout) > MAX_OUTPUT or len(result.stderr) > MAX_OUTPUT:
+        raise ValueError("release runtime subprocess failed")
+    return result.stdout
+
+
+def verify_release_runtime_image(wheel_dir, image_id, uv, project_root, *, runner=subprocess.run):
+    """Local immutable-image packaging check, not import/rollout or P1/P2 acceptance."""
+    if not isinstance(image_id, str) or not RUNTIME_IMAGE_ID.fullmatch(image_id):
+        raise ValueError("exact release runtime image ID required")
+    manifest = wheel_manifest(Path(wheel_dir))
+    payload = _runtime_payload(wheel_dir, project_root)
+    lock = (Path(project_root) / "uv.lock").read_bytes()
+    requirements = _run([uv, *DEPENDENCY_EXPORT_ARGS, "--offline", "--directory", project_root])
+    dependencies = _runtime_dependencies(requirements)
+    try:
+        inspected = json.loads(_image_run(["docker", "image", "inspect", image_id], runner))
+    except json.JSONDecodeError:
+        raise ValueError("release runtime image inspect is invalid") from None
+    if (
+        not isinstance(inspected, list)
+        or len(inspected) != 1
+        or not isinstance(inspected[0], dict)
+        or inspected[0].get("Id") != image_id
+        or inspected[0].get("Architecture") != "amd64"
+        or inspected[0].get("Os") != "linux"
+        or not isinstance(inspected[0].get("Config"), dict)
+        or inspected[0]["Config"].get("User") != "10001:10001"
+    ):
+        raise ValueError("release runtime image inspect is invalid")
+    command = [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "10001:10001",
+        "--entrypoint",
+        "/usr/local/bin/python3.12",
+        image_id,
+    ]
+    code = "import sys,json;" + RUNTIME_PROBE
+    try:
+        result = json.loads(
+            _image_run([*command, "-c", code, json.dumps(MODULES), "", PROBE], runner)
+        )
+    except json.JSONDecodeError:
+        raise ValueError("release runtime probe is invalid") from None
+    if (
+        not isinstance(result, dict)
+        or set(result)
+        != {"probe", "payload", "release", "python_version", "architecture", "uid", "gid"}
+        or result["release"]
+        != {**manifest, "python_version": RUNTIME_PYTHON, "architecture": "x86_64"}
+        or result["python_version"] != RUNTIME_PYTHON
+        or result["architecture"] != "x86_64"
+        or result["uid"] != 10001
+        or result["gid"] != 10001
+        or result["payload"] != payload
+    ):
+        raise ValueError("release runtime probe is invalid")
+    entries = _validate_probe(result["probe"], manifest, dependencies)
+    _image_run([*command, "-m", "pip", "check"], runner)
+    for entry in entries:
+        _image_run(
+            [
+                *command,
+                "-c",
+                "import os,sys;os.execv(sys.argv[1],sys.argv[1:])",
+                "/usr/local/bin/" + entry,
+                "--help",
+            ],
+            runner,
+        )
+    if (
+        wheel_manifest(Path(wheel_dir)) != manifest
+        or _runtime_payload(wheel_dir, project_root) != payload
+        or (Path(project_root) / "uv.lock").read_bytes() != lock
+    ):
+        raise ValueError("release runtime inputs changed during verification")
+    return {
+        "contract": "gpu-platform-release-runtime-image-smoke/v1",
+        "image_config_id": image_id,
+        "python_version": RUNTIME_PYTHON,
+        "architecture": "amd64",
+        "product_wheels": len(MODULES),
+        "source_wheel_installed_payload_files": len(payload),
+        "payload_sha256": hashlib.sha256(_canonical(payload)).hexdigest(),
+        "product_wheel_manifest_sha256": hashlib.sha256(
+            _canonical(manifest["packages"])
+        ).hexdigest(),
+        "uv_lock_sha256": hashlib.sha256(lock).hexdigest(),
+        "dependency_requirements_sha256": hashlib.sha256(requirements).hexdigest(),
+        "runtime_dependencies": len(dependencies["packages"]) - len(RUNTIME_INSTALLERS),
+        "base_installers": RUNTIME_INSTALLERS.copy(),
+        "console_entry_points_executed": len(entries),
+        "network": "none",
+        "host_mounts": 0,
+        "read_only_rootfs": True,
+        "pip_check_passed": True,
+        "live_cluster_contacted": False,
+        "managed_database_contacted": False,
+        "pilot_host_accepted": False,
+        "release_candidate_accepted": False,
+    }
+
 
 PROBE = r"""
 import importlib
@@ -595,7 +813,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--wheel-dir", type=Path, required=True)
     parser.add_argument("--uv", type=Path, required=True)
-    parser.add_argument("--python", type=Path, required=True)
+    parser.add_argument("--python", type=Path)
+    parser.add_argument(
+        "--runtime-image-id", help="Local exact image ID; no cluster import or rollout"
+    )
     parser.add_argument("--dependency-site", type=Path)
     parser.add_argument("--project-root", type=Path)
     parser.add_argument("--dependency-requirements", type=Path)
@@ -610,23 +831,38 @@ def main():
     parser.add_argument("--run-disposition-recovery-journey", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = verify_release_install(
-        args.wheel_dir,
-        args.uv,
-        args.python,
-        dependency_site=args.dependency_site,
-        project_root=args.project_root,
-        dependency_requirements=args.dependency_requirements,
-        dependency_wheelhouse=args.dependency_wheelhouse,
-        run_user_journey=args.run_user_journey,
-        run_execution_journey=args.run_execution_journey,
-        run_pilot_database_journey=args.run_pilot_database_journey,
-        run_pilot_process_journey=args.run_pilot_process_journey,
-        run_pilot_host_journey=args.run_pilot_host_journey,
-        run_pilot_recovery_journey=args.run_pilot_recovery_journey,
-        run_populated_recovery_journey=args.run_populated_recovery_journey,
-        run_disposition_recovery_journey=args.run_disposition_recovery_journey,
-    )
+    if args.runtime_image_id:
+        if not args.project_root or any(
+            value
+            for key, value in vars(args).items()
+            if key.startswith("run_")
+            or key
+            in {"python", "dependency_site", "dependency_requirements", "dependency_wheelhouse"}
+        ):
+            parser.error("runtime image requires project-root and excludes venv/journey options")
+        result = verify_release_runtime_image(
+            args.wheel_dir, args.runtime_image_id, args.uv, args.project_root
+        )
+    else:
+        if not args.python:
+            parser.error("venv install requires --python")
+        result = verify_release_install(
+            args.wheel_dir,
+            args.uv,
+            args.python,
+            dependency_site=args.dependency_site,
+            project_root=args.project_root,
+            dependency_requirements=args.dependency_requirements,
+            dependency_wheelhouse=args.dependency_wheelhouse,
+            run_user_journey=args.run_user_journey,
+            run_execution_journey=args.run_execution_journey,
+            run_pilot_database_journey=args.run_pilot_database_journey,
+            run_pilot_process_journey=args.run_pilot_process_journey,
+            run_pilot_host_journey=args.run_pilot_host_journey,
+            run_pilot_recovery_journey=args.run_pilot_recovery_journey,
+            run_populated_recovery_journey=args.run_populated_recovery_journey,
+            run_disposition_recovery_journey=args.run_disposition_recovery_journey,
+        )
     encoded = json.dumps(result, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     if args.output:
         _write_new(args.output, encoded)

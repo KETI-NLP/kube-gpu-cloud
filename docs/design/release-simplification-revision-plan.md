@@ -4,6 +4,11 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.249의 [공식 image 검증](release-runtime-image-verification-v0249.md)은 R4/R5의 임시 검사 의존을 기존
+설치 검증 CLI의 exact image 모드로 옮겼다. wheel/source/설치512·manifest·dependency31·CLI25를 실제 local 수용했으며
+공개 image manifest 권한 결함을 보정했다. node 반입/제품 rollout·archive 실제 수용은 남는다. 새 회계기/필수 기능을
+늘리지 않으며 신규 storage/API 변경 승인을 기다리는 동안 이미 승인된 image 반입을 이어간다.
+
 2026-10-02 v0.248의 [영속 archive 설치 계약](release-pilot-archive-storage-v0248.md)은 R1/R4의 다음 필수 중앙 보존
 경로다. 기존 store·intent/verify·receipt를 재사용하는 API-only PVC/설치 CAS를 구현했다. marker 유실 원문을 새 신원으로
 재등록하지 않으며 config load나 snapshot prepare는 실제 owner/custody를 수용하지 않는다. current 권한/server dry-run은

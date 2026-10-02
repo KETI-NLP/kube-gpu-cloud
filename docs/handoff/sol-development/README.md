@@ -4,6 +4,11 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.249:** [공식 image 검증](../../design/release-runtime-image-verification-v0249.md)은 기존 설치 검증 도구와
+offline recipe로 source/wheel/설치512·manifest·dependency31·CLI25·NRI import2를 실제 local 수용했다. 관련125/125·전체5,469
+수집만이다. 실제 제품4개는 v0.244이고 새 node 반입/rollout은0이다. 다음은 이미 승인된 TLS-ACK 반입/ref-content/CPU0 smoke/
+UID 정리·제품 rollout 준비, storage/API 승인 후 PVC owner/CAS→archive witness/재시작이다. 아래 기록은 당시 이력이다.
+
 **최신 v0.248:** [영속 archive 설치 준비](../../design/release-pilot-archive-storage-v0248.md)를 우선한다. 기존 중앙/store에
 API-only 전용 PVC·canonical config·기존 Secret/API의 exact CAS 준비를 구현하고 identity 유실·fsync/ENOSPC·경쟁/재개를
 검증했다. actual은 현재 권한/server dry-run만이며 신규 storage/API 변경은 승인 대기다. 새 PVC 부재·제품 API v0.244,

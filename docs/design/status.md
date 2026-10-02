@@ -1,4 +1,25 @@
-# v0.248 현재 상태 — 영속 archive 설치 계약과 실패 검증
+# v0.249 현재 상태 — 최신 offline image와 공식 설치 파일 검증
+
+2026-10-02 KST, 기준 `e336527`, 제품 package/image v0.248/schema062다.
+[설계](release-runtime-image-verification-v0249.md)와 [증거](../evidence/release-runtime-image-verification-v0249-2026-10-02.json)를
+우선한다. 기존 설치 검증 도구의 exact image 모드와 공식 Containerfile을 추가했다. source·wheel7·설치512·manifest·
+dependency31·CLI25/pip check·NRI import2를 실제 local 검증했다. identity/byte·경쟁·실패에서 성공하지 않으며 새 회계기0이다.
+image `57f868d8…52b44`의 cached base ID/14layer prefix는 exact다. tar282,823,680/gzip120,610,886bytes·SHA/config ID를
+대조했고 기존128Mi 제한을 유지했다. RepoDigests=[]이며 node 반입/CPU smoke/rollout·fresh venv·취약점/license 수용은 아니다.
+첫 config ID FROM의 registry metadata 실패와 공개 manifest root0600 읽기 실패를 보존하고 image 사본만0644로 수정했다.
+
+최종5파일 관련125/125(1.27초·exit0·실패/오류/건너뜀0·경고2), 신규35, 전체5,469 수집만(1.53초)이다. 초기 launcher/
+fixture/requirement 실패와 중복 cohort는 합산하지 않는다. Ruff/format832·제품 mypy439·변경script scoped1·생성물은 통과했다.
+transitive 전체 script typing 통과를 주장하지 않는다.03:37:24 UTC current owner/cluster/namespace/node boot와 제품4개 GET은
+generation 일치·Available1·v0.244다. API/DB PVC UID·Bound 불변·archive PVC 부재, DB 접촉/cluster 쓰기/Unknown 해제0이다.
+
+다음은 **current 대상/disk/helper 재검사→이미 승인된 TLS-ACK 반입/ref-content→GPU0/hostPath0 smoke→known UID 정리·제품
+rollout 준비**다. storage/API 승인은 대기이며 승인 후 전용 PVC owner/CAS→raw16 archive witness/재시작 readback으로 잇는다.
+node-side ACK/user 전체 source·O3 독립 authority/비영 정산·GPU·P2/P3는 남는다. 첫 배포판은 미완료다.
+
+아래 v0.248과 과거의 다음 작업은 당시 이력이다.
+
+## v0.248 영속 archive 설치 계약과 실패 검증
 
 2026-10-02 KST, 기준 `705c2fa`, schema062. [영속 archive 설치 준비](release-pilot-archive-storage-v0248.md) 및
 [증거](../evidence/release-pilot-archive-storage-v0248-2026-10-02.json)를 우선한다. 기존 filesystem store·중앙 intent/

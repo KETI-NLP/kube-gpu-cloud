@@ -1,0 +1,19 @@
+# Offline update of an already-reviewed local amd64 runtime base.
+# Verify the local base config ID and layer prefix before/after building.
+# A config ID is not a registry manifest digest and is not valid as FROM sha256:ID.
+ARG REVIEWED_BASE
+FROM ${REVIEWED_BASE}
+USER root
+COPY wheels/ /opt/gpu-platform-release/product-wheels/
+# The context copy stays private; this manifest contains only wheel hashes.
+COPY --chmod=644 release.json /opt/gpu-platform-release/release.json
+RUN python -m pip install --no-cache-dir --no-index --no-deps --force-reinstall /opt/gpu-platform-release/product-wheels/*.whl \
+    && python -m pip check
+ARG SOURCE_REVISION
+ARG RELEASE_VERSION
+LABEL org.opencontainers.image.title="gpu-platform-pilot-runtime" \
+      org.opencontainers.image.revision="${SOURCE_REVISION}" \
+      org.opencontainers.image.version="${RELEASE_VERSION}"
+USER 10001:10001
+ENTRYPOINT []
+CMD ["gpu-platform-server", "--help"]

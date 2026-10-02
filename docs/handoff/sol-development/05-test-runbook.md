@@ -3,6 +3,31 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.249의 [공식 offline image 검증](../../design/release-runtime-image-verification-v0249.md)은 기존 설치 도구의 image 모드를
+사용한다. `deploy/pilot-runtime/Containerfile`을 새 private context에 복사하고 reviewed wheel7/target release manifest만
+넣는다. context/manifest는 private를 유지한다. image 내부 공개 manifest의0644는 Secret 권한 완화가 아니다.
+base cached tag의 config ID를 전후 확인하고 최종 image의 RootFS layer prefix도 대조한다. config ID를 FROM registry
+digest처럼 쓰지 않는다. REVIEWED_BASE/source revision/version을 명시 입력하며 base 입력 누락 경고를 무시한 채 실행하지 않는다.
+
+```bash
+docker build --network none --pull=false --platform linux/amd64 \
+  --file NEW_PRIVATE_CONTEXT/Containerfile \
+  --build-arg REVIEWED_BASE=REVIEWED_CACHED_LOCAL_TAG \
+  --build-arg SOURCE_REVISION=REVIEWED_SOURCE_COMMIT \
+  --build-arg RELEASE_VERSION=REVIEWED_PACKAGE_VERSION \
+  --tag NEW_REVIEWED_LOCAL_TAG NEW_PRIVATE_CONTEXT
+PYTHONPATH=. UV_CACHE_DIR=NEW_PRIVATE_UV_CACHE .venv/bin/python -m scripts.verify_release_install \
+  --wheel-dir NEW_PRIVATE_CONTEXT/wheels --uv ABSOLUTE_UV_PATH \
+  --project-root ABSOLUTE_REPOSITORY_PATH --runtime-image-id sha256:EXACT_CONFIG_ID \
+  --output NEW_PRIVATE_RECEIPT_PATH
+```
+
+image 검사에는 `--python`/dependency bridge/wheelhouse/journey 옵션을 혼용하지 않는다. 현재 source/wheel/설치 파일·
+manifest·target dependency/version·CLI help/pip check와 입력 경쟁을 대조한다. dependency 설치 byte·CVE/license·fresh
+venv·cluster 수용을 증명하지 않는다. 기존 NRI import2도 최종 config ID로 실행한다. 실패 image는 통과한 image와 구분하고
+같은 ID의 검증 성공 뒤에만 tar/gzip/config·SHA를 대조하여 승인된 secure import로 이어간다. 신규 storage/API 승인은 별개다.
+최종5파일125/125·전체5,469 수집만을 구분한다. 첫 launcher 수집 오류/fixture 실패와 중복 cohort를 합산하지 않는다.
+
 v0.248의 [영속 archive 설치 준비](../../design/release-pilot-archive-storage-v0248.md)는 bundle의
 `--observation-archive-store-id`와 `scripts/prepare_release_pilot_archive.py pvc|install`을 사용한다. 별도1GiB PVC를
 API만 mount하며 기존 DB 볼륨을 공유하지 않는다. prepare의 private snapshot/descriptor는 현재 권한이나 실제 owner·

@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.249 [최신 offline image 검증](../../design/release-runtime-image-verification-v0249.md): 기존 설치 도구의
+exact image 모드/공식 recipe로 wheel7/source/설치512·manifest·dependency31·CLI25·NRI import2를 실제 local 수용했다.
+초기 config ID FROM/공개 manifest root0600 실패를 보존하고 image 사본만0644로 보정했다. artifact는 기존128Mi 제한 안이다.
+제품4개 v0.244·archive PVC 부재·DB 접촉/cluster 쓰기/Unknown 해제0이다. 최종125/125·신규35, 전체5,469 수집만이다.
+**다음 필수 티켓은 current 대상/disk/helper 재검사→이미 승인된 TLS-ACK node 반입/ref-content/CPU0 smoke/UID 정리·제품
+rollout 준비**이며 storage/API 승인 후 전용 PVC owner/CAS 설치와 raw16 archive witness·API 재시작 readback이다.
+node-side ACK/user source·O3 독립 authority/비영 정산·GPU·P2/P3는 남는다. 아래 기록은 당시 이력이다.
+
 2026-10-02 v0.248 [영속 archive 설치 계약](../../design/release-pilot-archive-storage-v0248.md): 기존 store·중앙 intent/
 verify/receipt를 재사용하는 API-only Longhorn1GiB PVC와 fresh bundle phase45·private 기존 설치 CAS 준비를 구현했다.
 UID/RV/전체 body·Bound PVC/store ID·runtime/Secret 연결·mount 충돌, config canonical root/UUID를 검증한다.
