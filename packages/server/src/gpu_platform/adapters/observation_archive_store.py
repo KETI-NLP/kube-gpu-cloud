@@ -1,4 +1,4 @@
-"""Owner-private, content-addressed archive; local profile only, no object deletion API."""
+"""Owner-private filesystem archive; persistence and custody require separate acceptance."""
 
 import hashlib
 import os
@@ -19,6 +19,10 @@ class LocalObservationArchive:
         self.root.mkdir(parents=True, mode=0o700, exist_ok=True)
         self._directory()
         marker = self.root / "store-id"
+        if not marker.exists() and any(self.root.iterdir()):
+            # A missing identity is not an empty new store. Do not relabel retained
+            # objects or interrupted files, even when the requested UUID is known.
+            raise ValueError("ArchiveStoreIdentityMissing")
         try:
             fd = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
         except FileExistsError:

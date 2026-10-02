@@ -40,6 +40,9 @@ SAFE_NAME = set("abcdefghijklmnopqrstuvwxyz0123456789-.")
 RELEASE = "v0.244"
 INSTANCE = "pilot-v0244"
 DATABASE_INSTANCE = "pilot-v0235"
+ARCHIVE_PVC_NAME = "observation-archive"
+ARCHIVE_MOUNT = "/var/lib/gpu-platform/observation-archive"
+ARCHIVE_ROOT = ARCHIVE_MOUNT + "/objects"
 OIDC_SERVER = """import ssl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -291,6 +294,7 @@ def _product_pod_spec(
     *,
     restart="Never",
     route_identity: str | None = None,
+    observation_archive: bool = False,
 ):
     value = {
         "automountServiceAccountToken": False,
@@ -360,6 +364,47 @@ def _product_pod_spec(
                 },
             }
         )
+    if observation_archive:
+        _check(command[:2] == ["gpu-platform-server", "api"], "archive mount is API-only")
+        value["volumes"].append(
+            {
+                "name": ARCHIVE_PVC_NAME,
+                "persistentVolumeClaim": {"claimName": ARCHIVE_PVC_NAME},
+            }
+        )
+        value["containers"][0]["volumeMounts"].append(
+            {"name": ARCHIVE_PVC_NAME, "mountPath": ARCHIVE_MOUNT, "readOnly": False}
+        )
+    return value
+
+
+def observation_archive_pvc(namespace: str, store_id: str):
+    """Dedicated storage request, not proof of durability, ownership or backup."""
+    _check(
+        type(namespace) is str
+        and bool(namespace)
+        and set(namespace) <= SAFE_NAME - {"."}
+        and namespace[0].isalnum()
+        and namespace[-1].isalnum()
+        and len(namespace) <= 63,
+        "safe namespace required",
+    )
+    _check(
+        type(store_id) is str and str(UUID(store_id)) == store_id,
+        "canonical observation archive store UUID required",
+    )
+    value = _object(
+        "v1",
+        "PersistentVolumeClaim",
+        _metadata(ARCHIVE_PVC_NAME, namespace, "observation-archive"),
+        spec={
+            "accessModes": ["ReadWriteOnce"],
+            "volumeMode": "Filesystem",
+            "storageClassName": "longhorn",
+            "resources": {"requests": {"storage": "1Gi"}},
+        },
+    )
+    value["metadata"]["annotations"] = {"gpu-platform.dev/archive-store-id": store_id}
     return value
 
 
@@ -567,6 +612,12 @@ def render(args) -> dict:
     UUID(args.route_namespace_uid)
     UUID(args.kubernetes_service_uid)
     UUID(args.kubernetes_endpoint_slice_uid)
+    archive_store_id = getattr(args, "observation_archive_store_id", None)
+    archive_pvc = (
+        observation_archive_pvc(namespace, archive_store_id)
+        if archive_store_id is not None
+        else None
+    )
     kubernetes_service_ip = ip_address(args.kubernetes_service_ip)
     kubernetes_endpoint_ip = ip_address(args.kubernetes_endpoint_ip)
     _check(
@@ -735,6 +786,9 @@ def render(args) -> dict:
         "bootstrap.json": json.dumps(bootstrap, sort_keys=True),
         **{f"{role}.dsn": value for role, value in dsn.items()},
     }
+    if archive_pvc is not None:
+        config["observation_archive"] = {"root": ARCHIVE_ROOT, "store_id": archive_store_id}
+        private_inputs["config.json"] = json.dumps(config, sort_keys=True)
     init_script = """#!/bin/sh
 set -eu
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres <<EOSQL
@@ -1085,6 +1139,7 @@ EOSQL
                 if process in {"api", "user-serving-worker"}
                 else None
             ),
+            observation_archive=archive_pvc is not None and process == "api",
         )
         if "serviceAccountName" not in spec:
             spec["serviceAccountName"] = "gpu-platform-runtime"
@@ -1250,8 +1305,10 @@ EOSQL
         "20-migrate.json": _list([runtime_secret, migration]),
         "30-bootstrap.json": _list([bootstrap_job]),
         "40-check.json": _list([check]),
-        "50-runtime.json": _list([item for item in runtime if item is not runtime_secret]),
     }
+    if archive_pvc is not None:
+        phases["45-observation-archive.json"] = _list([archive_pvc])
+    phases["50-runtime.json"] = _list([item for item in runtime if item is not runtime_secret])
     digests = {}
     inventory: list[dict[str, str]] = []
     for filename, document in phases.items():
@@ -1287,6 +1344,25 @@ EOSQL
         "objects": inventory,
         "managed_database": False,
         "longhorn_pvc_requested": True,
+        "observation_archive_requested": archive_pvc is not None,
+        "observation_archive": (
+            {
+                "store_id": archive_store_id,
+                "pvc": ARCHIVE_PVC_NAME,
+                "root": ARCHIVE_ROOT,
+                "storage": "1Gi",
+                "storage_class": "longhorn",
+                "api_owner_uid": 10001,
+                "api_owner_gid": 10001,
+                "api_only_mount": True,
+                "actual_ownership_verified": False,
+                "restart_readback_accepted": False,
+                "backup_custody_accepted": False,
+                "preserve_on_uninstall": True,
+            }
+            if archive_pvc is not None
+            else None
+        ),
         "backup_rpo_rto_accepted": False,
         "actual_apply_performed": False,
         "accounting_or_credit_authority": False,
@@ -1338,6 +1414,7 @@ def main():
     parser.add_argument("--kubernetes-version", required=True)
     parser.add_argument("--volcano-version", required=True)
     parser.add_argument("--lws-version", required=True)
+    parser.add_argument("--observation-archive-store-id", help="Reviewed persistent archive UUID")
     print(json.dumps(render(parser.parse_args()), sort_keys=True))
 
 

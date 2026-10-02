@@ -4,15 +4,110 @@ import json
 import stat
 from argparse import Namespace
 from pathlib import Path
+from uuid import uuid4
 
 import jwt
 import pytest
 
 from scripts.release_pilot_kubernetes_bundle import (
+    ARCHIVE_MOUNT,
+    ARCHIVE_PVC_NAME,
+    ARCHIVE_ROOT,
     PROCESS_ROLES,
+    _product_pod_spec,
     _signed_server_certificate,
     render,
 )
+
+
+def test_archive_phase_pins_dedicated_pvc_and_api_only_private_store(tmp_path, manifest):
+    args = arguments(tmp_path, manifest)
+    args.observation_archive_store_id = str(uuid4())
+    result = render(args)
+    root = tmp_path / "bundle"
+    phases = list(result["phases"])
+    assert phases.index("40-check.json") < phases.index("45-observation-archive.json")
+    assert phases.index("45-observation-archive.json") < phases.index("50-runtime.json")
+    pvc = load(root / "45-observation-archive.json")["items"][0]
+    assert pvc["metadata"]["name"] == ARCHIVE_PVC_NAME
+    assert pvc["metadata"]["namespace"] == args.namespace
+    assert (
+        pvc["metadata"]["annotations"]["gpu-platform.dev/archive-store-id"]
+        == args.observation_archive_store_id
+    )
+    assert pvc["spec"] == {
+        "accessModes": ["ReadWriteOnce"],
+        "volumeMode": "Filesystem",
+        "storageClassName": "longhorn",
+        "resources": {"requests": {"storage": "1Gi"}},
+    }
+    secret = load(root / "20-migrate.json")["items"][0]
+    config = json.loads(base64.b64decode(secret["data"]["config.json"]))
+    assert config["observation_archive"] == {
+        "root": ARCHIVE_ROOT,
+        "store_id": args.observation_archive_store_id,
+    }
+    runtime = load(root / "50-runtime.json")["items"]
+    for item in runtime:
+        if item["kind"] != "Deployment":
+            continue
+        pod = item["spec"]["template"]["spec"]
+        volumes = [v for v in pod["volumes"] if v["name"] == ARCHIVE_PVC_NAME]
+        mounts = [
+            (c["name"], m)
+            for c in [*pod["initContainers"], *pod["containers"]]
+            for m in c["volumeMounts"]
+            if m["name"] == ARCHIVE_PVC_NAME
+        ]
+        if item["metadata"]["name"] == "gpu-platform-api":
+            assert volumes == [
+                {"name": ARCHIVE_PVC_NAME, "persistentVolumeClaim": {"claimName": ARCHIVE_PVC_NAME}}
+            ]
+            assert mounts == [
+                (
+                    "product",
+                    {"name": ARCHIVE_PVC_NAME, "mountPath": ARCHIVE_MOUNT, "readOnly": False},
+                )
+            ]
+            assert pod["securityContext"]["runAsUser"] == 10001
+            assert pod["securityContext"]["fsGroup"] == 10001
+            assert pod["containers"][0]["securityContext"]["readOnlyRootFilesystem"] is True
+        else:
+            assert not volumes and not mounts
+    assert result["observation_archive"]["preserve_on_uninstall"] is True
+    assert result["observation_archive"]["actual_ownership_verified"] is False
+    assert result["observation_archive"]["restart_readback_accepted"] is False
+    assert result["observation_archive"]["backup_custody_accepted"] is False
+    database = load(root / "10-database.json")["items"]
+    assert (
+        next(x for x in database if x["kind"] == "PersistentVolumeClaim")["metadata"]["name"]
+        == "postgres-data"
+    )
+    assert all("postgres-data" not in json.dumps(item) for item in runtime)
+
+
+@pytest.mark.parametrize(
+    "store_id", ["not-a-uuid", 123, "A" * 32, "00000000000000000000000000000001"]
+)
+def test_bad_archive_identity_rejected_before_private_output(tmp_path, manifest, store_id):
+    args = arguments(tmp_path, manifest)
+    args.observation_archive_store_id = store_id
+    with pytest.raises(ValueError):
+        render(args)
+    assert not (tmp_path / "bundle").exists()
+
+
+@pytest.mark.parametrize(
+    "process", ["worker", "user-serving-worker", "serving-scope-worker", "check"]
+)
+def test_archive_mount_cannot_be_attached_to_non_api_process(process):
+    with pytest.raises(ValueError, match="API-only"):
+        _product_pod_spec(
+            "pinned-image",
+            "private-inputs",
+            ["gpu-platform-server", process],
+            observation_archive=True,
+        )
 
 
 def arguments(tmp_path, manifest):

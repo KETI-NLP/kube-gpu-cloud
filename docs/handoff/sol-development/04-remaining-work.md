@@ -4,6 +4,18 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.248 [영속 archive 설치 계약](../../design/release-pilot-archive-storage-v0248.md): 기존 store·중앙 intent/
+verify/receipt를 재사용하는 API-only Longhorn1GiB PVC와 fresh bundle phase45·private 기존 설치 CAS 준비를 구현했다.
+UID/RV/전체 body·Bound PVC/store ID·runtime/Secret 연결·mount 충돌, config canonical root/UUID를 검증한다.
+store marker가 없는데 원문/.pending이 있으면 새 신원으로 재등록하지 않는다. fsync/ENOSPC/reopen·경쟁·멱등·
+비밀 비출력 시험을 추가했다. 현재 대상/권한과 actual server dry-run exit0만 확인했고 PVC 생성/API patch는 승인 대기다.
+03:20:33 UTC 새 PVC 부재·기존 DB PVC Bound/API v0.244를 확인했다. systemd shared owner guard는 낮추지 않는다.
+**다음 필수 티켓은 최신 package image 수용과 승인된 전용 PVC UID/PV/owner·Secret/API CAS 설치→actual retained raw16의
+intent/verify/source witness·API 재시작 readback**이다. purge/PVC 삭제/DB·Unknown 해제0이며 allocation/fence 권한은 아니다.
+최종 관련166/166(173.95초)·전체5,434 수집만이다. 초기165통과/UDS 경로 실패1과 중복 cohort를 합산하지 않는다.
+이후 node-side ACK/user 전체 source·O3·GPU·P2/P3다.
+아래 기록은 당시 이력이다.
+
 2026-10-02 v0.247 [실제 원문/중앙 ACK 연결](../../design/release-observation-central-relay-v0247.md): 기존 outbox CLI에
 pinned CA·원래 Host/SNI·명시 loopback 전송을 구현했다. fresh retained 원문16·서명/head를 검증하고 실제 중앙 commit
 뒤 local ACK 전 client 실패와 새 CLI 재개16/멱등 추가0을 수용했다. operator API와 독립 READ ONLY DB의16개 raw/

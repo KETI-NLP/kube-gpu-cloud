@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.248의 [영속 archive 설치 계약](release-pilot-archive-storage-v0248.md)은 R1/R4의 다음 필수 중앙 보존
+경로다. 기존 store·intent/verify·receipt를 재사용하는 API-only PVC/설치 CAS를 구현했다. marker 유실 원문을 새 신원으로
+재등록하지 않으며 config load나 snapshot prepare는 실제 owner/custody를 수용하지 않는다. current 권한/server dry-run은
+확인했고 신규 storage/API 변경 승인은 대기다. systemd shared owner guard나 Credit tenant 경계를 낮추지 않는다.
+다음 actual 설치·archive 재시작 readback은 최신 image와 동일 대상/승인 범위에서 수행한다.
+
 2026-10-02 v0.247 후속은 [실제 원문과 중앙 ACK 연결](release-observation-central-relay-v0247.md)을 따른다. R1의 실제
 보존 원문16/head/중앙 ACK16과 client 실패 뒤 새 공식 CLI 재개·멱등성을 수용했다. R4는 기존 outbox CLI에 pinned
 CA/loopback TLS를 추가한 범위이며 전체 P2 사용자 절차 완료가 아니다. 원래 Gap/currentness Unknown·권한false를

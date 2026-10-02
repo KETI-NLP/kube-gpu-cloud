@@ -474,6 +474,18 @@ def load(path: Path, process: str):
         raise ValueError("pilot gateway TLS requires the private-adapter acceptance contract")
     if value.get("serving_authority") not in {None, "postgres-current-head-v1"}:
         raise ValueError("unsupported serving authority provider")
+    archive = value.get("observation_archive")
+    if archive is not None:
+        _exact(archive, {"root", "store_id"})
+        root = _absolute(archive["root"])
+        if (
+            str(root) != archive["root"]
+            or root == Path("/")
+            or ".." in root.parts
+            or type(archive["store_id"]) is not str
+            or str(UUID(archive["store_id"])) != archive["store_id"]
+        ):
+            raise ValueError("canonical observation archive root and store UUID required")
     if process in {"api", "openapi", "check", "user-serving-worker"} and not value.get(
         "user_serving_catalog"
     ):

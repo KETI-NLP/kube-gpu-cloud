@@ -3,6 +3,17 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.248의 [영속 archive 설치 준비](../../design/release-pilot-archive-storage-v0248.md)는 bundle의
+`--observation-archive-store-id`와 `scripts/prepare_release_pilot_archive.py pvc|install`을 사용한다. 별도1GiB PVC를
+API만 mount하며 기존 DB 볼륨을 공유하지 않는다. prepare의 private snapshot/descriptor는 현재 권한이나 실제 owner·
+Bound/readback 수용을 대신하지 않는다. Secret patch에는 credentials가 들어 있으므로0700/0600 경로에만 저장한다.
+각 실제 단계 전후 current subject/access·대상 UID/boot·StorageClass/PVC/PV·요청 SHA를 재검사하고 UID/RV/body CAS를
+사용한다. create 응답 불명은 재생성/임의 입양하지 않는다. 현재 storage/API 승인이 없으면 dry-run 뒤 멈춘다.
+PVC/object는 forensic 보존하며 generic cleanup에 넣지 않는다. marker 없는 기존 object를 동일 UUID로도 재등록하지 않는다.
+최종 관련9파일은 새 짧은 `/tmp` basetemp를 사용한다. 긴 custom basetemp의 Unix socket107바이트 한도 실패는
+제품 오류와 구분한다. 모든 fixture는 새 DB이며 `scripts/local_postgres.py`의 기존 main을 실행하지 않는다.
+전체5,434 수집만·관련 terminal 결과·중복 cohort를 구분한다. 기존 systemd archive ownership guard는 유지한다.
+
 v0.247의 [공식 관측 전송과 실제 수신](../../design/release-observation-central-relay-v0247.md)은
 `python -m gpu_platform_agent.observation_outbox flush`의 `--ca-file/--ca-sha256/--connect-address`를 사용한다.
 loopback port-forward에서도 원래 service hostname의 Host/SNI/인증서 검증을 유지한다. CA/registration/token은 private

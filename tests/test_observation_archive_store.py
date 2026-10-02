@@ -83,3 +83,59 @@ def test_existing_bad_content_is_never_overwritten(tmp_path):
     with pytest.raises(ValueError):
         s.put(b"x" * 131073)
     assert not list(s.root.glob(".pending-*"))
+
+
+@pytest.mark.parametrize("same_identity", [True, False])
+def test_missing_identity_never_relabels_retained_objects(tmp_path, same_identity):
+    ident = str(uuid4())
+    store = LocalObservationArchive(tmp_path / "archive", ident)
+    key = store.put(b"retained bytes")
+    (store.root / "store-id").unlink()
+    before = {p.name: p.read_bytes() for p in store.root.iterdir()}
+    with pytest.raises(ValueError, match="ArchiveStoreIdentityMissing"):
+        LocalObservationArchive(store.root, ident if same_identity else str(uuid4()))
+    assert {p.name: p.read_bytes() for p in store.root.iterdir()} == before
+    assert (store.root / key).read_bytes() == b"retained bytes"
+
+
+def test_orphaned_pending_file_without_identity_is_quarantined(tmp_path):
+    root = tmp_path / "archive"
+    root.mkdir(mode=0o700)
+    (root / ".pending-forensic").write_bytes(b"partial")
+    with pytest.raises(ValueError, match="ArchiveStoreIdentityMissing"):
+        LocalObservationArchive(root, str(uuid4()))
+    assert sorted(p.name for p in root.iterdir()) == [".pending-forensic"]
+
+
+@pytest.mark.parametrize("phase", ["file-fsync", "link", "directory-fsync"])
+def test_failed_durability_step_reopens_without_overwrite_or_false_success(
+    tmp_path, monkeypatch, phase
+):
+    ident = str(uuid4())
+    root = tmp_path / "archive"
+    store = LocalObservationArchive(root, ident)
+    content = b"bounded immutable archive bytes"
+    key = hashlib.sha256(content).hexdigest()
+
+    def disk_full(*_args, **_kwargs):
+        raise OSError(28, "synthetic ENOSPC")
+
+    with monkeypatch.context() as patch:
+        if phase == "file-fsync":
+            patch.setattr(os, "fsync", disk_full)
+        elif phase == "link":
+            patch.setattr(os, "link", disk_full)
+        else:
+            patch.setattr(store, "_sync_directory", disk_full)
+        with pytest.raises(OSError):
+            store.put(content)
+    linked = (root / key).exists()
+    assert linked == (phase == "directory-fsync")
+    inode = (root / key).stat().st_ino if linked else None
+    assert not list(root.glob(".pending-*"))
+    reopened = LocalObservationArchive(root, ident)
+    assert reopened.put(content) == key
+    assert reopened.get(key) == content
+    if inode is not None:
+        assert (root / key).stat().st_ino == inode
+    assert sorted(p.name for p in root.iterdir()) == [key, "store-id"]

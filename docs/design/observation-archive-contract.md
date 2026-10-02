@@ -1,5 +1,9 @@
 # 관측 archive·삭제 기록·수집기 호환성 — v0.60
 
+2026-10-02 후속 [v0.248 영속 archive 설치 준비](release-pilot-archive-storage-v0248.md)는 기존 filesystem/중앙 계약을
+재사용하는 단일 API의 전용 PVC·private 설치 CAS와 marker 유실 거절을 구현한다. 현재 실제 owner/custody/readback은
+미수용이며 아래 local profile 결과를 운영 수용으로 표시하지 않는다. 원문 purge/삭제 계약을 확대하지 않는다.
+
 검증: 관련 고유335시험의 최종 결과 통과(신규48), 전체2,100개 수집. 초기 migration 개수 검사2실패는 수정 후 두 경로 재검증으로 대체했다. ruff/format381파일·mypy241소스·6wheel289자료·기존36migration/고정45파일·기존 OpenAPI 계약 보존을 확인했다. 전체 suite 재실행은 아니다.
 
 2026-09-19, 기반 `4ce6276`. [C-OBS-03b](observation-review-contract.md)의 제한된 local archive profile을 구현한다. 개발 호스트의 임시 PostgreSQL·전용 파일·실제 loopback HTTP에서 검증하며 test_cluster·GPU·과거 보존DB23개는 변경하지 않는다.

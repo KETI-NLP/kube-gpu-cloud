@@ -1,4 +1,36 @@
-# v0.247 현재 상태 — 실제 NRI 원문과 중앙 ACK 연결
+# v0.248 현재 상태 — 영속 archive 설치 계약과 실패 검증
+
+2026-10-02 KST, 기준 `705c2fa`, schema062. [영속 archive 설치 준비](release-pilot-archive-storage-v0248.md) 및
+[증거](../evidence/release-pilot-archive-storage-v0248-2026-10-02.json)를 우선한다. 기존 filesystem store·중앙 intent/
+verify·receipt/outbox 경로를 재사용한다. 새 bundle의 reviewed UUID 옵션은 DB와 분리한 Longhorn1GiB/RWO PVC를
+준비하며 API product만 UID/GID10001로 mount한다. worker/init/sidecar·DB PVC·hostPath·RBAC·GPU는 변경하지 않는다.
+
+기존 설치의 private prepare CLI는 Bound PVC/PV/store ID·namespace/UID와 현재 API image/명령/Secret 참조·단일
+Recreate를 검사한다. UID/RV/전체 data/spec CAS 요청으로 archive config와 API volume만 변경하며 직접 apply/delete/
+retry/Unknown 입양은 없다. 경쟁 시험에서 CAS body의 공유 참조 결함을 찾아 deepcopy로 보정했다. root/UUID
+config 검사는 저장소를 만들지 않고, marker 유실과 retained 원문/.pending이 있으면 새 신원으로 자동 재등록하지 않는다.
+ENOSPC와 file/link/directory fsync 실패·reopen/같은 inode·원문 불변을 로컬 검증했다.
+
+실제 current owner/cluster/namespace/node boot·Longhorn class UID·create/get 권한과 PVC server dry-run exit0을
+확인했다. 신규 PVC 생성·Secret/API patch·restart는 구체 storage 영향 승인 대기다.03:20:33 UTC GET의 새 PVC 부재·
+기존 DB5GiB PVC UID/Bound·API generation11/Available1/v0.244를 확인했다. 이번 DB 접촉/회계 변경/Unknown 해제0이다.
+권한/dry-run이나 설치 descriptor를 실제 owner·archive·현재성·allocation/fence 수용으로 표시하지 않는다.
+실제 제품 image v0.244/capture v0.245와 새 package source를 구분하며 새 image import/rollout은 수행하지 않았다.
+
+최종9파일 관련166/166(173.95초·exit0·실패/오류/건너뜀0·경고2), 전체5,434건은 수집만(1.40초), 신규57건이다.
+offline wheel7/source payload512 SHA exact이며 target image/새 설치 수용은 아니다. 초기 CAS 실패와 임시 UDS path
+107바이트 초과 실패를 최종 성공과 분리한다. systemd isolated installer의 미확정 archive owner guard는 그대로다.
+Ruff/format831·제품 mypy439/변경 script 포함278(중복 비합산)·OpenAPI/두 proto·요구268/원본11hash/링크3,054개·
+인계9문서/537링크·동결45 SHA와 SQL001..062/uv.lock 불변을 검증했다.
+
+다음은 **승인 범위 재확인·최신 package image 수용→전용 PVC UID/PV/owner/mode와 기존 Secret/API CAS 설치→실제
+원문16 archive intent/verify·source witness·새 API Pod의 같은 store/bytes/receipt readback**이다. 원문 purge나 PVC
+삭제는 범위가 아니다. node-side ACK/전체 user source·O3 독립 allocation/fence/비영 정산·지원 GPU·P2/P3도 남는다.
+첫 배포판은 미완료이며 선택 기능이나 새 회계기로 범위를 늘리지 않는다.
+
+아래 v0.247과 과거의 다음 작업은 당시 이력이다.
+
+## v0.247 실제 NRI 원문과 중앙 ACK 연결
 
 2026-10-02 KST, 기준 `806f3b5`, schema062. [공식 관측 전송과 실제 수신](release-observation-central-relay-v0247.md) 및
 [증거](../evidence/release-observation-central-relay-v0247-2026-10-02.json)를 우선한다. 기존 outbox CLI의 pinned CA·원래

@@ -4,6 +4,12 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.248:** [영속 archive 설치 준비](../../design/release-pilot-archive-storage-v0248.md)를 우선한다. 기존 중앙/store에
+API-only 전용 PVC·canonical config·기존 Secret/API의 exact CAS 준비를 구현하고 identity 유실·fsync/ENOSPC·경쟁/재개를
+검증했다. actual은 현재 권한/server dry-run만이며 신규 storage/API 변경은 승인 대기다. 새 PVC 부재·제품 API v0.244,
+이번 DB 접촉/Unknown 해제0을 구분한다. 다음은 최신 image/전용 PVC owner·actual archive intent/verify·재시작 readback,
+node-side ACK/user 전체 source·O3 실제 정산이다. 전체5,434 수집만과 최종 관련 결과는 status/증거를 따른다.
+
 **최신 v0.247:** [실제 원문과 중앙 ACK](../../design/release-observation-central-relay-v0247.md)를 우선한다. 공식 outbox
 CLI의 pinned CA/loopback TLS로 fresh raw16·head와 중앙 ACK16·client 실패 후 새 프로세스 재개·멱등 추가0을 검증했다.
 Accepted receipt와 Gap/currentness Unknown·권한false를 구분한다. archive witness0·node original ACK0이며 user group
