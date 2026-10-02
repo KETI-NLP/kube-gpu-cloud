@@ -702,6 +702,113 @@ def test_session_cleanup_waits_for_coordinator_final_restore_report(tmp_path):
     journal.close()
 
 
+@pytest.mark.parametrize(
+    "case",
+    [
+        "complete",
+        "legacy-gap",
+        "missing-duration",
+        "wrong-duration",
+        "boolean-duration",
+        "missing-marker",
+        "unplanned",
+        "transport-gap",
+        "no-terminal-batch",
+        "ready-mismatch",
+        "observer-restart",
+        "observer-sigterm",
+        "runtime-shutdown",
+        "extra-field",
+    ],
+)
+def test_bounded_capture_requires_exact_planned_report_and_keeps_authority_false(tmp_path, case):
+    _target, _source, _options, _plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    create_to_stage(api, journal)
+    stage_terminal(api, journal)
+    observe_stage(api, journal)
+    create_session(api, journal)
+    session_terminal(api, journal)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    # Native sidecar restarts alone are not proof of a failed observation;
+    # its exact final restore receipt and the observer outcome remain required.
+    pod["status"]["initContainerStatuses"][1]["restartCount"] = 2
+    logkey = (journal.target["system_namespace"], pod["metadata"]["name"], "observer")
+    report = json.loads(api.logs[logkey])
+    report.update(
+        state="Gap",
+        gap_reason="LocalClose",
+        sequence=3,
+        observation_end="DurationElapsed",
+        duration_seconds=lifecycle.DURATION_SECONDS,
+    )
+    if case == "legacy-gap":
+        del report["observation_end"], report["duration_seconds"]
+    elif case == "missing-duration":
+        del report["duration_seconds"]
+    elif case == "wrong-duration":
+        report["duration_seconds"] += 1
+    elif case == "boolean-duration":
+        report["duration_seconds"] = True
+    elif case == "missing-marker":
+        del report["observation_end"]
+    elif case == "unplanned":
+        report["observation_end"] = "Unplanned"
+    elif case == "transport-gap":
+        report["gap_reason"] = "TransportEOF"
+    elif case == "no-terminal-batch":
+        report["sequence"] = 2
+    elif case == "ready-mismatch":
+        report["ready_receipt_sha256"] = "9" * 64
+    elif case == "observer-restart":
+        pod["status"]["containerStatuses"][0]["restartCount"] = 1
+    elif case == "observer-sigterm":
+        pod["status"]["containerStatuses"][0]["state"]["terminated"]["exitCode"] = 143
+    elif case == "runtime-shutdown":
+        report.update(state="Closed", gap_reason=None, observation_end="Unplanned")
+    elif case == "extra-field":
+        report["claim_release"] = True
+    api.logs[logkey] = json.dumps(report) + "\n"
+    head = journal.snapshot()["event_head"]
+    result = lifecycle.observe_session(
+        api, journal, expected_subject=SUBJECT, expected_event_head=head
+    )
+    assert result["session_api_terminal_success"] is (case == "complete")
+    recorded = journal.snapshot()
+    assert recorded["session_terminal"]["raw_sequence"] == report["sequence"]
+    assert recorded["session_terminal"]["raw_head"] == report["head"]
+    assert recorded["session_terminal"]["observation_end_reported"] == report.get("observation_end")
+    assert not any(
+        recorded[field]
+        for field in (
+            "runtime_synchronized_verified",
+            "socket_restore_verified",
+            "allocation_or_fence_authority",
+            "accounting_or_credit_authority",
+            "physical_or_gpu_release_verified",
+        )
+    )
+    journal.close()
+    reopened = lifecycle.LiveSessionLifecycleJournal(directory, _plan, _options, SUBJECT)
+    try:
+        assert reopened.snapshot() == recorded
+        with pytest.raises(ValueError, match="HeadChanged"):
+            reopened.record_terminal(
+                lifecycle.SESSION_INDEX,
+                pod["metadata"]["uid"],
+                {"accepted": True},
+                expected_event_head=head,
+            )
+        assert reopened.snapshot() == recorded
+        with pytest.raises(ValueError, match="SessionObserveStateInvalid"):
+            lifecycle.observe_session(
+                api, reopened, expected_subject=SUBJECT, expected_event_head=head
+            )
+        assert reopened.snapshot() == recorded
+    finally:
+        reopened.close()
+
+
 def test_independent_recovery_chain_allows_only_failed_session_uid_cleanup(tmp_path):
     _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
     api = API(journal.target)

@@ -191,6 +191,32 @@ def test_empty_database_snapshot_is_private_exact_and_fail_closed(h, tmp_path):
         database_snapshot(credential, tmp_path / "required.json", require_populated_graph=True)
 
 
+@pytest.mark.parametrize("timezone", ["UTC", "Asia/Seoul", "America/New_York"])
+def test_restore_audit_normalizes_session_timezone_without_mutating_data(h, tmp_path, timezone):
+    baseline = private(
+        tmp_path / "utc.dsn", psycopg.conninfo.make_conninfo(h.dsn, options="-c TimeZone=UTC")
+    )
+    alternate = private(
+        tmp_path / "alternate.dsn",
+        psycopg.conninfo.make_conninfo(h.dsn, options=f"-c TimeZone={timezone}"),
+    )
+    snapshot = tmp_path / "snapshot.json"
+    original = database_snapshot(baseline, snapshot)
+    verified = verify_restored_database(alternate, snapshot, original["snapshot_sha256"])
+    assert verified["database_state_sha256"] == original["database_state_sha256"]
+    assert verified["database_read_only"] and verified["restore_quarantined"]
+    assert not verified["normal_process_start_allowed"]
+    assert not verified["credential_issuance_allowed"]
+    assert not verified["execution_dispatch_allowed"]
+    assert not verified["unknown_state_release_authorized"]
+    # SET LOCAL affects the audit transaction, not the user's session defaults.
+    with psycopg.connect(
+        psycopg.conninfo.make_conninfo(h.dsn, options=f"-c TimeZone={timezone}")
+    ) as connection:
+        assert connection.execute("SHOW TimeZone").fetchone()[0] == timezone
+    assert database_snapshot(baseline, tmp_path / "after.json") == original
+
+
 def test_snapshot_rejects_changed_file_and_changed_database(h, tmp_path):
     credential = private(tmp_path / "source.dsn", h.dsn)
     snapshot = tmp_path / "snapshot.json"

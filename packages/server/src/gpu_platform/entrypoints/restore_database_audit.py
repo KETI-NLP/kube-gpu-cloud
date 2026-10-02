@@ -381,6 +381,9 @@ def _populated_operational_graph(graph, ledger, credit):
 def _audit(dsn, *, require_populated_graph):
     with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=3) as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+        # Session time zones must not turn identical restored timestamps into
+        # different canonical table or Credit balance fingerprints.
+        connection.execute("SET LOCAL TimeZone='UTC'")
         connection.execute("SET LOCAL lock_timeout='2s'")
         connection.execute("SET LOCAL statement_timeout='20s'")
         readonly = connection.execute("SHOW transaction_read_only").fetchone()

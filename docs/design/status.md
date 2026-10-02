@@ -1,4 +1,54 @@
-# v0.244 현재 상태 — 불변 자원 계약·actual scope·기존 진척 경로
+# v0.245 현재 상태 — 승인 actual source·빈 scope 정리·현재062 격리 복원
+
+2026-10-02 KST, 기준 commit `21c55fe`. 직전 세 exact 범위의 승인을 받아 실행을 재개했다.
+[설계/검증 범위](release-pilot-approved-recovery-source-v0245.md)와
+[실제 증거](../evidence/release-pilot-approved-recovery-source-v0245-2026-10-02.json)를 우선한다.
+source 감사/계획 종료 보정은 v0.245, actual image는 v0.244/schema062다. 보존35DB·SQL001..062·uv.lock·원본11/동결45는 유지했다.
+
+새 빈 admin scope만11 UID cleanup→Absent/revision68을 완료했고 scope worker는 UID/spec/RV CAS·worker Pod0 barrier 뒤
+generation27/Available1로 복귀했다. fresh CPU 진단은 실제 workstation1/spark-6bd6 두 rank sum20·GPU0·known10 cleanup을
+통과했지만 public admission/Credit settlement는 false다. 기존 사용자 Unknown 예약·hold1을 우회하거나 해제하지 않았다.
+
+fresh NRI stage는 수용됐고 실제 Configure/final Synchronize/ready receipt·원문16/head를 보존했다. coordinator ReadyObserved/
+restoreReported와 동일 inode3089194 root:root0755 독립 원복·source7/Job child UID cleanup을 완료했다. 그러나 canary의 duration
+종료가 Gap/LocalClose인데 보정 전 actual v0.244 lifecycle은 Closed/no Gap을 요구해 **session accepted=false**다. coordinator restart2를 단독 원인으로
+오인하지 않는다. retained inspector의 서명/연속 head 검증은 통과했으나 ACK prefix/receipt/archive witness0이고 실제 중앙
+upload/head/ACK/retry/currentness는 미수용이다. 노드 protected source/key/outbox는 forensic 보존 중이며 broad host 삭제0이다.
+
+승인된 민감 current schema062의 same-exported-snapshot pg_dump exit0·62,959,263 bytes/SHA를 확인한 뒤 새 private `/tmp`
+UDS PostgreSQL에 복원했다.142테이블/4,158,902행·sequence6·migration62·전체 row/회계/위험 SHA와 멱등 재실행이 exact 같았다.
+현재 Unknown hold/reservation1을 보존했다. 복원 API/worker/issuer 미기동·quarantine 유지·fixture 종료/정리다. 연결 실패와
+불완전 archive는 증거에 분리하고 private에 보존했다. usage/ledger0이라 비영 정산/전체 operational graph·managed role/ACL/
+off-host custody/운영 RPO/RTO 수용은 아니다. live UTC/local Asia/Seoul의 timestamp 표현 차이를 확인하고 제품 감사에
+transaction-local UTC를 보정했다. 시간대3종의 fingerprint/default 보존·quarantine 회귀3건과 감사 파일10/10을 통과했다.
+감사 보정 단계의 전체5,321건은 수집만 했으며17파일 관련173건은 실제 실행/통과173/173·376.84초·terminal exit0·
+실패/오류/건너뜀0·경고2다. 중복 감사10건은 합산하지 않는다.
+이는 이어진 NRI 보정 전의 단계 결과다. 변경 전5,318 전수 통과를 변경 후 전수 통과로 표기하지 않는다.
+
+00:21:00 UTC 독립 GET/verify-full READ ONLY의 제품4개 Ready/restart0·generation11/10/11/27, scope/probe/source11/10/7
+부재·stage child 부재·같은 inode 원복을 확인했다. 기존 ExecutionUnknown/revision6·group ApiAbsent·namespace UID 및
+Released4/Unknown1 예약/hold·usage/ledger0/schema62는 보존됐다. 부재나 CPU 진단을 물리 반환 권한으로 취급하지 않는다.
+
+NRI 계획 종료 보정도 로컬 구현했다. Sync 후 deadline 만료/부분 frame 없음·내구 terminal Gap/sequence 증가/head lookup을
+확인해야 새12필드 DurationElapsed/duration 보고를 허용한다. lifecycle은 pinned duration30·observer exit0/restart0·현재 image/
+target·coordinator 최종 restore/일치 ready SHA를 함께 검사한다. legacy Gap은 거절하며 raw Gap/권한false를 보존한다.
+신규19건은 planned 성공·marker/duration/ready/terminal/EOF/partial/sink/interrupt/Sync 전 만료·SIGTERM/restart 실패와
+journal 재개·stale CAS·중복 terminal 차단이다. 실제 image에는 아직 없어 앞의 실제 accepted=false 결과를 소급 변경하지 않는다.
+19파일 관련422/422(488.98초/exit0)를 완료했다. 이 cohort는 마지막 typing guard·추가 실패2건 전에 수집/실행을 시작했다.
+최종 보정/신규19건을 포함한 source 집중81/81(36.95초·exit0·실패/오류/건너뜀0·경고2)도 통과했다. 중복 집합은 합산하지 않는다.
+현재 전체276파일5,340건은 수집만 했다.
+Ruff/format826·mypy 제품+변경script439·compileall/OpenAPI/두 proto·design268요구/원본11hash/3,022링크·handoff links/diff도 통과했다.
+baseline.json의 동결45 hash도 exact 보존했고 최종 시험 fixture/복원 child directory·PostgreSQL/kubectl·API/DB listener 잔존0이다.
+민감 backup/private receipt와 노드 protected source/key/outbox는 보존한다.
+
+다음 필수 개발/시험은 **P1-O1/O2 보정 image offline 반입/검증→fresh target/source actual→내구 archive/head/ACK/응답유실·
+재전송/currentness**다. 이후 P1-O3 동일 attempt의 적격 독립 allocation/fence/history·현재 중앙
+reviewer 정산, 실제 API/CLI CPU/지원 GPU·진척/ETA/drain·제한 credential·managed/P3 순서다. 새 source는 과거 누락 이력을
+소급 증명하지 않는다. 첫 배포판은 미완료이며 날짜/완료율을 근거 없이 선언하지 않는다. 선택 기능은 늘리지 않는다.
+
+아래는 승인 이전 v0.244 차단 및 실행 이력이다. 당시의 승인 대기/다음 작업을 현재 blocker로 반복하지 않는다.
+
+## v0.244 이전 상태 — 불변 자원 계약·actual scope·기존 진척 경로
 
 2026-09-30 다음 actual 진행 조건 재검사, 기준 commit `808c6d9`.
 제품 code/SQL/lock/API/image와 직전5,318/5,318 전수 결과는 변경하지 않았다. 독립 대안으로 현재 전용 pilot schema062의

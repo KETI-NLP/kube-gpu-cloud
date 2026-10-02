@@ -3,6 +3,30 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.245 [승인된 actual/current062 복원](../../design/release-pilot-approved-recovery-source-v0245.md)의 archive는 exact 민감 반출
+승인 뒤 private0700/0600 목적지에만 둔다. exported snapshot·pg_dump terminal exit0·bytes/SHA/TOC를 확인하고 성공 archive의
+local 단계만 재개할 수 있다. 실패 dump/연결 실패 receipt는 보존하고 유효 backup으로 세지 않는다. canonical JSON timestamp
+SHA는 READ ONLY/REPEATABLE READ 뒤 **SET LOCAL TimeZone='UTC'**로 정규화한다. 실제 원본 UTC·fixture Asia/Seoul 차이는
+같은 행의 표현을 달리하므로 데이터/회계 이력으로 오인하지 않는다. 3 timezone 신규회귀는 fingerprint와 session default 보존,
+quarantine/normal start/credential/dispatch/Unknown release 차단을 검증한다. 제품 감사10/10과 최종17파일 관련173/173
+(376.84초/exit0/실패·오류·건너뜀0/경고2)을 통과했고 중복 감사10건은 관련 합계에 더하지 않는다.
+당시5,321은 NRI 추가 보정 전의 수집이다. 관련19파일422/422(488.98초/exit0/경고2)은 마지막 typing guard·추가 실패2건 전의
+cohort이며 최종 보정/신규19건을 포함한 source 집중81/81(36.95초/exit0/경고2)과 현재 전체5,340 수집을 확인했다. 합산하지 않고
+변경 전5,318 전수와 구분한다. current142테이블/4,158,902행·sequence6·Unknown1 exact 복원은 local 결과이고
+no-owner/no-privileges·usage/ledger0이므로 managed ACL/role·비영 정산·RPO/RTO 수용은 아니다. 복원본 API/worker/issuer 미기동이다.
+
+actual source는 current socket inode·owner·helper·node boot·target/권한을 다시 읽고 reviewed7 exact journal/head CAS를 따른다.
+canary duration 종료의 Gap/LocalClose를 EOF와 구분한다. 보정 전 actual image의 lifecycle Closed/null Gap 불일치를 그냥 allow-Gap이나
+raw 삭제로 고치지 않는다. 새 로컬 계약은 Sync 후 deadline·내구 terminal Gap/sequence/head lookup을 확인해12필드의
+DurationElapsed/기간을 보고한다. exact pinned duration30·exit0/restart0·image/current target·coordinator restore/ready SHA를
+검사하며 legacy Gap을 소급 수용하지 않는다. 신규19건의 EOF/partial frame/sink 유실/interrupt/Sync 전 만료·SIGTERM·restart,
+marker/기간/ready/terminal·재개/CAS·중복 terminal 실패를 검증하고 보정 image의 actual fresh source를 이어간다.
+coordinator receipt의 원복 보고와 별도 same-inode host 원복, API7 knownUID 정리를 구분한다.
+이번 raw16 서명/연속 head·ACK0은 원문 보존 증거이지 central archive/head/ACK/retry/currentness나 allocation/fence 권한이 아니다.
+source/key/outbox의 exact protected 잔류를 기록하며 broad host 삭제를 하지 않는다. 새 source를 과거 Unknown 소급 증거로 쓰지 않는다.
+
+아래는 이전 v0.244 시험 이력이다.
+
 v0.244 [실제 보존 backup의 격리 복원](../../design/release-pilot-backup-local-restore-v0244.md)은 prior actual archive의
 exact bytes/SHA·private mode·기존 receipt/list validation부터 확인한다. 원본 backup은 수정하지 않고 새 owner-private `/tmp`
 UDS PostgreSQL에 `pg_restore --exit-on-error --no-owner --no-privileges`한다. 역사적 migration name/checksum을 확인하고 기존

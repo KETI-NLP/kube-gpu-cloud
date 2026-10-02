@@ -4,7 +4,18 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**기준점 이후 최신 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. source/actual pilot은
+**최신 2026-10-02:** [승인 actual/source/현재062 복원](../../design/release-pilot-approved-recovery-source-v0245.md)을 우선한다.
+source 감사는 v0.245, actual image는 v0.244/schema062다. 새 빈 scope11 UID 정리/Absent68과 current062 backup의142테이블/
+4,158,902행·sequence6 exact 격리 복원을 완료했다. 실제 NRI 원문16과 독립 same-inode 원복/source7 cleanup은 확인했지만
+bounded canary Gap/LocalClose 대 lifecycle Closed 계약 불일치로 session 미수용·ACK0이다. 기존 Unknown 예약/Credit1은 보존한다.
+계획 종료/비정상 Gap 구분도 로컬 구현했고 신규19건을 추가했다. 내구 Gap/head/기간/ready/image·observer restart0를 검사하며
+회계/반환 권한은 false다. 최종 source 집중81/81을 통과했고 전체5,340은 수집만 했다. 다음은 보정 image offline 반입/검증과
+fresh actual source→archive/head/ACK/retry/currentness다. 변경 전5,318 전수 통과와 구분한다. 정산/GPU/제한 credential/managed/P3는
+열린다. 최신 시험 수는 status/연결 증거를 따른다.
+
+아래는 승인 이전 v0.244 당시 설명이다.
+
+**기준점 이후 이전 상태:** commit `e3c6277` 이후 장기 이력은 [status](../../design/status.md)에 보존한다. source/actual pilot은
 v0.244/schema062다. [최신 actual 승인 route/Unknown admission](../../design/release-pilot-unknown-admission-v0244.md)에서
 route RBAC10개 실제 생성/검증/UID 정리·멱등성을 완료했다. 새 사용자 reserve는 기존 Unknown exposure로409였고 미발행
 draft만 Stopped로 종결했다. 새 빈 admin scope는 Unknown/revision23·11객체 보존으로 정확한 cleanup 승인을 요청했고,

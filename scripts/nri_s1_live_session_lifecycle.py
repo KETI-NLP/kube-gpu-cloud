@@ -46,6 +46,7 @@ from gpu_platform_evidence.observation import check  # noqa: E402
 from scripts.exact_artifact_files import read_private  # noqa: E402
 from scripts.probe_nri_s1_host_impact import verify_host_impact_receipt  # noqa: E402
 from scripts.render_nri_s1_live_session import (  # noqa: E402
+    DURATION_SECONDS,
     JOURNAL_ROOT,
     PLAN_FILES,
     load_target,
@@ -1936,11 +1937,29 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         "runtime_synchronized",
         "ready_receipt_sha256",
     }
-    report_valid = (
+    # Keep legacy Closed reports readable, but never reinterpret a legacy Gap
+    # as planned. The new bounded outcome is capture-only, not continuity,
+    # current allocation/fence, independent restoration or accounting authority.
+    legacy_closed = (
         type(result) is dict
         and set(result) == expected_fields
         and result.get("state") == "Closed"
         and result.get("gap_reason") is None
+    )
+    bounded_complete = (
+        type(result) is dict
+        and set(result) == expected_fields | {"observation_end", "duration_seconds"}
+        and result.get("observation_end") == "DurationElapsed"
+        and type(result.get("duration_seconds")) in (int, float)
+        and result["duration_seconds"] == DURATION_SECONDS
+        and result.get("state") == "Gap"
+        and result.get("gap_reason") == "LocalClose"
+        and type(result.get("sequence")) is int
+        and result["sequence"] >= 3
+    )
+    report_valid = (
+        type(result) is dict
+        and (legacy_closed or bounded_complete)
         and type(result.get("sequence")) is int
         and result["sequence"] >= 2
         and _is_digest(result.get("head"))
@@ -1984,6 +2003,12 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         "session_id": result.get("session_id") if type(result) is dict else None,
         "raw_sequence": result.get("sequence") if type(result) is dict else None,
         "raw_head": result.get("head") if type(result) is dict else None,
+        "observation_end_reported": (
+            result.get("observation_end") if type(result) is dict else None
+        ),
+        "observation_duration_seconds_reported": (
+            result.get("duration_seconds") if type(result) is dict else None
+        ),
         "runtime_synchronized_reported": bool(
             type(result) is dict and result.get("runtime_synchronized") is True
         ),

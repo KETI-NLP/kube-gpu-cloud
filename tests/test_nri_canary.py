@@ -478,6 +478,8 @@ def test_fake_peer_callback_is_durable_before_ack_and_canary_stops(material):
         assert [frame.channel for frame in writes[1:]] == [PLUGIN] * 3
         assert all(decode("ttrpc.Response", frame.payload).status.code == 0 for frame in writes[1:])
         assert result["state"] == "Gap" and result["gap_reason"] == "LocalClose"
+        assert result["observation_end"] == "DurationElapsed"
+        assert result["duration_seconds"] == 0.08
         assert result["sequence"] == 4
         assert not any(
             result[key] for key in ("accounting_eligible", "release_verified", "execution_enabled")
@@ -524,6 +526,7 @@ def test_synchronized_runtime_writes_one_durable_ready_receipt(material):
         )
         receipt = json.loads(ready_path.read_text())
         assert result["runtime_synchronized"] is True
+        assert result["observation_end"] == "DurationElapsed"
         assert result["ready_receipt_sha256"] == digest(receipt)
         assert receipt["runtime_synchronized"] is True
         assert receipt["sequence"] == 2
@@ -532,6 +535,97 @@ def test_synchronized_runtime_writes_one_durable_ready_receipt(material):
         assert os.stat(ready_path).st_mode & 0o077 == 0
     finally:
         box.close()
+
+
+@pytest.mark.parametrize("failure", ["terminal-sink", "interrupt", "shutdown", "partial-frame"])
+def test_bounded_capture_never_completes_after_unplanned_or_nondurable_end(material, failure):
+    source, secret, path, registered, _, identity = material
+    frames = [
+        pack(Frame(RUNTIME, 1, 2, message("ttrpc.Response")().SerializeToString())),
+        callback_frame(
+            1,
+            "Configure",
+            message("ConfigureRequest")(
+                runtime_name=registered["runtime_name"],
+                runtime_version=registered["runtime_version"],
+            ),
+        ),
+        callback_frame(3, "Synchronize", message("SynchronizeRequest")()),
+    ]
+    if failure == "shutdown":
+        frames.append(callback_frame(5, "Shutdown", message("Empty")()))
+    if failure == "partial-frame":
+        frames.append(callback_frame(5, "Shutdown", message("Empty")())[:3])
+    connection = ScriptedConnection(frames)
+    _, box = open_source(source, secret, path, identity=identity)
+    original_append = box.append
+
+    def fail_terminal(record):
+        if record["body"]["kind"] == "Gap":
+            raise OSError("synthetic terminal persistence failure")
+        original_append(record)
+
+    if failure == "terminal-sink":
+        box.append = fail_terminal
+    if failure == "interrupt":
+        original_recv = connection.recv
+
+        def interrupt(limit):
+            if len(connection.writes) >= 3:
+                raise KeyboardInterrupt
+            return original_recv(limit)
+
+        connection.recv = interrupt
+    try:
+        if failure == "shutdown":
+            result = observe(connection, box, registered, duration_seconds=0.05)
+            assert result["observation_end"] == "Unplanned"
+            assert result["state"] == "Closed"
+        else:
+            exception = {
+                "terminal-sink": ValueError,
+                "interrupt": KeyboardInterrupt,
+                "partial-frame": TimeoutError,
+            }[failure]
+            with pytest.raises(exception):
+                observe(connection, box, registered, duration_seconds=0.05)
+        assert box.status()["acknowledged"] == 0
+    finally:
+        box.close()
+    assert connection.closed
+    reopened = ObservationOutbox(path, registered)
+    try:
+        reopened.validate()
+        assert reopened.status()["acknowledged"] == 0
+        if failure == "terminal-sink":
+            assert reopened.status()["retained"] == 2
+        else:
+            tail = json.loads(
+                reopened.c.execute("SELECT raw FROM batches ORDER BY seq DESC LIMIT 1").fetchone()[
+                    0
+                ]
+            )
+            assert tail["kind"] == "Gap"
+    finally:
+        reopened.close()
+
+
+def test_duration_before_synchronize_cannot_claim_planned_completion(material, monkeypatch):
+    source, secret, path, registered, _, identity = material
+    connection = ScriptedConnection([])
+    _, box = open_source(source, secret, path, identity=identity)
+    try:
+        ticks = iter([0.0, 2.0])
+        with monkeypatch.context() as clock:
+            clock.setattr(nri_canary.time, "monotonic", lambda: next(ticks))
+            with pytest.raises(ValueError, match="CanaryDurationBeforeReady"):
+                observe(connection, box, registered, duration_seconds=1)
+        assert box.status()["retained"] == 1 and box.status()["acknowledged"] == 0
+        tail = json.loads(box.c.execute("SELECT raw FROM batches").fetchone()[0])
+        assert tail["kind"] == "Gap" and tail["projection"] == [{"reason": "LocalClose"}]
+    finally:
+        box.close()
+    assert connection.closed
 
 
 def test_runtime_never_synchronized_never_writes_ready_receipt(material):

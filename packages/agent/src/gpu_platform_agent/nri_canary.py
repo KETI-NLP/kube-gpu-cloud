@@ -109,10 +109,25 @@ def observe(
         deadline = time.monotonic() + duration_seconds
         session.start(timeout=min(2, duration_seconds))
         ready_receipt = None
+        observation_end = "Unplanned"
         while session.state not in ("Closed", "Gap"):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
+                # A bounded capture can complete while the observation stream
+                # still ends in a Gap. Never erase that continuity boundary or
+                # label an interrupted/unsynchronized session as planned.
+                check(session.ready and not session.decoder.partial, "CanaryDurationBeforeReady")
+                previous_sequence = session.sequence
                 session.close()
+                check(
+                    not session.sink_uncertain
+                    and session.state == "Gap"
+                    and session.gap_reason == "LocalClose"
+                    and session.sequence == previous_sequence + 1
+                    and outbox.lookup(session.session_id, session.sequence, session.head),
+                    "CanaryTerminalNotDurable",
+                )
+                observation_end = "DurationElapsed"
                 break
             session.poll(timeout=min(2, remaining), allow_idle=True)
             if session.ready and ready_receipt_path is not None and ready_receipt is None:
@@ -131,6 +146,8 @@ def observe(
             "session_id": session.session_id,
             "state": session.state,
             "gap_reason": session.gap_reason,
+            "observation_end": observation_end,
+            "duration_seconds": duration_seconds,
             "sequence": session.sequence,
             "head": session.head,
             "accounting_eligible": False,

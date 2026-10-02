@@ -4,6 +4,21 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.245: 세 exact 범위를 승인받아 [actual source/빈 scope/current062 복원](../../design/release-pilot-approved-recovery-source-v0245.md)을
+진행했다. 새 빈 scope11 UID 정리/Absent68·current062 실제 backup의142테이블/4,158,902행·sequence6 exact 격리 복원은 완료다.
+fresh actual CPU2rank sum20·NRI Configure/Sync/원문16을 확인했고 socket은 current inode3089194 0:0/0755로 독립 원복했다.
+source7·diagnostic10 UID cleanup도 완료다. 하지만 bounded canary가 Gap/LocalClose를 기록하고 lifecycle은 Closed/null Gap만
+수용해 session accepted=false·ACK0이다. 실제 central transport/currentness/회계 권한 완료가 아니다. source/key/outbox는
+protected forensic 보존 중이다. 계획 종료 계약은 로컬 구현/신규19건으로 이어갔다. marker/기간·내구 terminal/head/ready,
+불시 EOF/partial/sink/interrupt·SIGTERM/restart·재개/CAS를 검증하며 raw Gap/권한false를 유지한다. **다음 필수 티켓은
+P1-O1/O2 보정 image offline 반입/검증·fresh source actual→archive/head/ACK/재전송/currentness**다.
+승인 대기를 다시 요청하거나 기존 Unknown1을 해제하지 않는다.
+이후 O3 적격 same-attempt 독립 allocation/fence/history·현재 reviewer 정산, 실제 제품 사용자 CPU/지원 GPU 여정·제한 자격·
+managed/P3를 따른다. 감사 UTC 보정의 신규3/파일10 및 관련173 통과와 source 신규19/최종집중81 통과를 합산하지 않는다.
+현재 전체5,340은 수집이며 이전5,318 전수는 변경 전이다.
+
+아래는 승인 이전 이력이다.
+
 2026-09-30 기준 `808c6d9` 이후 재검사: source signing Secret/reviewed7 NRI lease·원복과 새 빈 admin Unknown scope11 UID
 cleanup의 구체 승인 대기는 계속된다. 독립 현재 schema062 READ ONLY backup→새 private `/tmp` restore도 전체 민감 DB의
 반출 목적지 승인 부족으로 실행 전에 안전 검토가 거절했다. snapshot/dump/restore0·실제 변경0이며 우회하지 않는다.
