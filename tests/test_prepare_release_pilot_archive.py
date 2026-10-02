@@ -64,6 +64,7 @@ def test_exact_prepare_replay_and_concurrent_generation_preserve_other_material(
     before = digest(values)
     descriptor, secret_patch, api_patch = prepare(*values, **kwargs)
     assert digest(values) == before
+
     assert descriptor["storage_ownership_verified"] is False
     assert descriptor["archive_restart_readback_accepted"] is False
     new_secret = apply_patch_to_snapshot(values[0], secret_patch)
@@ -83,6 +84,38 @@ def test_exact_prepare_replay_and_concurrent_generation_preserve_other_material(
         results = list(pool.map(lambda _: prepare(*values, **kwargs), range(16)))
     assert all(item == (descriptor, secret_patch, api_patch) for item in results)
     assert digest(values) == before
+
+
+def test_native_archive_mount_default_false_omission_is_the_same_desired_state(snapshots):
+    values, kwargs = snapshots
+    descriptor, secret_patch, api_patch = prepare(*values, **kwargs)
+    secret = apply_patch_to_snapshot(values[0], secret_patch)
+    api = apply_patch_to_snapshot(values[1], api_patch)
+    product = next(
+        c for c in api["spec"]["template"]["spec"]["containers"] if c["name"] == "product"
+    )
+    next(m for m in product["volumeMounts"] if m["name"] == "observation-archive").pop("readOnly")
+    replay, _, _ = prepare(secret, api, values[2], **kwargs)
+    assert replay["api_state"] == replay["secret_state"] == "desired"
+    assert replay["desired_secret_data_sha256"] == descriptor["desired_secret_data_sha256"]
+
+
+@pytest.mark.parametrize("option", [True, None, 0, "false", {"subPath": "other"}])
+def test_only_boolean_false_omission_is_normalized_not_foreign_mount_options(snapshots, option):
+    values, kwargs = snapshots
+    _, secret_patch, api_patch = prepare(*values, **kwargs)
+    secret = apply_patch_to_snapshot(values[0], secret_patch)
+    api = apply_patch_to_snapshot(values[1], api_patch)
+    product = next(
+        c for c in api["spec"]["template"]["spec"]["containers"] if c["name"] == "product"
+    )
+    mount = next(m for m in product["volumeMounts"] if m["name"] == "observation-archive")
+    if isinstance(option, dict):
+        mount.update(option)
+    else:
+        mount["readOnly"] = option
+    with pytest.raises(ValueError, match="ArchiveMountCollision"):
+        prepare(secret, api, values[2], **kwargs)
 
 
 @pytest.mark.parametrize(

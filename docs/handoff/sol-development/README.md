@@ -4,7 +4,18 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.261:** [실제 자격 회전과 제품 배포](../../design/release-pilot-credential-rollout-v0261.md)를 우선한다.
+**최신 v0.262:** [영속 archive 설치와 운영자](../../design/release-pilot-archive-operator-v0262.md)를 우선한다.
+사용자 승인 뒤 current 대상/17권한·class·DB PVC/Ready를 확인하고 전용 Longhorn1GiB PVC를 한 번 생성해
+known UID·Bound/PV/claimRef를 수용했다. 고정 private plan/intent로 Secret archive config와 API-only mount를 CAS
+설치했고 native readOnly=false 생략만 보정해 같은 plan 재개·추가 patch0·4개 Ready/restart0을 확인했다.
+root UID10001/mode02700·marker0600·store ID·object0, native TLS/password READ ONLY의 Unknown1·usage/ledger0을
+확인했다. source HTTPS protocol은 활성이나 head16/Gap·Hot16·ArchiveVerified0이고 새 node ACK는 미측정이다.
+신규46·최종8파일178/178·전체5,752 수집만이다. 다음은 current operator 인증·raw16 intent/verify/witness·같은 store
+재시작이며 공식 공개 JWKS 회전의 추가 승인 응답은 대기다. 이어 node ACK/전체 user currentness·O3/GPU·같은 설치
+P2/P3·고정 RC 전수 회귀다. DB/PVC·worker3개·image v0.259·OIDC·RBAC/host/GPU·보호 원문은 보존했다.
+완료한 회전/rollout/PVC 설치를 반복하지 않으며 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+**v0.261 이력:** [실제 자격 회전과 제품 배포](../../design/release-pilot-credential-rollout-v0261.md)를 참조한다.
 사용자 승인으로 기존4개 정지/Pod0·DB5역할 원자 회전/세션0·Secret CAS·새 API CA/cursor·알려진 pilot CA 전환/
 복귀를 수행했다. 실제 workload native TLS/SCRAM의5역할 새/옛28P01·금지42501과 API 새/옛 CA·health를 검증했다.
 이미 반입한 v0.259의 exact manifest/CAS rollout·멱등 재실행과 새 image4개 Ready/restart0·TLS/역할 재검사를 수용했다.

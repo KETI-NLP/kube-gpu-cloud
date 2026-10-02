@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-02 v0.262 [영속 archive 설치와 운영자](release-pilot-archive-operator-v0262.md)는 R1/R4의 실제 저장소
+연결과 수작업 재개 공백에 적용했다. 명시 승인 뒤 전용1GiB Bound/PV·Secret/API-only CAS를 설치하고 native default
+생략을 보정해 같은 plan 추가 patch0·현재4개 Ready/restart0을 수용했다. 관련178/178·전체5,752 수집만이며 source
+HTTPS의 head16/Gap·Hot16·ArchiveVerified0을 구분한다. operator current 인증을 위한 공개 JWKS 회전의 추가 승인
+응답은 대기다. 다음 raw16 intent/verify·same-store 재시작·node ACK/전체 user currentness·O3/GPU/P2/P3와 최종 RC를
+유지하고 새 권위/회계기나 선택 기능은 추가하지 않는다. 완료한 회전/image rollout/PVC 설치는 반복하지 않는다.
+아래 최초 검토 및 과거 후속 기록의 다음 작업은 당시 이력이다.
+
 2026-10-02 KST. 검토 기준은 `8b40338`, 개발 소스 v0.245, 실제 pilot image v0.244, DB schema062다.
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.

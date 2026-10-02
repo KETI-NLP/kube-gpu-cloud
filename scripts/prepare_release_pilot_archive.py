@@ -33,6 +33,25 @@ SECRET_NAME = "gpu-platform-private-inputs"
 API_NAME = "gpu-platform-api"
 
 
+def native_api_spec(value):
+    """Normalize only the approved writable archive mount's omitted false default.
+
+    Native Kubernetes omits VolumeMount.readOnly=false in JSON responses. No
+    other mounts, fields, true/null values or extra options are normalized.
+    """
+    value = copy.deepcopy(value)
+    for container in value.get("template", {}).get("spec", {}).get("containers", []):
+        if container.get("name") != "product":
+            continue
+        for mount in container.get("volumeMounts", []):
+            if (
+                mount == {"name": ARCHIVE_PVC_NAME, "mountPath": ARCHIVE_MOUNT, "readOnly": False}
+                and mount.get("readOnly") is False
+            ):
+                del mount["readOnly"]
+    return value
+
+
 def check(condition, code):
     if not condition:
         raise ValueError(code)
@@ -153,13 +172,17 @@ def prepare(
                 not matches
                 or field == "containers"
                 and container["name"] == "product"
-                and matches == [mount],
+                and (
+                    matches == [mount]
+                    and matches[0].get("readOnly") is False
+                    or matches == [{"name": ARCHIVE_PVC_NAME, "mountPath": ARCHIVE_MOUNT}]
+                ),
                 "ArchiveMountCollision",
             )
     if not existing:
         desired_pod.setdefault("volumes", []).append(volume)
     product = next(c for c in desired_pod["containers"] if c["name"] == "product")
-    if mount not in product.get("volumeMounts", []):
+    if not any(m.get("name") == ARCHIVE_PVC_NAME for m in product.get("volumeMounts", [])):
         product.setdefault("volumeMounts", []).append(mount)
     annotations = desired_spec["template"].setdefault("metadata", {}).setdefault("annotations", {})
     annotations.update(
@@ -193,7 +216,9 @@ def prepare(
         "original_api_spec_sha256": digest(current_spec),
         "desired_api_spec_sha256": digest(desired_spec),
         "secret_state": "desired" if config.get("observation_archive") == archive else "original",
-        "api_state": "desired" if current_spec == desired_spec else "original",
+        "api_state": "desired"
+        if native_api_spec(current_spec) == native_api_spec(desired_spec)
+        else "original",
         "non_config_secret_values_preserved": True,
         "images_rbac_database_unchanged": True,
         "storage_ownership_verified": False,

@@ -1,4 +1,30 @@
-# v0.261 현재 상태 — 실제 자격 회전과 최신 제품 배포
+# v0.262 현재 상태 — 영속 archive 실제 설치와 공식 재개
+
+2026-10-02 KST, 기준 `392d76f`, 개발·검증 증분 v0.262·제품 image v0.259/schema062다.
+[영속 archive 설치와 운영자](release-pilot-archive-operator-v0262.md) 및
+[증거](../evidence/release-pilot-archive-operator-v0262-2026-10-02.json)를 우선한다. 사용자 명시 승인 뒤 현재 대상/
+subject·17권한·DB PVC/Ready·Longhorn class를 확인하고 전용1GiB PVC를 한 번 생성해 known UID·Bound/PV/claimRef를
+확인했다. 공식 운영자의 고정 private plan/내구 intent로 Secret config와 API-only mount를 CAS 설치했다.
+DB/PVC·worker3개 전체 spec/Pod UID·release/image·OIDC·RBAC·host/GPU·보호 source/key/outbox는 보존했다.
+
+최초 설치는 두 CAS 적용 뒤 native writable mount의 readOnly=false 생략 때문에 실패했다. current body를 독립 대조하고
+그 생략만 보정해 같은 plan 재개·추가 patch0·4개 Ready/restart0·현재 Pod/RS template을 수용했다. root UID10001/
+mode02700(fsGroup setgid·group/other 접근0), marker0600·같은 store ID·object0이다. 실제 native DB TLS/password의
+READ ONLY에서 schema62·예약/hold Released4/Unknown1·usage/ledger0을 확인했다. 같은 source HTTPS protocol은 활성,
+session head16/hash·Gap·Hot16·ArchiveVerified0이며 현재성·allocation/fence·회계/실행 권한false를 유지한다.
+
+운영 script2/test2·신규46, 최종8파일178/178·157.57초·exit0·실패/오류/건너뜀0·경고2다. 전체5,752는1.64초 수집만이다.
+합성 Kubernetes·child exit/재개·새 `/tmp` DB와 실제 설치를 구분하고 선행 수집 오류/실패·중복 cohort를 합산하지 않는다.
+SQL/lock63·동결45·원본11hash·보존35DB를 유지한다. 임시 API tunnel은 종료했고 archive PVC/marker는 보존한다.
+
+다음은 **현재 operator 인증 확보→raw16 intent/verify·source readback/witness→같은 PVC/API 재시작 검증**이다.
+기존 OIDC1시간 token 갱신을 위한 공식 공개 JWKS 회전의 추가 승인 응답은 대기이며 이번 OIDC 변경/원문 archive 쓰기0이다.
+이어 node-side ACK/전체 user currentness·O3 독립 증거/비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC 전수 회귀다.
+외부 trust/custody·bootstrap/복원 입력 수용과 첫 배포판은 미완료다. 완료한 회전/image rollout/PVC 설치를 반복하지 않는다.
+
+아래 v0.261과 과거의 다음 작업은 당시 이력이다.
+
+## v0.261 실제 자격 회전과 최신 제품 배포
 
 2026-10-02 KST, 기준 `1c3bd70`, 개발·검증 증분 v0.261·실제 제품 image v0.259/schema062다.
 [pilot 자격 회전과 제품 배포](release-pilot-credential-rollout-v0261.md) 및

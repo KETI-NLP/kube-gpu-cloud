@@ -3,6 +3,35 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.262 [영속 archive 설치와 운영자](../../design/release-pilot-archive-operator-v0262.md)는 고정 private snapshot/plan과
+기존 준비/CAS·FD/flock/intent를 재사용한다. 신규46·최종8파일 수집/실행/통과178/178/178·157.57초·exit0·실패/
+오류/건너뜀0·경고2, 전체5,752는1.64초 수집만이다. archive/outbox DB 시험은 새 `/tmp` PostgreSQL만 사용한다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_release_pilot_archive_operator.py tests/test_prepare_release_pilot_archive.py \
+  tests/test_observation_archive_store.py tests/test_pilot_archive_config.py \
+  tests/test_release_pilot_kubernetes_bundle.py tests/test_observation_archive.py \
+  tests/test_observation_archive_outbox.py tests/test_observation_outbox_concurrency.py
+PYTHONPATH=. .venv/bin/python -m mypy --explicit-package-bases \
+  scripts/run_release_pilot_archive_operator.py scripts/prepare_release_pilot_archive.py
+```
+
+실제 storage/API 변경에는 전용1GiB·API-only 승인과 current subject/권한·target/class·기존 DB PVC/Ready를 확인한다.
+기존 renderer의 exact 요청·내구 intent·server dry-run 뒤 PVC는 한 번 생성하고 응답 known UID·Bound/PV/claimRef를
+대조한다. 생성 결과 Unknown은 임의 재생성/입양으로 해소하지 않는다. 공식 운영자는 이미 검토된 Bound PVC의 install만
+수행하고 storage를 생성·삭제하지 않는다. prepare 입력과 inspect→dry-run→install→verify-runtime은 연결 설계를 따른다.
+같은 plan 변경과 verify를 동시에 시작하지 않으며 실제 process handle 종료 뒤 다음 단계를 실행한다.
+
+native JSON의 exact writable archive mount readOnly=false 생략만 정규화하며 true/null/0/문자열/subPath는 거절한다.
+실제 Pod/RS template의 current mount를 확인하고 image/Ready만으로 archive를 수용하지 않는다. filesystem root는
+UID10001·접근0700에 setgid가 상속된 실제02700이고 marker0600이다. chmod로 바꾸지 않는다. source HTTPS의 protocol
+enabled·head16/Gap·Hot16은 ArchiveVerified/witness나 현재성·물리 반환 권한이 아니다. next는 current operator 인증·
+원문 intent/verify/witness·같은 PVC 재시작 검증이다. 공개 JWKS 회전의 추가 승인 응답은 대기이며 원문/PVC는 보존한다.
+초기 수집 오류1/실행0·fixture29통과/7실패·Path36통과/1실패·보정 전 native2실패/owner 경쟁1실패와 선행 cohort를
+최종178에 더하지 않는다. Ready→template 재조회 사이 owner UID도 재검사하고 최신 actual runtime에서 통과했다.
+이후 node ACK/전체 user currentness·O3/GPU·같은 설치 P2/P3/RC 전수 회귀다. 아래는 이력이다.
+
 v0.261 [실제 자격 회전과 제품 배포](../../design/release-pilot-credential-rollout-v0261.md)는 native typed PodList
 항목의 TypeMeta 생략만 허용하고 비밀번호 미사용 TLS를 positive 증거에서 거절한다. 신규13·최종4파일
 수집/실행/통과199/199/199·55.51초·실패/오류/건너뜀0·경고2다. 전체5,706은1.31초 수집만이며 전수 실행은 아니다.

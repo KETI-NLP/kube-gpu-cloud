@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.262 [영속 archive 설치와 운영자](../../design/release-pilot-archive-operator-v0262.md):
+사용자 승인 뒤 current 대상/17권한·class·DB PVC·제품 Ready와 전용 Longhorn1GiB 생성/known UID·Bound/PV를
+확인했다. 공식 고정 plan/내구 intent의 Secret config·API-only mount CAS는 이미 적용됐으며 native readOnly=false
+생략만 보정해 같은 plan 재개·추가 patch0·4개 Ready/restart0·현재 Pod/RS template을 수용했다.
+root UID10001/mode02700·marker0600·object0, native DB TLS/password READ ONLY의 Unknown1·usage/ledger0이다.
+source HTTPS protocol 활성·head16/Gap·Hot16·ArchiveVerified0이며 신규46·관련178/178·전체5,752 수집만이다.
+**다음은 current operator 인증→같은 raw16 intent/verify·source bundle/witness→같은 PVC/API 재시작**이다.
+공식 공개 JWKS 회전의 추가 승인 응답은 대기이며 이번 OIDC 변경/원문 archive 쓰기0이다. DB/PVC·worker3개·
+image v0.259·RBAC/host/GPU·source/key/보호 outbox와 과거 Unknown을 보존한다. 이어 node ACK/전체 user currentness·
+O3 실제 독립 증거/비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC 전수 회귀다. 아래는 이력이다.
+
 2026-10-02 v0.261 [실제 자격 회전과 제품 배포](../../design/release-pilot-credential-rollout-v0261.md):
 사용자 승인 뒤 기존4개 정지/Pod0·DB5역할 원자 회전/세션0·Secret CAS·새 API CA/cursor·알려진 pilot CA 전환/
 복귀와 실제 TLS/SCRAM5역할·옛28P01·금지42501을 수용했다. native PodList 타입 생략과 password 미사용 TLS의
