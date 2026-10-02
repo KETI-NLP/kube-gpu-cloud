@@ -1,4 +1,26 @@
-# v0.271 현재 상태 — Credit 월 구분 시험 보정
+# v0.272 현재 상태 — 전체 로컬 회귀 결과와 소스 대조
+
+2026-10-03 KST, 기준 `a393604`. [전체 회귀 기록](../evidence/local-full-regression-v0272-2026-10-03.json)을 우선한다.
+초기 `f7cd4a4`의294파일·6,085건을8개 비중복 묶음에서 끝까지 실행했다. 6,084통과·1실패·오류/건너뜀0이며
+실패는 [v0.271에서 보정한 Credit 월 fixture](credit-management-contract.md)다. 모든 native handle은 terminal이고
+가장 긴 wrapper 실행은1,720.04초다. 알려진8개 새 `/tmp` DB/runner는 남지 않았다. 전체를 재시작하지 않았다.
+
+최종 수용 집합은 **변경 없는6,040건 + 수정 후 관련46건 = 6,086건**이다. 초기 관련3파일45건을 모두 제외하고
+수정 후 결과로 대체했으며, 제품/다른 시험의 같은 bytes와 공용 helper AST를 확인했다. import 때 매번 생성되는
+UUID8·공개 인증서4의 ID는 해당5개 unchanged 시험만 필드/예상 결과와 SAN/기간/CA/알고리즘을 보존해 대조했다.
+전체 현재 수집 ID와 중복/누락/예상 밖 사례0으로 일치하며 각 수용 사례는 통과했다. **단일 최신 전체 실행이나
+고정 RC 통과가 아니다.** 초기1실패·독립 재현·관련46건을 중복 합산하지 않는다. 자세한 원본 hash와 각 종료 결과는
+검증 기록을 따른다. 이번 제품/시험 source 변경·새 pytest 실행은0이고 문서/결과 검증 증분이다.
+
+SQL/lock63·원본11·동결45·package v0.263·actual image v0.259/schema062를 유지한다. 이번 cluster/host/
+source 자격 전달·managed DB·실제 GPU·제품 회계 접촉/변경0이며 실제 allocation/fence/정산 수용은 아니다.
+**다음 필수 작업은 P1-O2 actual node ACK/witness·동일 원본 재시작·known UID 정리**다. 이미 승인된 동일 범위는
+반복 승인하지 않되 새 host 쓰기/source 자격 목적지의 변경분을 대조한다. node 쓰기/source Secret 전달의 구체 범위
+응답은 미수신이며 이 로컬 수용을 해당 승인으로 대신하지 않는다. 이어 LWS 전체 현재성·O3 독립 증거/
+비영 정산·지원 GPU·같은 설치 P2/P3와 source 고정 뒤 clean 전체 RC 실행을 수용해야 한다. 첫 배포판은 미완료다.
+아래 실행 중 표시는 당시 이력이다.
+
+## v0.271 Credit 월 구분 시험 보정
 
 2026-10-03 KST, 기준 `f7cd4a4`. [기존 Credit 계약](credit-management-contract.md)과
 [검증 기록](../evidence/credit-month-regression-v0271-2026-10-03.json)을 우선한다. 누적 변경의 전체 로컬 회귀를

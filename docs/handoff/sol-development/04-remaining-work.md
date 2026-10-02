@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.272 [전체 로컬 회귀](../../evidence/local-full-regression-v0272-2026-10-03.json): 초기8개 실행은
+6,084통과/보정한 월 fixture1실패로 끝났고 unchanged6,040+수정 후 관련46의 비중복 수용 집합은 현재6,086건과
+같다. source bytes/helper AST·JUnit ID의 중복/누락0을 확인했으며 단일 최신 전체/고정 RC로 승격하지 않는다.
+**다음은 필수 actual O2 ACK/재시작/UID 정리**다. 승인된 동일 범위는 재승인하지 않으며 새 host 쓰기/자격 목적지
+변경분을 대조한다. node 쓰기/source Secret 전달의 구체 범위 응답은 미수신이다. LWS 전체 현재성·O3 독립 증거/
+비영 정산·GPU·동일 설치 P2/P3·clean RC는 남는다. 아래는 이력이다.
+
 2026-10-03 v0.271 [Credit 월 구분 검증](../../evidence/credit-month-regression-v0271-2026-10-03.json): 누적 변경의
 전체 로컬 회귀에서 고정9월 사용량/current wallet의 fixture 충돌을 독립 재현하고 현재/이전 월 두 사례로 보정했다.
 제품 집계/권한·SQL/회계는 변경하지 않았다. 최종 관련46/46·수정 후 전체6,086 수집만이며 초기6,085건의8개

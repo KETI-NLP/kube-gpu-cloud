@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.271:** [Credit 월 구분 시험 보정](../../design/credit-management-contract.md)과
+**최신 v0.272:** [전체 로컬 회귀 결과](../../evidence/local-full-regression-v0272-2026-10-03.json)를 우선한다.
+초기294파일6,085건의8개 실행은6,084통과/월 fixture1실패로 terminal이다. unchanged6,040건과 수정 후 관련46건의
+비중복 수용 집합은 현재6,086건과 일치한다. 같은 source bytes/helper AST·JUnit ID를 대조했으며 단일 최신 전체
+실행이나 고정 RC 통과로 표시하지 않는다. 새 제품/시험 변경·pytest 실행0이다. 알려진 새 `/tmp` DB/runner0·
+SQL/lock63·원본11·동결45를 유지한다. 다음은 actual O2 ACK/동일 원본 재시작/UID 정리·LWS 전체 현재성·O3/GPU·
+같은 설치 P2/P3와 고정 RC다. package v0.263·actual image v0.259/schema062·첫 배포판 미완료이며 아래는 이력이다.
+
+**v0.271 이력:** [Credit 월 구분 시험 보정](../../design/credit-management-contract.md)과
 [검증 기록](../../evidence/credit-month-regression-v0271-2026-10-03.json)을 우선한다. 전체 회귀에서 고정9월 fixture를
 현재 월 잔액과 비교하던 실패를 재현하고 내구 지급 시각의 현재/이전 월 두 사례로 수정했다. 관련3파일46/46·
 261.42초·exit0이며 제품 source/API/SQL은 그대로다. 수정 후 전체6,086은 수집만이고 앞선6,085건의8개 전체

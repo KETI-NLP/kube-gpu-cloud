@@ -1,5 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.272 [전체 로컬 회귀 기록](../../evidence/local-full-regression-v0272-2026-10-03.json)은8개 native 실행의 종료를
+확인했다. 알려진8개 새 `/tmp` PostgreSQL과 runner는 남지 않았고 원본 log/JUnit/목록·초기 tracked hash는
+`/tmp/gp-full-v0271.99hUjH`에 보존했다. 초기6,084통과/월 fixture1실패와 수정 후46통과를 구분한다. unchanged
+6,040+관련46의 수용 집합은 현재6,086건과 일치하지만 단일 최신 전체/고정 RC·actual cluster 수용이 아니다.
+제품 source·SQL/lock63·원본11·동결45·보존35DB를 유지한다. 이번 node/source 자격·managed DB·실제 GPU/제품
+회계 접촉/변경0이다. 다음은 승인 범위를 대조한 actual node ACK/재시작/UID 정리·O3/GPU·동일 설치 P2/P3다.
+아래 실행 중·재승인 대기·과거 환경 표시는 당시 이력이며 최신 상태와 구체 변경분을 우선한다.
+
 v0.271 [Credit 월 구분 검증](../../evidence/credit-month-regression-v0271-2026-10-03.json)은 개발 호스트의 새 `/tmp`
 PostgreSQL만 사용했다. 원래35DB·managed DB·클러스터·node 원본·source 자격·실제 GPU/제품 원장에 접촉/변경하지 않았다.
 SQL/lock63·원본11·동결45와 제품 source를 유지했고 현재/이전 월 fixture 보정의 최종 관련46/46을 수용했다.
