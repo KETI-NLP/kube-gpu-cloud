@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.253 [TLS와 역할 검사](release-pilot-credential-checks-v0253.md)는 R4/R5의 실제 복구 후 검사 경로다.
+기존 operator·private plan·schema/loopback TLS와 native libpq를 재사용한다. 통신 실패를 인증 거절로 세지 않고28P01/
+42501·고정 leaf/CA·current 입력/대상을 대조한다. 새 인증/회계 권위를 만들지 않으며 local TLS/DB 관련268/268·전체
+5,618 수집만이다. actual 변경/회전0·승인 대기이고 전체 client trust/custody와 실제 수용은 남는다. 지원 범위·첫 배포판
+종료 조건을 늘리지 않는다.
+
 2026-10-02 v0.252 [공식 자격 복구 운영자](release-pilot-credential-operator-v0252.md)는 R4의 수작업 native DB/
 Secret/runtime 함수를 명시 단계와 재개 CLI로 연결했다. 기존 plan·CAS·runtime 검사·private intent를 재사용하고
 새 회계 권위를 만들지 않는다. current 권한/FD·대상/spec·Pod0와 부분 완료/응답 유실·옛 Pod/RS 거절을 로컬 검증했다.

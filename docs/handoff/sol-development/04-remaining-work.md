@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.253 [TLS와 역할 검사](../../design/release-pilot-credential-checks-v0253.md): 기존 운영자의 읽기 전용
+verify-credentials에 고정 Host/SNI·새 CA/exact leaf·health·옛 CA 거절, native TLS의5역할 새 로그인·42501·옛 password
+28P01을 연결했다. 현재 권한/대상·입력/trust·native desired를 대조하고, 통신 실패를 인증 거절로 세지 않는다. trace는
+128KiB 봉인 memory FD 전용이다. local TLS terminator/합성 API·Kubernetes 관련268/268·신규28·전체5,618 수집만이다.
+actual 자격/API CA·trust 및 storage/API 승인은 대기이며 이번 실제 접촉/회전/배포/Unknown 해제0이다.
+**다음 필수 티켓은 승인된 current 대상/route의 공식 실제 복구와 TLS/역할 검사·전체 client trust/custody 수용**,
+이어 v0.248 rollout/readiness/멱등성 및 별도 승인 후 archive PVC/witness·same-store 재시작이다. node-side ACK/
+전체 사용자 관측·O3 비영 정산·지원 GPU·P2/P3는 남는다. 아래 기록은 당시 이력이다.
+
 2026-10-02 v0.252 [공식 자격 복구 운영자](../../design/release-pilot-credential-operator-v0252.md): 기존 plan/native
 DB·Secret CAS·runtime을 inspect/quiesce/database/secret/trust/resume/verify CLI로 연결했다. 현재 권한/FD/UID/boot·
 전체4개 spec·Pod0·내구 intent를 확인하며 image/release/archive/회계를 보존한다. 합성 Kubernetes+새 `/tmp` DB에서

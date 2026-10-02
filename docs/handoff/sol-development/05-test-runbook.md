@@ -3,6 +3,26 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.253 [TLS와 역할 검사](../../design/release-pilot-credential-checks-v0253.md)는 기존 운영자의 verify-credentials를
+사용한다. private verification JSON/SHA·original Secret data SHA·새 client CA·DB CA/같은 administrator route를 고정한다.
+native libpq의 backend ErrorResponse28P01만 옛 비밀번호 거절로 세고 network/CA/다른 SQLSTATE는 Unknown이다.
+trace는 봉인된128KiB memory FD에서만 읽고 원문을 출력/파일 저장하지 않는다. 새 TLS/leaf/health와 역할별 READ ONLY
+42501을 대조하며 재실행에서도 회계 변경0이다. 실제 client trust/custody와 전체 사고 복구 수용은 별도다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q --tb=short \
+  tests/test_release_pilot_credential_checks.py tests/test_release_pilot_credential_operator.py \
+  tests/test_prepare_release_pilot_credentials.py tests/test_update_release_pilot_secret.py \
+  tests/test_update_release_pilot_runtime.py tests/test_release_pilot_database_journey.py \
+  tests/test_release_pilot_kubernetes_bundle.py tests/test_rotate_release_pilot_oidc.py \
+  tests/test_prepare_release_pilot_archive.py tests/test_pilot_archive_config.py tests/test_pilot_deployment.py
+```
+
+최종11파일268/268·96.96초·경고2, 신규28·전체5,618 수집만이다. initial18통과/3실패의 memfd/SSL 오류 분류와
+20통과/1실패의 ssl_attribute wrapper 부재를 보정했다. 중복21통과는 합산하지 않는다. 이 빌드에서는 libc memfd/
+Linux UAPI를 쓰고 실제 libpq.ssl_in_use와 명시 최소 TLS1.2를 확인한다. TLS terminator/새 DB는 local fixture이고
+API/Kubernetes는 합성이며 actual contact/rotation0이다. 보존35DB는 시작하지 않는다. 아래 기록은 당시 이력이다.
+
 v0.252 [공식 자격 복구 운영자](../../design/release-pilot-credential-operator-v0252.md)의 prepare는 private target/
 Deployment export와 기존 credential plan SHA를 고정한다. execute는 current 권한/대상·FD/spec와 native DB를 대조한다.
 quiesce/database/secret/resume는 `--apply`가 필요하다. 같은 plan/intent로 재개하며 원문·Unknown·회계를 바꾸지 않는다.

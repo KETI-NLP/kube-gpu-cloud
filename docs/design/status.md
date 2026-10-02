@@ -1,4 +1,27 @@
-# v0.252 현재 상태 — pilot 자격 복구 운영자의 단계 실행과 재개
+# v0.253 현재 상태 — pilot 복구의 TLS와 역할 접속 검증
+
+2026-10-02 KST, 기준 `a1b6ad4`, 제품 package/node image v0.248/schema062다.
+[TLS와 역할 검사](release-pilot-credential-checks-v0253.md)와
+[증거](../evidence/release-pilot-credential-checks-v0253-2026-10-02.json)를 우선한다. 기존 복구 운영자에 읽기 전용
+verify-credentials를 연결했다. current 권한/대상·입력 SHA/trust·DB desired·새 Pod/RS를 재검사하고, loopback에서도
+고정 Host/SNI·새 CA/정확한 leaf/health와 DB5역할의 native TLS 로그인·금지 catalog42501·옛 비밀번호28P01을 대조한다.
+통신/CA 실패를 인증 거절로 세지 않으며 인증 trace는 봉인된128KiB 메모리 FD에서만 판별한다. 기존 회계·권한 변경0이다.
+
+신규28건, 최종11파일268/268(96.96초·exit0·실패/오류/건너뜀0·경고2), 전체5,618 수집만(1.32초)이다.
+관리자·역할도 실제 local verify-full/TLS terminator를 사용하고 Unix-socket connector 치환은 없다. backend native SSL/
+managed DB 수용은 아니며 API health/Kubernetes는 합성이다. 재실행·입력 drift·옛 로그인 성공/통신 실패·금지 grant를
+검증하고 기존 table/sequence를 보존했다. 초기 Python memfd/ssl_attribute wrapper 부재와 TLS 오류 분류 실패를 보정했다.
+21건 중복 통과를 합산하지 않는다. SQL/lock63·동결45·원본11hash·보존35DB·보호 원문을 유지한다.
+
+이번 actual cluster/DB 접촉·자격/Secret/CA/trust/제품 변경·Unknown 해제0이다. 실제 자격/API CA·trust와 별도 storage/
+API 승인 응답은 계속 대기다. 전체 client trust/custody는 미수용이며 inspector 성공도 recovery accepted=false다.
+다음은 **승인된 current 대상/route에서 공식 복구 적용→이 검사의 실제 TLS/역할 수용·전체 client trust/custody→제품
+복귀**, 이어 v0.248 same-schema rollout/readiness/멱등성이다. 별도 승인 후 archive PVC/witness·same-store 재시작,
+node-side ACK/전체 사용자 source/currentness·O3 독립 authority/비영 정산·지원 GPU·P2/P3가 남는다. 첫 배포판은 미완료다.
+
+아래 v0.252와 과거의 다음 작업은 당시 이력이다.
+
+## v0.252 pilot 자격 복구 운영자의 단계 실행과 재개
 
 2026-10-02 KST, 기준 `17d77a8`, 제품 package/node image v0.248/schema062다.
 [공식 자격 복구 운영자](release-pilot-credential-operator-v0252.md)와

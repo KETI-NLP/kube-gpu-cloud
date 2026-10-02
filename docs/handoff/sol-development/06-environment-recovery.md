@@ -1,5 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.253의 [TLS와 역할 검사](../../design/release-pilot-credential-checks-v0253.md)를 우선한다. verify-credentials는
+실제 복구 뒤 승인된 loopback route에서 CA/Host/SNI/exact leaf·health·5역할 TLS/새 로그인·42501·옛28P01을 읽기 검사한다.
+current 대상과 native desired·private 입력/trust를 계속 대조하며 trace를 disk/stdout에 남기지 않는다. 새 client CA 파일과
+검사 성공만으로 전체 client handoff/custody나 사고 복구 완료를 선언하지 않는다. 실제 회전/CA·trust 및 storage/API 승인
+응답은 대기이고 이번 actual 접촉/변경0이다. 다음은 공식 actual 복구·검사와 trust/custody 수용이다. 아래 값은 이력이다.
+
 v0.252의 [공식 자격 복구 운영자](../../design/release-pilot-credential-operator-v0252.md)를 우선한다.
 고정 plan·현재 권한/대상·Pod0·native 회전/세션 부재·Secret CAS·trust 파일·제품 복귀를 단계 CLI로 연결했다.
 부분 DB/Secret/4개 Deployment는 같은 plan/intent와 current 상태로 재개하며 옛 자격 rollback·키 재생성·Unknown

@@ -64,7 +64,16 @@ TARGET_KEYS = {
     "context",
     "runtime_image_id",
 }
-STEPS = {"inspect", "quiesce", "database", "secret", "trust", "resume", "verify"}
+STEPS = {
+    "inspect",
+    "quiesce",
+    "database",
+    "secret",
+    "trust",
+    "resume",
+    "verify",
+    "verify-credentials",
+}
 
 
 def _name(value):
@@ -553,7 +562,7 @@ def execute_step(api, directory, value, rotation_plan, step, *, apply=False, con
     Kubernetes and native DB state, not historical receipts, determine each
     transition. TLS trust and role-login acceptance remain separate actual gates.
     """
-    check(step in STEPS, "CredentialOperatorStepInvalid")
+    check(step in STEPS - {"verify-credentials"}, "CredentialOperatorStepInvalid")
     check(
         step not in {"quiesce", "database", "secret", "resume"} or apply,
         "CredentialOperatorApplyRequired",
@@ -792,6 +801,17 @@ def run(args, *, runner=subprocess.run, connector=psycopg.connect):
             rotation,
             args.operation_plan_sha256,
         )
+        checks = None
+        if args.step == "verify-credentials":
+            from scripts import release_pilot_credential_checks
+
+            check(
+                args.verification_file and args.verification_sha256,
+                "CredentialOperatorVerificationInputRequired",
+            )
+            checks = release_pilot_credential_checks.load_inputs(
+                args.verification_file, args.verification_sha256, value, rotation
+            )
         with KubectlGuard(args.kubeconfig, value, runner=runner) as api:
             connection = None
             try:
@@ -800,10 +820,50 @@ def run(args, *, runner=subprocess.run, connector=psycopg.connect):
                 api.current()
                 if args.step in {"database", "secret"}:
                     _paused(api)
-                if args.step in {"database", "secret", "resume", "verify"}:
+                if args.step in {"database", "secret", "resume", "verify", "verify-credentials"}:
                     check(args.admin_dsn_file, "CredentialOperatorAdministratorConnectionRequired")
                     kwargs = administrator_dsn(args.admin_dsn_file, rotation)
+                    if checks is not None:
+                        check(
+                            kwargs.get("hostaddr") == checks[0]["database"]["hostaddr"]
+                            and int(kwargs.get("port", "5432")) == checks[0]["database"]["port"],
+                            "CredentialOperatorVerificationDatabaseRouteChanged",
+                        )
                     connection = connector(**kwargs, autocommit=True, connect_timeout=5)
+                if args.step == "verify-credentials":
+                    assert checks is not None
+
+                    def current_credentials():
+                        check(
+                            release_pilot_credential_checks.load_inputs(
+                                args.verification_file, args.verification_sha256, value, rotation
+                            )
+                            == checks,
+                            "CredentialOperatorVerificationInputChanged",
+                        )
+                        api.current()
+                        check(
+                            all(state == "resumed" for _, state in api.deployments().values()),
+                            "CredentialOperatorRuntimeResumeIncomplete",
+                        )
+                        check(
+                            api.secret(rotation)[1]["state"] == "desired",
+                            "CredentialOperatorSecretNotRotated",
+                        )
+                        _require_desired_database(connection, rotation, absent=False)
+
+                    def current_runtime():
+                        return execute_step(
+                            api, directory, value, rotation, "verify", connection=connection
+                        )
+
+                    return release_pilot_credential_checks.verify_paths(
+                        checks[0],
+                        checks[1],
+                        rotation,
+                        current=current_credentials,
+                        runtime_verify=current_runtime,
+                    )
                 return execute_step(
                     api,
                     directory,
@@ -835,6 +895,8 @@ def main():
             p.add_argument("--kubeconfig", required=True)
             p.add_argument("--step", choices=sorted(STEPS), required=True)
             p.add_argument("--admin-dsn-file")
+            p.add_argument("--verification-file")
+            p.add_argument("--verification-sha256")
             p.add_argument("--apply", action="store_true")
     try:
         result = run(parser.parse_args())
