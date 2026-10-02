@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.256 [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md): 승인된 current
+대상/권한/boot·helper/disk 재검사→dry-run4/4→TLS download1/내구 ACK→import exit0/restart0→독립 ref/content→
+GPU0/hostPath0 CPU smoke→임시5 UID 정리/receipt·listener0을 수용했다. 실제 node image는 v0.254다.
+관련135/135·신규0·전체5,647 수집만이며 제품 rollout·DB·제품 Secret/trust/PVC·GPU/authority/정산 변경0이다.
+**다음 필수 티켓은 승인된 actual 자격/API trust 복구·전체 client custody·제품 복귀 수용**이다. 복구 후 이번 image의
+exact manifest/CAS rollout으로 잇고 반입을 반복하지 않는다. 별도 archive/PVC 승인·same-store 재시작·actual node ACK/
+전체 user currentness·O3·지원 GPU·P2/P3/고정 RC 전체 회귀는 남는다. 승인 응답은 대기이며 아래는 이력이다.
+
 2026-10-02 v0.255 [offline 후보 image](../../design/release-runtime-relay-image-v0255.md): v0.254 관측 보정을 포함한
 새 image/source/wheel/설치512·manifest·CLI25·dependency31·NRI import2와 local image의 native20relay ACK1/witness1을
 검증했다. rollout에는 v0.254만 추가 허용하며 Secret/archive·schema062·current CAS와 권한 경계를 유지한다.

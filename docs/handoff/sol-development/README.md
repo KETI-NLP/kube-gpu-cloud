@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.255:** [offline 후보 image](../../design/release-runtime-relay-image-v0255.md)를 우선한다.
+**최신 v0.256:** [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md)을 우선한다.
+current 권한/대상/boot·helper/disk 검사와 dry-run4/4 뒤 v0.254의 TLS download1/내구 ACK·독립 node ref/content·
+비특권 GPU0/hostPath0 smoke를 수용하고 임시5 UID 정리·listener0을 확인했다. 관련135/135·전체5,647 수집만이다.
+제품 rollout/DB/제품 Secret·trust/PVC/실제 node 관측 ACK·GPU/정산0이다. 다음은 승인된 actual 자격/API trust와
+전체 client custody·제품 복귀 수용, 이번 image rollout·별도 archive 승인·P1/P2/P3다. 반입은 반복하지 않는다.
+아래 기록은 당시 이력이다.
+
+**v0.255 이력:** [offline 후보 image](../../design/release-runtime-relay-image-v0255.md)를 참조한다.
 v0.254 ACK/witness 소스를 포함한 wheel7/설치512·CLI25·dependency31·NRI import2와 image 내부 native20relay를 local
 수용했다. 관련169/169·신규9·전체5,647 수집만이며 새 image/tar는 개발 host에만 있다. 실제 제품 v0.244/node v0.248은
 이력이다. actual 자격/trust 및 storage/API 승인은 대기다. 다음은 실제 복구 수용과 승인된 새 image 반입·배포/영속

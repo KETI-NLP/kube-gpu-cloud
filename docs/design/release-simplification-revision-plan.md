@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.256 [관측 보정 image 실제 반입](release-pilot-relay-image-v0256.md)은 R1/R4/R5의 승인된
+배포 준비를 실제 수용했다. current 권한/대상/boot·helper/disk 재검사 뒤 TLS ACK·독립 ref/content·CPU0 smoke와
+임시5 UID 정리/receipt·listener0을 확인했다. 관련135/135·전체5,647 수집만이며 제품 rollout/자격·trust/PVC·GPU/정산0이다.
+actual 복구 승인은 계속 대기이고 다음은 전체 client custody와 공식 제품 복귀 수용, 이번 image rollout·별도 archive/
+P1/P2/P3다. 완료한 반입이나 과거 다음 작업을 반복하지 않는다. 실제 GPU·O3 및 첫 배포판 종료 조건은 유지한다.
+
 2026-10-02 v0.255 [offline 후보 image](release-runtime-relay-image-v0255.md)는 R1/R4/R5의 실제 배포 전 artifact를
 기존 recipe/cache/base/검사기로 준비했다. ACK/witness 보정의 source/wheel/설치512와 image 내부 native20relay를 local
 수용했고 rollout의 명시 v0.254 허용에 기존 보존/CAS/권한·실패/재개 시험을 적용했다. 관련169/169·전체5,647 수집만이며

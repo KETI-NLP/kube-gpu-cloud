@@ -1,4 +1,24 @@
-# v0.255 현재 상태 — 관측 relay 보정의 offline 후보 image 검증
+# v0.256 현재 상태 — 관측 보정 image의 실제 노드 반입
+
+2026-10-02 KST, 기준 `4a929ec`, 반입한 image v0.254/schema062다.
+[실제 노드 반입](release-pilot-relay-image-v0256.md)과
+[증거](../evidence/release-pilot-relay-image-v0256-2026-10-02.json)를 우선한다. current subject·UID/boot·건강·권한·
+기존 helper·disk 재검사 후 승인된 TLS download1/내구 ACK, import exit0/restart0, 독립 node ref/content와
+비특권 GPU0/hostPath0 CPU smoke를 수용했다. 임시4+1객체 known UID 정리/receipt·18766 listener0을 확인했다.
+node image와 보호 원문/key/outbox를 보존하고 불필요한 임시 credential 사본3개만 삭제했다. 제품 rollout·DB·
+제품 Secret/API trust/PVC 변경·GPU 실행·실제 node 관측 ACK·authority/정산·Unknown 해제0이다.
+
+제품/시험 소스 변경0·신규0, 최종7파일 관련135/135(36.99초·exit0·실패/오류/건너뜀0·경고2), 전체5,647 수집만
+(1.35초)이다. 초기 socket EPERM124통과/11실패와 ACK/Pod 종료 전의 조기 검사 거절·receipt 경로 거절은 분리한다.
+실제 반입/CPU smoke를 pytest 합계에 더하지 않는다. SQL/lock63·동결45·원본11 hash·보존35DB를 유지한다.
+제품 v0.244는 과거 조회 이력이며 이번 제품 건강 확인이 아니다. 다음은 **승인된 actual 자격/API CA·전체 client
+trust/custody 복구·옛 자격 거절/TLS·DB5역할·제품 복귀 수용**이다. 이어 이번 image의 exact manifest/CAS rollout,
+별도 승인된 영속 archive/PVC·same-store 재시작·실제 node ACK/전체 사용자 currentness·O3 비영 정산·지원 GPU·
+같은 설치 P2·P3/RC가 남는다. 승인 응답은 계속 대기이며 완료한 image 반입을 반복하지 않는다. 첫 배포판은 미완료다.
+
+아래 v0.255와 과거의 다음 작업은 당시 이력이다.
+
+## v0.255 관측 relay 보정의 offline 후보 image 검증
 
 2026-10-02 KST, 기준 `068ec20`, 로컬 후보 image v0.254/schema062다.
 [후보 image 검증](release-runtime-relay-image-v0255.md)과

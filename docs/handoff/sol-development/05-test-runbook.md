@@ -3,6 +3,24 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.256 [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md)은 기존 공식 dry-run/import/
+node verifier/smoke lifecycle을 사용했다. current 대상/권한·known UID/CAS와 내구 journal로 actual 반입·CPU0 smoke/
+정리를 수용했다. receipt는 각 journal directory 안에 쓴다. ACK 전이나 Pod 종료 전 verifier 거절은 재반입 사유가 아니다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_serve_exact_artifact.py tests/test_render_nri_s1_secure_import.py \
+  tests/test_nri_s1_secure_import_dryrun.py tests/test_nri_s1_secure_import_lifecycle.py \
+  tests/test_verify_nri_s1_node_import.py tests/test_render_nri_s1_no_hostpath_smoke.py \
+  tests/test_nri_s1_no_hostpath_smoke_lifecycle.py
+```
+
+최종7파일135/135·36.99초·exit0·실패/오류/건너뜀0·경고2, 신규0이다. 초기 제한 sandbox124통과/11실패의
+loopback socket EPERM은 분리하며 합산하지 않는다. 전체5,647 수집만1.35초다. actual download1/ACK·ref/content·
+GPU0/hostPath0 smoke·임시5 UID 정리/receipt·listener0은 pytest 합계가 아니다. 제품 rollout/DB/제품 자격·trust/PVC/
+실제 node 관측 ACK·GPU/authority/정산은 이번 범위가 아니다. 다음은 승인된 actual 자격/trust 복구와 이번 image
+rollout·별도 archive 승인·P1/P2/P3이며 완료한 반입은 반복하지 않는다. 아래 기록은 당시 이력이다.
+
 v0.255 [offline 후보 image](../../design/release-runtime-relay-image-v0255.md)는 기존 Containerfile과 exact-image
 설치 검사기를 사용한다. 새 image v0.254의 source/wheel/설치512·CLI25·dependency31/pip check·NRI import2와 native
 SQLite20relay ACK1/witness1을 local 수용했다. native probe의 중앙 응답은 합성이며 cluster/DB/GPU/host mount0이다.
