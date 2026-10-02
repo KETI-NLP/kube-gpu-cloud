@@ -38,6 +38,31 @@ def negotiate(remote):
     )
 
 
+def _retain(box, sid, seq, state, witness):
+    """Serialize witness comparison and insertion; never wait on the remote here."""
+    box.c.execute("BEGIN IMMEDIATE")
+    try:
+        check(not box.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
+        previous = box.c.execute(
+            "SELECT state,body FROM archive_witnesses WHERE session=? AND seq=? ORDER BY state DESC LIMIT 1",
+            (sid, seq),
+        ).fetchone()
+        check(not previous or state >= previous[0], "CentralArchiveRollback")
+        if state:
+            check(
+                not previous or decode_retained_json(previous[1]) == witness,
+                "CentralArchiveRollback",
+            )
+            box.c.execute(
+                "INSERT OR IGNORE INTO archive_witnesses VALUES (?,?,?,?)",
+                (sid, seq, state, canonical(witness).decode()),
+            )
+        box.c.commit()
+    except BaseException:
+        box.c.rollback()
+        raise
+
+
 def inspect(box, remote, sid, seq, receipt):
     response = remote.get_archive(sid, seq)
     try:
@@ -53,13 +78,8 @@ def inspect(box, remote, sid, seq, receipt):
             "ArchiveReceiptMismatch",
         )
         state = {"Hot": 0, "ArchiveIntent": 0, "ArchiveVerified": 1, "RawPurged": 2}[d["state"]]
-        previous = box.c.execute(
-            "SELECT state,body FROM archive_witnesses WHERE session=? AND seq=? ORDER BY state DESC LIMIT 1",
-            (sid, seq),
-        ).fetchone()
-        if previous and state < previous[0]:
-            raise ValueError("CentralArchiveRollback")
         if not state:
+            _retain(box, sid, seq, state, None)
             return
         uuid(d["archive_id"])
         uuid(d["store_id"])
@@ -88,14 +108,10 @@ def inspect(box, remote, sid, seq, receipt):
             "ArchiveBundleDigest",
         )
         witness = {k: d[k] for k in ("archive_id", "store_id", "object_hash", "object_bytes")}
-        if previous:
-            check(decode_retained_json(previous[1]) == witness, "CentralArchiveRollback")
-        with box.c:
-            box.c.execute(
-                "INSERT OR IGNORE INTO archive_witnesses VALUES (?,?,?,?)",
-                (sid, seq, state, canonical(witness).decode()),
-            )
+        _retain(box, sid, seq, state, witness)
     except (ValueError, KeyError, TypeError, ProtocolError) as error:
+        if str(error) == "OutboxQuarantined":
+            raise
         box.quarantine(
             "CentralArchiveRollback"
             if str(error) == "CentralArchiveRollback"

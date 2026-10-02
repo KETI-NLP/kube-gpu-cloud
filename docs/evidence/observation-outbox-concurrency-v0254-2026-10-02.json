@@ -1,0 +1,151 @@
+{
+  "contract": "gpu-platform-observation-outbox-concurrency-evidence/v1",
+  "date_kst": "2026-10-02",
+  "baseline_commit": "f0421b2ebab2f11b36778c2596fa0bc697566693",
+  "development_milestone": "v0.254",
+  "database_schema": 62,
+  "last_node_image_milestone": "v0.248",
+  "current_changes_in_last_node_image": false,
+  "last_actual_product_image_milestone_not_rechecked": "v0.244",
+  "private_test_artifacts_directory": "/tmp/gp254.hZX2Nk",
+  "stable_changed_source_canonical_sha256": "40ef1dbd4696316408de35aeabedee4dcbe0ecd7eaf3c1ca7f0b4789b9cd0ec0",
+  "stable_changed_source_hashes": {
+    "packages/agent/src/gpu_platform_agent/observation_outbox.py": "7ce78485fb2b6788579df32aaf961c4b87ce712c71f15e908d13513a5e0c59e4",
+    "packages/agent/src/gpu_platform_agent/observation_archive.py": "87709910100579decfc9eedc6c77d174d9a395dbd6f129393855d5a8b938eae7",
+    "tests/test_observation_outbox_concurrency.py": "11e0075c009bc5503080f52b5c76d877e55d836be08595dd54e3b20eac9ab1cf"
+  },
+  "implemented_scope": {
+    "existing_native_sqlite_outbox_and_immutable_schema_reused": true,
+    "ack_compare_insert_and_current_quarantine_under_immediate_transaction": true,
+    "same_ack_replay_no_duplicate_insert": true,
+    "different_receipt_preserves_prior_bytes_and_quarantines": true,
+    "archive_witness_compare_insert_and_current_quarantine_under_immediate_transaction": true,
+    "archive_state_regression_and_store_or_archive_change_refused": true,
+    "remote_io_outside_local_writer_transaction": true,
+    "new_tables_protocols_or_accounting_engines": 0,
+    "new_authority_or_fence_claims": 0,
+    "local_raw_gc": false
+  },
+  "local_validation": {
+    "native_sqlite_twenty_simultaneous_relay_ack_count": 1,
+    "native_sqlite_twenty_simultaneous_same_witness_count": 1,
+    "native_sqlite_writer_contention_checked": true,
+    "postgres": "new /tmp/gputest-* fixture with existing central API; no pilot DB",
+    "native_postgres_twenty_relay_raw_count": 1,
+    "native_postgres_twenty_relay_head_sequence": 1,
+    "native_postgres_active_nonzero_credit_hold_present": true,
+    "native_postgres_ledger_credit_holds_reservations_quota_buckets_unchanged": true,
+    "inflight_quarantine_and_receipt_id_or_decision_conflict_checked": true,
+    "ack_and_witness_insert_and_commit_failures": "synthetic fault injection, not real disk/power failure",
+    "native_process_exit_after_ack_commit": 73,
+    "restart_durable_ack_raw_and_witness_checked": true,
+    "central_responses_in_sqlite_only_tests": "synthetic"
+  },
+  "tests": {
+    "new_cases": 20,
+    "initial_fixture_shape_error": "3 failures: receipt source fields were incorrectly read from projection; corrected before reproducing product failures",
+    "pre_fix_product_boundary_reproduction": "0 passed, 3 failed: duplicate ACK IntegrityError; inflight quarantine not rejected; witness comparison outside writer transaction",
+    "overlapping_intermediate_runs_not_added_to_final": [
+      "3 passed after initial product correction",
+      "14 passed, 1 deselected before final test expansion",
+      "15 passed before active Credit and five additional failure/restart cases"
+    ],
+    "final_related_result": {
+      "files": [
+        "tests/test_observation_outbox_concurrency.py",
+        "tests/test_observation_outbox.py",
+        "tests/test_observation_archive_outbox.py",
+        "tests/test_observation_ingest.py",
+        "tests/test_observation_archive.py",
+        "tests/test_observation_remote.py",
+        "tests/test_observation_contract.py",
+        "tests/test_user_serving_observations.py",
+        "tests/test_serving_observation_bridge_usage.py"
+      ],
+      "file_count": 9,
+      "executed": 222,
+      "passed": 222,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 2,
+      "exit_code": 0,
+      "wall_seconds": 271.39,
+      "junit_suite_seconds": 271.373,
+      "source_changed_during_final_related_execution": false,
+      "junit_sha256": "63cdd6860039368e0e93101cefa8acd7f61fabc3e04660e78ace5dc842587ae5",
+      "log_sha256": "635633caa1a75a3f313ff38c595bb4b54a0e56e34c05b51caea63bd41946b99b"
+    },
+    "full_collected": 5638,
+    "full_collection_seconds": 1.41,
+    "full_suite_executed_this_increment": false,
+    "full_collection_log_sha256": "0942e159c268cafebf6958661391592c1ded7ebf0a0a10ba047b4b4ec62d2468"
+  },
+  "static_and_document_checks": {
+    "ruff_check": "passed packages/tests/scripts",
+    "ruff_format_files": 834,
+    "product_mypy_files": 439,
+    "changed_source_and_test_compileall": "passed",
+    "openapi_nri_ttrpc_and_podresources_generated_contracts": "current",
+    "requirement_rows": 268,
+    "design_local_links": 3089,
+    "handoff_documents": 9,
+    "handoff_local_links": 559,
+    "new_document_chinese_characters": 0,
+    "initial_document_link_check": "failed while new evidence destination did not yet exist; rechecked after creating evidence",
+    "initial_readme_patch_exact_match": "rejected without mutation; reapplied against current full-line context"
+  },
+  "offline_wheels": {
+    "build": "uv build --all-packages --wheel --offline in fresh /tmp output",
+    "count": 7,
+    "source_payload_files": 512,
+    "current_source_payload_bytes_exact": true,
+    "fresh_venv_install_or_cli_journey_checked_this_increment": false,
+    "runtime_image_build_or_node_import_this_increment": false,
+    "build_log_sha256": "0200f672271b40cd93b763321a5d98ca3251f64e4451097754eb023ce5469320",
+    "sha256": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": "cf4325037bb16a169e816cf06eed1c58abdefc1a5152b28808df3a569af2e2dc",
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": "03e0ba53d580863bfa782b1790a8143d6f219bc28ad21659d2685ce0533a1e1a",
+      "gpu_platform_client-0.1.0-py3-none-any.whl": "5bc7fb22ac0dc45c8127f92126e1107b4cb8567065223245ee6da5108e4c0a94",
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": "2bdc2b841b45caf77b62758c7e8337983a0c60e014c0fae0cd85fa6874ee4f7f",
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": "f7f8b0e0c1da42b267e967f8fc420191b61c614bbf5c282aa3c76c1d5522be3e",
+      "gpu_platform_server-0.1.0-py3-none-any.whl": "23e399e01519576cda0253846f942366ff956e6963ecbf0616308aa6c5d1a423",
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    }
+  },
+  "actual_read_only_probe": {
+    "tool": "scripts/probe_nri_s1_pilot_target.py",
+    "exit_code": 0,
+    "existing_context_cluster_namespace_node_uid_boot_and_ready_matched_twice": true,
+    "node": "workstation1",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "subject_or_create_rights_checked": false,
+    "product_health_checked": false,
+    "gpu_capacity_or_occupancy_checked": false,
+    "host_socket_or_journal_checked": false,
+    "new_install_authorization": false
+  },
+  "preservation": {
+    "sql001_to_062_and_uv_lock_head_byte_equal_files": 63,
+    "frozen_hashes_exact": 45,
+    "original_handoff_hashes_exact": 11,
+    "preserved35_database_started_or_migrated": false,
+    "protected_actual_raw_key_outbox_changed": false,
+    "actual_unknown_reservations_credit_or_slots_changed": false,
+    "actual_cluster_mutations": 0,
+    "actual_pilot_database_connections": 0,
+    "actual_host_gpu_or_secret_mutations": 0,
+    "matching_fixture_postgres_processes_after_final_related_run": 0
+  },
+  "remaining": [
+    "Explicit pending credential/API CA/client trust incident recovery scope, current route verification and actual official recovery acceptance",
+    "Source/wheel/image exact verification including this increment before actual rollout",
+    "Separately approved durable PVC/archive identity, raw witnesses and same-store API restart readback",
+    "Actual node-original ACK/retransmission/restart and whole user LWS source/rank/Pod UID/currentness",
+    "Independent same-attempt allocation/fence authority and nonzero central usage/release/ledger/Credit settlement",
+    "Supported multi-node GPU and same-installation P2/P3 acceptance, recovery and final RC regression"
+  ],
+  "first_release_complete": false
+}

@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.254 [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md): P1-O2의 기존
+outbox에서 동시 ACK·archive witness의 현재 quarantine/비교/저장을 짧은 SQLite transaction으로 직렬화했다.
+같은 receipt20개 relay의 ACK1·reopen, 다른 receipt/store·역행·commit 응답 유실·writer contention·프로세스 종료와
+새 `/tmp` 중앙 API의 활성 Credit/예약 불변을 검증한다. 신규20·전체5,638 수집만과 최종 관련 결과는 최신 증거를 따른다.
+actual은 기존 target UID/boot/Ready read-only 대조뿐이며 cluster/DB/Secret 변경·Unknown 해제0이다.
+**다음 필수 티켓은 승인된 current 대상/route의 actual 자격/API trust 복구와 전체 client custody·제품 복귀 수용**이다.
+이어 이번 소스를 포함한 artifact 대조/rollout, 별도 승인된 영속 archive/PVC·same-store 재시작, 실제 node ACK·
+전체 user source/currentness·O3 비영 정산·지원 GPU·P2/P3다. 아래 기록은 당시 이력이다.
+
 2026-10-02 v0.253 [TLS와 역할 검사](../../design/release-pilot-credential-checks-v0253.md): 기존 운영자의 읽기 전용
 verify-credentials에 고정 Host/SNI·새 CA/exact leaf·health·옛 CA 거절, native TLS의5역할 새 로그인·42501·옛 password
 28P01을 연결했다. 현재 권한/대상·입력/trust·native desired를 대조하고, 통신 실패를 인증 거절로 세지 않는다. trace는

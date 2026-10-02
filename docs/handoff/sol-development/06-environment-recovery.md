@@ -1,5 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.254의 [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md)을 우선한다.
+공식 read-only target probe에서 기존 cluster/system/trial namespace와 workstation1 UID/boot/Ready를 두 round 대조했다.
+subject/create 권한·격리·GPU 점유·host socket/journal·제품 건강 검사는 아니며 신규 변경 승인으로 확대하지 않는다.
+이번 cluster 쓰기·pilot DB/Secret 접촉·host/GPU 변경·Unknown 해제0이다. source/key/노드 original outbox를 보존한다.
+로컬 ACK/witness 경쟁 보정과 새 wheel7/source512 exact를 실제 노드 ACK·영속 archive·GPU 정산으로 표시하지 않는다.
+새 소스는 기존 node image에 없으므로 실제 rollout 전 최신 artifact 대조가 필요하다. 다음은 승인된 actual 자격/API
+trust 복구·전체 client custody·제품 복귀, 이어 별도 archive 승인과 P1/P2/P3다. 아래 값은 이력이다.
+
 v0.253의 [TLS와 역할 검사](../../design/release-pilot-credential-checks-v0253.md)를 우선한다. verify-credentials는
 실제 복구 뒤 승인된 loopback route에서 CA/Host/SNI/exact leaf·health·5역할 TLS/새 로그인·42501·옛28P01을 읽기 검사한다.
 current 대상과 native desired·private 입력/trust를 계속 대조하며 trace를 disk/stdout에 남기지 않는다. 새 client CA 파일과

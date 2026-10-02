@@ -1,4 +1,30 @@
-# v0.253 현재 상태 — pilot 복구의 TLS와 역할 접속 검증
+# v0.254 현재 상태 — 관측 relay의 동시 ACK와 archive witness 보존
+
+2026-10-02 KST, 기준 `f0421b2`, DB schema062다. [관측 relay 경쟁 보정](observation-outbox-concurrency-v0254.md)과
+[증거](../evidence/observation-outbox-concurrency-v0254-2026-10-02.json)를 우선한다. 기존 SQLite outbox의 ACK와
+archive witness 비교·저장을 현재 quarantine와 함께 짧은 writer transaction으로 직렬화했다. 원격 I/O는 밖에 둔다.
+동일 receipt20relay는 ACK1이며 다른 receipt/store/archive·상태 역행을 덮어쓰지 않는다. 중앙 멱등 수신과 기존 회계는
+그대로다. 추가 테이블/protocol/회계기/authority0이며 raw·Gap·Unknown을 유지한다.
+
+신규20, 최종9파일222/222(271.39초·exit0·실패/오류/건너뜀0·경고2), 전체5,638 수집만(1.41초)이다.
+새 `/tmp` PostgreSQL 중앙 API의20relay·raw/receipt1/head1과 활성 비영 Credit hold·예약·원장·quota 불변을 확인했다.
+native SQLite의 concurrent quarantine·다른 receipt·writer contention·archive 역행과 commit 전후 오류/reopen,
+별도 프로세스의 commit 뒤 exit73을 검증했다. 오류 주입을 실제 disk/power failure로 표시하지 않는다.
+초기 fixture shape 오류와 보정 전3경계 실패, 중복3/14/15통과는 최종 합계에 더하지 않는다.
+
+offline wheel7과 source/data512 bytes exact이며 이번 소스는 기존 node image v0.248에 포함되지 않았다.
+fresh venv/새 image/반입/rollout은 이번에 하지 않았다. SQL/lock63·동결45·원본11 hash·보존35DB·보호 원문을 유지한다.
+actual은 기존 대상의 cluster/namespace/node UID·boot·Ready를 두 round read-only 대조한 범위다. subject/create 권한·
+격리/GPU 점유/host socket/journal·제품 건강은 검사하지 않았다. cluster 쓰기·pilot DB/Secret 접촉·Unknown 해제0이다.
+
+자격/API CA·trust와 별도 storage/API 변경의 승인 응답은 계속 대기다. 다음은 **승인된 current 대상/route의 실제
+공식 복구와 TLS/역할·전체 client trust/custody·제품 복귀 수용**, 이어 이번 보정을 포함한 source/wheel/image 대조와
+rollout이다. 별도 승인 후 영속 archive/PVC·witness·same-store 재시작, 실제 node ACK/전체 user source/currentness,
+O3 독립 allocation/fence·비영 정산·지원 GPU·같은 설치 P2 사용자 여정·P3 배포/복구/RC가 남는다. 첫 배포판은 미완료다.
+
+아래 v0.253과 과거의 다음 작업은 당시 이력이다.
+
+## v0.253 pilot 복구의 TLS와 역할 접속 검증
 
 2026-10-02 KST, 기준 `a1b6ad4`, 제품 package/node image v0.248/schema062다.
 [TLS와 역할 검사](release-pilot-credential-checks-v0253.md)와

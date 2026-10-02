@@ -4,6 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.254:** [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md)을 우선한다.
+기존 SQLite outbox의 ACK와 archive witness 비교·저장을 현재 quarantine와 함께 직렬화한다. 같은 receipt의
+20개 동시 relay는 ACK1이며 다른 receipt/store·상태 역행을 덮어쓰지 않는다. 신규20·전체5,638 수집만과 최종 관련
+실행 결과는 최신 status/증거를 따른다. wheel7/source512 bytes exact이나 기존 node image에는 이번 변경이 없다.
+actual은 기존 target UID/boot/Ready의 read-only 대조뿐이며 실제 node ACK·archive·GPU 정산은 남는다.
+다음은 승인된 actual 자격/trust 복구→최신 소스 artifact 대조/rollout→별도 archive 승인·P1/P2/P3다.
+아래 기록은 당시 이력이다.
+
 **최신 v0.253:** [TLS와 역할 검사](../../design/release-pilot-credential-checks-v0253.md)를 우선한다. 공식 복구
 운영자의 verify-credentials는 고정 CA/Host/SNI/exact leaf·health와5역할 native TLS/새 로그인·금지42501·옛28P01을
 현재 대상/입력/trust와 대조한다. 통신 실패는 거절 성공이 아니며 trace는 memory FD에만 둔다. 관련268/268·전체5,618

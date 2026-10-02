@@ -472,6 +472,29 @@ class ObservationOutbox:
             self.c.execute("INSERT INTO quarantine VALUES (?)", (reason,))
         raise ValueError(reason)
 
+    def _acknowledge(self, session, sequence, receipt):
+        """Compare an in-flight ACK against current durable state, without remote I/O."""
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
+            self.validate_receipt(session, sequence, receipt)
+            old = self.c.execute(
+                "SELECT receipt FROM acks WHERE session=? AND seq=?", (session, sequence)
+            ).fetchone()
+            check(not old or decode_retained_json(old[0]) == receipt, "ReceiptConflict")
+            if not old:
+                self.c.execute(
+                    "INSERT INTO acks VALUES (?,?,?)",
+                    (session, sequence, canonical(receipt).decode()),
+                )
+            self.c.commit()
+            return not old
+        except BaseException as error:
+            self.c.rollback()
+            if isinstance(error, ValueError) and str(error) == "ReceiptConflict":
+                self.quarantine("ReceiptConflict")
+            raise
+
     def flush(self, remote, *, verify_archives=False):
         check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
         self.validate()
@@ -530,13 +553,7 @@ class ObservationOutbox:
                     self.quarantine("ReceiptConflict")
                 if verify_archives:
                     observation_archive.inspect(self, remote, sid, seq, receipt)
-                if not ack:
-                    with self.c:
-                        self.c.execute(
-                            "INSERT INTO acks VALUES (?,?,?)",
-                            (sid, seq, canonical(receipt).decode()),
-                        )
-                    delivered += 1
+                delivered += self._acknowledge(sid, seq, receipt)
         return {"delivered": delivered, **self.status()}
 
     def status(self):

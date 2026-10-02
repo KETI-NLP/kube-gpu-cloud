@@ -3,6 +3,25 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.254 [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md)은 native SQLite와 새 `/tmp`
+PostgreSQL을 사용한다. 신규20건의 same receipt20relay/ACK1·archive witness20replay·current quarantine·다른 receipt/
+store·역행·writer contention·commit 전후 실패·별도 프로세스 종료/reopen을 검증한다. 중앙 API 시험은 활성 비영
+Credit hold·예약·원장·quota를 보존한다. remote I/O는 writer transaction 밖이다. 최종 관련9파일222/222·271.39초·
+exit0·실패/오류/건너뜀0·경고2, 전체5,638건은 수집만이다. fixture·프로세스 종료를 실제 node ACK·archive/PVC·GPU
+정산으로 표시하지 않는다. 중복3/14/15통과를 최종 합계에 더하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q --tb=short \
+  tests/test_observation_outbox_concurrency.py tests/test_observation_outbox.py \
+  tests/test_observation_archive_outbox.py tests/test_observation_ingest.py \
+  tests/test_observation_archive.py tests/test_observation_remote.py tests/test_observation_contract.py \
+  tests/test_user_serving_observations.py tests/test_serving_observation_bridge_usage.py
+```
+
+새 offline wheel7은 source/data512파일과 bytes exact다. 기존 node image는 이 보정을 포함하지 않으므로 실제
+반입/배포 전에 최신 artifact를 대조한다. fresh venv/전체 CLI 여정이나 새 image 수용은 이번에 수행하지 않았다.
+아래 기록은 당시 이력이다.
+
 v0.253 [TLS와 역할 검사](../../design/release-pilot-credential-checks-v0253.md)는 기존 운영자의 verify-credentials를
 사용한다. private verification JSON/SHA·original Secret data SHA·새 client CA·DB CA/같은 administrator route를 고정한다.
 native libpq의 backend ErrorResponse28P01만 옛 비밀번호 거절로 세고 network/CA/다른 SQLSTATE는 Unknown이다.

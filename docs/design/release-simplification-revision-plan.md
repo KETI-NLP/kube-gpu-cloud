@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.254 [관측 relay 경쟁 보정](observation-outbox-concurrency-v0254.md)은 R1/R4/R5의 node-side
+재개에 필요한 기존 ACK/witness 경쟁을 해결한다. 새 상태 권위나 protocol을 추가하지 않고 현재 quarantine·receipt/
+witness 비교·저장을 기존 SQLite에서 직렬화한다. 신규20·전체5,638 수집만이며 실제 수용 조건을 낮추지 않는다.
+actual 자격/trust 복구와 별도 storage/API 승인은 대기다. 기존 대상 UID/boot/Ready read-only 대조는 실제 node ACK나
+GPU 정산이 아니다. 최신 artifact 포함 검증 뒤 필수 P1/P2/P3를 잇고 지원 범위·종료 조건을 늘리지 않는다.
+
 2026-10-02 v0.253 [TLS와 역할 검사](release-pilot-credential-checks-v0253.md)는 R4/R5의 실제 복구 후 검사 경로다.
 기존 operator·private plan·schema/loopback TLS와 native libpq를 재사용한다. 통신 실패를 인증 거절로 세지 않고28P01/
 42501·고정 leaf/CA·current 입력/대상을 대조한다. 새 인증/회계 권위를 만들지 않으며 local TLS/DB 관련268/268·전체
