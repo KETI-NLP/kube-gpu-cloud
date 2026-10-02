@@ -3,6 +3,24 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.265 [runtime 설정의 제한된 로컬 검사](../../design/release-pilot-runtime-inspection-v0265.md)는 private file
+검사와 순수 TOML projection이다. 신규68·최종4파일 수집/실행/통과125/125/125·4.45초·exit0·실패/오류/건너뜀0·
+경고2다. 전체5,860은1.42초 수집만이며 선행67/124/125통과·이전 수집과 합산하지 않는다. 파일명 오기 exit4는 실행0이다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_inspect_release_pilot_runtime.py tests/test_probe_nri_s1_pilot_target.py \
+  tests/test_verify_nri_s1_node_import.py tests/test_nri_s1_runtime_imports.py
+```
+
+private fixture의 registry/허용 field 비밀·형식/크기/SHA·FIFO/symlink/hardlink/public·내용/mode/link/mtime 경쟁,
+32동시 reader와 native CLI 재시작/오류 출력을 검증한다. socket/process 호출을 금지한 local 검사에서 imports를
+추적하지 않으며 allocation/fence/deadline/반환·정산/실행 flag는 항상false다. fresh DB나 actual node 입력은 사용하지
+않았다. stdout은 고정 allowlist 값·bool/null/개수·전체 입력 SHA/길이뿐이고 임의 문자열은 출력하지 않는다.
+승인된 config 파일만 `python -m scripts.inspect_release_pilot_runtime --config-file ... --expected-sha256 ...`로 검사한다.
+원격 수집/host 접근 승인은 이 CLI의 성공으로 생기지 않는다. 다음 actual 인증/raw16·동일 PVC 재시작과 O3의 정확한
+host/민감 입력 범위 대조·실제 source/비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC 회귀는 남는다. 아래는 당시 이력이다.
+
 v0.264 [실제 runtime 구성과 O3 범위](../../design/release-pilot-authority-inventory-v0264.md)는 metadata 검증 증분이다.
 제품/시험 소스 변경0·pytest 수집/실행/통과0이며 직전156/156·전체5,792 수집만은 재실행하지 않았다. 최종 실제 조회의
 GET17·SelfSubjectReview2와 중간 성공1회를 pytest 통과에 합산하지 않는다. 초기2회 CRD 전체 처리 실패는 같은 helper

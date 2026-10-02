@@ -1,4 +1,24 @@
-# v0.264 현재 상태 — 실제 runtime 구성과 O3 검증 범위
+# v0.265 현재 상태 — runtime 설정의 제한된 로컬 검사
+
+2026-10-02 KST, 기준 `9fa5267`, 개발 증분 v0.265·제품 package 소스 v0.263·실제 image v0.259/schema062다.
+[로컬 runtime 검사](release-pilot-runtime-inspection-v0265.md)와
+[증거](../evidence/release-pilot-runtime-inspection-v0265-2026-10-02.json)를 우선한다. 실제 O3 조사에 필요한 private
+config 검사기를 구현했다. 기존 no-follow/nonblocking FD·SHA·1MiB/TOML v3와 읽기 전후 내용/보안 metadata를
+검사하고 허용된 고정 field/value만 출력한다. 생략값은 null, imports는 미해결로 유지하며 비밀·임의 문자열·parser
+상세 오류를 출력하지 않는다. root required와 NRI required 개수도 구분한다. 새 authority/회계기·원격 수집기는 없다.
+
+신규68·최종4파일125/125·4.45초·exit0·실패/오류/건너뜀0·경고2다. 전체5,860은1.42초 수집만이며 선행67/124/125통과·
+파일명 오기로 실행0인 exit4와 합산하지 않는다. fixture config/비밀·read 경쟁·32동시 reader·native CLI 재시작과
+권한false를 시험했다. Ruff/format2·mypy1·보존/문서 검사를 수용했다. 이번 actual 접촉·node exec·DB/host config/
+OIDC/제품/PVC/GPU 변경0, 원본11·동결45·SQL/lock63·보존35DB·Unknown과 product payload를 유지한다.
+
+다음은 **승인된 current operator 인증→공식 CLI raw16 intent/verify·source witness→같은 PVC/API 재시작**이다.
+공개 JWKS 회전 승인 응답은 대기다. O3는 현재 helper UID·두 GPU node/boot·승인된 config/file/field·민감 입력
+목적지/비밀 제외·imports·영향을 고정한 뒤 실제 host profile을 확인해야 한다. 이 로컬 도구나 metadata를 독립 fence/
+반환으로 승격하지 않는다. node ACK/currentness·실제 비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC 회귀는 남는다.
+완료한 PVC/TLS CLI/rollout을 반복하지 않으며 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.264 실제 runtime 구성과 O3 검증 범위
 
 2026-10-02 KST, 검증 증분 v0.264·제품 소스 `84ff284`/v0.263·실제 image v0.259/schema062다.
 [pilot runtime inventory](release-pilot-authority-inventory-v0264.md)와

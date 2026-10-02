@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.265 [runtime 설정의 제한된 로컬 검사](../../design/release-pilot-runtime-inspection-v0265.md):
+기존 private FD/SHA와 bounded TOML v3의 고정 field/value projection을 구현했다. defaults/생략은 Unknown·imports는
+미해결이며 비밀/임의 값·parser 상세 오류를 출력하지 않는다. 새 authority·회계기·원격 수집기는 없다. 신규68·관련
+125/125·전체5,860 수집만이고 read 경쟁/32동시 reader·native CLI 재시작·권한false를 시험했다. actual 접촉/변경0이다.
+**다음은 승인된 current operator 인증→공식 CLI raw16 intent/verify/witness→같은 PVC/API 재시작**이다.
+공개 JWKS 회전 승인 응답은 대기다. O3 host 조사 전에 current helper UID·두 node/boot·config/file/field·민감 입력
+목적지·비밀 제외·imports/영향을 기존 승인과 대조한다. 로컬 projection을 fence/반환 증거로 승격하지 않으며
+node ACK/currentness·실제 비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC는 남는다. 아래는 당시 이력이다.
+
 2026-10-02 v0.264 [실제 runtime 구성과 O3 범위](../../design/release-pilot-authority-inventory-v0264.md):
 고정 target/subject·제품 namespace UID·노드 UID/boot를 전후 확인하고 RuntimeClass5·선택 DaemonSet10·DRA v1을
 읽었다. DeviceClass0·ResourceSlice0·제품 namespace ResourceClaim0이며 기존 두 GPU 노드 Ready/GPU1 광고다.

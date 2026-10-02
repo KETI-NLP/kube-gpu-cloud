@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.264:** [실제 runtime 구성과 O3 범위](../../design/release-pilot-authority-inventory-v0264.md)를 우선한다.
+**최신 v0.265:** [runtime 설정의 제한된 로컬 검사](../../design/release-pilot-runtime-inspection-v0265.md)를 우선한다.
+private FD/SHA·1MiB/TOML v3의 고정 field/value 검사기를 구현했다. 생략/defaults·imports를 확정하지 않고 비밀·
+임의 값·상세 parser 오류를 출력하지 않는다. 신규68·관련125/125·전체5,860 수집만, actual 접촉/변경0이다.
+제품 package 소스 v0.263·image v0.259/schema062를 유지한다. 다음은 승인된 current operator 인증·공식 raw16
+보관/verify/witness·same-PVC API 재시작이며 공개 JWKS 회전 승인 응답은 대기다. O3는 정확한 host 조회/민감 입력
+범위를 기존 승인과 대조한 뒤 실제 집행을 확인한다. 새 회계/권위·선택 기능 없이 node ACK/currentness·비영 정산·
+지원 GPU·같은 설치 P2/P3·고정 RC를 수용해야 한다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+**v0.264 이력:** [실제 runtime 구성과 O3 범위](../../design/release-pilot-authority-inventory-v0264.md)를 참조한다.
 제품 소스 v0.263/`84ff284`·image v0.259/schema062를 유지한다. 고정 신원/subject·RuntimeClass5·선택 DaemonSet10·
 DRA v1을 읽었고 DeviceClass0·ResourceSlice0·제품 namespace ResourceClaim0이다. 기존 두 GPU 노드는 Ready/GPU1
 광고이며 실제 CUDA·host 집행/독립 fence/반환·정산은 미수용이다. actual 변경·DB 연결/node exec·pytest 실행0이다.

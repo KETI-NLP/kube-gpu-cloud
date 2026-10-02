@@ -1,0 +1,155 @@
+{
+  "actual_this_increment": {
+    "api_same_pvc_restart_accepted": false,
+    "cluster_contacted": false,
+    "current_operator_authentication_accepted": false,
+    "host_config_or_native_runtime_profile_read": false,
+    "image_wheel_built_imported_rolled_out_or_offline_reinstalled": false,
+    "managed_database_contacted": false,
+    "node_exec": 0,
+    "oidc_or_secret_deployment_pvc_rbac_host_runtime_gpu_changed": false,
+    "raw16_archived": 0,
+    "source_key_outbox_raw_usage_ledger_credit_changed": false
+  },
+  "artifact_sha256": {
+    "attempt-missing-file.log": "65c7d3c7e06a4d313ac538b6b3ab4b4589f8cca5b7c92f3945b56145f50c1874",
+    "collection-current.log": "db06c368bb13e119079486666904ed3d91b42961407c8dbeecff642b223ebf57",
+    "collection-final.log": "2491273bf8c9158963c267aa9329078a83f3e57175498c083252582f84b59370",
+    "collection.log": "86499d16eb8fe30b5b638c433f9584f19b43a4bd505108aec215947a7087f326",
+    "final.log": "24606ec9a349993c071f86adc42cf095c893cb2d2f38110055076c5e98156153",
+    "final.xml": "1839c1cd6b7130318306d9b62cb932dfe0423169c633513c9912bc54e84246ef",
+    "format.log": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+    "mypy.log": "5d4b6d285b77932e3d08212c3b4974d0a803f98ec60408ac6ccf6a063fa6c19e",
+    "preceding-124.log": "b3618aabdc6c71d376271d84122a7c0d2ca82551eedfc491bbce737c40a3e385",
+    "preceding-125.log": "06a4f2377a2ddeb92a6a31cc8ec7beb65b0af5efe9bd83a7d43a37311cafc6e2",
+    "preceding-125.xml": "f0b7bf48f143ccceaea0cd7d63fb55b1f3be92dd4bf09086f89d60576da08fe7",
+    "ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "baseline_commit": "9fa5267",
+  "contract": "gpu-platform-release-pilot-runtime-inspection-evidence/v1",
+  "database_schema": 62,
+  "date_kst": "2026-10-02",
+  "development_milestone": "v0.265",
+  "entire_suite": {
+    "collected": 5860,
+    "collection_only": true,
+    "executed": 0,
+    "passed": 0,
+    "seconds": 1.42
+  },
+  "field_source_research": {
+    "cached_original_is_native_binary_attestation": false,
+    "cri_runtime_config_url": "https://raw.githubusercontent.com/k3s-io/containerd/v2.2.3-k3s1/internal/cri/config/config.go",
+    "cri_runtime_config_web_read": true,
+    "initial_nri_wrong_path_http404": true,
+    "other_nri_web_cache_misses": true,
+    "web_failures_counted_as_source_download_success": false
+  },
+  "last_accepted_product_image": "v0.259",
+  "local_tests": {
+    "all_authority_and_accounting_flags_remain_false": true,
+    "collected": 125,
+    "concurrent_readers": 32,
+    "content_permissions_link_mtime_races_rejected": true,
+    "errors": 0,
+    "executed": 125,
+    "exit_code": 0,
+    "failed": 0,
+    "files": 4,
+    "fixture_toml_and_private_files_only": true,
+    "imports_never_followed": true,
+    "junit_seconds": 4.436,
+    "native_cli_subprocesses": 3,
+    "network_and_subprocess_calls_forbidden_during_local_inspect": true,
+    "new_cases": 68,
+    "new_postgres_fixture_used": false,
+    "passed": 125,
+    "same_input_successful_cli_restarts": 2,
+    "seconds": 4.45,
+    "skipped": 0,
+    "unknown_and_registry_strings_not_reported": true,
+    "warnings": 2
+  },
+  "next_required": [
+    "approved current operator authentication; official CLI raw16 intent/verify/source witness and same-PVC API restart",
+    "pin current helper UID, two GPU nodes/boots, config/file/field and sensitive input destination/imports scope; compare exact host reads with approved scope before execution",
+    "actual independent source-side enforcement profile, bypass/deadline/restart/release evidence and same-LWS nonzero central settlement",
+    "supported multi-node GPU, same-installation P2/P3 and fixed-RC full regression"
+  ],
+  "pending_authority": {
+    "public_oidc_jwks_rotation_reply_received": false
+  },
+  "preceding_runs_not_added": {
+    "another_related_previous_source_passed": 125,
+    "focused_previous_source_passed": 67,
+    "missing_test_filename_attempt": {
+      "executed": 0,
+      "exit_code": 4
+    },
+    "previous_source_collected_only": 5859,
+    "related_previous_source_passed": 124,
+    "same_count_prior_source_collected_only": 5860
+  },
+  "preservation": {
+    "frozen_hashes": 45,
+    "last_v0263_changed_source_hashes_reverified": 5,
+    "new_db_api_or_tunnel_started": false,
+    "original11_hashes": 11,
+    "preserved35_db_started_or_migrated": false,
+    "product_package_payload_unchanged": true,
+    "sql_lock_hashes": 63,
+    "unknown_reservation_credit_or_slot_released": false
+  },
+  "primary_field_sources": {
+    "k3s-nri-config.go": {
+      "cached_original_reverified": true,
+      "sha256": "6d82c6a6cfbb08ddc62f1974216016ecf3b174cde233bb0d4a68708233322e8a",
+      "url": "https://raw.githubusercontent.com/k3s-io/containerd/v2.2.3-k3s1/internal/nri/config.go"
+    },
+    "validator-default-validator.go": {
+      "cached_original_reverified": true,
+      "sha256": "926d885784723b037238ee5842fd446b3a4790bc15bf1a955fc8f292647b479f",
+      "url": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/plugins/default-validator/default-validator.go"
+    }
+  },
+  "private_artifacts_directory": "/tmp/gp265.QghV94",
+  "product_package_source_milestone": "v0.263",
+  "scope_limits": {
+    "actual_allocation_fence_independent_deadline_physical_release_or_nonzero_settlement_accepted": false,
+    "actual_supported_gpu_same_installation_p2_p3_or_rc_accepted": false,
+    "configured_required_plugins_promoted_to_authority": false,
+    "explicit_version3_only": true,
+    "first_release_complete": false,
+    "host_node_boot_or_effective_binary_attested": false,
+    "imports_and_native_defaults_resolved": false,
+    "private_host_config_export_or_new_observer_approved_by_this_work": false
+  },
+  "source_sha256": {
+    "scripts/inspect_release_pilot_runtime.py": "8fde313c05a35fe44ed209b3b4bd811c128f1f5dc53d75751f89f4045f74c489",
+    "tests/test_inspect_release_pilot_runtime.py": "ace7cb7b7f3862f7259ce3bae6851a44c6cfc045394a41cd1b76558a97dfcef2"
+  },
+  "static_checks": {
+    "format_files": 2,
+    "known_secret_exclusion": "passed",
+    "mypy_files": 1,
+    "ruff": "passed"
+  },
+  "documentation_verification": {
+    "handoff_docs": 9,
+    "handoff_links": 599,
+    "expected_changed_files": 9,
+    "evidence_json": "passed",
+    "requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "design_local_links": 3170,
+    "balanced_fences": true,
+    "known_secret_exclusion": "passed",
+    "git_diff_check": "passed",
+    "status": "passed"
+  },
+  "review": {
+    "nri_required_list_not_claimed_to_only_include_external_plugins": true,
+    "draft_doc_check_before_evidence_file_created": "failed then corrected by creating the referenced evidence",
+    "no_tests_or_checks_from_previous_source_relabelled_as_current": true
+  }
+}

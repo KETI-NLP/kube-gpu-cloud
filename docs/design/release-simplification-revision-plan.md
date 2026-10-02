@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-02 v0.265 [runtime 설정의 제한된 로컬 검사](release-pilot-runtime-inspection-v0265.md)는 R4/R5의 필수
+O3 조사에서 임시 원문 출력/정규식 의존을 줄인다. 기존 private FD·SHA·bounded TOML의 고정 field/value projection과
+실패/경쟁/재시작을 구현했다. 신규68·관련125/125·전체5,860 수집만이며 actual 접촉/변경0이다. 생략/defaults/imports를
+확정하거나 config를 fence 권위로 승격하지 않는다. 현재 인증/raw16 보관·same-PVC 재시작·정확한 O3 host/민감 입력
+범위 대조·실제 source/비영 정산·지원 GPU/동일 설치 P2/P3·고정 RC를 유지한다. 새 회계기·권위·선택 기능은 없으며
+완료한 설치/rollout을 반복하지 않는다. 공개 JWKS 회전 승인 응답은 대기이고 아래는 당시 이력이다.
+
 2026-10-02 v0.264 [실제 runtime 구성과 O3 범위](release-pilot-authority-inventory-v0264.md)는 R5/R6의 독립 실제
 조사다. DRA v1 discovery와 DeviceClass/ResourceSlice/제품 claim0을 구분하고 기존 GPU Operator/RuntimeClass를
 실제 fence/반환으로 승격하지 않는다. actual 변경·node exec/DB 연결·pytest 실행0이며 직전156/156·5,792 수집만은
