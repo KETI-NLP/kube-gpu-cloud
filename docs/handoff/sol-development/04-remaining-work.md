@@ -4,6 +4,17 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.261 [실제 자격 회전과 제품 배포](../../design/release-pilot-credential-rollout-v0261.md):
+사용자 승인 뒤 기존4개 정지/Pod0·DB5역할 원자 회전/세션0·Secret CAS·새 API CA/cursor·알려진 pilot CA 전환/
+복귀와 실제 TLS/SCRAM5역할·옛28P01·금지42501을 수용했다. native PodList 타입 생략과 password 미사용 TLS의
+false positive를 보정했다. 신규13·최종4파일199/199·전체5,706 수집만이다. 최신 v0.259 제품 CAS rollout·멱등
+재실행·새 image4개 Ready/restart0·실제 TLS/역할 재검사도 완료했다.147개 보존 해시 일치(대용량 이력2테이블 제외),
+예약/hold Unknown1·usage/ledger0·기존 DB/PVC·source 원문·listener0을 유지했다.
+**다음은 별도 archive1GiB/API-only 범위 확정→같은 store witness/재시작 readback·node ACK/전체 user currentness**다.
+외부 trust/credential custody·DB bootstrap/복원 입력 수용은 미완료이며 전역 사고 복구를 true로 바꾸지 않는다.
+이어 O3 실제 집행 영향/독립 원문·같은 LWS의 비영 정산·지원 GPU·같은 설치 P2·P3/고정 RC 전체 회귀다.
+완료한 회전/반입/rollout을 반복하지 않는다. 이번 archive/PVC·새 host observer/권한·GPU 실행0이다. 아래는 이력이다.
+
 2026-10-02 07:05:39 UTC [제품 복구 gate 감사](../../evidence/release-pilot-recovery-gate-audit-2026-10-02.json):
 실제 제품 namespace의 기존 UID·Deployment4개 desired/Ready1·observed generation과 v0.244 image를 확인했다.
 v0.259 노드 반입은 실제 제품 rollout이 아니다. 제품/시험 소스 변경·pytest 수집/실행·Secret/DB/host 변경0이다.

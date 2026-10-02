@@ -423,8 +423,11 @@ class KubectlGuard:
         for pod in self._list("pods", "PodList"):
             check(
                 isinstance(pod, dict)
-                and pod.get("apiVersion") == "v1"
-                and pod.get("kind") == "Pod"
+                # Native typed PodList items can omit TypeMeta. The enclosing
+                # list's exact v1/PodList and completeness were checked above;
+                # accept omission only, never explicit foreign/invalid types.
+                and pod.get("apiVersion", "v1") == "v1"
+                and pod.get("kind", "Pod") == "Pod"
                 and pod.get("metadata", {}).get("uid")
                 and pod.get("metadata", {}).get("name")
                 and isinstance(pod.get("spec"), dict)

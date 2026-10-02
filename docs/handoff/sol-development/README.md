@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.260:** [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md)을 우선한다.
+**최신 v0.261:** [실제 자격 회전과 제품 배포](../../design/release-pilot-credential-rollout-v0261.md)를 우선한다.
+사용자 승인으로 기존4개 정지/Pod0·DB5역할 원자 회전/세션0·Secret CAS·새 API CA/cursor·알려진 pilot CA 전환/
+복귀를 수행했다. 실제 workload native TLS/SCRAM의5역할 새/옛28P01·금지42501과 API 새/옛 CA·health를 검증했다.
+이미 반입한 v0.259의 exact manifest/CAS rollout·멱등 재실행과 새 image4개 Ready/restart0·TLS/역할 재검사를 수용했다.
+운영 script2/test2·신규13·관련199/199·전체5,706 수집만이다.147개 보존 해시 일치(대용량 이력2테이블 제외),
+예약/hold Unknown1·usage/ledger0·기존 DB/PVC·보호 원문·listener0을 확인했다. 다음은 별도 archive1GiB/API-only
+범위 확정과 store witness/재시작·node ACK/currentness, 외부 client custody·O3/GPU/P2/P3다. 첫 배포판은 미완료다.
+
+**v0.260 이력:** [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md)을 참조한다.
 승인된 fresh 대상/권한14·dry-run4/4·TLS ACK·독립 node ref/content·GPU0/hostPath0 smoke와 임시5 UID 정리/
 receipt/listener0을 수용했다. 실제 노드 image v0.259/schema062이며 제품/시험 소스 변경0·관련135/135·전체5,693
 수집만이다. 제품 rollout/자격·trust/PVC·GPU/정산0이며 actual 복구와 별도 archive 승인은 대기다. 다음은 공식

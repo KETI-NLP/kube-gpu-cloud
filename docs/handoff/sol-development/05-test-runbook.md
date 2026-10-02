@@ -3,6 +3,32 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.261 [실제 자격 회전과 제품 배포](../../design/release-pilot-credential-rollout-v0261.md)는 native typed PodList
+항목의 TypeMeta 생략만 허용하고 비밀번호 미사용 TLS를 positive 증거에서 거절한다. 신규13·최종4파일
+수집/실행/통과199/199/199·55.51초·실패/오류/건너뜀0·경고2다. 전체5,706은1.31초 수집만이며 전수 실행은 아니다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_prepare_release_pilot_credentials.py tests/test_release_pilot_credential_operator.py \
+  tests/test_release_pilot_credential_checks.py tests/test_update_release_pilot_runtime.py
+PYTHONPATH=. .venv/bin/python -m mypy --explicit-package-bases \
+  scripts/run_release_pilot_credential_operator.py scripts/release_pilot_credential_checks.py
+```
+
+실제 회전은 기존 공식 inspect→quiesce/Pod0→database→secret→trust→resume→verify를 고정 private plan으로 수행한다.
+verify-credentials의 loopback 입력은 현재 승인된 실제 workload SCRAM 경로로 전달해야 한다. DB Pod port-forward가
+localhost HBA `trust`를 타면 옛 password 접속을 받아들여 거절/Unknown이며 native TLS만으로 회전을 수용하지 않는다.
+이번 진단은 현재 UID를 확인한 기존 non-root API Pod exec stdio의 TCP byte relay로 같은 DB Service에 연결했다.
+새 Pod/Secret·remote listener·TLS terminator·host observer·HBA 변경 없이 기존 checker를 사용하고 trace는 memfd만 쓴다.
+검사 전후·역할 사이 current 대상/권한·native desired·전체 spec/marker를 재검사하며 private adapter를 설치물로 표시하지 않는다.
+
+actual 제품 v0.259의 exact manifest server dry-run/CAS rollout·멱등 재실행 뒤 새 Pod UID로 TLS/5역할을 재검사했다.
+147개 table/sequence fingerprint는 같지만 scope event/command2테이블은 전체 row hash에서 제외했다.
+Unknown1·usage/ledger0과 DB/PVC 보존을 따로 확인한다. 실제 증거·선행134/146/198·집중12통과를 최종199에 더하지 않는다.
+수정 전 TypeMeta6실패/6통과·password-auth guard1실패·통신 단절/statement timeout·mypy naming 오류도 별도 기록한다.
+다음은 별도 archive/API-only 범위·same-store 재시작/node ACK/currentness, 외부 custody·O3/GPU/P2/P3와 고정 RC 전체 회귀다.
+아래는 이력이다.
+
 v0.260 [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md)은 공식 dry-run/import/node
 verifier/smoke lifecycle을 재사용했다. 제품/시험 소스 변경0·신규0, 최종7파일135/135·34.15초·exit0·실패/오류/
 건너뜀0·경고2이며 전체5,693은1.28초 수집만이다. 최초 PYTHONPATH 누락은 수집 오류7/실행0/exit2이며

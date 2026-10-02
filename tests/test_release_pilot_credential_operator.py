@@ -437,6 +437,55 @@ def test_paginated_list_cannot_prove_pod_zero(tls, tmp_path):
         step(parts, "quiesce")
 
 
+@pytest.mark.parametrize("missing", [("apiVersion",), ("kind",), ("apiVersion", "kind")])
+@pytest.mark.parametrize("consumer", [False, True])
+def test_typed_pod_list_items_may_omit_typemeta_without_losing_consumers(
+    tls, tmp_path, missing, consumer
+):
+    parts = setup_plan(tls, tmp_path)
+    runner = parts[-1]
+    pod = runner.pod(next(iter(runner.deployments)))
+    for key in missing:
+        pod.pop(key)
+    if not consumer:
+        pod["metadata"]["labels"] = {}
+        pod["metadata"]["ownerReferences"] = []
+        pod["spec"]["volumes"] = []
+    runner.extra_pods.append(pod)
+    result = step(parts, "quiesce")
+    assert result["runtime_credential_pods"] == int(consumer)
+    assert result["runtime_pod_zero_observed"] is not consumer
+    assert result["physical_or_gpu_return_proven"] is False
+    effects = list(runner.effects)
+    assert step(parts, "quiesce") == result
+    assert runner.effects == effects
+    if consumer:
+        with pytest.raises(ValueError, match="RuntimePodsRemain"):
+            step(parts, "database")
+        assert runner.effects == effects
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("apiVersion", "apps/v1"),
+        ("apiVersion", ""),
+        ("apiVersion", None),
+        ("kind", "Secret"),
+        ("kind", ""),
+        ("kind", None),
+    ],
+)
+def test_typed_pod_list_explicit_foreign_or_invalid_typemeta_is_rejected(tls, tmp_path, key, value):
+    parts = setup_plan(tls, tmp_path)
+    runner = parts[-1]
+    pod = runner.pod(next(iter(runner.deployments)))
+    pod[key] = value
+    runner.extra_pods.append(pod)
+    with pytest.raises(ValueError, match="ListIncomplete"):
+        step(parts, "quiesce")
+
+
 def test_intent_directory_fsync_failure_precedes_external_effect_and_can_reopen(
     tls, tmp_path, monkeypatch
 ):

@@ -1,4 +1,32 @@
-# v0.260 현재 상태 — 최신 image 실제 반입
+# v0.261 현재 상태 — 실제 자격 회전과 최신 제품 배포
+
+2026-10-02 KST, 기준 `1c3bd70`, 개발·검증 증분 v0.261·실제 제품 image v0.259/schema062다.
+[pilot 자격 회전과 제품 배포](release-pilot-credential-rollout-v0261.md) 및
+[증거](../evidence/release-pilot-credential-rollout-v0261-2026-10-02.json)를 우선한다. 사용자 승인 뒤 현재
+subject/권한·전체4개 spec·UID/RV·DB identity를 확인하고 공식 고정 plan으로 제품 정지/Pod0→DB5역할 원자 회전/
+세션0→Secret CAS·새 API CA/key/cursor와 알려진 pilot client CA 전환→제품 복귀를 수행했다.
+별도 실제 workload 경로의 native TLS/SCRAM에서5역할 새 password 인증·옛28P01·금지42501과 API 새 CA/exact leaf/
+live·ready200/옛 CA 거절을 수용했다. 외부 전체 client custody·옛 인증서 전역 철회는 미확인이다.
+
+실제 PodList의 항목 TypeMeta 생략을 오판한 operator와 localhost `trust`를 password 인증으로 오인할 수 있던
+positive 검사에 방어를 추가했다. 운영 script2/test2 변경·신규13, 최종4파일199/199·55.51초·exit0·실패/오류/
+건너뜀0·경고2다. 전체5,706은1.31초 수집만이며 실제 pilot와 선행134/146/198·집중 시험을 합산하지 않는다.
+이미 반입한 v0.259의 exact manifest server dry-run/CAS rollout·멱등 재실행·현재 spec/비release 자격 보존을
+확인했고10:28:59 UTC 새 image에서도4개 Ready/restart0·TLS/5역할 검사를 통과했다. DB Pod/PVC·DB CA·OIDC·
+Rancher·catalog/archive·source/key/outbox는 유지했다. 새 host observer·권한·PVC·GPU 실행은0이다.
+
+정지/회전/복귀/rollout 전후147개 table/sequence 해시는 같으며 대용량 scope 이력/명령2테이블은 row hash에서
+제외했다. 전체 DB 전수 불변으로 확대하지 않는다.10:32:37 UTC 예약/hold는 Released4·Unknown1, usage/ledger0이다.
+SQL/lock63·동결45·원본11hash·보존35DB를 유지하고 이번 임시 tunnel/listener0을 확인했다.
+
+다음 필수 티켓은 **별도 archive1GiB/API-only 설치 범위 확정→같은 store witness/재시작 readback·node ACK/
+전체 사용자 currentness**다. 외부 trust/credential custody와 bootstrap/복원 입력 수용을 남은 조건으로 기록한다.
+이어 O3 실제 집행 영향/독립 원문·비영 사용자 LWS 정산·지원 GPU·같은 설치 P2·P3/고정 RC 전체 회귀다.
+완료한 자격 회전/image 반입/rollout을 반복하지 않는다. GPU 물리 반환과 첫 배포판은 미수용이다.
+
+아래 v0.260과 과거의 다음 작업은 당시 이력이다.
+
+## v0.260 최신 image 실제 반입
 
 2026-10-02 KST, 기준 `6ef4f3c`, 검증 증분 v0.260·실제 노드 image v0.259/schema062다.
 [최신 image 실제 반입](release-pilot-latest-image-v0260.md)과

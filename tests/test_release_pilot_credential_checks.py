@@ -7,7 +7,7 @@ import ssl
 import subprocess
 import sys
 import threading
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
@@ -376,6 +376,17 @@ def test_native_role_refuses_wrong_identity_or_forbidden_grant(
         finally:
             if fault == "catalog_grant":
                 admin.execute("REVOKE SELECT ON pg_catalog.pg_authid FROM gp_api")
+
+
+def test_tls_without_password_authentication_cannot_prove_rotated_login():
+    connection = SimpleNamespace(
+        pgconn=SimpleNamespace(ssl_in_use=True, used_password=False),
+        transaction=lambda: pytest.fail("trust authentication must be rejected before SQL"),
+    )
+    with pytest.raises(ValueError, match="PasswordAuthenticationNotUsed"):
+        checks.role_positive_and_negative(
+            {}, "api", {}, connector=lambda **kwargs: nullcontext(connection)
+        )
 
 
 def test_admin_and_role_routes_match_before_connection(tls, tmp_path):

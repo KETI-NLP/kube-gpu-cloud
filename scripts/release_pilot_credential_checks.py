@@ -176,6 +176,13 @@ def role_positive_and_negative(kwargs, role, rotation, *, connector=psycopg.conn
                 connection.pgconn.ssl_in_use,
                 "CredentialChecksDatabaseTlsMissing",
             )
+            # A TLS connection via localhost pg_hba trust/certificate auth does
+            # not exercise the rotated password. Native libpq reports whether
+            # password authentication was actually used on this connection.
+            check(
+                connection.pgconn.used_password,
+                "CredentialChecksPasswordAuthenticationNotUsed",
+            )
             with connection.transaction():
                 connection.execute("SET TRANSACTION READ ONLY")
                 connection.execute("SET LOCAL statement_timeout='5s'")
@@ -221,7 +228,12 @@ def role_positive_and_negative(kwargs, role, rotation, *, connector=psycopg.conn
                     check(error.sqlstate == "42501", "CredentialChecksRoleNegativeUnknown")
                 else:
                     raise ValueError("CredentialChecksRoleTooPrivileged")
-        return {"role": role, "new_login_verified": True, "forbidden_catalog_sqlstate": "42501"}
+        return {
+            "role": role,
+            "new_login_verified": True,
+            "password_authentication_used": True,
+            "forbidden_catalog_sqlstate": "42501",
+        }
     except ValueError:
         raise
     except Exception:
