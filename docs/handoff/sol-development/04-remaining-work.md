@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 07:05:39 UTC [제품 복구 gate 감사](../../evidence/release-pilot-recovery-gate-audit-2026-10-02.json):
+실제 제품 namespace의 기존 UID·Deployment4개 desired/Ready1·observed generation과 v0.244 image를 확인했다.
+v0.259 노드 반입은 실제 제품 rollout이 아니다. 제품/시험 소스 변경·pytest 수집/실행·Secret/DB/host 변경0이다.
+기존 authority relay는 공급된 적격 원문의 전달 경로이며 native 집행/외부 profile의 실제 수용을 대신하지 않는다.
+다음은 구체 승인 뒤 current 전체 spec/UID로 공식 자격/API trust 복구 plan 준비·제품4개 유지보수 정지/Pod0·
+DB5역할/세션 회수·Secret CAS·새 API trust/전체 client custody·제품 복귀와 옛 자격 거절/새 TLS·역할 검증이다.
+DB route/CA·schema·OIDC/catalog·DB PVC·원문/Unknown은 보존한다. 승인 대기를 기존 image 승인으로 우회하지 않는다.
+
 2026-10-02 v0.260 [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md): 현재 대상/권한14·
 boot/건강/helper/disk 뒤 승인된 dry-run4/4·TLS ACK·독립 ref/content·CPU0 smoke·임시5 UID 정리/receipt·
 listener0을 수용했다. 실제 노드 image v0.259/schema062다. 제품/시험 소스 변경0·관련135/135·전체5,693 수집만이며

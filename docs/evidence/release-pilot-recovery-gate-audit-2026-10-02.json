@@ -1,0 +1,116 @@
+{
+  "contract": "gpu-platform-release-pilot-recovery-gate-audit/v1",
+  "baseline_commit": "63c37da",
+  "date_kst": "2026-10-02",
+  "milestone": "v0.260",
+  "source_and_database_schema_unchanged": true,
+  "current_product_metadata": {
+    "authority_profile_or_gpu_execution_verified": false,
+    "checked_at_utc": "2026-10-02T07:05:39.302091+00:00",
+    "cluster_object_mutations": 0,
+    "database_contacted": false,
+    "deployments": [
+      {
+        "desired_replicas": 1,
+        "generation": 11,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0244",
+          "gpu-platform-pilot-runtime:local-v0244"
+        ],
+        "name": "gpu-platform-api",
+        "observed_generation": 11,
+        "ready_replicas": 1,
+        "resource_version": "32348367",
+        "uid": "29730f46-a282-4b4b-8768-54eceefce490"
+      },
+      {
+        "desired_replicas": 1,
+        "generation": 10,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0244"
+        ],
+        "name": "gpu-platform-worker",
+        "observed_generation": 10,
+        "ready_replicas": 1,
+        "resource_version": "32348327",
+        "uid": "8c0f276a-2003-4324-b846-916a9516f27d"
+      },
+      {
+        "desired_replicas": 1,
+        "generation": 11,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0244",
+          "gpu-platform-pilot-runtime:local-v0244"
+        ],
+        "name": "gpu-platform-user-serving-worker",
+        "observed_generation": 11,
+        "ready_replicas": 1,
+        "resource_version": "32348362",
+        "uid": "55768247-a7a0-405d-847b-2c11ba30563a"
+      },
+      {
+        "desired_replicas": 1,
+        "generation": 27,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0244",
+          "gpu-platform-pilot-runtime:local-v0244"
+        ],
+        "name": "gpu-platform-serving-scope-worker",
+        "observed_generation": 27,
+        "ready_replicas": 1,
+        "resource_version": "33559320",
+        "uid": "10c2f12f-7a96-456d-959e-3f78257bbfa7"
+      }
+    ],
+    "namespace": "gpu-platform-pilot-release-v0235",
+    "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "product_api_tls_or_health_verified": false,
+    "secrets_read_or_modified": false,
+    "subject": "user-25cp2",
+    "target_identity_matches_import_target": true
+  },
+  "private_metadata_path": "/tmp/gp260.kd7BIk/current-product-metadata-verified.json",
+  "private_metadata_sha256": "be48514896c7c904ef0cbdeec5f6518a183c482ee259f22e08df9e78ad99f275",
+  "initial_diagnostic_namespace_mismatch": {
+    "import_namespace_used_for_product_lookup": true,
+    "product_state_derived_from_failed_lookup": false,
+    "cluster_object_changes": 0
+  },
+  "authority_repository_review": {
+    "allocation_outbox_retains_supplied_snapshots": true,
+    "relay_and_acceptance_reuse_existing_outboxes": true,
+    "relay_receipt_does_not_authorize_settlement_or_physical_release": true,
+    "reviewed_entrypoints_are_not_native_host_enforcement_producers": true,
+    "external_source_profile_inspected": false,
+    "absence_of_cluster_authority_sources_claimed": false
+  },
+  "approval_state": {
+    "new_credential_api_trust_recovery_response_received": false,
+    "separate_archive_install_response_received": false,
+    "image_import_approval_expanded_to_product_credentials": false
+  },
+  "next_required_action": {
+    "namespace": "gpu-platform-pilot-release-v0235",
+    "maintenance": "quiesce four current product Deployments, verify runtime Pod0, rotate five fixed DB roles and recover affected sessions, CAS the runtime Secret, replace compromised API trust/key and cursor, update complete client custody, resume the same four Deployments and verify old credential rejection and new TLS/role access",
+    "preserve": "database route and CA, schema062, bootstrap/OIDC/catalog, DB PVC, raw source history and Unknown accounting",
+    "subsequent": "exact imported v0259 image rollout, then separately approved archive and P1/P2/P3 acceptance"
+  },
+  "tests": {
+    "new": 0,
+    "collected": 0,
+    "executed": 0,
+    "previous_135_passes_not_rerun": true
+  },
+  "documentation_verification": {
+    "requirement_rows": 268,
+    "original_document_hashes": 11,
+    "design_links": 3136,
+    "handoff_documents": 9,
+    "handoff_links": 584,
+    "metadata_file_hash_and_fields_verified": true,
+    "sql_and_lock_files_preserved": 63,
+    "frozen_hashes_preserved": 45,
+    "git_diff_check_passed": true
+  },
+  "first_release_complete": false
+}

@@ -12,6 +12,14 @@ ref/content와 GPU0/hostPath0 비특권 CPU smoke를 수용했다. 임시5객체
 pytest 통과에 더하지 않는다. 이번 제품 rollout/DB·제품 자격/API trust/PVC·GPU·authority/정산·Unknown 해제0이다.
 amd64 image 반입은 arm64/GPU·node-side 관측 ACK/archive·전체 사용자 현재성 수용이 아니다.
 
+07:05:39 UTC의 [제품 복구 gate 재검사](../evidence/release-pilot-recovery-gate-audit-2026-10-02.json)에서 제품 namespace
+`gpu-platform-pilot-release-v0235`의 기존 UID를 전후 대조하고 Deployment4개 모두 desired/Ready1·observed generation
+일치·image v0.244를 확인했다. 반입용 system namespace와 제품 namespace를 혼동한 최초 조회는 실패했으며
+제품 장애나 API 부재로 해석하지 않는다. metadata Ready는 API TLS·DB 역할·사고 복구나 GPU 수용이 아니다.
+이 추가 감사의 제품/시험 소스 변경·pytest 수집/실행·Secret/DB/host 변경0이며 이전135통과를 재실행한 결과가 아니다.
+기존 authority outbox/relay/수용기는 외부의 적격 원문을 받는 경로다. 외부 source-side 집행 profile은 이 감사에서
+조회하지 않았으며 그 부재나 물리 반환을 단정하지 않는다. 제품 회전/별도 archive 승인 응답은 여전히 없다.
+
 actual 자격/API CA·전체 client custody 복구와 별도 archive 승인은 대기다. 다음 필수 작업은 **승인된 exact
 제품 자격/trust 복구·옛 자격 거절·새 TLS/DB5역할·제품 복귀 수용**이다. 이어 이번 image의 exact manifest/CAS
 rollout·영속 archive/same-store 재시작·node ACK/currentness·O3 독립 증거/비영 정산·지원 GPU·같은 설치 P2·
