@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.246 [fresh capture와 정리 복구](../../design/release-pilot-fresh-capture-v0246.md): v0.245 image의 실제
+TLS-ACK import/ref-content·CPU0 smoke와 fresh source의 DurationElapsed30/sequence16·accepted=true를 수용했다.
+same-inode 독립 원복과 source7/Job child·CPU 진단10 UID 정리를 완료했다. trial namespace 종료가 system 정리를 막는
+결함은 DeleteNext만 좁게 분리했다. 권한/CAS/UID·불변 이력·raw Gap/권한false·보호 원문은 유지한다. 제품4개는 v0.244다.
+신규 정리15건과 합성 시계 보정을 시험했다. 최종 관련230/230·전체5,355 수집만이며 최신 전수 통과로 표시하지 않는다.
+**다음 필수 티켓은 P1-O2 fresh retained raw/서명/head 검증→중앙 archive/head/ACK/응답 유실·재전송·재시작/currentness**다.
+이번 central transport/DB 재조회/정산/Unknown 해제0이며 public admission/GPU 검증은 아니다. O3 실제 독립 source/provider와
+same-attempt reviewer 정산의 실행 가능성을 함께 확인한다. 이어 공식 사용자 여정·지원 GPU·P2/P3를 따른다.
+아래 v0.245와 과거의 다음 작업은 당시 이력이다.
+
 2026-10-02 검토 기준 `8b40338`의 [개발과 복구 절차 수정계획](../../design/release-simplification-revision-plan.md)을 저장했다.
 기존 티켓·완료 기준은 유지한다. 생성/정리와 최초 기동/복구 조건 분리는 필요한 수용 결함에 적용하는 조건부 항목이며,
 Credit tenant 보호를 프로젝트 단위로 단순 축소하지 않는다. 공식 CLI는 기존 중앙 경로와 journal을 재사용한다.

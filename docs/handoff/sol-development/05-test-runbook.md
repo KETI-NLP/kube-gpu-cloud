@@ -3,6 +3,14 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.246의 [fresh capture와 정리 복구](../../design/release-pilot-fresh-capture-v0246.md)는 source7의 기존 journal을
+재사용한다. DeleteNext에서만 trial namespace의 동일 UID 종료/정확한404를 허용하며403/500·replacement·current 권한
+철회·boot/CAS 변경은 거절한다. 생성/관측/recovery 조건이나 host 원복 판정은 낮추지 않는다. source fixture15건은
+응답 유실/재시작·추가 DELETE0·transport/UID/권한 경계를 검증한다. interrupt/partial-frame 등 합성 입력은 wall50ms에
+의존하지 않고 입력 전달 후 idle에서 만료하는 결정적 시계를 사용한다. 제품 deadline/Gaps는 변경하지 않는다.
+receipt는 journal 내부 private 경로에 쓴다. API cleanup과 독립 socket 원복/보호 outbox 보존은 별도로 기록한다.
+최신 전체 수집과 실제 관련 통과는 연결 증거를 따르며 이전 전수·중복 cohort를 합산하지 않는다.
+
 v0.245 [승인된 actual/current062 복원](../../design/release-pilot-approved-recovery-source-v0245.md)의 archive는 exact 민감 반출
 승인 뒤 private0700/0600 목적지에만 둔다. exported snapshot·pg_dump terminal exit0·bytes/SHA/TOC를 확인하고 성공 archive의
 local 단계만 재개할 수 있다. 실패 dump/연결 실패 receipt는 보존하고 유효 backup으로 세지 않는다. canonical JSON timestamp

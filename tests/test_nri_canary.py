@@ -538,7 +538,9 @@ def test_synchronized_runtime_writes_one_durable_ready_receipt(material):
 
 
 @pytest.mark.parametrize("failure", ["terminal-sink", "interrupt", "shutdown", "partial-frame"])
-def test_bounded_capture_never_completes_after_unplanned_or_nondurable_end(material, failure):
+def test_bounded_capture_never_completes_after_unplanned_or_nondurable_end(
+    material, failure, monkeypatch
+):
     source, secret, path, registered, _, identity = material
     frames = [
         pack(Frame(RUNTIME, 1, 2, message("ttrpc.Response")().SerializeToString())),
@@ -557,6 +559,20 @@ def test_bounded_capture_never_completes_after_unplanned_or_nondurable_end(mater
     if failure == "partial-frame":
         frames.append(callback_frame(5, "Shutdown", message("Empty")())[:3])
     connection = ScriptedConnection(frames)
+    # Do not let host signing/fsync latency consume the 50ms fixture deadline
+    # before the failure frame is delivered. Expire only after the scripted input.
+    clock = [0.0]
+    remaining_frames = iter(frames)
+
+    def scripted_recv(_limit):
+        try:
+            return next(remaining_frames)
+        except StopIteration:
+            clock[0] = 1.0
+            raise TimeoutError from None
+
+    connection.recv = scripted_recv
+    monkeypatch.setattr(nri_canary.time, "monotonic", lambda: clock[0])
     _, box = open_source(source, secret, path, identity=identity)
     original_append = box.append
 

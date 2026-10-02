@@ -454,6 +454,164 @@ def delete_all(api, journal):
     return results
 
 
+@pytest.mark.parametrize("trial_state", ["deleting", "absent"])
+def test_known_uid_cleanup_outlives_trial_namespace_and_resumes_response_loss(
+    tmp_path, trial_state
+):
+    _target, _source, options, plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    trial = journal.target["trial_namespace"]
+    if trial_state == "absent":
+        del api.namespaces[trial]
+    else:
+        api.namespaces[trial]["metadata"]["deletionTimestamp"] = "2026-10-02T02:34:00Z"
+    api.delete_response_loss = "ServiceAccount"
+    with pytest.raises(OSError, match="delete response loss"):
+        lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    journal.close()
+    journal = reopen(options, plan, directory)
+    deleted = len([call for call in api.calls if call[0] == "DELETE"])
+    result = lifecycle.delete_next_object(
+        api, journal, expected_subject=SUBJECT, expected_event_head=journal.snapshot()["event_head"]
+    )
+    assert result["api_object_absent"] is True
+    assert result["delete_request_issued"] is False
+    assert len([call for call in api.calls if call[0] == "DELETE"]) == deleted
+    snapshot = journal.snapshot()
+    assert snapshot["api_objects_cleanup_complete"] is True
+    for field in (
+        "socket_restore_verified",
+        "runtime_synchronized_verified",
+        "physical_or_gpu_release_verified",
+        "allocation_or_fence_authority",
+        "accounting_or_credit_authority",
+    ):
+        assert snapshot[field] is False
+    journal.close()
+
+
+@pytest.mark.parametrize("failure", ["replacement", "subject", "access", "boot", "stale_head"])
+def test_cleanup_trial_absence_keeps_identity_authorization_and_cas(tmp_path, failure):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    del api.namespaces[journal.target["trial_namespace"]]
+    head = journal.snapshot()["event_head"]
+    error = ""
+    if failure == "replacement":
+        api.namespaces[journal.target["trial_namespace"]] = namespace(
+            journal.target["trial_namespace"], str(uuid4())
+        )
+        error = "TargetChanged"
+    elif failure == "subject":
+        api.subject = "other-subject"
+        error = "SubjectChanged"
+    elif failure == "access":
+        api.allowed = False
+        error = "AccessDenied"
+    elif failure == "boot":
+        api.node["status"]["nodeInfo"]["bootID"] = str(uuid4())
+        error = "TargetChanged"
+    else:
+        head = "0" * 64
+        error = "HeadChanged"
+    with pytest.raises(ValueError, match=error):
+        lifecycle.delete_next_object(
+            api, journal, expected_subject=SUBJECT, expected_event_head=head
+        )
+    assert not any(call[0] == "DELETE" for call in api.calls)
+    assert journal.snapshot()["created_count"] == 1
+    journal.close()
+
+
+@pytest.mark.parametrize("trial_state", ["deleting", "absent"])
+def test_create_and_observation_transport_still_require_current_trial(tmp_path, trial_state):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    if trial_state == "absent":
+        del api.namespaces[journal.target["trial_namespace"]]
+    else:
+        api.namespaces[journal.target["trial_namespace"]]["metadata"]["deletionTimestamp"] = "now"
+    with pytest.raises((ValueError, KubernetesError)):
+        lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    assert not any(call[0] == "POST" for call in api.calls)
+    api.scope_verified = False
+    with pytest.raises((ValueError, KubernetesError)):
+        lifecycle.verify_transport_target(api, journal.target, journal.expected_runtime)
+    assert api.scope_verified is False
+    journal.close()
+
+
+def test_reviewed_cleanup_transport_uses_cleanup_only_snapshot(tmp_path, monkeypatch):
+    _target, _source, options, plan, directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    del api.namespaces[journal.target["trial_namespace"]]
+    head = journal.snapshot()["event_head"]
+    journal.close()
+    api.scope_verified = False
+    monkeypatch.setattr(lifecycle, "PilotTLSConfig", lambda *args, **kwargs: object())
+    result = lifecycle.run_lifecycle_step(
+        directory,
+        plan,
+        options,
+        SUBJECT,
+        ca_file="/private/ca",
+        token_file="/private/token",
+        expected_event_head=head,
+        action="DeleteNext",
+        transport_factory=lambda _config: api,
+    )
+    assert result["transport"]["two_equal_target_snapshots"] is True
+    assert result["actual_create_issued"] is False
+    assert result["actual_delete_issued"] is True
+    assert result["allocation_or_fence_authority"] is False
+    assert result["accounting_or_credit_authority"] is False
+
+
+@pytest.mark.parametrize("status", [403, 500, None])
+def test_cleanup_does_not_treat_trial_transport_errors_as_absence(tmp_path, status):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    request = api.request
+
+    def failing_request(method, path, body=None, **kwargs):
+        if path == "/api/v1/namespaces/" + journal.target["trial_namespace"]:
+            if status is None:
+                return None  # Malformed 2xx response is not an exact404 absence.
+            raise KubernetesError(status)
+        return request(method, path, body, **kwargs)
+
+    api.request = failing_request
+    if status is None:
+        with pytest.raises(ValueError, match="TargetChanged"):
+            lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    else:
+        with pytest.raises(KubernetesError) as caught:
+            lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+        assert caught.value.status == status
+    assert not any(call[0] == "DELETE" for call in api.calls)
+    journal.close()
+
+
+@pytest.mark.parametrize("changed_namespace", ["kube-system", "system"])
+def test_cleanup_trial_absence_does_not_relax_owning_namespace_identity(
+    tmp_path, changed_namespace
+):
+    _target, _source, _options, _plan, _directory, journal = setup(tmp_path)
+    api = API(journal.target)
+    lifecycle.create_next_object(api, journal, expected_subject=SUBJECT)
+    del api.namespaces[journal.target["trial_namespace"]]
+    name = journal.target["system_namespace"] if changed_namespace == "system" else "kube-system"
+    api.namespaces[name]["metadata"]["uid"] = str(uuid4())
+    with pytest.raises(ValueError, match="TargetChanged"):
+        lifecycle.delete_next_object(api, journal, expected_subject=SUBJECT)
+    assert not any(call[0] == "DELETE" for call in api.calls)
+    journal.close()
+
+
 def test_stage_barrier_full_create_terminal_and_reverse_uid_cleanup(tmp_path):
     _target, source, options, plan, directory, journal = setup(tmp_path)
     api = API(journal.target)

@@ -1,4 +1,31 @@
-# v0.245 현재 상태 — 승인 actual source·빈 scope 정리·현재062 격리 복원
+# v0.246 현재 상태 — fresh NRI 계획 종료 수용과 정리 복구
+
+2026-10-02 KST, 기준 `dbe5637`/제품 package `8b40338`/schema062.
+[fresh capture와 정리 보정](release-pilot-fresh-capture-v0246.md) 및
+[실제 증거](../evidence/release-pilot-fresh-capture-v0246-2026-10-02.json)를 우선한다.
+offline wheel7/설치511파일·CLI25 검증, v0.245 image 실제 TLS-ACK 반입/ref-content·GPU0/hostPath0 CPU smoke를 완료했다.
+첫 TLS allow-client 오지정 실패와 조기 verifier 거절을 분리하고 fresh attempt로 성공했다. 임시4/1/실패4 UID 정리는 완료다.
+제품4개 Deployment는 여전히 v0.244이며 새 observer image 수용을 제품 rollout으로 표시하지 않는다.
+
+fresh CPU LWS 두 rank sum20과 새 source 신원을 연결했다. stage와30초 observer는 실제 accepted=true·exit0/restart0,
+DurationElapsed/sequence16/head·ready/coordinator 최종 restore를 수용했다. 독립 dev26/inode3089194/0:0/0755 원복을
+확인했으며 raw Gap·모든 회계/반환 권한false·노드 protected 원문/key/outbox를 보존한다. 공개 admission/정산은 false다.
+진단 namespace 정상 종료가 system knownUID 정리를 막는 실제 결함을 좁게 보정했다. DeleteNext만 동일 trial UID 종료/404
+부재를 허용하며 현재 권한·cluster/system/node/boot/건강·exact UID/spec·CAS·복구 보고·불변 이력을 유지한다.
+같은 journal 재개로 source7/Job child·diagnostic10 정리를 완료했다. 신규 정리15건과 결정적 합성 실패 시계를 검증했다.
+최종10파일 관련230/230(63.35초·exit0·실패/오류/건너뜀0·경고2), 전체5,355 수집만(1.32초)을 확인했다.
+시험 시계 보정 전 실패와 중복 cohort는 연결 증거에 분리했다. 이전 전수 통과를 최신 전수로 표시하지 않는다.
+02:38:47 UTC 독립 GET의 제품4개 Available1/Ready/restart0·임시 객체 부재·같은 inode 원복을 확인했다.
+이번 중앙 DB 재조회/정산/Unknown 해제0이며 보존35DB·SQL001..062·uv.lock·원본11/동결45는 변경하지 않았다.
+
+다음 필수 티켓은 **P1-O2 fresh retained raw/서명/head→중앙 archive/head/ACK/응답유실·재전송·재시작/currentness**다.
+동시에 O3 실제 독립 allocation/fence 출처·same-attempt 현재 reviewer 정산을 검토한다. 종료된 Gap 수신은 현재성이나
+물리 반환 근거가 아니다. 새 source로 과거 Unknown을 소급 증명하지 않는다. 지원 GPU의 amd64/arm64 workload·observer
+호환성과 범위를 확인하고 공식 API/CLI 사용자 정산·P2/P3를 이어간다. 첫 배포판은 미완료다.
+
+아래는 v0.245 이전 실행 이력이다. 과거 다음 작업·미수용 source를 현재 결과와 혼동하지 않는다.
+
+## v0.245 승인 actual source와 현재062 격리 복원
 
 2026-10-02 수정 방향을 [개발과 복구 절차 수정계획](release-simplification-revision-plan.md)으로 저장했다.
 검토 기준은 `8b40338`이며 제품 목표·P1→P2→P3 순서·기존 안전 경계를 유지한다. 계획 종료 보정의 실제 수용과

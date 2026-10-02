@@ -4,6 +4,12 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.246:** [fresh NRI 계획 종료와 정리 복구](../../design/release-pilot-fresh-capture-v0246.md)를 우선한다.
+새 observer v0.245 실제 반입/CPU smoke·fresh capture accepted=true·독립 same-inode 원복·source7/진단10 UID 정리를
+완료했다. 제품4개는 아직 v0.244이며 raw Gap/회계 권한false·보호 원문을 유지한다. 다음 필수 티켓은 P1-O2의 retained
+원문/서명/head와 중앙 archive/head/ACK/재전송/currentness다. 최신 시험 수와 미완료 조건은 status/연결 증거를 따른다.
+아래 기록은 실행 당시의 이력이다.
+
 **최신 2026-10-02:** [승인 actual/source/현재062 복원](../../design/release-pilot-approved-recovery-source-v0245.md)을 우선한다.
 source 감사는 v0.245, actual image는 v0.244/schema062다. 새 빈 scope11 UID 정리/Absent68과 current062 backup의142테이블/
 4,158,902행·sequence6 exact 격리 복원을 완료했다. 실제 NRI 원문16과 독립 same-inode 원복/source7 cleanup은 확인했지만

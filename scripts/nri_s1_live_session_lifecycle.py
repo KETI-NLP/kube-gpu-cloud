@@ -1168,7 +1168,7 @@ class LiveSessionLifecycleJournal:
         return receipt, digest(receipt)
 
 
-def _target_snapshot(api, target, expected_runtime, *, require_verified=True):
+def _target_snapshot(api, target, expected_runtime, *, require_verified=True, cleanup_only=False):
     if require_verified:
         check(
             getattr(api, "scope_verified", False) is True,
@@ -1181,19 +1181,34 @@ def _target_snapshot(api, target, expected_runtime, *, require_verified=True):
     )
     cluster = api.request("GET", "/api/v1/namespaces/kube-system")
     system = api.request("GET", "/api/v1/namespaces/" + target["system_namespace"])
-    trial = api.request("GET", "/api/v1/namespaces/" + target["trial_namespace"])
+    trial_absent = False
+    try:
+        trial = api.request("GET", "/api/v1/namespaces/" + target["trial_namespace"])
+    except KubernetesError as error:
+        if not cleanup_only or error.status != 404:
+            raise
+        trial = None
+        trial_absent = True
     node = api.request("GET", "/api/v1/nodes/" + target["node"])
     try:
         for row, name, uid in (
             (cluster, "kube-system", target["cluster_uid"]),
             (system, target["system_namespace"], target["system_namespace_uid"]),
-            (trial, target["trial_namespace"], target["trial_namespace_uid"]),
         ):
             check(
                 row["kind"] == "Namespace"
                 and row["metadata"]["name"] == name
                 and row["metadata"]["uid"] == uid
                 and row["metadata"].get("deletionTimestamp") is None,
+                "LiveSessionLifecycleTargetChanged",
+            )
+        check(trial is not None or trial_absent, "LiveSessionLifecycleTargetChanged")
+        if not trial_absent:
+            check(
+                trial["kind"] == "Namespace"
+                and trial["metadata"]["name"] == target["trial_namespace"]
+                and trial["metadata"]["uid"] == target["trial_namespace_uid"]
+                and (cleanup_only or trial["metadata"].get("deletionTimestamp") is None),
                 "LiveSessionLifecycleTargetChanged",
             )
         conditions = {value["type"]: value["status"] for value in node["status"]["conditions"]}
@@ -1226,16 +1241,31 @@ def _target_snapshot(api, target, expected_runtime, *, require_verified=True):
         "ready": True,
         "pressure": False,
     }
+    if cleanup_only:
+        # Only known-UID API cleanup may outlive the diagnostic workload namespace.
+        # This does not relax creation, observation, host recovery or authority checks.
+        safe["trial_namespace_state"] = (
+            "Absent"
+            if trial is None
+            else "Deleting"
+            if trial["metadata"].get("deletionTimestamp") is not None
+            else "Current"
+        )
+        safe["cleanup_only"] = True
     return safe, digest(safe)
 
 
-def verify_transport_target(api, target, expected_runtime):
+def verify_transport_target(api, target, expected_runtime, *, cleanup_only=False):
     check(
         getattr(api, "scope_verified", None) is False,
         "LiveSessionLifecycleTransportAlreadyVerified",
     )
-    first, first_digest = _target_snapshot(api, target, expected_runtime, require_verified=False)
-    second, second_digest = _target_snapshot(api, target, expected_runtime, require_verified=False)
+    first, first_digest = _target_snapshot(
+        api, target, expected_runtime, require_verified=False, cleanup_only=cleanup_only
+    )
+    second, second_digest = _target_snapshot(
+        api, target, expected_runtime, require_verified=False, cleanup_only=cleanup_only
+    )
     check(first == second and first_digest == second_digest, "LiveSessionLifecycleTargetChanged")
     api.scope_verified = True
     return {
@@ -2300,7 +2330,9 @@ def delete_next_object(api, journal, *, expected_subject, expected_event_head=No
     operation = operations[0]
     index = operation["index"]
     item = journal.plan[index]
-    before, before_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    before, before_digest = _target_snapshot(
+        api, journal.target, journal.expected_runtime, cleanup_only=True
+    )
     _authority(api, expected_subject, verb="get", item=item)
     if index == STAGE_INDEX:
         _authority(
@@ -2316,7 +2348,9 @@ def delete_next_object(api, journal, *, expected_subject, expected_event_head=No
         check(operation["delete_intent"], "LiveSessionLifecycleMissingBeforeDeleteIntent")
         children_absent = index != STAGE_INDEX or _children_absent(api, journal)
         if not children_absent:
-            after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+            after, after_digest = _target_snapshot(
+                api, journal.target, journal.expected_runtime, cleanup_only=True
+            )
             check(
                 before == after and before_digest == after_digest,
                 "LiveSessionLifecycleTargetChanged",
@@ -2340,7 +2374,9 @@ def delete_next_object(api, journal, *, expected_subject, expected_event_head=No
             == "AbsenceDurable",
             "LiveSessionLifecycleAbsenceNotNew",
         )
-        after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+        after, after_digest = _target_snapshot(
+            api, journal.target, journal.expected_runtime, cleanup_only=True
+        )
         check(
             before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged"
         )
@@ -2356,7 +2392,9 @@ def delete_next_object(api, journal, *, expected_subject, expected_event_head=No
     check(safe["uid"] == operation["uid"], "LiveSessionLifecycleReplacementProtected")
     _inventory(api, journal, states)
     if operation["delete_intent"] and current["metadata"].get("deletionTimestamp") is not None:
-        after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+        after, after_digest = _target_snapshot(
+            api, journal.target, journal.expected_runtime, cleanup_only=True
+        )
         check(
             before == after and before_digest == after_digest,
             "LiveSessionLifecycleTargetChanged",
@@ -2382,7 +2420,9 @@ def delete_next_object(api, journal, *, expected_subject, expected_event_head=No
         "LiveSessionLifecycleDeleteReplyNotDurable",
     )
     observed = _get_optional(api, item)
-    after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    after, after_digest = _target_snapshot(
+        api, journal.target, journal.expected_runtime, cleanup_only=True
+    )
     check(before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged")
     children_absent = index != STAGE_INDEX or _children_absent(api, journal)
     absent = observed is None and children_absent
@@ -2463,7 +2503,9 @@ def run_lifecycle_step(
         check(before["event_head"] == expected_event_head, "LiveSessionLifecycleHeadChanged")
         config = PilotTLSConfig(journal.target, ca_file=ca_file, token_file=token_file)
         api = transport_factory(config)
-        transport = verify_transport_target(api, journal.target, journal.expected_runtime)
+        transport = verify_transport_target(
+            api, journal.target, journal.expected_runtime, cleanup_only=action == "DeleteNext"
+        )
         functions = {
             "CreateNext": create_next_object,
             "ReconcileCreate": reconcile_create_response,
