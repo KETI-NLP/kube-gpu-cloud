@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.260 [최신 image 실제 반입](release-pilot-latest-image-v0260.md)은 R4/R5의 승인된 준비 단계를
+기존 공식 도구와 내구 journal로 수용했다. fresh 환경/권한14·dry-run4/4·TLS ACK·독립 ref/content·CPU0 smoke·
+임시5 UID 정리/receipt/listener0을 확인했다. 관련135/135·전체5,693 수집만이며 제품 rollout·사고 복구·GPU·정산은
+아니다. actual 복구와 별도 archive 승인은 대기다. 다음은 공식 자격/API trust·전체 client custody/제품 복귀 수용과
+이번 image CAS rollout이며 완료한 반입을 반복하지 않는다. 같은 설치 P1/P2/P3와 첫 배포판 종료 조건은 유지한다.
+
 2026-10-02 v0.259 [목표 manifest와 최신 image](release-target-manifest-image-v0259.md)는 R4/R5의 실제
 배포 준비 결함에 적용했다. host/image Python 불일치를 기존 exact 검사가 거절했고 공식 manifest에 명시 target 쌍을
 추가해 수작업 JSON 수정을 없앴다. 최신 Client와 함께 amd64 image/wheel/설치512·CLI25·native TLS를 local 수용했다.

@@ -3,6 +3,25 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.260 [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md)은 공식 dry-run/import/node
+verifier/smoke lifecycle을 재사용했다. 제품/시험 소스 변경0·신규0, 최종7파일135/135·34.15초·exit0·실패/오류/
+건너뜀0·경고2이며 전체5,693은1.28초 수집만이다. 최초 PYTHONPATH 누락은 수집 오류7/실행0/exit2이며
+선행 다른7파일124통과·23.43초와 합산하지 않는다. 실제 반입/CPU smoke도 pytest 합계가 아니다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_serve_exact_artifact.py tests/test_render_nri_s1_secure_import.py \
+  tests/test_nri_s1_secure_import_dryrun.py tests/test_nri_s1_secure_import_lifecycle.py \
+  tests/test_verify_nri_s1_node_import.py tests/test_render_nri_s1_no_hostpath_smoke.py \
+  tests/test_nri_s1_no_hostpath_smoke_lifecycle.py
+```
+
+TLS download1/내구 ACK·same Pod terminal/표식·독립 ref/content·GPU0/hostPath0 smoke·known UID cleanup/
+receipt/listener0을 구분한다. 최초 adapter 입력·관찰 helper 오류는 임시 진단 코드의 오류이며 제품 결함이 아니다.
+같은 live 서버/Pod를 관찰했고 재반입하지 않았다. 제품 자격/trust/PVC·GPU·Unknown 변경0이며 next는 승인된
+actual 복구/TLS/역할·전체 client custody·제품 복귀→이번 image CAS rollout·archive/node ACK·P1/P2/P3다.
+아래는 이력이다.
+
 v0.259 [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)는 명시 target의19건과
 v0.259 rollout10건을 추가했다. 최종9파일229/229·117.89초·exit0·실패/오류/건너뜀0·경고2, 전체5,693 수집만이다.
 image의 설치512·CLI25·native TLS fixture와 archive 검증은 pytest 합계에 넣지 않는다. 초기51/19/209통과와 host/image

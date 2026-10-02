@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.259:** [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)를 우선한다.
+**최신 v0.260:** [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md)을 우선한다.
+승인된 fresh 대상/권한14·dry-run4/4·TLS ACK·독립 node ref/content·GPU0/hostPath0 smoke와 임시5 UID 정리/
+receipt/listener0을 수용했다. 실제 노드 image v0.259/schema062이며 제품/시험 소스 변경0·관련135/135·전체5,693
+수집만이다. 제품 rollout/자격·trust/PVC·GPU/정산0이며 actual 복구와 별도 archive 승인은 대기다. 다음은 공식
+제품 자격/API trust·전체 client custody·제품 복귀 수용, 이번 image exact manifest/CAS rollout·archive/node ACK/
+currentness·O3/GPU/P2/P3다. 완료한 반입을 반복하지 않는다. 첫 배포판은 미완료다. 아래는 이력이다.
+
+**v0.259 이력:** [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)를 참조한다.
 host/image Python 불일치를 거절한 뒤 공식 manifest에 target 쌍을 추가했다. 최신 Client 포함 새 amd64 image의
 wheel7/source/설치512·CLI25·native TLS CA/redirect 거절과 관련229/229를 수용했다. 전체5,693은 수집만이다.
 actual 반입/rollout·자격/trust/PVC·GPU/정산0이다. 다음은 fresh 대상/권한/disk/helper 후 승인된 최신 image

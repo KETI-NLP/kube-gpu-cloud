@@ -1,4 +1,25 @@
-# v0.259 현재 상태 — 목표 manifest와 최신 offline image
+# v0.260 현재 상태 — 최신 image 실제 반입
+
+2026-10-02 KST, 기준 `6ef4f3c`, 검증 증분 v0.260·실제 노드 image v0.259/schema062다.
+[최신 image 실제 반입](release-pilot-latest-image-v0260.md)과
+[증거](../evidence/release-pilot-latest-image-v0260-2026-10-02.json)를 우선한다. fresh 대상/subject·권한14·
+boot/건강/helper/disk를 확인한 뒤 승인된 dry-run4/4·TLS download1/내구 ACK·import exit0/restart0·독립
+ref/content와 GPU0/hostPath0 비특권 CPU smoke를 수용했다. 임시5객체 known UID 정리·receipt/listener0과
+불필요한 임시 credential 사본3개 삭제를 확인했다. node image와 보호 source/key/outbox는 보존한다.
+
+제품/시험 소스 변경0·신규0, 최종7파일135/135(34.15초·exit0·실패/오류/건너뜀0·경고2)이다.
+전체5,693은1.28초 수집만이며 최초 PYTHONPATH 수집 오류7/실행0과 선행124통과는 별도다. 실제 반입·smoke를
+pytest 통과에 더하지 않는다. 이번 제품 rollout/DB·제품 자격/API trust/PVC·GPU·authority/정산·Unknown 해제0이다.
+amd64 image 반입은 arm64/GPU·node-side 관측 ACK/archive·전체 사용자 현재성 수용이 아니다.
+
+actual 자격/API CA·전체 client custody 복구와 별도 archive 승인은 대기다. 다음 필수 작업은 **승인된 exact
+제품 자격/trust 복구·옛 자격 거절·새 TLS/DB5역할·제품 복귀 수용**이다. 이어 이번 image의 exact manifest/CAS
+rollout·영속 archive/same-store 재시작·node ACK/currentness·O3 독립 증거/비영 정산·지원 GPU·같은 설치 P2·
+P3/고정 RC 전체 회귀다. 완료한 image 반입을 반복하지 않는다. 첫 배포판과 기존 사고 복구는 미완료다.
+
+아래 v0.259와 과거의 다음 작업은 당시 이력이다.
+
+## v0.259 목표 manifest와 최신 offline image
 
 2026-10-02 KST, 기준 `621fa2c`, 개발·로컬 후보 image v0.259/schema062다.
 [목표 manifest와 최신 image](release-target-manifest-image-v0259.md) 및

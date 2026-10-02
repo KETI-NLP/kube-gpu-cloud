@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.260 [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md): 현재 대상/권한14·
+boot/건강/helper/disk 뒤 승인된 dry-run4/4·TLS ACK·독립 ref/content·CPU0 smoke·임시5 UID 정리/receipt·
+listener0을 수용했다. 실제 노드 image v0.259/schema062다. 제품/시험 소스 변경0·관련135/135·전체5,693 수집만이며
+제품 rollout/DB·제품 자격/API trust/PVC·GPU/정산·Unknown 변경0이다. **다음은 승인된 exact 제품 자격/API trust·
+전체 client custody 복구와 옛 자격 거절/새 TLS·DB5역할·제품 복귀 수용**이다. actual 복구와 별도 archive 승인 응답은
+대기다. 이어 이번 image exact manifest/CAS rollout·영속 archive/node ACK/currentness·O3 비영 정산·지원 GPU/P2/P3다.
+완료한 반입을 반복하거나 amd64 CPU smoke를 GPU/arm64·사용자 수용으로 확대하지 않는다. 아래는 이력이다.
+
 2026-10-02 v0.259 [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md): 실제
 host/image Python 불일치를 확인하고 기존 공식 manifest의 target 쌍을 구현했다. 최신 Client 포함 새 amd64 후보의
 wheel7/source/설치512·CLI25·native TLS redirect/CA 거절을 수용했다. 신규29·관련229/229·전체5,693 수집만이다.

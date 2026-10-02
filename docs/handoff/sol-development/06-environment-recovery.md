@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-v0.259의 [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)를 우선한다.
+v0.260의 [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md)을 우선한다.
+2026-10-02 fresh 고정 target/subject·권한14·boot/건강/helper/disk를 대조하고 v0.259 amd64 image를 workstation1에
+승인된 TLS-ACK로 반입했다. 독립 node ref/content·GPU0/hostPath0 smoke·임시5 UID cleanup/receipt·listener0을
+수용했다. private `/tmp/gp260.kd7BIk`의 plan/journal/receipt와 원본 kubeconfig·노드 image·보호 source/key/outbox는
+보존했다. exact 임시 credential 사본3개만 삭제했고 복구 보장/secure erasure를 주장하지 않는다.
+actual 제품 DB/자격/API trust/PVC·GPU·정산·Unknown 변경0이다. 제품 v0.244는 과거 GET 이력이며 이번 건강
+재조회가 아니다. 기존 노출 사고와 actual 복구·전체 client custody/별도 archive 승인은 계속 미해결이다.
+next는 공식 actual 복구 수용→이번 image CAS rollout→archive/node ACK·O3/GPU/P2/P3이며 반입을 반복하지 않는다.
+아래는 이력이다.
+
+v0.259의 [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)를 참조한다.
 새 local-v0259는 최신 Client/target 명령 보정이 포함된 개발 host amd64 후보다. config ID·source SHA·wheel/설치512·
 target3.12.14/x86_64·CLI25·native TLS fixture를 확인했고 tar/gzip은 private `/tmp/gp259.M4706S`에 보존한다.
 최초 실패 local-v0257과 기존 base/v0.254 tag는 유지한다. 기존 node v0.254·제품 v0.244는 이번 건강 재조회가 아니다.
