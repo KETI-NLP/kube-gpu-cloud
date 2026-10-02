@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.270:** [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md)을 우선한다. 원래 Secret/key
+**최신 v0.271:** [Credit 월 구분 시험 보정](../../design/credit-management-contract.md)과
+[검증 기록](../../evidence/credit-month-regression-v0271-2026-10-03.json)을 우선한다. 전체 회귀에서 고정9월 fixture를
+현재 월 잔액과 비교하던 실패를 재현하고 내구 지급 시각의 현재/이전 월 두 사례로 수정했다. 관련3파일46/46·
+261.42초·exit0이며 제품 source/API/SQL은 그대로다. 수정 후 전체6,086은 수집만이고 앞선6,085건의8개 전체
+실행은 아직 진행 중이다. 다음은 같은 handle의 종료 결과/현재 SHA 대조 뒤 actual O2/O3·GPU·같은 설치 P2/P3·
+고정 RC다. 동일 승인 범위는 재승인하지 않으며 package v0.263·image v0.259/schema062·첫 배포판 미완료를 유지한다.
+
+**v0.270 이력:** [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md)을 우선한다. 원래 Secret/key
 없이 기존 receipt·readonly journal/snapshot을 검증하고 relay 등록/계획 종료/head와 연결했다. 실제3 identity 부재·
 source Pod list2 빈 결과와 원래 이력 bytes 불변을 확인했다. 호스트 전체 writer 부재/승인/fence는 false다.
 신규43·최종6파일304/304·전체6,085 수집만이다. node 원본/socket·source HTTP·Secret 전달·DB 직접 접속·영속 객체/

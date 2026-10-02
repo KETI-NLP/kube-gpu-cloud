@@ -1,4 +1,23 @@
-# v0.270 현재 상태 — 관리 capture 이력과 현재 API 범위
+# v0.271 현재 상태 — Credit 월 구분 시험 보정
+
+2026-10-03 KST, 기준 `f7cd4a4`. [기존 Credit 계약](credit-management-contract.md)과
+[검증 기록](../evidence/credit-month-regression-v0271-2026-10-03.json)을 우선한다. 누적 변경의 전체 로컬 회귀를
+8개 비중복 파일 묶음으로 시작했고, 고정 2026년9월 사용량을 현재 월 잔액과 비교하던 시험 실패를 독립 새 DB에서
+재현했다. 제품의 월별 집계는 변경하지 않고 지급 이력 시각을 사용한 현재 월/이전 월 두 사례로 보정했다.
+기존 snapshot 격리·38자리 정수·불변 Charge 이력과 현재 권한 검사는 유지한다. 제품 source/API/SQL 변경0이다.
+
+최종 Credit3파일은 수집/실행/통과46/46/46·261.42초·exit0·실패/오류/건너뜀0·경고2다. 수정 후 전체6,086은
+1.69초 수집만이며, 앞선6,085건 전체 실행의 최종 결과는 아직 미확정이다. 초기 독립1실패·파일명 오류 exit4/
+실행0과 private audit import 오류는 최종 성공에 더하지 않는다. Ruff/format853·mypy 제품440·OpenAPI/두 proto
+검사는 통과했다. SQL/lock63·원본11·동결45를 유지하며 cluster/host/자격 전달·managed DB/실제 GPU/제품 회계 변경0이다.
+package v0.263·actual image v0.259/schema062는 그대로다. 이 보정은 실제 수용이나 최종 RC가 아니다.
+
+다음은 **같은 살아 있는 전체 회귀 handle의 종료 결과와 현재 소스 범위를 대조**하는 것이다. 관측 시간 초과만으로
+재시작하지 않는다. 이어 P1-O2 실제 node ACK/witness·동일 원본 재시작·UID 정리, 사용자 LWS 전체 현재성,
+O3 독립 증거/비영 정산·지원 GPU·동일 설치 P2/P3·고정 RC를 수용해야 한다. 이미 승인된 동일 범위는 반복 승인하지
+않으며 새 host 쓰기/source 자격 목적지의 변경분을 대조한다. 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.270 관리 capture 이력과 현재 API 범위
 
 2026-10-03 KST, 기준 `b63410a`. [관리 capture 범위 검증](observation-capture-check-v0270.md)과
 [검증 기록](../evidence/observation-capture-check-v0270-2026-10-03.json)을 우선한다. 기존 capture receipt와 읽기 전용

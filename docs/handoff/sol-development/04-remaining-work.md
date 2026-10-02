@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.271 [Credit 월 구분 검증](../../evidence/credit-month-regression-v0271-2026-10-03.json): 누적 변경의
+전체 로컬 회귀에서 고정9월 사용량/current wallet의 fixture 충돌을 독립 재현하고 현재/이전 월 두 사례로 보정했다.
+제품 집계/권한·SQL/회계는 변경하지 않았다. 최종 관련46/46·수정 후 전체6,086 수집만이며 초기6,085건의8개
+전체 실행은 진행 중이다. **다음은 같은 handle의 최종 결과와 현재 소스 범위 대조**다. O2 실제 ACK/재시작/UID 정리,
+LWS 전체 현재성·O3 독립 증거/비영 정산·GPU·같은 설치 P2/P3·고정 RC 완료로 계산하지 않는다. 아래는 당시 이력이다.
+
 2026-10-03 v0.270 [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md): 원래 Secret/key 없이
 기존 readonly receipt/journal·relay 등록/계획 종료/head를 연결했다. 실제3 identity 부재·source Pod list2 빈 결과·
 원래 이력 bytes 불변을 수용했다. 관리된 API 범위이며 호스트 전체 writer/승인/fence는 false다. 신규43·관련304/304·

@@ -1,5 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.271 [Credit 월 구분 검증](../../evidence/credit-month-regression-v0271-2026-10-03.json)은 개발 호스트의 새 `/tmp`
+PostgreSQL만 사용했다. 원래35DB·managed DB·클러스터·node 원본·source 자격·실제 GPU/제품 원장에 접촉/변경하지 않았다.
+SQL/lock63·원본11·동결45와 제품 source를 유지했고 현재/이전 월 fixture 보정의 최종 관련46/46을 수용했다.
+초기 전체6,085건8개 실행은 아직 진행 중이며 수정 후6,086 수집을 통과로 바꾸지 않는다. 같은 handle의 종료
+결과/현재 source SHA와 중복을 대조한 뒤 actual node ACK/재시작/UID 정리·O3/GPU·동일 설치 P2/P3를 잇는다.
+같은 승인 작업은 반복 승인하지 않으며 이 로컬 실행은 새 host/자격 목적지의 변경 권한이 아니다. 아래는 이력이다.
+
 v0.270의 [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md)을 우선한다. 2026-10-02
 16:29:21~16:29:35 UTC에 현재 source system namespace·node UID/boot·권한을 확인하고 원래 Job/session/stage child의
 부재와 source Pod list2 빈 결과를 수용했다. 원래 v0.245 capture receipt/journal의 bytes·head는 같으며 original Secret/

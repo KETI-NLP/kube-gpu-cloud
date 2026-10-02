@@ -1,5 +1,13 @@
 # v0.11 CR-02 — 내부 Credit 관리 API/CLI
 
+2026-10-03 v0.271 시험 보강: [월 구분 검증](../evidence/credit-month-regression-v0271-2026-10-03.json)은 고정된
+2026년9월 사용량을 현재 월 wallet과 비교하던 fixture 오류를 수정했다. 사용량 기간은 내구 Grant의 `valid_from`에
+맞추고, 이전 월 사례는 현재 월 시작 직전1ms의 Charge를 기록한다. 두 경우 모두 기존 가격화가1microcredit를
+불변 이력에 남기지만 현재 월의 `charged_microcredits`는 각각1과0이다. 38자리 잔액과 writer commit 전 reader의
+동일 snapshot·본인/타 사용자 이력 권한을 함께 검사한다. 최종 관련3파일46/46·261.42초·exit0이며 새 `/tmp` DB의
+합성 회계 시험이다. 제품 집계/인가·SQL·원장·Credit 경로는 변경하지 않았고 actual GPU 정산을 뜻하지 않는다.
+아래 capabilities와 CR-03 제안은 v0.11 당시 기록이며 최신 구현 상태는 [현재 상태](status.md)를 우선한다.
+
 2026-09-17. [CR-01](credit-foundation-contract.md)에 가격 게시/선택, 내부 지급, 네 scope의 UTC 월 예산 설정, 견적·내역 조회를 추가했다. `credit_management=true`지만 **credit_budget/period_budget=false**다. 현재 실행 worker는 Credit을 예약/차감하지 않는다. UI 없이 API/CLI로 관리하며 실제 결제는 없다.
 
 ## API와 권한

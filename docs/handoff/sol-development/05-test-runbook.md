@@ -3,6 +3,20 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.271 [Credit 월 구분 검증](../../evidence/credit-month-regression-v0271-2026-10-03.json): 고정9월 fixture의 실패를
+독립1건으로 재현한 뒤 내구 지급 시각의 현재/이전 월 두 사례로 보정했다. 최종3파일 수집/실행/통과46/46/46·
+261.42초·exit0·실패/오류/건너뜀0·경고2다. 제품 회계/권한은 그대로이며 새 `/tmp` PostgreSQL만 사용했다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_credit_management.py tests/test_credits.py tests/test_credit_execution.py
+```
+
+초기 독립1실패·파일명 오류 exit4/실행0·private audit import 오류는 최종 통과에 더하지 않는다. 수정 후 전체
+6,086은1.69초 수집만이며, 초기6,085건의8개 비중복 전체 실행은 계속된다. 같은 live handle을 재조회하고 종료
+결과/현재 SHA·새 관련 시험과의 중복을 대조해야 한다. 초기 전체 실행을 수정 후 최신 전체 통과로 표시하지 않는다.
+이 검증은 실제 pilot·GPU·비영 정산이나 고정 최종 RC 수용이 아니다. 다음은 전체 결과 확정 뒤 필수 actual O2/O3다.
+
 v0.270 [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md): 신규43·최종6파일 수집/실행/통과
 304/304/304·186.55초·exit0·실패/오류/건너뜀0·경고2다. 전체6,085는1.49초 수집만이다. 선행43통과와 system Python
 import 오류는 합산하지 않는다. 실제 이력/현재3 identity·source Pod list2의 조회를 pytest 통과에 더하지 않는다.

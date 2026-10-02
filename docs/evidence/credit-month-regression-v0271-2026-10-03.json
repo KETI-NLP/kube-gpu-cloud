@@ -1,0 +1,103 @@
+{
+  "revision": "v0.271-credit-month-regression",
+  "date": "2026-10-03",
+  "base_commit": "f7cd4a42ada7df75183eca3a72a619422236af39",
+  "schema": 62,
+  "product_package_version": "v0.263",
+  "actual_pilot_image_version": "v0.259",
+  "scope": "Synthetic Credit regression fixture correction; unchanged product accounting",
+  "cause": "A current-month balance assertion used a fixed September 2026 source interval; the actual local database month is October 2026",
+  "implementation": {
+    "changed_test_files": 1,
+    "new_product_source_files": 0,
+    "net_additional_collected_cases": 1,
+    "current_and_previous_month_cases": 2,
+    "uses_durable_grant_timestamp": true,
+    "existing_helper_functions_unchanged": true,
+    "test_file_sha256": "278de20141aebdb7b43476a7ed47de71af7ae4265577ad156f0c79794f11f3b2"
+  },
+  "reproduction": {
+    "executed": 1,
+    "failed": 1,
+    "exit_code": 1,
+    "elapsed_seconds": 8.17,
+    "junit_sha256": "4fefbd88eb71cbd536f47cb03ab1d28a42e7894cf97605fa60302b505aff3deb",
+    "included_in_final_passed_total": false
+  },
+  "final_related": {
+    "files": [
+      "tests/test_credit_management.py",
+      "tests/test_credits.py",
+      "tests/test_credit_execution.py"
+    ],
+    "collected": 46,
+    "executed": 46,
+    "passed": 46,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "exit_code": 0,
+    "elapsed_seconds": 261.42,
+    "junit_sha256": "82df16f430589d54f790505a58083b5f15609c642e7b633f71c956e7151ff2fe"
+  },
+  "collection_after_fix": {
+    "collected": 6086,
+    "elapsed_seconds": 1.69,
+    "executed_by_collection": 0,
+    "log_sha256": "0b59bcc3a2e58fb5b8fd996b36e7925933da0743f0d143cd626b44ba9f91dc3a"
+  },
+  "initial_full_run": {
+    "base_commit": "f7cd4a42ada7df75183eca3a72a619422236af39",
+    "collected": 6085,
+    "disjoint_shards": 8,
+    "state_at_this_audit": "Running",
+    "final_passed_total": null,
+    "known_failure_count_at_least": 1,
+    "restart_for_observation_timeout": false,
+    "plan_sha256": "d67f92d6e61832d1c7c278e2cd35ebc2cdfa4a415e9d37811e45a4238cd25612"
+  },
+  "excluded_attempts": [
+    {
+      "kind": "nonexistent_related_test_filename",
+      "exit_code": 4,
+      "executed": 0
+    },
+    {
+      "kind": "private_audit_import_main_guard",
+      "exit_code": 1,
+      "executed": 0
+    }
+  ],
+  "checks": {
+    "ruff": "passed",
+    "format_files": 853,
+    "mypy_product_sources": 440,
+    "openapi": "current",
+    "podresources_proto": "current",
+    "nri_proto": "current"
+  },
+  "preservation": {
+    "sql_and_lock_hashes": 63,
+    "original_document_hashes": 11,
+    "frozen_artifact_hashes": 45,
+    "production_source_bytes_unchanged": true
+  },
+  "live_effects": {
+    "cluster_api_requests": 0,
+    "cluster_writes": 0,
+    "node_host_writes": 0,
+    "source_credentials_delivered": 0,
+    "managed_database_contacts": 0,
+    "gpu_workloads": 0,
+    "production_accounting_writes": 0
+  },
+  "acceptance": {
+    "p1_o2_actual_node_ack": false,
+    "p1_o3_actual_authority_or_settlement": false,
+    "actual_gpu": false,
+    "same_install_p2": false,
+    "p3_final_rc": false
+  },
+  "next": "Collect the same live full-regression handles and audit the final current-source coverage, then continue mandatory P1-O2 node ACK/restart/UID cleanup and P1-O3/GPU, same-install P2/P3 without broadening authorization"
+}

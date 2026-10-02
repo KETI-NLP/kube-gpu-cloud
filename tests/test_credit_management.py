@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 import psycopg
@@ -421,27 +421,38 @@ def test_grant_and_budget_tenant_integrity_append_only(h):
         )
 
 
-def test_large_balances_exact_and_repeatable_snapshot_isolation(h, submit):
+@pytest.mark.parametrize("previous_period", [False, True], ids=["current-month", "previous-month"])
+def test_large_balances_exact_and_repeatable_snapshot_isolation(h, submit, previous_period):
+    from gpu_platform.domain.credits import utc_month
     from gpu_platform.domain.models import Actor
     from test_credits import setup_credit, source
 
     _, aid, _, _ = setup_credit(h, submit)
     amount = 10**38 - 1
     assert grant(h, amount=str(amount)).status_code == 200
-    lid = source(h, aid)
+    # The grant's durable timestamp, not the helper's fixed September fixture, selects
+    # the charge period. A previous-month posting remains in history but must not
+    # reduce this month's allowance.
+    granted_at = query(h, "SELECT valid_from FROM control.credit_grants")[0]["valid_from"]
+    period_start = utc_month(granted_at)[0]
+    charge_start = period_start - timedelta(milliseconds=1) if previous_period else granted_at
+    lid = source(h, aid, start=charge_start)
     actor = Actor(TENANT, ALICE, "fixture", True)
     with h.db.uow() as reader:
         reader.credit_management.read_snapshot()
         first = reader.credit_management.balances(actor, PROJECT, True)
         with h.db.uow() as writer:
-            writer.credits.price(TENANT, lid)
+            posting = writer.credits.price(TENANT, lid)
+            assert int(posting["amount_microcredits"]) == 1
             writer.commit()
         again = reader.credit_management.balances(actor, PROJECT, True)
         assert first == again and first["charged_microcredits"] == "0"
     view = h.client.get(
         "/api/v1/credit/balances", params={"project_id": h.project}, headers=headers(h)
     ).json()
-    assert view["unreserved_net_microcredits"] == str(amount - 1)
+    expected_charge = 0 if previous_period else 1
+    assert view["charged_microcredits"] == str(expected_charge)
+    assert view["unreserved_net_microcredits"] == str(amount - expected_charge)
     own = h.client.get(
         "/api/v1/credit/entries", params={"project_id": h.project}, headers=h.headers
     ).json()

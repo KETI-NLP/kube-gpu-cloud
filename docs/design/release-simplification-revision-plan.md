@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-03 v0.271 [Credit 월 구분 회귀](../evidence/credit-month-regression-v0271-2026-10-03.json)는 R5의 누적
+변경 검증에서 확인된 fixture 결함이다. 제품의 월 경계를 완화하지 않고 고정9월 입력을 내구 지급 시각에 맞추며
+현재/이전 월 두 사례를 검증한다. 관련46/46·제품 source 변경0이다. 초기6,085건 전체 실행은 같은8개 handle에서
+계속되며 수정 후6,086은 수집만이다. 최종 종료 결과와 변경 파일의 현재 SHA/수용 범위를 대조하기 전 전체 통과나
+최종 RC를 선언하지 않는다. 다음 actual O2/O3·GPU·같은 설치 P2/P3와 첫 배포판 종료 조건은 유지한다. 아래는 이력이다.
+
 2026-10-03 v0.270 [관리 capture 범위 검증](observation-capture-check-v0270.md)은 R4의 original Secret/key 재조회와
 임시 이력 검증을 줄인다. 기존 readonly scope/events/snapshot과 같은 schema bytes를 재사용하고 폐기된 trial의
 건강을 system 조회 조건으로 요구하지 않는다. 실제 receipt/head·현재3 identity/source Pod list2의 부재·원래
