@@ -4,6 +4,20 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.247 [실제 원문/중앙 ACK 연결](../../design/release-observation-central-relay-v0247.md): 기존 outbox CLI에
+pinned CA·원래 Host/SNI·명시 loopback 전송을 구현했다. fresh retained 원문16·서명/head를 검증하고 실제 중앙 commit
+뒤 local ACK 전 client 실패와 새 CLI 재개16/멱등 추가0을 수용했다. operator API와 독립 READ ONLY DB의16개 raw/
+envelope/registration은 exact다. receipt Accepted와 session Gap/currentness node/event Unknown·권한false는 별개다.
+archive는 비활성/witness0이며 required flush exit1에도 ACK16/raw16을 보존했다. operator 사본 ACK16·노드 원본 ACK0,
+projection wire_preserved=false·진단30초·공개 user group 미연결을 유지한다. schema62·Unknown 예약/hold1·usage/ledger0·
+allocation/release authority source0이며 기존 provider/API 부재가 아니다. 제품4개는 여전히 v0.244다.
+최종 관련178/178·전체5,377 수집만, wheel7/source payload512 SHA exact이며 새 image/전체 회귀 수용은 아니다.
+**다음 필수 티켓은 P1-O2 영속 archive의 store identity/owner·설치/backup·재시작 readback, node-side ACK/재개와
+전체 사용자 LWS source/currentness**다. 현재 isolated installer가 archive ownership을 거절하는 조건을 기존 store로
+해결한다. 새 PVC/storage 영향은 기존 승인과 대조하고 emptyDir를 내구 archive로 수용하지 않는다.
+O3 실제 독립 allocation/fence·same-attempt 비영 정산을 병행 검토하며 과거 Unknown 우회0이다. 이후 지원 GPU·P2/P3다.
+아래 v0.246와 과거 기록은 당시 이력이다.
+
 2026-10-02 v0.246 [fresh capture와 정리 복구](../../design/release-pilot-fresh-capture-v0246.md): v0.245 image의 실제
 TLS-ACK import/ref-content·CPU0 smoke와 fresh source의 DurationElapsed30/sequence16·accepted=true를 수용했다.
 same-inode 독립 원복과 source7/Job child·CPU 진단10 UID 정리를 완료했다. trial namespace 종료가 system 정리를 막는

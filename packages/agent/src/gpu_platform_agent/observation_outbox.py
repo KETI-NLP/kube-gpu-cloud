@@ -550,9 +550,7 @@ class ObservationOutbox:
 
 
 def main():
-    import urllib.error
-    import urllib.request
-    from urllib.parse import urlparse
+    from gpu_platform_agent.observation_remote import ObservationRemote
 
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["status", "flush"])
@@ -561,76 +559,28 @@ def main():
     p.add_argument("--url")
     p.add_argument("--verify-archives", action="store_true")
     p.add_argument("--token-file", type=Path)
+    p.add_argument("--ca-file", type=Path)
+    p.add_argument("--ca-sha256")
+    p.add_argument("--connect-address", help="Explicit loopback IP for a TLS port-forward")
     a = p.parse_args()
     registered = read_registration(a.registration)
     token = None
     if a.action == "flush":
         check(a.token_file is not None, "PrivateCredentialRequired")
         token = read_private_token(a.token_file)
-        url = urlparse(a.url or "")
-        check(
-            url.scheme == "https"
-            or url.scheme == "http"
-            and url.hostname in {"localhost", "127.0.0.1", "::1"},
-            "TLSRequired",
-        )
-        check(
-            not url.username
-            and not url.password
-            and not url.query
-            and not url.fragment
-            and url.path in {"", "/"},
-            "FixedOriginRequired",
+        remote = ObservationRemote(
+            a.url,
+            token,
+            ca_file=a.ca_file,
+            ca_sha256=a.ca_sha256,
+            connect_address=a.connect_address,
         )
     box = ObservationOutbox(a.directory, registered)
     try:
         if a.action == "status":
             result = box.status()
         else:
-            from gpu_platform_agent.kubernetes_http import NoRedirect
-
-            if token is None:
-                raise ValueError("PrivateCredentialRequired")
-            auth_token = token
-            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
-
-            class Remote:
-                def request(self, path, body=None):
-                    req = urllib.request.Request(
-                        a.url.rstrip("/") + path,
-                        data=canonical(body) if body else None,
-                        headers={
-                            "Authorization": "Bearer " + auth_token,
-                            "Content-Type": "application/json",
-                        },
-                    )
-                    try:
-                        with opener.open(req, timeout=10) as response:
-                            return decode_observation_response(response)
-                    except urllib.error.HTTPError as error:
-                        if body is None and error.code == 404:
-                            return None
-                        raise RuntimeError(f"Observation HTTP {error.code}") from None
-
-                def archive_protocol(self):
-                    return self.request("/internal/v1/observation-archive-protocol")
-
-                def get_archive(self, sid, seq):
-                    return self.request(f"/internal/v1/observation-sessions/{sid}/archive/{seq}")
-
-                def list_sessions(self):
-                    return self.request("/internal/v1/observation-sessions")
-
-                def get_session(self, sid):
-                    return self.request(f"/internal/v1/observation-sessions/{sid}")
-
-                def get_receipt(self, sid, seq):
-                    return self.request(f"/internal/v1/observation-sessions/{sid}/receipts/{seq}")
-
-                def append_batch(self, envelope):
-                    return self.request("/internal/v1/observation-batches", envelope)
-
-            result = box.flush(Remote(), verify_archives=a.verify_archives)
+            result = box.flush(remote, verify_archives=a.verify_archives)
         print(json.dumps(result))
     finally:
         box.close()

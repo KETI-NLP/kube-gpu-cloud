@@ -1,4 +1,38 @@
-# v0.246 현재 상태 — fresh NRI 계획 종료 수용과 정리 복구
+# v0.247 현재 상태 — 실제 NRI 원문과 중앙 ACK 연결
+
+2026-10-02 KST, 기준 `806f3b5`, schema062. [공식 관측 전송과 실제 수신](release-observation-central-relay-v0247.md) 및
+[증거](../evidence/release-observation-central-relay-v0247-2026-10-02.json)를 우선한다. 기존 outbox CLI의 pinned CA·원래
+Host/SNI·loopback TLS 전송을 구현했다. redirect/proxy·잘못된 origin/pin을 거절하고 특정 GET404만 부재로 구분한다.
+기존 outbox/중앙 수신·서명·head/ACK·회계 경로를 재사용하며 schema·SQL·lock은 변경하지 않았다.
+
+선행 fresh actual source의 보존 원문16/서명/head를 검증하고 현재 operator CAS/멱등 API로 신원을 등록했다.
+실제 중앙 첫 commit 뒤 local ACK 전 client 실패를 주입했고, 새 공식 CLI 프로세스의 재개16/ACK16와 재실행0을
+수용했다. 공개 raw API와 독립 READ ONLY DB의16건 raw/envelope/registration byte가 exact다. 실제 packet loss나
+중앙 crash는 아니며 bootstrap private helper를 P2 전체 공식 사용자 여정으로 표시하지 않는다.
+receipt Accepted와 session Gap/LocalClose를 구분한다.02:56:03 UTC currentness는 Gap·node/event Unknown·회계/반환false다.
+projection wire_preserved=false·종료된30초 진단이며 full user LWS 연결/연속 수집 수용이 아니다.
+
+archive enabled=false/witness0이며 archive-required flush는 exit1·ACK16/raw16 보존이다. private 사본 ACK16과 노드
+원본 ACK0을 구분한다.03:02:28 UTC 원본 SHA 불변과 제품4개 v0.244 Available/Ready/restart0을 확인했다.
+02:56:05 UTC 중앙 감사의 schema62·Released4/Unknown1 예약/hold·usage/ledger0·allocation/release authority source0을
+보존했다. 기존 postgres-current-head-v1 provider/API는 구현돼 있고 실제 독립 source·same-attempt 정산은 남는다.
+Unknown 해제/직접 SQL 변경/새 host observer·권한/PVC0이며 protected source/key/outbox와 보존35DB는 유지한다.
+source 등록과 원문 저장의 DB 변경은 기존 공식 중앙 API를 통해서만 수행했다.
+
+최종6파일 관련178/178(206.50초·exit0·실패/오류/건너뜀0·경고2), 전체5,377 수집만(1.24초)이다. 신규 TLS22건과
+로컬 실패/응답 유실·reopen·멱등 경계를 검증했다. 초기 EPERM/fixture 오류·private launcher/수신 판정 오판을 증거에
+분리했고 중복 cohort를 합산하지 않는다. offline wheel7/source payload512 SHA exact이며 새 설치/image rollout은 아니다.
+Ruff/format828·제품 mypy439·OpenAPI/두 proto·요구268/원본11hash/링크3,046개·인계9문서/534링크·동결45 SHA와
+SQL001..062/uv.lock 불변을 검증했다.
+
+다음 필수 티켓은 **P1-O2 영속 archive의 identity/ownership·설치/backup·재시작 readback과 node-side ACK·전체 사용자
+source/currentness**다. 기존 격리 installer의 archive ownership 거절을 기존 store 경로로 해결하고 새 storage 영향은
+승인과 대조한다. O3 독립 allocation/fence·같은 실행의 비영 정산, 지원 GPU·공식 P2 사용자 여정·P3 수용도 미완료다.
+선택 기능을 늘리지 않으며 첫 배포판은 미완료다.
+
+아래 v0.246과 과거의 다음 작업은 당시 이력이다.
+
+## v0.246 fresh NRI 계획 종료 수용과 정리 복구
 
 2026-10-02 KST, 기준 `dbe5637`/제품 package `8b40338`/schema062.
 [fresh capture와 정리 보정](release-pilot-fresh-capture-v0246.md) 및

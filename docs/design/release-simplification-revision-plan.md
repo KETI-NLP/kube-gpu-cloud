@@ -4,6 +4,13 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.247 후속은 [실제 원문과 중앙 ACK 연결](release-observation-central-relay-v0247.md)을 따른다. R1의 실제
+보존 원문16/head/중앙 ACK16과 client 실패 뒤 새 공식 CLI 재개·멱등성을 수용했다. R4는 기존 outbox CLI에 pinned
+CA/loopback TLS를 추가한 범위이며 전체 P2 사용자 절차 완료가 아니다. 원래 Gap/currentness Unknown·권한false를
+유지한다. archive는 비활성이고 node 원본 ACK0·전체 user group 연결·O3 독립 source/정산은 남는다. 다음은 기존
+archive의 영속 identity/ownership·설치/backup/재시작과 node-side ACK/전체 사용자 현재성이다. 아래 최초 계획의
+미완료 중앙 수신을 반복하지 않으며 새로운 상태 권위나 회계기는 만들지 않는다.
+
 2026-10-02 후속 적용은 [v0.246 fresh capture와 정리 복구](release-pilot-fresh-capture-v0246.md)를 따른다.
 R1의 v0.245 observer image 계획 종료는 fresh actual accepted=true로 수용했으며 중앙 연결은 남아 있다.
 R2는 실제 trial namespace 정상 종료가 system knownUID 정리를 막는 결함에만 적용했다. DeleteNext의 동일 UID 종료/404

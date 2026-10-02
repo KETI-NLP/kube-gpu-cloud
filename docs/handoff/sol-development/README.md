@@ -4,6 +4,13 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.247:** [실제 원문과 중앙 ACK](../../design/release-observation-central-relay-v0247.md)를 우선한다. 공식 outbox
+CLI의 pinned CA/loopback TLS로 fresh raw16·head와 중앙 ACK16·client 실패 후 새 프로세스 재개·멱등 추가0을 검증했다.
+Accepted receipt와 Gap/currentness Unknown·권한false를 구분한다. archive witness0·node original ACK0이며 user group
+전체 수명 연결/정산은 미수용이다. 제품4개 v0.244·capture v0.245·workspace CLI/schema062를 구분한다. 다음은 P1-O2의
+영속 archive identity/owner·설치/backup/재시작과 node-side ACK/전체 사용자 연결, O3 독립 source/정산이다.
+최종 관련178/178·전체5,377 수집만이며 최신 status/증거를 따른다. 아래 기록은 실행 당시 이력이다.
+
 **최신 v0.246:** [fresh NRI 계획 종료와 정리 복구](../../design/release-pilot-fresh-capture-v0246.md)를 우선한다.
 새 observer v0.245 실제 반입/CPU smoke·fresh capture accepted=true·독립 same-inode 원복·source7/진단10 UID 정리를
 완료했다. 제품4개는 아직 v0.244이며 raw Gap/회계 권한false·보호 원문을 유지한다. 다음 필수 티켓은 P1-O2의 retained

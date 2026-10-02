@@ -3,6 +3,19 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.247의 [공식 관측 전송과 실제 수신](../../design/release-observation-central-relay-v0247.md)은
+`python -m gpu_platform_agent.observation_outbox flush`의 `--ca-file/--ca-sha256/--connect-address`를 사용한다.
+loopback port-forward에서도 원래 service hostname의 Host/SNI/인증서 검증을 유지한다. CA/registration/token은 private
+파일로 읽고 proxy/redirect를 금지한다. catalog/protocol404를 session 부재로 취급하지 않는다.
+실제 중앙 commit 뒤 local ACK 전 실패 주입과 새 CLI 프로세스 재개16·추가0, raw API/독립 READ ONLY DB의16건 byte
+대조를 수행했다. receipt Accepted는 session Gap/currentness Unknown과 별개다. hot DB receipt와 archive witness,
+operator 사본 ACK16과 node 원본 ACK0, 종료된 진단과 전체 사용자 source 연결을 구분한다. archive 미구성에서는
+`--verify-archives` 거절/ACK·raw 보존을 기록하며 원문을 삭제하지 않는다. 개인 launcher의 venv 경로는 symlink를
+resolve하지 않고 lexical absolute 경로로 실행한다. 실패 뒤 현재 중앙 head를 읽고 같은 outbox로 재개한다.
+최종 관련6파일178/178·전체5,377 수집만·wheel/source512 SHA exact를 선행511파일 image/설치나 최신 전수로 표시하지 않는다.
+로컬 TLS fixture의 실제 연결 종료/POST1 계수는 실제 pilot network loss·allocation/fence 증거가 아니다.
+다음 필수 archive 설치/owner·재시작 readback과 node-side ACK/사용자 전체 수명·철회·현재성 시험은 연결 문서를 따른다.
+
 v0.246의 [fresh capture와 정리 복구](../../design/release-pilot-fresh-capture-v0246.md)는 source7의 기존 journal을
 재사용한다. DeleteNext에서만 trial namespace의 동일 UID 종료/정확한404를 허용하며403/500·replacement·current 권한
 철회·boot/CAS 변경은 거절한다. 생성/관측/recovery 조건이나 host 원복 판정은 낮추지 않는다. source fixture15건은
