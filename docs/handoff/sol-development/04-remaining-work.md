@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.258 [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md): 실제
+고정 target/subject·두 노드 Ready/GPU1 광고·지정8권한 허용을 확인했다. H200 부재나 과거 service account 권한
+부족을 현재 장애로 반복하지 않는다. GPU 가용/CUDA·독립 source/host 집행·사용자 정산은 미수용이다.
+제품/시험 소스 변경0·pytest 수집/실행0이며 이전60/60·5,664 수집만과 구분한다. **다음은 승인된 actual 자격/
+API trust·전체 client custody·제품 복귀 수용**이다. 최신 Client 포함 artifact/CAS rollout·별도 영속 archive/
+node ACK/currentness·O3 profile의 정확한 영향/독립 증거·비영 정산·지원 GPU/P2/P3는 남는다.
+기존 amd64/v0.254 image는 최신 Client나 arm64 수용이 아니다. 아래는 이력이다.
+
 2026-10-02 v0.257 [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md): 기존 Client가3xx
 JSON을 성공으로 반환하는 결함을 native local TLS로 재현하고2xx-only로 보정했다. 실제 CLI의 CA/hostname 거절과
 redirect GET/POST·재전송 부재·같은 key, 같은 새 `/tmp` DB의 공식 HTTPS 여정·API 재시작/usage/table/sequence 불변을

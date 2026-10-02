@@ -3,6 +3,13 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.258 [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md)는 공식 target probe
+전후 pin·subject·노드 metadata 두 round·Operator 플래그·지정8권한을 실제 조회한 문서/증거 증분이다.
+GET와 자기 권한 리뷰만 사용한다. 두 노드 Ready/GPU1 광고·8권한 허용은 CUDA 실행·독립 fence·정산이 아니다.
+제품/시험 소스 변경0·pytest 수집/실행0이고 이전 관련60/60·전체5,664 수집만을 재실행 결과로 표시하지 않는다.
+문서 링크·JSON/raw SHA·SQL/lock63·동결45·원본11과 diff를 검증한다. actual 제품 자격/DB·host/GPU 변경0이다.
+다음 실제 복구/TLS/역할 수용·최신 artifact 배포와 P1/P2/P3를 유지한다. 아래는 당시 이력이다.
+
 v0.257 [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md)은 실제 local TLS socket과 공식
 CLI subprocess·새 `/tmp` PostgreSQL을 사용한다. 보정 전302 JSON의 exit0 오인 성공을 재현했고 현재 Client는2xx-only다.
 redirect GET/POST·옛/default CA/hostname·새 CA 파일 교체와 같은 DB의 API/worker/선택 agent HTTPS 여정·API 재시작

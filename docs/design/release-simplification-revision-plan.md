@@ -4,6 +4,13 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.258 [현재 pilot과 authority 범위](release-pilot-authority-scope-v0258.md)는 R5/R6의 실제
+환경 대조다. 두 노드 Ready/GPU1 광고·지정8권한 허용을 확인했으므로 과거 H200/낮은 권한 문제를 현재 장애로
+반복하지 않는다. CUDA·독립 authority/host 집행·정산은 미수용이며 RBAC 허용을 변경 승인으로 확대하지 않는다.
+제품/시험 소스 변경0·pytest 수집/실행0이다. 기존8source 계약은8명 운영자나8노드 요구가 아니다. 실제 독립
+producer/profile과 같은 실행의 비영 정산, 최신 Client를 포함한 아키텍처별 artifact·지원 GPU/P2/P3를 수용해야 한다.
+actual 자격/API trust·전체 client custody 복구와 별도 archive 승인은 대기다. 새 회계기·필수 기능을 늘리지 않는다.
+
 2026-10-02 v0.257 [사용자 CLI TLS와 재시작](release-cli-tls-recovery-v0257.md)은 R4/R5의 실제 사용자 경로
 검증 공백과 확인된 Client 결함에 적용했다. native local TLS에서3xx JSON 오인 성공을 재현하고2xx-only로 보정한다.
 새 CA/옛 trust 거절·redirect 재전송 부재·같은 DB의 공식 HTTPS 여정/재시작 불변을 검증했다. 신규17·관련60/60·전체

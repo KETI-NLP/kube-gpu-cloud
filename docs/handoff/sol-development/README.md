@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.257:** [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md)을 우선한다.
+**최신 v0.258:** [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md)를 우선한다.
+검증 증분이며 제품 소스 v0.257/schema062다. 실제 target/subject·두 노드 Ready/GPU1 광고·지정8권한 허용을
+확인했고 과거 H200 권한 부족을 현재 장애로 반복하지 않는다. 실제 CUDA·독립 source/집행·사용자 정산은 아니다.
+제품/시험 소스 변경0·pytest 수집/실행0이며 이전60/60·5,664 수집만과 구분한다. 다음은 승인된 actual 자격/
+API trust·전체 client custody·제품 복귀와 최신 artifact/CAS rollout이다. 별도 archive/node ACK/currentness·
+O3 독립 증거/비영 정산·GPU/P2/P3는 남는다. 기존 node image amd64/v0.254는 최신 Client나 arm64 수용이 아니다.
+아래 기록은 당시 이력이다.
+
+**v0.257 이력:** [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md)을 참조한다.
 3xx JSON 오인 성공을2xx-only로 보정하고 실제 local TLS/CLI·옛 CA 거절·redirect GET/POST와 같은 새 `/tmp` DB의
 HTTPS API/worker/선택 agent 여정·API 재시작 전후 usage/table/sequence를 검증했다. 신규17·관련60/60·전체5,664 수집만이다.
 offline wheel7/source512 bytes exact이며 기존 node image v0.254에는 Client 보정이 없다. actual 변경0·복구/저장소 승인

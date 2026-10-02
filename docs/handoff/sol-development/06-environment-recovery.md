@@ -1,5 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.258의 [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md)를 우선한다.
+2026-10-02 06:28:19 UTC 재검사에서 고정 UID/boot·subject와 두 노드 Ready/GPU1 광고·지정8권한 허용을
+확인했다. workstation1 amd64/TITAN RTX와 spark-6bd6 arm64/GB10은 API label이며 NVML/CUDA 실측이 아니다.
+과거 H200 service account 권한 부족을 현재 Rancher pilot 장애로 반복하지 않는다. 기술적 RBAC와 변경 승인,
+GPU 광고와 점유/건강·독립 authority를 구분한다. 이번 제품 Secret/DB·host/Operator·GPU·Unknown 변경0이다.
+기존 노출 사고의 실제 자격/API CA·전체 client trust/custody 복구와 별도 archive/PVC 승인은 대기다.
+현재 node image amd64/v0.254는 최신 Client나 arm64 수용이 아니며 next는 공식 actual 복구→최신 artifact/CAS
+배포→archive/node ACK/currentness·O3 독립 증거/비영 정산·GPU/P2/P3다. 아래 값은 당시 이력이다.
+
 v0.257의 [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md)을 우선한다. local TLS의
 새 CA 접속·옛/default CA/hostname 거절·redirect GET/POST 실패와 같은 새 `/tmp` DB의 공식 HTTPS API/CLI/worker/
 선택 agent 여정·API 재시작/usage/table/sequence 불변을 수용했다. fixture gateway·fake runtime이며 actual pilot 복구/

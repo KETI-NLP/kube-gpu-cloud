@@ -1,4 +1,24 @@
-# v0.257 현재 상태 — 사용자 CLI의 TLS 거절과 재시작 복구
+# v0.258 현재 상태 — pilot GPU 광고와 authority 수용 범위
+
+2026-10-02 KST, 기준 `757ebe3`, 검증 증분 v0.258·제품 소스 v0.257/schema062다.
+[현재 pilot과 authority 범위](release-pilot-authority-scope-v0258.md) 및
+[증거](../evidence/release-pilot-authority-scope-v0258-2026-10-02.json)를 우선한다. 실제 GET/자기 권한 리뷰에서
+고정 cluster/namespace/node UID·boot·subject를 대조했고 두 노드 모두 Ready·GPU1 광고를 확인했다.
+workstation1은 TITAN RTX/amd64, spark-6bd6은 GB10/arm64 label이며 지정8권한은 모두 허용됐다.
+과거 H200 service account의 권한 부족을 이 pilot의 현재 장애로 반복하지 않는다. GPU 점유/CUDA·host 집행·
+독립 source·제품 건강/DB·실제 사용자 정산은 이번 조회 범위가 아니다. 기술적 RBAC와 변경 승인은 구분한다.
+
+제품/시험 소스 변경0·신규0·pytest 수집/실행0이며 문서/증거를 검증한다. 이전 v0.257의60/60·5,664 수집만은
+이번 재실행이 아니다. 실제 node image는 amd64/v0.254로 최신 Client 보정이 없고 arm64 수용도 아니다.
+SQL/lock63·동결45·원본11 hash·보존35DB·보호 원문을 유지한다. Secret/DB·host/Operator·GPU·source 등록·
+제품 rollout·Unknown 해제0이다. 다음은 **승인 확인 후 공식 actual 자격/API CA·전체 client trust/custody 복구와
+TLS/DB5역할·제품 복귀 수용**이다. 이어 최신 artifact/CAS rollout·별도 영속 archive·same-store 재시작·node ACK/
+전체 user currentness, O3 source-side 집행 profile의 정확한 영향 검토·같은 실행의 독립 증거/비영 정산,
+지원 GPU/아키텍처·같은 설치 P2·P3/고정 RC 전체 회귀가 남는다. 첫 배포판은 미완료다.
+
+아래 v0.257과 과거의 다음 작업은 당시 이력이다.
+
+## v0.257 사용자 CLI의 TLS 거절과 재시작 복구
 
 2026-10-02 KST, 기준 `e9d8609`, 개발 소스 v0.257/schema062다.
 [CLI TLS와 재시작](release-cli-tls-recovery-v0257.md) 및

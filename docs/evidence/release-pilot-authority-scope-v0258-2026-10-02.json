@@ -1,0 +1,165 @@
+{
+  "contract": "gpu-platform-release-pilot-authority-scope-evidence/v1",
+  "date_kst": "2026-10-02",
+  "baseline_commit": "757ebe3c69df487de2de131b127e6218cd734a69",
+  "verification_milestone": "v0.258",
+  "product_source_milestone": "v0.257",
+  "database_schema": 62,
+  "last_actual_node_image_milestone": "v0.254",
+  "last_actual_product_get_milestone_is_historical": "v0.244",
+  "private_artifacts_directory": "/tmp/gp258.bBXuRd",
+  "probe_script_sha256": "6330037511fe853158093d0baed75af5fa2b4380791e3db76bcc325d10969a97",
+  "actual_reads": [
+    {
+      "observed_utc": "2026-10-02T06:22:02.676883+00:00",
+      "path": "/tmp/gp258.bBXuRd/current-capacity.json",
+      "sha256": "f9d5a4c91fed7526d414cbf2ef446ad938cb52cc4cc31eb0693f89d192c78c95",
+      "bytes": 2182,
+      "exit_code": 0,
+      "access_reviews": 0
+    },
+    {
+      "observed_utc": "2026-10-02T06:22:58.378825+00:00",
+      "path": "/tmp/gp258.bBXuRd/current-scope.json",
+      "sha256": "009db72cf740924b9bd52045d7866fe6d37e1f66b50b2343da9207e853b87276",
+      "bytes": 3095,
+      "exit_code": 0,
+      "access_reviews": 8
+    },
+    {
+      "observed_utc": "2026-10-02T06:28:19.411089+00:00",
+      "path": "/tmp/gp258.bBXuRd/current-scope-recheck.json",
+      "sha256": "53ac936f693d2c6870367e60de103494b8025891b297369528a68aa762bcc9cc",
+      "bytes": 3095,
+      "exit_code": 0,
+      "access_reviews": 8
+    }
+  ],
+  "target": {
+    "context": "local",
+    "subject": "user-25cp2",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "system_namespace": "gpu-platform-pilot-system-v0201",
+    "system_namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+    "trial_namespace": "gpu-platform-pilot-trial-v0201",
+    "trial_namespace_uid": "486d981e-c04b-4fc2-b7f7-6dfc127aa2c0",
+    "official_target_probe_before_after_equal": true,
+    "two_equal_node_metadata_rounds_each_run": true,
+    "both_access_review_runs_equal_except_timestamp": true,
+    "atomic_cluster_snapshot_or_namespace_isolation_proven": false
+  },
+  "nodes": [
+    {
+      "name": "spark-6bd6",
+      "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+      "architecture": "arm64",
+      "runtime": "containerd://2.2.3-k3s1",
+      "ready": true,
+      "unschedulable": false,
+      "pressure": {"DiskPressure": "False", "MemoryPressure": "False", "PIDPressure": "False"},
+      "gpu_capacity_advertised": "1",
+      "gpu_allocatable_advertised": "1",
+      "gpu_product_label": "NVIDIA-GB10",
+      "gpu_sharing_label": "none"
+    },
+    {
+      "name": "workstation1",
+      "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "architecture": "amd64",
+      "runtime": "containerd://2.2.3-k3s1",
+      "ready": true,
+      "unschedulable": false,
+      "pressure": {"DiskPressure": "False", "MemoryPressure": "False", "PIDPressure": "False"},
+      "gpu_capacity_advertised": "1",
+      "gpu_allocatable_advertised": "1",
+      "gpu_product_label": "NVIDIA-TITAN-RTX",
+      "gpu_sharing_label": "none"
+    }
+  ],
+  "cluster_policy_read": {
+    "name": "cluster-policy",
+    "uid": "23fddfd1-ea3f-4c70-8443-89f1ae4cbad0",
+    "device_plugin_enabled": true,
+    "cdi_enabled": true,
+    "cdi_default": false,
+    "cdi_nri_plugin_enabled": false,
+    "separate_nri_observer_absence_or_launch_fence_proven": false
+  },
+  "selfsubject_access_reviews": [
+    {"verb": "get", "resource": "nodes", "namespace": null, "allowed": true},
+    {"verb": "list", "resource": "nodes", "namespace": null, "allowed": true},
+    {"verb": "create", "resource": "pods", "namespace": "gpu-platform-pilot-system-v0201", "allowed": true},
+    {"verb": "create", "resource": "deployments.apps", "namespace": "gpu-platform-pilot-system-v0201", "allowed": true},
+    {"verb": "patch", "resource": "deployments.apps", "namespace": "gpu-platform-pilot-system-v0201", "allowed": true},
+    {"verb": "patch", "resource": "secrets", "namespace": "gpu-platform-pilot-system-v0201", "allowed": true},
+    {"verb": "create", "resource": "persistentvolumeclaims", "namespace": "gpu-platform-pilot-system-v0201", "allowed": true},
+    {"verb": "create", "resource": "daemonsets.apps", "namespace": "gpu-platform-pilot-system-v0201", "allowed": true}
+  ],
+  "authority_contract_review": {
+    "existing_exact_source_set": {"nodes": 2, "allocation": 2, "release": 6, "total": 8},
+    "release_capabilities_per_node": ["launch_fence", "independent_deadline", "physical_release"],
+    "distinct_source_epoch_principal_and_custody_required": true,
+    "eight_human_operators_or_eight_nodes_required": false,
+    "new_accounting_provider_queue_or_source_implemented": false,
+    "historical_h200_service_account_denial_reused_as_current_pilot_blocker": false,
+    "current_live_product_authority_source_count_requeried": false,
+    "native_source_side_enforcement_profile_inspected_or_accepted": false,
+    "self_signed_json_or_nri_ack_promoted_to_authority": false
+  },
+  "tests": {
+    "product_and_test_source_files_changed": 0,
+    "new_tests": 0,
+    "pytest_collected_this_increment": 0,
+    "pytest_executed_this_increment": 0,
+    "previous_v0257_related_passed_not_rerun": 60,
+    "previous_v0257_full_suite_collected_not_rerun": 5664,
+    "actual_metadata_reads_counted_as_pytest_passes": false
+  },
+  "documentation_verification": {
+    "status": "passed",
+    "requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "design_local_links": 3121,
+    "fences": "balanced",
+    "handoff_documents": 9,
+    "handoff_local_links": 575,
+    "actual_report_file_hashes_verified": 3,
+    "probe_script_hash_verified": true,
+    "metadata_and_permission_recheck_exact": true,
+    "only_expected_documentation_files_changed": 8,
+    "git_diff_check": "passed"
+  },
+  "preservation": {
+    "sql001_to_062_and_lock_files_unchanged": 63,
+    "frozen_files_sha256_verified": 45,
+    "preserved35_database_started_or_migrated": false,
+    "protected_source_key_or_original_node_outbox_modified": false,
+    "actual_product_database_or_secret_values_contacted": false,
+    "actual_product_object_or_host_operator_configuration_modified": false,
+    "actual_gpu_execution_or_source_registration": false,
+    "unknown_reservation_credit_or_slot_released": false,
+    "secrets_committed": false
+  },
+  "scope_limits": {
+    "api_advertised_gpu_is_free_capacity_or_nvml_measurement": false,
+    "driver_cuda_engine_or_multinode_network_verified": false,
+    "queried_rbac_is_object_admission_or_change_approval": false,
+    "latest_client_fix_in_existing_node_image": false,
+    "existing_amd64_image_accepted_on_arm64": false,
+    "credential_api_trust_or_storage_approval_response_received": false,
+    "actual_credential_and_client_custody_recovery_accepted": false,
+    "actual_node_ack_persistent_archive_and_full_user_currentness_accepted": false,
+    "p1_live_authority_gpu_or_nonzero_settlement_accepted": false,
+    "p2_same_installation_or_p3_release_candidate_accepted": false,
+    "first_release_complete": false
+  },
+  "next_required_work": [
+    "approval-confirmed exact product credential/API CA and complete client custody recovery with actual TLS/DB role checks",
+    "latest source/wheel/image verification and exact CAS rollout; reviewed architecture-specific images before two-node GPU acceptance",
+    "separately approved persistent archive PVC/API installation and same-store restart, node-side ACK and full user currentness",
+    "precise native authority/enforcement target, host/runtime impact and rollback review, then same-attempt independent raw and nonzero central settlement",
+    "supported two-rank GPU results, same-installation official P2 journeys and P3 deployment/recovery with fixed RC full regression"
+  ]
+}
