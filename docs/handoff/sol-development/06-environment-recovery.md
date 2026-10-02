@@ -1,5 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.255의 [offline 후보 image](../../design/release-runtime-relay-image-v0255.md)를 우선한다. 후보 v0.254는 개발
+host의 exact config ID이며 source068ec20/wheel7/설치512·CLI25·NRI import2와 synthetic receipt/native20relay를 검증했다.
+기존 node image v0.248·제품 v0.244는 이전 조회 이력이고 이번 actual 건강 확인은 아니다. actual cluster/DB/Secret/
+pilot host/GPU 접촉·전송/반입/rollout·Unknown 변경0이다. 보존35DB·SQL/lock·동결/원본 hash·보호 raw/key/outbox를 유지한다.
+next는 승인된 actual 자격/API trust 복구·전체 client custody·제품 복귀 수용과 승인 범위의 fresh 환경/권한/disk/helper
+검사→새 artifact TLS-ACK/ref-content/CPU0 smoke/UID 정리다. product rollout은 실제 복구 뒤 동일 manifest/CAS로 수행한다.
+별도 archive/PVC·node ACK/user currentness·O3/GPU/P2/P3는 남는다. 아래 값은 과거 이력이다.
+
 v0.254의 [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md)을 우선한다.
 공식 read-only target probe에서 기존 cluster/system/trial namespace와 workstation1 UID/boot/Ready를 두 round 대조했다.
 subject/create 권한·격리·GPU 점유·host socket/journal·제품 건강 검사는 아니며 신규 변경 승인으로 확대하지 않는다.

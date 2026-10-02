@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.255 [offline 후보 image](release-runtime-relay-image-v0255.md)는 R1/R4/R5의 실제 배포 전 artifact를
+기존 recipe/cache/base/검사기로 준비했다. ACK/witness 보정의 source/wheel/설치512와 image 내부 native20relay를 local
+수용했고 rollout의 명시 v0.254 허용에 기존 보존/CAS/권한·실패/재개 시험을 적용했다. 관련169/169·전체5,647 수집만이며
+actual 자격/trust와 별도 archive 승인·노드 반입/배포/ACK·O3/GPU/P2/P3는 남는다. 새 필수 기능이나 회계 권위를
+추가하지 않으며 local 성공을 실제 수용으로 표시하지 않는다.
+
 2026-10-02 v0.254 [관측 relay 경쟁 보정](observation-outbox-concurrency-v0254.md)은 R1/R4/R5의 node-side
 재개에 필요한 기존 ACK/witness 경쟁을 해결한다. 새 상태 권위나 protocol을 추가하지 않고 현재 quarantine·receipt/
 witness 비교·저장을 기존 SQLite에서 직렬화한다. 신규20·전체5,638 수집만이며 실제 수용 조건을 낮추지 않는다.

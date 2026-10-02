@@ -3,6 +3,22 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.255 [offline 후보 image](../../design/release-runtime-relay-image-v0255.md)는 기존 Containerfile과 exact-image
+설치 검사기를 사용한다. 새 image v0.254의 source/wheel/설치512·CLI25·dependency31/pip check·NRI import2와 native
+SQLite20relay ACK1/witness1을 local 수용했다. native probe의 중앙 응답은 합성이며 cluster/DB/GPU/host mount0이다.
+same-schema rollout의 비자격 Secret/archive 보존·멱등 재개·current 권한/대상 drift를 기존 시험으로 대조한다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q --tb=short \
+  tests/test_update_release_pilot_runtime.py tests/test_release_runtime_image.py \
+  tests/test_release_install_smoke.py tests/test_pilot_deployment.py tests/test_nri_s1_runtime_imports.py
+```
+
+최종5파일169/169·23.15초·exit0·실패/오류/건너뜀0·경고2, 신규9·전체5,647 수집만이다. wrong filename의 실행0과
+제한 sandbox PG fixture165통과/1실패/3오류를 보존하며 초기42/165통과를 합산하지 않는다. native image probe는 pytest
+합계가 아니다. 기존 compressed128MiB 한도를 유지했고 actual 반입·제품 rollout/PVC·GPU 정산은 미수용이다.
+아래 기록은 당시 이력이다.
+
 v0.254 [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md)은 native SQLite와 새 `/tmp`
 PostgreSQL을 사용한다. 신규20건의 same receipt20relay/ACK1·archive witness20replay·current quarantine·다른 receipt/
 store·역행·writer contention·commit 전후 실패·별도 프로세스 종료/reopen을 검증한다. 중앙 API 시험은 활성 비영

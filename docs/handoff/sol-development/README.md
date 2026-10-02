@@ -4,6 +4,12 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.255:** [offline 후보 image](../../design/release-runtime-relay-image-v0255.md)를 우선한다.
+v0.254 ACK/witness 소스를 포함한 wheel7/설치512·CLI25·dependency31·NRI import2와 image 내부 native20relay를 local
+수용했다. 관련169/169·신규9·전체5,647 수집만이며 새 image/tar는 개발 host에만 있다. 실제 제품 v0.244/node v0.248은
+이력이다. actual 자격/trust 및 storage/API 승인은 대기다. 다음은 실제 복구 수용과 승인된 새 image 반입·배포/영속
+archive·node ACK/user currentness·O3·GPU·P2/P3다. 아래 기록은 당시 이력이다.
+
 **최신 v0.254:** [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md)을 우선한다.
 기존 SQLite outbox의 ACK와 archive witness 비교·저장을 현재 quarantine와 함께 직렬화한다. 같은 receipt의
 20개 동시 relay는 ACK1이며 다른 receipt/store·상태 역행을 덮어쓰지 않는다. 신규20·전체5,638 수집만과 최종 관련

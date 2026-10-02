@@ -341,7 +341,7 @@ def rollout_fixture(tmp_path, monkeypatch):
     return args, state, runner
 
 
-@pytest.mark.parametrize("release", ["v0.242", "v0.248"])
+@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254"])
 def test_rollout_response_loss_restarts_without_replacing_applied_secret(
     tmp_path, monkeypatch, release
 ):
@@ -360,11 +360,12 @@ def test_rollout_response_loss_restarts_without_replacing_applied_secret(
 
 
 @pytest.mark.parametrize("dry_run", [True, False])
-def test_v0248_preserves_schema062_archive_and_all_non_release_material(
-    tmp_path, monkeypatch, dry_run
+@pytest.mark.parametrize("release", ["v0.248", "v0.254"])
+def test_same_schema_release_preserves_archive_and_all_non_release_material(
+    tmp_path, monkeypatch, dry_run, release
 ):
     args, state, runner = rollout_fixture(tmp_path, monkeypatch)
-    args.release = "v0.248"
+    args.release = release
     args.dry_run = dry_run
     secret_path = f"/api/v1/namespaces/pilot/secrets/{runtime.SECRET}"
     current = state.objects[secret_path]
@@ -402,12 +403,14 @@ def test_v0248_preserves_schema062_archive_and_all_non_release_material(
         after = json.loads(base64.b64decode(state.objects[secret_path]["data"]["config.json"]))
         assert after["schema_version"] == 62
         assert after["observation_archive"] == config["observation_archive"]
-        args.receipt_output = str(tmp_path / "v0248-rerun.json")
+        args.receipt_output = str(tmp_path / "same-schema-rerun.json")
         assert runtime.run(args, runner=runner)["accepted"] is True
         assert len(state.writes) == 5
 
 
-@pytest.mark.parametrize("release", ["v0.247", "v0.249", "v9.999", "v0.248\n"])
+@pytest.mark.parametrize(
+    "release", ["v0.247", "v0.249", "v0.255", "v9.999", "v0.248\n", "v0.254\n"]
+)
 def test_unreviewed_release_refuses_before_external_io(tmp_path, monkeypatch, release):
     args, state, _runner = rollout_fixture(tmp_path, monkeypatch)
     args.release = release
@@ -436,7 +439,7 @@ def test_public_non_release_digest_never_returns_private_material(key):
     assert runtime.non_release_material_sha256(changed) != digest
 
 
-@pytest.mark.parametrize("release", ["v0.242", "v0.248"])
+@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254"])
 def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, monkeypatch, release):
     args, state, runner = rollout_fixture(tmp_path, monkeypatch)
     args.release = release
@@ -450,7 +453,7 @@ def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, mon
 
 
 @pytest.mark.parametrize("drift", ["subject", "boot", "namespace"])
-@pytest.mark.parametrize("release", ["v0.242", "v0.248"])
+@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254"])
 def test_rollout_rechecks_authority_and_target_between_writes(
     tmp_path, monkeypatch, drift, release
 ):

@@ -1,4 +1,29 @@
-# v0.254 현재 상태 — 관측 relay의 동시 ACK와 archive witness 보존
+# v0.255 현재 상태 — 관측 relay 보정의 offline 후보 image 검증
+
+2026-10-02 KST, 기준 `068ec20`, 로컬 후보 image v0.254/schema062다.
+[후보 image 검증](release-runtime-relay-image-v0255.md)과
+[증거](../evidence/release-runtime-relay-image-v0255-2026-10-02.json)를 우선한다. 기존 공식 recipe/cache/base로
+ACK/witness 보정을 포함한 wheel7/source·설치512·manifest·dependency31/pip check·CLI25·NRI import2를 실제 local 검증했다.
+같은 image의 CPython3.12.14/native SQLite에서도 synthetic receipt의20relay가 ACK1/witness1·raw/reopen을 보존했다.
+network/host mount/중앙DB/GPU0인 local fixture이며 실제 node ACK/archive/현재성·GPU 정산 수용은 아니다.
+
+기존 rollout에 v0.254만 추가 허용하며 Secret/archive·schema062·current 권한/UID/boot·CAS·멱등 재개를 유지한다.
+신규9·최종5파일169/169(23.15초·exit0·실패/오류/건너뜀0·경고2), 전체5,647 수집만(1.46초)이다.
+처음의 test filename 오류/실행0과 제한 sandbox PG fixture165통과/1실패/3오류는 분리한다. 초기42/165통과와
+local image probe를 pytest 합계에 더하지 않는다. saved config ID/SHA·tar282,827,776/gzip120,623,728bytes를 확인하고
+기존128MiB 제한을 유지했다. 기존 image/tag·base14layer prefix를 보존한다. 새 tar/image는 개발 host에만 있다.
+
+actual cluster/DB/Secret/pilot host/GPU 접촉·반입/rollout·Unknown 해제0이다. SQL/lock63·동결45·원본11 hash·보존35DB·
+보호 원문을 유지한다. 실제 제품 v0.244와 node image v0.248은 이전 조회 이력이며 이번 건강 확인은 아니다.
+자격/API CA·trust 및 별도 storage/API 승인 응답은 계속 대기다. 다음은 **승인된 current 대상/route의 공식 실제
+자격 복구·TLS/역할·전체 client trust/custody·제품 복귀 수용**이다. 이미 승인된 반입 범위는 fresh 대상/권한/disk/helper
+확인 뒤 새 image TLS-ACK→node ref/content→CPU0 smoke/known UID 정리로 잇는다. 제품 복구 후 정확한 manifest/CAS
+rollout과 별도 승인된 영속 archive/PVC·same-store 재시작·실제 node ACK/전체 사용자 currentness·O3 비영 정산·지원
+GPU·같은 설치 P2 사용자 여정·P3 배포/복구/RC가 남는다. 첫 배포판은 미완료다.
+
+아래 v0.254와 과거의 다음 작업은 당시 이력이다.
+
+## v0.254 관측 relay의 동시 ACK와 archive witness 보존
 
 2026-10-02 KST, 기준 `f0421b2`, DB schema062다. [관측 relay 경쟁 보정](observation-outbox-concurrency-v0254.md)과
 [증거](../evidence/observation-outbox-concurrency-v0254-2026-10-02.json)를 우선한다. 기존 SQLite outbox의 ACK와

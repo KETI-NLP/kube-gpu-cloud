@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.255 [offline 후보 image](../../design/release-runtime-relay-image-v0255.md): v0.254 관측 보정을 포함한
+새 image/source/wheel/설치512·manifest·CLI25·dependency31·NRI import2와 local image의 native20relay ACK1/witness1을
+검증했다. rollout에는 v0.254만 추가 허용하며 Secret/archive·schema062·current CAS와 권한 경계를 유지한다.
+관련169/169·신규9·전체5,647 수집만이다. actual 접촉/변경·반입/rollout·Unknown 해제0이다.
+**다음 필수 티켓은 승인된 actual 자격/API trust 복구와 전체 client custody·제품 복귀 수용**이다. 승인된 반입 범위는
+fresh 대상/권한/disk/helper→새 artifact TLS-ACK/ref-content/CPU0 smoke/UID 정리로 잇고 복구 후 제품 rollout을 수용한다.
+별도 archive/PVC 승인·same-store 재시작·actual node ACK/전체 user currentness·O3·GPU·P2/P3는 남는다. 아래는 이력이다.
+
 2026-10-02 v0.254 [관측 relay 경쟁 보정](../../design/observation-outbox-concurrency-v0254.md): P1-O2의 기존
 outbox에서 동시 ACK·archive witness의 현재 quarantine/비교/저장을 짧은 SQLite transaction으로 직렬화했다.
 같은 receipt20개 relay의 ACK1·reopen, 다른 receipt/store·역행·commit 응답 유실·writer contention·프로세스 종료와
