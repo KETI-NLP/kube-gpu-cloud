@@ -1,0 +1,178 @@
+{
+  "actual_diagnostic_failures": {
+    "count": 2,
+    "reason": "numeric-only targetPort assumption; native https name resolved"
+  },
+  "actual_image": "v0.259",
+  "actual_read_only_preflight": {
+    "accounting_eligible": false,
+    "api_credential_read_or_changed": false,
+    "api_deployment_uid": "29730f46-a282-4b4b-8768-54eceefce490",
+    "api_image": "gpu-platform-pilot-runtime:local-v0259",
+    "api_image_observation": "deployment-template-not-fresh-pod-runtime-id",
+    "api_port": 8443,
+    "api_selector": {
+      "app.kubernetes.io/component": "api"
+    },
+    "api_service_uid": "596324b5-c107-4a5b-86a7-7affeee23253",
+    "api_target_port": "https",
+    "at_utc": "2026-10-02T15:14:05.100066+00:00",
+    "before_after_equal": true,
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "cluster_mutated": false,
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "contract": "gpu-platform-node-observation-relay-plan/v1",
+    "execution_enabled": false,
+    "local_plan_prepared": true,
+    "metadata_gets": 9,
+    "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "node_original_ack_accepted": false,
+    "node_outbox_requeried_or_written": false,
+    "node_ready": true,
+    "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "node_uncordoned": true,
+    "objects": 5,
+    "outbox_sha_is_historical_pin": true,
+    "plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+    "server_dry_run_or_create": false,
+    "source_private_key_read": false,
+    "source_token_transmitted_to_cluster": false,
+    "source_token_validated": false,
+    "subject": "user-25cp2"
+  },
+  "authority": {
+    "accounting_eligible": false,
+    "actual_node_ack_accepted": false,
+    "actual_nonzero_settlement_accepted": false,
+    "actual_user_lws_currentness_accepted": false,
+    "allocation_verified": false,
+    "execution_enabled": false,
+    "fence_verified": false,
+    "physical_release_verified": false
+  },
+  "baseline_commit": "c749ff7",
+  "checks": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 3185,
+      "fences": "balanced"
+    },
+    "handoff": {
+      "documents": 9,
+      "local_links": 608,
+      "fences": "balanced"
+    },
+    "git_diff_check": "passed",
+    "format": "passed-2-files",
+    "mypy": "passed-1-file",
+    "ruff": "passed-2-files"
+  },
+  "contract": "gpu-platform-node-observation-relay-local-evidence/v1",
+  "date_kst": "2026-10-03",
+  "evidence_level": "local-fixture-tests-and-actual-read-only-target-preflight",
+  "first_release_complete": false,
+  "implementation": {
+    "advisory_directory_lock_is_physical_fence": false,
+    "input_secret": 1,
+    "network_policies": 2,
+    "new_observer_or_rbac": false,
+    "nri_socket_access": false,
+    "original_raw_purge": false,
+    "partial_ack_and_witness_resume_tested": true,
+    "pods": 2,
+    "private_plan_objects": 5,
+    "readback_only_submission_count": 0,
+    "source_private_key_read": false,
+    "uses_existing_outbox_archive_and_central_accounting": true
+  },
+  "increment": "v0.267",
+  "new_host_ACK_write_and_source_bearer_delivery_scope_reply_received": false,
+  "preservation": {
+    "actual_credentials_excluded_from_changed_public_files": true,
+    "actual_db_contacted": false,
+    "actual_host_outbox_requeried_or_written": false,
+    "frozen_hashes": 45,
+    "original_document_hashes": 11,
+    "product_package_image_or_schema_changed": false,
+    "protected_actual_gap_and_unknown_preserved": true,
+    "retained35_db_started_or_migrated": false,
+    "sql_lock_hashes": 63
+  },
+  "product_package_source": "v0.263",
+  "recorded_at_utc": "2026-10-02T15:20:59.736966+00:00",
+  "remaining": [
+    "P1-O2-native-lifecycle-current-authority-intent-UID-cleanup-and-original-node-ACK-restart",
+    "P1-O2-actual-user-LWS-whole-lifetime-identity-revocation-epoch-currentness",
+    "P1-O3-independent-allocation-fence-deadline-release-and-same-LWS-nonzero-settlement",
+    "supported-GPU-multinode-and-same-install-P2-P3-fixed-RC-full-regression"
+  ],
+  "same_approved_scope_requires_repeated_approval": false,
+  "schema": 62,
+  "source_sha256": {
+    "scripts/prepare_observation_node_relay.py": "848483fe4105c11c6a61ca4abf9072e2ce8561c48e206237e7ba9eb256fb8aba",
+    "tests/test_prepare_observation_node_relay.py": "4a8849c83fd15b208f733a1cda3bb4f317a8c6cffb10d8f0efcb03cec0e17074"
+  },
+  "tests": {
+    "full": {
+      "collect_only": true,
+      "collected": 5922,
+      "collection_seconds": 1.41,
+      "executed": 0,
+      "passed": 0
+    },
+    "new": {
+      "collected": 62,
+      "errors": 0,
+      "executed": 62,
+      "exit_code": 0,
+      "failures": 0,
+      "junit_elapsed_seconds": 56.905,
+      "junit_sha256": "b6fd27940327f52ebde26d7d0e107ef9c7628c70bbd1e15b1110daa4b72f808b",
+      "passed": 62,
+      "skipped": 0,
+      "warnings": 2,
+      "pytest_elapsed_seconds": 56.92
+    },
+    "prior_runs_not_added_to_final": [
+      {
+        "failed": 1,
+        "passed": 49,
+        "reason": "sandbox fixture socket unavailable; fsync expectation corrected",
+        "seconds": 13.25,
+        "setup_errors": 10
+      },
+      {
+        "failed": 1,
+        "passed": 59,
+        "reason": "fixture table spelling usage_entries corrected to usage_intervals",
+        "seconds": 49.36
+      },
+      {
+        "failed": 0,
+        "passed": 61,
+        "seconds": 46.39
+      },
+      {
+        "failed": 0,
+        "passed": 257,
+        "reason": "before final witness-before-ACK failure test was added",
+        "seconds": 167.63
+      }
+    ],
+    "related": {
+      "collected": 258,
+      "errors": 0,
+      "executed": 258,
+      "exit_code": 0,
+      "failures": 0,
+      "files": 8,
+      "junit_elapsed_seconds": 174.679,
+      "junit_sha256": "c9e9a55b00e547506d16c41345008c2bd2c17eb5c5b9312512d6df8478d17763",
+      "passed": 258,
+      "skipped": 0,
+      "warnings": 2,
+      "pytest_elapsed_seconds": 174.71
+    }
+  }
+}

@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-03 v0.267 [노드 원본 ACK 재개](observation-node-relay-v0267.md)는 R1/R4의 다음 필수 O2 증분이다.
+정상 ACK가 SQLite bytes를 바꾸는데도 초기 SHA를 반복 요구하는 불필요한 재시작 장벽을 제거했다. 대신 같은
+등록/서명 원문/head·연속 ACK/witness와 현재 중앙 receipt/archive를 검증해 부분 commit을 재개한다. 이력을
+삭제하거나 회계 권한을 완화하지 않는다. 기존 image/중앙 경로를 재사용하고 새 observer/key/RBAC/회계기는 없다.
+actual metadata GET9개와 private 준비만이며 host ACK/자격 전송·dry-run/create는0이다. 새 host 쓰기/자격 전달의
+범위 응답은 미수신이다. 같은 승인 범위의 개발·시험·재시도는 반복 승인 없이 진행한다. 다음은 actual lifecycle/
+node ACK 재시작·전체 사용자 현재성·O3/GPU·같은 설치 P2/P3·고정 RC다. 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
 2026-10-02 v0.266 [실제 원문 보관과 동일 PVC 재시작](release-pilot-archive-restart-v0266.md)은 R1/R4의 실제
 archive 수용이다. JWKS 승인 대기를 해소했고 공식 CLI raw16 보관/readback/witness와 같은 PVC의 새 API에서도
 내용/신원·Gap·Unknown/회계 불변을 대조했다. 관련104/104·전체5,860 수집만이다. 두 config의 메모리 projection은

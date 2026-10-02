@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.267 [노드 원본 relay](../../design/observation-node-relay-v0267.md):
+같은 registration/서명 원문/head·현재 중앙 receipt/archive로 ACK/witness를 재개하는 실행 guard와 private 계획을
+구현했다. 부분 commit·응답 유실/경쟁도 이력을 삭제하지 않으며 receipt 누락은 POST 전에 중단한다.
+실제 metadata GET9개·현재 UID/boot/Ready·API8443 named port와 로컬 준비를 확인했다. node ACK/자격 전송·
+dry-run/create·DB 접속은0이다. **다음은 P1-O2의 실제 node relay/ACK 재시작과 lifecycle 내구 intent/UID 정리**다.
+새 node 쓰기/source bearer 전달의 범위 응답은 미수신이며 같은 승인 범위의 작업은 재승인 없이 진행한다.
+제품 package v0.263·actual image v0.259/schema062다. 신규62·최종258/258·전체5,922 수집만이며 이전/실패를 합산하지 않는다.
+사용자 LWS 전체 현재성·O3 독립 증거/비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC는 남는다. 아래는 이력이다.
+
 2026-10-02 v0.266 [실제 원문 보관과 동일 PVC 재시작](../../design/release-pilot-archive-restart-v0266.md):
 공개 JWKS 회전 승인 대기를 해소했고 새 operator/user 실제 인증·공식 intent/verify32개·archive16/readback16/
 operator 사본 witness16·새 API의 같은 PVC/store·raw/receipt/Gap/head·delivered0을 수용했다. worker3개·Unknown1/
@@ -1385,6 +1394,11 @@ O1 문서가 끝났다는 이유로 P1 전체를 완료하지 않는다. 조사�
 allocation/release/fence/정산 capability는 추가하지 않았다. 새 host 설치는 없고 S1은 계속 NotReadyForApproval이다.
 
 ## 3. P1-O2 — group/source 연결과 내구 원문 수집
+
+**v0.267 현재 증분:** [node 원본 ACK 재개](../../design/observation-node-relay-v0267.md)의 guard/계획과
+로컬 실패·경쟁·재시작을 구현했다. 실제 대상의 read-only 확인과 private 준비만이며 node ACK 쓰기/자격 전달·
+lifecycle 내구 intent/UID 정리·실제 사용자 LWS 전체 현재성은 미수용이다. 중앙 archive/same-PVC 재시작은
+v0.266에서 완료돼 반복하지 않는다. 아래 초기 제안과 v0.94 로컬 결과를 최신 실제 완료 범위로 해석하지 않는다.
 
 ### 제안 데이터 모델
 

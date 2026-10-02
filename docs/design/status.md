@@ -1,4 +1,26 @@
-# v0.266 현재 상태 — 실제 원문 보관과 동일 PVC 재시작
+# v0.267 현재 상태 — 노드 원본 ACK 재개 구현
+
+2026-10-03 KST, 기준 `c749ff7`. [노드 원본 relay](observation-node-relay-v0267.md)와
+[검증 기록](../evidence/observation-node-relay-v0267-2026-10-03.json)을 우선한다. 중앙에 이미 보관된 원문을 기존
+outbox의 ACK/witness로 연결하는 실행 guard와 private Secret/정책/순차 Pod 계획을 구현했다. source key/NRI
+socket·새 observer/RBAC/GPU·별도 회계기는 없다. 같은 서명 원문/head·연속 ACK와 현재 중앙 receipt/archive를
+재검사하며 부분 ACK 또는 witness commit 뒤 중단도 이력 삭제 없이 재개한다. receipt 누락은 POST 전에 중단한다.
+
+실제 pilot의 현재 주체/cluster·namespace/node UID/boot·Ready·API8443의 named targetPort/containerPort와 image를
+metadata GET9개로 전후 대조하고 로컬 private plan을 준비했다. host ACK/자격 전송·dry-run/create·DB 접속은0이다.
+초기 SQLite SHA는 과거 pin이며 node 원본을 이번에 조회하지 않았다. 제품 package v0.263·actual image
+v0.259/schema062·보존35DB/Unknown을 유지한다. 완료한 원문 보관/PVC/API 재시작을 반복하지 않는다.
+
+신규62/62·최종 관련8파일258/258·174.71초·exit0·실패/오류/건너뜀0·경고2다. 전체5,922는1.41초 수집만이다.
+초기 sandbox DB 소켓 제한/fsync 기대값·fixture table 오기 실패와 이전 실행은 최종 통과에 합산하지 않는다.
+SQL/lock63·원본11·동결45와 공개 파일의 실제 자격 제외·Ruff/format/mypy·문서 검사를 수용했다.
+
+**다음은 P1-O2의 실제 node relay/ACK 재시작**이다. 새 host ACK/witness 쓰기와 source bearer 전달의 범위 응답은
+미수신이며 같은 승인 범위의 개발/시험/재시도는 반복 승인 없이 진행한다. 실제 lifecycle의 내구 intent/UID·
+uncertain CREATE/DELETE와 현재 권한 검증은 남는다. 이후 사용자 LWS 전체 현재성·O3 독립 증거/비영 정산·지원 GPU·
+같은 설치 P2/P3·고정 RC 전체 회귀다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.266 실제 원문 보관과 동일 PVC 재시작
 
 2026-10-02 KST, 기준 `a1b8989`, 검증 증분 v0.266·제품 소스 v0.263·실제 image v0.259/schema062다.
 [실제 archive 재시작](release-pilot-archive-restart-v0266.md)과

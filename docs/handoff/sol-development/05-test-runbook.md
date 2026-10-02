@@ -3,7 +3,27 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
-v0.266 [실제 archive 재시작](../../design/release-pilot-archive-restart-v0266.md)의 제품/시험 source 변경·신규 제품
+v0.267 [노드 원본 relay](../../design/observation-node-relay-v0267.md)의 시험은 새 `/tmp` DB와 fixture source다.
+신규62/62·최종8파일 수집/실행/통과258/258/258·174.71초·exit0·실패/오류/건너뜀0·경고2다.
+전체5,922는1.41초 수집만이다. 신규62개는 부분 ACK/witness commit 뒤 재개·동시 준비/relay 경합·같은 원문/head
+재시작·중앙 현재성 충돌·
+private 입출력과 unsafe plan 거절을 포함한다. 최종 관련/전체 수집 수·실제 통과·초기 실패는
+[검증 기록](../../evidence/observation-node-relay-v0267-2026-10-03.json)에 구분한다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_prepare_observation_node_relay.py tests/test_observation_outbox.py \
+  tests/test_observation_archive_outbox.py tests/test_observation_archive_store.py \
+  tests/test_release_archive_cli_tls.py tests/test_prepare_release_pilot_archive.py \
+  tests/test_inspect_release_pilot_runtime.py tests/test_rotate_release_pilot_oidc.py
+```
+
+actual은 metadata GET9개와 로컬 private 준비만이며 node ACK/자격 전송·server dry-run/create·DB 접속은0이다.
+다음 actual은 현재 권한/UID/boot·writer 종료·source 인증·내구 CREATE/UID·순차 relay 두 Pod·같은 원문 ACK/
+witness·known UID 조건부 정리다. 초기 SHA는 과거 pin이며 실제 변경 전 재검증한다. 임의 SQL/원문 삭제/
+이름만으로 adoption은 금지한다. 새 host 쓰기/자격 전달의 범위 응답은 미수신이고 같은 승인 작업은 재승인하지 않는다.
+
+v0.266 이력: [실제 archive 재시작](../../design/release-pilot-archive-restart-v0266.md)의 제품/시험 source 변경·신규 제품
 시험은0이다. 최종5파일 수집/실행/통과104/104/104·53.01초·exit0·실패/오류/건너뜀0·경고2다. 전체5,860은
 1.57초 수집만이다. private collector fixture3개·actual JWKS/원문16/witness/재시작은 pytest104에 합산하지 않는다.
 

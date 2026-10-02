@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.266:** [실제 원문 보관과 동일 PVC 재시작](../../design/release-pilot-archive-restart-v0266.md)을 우선한다.
+**최신 v0.267:** [노드 원본 ACK 재개와 relay 준비](../../design/observation-node-relay-v0267.md)를 우선한다.
+같은 source/서명 원문/head·연속 ACK·현재 중앙 receipt/archive의 실행 guard와 private Secret/정책/순차 Pod 계획을
+구현했다. 부분 ACK/witness commit/응답 유실도 이력 삭제 없이 재개하며 중앙 회계·Unknown을 유지한다.
+actual metadata GET9개로 현재 UID/boot/Ready·API8443 named port를 확인했고 host ACK/자격 전송·dry-run/create는0이다.
+node 쓰기/자격 전달의 범위 응답은 미수신이다. 같은 승인 범위의 작업은 반복 승인 없이 진행한다.
+실제 lifecycle/UID 정리·node 재시작과 사용자 LWS 전체 현재성·O3/GPU·같은 설치 P2/P3·고정 RC는 남는다.
+신규62·최종8파일258/258·전체5,922 수집만이며 SQL/lock63·원본11·동결45를 보존했다.
+제품 package v0.263·actual image v0.259/schema062다.
+첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+**v0.266 이력:** [실제 원문 보관과 동일 PVC 재시작](../../design/release-pilot-archive-restart-v0266.md)을 참조한다.
 공개 JWKS 승인 대기를 해소했고 실제 operator/user 인증·공식 CLI archive16/readback/witness·새 API의 같은 PVC/store/
 원문/receipt/Gap/head를 수용했다. worker3개·Unknown1/usage/ledger0은 보존한다. 관련104/104·전체5,860 수집만이며
 제품 소스 v0.263·image v0.259/schema062다. 두 host config의 제한된 읽기는 imports1 미해결·authority false다.
