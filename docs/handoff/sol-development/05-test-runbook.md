@@ -3,6 +3,21 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.264 [실제 runtime 구성과 O3 범위](../../design/release-pilot-authority-inventory-v0264.md)는 metadata 검증 증분이다.
+제품/시험 소스 변경0·pytest 수집/실행/통과0이며 직전156/156·전체5,792 수집만은 재실행하지 않았다. 최종 실제 조회의
+GET17·SelfSubjectReview2와 중간 성공1회를 pytest 통과에 합산하지 않는다. 초기2회 CRD 전체 처리 실패는 같은 helper
+코드가 크기/시간/nonzero를 구분하지 않으므로 원인을 단정하지 않는다. metadata 출력 축소 뒤 최종 exit0이다.
+
+private FD/context/endpoint/CA·cluster/제품 namespace UID·workstation1 UID/boot/subject를 전후 대조하고 두 노드 목록을
+비교했다. RuntimeClass·선택 DaemonSet의 UID/image tag/declared mount·ClusterPolicy flags·DRA discovery 및 현재
+DeviceClass/ResourceSlice/제품 namespace claim만 조회한다. Secret/env/command·CRD schema를 저장/출력하지 않는다.
+이 목록은 host config·CUDA·allocation/fence/반환의 검증이 아니다. 추가 host 조회 전 정확한 helper UID/boot·읽을
+file/field와 비밀 제외·영향을 고정해 승인 범위와 대조한다. 새 observer·runtime/Operator 변경은 이번에0이다.
+
+다음은 승인된 current operator 인증·공식 CLI raw16 보관/verify/witness·same-PVC 재시작이다. 공개 JWKS 회전 승인
+응답은 대기이며 이미 완료한 PVC/TLS CLI/rollout을 반복하지 않는다. 실제 node ACK/currentness·O3 비영 정산·지원
+GPU·같은 설치 P2/P3·고정 RC 전수 회귀는 남는다. 아래는 당시 이력이다.
+
 v0.263 [공식 CLI TLS 연결과 archive 여정](../../design/release-operator-cli-loopback-tls-v0263.md)은 기존 Client와
 source의 고정 origin 계약을 재사용한다. 신규40·최종19파일 수집/실행/통과156/156/156·365.95초·exit0·실패/오류/
 건너뜀0·경고2다. 전체5,792는1.35초 수집만이며 집중40·선행44통과와 합산하지 않는다.

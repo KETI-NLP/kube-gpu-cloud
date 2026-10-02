@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.263:** [공식 CLI TLS 연결과 archive 여정](../../design/release-operator-cli-loopback-tls-v0263.md)을 우선한다.
+**최신 v0.264:** [실제 runtime 구성과 O3 범위](../../design/release-pilot-authority-inventory-v0264.md)를 우선한다.
+제품 소스 v0.263/`84ff284`·image v0.259/schema062를 유지한다. 고정 신원/subject·RuntimeClass5·선택 DaemonSet10·
+DRA v1을 읽었고 DeviceClass0·ResourceSlice0·제품 namespace ResourceClaim0이다. 기존 두 GPU 노드는 Ready/GPU1
+광고이며 실제 CUDA·host 집행/독립 fence/반환·정산은 미수용이다. actual 변경·DB 연결/node exec·pytest 실행0이다.
+직전156/156·전체5,792 수집만은 이전 기록이다. 다음은 승인된 current operator 인증→공식 CLI raw16 intent/verify/
+witness→같은 PVC/API 재시작이며 공개 JWKS 회전 승인 응답은 대기다. 완료한 설치/rollout을 반복하지 않는다.
+O3의 정확한 host 조회 범위/영향 검토·node ACK/currentness·GPU·같은 설치 P2/P3·고정 RC는 남는다.
+첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+**v0.263 이력:** [공식 CLI TLS 연결과 archive 여정](../../design/release-operator-cli-loopback-tls-v0263.md)을 참조한다.
 운영자 CLI의 explicit loopback/pinned CA·원래 Host/SNI·현재 admin/멱등 key를 연결했다. 새 `/tmp` DB/native TLS에서
 4건 intent/verify·commit 후 응답 실패/재개·user 거절·witness4·같은 store의 두 API PID/bytes/receipt·활성 Credit/
 회계 불변을 수용했다. actual current4개 Ready/restart0·공식 CLI 만료 token 거절·독립401이며 실제 OIDC/DB·제품/PVC·

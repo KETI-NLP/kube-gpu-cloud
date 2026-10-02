@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.264 [실제 runtime 구성과 O3 범위](../../design/release-pilot-authority-inventory-v0264.md):
+고정 target/subject·제품 namespace UID·노드 UID/boot를 전후 확인하고 RuntimeClass5·선택 DaemonSet10·DRA v1을
+읽었다. DeviceClass0·ResourceSlice0·제품 namespace ResourceClaim0이며 기존 두 GPU 노드 Ready/GPU1 광고다.
+workstation2는 Ready/cordoned·GPU 광고 없음이며 시험 범위에 추가하지 않았다. host 실제 profile·독립 fence/반환·
+CUDA·정산은 미수용이다. actual 변경/DB 연결/node exec0·pytest 수집/실행0, 직전156/156·5,792 수집만은 이전 기록이다.
+**다음은 승인된 current operator 인증→공식 CLI raw16 intent/verify/witness→같은 PVC/API 재시작**이다.
+공개 JWKS 회전 승인 응답은 대기이며 완료한 설치/rollout을 반복하지 않는다. O3 host 조회는 정확한 helper UID·
+노드/boot·file/field·비밀 제외·영향을 고정하고 기존 승인과 대조한 뒤 실행한다. node ACK/currentness·비영 정산·
+지원 GPU·같은 설치 P2/P3·고정 RC 전수 회귀는 남는다. 아래는 당시 이력이다.
+
 2026-10-02 v0.263 [공식 CLI TLS 연결과 archive 여정](../../design/release-operator-cli-loopback-tls-v0263.md):
 CLI의 pinned CA/loopback·원래 Host/SNI·single origin·현재 중앙 admin/멱등 key를 연결했다. 새 `/tmp` DB/native TLS의
 공식 CLI4건 intent/verify·commit 후 응답 실패/재개·user 거절·source witness4·같은 store의 두 API 프로세스/bytes/

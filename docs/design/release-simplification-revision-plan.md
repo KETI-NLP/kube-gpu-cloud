@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-02 v0.264 [실제 runtime 구성과 O3 범위](release-pilot-authority-inventory-v0264.md)는 R5/R6의 독립 실제
+조사다. DRA v1 discovery와 DeviceClass/ResourceSlice/제품 claim0을 구분하고 기존 GPU Operator/RuntimeClass를
+실제 fence/반환으로 승격하지 않는다. actual 변경·node exec/DB 연결·pytest 실행0이며 직전156/156·5,792 수집만은
+이전 기록이다. 공개 JWKS 회전 승인 응답은 대기이고 다음 current 인증·공식 raw16 보관/동일 PVC 재시작을 유지한다.
+O3의 정확한 host 읽기 범위/영향을 기존 승인과 대조한 뒤 실제 profile을 확인한다. 완료한 설치를 반복하거나 새로운
+권위/회계기·선택 기능을 추가하지 않으며 동일 설치 P1/P2/P3와 고정 RC 종료 조건을 유지한다. 아래는 당시 이력이다.
+
 2026-10-02 v0.263 [공식 CLI TLS 연결과 archive 여정](release-operator-cli-loopback-tls-v0263.md)은 R4의 임시 TLS
 client 의존을 기존 Client/고정 origin 계약으로 대체했다. 관련156/156·전체5,792 수집만이며 local4건 보관/응답 유실/
 same-store 두 API PID·witness/회계 불변과 actual 만료 자격 거절·독립401을 구분한다. actual archive 쓰기/OIDC 회전0,

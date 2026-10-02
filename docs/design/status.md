@@ -1,4 +1,26 @@
-# v0.263 현재 상태 — 공식 CLI TLS 연결과 archive 재시작 여정
+# v0.264 현재 상태 — 실제 runtime 구성과 O3 검증 범위
+
+2026-10-02 KST, 검증 증분 v0.264·제품 소스 `84ff284`/v0.263·실제 image v0.259/schema062다.
+[pilot runtime inventory](release-pilot-authority-inventory-v0264.md)와
+[증거](../evidence/release-pilot-authority-inventory-v0264-2026-10-02.json)를 우선한다.12:00:21~12:00:23 UTC
+고정 target/subject·제품 namespace UID·노드 UID/boot를 전후 확인했다. 기존 두 GPU 노드는 Ready/GPU1 광고,
+추가 목록의 workstation2는 Ready/cordoned·GPU 광고 없음이다. 새 시험 대상으로 추가하거나 uncordon하지 않았다.
+
+RuntimeClass5·선택 DaemonSet10·ClusterPolicy flags와 DRA v1 discovery를 실제 조회했다. DeviceClass0·ResourceSlice0·
+제품 namespace ResourceClaim0이다. metadata는 host의 실제 집행 profile이나 독립 allocation/fence/물리 반환 증거가
+아니다. 모든 외부 집행기의 부재도 단정하지 않는다. Secret/OIDC·제품/PVC/RBAC·DB·node exec·host/GPU 변경0이다.
+
+이번 제품/시험 소스 변경·pytest 수집/실행/통과0이다. CRD 전체 처리 실패2회는 metadata 출력으로 축소했고 중간/최종
+조회 각1회 exit0이다. 직전 관련156/156·전체5,792 수집만은 이전 기록이며 이번에 합산/재실행하지 않았다.
+원본11·동결45·SQL/lock63·보존35DB/Unknown을 유지한다. 새 DB/API/tunnel process도0이다.
+
+다음은 **승인된 current operator 인증→공식 CLI raw16 intent/verify·source witness→같은 PVC/API 재시작**이다.
+공개 JWKS 회전의 별도 승인 응답은 대기이며 storage 승인으로 이를 확대하지 않는다. 완료한 PVC 설치·TLS CLI·image
+rollout을 반복하지 않는다. O3는 정확한 helper/노드/boot·runtime/NRI/handler 읽기 범위와 영향을 검토한 뒤 실제 profile을
+확인한다. node ACK/user currentness·O3 비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC 전체 회귀는 미완료다.
+첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.263 공식 CLI TLS 연결과 archive 재시작 여정
 
 2026-10-02 KST, 기준 `1a5a236`, 개발 증분 v0.263·실제 image v0.259/schema062다.
 [공식 CLI의 고정 TLS origin](release-operator-cli-loopback-tls-v0263.md)과

@@ -1,0 +1,636 @@
+{
+  "contract": "gpu-platform-release-pilot-authority-inventory-evidence/v1",
+  "date_kst": "2026-10-02",
+  "verification_milestone": "v0.264",
+  "baseline_commit": "84ff284",
+  "product_source_milestone": "v0.263",
+  "last_accepted_product_image": "v0.259",
+  "database_schema": 62,
+  "actual": {
+    "target_before": {
+      "at": "2026-10-02T12:00:21.078695+00:00",
+      "cluster": {
+        "name": "kube-system",
+        "uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+        "resourceVersion": "758218"
+      },
+      "namespace": {
+        "name": "gpu-platform-pilot-release-v0235",
+        "uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+        "resourceVersion": "30671223"
+      },
+      "node": {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "resourceVersion": "33946835"
+      },
+      "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "subject": "user-25cp2"
+    },
+    "target_after": {
+      "at": "2026-10-02T12:00:23.643949+00:00",
+      "cluster": {
+        "name": "kube-system",
+        "uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+        "resourceVersion": "758218"
+      },
+      "namespace": {
+        "name": "gpu-platform-pilot-release-v0235",
+        "uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+        "resourceVersion": "30671223"
+      },
+      "node": {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "resourceVersion": "33946835"
+      },
+      "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "subject": "user-25cp2"
+    },
+    "nodes": [
+      {
+        "metadata": {
+          "name": "spark-6bd6",
+          "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+          "resourceVersion": "33948091"
+        },
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "architecture": "arm64",
+        "runtime": "containerd://2.2.3-k3s1",
+        "unschedulable": false,
+        "conditions": [
+          {
+            "type": "NetworkUnavailable",
+            "status": "False"
+          },
+          {
+            "type": "MemoryPressure",
+            "status": "False"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ],
+        "gpu_capacity_advertisement": "1",
+        "gpu_allocatable_advertisement": "1",
+        "gpu_product_advertisement": "NVIDIA-GB10"
+      },
+      {
+        "metadata": {
+          "name": "workstation1",
+          "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+          "resourceVersion": "33946835"
+        },
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "architecture": "amd64",
+        "runtime": "containerd://2.2.3-k3s1",
+        "unschedulable": false,
+        "conditions": [
+          {
+            "type": "NetworkUnavailable",
+            "status": "False"
+          },
+          {
+            "type": "MemoryPressure",
+            "status": "False"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ],
+        "gpu_capacity_advertisement": "1",
+        "gpu_allocatable_advertisement": "1",
+        "gpu_product_advertisement": "NVIDIA-TITAN-RTX"
+      },
+      {
+        "metadata": {
+          "name": "workstation2",
+          "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+          "resourceVersion": "33948182"
+        },
+        "boot_id": "8ad38e0d-3c6d-4fe6-96dd-515d025c6a64",
+        "architecture": "amd64",
+        "runtime": "containerd://2.2.3-k3s1",
+        "unschedulable": true,
+        "conditions": [
+          {
+            "type": "NetworkUnavailable",
+            "status": "False"
+          },
+          {
+            "type": "EtcdIsVoter",
+            "status": "True"
+          },
+          {
+            "type": "MemoryPressure",
+            "status": "False"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ],
+        "gpu_capacity_advertisement": null,
+        "gpu_allocatable_advertisement": null,
+        "gpu_product_advertisement": null
+      }
+    ],
+    "runtime_classes": [
+      {
+        "metadata": {
+          "name": "crun",
+          "uid": "318ad43c-7c40-4a47-a310-2b02f0e16e9d",
+          "resourceVersion": "1004"
+        },
+        "handler": "crun",
+        "scheduling": null
+      },
+      {
+        "metadata": {
+          "name": "nvidia",
+          "uid": "6b4538f2-f8ec-451c-b4ae-a37efb20f3f4",
+          "resourceVersion": "861966"
+        },
+        "handler": "nvidia",
+        "scheduling": null
+      },
+      {
+        "metadata": {
+          "name": "nvidia-cdi",
+          "uid": "653ab3f3-6d47-451a-973c-58a8d43a7f81",
+          "resourceVersion": "861980"
+        },
+        "handler": "nvidia-cdi",
+        "scheduling": null
+      },
+      {
+        "metadata": {
+          "name": "nvidia-experimental",
+          "uid": "ce27f0f4-e550-417a-a912-6e176c8143f3",
+          "resourceVersion": "1003"
+        },
+        "handler": "nvidia-experimental",
+        "scheduling": null
+      },
+      {
+        "metadata": {
+          "name": "nvidia-legacy",
+          "uid": "1e7c1f40-6070-4436-86a6-038903b10c17",
+          "resourceVersion": "861973"
+        },
+        "handler": "nvidia-legacy",
+        "scheduling": null
+      }
+    ],
+    "daemonsets": [
+      {
+        "metadata": {
+          "name": "gpu-feature-discovery",
+          "namespace": "gpu-operator",
+          "uid": "cab04166-ffed-4317-b499-cdf7f0f551bd",
+          "resourceVersion": "21557392"
+        },
+        "runtime_class": "nvidia",
+        "images": [
+          "nvcr.io/nvidia/gpu-operator:v26.3.2",
+          "nvcr.io/nvidia/k8s-device-plugin:v0.19.2"
+        ],
+        "status": {
+          "desiredNumberScheduled": 2,
+          "numberReady": 2,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "gpu-operator-node-feature-discovery-worker",
+          "namespace": "gpu-operator",
+          "uid": "b6462707-9ffb-407a-a4df-d38e8ffda305",
+          "resourceVersion": "21557330"
+        },
+        "runtime_class": null,
+        "images": [
+          "registry.k8s.io/nfd/node-feature-discovery:v0.18.3"
+        ],
+        "status": {
+          "desiredNumberScheduled": 2,
+          "numberReady": 2,
+          "numberUnavailable": null,
+          "observedGeneration": 2
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-container-toolkit-daemonset",
+          "namespace": "gpu-operator",
+          "uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+          "resourceVersion": "21557320"
+        },
+        "runtime_class": null,
+        "images": [
+          "nvcr.io/nvidia/gpu-operator:v26.3.2",
+          "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1"
+        ],
+        "status": {
+          "desiredNumberScheduled": 2,
+          "numberReady": 2,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-dcgm-exporter",
+          "namespace": "gpu-operator",
+          "uid": "f69bb329-d235-45a4-9c24-5e5d31ea1a4c",
+          "resourceVersion": "21557948"
+        },
+        "runtime_class": "nvidia",
+        "images": [
+          "nvcr.io/nvidia/gpu-operator:v26.3.2",
+          "nvcr.io/nvidia/k8s/dcgm-exporter:4.5.3-4.8.2-distroless"
+        ],
+        "status": {
+          "desiredNumberScheduled": 2,
+          "numberReady": 2,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-device-plugin-daemonset",
+          "namespace": "gpu-operator",
+          "uid": "3fe1783d-db95-4413-8a86-8160d7d14b73",
+          "resourceVersion": "21557387"
+        },
+        "runtime_class": "nvidia",
+        "images": [
+          "nvcr.io/nvidia/gpu-operator:v26.3.2",
+          "nvcr.io/nvidia/k8s-device-plugin:v0.19.2"
+        ],
+        "status": {
+          "desiredNumberScheduled": 2,
+          "numberReady": 2,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-device-plugin-mps-control-daemon",
+          "namespace": "gpu-operator",
+          "uid": "f3662048-5939-4841-b57f-ea70be5c9ad3",
+          "resourceVersion": "862386"
+        },
+        "runtime_class": "nvidia",
+        "images": [
+          "nvcr.io/nvidia/gpu-operator:v26.3.2",
+          "nvcr.io/nvidia/k8s-device-plugin:v0.19.2"
+        ],
+        "status": {
+          "desiredNumberScheduled": 0,
+          "numberReady": 0,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-driver-daemonset",
+          "namespace": "gpu-operator",
+          "uid": "3bf7d7ba-a4af-4fd4-9a58-041c7650d170",
+          "resourceVersion": "862343"
+        },
+        "runtime_class": null,
+        "images": [
+          "nvcr.io/nvidia/cloud-native/k8s-driver-manager:v0.11.0",
+          "nvcr.io/nvidia/driver:580.126.20-ubuntu24.04"
+        ],
+        "status": {
+          "desiredNumberScheduled": 0,
+          "numberReady": 0,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-mig-manager",
+          "namespace": "gpu-operator",
+          "uid": "670941f6-e22a-47d1-961b-c303e79fac44",
+          "resourceVersion": "862534"
+        },
+        "runtime_class": "nvidia",
+        "images": [
+          "nvcr.io/nvidia/cloud-native/k8s-mig-manager:v0.14.2",
+          "nvcr.io/nvidia/gpu-operator:v26.3.2"
+        ],
+        "status": {
+          "desiredNumberScheduled": 0,
+          "numberReady": 0,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-operator-validator",
+          "namespace": "gpu-operator",
+          "uid": "ee5c852a-68fb-448e-b928-55237eb617f0",
+          "resourceVersion": "21557572"
+        },
+        "runtime_class": "nvidia",
+        "images": [
+          "nvcr.io/nvidia/gpu-operator:v26.3.2"
+        ],
+        "status": {
+          "desiredNumberScheduled": 2,
+          "numberReady": 2,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      },
+      {
+        "metadata": {
+          "name": "nvidia-device-plugin-mps-control-daemon",
+          "namespace": "kube-system",
+          "uid": "e559daec-8122-4021-8aa1-7e91969d9212",
+          "resourceVersion": "553754"
+        },
+        "runtime_class": null,
+        "images": [
+          "nvcr.io/nvidia/k8s-device-plugin:v0.19.2"
+        ],
+        "status": {
+          "desiredNumberScheduled": 0,
+          "numberReady": 0,
+          "numberUnavailable": null,
+          "observedGeneration": 1
+        }
+      }
+    ],
+    "cluster_policy": [
+      {
+        "metadata": {
+          "name": "cluster-policy",
+          "uid": "23fddfd1-ea3f-4c70-8443-89f1ae4cbad0",
+          "resourceVersion": "21557957"
+        },
+        "device_plugin_enabled": true,
+        "cdi": {
+          "enabled": true,
+          "default": false,
+          "nriPluginEnabled": false
+        },
+        "toolkit_enabled": true
+      }
+    ],
+    "dra_discovery": [
+      {
+        "group_version": "resource.k8s.io/v1",
+        "resources": [
+          {
+            "name": "deviceclasses",
+            "kind": "DeviceClass",
+            "namespaced": false,
+            "verbs": [
+              "create",
+              "delete",
+              "deletecollection",
+              "get",
+              "list",
+              "patch",
+              "update",
+              "watch"
+            ]
+          },
+          {
+            "name": "resourceclaims",
+            "kind": "ResourceClaim",
+            "namespaced": true,
+            "verbs": [
+              "create",
+              "delete",
+              "deletecollection",
+              "get",
+              "list",
+              "patch",
+              "update",
+              "watch"
+            ]
+          },
+          {
+            "name": "resourceclaims/status",
+            "kind": "ResourceClaim",
+            "namespaced": true,
+            "verbs": [
+              "get",
+              "patch",
+              "update"
+            ]
+          },
+          {
+            "name": "resourceclaimtemplates",
+            "kind": "ResourceClaimTemplate",
+            "namespaced": true,
+            "verbs": [
+              "create",
+              "delete",
+              "deletecollection",
+              "get",
+              "list",
+              "patch",
+              "update",
+              "watch"
+            ]
+          },
+          {
+            "name": "resourceslices",
+            "kind": "ResourceSlice",
+            "namespaced": false,
+            "verbs": [
+              "create",
+              "delete",
+              "deletecollection",
+              "get",
+              "list",
+              "patch",
+              "update",
+              "watch"
+            ]
+          }
+        ]
+      }
+    ],
+    "dra_instances": [
+      {
+        "resource": "deviceclasses",
+        "scope": "cluster",
+        "count": 0,
+        "items": []
+      },
+      {
+        "resource": "resourceslices",
+        "scope": "cluster",
+        "count": 0,
+        "items": []
+      },
+      {
+        "resource": "resourceclaims",
+        "scope": "gpu-platform-pilot-release-v0235",
+        "count": 0,
+        "items": []
+      }
+    ],
+    "matching_crds": [
+      {
+        "metadata": {
+          "name": "clusterpolicies.nvidia.com",
+          "uid": "f52f314b-46c7-4b9f-8ba8-166fdf7e5393"
+        },
+        "group": "nvidia.com",
+        "kind": "ClusterPolicy"
+      },
+      {
+        "metadata": {
+          "name": "machinedrainrules.cluster.x-k8s.io",
+          "uid": "a4782659-e368-454a-8f07-a2696a6b3100"
+        },
+        "group": "cluster.x-k8s.io",
+        "kind": "MachineDrainRule"
+      },
+      {
+        "metadata": {
+          "name": "nvidiadrivers.nvidia.com",
+          "uid": "2e9cba37-7cc0-4d2d-91ff-5945a46da341"
+        },
+        "group": "nvidia.com",
+        "kind": "NVIDIADriver"
+      }
+    ],
+    "diagnostic_sha256": "b8ef5cf21b0393385dd846d570148423cce2bc5cfd226a09a1ba1cac2fc59030"
+  },
+  "private_proof": {
+    "directory": "/tmp/gp264.mak8YB",
+    "final_file": "inventory-final.json",
+    "sha256": "36ebd6a8d4de363b86807c2cf048b38528a157b6dea5a883525a4ad8bf8f1fc6",
+    "initial_completed_file": "inventory.json",
+    "initial_completed_sha256": "b9070b83c92cf732dce3e9a0fc7eb1274031cfe2a5b8faccc88bcc5b4f984239"
+  },
+  "execution": {
+    "incomplete_exit1_runs": 2,
+    "incomplete_stage": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions",
+    "incomplete_code": "PilotReadOnlyRequestFailed",
+    "exact_incomplete_cause_confirmed": false,
+    "completed_initial_metadata_exit0_runs": 1,
+    "completed_final_metadata_with_dra_objects_exit0_runs": 1,
+    "final_metadata_get_calls": 17,
+    "final_selfsubject_review_calls": 2,
+    "atomic_cluster_snapshot": false,
+    "identity_and_boot_pins_before_after_equal": true,
+    "node_snapshots_before_after_equal": true,
+    "crd_schema_secret_env_or_command_retained_or_reported": false,
+    "selection_proves_absence_of_other_enforcers": false
+  },
+  "tests": {
+    "product_or_test_source_files_changed": 0,
+    "new_tests": 0,
+    "pytest_collected_this_increment": 0,
+    "pytest_executed_this_increment": 0,
+    "pytest_passed_this_increment": 0,
+    "previous_v0263_related_passed_not_rerun": 156,
+    "previous_v0263_full_suite_collected_only_not_rerun": 5792,
+    "metadata_runs_added_to_pytest": false
+  },
+  "preservation": {
+    "resource_mutations": 0,
+    "node_exec": 0,
+    "managed_db_connections": 0,
+    "new_fixture_db_or_api_or_tunnel_processes": 0,
+    "oidc_secret_deployment_pvc_rbac_host_gpu_or_runtime_changed": false,
+    "source_key_outbox_raw_or_accounting_changed": false,
+    "unknown_reservation_credit_or_slot_released": false,
+    "preserved35_db_started_or_migrated": false,
+    "sql_and_lock_sha_verified": 63,
+    "frozen_files_verified": 45,
+    "original_handoff_hashes_verified": 11
+  },
+  "limits": {
+    "runtime_handler_configuration_effective_or_bypass_fence_verified": false,
+    "dra_discovery_is_active_driver_or_authority": false,
+    "dra_empty_lists_are_allocation_or_physical_release_evidence": false,
+    "gpu_advertisement_is_free_capacity_or_cuda_result": false,
+    "daemonset_ready_is_driver_or_gpu_acceptance": false,
+    "product_api_db_auth_head_or_accounting_requeried": false,
+    "current_operator_authentication_accepted": false,
+    "public_oidc_jwks_rotation_reply_received": false,
+    "raw16_archived_this_increment": 0,
+    "actual_source_authority_nonzero_settlement_or_gpu_accepted": false,
+    "p2_same_installation_or_p3_rc_accepted": false,
+    "first_release_complete": false
+  },
+  "next_required_work": [
+    "approval-confirmed current operator authentication; official CLI raw16 intent/verify/source witness and same-PVC API restart",
+    "pin exact helper Pod/controller UID, both GPU nodes/boots and read-only runtime/NRI/handler file fields with secret exclusions; review additional host access against existing scope before execution",
+    "actual source-side profile and independent raw, bypass/deadline/restart/release failures, same-LWS nonzero central settlement; no duplicate accounting",
+    "supported GPU multi-rank results, same-installation P2 journeys, P3 recovery/deployment and fixed RC full regression"
+  ],
+  "documentation_verification": {
+    "status": "passed",
+    "protected_sql_lock": 63,
+    "frozen_files": 45,
+    "original11_hashes": 11,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 3163,
+      "fences": "balanced"
+    },
+    "handoff_docs": 9,
+    "handoff_links": 596,
+    "changed_documentation_files": 7,
+    "proof_files_hash_verified": 2,
+    "diagnostic_hash_verified": true,
+    "last_v0263_source_hashes_verified": 5,
+    "known_secret_exclusion": "passed",
+    "cjk_japanese_unexpected_characters": 0,
+    "json_unique_fields_and_actual_crosscheck": "passed",
+    "git_diff_check": "passed",
+    "new_product_code_or_tests": 0,
+    "pytest_executed": 0
+  },
+  "local_audit_correction": {
+    "initial_failure": "ModuleNotFoundError: yaml",
+    "dependency_or_lock_changes": 0,
+    "correction": "existing local kubectl config-view with private FD; credentials compared only in memory",
+    "final_audit_exit_code": 0
+  }
+}
