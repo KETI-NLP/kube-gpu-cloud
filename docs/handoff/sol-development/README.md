@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.256:** [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md)을 우선한다.
+**최신 v0.257:** [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md)을 우선한다.
+3xx JSON 오인 성공을2xx-only로 보정하고 실제 local TLS/CLI·옛 CA 거절·redirect GET/POST와 같은 새 `/tmp` DB의
+HTTPS API/worker/선택 agent 여정·API 재시작 전후 usage/table/sequence를 검증했다. 신규17·관련60/60·전체5,664 수집만이다.
+offline wheel7/source512 bytes exact이며 기존 node image v0.254에는 Client 보정이 없다. actual 변경0·복구/저장소 승인
+대기이고 다음은 actual 자격/API trust·전체 client custody·제품 복귀, 최신 artifact 대조/rollout과 P1/P2/P3다.
+local fake runtime 성공을 실제 GPU·pilot 설치 수용으로 표시하지 않는다. 아래 기록은 당시 이력이다.
+
+**v0.256 이력:** [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md)을 참조한다.
 current 권한/대상/boot·helper/disk 검사와 dry-run4/4 뒤 v0.254의 TLS download1/내구 ACK·독립 node ref/content·
 비특권 GPU0/hostPath0 smoke를 수용하고 임시5 UID 정리·listener0을 확인했다. 관련135/135·전체5,647 수집만이다.
 제품 rollout/DB/제품 Secret·trust/PVC/실제 node 관측 ACK·GPU/정산0이다. 다음은 승인된 actual 자격/API trust와

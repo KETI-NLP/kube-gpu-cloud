@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.257 [사용자 CLI TLS와 재시작](release-cli-tls-recovery-v0257.md)은 R4/R5의 실제 사용자 경로
+검증 공백과 확인된 Client 결함에 적용했다. native local TLS에서3xx JSON 오인 성공을 재현하고2xx-only로 보정한다.
+새 CA/옛 trust 거절·redirect 재전송 부재·같은 DB의 공식 HTTPS 여정/재시작 불변을 검증했다. 신규17·관련60/60·전체
+5,664 수집만이며 실제 pilot 복구/전체 client custody·GPU 정산은 아니다. actual 승인 응답은 대기이고 최신 Client는
+기존 node image v0.254에 없다. 다음 actual 복구·최신 artifact 대조/rollout·P1/P2/P3를 유지하며 새 필수 기능을 늘리지 않는다.
+
 2026-10-02 v0.256 [관측 보정 image 실제 반입](release-pilot-relay-image-v0256.md)은 R1/R4/R5의 승인된
 배포 준비를 실제 수용했다. current 권한/대상/boot·helper/disk 재검사 뒤 TLS ACK·독립 ref/content·CPU0 smoke와
 임시5 UID 정리/receipt·listener0을 확인했다. 관련135/135·전체5,647 수집만이며 제품 rollout/자격·trust/PVC·GPU/정산0이다.

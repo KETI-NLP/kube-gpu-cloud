@@ -1,51 +1,75 @@
 import json
 import socket
+import ssl
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 import httpx
+import psycopg
 import pytest
+from cli_tls_helpers import tls_files
+from gpu_platform.entrypoints.restore_database_audit import _table_state
+from psycopg.rows import dict_row
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("use_agent", [False, True], ids=["embedded", "separate-agent"])
-def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
+@pytest.mark.parametrize(
+    ("use_agent", "use_tls"),
+    [(False, False), (True, False), (False, True), (True, True)],
+    ids=["embedded", "separate-agent", "tls-embedded", "tls-separate-agent"],
+)
+def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent, use_tls):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
     config = tmp_path / "config.json"
-    config.write_text(
-        json.dumps(
-            {
-                "profile": "local",
-                "database_url": h.dsn,
-                "cursor_secret": "test-process-key-with-at-least-32-characters",
-            }
-        )
-    )
+    url = f"{'https' if use_tls else 'http'}://127.0.0.1:{port}"
+    settings = {
+        "profile": "local",
+        "database_url": h.dsn,
+        "cursor_secret": "test-process-key-with-at-least-32-characters",
+    }
+    ca_file = tmp_path / "client-ca.pem"
+    initial_tls = tls_files(tmp_path / "initial-tls") if use_tls else None
+    if initial_tls:
+        settings["gateway_tls"] = {"origin": url, **initial_tls}
+        ca_file.write_bytes(Path(initial_tls["ca_file"]).read_bytes())
+        ca_file.chmod(0o600)
+    config.write_text(json.dumps(settings))
     token = tmp_path / "alice.token"
     token.write_text(h.token)
     spec = tmp_path / "workload.json"
     spec.write_text(json.dumps({"project_id": h.project}))
-    url = f"http://127.0.0.1:{port}"
-    server = subprocess.Popen(
-        [
-            sys.executable,
-            "-m",
-            "gpu_platform.entrypoints.main",
-            "api",
-            "--config",
-            str(config),
-            "--port",
-            str(port),
-        ],
-        cwd=ROOT,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+
+    def start_server():
+        return subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "gpu_platform.entrypoints.main",
+                "api",
+                "--config",
+                str(config),
+                "--port",
+                str(port),
+            ],
+            cwd=ROOT,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+    def stop_server(process):
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
+
+    server = start_server()
 
     def cli(*args, expected=0):
         result = subprocess.run(
@@ -57,6 +81,7 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
                 url,
                 "--token-file",
                 str(token),
+                *(["--ca-file", str(ca_file)] if use_tls else []),
                 *args,
             ],
             capture_output=True,
@@ -64,6 +89,8 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
             timeout=15,
             cwd=ROOT,
         )
+        assert h.token not in result.stdout + result.stderr
+        assert h.operator not in result.stdout + result.stderr
         assert result.returncode == expected, result.stderr
         return json.loads(result.stdout) if result.stdout else None
 
@@ -80,6 +107,7 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
                 str(agent_dir),
                 "--url",
                 url,
+                *(["--ca-file", str(ca_file)] if use_tls else []),
                 "--once",
             ],
             check=True,
@@ -111,7 +139,8 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
 
     try:
         deadline = time.monotonic() + 10
-        with httpx.Client(timeout=0.25) as http:
+        verify = ssl.create_default_context(cafile=str(ca_file)) if use_tls else True
+        with httpx.Client(timeout=0.25, verify=verify, trust_env=False) as http:
             while True:
                 try:
                     if http.get(url + "/health/live").status_code == 200:
@@ -287,10 +316,43 @@ def test_cli_real_http_and_separate_worker_process(h, tmp_path, use_agent):
         assert "principal.update" in {e["action"] for e in cli("audit", "list")["items"]}
         token.write_text(h.token)
         assert cli("whoami")["id"] == alice["id"]
+        if use_tls:
+            # Restart the same official API against the same new /tmp database.
+            # Trust replacement is local fixture work, not pilot CA acceptance.
+            replacement_tls = tls_files(tmp_path / "replacement-tls")
+            with psycopg.connect(h.dsn, autocommit=True, row_factory=dict_row) as conn:
+                before_restart = _table_state(conn)
+            before_usage = cli("usage", h.project)
+            stop_server(server)
+            settings["gateway_tls"] = {"origin": url, **replacement_tls}
+            config.write_text(json.dumps(settings))
+            server = start_server()
+            deadline = time.monotonic() + 10
+            with httpx.Client(
+                timeout=0.25,
+                verify=ssl.create_default_context(cafile=replacement_tls["ca_file"]),
+                trust_env=False,
+            ) as http:
+                while True:
+                    try:
+                        if http.get(url + "/health/ready").status_code == 200:
+                            break
+                    except httpx.HTTPError:
+                        pass
+                    assert server.poll() is None and time.monotonic() < deadline
+                    time.sleep(0.05)
+            cli("whoami", expected=5)  # Old trust cannot authenticate the new endpoint.
+            pending_ca = tmp_path / "pending-client-ca.pem"
+            pending_ca.write_bytes(Path(replacement_tls["ca_file"]).read_bytes())
+            pending_ca.chmod(0o600)
+            pending_ca.replace(ca_file)
+            for _ in range(2):
+                assert cli("whoami")["id"] == alice["id"]
+                settled = cli("workload", "status", item["workload_id"])
+                assert settled["release_state"] == "ReleaseVerified"
+                assert cli("usage", h.project) == before_usage
+                assert int(before_usage["settled_gpu_ms"]) > 0
+            with psycopg.connect(h.dsn, autocommit=True, row_factory=dict_row) as conn:
+                assert _table_state(conn) == before_restart
     finally:
-        server.terminate()
-        try:
-            server.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            server.kill()
-            server.wait(timeout=5)
+        stop_server(server)

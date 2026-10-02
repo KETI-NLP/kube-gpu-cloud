@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.257 [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md): 기존 Client가3xx
+JSON을 성공으로 반환하는 결함을 native local TLS로 재현하고2xx-only로 보정했다. 실제 CLI의 CA/hostname 거절과
+redirect GET/POST·재전송 부재·같은 key, 같은 새 `/tmp` DB의 공식 HTTPS 여정·API 재시작/usage/table/sequence 불변을
+수용했다. 관련60/60·신규17·전체5,664 수집만이며 actual pilot 자격/trust/DB/cluster 변경0이다.
+**다음 필수 티켓은 승인 확인 후 actual 자격/API trust 복구·전체 client custody·제품 복귀 수용**이다. 최신 Client를
+포함한 source/wheel/image 대조 뒤 exact manifest/CAS rollout으로 잇는다. 기존 node image는 v0.254이며 이번 변경이 없다.
+별도 archive/PVC 승인·same-store 재시작·actual node ACK/user currentness·O3/GPU/P2/P3는 남는다. 아래는 이력이다.
+
 2026-10-02 v0.256 [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md): 승인된 current
 대상/권한/boot·helper/disk 재검사→dry-run4/4→TLS download1/내구 ACK→import exit0/restart0→독립 ref/content→
 GPU0/hostPath0 CPU smoke→임시5 UID 정리/receipt·listener0을 수용했다. 실제 node image는 v0.254다.

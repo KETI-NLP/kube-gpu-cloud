@@ -1,4 +1,25 @@
-# v0.256 현재 상태 — 관측 보정 image의 실제 노드 반입
+# v0.257 현재 상태 — 사용자 CLI의 TLS 거절과 재시작 복구
+
+2026-10-02 KST, 기준 `e9d8609`, 개발 소스 v0.257/schema062다.
+[CLI TLS와 재시작](release-cli-tls-recovery-v0257.md) 및
+[증거](../evidence/release-cli-tls-recovery-v0257-2026-10-02.json)를 우선한다. native local TLS에서302 JSON의
+whoami exit0 오인 성공을 재현하고 기존 Client를2xx만 성공하도록 보정했다. redirect5종의 GET/POST 거절·자동
+재전송 없음·동일 key·옛/default CA·hostname 거절 전 HTTP0·새 CA 접속과 새 CLI 프로세스의 trust 파일 재읽기를 검증했다.
+같은 새 `/tmp` DB의 공식 API/CLI/worker/선택 agent HTTPS 여정2개와 API CA/leaf 재시작 뒤 usage·table/sequence
+불변을 수용했다. local profile/development gateway·fake runtime이며 실제 pilot 복구·분리 DB 역할/OIDC·GPU 수용은 아니다.
+
+신규17, 최종8파일60/60(124.22초·exit0·실패/오류/건너뜀0·경고2), 전체5,664 수집만(1.38초)이다. 보정 전1실패와
+확장 전14통과는 분리한다. Ruff/format836·제품 mypy439·compileall·생성물과 offline wheel7/source512 bytes exact를
+검증했다. 이번 Client 보정은 실제 node image v0.254에 없다. 새 image/반입/rollout·fresh offline venv는 수행하지 않았다.
+SQL/lock63·동결45·원본11hash·보존35DB·보호 원문을 유지한다. actual cluster/DB·제품 자격/CA/trust/PVC·GPU 변경·
+Unknown 해제0이다. 실제 자격/API trust와 storage/API 승인은 계속 대기다. 다음은 **승인 확인 후 공식 actual 자격/
+API CA·전체 client trust/custody 복구·TLS/DB5역할·제품 복귀 수용**이다. 이어 최신 보정 source/wheel/image 대조와
+exact manifest/CAS rollout, 별도 archive/PVC·same-store 재시작·node ACK/user currentness·O3 비영 정산·지원 GPU·
+같은 설치 P2·P3/고정 RC 전체 회귀가 남는다. 완료한 v0.254 반입을 최신 Client 수용으로 반복하지 않는다. 첫 배포판은 미완료다.
+
+아래 v0.256과 과거의 다음 작업은 당시 이력이다.
+
+## v0.256 관측 보정 image의 실제 노드 반입
 
 2026-10-02 KST, 기준 `4a929ec`, 반입한 image v0.254/schema062다.
 [실제 노드 반입](release-pilot-relay-image-v0256.md)과

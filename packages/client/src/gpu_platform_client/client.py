@@ -76,7 +76,9 @@ class Client:
 
     def request(self, method, path, **kwargs):
         response = self.http.request(method, path, **kwargs)
-        if response.is_error:
+        # Redirects are not followed and their JSON bodies are not API success.
+        # Callers must reconcile an uncertain mutation, not accept a 3xx reply.
+        if not response.is_success:
             try:
                 value = self._response_json(response)
                 error = value.get("error", {}) if isinstance(value, dict) else {}

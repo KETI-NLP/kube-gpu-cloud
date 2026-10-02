@@ -3,6 +3,23 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.257 [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md)은 실제 local TLS socket과 공식
+CLI subprocess·새 `/tmp` PostgreSQL을 사용한다. 보정 전302 JSON의 exit0 오인 성공을 재현했고 현재 Client는2xx-only다.
+redirect GET/POST·옛/default CA/hostname·새 CA 파일 교체와 같은 DB의 API/worker/선택 agent HTTPS 여정·API 재시작
+전후 usage·table/sequence 불변을 검증한다. local profile/development gateway·fake runtime이며 실제 pilot 수용이 아니다.
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -q \
+  tests/test_cli_tls.py tests/test_cli_http.py tests/test_cli_credentials.py tests/test_oidc_cli.py \
+  tests/test_agent_tls.py tests/test_follow_client.py tests/test_observation_source_client_json.py \
+  tests/test_user_training_cli.py
+```
+
+최종8파일60/60·124.22초·exit0·실패/오류/건너뜀0·경고2, 신규17·전체5,664 수집만1.38초다. 보정 전1실패와 확장 전
+14통과를 합산하지 않는다. source/wheel512 bytes exact이나 새 image/반입·fresh offline venv는 이번에 수행하지 않았다.
+actual 자격/trust·storage 승인은 대기이고 다음은 공식 actual 복구 수용·최신 artifact 포함 rollout과 P1/P2/P3다.
+아래 기록은 당시 이력이다.
+
 v0.256 [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md)은 기존 공식 dry-run/import/
 node verifier/smoke lifecycle을 사용했다. current 대상/권한·known UID/CAS와 내구 journal로 actual 반입·CPU0 smoke/
 정리를 수용했다. receipt는 각 journal directory 안에 쓴다. ACK 전이나 Pod 종료 전 verifier 거절은 재반입 사유가 아니다.

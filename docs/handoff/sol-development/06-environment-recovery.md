@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-v0.256의 [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md)을 우선한다. current
+v0.257의 [사용자 CLI TLS와 재시작](../../design/release-cli-tls-recovery-v0257.md)을 우선한다. local TLS의
+새 CA 접속·옛/default CA/hostname 거절·redirect GET/POST 실패와 같은 새 `/tmp` DB의 공식 HTTPS API/CLI/worker/
+선택 agent 여정·API 재시작/usage/table/sequence 불변을 수용했다. fixture gateway·fake runtime이며 actual pilot 복구/
+전체 client custody나 GPU 증거가 아니다. 이번 cluster/실제 DB·제품 자격/API trust/PVC·Unknown 변경0이다.
+기존 실제 node image v0.254는 이번 Client 보정이 없으며 최신 wheel7/source512는 local artifact다. next는 승인 확인 후
+actual 자격/trust 복구와 전체 client custody·제품 복귀→최신 artifact 대조/rollout이다. 별도 archive와 P1/P2/P3는 남는다.
+기존 자격 노출 사고는 실제 복구 검증 전까지 미해결이다. 아래 값은 과거 이력이다.
+
+v0.256의 [실제 관측 보정 image 반입](../../design/release-pilot-relay-image-v0256.md)을 참조한다. current
 대상/boot/권한·기존 helper·rke2 containerd disk 재검사 후 v0.254를 workstation1에 반입했다. TLS ACK·독립 ref/content·
 비특권 GPU0/hostPath0 smoke 및 임시5 UID 정리/receipt·listener0을 수용했다. node image/보호 원문/key/outbox는
 보존하고 임시 token/bearer/server key 사본3개만 삭제했다. private plan/journal은 보존하며 secure erasure를 주장하지 않는다.
