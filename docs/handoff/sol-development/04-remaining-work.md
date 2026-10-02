@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.263 [공식 CLI TLS 연결과 archive 여정](../../design/release-operator-cli-loopback-tls-v0263.md):
+CLI의 pinned CA/loopback·원래 Host/SNI·single origin·현재 중앙 admin/멱등 key를 연결했다. 새 `/tmp` DB/native TLS의
+공식 CLI4건 intent/verify·commit 후 응답 실패/재개·user 거절·source witness4·같은 store의 두 API 프로세스/bytes/
+receipt/활성 Held Credit·회계 불변을 수용했다. 실제 current4개 Ready/restart0와 CLI 만료 token 거절·독립401을
+확인했고 actual OIDC/DB·제품/PVC·원문/회계 변경0이다. 신규40·관련156/156·전체5,792 수집만, wheel7/source513·
+fresh offline dependency31/module7/console25다. **다음은 승인된 current operator 인증→공식 CLI raw16 intent/verify/
+witness→같은 PVC/API 재시작**이며 공개 JWKS 회전 승인 응답은 대기다. 이를 위한 image rollout은 반복하지 않는다.
+node ACK/user currentness·O3/GPU·같은 설치 P2/P3·고정 RC 회귀는 미완료다. 아래는 당시 이력이다.
+
 2026-10-02 v0.262 [영속 archive 설치와 운영자](../../design/release-pilot-archive-operator-v0262.md):
 사용자 승인 뒤 current 대상/17권한·class·DB PVC·제품 Ready와 전용 Longhorn1GiB 생성/known UID·Bound/PV를
 확인했다. 공식 고정 plan/내구 intent의 Secret config·API-only mount CAS는 이미 적용됐으며 native readOnly=false

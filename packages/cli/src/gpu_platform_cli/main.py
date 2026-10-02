@@ -8,6 +8,7 @@ from typing import Annotated
 import httpx
 import typer
 from gpu_platform_client.client import ApiError, Client
+from gpu_platform_client.loopback_tls import LoopbackTLSTransport, pinned_context
 
 from gpu_platform_cli.access_leases import register_access_cli
 from gpu_platform_cli.cluster_config import private_token
@@ -39,6 +40,10 @@ def options(
     ),
     output: Annotated[str, typer.Option()] = "json",
     ca_file: Annotated[Path | None, typer.Option()] = None,
+    ca_sha256: Annotated[str | None, typer.Option(help="SHA256 of the explicit CA file.")] = None,
+    connect_address: Annotated[
+        str | None, typer.Option(help="Literal loopback TCP destination; preserves URL Host/SNI.")
+    ] = None,
     credential_context: Annotated[
         Path | None, typer.Option(envvar="GPU_PLATFORM_CREDENTIAL_CONTEXT")
     ] = None,
@@ -49,6 +54,8 @@ def options(
         "url": url,
         "token_file": token_file,
         "ca_file": ca_file,
+        "ca_sha256": ca_sha256,
+        "connect_address": connect_address,
         "credential_context": credential_context,
     }
 
@@ -56,21 +63,41 @@ def options(
 @contextmanager
 def connection(ctx):
     try:
-        if ctx.obj.get("credential_context") is not None:
-            token = CredentialManager(ctx.obj["credential_context"]).access_token()
-        else:
-            token = (
-                private_token(ctx.obj["token_file"])
-                if ctx.obj.get("private_credential")
-                else ctx.obj["token_file"].read_text().strip()
-            )
+        ca_file = ctx.obj.get("ca_file")
+        ca_sha256 = ctx.obj.get("ca_sha256")
+        connect_address = ctx.obj.get("connect_address")
+        if (
+            (ca_sha256 is not None and ca_file is None)
+            or (connect_address is not None and (ca_file is None or ca_sha256 is None))
+            or (ca_sha256 is not None and httpx.URL(ctx.obj["url"]).scheme != "https")
+        ):
+            raise ValueError("PinnedTLSCARequired")
         verify = (
-            ssl.create_default_context(cafile=str(ctx.obj["ca_file"]))
-            if ctx.obj.get("ca_file")
+            pinned_context(ca_file, ca_sha256)
+            if ca_sha256 is not None
+            else ssl.create_default_context(cafile=str(ca_file))
+            if ca_file is not None
             else True
         )
-        with Client(ctx.obj["url"], token, verify=verify) as client:
-            yield client
+        transport = (
+            LoopbackTLSTransport(ctx.obj["url"], connect_address, verify)
+            if connect_address is not None
+            else None
+        )
+        try:
+            if ctx.obj.get("credential_context") is not None:
+                token = CredentialManager(ctx.obj["credential_context"]).access_token()
+            else:
+                token = (
+                    private_token(ctx.obj["token_file"])
+                    if ctx.obj.get("private_credential") or connect_address is not None
+                    else ctx.obj["token_file"].read_text().strip()
+                )
+            with Client(ctx.obj["url"], token, verify=verify, transport=transport) as client:
+                yield client
+        finally:
+            if transport is not None:
+                transport.close()
     except ApiError as error:
         typer.echo(json.dumps({"error": {"code": error.code, "message": error.message}}), err=True)
         code = (

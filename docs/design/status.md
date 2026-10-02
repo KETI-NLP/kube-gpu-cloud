@@ -1,4 +1,28 @@
-# v0.262 현재 상태 — 영속 archive 실제 설치와 공식 재개
+# v0.263 현재 상태 — 공식 CLI TLS 연결과 archive 재시작 여정
+
+2026-10-02 KST, 기준 `1a5a236`, 개발 증분 v0.263·실제 image v0.259/schema062다.
+[공식 CLI의 고정 TLS origin](release-operator-cli-loopback-tls-v0263.md)과
+[증거](../evidence/release-operator-cli-loopback-tls-v0263-2026-10-02.json)를 우선한다. CLI에 explicit loopback·
+pinned CA를 연결해 원래 Host/SNI·검증·현재 중앙 admin·멱등 key를 유지하며 임시 TLS client 코드 의존을 해소했다.
+unsafe 조건은 자격 갱신 전에 거절하고 redirect/자동 retry/새 권위·회계기는 없다.
+
+새 `/tmp` DB의 native TLS API 두 프로세스·공식 archive CLI에서4건 중앙 intent/verify·commit 후 응답 실패/동일 key
+재개·user 거절·witness4·같은 marker/object bytes/raw/receipt 재시작을 수용했다. 원래 Gap·hot raw·비영 Held Credit와
+usage/ledger/hold/reservation/quota5테이블은 보존한다. identity/서명은 fixture이고 actual node ACK/GPU 권한은 아니다.
+실제 current 대상/권한·same PVC/PV·4개 spec/Pod/RS·Ready/restart0을 재검증했다.11:47:12 UTC 공식 CLI는 같은
+API CA/Host/SNI로 연결돼 만료 token을 exit3/Unauthenticated로 거절했고 독립 Client는401을 확인했다.
+이번 OIDC·DB·Secret/Deployment/PVC·host/GPU·원문/회계 변경0이며 임시 tunnel/fixture DB/API process0이다.
+
+신규40·최종19파일156/156·365.95초·exit0·실패/오류/건너뜀0·경고2다. 전체5,792는1.35초 수집만이다.
+최신 wheel7/source payload513 일치·fresh offline venv dependency31/module7/console25를 확인했다. 새 image·arm64/
+actual 설치 수용은 아니며 image v0.259를 유지한다. SQL/lock63·동결45·원본11hash·보존35DB/Unknown을 보존한다.
+
+다음은 **승인된 current operator 인증→공식 CLI raw16 intent/verify·source witness→같은 PVC/API 재시작**이다.
+공개 JWKS 회전의 추가 승인 응답은 대기이며 이번 실제 archive 쓰기0이다. endpoint가 같으므로 이를 위해 image
+rollout을 반복하지 않는다. 이후 actual node ACK/전체 user currentness·O3 독립 증거/비영 정산·지원 GPU·같은 설치
+P2/P3·고정 RC 전수 회귀다. 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.262 영속 archive 실제 설치와 공식 재개
 
 2026-10-02 KST, 기준 `392d76f`, 개발·검증 증분 v0.262·제품 image v0.259/schema062다.
 [영속 archive 설치와 운영자](release-pilot-archive-operator-v0262.md) 및

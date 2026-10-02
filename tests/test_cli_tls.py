@@ -21,9 +21,11 @@ IDENTITY = {"id": "fixture-alice", "subject": "alice"}
 
 
 @contextmanager
-def endpoint(tmp_path, files, *, redirect=None):
+def endpoint(tmp_path, files, *, redirect=None, lose_post=False):
     calls = []
     posts = []
+    sni = []
+    losses = [lose_post]
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -51,6 +53,11 @@ def endpoint(tmp_path, files, *, redirect=None):
                     json.loads(self.rfile.read(int(self.headers["Content-Length"]))),
                 )
             )
+            if losses[0]:
+                losses[0] = False
+                self.connection.shutdown(2)
+                self.connection.close()
+                return
             raw = json.dumps(IDENTITY).encode()
             self.send_response(redirect or 200)
             if redirect:
@@ -63,6 +70,7 @@ def endpoint(tmp_path, files, *, redirect=None):
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.load_cert_chain(files["cert_file"], files["key_file"])
+    context.set_servername_callback(lambda _sock, hostname, _context: sni.append(hostname))
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.socket = context.wrap_socket(server.socket, server_side=True)
     thread = threading.Thread(
@@ -77,6 +85,7 @@ def endpoint(tmp_path, files, *, redirect=None):
             url=f"https://127.0.0.1:{server.server_port}",
             calls=calls,
             posts=posts,
+            sni=sni,
             token_file=token_file,
         )
     finally:

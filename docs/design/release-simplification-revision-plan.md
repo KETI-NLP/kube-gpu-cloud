@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-02 v0.263 [공식 CLI TLS 연결과 archive 여정](release-operator-cli-loopback-tls-v0263.md)은 R4의 임시 TLS
+client 의존을 기존 Client/고정 origin 계약으로 대체했다. 관련156/156·전체5,792 수집만이며 local4건 보관/응답 유실/
+same-store 두 API PID·witness/회계 불변과 actual 만료 자격 거절·독립401을 구분한다. actual archive 쓰기/OIDC 회전0,
+공개 JWKS 회전의 추가 승인 응답은 대기다. 다음은 current operator 인증→공식 CLI raw16 intent/verify/witness→같은
+PVC/API 재시작이다. 이를 위해 image rollout을 반복하지 않는다. actual node ACK/user currentness·O3/GPU·P2/P3와
+고정 RC 회귀를 유지하며 새 필수 기능·권위·회계기를 추가하지 않는다. 아래는 당시 이력이다.
+
 2026-10-02 v0.262 [영속 archive 설치와 운영자](release-pilot-archive-operator-v0262.md)는 R1/R4의 실제 저장소
 연결과 수작업 재개 공백에 적용했다. 명시 승인 뒤 전용1GiB Bound/PV·Secret/API-only CAS를 설치하고 native default
 생략을 보정해 같은 plan 추가 patch0·현재4개 Ready/restart0을 수용했다. 관련178/178·전체5,752 수집만이며 source

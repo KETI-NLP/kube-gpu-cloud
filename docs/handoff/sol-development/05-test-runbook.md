@@ -3,6 +3,39 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.263 [공식 CLI TLS 연결과 archive 여정](../../design/release-operator-cli-loopback-tls-v0263.md)은 기존 Client와
+source의 고정 origin 계약을 재사용한다. 신규40·최종19파일 수집/실행/통과156/156/156·365.95초·exit0·실패/오류/
+건너뜀0·경고2다. 전체5,792는1.35초 수집만이며 집중40·선행44통과와 합산하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_client_loopback_tls.py tests/test_release_archive_cli_tls.py \
+  tests/test_cli_tls.py tests/test_cli_http.py tests/test_cli_credentials.py tests/test_oidc_cli.py \
+  tests/test_recovery_cli.py tests/test_credit_cli.py tests/test_observation_review_cli.py \
+  tests/test_serving_invocations_cli.py tests/test_user_training_cli.py tests/test_serving_backend_cli.py \
+  tests/test_user_serving_prepare_cli.py tests/test_serving_placement_registry_cli.py tests/test_follow_client.py \
+  tests/test_observation_archive.py tests/test_observation_archive_outbox.py \
+  tests/test_observation_outbox_concurrency.py tests/test_observation_source_client_json.py
+```
+
+시험은 새 `/tmp` DB·local TLS/API 두 프로세스에서 중앙 commit 뒤 응답 실패·같은 key·current user 거절·원래 Gap/
+witness·marker/object/raw/receipt/비영 Held Credit·5개 회계 테이블을 대조한다. Uvicorn은 handled SIGTERM 뒤 이를
+재전달할 수 있으므로 확인된 terminal0/-SIGTERM을 대조하고 timeout을 종료 성공으로 세지 않는다. fixture 원문/identity는
+actual allocation/fence나 node ACK가 아니다. 초기 socket sandbox 거절과 fixture 테이블명·hold 상태·SQL percent 오류,
+mapped IPv6 거절 보정 전 실패를 최종 성공과 구분한다.
+
+공식 제품 CLI의 `--connect-address`에는 literal loopback와 explicit CA/file SHA를 함께 준다. 원래 HTTPS URL의
+Host/SNI/인증서 검증은 유지하고 다른 origin·Host·SNI·non-loopback·CA drift·redirect는 거절한다. invalid 전송은
+CredentialManager 갱신 전에 거절하며 token은 owner-private 파일로 읽는다. current Pod UID로 검토한 passthrough가
+필요하지만 임시 TLS client/terminator·새 Secret/권한은 필요하지 않다. 동작 예시는 연결 설계를 따른다.
+실제 current4개 metadata Ready/restart0·same PVC/PV/Pod UID 재검사와 공식 CLI의 만료 token exit3/독립401은
+actual 전송/거절 수용이고 현재 운영자 로그인·raw16 ArchiveVerified 수용은 아니다. 이번 actual 변경0, 임시 tunnel0이다.
+
+최신 wheel7/source513·fresh offline dependency31/module7/console25는 Python3.12.10/x86_64의 로컬 설치다.
+actual image는 v0.259 그대로다. 다음은 승인된 current operator 인증→공식 CLI raw16 intent/verify/witness→승인된
+same-PVC API 재시작이다. 공개 JWKS 회전 승인 응답은 대기이며 이를 위해 image rollout을 반복하지 않는다.
+이어 actual node ACK/user currentness·O3/GPU·같은 설치 P2/P3와 고정 RC 전수 회귀다. 아래는 당시 이력이다.
+
 v0.262 [영속 archive 설치와 운영자](../../design/release-pilot-archive-operator-v0262.md)는 고정 private snapshot/plan과
 기존 준비/CAS·FD/flock/intent를 재사용한다. 신규46·최종8파일 수집/실행/통과178/178/178·157.57초·exit0·실패/
 오류/건너뜀0·경고2, 전체5,752는1.64초 수집만이다. archive/outbox DB 시험은 새 `/tmp` PostgreSQL만 사용한다.
