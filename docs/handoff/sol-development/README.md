@@ -4,6 +4,12 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.250:** [실제 최신 image 반입과 배포 준비](../../design/release-pilot-current-image-v0250.md)를 우선한다.
+v0.248 actual TLS-ACK/node ref-content/CPU0 smoke와 임시5 UID 정리를 완료했다. 관련283/283·전체5,484 수집만이다.
+preflight 요약에서 pilot 비밀이 도구 출력에 포함돼 DB5역할/API 개인키/cursor 회전 승인 대기이며 rollout0·제품4개
+마지막 GET v0.244다. 공개 기록은 비밀을 포함하지 않는다. 다음은 자격 회전/재개 검증→current rollout과 별도 storage/API
+승인 후 영속 archive·재시작이다. 전체 user source/O3/GPU/P2/P3는 남는다. 아래 기록은 당시 이력이다.
+
 **최신 v0.249:** [공식 image 검증](../../design/release-runtime-image-verification-v0249.md)은 기존 설치 검증 도구와
 offline recipe로 source/wheel/설치512·manifest·dependency31·CLI25·NRI import2를 실제 local 수용했다. 관련125/125·전체5,469
 수집만이다. 실제 제품4개는 v0.244이고 새 node 반입/rollout은0이다. 다음은 이미 승인된 TLS-ACK 반입/ref-content/CPU0 smoke/

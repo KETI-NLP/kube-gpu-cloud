@@ -341,8 +341,12 @@ def rollout_fixture(tmp_path, monkeypatch):
     return args, state, runner
 
 
-def test_rollout_response_loss_restarts_without_replacing_applied_secret(tmp_path, monkeypatch):
+@pytest.mark.parametrize("release", ["v0.242", "v0.248"])
+def test_rollout_response_loss_restarts_without_replacing_applied_secret(
+    tmp_path, monkeypatch, release
+):
     args, state, runner = rollout_fixture(tmp_path, monkeypatch)
+    args.release = release
     state.lose_response = True
     with pytest.raises(ValueError, match="PilotReplaceOutcomeUnknown"):
         runtime.run(args, runner=runner)
@@ -355,8 +359,87 @@ def test_rollout_response_loss_restarts_without_replacing_applied_secret(tmp_pat
     assert len(state.writes) == 5
 
 
-def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, monkeypatch):
+@pytest.mark.parametrize("dry_run", [True, False])
+def test_v0248_preserves_schema062_archive_and_all_non_release_material(
+    tmp_path, monkeypatch, dry_run
+):
     args, state, runner = rollout_fixture(tmp_path, monkeypatch)
+    args.release = "v0.248"
+    args.dry_run = dry_run
+    secret_path = f"/api/v1/namespaces/pilot/secrets/{runtime.SECRET}"
+    current = state.objects[secret_path]
+    config = json.loads(base64.b64decode(current["data"]["config.json"]))
+    config["schema_version"] = 62
+    config["observation_archive"] = {
+        "root": "/runtime/observation-archive",
+        "store_id": str(uuid4()),
+    }
+    current["data"]["config.json"] = encoded(json.dumps(config))
+    original = copy.deepcopy(current)
+    original_material = runtime._private_non_release_material(original)
+    original_specs = {
+        path: copy.deepcopy(value["spec"])
+        for path, value in state.objects.items()
+        if path.startswith("/apis/apps/v1/")
+    }
+    result = runtime.run(args, runner=runner)
+    assert runtime._private_non_release_material(state.objects[secret_path]) == original_material
+    if dry_run:
+        assert result["cluster_mutation_performed"] is False
+        assert state.writes == []
+        assert state.objects[secret_path] == original
+        assert not Path(args.receipt_output).exists()
+        for path, spec in original_specs.items():
+            assert state.objects[path]["spec"] == spec
+    else:
+        assert result["accepted"] is True
+        receipt = json.loads(Path(args.receipt_output).read_bytes())
+        assert receipt["secret_non_release_material_sha256"] == (
+            runtime.non_release_material_sha256(original)
+        )
+        assert all(value not in json.dumps(receipt) for value in original["data"].values())
+        assert state.writes == ["Secret"] + ["Deployment"] * 4
+        after = json.loads(base64.b64decode(state.objects[secret_path]["data"]["config.json"]))
+        assert after["schema_version"] == 62
+        assert after["observation_archive"] == config["observation_archive"]
+        args.receipt_output = str(tmp_path / "v0248-rerun.json")
+        assert runtime.run(args, runner=runner)["accepted"] is True
+        assert len(state.writes) == 5
+
+
+@pytest.mark.parametrize("release", ["v0.247", "v0.249", "v9.999", "v0.248\n"])
+def test_unreviewed_release_refuses_before_external_io(tmp_path, monkeypatch, release):
+    args, state, _runner = rollout_fixture(tmp_path, monkeypatch)
+    args.release = release
+
+    def forbidden(*_args, **_kwargs):
+        pytest.fail("unreviewed release must not contact the cluster")
+
+    with pytest.raises(ValueError, match="PilotRolloutInputInvalid"):
+        runtime.run(args, runner=forbidden)
+    assert state.writes == []
+    assert not Path(args.receipt_output).exists()
+
+
+@pytest.mark.parametrize("key", ["worker.dsn", "cursor.secret", "api.key", "oidc-ca.pem"])
+def test_public_non_release_digest_never_returns_private_material(key):
+    current, _manifest = secret("a")
+    original = copy.deepcopy(current)
+    digest = runtime.non_release_material_sha256(current)
+    assert isinstance(digest, str) and len(digest) == 64
+    assert all(character in "0123456789abcdef" for character in digest)
+    assert current == original
+    assert digest == runtime._digest(runtime._private_non_release_material(current))
+    assert all(value not in digest for value in current["data"].values())
+    changed = copy.deepcopy(current)
+    changed["data"][key] = encoded("synthetic-replacement-private-value")
+    assert runtime.non_release_material_sha256(changed) != digest
+
+
+@pytest.mark.parametrize("release", ["v0.242", "v0.248"])
+def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, monkeypatch, release):
+    args, state, runner = rollout_fixture(tmp_path, monkeypatch)
+    args.release = release
     name = list(runtime.DEPLOYMENTS)[-1]
     state.objects[f"/apis/apps/v1/namespaces/pilot/deployments/{name}"]["spec"]["template"]["spec"][
         "containers"
@@ -367,8 +450,12 @@ def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, mon
 
 
 @pytest.mark.parametrize("drift", ["subject", "boot", "namespace"])
-def test_rollout_rechecks_authority_and_target_between_writes(tmp_path, monkeypatch, drift):
+@pytest.mark.parametrize("release", ["v0.242", "v0.248"])
+def test_rollout_rechecks_authority_and_target_between_writes(
+    tmp_path, monkeypatch, drift, release
+):
     args, state, runner = rollout_fixture(tmp_path, monkeypatch)
+    args.release = release
 
     def change():
         if drift == "subject":

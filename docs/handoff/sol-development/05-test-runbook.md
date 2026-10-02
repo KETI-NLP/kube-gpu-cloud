@@ -3,6 +3,18 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.250 [실제 image 반입과 배포 준비](../../design/release-pilot-current-image-v0250.md)는 current subject/대상·node
+UID/boot·helper/disk/IP 재검사와 기존 TLS-ACK→node ref/content→GPU0/hostPath0 smoke→known UID cleanup 절차를 따른다.
+삭제 접수 뒤 pending이면 같은 journal/head에서 exact UID 부재를 확인하며 create/delete를 맹목적으로 반복하지 않는다.
+cleanup receipt와 node ref/content·smoke receipt를 분리한다. listener 부재도 별도 확인하고 node image/보호 원문은 보존한다.
+
+rollout private 비교 객체는 비밀 base64 자료를 포함하므로 출력하거나 공개 JSON에 넣지 않는다.
+공개 보존 요약에는 `non_release_material_sha256`의 문자열만 사용한다. 비밀이 출력되면 공개 기록에 재인용하지 않고
+영향 범위·회전 필요·승인·미실행 단계를 기록한다. 이번 pilot DB5역할/API 개인키/cursor 회전은 승인 대기이고 제품
+rollout dry-run/apply0이다. 회전 후 current 검사와 v0.248 same-schema rollout을 재개하며 archive 설치 승인과 혼합하지 않는다.
+최종12파일283/283·신규15건·전체5,484 수집만을 구분한다. 초기145/11 socket 제한·없는 시험 파일 exit4/실행0·journal
+directory 미생성과 중복156/24/279통과는 별도로 남긴다. 로컬 fixture readiness를 실제 제품 rollout으로 표시하지 않는다.
+
 v0.249의 [공식 offline image 검증](../../design/release-runtime-image-verification-v0249.md)은 기존 설치 도구의 image 모드를
 사용한다. `deploy/pilot-runtime/Containerfile`을 새 private context에 복사하고 reviewed wheel7/target release manifest만
 넣는다. context/manifest는 private를 유지한다. image 내부 공개 manifest의0644는 Secret 권한 완화가 아니다.

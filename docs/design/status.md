@@ -1,4 +1,28 @@
-# v0.249 현재 상태 — 최신 offline image와 공식 설치 파일 검증
+# v0.250 현재 상태 — 실제 image 반입과 제품 배포 준비
+
+2026-10-02 KST, 기준 `2dc58ef`, 제품 package/node image v0.248/schema062다.
+[실제 image 반입과 배포 준비](release-pilot-current-image-v0250.md) 및
+[증거](../evidence/release-pilot-current-image-v0250-2026-10-02.json)를 우선한다. current owner/대상/boot·disk/helper
+재검사 뒤 승인된 TLS download1/내구 ACK·import exit0/restart0·독립 node ref/content와 GPU0/hostPath0 CPU smoke를
+완료했다. 임시4+1객체의 known UID 정리/receipt와18766 listener0을 확인했고 node image/보호 원문을 보존한다.
+GPU 실행·물리 반환·allocation/fence·중앙 정산 증거는 아니다. 기존128Mi 제한과 schema·SQL·lock을 유지했다.
+
+기존 rollout에 v0.248만 명시 허용하고 archive/비밀 자료·전체 private equality·CAS·current 권한을 유지한다.
+private 비교 객체와 공개 SHA 함수를 구분하고 receipt는 해시만 담는다. 신규15건/최종12파일283/283(31.29초·exit0·
+실패/오류/건너뜀0·경고2), 전체5,484 수집만(1.43초)이다. 초기 socket/파일명/journal·typing 경로 실패와 중복은 분리한다.
+
+**보안 사고:**03:54:58 UTC preflight의 private 자료를 SHA로 오인해 도구 출력에 포함했다. pilot DB5역할 비밀번호·
+API TLS 개인키·cursor secret은 노출로 취급한다. 비밀 값을 문서/Git에 넣지 않았으며 도구 출력 삭제를 주장하지 않는다.
+hash-only receipt를 남기고 불필요한 새 private 파일4개를 삭제했다. 자격 회전 범위의 승인을 요청했고 응답 대기다.
+제품 rollout dry-run/apply0이며 실제4개는 마지막 GET의 v0.244/Available1·generation 일치다. 이번 DB 접촉/Unknown 해제0이다.
+
+다음은 **pilot 자격 회전·부분 완료 재개 시험→current 재검사→v0.248 same-schema rollout/readiness/멱등성**이다.
+별도 storage/API 승인 뒤 PVC owner/CAS→raw16 archive witness·same-store API 재시작 readback으로 잇는다.
+node-side ACK·전체 user source/currentness·O3 독립 authority/비영 정산·지원 GPU·P2/P3는 남는다. 첫 배포판은 미완료다.
+
+아래 v0.249와 과거의 다음 작업은 당시 이력이다.
+
+## v0.249 최신 offline image와 공식 설치 파일 검증
 
 2026-10-02 KST, 기준 `e336527`, 제품 package/image v0.248/schema062다.
 [설계](release-runtime-image-verification-v0249.md)와 [증거](../evidence/release-runtime-image-verification-v0249-2026-10-02.json)를

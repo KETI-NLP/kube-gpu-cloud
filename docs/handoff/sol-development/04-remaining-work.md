@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.250 [실제 image 반입과 배포 준비](../../design/release-pilot-current-image-v0250.md): v0.248의 실제
+TLS 내구 ACK/import/node ref-content·GPU0/hostPath0 CPU smoke와 임시5 UID 정리를 완료했다. 기존 rollout의 좁은
+v0.248 허용·비밀 없는 SHA receipt·보존/실패/경쟁/재개15건을 추가했다. 최종283/283·전체5,484 수집만이다.
+preflight 요약 오류로 DB5역할 비밀번호·API TLS 개인키·cursor secret이 도구 출력에 포함돼 회전을 요청했다.
+비밀 값을 문서/Git에 재기록하지 않는다. 실제 rollout dry-run/apply0·제품4개 마지막 GET v0.244·DB 접촉/Unknown 해제0이다.
+**다음 필수 티켓은 구체 pilot 자격 회전 승인→부분 완료 재개·검증→v0.248 current same-schema rollout/readiness/멱등성**,
+별도 storage/API 승인 후 PVC owner/CAS·raw16 archive witness/same-store 재시작이다. node-side ACK/전체 user source·
+O3 독립 authority/비영 정산·지원 GPU·P2/P3도 남는다. 아래 기록은 당시 이력이다.
+
 2026-10-02 v0.249 [최신 offline image 검증](../../design/release-runtime-image-verification-v0249.md): 기존 설치 도구의
 exact image 모드/공식 recipe로 wheel7/source/설치512·manifest·dependency31·CLI25·NRI import2를 실제 local 수용했다.
 초기 config ID FROM/공개 manifest root0600 실패를 보존하고 image 사본만0644로 보정했다. artifact는 기존128Mi 제한 안이다.

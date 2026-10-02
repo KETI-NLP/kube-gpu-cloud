@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.250의 [실제 image 반입과 배포 준비](release-pilot-current-image-v0250.md)는 R4/R5의 승인된 기존
+TLS 반입/node ref-content/CPU0 smoke·UID 정리를 완료했다. rollout의 v0.248 허용·private 비교/public SHA 구분을
+보정하고 실패/경쟁/재개를 시험했다. preflight 요약에서 pilot 비밀이 도구 출력에 포함된 사고 때문에 실제 rollout0이다.
+DB5역할/API 개인키/cursor 회전 범위의 승인 응답을 기다리며 같은 승인 범위의 일반 image 교체와 별도 archive PVC/API
+설치를 혼합하지 않는다. 이 기록은 O3 권한·GPU 정산이나 첫 배포판 완료가 아니다.
+
 2026-10-02 v0.249의 [공식 image 검증](release-runtime-image-verification-v0249.md)은 R4/R5의 임시 검사 의존을 기존
 설치 검증 CLI의 exact image 모드로 옮겼다. wheel/source/설치512·manifest·dependency31·CLI25를 실제 local 수용했으며
 공개 image manifest 권한 결함을 보정했다. node 반입/제품 rollout·archive 실제 수용은 남는다. 새 회계기/필수 기능을

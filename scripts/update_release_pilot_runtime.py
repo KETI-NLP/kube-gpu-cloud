@@ -496,7 +496,8 @@ def _deployment_map(values: list[str]) -> dict[str, str]:
     return result
 
 
-def _non_release_material(secret):
+def _private_non_release_material(secret):
+    """Private comparison input, including encoded credentials; never log it."""
     data = secret["data"]
     config = json.loads(decoded(data, "config.json"))
     config.pop("release", None)
@@ -507,6 +508,11 @@ def _non_release_material(secret):
             key: value for key, value in data.items() if key not in {"config.json", "release.json"}
         },
     }
+
+
+def non_release_material_sha256(secret: dict) -> str:
+    """Return only a canonical digest suitable for a public preservation receipt."""
+    return _digest(_private_non_release_material(secret))
 
 
 def _current_target(base, args, *, runner):
@@ -557,7 +563,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         "PilotDeploymentResumeInvalid",
     )
     check(
-        args.release in {"v0.242", "v0.243", "v0.244"}
+        args.release in {"v0.242", "v0.243", "v0.244", "v0.248"}
         and args.expected_current_image != args.desired_image
         and args.desired_image_id.startswith("sha256:")
         and len(args.desired_image_id) == 71
@@ -595,7 +601,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         secret_uid=args.secret_uid,
         expected_current_release_sha256=args.expected_current_release_sha256,
     )
-    original_material = _non_release_material(current_secret)
+    original_material = _private_non_release_material(current_secret)
     summaries = []
     requests = []
     for name, uid in deployments.items():
@@ -685,7 +691,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         after_summary["state"] == "desired"
         and after_summary["all_other_secret_values_preserved"]
         and after_summary["database_and_route_inputs_preserved"]
-        and _non_release_material(after_secret) == original_material,
+        and _private_non_release_material(after_secret) == original_material,
         "PilotSecretAfterRolloutChanged",
     )
     receipt = {
@@ -701,6 +707,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         "image_id": args.desired_image_id,
         "deployments": evidence,
         "secret_non_release_values_preserved": True,
+        "secret_non_release_material_sha256": non_release_material_sha256(after_secret),
         "completed_at": datetime.now(UTC).isoformat(),
     }
     receipt["receipt_sha256"] = _digest(receipt)
