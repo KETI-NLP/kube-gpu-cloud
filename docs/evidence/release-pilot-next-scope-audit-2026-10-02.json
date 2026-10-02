@@ -1,0 +1,103 @@
+{
+  "contract": "gpu-platform-next-required-scope-audit/v1",
+  "date_kst": "2026-10-02",
+  "baseline_commit": "9da4b88",
+  "development_milestone_unchanged": "v0.265",
+  "private_artifacts_directory": "/tmp/gp266.tvye9S",
+  "artifact_sha256": {
+    "preflight.py": "41e783477286f622ea2a312abf3878562b27a0431316f45e3d042054987732e9",
+    "preflight-final.json": "344679f0f08454c36e8b5ff17fea226bc11958d653c908cb98a37501a7d4299d"
+  },
+  "actual_metadata": {
+    "before_utc": "2026-10-02T12:34:22.718240+00:00",
+    "after_utc": "2026-10-02T12:34:23.731622+00:00",
+    "subject": "user-25cp2",
+    "cluster_namespace_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "product_namespace": "gpu-platform-pilot-release-v0235",
+    "product_namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "daemonset_uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+    "stable_node_and_helper_identity_before_after": true,
+    "nodes_ready_and_uncordoned": true,
+    "helpers_running_and_ready": true,
+    "host_root_mount_read_only": true,
+    "helpers": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "pod": "nvidia-container-toolkit-daemonset-rthgb",
+        "pod_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "historical_restart_count": 1
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "pod": "nvidia-container-toolkit-daemonset-jg55w",
+        "pod_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "historical_restart_count": 1
+      }
+    ],
+    "diagnostic_attempts": {
+      "failed": 2,
+      "failure_cause": "unnecessary historical restartCount=0 diagnostic condition",
+      "final_exit_code": 0,
+      "final_successful_runs": 1,
+      "node_failure_inferred": false
+    }
+  },
+  "authentication": {
+    "operator_and_user_local_expired_claims": true,
+    "local_token_ttl_seconds": 3600,
+    "signature_reverified_this_audit": false,
+    "native_api_authentication_requeried": false,
+    "public_jwks_rotation_reply_received": false
+  },
+  "requested_host_read_scope": {
+    "namespace": "gpu-operator",
+    "container": "nvidia-container-toolkit-ctr",
+    "file": "/host/var/lib/rancher/rke2/agent/etc/containerd/config.toml",
+    "maximum_bytes": 1048576,
+    "destination": "development-host memory only; discard raw; fixed-field projection",
+    "possible_read_access_time_change": true,
+    "raw_printed_or_stored": false,
+    "imports_followed_or_runtime_sockets_accessed": false,
+    "approved_or_executed": false
+  },
+  "this_audit": {
+    "product_or_test_source_changes": 0,
+    "pytest_collected": 0,
+    "pytest_executed": 0,
+    "pytest_passed": 0,
+    "node_exec": 0,
+    "host_config_read": false,
+    "database_connections": 0,
+    "resource_or_oidc_mutations": 0,
+    "raw16_archive_writes": 0,
+    "previous_test_results_rerun_or_added": false
+  },
+  "validation": {
+    "sanitized_evidence_matches_actual_projection": true,
+    "requirement_rows": 268,
+    "original_document_hashes": 11,
+    "design_local_links": 3172,
+    "handoff_documents": 9,
+    "handoff_links": 600,
+    "sql_and_lock_hashes_preserved": 63,
+    "frozen_hashes_preserved": 45,
+    "known_secret_exclusion_passed": true,
+    "git_diff_check_passed": true
+  },
+  "blocking_audit": {
+    "same_o2_reply_pending_since": "v0.262",
+    "independent_required_local_implementation_completed_through": "v0.265",
+    "additional_optional_features_or_repeat_installation_not_substituted": true,
+    "remaining_actual_paths_require_user_response": true,
+    "first_release_complete": false
+  },
+  "next_required": [
+    "approved current operator authentication; official CLI raw16 intent/verify/source witness and same-PVC API restart",
+    "approved bounded config read with fresh identity/permission checks; qualify actual independent source-side enforcement and same-LWS nonzero central settlement",
+    "supported multi-node GPU, same-installation P2/P3 and fixed-RC full regression"
+  ]
+}

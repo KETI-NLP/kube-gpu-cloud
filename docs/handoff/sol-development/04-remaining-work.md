@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 12:34:22~12:34:23 UTC [다음 실행 범위 감사](../../evidence/release-pilot-next-scope-audit-2026-10-02.json):
+고정 node/boot·toolkit helper 두 개는 Ready/Running이며 과거 restartCount1을0으로 요구한 임시 진단은 보정했다.
+설정 원문/node exec·제품/OIDC/DB 변경0·pytest 수집/실행0이다. archive 설치는 완료돼 반복하지 않는다.
+**O2는 공개 JWKS 회전 승인, O3는 정확한 기존 helper/config.toml의 제한된 메모리 읽기 승인 응답이 필요하다.**
+독립 로컬 구현 이후 더 진행할 필수 actual 경로가 막혔으며 선택 기능을 추가하지 않는다. 승인 후 현재 UID/boot/
+권한을 다시 확인하고 O2 raw16/witness/same-PVC restart, O3 실제 profile 적격성·독립 증거·비영 정산으로 잇는다.
+이어 지원 GPU·같은 설치 P2/P3·고정 RC 전체 회귀다. 이전 수집/통과는 이번 실행으로 합산하지 않는다.
+
 2026-10-02 v0.265 [runtime 설정의 제한된 로컬 검사](../../design/release-pilot-runtime-inspection-v0265.md):
 기존 private FD/SHA와 bounded TOML v3의 고정 field/value projection을 구현했다. defaults/생략은 Unknown·imports는
 미해결이며 비밀/임의 값·parser 상세 오류를 출력하지 않는다. 새 authority·회계기·원격 수집기는 없다. 신규68·관련

@@ -73,3 +73,24 @@ O3 actual 조사 전에는 현재 helper Pod/controller UID·두 GPU node/boot·
 반환의 독립 증거 없이 source를 적격으로 승격하지 않는다. 전역 required plugin·CRI proxy·DRA advertiser 전환·GPU
 reset은 자동 실행하지 않는다. 실제 source는 기존 중앙 심사와 비영 정산으로 잇고 이후 지원 GPU·같은 설치 P2/P3·
 고정 RC 전수 회귀를 수용해야 첫 배포판이 완료된다.
+
+## 다음 실제 실행의 범위 감사
+
+2026-10-02 12:34:22~12:34:23 UTC [추가 증거](../evidence/release-pilot-next-scope-audit-2026-10-02.json)는
+제품 소스를 바꾸지 않은 실제 metadata 점검이다. 기존 cluster/제품 namespace·subject·두 node UID/boot가 같고
+Ready/uncordoned다. 기존 gpu-operator toolkit helper는 각각 Running/Ready·restartCount1이며 두 조회 사이
+Pod/controller UID·container ID/image·count가 같다. 과거 재시작0을 요구한 임시 진단의 실패2회는 node 장애나
+host profile 부적격을 뜻하지 않는다. 불필요한 조건을 제거한 최종 점검1회는 exit0이다.
+
+읽기 대상은 workstation1의 helper UID `96d9acc1-4813-4108-8875-46c7c01d40a1`과 spark-6bd6의
+`5a209c69-1b17-49fe-bf2c-6e3d564e8750`, container `nvidia-container-toolkit-ctr`로 한정한다. 공통 controller는
+`319f3aa3-49a3-4afc-8047-4cd65c1928f7`이며 기존 `/host` readOnly mount를 확인했다. 승인 요청은
+`/host/var/lib/rancher/rke2/agent/etc/containerd/config.toml` 하나를 최대1MiB로 읽어 개발 호스트 메모리에서만
+검사·폐기하는 범위다. 비밀/원문 출력·파일 저장·imports 추적·runtime socket 접근·설정 변경·새 observer·GPU 실행은
+포함하지 않으며 atime 갱신은 가능하다. Pod exec 권한/현재 UID/node/boot와 파일 경합은 실행 직전에 다시 확인한다.
+file/path/version이 맞지 않으면 다른 위치로 확대하지 않고 중단한다. 현재 metadata나 이 요청은 해당 읽기 승인이 아니다.
+
+O2 공개 JWKS 회전은 별도 승인 대기다. 기존 local operator/user 입력의1시간 TTL과 만료 exp만 확인했으며 서명이나
+native API 인증을 이번에 검증하지 않았다. 이번 node exec/host config/DB/Secret/OIDC/제품 변경과 pytest 수집/
+실행은0이다. 독립 로컬 구현 이후 남은 actual 경로는 사용자 응답이 필요하고, v0.262 이후 같은 O2 대기가 지속됐다.
+첫 배포판 완료·실제 authority/회계 수용을 선언하거나 임의 SQL/token 경로로 우회하지 않는다.

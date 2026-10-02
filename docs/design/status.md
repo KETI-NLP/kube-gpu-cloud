@@ -1,5 +1,19 @@
 # v0.265 현재 상태 — runtime 설정의 제한된 로컬 검사
 
+2026-10-02 12:34:22~12:34:23 UTC 추가 [실행 범위 감사](../evidence/release-pilot-next-scope-audit-2026-10-02.json):
+기존 cluster/제품 namespace·두 node UID/boot·subject와 toolkit helper 두 개의 UID/controller/container를 전후
+대조했다. 두 노드는 Ready·uncordoned이며 helper는 Running/Ready다. 과거 restartCount가 각각1인 것을0으로 요구한
+임시 진단의 실패2회는 노드 장애가 아니다. 그 불필요한 조건을 제거하고 실제 count·동일성·안정성을 확인한 최종
+조회1회 exit0이다. 이번 host config 읽기/node exec·제품/OIDC/DB 변경·pytest 수집/실행/통과는0이다.
+
+승인된 archive PVC/API 설치는 이미 완료됐으며 반복하지 않는다. 만료된 기존 operator/user 입력의 local exp/TTL만
+재확인했고 서명/native API 인증은 이번에 재검증하지 않았다. P1-O2는 별도 공개 JWKS 회전 승인 응답이 필요하다.
+P1-O3는 고정된 기존 helper의 config.toml 최대1MiB·메모리 검사/폐기만으로 한정한 추가 읽기 승인을 요청했다.
+원문 저장·imports/socket·설정 변경·새 observer/GPU 실행은 포함하지 않는다. 기존 승인으로 민감 입력 목적지를
+확대하지 않는다. 독립 로컬 구현은 v0.265까지 완료됐으며 같은 O2 승인 대기가 v0.262 이후 지속돼 더 진행할
+필수 actual 경로에 외부 응답이 필요하다. 선택 기능·반복 포장으로 이를 우회하지 않는다. 아래 v0.265 시험은 이전
+구현 결과이며 이번에 재실행한 것이 아니다. 제품 버전과 첫 배포판의 미완료 상태를 유지한다.
+
 2026-10-02 KST, 기준 `9fa5267`, 개발 증분 v0.265·제품 package 소스 v0.263·실제 image v0.259/schema062다.
 [로컬 runtime 검사](release-pilot-runtime-inspection-v0265.md)와
 [증거](../evidence/release-pilot-runtime-inspection-v0265-2026-10-02.json)를 우선한다. 실제 O3 조사에 필요한 private
