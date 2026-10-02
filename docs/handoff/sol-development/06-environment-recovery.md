@@ -1,5 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.259의 [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)를 우선한다.
+새 local-v0259는 최신 Client/target 명령 보정이 포함된 개발 host amd64 후보다. config ID·source SHA·wheel/설치512·
+target3.12.14/x86_64·CLI25·native TLS fixture를 확인했고 tar/gzip은 private `/tmp/gp259.M4706S`에 보존한다.
+최초 실패 local-v0257과 기존 base/v0.254 tag는 유지한다. 기존 node v0.254·제품 v0.244는 이번 건강 재조회가 아니다.
+이번 actual cluster/DB·제품 자격/API trust/PVC·host/GPU·Unknown 변경0이다. actual 복구·전체 client custody와
+별도 archive 승인은 대기다. next는 fresh 환경/권한/disk/helper 후 승인된 새 image 반입과 독립 ref/content·CPU0
+smoke·known UID 정리, 실제 복구 승인 뒤 제품 복귀/CAS rollout·archive/node ACK·O3/GPU/P2/P3다. 아래는 이력이다.
+
 v0.258의 [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md)를 우선한다.
 2026-10-02 06:28:19 UTC 재검사에서 고정 UID/boot·subject와 두 노드 Ready/GPU1 광고·지정8권한 허용을
 확인했다. workstation1 amd64/TITAN RTX와 spark-6bd6 arm64/GB10은 API label이며 NVML/CUDA 실측이 아니다.

@@ -3,6 +3,21 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.259 [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)는 명시 target의19건과
+v0.259 rollout10건을 추가했다. 최종9파일229/229·117.89초·exit0·실패/오류/건너뜀0·경고2, 전체5,693 수집만이다.
+image의 설치512·CLI25·native TLS fixture와 archive 검증은 pytest 합계에 넣지 않는다. 초기51/19/209통과와 host/image
+manifest 불일치 거절을 보존한다. actual 접촉·반입/rollout·제품 자격·GPU 변경은0이다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_update_release_pilot_runtime.py tests/test_release_runtime_image.py \
+  tests/test_release_install_smoke.py tests/test_pilot_deployment.py tests/test_nri_s1_runtime_imports.py \
+  tests/test_cli_tls.py tests/test_follow_client.py tests/test_cli_http.py tests/test_release_manifest_target.py
+```
+
+다음은 fresh 대상/권한/disk/helper→승인된 새 image 반입/ref-content/CPU0 smoke/UID 정리다. 실제 자격/trust 복구와
+archive 승인은 별도로 유지하며 다음 actual 제품 복귀/rollout·P1/P2/P3 수용으로 잇는다. 아래는 당시 이력이다.
+
 v0.258 [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md)는 공식 target probe
 전후 pin·subject·노드 metadata 두 round·Operator 플래그·지정8권한을 실제 조회한 문서/증거 증분이다.
 GET와 자기 권한 리뷰만 사용한다. 두 노드 Ready/GPU1 광고·8권한 허용은 CUDA 실행·독립 fence·정산이 아니다.

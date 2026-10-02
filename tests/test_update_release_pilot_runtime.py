@@ -341,7 +341,7 @@ def rollout_fixture(tmp_path, monkeypatch):
     return args, state, runner
 
 
-@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254"])
+@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254", "v0.259"])
 def test_rollout_response_loss_restarts_without_replacing_applied_secret(
     tmp_path, monkeypatch, release
 ):
@@ -360,7 +360,7 @@ def test_rollout_response_loss_restarts_without_replacing_applied_secret(
 
 
 @pytest.mark.parametrize("dry_run", [True, False])
-@pytest.mark.parametrize("release", ["v0.248", "v0.254"])
+@pytest.mark.parametrize("release", ["v0.248", "v0.254", "v0.259"])
 def test_same_schema_release_preserves_archive_and_all_non_release_material(
     tmp_path, monkeypatch, dry_run, release
 ):
@@ -409,7 +409,18 @@ def test_same_schema_release_preserves_archive_and_all_non_release_material(
 
 
 @pytest.mark.parametrize(
-    "release", ["v0.247", "v0.249", "v0.255", "v9.999", "v0.248\n", "v0.254\n"]
+    "release",
+    [
+        "v0.247",
+        "v0.249",
+        "v0.255",
+        "v0.257",
+        "v0.258",
+        "v9.999",
+        "v0.248\n",
+        "v0.254\n",
+        "v0.259\n",
+    ],
 )
 def test_unreviewed_release_refuses_before_external_io(tmp_path, monkeypatch, release):
     args, state, _runner = rollout_fixture(tmp_path, monkeypatch)
@@ -439,7 +450,7 @@ def test_public_non_release_digest_never_returns_private_material(key):
     assert runtime.non_release_material_sha256(changed) != digest
 
 
-@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254"])
+@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254", "v0.259"])
 def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, monkeypatch, release):
     args, state, runner = rollout_fixture(tmp_path, monkeypatch)
     args.release = release
@@ -453,7 +464,7 @@ def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, mon
 
 
 @pytest.mark.parametrize("drift", ["subject", "boot", "namespace"])
-@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254"])
+@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254", "v0.259"])
 def test_rollout_rechecks_authority_and_target_between_writes(
     tmp_path, monkeypatch, drift, release
 ):

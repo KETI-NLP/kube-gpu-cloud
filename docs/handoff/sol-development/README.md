@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.258:** [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md)를 우선한다.
+**최신 v0.259:** [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md)를 우선한다.
+host/image Python 불일치를 거절한 뒤 공식 manifest에 target 쌍을 추가했다. 최신 Client 포함 새 amd64 image의
+wheel7/source/설치512·CLI25·native TLS CA/redirect 거절과 관련229/229를 수용했다. 전체5,693은 수집만이다.
+actual 반입/rollout·자격/trust/PVC·GPU/정산0이다. 다음은 fresh 대상/권한/disk/helper 후 승인된 최신 image
+반입/ref-content/CPU0 smoke/UID 정리다. actual 복구·전체 client custody와 별도 archive 승인은 대기이며
+제품 복귀/rollout·archive/node ACK/currentness·O3·GPU/P2/P3는 남는다. 아래는 당시 이력이다.
+
+**v0.258 이력:** [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md)를 참조한다.
 검증 증분이며 제품 소스 v0.257/schema062다. 실제 target/subject·두 노드 Ready/GPU1 광고·지정8권한 허용을
 확인했고 과거 H200 권한 부족을 현재 장애로 반복하지 않는다. 실제 CUDA·독립 source/집행·사용자 정산은 아니다.
 제품/시험 소스 변경0·pytest 수집/실행0이며 이전60/60·5,664 수집만과 구분한다. 다음은 승인된 actual 자격/

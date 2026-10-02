@@ -1,4 +1,26 @@
-# v0.258 현재 상태 — pilot GPU 광고와 authority 수용 범위
+# v0.259 현재 상태 — 목표 manifest와 최신 offline image
+
+2026-10-02 KST, 기준 `621fa2c`, 개발·로컬 후보 image v0.259/schema062다.
+[목표 manifest와 최신 image](release-target-manifest-image-v0259.md) 및
+[증거](../evidence/release-target-manifest-image-v0259-2026-10-02.json)를 우선한다. host-default Python3.12.10과
+실제 image3.12.14의 manifest 불일치를 exact 검사에서 확인하고 기존 공식 manifest에 명시 target 쌍을 추가했다.
+host 기본값·wheel hash·실제 installed Python/arch 검사는 유지한다. aarch64 선언은 arm64 수용이 아니다.
+최신 Client와 이 보정을 포함한 wheel7/source/설치512·dependency31·CLI25·NRI import2를 새 amd64 image에서 검증했다.
+native TLS fixture의 새 CA·foreign CA 거절 전 HTTP0·redirect5종·같은 key·CLI302 exit5도 확인했다. 실제 pilot 복구는 아니다.
+
+신규29·최종9파일229/229(117.89초·exit0·실패/오류/건너뜀0·경고2), 전체5,693 수집만1.36초다. 초기51/19/209와
+manifest 불일치/driver 오류는 분리한다. Ruff/format837·mypy439/scoped1·생성물과 tar/gzip SHA/roundtrip을 확인했고
+기존 compressed128MiB 한도를 유지했다. rollout에는 v0.259만 추가 허용하며 current 권한/UID/boot·CAS·비자격 자료/
+archive/Unknown을 보존한다. 이번 actual cluster/DB·자격/trust/PVC·host/GPU 접촉·반입/rollout·Unknown 해제0이다.
+
+actual 자격/API CA·전체 client custody 복구와 별도 archive 승인은 대기다. 다음 독립 실행은 **fresh 대상/권한/
+disk/helper 확인 후 이미 승인된 새 image TLS-ACK 반입/ref-content/CPU0 smoke/known UID 정리**다. actual 복구 승인
+확인 뒤 공식 TLS/DB5역할·제품 복귀→같은 image exact manifest/CAS rollout으로 잇는다. 영속 archive/node ACK/user
+currentness·O3 독립 증거/비영 정산·지원 GPU·같은 설치 P2·P3/고정 RC 전체 회귀가 남는다. 첫 배포판은 미완료다.
+
+아래 v0.258과 과거의 다음 작업은 당시 이력이다.
+
+## v0.258 pilot GPU 광고와 authority 수용 범위
 
 2026-10-02 KST, 기준 `757ebe3`, 검증 증분 v0.258·제품 소스 v0.257/schema062다.
 [현재 pilot과 authority 범위](release-pilot-authority-scope-v0258.md) 및

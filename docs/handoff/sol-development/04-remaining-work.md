@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.259 [목표 manifest와 최신 image](../../design/release-target-manifest-image-v0259.md): 실제
+host/image Python 불일치를 확인하고 기존 공식 manifest의 target 쌍을 구현했다. 최신 Client 포함 새 amd64 후보의
+wheel7/source/설치512·CLI25·native TLS redirect/CA 거절을 수용했다. 신규29·관련229/229·전체5,693 수집만이다.
+actual 접촉/변경·반입/rollout0이며 **다음 독립 실행은 fresh 대상/권한/disk/helper 뒤 승인된 최신 image 반입/
+ref-content/CPU0 smoke/UID 정리**다. actual 자격/API trust·전체 client custody 복구와 별도 archive 승인은 대기다.
+복구→exact manifest/CAS rollout·영속 archive/node ACK/currentness·O3 비영 정산·지원 GPU/P2/P3는 남는다.
+명시 aarch64 metadata나 local TLS를 실제 arm64/pilot 수용으로 표시하지 않는다. 아래는 이력이다.
+
 2026-10-02 v0.258 [현재 pilot과 authority 범위](../../design/release-pilot-authority-scope-v0258.md): 실제
 고정 target/subject·두 노드 Ready/GPU1 광고·지정8권한 허용을 확인했다. H200 부재나 과거 service account 권한
 부족을 현재 장애로 반복하지 않는다. GPU 가용/CUDA·독립 source/host 집행·사용자 정산은 미수용이다.

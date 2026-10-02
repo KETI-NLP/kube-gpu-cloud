@@ -4,6 +4,13 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.259 [목표 manifest와 최신 image](release-target-manifest-image-v0259.md)는 R4/R5의 실제
+배포 준비 결함에 적용했다. host/image Python 불일치를 기존 exact 검사가 거절했고 공식 manifest에 명시 target 쌍을
+추가해 수작업 JSON 수정을 없앴다. 최신 Client와 함께 amd64 image/wheel/설치512·CLI25·native TLS를 local 수용했다.
+관련229/229·전체5,693 수집만이며 actual 반입/배포/복구·GPU·정산은 아니다. 다음은 승인된 최신 image의 fresh
+환경/권한/disk/helper 뒤 반입/ref-content/CPU0 smoke/UID 정리다. 실제 자격/trust와 별도 archive 승인을 확대하지
+않고 같은 설치 P1/P2/P3를 유지한다. target aarch64 선언은 실제 arm64 지원 수용이 아니다.
+
 2026-10-02 v0.258 [현재 pilot과 authority 범위](release-pilot-authority-scope-v0258.md)는 R5/R6의 실제
 환경 대조다. 두 노드 Ready/GPU1 광고·지정8권한 허용을 확인했으므로 과거 H200/낮은 권한 문제를 현재 장애로
 반복하지 않는다. CUDA·독립 authority/host 집행·정산은 미수용이며 RBAC 허용을 변경 승인으로 확대하지 않는다.

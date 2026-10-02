@@ -28,7 +28,31 @@ SAFE_PATH = re.compile(r"/[A-Za-z0-9_./:@+\-]+")
 SAFE_USER = re.compile(r"[a-z_][a-z0-9_-]{0,31}")
 
 
-def wheel_manifest(directory: Path):
+def wheel_manifest(
+    directory: Path,
+    *,
+    target_python_version: str | None = None,
+    target_architecture: str | None = None,
+):
+    """Hash wheels with host defaults or an explicit declared target pair.
+
+    Target metadata is not compatibility or installation evidence. The existing
+    runtime/configuration verifiers still require the actual interpreter and
+    architecture to match it.
+    """
+    if target_python_version is None and target_architecture is None:
+        python_version = ".".join(str(part) for part in sys.version_info[:3])
+        architecture = platform.machine()
+    elif (
+        isinstance(target_python_version, str)
+        and re.fullmatch(r"3\.12\.(?:0|[1-9][0-9]*)", target_python_version)
+        and isinstance(target_architecture, str)
+        and target_architecture in {"x86_64", "aarch64"}
+    ):
+        python_version = target_python_version
+        architecture = target_architecture
+    else:
+        raise ValueError("explicit Python 3.12 patch version and target architecture pair required")
     wheels = list(directory.glob("*.whl"))
     values = {}
     for package in RELEASE_PACKAGES:
@@ -56,8 +80,8 @@ def wheel_manifest(directory: Path):
         raise ValueError("unexpected release wheel")
     return {
         "contract": "gpu-platform-wheel-set/v1",
-        "python_version": ".".join(str(part) for part in sys.version_info[:3]),
-        "architecture": platform.machine(),
+        "python_version": python_version,
+        "architecture": architecture,
         "packages": dict(sorted(values.items())),
     }
 
@@ -384,6 +408,14 @@ def main():
     subparsers = parser.add_subparsers(dest="command", required=True)
     manifest = subparsers.add_parser("manifest")
     manifest.add_argument("--wheel-dir", type=Path, required=True)
+    manifest.add_argument(
+        "--target-python-version",
+        help="Declared Python 3.12 patch version; requires target-architecture, not runtime proof",
+    )
+    manifest.add_argument(
+        "--target-architecture",
+        help="Declared x86_64 or aarch64 target; requires target-python-version, not runtime proof",
+    )
     plan = subparsers.add_parser("plan")
     plan.add_argument("--config", type=Path, required=True)
     preflight = subparsers.add_parser("preflight")
@@ -683,7 +715,11 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "manifest":
-            result = wheel_manifest(args.wheel_dir)
+            result = wheel_manifest(
+                args.wheel_dir,
+                target_python_version=args.target_python_version,
+                target_architecture=args.target_architecture,
+            )
         elif args.command == "plan":
             result = deployment_plan(args.config)
         elif args.command == "preflight":
