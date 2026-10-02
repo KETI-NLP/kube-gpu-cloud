@@ -1,4 +1,22 @@
-# v0.268 현재 상태 — 노드 relay 내구 lifecycle 구현
+# v0.269 현재 상태 — 실제 source 사전 확인
+
+2026-10-03 KST, 기준 `9ec8c59`. [source 사전 확인](observation-source-check-v0269.md)과
+[검증 기록](../evidence/observation-source-check-v0269-2026-10-03.json)을 우선한다. 고정 private plan과 기존
+source/TLS client로 protocol/catalog/session·등록/서명 원문/head·receipt/archive를 전후 대조하는 읽기 전용 CLI를
+구현했다. ACK·POST·source key·별도 회계기가 없고 snapshot은 후속 쓰기의 권한/lease가 아니다.
+
+실제 최종 metadata GET16·source GET38·공식 CLI exit0이며 receipt16/archive16·현재 등록·같은 head16/store·
+원래 Gap을 확인했다. 현재 node/boot/Ready·API Service/Deployment/Pod UID·image ID·plan은 전후 동일하다.
+클러스터 객체/host/Secret 전달·DB 직접 접속·GPU·정산 변경0이며 node 원본은 미조회다. owned tunnel4개는 종료했다.
+신규43·최종7파일263/263·174.17초·exit0·실패/오류/건너뜀0·경고2다. 전체6,042는1.41초 수집만이다.
+초기 sandbox DB 오류·private 수집2회 실패·선행 성공을 합산하지 않는다. 제품 package v0.263·image v0.259/schema062다.
+
+**다음은 P1-O2 실제 node ACK/witness·같은 원본 재시작·UID 정리**다. closed-writer와 원본은 적용 전 확인해야 하고,
+새 host 쓰기/source Secret 전달의 구체 범위 응답은 미수신이다. 같은 승인 작업은 재승인하지 않는다. 이후 사용자
+LWS 전체 현재성·O3 독립 증거/비영 정산·지원 GPU·동일 설치 P2/P3·고정 RC가 남는다. 첫 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.268 노드 relay 내구 lifecycle 구현
 
 2026-10-03 KST, 기준 `afea833`. [내구 생성과 UID 정리](observation-relay-lifecycle-v0268.md)와
 [검증 기록](../evidence/observation-relay-lifecycle-v0268-2026-10-03.json)을 우선한다. 고정 private plan의 공식

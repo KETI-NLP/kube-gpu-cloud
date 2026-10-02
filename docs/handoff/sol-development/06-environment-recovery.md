@@ -1,5 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.269의 [source 사전 확인](../../design/observation-source-check-v0269.md)을 우선한다. 2026-10-02
+16:11:30~16:11:34 UTC에 기존 cluster/namespace·workstation1 UID/boot·API Service/Deployment/Pod UID·image
+v0.259와 pinned CA의 공식 source GET38·receipt/archive16·현재 등록/head16/store·원래 Gap을 확인했다.
+제품 package v0.263/schema062이며 owned tunnel4개는 종료했다. node 원본/ACK·Secret 전달·host exec·클러스터
+객체·DB 직접 접속/GPU/정산 변경0이다. 초기 outbox SHA를 현재 조회값으로 쓰지 않는다. source snapshot은
+closed-writer·host 변경 승인·fence/반환·Unknown 해제의 근거가 아니다. 다음은 구체 범위 응답 후 fresh writer/
+원본 확인과 공식 node relay ACK/재시작/UID 정리다. 같은 승인 범위는 재승인하지 않는다. 아래 환경/복구/승인
+미해결 표시는 각 버전 당시의 이력이며 최신 status·남은 티켓을 우선한다.
+
 v0.260의 [최신 image 실제 반입](../../design/release-pilot-latest-image-v0260.md)을 우선한다.
 2026-10-02 fresh 고정 target/subject·권한14·boot/건강/helper/disk를 대조하고 v0.259 amd64 image를 workstation1에
 승인된 TLS-ACK로 반입했다. 독립 node ref/content·GPU0/hostPath0 smoke·임시5 UID cleanup/receipt·listener0을

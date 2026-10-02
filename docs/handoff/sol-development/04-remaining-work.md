@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.269 [source 사전 확인](../../design/observation-source-check-v0269.md): 공식 읽기 전용 CLI·실제
+metadata16/source38·현재 등록/서명 원문/head·receipt/archive16/store/Gap을 수용했다. node 원본 조회/ACK·Secret
+전달·클러스터 객체/DB 직접 접속/GPU/정산 변경0이며 closed-writer 범위는 미검증이다. 신규43·관련263/263·
+전체6,042 수집만이다. **다음은 P1-O2 fresh writer/원본·실제 node ACK/재시작/UID 정리**이며 구체 host 쓰기/
+source Secret 전달 응답은 미수신이다. 같은 승인 작업은 반복 승인하지 않는다. 사용자 LWS 전체 현재성·O3/GPU·
+동일 설치 P2/P3·고정 RC는 남는다. 아래는 당시 이력이다.
+
 2026-10-03 v0.268 [노드 relay 내구 lifecycle](../../design/observation-relay-lifecycle-v0268.md):
 공식 CLI의 현재 권한/UID·내구 intent/CAS·순차 report/SHA·역순 UID 정리를 구현했다. 기존 SQLite 방식과 schema
 bytes/형식을 공유하며 known UID 정리는 옛 boot/노드 건강에 막히지 않는다. canonical plan 재로드도 보정했다.
@@ -1402,11 +1409,15 @@ allocation/release/fence/정산 capability는 추가하지 않았다. 새 host �
 
 ## 3. P1-O2 — group/source 연결과 내구 원문 수집
 
-**v0.268 현재 증분:** [공식 lifecycle CLI](../../design/observation-relay-lifecycle-v0268.md)의 내구 intent/UID·현재
+**v0.269 현재 증분:** [공식 source 사전 확인](../../design/observation-source-check-v0269.md)을 구현하고 실제 현재
+등록/head·receipt/archive16을 조회했다. node ACK/재시작·writer 범위·사용자 LWS 전체 현재성은 미수용이며 읽기
+snapshot은 적용 권한이 아니다. 구체 범위 응답 후 fresh writer/원본·공식 lifecycle 실제 수용으로 이어간다.
+
+**v0.268 이력:** [공식 lifecycle CLI](../../design/observation-relay-lifecycle-v0268.md)의 내구 intent/UID·현재
 권한·CAS·report/SHA와 정리를 로컬 구현/시험했다. 새 host/source 전달 범위 응답 후 actual node ACK/재시작/정리와
 사용자 LWS 전체 현재성을 수용해야 한다. 다음 v0.267의 lifecycle 미구현 표시는 그 당시 이력이다.
 
-**v0.267 현재 증분:** [node 원본 ACK 재개](../../design/observation-node-relay-v0267.md)의 guard/계획과
+**v0.267 이력:** [node 원본 ACK 재개](../../design/observation-node-relay-v0267.md)의 guard/계획과
 로컬 실패·경쟁·재시작을 구현했다. 실제 대상의 read-only 확인과 private 준비만이며 node ACK 쓰기/자격 전달·
 lifecycle 내구 intent/UID 정리·실제 사용자 LWS 전체 현재성은 미수용이다. 중앙 archive/same-PVC 재시작은
 v0.266에서 완료돼 반복하지 않는다. 아래 초기 제안과 v0.94 로컬 결과를 최신 실제 완료 범위로 해석하지 않는다.

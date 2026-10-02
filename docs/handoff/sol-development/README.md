@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.268:** [노드 relay 내구 lifecycle](../../design/observation-relay-lifecycle-v0268.md)을 우선한다.
+**최신 v0.269:** [source 사전 확인](../../design/observation-source-check-v0269.md)을 우선한다. 공식 읽기 전용 CLI와
+기존 source/TLS로 실제 metadata16/source38·receipt/archive16·현재 등록/head/store/Gap을 수용했다.
+node 원본/ACK·새 Secret 전달·클러스터 객체·DB 직접 접속·GPU/정산 변경0이며 writer 범위는 미검증이다.
+신규43·최종7파일263/263·전체6,042 수집만이다. 다음은 구체 범위 응답 후 fresh writer/원본·실제 node ACK/
+같은 원본 재시작/UID 정리다. 같은 승인 범위는 반복 승인하지 않는다. 이후 사용자 LWS 전체 현재성·O3/GPU·
+같은 설치 P2/P3와 고정 RC가 남는다. package v0.263·image v0.259/schema062·첫 배포판 미완료다.
+
+**v0.268 이력:** [노드 relay 내구 lifecycle](../../design/observation-relay-lifecycle-v0268.md)을 참조한다.
 공식 CLI·현재 권한/UID·내구 intent/CAS·순차 report/SHA와 UID 정리를 구현하고 기존 SQLite 저장 방식과 schema
 bytes/형식을 공유했다. canonical plan 재로드 결함도 보정했다. 신규77·관련314/314·전체5,999 수집만이다.
 실제 입력의 로컬 init/status는 같은 plan SHA·head0/intent0이며 actual 접촉/변경·host ACK/자격 전달은0이다.

@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-03 v0.269 [source 사전 확인](observation-source-check-v0269.md)은 R4의 임시 source 진단 의존을 공식
+읽기 전용 CLI로 줄였다. 기존 등록·TLS·source GET만 재사용하며 새 write permit·lease·회계기는 없다.
+실제 metadata16/source38·receipt/archive16·같은 head/store/Gap을 수용했다. node 원본 조회/ACK·Secret 전달·
+클러스터 객체 변경0이며 closed-writer 범위는 미검증이다. 신규43·관련263/263·전체6,042 수집만이다.
+다음은 구체 범위 응답 뒤 fresh writer/원본·node ACK/재시작/UID 정리이며 같은 승인은 반복하지 않는다.
+사용자 LWS 전체 현재성·O3/GPU·같은 설치 P2/P3·고정 RC 종료 조건은 유지한다. 아래는 이력이다.
+
 2026-10-03 v0.268 [노드 relay 내구 lifecycle](observation-relay-lifecycle-v0268.md)은 R1/R4의 공식 재개/정리 공백을
 구현했다. 현재 node/boot/Ready는 생성 조건이고 known UID 정리는 노드/API 건강에 불필요하게 막히지 않는다.
 기존 SQLite schema bytes/이력/CAS를 공유하며 새 회계기/권위는 없다. plan 삽입 순서의 재로드 결함도 보정했다.

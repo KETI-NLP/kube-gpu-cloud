@@ -1,0 +1,154 @@
+{
+  "actual_final": {
+    "base_commit": "9ec8c59",
+    "before_after_equal": true,
+    "cluster_objects_created_changed_deleted": 0,
+    "completed_at_utc": "2026-10-02T16:11:34.574714+00:00",
+    "contract": "gpu-platform-node-relay-source-actual-preflight/v1",
+    "current_subject": "user-25cp2",
+    "database_connection_from_probe": false,
+    "gpu_or_settlement_verified": false,
+    "host_exec_or_outbox_writes": 0,
+    "metadata_gets": 16,
+    "official_source_cli_exit_code": 0,
+    "source": {
+      "accounting_eligible": false,
+      "closed_writer_scope_verified": false,
+      "contract": "gpu-platform-node-observation-source-check/v1",
+      "epoch": "e923a19c-26ad-44c6-9245-bb0c828bb665",
+      "execution_enabled": false,
+      "gap_is_not_continuity": true,
+      "head_hash": "7ab5e6e9f0d4df3aeb79a59f4958d4824f09c4d4e1a60fb31bb23b1e1d8a0aaf",
+      "head_sequence": 16,
+      "node_original_outbox_read_or_written": false,
+      "physical_release_verified": false,
+      "plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+      "readback_sha256": "4cc903200a978e71ab7bb6cf3cde4c25260413974bdbe7aa0f40a1d6174efc1b",
+      "registration_digest": "9bd0d72831712014f48ddadc73753a072ba02a568c9c570f91049d6962b2b47c",
+      "registration_revision": 1,
+      "session_id": "82757bc8-19ff-4b40-adfe-989be38c3e30",
+      "session_state": "Gap",
+      "source_get_requests": 38,
+      "source_id": "36538c09-0b09-4b98-8331-0a7a1e5b9255",
+      "source_private_key_read": false,
+      "source_snapshot_is_not_write_authorization": true,
+      "source_snapshot_verified": true,
+      "store_id": "0e49896a-92e8-48c3-a915-44f2dc30bc48",
+      "submitted": 0,
+      "verified_archives": 16,
+      "verified_receipts": 16
+    },
+    "source_secret_delivery": false,
+    "started_at_utc": "2026-10-02T16:11:30.507427+00:00",
+    "target": {
+      "api_container_port": 8443,
+      "api_deployment_uid": "29730f46-a282-4b4b-8768-54eceefce490",
+      "api_image_id": "sha256:a0f36585264bdceabf6be37ae3d7d140831980a301882de601d54511e2bc8340",
+      "api_pod_name": "gpu-platform-api-6b8b65b5fd-4pvk4",
+      "api_pod_uid": "2bab6365-ce8f-4c69-a569-629da7843d0f",
+      "api_service_uid": "596324b5-c107-4a5b-86a7-7affeee23253",
+      "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+      "node_ready": true,
+      "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "service_target_port": "https"
+    }
+  },
+  "actual_image": "v0.259",
+  "at_utc": "2026-10-02T16:16:03.575452+00:00",
+  "baseline_commit": "9ec8c59",
+  "checks": {
+    "design": {"requirement_rows": 268, "handoff_hashes": 11, "local_links": 3199, "fences": "balanced"},
+    "handoff": {"documents": 9, "local_links": 617, "fences": "balanced"},
+    "git_diff_check": "passed",
+    "format": "passed-2-files",
+    "mypy": "passed-1-file",
+    "ruff": "passed-2-files"
+  },
+  "cleanup": {
+    "exit_codes": [
+      -15,
+      -15,
+      -15,
+      -15
+    ],
+    "final_loopback_8443_listener_absence_bind_verified": true,
+    "owned_tunnels_created_and_terminated": 4,
+    "sandbox_socket_permission_failure_not_treated_as_listener": true
+  },
+  "contract": "gpu-platform-observation-source-check-acceptance/v1",
+  "date_kst": "2026-10-03",
+  "evidence_level": "local-signed-fixtures-fresh-tmp-postgres-and-actual-read-only-source-TLS",
+  "first_release_complete": false,
+  "increment": "v0.269",
+  "package_source": "v0.263",
+  "preservation": {
+    "actual_secrets_excluded_from_public_changes": true,
+    "create_intents": 0,
+    "frozen_hashes": 45,
+    "gap_raw_key_unknown_preserved_by_no_mutations": true,
+    "local_lifecycle_head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "node_original_outbox_requeried": false,
+    "original_hashes": 11,
+    "retained35_db_started_or_migrated": false,
+    "same_private_plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+    "sql_lock_hashes": 63
+  },
+  "prior_actual_not_added": {
+    "cause": "JSON-value helper called with bytes",
+    "prior_successful_pre_final_source_readback_not_added": true,
+    "private_evidence_collector_failures": 2
+  },
+  "remaining": [
+    "fresh-closed-writer-scope-and-actual-node-ACK-witness-restart-UID-cleanup",
+    "whole-user-LWS-identity-revocation-epoch-currentness",
+    "independent-allocation-fence-release-nonzero-settlement-supported-GPU",
+    "same-install-P2-P3-and-fixed-RC-full-regression"
+  ],
+  "schema": 62,
+  "scope": {
+    "node_ack_writes_and_source_secret_delivery_reply_received": false,
+    "read_only_source_snapshot_grants_write_or_fence_authority": false,
+    "same_approved_scope_needs_repeated_approval": false
+  },
+  "source_sha256": {
+    "scripts/check_observation_node_relay_source.py": "6f9af47622293687e920d124eb18e2869c7040262bf4c22ade7d4a4a8360cd40",
+    "tests/test_observation_node_relay_source_check.py": "ab35f94a210c7b43e41ba3b645b6aaa8e1068b07cd5e73bf78d464c3d2db2537"
+  },
+  "tests": {
+    "full": {
+      "collect_only": true,
+      "collected": 6042,
+      "executed": 0,
+      "passed": 0,
+      "seconds": 1.41
+    },
+    "new": 43,
+    "prior_not_added": [
+      {
+        "cause": "sandbox PostgreSQL socket restriction",
+        "errors": 1,
+        "passed": 37,
+        "seconds": 9
+      },
+      {
+        "passed": 38,
+        "seconds": 13.5
+      }
+    ],
+    "related": {
+      "collected": 263,
+      "errors": 0,
+      "executed": 263,
+      "exit_code": 0,
+      "failures": 0,
+      "files": 7,
+      "junit_seconds": 174.138,
+      "junit_sha256": "9555effc7de5168184353484ec1a748d80f4e32eb19de2a2614275090ac63c81",
+      "passed": 263,
+      "skipped": 0,
+      "warnings": 2,
+      "seconds": 174.17
+    }
+  }
+}

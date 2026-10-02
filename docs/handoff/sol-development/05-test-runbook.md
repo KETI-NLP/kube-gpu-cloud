@@ -3,7 +3,25 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
-v0.268 [노드 relay 내구 lifecycle](../../design/observation-relay-lifecycle-v0268.md): 신규77(새76/roundtrip1),
+v0.269 [source 사전 확인](../../design/observation-source-check-v0269.md): 신규43·최종7파일 수집/실행/통과
+263/263/263·174.17초·exit0·실패/오류/건너뜀0·경고2다. 전체6,042는1.41초 수집만이다. 실제 source 조회는
+metadata16/source38·receipt/archive16·현재 등록/head/store/Gap이며 pytest 통과에 합산하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_observation_node_relay_source_check.py tests/test_prepare_observation_node_relay.py \
+  tests/test_observation_node_relay_lifecycle.py tests/test_observation_remote.py \
+  tests/test_observation_archive_outbox.py tests/test_observation_source_client_json.py \
+  tests/test_client_loopback_tls.py
+```
+
+공식 source 사전 확인은 `python -m scripts.check_observation_node_relay_source --directory <private-plan-dir>
+--plan-sha256 <pinned-sha> --ca-file <pinned-ca-file>`이다. 이미 승인된 동일 API의 local TLS 터널에서는
+`--connect-address 127.0.0.1`을 추가하되 원래 Host/SNI·origin8443을 유지한다. 정확한 target/API Pod와 현재 권한을
+확인하고 owned tunnel을 종료한다. snapshot은 node 원본/closed-writer·ACK·host 쓰기 승인·allocation/fence 증거가
+아니다. 다음은 fresh writer/원본→공식 lifecycle의 실제 node ACK/재시작/UID 정리이며 구체 변경 범위 응답은 미수신이다.
+
+v0.268 이력: [노드 relay 내구 lifecycle](../../design/observation-relay-lifecycle-v0268.md): 신규77(새76/roundtrip1),
 최종8파일 수집/실행/통과314/314/314·217.94초·exit0·실패/오류/건너뜀0·경고2다. 전체5,999는1.45초 수집만이다.
 초기 직렬화 결함의44실패/8통과와 이전41/52/74/312통과는 합산하지 않는다. 로컬 mock·새 `/tmp` PostgreSQL이며 actual0이다.
 
