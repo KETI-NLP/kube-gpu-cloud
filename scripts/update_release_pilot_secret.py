@@ -1,13 +1,15 @@
 """CAS-update only the release/auth/TLS fields of an existing pilot Secret.
 
-Database credentials, cursor material, bootstrap input and serving catalogs are
-preserved byte-for-byte.  Secret values are sent on stdin and never printed.
+Ordinary release updates preserve database credentials, cursor material,
+bootstrap input and serving catalogs byte-for-byte. Credential rotation uses a
+separate pinned prepare helper. Secret values are never printed.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import copy
 import hashlib
 import json
 import os
@@ -17,10 +19,120 @@ from pathlib import Path
 from uuid import UUID
 
 from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
+from psycopg.conninfo import conninfo_to_dict
 
 MAX_RESPONSE = 4 * 1024 * 1024
 SECRET = "gpu-platform-private-inputs"
 REPLACED = {"release.json", "oidc-ca.pem", "api-ca.pem", "api.crt", "api.key"}
+CREDENTIAL_KEYS = {
+    "migration.dsn",
+    "api.dsn",
+    "worker.dsn",
+    "user-serving-worker.dsn",
+    "serving-scope-worker.dsn",
+    "api.crt",
+    "api.key",
+    "cursor.secret",
+}
+
+
+def _data_sha256(data: dict) -> str:
+    return hashlib.sha256(
+        json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def prepare_rotated_credentials(
+    current: dict,
+    desired_data: dict,
+    *,
+    namespace: str,
+    expected_uid: str,
+    expected_original_data_sha256: str,
+    replace_api_ca: bool = False,
+) -> tuple[dict, dict]:
+    """Prepare one exact Secret CAS request; snapshots are not live authorization.
+
+    The first return value contains private credentials. Only the second value is
+    suitable for logging. No DB operation, Kubernetes request or retry is made.
+    """
+    metadata = current.get("metadata", {})
+    data = current.get("data")
+    if not isinstance(metadata, dict) or not isinstance(data, dict):
+        raise ValueError("PilotCredentialSecretChanged")
+    check(type(replace_api_ca) is bool, "PilotCredentialCaReplacementInvalid")
+    check(current.get("immutable", False) is False, "PilotCredentialSecretImmutable")
+    changed_keys = CREDENTIAL_KEYS | ({"api-ca.pem"} if replace_api_ca else set())
+    check(
+        current.get("apiVersion") == "v1"
+        and current.get("kind") == "Secret"
+        and current.get("type") == "Opaque"
+        and metadata.get("name") == SECRET
+        and metadata.get("namespace") == namespace
+        and metadata.get("uid") == expected_uid
+        and isinstance(metadata.get("resourceVersion"), str)
+        and metadata["resourceVersion"]
+        and not metadata.get("deletionTimestamp")
+        and isinstance(data, dict)
+        and isinstance(desired_data, dict)
+        and set(data) == set(desired_data)
+        and CREDENTIAL_KEYS | {"config.json"} <= set(data),
+        "PilotCredentialSecretChanged",
+    )
+    state = (
+        "desired"
+        if data == desired_data
+        else "original"
+        if _data_sha256(data) == expected_original_data_sha256
+        else None
+    )
+    check(state is not None, "PilotCredentialSecretDrift")
+    try:
+        before = json.loads(decoded(data, "config.json"))
+        after = json.loads(decoded(desired_data, "config.json"))
+        preserved = copy.deepcopy(before)
+        preserved["api_tls"]["certificate_sha256"] = after["api_tls"]["certificate_sha256"]
+    except (ValueError, TypeError, KeyError):
+        raise ValueError("PilotCredentialConfigChanged") from None
+    check(
+        before.get("schema_version") == after.get("schema_version") == SCHEMA_VERSION
+        and before.get("contract") == after.get("contract") == "gpu-platform-pilot-deployment/v1"
+        and preserved == after
+        and all(
+            data[key] == desired_data[key]
+            for key in data
+            if key not in changed_keys | {"config.json"}
+        )
+        and after["api_tls"]["certificate_sha256"]
+        == hashlib.sha256(decoded(desired_data, "api.crt")).hexdigest(),
+        "PilotCredentialConfigChanged",
+    )
+    try:
+        for name in CREDENTIAL_KEYS:
+            if not name.endswith(".dsn"):
+                continue
+            previous_dsn = conninfo_to_dict(decoded(data, name).decode().strip())
+            desired_dsn = conninfo_to_dict(decoded(desired_data, name).decode().strip())
+            check(
+                {k: v for k, v in previous_dsn.items() if k != "password"}
+                == {k: v for k, v in desired_dsn.items() if k != "password"},
+                "PilotCredentialDsnScopeChanged",
+            )
+    except Exception:
+        raise ValueError("PilotCredentialDsnScopeChanged") from None
+    request = copy.deepcopy(current)
+    request["data"] = copy.deepcopy(desired_data)
+    return request, {
+        "state": state,
+        "secret_uid": expected_uid,
+        "resource_version": metadata["resourceVersion"],
+        "desired_data_sha256": _data_sha256(desired_data),
+        "non_credential_values_preserved": True,
+        "api_ca_replacement_requested": replace_api_ca,
+        "database_passwords_verified": False,
+        "existing_sessions_revoked": False,
+        "cluster_mutation_performed": False,
+    }
 
 
 def check(condition: bool, reason: str) -> None:

@@ -4,6 +4,13 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.251의 [pilot 자격 회전 준비와 부분 완료 복구](release-pilot-credential-recovery-v0251.md)는
+R4/R5의 다음 필수 사고 복구 준비다. 기존 private 파일·schema·Secret CAS를 재사용하며 새 회계기/상태 권위를 만들지
+않는다. DB5역할 원자 회전·응답 유실 대조·세션 부분 회수/별도 부재 조회와 CLI의 일반/사고 복구 모드를 로컬 검증했다.
+같은 CA 일반 회전을 옛 노출 인증서 철회로 수용하지 않는다. actual 자격/API CA·trust 승인은 대기이고 실제 변경0이다.
+현재 권한·제품 Pod0·고정 plan·Secret CAS·trust·제품 복귀의 공식 operator 통합/실제 수용은 남는다. 관련189/189·
+전체5,539 수집만을 구분한다. 과거 작업이나 중복 시험을 새 완료로 세지 않으며 첫 배포판 종료 기준은 유지한다.
+
 2026-10-02 v0.250의 [실제 image 반입과 배포 준비](release-pilot-current-image-v0250.md)는 R4/R5의 승인된 기존
 TLS 반입/node ref-content/CPU0 smoke·UID 정리를 완료했다. rollout의 v0.248 허용·private 비교/public SHA 구분을
 보정하고 실패/경쟁/재개를 시험했다. preflight 요약에서 pilot 비밀이 도구 출력에 포함된 사고 때문에 실제 rollout0이다.

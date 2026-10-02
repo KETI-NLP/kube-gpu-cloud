@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.251 [pilot 자격 회전 준비와 복구](../../design/release-pilot-credential-recovery-v0251.md):
+offline private CLI와 native5역할 원자 회전·commit 응답 유실 대조·정확한 세션 종료 요청/별도 부재 조회를 구현했다.
+Secret metadata·DB identity/flags·release/OIDC/archive/bootstrap/DB CA를 보존한다. 기본 사고 복구는 다른 신뢰 키의
+API CA를 요구하며 같은 CA 일반 회전을 노출 자격 철회로 인정하지 않는다. actual 자격/CA·trust 승인과 별도
+storage/API 승인은 응답 대기이고 이번 실제 접촉/회전/rollout/Unknown 해제0이다. 신규55·최종189/189·전체5,539 수집만이다.
+**다음 필수 티켓은 승인 범위의 current 대상/권한·제품 Pod0→고정 plan DB5역할·세션 회수/부재→Secret CAS·새 trust·제품
+복귀의 공식 operator 통합과 실제 수용**, 이어 v0.248 same-schema rollout/readiness/멱등성이다. 별도 승인 후 PVC/archive
+witness·same-store API 재시작으로 잇는다. node-side ACK/전체 사용자 source·O3 실제 독립 정산·GPU·P2/P3는 남는다.
+이 로컬 함수/fixture 성공을 실제 사고 복구나 P1/P2 완료로 표시하지 않는다. 아래 기록은 당시 이력이다.
+
 2026-10-02 v0.250 [실제 image 반입과 배포 준비](../../design/release-pilot-current-image-v0250.md): v0.248의 실제
 TLS 내구 ACK/import/node ref-content·GPU0/hostPath0 CPU smoke와 임시5 UID 정리를 완료했다. 기존 rollout의 좁은
 v0.248 허용·비밀 없는 SHA receipt·보존/실패/경쟁/재개15건을 추가했다. 최종283/283·전체5,484 수집만이다.

@@ -1,5 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.251의 [pilot 자격 회전 준비와 부분 완료 복구](../../design/release-pilot-credential-recovery-v0251.md)를 우선한다.
+v0.250 도구 출력의 DB5역할/API 개인키/cursor 노출은 실제 회전과 검증 전까지 해소된 것으로 표시하지 않는다.
+API CA·trust 변경 범위와 기존 회전·storage/API 승인은 아직 응답 대기다. 이번 준비 CLI/DB 함수는 새 `/tmp` fixture로만
+시험했으며 실제 자격·Secret·CA/trust·제품·클러스터/DB는 변경하지 않았다. CA 유지의 일반 회전은 사고 복구가 아니다.
+기존35DB·원문/key/outbox·Unknown은 보존한다. 다음은 현재 권한/대상·제품 Pod0를 확인하는 공식 operator 흐름과
+고정 plan의 실제 회전·세션 부재·Secret CAS·새 trust·제품 복귀 수용이다. 아래 환경/건강 값은 과거 관측과 구분한다.
+
 [시작점](README.md). 과거 값은 식별 대조용이고 v0.224의 현재 확인은 아래에 따로 적는다. v0.201에서는 Rancher
 local direct API로 node/LWS/Volcano와 전용 pilot 범위를 확인하고 bootstrap13개 및8객체 server-side dry-run을
 수행했다. v0.203에서는 H200 없이 새 전용 scope의 actual CPU user LWS 두 rank를 실행하고 생성 객체10개를 UID

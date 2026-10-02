@@ -3,6 +3,30 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.251 [pilot 자격 회전 준비와 복구](../../design/release-pilot-credential-recovery-v0251.md)의
+`python -m scripts.prepare_release_pilot_credentials`는 private snapshot으로 prepare만 한다. apply CLI가 아니며
+현재 권한·제품 Pod0·실제 DB/Secret 상태를 대신하지 않는다. 사고 복구는 `--replacement-api-ca-file`의 다른 신뢰 키를
+요구한다. `--planned-rotation`은 일반 회전 전용이고 같은 CA의 옛 인증서 철회를 주장하지 않는다.
+CA 서명키·비밀번호/verifier·private request는 출력하지 않고0700/0600에 보존하며 공개 SHA만 기록한다.
+
+DB 함수 시험은 새 짧은 `/tmp` fixture를 생성하고 SCRAM HBA에서 옛/새 비밀번호, 열린 옛 세션 존속, native row lock
+경쟁5/0·third ALTER rollback·합성 commit 응답 유실/plan reopen·부분 세션 회수와 READ ONLY 부재 검사를 대조한다.
+종료 요청은 rollback되지 않으며 신호 접수는 부재나 GPU 반환이 아니다. ENOSPC/fsync 실패 뒤 첫 파일 readback은
+전체 출력의 crash 내구 성공을 의미하지 않는다. 실제 current 권한/Pod0/CAS/trust/제품 복귀 수용은 별도다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_prepare_release_pilot_credentials.py tests/test_update_release_pilot_secret.py \
+  tests/test_update_release_pilot_runtime.py tests/test_release_pilot_database_journey.py \
+  tests/test_release_pilot_kubernetes_bundle.py tests/test_rotate_release_pilot_oidc.py \
+  tests/test_prepare_release_pilot_archive.py tests/test_pilot_archive_config.py tests/test_pilot_deployment.py
+```
+
+최종9파일189/189·64.86초·경고2, 신규55·전체5,539 수집만을 구분한다. 초기 typing의 module 중복은
+`--explicit-package-bases --follow-imports=silent`의 변경2script 검사로 보정했다. 중복56/188통과는 합산하지 않는다.
+이번 actual cluster/DB·CA/trust·회전·rollout/Unknown 해제0이며 필요한 실제 승인과 공식 operator 통합 수용은 남는다.
+로컬 PostgreSQL 도구의 main으로 보존35DB를 시작하지 않는다. 아래 기록은 당시 이력이다.
+
 v0.250 [실제 image 반입과 배포 준비](../../design/release-pilot-current-image-v0250.md)는 current subject/대상·node
 UID/boot·helper/disk/IP 재검사와 기존 TLS-ACK→node ref/content→GPU0/hostPath0 smoke→known UID cleanup 절차를 따른다.
 삭제 접수 뒤 pending이면 같은 journal/head에서 exact UID 부재를 확인하며 create/delete를 맹목적으로 반복하지 않는다.

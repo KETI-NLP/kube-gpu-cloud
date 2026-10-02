@@ -1,4 +1,27 @@
-# v0.250 현재 상태 — 실제 image 반입과 제품 배포 준비
+# v0.251 현재 상태 — pilot 자격 회전의 로컬 준비와 복구 시험
+
+2026-10-02 KST, 기준 `3eb414d`, 제품 package/node image v0.248/schema062다.
+[자격 회전 준비와 복구](release-pilot-credential-recovery-v0251.md) 및
+[증거](../evidence/release-pilot-credential-recovery-v0251-2026-10-02.json)를 우선한다. offline private plan CLI와
+기존5역할의 native SCRAM 원자 교체·응답 유실 대조·세션 종료 요청/READ ONLY 부재 검사를 구현했다.
+기존 Secret CAS를 재사용해 전체 metadata와 비자격 입력을 보존한다. 새로운 회계기·DB 테이블·authority는0이다.
+
+같은 CA의 새 leaf만으로 노출된 옛 인증서를 철회할 수 없음을 local OpenSSL에서 검증했다. 기본 사고 복구 prepare는
+서로 다른 신뢰 키의 새 API CA를 요구한다. CA 유지 모드는 일반 계획 회전으로만 표시하며 복구 완료가 아니다.
+부분 DB/Secret 상태·경쟁·재개·ENOSPC/fsync·target/DSN/TLS drift·비밀 없는 CLI를 시험했다.
+신규55건, 최종9파일189/189(64.86초·exit0·실패/오류/건너뜀0·경고2), 전체5,539 수집만(1.40초)이다.
+중복56/188통과를 합산하지 않는다. 기존 SQL/lock63·동결45·원본11hash를 유지한다.
+
+실제 자격/API CA·trust 변경 승인과 별도 storage/API 승인은 계속 응답 대기다. 이번 actual cluster/DB 접촉·자격/
+Secret/trust/rollout 변경·Unknown 해제0이며 제품4개 v0.244는 v0.250 마지막 GET 이력이지 새 건강 확인이 아니다.
+현재 권한·runtime Pod0부터 실제 적용/복귀까지의 공식 operator 통합 수용은 아직 남는다.
+다음은 **승인 범위의 현재 대상 재검사→제품 정지→고정 plan DB 회전·세션 회수/부재→Secret CAS·새 trust·제품 복귀**,
+이어 v0.248 same-schema rollout/readiness/멱등성이다. 별도 승인 후 PVC/archive witness·API 재시작을 수용한다.
+node-side ACK·전체 사용자 source/currentness·O3 독립 authority/비영 정산·지원 GPU·P2/P3는 남는다. 첫 배포판은 미완료다.
+
+아래 v0.250과 과거의 다음 작업은 당시 이력이다.
+
+## v0.250 실제 image 반입과 제품 배포 준비
 
 2026-10-02 KST, 기준 `2dc58ef`, 제품 package/node image v0.248/schema062다.
 [실제 image 반입과 배포 준비](release-pilot-current-image-v0250.md) 및
