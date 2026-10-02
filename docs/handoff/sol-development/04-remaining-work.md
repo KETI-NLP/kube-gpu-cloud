@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.266 [실제 원문 보관과 동일 PVC 재시작](../../design/release-pilot-archive-restart-v0266.md):
+공개 JWKS 회전 승인 대기를 해소했고 새 operator/user 실제 인증·공식 intent/verify32개·archive16/readback16/
+operator 사본 witness16·새 API의 같은 PVC/store·raw/receipt/Gap/head·delivered0을 수용했다. worker3개·Unknown1/
+usage/ledger0은 유지한다. 두 host config의 제한된 projection은 imports1 미해결이며 fence/반환 권한이 아니다.
+관련104/104·전체5,860 수집만, private fixture3개와 actual 결과를 합산하지 않는다. node 원본 ACK는 미재조회다.
+**다음은 node-side relay/ACK 재시작·실제 사용자 LWS 전체 신원/철회/epoch/currentness**다. O3 imports/실제 집행
+범위·독립 증거/비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC는 남는다. 같은 pilot/issuer/주체/1시간 공식 갱신과
+일반 개발·시험·재시도는 반복 승인 없이 진행하되 새로운 대상/권한/host 영향/민감 목적지는 변경분을 대조한다.
+완료한 원문 보관/PVC 설치/rollout을 반복하지 않는다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
 2026-10-02 12:34:22~12:34:23 UTC [다음 실행 범위 감사](../../evidence/release-pilot-next-scope-audit-2026-10-02.json):
 고정 node/boot·toolkit helper 두 개는 Ready/Running이며 과거 restartCount1을0으로 요구한 임시 진단은 보정했다.
 설정 원문/node exec·제품/OIDC/DB 변경0·pytest 수집/실행0이다. archive 설치는 완료돼 반복하지 않는다.

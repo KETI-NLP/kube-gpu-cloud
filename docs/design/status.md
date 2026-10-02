@@ -1,4 +1,30 @@
-# v0.265 현재 상태 — runtime 설정의 제한된 로컬 검사
+# v0.266 현재 상태 — 실제 원문 보관과 동일 PVC 재시작
+
+2026-10-02 KST, 기준 `a1b8989`, 검증 증분 v0.266·제품 소스 v0.263·실제 image v0.259/schema062다.
+[실제 archive 재시작](release-pilot-archive-restart-v0266.md)과
+[증거](../evidence/release-pilot-archive-restart-v0266-2026-10-02.json)를 우선한다. 사용자 승인 뒤 공식 공개 JWKS
+CAS/known UID issuer 교체·새1시간 operator/user의 실제 CLI 인증을 수용했다. 기존 CLI/중앙 intent/verify32개로
+원문16건을 같은 store에 보관했고 source16개 readback·operator 사본 witness16개와 새 API Pod에서도 같은
+marker/object bytes/hash/inode/owner·Gap/head/raw/receipt·delivered0을 대조했다. 동일키2개 재개·current user Forbidden·
+옛 operator Unauthenticated를 확인했다. worker3개/spec/Secret·동일 PVC/PV·native READ ONLY의 Unknown1·usage/ledger0은
+유지했다. node 원본 ACK는 이번에 조회/변경하지 않았고 비영 사용자 정산·물리 반환 수용은 아니다.
+
+승인된 두 helper의 host config를 기존 Python 격리 모드·nofollow/nonblock FD로 두 번씩 읽어 고정 projection만
+보존했다. 두 입력은 같은1962bytes/SHA·v3·imports1이고 NRI table 생략/null이다. imports를 읽지 않아 활성 설정이나
+외부 집행기 부재를 단정하지 않는다. 새 observer/권한·runtime/host/GPU 설정 변경0·원문 저장0이다.
+실패한 dd4회/내부 Python 부재·안전 검토 거절1회는 성공으로 세지 않으며 메모리/비밀 제외 fixture3개를 검증해 재개했다.
+
+관련5파일104/104·53.01초·exit0·실패/오류/건너뜀0·경고2다. 전체5,860은1.57초 수집만이고 private fixture3개나
+actual 수용을 pytest에 더하지 않는다. 제품/시험 source 변경·신규 제품 시험0, 기존 SQL/lock63·원본11·동결45·보존35DB를
+유지했다. 이번 owned TLS tunnel2개는 exit0으로 종료했다. 제품 버전·image를 불필요하게 올리거나 포장하지 않았다.
+
+**다음은 node-side relay/ACK 재시작·실제 사용자 LWS 전체 source/session/rank/Pod 연결·철회/epoch/currentness**다.
+O3는 imports/실제 집행 profile 범위를 검토한 뒤 독립 allocation/fence/deadline/반환·같은 LWS 비영 정산을 수용한다.
+이어 지원 GPU 다중 노드·같은 설치 P2/P3·고정 RC 전체 회귀다. 기존 OIDC 승인 대기는 해소됐고 같은 pilot/issuer/주체/
+1시간 TTL의 공식 갱신·일반 개발/시험/재시도는 반복 승인 없이 진행한다. 대상·새 권한/host 영향·민감 데이터 목적지
+확대만 변경분을 대조한다. 원래 Gap/Unknown은 유지하며 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.265 runtime 설정의 제한된 로컬 검사
 
 2026-10-02 12:34:22~12:34:23 UTC 추가 [실행 범위 감사](../evidence/release-pilot-next-scope-audit-2026-10-02.json):
 기존 cluster/제품 namespace·두 node UID/boot·subject와 toolkit helper 두 개의 UID/controller/container를 전후

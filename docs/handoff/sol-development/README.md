@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.265:** [runtime 설정의 제한된 로컬 검사](../../design/release-pilot-runtime-inspection-v0265.md)를 우선한다.
+**최신 v0.266:** [실제 원문 보관과 동일 PVC 재시작](../../design/release-pilot-archive-restart-v0266.md)을 우선한다.
+공개 JWKS 승인 대기를 해소했고 실제 operator/user 인증·공식 CLI archive16/readback/witness·새 API의 같은 PVC/store/
+원문/receipt/Gap/head를 수용했다. worker3개·Unknown1/usage/ledger0은 보존한다. 관련104/104·전체5,860 수집만이며
+제품 소스 v0.263·image v0.259/schema062다. 두 host config의 제한된 읽기는 imports1 미해결·authority false다.
+다음은 node-side ACK 재시작/전체 사용자 LWS 현재성·O3 실제 독립 증거/비영 정산·지원 GPU·같은 설치 P2/P3/고정 RC다.
+같은 pilot/issuer/주체/1시간 공식 갱신·일반 개발/시험/재시도는 반복 승인 없이 진행하며 새 대상/권한/host 영향/
+민감 목적지 확대는 변경분을 대조한다. node 원본 ACK는 이번에 조회하지 않았고 첫 배포판은 미완료다.
+완료한 보관/설치/rollout을 반복하지 않는다. 아래는 당시 이력이다.
+
+**v0.265 이력:** [runtime 설정의 제한된 로컬 검사](../../design/release-pilot-runtime-inspection-v0265.md)를 참조한다.
 private FD/SHA·1MiB/TOML v3의 고정 field/value 검사기를 구현했다. 생략/defaults·imports를 확정하지 않고 비밀·
 임의 값·상세 parser 오류를 출력하지 않는다. 신규68·관련125/125·전체5,860 수집만, actual 접촉/변경0이다.
 제품 package 소스 v0.263·image v0.259/schema062를 유지한다. 다음은 승인된 current operator 인증·공식 raw16

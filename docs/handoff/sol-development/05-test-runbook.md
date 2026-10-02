@@ -3,6 +3,27 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.266 [실제 archive 재시작](../../design/release-pilot-archive-restart-v0266.md)의 제품/시험 source 변경·신규 제품
+시험은0이다. 최종5파일 수집/실행/통과104/104/104·53.01초·exit0·실패/오류/건너뜀0·경고2다. 전체5,860은
+1.57초 수집만이다. private collector fixture3개·actual JWKS/원문16/witness/재시작은 pytest104에 합산하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_release_archive_cli_tls.py tests/test_observation_archive_store.py \
+  tests/test_observation_archive_outbox.py tests/test_rotate_release_pilot_oidc.py \
+  tests/test_inspect_release_pilot_runtime.py
+```
+
+실제 검증은 현재 target/UID/권한→공식 public-only OIDC prepare/dry-run/CAS·known issuer UID 교체→CLI whoami→
+보존 멱등 key의 raw16 intent/verify→source exact readback/별도 operator 사본 witness→known API UID 재시작→같은
+PVC/PV/store/marker/object/회계와 source16/witness/Gap/head 대조 순서다. raw purge·node ACK 쓰기·Unknown 해제는 없다.
+로컬 DB 시험은 새 `/tmp` fixture만이며 actual DB 감사는 native TLS/password의 READ ONLY다. 실제 config 읽기는
+고정 두 helper의 기존 host Python `-I -S -B`·nofollow/nonblock/1MiB FD와 메모리 projection뿐이다. imports/native
+defaults는 미해결이며 파일 선언을 authority로 승격하지 않는다. 실패한 dd/내부 Python 부재·안전 검토 거절·
+Forbidden 코드 오판·sandbox process 목록 진단을 성공으로 합산하지 않는다. owned tunnel2개는 종료했다.
+다음은 node-side ACK/전체 user currentness·O3 실제 독립 증거/비영 정산·지원 GPU·같은 설치 P2/P3/고정 RC다.
+같은 승인 범위의 일반 개발/시험·재시도·pilot OIDC1시간 공식 갱신은 재승인 없이 수행한다. 아래는 당시 이력이다.
+
 v0.265 [runtime 설정의 제한된 로컬 검사](../../design/release-pilot-runtime-inspection-v0265.md)는 private file
 검사와 순수 TOML projection이다. 신규68·최종4파일 수집/실행/통과125/125/125·4.45초·exit0·실패/오류/건너뜀0·
 경고2다. 전체5,860은1.42초 수집만이며 선행67/124/125통과·이전 수집과 합산하지 않는다. 파일명 오기 exit4는 실행0이다.

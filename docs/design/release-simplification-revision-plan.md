@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-02 v0.266 [실제 원문 보관과 동일 PVC 재시작](release-pilot-archive-restart-v0266.md)은 R1/R4의 실제
+archive 수용이다. JWKS 승인 대기를 해소했고 공식 CLI raw16 보관/readback/witness와 같은 PVC의 새 API에서도
+내용/신원·Gap·Unknown/회계 불변을 대조했다. 관련104/104·전체5,860 수집만이다. 두 config의 메모리 projection은
+imports1 미해결이며 독립 fence/반환/비영 정산을 대신하지 않는다. 다음은 node-side ACK/전체 user currentness·
+O3 실제 집행/독립 증거·지원 GPU·같은 설치 P2/P3/고정 RC다. 같은 대상/영향의 일반 개발·시험·재시도와 동일
+pilot/issuer/주체/1시간 TTL의 공식 공개 JWKS 갱신은 반복 승인 없이 진행한다. 새 대상·권한/host 영향·삭제·
+민감 데이터 목적지 확대만 변경분을 대조하며 안전 경계를 낮추지 않는다. 완료한 보관/설치/rollout을 반복하거나
+선택 기능으로 첫 배포판 종료를 미루지 않는다. 아래는 당시 이력이다.
+
 2026-10-02 v0.265 [runtime 설정의 제한된 로컬 검사](release-pilot-runtime-inspection-v0265.md)는 R4/R5의 필수
 O3 조사에서 임시 원문 출력/정규식 의존을 줄인다. 기존 private FD·SHA·bounded TOML의 고정 field/value projection과
 실패/경쟁/재시작을 구현했다. 신규68·관련125/125·전체5,860 수집만이며 actual 접촉/변경0이다. 생략/defaults/imports를
