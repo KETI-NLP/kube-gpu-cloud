@@ -4,6 +4,13 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
+**최신 v0.252:** [공식 자격 복구 운영자](../../design/release-pilot-credential-operator-v0252.md)를 우선한다.
+현재 권한/대상·Pod0·고정 plan native DB 회전·세션 회수/부재·Secret CAS·새 CA 파일·제품 복귀를 명시 CLI로 연결했다.
+부분 완료 재개와 drift/경쟁/옛 Pod/RS를 합성 Kubernetes+새 `/tmp` DB로 검증했다. 관련240/240·전체5,590 수집만이며
+actual 회전/API CA·trust 및 별도 storage/API 승인은 대기다. 이번 실제 접촉·회전·rollout/Unknown 해제0이다.
+다음은 승인 뒤 current 대상/DB scope·공식 실제 적용·옛 자격 거절/새 TLS·역할/client trust·제품 복귀 수용이다.
+이어 v0.248 rollout/archive·전체 user source/O3/GPU/P2/P3가 남는다. 아래 기록은 당시 이력이다.
+
 **최신 v0.251:** [pilot 자격 회전 준비와 복구](../../design/release-pilot-credential-recovery-v0251.md)를 우선한다.
 offline private CLI·native DB5역할 원자 회전/응답 유실 대조·세션 회수와 별도 부재 검사를 로컬 구현·시험했다.
 사고 복구는 다른 신뢰 키의 새 API CA와 실제 클라이언트 trust 전환을 요구한다. 관련189/189·전체5,539 수집만이며

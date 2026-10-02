@@ -4,6 +4,12 @@
 이 문서는 사용자와 검토한 수정 방향을 실행 가능한 계획으로 정리한다. 문서 저장은 구현이나 실제 검증의 완료를
 의미하지 않으며, 새로운 호스트 변경·권한 확대·민감 데이터 반출을 포괄적으로 승인하는 문서도 아니다.
 
+2026-10-02 v0.252 [공식 자격 복구 운영자](release-pilot-credential-operator-v0252.md)는 R4의 수작업 native DB/
+Secret/runtime 함수를 명시 단계와 재개 CLI로 연결했다. 기존 plan·CAS·runtime 검사·private intent를 재사용하고
+새 회계 권위를 만들지 않는다. current 권한/FD·대상/spec·Pod0와 부분 완료/응답 유실·옛 Pod/RS 거절을 로컬 검증했다.
+관련240/240·전체5,590 수집만이며 actual 회전/API CA·trust와 별도 storage/API 승인은 대기다. 실제 적용과 TLS·역할/
+client trust·제품 복귀 수용은 남는다. 첫 배포판의 P1/P2/P3 종료 조건이나 조건부 R2/R3의 범위를 늘리지 않는다.
+
 2026-10-02 v0.251의 [pilot 자격 회전 준비와 부분 완료 복구](release-pilot-credential-recovery-v0251.md)는
 R4/R5의 다음 필수 사고 복구 준비다. 기존 private 파일·schema·Secret CAS를 재사용하며 새 회계기/상태 권위를 만들지
 않는다. DB5역할 원자 회전·응답 유실 대조·세션 부분 회수/별도 부재 조회와 CLI의 일반/사고 복구 모드를 로컬 검증했다.

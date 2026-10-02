@@ -3,6 +3,26 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
+v0.252 [공식 자격 복구 운영자](../../design/release-pilot-credential-operator-v0252.md)의 prepare는 private target/
+Deployment export와 기존 credential plan SHA를 고정한다. execute는 current 권한/대상·FD/spec와 native DB를 대조한다.
+quiesce/database/secret/resume는 `--apply`가 필요하다. 같은 plan/intent로 재개하며 원문·Unknown·회계를 바꾸지 않는다.
+trust는 private CA 파일 준비이고 verify Ready4는 실제 TLS·역할별 로그인/client trust·사고 복구 수용이 아니다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q --tb=short \
+  tests/test_release_pilot_credential_operator.py tests/test_prepare_release_pilot_credentials.py \
+  tests/test_update_release_pilot_secret.py tests/test_update_release_pilot_runtime.py \
+  tests/test_release_pilot_database_journey.py tests/test_release_pilot_kubernetes_bundle.py \
+  tests/test_rotate_release_pilot_oidc.py tests/test_prepare_release_pilot_archive.py \
+  tests/test_pilot_archive_config.py tests/test_pilot_deployment.py
+```
+
+최종10파일240/240·86.35초·경고2, 신규51·전체5,590 수집만이다. 초기31/6의 barrier 거절 순서와45/1의 fixture
+import 실패를 보정했고 중복37/235/236통과는 합산하지 않는다. native DB fixture와 합성 Kubernetes 응답 유실/재개,
+권한·UID/boot·spec·FD drift, 세션 부재·Pod 소비자·pagination·옛 Pod/RS를 대조한다. 실행 bridge의 DB connector는
+명시 local socket이므로 TLS DSN 검사 성공을 실제 DB TLS로 표시하지 않는다. 실제 승인/적용·TLS/역할/trust 수용은
+남으며 이번 actual cluster/DB 접촉·회전·rollout0이다. 아래 기록은 당시 이력이다.
+
 v0.251 [pilot 자격 회전 준비와 복구](../../design/release-pilot-credential-recovery-v0251.md)의
 `python -m scripts.prepare_release_pilot_credentials`는 private snapshot으로 prepare만 한다. apply CLI가 아니며
 현재 권한·제품 Pod0·실제 DB/Secret 상태를 대신하지 않는다. 사고 복구는 `--replacement-api-ca-file`의 다른 신뢰 키를

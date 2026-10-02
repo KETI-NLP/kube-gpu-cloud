@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 v0.252 [공식 자격 복구 운영자](../../design/release-pilot-credential-operator-v0252.md): 기존 plan/native
+DB·Secret CAS·runtime을 inspect/quiesce/database/secret/trust/resume/verify CLI로 연결했다. 현재 권한/FD/UID/boot·
+전체4개 spec·Pod0·내구 intent를 확인하며 image/release/archive/회계를 보존한다. 합성 Kubernetes+새 `/tmp` DB에서
+부분 정지/복귀·응답 유실·경쟁·fsync·drift·옛 자격 Pod/RS를 검증했다. 관련240/240·신규51·전체5,590 수집만이다.
+actual 자격/API CA·trust 및 별도 storage/API 승인은 대기이고 이번 실제 접촉/회전/rollout/Unknown 해제0이다.
+**다음 필수 티켓은 승인 뒤 current 대상/DB scope 재검사와 공식 운영자의 실제 적용·옛 자격 거절/새 TLS·역할별 권한·
+client trust·제품 복귀 수용**, 이어 v0.248 same-schema rollout/readiness/멱등성이다. 별도 승인 후 archive PVC/witness·
+same-store 재시작, node-side ACK/전체 사용자 관측·O3 비영 정산·지원 GPU·P2/P3로 잇는다. runtime Ready와 로컬 성공은
+사고 복구나 첫 배포판 완료가 아니다. 아래 기록은 당시 이력이다.
+
 2026-10-02 v0.251 [pilot 자격 회전 준비와 복구](../../design/release-pilot-credential-recovery-v0251.md):
 offline private CLI와 native5역할 원자 회전·commit 응답 유실 대조·정확한 세션 종료 요청/별도 부재 조회를 구현했다.
 Secret metadata·DB identity/flags·release/OIDC/archive/bootstrap/DB CA를 보존한다. 기본 사고 복구는 다른 신뢰 키의

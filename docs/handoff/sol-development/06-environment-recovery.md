@@ -1,5 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.252의 [공식 자격 복구 운영자](../../design/release-pilot-credential-operator-v0252.md)를 우선한다.
+고정 plan·현재 권한/대상·Pod0·native 회전/세션 부재·Secret CAS·trust 파일·제품 복귀를 단계 CLI로 연결했다.
+부분 DB/Secret/4개 Deployment는 같은 plan/intent와 current 상태로 재개하며 옛 자격 rollback·키 재생성·Unknown
+해제는 하지 않는다. 실제 회전/API CA·trust와 별도 storage/API 승인은 대기다. 이번 실제 cluster/DB 접촉0이고
+Ready4/client CA 파일을 실제 TLS·역할별 로그인·trust 전환 완료로 표시하지 않는다. 다음은 승인된 exact 대상에서
+공식 실제 적용·옛 자격 거절/새 TLS·역할/client trust·제품 복귀 수용이다. 아래 값은 과거 환경/건강 관측이다.
+
 v0.251의 [pilot 자격 회전 준비와 부분 완료 복구](../../design/release-pilot-credential-recovery-v0251.md)를 우선한다.
 v0.250 도구 출력의 DB5역할/API 개인키/cursor 노출은 실제 회전과 검증 전까지 해소된 것으로 표시하지 않는다.
 API CA·trust 변경 범위와 기존 회전·storage/API 승인은 아직 응답 대기다. 이번 준비 CLI/DB 함수는 새 `/tmp` fixture로만

@@ -1,4 +1,28 @@
-# v0.251 현재 상태 — pilot 자격 회전의 로컬 준비와 복구 시험
+# v0.252 현재 상태 — pilot 자격 복구 운영자의 단계 실행과 재개
+
+2026-10-02 KST, 기준 `17d77a8`, 제품 package/node image v0.248/schema062다.
+[공식 자격 복구 운영자](release-pilot-credential-operator-v0252.md)와
+[증거](../evidence/release-pilot-credential-operator-v0252-2026-10-02.json)를 우선한다. 기존 private plan·native5역할
+회전·Secret CAS·runtime 검사를 명시 단계 CLI에 연결했다. current subject/access·UID/boot·전체4개 spec·kubeconfig
+FD pin·Pod0 barrier·내구 intent·같은 directory writer lock을 유지하며 image/release/archive·기존 회계를 바꾸지 않는다.
+공식 kubectl JSON 입력, DB commit/Secret CAS 응답 유실·부분 정지/복귀·fsync·권한/대상/spec drift와 옛 Pod/RS 거절을
+검증했다. 새 trust 파일과 Ready4만으로 API TLS/역할 로그인/client trust·사고 복구 성공을 선언하지 않는다.
+
+신규51건, 최종10파일240/240(86.35초·exit0·실패/오류/건너뜀0·경고2), 전체5,590 수집만(1.42초)이다.
+초기31통과/6실패의 barrier 오류 순서와45통과/1실패의 시험 import를 보정했다. 중복37/235/236통과를 합산하지 않는다.
+Kubernetes는 합성 runner, PostgreSQL은 새 `/tmp` fixture다. TLS DSN 검사와 local socket connector를 실제 DB TLS로
+표시하지 않는다. SQL/lock63·동결45·원본11hash와 보존35DB·보호 원문을 유지한다.
+
+실제 자격/API CA·trust 변경 승인과 별도 storage/API 승인은 계속 응답 대기다. 이번 actual cluster/DB 접촉·자격/
+Secret/trust/rollout 변경·Unknown 해제0이며 마지막 실제 제품 v0.244 GET은 이력이지 현재 건강 확인이 아니다.
+다음은 **승인 뒤 current 대상/DB scope 재검사→공식 운영자의 실제 정지·회전·세션 회수/부재·Secret CAS·새 trust·복귀와
+옛 자격 거절/새 TLS·역할별 positive/negative 수용**, 이어 v0.248 same-schema rollout/readiness/멱등성이다.
+별도 승인 후 PVC/archive witness·same-store API 재시작, node-side ACK·전체 사용자 source/currentness·O3 독립
+authority/비영 정산·지원 GPU·같은 설치 P2 사용자 여정·P3를 완료해야 한다. 첫 배포판은 미완료다.
+
+아래 v0.251과 과거의 다음 작업은 당시 이력이다.
+
+## v0.251 pilot 자격 회전의 로컬 준비와 복구 시험
 
 2026-10-02 KST, 기준 `3eb414d`, 제품 package/node image v0.248/schema062다.
 [자격 회전 준비와 복구](release-pilot-credential-recovery-v0251.md) 및
