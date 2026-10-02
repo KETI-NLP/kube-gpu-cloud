@@ -4,6 +4,12 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-02 검토 기준 `8b40338`의 [개발과 복구 절차 수정계획](../../design/release-simplification-revision-plan.md)을 저장했다.
+기존 티켓·완료 기준은 유지한다. 생성/정리와 최초 기동/복구 조건 분리는 필요한 수용 결함에 적용하는 조건부 항목이며,
+Credit tenant 보호를 프로젝트 단위로 단순 축소하지 않는다. 공식 CLI는 기존 중앙 경로와 journal을 재사용한다.
+계획 저장은 구현·실제 시험 완료가 아니다. 다음 필수 티켓은 아래 P1-O1/O2이며 P1-O3의 증거 출처·복구 가능성은
+앞 단계 진행 중 검토하되 원문 수집을 allocation/fence/회계 권한으로 승격하지 않는다.
+
 2026-10-02 v0.245: 세 exact 범위를 승인받아 [actual source/빈 scope/current062 복원](../../design/release-pilot-approved-recovery-source-v0245.md)을
 진행했다. 새 빈 scope11 UID 정리/Absent68·current062 실제 backup의142테이블/4,158,902행·sequence6 exact 격리 복원은 완료다.
 fresh actual CPU2rank sum20·NRI Configure/Sync/원문16을 확인했고 socket은 current inode3089194 0:0/0755로 독립 원복했다.

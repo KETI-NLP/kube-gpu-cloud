@@ -1,5 +1,14 @@
 # v0.245 현재 상태 — 승인 actual source·빈 scope 정리·현재062 격리 복원
 
+2026-10-02 수정 방향을 [개발과 복구 절차 수정계획](release-simplification-revision-plan.md)으로 저장했다.
+검토 기준은 `8b40338`이며 제품 목표·P1→P2→P3 순서·기존 안전 경계를 유지한다. 계획 종료 보정의 실제 수용과
+중앙 연결, 작업별 정리 조건, 최초 기동/복구 판정, 기존 경로를 재사용하는 CLI·시험·지원 범위를 정리했다.
+Credit의 프로젝트 단위 단순 차단 완화는 보류한다. 조건부 항목을 모두 새 필수 작업으로 추가하지 않는다.
+이번 저장은 문서 변경만이며 제품 code/image/schema·실제 검증 결과·goal 상태는 변경하지 않았다.
+문서 검증의 요구268행·원본11hash·링크3,033개, 인계9문서/528링크, 동결45 SHA와 diff 검사를 통과했다.
+제품 시험 수집·실행 및 실제 DB/cluster 작업은0이다.
+다음 필수 티켓은 아래와 동일한 P1-O1/O2 보정 image의 fresh actual→archive/head/ACK/재전송/currentness다.
+
 2026-10-02 KST, 기준 commit `21c55fe`. 직전 세 exact 범위의 승인을 받아 실행을 재개했다.
 [설계/검증 범위](release-pilot-approved-recovery-source-v0245.md)와
 [실제 증거](../evidence/release-pilot-approved-recovery-source-v0245-2026-10-02.json)를 우선한다.
