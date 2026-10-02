@@ -1,4 +1,22 @@
-# v0.269 현재 상태 — 실제 source 사전 확인
+# v0.270 현재 상태 — 관리 capture 이력과 현재 API 범위
+
+2026-10-03 KST, 기준 `b63410a`. [관리 capture 범위 검증](observation-capture-check-v0270.md)과
+[검증 기록](../evidence/observation-capture-check-v0270-2026-10-03.json)을 우선한다. 기존 capture receipt와 읽기 전용
+scope/events·불변 snapshot을 재사용하며 원래 Secret/manifest/signing key를 다시 읽지 않는 경로를 구현했다.
+등록·원래 build·계획 종료/session/head·정리 이력을 relay와 연결하고 현재 Job/session/stage child와 source Pod 범위를
+검사한다. `batch/jobs` 권한 group도 대조한다. schema bytes/원래 이력·회계 경로는 유지한다.
+
+실제 공식 CLI exit0·원래 receipt/head 검증·현재3 writer identity 부재·source Pod 목록2회 빈 결과와 원래
+receipt/journal bytes/SHA 불변을 수용했다. 이것은 관리된 API 범위뿐이며 호스트 전체 writer 부재/실행 차단/
+fence/반환 권한은 false다. node 원본/socket·host exec·Secret/key 전달·source HTTP·DB 직접 접속·영속 객체/
+ACK·GPU/정산 변경0이다. 신규43·최종6파일304/304·186.55초·exit0·실패/오류/건너뜀0·경고2이며
+전체6,085는1.49초 수집만이다. package v0.263·제품 image v0.259/schema062·원래 capture image v0.245를 구분한다.
+
+**다음은 P1-O2 fresh node 원본 guard→실제 ACK/witness·동일 원본 재시작·UID 정리**다. 구체 host 쓰기/source
+Secret 전달 범위 응답은 미수신이다. 같은 승인 작업은 반복 승인하지 않는다. 사용자 LWS 전체 현재성·O3 독립
+증거/비영 정산·지원 GPU·동일 설치 P2/P3·고정 RC는 남는다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.269 실제 source 사전 확인
 
 2026-10-03 KST, 기준 `9ec8c59`. [source 사전 확인](observation-source-check-v0269.md)과
 [검증 기록](../evidence/observation-source-check-v0269-2026-10-03.json)을 우선한다. 고정 private plan과 기존

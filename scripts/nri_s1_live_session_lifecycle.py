@@ -44,6 +44,7 @@ from gpu_platform_evidence import canonical, digest  # noqa: E402
 from gpu_platform_evidence.observation import check  # noqa: E402
 
 from scripts.exact_artifact_files import read_private  # noqa: E402
+from scripts.private_lifecycle_history import open_history  # noqa: E402
 from scripts.probe_nri_s1_host_impact import verify_host_impact_receipt  # noqa: E402
 from scripts.render_nri_s1_live_session import (  # noqa: E402
     DURATION_SECONDS,
@@ -422,6 +423,63 @@ class LiveSessionLifecycleJournal:
 
     def close(self):
         self.c.close()
+
+    @classmethod
+    def verify_retained_receipt(cls, path, expected_sha256):
+        """Verify an existing public receipt against its read-only event chain.
+
+        No original manifests, Secret, source bundle or signing key are loaded.
+        This is a historical lifecycle projection, not current writer/fence proof.
+        The private read view never escapes this method and cannot mutate events.
+        """
+        path = Path(path)
+        receipt = _private_json(path)
+        check(
+            _is_digest(expected_sha256)
+            and set(receipt) == {"contract", "header", "snapshot"}
+            and receipt["contract"] == RECEIPT_CONTRACT
+            and digest(receipt) == expected_sha256,
+            "LiveSessionLifecycleRetainedReceiptInvalid",
+        )
+        header = receipt["header"]
+        check(
+            type(header) is dict
+            and header.get("contract") == CONTRACT
+            and header.get("secret_value_or_hash_recorded") is False
+            and type(header.get("objects")) is list
+            and len(header["objects"]) == len(KINDS)
+            and [row.get("kind") for row in header["objects"]] == list(KINDS)
+            and all(
+                type(row.get("index")) is int and row["index"] == i
+                for i, row in enumerate(header["objects"])
+            ),
+            "LiveSessionLifecycleRetainedReceiptInvalid",
+        )
+        view = cls.__new__(cls)
+        view.header, view.descriptors = header, header["objects"]
+        # snapshot() only needs the manifest count; this view exposes no actions.
+        view.plan = header["objects"]
+        view.read_only = True
+        view.c = open_history(
+            path.parent,
+            "live-session-lifecycle.sqlite",
+            header,
+            read_only=True,
+            prefix="LiveSessionLifecycle",
+            verify_schema=True,
+        )
+        try:
+            check(
+                canonical(view.snapshot()) == canonical(receipt["snapshot"]),
+                "LiveSessionLifecycleRetainedReceiptChanged",
+            )
+            check(
+                canonical(_private_json(path)) == canonical(receipt),
+                "LiveSessionLifecycleRetainedReceiptChanged",
+            )
+            return receipt
+        finally:
+            view.close()
 
     def _append(self, event, previous):
         raw = canonical(event).decode()

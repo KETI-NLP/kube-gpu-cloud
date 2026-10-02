@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.270 [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md): 원래 Secret/key 없이
+기존 readonly receipt/journal·relay 등록/계획 종료/head를 연결했다. 실제3 identity 부재·source Pod list2 빈 결과·
+원래 이력 bytes 불변을 수용했다. 관리된 API 범위이며 호스트 전체 writer/승인/fence는 false다. 신규43·관련304/304·
+전체6,085 수집만이다. **다음은 P1-O2 fresh node 원본→실제 ACK/재시작/UID 정리**이며 구체 host 쓰기/source
+Secret 전달 응답은 미수신이다. 같은 승인은 반복하지 않는다. LWS 전체 현재성·O3/GPU·동일 설치 P2/P3·고정 RC는 남는다.
+아래는 당시 이력이다.
+
 2026-10-03 v0.269 [source 사전 확인](../../design/observation-source-check-v0269.md): 공식 읽기 전용 CLI·실제
 metadata16/source38·현재 등록/서명 원문/head·receipt/archive16/store/Gap을 수용했다. node 원본 조회/ACK·Secret
 전달·클러스터 객체/DB 직접 접속/GPU/정산 변경0이며 closed-writer 범위는 미검증이다. 신규43·관련263/263·
@@ -1409,7 +1416,12 @@ allocation/release/fence/정산 capability는 추가하지 않았다. 새 host �
 
 ## 3. P1-O2 — group/source 연결과 내구 원문 수집
 
-**v0.269 현재 증분:** [공식 source 사전 확인](../../design/observation-source-check-v0269.md)을 구현하고 실제 현재
+**v0.270 현재 증분:** [관리 capture 범위](../../design/observation-capture-check-v0270.md)의 기존 receipt/journal과
+relay 등록·계획 종료/head·현재3 identity/source Pod 범위를 수용했다. 이는 관리된 API 범위뿐이며 호스트 전체
+writer 부재·쓰기 승인·fence 증거가 아니다. fresh 원본 guard와 source/managed 범위 재검사 뒤, 구체 범위 응답에 따라
+공식 lifecycle의 node ACK/witness/재시작/UID 정리와 사용자 LWS 전체 현재성으로 이어간다.
+
+**v0.269 이력:** [공식 source 사전 확인](../../design/observation-source-check-v0269.md)을 구현하고 실제 현재
 등록/head·receipt/archive16을 조회했다. node ACK/재시작·writer 범위·사용자 LWS 전체 현재성은 미수용이며 읽기
 snapshot은 적용 권한이 아니다. 구체 범위 응답 후 fresh writer/원본·공식 lifecycle 실제 수용으로 이어간다.
 

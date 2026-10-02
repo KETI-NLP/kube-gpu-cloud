@@ -3,7 +3,24 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
-v0.269 [source 사전 확인](../../design/observation-source-check-v0269.md): 신규43·최종7파일 수집/실행/통과
+v0.270 [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md): 신규43·최종6파일 수집/실행/통과
+304/304/304·186.55초·exit0·실패/오류/건너뜀0·경고2다. 전체6,085는1.49초 수집만이다. 선행43통과와 system Python
+import 오류는 합산하지 않는다. 실제 이력/현재3 identity·source Pod list2의 조회를 pytest 통과에 더하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_observation_node_relay_capture_check.py tests/test_nri_s1_live_session_lifecycle.py \
+  tests/test_observation_node_relay_lifecycle.py tests/test_prepare_observation_node_relay.py \
+  tests/test_observation_node_relay_source_check.py tests/test_nri_s1_secure_import_lifecycle.py
+```
+
+공식 검사는 `python -m scripts.check_observation_node_relay_capture`의 `--directory --plan-sha256
+--capture-receipt-file --capture-receipt-sha256 --capture-target-file --kubeconfig`다. receipt digest는 기존 수용 증거에
+고정한 값이며 새 입력에서 자기 digest만 계산해 권위로 쓰지 않는다. capture manifest/Secret/signing key는 다시
+읽지 않고 기존 readonly scope/events/snapshot을 검증한다. 현재 관리된 identity 부재는 host 전체 writer/fence/반환
+증거가 아니다. 다음은 구체 범위 응답 후 fresh node 원본 guard·source/managed 재검사→실제 ACK/재시작/UID 정리다.
+
+v0.269 이력: [source 사전 확인](../../design/observation-source-check-v0269.md): 신규43·최종7파일 수집/실행/통과
 263/263/263·174.17초·exit0·실패/오류/건너뜀0·경고2다. 전체6,042는1.41초 수집만이다. 실제 source 조회는
 metadata16/source38·receipt/archive16·현재 등록/head/store/Gap이며 pytest 통과에 합산하지 않는다.
 

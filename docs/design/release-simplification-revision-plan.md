@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-03 v0.270 [관리 capture 범위 검증](observation-capture-check-v0270.md)은 R4의 original Secret/key 재조회와
+임시 이력 검증을 줄인다. 기존 readonly scope/events/snapshot과 같은 schema bytes를 재사용하고 폐기된 trial의
+건강을 system 조회 조건으로 요구하지 않는다. 실제 receipt/head·현재3 identity/source Pod list2의 부재·원래
+이력 bytes 불변을 수용했지만 호스트 전체 writer 부재/후속 쓰기 승인/fence/반환은 false다.
+신규43·관련304/304·전체6,085 수집만이며 다음은 구체 범위 응답 뒤 fresh node 원본·ACK/재시작/UID 정리다.
+같은 승인은 반복하지 않으며 LWS 전체 현재성·O3/GPU·같은 설치 P2/P3·고정 RC 완료 조건을 유지한다. 아래는 이력이다.
+
 2026-10-03 v0.269 [source 사전 확인](observation-source-check-v0269.md)은 R4의 임시 source 진단 의존을 공식
 읽기 전용 CLI로 줄였다. 기존 등록·TLS·source GET만 재사용하며 새 write permit·lease·회계기는 없다.
 실제 metadata16/source38·receipt/archive16·같은 head/store/Gap을 수용했다. node 원본 조회/ACK·Secret 전달·

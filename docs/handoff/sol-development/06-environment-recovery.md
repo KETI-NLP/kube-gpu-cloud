@@ -1,5 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.270의 [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md)을 우선한다. 2026-10-02
+16:29:21~16:29:35 UTC에 현재 source system namespace·node UID/boot·권한을 확인하고 원래 Job/session/stage child의
+부재와 source Pod list2 빈 결과를 수용했다. 원래 v0.245 capture receipt/journal의 bytes·head는 같으며 original Secret/
+manifest/key 없이 기존 readonly 이력을 검증했다. node 원본/socket·source HTTP·host exec·DB 직접 접속·영속 객체/
+ACK·GPU/정산 변경0이다. 현재 제품 건강/image를 이번에 다시 조회하지 않았으며 최신 확인은 v0.269다.
+관리 API 범위가 clear여도 host 전체 writer 부재/후속 쓰기 승인/fence/반환으로 승격하지 않는다. 다음은 구체 범위
+응답 뒤 fresh node 원본 guard와 공식 relay ACK/재시작/UID 정리이며 같은 승인은 반복하지 않는다. 아래는 이력이다.
+
 v0.269의 [source 사전 확인](../../design/observation-source-check-v0269.md)을 우선한다. 2026-10-02
 16:11:30~16:11:34 UTC에 기존 cluster/namespace·workstation1 UID/boot·API Service/Deployment/Pod UID·image
 v0.259와 pinned CA의 공식 source GET38·receipt/archive16·현재 등록/head16/store·원래 Gap을 확인했다.

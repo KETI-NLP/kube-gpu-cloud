@@ -36,6 +36,7 @@ RESOURCES = {
     "Secret": ("/api/v1", "secrets"),
     "Pod": ("/api/v1", "pods"),
     "NetworkPolicy": ("/apis/networking.k8s.io/v1", "networkpolicies"),
+    "Job": ("/apis/batch/v1", "jobs"),
 }
 
 
@@ -423,8 +424,8 @@ class RelayKubernetes(Kubernetes):
                 and not row["metadata"].get("deletionTimestamp"),
                 "TargetChanged",
             )
-        group = "networking.k8s.io" if item["kind"] == "NetworkPolicy" else ""
-        resource = RESOURCES[item["kind"]][1]
+        root, resource = RESOURCES[item["kind"]]
+        group = root.split("/")[2] if root.startswith("/apis/") else ""
         review: dict[str, Any] = {
             "apiVersion": "authorization.k8s.io/v1",
             "kind": "SelfSubjectAccessReview",

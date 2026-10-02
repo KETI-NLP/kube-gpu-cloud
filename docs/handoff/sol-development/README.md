@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.269:** [source 사전 확인](../../design/observation-source-check-v0269.md)을 우선한다. 공식 읽기 전용 CLI와
+**최신 v0.270:** [관리 capture 범위 검증](../../design/observation-capture-check-v0270.md)을 우선한다. 원래 Secret/key
+없이 기존 receipt·readonly journal/snapshot을 검증하고 relay 등록/계획 종료/head와 연결했다. 실제3 identity 부재·
+source Pod list2 빈 결과와 원래 이력 bytes 불변을 확인했다. 호스트 전체 writer 부재/승인/fence는 false다.
+신규43·최종6파일304/304·전체6,085 수집만이다. node 원본/socket·source HTTP·Secret 전달·DB 직접 접속·영속 객체/
+ACK·GPU/정산 변경0이며 다음은 구체 범위 응답 뒤 fresh node 원본·ACK/재시작/UID 정리다. 같은 승인은 반복하지 않는다.
+LWS 전체 현재성·O3/GPU·동일 설치 P2/P3·고정 RC는 남는다. package v0.263·제품 image v0.259/schema062이며 첫 배포판은 미완료다.
+
+**v0.269 이력:** [source 사전 확인](../../design/observation-source-check-v0269.md)을 참조한다. 공식 읽기 전용 CLI와
 기존 source/TLS로 실제 metadata16/source38·receipt/archive16·현재 등록/head/store/Gap을 수용했다.
 node 원본/ACK·새 Secret 전달·클러스터 객체·DB 직접 접속·GPU/정산 변경0이며 writer 범위는 미검증이다.
 신규43·최종7파일263/263·전체6,042 수집만이다. 다음은 구체 범위 응답 후 fresh writer/원본·실제 node ACK/
