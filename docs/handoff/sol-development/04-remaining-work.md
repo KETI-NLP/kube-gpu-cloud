@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.268 [노드 relay 내구 lifecycle](../../design/observation-relay-lifecycle-v0268.md):
+공식 CLI의 현재 권한/UID·내구 intent/CAS·순차 report/SHA·역순 UID 정리를 구현했다. 기존 SQLite 방식과 schema
+bytes/형식을 공유하며 known UID 정리는 옛 boot/노드 건강에 막히지 않는다. canonical plan 재로드도 보정했다.
+신규77·관련314/314·전체5,999 수집만, actual 접촉/변경·host ACK/자격 전달0이다. 같은 실제 입력은 로컬 init/status만
+수용했다. **다음은 P1-O2 실제 CLI node ACK/같은 원본 재시작/정리**이며 새 host 쓰기/source 전달 범위 응답은
+미수신이다. 사용자 LWS 전체 현재성·O3/GPU·같은 설치 P2/P3·고정 RC는 남는다. 아래는 당시 이력이다.
+
 2026-10-03 v0.267 [노드 원본 relay](../../design/observation-node-relay-v0267.md):
 같은 registration/서명 원문/head·현재 중앙 receipt/archive로 ACK/witness를 재개하는 실행 guard와 private 계획을
 구현했다. 부분 commit·응답 유실/경쟁도 이력을 삭제하지 않으며 receipt 누락은 POST 전에 중단한다.
@@ -1394,6 +1401,10 @@ O1 문서가 끝났다는 이유로 P1 전체를 완료하지 않는다. 조사�
 allocation/release/fence/정산 capability는 추가하지 않았다. 새 host 설치는 없고 S1은 계속 NotReadyForApproval이다.
 
 ## 3. P1-O2 — group/source 연결과 내구 원문 수집
+
+**v0.268 현재 증분:** [공식 lifecycle CLI](../../design/observation-relay-lifecycle-v0268.md)의 내구 intent/UID·현재
+권한·CAS·report/SHA와 정리를 로컬 구현/시험했다. 새 host/source 전달 범위 응답 후 actual node ACK/재시작/정리와
+사용자 LWS 전체 현재성을 수용해야 한다. 다음 v0.267의 lifecycle 미구현 표시는 그 당시 이력이다.
 
 **v0.267 현재 증분:** [node 원본 ACK 재개](../../design/observation-node-relay-v0267.md)의 guard/계획과
 로컬 실패·경쟁·재시작을 구현했다. 실제 대상의 read-only 확인과 private 준비만이며 node ACK 쓰기/자격 전달·

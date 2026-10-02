@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-03 v0.268 [노드 relay 내구 lifecycle](observation-relay-lifecycle-v0268.md)은 R1/R4의 공식 재개/정리 공백을
+구현했다. 현재 node/boot/Ready는 생성 조건이고 known UID 정리는 노드/API 건강에 불필요하게 막히지 않는다.
+기존 SQLite schema bytes/이력/CAS를 공유하며 새 회계기/권위는 없다. plan 삽입 순서의 재로드 결함도 보정했다.
+신규77·관련314/314·전체5,999 수집만이며 actual 접촉/변경·host ACK/자격 전달0이다. 다음은 새 영향 범위 응답 뒤
+실제 CLI node ACK/재시작/UID 정리·전체 사용자 현재성·O3/GPU·같은 설치 P2/P3/고정 RC다. 같은 승인 작업을 반복
+승인하지 않는다. 첫 배포판은 미완료이며 아래는 이력이다.
+
 2026-10-03 v0.267 [노드 원본 ACK 재개](observation-node-relay-v0267.md)는 R1/R4의 다음 필수 O2 증분이다.
 정상 ACK가 SQLite bytes를 바꾸는데도 초기 SHA를 반복 요구하는 불필요한 재시작 장벽을 제거했다. 대신 같은
 등록/서명 원문/head·연속 ACK/witness와 현재 중앙 receipt/archive를 검증해 부분 commit을 재개한다. 이력을

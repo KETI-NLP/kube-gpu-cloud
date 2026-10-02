@@ -1,0 +1,143 @@
+{
+  "accounting_eligible": false,
+  "actual": {
+    "GPU_executions": 0,
+    "allocation_fence_release_verified": false,
+    "cluster_contacts": 0,
+    "database_contacts": 0,
+    "dry_run_create_delete": 0,
+    "node_ACK_restart_accepted": false,
+    "node_outbox_writes": 0,
+    "nonzero_settlement_accepted": false,
+    "source_token_deliveries": 0,
+    "whole_user_LWS_currentness_accepted": false
+  },
+  "actual_image": "v0.259",
+  "at_utc": "2026-10-02T15:53:12.000848+00:00",
+  "baseline_commit": "afea833",
+  "checks": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 3193,
+      "fences": "balanced"
+    },
+    "handoff": {
+      "documents": 9,
+      "local_links": 612,
+      "fences": "balanced"
+    },
+    "git_diff_check": "passed",
+    "format": "passed-6-files",
+    "initial_mypy_duplicate_module_names_corrected": true,
+    "mypy": "passed-4-files-explicit-package-bases",
+    "ruff": "passed-6-files"
+  },
+  "contract": "gpu-platform-node-observation-relay-lifecycle-local-evidence/v1",
+  "date_kst": "2026-10-03",
+  "evidence_level": "local-mock-fixture-and-official-CLI-not-native-cluster-acceptance",
+  "execution_enabled": false,
+  "first_release_complete": false,
+  "implementation": {
+    "CAS_immutable_private_intent_UID_history": true,
+    "canonical_nested_target_order_fixed": true,
+    "cleanup_does_not_require_old_boot_or_node_API_health": true,
+    "current_authority_and_target_checked": true,
+    "known_UID_delete_retries_are_current_authority_bound": true,
+    "new_accounting_or_allocation_authority": false,
+    "restart_outbox_SHA_matches_first_Pod_and_itself": true,
+    "second_Pod_requires_first_report_acceptance": true,
+    "shared_schema_sha256": "428bc40a23b8d7cb5c60148a9dc202e0135c7c52eaa0ae0a774b469777fb0026",
+    "shared_secure_import_schema_bytes_unchanged": true,
+    "unknown_CREATE_never_reposted_or_name_adopted": true
+  },
+  "increment": "v0.268",
+  "local_original_pilot_input": {
+    "cluster_contacted": false,
+    "create_intents": 0,
+    "credentials_transmitted": false,
+    "event_head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "official_init_status_equal": true,
+    "plan_sha256_preserved": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+    "source_auth_revalidated": false
+  },
+  "native_node_write_and_source_delivery_scope_reply_received": false,
+  "next": [
+    "P1-O2-fresh-native-CLI-node-ACK-witness-restart-and-UID-cleanup",
+    "P1-O2-whole-user-LWS-identity-revocation-epoch-currentness",
+    "P1-O3-independent-allocation-fence-deadline-release-and-nonzero-settlement",
+    "supported-GPU-multinode-same-install-P2-P3-and-fixed-RC-full-regression"
+  ],
+  "package_source": "v0.263",
+  "physical_release_verified": false,
+  "preservation": {
+    "actual_secrets_excluded_from_public_changes": true,
+    "frozen_hashes": 45,
+    "gap_key_raw_unknown_preserved_by_no_actual_writes": true,
+    "original_hashes": 11,
+    "retained35_db_started_or_migrated": false,
+    "sql_lock_hashes": 63
+  },
+  "same_approved_scope_needs_repeated_approval": false,
+  "schema": 62,
+  "source_sha256": {
+    "scripts/nri_s1_secure_import_lifecycle.py": "980d8fa266b9251e34d704612b808c355677e071fbd996e8ddbbadfbc5444c52",
+    "scripts/prepare_observation_node_relay.py": "4ea2f3049296caa01b95e081b9fb3470d9d64f2e3a054efcfe514a001db3a9ee",
+    "scripts/private_lifecycle_history.py": "2c99c5b898cf7f7c7fe5cf836374bfc14bf574607fb9c0c217bb8345fb77513e",
+    "scripts/run_observation_node_relay.py": "606a78ee6bc6727e837ba1a8a6136442257aa135d26821205460dab2bb73aeed",
+    "tests/test_observation_node_relay_lifecycle.py": "6ccb4a080bb28553521941525857ebe1300ff74a50f5dd561aca228626704ccb",
+    "tests/test_prepare_observation_node_relay.py": "7bcfe71cb220aa09494a6ca63c23e5de042aa4cd02f324ee1d29fb9f8fdb51d7"
+  },
+  "tests": {
+    "full": {
+      "collect_only": true,
+      "collected": 5999,
+      "executed": 0,
+      "passed": 0,
+      "seconds": 1.45
+    },
+    "new": {
+      "new_lifecycle_file": 76,
+      "roundtrip_regression": 1,
+      "total": 77
+    },
+    "prior_not_added": [
+      {
+        "passed": 41,
+        "seconds": 20.56
+      },
+      {
+        "cause": "dict-order embedded command changed on canonical plan reload",
+        "failed": 44,
+        "passed": 8,
+        "seconds": 6.31
+      },
+      {
+        "passed": 52,
+        "seconds": 13.99
+      },
+      {
+        "passed": 74,
+        "seconds": 34.8
+      },
+      {
+        "passed": 312,
+        "seconds": 221.65
+      }
+    ],
+    "related": {
+      "collected": 314,
+      "errors": 0,
+      "executed": 314,
+      "exit_code": 0,
+      "failures": 0,
+      "files": 8,
+      "junit_seconds": 217.919,
+      "junit_sha256": "78a28d18d2f54e4c7daa5862ce45eacfe9d4de9f5cb0f9609243f5d903e18583",
+      "passed": 314,
+      "seconds": 217.94,
+      "skipped": 0,
+      "warnings": 2
+    }
+  }
+}

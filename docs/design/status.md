@@ -1,4 +1,22 @@
-# v0.267 현재 상태 — 노드 원본 ACK 재개 구현
+# v0.268 현재 상태 — 노드 relay 내구 lifecycle 구현
+
+2026-10-03 KST, 기준 `afea833`. [내구 생성과 UID 정리](observation-relay-lifecycle-v0268.md)와
+[검증 기록](../evidence/observation-relay-lifecycle-v0268-2026-10-03.json)을 우선한다. 고정 private plan의 공식
+CLI·현재 주체/target/권한 재검사·내구 intent/UID·CAS·순차 Pod report·재시작 SHA·역순 UID 조건부 정리를 구현했다.
+기존 secure-import의 private SQLite 저장 방식을 공유하며 schema bytes/형식·불변 이력을 유지한다. 생성에는
+현재 node/boot·Ready가 필요하지만 known UID 정리는 옛 boot/노드 건강·API 가동을 요구하지 않는다.
+UID 없는 CREATE 응답 유실은 Unknown이고 이름으로 adoption/같은 POST 재전송을 하지 않는다. API 부재는 반환 권한이 아니다.
+
+계획의 dict 삽입 순서에 따른 canonical 재로드 결함을 보정했다. 기존 private plan은 같은 SHA로 로컬 CLI init/
+status·head0/intent0을 확인했다. 신규77(새76/roundtrip1)·최종8파일314/314·217.94초·exit0·실패/오류/건너뜀0·
+경고2다. 전체5,999는1.45초 수집만이고 이전/실패를 합산하지 않는다. actual 접촉·cluster 변경·host ACK/자격
+전송·DB 접속은0이며 제품 package v0.263·actual image v0.259/schema062·보존35DB/Unknown을 유지한다.
+
+**다음은 P1-O2의 공식 CLI 실제 node ACK/witness·같은 원본 재시작·UID 정리 수용**이다. 새 host 쓰기/source
+bearer 전달의 범위 응답은 미수신이다. 같은 승인 범위는 재승인하지 않는다. 이후 사용자 LWS 전체 현재성·
+O3 독립 증거/비영 정산·지원 GPU·같은 설치 P2/P3·고정 RC 전체 회귀가 남는다. 첫 배포판은 미완료이며 아래는 이력이다.
+
+## v0.267 노드 원본 ACK 재개 구현
 
 2026-10-03 KST, 기준 `c749ff7`. [노드 원본 relay](observation-node-relay-v0267.md)와
 [검증 기록](../evidence/observation-node-relay-v0267-2026-10-03.json)을 우선한다. 중앙에 이미 보관된 원문을 기존

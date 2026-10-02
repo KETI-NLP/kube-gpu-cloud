@@ -119,6 +119,19 @@ def test_bounded_plan_no_new_observer_signing_key_socket_rbac_gpu_or_outbox_crea
     assert "DirectoryOrCreate" not in canonical(value).decode()
 
 
+def test_plan_roundtrip_and_target_nested_insertion_order_do_not_change_embedded_commands(local):
+    _, reg, pins = local
+    pins["api_selector"]["app.kubernetes.io/name"] = "gpu-platform"
+    ca, attempt = b"fixture-ca", str(uuid4())
+    checksum = hashlib.sha256(ca).hexdigest()
+    value = relay.render(pins, reg, "fixture-token", ca, checksum, attempt)
+    reloaded = json.loads(canonical(value))
+    assert relay.validate(reloaded, value["plan_sha256"]) == value
+    reverse = dict(reversed(list(pins.items())))
+    reverse["api_selector"] = dict(reversed(list(pins["api_selector"].items())))
+    assert relay.render(reverse, reg, "fixture-token", ca, checksum, attempt) == value
+
+
 @pytest.mark.parametrize(
     "fault",
     [

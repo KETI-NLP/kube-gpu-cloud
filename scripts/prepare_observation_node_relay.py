@@ -234,6 +234,9 @@ def relay_existing(
 def render(target, registered, token, ca, ca_sha256, attempt_id):
     target = copy.deepcopy(target)
     validate_target(target, registered)
+    # Embedded Python must not depend on dict insertion order across a
+    # canonical JSON save/reload. Preserve one stable nested representation.
+    target = _unique_json(canonical(target), "NodeRelayTargetInvalid")
     check(type(attempt_id) is str and str(UUID(attempt_id)) == attempt_id)
     check(
         type(token) is str

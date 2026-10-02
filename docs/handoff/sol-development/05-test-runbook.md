@@ -3,7 +3,24 @@
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 
-v0.267 [노드 원본 relay](../../design/observation-node-relay-v0267.md)의 시험은 새 `/tmp` DB와 fixture source다.
+v0.268 [노드 relay 내구 lifecycle](../../design/observation-relay-lifecycle-v0268.md): 신규77(새76/roundtrip1),
+최종8파일 수집/실행/통과314/314/314·217.94초·exit0·실패/오류/건너뜀0·경고2다. 전체5,999는1.45초 수집만이다.
+초기 직렬화 결함의44실패/8통과와 이전41/52/74/312통과는 합산하지 않는다. 로컬 mock·새 `/tmp` PostgreSQL이며 actual0이다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_observation_node_relay_lifecycle.py tests/test_prepare_observation_node_relay.py \
+  tests/test_nri_s1_secure_import_lifecycle.py tests/test_nri_s1_no_hostpath_smoke_lifecycle.py \
+  tests/test_nri_s1_live_session_lifecycle.py tests/test_rotate_release_pilot_oidc.py \
+  tests/test_observation_archive_outbox.py tests/test_observation_outbox.py
+```
+
+공식 operator는 `python -m scripts.run_observation_node_relay`다. init/status는 로컬이며 외부 단계는 고정 plan SHA,
+event head와 명시 scope flag·현재 주체/target/권한을 요구한다. 생성과 정리 건강 조건을 분리하고 uncertain CREATE를
+이름/GET404로 재전송·채택하지 않는다. actual scope 응답 전 bearer 전달/dry-run/host ACK 쓰기를 수행하지 않는다.
+다음은 fresh 대상/API trust·writer 종료·source 인증→CLI dry-run/create/observe→같은 원본 재시작→UID 정리다.
+
+v0.267 이력: [노드 원본 relay](../../design/observation-node-relay-v0267.md)의 시험은 새 `/tmp` DB와 fixture source다.
 신규62/62·최종8파일 수집/실행/통과258/258/258·174.71초·exit0·실패/오류/건너뜀0·경고2다.
 전체5,922는1.41초 수집만이다. 신규62개는 부분 ACK/witness commit 뒤 재개·동시 준비/relay 경합·같은 원문/head
 재시작·중앙 현재성 충돌·

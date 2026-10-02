@@ -9,7 +9,6 @@ import argparse
 import copy
 import json
 import os
-import sqlite3
 import stat
 import sys
 from pathlib import Path
@@ -27,6 +26,7 @@ from gpu_platform_evidence import canonical, digest  # noqa: E402
 from gpu_platform_evidence.observation import check  # noqa: E402
 
 from scripts.exact_artifact_files import read_private  # noqa: E402
+from scripts.private_lifecycle_history import append_event, open_history  # noqa: E402
 from scripts.render_nri_s1_secure_import import (  # noqa: E402, I001
     CONTRACT as PLAN_CONTRACT,
 )
@@ -213,65 +213,14 @@ class SecureImportLifecycleJournal:
             "objects": self.descriptors,
         }
         self.directory = _private_directory(directory)
-        path = self.directory / "secure-import-lifecycle.sqlite"
-        if not read_only:
-            try:
-                descriptor = os.open(
-                    path,
-                    os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
-                    0o600,
-                )
-            except FileExistsError:
-                pass
-            else:
-                os.close(descriptor)
-                parent = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
-                try:
-                    os.fsync(parent)
-                finally:
-                    os.close(parent)
-        info = os.lstat(path)
-        check(
-            stat.S_ISREG(info.st_mode)
-            and info.st_uid == os.geteuid()
-            and info.st_nlink == 1
-            and stat.S_IMODE(info.st_mode) == 0o600,
-            "SecureImportLifecyclePrivateJournalRequired",
+        self.c = open_history(
+            self.directory,
+            "secure-import-lifecycle.sqlite",
+            self.header,
+            read_only=read_only,
+            prefix="SecureImportLifecycle",
         )
-        database = path.as_uri() + "?mode=ro" if read_only else path
-        self.c = sqlite3.connect(database, timeout=5, isolation_level=None, uri=read_only)
         try:
-            if read_only:
-                self.c.execute("PRAGMA query_only=ON")
-                self._validate()
-                return
-            self.c.execute("PRAGMA journal_mode=DELETE")
-            self.c.execute("PRAGMA synchronous=EXTRA")
-            self.c.execute("PRAGMA max_page_count=16384")
-            self.c.executescript("""
-                CREATE TABLE IF NOT EXISTS scope(id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL);
-                CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, body TEXT NOT NULL,
-                    previous_hash TEXT NOT NULL, event_hash TEXT NOT NULL);
-                CREATE TRIGGER IF NOT EXISTS scope_update BEFORE UPDATE ON scope
-                    BEGIN SELECT RAISE(ABORT,'immutable scope'); END;
-                CREATE TRIGGER IF NOT EXISTS scope_delete BEFORE DELETE ON scope
-                    BEGIN SELECT RAISE(ABORT,'retained scope'); END;
-                CREATE TRIGGER IF NOT EXISTS event_update BEFORE UPDATE ON events
-                    BEGIN SELECT RAISE(ABORT,'immutable event'); END;
-                CREATE TRIGGER IF NOT EXISTS event_delete BEFORE DELETE ON events
-                    BEGIN SELECT RAISE(ABORT,'retained event'); END;
-            """)
-            self.c.execute("BEGIN IMMEDIATE")
-            try:
-                old = self.c.execute("SELECT body FROM scope").fetchall()
-                expected = canonical(self.header).decode()
-                check(not old or old == [(expected,)], "SecureImportLifecycleScopeChanged")
-                if not old:
-                    self.c.execute("INSERT INTO scope VALUES(1,?)", (expected,))
-                self.c.commit()
-            except BaseException:
-                self.c.rollback()
-                raise
             self._validate()
         except BaseException:
             self.c.close()
@@ -281,15 +230,7 @@ class SecureImportLifecycleJournal:
         self.c.close()
 
     def _append(self, event, previous):
-        raw = canonical(event).decode()
-        check(len(raw) <= 16384, "SecureImportLifecycleEventTooLarge")
-        head = digest({"previous_hash": previous, "body": event})
-        count = self.c.execute("SELECT count(*) FROM events").fetchone()[0]
-        self.c.execute(
-            "INSERT INTO events(seq,body,previous_hash,event_hash) VALUES(?,?,?,?)",
-            (count + 1, raw, previous, head),
-        )
-        return head
+        return append_event(self.c, event, previous, prefix="SecureImportLifecycle")
 
     def _validate(self):
         check(
