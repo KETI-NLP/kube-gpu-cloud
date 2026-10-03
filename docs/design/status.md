@@ -1,4 +1,20 @@
-# v0.272 현재 상태 — 전체 로컬 회귀 결과와 소스 대조
+# v0.273 현재 상태 — 실제 relay admission 거절과 실행 위치
+
+2026-10-03 KST, 기준 `35659a0`. [실제 PSA 거절과 실행 위치](observation-relay-admission-v0273.md) 및
+[검증 기록](../evidence/observation-relay-admission-v0273-2026-10-03.json)을 우선한다. 제품 namespace의 node ACK/
+source Secret 전달 범위는 명시 승인됐다. 현재 대상/boot/Ready/image·공식 source receipt/archive16·head/store/
+Gap·관리 capture 종료/현재 writer 부재는 통과했다. 공식 server dry-run은 제품 `enforce=baseline`이 outbox
+hostPath를 금지해 거절됐다. 노드 꺼짐/RBAC 부족으로 해석하지 않는다. 영속 생성/ACK·원본 조회·token 영속
+전달·DB/GPU/회계 변경0·기존 plan/head0/intent0이다. 신규 admission 거절/재시작5·최종4파일230/230·151.84초·
+exit0·실패/오류/건너뜀0·경고2다. 전체6,091은1.42초 수집만이며 최신 전체/최종 RC 통과가 아니다.
+
+**다음은 기존 격리 system namespace로 relay Secret1·Pod2·egress1만 옮기는 범위 확정**이다. API ingress1은
+제품 namespace에 유지하고 namespace/RBAC/DB/worker 정책은 변경하지 않는다. relay/API 신원 계약·시험 뒤
+actual ACK/witness·동일 원본 재시작·known UID 정리를 수용한다. 기존 승인 범위는 반복 승인하지 않는다.
+제품 source v0.263·실제 image v0.259/schema062·Unknown을 보존했다. LWS 전체 현재성·O3 독립 증거/비영 정산·
+지원 GPU·동일 설치 P2/P3·clean RC는 남고 첫 배포판은 미완료다. 아래 승인 대기/다음 작업은 당시 이력이다.
+
+## v0.272 전체 로컬 회귀 결과와 소스 대조
 
 2026-10-03 KST, 기준 `a393604`. [전체 회귀 기록](../evidence/local-full-regression-v0272-2026-10-03.json)을 우선한다.
 초기 `f7cd4a4`의294파일·6,085건을8개 비중복 묶음에서 끝까지 실행했다. 6,084통과·1실패·오류/건너뜀0이며

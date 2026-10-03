@@ -180,6 +180,51 @@ def test_two_pods_accepted_restart_private_history_and_reverse_known_uid_cleanup
         j.close()
 
 
+@pytest.mark.parametrize("rejected_index", range(5))
+def test_server_admission_rejection_leaves_no_intent_and_preserves_plan_on_restart(
+    prepared, rejected_index
+):
+    """RBAC permission does not imply admission; do not create a partial relay."""
+    j, api = journal(prepared), API()
+    original = api.create
+    plan_bytes = (prepared[0] / PLAN).read_bytes()
+    attempts = 0
+
+    def reject(item, *, dry_run=False):
+        nonlocal attempts
+        assert dry_run
+        if attempts == rejected_index:
+            raise ValueError("FixtureAdmissionForbidden")
+        attempts += 1
+        return original(item, dry_run=True)
+
+    api.create = reject
+    try:
+        initial_head = head(j)
+        with pytest.raises(ValueError, match="FixtureAdmissionForbidden"):
+            call(lifecycle.dry_run, api, j)
+        assert head(j) == initial_head
+        assert not j.snapshot()["dry_run_verified"]
+        assert not any(s["intent"] or s["response"] for s in j.snapshot()["objects"])
+        assert not api.objects
+        assert not any(c[0] in {"create", "delete", "logs"} for c in api.calls)
+        assert (prepared[0] / PLAN).read_bytes() == plan_bytes
+        j.close()
+        j = journal(prepared)
+        with pytest.raises(ValueError, match="HeadChanged"):
+            call(lifecycle.create_next, api, j)
+        assert not any(s["intent"] for s in j.snapshot()["objects"])
+        # A later authorized retry must run every server admission check again.
+        api.create = original
+        call(lifecycle.dry_run, api, j)
+        assert j.snapshot()["dry_run_verified"]
+        assert not any(s["intent"] for s in j.snapshot()["objects"])
+        assert not api.objects
+        assert (prepared[0] / PLAN).read_bytes() == plan_bytes
+    finally:
+        j.close()
+
+
 def test_dry_run_uid_and_empty_ingress_native_defaults_not_false_barriers(prepared):
     j, api = journal(prepared), API()
     original = api.create

@@ -1,0 +1,315 @@
+{
+  "actual": {
+    "admission": {
+      "approved_pod_server_dry_run_exit": 1,
+      "at_utc": "2026-10-03T02:15:02.319514+00:00",
+      "base_commit": "35659a0",
+      "cluster_mutations": 0,
+      "denied_policy": "baseline:latest",
+      "hostPath_forbidden": true,
+      "namespace_policy": [
+        {
+          "deleting": false,
+          "name": "gpu-platform-pilot-release-v0235",
+          "pod_security_labels": {
+            "pod-security.kubernetes.io/audit": "restricted",
+            "pod-security.kubernetes.io/enforce": "baseline",
+            "pod-security.kubernetes.io/warn": "restricted"
+          },
+          "uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9"
+        },
+        {
+          "deleting": false,
+          "name": "gpu-platform-pilot-system-v0201",
+          "pod_security_labels": {
+            "pod-security.kubernetes.io/audit": "restricted",
+            "pod-security.kubernetes.io/audit-version": "v1.35",
+            "pod-security.kubernetes.io/enforce": "privileged",
+            "pod-security.kubernetes.io/enforce-version": "v1.35",
+            "pod-security.kubernetes.io/warn": "restricted",
+            "pod-security.kubernetes.io/warn-version": "v1.35"
+          },
+          "uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818"
+        }
+      ],
+      "node_outbox_reads_or_writes": 0,
+      "seccomp_requirement_reported": false,
+      "source_token_persistent_delivery": false
+    },
+    "managed_capture": {
+      "base_commit": "35659a0",
+      "completed_at_utc": "2026-10-03T02:16:47.671364+00:00",
+      "official_cli_exit_code": 0,
+      "report": {
+        "accounting_eligible": false,
+        "capture_event_head": "e99b63509ad586e19295ac506eedb72f06c61f30ad4a86d02b426f01dfda7d93",
+        "capture_image_id": "sha256:36a4ef9ad36ce532ac43366845bb4320696612fb37714ebd9582f946f0bd7bb1",
+        "capture_receipt_sha256": "7310a6055e14b7007ecfa6564e0312573b5b73afede146e4d4c2cd7761f8a7f4",
+        "contract": "gpu-platform-node-observation-managed-capture-check/v1",
+        "exclusive_host_writer_verified": false,
+        "execution_enabled": false,
+        "gap_removed": false,
+        "known_writer_identities_absent": 3,
+        "managed_capture_api_scope_clear": true,
+        "original_node_outbox_read_or_written": false,
+        "physical_release_verified": false,
+        "plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+        "relay_image_id": "sha256:a0f36585264bdceabf6be37ae3d7d140831980a301882de601d54511e2bc8340",
+        "retained_bounded_capture_verified": true,
+        "session_id": "82757bc8-19ff-4b40-adfe-989be38c3e30",
+        "socket_restore_verified": false,
+        "source_id": "36538c09-0b09-4b98-8331-0a7a1e5b9255",
+        "source_pod_lists_empty": 2,
+        "source_private_key_read": false,
+        "write_authorization_granted": false
+      },
+      "started_at_utc": "2026-10-03T02:16:32.720570+00:00"
+    },
+    "official_relay_dry_run_exit_code": 1,
+    "original_capture_files_unchanged": {
+      "journal_sha256": "e011128513c2de982e8deb9d6fa7763d7761c6d21e95cfdcbd12f28a347b5612",
+      "receipt_sha256": "a038f1844d662b38373b672ee9fed1cc942ca0d0d43a7ff585d40bc74fcce63d"
+    },
+    "owned_TLS_tunnels_created_and_reaped": 1,
+    "private_diagnostic_context_manager_error_before_network_not_a_product_failure": true,
+    "relay_lifecycle_final": {
+      "accounting_eligible": false,
+      "attempt_id": "d7d7d266-b069-48d1-beb9-ff1b8cbd3490",
+      "cleanup_api_absence_verified": false,
+      "contract": "gpu-platform-node-observation-relay-lifecycle/v1",
+      "dry_run_verified": false,
+      "event_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "execution_enabled": false,
+      "objects": [
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "Secret",
+          "name": "observation-relay-d7d7d266b06948d1-input",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "NetworkPolicy",
+          "name": "observation-relay-d7d7d266b06948d1-egress",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "NetworkPolicy",
+          "name": "observation-relay-d7d7d266b06948d1-api",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "Pod",
+          "name": "observation-relay-d7d7d266b06948d1-1",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "Pod",
+          "name": "observation-relay-d7d7d266b06948d1-2",
+          "response": null,
+          "terminal": null
+        }
+      ],
+      "physical_release_verified": false,
+      "plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+      "relay_restart_accepted": false,
+      "target_sha256": "a96d97dff96a72a10ade3b1c38795a4e0992ea8a0d591e38802d32b07943bae1"
+    },
+    "source_preflight": {
+      "before_after_equal": true,
+      "cluster_objects_created_changed_deleted": 0,
+      "completed_at_utc": "2026-10-03T02:12:40.212264+00:00",
+      "contract": "gpu-platform-node-relay-source-actual-preflight/v1",
+      "current_subject": "user-25cp2",
+      "database_connection_from_probe": false,
+      "executed_code_commit": "35659a0",
+      "gpu_or_settlement_verified": false,
+      "host_exec_or_outbox_writes": 0,
+      "metadata_gets": 16,
+      "official_source_cli_exit_code": 0,
+      "retained_collector_historical_label": "9ec8c59",
+      "source": {
+        "accounting_eligible": false,
+        "closed_writer_scope_verified": false,
+        "contract": "gpu-platform-node-observation-source-check/v1",
+        "epoch": "e923a19c-26ad-44c6-9245-bb0c828bb665",
+        "execution_enabled": false,
+        "gap_is_not_continuity": true,
+        "head_hash": "7ab5e6e9f0d4df3aeb79a59f4958d4824f09c4d4e1a60fb31bb23b1e1d8a0aaf",
+        "head_sequence": 16,
+        "node_original_outbox_read_or_written": false,
+        "physical_release_verified": false,
+        "plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+        "readback_sha256": "4cc903200a978e71ab7bb6cf3cde4c25260413974bdbe7aa0f40a1d6174efc1b",
+        "registration_digest": "9bd0d72831712014f48ddadc73753a072ba02a568c9c570f91049d6962b2b47c",
+        "registration_revision": 1,
+        "session_id": "82757bc8-19ff-4b40-adfe-989be38c3e30",
+        "session_state": "Gap",
+        "source_get_requests": 38,
+        "source_id": "36538c09-0b09-4b98-8331-0a7a1e5b9255",
+        "source_private_key_read": false,
+        "source_snapshot_is_not_write_authorization": true,
+        "source_snapshot_verified": true,
+        "store_id": "0e49896a-92e8-48c3-a915-44f2dc30bc48",
+        "submitted": 0,
+        "verified_archives": 16,
+        "verified_receipts": 16
+      },
+      "source_secret_delivery": false,
+      "started_at_utc": "2026-10-03T02:12:35.362877+00:00",
+      "target": {
+        "api_container_port": 8443,
+        "api_deployment_uid": "29730f46-a282-4b4b-8768-54eceefce490",
+        "api_image_id": "sha256:a0f36585264bdceabf6be37ae3d7d140831980a301882de601d54511e2bc8340",
+        "api_pod_name": "gpu-platform-api-6b8b65b5fd-4pvk4",
+        "api_pod_uid": "2bab6365-ce8f-4c69-a569-629da7843d0f",
+        "api_service_uid": "596324b5-c107-4a5b-86a7-7affeee23253",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+        "node_ready": true,
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "service_target_port": "https"
+      }
+    },
+    "final_target_read_only": {
+      "at_utc": "2026-10-03T02:21:46.745889+00:00",
+      "base_commit": "35659a0",
+      "original_node_outbox_mount_or_query": false,
+      "persistent_target_object_mutations": 0,
+      "planned_temporary_names_absent": 5,
+      "same_pilot_metadata_verified": true,
+      "target": {
+        "api_container_port": 8443,
+        "api_deployment_uid": "29730f46-a282-4b4b-8768-54eceefce490",
+        "api_image_id": "sha256:a0f36585264bdceabf6be37ae3d7d140831980a301882de601d54511e2bc8340",
+        "api_pod_name": "gpu-platform-api-6b8b65b5fd-4pvk4",
+        "api_pod_uid": "2bab6365-ce8f-4c69-a569-629da7843d0f",
+        "api_service_uid": "596324b5-c107-4a5b-86a7-7affeee23253",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+        "node_ready": true,
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "service_target_port": "https"
+      }
+    },
+    "owned_tunnel_exit_code": -15
+  },
+  "actual_product_image": "v0.259",
+  "audited_at_utc": "2026-10-03T02:22:21+00:00",
+  "authorization": {
+    "original_product_namespace_node_ACK_and_token_delivery_approved": true,
+    "proposed_existing_system_namespace_token_destination_not_assumed_approved": true,
+    "same_scope_reapproval_required": false
+  },
+  "baseline_commit": "35659a073be5876d6c5cce54f763086ea79896b6",
+  "checks": {
+    "diff_check": "passed",
+    "documentation": {
+      "design_files": 322,
+      "design_local_links": 3049,
+      "handoff_files": 9,
+      "handoff_local_links": 636,
+      "missing_local_links": 0,
+      "fences_balanced": true
+    },
+    "format": "passed-1-test-file",
+    "ruff": "passed-1-test-file"
+  },
+  "contract": "gpu-platform-node-relay-admission-evidence/v1",
+  "date_kst": "2026-10-03",
+  "evidence_level": "actual-source-and-managed-capture-readback-and-denied-server-dry-run-not-node-ACK-or-GPU",
+  "first_release_complete": false,
+  "increment": "v0.273",
+  "next_ticket": "P1-O2 explicit relay/API namespace identity contract followed by original node ACK/restart/known UID cleanup",
+  "package_source": "v0.263",
+  "preservation": {
+    "GPU_or_accounting_changes": 0,
+    "Gap_raw_key_and_Unknown_preserved": true,
+    "direct_managed_database_connections": 0,
+    "frozen_hashes": 45,
+    "known_source_token_and_private_key_markers_excluded_from_changed_files": true,
+    "namespace_PSA_or_RBAC_changes": 0,
+    "node_original_outbox_read_or_written": false,
+    "original_document_hashes": 11,
+    "persistent_target_objects_created_changed_deleted": 0,
+    "plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+    "product_source_changes": 0,
+    "retained35_DB_started_or_migrated": false,
+    "source_bearer_delivery_in_approved_server_dry_run_only": true,
+    "source_bearer_persistent_secret_delivery": false,
+    "source_signing_key_or_original_capture_secret_read": false,
+    "sql_and_lock_hashes": 63
+  },
+  "proposed_scope_delta": {
+    "API_ingress_NetworkPolicy_stays_in_product_namespace": 1,
+    "destination": "gpu-platform-pilot-system-v0201",
+    "namespace_labels_or_RBAC_changes": 0,
+    "relay_Secret": 1,
+    "relay_egress_NetworkPolicy": 1,
+    "sequential_nonprivileged_GPU0_Pods": 2
+  },
+  "remaining": [
+    "whole-user-LWS-currentness",
+    "independent-allocation-fence-return-and-nonzero-central-settlement",
+    "supported-GPU-real-multinode",
+    "same-install-P2-P3",
+    "source-fixed-clean-RC-full-regression"
+  ],
+  "schema": 62,
+  "source_sha256": {
+    "tests/test_observation_node_relay_lifecycle.py": "0f2ce93235ac9866366e1e3b602f87536f172cce2c9daa442cd08172d1451fc1"
+  },
+  "tests": {
+    "full": {
+      "collect_only": true,
+      "collected": 6091,
+      "executed": 0,
+      "log_sha256": "aa756d4b770c51e39bf078fa0bcc426da4f6f71f45ff81f1c251c7e8aad946cd",
+      "passed": 0,
+      "seconds": 1.42
+    },
+    "historical_v0272_6086_case_set_not_claimed_as_current_full_run": true,
+    "new_failure_restart_cases": 5,
+    "related": {
+      "collected": 230,
+      "errors": 0,
+      "executed": 230,
+      "exit_code": 0,
+      "failures": 0,
+      "files": 4,
+      "junit_sha256": "639c9c0ebbfc4febc2e8193854775bd00b38deac9d8debd1293cc0e233570c85",
+      "passed": 230,
+      "reported_pytest_seconds": 151.84,
+      "seconds": 151.827,
+      "skipped": 0,
+      "warnings": 2
+    }
+  }
+}

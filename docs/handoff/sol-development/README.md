@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.272:** [전체 로컬 회귀 결과](../../evidence/local-full-regression-v0272-2026-10-03.json)를 우선한다.
+**최신 v0.273:** [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md)과
+[검증 기록](../../evidence/observation-relay-admission-v0273-2026-10-03.json)을 우선한다. 제품 namespace의
+ACK/source Secret 전달 승인은 수신했다. 현재 대상·source16·관리 capture 검사는 통과했지만 제품 `baseline`이
+outbox hostPath를 거절해 영속 객체/ACK 쓰기0·기존 plan/head0/intent0이다. 제품 정책을 낮추지 않는다.
+신규 admission 실패/재시작5·관련230/230·151.84초·전체6,091 수집만이다. 다음은 source 자격 목적지를 기존
+격리 system namespace로 제한 변경하는 범위 확정→relay/API 신원 계약·회귀→실제 ACK/동일 원본 재시작/UID
+정리다. 기존 승인 범위는 재승인하지 않는다. package v0.263·image v0.259/schema062·첫 배포판 미완료를 유지한다.
+아래는 당시 이력이다.
+
+**v0.272 이력:** [전체 로컬 회귀 결과](../../evidence/local-full-regression-v0272-2026-10-03.json)를 우선한다.
 초기294파일6,085건의8개 실행은6,084통과/월 fixture1실패로 terminal이다. unchanged6,040건과 수정 후 관련46건의
 비중복 수용 집합은 현재6,086건과 일치한다. 같은 source bytes/helper AST·JUnit ID를 대조했으며 단일 최신 전체
 실행이나 고정 RC 통과로 표시하지 않는다. 새 제품/시험 변경·pytest 실행0이다. 알려진 새 `/tmp` DB/runner0·

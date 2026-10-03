@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.273 [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md): 제품 namespace의
+ACK/source Secret 전달 승인은 수신했다. 실제 current 대상·source receipt/archive16·관리 capture는 통과했지만
+server dry-run은 제품 `baseline`의 outbox hostPath 금지로 거절됐다. 영속 생성/ACK0·원래 plan/head0/intent0이며
+제품 PSA/DB/worker/Unknown은 보존한다. 신규 실패/재시작5·관련230/230·151.84초·전체6,091 수집만이다.
+**다음은 기존 격리 system namespace로 relay Secret1·Pod2·egress1의 목적지를 제한 변경하는 범위 확정→두
+namespace 신원 계약/회귀→실제 ACK/동일 원본 재시작/UID 정리**다. API ingress1은 제품 namespace에 남기며
+namespace/RBAC 정책은 변경하지 않는다. 기존 승인은 재요청하지 않는다. LWS 전체 현재성·O3/GPU·P2/P3·RC는
+남는다. 아래는 당시 이력이다.
+
 2026-10-03 v0.272 [전체 로컬 회귀](../../evidence/local-full-regression-v0272-2026-10-03.json): 초기8개 실행은
 6,084통과/보정한 월 fixture1실패로 끝났고 unchanged6,040+수정 후 관련46의 비중복 수용 집합은 현재6,086건과
 같다. source bytes/helper AST·JUnit ID의 중복/누락0을 확인했으며 단일 최신 전체/고정 RC로 승격하지 않는다.

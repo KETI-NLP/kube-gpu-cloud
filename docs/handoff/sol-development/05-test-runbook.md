@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.273 [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md): 신규 실패/재시작5·최종
+4파일 수집/실행/통과230/230/230·151.84초·exit0·실패/오류/건너뜀0·경고2다. 전체6,091은1.42초 수집만이며
+v0.272의 소스 수용 집합을 최신 전체 통과로 대신하지 않는다. 실제 source/capture 검사의 exit0과 Pod server
+dry-run의 exit1을 pytest 통과에 더하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_observation_node_relay_lifecycle.py tests/test_prepare_observation_node_relay.py \
+  tests/test_observation_node_relay_source_check.py tests/test_observation_node_relay_capture_check.py
+```
+
+현재 주체/UID/boot/Ready/source/archive/관리 capture 재검사는 통과했다. 제품 namespace의 baseline은 기존
+outbox hostPath도 금지해 공식 dry-run에서 중단하며 intent0이다. RBAC 허용을 admission 성공으로 취급하지 않는다.
+namespace 전체 정책 완화·control-plane exemption·다른 UID adoption·partial dry-run 수용·node outbox 사본으로
+원본 ACK 수용을 우회하지 않는다. 다음은 relay 자격 목적지 범위 확정 후 두 namespace 신원 계약과 actual
+ACK/동일 원본 재시작/역순 known UID 정리다. 관련 계획은 옛 plan/journal을 덮어쓰지 않는다.
+
 [시작점](README.md) · [환경/보존](06-environment-recovery.md).
 아래 로컬 명령은 저장소 root에서 실행한다. 실제 cluster/GPU 시험은 별도 범위 검토와 현재 상태 확인 후 실행한다.
 

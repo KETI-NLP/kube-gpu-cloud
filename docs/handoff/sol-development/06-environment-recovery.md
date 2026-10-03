@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.273 [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md)은 승인된 기존 pilot의
+현재 subject·namespace/node UID/boot/Ready·API image와 source/capture를 재확인했다. 제품 namespace의 baseline
+hostPath 거절로 영속 생성/host 원본 조회·ACK/source token 영속 전달/DB 직접 접속/GPU/회계 변경0이다.
+제품 정책·worker·Unknown은 유지했고 private plan/journal과 원래 capture receipt/journal은 보존했다.
+공개 자료와 원래 Secret/signing key를 구분하며 원래 key는 다시 읽지 않았다. Secret의 승인된 server dry-run을
+영속 자격 전달0과 혼동하지 않는다. owned TLS passthrough1개는 종료했다.
+
+실제 trace·공개 결과·JUnit/수집 log는 private `/tmp/gp273.fcl1aT`에 보존한다. 새로운 test DB는 `/tmp` fixture만
+사용했으며 보존35DB는 시작/migrate하지 않았다. 관련230/230·전체6,091 수집만이다. 다음은 source Secret1·
+Pod2·egress1만 기존 system namespace로 옮기는 범위 확정과 명시 relay/API UID 계약→실제 ACK/재시작/UID 정리다.
+제품 namespace/RBAC/DB/worker 정책을 변경하지 않는다. 승인된 동일 범위는 재승인하지 않는다. 아래는 이력이다.
+
 v0.272 [전체 로컬 회귀 기록](../../evidence/local-full-regression-v0272-2026-10-03.json)은8개 native 실행의 종료를
 확인했다. 알려진8개 새 `/tmp` PostgreSQL과 runner는 남지 않았고 원본 log/JUnit/목록·초기 tracked hash는
 `/tmp/gp-full-v0271.99hUjH`에 보존했다. 초기6,084통과/월 fixture1실패와 수정 후46통과를 구분한다. unchanged

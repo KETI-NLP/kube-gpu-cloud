@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-03 v0.273 [실제 relay admission 거절](observation-relay-admission-v0273.md)은 R1/R4의 승인된 actual
+실행을 시도한 결과다. 제품 namespace의 baseline이 outbox hostPath를 거절했으며 RBAC/노드/인증 장애가 아니다.
+승인 대기는 해소됐고 실제 영속 객체/ACK 변경0이다. 필요한 hostPath 하나를 위해 제품 namespace 전체 PSA를
+낮추지 않는다. 기존 격리 system namespace에 relay Secret1·Pod2·egress1만 배치하고 API ingress1은 제품에
+유지하는 최소 변경분을 분리한다. 목적지 범위 확정 뒤 두 namespace 신원 계약/회귀와 actual ACK·동일 원본
+재시작·UID 정리가 다음 필수 작업이다. 새 observer/RBAC/회계기/선택 기능은 추가하지 않는다.
+신규 admission 거절/재시작5·관련230/230·전체6,091 수집만이며 O2/O3/GPU/P2/P3/RC 완료를 대신하지 않는다.
+기존 승인 범위는 반복 승인하지 않는다. 아래는 당시 이력이다.
+
 2026-10-03 v0.272 [전체 로컬 회귀 결과](../evidence/local-full-regression-v0272-2026-10-03.json)는 R5의 누적
 변경 검증을 끝냈다. 초기8개 묶음6,085건은6,084통과/월 fixture1실패이며, unchanged6,040건과 수정 후 관련46건의
 비중복 수용 집합은 현재6,086건과 일치한다. 제품/다른 시험 bytes·공용 helper AST와 JUnit ID를 대조했고, 난수
