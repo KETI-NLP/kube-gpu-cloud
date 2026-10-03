@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.273:** [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md)과
+**최신 v0.274:** [relay/API namespace 신원 분리](../../design/observation-relay-namespaces-v0274.md)와
+[검증 기록](../../evidence/observation-relay-namespaces-v0274-2026-10-03.json)을 우선한다. API/TLS origin은 유지하고
+relay UID를 분리하는 v2 계약·정책·현재 권한·공식 CLI를 구현했다. 기존 v1 계획/같은 SHA/head0·guard bytes·
+journal schema·중앙 회계는 보존한다. 신규58·관련367/367·173.62초·전체6,149 수집만이다. private v2 후보는 로컬
+prepare/init/status만 확인했으며 actual 현재성/ACK 수용이 아니다. 실제 cluster/host/자격 목적지/DB/GPU 변경0이다.
+다음은 기존 relay 자격 목적지 질문의 범위 확정 뒤 fresh 두 namespace/PSA/source/capture→실제 ACK/원본 재시작/
+UID 정리다. 같은 승인은 반복하지 않는다. package v0.263·마지막 actual image v0.259/schema062·첫 배포판 미완료다.
+아래는 당시 이력이다.
+
+**v0.273 이력:** [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md)과
 [검증 기록](../../evidence/observation-relay-admission-v0273-2026-10-03.json)을 우선한다. 제품 namespace의
 ACK/source Secret 전달 승인은 수신했다. 현재 대상·source16·관리 capture 검사는 통과했지만 제품 `baseline`이
 outbox hostPath를 거절해 영속 객체/ACK 쓰기0·기존 plan/head0/intent0이다. 제품 정책을 낮추지 않는다.

@@ -668,14 +668,24 @@ def native_client(target, fault=None):
                 value["kind"] = "Status"
         elif args[-1].startswith("/api/v1/namespaces/"):
             name = args[-1].rsplit("/", 1)[-1]
-            value = {
-                "metadata": {
-                    "uid": target["cluster_uid" if name == "kube-system" else "namespace_uid"]
-                }
-            }
-            if fault == ("cluster" if name == "kube-system" else "namespace"):
+            field = (
+                "cluster_uid"
+                if name == "kube-system"
+                else "relay_namespace_uid"
+                if name == target.get("relay_namespace")
+                else "namespace_uid"
+            )
+            value = {"metadata": {"uid": target[field]}}
+            role = (
+                "cluster"
+                if name == "kube-system"
+                else "relay-namespace"
+                if name == target.get("relay_namespace")
+                else "namespace"
+            )
+            if fault == role:
                 value["metadata"]["uid"] = str(uuid4())
-            elif fault == "namespace-deleting" and name != "kube-system":
+            elif fault == role + "-deleting":
                 value["metadata"]["deletionTimestamp"] = "2026-10-03T00:00:00Z"
         else:
             assert args[-1] == "/api/v1/nodes/" + target["node"]

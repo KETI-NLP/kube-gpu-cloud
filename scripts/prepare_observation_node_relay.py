@@ -30,6 +30,7 @@ from scripts.run_release_pilot_scope_operator import (  # noqa: E402
 )
 
 CONTRACT = "gpu-platform-node-observation-relay-plan/v1"
+SPLIT_CONTRACT = "gpu-platform-node-observation-relay-plan/v2"
 PLAN = "relay.private.json"
 IMAGE = "gpu-platform-pilot-runtime:local-v0259"
 IMAGE_ID = "sha256:a0f36585264bdceabf6be37ae3d7d140831980a301882de601d54511e2bc8340"
@@ -50,6 +51,7 @@ TARGET_KEYS = {
     "session_id",
     "head_hash",
 }
+RELAY_KEYS = {"relay_namespace", "relay_namespace_uid"}
 
 
 def check(condition):
@@ -59,11 +61,21 @@ def check(condition):
 
 def validate_target(target, registered):
     registration(registered)
-    check(type(target) is dict and set(target) == TARGET_KEYS)
+    check(type(target) is dict and set(target) in (TARGET_KEYS, TARGET_KEYS | RELAY_KEYS))
     for field in ("cluster_uid", "namespace_uid", "node_uid", "boot_id", "session_id"):
         check(type(target[field]) is str and str(UUID(target[field])) == target[field])
     for field in ("namespace", "node"):
         check(type(target[field]) is str and NAME.fullmatch(target[field]))
+    if "relay_namespace" in target:
+        check(
+            type(target["relay_namespace"]) is str
+            and NAME.fullmatch(target["relay_namespace"])
+            and target["relay_namespace"] != target["namespace"]
+            and type(target["relay_namespace_uid"]) is str
+            and str(UUID(target["relay_namespace_uid"])) == target["relay_namespace_uid"]
+            and target["relay_namespace_uid"]
+            not in (target["namespace_uid"], target["cluster_uid"])
+        )
     check(
         type(target["expected_subject"]) is str
         and 0 < len(target["expected_subject"]) <= 256
@@ -250,7 +262,8 @@ def render(target, registered, token, ca, ca_sha256, attempt_id):
         and SHA.fullmatch(ca_sha256)
     )
     check(hashlib.sha256(ca).hexdigest() == ca_sha256)
-    ns = target["namespace"]
+    ns = target["namespace"]  # API namespace and TLS origin remain unchanged.
+    relay_ns = target.get("relay_namespace", ns)
     prefix = "observation-relay-" + UUID(attempt_id).hex[:16]
     labels = {"gpu-platform.dev/observation-relay": UUID(attempt_id).hex}
     sid = registered["registration"]["source_id"]
@@ -262,11 +275,11 @@ def render(target, registered, token, ca, ca_sha256, attempt_id):
     }
     hashes = {name: hashlib.sha256(raw).hexdigest() for name, raw in inputs.items()}
 
-    def obj(kind, suffix, **fields):
+    def obj(kind, suffix, *, namespace=relay_ns, **fields):
         return {
             "apiVersion": "networking.k8s.io/v1" if kind == "NetworkPolicy" else "v1",
             "kind": kind,
-            "metadata": {"namespace": ns, "name": prefix + suffix, "labels": labels.copy()},
+            "metadata": {"namespace": namespace, "name": prefix + suffix, "labels": labels.copy()},
             **fields,
         }
 
@@ -313,6 +326,7 @@ def render(target, registered, token, ca, ca_sha256, attempt_id):
     ingress = obj(
         "NetworkPolicy",
         "-api",
+        namespace=ns,
         spec={
             "podSelector": {"matchLabels": target["api_selector"]},
             "policyTypes": ["Ingress"],
@@ -321,7 +335,7 @@ def render(target, registered, token, ca, ca_sha256, attempt_id):
                     "from": [
                         {
                             "namespaceSelector": {
-                                "matchLabels": {"kubernetes.io/metadata.name": ns}
+                                "matchLabels": {"kubernetes.io/metadata.name": relay_ns}
                             },
                             "podSelector": {"matchLabels": labels},
                         }
@@ -446,7 +460,7 @@ except Exception:
             )
         )
     value = {
-        "contract": CONTRACT,
+        "contract": SPLIT_CONTRACT if "relay_namespace" in target else CONTRACT,
         "attempt_id": attempt_id,
         "target": copy.deepcopy(target),
         "registration_digest": digest(registered),
@@ -507,7 +521,7 @@ def prepare(target_file, registration_file, token_file, ca_file, ca_sha256, dire
     finally:
         os.close(descriptor)
     return {
-        "contract": CONTRACT,
+        "contract": value["contract"],
         "plan_sha256": value["plan_sha256"],
         "cluster_mutated": False,
         "objects": len(value["objects"]),

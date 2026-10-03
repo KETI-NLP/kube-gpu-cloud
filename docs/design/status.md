@@ -1,4 +1,23 @@
-# v0.273 현재 상태 — 실제 relay admission 거절과 실행 위치
+# v0.274 현재 상태 — relay와 API namespace 신원 분리
+
+2026-10-03 KST, 기준 `c7270d3`. [namespace 분리 계약](observation-relay-namespaces-v0274.md)과
+[검증 기록](../evidence/observation-relay-namespaces-v0274-2026-10-03.json)을 우선한다. 기존 API namespace/TLS
+origin은 유지하고 relay namespace/UID를 고정하는 v2 계획·정책·현재 권한·CLI를 구현했다. 생성/관측은 두 UID를
+확인하며 owned UID 정리는 해당 객체 namespace만 확인한다. 관리 capture는 원래 system 신원으로 조회한다.
+v1 plan/embedded guard bytes·같은 SHA/head0·journal schema를 유지하며 중앙 회계/DB/Unknown은 변경하지 않았다.
+
+신규58·최종7파일 수집/실행/통과367/367/367·173.62초·exit0·실패/오류/건너뜀0·경고2다. 전체6,149는1.45초
+수집만이다. 앞선49통과를 합산하지 않는다. Ruff/format5·mypy3은 통과했다. 별도 private v2 후보의 공식 로컬
+prepare/init/status·head0/intent0을 확인했지만 UID는 앞선 pin이며 native 현재성/수용이 아니다. 이번 실제
+cluster/source HTTP/host/자격 목적지/managed DB/GPU/회계 접촉/변경0·package v0.263·마지막 actual image v0.259/schema062다.
+
+**다음 P1-O2는 기존 질문의 relay Secret1·Pod2·egress1 목적지 변경 범위 확정→fresh 두 namespace/PSA·source/
+capture→v2 dry-run·원본 ACK/witness·동일 원본 재시작·known UID 정리**다. 목적지 변경 응답은 아직 없다.
+API ingress1은 제품에 유지하고 namespace/RBAC 정책은 변경하지 않는다. 같은 승인은 재요청하지 않는다.
+LWS 전체 현재성·O3 독립 증거/비영 정산·지원 GPU·동일 설치 P2/P3·고정 RC는 남고 첫 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.273 실제 relay admission 거절과 실행 위치
 
 2026-10-03 KST, 기준 `35659a0`. [실제 PSA 거절과 실행 위치](observation-relay-admission-v0273.md) 및
 [검증 기록](../evidence/observation-relay-admission-v0273-2026-10-03.json)을 우선한다. 제품 namespace의 node ACK/

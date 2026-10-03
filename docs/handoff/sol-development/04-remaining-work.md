@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-03 v0.274 [relay/API namespace 분리](../../design/observation-relay-namespaces-v0274.md): 외부 자격 목적지
+변경 응답을 기다리는 동안 필요한 로컬 v2 계약·현재 권한·정책·CLI와 실패/경쟁/재시작을 구현했다. v1 같은
+SHA/head0·guard bytes·journal schema·중앙 회계는 유지한다. 신규58·관련367/367·173.62초·전체6,149 수집만이다.
+별도 private v2 준비/init/status는 로컬 증거이며 실제 접촉/ACK/자격 목적지 변경0이다. **다음은 기존 system
+목적지 범위 확정 뒤 fresh 주체/두 namespace UID/PSA·node/boot·source/capture→v2 dry-run·원본 ACK/witness·
+같은 원본 재시작·known UID 정리**다. API ingress1은 제품에 유지하고 namespace/RBAC/DB/worker 정책은 변경하지
+않는다. 기존 질문을 반복하지 않는다. LWS 전체 현재성·O3/GPU·동일 설치 P2/P3·고정 RC는 남는다. 아래는 이력이다.
+
 2026-10-03 v0.273 [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md): 제품 namespace의
 ACK/source Secret 전달 승인은 수신했다. 실제 current 대상·source receipt/archive16·관리 capture는 통과했지만
 server dry-run은 제품 `baseline`의 outbox hostPath 금지로 거절됐다. 영속 생성/ACK0·원래 plan/head0/intent0이며

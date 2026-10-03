@@ -17,7 +17,7 @@ from scripts.nri_s1_live_session_lifecycle import (  # noqa: E402
     DURATION_SECONDS,
     LiveSessionLifecycleJournal,
 )
-from scripts.prepare_observation_node_relay import NAME  # noqa: E402
+from scripts.prepare_observation_node_relay import NAME, RELAY_KEYS  # noqa: E402
 from scripts.render_nri_s1_live_session import load_target  # noqa: E402
 from scripts.run_observation_node_relay import RelayKubernetes  # noqa: E402
 from scripts.run_release_pilot_scope_operator import _unique_json  # noqa: E402
@@ -109,7 +109,9 @@ def bind(plan, receipt, target):
         and stage["pod_name"].startswith(prefix + "-stage-")
     )
     return {
-        **plan["target"],
+        # The retained writer lived in its historical system namespace. The
+        # new relay/API placement does not change that capture lookup scope.
+        **{k: v for k, v in plan["target"].items() if k not in RELAY_KEYS},
         "namespace": system,
         "namespace_uid": target["system_namespace_uid"],
     }, [

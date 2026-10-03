@@ -1,0 +1,208 @@
+{
+  "audited_at_utc": "2026-10-03T02:34:29.126171+00:00",
+  "authorization": {
+    "existing_destination_question_not_reissued": true,
+    "existing_product_namespace_scope_approved": true,
+    "new_system_namespace_destination_reply_received": false,
+    "same_scope_step_reapproval_required": false
+  },
+  "baseline_commit": "c7270d3",
+  "checks": {
+    "documentation": {
+      "design_files": 323,
+      "design_local_links": 3057,
+      "handoff_files": 9,
+      "handoff_local_links": 641,
+      "missing_local_links": 0,
+      "fences_balanced": true
+    },
+    "diff_check": "passed",
+    "format": "passed-5-files",
+    "mypy": "passed-3-files-explicit-package-bases",
+    "ruff": "passed-5-files"
+  },
+  "contract": "gpu-platform-node-relay-namespace-contract-evidence/v1",
+  "date_kst": "2026-10-03",
+  "evidence_level": "local-signed-fixtures-fresh-tmp-postgres-and-private-candidate-not-native-PSA-CNI-node-ACK-or-GPU",
+  "external_scope_this_increment": {
+    "GPU_or_central_accounting_changes": 0,
+    "cluster_requests": 0,
+    "managed_database_connections": 0,
+    "namespace_PSA_RBAC_worker_DB_PVC_changes": 0,
+    "node_outbox_reads_or_writes": 0,
+    "source_HTTP_requests": 0,
+    "source_token_delivery_to_cluster": false
+  },
+  "first_release_complete": false,
+  "implementation": {
+    "API_namespace_and_origin_unchanged": true,
+    "creation_observation_both_namespaces_current": true,
+    "durable_history_schema_unchanged": true,
+    "explicit_new_destination_flag_required_before_API_for_creation_only": true,
+    "historical_capture_scope_not_rebound_to_relay": true,
+    "no_new_accounting_or_observer_RBAC": true,
+    "original_image_embedded_guard_sha256": {
+      "relay_existing": "8d0c0d6abbc61096fdea5d1e2e17fda69d64acabf5d19dcaff38628ac534b818",
+      "verify_existing": "a1de6978c34103a9a25baf3563658dfd3967435b1db3c8ec9d6527191b75856e"
+    },
+    "owned_object_cleanup_namespace_only": true,
+    "relay_name_UID_complete_pair_required": true,
+    "split_plan_contract": "gpu-platform-node-observation-relay-plan/v2"
+  },
+  "increment": "v0.274",
+  "last_actual_product_image": "v0.259",
+  "local_private_candidate": {
+    "at_utc": "2026-10-03T02:30:13.394732+00:00",
+    "baseline_commit": "c7270d3",
+    "cluster_requests": 0,
+    "contract": "gpu-platform-node-observation-relay-plan/v2",
+    "namespace_UID_from_last_read_only_pins_not_new_native_acceptance": true,
+    "node_outbox_reads_or_writes": 0,
+    "official_local_init_status_exit_codes": [
+      0,
+      0
+    ],
+    "official_local_prepare_exit_code": 0,
+    "plan_sha256": "e67fa8f754122a690343483633a440988044a5ff04f91ddb4ee5674c6b5c137d",
+    "relay_namespace": "gpu-platform-pilot-system-v0201",
+    "relay_namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+    "same_original_source_inputs_and_API_target": true,
+    "snapshot": {
+      "accounting_eligible": false,
+      "attempt_id": "f4739dcd-b062-483a-b0e8-aa58a1227bf4",
+      "cleanup_api_absence_verified": false,
+      "contract": "gpu-platform-node-observation-relay-lifecycle/v1",
+      "dry_run_verified": false,
+      "event_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "execution_enabled": false,
+      "objects": [
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "Secret",
+          "name": "observation-relay-f4739dcdb062483a-input",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "NetworkPolicy",
+          "name": "observation-relay-f4739dcdb062483a-egress",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "NetworkPolicy",
+          "name": "observation-relay-f4739dcdb062483a-api",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "Pod",
+          "name": "observation-relay-f4739dcdb062483a-1",
+          "response": null,
+          "terminal": null
+        },
+        {
+          "absent": false,
+          "current": false,
+          "delete_intent": false,
+          "delete_reply": false,
+          "intent": false,
+          "kind": "Pod",
+          "name": "observation-relay-f4739dcdb062483a-2",
+          "response": null,
+          "terminal": null
+        }
+      ],
+      "physical_release_verified": false,
+      "plan_sha256": "e67fa8f754122a690343483633a440988044a5ff04f91ddb4ee5674c6b5c137d",
+      "relay_restart_accepted": false,
+      "target_sha256": "78cb9a5cab1523735eddfb33d9d6cf78c97ee4413625623be93e9f9c856860c2"
+    },
+    "source_signing_key_read": false,
+    "source_token_delivery_to_cluster": false,
+    "target_sha256": "78cb9a5cab1523735eddfb33d9d6cf78c97ee4413625623be93e9f9c856860c2"
+  },
+  "next_ticket": "P1-O2 fresh two-namespace authority and server dry-run, original node ACK/witness, same-original restart, known UID cleanup",
+  "package_source": "v0.263",
+  "preservation": {
+    "Gap_raw_key_outbox_and_Unknown_preserved": true,
+    "frozen_hashes": 45,
+    "historical_capture_files_unchanged": true,
+    "known_source_token_excluded_from_public_changes": true,
+    "operator_script_sources_changed": 3,
+    "original_hashes": 11,
+    "package_sources_changed": 0,
+    "retained35_DB_started_or_migrated": false,
+    "same_v1_plan_sha256": "a13c7f88d3b6524ea7b5bccb179a9a8e39061dbc7a7c7412e0490a021dea91e3",
+    "source_signing_key_or_original_capture_secret_read": false,
+    "sql_lock_hashes": 63,
+    "v1_event_head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "v1_v2_private_plan_journal_bytes_unchanged_by_read_only_checks": true
+  },
+  "remaining": [
+    "existing-relay-destination-scope-reply",
+    "whole-user-LWS-currentness",
+    "independent-allocation-fence-return-and-nonzero-central-settlement",
+    "supported-GPU-real-multinode",
+    "same-install-P2-P3",
+    "fixed-source-clean-RC-full-regression"
+  ],
+  "schema": 62,
+  "source_sha256": {
+    "scripts/check_observation_node_relay_capture.py": "776497f3d0595db04ddf850e4e598bc955386e5c1a308802f52f1b3e864831e3",
+    "scripts/prepare_observation_node_relay.py": "c78b023ee76d8ab77aac73b09b1280305ce3bada6f0ddac98065d747a630e6a8",
+    "scripts/run_observation_node_relay.py": "22619ac434ccb694e9ccb3dfabf87cce770c1ecd7bfc35bed3bb3ff4e5e4e9f2",
+    "tests/test_observation_node_relay_lifecycle.py": "9410a7d4fd0ee7f5146e87e117c6e6973a0ccf0f2639da025b24279d0756ae38",
+    "tests/test_observation_node_relay_namespaces.py": "54467dfed95930ee3c5a59eb3b1ab4bc15a4212550c869c65089e8dbaa539c7a"
+  },
+  "tests": {
+    "full": {
+      "collect_only": true,
+      "collected": 6149,
+      "executed": 0,
+      "log_sha256": "aa19be5caa039a584fe0235b4ad9c838d9ff64b8085a10ee14e9e70ba42bfeba",
+      "passed": 0,
+      "seconds": 1.45
+    },
+    "initial_mypy_module_mapping_error_not_a_product_typing_failure": true,
+    "new": 58,
+    "prior_not_added": {
+      "focused_cases": 49,
+      "junit_sha256": "f479f386d34ae1e4f61a01d669fcdcceb2d5ae88c2f289fad8e604fe4330faac",
+      "reported_seconds": 7.56
+    },
+    "related": {
+      "collected": 367,
+      "errors": 0,
+      "executed": 367,
+      "exit_code": 0,
+      "failures": 0,
+      "files": 7,
+      "junit_seconds": 173.598,
+      "junit_sha256": "bbd0e838f2d11be536a868c8b3e95cfed1dcb072fe540e7c1617fdf8b6378d33",
+      "passed": 367,
+      "reported_pytest_seconds": 173.62,
+      "skipped": 0,
+      "warnings": 2
+    }
+  }
+}

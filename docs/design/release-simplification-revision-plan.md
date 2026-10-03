@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-03 v0.274 [relay/API namespace 신원 분리](observation-relay-namespaces-v0274.md)는 R1/R4의 실제 baseline
+hostPath 거절을 해소할 필수 로컬 구현이다. 제품 namespace 전체 PSA를 낮추지 않고 relay만 별도 신원으로 배치한다.
+생성/관측은 두 현재 UID를 검사하고 known UID 정리는 해당 namespace만 확인한다. 새 자격 전달 flag는 v2 생성에
+필요하지만 이미 소유한 객체 관측/정리를 불필요하게 막지 않는다. v1 같은 SHA/guard bytes·journal schema와 중앙
+회계를 유지한다. 신규58·관련367/367·전체6,149 수집만이며 실제 자격 목적지 변경/ACK는0이다. 다음은 이미 제시한
+목적지 변경 범위 확정 뒤 fresh 실제 검증이다. 추가 선택 도구/기능이나 이전 설치 재실행으로 종료를 미루지 않는다.
+O2/O3/GPU/P2/P3/RC 완료 조건은 유지한다. 아래는 당시 이력이다.
+
 2026-10-03 v0.273 [실제 relay admission 거절](observation-relay-admission-v0273.md)은 R1/R4의 승인된 actual
 실행을 시도한 결과다. 제품 namespace의 baseline이 outbox hostPath를 거절했으며 RBAC/노드/인증 장애가 아니다.
 승인 대기는 해소됐고 실제 영속 객체/ACK 변경0이다. 필요한 hostPath 하나를 위해 제품 namespace 전체 PSA를

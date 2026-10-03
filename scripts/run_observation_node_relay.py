@@ -16,7 +16,7 @@ from gpu_platform_evidence import canonical, digest  # noqa: E402
 
 from scripts.exact_artifact_files import read_private  # noqa: E402
 from scripts.nri_s1_secure_import_lifecycle import _delete_options  # noqa: E402
-from scripts.prepare_observation_node_relay import PLAN, SHA, validate  # noqa: E402
+from scripts.prepare_observation_node_relay import PLAN, SHA, SPLIT_CONTRACT, validate  # noqa: E402
 from scripts.private_lifecycle_history import (  # noqa: E402
     append_event,
     expected_schema,
@@ -406,6 +406,11 @@ class RelayJournal:
 
 class RelayKubernetes(Kubernetes):
     def current(self, target, item, verb, *, creation=False, logs=False):
+        namespaces = {target["namespace"]: target["namespace_uid"]}
+        if "relay_namespace" in target:
+            namespaces[target["relay_namespace"]] = target["relay_namespace_uid"]
+        namespace = item["metadata"]["namespace"]
+        check(namespace in namespaces, "TargetChanged")
         who = _unique_json(self._run(["auth", "whoami", "-o", "json"]), PREFIX + "SubjectInvalid")
         check(
             who.get("apiVersion") == "authentication.k8s.io/v1"
@@ -414,10 +419,13 @@ class RelayKubernetes(Kubernetes):
             == target["expected_subject"],
             "SubjectChanged",
         )
-        for name, expected in (
+        # Creation/observation bind both consumers. Cleanup needs only the
+        # current namespace of the owned object, not an unrelated live API.
+        required_namespaces = namespaces if creation else {namespace: namespaces[namespace]}
+        for name, expected in [
             ("kube-system", target["cluster_uid"]),
-            (target["namespace"], target["namespace_uid"]),
-        ):
+            *required_namespaces.items(),
+        ]:
             row = self.get("/api/v1/namespaces/" + name)
             check(
                 row["metadata"].get("uid") == expected
@@ -431,7 +439,7 @@ class RelayKubernetes(Kubernetes):
             "kind": "SelfSubjectAccessReview",
             "spec": {
                 "resourceAttributes": {
-                    "namespace": target["namespace"],
+                    "namespace": namespace,
                     "group": group,
                     "resource": resource,
                     "verb": verb,
@@ -698,6 +706,7 @@ def main(argv=None):
     parser.add_argument(
         "--approve-node-outbox-ack-writes-and-source-token-delivery", action="store_true"
     )
+    parser.add_argument("--approve-cross-namespace-source-token-delivery", action="store_true")
     args = parser.parse_args(argv)
     journal = api = None
     try:
@@ -712,6 +721,13 @@ def main(argv=None):
             "ScopeApprovalRequired",
         )
         journal = RelayJournal(args.directory, args.plan_sha256, read_only=args.action == "status")
+        check(
+            local
+            or args.action not in {"dry-run", "create-next"}
+            or journal.plan["contract"] != SPLIT_CONTRACT
+            or args.approve_cross_namespace_source_token_delivery,
+            "CrossNamespaceScopeApprovalRequired",
+        )
         if local:
             result = journal.snapshot()
         else:

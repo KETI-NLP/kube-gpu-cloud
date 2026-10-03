@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.274 [namespace 신원 분리](../../design/observation-relay-namespaces-v0274.md): 신규58·최종7파일 수집/실행/통과
+367/367/367·173.62초·exit0·실패/오류/건너뜀0·경고2다. 전체6,149는1.45초 수집만이다. 선행49통과/7.56초나
+과거 v0.272 수용 집합은 최신 전체/실제 PSA·CNI·GPU/정산으로 합산하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_observation_node_relay_namespaces.py tests/test_observation_node_relay_capture_check.py \
+  tests/test_nri_s1_live_session_lifecycle.py tests/test_observation_node_relay_lifecycle.py \
+  tests/test_prepare_observation_node_relay.py tests/test_observation_node_relay_source_check.py \
+  tests/test_nri_s1_secure_import_lifecycle.py
+```
+
+v1 target은 그대로다. v2 target은 API `namespace/namespace_uid`에 `relay_namespace/relay_namespace_uid`를 함께
+추가한다. partial/alias·위험한 재해시/contract downgrade는 거절한다. v2의 공식 `dry-run/create-next`에는 기존
+node ACK/source flag와 `--approve-cross-namespace-source-token-delivery`가 필요하다. 목적지 승인 없이 flag를
+붙여 진행하지 않는다. known UID `observe/delete-next`에는 새 전달 flag를 추가로 요구하지 않는다.
+같은 plan SHA·expected event head·현재 주체/권한을 유지하고 옛 plan/journal을 덮어쓰지 않는다.
+
 v0.273 [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md): 신규 실패/재시작5·최종
 4파일 수집/실행/통과230/230/230·151.84초·exit0·실패/오류/건너뜀0·경고2다. 전체6,091은1.42초 수집만이며
 v0.272의 소스 수용 집합을 최신 전체 통과로 대신하지 않는다. 실제 source/capture 검사의 exit0과 Pod server

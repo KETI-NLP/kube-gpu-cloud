@@ -1,5 +1,15 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.274 [relay/API namespace 분리](../../design/observation-relay-namespaces-v0274.md)는 실제 대상 변경 없이
+로컬 계약·회귀와 private v2 후보만 준비했다. 증거/JUnit/수집 log와 후보는 `/tmp/gp274.wRqeEg`에 보존하며
+`split-plan/relay.private.json`에는 source bearer가 있으므로 출력/첨부/커밋하지 않는다. 별도 target/입력 SHA와
+공식 init/status·head0/intent0을 수용했지만 namespace UID는 v0.273 pin이고 이번 native 수용은 아니다.
+옛 `/tmp/gp268.2JM0ix/plan`의 같은 plan SHA/head0와 guard source bytes를 유지했다. signing key/socket·실제
+host/cluster/source HTTP/managed DB·GPU/회계 접촉/변경0이며 새 DB 시험은 `/tmp` fixture만 사용했다.
+관련367/367·전체6,149 수집만이다. 목적지 변경 응답 뒤 fresh 두 namespace/PSA/node/source/capture를 재확인하고
+같은 원본 ACK/재시작/known UID 정리로 진행한다. 제품 namespace/RBAC/DB/worker 정책은 변경하지 않는다.
+아래는 당시 이력이다.
+
 v0.273 [실제 relay admission 거절](../../design/observation-relay-admission-v0273.md)은 승인된 기존 pilot의
 현재 subject·namespace/node UID/boot/Ready·API image와 source/capture를 재확인했다. 제품 namespace의 baseline
 hostPath 거절로 영속 생성/host 원본 조회·ACK/source token 영속 전달/DB 직접 접속/GPU/회계 변경0이다.
