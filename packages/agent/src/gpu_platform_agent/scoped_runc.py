@@ -15,10 +15,11 @@ import signal
 import stat
 import subprocess
 from contextlib import ExitStack, contextmanager
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent import scoped_runtime_guard as guard
@@ -199,8 +200,27 @@ class ScopedRunc:
 
     def invoke(self, operation, *, clock=lambda: datetime.now(UTC)):
         # The sole public effect entry enters currentness and durable custody.
+        try:
+            transport_check = getattr(self.authority, "check_transport", None)
+            if transport_check is not None:
+                transport_check(self.custody_sha256)
+        except Exception:
+            raise guard.RuntimeGuardError("RuntimeGuardProviderFailed") from None
         return guard.invoke(
             self.target, operation, authority=self.authority, native=_Native(self), clock=clock
+        )
+
+    @property
+    def custody_sha256(self):
+        return digest(
+            {
+                "binary": self.binary,
+                "binary_sha256": self.binary_sha256,
+                "root": self.root,
+                "root_pin": asdict(self.root_pin),
+                "bundle": self.bundle,
+                "bundle_pin": asdict(self.bundle_pin),
+            }
         )
 
 

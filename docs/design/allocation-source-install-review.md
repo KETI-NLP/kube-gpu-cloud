@@ -1,11 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
-v0.280 현재 판단은 [고정 native 연결](scoped-native-runc-v0280.md)과 [최신 상태](status.md)를 우선한다.
+v0.281 현재 판단은 [내구 dispatch 연결](runtime-dispatch-journal-v0281.md)과 [최신 상태](status.md)를 우선한다.
 v0.278 actual imports 읽기는 완료됐고 S1 진단 관측/원본 relay 수용은 [v0.275](observation-node-relay-actual-v0275.md)의
 증거를 따른다. 아래 초기 S1 미실행/다음 작업 표기를 현재 작업으로 반복하지 않는다.
 S3는 guard와 sealed ELF/private root/spec native transport를 로컬 수용했다. 개발 호스트 runc State2회이지 actual
 node Create/Start·current head/custody·독립 OS deadline·전체 GPU 반환 수용은 아니다. live authority/정산 수용은 없다.
-새 source/journal/중앙 회계·config/socket/host 설치 변경도 없다. 다음 설치는 해당 concrete handler/host 영향·지속성·복구를
+기존 signed journal 저장/불변 trigger/EXTRA/flock은 native intent/result에도 재사용했지만 current_reader는 시험용이다.
+새 중앙 권위/회계/SQL·config/socket/host 설치 변경은 없다. 다음 설치는 해당 concrete handler/host 영향·지속성·복구를
 기존 격리 pilot 승인과 대조한다. 준비되지 않은 설치의 포괄 승인이나 완료한 읽기/ACK 승인은 다시 요청하지 않는다.
 
 v0.123 [오프라인 후보 검토](nri-s1-offline-review-contract.md)에서 현재 UID 조회에는 `namespaces/kube-system get`·`selfsubjectreviews create`가 추가로 필요함을 확인했다. 아래 S1 초안의 node-only ClusterRole은 이 진입점에 충분하지 않다. 실제 image/manifest·Pod Security·socket/host journal 권한과 승인 검토가 없어 S1 `NotReadyForApproval`은 유지된다.

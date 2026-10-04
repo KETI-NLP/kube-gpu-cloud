@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.280:** [고정 native 연결](../../design/scoped-native-runc-v0280.md)과
+**최신 v0.281:** [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md)과
+[검증 기록](../../evidence/runtime-dispatch-journal-v0281-2026-10-04.json)을 우선한다. 기존 signed journal의 schema/
+불변 trigger·EXTRA/fsync/flock과 guard를 재사용했다. native1회·32경쟁·process/fork·응답 유실/재시작·target/custody
+pin을 로컬 수용했다. 신규55·관련410/410·전체6,493 수집만이다. 합성 profile 처리4메서드와 SQLite schema는 동일하다.
+current_reader는 시험용이며 actual source/head·OS deadline·GPU/정산은 미연결이다. 다음은 실제 current head와 custody,
+독립 OS deadline·CPU container Create/Start·직접 우회/단절/재시작·FD/cgroup/전체 generation 검증이다.
+같은 승인/읽기/ACK/설치를 반복하지 않는다. LWS/GPU 반환·비영 정산·P2/P3·RC/첫 배포판은 미완료다.
+
+**v0.280 이력:** [고정 native 연결](../../design/scoped-native-runc-v0280.md)과
 [검증 기록](../../evidence/scoped-native-runc-v0280-2026-10-04.json)을 우선한다. 기존 guard 아래에서 sealed ELF·
 root/bundle/spec/ID pin·실제 subprocess·준비 뒤 현재성 재검사와 실패 무재실행을 구현했다. 신규69·관련256/256·
 전체6,438 수집만이다. 개발 호스트 runc State2회이며 actual cluster/container/GPU·권한·정산 수용은 아니다.

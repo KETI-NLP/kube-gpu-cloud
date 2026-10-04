@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.281 [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md)의 JUnit/수집 요약·보존 감사는
+`/tmp/gp281.zhDhz3`에 보존한다. 기존 journal schema·불변 trigger·EXTRA/fsync/flock을 재사용하며 native 서명 domain은
+합성과 분리한다. owner process와 같은 RLock custody 아래에서만 lease를 사용한다. Dispatch-only는 Unresolved로
+남기고 Receipt까지 커밋됐으면 현재 권한/소유 확인 후 무재실행한다. old prefix restore는 최신성/미실행 증명이 아니다.
+실제 head/witness/current source·독립 OS deadline과 복구 fence 연결이 필요하며 이 current_reader는 시험 전용이다.
+
+actual cluster/node/config/socket·GPU·managed DB·원래 Secret/key·회계/Unknown 변경0·보존35DB 기동/migrate0이며
+관련410/410·전체6,493 수집만이다. SQL/lock63·원본11·동결45·원래 capture/raw/key/outbox/Gap을 보존하고 actual image는
+v0.259/schema062다. 신규 agent1/evidence1 모듈은 미배포다. 다음은 actual current head/custody·독립 OS deadline 및 CPU
+container 우회/단절/재시작·FD/cgroup/모든 generation, 이어 GPU/LWS·비영 정산·P2/P3/RC다. 같은 승인은 반복하지 않는다.
+
 v0.280 [고정 native 연결](../../design/scoped-native-runc-v0280.md)의 JUnit/수집 요약/native State proof·보존 감사는
 `/tmp/gp280.mm5d86`에 보존한다. native ABI는 Linux libc/memfd/seals이며 거절 시 unsealed/disk 실행으로 fallback하지 않는다.
 설치 receipt의 root/bundle device/inode/owner/mode pin은 재시작에도 유지한다. replacement path를 다시 capture하여

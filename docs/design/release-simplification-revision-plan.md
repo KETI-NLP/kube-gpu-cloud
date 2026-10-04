@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.281 [내구 dispatch 연결](runtime-dispatch-journal-v0281.md)은 새 회계/중앙 권위/store engine 없이
+기존 signed journal schema·불변 trigger·EXTRA/fsync/flock을 native guard에 재사용한다. synthetic profile과 native
+intent/result의 서명 domain을 분리하고 모든 authority flag는 false다. Start 순서와 owned recovery/fresh State 분리는
+필수 실행/복구 경계이지 scope 밖 direct runtime까지 막는 physical fence 수용이 아니다. 신규55·관련410/410·전체
+6,493 수집만이다. 다음은 actual current allocation/source head와 custody·독립 OS deadline·CPU container 우회/단절/
+재시작·FD/cgroup/전체 generation이다. 같은 승인/읽기/ACK/설치 반복 없이 GPU/LWS·기존 비영 정산·P2/P3·RC로 잇는다.
+
 2026-10-04 v0.280 [고정 native 연결](scoped-native-runc-v0280.md)은 guard를 실제 ELF process에 연결하며 기존 provider
 lease·재개/실패 경계를 유지한다. 새 journal/권위/회계·임의 argv/기본 live grant를 만들지 않는다. 준비 뒤 현재성과
 원래 시작 기한을 다시 확인하며 Kill/Delete/State에는 vanished launch bundle을 불필요하게 요구하지 않는다.

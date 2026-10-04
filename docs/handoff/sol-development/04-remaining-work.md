@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.281 [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md): 기존 journal schema·서명/
+EXTRA/fsync/flock·guard를 재사용하여 native intent/result·Known/Unresolved 재개와 target/custody pin을 연결했다.
+신규55·관련410/410·전체6,493 수집만이며 actual current_reader/head·OS deadline·노드 handler는 없다.
+**다음 P1-O3는 실제 allocation/source head와 custody·독립 OS deadline 및 CPU container Create/Start·직접 우회/
+단절/재시작·FD/cgroup/전체 generation 검증**이다. concrete host 설치/config/reload/rollback 영향은 기존 pilot 승인에
+대조한다. 같은 승인/읽기/ACK/설치는 반복하지 않는다. 전체 GPU 반환·LWS 전체 현재성·기존 비영 정산·지원 GPU
+다중 노드·동일 설치 P2/P3·고정 RC·첫 배포판은 미완료다. 새 중앙 권위·회계기·SQL은 없다.
+
 2026-10-04 v0.280 [고정 native 연결](../../design/scoped-native-runc-v0280.md): guard를 sealed ELF/subprocess·
 private root/bundle/spec/ID pin에 연결하고 native 준비 뒤 현재성·원래 start_before를 재검사한다. 신규69·관련256/256·
 전체6,438 수집만이며 개발 호스트 runc State2회는 actual node/GPU 집행이 아니다. 새 journal/중앙 권위/회계기는 없다.

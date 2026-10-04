@@ -1,5 +1,6 @@
 """Actual ELF process/FD tests behind fixture custody, not actual allocation."""
 
+import gc
 import hashlib
 import os
 import shutil
@@ -282,6 +283,9 @@ def test_sealed_executable_cannot_be_modified_or_replaced_by_path(setup):
 
 
 def test_repeated_failure_does_not_leak_descriptors(setup):
+    # Legacy SQLite fixture contexts may close during cyclic GC; clear these
+    # before the exact baseline rather than accepting a net FD decrease.
+    gc.collect()
     before = len(os.listdir("/proc/self/fd"))
     for _ in range(50):
         with pytest.raises(native.NativeTransportError):

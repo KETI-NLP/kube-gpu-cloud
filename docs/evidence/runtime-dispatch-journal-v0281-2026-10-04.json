@@ -1,0 +1,141 @@
+{
+  "actual_product_image": "v0.259",
+  "actual_this_increment": {
+    "cluster_requests_or_node_exec": 0,
+    "developer_native_runc_or_container_Created_Started": false,
+    "host_config_runtime_socket_or_GPU_access": false,
+    "live_handler_or_OS_deadline_installed": false,
+    "local_C_ELF_process_and_tmp_signed_SQLite_used": true,
+    "managed_DB_original_Secret_source_private_key_access": false,
+    "production_accounting_Unknown_mutations": 0
+  },
+  "baseline_commit": "7620760",
+  "checks": {
+    "diff_check": "passed",
+    "format": "passed-6-files",
+    "mypy": "passed-4-source-files",
+    "ruff": "passed-6-files",
+    "synthetic_AST_schema": "passed"
+  },
+  "contract": "gpu-platform-runtime-dispatch-journal-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "evidence_level": "native-ELF-and-existing-signed-SQLite-storage-with-test-only-currentness-key-not-live-authority",
+  "documentation_checks": [
+    {"directory": "docs/design", "fences_balanced": true, "files": 330, "local_links": 3110, "missing_links": 0},
+    {"directory": "docs/handoff/sol-development", "fences_balanced": true, "files": 9, "local_links": 677, "missing_links": 0}
+  ],
+  "first_release_complete": false,
+  "implementation": {
+    "GPU_physical_return_or_settlement_authorized": false,
+    "Known_replay_without_effect_Unresolved_no_retry": true,
+    "Start_requires_known_success_Create_and_recovery_intent_denies_new_launch": true,
+    "actual_current_reader_source_head_OS_deadline_node_handler_API_worker_connected": false,
+    "exact_target_and_native_transport_custody_SHA_retained": true,
+    "existing_signed_storage_schema_triggers_EXTRA_fsync_flock_reused": true,
+    "independent_protection_from_signed_prefix_backup_restore_rollback": false,
+    "legacy_synthetic_profile_4_method_AST_and_SQLite_schema_unchanged": true,
+    "native_Dispatch_before_effect_and_Receipt_after_effect": true,
+    "new_central_authority_accounting_engine_SQL_migration_or_store_engine": false,
+    "one_owner_process_same_RLock_fork_and_escaped_lease_denied": true,
+    "owned_recovery_without_launch_source_or_original_spec_fresh_State_no_new_history": true,
+    "separate_native_signature_domain_all_authority_flags_false": true
+  },
+  "increment": "v0.281",
+  "next": {
+    "CPU_container_Create_Start_direct_bypass_disconnect_restart_FD_cgroup_full_generation": true,
+    "actual_current_allocation_source_head_custody_independent_OS_deadline": true,
+    "concrete_host_handler_config_reload_persistence_rollback_impact_review": true,
+    "same_read_ACK_install_approval_questions_not_repeated": true,
+    "ticket": "P1-O3"
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "SQL_lock_hashes_verified": 63,
+    "actual_image_updated": false,
+    "agent_modules_added": 1,
+    "capture_receipt_journal_unchanged": true,
+    "evidence_modules_added": 1,
+    "frozen_hashes_verified": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes_verified": 11,
+    "private_key_bearer_in_changed_files_detected": false,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "scoped_processes_left": {
+      "native_adapter_process": 0,
+      "this_increment_active_pytest": 0,
+      "tmp_fixture_postgres": 0
+    }
+  },
+  "remaining": [
+    "actual-full-generation-GPU-return",
+    "whole-user-LWS-currentness",
+    "same-execution-existing-nonzero-settlement",
+    "supported-multinode-GPU",
+    "same-install-P2-P3",
+    "fixed-clean-full-RC"
+  ],
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/boundary_journal.py": "1103817948cc281a44b6c393fd952ad635d221d5fd41e88df8fe46e81264e028",
+    "packages/agent/src/gpu_platform_agent/runtime_dispatch_journal.py": "b3d5dc8b675f327992dd745859fc39d7f64413283b731d1a64e111f6ac1a230d",
+    "packages/agent/src/gpu_platform_agent/scoped_runc.py": "179200687af92ec1f60b786b61f6bc97427b8a48398514c91ae486b0f3b0ead5",
+    "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py": "69c5d417b0a3d595a04d17f3c4167ca2cb40c3edbed514fc8193b1b53bd44dce",
+    "tests/test_runtime_dispatch_journal.py": "1862479829308d9b9b027204c85f7da24810774758db2763f92133b3dd556f64",
+    "tests/test_scoped_runc.py": "c007ff9f329ac3431ea12828d486f31f6a0f16a5f62b97fa90a9f04eba34b0b7"
+  },
+  "tests": {
+    "coverage": [
+      "actual-ELF-native-with-signed-retained-journal",
+      "32-threads-one-native-effect",
+      "competing-process-flock-and-inherited-owner-denied",
+      "Dispatch-Receipt-commit-before-after-response-loss",
+      "Known-Unresolved-reopen",
+      "timeout-signal",
+      "create-start-recovery-order",
+      "current-permission-ownership-source",
+      "target-generation-container-allocation-SHA-custody-key-change",
+      "escaped-other-thread-lease",
+      "fresh-State-at-capacity",
+      "immutable-trigger",
+      "signature-domain-head-sequence-type-authority-flag-corruption",
+      "legacy-synthetic-boundary-guard-outbox-relay-LWS-regression",
+      "exact-FD-baseline-after-cyclic-GC"
+    ],
+    "full": {
+      "collect_only": true,
+      "collected": 6493,
+      "executed": 0,
+      "passed": 0,
+      "seconds": 1.5,
+      "summary_sha256": "6fbfb8b233ba96362380d9e8e25c19897be65615b86e5be028b98ddf2df18fb5"
+    },
+    "new": 55,
+    "related": {
+      "collected": 410,
+      "errors": 0,
+      "executed": 410,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 10,
+      "junit_seconds": 67.451,
+      "junit_sha256": "53638304211325898f5616a0a80dfd6f48a25e9bffd896aac2e9e326732da3a2",
+      "passed": 410,
+      "pytest_seconds": 67.48,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "superseded_not_added": {
+      "focused_passed": 47,
+      "initial_FD_assertion": {
+        "count_decreased_not_leaked": true,
+        "failed": 1,
+        "passed": 167
+      },
+      "intermediate_fixture_errors": 47,
+      "intermediate_passed": 250,
+      "profile_reexport_fixture_errors": 47
+    }
+  }
+}

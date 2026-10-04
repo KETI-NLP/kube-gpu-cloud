@@ -1,4 +1,25 @@
-# v0.280 현재 상태 — 고정 native 실행 연결
+# v0.281 현재 상태 — native 내구 dispatch 연결
+
+2026-10-04 KST, 기준 `7620760`. [내구 dispatch 연결](runtime-dispatch-journal-v0281.md)과
+[검증 기록](../evidence/runtime-dispatch-journal-v0281-2026-10-04.json)을 우선한다. 기존 signed journal의 schema/
+불변 trigger·EXTRA/fsync·flock을 재사용해 native intent/result를 guard에 연결했다. target/transport custody SHA를
+고정하고32 thread의 native1회·다른 process/fork·escaped lease를 제어한다. Dispatch-only는 Unresolved 무재실행,
+Receipt는 Known 재개이며 Start의 Create 성공 이력과 recovery intent 뒤 신규 launch 거절을 검증한다.
+이 순서 제약/서명은 실제 독립 fence가 아니고 모든 회계/반환 flag는 false다. 중앙 권위·회계기·SQL 변경은 없다.
+
+신규55·최종10파일 수집/실행/통과410/410/410·67.48초·exit0·실패/오류/건너뜀0·경고2다. 전체6,493는 수집만이다.
+기존 합성4메서드 AST/SQLite schema 동일·Ruff/format6·mypy4와 source/key/custody·실패/경쟁/재시작을 검증했다.
+실제 ELF process/내구 SQLite의 로컬 증거이며 current_reader는 시험 전용이다. cluster/node/config/socket·GPU·
+managed DB·원래 Secret/key·회계/Unknown 변경0·보존35DB 기동/migrate0이다. SQL/lock63·원본11·동결45·원래
+capture·raw/key/outbox/Gap과 package v0.263·actual image v0.259/schema062를 유지한다. agent1/evidence1 신규 모듈은 미배포다.
+
+**다음 P1-O3는 실제 current allocation/source head와 기존 custody 연결·독립 OS deadline 및 CPU container
+Create/Start·직접 우회/단절/재시작·FD/cgroup/전체 generation 검증**이다. host handler/config/reload/영속성/rollback
+영향은 기존 격리 pilot 승인에 대조한다. 같은 승인/읽기/ACK/설치는 반복하지 않는다. 실제 전체 GPU 반환·LWS 전체
+현재성·같은 실행의 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 전체 RC·첫 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.280 고정 native 실행 연결
 
 2026-10-04 KST, 기준 `8b686b4`. [고정 native transport](scoped-native-runc-v0280.md)와
 [검증 기록](../evidence/scoped-native-runc-v0280-2026-10-04.json)을 우선한다. 기존 guard에 binary SHA/sealed ELF·

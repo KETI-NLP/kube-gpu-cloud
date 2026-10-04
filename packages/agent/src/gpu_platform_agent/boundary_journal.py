@@ -1,4 +1,4 @@
-"""Single-writer synthetic authority journal, retaining every intent and receipt."""
+"""Shared signed append-only storage; fixture authority remains a separate profile."""
 
 import fcntl
 import json
@@ -28,8 +28,12 @@ class AllocationBoundarySource(Protocol):
     def lookup(self, intent: Intent) -> EffectReceipt | None: ...
 
 
-class BoundaryJournal:
-    def __init__(self, directory, binding, key, *, create=False):
+class SignedDispatchJournal:
+    """Storage only: supplied replay contract grants no native/physical authority."""
+
+    def __init__(self, directory, binding, key, *, contract, create=False, threadsafe=False):
+        self.contract = contract
+        require(type(threadsafe) is bool)
         contract.scope(binding)
         self.directory, self.binding, self.key = (
             Path(directory),
@@ -64,7 +68,7 @@ class BoundaryJournal:
                 os.close(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
             else:
                 private_read(path, contract.MAX_BYTES + 4 * 1024 * 1024)
-            self.db = sqlite3.connect(path, isolation_level=None)
+            self.db = sqlite3.connect(path, isolation_level=None, check_same_thread=not threadsafe)
             require(self.db.execute("PRAGMA journal_mode=DELETE").fetchone()[0] == "delete")
             # EXTRA also syncs the directory after rollback-journal unlink; an
             # external effect must not outrun durable evidence of its dispatch.
@@ -105,6 +109,7 @@ class BoundaryJournal:
         self.close()
 
     def bundle(self):
+        contract = self.contract
         identities = self.db.execute("SELECT body FROM identity").fetchall()
         require(len(identities) == 1)
         result = json.loads(identities[0][0])
@@ -122,9 +127,11 @@ class BoundaryJournal:
         return result
 
     def state(self):
+        contract = self.contract
         return contract.replay(self.bundle(), self.binding, public_key(self.key))
 
     def append(self, kind, operation_id=None, payload=None):
+        contract = self.contract
         bundle = self.bundle()
         current = contract.replay(bundle, self.binding, public_key(self.key))
         body: BoundaryEvent = {
@@ -154,6 +161,13 @@ class BoundaryJournal:
                 self.db.execute("ROLLBACK")
             raise
         return result
+
+
+class BoundaryJournal(SignedDispatchJournal):
+    """Unchanged synthetic scope/receipt profile; never a native runtime grant."""
+
+    def __init__(self, directory, binding, key, *, create=False):
+        super().__init__(directory, binding, key, contract=contract, create=create)
 
     def request(self, request: Intent):
         contract.intent(request, self.binding)

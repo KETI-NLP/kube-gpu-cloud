@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.281 [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md): 신규55·최종10파일410/410/410·67.48초·
+exit0·실패/오류/건너뜀0·경고2다. 전체6,493는1.50초 수집만이며 선행47·초기/중간 실패·오류 결과는 합산하지 않는다.
+native C fixture는 C compiler가 필요하다. real ELF와 signed SQLite/flock을 쓰되 currentness/key는 시험 전용이다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_runtime_dispatch_journal.py tests/test_boundary_events.py tests/test_scoped_runc.py \
+  tests/test_scoped_runtime_guard.py tests/test_allocation_lifecycle.py tests/test_allocation_outbox.py \
+  tests/test_release_outbox.py tests/test_authority_acceptance.py tests/test_authority_relay.py \
+  tests/test_user_lws_compiler.py
+```
+
+새 `/tmp` PostgreSQL만 사용한다. 다음은 actual current head/OS deadline·CPU container 우회/단절/재시작·FD/cgroup과
+실제 GPU 전체 반환/LWS 비영 정산·P2/P3·source 고정 전체 RC이며 이번 로컬 journal 서명은 실제 grant가 아니다.
+
 v0.280 [고정 native 연결](../../design/scoped-native-runc-v0280.md): 신규69·최종8파일 수집/실행/통과256/256/256·
 21.88초·exit0·실패/오류/건너뜀0·경고2다. 전체6,438는1.45초 수집만이다. 초기 오류/실패와 선행61/151은 합산하지 않는다.
 native C fixture에 C compiler가 필요하다. 실제 ELF process를 실행하지만 custody는 SQLite 시험 fixture이며 live grant가 아니다.
