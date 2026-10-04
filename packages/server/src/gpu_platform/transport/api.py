@@ -40,6 +40,7 @@ from gpu_platform.transport.reader_providers import register_reader_providers
 from gpu_platform.transport.recovery import register_recovery
 from gpu_platform.transport.reports import register_reports
 from gpu_platform.transport.request_credential import RequestCredential
+from gpu_platform.transport.runtime_permissions import register_runtime_permissions
 from gpu_platform.transport.schemas import (
     FAKE_POOL,
     FAKE_TEMPLATE,
@@ -542,6 +543,7 @@ def create_app(
     register_serving_engine_profiles(app, service, run, token, key, user_serving_catalog)
     register_serving_scopes(app, service, run, token, key)
     register_user_serving(app, service, run, token, key, user_serving_catalog)
+    register_runtime_permissions(app, service, run, token)
     register_user_invocations(app, service, run, token, key, user_serving_catalog)
     register_invocation_recovery(app, service, run, token, key, termination_verifier)
     register_serving_metering(

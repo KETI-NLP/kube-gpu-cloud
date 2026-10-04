@@ -1,4 +1,32 @@
-# v0.294 현재 상태 — GPU controller 상호 TLS 연결
+# v0.295 현재 상태 — GPU 실행의 중앙 현재 권한 연결
+
+2026-10-05 KST, 기준 `50a8b6a`. [중앙 현재 권한 연결](runtime-central-permissions-v0295.md)과
+[검증 기록](../evidence/runtime-central-permissions-v0295-2026-10-05.json)을 우선한다. 현재 제품 운영자·프로젝트와 원래 사용자
+제출 정책을 기존 GPU handler/mTLS·같은 원래 journal에 연결했다. 신규 실행과 pending Dispatch는 현재 사용자 권한·철회
+이력·정책·generation·start window/deadline·기존 reservation/Credit 집행을 검사한다. Known/owned 복구는 현재 운영자 권한과
+원래 실행을 보존한다. 중앙 결과 뒤 native provider를 다시 읽고 permission/ownership은 AND로만 결합하며 다른 집행 bit는
+올리지 않는다. 새 권위/journal/SQL/회계·credential 자동 발급/설치는 없다. 중앙 조회는 분산 원자 fence나 물리 소유 증거가 아니다.
+
+신규55개는 실제 API 인증·새 /tmp PostgreSQL·OIDC 서명·loopback mTLS·sealed ELF를 사용하되 source/OS/BPF/allocation provider는
+fixture다. 사용자/운영자/프로젝트 철회·복원, 기한/취소 generation, pending intent 전후와 실제 ELF 효과 후 철회, 32경쟁,
+Known 응답 유실·Unresolved Receipt 유실 뒤 원래 journal 재개, native False와 회계/Unknown 보존을 검증했다.
+최종 관련45파일 수집/실행/통과1,921/1,921/1,921·1,005.30초·실패/오류/건너뜀0·경고2다. 전체318파일7,410개는 수집만이며
+전체 회귀 통과로 표시하지 않는다. 초기 import/fixture 오류·중간52통과/1실패·보정4통과17.89초는 최종에 합산하지 않는다.
+
+fresh 완전 offline 제품7/의존성31/module7/console26·source/wheel payload534·별도 fresh wheel-only 신규 module4 import를
+확인했다. Ruff/format7·mypy4·SQL/lock63·원본11·동결45·원래 capture/raw·기존 runtime20모듈과 중앙 회계 구현을 대조했다.
+문서 검사도 설계344파일/로컬 링크3,211·인계9파일/링크755·누락/열린 fence0으로 통과했다.
+기존 API에는 새 조회 등록2줄만 추가했다. 최종 증분 pytest/새 /tmp PostgreSQL/native 잔여 process0이다. 실제 cluster/host
+child/unit/GPU/Secret/managed DB·중앙 회계·original source/key/outbox/Gap/Unknown 변경0이다. product v0.259/schema062는 이번
+재조회가 아니며 새 wheel은 실제 pilot에 미배포다. 실제 GPU/전체 반환/같은 LWS 비영 정산·첫 배포판 수용은 미완료다.
+
+다음 P1-O3는 실제 exclusive producer/current native provider·worker/CRI를 이 중앙 권한·인증 port에 연결한 scoped 배포다.
+exact artifact/rootfs/명령·host child/key/journal·listener/peer/operator credential 목적지·mount 내용/namespace inode·권한·타
+workload 영향/rollback을 기존 isolated pilot 승인과 대조하고 같은 승인/diagnostic은 반복하지 않는다. 제품 admin credential을
+모든 node/사용자 Pod에 자동 보급하지 않는다. 실제 GPU/우회/독립 기한/재시작·단절/clock/전체 generation/thread/context 반환·
+같은 LWS 기존 비영 중앙 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC가 남았다. 아래는 당시 이력이다.
+
+## v0.294 GPU controller 상호 TLS 연결
 
 2026-10-05 KST, 기준 `58aefba`. [인증된 실행 연결](runtime-control-transport-v0294.md)과
 [검증 기록](../evidence/runtime-control-transport-v0294-2026-10-05.json)을 우선한다. 원래 GPU node port를 상호 TLS1.3과 exact

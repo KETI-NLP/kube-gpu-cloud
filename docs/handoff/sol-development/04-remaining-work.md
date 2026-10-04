@@ -1,5 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.295 [중앙 현재 권한 연결](../../design/runtime-central-permissions-v0295.md)은 실제 API auth/UoW 조회를
+기존 GPU handler/mTLS·원래 journal에 연결한 로컬 구현이다. 사용자 철회/기한 뒤 새 실행과 pending Dispatch를 차단하되
+현재 운영자·프로젝트 권한이 있는 원래 Known/owned 복구를 보존한다. 조회는 native 권위·새 회계·reservation/Unknown 해제가
+아니다. **다음 P1-O3는 실제 exclusive producer/current provider와 worker/CRI를 이 중앙 권한·인증 경로에 연결한 scoped
+pilot 배포**다. exact artifact/rootfs/명령·host child/key/journal·listener/peer/operator credential 목적지·mount 내용/namespace
+inode·권한·타 workload 영향/rollback을 기존 승인과 대조하며 동일 승인/diagnostic을 반복하지 않는다. 이어 실제 GPU/우회/
+독립 기한/재시작·단절/clock/전체 반환·같은 LWS 기존 비영 정산·다중 노드·동일 설치 P2/P3·고정 RC다. 첫 배포판은 미완료다.
+
 2026-10-05 v0.294 [GPU controller 상호 TLS](../../design/runtime-control-transport-v0294.md)는 같은 원래 custody 아래 현재 peer
 scope와 closed 요청을 검사하고 기존 handler에 위임한다. 로컬 TLS/ELF·OS/BPF/provider fixture를 actual allocation/GPU/정산으로
 승격하지 않는다. **다음 P1-O3는 실제 exclusive producer/current provider와 API/worker/CRI를 이 port에 연결한 scoped pilot

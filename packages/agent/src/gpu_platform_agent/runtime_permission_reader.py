@@ -1,0 +1,150 @@
+"""Current CENTRAL permissions mask a real provider; never grant its GPU rights."""
+
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence import runtime_permissions as contract
+
+from gpu_platform_agent.authority_relay import AuthorityRemote
+from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
+from gpu_platform_agent.scoped_runtime_guard import CurrentRuntime, RuntimeTarget
+
+
+class RuntimePermissionError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimePermissionUnavailable")
+
+
+def check(value):
+    if not value:
+        raise RuntimePermissionError()
+
+
+def reference(target, custody_sha256):
+    value = {
+        "target_sha256": target.sha256,
+        "custody_sha256": custody_sha256,
+        "binding_sha256": digest(target.binding.model_dump(mode="json")),
+        "group_id": target.group_id,
+        "attempt_id": str(target.binding.attempt_id),
+        "allocation_id": target.allocation_id,
+        "generation": target.generation,
+        "rank": target.rank,
+        "cluster_uid": target.scope.cluster_uid,
+        "node_uid": target.scope.node_uid,
+        "boot_id": target.boot_id,
+        "pod_uid": target.pod_uid,
+        "container_id": target.container_id,
+        "spec_sha256": target.spec_sha256,
+        "allocation_sha256": target.allocation_sha256,
+        "start_before": target.start_before.astimezone(UTC).isoformat(),
+        "deadline": target.binding.deadline.astimezone(UTC).isoformat(),
+    }
+    contract.reference(value)
+    return value
+
+
+class RuntimePermissionRemote:
+    """Reuse existing pinned fixed-origin HTTP mechanics, NOT source credential.
+
+    Supply a CURRENT product operator credential; an allocation ingest bearer is
+    not permitted. The existing transport kind is only its reused library slot.
+    No cache or retry. Every request carries a new nonce bound to its response.
+    """
+
+    def __init__(self, transport, *, clock=lambda: datetime.now(UTC)):
+        check(type(transport) is AuthorityRemote and callable(clock))
+        self.transport, self.clock = transport, clock
+
+    def inspect(self, ref, operation, phase):
+        try:
+            before = self.clock()
+            query = {
+                "profile": contract.PROFILE,
+                "nonce": str(uuid4()),
+                "reference": ref,
+                "operation": operation,
+                "phase": phase,
+            }
+            contract.request(query)
+            result = self.transport.request("/internal/v1/runtime-permissions:check", query)
+            contract.response(result, query)
+            after = self.clock()
+            observed = contract.timestamp(result["observed_at"])
+            check(before.tzinfo is not None and after.tzinfo is not None)
+            check(before <= after and after - before <= timedelta(seconds=10))
+            check(before - timedelta(seconds=2) <= observed <= after + timedelta(seconds=2))
+            return result
+        except Exception:
+            raise RuntimePermissionError() from None
+
+
+class CentralRuntimePermissions:
+    """Explicit original authority composition; no positive provider default.
+
+    Request phases derive from the SAME original journal, not network flags. The
+    independent provider must STILL serialize actual ownership/allocation/fence
+    with this custody. Central point-in-time snapshots are not a distributed lock.
+    """
+
+    def __init__(self, authority, target, remote, peer_sha256):
+        from gpu_platform_evidence.node_observation import sha
+
+        check(type(authority) is RuntimeDispatchAuthority and type(target) is RuntimeTarget)
+        check(type(remote) is RuntimePermissionRemote)
+        sha(peer_sha256)
+        self.authority, self.target, self.remote, self.peer_sha256 = (
+            authority,
+            target,
+            remote,
+            peer_sha256,
+        )
+        with authority.lease(target, "state"):
+            check(
+                callable(authority.current_reader)
+                and type(authority.current_reader) is not CentralRuntimePermissions
+            )
+            self.original_reader = authority.current_reader
+            self.ref = reference(target, authority.journal.binding["custody_sha256"])
+            authority.current_reader = self
+
+    def _inspect(self, operation):
+        check(self.authority.current_reader is self)
+        check(self.ref == reference(self.target, self.authority.journal.binding["custody_sha256"]))
+        old = self.authority.journal.state()["operations"].get(operation)
+        # A NEW call writes Dispatch BEFORE I/O. Pending/Unresolved must NOT
+        # downgrade its before/after-effect checks to the recovery-only phase.
+        phase = (
+            "NewAdmission"
+            if operation in contract.ADMISSION and (old is None or old["exit_code"] is None)
+            else "Owned"
+        )
+        return self.remote.inspect(self.ref, operation, phase)
+
+    def authorize(self, peer_sha256, target_sha256, custody_sha256, operation):
+        try:
+            with self.authority.lease(self.target, "state"):
+                check(peer_sha256 == self.peer_sha256 and target_sha256 == self.target.sha256)
+                check(custody_sha256 == self.ref["custody_sha256"])
+                self._inspect(operation)
+        except Exception:
+            raise RuntimePermissionError() from None
+
+    def __call__(self, target, operation):
+        try:
+            with self.authority.lease(target, operation):
+                check(target.sha256 == self.target.sha256)
+                snapshot = self._inspect(operation)
+                # Original native state is read AFTER potentially slow HTTP I/O.
+                current = self.original_reader(target, operation)
+                check(type(current) is CurrentRuntime)
+                return replace(
+                    current,
+                    permission_current=current.permission_current
+                    and snapshot["permission_current"],
+                    ownership_current=current.ownership_current and snapshot["ownership_current"],
+                )
+        except Exception:
+            raise RuntimePermissionError() from None

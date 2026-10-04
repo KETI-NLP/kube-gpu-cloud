@@ -1,0 +1,126 @@
+"""Read-only current operator/user/group policy; NOT a native execution grant."""
+
+from uuid import UUID
+
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import digest
+from gpu_platform_evidence import runtime_permissions as contract
+
+from gpu_platform.application.user_serving import current_intent
+from gpu_platform.application.user_workloads import UserWorkloadService
+from gpu_platform.domain.models import Problem
+
+
+def check(value):
+    if not value:
+        raise Problem("RuntimePermissionChanged", 409, "원래 실행 주체와 현재 정책을 확인하세요.")
+
+
+class RuntimePermissionService:
+    def __init__(self, uow):
+        self.uow = uow
+
+    def inspect(self, credential, values):
+        try:
+            contract.request(values)
+        except (ValueError, TypeError, KeyError):
+            raise Problem(
+                "RuntimePermissionInvalid", 422, "실행 권한 조회 계약과 다릅니다."
+            ) from None
+        ref = values["reference"]
+        with self.uow() as u:
+            actor = UserWorkloadService.actor(u, credential, exclusive=True)
+            u.identity.require_admin(actor)
+            original = u.serving_groups.by_id(UUID(ref["group_id"]))
+            if original is None or original["tenant_id"] != actor.tenant_id:
+                raise Problem("NotFound", 404, "접근 가능한 실행 주체가 없습니다.")
+            u.identity.authorize(
+                actor,
+                original["project_id"],
+                "cancel",
+                u.serving.get(actor, original["deployment_id"])["owner_id"],
+            )
+            # Same lock order as serving mutations. No transaction is held over
+            # node/native I/O; this is a point-in-time read, not distributed fence.
+            u.credit_execution.lock(actor.tenant_id)
+            deployment = u.serving.get(actor, original["deployment_id"], lock=True)
+            group = u.serving_groups.get(actor.tenant_id, deployment["id"], lock=True)
+            w = u.workloads.get(actor, group["workload_id"], lock=True)
+            check(str(group["id"]) == ref["group_id"] and deployment["profile"] == "user-lws-v1")
+            try:
+                b = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
+                check(len(b.nodes) == 2 and b.queue is not None)
+                check(ref["binding_sha256"] == digest(b.model_dump(mode="json")))
+                check(ref["attempt_id"] == str(group["attempt_id"]) == str(b.attempt_id))
+                check(ref["cluster_uid"] == str(b.cluster_uid) == group["binding"]["cluster_uid"])
+                check(
+                    group["binding"]["namespace"] == b.namespace.name
+                    and group["binding"]["namespace_uid"] == str(b.namespace.uid)
+                    and group["binding"]["scope_id"] == str(b.scope_id)
+                    and group["binding"]["queue"] == b.queue.name
+                    and group["binding"]["queue_uid"] == str(b.queue.uid)
+                )
+                node = b.nodes[ref["rank"]]
+                check(ref["node_uid"] == str(node.uid))
+                check(
+                    group["binding"]["ranks"]
+                    == [
+                        {
+                            "node_name": n.name,
+                            "node_uid": str(n.uid),
+                            "architecture": n.architecture,
+                        }
+                        for n in b.nodes
+                    ]
+                )
+                check(contract.timestamp(ref["start_before"]) == group["start_before"])
+                check(contract.timestamp(ref["deadline"]) == group["deadline"] == b.deadline)
+                target_body = {
+                    "binding": b.model_dump(mode="json"),
+                    **{
+                        name: ref[name]
+                        for name in (
+                            "group_id",
+                            "allocation_id",
+                            "generation",
+                            "rank",
+                            "boot_id",
+                            "pod_uid",
+                            "container_id",
+                            "spec_sha256",
+                            "allocation_sha256",
+                        )
+                    },
+                    "start_before": contract.timestamp(ref["start_before"]).isoformat(),
+                }
+                check(digest(target_body) == ref["target_sha256"])
+                check(ref["generation"] <= w["generation"])
+            except (ValueError, TypeError, KeyError, IndexError):
+                raise Problem(
+                    "RuntimePermissionChanged", 409, "원래 실행 바인딩과 다릅니다."
+                ) from None
+            now = u.credit_management.now()
+            if values["phase"] == "NewAdmission":
+                check(w["desired"] == "Run" and ref["generation"] == w["generation"])
+                check(group["state"] == "Submitted" and group["lws_uid"] is not None)
+                check(now < group["start_before"] and now < group["deadline"])
+                owner = u.identity.for_admission(actor.tenant_id, deployment["owner_id"])
+                u.identity.authorize(owner, group["project_id"], "submit")
+                check(not u.identity.workload_revoked(w))
+                _, policy = current_intent(u, owner, deployment)
+                check(policy["policy_sha256"] == b.policy_sha256)
+                reservation = u.policy.lock_reservation(group["attempt_id"])
+                check(reservation is not None and reservation["state"] != "Released")
+                check(w["credit_enforced"] and u.credit_execution.mode(actor.tenant_id)["enabled"])
+            result = {
+                "profile": contract.PROFILE,
+                "request_sha256": digest(values),
+                "target_sha256": ref["target_sha256"],
+                "custody_sha256": ref["custody_sha256"],
+                "observed_at": now.isoformat(),
+                "permission_current": True,
+                "ownership_current": True,
+                **contract.CEILING,
+            }
+            contract.response(result, values)
+            return result  # no commit, audit, grant, history or accounting mutation

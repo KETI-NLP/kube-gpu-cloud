@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.295 [중앙 현재 권한 연결](../../design/runtime-central-permissions-v0295.md)의 private proof/wheel7은 /tmp/gp295.h5lf5Q다.
+현재 제품 운영자 credential로 고정 HTTPS origin/private CA를 사용해야 하며 allocation ingest bearer를 대신 쓰지 않는다.
+개발 loopback HTTP/API/TLS와 새 /tmp PostgreSQL만 사용했고 실제 pilot Secret·host child·listener·GPU·managed DB는 변경하지
+않았다. 원래 native reader를 mandatory로 조립하고 중앙 조회 뒤 다시 읽는다. 중앙 True는 native False를 승격하지 않는다.
+
+phase는 같은 원래 journal에서 계산한다. admission의 exit_code=None은 intent 뒤라도 NewAdmission이며, 권한 철회/응답 유실
+뒤 Unresolved는 다시 실행하지 않는다. Known/owned 복구는 현재 운영자/프로젝트 권한과 원래 target/custody를 유지하고
+launch source/시간 상실과 분리한다. 중앙 조회는 분산 원자 fence나 물리 소유/반환 증거가 아니다. 원래 source/key/outbox/Gap/
+Unknown/Credit/slot을 바꾸지 않는다. SQL001..062·uv.lock·원본11·동결45·capture/raw와 기존 runtime20모듈/회계 구현을
+보존하며35DB 기동/migrate0이다. product v0.259/schema062는 이번 재조회가 아니다. 다음 실제 producer/worker/CRI 연결과
+scoped 배포·GPU/장애/전체 반환·같은 LWS 기존 비영 정산·다중 노드·동일 설치 P2/P3·고정 RC가 남았다.
+
 v0.294 [GPU controller 상호 TLS](../../design/runtime-control-transport-v0294.md)의 proof/wheel7은 /tmp/gp294.jF8M2v다. 개발
 loopback 시험만 하며 실제 pilot listener·host child·Secret·GPU·원래 source/key/outbox/Gap/Unknown은 변경하지 않는다.
 server는 이미 accept된 socket만 처리하므로 배포가 listener/concurrency·분리 peer credential·current authorize/provider를

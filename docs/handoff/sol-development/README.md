@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.294:** [GPU controller 상호 TLS 연결](../../design/runtime-control-transport-v0294.md)과
+**최신 v0.295:** [GPU 실행의 중앙 현재 권한](../../design/runtime-central-permissions-v0295.md)과
+[검증 기록](../../evidence/runtime-central-permissions-v0295-2026-10-05.json)을 우선한다. 현재 제품 운영자·프로젝트와 원래
+사용자 제출 정책을 기존 GPU handler/mTLS에 연결했다. pending Dispatch는 새 실행 정책 검사를 유지하고 Known/owned 복구는
+현재 운영자 권한과 원래 실행을 검사한다. 중앙 True로 native allocation/source/deadline/fence를 승격하지 않는다. 실제 pilot
+배포·GPU/전체 반환·LWS 비영 정산 수용은 아니며 다음 P1-O3는 실제 exclusive producer/current provider·worker/CRI의 scoped
+배포다. 이어 GPU/장애/전체 반환·같은 LWS 기존 중앙 정산·다중 노드·동일 설치 P2/P3·고정 RC이며 첫 배포판은 미완료다.
+
+**v0.294 이력:** [GPU controller 상호 TLS 연결](../../design/runtime-control-transport-v0294.md)과
 [검증 기록](../../evidence/runtime-control-transport-v0294-2026-10-05.json)을 우선한다. 원래 target의 authenticated controller
 호출·현재 peer scope/permission·유실/경쟁/재시작을 로컬 TLS로 연결했다. 실제 producer/API·worker·CRI/GPU 배포·LWS 정산
 수용은 아니며 다음 P1-O3는 이 port의 실제 current provider·실행 경로 연결과 scoped 배포다. 이어 actual GPU/장애/전체 반환·

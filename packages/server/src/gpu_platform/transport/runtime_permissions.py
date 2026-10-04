@@ -1,0 +1,24 @@
+"""Operator-only policy read; phase is NOT a native permission bypass."""
+
+from typing import Literal
+
+from fastapi import Header
+
+from gpu_platform.application.runtime_permissions import RuntimePermissionService
+from gpu_platform.transport.schemas import Input
+
+
+class RuntimePermissionInput(Input):
+    profile: Literal["gpu-platform-runtime-permission-check/v1"]
+    nonce: str
+    reference: dict
+    operation: str
+    phase: Literal["NewAdmission", "Owned"]
+
+
+def register_runtime_permissions(app, service, run, token):
+    manager = RuntimePermissionService(service.uow)
+
+    @app.post("/internal/v1/runtime-permissions:check")
+    def inspect(body: RuntimePermissionInput, authorization: str | None = Header(default=None)):
+        return run(lambda: manager.inspect(token(authorization), body.model_dump(mode="json")))

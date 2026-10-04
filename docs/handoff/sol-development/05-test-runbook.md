@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.295 [중앙 현재 권한 연결](../../design/runtime-central-permissions-v0295.md)의 신규 파일은
+`tests/test_runtime_permission_api.py`와 `tests/test_runtime_permission_reader.py`다. v0.294 관련35파일에 이2파일과
+administration·oidc_identity·oidc_verifier·user_serving·serving_groups·quota_accounting·credit_execution·user_workloads의
+기존8파일을 더한45파일을 최종 관련 범위로 사용한다. 신규55개는 실제 API 인증/새 /tmp PostgreSQL·loopback mTLS·sealed ELF에
+OS/BPF/allocation provider fixture를 연결한다. OIDC 서명/DB 권한, 사용자/운영자/프로젝트 철회, 원래 기한/취소 generation,
+pending Dispatch 전후 검사, 32경쟁, Known/Unresolved·원래 owned 복구와 native False 보존을 확인한다.
+
+최종 관련45파일 수집/실행/통과1,921/1,921/1,921·1,005.30초·실패/오류/건너뜀0·경고2다. 신규55개를 이 최종에 포함했다.
+fresh offline 제품7/의존성31/module7/console26·payload534·별도 fresh wheel-only 신규 module4 import·Ruff/format7·mypy4·
+SQL/lock63·원본11·동결45·capture/raw·기존 runtime20모듈/중앙 회계를 대조했고 잔여 증분 pytest/새 /tmp PG/native process0이다.
+소스/시험 안정화 후 최종 관련 실행을 시작하고 동일 실행의 terminal 결과를 끝까지 읽는다. 중간52통과/1실패·초기 import/fixture
+오류·보정4통과를 최종에 합산하지 않는다. 전체7,410은 수집만이며 실제 통과로 표현하지 않는다. 실제 최종 결과·JUnit/source/
+wheel hash와 fresh offline 설치는 [검증 JSON](../../evidence/runtime-central-permissions-v0295-2026-10-05.json) 및 최신 status를
+대조한다. DB는 새 /tmp fixture만 사용하고35DB는 기동/migrate하지 않는다. 새 wheel의 실제 배포나 GPU/정산 수용은 아니다.
+다음 실제 producer/worker/CRI scoped 배포·GPU/장애/전체 반환·LWS·동일 설치 P2/P3·고정 RC를 검증한다.
+
 v0.294 [인증된 GPU controller](../../design/runtime-control-transport-v0294.md)는 v0.293 관련34파일에
 `tests/test_runtime_control_transport.py`를 추가한35파일이다. 신규44개는 실제 loopback mTLS/원래 signed journal·sealed ELF를
 사용하지만 OS/BPF/current provider는 fixture다. focused44/44·39.34초, 초기32/26.72초는 최종에 합산하지 않는다.

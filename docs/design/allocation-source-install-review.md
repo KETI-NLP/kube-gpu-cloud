@@ -1,5 +1,13 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.295는 [중앙 현재 권한 연결](runtime-central-permissions-v0295.md)을 우선한다. 기존 handler/mTLS와 같은 원래 journal에
+현재 제품 운영자·사용자 정책 조회만 추가했고 실제 cluster/host child/unit/GPU/Secret/managed DB/중앙 회계·원래 source/
+key/outbox/Gap/Unknown 변경0이다. 조회의 중앙 소유 관계는 물리 장치 custody나 독립 fence 권위가 아니다. 실제 배포는 원래
+native provider와 별도 제품 운영자 credential을 공급해야 하며 source ingest token을 전용하지 않는다. exact artifact/rootfs/
+명령·host child/key/journal 지속성·listener/peer/operator credential 목적지·mount 내용/namespace inode·권한·타 workload 영향/
+rollback을 기존 isolated pilot 승인과 대조한다. 동일 승인/diagnostic을 반복하지 않고 실제 producer/worker/CRI·GPU/LWS·
+동일 설치 P2/P3·고정 RC로 이어간다. 신규 host/global runtime/helper mount·privilege 변경을 이번 수용으로 해석하지 않는다.
+
 v0.294는 [GPU controller 상호 TLS](runtime-control-transport-v0294.md)를 우선한다. bounded accepted-socket port의 구현·
 loopback 인증/복구 시험만 했으며 실제 listener/host child/key/journal·Secret/권한/mount/전역 runtime/GPU/중앙 회계 변경0이다.
 trusted 배포가 기존 승인에 exact 대상·artifact/명령/지속성·listener와 peer credential 목적지·mount 내용/namespace inode·권한/

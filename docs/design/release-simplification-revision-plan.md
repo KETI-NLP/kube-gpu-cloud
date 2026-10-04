@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.295 [중앙 현재 권한 연결](runtime-central-permissions-v0295.md)은 기존 사용자 정책·Credit 보호·handler와
+원래 journal을 재사용한다. 중앙 조회/nonce를 새 권위·회계·grant store로 만들지 않는다. pending Dispatch는 실행 전후의 신규
+정책 검사를 유지하고, Known/owned 복구는 사용자 launch 철회/시간 손실과 현재 운영자 권한을 구분한다. 이 분리는 불필요한
+복구 차단을 줄이지만 native ownership/allocation/source/deadline/fence를 완화하지 않는다. 다음 실제 exclusive producer/
+current provider·worker/CRI의 scoped 배포와 GPU/전체 반환·같은 LWS 비영 중앙 정산·동일 설치 P2/P3·고정 RC를 수행한다.
+로컬 API/TLS/ELF 결과로 실제 수용 범위를 축소하거나 선택 기능을 추가하지 않는다.
+
 2026-10-05 v0.294 [GPU controller 상호 TLS](runtime-control-transport-v0294.md)는 기존 journal/handler에 인증된 요청을
 연결한다. 현재 controller 권한과 Known/Unresolved·owned 복구 조건을 분리하여 보존하며 별도 store/회계/default authority는
 없다. 다음은 actual exclusive producer/current provider·API/worker/CRI의 scoped 배포와 GPU/LWS·동일 설치 P2/P3·고정 RC다.
