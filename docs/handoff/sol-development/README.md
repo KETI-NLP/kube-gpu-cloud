@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.288:** [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md)와
+**최신 v0.289:** [노드 실행 경로 조립](../../design/runtime-handler-v0289.md)과
+[검증 기록](../../evidence/runtime-handler-v0289-2026-10-04.json)을 우선한다. 기존 journal/installer/source head/OCI/native를
+같은 custody/target에 조립했다. 새 launch만 production Receipt/source를 요구하고 Known/Unresolved·owned 복구/State는
+단절된 launch source/OS 때문에 막지 않는다. 신규43·관련1,118/1,118·전체6,898 수집만이며 실제 node 경로 metadata 읽기와
+local sealed ELF/API/DB 시험을 구분한다. 실제 handler/권한 있는 allocation/fence/GPU·LWS 비영 정산 수용은 아니다.
+다음 P1-O3는 executable/bootstrap·offline artifact·원래 key/journal의 분리 runtime child·system manager/native 호출과
+실제 producer/device 정책/API/worker/CRI 연결·scoped pilot 배포/장애/GPU 수용이다. 같은 metadata/승인은 반복하지 않는다.
+이어 같은 LWS 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC이며 첫 배포판은 미완료다.
+package v0.263·actual image v0.259/schema062·기존 중앙 회계/Unknown·raw/key/outbox/Gap을 유지한다.
+
+**v0.288 이력:** [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md)와
 [검증 기록](../../evidence/systemd-deadline-install-v0288-2026-10-04.json)을 우선한다. 기존 signed journal/custody에
 원래 unit pin을 성공 Receipt 전에 보존하고 Unresolved 무재실행·원래 pin 정리·마지막 OS I/O 뒤 현재 권한을 연결했다.
 신규51·관련1,075/1,075·전체6,855 수집만이다. 실제 dev user-manager CPU 정상/유실2시험과 unit6개 정리는 수용했지만

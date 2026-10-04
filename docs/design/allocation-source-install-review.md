@@ -1,5 +1,14 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.289 현재 판단은 [노드 실행 경로 조립](runtime-handler-v0289.md)을 우선한다. 기존 custody·OS 설치·current head·
+OCI/native를 조립했지만 executable/CRI 연결·실제 allocation producer·node 배포는 미완료다. 실제 workstation1의
+`/var/lib/gpu-platform`와 boundary-observer는 root0:0/0755이며 별도 runtime-custody child는 없었다. 기존 관측 경로를
+runtime root로 전용하지 않는다. DBus/cgroup/기존 containerd 경로 metadata 읽기2exec/최종1exec·host/cluster 변경0이다.
+다음은 고정 offline artifact/executable과 target별0700 runtime child/0600 key·journal 지속성·system-manager/native 호출
+mount/주체·payload/build SHA·rollback을 실제 producer/device 정책/API/worker/CRI 연결 산출물에 고정하고 기존 격리
+pilot 승인에 대조하는 것이다. 경로 존재/부재와 socket 모드가 설치/쓰기/권한 확장을 승인하지 않는다. 기존 readOnly helper를
+몰래 writable로 바꾸거나 전역 RKE2/containerd를 변경하지 않는다. 같은 metadata/승인을 반복하지 않으며 GPU/LWS·P2/P3·RC는 남는다.
+
 v0.288 현재 판단은 [설치와 재시작 복구](systemd-deadline-install-v0288.md)를 우선한다. 동일 custody/journal의
 unit 설치·원래 pin 관측·Known/Unresolved 재개·owned stop을 구현했고 실제 dev user-manager CPU 정상/유실2시험·
 최종 unit6개 정리를 수용했다. production node unit·actual allocation/fence/GPU 권한이나 LWS 정산 수용은 아니다.

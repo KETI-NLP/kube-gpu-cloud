@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.289 [노드 실행 경로 조립](../../design/runtime-handler-v0289.md): v0.288의26파일에
+`tests/test_runtime_handler.py`를 추가한 최종27파일이다. 신규43·수집/실행/통과1,118/1,118/1,118·333.92초·
+실패/오류/건너뜀0·경고2, 전체6,898는1.60초 수집만이다. [검증 JSON](../../evidence/runtime-handler-v0289-2026-10-04.json)의
+JUnit/source SHA를 확인한다. sealed ELF는 실제 transport fixture이지 container/GPU가 아니고 OS/provider는 시험용이다.
+새 /tmp PostgreSQL·실제 TestClient/API auth/UoW에서 source revoke/rotate와 Create 이후 Start 차단·usage report0을 확인했다.
+usage0은 비정산 경계이며 실제 LWS 비영 정산 수용이 아니다. 최초31통과/1실패는 State의 기존 `state` 필드로 assertion을
+보정했다. 중간32/43·focused43과 최종 관련 결과를 합산하지 않는다.
+
+실제 기존 helper에서 전후 node/helper UID·boot/Ready·pods/exec 권한을 고정하고 exact host stat metadata만 읽었다.
+초기 후보1exec·최종 원래 app/관측 root 및 제안 child1exec를 보존했으며 생성/unit/native container/GPU 시험0이다.
+no-site 의존성 조회 false를 host 전체 부재로 표현하지 않는다. Ruff/format2·mypy1·SQL/lock63·원본11·동결45 보존이다.
+다음은 executable/bootstrap/offline artifact·분리 runtime child·실제 producer/API/worker/CRI 조립과 scoped pilot
+설치·재시작/단절/clock·GPU 우회/전체 반환·LWS 비영 중앙 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC다.
+
 v0.288 [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md): v0.287의25파일에
 `tests/test_systemd_deadline_install.py`를 추가한 최종26파일 범위다. 신규51·최종 수집/실행/통과1,075/1,075/1,075·
 300.06초·실패/오류/건너뜀0·경고2, 전체6,855는1.55초 수집만이다. JUnit/source SHA와

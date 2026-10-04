@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-05 v0.289 [노드 실행 경로 조립](../../design/runtime-handler-v0289.md): 같은 target/custody의 설치 Receipt·
+source head·OCI/native 호출과 복구를 구현했다. 신규43·관련1,118/1,118·전체6,898 수집만이며 로컬 ELF/API/DB fixture를
+actual allocation/fence/GPU 수용으로 승격하지 않는다. 실제 workstation1 app/관측 root와 제안 runtime child·DBus/cgroup
+경로 metadata를 읽었고 host/cluster/unit/GPU/DB/회계 변경0이다. **다음 P1-O3는 executable/bootstrap·고정 offline artifact·
+분리 runtime child의 owner/key/journal 지속성·system manager/native 경계를 실제 producer/device 정책/current source와
+API/worker/CRI에 연결한 scoped pilot 배포/검증**이다. exact path/mount/권한/rollback/타 workload 영향을 기존 승인에
+대조한다. 기존 readOnly helper/전역 정책을 몰래 변경하지 않으며 같은 metadata/승인은 반복하지 않는다.
+이어 실제 재시작/단절/clock·GPU 우회/전체 generation/thread 반환·같은 LWS 기존 비영 정산·지원 GPU 다중 노드·
+동일 설치 P2/P3·RC다. 새 handler 미배포·첫 배포판 미완료이며 아래는 당시 이력이다.
+
 2026-10-04 v0.288 [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md): 같은 signed journal/custody의
 unit 설치·원래 InvocationID 내구 관측·성공/Unresolved 재개·원래 pin 정리를 로컬 구현했다. 마지막 OS I/O 뒤 현재 권한을
 검사하며 production gate factory도 권한을 올리지 않는다. 신규51·관련1,075/1,075·전체6,855 수집만이다.

@@ -1,4 +1,30 @@
-# v0.288 현재 상태 — OS 기한 설치와 재시작 복구
+# v0.289 현재 상태 — 노드 실행 경로 조립
+
+2026-10-05 KST 검증 종료, 2026-10-04 착수, 기준 `971a6fe`. [노드 실행 경로 조립](runtime-handler-v0289.md)과
+[검증 기록](../evidence/runtime-handler-v0289-2026-10-04.json)을 우선한다. 기존 authority/journal·installer·current head·
+production OS Receipt·OCI cgroup·sealed native를 같은 target/custody로 조립했다. 새 launch만 두 성공한 원래 unit pin과
+source reader를 요구하며 OS→source→provider→clock 검사를 재사용한다. Known/Unresolved·owned 복구·fresh State는
+source/OS 단절에 불필요하게 의존하지 않는다. 실제 allocation/fence/deadline 권한을 새로 부여하지 않는다.
+
+신규43의 sealed ELF fixture·32경쟁·원래 journal 재시작·권한 철회·source 정책 변경·helper·State와 새 /tmp PostgreSQL의
+실제 API auth/UoW source 철회/회전 연결을 검증했다. 최종 관련27파일 수집/실행/통과1,118/1,118/1,118·333.92초·
+실패/오류/건너뜀0·경고2다. 전체6,898는1.60초 수집만이다. 중간31통과/1실패는 State의 기존필드 assertion 오류를
+보정했고 중간32/43·focused43을 최종 집계에 합산하지 않는다. native ELF는 container가 아니며 긍정 provider/OS 응답은 시험용이다.
+
+실제 workstation1의 전후 node/helper UID·boot/Ready/권한을 재검사해 기존 app/관측 root0:0/0755와 별도
+`/var/lib/gpu-platform/runtime-custody` child 부재·DBus/cgroup/containerd 경로 metadata를 읽었다. 초기 후보와 최종
+조회 총2exec/최종1exec이며 host/cluster 설정·unit·runtime child·GPU·Secret·DB·회계/Unknown 변경0이다.
+Python의 no-site cryptography 조회 false를 host 전체 dependency 부재로 해석하지 않는다. 기존 readOnly helper는 그대로다.
+
+Ruff/format2·mypy1·SQL/lock63·원본11·동결45·capture/raw/key/outbox/Gap을 보존했다. 기존 journal schema/replay·
+중앙 usage/release·원장·Credit은 변경하지 않았다. package v0.263·actual image v0.259/schema062이며 새 handler는 미배포다.
+다음 P1-O3는 executable/bootstrap·고정 offline artifact·분리 target child owner/key/journal 지속성·system manager/
+native 호출 경계를 실제 producer/device 정책/current source와 API/worker/CRI에 연결하고 scoped pilot에 배포하는 것이다.
+정확한 path/mount/주체·영향/rollback을 기존 승인에 대조하며 같은 metadata/승인 질문은 반복하지 않는다.
+이어 manager/handler 재시작·단절/clock·GPU 우회/전체 generation/thread 반환·같은 LWS 기존 비영 정산·지원 GPU
+다중 노드·동일 설치 P2/P3·고정 전체 RC다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.288 OS 기한 설치와 재시작 복구
 
 2026-10-04 KST, 기준 `d5ab72e`. [설치와 재시작 복구](systemd-deadline-install-v0288.md)와
 [검증 기록](../evidence/systemd-deadline-install-v0288-2026-10-04.json)을 우선한다. 기존 runtime custody/signed journal에

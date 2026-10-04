@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.289 [노드 실행 경로 조립](runtime-handler-v0289.md)은 따로 준비된 기존 journal·installer·head·OCI/native를
+하나의 진입점으로 연결한다. 새 회계/store/authority를 만들지 않고 신규 launch와 Known/Unresolved·owned 복구/State의
+조건을 분리한다. 현재 권한/CAS/원래 pin과 기한 검사는 재사용하며 metadata/ACK로 실제 권한을 올리지 않는다.
+신규43·관련1,118/1,118·전체6,898 수집만·실제 node stat 읽기와 로컬 ELF/API/DB를 구분했다. 완료한 로컬 조립/metadata를
+닫고 다음은 executable/bootstrap/offline artifact·분리 runtime child·실제 producer/API/worker/CRI 연결과 scoped pilot
+설치·재시작/단절/clock·GPU 우회/전체 반환·LWS 기존 비영 정산이다. exact host 영향/주체/지속성/rollback을 기존 승인에
+대조하고 같은 질문/읽기/ACK를 반복하지 않는다. 지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC의 첫 배포판 종료 조건을 유지한다.
+
 2026-10-04 v0.288 [설치와 재시작 복구](systemd-deadline-install-v0288.md)는 기존 signed journal/custody와
 OS 계획을 재사용한다. 새 store/authority/회계기를 만들지 않고 원래 InvocationID를 Receipt 전 보존하여 응답 유실 뒤
 재설치하지 않으며 원래 pin으로만 정리한다. 마지막 OS 조회 뒤 권한 재검사는 필수 경계로 유지한다.

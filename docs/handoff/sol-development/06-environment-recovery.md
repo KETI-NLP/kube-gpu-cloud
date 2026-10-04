@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.289 [노드 실행 경로 조립](../../design/runtime-handler-v0289.md)의 private proof는 /tmp/gp289.zUuCop다.
+handler는 동일 native target/custody·production unit Receipt·source registration/session/max_age·OCI 부모를 보존한다.
+재시작 때 원래 journal/key·root/bundle pin/target/plan을 그대로 재개하고 Known/Unresolved를 재실행하지 않는다.
+source 없는 recovery-only 조립은 가능하지만 새로운 launch에는 쓰지 않는다. source/OS 단절은 owned 복구/State를
+막지 않으며 현재 permission/ownership·native 신원 검사는 유지한다. Unknown/Credit/slot·원래 Gap은 해제하지 않는다.
+
+실제 최종 stat projection은 placement-current.json, 초기 별도 후보 projection은 placement-final.json에 보존한다.
+이름을 혼동하여 초기 자료를 현재 경로 판정으로 쓰지 않는다. 현재 app/관측 root0:0/0755는 유지했고 제안된
+`/var/lib/gpu-platform/runtime-custody`는 없었으며 생성하지 않았다. root/DBus metadata는 쓰기/권한/설치 승인이 아니다.
+기존 readOnly helper·source/Secret/key·host/global config·GPU·managed DB·중앙 회계 변경0이다. 보존35DB는 기동/migrate하지
+않고 새 /tmp PostgreSQL만 사용했다. 관련1,118/1,118·전체6,898 수집만·SQL/lock63·원본11·동결45·capture/raw/key/outbox 보존이다.
+다음은 exact offline artifact/executable·target child0700/파일0600·원래 key/journal 지속성·system manager/native mount/주체·
+rollback을 기존 pilot 승인에 대조한 실제 producer/handler 배포다. source root를 runtime root로 전용하거나 기존 CRI root/
+전역 정책을 변경하지 않는다. 이어 GPU/LWS 비영 정산·다중 노드·동일 설치 P2/P3·RC이며 첫 배포판은 미완료다.
+
 v0.288 [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md)의 private proof는 /tmp/gp288.Juikny다.
 최종 success.i5_j6pe5/loss.5qbuisg4는 원래 key/plan/target/custody와 install-journal을 재개했다. 새로운 진단 key는 private
 `install.key`의 raw32바이트이고 출력/커밋하지 않는다. source signing key/Secret는 읽지 않았다. 원래 unit InvocationID는
