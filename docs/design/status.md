@@ -1,4 +1,23 @@
-# v0.283 현재 상태 — OCI 기한 연결과 실제 container 시험
+# v0.284 현재 상태 — native State와 PID 연결
+
+2026-10-04 KST, 기준 `8de48a5`. [구현 계약](native-runtime-state-v0284.md)과
+[검증 기록](../evidence/native-runtime-state-v0284-2026-10-04.json)을 우선한다. 고정 sealed native State의
+64KiB 출력과 typed ID/status/PID를 기존 custody 아래에 연결하고 읽기·consumer 전후 권한/소유·clock을 재검사한다.
+State는 journal 이력/캐시를 추가하지 않으며 기존 bounded reader·signed journal·중앙 회계를 재사용한다.
+
+실제 개발 host rootless CPU container에서 sealed State3회·같은 lease의 원래 PID pin·signed journal 재시작·
+원래45초 기한의 pidfd2개 종료·helper 성공·stopped/Delete·unit5개 정리를 수용했다. events ENODEV는 null이며
+Create/Start는 직접 CPU 진단 경로이지 sealed 생산 launch가 아니다. 실제 pilot GET은 head16/Gap·실행/회계 false를
+확인했으며 positive source/allocation 권한으로 연결하지 않았다. 실제 node/GPU/회계·Unknown 변경은 없다.
+
+신규43·최종 관련17파일829/829/829·90.88초·실패/오류/건너뜀0·경고2, 전체6,649는 수집만이다.
+Ruff/format5·mypy3·SQL/lock63·원본11·동결45·capture를 보존한다. 다음 P1-O3는 actual allocation/source current
+reader·같은 custody 연결, node handler의 권한/지속성/config/reload/rollback 영향 대조와 sealed Create/Start bundle
+FD 검증이다. 이어 GPU 허용·우회/단절/restart/manager/clock fault/모든 generation/thread·사용자 LWS 비영 중앙
+정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 전체 RC를 수용한다. 같은 승인/읽기/ACK/설치를 반복하지 않는다.
+package v0.263·actual image v0.259/schema062·첫 배포판 미완료다. 아래는 이력이다.
+
+## v0.283 OCI 기한 연결과 실제 container 시험
 
 2026-10-04 KST, 기준 `98ce950`. [OCI 기한 연결](oci-deadline-v0283.md)과
 [검증 기록](../evidence/oci-deadline-v0283-2026-10-04.json)을 우선한다. spec SHA/resource 이름의 hash 순환을 제거하고

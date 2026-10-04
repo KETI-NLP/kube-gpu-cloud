@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.283:** [OCI 기한 연결](../../design/oci-deadline-v0283.md)과
+**최신 v0.284:** [native State와 PID 연결](../../design/native-runtime-state-v0284.md)과
+[검증 기록](../../evidence/native-runtime-state-v0284-2026-10-04.json)을 우선한다. bounded64KiB/typed State·같은
+custody의 전후 현재 권한 검사와 trusted PID consumer를 구현했다. 실제 dev CPU의 sealed State3회·원래 PID pin·
+signed journal 재시작·OS 기한 종료·unit5개 정리를 수용했다. 실제 pilot GET은 head16/Gap·실행/회계 false다.
+신규43·관련829/829·전체6,649 수집만이다. 다음은 actual allocation/source current reader·node handler 영향/권한/
+지속성·sealed Create/Start bundle FD 검증, 이어 GPU 전체 반환·LWS 비영 중앙 정산·지원 GPU 다중 노드·동일 설치
+P2/P3·고정 RC다. 같은 승인은 반복하지 않는다. 이 조회나 CPU fixture는 allocation/fence 권한이 아니다.
+첫 배포판은 미완료다.
+
+**v0.283 이력:** [OCI 기한 연결](../../design/oci-deadline-v0283.md)과
 [검증 기록](../../evidence/oci-deadline-v0283-2026-10-04.json)을 우선한다. OCI spec/resource 이름 순환을 제거하고
 native custody에 선택 exact cgroup gate·kernel boot/start/exe/pidfd·domain/threaded 읽기를 연결했다.
 실제 개발 host rootless CPU container1개 Create/Start·원래 기한의 process2개 종료·helper exited 성공·stopped/Delete·

@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.284 현재 판단은 [native State와 PID 연결](native-runtime-state-v0284.md)을 우선한다. 같은 dev CPU 범위의
+sealed State/PID·기존 journal 재시작을 수용했고 정확한 user unit5개를 정리했다. 실제 pilot source GET은 기존
+head16/Gap·실행/회계 false이며 node host에 새 handler·권한·config/reload를 설치하거나 source를 등록하지 않았다.
+이 negative readback이나 local custody는 실제 allocation/fence 권한이 아니다. 다음은 actual allocation/source current
+reader·같은 custody와 node system-manager handler의 영향/권한/지속성/config/reload/rollback 대조다. sealed
+Create/Start의 bundle FD 저장 경로도 실제 확인한다. 같은 승인 질문/읽기/ACK는 반복하지 않는다.
+
 v0.283 현재 판단은 [OCI 기한 연결](oci-deadline-v0283.md)과 [최신 상태](status.md)를 우선한다. 실제 dev host의
 rootless CPU container1개와 고유 user unit5개만 생성·정리했고 global host 권한/정책·서비스·cluster/node·GPU·DB는
 변경하지 않았다. 이는 node root handler의 승인/설치/현재 source/독립 fence/전체 GPU 반환 수용이 아니다.

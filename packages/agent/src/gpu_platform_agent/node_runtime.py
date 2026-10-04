@@ -28,34 +28,45 @@ def bounded_command(args, *, timeout=8, limit=1048576):
         start_new_session=True,
         env={"PATH": "/usr/bin:/bin", "LANG": "C"},
     ) as child:
-        assert child.stdout is not None
+        data, code = bounded_output(child, timeout=timeout, limit=limit)
+        if code:
+            raise OSError("Runtime read failed")
+        return data
+
+
+def bounded_output(child, *, timeout, limit):
+    """Read an already fixed, session-isolated CLI; always reap its process group.
+
+    The caller owns argv, descriptors and environment. This is transport only,
+    not container termination, absence or release evidence.
+    """
+    assert child.stdout is not None
+    try:
+        with selectors.DefaultSelector() as selector:
+            selector.register(child.stdout, selectors.EVENT_READ)
+            data = bytearray()
+            deadline = time.monotonic() + timeout
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not selector.select(remaining):
+                    raise TimeoutError("Runtime read timed out")
+                part = os.read(child.stdout.fileno(), min(65536, limit + 1 - len(data)))
+                if not part:
+                    break
+                data.extend(part)
+                if len(data) > limit:
+                    raise ValueError("Runtime read exceeds limit")
+            code = child.wait(timeout=max(0.01, deadline - time.monotonic()))
+            return bytes(data), code
+    except subprocess.TimeoutExpired:
+        raise TimeoutError("Runtime read timed out") from None
+    finally:
+        # Descendants could retain a pipe after the CLI exits.
         try:
-            with selectors.DefaultSelector() as selector:
-                selector.register(child.stdout, selectors.EVENT_READ)
-                data = bytearray()
-                deadline = time.monotonic() + timeout
-                while True:
-                    remaining = deadline - time.monotonic()
-                    if remaining <= 0 or not selector.select(remaining):
-                        raise TimeoutError("Runtime read timed out")
-                    part = os.read(child.stdout.fileno(), min(65536, limit + 1 - len(data)))
-                    if not part:
-                        break
-                    data.extend(part)
-                    if len(data) > limit:
-                        raise ValueError("Runtime read exceeds limit")
-                if child.wait(timeout=max(0.01, deadline - time.monotonic())):
-                    raise OSError("Runtime read failed")
-                return bytes(data)
-        except subprocess.TimeoutExpired:
-            raise TimeoutError("Runtime read timed out") from None
-        finally:
-            # Also terminate descendants that could retain a pipe after the CLI exits.
-            try:
-                os.killpg(child.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            child.wait()
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        child.wait()
 
 
 class CrictlReader:

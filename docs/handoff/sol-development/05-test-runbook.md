@@ -1,5 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.284 [native State와 PID 연결](../../design/native-runtime-state-v0284.md): 신규43·최종 관련17파일
+829/829/829·90.88초·exit0·실패/오류/건너뜀0·경고2다. 전체6,649는1.58초 수집만이며 선행190/826/829는 합산하지 않는다.
+
+```bash
+.venv/bin/python -m pytest -q \
+  tests/test_native_runtime_state.py tests/test_oci_deadline.py tests/test_systemd_deadline.py \
+  tests/test_runtime_dispatch_journal.py tests/test_boundary_events.py tests/test_scoped_runc.py \
+  tests/test_scoped_runtime_guard.py tests/test_checkpoint_observer.py tests/test_node_observer.py \
+  tests/test_device_observer.py tests/test_allocation_lifecycle.py tests/test_allocation_outbox.py \
+  tests/test_release_outbox.py tests/test_authority_acceptance.py tests/test_authority_relay.py \
+  tests/test_user_lws_compiler.py tests/test_observation_remote.py
+```
+
+DB fixture는 새 /tmp PostgreSQL만 사용한다. 아래 opt-in CPU probe에 `--verify-native-state`를 추가하면 기존
+signed journal의 fresh State/재시작·같은 lease의 원래 PID pin을 검증한다. 새 진단 key만 사용하고 production
+allocation/source/deadline 권한은 false로 유지한다. 실제 fixture5개 unit의 알려진 identity만 정리하고 원문을 보존한다.
+실제 pilot source GET은 기존 bearer·pinned TLS·현재 API UID/권한을 확인한 읽기만이며 ACK/등록/회계 쓰기는 없다.
+다음은 actual current reader/생산 node handler·sealed Create/Start, 이어 GPU/LWS 비영 정산·P2/P3·고정 전체 RC다.
+
 v0.283 [OCI 기한 연결](../../design/oci-deadline-v0283.md): 신규43·최종12파일523/523/523·62.95초·exit0·실패/오류/
 건너뜀0·경고2다. 전체6,606은1.58초 수집만이며 focused182·중간523 두 회·선행 actual 결과는 합산하지 않는다.
 

@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.284 [native State와 PID 연결](../../design/native-runtime-state-v0284.md): 기존 custody 아래에서
+bounded native State·closed ID/status/PID·전후 현재 권한 검사와 원래 PID consumer를 구현했다. 실제 dev CPU의
+sealed State3회·signed journal 재시작·원래 기한 종료·unit5개 정리를 수용했다. 실제 pilot GET은 head16/Gap이며
+positive source/allocation 권한이 아니다. 신규43·관련829/829·전체6,649 수집만이다. **다음 P1-O3는 실제 allocation/
+source current reader·같은 custody 연결·node handler 영향/권한/지속성·sealed Create/Start bundle FD 확인**이다.
+이어 GPU 허용·우회/단절/restart/manager/clock fault/전체 generation/thread·LWS 비영 중앙 정산·지원 GPU 다중
+노드·동일 설치 P2/P3·고정 RC를 수용한다. 같은 질문/읽기/ACK/설치는 반복하지 않으며 첫 배포판은 미완료다.
+
 2026-10-04 v0.283 [OCI 기한 연결](../../design/oci-deadline-v0283.md): spec/resource 이름 순환을 제거하고 native custody의
 선택 exact cgroup gate·boot/start/exe/pidfd·domain/threaded 읽기를 구현했다. 실제 개발 host rootless CPU container1개
 Create/Start·원래 기한의 process2개 종료·helper exited 성공·stopped/Delete·known unit5개 정리를 수용했다.

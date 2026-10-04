@@ -1,0 +1,162 @@
+{
+  "actual": {
+    "developer_CPU": {
+      "absolute_helper_success": true,
+      "allocation_source_deadline_authority_current": false,
+      "container_count": 1,
+      "evidence_level": "developer-rootless-OCI-CPU-not-pilot-authority",
+      "existing_signed_journal_reopened": true,
+      "final_exact_units_not_found": 5,
+      "guardian_cgroup_populated_zero": null,
+      "guardian_events_read_errno": 19,
+      "helper_exit_delay_us": 31081,
+      "journal_State_records_added": 0,
+      "known_invocations_stopped": 3,
+      "launch_fenced": true,
+      "leaf_cgroup_type": "threaded",
+      "local_trial_ownership_only": true,
+      "native_Create_Start_use_sealed_adapter": false,
+      "original_pidfds_exited": 2,
+      "private_rootfs_journal_timer_stamps_retained": true,
+      "processes": 2,
+      "production_GPU_fence_release_settlement_authorized": false,
+      "runc_version": "1.3.5",
+      "runtime_root_entries_after_delete": 0,
+      "same_lease_original_PID_pin": true,
+      "sealed_native_State_reads": 3,
+      "stopped_PID_zero_not_physical_release": true,
+      "transient_user_units": 5,
+      "uid_euid": 1000
+    },
+    "pilot_source": {
+      "API_known_UID_ready_pinned_CA_SNI_verified": true,
+      "accounting_eligible": false,
+      "actual_positive_allocation_source_deadline_current_reader": false,
+      "actual_source_GET": true,
+      "at_utc": "2026-10-04T13:10:55.252085+00:00",
+      "execution_enabled": false,
+      "head_hash": "7ab5e6e9f0d4df3aeb79a59f4958d4824f09c4d4e1a60fb31bb23b1e1d8a0aaf",
+      "head_sequence": 16,
+      "original_signing_key_or_Secret_read": false,
+      "registration_ACK_resource_mutations": 0,
+      "session_id": "82757bc8-19ff-4b40-adfe-989be38c3e30",
+      "state": "Gap"
+    }
+  },
+  "actual_CPU_private_proof_sha256": "6d039536ce665145dd537b336b263194a3f9d251292d7177b85e318a085809ef",
+  "actual_product_image": "v0.259",
+  "baseline_commit": "8de48a5",
+  "checks": {
+    "docs": {
+      "design_files": 333,
+      "design_local_links": 3133,
+      "handoff_files": 9,
+      "handoff_local_links": 692,
+      "missing_links": 0,
+      "fences_balanced": true
+    },
+    "diff_check": "passed",
+    "existing_signed_journal": "bytes-unchanged",
+    "format": "passed-5-files",
+    "mypy": "passed-3-source-files",
+    "ruff": "passed-5-files"
+  },
+  "contract": "gpu-platform-native-State-custody-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "implementation": {
+    "State_history_cache_or_capacity_required": false,
+    "actual_positive_allocation_source_deadline_current_reader": false,
+    "authority_release_settlement_flags": false,
+    "closed_frozen_container_status_PID_projection": true,
+    "existing_bounded_reader_and_strict_JSON_reused": true,
+    "existing_signed_journal_storage_and_custody_bytes_unchanged": true,
+    "legacy_exit_code_only_State_unchanged": true,
+    "new_accountant_authority_SQL_or_journal_engine": false,
+    "same_lease_capture_consumer_post_permission_ownership_clock_checks": true,
+    "stdout_limit_bytes": 65536
+  },
+  "increment": "v0.284",
+  "next": {
+    "GPU_direct_bypass_disconnect_restart_manager_clock_fault_all_generations_threads": true,
+    "LWS_nonzero_existing_settlement_supported_multinode_same_install_P2_P3_fixed_RC": true,
+    "actual_allocation_source_current_reader_same_custody": true,
+    "first_release_complete": false,
+    "node_system_manager_handler_impact_privilege_persistence_config_reload_rollback": true,
+    "sealed_Create_Start_bundle_FD_actual_validation": true,
+    "ticket": "P1-O3"
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "SQL_lock_hashes_verified": 63,
+    "actual_image_updated": false,
+    "capture_receipt_journal_unchanged": true,
+    "cluster_node_config_GPU_managed_DB_original_Secret_key_mutations": 0,
+    "frozen_hashes_verified": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes_verified": 11,
+    "production_accounting_changes": 0,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "scoped_processes_left": {
+      "increment_pytest": 0,
+      "native_adapter": 0,
+      "owned_port_forward": 0,
+      "private_CPU": 0,
+      "tmp_fixture_postgres": 0
+    }
+  },
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/node_runtime.py": "06be6f9204e08820868f69457ff415644f81f93fa1e400b808cabf0fc78f3684",
+    "packages/agent/src/gpu_platform_agent/scoped_runc.py": "b134b38717a3d8e72bde724180ad026c06928e41d2900b34f5b0798266f4bc85",
+    "packages/agent/src/gpu_platform_agent/scoped_runtime_guard.py": "0691e214888411f1a843e47c7aeb24ab39f36ab2266890f236e0fc7e5e839872",
+    "tests/fixtures/scoped_native_fixture.c": "66f2c933b64483f08f490bcc5fceaee06ca9bdce857f9eb55f7322899467d90d",
+    "tests/oci_deadline_cpu_probe.py": "5b7494bb7be89e105491f8349f3221bd628cef6e3af8af3bd7875eaf34d9c49b",
+    "tests/test_native_runtime_state.py": "f55a3e45a069f6300cd25654f0aaf65ebf9738fff31a296cba79d438a739ea10"
+  },
+  "tests": {
+    "coverage": [
+      "closed-JSON-output-no-private-annotation-or-callback-return",
+      "byte-limit-unique-finite-PID-status-identity",
+      "timeout-signal-nonzero-Unknown-not-absence",
+      "revocation-before-after-consumer-clock-regression",
+      "same-lease-competing-revocation",
+      "fresh-State-restart-parallel-no-journal-capacity-FD-cleanup",
+      "existing-native-journal-currentness-usage-release-outbox-LWS-regression"
+    ],
+    "full": {
+      "collect_only": true,
+      "collected": 6649,
+      "executed": 0,
+      "exit_code": 0,
+      "passed": 0,
+      "seconds": 1.58,
+      "stdout_sha256": "53d4029df9a8b2676785d2664c60f3aec0fb1087fd6fb5595f150bb3c4bddf73"
+    },
+    "new": 43,
+    "related": {
+      "collected": 829,
+      "errors": 0,
+      "executed": 829,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 17,
+      "junit_seconds": 90.783,
+      "junit_sha256": "b55d103b63c3fc865cfece2a9d1a934c8970b3d4a7fb77581ca89073571fe06f",
+      "passed": 829,
+      "pytest_seconds": 90.88,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "superseded_not_added": {
+      "focused_passed": 190,
+      "intermediate_actual_CPU_passed": 1,
+      "intermediate_related_passed": [
+        826,
+        829
+      ],
+      "post_formatter_new_passed": 43
+    }
+  }
+}

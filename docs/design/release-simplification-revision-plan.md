@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.284 [native State와 PID 연결](native-runtime-state-v0284.md)은 기존 reader·guard·signed journal을
+재사용해 native State의 closed 출력과 원래 PID consumer만 연결했다. 별도 회계/권위/store engine을 만들지 않는다.
+신규43·관련829/829·전체6,649 수집만이며 실제 dev CPU의 sealed State/재시작·기한 종료와 pilot head16/Gap GET을
+구분한다. 둘을 positive allocation/source나 GPU 반환으로 승격하지 않는다. 다음은 필수 actual current reader와
+node handler·sealed Create/Start 확인, 이어 GPU/LWS 비영 중앙 정산·지원 다중 노드·동일 설치 P2/P3·고정 RC다.
+완료한 조회/ACK/설치와 같은 승인 질문을 반복하지 않고 첫 배포판 종료 조건을 유지한다.
+
 2026-10-04 v0.283 [OCI 기한 연결](oci-deadline-v0283.md)은 실제 CPU 실행을 가로막는 spec/resource hash 순환을 제거했다.
 full spec/anchor/native custody SHA는 유지하고 기존 중앙 권위/회계·journal·SQL은 변경하지 않는다. Native에 선택
 cgroup gate를 붙이고 kernel pidfd/boot/start/exe 및 threaded의 정상 읽기 의미를 구현했다. actual rootless CPU

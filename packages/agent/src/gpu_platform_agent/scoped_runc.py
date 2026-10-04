@@ -23,6 +23,8 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent import scoped_runtime_guard as guard
+from gpu_platform_agent.node_runtime import bounded_output
+from gpu_platform_agent.strict_json import decode_json
 
 
 class NativeTransportError(ValueError):
@@ -207,6 +209,18 @@ class ScopedRunc:
             raise NativeTransportError() from None
 
     def invoke(self, operation, *, clock=lambda: datetime.now(UTC)):
+        return self._invoke(operation, clock=clock)
+
+    def observe_state(self, *, on_state=None, clock=lambda: datetime.now(UTC)):
+        """Fresh bounded native State; trusted consumer pins PID under custody.
+
+        No raw native output/annotations escape. Consumer return is ignored and
+        consumer must not publish or mutate authority. A failed post-check
+        invalidates the read; it does not prove absence or free resources.
+        """
+        return self._invoke("state", clock=clock, observe=True, on_state=on_state)
+
+    def _invoke(self, operation, *, clock, observe=False, on_state=None):
         # The sole public effect entry enters currentness and durable custody.
         try:
             transport_check = getattr(self.authority, "check_transport", None)
@@ -215,7 +229,12 @@ class ScopedRunc:
         except Exception:
             raise guard.RuntimeGuardError("RuntimeGuardProviderFailed") from None
         return guard.invoke(
-            self.target, operation, authority=self.authority, native=_Native(self), clock=clock
+            self.target,
+            operation,
+            authority=self.authority,
+            native=_Native(self, observe=observe),
+            clock=clock,
+            on_state=on_state,
         )
 
     @property
@@ -244,8 +263,9 @@ class ScopedRunc:
 
 
 class _Native:
-    def __init__(self, owner):
+    def __init__(self, owner, *, observe=False):
         self.owner = owner
+        self.observe = observe
 
     def invoke_checked(self, target, operation, *, before_effect):
         owner = self.owner
@@ -255,6 +275,7 @@ class _Native:
                 type(operation) is str
                 and operation in guard.LAUNCH | guard.RECOVERY | guard.OBSERVE
             )
+            require(not self.observe or operation == "state")
             with ExitStack() as stack:
                 root_fd = stack.enter_context(opened(owner.root, directory=True))
                 owner.root_pin.matches(root_fd)
@@ -294,22 +315,29 @@ class _Native:
                     args,
                     pass_fds=tuple(descriptors),
                     stdin=subprocess.DEVNULL,
-                    stdout=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE if self.observe else subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                     cwd="/",
                     env={"PATH": "/usr/bin:/bin", "LANG": "C"},
                     start_new_session=True,
                 ) as child:
                     try:
-                        code = child.wait(timeout=owner.timeout)
+                        if self.observe:
+                            raw, code = bounded_output(child, timeout=owner.timeout, limit=65536)
+                        else:
+                            code = child.wait(timeout=owner.timeout)
                     except BaseException:
                         # Stop only this CLI process group. A container may
                         # survive it; the durable outcome remains Unresolved.
-                        try:
-                            os.killpg(child.pid, signal.SIGKILL)
-                        except ProcessLookupError:
-                            pass
-                        child.wait()
+                        # Captured reads already clean up through the shared
+                        # bounded reader. Do not signal a reaped numeric PGID
+                        # a second time after that cleanup.
+                        if not self.observe:
+                            try:
+                                os.killpg(child.pid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                            child.wait()
                         raise
                 require(type(code) is int and 0 <= code <= 255)
                 with opened(owner.root, directory=True) as current_root:
@@ -330,6 +358,12 @@ class _Native:
                             )
                         finally:
                             os.close(current_spec)
+                if self.observe:
+                    require(code == 0)
+                    value = decode_json(raw, "native State")
+                    require(type(value) is dict and value.get("id") == target.container_id)
+                    require(value.get("bundle") == owner.bundle)
+                    return guard.RuntimeState(value["id"], value["status"], value["pid"])
                 return code
         except Exception:
             raise NativeTransportError() from None

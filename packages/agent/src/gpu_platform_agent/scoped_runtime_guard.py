@@ -6,7 +6,7 @@ module creates no journal, grant, registration, usage or release fact. Neither a
 workload binding nor a test lease confers actual runtime authority.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
@@ -205,6 +205,32 @@ class PriorOutcome:
         )
 
 
+@dataclass(frozen=True)
+class RuntimeState:
+    """Closed native State projection, never an allocation or release fact."""
+
+    container_id: str
+    status: str
+    pid: int
+
+    def __post_init__(self):
+        sha(self.container_id)
+        check(
+            type(self.status) is str and self.status in {"created", "running", "stopped"},
+            "RuntimeGuardOutcomeInvalid",
+        )
+        check(
+            type(self.pid) is int
+            and (
+                self.status == "stopped"
+                and self.pid == 0
+                or self.status != "stopped"
+                and 0 < self.pid < 2**31
+            ),
+            "RuntimeGuardOutcomeInvalid",
+        )
+
+
 def validate_current(current, target, *, launch, now):
     check(type(current) is CurrentRuntime, "RuntimeGuardCurrentStateInvalid")
     check(current.target_sha256 == target.sha256, "RuntimeGuardTargetChanged")
@@ -243,7 +269,15 @@ def result(target, operation, exit_code, *, invoked):
     }
 
 
-def invoke(target, operation, *, authority=None, native=None, clock=lambda: datetime.now(UTC)):
+def invoke(
+    target,
+    operation,
+    *,
+    authority=None,
+    native=None,
+    clock=lambda: datetime.now(UTC),
+    on_state=None,
+):
     """At most one native attempt; unresolved effects require provider reconciliation.
 
     authority.lease(target, operation) is a context manager over existing native
@@ -270,9 +304,14 @@ def invoke(target, operation, *, authority=None, native=None, clock=lambda: date
         "RuntimeGuardOperationUnsupported",
     )
     check(authority is not None and native is not None, "RuntimeGuardProviderUnavailable")
+    check(
+        on_state is None or operation == "state" and callable(on_state),
+        "RuntimeGuardOperationUnsupported",
+    )
     try:
         with authority.lease(target, operation) as lease:
             initial = aware(clock())
+            effect_time = initial
             validate_current(lease.current(), target, launch=False, now=initial)
 
             def dispatch(after):
@@ -280,9 +319,11 @@ def invoke(target, operation, *, authority=None, native=None, clock=lambda: date
                 # first. Recheck under the SAME custody immediately before its
                 # process launch, so preparation cannot extend the start window.
                 def before_effect():
+                    nonlocal effect_time
                     final = aware(clock())
                     check(final >= after, "RuntimeGuardClockRegressed")
                     validate_current(lease.current(), target, launch=operation in LAUNCH, now=final)
+                    effect_time = final
 
                 checked = getattr(native, "invoke_checked", None)
                 return (
@@ -295,13 +336,40 @@ def invoke(target, operation, *, authority=None, native=None, clock=lambda: date
                 # A live read is not an idempotent mutation result. Never cache
                 # state or require new writable journal capacity to observe it.
                 try:
-                    exit_code = dispatch(initial)
+                    observation = dispatch(initial)
+                    if type(observation) is RuntimeState:
+                        check(
+                            observation.container_id == target.container_id,
+                            "RuntimeGuardOutcomeInvalid",
+                        )
+                        exit_code = 0
+                    else:
+                        check(on_state is None, "RuntimeGuardOutcomeInvalid")
+                        exit_code = observation
                     check(
                         type(exit_code) is int and 0 <= exit_code <= 255,
                         "RuntimeGuardOutcomeInvalid",
                     )
                 except Exception:
                     raise RuntimeGuardError("RuntimeGuardNativeOutcomeUnknown") from None
+                if type(observation) is RuntimeState:
+                    # Capture and consumer execute under the SAME existing
+                    # custody. Recheck after capture and after PID pinning;
+                    # no writable journal entry or cached State is created.
+                    after = aware(clock())
+                    check(after >= effect_time, "RuntimeGuardClockRegressed")
+                    validate_current(lease.current(), target, launch=False, now=after)
+                    if on_state is not None:
+                        try:
+                            on_state(observation)
+                        except Exception:
+                            raise RuntimeGuardError("RuntimeGuardNativeOutcomeUnknown") from None
+                    final = aware(clock())
+                    check(final >= after, "RuntimeGuardClockRegressed")
+                    validate_current(lease.current(), target, launch=False, now=final)
+                    return result(target, operation, 0, invoked=True) | {
+                        "state": asdict(observation)
+                    }
                 return result(target, operation, exit_code, invoked=True)
             previous = lease.lookup()
             if previous is not None:

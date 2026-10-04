@@ -34,7 +34,14 @@ int main(int argc, char **argv) {
     if (!strcmp(mode, "sleep")) sleep(2);
     if (!strcmp(mode, "signal")) raise(SIGTERM);
     /* These never reach the caller or a public exception/result. */
-    puts("fixture-private-native-output");
+    int state = !strcmp(argv[3], "state") ? openat(root, "state-output", O_RDONLY) : -1;
+    if (state >= 0) {
+        char buffer[4096];
+        ssize_t size;
+        while ((size = read(state, buffer, sizeof(buffer))) > 0)
+            if (write(STDOUT_FILENO, buffer, (size_t)size) != size) return 99;
+        close(state);
+    } else puts("fixture-private-native-output");
     fputs("fixture-private-native-error", stderr);
     return !strcmp(mode, "exit7") ? 7 : 0;
 }

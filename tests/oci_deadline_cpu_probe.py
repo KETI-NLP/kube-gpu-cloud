@@ -32,7 +32,7 @@ def enter(group, args):
     os.execve("/usr/bin/runc", ["/usr/bin/runc", *args], {"PATH": "/usr/bin:/bin", "LANG": "C"})
 
 
-def probe(directory):
+def probe(directory, *, verify_native_state=False):
     from gpu_platform_agent.oci_deadline import OCIDeadline, ProcessPin, members
     from gpu_platform_agent.systemd_deadline import DeadlinePlan, SystemdDeadlineReader, local_boot
     from systemd_deadline_cpu_probe import cleanup, run
@@ -72,6 +72,8 @@ def probe(directory):
     identities, process_pins = {}, []
     created, events, group = False, None, None
     controllers = []
+    dispatch_authority = None
+    native_state_proof = None
     step = "neutral-units"
     result = {}
 
@@ -203,6 +205,90 @@ def probe(directory):
         runtime = state()
         assert runtime["status"] == "running"
         step = "kernel-processes"
+        if verify_native_state:
+            from gpu_platform_agent import scoped_runtime_guard as guard
+            from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
+            from gpu_platform_agent.scoped_runc import DirectoryPin, ScopedRunc, opened
+            from gpu_platform_evidence import generate
+
+            step = "sealed-native-State"
+            adapter = ScopedRunc(
+                target,
+                authority=object(),
+                binary="/usr/bin/runc",
+                binary_sha256=hashlib.sha256(Path("/usr/bin/runc").read_bytes()).hexdigest(),
+                root=str(root),
+                root_pin=DirectoryPin.capture(str(root)),
+                bundle=str(bundle),
+                bundle_pin=DirectoryPin.capture(str(bundle)),
+                oci_deadline=scope,
+            )
+
+            def local_custody(current_target, operation):
+                assert operation == "state" and current_target.sha256 == target.sha256
+                with opened(str(root), directory=True) as root_fd:
+                    adapter.root_pin.matches(root_fd)
+                with opened(str(bundle), directory=True) as bundle_fd:
+                    adapter.bundle_pin.matches(bundle_fd)
+                # Only this trial's owned files. No cluster allocation/source
+                # grant, actual independent deadline authority or launch grant.
+                return guard.CurrentRuntime(
+                    target.sha256,
+                    target.scope,
+                    True,
+                    local_boot() == target.boot_id,
+                    False,
+                    False,
+                    False,
+                    True,
+                )
+
+            key = generate()[0]  # Fresh diagnostic key, never original source key.
+            journal = directory / (cid + "-dispatch")
+            dispatch_authority = RuntimeDispatchAuthority(
+                journal,
+                target,
+                adapter.custody_sha256,
+                key,
+                current_reader=local_custody,
+                create=True,
+            )
+            adapter.authority = dispatch_authority
+            before = dispatch_authority.journal.bundle()
+            pinned = []
+
+            def consume(value):
+                assert value.status == "running" and value.pid == runtime["pid"]
+                pin = ProcessPin(scope, value.pid, executable_sha)
+                process_pins.append(pin)
+                pinned.append(pin.inspect())
+
+            first = adapter.observe_state(on_state=consume)
+            assert dispatch_authority.journal.bundle() == before
+            dispatch_authority.close()
+            dispatch_authority = RuntimeDispatchAuthority(
+                journal,
+                target,
+                adapter.custody_sha256,
+                key,
+                current_reader=local_custody,
+            )
+            adapter.authority = dispatch_authority
+            second = adapter.observe_state(on_state=lambda value: process_pins[0].inspect())
+            assert second["state"] == first["state"]
+            assert dispatch_authority.journal.bundle() == before
+            native_state_proof = {
+                "sealed_native_State_reads": 2,
+                "existing_signed_journal_reopened": True,
+                "journal_State_records_added": 0,
+                "retained_original_PID_pin": pinned,
+                "same_lease_consumer": True,
+                "local_trial_ownership_only": True,
+                "actual_allocation_source_deadline_authority": False,
+                "launch_fenced": True,
+                "native_Create_Start_use_sealed_adapter": False,
+            }
+            step = "kernel-processes"
         until = time.monotonic() + 2
         while True:
             pids = members(scope)
@@ -212,7 +298,8 @@ def probe(directory):
             time.sleep(0.05)
         assert runtime["pid"] in pids and len({os.getpgid(p) for p in pids}) == 2
         for pid in pids:
-            process_pins.append(ProcessPin(scope, pid, executable_sha))
+            if not verify_native_state or pid != runtime["pid"]:
+                process_pins.append(ProcessPin(scope, pid, executable_sha))
         snapshots = [p.inspect() for p in process_pins]
         kind = Path("/sys/fs/cgroup" + scope.group + "/cgroup.type").read_text().strip()
         events = os.open("/sys/fs/cgroup" + group + "/cgroup.events", os.O_RDONLY | os.O_CLOEXEC)
@@ -245,6 +332,12 @@ def probe(directory):
         helper_end = reader._get(helper, "Service", "ExecMainExitTimestamp", "t")
         assert readback["deadline_us"] <= helper_end <= readback["deadline_us"] + 3000000
         assert state()["status"] == "stopped"
+        if verify_native_state:
+            stopped = adapter.observe_state()
+            assert stopped["state"]["status"] == "stopped" and stopped["state"]["pid"] == 0
+            assert dispatch_authority.journal.bundle() == before
+            native_state_proof["sealed_native_State_reads"] += 1
+            native_state_proof["stopped_PID_zero_not_physical_release"] = True
         native("delete")
         created = False
         assert not any(root.iterdir())
@@ -269,10 +362,13 @@ def probe(directory):
             "readback": readback,
             "process_identity": snapshots,
             "GPU_allocation_fence_release_or_settlement_authorized": False,
+            "native_state_custody": native_state_proof,
         }
     except Exception as error:
         result.update({"failed_step": step, "error_type": type(error).__name__})
     finally:
+        if dispatch_authority is not None:
+            dispatch_authority.close()
         if created:
             try:
                 native("kill")
@@ -304,4 +400,6 @@ if __name__ == "__main__":
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--directory", required=True)
-        probe(Path(parser.parse_args().directory).absolute())
+        parser.add_argument("--verify-native-state", action="store_true")
+        options = parser.parse_args()
+        probe(Path(options.directory).absolute(), verify_native_state=options.verify_native_state)
