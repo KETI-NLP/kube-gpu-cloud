@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.279 [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md): 신규82·최종7파일 수집/실행/통과
+187/187/187·19.91초·exit0·실패/오류/건너뜀0·경고2다. 전체6,369는1.61초 수집만이다. focused68·초기181통과/
+fixture 오류2와 중간 결과는 더하지 않는다. 새 `/tmp` PostgreSQL과 SQLite fixture·native spy이며 live 집행이 아니다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_scoped_runtime_guard.py tests/test_allocation_lifecycle.py tests/test_allocation_outbox.py \
+  tests/test_release_outbox.py tests/test_authority_acceptance.py tests/test_authority_relay.py \
+  tests/test_user_lws_compiler.py
+```
+
+guard의 기본 live port는 없다. injected current bool/native spy를 실제 producer의 source/head/권한/독립 deadline으로
+취급하지 않는다. 다음은 binary/root/spec·기존 journal/CAS·current source·독립 OS deadline 실제 adapter 연결과
+CPU 우회/단절/재시작, 이어 GPU 전체 반환·같은 LWS의 기존 비영 중앙 정산·P2/P3/RC다. 같은 승인 질문은 반복하지 않는다.
+
 v0.278 [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md): 신규36·최종6파일250/250/250·
 5.47초·exit0·실패/오류/건너뜀0·경고2다. 전체6,287은1.46초 수집만이다. 초기 수집 오류6/실행0과 assertion 실패1은
 최종 수용에 더하지 않는다. 실제 imports8/root4의 안전한 조회 성공도 pytest 통과 수에 합산하지 않는다.

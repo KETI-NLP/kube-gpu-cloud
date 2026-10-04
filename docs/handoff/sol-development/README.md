@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.278:** [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md)와
+**최신 v0.279:** [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md)와
+[검증 기록](../../evidence/scoped-runtime-guard-v0279-2026-10-04.json)을 우선한다. 기존 LWS binding/기한/원문 SHA와
+provider custody의 Create/Start·재개·복구 분리를 로컬 구현했다. 신규82·관련187/187·전체6,369 수집만이다.
+기본 live backend/노드 설치·API/worker 연결·새 journal/권위/회계기는 없으며 실제 집행/반환 수용은 아니다.
+다음은 actual native binary/root/spec·기존 journal·current allocation/source head·독립 OS deadline 연결과 CPU
+우회/단절/재시작 시험이다. 실제 LWS/GPU 반환·기존 비영 정산·P2/P3·RC/첫 배포판은 미완료다.
+
+**v0.278 이력:** [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md)와
 [검증 기록](../../evidence/release-pilot-runtime-import-actual-v0278-2026-10-04.json)을 우선한다. 추가 읽기 대기를 해소하고
 현재 주체/UID/권한의 actual imports8/root4를 수용했다. 두 node fragment1/324바이트·같은 SHA·NVIDIA handler 선언을
 확인했다. NRI 필수 집행기 선언은 없지만 active/runtime 부재까지 증명하지 않는다. 공용 native reader/비밀 제외

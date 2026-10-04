@@ -1,0 +1,313 @@
+"""Provider-side Create/Start gate; not an installed native enforcer or source.
+
+The injected lease MUST serialize intent, native effect and result against fence,
+revocation and competitors using the provider's existing durable journal. This
+module creates no journal, grant, registration, usage or release fact. Neither a
+workload binding nor a test lease confers actual runtime authority.
+"""
+
+from dataclasses import dataclass, replace
+from datetime import UTC, datetime
+
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import digest
+from gpu_platform_evidence.allocation_lifecycle import NodeScope
+from gpu_platform_evidence.node_observation import sha, uuid
+
+LAUNCH = frozenset({"create", "start"})
+RECOVERY = frozenset({"kill", "delete"})
+OBSERVE = frozenset({"state"})
+ERRORS = frozenset(
+    {
+        "RuntimeGuardClockInvalid",
+        "RuntimeGuardBindingInvalid",
+        "RuntimeGuardGenerationInvalid",
+        "RuntimeGuardRankInvalid",
+        "RuntimeGuardGroupBindingChanged",
+        "RuntimeGuardScopeInvalid",
+        "RuntimeGuardCurrentStateInvalid",
+        "RuntimeGuardOutcomeInvalid",
+        "RuntimeGuardTargetChanged",
+        "RuntimeGuardScopeChanged",
+        "RuntimeGuardPermissionDenied",
+        "RuntimeGuardOwnershipChanged",
+        "RuntimeGuardBootChanged",
+        "RuntimeGuardAllocationNotCurrent",
+        "RuntimeGuardSourceNotCurrent",
+        "RuntimeGuardDeadlineNotCurrent",
+        "RuntimeGuardLaunchFenced",
+        "RuntimeGuardLaunchExpiredOrFuture",
+        "RuntimeGuardTargetInvalid",
+        "RuntimeGuardOperationUnsupported",
+        "RuntimeGuardProviderUnavailable",
+        "RuntimeGuardReconciliationRequired",
+        "RuntimeGuardClockRegressed",
+        "RuntimeGuardNativeOutcomeUnknown",
+        "RuntimeGuardProviderFailed",
+    }
+)
+
+
+class RuntimeGuardError(ValueError):
+    def __init__(self, code):
+        super().__init__(code if code in ERRORS else "RuntimeGuardProviderFailed")
+
+
+def check(value, code):
+    if not value:
+        raise RuntimeGuardError(code)
+
+
+def aware(value):
+    check(
+        type(value) is datetime and value.tzinfo is not None and value.utcoffset() is not None,
+        "RuntimeGuardClockInvalid",
+    )
+    return value.astimezone(UTC)
+
+
+@dataclass(frozen=True)
+class RuntimeTarget:
+    binding: WorkloadBinding
+    group_id: str
+    allocation_id: str
+    generation: int
+    rank: int
+    boot_id: str
+    pod_uid: str
+    container_id: str
+    spec_sha256: str
+    start_before: datetime
+    allocation_sha256: str
+
+    def __post_init__(self):
+        check(type(self.binding) is WorkloadBinding, "RuntimeGuardBindingInvalid")
+        check(
+            len(self.binding.nodes) == 2 and self.binding.queue is not None,
+            "RuntimeGuardBindingInvalid",
+        )
+        for value in (self.group_id, self.allocation_id, self.boot_id, self.pod_uid):
+            uuid(value)
+        for value in (self.container_id, self.spec_sha256, self.allocation_sha256):
+            sha(value)
+        check(
+            type(self.generation) is int and 1 <= self.generation < 2**63,
+            "RuntimeGuardGenerationInvalid",
+        )
+        check(
+            type(self.rank) is int and 0 <= self.rank < len(self.binding.nodes),
+            "RuntimeGuardRankInvalid",
+        )
+        check(
+            self.binding.issued_at <= aware(self.start_before) < self.binding.deadline,
+            "RuntimeGuardBindingInvalid",
+        )
+
+    @property
+    def scope(self):
+        return NodeScope(
+            str(self.binding.cluster_uid), str(self.binding.nodes[self.rank].uid), self.boot_id
+        )
+
+    @property
+    def sha256(self):
+        return digest(
+            {
+                "binding": self.binding.model_dump(mode="json"),
+                **{
+                    name: aware(getattr(self, name)).isoformat()
+                    if name == "start_before"
+                    else getattr(self, name)
+                    for name in self.__dataclass_fields__
+                    if name != "binding"
+                },
+            }
+        )
+
+    @classmethod
+    def from_group(cls, group, **identity):
+        """Use a trusted current group row, never request-supplied admission flags."""
+        try:
+            binding = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
+            scope = group["binding"]
+            check(
+                str(group["attempt_id"]) == str(binding.attempt_id)
+                and aware(group["deadline"]) == binding.deadline
+                and scope["cluster_uid"] == str(binding.cluster_uid)
+                and scope["namespace"] == binding.namespace.name
+                and scope["namespace_uid"] == str(binding.namespace.uid)
+                and scope["scope_id"] == str(binding.scope_id)
+                and binding.queue is not None
+                and scope["queue"] == binding.queue.name
+                and scope["queue_uid"] == str(binding.queue.uid)
+                and scope["ranks"]
+                == [
+                    {
+                        "node_name": node.name,
+                        "node_uid": str(node.uid),
+                        "architecture": node.architecture,
+                    }
+                    for node in binding.nodes
+                ],
+                "RuntimeGuardGroupBindingChanged",
+            )
+            return cls(
+                binding=binding,
+                group_id=str(group["id"]),
+                start_before=aware(group["start_before"]),
+                **identity,
+            )
+        except (ValueError, TypeError, KeyError, AttributeError):
+            raise RuntimeGuardError("RuntimeGuardGroupBindingChanged") from None
+
+
+@dataclass(frozen=True)
+class CurrentRuntime:
+    """Trusted provider read under its lease, not a user or signed ACK assertion."""
+
+    target_sha256: str
+    scope: NodeScope
+    permission_current: bool
+    ownership_current: bool
+    allocation_current: bool
+    source_current: bool
+    independent_deadline_current: bool
+    launch_fenced: bool
+
+    def __post_init__(self):
+        sha(self.target_sha256)
+        check(type(self.scope) is NodeScope, "RuntimeGuardScopeInvalid")
+        for name in (
+            "permission_current",
+            "ownership_current",
+            "allocation_current",
+            "source_current",
+            "independent_deadline_current",
+            "launch_fenced",
+        ):
+            check(type(getattr(self, name)) is bool, "RuntimeGuardCurrentStateInvalid")
+
+
+@dataclass(frozen=True)
+class PriorOutcome:
+    state: str
+    exit_code: int | None = None
+
+    def __post_init__(self):
+        check(self.state in {"Known", "Unresolved"}, "RuntimeGuardOutcomeInvalid")
+        check(
+            self.state == "Unresolved"
+            and self.exit_code is None
+            or self.state == "Known"
+            and type(self.exit_code) is int
+            and 0 <= self.exit_code <= 255,
+            "RuntimeGuardOutcomeInvalid",
+        )
+
+
+def validate_current(current, target, *, launch, now):
+    check(type(current) is CurrentRuntime, "RuntimeGuardCurrentStateInvalid")
+    check(current.target_sha256 == target.sha256, "RuntimeGuardTargetChanged")
+    check(
+        current.scope.cluster_uid == target.scope.cluster_uid
+        and current.scope.node_uid == target.scope.node_uid,
+        "RuntimeGuardScopeChanged",
+    )
+    check(current.permission_current, "RuntimeGuardPermissionDenied")
+    check(current.ownership_current, "RuntimeGuardOwnershipChanged")
+    if launch:
+        check(current.scope == target.scope, "RuntimeGuardBootChanged")
+        check(current.allocation_current, "RuntimeGuardAllocationNotCurrent")
+        check(current.source_current, "RuntimeGuardSourceNotCurrent")
+        check(current.independent_deadline_current, "RuntimeGuardDeadlineNotCurrent")
+        check(not current.launch_fenced, "RuntimeGuardLaunchFenced")
+        binding = target.binding
+        check(
+            binding.issued_at <= now < binding.expires_at <= binding.deadline
+            and now < target.start_before,
+            "RuntimeGuardLaunchExpiredOrFuture",
+        )
+
+
+def result(target, operation, exit_code, *, invoked):
+    return {
+        "contract": "gpu-platform-scoped-runtime-invocation/v1",
+        "target_sha256": target.sha256,
+        "operation": operation,
+        "native_exit_code": exit_code,
+        "native_invoked": invoked,
+        "allocation_authority_verified": False,
+        "independent_deadline_verified": False,
+        "physical_release_verified": False,
+        "settlement_authorized": False,
+    }
+
+
+def invoke(target, operation, *, authority=None, native=None, clock=lambda: datetime.now(UTC)):
+    """At most one native attempt; unresolved effects require provider reconciliation.
+
+    authority.lease(target, operation) is a context manager over existing native
+    provider custody. Its lease supplies current(), lookup(), intent(), finish().
+    intent() must durably commit BEFORE I/O; finish() commits the native result.
+    lookup() returns None or PriorOutcome, never synthesizes success from absence.
+    native.invoke(target, operation) must bind the exact binary/root/spec/container
+    and implement the independent deadline. allocation_sha256 pins existing raw
+    allocation identity/resources/devices, not a new assignment or account.
+    There is no default live backend.
+    """
+    check(type(target) is RuntimeTarget, "RuntimeGuardTargetInvalid")
+    try:
+        # Pydantic's frozen model does not freeze nested checkpoint dictionaries.
+        # Detach and revalidate before custody so a caller cannot mutate the
+        # metadata passed to native I/O after its fingerprint was checked.
+        target = replace(
+            target, binding=WorkloadBinding.model_validate_json(target.binding.model_dump_json())
+        )
+    except (ValueError, TypeError, AttributeError):
+        raise RuntimeGuardError("RuntimeGuardBindingInvalid") from None
+    check(
+        type(operation) is str and operation in LAUNCH | RECOVERY | OBSERVE,
+        "RuntimeGuardOperationUnsupported",
+    )
+    check(authority is not None and native is not None, "RuntimeGuardProviderUnavailable")
+    try:
+        with authority.lease(target, operation) as lease:
+            initial = aware(clock())
+            validate_current(lease.current(), target, launch=False, now=initial)
+            if operation in OBSERVE:
+                # A live read is not an idempotent mutation result. Never cache
+                # state or require new writable journal capacity to observe it.
+                try:
+                    exit_code = native.invoke(target, operation)
+                    check(
+                        type(exit_code) is int and 0 <= exit_code <= 255,
+                        "RuntimeGuardOutcomeInvalid",
+                    )
+                except Exception:
+                    raise RuntimeGuardError("RuntimeGuardNativeOutcomeUnknown") from None
+                return result(target, operation, exit_code, invoked=True)
+            previous = lease.lookup()
+            if previous is not None:
+                check(type(previous) is PriorOutcome, "RuntimeGuardOutcomeInvalid")
+                check(previous.state == "Known", "RuntimeGuardReconciliationRequired")
+                validate_current(lease.current(), target, launch=False, now=aware(clock()))
+                return result(target, operation, previous.exit_code, invoked=False)
+            validate_current(lease.current(), target, launch=operation in LAUNCH, now=initial)
+            lease.intent()
+            immediate = aware(clock())
+            check(immediate >= initial, "RuntimeGuardClockRegressed")
+            validate_current(lease.current(), target, launch=operation in LAUNCH, now=immediate)
+            # Do not retry any native failure, timeout or lost result here.
+            try:
+                exit_code = native.invoke(target, operation)
+                check(
+                    type(exit_code) is int and 0 <= exit_code <= 255, "RuntimeGuardOutcomeInvalid"
+                )
+                lease.finish(exit_code)
+            except Exception:
+                raise RuntimeGuardError("RuntimeGuardNativeOutcomeUnknown") from None
+            return result(target, operation, exit_code, invoked=True)
+    except RuntimeGuardError:
+        raise
+    except Exception:
+        raise RuntimeGuardError("RuntimeGuardProviderFailed") from None

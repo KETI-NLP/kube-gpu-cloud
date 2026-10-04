@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.279 [사용자 runtime guard](scoped-runtime-guard-v0279.md)는 R1/R4의 신규 launch와 owned 복구 조건을
+provider 호출 경계에 적용한다. 새 grant/중앙 권위/회계기/journal schema는 없다. Known 무재실행·Unresolved
+무재시도·fresh read의 journal capacity 불필요와 fixed binding/현재성 검사를 유지한다. native/source 없는 현재
+기본 실행은 거절하며, 로컬 긍정 fixture를 actual GPU/정산으로 승격하지 않는다.
+신규82·관련187/187·전체6,369 수집만이다. 다음은 필수 actual native adapter·기존 journal/head·독립 OS deadline
+연결과 CPU 우회/단절/재시작·전체 GPU 반환/기존 비영 정산이다. 같은 읽기/설치 반복이나 선택 기능으로 종료를 미루지 않는다.
+
 2026-10-04 v0.278 [실제 imports 조사](release-pilot-runtime-import-actual-v0278.md)는 사용자 지시로 읽기 대기를
 해소하고 같은 승인 질문 없이 현재 UID/권한의 실제 imports8/root4를 수행했다. 읽기를 위한 새 daemon/observer/
 merge engine은 추가하지 않고 기존 capture와 parser를 native/private transport에서도 공유했다.

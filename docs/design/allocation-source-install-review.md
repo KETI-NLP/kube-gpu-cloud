@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.279 현재 판단은 [사용자 runtime guard](scoped-runtime-guard-v0279.md)와 [최신 상태](status.md)를 우선한다.
+v0.278 actual imports 읽기는 완료됐고 S1 진단 관측/원본 relay 수용은 [v0.275](observation-node-relay-actual-v0275.md)의
+증거를 따른다. 아래 초기 S1 미실행/다음 작업 표기를 현재 작업으로 반복하지 않는다.
+S3는 provider-side 호출 guard의 로컬 구현을 완료했지만 actual native backend·독립 OS deadline·전체 GPU 반환이
+미연결이므로 live authority/정산 수용은 여전히 없다. 다음 설치는 해당 concrete handler/host 영향·지속성·복구를
+기존 격리 pilot 승인과 대조한다. 준비되지 않은 설치의 포괄 승인이나 완료한 읽기/ACK 승인은 다시 요청하지 않는다.
+
 v0.123 [오프라인 후보 검토](nri-s1-offline-review-contract.md)에서 현재 UID 조회에는 `namespaces/kube-system get`·`selfsubjectreviews create`가 추가로 필요함을 확인했다. 아래 S1 초안의 node-only ClusterRole은 이 진입점에 충분하지 않다. 실제 image/manifest·Pod Security·socket/host journal 권한과 승인 검토가 없어 S1 `NotReadyForApproval`은 유지된다.
 
 후속 v0.122의 [로컬 canary 사전검사](nri-canary-preflight-contract.md)는 등록/key/boot/outbox를 확인하는 주입 연결 실행기만 추가한다. image/manifest·현재 node UID provider·socket 권한 검토가 아직 없으므로 이 문서의 S1 `NotReadyForApproval` 판정과 host-level 변경 범위는 유지한다.

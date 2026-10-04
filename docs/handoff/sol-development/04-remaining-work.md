@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.279 [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md): 기존 LWS binding·원래 start_before/
+deadline·allocation 원문 SHA와 current provider custody를 잇는 Create/Start·Known/Unresolved·owned 복구/fresh State를
+로컬 구현했다. 기본 live backend/설치·기존 API/worker 연결·새 journal/authority/회계기는 없다.
+신규82·관련187/187·전체6,369 수집만이며 fixture/주입 native는 actual fence/반환이 아니다.
+**다음 P1-O3는 실제 native binary/root/spec·기존 journal·current allocation/source head·독립 OS deadline 연결과 CPU
+우회/단절/재시작 시험**이다. 설치 영향/지속성/rollback은 기존 pilot 승인과 대조한다. 이어 실제 전체 generation/
+GPU 반환·LWS 전체 현재성·기존 비영 정산·지원 GPU·동일 설치 P2/P3·고정 RC를 수용한다. 같은 읽기/ACK/설치는 반복하지 않는다.
+
 2026-10-04 v0.278 [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md): 사용자 지시로 추가
 읽기 대기를 해소하고 fresh UID/권한의 실제 imports8/root4를 수용했다. 두 노드의 fragment1/324바이트·같은 SHA와
 NVIDIA handler 선언을 확인했으나 NRI 필수 집행기/validator 선언은 없다. native 적용·active runtime·집행기 부재

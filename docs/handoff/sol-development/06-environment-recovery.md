@@ -1,5 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.279 [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md)의 JUnit/수집 log·보존 감사는
+`/tmp/gp279.Ankmju`에 보존한다. actual cluster/node exec/config/socket·managed DB·source key/원래 Secret·GPU·정산
+접촉/변경0이고 개발 호스트 `runc --version`만 조회했다. 새 `/tmp` PostgreSQL/SQLite fixture는 실제 source/집행기가 아니다.
+관련187/187·전체6,369 수집만·보존35DB 기동/migrate0·SQL/lock63·원본11·동결45·원래 capture receipt/journal을 유지한다.
+Known 결과는 권한/소유 확인 후 무재실행하며 Unresolved는 자동 retry/성공 합성 없이 provider reconciliation을 요구한다.
+Kill/Delete는 expired launch/source/old boot 자체가 아니라 current ownership/permission으로 제한한다. State는 fresh read다.
+실제 native producer 연결·독립 OS deadline·GPU 전체 반환·LWS 정산·P2/P3/RC는 남으며 아래는 당시 이력이다.
+
 v0.278 [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md)의 안전한 actual projection·JUnit/
 수집 log는 `/tmp/gp278.SRUKKG`에 보존한다. 원문/base64 원문/파일명·임의 설정 값은 저장하지 않았다.
 기존 두 helper UID/readOnly host mount만 사용했고 imports8/root4·fresh 권한/주체/node/boot를 확인했다.

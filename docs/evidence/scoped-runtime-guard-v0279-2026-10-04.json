@@ -1,0 +1,159 @@
+{
+  "actual_product_image": "v0.259",
+  "actual_this_increment": {
+    "cluster_or_runtime_settings_mutated": 0,
+    "cluster_requests_or_node_exec": 0,
+    "developer_runc_version_query": {
+      "container_execution": false,
+      "node_binary_identity_verified": false,
+      "version": "1.3.5"
+    },
+    "host_config_or_runtime_socket_accessed": false,
+    "latest_actual_node_import_proof_is_prior_v0278": true,
+    "live_native_handler_or_independent_deadline_installed": false,
+    "managed_DB_or_GPU_accessed": false,
+    "production_accounting_Unknown_mutations": 0,
+    "source_key_original_Secret_or_OIDC_credentials_read_or_rotated": false
+  },
+  "audited_at_utc": "2026-10-04T11:42:35.148294+00:00",
+  "baseline_commit": "dab361b",
+  "checks": {
+    "diff_check": "passed",
+    "format": "passed-2-files",
+    "mypy": "passed-1-source-file",
+    "ruff": "passed-2-files"
+  },
+  "contract": "gpu-platform-scoped-runtime-guard-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "documentation_checks": [
+    {
+      "directory": "docs/design",
+      "files": 328,
+      "local_links": 3096,
+      "missing_links": 0,
+      "fences_balanced": true
+    },
+    {
+      "directory": "docs/handoff/sol-development",
+      "files": 9,
+      "local_links": 667,
+      "missing_links": 0,
+      "fences_balanced": true
+    }
+  ],
+  "evidence_level": "local-injected-provider-native-spy-fixture-journal-not-installed-native-enforcement",
+  "first_release_complete": false,
+  "implementation": {
+    "Create_Start_current_target_permission_source_allocation_deadline_fence_checks": true,
+    "Known_result_replay_without_native_and_Unresolved_requires_reconciliation": true,
+    "State_fresh_not_cached_no_new_writable_journal_capacity": true,
+    "any_source_release_settlement_authority_flags_true": false,
+    "caller_nested_metadata_detached_and_models_revalidated": true,
+    "current_exact_ownership_permission_cluster_node_still_required": true,
+    "currentness_and_clock_rechecked_after_durable_intent": true,
+    "default_live_backend_or_enable_switch": false,
+    "existing_API_worker_calls_this_guard": false,
+    "existing_WorkloadBinding_and_group_scope_reused": true,
+    "existing_allocation_raw_sha_pinned": true,
+    "new_SQL_journal_schema_grant_authority_accounting_engine": false,
+    "original_start_before_expiry_deadline_unchanged": true,
+    "owned_Kill_Delete_ignore_expired_launch_source_absence_and_old_boot_only": true,
+    "production_native_journal_or_live_adapter_implemented": false,
+    "provider_existing_journal_lease_port_required": true,
+    "unsupported_Run_Exec_Restore_Resume_Update_Checkpoint_rejected": true
+  },
+  "increment": "v0.279",
+  "next": {
+    "CPU_bypass_disconnect_restart_and_impact_review_required": true,
+    "native_binary_root_spec_existing_journal_current_source_head_independent_OS_deadline_adapter_required": true,
+    "same_read_ACK_install_not_repeated": true,
+    "ticket": "P1-O3"
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "fresh_fixture_processes_left_observed": {
+      "this_increment_active_pytest": 0,
+      "tmp_fixture_postgres": 0
+    },
+    "actual_image_updated": false,
+    "agent_source_modules_added": 1,
+    "capture_receipt_journal_bytes_unchanged": true,
+    "frozen_hashes_verified": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes_verified": 11,
+    "private_keys_or_bearer_in_changed_files_detected": false,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "sql_lock_hashes_verified": 63
+  },
+  "remaining": [
+    "actual-independent-allocation-fence-deadline-full-generation-GPU-return",
+    "whole-user-LWS-currentness",
+    "same-execution-existing-nonzero-central-settlement",
+    "supported-multinode-GPU",
+    "same-install-P2-P3",
+    "fixed-clean-full-RC"
+  ],
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/scoped_runtime_guard.py": "a71b06df5f8dba00bc409f82609abb882d8de52f8196073fe6d618f405265d3b",
+    "tests/test_scoped_runtime_guard.py": "0da70a5a19c1e74a8a27785b0fa35476620d8f635c8e5e8b645626d54378d465"
+  },
+  "tests": {
+    "coverage": [
+      "Create-and-Start-currentness",
+      "Created-then-source-disconnect",
+      "original-start-window-and-expiry",
+      "fence-expiry-and-clock-change-between-intent-and-native",
+      "exact-generation-Pod-container-spec-allocation-scope",
+      "native-failure-timeout-result-loss-before-and-after-commit",
+      "Known-and-Unresolved-SQLite-fixture-restart",
+      "32-competitors-Barrier-single-native-attempt",
+      "owned-recovery-versus-permission-and-identity",
+      "fresh-State-with-journal-write-failure",
+      "unvalidated-model-copy-and-nested-alias-detachment",
+      "existing-allocation-lifecycle-outbox-release-outbox-authority-relay-acceptance-LWS-compiler"
+    ],
+    "full": {
+      "collect_only": true,
+      "collected": 6369,
+      "executed": 0,
+      "log_sha256": "3fabaa846742631a785d327e1b16cca0144c2af74f659abde3041271086439ee",
+      "passed": 0,
+      "seconds": 1.61
+    },
+    "initial_and_intermediate_not_added": {
+      "JUnit_observation_before_file_publication_not_test_failure": true,
+      "focused_old_source_passed": 68,
+      "initial_related_PostgreSQL_setup_errors": 2,
+      "initial_related_passed": 181,
+      "intermediate_related_passed": [
+        183,
+        185,
+        187
+      ]
+    },
+    "new": 82,
+    "related": {
+      "collected": 187,
+      "errors": 0,
+      "executed": 187,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 7,
+      "junit_seconds": 19.889,
+      "junit_sha256": "7849f82bf9655921e7e6face038c08a9d9a2c594ed5ba91a99939e5e57bd959e",
+      "passed": 187,
+      "pytest_seconds": 19.91,
+      "skipped": 0,
+      "warnings": 2
+    }
+  },
+  "upstream_review": {
+    "NRI": "https://raw.githubusercontent.com/containerd/nri/v0.11.0/plugins/default-validator/default-validator.go",
+    "Start_Restore": "https://raw.githubusercontent.com/containerd/containerd/v2.2.3/internal/cri/server/container_start.go",
+    "earlier_cache_misses_not_counted_as_fetch_success": true,
+    "running_k3s1_binary_native_behavior_verified_by_review": false
+  }
+}

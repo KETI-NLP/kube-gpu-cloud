@@ -1,4 +1,24 @@
-# v0.278 현재 상태 — 실제 runtime imports 조사 완료
+# v0.279 현재 상태 — 사용자 runtime 호출 guard 구현
+
+2026-10-04 KST, 기준 `dab361b`. [Create Start guard](scoped-runtime-guard-v0279.md)와
+[검증 기록](../evidence/scoped-runtime-guard-v0279-2026-10-04.json)을 우선한다. 기존 사용자 LWS group/WorkloadBinding·
+allocation 원문 해시에 연결한 provider-side 호출 경계를 구현했다. Create/Start는 현재 권한/소유·node/boot·
+allocation/source/독립 deadline·fence·원래 start_before/expiry를 intent 전과 native 직전에 확인한다.
+기존 journal custody port의 Known 재개와 Unresolved 무재시도·owned Kill/Delete 복구 분리·fresh State를 구현했다.
+기본 live backend·노드 설치·새 journal/중앙 권위/회계기는 없으며 실제 API/worker 호출에도 아직 연결하지 않았다.
+
+신규82·최종7파일187/187/187·19.91초·exit0·실패/오류/건너뜀0·경고2, 전체6,369는 수집만이다.
+초기 fixture 기동 오류2/181통과와 중간 결과는 합산하지 않는다. 32경쟁·단절/만료·intent 이후 변경·응답 유실/
+SQLite 재개·mutable metadata 분리·관련 outbox/relay/LWS compiler를 검증했고 Ruff/format2·mypy1은 통과했다.
+이번 실제 cluster/config/socket·managed DB·GPU·회계 변경0·보존35DB 기동/migrate0이다. SQL/lock63·원본11·동결45·
+package version v0.263·actual image v0.259/schema062·raw/key/outbox/Gap·Unknown을 유지한다. agent 새 source1개는 미배포다.
+
+**다음 P1-O3는 실제 native backend의 binary/root/spec·기존 journal·current allocation/source head·독립 OS deadline
+연결과 CPU 우회/단절/재시작 시험**이다. 노드 설치 영향/지속성/rollback을 기존 pilot 승인과 대조하며 같은 읽기/
+ACK/설치를 반복하지 않는다. 실제 전체 generation/GPU 반환·LWS 전체 현재성·같은 실행의 비영 중앙 정산·지원
+GPU 다중 노드·동일 설치 P2/P3·고정 RC/첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.278 실제 runtime imports 조사 완료
 
 2026-10-04 KST, 기준 `bb9bdc8`. [실제 조회와 판단](release-pilot-runtime-import-actual-v0278.md) 및
 [검증 기록](../evidence/release-pilot-runtime-import-actual-v0278-2026-10-04.json)을 우선한다. 사용자의 읽고 판단하여
