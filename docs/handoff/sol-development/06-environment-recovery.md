@@ -1,5 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.298 [최초 OCI와 custody 공급](../../design/runtime-initial-provision-v0298.md)의 private proof/fixed wheel7은
+`/tmp/gp298.iCB622`다. Secret을 담는 config와 초기 claim은 원래 0700 bundle에 0600으로 남기며 output/error/record에
+값을 넣지 않는다. 일부 fsync/검증/bootstrap/lease 종료 실패는 owned handle만 닫고 원래 bytes를 보존한다. bootstrap이
+있으면 원래 SHA/pin/key/source로 restore하며, 없으면 자동 재준비/fresh journal/key/generation 채택을 하지 않는다.
+Unknown/Credit/slot/Gap과 보존35DB는 건드리지 않는다. 초기 mount/netns pin은 ongoing provider의 실제 custody를
+대신하지 않는다. 새 wheel은 actual pilot 미배포이고 product v0.259/schema062는 과거 읽기이며 이번 재조회가 아니다.
+다음은 actual sole creator/CRI·현재 native provider 연결·scoped GPU/전체 반환/LWS 비영 정산·다중 노드·동일 설치 P2/P3·RC다.
+같은 승인은 직접 읽고 대조하고 이미 완료한 metadata/diagnostic은 반복하지 않는다. 아래는 당시 이력이다.
+
 v0.297 [이미지와 실제 rootfs 검증](../../design/runtime-image-rootfs-v0297.md)의 private proof/stable wheel7은
 `/tmp/gp297.lKyY6A`다. 원래 program/image가 있는 GPU v3는 같은 signed custody/bootstrap에서 복원하며 root inode를
 recapture하거나 구형 v1/v2로 downgrade하지 않는다. Known/owned 복구는 원래 image/archive의 재준비를 요구하지 않고,

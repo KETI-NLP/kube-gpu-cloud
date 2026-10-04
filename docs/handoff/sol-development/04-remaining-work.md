@@ -1,5 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.298 [최초 OCI와 원래 custody 생성](../../design/runtime-initial-provision-v0298.md)은 mandatory program/image·
+원래 Secret resolver·PVC/PV/mount/netns 초기 검사·현재 provider/head/clock·원래 creation lease를 연결한 로컬 구현이다.
+기존 first journal/bootstrap을 구성하고 partial/Known/Unresolved와 새 journal 우회 금지를 보존한다. 이 초기 factory의
+로컬 구현을 다시 다음 티켓으로 반복하지 않는다. **다음 P1-O3는 실제 sole creator/CRI와 현재 native provider 연결·scoped
+pilot 배포**다. ordinary CRI가 이미 실행한 Pod 옆에 별도 runc를 추가하지 않으며 API metadata/pin/fixture lease를 실제
+독점/fence 권위로 올리지 않는다. 실제 GPU/우회/독립 기한/재시작·단절/clock/전체 FD/context/DMA 반환·같은 LWS 기존 비영
+중앙 정산을 수용한 뒤 지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC다. 기존 승인은 직접 읽고 대조하며 같은 승인/
+완료한 metadata·diagnostic은 반복하지 않는다. 아래는 당시 이력이다.
+
 2026-10-05 v0.297 [이미지와 실제 rootfs 검증](../../design/runtime-image-rootfs-v0297.md)은 원래 program/image를
 기존 GPU v3 custody/bootstrap·native 실행 전후 검사에 연결한 로컬 구현이다. archive digest만 확인하는 검사가 아니며
 실제 파일 내용·metadata·xattr·link 관계도 검사한다. fixture image/OS/BPF/source는 실제 GPU 권위나 immutable snapshot이 아니다.

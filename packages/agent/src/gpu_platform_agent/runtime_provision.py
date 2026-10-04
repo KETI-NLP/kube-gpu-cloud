@@ -1,0 +1,524 @@
+"""First OCI/custody creation for a cooperating SOLE runtime creator.
+
+Not a post-Create CRI hook: the installed provider must hold its original
+allocation/creation lease around this call and suppress ordinary CRI execution.
+Kubernetes reads and filesystem pins are input custody, never allocation/fence.
+No default provider, key generation, adoption, installation or native execution.
+Partial publication is retained, not overwritten or retried as a new execution.
+"""
+
+import base64
+import fcntl
+import hashlib
+import os
+import stat
+from dataclasses import dataclass, field, replace
+
+from gpu_platform_evidence import canonical
+
+from gpu_platform_agent import runtime_bootstrap as bootstrap
+from gpu_platform_agent.gpu_device_spec import CAPS, NAMESPACES, GPUSpec
+from gpu_platform_agent.oci_deadline import OCIDeadline
+from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadReader
+from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
+from gpu_platform_agent.runtime_gpu_node import GPUNode
+from gpu_platform_agent.runtime_handler import RuntimeHandler
+from gpu_platform_agent.runtime_image import ImageRootfs
+from gpu_platform_agent.runtime_program import ServingProgram
+from gpu_platform_agent.scoped_runc import (
+    DirectoryPin,
+    ScopedRunc,
+    file_bytes,
+    opened,
+    path_parts,
+    sealed_binary,
+)
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware, validate_current
+from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_agent.systemd_deadline import DeadlinePlan
+from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
+
+
+class ProvisionError(ValueError):
+    def __init__(self):
+        # Never include response bodies, values, OCI bytes or tokens.
+        super().__init__("RuntimeInitialProvisionRejected")
+
+
+def check(value):
+    if not value:
+        raise ProvisionError()
+
+
+def object_at(api, path, kind, reference, namespace=None):
+    value = api.request("GET", path)
+    check(type(value) is dict and value.get("apiVersion") == "v1" and value.get("kind") == kind)
+    meta = value["metadata"]
+    check(meta["name"] == reference.name and meta["uid"] == str(reference.uid))
+    check(meta.get("deletionTimestamp") is None)
+    if namespace is not None:
+        check(meta.get("namespace") == namespace)
+    return value
+
+
+def resolved_environment(api, target, program):
+    """Read only exact bound objects/keys; pin UID AND resourceVersion.
+
+    Secret values only enter the original private config.json, not a record.
+    Empty UTF-8 values are legal; malformed base64, NUL and unbounded values fail.
+    The injected transport must already be scoped to the original cluster/TLS.
+    """
+    try:
+        program.binding(target)
+        namespace = target.binding.namespace.name
+        object_at(api, "/api/v1/namespaces/" + namespace, "Namespace", target.binding.namespace)
+        draft = program.draft
+        values = {e.name: e.value for e in draft.spec.environment}
+        values.update(decode_json(program.runtime_environment_json.encode(), "runtime env"))
+        bindings = {s.secret_id: s for s in target.binding.secrets}
+        objects = {}
+        for ref in draft.spec.secret_refs:
+            bound = bindings[ref.secret_id]
+            if bound.secret_id not in objects:
+                value = object_at(
+                    api,
+                    f"/api/v1/namespaces/{namespace}/secrets/{bound.object.name}",
+                    "Secret",
+                    bound.object,
+                    namespace,
+                )
+                check(value["metadata"]["resourceVersion"] == bound.resource_version)
+                check(value.get("type") == "Opaque" and "stringData" not in value)
+                objects[bound.secret_id] = value
+            data = objects[bound.secret_id]["data"][ref.key]
+            check(type(data) is str and len(data) <= 10924)
+            raw = base64.b64decode(data, validate=True)
+            check(base64.b64encode(raw).decode() == data and len(raw) <= 8192)
+            value = raw.decode("utf-8")
+            check("\x00" not in value)
+            check(ref.environment_name not in values)
+            values[ref.environment_name] = value
+        result = [f"{name}={values[name]}" for name in sorted(values)]
+        check(len(result) <= 256 and sum(len(v.encode()) for v in result) <= 131072)
+        return result
+    except Exception:
+        raise ProvisionError() from None
+
+
+def storage_current(api, target):
+    """Bound PVC/PV reference checks, not proof of mount contents or exclusivity."""
+    namespace = target.binding.namespace.name
+    for s in target.binding.storage:
+        if s.rank != target.rank:
+            continue
+        claim = object_at(
+            api,
+            f"/api/v1/namespaces/{namespace}/persistentvolumeclaims/{s.claim.name}",
+            "PersistentVolumeClaim",
+            s.claim,
+            namespace,
+        )
+        volume = object_at(
+            api, "/api/v1/persistentvolumes/" + s.volume.name, "PersistentVolume", s.volume
+        )
+        check(claim["status"]["phase"] == volume["status"]["phase"] == "Bound")
+        check(claim["spec"]["volumeName"] == s.volume.name)
+        check(
+            s.access_mode in claim["spec"]["accessModes"]
+            and s.access_mode in volume["spec"]["accessModes"]
+        )
+        ref = volume["spec"]["claimRef"]
+        check(
+            ref["name"] == s.claim.name
+            and ref["uid"] == str(s.claim.uid)
+            and ref["namespace"] == namespace
+        )
+
+
+def source_pin(path):
+    parent, name = path.rsplit("/", 1)
+    with opened(parent, directory=True) as fd:
+        s = os.stat(name, dir_fd=fd, follow_symlinks=False)
+        if stat.S_ISCHR(s.st_mode):
+            # Device identity is metadata only; never open GPU/default devices.
+            check(s.st_uid == 0 and not s.st_mode & 0o6000)
+            return (s.st_dev, s.st_ino, s.st_uid, s.st_gid, s.st_mode, s.st_rdev)
+    with opened(path, directory=False) as fd:
+        s = os.fstat(fd)
+        check(stat.S_ISDIR(s.st_mode) or stat.S_ISREG(s.st_mode))
+        check(s.st_uid in {0, os.getuid()} and not s.st_mode & 0o022)
+        return (s.st_dev, s.st_ino, s.st_uid, s.st_gid, s.st_mode, s.st_rdev)
+
+
+def network_pin(path):
+    with opened(path, directory=False) as fd:
+        # NS_GET_NSTYPE; a regular file/symlink/other namespace is not a netns.
+        check(fcntl.ioctl(fd, 0xB703) == 0x40000000)  # CLONE_NEWNET
+        s = os.fstat(fd)
+        return (s.st_dev, s.st_ino, s.st_uid, s.st_gid, s.st_mode)
+
+
+@dataclass(frozen=True)
+class InitialBundle:
+    target: RuntimeTarget
+    plan: DeadlinePlan
+    gpu_spec: GPUSpec
+    directory: str
+    directory_pin: DirectoryPin
+    mount_pins: tuple
+    net_pin: tuple
+    api: object = field(repr=False, compare=False)
+
+    def current(self):
+        """Initial provisioning only; restore must use original signed bootstrap.
+
+        Ongoing managed mount/network custody belongs to the cooperating native
+        current provider. Pins do not prove immutable contents or sole ownership.
+        """
+        try:
+            with opened(self.directory, directory=True) as fd:
+                self.directory_pin.matches(fd)
+                leaf = os.open(
+                    "config.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd
+                )
+                try:
+                    raw = file_bytes(leaf, 1048576)
+                finally:
+                    os.close(leaf)
+            self.gpu_spec.spec(raw, self.target)
+            self.plan_check(raw)
+            check(tuple((p, source_pin(p)) for p, _ in self.mount_pins) == self.mount_pins)
+            check(network_pin(self.gpu_spec.network_namespace) == self.net_pin)
+            storage_current(self.api, self.target)
+            check(
+                decode_json(raw, "initial OCI")["process"]["env"]
+                == resolved_environment(self.api, self.target, self.gpu_spec.program)
+            )
+            return self
+        except Exception:
+            raise ProvisionError() from None
+
+    def plan_check(self, raw):
+        check(self.plan.target.sha256 == self.target.sha256 and not self.plan.diagnostic)
+        OCIDeadline(self.plan, "/system.slice/" + self.plan.service).spec(raw)
+
+
+def prepare_bundle(
+    target,
+    *,
+    program,
+    image,
+    allocation,
+    mapping,
+    mounts,
+    network_namespace,
+    api,
+    directory,
+    anchor_sha256,
+):
+    """Compile first config from approved inputs, without caller OCI/argv/env.
+
+    The sole creator must hold its original allocation/creation lease. The zero
+    spec digest denotes a NOT-YET-created target, never rebinding an old one.
+    Explicit trusted managed mounts/netns are required; no automatic host mounts
+    or network namespace creation. The leaf directory MUST NOT already exist.
+    """
+    try:
+        check(type(target) is RuntimeTarget and target.spec_sha256 == "0" * 64)
+        check(type(program) is ServingProgram and type(image) is ImageRootfs)
+        check(type(network_namespace) is str)
+        path_parts(network_namespace)
+        path_parts(directory)
+        check(
+            not directory.startswith(image.root + "/")
+            and directory != image.root
+            and not image.root.startswith(directory + "/")
+        )
+        plan = DeadlinePlan(target, anchor_sha256)
+        approval = GPUSpec.prepare(
+            target,
+            allocation,
+            mapping,
+            root=image.root,
+            mounts=mounts,
+            network_namespace=network_namespace,
+            program=program,
+            image=image,
+        )
+        # Snapshot caller-owned mutable data through the existing closed record.
+        mounts = decode_json(approval.mounts_json.encode(), "managed mounts")
+        pins = tuple((m["source"], source_pin(m["source"])) for m in mounts if m["type"] == "bind")
+        net = network_pin(network_namespace)
+        storage_current(api, target)
+        draft = program.draft
+        spec = draft.spec
+        argv = (
+            draft.options.worker_argv
+            if target.rank and draft.options.worker_argv is not None
+            else spec.argv
+        )
+        selected = {"/dev/nvidia" + str(dict(mapping.gpus)[g]) for g in approval.devices} | {
+            "/dev/nvidiactl",
+            "/dev/nvidia-uvm",
+        }
+        body = {
+            "ociVersion": "1.0.2",
+            "root": {"path": image.root, "readonly": True},
+            "mounts": mounts,
+            "process": {
+                "terminal": False,
+                "user": {"uid": target.binding.run_as_user, "gid": target.binding.run_as_group},
+                "capabilities": {name: [] for name in sorted(CAPS)},
+                "noNewPrivileges": True,
+                "args": list(argv),
+                "cwd": spec.working_directory,
+                "env": resolved_environment(api, target, program),
+            },
+            "linux": {
+                "rootfsPropagation": "private",
+                "namespaces": [
+                    {"type": n} | ({"path": network_namespace} if n == "network" else {})
+                    for n in sorted(NAMESPACES)
+                ],
+                "cgroupsPath": OCIDeadline(plan, "/system.slice/" + plan.service).group,
+                "devices": [
+                    {
+                        "path": n.path,
+                        "type": "c",
+                        "major": n.major,
+                        "minor": n.minor,
+                        "fileMode": 0o666,
+                        "uid": 0,
+                        "gid": 0,
+                    }
+                    for n in mapping.nodes
+                    if n.path in selected
+                ],
+                "resources": {
+                    "cpu": {
+                        "period": 100000,
+                        "quota": spec.resources.cpu_millicores_per_node * 100,
+                    },
+                    "memory": {"limit": spec.resources.memory_bytes_per_node},
+                    "devices": [{"allow": False, "access": "rwm"}]
+                    + [
+                        {
+                            "allow": True,
+                            "type": "c",
+                            "major": r.major,
+                            "minor": r.minor,
+                            "access": r.access,
+                        }
+                        for r in approval.policy.rules
+                    ],
+                },
+            },
+        }
+        raw = canonical(body)
+        check(len(raw) <= 1048576)
+        final = replace(target, spec_sha256=hashlib.sha256(raw).hexdigest())
+        plan = replace(plan, target=final)
+        check(plan.service == DeadlinePlan(target, anchor_sha256).service)
+        approval = replace(approval, target_sha256=final.sha256)
+        approval.spec(raw, final)
+        parent, name = directory.rsplit("/", 1)
+        parent_pin = DirectoryPin.capture(parent)
+        with opened(parent, directory=True) as fd:
+            parent_pin.matches(fd)
+            # One winner; existing or uncertain partial publication is never adopted.
+            os.mkdir(name, mode=0o700, dir_fd=fd)
+            os.fsync(fd)
+        pin = DirectoryPin.capture(directory)
+        with opened(directory, directory=True) as fd:
+            pin.matches(fd)
+            leaf = os.open(
+                "config.json",
+                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                0o600,
+                dir_fd=fd,
+            )
+            try:
+                with os.fdopen(leaf, "wb", closefd=False) as stream:
+                    stream.write(raw)
+                    stream.flush()
+                    os.fsync(leaf)
+                os.fsync(fd)
+            finally:
+                os.close(leaf)
+        with opened(parent, directory=True) as fd:
+            parent_pin.matches(fd)
+        result = InitialBundle(final, plan, approval, directory, pin, pins, net, api)
+        return result.current()
+    except Exception:
+        raise ProvisionError() from None
+
+
+def create_node(
+    bundle,
+    *,
+    creation_lease,
+    binary,
+    binary_sha256,
+    runtime_root,
+    root_pin,
+    journal_directory,
+    key_file,
+    current_reader,
+    head_reader,
+    os_reader,
+    clock,
+):
+    """Enter the ORIGINAL provider's sole-creation lease; no substitute lock.
+
+    This provider-only callback must serialize original source, allocation,
+    revocation and ordinary CRI creation. A no-op fixture is not live authority.
+    Unknown/partial roots cannot be rebound. After success the provider must
+    cooperate with the existing runtime journal lease for all native effects.
+    """
+    result = None
+    try:
+        check(type(bundle) is InitialBundle and callable(creation_lease))
+        with creation_lease(bundle.target):
+            result = _create_node(
+                bundle,
+                binary=binary,
+                binary_sha256=binary_sha256,
+                runtime_root=runtime_root,
+                root_pin=root_pin,
+                journal_directory=journal_directory,
+                key_file=key_file,
+                current_reader=current_reader,
+                head_reader=head_reader,
+                os_reader=os_reader,
+                clock=clock,
+            )
+        return result
+    except Exception:
+        if result is not None:
+            result[0].handler.authority.close()
+        raise ProvisionError() from None
+
+
+def _create_node(
+    bundle,
+    *,
+    binary,
+    binary_sha256,
+    runtime_root,
+    root_pin,
+    journal_directory,
+    key_file,
+    current_reader,
+    head_reader,
+    os_reader,
+    clock,
+):
+    """First original journal/bootstrap; never install/launch or restore/adopt.
+
+    The real sole creator must still hold the allocation/creation lease and
+    supply cooperating live permission, native ownership and mount/network
+    custody. No bool/default-positive provider is manufactured by this factory.
+    An error leaves original uncertain bytes in place. Recover original custody,
+    do not call create_node again against another journal/container/generation.
+    """
+    authority = None
+    try:
+        check(type(bundle) is InitialBundle and callable(current_reader) and callable(clock))
+        check(
+            type(head_reader) is RuntimeAllocationHeadReader
+            and head_reader.target_sha256 == bundle.target.sha256
+        )
+        bundle.current()
+        check(os_reader.plan.sha256 == bundle.plan.sha256)
+        image_root = bundle.gpu_spec.image.root
+        check(
+            runtime_root != image_root
+            and not runtime_root.startswith(image_root + "/")
+            and not image_root.startswith(runtime_root + "/")
+        )
+        with opened(runtime_root, directory=True) as fd:
+            root_pin.matches(fd)
+        with sealed_binary(binary, binary_sha256):
+            pass  # Verify approved ELF, without executing it.
+        began = aware(clock())
+
+        def current():
+            # Head lookup is not allocation permission. Re-read the cooperating
+            # provider AFTER I/O; no installed deadline is claimed by preparation.
+            head_reader.inspect(bundle.target)
+            state = current_reader(bundle.target, "create")
+            now = aware(clock())
+            validate_current(state, bundle.target, launch=False, now=now)
+            t = bundle.target
+            check(state.scope == t.scope and state.allocation_current and not state.launch_fenced)
+            check(
+                t.binding.issued_at
+                <= began
+                <= now
+                < min(t.start_before, t.binding.expires_at, t.binding.deadline)
+            )
+
+        current()
+        native = ScopedRunc(
+            bundle.target,
+            authority=object(),
+            binary=binary,
+            binary_sha256=binary_sha256,
+            root=runtime_root,
+            root_pin=root_pin,
+            bundle=bundle.directory,
+            bundle_pin=bundle.directory_pin,
+            oci_deadline=OCIDeadline(bundle.plan, "/system.slice/" + bundle.plan.service),
+            gpu_spec=bundle.gpu_spec,
+        )
+        key = bootstrap.key_at(key_file)
+        path_parts(str(journal_directory))
+        claim = canonical(
+            {
+                "target_sha256": bundle.target.sha256,
+                "custody_sha256": native.custody_sha256,
+                "journal_directory": str(journal_directory),
+                "key_file": key_file,
+            }
+        )
+        with opened(bundle.directory, directory=True) as fd:
+            bundle.directory_pin.matches(fd)
+            # Immutable provisioning receipt, not a second operation journal.
+            # Same target cannot be recaptured into another otherwise-fresh root.
+            leaf = os.open(
+                "initial-custody.json",
+                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                0o600,
+                dir_fd=fd,
+            )
+            try:
+                with os.fdopen(leaf, "wb", closefd=False) as stream:
+                    stream.write(claim)
+                    stream.flush()
+                    os.fsync(leaf)
+                os.fsync(fd)
+            finally:
+                os.close(leaf)
+        authority = RuntimeDispatchAuthority(
+            journal_directory,
+            bundle.target,
+            native.custody_sha256,
+            key,
+            current_reader=current_reader,
+            allocation_head_reader=head_reader,
+            create=True,
+        )
+        native.authority = authority
+        installer = SystemdDeadlineInstaller(authority, os_reader, clock=clock)
+        handler = RuntimeHandler(authority, native, installer, clock=clock)
+        bundle.current()
+        with authority.lease(bundle.target, "state"):
+            current()
+        receipt = bootstrap.retain(handler, key_file=key_file)
+        with authority.lease(bundle.target, "state"):
+            current()
+        return GPUNode(handler), receipt
+    except Exception:
+        if authority is not None:
+            authority.close()
+        raise ProvisionError() from None

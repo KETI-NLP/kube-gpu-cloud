@@ -1,4 +1,36 @@
-# v0.297 현재 상태 — 승인된 이미지와 실제 실행 파일 검증
+# v0.298 현재 상태 — 사용자 LWS 최초 OCI와 원래 custody 공급
+
+2026-10-05 KST, 기준 `062d0c1`, DB schema062. [최초 공급 설계](runtime-initial-provision-v0298.md)와
+[검증 기록](../evidence/runtime-initial-provision-v0298-2026-10-05.json)을 우선한다. mandatory program/image·원래 Secret
+UID/RV/key·PVC/PV/mount/netns 초기 검사를 연결해 비공개 OCI와 같은 target의 최초 journal/bootstrap을 구성한다.
+현재 head/provider·clock·원래 creation lease를 요구하며, 아직 설치하지 않은 deadline이나 GPU 반환 권위는 올리지 않는다.
+기존 ordinary CRI 실행 옆의 중복 runc를 만들지 않는다. 기존 중앙 회계·guard·source·installer·journal/bootstrap 구현은
+수정하지 않았고 key 생성·새 SQL/회계·credential 발급·실제 배포·native 자동 실행은 없다.
+
+신규55개는 실제 로컬 0700/0600 파일·sealed ELF·원래 journal/bootstrap과 합성 Kubernetes 객체/netns·OS/BPF/sole
+creator/allocation provider를 사용한다. Secret/PVC/PV 변조, inode 교체, 32개의 준비/custody 경쟁, fsync·bootstrap·lease
+종료 유실·권한 철회, Known/Unresolved 원래 복원을 시험했다. 공급자 lease 없는 초기 경쟁과 lease 종료 실패 정리를
+보완했다. 일부 준비 bytes를 삭제/재채택하거나 Unknown을 fresh journal로 우회하지 않는다. mount/PVC mapping·내용
+불변성·CNI/network policy·allocation 독점성 및 실제 사용자 output permissions 수용은 별도 실제 조건이다.
+
+최종 고정 소스 관련53파일 수집/실행/통과2,150/2,150/2,150·실패/오류/건너뜀0이다. 서로 겹치지 않는17/19/17파일
+세 묶음은769/624/757통과·모두 terminal exit0·경고각2다. JUnit 시간546.954/505.388/543.006초의 합1,595.348초는
+wall time이 아니다. 집중55/55·75.56초와 초기 실패·직접 중단한 preliminary 회귀는 최종에 합산하지 않는다.
+전체324파일7,596은 수집만이며 전체 회귀 통과가 아니다. fresh 완전 offline 제품7/의존성31/module7/console26,
+별도 fresh wheel-only module5 import·source/wheel payload538·Ruff/format2·mypy1을 확인했다. SQL/lock63·원본11·동결45·
+capture/raw와 기준점의 모든 tracked package를 보존했다. 최종 증분 pytest/새 /tmp PG/native 잔여 process0이다.
+
+실제 cluster/host/global runtime/helper mount·권한/GPU/Secret/managed DB·중앙 usage/release/원장/Credit·원래 source/key/
+outbox/Gap/Unknown 변경0이며35DB 기동/migrate0이다. product v0.259/schema062는 과거 읽기이지 이번 재조회가 아니다.
+새 wheel은 실제 pilot 미배포다. 실제 GPU 계산·독립 allocation/fence·전체 반환·같은 LWS 비영 정산·첫 배포판 수용은 미완료다.
+
+다음 P1-O3는 실제 sole creator/CRI·현재 native provider 연결과 scoped pilot 배포다. 완료한 최초 공급 port나 같은
+metadata/CPU diagnostic을 반복하지 않는다. exact artifact/child/key/journal/listener·credential 목적지·mount/권한·타
+workload 영향/rollback을 기존 isolated pilot 승인에 직접 대조한다. 실제 GPU/우회/독립 기한/재시작·단절/clock/전체
+generation/thread/FD/context/DMA 반환·같은 LWS 기존 비영 중앙 정산, 지원 다중 노드·동일 offline 설치 P2/P3·고정 전체
+RC로 이어간다. 아래는 당시 이력이다.
+
+## v0.297 승인된 이미지와 실제 실행 파일 검증
 
 2026-10-05 KST, 기준 `6596ec9`, DB schema062. [이미지와 실제 rootfs 검증](runtime-image-rootfs-v0297.md) 및
 [검증 기록](../evidence/runtime-image-rootfs-v0297-2026-10-05.json)을 우선한다. 원래 program의 manifest/index digest와

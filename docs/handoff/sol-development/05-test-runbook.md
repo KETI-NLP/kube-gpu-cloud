@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.298 [최초 OCI와 custody 공급](../../design/runtime-initial-provision-v0298.md)은 `test_runtime_provision.py`를 사용한다.
+기존 v0.297 관련52파일에 이1파일을 더한53파일을 최종 고정 범위로 사용했다. 원래 Secret UID/RV/key와 PVC/PV·실제
+로컬 inode/0600 config·32개 경쟁·부분 publish·권한 철회·bootstrap/lease 유실·Known/Unresolved 복원을 시험한다.
+실제 private OCI/journal/ELF·로컬 API/TLS/새 /tmp PG와 합성 Kubernetes/netns/OS/BPF/allocation/sole creator를 구분한다.
+fixture RLock/ACK/metadata를 실제 allocation/fence 또는 CRI 독점 실행으로 승격하지 않는다.
+
+최종17/19/17파일 세 process는769/624/757통과·각 exit0·실패/오류/건너뜀0·경고각2로 관련 고유2,150개가 통과했다.
+각 JUnit 시간546.954/505.388/543.006초 합계1,595.348초는 wall time이 아니다. focused55/55·75.56초는 더하지 않는다.
+전체324파일7,596은 수집만이다. sandbox /usr 소유권 변환·구형 journal filename assertion·초기 공급자 lease 없는 경쟁
+실패와 최종 lease 종료 정리 보완 전 직접 SIGINT 중단한 세 회귀도 최종에 합산하지 않는다. 실제 terminal 결과를 모두 읽었다.
+private proof/fixed wheel은 `/tmp/gp298.iCB622`이며 fresh offline 제품7/의존성31/module7/console26·별도 wheel-only module5·
+payload538와 static/보존 검사는 [검증 JSON](../../evidence/runtime-initial-provision-v0298-2026-10-05.json)을 대조한다.
+실제 pilot/GPU/managed DB/원래 source·회계 변경0이며 새 wheel은 미배포다. 다음은 actual sole creator/CRI·현재 provider
+연결·scoped GPU/장애/전체 반환/LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC다. 아래는 당시 이력이다.
+
 v0.297 [이미지와 실제 rootfs 검증](../../design/runtime-image-rootfs-v0297.md)은 `test_runtime_image.py`와
 `test_runtime_image_native.py`를 사용한다. v0.296 관련48파일에 이2파일과 기존 `test_nri_s1_oci_layers.py`,
 `test_release_runtime_image.py`를 더한52파일을 최종 관련 범위로 고정한다. manifest/config ID 혼동·압축/비압축 SHA·

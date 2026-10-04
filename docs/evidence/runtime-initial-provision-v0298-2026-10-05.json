@@ -1,0 +1,165 @@
+{
+  "contract": "gpu-platform-runtime-initial-provision-local-evidence/v1",
+  "increment": "v0.298",
+  "date_kst": "2026-10-05",
+  "baseline_commit": "062d0c1",
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_provision.py": "6603e79f13064834a58016f10de4061d169136f6810c198ae38076da46fd9b61",
+    "tests/test_runtime_provision.py": "c0ba13fb619df92c0096efd9376d420c03516630c180927f5e46ca9cc6457a3f"
+  },
+  "new_tests": 55,
+  "final_related": {
+    "files": 53,
+    "collected": 2150,
+    "executed": 2150,
+    "passed": 2150,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "parallel_disjoint_cohorts": [
+      {
+        "files": 17,
+        "collected": 769,
+        "passed": 769,
+        "seconds": 546.954,
+        "exit_code": 0,
+        "junit_sha256": "8af3987b56f0c1e495db5e38f16f3fe8bfd986faa3625c86ee65cd58725afded"
+      },
+      {
+        "files": 19,
+        "collected": 624,
+        "passed": 624,
+        "seconds": 505.388,
+        "exit_code": 0,
+        "junit_sha256": "551cd05d981ede91cfb67eb169d8a4067506863f8d0449f9095cc7cb7df4a941"
+      },
+      {
+        "files": 17,
+        "collected": 757,
+        "passed": 757,
+        "seconds": 543.006,
+        "exit_code": 0,
+        "junit_sha256": "6ef30cce67844797eb3701aec2f0509878cc6a4def9165f70038e9e0d4e448b7"
+      }
+    ],
+    "summed_junit_seconds_not_wall_time": 1595.348
+  },
+  "full_collection": {
+    "files": 324,
+    "collected": 7596,
+    "executed": 0,
+    "passed": 0,
+    "collection_only": true
+  },
+  "offline_install": {
+    "architecture": "x86_64",
+    "console_entry_points_executed": 26,
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "offline_product_install": true,
+    "pilot_host_accepted": false,
+    "product_modules_imported_from_fresh_environment": 7,
+    "product_wheels_installed": 7,
+    "python_version": "3.12.10",
+    "release_candidate_accepted": false,
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheel_manifest_sha256": "74c6704b5970732b67511e985e4f0a215ad382ff5080a588ae4d6af69a600b2c"
+  },
+  "fresh_wheel_only": {
+    "modules": [
+      "gpu_platform_agent.runtime_provision",
+      "gpu_platform_agent.runtime_gpu_node",
+      "gpu_platform_agent.runtime_image",
+      "gpu_platform_agent.runtime_program",
+      "gpu_platform_agent.runtime_bootstrap"
+    ],
+    "fresh_wheel_only_environment": true,
+    "development_source_bridge_used": false,
+    "listener_or_native_effects": 0
+  },
+  "source_and_wheel_payload_files": 538,
+  "protected": {
+    "SQL_and_lock_files": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "capture_and_raw_preserved": true,
+    "all_baseline_tracked_packages_preserved": true,
+    "retained35DB_started": 0,
+    "retained35DB_migrated": 0
+  },
+  "remaining_increment_processes": 0,
+  "evidence_scope": {
+    "private_OCI_files_journal_sealed_ELF": "real local files/processes",
+    "Kubernetes_Secret_PVC_PV_network_namespace_OS_BPF_allocation_provider": "synthetic fixtures; not pilot custody/authority",
+    "related_API_TLS_new_tmp_PostgreSQL": "actual local transports/database with fixture allocation"
+  },
+  "actual_cluster_host_runtime_helper_GPU_Secret_managed_DB_original_source_key_outbox_Gap_Unknown_accounting_writes": 0,
+  "pilot_wheels_deployed": false,
+  "actual_GPU_allocation_fence_full_return_same_LWS_nonzero_settlement_accepted": false,
+  "first_release_accepted": false,
+  "next_ticket": "P1-O3: real sole creator/CRI integration and current native provider, scoped pilot GPU/fault/full-return/same LWS nonzero central settlement; then supported multi-node P2/P3 fixed RC",
+  "focused_not_added_to_final": {
+    "collected": 55,
+    "passed": 55,
+    "seconds": 75.534,
+    "exit_code": 0,
+    "junit_sha256": "f749a908dd603a39c0208ef38c936b35262a1980e02c1e0d1163f8cfcf17147d"
+  },
+  "intermediate_not_added_to_final": [
+    {
+      "case": "sandbox /usr ancestor ownership remapping",
+      "setup_errors": 44,
+      "seconds": 8.36,
+      "exit_code": 1
+    },
+    {
+      "case": "old boundary.sqlite assertion (repaired to original boundary.sqlite3)",
+      "passed": 39,
+      "failed": 1,
+      "seconds": 20.72,
+      "exit_code": 1
+    },
+    {
+      "case": "first 44-case host focused after assertion repair",
+      "passed": 44,
+      "seconds": 28.68,
+      "exit_code": 0
+    },
+    {
+      "case": "initial source reads outside mandatory creation lease",
+      "passed": 52,
+      "failed": 1,
+      "seconds": 55.71,
+      "exit_code": 1
+    },
+    {
+      "case": "54-case focused before final lease-exit cleanup test",
+      "passed": 54,
+      "seconds": 60.87,
+      "exit_code": 0
+    },
+    {
+      "case": "preliminary related runs stopped by exact own PIDs for final source stabilization",
+      "terminal_exit_codes": [
+        2,
+        1,
+        2
+      ],
+      "final_pass_credit": 0
+    }
+  ],
+  "static_checks": {
+    "ruff_files": 2,
+    "format_files": 2,
+    "mypy_modules": 1,
+    "passed": true
+  }
+}

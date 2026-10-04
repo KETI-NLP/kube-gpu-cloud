@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.298은 [최초 OCI와 custody 공급](runtime-initial-provision-v0298.md)을 우선한다. 로컬 최초 공급 port만 추가했으며
+실제 host/global runtime/helper mount·권한·Secret/managed DB/GPU/원래 source·중앙 회계 변경0이다. 실제 배포는 명시적인
+managed mount/driver/default filesystem·netns/CNI, original source/allocation/creation lease와 단일 CRI 실행 주체를
+공급해야 한다. 기존 container 옆의 별도 runc는 수용하지 않는다. 새 observer·RW host child·privilege·listener/credential
+목적지·타 workload 영향/rollback을 기존 isolated pilot 승인에 직접 대조하며 기존 RO helper/전역 설정을 몰래 바꾸지 않는다.
+초기 namespace inode/PVC/PV 읽기는 내용 불변성/네트워크 정책/allocation 독점성의 수용이 아니다. 아래는 당시 이력이다.
+
 v0.297은 [이미지와 실제 rootfs 검증](runtime-image-rootfs-v0297.md)을 우선한다. offline OCI digest 사슬과 실제 파일 내용·
 소유/권한/xattr/link·원래 root inode를 기존 GPU v3 custody와 실행 전후 검사에 연결했다. local tmp decompression 외 실제
 host/global runtime/helper mount·privilege/Secret/managed DB/GPU/중앙 회계는 변경하지 않았다. 독립 allocation/fence나

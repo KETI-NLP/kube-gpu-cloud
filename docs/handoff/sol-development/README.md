@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.297:** [승인된 이미지와 실제 실행 파일 내용](../../design/runtime-image-rootfs-v0297.md)을 우선한다.
+**최신 v0.298:** [사용자 LWS 최초 OCI와 원래 custody 생성](../../design/runtime-initial-provision-v0298.md)을 우선한다.
+원래 program/image를 필수로 받아 Secret UID/RV/key·PVC/PV와 실제 mount/netns pin을 초기 검사하고, 비공개 OCI에서
+같은 target의 최초 journal/bootstrap을 구성한다. 현재 head/provider·clock과 원래 creation lease는 필수다.
+새 key/권위/회계기는 만들지 않으며 부분 준비와 Unknown을 새 journal로 우회하지 않는다. 기존 CRI container 옆의
+중복 runc 실행이나 자동 실제 배포는 없다. 다음 P1-O3는 실제 sole creator/CRI·현재 native provider 연결과 scoped
+GPU/장애/전체 반환·같은 LWS 비영 중앙 정산이다. 이어 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC가 남았다.
+[최신 status](../../design/status.md)와 [검증 기록](../../evidence/runtime-initial-provision-v0298-2026-10-05.json)을 대조한다.
+
+**v0.297 이력:** [승인된 이미지와 실제 실행 파일 내용](../../design/runtime-image-rootfs-v0297.md)을 우선한다.
 [검증 기록](../../evidence/runtime-image-rootfs-v0297-2026-10-05.json)은 최종 관련2,095통과와 전체7,541 수집만을 구분한다.
 offline OCI manifest/index·config·압축/압축 해제 layer digest와 실제 rootfs의 파일·권한·소유·xattr·link 관계를 대조하고
 원래 program과 함께 GPU v3 custody/bootstrap에 보존한다. 실행 전후 검사·Known 무재실행·Unresolved 무재시도와 v1/v2

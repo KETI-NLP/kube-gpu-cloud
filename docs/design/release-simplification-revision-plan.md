@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.298 [최초 OCI와 custody 공급](runtime-initial-provision-v0298.md)은 기존 program/image·source head·guard·
+signed journal/bootstrap을 조립하며 새 권위 store/key/회계·SQL·CLI/UI를 만들지 않는다. 최초 공급과 원래 복원을 분리하고
+partial/Unknown을 fresh journal로 우회하지 않는다. 원래 provider의 creation lease가 필수이며 standalone RLock/합성
+provider를 actual allocation으로 승격하지 않는다. same approved scope는 직접 읽고 대조한다. 다음은 실제 sole creator/CRI·
+현재 native provider 연결과 scoped GPU/장애/전체 반환·같은 LWS 비영 정산이다. 다중 노드·동일 offline 설치 P2/P3·고정
+전체 RC까지 첫 배포판 범위를 유지하며 completed initial factory나 동일 diagnostic을 반복하지 않는다. 아래는 당시 이력이다.
+
 2026-10-05 v0.297 [이미지와 실제 rootfs 검증](runtime-image-rootfs-v0297.md)은 기존 GPU spec/custody/bootstrap에
 내용 검사를 추가하며 새 권위 store·journal/key·SQL·회계·UI를 만들지 않는다. containerd/CRI unpack을 재구현하거나
 호스트 전체 런타임을 수정하지 않는다. 원래 v1/v2와 Known/owned 복구를 보존하되 새 실제 factory는 program/image를
