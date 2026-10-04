@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.274:** [relay/API namespace 신원 분리](../../design/observation-relay-namespaces-v0274.md)와
+**최신 v0.275:** [실제 노드 relay](../../design/observation-node-relay-actual-v0275.md)와
+[검증 기록](../../evidence/observation-node-relay-actual-v0275-2026-10-04.json)을 우선한다. system 목적지 승인을 수신했고
+fresh 두 namespace/PSA·source/capture→native 기본값 보정→dry-run5/5→원본 ACK/witness16→두 번째 전달/제출0·
+같은 DB SHA→known UID 정리5/5·최종 readback을 실제 수용했다. 원문/head/Gap/key를 보존했고 제품 PSA/RBAC/
+DB/worker/Unknown은 변경하지 않았다. 신규28·관련395/395·229.15초·전체6,177 수집만이다. 다음은 사용자 LWS
+전체 현재성·O3 독립 증거/비영 중앙 정산·지원 GPU·동일 설치 P2/P3·고정 RC다. 완료한 ACK/재시작과 설치/rollout을
+반복하지 않는다. package v0.263·actual image v0.259/schema062·첫 배포판 미완료다. 아래는 당시 이력이다.
+
+**v0.274 이력:** [relay/API namespace 신원 분리](../../design/observation-relay-namespaces-v0274.md)와
 [검증 기록](../../evidence/observation-relay-namespaces-v0274-2026-10-03.json)을 우선한다. API/TLS origin은 유지하고
 relay UID를 분리하는 v2 계약·정책·현재 권한·공식 CLI를 구현했다. 기존 v1 계획/같은 SHA/head0·guard bytes·
 journal schema·중앙 회계는 보존한다. 신규58·관련367/367·173.62초·전체6,149 수집만이다. private v2 후보는 로컬

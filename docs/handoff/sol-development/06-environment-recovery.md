@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.275 [실제 노드 relay](../../design/observation-node-relay-actual-v0275.md)는 목적지 명시 승인 후 기존
+`/tmp/gp274.wRqeEg/split-plan`의 같은 SHA/journal을 재개했다. 새 증거/JUnit/수집 log·현재성 보고는 private
+`/tmp/gp275.b28TO0`에 보존한다. plan에는 bearer가 있으므로 출력/첨부/커밋하지 않는다. v1/head0와 원래 capture
+receipt/journal·서명키는 그대로이며 새 서명키 조회/socket/host exec·DB 직접 연결/Unknown 해제는 없다.
+
+실제 원본 ACK/witness16은 기존 outbox에 남고 raw16/head/Gap은 보존했다. 두 번째 Pod DB SHA는 첫 after와 같다.
+임시 Pod2/정책2/Secret1만 실제 UID 조건으로 정리했고 독립5이름 부재·PSA/API pin·source receipt/archive16을
+재확인했다. Secret API 부재를 secure erasure로 주장하지 않는다. owned tunnel2개는 종료했다. 제품 PSA/RBAC/
+DB/PVC/worker/GPU·회계는 변경하지 않았다. native DB 원장은 이번 fresh 조회가 아니며 v0.266 이력을 따른다.
+로컬 DB는 새 `/tmp` fixture만 사용하고 보존35DB를 시작/migrate하지 않았다. 관련395/395·전체6,177 수집만이다.
+다음은 실제 사용자 LWS 전체 현재성·O3 독립 증거/비영 정산·지원 GPU·동일 설치 P2/P3·고정 RC다. 아래는 이력이다.
+
 v0.274 [relay/API namespace 분리](../../design/observation-relay-namespaces-v0274.md)는 실제 대상 변경 없이
 로컬 계약·회귀와 private v2 후보만 준비했다. 증거/JUnit/수집 log와 후보는 `/tmp/gp274.wRqeEg`에 보존하며
 `split-plan/relay.private.json`에는 source bearer가 있으므로 출력/첨부/커밋하지 않는다. 별도 target/입력 SHA와

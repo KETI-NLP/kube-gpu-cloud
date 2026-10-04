@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.275 [실제 원본 relay](../../design/observation-node-relay-actual-v0275.md): 신규28·최종 아래7파일 수집/실행/
+통과395/395/395·229.15초·exit0·실패/오류/건너뜀0·경고2다. 전체6,177은1.62초 수집만이다. 선행167통과 및
+실제 pilot dry-run5/5·ACK16/재시작·UID 정리5/5를 pytest 수에 더하지 않는다. 새 `/tmp` DB와 native mount
+기본값 mock은 실제 GPU/정산 증거가 아니다. 아래 v0.274 명령을 재사용했고 계획 SHA/guard bytes는 유지했다.
+
+system 자격 목적지 변경은 명시 승인됐다. 공식 v2 flag/CAS/currentness를 유지한 채 같은 범위를 반복 승인 없이
+진행했다. `readOnly=false` 생략만 정규화하며 input true 생략/타입 drift는 거절한다. 실제 capture/source 전후와
+원본 guard·동일 원본 두 Pod·역순 known UID 정리를 수용했다. 다음 시험은 사용자 LWS 전체 현재성·O3 독립 증거/
+같은 실행의 비영 정산·지원 GPU·동일 설치 P2/P3·source 고정 RC다. 완료한 ACK/재시작은 반복하지 않는다.
+
 v0.274 [namespace 신원 분리](../../design/observation-relay-namespaces-v0274.md): 신규58·최종7파일 수집/실행/통과
 367/367/367·173.62초·exit0·실패/오류/건너뜀0·경고2다. 전체6,149는1.45초 수집만이다. 선행49통과/7.56초나
 과거 v0.272 수용 집합은 최신 전체/실제 PSA·CNI·GPU/정산으로 합산하지 않는다.

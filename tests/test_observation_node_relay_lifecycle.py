@@ -236,6 +236,9 @@ def test_dry_run_uid_and_empty_ingress_native_defaults_not_false_barriers(prepar
         if item["kind"] == "Pod":
             for name in ("hostIPC", "hostPID", "hostNetwork"):
                 value["spec"].pop(name, None)
+            value["spec"]["containers"][0]["volumeMounts"][1].pop("readOnly")
+            if not kwargs.get("dry_run"):
+                api.objects[lifecycle.path(item)] = copy.deepcopy(value)
         return value
 
     api.create = native
@@ -246,6 +249,47 @@ def test_dry_run_uid_and_empty_ingress_native_defaults_not_false_barriers(prepar
         assert sum(s["current"] for s in j.snapshot()["objects"]) == 4
     finally:
         j.close()
+
+
+@pytest.mark.parametrize("admission", [False, True])
+@pytest.mark.parametrize("index", [3, 4])
+def test_native_omitted_mount_false_keeps_pinned_plan_and_response_bytes(
+    prepared, admission, index
+):
+    item = copy.deepcopy(prepared[1]["objects"][index])
+    value = copy.deepcopy(item)
+    value["metadata"].update(uid=str(uuid4()), resourceVersion="103")
+    value["spec"]["containers"][0]["volumeMounts"][1].pop("readOnly")
+    pinned_bytes, response_bytes = canonical(item), canonical(value)
+    result = lifecycle.safe_object(item, value, admission=admission)
+    assert result["uid"] == (None if admission else value["metadata"]["uid"])
+    assert canonical(item) == pinned_bytes and canonical(value) == response_bytes
+
+
+@pytest.mark.parametrize("admission", [False, True])
+@pytest.mark.parametrize("value", [True, None, 0, 1, "false", []])
+def test_native_outbox_mount_false_rejects_changed_or_non_boolean_value(prepared, admission, value):
+    item = copy.deepcopy(prepared[1]["objects"][3])
+    actual = copy.deepcopy(item)
+    actual["metadata"].update(uid=str(uuid4()), resourceVersion="103")
+    actual["spec"]["containers"][0]["volumeMounts"][1]["readOnly"] = value
+    with pytest.raises(ValueError, match="ObjectChanged"):
+        lifecycle.safe_object(item, actual, admission=admission)
+
+
+@pytest.mark.parametrize("admission", [False, True])
+@pytest.mark.parametrize("value", ["missing", False, None, 0, 1, "true"])
+def test_native_input_mount_must_remain_explicit_boolean_read_only(prepared, admission, value):
+    item = copy.deepcopy(prepared[1]["objects"][3])
+    actual = copy.deepcopy(item)
+    actual["metadata"].update(uid=str(uuid4()), resourceVersion="103")
+    mount = actual["spec"]["initContainers"][0]["volumeMounts"][1]
+    if value == "missing":
+        mount.pop("readOnly")
+    else:
+        mount["readOnly"] = value
+    with pytest.raises(ValueError, match="ObjectChanged"):
+        lifecycle.safe_object(item, actual, admission=admission)
 
 
 @pytest.mark.parametrize("stage", range(5))

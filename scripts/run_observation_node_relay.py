@@ -94,6 +94,26 @@ def safe_object(item, value, *, admission=False):
                     type(spec.get(field)) is list and len(spec[field]) == len(item["spec"][field]),
                     "ObjectChanged",
                 )
+            # Kubernetes omits the false readOnly default in VolumeMount
+            # responses. Normalize only pinned mount fields, never read-only
+            # input mounts or arbitrary missing spec/security fields.
+            for field in ("containers", "initContainers"):
+                for actual, expected in zip(spec[field], item["spec"][field], strict=True):
+                    check(type(actual) is dict, "ObjectChanged")
+                    mounts = actual.get("volumeMounts")
+                    expected_mounts = expected["volumeMounts"]
+                    check(
+                        type(mounts) is list and len(mounts) == len(expected_mounts),
+                        "ObjectChanged",
+                    )
+                    for mount, pinned in zip(mounts, expected_mounts, strict=True):
+                        check(type(mount) is dict, "ObjectChanged")
+                        if "readOnly" in pinned:
+                            check(
+                                mount.get("readOnly", False) is pinned["readOnly"],
+                                "ObjectChanged",
+                            )
+                            mount["readOnly"] = pinned["readOnly"]
             check(spec.get("automountServiceAccountToken") is False, "ObjectChanged")
         elif item["kind"] == "NetworkPolicy" and item["spec"].get("ingress") == []:
             spec.setdefault("ingress", [])

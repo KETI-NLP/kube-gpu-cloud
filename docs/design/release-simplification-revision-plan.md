@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.275 [실제 원본 relay](observation-node-relay-actual-v0275.md)는 R1/R4의 approved 실제 경로를
+완료했다. system 목적지 변경 승인 뒤 현재 대상/PSA/source/capture를 확인하고 native mount false 생략만 좁게
+보정했다. 계획/guard·journal/CAS/중앙 회계는 유지하며 namespace 정책을 낮추지 않았다. 실제 ACK/witness16·
+두 번째 전달/제출0·같은 SHA·known UID 정리5/5를 수용했다. 신규28·관련395/395·전체6,177 수집만이다.
+같은 승인 질문이나 완료한 설치/ACK를 반복하지 않는다. 다음은 LWS 전체 현재성·독립 O3 증거/비영 정산·지원
+GPU·동일 설치 P2/P3·source 고정 RC다. 종료된 Gap/ACK를 fence로 승격하거나 과거 Unknown을 우회하지 않는다.
+선택 기능·중복 회계기를 추가하지 않으며 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
 2026-10-03 v0.274 [relay/API namespace 신원 분리](observation-relay-namespaces-v0274.md)는 R1/R4의 실제 baseline
 hostPath 거절을 해소할 필수 로컬 구현이다. 제품 namespace 전체 PSA를 낮추지 않고 relay만 별도 신원으로 배치한다.
 생성/관측은 두 현재 UID를 검사하고 known UID 정리는 해당 namespace만 확인한다. 새 자격 전달 flag는 v2 생성에

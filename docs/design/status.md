@@ -1,4 +1,27 @@
-# v0.274 현재 상태 — relay와 API namespace 신원 분리
+# v0.275 현재 상태 — 실제 노드 원본 ACK와 재시작 수용
+
+2026-10-04 KST, 기준 `724b97e`. [실제 relay 검증](observation-node-relay-actual-v0275.md)과
+[검증 기록](../evidence/observation-node-relay-actual-v0275-2026-10-04.json)을 우선한다. 사용자가 격리 system
+namespace로의 자격 목적지 변경을 명시 승인했다. 같은 범위는 재승인 없이 진행했고 주체·두 namespace UID/PSA·
+node/boot/Ready·API/image/TLS·source/capture를 재확인했다. 기존 v2 계획의 native `readOnly=false` 생략을 좁게
+보정한 뒤 server dry-run5/5·내구 CAS/UID 생성·순차 relay2·역순 known UID 정리5/5를 실제로 수용했다.
+
+첫 Pod는 원본16건 ACK/witness16·delivered16/submitted0, 두 번째는 delivered0/submitted0이며 원본 DB SHA가
+첫 종료와 같은 값으로 유지됐다. 원문16·head16·Gap·서명키/outbox를 보존했고 정리 뒤 독립5이름 부재와
+공식 source receipt/archive16·같은 store/readback·API/PSA 불변을 확인했다. owned tunnel2개는 종료했다.
+이것은 종료된 진단 source의 원본 재개 수용이지 사용자 LWS 전체 현재성·allocation/fence·GPU 반환·정산이 아니다.
+제품 PSA/RBAC·DB/PVC·worker·Unknown은 변경하지 않았고 DB 원장은 이번에 직접 재조회하지 않았다.
+
+신규28·최종7파일 수집/실행/통과395/395/395·229.15초·exit0·실패/오류/건너뜀0·경고2다. 전체6,177은1.62초
+수집만이며 선행167통과를 합산하지 않는다. Ruff/format2·mypy1은 통과했다. SQL/lock63·원본11·동결45·package
+v0.263·actual image v0.259/schema062를 유지한다. 최신 전체/고정 RC와 첫 배포판은 아직 미완료다.
+
+**다음은 P1-O2 사용자 LWS 전체 source/session/rank/Pod UID·철회/epoch/currentness와 P1-O3 독립 allocation/
+fence/기한/반환 증거를 같은 실행의 기존 중앙 비영 정산으로 잇는 작업**이다. 종료된 Gap을 지우거나 과거 Unknown을
+새 프로젝트/SQL로 우회하지 않는다. 이어 지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC를 수용한다. 완료한 원본
+ACK/재시작·archive 설치/rollout을 반복하지 않는다. 아래 승인 대기 및 다음 작업 표시는 당시 이력이다.
+
+## v0.274 relay와 API namespace 신원 분리
 
 2026-10-03 KST, 기준 `c7270d3`. [namespace 분리 계약](observation-relay-namespaces-v0274.md)과
 [검증 기록](../evidence/observation-relay-namespaces-v0274-2026-10-03.json)을 우선한다. 기존 API namespace/TLS

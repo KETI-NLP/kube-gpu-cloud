@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.275 [실제 원본 relay](../../design/observation-node-relay-actual-v0275.md): system 자격 목적지 승인을
+수신했고 fresh 현재 대상/PSA·source/capture→native mount false 생략 보정→dry-run5/5·내구 CAS/UID 생성→
+원본 ACK/witness16·두 번째 전달/제출0·같은 DB SHA→known UID 정리5/5·최종 readback/PSA 불변을 수용했다.
+원문/head/Gap/key·중앙 경로·Unknown을 유지한다. 신규28·관련395/395·229.15초·전체6,177 수집만이다.
+**다음은 사용자 LWS 전체 source/session/rank/Pod UID·철회/epoch/currentness와 O3 독립 allocation/fence/
+기한/반환·같은 실행의 비영 중앙 정산**이다. 이어 지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC를 수용한다.
+완료한 ACK/재시작·설치/rollout은 반복하지 않는다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
 2026-10-03 v0.274 [relay/API namespace 분리](../../design/observation-relay-namespaces-v0274.md): 외부 자격 목적지
 변경 응답을 기다리는 동안 필요한 로컬 v2 계약·현재 권한·정책·CLI와 실패/경쟁/재시작을 구현했다. v1 같은
 SHA/head0·guard bytes·journal schema·중앙 회계는 유지한다. 신규58·관련367/367·173.62초·전체6,149 수집만이다.
@@ -1446,7 +1454,12 @@ allocation/release/fence/정산 capability는 추가하지 않았다. 새 host �
 
 ## 3. P1-O2 — group/source 연결과 내구 원문 수집
 
-**v0.270 현재 증분:** [관리 capture 범위](../../design/observation-capture-check-v0270.md)의 기존 receipt/journal과
+**v0.275 현재 증분:** [실제 원본 ACK/재시작](../../design/observation-node-relay-actual-v0275.md)을 완료했다.
+원본16·ACK/witness16, 첫 전달16/제출0·두 번째 전달/제출0·같은 SHA, CAS/known UID 정리5와 최종 readback을
+수용했다. Gap과 중앙 회계/Unknown은 유지한다. **남은 O2는 실제 사용자 LWS 전체 신원·철회/epoch/currentness**다.
+종료된 진단 source의 archive/readback 성공을 연속성·fence·정산 권한으로 바꾸지 않는다.
+
+**v0.270 이력:** [관리 capture 범위](../../design/observation-capture-check-v0270.md)의 기존 receipt/journal과
 relay 등록·계획 종료/head·현재3 identity/source Pod 범위를 수용했다. 이는 관리된 API 범위뿐이며 호스트 전체
 writer 부재·쓰기 승인·fence 증거가 아니다. fresh 원본 guard와 source/managed 범위 재검사 뒤, 구체 범위 응답에 따라
 공식 lifecycle의 node ACK/witness/재시작/UID 정리와 사용자 LWS 전체 현재성으로 이어간다.
