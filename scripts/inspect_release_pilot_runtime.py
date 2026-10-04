@@ -97,9 +97,9 @@ def _selected(value, name, known):
     return {"declared": name in value, "recognized_value": item if item in known else None}
 
 
-def project(raw, expected_sha256):
+def _parse(raw, expected_sha256, *, allow_empty=False):
     _check(type(expected_sha256) is str and re.fullmatch(r"[a-f0-9]{64}", expected_sha256))
-    _check(type(raw) is bytes and 0 < len(raw) <= MAX_BYTES)
+    _check(type(raw) is bytes and (allow_empty or len(raw) > 0) and len(raw) <= MAX_BYTES)
     checksum = hashlib.sha256(raw).hexdigest()
     if checksum != expected_sha256:
         raise ValueError("RuntimeProfileDigestMismatch")
@@ -108,7 +108,27 @@ def project(raw, expected_sha256):
     except (UnicodeDecodeError, ValueError, RecursionError):
         # TOML parser details can include secret input text. Never expose them.
         raise ValueError("RuntimeProfileTomlInvalid") from None
+    return config, checksum
+
+
+def project(raw, expected_sha256):
+    config, checksum = _parse(raw, expected_sha256)
     _check(type(config.get("version")) is int and config["version"] == 3)
+    return _project(config, checksum, len(raw))
+
+
+def project_import(raw, expected_sha256):
+    """Inspect declarations in a fragment; never emulate native migration/merge."""
+    config, checksum = _parse(raw, expected_sha256, allow_empty=True)
+    version = config.get("version")
+    _check("version" not in config or type(version) is int and 0 <= version <= 3)
+    result = _project(config, checksum, len(raw))
+    result["contract"] = "gpu-platform-containerd-import-fragment-inspection/v1"
+    result["native_version_migration_unresolved"] = version != 3
+    return result
+
+
+def _project(config, checksum, input_bytes):
     imports = _strings(config, "imports")
     plugins = _table(config, "plugins")
     nri = _table(plugins, NRI)
@@ -132,8 +152,8 @@ def project(raw, expected_sha256):
     return {
         "contract": "gpu-platform-containerd-profile-inspection/v1",
         "input_sha256": checksum,
-        "input_bytes": len(raw),
-        "config_version": 3,
+        "input_bytes": input_bytes,
+        "config_version": config.get("version"),
         "imports_declared_count": len(imports),
         "imports_resolved": False,
         "import_scope": {

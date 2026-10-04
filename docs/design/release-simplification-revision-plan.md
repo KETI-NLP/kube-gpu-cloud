@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.277 [imports 제한 읽기](release-pilot-runtime-import-read-v0277.md)는 외부 응답 대기 동안 필수 local
+한도/FD/경합/비밀 제외를 완료했다. 기존 parser/projection을 공유하며 일반 config merge engine·재귀 collector나
+새 observer/회계기를 만들지 않았다. 생성/삭제나 설치/ACK를 반복하지 않고 imports 조사에 필요한 범위만 구현했다.
+관련214/214·전체6,251 수집만·actual 접촉/변경0이며 기존 추가 읽기 질문은 pending이다. 다음 actual/native 집행과
+LWS 전체 현재성·기존 비영 정산·GPU·동일 설치 P2/P3·고정 RC 완료 조건은 낮추지 않는다. 아래는 당시 이력이다.
+
 2026-10-04 v0.276 [사용자와 runtime 범위](release-pilot-user-runtime-scope-v0276.md)는 완료한 relay/설치를 반복하지
 않고 실제 사용자 API 상태와 O3 미해결 imports 경로를 확인했다. 같은 승인 인증 갱신은 자동 진행했고 기존 검사기만
 고정 문자열 분류로 보완했다. 새 parser/merge engine/회계기나 전역 정책 변경은 없다. 관련165/165·전체6,202 수집만,

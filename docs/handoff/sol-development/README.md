@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.276:** [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md) 및
+**최신 v0.277:** [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md)와
+[검증 기록](../../evidence/release-pilot-runtime-import-read-v0277-2026-10-04.json)을 우선한다. 추가 host 읽기 응답 없이
+독립 로컬 한도/FD/경합/비밀 제외 구현과 신규49·최종214/214를 완료했다. 전체6,251은 수집만·actual 접촉/변경0이다.
+root parser/version3·중앙 경로·SQL/lock63·원본11·동결45·package v0.263·actual image v0.259/schema062를 유지한다.
+다음은 기존 질문 범위 확정 뒤 fresh UID/권한의 실제 imports 읽기/native 집행 검토다. 같은 질문/완료한 ACK/설치는
+반복하지 않는다. LWS 전체 현재성·독립 O3/비영 정산·GPU·동일 설치 P2/P3·고정 RC·첫 배포판은 미완료다.
+아래는 당시 이력이다.
+
+**v0.276 이력:** [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md) 및
 [검증 기록](../../evidence/release-pilot-user-runtime-scope-v0276-2026-10-04.json)을 우선한다. 같은 승인 OIDC 갱신과
 고정 TLS/current target의 실제 사용자 CLI7개를 수용했다. 기존 ExecutionUnknown/ApiAbsent·link/source/정산0·hold
 Unknown은 유지하며 회계/직접 DB 변경0이다. 정확한 imports 범위를 안전하게 분류한 신규25·관련165/165·전체6,202

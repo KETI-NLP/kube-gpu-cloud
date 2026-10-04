@@ -4,6 +4,13 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.277 [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md): 응답 대기 중 독립 로컬
+구현을 완료했다. one-directory/32파일/각1MiB/총4MiB·no-follow FD·전후 path/list/file identity·비밀 제외와 기존
+parser/projection을 공유한다. root version3 계약은 유지하고 fragment 선언을 원래 SHA/version으로만 보존한다.
+신규49·관련214/214·전체6,251 수집만·actual 접촉/변경0이다. **다음 P1-O3는 기존 추가 읽기 범위 응답→fresh UID/
+권한→실제 bounded 읽기와 native 적용/집행 경로 검토**다. 질문이나 완료한 ACK/설치를 반복하지 않는다.
+LWS 전체 현재성·독립 O3/비영 중앙 정산·GPU·동일 설치 P2/P3·고정 RC는 남으며 아래는 당시 이력이다.
+
 2026-10-04 v0.276 [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md): 같은 승인 OIDC
 갱신·고정 TLS의 실제 사용자 CLI7개를 수용했다. 기존 ExecutionUnknown/ApiAbsent·관측/source/정산0·hold Unknown을
 유지하며 DB 직접 접속/SQL·회계 변경0이다. 신규25·관련165/165·전체6,202 수집만이다. 승인된 root 메모리 읽기로

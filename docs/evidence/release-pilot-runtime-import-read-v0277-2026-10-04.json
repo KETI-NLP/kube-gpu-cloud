@@ -1,0 +1,128 @@
+{
+  "actual_product_image": "v0.259",
+  "actual_this_increment": {
+    "GPU_execution_or_accounting_mutations": 0,
+    "OIDC_or_credentials_renewed": false,
+    "cluster_API_HTTP_requests": 0,
+    "cluster_objects_mutated": 0,
+    "direct_managed_DB_connections_or_SQL": 0,
+    "host_exec_reads": 0,
+    "imports_directory_or_files_on_nodes_read": false,
+    "latest_actual_state_is_prior_v0276_not_fresh_this_increment": true,
+    "socket_accessed": false
+  },
+  "audited_at_utc": "2026-10-04T03:09:04.650302+00:00",
+  "baseline_commit": "16c9204",
+  "checks": {
+    "diff_check": "passed",
+    "documentation": [
+      {"directory": "docs/design", "files": 326, "local_links": 3078, "missing_links": 0, "fences_balanced": true},
+      {"directory": "docs/handoff/sol-development", "files": 9, "local_links": 657, "missing_links": 0, "fences_balanced": true}
+    ],
+    "format": "passed-4-files",
+    "mypy": "passed-2-files-explicit-package-bases",
+    "ruff": "passed-4-files"
+  },
+  "contract": "gpu-platform-local-runtime-import-read-evidence/v1",
+  "date_kst": "2026-10-04",
+  "evidence_level": "local-filesystem-private-fixtures-and-native-development-CLI-not-actual-node-native-authority",
+  "first_release_complete": false,
+  "implementation": {
+    "bounded_explicit_directory_read": true,
+    "existing_root_parser_projection_shared": true,
+    "fragment_original_hash_bytes_version_preserved": true,
+    "max_directory_entries": 256,
+    "max_file_bytes": 1048576,
+    "max_selected_files": 32,
+    "max_total_bytes": 4194304,
+    "no_follow_regular_single_link_and_path_FDs": true,
+    "post_all_reads_list_files_ancestors_rechecked": true,
+    "public_names_paths_raw_credentials_redacted": true,
+    "raw_internal_memory_only": true,
+    "recursive_imports_merge_migration": false,
+    "remote_collector_daemon_new_observer_or_accounting_engine": false,
+    "root_v3_nonempty_contract_preserved": true
+  },
+  "increment": "v0.277",
+  "next": {
+    "additional_read_reply_received": false,
+    "effective_config_merge_native_enforcement_physical_return_not_yet_verified": true,
+    "exact_additional_directory": "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d",
+    "existing_two_toolkit_helpers_only": true,
+    "must_revalidate_current_target_UID_boot_authority_before_actual": true,
+    "previous_question_not_repeated": true,
+    "read_only_memory_only": true,
+    "ticket": "P1-O3"
+  },
+  "package_source": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "actual_tokens_and_private_keys_excluded_from_changes": true,
+    "capture_receipt_journal_bytes_unchanged": true,
+    "frozen_hashes": 45,
+    "new_PostgreSQL_started": false,
+    "original_hashes": 11,
+    "package_sources_changed": 0,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "source_key_original_capture_Secret_read": false,
+    "sql_lock_hashes": 63
+  },
+  "remaining": [
+    "whole-user-LWS-source-session-rank-Pod-identity-revocation-epoch-currentness",
+    "independent-allocation-fence-deadline-return-and-same-run-nonzero-central-settlement",
+    "supported-real-multinode-GPU",
+    "same-install-P2-P3",
+    "fixed-source-clean-full-RC"
+  ],
+  "schema": 62,
+  "source_sha256": {
+    "scripts/inspect_release_pilot_runtime.py": "06a0eee481fff9c92c22c0a855033f08e6daf3d12160b581bb4bc7cf83588c52",
+    "scripts/inspect_release_pilot_runtime_imports.py": "7c556d103ca4387e4672188348fc47557f393c722918be291d41d9c88451c1c4",
+    "tests/test_inspect_release_pilot_runtime_imports.py": "a1cd4248eb63a97cd81b5e44d7715e92b567bb757d757e868474805c7779dad4"
+  },
+  "tests": {
+    "coverage": [
+      "no-follow-parent-file-symlink-hardlink-FIFO-directory",
+      "empty-hidden-version-omission-legacy-fragments",
+      "invalid-TOML-and-secret-redaction",
+      "count-size-total-list-bounds",
+      "current-file-and-earlier-file-content-change",
+      "mode-link-unlink-add-file-directory-parent-replacement",
+      "absent-directory-appearance",
+      "32-workers-barrier-concurrent-readers",
+      "native-CLI-two-process-restart-and-invalid-input",
+      "repeated-success-failure-FD-no-leak",
+      "existing-root-93-cases"
+    ],
+    "full": {
+      "collect_only": true,
+      "collected": 6251,
+      "executed": 0,
+      "log_sha256": "12a1ba625bd8d08af48f2dba9d0277437a17a3f765c991106c4870eefab4f72c",
+      "passed": 0,
+      "seconds": 1.4
+    },
+    "initial_mypy_errors_corrected_not_counted_as_success": 2,
+    "new": 49,
+    "prior_not_added": {
+      "focused_passed": 137,
+      "prior_related_passed": 214,
+      "prior_related_seconds": 9.49
+    },
+    "related": {
+      "collected": 214,
+      "errors": 0,
+      "executed": 214,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 5,
+      "junit_seconds": 9.125,
+      "junit_sha256": "39f957c5393bea7b6674818c05381b20a7162d0c5dc788368a2531ab8ec6bbe8",
+      "passed": 214,
+      "pytest_seconds": 9.15,
+      "skipped": 0,
+      "warnings": 2
+    }
+  }
+}

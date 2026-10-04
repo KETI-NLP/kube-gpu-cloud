@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.277 [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md): 신규49·최종5파일 수집/실행/
+통과214/214/214·9.15초·exit0·실패/오류/건너뜀0·경고2다. 전체6,251은 수집만·선행137/214는 합산하지 않는다.
+Ruff/format4·mypy2는 최종 통과이며 초기 annotation2오류는 별도 보존한다. actual 접촉/변경·새 DB 기동0이다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_inspect_release_pilot_runtime_imports.py tests/test_inspect_release_pilot_runtime.py \
+  tests/test_probe_nri_s1_pilot_target.py tests/test_verify_nri_s1_node_import.py \
+  tests/test_probe_nri_s1_target.py
+```
+
+로컬 CLI `python -m scripts.inspect_release_pilot_runtime_imports --directory <explicit-directory>`는 추가 host
+승인이나 원격 collector가 아니다. 내부 `capture` 원문을 출력/저장하지 않는다. 다음 actual 단계는 기존 추가 읽기
+범위 확정 뒤 fresh UID/권한 확인과 제한 읽기/native 적용·집행 검토다. 다른 imports를 재귀적으로 따라가지 않는다.
+
 v0.276 [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md): 신규25·최종4파일
 수집/실행/통과165/165/165·8.61초·exit0·실패/오류/건너뜀0·경고2다. 전체6,202는 수집만이며 선행88/160/163/173과
 실제 CLI7개·root exec16을 더하지 않는다. 파일명 오기의 exit4/실행0과 non-Draft preflight 거절은 별도 기록이다.

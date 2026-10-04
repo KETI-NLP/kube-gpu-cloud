@@ -1,5 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.277 [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md)의 local JUnit/수집 log·보존 감사는
+`/tmp/gp277.yQuJNh`에 보존한다. 실제 host/cluster·DB·token·source·GPU·원장 접촉/변경0·새 PostgreSQL/보존35DB 기동0이다.
+직전 `/tmp/gp276.m8dIGq`의 실제 상태/자격을 이번 fresh 증거로 복제하지 않는다. `capture`는 민감 raw를 메모리로만
+반환하고 공개 CLI는 이름/경로/원문/비밀을 제외한다. 임시 fixture 경합·32reader·CLI 재시작은 native host 집행이 아니다.
+관련214/214·전체6,251 수집만이며 추가 config-v3.toml.d 읽기 응답은 아직 없다. 같은 질문을 반복하지 않는다.
+다음은 해당 범위 확정과 fresh UID/권한·실제 bounded 읽기/native 검토·독립 O3/사용자 중앙 정산/GPU/P2/P3다.
+SQL/lock63·원본11·동결45·원래 raw/key/outbox/Gap·Unknown을 유지했으며 아래는 당시 이력이다.
+
 v0.276 [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md)의 private proof/JUnit/수집 log·
 현재 operator/user 입력은 `/tmp/gp276.m8dIGq`에 보존한다. token/plan/signing key·원본 사용자 응답은 출력/첨부/커밋하지
 않는다. 같은 승인 pilot/issuer/주체/TTL3600 공식 OIDC 갱신은 수용됐고 owned API tunnel2개는 모두 종료했다.

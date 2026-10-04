@@ -1,4 +1,22 @@
-# v0.276 현재 상태 — 사용자 LWS 상태와 runtime imports 범위
+# v0.277 현재 상태 — runtime imports 제한 읽기 구현
+
+2026-10-04 KST, 기준 `16c9204`. [제한 읽기 계약](release-pilot-runtime-import-read-v0277.md)과
+[검증 기록](../evidence/release-pilot-runtime-import-read-v0277-2026-10-04.json)을 우선한다. 추가 imports 읽기 응답이
+없는 동안 독립 로컬 구현을 완료했다. 한 디렉터리·32파일/각1MiB/합계4MiB·no-follow FD·전체 전후 목록/파일/부모
+identity 검사를 구현하고 기존 안전한 parser/projection을 공유했다. 원문은 내부 메모리에만, 공개 출력은 이름/
+원문/비밀 없이 index·SHA·선언만 제공한다. native merge/migration·authority/정산·추가 host 승인 flag는 false다.
+
+신규49·최종5파일214/214/214·9.15초·exit0·실패/오류/건너뜀0·경고2다. 전체6,251은 수집만이며 선행137/214는
+합산하지 않는다. 경합·32reader·CLI 재시작·FD 누수0을 검증했고 Ruff/format4·mypy2는 통과했다. 이번 cluster/
+host/DB/자격/객체/GPU/회계 접촉·변경0·보존35DB 기동/migrate0이며 actual 상태는 v0.276 이력이다.
+SQL/lock63·원본11·동결45·package v0.263·actual image v0.259/schema062·raw/key/outbox/Gap/Unknown은 유지한다.
+
+**다음 P1-O3는 기존 추가 읽기 질문의 범위 확정→fresh UID/권한→config-v3.toml.d의 제한 메모리 읽기와 native
+적용/독립 집행 경로 검토**다. 응답은 아직 없으며 같은 질문이나 완료한 relay/설치/ACK를 반복하지 않는다.
+사용자 LWS 전체 현재성·독립 allocation/fence/기한/반환·같은 실행의 기존 비영 중앙 정산·지원 GPU 다중 노드·
+동일 설치 P2/P3·고정 RC와 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.276 사용자 LWS 상태와 runtime imports 범위
 
 2026-10-04 KST, 기준 `3324015`. [사용자와 runtime 범위](release-pilot-user-runtime-scope-v0276.md) 및
 [검증 기록](../evidence/release-pilot-user-runtime-scope-v0276-2026-10-04.json)을 우선한다. 승인된 같은 pilot OIDC
