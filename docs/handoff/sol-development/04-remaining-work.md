@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.288 [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md): 같은 signed journal/custody의
+unit 설치·원래 InvocationID 내구 관측·성공/Unresolved 재개·원래 pin 정리를 로컬 구현했다. 마지막 OS I/O 뒤 현재 권한을
+검사하며 production gate factory도 권한을 올리지 않는다. 신규51·관련1,075/1,075·전체6,855 수집만이다.
+최종 실제 dev user-manager CPU 정상/유실2시험과 원래 기한 종료·unit6개 정리는 실제 pilot/GPU 수용과 구분한다.
+**다음 P1-O3는 actual allocation custody producer/node handler에 installer/current head/native transport를 조립하고
+전용 pilot target에 배포·검증하는 것**이다. exact path/owner/mode·비밀·지속성·DBus/runtime mount/권한·rollback·타 workload
+영향을 기존 승인에 대조한다. readOnly helper/전역 RKE2/containerd를 몰래 변경하지 않는다. 이어 실제 manager/handler 재시작·
+단절/clock·GPU 우회/전체 generation/thread 반환·같은 LWS 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·RC다.
+완료한 dev 설치나 같은 읽기/ACK/승인 질문은 반복하지 않는다. 실제 node/GPU/회계 변경0·첫 배포판 미완료이며 아래는 이력이다.
+
 2026-10-04 v0.287 [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md): 원래 production target/plan/
 boot·service/timer InvocationID를 같은 runtime custody에 연결했다. OS 뒤 source age와 현재 provider·clock을 검사하며
 Known/owned 복구/State는 launch timer 손실로 막지 않는다. 신규39와 실제 두 노드 도구/Manager 읽기는 서로 다른 증거다.

@@ -169,7 +169,7 @@ class _Lease:
     def intent(self):
         self.check()
         journal = self.authority.journal
-        check(self.operation in contract.OPERATIONS and self.lookup() is None)
+        check(self.operation in contract.NATIVE_OPERATIONS and self.lookup() is None)
         operations = journal.state()["operations"]
         if self.operation in guard.LAUNCH:
             # Local dispatch sequencing is not a physical fence/release fact.
@@ -185,6 +185,7 @@ class _Lease:
     def finish(self, code):
         self.check()
         journal = self.authority.journal
+        check(self.operation in contract.NATIVE_OPERATIONS)
         check(type(code) is int and 0 <= code <= 255)
         old = self.lookup()
         check(old is not None)

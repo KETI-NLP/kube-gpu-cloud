@@ -1,4 +1,32 @@
-# v0.287 현재 상태 — runtime과 원래 OS 기한 연결
+# v0.288 현재 상태 — OS 기한 설치와 재시작 복구
+
+2026-10-04 KST, 기준 `d5ab72e`. [설치와 재시작 복구](systemd-deadline-install-v0288.md)와
+[검증 기록](../evidence/systemd-deadline-install-v0288-2026-10-04.json)을 우선한다. 기존 runtime custody/signed journal에
+unit Dispatch→원래 InvocationID Observation→Receipt를 연결했다. 응답 유실은 Unresolved 무재실행이며 원래 pin이
+보존된 unit만 정리한다. 마지막 OS 조회 뒤 현재 권한·신규 설치의 원래 기한/clock을 재검사한다. helper는 fresh 관측이고
+production gate도 원래 성공 Receipt로만 연결하며 allocation/fence/deadline 권한을 새로 부여하지 않는다.
+
+개발 host 실제 user-manager의 최종 정상/Receipt 유실2시험은 각각 unit3·CPU2process/2group·원래25초 기한 종료·
+controller 선종료·같은 key/target/plan/custody 재개·Known 무재실행/Unresolved 보존을 수용했다. 설치 journal6/5건과
+helper/owned stop 이후11/10건을 보존했다. 정확한 최종 unit6개는 not-found이며 물리 GPU 반환 증거가 아니다.
+diagnostic/WakeSystem=no·synthetic binding/시험용 permission/ownership이고 allocation/source/independent-deadline는 false다.
+실제 pilot 접촉·node system unit·GPU·Secret·DB·중앙 회계/Unknown 변경0이며 새 installer는 미배포다.
+
+신규51·최종 관련26파일의 수집/실행/통과1,075/1,075/1,075·300.06초·실패/오류/건너뜀0·경고2다.
+전체6,855는1.55초 수집만이다. 초기 ELF 모드 거절5시도는 unit/key/journal 생성 전 실패이며 중간 CPU2시험과
+중간 fixture 실패/통과를 최종 집계에 합산하지 않는다. 실제 owner가 보이는 환경에서 factory를 검증했고 owner 검사는
+완화하지 않았다. Ruff/format5·mypy3·SQL/lock63·원본11·동결45·capture/raw/key/outbox/Gap 보존이다.
+새 operation/Observation replay는 추가했지만 기존 저장 schema/domain/legacy native 이력·중앙 회계를 유지한다.
+구형 reader의 전방 호환성을 주장하지 않으며 package v0.263·actual image v0.259/schema062를 유지한다.
+
+다음 P1-O3는 실제 allocation custody producer/node handler에 이번 installer와 current head/native transport를 조립하고
+전용 pilot target에 배포하는 것이다. exact host path/owner/mode·지속성·비밀·DBus/runtime mount/권한·rollback·타 workload
+영향을 기존 격리 pilot 승인에 대조한다. readOnly helper를 몰래 writable로 바꾸거나 전역 RKE2/containerd를 변경하지 않는다.
+이어 실제 system-manager/restart/단절/clock·GPU 우회/전체 generation/thread 반환·같은 LWS 기존 비영 정산·지원 GPU
+다중 노드·동일 offline 설치 P2/P3·고정 전체 RC다. dev 설치/같은 읽기/ACK/승인 질문을 반복하지 않는다. 첫 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.287 runtime과 원래 OS 기한 연결
 
 2026-10-04 KST, 기준 `64fa764`. [원래 OS 기한 연결](runtime-native-deadline-v0287.md)과
 [검증 기록](../evidence/runtime-native-deadline-v0287-2026-10-04.json)을 우선한다. 기존 typed systemd readback을

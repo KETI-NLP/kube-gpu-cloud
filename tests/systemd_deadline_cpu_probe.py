@@ -18,7 +18,15 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from gpu_platform_agent.node_journal import private_read, write_new
+from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
+from gpu_platform_agent.scoped_runtime_guard import CurrentRuntime
 from gpu_platform_agent.systemd_deadline import DeadlinePlan, SystemdDeadlineReader, local_boot
+from gpu_platform_agent.systemd_deadline_install import (
+    DeadlineInstallError,
+    SystemdDeadlineInstaller,
+)
+from gpu_platform_evidence import digest, generate
 from test_scoped_runtime_guard import target as target_fixture
 
 
@@ -64,7 +72,32 @@ def cleanup(reader, identities):
     return done
 
 
-def controller(binary):
+def installer_at(directory, reader, *, create):
+    directory = Path(directory)
+    info = directory.lstat()
+    if not info.st_mode & 0o40000 or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise RuntimeError("PrivateInstallerProbeDirectoryRequired")
+    if create:
+        key = generate()[0]
+        write_new(directory / "install.key", bytes.fromhex(key))
+    else:
+        key = private_read(directory / "install.key", 32).hex()
+    target = reader.plan.target
+    # TEST ONLY permission/ownership of this local diagnostic trial, no GPU caps.
+    authority = RuntimeDispatchAuthority(
+        directory / "install-journal",
+        target,
+        digest({"purpose": "developer-user-CPU-installation", "plan": reader.plan.sha256}),
+        key,
+        current_reader=lambda _t, _o: CurrentRuntime(
+            target.sha256, target.scope, True, True, False, False, False, True
+        ),
+        create=create,
+    )
+    return SystemdDeadlineInstaller(authority, reader, run=run, allow_diagnostic=True), authority
+
+
+def controller(binary, directory=None, lose_timer_receipt=False):
     now = datetime.now(UTC)
     original = target_fixture.__wrapped__()
     binding = original.binding.model_copy(
@@ -80,6 +113,8 @@ def controller(binary):
     plan = DeadlinePlan(target, hashlib.sha256(Path(binary).read_bytes()).hexdigest(), binary, True)
     reader = SystemdDeadlineReader(plan)
     identities = {}
+    authority = None
+    install_proof = None
     try:
         for name in [plan.service, plan.timer, plan.stop_service]:
             try:
@@ -88,10 +123,42 @@ def controller(binary):
                 continue
             raise RuntimeError("TargetUnitAlreadyPresent")
         anchor, timer = plan.commands(now)
-        run(anchor)
-        identities[plan.service] = reader.identity(plan.service)
-        run(timer)
-        identities[plan.timer] = reader.identity(plan.timer)
+        if directory is None:
+            run(anchor)
+            identities[plan.service] = reader.identity(plan.service)
+            run(timer)
+            identities[plan.timer] = reader.identity(plan.timer)
+        else:
+            installer, authority = installer_at(directory, reader, create=True)
+            identities[plan.service] = installer.install("anchor")["invocations"]["anchor"]
+            if lose_timer_receipt:
+                append = authority.journal.append
+
+                def lose(kind, operation=None, payload=None):
+                    if kind == "Receipt" and payload["operation"] == "deadline-timer":
+                        raise OSError("IntentionalDiagnosticReceiptLoss")
+                    return append(kind, operation, payload)
+
+                authority.journal.append = lose
+                try:
+                    installer.install("timer")
+                except DeadlineInstallError:
+                    pass
+                else:
+                    raise RuntimeError("DiagnosticTimerReceiptWasNotLost")
+                authority.journal.append = append
+                timer_entry = authority.journal.state()["operations"]["deadline-timer"]
+                if timer_entry["exit_code"] is not None:
+                    raise RuntimeError("DiagnosticUnresolvedNotRetained")
+                identities[plan.timer] = timer_entry["invocations"]["timer"]
+            else:
+                identities[plan.timer] = installer.install("timer")["invocations"]["timer"]
+            install_proof = {
+                "signed_journal_records": authority.journal.state()["sequence"],
+                "timer_Receipt_intentionally_lost_after_native_Observation": lose_timer_receipt,
+                "journal_authority_flags": False,
+                "node_GPU_or_production_authority": False,
+            }
         snapshot = reader.inspect(
             identities[plan.service], identities[plan.timer], now=datetime.now(UTC)
         )
@@ -133,6 +200,7 @@ def controller(binary):
                     "group": group,
                     "snapshot": snapshot,
                     "controller_exit_before_deadline": datetime.now(UTC) < binding.deadline,
+                    "install_journal_proof": install_proof,
                 }
             ),
             flush=True,
@@ -140,14 +208,22 @@ def controller(binary):
     except BaseException:
         cleanup(reader, identities)
         raise
+    finally:
+        if authority is not None:
+            authority.close()
 
 
-def probe(binary):
+def probe(binary, directory=None, lose_timer_receipt=False):
     from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
     from gpu_platform_contracts.workload_bindings import WorkloadBinding
 
+    command = [sys.executable, __file__, "--controller", "--binary", binary]
+    if directory is not None:
+        command += ["--install-journal-directory", str(directory)]
+    if lose_timer_receipt:
+        command.append("--lose-timer-receipt")
     child = subprocess.Popen(
-        [sys.executable, __file__, "--controller", "--binary", binary],
+        command,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
     )
@@ -166,7 +242,26 @@ def probe(binary):
     fds = []
     events = None
     result = {}
+    installer, authority = (
+        (None, None) if directory is None else installer_at(directory, reader, create=False)
+    )
     try:
+        if installer is not None:
+            before = authority.journal.state()["sequence"]
+            if installer.install("anchor")["native_invoked"]:
+                raise RuntimeError("KnownAnchorWasRecreated")
+            if lose_timer_receipt:
+                try:
+                    installer.install("timer")
+                except DeadlineInstallError as error:
+                    if str(error) != "DeadlineInstallUnresolved":
+                        raise
+                else:
+                    raise RuntimeError("UnresolvedTimerWasRecreated")
+            elif installer.install("timer")["native_invoked"]:
+                raise RuntimeError("KnownTimerWasRecreated")
+            if authority.journal.state()["sequence"] != before:
+                raise RuntimeError("ReadOnlyReplayChangedJournal")
         lib = ctypes.CDLL(None, use_errno=True)
         lib.pidfd_open.argtypes = [ctypes.c_int, ctypes.c_uint]
         lib.pidfd_open.restype = ctypes.c_int
@@ -203,6 +298,10 @@ def probe(binary):
         ended_us = reader._get(helper, "Service", "ExecMainExitTimestamp", "t")
         deadline_us = receipt["snapshot"]["deadline_us"]
         assert deadline_us <= ended_us <= deadline_us + 3000000
+        if installer is not None:
+            helper_observed = installer.observe_helper()
+            assert helper_observed["invocations"]["helper"] == identities[plan.stop_service]
+            assert installer.observe_helper() == helper_observed
         result = {
             "contract": "gpu-platform-systemd-deadline-developer-CPU-probe/v1",
             "evidence_level": "developer-host-user-manager-diagnostic-not-cluster",
@@ -223,7 +322,41 @@ def probe(binary):
             "physical_release_verified": False,
             "settlement_authorized": False,
         }
+        if installer is not None:
+            result["native_install_custody"] = receipt["install_journal_proof"] | {
+                "same_original_key_plan_target_custody_reopened": True,
+                "Known_anchor_timer_replay_native_effects": 0,
+                "Unresolved_timer_replay_blocked": lose_timer_receipt,
+                "fresh_original_timer_helper_retained_not_physical_return": True,
+                "final_timer_exit_code": authority.journal.state()["operations"]["deadline-timer"][
+                    "exit_code"
+                ],
+            }
     finally:
+        if installer is not None:
+            for role, name in [
+                ("helper", plan.stop_service),
+                ("timer", plan.timer),
+                ("anchor", plan.service),
+            ]:
+                entry = authority.journal.state()["operations"].get("deadline-" + role)
+                if entry is None or role not in entry["invocations"]:
+                    continue
+                try:
+                    current = reader.identity(name)
+                except ValueError:
+                    continue
+                if current != entry["invocations"][role]:
+                    raise RuntimeError("OriginalInstallInvocationChanged")
+                installer.stop(role)
+            if "native_install_custody" in result:
+                result["native_install_custody"]["final_journal_records"] = (
+                    authority.journal.state()["sequence"]
+                )
+                result["native_install_custody"]["Unresolved_timer_retained_after_owned_stops"] = (
+                    authority.journal.state()["operations"]["deadline-timer"]["exit_code"] is None
+                )
+            authority.close()
         result["owned_cleanup"] = cleanup(reader, identities)
         for fd in fds:
             os.close(fd)
@@ -236,9 +369,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--binary", required=True)
     parser.add_argument("--controller", action="store_true")
+    parser.add_argument("--install-journal-directory")
+    parser.add_argument("--lose-timer-receipt", action="store_true")
     args = parser.parse_args()
     try:
-        (controller if args.controller else probe)(str(Path(args.binary).absolute()))
+        if args.lose_timer_receipt and args.install_journal_directory is None:
+            raise RuntimeError("DiagnosticInstallJournalRequired")
+        (controller if args.controller else probe)(
+            str(Path(args.binary).absolute()),
+            args.install_journal_directory,
+            args.lose_timer_receipt,
+        )
     except Exception as error:
         print(json.dumps({"probe_failed": type(error).__name__}), file=sys.stderr)
         raise SystemExit(1) from None

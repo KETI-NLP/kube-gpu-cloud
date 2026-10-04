@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.288 [설치와 재시작 복구](systemd-deadline-install-v0288.md)는 기존 signed journal/custody와
+OS 계획을 재사용한다. 새 store/authority/회계기를 만들지 않고 원래 InvocationID를 Receipt 전 보존하여 응답 유실 뒤
+재설치하지 않으며 원래 pin으로만 정리한다. 마지막 OS 조회 뒤 권한 재검사는 필수 경계로 유지한다.
+신규51·관련1,075/1,075·전체6,855 수집만이고 최종 dev CPU 정상/유실2시험은 실제 node/GPU 수용과 구분한다.
+완료한 dev unit 설치를 닫고 다음은 actual producer/node handler·current-head/native transport 조립과 전용 pilot 배포·
+실제 manager/restart/단절/clock·GPU 우회/전체 반환·LWS 기존 비영 정산으로 좁힌다. exact host 영향/비밀/지속성/rollback은
+기존 승인에 대조하며 같은 읽기/ACK/승인 질문을 반복하지 않는다. 이어 지원 다중 노드·동일 설치 P2/P3·고정 RC의 필수
+종료 조건을 유지하고 선택 기능이나 CPU 증거 대체로 첫 배포판 종료를 미루지 않는다.
+
 2026-10-04 v0.287 [원래 OS 기한 연결](runtime-native-deadline-v0287.md)은 기존 typed readback과 runtime custody에
 명시적 gate만 연결한다. 새로운 store/authority/회계를 만들지 않고 원래 unit 신원과 기한을 검증한다. OS 뒤 source age·
 현재 provider·clock을 재검사하며 Known/owned 복구/State를 launch timer 단절로 막지 않는다. 실제 두 노드 도구/Manager

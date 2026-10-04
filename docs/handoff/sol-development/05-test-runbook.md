@@ -1,5 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.288 [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md): v0.287의25파일에
+`tests/test_systemd_deadline_install.py`를 추가한 최종26파일 범위다. 신규51·최종 수집/실행/통과1,075/1,075/1,075·
+300.06초·실패/오류/건너뜀0·경고2, 전체6,855는1.55초 수집만이다. JUnit/source SHA와
+[검증 기록](../../evidence/systemd-deadline-install-v0288-2026-10-04.json)을 대조한다. 관련 DB는 새 /tmp PostgreSQL만 쓴다.
+unit/native OS·긍정 permission/ownership fixture는 실제 allocation/fence/GPU 권한이 아니다.
+
+명시적 `tests/systemd_deadline_cpu_probe.py --binary EXACT_PRIVATE_ELF --install-journal-directory NEW_PRIVATE_DIRECTORY`와
+별도의 새 directory에서 `--lose-timer-receipt`를 사용한다. directory0700·빌드 ELF0700·원래25초/고유 unit3·CPU2개 범위와
+현재 user manager를 확인한 뒤 실행한다. 기존 키/journal을 재생성하거나 사용 중인 handle을 timeout 때문에 재시작하지 않는다.
+최종 실제 정상/유실2시험의 original key/plan/target/custody 재개·pidfd2 종료·helper 성공·Known 무효과/Unresolved 보존과
+원래 pin 정리를 수용했다. 설치/최종 journal6/11건과5/10건·정확한 unit6개 not-found는 dev 진단 증거다.
+CPU container Create/Start·production node unit/GPU/물리 반환·정산은 시험하지 않았다.
+
+초기 ELF group-write 거절5시도는 unit/key/journal 생성 전 실패다. 중간 CPU2시험·30/177/55/42 통과·sandbox owner
+factory 실패44통과/1실패 및50통과/1실패·focused51통과를 최종 집계에 합산하지 않는다. 실제 owner가 보이는 환경에서
+재검증했고 제품 owner 검사를 완화하지 않았다. 최종 Ruff/format5·mypy3·보존 hash를 확인했다.
+다음은 actual producer/node handler/current head를 조립한 scoped pilot 설치·manager/restart/단절/clock·GPU 우회/전체 반환·
+LWS 비영 정산·지원 다중 노드·동일 설치 P2/P3·고정 source 전체 RC다. 완료한 dev 설치/같은 승인은 반복하지 않는다.
+
 v0.287 [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md): 신규39개는 typed OS readback과 현재
 runtime custody·원래 기한·unit 손실·재시작·provider 철회·OS 지연 후 source age를 검증한다. v0.286의24파일에
 `tests/test_runtime_deadline_gate.py`를 추가한 것이 최종25파일 범위다. 최종 수집/실행/통과1,024/1,024/1,024·286.88초·

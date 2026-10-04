@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.287:** [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md)과
+**최신 v0.288:** [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md)와
+[검증 기록](../../evidence/systemd-deadline-install-v0288-2026-10-04.json)을 우선한다. 기존 signed journal/custody에
+원래 unit pin을 성공 Receipt 전에 보존하고 Unresolved 무재실행·원래 pin 정리·마지막 OS I/O 뒤 현재 권한을 연결했다.
+신규51·관련1,075/1,075·전체6,855 수집만이다. 실제 dev user-manager CPU 정상/유실2시험과 unit6개 정리는 수용했지만
+production node/allocation/fence/GPU/LWS 비영 정산 수용은 아니다. 다음 P1-O3는 실제 producer/node handler에 installer/
+current head/native transport를 조립한 전용 pilot 배포·장애/우회/전체 반환 시험이다. 같은 읽기/ACK/승인을 반복하지 않는다.
+이어 GPU/LWS 비영 기존 중앙 정산·다중 노드·동일 설치 P2/P3·고정 RC이며 첫 배포판은 미완료다.
+package v0.263·actual image v0.259/schema062를 유지하고 구형 reader의 새 unit event 전방 호환성을 주장하지 않는다.
+
+**v0.287 이력:** [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md)과
 [검증 기록](../../evidence/runtime-native-deadline-v0287-2026-10-04.json)을 우선한다. 기존 runtime custody에 원래
 production unit/plan/boot/invocation readback을 연결했다. OS→source→provider→clock을 신규 실행에서만 검사한다.
 신규39 검증과 실제 두 노드 도구/Manager 읽기를 구분하며 unit 설치·실제 allocation/fence/GPU 수용은 아니다.

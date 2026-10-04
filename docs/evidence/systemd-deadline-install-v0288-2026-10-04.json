@@ -1,0 +1,309 @@
+{
+  "actual": {
+    "CPU_container_Create_Start_or_GPU_tested": false,
+    "developer_user_manager_CPU_final_trials": {
+      "loss": {
+        "directory": "/tmp/gp288.Juikny/loss.5qbuisg4",
+        "exit_code": 0,
+        "proof": {
+          "CPU_container_Create_Start_or_GPU_tested": false,
+          "absolute_stop_helper_succeeded": true,
+          "both_original_pidfds_exited": true,
+          "cgroup_populated_zero": true,
+          "contract": "gpu-platform-systemd-deadline-developer-CPU-probe/v1",
+          "controller_exit_before_original_deadline": true,
+          "evidence_level": "developer-host-user-manager-diagnostic-not-cluster",
+          "helper_exit_delay_us": 29526,
+          "native_install_custody": {
+            "Known_anchor_timer_replay_native_effects": 0,
+            "Unresolved_timer_replay_blocked": true,
+            "Unresolved_timer_retained_after_owned_stops": true,
+            "final_journal_records": 10,
+            "final_timer_exit_code": null,
+            "fresh_original_timer_helper_retained_not_physical_return": true,
+            "journal_authority_flags": false,
+            "node_GPU_or_production_authority": false,
+            "same_original_key_plan_target_custody_reopened": true,
+            "signed_journal_records": 5,
+            "timer_Receipt_intentionally_lost_after_native_Observation": true
+          },
+          "owned_cleanup": {
+            "gp-deadline-532ddfe078c953fc26fcc0b99af61a2c06bcc82bc71f8e854512593ad3738351-stop.service": "already-unavailable-not-release-proof",
+            "gp-deadline-532ddfe078c953fc26fcc0b99af61a2c06bcc82bc71f8e854512593ad3738351-stop.timer": "already-unavailable-not-release-proof",
+            "gp-deadline-532ddfe078c953fc26fcc0b99af61a2c06bcc82bc71f8e854512593ad3738351.service": "already-unavailable-not-release-proof"
+          },
+          "physical_release_verified": false,
+          "pidfd_observed_delay_us": 25180,
+          "process_groups": 2,
+          "processes": 2,
+          "readback": {
+            "allocation_authority_verified": false,
+            "contract": "gpu-platform-systemd-deadline-readback/v1",
+            "deadline_us": 1791124839103639,
+            "independent_deadline_verified": false,
+            "native_metadata_matches": true,
+            "physical_release_verified": false,
+            "plan_sha256": "4a8c923fd5523a8432498084aeb070ef0942750063cacc8067c0d361ad363322",
+            "production_OS_timer_metadata_current": false,
+            "service_invocation": "6742cbf9d8764a4194c0ebadb5914bce",
+            "settlement_authorized": false,
+            "target_sha256": "6d4c179e3076b78930682196d5ffd926b54ea1f298ce34f02532139c283dcf62",
+            "timer_invocation": "bb2e13e084da467695588b33ea130bcb"
+          },
+          "settlement_authorized": false,
+          "unit_count": 3,
+          "wake_suspend_tested": false
+        }
+      },
+      "success": {
+        "directory": "/tmp/gp288.Juikny/success.i5_j6pe5",
+        "exit_code": 0,
+        "proof": {
+          "CPU_container_Create_Start_or_GPU_tested": false,
+          "absolute_stop_helper_succeeded": true,
+          "both_original_pidfds_exited": true,
+          "cgroup_populated_zero": true,
+          "contract": "gpu-platform-systemd-deadline-developer-CPU-probe/v1",
+          "controller_exit_before_original_deadline": true,
+          "evidence_level": "developer-host-user-manager-diagnostic-not-cluster",
+          "helper_exit_delay_us": 31661,
+          "native_install_custody": {
+            "Known_anchor_timer_replay_native_effects": 0,
+            "Unresolved_timer_replay_blocked": false,
+            "Unresolved_timer_retained_after_owned_stops": false,
+            "final_journal_records": 11,
+            "final_timer_exit_code": 0,
+            "fresh_original_timer_helper_retained_not_physical_return": true,
+            "journal_authority_flags": false,
+            "node_GPU_or_production_authority": false,
+            "same_original_key_plan_target_custody_reopened": true,
+            "signed_journal_records": 6,
+            "timer_Receipt_intentionally_lost_after_native_Observation": false
+          },
+          "owned_cleanup": {
+            "gp-deadline-3cd3d68b09b09649558523338532957194df3458829cb01ed6ad7ed8369b0eeb-stop.service": "already-unavailable-not-release-proof",
+            "gp-deadline-3cd3d68b09b09649558523338532957194df3458829cb01ed6ad7ed8369b0eeb-stop.timer": "already-unavailable-not-release-proof",
+            "gp-deadline-3cd3d68b09b09649558523338532957194df3458829cb01ed6ad7ed8369b0eeb.service": "already-unavailable-not-release-proof"
+          },
+          "physical_release_verified": false,
+          "pidfd_observed_delay_us": 26114,
+          "process_groups": 2,
+          "processes": 2,
+          "readback": {
+            "allocation_authority_verified": false,
+            "contract": "gpu-platform-systemd-deadline-readback/v1",
+            "deadline_us": 1791124835701460,
+            "independent_deadline_verified": false,
+            "native_metadata_matches": true,
+            "physical_release_verified": false,
+            "plan_sha256": "ca210465a698723a82f1376ce5f550208cab2d98bfbb8b812de1eecd2c23503b",
+            "production_OS_timer_metadata_current": false,
+            "service_invocation": "6beacb08f1cc4235a846a59a8d1a6f06",
+            "settlement_authorized": false,
+            "target_sha256": "ead67640ea36b90dca5c8947988ef31fd82e551404df2c8e87ef56d10e78b1e5",
+            "timer_invocation": "7f4ca4c7aeff4f3f9c6af166c8c21aca"
+          },
+          "settlement_authorized": false,
+          "unit_count": 3,
+          "wake_suspend_tested": false
+        }
+      }
+    },
+    "exact_final_units": {
+      "exact_units": [
+        {
+          "load_state": "not-found",
+          "unit": "gp-deadline-3cd3d68b09b09649558523338532957194df3458829cb01ed6ad7ed8369b0eeb-stop.service"
+        },
+        {
+          "load_state": "not-found",
+          "unit": "gp-deadline-3cd3d68b09b09649558523338532957194df3458829cb01ed6ad7ed8369b0eeb-stop.timer"
+        },
+        {
+          "load_state": "not-found",
+          "unit": "gp-deadline-3cd3d68b09b09649558523338532957194df3458829cb01ed6ad7ed8369b0eeb.service"
+        },
+        {
+          "load_state": "not-found",
+          "unit": "gp-deadline-532ddfe078c953fc26fcc0b99af61a2c06bcc82bc71f8e854512593ad3738351-stop.service"
+        },
+        {
+          "load_state": "not-found",
+          "unit": "gp-deadline-532ddfe078c953fc26fcc0b99af61a2c06bcc82bc71f8e854512593ad3738351-stop.timer"
+        },
+        {
+          "load_state": "not-found",
+          "unit": "gp-deadline-532ddfe078c953fc26fcc0b99af61a2c06bcc82bc71f8e854512593ad3738351.service"
+        }
+      ],
+      "unit_names_not_release_authority": true
+    },
+    "independent_allocation_fence_deadline_all_generation_GPU_return_verified": false,
+    "initial_native_precheck_rejections": {
+      "count": 5,
+      "diagnostic_frames_only": true,
+      "directories": [
+        "success.rozsqo7b",
+        "loss.rwm8hs9v",
+        "success.abe0u145",
+        "loss.qeb91jxp",
+        "diagnose.bxacpm7s"
+      ],
+      "reason": "compiled ELF group-write mode rejected before units/key/journal creation",
+      "units_key_or_journal_created": 0
+    },
+    "intermediate_CPU_two_trials_not_added": true,
+    "node_system_manager_units_installed": 0,
+    "real_cluster_contacts_this_increment": 0,
+    "user_LWS_existing_nonzero_settlement_verified": false
+  },
+  "actual_product_image": "v0.259",
+  "baseline_commit": "d5ab72e",
+  "checks": {
+    "diff_check": "passed",
+    "docs": [
+      {
+        "directory": "docs/design",
+        "fences_balanced": true,
+        "files": 337,
+        "local_links": 3162,
+        "missing_links": 0
+      },
+      {
+        "directory": "docs/handoff/sol-development",
+        "fences_balanced": true,
+        "files": 9,
+        "local_links": 713,
+        "missing_links": 0
+      }
+    ],
+    "format": "passed-5-files",
+    "mypy": "passed-3-source-files",
+    "ruff": "passed-5-files"
+  },
+  "contract": "gpu-platform-systemd-deadline-install-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "implementation": {
+    "Dispatch_then_Observation_then_success_Receipt": true,
+    "Known_reopen_native_effects": 0,
+    "Unresolved_never_reexecuted_or_adopted_by_unit_name": true,
+    "current_permission_after_last_native_IO": true,
+    "default_live_authority_or_current_provider": false,
+    "deployed_to_pilot": false,
+    "exact_reset_failed_if_same_original_invocation_only": true,
+    "existing_signed_journal_engine_schema_and_domain_reused": true,
+    "legacy_native_history_read_compatible": true,
+    "old_reader_forward_acceptance": false,
+    "original_start_expiry_deadline_clock_checked_for_NEW_installs": true,
+    "original_target_plan_boot_custody_and_invocation_pins_retained": true,
+    "owned_stops_do_not_require_vanished_launch_source": true,
+    "production_gate_from_original_success_receipts_without_authority_upgrade": true,
+    "source_registration_ACK_new_accounting_or_store_engine": false,
+    "unit_operations_Observation_DeadlineHelper_added_to_replay": true
+  },
+  "increment": "v0.288",
+  "next": {
+    "GPU_bypass_disconnect_manager_restart_clock_all_generations_threads": true,
+    "actual_allocation_custody_producer_and_node_handler": true,
+    "bounded_pilot_system_manager_installer_native_handler_current_head_wiring": true,
+    "exact_host_path_owner_mode_persistence_secrets_mount_rollback_compare": true,
+    "first_release_complete": false,
+    "same_LWS_existing_nonzero_settlement_multinode_same_install_P2_P3_fixed_RC": true,
+    "ticket": "P1-O3"
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "SQL_lock_hashes": 63,
+    "capture_receipt_journal_unchanged": true,
+    "cluster_node_global_config_GPU_DB_Secret_mutations": 0,
+    "developer_trial_private_key_journal_Persistent_stamps_preserved": true,
+    "frozen_hashes": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes": 11,
+    "production_accounting_changes": 0,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "scoped_processes_left": {
+      "increment_pytest": 0,
+      "native_adapter": 0,
+      "private_CPU_trials": 0,
+      "tmp_fixture_PostgreSQL": 0
+    }
+  },
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_dispatch_journal.py": "47be79a48ca30611775ac28e3218a865889c6d647e464c987d6f78c7a267e1f2",
+    "packages/agent/src/gpu_platform_agent/systemd_deadline_install.py": "b1eabf151e5650f6cd855003531ee41aed8c22e4bb27e622913a6315ceba2175",
+    "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py": "3db6397da09fb721118afe0abd286393bb09ab0dbc51540159accfc520077928",
+    "tests/systemd_deadline_cpu_probe.py": "1d9d80f1d165971d802cf30f549a9fdef806893920baa6414c5c643dc46aab59",
+    "tests/test_systemd_deadline_install.py": "c63254a95d444090ae0341587d8e1d8e37adcccdd5f329860ca1998ecbcca48c"
+  },
+  "tests": {
+    "fixtures": "native OS responses and positive permission/ownership are TEST-ONLY",
+    "full": {
+      "collect_only": true,
+      "collected": 6855,
+      "executed": 0,
+      "exit_code": 0,
+      "passed": 0,
+      "seconds": 1.55,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3a3812c3e19cc98c9515bb39aa4de98c874a711a6b47e182314b1ddd7d807d1a"
+    },
+    "new": 51,
+    "related": {
+      "collected": 1075,
+      "errors": 0,
+      "executed": 1075,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 26,
+      "junit_seconds": 300.011,
+      "junit_sha256": "015749d371e0a3503af8567e55b2bcd02e1ada10f19f38a39472b0570c1b92c9",
+      "passed": 1075,
+      "pytest_seconds": 300.06,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "superseded_not_added": [
+      {
+        "passed": 30,
+        "seconds": 7.42,
+        "stage": "new-first"
+      },
+      {
+        "passed": 177,
+        "seconds": 34.04,
+        "stage": "legacy-intermediate-source-changed"
+      },
+      {
+        "passed": 55,
+        "seconds": 9.13,
+        "stage": "related-core"
+      },
+      {
+        "passed": 42,
+        "seconds": 10.41,
+        "stage": "new-second"
+      },
+      {
+        "failed": 1,
+        "passed": 44,
+        "seconds": 10.46,
+        "stage": "sandbox-owner-new-third"
+      },
+      {
+        "failed": 1,
+        "passed": 50,
+        "seconds": 12.17,
+        "stage": "sandbox-owner-new-fourth"
+      },
+      {
+        "passed": 51,
+        "seconds": 12.51,
+        "stage": "focused-new-fifth"
+      }
+    ]
+  }
+}

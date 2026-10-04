@@ -1,5 +1,14 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.288 현재 판단은 [설치와 재시작 복구](systemd-deadline-install-v0288.md)를 우선한다. 동일 custody/journal의
+unit 설치·원래 pin 관측·Known/Unresolved 재개·owned stop을 구현했고 실제 dev user-manager CPU 정상/유실2시험·
+최종 unit6개 정리를 수용했다. production node unit·actual allocation/fence/GPU 권한이나 LWS 정산 수용은 아니다.
+다음은 actual allocation custody producer/node handler에 installer/current-head/native transport를 조립한 전용 pilot 배포다.
+exact host child path/owner/mode·비밀 전달·journal 지속성·system DBus/runtime mount와 호출 권한·config/reload 필요 여부·
+타 workload 영향·원래 InvocationID rollback을 기존 격리 pilot 승인에 대조한다. 배포 경로/소유권은 아직 미확정 입력이며
+이 문서가 새 host 권위를 부여하지 않는다. 기존 readOnly helper를 몰래 writable로 바꾸거나 전역 RKE2/containerd 정책을
+변경하지 않는다. 같은 읽기/ACK/승인은 반복하지 않으며 실제 GPU 전체 반환/LWS·동일 설치 P2/P3·RC는 남는다.
+
 v0.287 현재 판단은 [원래 OS 기한 연결](runtime-native-deadline-v0287.md)을 우선한다. 두 pilot node의 도구/DBus/cgroup
 가용성은 실제 읽기로 확인했다. 기존 readOnly helper는 변경하지 않았고 unit/native CPU/GPU를 실행하지 않았다.
 production readback gate도 기존 provider의 독립 deadline 권한을 올리지 않는다. 다음은 고유 target의 unit3/CPU native

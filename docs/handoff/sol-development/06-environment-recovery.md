@@ -1,5 +1,21 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.288 [설치와 재시작 복구](../../design/systemd-deadline-install-v0288.md)의 private proof는 /tmp/gp288.Juikny다.
+최종 success.i5_j6pe5/loss.5qbuisg4는 원래 key/plan/target/custody와 install-journal을 재개했다. 새로운 진단 key는 private
+`install.key`의 raw32바이트이고 출력/커밋하지 않는다. source signing key/Secret는 읽지 않았다. 원래 unit InvocationID는
+Observation으로 보존하며 Dispatch-only를 이름으로 adopt하거나 Unresolved를 재실행하지 않는다. 원래 pin이 보존된 unit만
+정리할 수 있고 정리 이후 timer Unresolved/null·기존 Unknown/Credit/slot을 유지한다.
+
+최종 실제 dev CPU 정상/유실2시험의 정확한 user unit6개는 not-found다. private ELF/key/journal/Persistent stamp는 보존한다.
+helper 성공·pidfd 종료·unit 부재는 GPU 반환/fence/정산 권한이 아니다. 초기 거절5directory는 cpu ELF만 있고 unit/key/journal
+생성 전 실패였다. 중간2시험은 별도 이력으로 유지하고 최종에 합산하지 않는다. 보존35DB 기동/migrate0이며 관련 DB는 새 /tmp만
+사용했다. 관련1,075/1,075·전체6,855 수집만·SQL/lock63·원본11·동결45·원래 capture/raw/key/outbox/Gap·Unknown 보존이다.
+새 event/operation을 모르는 구형 reader는 거절하므로 저장 schema 보존을 구형 image rollback 허가로 해석하지 않는다.
+실제 cluster/node/GPU/managed DB·전역 설정/Secret/중앙 회계 변경0, package v0.263·actual image v0.259/schema062 유지다.
+다음은 actual producer/node handler에 installer/current head/native transport를 조립한 bounded pilot 배포다. host path/owner/mode·
+지속성·비밀 목적지·DBus/runtime mount·rollback/타 workload 영향은 기존 승인에 대조하고 readOnly helper를 몰래 바꾸지 않는다.
+이어 실제 manager/restart/단절/clock·GPU 전체 반환·LWS 비영 정산·다중 노드·동일 설치 P2/P3·RC이며 첫 배포판은 미완료다.
+
 v0.287 [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md)의 private proof는 /tmp/gp287.JtZVBa다.
 SystemdDeadlineReader의 원래 target/plan/boot/service/timer invocation을 보존해야 한다. restart 때 GetUnit의 새
 invocation으로 재기준화하지 않으며 손실은 launch 거절/Dispatch-only다. owned Kill/Delete/State에는 launch OS
