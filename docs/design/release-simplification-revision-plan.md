@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.304 [CRI 소유 서비스](runtime-cri-owner-v0304.md)는 service가 원래 listener/receipt를 보존해
+재시작할 수 있게 한다. 새 권위/store/회계 대신 원래 journal·provider를 재사용하며 capacity 제한과 drain을 실제 local
+FD/별도 process로 검사한다. head reader PID 보호를 지우지 않고 keyless 원래 outbox 재개로 복구한다.
+신규29·최종 관련1,369통과와 전체7,874 수집만·offline console27 및 wheel-only module5를 구분해 기록했다.
+원문 SystemdCgroup=true 선언을 무시하거나 global runtime을 변경하지 않는다. 다음은 전용 handler cgroup/첫 OCI/원래 image/Secret/
+mount/CNI·실제 sole creator/current provider·production peer와 owner unit의 scoped 배포다. 기존 승인에 exact 영향/권한/
+자격 목적지/restart/rollback을 직접 대조하며 같은 승인·완료한 owner/IPC/FD/bundle/명령/TERM/KILL·metadata를 반복하지 않는다.
+로컬 service 시험을 actual GPU/전체 반환/같은 LWS 정산으로 축소 해석하지 않으며 다중 노드·동일 설치 P2/P3·고정 전체
+RC의 첫 배포판 범위를 유지한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.303 [별도 CRI 호출 연결](runtime-cri-unix-v0303.md)은 매번 journal을 다시 여는 불가능한 경로 대신
 기존 영속 owner/handler에 private Unix IPC로 위임한다. 표준 입출력은 호출 context에만 묶고 원래 key/journal/current
 권한·Known/Unresolved를 유지한다. 별도 회계/권위/provider·자동 host 설치는 없고 실제 GPU/fence/정산 조건을 낮추지 않는다.

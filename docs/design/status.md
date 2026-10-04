@@ -1,4 +1,38 @@
-# v0.303 현재 상태 — 별도 CRI 호출과 원래 journal 소유자 연결
+# v0.304 현재 상태 — CRI 소유 서비스의 제한된 처리와 원래 복구
+
+2026-10-05 KST, 기준 `0744e48`, 개발 DB schema062. [설계](runtime-cri-owner-v0304.md)와
+[검증 기록](../evidence/runtime-cri-owner-v0304-2026-10-05.json)을 우선한다. 설치자가 보존하는 원래 Unix listener를
+빌리는 CRIOwner를 구현했다. private path/socket/kernel FD 신원·현재 nonblocking/listening 상태를 accept 전후 검사하고
+slot 확보 뒤 accept해 active calls를1..32 이내로 제한한다. 동일 process의 중복 owner/accept loop를 거절한다.
+stop은 새 accept를 막고 원래 효과를 drain하며 listener·receipt·bootstrap·journal을 삭제/재생성하거나 native를 취소하지 않는다.
+기존 CRIServer·mandatory resolver/peer authorizer·현재 권한/source/allocation/deadline/device와 원래 회계를 재사용한다.
+
+실제 서로 다른 두 local fixture process가 같은 manager-held listener/receipt와 원래 signed bootstrap/journal로 복원해
+Create를 한 번만 실행했다. 처음 상속된 head reader는 PID 보호로 거절됐으며 signing key 없이 같은 outbox를 다시 열고
+새 reader를 만들어 보정했다. 기존 owner_pid를 덮어쓰거나 source/key/journal/회계기를 새로 만들지 않았다.
+OS/BPF/current/allocation/Kubernetes/peer 권한은 fixture이며 installed systemd/containerd/runc/GPU 수용은 아니다.
+최종 관련33파일 수집/실행/통과1,369/1,369/1,369·실패/오류/건너뜀0이다. 비중복12/10/11파일의458/389/522개가
+세 terminal exit0·경고각2로 통과했고 신규29개를 포함한다. 전체332파일7,874는 수집만이다. 초기 focused17/20/28통과·
+28통과1실패·보정 후29통과는 최종에 합산하지 않는다. fresh 완전 offline wheel7/의존성31/module7/console27·추가
+wheel-only module5·payload545와 Ruff/format2·mypy1 및 SQL/lock63·원본11·동결45·capture/raw 보존을 확인했다.
+최종 시험/새 /tmp PostgreSQL 잔여 process0이다.
+
+실제 승인된 두 node의 UID/boot/Ready·기존 helper UID/RO mount를 전후 대조하고 같은 whitelist config만2exec로 읽었다.
+runc/NVIDIA의 SystemdCgroup=true는 원문 선언이며 active imports/default merge는 미검증이다. NRI table 생략을
+비활성이나 fence로 해석하지 않는다. 실제 host/resource/global runtime/helper/Secret/managed DB/GPU/중앙 회계·원래
+source/key/Gap/Unknown 변경0·보존35DB 기동/migrate0이다. 새 owner/provider/BinaryName/unit은 미배포다.
+
+**다음 P1-O3는 concrete sole creator/current provider·production peer incarnation과 이 owner의 scoped 배포**다.
+현재 cgroupfs 전용 profile은 기본 SystemdCgroup=true를 무시/번역하지 않는다. 전용 handler의 명시적 cgroup 선택·
+첫 승인 OCI/원래 readonly rootfs/Secret/mount/CNI·source/중앙 권한·원래 bootstrap 및 manager-held socket/unit을 연결한다.
+global runc/NVIDIA 설정은 바꾸지 않는다. exact artifact/host child/key/journal·listener/자격 목적지·권한/mount·restart/
+타 workload 영향/원래 pin rollback을 기존 격리 pilot 승인에 직접 대조한다. 같은 승인·완료한 owner drain/IPC/FD/bundle/
+명령/TERM/KILL·metadata/CPU diagnostic은 반복하지 않는다. 실제 GPU/우회/장애/전체 generation/thread/FD/context/DMA 반환·
+같은 LWS 비영 중앙 정산·지원 다중 노드/진척/ETA/중지/drain·동일 offline 설치 공식 사용자 여정 P2·배포/복구 P3·
+고정 전체 RC는 남아 있다. 문서는 저장소 형식과 local/actual 증거 구분을 유지한다. 첫 팀 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.303 별도 CRI 호출과 원래 journal 소유자 연결
 
 2026-10-05 KST, 기준 `cbd6620`, 개발 DB schema062. [설계](runtime-cri-unix-v0303.md)와
 [검증 기록](../evidence/runtime-cri-unix-v0303-2026-10-05.json)을 우선한다. lifetime journal 소유자를 매 호출 다시 열지

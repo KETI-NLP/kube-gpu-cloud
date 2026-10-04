@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.304 [CRI 소유 서비스](../../design/runtime-cri-owner-v0304.md)는 원래 manager-held listener와
+현재 provider/handler를 필수로 받아 제한된 accept/dispatch·stop/drain·Known/Unresolved 복구를 연결하는 로컬 구현이다.
+서로 다른 두 fixture process가 같은 socket/receipt/bootstrap/journal을 재사용하며 signing key 없이 원래 outbox를
+다시 열어 reader PID 보호를 유지한다. 새 key/권위/회계/소켓·자동 설치는 없다. 신규29·최종 관련33파일1,369통과·
+실패/오류/건너뜀0이며 전체7,874는 수집만이다. 실제 두 node/RO helper와 whitelist config2exec는 읽기만이며
+active config merge·provider/GPU 수용은 아니다.
+**다음 P1-O3는 actual sole creator/current provider·production peer incarnation·owner service의 scoped 배포**다.
+원래 OCI/rootfs/Secret/mount/CNI·source/중앙 권한·bootstrap/manager-held socket/unit을 연결하고 전용 handler cgroup 옵션과
+기본 handler의 원문 SystemdCgroup=true 선언과의 차이를 숨기지 않는다. 기본 설정은 변경하지 않으며 exact 영향/권한/
+자격 목적지/restart/rollback을 기존 승인에 직접 대조한다. 같은 승인·완료한 owner/IPC/FD/bundle/명령/TERM/KILL·metadata/
+CPU diagnostic은 반복하지 않는다.
+이어 actual GPU/우회/장애/전체 반환·같은 LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC다. 첫 배포판은 미완료이며
+[최종 검증 기록](../../evidence/runtime-cri-owner-v0304-2026-10-05.json)을 우선한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.303 [별도 CRI 호출 연결](../../design/runtime-cri-unix-v0303.md)은 private Unix peer/SCM_RIGHTS와
 전용 console로 같은 영속 journal 소유자에 위임하는 로컬 구현이다. 새 journal/provider/회계·자동 listener 설치는 없다.
 현재 peer·원래 권한/ownership/source/allocation/deadline을 재검사하며 fd0/1/2를 context로만 전달한다. 내부 open/dup의

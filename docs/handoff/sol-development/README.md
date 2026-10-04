@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.303:** [별도 CRI 호출 연결](../../design/runtime-cri-unix-v0303.md)과
+**최신 v0.304:** [CRI 소유 서비스](../../design/runtime-cri-owner-v0304.md)와
+[검증 기록](../../evidence/runtime-cri-owner-v0304-2026-10-05.json)을 우선한다. 원래 manager-held listener에 제한된
+accept/dispatch·stop/drain을 연결하고 별도 fixture process에서 같은 bootstrap/journal·keyless 원래 outbox reader로
+복구한다. 현재 권한·Known/Unresolved·원래 회계를 유지한다. 신규29·최종 관련1,369통과와 전체7,874 수집만을 구분한다.
+실제 두 node/config2exec는 읽기만이고 actual provider/owner unit/CRI/GPU 수용이 아니다. 다음 P1-O3는 actual sole creator/
+current provider·production peer incarnation과 scoped owner 배포다. 전용 handler cgroup 선택·원래 OCI/rootfs/Secret/mount/
+CNI·source/중앙 권한·bootstrap/manager-held socket을 공급하고 기본 global runtime은 바꾸지 않는다. 기존 승인과 exact
+영향/rollback을 직접 대조하며 같은 승인·완료한 owner/IPC/FD/bundle/명령/TERM/KILL·metadata는 반복하지 않는다.
+실제 GPU/전체 반환·같은 LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC와 첫 팀 배포판 수용은 남아 있다.
+
+**v0.303 이력:** [별도 CRI 호출 연결](../../design/runtime-cri-unix-v0303.md)과
 [검증 기록](../../evidence/runtime-cri-unix-v0303-2026-10-05.json)을 우선한다. private Unix peer와 정확한 Create fd0/1/2를
 기존 journal 소유자/handler에 연결하고 현재 권한·원래 Known/Unresolved를 유지한다. 전용 console27을 offline 설치에
 포함했지만 provider/listener·BinaryName을 실제 설치하거나 새 권위/회계를 만들지 않는다. 신규54·최종 관련1,340통과와
