@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.303 [별도 CRI 호출 연결](runtime-cri-unix-v0303.md)은 매번 journal을 다시 여는 불가능한 경로 대신
+기존 영속 owner/handler에 private Unix IPC로 위임한다. 표준 입출력은 호출 context에만 묶고 원래 key/journal/current
+권한·Known/Unresolved를 유지한다. 별도 회계/권위/provider·자동 host 설치는 없고 실제 GPU/fence/정산 조건을 낮추지 않는다.
+신규54·최종 관련1,340통과와 전체7,845 수집만 및 offline console27을 구분해 기록했다. 임시 경로0775의 거절은 새
+0700 경로에서 재검증했으며 원래 검사/복구 조건을 완화하지 않았다.
+다음은 실제 sole creator/current exclusive provider·영속 owner service/listener·scoped BinaryName과 지원 OCI/cgroup/
+image/Secret/mount/CNI를 연결한 배포다. 기존 승인과 exact 영향/권한/자격 목적지/재시작/rollback을 직접 대조하고 같은
+승인·완료한 IPC/FD/bundle/명령/TERM/KILL·metadata/CPU diagnostic을 반복하지 않는다. actual GPU/전체 반환·같은 LWS
+비영 중앙 정산·지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC의 첫 배포판 범위는 유지한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.302 [기존 CRI bundle 연결](runtime-cri-bundle-v0302.md)은 최초 factory와 shim의 bundle 소유 차이를
 원래 custody/claim/journal/bootstrap 경로에서 해소한다. OCI/rootfs/CNI·두 번째 컨테이너·권위/회계/key/SQL을 추가하지
 않는다. 원문 JSON과 환경 순서는 실행 의미가 같으면 보존하되 원래 명령/Secret/image/mount/기한·현재 권한/Unknown을

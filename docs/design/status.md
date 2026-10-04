@@ -1,4 +1,37 @@
-# v0.302 현재 상태 — 기존 CRI bundle과 원래 실행 이력 연결
+# v0.303 현재 상태 — 별도 CRI 호출과 원래 journal 소유자 연결
+
+2026-10-05 KST, 기준 `cbd6620`, 개발 DB schema062. [설계](runtime-cri-unix-v0303.md)와
+[검증 기록](../evidence/runtime-cri-unix-v0303-2026-10-05.json)을 우선한다. lifetime journal 소유자를 매 호출 다시 열지
+않고 private Unix seqpacket·SO_PEERCRED·SCM_RIGHTS로 기존 RuntimeHandler에 연결했다. mandatory 현재 peer authorizer와
+원래 permission/ownership/allocation/source/deadline 검사를 유지하며 provider·listener/service를 자동 설치하지 않는다.
+Create의 비 TTY fd0/1/2만 호출 context로 전달하고 owner 전역 FD를 바꾸지 않는다. 세 원래 FD의 선검사·내부 open 전
+복사·CLOEXEC·실패/과다/잘린 rights의 전체 정리로 FD 번호 재사용과 leak을 차단한다. 다른 operation/응답은 FD를 받지 않는다.
+
+전용 `gpu-platform-runtime-cri` console은 고정 owner-private receipt와 원래 pin/peer를 사용한다. 임의 provider/config/env
+CLI·fallback·자동 재접속/재실행은 없으며 응답 유실과 native Receipt 유실은 원래 Known/Unresolved에 남긴다.
+현재 권한·CAS·불변 이력·원자 감사와 중앙 usage/release·원장·Credit·원래 Gap/Unknown은 변경하지 않았다.
+
+최종 관련32파일 수집/실행/통과1,340/1,340/1,340·실패/오류/건너뜀0이다. 비중복11/11/10파일의456/498/386개가
+terminal exit0·경고각2로 통과했고 신규54개를 포함한다. 전체331파일7,845개는 수집만이다. 임시 상위 경로0775의
+500통과/15실패/825fixture 오류와 FD fixture 최종 보정 전 결과는 보존하되 최종에 합산하지 않는다.
+로컬 peer/실제 Unix FD·별도 Python 호출 프로세스·sealed ELF·원래 signed journal/재시작과 새 /tmp PG/API/TLS를 시험한다.
+OS/BPF/current/allocation/Kubernetes·실제 shim peer authorizer는 fixture이며 installed containerd/runc/GPU 수용이 아니다.
+fresh 완전 offline wheel7/의존성31/module7/console27·추가 fresh wheel-only module4·source/wheel payload544를 확인했다.
+Ruff/format6·agent mypy3·script 단독 mypy1은 통과했지만 script의 넓은 의존성 type 검사에는 baseline과 동일한24오류가 있다.
+기존 LWS manifest 네 입력의 byte 일치와 SQL/lock63·원본11·동결45·capture/raw를 보존했다. 최종 시험/새 /tmp PG 잔여
+process0·보존35DB 기동/migrate0이다.
+이번 실제 pilot 접촉·host/runtime/helper 권한·Secret/GPU/managed DB/중앙 회계·원래 source/key/Gap/Unknown 변경0이다.
+
+**다음 P1-O3는 concrete sole creator/current exclusive provider·영속 owner service/listener와 설치 소유 BinaryName의
+scoped 연결·배포**다. 지원 OCI/spec·선택 cgroup·image/Secret/mount/CNI·원래 source/현재 중앙 권한을 실제로 공급하고,
+exact 대상/권한/host 영향/자격 목적지·재시작/타 workload 영향/rollback을 기존 격리 pilot 승인에 직접 대조한다.
+같은 승인·완료한 IPC/FD·bundle/명령/TERM/KILL·동일 metadata/CPU diagnostic은 반복하지 않는다. actual GPU/우회/장애/
+모든 generation/thread/FD/context/DMA 반환·같은 LWS 비영 중앙 정산·지원 다중 노드/진척/ETA/중지/drain·동일 offline
+설치의 공식 API/CLI/worker P2·배포/복구 P3·고정 전체 RC는 남아 있다. peer/PID/FD/hash/signal/fixture는 fence/반환/정산
+권위가 아니며 전체 shim 호환성·첫 팀 배포판은 미완료다. 문서는 저장소 형식과 로컬/실제 증거 구분을 유지했다.
+아래는 당시 이력이다.
+
+## v0.302 기존 CRI bundle과 원래 실행 이력 연결
 
 2026-10-05 KST, 기준 `3d1debb`, 개발 DB schema062. [설계](runtime-cri-bundle-v0302.md)와
 [검증 기록](../evidence/runtime-cri-bundle-v0302-2026-10-05.json)을 우선한다. 설치된 sole creator가 이미 준비한 bundle을

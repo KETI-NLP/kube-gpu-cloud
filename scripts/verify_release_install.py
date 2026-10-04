@@ -37,6 +37,7 @@ ENTRY_POINTS = {
     "gpu-platform-agent": {
         "gpu-platform-authority-acceptance",
         "gpu-platform-runtime-custody",
+        "gpu-platform-runtime-cri",
         "gpu-platform-authority-relay",
         "gpu-platform-boundary",
         "gpu-platform-checkpoints",

@@ -1,0 +1,307 @@
+{
+  "schema": "local-runtime-cri-unix-evidence/v1",
+  "development_version": "v0.303",
+  "base_commit": "cbd6620",
+  "db_schema": "062",
+  "date_kst": "2026-10-05",
+  "source_sha256": {
+    "packages/agent/pyproject.toml": "14259ba1873e0d78b5147ab8996b16377e61366db6d28bdb1d14080d3249eeab",
+    "packages/agent/src/gpu_platform_agent/runtime_cri_stdio.py": "284dcab06c943dcafe4d753e2a918103ff96b841ee39a3ddf661d592c1e93c1b",
+    "packages/agent/src/gpu_platform_agent/runtime_cri_transport.py": "66b71369d3911536bd569304287dfc534123c2a4858699b6e4e6ec1e6e751290",
+    "packages/agent/src/gpu_platform_agent/scoped_runc.py": "d3076d59cb2d01d63872b1dcb4f9781eae1bed17011bf5b0fa99bec89024e87e",
+    "scripts/verify_release_install.py": "b59df2a7c77713ac013d55e6872010a84fb47b16df644993690a56cb4e4a0547",
+    "tests/test_release_install_smoke.py": "448674fae9604b4ff10a249234c28a9145341aa0b8f4e4cc9567beca72efb1d8",
+    "tests/test_runtime_cri_transport.py": "76fba8ebf0f42883d1a170e741aa2569dcb7fda7b2e8f56f7c2835edc7f84d4b"
+  },
+  "evidence_levels": {
+    "native": "actual local private Unix seqpacket/SO_PEERCRED/SCM_RIGHTS, separate BinaryName test process, non-TTY stdio, sealed ELF and original signed journal/restart; NOT actual installed shim, runc, containerd or GPU",
+    "providers": "fixture OS/BPF/current/allocation and Kubernetes references",
+    "central": "related real local TestClient/auth/UoW, loopback TLS, fresh /tmp PostgreSQL only",
+    "actual_pilot": "no new contact/write/deployment this increment; v0.299 reads are history"
+  },
+  "full_collection": {
+    "files": 331,
+    "collected": 7845,
+    "collection_only": true,
+    "executed": 0,
+    "passed": 0
+  },
+  "new_pytest_cases": 54,
+  "related_regression": {
+    "files": 32,
+    "collected": 1340,
+    "executed": 1340,
+    "passed": 1340,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "disjoint_cohorts": [
+      {
+        "files": 11,
+        "test_files": [
+          "tests/test_runtime_permission_api.py",
+          "tests/test_gpu_device_spec.py",
+          "tests/test_runtime_program_api.py",
+          "tests/test_runtime_device_install.py",
+          "tests/test_runtime_allocation_head_api.py",
+          "tests/test_runtime_dispatch_journal.py",
+          "tests/test_runtime_image_native.py",
+          "tests/test_scoped_runc.py",
+          "tests/test_systemd_deadline.py",
+          "tests/test_oci_deadline.py",
+          "tests/test_user_lws_compiler.py"
+        ],
+        "collected": 456,
+        "executed": 456,
+        "passed": 456,
+        "junit_seconds": 413.63,
+        "exit_code": 0,
+        "junit_sha256": "a3b922984e43eb6b1c46676890b8968ef15645b7bf022c331595570068206787",
+        "terminal_handle": 86301,
+        "pytest_seconds": 413.66
+      },
+      {
+        "files": 11,
+        "test_files": [
+          "tests/test_runtime_permission_reader.py",
+          "tests/test_runtime_control_transport.py",
+          "tests/test_release_install_smoke.py",
+          "tests/test_runtime_handler.py",
+          "tests/test_runtime_allocation_head.py",
+          "tests/test_runtime_bootstrap.py",
+          "tests/test_systemd_deadline_install.py",
+          "tests/test_runtime_program.py",
+          "tests/test_runtime_deadline_gate.py",
+          "tests/test_runtime_serving_command.py",
+          "tests/test_runtime_image.py"
+        ],
+        "collected": 498,
+        "executed": 498,
+        "passed": 498,
+        "junit_seconds": 352.515,
+        "exit_code": 0,
+        "junit_sha256": "15a7bf24572dfa9c8709d3a0cea6024f1ae0448bcd3db06d23eb04f04147752e",
+        "terminal_handle": 5844,
+        "pytest_seconds": 352.56
+      },
+      {
+        "files": 10,
+        "test_files": [
+          "tests/test_runtime_provision.py",
+          "tests/test_runtime_cri_bundle.py",
+          "tests/test_runtime_cri.py",
+          "tests/test_runtime_cri_transport.py",
+          "tests/test_release_runtime_image.py",
+          "tests/test_runtime_gpu_node.py",
+          "tests/test_runtime_cri_lifecycle.py",
+          "tests/test_runtime_program_transport.py",
+          "tests/test_runtime_cri_provision.py",
+          "tests/test_scoped_runtime_guard.py"
+        ],
+        "collected": 386,
+        "executed": 386,
+        "passed": 386,
+        "junit_seconds": 352.174,
+        "exit_code": 0,
+        "junit_sha256": "0d50d331cb9b789d730c8211f5757431ffbb4b00122f4e59f8d4e46808a38874",
+        "terminal_handle": 4401,
+        "pytest_seconds": 352.2
+      }
+    ],
+    "junit_sum_not_wall_seconds": 1118.319,
+    "warnings_per_cohort": 2
+  },
+  "offline_install": {
+    "architecture": "x86_64",
+    "console_entry_points_executed": 27,
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "offline_product_install": true,
+    "pilot_host_accepted": false,
+    "product_modules_imported_from_fresh_environment": 7,
+    "product_wheels_installed": 7,
+    "python_version": "3.12.10",
+    "release_candidate_accepted": false,
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheel_manifest_sha256": "806890a210a45d2d7aec5a41e2e9af33612a5f0b1eba1e8ed5baf3260ba05f0e"
+  },
+  "wheel_only_modules": {
+    "fresh_wheel_only": true,
+    "new_and_changed_modules_imported": [
+      "runtime_cri_transport",
+      "runtime_cri_stdio",
+      "scoped_runc",
+      "runtime_cri_bundle"
+    ],
+    "development_bridge": false,
+    "native_effects": 0,
+    "exit_code": 0
+  },
+  "source_wheel_payload_files": 544,
+  "protected": {
+    "SQL_and_lock_files": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "capture_and_raw_preserved": true,
+    "other_baseline_packages_preserved": true,
+    "retained35DB_started": 0,
+    "retained35DB_migrated": 0
+  },
+  "legacy": {
+    "baseline_commit": "cbd6620",
+    "full_LWS_manifest_byte_equal_variants": 4,
+    "baseline_watchdog_preserved": true,
+    "native_effects": 0
+  },
+  "static": {
+    "ruff_source_and_test_files": 6,
+    "format_files": 6,
+    "mypy_agent_source_files": 3,
+    "mypy_script_with_follow_imports_skip": 1,
+    "wider_script_dependency_check_baseline_and_current_identical_errors": 24,
+    "exit_code": 0,
+    "scope": "targeted agent modules and standalone script only; NOT a passing wider script dependency closure",
+    "wider_script_baseline_exit_code": 1,
+    "wider_script_current_exit_code": 1,
+    "wider_script_diagnostics_identical": true
+  },
+  "earlier_results_not_added": [
+    {
+      "passed": 99,
+      "failed": 0,
+      "seconds": 22.95,
+      "source": "preliminary 42 IPC cases and release smoke before separate process/timeout additions"
+    },
+    {
+      "passed": 107,
+      "failed": 1,
+      "seconds": 29.43,
+      "source": "native fixture 1s timeout preempted 2s ELF sleep; corrected only fixture to4s, retaining independent shorter client timeout and original Unknown rules"
+    },
+    {
+      "passed": 52,
+      "failed": 0,
+      "seconds": 33.42,
+      "source": "focused IPC before all-original-FD validation and early capture correction"
+    },
+    {
+      "passed": 54,
+      "failed": 0,
+      "seconds": 64.4,
+      "source": "focused FD hygiene corrected source; not added to final disjoint regression"
+    },
+    {
+      "passed": 54,
+      "failed": 0,
+      "seconds": 55.47,
+      "source": "final focused FD hygiene fixture correction under private0700 ancestor; not added to final disjoint regression"
+    },
+    {
+      "passed": 1338,
+      "failed": 0,
+      "source": "three cohorts before final FD hygiene correction; terminal exits0, excluded from final fixed-source regression",
+      "cohorts": [
+        {
+          "handle": 53397,
+          "passed": 225,
+          "pytest_seconds": 357.81
+        },
+        {
+          "handle": 24669,
+          "passed": 566,
+          "pytest_seconds": 333.74
+        },
+        {
+          "handle": 49524,
+          "passed": 547,
+          "pytest_seconds": 380.77
+        }
+      ]
+    },
+    {
+      "source": "private0700 cohort2 before final fixture correction: listener may reuse originally closed FD number; fixture now closes a new slot after endpoint creation; full cohort2 re-executed on final test source, product source unchanged",
+      "tests": 386,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "junit_sha256": "82aef9c8fca0eacbbb28b2802cdb700463b4cef746bb6ba337f8ec50ab8d3cfd"
+    },
+    {
+      "source": "fixed source but disposable verification ancestor /tmp/gp303.8OKOwJ/fixed had mode0775 from mkdir; original private-ancestor check correctly rejected before native effects; no product guard/test weakening; rerun under new mode0700 ancestor",
+      "cohorts": [
+        {
+          "tests": 456,
+          "failures": 0,
+          "errors": 274,
+          "skipped": 0,
+          "exit_code": 1,
+          "junit_sha256": "ee232bd530e167822d8a7677b4d4275d911916d115ad674572db799d7bf57b4f"
+        },
+        {
+          "tests": 498,
+          "failures": 14,
+          "errors": 290,
+          "skipped": 0,
+          "exit_code": 1,
+          "junit_sha256": "1f37630343832e9c292f2e737aa485903519569b915d574b47e025f6c95b2424"
+        },
+        {
+          "tests": 386,
+          "failures": 1,
+          "errors": 261,
+          "skipped": 0,
+          "exit_code": 1,
+          "junit_sha256": "9e1ce57b766bc2323e2b8c5379473deccd0c599078f14170d4545ad6bbd7357f"
+        }
+      ]
+    }
+  ],
+  "effects": {
+    "scope": "actual pilot/host installation and retained original state; NOT disposable local fixture mutations",
+    "pilot_contacted": false,
+    "cluster_host_global_runtime_writes": 0,
+    "existing_helper_mount_or_privilege_changes": 0,
+    "credential_or_source_key_writes": 0,
+    "GPU_native_container_executions": 0,
+    "managed_db_writes": 0,
+    "central_accounting_writes": 0,
+    "original_gap_unknown_changes": 0,
+    "new_journal_engine_or_authority": false,
+    "retained35DB_start_migrate": 0,
+    "final_test_or_fresh_PG_processes_remaining": 0
+  },
+  "acceptance": {
+    "CRI_binary_installed": false,
+    "actual_cooperating_provider_installed": false,
+    "upstream_full_shim_compatibility": false,
+    "actual_GPU_calculation_or_full_return": false,
+    "same_user_LWS_nonzero_settlement": false,
+    "first_team_release_accepted": false
+  },
+  "next_ticket": "P1-O3 concrete sole creator/current exclusive provider and lifetime owner listener/service; scoped BinaryName installation receipt and supported OCI/cgroup/mount/CNI integration, actual GPU faults/full return/same-LWS central settlement, then multi-node/P2/P3/fixed whole RC",
+  "earlier_offline_install_not_current": "seven wheels and console27 before final FD hygiene correction; rebuilt into new fixed-source directory",
+  "documentation": {
+    "rendering_verified": false,
+    "reason": "No document renderer available; local link/fence verification is recorded separately.",
+    "local_link_and_fence_verification": {
+      "docs/design": {
+        "files": 352,
+        "local_links": 3255,
+        "errors": []
+      },
+      "docs/handoff/sol-development": {
+        "files": 9,
+        "local_links": 803,
+        "errors": []
+      }
+    }
+  }
+}

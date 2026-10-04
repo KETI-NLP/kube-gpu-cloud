@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.302:** [기존 CRI bundle 연결](../../design/runtime-cri-bundle-v0302.md)과
+**최신 v0.303:** [별도 CRI 호출 연결](../../design/runtime-cri-unix-v0303.md)과
+[검증 기록](../../evidence/runtime-cri-unix-v0303-2026-10-05.json)을 우선한다. private Unix peer와 정확한 Create fd0/1/2를
+기존 journal 소유자/handler에 연결하고 현재 권한·원래 Known/Unresolved를 유지한다. 전용 console27을 offline 설치에
+포함했지만 provider/listener·BinaryName을 실제 설치하거나 새 권위/회계를 만들지 않는다. 신규54·최종 관련1,340통과와
+전체7,845 수집만을 구분한다. OS/BPF/current/shim authorizer는 fixture로 실제 CRI/GPU 수용이 아니다.
+다음 P1-O3는 concrete sole creator/current exclusive provider·영속 owner service/listener·scoped BinaryName 배포다.
+지원 OCI/cgroup/image/Secret/mount/CNI·현재 source/중앙 권한·production peer incarnation과 exact 영향/rollback을 기존
+승인에 직접 대조한다. 같은 승인·완료한 IPC/FD/bundle/명령/TERM/KILL·metadata를 반복하지 않는다. actual GPU/전체 반환·
+같은 LWS 비영 정산·지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC와 첫 팀 배포판 수용은 남아 있다.
+
+**v0.302 이력:** [기존 CRI bundle 연결](../../design/runtime-cri-bundle-v0302.md)과
 [검증 기록](../../evidence/runtime-cri-bundle-v0302-2026-10-05.json)을 우선한다. 이미 준비된 원문/rootfs/CNI를 다시
 만들지 않고 원래 최초 claim·signed journal/bootstrap에 연결한다. 원래 creation lease·class/watchdog·program/image/
 Secret/mount/netns/pin/hash와 상대 rootfs의 원래 bundle 연결은 필수다. 중앙 회계/Unknown/현재 권한·owned 복구는 유지한다.

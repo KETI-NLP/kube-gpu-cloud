@@ -15,6 +15,7 @@ import signal
 import stat
 import subprocess
 from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 
@@ -219,6 +220,7 @@ class ScopedRunc:
                     type(cri) is CRINativeOptions and self.target.binding.runtime_class is not None
                 )
             self.cri = cri
+            self._cri_stdio = ContextVar("original-cri-stdio", default=None)
         except Exception:
             raise NativeTransportError() from None
 
@@ -355,16 +357,25 @@ class _Native:
                     else:
                         raise NativeTransportError()
                 cri_create = operation == "create" and owner.cri is not None
+                stdio = None
+                if cri_create:
+                    from gpu_platform_agent.runtime_cri_stdio import bound_descriptors
+
+                    stdio = bound_descriptors(owner)
                 # Only the bound non-TTY shim Create inherits stdio. Never
                 # inherit environment/extra fds/shell/cwd or caller argv.
                 with subprocess.Popen(
                     args,
                     pass_fds=tuple(descriptors),
-                    stdin=None if cri_create else subprocess.DEVNULL,
-                    stdout=None
+                    stdin=(stdio[0] if stdio is not None else None)
+                    if cri_create
+                    else subprocess.DEVNULL,
+                    stdout=(stdio[1] if stdio is not None else None)
                     if cri_create
                     else (subprocess.PIPE if self.observe else subprocess.DEVNULL),
-                    stderr=None if cri_create else subprocess.DEVNULL,
+                    stderr=(stdio[2] if stdio is not None else None)
+                    if cri_create
+                    else subprocess.DEVNULL,
                     cwd="/",
                     env={"PATH": "/usr/bin:/bin", "LANG": "C"},
                     start_new_session=True,

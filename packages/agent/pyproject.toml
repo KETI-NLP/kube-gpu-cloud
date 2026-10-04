@@ -28,6 +28,7 @@ gpu-platform-nri-s1-live-stage = "gpu_platform_agent.nri_s1_live_source_stage:ma
 gpu-platform-authority-relay = "gpu_platform_agent.authority_relay:main"
 gpu-platform-authority-acceptance = "gpu_platform_agent.authority_acceptance:main"
 gpu-platform-runtime-custody = "gpu_platform_agent.runtime_bootstrap:main"
+gpu-platform-runtime-cri = "gpu_platform_agent.runtime_cri_transport:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_platform_agent"]

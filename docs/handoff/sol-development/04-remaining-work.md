@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.303 [별도 CRI 호출 연결](../../design/runtime-cri-unix-v0303.md)은 private Unix peer/SCM_RIGHTS와
+전용 console로 같은 영속 journal 소유자에 위임하는 로컬 구현이다. 새 journal/provider/회계·자동 listener 설치는 없다.
+현재 peer·원래 권한/ownership/source/allocation/deadline을 재검사하며 fd0/1/2를 context로만 전달한다. 내부 open/dup의
+닫힌 FD 번호 재사용·과다/truncated rights·유실/경쟁/재시작을 검사하고 Known/Unresolved를 원래 이력에 보존한다.
+신규54·최종 관련32파일1,340통과·실패/오류/건너뜀0이며 전체331파일7,845는 수집만이다. 중간 실패/이전 소스 결과는
+최종에 합산하지 않는다. fresh 완전 offline 설치console27과 보호 자료를
+확인했고 실제 pilot 접촉/변경·보존35DB 기동/migrate0이다. 실제 installed shim/provider/GPU 수용은 아니다.
+**다음 P1-O3는 실제 sole creator/current exclusive provider·영속 owner service/listener·설치 소유 BinaryName의 scoped
+연결·배포**다. 지원 OCI/cgroup/image/Secret/mount/CNI·현재 source/중앙 권한과 production peer incarnation을 공급한다.
+exact 영향/권한/자격 목적지/재시작/rollback을 기존 승인에 직접 대조하며 같은 승인·완료한 IPC/FD/bundle/명령/TERM/KILL·
+metadata/CPU diagnostic을 반복하지 않는다. 이어 actual GPU/우회/장애/전체 반환·같은 LWS 비영 중앙 정산·지원 다중 노드/
+진척/ETA/중지/drain·동일 offline 설치 공식 사용자 여정 P2·배포/복구 P3·고정 전체 RC다. 첫 배포판은 미완료이며
+[최종 검증 기록](../../evidence/runtime-cri-unix-v0303-2026-10-05.json)을 우선한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.302 [기존 CRI bundle 연결](../../design/runtime-cri-bundle-v0302.md)은 이미 준비된 OCI 원문/rootfs/CNI를
 다시 만들지 않고 원래 최초 claim·signed journal/bootstrap에 넘기는 로컬 구현이다. 원래 creation lease/class/watchdog/
 image/pin/hash·Secret/mount/netns 검사와 상대 rootfs의 명시적 원래 bundle 연결을 유지한다. PID/claim 부재나 fixture를
