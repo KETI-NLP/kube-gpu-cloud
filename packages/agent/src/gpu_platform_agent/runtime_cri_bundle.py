@@ -1,0 +1,143 @@
+"""Receive a first, already prepared shim bundle into ORIGINAL native custody.
+
+Trusted SOLE creator only, before native Create. No OCI rewrite, copy/extraction,
+new rootfs/CNI/container/accountant or adoption of Known/Unresolved executions.
+The creator supplies approval and serializes ordinary CRI/writers/revocation;
+missing PID/claim and hashes are NOT allocation/fence or absence-of-effect proof.
+"""
+
+import hashlib
+import os
+import stat
+from dataclasses import replace
+
+from gpu_platform_contracts.serving_command import WATCHDOG_SHA256
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.gpu_device_spec import GPUSpec
+from gpu_platform_agent.oci_deadline import OCIDeadline
+from gpu_platform_agent.runtime_image import ImageRootfs
+from gpu_platform_agent.runtime_program import ServingProgram
+from gpu_platform_agent.runtime_provision import (
+    InitialBundle,
+    ProvisionError,
+    check,
+    network_pin,
+    resolved_environment,
+    source_pin,
+    storage_current,
+)
+from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
+from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_agent.systemd_deadline import DeadlinePlan
+
+
+def handoff_bundle(
+    target,
+    *,
+    creation_lease,
+    program,
+    image,
+    allocation,
+    mapping,
+    mounts,
+    network_namespace,
+    api,
+    directory,
+    directory_pin,
+    expected_spec_sha256,
+    anchor_sha256,
+):
+    """Input from the installed sole creator, NOT a shim argv-selected provider.
+
+    A zero spec digest denotes first preparation; the approved incoming raw hash
+    and original directory pin must already be supplied by that creator. This
+    method does not manufacture exclusivity. Its original creation lease must
+    cover this handoff and create_node, keyed by original allocation/container,
+    not by the changing spec digest. create_node's original exclusive claim is
+    still mandatory; restart uses original bootstrap, never handoff again.
+
+    The only write is hardening THIS validated config to 0600 and fsync. Content,
+    PID, rootfs, managed mounts and netns are not created, rewritten or copied.
+    Uncertain publication is retained; errors never remove original bytes.
+    """
+    try:
+        check(type(target) is RuntimeTarget and target.spec_sha256 == "0" * 64)
+        check(target.binding.runtime_class is not None and callable(creation_lease))
+        check(type(program) is ServingProgram and program.watchdog_sha256 == WATCHDOG_SHA256)
+        check(type(image) is ImageRootfs and type(directory_pin) is DirectoryPin)
+        sha(expected_spec_sha256)
+        with creation_lease(target), opened(directory, directory=True) as fd:
+            directory_pin.matches(fd)
+            for name in ("init.pid", "initial-custody.json"):
+                try:
+                    os.stat(name, dir_fd=fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    pass
+                else:
+                    raise ProvisionError()
+            leaf = os.open("config.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
+            try:
+                before = os.fstat(leaf)
+                # Upstream writes 0666 subject to umask. Read-only group/other
+                # bits inside the pinned 0700 bundle are allowed ONLY here;
+                # the original native reader remains strictly owner-private.
+                check(stat.S_ISREG(before.st_mode) and before.st_nlink == 1)
+                check(before.st_uid == os.getuid() and not before.st_mode & 0o6022)
+                check(0 < before.st_size <= 1048576)
+                raw = os.read(leaf, 1048577)
+                check(len(raw) == before.st_size)
+                check(file_identity(os.fstat(leaf)) == file_identity(before))
+                check(hashlib.sha256(raw).hexdigest() == expected_spec_sha256)
+                final = replace(target, spec_sha256=expected_spec_sha256)
+                body = decode_json(raw, "original shim OCI")
+                root = body["root"]["path"]
+                check(root == image.root or root == "rootfs")
+                approval = GPUSpec.prepare(
+                    final,
+                    allocation,
+                    mapping,
+                    root=root,
+                    mounts=mounts,
+                    network_namespace=network_namespace,
+                    program=program,
+                    image=image,
+                )
+                plan = DeadlinePlan(final, anchor_sha256)
+                pins = tuple(
+                    (m["source"], source_pin(m["source"]))
+                    for m in decode_json(approval.mounts_json.encode(), "managed mounts")
+                    if m["type"] == "bind"
+                )
+                net = network_pin(network_namespace)
+                approval.spec(raw, final, bundle=directory)
+                OCIDeadline(plan, "/system.slice/" + plan.service).spec(raw)
+                check(body["process"]["terminal"] is False)
+                check(
+                    sorted(body["process"]["env"], key=lambda item: item.split("=", 1)[0])
+                    == resolved_environment(api, final, program)
+                )
+                storage_current(api, final)
+                directory_pin.matches(fd)
+                # Name and open descriptor must STILL refer to the original.
+                check(
+                    file_identity(os.stat("config.json", dir_fd=fd, follow_symlinks=False))
+                    == file_identity(before)
+                    == file_identity(os.fstat(leaf))
+                )
+                os.fchmod(leaf, 0o600)
+                os.fsync(leaf)
+                os.fsync(fd)
+                hardened = os.fstat(leaf)
+                check(stat.S_IMODE(hardened.st_mode) == 0o600 and hardened.st_nlink == 1)
+                check(
+                    file_identity(os.stat("config.json", dir_fd=fd, follow_symlinks=False))
+                    == file_identity(hardened)
+                )
+            finally:
+                os.close(leaf)
+            result = InitialBundle(final, plan, approval, directory, directory_pin, pins, net, api)
+            return result.current()
+    except Exception:
+        raise ProvisionError() from None

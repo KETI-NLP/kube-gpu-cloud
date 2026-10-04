@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.301:** [LWS 명령 일치와 SIGTERM 복구](../../design/runtime-cri-lifecycle-v0301.md) 및
+**최신 v0.302:** [기존 CRI bundle 연결](../../design/runtime-cri-bundle-v0302.md)과
+[검증 기록](../../evidence/runtime-cri-bundle-v0302-2026-10-05.json)을 우선한다. 이미 준비된 원문/rootfs/CNI를 다시
+만들지 않고 원래 최초 claim·signed journal/bootstrap에 연결한다. 원래 creation lease·class/watchdog·program/image/
+Secret/mount/netns/pin/hash와 상대 rootfs의 원래 bundle 연결은 필수다. 중앙 회계/Unknown/현재 권한·owned 복구는 유지한다.
+신규38·최종 관련1,194통과와 전체7,791 수집만을 구분하며 로컬 ELF/PID/journal/새 /tmp PG·fixture 증거다.
+다음 P1-O3는 실제 sole CRI creator/provider·설치 소유 BinaryName·listener/stdio/lifecycle과 원래 current/exclusive
+generation custody·승인 spec/cgroup 모드·image/Secret/mount/CNI의 scoped 배포다. 기존 승인을 직접 대조하고 같은 승인/
+완료한 bundle/명령/TERM/KILL·metadata를 반복하지 않는다. actual GPU/전체 반환·같은 LWS 비영 정산·다중 노드·동일
+offline 설치 P2/P3·고정 전체 RC가 남아 있으며 실제 CRI/GPU·전체 shim 호환성·첫 팀 배포판 수용은 아니다.
+
+**v0.301 이력:** [LWS 명령 일치와 SIGTERM 복구](../../design/runtime-cri-lifecycle-v0301.md) 및
 [검증 기록](../../evidence/runtime-cri-lifecycle-v0301-2026-10-05.json)을 우선한다. 같은 watchdog/사용자 명령을 LWS와
 OCI에 연결하고 TERM/KILL을 기존 signed journal의 별도 작업으로 보존한다. Owned 현재 권한·상호 TLS·원래 복구와
 중앙 회계/Unknown을 유지한다. 신규42·관련2,307통과와 전체7,753 수집만은 로컬 ELF/CPU/API/새 /tmp PG·fixture 증거다.

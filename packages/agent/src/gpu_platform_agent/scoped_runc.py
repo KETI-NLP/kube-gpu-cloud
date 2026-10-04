@@ -331,7 +331,7 @@ class _Native:
                             and device.authority is owner.authority
                             and device.policy_sha256 == owner.gpu_spec.policy.sha256
                         )
-                        owner.gpu_spec.spec(raw_spec, target)
+                        owner.gpu_spec.spec(raw_spec, target, bundle=owner.bundle)
                     spec_info = file_identity(os.fstat(spec_fd))
                     descriptors.append(bundle_fd)
                     if operation == "create":
@@ -406,7 +406,11 @@ class _Native:
                             )
                             if owner.gpu_spec is not None:
                                 os.lseek(current_spec, 0, os.SEEK_SET)
-                                owner.gpu_spec.spec(file_bytes(current_spec, 1024 * 1024), target)
+                                owner.gpu_spec.spec(
+                                    file_bytes(current_spec, 1024 * 1024),
+                                    target,
+                                    bundle=owner.bundle,
+                                )
                         finally:
                             os.close(current_spec)
                         if cri_create and code == 0:

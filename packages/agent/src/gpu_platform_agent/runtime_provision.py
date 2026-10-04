@@ -185,13 +185,16 @@ class InitialBundle:
                     raw = file_bytes(leaf, 1048576)
                 finally:
                     os.close(leaf)
-            self.gpu_spec.spec(raw, self.target)
+            self.gpu_spec.spec(raw, self.target, bundle=self.directory)
             self.plan_check(raw)
             check(tuple((p, source_pin(p)) for p, _ in self.mount_pins) == self.mount_pins)
             check(network_pin(self.gpu_spec.network_namespace) == self.net_pin)
             storage_current(self.api, self.target)
             check(
-                decode_json(raw, "initial OCI")["process"]["env"]
+                sorted(
+                    decode_json(raw, "initial OCI")["process"]["env"],
+                    key=lambda item: item.split("=", 1)[0],
+                )
                 == resolved_environment(self.api, self.target, self.gpu_spec.program)
             )
             return self

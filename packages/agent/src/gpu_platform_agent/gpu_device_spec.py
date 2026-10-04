@@ -237,7 +237,9 @@ class GPUSpec:
             check(type(self.program) is ServingProgram)
         if self.image is not None:
             check(type(self.image) is ImageRootfs and self.program is not None)
-            check(self.root == self.image.root)
+            # Only the shim's fixed relative leaf is supported. spec() MUST
+            # resolve it against the pinned native bundle, never process cwd.
+            check(self.root == self.image.root or self.root == "rootfs")
         sha(self.target_sha256)
         check(all(type(v) is int and 0 < v < 2**31 for v in (self.uid, self.gid)))
         check(type(self.mapping) is GPUMap)
@@ -425,7 +427,7 @@ class GPUSpec:
             check(type(image) is ImageRootfs and type(program) is ServingProgram)
             check(image.reference == program.binding(target))
             check(image.architecture == target.binding.nodes[target.rank].architecture)
-            check(image.root == root)
+            check(image.root == root or root == "rootfs")
             image.current()
         return cls(
             target.sha256,
@@ -440,7 +442,7 @@ class GPUSpec:
             image,
         )
 
-    def spec(self, raw, target):
+    def spec(self, raw, target, *, bundle=None):
         try:
             check(
                 type(target) is RuntimeTarget
@@ -458,6 +460,9 @@ class GPUSpec:
                 assert self.program is not None
                 check(self.image.reference == self.program.binding(target))
                 check(self.image.architecture == target.binding.nodes[target.rank].architecture)
+                if self.root == "rootfs":
+                    path_parts(bundle)
+                    check(self.image.root == bundle + "/rootfs")
                 self.image.current()
             check(
                 type(body) is dict

@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.302 [기존 CRI bundle 연결](runtime-cri-bundle-v0302.md)은 최초 factory와 shim의 bundle 소유 차이를
+원래 custody/claim/journal/bootstrap 경로에서 해소한다. OCI/rootfs/CNI·두 번째 컨테이너·권위/회계/key/SQL을 추가하지
+않는다. 원문 JSON과 환경 순서는 실행 의미가 같으면 보존하되 원래 명령/Secret/image/mount/기한·현재 권한/Unknown을
+완화하지 않는다. 구형 absolute-root bytes를 보존하고 새 relative-root reader의 downgrade 가능성을 주장하지 않는다.
+신규38·최종 관련1,194통과·전체7,791 수집만 및 완전 offline 설치를 확인했으며 실제 provider/CRI/GPU 수용은 아니다.
+다음은 실제 sole CRI creator/provider·설치 소유 BinaryName·listener/stdio/lifecycle·원래 current/exclusive generation과
+지원 spec/cgroup 모드의 scoped 배포다. exact 영향·권한·자격 목적지/재시작/rollback을 기존 승인에 직접 대조하며 같은
+승인·완료한 bundle/명령/TERM/KILL·metadata/CPU diagnostic은 반복하지 않는다. 로컬 fixture로 actual GPU/전체 반환/
+같은 LWS 비영 정산을 대신하지 않으며 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC의 첫 배포판 범위를 유지한다.
+아래는 당시 이력이다.
+
 2026-10-05 v0.301 [LWS 명령 일치와 SIGTERM 복구](runtime-cri-lifecycle-v0301.md)는 기존 watchdog·중앙 승인·
 handler/custody/bootstrap/journal을 재사용하며 새 회계/권위/key/SQL·자동 runtime 배포를 만들지 않는다. 새 실행과
 원래 복구 조건을 분리하고 TERM/KILL 결과를 별도 불변 작업으로 보존한다. 구형 record는 자동 업그레이드하지 않는다.

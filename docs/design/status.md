@@ -1,4 +1,38 @@
-# v0.301 현재 상태 — LWS 명령 일치와 SIGTERM 복구
+# v0.302 현재 상태 — 기존 CRI bundle과 원래 실행 이력 연결
+
+2026-10-05 KST, 기준 `3d1debb`, 개발 DB schema062. [설계](runtime-cri-bundle-v0302.md)와
+[검증 기록](../evidence/runtime-cri-bundle-v0302-2026-10-05.json)을 우선한다. 설치된 sole creator가 이미 준비한 bundle을
+최초 native 실행 전에 기존 InitialBundle/GPUSpec·claim·signed journal/bootstrap에 연결하는 로컬 구현이다.
+원래 creation lease·class/watchdog program/image·DirectoryPin·승인된 원문 hash는 필수이며 PID/claim 존재 때 재공급을
+거절한다. 부재도 실행 부재나 fence의 권위가 아니다. OCI 원문/rootfs/CNI를 다시 만들거나 두 번째 컨테이너를 실행하지 않는다.
+
+고정 상대경로 rootfs는 명시적인 원래 bundle 및 검증 image의 경로/inode/tree/content와 일치해야 한다. native 실행
+전후에도 같은 검사를 적용한다. 유효한 비정규 JSON·환경 순서는 원문 그대로 보존하되 duplicate/Secret 값·명령/기한/
+privilege/hook 변경은 거절한다. 비공개 bundle의 검증된 config만 같은 inode에서0600으로 제한·file/parent fsync한다.
+Unknown/부분 준비는 삭제·재실행으로 우회하지 않고 원래 owned 복구와 현재 권한을 유지한다. 중앙 usage/release·원장·
+Credit·CAS·멱등성·불변 이력·원자 감사와 원래 Gap/Unknown은 변경하지 않았다.
+
+최종 고정 소스 관련29파일 수집/실행/통과1,194/1,194/1,194·실패/오류/건너뜀0이다. 비중복9/10/10파일의
+225/513/456개가 세 terminal exit0·경고각2로 통과했고 신규38개를 포함한다. 전체330파일7,791개는 수집만이다.
+중간100통과/5실패·33통과/4실패·진단각1실패2회와 최종 추가 시험 전 focused37통과는 최종에 합산하지 않는다.
+로컬 원문/rootfs inode/content·fchmod/fsync·sealed ELF/PID·원래 signed journal/재시작과 새 /tmp PG/API/auth/UoW·
+loopback TLS는 실행했지만 OS/BPF/current/allocation/Kubernetes는 fixture이며 실제 runc/CRI/GPU/반환 수용이 아니다.
+
+fresh 완전 offline wheel7/의존성31/module7/console26·추가 fresh wheel-only module4·source/wheel payload542,
+Ruff/format5·mypy4·기존 전체 LWS manifest 네 입력의 byte 일치와 SQL/lock63·원본11·동결45·capture/raw·다른
+baseline package 보존을 확인했다. 최종 시험/새 /tmp PG 잔여 process0·보존35DB 기동/migrate0이다. 이번 실제
+pilot/host/runtime/helper 권한·Secret/GPU/managed DB/중앙 회계·원래 source/key/outbox/Gap/Unknown 변경0이다.
+새 wheel/provider/BinaryName은 실제 미배포다.
+
+**다음 P1-O3는 실제 sole CRI creator/provider·설치 소유 BinaryName과 listener/stdio/lifecycle의 scoped 배포**다.
+원래 current/exclusive generation custody·선택 cgroup 모드·승인 spec 준비·image/Secret/mount/CNI를 연결하고 exact
+대상/권한/host 영향/자격 목적지·재시작·타 workload 영향/rollback을 기존 격리 pilot 승인에 직접 대조한다. 같은 승인·
+완료한 bundle 수신/명령/TERM/KILL·동일 metadata/CPU diagnostic은 반복하지 않는다. 이번 실제 pilot 접촉/배포는 없으며
+v0.299의 readiness/config 읽기는 역사적 기록이다. 실제 GPU/우회/장애/전체 generation/thread/FD/context/DMA 반환·
+같은 LWS 비영 중앙 정산·지원 다중 노드/진척/ETA/중지/drain·동일 offline 설치 P2/P3·고정 전체 RC는 남아 있다.
+systemd-cgroup/TTY/exec/extra FD 등은 여전히 거절하며 전체 shim 호환성·첫 팀 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.301 LWS 명령 일치와 SIGTERM 복구
 
 2026-10-05 KST, 기준 `dc63fda`, 개발 DB schema062. [설계](runtime-cri-lifecycle-v0301.md)와
 [검증 기록](../evidence/runtime-cri-lifecycle-v0301-2026-10-05.json)을 우선한다. LWS compiler·ServingProgram·최초 OCI가
