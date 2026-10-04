@@ -184,6 +184,30 @@ class CRIServer:
             os.getpid(),
         )
 
+    @contextmanager
+    def _authorization(self, identity, handler, call, connection):
+        from gpu_platform_agent.runtime_cri_peer import CRIShimAuthorizer, socket_peer_handle
+
+        if type(self.authorize) is CRIShimAuthorizer:
+            with (
+                socket_peer_handle(connection) as fd,
+                self.authorize.scope(identity, handler, call, peer_fd=fd) as recheck,
+            ):
+                yield recheck
+        else:
+            # Existing explicit callback port for trusted integrations/fixtures.
+            # It does not claim to check kernel shim incarnation.
+            def recheck():
+                check(
+                    self.authorize(
+                        identity, handler.target_sha256, handler.custody_sha256, call.operation
+                    )
+                    is None
+                )
+
+            recheck()
+            yield recheck
+
     def handle(self, connection):
         try:
             with connection:
@@ -199,30 +223,14 @@ class CRIServer:
                         handler._binding()
                         call.binding(handler.native)
                         check(peer(connection) == identity)
-                        check(
-                            self.authorize(
-                                identity,
-                                handler.target_sha256,
-                                handler.custody_sha256,
-                                call.operation,
-                            )
-                            is None
-                        )
-                        scope = bind_stdio(handler.native, fds) if fds else nullcontext()
-                        with scope:
-                            result, output = cri.invoke(
-                                query["argv"], resolve_handler=lambda _: handler
-                            )
-                        check(peer(connection) == identity)
-                        check(
-                            self.authorize(
-                                identity,
-                                handler.target_sha256,
-                                handler.custody_sha256,
-                                call.operation,
-                            )
-                            is None
-                        )
+                        with self._authorization(identity, handler, call, connection) as recheck:
+                            scope = bind_stdio(handler.native, fds) if fds else nullcontext()
+                            with scope:
+                                result, output = cri.invoke(
+                                    query["argv"], resolve_handler=lambda _: handler
+                                )
+                            check(peer(connection) == identity)
+                            recheck()
                         reply = {
                             "profile": PROFILE,
                             "request_sha256": digest(query),

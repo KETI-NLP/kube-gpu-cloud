@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.305 [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)의 신규 시험은
+`tests/test_runtime_cri_peer.py`다. 실제 kernel pidfd/proc/accepted socket 원래 peer object·다른 live PID 거절·지원/권한
+거절·부모/ELF/argv/namespace/cgroup/boot 변화·경쟁·동일 Known 복구를 검사한다. 새 peer 시험의 shim/boot/central
+policy는 fixture이며 OS/BPF/current/allocation이나 installed containerd/GPU 수용을 대신하지 않는다.
+기존 runtime central API/reader·handler/owner/transport/native/source/device·offline release 회귀를 함께 실행한다.
+개발 Python0775의 거절을 완화하지 않고 실제 host UID와 /usr/bin/python3의 disposable fixture를 사용한다.
+모든 DB는 새 /tmp PostgreSQL이며 보존35DB main을 실행하지 않는다. 고정 소스 후 JUnit/terminal의 비중복 실제 통과와
+전체 collection-only를 [검증 기록](../../evidence/runtime-cri-peer-v0305-2026-10-05.json)에서 구분한다.
+보강 전 source/wheel/회귀·import/stdlib/central fixture 오류·focused 결과는 최종 합계에 더하지 않는다.
+최종 신규48·관련34파일1,417/1,417/1,417 수집/실행/통과·실패/오류/건너뜀0이다. 세 비중복 cohort의458/437/522개가
+각 exit0·경고2로 통과했고 전체333파일7,922는 수집만이다. fresh 완전 offline console27/module7/의존성31/wheel7과
+wheel-only module4·payload546·static/보존 검사를 확인했으며 최종 시험/새 /tmp PG process0이다.
+같은 kernel peer handle을 요청 SCM_RIGHTS로 대신 공급하지 않고 SO_PEERPIDFD 거절 시 숫자 PID fallback을 하지 않는다.
+다음 actual creator/current provider·immutable launcher·scoped owner/handler 배포와 GPU/전체 반환/LWS 정산을 시험한다.
+동일 설치 P2/P3·고정 전체 RC는 남아 있다. 아래는 당시 이력이다.
+
 v0.300 [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)의 신규 시험은
 `tests/test_runtime_cri.py` 74개와 `tests/test_runtime_cri_provision.py` 2개다. 원래 image/program factory와 signed
 bootstrap, 실제 sealed ELF/FD/stdio/PID/fsync를 사용하며 OS/BPF/current/allocation/Kubernetes는 fixture다.

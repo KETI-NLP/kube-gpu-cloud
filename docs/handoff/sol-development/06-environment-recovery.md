@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.305 [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)의 최종 private proof/wheel은
+`/tmp/gp305.SAOFC6/final`다. actual pilot 접촉·host/runtime/helper/Secret/GPU/managed DB·원래 source/key/Gap/Unknown/
+중앙 회계 변경0·보존35DB 기동/migrate0이다. v0.304의 node/config 읽기는 이 단계의 현재 cluster 수용이 아니다.
+최종 관련34파일1,417통과·전체7,922 수집만·offline console27·payload546과 보호 자료를 확인했고 새 /tmp PG process0이다.
+shim/owner/handler/provider는 아직 실제 배포하지 않았다. 원래 shim tuple/digest로만 pidfd를 다시 열며 죽거나 교체된
+shim이나 boot를 자동 채택하지 않는다. SO_PEERPIDFD 미지원/권한 거절은 launch 거절이며 숫자 PID로 우회하지 않는다.
+peer 응답 유실·현재 권한 철회 뒤 원래 Known/Unresolved를 새 key/journal/generation으로 우회하지 않는다.
+현재 권한과 원래 custody를 지키는 별도 controller owned 복구는 유지하며 API404/Pod 종료를 반환으로 올리지 않는다.
+다음 actual creator/current provider·immutable launcher/kernel 지원·원래 OCI/cgroupfs/image/Secret/mount/CNI·scoped 배포의
+exact 영향/권한/자격 목적지/restart/rollback을 기존 승인에 직접 대조한다. 같은 승인·peer/IPC/FD/metadata는 반복하지 않는다.
+actual GPU/전체 반환/LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC는 남아 있다. 아래는 당시 이력이다.
+
 v0.300 [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)의 private proof와 고정 wheel7은
 `/tmp/gp300.lbZO2V`다. 실제 cluster/node/global runtime/helper/Secret/managed DB/GPU·중앙 회계·원래 source/key/
 outbox/Gap/Unknown 변경0이며 새 BinaryName/provider/wheel은 pilot 미배포다. v0.299의 product v0.259/config 읽기는

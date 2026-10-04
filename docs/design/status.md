@@ -1,4 +1,32 @@
-# v0.304 현재 상태 — CRI 소유 서비스의 제한된 처리와 원래 복구
+# v0.305 현재 상태 — 원래 CRI shim과 호출 프로세스 신원
+
+2026-10-05 KST, 기준 `65a888d`, 개발 DB schema062. [설계](runtime-cri-peer-v0305.md)와
+[검증 기록](../evidence/runtime-cri-peer-v0305-2026-10-05.json)을 우선한다. 설치자가 공급한 원래 shim 신원과
+accepted Unix socket의 kernel peer PID object를 CRIServer·기존 중앙 현재 권한·원래 journal lease에 연결했다.
+SO_PEERPIDFD로 연결자의 원래 object를 유지하며 숫자 PID 재사용·다른 live PID·직접 부모/UID/GID·boot/start ticks·
+namespace/cgroup/ELF/argv 변화·권한 철회를 거절한다. 미지원/권한 거절 시 fallback·자동 shim 채택은 없다.
+부모와 호출자의 pidfd는 native 효과와 실행 후 검사까지 유지한다. 실행 뒤 peer 거절도 원래 Known/Unresolved를 지우지 않는다.
+
+최종 관련34파일 수집/실행/통과1,417/1,417/1,417·실패/오류/건너뜀0이다. 비중복12/11/11파일의458/437/522개가
+세 terminal exit0·경고각2로 통과했고 신규48개를 포함한다. 전체333파일7,922는 수집만이다. 보강 전1,410통과와
+focused/중간 실패를 최종에 합산하지 않는다. fresh 완전 offline wheel7/의존성31/module7/console27·추가 wheel-only
+module4·payload546과 Ruff/format3·mypy2를 확인했고 최종 시험/새 /tmp PostgreSQL 잔여 process0이다.
+
+Python interpreter/argv는 코드 provenance가 아니며 process identity도 allocation/fence/GPU 반환/정산 권위가 아니다.
+새 peer 시험의 shim/boot/central permission·OS/BPF/current/allocation은 fixture다. 실제 local kernel/별도 Python client/
+Unix/FD/ELF/journal과 기존 central API/새 /tmp PG 회귀를 actual installed containerd/GPU 수용과 구분한다.
+실제 pilot 접촉/host/runtime/helper/Secret/GPU/managed DB·중앙 회계·원래 source/key/Gap/Unknown 변경0이다.
+보존35DB 기동/migrate0이며 SQL001..062/uv.lock·원본11·동결45·capture/raw를 보존했다.
+
+**다음 P1-O3는 actual sole creator/current native provider와 이 peer/owner의 scoped 배포**다. 저장소 검색에서
+CurrentRuntime의 긍정 구성은 fixture에만 있으며 현재 실제 provider를 설치했다고 보고하지 않는다.
+원래 shim 신원/immutable launcher·첫 승인 OCI의 cgroupfs anchor/readonly image/Secret/mount/CNI·source/별도 제품 운영자
+권한·bootstrap/manager socket을 공급하고 kernel 지원/exact 영향/자격 목적지/restart/rollback을 기존 pilot 승인에 직접
+대조한다. 같은 승인·완료한 peer/IPC/FD/metadata/CPU diagnostic은 반복하지 않는다. actual GPU/우회/장애/전체 반환·
+같은 LWS 비영 중앙 정산·다중 노드/진척/ETA/중지/drain·동일 설치 P2/P3·고정 전체 RC와 첫 팀 배포판 수용은 남아 있다.
+아래는 당시 이력이다.
+
+## v0.304 CRI 소유 서비스의 제한된 처리와 원래 복구
 
 2026-10-05 KST, 기준 `0744e48`, 개발 DB schema062. [설계](runtime-cri-owner-v0304.md)와
 [검증 기록](../evidence/runtime-cri-owner-v0304-2026-10-05.json)을 우선한다. 설치자가 보존하는 원래 Unix listener를

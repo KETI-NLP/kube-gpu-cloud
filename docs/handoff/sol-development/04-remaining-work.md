@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.305 [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)을 기존 server/lease/중앙 권한에
+연결했다. accepted socket의 kernel peer PID object를 유지하며 숫자 PID 재사용·다른 프로세스·부모/ELF/argv/namespace/
+cgroup 변경·권한 철회를 거절한다. 자동 shim 발견/채택·미지원 PID fallback은 없다. interpreter/argv는 코드 provenance나
+allocation/fence/GPU 반환 권위가 아니며 actual creator/provider 설치와 첫 팀 배포판은 미완료다.
+신규48·최종 관련34파일1,417통과·실패/오류/건너뜀0이며 전체333파일7,922는 수집만이다. 보강 전1,410통과는
+제외했고 완전 offline console27·payload546·보호 자료를 확인했다. actual pilot 접촉/변경·보존35DB 기동/migrate0이다.
+**다음 P1-O3는 actual sole creator/current native provider의 구현과 scoped 배포**다. 원래 shim/immutable launcher·
+첫 승인 OCI/cgroupfs anchor/readonly image/Secret/mount/CNI·source/별도 제품 운영자 권한·bootstrap/manager socket을
+공급한다. kernel 지원/exact host 영향/권한/자격 목적지/restart/rollback을 기존 승인에 직접 대조하며 같은 승인·완료한
+peer/IPC/FD/metadata/CPU diagnostic은 반복하지 않는다. 이어 actual GPU/우회/장애/전체 반환·같은 LWS 비영 정산·
+다중 노드·동일 설치 P2/P3·고정 전체 RC다. [최신 검증 기록](../../evidence/runtime-cri-peer-v0305-2026-10-05.json)을
+우선하며 local/fixture를 actual acceptance로 올리지 않는다. 아래는 당시 이력이다.
+
 2026-10-05 v0.304 [CRI 소유 서비스](../../design/runtime-cri-owner-v0304.md)는 원래 manager-held listener와
 현재 provider/handler를 필수로 받아 제한된 accept/dispatch·stop/drain·Known/Unresolved 복구를 연결하는 로컬 구현이다.
 서로 다른 두 fixture process가 같은 socket/receipt/bootstrap/journal을 재사용하며 signing key 없이 원래 outbox를

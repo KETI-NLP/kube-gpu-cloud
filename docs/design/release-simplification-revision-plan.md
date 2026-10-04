@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.305 [원래 CRI shim 신원](runtime-cri-peer-v0305.md)은 peer 주입 포트를 실제 kernel 검사로 연결한다.
+숫자 PID 대신 accepted socket의 원래 PID object를 유지하고 기존 중앙 권한/lease/불변 Known/Unresolved를 재사용한다.
+새 store/회계/key/권위·자동 shim 채택·미지원 fallback·global runtime 변경은 없다. interpreter/argv를 코드 provenance나
+GPU/fence/반환으로 승격하지 않는다. local kernel/fixture와 실제 pilot 수용을 분리한다.
+신규48·최종 관련1,417통과와 전체7,922 수집만·offline console27·payload546을 구분하고 보강 전1,410통과는 제외했다.
+다음은 actual sole creator/current provider·immutable launcher/kernel 지원·원래 OCI/cgroupfs/image/Secret/mount/CNI·source/
+별도 운영자 권한·owner/handler의 scoped 배포다. exact 영향/자격 목적지/restart/rollback은 기존 승인에 직접 대조하고
+같은 승인·완료한 peer/IPC/FD/metadata는 반복하지 않는다. actual GPU/전체 반환/같은 LWS 비영 정산·다중 노드·동일 설치
+P2/P3·고정 전체 RC의 종료 조건을 유지한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.304 [CRI 소유 서비스](runtime-cri-owner-v0304.md)는 service가 원래 listener/receipt를 보존해
 재시작할 수 있게 한다. 새 권위/store/회계 대신 원래 journal·provider를 재사용하며 capacity 제한과 drain을 실제 local
 FD/별도 process로 검사한다. head reader PID 보호를 지우지 않고 keyless 원래 outbox 재개로 복구한다.

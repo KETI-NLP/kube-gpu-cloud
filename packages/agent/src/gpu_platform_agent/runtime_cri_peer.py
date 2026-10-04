@@ -1,0 +1,300 @@
+"""Kernel incarnation checks for an explicitly bound ORIGINAL shim caller.
+
+No shim discovery/adoption, credential issuance, journal, allocation or fence.
+The installer supplies the original shim identity and fixed caller argv prefix.
+Interpreter identity/argv is NOT Python code provenance or GPU ownership.
+"""
+
+import ctypes
+import hashlib
+import os
+import select
+import socket
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence.node_observation import sha, uuid
+
+from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
+from gpu_platform_agent.runtime_cri import CRIInvocation
+from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
+from gpu_platform_agent.scoped_runc import file_bytes, path_parts
+from gpu_platform_agent.systemd_deadline import local_boot
+
+
+class CRIPeerError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeCRIShimPeerRejected")
+
+
+def check(value):
+    if not value:
+        raise CRIPeerError()
+
+
+def _socket_pidfd(connection):
+    return connection.getsockopt(socket.SOL_SOCKET, 77)
+
+
+@contextmanager
+def socket_peer_handle(connection):
+    """Original socket peer PID object, NOT pidfd_open of its reusable PID.
+
+    Linux SO_PEERPIDFD=77. Unsupported/denied kernels fail closed; no fallback.
+    Own only this newly returned CLOEXEC handle, not request-supplied rights.
+    """
+    fd = None
+    try:
+        check(type(connection) is socket.socket and connection.family == socket.AF_UNIX)
+        check(connection.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_SEQPACKET)
+        fd = _socket_pidfd(connection)
+        check(type(fd) is int and fd >= 0 and not os.get_inheritable(fd))
+        yield fd
+    except Exception:
+        raise CRIPeerError() from None
+    finally:
+        if fd is not None:
+            os.close(fd)
+
+
+@dataclass(frozen=True)
+class ShimIdentity:
+    """Installation readback, not a grant; restore must retain this exact value."""
+
+    pid: int
+    parent_pid: int
+    start_ticks: int
+    boot_id: str
+    uid: int
+    gid: int
+    executable_sha256: str
+    cgroup: str
+    namespaces: tuple
+
+    def __post_init__(self):
+        check(type(self.pid) is int and 0 < self.pid < 2**31)
+        check(type(self.parent_pid) is int and 0 <= self.parent_pid < 2**31)
+        check(type(self.start_ticks) is int and 0 < self.start_ticks < 2**64)
+        check(all(type(v) is int and 0 <= v < 2**32 for v in (self.uid, self.gid)))
+        uuid(self.boot_id)
+        sha(self.executable_sha256)
+        path_parts(self.cgroup) if self.cgroup != "/" else None
+        check(type(self.namespaces) is tuple and len(self.namespaces) == 3)
+        check(
+            all(
+                type(pair) is tuple
+                and len(pair) == 2
+                and all(type(v) is int and v >= 0 for v in pair)
+                for pair in self.namespaces
+            )
+        )
+
+    @property
+    def sha256(self):
+        return digest({"profile": "runtime-cri-shim-incarnation/v1", **asdict(self)})
+
+    @classmethod
+    def inspect(cls, pid):
+        """Read exact supplied PID, never find a shim by name/labels/ancestor scan."""
+        try:
+            check(type(pid) is int and 0 < pid < 2**31)
+            boot = local_boot()
+            before = bounded_read(f"/proc/{pid}/stat")
+            ticks = start_ticks(before, pid)
+            fields = before.rpartition(b") ")[2].split()
+            check(fields[0] not in {b"Z", b"X", b"x"})
+            parent = int(fields[1])
+            status = {}
+            for line in bounded_read(f"/proc/{pid}/status").splitlines():
+                name, _, values = line.partition(b":")
+                if name in {b"Uid", b"Gid", b"Tgid"}:
+                    check(name not in status)
+                    status[name] = tuple(int(v) for v in values.split())
+            check(status[b"Tgid"] == (pid,))
+            check(all(len(status[n]) == 4 and len(set(status[n])) == 1 for n in (b"Uid", b"Gid")))
+            cg = bounded_read(f"/proc/{pid}/cgroup")
+            check(cg.startswith(b"0::/") and cg.endswith(b"\n") and cg.count(b"\n") == 1)
+            namespaces = tuple(
+                (s.st_dev, s.st_ino)
+                for s in (os.stat(f"/proc/{pid}/ns/{n}") for n in ("mnt", "pid", "user"))
+            )
+            # Intentional kernel magic link, never a user-selected executable path.
+            fd = os.open(f"/proc/{pid}/exe", os.O_RDONLY | os.O_CLOEXEC)
+            try:
+                raw = file_bytes(fd, 64 * 1024 * 1024, executable=True)
+                check(raw.startswith(b"\x7fELF"))
+                executable = hashlib.sha256(raw).hexdigest()
+            finally:
+                os.close(fd)
+            check(start_ticks(bounded_read(f"/proc/{pid}/stat"), pid) == ticks)
+            check(local_boot() == boot)
+            return cls(
+                pid,
+                parent,
+                ticks,
+                boot,
+                status[b"Uid"][0],
+                status[b"Gid"][0],
+                executable,
+                cg[3:-1].decode("ascii"),
+                namespaces,
+            )
+        except Exception:
+            raise CRIPeerError() from None
+
+
+class ProcessHandle:
+    """Hold one original kernel PID object; never fall back to a reusable PID."""
+
+    def __init__(self, original, *, kernel_fd=None):
+        self.fd = None
+        try:
+            check(type(original) is ShimIdentity)
+            self.original, self.owner_pid = original, os.getpid()
+            if kernel_fd is None:
+                func = ctypes.CDLL(None, use_errno=True).pidfd_open
+                func.argtypes, func.restype = [ctypes.c_int, ctypes.c_uint], ctypes.c_int
+                fd = func(original.pid, 0)
+            else:
+                check(type(kernel_fd) is int and kernel_fd >= 0)
+                fd = os.dup(kernel_fd)
+            check(fd >= 0)
+            self.fd = fd
+            os.set_inheritable(fd, False)
+            s = os.fstat(fd)
+            self.fd_identity = (s.st_dev, s.st_ino, s.st_mode)
+            self.inspect()
+        except Exception:
+            self.close()
+            raise CRIPeerError() from None
+
+    def inspect(self):
+        try:
+            check(self.fd is not None and self.owner_pid == os.getpid())
+            fd = self.fd
+            assert fd is not None
+            s = os.fstat(fd)
+            check((s.st_dev, s.st_ino, s.st_mode) == self.fd_identity)
+            poll = select.poll()
+            poll.register(fd, select.POLLIN)
+            check(not poll.poll(0))
+            rows = bounded_read(f"/proc/self/fdinfo/{fd}").splitlines()
+            pids = [row.split(b":", 1)[1].strip() for row in rows if row.startswith(b"Pid:")]
+            check(pids == [str(self.original.pid).encode()])
+            check(ShimIdentity.inspect(self.original.pid) == self.original)
+            check(not poll.poll(0))
+            return self.original
+        except Exception:
+            raise CRIPeerError() from None
+
+    def close(self):
+        if self.fd is not None:
+            os.close(self.fd)
+            self.fd = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
+class CRIShimAuthorizer:
+    """Exact parent/child incarnation + current CENTRAL scope under original lease.
+
+    Parent is NOT guessed from the first connecting client. The sole creator
+    supplies its original installed shim identity and binds its digest to the
+    existing CentralRuntimePermissions. Both pidfds remain held across effects.
+    Neither caller PID/UID nor a successful permission snapshot grants native
+    allocation, independent deadline, fence, physical return or settlement.
+    """
+
+    def __init__(self, original, caller_executable_sha256, argv_prefix, *, permissions):
+        self.shim = None
+        try:
+            check(type(original) is ShimIdentity)
+            sha(caller_executable_sha256)
+            check(type(argv_prefix) is tuple and 1 <= len(argv_prefix) <= 8)
+            check(all(type(v) is str and v and "\x00" not in v for v in argv_prefix))
+            check(sum(len(v.encode()) for v in argv_prefix) <= 32768)
+            path_parts(argv_prefix[0])
+            check(type(permissions) is CentralRuntimePermissions)
+            check(permissions.peer_sha256 == original.sha256)
+            check(permissions.target.boot_id == original.boot_id)
+            self.permissions, self.caller_sha256, self.argv_prefix = (
+                permissions,
+                caller_executable_sha256,
+                argv_prefix,
+            )
+            self.policy = (permissions, caller_executable_sha256, argv_prefix)
+            self.shim = ProcessHandle(original)
+        except Exception:
+            self.close()
+            raise CRIPeerError() from None
+
+    def __call__(self, *_):
+        # Do not degrade to before/after callbacks without the held call scope.
+        raise CRIPeerError()
+
+    @contextmanager
+    def scope(self, identity, handler, call, *, peer_fd):
+        try:
+            check(self.shim is not None and type(call) is CRIInvocation)
+            shim = self.shim
+            assert shim is not None
+            check(type(identity) is tuple and len(identity) == 3)
+            check(all(type(v) is int for v in identity))
+            check(type(peer_fd) is int and peer_fd >= 0)
+            p = self.permissions
+            check(handler.authority is p.authority and handler.target_sha256 == p.target.sha256)
+            check(handler.custody_sha256 == p.ref["custody_sha256"])
+            with handler.authority.lease(handler.native.target, call.operation):
+                parent = shim.inspect()
+                child = ShimIdentity.inspect(identity[0])
+                check((child.uid, child.gid) == identity[1:] == (parent.uid, parent.gid))
+                check(child.parent_pid == parent.pid and child.boot_id == parent.boot_id)
+                check(child.cgroup == parent.cgroup and child.namespaces == parent.namespaces)
+                check(child.executable_sha256 == self.caller_sha256)
+                with ProcessHandle(child, kernel_fd=peer_fd) as handle:
+
+                    def recheck():
+                        check(self.shim is shim)
+                        check(
+                            (self.permissions, self.caller_sha256, self.argv_prefix) == self.policy
+                        )
+                        shim.inspect()
+                        handle.inspect()
+                        raw = bounded_read(f"/proc/{child.pid}/cmdline")
+                        check(raw.endswith(b"\x00") and 0 < len(raw) <= 65536)
+                        argv = tuple(v.decode("utf-8") for v in raw[:-1].split(b"\x00"))
+                        check(argv[: len(self.argv_prefix)] == self.argv_prefix)
+                        observed = CRIInvocation.parse(argv[len(self.argv_prefix) :])
+                        check(observed == call)
+                        observed.binding(handler.native)
+                        check(
+                            p.authorize(
+                                parent.sha256,
+                                handler.target_sha256,
+                                handler.custody_sha256,
+                                call.operation,
+                            )
+                            is None
+                        )
+                        # Slow central I/O cannot carry a stale incarnation forward.
+                        check(self.shim is shim)
+                        check(
+                            (self.permissions, self.caller_sha256, self.argv_prefix) == self.policy
+                        )
+                        shim.inspect()
+                        handle.inspect()
+
+                    recheck()
+                    yield recheck
+        except Exception:
+            raise CRIPeerError() from None
+
+    def close(self):
+        if self.shim is not None:
+            self.shim.close()
+            self.shim = None

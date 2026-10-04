@@ -4,7 +4,18 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.304:** [CRI 소유 서비스](../../design/runtime-cri-owner-v0304.md)와
+**최신 v0.305:** [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)과
+[검증 기록](../../evidence/runtime-cri-peer-v0305-2026-10-05.json)을 우선한다. 원래 shim 신원/accepted socket kernel
+peer PID object를 기존 server/중앙 권한/lease에 연결했다. 숫자 PID 재사용·부모/ELF/argv/namespace/cgroup 변경과 현재
+권한 철회를 거절하고 원래 Known/Unresolved·회계를 보존한다. actual creator/provider·owner/handler·GPU는 미배포/미수용이다.
+신규48·최종 관련1,417통과와 전체7,922 수집만을 구분하며 보강 전 회귀1,410통과는 제외한다.
+완전 offline wheel7/의존성31/module7/console27·추가 wheel-only module4·payload546과 보호 자료를 확인했다.
+다음 P1-O3는 actual sole creator/current provider 구현·scoped 배포와 GPU/전체 반환·같은 LWS 비영 중앙 정산이다.
+원래 OCI/cgroupfs/readonly image/Secret/mount/CNI·immutable launcher/kernel 지원·source/별도 운영자 권한·manager socket을
+공급하며 기존 승인에 exact 영향/자격 목적지/restart/rollback을 직접 대조한다. 같은 승인·완료한 peer/IPC/FD/metadata는
+반복하지 않는다. 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC·첫 팀 배포판 수용은 남아 있다.
+
+**v0.304 이력:** [CRI 소유 서비스](../../design/runtime-cri-owner-v0304.md)와
 [검증 기록](../../evidence/runtime-cri-owner-v0304-2026-10-05.json)을 우선한다. 원래 manager-held listener에 제한된
 accept/dispatch·stop/drain을 연결하고 별도 fixture process에서 같은 bootstrap/journal·keyless 원래 outbox reader로
 복구한다. 현재 권한·Known/Unresolved·원래 회계를 유지한다. 신규29·최종 관련1,369통과와 전체7,874 수집만을 구분한다.
