@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.287 [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md): 원래 production target/plan/
+boot·service/timer InvocationID를 같은 runtime custody에 연결했다. OS 뒤 source age와 현재 provider·clock을 검사하며
+Known/owned 복구/State는 launch timer 손실로 막지 않는다. 신규39와 실제 두 노드 도구/Manager 읽기는 서로 다른 증거다.
+**다음 P1-O3는 전용 target의 system-manager unit 설치/native 실행 transaction과 실제 allocation custody producer/
+node handler 완성**이다. 실제 도구 부재나 같은 읽기 승인을 대기 이유로 삼지 않는다. node host path/owner/mode·
+비밀 목적지·지속성·mount/권한·rollback·타 workload 영향을 기존 pilot 승인에 대조하고 GPU 우회/단절/restart/manager/
+clock/전체 반환·LWS 비영 중앙 정산·지원 GPU 다중 노드·동일 설치 P2/P3·RC로 잇는다. unit/host/GPU/DB/회계 변경0,
+첫 배포판은 미완료다. 아래 다음 작업은 당시 이력이다.
+
 2026-10-04 v0.286 [현재 head 연결](../../design/runtime-allocation-head-v0286.md): 원래 allocation/target/source/session·
 fresh 중앙 head/ACK를 기존 outbox/remote와 같은 native journal custody에 연결했다. 신규 launch의 조회 후 기한 검사와
 native 효과 뒤 철회/Unresolved 보존·Known/owned 복구 분리를 검증했다. 조회 후 provider 현재 권한도 다시 검사한다.

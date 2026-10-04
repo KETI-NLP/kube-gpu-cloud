@@ -16,6 +16,7 @@ from gpu_platform_evidence.node_observation import sha
 from gpu_platform_agent import scoped_runtime_guard as guard
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
 from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadReader
+from gpu_platform_agent.runtime_deadline_gate import RuntimeDeadlineGate
 
 
 class RuntimeDispatchError(ValueError):
@@ -61,9 +62,17 @@ class RuntimeDispatchAuthority:
         *,
         current_reader,
         allocation_head_reader=None,
+        native_deadline_gate=None,
         create=False,
     ):
         check(callable(current_reader))
+        check(
+            native_deadline_gate is None
+            or (
+                type(native_deadline_gate) is RuntimeDeadlineGate
+                and native_deadline_gate.target_sha256 == target.sha256
+            )
+        )
         check(
             allocation_head_reader is None
             or (
@@ -75,6 +84,7 @@ class RuntimeDispatchAuthority:
         self.closed = False
         self.current_reader = current_reader
         self.allocation_head_reader = allocation_head_reader
+        self.native_deadline_gate = native_deadline_gate
         self.journal = SignedDispatchJournal(
             directory,
             binding(target, custody_sha256),
@@ -131,15 +141,19 @@ class _Lease:
 
     def current_launch(self):
         self.check()
+        deadline = self.authority.native_deadline_gate
+        if deadline is not None:
+            deadline.inspect(self.target)
+        # Source age is evaluated AFTER native I/O as well, so its result is
+        # not carried stale across a slow OS readback.
         reader = self.authority.allocation_head_reader
-        if reader is None:
-            return self.current()
-        reader.inspect(self.target)
+        if reader is not None:
+            reader.inspect(self.target)
         # Permission/ownership/allocation/deadline/fence must be read AFTER
-        # potentially slow central I/O, not carried through it as a stale result.
+        # potentially slow native/central I/O, not carried as a stale result.
         current = self.current()
         # Source currentness is not actual allocation, OS deadline or a fence.
-        return replace(current, source_current=True)
+        return replace(current, source_current=True) if reader is not None else current
 
     def lookup(self):
         self.check()

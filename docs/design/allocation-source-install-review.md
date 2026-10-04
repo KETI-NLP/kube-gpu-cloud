@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.287 현재 판단은 [원래 OS 기한 연결](runtime-native-deadline-v0287.md)을 우선한다. 두 pilot node의 도구/DBus/cgroup
+가용성은 실제 읽기로 확인했다. 기존 readOnly helper는 변경하지 않았고 unit/native CPU/GPU를 실행하지 않았다.
+production readback gate도 기존 provider의 독립 deadline 권한을 올리지 않는다. 다음은 고유 target의 unit3/CPU native
+설치 transaction과 실제 allocation producer/node handler다. 새 host journal/root/bundle의 path/owner/mode·비밀·지속성·
+mount/권한·원래 unit invocation 복구/정리와 타 workload 영향을 기존 격리 pilot 승인에 대조한다. 기존 helper를 몰래 writable로
+바꾸거나 전역 RKE2/containerd 정책을 변경하지 않는다. 같은 도구/읽기/ACK 승인은 반복하지 않으며 GPU/LWS·P2/P3·RC는 남는다.
+
 v0.286 현재 판단은 [현재 head 연결](runtime-allocation-head-v0286.md)을 우선한다. 기존 outbox/remote·guard/journal의
 로컬 source currentness를 연결했지만 node host의 실제 allocation producer/handler를 설치하지 않았다. 서명/head/ACK는
 device custody·fence·독립 deadline 권한이 아니다. dev host의 변경 guard CPU2시험은 user unit10개 정리로 끝났고

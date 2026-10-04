@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.286:** [현재 head 연결](../../design/runtime-allocation-head-v0286.md)과
+**최신 v0.287:** [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md)과
+[검증 기록](../../evidence/runtime-native-deadline-v0287-2026-10-04.json)을 우선한다. 기존 runtime custody에 원래
+production unit/plan/boot/invocation readback을 연결했다. OS→source→provider→clock을 신규 실행에서만 검사한다.
+신규39 검증과 실제 두 노드 도구/Manager 읽기를 구분하며 unit 설치·실제 allocation/fence/GPU 수용은 아니다.
+다음 P1-O3는 bounded system-manager 설치/native 실행 transaction과 실제 allocation producer/node handler다.
+이어 GPU/LWS 비영 기존 중앙 정산·다중 노드·동일 설치 P2/P3·고정 RC이며 첫 배포판은 미완료다.
+같은 읽기 승인은 반복하지 않는다. host/cluster/GPU/DB/회계 변경0·package v0.263·image v0.259/schema062다.
+
+**v0.286 이력:** [현재 head 연결](../../design/runtime-allocation-head-v0286.md)과
 [검증 기록](../../evidence/runtime-allocation-head-v0286-2026-10-04.json)을 우선한다. 기존 outbox/remote·guard/journal에
 원래 allocation/target과 fresh source/head/불변 ACK를 연결했다. 신규 launch만 조회하고 지연 뒤 clock/start window와
 효과 뒤 철회를 검사한다. 현재 권한/소유/할당/deadline/fence도 조회 후 다시 읽는다.

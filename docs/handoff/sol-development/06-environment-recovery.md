@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.287 [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md)의 private proof는 /tmp/gp287.JtZVBa다.
+SystemdDeadlineReader의 원래 target/plan/boot/service/timer invocation을 보존해야 한다. restart 때 GetUnit의 새
+invocation으로 재기준화하지 않으며 손실은 launch 거절/Dispatch-only다. owned Kill/Delete/State에는 launch OS
+readback을 요구하지 않지만 현재 permission/ownership·기존 이력은 유지한다. Unknown/Credit/slot은 해제하지 않는다.
+실제 node/helper UID·boot/Ready·readOnly mount·권한을 확인한 도구/Manager/cgroup 읽기의 final projection은
+native-final.json에만 보존했다. 최초2exec는 terminal-only이고 최종2exec와 합산해 총4reads이지 실제 unit 시험4건이 아니다.
+unit·native CPU/GPU 실행·host 설정/mount/권한·Secret·DB·회계 변경0이다. 보존35DB 기동/migrate0, 로컬 DB는 새 /tmp만
+사용하며 SQL/lock63·원본11·동결45·capture/raw/key/outbox/Gap·Unknown을 보존한다. package v0.263·image v0.259/schema062다.
+다음은 exact host path/owner/mode·비밀·지속성·rollback을 기존 pilot 승인에 대조한 scoped unit/native 설치 transaction과
+실제 allocation/node handler·GPU/LWS·다중 노드·P2/P3·RC다. 같은 읽기/ACK/승인 반복은 하지 않는다.
+
 v0.286 [현재 head 연결](../../design/runtime-allocation-head-v0286.md)의 private proof는 /tmp/gp286.niNzdB다.
 원래 allocation row/target/registration/session·fresh 중앙 head/불변 ACK를 재검사하고 reader는 raw/ACK나 quarantine을
 쓰지 않는다. 원래 source가 사라져도 Known/Unresolved·owned Kill/Delete·fresh State는 현재 permission/ownership·

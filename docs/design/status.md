@@ -1,4 +1,27 @@
-# v0.286 현재 상태 — runtime과 중앙 allocation head 연결
+# v0.287 현재 상태 — runtime과 원래 OS 기한 연결
+
+2026-10-04 KST, 기준 `64fa764`. [원래 OS 기한 연결](runtime-native-deadline-v0287.md)과
+[검증 기록](../evidence/runtime-native-deadline-v0287-2026-10-04.json)을 우선한다. 기존 typed systemd readback을
+같은 runtime custody의 신규 실행 네 단계에 연결했다. 원래 target/plan/boot·service/timer invocation·절대 기한을
+보존하고 diagnostic을 거절한다. OS→source/head→현재 provider→clock 순서로 검사하며 권한 flag를 새로 부여하지 않는다.
+native 효과 뒤 timer 손실은 Dispatch-only로 보존하고 Known/owned 복구/State에 launch OS 조회를 요구하지 않는다.
+
+기존 helper에서 실제 두 노드의 systemd5도구 hash·Manager·cgroup을 읽었다. workstation1은 systemd255.4/running,
+spark-6bd6은255.4/starting이고 모두 같은 UID/boot·Node Ready다. starting을 꺼짐/NotReady로 해석하지 않는다.
+같은 읽기 승인을 반복하지 않았으며 host/cluster 설정·unit·CPU/GPU 실행·Secret·DB·회계 변경0이다.
+가용성은 확인했지만 새 gate 미배포·production unit/독립 allocation/fence/deadline 집행/GPU 반환·LWS 정산은 미수용이다.
+
+신규39의 typed readback·원래 신원/기한·재시작·네 단계 timer 손실·provider 철회·OS 지연 후 source age를 검증했다.
+최종 관련25파일은 수집/실행/통과1,024/1,024/1,024·286.88초·실패/오류/건너뜀0·경고2다.
+전체6,804는1.66초 수집만이다. Ruff/format3·mypy2, SQL/lock63·원본11·동결45·capture를 보존한다.
+다음 P1-O3는 전용 target의 system-manager unit 설치/native 실행 transaction을 기존 journal/custody에 연결하고
+실제 할당 producer/node handler를 완성하는 것이다. 정확한 host path/owner/mode·비밀·지속성·mount/권한·rollback/
+타 workload 영향을 기존 격리 pilot 승인에 대조한다. 도구 부재나 같은 읽기/ACK를 다음 대기 이유로 삼지 않는다.
+이어 GPU 우회/단절/manager/restart/clock/전체 generation/thread 반환·같은 LWS 기존 중앙 비영 정산·지원 GPU 다중
+노드·동일 설치 P2/P3·고정 전체 RC다. package v0.263·actual image v0.259/schema062·첫 배포판 미완료다.
+아래는 당시 이력이다.
+
+## v0.286 runtime과 중앙 allocation head 연결
 
 2026-10-04 KST, 기준 `c09d602`. [현재 head 연결](runtime-allocation-head-v0286.md)과
 [검증 기록](../evidence/runtime-allocation-head-v0286-2026-10-04.json)을 우선한다. 기존 allocation outbox/remote·guard·

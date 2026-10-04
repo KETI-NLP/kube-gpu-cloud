@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.287 [원래 OS 기한 연결](runtime-native-deadline-v0287.md)은 기존 typed readback과 runtime custody에
+명시적 gate만 연결한다. 새로운 store/authority/회계를 만들지 않고 원래 unit 신원과 기한을 검증한다. OS 뒤 source age·
+현재 provider·clock을 재검사하며 Known/owned 복구/State를 launch timer 단절로 막지 않는다. 실제 두 노드 도구/Manager
+읽기는 완료했으므로 같은 읽기나 도구 부재를 다음 대기 이유로 쓰지 않는다. unit 설치·실제 allocation/fence/GPU 수용과는
+구분한다. 다음은 scoped unit/native 설치 transaction·actual allocation/node handler·GPU/LWS·동일 설치 P2/P3·고정 RC다.
+host 영향/비밀/지속성/rollback은 기존 pilot 승인에 구체 대조하며 선택 기능으로 종료를 미루지 않는다.
+
 2026-10-04 v0.286 [현재 head 연결](runtime-allocation-head-v0286.md)은 기존 allocation outbox/remote·runtime guard/
 signed journal을 재사용한다. 새 회계/store/authority를 만들지 않고 신규 launch에만 current source I/O를 요구한다.
 Known/owned 복구/State는 단절된 launch source 때문에 막지 않으며, 느린 조회의 시작 기한 연장과 native 효과 뒤

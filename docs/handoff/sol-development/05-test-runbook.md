@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.287 [원래 OS 기한 연결](../../design/runtime-native-deadline-v0287.md): 신규39개는 typed OS readback과 현재
+runtime custody·원래 기한·unit 손실·재시작·provider 철회·OS 지연 후 source age를 검증한다. v0.286의24파일에
+`tests/test_runtime_deadline_gate.py`를 추가한 것이 최종25파일 범위다. 최종 수집/실행/통과1,024/1,024/1,024·286.88초·
+실패/오류/건너뜀0·경고2다. 증거 JSON과 관련 JUnit의 hash를 함께 확인한다.
+중간37/39 통과는 합산하지 않는다. OS/authority fixture는 시험용이고 실제 pilot에서 unit/CPU/GPU를 만든 시험이 아니다.
+실제 두 node의 tools5/Manager/cgroup 읽기 총4exec 중 최종2exec의 전후 UID/boot/권한과 안전한 projection을 보존했다.
+전체6,804는1.66초 수집만이다. Ruff/format3·mypy2·새 /tmp DB만 사용·SQL/lock63·원본11·동결45 보존이다.
+다음은 existing journal에 연결한 실제 scoped unit/native 설치·원래 기한/단절/manager 복구/정리와 allocation/node handler,
+이어 GPU 전체 반환·LWS 기존 비영 정산·다중 노드·동일 설치 P2/P3·source 고정 전체 RC다.
+
 v0.286 [현재 head 연결](../../design/runtime-allocation-head-v0286.md): 신규91·최종24파일985/985/985·280.59초·
 실패/오류/건너뜀0·경고2다. 전체6,765는1.70초 수집만이다. v0.285의18파일에 아래6파일을 추가한 것이 최종 범위다.
 
