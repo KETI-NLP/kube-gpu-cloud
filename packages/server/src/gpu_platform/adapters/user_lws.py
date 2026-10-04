@@ -151,7 +151,7 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
     storage = {(r.rank, r.storage_id): r for r in b.storage}
     name, labels = group_name(group["id"]), {OWNER: str(group["id"])}
     guard = files("gpu_platform.domain").joinpath("serving_guard.py").read_text()
-    templates = []
+    templates: list[dict] = []
     for node in b.nodes:
         mounts: list[dict[str, str | bool]] = [{"name": "scratch", "mountPath": "/tmp"}]
         volumes = [
@@ -302,6 +302,9 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
             }
         )
     assert b.queue is not None
+    if b.runtime_class is not None:
+        for template in templates:
+            template["spec"]["runtimeClassName"] = b.runtime_class.object.name
     body: dict = {
         "apiVersion": "leaderworkerset.x-k8s.io/v1",
         "kind": "LeaderWorkerSet",

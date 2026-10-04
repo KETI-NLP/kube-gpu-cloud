@@ -1,5 +1,15 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.299 [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)은 원래 placement/runtime
+binding에 class name/UID/handler를 보존하고 양 rank template·현재 의존 검사·POST 직전 재검사에 연결했다.
+class 삭제/교체·handler 변경 때 기본 실행기로 fallback하지 않으며 원래 registry/Unknown/owned cleanup을 유지한다.
+NRI 0.11의 실제 upstream adaptation 회귀는 callback timeout/단절의 fail-open 경로를 재현했으므로 NRI-only pre-Start를
+독립 fence로 채택하지 않는다. 실제 native 집행/GPU/정산 수용은 미완료다. **다음 P1-O3는 동일 CRI의 scoped native
+Create/Start 집행기와 cooperating provider 연결·배포**다. class 선택을 다시 구현하거나 sidecar runc를 추가하지 않는다.
+native bundle/root/pid/stdio·원래 program/image/mount/CNI·OS/device·source 연결과 exact 설치/rollback 영향을 기존 승인에
+대조하고 실제 GPU/장애/전체 반환·같은 LWS 비영 정산으로 잇는다. 지원 다중 노드·동일 설치 P2/P3·고정 전체 RC는 유지한다.
+수치와 증거 수준은 [최신 검증 기록](../../evidence/user-lws-cri-routing-v0299-2026-10-05.json)을 우선한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.298 [최초 OCI와 원래 custody 생성](../../design/runtime-initial-provision-v0298.md)은 mandatory program/image·
 원래 Secret resolver·PVC/PV/mount/netns 초기 검사·현재 provider/head/clock·원래 creation lease를 연결한 로컬 구현이다.
 기존 first journal/bootstrap을 구성하고 partial/Known/Unresolved와 새 journal 우회 금지를 보존한다. 이 초기 factory의

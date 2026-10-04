@@ -1,0 +1,394 @@
+{
+  "contract": "gpu-platform-user-LWS-CRI-selector-evidence/v1",
+  "increment": "v0.299",
+  "date_kst": "2026-10-05",
+  "baseline_commit": "1e7438f",
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/user_workloads.py": "b78179a8c43d9894ba05792795de7dbcc0de2eb1cbf73a675909dfd9498e2ad2",
+    "packages/contracts/src/gpu_platform_contracts/workload_bindings.py": "01e10bd2652d1d07fdf81a8451a1611d9eba83877fd22301d7805d29ffc52053",
+    "packages/contracts/src/gpu_platform_contracts/dependencies.py": "42055be4e14d69a629332a135fbfb338e742abc3d6d80b1f4c9c452637b72213",
+    "packages/server/src/gpu_platform/adapters/user_lws.py": "980aed70d23a7ed82af7d0b161ed70825e745f49bbe70e13132b0fba907cfc68",
+    "packages/server/src/gpu_platform/adapters/user_lws_runtime.py": "f7fc72c7bb644692c267b59ee07635024fc32f021f4459ea9fc74ac79aa1c26b",
+    "packages/server/src/gpu_platform/adapters/user_serving_placement.py": "303b3f00c8086ad8074ee89439d3de9c0fc4ea6a310100a9fbf75a148b28ebf6",
+    "tests/test_user_lws_runtime_class.py": "9e8558a6a83ecdad6bb3c2183480dda1b011f6eea60d98e5d3388bc4bb62c4e3",
+    "scripts/nri_oracle/control_test.go": "3da783d27fd0f002d54f4b7a62141c0481926bee930b488c06676e5d79d767aa"
+  },
+  "final_related": {
+    "files": 28,
+    "collected": 708,
+    "executed": 708,
+    "passed": 708,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "parallel_disjoint_cohorts": [
+      {
+        "files": 10,
+        "test_files": [
+          "tests/test_runtime_permission_api.py",
+          "tests/test_user_serving.py",
+          "tests/test_user_lws_runtime.py",
+          "tests/test_serving_placement_registry.py",
+          "tests/test_runtime_bootstrap.py",
+          "tests/test_user_serving_observations.py",
+          "tests/test_user_lws_scope_baseline.py",
+          "tests/test_runtime_program.py",
+          "tests/test_serving_placement_registry_cli.py",
+          "tests/test_user_lws_compiler.py"
+        ],
+        "collected": 279,
+        "executed": 279,
+        "passed": 279,
+        "junit_seconds": 531.105,
+        "exit_code": 0,
+        "junit_sha256": "c5004f6b10bbddf943166395c1daeabee1a33248bc3f5f2ba8a10beba6cb9d7d"
+      },
+      {
+        "files": 9,
+        "test_files": [
+          "tests/test_runtime_permission_reader.py",
+          "tests/test_runtime_provision.py",
+          "tests/test_workload_compiler.py",
+          "tests/test_runtime_program_api.py",
+          "tests/test_user_serving_drain.py",
+          "tests/test_runtime_program_transport.py",
+          "tests/test_user_serving_routes.py",
+          "tests/test_user_serving_worker_config.py",
+          "tests/test_user_serving_unknown_admission.py"
+        ],
+        "collected": 199,
+        "executed": 199,
+        "passed": 199,
+        "junit_seconds": 459.063,
+        "exit_code": 0,
+        "junit_sha256": "4e1a64eb451bf6e300643e18fe27b1731ed0dc025ccda61cad312d5fe945d854"
+      },
+      {
+        "files": 9,
+        "test_files": [
+          "tests/test_serving_groups.py",
+          "tests/test_user_serving_metering.py",
+          "tests/test_gpu_device_spec.py",
+          "tests/test_user_lws_runtime_class.py",
+          "tests/test_user_serving_prepare.py",
+          "tests/test_serving_gateway_network.py",
+          "tests/test_user_serving_placement_resolver.py",
+          "tests/test_user_serving_upgrade.py",
+          "tests/test_user_serving_prepare_cli.py"
+        ],
+        "collected": 230,
+        "executed": 230,
+        "passed": 230,
+        "junit_seconds": 471.438,
+        "exit_code": 0,
+        "junit_sha256": "571d41c300ef3d9f10ee0255f24c305d978f1a339b13ef88940c525e73db0f2f"
+      }
+    ],
+    "summed_junit_seconds_not_wall_time": 1461.606
+  },
+  "full_collection": {
+    "files": 325,
+    "collected": 7635,
+    "executed": 0,
+    "passed": 0,
+    "collection_only": true
+  },
+  "new_pytest_cases": 39,
+  "focused_not_added_to_final": {
+    "passed": 39,
+    "seconds": 17.898,
+    "exit_code": 0,
+    "junit_sha256": "7d9a9eccb23836851f5c84908a29b64ceaa28a5c28e51bd173b7e8d6528dc7d6"
+  },
+  "intermediate_not_added_to_final": [
+    {
+      "case": "new test harness retained stale parsed route; wrong simulated-response-loss property",
+      "passed": 33,
+      "failed": 3,
+      "seconds": 8.86,
+      "exit_code": 1
+    },
+    {
+      "case": "first corrected focused, before two final failure tests",
+      "passed": 37,
+      "seconds": 11.72,
+      "exit_code": 0
+    },
+    {
+      "case": "typing inferred heterogeneous template body; explicit list[dict] added",
+      "mypy_errors": 1
+    },
+    {
+      "case": "upstream adaptation needs additional Go module edges; original readonly modfile rejected",
+      "exit_code": 1,
+      "original_go_locks_mutated": false
+    },
+    {
+      "case": "build default cache was read-only; rerun with original explicit local uv cache",
+      "exit_code": 2
+    }
+  ],
+  "upstream_control_oracle": {
+    "exit_code": 0,
+    "upstream_library": "NRI v0.11.0; unmodified cache",
+    "go_mod_verify": "all modules verified",
+    "race_detector": true,
+    "transport": "builtin callback; no cluster/socket/CRI native execution",
+    "test_functions": 1,
+    "subcases": 8,
+    "passed_subcases": 8,
+    "package_seconds": 1.103,
+    "jsonl_sha256": "105463c53bae2a68446bd2fe072ceccbd022e212fcca762a41c27efa13906b1c",
+    "readonly_private_modfile": true,
+    "original_go_mod_sum_unchanged": true,
+    "pre_start_callback_fail_closed": false,
+    "required_plugin_create_timeout_fail_closed": false
+  },
+  "original_NRI_wire_compatibility": {
+    "go_peer": {
+      "callbacks": 10,
+      "mutation_responses": 0,
+      "nri": "v0.11.0",
+      "status": "passed",
+      "ttrpc": "v1.2.7"
+    },
+    "projection_records": 9,
+    "chain": "verified",
+    "sensitive_fields": "excluded",
+    "live_connections": 0,
+    "exit_code": 0,
+    "original_readonly_go_build": true,
+    "oracle_sha256": "b90c960b3c8e5fdb5e37087da93960ada12dde309d28eb4b4844c53e1fbd705c",
+    "go_toolchain_sha256": "b93cdfdbc72f1afc3f21498c80bf3d155a44a9b95e2d690c940511051574bc25"
+  },
+  "offline_install": {
+    "architecture": "x86_64",
+    "console_entry_points_executed": 26,
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "offline_product_install": true,
+    "pilot_host_accepted": false,
+    "product_modules_imported_from_fresh_environment": 7,
+    "product_wheels_installed": 7,
+    "python_version": "3.12.10",
+    "release_candidate_accepted": false,
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheel_manifest_sha256": "b1532d379d3ea745173d6c993fa69404a4a151d91223ef213f204c44d729266e"
+  },
+  "source_and_wheel_payload_files": 538,
+  "protected": {
+    "SQL_and_lock_files": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "capture_and_raw_preserved": true,
+    "other_baseline_tracked_packages_preserved": true,
+    "retained35DB_started": 0,
+    "retained35DB_migrated": 0
+  },
+  "static_checks": {
+    "ruff_checked_files": 7,
+    "format_checked_files": 7,
+    "mypy_checked_files": 6,
+    "Go_gofmt_clean": true,
+    "documentation": {
+      "docs/design": {
+        "files": 348,
+        "local_links": 3228,
+        "errors": []
+      },
+      "docs/handoff/sol-development": {
+        "files": 9,
+        "local_links": 783,
+        "errors": []
+      }
+    },
+    "document_rendering_verified": false
+  },
+  "actual_read_scope": {
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "nodes": [
+      {
+        "node": "workstation1",
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "config_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+        "config_version": 3,
+        "nri": {},
+        "default_validator": {},
+        "default_runtime": null,
+        "runtimes": {
+          "runc": {
+            "runtime_type": "io.containerd.runc.v2",
+            "options": {
+              "SystemdCgroup": true
+            }
+          },
+          "runhcs-wcow-process": {
+            "runtime_type": "io.containerd.runhcs.v1",
+            "options": {}
+          },
+          "nvidia": {
+            "runtime_type": "io.containerd.runc.v2",
+            "options": {
+              "BinaryName": "/usr/local/nvidia/toolkit/nvidia-container-runtime",
+              "SystemdCgroup": true
+            }
+          },
+          "nvidia-cdi": {
+            "runtime_type": "io.containerd.runc.v2",
+            "options": {
+              "BinaryName": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi",
+              "SystemdCgroup": true
+            }
+          }
+        },
+        "host_writes": 0,
+        "runtime_commands": 0
+      },
+      {
+        "node": "spark-6bd6",
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "config_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+        "config_version": 3,
+        "nri": {},
+        "default_validator": {},
+        "default_runtime": null,
+        "runtimes": {
+          "runc": {
+            "runtime_type": "io.containerd.runc.v2",
+            "options": {
+              "SystemdCgroup": true
+            }
+          },
+          "runhcs-wcow-process": {
+            "runtime_type": "io.containerd.runhcs.v1",
+            "options": {}
+          },
+          "nvidia": {
+            "runtime_type": "io.containerd.runc.v2",
+            "options": {
+              "BinaryName": "/usr/local/nvidia/toolkit/nvidia-container-runtime",
+              "SystemdCgroup": true
+            }
+          },
+          "nvidia-cdi": {
+            "runtime_type": "io.containerd.runc.v2",
+            "options": {
+              "BinaryName": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi",
+              "SystemdCgroup": true
+            }
+          }
+        },
+        "host_writes": 0,
+        "runtime_commands": 0
+      }
+    ],
+    "before_UTC": "2026-10-04T20:11:43.233649+00:00",
+    "after_UTC": "2026-10-04T20:11:44.421261+00:00",
+    "node_exec_read_only": 2,
+    "runtime_classes": [
+      {
+        "name": "crun",
+        "uid": "318ad43c-7c40-4a47-a310-2b02f0e16e9d",
+        "handler": "crun"
+      },
+      {
+        "name": "nvidia",
+        "uid": "6b4538f2-f8ec-451c-b4ae-a37efb20f3f4",
+        "handler": "nvidia"
+      },
+      {
+        "name": "nvidia-cdi",
+        "uid": "653ab3f3-6d47-451a-973c-58a8d43a7f81",
+        "handler": "nvidia-cdi"
+      },
+      {
+        "name": "nvidia-experimental",
+        "uid": "ce27f0f4-e550-417a-a912-6e176c8143f3",
+        "handler": "nvidia-experimental"
+      },
+      {
+        "name": "nvidia-legacy",
+        "uid": "1e7c1f40-6070-4436-86a6-038903b10c17",
+        "handler": "nvidia-legacy"
+      }
+    ],
+    "product_deployments": [
+      {
+        "name": "gpu-platform-api",
+        "uid": "29730f46-a282-4b4b-8768-54eceefce490",
+        "generation": 15,
+        "replicas": 1,
+        "ready_replicas": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0259",
+          "gpu-platform-pilot-runtime:local-v0259"
+        ]
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker",
+        "uid": "10c2f12f-7a96-456d-959e-3f78257bbfa7",
+        "generation": 30,
+        "replicas": 1,
+        "ready_replicas": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0259",
+          "gpu-platform-pilot-runtime:local-v0259"
+        ]
+      },
+      {
+        "name": "gpu-platform-user-serving-worker",
+        "uid": "55768247-a7a0-405d-847b-2c11ba30563a",
+        "generation": 14,
+        "replicas": 1,
+        "ready_replicas": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0259",
+          "gpu-platform-pilot-runtime:local-v0259"
+        ]
+      },
+      {
+        "name": "gpu-platform-worker",
+        "uid": "8c0f276a-2003-4324-b846-916a9516f27d",
+        "generation": 13,
+        "replicas": 1,
+        "ready_replicas": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0259"
+        ]
+      },
+      {
+        "name": "pilot-oidc",
+        "uid": "1ae28da7-05b0-4741-a5e6-de5693ecef82",
+        "generation": 1,
+        "replicas": 1,
+        "ready_replicas": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0236"
+        ]
+      }
+    ],
+    "active_configuration_imports_defaults_unresolved": true,
+    "authenticated_product_API_schema_source_head_requeried": false
+  },
+  "evidence_scope": {
+    "LWS_RBAC_Secret_PVC_RuntimeClass_and_runtime_handler": "synthetic Kubernetes fixtures; selector matching is not native authority",
+    "related_API_new_tmp_PostgreSQL": "actual local database/transports, fixture runtime",
+    "Go_NRI": "real pinned upstream adaptation with injected builtin callbacks; not actual pilot timeout",
+    "pilot": "fresh exact metadata plus whitelist RO config read only"
+  },
+  "actual_cluster_host_global_runtime_helper_GPU_Secret_managed_DB_original_source_key_outbox_Gap_Unknown_accounting_writes": 0,
+  "remaining_increment_test_processes": 0,
+  "pilot_wheels_deployed": false,
+  "native_CRI_enforcer_installed": false,
+  "actual_GPU_allocation_fence_full_return_same_LWS_nonzero_settlement_accepted": false,
+  "first_release_accepted": false,
+  "next_ticket": "P1-O3 actual scoped CRI native Create/Start enforcer and cooperating provider, not NRI-only pre-Start; actual pilot bypass/fault/full-return/same LWS central nonzero settlement, then supported multi-node P2/P3 and fixed whole RC"
+}

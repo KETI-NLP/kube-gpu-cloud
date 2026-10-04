@@ -1,4 +1,36 @@
-# v0.298 현재 상태 — 사용자 LWS 최초 OCI와 원래 custody 공급
+# v0.299 현재 상태 — 사용자 LWS 지정 CRI 실행기 선택
+
+2026-10-05 KST, 기준 `1e7438f`, DB schema062. [설계](user-lws-cri-routing-v0299.md)와
+[검증 기록](../evidence/user-lws-cri-routing-v0299-2026-10-05.json)을 우선한다. 원래 placement/runtime binding에
+RuntimeClass name/UID/handler를 고정하고 양 rank template·resolver/worker 현재 의존 검사·POST 직전 재검사에 연결했다.
+삭제/교체/handler 변경 때 기본 runtime으로 fallback하지 않는다. 기존 binding의 pin 없는 bytes·registry CAS/불변 이력·
+현재 권한·원래 Unknown/owned cleanup과 중앙 usage/release·원장·Credit을 유지한다. runtime 자동 설치나 중복 runc는 없다.
+
+NRI0.11 upstream adaptation/validator의 새 로컬 회귀1함수/8경우는 callback timeout/closed가 생성·시작을 허용하는
+경로를 재현했다. `-race`·module checksum 검증도 통과했지만 builtin callback fixture이며 실제 pilot 장애 시험이 아니다.
+NRI-only pre-Start를 독립 fence로 채택하지 않는다. 기존 Go wire oracle10callback/9projection·변경 응답0도 재검증했다.
+원래 Go locks·NRI source/key/capability/Gap은 보존했고 global required_plugins는 변경하지 않았다.
+
+최종 고정 소스 관련28파일 수집/실행/통과708/708/708·실패/오류/건너뜀0이다. 비중복10/9/9파일 세 묶음은279/199/230
+통과·모두 terminal exit0·경고각2다. JUnit 시간531.105/459.063/471.438초 합계1,461.606초는 wall time이 아니다.
+신규39개를 포함하고 focused39/39·17.93초와 초기 fixture 실패33통과/3실패·중간37통과는 최종에 더하지 않는다.
+전체325파일7,635는 수집만이며 전체 회귀 통과가 아니다. fresh 완전 offline 제품7/의존성31/module7/console26·source/
+wheel payload538·Ruff/format7·mypy6, SQL/lock63·원본11·동결45·capture/raw·국소 수정 외 package 보존을 확인했다.
+최종 증분 시험/새 /tmp PostgreSQL 잔여 process0이며 보존35DB 기동/migrate0이다.
+
+실제 승인된 pilot의 exact cluster/node/boot/Ready·helper UID/이미지/RO mount를 전후 대조하고 두 node의 containerd
+원문 설정을 제한적으로 읽었다. 현재 containerd2.2.3-k3s1·product deployment v0.259 readiness는 재조회했지만 제품 API
+인증/schema/source head 재검증은 아니다. 설정의 NRI table 생략을 disabled로 해석하지 않으며 import/default/active
+daemon은 미확정이다. 실제 cluster/host/global runtime/helper mount·privilege/GPU/Secret/managed DB·중앙 회계·원래
+source/key/outbox/Gap/Unknown 변경0이고 새 wheel은 pilot 미배포다.
+
+다음 P1-O3는 **같은 CRI의 scoped native Create/Start 집행기와 실제 cooperating provider 연결·배포**다. class 선택이나
+동일 metadata/CPU diagnostic을 반복하지 않는다. native bundle/root/pid/stdio·원래 program/image/mount/CNI·독립 OS/device·
+source와 exact 설치/권한/재시작/타 workload 영향/rollback을 기존 승인에 직접 대조한다. 실제 GPU/우회/장애/전체
+generation/thread/FD/context/DMA 반환·같은 LWS 기존 비영 중앙 정산, 지원 다중 노드 학습·추론, 동일 offline 설치 P2/P3·
+고정 소스 전체 RC로 잇는다. 실제 native 집행·GPU 반환·LWS 정산·첫 배포판 수용은 미완료다. 아래는 당시 이력이다.
+
+## v0.298 사용자 LWS 최초 OCI와 원래 custody 공급
 
 2026-10-05 KST, 기준 `062d0c1`, DB schema062. [최초 공급 설계](runtime-initial-provision-v0298.md)와
 [검증 기록](../evidence/runtime-initial-provision-v0298-2026-10-05.json)을 우선한다. mandatory program/image·원래 Secret

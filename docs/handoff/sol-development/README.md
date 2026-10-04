@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.298:** [사용자 LWS 최초 OCI와 원래 custody 생성](../../design/runtime-initial-provision-v0298.md)을 우선한다.
+**최신 v0.299:** [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)을 우선한다.
+원래 placement/runtime binding의 class name/UID/handler를 양 rank·현재 의존 검사·POST 직전 검사에 연결한다.
+class 교체나 삭제 때 default runtime으로 우회하지 않고 registry/Unknown/owned cleanup을 보존한다. NRI 0.11 upstream
+회귀는 timeout/단절의 fail-open 경로를 재현했으며 안전한 fence 수용이 아니다. 다음 P1-O3는 같은 CRI의 scoped native
+Create/Start와 실제 cooperating provider 연결·배포·GPU/전체 반환·같은 LWS 비영 정산이다. class 선택이나 metadata
+확인을 반복하지 않으며 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC까지 유지한다.
+[최신 status](../../design/status.md)와 [검증 기록](../../evidence/user-lws-cri-routing-v0299-2026-10-05.json)을 대조한다.
+
+**v0.298 이력:** [사용자 LWS 최초 OCI와 원래 custody 생성](../../design/runtime-initial-provision-v0298.md)을 우선한다.
 원래 program/image를 필수로 받아 Secret UID/RV/key·PVC/PV와 실제 mount/netns pin을 초기 검사하고, 비공개 OCI에서
 같은 target의 최초 journal/bootstrap을 구성한다. 현재 head/provider·clock과 원래 creation lease는 필수다.
 새 key/권위/회계기는 만들지 않으며 부분 준비와 Unknown을 새 journal로 우회하지 않는다. 기존 CRI container 옆의

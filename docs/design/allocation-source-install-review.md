@@ -1,5 +1,15 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.299는 [사용자 LWS 지정 CRI 선택](user-lws-cri-routing-v0299.md)을 우선한다. 이미 승인된 pilot의 exact
+cluster/node/boot와 helper UID/RO mount를 전후 대조하고 제한된 설정 읽기만 실행했다. 현재 metadata와 원문 설정은
+active handler custody나 allocation/fence 권위가 아니다. 실제 runtime/helper/GPU/Secret/DB·중앙 회계 변경0이다.
+NRI-only pre-Start는 upstream timeout/단절의 fail-open 회귀 때문에 독립 집행으로 채택하지 않는다. global
+required_plugins를 추가하거나 원래 observer의 키/capability를 변경하지 않는다. 다음 동일 CRI의 scoped native
+binary/root/bundle/pid/stdio·기한/device/provider와 전용 class 배포는 타 workload 영향·필요 mount/권한·config 적용/
+재시작·원래 artifact/pin 기반 rollback을 기존 승인에 직접 대조한다. 동일 승인을 다시 묻거나 class 선택/metadata
+읽기를 반복하지 않는다. native/GPU/전체 반환·같은 LWS 비영 정산 및 동일 설치 P2/P3·고정 RC는 미수용이다.
+아래는 당시 이력이다.
+
 v0.298은 [최초 OCI와 custody 공급](runtime-initial-provision-v0298.md)을 우선한다. 로컬 최초 공급 port만 추가했으며
 실제 host/global runtime/helper mount·권한·Secret/managed DB/GPU/원래 source·중앙 회계 변경0이다. 실제 배포는 명시적인
 managed mount/driver/default filesystem·netns/CNI, original source/allocation/creation lease와 단일 CRI 실행 주체를

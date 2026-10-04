@@ -7,7 +7,7 @@ from ipaddress import ip_address
 from types import SimpleNamespace
 from uuid import UUID
 
-from gpu_platform_contracts.dependencies import check_binding_dependencies
+from gpu_platform_contracts.dependencies import check_binding_dependencies, check_runtime_class
 from gpu_platform_contracts.planning import DraftError, canonical
 from gpu_platform_contracts.serving_gateway import serving_route
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
@@ -74,6 +74,8 @@ def dependency_paths(b):
     ]
     if b.queue:
         paths.append("/apis/scheduling.volcano.sh/v1beta1/queues/" + b.queue.name)
+    if b.runtime_class is not None:
+        paths.append("/apis/node.k8s.io/v1/runtimeclasses/" + b.runtime_class.object.name)
     for ref in b.storage:
         paths.extend(
             [
@@ -153,6 +155,10 @@ class UserLwsRuntime(LwsRuntime):
         body = copy.deepcopy(group["compiled_manifest"])
         sha = body["metadata"]["annotations"].pop(DIGEST)
         require(digest(body) == sha == r.manifest_sha256, "UserServingManifestChanged")
+        for role in ("leaderTemplate", "workerTemplate"):
+            pod = body["spec"]["leaderWorkerTemplate"][role]["spec"]
+            expected = b.runtime_class.object.name if b.runtime_class is not None else None
+            require(pod.get("runtimeClassName") == expected, "UserServingRuntimeClassChanged")
         scope = group["binding"]
         require(
             str(b.attempt_id) == str(group["attempt_id"])
@@ -386,7 +392,20 @@ class UserLwsRuntime(LwsRuntime):
         target = self.path(group) + "/" + group_name(group["id"])
         status, _ = self.api.request("GET", target)
         require(status == 404, "ServingNameOccupied")
-        self.bound(group, launch=True)
+        b = self.bound(group, launch=True)
+        if b.runtime_class is not None:
+            # This last read detects replacement during the preceding I/O.
+            # It is NOT a cluster-wide atomic fence or proof of the handler.
+            try:
+                check_runtime_class(
+                    b.runtime_class,
+                    self.get("/apis/node.k8s.io/v1/runtimeclasses/" + b.runtime_class.object.name),
+                )
+            except DraftError:
+                raise Problem(
+                    "UserServingRuntimeClassChanged", 409, "실행기 신원을 확인하지 못했습니다."
+                ) from None
+            self.bound(group, launch=True)
         body = copy.deepcopy(group["compiled_manifest"])
         status, obj = self.api.request("POST", self.path(group), body)
         require(status == 201, "ServingCreateUnverified")

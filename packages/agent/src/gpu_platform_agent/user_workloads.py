@@ -70,6 +70,7 @@ def compile_workload(spec, policy, binding, *, now=None):
     )
     plan = plan_workload(s, p, now=now)
     require(s.adapter in {"container-v1", "torchrun-v1"}, "CompilerCapabilityUnavailable")
+    require(b.runtime_class is None, "ServingRuntimeClassBindingUnavailable")
     if s.adapter == "torchrun-v1":
         names = {e.name for e in s.environment} | {r.environment_name for r in s.secret_refs}
         require(

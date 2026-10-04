@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.299 [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)의 private proof와 새 wheel7은
+`/tmp/gp299.A9z8Ie`다. 현재 exact cluster/node/boot/helper를 대조하고 원래 RO helper에서 비밀을 제외한 containerd
+설정만 읽었다. product deployment v0.259 readiness는 재조회했지만 제품 API 인증/schema/head는 재조회하지 않았다.
+NRI 원문 table 생략은 disabled의 증거가 아니며 import/default/active daemon은 미확정이다. global runtime/기존 helper
+mount·privilege·listener/Secret/DB/GPU/회계·원래 source/key/outbox/Gap/Unknown 변경0이다. 새 wheel은 pilot 미배포다.
+
+class pin이 없는 기존 binding bytes는 유지한다. 새 pin이 있는 binding을 구형 reader로 downgrade하거나 실제 class
+부재를 이유로 default runc를 사용하지 않는다. registry/route 원래 digest와 UID를 보존하며 응답 유실/발행 후 실패는
+기존 Unknown으로 남긴다. class가 삭제돼도 owned LWS 정리는 원래 namespace/UID 조건으로 가능하지만 ApiAbsent를
+GPU 반환·Credit 해제로 취급하지 않는다. Go upstream 회귀의 callback timeout/단절 허용은 실제 fence가 아니므로
+기존 NRI source의 capability나 키를 승격하지 않는다. 다음은 동일 CRI의 실제 scoped native 집행과 cooperating
+provider·GPU/전체 반환/LWS 정산, 지원 다중 노드·동일 설치 P2/P3·고정 RC다. 같은 승인/metadata를 반복하지 않는다.
+보존35DB를 시작/migrate하지 않고 DB 시험은 새 /tmp fixture만 사용한다. 아래는 당시 이력이다.
+
 v0.298 [최초 OCI와 custody 공급](../../design/runtime-initial-provision-v0298.md)의 private proof/fixed wheel7은
 `/tmp/gp298.iCB622`다. Secret을 담는 config와 초기 claim은 원래 0700 bundle에 0600으로 남기며 output/error/record에
 값을 넣지 않는다. 일부 fsync/검증/bootstrap/lease 종료 실패는 owned handle만 닫고 원래 bytes를 보존한다. bootstrap이

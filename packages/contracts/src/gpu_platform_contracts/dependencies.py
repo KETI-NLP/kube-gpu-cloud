@@ -3,7 +3,11 @@
 from uuid import UUID
 
 from gpu_platform_contracts.planning import DraftError
-from gpu_platform_contracts.workload_bindings import ObjectRef, WorkloadBinding
+from gpu_platform_contracts.workload_bindings import (
+    ObjectRef,
+    ServingRuntimeClassBinding,
+    WorkloadBinding,
+)
 from gpu_platform_contracts.workloads import WorkloadSpec
 
 SCOPE = "gpu-platform.dev/workload-scope"
@@ -12,6 +16,31 @@ SCOPE = "gpu-platform.dev/workload-scope"
 def require(condition, code):
     if not condition:
         raise DraftError(code, ("binding",))
+
+
+def check_runtime_class(binding, obj):
+    """Check a supplied snapshot, not the actual node handler implementation.
+
+    The initial scoped LWS class adds no overhead or scheduling overrides.
+    Supporting those needs an explicit resource/placement contract.
+    """
+    pin = ServingRuntimeClassBinding.model_validate(binding)
+    require(type(obj) is dict and type(obj.get("metadata")) is dict, "RuntimeClassInvalid")
+    meta = obj["metadata"]
+    require(
+        obj.get("apiVersion") == "node.k8s.io/v1"
+        and obj.get("kind") == "RuntimeClass"
+        and meta.get("name") == pin.object.name
+        and meta.get("uid") == str(pin.object.uid)
+        and not meta.get("namespace")
+        and not meta.get("deletionTimestamp")
+        and obj.get("handler") == pin.handler,
+        "RuntimeClassBindingChanged",
+    )
+    require(
+        obj.get("overhead", {}) == {} and obj.get("scheduling", {}) == {},
+        "RuntimeClassProfileUnsupported",
+    )
 
 
 def check_dependencies(spec, binding, objects, *, scope_annotation=SCOPE):
@@ -98,6 +127,11 @@ def check_binding_dependencies(binding, objects, keys, *, scope_annotation=SCOPE
     if b.queue:
         queue = get("Queue", b.queue, api="scheduling.volcano.sh/v1beta1")
         require(queue.get("status", {}).get("state") == "Open", "QueueNotOpen")
+    if b.runtime_class is not None:
+        check_runtime_class(
+            b.runtime_class,
+            get("RuntimeClass", b.runtime_class.object, api="node.k8s.io/v1"),
+        )
     for ref in b.storage:
         pvc = get("PersistentVolumeClaim", ref.claim, b.namespace.name)
         pv = get("PersistentVolume", ref.volume)

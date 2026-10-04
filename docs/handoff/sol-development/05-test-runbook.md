@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.299 [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)의 신규 집중 시험은
+`tests/test_user_lws_runtime_class.py` 39개다. class name/UID/handler·삭제/404/403/503·양 template 재hash 변조·마지막 조회
+기한/교체, registry reopen·경쟁·응답 유실·Unknown/Credit 보존·class가 사라진 owned cleanup을 시험한다.
+Kubernetes는 fixture이고 DB/API는 새 /tmp PostgreSQL/로컬 transport다. native class의 실제 배포·GPU 수용이 아니다.
+고정 소스 관련28파일708개와 전체325파일7,635 수집만을 구분하며 최종 terminal/JUnit은
+[검증 JSON](../../evidence/user-lws-cri-routing-v0299-2026-10-05.json)을 대조한다. focused/중간 실패를 최종에 더하지 않는다.
+
+`scripts/nri_oracle/control_test.go`는 별도 upstream 회귀1함수/8경우다. 원래 `go.mod/go.sum`은 보존하고 복사한
+private modfile에서 필요한 adaptation dependency edge를 기존 cache로만 해결한 뒤 `-mod=readonly`로 고정 실행한다.
+`GOPROXY=off`, `GOTOOLCHAIN=local`, `GOSUMDB=off`, 지정 `GOMODCACHE`/새 /tmp `GOCACHE`를 사용했다.
+최종 Go 시험에는 `-race`도 적용했고 `go mod verify -modfile=<private .mod>`도 통과했다. callback은 builtin fixture, adaptation/validator는 수정하지 않은
+upstream0.11이며 socket·containerd daemon·cluster에는 연결하지 않는다. 통과는 timeout/단절의 unsafe 동작을 재현한
+것이지 실행 fence의 성공이 아니다. pytest 수에 Go subcase를 더하지 않는다. 원래 wire oracle의 build와 lock은 유지한다.
+다음 actual scoped CRI Create/Start·기존 custody/current provider·GPU/장애/전체 반환/같은 LWS 비영 정산으로 잇는다.
+완료한 class 선택/동일 diagnostic을 반복하지 않고 동일 설치 P2/P3·고정 전체 RC까지 유지한다. 아래는 당시 이력이다.
+
 v0.298 [최초 OCI와 custody 공급](../../design/runtime-initial-provision-v0298.md)은 `test_runtime_provision.py`를 사용한다.
 기존 v0.297 관련52파일에 이1파일을 더한53파일을 최종 고정 범위로 사용했다. 원래 Secret UID/RV/key와 PVC/PV·실제
 로컬 inode/0600 config·32개 경쟁·부분 publish·권한 철회·bootstrap/lease 유실·Known/Unresolved 복원을 시험한다.

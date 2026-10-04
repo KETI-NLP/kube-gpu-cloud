@@ -19,6 +19,14 @@ class ObjectRef(Contract):
     uid: UUID
 
 
+class ServingRuntimeClassBinding(Contract):
+    """CRI selector identity, never allocation, deadline or fence authority."""
+
+    contract: Literal["user-serving-runtime-class-v1"]
+    object: ObjectRef
+    handler: KubeName
+
+
 class NodeBinding(ObjectRef):
     rank: int = Field(strict=True, ge=0, le=1023)
     architecture: Architecture
@@ -74,6 +82,9 @@ class WorkloadBinding(Contract):
     storage: tuple[StorageBinding, ...] = Field(default=(), max_length=65536)
     secrets: tuple[SecretBinding, ...] = Field(default=(), max_length=64)
     network: NetworkBinding
+    runtime_class: ServingRuntimeClassBinding | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     scope_baseline_policy: ObjectRef | None = Field(
         default=None, exclude_if=lambda value: value is None
     )

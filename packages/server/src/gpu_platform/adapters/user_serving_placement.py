@@ -3,7 +3,7 @@
 from datetime import UTC, datetime
 
 import httpx
-from gpu_platform_contracts.dependencies import check_dependencies
+from gpu_platform_contracts.dependencies import check_dependencies, check_runtime_class
 from gpu_platform_contracts.planning import DraftError
 from gpu_platform_contracts.serving_placements import ServingPlacementProfile
 from pydantic import ValidationError
@@ -106,6 +106,11 @@ def resolve_placement(transports, profile, deployment, draft, policy, *, clock=N
                 raise Problem(
                     "UserServingScopeBudgetChanged", 409, "자원 예산 조회 중 변경되었습니다."
                 )
+        if b.runtime_class is not None:
+            check_runtime_class(
+                b.runtime_class,
+                reader.get("/apis/node.k8s.io/v1/runtimeclasses/" + b.runtime_class.object.name),
+            )
         if not b.issued_at <= clock() < b.expires_at:
             raise Problem("UserServingPlacementExpired", 409, "실행 위치 확인 중 승인 만료입니다.")
         return scope, b.model_dump(mode="json"), gateway

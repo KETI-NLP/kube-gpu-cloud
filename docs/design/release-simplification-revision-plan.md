@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.299 [사용자 LWS 지정 CRI 선택](user-lws-cri-routing-v0299.md)은 원래 placement/route/worker/중앙
+회계를 재사용한다. class 신원과 양 rank 선택만 연결하며 새 authority/회계/journal·자동 runtime 설치를 만들지 않는다.
+NRI callback만으로 fail-closed 집행을 주장하지 않고 동일 ordinary CRI의 native 호출에 기존 custody를 연결한다.
+metadata RV만의 변화는 불필요하게 차단하지 않으며 실제 class 교체/handler 변경·기한·Unknown은 보존한다.
+동일 pilot 승인은 직접 읽고 대조하고 선택된 native 설치의 실제 영향/rollback을 구체화한다. 다음은 actual scoped
+Create/Start 집행과 cooperating provider·GPU/전체 반환/LWS 비영 정산이며 class 선택/같은 diagnostic을 반복하지 않는다.
+지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC의 첫 배포판 범위를 유지한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.298 [최초 OCI와 custody 공급](runtime-initial-provision-v0298.md)은 기존 program/image·source head·guard·
 signed journal/bootstrap을 조립하며 새 권위 store/key/회계·SQL·CLI/UI를 만들지 않는다. 최초 공급과 원래 복원을 분리하고
 partial/Unknown을 fresh journal로 우회하지 않는다. 원래 provider의 creation lease가 필수이며 standalone RLock/합성
