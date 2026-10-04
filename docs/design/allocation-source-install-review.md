@@ -1,5 +1,11 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.283 현재 판단은 [OCI 기한 연결](oci-deadline-v0283.md)과 [최신 상태](status.md)를 우선한다. 실제 dev host의
+rootless CPU container1개와 고유 user unit5개만 생성·정리했고 global host 권한/정책·서비스·cluster/node·GPU·DB는
+변경하지 않았다. 이는 node root handler의 승인/설치/현재 source/독립 fence/전체 GPU 반환 수용이 아니다.
+다음 설치는 actual current head/native State/PID·system manager/handler 권한·지속성/config/reload/rollback 영향을
+기존 격리 pilot 승인과 대조한다. 같은 질문/읽기/ACK는 반복하지 않는다. GPU/LWS 비영 정산·P2/P3·RC는 미완료다.
+
 v0.282 현재 판단은 [OS 절대 기한](systemd-deadline-v0282.md)과 [최신 상태](status.md)를 우선한다.
 개발 host의 user manager에 고유 transient unit3개/CPU2개만 만들고 기한·pidfd/cgroup를 시험한 뒤 unit을 정리했다.
 기존 host daemon/config·cluster/node·GPU·managed DB 변경0이며 owned Persistent stamp2개는 보존한다.

@@ -1,4 +1,24 @@
-# v0.282 현재 상태 — OS 절대 기한과 실제 CPU 시험
+# v0.283 현재 상태 — OCI 기한 연결과 실제 container 시험
+
+2026-10-04 KST, 기준 `98ce950`. [OCI 기한 연결](oci-deadline-v0283.md)과
+[검증 기록](../evidence/oci-deadline-v0283-2026-10-04.json)을 우선한다. spec SHA/resource 이름의 hash 순환을 제거하고
+기존 native custody에 선택 exact OCI cgroup gate를 연결했다. boot/start ticks/exe SHA/pidfd와 domain/threaded
+snapshot을 구현했다. 개발 host 실제 rootless runc1.3.5의 CPU container1개 Create/Start·정확한 process2개·원래45초
+OS 기한 종료·helper active/exited 성공·stopped/Delete·runtime root entry0·known unit5개 정리를 수용했다.
+
+threaded leaf procs의 EOPNOTSUPP는 domain root+exact PID cgroup으로 읽는다. 종료 뒤 events ENODEV는 empty/반환으로
+합성하지 않아 populated_zero=null이다. helper 지연38,065us는 단일 측정이다. 모든 production authority/정산 flag는
+false이며 실제 node/GPU/producer 연결 수용이 아니다. 신규43·최종12파일523/523/523·62.95초·exit0·실패/오류/
+건너뜀0·경고2·전체6,606 수집만이다. Ruff/format5·mypy3·SQL/lock63·원본11·동결45·capture 보존을 확인했다.
+cluster/node/config/socket·GPU·managed DB·원래 Secret/key·회계/Unknown 변경0·보존35DB 기동/migrate0이며
+package v0.263·actual image v0.259/schema062·raw/key/outbox/Gap을 유지한다. 새 agent1 모듈은 미배포다.
+
+**다음 P1-O3는 actual allocation/source head와 기존 custody current reader/native State/PID 연결·node system-manager
+handler 설치 영향/권한/지속성/config/reload/rollback 대조·GPU 장치 허용/직접 우회/단절/restart/manager/clock fault/
+모든 generation/thread 검증**이다. 같은 승인/읽기/ACK/설치는 반복하지 않는다. 실제 GPU 전체 반환·LWS 현재성·
+같은 실행의 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 전체 RC·첫 배포판은 미완료다. 아래는 이력이다.
+
+## v0.282 OS 절대 기한과 실제 CPU 시험
 
 2026-10-04 KST, 기준 `27cdb75`. [OS 기한 구현](systemd-deadline-v0282.md)과
 [검증 기록](../evidence/systemd-deadline-v0282-2026-10-04.json)을 우선한다. 기존 target의 원래 UTC deadline·고유

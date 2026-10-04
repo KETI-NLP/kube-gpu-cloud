@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.282:** [OS 절대 기한](../../design/systemd-deadline-v0282.md)과
+**최신 v0.283:** [OCI 기한 연결](../../design/oci-deadline-v0283.md)과
+[검증 기록](../../evidence/oci-deadline-v0283-2026-10-04.json)을 우선한다. OCI spec/resource 이름 순환을 제거하고
+native custody에 선택 exact cgroup gate·kernel boot/start/exe/pidfd·domain/threaded 읽기를 연결했다.
+실제 개발 host rootless CPU container1개 Create/Start·원래 기한의 process2개 종료·helper exited 성공·stopped/Delete·
+known unit5개 정리를 수용했다. events ENODEV는 empty로 해석하지 않는다. 신규43·관련523/523·전체6,606 수집만이다.
+다음은 actual allocation/source head·기존 custody current reader/native State/PID·node handler 영향/권한/지속성과
+GPU 장치 허용·직접 우회/단절/restart/manager/clock fault/모든 generation/thread 검증이다. 같은 질문/읽기/ACK/설치는
+반복하지 않는다. GPU 반환·LWS 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·RC/첫 배포판은 미완료다.
+
+**v0.282 이력:** [OS 절대 기한](../../design/systemd-deadline-v0282.md)과
 [검증 기록](../../evidence/systemd-deadline-v0282-2026-10-04.json)을 우선한다. 기존 target의 절대 UTC timer·고정
 guardian/helper·typed native 확인을 구현했다. 개발 호스트 실제 CPU2개/호출자 선종료·pidfd 종료/cgroup populated0·
 helper 성공·known invocation unit3개 정리를 수용했다. diagnostic은 production deadline/GPU/정산 권한이 아니다.

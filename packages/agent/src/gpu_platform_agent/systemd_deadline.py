@@ -88,7 +88,18 @@ class DeadlinePlan:
 
     @property
     def name(self):
-        return "gp-deadline-" + self.sha256
+        # The OCI spec contains this unit's cgroupsPath. Including spec_sha256
+        # here would demand a cryptographic fixed point. The full plan/custody
+        # still binds the spec; the resource name must be allocated first.
+        resource = {
+            name: aware(getattr(self.target, name)).isoformat()
+            if name == "start_before"
+            else getattr(self.target, name)
+            for name in self.target.__dataclass_fields__
+            if name not in {"binding", "spec_sha256"}
+        }
+        resource["binding"] = self.target.binding.model_dump(mode="json")
+        return "gp-deadline-" + digest({"resource": resource, "diagnostic": self.diagnostic})
 
     @property
     def service(self):

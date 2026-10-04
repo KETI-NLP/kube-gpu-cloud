@@ -1,0 +1,189 @@
+{
+  "actual_developer_CPU_final": {
+    "GPU_allocation_fence_release_or_settlement_authorized": false,
+    "absolute_helper_success": true,
+    "container_count": 1,
+    "contract": "gpu-platform-OCI-deadline-developer-CPU-probe/v1",
+    "controller_units": [
+      "gp-oci-cpu-8066d2c25dd22bb3a0e2af762e85de9e7f4deddf38ec6ae504621ca697ebf620-create.service",
+      "gp-oci-cpu-8066d2c25dd22bb3a0e2af762e85de9e7f4deddf38ec6ae504621ca697ebf620-start.service"
+    ],
+    "controller_units_exited_before_original_deadline": true,
+    "evidence_level": "developer-rootless-user-manager-not-pilot-authority",
+    "exact_spec_cgroup_and_kernel_process_executable_matches": true,
+    "guardian_cgroup_populated_zero": null,
+    "guardian_events_read_errno": 19,
+    "helper_exit_delay_us": 38065,
+    "leaf_cgroup_type": "threaded",
+    "native_Create_Start_State_stopped_Delete": true,
+    "original_pidfds_exited": 2,
+    "owned_unit_cleanup": {
+      "gp-deadline-ad9e3cf31e34eb4662010f76dd15701de2ad829f5350528de9eac1461e278c9c-stop.service": "known-invocation-stopped",
+      "gp-deadline-ad9e3cf31e34eb4662010f76dd15701de2ad829f5350528de9eac1461e278c9c-stop.timer": "known-invocation-stopped",
+      "gp-deadline-ad9e3cf31e34eb4662010f76dd15701de2ad829f5350528de9eac1461e278c9c.service": "known-invocation-stopped"
+    },
+    "process_groups": 2,
+    "process_identity": [
+      {
+        "allocation_authority_verified": false,
+        "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+        "independent_deadline_verified": false,
+        "physical_release_verified": false,
+        "pid": 2056535,
+        "process_identity_matches": true,
+        "settlement_authorized": false,
+        "start_ticks": 753906403
+      },
+      {
+        "allocation_authority_verified": false,
+        "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+        "independent_deadline_verified": false,
+        "physical_release_verified": false,
+        "pid": 2056601,
+        "process_identity_matches": true,
+        "settlement_authorized": false,
+        "start_ticks": 753906454
+      }
+    ],
+    "processes": 2,
+    "readback": {
+      "allocation_authority_verified": false,
+      "contract": "gpu-platform-systemd-deadline-readback/v1",
+      "deadline_us": 1791118545200390,
+      "independent_deadline_verified": false,
+      "native_metadata_matches": true,
+      "physical_release_verified": false,
+      "plan_sha256": "4f6faf815cc93766082052c89c66b987490c3771f8cd583409e1f3f998dcb574",
+      "production_OS_timer_metadata_current": false,
+      "service_invocation": "277e35f02cef4b7783a1a2462cf8f889",
+      "settlement_authorized": false,
+      "target_sha256": "e756595f62187efd97a769a0642440e5d52ea9808f6b21e1b6528ae8a039964a",
+      "timer_invocation": "66774b5956ac42589581cecb06f2e0f9"
+    },
+    "runtime_root_entries_after_delete": 0,
+    "spec_hash_no_resource_name_fixed_point": true,
+    "user_units_created": 5
+  },
+  "actual_environment": {
+    "PID1": "systemd",
+    "Persistent_timer_stamps_rootfs_fixture_retained": true,
+    "actual_CPU_uses_fixed_CLI_not_production_sealed_authority_pipeline": true,
+    "cluster_node_runtime_socket_GPU_managed_DB_original_Secret_key_access": false,
+    "common_ancestor_migration_permission_failure_resolved_via_user_manager_not_policy_change": true,
+    "global_host_policy_privilege_existing_service_changes": 0,
+    "production_Wake_suspend_clock_fault_actual_source_head_all_generation_threads_tested": false,
+    "production_accounting_Unknown_changes": 0,
+    "runc": "1.3.5",
+    "uid_euid": 1000,
+    "user_namespace_true_exit": 0
+  },
+  "actual_product_image": "v0.259",
+  "baseline_commit": "98ce950",
+  "checks": {
+    "diff_check": "passed",
+    "existing_guard_journal": "bytes-unchanged",
+    "format": "passed-5-files",
+    "mypy": "passed-3-source-files",
+    "ruff": "passed-5-files"
+  },
+  "contract": "gpu-platform-OCI-deadline-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "evidence_level": "developer-rootless-OCI-CPU-not-pilot-authority",
+  "implementation": {
+    "ENODEV_not_empty_GPU_release_or_fence_fact": true,
+    "actual_current_head_provider_node_handler_GPU_all_generations_threads_physical_release_connected": false,
+    "existing_guard_signed_journal_bytes_unchanged": true,
+    "native_optional_exact_OCI_gate_with_legacy_unconfigured_custody_digest_preserved": true,
+    "new_authority_accountant_SQL_or_journal_engine": false,
+    "original_kernel_pidfd_boot_starttime_actual_exe_SHA_cgroup_checked_pre_post": true,
+    "spec_resource_name_hash_fixed_point_removed_full_plan_custody_still_binds_spec_anchor": true,
+    "threaded_EOPNOTSUPP_not_absence_domain_root_plus_exact_PID_cgroup": true
+  },
+  "increment": "v0.283",
+  "next": {
+    "GPU_allowlist_direct_bypass_disconnect_restart_manager_clock_fault_all_generations_threads": true,
+    "GPU_return_LWS_nonzero_existing_settlement_supported_multinode_same_install_P2_P3_fixed_full_RC": true,
+    "actual_allocation_source_head_custody_current_reader_native_State_PID": true,
+    "first_release_complete": false,
+    "node_system_manager_handler_installation_impact_privilege_persistence_config_reload_rollback": true,
+    "ticket": "P1-O3"
+  },
+  "owned_unit_cleanup_final": {
+    "earlier_failed_trial_helper_checked_and_stopped": true,
+    "expected": 5,
+    "final_owned_units_not_found": 5
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "SQL_lock_hashes_verified": 63,
+    "actual_image_updated": false,
+    "agent_modules_added": 1,
+    "capture_receipt_journal_unchanged": true,
+    "frozen_hashes_verified": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes_verified": 11,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "scoped_processes_left": {
+      "increment_pytest": 0,
+      "native_adapter": 0,
+      "private_CPU": 0,
+      "tmp_fixture_postgres": 0
+    }
+  },
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/oci_deadline.py": "bab8721d8e673b4d9639736e78b22cb4b80bc5f22a1bb9714c1e1058145261c7",
+    "packages/agent/src/gpu_platform_agent/scoped_runc.py": "7f13a6524f030b9761a458e7b5808e47a4ba597d658d0ca38e942b9170b9f55b",
+    "packages/agent/src/gpu_platform_agent/systemd_deadline.py": "8ab0f18a152941a01f5fdf98bea2d8bbea56557511b87582daa37ac30238ef14",
+    "tests/oci_deadline_cpu_probe.py": "901c936660b4968b97cab32516d15ff16e2ea0a1081c10a9c14c77b9835555b5",
+    "tests/test_oci_deadline.py": "7ca6e047a7b1a7d83e7fe8b37cf97da5fb4442d6c0753d9d29437795988598de"
+  },
+  "tests": {
+    "coverage": [
+      "OCI-hash-cycle-full-plan-changes-resource-name-stable",
+      "exact-path-hash-unique-finite-size-gate",
+      "native-before-effect-gate",
+      "domain-threaded-topology-bounds",
+      "PID-reuse-boot-exec-move-exit-read-failure",
+      "FD-error-path-closed-no-numeric-fallback",
+      "existing-native-journal-thread-process-known-unresolved-restart",
+      "central-usage-release-outbox-relay-LWS-regression"
+    ],
+    "full": {
+      "collect_only": true,
+      "collected": 6606,
+      "executed": 0,
+      "exit_code": 0,
+      "full_collection_output_sha256": "20a0bf08d3edeb15da13b940d0e1fe5e00d0c47a71fa085247cc95eb0ec5a10a",
+      "passed": 0,
+      "seconds": 1.58
+    },
+    "new": 43,
+    "related": {
+      "collected": 523,
+      "errors": 0,
+      "executed": 523,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 12,
+      "junit_seconds": 62.9,
+      "junit_sha256": "68f95b8a01d4914fa44b970e3e982afaba99981e887afa351c72ffeba37e0854",
+      "passed": 523,
+      "pytest_seconds": 62.95,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "superseded_not_added": {
+      "failed_final_probe_event_read_ENODEV": 1,
+      "focused_passed": 182,
+      "intermediate_final_probe_passed": 1,
+      "intermediate_related_passed": [
+        523,
+        523
+      ],
+      "prototype_attempts": 6
+    }
+  }
+}

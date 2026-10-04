@@ -1,5 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.283 [OCI 기한 연결](../../design/oci-deadline-v0283.md): 신규43·최종12파일523/523/523·62.95초·exit0·실패/오류/
+건너뜀0·경고2다. 전체6,606은1.58초 수집만이며 focused182·중간523 두 회·선행 actual 결과는 합산하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_oci_deadline.py tests/test_systemd_deadline.py tests/test_runtime_dispatch_journal.py \
+  tests/test_boundary_events.py tests/test_scoped_runc.py tests/test_scoped_runtime_guard.py \
+  tests/test_allocation_lifecycle.py tests/test_allocation_outbox.py tests/test_release_outbox.py \
+  tests/test_authority_acceptance.py tests/test_authority_relay.py tests/test_user_lws_compiler.py
+```
+
+pytest는 새 /tmp PostgreSQL/ELF/pipe fixture이며 실제 systemd/container를 만들지 않는다.
+명시적 `tests/oci_deadline_cpu_probe.py --directory <private-tmp>` 시험은 static cc로 기존 C fixture를 해당 directory의
+cpu로 빌드한 뒤 사용한다. 실제 rootless userns·runc1.3.5/user systemd/cgroup v2/pidfd 지원과 영향 범위를 먼저 확인한다.
+CPU container1개와 고유 임시 user unit5개를 만들고 known identity로 정리한다. 기존 host 정책/권한·클러스터·GPU·
+DB·비밀은 변경하지 않는다. rootfs/fixture와 Persistent timer stamp는 보존한다. stdout은 진단 projection이다.
+threaded leaf procs의 EOPNOTSUPP는 domain root+exact PID cgroup으로 처리하며 events ENODEV는 null로 보존한다.
+actual CPU 시험은 source/GPU/production native custody 수용이 아니다. 다음은 actual current head/native State/PID·
+node handler·우회/단절/restart/manager/clock fault/모든 generation/thread와 GPU/LWS 비영 정산·P2/P3·고정 전체 RC다.
+
 v0.282 [OS 절대 기한](../../design/systemd-deadline-v0282.md): 신규70·최종11파일480/480/480·62.94초·exit0·
 실패/오류/건너뜀0·경고2다. 전체6,563는1.56초 수집만이며 초기49통과/3실패·중간52통과는 합산하지 않는다.
 

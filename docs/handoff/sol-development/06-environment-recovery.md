@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.283 [OCI 기한 연결](../../design/oci-deadline-v0283.md)의 private proof는 /tmp/gp283.Tyhrzh다. 최종 rootless CPU
+container1개를 stopped/Delete·runtime root entry0로 확인하고 known unit5개 not-found를 수용했다. 앞선 ENODEV 실패의
+helper1개도 Id/InvocationID/고정 ExecStart 대조 후 정리했다. private rootfs/fixture/Persistent stamp는 보존한다.
+events ENODEV는 null이고 PID 재사용/exec/이동/다른 boot·cgroup 읽기 실패는 성공/반환이 아니다. Resource 이름은
+spec SHA와 분리하지만 full target/plan/native custody에는 spec/anchor SHA를 유지한다. 기존 invocation을 재캡처하거나
+root/bundle/spec를 임의 재기준화해 Known 결과를 새 generation에 쓰지 않는다.
+실제 node/source head/독립 fence/모든 generation/thread와 GPU/정산 수용은 미완료다. cluster/node/global config·
+GPU·managed DB·원래 Secret/key·Unknown 변경0·보존35DB 기동/migrate0이며 새 /tmp PostgreSQL만 사용했다.
+관련523/523·전체6,606 수집만·SQL/lock63·원본11·동결45·capture/raw/key/outbox/Gap을 보존한다. package v0.263·
+actual image v0.259/schema062·새 agent 모듈 미배포다. 다음은 actual head/current reader/native State/PID·node handler
+영향/권한/지속성·우회/단절/restart/manager/clock fault/전체 generation/thread·GPU/LWS 비영 정산·동일 설치 P2/P3·RC다.
+
 v0.282 [OS 절대 기한](../../design/systemd-deadline-v0282.md)의 JUnit/수집 요약/최종 CPU 결과·보존 감사는
 `/tmp/gp282.RBsVwY`에 보존한다. 실제 개발 host user manager/cgroup v2만 사용하고 cluster/node/GPU/DB/비밀과
 기존 서비스/global config는 변경하지 않았다. 고유 unit3개는 known invocation 정리 뒤 not-found를 확인했으며

@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.283 [OCI 기한 연결](../../design/oci-deadline-v0283.md): spec/resource 이름 순환을 제거하고 native custody의
+선택 exact cgroup gate·boot/start/exe/pidfd·domain/threaded 읽기를 구현했다. 실제 개발 host rootless CPU container1개
+Create/Start·원래 기한의 process2개 종료·helper exited 성공·stopped/Delete·known unit5개 정리를 수용했다.
+events ENODEV는 empty가 아니며 production 권한/정산 flag는 false다. 신규43·관련523/523·전체6,606 수집만이다.
+**다음 P1-O3는 actual allocation/source head·기존 custody current reader/native State/PID·node handler 영향/권한/
+지속성/config/reload/rollback·GPU 장치 허용/직접 우회/단절/restart/manager/clock fault/모든 generation/thread**이다.
+같은 질문/읽기/ACK/설치를 반복하지 않는다. GPU 반환·LWS 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC·
+첫 배포판은 미완료이며 중앙 회계/SQL/Unknown은 변경하지 않았다.
+
 2026-10-04 v0.282 [OS 절대 기한](../../design/systemd-deadline-v0282.md): 원래 target/deadline의 고정 guardian/helper/
 timer와 typed native 확인을 구현했다. 개발 호스트 CPU2개/호출자 선종료·pidfd 종료/cgroup populated0·helper 성공을
 수용하고 unit3개를 정리했다. diagnostic이며 actual node/container/GPU/독립 deadline 권한은 아니다.

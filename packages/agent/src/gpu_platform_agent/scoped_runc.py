@@ -171,6 +171,7 @@ class ScopedRunc:
         bundle,
         bundle_pin,
         timeout=8,
+        oci_deadline=None,
     ):
         try:
             require(type(target) is guard.RuntimeTarget and authority is not None)
@@ -195,6 +196,13 @@ class ScopedRunc:
             self.bundle, self.bundle_pin = bundle, bundle_pin
             self.timeout = timeout
             self.target_sha256 = self.target.sha256
+            if oci_deadline is not None:
+                from gpu_platform_agent.oci_deadline import OCIDeadline
+
+                require(type(oci_deadline) is OCIDeadline)
+                oci_deadline = replace(oci_deadline)
+                require(oci_deadline.plan.target.sha256 == self.target_sha256)
+            self.oci_deadline = oci_deadline
         except Exception:
             raise NativeTransportError() from None
 
@@ -212,6 +220,16 @@ class ScopedRunc:
 
     @property
     def custody_sha256(self):
+        deadline = (
+            {}
+            if self.oci_deadline is None
+            else {
+                "oci_deadline": {
+                    "plan_sha256": self.oci_deadline.plan.sha256,
+                    "parent_group": self.oci_deadline.parent_group,
+                }
+            }
+        )
         return digest(
             {
                 "binary": self.binary,
@@ -220,6 +238,7 @@ class ScopedRunc:
                 "root_pin": asdict(self.root_pin),
                 "bundle": self.bundle,
                 "bundle_pin": asdict(self.bundle_pin),
+                **deadline,
             }
         )
 
@@ -258,10 +277,10 @@ class _Native:
                         dir_fd=bundle_fd,
                     )
                     stack.callback(os.close, spec_fd)
-                    require(
-                        hashlib.sha256(file_bytes(spec_fd, 1024 * 1024)).hexdigest()
-                        == target.spec_sha256
-                    )
+                    raw_spec = file_bytes(spec_fd, 1024 * 1024)
+                    require(hashlib.sha256(raw_spec).hexdigest() == target.spec_sha256)
+                    if owner.oci_deadline is not None:
+                        owner.oci_deadline.spec(raw_spec)
                     spec_info = file_identity(os.fstat(spec_fd))
                     descriptors.append(bundle_fd)
                     if operation == "create":

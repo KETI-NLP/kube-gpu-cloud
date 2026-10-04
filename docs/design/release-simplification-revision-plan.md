@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.283 [OCI 기한 연결](oci-deadline-v0283.md)은 실제 CPU 실행을 가로막는 spec/resource hash 순환을 제거했다.
+full spec/anchor/native custody SHA는 유지하고 기존 중앙 권위/회계·journal·SQL은 변경하지 않는다. Native에 선택
+cgroup gate를 붙이고 kernel pidfd/boot/start/exe 및 threaded의 정상 읽기 의미를 구현했다. actual rootless CPU
+Create/Start·OS 종료·stopped/Delete를 수용하되 events ENODEV를 빈 cgroup/GPU 반환으로 합성하지 않는다.
+신규43·관련523/523·전체6,606 수집만이다. 다음은 actual source head/custody current reader/native State/PID·node
+handler 영향/권한/지속성·GPU 허용·우회/단절/restart/manager/clock fault/모든 generation/thread 검증이다.
+같은 승인/읽기/ACK를 반복하지 않고 GPU/LWS 비영 정산·동일 설치 P2/P3·고정 전체 RC의 종료 조건을 유지한다.
+
 2026-10-04 v0.282 [OS 절대 기한](systemd-deadline-v0282.md)은 기존 target/deadline의 OS timer/readback만 구현한다.
 새 권위·회계·SQL·journal engine을 만들지 않는다. dev host 실제 user-manager CPU2개와 호출자 종료 후 기한 집행은
 로컬 수용했지만 node/container/GPU·생산 권한 수용은 아니다. 신규70·관련480/480·전체6,563 수집만이다.
