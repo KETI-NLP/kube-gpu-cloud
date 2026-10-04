@@ -1,4 +1,34 @@
-# v0.305 현재 상태 — 원래 CRI shim과 호출 프로세스 신원
+# v0.306 현재 상태 — 실제 할당 전 실행 준비
+
+2026-10-05 KST, 기준 `522cff6`, 개발 DB schema062. [설계](runtime-allocation-intent-v0306.md)와
+[검증 기록](../evidence/runtime-allocation-intent-v0306-2026-10-05.json)을 우선한다. 같은 native journal에서 할당 효과를
+만드는 provider가 원문 전에 journal을 필요로 하는 초기 순서 문제를 수정했다. 신규 intent-v2는 시작/종료 시각 없는
+변하지 않는 할당 신원에 최초 OCI·claim·journal·bootstrap을 묶는다. 실제 시작 원문을 나중에 연결해도 target/custody/
+unit 신원은 바뀌지 않는다. 구형 snapshot-v1 bytes와 초기 current allocation/head 조건은 유지한다.
+
+신규 준비는 현재 permission/ownership·boot/시간 창과 원래 sole-creation lease를 검사하며 실행 권한을 만들지 않는다.
+pending reader는 완전히 빈 원래 outbox에서만 구성되고, inspect/Create/Start는 실제 원문/ACK/current head 없이
+거절된다. 같은 signed session의 모든 heartbeat는 최초 open 시각·종료 상태·자원을 그대로 보존해야 한다.
+독립 allocation/deadline/fence/current 검사·Known/Unresolved·중앙 usage/release/원장/Credit은 기존 경로 그대로다.
+
+최종 관련38파일 수집/실행/통과1,530/1,530/1,530·실패/오류/건너뜀0이다. 비중복13/13/12파일의510/447/573개가
+각 terminal exit0·경고2로 통과했고 신규52개를 포함한다. 전체334파일7,974는 수집만이다. 초기70통과1fixture 실패와
+보정 focused 결과는 최종에 합산하지 않는다. fresh 완전 offline wheel7/의존성31/module7/console27, 추가 wheel-only
+module6·payload547과 Ruff/format12·mypy10·보호 자료를 확인했다. 최종 pytest/새 /tmp PG 잔여 process0이다.
+
+GPU/OS/BPF/Kubernetes/current provider·creation lease와 새 시험의 시작 시각은 fixture다. 실제 local 원문/서명/journal/
+sealed ELF·동시 공급/호출·재시작과 중앙 API/새 /tmp PG를 installed containerd/GPU 수용과 구분한다. actual pilot 접촉/
+host/runtime/helper/Secret/GPU/managed DB·원래 source/key/Gap/Unknown/중앙 회계 변경0·보존35DB 기동/migrate0이다.
+SQL001..062/uv.lock·원본11·동결45·capture/raw는 보존했고 문서는 기존 형식과 실제/로컬 증거 구분을 유지했다.
+
+**다음 P1-O3는 실제 sole creator/current provider의 할당 effect/result·원래 source 원문 발행과 scoped 배포**다.
+준비 계약을 다시 구현하거나 intent/ACK/DeviceProgram을 actual 권한으로 올리지 않는다. 원래 CRI/OCI/cgroupfs/image/
+Secret/mount/CNI·launcher/shim/owner와 실제 OS/device 제어를 연결하고 exact 영향·자격 목적지·restart/rollback을
+기존 pilot 승인에 직접 대조한다. 같은 승인은 반복 요청하지 않는다. actual GPU/우회/기한·단절/재시작·모든 반환/
+같은 LWS 비영 중앙 정산·다중 노드/진척/ETA/중지/drain·동일 설치 P2/P3·고정 전체 RC·첫 팀 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.305 원래 CRI shim과 호출 프로세스 신원
 
 2026-10-05 KST, 기준 `65a888d`, 개발 DB schema062. [설계](runtime-cri-peer-v0305.md)와
 [검증 기록](../evidence/runtime-cri-peer-v0305-2026-10-05.json)을 우선한다. 설치자가 공급한 원래 shim 신원과

@@ -1,0 +1,62 @@
+"""Stable pre-effect allocation identity; NOT a source fact or grant.
+
+Keep the signed allocation-authority snapshot and its original timestamps
+unchanged. This separate digest permits preparing native custody before the
+allocation effect. A full snapshot must still be authenticated independently.
+"""
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence.node_observation import sha, shape, uuid
+
+SNAPSHOT = "snapshot-v1"
+INTENT = "intent-v2"
+PROFILE = "runtime-allocation-intent/v1"
+FIELDS = (
+    "rank allocation_id generation group_id attempt_id node_uid boot_id pod_uid "
+    "container_id device_uuids gpu cpu memory"
+)
+
+
+def check(value):
+    if not value:
+        raise ValueError("RuntimeAllocationIntentRejected")
+
+
+def intent(value):
+    """Closed trusted planned input. No clock, started_at, ended_at or flags."""
+    shape(value, FIELDS)
+    for name in ("allocation_id", "group_id", "attempt_id", "node_uid", "boot_id", "pod_uid"):
+        uuid(value[name])
+    sha(value["container_id"])
+    check(type(value["rank"]) is int and value["rank"] in {0, 1})
+    for name in ("generation", "cpu", "memory"):
+        check(type(value[name]) is int and 0 < value[name] < 2**63)
+    devices = value["device_uuids"]
+    check(type(devices) is list and 0 < len(devices) <= 256)
+    check(all(type(device) is str and device.startswith("GPU-") for device in devices))
+    check(len(set(devices)) == len(devices))
+    for device in devices:
+        uuid(device[4:])
+    check(type(value["gpu"]) is int and value["gpu"] == len(devices))
+    return value
+
+
+def intent_sha256(value):
+    return digest({"profile": PROFILE, "allocation": intent(value)})
+
+
+def snapshot_intent(value):
+    """Project an independently verified snapshot, never invent its times."""
+    shape(value, FIELDS + " started_at ended_at")
+    return intent({name: value[name] for name in FIELDS.split()})
+
+
+def binding_sha256(value, profile):
+    check(type(profile) is str and profile in {SNAPSHOT, INTENT})
+    if profile == SNAPSHOT:
+        return digest(value)  # Preserve the original v1 byte/digest semantics.
+    check(type(value) is dict)
+    stable = (
+        snapshot_intent(value) if "started_at" in value or "ended_at" in value else intent(value)
+    )
+    return intent_sha256(stable)

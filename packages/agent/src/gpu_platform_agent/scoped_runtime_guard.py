@@ -13,6 +13,7 @@ from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 from gpu_platform_evidence.node_observation import sha, uuid
+from gpu_platform_evidence.runtime_allocation import INTENT, SNAPSHOT, binding_sha256
 
 LAUNCH = frozenset({"create", "start"})
 RECOVERY = frozenset({"terminate", "kill", "delete"})
@@ -79,6 +80,7 @@ class RuntimeTarget:
     spec_sha256: str
     start_before: datetime
     allocation_sha256: str
+    allocation_binding_profile: str = SNAPSHOT
 
     def __post_init__(self):
         check(type(self.binding) is WorkloadBinding, "RuntimeGuardBindingInvalid")
@@ -90,6 +92,11 @@ class RuntimeTarget:
             uuid(value)
         for value in (self.container_id, self.spec_sha256, self.allocation_sha256):
             sha(value)
+        check(
+            type(self.allocation_binding_profile) is str
+            and self.allocation_binding_profile in {SNAPSHOT, INTENT},
+            "RuntimeGuardBindingInvalid",
+        )
         check(
             type(self.generation) is int and 1 <= self.generation < 2**63,
             "RuntimeGuardGenerationInvalid",
@@ -111,18 +118,25 @@ class RuntimeTarget:
 
     @property
     def sha256(self):
-        return digest(
-            {
-                "binding": self.binding.model_dump(mode="json"),
-                **{
-                    name: aware(getattr(self, name)).isoformat()
-                    if name == "start_before"
-                    else getattr(self, name)
-                    for name in self.__dataclass_fields__
-                    if name != "binding"
-                },
-            }
-        )
+        return digest(self.record())
+
+    def record(self):
+        # Omit the new discriminator for legacy custody. Do not reinterpret or
+        # rewrite any retained v1 target, bootstrap, journal or unit name.
+        return {
+            "binding": self.binding.model_dump(mode="json"),
+            **{
+                name: aware(getattr(self, name)).isoformat()
+                if name == "start_before"
+                else getattr(self, name)
+                for name in self.__dataclass_fields__
+                if name != "binding"
+                and not (name == "allocation_binding_profile" and getattr(self, name) == SNAPSHOT)
+            },
+        }
+
+    def matches_allocation(self, value):
+        return binding_sha256(value, self.allocation_binding_profile) == self.allocation_sha256
 
     @classmethod
     def from_group(cls, group, **identity):
@@ -292,8 +306,9 @@ def invoke(
     intent() must durably commit BEFORE I/O; finish() commits the native result.
     lookup() returns None or PriorOutcome, never synthesizes success from absence.
     native.invoke(target, operation) must bind the exact binary/root/spec/container
-    and implement the independent deadline. allocation_sha256 pins existing raw
-    allocation identity/resources/devices, not a new assignment or account.
+    and implement the independent deadline. allocation_sha256 pins original raw
+    (snapshot-v1) or the separate stable planned identity (intent-v2). Neither
+    is a new assignment, a source fact, an execution grant or an account.
     There is no default live backend.
     """
     check(type(target) is RuntimeTarget, "RuntimeGuardTargetInvalid")

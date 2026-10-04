@@ -15,6 +15,7 @@ import stat
 from dataclasses import dataclass, field, replace
 
 from gpu_platform_evidence import canonical
+from gpu_platform_evidence.runtime_allocation import INTENT
 
 from gpu_platform_agent import runtime_bootstrap as bootstrap
 from gpu_platform_agent.gpu_device_spec import CAPS, NAMESPACES, GPUSpec
@@ -417,6 +418,9 @@ def _create_node(
 ):
     """First original journal/bootstrap; never install/launch or restore/adopt.
 
+    The explicit intent-v2 profile can retain custody before an allocation open.
+    Legacy snapshot-v1 still requires its original current source/allocation.
+
     The real sole creator must still hold the allocation/creation lease and
     supply cooperating live permission, native ownership and mount/network
     custody. No bool/default-positive provider is manufactured by this factory.
@@ -451,12 +455,19 @@ def _create_node(
         def current():
             # Head lookup is not allocation permission. Re-read the cooperating
             # provider AFTER I/O; no installed deadline is claimed by preparation.
-            head_reader.inspect(bundle.target)
+            if bundle.target.allocation_binding_profile != INTENT:
+                head_reader.inspect(bundle.target)
             state = current_reader(bundle.target, "create")
             now = aware(clock())
             validate_current(state, bundle.target, launch=False, now=now)
             t = bundle.target
-            check(state.scope == t.scope and state.allocation_current and not state.launch_fenced)
+            check(state.scope == t.scope)
+            if t.allocation_binding_profile != INTENT:
+                check(state.allocation_current and not state.launch_fenced)
+            # Intent preparation writes original private custody ONLY. No
+            # units, device policy, native Create/Start or source fact here.
+            # Their existing current allocation/head/deadline/fence gates are
+            # unchanged and must pass after the real allocation is recorded.
             check(
                 t.binding.issued_at
                 <= began

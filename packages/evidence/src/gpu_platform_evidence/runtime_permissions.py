@@ -51,6 +51,12 @@ def reference(value):
     program = {"program_intent_sha256", "program_options_sha256"}
     check(type(value) is dict)
     extended = bool(value.keys() & program)
+    planned = "allocation_binding_profile" in value
+    if planned:
+        check(
+            type(value["allocation_binding_profile"]) is str
+            and value["allocation_binding_profile"] == "intent-v2"
+        )
     check(
         type(value) is dict
         and set(value)
@@ -74,6 +80,7 @@ def reference(value):
             "deadline",
         }
         | (program if extended else set())
+        | ({"allocation_binding_profile"} if planned else set())
     )
     if extended:
         for name in program:

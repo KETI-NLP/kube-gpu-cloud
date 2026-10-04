@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.305:** [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)과
+**최신 v0.306:** [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)와
+[검증 기록](../../evidence/runtime-allocation-intent-v0306-2026-10-05.json)을 우선한다. 신규 intent-v2가 시각 없는
+할당 신원과 실제 open 원문을 분리해 원래 최초 OCI/journal/bootstrap을 먼저 보존한다. 준비는 실행/할당 권한이 아니며
+원문/ACK/현재 head와 모든 native launch 조건은 여전히 필수다. heartbeat/재시작으로 최초 시각·자원을 바꾸지 못한다.
+구형 snapshot-v1 bytes·원래 Unknown/회계는 유지한다. 신규52·최종 관련38파일1,530통과와 전체334파일7,974 수집만,
+offline console27/payload547·보호 자료를 확인했다. actual pilot 접촉/변경·보존35DB 기동/migrate0이다.
+다음 P1-O3는 같은 원래 journal의 실제 할당 effect/result·원래 source 원문 발행과 sole creator/current provider의
+scoped 배포다. 기존 승인은 직접 대조하고 반복 요청하지 않는다. actual GPU/반환/같은 LWS 비영 정산·다중 노드·
+동일 설치 P2/P3·고정 전체 RC·첫 팀 배포판 수용은 남아 있다.
+
+**v0.305 이력:** [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)과
 [검증 기록](../../evidence/runtime-cri-peer-v0305-2026-10-05.json)을 우선한다. 원래 shim 신원/accepted socket kernel
 peer PID object를 기존 server/중앙 권한/lease에 연결했다. 숫자 PID 재사용·부모/ELF/argv/namespace/cgroup 변경과 현재
 권한 철회를 거절하고 원래 Known/Unresolved·회계를 보존한다. actual creator/provider·owner/handler·GPU는 미배포/미수용이다.

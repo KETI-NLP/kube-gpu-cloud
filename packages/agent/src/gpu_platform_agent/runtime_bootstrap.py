@@ -24,7 +24,7 @@ from gpu_platform_agent.oci_deadline import OCIDeadline
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority, binding
 from gpu_platform_agent.runtime_handler import RuntimeHandler
 from gpu_platform_agent.scoped_runc import DirectoryPin, ScopedRunc, file_bytes, opened
-from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_agent.systemd_deadline import DeadlinePlan, SystemdDeadlineReader
 from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
@@ -133,11 +133,7 @@ def retain(handler, *, key_file):
                 "directory_pin": asdict(pin),
                 "key_file": key_file,
                 "public_key": public_key(key),
-                "target": {
-                    **asdict(native.target),
-                    "binding": native.target.binding.model_dump(mode="json"),
-                    "start_before": aware(native.target.start_before).isoformat(),
-                },
+                "target": native.target.record(),
                 "target_sha256": native.target.sha256,
                 "native": {
                     name: getattr(native, name)
@@ -190,6 +186,7 @@ def load(directory, expected_sha256):
         target_data["binding"] = WorkloadBinding.model_validate(target_data["binding"])
         target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
         target = RuntimeTarget(**target_data)
+        check(target.record() == body["target"])
         plan = DeadlinePlan(target, body["anchor_sha256"])
         check(target.sha256 == body["target_sha256"] and plan.sha256 == body["plan_sha256"])
         shape(body["native"], "binary binary_sha256 root bundle timeout")

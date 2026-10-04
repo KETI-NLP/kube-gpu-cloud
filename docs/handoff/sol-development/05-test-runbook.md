@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.306 [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)의 신규 시험은
+`tests/test_runtime_allocation_intent.py`51개와 기존 중앙 permission API의 신규1개다. 준비 전 실제 시작 시각
+요구를 분리하되 아직 원문/ACK가 없거나 native 권한이 없는 실행은 거절한다. 시각/자원/종료 상태 변조·profile 제거/
+변경·32동시 공급/호출·partial claim·원래 Unknown/재시작·구형 hash/body 보존을 검사한다.
+GPU/OS/BPF/Kubernetes/current provider·creation lease와 새 open 시각은 fixture이고 installed CRI/GPU 수용은 아니다.
+DB 시험은 새 /tmp PostgreSQL이며 보존35DB를 시작/migrate하지 않는다. 고정 소스의 비중복13/13/12파일에서
+510/447/573개가 각 terminal exit0·경고2로 통과했다. 최종 관련38파일1,530/1,530/1,530·실패/오류/건너뜀0이다.
+전체334파일7,974는 수집만이다. 초기70통과1fixture 실패·단일 실패와 focused36통과·race1통과는 최종에 합산하지 않는다.
+fresh 완전 offline wheel7/의존성31/module7/console27, 추가 wheel-only module6/payload547·Ruff/format12/mypy10·
+보호 자료와 최종 pytest/새 /tmp PG process0을 확인했다. [검증 JSON](../../evidence/runtime-allocation-intent-v0306-2026-10-05.json)의
+file 집합/hash/terminal·증거 수준을 우선한다. actual pilot 접촉/변경0이다. 다음 시험은 실제 할당 effect/result·
+원래 source 발행/sole creator/current provider 배포 뒤 GPU/우회/장애/반환·같은 LWS 비영 정산, 동일 설치 P2/P3·RC다.
+아래는 당시 이력이다.
+
 v0.305 [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)의 신규 시험은
 `tests/test_runtime_cri_peer.py`다. 실제 kernel pidfd/proc/accepted socket 원래 peer object·다른 live PID 거절·지원/권한
 거절·부모/ELF/argv/namespace/cgroup/boot 변화·경쟁·동일 Known 복구를 검사한다. 새 peer 시험의 shim/boot/central

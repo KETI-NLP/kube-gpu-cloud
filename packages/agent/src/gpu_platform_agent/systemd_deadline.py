@@ -95,7 +95,7 @@ class DeadlinePlan:
             name: aware(getattr(self.target, name)).isoformat()
             if name == "start_before"
             else getattr(self.target, name)
-            for name in self.target.__dataclass_fields__
+            for name in self.target.record()
             if name not in {"binding", "spec_sha256"}
         }
         resource["binding"] = self.target.binding.model_dump(mode="json")

@@ -95,6 +95,8 @@ class RuntimePermissionService:
                     },
                     "start_before": contract.timestamp(ref["start_before"]).isoformat(),
                 }
+                if "allocation_binding_profile" in ref:
+                    target_body["allocation_binding_profile"] = ref["allocation_binding_profile"]
                 check(digest(target_body) == ref["target_sha256"])
                 check(ref["generation"] <= w["generation"])
             except (ValueError, TypeError, KeyError, IndexError):

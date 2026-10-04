@@ -1,6 +1,7 @@
 """Actual TestClient/auth/UoW on fresh /tmp PostgreSQL, not pilot GPU authority."""
 
 from copy import deepcopy
+from dataclasses import replace
 from datetime import timedelta
 from uuid import uuid4
 
@@ -82,6 +83,22 @@ def test_operator_current_user_policy_read_is_closed_and_has_no_accounting_write
     assert response.json()["permission_current"] is True
     assert all(response.json()[name] is False for name in contract.CEILING)
     assert before == counts(h)
+
+
+def test_planned_allocation_profile_is_bound_by_API_without_grant_or_accounting(h, target):
+    planned = replace(target, allocation_binding_profile="intent-v2")
+    value = request(planned)
+    before = counts(h)
+    response = post(h, value)
+    assert response.status_code == 200, response.text
+    contract.response(response.json(), value)
+    assert all(response.json()[name] is False for name in contract.CEILING)
+    assert counts(h) == before
+    altered = deepcopy(value)
+    del altered["reference"]["allocation_binding_profile"]
+    assert post(h, altered).status_code == 409
+    value["reference"]["allocation_binding_profile"] = "snapshot-v1"
+    assert post(h, value).status_code == 422
 
 
 @pytest.mark.parametrize("credential", ["user", "member", "unknown", "source"])

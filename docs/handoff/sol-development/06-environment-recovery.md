@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.306 [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)의 고정 proof/wheel은
+`/tmp/gp306.zMCMsk/final`다. actual pilot 접촉·host/runtime/helper/Secret/GPU/managed DB·원래 source/key/Gap/Unknown/
+중앙 회계 변경0·보존35DB 기동/migrate0이다. 최종 관련38파일1,530통과·전체7,974 수집만·offline console27/payload547·
+보호 자료와 최종 pytest/새 /tmp PG process0을 확인했다. 실제 새 profile/provider/creator는 미배포다.
+intent-v2의 첫 bootstrap은 시각 없는 할당 신원과 원래 source/session 정책을 보존한다. 원문이 아직 없어도 원래 SHA/
+pin/key/journal로만 복원하며, pending reader는 ACK/원문 유실을 복구하거나 신규 실행을 허가하지 않는다. partial claim은
+다른 journal/key/generation으로 재공급하지 않는다. 최초 signed open의 실제 시각·자원을 새 heartbeat/재시작으로
+바꾸지 않고 종료/Gap/Unknown을 유지한다. 구형 snapshot-v1 이력을 자동 업그레이드하거나 downgrade하지 않는다.
+다음 실제 할당 effect/result·원래 source 발행과 sole creator/current provider·CRI/owner의 scoped 배포는 exact 영향/
+권한/자격 목적지/restart/rollback을 기존 승인에 직접 대조한다. 같은 승인을 반복 요청하지 않는다. actual GPU/전체
+반환/같은 LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC·첫 팀 배포판은 남아 있다. 아래는 당시 이력이다.
+
 v0.305 [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)의 최종 private proof/wheel은
 `/tmp/gp305.SAOFC6/final`다. actual pilot 접촉·host/runtime/helper/Secret/GPU/managed DB·원래 source/key/Gap/Unknown/
 중앙 회계 변경0·보존35DB 기동/migrate0이다. v0.304의 node/config 읽기는 이 단계의 현재 cluster 수용이 아니다.

@@ -386,7 +386,7 @@ class GPUSpec:
         check(
             type(target) is RuntimeTarget and type(allocation) is dict and type(mapping) is GPUMap
         )
-        check(digest(allocation) == target.allocation_sha256 and mapping.scope == target.scope)
+        check(target.matches_allocation(allocation) and mapping.scope == target.scope)
         check(
             all(
                 allocation.get(k) == v

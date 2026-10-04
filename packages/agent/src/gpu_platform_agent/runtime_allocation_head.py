@@ -12,6 +12,7 @@ from datetime import UTC, datetime, timedelta
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import verify
 from gpu_platform_evidence.node_observation import uuid
+from gpu_platform_evidence.runtime_allocation import INTENT
 
 from gpu_platform_agent.allocation_outbox import AllocationOutbox, decode
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
@@ -45,6 +46,9 @@ class RuntimeAllocationHeadReader:
     """No append, flush, ACK repair, cache, source rotation or automatic provider.
 
     The exact open allocation row is pinned separately from heartbeat snapshots.
+    intent-v2 pins the first signed session row as well as the stable identity;
+    pending=True permits constructing its reader before the first row ONLY,
+    and inspect still rejects until original durable raw/ACK/current head exist.
     A fresh matching head can establish source-currentness ONLY; permission,
     actual allocation custody, OS deadline and independent fence remain separate.
     max_age is trusted deployment policy and must be retained across restarts.
@@ -60,10 +64,15 @@ class RuntimeAllocationHeadReader:
         session_id,
         max_age,
         clock=lambda: datetime.now(UTC),
+        pending=False,
     ):
         try:
             check(type(box) is AllocationOutbox and type(target) is RuntimeTarget)
             check(type(max_age) is timedelta and max_age > timedelta(0) and callable(clock))
+            check(
+                type(pending) is bool
+                and (not pending or target.allocation_binding_profile == INTENT)
+            )
             uuid(session_id)
             check(digest(box.registered) == registration_sha256)
             self.box, self.remote, self.clock = box, remote, clock
@@ -73,7 +82,14 @@ class RuntimeAllocationHeadReader:
                 session_id,
                 max_age,
             )
-            self._local(target)
+            # A trusted creator may pin original source/session policy before
+            # its FIRST allocation. This is not a launch/source-current grant.
+            # Existing or lost history must never be bypassed with this option.
+            if pending and box.status()["retained"] == 0:
+                box.validate()
+                check(not box.status()["quarantined"])
+            else:
+                self._local(target)
         except Exception:
             raise AllocationHeadError() from None
 
@@ -124,7 +140,16 @@ class RuntimeAllocationHeadReader:
                 }.items()
             )
         )
-        check(allocation["ended_at"] is None and digest(allocation) == target.allocation_sha256)
+        check(allocation["ended_at"] is None and target.matches_allocation(allocation))
+        if target.allocation_binding_profile == INTENT:
+            # The stable intent excludes time, NOT timestamp immutability. Pin
+            # every heartbeat to the original sequence-1 open in the SAME
+            # retained signed session. Neither restart nor a fresh head may
+            # silently change the real open time/resources/identity.
+            for (raw,) in self.box.c.execute(
+                "SELECT envelope FROM snapshots WHERE session=? ORDER BY seq", (self.session_id,)
+            ):
+                check(verify(decode(raw), self.box.registered)["allocation"] == allocation)
         check(snapshot["session_id"] == self.session_id and digest(snapshot) == head["head_hash"])
         check(
             set(receipt)

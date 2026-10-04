@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.306 [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)는 신규 intent-v2의
+최초 OCI/journal/bootstrap을 실제 시작 원문보다 먼저 보존한다. 준비의 선행 조건만 분리하며 현재 권한·boot/시간 창·
+원래 lease·native allocation/head/deadline/fence와 원래 Unknown/중앙 회계는 유지한다. 최초 signed open의 시각/
+자원·종료 상태는 모든 heartbeat와 재시작에서 그대로 검사한다. 구형 snapshot-v1 bytes는 보존한다.
+신규52·최종 관련38파일1,530통과·실패/오류/건너뜀0이며 전체334파일7,974는 수집만이다. offline console27/payload547·
+보호 자료와 최종 process0을 확인했고 actual pilot 접촉/변경·보존35DB 기동/migrate0이다.
+**다음 P1-O3는 실제 sole creator/current provider의 할당 effect/result·원래 source 발행과 scoped 배포**다.
+원래 CRI/OCI/cgroupfs/image/Secret/mount/CNI·launcher/shim/owner와 OS/device 제어를 연결하고 exact 영향/자격 목적지/
+restart/rollback을 기존 승인에 직접 대조한다. 같은 승인·완료한 준비/peer/IPC/FD/metadata를 반복하지 않는다.
+actual GPU/우회/기한·단절/재시작·전체 반환/같은 LWS 비영 정산·다중 노드/진척/ETA/중지/drain·동일 설치 P2/P3·
+고정 전체 RC·첫 팀 배포판은 미완료다. [최신 검증](../../evidence/runtime-allocation-intent-v0306-2026-10-05.json)을
+우선하며 intent/ACK/fixture를 actual 권한으로 올리지 않는다. 아래는 당시 이력이다.
+
 2026-10-05 v0.305 [원래 CRI shim 신원](../../design/runtime-cri-peer-v0305.md)을 기존 server/lease/중앙 권한에
 연결했다. accepted socket의 kernel peer PID object를 유지하며 숫자 PID 재사용·다른 프로세스·부모/ELF/argv/namespace/
 cgroup 변경·권한 철회를 거절한다. 자동 shim 발견/채택·미지원 PID fallback은 없다. interpreter/argv는 코드 provenance나

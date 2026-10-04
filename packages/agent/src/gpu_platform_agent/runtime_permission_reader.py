@@ -42,6 +42,8 @@ def reference(target, custody_sha256, program=None):
         "start_before": target.start_before.astimezone(UTC).isoformat(),
         "deadline": target.binding.deadline.astimezone(UTC).isoformat(),
     }
+    if target.allocation_binding_profile != "snapshot-v1":
+        value["allocation_binding_profile"] = target.allocation_binding_profile
     if program is not None:
         from gpu_platform_agent.runtime_program import ServingProgram
 

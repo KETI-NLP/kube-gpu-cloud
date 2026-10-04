@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.306 [할당 전 실행 준비](runtime-allocation-intent-v0306.md)는 실제 시작 시각을 미리 요구하는
+순환 의존을 신규 intent-v2에서 분리한다. 시작/종료 시각 없는 신원으로 원래 journal/bootstrap을 먼저 보존하고 실제
+원문은 기존 outbox로 연결한다. 구형 snapshot-v1·현재 권한·native launch/Unknown·불변 원문 시각과 중앙 회계는
+유지한다. 준비 때만 allocation/head 선행 조건을 분리하며 실행 조건을 낮추거나 source capability를 승격하지 않는다.
+신규52·최종 관련1,530통과와 전체7,974 수집만·offline console27/payload547·실제/fixture 증거를 구분했다.
+actual pilot 접촉/변경0이며 실제 provider·첫 팀 배포판은 미완료다. 다음은 같은 원래 journal의 실제 할당 effect/result·
+원래 source 발행과 sole CRI creator/current provider의 scoped 배포·GPU/반환/LWS 비영 정산이다. exact 영향/자격 목적지/
+restart/rollback은 기존 승인에 직접 대조하고 같은 승인·완료한 준비/peer/IPC/FD/metadata는 반복하지 않는다.
+다중 노드·동일 설치 P2/P3·고정 전체 RC의 첫 배포판 범위는 유지한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.305 [원래 CRI shim 신원](runtime-cri-peer-v0305.md)은 peer 주입 포트를 실제 kernel 검사로 연결한다.
 숫자 PID 대신 accepted socket의 원래 PID object를 유지하고 기존 중앙 권한/lease/불변 Known/Unresolved를 재사용한다.
 새 store/회계/key/권위·자동 shim 채택·미지원 fallback·global runtime 변경은 없다. interpreter/argv를 코드 provenance나
