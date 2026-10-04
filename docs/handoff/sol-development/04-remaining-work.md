@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.276 [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md): 같은 승인 OIDC
+갱신·고정 TLS의 실제 사용자 CLI7개를 수용했다. 기존 ExecutionUnknown/ApiAbsent·관측/source/정산0·hold Unknown을
+유지하며 DB 직접 접속/SQL·회계 변경0이다. 신규25·관련165/165·전체6,202 수집만이다. 승인된 root 메모리 읽기로
+imports1의 정확한 config-v3.toml.d 패턴을 확인했지만 imports 파일/디렉터리·socket·native 집행은 미검증이다.
+**다음 P1-O3는 그 정확한 경로의 bounded 추가 읽기 범위 확정→fresh UID/권한→실제 집행 경로 검토**다.
+추가 읽기 응답은 아직 없으며 같은 relay/root 승인을 반복하지 않는다. LWS 전체 현재성·독립 O3 증거/비영 정산·
+지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC는 남는다. 완료한 ACK/설치 반복이나 Unknown 우회는 하지 않는다.
+아래는 당시 이력이다.
+
 2026-10-04 v0.275 [실제 원본 relay](../../design/observation-node-relay-actual-v0275.md): system 자격 목적지 승인을
 수신했고 fresh 현재 대상/PSA·source/capture→native mount false 생략 보정→dry-run5/5·내구 CAS/UID 생성→
 원본 ACK/witness16·두 번째 전달/제출0·같은 DB SHA→known UID 정리5/5·최종 readback/PSA 불변을 수용했다.

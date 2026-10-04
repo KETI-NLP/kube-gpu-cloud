@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.276 [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md): 신규25·최종4파일
+수집/실행/통과165/165/165·8.61초·exit0·실패/오류/건너뜀0·경고2다. 전체6,202는 수집만이며 선행88/160/163/173과
+실제 CLI7개·root exec16을 더하지 않는다. 파일명 오기의 exit4/실행0과 non-Draft preflight 거절은 별도 기록이다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_inspect_release_pilot_runtime.py tests/test_probe_nri_s1_pilot_target.py \
+  tests/test_verify_nri_s1_node_import.py tests/test_probe_nri_s1_target.py
+```
+
+고정 패턴 분류는 imports 읽기 승인이 아니다. 다음 실제 시험은 config-v3.toml.d/*.toml의 추가 읽기 범위 확정과
+현재 UID/권한 확인→native 적용/집행 검토다. 그 뒤 LWS 전체 현재성·독립 O3/기한/반환·비영 중앙 정산·GPU·P2/P3·
+고정 RC를 수용한다. 기존 Unknown이나 tenant 보호를 임의 SQL/새 계정으로 우회하지 않는다.
+
 v0.275 [실제 원본 relay](../../design/observation-node-relay-actual-v0275.md): 신규28·최종 아래7파일 수집/실행/
 통과395/395/395·229.15초·exit0·실패/오류/건너뜀0·경고2다. 전체6,177은1.62초 수집만이다. 선행167통과 및
 실제 pilot dry-run5/5·ACK16/재시작·UID 정리5/5를 pytest 수에 더하지 않는다. 새 `/tmp` DB와 native mount

@@ -1,5 +1,10 @@
 # pilot runtime 설정의 제한된 로컬 검사
 
+2026-10-04 추가: [v0.276 사용자와 runtime 범위](release-pilot-user-runtime-scope-v0276.md)는 기존 검사기에
+고정 imports 패턴/occurrence index와 unknown 개수만 추가했다. 정규화·glob·추가 읽기/승인·active config/authority는
+계속 false다. 실제 두 root의 같은 SHA와 config-v3.toml.d/*.toml 패턴을 확인했고 관련165/165·전체6,202 수집만이다.
+추가 디렉터리 읽기 범위는 별도 응답 대기이며 아래 개수만 보고하던 출력 계약/승인 대기는 v0.265 당시 이력이다.
+
 2026-10-02 KST, 기준 `9fa5267`, 개발 증분 v0.265다. 제품 package 소스는 v0.263, 실제 image는
 v0.259/schema062를 유지한다. [증거](../evidence/release-pilot-runtime-inspection-v0265-2026-10-02.json),
 [현재 상태](status.md), [남은 티켓](../handoff/sol-development/04-remaining-work.md)를 함께 본다.

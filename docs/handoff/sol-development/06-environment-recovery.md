@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.276 [사용자와 runtime 범위](../../design/release-pilot-user-runtime-scope-v0276.md)의 private proof/JUnit/수집 log·
+현재 operator/user 입력은 `/tmp/gp276.m8dIGq`에 보존한다. token/plan/signing key·원본 사용자 응답은 출력/첨부/커밋하지
+않는다. 같은 승인 pilot/issuer/주체/TTL3600 공식 OIDC 갱신은 수용됐고 owned API tunnel2개는 모두 종료했다.
+제품/archive runtime은 전후 검증했으며 TLS·DB·worker·Unknown은 변경하지 않았다. 사용자 GET의 hold Unknown은
+현재 조회이지만 native DB 원장 전체 재조회는 아니다. preflight는 non-Draft 거절이며 새 reserve를 실행하지 않았다.
+
+기존 두 helper의 동일 root config만 총16회 제한 메모리 읽기했다. 원문 저장·imports 파일/디렉터리·socket·host 설정
+변경0이며 다음 정확한 읽기 후보는 `/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d/*.toml`이다.
+추가 범위 응답은 아직 없고 기존 root/relay 승인을 확장하지 않는다. source raw/key/outbox/Gap·capture bytes·SQL/lock63·
+원본11·동결45와 보존35DB를 유지했다. 관련165/165·전체6,202 수집만·첫 배포판 미완료이며 아래는 이력이다.
+
 v0.275 [실제 노드 relay](../../design/observation-node-relay-actual-v0275.md)는 목적지 명시 승인 후 기존
 `/tmp/gp274.wRqeEg/split-plan`의 같은 SHA/journal을 재개했다. 새 증거/JUnit/수집 log·현재성 보고는 private
 `/tmp/gp275.b28TO0`에 보존한다. plan에는 bearer가 있으므로 출력/첨부/커밋하지 않는다. v1/head0와 원래 capture

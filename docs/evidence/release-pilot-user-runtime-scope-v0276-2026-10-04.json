@@ -1,0 +1,547 @@
+{
+  "actual": {
+    "OIDC": {
+      "applied": {
+        "accepted": true,
+        "contract": "gpu-platform-release-pilot-oidc-rotation-receipt/v1",
+        "descriptor_sha256": "09c63377ff784a73633ba226e4f221c3ac5d00442f75224366516b2be5bcfd02",
+        "receipt_sha256": "a9035bd6c04847c5249eb214b31d7aef4b0efba6dc4fbed6f377fd40a8fac132",
+        "replacement_pod_uid": "052b2ab6-bb14-4c03-a63c-f685c9261eb2"
+      },
+      "dry_run": {
+        "cluster_mutation_performed": false,
+        "contract": "gpu-platform-release-pilot-oidc-rotation-plan/v1",
+        "descriptor_sha256": "09c63377ff784a73633ba226e4f221c3ac5d00442f75224366516b2be5bcfd02",
+        "pod_delete_issued": false,
+        "secret_mutated": false
+      },
+      "prepared": {
+        "cluster_mutation_performed": false,
+        "contract": "gpu-platform-release-pilot-oidc-rotation-plan/v1",
+        "descriptor_sha256": "09c63377ff784a73633ba226e4f221c3ac5d00442f75224366516b2be5bcfd02",
+        "kid": "pilot-9d837dbe8d59424392395e013b9bda90"
+      },
+      "private_signing_key_stored_in_cluster": false,
+      "same_pilot_issuer_subjects_TTL3600": true,
+      "verified": {
+        "accepted": true,
+        "contract": "gpu-platform-release-pilot-oidc-rotation-receipt/v1",
+        "descriptor_sha256": "09c63377ff784a73633ba226e4f221c3ac5d00442f75224366516b2be5bcfd02",
+        "receipt_present": true,
+        "receipt_sha256": "a9035bd6c04847c5249eb214b31d7aef4b0efba6dc4fbed6f377fd40a8fac132"
+      }
+    },
+    "OIDC_public_JWKS_replaced": true,
+    "assessment_reason_codes": [
+      "RankLinkMissing:0",
+      "RankLinkMissing:1",
+      "CapabilityMissing:allocation_authority",
+      "CapabilityMissing:runtime_events",
+      "CapabilityMissing:launch_fence",
+      "CapabilityMissing:independent_deadline",
+      "CapabilityMissing:physical_release",
+      "CapabilityMissing:accounting_publish",
+      "RuntimeProjectionCannotProveRelease"
+    ],
+    "deployment_revision": 6,
+    "deployment_state": "ExecutionUnknown",
+    "endpoint_ready": false,
+    "final_node_exec_already_in_total": 4,
+    "group_state": "ApiAbsent",
+    "hold_state": "Unknown",
+    "host_settings_changed": false,
+    "imports_files_or_directory_read": false,
+    "issuer_Pod_replaced": true,
+    "latest_report_absent": true,
+    "meter_source_count": 0,
+    "observation_link_count": 0,
+    "owned_tunnels_reaped": 2,
+    "product_archive_runtime_before_after_equal": true,
+    "release_verified": false,
+    "root_raw_printed_or_persisted": false,
+    "runtime_read_completed_at_utc": "2026-10-04T02:56:56.090513+00:00",
+    "runtime_read_started_at_utc": "2026-10-04T02:56:49.586414+00:00",
+    "runtime_root_final_rows": [
+      {
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "node": "workstation1",
+        "projection": {
+          "accounting_eligible": false,
+          "allocation_authority_verified": false,
+          "config_version": 3,
+          "contract": "gpu-platform-containerd-profile-inspection/v1",
+          "default_runtime": {
+            "declared": false,
+            "recognized_value": null
+          },
+          "execution_enabled": false,
+          "file_writes": 0,
+          "host_or_node_identity_verified": false,
+          "import_scope": {
+            "additional_read_authorized": false,
+            "glob_expanded": false,
+            "imported_files_read": 0,
+            "paths_normalized": false,
+            "recognized_patterns": [
+              {
+                "index": 0,
+                "pattern": "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d/*.toml"
+              }
+            ],
+            "unrecognized_count": 0
+          },
+          "imports_declared_count": 1,
+          "imports_resolved": false,
+          "independent_deadline_verified": false,
+          "input_bytes": 1962,
+          "input_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+          "launch_fence_verified": false,
+          "network_requests": 0,
+          "nri": {
+            "default_validator": {
+              "enable": null,
+              "missing_plugin_tolerance_annotation_declared": false,
+              "required_nri_plugin_count": 0,
+              "table_declared": false
+            },
+            "disable": null,
+            "disable_connections": null,
+            "plugin_config_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "plugin_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "socket_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "table_declared": false
+          },
+          "omitted_defaults_are_unknown": true,
+          "other_runtime_handler_count": 0,
+          "physical_release_verified": false,
+          "recognized_runtime_handlers": [
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime"
+              },
+              "name": "nvidia",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi"
+              },
+              "name": "nvidia-cdi",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runc",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runhcs-wcow-process",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runhcs.v1"
+              },
+              "systemd_cgroup": null
+            }
+          ],
+          "root_disabled_contains_exact_nri_id": false,
+          "root_required_plugin_count": 0,
+          "runtime_binary_or_active_config_verified": false,
+          "settlement_authorized": false
+        },
+        "stable_file_metadata_and_sha_two_reads": true
+      },
+      {
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "node": "spark-6bd6",
+        "projection": {
+          "accounting_eligible": false,
+          "allocation_authority_verified": false,
+          "config_version": 3,
+          "contract": "gpu-platform-containerd-profile-inspection/v1",
+          "default_runtime": {
+            "declared": false,
+            "recognized_value": null
+          },
+          "execution_enabled": false,
+          "file_writes": 0,
+          "host_or_node_identity_verified": false,
+          "import_scope": {
+            "additional_read_authorized": false,
+            "glob_expanded": false,
+            "imported_files_read": 0,
+            "paths_normalized": false,
+            "recognized_patterns": [
+              {
+                "index": 0,
+                "pattern": "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d/*.toml"
+              }
+            ],
+            "unrecognized_count": 0
+          },
+          "imports_declared_count": 1,
+          "imports_resolved": false,
+          "independent_deadline_verified": false,
+          "input_bytes": 1962,
+          "input_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+          "launch_fence_verified": false,
+          "network_requests": 0,
+          "nri": {
+            "default_validator": {
+              "enable": null,
+              "missing_plugin_tolerance_annotation_declared": false,
+              "required_nri_plugin_count": 0,
+              "table_declared": false
+            },
+            "disable": null,
+            "disable_connections": null,
+            "plugin_config_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "plugin_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "socket_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "table_declared": false
+          },
+          "omitted_defaults_are_unknown": true,
+          "other_runtime_handler_count": 0,
+          "physical_release_verified": false,
+          "recognized_runtime_handlers": [
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime"
+              },
+              "name": "nvidia",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi"
+              },
+              "name": "nvidia-cdi",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runc",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runhcs-wcow-process",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runhcs.v1"
+              },
+              "systemd_cgroup": null
+            }
+          ],
+          "root_disabled_contains_exact_nri_id": false,
+          "root_required_plugin_count": 0,
+          "runtime_binary_or_active_config_verified": false,
+          "settlement_authorized": false
+        },
+        "stable_file_metadata_and_sha_two_reads": true
+      }
+    ],
+    "runtime_socket_accessed": false,
+    "same_root_node_exec_total_including_prior_classifications": 16,
+    "settlement_count": 0,
+    "user_read": {
+      "base_commit": "3324015",
+      "cli_commands": [
+        {
+          "command": [
+            "whoami"
+          ],
+          "exit_code": 0,
+          "response_type": "dict"
+        },
+        {
+          "command": [
+            "serving",
+            "get"
+          ],
+          "exit_code": 0,
+          "response_type": "dict"
+        },
+        {
+          "command": [
+            "serving",
+            "group"
+          ],
+          "exit_code": 0,
+          "response_type": "dict"
+        },
+        {
+          "command": [
+            "serving",
+            "observation-assessment"
+          ],
+          "exit_code": 0,
+          "response_type": "dict"
+        },
+        {
+          "command": [
+            "serving",
+            "observation-link-list"
+          ],
+          "exit_code": 0,
+          "response_type": "dict"
+        },
+        {
+          "command": [
+            "serving",
+            "metering"
+          ],
+          "exit_code": 0,
+          "response_type": "dict"
+        },
+        {
+          "command": [
+            "serving",
+            "settlement-list"
+          ],
+          "exit_code": 0,
+          "response_type": "dict"
+        }
+      ],
+      "completed_at_utc": "2026-10-04T02:53:12.876858+00:00",
+      "current_target_before_after_equal": true,
+      "database_direct_connection": false,
+      "deployment_id": "61e2b08c-61a0-472c-99c1-8e4b96739086",
+      "object_or_accounting_changes": 0,
+      "physical_return_or_fence_verified": false,
+      "raw_responses_private_only": true,
+      "started_at_utc": "2026-10-04T02:53:07.921603+00:00",
+      "target": {
+        "api_container_port": 8443,
+        "api_deployment_uid": "29730f46-a282-4b4b-8768-54eceefce490",
+        "api_image_id": "sha256:a0f36585264bdceabf6be37ae3d7d140831980a301882de601d54511e2bc8340",
+        "api_pod_name": "gpu-platform-api-6b8b65b5fd-4pvk4",
+        "api_pod_uid": "2bab6365-ce8f-4c69-a569-629da7843d0f",
+        "api_service_uid": "596324b5-c107-4a5b-86a7-7affeee23253",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+        "node_ready": true,
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "service_target_port": "https"
+      }
+    }
+  },
+  "actual_product_image": "v0.259",
+  "audited_at_utc": "2026-10-04T03:00:06.547870+00:00",
+  "authorization": {
+    "additional_drop_in_read_reply_received": false,
+    "relay_destination_approval_not_repeated": true,
+    "same_pilot_issuer_subjects_TTL3600_renewal_approved": true,
+    "same_root_config_two_existing_helpers_read_approved": true
+  },
+  "baseline_commit": "3324015",
+  "checks": {
+    "diff_check": "passed",
+    "documentation": [
+      {"directory": "docs/design", "files": 325, "local_links": 3071, "missing_links": 0, "fences_balanced": true},
+      {"directory": "docs/handoff/sol-development", "files": 9, "local_links": 652, "missing_links": 0, "fences_balanced": true}
+    ],
+    "format": "passed-2-files",
+    "mypy": "passed-1-file-explicit-package-bases",
+    "ruff": "passed-2-files"
+  },
+  "contract": "gpu-platform-user-runtime-scope-evidence/v1",
+  "date_kst": "2026-10-04",
+  "evidence_level": "actual-isolated-pilot-user-read-and-root-import-classification-not-native-authority-or-settlement",
+  "first_release_complete": false,
+  "implementation": {
+    "existing_bounded_private_inspector_reused": true,
+    "fixed_exact_import_pattern_occurrences_only": true,
+    "new_collector_parser_enforcer_or_accounting_engine": false,
+    "normalization_glob_merge_additional_read": false,
+    "unknown_import_strings_redacted": true
+  },
+  "increment": "v0.276",
+  "next": {
+    "additional_read_reply_received": false,
+    "configuration_is_not_fence_or_return_authority": true,
+    "exact_additional_directory": "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d",
+    "read_only_scope": {
+      "existing_helpers_only": true,
+      "max_file_bytes": 1048576,
+      "max_files_per_node": 32,
+      "max_total_bytes_per_node": 4194304,
+      "memory_only": true,
+      "other_imports_socket_host_GPU_DB_changes": false
+    },
+    "ticket": "P1-O3"
+  },
+  "package_source": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "accounting_or_reservation_mutations": 0,
+    "capture_receipt_journal_bytes_unchanged": true,
+    "direct_managed_DB_connections_or_SQL": 0,
+    "frozen_hashes": 45,
+    "known_actual_tokens_and_private_keys_excluded_from_changes": true,
+    "metering_API_is_not_a_fresh_whole_native_ledger_query": true,
+    "new_PostgreSQL_started": false,
+    "original_hashes": 11,
+    "package_sources_changed": 0,
+    "product_API_worker_DB_PVC_RBAC_PSA_GPU_changes": 0,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "source_key_or_original_capture_Secret_read": false,
+    "sql_lock_hashes": 63
+  },
+  "proof_sha256": {
+    "auth-public.json": "f7fb88cde578ceb20da8399cad4a8114f433465986bb6b3f34c173f4d9ce7ef2",
+    "runtime-after.json": "fa46c0d5cf1392fde22f1cdb6dc061f22b08fc0222a76b8f5f277eb638b1fc42",
+    "runtime-before.json": "fa46c0d5cf1392fde22f1cdb6dc061f22b08fc0222a76b8f5f277eb638b1fc42",
+    "runtime-scope-accepted-public.json": "78cb0c493bd436255b5e4269f25177dfb3382c75b45d9fa58b82fe7ccb65ec7d",
+    "runtime-scope-final-public.json": "3ae95bae98cd91709f19a7d2b63609d61c37ad0777f9dff1ae5d1bea3d6a43bd",
+    "runtime-scope-pinned-public.json": "e6995256af080fdb3523577eb7ea605083b5d0ee972e76ca9c0a1687a8a4e270",
+    "runtime-scope-public.json": "af86e22ac2204ef0e3273d3bad23943770734ed11d66fef6a83294bbd4ebc9a4",
+    "user-cli-final-0.stdout": "e25dd80b5d913fbc8b485273c95651b1052e32c5ce9ab1a2a57eb8ff052efdfd",
+    "user-cli-final-1.stdout": "afe0bdc26981a61e083172ed87862cddb7ea5bced23099da0719728a2721ecca",
+    "user-cli-final-2.stdout": "04ae913ff81711b256a9436f832343b79bc96b03a19a90e7ced2304558d08357",
+    "user-cli-final-3.stdout": "7fd3f7a5bd420daeb29a943a5fbc85b037975fd6524b58ab105cc756e0fa8550",
+    "user-cli-final-4.stdout": "40732b70f24de651db22626b02b5a63d0749f67f8f48d4d21817fc489fabce7f",
+    "user-cli-final-5.stdout": "0476ac01d67bdc8b92399667aaf40ed1492e5dbc89fa5260763c59ad9b9b1215",
+    "user-cli-final-6.stdout": "55f87a9fde72dc39a22392918a35c964292415841aa0a7ebfd0e88cb1d02910b",
+    "user-read-public.json": "a051b9c0d378a6d0586d60720204136801c387ba49b1279177c42eaf2b2c3d3f"
+  },
+  "remaining": [
+    "whole-user-LWS-source-session-rank-Pod-identity-revocation-epoch-currentness",
+    "independent-allocation-fence-deadline-return-and-same-run-nonzero-central-settlement",
+    "supported-real-multinode-GPU",
+    "same-install-P2-P3",
+    "fixed-source-clean-full-RC"
+  ],
+  "schema": 62,
+  "source_sha256": {
+    "scripts/inspect_release_pilot_runtime.py": "37895fb0e2fc0be9fc27e247c068395107fc33e67340981cb3b615b422f535f8",
+    "tests/test_inspect_release_pilot_runtime.py": "dd632e265d39100d4ab5f5f1aa19191bb8fa76575ddf8a30de0dbfdb30803dc0"
+  },
+  "tests": {
+    "failures_not_counted_as_success": {
+      "non_draft_preflight_ServingNotDraft": 1,
+      "pytest_filename_error_exit4_executed0": 1,
+      "scratch_import_path_error": 1
+    },
+    "full": {
+      "collect_only": true,
+      "collected": 6202,
+      "executed": 0,
+      "log_sha256": "677b311334858f9c68566fc7648d27743b028dfed66a7d7c551b4536dfaa2336",
+      "passed": 0,
+      "seconds": 1.49
+    },
+    "new": 25,
+    "prior_passed_not_added": [
+      88,
+      160,
+      163,
+      173
+    ],
+    "related": {
+      "collected": 165,
+      "errors": 0,
+      "executed": 165,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 4,
+      "junit_seconds": 8.587,
+      "junit_sha256": "089e622cc23dd17aca4f62ad700e1c9fbe943277abc0ae3b528dcfe805369d85",
+      "passed": 165,
+      "pytest_seconds": 8.61,
+      "skipped": 0,
+      "warnings": 2
+    }
+  }
+}

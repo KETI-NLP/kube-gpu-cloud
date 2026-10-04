@@ -68,6 +68,14 @@ def test_known_selected_fields_do_not_export_imports_unknown_names_or_registry_c
     }
     assert result["root_required_plugin_count"] == 1
     assert result["imports_declared_count"] == 1 and result["imports_resolved"] is False
+    assert result["import_scope"] == {
+        "recognized_patterns": [],
+        "unrecognized_count": 1,
+        "paths_normalized": False,
+        "glob_expanded": False,
+        "imported_files_read": 0,
+        "additional_read_authorized": False,
+    }
     assert result["other_runtime_handler_count"] == 1
     assert result["recognized_runtime_handlers"] == [
         {
@@ -95,6 +103,76 @@ def test_omission_does_not_invent_enabled_disabled_or_validator_defaults():
     assert result["nri"]["default_validator"]["table_declared"] is False
     assert result["default_runtime"] == {"declared": False, "recognized_value": None}
     assert result["omitted_defaults_are_unknown"] is True
+    assert result["runtime_binary_or_active_config_verified"] is False
+
+
+@pytest.mark.parametrize("pattern", sorted(module.KNOWN_IMPORT_PATTERNS))
+def test_import_scope_reports_only_exact_known_patterns_without_following(pattern, monkeypatch):
+    raw = ("version = 3\nimports = " + json.dumps([pattern]) + "\n").encode()
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Imports must not cause filesystem or process access")
+
+    monkeypatch.setattr(os, "open", forbidden)
+    monkeypatch.setattr(subprocess, "run", forbidden)
+    monkeypatch.setattr(socket, "socket", forbidden)
+    result = module.project(raw, checksum(raw))
+    assert result["import_scope"]["recognized_patterns"] == [{"index": 0, "pattern": pattern}]
+    assert result["import_scope"]["unrecognized_count"] == 0
+    assert result["import_scope"]["additional_read_authorized"] is False
+    assert result["import_scope"]["imported_files_read"] == 0
+    assert result["imports_resolved"] is False
+    assert result["allocation_authority_verified"] is result["launch_fence_verified"] is False
+
+
+@pytest.mark.parametrize(
+    "pattern",
+    [
+        "../config.d/*.toml",
+        "config.d/../config.d/*.toml",
+        "config.d//*.toml",
+        "config.d/*.toml/",
+        "config.d/?.toml",
+        "config.d/[a-z]*.toml",
+        "config.d/{a,b}.toml",
+        "config.d/*.TOML",
+        "config.d/*.toml\x00",
+        "config.d/*.toml\n" + SECRET,
+        "/var/lib/rancher/rke2/agent/etc/containerd/config.d/" + SECRET + ".toml",
+        "https://private.example/" + SECRET,
+        "file:///etc/containerd/conf.d/*.toml",
+    ],
+)
+def test_import_scope_does_not_normalize_lookalikes_or_echo_arbitrary_strings(pattern):
+    raw = ("version = 3\nimports = " + json.dumps([pattern]) + "\n").encode()
+    result = module.project(raw, checksum(raw))
+    assert result["import_scope"]["recognized_patterns"] == []
+    assert result["import_scope"]["unrecognized_count"] == 1
+    assert result["import_scope"]["paths_normalized"] is False
+    assert SECRET not in json.dumps(result)
+
+
+def test_import_scope_preserves_occurrence_order_and_never_deduplicates():
+    pattern = "config.d/*.toml"
+    imports = ["/private/" + SECRET, pattern, "./config.d/*.toml", pattern]
+    raw = ("version = 3\nimports = " + json.dumps(imports) + "\n").encode()
+    result = module.project(raw, checksum(raw))
+    assert result["imports_declared_count"] == 4
+    assert result["import_scope"]["recognized_patterns"] == [
+        {"index": 1, "pattern": pattern},
+        {"index": 2, "pattern": "./config.d/*.toml"},
+        {"index": 3, "pattern": pattern},
+    ]
+    assert result["import_scope"]["unrecognized_count"] == 1
+    assert SECRET not in json.dumps(result)
+
+
+def test_maximum_import_scope_is_bounded_and_not_an_import_merge():
+    imports = ["config.d/*.toml"] * 256
+    raw = ("version = 3\nimports = " + json.dumps(imports) + "\n").encode()
+    result = module.project(raw, checksum(raw))
+    assert len(result["import_scope"]["recognized_patterns"]) == 256
+    assert result["imports_resolved"] is False
     assert result["runtime_binary_or_active_config_verified"] is False
 
 

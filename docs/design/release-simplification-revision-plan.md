@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.276 [사용자와 runtime 범위](release-pilot-user-runtime-scope-v0276.md)는 완료한 relay/설치를 반복하지
+않고 실제 사용자 API 상태와 O3 미해결 imports 경로를 확인했다. 같은 승인 인증 갱신은 자동 진행했고 기존 검사기만
+고정 문자열 분류로 보완했다. 새 parser/merge engine/회계기나 전역 정책 변경은 없다. 관련165/165·전체6,202 수집만,
+실제 ExecutionUnknown/ApiAbsent·hold Unknown/정산0은 보존한다. 추가 host 읽기는 정확한 config-v3.toml.d 범위로
+따로 제안했으며 아직 응답은 없다. 이 조사로 실제 집행/반환·비영 정산·P2/P3/RC 완료 조건을 완화하지 않는다.
+다음은 해당 범위 확인과 native 집행 검토·LWS 전체 현재성/정산·GPU·동일 설치 P2/P3이며 아래는 당시 이력이다.
+
 2026-10-04 v0.275 [실제 원본 relay](observation-node-relay-actual-v0275.md)는 R1/R4의 approved 실제 경로를
 완료했다. system 목적지 변경 승인 뒤 현재 대상/PSA/source/capture를 확인하고 native mount false 생략만 좁게
 보정했다. 계획/guard·journal/CAS/중앙 회계는 유지하며 namespace 정책을 낮추지 않았다. 실제 ACK/witness16·

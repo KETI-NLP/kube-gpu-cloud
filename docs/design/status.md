@@ -1,4 +1,24 @@
-# v0.275 현재 상태 — 실제 노드 원본 ACK와 재시작 수용
+# v0.276 현재 상태 — 사용자 LWS 상태와 runtime imports 범위
+
+2026-10-04 KST, 기준 `3324015`. [사용자와 runtime 범위](release-pilot-user-runtime-scope-v0276.md) 및
+[검증 기록](../evidence/release-pilot-user-runtime-scope-v0276-2026-10-04.json)을 우선한다. 승인된 같은 pilot OIDC
+갱신 뒤 고정 TLS/current target의 공식 사용자 CLI7개를 수용했다. 기존 배포는 ExecutionUnknown/revision6·그룹
+ApiAbsent·link/source/settlement0·hold Unknown이며 release/endpoint false다. 직접 DB/SQL·예약/회계 변경0이다.
+Draft가 아닌 배포의 preflight 거절은 별도 기록하며 Credit reserve 결과로 해석하지 않는다. owned tunnel2개는 종료했다.
+
+기존 안전한 runtime 검사기에 정확한 고정 imports 패턴/occurrence index만 추가했다. 신규25·최종4파일
+165/165/165·8.61초·exit0·실패/오류/건너뜀0·경고2, 전체6,202는 수집만이다. 승인된 동일 root config의 총16회
+메모리 읽기에서 두 node/boot/helper·같은 SHA를 확인했고 imports1의 정확한 목적지는
+`/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d/*.toml`이다. imports 파일/디렉터리·socket은 열지 않았다.
+이 선언과 이전 ACK를 실제 fence/기한/반환·사용자 정산으로 승격하지 않는다. SQL/lock63·원본11·동결45·원래
+capture/key/outbox/Gap·Unknown과 package v0.263·actual image v0.259/schema062를 유지했다.
+
+**다음 P1-O3는 위 정확한 디렉터리의 bounded 추가 읽기 범위 확정→현재 UID/권한→native 적용/집행 경로 검토**다.
+제안은 node별32파일·각1MiB/합계4MiB·메모리 전용이며 추가 읽기 응답은 아직 없다. 같은 relay/root 승인 질문은
+반복하지 않는다. 사용자 LWS 전체 현재성·독립 O3 증거/같은 실행의 비영 중앙 정산·지원 GPU 다중 노드·동일 설치
+P2/P3·고정 RC와 첫 배포판은 미완료다. 완료한 ACK/재시작·설치/rollout을 반복하지 않는다. 아래는 당시 이력이다.
+
+## v0.275 실제 노드 원본 ACK와 재시작 수용
 
 2026-10-04 KST, 기준 `724b97e`. [실제 relay 검증](observation-node-relay-actual-v0275.md)과
 [검증 기록](../evidence/observation-node-relay-actual-v0275-2026-10-04.json)을 우선한다. 사용자가 격리 system

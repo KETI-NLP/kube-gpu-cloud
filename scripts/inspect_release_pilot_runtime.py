@@ -45,6 +45,22 @@ KNOWN_PATHS = frozenset(
         "/usr/local/nvidia/toolkit/nvidia-container-runtime.legacy",
     }
 )
+# Exact spellings only: this classifies an already approved root read, not an
+# authorization to list directories, expand globs, or open any imported file.
+KNOWN_IMPORT_PATTERNS = frozenset(
+    {
+        "config.d/*.toml",
+        "./config.d/*.toml",
+        "/etc/containerd/conf.d/*.toml",
+        "/etc/containerd/conf.d/99-nvidia.toml",
+        "/etc/containerd/config.d/*.toml",
+        "/etc/containerd/config.d/99-nvidia.toml",
+        "/var/lib/rancher/rke2/agent/etc/containerd/config.d/*.toml",
+        "/var/lib/rancher/k3s/agent/etc/containerd/config.d/*.toml",
+        "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d/*.toml",
+        "/var/lib/rancher/k3s/agent/etc/containerd/config-v3.toml.d/*.toml",
+    }
+)
 
 
 def _check(value):
@@ -120,6 +136,18 @@ def project(raw, expected_sha256):
         "config_version": 3,
         "imports_declared_count": len(imports),
         "imports_resolved": False,
+        "import_scope": {
+            "recognized_patterns": [
+                {"index": index, "pattern": item}
+                for index, item in enumerate(imports)
+                if item in KNOWN_IMPORT_PATTERNS
+            ],
+            "unrecognized_count": sum(item not in KNOWN_IMPORT_PATTERNS for item in imports),
+            "paths_normalized": False,
+            "glob_expanded": False,
+            "imported_files_read": 0,
+            "additional_read_authorized": False,
+        },
         "root_required_plugin_count": len(_strings(config, "required_plugins")),
         "root_disabled_contains_exact_nri_id": NRI in _strings(config, "disabled_plugins"),
         "nri": {
