@@ -174,6 +174,7 @@ class ScopedRunc:
         bundle_pin,
         timeout=8,
         oci_deadline=None,
+        gpu_spec=None,
     ):
         try:
             require(type(target) is guard.RuntimeTarget and authority is not None)
@@ -205,6 +206,11 @@ class ScopedRunc:
                 oci_deadline = replace(oci_deadline)
                 require(oci_deadline.plan.target.sha256 == self.target_sha256)
             self.oci_deadline = oci_deadline
+            if gpu_spec is not None:
+                from gpu_platform_agent.gpu_device_spec import GPUSpec
+
+                require(type(gpu_spec) is GPUSpec and gpu_spec.target_sha256 == self.target_sha256)
+            self.gpu_spec = gpu_spec
         except Exception:
             raise NativeTransportError() from None
 
@@ -258,6 +264,7 @@ class ScopedRunc:
                 "bundle": self.bundle,
                 "bundle_pin": asdict(self.bundle_pin),
                 **deadline,
+                **({} if self.gpu_spec is None else {"gpu_spec_sha256": self.gpu_spec.sha256}),
             }
         )
 
@@ -302,6 +309,16 @@ class _Native:
                     require(hashlib.sha256(raw_spec).hexdigest() == target.spec_sha256)
                     if owner.oci_deadline is not None:
                         owner.oci_deadline.spec(raw_spec)
+                    if owner.gpu_spec is not None:
+                        from gpu_platform_agent.runtime_device_install import RuntimeDeviceInstaller
+
+                        device = getattr(owner.authority, "device_gate", None)
+                        require(
+                            type(device) is RuntimeDeviceInstaller
+                            and device.authority is owner.authority
+                            and device.policy_sha256 == owner.gpu_spec.policy.sha256
+                        )
+                        owner.gpu_spec.spec(raw_spec, target)
                     spec_info = file_identity(os.fstat(spec_fd))
                     descriptors.append(bundle_fd)
                     if operation == "create":
@@ -356,6 +373,9 @@ class _Native:
                                 hashlib.sha256(file_bytes(current_spec, 1024 * 1024)).hexdigest()
                                 == target.spec_sha256
                             )
+                            if owner.gpu_spec is not None:
+                                os.lseek(current_spec, 0, os.SEEK_SET)
+                                owner.gpu_spec.spec(file_bytes(current_spec, 1024 * 1024), target)
                         finally:
                             os.close(current_spec)
                 if self.observe:

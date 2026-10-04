@@ -1,4 +1,33 @@
-# v0.291 현재 상태 — 원래 device 정책과 실행 현재성
+# v0.292 현재 상태 — GPU 매핑과 실행 spec 제한
+
+2026-10-05 KST, 기준 `1012844`. [GPU 매핑과 실행 spec 제한](runtime-gpu-spec-v0292.md)과
+[검증 기록](../evidence/runtime-gpu-spec-v0292-2026-10-05.json)을 우선한다. full-GPU UUID/minor·원래 장치 inode/owner/rdev/
+boot를 현재 관측하고 선택한 exact policy와 OCI non-root·빈 capability·권한 상승 금지·readOnly root·승인 mount·별도
+namespace를 같은 target/native custody에 연결했다. GPU 신규 실행은 같은 원래 DeviceInstaller policy를 필수로 요구하며
+native 효과 전후 의미/매핑 검사를 수행한다. Known/Unresolved·owned 복구는 재관측/자동 gate 생성 없이 원래 이력을 유지한다.
+기존 journal/서명/bootstrap·중앙 usage/release·원장·Credit을 재사용하며 새 key/store/SQL/회계기는 없다.
+
+실제 pilot의 원래 helper·readOnly host mount에서 두 node의 XML UUID/minor와 장치 metadata를 읽었다. UVM major는
+workstation1 235, spark 500으로 고정값을 가정하지 않았다. standalone 조회이며 제품 sealed mapper의 actual 실행이나
+allocation/exclusivity가 아니다. vendor query는 driver 접근을 할 수 있으므로 GPU 접근0으로 표현하지 않는다.
+현재 source의 미부착 empty/rwm/2rules/64rules verifier8개와 원래 ID FD 회수·root query 불변도 확인했다.
+attach/task 이동·GPU 프로그램·host 파일/global config/helper spec·privilege·mount/Secret/DB/중앙 회계 변경0이다.
+정확한 rwm은 runtime 초기 device 준비용이고 app CAP_MKNOD는 부여하지 않는다. actual runc 준비/GPU 집행은 미수용이며
+deny는 기존 FD/context/DMA 회수·독립 fence·물리 반환 증거가 아니다. 실제 product image v0.259/schema062는 그대로다.
+
+신규81·안정화 후 focused342/342·47.45초, 최종 관련32파일 수집/실행/통과1,557/1,557/1,557·380.93초·실패/오류/건너뜀0·
+경고2다. 전체7,280은1.71초 수집만이며 중간/단일 시험을 최종 집계에 합산하지 않는다. fresh 완전 offline 제품7/의존성31/
+module7/console26·source/wheel payload527·별도 fresh wheel-only2모듈 import를 확인했다. Ruff/format8·mypy6·SQL/lock63·
+원본11·동결45·원래 capture/raw·기존 runtime11모듈/journal 계약을 대조했고 잔여 시험/새 /tmp PG/native process0이다.
+새 wheel은 actual pilot 미배포이며 로컬 BPF/OS/positive provider·device metadata는 fixture다.
+
+다음 P1-O3는 완료한 mapping/spec 계약을 actual exclusive producer/current provider와 API/worker/CRI scoped deployment에
+연결하고 GPU profile을 필수 공급하는 것이다. artifact/rootfs/명령·mount 내용/namespace inode·분리 host child/key/journal·
+system manager/native mount·주체/영향/rollback을 기존 pilot 승인에 대조한다. 같은 metadata/승인 질문은 반복하지 않는다.
+이어 actual attach/runc 초기 준비·GPU 허용/FD 우회·기한/재시작/단절/clock·전체 generation/thread/context 반환·같은 LWS
+기존 비영 정산, 지원 GPU 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC다. 첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.291 원래 device 정책과 실행 현재성
 
 2026-10-05 KST, 기준 `33b728f`. [device 정책과 실행 현재성](runtime-device-policy-v0291.md) 및
 [검증 기록](../evidence/runtime-device-policy-v0291-2026-10-05.json)을 우선한다. exact character major/minor r/w와

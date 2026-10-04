@@ -1,5 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.292 [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md): 원래 UUID/minor/rdev/inode/boot와
+승인된 OCI privilege/mount/namespace·같은 DeviceInstaller policy를 native custody/bootstrap에 연결했다. actual 두 node의
+metadata 읽기·미부착 verifier8개는 GPU 실행/allocation/fence/반환/정산이 아니다. **다음 P1-O3는 actual exclusive producer/
+current provider·필수 GPU profile을 공급하는 API/worker/CRI scoped 배포와 actual attach/runc 초기 준비/GPU/우회/기한/
+재시작/단절/clock/모든 generation·thread·context 반환**이다. artifact/명령·mount 내용/namespace inode·원래 host child/key/
+journal·system manager/native mount·영향/rollback을 기존 pilot 승인과 대조한다. 동일 metadata/승인 질문을 반복하지 않는다.
+이어 같은 LWS 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC이며 첫 배포판은 미완료다.
+
 2026-10-05 v0.291 [원래 device 정책](../../design/runtime-device-policy-v0291.md): 같은 journal/lease의 intent·원래 cgroup/program
 관측·Receipt와 신규 launch 현재성을 구현했다. 실제 x86_64/aarch64 미부착 verifier8개는 actual 집행/GPU 수용이 아니다.
 **다음 P1-O3는 exact GPU device mapping·privilege/spec 제한·exclusive allocation/current provider를 같은 custody에 연결한

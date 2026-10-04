@@ -1,5 +1,14 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.292은 [GPU 매핑과 실행 spec 제한](runtime-gpu-spec-v0292.md)을 우선한다. 실제 원래 두 helper/readOnly host 범위에서
+vendor XML UUID/minor·device lstat2exec와 현재 source 미부착 verifier2exec/8loads·원래 FD 회수를 수용했다. GPU 프로그램/
+attach/task 이동/host 파일·global config/helper spec·privilege·mount/Secret/DB/중앙 회계 변경0이다. vendor query 자체의
+driver 읽기는 있었다. 앞선 CSV 시도는 terminal 실패이며 구체 vendor 오류나 native 관측을 수용하지 않는다.
+로컬 GPU profile은 아직 actual producer/CRI factory가 필수 공급하는 배포 경로가 아니다. 다음은 exclusive producer/current
+provider·API/worker/CRI scoped 배포·같은 원래 artifact/rootfs/명령·managed mount 내용/namespace inode·분리 host child/key/
+journal·system manager/native mount/주체/타 workload 영향/rollback의 고정이다. 기존 격리 pilot 승인과 변경분을 대조하되
+동일 metadata/승인은 반복하지 않는다. 실제 attach/runc 준비/GPU 우회·기한/장애/전체 반환·같은 LWS 비영 정산은 미완료다.
+
 v0.291은 [원래 device 정책](runtime-device-policy-v0291.md)을 우선한다. 같은 signed journal/lease의 원래 cgroup/program pin과
 새 launch 검사만 추가했다. actual pilot 두 node의 미부착 LOAD/info·FD 회수8개는 verifier 증거이며 attach/task/GPU/host file/
 global config/helper spec·privilege·readOnly mount/Secret/DB/회계 변경은0이다. root cgroup에 정책을 부착하지 않았다.

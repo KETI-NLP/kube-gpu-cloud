@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.292 [GPU 매핑과 실행 spec 제한](runtime-gpu-spec-v0292.md)은 기존 custody/bootstrap/DeviceInstaller에 원래
+mapping과 OCI 의미 검사만 연결한다. 별도 회계/권위/store를 만들지 않고 legacy CPU와 Known/owned 복구 조건을 보존한다.
+exact runtime 초기 rwm과 app non-root/빈 capability/권한 상승 금지를 분리하여 불필요한 초기화 차단은 줄이되 wildcard/
+host mount/다른 GPU 권한을 열지 않는다. actual mapping·미부착 verifier를 actual 집행/반환으로 승격하지 않는다.
+다음은 필수 actual producer/provider·API/worker/CRI scoped 배포와 GPU/LWS, 동일 설치 P2/P3·고정 RC다. 완료한 로컬
+매핑/spec이나 같은 metadata/승인 질문을 반복하고 선택 기능을 추가해 첫 배포판 종료를 미루지 않는다.
+
 2026-10-05 v0.291 [원래 device 정책](runtime-device-policy-v0291.md)은 privileged bpftool/별도 daemon·store 대신 고정 UAPI와
 기존 journal/lease를 재사용한다. caller bytecode·wildcard·override/재시도는 받지 않고 원래 program을 fresh 검사한다.
 device deny와 Known/owned 복구는 source/만료로 불필요하게 막지 않으며 현재 권한과 원래 pin은 유지한다. 실제 두 node의

@@ -41,11 +41,15 @@ class CharacterRule:
 
     def __post_init__(self):
         check(all(type(v) is int and 0 <= v < 2**31 for v in (self.major, self.minor)))
-        check(type(self.access) is str and self.access in {"r", "w", "rw"})
+        check(type(self.access) is str and self.access in {"r", "w", "rw", "rwm"})
 
     @property
     def mask(self):
-        return (2 if "r" in self.access else 0) | (4 if "w" in self.access else 0)
+        return (
+            (2 if "r" in self.access else 0)
+            | (4 if "w" in self.access else 0)
+            | (1 if "m" in self.access else 0)
+        )
 
 
 @dataclass(frozen=True)

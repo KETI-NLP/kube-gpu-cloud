@@ -1,6 +1,7 @@
 """NVIDIA inventory and compute PID identity, without running GPU work or changing state."""
 
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from gpu_platform_evidence.node_observation import require
@@ -80,3 +81,36 @@ class NvidiaInventory:
             "gpu_uuids": sorted(ids),
             "processes": sorted(processes, key=lambda p: (p["gpu_uuid"], p["pid"])),
         }
+
+    def device_minors(self):
+        """Full-GPU UUID/minor observations, never allocation or exclusivity.
+
+        Minor Number is present in Linux XML; it is not assumed to be a
+        supported selective CSV property. Unsupported/absent/duplicate values
+        fail closed; external DTDs are not fetched by ElementTree.
+        """
+        raw = self.run([self.binary, "-q", "-x"])
+        require(type(raw) is bytes and 0 < len(raw) <= 1048576)
+        require(b"<!ENTITY" not in raw.upper())
+        root = ET.fromstring(raw)
+        require(root.tag == "nvidia_smi_log")
+        count = root.findtext("attached_gpus")
+        if type(count) is not str:
+            raise ValueError("InvalidGPUMinorCount")
+        require(type(count) is str and count.isdigit() and 0 < int(count) <= 64)
+        result = []
+        for gpu in root.findall("gpu"):
+            identity, minor = gpu.findtext("uuid"), gpu.findtext("minor_number")
+            if type(identity) is not str or type(minor) is not str:
+                raise ValueError("InvalidGPUMinor")
+            require(type(identity) is str and re.fullmatch(UUID, identity) is not None)
+            require(
+                type(minor) is str
+                and minor.isdigit()
+                and str(int(minor)) == minor
+                and 0 <= int(minor) < 255
+            )
+            result.append((identity, int(minor)))
+        require(len(result) == int(count))
+        require(len({v[0] for v in result}) == len({v[1] for v in result}) == len(result))
+        return tuple(sorted(result))

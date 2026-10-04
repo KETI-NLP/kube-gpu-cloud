@@ -149,6 +149,7 @@ def retain(handler, *, key_file):
                 "plan_sha256": handler.plan_sha256,
                 "custody_sha256": handler.custody_sha256,
                 "source_policy": source_policy(handler.head_reader),
+                **({} if native.gpu_spec is None else {"gpu_spec": native.gpu_spec.record()}),
             }
             raw = canonical(signed(key, DOMAIN, body))
             check(len(raw) <= MAX_BYTES)
@@ -174,11 +175,8 @@ def load(directory, expected_sha256):
         check(canonical(envelope) == raw)
         shape(envelope, "body signature")
         body = envelope["body"]
-        shape(
-            body,
-            "profile directory directory_pin key_file public_key target target_sha256 "
-            "native root_pin bundle_pin anchor_sha256 plan_sha256 custody_sha256 source_policy",
-        )
+        names = "profile directory directory_pin key_file public_key target target_sha256 native root_pin bundle_pin anchor_sha256 plan_sha256 custody_sha256 source_policy"
+        shape(body, names + (" gpu_spec" if "gpu_spec" in body else ""))
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
         key = key_at(body["key_file"])
@@ -191,6 +189,11 @@ def load(directory, expected_sha256):
         plan = DeadlinePlan(target, body["anchor_sha256"])
         check(target.sha256 == body["target_sha256"] and plan.sha256 == body["plan_sha256"])
         shape(body["native"], "binary binary_sha256 root bundle timeout")
+        gpu_spec = None
+        if "gpu_spec" in body:
+            from gpu_platform_agent.gpu_device_spec import GPUSpec
+
+            gpu_spec = GPUSpec.from_record(body["gpu_spec"])
         native = ScopedRunc(
             target,
             authority=object(),
@@ -198,6 +201,7 @@ def load(directory, expected_sha256):
             root_pin=DirectoryPin(**body["root_pin"]),
             bundle_pin=DirectoryPin(**body["bundle_pin"]),
             oci_deadline=OCIDeadline(plan, "/system.slice/" + plan.service),
+            gpu_spec=gpu_spec,
         )
         check(native.custody_sha256 == body["custody_sha256"])
         validate_policy(body["source_policy"])

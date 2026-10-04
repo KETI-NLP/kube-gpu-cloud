@@ -96,6 +96,15 @@ class RuntimeHandler:
                 # No query of a vanished source or OS timer for owned recovery.
                 if operation in guard.LAUNCH and lease.lookup() is None:
                     check(self.head_reader is not None)
+                    if self.native.gpu_spec is not None:
+                        from gpu_platform_agent.runtime_device_install import RuntimeDeviceInstaller
+
+                        device = self.authority.device_gate
+                        check(
+                            type(device) is RuntimeDeviceInstaller
+                            and device.authority is self.authority
+                            and device.policy_sha256 == self.native.gpu_spec.policy.sha256
+                        )
                     self.authority.native_deadline_gate = self.installer.launch_gate()
                 return self.native.invoke(operation, clock=self.clock)
         except Exception:

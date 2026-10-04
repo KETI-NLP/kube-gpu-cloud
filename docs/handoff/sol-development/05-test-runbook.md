@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.292 [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md): v0.291 관련31파일에
+`tests/test_gpu_device_spec.py`를 추가한32파일이다. 신규81은 exact rwm·OCI privilege/mount/namespace 거절·32경쟁·
+효과 전후 mapping/권한 철회·원래 descriptor 재개/Known/owned 복구·sealed ELF 고정 XML2query·boot/inventory/inode/time
+손실을 검증한다. OS/BPF/positive provider/device metadata는 local fixture이고 native ELF는 container/GPU가 아니다.
+안정화 후 focused342/342·47.45초, 전체7,280은1.71초 수집만이다. 초기323통과/1실패의 monkeypatch 호출 assertion은
+원래 mapper 별칭으로 보정했으며 경계를 완화하지 않았다. 중간324·focused 결과를 최종 관련 집계에 합산하지 않는다.
+최종 관련32파일 수집/실행/통과1,557/1,557/1,557·380.93초·실패/오류/건너뜀0·경고2다. fresh offline 제품7/의존성31/
+module7/console26·payload527·별도 fresh wheel-only2모듈 import도 확인했다. 최종 JUnit/source/wheel/actual receipt SHA는
+[검증 JSON](../../evidence/runtime-gpu-spec-v0292-2026-10-05.json)을 대조한다.
+actual standalone metadata 읽기2exec와 미부착 verifier2exec/8loads는 allocation/실제 attach/production sealed mapper/GPU
+실행 증거와 구분한다. 다음 필수 actual producer/API/worker/CRI·GPU/장애/LWS·동일 설치 P2/P3·RC를 수행한다.
+
 v0.291 [원래 device 정책](../../design/runtime-device-policy-v0291.md): v0.290의29파일에
 `tests/test_cgroup_devices.py`와 `tests/test_runtime_device_install.py`를 추가한 관련31파일이다. 신규225+40의 BPF/OS/current
 provider는 로컬 fixture이며 actual GPU 권한이 아니다. 최종 수집/실행/통과1,476/1,476/1,476·345.73초·실패/오류/건너뜀0·

@@ -1,5 +1,15 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.292 [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md)의 proof/wheel7은 /tmp/gp292.B96K41다.
+원래 mapping·approved root/mount/network namespace는 같은 signed bootstrap에 보존하며 restore에서 재관측/adopt하지
+않는다. Known/owned 복구는 사라진 launch map/gate 때문에 막지 않고 현재 권한/원래 pin은 유지한다. 신규 GPU launch는
+같은 원래 policy의 DeviceInstaller를 trusted provisioner가 다시 공급해야 한다. 키나 journal/descriptor를 새로 만들거나
+positive provider를 합성하지 않는다. 기존 CPU descriptor bytes는 유지하지만 구형 reader의 GPU field 전방 호환은 주장하지 않는다.
+actual 두 node metadata 원문과 미부착 verifier 원문은 각각 pilot-map-read.json·workstation1-verifier.json·spark-6bd6-verifier.json에
+보존한다. vendor query의 driver 읽기와 명시 device metadata reader open0을 구분한다. 신규 source/key/host child/unit/GPU
+프로그램·Unknown/Credit/slot 해제·원래 Gap 수정은 없다. 35DB 기동/migrate0이며 로컬 DB는 새 /tmp만 쓴다.
+다음 actual producer/필수 GPU profile의 API/worker/CRI scoped 배포·GPU/장애/전체 반환·LWS·동일 설치 P2/P3·RC로 진행한다.
+
 v0.291 [원래 device 정책](../../design/runtime-device-policy-v0291.md)의 private proof/wheel7은 /tmp/gp291.XFPxEw다.
 원래 journal/boot/plan/cgroup/program ID/tag/load_time을 재개하며 Unresolved를 재부착하거나 이름으로 adopt하지 않는다.
 Known 반환은 새 kernel 효과가 아니고, bootstrap 재개 뒤 device gate가 없으면 새 launch를 거절한다. trusted provisioner가

@@ -63,7 +63,7 @@ def test_closed_bytecode_access_matrix_no_block_mknod_or_wildcard(kind, major, m
         (-1, 0, "rw"),
         (0, -1, "r"),
         (True, 0, "rw"),
-        (1, 3, "rwm"),
+        (1, 3, "m"),
         (1, 3, "*"),
         (1, 3, "wr"),
         (2**31, 0, "r"),

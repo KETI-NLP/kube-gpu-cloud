@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.291:** [원래 device 정책](../../design/runtime-device-policy-v0291.md)와
+**최신 v0.292:** [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md)과
+[검증 기록](../../evidence/runtime-gpu-spec-v0292-2026-10-05.json)을 우선한다. 원래 mapping/승인 OCI와 exact device policy를
+같은 native custody/bootstrap에 보존하며 신규 launch 전후 현재성과 의미를 검사한다. 실제 두 node의 mapping 읽기와
+미부착 verifier8개는 allocation/fence/GPU 반환/정산 수용이 아니다. 다음은 actual exclusive producer/current provider·
+필수 GPU profile을 공급하는 API/worker/CRI scoped 배포와 GPU/장애/전체 반환·같은 LWS 비영 정산이다. 이어 다중 노드·
+동일 설치 P2/P3·고정 RC이며 첫 배포판은 미완료다. 동일 metadata/승인을 반복하지 않는다.
+
+**v0.291 이력:** [원래 device 정책](../../design/runtime-device-policy-v0291.md)와
 [검증 기록](../../evidence/runtime-device-policy-v0291-2026-10-05.json)을 우선한다. 같은 journal의 intent/원래 program/Receipt와
 새 launch의 device 현재성을 연결했다. 실제 두 node의 미부착 verifier8개·FD 회수는 attach/GPU/allocation/물리 반환/중앙 정산
 수용이 아니다. 새 key/store/회계기는 없고 구형 event reader 전방 호환을 주장하지 않는다. 다음 P1-O3는 exact GPU mapping·
