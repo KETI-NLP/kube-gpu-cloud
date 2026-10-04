@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.280 [고정 native 연결](../../design/scoped-native-runc-v0280.md): guard를 sealed ELF/subprocess·
+private root/bundle/spec/ID pin에 연결하고 native 준비 뒤 현재성·원래 start_before를 재검사한다. 신규69·관련256/256·
+전체6,438 수집만이며 개발 호스트 runc State2회는 actual node/GPU 집행이 아니다. 새 journal/중앙 권위/회계기는 없다.
+**다음 P1-O3는 기존 불변 dispatch의 실제 custody·current allocation/source head·독립 OS deadline 연결 및 CPU
+Create/Start·우회/단절/재시작·FD 검증**이다. concrete handler의 지속성/config/reload/rollback·system Pod 영향은
+기존 격리 pilot 승인과 대조한다. 같은 승인/읽기/ACK/설치를 반복하지 않는다. 실제 전체 generation/GPU 반환·
+LWS 전체 현재성·기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC·첫 배포판은 미완료다.
+
 2026-10-04 v0.279 [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md): 기존 LWS binding·원래 start_before/
 deadline·allocation 원문 SHA와 current provider custody를 잇는 Create/Start·Known/Unresolved·owned 복구/fresh State를
 로컬 구현했다. 기본 live backend/설치·기존 API/worker 연결·새 journal/authority/회계기는 없다.

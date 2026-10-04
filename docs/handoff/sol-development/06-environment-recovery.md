@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.280 [고정 native 연결](../../design/scoped-native-runc-v0280.md)의 JUnit/수집 요약/native State proof·보존 감사는
+`/tmp/gp280.mm5d86`에 보존한다. native ABI는 Linux libc/memfd/seals이며 거절 시 unsealed/disk 실행으로 fallback하지 않는다.
+설치 receipt의 root/bundle device/inode/owner/mode pin은 재시작에도 유지한다. replacement path를 다시 capture하여
+ownership을 재기준화하지 않는다. 같은 private writer custody를 유지하고 effect 뒤 spec 변경은 Unresolved로 보존한다.
+State/Kill/Delete 복구는 원래 bundle 부재를 허용하지만 현재 ownership/permission과 root pin은 요구한다.
+
+개발 호스트 runc1.3.5는 새 private `/tmp` root의 State2회/exit1·entry0·binary 불변만 검증했다. Create/Start/Kill/Delete·
+runtime socket·cluster/node·managed DB/GPU·source key/원래 Secret·회계/Unknown 변경0이다. 관련256/256·전체6,438 수집만·
+보존35DB 기동/migrate0·SQL/lock63·원본11·동결45·원래 capture receipt/journal을 유지했다. actual image는 v0.259/schema062다.
+다음은 기존 불변 dispatch의 실제 custody/head·독립 OS deadline 연결과 CPU Create/Start·우회/단절/재시작·FD 검증이다.
+실제 LWS/GPU 전체 반환·비영 정산·P2/P3/RC·첫 배포판은 미완료이며 아래는 당시 이력이다.
+
 v0.279 [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md)의 JUnit/수집 log·보존 감사는
 `/tmp/gp279.Ankmju`에 보존한다. actual cluster/node exec/config/socket·managed DB·source key/원래 Secret·GPU·정산
 접촉/변경0이고 개발 호스트 `runc --version`만 조회했다. 새 `/tmp` PostgreSQL/SQLite fixture는 실제 source/집행기가 아니다.

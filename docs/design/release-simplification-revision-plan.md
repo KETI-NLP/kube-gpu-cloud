@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.280 [고정 native 연결](scoped-native-runc-v0280.md)은 guard를 실제 ELF process에 연결하며 기존 provider
+lease·재개/실패 경계를 유지한다. 새 journal/권위/회계·임의 argv/기본 live grant를 만들지 않는다. 준비 뒤 현재성과
+원래 시작 기한을 다시 확인하며 Kill/Delete/State에는 vanished launch bundle을 불필요하게 요구하지 않는다.
+신규69·관련256/256·전체6,438 수집만이며 dev runc State2회는 actual fence/GPU/정산이 아니다.
+다음은 기존 불변 dispatch의 실제 custody/head·독립 OS deadline 및 CPU Create/Start·우회/단절/재시작·FD 검증이다.
+host 변경 영향은 concrete diff로 기존 pilot 승인에 대조하되 같은 승인 질문/읽기/ACK/설치를 반복하지 않는다.
+선택 기능 없이 실제 GPU/LWS·기존 비영 정산·동일 설치 P2/P3·고정 전체 RC의 첫 배포판 종료 조건을 유지한다.
+
 2026-10-04 v0.279 [사용자 runtime guard](scoped-runtime-guard-v0279.md)는 R1/R4의 신규 launch와 owned 복구 조건을
 provider 호출 경계에 적용한다. 새 grant/중앙 권위/회계기/journal schema는 없다. Known 무재실행·Unresolved
 무재시도·fresh read의 journal capacity 불필요와 fixed binding/현재성 검사를 유지한다. native/source 없는 현재

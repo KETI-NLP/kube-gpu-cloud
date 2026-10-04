@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.280 [고정 native 연결](../../design/scoped-native-runc-v0280.md): 신규69·최종8파일 수집/실행/통과256/256/256·
+21.88초·exit0·실패/오류/건너뜀0·경고2다. 전체6,438는1.45초 수집만이다. 초기 오류/실패와 선행61/151은 합산하지 않는다.
+native C fixture에 C compiler가 필요하다. 실제 ELF process를 실행하지만 custody는 SQLite 시험 fixture이며 live grant가 아니다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_scoped_runc.py tests/test_scoped_runtime_guard.py tests/test_allocation_lifecycle.py \
+  tests/test_allocation_outbox.py tests/test_release_outbox.py tests/test_authority_acceptance.py \
+  tests/test_authority_relay.py tests/test_user_lws_compiler.py
+```
+
+새 `/tmp` PostgreSQL만 사용한다. 개발 호스트 runc State2회는 pytest 수와 분리하며 actual node·container 생성·GPU 수용이 아니다.
+다음은 기존 불변 dispatch custody/head·독립 OS deadline과 CPU Create/Start·우회/단절/재시작·FD 검증이다.
+실제 전체 GPU 반환·LWS 비영 정산·P2/P3와 source 고정 전체 RC는 남는다.
+
 v0.279 [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md): 신규82·최종7파일 수집/실행/통과
 187/187/187·19.91초·exit0·실패/오류/건너뜀0·경고2다. 전체6,369는1.61초 수집만이다. focused68·초기181통과/
 fixture 오류2와 중간 결과는 더하지 않는다. 새 `/tmp` PostgreSQL과 SQLite fixture·native spy이며 live 집행이 아니다.

@@ -1,0 +1,150 @@
+{
+  "actual_product_image": "v0.259",
+  "actual_this_increment": {
+    "cluster_requests_or_node_exec": 0,
+    "developer_native_State": {
+      "State_native_invocations": 2,
+      "allocation_authority_or_independent_deadline_or_physical_release_or_settlement_verified": false,
+      "binary_sha256": "56aaf8a44af012c1d2751b98d241154bda90afed5aae9983bcc0cbc85e2007f4",
+      "binary_unchanged": true,
+      "container_creation_or_Start_or_Kill_or_Delete": false,
+      "evidence_level": "developer-native-State-only-under-test-fixture-custody",
+      "native_exit_codes": [
+        1,
+        1
+      ],
+      "node_or_runtime_socket_or_GPU_access": false,
+      "private_tmp_bundle_entries": 0,
+      "private_tmp_root_entries": 0,
+      "runc_version": "1.3.5"
+    },
+    "host_runtime_config_socket_or_GPU_accessed": false,
+    "managed_DB_or_original_Secret_source_key_accessed": false,
+    "node_binary_identity_or_Create_Start_compatibility_verified": false,
+    "production_accounting_Unknown_mutations": 0
+  },
+  "baseline_commit": "8b686b4",
+  "checks": {
+    "diff_check": "passed",
+    "format": "passed-3-files",
+    "mypy": "passed-2-source-files",
+    "ruff": "passed-3-files"
+  },
+  "contract": "gpu-platform-scoped-native-transport-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "evidence_level": "native-ELF-process-under-injected-fixture-custody-not-installed-runtime-authority",
+  "documentation_checks": [
+    {"directory": "docs/design", "fences_balanced": true, "files": 329, "local_links": 3103, "missing_links": 0},
+    {"directory": "docs/handoff/sol-development", "fences_balanced": true, "files": 9, "local_links": 672, "missing_links": 0}
+  ],
+  "first_release_complete": false,
+  "implementation": {
+    "Known_no_native_replay_Unresolved_no_retry": true,
+    "allocation_deadline_physical_release_settlement_verified": false,
+    "default_live_provider_node_installation_API_worker_wiring": false,
+    "existing_guard_and_WorkloadBinding_target_reused": true,
+    "fixed_ELF_SHA_sealed_memfd_private_directory_pins_spec_SHA_container_ID": true,
+    "guard_currentness_and_clock_rechecked_after_native_preparation": true,
+    "new_journal_schema_central_authority_accounting_engine_or_SQL": false,
+    "no_shell_caller_argv_extra_flags_inherited_secret_environment_or_output": true,
+    "owned_recovery_fresh_State_do_not_require_original_bundle": true,
+    "post_effect_spec_change_is_Unknown_not_no_effect": true,
+    "production_current_source_head_native_journal_custody_independent_OS_deadline_connected": false,
+    "public_effect_entry_requires_same_provider_custody_and_durable_intent": true,
+    "same_UID_noncooperating_spec_writer_atomically_prevented": false
+  },
+  "increment": "v0.280",
+  "next": {
+    "CPU_Create_Start_bypass_disconnect_restart_FD_checks": true,
+    "concrete_host_install_persistence_rollback_impact_review": true,
+    "existing_immutable_dispatch_custody_current_allocation_source_head_independent_OS_deadline": true,
+    "same_read_ACK_install_and_approval_questions_not_repeated": true,
+    "ticket": "P1-O3"
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "actual_image_updated": false,
+    "agent_source_modules_added": 1,
+    "capture_receipt_journal_unchanged": true,
+    "frozen_hashes_verified": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes_verified": 11,
+    "private_key_or_bearer_in_changed_files_detected": false,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "scoped_processes_left": {
+      "native_adapter_process": 0,
+      "this_increment_active_pytest": 0,
+      "tmp_fixture_postgres": 0
+    },
+    "sql_lock_hashes_verified": 63
+  },
+  "remaining": [
+    "actual-full-generation-GPU-return",
+    "whole-user-LWS-currentness",
+    "same-execution-existing-nonzero-settlement",
+    "supported-multinode-GPU",
+    "same-install-P2-P3",
+    "fixed-clean-full-RC"
+  ],
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/scoped_runc.py": "955ddd380af636d1130f1d7572f229a5e844d3a5828a22b7dae4624c05f83649",
+    "packages/agent/src/gpu_platform_agent/scoped_runtime_guard.py": "4ea244613b4e8667e26537496cd288705d7aef9a0e53beb8937ad6f979dda3df",
+    "tests/fixtures/scoped_native_fixture.c": "b82d65f72d7d8c06d01017893395b60749e86032cc0636953d138f0c66a68b43",
+    "tests/test_scoped_runc.py": "8ff060243fac4f1e97d2498127e3774a2c21f2e540fd307f6e1a03e93c9074ca"
+  },
+  "tests": {
+    "coverage": [
+      "fixed-native-argv-and-FDs",
+      "sealed-executable-byte-custody",
+      "no-shell-script-or-secret-env-output",
+      "32-competitors-single-native-process",
+      "timeout-signal-nonzero-exit",
+      "Known-Unresolved-restart",
+      "finish-before-after-commit-response-loss",
+      "late-source-permission-fence-clock-start-window",
+      "nofollow-ancestor-root-bundle-spec-binary-identity-mode-hardlink-FIFO",
+      "post-effect-spec-change-retained-Unknown",
+      "fresh-State-and-owned-recovery-no-original-bundle",
+      "FD-leak-zero",
+      "existing-allocation-release-outbox-authority-relay-LWS"
+    ],
+    "full": {
+      "collect_only": true,
+      "collected": 6438,
+      "collection_summary_sha256": "6eb7dc0d7be866ce15fc17bd23c73b92e4f704ae7bbb09fac8153c32289b330b",
+      "executed": 0,
+      "passed": 0,
+      "seconds": 1.45
+    },
+    "new": 69,
+    "related": {
+      "collected": 256,
+      "errors": 0,
+      "executed": 256,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 8,
+      "junit_seconds": 21.856,
+      "junit_sha256": "4896b70f471667888897be55853bf709d8b35617052f0fb939abbca519a4183a",
+      "passed": 256,
+      "pytest_seconds": 21.88,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "superseded_not_added": {
+      "fixture_import_errors": 61,
+      "focused_passed": [
+        61,
+        151
+      ],
+      "initial_mapped_tmp_owner_fixture_errors": 61,
+      "missing_Python_memfd_wrapper_run": {
+        "failed": 15,
+        "passed": 46
+      }
+    }
+  }
+}

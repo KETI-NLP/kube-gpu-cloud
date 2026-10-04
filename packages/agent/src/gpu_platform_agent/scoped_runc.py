@@ -1,0 +1,296 @@
+"""Fixed native transport behind the existing runtime guard, not a live authority.
+
+Installation custody supplies directory pins and the binary hash. The provider
+must serialize all writers, native effects and revocation in its existing lease.
+This adapter neither supplies that lease nor installs an independent deadline.
+Native exit codes and CLI process termination never prove physical GPU return.
+"""
+
+import ctypes
+import fcntl
+import hashlib
+import math
+import os
+import signal
+import stat
+import subprocess
+from contextlib import ExitStack, contextmanager
+from dataclasses import dataclass, replace
+from datetime import UTC, datetime
+
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent import scoped_runtime_guard as guard
+
+
+class NativeTransportError(ValueError):
+    def __init__(self):
+        super().__init__("ScopedNativeTransportRejected")
+
+
+def require(value):
+    if not value:
+        raise NativeTransportError()
+
+
+def path_parts(path):
+    require(type(path) is str and path.startswith("/") and "\x00" not in path)
+    parts = path.split("/")[1:]
+    require(bool(parts) and all(part not in {"", ".", ".."} for part in parts))
+    return parts
+
+
+def directory_identity(info):
+    return info.st_dev, info.st_ino, info.st_uid, info.st_mode
+
+
+def file_identity(info):
+    return (
+        *directory_identity(info),
+        info.st_nlink,
+        info.st_size,
+        info.st_mtime_ns,
+        info.st_ctime_ns,
+    )
+
+
+@contextmanager
+def opened(path, *, directory):
+    """Walk every component without following symlinks, including ancestors."""
+    with ExitStack() as stack:
+        fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        stack.callback(os.close, fd)
+        parts = path_parts(path)
+        for index, part in enumerate(parts):
+            flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK
+            if index < len(parts) - 1 or directory:
+                flags |= os.O_DIRECTORY
+            fd = os.open(part, flags, dir_fd=fd)
+            stack.callback(os.close, fd)
+            info = os.fstat(fd)
+            if index < len(parts) - 1:
+                # Only the conventional sticky /tmp may be shared. Its owner
+                # can be namespace-mapped on a development host. Private leaf
+                # pins still prohibit rebasing after replacement/restart.
+                sticky_tmp = index == 0 and part == "tmp" and stat.S_IMODE(info.st_mode) == 0o1777
+                require(info.st_uid in {0, os.getuid()} or sticky_tmp)
+                require(not info.st_mode & 0o022 or sticky_tmp)
+        yield fd
+
+
+@dataclass(frozen=True)
+class DirectoryPin:
+    device: int
+    inode: int
+    owner: int
+    mode: int
+
+    @classmethod
+    def capture(cls, path):
+        """Read an installation receipt; does not grant runtime ownership."""
+        try:
+            with opened(path, directory=True) as fd:
+                info = os.fstat(fd)
+                require(info.st_uid == os.getuid() and not info.st_mode & 0o077)
+                return cls(*directory_identity(info))
+        except Exception:
+            raise NativeTransportError() from None
+
+    def matches(self, fd):
+        require(type(self) is DirectoryPin)
+        require(
+            directory_identity(os.fstat(fd)) == (self.device, self.inode, self.owner, self.mode)
+        )
+        require(self.owner == os.getuid() and not self.mode & 0o077)
+
+
+def file_bytes(fd, maximum, *, executable=False):
+    before = os.fstat(fd)
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1)
+    require(0 < before.st_size <= maximum)
+    require(before.st_uid in ({0, os.getuid()} if executable else {os.getuid()}))
+    require(not before.st_mode & (0o6022 if executable else 0o077))
+    require(not executable or before.st_mode & 0o111)
+    raw = bytearray()
+    while len(raw) <= maximum:
+        part = os.read(fd, min(65536, maximum + 1 - len(raw)))
+        if not part:
+            break
+        raw.extend(part)
+    require(len(raw) == before.st_size and file_identity(os.fstat(fd)) == file_identity(before))
+    return bytes(raw)
+
+
+@contextmanager
+def sealed_binary(path, expected):
+    """Execute exactly hashed ELF bytes, not a mutable pathname or script."""
+    with opened(path, directory=False) as source:
+        raw = file_bytes(source, 64 * 1024 * 1024, executable=True)
+        require(raw.startswith(b"\x7fELF") and hashlib.sha256(raw).hexdigest() == expected)
+    # Linux libc/UAPI, also supported by Python builds without os.memfd_create
+    # or fcntl's seal constants. No unsealed/disk fallback on kernel rejection.
+    create = ctypes.CDLL(None, use_errno=True).memfd_create
+    create.argtypes, create.restype = [ctypes.c_char_p, ctypes.c_uint], ctypes.c_int
+    fd = create(b"gpu-platform-native", 0x0001 | 0x0002)  # CLOEXEC | ALLOW_SEALING
+    require(fd >= 0)
+    try:
+        view = memoryview(raw)
+        while view:
+            size = os.write(fd, view)
+            require(size > 0)
+            view = view[size:]
+        os.fchmod(fd, 0o500)
+        fcntl.fcntl(
+            fd, 1033, 0x0008 | 0x0004 | 0x0002 | 0x0001
+        )  # ADD_SEALS: WRITE/GROW/SHRINK/SEAL
+        yield fd
+    finally:
+        os.close(fd)
+
+
+class ScopedRunc:
+    """No argv, target, extra flags, shell or authority can arrive per invocation.
+
+    Trusted installation must persist pins, not recapture them on every restart.
+    The exact spec's semantics/rootfs/dependencies must already be approved by
+    the provider; hashing an arbitrary OCI spec is not approval. Shared runtime
+    roots and ordinary user's writable bundles must not be configured here.
+    """
+
+    def __init__(
+        self,
+        target,
+        *,
+        authority,
+        binary,
+        binary_sha256,
+        root,
+        root_pin,
+        bundle,
+        bundle_pin,
+        timeout=8,
+    ):
+        try:
+            require(type(target) is guard.RuntimeTarget and authority is not None)
+            self.target = replace(
+                target,
+                binding=WorkloadBinding.model_validate_json(target.binding.model_dump_json()),
+            )
+            for path in (binary, root, bundle):
+                path_parts(path)
+            require(
+                root != bundle
+                and not root.startswith(bundle + "/")
+                and not bundle.startswith(root + "/")
+            )
+            require(not any(binary.startswith(path + "/") for path in (root, bundle)))
+            require(type(root_pin) is DirectoryPin and type(bundle_pin) is DirectoryPin)
+            sha(binary_sha256)
+            require(type(timeout) in {float, int} and math.isfinite(timeout) and 0 < timeout <= 30)
+            self.authority = authority
+            self.binary, self.binary_sha256 = binary, binary_sha256
+            self.root, self.root_pin = root, root_pin
+            self.bundle, self.bundle_pin = bundle, bundle_pin
+            self.timeout = timeout
+            self.target_sha256 = self.target.sha256
+        except Exception:
+            raise NativeTransportError() from None
+
+    def invoke(self, operation, *, clock=lambda: datetime.now(UTC)):
+        # The sole public effect entry enters currentness and durable custody.
+        return guard.invoke(
+            self.target, operation, authority=self.authority, native=_Native(self), clock=clock
+        )
+
+
+class _Native:
+    def __init__(self, owner):
+        self.owner = owner
+
+    def invoke_checked(self, target, operation, *, before_effect):
+        owner = self.owner
+        try:
+            require(target.sha256 == owner.target_sha256)
+            require(
+                type(operation) is str
+                and operation in guard.LAUNCH | guard.RECOVERY | guard.OBSERVE
+            )
+            with ExitStack() as stack:
+                root_fd = stack.enter_context(opened(owner.root, directory=True))
+                owner.root_pin.matches(root_fd)
+                binary_fd = stack.enter_context(sealed_binary(owner.binary, owner.binary_sha256))
+                args = [
+                    f"/proc/self/fd/{binary_fd}",
+                    "--root",
+                    f"/proc/self/fd/{root_fd}",
+                    operation,
+                ]
+                descriptors = [binary_fd, root_fd]
+                # Launch validates the original spec even for Start. Recovery
+                # and fresh State do not require a vanished original bundle.
+                if operation in guard.LAUNCH:
+                    bundle_fd = stack.enter_context(opened(owner.bundle, directory=True))
+                    owner.bundle_pin.matches(bundle_fd)
+                    spec_fd = os.open(
+                        "config.json",
+                        os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
+                        dir_fd=bundle_fd,
+                    )
+                    stack.callback(os.close, spec_fd)
+                    require(
+                        hashlib.sha256(file_bytes(spec_fd, 1024 * 1024)).hexdigest()
+                        == target.spec_sha256
+                    )
+                    spec_info = file_identity(os.fstat(spec_fd))
+                    descriptors.append(bundle_fd)
+                    if operation == "create":
+                        args.extend(["--bundle", f"/proc/self/fd/{bundle_fd}"])
+                args.extend(["--", target.container_id])
+                if operation == "kill":
+                    args.append("KILL")
+                before_effect()
+                # No inherited secrets, output, cwd, shell or caller flags.
+                with subprocess.Popen(
+                    args,
+                    pass_fds=tuple(descriptors),
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    cwd="/",
+                    env={"PATH": "/usr/bin:/bin", "LANG": "C"},
+                    start_new_session=True,
+                ) as child:
+                    try:
+                        code = child.wait(timeout=owner.timeout)
+                    except BaseException:
+                        # Stop only this CLI process group. A container may
+                        # survive it; the durable outcome remains Unresolved.
+                        try:
+                            os.killpg(child.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        child.wait()
+                        raise
+                require(type(code) is int and 0 <= code <= 255)
+                with opened(owner.root, directory=True) as current_root:
+                    owner.root_pin.matches(current_root)
+                if operation in guard.LAUNCH:
+                    with opened(owner.bundle, directory=True) as current_bundle:
+                        owner.bundle_pin.matches(current_bundle)
+                        current_spec = os.open(
+                            "config.json",
+                            os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
+                            dir_fd=current_bundle,
+                        )
+                        try:
+                            require(file_identity(os.fstat(current_spec)) == spec_info)
+                            require(
+                                hashlib.sha256(file_bytes(current_spec, 1024 * 1024)).hexdigest()
+                                == target.spec_sha256
+                            )
+                        finally:
+                            os.close(current_spec)
+                return code
+        except Exception:
+            raise NativeTransportError() from None

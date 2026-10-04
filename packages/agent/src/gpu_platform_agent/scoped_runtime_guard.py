@@ -274,11 +274,28 @@ def invoke(target, operation, *, authority=None, native=None, clock=lambda: date
         with authority.lease(target, operation) as lease:
             initial = aware(clock())
             validate_current(lease.current(), target, launch=False, now=initial)
+
+            def dispatch(after):
+                # A fixed native adapter can do bounded binary/spec preparation
+                # first. Recheck under the SAME custody immediately before its
+                # process launch, so preparation cannot extend the start window.
+                def before_effect():
+                    final = aware(clock())
+                    check(final >= after, "RuntimeGuardClockRegressed")
+                    validate_current(lease.current(), target, launch=operation in LAUNCH, now=final)
+
+                checked = getattr(native, "invoke_checked", None)
+                return (
+                    checked(target, operation, before_effect=before_effect)
+                    if checked is not None
+                    else native.invoke(target, operation)
+                )
+
             if operation in OBSERVE:
                 # A live read is not an idempotent mutation result. Never cache
                 # state or require new writable journal capacity to observe it.
                 try:
-                    exit_code = native.invoke(target, operation)
+                    exit_code = dispatch(initial)
                     check(
                         type(exit_code) is int and 0 <= exit_code <= 255,
                         "RuntimeGuardOutcomeInvalid",
@@ -299,7 +316,7 @@ def invoke(target, operation, *, authority=None, native=None, clock=lambda: date
             validate_current(lease.current(), target, launch=operation in LAUNCH, now=immediate)
             # Do not retry any native failure, timeout or lost result here.
             try:
-                exit_code = native.invoke(target, operation)
+                exit_code = dispatch(immediate)
                 check(
                     type(exit_code) is int and 0 <= exit_code <= 255, "RuntimeGuardOutcomeInvalid"
                 )

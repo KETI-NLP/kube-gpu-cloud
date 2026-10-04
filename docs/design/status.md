@@ -1,4 +1,25 @@
-# v0.279 현재 상태 — 사용자 runtime 호출 guard 구현
+# v0.280 현재 상태 — 고정 native 실행 연결
+
+2026-10-04 KST, 기준 `8b686b4`. [고정 native transport](scoped-native-runc-v0280.md)와
+[검증 기록](../evidence/scoped-native-runc-v0280-2026-10-04.json)을 우선한다. 기존 guard에 binary SHA/sealed ELF·
+private root/bundle pin·원래 spec SHA·고정 container ID의 실제 subprocess 어댑터를 연결했다. 임의 argv/flag·shell/
+부모 비밀 환경/출력을 받지 않는다. 준비 뒤 같은 lease의 현재성과 원래 시작 기한을 재검사하며 timeout/signal/
+effect 뒤 변경은 Unresolved·Known은 무재실행이다. 새 journal/중앙 권위/회계기·기본 live provider는 없다.
+
+신규69·최종8파일 수집/실행/통과256/256/256·21.88초·exit0·실패/오류/건너뜀0·경고2다. 전체6,438는 수집만이다.
+실제 ELF fixture의32경쟁/native1회·준비 중 단절/기한 변경·실패/재개·FD 누수0과 기존 outbox/relay/LWS를 검증했다.
+개발 호스트 실제 runc1.3.5의 새 `/tmp` root State2회/exit1·entry0·binary 불변도 수용했다. container 생성·node/
+cluster/socket·GPU·managed DB·원래 Secret/key·회계 변경0이며 실제 Create/Start/GPU 권한 수용은 아니다.
+Ruff/format3·mypy2 통과·SQL/lock63·원본11·동결45·raw/key/outbox/Gap/Unknown·package v0.263·actual image v0.259/
+schema062를 유지한다. 새 source1개는 미배포이고 보존35DB 기동/migrate0이다. 초기/선행 시험은 최종 수에 합산하지 않는다.
+
+**다음 P1-O3는 기존 불변 dispatch journal의 실제 custody·current allocation/source head·독립 OS deadline 연결과
+CPU Create/Start·우회/단절/재시작·FD 검증**이다. concrete handler의 host 지속성/config/reload/rollback 영향을 기존
+격리 pilot 승인에 대조한다. 같은 읽기/ACK/설치와 승인 질문은 반복하지 않는다. 전체 generation/GPU 반환·LWS 전체
+현재성·같은 실행의 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 전체 RC/첫 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.279 사용자 runtime 호출 guard 구현
 
 2026-10-04 KST, 기준 `dab361b`. [Create Start guard](scoped-runtime-guard-v0279.md)와
 [검증 기록](../evidence/scoped-runtime-guard-v0279-2026-10-04.json)을 우선한다. 기존 사용자 LWS group/WorkloadBinding·

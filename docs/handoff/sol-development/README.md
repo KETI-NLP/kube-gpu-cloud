@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.279:** [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md)와
+**최신 v0.280:** [고정 native 연결](../../design/scoped-native-runc-v0280.md)과
+[검증 기록](../../evidence/scoped-native-runc-v0280-2026-10-04.json)을 우선한다. 기존 guard 아래에서 sealed ELF·
+root/bundle/spec/ID pin·실제 subprocess·준비 뒤 현재성 재검사와 실패 무재실행을 구현했다. 신규69·관련256/256·
+전체6,438 수집만이다. 개발 호스트 runc State2회이며 actual cluster/container/GPU·권한·정산 수용은 아니다.
+새 authority/journal/회계기·기본 live provider/설치·API/worker wiring은 없다. 다음은 기존 불변 dispatch custody·
+current source/allocation head·독립 OS deadline 연결과 CPU Create/Start·우회/단절/재시작·FD 검증이다.
+같은 승인 질문/읽기/ACK/설치를 반복하지 않는다. LWS/GPU 전체 반환·기존 비영 정산·P2/P3·RC/첫 배포판은 미완료다.
+
+**v0.279 이력:** [사용자 runtime guard](../../design/scoped-runtime-guard-v0279.md)와
 [검증 기록](../../evidence/scoped-runtime-guard-v0279-2026-10-04.json)을 우선한다. 기존 LWS binding/기한/원문 SHA와
 provider custody의 Create/Start·재개·복구 분리를 로컬 구현했다. 신규82·관련187/187·전체6,369 수집만이다.
 기본 live backend/노드 설치·API/worker 연결·새 journal/권위/회계기는 없으며 실제 집행/반환 수용은 아니다.
