@@ -25,7 +25,7 @@ int main(int argc, char **argv) {
         close(config);
         id_index = 7;
     } else if (!strcmp(argv[3], "kill")) {
-        if (argc != 7 || strcmp(argv[4], "--") || strcmp(argv[6], "KILL")) return 96;
+        if (argc != 7 || strcmp(argv[4], "--") || (strcmp(argv[6], "KILL") && strcmp(argv[6], "TERM"))) return 96;
     } else if (argc != 6 || strcmp(argv[4], "--")) return 97;
     if (strlen(argv[id_index]) != 64 || strspn(argv[id_index], "0123456789abcdef") != 64) return 98;
     char mode[20] = {0};

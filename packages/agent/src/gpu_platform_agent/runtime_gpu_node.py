@@ -80,6 +80,7 @@ class GPUNode:
                     "device-deny",
                     "create",
                     "start",
+                    "terminate",
                     "kill",
                     "delete",
                     "state",

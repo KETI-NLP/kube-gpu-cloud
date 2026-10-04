@@ -1,5 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.301 [LWS 명령 일치와 SIGTERM 복구](../../design/runtime-cri-lifecycle-v0301.md)는 기존 watchdog 원문/
+중앙 승인/handler/custody/bootstrap/journal을 재사용한 로컬 구현이다. LWS와 OCI의 동일 명령·별도 TERM/KILL 불변 작업·
+Owned 현재 권한/mTLS·경쟁/유실/재시작/복구를 연결했고 신규42·관련2,307통과를 확인했다. 전체7,753은 수집만이다.
+signal/CPU 종료·fixture를 GPU 전체 반환/fence/정산 수용으로 올리지 않는다. 구형 bytes·원래 Gap/Unknown·중앙 회계를 유지한다.
+**다음 P1-O3는 동일 CRI sole creator/provider·설치 소유 BinaryName 연결과 scoped 배포**다. 실제 shim bundle/PID/FD·
+rootfs/image/Secret/mount/CNI·선택된 cgroup 모드를 원래 custody에 연결하고, exact 설치/권한/host 영향/자격 목적지/
+재시작/타 workload 영향/rollback을 기존 승인에 직접 대조한다. 같은 승인·완료한 명령/TERM/KILL·metadata는 반복하지 않는다.
+이어 actual GPU/우회/장애/전체 반환·같은 LWS 비영 중앙 정산·지원 다중 노드/진척/ETA/중지/drain·동일 offline 설치
+P2/P3·고정 전체 RC다. 첫 배포판/전체 shim 호환성은 미완료며
+[최종 검증 기록](../../evidence/runtime-cri-lifecycle-v0301-2026-10-05.json)을 우선한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.300 [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)은 원래 handler/
 guard/journal/bootstrap에 닫힌 shim 요청과 같은 native Create의 PID fsync·non-TTY stdio를 연결한 로컬 구현이다.
 Unknown/현재 권한/clock·owned cleanup과 기존 중앙 회계는 유지한다. **다음 P1-O3는 실제 sole CRI creator/provider와

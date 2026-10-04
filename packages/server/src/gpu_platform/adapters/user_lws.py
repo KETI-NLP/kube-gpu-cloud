@@ -1,9 +1,9 @@
 """Pure two-node LWS compiler. Output is a private execution plan, never launch authority."""
 
 import hashlib
-from importlib.resources import files
 
 from gpu_platform_contracts.planning import DraftError, canonical
+from gpu_platform_contracts.serving_command import watchdog_argv
 from gpu_platform_contracts.serving_gateway import TLS_ROOT, serving_gateway_binding
 from gpu_platform_contracts.user_serving import UserServingDraft, serving_plan
 from gpu_platform_contracts.workload_bindings import SecretBinding, StorageBinding, WorkloadBinding
@@ -150,7 +150,6 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
         )
     storage = {(r.rank, r.storage_id): r for r in b.storage}
     name, labels = group_name(group["id"]), {OWNER: str(group["id"])}
-    guard = files("gpu_platform.domain").joinpath("serving_guard.py").read_text()
     templates: list[dict] = []
     for node in b.nodes:
         mounts: list[dict[str, str | bool]] = [{"name": "scratch", "mountPath": "/tmp"}]
@@ -225,13 +224,13 @@ def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):
                 )
             )
         resources = pod_resources(s, b)
-        argv = d.options.worker_argv if node.rank and d.options.worker_argv is not None else s.argv
+        command = watchdog_argv(d, b, node.rank)
         container = {
             "name": "engine",
             "image": images[node.architecture],
             "imagePullPolicy": "IfNotPresent",
-            "command": ["python3", "-u", "-c", literal(guard)],
-            "args": [str(b.deadline.timestamp()), *[literal(a) for a in argv]],
+            "command": [literal(a) for a in command[:4]],
+            "args": [literal(a) for a in command[4:]],
             "workingDir": s.working_directory,
             "env": env,
             "resources": {"requests": dict(resources), "limits": dict(resources)},

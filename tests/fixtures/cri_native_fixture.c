@@ -12,7 +12,8 @@ int main(int argc, char **argv) {
     int root = atoi(argv[2] + 14);
     int log = openat(root, "calls", O_WRONLY | O_CREAT | O_APPEND, 0600);
     if (log < 0) return 91;
-    dprintf(log, "%s\n", argv[3]); close(log);
+    const int term = !strcmp(argv[3], "kill") && !strcmp(argv[argc-1], "TERM");
+    dprintf(log, "%s\n", term ? "terminate" : argv[3]); close(log);
     if (getenv("GPU_PLATFORM_NATIVE_PRIVATE_TEST") ||
         strcmp(getenv("PATH"), "/usr/bin:/bin") || strcmp(getenv("LANG"), "C")) return 92;
     char mode[20] = {0};
@@ -55,7 +56,8 @@ int main(int argc, char **argv) {
     if (strlen(argv[index]) != 64 || strspn(argv[index], "0123456789abcdef") != 64) return 101;
     index++;
     if (!strcmp(argv[3], "kill")) {
-        if (index >= argc || strcmp(argv[index++], "KILL")) return 102;
+        if (index >= argc || (strcmp(argv[index], "KILL") && strcmp(argv[index], "TERM"))) return 102;
+        index++;
     }
     if (index != argc) return 103;
     if (!strcmp(argv[3], "state")) {

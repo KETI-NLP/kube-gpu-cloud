@@ -178,6 +178,8 @@ class _Lease:
         journal = self.authority.journal
         check(self.operation in contract.NATIVE_OPERATIONS and self.lookup() is None)
         operations = journal.state()["operations"]
+        if self.operation == "terminate":
+            check(not operations.keys() & {"kill", "delete"})
         if self.operation in guard.LAUNCH:
             # Local dispatch sequencing is not a physical fence/release fact.
             check(not (operations.keys() & guard.RECOVERY))

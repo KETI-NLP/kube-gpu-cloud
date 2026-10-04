@@ -10,7 +10,7 @@ PROFILE = "scoped-native-dispatch-v1"
 JOURNAL = b"gpu-platform:scoped-native-dispatch:v1\0"
 MAX_RECORDS = 10000
 MAX_BYTES = 64 * 1024 * 1024
-NATIVE_OPERATIONS = frozenset({"create", "start", "kill", "delete"})
+NATIVE_OPERATIONS = frozenset({"create", "start", "terminate", "kill", "delete"})
 UNIT_ROLES = frozenset({"anchor", "timer", "helper"})
 UNIT_CREATES = frozenset({"deadline-anchor", "deadline-timer"})
 UNIT_STOPS = frozenset("deadline-stop-" + role for role in UNIT_ROLES)
@@ -150,8 +150,15 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 and op == operation_id(binding, operation)
             )
             require(operation not in operations)
+            if operation == "terminate":
+                require(not operations.keys() & {"kill", "delete"})
             if operation in {"create", "start"}:
-                require(not (operations.keys() & ({"kill", "delete", "device-deny"} | UNIT_STOPS)))
+                require(
+                    not (
+                        operations.keys()
+                        & ({"terminate", "kill", "delete", "device-deny"} | UNIT_STOPS)
+                    )
+                )
                 if operations.keys() & DEVICE_OPERATIONS:
                     require(operations.get("device-allow", {}).get("exit_code") == 0)
                 if operations.keys() & UNIT_OPERATIONS:

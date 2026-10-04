@@ -10,6 +10,12 @@ from dataclasses import asdict, dataclass
 
 from gpu_platform_contracts.planning import revision_document
 from gpu_platform_contracts.runtime_program import program_intent_sha256
+from gpu_platform_contracts.serving_command import (
+    WATCHDOG_SHA256,
+    user_argv,
+    watchdog_argv,
+    watchdog_source,
+)
 from gpu_platform_contracts.user_serving import UserServingDraft
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha
@@ -40,9 +46,13 @@ class ServingProgram:
     draft_json: str
     options_sha256: str
     runtime_environment_json: str
+    watchdog_sha256: str | None = None
 
     def __post_init__(self):
         try:
+            if self.watchdog_sha256 is not None:
+                check(self.watchdog_sha256 == WATCHDOG_SHA256)
+                watchdog_source()
             sha(self.binding_sha256)
             sha(self.options_sha256)
             check(type(self.rank) is int and self.rank in {0, 1})
@@ -87,12 +97,17 @@ class ServingProgram:
         return program_intent_sha256(self.draft, target.binding, target.rank)
 
     def record(self):
-        return asdict(self) | {"profile": PROFILE}
+        value = asdict(self)
+        if self.watchdog_sha256 is None:
+            del value["watchdog_sha256"]
+        return value | {"profile": PROFILE}
 
     @classmethod
     def from_record(cls, value):
         try:
-            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            names = {"profile", *cls.__dataclass_fields__} - {"watchdog_sha256"}
+            check(type(value) is dict and set(value) in (names, names | {"watchdog_sha256"}))
+            check("watchdog_sha256" not in value or value["watchdog_sha256"] is not None)
             check(value["profile"] == PROFILE)
             return cls(**{k: v for k, v in value.items() if k != "profile"})
         except Exception:
@@ -115,6 +130,7 @@ class ServingProgram:
                 canonical(d.model_dump(mode="json")).decode(),
                 options_sha256,
                 canonical(runtime_environment).decode(),
+                WATCHDOG_SHA256 if target.binding.runtime_class is not None else None,
             )
             result.binding(target)
             return result
@@ -125,6 +141,7 @@ class ServingProgram:
         try:
             check(type(target) is RuntimeTarget and target.rank == self.rank)
             b, s = target.binding, self.draft.spec
+            check(self.watchdog_sha256 is None or b.runtime_class is not None)
             check(digest(b.model_dump(mode="json")) == self.binding_sha256)
             revision = hashlib.sha256(
                 b"gpu-platform:user-workload:v1\x00" + canonical(revision_document(s))
@@ -142,6 +159,14 @@ class ServingProgram:
         except Exception:
             raise RuntimeProgramError() from None
 
+    def command(self, target):
+        self.binding(target)
+        return (
+            user_argv(self.draft, self.rank)
+            if self.watchdog_sha256 is None
+            else watchdog_argv(self.draft, target.binding, self.rank)
+        )
+
     def spec(self, body, target):
         """Validate original OCI process/limits; annotations do not prove unpack.
 
@@ -151,12 +176,8 @@ class ServingProgram:
         """
         try:
             self.binding(target)
-            d = self.draft
-            s, process = d.spec, body["process"]
-            argv = (
-                d.options.worker_argv if self.rank and d.options.worker_argv is not None else s.argv
-            )
-            check(type(process["args"]) is list and process["args"] == list(argv))
+            s, process = self.draft.spec, body["process"]
+            check(type(process["args"]) is list and process["args"] == self.command(target))
             check(process["cwd"] == s.working_directory)
             env = process["env"]
             check(

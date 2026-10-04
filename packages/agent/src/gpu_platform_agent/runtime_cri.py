@@ -156,7 +156,12 @@ class CRIInvocation:
             check(len(items) == (2 if operation == "kill" else 1))
             container = items.pop(0)
             sha(container)
-            check(not items or items == ["9"] or items == ["KILL"])
+            if operation == "kill":
+                check(items[0] in {"9", "KILL", "SIGKILL", "15", "TERM", "SIGTERM"})
+                if items[0] in {"15", "TERM", "SIGTERM"}:
+                    operation = "terminate"
+            else:
+                check(not items)
             return cls(operation, container, global_options, operation_options)
         except Exception:
             raise CRIRuntimeError() from None
@@ -182,7 +187,7 @@ class CRIInvocation:
                     expected["--no-pivot"] = True
             elif self.operation == "delete" and cri.delete_force:
                 expected = {"--force": True}
-            elif self.operation == "kill" and cri.kill_all:
+            elif self.operation in {"terminate", "kill"} and cri.kill_all:
                 expected = {"--all": True}
             check(dict(self.options) == expected)
         except Exception:

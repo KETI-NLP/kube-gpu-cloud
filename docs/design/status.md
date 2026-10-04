@@ -1,4 +1,35 @@
-# v0.300 현재 상태 — 동일 CRI native 호출과 PID 입출력 연결
+# v0.301 현재 상태 — LWS 명령 일치와 SIGTERM 복구
+
+2026-10-05 KST, 기준 `dc63fda`, 개발 DB schema062. [설계](runtime-cri-lifecycle-v0301.md)와
+[검증 기록](../evidence/runtime-cri-lifecycle-v0301-2026-10-05.json)을 우선한다. LWS compiler·ServingProgram·최초 OCI가
+동일한 기존 watchdog/기한/사용자 argv를 사용하도록 연결했다. 공유 원문은 보존한 server 원문과 byte 동일·고정 SHA 검사를
+하며 기존 전체 LWS manifest도 네 입력에서 baseline과 byte 동일하다. 새 class-pinned program은 같은 custody/bootstrap에
+watchdog hash를 보존하고 새 GPU CRI launch/최초 공급에 필수다. 구형 직접 명령 record의 bytes와 원래 복구는 재해석하지 않는다.
+
+SIGTERM은 같은 signed journal의 별도 `terminate`, KILL은 기존 `kill`로 기록해 결과를 섞지 않는다. TERM Unresolved는
+재실행하지 않되 원래 KILL/Delete 복구는 가능하고, TERM intent 뒤 새 launch와 KILL/Delete 뒤 새 TERM은 막는다.
+중앙 Owned 권한 검사·GPU controller·상호 TLS를 같은 경로에 연결하며 현재 권한/ownership·멱등성/불변 이력과 기존
+usage/release·원장·Credit·원래 Gap/Unknown을 유지한다. signal 성공은 물리 반환이나 정산 권위가 아니다.
+
+최종 고정 소스 관련58파일 수집/실행/통과2,307/2,307/2,307·실패/오류/건너뜀0이다. 비중복18/20/20파일에서
+754/508/1,045개가 통과했고 세 terminal exit0·경고각2다. 신규42개를 포함한다. 중간289통과·113통과/5fixture 실패·
+18통과/1fixture 실패와 진단1실패는 최종에 합산하지 않는다. 전체329파일7,753개는 수집만이며 전체 회귀 통과가 아니다.
+로컬 sealed ELF·signed journal·own CPU watchdog 종료·새 /tmp PG/API/auth/UoW·loopback TLS는 실제 실행했지만
+OS/BPF/current/allocation/Kubernetes는 fixture다. 실제 runc/CRI/GPU/독립 fence/물리 반환 수용이 아니다.
+
+fresh 완전 offline wheel7/의존성31/module7/console26·추가 fresh wheel-only module4와 watchdog 원문·source/wheel
+payload541, Ruff/format21·mypy14, SQL/lock63·원본11·동결45·capture/raw·다른 baseline package 보존을 확인했다.
+최종 시험/새 /tmp PG 잔여 process0·보존35DB 기동/migrate0이다. 이번 실제 pilot 접촉·cluster/host/runtime/helper·
+Secret/GPU/managed DB/중앙 회계·원래 source/key/outbox/Gap/Unknown 변경0이다. 새 wheel/provider/BinaryName은 미배포다.
+
+**다음 P1-O3는 동일 CRI의 sole creator/provider와 설치 소유 BinaryName 연결·scoped 배포**다. 실제 shim bundle/PID/FD·
+rootfs/image/Secret/mount/CNI와 선택된 cgroup 모드를 원래 custody에 일치시키고 exact 대상/권한/host 영향/자격 목적지/
+재시작·타 workload 영향/rollback을 기존 pilot 승인에 직접 대조한다. 같은 승인·완료한 명령 일치/TERM/KILL·metadata는
+반복하지 않는다. 이어 actual GPU/우회/장애/전체 generation/thread/FD/context/DMA 반환·같은 LWS 비영 중앙 정산·
+지원 다중 노드/진척/ETA/중지/drain·동일 offline 설치 P2/P3·고정 전체 RC다. 전체 shim 호환성·첫 팀 배포판은 미완료다.
+systemd-cgroup/TTY/exec/extra FD 등은 여전히 거절한다. 아래는 당시 이력이다.
+
+## v0.300 동일 CRI native 호출과 PID 입출력 연결
 
 2026-10-05 KST, 기준 `ceffaf4`, 개발 DB schema062. [설계](runtime-cri-native-io-v0300.md)와
 [검증 기록](../evidence/runtime-cri-native-io-v0300-2026-10-05.json)을 우선한다. 닫힌 shim 호출을 원래 RuntimeHandler/

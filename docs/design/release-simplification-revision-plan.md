@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.301 [LWS 명령 일치와 SIGTERM 복구](runtime-cri-lifecycle-v0301.md)는 기존 watchdog·중앙 승인·
+handler/custody/bootstrap/journal을 재사용하며 새 회계/권위/key/SQL·자동 runtime 배포를 만들지 않는다. 새 실행과
+원래 복구 조건을 분리하고 TERM/KILL 결과를 별도 불변 작업으로 보존한다. 구형 record는 자동 업그레이드하지 않는다.
+로컬 fixture/CPU 종료를 actual GPU/전체 반환/정산으로 대체하지 않는다. 다음은 동일 CRI sole creator/provider와
+BinaryName·실제 shim bundle/PID/FD/rootfs/mount/CNI·선택 cgroup 모드의 scoped 배포다. exact 영향·권한·자격 목적지/
+재시작·타 workload 영향/rollback을 기존 승인과 직접 대조하며 같은 승인·완료한 명령/TERM/KILL·metadata는 반복하지 않는다.
+이어 actual GPU/전체 반환·같은 LWS 비영 중앙 정산·지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC까지 유지한다.
+선택 기능으로 첫 배포판 종료 조건을 미루지 않으며 아래는 당시 이력이다.
+
 2026-10-05 v0.300 [동일 CRI native 호출과 PID 입출력](runtime-cri-native-io-v0300.md)은 원래 handler/guard/
 bootstrap/journal을 재사용한다. 새 source/key/권위/회계/SQL·자동 배포나 중복 runc는 없다. caller 옵션을 닫고 같은
 Create의 PID fsync·non-TTY stdio를 연결하며 Known/Unresolved와 현재 권한/clock·owned cleanup 분리를 유지한다.

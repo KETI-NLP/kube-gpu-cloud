@@ -252,11 +252,7 @@ def prepare_bundle(
         storage_current(api, target)
         draft = program.draft
         spec = draft.spec
-        argv = (
-            draft.options.worker_argv
-            if target.rank and draft.options.worker_argv is not None
-            else spec.argv
-        )
+        argv = program.command(target)
         selected = {"/dev/nvidia" + str(dict(mapping.gpus)[g]) for g in approval.devices} | {
             "/dev/nvidiactl",
             "/dev/nvidia-uvm",
@@ -427,6 +423,10 @@ def _create_node(
     authority = None
     try:
         check(type(bundle) is InitialBundle and callable(current_reader) and callable(clock))
+        if cri is not None:
+            from gpu_platform_contracts.serving_command import WATCHDOG_SHA256
+
+            check(bundle.gpu_spec.program.watchdog_sha256 == WATCHDOG_SHA256)
         check(
             type(head_reader) is RuntimeAllocationHeadReader
             and head_reader.target_sha256 == bundle.target.sha256

@@ -10,6 +10,7 @@ OPERATIONS = frozenset(
     {
         "create",
         "start",
+        "terminate",
         "kill",
         "delete",
         "state",

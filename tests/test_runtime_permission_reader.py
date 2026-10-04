@@ -75,6 +75,7 @@ def test_revocation_between_Create_and_Start_keeps_Known_and_owned_Kill_Delete(
             with pytest.raises(tls.control.RuntimeControlError):
                 caller.dispatch(nodes.request(n, "start"))
             assert not caller.dispatch(nodes.request(n, "create"))["native_invoked"]
+            assert caller.dispatch(nodes.request(n, "terminate"))["native_invoked"]
             assert caller.dispatch(nodes.request(n, "kill"))["native_invoked"]
             assert caller.dispatch(nodes.request(n, "delete"))["native_invoked"]
 

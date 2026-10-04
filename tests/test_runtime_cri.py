@@ -228,7 +228,7 @@ def test_exact_target_and_recovery_semantics_not_silently_rewritten(setup, which
     if which == "container":
         argv[-1] = "f" * 64
     elif which == "signal":
-        argv[-1] = "15"
+        argv[-1] = "19"
     elif which in {"force", "all"}:
         argv.remove("--" + which)
     else:

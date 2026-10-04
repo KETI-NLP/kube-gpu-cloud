@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.300:** [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)을 우선한다.
+**최신 v0.301:** [LWS 명령 일치와 SIGTERM 복구](../../design/runtime-cri-lifecycle-v0301.md) 및
+[검증 기록](../../evidence/runtime-cri-lifecycle-v0301-2026-10-05.json)을 우선한다. 같은 watchdog/사용자 명령을 LWS와
+OCI에 연결하고 TERM/KILL을 기존 signed journal의 별도 작업으로 보존한다. Owned 현재 권한·상호 TLS·원래 복구와
+중앙 회계/Unknown을 유지한다. 신규42·관련2,307통과와 전체7,753 수집만은 로컬 ELF/CPU/API/새 /tmp PG·fixture 증거다.
+actual provider/BinaryName/CRI/GPU 수용은 아니다. 다음 P1-O3는 실제 shim bundle/PID/FD/image/mount/CNI·선택 cgroup
+모드와 동일 sole creator/provider 연결·scoped 배포·GPU/전체 반환·같은 LWS 비영 중앙 정산이다. 같은 승인·완료한 명령/
+TERM/KILL·metadata를 반복하지 않으며 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC는 유지한다.
+
+**v0.300 이력:** [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)을 우선한다.
 닫힌 shim 요청을 원래 handler/guard/journal에 연결하며 같은 Create의 PID fsync와 non-TTY 표준 입출력, 원래
 bootstrap·Known/Unresolved·현재 권한/clock·owned cleanup을 보존한다. 신규76·관련2,265통과와 전체7,711 수집만은
 로컬 ELF/API/새 /tmp PG 및 fixture OS/BPF/current/Kubernetes 증거다. actual provider/BinaryName/CRI/GPU 수용은 아니다.

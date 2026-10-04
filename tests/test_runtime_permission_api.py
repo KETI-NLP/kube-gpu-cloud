@@ -138,12 +138,23 @@ def test_revoked_then_restored_user_cannot_revive_old_launch_but_operator_owned_
     assert post(h, request(target, phase="Owned", operation="state")).status_code == 200
 
 
-def test_current_operator_revocation_also_blocks_owned_recovery(h, target):
+@pytest.mark.parametrize("operation", ["kill", "terminate"])
+def test_current_operator_revocation_also_blocks_owned_recovery(h, target, operation):
     assert principal(h, disabled=False, admin=True, key="second-admin").status_code == 200
     assert (
         principal(h, target=OPERATOR, disabled=True, admin=True, token=h.token).status_code == 200
     )
-    assert post(h, request(target, phase="Owned", operation="kill")).status_code == 401
+    assert post(h, request(target, phase="Owned", operation=operation)).status_code == 401
+
+
+def test_terminate_is_owned_only_and_never_changes_central_accounting(h, target):
+    before = counts(h)
+    assert post(h, request(target, operation="terminate")).status_code == 422
+    value = request(target, phase="Owned", operation="terminate")
+    response = post(h, value)
+    assert response.status_code == 200, response.text
+    contract.response(response.json(), value)
+    assert before == counts(h)
 
 
 def test_cancel_fences_new_generation_but_retains_original_owned_policy_read(

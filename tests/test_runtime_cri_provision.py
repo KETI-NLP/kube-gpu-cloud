@@ -1,6 +1,8 @@
 """Mandatory image/program factory and original bootstrap; providers are fixtures."""
 
 import json
+from dataclasses import replace
+from pathlib import Path
 
 import pytest
 import test_runtime_provision as fixtures
@@ -35,6 +37,9 @@ def test_first_original_custody_requires_typed_cri_and_keeps_full_program_image(
         runtime_environment=json.loads(old.runtime_environment_json),
     )
     bundle = provision.prepare_bundle(target, **kwargs)
+    assert json.loads(Path(bundle.directory, "config.json").read_bytes())["process"][
+        "args"
+    ] == kwargs["program"].command(bundle.target)
     factory = fixtures.factory_kwargs(bundle, inputs, tmp_path)
     options = CRINativeOptions("/run/containerd/runc/k8s.io", no_new_keyring=True)
     if bad:
@@ -55,3 +60,26 @@ def test_first_original_custody_requires_typed_cri_and_keeps_full_program_image(
         assert fixtures.fixtures.calls(inputs[-1]) == []
     finally:
         node.handler.authority.close()
+
+
+def test_legacy_direct_class_program_cannot_be_new_CRI_custody(inputs, tmp_path):
+    target, kwargs, *_ = inputs
+    target = class_target(target)
+    old = kwargs["program"]
+    pinned = ServingProgram.prepare(
+        target,
+        old.draft,
+        options_sha256=old.options_sha256,
+        runtime_environment=json.loads(old.runtime_environment_json),
+    )
+    kwargs["program"] = replace(pinned, watchdog_sha256=None)
+    bundle = provision.prepare_bundle(target, **kwargs)
+    factory = fixtures.factory_kwargs(bundle, inputs, tmp_path)
+    key_before = Path(factory["key_file"]).read_bytes()
+    with pytest.raises(provision.ProvisionError):
+        provision.create_node(
+            bundle, **factory, cri=CRINativeOptions("/run/containerd/runc/k8s.io")
+        )
+    assert not factory["journal_directory"].exists()
+    assert Path(factory["key_file"]).read_bytes() == key_before
+    assert fixtures.fixtures.calls(inputs[-1]) == []

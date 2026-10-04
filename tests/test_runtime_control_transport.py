@@ -162,9 +162,11 @@ def test_real_mutual_TLS_controller_reuses_original_GPU_handler(prepared, certif
         assert created["native_invoked"]
         assert not caller.dispatch(nodes.request(n, "create"))["native_invoked"]
         assert caller.dispatch(nodes.request(n, "start"))["native_invoked"]
+        assert caller.dispatch(nodes.request(n, "terminate"))["native_invoked"]
+        assert not caller.dispatch(nodes.request(n, "terminate"))["native_invoked"]
         assert caller.dispatch(nodes.request(n, "kill"))["native_invoked"]
         assert caller.dispatch(nodes.request(n, "delete"))["native_invoked"]
-        assert len(calls) == 5
+        assert len(calls) == 7
         assert all(
             not created[k]
             for k in [

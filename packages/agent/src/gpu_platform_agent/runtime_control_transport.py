@@ -29,6 +29,7 @@ OPERATIONS = frozenset(
         "device-deny",
         "create",
         "start",
+        "terminate",
         "kill",
         "delete",
         "state",

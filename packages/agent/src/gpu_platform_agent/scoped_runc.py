@@ -300,7 +300,7 @@ class _Native:
                     f"/proc/self/fd/{binary_fd}",
                     "--root",
                     f"/proc/self/fd/{root_fd}",
-                    operation,
+                    "kill" if operation == "terminate" else operation,
                 ]
                 descriptors = [binary_fd, root_fd]
                 # Launch validates the original spec even for Start. Recovery
@@ -341,11 +341,11 @@ class _Native:
                 if owner.cri is not None:
                     if operation == "delete" and owner.cri.delete_force:
                         args.append("--force")
-                    if operation == "kill" and owner.cri.kill_all:
+                    if operation in {"terminate", "kill"} and owner.cri.kill_all:
                         args.append("--all")
                 args.extend(["--", target.container_id])
-                if operation == "kill":
-                    args.append("KILL")
+                if operation in {"terminate", "kill"}:
+                    args.append("TERM" if operation == "terminate" else "KILL")
                 before_effect()
                 if operation == "create" and owner.cri is not None:
                     try:

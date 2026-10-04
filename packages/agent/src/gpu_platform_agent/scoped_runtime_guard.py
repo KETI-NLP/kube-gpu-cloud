@@ -15,7 +15,7 @@ from gpu_platform_evidence.allocation_lifecycle import NodeScope
 from gpu_platform_evidence.node_observation import sha, uuid
 
 LAUNCH = frozenset({"create", "start"})
-RECOVERY = frozenset({"kill", "delete"})
+RECOVERY = frozenset({"terminate", "kill", "delete"})
 OBSERVE = frozenset({"state"})
 ERRORS = frozenset(
     {

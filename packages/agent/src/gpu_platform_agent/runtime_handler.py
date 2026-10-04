@@ -97,6 +97,10 @@ class RuntimeHandler:
                 if operation in guard.LAUNCH and lease.lookup() is None:
                     check(self.head_reader is not None)
                     if self.native.gpu_spec is not None:
+                        if self.native.cri is not None:
+                            from gpu_platform_contracts.serving_command import WATCHDOG_SHA256
+
+                            check(self.native.gpu_spec.program.watchdog_sha256 == WATCHDOG_SHA256)
                         from gpu_platform_agent.runtime_device_install import RuntimeDeviceInstaller
 
                         device = self.authority.device_gate
