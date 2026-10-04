@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.297 [이미지와 실제 rootfs 검증](runtime-image-rootfs-v0297.md)은 기존 GPU spec/custody/bootstrap에
+내용 검사를 추가하며 새 권위 store·journal/key·SQL·회계·UI를 만들지 않는다. containerd/CRI unpack을 재구현하거나
+호스트 전체 런타임을 수정하지 않는다. 원래 v1/v2와 Known/owned 복구를 보존하되 새 실제 factory는 program/image를
+필수 공급해야 한다. 같은 pilot 승인은 직접 읽고 대조하여 반복 요청하지 않는다. 다음 실제 producer/worker/CRI의 scoped
+배포·GPU/전체 반환·같은 LWS 비영 중앙 정산·지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC의 범위를 유지한다.
+파일 hash·fixture 통과를 allocation/fence·immutable snapshot·실제 클러스터 수용으로 축소 해석하지 않는다. 아래는 당시 이력이다.
+
 2026-10-05 v0.296 [사용자 프로그램 연결](runtime-user-program-v0296.md)은 기존 native 검사·bootstrap·중앙 조회에 원래
 사용자 draft/options를 연결한다. 새로운 승인 store·key/journal·SQL·회계·UI를 추가하지 않는다. 이미 승인한 pilot 범위는
 정확한 대상/영향을 제가 직접 읽고 대조하며 동일 승인을 다시 요청하지 않는다. 실제 producer/worker/CRI에 이 program과

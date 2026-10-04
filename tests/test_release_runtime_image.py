@@ -102,11 +102,13 @@ def test_exact_image_has_only_offline_nonroot_readonly_checks_and_reopens(inputs
     first = verify(inputs, runner)
     assert first == verify(inputs, runner)
     assert first["source_wheel_installed_payload_files"] == 14
-    assert first["console_entry_points_executed"] == 25
+    consoles = {name for entries in audit.ENTRY_POINTS.values() for name in entries}
+    assert first["console_entry_points_executed"] == len(consoles)
     assert first["runtime_dependencies"] == 1
     assert first["release_candidate_accepted"] is False
     assert first["live_cluster_contacted"] is False
-    assert len(calls) == 56
+    assert len(calls) == 2 * (len(consoles) + 3)
+    assert {Path(command[-2]).name for command in calls if command[-1] == "--help"} == consoles
     for command in calls:
         if command[1] != "run":
             continue

@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.297 [이미지와 실제 rootfs 검증](../../design/runtime-image-rootfs-v0297.md)은 `test_runtime_image.py`와
+`test_runtime_image_native.py`를 사용한다. v0.296 관련48파일에 이2파일과 기존 `test_nri_s1_oci_layers.py`,
+`test_release_runtime_image.py`를 더한52파일을 최종 관련 범위로 고정한다. manifest/config ID 혼동·압축/비압축 SHA·
+arch/index·whiteout·binary xattr·실제 파일 변조/race·32경쟁·Known/Unresolved·원래 image bootstrap 복원을 시험한다.
+초기 umask/fixture/charset 실패·직접 중단한 preliminary 회귀·구형 CLI 개수 기대값 실패와 focused를 최종에 합산하지 않는다.
+최종52파일은 서로 겹치지 않는27/25파일 두 process로 나누고 각기 별도 새 /tmp PostgreSQL·private tmp fixture를 사용한다.
+원래 실행의 terminal 결과를 둘 다 읽으며 두 JUnit 합계 시간은 wall time이 아니다. 새 /tmp DB/API·
+loopback TLS·sealed ELF·실제 로컬 파일과 합성 OCI/OS/BPF/source/allocation provider를 구분한다. 전체 수집은 실제 통과가 아니다.
+최종 A1,073/1,073·674.39초, B1,022/1,022·676.76초·exit0·실패/오류/건너뜀0·경고각2로 관련 고유2,095개가 통과했다.
+집중113/113·13.49초는 더하지 않고 전체323파일7,541은 수집만이다. source/JUnit/wheel SHA와 offline 설치·payload537·
+원본 보존·잔여 process0은 [검증 JSON](../../evidence/runtime-image-rootfs-v0297-2026-10-05.json)과 최신 status에서 대조한다.
+다음 실제 producer/worker/CRI 필수 program/image·Secret/mount/network 공급·scoped 배포/GPU/전체 반환·같은 LWS 비영 정산·
+지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC를 검증한다. 아래는 당시 이력이다.
+
 v0.296 [사용자 프로그램 연결](../../design/runtime-user-program-v0296.md)의 신규 시험은 `test_runtime_program.py`,
 `test_runtime_program_api.py`, `test_runtime_program_transport.py`다. v0.295 관련45파일에 이3파일을 더한48파일을 사용한다.
 source/시험 안정화 후 같은 최종 회귀의 terminal 결과를 끝까지 읽으며 초기 sandbox/socket/fixture 오류·중간 통과를 최종에

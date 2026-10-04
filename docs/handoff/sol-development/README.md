@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.296:** [사용자 프로그램과 원래 GPU 실행 연결](../../design/runtime-user-program-v0296.md)과
+**최신 v0.297:** [승인된 이미지와 실제 실행 파일 내용](../../design/runtime-image-rootfs-v0297.md)을 우선한다.
+[검증 기록](../../evidence/runtime-image-rootfs-v0297-2026-10-05.json)은 최종 관련2,095통과와 전체7,541 수집만을 구분한다.
+offline OCI manifest/index·config·압축/압축 해제 layer digest와 실제 rootfs의 파일·권한·소유·xattr·link 관계를 대조하고
+원래 program과 함께 GPU v3 custody/bootstrap에 보존한다. 실행 전후 검사·Known 무재실행·Unresolved 무재시도와 v1/v2
+bytes는 유지한다. 실제 GPU allocation/fence·immutable rootfs/mount/Secret/network 소유를 대신하지 않는다.
+다음 P1-O3는 실제 exclusive producer/current native provider·worker/CRI factory의 필수 program/image 공급과 scoped 배포·
+GPU/전체 반환·같은 LWS 기존 비영 정산이다. 이어 지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC이며 첫 배포판은 미완료다.
+
+**v0.296 이력:** [사용자 프로그램과 원래 GPU 실행 연결](../../design/runtime-user-program-v0296.md)과
 [검증 기록](../../evidence/runtime-user-program-v0296-2026-10-05.json)을 우선한다. 원래 draft/options와 rank별 명령·literal
 환경·CPU/메모리·storage mount mode를 GPU OCI/custody/bootstrap·기존 중앙 권한 조회에 연결했다. Secret 값·image/rootfs 내용·
 mount/namespace 실제 소유·독점 할당 권위를 대신 검증하지 않는다. 기존 v1 bytes는 유지하고 새 v2를 자동 배포/승격하지 않는다.

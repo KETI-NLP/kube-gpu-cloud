@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.297은 [이미지와 실제 rootfs 검증](runtime-image-rootfs-v0297.md)을 우선한다. offline OCI digest 사슬과 실제 파일 내용·
+소유/권한/xattr/link·원래 root inode를 기존 GPU v3 custody와 실행 전후 검사에 연결했다. local tmp decompression 외 실제
+host/global runtime/helper mount·privilege/Secret/managed DB/GPU/중앙 회계는 변경하지 않았다. 독립 allocation/fence나
+immutable filesystem 권위는 아니다. 다음 실제 producer/worker/CRI factory가 이 program/image와 Secret/mount/network
+custody를 필수 공급하도록 exact artifact/child/key/journal/listener·주체·권한·타 workload 영향/rollback을 기존 isolated
+pilot 승인과 직접 대조한다. 같은 승인/metadata/diagnostic을 반복하지 않으며 실제 GPU/전체 반환/LWS 정산은 미수용이다.
+
 v0.296은 [사용자 프로그램 연결](runtime-user-program-v0296.md)을 우선한다. 기존 GPU native custody/bootstrap·중앙 권한
 조회에 원래 draft/options·rank별 명령과 자원 검사를 추가했으며 실제 host/global runtime/helper mount·privilege·Secret/
 managed DB/GPU·중앙 회계 변경0이다. image reference/annotation이나 Secret 이름·mount mode를 내용 검증으로 대체하지 않는다.

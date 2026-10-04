@@ -1,5 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.297 [이미지와 실제 rootfs 검증](../../design/runtime-image-rootfs-v0297.md)은 원래 program/image를
+기존 GPU v3 custody/bootstrap·native 실행 전후 검사에 연결한 로컬 구현이다. archive digest만 확인하는 검사가 아니며
+실제 파일 내용·metadata·xattr·link 관계도 검사한다. fixture image/OS/BPF/source는 실제 GPU 권위나 immutable snapshot이 아니다.
+**다음 P1-O3는 실제 exclusive producer/current native provider와 worker/CRI factory가 program/image·Secret resolver·managed
+mount/network custody를 필수 공급하는 scoped 배포**다. 기존 격리 pilot 승인과 exact 대상·권한·영향·rollback을 직접 대조하고
+같은 승인/metadata/diagnostic은 반복하지 않는다. 실제 GPU/우회/독립 기한/재시작·단절/clock/전체 FD/context/DMA 반환·같은 LWS
+기존 비영 중앙 정산을 수용한 뒤 지원 다중 노드·동일 설치 P2/P3·고정 전체 RC다. 첫 배포판은 미완료며 아래는 당시 이력이다.
+
 2026-10-05 v0.296 [사용자 프로그램과 원래 GPU 실행 연결](../../design/runtime-user-program-v0296.md)은 원래 draft/options·
 rank별 argv/literal 환경/자원을 기존 GPU OCI·signed bootstrap·중앙 현재 권한에 대조하는 로컬 구현이다. 선언된 image ref나
 Secret 이름·mount mode 일치가 실제 rootfs/Secret/mount 내용 검증 또는 독점 allocation 권위는 아니다.

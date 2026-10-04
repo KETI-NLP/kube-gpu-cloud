@@ -1,4 +1,36 @@
-# v0.296 현재 상태 — 사용자 프로그램과 원래 GPU 실행 연결
+# v0.297 현재 상태 — 승인된 이미지와 실제 실행 파일 검증
+
+2026-10-05 KST, 기준 `6596ec9`, DB schema062. [이미지와 실제 rootfs 검증](runtime-image-rootfs-v0297.md) 및
+[검증 기록](../evidence/runtime-image-rootfs-v0297-2026-10-05.json)을 우선한다. 원래 program의 manifest/index digest와
+OCI config·압축/압축 해제 layer 사슬을 실제 rootfs의 내용·권한·소유·xattr·symlink/hardlink 관계에 대조한다. 같은 GPU v3
+custody/bootstrap·native 실행 전후 검사에 보존하고 v1/v2 bytes·Known 무재실행·Unresolved 무재시도는 유지한다.
+pull/extract·새 권위/journal/key/SQL/회계·credential 발급이나 실제 배포는 없다. 내용 hash는 immutable snapshot·동시
+host writer 배제·독점 allocation/fence/물리 반환의 권위가 아니며 Secret/mount/network custody도 별도로 공급해야 한다.
+
+신규78개는 합성 OCI manifest/index/config/layer와 실제 로컬 파일·xattr/link·sealed ELF/journal, fixture OS/BPF/source/
+allocation provider를 사용한다. digest/config ID 혼동·arch·whiteout·binary xattr·변조/race·32경쟁·원래 image bootstrap
+복원과 Known/Unresolved를 검증했다. 관련 회귀에는 실제 API auth/새 /tmp PostgreSQL·loopback mTLS·기존 원장/Credit도 포함했다.
+기존 image 설치 시험의 구형 CLI25/호출56 기대값을 현재 승인된 entry point 목록과 실제 호출 집합 대조로 고쳤다.
+이번에 제품 CLI를 추가하지 않았다. 초기 umask/fixture/charset 실패·preliminary 중단·첫 관련2,094통과/1실패는 최종에 합산하지 않는다.
+
+고정 소스/시험의 최종 관련52파일 수집/실행/통과는2,095/2,095/2,095·실패/오류/건너뜀0이다. 서로 겹치지 않는 A27파일
+1,073/1,073·674.39초와 B25파일1,022/1,022·676.76초를 병렬 실행했고 둘 다 terminal exit0·경고각2다. 두 JUnit 합계
+1,351.086초는 wall time이 아니다. 집중113/113·13.49초는 최종에 더하지 않는다. 전체323파일7,541은 수집만이며 전체 회귀
+통과가 아니다. fresh 완전 offline 제품7/의존성31/module7/console26·source/wheel payload537와 별도 fresh wheel-only module7
+import, Ruff/format5·mypy2를 확인했다. SQL/lock63·원본11·동결45·capture/raw·기존 패키지의 GPUSpec 국소 변경 외 tracked
+파일을 보존했다. 기존 중앙 회계/journal/OS/source/bootstrap 구현은 변경하지 않았다. 최종 증분 pytest/새 /tmp PG/native 잔여 process0이다.
+
+실제 cluster/host/global runtime/helper mount·privilege/GPU/Secret/managed DB·중앙 usage/release/원장/Credit·원래 source/key/
+outbox/Gap/Unknown 변경0이며35DB 기동/migrate0이다. product v0.259/schema062는 v0.293 당시 이력이지 이번 재조회가 아니다.
+새 wheel은 실제 pilot 미배포이며 실제 GPU 계산·독립 allocation/fence·전체 반환·같은 LWS 비영 정산·첫 배포판 수용은 미완료다.
+
+다음 P1-O3는 실제 exclusive producer/current native provider와 worker/CRI factory가 이 program/image·Secret resolver·managed
+mount/network custody를 필수 공급하는 scoped 배포다. exact artifact/child/key/journal·listener/credential 목적지·권한·타
+workload 영향/rollback을 기존 isolated pilot 승인과 직접 대조하고 같은 승인/metadata/diagnostic은 반복하지 않는다.
+실제 GPU/우회/독립 기한/재시작·단절/clock/모든 generation/thread/FD/context/DMA 반환·같은 LWS 기존 비영 중앙 정산을
+수용한 뒤 지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC로 이어간다. 아래는 당시 이력이다.
+
+## v0.296 사용자 프로그램과 원래 GPU 실행 연결
 
 2026-10-05 KST, 기준 `fc3e78b`, DB schema062. [사용자 프로그램 연결](runtime-user-program-v0296.md)과
 [검증 기록](../evidence/runtime-user-program-v0296-2026-10-05.json)을 우선한다. 원래 사용자 draft/options·rank별 argv/cwd·

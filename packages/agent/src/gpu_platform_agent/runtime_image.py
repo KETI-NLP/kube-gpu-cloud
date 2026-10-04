@@ -1,0 +1,587 @@
+"""Verify offline OCI content against an unpacked, read-only runtime rootfs.
+
+No extraction, pull, grant, device access or new journal. The trusted provisioner
+supplies the original approved reference; the existing signed custody retains it.
+This verifies Linux amd64/arm64 OCI/Docker schema2 tar/gzip images, not arbitrary
+OCI artifacts, special files, sparse files, nested indexes or snapshot immutability.
+"""
+
+import gzip
+import hashlib
+import io
+import os
+import re
+import stat
+import tarfile
+import tempfile
+from dataclasses import asdict, dataclass
+from typing import Any
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.scoped_runc import opened, path_parts
+from gpu_platform_agent.strict_json import decode_json
+
+PROFILE = "runtime-image-rootfs/v1"
+MANIFESTS = {
+    "application/vnd.oci.image.manifest.v1+json",
+    "application/vnd.docker.distribution.manifest.v2+json",
+}
+INDEXES = {
+    "application/vnd.oci.image.index.v1+json",
+    "application/vnd.docker.distribution.manifest.list.v2+json",
+}
+CONFIGS = {
+    "application/vnd.oci.image.config.v1+json",
+    "application/vnd.docker.container.image.v1+json",
+}
+LAYERS = {
+    "application/vnd.oci.image.layer.v1.tar": False,
+    "application/vnd.oci.image.layer.v1.tar+gzip": True,
+    "application/vnd.oci.image.layer.nondistributable.v1.tar": False,
+    "application/vnd.oci.image.layer.nondistributable.v1.tar+gzip": True,
+    "application/vnd.docker.image.rootfs.diff.tar.gzip": True,
+    "application/vnd.docker.image.rootfs.foreign.diff.tar.gzip": True,
+}
+CHUNK = 1048576
+MAX_BYTES = 64 * 1024**3
+MAX_EXPANDED = 128 * 1024**3
+MAX_ENTRIES = 1000000
+
+
+class RuntimeImageError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeImageRootfsRejected")
+
+
+def check(value):
+    if not value:
+        raise RuntimeImageError()
+
+
+def relative(value, *, root=False):
+    check(type(value) is str and len(value.encode()) <= 4096 and "\x00" not in value)
+    check(not value.startswith("/"))
+    parts = value.rstrip("/").split("/")
+    while parts and parts[0] == ".":
+        parts.pop(0)
+    check(all(p and p not in {".", ".."} for p in parts))
+    check(parts or root)
+    return "/".join(parts)
+
+
+def identity(s):
+    return (
+        s.st_dev,
+        s.st_ino,
+        s.st_mode,
+        s.st_uid,
+        s.st_gid,
+        s.st_size,
+        s.st_nlink,
+        s.st_mtime_ns,
+        s.st_ctime_ns,
+    )
+
+
+class BoundedReads(io.RawIOBase):
+    """Bound tar's extension-header reads too, before tarfile allocates payloads."""
+
+    def __init__(self, source):
+        self.source = source
+
+    def read(self, size=-1):
+        check(type(size) is int and 0 <= size <= CHUNK)
+        return self.source.read(size)
+
+    def seek(self, *args):
+        return self.source.seek(*args)
+
+    def tell(self):
+        return self.source.tell()
+
+
+def hashed(source, *, maximum):
+    h, count = hashlib.sha256(), 0
+    while chunk := source.read(CHUNK):
+        count += len(chunk)
+        check(count <= maximum)
+        h.update(chunk)
+    return h.hexdigest(), count
+
+
+def descriptor(value, media):
+    check(type(value) is dict and value.get("mediaType") in media)
+    check(type(value.get("size")) is int and 0 < value["size"] <= MAX_BYTES)
+    check(
+        type(value.get("digest")) is str and re.fullmatch(r"sha256:[0-9a-f]{64}", value["digest"])
+    )
+    return "blobs/sha256/" + value["digest"][7:]
+
+
+def attributes(member):
+    check(all(type(v) is int and 0 <= v < 2**32 for v in (member.uid, member.gid, member.mode)))
+    check(member.mode <= 0o7777 and not member.issparse())
+    attrs = {}
+    for key, value in member.pax_headers.items():
+        if key == "hdrcharset":
+            check(value in {"BINARY", "ISO-IR 10646 2000 UTF-8"})
+        elif key.startswith("SCHILY.xattr."):
+            name = key[len("SCHILY.xattr.") :]
+            check(name and len(name.encode()) <= 255 and "\x00" not in name)
+            raw = value.encode("utf-8", "surrogateescape")
+            check(len(raw) <= 65536)
+            attrs[name] = raw.hex()
+        else:
+            # Unknown ACL/capability encodings must not silently disappear.
+            check(
+                key
+                in {
+                    "path",
+                    "linkpath",
+                    "mtime",
+                    "atime",
+                    "ctime",
+                    "uid",
+                    "gid",
+                    "uname",
+                    "gname",
+                    "size",
+                }
+            )
+    check(len(attrs) <= 64)
+    return {"mode": member.mode, "uid": member.uid, "gid": member.gid, "xattrs": attrs}
+
+
+def parent_path(tree, path):
+    """Resolve image symlinks virtually; never follow one in the host filesystem."""
+    pieces = path.split("/")
+    pending, turns = pieces[:-1], 0
+    done: list[str] = []
+    while pending:
+        part, pending = pending[0], pending[1:]
+        if part in {"", "."}:
+            continue
+        if part == "..":
+            check(done)
+            done.pop()
+            continue
+        at = "/".join(done + [part])
+        node = tree.get(at)
+        check(node is not None)
+        if node["type"] == "symlink":
+            turns += 1
+            check(turns <= 40)
+            link = node["target"]
+            if link.startswith("/"):
+                done = []
+            pending = link.split("/") + pending
+        else:
+            check(node["type"] == "directory")
+            done.append(part)
+    return "/".join(done + [pieces[-1]])
+
+
+def erase(tree, path, *, children=False):
+    for name in tuple(tree):
+        if name.startswith(path + "/") or not children and name == path or children and not path:
+            del tree[name]
+
+
+def layer_tree(source, tree):
+    """Lower-layer-only whiteouts, exact metadata and real hardlink relations."""
+    entries: list[tuple[str, dict[str, Any]]] = []
+    seen = set()
+    with tarfile.open(fileobj=BoundedReads(source), mode="r:") as archive:
+        for member in archive:
+            check(len(entries) < MAX_ENTRIES)
+            path = relative(member.name, root=True)
+            check(path not in seen)
+            seen.add(path)
+            attrs = attributes(member)
+            check(member.isdir() or member.isfile() or member.issym() or member.islnk())
+            if not path:
+                check(member.isdir())
+                continue  # OCI initial root attributes are not part of this profile.
+            basename = path.rsplit("/", 1)[-1]
+            if basename.startswith(".wh."):
+                check(member.isfile() and member.size == 0)
+                entries.append((path, {"type": "whiteout"}))
+            elif member.isdir():
+                check(member.size == 0)
+                entries.append((path, attrs | {"type": "directory"}))
+            elif member.issym():
+                check(
+                    member.size == 0
+                    and type(member.linkname) is str
+                    and member.linkname
+                    and "\x00" not in member.linkname
+                    and len(member.linkname.encode()) <= 4096
+                )
+                entries.append((path, attrs | {"type": "symlink", "target": member.linkname}))
+            elif member.islnk():
+                check(member.size == 0)
+                entries.append(
+                    (path, attrs | {"type": "hardlink", "target": relative(member.linkname)})
+                )
+            else:
+                payload = archive.extractfile(member)
+                check(payload is not None)
+                content, size = hashed(payload, maximum=MAX_BYTES)
+                check(size == member.size)
+                entries.append((path, attrs | {"type": "file", "size": size, "sha256": content}))
+    # Whiteouts apply before all new entries, independent of tar entry order.
+    lower = tree.copy()
+    for path, node in entries:
+        if node["type"] == "whiteout":
+            basename = path.rsplit("/", 1)[-1]
+            parent = path.rsplit("/", 1)[0] if "/" in path else ""
+            if parent:
+                parent = parent_path(lower, parent + "/placeholder").rsplit("/", 1)[0]
+            if basename == ".wh..wh..opq":
+                erase(tree, parent, children=True)
+            else:
+                check(basename[4:])
+                erase(tree, (parent + "/" if parent else "") + basename[4:])
+    pending = []
+    for path, node in entries:
+        if node["type"] == "whiteout":
+            continue
+        path = parent_path(tree, path)
+        old = tree.get(path)
+        if node["type"] != "directory" or old is None or old["type"] != "directory":
+            erase(tree, path)
+        if node["type"] == "hardlink":
+            target = parent_path(tree, node["target"])
+            other = tree.get(target)
+            if other is None:
+                pending.append((path, target, node))
+                continue
+            check(other["type"] == "file")
+            check(all(node[k] == other[k] for k in ("mode", "uid", "gid", "xattrs")))
+            tree[path] = other
+        else:
+            tree[path] = node
+        check(len(tree) <= MAX_ENTRIES)
+    while pending:
+        rest = []
+        for path, target, node in pending:
+            other = tree.get(target)
+            if other is None:
+                rest.append((path, target, node))
+            else:
+                check(other["type"] == "file")
+                check(all(node[k] == other[k] for k in ("mode", "uid", "gid", "xattrs")))
+                tree[path] = other
+        check(len(rest) < len(pending))
+        pending = rest
+
+
+def tree_digest(tree, groups):
+    by_group: dict[Any, list[str]] = {}
+    for path, key in groups.items():
+        by_group.setdefault(key, []).append(path)
+    return digest(
+        {
+            "profile": PROFILE,
+            "entries": {
+                p: n | ({"links": sorted(by_group[groups[p]])} if p in groups else {})
+                for p, n in sorted(tree.items())
+            },
+        }
+    )
+
+
+def archive_tree(path, reference, architecture):
+    """Verify manifest/index digest (NOT Docker ImageID), config and both hashes."""
+    try:
+        check(type(reference) is str and re.fullmatch(r"[^\s@]+@sha256:[0-9a-f]{64}", reference))
+        check(architecture in {"amd64", "arm64"})
+        with opened(path, directory=False) as fd, os.fdopen(os.dup(fd), "rb") as raw:
+            before = os.fstat(fd)
+            check(
+                stat.S_ISREG(before.st_mode)
+                and before.st_nlink == 1
+                and before.st_size <= MAX_BYTES
+            )
+            with tarfile.open(fileobj=BoundedReads(raw), mode="r:") as archive:
+                members: dict[str, tarfile.TarInfo] = {}
+                for m in archive:
+                    check(len(members) < MAX_ENTRIES)
+                    name = relative(m.name, root=True)
+                    check(name not in members and (m.isfile() or m.isdir()))
+                    check(m.size <= MAX_BYTES)
+                    members[name] = m
+
+                def blob(d, media, *, json=False):
+                    name = descriptor(d, media)
+                    m = members.get(name)
+                    check(m is not None and m.isfile() and m.size == d["size"])
+                    assert m is not None
+                    f = archive.extractfile(m)
+                    check(f is not None)
+                    h, size = hashed(f, maximum=CHUNK if json else MAX_BYTES)
+                    check("sha256:" + h == d["digest"] and size == d["size"])
+                    f = archive.extractfile(m)
+                    if json:
+                        assert f is not None
+                        return decode_json(f.read(CHUNK + 1), PROFILE)
+                    return f
+
+                def document(name):
+                    m = members.get(name)
+                    check(m is not None and m.isfile() and m.size <= CHUNK)
+                    assert m is not None
+                    f = archive.extractfile(m)
+                    check(f is not None)
+                    assert f is not None
+                    return decode_json(f.read(CHUNK + 1), PROFILE)
+
+                check(document("oci-layout") == {"imageLayoutVersion": "1.0.0"})
+                index = document("index.json")
+                check(
+                    type(index) is dict
+                    and type(index.get("schemaVersion")) is int
+                    and index["schemaVersion"] == 2
+                )
+                roots = index.get("manifests")
+                check(type(roots) is list and 0 < len(roots) <= 256)
+                root = [
+                    d
+                    for d in roots
+                    if type(d) is dict and d.get("digest") == reference.rsplit("@", 1)[1]
+                ]
+                check(len(root) == 1)
+                selected = root[0]
+                content = blob(selected, MANIFESTS | INDEXES, json=True)
+                if selected["mediaType"] in INDEXES:
+                    check(type(content) is dict and content.get("schemaVersion") == 2)
+                    check(content.get("mediaType", selected["mediaType"]) == selected["mediaType"])
+                    choices = content.get("manifests")
+                    check(type(choices) is list and 0 < len(choices) <= 256)
+                    matches = [
+                        d
+                        for d in choices
+                        if type(d) is dict
+                        and type(d.get("platform")) is dict
+                        and d["platform"].get("os") == "linux"
+                        and d["platform"].get("architecture") == architecture
+                    ]
+                    check(len(matches) == 1)
+                    selected = matches[0]
+                    platform = selected["platform"]
+                    check(platform.keys() <= {"os", "architecture", "variant"})
+                    check(
+                        platform.get("variant", "")
+                        in ({"", "v8"} if architecture == "arm64" else {""})
+                    )
+                    content = blob(selected, MANIFESTS, json=True)
+                check(
+                    type(content) is dict
+                    and type(content.get("schemaVersion")) is int
+                    and content["schemaVersion"] == 2
+                )
+                check(content.get("mediaType", selected["mediaType"]) == selected["mediaType"])
+                config = blob(content["config"], CONFIGS, json=True)
+                check(
+                    type(config) is dict
+                    and config.get("os") == "linux"
+                    and config.get("architecture") == architecture
+                )
+                check(
+                    config.get("variant", "") in ({"", "v8"} if architecture == "arm64" else {""})
+                )
+                check(not config.get("os.features") and not config.get("os.version"))
+                layers, rootfs = content["layers"], config["rootfs"]
+                check(type(layers) is list and 0 < len(layers) <= 256)
+                check(type(rootfs) is dict and rootfs.get("type") == "layers")
+                ids = rootfs.get("diff_ids")
+                check(type(ids) is list and len(ids) == len(layers))
+                tree: dict[str, Any] = {}
+                expanded = 0
+                for d, expected in zip(layers, ids, strict=True):
+                    f = blob(d, LAYERS)
+                    decoded = gzip.GzipFile(fileobj=f) if LAYERS[d["mediaType"]] else f
+                    with tempfile.TemporaryFile() as layer:
+                        h = hashlib.sha256()
+                        while chunk := decoded.read(CHUNK):
+                            expanded += len(chunk)
+                            check(expanded <= MAX_EXPANDED)
+                            h.update(chunk)
+                            layer.write(chunk)
+                        check("sha256:" + h.hexdigest() == expected)
+                        layer.seek(0)
+                        layer_tree(layer, tree)
+                check(identity(before) == identity(os.fstat(fd)))
+                return (
+                    selected["digest"][7:],
+                    content["config"]["digest"][7:],
+                    tree_digest(tree, {p: id(n) for p, n in tree.items() if n["type"] == "file"}),
+                )
+    except Exception:
+        raise RuntimeImageError() from None
+
+
+def rootfs_tree(fd):
+    """Nofollow descriptor walk; no device/special-file open, extraction or writes."""
+    tree: dict[str, Any] = {}
+    groups: dict[str, tuple[int, int]] = {}
+    sizes = [0]
+
+    def attrs(at):
+        names = os.listxattr(at, follow_symlinks=False) if type(at) is str else os.listxattr(at)
+        check(len(names) <= 64)
+        values = {}
+        for name in names:
+            raw = (
+                os.getxattr(at, name, follow_symlinks=False)
+                if type(at) is str
+                else os.getxattr(at, name)
+            )
+            check(len(raw) <= 65536)
+            values[name] = raw.hex()
+        return values
+
+    def walk(parent, prefix):
+        before = os.fstat(parent)
+        names = sorted(os.listdir(parent))
+        check(len(names) + len(tree) <= MAX_ENTRIES)
+        for name in names:
+            relative(name)
+            path = prefix + name
+            s = os.stat(name, dir_fd=parent, follow_symlinks=False)
+            check(s.st_dev == before.st_dev)
+            node: dict[str, Any] = {
+                "mode": stat.S_IMODE(s.st_mode),
+                "uid": s.st_uid,
+                "gid": s.st_gid,
+            }
+            if stat.S_ISLNK(s.st_mode):
+                check(s.st_nlink == 1)
+                node |= {
+                    "type": "symlink",
+                    "target": os.readlink(name, dir_fd=parent),
+                    "xattrs": attrs(f"/proc/self/fd/{parent}/{name}"),
+                }
+            else:
+                check(stat.S_ISREG(s.st_mode) or stat.S_ISDIR(s.st_mode))
+                flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK
+                child = os.open(
+                    name, flags | (os.O_DIRECTORY if stat.S_ISDIR(s.st_mode) else 0), dir_fd=parent
+                )
+                try:
+                    check(identity(s) == identity(os.fstat(child)))
+                    node["xattrs"] = attrs(child)
+                    if stat.S_ISDIR(s.st_mode):
+                        node["type"] = "directory"
+                        walk(child, path + "/")
+                    else:
+                        with os.fdopen(os.dup(child), "rb") as f:
+                            content, size = hashed(f, maximum=MAX_BYTES)
+                        sizes[0] += size
+                        check(sizes[0] <= MAX_EXPANDED and size == s.st_size)
+                        node |= {"type": "file", "size": size, "sha256": content}
+                        groups[path] = (s.st_dev, s.st_ino)
+                        node["link_count"] = s.st_nlink
+                    check(identity(s) == identity(os.fstat(child)))
+                finally:
+                    os.close(child)
+            check(identity(s) == identity(os.stat(name, dir_fd=parent, follow_symlinks=False)))
+            tree[path] = node
+            check(len(tree) <= MAX_ENTRIES)
+        check(
+            names == sorted(os.listdir(parent)) and identity(before) == identity(os.fstat(parent))
+        )
+
+    walk(fd, "")
+    counts: dict[tuple[int, int], int] = {}
+    for key in groups.values():
+        counts[key] = counts.get(key, 0) + 1
+    for path, key in groups.items():
+        check(tree[path].pop("link_count") == counts[key])  # No external hardlink writer.
+    return tree_digest(tree, groups)
+
+
+@dataclass(frozen=True)
+class ImageRootfs:
+    reference: str
+    architecture: str
+    manifest_sha256: str
+    config_sha256: str
+    tree_sha256: str
+    root: str
+    device: int
+    inode: int
+    uid: int
+    gid: int
+    mode: int
+
+    def __post_init__(self):
+        check(
+            type(self.reference) is str
+            and re.fullmatch(r"[^\s@]+@sha256:[0-9a-f]{64}", self.reference)
+        )
+        check(self.architecture in {"amd64", "arm64"})
+        for v in (self.manifest_sha256, self.config_sha256, self.tree_sha256):
+            sha(v)
+        path_parts(self.root)
+        check(
+            all(
+                type(v) is int and 0 <= v < 2**63
+                for v in (self.device, self.inode, self.uid, self.gid, self.mode)
+            )
+        )
+        check(self.inode > 0 and stat.S_ISDIR(self.mode) and not self.mode & 0o022)
+        check(self.uid in {0, os.getuid()})
+
+    def record(self):
+        return asdict(self) | {"profile": PROFILE}
+
+    @classmethod
+    def from_record(cls, value):
+        try:
+            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            check(value["profile"] == PROFILE)
+            return cls(**{k: v for k, v in value.items() if k != "profile"})
+        except Exception:
+            raise RuntimeImageError() from None
+
+    @classmethod
+    def prepare(cls, archive, *, reference, architecture, root):
+        try:
+            manifest, config, expected = archive_tree(archive, reference, architecture)
+            with opened(root, directory=True) as fd:
+                s = os.fstat(fd)
+                result = cls(
+                    reference,
+                    architecture,
+                    manifest,
+                    config,
+                    expected,
+                    root,
+                    s.st_dev,
+                    s.st_ino,
+                    s.st_uid,
+                    s.st_gid,
+                    s.st_mode,
+                )
+                check(rootfs_tree(fd) == expected)
+                check(identity(s) == identity(os.fstat(fd)))
+                return result
+        except Exception:
+            raise RuntimeImageError() from None
+
+    def current(self):
+        """Recheck original root inode/content; never recapture a replacement pin."""
+        try:
+            with opened(self.root, directory=True) as fd:
+                s = os.fstat(fd)
+                check(
+                    (s.st_dev, s.st_ino, s.st_uid, s.st_gid, s.st_mode)
+                    == (self.device, self.inode, self.uid, self.gid, self.mode)
+                )
+                check(rootfs_tree(fd) == self.tree_sha256)
+                check(identity(s) == identity(os.fstat(fd)))
+        except Exception:
+            raise RuntimeImageError() from None

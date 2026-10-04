@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.297 [이미지와 실제 rootfs 검증](../../design/runtime-image-rootfs-v0297.md)의 private proof/stable wheel7은
+`/tmp/gp297.lKyY6A`다. 원래 program/image가 있는 GPU v3는 같은 signed custody/bootstrap에서 복원하며 root inode를
+recapture하거나 구형 v1/v2로 downgrade하지 않는다. Known/owned 복구는 원래 image/archive의 재준비를 요구하지 않고,
+Dispatch-only/Unresolved는 파일을 되돌려도 재시도하지 않는다. 실제 snapshot 독점성과 Secret/mount/network 소유는
+trusted provisioner가 별도로 공급해야 한다. hash를 물리 권위로 올리거나 original Gap/Unknown/Credit/slot을 해제하지 않는다.
+실제 cluster/host/global runtime/helper mount·privilege/GPU/Secret/managed DB·원래 source/key/outbox/중앙 회계 변경은 없다.
+보존35DB는 기동/migrate하지 않는다. 다음 실제 producer/worker/CRI scoped 배포·GPU/전체 반환/LWS 비영 정산·다중 노드·
+동일 설치 P2/P3·고정 RC가 남았으며 실제 product v0.259/schema062는 이번 재조회가 아니다.
+최종 두 회귀의 source/JUnit/wheel hash·보존 검사·잔여 process0은
+[검증 기록](../../evidence/runtime-image-rootfs-v0297-2026-10-05.json)으로 확인한다. 실패한 이전 wheel/시험은 최종 stable 결과와 구분한다.
+아래는 당시 이력이다.
+
 v0.296 [사용자 프로그램 연결](../../design/runtime-user-program-v0296.md)의 private proof/wheel7은 /tmp/gp296.M1UbRf다.
 기존 native journal/key·signed bootstrap에서 원래 program과 options를 복원하며 새로운 key/store나 긍정 provider를 만들지
 않는다. program이 있는 GPU v2를 v1로 downgrade하거나 구형 reader가 새 record/두 program digest를 읽는다고 가정하지 않는다.

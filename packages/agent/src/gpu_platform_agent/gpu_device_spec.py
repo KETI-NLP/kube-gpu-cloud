@@ -20,6 +20,7 @@ from gpu_platform_evidence.node_observation import sha, uuid
 from gpu_platform_agent.cgroup_devices import CharacterRule, DevicePolicy
 from gpu_platform_agent.gpu_inventory import NvidiaInventory
 from gpu_platform_agent.node_runtime import bounded_output
+from gpu_platform_agent.runtime_image import ImageRootfs
 from gpu_platform_agent.runtime_program import ServingProgram
 from gpu_platform_agent.scoped_runc import opened, path_parts, sealed_binary
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
@@ -229,10 +230,14 @@ class GPUSpec:
     mapping: GPUMap
     devices: tuple[str, ...]
     program: ServingProgram | None = None
+    image: ImageRootfs | None = None
 
     def __post_init__(self):
         if self.program is not None:
             check(type(self.program) is ServingProgram)
+        if self.image is not None:
+            check(type(self.image) is ImageRootfs and self.program is not None)
+            check(self.root == self.image.root)
         sha(self.target_sha256)
         check(all(type(v) is int and 0 < v < 2**31 for v in (self.uid, self.gid)))
         check(type(self.mapping) is GPUMap)
@@ -307,15 +312,25 @@ class GPUSpec:
         return digest(self.record())
 
     def record(self):
-        result = {k: v for k, v in asdict(self).items() if k != "program"}
+        result = {k: v for k, v in asdict(self).items() if k not in {"program", "image"}}
         if self.program is None:
             return result | {"profile": "runtime-gpu-device-spec/v1"}
-        return result | {"profile": "runtime-gpu-device-spec/v2", "program": self.program.record()}
+        if self.image is None:
+            return result | {
+                "profile": "runtime-gpu-device-spec/v2",
+                "program": self.program.record(),
+            }
+        return result | {
+            "profile": "runtime-gpu-device-spec/v3",
+            "program": self.program.record(),
+            "image": self.image.record(),
+        }
 
     @classmethod
     def from_record(cls, value):
         check(type(value) is dict)
-        upgraded = value.get("profile") == "runtime-gpu-device-spec/v2"
+        imaged = value.get("profile") == "runtime-gpu-device-spec/v3"
+        upgraded = imaged or value.get("profile") == "runtime-gpu-device-spec/v2"
         check(
             type(value) is dict
             and set(value)
@@ -331,22 +346,40 @@ class GPUSpec:
                 "devices",
             }
             | ({"program"} if upgraded else set())
+            | ({"image"} if imaged else set())
         )
-        check(value["profile"] in {"runtime-gpu-device-spec/v1", "runtime-gpu-device-spec/v2"})
+        check(
+            value["profile"]
+            in {
+                "runtime-gpu-device-spec/v1",
+                "runtime-gpu-device-spec/v2",
+                "runtime-gpu-device-spec/v3",
+            }
+        )
         return cls(
             **{
                 k: v
                 for k, v in value.items()
-                if k not in {"profile", "mapping", "devices", "program"}
+                if k not in {"profile", "mapping", "devices", "program", "image"}
             },
             mapping=GPUMap.from_record(value["mapping"]),
             devices=tuple(value["devices"]),
             program=ServingProgram.from_record(value["program"]) if upgraded else None,
+            image=ImageRootfs.from_record(value["image"]) if imaged else None,
         )
 
     @classmethod
     def prepare(
-        cls, target, allocation, mapping, *, root, mounts, network_namespace=None, program=None
+        cls,
+        target,
+        allocation,
+        mapping,
+        *,
+        root,
+        mounts,
+        network_namespace=None,
+        program=None,
+        image=None,
     ):
         check(
             type(target) is RuntimeTarget and type(allocation) is dict and type(mapping) is GPUMap
@@ -388,6 +421,12 @@ class GPUSpec:
                 type(allocation.get("memory")) is int
                 and allocation["memory"] == resources.memory_bytes_per_node
             )
+        if image is not None:
+            check(type(image) is ImageRootfs and type(program) is ServingProgram)
+            check(image.reference == program.binding(target))
+            check(image.architecture == target.binding.nodes[target.rank].architecture)
+            check(image.root == root)
+            image.current()
         return cls(
             target.sha256,
             target.binding.run_as_user,
@@ -398,6 +437,7 @@ class GPUSpec:
             mapping,
             tuple(sorted(devices)),
             program,
+            image,
         )
 
     def spec(self, raw, target):
@@ -413,6 +453,12 @@ class GPUSpec:
             if self.program is not None:
                 self.program.spec(body, target)
                 check(self.program.draft.spec.resources.gpu_per_node == len(self.devices))
+            if self.image is not None:
+                check(self.program is not None)
+                assert self.program is not None
+                check(self.image.reference == self.program.binding(target))
+                check(self.image.architecture == target.binding.nodes[target.rank].architecture)
+                self.image.current()
             check(
                 type(body) is dict
                 and body.keys()
