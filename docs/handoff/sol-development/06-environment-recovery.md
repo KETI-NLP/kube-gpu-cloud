@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.286 [현재 head 연결](../../design/runtime-allocation-head-v0286.md)의 private proof는 /tmp/gp286.niNzdB다.
+원래 allocation row/target/registration/session·fresh 중앙 head/불변 ACK를 재검사하고 reader는 raw/ACK나 quarantine을
+쓰지 않는다. 원래 source가 사라져도 Known/Unresolved·owned Kill/Delete·fresh State는 현재 permission/ownership·
+기존 이력 아래 처리한다. 효과 뒤 철회는 Dispatch-only를 보존하며 재실행/SQL 해제는 하지 않는다.
+reader의 max_age 정책과 pins는 설치 custody에서 그대로 보존해야 한다. HTTP 조회는 분산 원자 lease가 아니다.
+실제 dev CPU 최종 success.xfh0scyg/loss.e9l_ib2u의 unit5개씩10개는 not-found이고 private rootfs/key/journal/timer stamp는
+보존했다. 그 CPU 시험에는 allocation head reader가 없고 긍정 launch 권한은 시험용이다. events ENODEV/null은 반환이 아니다.
+중간 success.0uicqjl1/loss._3xx9pvg의 별도10unit도 not-found지만 최종 시험에 합산하지 않는다.
+관련985/985·전체6,765 수집만·SQL/lock63·원본11·동결45·원래 capture/raw/key/outbox/Gap·Unknown 보존이다.
+보존35DB 기동/migrate0·실제 node/global config/source/GPU/managed DB/회계 변경0·package v0.263·image v0.259/schema062다.
+다음은 actual allocation custody producer/node handler·이번 reader 실제 조립·GPU/LWS·다중 노드·P2/P3·RC다.
+
 v0.285 [보호된 native 실행](../../design/scoped-native-launch-v0285.md)의 private proof는 /tmp/gp285.wzvkZf다.
 최종 success.Rn7Vkv/loss.oon96B의 각각 sealed Create/Start·State3회·기한 종료·stopped/Delete·정확한 unit5개
 not-found를 확인했다. 선행 prototype5개도 not-found이며 최종 시험 수에는 합산하지 않는다. private fixture JSON은

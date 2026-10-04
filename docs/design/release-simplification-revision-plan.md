@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.286 [현재 head 연결](runtime-allocation-head-v0286.md)은 기존 allocation outbox/remote·runtime guard/
+signed journal을 재사용한다. 새 회계/store/authority를 만들지 않고 신규 launch에만 current source I/O를 요구한다.
+Known/owned 복구/State는 단절된 launch source 때문에 막지 않으며, 느린 조회의 시작 기한 연장과 native 효과 뒤
+성공 Receipt 합성을 차단한다. provider 권한/소유/할당/deadline/fence도 중앙 I/O 뒤 다시 읽어 철회를 잡는다.
+신규91·관련985/985·전체6,765 수집만이다. 실제 dev CPU2시험과 로컬 API/DB 증거는
+actual node/GPU 수용과 분리한다. 다음은 actual allocation custody producer/node handler·이번 reader 실제 조립·
+우회/장애/전체 GPU 반환·LWS 비영 정산, 이어 다중 노드·동일 설치 P2/P3·고정 RC다. 선택 기능이나 완료한 읽기/ACK/
+설치 반복으로 종료를 미루지 않고 현재 필수 안전 경계를 유지한다.
+
 2026-10-04 v0.285 [보호된 native 실행](scoped-native-launch-v0285.md)은 제품 모듈/회계/store를 추가하지 않고
 기존 opt-in CPU probe를 sealed Create/Start·signed journal 재개·응답 유실 복구 검증에 연결했다. 실제 dev CPU의
 정상/Start Receipt 유실2시험을 수용했고 launch 권한은 시험 전용으로 분리했다. 신규25·관련854/854·전체6,674 수집만이다.

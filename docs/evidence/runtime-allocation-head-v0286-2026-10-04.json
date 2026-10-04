@@ -1,0 +1,393 @@
+{
+  "actual": {
+    "actual_independent_allocation_fence_deadline_full_GPU_return": false,
+    "actual_user_LWS_nonzero_central_settlement": false,
+    "allocation_head_reader_on_actual_cluster": false,
+    "developer_CPU_compatibility": {
+      "loss": {
+        "allocation_head_reader_enabled": false,
+        "directory": "/tmp/gp286.niNzdB/loss.e9l_ib2u",
+        "exit_code": 0,
+        "final_exact_units_not_found": 5,
+        "proof": {
+          "GPU_allocation_fence_release_or_settlement_authorized": false,
+          "absolute_helper_success": true,
+          "container_count": 1,
+          "contract": "gpu-platform-OCI-deadline-developer-CPU-probe/v1",
+          "controller_units": [
+            "gp-oci-cpu-ea0937ca1b90335edbca7b5caa06a5c86cdb35950baf142e85cbc39834f4e5c6-create.service",
+            "gp-oci-cpu-ea0937ca1b90335edbca7b5caa06a5c86cdb35950baf142e85cbc39834f4e5c6-start.service"
+          ],
+          "controller_units_exited_before_original_deadline": true,
+          "evidence_level": "developer-rootless-user-manager-not-pilot-authority",
+          "exact_spec_cgroup_and_kernel_process_executable_matches": true,
+          "guardian_cgroup_populated_zero": null,
+          "guardian_events_read_errno": 19,
+          "helper_exit_delay_us": 30100,
+          "leaf_cgroup_type": "threaded",
+          "native_Create_Start_State_stopped_Delete": true,
+          "native_launch_custody": {
+            "Known_Create_Start_replay_native_invocations": 0,
+            "Start_Unresolved_replay_blocked": true,
+            "Start_Unresolved_retained_after_owned_Delete": true,
+            "Start_receipt_lost_after_actual_native_effect": true,
+            "bundle_FD_saved_as_original_real_bundle_path": true,
+            "create_start_dispatch_receipt_records": 3,
+            "launch_current_reader": "TEST-ONLY-positive-booleans-not-actual-allocation",
+            "owned_Delete_dispatch_receipt_records": 2,
+            "production_authority_or_user_LWS_GPU_accepted": false,
+            "same_target_custody_key_journal_reopened": true,
+            "sealed_Create_Start_in_two_user_manager_processes": true
+          },
+          "native_state_custody": {
+            "actual_allocation_source_deadline_authority": false,
+            "existing_signed_journal_reopened": true,
+            "journal_State_records_added": 0,
+            "launch_fenced": true,
+            "local_trial_ownership_only": true,
+            "native_Create_Start_use_sealed_adapter": true,
+            "retained_original_PID_pin": [
+              {
+                "allocation_authority_verified": false,
+                "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+                "independent_deadline_verified": false,
+                "physical_release_verified": false,
+                "pid": 2080171,
+                "process_identity_matches": true,
+                "settlement_authorized": false,
+                "start_ticks": 754302747
+              }
+            ],
+            "same_lease_consumer": true,
+            "sealed_native_State_reads": 3,
+            "stopped_PID_zero_not_physical_release": true
+          },
+          "original_pidfds_exited": 2,
+          "owned_unit_cleanup": {
+            "gp-deadline-a90d25da2a9dea03806f0196fbdf571c7e33a43144a860d216be4aa7372aaba3-stop.service": "known-invocation-stopped",
+            "gp-deadline-a90d25da2a9dea03806f0196fbdf571c7e33a43144a860d216be4aa7372aaba3-stop.timer": "known-invocation-stopped",
+            "gp-deadline-a90d25da2a9dea03806f0196fbdf571c7e33a43144a860d216be4aa7372aaba3.service": "known-invocation-stopped"
+          },
+          "process_groups": 2,
+          "process_identity": [
+            {
+              "allocation_authority_verified": false,
+              "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+              "independent_deadline_verified": false,
+              "physical_release_verified": false,
+              "pid": 2080171,
+              "process_identity_matches": true,
+              "settlement_authorized": false,
+              "start_ticks": 754302747
+            },
+            {
+              "allocation_authority_verified": false,
+              "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+              "independent_deadline_verified": false,
+              "physical_release_verified": false,
+              "pid": 2080500,
+              "process_identity_matches": true,
+              "settlement_authorized": false,
+              "start_ticks": 754303023
+            }
+          ],
+          "processes": 2,
+          "readback": {
+            "allocation_authority_verified": false,
+            "contract": "gpu-platform-systemd-deadline-readback/v1",
+            "deadline_us": 1791122506789943,
+            "independent_deadline_verified": false,
+            "native_metadata_matches": true,
+            "physical_release_verified": false,
+            "plan_sha256": "6adf0c008c7f184e7acfca63f6060a7fc4d836e219c850b7385bd877658a1ce0",
+            "production_OS_timer_metadata_current": false,
+            "service_invocation": "293708671de745628d90677ca6d94a69",
+            "settlement_authorized": false,
+            "target_sha256": "bac106e66502e399793b32c042b2c348258928948fd28773e5568a7b90207a8c",
+            "timer_invocation": "9dcb59e606344ec2a540f493025822ce"
+          },
+          "runtime_root_entries_after_delete": 0,
+          "spec_hash_no_resource_name_fixed_point": true,
+          "user_units_created": 5
+        },
+        "safe_terminal_proof_sha256": "85f7832d64a03914801d9866e670ad652045e3f863230f60b699a4de4876c87b"
+      },
+      "success": {
+        "allocation_head_reader_enabled": false,
+        "directory": "/tmp/gp286.niNzdB/success.xfh0scyg",
+        "exit_code": 0,
+        "final_exact_units_not_found": 5,
+        "proof": {
+          "GPU_allocation_fence_release_or_settlement_authorized": false,
+          "absolute_helper_success": true,
+          "container_count": 1,
+          "contract": "gpu-platform-OCI-deadline-developer-CPU-probe/v1",
+          "controller_units": [
+            "gp-oci-cpu-04cf2ba249547bc98225a380d8efe26ee90f83a4d0d8dc68841d22630024612c-create.service",
+            "gp-oci-cpu-04cf2ba249547bc98225a380d8efe26ee90f83a4d0d8dc68841d22630024612c-start.service"
+          ],
+          "controller_units_exited_before_original_deadline": true,
+          "evidence_level": "developer-rootless-user-manager-not-pilot-authority",
+          "exact_spec_cgroup_and_kernel_process_executable_matches": true,
+          "guardian_cgroup_populated_zero": null,
+          "guardian_events_read_errno": 19,
+          "helper_exit_delay_us": 29570,
+          "leaf_cgroup_type": "threaded",
+          "native_Create_Start_State_stopped_Delete": true,
+          "native_launch_custody": {
+            "Known_Create_Start_replay_native_invocations": 0,
+            "Start_Unresolved_replay_blocked": false,
+            "Start_receipt_lost_after_actual_native_effect": false,
+            "bundle_FD_saved_as_original_real_bundle_path": true,
+            "create_start_dispatch_receipt_records": 4,
+            "launch_current_reader": "TEST-ONLY-positive-booleans-not-actual-allocation",
+            "owned_Delete_dispatch_receipt_records": 2,
+            "production_authority_or_user_LWS_GPU_accepted": false,
+            "same_target_custody_key_journal_reopened": true,
+            "sealed_Create_Start_in_two_user_manager_processes": true
+          },
+          "native_state_custody": {
+            "actual_allocation_source_deadline_authority": false,
+            "existing_signed_journal_reopened": true,
+            "journal_State_records_added": 0,
+            "launch_fenced": true,
+            "local_trial_ownership_only": true,
+            "native_Create_Start_use_sealed_adapter": true,
+            "retained_original_PID_pin": [
+              {
+                "allocation_authority_verified": false,
+                "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+                "independent_deadline_verified": false,
+                "physical_release_verified": false,
+                "pid": 2079581,
+                "process_identity_matches": true,
+                "settlement_authorized": false,
+                "start_ticks": 754302445
+              }
+            ],
+            "same_lease_consumer": true,
+            "sealed_native_State_reads": 3,
+            "stopped_PID_zero_not_physical_release": true
+          },
+          "original_pidfds_exited": 2,
+          "owned_unit_cleanup": {
+            "gp-deadline-ca1f43cacfe212ccd5093782f269de9b5539f655bc882bac01c2da9d888f75b4-stop.service": "known-invocation-stopped",
+            "gp-deadline-ca1f43cacfe212ccd5093782f269de9b5539f655bc882bac01c2da9d888f75b4-stop.timer": "known-invocation-stopped",
+            "gp-deadline-ca1f43cacfe212ccd5093782f269de9b5539f655bc882bac01c2da9d888f75b4.service": "known-invocation-stopped"
+          },
+          "process_groups": 2,
+          "process_identity": [
+            {
+              "allocation_authority_verified": false,
+              "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+              "independent_deadline_verified": false,
+              "physical_release_verified": false,
+              "pid": 2079581,
+              "process_identity_matches": true,
+              "settlement_authorized": false,
+              "start_ticks": 754302445
+            },
+            {
+              "allocation_authority_verified": false,
+              "executable_sha256": "675b6a60fe98223d59626dc7bf4fa6e23177522f36f87eb517db388c718eca38",
+              "independent_deadline_verified": false,
+              "physical_release_verified": false,
+              "pid": 2080081,
+              "process_identity_matches": true,
+              "settlement_authorized": false,
+              "start_ticks": 754302714
+            }
+          ],
+          "processes": 2,
+          "readback": {
+            "allocation_authority_verified": false,
+            "contract": "gpu-platform-systemd-deadline-readback/v1",
+            "deadline_us": 1791122503723397,
+            "independent_deadline_verified": false,
+            "native_metadata_matches": true,
+            "physical_release_verified": false,
+            "plan_sha256": "2c07422e438430cdc964d1cda1df788f0e0a866d03c34985a950f0431c7da904",
+            "production_OS_timer_metadata_current": false,
+            "service_invocation": "03ee6ef8fdfa412e8844b4adaa56b445",
+            "settlement_authorized": false,
+            "target_sha256": "dad6ed05715380a1a66c5a2ac68cec676f4ff278be34018356a513d72a6bbed8",
+            "timer_invocation": "66fc9b6cc5bf412aa545390b9945c199"
+          },
+          "runtime_root_entries_after_delete": 0,
+          "spec_hash_no_resource_name_fixed_point": true,
+          "user_units_created": 5
+        },
+        "safe_terminal_proof_sha256": "5d10d05ad58882a70eafef86a174383dca652760040bfee75fab2425e1cf7468"
+      }
+    },
+    "final_exact_units_not_found": 10,
+    "final_trials": 2,
+    "pilot_source_contact_this_increment": 0
+  },
+  "actual_product_image": "v0.259",
+  "baseline_commit": "c09d602",
+  "checks": {
+    "diff_check": "passed",
+    "docs": [
+      {
+        "directory": "docs/design",
+        "fences_balanced": true,
+        "files": 335,
+        "local_links": 3145,
+        "missing_links": 0
+      },
+      {
+        "directory": "docs/handoff/sol-development",
+        "fences_balanced": true,
+        "files": 9,
+        "local_links": 702,
+        "missing_links": 0
+      }
+    ],
+    "format": "passed-9-files",
+    "mypy": "passed-5-source-files",
+    "ruff": "passed-9-files"
+  },
+  "contract": "gpu-platform-runtime-allocation-current-head-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "implementation": {
+    "Known_Unresolved_owned_recovery_State_no_launch_source_dependency": true,
+    "clock_resampled_after_source_IO_original_start_window_not_extended": true,
+    "default_actual_allocation_provider_or_node_installer": false,
+    "exact_original_target_open_allocation_resources_devices_registration_session_pins": true,
+    "existing_allocation_outbox_remote_guard_runtime_journal_reused": true,
+    "existing_signed_storage_and_allocation_schema_7_methods_unchanged": true,
+    "freshness_policy": "explicit-retained-operator-timedelta-no-fixed-production-value",
+    "new_accountant_authority_SQL_or_journal_engine": false,
+    "new_launch_only_four_fresh_reads_before_intent_after_intent_before_after_native": true,
+    "only_source_currentness_populated_no_allocation_deadline_fence_grant": true,
+    "permission_ownership_allocation_deadline_fence_reread_after_head_IO": true,
+    "read_path_writes_source_raw_ACK_quarantine_cache_or_accounting": false,
+    "shared_strict_JSON_unique_finite_redacted_protocol_error": true,
+    "signed_local_tail_immutable_ACK_fresh_remote_catalog_head_receipt_rechecked": true,
+    "source_changed_after_native_preserves_Dispatch_only": true
+  },
+  "increment": "v0.286",
+  "next": {
+    "GPU_bypass_disconnect_restart_manager_clock_all_generations_threads": true,
+    "LWS_nonzero_existing_settlement_supported_multinode_same_install_P2_P3_fixed_RC": true,
+    "actual_allocation_custody_producer_and_node_handler_connection": true,
+    "actual_current_source_with_same_native_custody_and_existing_outbox": true,
+    "first_release_complete": false,
+    "node_system_manager_privilege_persistence_config_reload_rollback_compare": true,
+    "ticket": "P1-O3"
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "SQL_lock_hashes_verified": 63,
+    "actual_image_updated": false,
+    "capture_receipt_journal_unchanged": true,
+    "cluster_node_config_GPU_managed_DB_original_Secret_key_mutations": 0,
+    "frozen_hashes_verified": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes_verified": 11,
+    "production_accounting_changes": 0,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "scoped_processes_left": {
+      "increment_pytest": 0,
+      "native_adapter": 0,
+      "private_CPU": 0,
+      "tmp_fixture_postgres": 0
+    }
+  },
+  "schema": 62,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/allocation_outbox.py": "05cf2ee55744ac81e405f87550573444de0a3dcb14a7d0324801a9d7f567d818",
+    "packages/agent/src/gpu_platform_agent/authority_relay.py": "e13d892315a1879396cf9d7bf102888de91147f210277066071d80f2827ba070",
+    "packages/agent/src/gpu_platform_agent/runtime_allocation_head.py": "09e6beb1316c397b341e7c0bb628d9adcbc51ec28bbdbc2197bac5ae266e2af9",
+    "packages/agent/src/gpu_platform_agent/runtime_dispatch_journal.py": "04c0b950943ea213d110d81fbafef7388e21a8acc53d40037033d1d9f3bb47eb",
+    "packages/agent/src/gpu_platform_agent/scoped_runtime_guard.py": "826f7c75eed9d606c672f9f6e5362ebad20fcde746c251a2922085fb3fa1aa2f",
+    "tests/test_runtime_allocation_head.py": "3e0da380f9a7a5a5f6c0dcdea86be430736d32a70c2de74fd4a6d02881a82815",
+    "tests/test_runtime_allocation_head_api.py": "c55a6ecc9adb3903c2985f3471e262aba590359245c25d59bd6570b30716b705",
+    "tests/test_scoped_runc.py": "0dccc44fe6c7ccd0e59dfc4f7c5be96255355666c3cb15f721f45ba432f81664",
+    "tests/test_scoped_runtime_guard.py": "0815c67218ec64408ac63a29c23551a826efbd90b81d581ac392309858f1cce7"
+  },
+  "tests": {
+    "coverage": [
+      "closed-current-head-identity-flag-shape",
+      "full-allocation-digest-original-pin",
+      "age-future-clock-regression-IO-latency",
+      "epoch-revoke-gap-conflict-receipt-rollback",
+      "local-tail-change-unknown-central-tail-retained-prefix",
+      "no-signing-key-read-only-restart-fork",
+      "Known-Unresolved-owned-recovery-State-source-loss",
+      "32-existing-custody-native-one-effect",
+      "post-native-source-revocation-Dispatch-retained",
+      "20-four-phase-provider-revocation-during-head-IO",
+      "existing-central-usage-release-Credit-regression"
+    ],
+    "full": {
+      "collect_only": true,
+      "collected": 6765,
+      "executed": 0,
+      "exit_code": 0,
+      "passed": 0,
+      "pytest_seconds": 1.7,
+      "stdout_sha256": "c435890585bfadba69a3e5a552ddc70705e5464e718200b8ecf52fdc7768bc55",
+      "wall_seconds": 3.27
+    },
+    "local_API_evidence": "TestClient-real-auth-intake-UoW-fresh-tmp-PostgreSQL-not-live-pilot",
+    "native_ELF_current_permission_allocation_deadline_fence": "TEST-ONLY-injected-independent-custody",
+    "new": {
+      "test_runtime_allocation_head": 83,
+      "test_runtime_allocation_head_api": 8
+    },
+    "new_total": 91,
+    "related": {
+      "collected": 985,
+      "errors": 0,
+      "executed": 985,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 24,
+      "junit_seconds": 280.525,
+      "junit_sha256": "bf9ec4507367f121e655a7e9521252c718bf40ad87e2c9cb5fbf79b148fbf20f",
+      "passed": 985,
+      "pytest_seconds": 280.59,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "superseded_not_added": {
+      "first_CPU_trials": {
+        "exact_units_not_found": 10,
+        "safe_projection_sha256": {
+          "loss": "bbf35e177918be73698235a51b08503a669a47040a347a071756d811a5c3761b",
+          "success": "1e7d1e7b7fc1503bf60e85de337d500bd15d98c7458e9e2b66bf148d04340686"
+        },
+        "trials": 2
+      },
+      "initial_existing_passed": 206,
+      "initial_new_passed": 53,
+      "intermediate": [
+        {
+          "failed": 6,
+          "junit_sha256": "3bac0f8ff1184f050dab85e650b77d6fe8acafc58202c7dbcc4615a9e34ad7a9",
+          "passed": 253
+        },
+        {
+          "failed": 4,
+          "junit_sha256": "67a552143e1094da9dd91420627e606330efeea9101ed3305660cc939de82c89",
+          "passed": 272
+        },
+        {
+          "failed": 0,
+          "junit_sha256": "75a46d5ec6c32993f2562d7e2d3f3d4ff671a21feb07fddb5be4dc55cdfdf149",
+          "passed": 276
+        },
+        {
+          "failed": 0,
+          "junit_sha256": "f1001241e69855d808bb75107d1ad41b5e7cd41f95bb99d0e81e78ebbd6ea88b",
+          "passed": 965,
+          "seconds": 275.86
+        }
+      ]
+    }
+  }
+}

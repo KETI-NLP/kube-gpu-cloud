@@ -4,6 +4,16 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.286 [현재 head 연결](../../design/runtime-allocation-head-v0286.md): 원래 allocation/target/source/session·
+fresh 중앙 head/ACK를 기존 outbox/remote와 같은 native journal custody에 연결했다. 신규 launch의 조회 후 기한 검사와
+native 효과 뒤 철회/Unresolved 보존·Known/owned 복구 분리를 검증했다. 조회 후 provider 현재 권한도 다시 검사한다.
+신규91·관련985/985·전체6,765 수집만이다.
+실제 dev CPU 정상/Receipt 유실2시험은 현재 guard 호환성이지 actual source reader/독립 allocation/GPU 수용이 아니다.
+**다음 P1-O3는 actual allocation custody producer·node handler/containerd/OCI와 이번 reader의 원래 source/outbox/
+같은 custody 조립**이다. host 영향/권한/지속성/config/reload/rollback을 기존 pilot 승인과 대조하고 GPU 우회/장애/
+전체 generation/thread·LWS 비영 중앙 정산·지원 GPU 다중 노드·동일 설치 P2/P3·RC로 잇는다. 첫 배포판은 미완료다.
+완료한 dev bundle FD·읽기/ACK/설치를 반복하지 않는다. 아래 다음 작업은 당시 이력이다.
+
 2026-10-04 v0.285 [보호된 native 실행](../../design/scoped-native-launch-v0285.md): dev CPU의 sealed Create/Start·
 같은 signed journal의 별도 process 재개와 Known/Unresolved 무재실행을 수용했다. 실제 정상/Start Receipt 유실2시험은
 각 원래 기한의 process2개 종료·unit5개 정리이며 launch 긍정 boolean은 시험 전용이다. 신규25·관련854/854·전체

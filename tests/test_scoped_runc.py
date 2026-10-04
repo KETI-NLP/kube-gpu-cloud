@@ -316,6 +316,8 @@ def test_preparation_cannot_extend_currentness_or_original_start_window(setup, m
         [
             NOW,
             NOW,
+            NOW,
+            NOW,
             NOW - timedelta(seconds=1)
             if change == "clock"
             else NOW + timedelta(seconds=31)

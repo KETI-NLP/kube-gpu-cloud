@@ -196,7 +196,8 @@ def test_absolute_original_binding_lifetime_not_refreshed(target, ports, operati
 
 
 def test_expiry_between_durable_intent_and_native_leaves_unresolved_not_launched(target, ports):
-    times = iter([NOW, NOW + timedelta(seconds=61)])
+    # Initial observation, post-read pre-intent clock, then post-intent expiry.
+    times = iter([NOW, NOW, NOW + timedelta(seconds=61), NOW + timedelta(seconds=61)])
     with pytest.raises(ValueError, match="^RuntimeGuardLaunchExpiredOrFuture$"):
         run(target, ports, clock=lambda: next(times))
     assert not ports[1].calls
@@ -351,7 +352,7 @@ def test_32_competitors_share_provider_custody_and_dispatch_only_once(target, po
 
 
 def test_clock_regression_after_intent_is_closed(target, ports):
-    times = iter([NOW + timedelta(seconds=1), NOW])
+    times = iter([NOW + timedelta(seconds=1), NOW + timedelta(seconds=1), NOW])
     with pytest.raises(ValueError, match="^RuntimeGuardClockRegressed$"):
         run(target, ports, clock=lambda: next(times))
     assert not ports[1].calls

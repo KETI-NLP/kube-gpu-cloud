@@ -1,5 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.286 [현재 head 연결](../../design/runtime-allocation-head-v0286.md): 신규91·최종24파일985/985/985·280.59초·
+실패/오류/건너뜀0·경고2다. 전체6,765는1.70초 수집만이다. v0.285의18파일에 아래6파일을 추가한 것이 최종 범위다.
+
+```text
+tests/test_runtime_allocation_head.py
+tests/test_runtime_allocation_head_api.py
+tests/test_authority_source_transport.py
+tests/test_allocation_authority_provider.py
+tests/test_release_authority.py
+tests/test_user_serving_metering.py
+```
+
+DB는 새 /tmp PostgreSQL만 사용한다. API TestClient/auth/UoW는 실제 pilot TLS가 아니며 native ELF의 allocation/
+deadline/fence는 시험용이다. 실제 dev rootless CPU2시험은 변경된 guard의 정상/Receipt 유실 호환성을 재검증했고
+allocation head reader는 미설정이다. 초기253통과/6실패·272통과/4실패와 중간276통과는 합산하지 않는다.
+중간965통과 뒤 조회 중 권한 철회를 놓치지 않도록 provider 재검사를 I/O 뒤로 옮기고20경쟁 시험을 추가했다.
+최신985 결과와 재실행한 CPU2시험만 최종 결과다. 앞선 CPU2시험도 별도 보존하며 합산하지 않는다.
+Ruff/format9·mypy5source가 최종 통과했다. 다음은 actual producer/node handler·이번 reader의 실제 custody 조립·
+GPU/LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 source 전체 RC다.
+
 v0.285 [보호된 native 실행](../../design/scoped-native-launch-v0285.md): 신규25·최종 관련18파일854/854/854·94.05초·
 실패/오류/건너뜀0·경고2다. 전체6,674는1.50초 수집만이며 아래 v0.284의17파일에
 `tests/test_cpu_probe_native_fixture.py`를 추가한 것이 최종 관련 범위다. 초기/중간 실패 결과는 합산하지 않는다.

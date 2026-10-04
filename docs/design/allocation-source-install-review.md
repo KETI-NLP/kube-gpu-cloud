@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.286 현재 판단은 [현재 head 연결](runtime-allocation-head-v0286.md)을 우선한다. 기존 outbox/remote·guard/journal의
+로컬 source currentness를 연결했지만 node host의 실제 allocation producer/handler를 설치하지 않았다. 서명/head/ACK는
+device custody·fence·독립 deadline 권한이 아니다. dev host의 변경 guard CPU2시험은 user unit10개 정리로 끝났고
+그 시험에 actual head reader는 설정하지 않았다. 다음 설치는 actual allocation custody·node handler/containerd/OCI와
+이번 reader의 원래 source/outbox/custody 조립이다. 권한·지속성·config/reload/rollback·타 workload 영향은 concrete diff로
+기존 격리 pilot 승인에 대조하며 같은 승인/읽기/ACK를 반복하지 않는다. GPU/LWS·P2/P3·RC는 미완료다.
+
 v0.285 현재 판단은 [보호된 native 실행](scoped-native-launch-v0285.md)을 우선한다. dev host의 고유 CPU container/
 user unit 범위에서 sealed Create/Start와 같은 journal 재시작·실제 Start Receipt 유실/무재실행을 확인했다.
 최종 정상/유실 시험의 정확한 unit10개를 정리했으며 전역 host 정책/system-manager·cluster/node·source/GPU는 변경하지

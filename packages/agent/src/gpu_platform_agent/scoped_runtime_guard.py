@@ -269,6 +269,13 @@ def result(target, operation, exit_code, *, invoked):
     }
 
 
+def read_current(lease, *, launch):
+    # Live source I/O applies only to NEW launch. Known/recovery/State retain
+    # their exact current permission/ownership checks without a vanished source.
+    reader = getattr(lease, "current_launch", None) if launch else None
+    return reader() if reader is not None else lease.current()
+
+
 def invoke(
     target,
     operation,
@@ -314,15 +321,25 @@ def invoke(
             effect_time = initial
             validate_current(lease.current(), target, launch=False, now=initial)
 
+            def validate_launch(lower):
+                current = read_current(lease, launch=True)
+                observed = aware(clock())
+                check(observed >= lower, "RuntimeGuardClockRegressed")
+                validate_current(current, target, launch=True, now=observed)
+                return observed
+
             def dispatch(after):
                 # A fixed native adapter can do bounded binary/spec preparation
                 # first. Recheck under the SAME custody immediately before its
                 # process launch, so preparation cannot extend the start window.
                 def before_effect():
                     nonlocal effect_time
-                    final = aware(clock())
-                    check(final >= after, "RuntimeGuardClockRegressed")
-                    validate_current(lease.current(), target, launch=operation in LAUNCH, now=final)
+                    if operation in LAUNCH:
+                        final = validate_launch(after)
+                    else:
+                        final = aware(clock())
+                        check(final >= after, "RuntimeGuardClockRegressed")
+                        validate_current(lease.current(), target, launch=False, now=final)
                     effect_time = final
 
                 checked = getattr(native, "invoke_checked", None)
@@ -377,17 +394,26 @@ def invoke(
                 check(previous.state == "Known", "RuntimeGuardReconciliationRequired")
                 validate_current(lease.current(), target, launch=False, now=aware(clock()))
                 return result(target, operation, previous.exit_code, invoked=False)
-            validate_current(lease.current(), target, launch=operation in LAUNCH, now=initial)
+            if operation in LAUNCH:
+                initial = validate_launch(initial)
+            else:
+                validate_current(lease.current(), target, launch=False, now=initial)
             lease.intent()
             immediate = aware(clock())
             check(immediate >= initial, "RuntimeGuardClockRegressed")
-            validate_current(lease.current(), target, launch=operation in LAUNCH, now=immediate)
+            if operation in LAUNCH:
+                immediate = validate_launch(immediate)
+            else:
+                validate_current(lease.current(), target, launch=False, now=immediate)
+            effect_time = immediate
             # Do not retry any native failure, timeout or lost result here.
             try:
                 exit_code = dispatch(immediate)
                 check(
                     type(exit_code) is int and 0 <= exit_code <= 255, "RuntimeGuardOutcomeInvalid"
                 )
+                if operation in LAUNCH:
+                    validate_launch(effect_time)
                 lease.finish(exit_code)
             except Exception:
                 raise RuntimeGuardError("RuntimeGuardNativeOutcomeUnknown") from None

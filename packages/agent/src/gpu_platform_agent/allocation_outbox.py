@@ -46,7 +46,8 @@ def _expected_schema():
 
 
 class AllocationOutbox:
-    def __init__(self, directory, registered, private_key=None):
+    def __init__(self, directory, registered, private_key=None, *, threadsafe=False):
+        check(type(threadsafe) is bool, "InvalidThreadSafety")
         registration(registered)
         self.directory = Path(directory)
         self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -71,7 +72,8 @@ class AllocationOutbox:
             "PrivateOutboxRequired",
         )
         self.registered, self.private_key = registered, private_key
-        self.c = sqlite3.connect(path, timeout=5)
+        # Opt-in only under the existing runtime custody lock, not a new writer engine.
+        self.c = sqlite3.connect(path, timeout=5, check_same_thread=not threadsafe)
         try:
             self.c.execute("PRAGMA trusted_schema=OFF")
             found = _schema(self.c)

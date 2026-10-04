@@ -14,8 +14,10 @@ from pathlib import Path
 from gpu_platform_evidence import canonical
 
 from gpu_platform_agent.allocation_outbox import AllocationOutbox
+from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import NoRedirect
 from gpu_platform_agent.release_outbox import ReleaseOutbox
+from gpu_platform_agent.strict_json import decode_json
 
 MAX_RESPONSE = 1024 * 1024
 MAX_INPUT = 1024 * 1024
@@ -135,8 +137,8 @@ class AuthorityRemote:
         if len(raw) > MAX_RESPONSE:
             raise RuntimeError("AuthorityResponseTooLarge")
         try:
-            value = json.loads(raw)
-        except (UnicodeDecodeError, json.JSONDecodeError):
+            value = decode_json(raw, "authority response")
+        except (ValueError, ProtocolError, RecursionError):
             raise RuntimeError("InvalidAuthorityResponse") from None
         if type(value) is not dict:
             raise RuntimeError("InvalidAuthorityResponse")

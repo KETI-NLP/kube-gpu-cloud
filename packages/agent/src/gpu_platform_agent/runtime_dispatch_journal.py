@@ -8,12 +8,14 @@ reader or journal key cannot supply real allocation/release/settlement authority
 import os
 import threading
 from contextlib import contextmanager
+from dataclasses import replace
 
 from gpu_platform_evidence import runtime_dispatch as contract
 from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent import scoped_runtime_guard as guard
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
+from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadReader
 
 
 class RuntimeDispatchError(ValueError):
@@ -50,11 +52,29 @@ class RuntimeDispatchAuthority:
     current_reader must share this custody with fence/revocation writers.
     """
 
-    def __init__(self, directory, target, custody_sha256, key, *, current_reader, create=False):
+    def __init__(
+        self,
+        directory,
+        target,
+        custody_sha256,
+        key,
+        *,
+        current_reader,
+        allocation_head_reader=None,
+        create=False,
+    ):
         check(callable(current_reader))
+        check(
+            allocation_head_reader is None
+            or (
+                type(allocation_head_reader) is RuntimeAllocationHeadReader
+                and allocation_head_reader.target_sha256 == target.sha256
+            )
+        )
         self.mutex, self.owner_pid = threading.RLock(), os.getpid()
         self.closed = False
         self.current_reader = current_reader
+        self.allocation_head_reader = allocation_head_reader
         self.journal = SignedDispatchJournal(
             directory,
             binding(target, custody_sha256),
@@ -108,6 +128,18 @@ class _Lease:
     def current(self):
         self.check()
         return self.authority.current_reader(self.target, self.operation)
+
+    def current_launch(self):
+        self.check()
+        reader = self.authority.allocation_head_reader
+        if reader is None:
+            return self.current()
+        reader.inspect(self.target)
+        # Permission/ownership/allocation/deadline/fence must be read AFTER
+        # potentially slow central I/O, not carried through it as a stale result.
+        current = self.current()
+        # Source currentness is not actual allocation, OS deadline or a fence.
+        return replace(current, source_current=True)
 
     def lookup(self):
         self.check()

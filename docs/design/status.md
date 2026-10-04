@@ -1,4 +1,27 @@
-# v0.285 현재 상태 — 보호된 CPU 실행과 응답 유실
+# v0.286 현재 상태 — runtime과 중앙 allocation head 연결
+
+2026-10-04 KST, 기준 `c09d602`. [현재 head 연결](runtime-allocation-head-v0286.md)과
+[검증 기록](../evidence/runtime-allocation-head-v0286-2026-10-04.json)을 우선한다. 기존 allocation outbox/remote·guard·
+signed journal을 재사용해 원래 allocation row/target/registration/session과 fresh 중앙 catalog/head/ACK를 대조한다.
+신규 실행만 네 단계로 읽고 조회 후 현재 권한/소유/할당/deadline/fence·원래 start/expiry·clock을 검사한다.
+효과 뒤 철회는 Dispatch-only Unresolved로
+보존하며 Known/owned 복구/State는 source 단절 때문에 막지 않는다. 새 중앙 권위·회계기·SQL/store engine은 없다.
+
+신규91·최종 관련24파일985/985/985·280.59초·실패/오류/건너뜀0·경고2, 전체6,765는 수집만이다.
+새 /tmp PostgreSQL·실제 API auth/UoW의 철회/회전/old prefix/Gap과 ELF32경쟁/native1회를 검증했다.
+실제 dev CPU 정상/Receipt 유실2시험은 각각 원래45초 기한의 process2개 종료·State3회·unit5개 정리를 수용했다.
+조회 전 권한 결과를 남긴 중간965통과 뒤, I/O 중 철회20경쟁 시험을 추가하고 최신 코드를 재검증했다. 합산하지 않는다.
+그 CPU 시험의 source head reader는 미설정이고 긍정 launch 권한은 시험 전용이다. local head 연결/서명/ACK를 실제
+allocation/fence/GPU 반환·LWS 비영 정산으로 승격하지 않는다. node/system-manager·actual source/회계 변경0이다.
+
+Ruff/format9·mypy5·SQL/lock63·원본11·동결45·capture 보존이다. 다음 P1-O3는 실제 allocation custody producer·
+node handler/containerd/OCI를 연결하고 이번 reader를 원래 source/outbox/같은 custody에 조립하는 것이다.
+host 권한/지속성/config/reload/rollback 영향은 기존 pilot 승인과 대조한다. 이어 우회/단절/restart/manager/clock
+장애/전체 generation/thread·GPU 반환·LWS 비영 중앙 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 전체 RC다.
+완료한 dev bundle FD·읽기/ACK/설치나 같은 승인을 반복하지 않는다. package v0.263·actual image v0.259/schema062,
+새 reader 미배포·첫 배포판 미완료다. 아래는 당시 이력이다.
+
+## v0.285 보호된 CPU 실행과 응답 유실
 
 2026-10-04 KST, 기준 `f41c93d`. [보호된 native 실행](scoped-native-launch-v0285.md)과
 [검증 기록](../evidence/scoped-native-launch-v0285-2026-10-04.json)을 우선한다. 기존 opt-in CPU probe에서 Create/Start를

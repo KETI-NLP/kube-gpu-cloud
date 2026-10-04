@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.285:** [보호된 native 실행](../../design/scoped-native-launch-v0285.md)과
+**최신 v0.286:** [현재 head 연결](../../design/runtime-allocation-head-v0286.md)과
+[검증 기록](../../evidence/runtime-allocation-head-v0286-2026-10-04.json)을 우선한다. 기존 outbox/remote·guard/journal에
+원래 allocation/target과 fresh source/head/불변 ACK를 연결했다. 신규 launch만 조회하고 지연 뒤 clock/start window와
+효과 뒤 철회를 검사한다. 현재 권한/소유/할당/deadline/fence도 조회 후 다시 읽는다.
+Known/owned 복구/State에는 vanished source를 요구하지 않는다. 신규91·관련985/985·전체
+6,765 수집만이다. 실제 dev CPU2시험은 source reader 미설정·시험용 launch 권한이며 실제 allocation/fence/GPU 수용이 아니다.
+다음 P1-O3는 actual allocation custody producer·node handler/OCI와 이번 reader의 실제 조립·우회/장애/전체 GPU 반환·
+LWS 비영 중앙 정산이다. 이어 지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC를 수용한다. 같은 승인은 반복하지 않는다.
+첫 배포판은 미완료다.
+
+**v0.285 이력:** [보호된 native 실행](../../design/scoped-native-launch-v0285.md)과
 [검증 기록](../../evidence/scoped-native-launch-v0285-2026-10-04.json)을 우선한다. 기존 probe에 sealed Create/Start·
 별도 process의 signed journal 재개·Known 무재실행·실제 Start Receipt 유실 뒤 Unresolved 보존을 연결했다.
 실제 dev CPU의 정상/유실2시험·원래 기한 종료·각 unit5개 정리는 수용했지만 launch 권한은 시험 전용이다.
