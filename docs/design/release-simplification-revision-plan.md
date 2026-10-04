@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.293 [GPU node 복원과 실제 집행 시험](runtime-gpu-node-v0293.md)은 기존 bootstrap/handler/installer만 조립하는
+GPU 전용 controller port다. CPU descriptor를 GPU로 올리거나 caller 권한 bool을 받지 않고 같은 원래 정책을 재개한다.
+actual 두 node의 원래 cgroup에서 새 device open 허용/거절과 deny-all을 확인하여 미부착 verifier 단계를 넘겼다.
+이 diagnostic을 exclusive allocation/전체 GPU 반환/정산으로 낮춰 수용하지 않는다. 다음은 실제 producer/provider와
+API/worker/CRI 연결·scoped 배포·GPU/LWS·동일 설치 P2/P3·고정 RC며 별도 회계/store나 선택 기능은 추가하지 않는다.
+
 2026-10-05 v0.292 [GPU 매핑과 실행 spec 제한](runtime-gpu-spec-v0292.md)은 기존 custody/bootstrap/DeviceInstaller에 원래
 mapping과 OCI 의미 검사만 연결한다. 별도 회계/권위/store를 만들지 않고 legacy CPU와 Known/owned 복구 조건을 보존한다.
 exact runtime 초기 rwm과 app non-root/빈 capability/권한 상승 금지를 분리하여 불필요한 초기화 차단은 줄이되 wildcard/

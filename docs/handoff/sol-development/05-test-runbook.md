@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.293 [GPU node 복원과 실제 집행 시험](../../design/runtime-gpu-node-v0293.md): v0.292의 관련32파일에
+`tests/test_runtime_gpu_node.py`와 `tests/test_device_enforcement_probe.py`를 추가한34파일이다. 신규20+11의 controller 복원/
+32경쟁/Known·Unresolved/owned 복구·현재 권한/매핑 손실·CPU descriptor 거절·closed 요청·원래 diagnostic pin/ID 검사를
+수행한다. launch gate 객체가 사라진 Known/owned 복구와 현재 권한 재검사를 함께 확인하며 OS/BPF/positive provider는 fixture다.
+최종 focused31/31·22.84초, 관련34파일 수집/실행/통과1,588/1,588/1,588·408.65초·실패/오류/건너뜀0·경고2다.
+전체7,311은1.72초 수집만이며 최종 source의 fresh offline 제품7/의존성31/module7/console26·payload529·별도 fresh
+wheel-only 신규2모듈 import·Ruff/format4·mypy2·SQL/lock63·원본11·동결45·capture/raw·기존 runtime17모듈을 대조했다.
+잔여 증분 pytest/새 /tmp PostgreSQL/native process0이며35DB는 기동/migrate하지 않았다.
+membership 보완 전 관련1,586/1,586·358.71초/전체7,309 수집·focused29와 복구 wrapper 보완 전1,587/1,587·402.31초·
+focused30/15.76초·중간15/10·최초 pidfd fixture setup오류10개를
+현재 최종에 합산하지 않는다. 실제 pidfd·system manager·BPF 정책 부착은 두
+node 성공 원문으로 별도 확인한다. 최종 JUnit/source/wheel/actual receipt hash는
+[검증 JSON](../../evidence/runtime-gpu-node-v0293-2026-10-05.json)을 대조한다. actual 최종2unit/4attach·이전3unit/6attach의
+원래 unit 정리/원래 ID ENOENT는 GPU context/물리 반환이나 LWS 정산이 아니다. 다음 실제 producer/CRI 연결·배포/GPU/
+장애/전체 반환·LWS·동일 설치 P2/P3·고정 RC를 수행한다.
+
 v0.292 [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md): v0.291 관련31파일에
 `tests/test_gpu_device_spec.py`를 추가한32파일이다. 신규81은 exact rwm·OCI privilege/mount/namespace 거절·32경쟁·
 효과 전후 mapping/권한 철회·원래 descriptor 재개/Known/owned 복구·sealed ELF 고정 XML2query·boot/inventory/inode/time

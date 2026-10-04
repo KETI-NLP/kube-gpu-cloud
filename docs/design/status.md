@@ -1,4 +1,36 @@
-# v0.292 현재 상태 — GPU 매핑과 실행 spec 제한
+# v0.293 현재 상태 — GPU 전용 복원과 실제 장치 접근 거절
+
+2026-10-05 KST, 기준 `7975ff1`. [GPU node 진입점과 실제 집행 시험](runtime-gpu-node-v0293.md)과
+[검증 기록](../evidence/runtime-gpu-node-v0293-2026-10-05.json)을 우선한다. 원래 signed bootstrap/custody·GPUSpec을 필수로
+복원하고 같은 DeviceInstaller를 명시적으로 재구성하는 provider-only controller port를 구현했다. closed operation/target/
+custody SHA만 요청하며 경로·권한 bool·새 plan을 선택하지 못한다. Known/Unresolved·owned 복구·현재 권한을 기존 journal/
+handler/installer에서 검증한다. default positive reader·새 key/store/SQL/회계기는 없다. 실제 API/worker/CRI 연결은 미배포다.
+
+현재 source의 actual 두 node 시험은 비특권 UID/GID65534·capability0·NoNewPrivileges인 CPU child와 원래 InvocationID/PID/
+start/exe/cgroup pin으로 수행했다. null-only 정책은 새 null open3개를 허용하고 zero/GPU open6개를 EPERM으로 거절했으며
+같은 group의 deny-all MULTI 뒤 새 null/zero/GPU open9개도 EPERM이다. 각각 child exit0·service Result=success다.
+최종 service/child2·program/attach4와 초기1회/실제 PID membership 대조 보완 전2회 성공을 구분했다. 전체 실제 효과는5unit/child·10program/
+attach이고 모두 원래 unit not-found·원래 program ID ENOENT로 정리했다. root query 전후는 빈 목록이다.
+manager의 transient metadata/cgroup 생성은 있었고 직접 host 파일/전역 runtime/helper spec·mount·권한/Secret/DB/중앙 회계
+변경0이다. 최종 source는 실제 process cgroup membership까지 원래 group과 대조했다. GPU 계산·기존 FD/context/DMA 철회·
+전체 generation·독립 allocation/fence/반환·LWS 정산 수용은 아니다.
+actual product image v0.259/schema062·original source/key/outbox/Gap/Unknown은 유지한다.
+
+신규31·focused31/31·22.84초, 최종 관련34파일 수집/실행/통과1,588/1,588/1,588·408.65초·실패/오류/건너뜀0·경고2다.
+전체7,311은1.72초 수집만이며 중간/focused 시험을 최종에 합산하지 않는다. fresh 완전 offline 제품7/의존성31/module7/
+console26·source/wheel payload529·별도 fresh wheel-only 신규2모듈 import를 확인했다. Ruff/format4·mypy2·SQL/lock63·
+원본11·동결45·원래 capture/raw·기존 runtime17모듈/journal 계약을 대조했고 잔여 시험/새 /tmp PG/native process0이다.
+새 wheel은 실제 pilot 미배포이며 로컬 OS/BPF/positive provider는 fixture다. 실제 core API/worker4개는 v0.259·Ready1을
+다시 읽었지만 API 인증/TLS health나 DB schema/source head를 이번에 재검증한 것은 아니다.
+
+다음 P1-O3는 실제 exclusive producer/current provider와 API/worker/CRI transport의 이 GPU 전용 controller 연결·scoped
+배포다. 원래 artifact/rootfs/명령·mount 내용/namespace inode·host child/key/journal 지속성·system manager/native mount·
+주체/영향/rollback을 기존 isolated pilot 승인에 대조한다. 같은 metadata/승인 질문이나 완료한 diagnostic attach를 반복하지
+않는다. actual runc 초기 준비/GPU 실행·우회/기한/manager·handler 재시작/단절/clock/전체 generation/thread/context 반환·
+같은 LWS 기존 비영 중앙 정산, 지원 GPU 다중 노드·동일 설치 P2/P3·고정 전체 RC가 남았다. 첫 배포판은 미완료다.
+아래는 당시 이력이다.
+
+## v0.292 GPU 매핑과 실행 spec 제한
 
 2026-10-05 KST, 기준 `1012844`. [GPU 매핑과 실행 spec 제한](runtime-gpu-spec-v0292.md)과
 [검증 기록](../evidence/runtime-gpu-spec-v0292-2026-10-05.json)을 우선한다. full-GPU UUID/minor·원래 장치 inode/owner/rdev/

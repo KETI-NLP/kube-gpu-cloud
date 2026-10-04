@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.293 [GPU node 복원과 actual 집행 시험](../../design/runtime-gpu-node-v0293.md)의 proof/wheel7은 /tmp/gp293.t8bYR9다.
+복원은 원래 descriptor·key/journal create=False·GPUSpec을 필수로 요구하고 같은 policy의 device gate를 명시적으로 조립한다.
+기존 검사 CLI는 자동 gate 생성이 없고 actual provider를 합성하지 않는다. recovery-only 새 launch는 거절하되 Known/owned
+복구의 현재 permission/ownership은 계속 검사한다. original source/key/outbox/Gap/Unknown/Credit/slot은 변경하지 않는다.
+actual 최종 원문은 workstation1-enforcement.json·spark-6bd6-enforcement.json이며 초기 workstation1-enforcement-initial.json과
+workstation1-enforcement-before-membership.json·spark-6bd6-enforcement-before-membership.json을 별도로 보존한다.
+각 원래 InvocationID/PID/group·program ID로 정리 완료했다. controller가 끊겨도 살아 있는 diagnostic
+CPU child는 RuntimeMaxSec20초 대상으로 제한하지만 RemainAfterExit metadata 자동 회수/manager fault 수용은 아니다.
+미확인 creation이나 교체된 invocation은 이름으로 adopt/stop하지 않는다. 직접 host 파일 변경0과 manager transient metadata
+생성을 구분한다. 35DB 기동/migrate0·로컬 DB는 새 /tmp만 사용하며 실제 GPU 전체 반환/LWS·동일 설치 P2/P3·RC는 남아 있다.
+
 v0.292 [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md)의 proof/wheel7은 /tmp/gp292.B96K41다.
 원래 mapping·approved root/mount/network namespace는 같은 signed bootstrap에 보존하며 restore에서 재관측/adopt하지
 않는다. Known/owned 복구는 사라진 launch map/gate 때문에 막지 않고 현재 권한/원래 pin은 유지한다. 신규 GPU launch는

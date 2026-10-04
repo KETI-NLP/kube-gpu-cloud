@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.292:** [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md)과
+**최신 v0.293:** [GPU node 진입점과 실제 집행 시험](../../design/runtime-gpu-node-v0293.md) 및
+[검증 기록](../../evidence/runtime-gpu-node-v0293-2026-10-05.json)을 우선한다. 원래 GPU descriptor/policy의 provider-only
+복원/closed controller port를 구현했고 actual 두 node의 원래 CPU cgroup에 정책을 부착해 새 GPU open·deny-all/null open의
+EPERM을 확인했다. 최종 실제 PID membership 대조2unit/4attach와 이전3unit/6attach를 구분하고 모두 원래 pin으로 정리했다. GPU 계산/전체 FD·context
+반환/actual allocation·fence/정산은 미수용이다. 다음 P1-O3는 실제 producer/current provider·API/worker/CRI controller 연결과
+scoped 배포·GPU/장애/전체 반환·LWS 비영 정산이다. 이어 다중 노드·동일 설치 P2/P3·고정 RC며 첫 배포판은 미완료다.
+
+**v0.292 이력:** [GPU 매핑과 실행 spec 제한](../../design/runtime-gpu-spec-v0292.md)과
 [검증 기록](../../evidence/runtime-gpu-spec-v0292-2026-10-05.json)을 우선한다. 원래 mapping/승인 OCI와 exact device policy를
 같은 native custody/bootstrap에 보존하며 신규 launch 전후 현재성과 의미를 검사한다. 실제 두 node의 mapping 읽기와
 미부착 verifier8개는 allocation/fence/GPU 반환/정산 수용이 아니다. 다음은 actual exclusive producer/current provider·

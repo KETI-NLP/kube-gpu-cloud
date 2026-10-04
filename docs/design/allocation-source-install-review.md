@@ -1,5 +1,15 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.293은 [GPU node 복원과 actual 집행 시험](runtime-gpu-node-v0293.md)을 우선한다. 기존 isolated pilot 승인을 전용 transient
+CPU service/원래 cgroup 검증으로 구체 대조하고 기존 두 helper/readOnly host mount·UID/boot/Ready/권한을 전후 확인했다.
+현재 source 최종2exec/2unit/4attach와 별도 초기1회/membership 대조 보완 전2회의3exec/3unit/6attach는 모두 원래
+InvocationID/PID/group으로 정리했다. 현재 source는 실제 `/proc/PID/cgroup`까지 원래 group과 대조한다.
+비특권 child의 새 null 허용·zero/GPU 거절·같은 group의 deny-all/null 거절·exit0과 원래 program ID ENOENT를 확인했다.
+직접 host 파일/전역 RKE2/containerd/helper mount·권한/Secret/DB/회계 변경0이지만 manager는 transient metadata/cgroup을
+생성했다. 전체 host 쓰기0이나 이미 열린 GPU FD/context/DMA 회수를 주장하지 않는다. 새 원래 runtime child/key/배포
+transport는 아직 설치하지 않았다. 다음 실제 producer/current provider·API/worker/CRI 연결·scoped 배포/GPU/장애/LWS·
+동일 설치 P2/P3·고정 RC로 진행하며 같은 metadata/승인은 반복하지 않는다.
+
 v0.292은 [GPU 매핑과 실행 spec 제한](runtime-gpu-spec-v0292.md)을 우선한다. 실제 원래 두 helper/readOnly host 범위에서
 vendor XML UUID/minor·device lstat2exec와 현재 source 미부착 verifier2exec/8loads·원래 FD 회수를 수용했다. GPU 프로그램/
 attach/task 이동/host 파일·global config/helper spec·privilege·mount/Secret/DB/중앙 회계 변경0이다. vendor query 자체의

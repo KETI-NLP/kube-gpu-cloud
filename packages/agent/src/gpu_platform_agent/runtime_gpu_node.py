@@ -1,0 +1,149 @@
+"""Provider-only GPU node composition from ORIGINAL retained custody.
+
+No default current provider, registration, key, journal creation, grant, retry or
+accounting. A trusted deployment supplies the real cooperating current reader.
+The GPU profile is mandatory here; this is not a generic CPU fallback.
+"""
+
+from contextlib import contextmanager
+from datetime import UTC, datetime
+
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent import runtime_bootstrap as bootstrap
+from gpu_platform_agent.cgroup_devices import BpfDeviceKernel
+from gpu_platform_agent.gpu_device_spec import GPUSpec
+from gpu_platform_agent.runtime_device_install import RuntimeDeviceInstaller
+from gpu_platform_agent.runtime_handler import RuntimeHandler
+
+
+class GPUNodeError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeGPUNodeRejected")
+
+
+def check(value):
+    if not value:
+        raise GPUNodeError()
+
+
+class GPUNode:
+    """One original target; callers cannot supply paths, booleans or new plans."""
+
+    def __init__(self, handler):
+        check(type(handler) is RuntimeHandler and type(handler.native.gpu_spec) is GPUSpec)
+        check(handler.authority.device_gate is None)
+        self.handler = handler
+        self.target_sha256 = handler.target_sha256
+        self.custody_sha256 = handler.custody_sha256
+        self.spec_sha256 = handler.native.gpu_spec.sha256
+        self.policy_sha256 = handler.native.gpu_spec.policy.sha256
+        self.device = RuntimeDeviceInstaller(
+            handler.authority,
+            handler.installer.reader,
+            handler.native.gpu_spec.policy,
+            clock=handler.clock,
+        )
+        handler.authority.device_gate = self.device
+
+    def _binding(self, target_sha256, custody_sha256):
+        sha(target_sha256)
+        sha(custody_sha256)
+        check(target_sha256 == self.target_sha256 and custody_sha256 == self.custody_sha256)
+        self.handler._binding()
+        check(self.handler.native.gpu_spec.sha256 == self.spec_sha256)
+        check(self.handler.native.gpu_spec.policy.sha256 == self.policy_sha256)
+        check(self.device.authority is self.handler.authority)
+
+    def dispatch(self, request):
+        """Internal controller port, NOT a public unauthenticated endpoint.
+
+        Transport must authenticate/authorize its peer. Fresh current permission
+        is still rechecked by the original handler/installer under its lease.
+        No execution/settlement eligibility is inferred from a successful call.
+        """
+        try:
+            check(type(request) is dict)
+            request = dict(request)  # detach the controller's mutable JSON object
+            check(
+                type(request) is dict
+                and set(request) == {"operation", "target_sha256", "custody_sha256"}
+            )
+            op = request["operation"]
+            check(
+                type(op) is str
+                and op
+                in {
+                    "deadline-anchor",
+                    "deadline-timer",
+                    "device-allow",
+                    "device-deny",
+                    "create",
+                    "start",
+                    "kill",
+                    "delete",
+                    "state",
+                    "deadline-helper",
+                    "deadline-stop-anchor",
+                    "deadline-stop-timer",
+                    "deadline-stop-helper",
+                }
+            )
+            h = self.handler
+            with h.authority.lease(h.native.target, "state"):
+                self._binding(request["target_sha256"], request["custody_sha256"])
+                if (
+                    op in {"create", "start"}
+                    and op not in h.authority.journal.state()["operations"]
+                ):
+                    check(h.authority.device_gate is self.device)
+                if op in {"deadline-anchor", "deadline-timer"}:
+                    return h.install_deadline(op.removeprefix("deadline-"))
+                if op in {"device-allow", "device-deny"}:
+                    return self.device.install(deny=op == "device-deny")
+                if op == "state":
+                    return h.observe_state()
+                if op == "deadline-helper":
+                    return h.observe_deadline_helper()
+                if op.startswith("deadline-stop-"):
+                    return h.stop_deadline(op.removeprefix("deadline-stop-"))
+                return h.invoke(op)
+        except Exception:
+            raise GPUNodeError() from None
+
+
+@contextmanager
+def restore(
+    directory,
+    bootstrap_sha256,
+    *,
+    current_reader,
+    head_reader=None,
+    recovery_only=False,
+    os_reader=None,
+    clock=lambda: datetime.now(UTC),
+    kernel=None,
+):
+    """Explicit GPU provisioning, unlike the inspection-only bootstrap CLI.
+
+    Reconstruct the SAME policy object without load/attach/install or recapture.
+    A kernel may be injected by trusted tests/provisioning, never request data.
+    The default is the existing actual BPF kernel; no default positive reader.
+    """
+    try:
+        with bootstrap.restore(
+            directory,
+            bootstrap_sha256,
+            current_reader=current_reader,
+            head_reader=head_reader,
+            recovery_only=recovery_only,
+            os_reader=os_reader,
+            clock=clock,
+        ) as handler:
+            node = GPUNode(handler)
+            if kernel is not None:
+                check(type(kernel) is BpfDeviceKernel)
+                node.device.kernel = kernel
+            yield node
+    except Exception:
+        raise GPUNodeError() from None
