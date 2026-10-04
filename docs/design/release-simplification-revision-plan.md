@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.282 [OS 절대 기한](systemd-deadline-v0282.md)은 기존 target/deadline의 OS timer/readback만 구현한다.
+새 권위·회계·SQL·journal engine을 만들지 않는다. dev host 실제 user-manager CPU2개와 호출자 종료 후 기한 집행은
+로컬 수용했지만 node/container/GPU·생산 권한 수용은 아니다. 신규70·관련480/480·전체6,563 수집만이다.
+다음은 actual allocation/source head·기존 custody·CPU OCI cgroup/process/exe와 launch 직전 OS 확인·우회/단절/
+restart/manager 장애/모든 generation이다. 같은 승인/읽기/ACK를 반복하지 않고 실제 GPU/LWS 기존 비영 정산·동일
+설치 P2/P3·고정 source 전체 RC로 잇는다. diagnostic을 production으로 낮춰 수용하거나 선택 기능을 추가하지 않는다.
+
 2026-10-04 v0.281 [내구 dispatch 연결](runtime-dispatch-journal-v0281.md)은 새 회계/중앙 권위/store engine 없이
 기존 signed journal schema·불변 trigger·EXTRA/fsync/flock을 native guard에 재사용한다. synthetic profile과 native
 intent/result의 서명 domain을 분리하고 모든 authority flag는 false다. Start 순서와 owned recovery/fresh State 분리는

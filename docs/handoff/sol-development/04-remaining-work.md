@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.282 [OS 절대 기한](../../design/systemd-deadline-v0282.md): 원래 target/deadline의 고정 guardian/helper/
+timer와 typed native 확인을 구현했다. 개발 호스트 CPU2개/호출자 선종료·pidfd 종료/cgroup populated0·helper 성공을
+수용하고 unit3개를 정리했다. diagnostic이며 actual node/container/GPU/독립 deadline 권한은 아니다.
+신규70·관련480/480·전체6,563 수집만이다. **다음 P1-O3는 actual allocation/source head·기존 custody·CPU OCI
+Create/Start의 cgroupsPath/process/exe·launch 직전 OS 확인·직접 우회/단절/restart/manager 장애/모든 generation**이다.
+concrete node system-manager/handler 권한·지속성/config/reload/rollback 영향을 기존 pilot 승인과 대조하고 같은
+질문/읽기/ACK/설치는 반복하지 않는다. GPU 반환·LWS 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC·
+첫 배포판은 미완료다. 중앙 경로·SQL·Unknown은 변경하지 않았다.
+
 2026-10-04 v0.281 [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md): 기존 journal schema·서명/
 EXTRA/fsync/flock·guard를 재사용하여 native intent/result·Known/Unresolved 재개와 target/custody pin을 연결했다.
 신규55·관련410/410·전체6,493 수집만이며 actual current_reader/head·OS deadline·노드 handler는 없다.

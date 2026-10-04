@@ -1,5 +1,13 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.282 현재 판단은 [OS 절대 기한](systemd-deadline-v0282.md)과 [최신 상태](status.md)를 우선한다.
+개발 host의 user manager에 고유 transient unit3개/CPU2개만 만들고 기한·pidfd/cgroup를 시험한 뒤 unit을 정리했다.
+기존 host daemon/config·cluster/node·GPU·managed DB 변경0이며 owned Persistent stamp2개는 보존한다.
+user diagnostic/WakeSystem=no는 node production의 독립 deadline 권한이 아니다. 다음은 actual current head/custody·
+CPU OCI cgroupsPath/process/exe·launch 전 OS 확인·우회/단절/restart/manager 장애/전체 generation이다.
+actual system manager/boot·anchor/runtime root/spec·handler 지속성/권한/config/reload/rollback의 concrete 영향을 기존
+pilot 승인과 대조한다. 같은 승인/읽기/ACK/설치를 반복하지 않으며 GPU/LWS 비영 정산·P2/P3·RC는 미완료다.
+
 v0.281 현재 판단은 [내구 dispatch 연결](runtime-dispatch-journal-v0281.md)과 [최신 상태](status.md)를 우선한다.
 v0.278 actual imports 읽기는 완료됐고 S1 진단 관측/원본 relay 수용은 [v0.275](observation-node-relay-actual-v0275.md)의
 증거를 따른다. 아래 초기 S1 미실행/다음 작업 표기를 현재 작업으로 반복하지 않는다.

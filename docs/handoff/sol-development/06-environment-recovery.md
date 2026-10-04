@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.282 [OS 절대 기한](../../design/systemd-deadline-v0282.md)의 JUnit/수집 요약/최종 CPU 결과·보존 감사는
+`/tmp/gp282.RBsVwY`에 보존한다. 실제 개발 host user manager/cgroup v2만 사용하고 cluster/node/GPU/DB/비밀과
+기존 서비스/global config는 변경하지 않았다. 고유 unit3개는 known invocation 정리 뒤 not-found를 확인했으며
+owned Persistent timer stamp2개는 보존한다. user diagnostic/WakeSystem=no·synthetic binding은 production 기한,
+allocation/fence/모든 generation/GPU 물리 반환/정산 권한으로 승격하지 않는다.
+기한 이후 재시작은 원래 deadline을 연장하지 않는다. 부재·읽기 실패·changed boot/invocation은 Unknown/거절이며
+이전 timer나 native journal receipt로 새 launch를 허용하지 않는다. production 연결은 기존 custody/head·actual
+allocation/source·system manager와 정확한 OCI cgroup/process/exe의 현재성을 함께 확인해야 한다.
+관련480/480·전체6,563 수집만·보존35DB 기동/migrate0·SQL/lock63·원본11·동결45·capture/raw/key/outbox/Gap/Unknown을
+유지한다. package v0.263·actual image v0.259/schema062·새 agent 모듈 미배포다. 다음은 CPU OCI 연결/우회/단절/restart/
+manager 장애/전체 generation, 이어 실제 GPU/LWS 비영 정산·동일 설치 P2/P3·고정 source 전체 RC다.
+
 v0.281 [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md)의 JUnit/수집 요약·보존 감사는
 `/tmp/gp281.zhDhz3`에 보존한다. 기존 journal schema·불변 trigger·EXTRA/fsync/flock을 재사용하며 native 서명 domain은
 합성과 분리한다. owner process와 같은 RLock custody 아래에서만 lease를 사용한다. Dispatch-only는 Unresolved로

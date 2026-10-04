@@ -1,4 +1,24 @@
-# v0.281 현재 상태 — native 내구 dispatch 연결
+# v0.282 현재 상태 — OS 절대 기한과 실제 CPU 시험
+
+2026-10-04 KST, 기준 `27cdb75`. [OS 기한 구현](systemd-deadline-v0282.md)과
+[검증 기록](../evidence/systemd-deadline-v0282-2026-10-04.json)을 우선한다. 기존 target의 원래 UTC deadline·고유
+guardian/helper/timer argv·typed D-Bus 확인과 전후 boot/InvocationID/anchor 검사를 구현했다. 개발 호스트 실제
+CPU2개/서로 다른 process group·controller 선종료·pidfd2개 종료·cgroup populated0·helper 성공을 수용했다.
+helper 종료 지연29,395us는 단일 측정이지 SLA가 아니다. known invocation unit3개를 정리했다.
+diagnostic WakeSystem=no이며 production currentness·독립 deadline·allocation·GPU 반환·정산 flag는 false다.
+
+신규70·최종11파일 수집/실행/통과480/480/480·62.94초·exit0·실패/오류/건너뜀0·경고2, 전체6,563는 수집만이다.
+Ruff/format3·mypy1·SQL/lock63·원본11·동결45·capture 보존을 확인했다. 실제 node/container/GPU 수용은 아니다.
+cluster/node/config/socket·GPU·managed DB·원래 Secret/key·중앙 회계/Unknown 변경0·보존35DB 기동/migrate0이다.
+package v0.263·actual image v0.259/schema062와 raw/key/outbox/Gap을 유지하며 새 agent1 모듈은 미배포다.
+
+**다음 P1-O3는 실제 allocation/source head와 기존 custody 연결·CPU OCI Create/Start의 cgroupsPath/process/exe
+소유·launch 직전 OS 확인·직접 우회/단절/restart/manager 장애/기한/모든 generation 검증**이다. concrete node
+system-manager 권한·handler 지속성/config/reload/rollback 영향은 기존 pilot 승인과 대조하며 같은 질문/읽기/ACK는
+반복하지 않는다. GPU 전체 반환·LWS 현재성·기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·고정 전체 RC·
+첫 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.281 native 내구 dispatch 연결
 
 2026-10-04 KST, 기준 `7620760`. [내구 dispatch 연결](runtime-dispatch-journal-v0281.md)과
 [검증 기록](../evidence/runtime-dispatch-journal-v0281-2026-10-04.json)을 우선한다. 기존 signed journal의 schema/

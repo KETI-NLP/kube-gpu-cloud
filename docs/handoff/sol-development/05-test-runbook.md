@@ -1,5 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.282 [OS 절대 기한](../../design/systemd-deadline-v0282.md): 신규70·최종11파일480/480/480·62.94초·exit0·
+실패/오류/건너뜀0·경고2다. 전체6,563는1.56초 수집만이며 초기49통과/3실패·중간52통과는 합산하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_systemd_deadline.py tests/test_runtime_dispatch_journal.py tests/test_boundary_events.py \
+  tests/test_scoped_runc.py tests/test_scoped_runtime_guard.py tests/test_allocation_lifecycle.py \
+  tests/test_allocation_outbox.py tests/test_release_outbox.py tests/test_authority_acceptance.py \
+  tests/test_authority_relay.py tests/test_user_lws_compiler.py
+```
+
+pytest는 새 /tmp PostgreSQL/ELF fixture만 사용하며 실제 systemd unit을 만들지 않는다.
+별도 `tests/systemd_deadline_cpu_probe.py --binary <private-ELF>`는 개발 호스트 user manager에 고유 임시 unit3개와
+CPU2개를 만든다. 명시적 영향 확인 뒤 C fixture를 private /tmp에 cc로 빌드하여 실행한다. 현재 host systemd/bus·
+cgroup v2·pidfd ABI가 필요하다. 확인된 invocation만 정리하며 Persistent timer stamp는 보존한다. stdout은 안전한
+diagnostic 요약이다. 이 probe를 클러스터/production deadline/GPU authority 수용으로 취급하지 않는다.
+최종 실제 CPU 시험은 helper 성공·pidfd2개 종료/cgroup populated0·unit3개 not-found로 끝났다.
+다음은 actual head/custody·CPU OCI cgroupsPath/process/exe·launch 전 OS 확인·우회/단절/restart/manager 장애와
+전체 generation, 이어 GPU/LWS 비영 정산·동일 설치 P2/P3·고정 source 전체 RC다.
+
 v0.281 [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md): 신규55·최종10파일410/410/410·67.48초·
 exit0·실패/오류/건너뜀0·경고2다. 전체6,493는1.50초 수집만이며 선행47·초기/중간 실패·오류 결과는 합산하지 않는다.
 native C fixture는 C compiler가 필요하다. real ELF와 signed SQLite/flock을 쓰되 currentness/key는 시험 전용이다.

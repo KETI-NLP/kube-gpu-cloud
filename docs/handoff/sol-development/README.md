@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.281:** [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md)과
+**최신 v0.282:** [OS 절대 기한](../../design/systemd-deadline-v0282.md)과
+[검증 기록](../../evidence/systemd-deadline-v0282-2026-10-04.json)을 우선한다. 기존 target의 절대 UTC timer·고정
+guardian/helper·typed native 확인을 구현했다. 개발 호스트 실제 CPU2개/호출자 선종료·pidfd 종료/cgroup populated0·
+helper 성공·known invocation unit3개 정리를 수용했다. diagnostic은 production deadline/GPU/정산 권한이 아니다.
+신규70·관련480/480·전체6,563 수집만이다. 다음 P1-O3는 actual allocation/source head/custody·CPU OCI Create/Start의
+cgroupsPath/process/exe·launch 전 OS 확인·우회/단절/restart/manager 장애/전체 generation이다. 같은 승인/읽기/ACK는
+반복하지 않는다. GPU 반환·LWS 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·RC/첫 배포판은 미완료다.
+
+**v0.281 이력:** [내구 dispatch 연결](../../design/runtime-dispatch-journal-v0281.md)과
 [검증 기록](../../evidence/runtime-dispatch-journal-v0281-2026-10-04.json)을 우선한다. 기존 signed journal의 schema/
 불변 trigger·EXTRA/fsync/flock과 guard를 재사용했다. native1회·32경쟁·process/fork·응답 유실/재시작·target/custody
 pin을 로컬 수용했다. 신규55·관련410/410·전체6,493 수집만이다. 합성 profile 처리4메서드와 SQLite schema는 동일하다.
