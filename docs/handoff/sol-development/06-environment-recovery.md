@@ -1,5 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.290 [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md)의 private proof와 wheel7은 /tmp/gp290.BhHxhz다.
+원래 raw32 key는 출력/커밋하지 않고 original key/public key·expected bootstrap SHA·directory pin을 검증한다. 복원은 기존
+journal create=False이고 누락/교체 때 key/descriptor/DB를 재생성하지 않는다. source 단절은 recovery-only로 명시하되 새
+launch는 거절하며 current permission은 기존 provider가 재검사한다. live owner의 lock은 빼앗지 않는다. publish/link 중간 crash의
+잔여 hardlink는 원래 pin/정확한 파일을 확인하여 복구하며 자동 삭제/재기준화하지 않는다. actual cluster/host/GPU/Secret/managed
+DB/회계 변경0·35DB 기동/migrate0이다. 다음은 실제 provider/CRI/handler 연결·scoped 배포와 GPU/LWS·P2/P3·RC다.
+
 v0.289 [노드 실행 경로 조립](../../design/runtime-handler-v0289.md)의 private proof는 /tmp/gp289.zUuCop다.
 handler는 동일 native target/custody·production unit Receipt·source registration/session/max_age·OCI 부모를 보존한다.
 재시작 때 원래 journal/key·root/bundle pin/target/plan을 그대로 재개하고 Known/Unresolved를 재실행하지 않는다.

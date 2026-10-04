@@ -1,5 +1,11 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.290 [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md): 원래 key/target/pin/plan/source
+정책을 같은 journal에서 보존·복원하고 검사 CLI를 offline 설치했다. 검사 성공은 allocation/GPU 실행 승인이 아니다.
+**다음 P1-O3는 실제 device custody/current provider·API/worker/CRI 연결과 scoped node handler 배포/장애/GPU 수용**이다.
+같은 metadata/승인 질문은 반복하지 않는다. 이어 같은 LWS 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·RC다.
+새 bootstrap 미배포·실제 node/회계 변경0·첫 배포판 미완료다.
+
 [시작점](README.md) · [상위 완료 기준](../../design/pilot-release-plan.md).
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.

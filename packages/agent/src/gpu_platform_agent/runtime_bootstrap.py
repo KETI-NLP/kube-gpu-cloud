@@ -1,0 +1,318 @@
+"""Retain and restore installation custody, not allocation/fence authority.
+
+The installed provider supplies fresh currentness and source readers separately.
+No key generation, directory rebasing, journal creation, native effect or default
+positive provider occurs here. The CLI checks retained custody only.
+"""
+
+import argparse
+import hashlib
+import os
+import sys
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from uuid import uuid4
+
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import canonical
+from gpu_platform_evidence import runtime_dispatch as contract
+from gpu_platform_evidence.boundary_events import signed, verify_signed
+from gpu_platform_evidence.node_observation import public_key, sha, uuid
+
+from gpu_platform_agent.boundary_journal import SignedDispatchJournal
+from gpu_platform_agent.oci_deadline import OCIDeadline
+from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority, binding
+from gpu_platform_agent.runtime_handler import RuntimeHandler
+from gpu_platform_agent.scoped_runc import DirectoryPin, ScopedRunc, file_bytes, opened
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
+from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_agent.systemd_deadline import DeadlinePlan, SystemdDeadlineReader
+from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
+
+PROFILE = "gpu-platform-runtime-bootstrap/v1"
+DOMAIN = b"gpu-platform:runtime-bootstrap:v1\x00"
+NAME = "runtime-bootstrap.json"
+MAX_BYTES = 262144
+
+
+class RuntimeBootstrapError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeBootstrapRejected")
+
+
+def check(value):
+    if not value:
+        raise RuntimeBootstrapError()
+
+
+def shape(value, names):
+    check(type(value) is dict and set(value) == set(names.split()))
+
+
+def key_at(path):
+    with opened(path, directory=False) as fd:
+        raw = file_bytes(fd, 32)
+        check(len(raw) == 32)
+        return raw.hex()
+
+
+def read_at(directory_fd):
+    fd = os.open(NAME, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory_fd)
+    try:
+        return file_bytes(fd, MAX_BYTES)
+    finally:
+        os.close(fd)
+
+
+def publish(directory_fd, raw):
+    """Publish complete bytes once; fsync loss never permits overwrite/rebase."""
+    name = ".runtime-bootstrap-" + uuid4().hex
+    fd = os.open(
+        name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory_fd
+    )
+    try:
+        with os.fdopen(fd, "wb", closefd=False) as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(fd)
+        try:
+            os.link(
+                name, NAME, src_dir_fd=directory_fd, dst_dir_fd=directory_fd, follow_symlinks=False
+            )
+        except FileExistsError:
+            check(read_at(directory_fd) == raw)
+        os.fsync(directory_fd)
+    finally:
+        os.close(fd)
+        os.unlink(name, dir_fd=directory_fd)
+
+
+def source_policy(reader):
+    if reader is None:
+        return None
+    age = reader.max_age
+    policy = {
+        "registration_sha256": reader.registration_sha256,
+        "session_id": reader.session_id,
+        "max_age_us": (age.days * 86400 + age.seconds) * 1000000 + age.microseconds,
+    }
+    validate_policy(policy)
+    return policy
+
+
+def validate_policy(policy):
+    if policy is not None:
+        shape(policy, "registration_sha256 session_id max_age_us")
+        sha(policy["registration_sha256"])
+        uuid(policy["session_id"])
+        check(type(policy["max_age_us"]) is int and 0 < policy["max_age_us"] < 2**63)
+
+
+def lock_bound(fd, journal):
+    """The current path must be the retained owner's lock, not a copied root."""
+    original = os.fstat(journal.lock.fileno())
+    current = os.stat("writer.lock", dir_fd=fd, follow_symlinks=False)
+    check((original.st_dev, original.st_ino) == (current.st_dev, current.st_ino))
+    check(current.st_nlink == 1 and current.st_uid == os.getuid() and not current.st_mode & 0o077)
+
+
+def retain(handler, *, key_file):
+    """Trusted provisioning records original pins in the EXISTING journal root."""
+    try:
+        check(type(handler) is RuntimeHandler)
+        authority, native = handler.authority, handler.native
+        with authority.lease(native.target, "state"):
+            handler._binding()
+            key = key_at(key_file)
+            check(public_key(key) == public_key(authority.journal.key))
+            directory = str(authority.journal.directory)
+            pin = DirectoryPin.capture(directory)
+            body = {
+                "profile": PROFILE,
+                "directory": directory,
+                "directory_pin": asdict(pin),
+                "key_file": key_file,
+                "public_key": public_key(key),
+                "target": {
+                    **asdict(native.target),
+                    "binding": native.target.binding.model_dump(mode="json"),
+                    "start_before": aware(native.target.start_before).isoformat(),
+                },
+                "target_sha256": native.target.sha256,
+                "native": {
+                    name: getattr(native, name)
+                    for name in ("binary", "binary_sha256", "root", "bundle", "timeout")
+                },
+                "root_pin": asdict(native.root_pin),
+                "bundle_pin": asdict(native.bundle_pin),
+                "anchor_sha256": handler.installer.plan.anchor_sha256,
+                "plan_sha256": handler.plan_sha256,
+                "custody_sha256": handler.custody_sha256,
+                "source_policy": source_policy(handler.head_reader),
+            }
+            raw = canonical(signed(key, DOMAIN, body))
+            check(len(raw) <= MAX_BYTES)
+            with opened(directory, directory=True) as fd:
+                pin.matches(fd)
+                lock_bound(fd, authority.journal)
+                publish(fd, raw)
+                with opened(directory, directory=True) as current:
+                    pin.matches(current)
+                check(read_at(fd) == raw)
+            return hashlib.sha256(raw).hexdigest()
+    except Exception:
+        raise RuntimeBootstrapError() from None
+
+
+def load(directory, expected_sha256):
+    """Validate fixed installation receipt; never recapture changed native pins."""
+    sha(expected_sha256)
+    with opened(directory, directory=True) as fd:
+        raw = read_at(fd)
+        check(hashlib.sha256(raw).hexdigest() == expected_sha256)
+        envelope = decode_json(raw, "runtime bootstrap")
+        check(canonical(envelope) == raw)
+        shape(envelope, "body signature")
+        body = envelope["body"]
+        shape(
+            body,
+            "profile directory directory_pin key_file public_key target target_sha256 "
+            "native root_pin bundle_pin anchor_sha256 plan_sha256 custody_sha256 source_policy",
+        )
+        check(body["profile"] == PROFILE and body["directory"] == directory)
+        DirectoryPin(**body["directory_pin"]).matches(fd)
+        key = key_at(body["key_file"])
+        check(public_key(key) == body["public_key"])
+        verify_signed(envelope, body["public_key"], DOMAIN)
+        target_data = body["target"].copy()
+        target_data["binding"] = WorkloadBinding.model_validate(target_data["binding"])
+        target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
+        target = RuntimeTarget(**target_data)
+        plan = DeadlinePlan(target, body["anchor_sha256"])
+        check(target.sha256 == body["target_sha256"] and plan.sha256 == body["plan_sha256"])
+        shape(body["native"], "binary binary_sha256 root bundle timeout")
+        native = ScopedRunc(
+            target,
+            authority=object(),
+            **body["native"],
+            root_pin=DirectoryPin(**body["root_pin"]),
+            bundle_pin=DirectoryPin(**body["bundle_pin"]),
+            oci_deadline=OCIDeadline(plan, "/system.slice/" + plan.service),
+        )
+        check(native.custody_sha256 == body["custody_sha256"])
+        validate_policy(body["source_policy"])
+        with opened(directory, directory=True) as current:
+            DirectoryPin(**body["directory_pin"]).matches(current)
+        return body, key, native, plan
+
+
+@dataclass
+class RestoredRuntime:
+    handler: RuntimeHandler
+
+    def close(self):
+        self.handler.authority.close()
+
+    def __enter__(self):
+        return self.handler
+
+    def __exit__(self, *args):
+        self.close()
+
+
+def restore(
+    directory,
+    expected_sha256,
+    *,
+    current_reader,
+    head_reader=None,
+    recovery_only=False,
+    os_reader=None,
+    clock=lambda: datetime.now(UTC),
+):
+    """Provider-only bootstrap; current_reader MUST share the original custody.
+
+    recovery_only explicitly omits vanished source connectivity. RuntimeHandler
+    still rejects every NEW launch. No default provider or synthetic permission.
+    """
+    authority = None
+    try:
+        check(type(recovery_only) is bool and callable(current_reader))
+        body, key, native, plan = load(directory, expected_sha256)
+        check(
+            head_reader is None
+            if recovery_only
+            else head_reader is not None and source_policy(head_reader) == body["source_policy"]
+        )
+        authority = RuntimeDispatchAuthority(
+            directory,
+            native.target,
+            native.custody_sha256,
+            key,
+            current_reader=current_reader,
+            allocation_head_reader=head_reader,
+            create=False,
+        )
+        with opened(directory, directory=True) as current:
+            DirectoryPin(**body["directory_pin"]).matches(current)
+            lock_bound(current, authority.journal)
+        native.authority = authority
+        reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
+        check(type(reader) is SystemdDeadlineReader and reader.plan.sha256 == plan.sha256)
+        installer = SystemdDeadlineInstaller(authority, reader, clock=clock)
+        return RestoredRuntime(RuntimeHandler(authority, native, installer, clock=clock))
+    except Exception:
+        if authority is not None:
+            authority.close()
+        raise RuntimeBootstrapError() from None
+
+
+def inspect(directory, expected_sha256):
+    """Verify original signed history under its lock; no currentness/effect claims."""
+    try:
+        body, key, native, plan = load(directory, expected_sha256)
+        with SignedDispatchJournal(
+            directory,
+            binding(native.target, native.custody_sha256),
+            key,
+            contract=contract,
+            create=False,
+        ) as journal:
+            with opened(directory, directory=True) as current:
+                DirectoryPin(**body["directory_pin"]).matches(current)
+                lock_bound(current, journal)
+            state = journal.state()
+            return {
+                "profile": PROFILE,
+                "bootstrap_sha256": expected_sha256,
+                "target_sha256": native.target.sha256,
+                "custody_sha256": native.custody_sha256,
+                "plan_sha256": plan.sha256,
+                "sequence": state["sequence"],
+                "operations": {
+                    name: "Unresolved" if value["exit_code"] is None else "Known"
+                    for name, value in state["operations"].items()
+                },
+                "execution_enabled": False,
+                "physical_release_verified": False,
+                "settlement_authorized": False,
+            }
+    except Exception:
+        raise RuntimeBootstrapError() from None
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Check retained node runtime custody; no effects or grants"
+    )
+    parser.add_argument("check", choices=["check"])
+    parser.add_argument("--directory", required=True)
+    parser.add_argument("--bootstrap-sha256", required=True)
+    args = parser.parse_args(argv)
+    try:
+        result = inspect(args.directory, args.bootstrap_sha256)
+        print(canonical(result).decode())
+        return 0
+    except RuntimeBootstrapError:
+        print("RuntimeBootstrapRejected", file=sys.stderr)
+        return 1

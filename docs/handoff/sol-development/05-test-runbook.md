@@ -1,5 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.290 [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md): v0.289의27파일에 bootstrap·설치 smoke2파일을
+추가한 관련29파일이다. 신규36·최종 수집/실행/통과1,211/1,211/1,211·336.34초·실패/오류/건너뜀0·경고2다.
+focused93/93을 최종에 합산하지 않는다. 전체6,934는1.53초 수집만이며 최종 JUnit/source SHA는
+[검증 JSON](../../evidence/runtime-bootstrap-v0290-2026-10-05.json)을 대조한다. 기존 build cache의 offline wheel7·source/wheel
+payload524·fresh 완전 offline dependency31/product7/module7/console26은 local 설치 증거다. 소유자 검사를 완화하지 않았으며
+native pin 손실의 Dispatch-only/Unresolved를 assertion에 반영했다. 다음은 actual provider/CRI/handler 배포·GPU/LWS·P2/P3·RC다.
+
 v0.289 [노드 실행 경로 조립](../../design/runtime-handler-v0289.md): v0.288의26파일에
 `tests/test_runtime_handler.py`를 추가한 최종27파일이다. 신규43·수집/실행/통과1,118/1,118/1,118·333.92초·
 실패/오류/건너뜀0·경고2, 전체6,898는1.60초 수집만이다. [검증 JSON](../../evidence/runtime-handler-v0289-2026-10-04.json)의

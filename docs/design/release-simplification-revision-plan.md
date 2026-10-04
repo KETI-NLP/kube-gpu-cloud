@@ -1,5 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.290 [custody 복원과 설치 검사](runtime-bootstrap-v0290.md)는 기존 journal/handler를 그대로 재사용한다.
+key/store/회계기를 새로 만들지 않고 원래 pin과 source 정책을 보존했다. CLI 검사·offline 설치를 실제 allocation/GPU 권한으로
+승격하지 않는다. 다음은 실제 device custody/provider·API/worker/CRI 연결과 scoped node handler 배포·GPU/LWS·동일 설치
+P2/P3·고정 RC다. 반복 metadata/승인 질문이나 선택 기능으로 첫 배포판 종료를 미루지 않는다.
+
 2026-10-05 v0.289 [노드 실행 경로 조립](runtime-handler-v0289.md)은 따로 준비된 기존 journal·installer·head·OCI/native를
 하나의 진입점으로 연결한다. 새 회계/store/authority를 만들지 않고 신규 launch와 Known/Unresolved·owned 복구/State의
 조건을 분리한다. 현재 권한/CAS/원래 pin과 기한 검사는 재사용하며 metadata/ACK로 실제 권한을 올리지 않는다.

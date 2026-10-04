@@ -4,7 +4,13 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.289:** [노드 실행 경로 조립](../../design/runtime-handler-v0289.md)과
+**최신 v0.290:** [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md)와
+[검증 기록](../../evidence/runtime-bootstrap-v0290-2026-10-05.json)을 우선한다. 원래 key/target/native pin·plan·source 정책을
+같은 journal에 보존/복원한다. 새 authority/store/회계기는 없다. 검사 CLI의 offline 설치26진입점은 actual node 실행/GPU
+수용이 아니다. 다음 P1-O3는 실제 device custody/provider·API/worker/CRI 연결과 scoped handler 배포/장애/GPU·LWS 정산이다.
+같은 metadata/승인 질문은 반복하지 않고 첫 배포판 P2/P3/고정 RC를 유지한다.
+
+**v0.289 이력:** [노드 실행 경로 조립](../../design/runtime-handler-v0289.md)과
 [검증 기록](../../evidence/runtime-handler-v0289-2026-10-04.json)을 우선한다. 기존 journal/installer/source head/OCI/native를
 같은 custody/target에 조립했다. 새 launch만 production Receipt/source를 요구하고 Known/Unresolved·owned 복구/State는
 단절된 launch source/OS 때문에 막지 않는다. 신규43·관련1,118/1,118·전체6,898 수집만이며 실제 node 경로 metadata 읽기와

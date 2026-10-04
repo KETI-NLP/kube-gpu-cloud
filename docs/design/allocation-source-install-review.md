@@ -1,5 +1,10 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.290은 [custody 복원과 설치 검사](runtime-bootstrap-v0290.md)를 우선한다. 원래 key/journal·target/native pin·source 정책을
+재시작에 보존하고 검사 CLI를 offline 설치했지만 actual provider/CRI/host 실행기를 설치하지 않았다. 검사/서명은 GPU 권한이
+아니다. 다음은 실제 device custody와 API/worker/CRI에 이 bootstrap을 연결한 scoped 배포·GPU/LWS·P2/P3·RC다. host path/mount/
+주체·원래 artifact·rollback을 기존 pilot 승인에 구체 대조하고 같은 metadata/승인 질문은 반복하지 않는다.
+
 v0.289 현재 판단은 [노드 실행 경로 조립](runtime-handler-v0289.md)을 우선한다. 기존 custody·OS 설치·current head·
 OCI/native를 조립했지만 executable/CRI 연결·실제 allocation producer·node 배포는 미완료다. 실제 workstation1의
 `/var/lib/gpu-platform`와 boundary-observer는 root0:0/0755이며 별도 runtime-custody child는 없었다. 기존 관측 경로를

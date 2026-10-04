@@ -1,4 +1,24 @@
-# v0.289 현재 상태 — 노드 실행 경로 조립
+# v0.290 현재 상태 — 노드 custody 복원과 offline 검사 CLI
+
+2026-10-05 KST, 기준 `5d48f79`. [custody 복원과 설치 검사](runtime-bootstrap-v0290.md) 및
+[검증 기록](../evidence/runtime-bootstrap-v0290-2026-10-05.json)을 우선한다. 원래 key·target·journal/root/bundle pin·
+production plan·source registration/session/max_age를 signed 설치 descriptor로 보존하고 같은 journal/handler를 복원한다.
+새 key/store/SQL/회계/positive provider는 없다. source 단절은 명시적 recovery-only로 복구하되 새 launch를 거절한다.
+검사 전용 `gpu-platform-runtime-custody`는 원래 lock/서명 이력만 확인하며 live owner를 재시작하지 않는다.
+
+신규36·focused93/93, network 없는 wheel7 빌드·source/wheel payload524 대조·fresh 완전 offline venv의 dependency31/
+제품7/module7/console26을 확인했다. 최종 관련29파일 수집/실행/통과1,211/1,211/1,211·336.34초·실패/오류/건너뜀0·
+경고2다. 전체6,934는1.53초 수집만이며 focused/중간 통과 수는 최종에 합산하지 않는다. Ruff/format4·mypy1과
+SQL/lock63·원본11·동결45·원래 capture/raw·기존 journal 계약을 대조했고 잔여 시험/fixture PG/native process0이다.
+실제 cluster/host/unit/GPU/Secret/managed DB/중앙 회계·Unknown 변경0이다. local ELF/OS/provider fixture와 설치 성공은
+actual allocation/fence/GPU/LWS 비영 정산 수용이 아니다. 실제 product image v0.259/schema062는 그대로이고 새 wheel은 미배포다.
+
+다음 P1-O3는 실제 device custody/current provider와 API/worker/CRI 실행에 bootstrap을 연결한 scoped node handler 배포다.
+exact child/원래 key·artifact·mount/주체·rollback을 기존 pilot 승인에 대조하고 같은 metadata/승인 질문을 반복하지 않는다.
+이어 실제 장애/clock·GPU 우회/전체 generation/thread 반환·같은 LWS 기존 중앙 비영 정산·지원 GPU 다중 노드·동일 설치
+P2/P3·고정 전체 RC다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.289 노드 실행 경로 조립
 
 2026-10-05 KST 검증 종료, 2026-10-04 착수, 기준 `971a6fe`. [노드 실행 경로 조립](runtime-handler-v0289.md)과
 [검증 기록](../evidence/runtime-handler-v0289-2026-10-04.json)을 우선한다. 기존 authority/journal·installer·current head·

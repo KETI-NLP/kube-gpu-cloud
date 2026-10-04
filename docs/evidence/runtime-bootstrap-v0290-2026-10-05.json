@@ -1,0 +1,120 @@
+{
+  "actual_product_image": "v0.259",
+  "baseline_commit": "5d48f79",
+  "boundaries": {
+    "ELF_fixture_is_not_container_or_GPU": true,
+    "allocation_fence_GPU_or_actual_LWS_settlement_accepted": false,
+    "check_CLI_is_not_host_runtime_executor": true,
+    "first_release_complete": false,
+    "positive_provider_and_OS_are_test_fixtures": true
+  },
+  "contract": "gpu-platform-runtime-bootstrap-local-evidence/v1",
+  "date_kst": "2026-10-05",
+  "final_related": {
+    "collected": 1211,
+    "errors": 0,
+    "executed": 1211,
+    "failed": 0,
+    "files": 29,
+    "junit_seconds": 336.287,
+    "junit_sha256": "28536b16d52101074153fa084ac097d2588426d55d92a40d03ec9184e5cd1806",
+    "passed": 1211,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_seconds": 336.34
+  },
+  "focused": {
+    "collected": 93,
+    "executed": 93,
+    "files": 2,
+    "included_in_final_related": true,
+    "passed": 93,
+    "seconds": 14.56
+  },
+  "full_collection": {
+    "collect_only": true,
+    "collected": 6934,
+    "executed": 0,
+    "seconds": 1.53
+  },
+  "increment": "v0.290",
+  "intermediate_results_not_added": [
+    "direct pytest script: collection error (scripts not on import path)",
+    "sandbox owner mapping: 76 passed / 8 failed; owner policy not weakened",
+    "real-owner run: 83 passed / 1 failed (missing State fixture)",
+    "before test expansion: 84 passed",
+    "expanded tests: 91 passed / 2 failed (Dispatch-only expected sequence corrected)",
+    "uv cache read-only and no-build-isolation backend unavailable; existing offline build cache used",
+    "read-only payload count diagnostic unmatched parenthesis corrected"
+  ],
+  "new_tests": 36,
+  "next_required_ticket": "P1-O3: actual device custody/current provider + API/worker/CRI wiring and scoped node handler deployment; actual failure/clock/GPU bypass/all-generation/thread return; same LWS existing nonzero central settlement; multi-node; same-install P2/P3 and fixed full RC",
+  "offline_install": {
+    "architecture": "x86_64",
+    "console_entry_points_executed": 26,
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "offline_product_install": true,
+    "pilot_host_accepted": false,
+    "product_modules_imported_from_fresh_environment": 7,
+    "product_wheels_installed": 7,
+    "python_version": "3.12.10",
+    "release_candidate_accepted": false,
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheel_manifest_sha256": "3487d78d6db023a4dcb9a491327b80a0625fceb5e0acab03cf3895043c90ed9f"
+  },
+  "page_id": null,
+  "preserved": {
+    "existing_journal_contract_unchanged": true,
+    "existing_runtime_modules_unchanged": 12,
+    "frozen_documents": 45,
+    "original_capture_and_raw": true,
+    "original_documents": 11,
+    "sql001_to_062_and_lock": 63
+  },
+  "quality": {
+    "format_checked_files": 4,
+    "mypy_checked_modules": 1,
+    "ruff_checked_files": 4
+  },
+  "schema": 62,
+  "scope": "retained installation custody, existing journal restoration and offline check CLI; no host handler deployment",
+  "source_sha256": {
+    "packages/agent/pyproject.toml": "3cab092ad97f478ebcbf5e257c55ff0b28be50f37252f8eff7b26b60199b2583",
+    "packages/agent/src/gpu_platform_agent/runtime_bootstrap.py": "4a5a0bb2adb42e17f29caf647f750b66a08eccbf8029f01e315668a915482f30",
+    "scripts/verify_release_install.py": "357445278ce401cd81c107a5bea62d7fd7c99eed9a0847d63c3fcaa91c2da8ae",
+    "tests/test_release_install_smoke.py": "e1db932b13956f2899c8470bbeaba46a6751d3ded6969dadfb6fc1e8d0b0aa0d",
+    "tests/test_runtime_bootstrap.py": "a73f9b7efc277406fc5fe921b2247f903248fe4edafcba2f7aa7577f6a583688"
+  },
+  "source_wheel_payload_files": 524,
+  "terminal_processes": {
+    "increment_pytest": 0,
+    "native_adapter": 0,
+    "tmp_fixture_PostgreSQL": 0
+  },
+  "wheel_sha256": {
+    "gpu_platform_agent-0.1.0-py3-none-any.whl": "34e5f261e10b6806a46c23b4b92e413cd267027d0a439f5c491242cedaaa7bce",
+    "gpu_platform_cli-0.1.0-py3-none-any.whl": "c24de41467c6e85271336a0dc316721ab136e7f00ec9e37b5043e5b6fd260432",
+    "gpu_platform_client-0.1.0-py3-none-any.whl": "26d64a842241db4548e6b7bbf3cb14adb39f338a5f41f9ae16adfa50b012a322",
+    "gpu_platform_contracts-0.1.0-py3-none-any.whl": "2bdc2b841b45caf77b62758c7e8337983a0c60e014c0fae0cd85fa6874ee4f7f",
+    "gpu_platform_evidence-0.1.0-py3-none-any.whl": "87b127f0e3ae11177f8b7ef11369d9d0f3acb02baf127f73cc2b3b1172f43c36",
+    "gpu_platform_server-0.1.0-py3-none-any.whl": "1488095af2d19906b8fbea127610daf88f42439fca60cc2a7cba4e62b5cd3d89",
+    "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+  },
+  "writes": {
+    "GPU": 0,
+    "actual_cluster": 0,
+    "central_usage_release_ledger_Credit_Unknown": 0,
+    "managed_DB_or_preserved35DB": 0,
+    "node_host_or_global_config": 0,
+    "production_Secret": 0,
+    "system_manager_units": 0
+  }
+}
