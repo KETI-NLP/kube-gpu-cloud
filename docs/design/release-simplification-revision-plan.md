@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.285 [보호된 native 실행](scoped-native-launch-v0285.md)은 제품 모듈/회계/store를 추가하지 않고
+기존 opt-in CPU probe를 sealed Create/Start·signed journal 재개·응답 유실 복구 검증에 연결했다. 실제 dev CPU의
+정상/Start Receipt 유실2시험을 수용했고 launch 권한은 시험 전용으로 분리했다. 신규25·관련854/854·전체6,674 수집만이다.
+완료한 dev bundle FD 검증은 닫고 다음은 actual allocation/source reader·같은 custody·node handler/실제 OCI 연결로
+좁힌다. 같은 읽기/ACK/설치나 승인 질문을 반복하지 않고 GPU/LWS 비영 중앙 정산·동일 설치 P2/P3·고정 RC의 필수
+종료 조건을 유지한다. CPU 진단으로 실제 source/GPU 수용을 대체하거나 선택 기능을 늘리지 않는다.
+
 2026-10-04 v0.284 [native State와 PID 연결](native-runtime-state-v0284.md)은 기존 reader·guard·signed journal을
 재사용해 native State의 closed 출력과 원래 PID consumer만 연결했다. 별도 회계/권위/store engine을 만들지 않는다.
 신규43·관련829/829·전체6,649 수집만이며 실제 dev CPU의 sealed State/재시작·기한 종료와 pilot head16/Gap GET을

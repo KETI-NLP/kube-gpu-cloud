@@ -1,0 +1,215 @@
+{
+  "actual": {
+    "developer_CPU": {
+      "loss": {
+        "container_count": 1,
+        "controller_processes": 2,
+        "evidence_level": "developer-rootless-user-manager-not-pilot-authority",
+        "final_exact_units_not_found": 5,
+        "guardian_events_errno": 19,
+        "guardian_populated_zero": null,
+        "helper_exit_delay_us": 35375,
+        "helper_success": true,
+        "journal_State_records_added": 0,
+        "leaf_cgroup_type": "threaded",
+        "native_State_reads": 3,
+        "native_launch_custody": {
+          "Known_Create_Start_replay_native_invocations": 0,
+          "Start_Unresolved_replay_blocked": true,
+          "Start_Unresolved_retained_after_owned_Delete": true,
+          "Start_receipt_lost_after_actual_native_effect": true,
+          "bundle_FD_saved_as_original_real_bundle_path": true,
+          "create_start_dispatch_receipt_records": 3,
+          "launch_current_reader": "TEST-ONLY-positive-booleans-not-actual-allocation",
+          "owned_Delete_dispatch_receipt_records": 2,
+          "production_authority_or_user_LWS_GPU_accepted": false,
+          "same_target_custody_key_journal_reopened": true,
+          "sealed_Create_Start_in_two_user_manager_processes": true
+        },
+        "original_deadline_seconds": 45,
+        "original_pidfds_exited": 2,
+        "owned_Delete": true,
+        "private_proof_sha256": "37d7852abda9d1e0bd8cede69ee3eb22f345ac26da242340c6f81581238255ce",
+        "process_groups": 2,
+        "processes": 2,
+        "runtime_root_entries_after_delete": 0,
+        "stopped_PID_zero_not_physical_release": true
+      },
+      "success": {
+        "container_count": 1,
+        "controller_processes": 2,
+        "evidence_level": "developer-rootless-user-manager-not-pilot-authority",
+        "final_exact_units_not_found": 5,
+        "guardian_events_errno": 19,
+        "guardian_populated_zero": null,
+        "helper_exit_delay_us": 29198,
+        "helper_success": true,
+        "journal_State_records_added": 0,
+        "leaf_cgroup_type": "threaded",
+        "native_State_reads": 3,
+        "native_launch_custody": {
+          "Known_Create_Start_replay_native_invocations": 0,
+          "Start_Unresolved_replay_blocked": false,
+          "Start_receipt_lost_after_actual_native_effect": false,
+          "bundle_FD_saved_as_original_real_bundle_path": true,
+          "create_start_dispatch_receipt_records": 4,
+          "launch_current_reader": "TEST-ONLY-positive-booleans-not-actual-allocation",
+          "owned_Delete_dispatch_receipt_records": 2,
+          "production_authority_or_user_LWS_GPU_accepted": false,
+          "same_target_custody_key_journal_reopened": true,
+          "sealed_Create_Start_in_two_user_manager_processes": true
+        },
+        "original_deadline_seconds": 45,
+        "original_pidfds_exited": 2,
+        "owned_Delete": true,
+        "private_proof_sha256": "23375e2c9578c3a271cd6c25c758e9684f9de7eb973b96762e4942b0bc80839e",
+        "process_groups": 2,
+        "processes": 2,
+        "runtime_root_entries_after_delete": 0,
+        "stopped_PID_zero_not_physical_release": true
+      }
+    },
+    "final_exact_units_not_found": 10,
+    "final_trials": 2,
+    "node_handler_or_GPU_acceptance": false,
+    "physical_GPU_return_fence_or_nonzero_central_settlement": false,
+    "pilot_source_contact_this_increment": 0
+  },
+  "actual_product_image": "v0.259",
+  "baseline_commit": "f41c93d",
+  "checks": {
+    "diff_check": "passed",
+    "docs": [
+      {
+        "directory": "docs/design",
+        "fences_balanced": true,
+        "files": 334,
+        "local_links": 3139,
+        "missing_links": 0
+      },
+      {
+        "directory": "docs/handoff/sol-development",
+        "fences_balanced": true,
+        "files": 9,
+        "local_links": 697,
+        "missing_links": 0
+      }
+    ],
+    "format": "passed-2-files",
+    "mypy": "not-run-product-source-unchanged",
+    "ruff": "passed-2-files"
+  },
+  "contract": "gpu-platform-sealed-native-CPU-launch-local-evidence/v1",
+  "date_kst": "2026-10-04",
+  "implementation": {
+    "Start_receipt_fault": "test-instance-only-after-real-native-effect",
+    "actual_node_containerd_invocation_connected": false,
+    "default_actual_allocation_source_deadline_authority": false,
+    "existing_guard_sealed_runc_signed_dispatch_journal_reused": true,
+    "launch_reader": "TEST-ONLY-positive-booleans-not-actual-allocation",
+    "manual_opt_in_CPU_probe_only": true,
+    "new_accountant_authority_SQL_or_journal_engine": false,
+    "original_pins_key_target_custody_retained": true,
+    "private_metadata_limit_bytes": 1048576,
+    "product_modules_changed": 0
+  },
+  "increment": "v0.285",
+  "next": {
+    "GPU_bypass_disconnect_restart_manager_clock_all_generations_threads": true,
+    "LWS_nonzero_existing_settlement_supported_multinode_same_install_P2_P3_fixed_RC": true,
+    "actual_allocation_source_current_reader_same_custody": true,
+    "actual_containerd_OCI_invocation_connection": true,
+    "developer_sealed_Create_Start_bundle_FD_validation_remaining": false,
+    "first_release_complete": false,
+    "node_system_manager_handler_impact_privilege_persistence_config_reload_rollback": true,
+    "ticket": "P1-O3"
+  },
+  "package_version": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "SQL_lock_hashes_verified": 63,
+    "actual_image_updated": false,
+    "capture_receipt_journal_unchanged": true,
+    "cluster_node_config_GPU_managed_DB_original_Secret_key_mutations": 0,
+    "frozen_hashes_verified": 45,
+    "local_DB_fresh_tmp_PostgreSQL_only": true,
+    "original_hashes_verified": 11,
+    "production_accounting_changes": 0,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "scoped_processes_left": {
+      "increment_pytest": 0,
+      "native_adapter": 0,
+      "private_CPU": 0,
+      "tmp_fixture_postgres": 0
+    }
+  },
+  "schema": 62,
+  "source_sha256": {
+    "tests/oci_deadline_cpu_probe.py": "dd03f8055dc1e6dcd206a2d4496543b9bc57ae099280399b9056ed22f094bc75",
+    "tests/test_cpu_probe_native_fixture.py": "d10848b114943668242b171d45f7214add01f0f3f0dbc6e74c1c9a9fc981e454"
+  },
+  "tests": {
+    "coverage": [
+      "private-bounded-unique-closed-JSON",
+      "original-target-key-directory-pin-reopen",
+      "Known-current-permission-ownership",
+      "OS-readback-failure-before-intent",
+      "Receipt-loss-Dispatch-retained-Unresolved-no-retry",
+      "strict-opt-in-fixed-child-operations",
+      "native-state-deadline-journal-node-device-source-outbox-LWS-regression"
+    ],
+    "focused": {
+      "junit_sha256": "c418909fbf0c64ca742ff72c93819783a20eb8c23111dabe6f147c8d603cc7cd",
+      "passed": 25,
+      "seconds": 1.6
+    },
+    "full": {
+      "collect_only": true,
+      "collected": 6674,
+      "executed": 0,
+      "exit_code": 0,
+      "passed": 0,
+      "pytest_seconds": 1.5,
+      "stdout_sha256": "30f975750c2d2733616caf6338bf7b3585f4ce6257dd45647579fffaa1984cc2",
+      "wall_seconds": 2.84
+    },
+    "new": 25,
+    "related": {
+      "collected": 854,
+      "errors": 0,
+      "executed": 854,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 18,
+      "junit_seconds": 94.015,
+      "junit_sha256": "f9e1c3d597ca9e3847d85bb28ddb70371e0eaa960fc199776f04dfb81b8341b6",
+      "passed": 854,
+      "pytest_seconds": 94.05,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "superseded_not_added": {
+      "focused": [
+        {
+          "failed": 1,
+          "passed": 20
+        },
+        {
+          "failed": 1,
+          "passed": 24
+        }
+      ],
+      "manual_CPU_prototype": {
+        "final_exact_units_not_found": 5,
+        "passed": 1
+      },
+      "related": {
+        "failed": 1,
+        "junit_sha256": "1ebaabaa830155b321041b0d815dbb731ee3ec7798bcd3202b2d9b6ddcea0dfe",
+        "passed": 853,
+        "seconds": 93.53
+      }
+    }
+  }
+}

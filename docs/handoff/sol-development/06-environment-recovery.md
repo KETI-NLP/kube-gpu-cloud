@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.285 [보호된 native 실행](../../design/scoped-native-launch-v0285.md)의 private proof는 /tmp/gp285.wzvkZf다.
+최종 success.Rn7Vkv/loss.oon96B의 각각 sealed Create/Start·State3회·기한 종료·stopped/Delete·정확한 unit5개
+not-found를 확인했다. 선행 prototype5개도 not-found이며 최종 시험 수에는 합산하지 않는다. private fixture JSON은
+새 진단 key를 포함하므로 출력/커밋하지 않는다. 원래 target/key/root/bundle pin을 그대로 재개한다.
+Receipt 유실 journal은 최종5건이며 owned Delete 뒤에도 Start exit_code=None을 보존한다. 재실행/SQL 해제는 하지 않는다.
+기본 reader는 negative authority, launch용 긍정 boolean은 명시적 시험 전용이다. 실제 source/private key·node config·
+GPU·managed DB·중앙 회계/Unknown 변경0이며 populated_zero=null을 반환/fence로 해석하지 않는다.
+관련854/854·전체6,674 수집만·SQL/lock63·원본11·동결45·capture/raw/key/outbox/Gap 보존이다. 보존35DB 기동/migrate0,
+package v0.263·actual image v0.259/schema062 유지다. 다음은 actual allocation/source reader·node handler 영향/권한/
+지속성/config/reload/rollback과 실제 OCI 연결·GPU/LWS·P2/P3·고정 RC다. 완료한 bundle FD 시험을 반복하지 않는다.
+
 v0.284 [native State와 PID 연결](../../design/native-runtime-state-v0284.md)의 private proof는 /tmp/gp284.ETwxoN이다.
 실제 dev CPU container1개·unit5개를 생성하고 sealed State3회·원래 PID pin·signed journal 재시작·기한 종료와
 stopped/Delete를 확인했다. 정확한5개 unit은 not-found이며 rootfs/진단 journal/Persistent stamp는 보존했다.

@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 import time
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -32,7 +32,131 @@ def enter(group, args):
     os.execve("/usr/bin/runc", ["/usr/bin/runc", *args], {"PATH": "/usr/bin:/bin", "LANG": "C"})
 
 
-def probe(directory, *, verify_native_state=False):
+def fixture_adapter(path, *, launch=False, create=False):
+    """TEST-ONLY key/currentness. Never installed as a node authority/provider.
+
+    Positive launch booleans exercise guard plumbing for an owned CPU trial;
+    they do NOT originate from an actual allocation/fence/source registration.
+    """
+    from gpu_platform_agent import scoped_runtime_guard as guard
+    from gpu_platform_agent.oci_deadline import OCIDeadline
+    from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
+    from gpu_platform_agent.scoped_runc import DirectoryPin, ScopedRunc, file_bytes, opened
+    from gpu_platform_agent.strict_json import decode_json
+    from gpu_platform_agent.systemd_deadline import DeadlinePlan, SystemdDeadlineReader, local_boot
+    from gpu_platform_contracts.workload_bindings import WorkloadBinding
+
+    assert type(launch) is bool and type(create) is bool
+    with opened(str(path), directory=False) as fd:
+        value = decode_json(file_bytes(fd, 1024 * 1024), "CPU trial fixture")
+    assert set(value) == {
+        "target",
+        "root",
+        "bundle",
+        "root_pin",
+        "bundle_pin",
+        "binary_sha256",
+        "anchor_sha256",
+        "parent_group",
+        "journal",
+        "key",
+        "identities",
+        "fault",
+    }
+    assert value["fault"] in {None, "LoseStartReceipt"}
+    fields = value["target"]
+    target = guard.RuntimeTarget(
+        **{
+            **fields,
+            "binding": WorkloadBinding.model_validate(fields["binding"]),
+            "start_before": datetime.fromisoformat(fields["start_before"]),
+        }
+    )
+    plan = DeadlinePlan(target, value["anchor_sha256"], diagnostic=True)
+    scope = OCIDeadline(plan, value["parent_group"])
+    adapter = ScopedRunc(
+        target,
+        authority=object(),
+        binary="/usr/bin/runc",
+        binary_sha256=value["binary_sha256"],
+        root=value["root"],
+        root_pin=DirectoryPin(**value["root_pin"]),
+        bundle=value["bundle"],
+        bundle_pin=DirectoryPin(**value["bundle_pin"]),
+        oci_deadline=scope,
+    )
+    reader = SystemdDeadlineReader(plan)
+
+    def current(current_target, operation):
+        assert current_target.sha256 == target.sha256
+        with opened(adapter.root, directory=True) as fd:
+            adapter.root_pin.matches(fd)
+        with opened(adapter.bundle, directory=True) as fd:
+            adapter.bundle_pin.matches(fd)
+        if operation in guard.LAUNCH and launch:
+            reader.inspect(
+                value["identities"][plan.service],
+                value["identities"][plan.timer],
+                now=datetime.now(UTC),
+            )
+        return guard.CurrentRuntime(
+            target.sha256,
+            target.scope,
+            True,
+            local_boot() == target.boot_id,
+            launch,
+            launch,
+            launch,
+            not launch,
+        )
+
+    authority = RuntimeDispatchAuthority(
+        value["journal"],
+        target,
+        adapter.custody_sha256,
+        value["key"],
+        current_reader=current,
+        create=create,
+    )
+    adapter.authority = authority
+    if launch and value["fault"] == "LoseStartReceipt":
+        append = authority.journal.append
+
+        def lose_receipt(kind, operation_id=None, payload=None):
+            if kind == "Receipt" and payload["operation"] == "start":
+                raise RuntimeError("CPUTrialInjectedReceiptLoss")
+            return append(kind, operation_id, payload)
+
+        authority.journal.append = lose_receipt
+    return adapter, authority, scope
+
+
+def enter_scoped(path, operation):
+    assert operation in {"create", "start"}
+    adapter, authority, scope = fixture_adapter(Path(path), launch=True)
+    try:
+        # Only this user-manager child moves itself into its owned CPU guardian.
+        fd = os.open(
+            "/sys/fs/cgroup" + scope.parent_group + "/cgroup.procs",
+            os.O_WRONLY | os.O_CLOEXEC | os.O_NOFOLLOW,
+        )
+        try:
+            os.write(fd, str(os.getpid()).encode())
+        finally:
+            os.close(fd)
+        value = adapter.invoke(operation)
+        assert value["native_invoked"]
+        if value["native_exit_code"]:
+            raise RuntimeError("CPUTrialScopedNativeRejected")
+    finally:
+        authority.close()
+
+
+def probe(
+    directory, *, verify_native_state=False, verify_native_launch=False, lose_start_receipt=False
+):
+    assert type(lose_start_receipt) is bool and (not lose_start_receipt or verify_native_launch)
+    verify_native_state = verify_native_state or verify_native_launch
     from gpu_platform_agent.oci_deadline import OCIDeadline, ProcessPin, members
     from gpu_platform_agent.systemd_deadline import DeadlinePlan, SystemdDeadlineReader, local_boot
     from systemd_deadline_cpu_probe import cleanup, run
@@ -74,6 +198,8 @@ def probe(directory, *, verify_native_state=False):
     controllers = []
     dispatch_authority = None
     native_state_proof = None
+    native_launch_proof = None
+    fixture_path = directory / (cid + "-fixture.json")
     step = "neutral-units"
     result = {}
 
@@ -106,9 +232,11 @@ def probe(directory, *, verify_native_state=False):
                     "LANG=C",
                     sys.executable,
                     str(Path(__file__).absolute()),
-                    "--enter",
-                    group,
-                    *args,
+                    *(
+                        ["--enter-scoped", str(fixture_path), op]
+                        if verify_native_launch
+                        else ["--enter", group, *args]
+                    ),
                 ]
             )
             return b""
@@ -194,6 +322,36 @@ def probe(directory, *, verify_native_state=False):
         readback = reader.inspect(
             identities[plan.service], identities[plan.timer], now=datetime.now(UTC)
         )
+        if verify_native_launch:
+            from gpu_platform_agent.scoped_runc import DirectoryPin
+            from gpu_platform_evidence import generate
+
+            fixture = {
+                "target": {name: getattr(target, name) for name in target.__dataclass_fields__},
+                "root": str(root),
+                "bundle": str(bundle),
+                "root_pin": asdict(DirectoryPin.capture(str(root))),
+                "bundle_pin": asdict(DirectoryPin.capture(str(bundle))),
+                "binary_sha256": hashlib.sha256(Path("/usr/bin/runc").read_bytes()).hexdigest(),
+                "anchor_sha256": sleep_sha,
+                "parent_group": group,
+                "journal": str(directory / (cid + "-dispatch")),
+                "key": generate()[0],
+                "identities": identities.copy(),
+                "fault": "LoseStartReceipt" if lose_start_receipt else None,
+            }
+            fixture["target"]["binding"] = target.binding.model_dump(mode="json")
+            fixture["target"]["start_before"] = target.start_before.isoformat()
+            fd = os.open(fixture_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            try:
+                raw_fixture = json.dumps(fixture).encode()
+                assert os.write(fd, raw_fixture) == len(raw_fixture)
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+            _, authority, _ = fixture_adapter(fixture_path, create=True)
+            authority.close()
+            del fixture  # Never print/return the diagnostic signing key.
         step = "create"
         native("create")
         created = True
@@ -201,7 +359,14 @@ def probe(directory, *, verify_native_state=False):
         reader.inspect(identities[plan.service], identities[plan.timer], now=datetime.now(UTC))
         scope.spec((bundle / "config.json").read_bytes())
         step = "start"
-        native("start")
+        start_failed = False
+        try:
+            native("start")
+        except RuntimeError:
+            if not lose_start_receipt:
+                raise
+            start_failed = True
+        assert start_failed == lose_start_receipt
         runtime = state()
         assert runtime["status"] == "running"
         step = "kernel-processes"
@@ -243,16 +408,47 @@ def probe(directory, *, verify_native_state=False):
                     True,
                 )
 
-            key = generate()[0]  # Fresh diagnostic key, never original source key.
+            # Only State-only mode needs another fresh diagnostic journal key.
+            key = None if verify_native_launch else generate()[0]
             journal = directory / (cid + "-dispatch")
-            dispatch_authority = RuntimeDispatchAuthority(
-                journal,
-                target,
-                adapter.custody_sha256,
-                key,
-                current_reader=local_custody,
-                create=True,
-            )
+            if verify_native_launch:
+                adapter, dispatch_authority, _ = fixture_adapter(fixture_path)
+                history = dispatch_authority.journal.bundle()
+                operations = dispatch_authority.journal.state()["operations"]
+                assert operations["create"]["exit_code"] == 0
+                assert operations["start"]["exit_code"] == (None if lose_start_receipt else 0)
+                assert len(history["records"]) == (3 if lose_start_receipt else 4)
+                assert adapter.invoke("create")["native_invoked"] is False
+                if lose_start_receipt:
+                    try:
+                        adapter.invoke("start")
+                    except guard.RuntimeGuardError as error:
+                        assert str(error) == "RuntimeGuardReconciliationRequired"
+                    else:
+                        raise RuntimeError("CPUTrialUnresolvedWasReexecuted")
+                else:
+                    assert adapter.invoke("start")["native_invoked"] is False
+                assert dispatch_authority.journal.bundle() == history
+                native_launch_proof = {
+                    "sealed_Create_Start_in_two_user_manager_processes": True,
+                    "same_target_custody_key_journal_reopened": True,
+                    "create_start_dispatch_receipt_records": len(history["records"]),
+                    "Known_Create_Start_replay_native_invocations": 0,
+                    "bundle_FD_saved_as_original_real_bundle_path": True,
+                    "launch_current_reader": "TEST-ONLY-positive-booleans-not-actual-allocation",
+                    "production_authority_or_user_LWS_GPU_accepted": False,
+                    "Start_receipt_lost_after_actual_native_effect": lose_start_receipt,
+                    "Start_Unresolved_replay_blocked": lose_start_receipt,
+                }
+            else:
+                dispatch_authority = RuntimeDispatchAuthority(
+                    journal,
+                    target,
+                    adapter.custody_sha256,
+                    key,
+                    current_reader=local_custody,
+                    create=True,
+                )
             adapter.authority = dispatch_authority
             before = dispatch_authority.journal.bundle()
             pinned = []
@@ -266,13 +462,16 @@ def probe(directory, *, verify_native_state=False):
             first = adapter.observe_state(on_state=consume)
             assert dispatch_authority.journal.bundle() == before
             dispatch_authority.close()
-            dispatch_authority = RuntimeDispatchAuthority(
-                journal,
-                target,
-                adapter.custody_sha256,
-                key,
-                current_reader=local_custody,
-            )
+            if verify_native_launch:
+                adapter, dispatch_authority, _ = fixture_adapter(fixture_path)
+            else:
+                dispatch_authority = RuntimeDispatchAuthority(
+                    journal,
+                    target,
+                    adapter.custody_sha256,
+                    key,
+                    current_reader=local_custody,
+                )
             adapter.authority = dispatch_authority
             second = adapter.observe_state(on_state=lambda value: process_pins[0].inspect())
             assert second["state"] == first["state"]
@@ -286,7 +485,7 @@ def probe(directory, *, verify_native_state=False):
                 "local_trial_ownership_only": True,
                 "actual_allocation_source_deadline_authority": False,
                 "launch_fenced": True,
-                "native_Create_Start_use_sealed_adapter": False,
+                "native_Create_Start_use_sealed_adapter": verify_native_launch,
             }
             step = "kernel-processes"
         until = time.monotonic() + 2
@@ -338,7 +537,20 @@ def probe(directory, *, verify_native_state=False):
             assert dispatch_authority.journal.bundle() == before
             native_state_proof["sealed_native_State_reads"] += 1
             native_state_proof["stopped_PID_zero_not_physical_release"] = True
-        native("delete")
+        if verify_native_launch:
+            deleted = adapter.invoke("delete")
+            assert deleted["native_exit_code"] == 0 and deleted["native_invoked"]
+            native_launch_proof["owned_Delete_dispatch_receipt_records"] = 2
+            assert len(dispatch_authority.journal.bundle()["records"]) == (
+                5 if lose_start_receipt else 6
+            )
+            if lose_start_receipt:
+                assert (
+                    dispatch_authority.journal.state()["operations"]["start"]["exit_code"] is None
+                )
+                native_launch_proof["Start_Unresolved_retained_after_owned_Delete"] = True
+        else:
+            native("delete")
         created = False
         assert not any(root.iterdir())
         result = {
@@ -363,6 +575,7 @@ def probe(directory, *, verify_native_state=False):
             "process_identity": snapshots,
             "GPU_allocation_fence_release_or_settlement_authorized": False,
             "native_state_custody": native_state_proof,
+            "native_launch_custody": native_launch_proof,
         }
     except Exception as error:
         result.update({"failed_step": step, "error_type": type(error).__name__})
@@ -397,9 +610,18 @@ def probe(directory, *, verify_native_state=False):
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--enter":
         enter(sys.argv[2], sys.argv[3:])
+    elif len(sys.argv) == 4 and sys.argv[1] == "--enter-scoped":
+        enter_scoped(sys.argv[2], sys.argv[3])
     else:
         parser = argparse.ArgumentParser()
         parser.add_argument("--directory", required=True)
         parser.add_argument("--verify-native-state", action="store_true")
+        parser.add_argument("--verify-native-launch", action="store_true")
+        parser.add_argument("--lose-start-receipt", action="store_true")
         options = parser.parse_args()
-        probe(Path(options.directory).absolute(), verify_native_state=options.verify_native_state)
+        probe(
+            Path(options.directory).absolute(),
+            verify_native_state=options.verify_native_state,
+            verify_native_launch=options.verify_native_launch,
+            lose_start_receipt=options.lose_start_receipt,
+        )

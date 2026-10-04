@@ -4,6 +4,14 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.285 [보호된 native 실행](../../design/scoped-native-launch-v0285.md): dev CPU의 sealed Create/Start·
+같은 signed journal의 별도 process 재개와 Known/Unresolved 무재실행을 수용했다. 실제 정상/Start Receipt 유실2시험은
+각 원래 기한의 process2개 종료·unit5개 정리이며 launch 긍정 boolean은 시험 전용이다. 신규25·관련854/854·전체
+6,674 수집만이다. **다음 P1-O3는 actual allocation/source current reader·같은 custody·node handler 권한/지속성/
+config/reload/rollback·실제 containerd/OCI 호출 연결**이다. 이어 GPU 전체 반환/우회/장애·사용자 LWS 비영 중앙 정산·
+지원 GPU 다중 노드·동일 설치 P2/P3·고정 RC를 수용한다. 완료한 dev bundle FD 확인을 반복하지 않는다.
+중앙 회계/Unknown·node/GPU/source 변경은 없고 첫 배포판은 미완료다. 아래 다음 작업은 당시 이력이다.
+
 2026-10-04 v0.284 [native State와 PID 연결](../../design/native-runtime-state-v0284.md): 기존 custody 아래에서
 bounded native State·closed ID/status/PID·전후 현재 권한 검사와 원래 PID consumer를 구현했다. 실제 dev CPU의
 sealed State3회·signed journal 재시작·원래 기한 종료·unit5개 정리를 수용했다. 실제 pilot GET은 head16/Gap이며

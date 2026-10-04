@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.285 [보호된 native 실행](../../design/scoped-native-launch-v0285.md): 신규25·최종 관련18파일854/854/854·94.05초·
+실패/오류/건너뜀0·경고2다. 전체6,674는1.50초 수집만이며 아래 v0.284의17파일에
+`tests/test_cpu_probe_native_fixture.py`를 추가한 것이 최종 관련 범위다. 초기/중간 실패 결과는 합산하지 않는다.
+
+명시적 CPU probe의 `--verify-native-launch`는 State 검증도 포함하며 별도 process의 sealed Create/Start·같은
+signed journal 재개와 Known 무재실행을 검증한다. 새 private 경로에 static CPU fixture를 빌드하고 환경/영향을
+확인한 뒤 실행한다. 별도의 새 경로에서 `--verify-native-launch --lose-start-receipt`로 actual Start 이후 Receipt
+유실을 시험한다. 유실 후 Start는 Unresolved로 거절하며 원래 기한 뒤 owned Delete도 Start 이력을 해제하지 않는다.
+launch 긍정 boolean은 시험 전용이며 actual allocation/source/deadline 권한이 아니다. 원래 key/Secret을 읽지 않는다.
+각 CPU container1개/user unit5개만 생성·known identity 정리하고 private rootfs/key/journal/timer stamp는 보존한다.
+이번 실제 pilot 접촉/회계 변경은 없다. 다음은 actual current reader·생산 node handler/OCI 연결·GPU/LWS·P2/P3·RC다.
+
 v0.284 [native State와 PID 연결](../../design/native-runtime-state-v0284.md): 신규43·최종 관련17파일
 829/829/829·90.88초·exit0·실패/오류/건너뜀0·경고2다. 전체6,649는1.58초 수집만이며 선행190/826/829는 합산하지 않는다.
 

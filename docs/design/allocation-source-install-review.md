@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.285 현재 판단은 [보호된 native 실행](scoped-native-launch-v0285.md)을 우선한다. dev host의 고유 CPU container/
+user unit 범위에서 sealed Create/Start와 같은 journal 재시작·실제 Start Receipt 유실/무재실행을 확인했다.
+최종 정상/유실 시험의 정확한 unit10개를 정리했으며 전역 host 정책/system-manager·cluster/node·source/GPU는 변경하지
+않았다. TEST-ONLY current reader는 실제 allocation/source 권한이 아니다. dev bundle FD 동작은 확인됐고 다음 설치는
+actual current reader/custody·node handler의 권한/지속성/config/reload/rollback·실제 containerd/OCI 호출 영향을 기존
+격리 pilot 승인과 대조한다. 같은 승인/읽기/ACK/설치를 반복하지 않는다. GPU/LWS·P2/P3·RC는 미완료다.
+
 v0.284 현재 판단은 [native State와 PID 연결](native-runtime-state-v0284.md)을 우선한다. 같은 dev CPU 범위의
 sealed State/PID·기존 journal 재시작을 수용했고 정확한 user unit5개를 정리했다. 실제 pilot source GET은 기존
 head16/Gap·실행/회계 false이며 node host에 새 handler·권한·config/reload를 설치하거나 source를 등록하지 않았다.

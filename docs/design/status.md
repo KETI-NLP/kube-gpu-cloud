@@ -1,4 +1,23 @@
-# v0.284 현재 상태 — native State와 PID 연결
+# v0.285 현재 상태 — 보호된 CPU 실행과 응답 유실
+
+2026-10-04 KST, 기준 `f41c93d`. [보호된 native 실행](scoped-native-launch-v0285.md)과
+[검증 기록](../evidence/scoped-native-launch-v0285-2026-10-04.json)을 우선한다. 기존 opt-in CPU probe에서 Create/Start를
+별도 user-manager process의 sealed adapter와 같은 signed dispatch journal에 연결했다. 제품 source 변경은 없다.
+
+실제 개발 host CPU의 최종 정상/Start Receipt 유실2시험 모두 원래45초 기한의 pidfd2개 종료·helper 성공·sealed
+State3회·stopped/Delete·각 unit5개 정리를 수용했다. bundle FD의 원래 real 경로를 확인했고 Known 무재실행과
+실제 Start 응답 유실 뒤 Unresolved 무재실행·Delete 이후 이력 보존을 검증했다. launch reader의 긍정 boolean은
+시험 전용이며 실제 allocation/source·node/GPU·LWS 정산 권한은 아니다. events ENODEV/populated_zero=null을 유지한다.
+이번 실제 pilot source 접촉·cluster/node config·중앙 회계/Unknown 변경은 없다.
+
+신규25·최종 관련18파일854/854/854·94.05초·실패/오류/건너뜀0·경고2, 전체6,674는 수집만이다.
+Ruff/format2·SQL/lock63·원본11·동결45·capture를 보존한다. 다음 P1-O3는 actual allocation/source current reader와
+같은 custody 연결·node system-manager handler 권한/지속성/config/reload/rollback·실제 containerd/OCI 호출 연결이다.
+이어 GPU 우회/단절/restart/manager/clock fault/전체 generation/thread·사용자 LWS 비영 중앙 정산·지원 GPU 다중
+노드·동일 설치 P2/P3·고정 전체 RC를 수용한다. 완료한 dev sealed Create/Start bundle FD 검증을 반복하지 않는다.
+package v0.263·actual image v0.259/schema062·첫 배포판 미완료다. 아래는 이력이다.
+
+## v0.284 native State와 PID 연결
 
 2026-10-04 KST, 기준 `8de48a5`. [구현 계약](native-runtime-state-v0284.md)과
 [검증 기록](../evidence/native-runtime-state-v0284-2026-10-04.json)을 우선한다. 고정 sealed native State의
