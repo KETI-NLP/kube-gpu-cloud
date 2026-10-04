@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.277:** [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md)와
+**최신 v0.278:** [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md)와
+[검증 기록](../../evidence/release-pilot-runtime-import-actual-v0278-2026-10-04.json)을 우선한다. 추가 읽기 대기를 해소하고
+현재 주체/UID/권한의 actual imports8/root4를 수용했다. 두 node fragment1/324바이트·같은 SHA·NVIDIA handler 선언을
+확인했다. NRI 필수 집행기 선언은 없지만 active/runtime 부재까지 증명하지 않는다. 공용 native reader/비밀 제외
+transport·신규36·관련250/250·전체6,287 수집만이다. 다음 P1-O3는 전용 사용자 실행의 실제 독립 producer와
+우회/연결 소실/기한/재시작/모든 generation 반환 시험이다. 같은 읽기 질문/완료한 ACK/설치는 반복하지 않는다.
+중앙 경로·SQL/lock63·원본11·동결45·Unknown을 유지하며 LWS 정산·GPU·P2/P3·RC/첫 배포판은 미완료다.
+
+**v0.277 이력:** [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md)와
 [검증 기록](../../evidence/release-pilot-runtime-import-read-v0277-2026-10-04.json)을 우선한다. 추가 host 읽기 응답 없이
 독립 로컬 한도/FD/경합/비밀 제외 구현과 신규49·최종214/214를 완료했다. 전체6,251은 수집만·actual 접촉/변경0이다.
 root parser/version3·중앙 경로·SQL/lock63·원본11·동결45·package v0.263·actual image v0.259/schema062를 유지한다.

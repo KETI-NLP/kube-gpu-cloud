@@ -1,4 +1,24 @@
-# v0.277 현재 상태 — runtime imports 제한 읽기 구현
+# v0.278 현재 상태 — 실제 runtime imports 조사 완료
+
+2026-10-04 KST, 기준 `bb9bdc8`. [실제 조회와 판단](release-pilot-runtime-import-actual-v0278.md) 및
+[검증 기록](../evidence/release-pilot-runtime-import-actual-v0278-2026-10-04.json)을 우선한다. 사용자의 읽고 판단하여
+진행하라는 지시로 추가 읽기 대기는 해소됐다. 같은 승인 질문 없이 fresh 주체/exec 권한·두 node/boot/Ready/
+helper UID·readOnly mount를 확인하고 imports8·root4의 실제 제한 메모리 읽기를 수용했다.
+두 노드의 fragment1/324바이트/SHA가 같고 NVIDIA handler 선언은 있으나 NRI 필수 집행기/validator 선언은 없다.
+fresh root도 이전 SHA와 같다. active runtime/binary/socket·native merge·집행기 부재까지 증명한 것은 아니다.
+
+같은 capture의 native 프로그램 구성과 엄격한 private transport 검증을 구현했다. 원문/파일명/base64 원문/비밀은
+메모리에서만 처리했고 공개 결과는 allowlist 선언/해시뿐이다. 신규36·최종6파일250/250/250·5.47초·exit0·실패/
+오류/건너뜀0·경고2이며 전체6,287은 수집만이다. 초기 수집 오류6/실행0과 fixture 실패1은 보정했고 합산하지 않는다.
+Ruff/format4·mypy2 통과·SQL/lock63·원본11·동결45·package v0.263·actual image v0.259/schema062를 유지한다.
+runtime 설정/socket·객체·DB·GPU·회계/Unknown 변경0·보존35DB 기동/migrate0이다.
+
+**다음 P1-O3는 전용 사용자 실행의 실제 allocation/fence/독립 기한/모든 generation 반환 producer 연결과
+Create/Start 우회·연결 소실·재시작 검증**이다. 동일 읽기/ACK/설치 반복은 하지 않는다. 전역 runtime 변경은 영향을
+기존 격리 pilot 승인과 대조한다. LWS 전체 현재성·같은 실행의 기존 비영 중앙 정산·지원 GPU 다중 노드·동일 설치
+P2/P3·고정 RC/첫 배포판은 미완료다. 아래 pending 응답 표시는 당시 이력이다.
+
+## v0.277 runtime imports 제한 읽기 구현
 
 2026-10-04 KST, 기준 `16c9204`. [제한 읽기 계약](release-pilot-runtime-import-read-v0277.md)과
 [검증 기록](../evidence/release-pilot-runtime-import-read-v0277-2026-10-04.json)을 우선한다. 추가 imports 읽기 응답이

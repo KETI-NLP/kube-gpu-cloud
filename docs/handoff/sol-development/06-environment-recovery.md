@@ -1,5 +1,15 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.278 [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md)의 안전한 actual projection·JUnit/
+수집 log는 `/tmp/gp278.SRUKKG`에 보존한다. 원문/base64 원문/파일명·임의 설정 값은 저장하지 않았다.
+기존 두 helper UID/readOnly host mount만 사용했고 imports8/root4·fresh 권한/주체/node/boot를 확인했다.
+runtime socket/host 설정·source key/원래 capture Secret·managed DB/GPU에는 접촉하지 않았다. 객체/PSA/RBAC/
+원장/Unknown 변경0·보존35DB/새 PostgreSQL 기동0이다. 일반 read의 atime 변화 가능성은 있다.
+관련250/250·전체6,287 수집만·SQL/lock63·원본11·동결45·원래 capture receipt/journal을 유지한다.
+다음은 전용 사용자 실행의 실제 producer·우회/연결 소실/기한/재시작/반환·기존 정산이다. 추가 읽기 대기는 해소됐고
+같은 질문을 반복하지 않는다. 전역 runtime/advertiser 변경 영향과 지속성/복구는 기존 pilot 승인과 대조한다.
+아래 응답 대기 표시는 당시 이력이다.
+
 v0.277 [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md)의 local JUnit/수집 log·보존 감사는
 `/tmp/gp277.yQuJNh`에 보존한다. 실제 host/cluster·DB·token·source·GPU·원장 접촉/변경0·새 PostgreSQL/보존35DB 기동0이다.
 직전 `/tmp/gp276.m8dIGq`의 실제 상태/자격을 이번 fresh 증거로 복제하지 않는다. `capture`는 민감 raw를 메모리로만

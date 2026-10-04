@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-04 v0.278 [실제 imports 조사](release-pilot-runtime-import-actual-v0278.md)는 사용자 지시로 읽기 대기를
+해소하고 같은 승인 질문 없이 현재 UID/권한의 실제 imports8/root4를 수행했다. 읽기를 위한 새 daemon/observer/
+merge engine은 추가하지 않고 기존 capture와 parser를 native/private transport에서도 공유했다.
+신규36·관련250/250·전체6,287 수집만이다. NVIDIA handler 설정을 독립 fence/반환으로 취급하지 않는다.
+다음은 필수 실제 producer·우회/연결 소실/기한/재시작/전체 반환·LWS 정산이다. 전역 runtime 변경의 사용자/
+system Pod 영향은 기존 격리 pilot 승인과 대조하되 준비되지 않은 포괄 승인이나 같은 읽기 질문은 반복하지 않는다.
+기존 중앙 회계/Unknown·O2/O3/GPU/P2/P3/RC 종료 조건은 유지하며 아래는 당시 이력이다.
+
 2026-10-04 v0.277 [imports 제한 읽기](release-pilot-runtime-import-read-v0277.md)는 외부 응답 대기 동안 필수 local
 한도/FD/경합/비밀 제외를 완료했다. 기존 parser/projection을 공유하며 일반 config merge engine·재귀 collector나
 새 observer/회계기를 만들지 않았다. 생성/삭제나 설치/ACK를 반복하지 않고 imports 조사에 필요한 범위만 구현했다.

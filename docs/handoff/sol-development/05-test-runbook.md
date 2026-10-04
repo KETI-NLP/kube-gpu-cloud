@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.278 [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md): 신규36·최종6파일250/250/250·
+5.47초·exit0·실패/오류/건너뜀0·경고2다. 전체6,287은1.46초 수집만이다. 초기 수집 오류6/실행0과 assertion 실패1은
+최종 수용에 더하지 않는다. 실제 imports8/root4의 안전한 조회 성공도 pytest 통과 수에 합산하지 않는다.
+
+```bash
+PYTHONPATH=. .venv/bin/python -m pytest -q \
+  tests/test_runtime_import_transport.py tests/test_inspect_release_pilot_runtime_imports.py \
+  tests/test_inspect_release_pilot_runtime.py tests/test_probe_nri_s1_pilot_target.py \
+  tests/test_verify_nri_s1_node_import.py tests/test_probe_nri_s1_target.py
+```
+
+`native_capture_program` stdout은 PRIVATE base64 원문이다. 터미널/파일/첨부로 보내지 않고 캡처 메모리에서
+`project_transport`로 검증한 allowlist projection만 내보낸다. 실행 전 현재 대상/권한/UID는 별도 재검사한다.
+실제 읽기 대기는 해소됐다. 다음 시험은 전용 사용자 실행의 실제 producer·Create/Start 우회·연결 소실·기한/
+재시작·모든 generation 반환과 기존 비영 정산이다. 전역 집행기 설치나 GPU/Unknown 변경은 조회 시험에 포함되지 않는다.
+
 v0.277 [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md): 신규49·최종5파일 수집/실행/
 통과214/214/214·9.15초·exit0·실패/오류/건너뜀0·경고2다. 전체6,251은 수집만·선행137/214는 합산하지 않는다.
 Ruff/format4·mypy2는 최종 통과이며 초기 annotation2오류는 별도 보존한다. actual 접촉/변경·새 DB 기동0이다.

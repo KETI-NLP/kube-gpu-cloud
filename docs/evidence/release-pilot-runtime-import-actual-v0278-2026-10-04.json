@@ -1,0 +1,646 @@
+{
+  "actual": {
+    "NRI_and_validator_declarations_in_observed_root_or_fragment": false,
+    "absence_of_active_NRI_or_native_enforcer_proved": false,
+    "accounting_unknown_changed": false,
+    "atomic_cross_root_import_snapshot": false,
+    "cluster_objects_mutated": 0,
+    "credentials_renewed": false,
+    "fresh_product_user_or_ledger_state_queried": false,
+    "host_settings_or_permissions_changed": false,
+    "import_observed_at_utc": "2026-10-04T11:22:22.352787+00:00",
+    "import_reads": 8,
+    "import_reads_safe": [
+      {
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "inspection": {
+          "accounting_eligible": false,
+          "additional_host_read_authorized": false,
+          "allocation_authority_verified": false,
+          "contract": "gpu-platform-containerd-import-directory-inspection/v1",
+          "directory_state": "Present",
+          "effective_config_merge_verified": false,
+          "execution_enabled": false,
+          "file_names_paths_and_raw_exported": false,
+          "file_writes": 0,
+          "fragments": [
+            {
+              "index": 0,
+              "projection": {
+                "accounting_eligible": false,
+                "allocation_authority_verified": false,
+                "config_version": null,
+                "contract": "gpu-platform-containerd-import-fragment-inspection/v1",
+                "default_runtime": {
+                  "declared": false,
+                  "recognized_value": null
+                },
+                "execution_enabled": false,
+                "file_writes": 0,
+                "host_or_node_identity_verified": false,
+                "import_scope": {
+                  "additional_read_authorized": false,
+                  "glob_expanded": false,
+                  "imported_files_read": 0,
+                  "paths_normalized": false,
+                  "recognized_patterns": [],
+                  "unrecognized_count": 0
+                },
+                "imports_declared_count": 0,
+                "imports_resolved": false,
+                "independent_deadline_verified": false,
+                "input_bytes": 324,
+                "input_sha256": "ebd7291b5fff50639defda676165f74747ddf99fc4056c42dac010ebb58a99ba",
+                "launch_fence_verified": false,
+                "native_version_migration_unresolved": true,
+                "network_requests": 0,
+                "nri": {
+                  "default_validator": {
+                    "enable": null,
+                    "missing_plugin_tolerance_annotation_declared": false,
+                    "required_nri_plugin_count": 0,
+                    "table_declared": false
+                  },
+                  "disable": null,
+                  "disable_connections": null,
+                  "plugin_config_path": {
+                    "declared": false,
+                    "recognized_value": null
+                  },
+                  "plugin_path": {
+                    "declared": false,
+                    "recognized_value": null
+                  },
+                  "socket_path": {
+                    "declared": false,
+                    "recognized_value": null
+                  },
+                  "table_declared": false
+                },
+                "omitted_defaults_are_unknown": true,
+                "other_runtime_handler_count": 0,
+                "physical_release_verified": false,
+                "recognized_runtime_handlers": [
+                  {
+                    "binary_name": {
+                      "declared": true,
+                      "recognized_value": null
+                    },
+                    "name": "nvidia",
+                    "runtime_path": {
+                      "declared": false,
+                      "recognized_value": null
+                    },
+                    "runtime_type": {
+                      "declared": true,
+                      "recognized_value": "io.containerd.runc.v2"
+                    },
+                    "systemd_cgroup": null
+                  }
+                ],
+                "root_disabled_contains_exact_nri_id": false,
+                "root_required_plugin_count": 0,
+                "runtime_binary_or_active_config_verified": false,
+                "settlement_authorized": false
+              }
+            }
+          ],
+          "host_or_node_identity_verified": false,
+          "independent_deadline_verified": false,
+          "launch_fence_verified": false,
+          "matching_file_count": 1,
+          "nested_imports_followed": false,
+          "network_requests": 0,
+          "physical_release_verified": false,
+          "runtime_binary_or_active_config_verified": false,
+          "selected_directory_list_file_path_identity_rechecked": true,
+          "settlement_authorized": false,
+          "total_bytes": 324
+        },
+        "node": "workstation1",
+        "two_reads_same_projection_and_content_sha": true
+      },
+      {
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "inspection": {
+          "accounting_eligible": false,
+          "additional_host_read_authorized": false,
+          "allocation_authority_verified": false,
+          "contract": "gpu-platform-containerd-import-directory-inspection/v1",
+          "directory_state": "Present",
+          "effective_config_merge_verified": false,
+          "execution_enabled": false,
+          "file_names_paths_and_raw_exported": false,
+          "file_writes": 0,
+          "fragments": [
+            {
+              "index": 0,
+              "projection": {
+                "accounting_eligible": false,
+                "allocation_authority_verified": false,
+                "config_version": null,
+                "contract": "gpu-platform-containerd-import-fragment-inspection/v1",
+                "default_runtime": {
+                  "declared": false,
+                  "recognized_value": null
+                },
+                "execution_enabled": false,
+                "file_writes": 0,
+                "host_or_node_identity_verified": false,
+                "import_scope": {
+                  "additional_read_authorized": false,
+                  "glob_expanded": false,
+                  "imported_files_read": 0,
+                  "paths_normalized": false,
+                  "recognized_patterns": [],
+                  "unrecognized_count": 0
+                },
+                "imports_declared_count": 0,
+                "imports_resolved": false,
+                "independent_deadline_verified": false,
+                "input_bytes": 324,
+                "input_sha256": "ebd7291b5fff50639defda676165f74747ddf99fc4056c42dac010ebb58a99ba",
+                "launch_fence_verified": false,
+                "native_version_migration_unresolved": true,
+                "network_requests": 0,
+                "nri": {
+                  "default_validator": {
+                    "enable": null,
+                    "missing_plugin_tolerance_annotation_declared": false,
+                    "required_nri_plugin_count": 0,
+                    "table_declared": false
+                  },
+                  "disable": null,
+                  "disable_connections": null,
+                  "plugin_config_path": {
+                    "declared": false,
+                    "recognized_value": null
+                  },
+                  "plugin_path": {
+                    "declared": false,
+                    "recognized_value": null
+                  },
+                  "socket_path": {
+                    "declared": false,
+                    "recognized_value": null
+                  },
+                  "table_declared": false
+                },
+                "omitted_defaults_are_unknown": true,
+                "other_runtime_handler_count": 0,
+                "physical_release_verified": false,
+                "recognized_runtime_handlers": [
+                  {
+                    "binary_name": {
+                      "declared": true,
+                      "recognized_value": null
+                    },
+                    "name": "nvidia",
+                    "runtime_path": {
+                      "declared": false,
+                      "recognized_value": null
+                    },
+                    "runtime_type": {
+                      "declared": true,
+                      "recognized_value": "io.containerd.runc.v2"
+                    },
+                    "systemd_cgroup": null
+                  }
+                ],
+                "root_disabled_contains_exact_nri_id": false,
+                "root_required_plugin_count": 0,
+                "runtime_binary_or_active_config_verified": false,
+                "settlement_authorized": false
+              }
+            }
+          ],
+          "host_or_node_identity_verified": false,
+          "independent_deadline_verified": false,
+          "launch_fence_verified": false,
+          "matching_file_count": 1,
+          "nested_imports_followed": false,
+          "network_requests": 0,
+          "physical_release_verified": false,
+          "runtime_binary_or_active_config_verified": false,
+          "selected_directory_list_file_path_identity_rechecked": true,
+          "settlement_authorized": false,
+          "total_bytes": 324
+        },
+        "node": "spark-6bd6",
+        "two_reads_same_projection_and_content_sha": true
+      }
+    ],
+    "initial_import_safe_proof_sha256": "886478b8ab14d2d5c08653c6241cd7e06e99a1ad94049e16380f6139c0fb74d9",
+    "managed_DB_or_GPU_accessed": false,
+    "native_exec_reads": 12,
+    "native_migration_effective_merge_or_binary_verified": false,
+    "node_runtime_reported": "containerd://2.2.3-k3s1",
+    "root_current_safe_proof_sha256": "9977b8f000ed879047ab1f4c4f5e8edacb31e4c8e5ab535e8a0139adfac73d1e",
+    "root_observed_at_utc": "2026-10-04T11:23:09.834437+00:00",
+    "root_reads": 4,
+    "root_reads_safe": [
+      {
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "node": "workstation1",
+        "projection": {
+          "accounting_eligible": false,
+          "allocation_authority_verified": false,
+          "config_version": 3,
+          "contract": "gpu-platform-containerd-profile-inspection/v1",
+          "default_runtime": {
+            "declared": false,
+            "recognized_value": null
+          },
+          "execution_enabled": false,
+          "file_writes": 0,
+          "host_or_node_identity_verified": false,
+          "import_scope": {
+            "additional_read_authorized": false,
+            "glob_expanded": false,
+            "imported_files_read": 0,
+            "paths_normalized": false,
+            "recognized_patterns": [
+              {
+                "index": 0,
+                "pattern": "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d/*.toml"
+              }
+            ],
+            "unrecognized_count": 0
+          },
+          "imports_declared_count": 1,
+          "imports_resolved": false,
+          "independent_deadline_verified": false,
+          "input_bytes": 1962,
+          "input_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+          "launch_fence_verified": false,
+          "network_requests": 0,
+          "nri": {
+            "default_validator": {
+              "enable": null,
+              "missing_plugin_tolerance_annotation_declared": false,
+              "required_nri_plugin_count": 0,
+              "table_declared": false
+            },
+            "disable": null,
+            "disable_connections": null,
+            "plugin_config_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "plugin_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "socket_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "table_declared": false
+          },
+          "omitted_defaults_are_unknown": true,
+          "other_runtime_handler_count": 0,
+          "physical_release_verified": false,
+          "recognized_runtime_handlers": [
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime"
+              },
+              "name": "nvidia",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi"
+              },
+              "name": "nvidia-cdi",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runc",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runhcs-wcow-process",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runhcs.v1"
+              },
+              "systemd_cgroup": null
+            }
+          ],
+          "root_disabled_contains_exact_nri_id": false,
+          "root_required_plugin_count": 0,
+          "runtime_binary_or_active_config_verified": false,
+          "settlement_authorized": false
+        },
+        "stable_file_metadata_and_sha_two_reads": true
+      },
+      {
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "node": "spark-6bd6",
+        "projection": {
+          "accounting_eligible": false,
+          "allocation_authority_verified": false,
+          "config_version": 3,
+          "contract": "gpu-platform-containerd-profile-inspection/v1",
+          "default_runtime": {
+            "declared": false,
+            "recognized_value": null
+          },
+          "execution_enabled": false,
+          "file_writes": 0,
+          "host_or_node_identity_verified": false,
+          "import_scope": {
+            "additional_read_authorized": false,
+            "glob_expanded": false,
+            "imported_files_read": 0,
+            "paths_normalized": false,
+            "recognized_patterns": [
+              {
+                "index": 0,
+                "pattern": "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d/*.toml"
+              }
+            ],
+            "unrecognized_count": 0
+          },
+          "imports_declared_count": 1,
+          "imports_resolved": false,
+          "independent_deadline_verified": false,
+          "input_bytes": 1962,
+          "input_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+          "launch_fence_verified": false,
+          "network_requests": 0,
+          "nri": {
+            "default_validator": {
+              "enable": null,
+              "missing_plugin_tolerance_annotation_declared": false,
+              "required_nri_plugin_count": 0,
+              "table_declared": false
+            },
+            "disable": null,
+            "disable_connections": null,
+            "plugin_config_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "plugin_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "socket_path": {
+              "declared": false,
+              "recognized_value": null
+            },
+            "table_declared": false
+          },
+          "omitted_defaults_are_unknown": true,
+          "other_runtime_handler_count": 0,
+          "physical_release_verified": false,
+          "recognized_runtime_handlers": [
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime"
+              },
+              "name": "nvidia",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": true,
+                "recognized_value": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi"
+              },
+              "name": "nvidia-cdi",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runc",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runc.v2"
+              },
+              "systemd_cgroup": true
+            },
+            {
+              "binary_name": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "name": "runhcs-wcow-process",
+              "runtime_path": {
+                "declared": false,
+                "recognized_value": null
+              },
+              "runtime_type": {
+                "declared": true,
+                "recognized_value": "io.containerd.runhcs.v1"
+              },
+              "systemd_cgroup": null
+            }
+          ],
+          "root_disabled_contains_exact_nri_id": false,
+          "root_required_plugin_count": 0,
+          "runtime_binary_or_active_config_verified": false,
+          "settlement_authorized": false
+        },
+        "stable_file_metadata_and_sha_two_reads": true
+      }
+    ],
+    "runtime_socket_accessed": false,
+    "shared_implementation_safe_proof_sha256": "fb122e291ad67a436da636ae091391bc8ef870ee5fb502878e5e8b96416f8fc4"
+  },
+  "actual_product_image": "v0.259",
+  "audited_at_utc": "2026-10-04T11:26:49.370156+00:00",
+  "baseline_commit": "bb9bdc8",
+  "checks": {
+    "diff_check": "passed",
+    "documentation": [
+      {
+        "directory": "docs/design",
+        "fences_balanced": true,
+        "files": 327,
+        "local_links": 3087,
+        "missing_links": 0
+      },
+      {
+        "directory": "docs/handoff/sol-development",
+        "fences_balanced": true,
+        "files": 9,
+        "local_links": 662,
+        "missing_links": 0
+      }
+    ],
+    "format": "passed-4-files",
+    "mypy": "passed-2-files-explicit-package-bases",
+    "ruff": "passed-4-files"
+  },
+  "contract": "gpu-platform-actual-runtime-import-inspection-evidence/v1",
+  "date_kst": "2026-10-04",
+  "evidence_level": "actual-node-bounded-filesystem-declarations-not-active-native-enforcement",
+  "first_release_complete": false,
+  "implementation": {
+    "duplicate_JSON_keys_canonical_base64_type_length_capacity_checked": true,
+    "existing_public_inspect_and_root_fragment_parser_contract_preserved": true,
+    "native_program_sha256": "9075a30853ff25dbbf009c7cc3425478d9f5e27e475cff75df93bd14d5c5e4af",
+    "new_observer_daemon_native_merge_or_accounting_engine": false,
+    "private_transport_never_logged_persisted_or_attached": true,
+    "raw_names_private_values_memory_only": true,
+    "shared_native_capture_functions": true,
+    "strict_private_transport": true,
+    "transport_max_bytes": 6291456
+  },
+  "increment": "v0.278",
+  "next": {
+    "actual_scoped_enforcement_producer_required": true,
+    "global_runtime_advertiser_impact_to_compare_with_existing_pilot_approval": true,
+    "same_read_ACK_install_not_repeated": true,
+    "tests": [
+      "Create-Start-bypass",
+      "disconnect",
+      "independent-deadline",
+      "restart",
+      "all-generations-physical-return"
+    ],
+    "ticket": "P1-O3"
+  },
+  "package_source": "v0.263",
+  "page_id": null,
+  "preservation": {
+    "frozen_hashes_verified": 45,
+    "new_PostgreSQL_started": false,
+    "ordinary_read_atime_changes_possible": true,
+    "original_capture_receipt_journal_same_bytes": true,
+    "original_hashes_verified": 11,
+    "package_sources_changed": 0,
+    "private_key_or_bearer_in_changed_files_detected": false,
+    "raw_key_outbox_Gap_Unknown_preserved": true,
+    "retained35_DB_started_or_migrated": false,
+    "sql_lock_hashes_verified": 63
+  },
+  "remaining": [
+    "whole-user-LWS-currentness",
+    "actual-independent-allocation-fence-deadline-physical-return",
+    "same-execution-existing-nonzero-central-settlement",
+    "supported-real-multinode-GPU",
+    "same-install-P2-P3",
+    "fixed-clean-full-RC"
+  ],
+  "schema": 62,
+  "scope": {
+    "current_subject_exec_permission_node_UID_boot_Ready_mount_rechecked": true,
+    "directory": "/var/lib/rancher/rke2/agent/etc/containerd/config-v3.toml.d",
+    "helper_UIDs_pinned": true,
+    "max_entries": 256,
+    "max_file_bytes": 1048576,
+    "max_files": 32,
+    "max_total_bytes": 4194304,
+    "original_source_signing_key_or_capture_Secret_read": false,
+    "same_scope_approval_not_requested_again": true,
+    "user_directed_read_and_judge_received": true
+  },
+  "source_sha256": {
+    "scripts/inspect_release_pilot_runtime_imports.py": "e5e0611c7afda9cacd42dea013e86181994b78c1ec41aab8c5276ecd49b4c69d",
+    "tests/test_runtime_import_transport.py": "e6379465c6f50b991017d0c3b64a7e35111c9b334abd10d453c7a1b7f445fb3c"
+  },
+  "tests": {
+    "full": {
+      "collect_only": true,
+      "collected": 6287,
+      "executed": 0,
+      "log_sha256": "a364190bb6cc2f6edbbba55cfdf7fff32fb7ac9ea3935b265b6fff1b98f750ba",
+      "passed": 0,
+      "seconds": 1.46
+    },
+    "initial_not_added": {
+      "executed": 0,
+      "fixture_assertion_type_failure": 1,
+      "mypy_package_base_invocation_error": true,
+      "passed_before_fixture_correction": 249,
+      "preceding_related_passed": 250,
+      "pytest_direct_script_collection_errors": 6
+    },
+    "new": 36,
+    "related": {
+      "collected": 250,
+      "errors": 0,
+      "executed": 250,
+      "exit_code": 0,
+      "failed": 0,
+      "files": 6,
+      "junit_seconds": 5.456,
+      "junit_sha256": "8b7222a40a450a714719c7a299635db3877e0b981452ee2547d73d14923629f1",
+      "passed": 250,
+      "pytest_seconds": 5.47,
+      "skipped": 0,
+      "warnings": 2
+    }
+  },
+  "upstream_review": {
+    "NRI_plugin_and_config_source_fetch_cache_misses_not_success": true,
+    "URL": "https://raw.githubusercontent.com/containerd/containerd/v2.2.3/cmd/containerd/server/config/config.go",
+    "native_loader_not_python_deep_merge": true,
+    "observed_k3s1_binary_not_verified_by_upstream_review": true
+  }
+}

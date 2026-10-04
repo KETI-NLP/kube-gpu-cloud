@@ -4,6 +4,15 @@
 **완료 표기가 없는 새 타입·테이블·endpoint 이름은 후속 설계 제안이다.** 최신 source schema062·공개 API와
 충돌하면 실제 코드/계약을 검토한 뒤 확정한다.
 
+2026-10-04 v0.278 [실제 imports 조사](../../design/release-pilot-runtime-import-actual-v0278.md): 사용자 지시로 추가
+읽기 대기를 해소하고 fresh UID/권한의 실제 imports8/root4를 수용했다. 두 노드의 fragment1/324바이트·같은 SHA와
+NVIDIA handler 선언을 확인했으나 NRI 필수 집행기/validator 선언은 없다. native 적용·active runtime·집행기 부재
+또는 fence/반환을 증명하지 않는다. 공용 native reader/private transport와 신규36·관련250/250을 완료했고 전체
+6,287은 수집만이다. **다음 P1-O3는 전용 사용자 실행의 실제 독립 producer 연결과 Create/Start 우회·연결 소실/
+기한/재시작·모든 generation 반환 시험**이다. 전역 runtime/advertiser 변경 영향은 기존 승인과 대조한다.
+같은 읽기 질문/ACK/설치를 반복하지 않는다. LWS 전체 현재성·기존 비영 중앙 정산·GPU·P2/P3·고정 RC는 남는다.
+아래 응답 대기 표시는 당시 이력이다.
+
 2026-10-04 v0.277 [imports 제한 읽기](../../design/release-pilot-runtime-import-read-v0277.md): 응답 대기 중 독립 로컬
 구현을 완료했다. one-directory/32파일/각1MiB/총4MiB·no-follow FD·전후 path/list/file identity·비밀 제외와 기존
 parser/projection을 공유한다. root version3 계약은 유지하고 fragment 선언을 원래 SHA/version으로만 보존한다.

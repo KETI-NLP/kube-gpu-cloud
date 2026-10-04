@@ -1,7 +1,10 @@
 """Bounded explicit-directory import inventory; no remote access or native merge."""
 
 import argparse
+import base64
+import binascii
 import hashlib
+import inspect as source_inspect
 import json
 import os
 import stat
@@ -16,6 +19,7 @@ from scripts.inspect_release_pilot_runtime import MAX_BYTES, project_import  # n
 MAX_FILES = 32
 MAX_TOTAL_BYTES = 4 * MAX_BYTES
 MAX_ENTRIES = 256
+MAX_TRANSPORT_BYTES = 6 * MAX_BYTES
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
 FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
 
@@ -45,6 +49,14 @@ def _names(descriptor):
     return names, selected
 
 
+def _directory(directory):
+    text = os.fspath(directory)
+    path = Path(text)
+    _require(path.is_absolute() and str(path) == text and ".." not in path.parts)
+    _require(1 < len(path.parts) <= 64 and len(text) <= 4096)
+    return path
+
+
 def capture(directory):
     """Return bytes in memory only; caller must authorize any actual host read.
 
@@ -53,10 +65,7 @@ def capture(directory):
     The selected directory/list and all selected file identities are checked
     again after the last read. Names never leave this function.
     """
-    text = os.fspath(directory)
-    path = Path(text)
-    _require(path.is_absolute() and str(path) == text and ".." not in path.parts)
-    _require(1 < len(path.parts) <= 64 and len(text) <= 4096)
+    path = _directory(directory)
     descriptors, guards, names_before, file_guards, raw_files = [], [], None, [], []
     state, total = "Present", 0
     try:
@@ -126,8 +135,7 @@ def capture(directory):
             os.close(descriptor)
 
 
-def inspect(directory):
-    captured = capture(directory)
+def _project_capture(captured):
     fragments = [
         {"index": index, "projection": project_import(raw, hashlib.sha256(raw).hexdigest())}
         for index, raw in enumerate(captured["raw_files"])
@@ -155,6 +163,97 @@ def inspect(directory):
         "network_requests": 0,
         "file_writes": 0,
     }
+
+
+def inspect(directory):
+    return _project_capture(capture(directory))
+
+
+def native_capture_program(directory):
+    """Build the same bounded reader for an independently authorized exec.
+
+    Captured stdout is PRIVATE base64 transport, not a log or public report.
+    This function neither executes commands nor grants host read authority.
+    """
+    path = _directory(directory)
+    program = (
+        "import os, stat, sys, json, base64\nfrom pathlib import Path\n"
+        f"MAX_BYTES={MAX_BYTES}\nMAX_FILES={MAX_FILES}\n"
+        f"MAX_TOTAL_BYTES={MAX_TOTAL_BYTES}\nMAX_ENTRIES={MAX_ENTRIES}\n"
+        "DIRECTORY_FLAGS=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC\n"
+        "FILE_FLAGS=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC\n"
+    )
+    program += "\n".join(
+        source_inspect.getsource(function)
+        for function in (_require, _identity, _names, _directory, capture)
+    )
+    program += (
+        "\ntry:\n"
+        f"    result=capture({str(path)!r})\n"
+        "    result['raw_files']=[base64.b64encode(raw).decode('ascii') "
+        "for raw in result['raw_files']]\n"
+        "    print(json.dumps(result,separators=(',',':')))\n"
+        "except Exception:\n"
+        "    print('RuntimeImportNativeReadFailed',file=sys.stderr)\n"
+        "    raise SystemExit(1) from None\n"
+    )
+    return program
+
+
+def project_transport(payload):
+    """Validate private captured transport and return ONLY a safe projection."""
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            _require(key not in result, "RuntimeImportTransportInvalid")
+            result[key] = value
+        return result
+
+    _require(
+        type(payload) is bytes and 0 < len(payload) <= MAX_TRANSPORT_BYTES,
+        "RuntimeImportTransportInvalid",
+    )
+    try:
+        captured = json.loads(payload.decode("utf-8"), object_pairs_hook=unique)
+        _require(
+            type(captured) is dict
+            and set(captured) == {"directory_state", "total_bytes", "raw_files"},
+            "RuntimeImportTransportInvalid",
+        )
+        _require(
+            type(captured["directory_state"]) is str
+            and captured["directory_state"] in ("Present", "Absent")
+            and type(captured["total_bytes"]) is int
+            and 0 <= captured["total_bytes"] <= MAX_TOTAL_BYTES
+            and type(captured["raw_files"]) is list
+            and len(captured["raw_files"]) <= MAX_FILES,
+            "RuntimeImportTransportInvalid",
+        )
+        total, raw_files = 0, []
+        for encoded in captured["raw_files"]:
+            _require(
+                type(encoded) is str and len(encoded) <= 4 * ((MAX_BYTES + 2) // 3),
+                "RuntimeImportTransportInvalid",
+            )
+            raw = base64.b64decode(encoded, validate=True)
+            total += len(raw)
+            _require(
+                len(raw) <= MAX_BYTES
+                and total <= MAX_TOTAL_BYTES
+                and base64.b64encode(raw).decode("ascii") == encoded,
+                "RuntimeImportTransportInvalid",
+            )
+            raw_files.append(raw)
+        _require(total == captured["total_bytes"], "RuntimeImportTransportInvalid")
+        _require(
+            captured["directory_state"] != "Absent" or not raw_files,
+            "RuntimeImportTransportInvalid",
+        )
+        captured["raw_files"] = raw_files
+    except (UnicodeError, binascii.Error, RecursionError, ValueError):
+        raise ValueError("RuntimeImportTransportInvalid") from None
+    return _project_capture(captured)
 
 
 def main(argv=None):
