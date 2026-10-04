@@ -32,13 +32,14 @@ api_head = api_fixture.setup
 metered_user = api_fixture.metered_user
 
 
-def compose(head, native_setup, native_os, tmp_path):
+def compose(head, native_setup, native_os, tmp_path, *, native_options=None):
     target, box, remote, _, *_ = head
     plan = DeadlinePlan(target, hashlib.sha256(Path("/usr/bin/sleep").read_bytes()).hexdigest())
     parent = "/system.slice/" + plan.service
-    raw = json.dumps(
-        {"ociVersion": "1.0.2", "linux": {"cgroupsPath": OCIDeadline(plan, parent).group}}
-    ).encode()
+    body = {"ociVersion": "1.0.2", "linux": {"cgroupsPath": OCIDeadline(plan, parent).group}}
+    if native_options and native_options.get("cri") is not None:
+        body["process"] = {"terminal": False}
+    raw = json.dumps(body).encode()
     target = replace(target, spec_sha256=hashlib.sha256(raw).hexdigest())
     plan = replace(plan, target=target)
     clock = [NOW]
@@ -75,6 +76,7 @@ def compose(head, native_setup, native_os, tmp_path):
     options = native_setup[3].copy()
     options["authority"] = object()  # No calls before exact custody is provisioned.
     options["oci_deadline"] = OCIDeadline(plan, parent)
+    options.update(native_options or {})
     native_setup[5].joinpath("config.json").write_bytes(raw)
     adapter = ScopedRunc(target, **options)
     # Pin the exact native transport before any journal records exist.

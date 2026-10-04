@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.300 [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)의 private proof와 고정 wheel7은
+`/tmp/gp300.lbZO2V`다. 실제 cluster/node/global runtime/helper/Secret/managed DB/GPU·중앙 회계·원래 source/key/
+outbox/Gap/Unknown 변경0이며 새 BinaryName/provider/wheel은 pilot 미배포다. v0.299의 product v0.259/config 읽기는
+과거 기록이고 이번 제품 API/schema/head 재조회가 아니다. 최종 시험/새 /tmp PostgreSQL 잔여 process0이다.
+
+CRI 옵션이 있는 원래 bootstrap은 동일 key/SHA/root/bundle/target/pin으로 복원한다. shim root를 actual native root로
+쓰거나 다른 args/PID/log로 바꾸지 않는다. 사라진 init.pid를 새 숫자로 재구성하지 않고 Known Create도 재실행하지 않는다.
+native effect 뒤 PID/fsync/Receipt 손실은 같은 원래 Unresolved로 남는다. 복구 때문에 launch bundle/source/timer를
+재생성하거나 새 journal/key/generation을 만들지 않으며 owned Kill/Delete는 현재 permission/ownership와 원래 root를
+유지한다. KILL/9-only는 SIGTERM/전체 shim 호환성 수용이 아니다. 새 option의 구형 reader downgrade는 주장하지 않는다.
+다음 actual sole CRI provider/BinaryName·OCI/argv/mount/CNI/cgroup/stop 연결과 GPU/전체 반환/LWS 정산·다중 노드·
+동일 offline 설치 P2/P3·고정 RC를 진행한다. 기존 승인은 직접 대조하며 metadata/동일 승인 질문을 반복하지 않는다.
+보존35DB를 시작/migrate하지 않으며 SQL/lock·원본11·동결45·historical capture/raw를 보존한다. 아래는 당시 이력이다.
+
 v0.299 [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)의 private proof와 새 wheel7은
 `/tmp/gp299.A9z8Ie`다. 현재 exact cluster/node/boot/helper를 대조하고 원래 RO helper에서 비밀을 제외한 containerd
 설정만 읽었다. product deployment v0.259 readiness는 재조회했지만 제품 API 인증/schema/head는 재조회하지 않았다.

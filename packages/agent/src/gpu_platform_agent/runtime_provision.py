@@ -367,6 +367,7 @@ def create_node(
     head_reader,
     os_reader,
     clock,
+    cri=None,
 ):
     """Enter the ORIGINAL provider's sole-creation lease; no substitute lock.
 
@@ -391,6 +392,7 @@ def create_node(
                 head_reader=head_reader,
                 os_reader=os_reader,
                 clock=clock,
+                cri=cri,
             )
         return result
     except Exception:
@@ -412,6 +414,7 @@ def _create_node(
     head_reader,
     os_reader,
     clock,
+    cri=None,
 ):
     """First original journal/bootstrap; never install/launch or restore/adopt.
 
@@ -470,6 +473,7 @@ def _create_node(
             bundle_pin=bundle.directory_pin,
             oci_deadline=OCIDeadline(bundle.plan, "/system.slice/" + bundle.plan.service),
             gpu_spec=bundle.gpu_spec,
+            cri=cri,
         )
         key = bootstrap.key_at(key_file)
         path_parts(str(journal_directory))

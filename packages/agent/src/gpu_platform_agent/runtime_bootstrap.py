@@ -150,6 +150,7 @@ def retain(handler, *, key_file):
                 "custody_sha256": handler.custody_sha256,
                 "source_policy": source_policy(handler.head_reader),
                 **({} if native.gpu_spec is None else {"gpu_spec": native.gpu_spec.record()}),
+                **({} if native.cri is None else {"cri": native.cri.record()}),
             }
             raw = canonical(signed(key, DOMAIN, body))
             check(len(raw) <= MAX_BYTES)
@@ -176,7 +177,10 @@ def load(directory, expected_sha256):
         shape(envelope, "body signature")
         body = envelope["body"]
         names = "profile directory directory_pin key_file public_key target target_sha256 native root_pin bundle_pin anchor_sha256 plan_sha256 custody_sha256 source_policy"
-        shape(body, names + (" gpu_spec" if "gpu_spec" in body else ""))
+        shape(
+            body,
+            names + (" gpu_spec" if "gpu_spec" in body else "") + (" cri" if "cri" in body else ""),
+        )
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
         key = key_at(body["key_file"])
@@ -194,6 +198,11 @@ def load(directory, expected_sha256):
             from gpu_platform_agent.gpu_device_spec import GPUSpec
 
             gpu_spec = GPUSpec.from_record(body["gpu_spec"])
+        cri = None
+        if "cri" in body:
+            from gpu_platform_agent.runtime_cri import CRINativeOptions
+
+            cri = CRINativeOptions.from_record(body["cri"])
         native = ScopedRunc(
             target,
             authority=object(),
@@ -202,6 +211,7 @@ def load(directory, expected_sha256):
             bundle_pin=DirectoryPin(**body["bundle_pin"]),
             oci_deadline=OCIDeadline(plan, "/system.slice/" + plan.service),
             gpu_spec=gpu_spec,
+            cri=cri,
         )
         check(native.custody_sha256 == body["custody_sha256"])
         validate_policy(body["source_policy"])

@@ -1,4 +1,34 @@
-# v0.299 현재 상태 — 사용자 LWS 지정 CRI 실행기 선택
+# v0.300 현재 상태 — 동일 CRI native 호출과 PID 입출력 연결
+
+2026-10-05 KST, 기준 `ceffaf4`, 개발 DB schema062. [설계](runtime-cri-native-io-v0300.md)와
+[검증 기록](../evidence/runtime-cri-native-io-v0300-2026-10-05.json)을 우선한다. 닫힌 shim 호출을 원래 RuntimeHandler/
+guard/journal에 연결하고 trusted CRI 옵션을 같은 custody/bootstrap에 보존했다. 같은 native Create가 열린 bundle FD의
+init.pid와 non-TTY fd0/1/2를 사용한다. PID 파일 검증·file/parent fsync 실패·timeout/Receipt 유실은 원래 Unresolved를
+보존하며 Known도 사라진 handoff를 재구성하거나 Create를 재실행하지 않는다. State는 닫힌 projection만 반환한다.
+PID 전달 I/O 뒤 현재 권한/ownership·clock을 재검사하고 owned Kill/Delete는 launch bundle/source/timer 손실과 분리한다.
+일반 native의 cri=None bytes·원래 중앙 usage/release/원장/Credit·현재 권한·CAS·불변 이력·Unknown은 유지한다.
+
+최종 고정 소스 관련56파일 수집/실행/통과2,265/2,265/2,265·실패/오류/건너뜀0이다. 비중복18/19/19파일 세 묶음은
+826/783/656통과·모두 terminal exit0·경고각2이며 JUnit 시간569.974/580.979/571.715초 합계1,722.668초는 wall time이
+아니다. 신규76개를 포함한다. 초기 sandbox /usr UID mapping의5통과/61fixture 오류와 host66/76 중간 통과는 최종에
+합산하지 않는다. 전체327파일7,711은 수집만이며 전체 회귀 통과가 아니다. 실제 로컬 ELF/FD/stdio/PID/fsync·signed
+journal과 새 /tmp PG/API/TLS를 사용했지만 OS/BPF/current/allocation/Kubernetes는 fixture이며 실제 CRI/GPU 권위가 아니다.
+
+fresh 완전 offline wheel7/의존성31/module7/console26·추가 fresh wheel-only module4·source/wheel payload539,
+Ruff/format7·mypy4, SQL/lock63·원본11·동결45·capture/raw·국소 수정 외 package 보존을 확인했다.
+최종 시험/새 /tmp PostgreSQL 잔여 process0이고 보존35DB 기동/migrate0이다. 실제 pilot 접촉/cluster/host/runtime/helper
+권한·GPU/Secret/managed DB·중앙 회계·원래 source/key/outbox/Gap/Unknown 변경0이다. v0.299의 product v0.259 readiness/
+config 읽기는 과거 기록이지 이번 current API/schema/head 검증이 아니다. 새 wheel/BinaryName/provider는 실제 미배포다.
+
+이 entry는 전체 shim 호환성이나 독립 집행 수용이 아니다. 현재 KILL/9만 지원하고 SIGTERM을 바꿔 실행하지 않는다.
+--systemd-cgroup/TTY/exec/extra FD 등은 거절한다. **다음 P1-O3는 실제 sole CRI creator/provider와 설치 소유 BinaryName의
+연결·배포**다. inline watchdog/ServingProgram/CRI OCI·shim bundle/rootfs/image/Secret/mount/CNI를 일치시키고 cgroup 모드와
+SIGTERM→KILL 복구를 같은 원래 이력에 연결한다. exact 설치/권한/재시작·타 workload 영향/rollback을 기존 pilot 승인과
+대조하고 actual GPU/우회/장애/전체 generation/thread/FD/context/DMA 반환·같은 LWS 비영 중앙 정산으로 잇는다.
+완료한 parser/PID/stdio나 같은 metadata/diagnostic을 반복하지 않는다. 지원 다중 노드·진척/ETA·중지/drain·동일 offline
+설치 P2/P3·고정 소스 전체 RC는 남아 있으며 첫 팀 사용 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.299 사용자 LWS 지정 CRI 실행기 선택
 
 2026-10-05 KST, 기준 `1e7438f`, DB schema062. [설계](user-lws-cri-routing-v0299.md)와
 [검증 기록](../evidence/user-lws-cri-routing-v0299-2026-10-05.json)을 우선한다. 원래 placement/runtime binding에

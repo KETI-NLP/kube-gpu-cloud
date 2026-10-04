@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.300 [동일 CRI native 호출과 PID 입출력](runtime-cri-native-io-v0300.md)은 원래 handler/guard/
+bootstrap/journal을 재사용한다. 새 source/key/권위/회계/SQL·자동 배포나 중복 runc는 없다. caller 옵션을 닫고 같은
+Create의 PID fsync·non-TTY stdio를 연결하며 Known/Unresolved와 현재 권한/clock·owned cleanup 분리를 유지한다.
+전체 shim 호환성·독립 allocation/fence·GPU/정산을 로컬 시험으로 대체하지 않는다. 다음은 실제 sole CRI provider와
+BinaryName·inline watchdog/ServingProgram/CRI OCI·mount/CNI·cgroup 모드·SIGTERM→KILL 연결의 scoped 배포와
+actual GPU/전체 반환·같은 LWS 비영 정산이다. exact 영향/rollback을 기존 승인과 직접 대조하며 동일 승인/metadata나
+완료한 PID/stdio 연결을 반복하지 않는다. 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC의 종료 조건은 유지한다.
+아래는 당시 이력이다.
+
 2026-10-05 v0.299 [사용자 LWS 지정 CRI 선택](user-lws-cri-routing-v0299.md)은 원래 placement/route/worker/중앙
 회계를 재사용한다. class 신원과 양 rank 선택만 연결하며 새 authority/회계/journal·자동 runtime 설치를 만들지 않는다.
 NRI callback만으로 fail-closed 집행을 주장하지 않고 동일 ordinary CRI의 native 호출에 기존 custody를 연결한다.

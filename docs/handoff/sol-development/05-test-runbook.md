@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.300 [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)의 신규 시험은
+`tests/test_runtime_cri.py` 74개와 `tests/test_runtime_cri_provision.py` 2개다. 원래 image/program factory와 signed
+bootstrap, 실제 sealed ELF/FD/stdio/PID/fsync를 사용하며 OS/BPF/current/allocation/Kubernetes는 fixture다.
+알 수 없는/중복/다른-target 옵션·SIGTERM 임의 변환 거절, native1회/32경쟁, PID 손실·symlink/hardlink/mode/범위,
+fsync/Receipt/timeout 유실·원래 Known/Unresolved 재시작·권한 철회/clock 역행·launch 손실 뒤 owned cleanup을 검사한다.
+별도 실제 host process의 non-TTY 표준 입출력은 fixture current와 명시적 source/OS composition 대체를 사용하며,
+실제 CRI/native provider/GPU 수용이 아니다. 현재 control log 주소는 열거나 native에 전달하지 않는다.
+
+고정 소스의 최종 관련56파일은 v0.298의53파일+신규2파일+`test_user_lws_runtime_class.py`다. 서로 겹치지 않는
+18/19/19파일 세 process에서826/783/656통과·각 exit0·실패/오류/건너뜀0·경고각2로 고유2,265개를 수용했다.
+전체327파일7,711은 수집만이다. 초기 sandbox /usr UID mapping의 fixture 실패와 host66/76 중간 통과는 더하지 않는다.
+안전한 ancestor UID 검사를 낮추지 않고 실제 호스트 UID로 로컬 시험을 실행한다. 보존35DB는 건드리지 않으며 DB 시험은
+새 /tmp PostgreSQL만 사용한다. fresh 완전 offline wheel7/의존성31/module7/console26·추가 wheel-only module4,
+source/wheel payload539·Ruff/format7·mypy4와 보존 hash를 확인한다. 실제 pilot/전역 runtime/GPU/Secret/DB 변경0이다.
+[검증 기록](../../evidence/runtime-cri-native-io-v0300-2026-10-05.json)의 file 집합·hash·증거 수준을 우선한다.
+다음 actual sole CRI provider/BinaryName·OCI/argv/mount/CNI·SIGTERM/cgroup 호환성·GPU/전체 반환/LWS 정산으로 잇는다.
+아래는 당시 이력이다.
+
 v0.299 [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)의 신규 집중 시험은
 `tests/test_user_lws_runtime_class.py` 39개다. class name/UID/handler·삭제/404/403/503·양 template 재hash 변조·마지막 조회
 기한/교체, registry reopen·경쟁·응답 유실·Unknown/Credit 보존·class가 사라진 owned cleanup을 시험한다.

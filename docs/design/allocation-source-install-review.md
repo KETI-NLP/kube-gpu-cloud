@@ -1,5 +1,16 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.300은 [동일 CRI native 호출과 PID 입출력](runtime-cri-native-io-v0300.md)을 우선한다. 로컬 library만 구현했고
+actual cluster/node/helper/global runtime/Secret/managed DB/GPU·중앙 회계·source/key/Gap/Unknown 변경0이다.
+지정 shim root는 routing 주소이고 실제 native 실행은 원래 owner-private root/bundle/sealed ELF를 사용한다.
+PID handoff·CRI selector·fixture lease는 물리 권위가 아니다. 새 standalone permissive BinaryName이나 observer를
+배포하지 않는다. 다음 실제 sole provider/BinaryName은 원래 OCI/image/mount/CNI 소유와 inline watchdog/program,
+cgroup 모드 및 SIGTERM→KILL을 연결해야 한다. 실제 scoped artifact/child/key/journal·mount/권한·config 적용/
+재시작·타 workload 영향과 원래 pin/artifact rollback을 기존 pilot 승인에 직접 대조한다. 기존 RO helper를 몰래
+RW로 바꾸거나 global runc/SystemdCgroup 설정을 이 library의 미지원 옵션 때문에 변경하지 않는다.
+완료한 parser/PID/stdio와 metadata를 반복하지 않으며 actual GPU/전체 반환/LWS 정산·동일 설치 P2/P3·RC는 미수용이다.
+아래는 당시 이력이다.
+
 v0.299는 [사용자 LWS 지정 CRI 선택](user-lws-cri-routing-v0299.md)을 우선한다. 이미 승인된 pilot의 exact
 cluster/node/boot와 helper UID/RO mount를 전후 대조하고 제한된 설정 읽기만 실행했다. 현재 metadata와 원문 설정은
 active handler custody나 allocation/fence 권위가 아니다. 실제 runtime/helper/GPU/Secret/DB·중앙 회계 변경0이다.

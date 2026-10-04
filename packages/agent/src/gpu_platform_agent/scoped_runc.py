@@ -175,6 +175,7 @@ class ScopedRunc:
         timeout=8,
         oci_deadline=None,
         gpu_spec=None,
+        cri=None,
     ):
         try:
             require(type(target) is guard.RuntimeTarget and authority is not None)
@@ -211,6 +212,13 @@ class ScopedRunc:
 
                 require(type(gpu_spec) is GPUSpec and gpu_spec.target_sha256 == self.target_sha256)
             self.gpu_spec = gpu_spec
+            if cri is not None:
+                from gpu_platform_agent.runtime_cri import CRINativeOptions
+
+                require(
+                    type(cri) is CRINativeOptions and self.target.binding.runtime_class is not None
+                )
+            self.cri = cri
         except Exception:
             raise NativeTransportError() from None
 
@@ -265,6 +273,7 @@ class ScopedRunc:
                 "bundle_pin": asdict(self.bundle_pin),
                 **deadline,
                 **({} if self.gpu_spec is None else {"gpu_spec_sha256": self.gpu_spec.sha256}),
+                **({} if self.cri is None else {"cri": self.cri.record()}),
             }
         )
 
@@ -307,6 +316,10 @@ class _Native:
                     stack.callback(os.close, spec_fd)
                     raw_spec = file_bytes(spec_fd, 1024 * 1024)
                     require(hashlib.sha256(raw_spec).hexdigest() == target.spec_sha256)
+                    if owner.cri is not None:
+                        body = decode_json(raw_spec, "CRI native spec")
+                        require(type(body.get("process")) is dict)
+                        require(body["process"].get("terminal") is False)
                     if owner.oci_deadline is not None:
                         owner.oci_deadline.spec(raw_spec)
                     if owner.gpu_spec is not None:
@@ -323,17 +336,35 @@ class _Native:
                     descriptors.append(bundle_fd)
                     if operation == "create":
                         args.extend(["--bundle", f"/proc/self/fd/{bundle_fd}"])
+                        if owner.cri is not None:
+                            args.extend(owner.cri.create_args(bundle_fd))
+                if owner.cri is not None:
+                    if operation == "delete" and owner.cri.delete_force:
+                        args.append("--force")
+                    if operation == "kill" and owner.cri.kill_all:
+                        args.append("--all")
                 args.extend(["--", target.container_id])
                 if operation == "kill":
                     args.append("KILL")
                 before_effect()
-                # No inherited secrets, output, cwd, shell or caller flags.
+                if operation == "create" and owner.cri is not None:
+                    try:
+                        os.stat("init.pid", dir_fd=bundle_fd, follow_symlinks=False)
+                    except FileNotFoundError:
+                        pass
+                    else:
+                        raise NativeTransportError()
+                cri_create = operation == "create" and owner.cri is not None
+                # Only the bound non-TTY shim Create inherits stdio. Never
+                # inherit environment/extra fds/shell/cwd or caller argv.
                 with subprocess.Popen(
                     args,
                     pass_fds=tuple(descriptors),
-                    stdin=subprocess.DEVNULL,
-                    stdout=subprocess.PIPE if self.observe else subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
+                    stdin=None if cri_create else subprocess.DEVNULL,
+                    stdout=None
+                    if cri_create
+                    else (subprocess.PIPE if self.observe else subprocess.DEVNULL),
+                    stderr=None if cri_create else subprocess.DEVNULL,
                     cwd="/",
                     env={"PATH": "/usr/bin:/bin", "LANG": "C"},
                     start_new_session=True,
@@ -378,6 +409,10 @@ class _Native:
                                 owner.gpu_spec.spec(file_bytes(current_spec, 1024 * 1024), target)
                         finally:
                             os.close(current_spec)
+                        if cri_create and code == 0:
+                            from gpu_platform_agent.runtime_cri import pid_at
+
+                            pid_at(current_bundle, sync=True)
                 if self.observe:
                     require(code == 0)
                     value = decode_json(raw, "native State")

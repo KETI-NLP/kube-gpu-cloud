@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.299:** [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)을 우선한다.
+**최신 v0.300:** [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)을 우선한다.
+닫힌 shim 요청을 원래 handler/guard/journal에 연결하며 같은 Create의 PID fsync와 non-TTY 표준 입출력, 원래
+bootstrap·Known/Unresolved·현재 권한/clock·owned cleanup을 보존한다. 신규76·관련2,265통과와 전체7,711 수집만은
+로컬 ELF/API/새 /tmp PG 및 fixture OS/BPF/current/Kubernetes 증거다. actual provider/BinaryName/CRI/GPU 수용은 아니다.
+다음 P1-O3는 inline watchdog/ServingProgram/CRI OCI·shim bundle/image/mount/CNI와 cgroup 모드·SIGTERM→KILL을
+원래 custody에 연결한 actual sole creator/provider·scoped 배포, GPU/전체 반환·같은 LWS 비영 중앙 정산이다.
+완료한 parser/PID/stdio나 metadata를 반복하지 않으며 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC는 유지한다.
+[최신 status](../../design/status.md)와 [검증 기록](../../evidence/runtime-cri-native-io-v0300-2026-10-05.json)을 대조한다.
+
+**v0.299 이력:** [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)을 우선한다.
 원래 placement/runtime binding의 class name/UID/handler를 양 rank·현재 의존 검사·POST 직전 검사에 연결한다.
 class 교체나 삭제 때 default runtime으로 우회하지 않고 registry/Unknown/owned cleanup을 보존한다. NRI 0.11 upstream
 회귀는 timeout/단절의 fail-open 경로를 재현했으며 안전한 fence 수용이 아니다. 다음 P1-O3는 같은 CRI의 scoped native

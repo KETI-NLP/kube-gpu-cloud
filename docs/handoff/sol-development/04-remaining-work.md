@@ -1,5 +1,15 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.300 [동일 CRI native 호출과 PID 입출력](../../design/runtime-cri-native-io-v0300.md)은 원래 handler/
+guard/journal/bootstrap에 닫힌 shim 요청과 같은 native Create의 PID fsync·non-TTY stdio를 연결한 로컬 구현이다.
+Unknown/현재 권한/clock·owned cleanup과 기존 중앙 회계는 유지한다. **다음 P1-O3는 실제 sole CRI creator/provider와
+설치 소유 BinaryName의 연결·배포**다. inline watchdog/ServingProgram/CRI OCI·shim bundle/rootfs/image/Secret/mount/CNI,
+cgroup 모드와 SIGTERM→KILL 복구를 같은 원래 custody/이력에 연결한다. 현재 KILL/9-only·systemd-cgroup/TTY/exec 거절은
+전체 shim/제품 stop-drain 수용이 아니므로 해당 호환성을 숨기지 않는다. exact 설치·권한·재시작·타 workload 영향·rollback을
+기존 승인과 직접 대조한다. 완료한 parser/PID/stdio·같은 metadata/diagnostic은 반복하지 않는다. 이어 actual GPU/우회/
+장애/전체 반환·같은 LWS 비영 정산·지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC다. 실제 수용은 미완료며
+[최종 검증 기록](../../evidence/runtime-cri-native-io-v0300-2026-10-05.json)을 우선한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.299 [사용자 LWS 지정 CRI 선택](../../design/user-lws-cri-routing-v0299.md)은 원래 placement/runtime
 binding에 class name/UID/handler를 보존하고 양 rank template·현재 의존 검사·POST 직전 재검사에 연결했다.
 class 삭제/교체·handler 변경 때 기본 실행기로 fallback하지 않으며 원래 registry/Unknown/owned cleanup을 유지한다.
