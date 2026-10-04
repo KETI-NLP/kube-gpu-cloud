@@ -1,5 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.294 [GPU controller 상호 TLS](../../design/runtime-control-transport-v0294.md)의 proof/wheel7은 /tmp/gp294.jF8M2v다. 개발
+loopback 시험만 하며 실제 pilot listener·host child·Secret·GPU·원래 source/key/outbox/Gap/Unknown은 변경하지 않는다.
+server는 이미 accept된 socket만 처리하므로 배포가 listener/concurrency·분리 peer credential·current authorize/provider를
+공급해야 한다. 인증/응답 실패는 효과 없음이나 반환이 아니고 client 자동 재전송은 없다. 같은 원래 journal로 Known/
+Unresolved를 재검토하며 새 key/store로 과거 Unknown을 우회하지 않는다. recovery-only도 현재 peer/permission/ownership을
+유지한다. response IO timeout은 독립 GPU deadline이 아니다. 다음 실제 producer/worker/CRI 배포·GPU/LWS·P2/P3·RC가 남았다.
+
 v0.293 [GPU node 복원과 actual 집행 시험](../../design/runtime-gpu-node-v0293.md)의 proof/wheel7은 /tmp/gp293.t8bYR9다.
 복원은 원래 descriptor·key/journal create=False·GPUSpec을 필수로 요구하고 같은 policy의 device gate를 명시적으로 조립한다.
 기존 검사 CLI는 자동 gate 생성이 없고 actual provider를 합성하지 않는다. recovery-only 새 launch는 거절하되 Known/owned

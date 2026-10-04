@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.294 [인증된 GPU controller](../../design/runtime-control-transport-v0294.md)는 v0.293 관련34파일에
+`tests/test_runtime_control_transport.py`를 추가한35파일이다. 신규44개는 실제 loopback mTLS/원래 signed journal·sealed ELF를
+사용하지만 OS/BPF/current provider는 fixture다. focused44/44·39.34초, 초기32/26.72초는 최종에 합산하지 않는다.
+최종 관련35파일 수집/실행/통과1,632/1,632/1,632·442.61초·실패/오류/건너뜀0·경고2다. 전체7,355는1.84초 수집만이다.
+fresh offline 제품7/의존성31/module7/console26·payload530·별도 fresh wheel-only 신규 module1 import·Ruff/format2·mypy1·
+SQL/lock63·원본11·동결45·capture/raw·기존 runtime19모듈을 대조했고 잔여 증분 pytest/새 /tmp PostgreSQL/native process0이다.
+인증서/hostname/pin·현재 peer/permission 철회·32경쟁·strict wire/길이/시간 제한·Known/Unresolved·owned 재시작 복구와
+응답 권한 승격 거절을 검증한다. [검증 JSON](../../evidence/runtime-control-transport-v0294-2026-10-05.json)의 최종 JUnit/source/
+wheel·fresh offline 설치 hash를 대조한다. 실제 pilot 배포/GPU/정산 수용은 아니며 다음 실제 producer/worker/CRI 배포와
+GPU/장애/전체 반환·LWS·동일 설치 P2/P3·고정 RC를 수행한다. DB는 새 /tmp fixture만 쓰고35DB는 기동/migrate하지 않는다.
+
 v0.293 [GPU node 복원과 실제 집행 시험](../../design/runtime-gpu-node-v0293.md): v0.292의 관련32파일에
 `tests/test_runtime_gpu_node.py`와 `tests/test_device_enforcement_probe.py`를 추가한34파일이다. 신규20+11의 controller 복원/
 32경쟁/Known·Unresolved/owned 복구·현재 권한/매핑 손실·CPU descriptor 거절·closed 요청·원래 diagnostic pin/ID 검사를

@@ -1,5 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.294 [GPU controller 상호 TLS](../../design/runtime-control-transport-v0294.md)는 같은 원래 custody 아래 현재 peer
+scope와 closed 요청을 검사하고 기존 handler에 위임한다. 로컬 TLS/ELF·OS/BPF/provider fixture를 actual allocation/GPU/정산으로
+승격하지 않는다. **다음 P1-O3는 실제 exclusive producer/current provider와 API/worker/CRI를 이 port에 연결한 scoped pilot
+배포**다. artifact/host child/key/journal·listener/peer credential 목적지·mount/권한/내용/namespace inode·영향/rollback을 기존
+승인과 대조한다. 이어 actual runc 초기 준비/GPU/우회/기한/재시작·단절/clock/전체 반환·같은 LWS 기존 비영 정산·다중 노드·
+동일 설치 P2/P3·고정 RC다. 완료한 로컬 TLS/diagnostic attach나 같은 metadata/승인은 반복하지 않으며 첫 배포판은 미완료다.
+
 2026-10-05 v0.293 [GPU node 복원과 actual 집행 시험](../../design/runtime-gpu-node-v0293.md): 원래 GPU descriptor/정책의
 provider-only 복원/closed controller와 actual 두 node의 CPU cgroup 정책 부착·새 GPU open 거절을 완료했다. actual GPU
 계산·전체 FD/context/DMA 반환·exclusive allocation·API/worker/CRI 배포·정산으로 승격하지 않는다. **다음 P1-O3는 actual

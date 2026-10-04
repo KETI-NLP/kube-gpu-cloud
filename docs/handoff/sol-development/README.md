@@ -4,7 +4,13 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.293:** [GPU node 진입점과 실제 집행 시험](../../design/runtime-gpu-node-v0293.md) 및
+**최신 v0.294:** [GPU controller 상호 TLS 연결](../../design/runtime-control-transport-v0294.md)과
+[검증 기록](../../evidence/runtime-control-transport-v0294-2026-10-05.json)을 우선한다. 원래 target의 authenticated controller
+호출·현재 peer scope/permission·유실/경쟁/재시작을 로컬 TLS로 연결했다. 실제 producer/API·worker·CRI/GPU 배포·LWS 정산
+수용은 아니며 다음 P1-O3는 이 port의 실제 current provider·실행 경로 연결과 scoped 배포다. 이어 actual GPU/장애/전체 반환·
+같은 LWS 기존 비영 정산·다중 노드·동일 설치 P2/P3·고정 RC이며 첫 배포판은 미완료다.
+
+**v0.293 이력:** [GPU node 진입점과 실제 집행 시험](../../design/runtime-gpu-node-v0293.md) 및
 [검증 기록](../../evidence/runtime-gpu-node-v0293-2026-10-05.json)을 우선한다. 원래 GPU descriptor/policy의 provider-only
 복원/closed controller port를 구현했고 actual 두 node의 원래 CPU cgroup에 정책을 부착해 새 GPU open·deny-all/null open의
 EPERM을 확인했다. 최종 실제 PID membership 대조2unit/4attach와 이전3unit/6attach를 구분하고 모두 원래 pin으로 정리했다. GPU 계산/전체 FD·context

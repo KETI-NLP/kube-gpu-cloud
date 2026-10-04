@@ -1,4 +1,29 @@
-# v0.293 현재 상태 — GPU 전용 복원과 실제 장치 접근 거절
+# v0.294 현재 상태 — GPU controller 상호 TLS 연결
+
+2026-10-05 KST, 기준 `58aefba`. [인증된 실행 연결](runtime-control-transport-v0294.md)과
+[검증 기록](../evidence/runtime-control-transport-v0294-2026-10-05.json)을 우선한다. 원래 GPU node port를 상호 TLS1.3과 exact
+peer/server certificate pin·현재 controller scope 검사로 연결했다. 같은 원래 custody 안에서 매 요청 권한을 검사하며 별도
+journal/권위/SQL/회계기는 없다. caller는 원래 target/custody/closed operation만 보내고 경로·권한 bool을 선택하지 못한다.
+Known/Unresolved·owned 복구와 현재 handler permission/ownership 검사는 그대로다. 자동 재전송/default positive provider는 없다.
+
+신규44개는 실제 loopback TLS·sealed ELF/journal에 OS/BPF/current provider fixture를 연결한 로컬 시험이다. 인증/현재 peer·
+permission 철회·32경쟁·wire/시간/길이 제한·응답 승격 거절·응답/Receipt 유실 뒤 원래 journal reopen을 검증했다.
+실제 pilot listener/producer/API·worker·CRI 배포·GPU 계산/전체 반환·LWS 비영 정산은 미수용이다. actual cluster/host/GPU/
+Secret/managed DB/중앙 회계·원래 source/key/outbox/Gap/Unknown 변경0이며 product v0.259/schema062는 이번 재조회가 아니다.
+
+focused44/44·39.34초, 최종 관련35파일 수집/실행/통과1,632/1,632/1,632·442.61초·실패/오류/건너뜀0·경고2다. 전체7,355는
+1.84초 수집만이며 중간/focused를 최종에 합산하지 않는다. fresh 완전 offline 제품7/의존성31/module7/console26·source/
+wheel payload530·별도 fresh wheel-only 신규 module1 import를 확인했다. Ruff/format2·mypy1·SQL/lock63·원본11·동결45·
+원래 capture/raw·기존 runtime19모듈/journal 계약을 대조했고 잔여 증분 pytest/새 /tmp PostgreSQL/native process0이다.
+새 wheel은 실제 pilot 미배포이며 전체 회귀 실행과 배포 수용을 끝낸 것은 아니다.
+
+다음 P1-O3는 실제 exclusive producer/current provider·API/worker/CRI를 이 인증 port에 연결한 scoped 배포다. artifact/rootfs/
+명령·정확한 host child/key/journal·listener/peer credential 목적지·mount/권한/내용/namespace inode·타 workload 영향/rollback을
+기존 isolated pilot 승인에 대조하고 같은 metadata/승인은 반복하지 않는다. actual runc 초기 준비/GPU/우회/독립 기한/
+재시작·단절/clock·전체 generation/thread/context 반환·같은 LWS 기존 비영 정산·지원 다중 노드·동일 설치 P2/P3·고정 전체
+RC가 남아 있다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.293 GPU 전용 복원과 실제 장치 접근 거절
 
 2026-10-05 KST, 기준 `7975ff1`. [GPU node 진입점과 실제 집행 시험](runtime-gpu-node-v0293.md)과
 [검증 기록](../evidence/runtime-gpu-node-v0293-2026-10-05.json)을 우선한다. 원래 signed bootstrap/custody·GPUSpec을 필수로

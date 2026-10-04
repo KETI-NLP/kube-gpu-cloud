@@ -1,5 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.294 [GPU controller 상호 TLS](runtime-control-transport-v0294.md)는 기존 journal/handler에 인증된 요청을
+연결한다. 현재 controller 권한과 Known/Unresolved·owned 복구 조건을 분리하여 보존하며 별도 store/회계/default authority는
+없다. 다음은 actual exclusive producer/current provider·API/worker/CRI의 scoped 배포와 GPU/LWS·동일 설치 P2/P3·고정 RC다.
+로컬 TLS 성공을 actual 배포/전체 반환 수용으로 축소하거나 선택 기능을 추가하지 않는다.
+
 2026-10-05 v0.293 [GPU node 복원과 실제 집행 시험](runtime-gpu-node-v0293.md)은 기존 bootstrap/handler/installer만 조립하는
 GPU 전용 controller port다. CPU descriptor를 GPU로 올리거나 caller 권한 bool을 받지 않고 같은 원래 정책을 재개한다.
 actual 두 node의 원래 cgroup에서 새 device open 허용/거절과 deny-all을 확인하여 미부착 verifier 단계를 넘겼다.

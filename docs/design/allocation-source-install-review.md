@@ -1,5 +1,11 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.294는 [GPU controller 상호 TLS](runtime-control-transport-v0294.md)를 우선한다. bounded accepted-socket port의 구현·
+loopback 인증/복구 시험만 했으며 실제 listener/host child/key/journal·Secret/권한/mount/전역 runtime/GPU/중앙 회계 변경0이다.
+trusted 배포가 기존 승인에 exact 대상·artifact/명령/지속성·listener와 peer credential 목적지·mount 내용/namespace inode·권한/
+타 workload 영향/rollback을 대조하고 actual producer/current provider·worker/CRI에 연결해야 한다. mTLS 성공만으로 allocation/
+fence/반환/정산 권위를 부여하지 않으며 동일 metadata/승인 질문이나 완료한 diagnostic을 반복하지 않는다.
+
 v0.293은 [GPU node 복원과 actual 집행 시험](runtime-gpu-node-v0293.md)을 우선한다. 기존 isolated pilot 승인을 전용 transient
 CPU service/원래 cgroup 검증으로 구체 대조하고 기존 두 helper/readOnly host mount·UID/boot/Ready/권한을 전후 확인했다.
 현재 source 최종2exec/2unit/4attach와 별도 초기1회/membership 대조 보완 전2회의3exec/3unit/6attach는 모두 원래
