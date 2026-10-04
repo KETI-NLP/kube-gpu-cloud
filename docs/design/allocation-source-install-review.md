@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.296은 [사용자 프로그램 연결](runtime-user-program-v0296.md)을 우선한다. 기존 GPU native custody/bootstrap·중앙 권한
+조회에 원래 draft/options·rank별 명령과 자원 검사를 추가했으며 실제 host/global runtime/helper mount·privilege·Secret/
+managed DB/GPU·중앙 회계 변경0이다. image reference/annotation이나 Secret 이름·mount mode를 내용 검증으로 대체하지 않는다.
+다음 실제 producer/worker/CRI factory의 mandatory program·verified rootfs·Secret/mount/network custody·원래 child/key/
+journal/listener/주체·영향/rollback을 기존 isolated pilot 승인에 직접 대조한다. 같은 승인/metadata/diagnostic을 반복하지
+않으며 v1 local 경로 통과를 v2 actual 배포/독점 GPU/전체 반환/LWS 정산 수용으로 승격하지 않는다. 아래는 당시 이력이다.
+
 v0.295는 [중앙 현재 권한 연결](runtime-central-permissions-v0295.md)을 우선한다. 기존 handler/mTLS와 같은 원래 journal에
 현재 제품 운영자·사용자 정책 조회만 추가했고 실제 cluster/host child/unit/GPU/Secret/managed DB/중앙 회계·원래 source/
 key/outbox/Gap/Unknown 변경0이다. 조회의 중앙 소유 관계는 물리 장치 custody나 독립 fence 권위가 아니다. 실제 배포는 원래

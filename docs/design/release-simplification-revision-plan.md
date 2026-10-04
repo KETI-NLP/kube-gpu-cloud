@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.296 [사용자 프로그램 연결](runtime-user-program-v0296.md)은 기존 native 검사·bootstrap·중앙 조회에 원래
+사용자 draft/options를 연결한다. 새로운 승인 store·key/journal·SQL·회계·UI를 추가하지 않는다. 이미 승인한 pilot 범위는
+정확한 대상/영향을 제가 직접 읽고 대조하며 동일 승인을 다시 요청하지 않는다. 실제 producer/worker/CRI에 이 program과
+verified image/rootfs·Secret/mount/network custody를 필수 공급하는 배포가 다음 작업이다. 이어 실제 GPU/전체 반환·같은 LWS
+비영 중앙 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC의 첫 배포판 범위를 유지한다. 아래는 당시 이력이다.
+
 2026-10-05 v0.295 [중앙 현재 권한 연결](runtime-central-permissions-v0295.md)은 기존 사용자 정책·Credit 보호·handler와
 원래 journal을 재사용한다. 중앙 조회/nonce를 새 권위·회계·grant store로 만들지 않는다. pending Dispatch는 실행 전후의 신규
 정책 검사를 유지하고, Known/owned 복구는 사용자 launch 철회/시간 손실과 현재 운영자 권한을 구분한다. 이 분리는 불필요한

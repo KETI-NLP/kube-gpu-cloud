@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.296 [사용자 프로그램 연결](../../design/runtime-user-program-v0296.md)의 신규 시험은 `test_runtime_program.py`,
+`test_runtime_program_api.py`, `test_runtime_program_transport.py`다. v0.295 관련45파일에 이3파일을 더한48파일을 사용한다.
+source/시험 안정화 후 같은 최종 회귀의 terminal 결과를 끝까지 읽으며 초기 sandbox/socket/fixture 오류·중간 통과를 최종에
+합산하지 않는다. 새 /tmp DB의 실제 API·loopback mTLS·sealed ELF와 fixture OS/BPF/allocation provider를 구분한다.
+exact 프로그램·자원·wire 변조, 원래 options/image/rank 대조, 32경쟁, OCI를 복구해도 Unresolved 무재시도, Known/program
+bootstrap 복원을 검증한다. 전체7,463은 수집만이며 실제 실행/통과와 구분한다. 최종 수·JUnit/source/wheel hash·fresh offline
+설치·잔여 process는 [검증 JSON](../../evidence/runtime-user-program-v0296-2026-10-05.json)과 최신 status를 대조한다.
+최종 관련48파일 수집/실행/통과1,974/1,974/1,974·1,058.64초·실패/오류/건너뜀0·경고2이며 신규53개를 포함했다.
+fresh offline 제품7/의존성31/module7/console26·payload536·별도 fresh wheel-only module6 import·Ruff/format9·mypy6를
+확인했다. SQL/lock63·원본11·동결45·capture/raw·기존 중앙 회계/원래 journal·bootstrap은 보존하고 최종 잔여 process0이다.
+새 wheel은 실제 pilot 미배포이고 GPU/전체 반환/LWS 정산 수용이 아니다. 다음 실제 producer/worker/CRI 필수 program 배포·
+GPU/장애/전체 반환·같은 LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC를 시험한다. 아래는 당시 이력이다.
+
 v0.295 [중앙 현재 권한 연결](../../design/runtime-central-permissions-v0295.md)의 신규 파일은
 `tests/test_runtime_permission_api.py`와 `tests/test_runtime_permission_reader.py`다. v0.294 관련35파일에 이2파일과
 administration·oidc_identity·oidc_verifier·user_serving·serving_groups·quota_accounting·credit_execution·user_workloads의

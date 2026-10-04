@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.295:** [GPU 실행의 중앙 현재 권한](../../design/runtime-central-permissions-v0295.md)과
+**최신 v0.296:** [사용자 프로그램과 원래 GPU 실행 연결](../../design/runtime-user-program-v0296.md)과
+[검증 기록](../../evidence/runtime-user-program-v0296-2026-10-05.json)을 우선한다. 원래 draft/options와 rank별 명령·literal
+환경·CPU/메모리·storage mount mode를 GPU OCI/custody/bootstrap·기존 중앙 권한 조회에 연결했다. Secret 값·image/rootfs 내용·
+mount/namespace 실제 소유·독점 할당 권위를 대신 검증하지 않는다. 기존 v1 bytes는 유지하고 새 v2를 자동 배포/승격하지 않는다.
+다음은 P1-O3 실제 producer/current native provider와 worker/CRI의 필수 program 공급·scoped 배포·GPU/전체 반환·같은 LWS
+비영 중앙 정산이다. 동일 설치 P2/P3·다중 노드·고정 전체 RC는 남아 있으며 첫 배포판은 미완료다.
+
+**v0.295 이력:** [GPU 실행의 중앙 현재 권한](../../design/runtime-central-permissions-v0295.md)과
 [검증 기록](../../evidence/runtime-central-permissions-v0295-2026-10-05.json)을 우선한다. 현재 제품 운영자·프로젝트와 원래
 사용자 제출 정책을 기존 GPU handler/mTLS에 연결했다. pending Dispatch는 새 실행 정책 검사를 유지하고 Known/owned 복구는
 현재 운영자 권한과 원래 실행을 검사한다. 중앙 True로 native allocation/source/deadline/fence를 승격하지 않는다. 실제 pilot

@@ -20,6 +20,7 @@ from gpu_platform_evidence.node_observation import sha, uuid
 from gpu_platform_agent.cgroup_devices import CharacterRule, DevicePolicy
 from gpu_platform_agent.gpu_inventory import NvidiaInventory
 from gpu_platform_agent.node_runtime import bounded_output
+from gpu_platform_agent.runtime_program import ServingProgram
 from gpu_platform_agent.scoped_runc import opened, path_parts, sealed_binary
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 from gpu_platform_agent.strict_json import decode_json
@@ -227,8 +228,11 @@ class GPUSpec:
     network_namespace: str | None
     mapping: GPUMap
     devices: tuple[str, ...]
+    program: ServingProgram | None = None
 
     def __post_init__(self):
+        if self.program is not None:
+            check(type(self.program) is ServingProgram)
         sha(self.target_sha256)
         check(all(type(v) is int and 0 < v < 2**31 for v in (self.uid, self.gid)))
         check(type(self.mapping) is GPUMap)
@@ -303,10 +307,15 @@ class GPUSpec:
         return digest(self.record())
 
     def record(self):
-        return asdict(self) | {"profile": "runtime-gpu-device-spec/v1"}
+        result = {k: v for k, v in asdict(self).items() if k != "program"}
+        if self.program is None:
+            return result | {"profile": "runtime-gpu-device-spec/v1"}
+        return result | {"profile": "runtime-gpu-device-spec/v2", "program": self.program.record()}
 
     @classmethod
     def from_record(cls, value):
+        check(type(value) is dict)
+        upgraded = value.get("profile") == "runtime-gpu-device-spec/v2"
         check(
             type(value) is dict
             and set(value)
@@ -321,16 +330,24 @@ class GPUSpec:
                 "mapping",
                 "devices",
             }
+            | ({"program"} if upgraded else set())
         )
-        check(value["profile"] == "runtime-gpu-device-spec/v1")
+        check(value["profile"] in {"runtime-gpu-device-spec/v1", "runtime-gpu-device-spec/v2"})
         return cls(
-            **{k: v for k, v in value.items() if k not in {"profile", "mapping", "devices"}},
+            **{
+                k: v
+                for k, v in value.items()
+                if k not in {"profile", "mapping", "devices", "program"}
+            },
             mapping=GPUMap.from_record(value["mapping"]),
             devices=tuple(value["devices"]),
+            program=ServingProgram.from_record(value["program"]) if upgraded else None,
         )
 
     @classmethod
-    def prepare(cls, target, allocation, mapping, *, root, mounts, network_namespace=None):
+    def prepare(
+        cls, target, allocation, mapping, *, root, mounts, network_namespace=None, program=None
+    ):
         check(
             type(target) is RuntimeTarget and type(allocation) is dict and type(mapping) is GPUMap
         )
@@ -358,6 +375,19 @@ class GPUSpec:
             and type(allocation.get("gpu")) is int
             and allocation["gpu"] == len(devices)
         )
+        if program is not None:
+            check(type(program) is ServingProgram)
+            program.binding(target)
+            resources = program.draft.spec.resources
+            check(resources.gpu_per_node == len(devices))
+            check(
+                type(allocation.get("cpu")) is int
+                and allocation["cpu"] == resources.cpu_millicores_per_node
+            )
+            check(
+                type(allocation.get("memory")) is int
+                and allocation["memory"] == resources.memory_bytes_per_node
+            )
         return cls(
             target.sha256,
             target.binding.run_as_user,
@@ -367,6 +397,7 @@ class GPUSpec:
             network_namespace,
             mapping,
             tuple(sorted(devices)),
+            program,
         )
 
     def spec(self, raw, target):
@@ -379,6 +410,9 @@ class GPUSpec:
             check((self.uid, self.gid) == (target.binding.run_as_user, target.binding.run_as_group))
             check(type(raw) is bytes and hashlib.sha256(raw).hexdigest() == target.spec_sha256)
             body = decode_json(raw, "GPU OCI spec")
+            if self.program is not None:
+                self.program.spec(body, target)
+                check(self.program.draft.spec.resources.gpu_per_node == len(self.devices))
             check(
                 type(body) is dict
                 and body.keys()

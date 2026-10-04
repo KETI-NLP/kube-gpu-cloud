@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.296 [사용자 프로그램 연결](../../design/runtime-user-program-v0296.md)의 private proof/wheel7은 /tmp/gp296.M1UbRf다.
+기존 native journal/key·signed bootstrap에서 원래 program과 options를 복원하며 새로운 key/store나 긍정 provider를 만들지
+않는다. program이 있는 GPU v2를 v1로 downgrade하거나 구형 reader가 새 record/두 program digest를 읽는다고 가정하지 않는다.
+중앙/API/node는 matching wheel을 공급해야 하며 wire 거절 시 legacy 조회로 자동 fallback하지 않는다.
+
+program record와 중앙 조회에는 해결한 Secret 값을 저장하지 않는다. 실제 Secret UID/resourceVersion/key, image/rootfs 내용,
+managed mount/PVC/PV·network namespace inode 검증은 trusted provisioner의 필수 작업이다. 파일 변조를 되돌려도 원래
+Dispatch-only/Unresolved를 재시도하지 않는다. Known/owned 복구는 현재 운영자/프로젝트 권한을 유지하고 새 사용자 launch
+정책과 분리한다. 실제 cluster/host child/unit/GPU/Secret/managed DB·원래 source/key/outbox/Gap/Unknown·중앙 회계 변경0이며
+35DB는 기동/migrate하지 않았다. product v0.259/schema062는 이번 재조회가 아니다. 다음 실제 producer/worker/CRI 배포·
+GPU/전체 반환/LWS 비영 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC가 남았다. 아래는 당시 이력이다.
+
 v0.295 [중앙 현재 권한 연결](../../design/runtime-central-permissions-v0295.md)의 private proof/wheel7은 /tmp/gp295.h5lf5Q다.
 현재 제품 운영자 credential로 고정 HTTPS origin/private CA를 사용해야 하며 allocation ingest bearer를 대신 쓰지 않는다.
 개발 loopback HTTP/API/TLS와 새 /tmp PostgreSQL만 사용했고 실제 pilot Secret·host child·listener·GPU·managed DB는 변경하지

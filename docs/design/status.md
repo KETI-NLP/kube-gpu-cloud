@@ -1,4 +1,34 @@
-# v0.295 현재 상태 — GPU 실행의 중앙 현재 권한 연결
+# v0.296 현재 상태 — 사용자 프로그램과 원래 GPU 실행 연결
+
+2026-10-05 KST, 기준 `fc3e78b`, DB schema062. [사용자 프로그램 연결](runtime-user-program-v0296.md)과
+[검증 기록](../evidence/runtime-user-program-v0296-2026-10-05.json)을 우선한다. 원래 사용자 draft/options·rank별 argv/cwd·
+literal 환경·CPU/메모리 제한·storage mount mode를 기존 GPU OCI/custody/signed bootstrap과 중앙 현재 권한에 대조한다.
+spec revision만으로 별도 worker 명령을 승인하지 않고 중앙에서 원래 불변 intent/plan의 두 digest를 검사한다. 새로운 권위/
+journal/key/SQL/회계·credential 발급이나 배포는 없다. Secret 실제 값·image/rootfs 내용·mount/PVC/PV/network namespace
+현재성·독점 allocation은 trusted provisioner가 별도로 검증해야 한다. 참조/hash 일치를 물리 권위로 해석하지 않는다.
+
+신규53개는 실제 API auth/새 /tmp PostgreSQL·loopback mTLS·sealed ELF와 OS/BPF/source/allocation provider fixture를 사용한다.
+프로그램·literal 환경·자원·rehashed OCI·options/image/rank·wire 변조, 사용자 철회, 32경쟁, 원래 program bootstrap 복원과
+Known 무재실행·Unresolved 무재시도를 검증했다. 파일을 되돌려도 Dispatch-only 실행을 재시도하지 않는다. v1 record bytes는
+유지하고 program이 있는 v2의 downgrade/구형 reader 전방 호환을 주장하지 않는다. 기존 중앙 usage/release/원장/Credit을 보존한다.
+
+최종 관련48파일 수집/실행/통과1,974/1,974/1,974·1,058.64초·실패/오류/건너뜀0·경고2다. 전체321파일7,463은 수집만이며
+전체 회귀 통과가 아니다. 초기 sandbox/socket/fixture·Unresolved 기대·시험 assertion 오류와 중간 통과는 최종에 합산하지 않는다.
+fresh 완전 offline 제품7/의존성31/module7/console26·source/wheel payload536·별도 fresh wheel-only module6 import와
+Ruff/format9·mypy6를 확인했다. SQL/lock63·원본11·동결45·원래 capture/raw와 기존 패키지의 네 국소 변경 외 tracked 파일은
+보존했다. 원래 journal/OS/source·bootstrap·중앙 회계 구현은 변경하지 않았다. 최종 pytest/새 /tmp PostgreSQL/native 잔여 process0이다.
+
+실제 cluster/host child/unit/GPU/Secret/managed DB·중앙 회계/Unknown/Credit/slot·original source/key/outbox/Gap 변경0이다.
+product v0.259/schema062는 이번 재조회가 아니며 새 wheel은 실제 pilot에 미배포다. 실제 GPU 계산/독립 allocation·fence/
+전체 반환·같은 LWS 비영 정산·첫 배포판 수용은 미완료다.
+
+다음 P1-O3는 실제 exclusive producer/current native provider·worker/CRI factory가 이 program과 verified image/rootfs·
+Secret resolver·managed mount/network custody를 필수 공급하는 scoped 배포다. 원래 artifact/child/key/journal·listener와
+peer/operator credential 목적지·권한·타 workload 영향/rollback을 기존 isolated pilot 승인에 직접 대조하고 같은 승인/
+metadata/diagnostic을 반복하지 않는다. 이어 실제 GPU/우회/독립 기한/재시작·단절/clock/전체 generation/thread/FD/context
+반환·같은 LWS 기존 중앙 비영 정산·지원 다중 노드·동일 offline 설치 P2/P3·고정 전체 RC다. 아래는 당시 이력이다.
+
+## v0.295 GPU 실행의 중앙 현재 권한 연결
 
 2026-10-05 KST, 기준 `50a8b6a`. [중앙 현재 권한 연결](runtime-central-permissions-v0295.md)과
 [검증 기록](../evidence/runtime-central-permissions-v0295-2026-10-05.json)을 우선한다. 현재 제품 운영자·프로젝트와 원래 사용자

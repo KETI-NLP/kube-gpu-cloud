@@ -1,5 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.296 [사용자 프로그램과 원래 GPU 실행 연결](../../design/runtime-user-program-v0296.md)은 원래 draft/options·
+rank별 argv/literal 환경/자원을 기존 GPU OCI·signed bootstrap·중앙 현재 권한에 대조하는 로컬 구현이다. 선언된 image ref나
+Secret 이름·mount mode 일치가 실제 rootfs/Secret/mount 내용 검증 또는 독점 allocation 권위는 아니다.
+**다음 P1-O3는 실제 producer/current native provider·worker/CRI factory가 verified image/rootfs·Secret resolver·managed
+mount/namespace custody와 이 program을 필수 공급하는 scoped 배포**다. 기존 isolated pilot 승인과 정확한 대상·영향·rollback을
+직접 대조하고 같은 승인/metadata/diagnostic은 반복하지 않는다. 이어 실제 GPU/우회/독립 기한/재시작·단절/clock/전체 반환·
+같은 LWS 기존 비영 중앙 정산·지원 다중 노드·동일 설치 P2/P3·고정 전체 RC다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
 2026-10-05 v0.295 [중앙 현재 권한 연결](../../design/runtime-central-permissions-v0295.md)은 실제 API auth/UoW 조회를
 기존 GPU handler/mTLS·원래 journal에 연결한 로컬 구현이다. 사용자 철회/기한 뒤 새 실행과 pending Dispatch를 차단하되
 현재 운영자·프로젝트 권한이 있는 원래 Known/owned 복구를 보존한다. 조회는 native 권위·새 회계·reservation/Unknown 해제가

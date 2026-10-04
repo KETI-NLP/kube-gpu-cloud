@@ -47,6 +47,9 @@ def timestamp(value):
 
 
 def reference(value):
+    program = {"program_intent_sha256", "program_options_sha256"}
+    check(type(value) is dict)
+    extended = bool(value.keys() & program)
     check(
         type(value) is dict
         and set(value)
@@ -69,7 +72,11 @@ def reference(value):
             "start_before",
             "deadline",
         }
+        | (program if extended else set())
     )
+    if extended:
+        for name in program:
+            sha(value[name])
     for name in [
         "target_sha256",
         "custody_sha256",

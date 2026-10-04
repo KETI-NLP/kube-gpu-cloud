@@ -2,6 +2,7 @@
 
 from uuid import UUID
 
+from gpu_platform_contracts.runtime_program import program_intent_sha256
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_permissions as contract
@@ -50,6 +51,7 @@ class RuntimePermissionService:
             try:
                 b = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
                 check(len(b.nodes) == 2 and b.queue is not None)
+                assert b.queue is not None  # narrowed after the explicit runtime check above
                 check(ref["binding_sha256"] == digest(b.model_dump(mode="json")))
                 check(ref["attempt_id"] == str(group["attempt_id"]) == str(b.attempt_id))
                 check(ref["cluster_uid"] == str(b.cluster_uid) == group["binding"]["cluster_uid"])
@@ -100,6 +102,17 @@ class RuntimePermissionService:
                     "RuntimePermissionChanged", 409, "원래 실행 바인딩과 다릅니다."
                 ) from None
             now = u.credit_management.now()
+            if "program_intent_sha256" in ref:
+                # Bind image/argv/literal env/resources AND serving options to
+                # the original immutable user intent, including owned cleanup.
+                # No Secret material or OCI/rootfs proof crosses this endpoint.
+                intent = u.serving.user_intent(deployment["id"])
+                check(intent is not None)
+                check(
+                    ref["program_intent_sha256"]
+                    == program_intent_sha256(intent["draft"], b, ref["rank"])
+                )
+                check(ref["program_options_sha256"] == deployment["plan"]["options_sha256"])
             if values["phase"] == "NewAdmission":
                 check(w["desired"] == "Run" and ref["generation"] == w["generation"])
                 check(group["state"] == "Submitted" and group["lws_uid"] is not None)

@@ -22,7 +22,7 @@ def check(value):
         raise RuntimePermissionError()
 
 
-def reference(target, custody_sha256):
+def reference(target, custody_sha256, program=None):
     value = {
         "target_sha256": target.sha256,
         "custody_sha256": custody_sha256,
@@ -42,6 +42,14 @@ def reference(target, custody_sha256):
         "start_before": target.start_before.astimezone(UTC).isoformat(),
         "deadline": target.binding.deadline.astimezone(UTC).isoformat(),
     }
+    if program is not None:
+        from gpu_platform_agent.runtime_program import ServingProgram
+
+        check(type(program) is ServingProgram)
+        value |= {
+            "program_intent_sha256": program.intent_sha256(target),
+            "program_options_sha256": program.options_sha256,
+        }
     contract.reference(value)
     return value
 
@@ -89,12 +97,13 @@ class CentralRuntimePermissions:
     with this custody. Central point-in-time snapshots are not a distributed lock.
     """
 
-    def __init__(self, authority, target, remote, peer_sha256):
+    def __init__(self, authority, target, remote, peer_sha256, *, program=None):
         from gpu_platform_evidence.node_observation import sha
 
         check(type(authority) is RuntimeDispatchAuthority and type(target) is RuntimeTarget)
         check(type(remote) is RuntimePermissionRemote)
         sha(peer_sha256)
+        self.program = program
         self.authority, self.target, self.remote, self.peer_sha256 = (
             authority,
             target,
@@ -107,12 +116,17 @@ class CentralRuntimePermissions:
                 and type(authority.current_reader) is not CentralRuntimePermissions
             )
             self.original_reader = authority.current_reader
-            self.ref = reference(target, authority.journal.binding["custody_sha256"])
+            self.ref = reference(target, authority.journal.binding["custody_sha256"], self.program)
             authority.current_reader = self
 
     def _inspect(self, operation):
         check(self.authority.current_reader is self)
-        check(self.ref == reference(self.target, self.authority.journal.binding["custody_sha256"]))
+        check(
+            self.ref
+            == reference(
+                self.target, self.authority.journal.binding["custody_sha256"], self.program
+            )
+        )
         old = self.authority.journal.state()["operations"].get(operation)
         # A NEW call writes Dispatch BEFORE I/O. Pending/Unresolved must NOT
         # downgrade its before/after-effect checks to the recovery-only phase.
