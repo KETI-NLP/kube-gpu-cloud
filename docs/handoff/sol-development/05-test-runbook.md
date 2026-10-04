@@ -1,5 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.291 [원래 device 정책](../../design/runtime-device-policy-v0291.md): v0.290의29파일에
+`tests/test_cgroup_devices.py`와 `tests/test_runtime_device_install.py`를 추가한 관련31파일이다. 신규225+40의 BPF/OS/current
+provider는 로컬 fixture이며 actual GPU 권한이 아니다. 최종 수집/실행/통과1,476/1,476/1,476·345.73초·실패/오류/건너뜀0·
+경고2이고 전체7,199는1.71초 수집만이다. 최종 JUnit/source SHA는
+[검증 JSON](../../evidence/runtime-device-policy-v0291-2026-10-05.json)을 대조한다. import 정렬을 위한 중간 SIGINT의386통과와
+focused320/중간297/225를 최종에 합산하지 않는다. 새 /tmp PG만 사용하고 offline 제품7/의존성31·payload526을 확인한다.
+actual 두 node의 성공2exec/미부착 LOAD8개·원래 FD 회수는 attach/device 접근 시험과 구분한다. 앞선 `-c` 실패4시도에
+native load 성공을 소급하지 않는다. 다음 actual mapping/spec/producer/CRI 배포·GPU/LWS·동일 설치 P2/P3·RC를 수행한다.
+
 v0.290 [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md): v0.289의27파일에 bootstrap·설치 smoke2파일을
 추가한 관련29파일이다. 신규36·최종 수집/실행/통과1,211/1,211/1,211·336.34초·실패/오류/건너뜀0·경고2다.
 focused93/93을 최종에 합산하지 않는다. 전체6,934는1.53초 수집만이며 최종 JUnit/source SHA는

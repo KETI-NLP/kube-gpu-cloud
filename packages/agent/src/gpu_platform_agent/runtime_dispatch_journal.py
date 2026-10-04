@@ -85,6 +85,7 @@ class RuntimeDispatchAuthority:
         self.current_reader = current_reader
         self.allocation_head_reader = allocation_head_reader
         self.native_deadline_gate = native_deadline_gate
+        self.device_gate = None
         self.journal = SignedDispatchJournal(
             directory,
             binding(target, custody_sha256),
@@ -144,6 +145,12 @@ class _Lease:
         deadline = self.authority.native_deadline_gate
         if deadline is not None:
             deadline.inspect(self.target)
+        if self.authority.journal.state()["operations"].keys() & contract.DEVICE_OPERATIONS:
+            from gpu_platform_agent.runtime_device_install import RuntimeDeviceInstaller
+
+            gate = self.authority.device_gate
+            check(type(gate) is RuntimeDeviceInstaller and gate.authority is self.authority)
+            gate.inspect(self.target)
         # Source age is evaluated AFTER native I/O as well, so its result is
         # not carried stale across a slow OS readback.
         reader = self.authority.allocation_head_reader

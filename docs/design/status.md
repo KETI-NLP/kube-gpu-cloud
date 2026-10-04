@@ -1,4 +1,31 @@
-# v0.290 현재 상태 — 노드 custody 복원과 offline 검사 CLI
+# v0.291 현재 상태 — 원래 device 정책과 실행 현재성
+
+2026-10-05 KST, 기준 `33b728f`. [device 정책과 실행 현재성](runtime-device-policy-v0291.md) 및
+[검증 기록](../evidence/runtime-device-policy-v0291-2026-10-05.json)을 우선한다. exact character major/minor r/w와
+고정 BPF를 같은 runtime signed journal의 Dispatch→원래 DeviceProgram→Receipt에 연결했다. 신규 launch 네 단계는
+OS→device→source→provider→clock을 검사하며 deny intent·원래 program/cgroup 손실은 차단한다. Known/Unresolved·
+owned 복구는 launch gate 단절로 막지 않는다. 같은 journal/key/schema/domain·중앙 usage/release·원장·Credit을 재사용한다.
+
+실제 workstation1 x86_64와 spark-6bd6 aarch64에서 미부착 정책4종씩 LOAD/info·원래8개 ID의 FD 종료 후 ENOENT를
+확인했다. root query 전후는 빈 목록이고 attach/task 이동/GPU/host file·global config/helper 변경/Secret/DB/회계 변경0이다.
+일시 kernel program 생성은 있었다. 앞선 `-c` 4시도는 terminal 실패·native 실행/load 미수용이며 stdin 뒤 성공2exec와
+구분한다. 특정 과거 HTTP 오류 원인은 증명하지 않는다. deny는 기존 FD/context/DMA 회수나 독립 fence/물리 반환 증거가 아니다.
+
+신규 kernel225·installer40·최종 관련31파일 수집/실행/통과1,476/1,476/1,476·345.73초·실패/오류/건너뜀0·경고2다.
+전체7,199는1.71초 수집만이고 중간/중단/focused 결과를 최종에 합산하지 않는다. Ruff/format6·mypy4·SQL/lock63·원본11·
+동결45·원래 capture/raw·기존 runtime12모듈을 대조했다. 잔여 시험/새 /tmp PG/native process0이다. fresh 완전 offline 설치의
+dependency31/product7/module7/console26·source/wheel payload526과 별도 fresh wheel-only 환경의 신규2모듈 import를 확인했다.
+실제 product image v0.259/schema062는
+그대로이고 새 wheel은 미배포다. device gate의 재시작 자동 생성/positive provider는 없고 구형 reader의 새 event 전방 호환을
+주장하지 않는다. 같은 원래 policy/plan을 trusted provisioner가 다시 조립해야 새 launch가 가능하다.
+
+다음 P1-O3는 exact GPU device mapping·privilege/spec 제한·exclusive allocation/current provider를 같은 custody에 연결한
+API/worker/CRI scoped node handler 배포다. 실제 attach·GPU 허용/우회·기한·manager/handler 재시작·단절/clock·전체
+generation/thread/context 반환·같은 LWS 기존 중앙 비영 정산을 검증한다. host child/key/journal·artifact·mount/주체·영향/
+rollback을 기존 승인과 대조하고 같은 metadata/승인 질문을 반복하지 않는다. 이어 지원 GPU 다중 노드·동일 offline 설치
+P2/P3·고정 전체 RC다. 첫 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.290 노드 custody 복원과 offline 검사 CLI
 
 2026-10-05 KST, 기준 `5d48f79`. [custody 복원과 설치 검사](runtime-bootstrap-v0290.md) 및
 [검증 기록](../evidence/runtime-bootstrap-v0290-2026-10-05.json)을 우선한다. 원래 key·target·journal/root/bundle pin·

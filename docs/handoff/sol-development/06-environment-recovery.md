@@ -1,5 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.291 [원래 device 정책](../../design/runtime-device-policy-v0291.md)의 private proof/wheel7은 /tmp/gp291.XFPxEw다.
+원래 journal/boot/plan/cgroup/program ID/tag/load_time을 재개하며 Unresolved를 재부착하거나 이름으로 adopt하지 않는다.
+Known 반환은 새 kernel 효과가 아니고, bootstrap 재개 뒤 device gate가 없으면 새 launch를 거절한다. trusted provisioner가
+같은 원래 policy/plan을 다시 조립해야 한다. owned deny는 원래 cgroup/현재 권한을 요구하며 source/기한 단절과 분리한다.
+deny로 이미 열린 FD/context/DMA나 Unknown/Credit/slot을 해제하지 않는다. 저장 schema 보존을 구형 reader rollback 허가로
+해석하지 않는다. actual x86 결과는 원래 terminal projection·raw 파일 없음, arm 결과는 생성된 receipt로 구분해 보존한다.
+성공한 미부착8개 ID는 FD 종료 후 ENOENT이며 실제 attach/task/GPU/host file/global config/helper/Secret/DB/회계 변경0이다.
+35DB 기동/migrate0·로컬 DB는 새 /tmp만 사용한다. 다음 actual mapping/spec/producer/CRI/scoped 배포·GPU/LWS·P2/P3·RC다.
+
 v0.290 [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md)의 private proof와 wheel7은 /tmp/gp290.BhHxhz다.
 원래 raw32 key는 출력/커밋하지 않고 original key/public key·expected bootstrap SHA·directory pin을 검증한다. 복원은 기존
 journal create=False이고 누락/교체 때 key/descriptor/DB를 재생성하지 않는다. source 단절은 recovery-only로 명시하되 새

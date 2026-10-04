@@ -1,5 +1,12 @@
 # 할당 source 설치·운영 영향 검토 — v0.47
 
+v0.291은 [원래 device 정책](runtime-device-policy-v0291.md)을 우선한다. 같은 signed journal/lease의 원래 cgroup/program pin과
+새 launch 검사만 추가했다. actual pilot 두 node의 미부착 LOAD/info·FD 회수8개는 verifier 증거이며 attach/task/GPU/host file/
+global config/helper spec·privilege·readOnly mount/Secret/DB/회계 변경은0이다. root cgroup에 정책을 부착하지 않았다.
+다음은 exact GPU mapping·privilege/spec 제한·exclusive producer/current provider와 API/worker/CRI의 scoped handler다.
+원래 child/key/artifact/journal·system-manager/native mount·주체/타 workload 영향/rollback을 기존 승인에 대조하며 같은
+읽기/승인 질문은 반복하지 않는다. 기존 GPU FD/context/DMA 회수·물리 반환·비영 중앙 정산은 별도 actual 증거를 요구한다.
+
 v0.290은 [custody 복원과 설치 검사](runtime-bootstrap-v0290.md)를 우선한다. 원래 key/journal·target/native pin·source 정책을
 재시작에 보존하고 검사 CLI를 offline 설치했지만 actual provider/CRI/host 실행기를 설치하지 않았다. 검사/서명은 GPU 권한이
 아니다. 다음은 실제 device custody와 API/worker/CRI에 이 bootstrap을 연결한 scoped 배포·GPU/LWS·P2/P3·RC다. host path/mount/

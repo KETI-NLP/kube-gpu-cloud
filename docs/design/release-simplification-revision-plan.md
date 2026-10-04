@@ -1,5 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.291 [원래 device 정책](runtime-device-policy-v0291.md)은 privileged bpftool/별도 daemon·store 대신 고정 UAPI와
+기존 journal/lease를 재사용한다. caller bytecode·wildcard·override/재시도는 받지 않고 원래 program을 fresh 검사한다.
+device deny와 Known/owned 복구는 source/만료로 불필요하게 막지 않으며 현재 권한과 원래 pin은 유지한다. 실제 두 node의
+미부착 verifier8개를 실제 device 집행/allocation/GPU 반환/정산으로 승격하지 않는다. 다음은 exact GPU mapping·privilege/
+spec 제한·exclusive producer/provider·API/worker/CRI 연결과 scoped actual 배포·GPU/LWS·동일 설치 P2/P3·RC다.
+같은 metadata/승인 질문이나 선택 기능으로 첫 배포판의 필수 종료 조건을 바꾸지 않는다.
+
 2026-10-05 v0.290 [custody 복원과 설치 검사](runtime-bootstrap-v0290.md)는 기존 journal/handler를 그대로 재사용한다.
 key/store/회계기를 새로 만들지 않고 원래 pin과 source 정책을 보존했다. CLI 검사·offline 설치를 실제 allocation/GPU 권한으로
 승격하지 않는다. 다음은 실제 device custody/provider·API/worker/CRI 연결과 scoped node handler 배포·GPU/LWS·동일 설치

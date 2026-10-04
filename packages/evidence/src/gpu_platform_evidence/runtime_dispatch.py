@@ -15,7 +15,25 @@ UNIT_ROLES = frozenset({"anchor", "timer", "helper"})
 UNIT_CREATES = frozenset({"deadline-anchor", "deadline-timer"})
 UNIT_STOPS = frozenset("deadline-stop-" + role for role in UNIT_ROLES)
 UNIT_OPERATIONS = UNIT_CREATES | UNIT_STOPS | {"deadline-helper"}
-OPERATIONS = NATIVE_OPERATIONS | UNIT_OPERATIONS
+DEVICE_OPERATIONS = frozenset({"device-allow", "device-deny"})
+OPERATIONS = NATIVE_OPERATIONS | UNIT_OPERATIONS | DEVICE_OPERATIONS
+
+
+def device_group(value):
+    shape(value, "device inode owner mode")
+    require(all(type(v) is int and v >= 0 for v in value.values()))
+    require(value["inode"] > 0 and value["mode"] & 0o170000 == 0o040000)
+    require(not value["mode"] & 0o022)
+
+
+def device_program(value):
+    shape(value, "program_id tag load_time_ns owner translated_bytes")
+    require(type(value["program_id"]) is int and 0 < value["program_id"] < 2**32)
+    require(type(value["tag"]) is str and len(value["tag"]) == 16)
+    require(all(c in "0123456789abcdef" for c in value["tag"]))
+    require(type(value["load_time_ns"]) is int and 0 < value["load_time_ns"] < 2**64)
+    require(type(value["owner"]) is int and 0 <= value["owner"] < 2**32)
+    require(type(value["translated_bytes"]) is int and 0 < value["translated_bytes"] <= 65536)
 
 
 def invocations(value):
@@ -84,7 +102,28 @@ def replay(bundle, binding, journal_key, expected_head=None):
         if body["kind"] == "Dispatch":
             require(type(payload) is dict and type(payload.get("operation")) is str)
             operation = payload["operation"]
-            if operation in UNIT_OPERATIONS:
+            if operation in DEVICE_OPERATIONS:
+                shape(payload, "operation target_sha256 plan_sha256 policy_sha256 cgroup")
+                sha(payload["plan_sha256"])
+                sha(payload["policy_sha256"])
+                device_group(payload["cgroup"])
+                owner = operations.get("deadline-anchor", {})
+                require(
+                    owner.get("exit_code") == 0 and owner["plan_sha256"] == payload["plan_sha256"]
+                )
+                if operation == "device-allow":
+                    require(
+                        not operations.keys() & (NATIVE_OPERATIONS | UNIT_STOPS | {"device-deny"})
+                    )
+                else:
+                    require(
+                        payload["policy_sha256"]
+                        == digest({"profile": "cgroup-character-device-policy/v1", "rules": []})
+                    )
+                    previous = operations.get("device-allow", {})
+                    require(previous.get("cgroup") == payload["cgroup"])
+                    require(previous.get("plan_sha256") == payload["plan_sha256"])
+            elif operation in UNIT_OPERATIONS:
                 require(operation != "deadline-helper")
                 shape(payload, "operation target_sha256 plan_sha256 command_sha256")
                 sha(payload["plan_sha256"])
@@ -112,7 +151,9 @@ def replay(bundle, binding, journal_key, expected_head=None):
             )
             require(operation not in operations)
             if operation in {"create", "start"}:
-                require(not (operations.keys() & ({"kill", "delete"} | UNIT_STOPS)))
+                require(not (operations.keys() & ({"kill", "delete", "device-deny"} | UNIT_STOPS)))
+                if operations.keys() & DEVICE_OPERATIONS:
+                    require(operations.get("device-allow", {}).get("exit_code") == 0)
                 if operations.keys() & UNIT_OPERATIONS:
                     require(
                         all(
@@ -123,6 +164,13 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 if operation == "start":
                     require(operations.get("create", {}).get("exit_code") == 0)
             operations[operation] = {"operation_id": op, "exit_code": None}
+            if operation in DEVICE_OPERATIONS:
+                operations[operation].update(
+                    plan_sha256=payload["plan_sha256"],
+                    policy_sha256=payload["policy_sha256"],
+                    cgroup=payload["cgroup"],
+                    program=None,
+                )
             if operation in UNIT_OPERATIONS:
                 operations[operation].update(
                     plan_sha256=payload["plan_sha256"],
@@ -150,6 +198,26 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 "plan_sha256": payload["plan_sha256"],
                 "invocations": payload["invocations"],
             }
+        elif body["kind"] == "DeviceProgram":
+            shape(payload, "operation program")
+            operation = payload["operation"]
+            require(operation in DEVICE_OPERATIONS and operation in operations)
+            entry = operations[operation]
+            require(
+                entry["operation_id"] == op
+                and entry["exit_code"] is None
+                and entry["program"] is None
+            )
+            device_program(payload["program"])
+            require(payload["program"]["owner"] == entry["cgroup"]["owner"])
+            require(
+                all(
+                    e.get("program", {}).get("program_id") != payload["program"]["program_id"]
+                    for e in operations.values()
+                    if e.get("program") is not None
+                )
+            )
+            entry["program"] = payload["program"]
         elif body["kind"] == "Observation":
             shape(payload, "operation invocations")
             operation = payload["operation"]
@@ -170,7 +238,9 @@ def replay(bundle, binding, journal_key, expected_head=None):
             operation = payload["operation"]
             shape(
                 payload,
-                "operation exit_code invocations"
+                "operation exit_code program"
+                if operation in DEVICE_OPERATIONS
+                else "operation exit_code invocations"
                 if operation in UNIT_OPERATIONS
                 else "operation exit_code",
             )
@@ -179,7 +249,13 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(entry["operation_id"] == op and entry["exit_code"] is None)
             code = payload["exit_code"]
             require(type(code) is int and 0 <= code <= 255)
-            if operation in UNIT_OPERATIONS:
+            if operation in DEVICE_OPERATIONS:
+                require(
+                    code == 0
+                    and entry["program"] is not None
+                    and payload["program"] == entry["program"]
+                )
+            elif operation in UNIT_OPERATIONS:
                 require(code == 0)
                 invocations(payload["invocations"])
                 if operation in UNIT_CREATES:

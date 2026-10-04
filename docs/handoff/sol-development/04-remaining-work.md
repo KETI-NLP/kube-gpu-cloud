@@ -1,5 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.291 [원래 device 정책](../../design/runtime-device-policy-v0291.md): 같은 journal/lease의 intent·원래 cgroup/program
+관측·Receipt와 신규 launch 현재성을 구현했다. 실제 x86_64/aarch64 미부착 verifier8개는 actual 집행/GPU 수용이 아니다.
+**다음 P1-O3는 exact GPU device mapping·privilege/spec 제한·exclusive allocation/current provider를 같은 custody에 연결한
+API/worker/CRI scoped node handler 배포와 실제 attach/우회/기한/재시작/단절/clock/전체 generation·thread·context 반환**이다.
+같은 metadata/승인 질문은 반복하지 않는다. 이어 같은 LWS 기존 비영 정산·지원 GPU 다중 노드·동일 설치 P2/P3·RC다.
+기존 FD/context/DMA는 deny만으로 회수됐다고 추정하지 않으며 첫 배포판은 미완료다.
+
 2026-10-05 v0.290 [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md): 원래 key/target/pin/plan/source
 정책을 같은 journal에서 보존·복원하고 검사 CLI를 offline 설치했다. 검사 성공은 allocation/GPU 실행 승인이 아니다.
 **다음 P1-O3는 실제 device custody/current provider·API/worker/CRI 연결과 scoped node handler 배포/장애/GPU 수용**이다.

@@ -4,7 +4,14 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.290:** [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md)와
+**최신 v0.291:** [원래 device 정책](../../design/runtime-device-policy-v0291.md)와
+[검증 기록](../../evidence/runtime-device-policy-v0291-2026-10-05.json)을 우선한다. 같은 journal의 intent/원래 program/Receipt와
+새 launch의 device 현재성을 연결했다. 실제 두 node의 미부착 verifier8개·FD 회수는 attach/GPU/allocation/물리 반환/중앙 정산
+수용이 아니다. 새 key/store/회계기는 없고 구형 event reader 전방 호환을 주장하지 않는다. 다음 P1-O3는 exact GPU mapping·
+privilege/spec 제한·exclusive producer/provider와 API/worker/CRI scoped handler 배포·장애/GPU·같은 LWS 비영 정산이다.
+같은 metadata/승인은 반복하지 않고 다중 노드·동일 설치 P2/P3·고정 RC의 첫 배포판 종료 조건을 유지한다.
+
+**v0.290 이력:** [custody 복원과 설치 검사](../../design/runtime-bootstrap-v0290.md)와
 [검증 기록](../../evidence/runtime-bootstrap-v0290-2026-10-05.json)을 우선한다. 원래 key/target/native pin·plan·source 정책을
 같은 journal에 보존/복원한다. 새 authority/store/회계기는 없다. 검사 CLI의 offline 설치26진입점은 actual node 실행/GPU
 수용이 아니다. 다음 P1-O3는 실제 device custody/provider·API/worker/CRI 연결과 scoped handler 배포/장애/GPU·LWS 정산이다.
