@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.343 원래 PID1 동일 연결 deadline 판독
+
+[설계](../../design/systemd-private-manager-v0343.md)/[검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json).
+`agent/systemd_private_manager.py`의 `PrivateManagerPolicy`는 독립 승인한 원래 PID1/kernel 신원과
+OS library pin을 모두 요구한다. `PrivateSystemdManager`는 고정 private stream의 peer-pidfd를 보유하고
+같은 stream duplicate를 OS sd-bus에 넘긴다. `reader()`는 기존 exact `SystemdDeadlineReader`를 반환한다.
+기존 `systemd_deadline_install`의 helper 읽기/NoSuchUnit·다른 Owned 읽기와 원래 pin을 유지하며
+새 unit 변경/회계/key/원장·positive native current를 만들지 않는다. 실제 OS codec/FD와 TEST root/PID1/
+unit 양성은 `test_systemd_private_manager.py`에서 분리한다. first/restore는 아직 자동 private producer가
+아니며 다음 수정 위치는 기존 signed bootstrap/CPU first factory의 설치 descriptor 및 concrete native
+permission/ownership/source reader·원래 State/kernel/OS 독립 집행 연결이다. fixture로 이를 대신하지 않는다.
+
 ## v0.330 원래 pause producer/source
 
 [설계](../../design/runtime-pause-source-v0330.md)/[검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json).

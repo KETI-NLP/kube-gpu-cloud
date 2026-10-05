@@ -1,4 +1,35 @@
-# v0.342 현재 상태 — CPU native State·원래 process·현재 권한
+# v0.343 현재 상태 — 원래 PID1의 동일 연결 deadline 판독
+
+2026-10-06 KST, 기준 `b65d0a4`, DB schema062. [설계](systemd-private-manager-v0343.md)/
+[검증](../evidence/systemd-private-manager-v0343-2026-10-06.json)을 우선한다.
+명시적으로 승인한 원래 PID1·OS library와 고정 private stream의 peer credential/pidfd를 대조하고,
+검증한 연결의 duplicate FD를 기존 OS sd-bus에 넘겨 기존 exact deadline reader를 재사용한다.
+원래 plan 세 unit/고정 property만 읽으며 source callback·별도 busctl 실행/주소 재접속·변경 method는 없다.
+stop helper의 기존 읽기와 NoSuchUnit/연결 유실을 구분하고, absence 뒤에도 peer를 재검사한다.
+다른 Owned 읽기는 보존하되 pin 교체/자동 복구/새 원장·key·회계·권한 mint·Unknown 해제는 없다.
+
+고정 source2·관련18파일/6개 비중복 shard·전체371파일 **9,136 수집만**을 구분한다. 실제 최종 실행/
+통과·static/fresh offline/보호/종료는 검증을 따른다. 최초 고정본748통과와 초기 TEST bus/loader 환경
+오류 및 보완 전용 시험은 보존·최종 합계 제외다. 실제 local OS codec/stream/FD/kernel/새 /tmp PG와
+TEST PID1/root/unit/native rights/Pod/TLS 양성을 구분한다. 실제 PID1 양성 query·독립 OS 집행/pause/
+runc/GPU/pilot/RC 수용이 아니다. 개발 fixture 호스트 UID1000/private socket0700/sudo 불가를 클러스터
+권한·노드 중단으로 해석하지 않는다. actual host unit/cgroup/권한/node/GPU/Secret/managed DB·보존35DB
+변경0다. 기존 mandatory current callback 의존성은 남아 있으며 첫 팀 배포판은 미완료다.
+
+최종 관련 수집/실행/통과는 **753/753/753**, 실패/오류/건너뜀0·71/332/64/46/140/100 모두 terminal
+exit0다. 새71은 포함한다. Ruff/format2/mypy1·fresh offline wheel7/dependency31/console27·wheel-only
+10module/575payload와 private contract4module·보호를 확인했다. 같은 actual fixture host의 이번 pytest/
+새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0다. 전체9,136은 수집만이며 전체 RC 실행은 아니다.
+
+**다음 P1-O3:** same first/restore의 credential-free signed 설치 descriptor와 concrete native permission/
+ownership/source producer를 이번 원래 manager transport·State/process/kernel custody와 결합한다.
+현재 중앙 AND·Known/Owned·원래 Unresolved를 유지하며 실제 독립 OS 집행·client lifetime/manager 복구·
+철회/경쟁/부하·자연 Begin/Finish를 검증한다. actual GPU allocation/fence/Open·사용자 LWS 비영 정산·
+다중 노드 학습/추론/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker → P3 실제 장애/upgrade/
+backup/restore/RPO/RTO·고정 전체 RC가 필수다. 이 의존성을 전체 provider/첫 배포판 완료로 바꾸지 않는다.
+이미 승인된 동일 범위는 재질문 없이 진행하고 다른 host-level 영향은 현재 대상/승인 범위와 대조한다.
+
+## v0.342 이력 — CPU native State·원래 process·현재 권한
 
 2026-10-06 KST, 기준 `45570b5`, DB schema062. [설계](runtime-sandbox-process-v0342.md)/
 [검증](../evidence/runtime-sandbox-process-v0342-2026-10-06.json)을 우선한다.

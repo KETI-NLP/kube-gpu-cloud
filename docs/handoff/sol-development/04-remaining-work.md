@@ -1,5 +1,30 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.343 [원래 PID1 동일 연결 판독](../../design/systemd-private-manager-v0343.md)/
+[검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json)을 우선한다. 명시 승인한 원래 manager/
+library, 고정 private stream의 kernel peer/pidfd와 같은 duplicate FD의 실제 sd-bus를 기존 exact reader에
+연결한다. unit/property 표면과 helper 읽기·NoSuchUnit/철회를 닫는다. Known/Owned 다른 읽기와 원래 pin을
+보존하되 absence는 반환/fence/권한/Unknown 해제가 아니다. 새 회계·journal·key·positive callback은 없다.
+source2·관련18파일/6shard·전체9,136 수집만·최종 실제 실행/static/offline/보호/종료는 검증을 따른다.
+초기 TEST 오류/보완·최초 고정748통과는 보존·최종 합계 제외다. actual local codec/stream/FD/kernel과
+fixture PID1/root/unit/native rights를 구분하며 실제 독립 OS 집행/pause/GPU/pilot 수용은 아니다.
+개발 fixture 호스트의 private socket 접근 제한은 클러스터 노드 중단/권한 판정이 아니다.
+actual host unit/cgroup/권한/node/GPU/Secret/managed DB·보존35DB 변경0·첫 팀 배포판 미완료다.
+
+최종 관련 수집/실행/통과753/753/753·실패/오류/건너뜀0·6shard terminal exit0며 새71은 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,136은 수집만이다.
+
+**다음 P1-O3:** same first/restore의 credential-free signed 설치 descriptor와 concrete native permission/
+ownership/source producer를 원래 manager transport·State/process/kernel custody에 연결한다. mandatory
+외부 callback을 구체적 출처로 대체하고 실제 독립 OS 집행·client lifetime/manager 복구·철회/경쟁/부하/
+자연 Begin/Finish를 수용한다. 현재 중앙 AND/Known/Owned/Unresolved·회계/Credit 경계를 유지한다.
+actual GPU allocation/fence/Open·사용자 LWS 비영 정산·다중 노드 학습/추론/진척·ETA/중지/drain → 같은
+offline P2 공식 API/CLI/worker → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC가 필수다.
+전송 의존성을 전체 provider/목표 완료로 바꾸지 않으며 완료한 조립/동일 승인은 반복하지 않는다.
+
+## v0.342 이력
+
 2026-10-06 v0.342 [CPU native State·원래 process 연결](../../design/runtime-sandbox-process-v0342.md)/
 [검증](../../evidence/runtime-sandbox-process-v0342-2026-10-06.json)을 우선한다. OS plan이 있는 same first/
 restore의 reader·기존 중앙 AND wrapper와 원래 code-zero Create의 process marker/원문/receipt 순서를

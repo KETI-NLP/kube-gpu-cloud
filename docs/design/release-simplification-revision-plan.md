@@ -1,5 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.343 [원래 PID1 동일 연결 판독](systemd-private-manager-v0343.md)/
+[검증](../evidence/systemd-private-manager-v0343-2026-10-06.json): 별도 소켓 검증+다른 busctl 연결이 아니라
+원래 검증한 stream/peer-pidfd와 동일 FD의 OS sd-bus를 기존 deadline reader에 연결한다. 새 D-Bus stack/
+unit 변경 API/권한 mint/회계·journal·key를 만들지 않는다. 기존 helper 읽기와 정확한 NoSuchUnit를
+transport failure와 분리해 다른 Known/Owned 읽기를 막지 않되 원래 pin·현재 peer·반환/fence 경계는 유지한다.
+source2·관련18파일/6shard·전체9,136 수집만·최종 실제 결과는 검증을 따른다. 최초748통과·초기 TEST
+오류/보완은 보존·최종 합계 제외다. actual local codec/stream/FD와 fixture root/PID1/unit/native 양성을
+분리한다. 첫 팀 배포판 미완료이며 전송 의존성을 전체 provider로 바꾸지 않는다. 다음 signed same-first/
+restore 설치 descriptor·concrete native permission/ownership/source·실제 독립 OS/client/manager/철회/
+부하/자연 Begin·Finish → actual GPU/LWS·같은 offline P2/P3·전체 RC다. 동일 승인/완료한 조립은 반복하지 않는다.
+
+최종 관련 수집/실행/통과753/753/753·실패/오류/건너뜀0·6shard exit0며 새71은 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,136 수집만을 전체 RC나 실제 독립 OS 집행 수용으로 올리지 않는다.
+
+## v0.342 이력
+
 2026-10-06 v0.342 [CPU native State·원래 process](runtime-sandbox-process-v0342.md)/
 [검증](../evidence/runtime-sandbox-process-v0342-2026-10-06.json): same first/restore와 기존 중앙 AND/
 signed journal에 필수 native State 연결을 조립했다. 최초 code-zero Create에서만 original process

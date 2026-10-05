@@ -1,0 +1,502 @@
+"""Read-only deadline queries on the SAME authenticated original PID1 stream.
+
+No command execution, unit installation, positive current callback, journal,
+native permission, independent deadline grant, allocation or release. The
+installer must independently approve the manager and OS library; UID0 alone is
+not authority. Unsupported kernel peer-pidfds fail closed, without bus fallback.
+"""
+
+import ctypes as c
+import hashlib
+import os
+import re
+import socket
+import stat
+import struct
+from dataclasses import dataclass
+from threading import RLock
+from typing import Any
+
+from gpu_platform_evidence import canonical
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.scoped_runc import file_identity, opened, path_parts
+from gpu_platform_agent.systemd_deadline import (
+    BASE,
+    DEST,
+    IFACE,
+    DeadlinePlan,
+    SystemdDeadlineReader,
+    typed,
+)
+
+
+class PrivateManagerError(ValueError):
+    def __init__(self):
+        super().__init__("SystemdPrivateManagerRejected")
+
+
+class _MissingUnit(PrivateManagerError):
+    """Authenticated GetUnit absence ONLY; never ownership/release evidence."""
+
+
+class _BusError(c.Structure):
+    _fields_ = [("name", c.c_char_p), ("message", c.c_char_p), ("need_free", c.c_int)]
+
+
+def check(value):
+    if not value:
+        raise PrivateManagerError()
+
+
+@dataclass(frozen=True, repr=False)
+class PrivateManagerPolicy:
+    """Explicit installation input, not discovery or an execution credential."""
+
+    original: ShimIdentity
+    manager_sha256: str
+    library: str
+    library_sha256: str
+
+    def __post_init__(self):
+        check(type(self.original) is ShimIdentity)
+        check(self.original.pid == 1 and self.original.parent_pid == 0)
+        check(self.original.uid == self.original.gid == 0)
+        sha(self.manager_sha256)
+        sha(self.library_sha256)
+        check(self.original.executable_sha256 == self.manager_sha256)
+        path_parts(self.library)
+
+
+# Exact properties already consumed by SystemdDeadlineReader. No generic D-Bus
+# API, arbitrary destination, unit discovery, method, signal or caller path.
+UNIT = {"Id": "s", "InvocationID": "ay", "ActiveState": "s", "SubState": "s"}
+ANCHOR = {
+    "KillMode": "s",
+    "KillSignal": "i",
+    "SendSIGKILL": "b",
+    "Restart": "s",
+    "Type": "s",
+    "Delegate": "b",
+    "TimeoutStopUSec": "t",
+    "RuntimeMaxUSec": "t",
+    "ControlGroup": "s",
+    "MainPID": "u",
+    "ExecStart": "a(sasbttttuii)",
+}
+STOP = {
+    "Type": "s",
+    "Restart": "s",
+    "RemainAfterExit": "b",
+    "TimeoutStartUSec": "t",
+    "ExecStart": "a(sasbttttuii)",
+    "Result": "s",
+    "ExecMainStatus": "i",
+    "ExecMainExitTimestamp": "t",
+}
+TIMER = {
+    "Unit": "s",
+    "AccuracyUSec": "t",
+    "RandomizedDelayUSec": "t",
+    "Persistent": "b",
+    "WakeSystem": "b",
+    "NextElapseUSecRealtime": "t",
+    "TimersCalendar": "a(sst)",
+}
+
+_LIBRARY_LOCK = RLock()
+_LIBRARY = None  # One approved OS ELF per process; held FD lives with loaded code.
+
+
+def _library(policy):
+    with _LIBRARY_LOCK:
+        return _load_library(policy)
+
+
+def _load_library(policy):
+    # Loading an already-approved OS ELF is not tenant Python/argv provenance.
+    check(not any(os.environ.get(n) for n in ("LD_PRELOAD", "LD_LIBRARY_PATH", "LD_AUDIT")))
+    global _LIBRARY
+    with _LIBRARY_LOCK, opened(policy.library, directory=False) as fd:
+        before = os.fstat(fd)
+        check(stat.S_ISREG(before.st_mode) and before.st_uid == before.st_gid == 0)
+        check(not before.st_mode & 0o022 and before.st_nlink == 1)
+        check(0 < before.st_size <= 64 * 1024 * 1024)
+        raw = bytearray()
+        while len(raw) <= 64 * 1024 * 1024:
+            part = os.read(fd, min(65536, 64 * 1024 * 1024 + 1 - len(raw)))
+            if not part:
+                break
+            raw.extend(part)
+        check(len(raw) == before.st_size and file_identity(os.fstat(fd)) == file_identity(before))
+        check(
+            raw.startswith(b"\x7fELF") and hashlib.sha256(raw).hexdigest() == policy.library_sha256
+        )
+        if _LIBRARY is not None:
+            check(_LIBRARY[0] == policy.library_sha256)
+            return _LIBRARY[1]
+        held = os.dup(fd)
+        os.set_inheritable(held, False)
+        try:
+            lib = c.CDLL(f"/proc/self/fd/{held}")
+            _configure_library(lib)
+            check(file_identity(os.fstat(fd)) == file_identity(before))
+        except Exception:
+            os.close(held)
+            raise PrivateManagerError() from None
+        # Retain the loader pathname FD for the lifetime of the loaded OS code.
+        # Otherwise ctypes/dlopen could reuse a /proc/self/fd/N cache entry for
+        # an entirely different subsequently approved inode.
+        _LIBRARY = policy.library_sha256, lib, held
+        return lib
+
+
+def _configure_library(lib):
+    pointer = c.c_void_p
+    signatures = {
+        "sd_bus_new": ([c.POINTER(pointer)], c.c_int),
+        "sd_bus_set_fd": ([pointer, c.c_int, c.c_int], c.c_int),
+        "sd_bus_set_bus_client": ([pointer, c.c_int], c.c_int),
+        "sd_bus_set_method_call_timeout": ([pointer, c.c_uint64], c.c_int),
+        "sd_bus_start": ([pointer], c.c_int),
+        "sd_bus_close_unref": ([pointer], pointer),
+        "sd_bus_message_new_method_call": (
+            [pointer, c.POINTER(pointer), c.c_char_p, c.c_char_p, c.c_char_p, c.c_char_p],
+            c.c_int,
+        ),
+        "sd_bus_message_append_basic": ([pointer, c.c_char, pointer], c.c_int),
+        "sd_bus_call": ([pointer, pointer, c.c_uint64, pointer, c.POINTER(pointer)], c.c_int),
+        "sd_bus_message_get_signature": ([pointer, c.c_int], c.c_char_p),
+        "sd_bus_message_read_basic": ([pointer, c.c_char, pointer], c.c_int),
+        "sd_bus_message_enter_container": ([pointer, c.c_char, c.c_char_p], c.c_int),
+        "sd_bus_message_exit_container": ([pointer], c.c_int),
+        "sd_bus_message_at_end": ([pointer, c.c_int], c.c_int),
+        "sd_bus_message_unref": ([pointer], pointer),
+        "sd_bus_error_free": ([c.POINTER(_BusError)], None),
+        "strnlen": ([pointer, c.c_size_t], c.c_size_t),
+    }
+    for name, (args, result) in signatures.items():
+        function = getattr(lib, name)
+        function.argtypes, function.restype = args, result
+
+
+class _Bus:
+    """Existing OS sd-bus codec, one duplicated already-authenticated stream.
+
+    sd_bus_set_fd owns its duplicate. The original socket remains held for
+    kernel peer checks; neither sd-bus nor busctl reconnects to a pathname.
+    """
+
+    def __init__(self, lib, channel):
+        self.lib, self.bus = lib, c.c_void_p()
+        duplicate = None
+        try:
+            check(lib.sd_bus_new(c.byref(self.bus)) >= 0 and self.bus.value is not None)
+            duplicate = os.dup(channel.fileno())
+            os.set_inheritable(duplicate, False)
+            check(lib.sd_bus_set_fd(self.bus, duplicate, duplicate) >= 0)
+            duplicate = None  # Sole ownership transferred to sd-bus.
+            check(lib.sd_bus_set_bus_client(self.bus, 0) >= 0)
+            check(lib.sd_bus_set_method_call_timeout(self.bus, 5_000_000) >= 0)
+            check(lib.sd_bus_start(self.bus) >= 0)
+        except Exception:
+            if duplicate is not None:
+                os.close(duplicate)
+            self.close()
+            raise PrivateManagerError() from None
+
+    def _basic(self, message, kind):
+        types = {
+            "s": c.c_void_p,
+            "o": c.c_void_p,
+            "y": c.c_uint8,
+            "b": c.c_int,
+            "i": c.c_int32,
+            "u": c.c_uint32,
+            "t": c.c_uint64,
+        }
+        check(kind in types)
+        value: Any = types[kind]()
+        check(self.lib.sd_bus_message_read_basic(message, kind.encode(), c.byref(value)) > 0)
+        if kind in {"s", "o"}:
+            check(value.value is not None)
+            size = self.lib.strnlen(value, 4097)
+            check(size <= 4096)
+            return c.string_at(value, size).decode("utf-8")  # Bounded copy before message unref.
+        if kind == "b":
+            check(value.value in {0, 1})
+            return bool(value.value)
+        return value.value
+
+    def _enter(self, message, kind, contents):
+        check(
+            self.lib.sd_bus_message_enter_container(message, kind.encode(), contents.encode()) > 0
+        )
+
+    def _exit(self, message):
+        check(self.lib.sd_bus_message_at_end(message, 0) > 0)
+        check(self.lib.sd_bus_message_exit_container(message) >= 0)
+
+    def _array(self, message, contents, limit, read):
+        self._enter(message, "a", contents)
+        values: list[Any] = []
+        while True:
+            end = self.lib.sd_bus_message_at_end(message, 0)
+            check(end >= 0)
+            if end > 0:
+                break
+            check(len(values) < limit)
+            values.append(read())
+        self._exit(message)
+        return values
+
+    def _value(self, message, signature):
+        if signature in {"s", "o", "b", "i", "u", "t"}:
+            value = self._basic(message, signature)
+            return [value] if signature == "o" else value
+        if signature == "ay":
+            return self._array(message, "y", 16, lambda: self._basic(message, "y"))
+        check(signature in {"a(sst)", "a(sasbttttuii)"})
+        contents = signature[2:-1]
+
+        def row():
+            self._enter(message, "r", contents)
+            first = self._basic(message, "s")
+            if signature == "a(sst)":
+                result = [first, self._basic(message, "s"), self._basic(message, "t")]
+            else:
+                argv = self._array(message, "s", 32, lambda: self._basic(message, "s"))
+                result = [first, argv, *[self._basic(message, k) for k in "bttttuii"]]
+            self._exit(message)
+            return result
+
+        return self._array(message, "(" + contents + ")", 4, row)
+
+    def call(self, path, interface, method, arguments, signature, *, variant):
+        request, reply = c.c_void_p(), c.c_void_p()
+        error = _BusError()
+        lib = self.lib
+        try:
+            check(self.bus.value is not None)
+            check(
+                lib.sd_bus_message_new_method_call(
+                    self.bus,
+                    c.byref(request),
+                    DEST.encode(),
+                    path.encode(),
+                    interface.encode(),
+                    method.encode(),
+                )
+                >= 0
+            )
+            for arg in arguments:
+                check(lib.sd_bus_message_append_basic(request, b"s", c.c_char_p(arg.encode())) >= 0)
+            result = lib.sd_bus_call(self.bus, request, 5_000_000, c.byref(error), c.byref(reply))
+            if result < 0 and error.name == b"org.freedesktop.systemd1.NoSuchUnit":
+                check(path == BASE and interface == IFACE + "Manager" and method == "GetUnit")
+                raise _MissingUnit()
+            check(result >= 0 and reply.value is not None)
+            check(
+                lib.sd_bus_message_get_signature(reply, 1)
+                == (b"v" if variant else signature.encode())
+            )
+            if variant:
+                self._enter(reply, "v", signature)
+            value = self._value(reply, signature)
+            if variant:
+                self._exit(reply)
+            check(lib.sd_bus_message_at_end(reply, 1) > 0)
+            raw = canonical({"type": signature, "data": value})
+            typed(raw, signature)  # Reuse the existing bounded closed consumer contract.
+            return raw
+        except _MissingUnit:
+            raise
+        except Exception:
+            raise PrivateManagerError() from None
+        finally:
+            if request.value is not None:
+                lib.sd_bus_message_unref(request)
+            if reply.value is not None:
+                lib.sd_bus_message_unref(reply)
+            lib.sd_bus_error_free(c.byref(error))
+
+    def close(self):
+        if self.bus.value is not None:
+            self.lib.sd_bus_close_unref(self.bus)
+            self.bus = c.c_void_p()
+
+
+class PrivateSystemdManager:
+    """Original approved PID1, held kernel socket/pidfd, fixed plan query surface.
+
+    Query success establishes authenticated readback ONLY. It cannot supply a
+    CurrentSandboxRuntime or turn the existing false authority ceilings true.
+    """
+
+    def __init__(self, plan, policy):
+        self.channel = self.peer = self.bus = None
+        self.owner_pid, self.lock = os.getpid(), RLock()
+        try:
+            check(type(plan) is DeadlinePlan and not plan.diagnostic)
+            check(type(policy) is PrivateManagerPolicy)
+            check(plan.target.scope.boot_id == policy.original.boot_id)
+            check(ShimIdentity.inspect_kernel(os.getpid()).namespaces == policy.original.namespaces)
+            self.plan, self.policy = plan, policy
+            self.pins = plan.sha256, policy, self.owner_pid
+            self.paths = {}
+            lib = _library(policy)
+            with opened("/run/systemd", directory=True) as parent:
+                info = os.fstat(parent)
+                check(info.st_uid == info.st_gid == 0 and not info.st_mode & 0o022)
+                before = os.stat("private", dir_fd=parent, follow_symlinks=False)
+                check(stat.S_ISSOCK(before.st_mode) and before.st_uid == before.st_gid == 0)
+                check(not before.st_mode & 0o022)
+                self.channel = socket.socket(
+                    socket.AF_UNIX, socket.SOCK_STREAM | socket.SOCK_CLOEXEC
+                )
+                self.channel.settimeout(5)
+                self.channel.connect(f"/proc/self/fd/{parent}/private")
+                check(
+                    file_identity(os.stat("private", dir_fd=parent, follow_symlinks=False))
+                    == file_identity(before)
+                )
+            check(self._credentials() == (1, 0, 0))
+            fd = self.channel.getsockopt(socket.SOL_SOCKET, 77)  # Exact stream's SO_PEERPIDFD.
+            try:
+                check(type(fd) is int and fd >= 0 and not os.get_inheritable(fd))
+                self.peer = KernelProcessHandle(policy.original, kernel_fd=fd)
+            finally:
+                if type(fd) is int and fd >= 0:
+                    os.close(fd)
+            self.original_channel, self.original_peer = self.channel, self.peer
+            self.original_bus = None
+            self._current()
+            self.bus = _Bus(lib, self.channel)
+            self.original_bus = self.bus
+            self._current()
+        except Exception:
+            self.close()
+            raise PrivateManagerError() from None
+
+    def _credentials(self):
+        check(self.channel is not None and self.channel.family == socket.AF_UNIX)
+        assert self.channel is not None
+        check(self.channel.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_STREAM)
+        return struct.unpack(
+            "3i", self.channel.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12)
+        )
+
+    def _current(self):
+        check((self.plan.sha256, self.policy, self.owner_pid) == self.pins)
+        check(self.owner_pid == os.getpid() and self.peer is not None)
+        check(self.channel is self.original_channel and self.peer is self.original_peer)
+        check(self.bus is self.original_bus)
+        check(self._credentials() == (1, 0, 0))
+        assert self.peer is not None
+        check(self.peer.inspect() == self.policy.original)
+
+    def _boot(self):
+        with self.lock:
+            self._current()
+            return self.policy.original.boot_id
+
+    def reader(self):
+        """Existing reader/installer/gate type with kernel-backed run and boot."""
+        with self.lock:
+            self._current()
+            return SystemdDeadlineReader(self.plan, run=self, boot=self._boot)
+
+    def __call__(self, argv):
+        with self.lock:
+            try:
+                self._current()
+                check(self.bus is not None)
+                assert self.bus is not None
+                check(type(argv) is list and all(type(a) is str for a in argv))
+                prefix = [
+                    "/usr/bin/busctl",
+                    "--address=" + self.plan.address,
+                    "--json=short",
+                    "--timeout=5s",
+                ]
+                check(argv[:4] == prefix)
+                rest = argv[4:]
+                names = {self.plan.service, self.plan.stop_service, self.plan.timer}
+                if len(rest) == 7 and rest[:6] == [
+                    "call",
+                    DEST,
+                    BASE,
+                    IFACE + "Manager",
+                    "GetUnit",
+                    "s",
+                ]:
+                    name = rest[6]
+                    check(name in names)
+                    raw = self.bus.call(
+                        BASE, IFACE + "Manager", "GetUnit", [name], "o", variant=False
+                    )
+                    path = typed(raw, "o")[0]
+                    check(re.fullmatch(r"/org/freedesktop/systemd1/unit/[a-zA-Z0-9_]+", path))
+                    check(name not in self.paths or self.paths[name] == path)
+                    check(all(n == name or p != path for n, p in self.paths.items()))
+                    self._current()
+                    self.paths[name] = path
+                else:
+                    check(len(rest) == 5 and rest[0:2] == ["get-property", DEST])
+                    path, interface, prop = rest[2:]
+                    matches = [n for n, p in self.paths.items() if p == path]
+                    check(len(matches) == 1)
+                    name = matches[0]
+                    if interface == IFACE + "Unit":
+                        properties = UNIT
+                    elif name == self.plan.timer and interface == IFACE + "Timer":
+                        properties = TIMER
+                    else:
+                        check(interface == IFACE + "Service" and name != self.plan.timer)
+                        properties = ANCHOR if name == self.plan.service else STOP
+                    check(prop in properties)
+                    raw = self.bus.call(
+                        path,
+                        "org.freedesktop.DBus.Properties",
+                        "Get",
+                        [interface, prop],
+                        properties[prop],
+                        variant=True,
+                    )
+                self._current()
+                return raw
+            except _MissingUnit:
+                try:
+                    self._current()  # The error itself is not a peer/currentness proof.
+                except Exception:
+                    self.close()
+                    raise PrivateManagerError() from None
+                # Expected semantic absence must not prevent inspecting OTHER
+                # known owned units. No unpin/reconnect/recreate/release follows.
+                raise
+            except Exception:
+                # No reconnect/discovery, even after an error or peer restart.
+                self.close()
+                raise PrivateManagerError() from None
+
+    def close(self):
+        with self.lock:
+            if self.bus is not None:
+                check(self.owner_pid == os.getpid())
+                self.bus.close()
+                self.bus = None
+            if self.peer is not None:
+                self.peer.close()
+                self.peer = None
+            if self.channel is not None:
+                self.channel.close()
+                self.channel = None
+
+    def __enter__(self):
+        with self.lock:
+            self._current()
+        return self
+
+    def __exit__(self, *_):
+        self.close()

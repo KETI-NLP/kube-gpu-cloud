@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.342:** [CPU native State·원래 process](../../design/runtime-sandbox-process-v0342.md)/
+**최신 v0.343:** [원래 PID1 동일 연결 판독](../../design/systemd-private-manager-v0343.md)/
+[검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json). explicit 원래 manager/library·고정 stream의
+kernel peer/pidfd와 실제 sd-bus duplicate FD를 기존 deadline reader에 연결한다. 닫힌 unit/property와
+stop helper 읽기·NoSuchUnit/연결 유실 구분·철회/경쟁을 검사한다. 새 native grant/원장/회계·Unknown
+해제는 없다. source2·관련18파일/6shard·전체9,136 수집만·최종 실제 결과/static/offline/보호/종료는
+검증을 따른다. 최초 고정748통과·초기 TEST 오류/보완은 보존·최종 합계 제외다. actual local codec/stream/
+FD와 fixture PID1/root/unit/native 양성을 구분하며 실제 독립 집행/GPU/pilot 수용은 아니다.
+첫 배포판 미완료·보존35DB 변경0다. 다음 same first/restore의 signed 설치 descriptor·concrete native
+permission/ownership/source·실제 독립 OS/client/manager 검증 → actual GPU/LWS·같은 offline P2/P3·전체 RC다.
+이미 승인된 같은 범위는 재질문하지 않는다.
+
+최종 관련 수집/실행/통과753/753/753·실패/오류/건너뜀0·6shard exit0며 새71은 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,136은 수집만이다.
+
+**v0.342 이력:** [CPU native State·원래 process](../../design/runtime-sandbox-process-v0342.md)/
 [검증](../../evidence/runtime-sandbox-process-v0342-2026-10-06.json). same first/restore·기존 중앙 AND/
 signed journal에 최초 Create의 process 원문·State/Start 대조를 연결했다. exec와 PID 재사용을 구분하고
 State 권한 재귀를 막는다. Known/Owned·원래 Unresolved·native/source/독립 deadline/fence·회계 경계를

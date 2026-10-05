@@ -1,5 +1,33 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.343 [설계](../../design/systemd-private-manager-v0343.md)/
+[검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json): 최종 `/tmp/gp343accept.MRcZRihK`0700의
+source2·관련18파일/6개 비중복 shard terminal/JUnit/log와 전체371파일9,136 **수집만**을 대조한다.
+초기 `/tmp/gp343dev.KFwc3GxG`의 TEST bus 오류14/loader 환경 오류1·보완 시험, 최초 고정본
+`/tmp/gp343final.7xNGk3Px`748통과를 보존하고 최종 합계에서 제외한다. 최초 고정본 모두 terminal 이후
+stop helper/NoSuchUnit를 보완했으며 최종 live 시험 중 source 편집/세션 재시작은 없다.
+actual local OS codec/stream/FD ownership/kernel/새 /tmp PG/API와 TEST PID1/root/OS/native rights를
+구분한다. host unit/cgroup/권한/node/GPU/Secret/managed DB·보존35DB 변경은 없다. 개발 호스트의
+private socket0700/UID1000/sudo 불가를 actual 클러스터 권한·노드 상태로 올리지 않는다.
+static/fresh offline/wheel-only/protected/문서와 같은 실제 fixture host의 종료를 대조한다.
+
+최종 관련 수집/실행/통과753/753/753·실패/오류/건너뜀0·71/332/64/46/140/100 terminal exit0며 새71은
+포함한다. Ruff/format2/mypy1·fresh offline wheel7/dependency31/console27·wheel-only10module/575payload+
+private contract4module·보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,136은 수집만이다.
+
+```bash
+/tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_systemd_private_manager.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+실제 PID1 양성 query·독립 OS 집행/pause/runc/GPU/pilot/RC 수용은 미완료다. 다음 same first/restore의
+signed 설치 descriptor·concrete native permission/ownership/source·실제 독립 OS/client/manager/철회/
+부하·자연 Begin/Finish → actual GPU/LWS·같은 offline P2/P3·전체 RC다. Root host/pilot 쓰기 전 현재
+대상/권한/영향을 기존 승인과 대조하며 같은 승인/완료한 전송 조립은 반복하지 않는다.
+
+## v0.342 이력
+
 v0.342 [설계](../../design/runtime-sandbox-process-v0342.md)/
 [검증](../../evidence/runtime-sandbox-process-v0342-2026-10-06.json): `/tmp/gp342final.QkvoRqsW`0700의
 고정 source10·관련17파일/5개 비중복 shard terminal/JUnit/log와 전체370파일9,065 **수집만**을 대조한다.
