@@ -1,5 +1,23 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.345 [실제 PID1·controller view·CPU 기한](systemd-manager-pilot-v0345.md)/
+[검증](../evidence/systemd-manager-pilot-v0345-2026-10-06.json): 안전 조건을 임의 삭제하지 않고 실제 두
+node에서 확인한 잘못된 동일 mount 요구와 ARM PID1 tick0 거절을 보정했다. 원래 signed controller view/
+Root/PID·user/boot/ELF·actual thread·same-stream pidfd·현재 중앙 AND/원래 source·회계/Unknown은 유지한다.
+inherited parent lock 대기는 owner PID precheck로 막는다. 실제 신원/loader/codec primitive와 원래 CPU
+disconnect/timeout/조건부 unit 정리를 확인했지만 source capsule을 full installed first/restore/native/
+absolute OS/agent crash·manager 복구/GPU 수용으로 바꾸지 않는다. source8·관련869 수집·전체9,204 수집만·
+최종 실제 결과는 검증을 따른다. 이전810 및 초기 TEST/actual 실패는 보존·제외다. 보존35DB 변경0다.
+다음 same source/control lifetime의 actual CPU first/restore/native/absolute OS/agent·manager 수용 →
+actual GPU/LWS·같은 offline P2/P3·고정 전체 RC다. 새 회계/상태 권위·선택 기능을 만들거나 같은 승인을
+반복하지 않는다. 첫 팀 배포판은 미완료다.
+
+v0.345 최종 관련 수집/실행/통과869/869/869·실패/오류/건너뜀0·8shard exit0다. static8/4·fresh offline/
+wheel-only·보호/문서·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/
+변경0을 확인했다. 전체9,204는 collection-only며 실제 GPU/같은 설치 P2/P3/전체 RC로 올리지 않는다.
+
+## v0.344 이력
+
 2026-10-06 v0.344 [설치된 CPU current producer·최초/서명 복구](runtime-sandbox-current-v0344.md)/
 [검증](../evidence/runtime-sandbox-current-v0344-2026-10-06.json): callback boolean을 실제 원래 설치
 controller/PID1·UID/GID/capability/native/root·source·인증 OS stream/원래 unit receipt/kernel 조건으로 대체한다.

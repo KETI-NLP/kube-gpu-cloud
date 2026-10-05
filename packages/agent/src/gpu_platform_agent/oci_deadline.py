@@ -130,7 +130,9 @@ def start_ticks(raw, expected_pid):
     fields = tail.split()
     check(len(fields) >= 20 and re.fullmatch(rb"[0-9]+", fields[19]))
     value = int(fields[19])
-    check(0 < value < 2**64)
+    # Original host PID1 can start in clock tick zero (observed on ARM pilot).
+    # Preserve that exact value, never use zero as a missing-identity sentinel.
+    check(0 <= value < 2**64 and (value > 0 or expected_pid == 1))
     return value
 
 

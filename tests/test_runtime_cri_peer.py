@@ -165,6 +165,41 @@ def test_closed_identity_fields(field, value):
             replace(original, **{field: value})
 
 
+def zero_tick_PID1():
+    return peer.ShimIdentity(
+        1,
+        0,
+        0,
+        "aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa",
+        0,
+        0,
+        "a" * 64,
+        "/",
+        ((1, 2), (3, 4), (5, 6)),
+    )
+
+
+def test_zero_tick_original_root_PID1_shape_does_not_mint_a_permission():
+    original = zero_tick_PID1()
+    assert original.start_ticks == 0
+    assert not hasattr(original, "permission_current")
+    assert not hasattr(original, "allocation_id")
+
+
+@pytest.mark.parametrize(
+    "field,value", [("pid", 2), ("parent_pid", 1), ("uid", 1000), ("gid", 1000)]
+)
+def test_zero_tick_does_not_allow_another_original_process_or_role(field, value):
+    with pytest.raises(peer.CRIPeerError):
+        replace(zero_tick_PID1(), **{field: value})
+
+
+@pytest.mark.parametrize("ticks", [-1, True, 2**64])
+def test_zero_tick_PID1_still_has_strict_integer_bounds(ticks):
+    with pytest.raises(peer.CRIPeerError):
+        replace(zero_tick_PID1(), start_ticks=ticks)
+
+
 @pytest.mark.parametrize(
     "field,value",
     [

@@ -1,4 +1,39 @@
-# v0.344 현재 상태 — 설치된 CPU current producer·최초/서명 복구
+# v0.345 현재 상태 — 실제 PID1·controller view·CPU 기한
+
+2026-10-06 KST, 기준 `3a56b3b`, DB schema062. [설계](systemd-manager-pilot-v0345.md)/
+[검증](../evidence/systemd-manager-pilot-v0345-2026-10-06.json)을 우선한다.
+기존 승인된 두 pilot node/helper·boot·Ready·권한/영향을 전후 대조했다. 실제 별도 controller mount view를
+PID1과 같도록 강제하던 조건과 ARM의 실제 PID1 시작 tick0 거절을 보정했다. 원래 signed controller
+view·동일 PID/user namespace·boot/Root/ELF·same-stream peer pidfd·actual thread view를 유지한다.
+Root PID1/parent0에만 정확한 tick0을 허용하며 다른 PID/role·boolean/범위 초과·재채택은 거절한다.
+inherited lock 전에 owner PID를 확인한다. same descriptor/journal/key·중앙 AND·Known/Owned/Unresolved·
+usage/release/원장/Credit·Unknown 경계는 그대로다. 개발 호스트 제약을 cluster 장애로 보지 않는다.
+
+실제 두 node의 제품 신원/kernel handle/policy/loader/codec primitive와 original CPU stream disconnect 뒤
+pidfd 종료·동일 InvocationID의 Result=timeout·원래 invocation 정리/not-found를 확인했다. 최종 기한
+service2와 초기 TEST capsule 실패 생성/정리2를 분리한다. source capsule이지 설치 wheel의 full
+PrivateSystemdManager→signed first/restore→runc/pause/absolute timer·agent crash/whole manager 복구
+수용은 아니다. GPU open/BPF·host 직접 파일/전역 설정/helper 권한·Secret/DB/중앙 회계/Unknown 효과0다.
+systemd 자신의 transient metadata/cgroup/log 효과는 있다. 부재/exit는 GPU 반환 증거가 아니다.
+
+고정 source8·관련20파일/8shard **869 수집**, 전체372파일 **9,204 수집만**과 실제 최종 실행을 구분한다.
+초기 local127/126/TEST 기대1실패·zero 보완 전 고정810통과·actual loader/import/interface 진단3 및
+보완 전 ARM 제품 거절은 원문 보존·최종 합계 제외다. 실제 결과·terminal/JUnit/hash·static/fresh offline/
+wheel-only·보호/문서/종료는 검증을 따른다. SQL001..062/lock·원본11·동결45/native43·역사 raw·보존35DB를
+보존한다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3:** 같은 signed first/restore와 원래 source/control lifetime에 실제 신원/transport를 조립해
+actual CPU native/armed absolute OS·agent 중단/원래 manager 재개·철회/경쟁/부하·자연 Begin/Finish를 수용 →
+actual GPU allocation/fence/Open·사용자 LWS 비영 중앙 정산·멀티노드/진척/ETA/중지/drain → 같은 offline P2
+공식 API/CLI/worker → P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 같은 승인/완료한
+metadata/device diagnostic을 반복해 필수 경로를 대체하지 않는다.
+
+최종 관련 수집/실행/통과 **869/869/869**, 실패/오류/건너뜀0·8shard 모두 terminal exit0다.
+신규31은 포함하며 이전810/초기 진단은 제외한다. Ruff/format8/mypy4·fresh offline7wheel/31dependency/
+27console·wheel-only10module/576payload/변경 계약4module·보호/문서와 같은 actual fixture host의 이번
+pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다. 전체9,204는 collection-only다.
+
+## v0.344 이력 — 설치된 CPU current producer·최초/서명 복구
 
 2026-10-06 KST, 기준 `1bb21b8`, DB schema062. [설계](runtime-sandbox-current-v0344.md)/
 [검증](../evidence/runtime-sandbox-current-v0344-2026-10-06.json)을 우선한다.

@@ -1,5 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.345 [실제 PID1·controller view·CPU 기한](../../design/systemd-manager-pilot-v0345.md)/
+[검증](../../evidence/systemd-manager-pilot-v0345-2026-10-06.json)을 우선한다. 별도 원래 mount view와 실제
+ARM PID1 start0의 제품 거절을 보정했다. same signed 설치 입력·Root/PID/user/boot/ELF·actual thread·
+original peer pidfd·현재 중앙 AND/원래 source·기존 회계/Unknown 경계는 유지한다. 실제 두 node의 제품
+신원/loader/codec primitive와 CPU disconnect/timeout/원래 invocation 정리를 확인했다. source capsule과
+full first/restore/native/GPU 수용을 구분한다. source8·관련20파일/8shard869 수집·전체9,204 수집만·실제
+최종 결과는 검증을 따른다. 이전810 및 초기 local TEST/actual 진단·ARM 거절은 보존·합계 제외다.
+첫 배포판은 미완료다. GPU/BPF·host 직접 파일/전역 설정/helper 권한·Secret/DB/회계/Unknown 효과0·
+보존35DB 변경0이며 systemd 자체 transient 효과는 있다.
+
+**다음 P1-O3:** 같은 원래 source/control lifetime과 signed first/restore에 실제 신원/transport를 조립해
+actual CPU native/armed absolute OS·agent 중단/원래 manager 재개·철회/경쟁/부하·자연 Begin/Finish 수용 →
+actual GPU allocation/fence/Open/LWS 비영 정산·멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식
+API/CLI/worker → P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 같은 승인/metadata/
+완료한 device diagnostic을 반복하지 않는다.
+
+v0.345 최종 관련 수집/실행/통과869/869/869·실패/오류/건너뜀0·8shard terminal exit0다.
+Ruff/format8/mypy4·fresh offline7wheel/31dependency/27console·wheel-only576payload/변경 계약4module·
+보호/문서·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을
+확인했다. 전체9,204는 collection-only이며 첫 배포판/GPU/전체 RC 수용은 아니다.
+
+## v0.344 이력
+
 2026-10-06 v0.344 [설치된 CPU current producer·same first/restore](../../design/runtime-sandbox-current-v0344.md)/
 [검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json)을 우선한다. mandatory 설치 입력·원래
 controller/PID1/OCI/native/root pin·실제 thread UID/GID/capability·original source/creator lease와 중앙 AND를

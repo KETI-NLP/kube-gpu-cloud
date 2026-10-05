@@ -146,6 +146,16 @@ def stat(pid=123, ticks=987):
     )
 
 
+def test_original_PID1_tick_zero_is_exact_not_an_unknown_sentinel():
+    assert o.start_ticks(stat(pid=1, ticks=0), 1) == 0
+
+
+@pytest.mark.parametrize("pid", [2, 123])
+def test_non_PID1_tick_zero_remains_rejected(pid):
+    with pytest.raises(o.OCIError):
+        o.start_ticks(stat(pid=pid, ticks=0), pid)
+
+
 @pytest.fixture
 def pin(scope):
     scope, _ = scope

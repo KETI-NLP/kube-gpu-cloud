@@ -6,6 +6,8 @@ No real manager admission, unit/cgroup changes, native permission or GPU proof.
 import ctypes as c
 import hashlib
 import os
+import select
+import signal
 import socket
 import struct
 from concurrent.futures import ThreadPoolExecutor
@@ -22,7 +24,7 @@ from gpu_platform_agent import systemd_private_manager as m
 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
-from gpu_platform_agent.systemd_deadline import SystemdDeadlineReader, typed
+from gpu_platform_agent.systemd_deadline import DeadlineError, SystemdDeadlineReader, typed
 from gpu_platform_evidence import canonical
 from test_runtime_sandbox_deadline_install import os_fixture
 from test_workload_compiler import NOW
@@ -815,3 +817,125 @@ def test_real_connected_error_contract_is_closed_and_does_not_export_message(cod
             type(result.value) is expected and str(result.value) == "SystemdPrivateManagerRejected"
         )
         assert len(calls) == 1
+
+
+def explicit_controller(s, monkeypatch):
+    controller = replace(
+        s.original,
+        pid=os.getpid(),
+        parent_pid=2,
+        namespaces=((1, 99), *s.original.namespaces[1:]),
+    )
+    state = {"controller": controller, "thread": controller.namespaces}
+    monkeypatch.setattr(m.ShimIdentity, "inspect_kernel", lambda _pid: state["controller"])
+    monkeypatch.setattr(m, "thread_namespaces", lambda: state["thread"])
+    return controller, state
+
+
+def test_explicit_original_controller_mount_view_need_not_equal_PID1(installed, monkeypatch):
+    s = installed
+    controller, state = explicit_controller(s, monkeypatch)
+    assert controller.namespaces[0] != s.original.namespaces[0]
+    with m.PrivateSystemdManager(s.plan, s.policy, controller=controller) as manager:
+        reader = manager.reader()
+        assert reader.identity(s.plan.service) == "01" * 16
+        assert len(s.state["sockets"]) == 1
+        state["thread"] = s.original.namespaces  # Even PID1's view is NOT the approved view.
+        with pytest.raises(DeadlineError):
+            reader.identity(s.plan.service)
+        assert manager.channel is None  # No reconnect or mount adoption.
+
+
+@pytest.mark.parametrize("loss", ["pid", "uid", "boot", "pid-ns", "user-ns", "mnt", "thread"])
+def test_original_controller_scope_mismatch_is_denied_before_socket(installed, monkeypatch, loss):
+    s = installed
+    controller, state = explicit_controller(s, monkeypatch)
+    if loss == "pid":
+        controller = replace(controller, pid=controller.pid + 1)
+    elif loss == "uid":
+        controller = replace(controller, uid=1000)
+    elif loss == "boot":
+        controller = replace(controller, boot_id="aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa")
+    elif loss in {"pid-ns", "user-ns"}:
+        values = list(controller.namespaces)
+        values[1 if loss == "pid-ns" else 2] = (1, 777)
+        controller = replace(controller, namespaces=tuple(values))
+        state["controller"] = controller
+    elif loss == "mnt":
+        state["controller"] = replace(controller, namespaces=((1, 888), *controller.namespaces[1:]))
+    else:
+        state["thread"] = s.original.namespaces
+    with pytest.raises(m.PrivateManagerError):
+        m.PrivateSystemdManager(s.plan, s.policy, controller=controller)
+    assert not s.state["sockets"]
+
+
+@pytest.mark.parametrize("loss", ["controller", "thread-before", "thread-after", "policy-pin"])
+def test_original_controller_is_checked_before_and_after_OS_IO(installed, monkeypatch, loss):
+    s = installed
+    controller, state = explicit_controller(s, monkeypatch)
+    with m.PrivateSystemdManager(s.plan, s.policy, controller=controller) as manager:
+        reader = manager.reader()
+        if loss == "controller":
+            state["controller"] = replace(controller, start_ticks=controller.start_ticks + 1)
+        elif loss == "thread-before":
+            state["thread"] = s.original.namespaces
+        elif loss == "thread-after":
+            s.state["hooks"][0] = lambda: state.update(thread=s.original.namespaces)
+        else:
+            manager.controller = replace(controller, namespaces=s.original.namespaces)
+        with pytest.raises(m.PrivateManagerError):
+            manager(
+                reader.args
+                + ["call", m.DEST, m.BASE, m.IFACE + "Manager", "GetUnit", "s", s.plan.service]
+            )
+        assert len(s.state["calls"]) == (1 if loss == "thread-after" else 0)
+        assert manager.channel is None
+
+
+@pytest.mark.parametrize("method", ["reader", "_boot", "call", "enter", "close"])
+def test_fork_cannot_wait_on_parent_thread_lock_or_use_parent_manager(installed, method):
+    s = installed
+    manager = m.PrivateSystemdManager(s.plan, s.policy)
+    held, released = Event(), Event()
+
+    def hold():
+        with manager.lock:
+            held.set()
+            assert released.wait(5)
+
+    thread = Thread(target=hold)
+    thread.start()
+    assert held.wait(2)
+    readfd, writefd = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        os.close(readfd)
+        try:
+            invoke = {
+                "reader": manager.reader,
+                "_boot": manager._boot,
+                "call": lambda: manager([]),
+                "enter": manager.__enter__,
+                "close": manager.close,
+            }[method]
+            try:
+                invoke()
+            except m.PrivateManagerError:
+                os.write(writefd, b"rejected")
+            else:
+                os.write(writefd, b"UNEXPECTED")
+        finally:
+            os._exit(0)
+    os.close(writefd)
+    try:
+        ready, _, _ = select.select([readfd], [], [], 2)
+        if not ready:
+            os.kill(pid, signal.SIGKILL)
+        assert ready and os.read(readfd, 64) == b"rejected"
+    finally:
+        os.waitpid(pid, 0)
+        os.close(readfd)
+        released.set()
+        thread.join(2)
+        manager.close()

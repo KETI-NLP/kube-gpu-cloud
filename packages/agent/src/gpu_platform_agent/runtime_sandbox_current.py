@@ -32,7 +32,11 @@ from gpu_platform_agent.scoped_runc import (
 )
 from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_agent.systemd_deadline import DeadlinePlan
-from gpu_platform_agent.systemd_private_manager import PrivateManagerPolicy, PrivateSystemdManager
+from gpu_platform_agent.systemd_private_manager import (
+    PrivateManagerPolicy,
+    PrivateSystemdManager,
+    thread_namespaces,
+)
 
 PROFILE = "gpu-platform-sandbox-native-installation/v1"
 # Linux rootful CPU namespace/chroot/device setup. No GPU/reset permission.
@@ -111,7 +115,7 @@ class SandboxNativeInstallation:
         check(type(self.controller) is ShimIdentity and type(self.manager) is PrivateManagerPolicy)
         check(self.controller.pid > 1 and self.controller.uid == self.controller.gid == 0)
         check(self.controller.boot_id == self.manager.original.boot_id)
-        check(self.controller.namespaces == self.manager.original.namespaces)
+        check(self.controller.namespaces[1:] == self.manager.original.namespaces[1:])
         check(type(self.root_pin) is type(self.bundle_pin) is DirectoryPin)
         for name in (
             "member_sha256",
@@ -241,8 +245,9 @@ class InstalledSandboxCurrent:
         )
         check(
             ShimIdentity.inspect_kernel(os.getpid()).namespaces
-            == self.installation.manager.original.namespaces
+            == self.installation.controller.namespaces
         )
+        check(thread_namespaces() == self.installation.controller.namespaces)
 
     def _access(self, admission):
         self._check()
@@ -266,7 +271,9 @@ class InstalledSandboxCurrent:
             check(type(plan) is DeadlinePlan and not plan.diagnostic)
             self.installation.target(plan.target)
             if self.manager is None:
-                self.manager = PrivateSystemdManager(plan, self.installation.manager)
+                self.manager = PrivateSystemdManager(
+                    plan, self.installation.manager, controller=self.installation.controller
+                )
                 self.original_manager = self.manager
                 self.reader = self.manager.reader()
                 self.os_pin = self.manager, self.reader, self.reader.run, self.reader.boot

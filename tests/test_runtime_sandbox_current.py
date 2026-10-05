@@ -82,8 +82,9 @@ def setup(base, monkeypatch):
     def inspect(pid):
         return fixture["controller"] if pid == os.getpid() else original_inspect(pid)
 
-    def init(self, plan, policy):
+    def init(self, plan, policy, *, controller):
         assert policy == installation.manager
+        assert controller == fixture["controller"]
         self.plan, self.policy, self.owner_pid, self.lock = plan, policy, os.getpid(), RLock()
         self.closed = False
         fixture["instances"].append(self)
@@ -103,6 +104,7 @@ def setup(base, monkeypatch):
 
     monkeypatch.setattr(current, "KernelProcessHandle", Held)
     monkeypatch.setattr(current.ShimIdentity, "inspect_kernel", inspect)
+    monkeypatch.setattr(current, "thread_namespaces", lambda: fixture["controller"].namespaces)
     monkeypatch.setattr(current, "capabilities", lambda: (fixture["caps"],) * 3)
     monkeypatch.setattr(current, "root_directory", lambda _fd: None)  # TEST Root projection.
     monkeypatch.setattr(current.PrivateSystemdManager, "__init__", init)
@@ -145,8 +147,18 @@ def restored(s, receipt, **kwargs):
         raise
 
 
-def test_first_installer_then_native_without_positive_callback_signed_exact_restore(setup):
+@pytest.mark.parametrize("separate_mount", [False, True])
+def test_first_installer_then_native_without_positive_callback_signed_exact_restore(
+    setup, separate_mount
+):
     s = setup
+    if separate_mount:
+        s["native_current"].close()
+        controller = replace(s["installation"].controller, namespaces=((1, 99), (3, 4), (5, 6)))
+        s["current_fixture"]["controller"] = controller
+        s["installation"] = replace(s["installation"], controller=controller)
+        s["native_current"] = current.InstalledSandboxCurrent(s["installation"], s["original"])
+        s["kwargs"]["current_reader"] = s["native_current"]
     assert not s["native_current"](s["target"], "create").independent_deadline_current
     with first.caller(s) as (original, scope):
         h, receipt = create(s, original, scope)
@@ -467,3 +479,25 @@ def test_different_native_installation_directory_is_rejected_before_claim(setup)
                 root_pin=s["kwargs"]["bundle_pin"],
             )
         first.unclaimed(s)
+
+
+def test_closed_installer_controller_mount_namespace_is_independent_of_PID1(installation):
+    original = installation.record()
+    original["controller"]["namespaces"][0] = [1, 99]
+    restored = current.SandboxNativeInstallation.from_record(original)
+    assert restored.controller.namespaces[0] != restored.manager.original.namespaces[0]
+    assert restored.record() == original  # Same signed descriptor, no new authority field.
+
+
+def test_actual_thread_mount_view_change_denies_new_launch_without_re_adoption(setup, monkeypatch):
+    s = setup
+    with first.caller(s) as (original, scope):
+        h, _ = create(s, original, scope)
+        try:
+            deadline.install(h)
+            monkeypatch.setattr(current, "thread_namespaces", lambda: ((1, 99), (3, 4), (5, 6)))
+            with pytest.raises(RuntimeHandlerError):
+                h.invoke("create")
+            assert not first.calls(s["root"])
+        finally:
+            h.authority.close()

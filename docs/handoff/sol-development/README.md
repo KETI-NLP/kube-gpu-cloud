@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.344:** [설치된 CPU current producer·최초/서명 복구](../../design/runtime-sandbox-current-v0344.md)/
+**최신 v0.345:** [실제 PID1·controller view·CPU 기한](../../design/systemd-manager-pilot-v0345.md)/
+[검증](../../evidence/systemd-manager-pilot-v0345-2026-10-06.json). 실제 두 node에서 별도 helper mount view와
+ARM PID1 start0 거절을 보정했다. same signed controller/boot/PID·user/Root/ELF·actual thread·original
+stream pidfd/현재 중앙 AND·기존 회계/Unknown 경계를 유지한다. 실제 제품 신원/loader/codec primitive와
+CPU disconnect/timeout/원래 invocation 정리를 확인했다. source capsule과 full first/restore/native/GPU
+acceptance를 구분한다. source8·관련20파일/8shard869 수집·전체9,204 수집만·최종 실제 결과는 검증을 따른다.
+이전810 및 초기 TEST/actual 거절은 보존·제외다. 보존35DB 변경0·첫 배포판 미완료다. 다음 same source/
+control lifetime의 actual CPU first/restore/native/absolute OS/agent·manager → actual GPU/LWS·같은 offline
+P2/P3·고정 전체 RC다. 같은 승인은 반복하지 않는다.
+
+최종 관련 수집/실행/통과869/869/869·실패/오류/건너뜀0·8shard exit0다. static8/4·fresh offline
+7wheel/31dependency/27console·wheel-only576payload/계약4module·보호/문서·같은 actual fixture host의 이번
+pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다. 전체9,204는 collection-only다.
+
+**v0.344 이력:** [설치된 CPU current producer·최초/서명 복구](../../design/runtime-sandbox-current-v0344.md)/
 [검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json). 원래 controller/PID1·승인 OCI/native/root
 설치 입력과 실제 thread capability/UID·original source·중앙 AND를 연결한다. 동일 인증 stream/signed unit
 receipt/held kernel·armed OS semantics를 모두 요구하고 same credential-free descriptor를 기존 bootstrap에

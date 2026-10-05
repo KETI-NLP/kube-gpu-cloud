@@ -50,6 +50,14 @@ def check(value):
         raise PrivateManagerError()
 
 
+def thread_namespaces():
+    """Invoking thread's actual view, never PID1's or a requested namespace."""
+    return tuple(
+        (s.st_dev, s.st_ino)
+        for s in (os.stat(f"/proc/thread-self/ns/{n}") for n in ("mnt", "pid", "user"))
+    )
+
+
 @dataclass(frozen=True, repr=False)
 class PrivateManagerPolicy:
     """Explicit installation input, not discovery or an execution credential."""
@@ -334,16 +342,32 @@ class PrivateSystemdManager:
     CurrentSandboxRuntime or turn the existing false authority ceilings true.
     """
 
-    def __init__(self, plan, policy):
+    def __init__(self, plan, policy, *, controller=None):
         self.channel = self.peer = self.bus = None
         self.owner_pid, self.lock = os.getpid(), RLock()
         try:
             check(type(plan) is DeadlinePlan and not plan.diagnostic)
             check(type(policy) is PrivateManagerPolicy)
             check(plan.target.scope.boot_id == policy.original.boot_id)
-            check(ShimIdentity.inspect_kernel(os.getpid()).namespaces == policy.original.namespaces)
+            # A separately approved controller may have its own mount view.
+            # PID/user namespaces must still expose the SAME original PID1.
+            # Legacy installations keep their original three-namespace rule.
+            if controller is None:
+                check(
+                    ShimIdentity.inspect_kernel(os.getpid()).namespaces
+                    == policy.original.namespaces
+                )
+            else:
+                check(type(controller) is ShimIdentity)
+                check(controller.pid == os.getpid() and controller.pid > 1)
+                check(controller.uid == controller.gid == 0)
+                check(controller.boot_id == policy.original.boot_id)
+                check(controller.namespaces[1:] == policy.original.namespaces[1:])
+                check(ShimIdentity.inspect_kernel(os.getpid()) == controller)
+                check(thread_namespaces() == controller.namespaces)
+            self.controller = controller
             self.plan, self.policy = plan, policy
-            self.pins = plan.sha256, policy, self.owner_pid
+            self.pins = plan.sha256, policy, self.owner_pid, controller
             self.paths = {}
             lib = _library(policy)
             with opened("/run/systemd", directory=True) as parent:
@@ -388,8 +412,11 @@ class PrivateSystemdManager:
         )
 
     def _current(self):
-        check((self.plan.sha256, self.policy, self.owner_pid) == self.pins)
+        check((self.plan.sha256, self.policy, self.owner_pid, self.controller) == self.pins)
         check(self.owner_pid == os.getpid() and self.peer is not None)
+        if self.controller is not None:
+            check(ShimIdentity.inspect_kernel(os.getpid()) == self.controller)
+            check(thread_namespaces() == self.controller.namespaces)
         check(self.channel is self.original_channel and self.peer is self.original_peer)
         check(self.bus is self.original_bus)
         check(self._credentials() == (1, 0, 0))
@@ -397,17 +424,20 @@ class PrivateSystemdManager:
         check(self.peer.inspect() == self.policy.original)
 
     def _boot(self):
+        check(self.owner_pid == os.getpid())  # Never wait on an inherited lock.
         with self.lock:
             self._current()
             return self.policy.original.boot_id
 
     def reader(self):
         """Existing reader/installer/gate type with kernel-backed run and boot."""
+        check(self.owner_pid == os.getpid())
         with self.lock:
             self._current()
             return SystemdDeadlineReader(self.plan, run=self, boot=self._boot)
 
     def __call__(self, argv):
+        check(self.owner_pid == os.getpid())
         with self.lock:
             try:
                 self._current()
@@ -481,6 +511,7 @@ class PrivateSystemdManager:
                 raise PrivateManagerError() from None
 
     def close(self):
+        check(self.owner_pid == os.getpid())
         with self.lock:
             if self.bus is not None:
                 check(self.owner_pid == os.getpid())
@@ -494,6 +525,7 @@ class PrivateSystemdManager:
                 self.channel = None
 
     def __enter__(self):
+        check(self.owner_pid == os.getpid())
         with self.lock:
             self._current()
         return self

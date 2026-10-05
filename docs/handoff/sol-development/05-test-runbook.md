@@ -1,5 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.345 [설계](../../design/systemd-manager-pilot-v0345.md)/
+[검증](../../evidence/systemd-manager-pilot-v0345-2026-10-06.json): 최종 `/tmp/gp345accept.7YjgbBMg`0700의
+고정 source8·관련20파일/8shard869 수집과 전체372파일9,204 **수집만**을 terminal/JUnit/hash와 대조한다.
+초기 `/tmp/gp345.ghyYN32Z`의127실행/126통과/TEST 예외 기대1실패, zero 보완 전 고정
+`/tmp/gp345final.gksywGRP`810통과는 보존·최종 합계 제외다. 모든 원래 session terminal·같은 actual
+fixture host 잔여0 뒤에만 zero를 보완했으며 final live 시험 중 source 편집/관측 timeout 재시작은 없다.
+실제 pilot preflight/CPU codec/disconnect/제품 identity primitive의 source capsule·stdout/stderr/terminal
+원문을 따로 보존한다. 초기 loader 거절0unit·TEST import/interface 오류 각1unit/정리·ARM 제품 거절과
+최종 CPU timeout2 및 신원 primitive2를 구분한다. capsule은 installed full first/restore/native 수용이 아니다.
+GPU/BPF·host 직접 파일/전역 설정/helper 권한·Secret/DB·중앙 회계/Unknown 변경0·보존35DB 변경0이다.
+다음 actual source/control lifetime+signed first/restore/native/absolute OS·agent/원래 manager 수용 →
+actual GPU/LWS·같은 offline P2/P3·고정 전체 RC다. 같은 승인/완료한 device diagnostic을 반복하지 않는다.
+
+v0.345 최종 관련 수집/실행/통과869/869/869·실패/오류/건너뜀0·88/40/56/335/64/46/140/100 모두 terminal
+exit0다. static8/4·fresh offline7wheel/31dependency/27console·wheel-only576payload/변경 계약4module·보호/
+문서·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+전체9,204는 수집만이며 이전 고정본810/초기127/actual capsule 진단과 중복 합산하지 않는다.
+
+## v0.344 이력
+
 v0.344 [설계](../../design/runtime-sandbox-current-v0344.md)/
 [검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json): `/tmp/gp344final.KHpYzTfR`0700의 고정
 source6·관련19파일/7shard790 수집과 전체372파일9,173 **수집만**을 실제 terminal/JUnit/log와 대조한다.

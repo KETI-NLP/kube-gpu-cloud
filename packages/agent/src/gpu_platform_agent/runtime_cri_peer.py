@@ -104,8 +104,12 @@ class ShimIdentity:
     def __post_init__(self):
         check(type(self.pid) is int and 0 < self.pid < 2**31)
         check(type(self.parent_pid) is int and 0 <= self.parent_pid < 2**31)
-        check(type(self.start_ticks) is int and 0 < self.start_ticks < 2**64)
+        check(type(self.start_ticks) is int and 0 <= self.start_ticks < 2**64)
         check(all(type(v) is int and 0 <= v < 2**32 for v in (self.uid, self.gid)))
+        check(
+            self.start_ticks > 0
+            or (self.pid == 1 and self.parent_pid == 0 and self.uid == self.gid == 0)
+        )
         uuid(self.boot_id)
         sha(self.executable_sha256)
         path_parts(self.cgroup) if self.cgroup != "/" else None
