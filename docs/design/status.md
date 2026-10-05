@@ -1,4 +1,29 @@
-# v0.314 현재 상태 — 원래 요청 전달·CID별 생성과 공유 origin
+# v0.315 현재 상태 — runnable original-manager shim과 설치 연결 입력
+
+2026-10-05 KST, 기준 `b403f2c`, DB schema062. [설계](runtime-installed-shim-v0315.md)와
+[검증](../evidence/runtime-installed-shim-v0315-2026-10-05.json)을 우선한다. 실제 실행 파일의 main을 original manager/
+Task service/Group에 연결했다. 고정 private root의 사전 설치 CID record만 읽고 원래 endpoint·kernel peer pidfd·boot/
+start/ELF/namespaces/불변 file·socket ctime을 검사한다. incoming request 승인/자동 발견/default fallback은 없다.
+동일 LoadOriginalLaunch/control/factory·현재 권한/journal·중앙 usage/release/원장/Credit을 재사용한다.
+원래 internal shutdown의 초기화 의존성과 connection/pidfd 정리를 명시하며 Unknown/물리 반환/예약을 해제하지 않는다.
+
+최종 고정 소스 Python 관련3파일 수집/실행/통과78/78/78·실패/오류/건너뜀0·경고2다.
+native 전체 race4package·검증 top33/leaf166 통과다. Go pass event top34/leaf167에는 no-op child helper entry1이
+포함되므로 검증 수에서 제외하고 parent/subtest를 합산하지 않는다. 전체 Python344파일8,203은 **수집만**이다.
+offline amd64/arm64 runnable static ELF build·amd64 version 실행·go vet/mod verify·gofmt/diff check를 확인했다.
+arm64 실행/actual containerd Task.Create·GPU/P2/P3 수용이 아니다. 새 Python wheel/console 수용은 실행하지 않았다.
+초기 decoder key수/소켓 inode 재사용/fixture ELF0775·arm64 Nlink 타입 오류와 중간78통과/race는 최종과 분리했다.
+SQL/lock63·원본11·동결45·capture/raw·원래 Go manifests를 보존했고 최종 pytest/새 /tmp PG 잔여0이다.
+이번 pilot 접촉/변경·node exec/host privilege/runtime restart/Secret/자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+
+**다음 P1-O3는 actual sole creator의 독립 승인 request·retained group origin·원래 owner/control 수명과 설치 record 공급,
+원래 signed bootstrap 복원 및 sandbox/GPU app 준비·권한**이다. runnable main/연결 입력을 반복하지 않는다.
+이어 독점 allocation effect/result/Open·checksummed 완전 offline native bundle/scoped 설치→실제 GPU 전체 generation/
+thread/FD/context/DMA 반환·같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/
+upgrade/배포/복구/RPO/RTO·고정 전체 실행 RC다. 같은 승인은 다시 묻지 않고 exact host/권한/credential 목적지/restart/
+영향/rollback을 기존 승인에 대조한다. 첫 팀 배포판은 아직 미완료다. 최근 제품 선언 v0259는 과거 v0312 GET 기록이다.
+
+## v0.314 이력 — 원래 요청 전달·CID별 생성과 공유 origin
 
 2026-10-05 KST, 기준 `0a0e041`, DB schema062. [설계](runtime-cri-original-launch-v0314.md)와
 [검증](../evidence/runtime-cri-original-launch-v0314-2026-10-05.json)을 우선한다. actual upstream startup/grouping 계약에 맞춰

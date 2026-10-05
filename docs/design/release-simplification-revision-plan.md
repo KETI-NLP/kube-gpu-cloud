@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.315 [runnable original-manager shim/설치 연결 입력](runtime-installed-shim-v0315.md)은 원래 Task/
+manager/Group/control/회계 경로를 재사용하며 incoming request 승인/default fallback·새 journal/권위/회계기를 만들지 않는다.
+고정 private record·원래 kernel peer/current·shutdown 정리를 검사한다. 관련 Python78·native 검증 leaf166/race(보조1별도),
+offline runnable static ELF 두 architecture/amd64 version·전체8,203 수집만은
+[증거](../evidence/runtime-installed-shim-v0315-2026-10-05.json)에 있다. actual pilot/host/runtime/자격/GPU 변경0·첫 배포판 미완료다.
+다음 actual creator의 승인/group origin/control 수명·record 공급/원래 복원·sandbox/app 준비→독점 allocation/Open·
+checksummed offline native bundle/scoped 설치→실제 GPU/같은 LWS 비영 정산/다중 노드→동일 offline P2/P3·고정 전체 RC다.
+같은 승인/완료한 entrypoint/lookup/metadata를 반복하지 않고 선택 기능·fixture로 종료 기준을 낮추지 않는다.
+
+## v0.314 이력
+
 2026-10-05 v0.314 [원래 승인 전달·CID별 생성/공유 origin](runtime-cri-original-launch-v0314.md)은 original upstream startup/
 grouping 계약을 따르며 InitFn의 이른 Connect·first-client snapshot 채택과 shared lease/native mutex 교착을 피한다.
 기존 factory/owner/중앙 권한/journal/회계를 재사용하고 같은 kernel pidfd를 보존하며 새 권위/회계/authority lock을 만들지 않는다.

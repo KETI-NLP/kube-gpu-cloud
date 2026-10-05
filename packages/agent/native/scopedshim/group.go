@@ -25,6 +25,7 @@ func groupRegistration(factory GroupFactory) (*plugin.Registration, error) {
 	}
 	return &plugin.Registration{
 		Type: plugins.TTRPCPlugin, ID: ID,
+		Requires: []plugin.Type{plugins.InternalPlugin}, // original shutdown owns client cleanup
 		InitFn: func(ic *plugin.InitContext) (result interface{}, err error) {
 			defer func() {
 				if recover() != nil {

@@ -1,5 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.315 [runnable original-manager shim/설치 연결 입력](../../design/runtime-installed-shim-v0315.md)은
+기존 manager/Task/Group/control을 사용하고 사전 설치된 private CID record의 kernel peer/pidfd/current를 검사한다.
+Python 관련78통과·native 검증 leaf166/race(보조 entry1 별도)·offline 두 architecture 실행 파일/amd64 version·전체8,203
+수집만이다. [검증](../../evidence/runtime-installed-shim-v0315-2026-10-05.json)의 actual 접촉/변경0·보존35DB 기동/migrate0를 유지한다.
+**다음 P1-O3는 actual sole creator의 독립 승인 request/retained group origin/control 수명·설치 record 공급과 원래 복원,
+sandbox/GPU app 준비·권한**이다. 완료한 runnable main/lookup/control을 반복하지 않는다. 이어 독점 allocation effect/result/
+Open·checksummed offline native bundle/scoped 설치→실제 GPU 전체 generation/thread/FD/context/DMA 반환·같은 LWS 비영
+정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 실행 RC다.
+동일 승인을 다시 묻지 않고 exact host/권한/자격 목적지/restart/영향/rollback을 대조한다. 첫 팀 배포판은 미완료다.
+
+## v0.314 이력
+
 2026-10-05 v0.314 [원래 승인 전달·CID별 생성/공유 origin](../../design/runtime-cri-original-launch-v0314.md)은 actual startup/
 grouping 계약에 따라 이른 Connect/first-client approval·shared lease/native mutex 교착을 피하고 같은 원래 hook/owner/
 factory/권한/journal을 유지한다. 관련224·native leaf123/race·전체8,203 수집만·offline console27·actual 접촉/변경0다.

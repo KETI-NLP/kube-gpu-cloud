@@ -1,0 +1,189 @@
+{
+  "version": "v0.315",
+  "date": "2026-10-05",
+  "base_commit": "b403f2c",
+  "database_schema": 62,
+  "scope": "Runnable original upstream manager entrypoint + creator-installed private routing input, local only",
+  "source_sha256": {
+    "packages/agent/native/cmd/containerd-shim-gpu-platform-v1/main.go": "64977ec52f6aec59f1a6b52ed155c74d790a585fba723749dd371a3e6779749a",
+    "packages/agent/native/cmd/containerd-shim-gpu-platform-v1/main_test.go": "588feb77069ca91bac697820061f42365029750de7bfdbcf972434b003181cc2",
+    "packages/agent/native/installed/client_linux.go": "9e5c1a652ed3a3d71d30cbc83706ccdf53f530400682d2cc766f27b620cdf552",
+    "packages/agent/native/installed/client_linux_test.go": "163744b35660d2218b9a0de7c8a8f625a80cb4ed5efef0c76bdc83cb62909401",
+    "packages/agent/native/installed/record_linux.go": "6623d1998c691bd8be4675d62e19a5e3dd40921896d3e7d0cf10dd545e938865",
+    "packages/agent/native/scopedshim/group.go": "506fc1d2fb3aa4e6604c568e0f33ac6fd81bd2a7a68721c1574f4af22a1bf417",
+    "packages/agent/native/scopedshim/group_test.go": "cf2d9a3d886e6d08991f3ee44fece60d109b88de212792e1cce7a95c04e9446a"
+  },
+  "Python_related": {
+    "test_files": [
+      "tests/test_runtime_cri_launch.py",
+      "tests/test_runtime_cri_control.py",
+      "tests/test_runtime_cri_origin.py"
+    ],
+    "collected": 78,
+    "executed": 78,
+    "passed": 78,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 139.469,
+    "junit_sha256": "737052b89da920343a1f4c4fca8deed18478c01e797c159c07a493c82c2320f3",
+    "exit_code": 0
+  },
+  "native": {
+    "source_fixed": true,
+    "tested_packages": [
+      "gpu-platform-runtime-native/cmd/containerd-shim-gpu-platform-v1",
+      "gpu-platform-runtime-native/crihook",
+      "gpu-platform-runtime-native/scopedshim",
+      "gpu-platform-runtime-native/installed"
+    ],
+    "top_level_go_pass_events": 34,
+    "test_and_subtest_go_pass_events": 182,
+    "leaf_go_pass_events": 167,
+    "helper_entry_no_assertions": 1,
+    "validation_top_level_passed": 33,
+    "validation_leaf_passed": 166,
+    "race_log_sha256": "e0022a632d57c414b790dda26e0a0c83354ffbff82f3faaf59caae22dcb0b808",
+    "go_vet_passed": true,
+    "go_mod_verify_passed": true,
+    "artifacts": [
+      {
+        "os": "linux",
+        "arch": "amd64",
+        "kind": "runnable original-manager shim ELF",
+        "bytes": 14516408,
+        "sha256": "a80ab9fa85c8c6a0a9aa6301803f4472ffa77269957f7fc4bcf2e0a5fa7f2c7f",
+        "build_info_sha256": "a66e2039fc468b79193038418dbf06380c5e3027633b8330354dbe725b01d668",
+        "executed": true
+      },
+      {
+        "os": "linux",
+        "arch": "arm64",
+        "kind": "runnable original-manager shim ELF",
+        "bytes": 13697208,
+        "sha256": "4ce9e1da75c65c70a4c3e42341a259bc83ecd83769ecde36eaf7373a0c536287",
+        "build_info_sha256": "4ba5dbbb6885593506212c8b3791015b5fa32f7f9eed1e2b1e47e5847595db6f",
+        "executed": false
+      }
+    ],
+    "amd64_version_exit": 0,
+    "version_log_sha256": "f7ea479f0d87fd45a510c384219bf78eb4f3b2b15fd15bcf5a828b8681c10b2c",
+    "arm64_execution": false,
+    "actual_containerd_task_create": false,
+    "actual_gpu": false
+  },
+  "ELF": [
+    {
+      "arch": "amd64",
+      "machine": "Advanced Micro Devices X86-64",
+      "static_ELF_confirmed": true,
+      "header_sha256": "13d25b54d4f1e185cc20d7648412ca8d644cfceec952517cdeb73df7da10d191",
+      "dynamic_report_sha256": "8f440b11aa34c5145152189d4391ece1272b24d2739a2a33ebcdb30fa0d8d29d"
+    },
+    {
+      "arch": "arm64",
+      "machine": "AArch64",
+      "static_ELF_confirmed": true,
+      "header_sha256": "fc91a773ce641ece54a6a5a13ecf5c737d6e2b1999db0a4c2a02c0a0f9349cd8",
+      "dynamic_report_sha256": "8f440b11aa34c5145152189d4391ece1272b24d2739a2a33ebcdb30fa0d8d29d"
+    }
+  ],
+  "whole_Python_collection": {
+    "files": 344,
+    "collected": 8203,
+    "executed": 0,
+    "passed": 0,
+    "collection_only": true
+  },
+  "protected": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "original_and_native_Go_manifests_unchanged": true,
+    "unrelated_package_bytes_unchanged": true,
+    "retained35DB_start_migrate": 0
+  },
+  "process": {
+    "final_fresh_PG_remaining": 0,
+    "final_pytest_processes_remaining": 0,
+    "retained35DB_start_migrate": 0,
+    "only_counts_reported": true
+  },
+  "intermediate": {
+    "source_sha256": {
+      "packages/agent/native/cmd/containerd-shim-gpu-platform-v1/main.go": "64977ec52f6aec59f1a6b52ed155c74d790a585fba723749dd371a3e6779749a",
+      "packages/agent/native/cmd/containerd-shim-gpu-platform-v1/main_test.go": "588feb77069ca91bac697820061f42365029750de7bfdbcf972434b003181cc2",
+      "packages/agent/native/installed/client_linux.go": "9e5c1a652ed3a3d71d30cbc83706ccdf53f530400682d2cc766f27b620cdf552",
+      "packages/agent/native/installed/client_linux_test.go": "163744b35660d2218b9a0de7c8a8f625a80cb4ed5efef0c76bdc83cb62909401",
+      "packages/agent/native/installed/record_linux.go": "975076c1f5b377e59d37718cc983c12f6ec719cd0c6e11a523b60bdfac71ce45",
+      "packages/agent/native/scopedshim/group.go": "506fc1d2fb3aa4e6604c568e0f33ac6fd81bd2a7a68721c1574f4af22a1bf417",
+      "packages/agent/native/scopedshim/group_test.go": "cf2d9a3d886e6d08991f3ee44fece60d109b88de212792e1cce7a95c04e9446a"
+    },
+    "Python": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "78",
+      "time": "149.202",
+      "timestamp": "2026-10-05T12:46:49.896706+09:00",
+      "hostname": "san-Precision-5820-Tower"
+    },
+    "terminal": {
+      "exit_code": 0
+    },
+    "junit_sha256": "3d98d1412a391dbde0f34ccbad1c5472a80bdbc8dfb66cda9291db5a9687da1a",
+    "native_race_sha256": "e88da8c1a2807c2f2ed01da9ba1840dfeed20ed4fc4add006081b873b2b9b694",
+    "native_top_go_pass_events": 34,
+    "native_leaf_go_pass_events": 167,
+    "amd64_initial_build_succeeded": true,
+    "arm64_initial_build_failed": "Stat_t.Nlink uint32 cannot be used as uint64; explicit uint64 conversion, no file-policy change",
+    "not_added_to_final": true
+  },
+  "initial_failures_not_added_to_final": [
+    "decoder expected13 fields for12-field Record; corrected to12 and closed complete nested pins",
+    "socket unlink/rebind could reuse inode; added original socket ctime pin",
+    "temporary go test ELF mode0775 was correctly rejected; fixture ELF changed to0755, production guard unchanged",
+    "arm64 Stat_t.Nlink is uint32; explicit uint64 conversion, no identity-policy relaxation"
+  ],
+  "actual": {
+    "pilot_contact": 0,
+    "pilot_mutation": 0,
+    "node_exec": 0,
+    "runtime_restart": 0,
+    "host_privilege_change": 0,
+    "credential_destination_change": 0,
+    "Secret_read_write": 0,
+    "GPU_execution": 0,
+    "managed_DB_change": 0,
+    "retained35DB_start_migrate": 0
+  },
+  "not_executed": [
+    "whole Python regression",
+    "arm64 execution",
+    "actual containerd Task.Create",
+    "actual sole creator/positive allocation/fence/GPU return",
+    "same user LWS nonzero central settlement",
+    "P2 offline formal user journey",
+    "P3 fixed full RC"
+  ],
+  "Python_sources_dependencies_SQL_lock_console_changed": false,
+  "fresh_Python_wheel_install_executed": false,
+  "documentation_checks": {
+    "design_files": 364,
+    "design_local_links": 3311,
+    "handoff_files": 9,
+    "handoff_local_links": 934,
+    "broken_links_or_open_fences": 0,
+    "rendered_visual_inspection": false
+  },
+  "review": {
+    "gofmt_clean": true,
+    "git_diff_check_passed": true,
+    "source_hashes_match_public_evidence": true,
+    "installation_input_is_transport_not_authority": true,
+    "default_or_first_request_approval_fallback": false
+  },
+  "next_ticket": "P1-O3 actual creator independently approved request/retained group origin/control lifetime + installed Record supply and original restore/sandbox/app preparation, then allocation/Open + checksummed offline native bundle/scoped installation"
+}

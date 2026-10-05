@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.314:** [원래 승인 전달·CID별 생성/공유 origin](../../design/runtime-cri-original-launch-v0314.md)과
+**최신 v0.315:** [runnable original-manager shim/설치 연결 입력](../../design/runtime-installed-shim-v0315.md)과
+[검증](../../evidence/runtime-installed-shim-v0315-2026-10-05.json). 원래 manager/Task/Group에 실제 실행 진입점을 연결하고
+private 사전 설치 record·kernel peer/current·원래 shutdown 정리를 검사한다. incoming 승인/default fallback은 없다.
+Python 관련78통과·native 검증 leaf166/race(보조 entry1 별도)·offline amd64/arm64 static ELF/amd64 version 통과·전체8,203
+수집만이다. actual pilot 접촉/변경0이며 실행 파일 build가 actual Task.Create/GPU/첫 배포판 수용은 아니다.
+다음 actual creator의 독립 승인/group origin/control 수명·record 공급/원래 복원·sandbox/app 준비→독점 allocation/Open·
+checksummed offline bundle/scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC다.
+동일 승인을 다시 묻지 않고 완료한 entrypoint/lookup/control을 반복하지 않는다. 첫 팀 배포판은 미완료다.
+
+**v0.314 이력:** [원래 승인 전달·CID별 생성/공유 origin](../../design/runtime-cri-original-launch-v0314.md)과
 [검증](../../evidence/runtime-cri-original-launch-v0314-2026-10-05.json). InitFn의 이른 Connect/단일 snapshot 대신 original
 creator의 CID별 독립 승인 요청을 같은 연결로 받고 같은 hook/owner/기존 factory·권한·journal을 유지한다. shared member는
 retained group origin을 사용하며 새 Connect/새 PID 채택을 하지 않는다. 관련224·native leaf123/race·전체8,203 수집만·

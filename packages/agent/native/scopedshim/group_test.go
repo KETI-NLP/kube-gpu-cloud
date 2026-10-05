@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/containerd/containerd/v2/pkg/shim"
+	"github.com/containerd/containerd/v2/plugins"
 	"github.com/containerd/plugin"
 	"gpu-platform-runtime-native/crihook"
 )
@@ -16,6 +17,9 @@ func TestGroupedPluginStartupBeforeOriginalTaskConnect(t *testing.T) {
 	})
 	if err != nil {
 		t.Fatal(err)
+	}
+	if len(r.Requires) != 1 || r.Requires[0] != plugins.InternalPlugin {
+		t.Fatal("original shutdown initialization not ordered")
 	}
 	instance, err := r.InitFn(plugin.NewContext(context.Background(), plugin.NewPluginSet(), nil))
 	if err != nil || lookups != 0 {

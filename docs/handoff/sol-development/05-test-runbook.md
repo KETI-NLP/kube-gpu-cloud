@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.315 [설계](../../design/runtime-installed-shim-v0315.md)/[검증](../../evidence/runtime-installed-shim-v0315-2026-10-05.json):
+관련 Python3파일78/78/78·실패/오류/건너뜀0·경고2, 전체344파일8,203은 **수집만**이다.
+native 전체 race4package·검증 top33/leaf166 통과, Go pass top34/leaf167의 no-op child helper1을 별도 기록한다.
+parent/subtest를 합산하지 않는다. kernel peer/실제 child exit/재교체/current·원래 metadata/shutdown을 검사한다.
+Go test 임시 ELF를0755로 준비하며 실제 mode 검사/unsupported kernel 거절을 완화하지 않는다.
+기존 고정 cache로 GOPROXY=off/GOSUMDB=off/GOTOOLCHAIN=local/-mod=readonly·go vet/mod verify,
+CGO_ENABLED=0 두 architecture **실행 파일** build/readelf·amd64 `-v` smoke를 실행한다. target/options는 설계를 따른다.
+arm64 실행/actual containerd Task.Create/GPU·P2/P3·fresh Python wheel 수용은 실행하지 않았다.
+초기 decoder key수/socket inode 재사용/fixture0775·arm64 Nlink 오류와 중간78통과/race는 최종과 분리한다.
+SQL/lock63·원본11·동결45/capture/raw·Go manifests 보존, 최종 pytest/새 /tmp PG 잔여0·actual pilot 변경0다.
+다음 actual creator의 승인/group origin/control 수명·record 공급/복원·sandbox/app 준비→allocation/Open·offline bundle/
+scoped 설치→실제 GPU/같은 LWS 비영 정산/다중 노드·P2/P3·고정 전체 실행 RC를 검증한다. 같은 승인은 반복하지 않는다.
+
+## v0.314 이력
+
 v0.314 [설계](../../design/runtime-cri-original-launch-v0314.md)/[검증](../../evidence/runtime-cri-original-launch-v0314-2026-10-05.json):
 마지막 고정 소스 관련8파일 수집/실행/통과224/224/224·신규28, 비중복108/116 terminal exit0·실패/오류/건너뜀0·경고각2다.
 전체344파일8,203은 **collect-only**이며 전체 회귀 통과가 아니다. native offline race 최상위26/leaf123·parent 중복 합산 없음,
