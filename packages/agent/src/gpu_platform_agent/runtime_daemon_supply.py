@@ -31,10 +31,11 @@ from gpu_platform_agent.runtime_cri_peer import (
     socket_peer_handle,
 )
 from gpu_platform_agent.runtime_cri_transport import peer, receive, send
+from gpu_platform_agent.runtime_daemon_endpoint import OriginalDaemonEndpointReceipt
 from gpu_platform_agent.scoped_runc import file_bytes, file_identity, opened
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware, validate_current
 
-PROFILE = "gpu-platform-runtime-original-daemon-supply/v1"
+PROFILE = "gpu-platform-runtime-original-daemon-supply/v2"
 ROOT = "/var/lib/gpu-platform/runtime-custody/daemon-supply"
 LIMIT = 65536
 
@@ -59,9 +60,10 @@ def binary(value):
 class OriginalDaemonMember:
     """One installer-enrolled GPU member, prepared AFTER original shim start.
 
-    endpoint_reader supplies the ORIGINAL manager's receipt under its existing
-    creation lease, never a CID/argv-selected discovery callback. It returns a
-    pinned ManagedShimEndpoint. Other members use the SAME retained group origin;
+    endpoint_reader is the independently installed typed receipt port. It takes
+    ONLY the authenticated original daemon's post-Start endpoint, under the
+    existing creation lease, never CID/argv-selected discovery. Other members
+    use the SAME retained group origin;
     they cannot Connect again while the shared native map mutex may be held.
     Missing sandbox/app authority is not filled with a default-positive source.
     """
@@ -104,7 +106,16 @@ class OriginalDaemonMember:
             )
             check(target.allocation_binding_profile == INTENT and target.spec_sha256 == "0" * 64)
             check(target.binding.runtime_class is not None)
-            check(callable(endpoint_reader) and type(handoff) is dict and type(factory) is dict)
+            check(type(handoff) is dict and type(factory) is dict)
+            check(
+                type(endpoint_reader) is OriginalDaemonEndpointReceipt
+                and not endpoint_reader.attempted
+            )
+            check(
+                endpoint_reader.namespace == namespace
+                and endpoint_reader.target == target
+                and endpoint_reader.bundle == handoff["directory"]
+            )
             check(type(creator) is KernelProcessHandle)
             check(group_origin is None or type(group_origin) is ShimOrigin)
             check(not handoff.keys() & {"program", "image"})
@@ -183,6 +194,7 @@ class OriginalDaemonMember:
         self.creator.inspect()
         lease = self.factory["creation_lease"]
         with lease(self.target):
+            self.endpoint_reader.current()
             state = self.factory["current_reader"](self.target, "create")
             now = aware(self.factory["clock"]())
             validate_current(state, self.target, launch=False, now=now)
@@ -218,7 +230,7 @@ class OriginalDaemonMember:
         except Exception:
             self.errors.append(True)  # Never retain private exceptions.
 
-    def prepare(self, approved):
+    def prepare(self, approved, endpoint_receipt):
         check(self.pid == os.getpid())
         with self.mutex:
             check(type(approved) is bytes and 0 < len(approved) <= 32768)
@@ -227,6 +239,7 @@ class OriginalDaemonMember:
             self.current()
             lease = self.factory["creation_lease"]
             with lease(self.target):
+                self.endpoint_reader.accept(endpoint_receipt)
                 endpoint = self.endpoint_reader()
                 check(type(endpoint) is ManagedShimEndpoint)
                 check(
@@ -395,7 +408,7 @@ class OriginalDaemonOwner(_ListenerOwner):
                             and operation in {"begin", "current", "publish", "finish"}
                         )
                         extras = (
-                            {"approved_create"}
+                            {"approved_create", "original_endpoint"}
                             if operation == "publish"
                             else {"failed"}
                             if operation == "finish"
@@ -432,7 +445,9 @@ class OriginalDaemonOwner(_ListenerOwner):
                         else:
                             self._current()
                             if operation == "publish":
-                                self.member.prepare(binary(query["approved_create"]))
+                                self.member.prepare(
+                                    binary(query["approved_create"]), query["original_endpoint"]
+                                )
                             self._current()
                     held.inspect()
                     send(channel, reply, LIMIT)

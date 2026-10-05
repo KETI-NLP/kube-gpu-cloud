@@ -1,4 +1,34 @@
-# v0.322 현재 상태 — 원래 daemon 공급 통신→같은 Python 실행 owner
+# v0.323 현재 상태 — 원래 ShimInstance endpoint receipt 연결
+
+2026-10-05 KST, 기준 `412b5b3`, DB schema062. [설계](runtime-daemon-endpoint-v0323.md)와
+[검증](../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json)을 우선한다. 실제 원래 Start의 ShimInstance를 같은
+daemon→Python owner에 공급하고 namespace/CID/bundle/주소/version을 I/O 전후 대조한다. future bundle의 독립
+boot/ELF/namespaces 정책을 먼저 설치하고 같은 creator lease에서 원래 bootstrap raw/identity·socket을 대조한다.
+protocol v2의 receipt는 필수이며 callback/discovery fallback·교체/재작성/재채택·fresh member retry는 없다.
+기존 CAS/current/first factory/bootstrap/journal/usage·release/원장/Credit만 사용하며 새 양성 권위/회계/key/SQL은 없다.
+
+최종 고정 source11·관련17파일 **수집/실행/통과462/462/462**·실패/오류/건너뜀0이다. 비중복66/164/232의
+terminal exit0·경고2/3/4를 구분한다. source/JUnit/race/빌드/설치 hash는 연결된 검증을 우선한다.
+전체351파일8,387은 **수집만**이다. actual host의 이번 pytest·새 /tmp PG 잔여0·무관한 pytest1은 보존했다.
+native 전체5package race 검증 top54/leaf279·보조 no-op1 별도·신규 endpoint top3/leaf18 포함, 실제 upstream 연결
+race top4/leaf10 별도·daemon/shim 두 architecture static ELF/amd64 version·vet/mod verify/gofmt·Ruff/format6·mypy3·
+fresh offline wheel7/dependency31/console27·wheel-only24module/559payload를 확인했다. 보호63/원본11/동결45/capture/raw/
+Go manifests를 보존한다. program/current/creator/OS/BPF/GPU는 fixture·root 도착은 TEST rename이다.
+
+실패 driver의 deferred source Finish→owner drain을 보완했지만 병렬 정체 원인 해결은 아니다. 두 중간 묶음은 각각
+prepared/finished-denied 단계에서 실패1이며 단독 진단도 결과가 달랐다. 재실행 통과로 원인 해결을 주장하지 않는다.
+RC 부하/지연 재현·단계 진단은 남는다. timeout/권한 검사를 완화하지 않았다. ACK/pidfd/404/Pod 종료/누락/fixture는
+allocation/fence/물리 반환/Unknown·예약/Credit/slot 해제 증거가 아니다. 이번 actual pilot 접촉/변경·node exec/
+host privilege/runtime restart/Secret·자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0다. local DB는 새 /tmp PG다.
+과거 v0312 GET의 v0259 선언은 이번 재조회가 아니다. 운영 enrollment·전체 manager 복구·실제 GPU/LWS/P2/P3는 미수용이다.
+
+**다음 P1-O3: 중앙 approved UID/CID 운영 enrollment를 생성 전에 설치하고 sandbox/pause와 GPU app의 별도
+grouping·권한·전체 manager/listener/held handle/custody 수명·기존 bootstrap/journal 복구 및 부하/지연을 수용한다.**
+실패/응답 유실/경쟁/재시작/Unknown을 검사하며 완료한 receipt/protocol/capture·동일 승인은 반복하지 않는다.
+이어 allocation effect/result/Open·offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/
+중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/backup/restore/RPO/RTO·전체 실행 RC다. 첫 팀 배포판은 미완료다.
+
+## v0.322 이력 — 원래 daemon 공급 통신→같은 Python 실행 owner
 
 2026-10-05 KST, 기준 `57565aa`, DB schema062. [설계](runtime-daemon-bridge-v0322.md)와
 [검증](../evidence/runtime-daemon-bridge-v0322-2026-10-05.json)을 우선한다. 원래 daemon plugin에 고정 root의

@@ -95,7 +95,7 @@ def transform(raw):
 	// ORIGINAL finalized System mounts/options/stdio, after shim startup and
 	// features, before Task.Create. No second mounter or incoming approval.
 	if original != nil {
-		if original.Prepare(ctx, bundle.Path, opts) != nil {
+		if original.PrepareOriginal(ctx, bundle.Path, opts, shim) != nil {
 			return nil, daemonport.Rejected
 		}
 	}

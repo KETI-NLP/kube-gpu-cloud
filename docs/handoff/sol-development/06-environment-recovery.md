@@ -1,5 +1,21 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.323 [원래 ShimInstance receipt](../../design/runtime-daemon-endpoint-v0323.md)의 proof는 `/tmp/gp323.TIXoX6nV`0700이다.
+[검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json)의 source11·terminal/JUnit/race/ELF/offline/hash를 우선한다.
+v2 receipt를 포함한 동일 checksummed daemon·Python artifact를 함께 설치해야 한다. 운영 enrollment/중앙 UID/CID·독립
+boot/ELF/namespaces·원래 listener/kernel handles·sandbox/app 권한/grouping은 독립 입력이며 이번 설치 수용이 아니다.
+원래 bootstrap0644 bytes/identity·socket은 보존한다. failed accept/current 뒤 fresh member/port로 Unknown을 우회하지 않는다.
+Finish/drain은 metadata/owned duplicate만 닫고 원문/history/Unknown/예약/Credit/slot을 지우지 않는다. 전체 manager 복구는 남는다.
+새로운 source connection 정리 시험·별도 진단 통과는 중간 병렬 실패의 원인 해결이 아니다. RC 부하/지연 재현은 미완료다.
+이번 runtime serve/restart·node/host/권한·Secret/자격 목적지·pilot/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+local DB는 새 /tmp PG만 사용하며 보호63/원본11/동결45/capture/raw/Go manifests를 보존한다.
+최종 actual host의 이번 fixture pytest·새 /tmp PG 잔여0·무관한 pytest1 보존·무관한 프로세스 변경0을 확인했다.
+실제 설치 영향/rollback은 기존 승인과 대조하며 동일 승인·완료한 receipt/protocol/capture를 반복하지 않는다.
+다음 enrollment·sandbox/app·전체 manager
+수명/복구·allocation/Open/scoped 설치→실제 GPU/LWS 정산/다중 노드→동일 offline P2/P3·전체 RC다. 첫 배포판은 미완료다.
+
+## v0.322 이력
+
 v0.322 [원래 daemon 공급 통신→같은 Python owner](../../design/runtime-daemon-bridge-v0322.md)의 final proof는
 `/tmp/gp322.accept.2U3cOVcO`0700이다. [검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json)의 frozen15,
 native leaf261/race·upstream 연결 leaf10·whole8,357 수집만·static daemon/shim과 fresh offline 설치 증거를 우선한다.

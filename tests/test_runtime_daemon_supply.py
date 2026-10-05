@@ -63,11 +63,20 @@ def supply_setup(planned, *, self_peer=False):
                 owner_f.namespace(source_root)
                 owner_f.namespace(launch_root)
                 original = c.command(genesis[4], operation="approved")
+                endpoint = genesis[3].endpoint
+                endpoint_reader = module.OriginalDaemonEndpointReceipt(
+                    "k8s.io",
+                    genesis[0],
+                    endpoint.bundle,
+                    boot_id=endpoint.boot_id,
+                    executable_sha256=endpoint.executable_sha256,
+                    namespaces=endpoint.namespaces,
+                )
                 member = module.OriginalDaemonMember(
                     "k8s.io",
                     target=genesis[0],
                     options=base64.b64decode(original["options"]),
-                    endpoint_reader=lambda: genesis[3].endpoint,
+                    endpoint_reader=endpoint_reader,
                     handoff=genesis[1],
                     factory=genesis[2],
                     runtime_environment=args["runtime_environment"],
@@ -108,7 +117,7 @@ def supply_setup(planned, *, self_peer=False):
 
 
 @contextmanager
-def serving(owner, *, allow_rejection=False):
+def serving(owner, *, allow_rejection=False, finish=None):
     stop = threading.Event()
     with ThreadPoolExecutor(max_workers=1) as pool:
         task = pool.submit(owner.run, stop)
@@ -119,6 +128,8 @@ def serving(owner, *, allow_rejection=False):
                 stop.wait(0.001)
             yield task
         finally:
+            if finish is not None:
+                finish()  # Original test-driver deferred Finish, metadata ONLY.
             stop.set()
             try:
                 task.result(timeout=15)
@@ -137,7 +148,7 @@ def test_actual_local_source_publishes_same_owner_and_post_mount_first_factory(p
         owner.publish(root=str(records))
         record = records / "k8s.io" / (genesis[0].container_id + ".json")
         before = record.read_bytes(), record.stat().st_ino
-        with serving(owner):
+        with serving(owner, finish=lambda: command(genesis, "supply-finish")):
             assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
                 "rejected": False
             }
@@ -448,3 +459,18 @@ def test_source_publication_takes_metadata_before_original_creator_lease(planned
             assert work.result(timeout=15)
         assert entered.is_set() and not member.begun
         first_f.unclaimed(planned[0])
+
+
+def test_failed_test_driver_finishes_only_original_metadata_before_owner_drain(planned):
+    genesis = planned[0]
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        with pytest.raises(RuntimeError, match="test-driver-only"):
+            with serving(owner, finish=lambda: command(genesis, "supply-finish")):
+                assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
+                    "rejected": False
+                }
+                raise RuntimeError("test-driver-only")
+        assert member.finished and member.owner is None and owner.active == 0
+        assert owner.completed == 1 and member.begun
+        first_f.unclaimed(genesis)

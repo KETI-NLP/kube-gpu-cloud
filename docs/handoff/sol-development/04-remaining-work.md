@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.323 [원래 ShimInstance receipt](../../design/runtime-daemon-endpoint-v0323.md)는 실제 Start의 receipt를
+같은 member 경로로 연결하고 future bundle 독립 정책·same lease/current·원래 bootstrap/socket·한 시도를 유지한다.
+최종 관련 수·중간 실패와 native leaf279/race·upstream leaf10·offline console27/wheel-only24module/559payload·전체8,387
+수집만은 [검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json)을 우선한다. 관련 최종462/462/462이며
+중간 실패 원인은 미확정이다. 실제 설치/GPU 수용은 아니다.
+**다음 P1-O3는 중앙 approved UID/CID 운영 member enrollment를 생성 전에 설치하고 sandbox/pause와 GPU app의
+별도 grouping·권한 및 전체 manager/listener/held handle/custody 수명·기존 bootstrap/journal 복구를 수용하는 것**이다.
+실패/응답 유실/경쟁/재시작/Unknown·부하/지연 단계 진단을 검사한다. missing 입력을 incoming CID/양성 callback으로 채우지 않는다.
+완료한 receipt/protocol/capture·동일 승인은 반복하지 않는다. 이어 독립 allocation effect/result/Open·offline scoped 설치→
+실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/
+backup/restore/RPO/RTO·전체 실행 RC다. actual pilot/GPU/보존35DB 변경0·첫 배포판 미완료다.
+
+## v0.322 이력
+
 2026-10-05 v0.322 [원래 daemon 공급 통신→같은 Python owner](../../design/runtime-daemon-bridge-v0322.md)는
 고정 plugin LocalSource·실제 pinned kernel IPC와 기존 중앙 program/archive capture/launch/first factory를 연결했다.
 관련432통과·native 검증 leaf261/race·upstream 실제 연결 leaf10·static daemon/shim 두 architecture·offline console27/

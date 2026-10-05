@@ -16,7 +16,7 @@ import (
 	"gpu-platform-runtime-native/installed"
 )
 
-const SupplyProfile = "gpu-platform-runtime-original-daemon-supply/v1"
+const SupplyProfile = "gpu-platform-runtime-original-daemon-supply/v2"
 const SupplyRoot = "/var/lib/gpu-platform/runtime-custody/daemon-supply"
 
 // LocalSource is installed explicitly on the original TaskManager. The SAME
@@ -149,7 +149,11 @@ func (s *localSession) Publish(ctx context.Context, compiled *crihook.OriginalCr
 	if r.ID != s.scope.ID || r.Bundle != s.connection.Bundle() {
 		return Rejected
 	}
-	_, err := s.exchange(ctx, "publish", map[string]interface{}{"approved_create": base64.StdEncoding.EncodeToString(compiled.Wire())})
+	receipt, err := ReadOriginalEndpoint(ctx)
+	if err != nil || receipt.Namespace != s.scope.Namespace || receipt.ContainerID != r.ID || receipt.Bundle != r.Bundle {
+		return Rejected
+	}
+	_, err = s.exchange(ctx, "publish", map[string]interface{}{"approved_create": base64.StdEncoding.EncodeToString(compiled.Wire()), "original_endpoint": receipt.record()})
 	return err
 }
 

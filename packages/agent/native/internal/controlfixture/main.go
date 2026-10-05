@@ -10,6 +10,7 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -31,6 +32,14 @@ type taskFixture struct {
 	task.TTRPCTaskService
 	calls atomic.Int32
 }
+
+// Explicit original-manager fixture, not a production receipt discovery path.
+type originalShimFixture struct{ id, bundle, address string }
+
+func (f originalShimFixture) ID() string              { return f.id }
+func (f originalShimFixture) Namespace() string       { return "k8s.io" }
+func (f originalShimFixture) Bundle() string          { return f.bundle }
+func (f originalShimFixture) Endpoint() (string, int) { return "ttrpc+" + f.address, 3 }
 
 func (s *taskFixture) Connect(context.Context, *task.ConnectRequest) (*task.ConnectResponse, error) {
 	s.calls.Add(1)
@@ -131,14 +140,22 @@ func main() {
 			result["rejected"] = err != nil
 		case "supply-publish":
 			approved := originalCreate(target).Request()
+			var originalEndpoint struct {
+				Address string `json:"address"`
+			}
+			bootstrap, bootstrapErr := os.ReadFile(filepath.Join(target.Bundle, "bootstrap.json"))
+			if bootstrapErr != nil || json.Unmarshal(bootstrap, &originalEndpoint) != nil {
+				result["rejected"] = true
+				break
+			}
 			mounts := make([]mount.Mount, 0, len(approved.Rootfs))
 			for _, m := range approved.Rootfs {
 				mounts = append(mounts, mount.Mount{Type: m.Type, Source: m.Source, Target: m.Target, Options: m.Options})
 			}
-			result["rejected"] = supply == nil || supply.Prepare(context.Background(), target.Bundle, runtime.CreateOpts{
+			result["rejected"] = supply == nil || supply.PrepareOriginal(context.Background(), target.Bundle, runtime.CreateOpts{
 				Runtime: crihook.OriginalRuntime, TaskOptions: approved.Options, Rootfs: mounts,
 				IO: runtime.IO{Stdin: approved.Stdin, Stdout: approved.Stdout, Stderr: approved.Stderr, Terminal: approved.Terminal},
-			}) != nil
+			}, originalShimFixture{target.ID, target.Bundle, originalEndpoint.Address}) != nil
 		case "supply-finish":
 			result["rejected"] = supply == nil || supply.Finish(context.Background(), errors.New("fixture no actual native/GPU acceptance")) != nil
 		case "control", "launch-control", "installed-control":

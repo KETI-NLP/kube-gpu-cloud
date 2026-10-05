@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.322:** [원래 daemon 공급 통신→같은 Python owner](../../design/runtime-daemon-bridge-v0322.md)와
+**최신 v0.323:** [원래 ShimInstance receipt](../../design/runtime-daemon-endpoint-v0323.md)/
+[검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json). 실제 Start가 반환한 endpoint를 same owner에 공급한다.
+future bundle의 독립 정책·same lease/current·원래 bootstrap/socket·한 시도를 유지한다. protocol v2 metadata는
+GPU 권위/반환/정산이 아니다. native 검증 leaf279/race·upstream 연결 leaf10·offline console27/wheel-only24module/
+559payload·전체8,387 수집만이다. 관련462/462/462·비중복66/164/232의 최종 통과와 중간 실패는 증거에서 구분한다.
+actual pilot/GPU/보존35DB 변경0다.
+다음 중앙 UID/CID 운영 enrollment·sandbox/app grouping/권한·전체 manager 수명/복구·부하 재현→allocation/Open/scoped
+설치→실제 GPU/LWS 정산/다중 노드→동일 offline P2/P3/RC다. 완료한 receipt/protocol·같은 승인은 반복하지 않는다.
+
+**v0.322 이력:** [원래 daemon 공급 통신→같은 Python owner](../../design/runtime-daemon-bridge-v0322.md)와
 [검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json). 고정 plugin LocalSource·원래 pinned kernel IPC와
 같은 중앙 program/archive capture/PreCreateControl/launch/first factory를 연결한다. 기존 회계/key/journal을 재사용한다.
 native 검증 leaf261/race·upstream 실제 메서드 연결 leaf10·두 architecture static daemon/shim·fresh offline console27/

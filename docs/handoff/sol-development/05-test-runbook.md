@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.323 [설계](../../design/runtime-daemon-endpoint-v0323.md)/[검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json):
+`/tmp/gp323.TIXoX6nV`0700의 source11·비중복17파일/new66·a164·b232 terminal/JUnit/최종462/462/462를 대조한다.
+각 terminal exit0·경고2/3/4(기존 deprecation·직렬화 fixture·multithreaded fork)를 구분한다. 전체351파일8,387은
+수집만이다. endpoint29·driver cleanup1 신규 포함·same source 중간 두 묶음의 각65통과/1실패·단독 진단은 합계에 더하지 않는다.
+재실행 통과로 병렬 정체 원인을 해결했다고 보고하지 않는다. RC 부하/지연·단계 진단은 남는다. timeout/권한 완화는 없다.
+native 전체5package race 검증 top54/leaf279·보조 no-op1 별도·신규 receipt top3/leaf18, upstream 실제 연결 top4/leaf10은 별도다.
+cache 밖 pristine copy1,409·daemon/shim 두 architecture static ELF/amd64 version·vet/mod verify/gofmt·Ruff/format6·mypy3·
+fresh offline wheel7/dependency31/console27·wheel-only24module/559payload·보호63/원본11/동결45/capture/raw·docs/diff를 검사한다.
+future bundle/원래 receipt/schema/unsafe bootstrap/교체/32경쟁/전후 I/O 변조를 검증하며 actual GPU 권위는 fixture로 대체하지 않는다.
+actual pilot/node/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 다음 운영 enrollment·sandbox/app/manager 복구·부하 수용→
+allocation/Open/scoped 설치→실제 GPU/LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC다.
+
+## v0.322 이력
+
 v0.322 [설계](../../design/runtime-daemon-bridge-v0322.md)/[검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json):
 최종 source15·관련16파일432/432/432·실패/오류/건너뜀0이다. `/tmp/gp322.accept.2U3cOVcO`의 비중복176/256 두
 JUnit/terminal exit0/hash를 대조한다. 경고3/4는 기존 deprecation·직렬화 fixture·multithreaded fork 경고를 별도 기록한다.

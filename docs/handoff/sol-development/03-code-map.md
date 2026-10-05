@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.323 원래 ShimInstance receipt
+
+[설계](../../design/runtime-daemon-endpoint-v0323.md)/[검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json).
+
+- [endpoint.go](../../../packages/agent/native/daemonport/endpoint.go): 실제 원래 ShimInstance의 정확한 scope/bundle/endpoint/version 전후 snapshot, metadata-only context. [local_linux.go](../../../packages/agent/native/daemonport/local_linux.go)는 필수 v2 original_endpoint를 전달한다.
+- [runtime_daemon_endpoint.py](../../../packages/agent/src/gpu_platform_agent/runtime_daemon_endpoint.py): future bundle에 독립 정책 설치, same lease의 한 번-only receipt/원래 bootstrap raw·identity/socket ctime, 기존 ManagedShimEndpoint 사용·교체/재채택 거절. enrollment/권위/복구 설치기 아님.
+- [runtime_daemon_supply.py](../../../packages/agent/src/gpu_platform_agent/runtime_daemon_supply.py): typed port를 same member/current/lease/capture/control/first factory에 연결한다. opaque callback fallback 없음.
+- [build_runtime_daemon_overlay.py](../../../scripts/build_runtime_daemon_overlay.py), [task_manager_supply_test.go.tmpl](../../../scripts/runtime-daemon/task_manager_supply_test.go.tmpl): 실제 원래 Start의 shim 전달·upstream 연결의 receipt assertion. 다른 runtime/원래 manifests/cache 변경 없음.
+- [test_runtime_daemon_endpoint.py](../../../tests/test_runtime_daemon_endpoint.py), [test_runtime_daemon_supply.py](../../../tests/test_runtime_daemon_supply.py), [local_linux_test.go](../../../packages/agent/native/daemonport/local_linux_test.go): 신규 Python29+driver cleanup1/native leaf18·교체/재작성/32경쟁/future bundle·I/O 후 변조/필수 receipt. 원래 권한/current/GPU는 fixture이며 중간 실패·최종을 분리한다.
+
+다음 중앙 UID/CID 운영 enrollment·sandbox/app 분리·전체 manager/held handle/custody 수명·기존 복구 및 부하/지연 수용이다.
+
 ## v0.322 원래 daemon 공급 통신→같은 Python owner
 
 [설계](../../design/runtime-daemon-bridge-v0322.md)/[검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json).

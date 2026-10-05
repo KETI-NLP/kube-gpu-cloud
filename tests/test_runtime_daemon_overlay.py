@@ -36,7 +36,7 @@ def test_transform_requires_the_exact_original_source_and_generation_order(upstr
             b"opts.Rootfs = ai.System",
             b"m.manager.Start(",
             b"m.validateRuntimeFeatures(",
-            b"original.Prepare(",
+            b"original.PrepareOriginal(",
             b"shimTask.Create(ctx, opts)",
         ]
     ]

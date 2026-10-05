@@ -52,12 +52,16 @@ func (f *originalSupplyFixture) Begin(_ context.Context, ref daemonport.Scope) (
 }
 func (f *originalSupplyFixture) Current(context.Context) error                 { return f.currentErr }
 func (f *originalSupplyFixture) Policy() (crihook.OriginalCreatePolicy, error) { return f.policy, nil }
-func (f *originalSupplyFixture) Publish(_ context.Context, approved *crihook.OriginalCreate) error {
+func (f *originalSupplyFixture) Publish(ctx context.Context, approved *crihook.OriginalCreate) error {
 	f.mutex.Lock()
 	defer f.mutex.Unlock()
 	f.publish++
 	f.compiled = approved
 	request := approved.Request()
+	receipt, receiptErr := daemonport.ReadOriginalEndpoint(ctx)
+	if receiptErr != nil || receipt.Namespace != "k8s.io" || receipt.ContainerID != request.ID || receipt.Bundle != request.Bundle || receipt.Version != 3 || !strings.HasPrefix(receipt.Address, "unix://") {
+		f.t.Error("actual original ShimInstance endpoint was not supplied")
+	}
 	for _, name := range []string{"config.json", "bootstrap.json", "rootfs"} {
 		if _, err := os.Stat(filepath.Join(request.Bundle, name)); err != nil {
 			f.t.Errorf("original %s absent: %v", name, err)

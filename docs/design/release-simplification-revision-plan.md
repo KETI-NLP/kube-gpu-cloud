@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.323 [원래 ShimInstance receipt](runtime-daemon-endpoint-v0323.md)는 Start 뒤에만 존재하는
+endpoint를 같은 경로로 전달하여 설치 전 filesystem/opaque callback 의존을 없앴다. 독립 정책·same lease/current·
+원래 bootstrap/socket identity·전후 receipt 검사는 유지한다. v2는 필수이며 discovery/재채택/중복 회계는 없다.
+최종 수·중간 실패는 [검증](../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json)을 우선한다. 전체8,387은 수집만,
+actual pilot/GPU/보존35DB 변경0다. driver Finish 보완/재실행 통과를 병렬 정체 원인 해결로 올리지 않는다.
+다음 중앙 UID/CID 운영 enrollment·sandbox/app 분리·전체 manager 수명/복구·부하 재현→allocation/Open/scoped 설치→
+실제 GPU/동일 LWS 정산/다중 노드→동일 offline P2/P3·전체 RC다. 선택 기능·동일 승인을 반복하지 않는다.
+
+## v0.322 이력
+
 2026-10-05 v0.322 [원래 daemon 공급 통신→같은 Python owner](runtime-daemon-bridge-v0322.md)는
 고정 plugin의 LocalSource·원래 kernel-pinned 통신·기존 중앙 program/archive capture와 first owner를 연결한다.
 새 양성 권한 provider/allocator/회계/key/journal/SQL/console은 없고 기존 CAS/current/lease/one-attempt를 유지한다.
