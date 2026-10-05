@@ -1,5 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.318 [원래 daemon CreateOpts의 전체 요청 공급](../../design/runtime-original-create-v0318.md)의 final proof는
+`/tmp/gp318.UMX8ZhIh`다. [검증](../../evidence/runtime-original-create-v0318-2026-10-05.json)의 관련111통과·native
+검증 leaf203/race·두 architecture shim ELF/amd64 version·전체8,236 수집만을 우선한다. compiler는 pure metadata 공급이며
+새 listener/원문/key/journal/authority/회계·native 호출을 만들지 않는다. 기존 owner/current/bootstrap/Unknown을 유지한다.
+compilation은 original lease/mount activation 뒤에 하며 restart에서 snapshot으로 hook을 새로 등록하지 않는다.
+실제 sandbox/app·승인 program/image·daemon post-activation 공급 port와 manager 수명/권위/GPU 수용은 미완료다.
+실제 영향/권한/자격 목적지/restart/rollback은 기존 승인과 대조하며 동일 승인/완료한 compiler/late owner/publisher/wire를 반복하지 않는다.
+
+private proof ancestor0700·actual host UID/pidfd 검사를 유지한다. Python3.12.3 private dev bridge를 썼고 제품 Python/시험
+bytes가 같아 fresh wheel/console은 이번 재실행하지 않았다. actual host 이번 fixture pytest 잔여0·새 /tmp PG 잔여0다.
+다른 workspace의 pytest1은 종료/변경하지 않았다. 초기 global 잔여0 assertion 거절과 문자열 진단 오탐을 최종 argv token
+검사와 분리하며 전 host의 pytest0라고 주장하지 않는다. 보호63/원본11/동결45/capture/raw/Go manifests를 보존한다.
+보존35DB 기동/migrate0·actual pilot 접촉/변경/host runtime/Secret/자격 목적지/GPU/managed DB 변경0이다.
+이전 v0312 GET의 v0259 선언은 이번 재조회가 아니다. 다음 actual creator/program/image/sandbox/app/manager 조립·
+allocation/Open/offline scoped 설치→실제 GPU/전체 반환/같은 LWS 비영 정산/다중 노드·동일 P2/P3·고정 전체 RC가 남는다.
+
+## v0.317 이력
+
 v0.317 [late CRI owner 복원](../../design/runtime-cri-recovery-v0317.md)의 최종 local proof는
 `/tmp/gp317.accepted.CLjz7fbW`, offline wheel/install은 `/tmp/gp317.djcabCMN/final`이다.
 wheel build 제품 source와 최종 source는 같으며 차이는 포장하지 않는 시험 파일뿐이다.

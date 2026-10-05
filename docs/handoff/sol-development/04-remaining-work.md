@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.318 [원래 daemon CreateOpts의 전체 요청 공급](../../design/runtime-original-create-v0318.md)은
+공식 generated request/별도 native 옵션·원래 fallback·mount/stdio/unknown·불변 사본을 기존 launch/hook에 공급한다.
+관련111·native 검증 leaf203/race(신규 leaf37 포함)·offline 두 architecture shim ELF/amd64 version·전체8,236 수집만은
+[검증](../../evidence/runtime-original-create-v0318-2026-10-05.json)을 우선한다. 실제 pilot/GPU/보존35DB 변경0다.
+local compiler가 실제 sole creator/daemon 준비 port·program/image/sandbox/app·manager/GPU/P2/P3 수용은 아니다.
+**다음 P1-O3는 원래 daemon mount activation 후의 실제 공급 port에 central-approved program/image와 준비 입력을
+연결하고 sandbox/app의 구분된 준비/권한·listener/held handle/custody의 실제 manager 수명을 조립하는 것**이다.
+완료한 compiler/late owner/publisher/wire와 같은 승인/metadata를 반복하지 않는다. 이어 독립 allocation effect/result/
+Open·checksummed offline native bundle/scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/
+중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/backup/restore/RPO/RTO·고정 전체 실행 RC가 남는다.
+actual 작업 전 exact 환경/권한/영향/자격 목적지/restart/rollback을 기존 승인과 대조한다. 첫 팀 배포판은 미완료다.
+
+## v0.317 이력
+
 2026-10-05 v0.317 [원래 signed bootstrap late CRI owner 복원](../../design/runtime-cri-recovery-v0317.md)은
 기존 GPUNode/중앙 권한/held shim pidfd/listener를 연결한다. 관련25파일778통과·신규20·native 검증 leaf166/race·
 offline console27/wheel-only19module/554payload·전체8,236 수집만은

@@ -16,6 +16,8 @@ import (
 
 	"github.com/containerd/containerd/api/runtime/task/v3"
 	"github.com/containerd/containerd/api/types/runc/options"
+	"github.com/containerd/containerd/v2/core/mount"
+	"github.com/containerd/containerd/v2/core/runtime"
 	"github.com/containerd/ttrpc"
 	"golang.org/x/sys/unix"
 	"google.golang.org/protobuf/proto"
@@ -35,6 +37,23 @@ func (s *taskFixture) Connect(context.Context, *task.ConnectRequest) (*task.Conn
 }
 func (s *taskFixture) Create(context.Context, *task.CreateTaskRequest) (*task.CreateTaskResponse, error) {
 	return nil, errors.New("fixture has no native/GPU authority")
+}
+
+// Original fixture daemon inputs, prepared independently of any incoming
+// native request. The PRODUCT compiler supplies the complete wire; the fixture
+// policy/creator/rootfs remain synthetic and never provide GPU authority.
+func originalCreate(target crihook.Target) *crihook.OriginalCreate {
+	policy := &options.Options{BinaryName: "/original/approved-binary", Root: "/original/runc-root"}
+	opts, _ := anypb.New(policy)
+	value, err := crihook.CompileOriginalCreate(target, runtime.CreateOpts{
+		Runtime: crihook.OriginalRuntime, RuntimeOptions: opts,
+		Rootfs: []mount.Mount{{Type: "bind", Source: "/original/rootfs", Options: []string{"ro", "rbind"}}},
+		IO:     runtime.IO{Stdin: "/original/in", Stdout: "/original/out", Stderr: "/original/error"},
+	}, crihook.OriginalCreatePolicy{Role: crihook.GPUApplication, Options: policy})
+	if err != nil {
+		panic("original fixture preparation failed")
+	}
+	return value
 }
 func main() {
 	if len(os.Args) != 4 {
@@ -93,9 +112,7 @@ func main() {
 				result["child"] = child.Process.Pid
 			}
 		case "approved":
-			opts, _ := anypb.New(&options.Options{BinaryName: "/original/approved-binary", Root: "/original/runc-root"})
-			raw, _ := proto.Marshal(&task.CreateTaskRequest{ID: target.ID, Bundle: target.Bundle, Options: opts})
-			result["approved_create"] = base64.StdEncoding.EncodeToString(raw)
+			result["approved_create"] = base64.StdEncoding.EncodeToString(originalCreate(target).Wire())
 		case "control", "launch-control", "installed-control":
 			mutex.Lock()
 			allowed := state == "idle"
@@ -123,8 +140,7 @@ func main() {
 						set("error")
 						return
 					}
-					opts, _ := anypb.New(&options.Options{BinaryName: "/original/approved-binary", Root: "/original/runc-root"})
-					approved := &task.CreateTaskRequest{ID: target.ID, Bundle: target.Bundle, Options: opts}
+					approved := originalCreate(target).Request()
 					denied := errors.New("fixture has no native/GPU authority")
 					unmarshal := func(value interface{}) error {
 						request, ok := value.(*task.CreateTaskRequest)

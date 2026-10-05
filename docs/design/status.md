@@ -1,4 +1,32 @@
-# v0.317 현재 상태 — 원래 signed bootstrap의 late CRI owner 복원
+# v0.318 현재 상태 — 원래 containerd 입력의 전체 native 요청 공급
+
+2026-10-05 KST, 기준 `a1d7795`, DB schema062. [설계](runtime-original-create-v0318.md)와
+[검증](../evidence/runtime-original-create-v0318-2026-10-05.json)을 우선한다. 원래 daemon의 최종 CreateOpts에서
+공식 generated 전체 요청을 만들어 기존 OriginalLaunch/NewNative에 공급한다. 별도 설치 옵션 전체 대조·원래
+TaskOptions 우선순위/nil-vs-empty·mount/stdio/unknown 보존·deep snapshot·32경쟁/불확실 latch를 검사한다.
+sandbox/CPU를 GPU 앱 scope에 자동 등록하지 않는다. 새 권위/회계/journal/key/SQL/의존성/console은 없다.
+
+고정 소스 Python 관련5파일 **수집/실행/통과111/111/111**·실패/오류/건너뜀0·경고2다.
+native 전체4package race 검증 top39/leaf203 통과(보조 no-op1 별도, 신규 leaf37 포함)·vet/mod verify/gofmt,
+offline amd64/arm64 static shim ELF build·amd64 version 통과다. 전체 Python346파일8,236은 **수집만**이다.
+Python 제품/시험 bytes가 같으므로 fresh wheel/console·Ruff/mypy는 이번 재실행하지 않았다.
+보호63/원본11/동결45/capture/raw·Go manifests·unrelated package bytes와 diff를 확인했다.
+actual 개발 host의 **이번 fixture pytest 잔여0**·새 /tmp PG 잔여0이다. 다른 workspace pytest1은 보존했으며
+초기 global audit 거절과 진단 substring 오탐을 최종 token 기반 scope 검사와 분리한다. 보존35DB 기동/migrate0다.
+
+compiler/Go→Python 전달·kernel·기존 owner/current/journal 회귀는 local 증거다. creator/승인 program/image/
+rootfs·양성 정책/OS/BPF/GPU는 fixture이며 실제 sole creator/daemon 공급 port/sandbox/GPU/전체 manager crash/P2/P3
+수용은 아니다. 이번 pilot 접촉/변경·node exec/host privilege/runtime restart/Secret/자격 목적지/GPU/managed DB 변경0이다.
+과거 제품 선언 v0259는 v0312 GET이고 이번 재조회하지 않았다. 첫 팀 배포판은 아직 미완료다.
+
+**다음 P1-O3는 원래 daemon의 mount activation 후 공급 port에 실제 승인 program/image·준비 입력을 연결하고,
+sandbox/app의 구분된 준비·권한 및 원래 listener/held handle/custody의 실제 manager 수명을 조립하는 것**이다.
+완료한 compiler/late owner/publisher/wire·동일 승인은 반복하지 않는다. 이어 독립 allocation effect/result/Open·
+checksummed offline native bundle/scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 중앙 정산/다중 노드/진척/ETA/
+중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/backup/restore/RPO/RTO·고정 전체 실행 RC다.
+실제 작업 전 exact 환경/영향/권한/자격 목적지/restart/rollback을 기존 승인과 대조한다.
+
+## v0.317 이력 — 원래 signed bootstrap의 late CRI owner 복원
 
 2026-10-05 KST, 기준 `fdc71db`, DB schema062. [설계](runtime-cri-recovery-v0317.md)와
 [검증](../evidence/runtime-cri-recovery-v0317-2026-10-05.json)을 우선한다. 기존 GPUNode/bootstrap/journal/key·

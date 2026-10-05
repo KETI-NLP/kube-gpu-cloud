@@ -122,7 +122,7 @@ func TestNativeApprovalSnapshotCannotBeRebased(t *testing.T) {
 }
 
 func TestUnsafeOriginalNativeConfigurationRejectsStartup(t *testing.T) {
-	for _, name := range []string{"nil", "no-options", "foreign-options", "default-binary", "relative-binary", "default-root", "relative-root", "systemd", "tty", "checkpoint"} {
+	for _, name := range []string{"nil", "no-options", "foreign-options", "default-binary", "relative-binary", "nul-binary", "default-root", "relative-root", "nul-root", "systemd", "tty", "checkpoint"} {
 		t.Run(name, func(t *testing.T) {
 			r := approvedRequest(t)
 			opts := new(options.Options)
@@ -138,10 +138,14 @@ func TestUnsafeOriginalNativeConfigurationRejectsStartup(t *testing.T) {
 				opts.BinaryName = ""
 			case "relative-binary":
 				opts.BinaryName = "runc"
+			case "nul-binary":
+				opts.BinaryName += "\x00"
 			case "default-root":
 				opts.Root = ""
 			case "relative-root":
 				opts.Root = "relative"
+			case "nul-root":
+				opts.Root += "\x00"
 			case "systemd":
 				opts.SystemdCgroup = true
 			case "tty":

@@ -6,6 +6,7 @@ import (
 	"github.com/containerd/ttrpc"
 	"google.golang.org/protobuf/proto"
 	"path/filepath"
+	"strings"
 )
 
 // NativeDecode uses the SAME upstream generated message as the native task
@@ -29,13 +30,7 @@ func NativeDecode(unmarshal ttrpc.Unmarshaler) (Target, error) {
 // installed creator supplies it under its original lease; Current still checks
 // OCI/image/mounts/central permission. No new allocation grant is manufactured.
 func NewNative(approved *task.CreateTaskRequest, prepare Prepare) (*Hook, error) {
-	if approved == nil || approved.Options == nil || approved.Terminal || approved.Checkpoint != "" || approved.ParentCheckpoint != "" {
-		return nil, rejected
-	}
-	value := new(options.Options)
-	if approved.Options.UnmarshalTo(value) != nil || value.SystemdCgroup ||
-		!filepath.IsAbs(value.BinaryName) || filepath.Clean(value.BinaryName) != value.BinaryName ||
-		!filepath.IsAbs(value.Root) || value.Root == "/" || filepath.Clean(value.Root) != value.Root {
+	if validateNativeRequest(approved) != nil {
 		return nil, rejected
 	}
 	snapshot := proto.Clone(approved).(*task.CreateTaskRequest)
@@ -51,4 +46,19 @@ func NewNative(approved *task.CreateTaskRequest, prepare Prepare) (*Hook, error)
 		hook.nativeApproved = true
 	}
 	return hook, err
+}
+
+// Same native profile at the original compiler and receiving hook. Program,
+// image and current permission stay in the original Python handoff/factory.
+func validateNativeRequest(approved *task.CreateTaskRequest) error {
+	if approved == nil || approved.Options == nil || approved.Terminal || approved.Checkpoint != "" || approved.ParentCheckpoint != "" {
+		return rejected
+	}
+	value := new(options.Options)
+	if approved.Options.UnmarshalTo(value) != nil || value.SystemdCgroup ||
+		!filepath.IsAbs(value.BinaryName) || filepath.Clean(value.BinaryName) != value.BinaryName || strings.ContainsRune(value.BinaryName, 0) ||
+		!filepath.IsAbs(value.Root) || value.Root == "/" || filepath.Clean(value.Root) != value.Root || strings.ContainsRune(value.Root, 0) {
+		return rejected
+	}
+	return nil
 }

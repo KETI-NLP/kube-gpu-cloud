@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.318 원래 daemon 입력의 전체 native 요청 공급
+
+[설계](../../design/runtime-original-create-v0318.md)/[검증](../../evidence/runtime-original-create-v0318-2026-10-05.json).
+
+- [crihook/original_create.go](../../../packages/agent/native/crihook/original_create.go): 공식 runtime.CreateOpts/generated request·TaskOptions precedence·별도 native options/명시 GPU role·bounded immutable Request/Wire 공급. 권위/회계/최초 요청 채택 없음.
+- [crihook/native.go](../../../packages/agent/native/crihook/native.go): 기존 compiler/hook 공통 native profile와 NUL BinaryName/root 거절; 전체 승인 snapshot/같은 native payload 유지.
+- [crihook/precreate.go](../../../packages/agent/native/crihook/precreate.go): 기존 target 검사 공유; attempt/scope/native/Unknown 수명 그대로.
+- [crihook/original_create_test.go](../../../packages/agent/native/crihook/original_create_test.go): 신규 compiler leaf35·원래 모든 필드/옵션/fallback/size/role/확장/사본32경쟁·같은 native32경쟁/uncertainty latch. 기존 native guard에 NUL leaf2 추가.
+- [internal/controlfixture/main.go](../../../packages/agent/native/internal/controlfixture/main.go): 수동 빈 요청 대신 제품 compiler의 원래 fixture mount/stdio/options 전체를 기존 Python 경로에 공급. 실제 issuer/creator/GPU는 아님.
+
+관련5파일111통과·native 전체 검증 leaf203/race·전체8,236 수집만이다. 실제 post-activation daemon 공급 port/
+승인 program/image·sandbox/app·manager 수명과 allocation/Open/scoped 설치·GPU/정산/P2/P3는 남아 있다.
+
 ## v0.317 원래 signed bootstrap의 late CRI owner 복원
 
 [설계](../../design/runtime-cri-recovery-v0317.md)/[검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json).

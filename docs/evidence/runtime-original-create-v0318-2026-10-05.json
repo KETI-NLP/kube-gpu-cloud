@@ -1,0 +1,187 @@
+{
+  "profile": "gpu-platform-development-verification/v0318",
+  "development_version": "v0.318",
+  "date_kst": "2026-10-05",
+  "recorded_utc": "2026-10-05 05:24:23 UTC",
+  "baseline_commit": "a1d7795",
+  "schema": 62,
+  "private_proof_directory": "/tmp/gp318.UMX8ZhIh",
+  "scope": "local original daemon CreateOpts compiler; actual sole creator/GPU/first-team release NOT accepted",
+  "source_sha256": {
+    "packages/agent/native/crihook/native.go": "eb3fa8c935fd2ae9d38456edcd3a912c30ce7ce8e21df075c2154e90257c16ec",
+    "packages/agent/native/crihook/native_test.go": "d138fbb22d6896ea0ffabf9c9145bf7c3ec0b225a0fd5320e65c2b685a500472",
+    "packages/agent/native/crihook/original_create.go": "d52ca6991c122af0d50d28778bd983339f93fce069beb0bb712cb9fef8b25268",
+    "packages/agent/native/crihook/original_create_test.go": "d60c929d57edba82f93e0ccdcf62b4f7734801ca48fcb3e15eda5217939eefa3",
+    "packages/agent/native/crihook/precreate.go": "9e9aeff48e26f437d54a4bfc56a96b0440015e19cda50bbc67db98b4b74621d1",
+    "packages/agent/native/internal/controlfixture/main.go": "867032d55009774cfb9d5123e5576b7f4eca3d6d39b994f31c8c7d2f55f50445"
+  },
+  "original_contract": {
+    "containerd": "v2.2.3",
+    "containerd_api": "v1.10.0",
+    "source_files_sha256": {
+      "core/runtime/v2/shim.go": "9c846d52e22203dfcf1eb48e332ea7aea6acda5623a70bbbf618ed7dd006a6d9",
+      "core/runtime/v2/task_manager.go": "487e2f78b4ae51b0163f35e48d006e7a889b4a6d3ea86e1bcf8530b5a25a3f35",
+      "core/runtime/runtime.go": "2bc28a3f874c24657c79315adf33ec856c129132354286ccc45f58e32da4ddfb"
+    },
+    "mount_activation_before_compilation_required": true,
+    "original_creation_lease_required": true,
+    "options_policy_independent_of_incoming_request": true,
+    "compiler_creates_authority": false,
+    "compiler_validates_actual_program_image": false,
+    "gpu_application_role_explicit": true,
+    "sandbox_cpu_role_auto_enrollment": false,
+    "original_daemon_production_supply_port_installed": false,
+    "program_image_mount_stdio_creator_policy": "fixtures in this local proof; actual existing handoff/factory remains mandatory"
+  },
+  "native": {
+    "exit_code": 0,
+    "tested_packages": [
+      "gpu-platform-runtime-native/cmd/containerd-shim-gpu-platform-v1",
+      "gpu-platform-runtime-native/scopedshim",
+      "gpu-platform-runtime-native/crihook",
+      "gpu-platform-runtime-native/installed"
+    ],
+    "top_level_go_pass_events": 40,
+    "leaf_go_pass_events": 204,
+    "test_and_subtest_go_pass_events": 222,
+    "helper_entry_no_assertions": 1,
+    "validation_top_level_passed": 39,
+    "validation_leaf_passed": 203,
+    "race_log_sha256": "f100a49113eb8e61db5826bed314f6d980941efbd69d493023abe881b332984c",
+    "vet": true,
+    "mod_verify": true,
+    "gofmt": true,
+    "artifacts": [
+      {
+        "os": "linux",
+        "arch": "amd64",
+        "bytes": 14516408,
+        "sha256": "bd2df0acda020ec64b77b1643f45e2f307f1947664389ba382abcc4be6f17fa0",
+        "static_ELF": true,
+        "executed_version_only": true,
+        "build_info_sha256": "91f392f762b839bf389e438b5391fe8ea227ad268fd4c6a912cfbac3740a2002"
+      },
+      {
+        "os": "linux",
+        "arch": "arm64",
+        "bytes": 13697208,
+        "sha256": "b30f0de22a0671990a5aadd566d05547775d3e7e9caa2c20f67e0e835342caa1",
+        "static_ELF": true,
+        "executed_version_only": false,
+        "build_info_sha256": "831e7ec745face846be6da6649404d01d33b0e57a0434daac000be13782883a3"
+      }
+    ],
+    "amd64_version_exit": 0,
+    "version_log_sha256": "f7ea479f0d87fd45a510c384219bf78eb4f3b2b15fd15bcf5a828b8681c10b2c",
+    "actual_containerd_create": false,
+    "actual_gpu": false
+  },
+  "native_new_validation": {
+    "top_level": 6,
+    "leaf": 37,
+    "detail": "35 new compiler leaf cases plus 2 NUL rejection cases in the existing receiving native guard; already included in final 203"
+  },
+  "related_python": {
+    "test_files": [
+      "tests/test_runtime_cri_control.py",
+      "tests/test_runtime_cri_launch.py",
+      "tests/test_runtime_cri_launch_owner.py",
+      "tests/test_runtime_cri_recovery.py",
+      "tests/test_runtime_cri_origin.py"
+    ],
+    "collected": 111,
+    "executed": 111,
+    "passed": 111,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 176.347,
+    "junit_sha256": "63b3a7f0d2545211c75a43a0a038ecc3e44ece91a81fb2bb4833e63019bc6057",
+    "exit_code": 0
+  },
+  "whole_python_collection": {
+    "files": 346,
+    "collected": 8236,
+    "executed": 0,
+    "passed": 0,
+    "collection_only": true
+  },
+  "python_environment": {
+    "interpreter": "/usr/bin/python3 (3.12.3), private dev venv /tmp/gp316.YkE6Uto3/devsafe",
+    "dependency_bridge": "explicit private .pth dev bridge to existing locked repo venv; inherited by child fixture CLI",
+    "original_kernel_UID_checks_preserved": true,
+    "private_fixture_ancestor_mode": "0700",
+    "product_Python_and_test_bytes_changed": false,
+    "fresh_wheel_install_console_verification_executed": false
+  },
+  "protected": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "native_Go_manifests_unchanged": true,
+    "all_Python_product_and_test_bytes_unchanged": true,
+    "retained35DB_start_migrate": 0
+  },
+  "host_process_audit": {
+    "actual_host": true,
+    "fresh_tmp_PG_processes": 0,
+    "this_fixture_pytest_processes": 0,
+    "unrelated_pytest_processes_observed": 1,
+    "unrelated_processes_changed": 0,
+    "retained35DB_start_migrate": 0
+  },
+  "intermediate_not_added": {
+    "first_focus_go_test": "passed on pre-final source; excluded from final native totals",
+    "first_patch_application": "context mismatch rejected before edits; not a test execution",
+    "first_global_process_audit": "assertion failed because another workspace had an active pytest; no process/DB cleanup attempted",
+    "process_diagnostic": "a command-string substring also matched the diagnostic command itself; final audit uses /proc argv tokens",
+    "corrected_audit": "this fixture terminal exit0/remaining0; unrelated pytest retained, NOT a claim of global pytest remaining0"
+  },
+  "quality": {
+    "go_race": true,
+    "go_vet": true,
+    "go_mod_verify": true,
+    "gofmt": true,
+    "diff_check": true,
+    "manual_change_review": true,
+    "Python_ruff_mypy_rerun": false,
+    "reason": "no Python product/test/dependency changes",
+    "document_validation": {
+      "docs/design": {
+        "files": 367,
+        "local_links": 3327,
+        "errors": []
+      },
+      "docs/handoff/sol-development": {
+        "files": 9,
+        "local_links": 969,
+        "errors": []
+      }
+    }
+  },
+  "external": {
+    "pilot_contact": 0,
+    "pilot_mutation": 0,
+    "node_exec": 0,
+    "host_privilege_change": 0,
+    "runtime_restart": 0,
+    "Secret_read_or_change": 0,
+    "credential_destination_change": 0,
+    "managed_DB_change": 0,
+    "retained35DB_start_or_migrate": 0,
+    "actual_allocation_fence_authority_accepted": false,
+    "actual_gpu_or_physical_return_accepted": false,
+    "same_LWS_nonzero_settlement_accepted": false,
+    "actual_containerd_sandbox_application_accepted": false,
+    "full_manager_crash_accepted": false,
+    "P2_formal_same_installation_journey_accepted": false,
+    "P3_acceptance_or_full_regression_accepted": false,
+    "previous_pilot_declaration": "v0259 from v0312 historical GET; not re-read here"
+  },
+  "remaining": {
+    "next_ticket": "P1-O3 original daemon post-activation supply port + actual approved program/image; separate sandbox/application preparation/permissions and retained manager lifetime assembly",
+    "follow_on": "independent allocation effect/result/Open; checksummed offline native bundle/scoped installation; actual GPU all-generation/thread/FD/context/DMA return and same LWS nonzero central settlement/multinode/progress/ETA/stop/drain; P2 same offline installation formal journey; P3 deployment/failure/upgrade/backup/restore/RPO/RTO/full RC",
+    "first_team_release_complete": false
+  }
+}

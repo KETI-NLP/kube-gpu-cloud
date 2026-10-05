@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.317:** [원래 signed bootstrap late CRI owner 복원](../../design/runtime-cri-recovery-v0317.md)과
+**최신 v0.318:** [원래 daemon CreateOpts의 전체 요청 공급](../../design/runtime-original-create-v0318.md)과
+[검증](../../evidence/runtime-original-create-v0318-2026-10-05.json). 공식 generated request/별도 설치 옵션·원래 fallback/
+mount/stdio/unknown·deep snapshot을 기존 OriginalLaunch/NewNative에 연결한다. 관련111·native 검증 leaf203/race·
+offline 두 architecture ELF/amd64 version·전체8,236 수집만이다. Python bytes가 같아 fresh wheel/console은 재실행하지 않았다.
+actual pilot/GPU/보존35DB 변경0·첫 배포판 미완료다. 다음 actual daemon post-activation 공급 port·승인 program/image/
+sandbox와 app의 구분된 준비·권한/manager 수명→allocation/Open/offline scoped 설치→실제 GPU/정산/다중 노드→P2/P3/RC다.
+완료한 compiler/late owner/publisher/wire·동일 승인은 반복하지 않는다.
+
+**v0.317 이력:** [원래 signed bootstrap late CRI owner 복원](../../design/runtime-cri-recovery-v0317.md)과
 [검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json). 기존 GPUNode/권한/held shim pidfd/listener/journal을
 연결하고 Known/Unresolved 재실행·새 PID/launch 채택을 하지 않는다. inspect→dup 경쟁·권한 I/O 교체·32경쟁·drain을 검사했다.
 관련25파일778통과·신규20·native 검증 leaf166/race(보조1별도)·offline console27/wheel-only19module/554payload다.

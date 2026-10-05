@@ -52,10 +52,14 @@ type Hook struct {
 	nativeApproved bool // Only NewNative can set this complete-original-request guard.
 }
 
+func validTarget(target Target) bool {
+	return containerID.MatchString(target.ID) && filepath.IsAbs(target.Bundle) &&
+		filepath.Clean(target.Bundle) == target.Bundle && filepath.Base(target.Bundle) == target.ID &&
+		!strings.ContainsRune(target.Bundle, 0)
+}
+
 func New(target Target, decode Decode, prepare Prepare) (*Hook, error) {
-	if !containerID.MatchString(target.ID) || !filepath.IsAbs(target.Bundle) ||
-		filepath.Clean(target.Bundle) != target.Bundle || filepath.Base(target.Bundle) != target.ID ||
-		strings.ContainsRune(target.Bundle, 0) || decode == nil || prepare == nil {
+	if !validTarget(target) || decode == nil || prepare == nil {
 		return nil, rejected
 	}
 	return &Hook{target: target, decode: decode, prepare: prepare}, nil

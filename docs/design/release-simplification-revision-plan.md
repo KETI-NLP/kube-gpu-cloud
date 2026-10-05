@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.318 [원래 daemon CreateOpts의 전체 요청 공급](runtime-original-create-v0318.md)은 기존
+OriginalLaunch/NewNative/current/factory/journal·중앙 회계 경로를 유지한다. 원래 공식 생성 규칙/별도 옵션 정책·
+mount/stdio/unknown·불변 snapshot/경쟁/불확실성과 sandbox 자동 등록 거절을 검사한다.
+관련111·native 검증 leaf203/race·offline 두 architecture shim ELF/amd64 version·전체8,236 수집만은
+[검증](../evidence/runtime-original-create-v0318-2026-10-05.json)에 있다. 실제 pilot/GPU/보존35DB 변경0다.
+실제 daemon 공급 port/승인 program/image·sandbox/app 준비·manager 수명 조립은 미완료이며 compiler를
+실제 authority/GPU 수용으로 올리지 않는다. 다음 이 실제 조립→allocation/Open/offline scoped 설치→실제 GPU/
+같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 RC다. 완료한 compiler/late owner/publisher/wire·같은 승인과
+metadata를 반복하지 않고 선택 기능·fixture로 첫 팀 배포판 종료 기준을 낮추지 않는다.
+
+## v0.317 이력
+
 2026-10-05 v0.317 [원래 signed bootstrap late CRI owner 복원](runtime-cri-recovery-v0317.md)은
 기존 handler/GPU gate/중앙 권한/held shim/listener/journal을 조립하고 새 key/권위/회계/SQL/console을 만들지 않는다.
 Known/Unresolved 재실행 없음·권한 교체·32경쟁·source 단절·stop/drain·원래 shim 사망·inspect→dup 경쟁을 검사했다.

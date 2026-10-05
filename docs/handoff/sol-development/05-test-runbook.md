@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.318 [설계](../../design/runtime-original-create-v0318.md)/[검증](../../evidence/runtime-original-create-v0318-2026-10-05.json):
+최종 고정 source Python control/launch/launch_owner/recovery/origin 관련5파일111/111/111·실패/오류/건너뜀0·경고2다.
+native 전체4package race 검증 top39/leaf203·보조 no-op1 별도·신규 leaf37 포함, vet/mod verify/gofmt,
+offline amd64/arm64 static shim ELF와 amd64 version을 확인한다. 전체 Python346파일8,236은 수집만이다.
+공식 모든 필드·TaskOptions 우선순위/nil-vs-empty/default 우회/정책 옵션 전체/restore/role/한도/NUL/확장·deep copy와
+사본32경쟁/같은 Group32경쟁·native 오류 뒤 latch·producer snapshot 교체를 검사한다. 기존 Go/Python/kernel/owner
+경로를 제품 compiler bytes로 회귀하며 실제 creator/정책/OS/BPF/GPU는 fixture다.
+private proof `/tmp/gp318.UMX8ZhIh`는0700이며 system Python3.12.3의 기존 private dev bridge를 사용한다.
+native compiler/cache는 오프라인 `GOPROXY=off/GOSUMDB=off/GOTOOLCHAIN=local/-mod=readonly`다.
+Python 제품/시험 bytes·Go manifests·보호63/원본11/동결45/capture/raw를 유지했고 fresh wheel/console·Ruff/mypy는 재실행하지 않았다.
+actual host의 이번 fixture pytest 잔여0·새 /tmp PG 잔여0이며 다른 workspace pytest1은 보존했다. 초기 global audit
+거절/substring 진단 오탐은 최종 /proc argv token scope 검사와 분리한다. 보존35DB 기동/migrate0·pilot 접촉/변경0다.
+다음 actual post-activation daemon 공급 port/program/image/sandbox/app/manager 조립·allocation/Open/offline scoped 설치→
+실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC를 검증한다.
+
+## v0.317 이력
+
 v0.317 [설계](../../design/runtime-cri-recovery-v0317.md)/[검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json):
 관련25파일 수집/실행/통과778/778/778·신규20·비중복433/345 terminal exit0·실패/오류/건너뜀0·경고각2다.
 전체346파일8,236은 수집만이다. native 전체4package race 검증 top33/leaf166·보조1 별도,
