@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.318:** [원래 daemon CreateOpts의 전체 요청 공급](../../design/runtime-original-create-v0318.md)과
+**최신 v0.319:** [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](../../design/runtime-cri-inputs-v0319.md)와
+[검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json). 같은 중앙 현재 권한/원래 draft·creator lease/
+current/bundle·기존 ServingProgram/ImageRootfs를 연결한다. custody/hash를 가짜로 만들거나 실행 grant를 주지 않는다.
+관련29파일943통과·신규47·native 검증 leaf203/race·offline console27/wheel-only21module/556payload다.
+전체8,283은 수집만·actual pilot/GPU/보존35DB 변경0·첫 배포판 미완료다. 다음 actual daemon post-activation
+공급 port/handoff/launch owner·sandbox/app 분리·manager 수명→allocation/Open/offline scoped 설치→실제 GPU/
+같은 LWS 정산/다중 노드→P2/P3/RC다. 완료한 중앙 draft 공급/image 준비·동일 승인은 반복하지 않는다.
+
+**v0.318 이력:** [원래 daemon CreateOpts의 전체 요청 공급](../../design/runtime-original-create-v0318.md)과
 [검증](../../evidence/runtime-original-create-v0318-2026-10-05.json). 공식 generated request/별도 설치 옵션·원래 fallback/
 mount/stdio/unknown·deep snapshot을 기존 OriginalLaunch/NewNative에 연결한다. 관련111·native 검증 leaf203/race·
 offline 두 architecture ELF/amd64 version·전체8,236 수집만이다. Python bytes가 같아 fresh wheel/console은 재실행하지 않았다.

@@ -138,7 +138,8 @@ def test_frame_and_total_budget(fast, monkeypatch):
     assert len(state.sent) <= 1
 
 
-def test_private_header_middleware_does_not_prefetch_or_buffer():
+@pytest.mark.parametrize("path", ["/api/v1/cluster-reader/a", "/internal/v1/runtime-program:read"])
+def test_private_header_middleware_does_not_prefetch_or_buffer(path):
     async def scenario():
         entered = asyncio.Event()
         released = asyncio.Event()
@@ -158,13 +159,12 @@ def test_private_header_middleware_does_not_prefetch_or_buffer():
         async def send(message):
             if message["type"] == "http.response.start":
                 assert dict(message["headers"])[b"cache-control"] == b"no-store"
+                assert dict(message["headers"])[b"pragma"] == b"no-cache"
             else:
                 entered.set()
                 await released.wait()
 
-        task = asyncio.create_task(
-            PrivateHeaders(app)({"type": "http", "path": "/api/v1/cluster-reader/a"}, None, send)
-        )
+        task = asyncio.create_task(PrivateHeaders(app)({"type": "http", "path": path}, None, send))
         await entered.wait()
         assert bodies == []
         released.set()

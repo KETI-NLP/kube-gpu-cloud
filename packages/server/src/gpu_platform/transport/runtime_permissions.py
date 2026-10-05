@@ -16,9 +16,25 @@ class RuntimePermissionInput(Input):
     phase: Literal["NewAdmission", "Owned"]
 
 
+class RuntimeProgramPreparationInput(Input):
+    profile: Literal["gpu-platform-runtime-program-preparation/v1"]
+    nonce: str
+    reference: dict
+    operation: Literal["create"]
+    phase: Literal["NewAdmission"]
+
+
 def register_runtime_permissions(app, service, run, token):
     manager = RuntimePermissionService(service.uow)
 
     @app.post("/internal/v1/runtime-permissions:check")
     def inspect(body: RuntimePermissionInput, authorization: str | None = Header(default=None)):
         return run(lambda: manager.inspect(token(authorization), body.model_dump(mode="json")))
+
+    @app.post("/internal/v1/runtime-program:read")
+    def prepare_program(
+        body: RuntimeProgramPreparationInput, authorization: str | None = Header(default=None)
+    ):
+        return run(
+            lambda: manager.prepare_program(token(authorization), body.model_dump(mode="json"))
+        )

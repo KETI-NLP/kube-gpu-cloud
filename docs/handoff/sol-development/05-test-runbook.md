@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.319 [설계](../../design/runtime-cri-inputs-v0319.md)/[검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json):
+최종 고정 소스 관련29파일943/943/943·신규47·비중복419/524 두 terminal exit0·실패/오류/건너뜀0·경고각2다.
+전체347파일8,283은 수집만이다. `/tmp/gp319.UIiTT05x`의 source/collection·두 JUnit/terminal·합계와 hash를 대조한다.
+같은 API/current auth/OIDC·새 /tmp PG/원래 draft/options/ceiling false·image/신원/claim/권한 I/O 손실·32경쟁/
+claim 전 reader reopen·private 성공/오류 no-store/no-cache/no buffering을 검사한다. creator/current/OS/BPF/GPU는 fixture다.
+기존 factory/owner/permission/journal/recovery/program/image/stream을 함께 회귀한다. 초기42통과4실패는 별도다.
+native 전체4package race 검증 top39/leaf203·보조 no-op1 별도·vet/mod verify/gofmt와 offline 두 architecture static ELF/
+amd64 version을 재실행했다. Go manifests/고정 cache·GOPROXY=off/GOSUMDB=off/GOTOOLCHAIN=local/-mod=readonly를 유지한다.
+새 offline wheel7/sdist7·fresh wheel7/dependency31/console27, 별도 wheel-only21module/556payload를 확인했다.
+Ruff/format9·mypy7·diff·보호63/원본11/동결45/capture/raw·최종 actual host 이번 fixture pytest/새 /tmp PG 잔여0다.
+무관한 pytest1은 보존했다. dev bridge/system Python3.12.3과 fresh wheel-only Python3.12.10을 구분한다.
+actual pilot/GPU/보존35DB 변경0이며 actual daemon port/sandbox/app/manager·allocation/Open/scoped 설치→실제 GPU/
+같은 LWS 정산/다중 노드→P2/P3·고정 전체 RC가 다음이다. 전체 수집을 전체 회귀 통과로 표시하지 않는다.
+
+## v0.318 이력
+
 v0.318 [설계](../../design/runtime-original-create-v0318.md)/[검증](../../evidence/runtime-original-create-v0318-2026-10-05.json):
 최종 고정 source Python control/launch/launch_owner/recovery/origin 관련5파일111/111/111·실패/오류/건너뜀0·경고2다.
 native 전체4package race 검증 top39/leaf203·보조 no-op1 별도·신규 leaf37 포함, vet/mod verify/gofmt,

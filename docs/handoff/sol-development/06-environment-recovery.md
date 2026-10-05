@@ -1,5 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.319 [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](../../design/runtime-cri-inputs-v0319.md)의 final proof는
+`/tmp/gp319.UIiTT05x`0700이다. [검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json)의 관련943통과/
+전체8,283 수집만·native 검증 leaf203/race·offline console27/wheel-only21module/556payload를 우선한다.
+실제 local API/auth/OIDC/새 PG/image bytes와 fixture creator/current/OS/BPF/GPU를 구분한다.
+원래 nested creator lease/current/bundle·시작 창을 유지하며 중앙 I/O 전후 image/신원을 다시 확인한다.
+warm custody/init.pid가 있으면 새 준비를 하지 않는다. 원래 bootstrap/journal/held handle 복원 경로를 사용한다.
+claim 전 동일 process reader reopen은 전체 manager crash/실행 재허가/Unknown 해제가 아니다.
+제품 운영자 credential과 source-ingest credential은 별개이며 이번 실제 credential 목적지 변경은 없다.
+devsafe system Python3.12.3의 명시적 개발 bridge와 별도 bridge 없는 fresh wheel Python3.12.10을 구분한다.
+actual host 이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest1 보존·보존35DB 기동/migrate0다.
+SQL001..062·uv.lock·원본11·동결45·capture/raw·Go manifests를 보존했고 초기42통과4실패를 최종에 더하지 않는다.
+actual pilot 접촉/변경·node exec/host privilege/runtime restart/Secret/자격 목적지/GPU/managed DB 변경0다.
+과거 v0312의 선언 v0259는 이번 재조회가 아니다. 다음 actual daemon post-activation 공급 port/sandbox/app/manager
+수명·allocation/Open/offline scoped 설치의 exact 환경/영향/권한/자격 목적지/restart/rollback을 기존 승인과 대조한다.
+완료한 draft/image 준비와 동일 승인은 반복하지 않는다. 실제 GPU/같은 LWS 정산/다중 노드·동일 P2/P3/RC는 남아 있다.
+
+## v0.318 이력
+
 v0.318 [원래 daemon CreateOpts의 전체 요청 공급](../../design/runtime-original-create-v0318.md)의 final proof는
 `/tmp/gp318.UMX8ZhIh`다. [검증](../../evidence/runtime-original-create-v0318-2026-10-05.json)의 관련111통과·native
 검증 leaf203/race·두 architecture shim ELF/amd64 version·전체8,236 수집만을 우선한다. compiler는 pure metadata 공급이며

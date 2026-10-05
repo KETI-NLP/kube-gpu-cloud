@@ -47,7 +47,7 @@ def timestamp(value):
     return dt.astimezone(UTC)
 
 
-def reference(value):
+def reference(value, *, custody=True):
     program = {"program_intent_sha256", "program_options_sha256"}
     check(type(value) is dict)
     extended = bool(value.keys() & program)
@@ -62,7 +62,6 @@ def reference(value):
         and set(value)
         == {
             "target_sha256",
-            "custody_sha256",
             "binding_sha256",
             "group_id",
             "attempt_id",
@@ -79,6 +78,7 @@ def reference(value):
             "start_before",
             "deadline",
         }
+        | ({"custody_sha256"} if custody else set())
         | (program if extended else set())
         | ({"allocation_binding_profile"} if planned else set())
     )
@@ -87,13 +87,14 @@ def reference(value):
             sha(value[name])
     for name in [
         "target_sha256",
-        "custody_sha256",
         "binding_sha256",
         "container_id",
         "spec_sha256",
         "allocation_sha256",
     ]:
         sha(value[name])
+    if custody:
+        sha(value["custody_sha256"])
     for name in [
         "group_id",
         "attempt_id",

@@ -1,5 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.319 [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](../../design/runtime-cri-inputs-v0319.md)는
+기존 중앙 current 권한/정책/plan/예약/Credit과 원래 creator lease/current/bundle·ServingProgram/ImageRootfs를 연결한다.
+관련29파일943통과·신규47·native 검증 leaf203/race·offline console27/wheel-only21module/556payload·전체8,283
+수집만은 [검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json)을 우선한다. actual 접촉/변경0·보존35DB 기동/migrate0다.
+**다음 P1-O3는 actual daemon의 mount activation 후 공급 port를 기존 compiler/준비 입력/handoff/launch owner에 연결하고
+sandbox/GPU app의 준비·권한 분리와 original manager listener/held handle/custody 수명을 조립하는 것**이다.
+실제 System mounts/stdio/options/program/image 동일성·실패/응답 유실/32경쟁/재시작/one-attempt/Unknown을 검사한다.
+완료한 중앙 draft 공급/image 준비/조회/metadata·동일 승인은 반복하지 않는다. 이어 독립 allocation effect/result/Open·
+checksummed offline native bundle/scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 중앙 정산/다중 노드/진척/ETA/중지/drain→
+동일 offline P2 공식 API/CLI/worker 여정→P3 장애/upgrade/배포/backup/restore/RPO/RTO·고정 전체 실행 RC가 남는다.
+local 실제 API/DB/image·fixture creator/current/native 정책을 actual GPU/전체 manager crash/P2/P3 수용으로 올리지 않는다.
+actual 환경/권한/영향/자격 목적지/restart/rollback은 기존 승인과 대조한다. 첫 팀 배포판은 미완료다.
+
+## v0.318 이력
+
 2026-10-05 v0.318 [원래 daemon CreateOpts의 전체 요청 공급](../../design/runtime-original-create-v0318.md)은
 공식 generated request/별도 native 옵션·원래 fallback·mount/stdio/unknown·불변 사본을 기존 launch/hook에 공급한다.
 관련111·native 검증 leaf203/race(신규 leaf37 포함)·offline 두 architecture shim ELF/amd64 version·전체8,236 수집만은

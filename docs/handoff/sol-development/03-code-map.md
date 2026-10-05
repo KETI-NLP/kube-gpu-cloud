@@ -1,5 +1,20 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.319 중앙 원래 실행 내용·CRI 프로그램/이미지 준비
+
+[설계](../../design/runtime-cri-inputs-v0319.md)/[검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json).
+
+- [runtime_program_preparation.py](../../../packages/evidence/src/gpu_platform_evidence/runtime_program_preparation.py): custody 전 intent-v2/create/NewAdmission의 closed 원래 draft 공급 계약·nonce/hash/time/ceiling false. 실제 권위·실행 grant 없음.
+- [runtime_permissions.py](../../../packages/server/src/gpu_platform/application/runtime_permissions.py): 기존 actor/current user/project/policy/plan/reservation/Credit·row locks를 공유하는 read-only program 공급. 기존 custody/Owned 검사 유지.
+- [transport/runtime_permissions.py](../../../packages/server/src/gpu_platform/transport/runtime_permissions.py): 운영자 전용 `POST /internal/v1/runtime-program:read`; [private_headers.py](../../../packages/server/src/gpu_platform/transport/private_headers.py)는 private argv/env의 성공·오류 응답 캐시를 막으며 body를 buffering하지 않음.
+- [runtime_permission_reader.py](../../../packages/agent/src/gpu_platform_agent/runtime_permission_reader.py): 같은 고정 origin/operator transport·원래 current callback 전후·nonce/time/intent/options 대조로 기존 ServingProgram 공급. 기존 custody permission wire는 유지.
+- [runtime_cri_inputs.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_inputs.py): 같은 원래 creator lease/current/bundle와 중앙 program/기존 ImageRootfs 조립·image/권한 I/O 전후 재검사·warm claim 재준비 거절. pull/extract/native/journal/권위/회계 생성 없음.
+- [test_runtime_cri_inputs.py](../../../tests/test_runtime_cri_inputs.py): 신규46·실제 local API/auth/새 /tmp PG/image bytes·철회/변조/시간/중간 손실/32경쟁/reader reopen. creator/current/OS/BPF/GPU는 fixture.
+- [test_guarded_stream.py](../../../tests/test_guarded_stream.py): 신규 endpoint의 header-only/no buffering·no-store/no-cache 회귀 추가.
+
+다음은 actual daemon post-activation 공급 port·sandbox/app 구분·original manager listener/held handle/custody 수명과
+allocation/Open/offline scoped 설치다. 준비 성공을 실제 creator/GPU/정산/P2/P3 수용으로 올리지 않는다.
+
 ## v0.318 원래 daemon 입력의 전체 native 요청 공급
 
 [설계](../../design/runtime-original-create-v0318.md)/[검증](../../evidence/runtime-original-create-v0318-2026-10-05.json).

@@ -6,6 +6,7 @@ from gpu_platform_contracts.runtime_program import program_intent_sha256
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_permissions as contract
+from gpu_platform_evidence import runtime_program_preparation as preparation
 
 from gpu_platform.application.user_serving import current_intent
 from gpu_platform.application.user_workloads import UserWorkloadService
@@ -22,8 +23,14 @@ class RuntimePermissionService:
         self.uow = uow
 
     def inspect(self, credential, values):
+        return self._inspect(credential, values, program_read=False)
+
+    def prepare_program(self, credential, values):
+        return self._inspect(credential, values, program_read=True)
+
+    def _inspect(self, credential, values, *, program_read):
         try:
-            contract.request(values)
+            (preparation if program_read else contract).request(values)
         except (ValueError, TypeError, KeyError):
             raise Problem(
                 "RuntimePermissionInvalid", 422, "실행 권한 조회 계약과 다릅니다."
@@ -122,11 +129,30 @@ class RuntimePermissionService:
                 owner = u.identity.for_admission(actor.tenant_id, deployment["owner_id"])
                 u.identity.authorize(owner, group["project_id"], "submit")
                 check(not u.identity.workload_revoked(w))
-                _, policy = current_intent(u, owner, deployment)
+                draft, policy = current_intent(u, owner, deployment)
                 check(policy["policy_sha256"] == b.policy_sha256)
                 reservation = u.policy.lock_reservation(group["attempt_id"])
                 check(reservation is not None and reservation["state"] != "Released")
                 check(w["credit_enforced"] and u.credit_execution.mode(actor.tenant_id)["enabled"])
+            if program_read:
+                # SAME actor, group locks, original user admission/plan/policy,
+                # not an independent reader that skips revoked user authority.
+                # Custody/spec do not exist yet: no fake custody digest or grant.
+                result = {
+                    "profile": preparation.PROFILE,
+                    "request_sha256": digest(values),
+                    "target_sha256": ref["target_sha256"],
+                    "deployment_id": str(deployment["id"]),
+                    "observed_at": now.isoformat(),
+                    "draft": draft.model_dump(mode="json"),
+                    "program_intent_sha256": program_intent_sha256(draft, b, ref["rank"]),
+                    "program_options_sha256": deployment["plan"]["options_sha256"],
+                    "permission_current": True,
+                    "ownership_current": True,
+                    **contract.CEILING,
+                }
+                preparation.response(result, values)
+                return result  # no commit/audit/history or accounting writes
             result = {
                 "profile": contract.PROFILE,
                 "request_sha256": digest(values),

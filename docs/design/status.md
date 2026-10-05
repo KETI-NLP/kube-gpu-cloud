@@ -1,4 +1,36 @@
-# v0.318 현재 상태 — 원래 containerd 입력의 전체 native 요청 공급
+# v0.319 현재 상태 — 중앙 원래 실행 내용·CRI 프로그램/이미지 준비 연결
+
+2026-10-05 KST, 기준 `08e35d6`, DB schema062. [설계](runtime-cri-inputs-v0319.md)와
+[검증](../evidence/runtime-cri-inputs-v0319-2026-10-05.json)을 우선한다. 새 내부 read-only program API는
+기존 중앙 actor/user/project/policy/plan/예약/Credit·동일 row locks를 재사용한다. custody 전의 원래 draft와
+intent/options를 공급하고 같은 creator lease/current/bundle·기존 ServingProgram/ImageRootfs에 연결한다.
+중앙 I/O 전후 image/신원·현재 권한을 재검사하고 warm claim 재준비를 거절한다. private argv/env의 성공·오류
+응답은 no-store/no-cache다. 기존 custody/Owned wire·최초 factory·bootstrap/journal/usage·release/원장/Credit은 유지한다.
+가짜 custody hash·새 양성 provider/권위/회계/key/journal/SQL/의존성/console은 없다.
+
+최종 고정 소스 관련29파일 **수집/실행/통과943/943/943**·신규47 포함·실패/오류/건너뜀0이다.
+비중복419/524 두 terminal exit0·경고각2다. 전체347파일8,283은 **수집만**이며 전체 실행 RC는 아니다.
+native 전체4package race 검증 top39/leaf203·보조 no-op1 별도·vet/mod verify/gofmt,
+offline 두 architecture static shim ELF/amd64 version·fresh offline wheel7/외부 dependency31/console27·
+별도 wheel-only21module/556payload를 확인했다. Ruff/format9·mypy7·diff·보호63/원본11/동결45/capture/raw/
+Go manifests를 확인했다. actual 개발 host의 이번 fixture pytest·새 /tmp PG 잔여0이며 무관한 pytest1은 보존했다.
+초기42통과4실패는 캐시 방지 누락2·기존 철회404 기대 오류2이며 최종에 더하지 않는다. 권한 검사를 완화하지 않았다.
+
+실제 local API/auth/OIDC/새 PG/image bytes·기존 kernel/wire 회귀와 fixture creator/current/양성 정책/OS/BPF/GPU를
+구분한다. 같은 process의 claim 전 reader 재준비는 전체 manager crash 복구가 아니다. 준비 성공은 분산 fence나
+actual sole creator/containerd/GPU/정산/P2/P3 수용이 아니다. 이번 pilot 접촉/변경·node exec/host privilege/
+runtime restart/Secret·자격 목적지/GPU/managed DB 변경과 보존35DB 기동/migrate0이다.
+과거 제품 선언 v0259는 v0312 GET이고 이번 재조회하지 않았다. 첫 팀 배포판은 아직 미완료다.
+
+**다음 P1-O3는 원래 daemon mount activation 후 공급 port를 기존 compiler/준비 입력/handoff/launch owner에
+실제로 연결하고 sandbox/GPU app의 준비·권한을 분리하며 original manager listener/held handle/custody 수명을
+조립하는 것**이다. 실제 System mounts/stdio/options·program/image 동일성·실패/응답 유실/32경쟁/재시작의
+같은 one-attempt/Unknown을 검사한다. 완료한 draft 공급/image 준비/조회/metadata·같은 승인은 반복하지 않는다.
+이어 독립 allocation effect/result/Open·checksummed offline native bundle/scoped 설치→실제 GPU 전체 반환/
+같은 LWS 비영 중앙 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/
+backup/restore/RPO/RTO·고정 전체 실행 RC다. actual 환경/권한/영향/자격 목적지/restart/rollback을 기존 승인과 대조한다.
+
+## v0.318 이력 — 원래 containerd 입력의 전체 native 요청 공급
 
 2026-10-05 KST, 기준 `a1d7795`, DB schema062. [설계](runtime-original-create-v0318.md)와
 [검증](../evidence/runtime-original-create-v0318-2026-10-05.json)을 우선한다. 원래 daemon의 최종 CreateOpts에서

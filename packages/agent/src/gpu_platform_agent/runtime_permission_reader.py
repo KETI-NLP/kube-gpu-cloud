@@ -6,6 +6,7 @@ from uuid import uuid4
 
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_permissions as contract
+from gpu_platform_evidence import runtime_program_preparation as preparation
 
 from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
@@ -22,10 +23,9 @@ def check(value):
         raise RuntimePermissionError()
 
 
-def reference(target, custody_sha256, program=None):
+def binding_reference(target):
     value = {
         "target_sha256": target.sha256,
-        "custody_sha256": custody_sha256,
         "binding_sha256": digest(target.binding.model_dump(mode="json")),
         "group_id": target.group_id,
         "attempt_id": str(target.binding.attempt_id),
@@ -44,6 +44,12 @@ def reference(target, custody_sha256, program=None):
     }
     if target.allocation_binding_profile != "snapshot-v1":
         value["allocation_binding_profile"] = target.allocation_binding_profile
+    contract.reference(value, custody=False)
+    return value
+
+
+def reference(target, custody_sha256, program=None):
+    value = binding_reference(target) | {"custody_sha256": custody_sha256}
     if program is not None:
         from gpu_platform_agent.runtime_program import ServingProgram
 
@@ -82,11 +88,53 @@ class RuntimePermissionRemote:
             result = self.transport.request("/internal/v1/runtime-permissions:check", query)
             contract.response(result, query)
             after = self.clock()
-            observed = contract.timestamp(result["observed_at"])
-            check(before.tzinfo is not None and after.tzinfo is not None)
-            check(before <= after and after - before <= timedelta(seconds=10))
-            check(before - timedelta(seconds=2) <= observed <= after + timedelta(seconds=2))
+            self._timely(before, after, result)
             return result
+        except Exception:
+            raise RuntimePermissionError() from None
+
+    @staticmethod
+    def _timely(before, after, result):
+        observed = contract.timestamp(result["observed_at"])
+        check(before.tzinfo is not None and after.tzinfo is not None)
+        check(before <= after and after - before <= timedelta(seconds=10))
+        check(before - timedelta(seconds=2) <= observed <= after + timedelta(seconds=2))
+
+    def prepare_program(self, target, runtime_environment, *, current):
+        """Read original central draft before OCI/custody/claim; no grant/cache.
+
+        Caller holds the SAME original creator lease and supplies its mandatory
+        current/held-origin check, rechecked before/after central I/O. Runtime env
+        is trusted original manager input, NOT an incoming task/user provider.
+        Existing first factory still checks FINAL custody/central/native rights.
+        """
+        from gpu_platform_agent.runtime_program import ServingProgram
+
+        try:
+            check(type(target) is RuntimeTarget and callable(current))
+            query = {
+                "profile": preparation.PROFILE,
+                "nonce": str(uuid4()),
+                "reference": binding_reference(target),
+                "operation": "create",
+                "phase": "NewAdmission",
+            }
+            preparation.request(query)
+            current()
+            before = self.clock()
+            result = self.transport.request(preparation.PATH, query)
+            after = self.clock()
+            preparation.response(result, query)
+            self._timely(before, after, result)
+            program = ServingProgram.prepare(
+                target,
+                result["draft"],
+                options_sha256=result["program_options_sha256"],
+                runtime_environment=runtime_environment,
+            )
+            check(program.intent_sha256(target) == result["program_intent_sha256"])
+            current()
+            return program
         except Exception:
             raise RuntimePermissionError() from None
 

@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.319 [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](runtime-cri-inputs-v0319.md)는 기존 중앙
+현재 권한/정책/plan/예약/Credit과 원래 creator lease/current/bundle·ServingProgram/ImageRootfs를 재사용한다.
+가짜 custody hash/실행 grant·새 권위/회계/key/journal/SQL/의존성/console은 없다. 관련943·신규47·native 검증
+leaf203/race·offline console27/wheel-only21module/556payload·전체8,283 수집만은
+[검증](../evidence/runtime-cri-inputs-v0319-2026-10-05.json)에 있다. actual pilot/GPU/보존35DB 변경0·첫 배포판 미완료다.
+다음 actual daemon post-activation 공급 port/handoff/launch owner·sandbox/app 분리·original manager listener/held
+handle/custody 수명→독립 allocation/Open/offline scoped 설치→실제 GPU/같은 LWS 비영 정산/다중 노드→동일 offline
+P2/P3·고정 전체 RC다. 완료한 중앙 draft/image 준비·같은 승인을 반복하지 않는다. point-in-time 준비를 분산 fence/
+actual sole creator/전체 manager crash/GPU 수용으로 올리거나 선택 기능으로 첫 배포판 종료를 미루지 않는다.
+
+## v0.318 이력
+
 2026-10-05 v0.318 [원래 daemon CreateOpts의 전체 요청 공급](runtime-original-create-v0318.md)은 기존
 OriginalLaunch/NewNative/current/factory/journal·중앙 회계 경로를 유지한다. 원래 공식 생성 규칙/별도 옵션 정책·
 mount/stdio/unknown·불변 snapshot/경쟁/불확실성과 sandbox 자동 등록 거절을 검사한다.
