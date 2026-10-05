@@ -1,10 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
+**최신 v0.314:** [원래 승인 전달·CID별 생성/공유 origin](../../design/runtime-cri-original-launch-v0314.md)과
+[검증](../../evidence/runtime-cri-original-launch-v0314-2026-10-05.json). InitFn의 이른 Connect/단일 snapshot 대신 original
+creator의 CID별 독립 승인 요청을 같은 연결로 받고 같은 hook/owner/기존 factory·권한·journal을 유지한다. shared member는
+retained group origin을 사용하며 새 Connect/새 PID 채택을 하지 않는다. 관련224·native leaf123/race·전체8,203 수집만·
+offline console27·wheel-only17module/552payload다. actual pilot 접촉/변경0·library/oracle은 실제 GPU 수용이 아니다.
+다음 actual creator의 approval/group origin/control/custody·production entrypoint/원래 복원·sandbox/app 준비·allocation/Open·
+scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC다. 동일 승인/완료한 lookup/연결/
+metadata를 반복하지 않는다. 첫 팀 배포판은 미완료다.
+
+## v0.313 이력
+
 2026-09-21 작성. **제품 기준 commit `bae0e6a`, 개발 이력 v0.93, DB schema053.**
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.313:** [실제 Task API/plugin과 원래 owner 연결](../../design/runtime-cri-native-owner-v0313.md) 및
+**v0.313 당시 상태:** [실제 Task API/plugin과 원래 owner 연결](../../design/runtime-cri-native-owner-v0313.md) 및
 [검증](../../evidence/runtime-cri-native-owner-v0313-2026-10-05.json). 전체 원래 승인 request를 native 전에 검사하고 같은
 Go→Python 연결/accepted pidfd/retained owner/기존 factory·중앙 권한·journal을 재사용한다. default runtime 우회와
 응답 유실/재연결을 검사하고 native 지연을 임의 timeout으로 종료하지 않는다. 관련 Python196·native leaf87/race 통과,

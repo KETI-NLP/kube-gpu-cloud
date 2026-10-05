@@ -4,6 +4,7 @@ package main
 import (
 	"bufio"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"net"
@@ -14,8 +15,11 @@ import (
 	"sync/atomic"
 
 	"github.com/containerd/containerd/api/runtime/task/v3"
+	"github.com/containerd/containerd/api/types/runc/options"
 	"github.com/containerd/ttrpc"
 	"golang.org/x/sys/unix"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/anypb"
 	"gpu-platform-runtime-native/crihook"
 )
 
@@ -85,7 +89,11 @@ func main() {
 				children = append(children, child)
 				result["child"] = child.Process.Pid
 			}
-		case "control":
+		case "approved":
+			opts, _ := anypb.New(&options.Options{BinaryName: "/original/approved-binary", Root: "/original/runc-root"})
+			raw, _ := proto.Marshal(&task.CreateTaskRequest{ID: target.ID, Bundle: target.Bundle, Options: opts})
+			result["approved_create"] = base64.StdEncoding.EncodeToString(raw)
+		case "control", "launch-control":
 			mutex.Lock()
 			allowed := state == "idle"
 			if allowed {
@@ -98,7 +106,7 @@ func main() {
 				break
 			}
 			work.Add(1)
-			go func(path string, finish <-chan struct{}) {
+			go func(path string, finish <-chan struct{}, launch bool) {
 				defer work.Done()
 				connection, err := net.DialUnix("unixpacket", nil, &net.UnixAddr{Name: path, Net: "unixpacket"})
 				if err != nil {
@@ -125,7 +133,12 @@ func main() {
 					}
 					return nil
 				}
-				owner, err := crihook.NewOriginalControl(connection, target, current)
+				var owner *crihook.OriginalControl
+				if launch {
+					_, owner, err = crihook.LoadOriginalLaunch(context.Background(), connection, target, current)
+				} else {
+					owner, err = crihook.NewOriginalControl(connection, target, current)
+				}
 				if err != nil {
 					set("error")
 					return
@@ -155,7 +168,7 @@ func main() {
 					return
 				}
 				set("finished")
-			}(command.Path, gate)
+			}(command.Path, gate, command.Operation == "launch-control")
 		case "finish":
 			mutex.Lock()
 			if gate != nil {

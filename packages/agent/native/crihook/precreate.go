@@ -45,10 +45,11 @@ type Prepare func(context.Context, Target) (Scope, error)
 // Production registration must inject the original owner/decoder. There is NO
 // global auto-registration, environment/default provider, or native fallback.
 type Hook struct {
-	target  Target
-	decode  Decode
-	prepare Prepare
-	attempt atomic.Bool
+	target         Target
+	decode         Decode
+	prepare        Prepare
+	attempt        atomic.Bool
+	nativeApproved bool // Only NewNative can set this complete-original-request guard.
 }
 
 func New(target Target, decode Decode, prepare Prepare) (*Hook, error) {

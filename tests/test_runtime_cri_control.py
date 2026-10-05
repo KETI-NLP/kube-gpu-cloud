@@ -41,7 +41,7 @@ record=json.load(open(sys.argv[1]))
 query={'profile':'gpu-platform-runtime-cri-unix/v1','nonce':str(uuid.uuid4()),'argv':sys.argv[2:]}
 raw=json.dumps(query,sort_keys=True,separators=(',',':')).encode()
 with socket.socket(socket.AF_UNIX,socket.SOCK_SEQPACKET) as channel:
- channel.settimeout(5);channel.connect(record['socket_path'])
+ channel.settimeout(10);channel.connect(record['socket_path'])
  fd=os.open('/dev/null',os.O_RDWR|os.O_CLOEXEC)
  try:channel.sendmsg([raw],[(socket.SOL_SOCKET,socket.SCM_RIGHTS,array.array('i',[fd]*3))])
  finally:os.close(fd)
@@ -142,7 +142,7 @@ def original_go_manager(oracle, monkeypatch):
 
 
 @contextmanager
-def installed(genesis):
+def installed(genesis, *, group_origin=None):
     with tempfile.TemporaryDirectory(prefix="gp-control-", dir="/tmp") as directory:
         path, ctrl = directory + "/native", directory + "/control"
         with (
@@ -181,6 +181,7 @@ def installed(genesis):
                 path=path,
                 parent_pin=parent,
                 socket_pin=pin,
+                group_origin=group_origin,
             )
             try:
                 yield server, listener, ctrl, receipt

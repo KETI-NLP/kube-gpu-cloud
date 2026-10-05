@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.314 [설계](../../design/runtime-cri-original-launch-v0314.md)/[검증](../../evidence/runtime-cri-original-launch-v0314-2026-10-05.json):
+마지막 고정 소스 관련8파일 수집/실행/통과224/224/224·신규28, 비중복108/116 terminal exit0·실패/오류/건너뜀0·경고각2다.
+전체344파일8,203은 **collect-only**이며 전체 회귀 통과가 아니다. native offline race 최상위26/leaf123·parent 중복 합산 없음,
+go vet/mod verify·amd64/arm64 plugin library compilation·fresh offline console27/wheel7·wheel-only17module/552payload,
+Ruff/format6·mypy4·보호63/원본11/동결45/capture/raw/Go manifest·최종 host pytest/새 /tmp PG 잔여0를 검증한다.
+native Go compiler와 고정 cache(`GPU_PLATFORM_NATIVE_GO_MODCACHE`)를 준비하고 `GOPROXY=off`, `-mod=readonly`로 실행한다.
+dev oracle ELF는0755다. fixture client5초를 제품 기존10초 계약에 맞췄으며 실제 product timeout/current/pidfd 검사는 유지한다.
+초기 tuple fixture 오류·factory 중 child pidfd 종료·독립 재현/값 없는 exception-location trace·중복 검사 보정과 이전 source의
+211통과/222통과1실패/보정27통과는 별도 기록한다. latest source/JUnit/archives/wheels SHA는 JSON을 우선한다.
+actual pilot 접촉/변경0·보존35DB 기동/migrate0다. local kernel/wire와 creator/current/양성 정책/OS/BPF/GPU fixture를 구분하며
+library/oracle은 production entrypoint/실제 GPU·P2/P3 수용이 아니다. 다음 actual creator/group origin/custody/entrypoint/복원·
+sandbox/app 준비→allocation/Open·offline scoped 설치→실제 GPU/정산/다중 노드·P2/P3·고정 전체 실행 RC를 시험한다.
+
+## v0.313 이력
+
 v0.313 [설계](../../design/runtime-cri-native-owner-v0313.md)/[검증](../../evidence/runtime-cri-native-owner-v0313-2026-10-05.json):
 `tests/test_runtime_cri_control.py` 신규11은 Go compiler/고정 native module cache를 준비한 뒤 **오프라인**으로 oracle을 빌드한다.
 `GPU_PLATFORM_NATIVE_GO_MODCACHE`로 준비된 cache를 지정할 수 있고 기본값은 `.local/runtime-native-go-mod`다.

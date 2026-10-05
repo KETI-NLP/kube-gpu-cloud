@@ -1,5 +1,22 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.314 원래 승인 요청·CID별 같은 hook/공유 origin
+
+[설계](../../design/runtime-cri-original-launch-v0314.md)/[검증](../../evidence/runtime-cri-original-launch-v0314-2026-10-05.json).
+
+- [crihook/group.go](../../../packages/agent/native/crihook/group.go): CID-only trusted lookup·조회1회/같은 원래 hook·32경쟁·고정 limit·불확실 재실행 거절. incoming request로 enrollment하지 않음.
+- [crihook/launch.go](../../../packages/agent/native/crihook/launch.go): original connected channel의 전체 승인 protobuf·retained origin profile을 검사하고 같은 NewNative/OriginalControl로 전달.
+- [crihook/message.go](../../../packages/agent/native/crihook/message.go): 기존 control/launch가 공유하는 bounded canonical record/CLOEXEC rights 거절·닫기.
+- [scopedshim/group.go](../../../packages/agent/native/scopedshim/group.go): 원래 Task/manager와 GroupFactory/RegisterGroup/RunGroup; InitFn에서는 실제 Connect를 요구하지 않음.
+- [runtime_cri_launch.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_launch.py): original enrolled 승인 원문·kernel peer/current 확인 뒤 같은 control/owner/factory 전달; 자체 issuer가 아님.
+- [runtime_cri_origin.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_origin.py): member_scope의 active original group origin/같은 pidfd·독립 member bootstrap; RPC/새 PID 없음. process_current는 kernel-only.
+- [test_runtime_cri_launch.py](../../../tests/test_runtime_cri_launch.py): 신규28·실제 wire/kernel/기존 factory·loss/foreign/member/reader/종료·RPC 없는 연결. 기존 control/precreate/origin/peer/owner 회귀 포함.
+
+다음 actual original creator 수명 조립·runnable entrypoint/원래 복원·sandbox/app 준비·allocation/Open·scoped 설치다.
+fixture/ABI/library를 실제 GPU 권위·일반 CRI 수용으로 올리지 않는다. 완료한 lookup/control·metadata를 반복하지 않는다.
+
+## v0.313 이력
+
 [시작점](README.md). 실제 파일 존재와 AST를 확인해 만든 지도다. class 이름이 있어도 실제 수용 완료를 뜻하지 않는다.
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.

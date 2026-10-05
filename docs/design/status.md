@@ -1,4 +1,32 @@
-# v0.313 현재 상태 — 실제 Task API·plugin과 원래 owner 제어 연결
+# v0.314 현재 상태 — 원래 요청 전달·CID별 생성과 공유 origin
+
+2026-10-05 KST, 기준 `0a0e041`, DB schema062. [설계](runtime-cri-original-launch-v0314.md)와
+[검증](../evidence/runtime-cri-original-launch-v0314-2026-10-05.json)을 우선한다. actual upstream startup/grouping 계약에 맞춰
+InitFn에서는 resolver만 초기화하고 original complete approved request를 같은 연결로 받아 CID별 같은 hook/owner를 유지한다.
+first client/default runtime으로 enrollment하지 않는다. lookup1회/native1회·32경쟁·다른 CID 비차단/취소·불확실 hook 보존을 검증했다.
+공유 native mutex와 creation lease의 교착을 피하기 위해 active original group origin을 재사용하며 이후 Connect RPC를 하지 않는다.
+member bootstrap·원래 kernel peer/current·기존 factory/중앙 권한/불변 journal/usage·release·원장/Credit을 그대로 사용한다.
+
+마지막 고정 소스 관련8파일 수집/실행/통과224/224/224·신규28 포함, 비중복108/116 terminal exit0·실패/오류/건너뜀0·경고각2다.
+native race 최상위26/leaf123 통과이며 parent/subtest를 중복 합산하지 않는다. 전체344파일8,203은 **수집만**이다.
+fresh offline wheel7/console27·별도 wheel-only17module/552payload·두 architecture plugin library build·go vet/mod verify,
+Ruff/format6·mypy4·보호63/원본11/동결45/capture/raw·Go manifests/uv.lock 보존·최종 pytest/새 /tmp PG 잔여0을 확인했다.
+초기 tuple fixture 오류·child 종료 거절/진단·중간211통과/222통과1실패·보정27통과는 별도 기록하고 최종에 더하지 않는다.
+fixture client5초를 제품의 기존10초 계약에 맞추고 중복 검사를 줄였으며 제품의 종료/current/pidfd 검사는 완화하지 않았다.
+
+실제 로컬 kernel/Go/Python wire와 fixture creator/current/양성 정책/OS/BPF/GPU를 구분한다. 권위 없는 GPU 호출은 거절하며
+library/metadata ACK는 실제 containerd launch·production binary·일반 sandbox/app lifecycle·GPU 권위 수용이 아니다.
+이번 actual pilot 접촉/변경·host/runtime restart/권한/Secret/자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+최근 제품 image 선언 v0259는 v0312의 실제 기록이고 이번에는 재조회하지 않았다. 새 store/key/회계/SQL/의존성/console은 없다.
+
+**다음 P1-O3는 actual sole creator의 독립 승인 request·retained group origin·original endpoint/control/custody 수명 조립과
+runnable original-manager entrypoint/원래 복원·sandbox와 GPU app 준비/권한**이다. 이어 독점 allocation effect/result/Open·
+완전 offline scoped artifact/pilot 배포→실제 GPU 전체 generation/thread/FD/context/DMA 반환·같은 LWS 비영 정산·다중 노드/
+진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 실행 RC다.
+완료한 lookup/handoff/control·metadata·동일 승인을 반복하지 않는다. 구체 영향/권한/자격 목적지/restart/rollback을 기존 승인과
+대조하며 선택 기능을 추가하지 않는다. 첫 팀 배포판은 아직 미완료다.
+
+## v0.313 이력 — 실제 Task API·plugin과 원래 owner 제어 연결
 
 2026-10-05 KST, 기준 `cf5a259`, DB schema062. [설계](runtime-cri-native-owner-v0313.md)와
 [검증](../evidence/runtime-cri-native-owner-v0313-2026-10-05.json)을 우선한다. 공식 generated Task API/실제 plugin registry와

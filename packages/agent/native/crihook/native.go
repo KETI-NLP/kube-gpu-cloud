@@ -46,5 +46,9 @@ func NewNative(approved *task.CreateTaskRequest, prepare Prepare) (*Hook, error)
 		}
 		return Target{ID: request.ID, Bundle: request.Bundle}, nil
 	}
-	return New(Target{ID: snapshot.ID, Bundle: snapshot.Bundle}, decode, prepare)
+	hook, err := New(Target{ID: snapshot.ID, Bundle: snapshot.Bundle}, decode, prepare)
+	if err == nil {
+		hook.nativeApproved = true
+	}
+	return hook, err
 }

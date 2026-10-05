@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.314 [원래 승인 전달·CID별 생성/공유 origin](../../design/runtime-cri-original-launch-v0314.md)은 actual startup/
+grouping 계약에 따라 이른 Connect/first-client approval·shared lease/native mutex 교착을 피하고 같은 원래 hook/owner/
+factory/권한/journal을 유지한다. 관련224·native leaf123/race·전체8,203 수집만·offline console27·actual 접촉/변경0다.
+**다음 P1-O3는 actual sole creator의 approval·retained group origin·original endpoint/connected control/custody 수명 조립과
+runnable original-manager entrypoint/원래 복원, sandbox와 GPU app의 실제 준비/권한**이다. 이어 독점 allocation effect/result/
+Open·완전 offline scoped artifact/배포→실제 GPU 전체 generation/thread/FD/context/DMA 반환·같은 LWS 비영 정산·다중 노드/
+진척/ETA/중지/drain→동일 offline P2 공식 API/CLI/worker 여정→P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 실행 RC다.
+원래 group origin/unused connection/immutable bootstrap 수명은 original manager가 소유한다. fixture/단일 member/ABI/library를
+production binary·일반 sandbox/app·actual GPU 수용으로 올리지 않는다. exact 영향/권한/자격 목적지/restart/rollback을 기존 승인과
+대조하고 동일 승인/완료한 lookup/handoff/control/metadata를 반복하지 않는다. 첫 팀 배포판은 미완료다.
+[최신 증거](../../evidence/runtime-cri-original-launch-v0314-2026-10-05.json)를 우선하며 아래는 당시 이력이다.
+
+## v0.313 이력
+
 2026-10-05 v0.313 [실제 Task API/plugin·원래 owner 제어 연결](../../design/runtime-cri-native-owner-v0313.md)은 original request
 전체와 BinaryName/root/mount/stdio를 native 전에 대조하고 같은 kernel peer/owner/factory/중앙 경로에 연결한다.
 관련 Python196·native leaf87/race·전체8,175 수집만·offline console27·wheel-only16module/551payload다. actual 접촉/변경0이다.

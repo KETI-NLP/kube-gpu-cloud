@@ -19,7 +19,9 @@ class CRIPreCreateError(ValueError):
 
 
 @contextmanager
-def precreate_scope(endpoint, caller_executable_sha256, argv_prefix, *, target, handoff, factory):
+def precreate_scope(
+    endpoint, caller_executable_sha256, argv_prefix, *, target, handoff, factory, group_origin=None
+):
     """Yield the same first authorizer for the existing CRIOwner before Create.
 
     Endpoint and ALL inputs are original manager handoffs, never client routing
@@ -40,7 +42,12 @@ def precreate_scope(endpoint, caller_executable_sha256, argv_prefix, *, target, 
         lease = factory["creation_lease"]
         with ExitStack() as held:
             with lease(target):
-                origin = held.enter_context(endpoint.scope())
+                scope = (
+                    endpoint.scope()
+                    if group_origin is None
+                    else endpoint.member_scope(group_origin)
+                )
+                origin = held.enter_context(scope)
                 first = CRIFirstCreateAuthorizer(
                     origin,
                     caller_executable_sha256,

@@ -288,8 +288,56 @@ class ManagedShimEndpoint:
                     handle.inspect()
                     return identity
 
-                origin = ShimOrigin(self, identity, current, _seal=_ORIGIN_TOKEN)
+                origin = ShimOrigin(
+                    self, identity, current, kernel_current=handle.inspect, _seal=_ORIGIN_TOKEN
+                )
                 stack.callback(origin.close)
+                current()
+                yield origin
+                current()
+        except Exception:
+            raise CRIOriginError() from None
+
+    @contextmanager
+    def member_scope(self, group_origin):
+        """Same already-authenticated shared shim; NEVER another Connect RPC.
+
+        Original manager retains the active group origin captured BEFORE first
+        Create. New member bootstrap/bundle pins are separately original inputs.
+        Avoid shared lease -> Connect -> native map mutex while another member's
+        BinaryName worker awaits that SAME lease. No PID discovery/re-adoption.
+        """
+        try:
+            check(type(group_origin) is ShimOrigin)
+            parent = group_origin.endpoint
+            check(
+                self.socket_path == parent.socket_path
+                and self.parent_pin == parent.parent_pin
+                and self.socket_pin == parent.socket_pin
+                and self.boot_id == parent.boot_id
+                and self.executable_sha256 == parent.executable_sha256
+                and self.namespaces == parent.namespaces
+            )
+            with ExitStack() as held:
+                identity = group_origin.current()
+                receipt = self._current()
+                owner = os.getpid()
+
+                def current():
+                    check(owner == os.getpid())
+                    check(group_origin.current() == identity)
+                    check(self._current() == receipt)
+                    check(group_origin.process_current() == identity)
+                    return identity
+
+                origin = ShimOrigin(
+                    self,
+                    identity,
+                    current,
+                    kernel_current=group_origin.process_current,
+                    _seal=_ORIGIN_TOKEN,
+                )
+                held.callback(origin.close)
                 current()
                 yield origin
                 current()
@@ -300,23 +348,45 @@ class ManagedShimEndpoint:
 class ShimOrigin:
     """Active BEFORE-Create manager handoff, not a serializable request grant.
 
-    Only ManagedShimEndpoint.scope supplies a production instance. This object
+    Only ManagedShimEndpoint.scope/member_scope supplies an instance. This object
     is process-local, held under the creator's lease, and expires with its scope.
     It carries no key/accounting/effect history and cannot restore a new shim.
     """
 
-    def __init__(self, endpoint, identity, current, *, _seal=None):
+    def __init__(self, endpoint, identity, current, *, kernel_current=None, _seal=None):
         check(_seal is _ORIGIN_TOKEN)
         check(type(endpoint) is ManagedShimEndpoint and type(identity) is ShimIdentity)
-        check(callable(current))
+        check(callable(current) and callable(kernel_current))
         self.endpoint, self.identity, self._reader = endpoint, identity, current
+        self._kernel_reader = kernel_current
         self.owner_pid, self.closed = os.getpid(), False
-        self.policy = (endpoint, identity, current, self.owner_pid)
+        self.policy = (endpoint, identity, current, kernel_current, self.owner_pid)
+
+    def process_current(self):
+        """Same retained kernel object only; NOT complete endpoint/permission current.
+
+        Used after member metadata I/O already bracketed by full group current.
+        Avoid opening/inspecting redundant process handles for each member.
+        Closed/replaced original origin/reader remains rejected, not re-adopted.
+        """
+        try:
+            check(not self.closed and self.owner_pid == os.getpid())
+            check(
+                (self.endpoint, self.identity, self._reader, self._kernel_reader, self.owner_pid)
+                == self.policy
+            )
+            check(self._kernel_reader() == self.identity)
+            return self.identity
+        except Exception:
+            raise CRIOriginError() from None
 
     def current(self):
         try:
             check(not self.closed and self.owner_pid == os.getpid())
-            check((self.endpoint, self.identity, self._reader, self.owner_pid) == self.policy)
+            check(
+                (self.endpoint, self.identity, self._reader, self._kernel_reader, self.owner_pid)
+                == self.policy
+            )
             check(self._reader() == self.identity)
             return self.identity
         except Exception:

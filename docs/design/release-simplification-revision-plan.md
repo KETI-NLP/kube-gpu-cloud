@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.314 [원래 승인 전달·CID별 생성/공유 origin](runtime-cri-original-launch-v0314.md)은 original upstream startup/
+grouping 계약을 따르며 InitFn의 이른 Connect·first-client snapshot 채택과 shared lease/native mutex 교착을 피한다.
+기존 factory/owner/중앙 권한/journal/회계를 재사용하고 같은 kernel pidfd를 보존하며 새 권위/회계/authority lock을 만들지 않는다.
+최종 관련224·native leaf123/race·전체8,203 수집만·offline console27·source/초기 실패 구분은
+[검증](../evidence/runtime-cri-original-launch-v0314-2026-10-05.json)에 있다. actual pilot 접촉/변경0·첫 배포판 미완료다.
+다음 actual creator의 original approval/group origin/control/custody·runnable entrypoint/복원·sandbox/app 준비·allocation/Open·
+scoped 설치→실제 GPU/같은 LWS 비영 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC다. 동일 승인과 완료한 lookup/
+handoff/control/metadata를 반복하지 않는다. 선택 기능이나 fixture로 첫 팀 배포판 종료 기준을 낮추지 않는다.
+
+## v0.313 이력
+
 2026-10-05 v0.313 [실제 Task API/plugin·원래 owner 연결](runtime-cri-native-owner-v0313.md)은 기존 Task service/manager를
 대체하지 않고 original request 전체와 원래 연결/peer/owner를 사용한다. default BinaryName 실행을 최초 factory 뒤의 검사로
 미루지 않으며 native 지연을 무활동 timeout으로 종료하지 않는다. 원래 journal/현재 권한/중앙 회계와 실패·복원 경로는 유지한다.

@@ -11,7 +11,7 @@ import time
 
 from gpu_platform_evidence import digest
 
-from gpu_platform_agent.runtime_cri_origin import ManagedShimEndpoint
+from gpu_platform_agent.runtime_cri_origin import ManagedShimEndpoint, ShimOrigin
 from gpu_platform_agent.runtime_cri_owner import CRIOwner
 from gpu_platform_agent.runtime_cri_peer import ProcessHandle, socket_peer_handle
 from gpu_platform_agent.runtime_cri_precreate import precreate_scope
@@ -57,9 +57,11 @@ class PreCreateControl:
         parent_pin,
         socket_pin,
         workers=4,
+        group_origin=None,
     ):
         check(type(endpoint) is ManagedShimEndpoint and type(target) is RuntimeTarget)
         check(type(handoff) is dict and type(factory) is dict)
+        check(group_origin is None or type(group_origin) is ShimOrigin)
         self.endpoint, self.target = endpoint, target
         self.caller_sha, self.argv_prefix = caller_executable_sha256, argv_prefix
         self.handoff, self.factory = dict(handoff), dict(factory)
@@ -70,6 +72,7 @@ class PreCreateControl:
         self.used = self.closed = False
         self.first = self.owner = self.thread = self.stop = None
         self.errors = []
+        self.group_origin = group_origin
         self.policy = (
             endpoint,
             target,
@@ -81,6 +84,7 @@ class PreCreateControl:
             socket_pin,
             workers,
             self.owner_pid,
+            group_origin,
         )
         self.inputs = dict(handoff), dict(factory)
 
@@ -99,9 +103,18 @@ class PreCreateControl:
                 self.socket_pin,
                 self.workers,
                 self.owner_pid,
+                self.group_origin,
             )
         )
         check((self.handoff, self.factory) == self.inputs)
+
+    def origin_scope(self):
+        self._current()
+        return (
+            self.endpoint.scope()
+            if self.group_origin is None
+            else self.endpoint.member_scope(self.group_origin)
+        )
 
     def _request(self, channel, sequence):
         with receive(channel, LIMIT) as (query, fds):
@@ -183,6 +196,7 @@ class PreCreateControl:
                     target=self.target,
                     handoff=self.handoff,
                     factory=self.factory,
+                    group_origin=self.group_origin,
                 ) as first:
                     check(identity == (first.original.pid, first.original.uid, first.original.gid))
                     with ProcessHandle(first.original, kernel_fd=peer_fd) as original_peer:

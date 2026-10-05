@@ -67,6 +67,10 @@ func Register(factory Factory) error {
 	if err != nil {
 		return err
 	}
+	return registerOriginal(r)
+}
+
+func registerOriginal(r *plugin.Registration) error {
 	registrationLock.Lock()
 	defer registrationLock.Unlock()
 	for _, existing := range registry.Graph(func(*plugin.Registration) bool { return false }) {

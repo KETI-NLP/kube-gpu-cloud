@@ -70,11 +70,7 @@ func (c *OriginalControl) exchange(ctx context.Context, operation, state string)
 	if c.current() != nil {
 		return rejected
 	}
-	deadline := time.Now().Add(5 * time.Second)
-	if supplied, ok := ctx.Deadline(); ok && supplied.Before(deadline) {
-		deadline = supplied
-	}
-	if c.connection.SetDeadline(deadline) != nil {
+	if setControlDeadline(c.connection, ctx) != nil {
 		return rejected
 	}
 	query := map[string]interface{}{"profile": ControlProfile, "sequence": c.sequence, "operation": operation, "container_id": c.target.ID, "bundle": c.target.Bundle}
@@ -88,38 +84,8 @@ func (c *OriginalControl) exchange(ctx context.Context, operation, state string)
 	}
 	sequence := c.sequence
 	c.sequence++ // Never repeat a sent sequence after lost ACK.
-	buffer, ancillary := make([]byte, controlLimit+1), make([]byte, unix.CmsgSpace(16*4))
-	rawConn, rawErr := c.connection.SyscallConn()
-	if rawErr != nil {
-		return rejected
-	}
-	var oob, flags int
-	rawErr = rawConn.Read(func(fd uintptr) bool {
-		n, oob, flags, _, err = unix.Recvmsg(int(fd), buffer, ancillary, unix.MSG_CMSG_CLOEXEC)
-		return err != unix.EAGAIN && err != unix.EWOULDBLOCK
-	})
-	if oob > 0 {
-		messages, parseErr := unix.ParseSocketControlMessage(ancillary[:oob])
-		if parseErr == nil {
-			for _, message := range messages {
-				fds, e := unix.ParseUnixRights(&message)
-				if e == nil {
-					for _, fd := range fds {
-						unix.Close(fd)
-					}
-				}
-			}
-		}
-	}
-	if rawErr != nil || err != nil || n == 0 || n > controlLimit || oob != 0 || flags&(unix.MSG_TRUNC|unix.MSG_CTRUNC) != 0 {
-		return rejected
-	}
-	var response map[string]interface{}
-	if json.Unmarshal(buffer[:n], &response) != nil {
-		return rejected
-	}
-	encoded, err := canonical(response)
-	if err != nil || !bytes.Equal(encoded, buffer[:n]) || len(response) != 5 {
+	response, err := receiveCanonical(c.connection, controlLimit)
+	if err != nil || len(response) != 5 {
 		return rejected
 	}
 	hash := sha256.Sum256(raw)
