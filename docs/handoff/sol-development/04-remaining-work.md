@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.321 [원래 daemon 공급 hook·불확실한 생성 자료 보존](../../design/runtime-daemon-supply-v0321.md)은
+실제 TaskManager에 source 준비/전체 bytes 공급을 연결하고 전용 경로의 조기 삭제/downgrade 재시도를 막는다.
+관련165·native 검증 leaf237/race(신규 source34 포함)·upstream 실제 메서드 연결 leaf9·두 architecture 전체 daemon/
+shim 정적 ELF·전체8,333 수집만은 [검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json)을 우선한다.
+Source/current/mount/Taskservice는 fixture·실제 daemon serve/node 설치/GPU 수용은 아니다. actual 접촉/변경0이다.
+**다음 P1-O3는 운영 Source/Session↔같은 Python owner publication/중앙 program 준비와 sandbox/GPU app의
+구분된 준비·권한/grouping 및 actual manager/listener/held handle/custody 수명 조립/수용**이다.
+실제 root 도착·실패/응답 유실/경쟁/재시작/Unknown을 검사하며 missing provider를 양성 callback으로 대체하지 않는다.
+완료한 TaskManager hook/compiler/같은 시도 보존·동일 승인/metadata를 반복하지 않는다.
+이어서 독립 allocation/Open·checksummed offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/
+진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/backup/restore/RPO/RTO·고정 전체 RC다.
+운영 Source 미등록인 이번 daemon은 GPU fail-closed다. 첫 팀 배포판은 미완료·보존35DB 기동/migrate0다.
+actual host/영향/권한/자격 목적지/restart/rollback은 기존 승인과 대조한다.
+
+## v0.320 이력
+
 2026-10-05 v0.320 [원래 mount 뒤 인증된 최초 실행 준비](../../design/runtime-cri-mount-inputs-v0320.md)는
 원래 중앙 program/archive/bundle/lease/current를 먼저 고정하고 같은 authenticated BinaryName caller에서
 기존 ImageRootfs/ServingProgram→같은 handoff/factory/claim을 연결한다. System activation은 actual root mount가 아니다.

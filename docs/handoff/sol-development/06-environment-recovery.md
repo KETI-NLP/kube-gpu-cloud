@@ -1,5 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.321 [원래 daemon 공급 hook·불확실한 생성 자료 보존](../../design/runtime-daemon-supply-v0321.md)의 final proof는
+`/tmp/gp321.0l9dcYe3`0700이다. [검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json)의 관련165/
+native 검증 leaf237·upstream 연결 leaf9·전체8,333 수집만·두 architecture 전체 daemon/shim ELF를 우선한다.
+별도 daemon build view와 cache 밖 pristine source copy1,409파일을 사용하며 원래 Go/uv manifests는 유지한다.
+Source는 최초 전용 runtime 생성 전에 한번 등록한다. 운영 Source가 없는 이번 binary의 GPU 생성은 fail-closed다.
+생성 불확실성의 bundle/activation/shim을 보존하고 current 권한의 기존 owner/bootstrap/journal로 복구해야 한다.
+Finish/drain·RPC 성공/PID/오류·보존 자료는 GPU 반환/Unknown/예약/Credit/slot 해제 증거가 아니다.
+전체 manager crash/dead shim의 다른 upstream cleanup·actual source/endpoint/provider lifetime은 수용되지 않았다.
+source/mount/sandbox/Taskservice는 fixture이며 actual daemon serve/node 설치/restart·GPU/managed DB 변경은 없다.
+actual host fixture pytest/새 /tmp PG 잔여0·무관한 프로세스 종료/변경0·보존35DB 기동/migrate0다.
+SQL001..062·uv.lock·원본11·동결45·capture/raw·기존 Go manifests와 Python product bytes를 보존했다.
+과거 v0312 선언 v0259는 이번 재조회가 아니다. 실제 host/권한/영향/자격 목적지/restart/rollback은 기존 승인과 대조한다.
+다음 운영 Source/Session↔Python publication/중앙 program·sandbox/app 구분/grouping·manager/listener/held handle/custody
+조립 및 allocation/Open/offline scoped 설치다. 완료한 hook/보존·동일 승인/metadata는 반복하지 않는다.
+
+## v0.320 이력
+
 v0.320 [원래 mount 뒤 인증된 최초 실행 준비](../../design/runtime-cri-mount-inputs-v0320.md)의 final proof는
 `/tmp/gp320.final.ygil14ZC`0700이다. [검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json)의 관련991통과/
 전체8,321 수집만·native 검증 leaf203/race·offline console27/wheel-only22module/557payload를 우선한다.

@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.320:** [원래 mount 뒤 인증된 최초 실행 준비](../../design/runtime-cri-mount-inputs-v0320.md)와
+**최신 v0.321:** [원래 daemon 공급 hook·생성 불확실성 보존](../../design/runtime-daemon-supply-v0321.md)과
+[검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json). 실제 TaskManager의 원래 Source/Session→같은
+compiler/owner 공급을 연결하고 전용 생성 오류의 조기 정리/downgrade 재시도를 막았다.
+관련165·native 검증 leaf237/race·upstream 실제 메서드 연결 leaf9·두 architecture 전체 daemon/shim static ELF다.
+전체8,333은 수집만·actual pilot/GPU/보존35DB 변경0·운영 Source 미등록 daemon은 GPU fail-closed다.
+다음 실제 Source/Session↔Python owner publication·sandbox/app 분리/grouping·manager lifetime→allocation/Open/
+scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→P2/P3/RC다. 완료한 hook/보존·같은 승인은 반복하지 않는다.
+첫 팀 배포판은 미완료이며 명시적 source/mount/Taskservice fixture를 실제 권위/정산으로 올리지 않는다.
+
+**v0.320 이력:** [원래 mount 뒤 인증된 최초 실행 준비](../../design/runtime-cri-mount-inputs-v0320.md)와
 [검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json). 실제 root mount는 원래 shim의 Task.Create에서
 BinaryName 전에 수행한다. 원래 program/archive/lease/current를 고정하고, 같은 authenticated held caller의
 post-mount 준비를 기존 handoff/factory/claim에 연결한다. 이미지 검증/one-attempt/current/중앙 회계는 유지한다.

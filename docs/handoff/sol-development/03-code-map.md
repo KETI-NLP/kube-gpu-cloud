@@ -1,6 +1,19 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.320 원래 mount 뒤 인증된 최초 실행 준비
+## v0.321 원래 daemon 공급 hook·불확실한 생성 자료 보존
+
+[설계](../../design/runtime-daemon-supply-v0321.md)/[검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json).
+
+- [daemonport/source.go](../../../packages/agent/native/daemonport/source.go): 원래 Source/Session routing·독립 Options snapshot·same compiler/owner publication·current/alias 검사·한 시도/loss·source-owned metadata drain. 실제 allocator/권위/회계 아님.
+- [build_runtime_daemon_overlay.py](../../../scripts/build_runtime_daemon_overlay.py): 정확한 pinned TaskManager의 생성 hook/cleanup 분리 변환·새 private overlay/별도 build view/manifest. 원래 cache/Go manifests/node 변경 없음.
+- [task_manager_supply.go.tmpl](../../../scripts/runtime-daemon/task_manager_supply.go.tmpl): TaskManager별 한번-only source 설치·missing source before-bundle 거절·일반 runtime 유지.
+- [source_test.go](../../../packages/agent/native/daemonport/source_test.go), [task_manager_supply_test.go.tmpl](../../../scripts/runtime-daemon/task_manager_supply_test.go.tmpl), [test_runtime_daemon_overlay.py](../../../tests/test_runtime_daemon_overlay.py): 신규 source leaf34/upstream bridge leaf9/Python12. 실제 upstream 메서드/Unix RPC와 명시적 source/mount/Taskservice fixture를 구분.
+- [build.mod](../../../packages/agent/native/daemonport/build.mod)/[build.sum](../../../packages/agent/native/daemonport/build.sum): 기존 native manifests를 유지한 별도 고정 daemon build view. pinned split API/RPC와 같은 genproto parent commit.
+
+다음은 운영 Source/Session↔같은 Python owner publication/중앙 program·sandbox/app/grouping·manager 수명 조립이다.
+full ELF 빌드·local RPC 통과는 운영 provider/실제 GPU/정산/P2/P3 수용이 아니다.
+
+## v0.320 이력 — 원래 mount 뒤 인증된 최초 실행 준비
 
 [설계](../../design/runtime-cri-mount-inputs-v0320.md)/[검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json).
 

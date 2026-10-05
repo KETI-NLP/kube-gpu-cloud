@@ -1,0 +1,52 @@
+// ORIGINAL installation-only supply bridge. Generated with pinned v2.2.3.
+// No first-request enrollment, allocator/fence, default source or accountant.
+package v2
+
+import (
+	"context"
+	"sync"
+
+	"github.com/containerd/containerd/v2/pkg/namespaces"
+	"gpu-platform-runtime-native/daemonport"
+)
+
+type originalCreateSupply struct {
+	mutex  sync.Mutex // Installation metadata only, NOT a native/fence lease.
+	source daemonport.Source
+	used   bool
+}
+
+// SetOriginalCreateSource installs ONCE, before the first dedicated-runtime
+// Create. The same original provider owns independent membership/current,
+// creator leases, listeners/held identities/launch owner and journal lifetime.
+// A user Create/OCI label cannot configure or replace this in-process source.
+func (m *TaskManager) SetOriginalCreateSource(source daemonport.Source) error {
+	if m == nil || source == nil {
+		return daemonport.Rejected
+	}
+	m.originalSupply.mutex.Lock()
+	defer m.originalSupply.mutex.Unlock()
+	if m.originalSupply.used || m.originalSupply.source != nil {
+		return daemonport.Rejected
+	}
+	m.originalSupply.source = source
+	return nil
+}
+
+func (m *TaskManager) beginOriginalCreate(ctx context.Context, id, runtimeName string) (*daemonport.Pending, error) {
+	if runtimeName != "io.containerd.gpu-platform.v1" {
+		return nil, nil // Leave other original runtime behavior unchanged.
+	}
+	if m == nil || ctx == nil || ctx.Err() != nil {
+		return nil, daemonport.Rejected
+	}
+	namespace, err := namespaces.NamespaceRequired(ctx)
+	if err != nil {
+		return nil, daemonport.Rejected
+	}
+	m.originalSupply.mutex.Lock()
+	m.originalSupply.used = true
+	source := m.originalSupply.source
+	m.originalSupply.mutex.Unlock()
+	return daemonport.Begin(ctx, source, daemonport.Scope{Namespace: namespace, ID: id})
+}

@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.321 [원래 daemon 공급 hook·생성 불확실성 보존](runtime-daemon-supply-v0321.md)은
+실제 TaskManager 생성 단계에 기존 compiler/owner를 연결하고 생성 오류의 무조건 정리/downgrade 재전송을
+전용 source session에서 분리한다. 동일 current/원래 lease/one-attempt·기존 journal/중앙 회계를 유지한다.
+새 allocator/권위/key/journal/회계/SQL/console은 없다. 관련165·native 검증 leaf237/race·upstream 연결 leaf9·
+전체 daemon/shim 두 architecture static ELF·전체8,333 수집만은
+[검증](../evidence/runtime-daemon-supply-v0321-2026-10-05.json)에 있다. actual pilot/GPU/보존35DB 변경0다.
+운영 Source 미등록 daemon은 GPU fail-closed이며 fixture/current/Task RPC를 권위/정산/전체 crash 수용으로 올리지 않는다.
+다음 실제 Source/Session↔Python owner·sandbox/app 분리/grouping·manager lifetime→allocation/Open/offline
+scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 RC다.
+완료한 hook/보존/같은 승인·metadata를 반복하거나 선택 기능/fixture로 첫 배포판 종료 기준을 낮추지 않는다.
+
+## v0.320 이력
+
 2026-10-05 v0.320 [원래 mount 뒤 인증된 최초 실행 준비](runtime-cri-mount-inputs-v0320.md)는
 고정 upstream 생성 순서를 확인해 불필요한 pre-mount rootfs 준비 선행 조건을 없앴다. 이미지 검증 자체는
 같은 authenticated held caller의 최초 호출로 이동하며 기존 current/lease/atomic claim/accounting과 one-attempt는 유지한다.

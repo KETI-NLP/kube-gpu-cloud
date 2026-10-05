@@ -1,4 +1,40 @@
-# v0.320 현재 상태 — 원래 mount 뒤의 인증된 최초 실행 준비
+# v0.321 현재 상태 — 실제 daemon 공급 hook·불확실한 생성 자료 보존
+
+2026-10-05 KST, 기준 `91caf0f`, DB schema062. [설계](runtime-daemon-supply-v0321.md)와
+[검증](../evidence/runtime-daemon-supply-v0321-2026-10-05.json)을 우선한다. 고정 containerd TaskManager.Create에
+원래 Source/Session→같은 compiler/owner 공급 hook을 연결하고 실제 전체 daemon을 빌드했다.
+Source는 첫 전용 runtime 생성 전에 한 번만 설치하고, missing/철회/잘못된 scope·독립 정책 누락이면 NewBundle 전에 거절한다.
+System activation·원래 shim 시작/features 뒤, Task.Create 전에 전체 원래 bytes를 Publish하고 current/alias 변조를 검사한다.
+전용 source session의 생성 불확실성에서는 원래 bundle/activation/shim을 보존하고 downgrade 재전송을 하지 않는다.
+Finish는 원래 source-owned 준비 자원만 drain한다. 새 allocator/fence/원장/key/journal/회계/SQL/console은 없다.
+원래 creator lease·중앙 권한/program·authenticated first factory/claim/journal/usage·release·Credit은 재사용한다.
+
+최종 고정 소스 Python 관련7파일 **수집/실행/통과165/165/165**·신규12 포함·실패/오류/건너뜀0·경고3이다.
+native 전체5package race 검증 top45/leaf237 통과·보조 no-op1 별도·신규 source top6/leaf34 포함이다.
+실제 pinned upstream TaskManager/NewBundle/ShimManager/Unix Task RPC 연결 race top3/leaf9를 별도로 통과했다.
+actual source/current/activation/sandbox/Task service는 fixture이며 mount syscall/실제 daemon serve·GPU 수용은 아니다.
+전체 Python349파일8,333은 **수집만**이다. 기존 shim 및 전체 daemon의 amd64/arm64 정적 ELF·amd64 version,
+native/upstream vet·두 별도 build view mod verify·gofmt·Ruff/format2·mypy1·diff/문서 검증을 확인했다.
+원래 cache 밖 module 복사본1,409파일 bytes를 대조하고 기존 Go manifests·보호63/원본11/동결45/capture/raw를 보존했다.
+Python 제품 payload bytes는 같으므로 이번 fresh wheel/console 설치는 재실행하지 않았으며 v0320 증거와 분리한다.
+초기 cache overlay/fixture 등록 이름/genproto 중복·setup 오류와 focused 중간 실행은 최종에 더하지 않는다.
+actual 개발 host의 이번 fixture pytest·새 /tmp PG 잔여0·무관한 프로세스 종료/변경0이다.
+
+빌드된 daemon에는 **운영 Source가 아직 등록돼 있지 않아 전용 GPU 생성은 fail-closed**다.
+운영 Source/Session↔Python publication·sandbox/app 준비·전체 manager crash/GPU/LWS 정산/P2/P3 수용은 남아 있다.
+자료 보존·Source fixture·Task RPC 성공/PID/404/Pod 종료·timeout이 물리 반환/Unknown/예약/Credit/slot 해제 근거는 아니다.
+이번 pilot 접촉/변경·node exec/host privilege/runtime restart/Secret·자격 목적지/GPU/managed DB 변경과
+보존35DB 기동/migrate0이다. 과거 제품 선언 v0259는 v0312 GET이고 이번 재조회하지 않았다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3는 운영 설치자의 원래 Source/Session을 같은 Python owner publication/중앙 program 준비에 연결하고,
+sandbox/GPU app의 구분된 준비·권한/grouping 및 actual manager/listener/held handle/custody 수명을 수용하는 것**이다.
+원래 endpoint/kernel origin과 실제 root 도착·실패/응답 유실/경쟁/재시작/Unknown을 검사한다.
+완료한 TaskManager hook/compiler/같은 시도 보존·동일 승인/metadata는 반복하지 않는다.
+이어 독립 allocation effect/result/Open·checksummed offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 중앙
+정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/backup/restore/RPO/RTO·
+고정 전체 실행 RC다. actual host/권한/영향/자격 목적지/restart/rollback은 기존 승인과 대조한다.
+
+## v0.320 이력 — 원래 mount 뒤의 인증된 최초 실행 준비
 
 2026-10-05 KST, 기준 `a8447e5`, DB schema062. [설계](runtime-cri-mount-inputs-v0320.md)와
 [검증](../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json)을 우선한다. 고정 containerd v2.2.3 소스에서

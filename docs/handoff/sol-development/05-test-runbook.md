@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.321 [설계](../../design/runtime-daemon-supply-v0321.md)/[검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json):
+최종 고정 source 관련7파일165/165/165·신규12·실패/오류/건너뜀0·경고3다. 전체349파일8,333은 수집만이다.
+`/tmp/gp321.0l9dcYe3`의 source/collection/JUnit/terminal·native/upstream race/build-info/ELF/hash를 대조한다.
+native 전체5package race 검증 top45/leaf237·보조 no-op1 별도·신규 source top6/leaf34 포함이다.
+실제 pinned TaskManager/NewBundle/ShimManager/Unix Task RPC 연결은 별도 race top3/leaf9다.
+source/current/activation/sandbox/Taskservice는 fixture·mount syscall/실제 daemon serve/GPU 수용이 아니다.
+원래 Source/Options/current/alias 손실·32경쟁·drain/한 시도·missing source·NotImplemented no-retry·자료 보존을 검사한다.
+cache 밖 pristine module copy1,409파일 대조·전체 daemon/shim 두 architecture static ELF/amd64 version·native/upstream
+vet/별도 mod verify·template/native gofmt·Ruff/format2·mypy1·보호63/원본11/동결45/capture/raw·문서/diff를 확인했다.
+공개 checksum dependency 준비와 최종 GOPROXY=off/GOSUMDB=off/GOTOOLCHAIN=local/-mod=readonly 검증을 구분한다.
+Python 제품 payload는 같아 fresh wheel/console은 재실행하지 않았고 v0320 증거를 이번 합계에 더하지 않는다.
+초기 cache-overlay/fixture 등록 이름/genproto 중복/setup 오류·focused 중간 시험도 최종에 더하지 않는다.
+actual host 이번 fixture pytest/새 /tmp PG 잔여0·무관한 프로세스 종료/변경0·보존35DB 기동/migrate0다.
+다음 운영 Source/Session↔Python owner·sandbox/app/grouping·manager 조립/실제 root 도착·손실/재시작/Unknown,
+allocation/Open/scoped 설치→실제 GPU/LWS 정산/다중 노드→P2/P3·고정 전체 RC를 수용한다.
+
+## v0.320 이력
+
 v0.320 [설계](../../design/runtime-cri-mount-inputs-v0320.md)/[검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json):
 최종 고정 소스 관련31파일991/991/991·신규38·비중복547/444 terminal exit0·실패/오류/건너뜀0이다.
 경고2/3(기존 deprecation 2개씩·변경 program fixture 직렬화 경고1)은 별도로 기록한다.
