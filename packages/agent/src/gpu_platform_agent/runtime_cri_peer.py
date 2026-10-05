@@ -239,17 +239,31 @@ class CRIShimAuthorizer:
 
     @contextmanager
     def scope(self, identity, handler, call, *, peer_fd):
+        """Compatibility port for an already resolved original handler."""
+        with self.resolve_scope(identity, call, lambda _: handler, peer_fd=peer_fd) as (_, again):
+            yield again
+
+    @contextmanager
+    def resolve_scope(self, identity, call, resolve_handler, *, peer_fd):
+        """Authenticate BEFORE invoking an installation-owned resolver.
+
+        Hold the original lease and both kernel PID objects through resolver
+        I/O, binding checks and native effect. Resolution is not permission to
+        create a new journal/target or infer allocation from a connecting peer.
+        """
+        from gpu_platform_agent.runtime_handler import RuntimeHandler
+
         try:
             check(self.shim is not None and type(call) is CRIInvocation)
+            check(callable(resolve_handler))
             shim = self.shim
             assert shim is not None
             check(type(identity) is tuple and len(identity) == 3)
             check(all(type(v) is int for v in identity))
             check(type(peer_fd) is int and peer_fd >= 0)
             p = self.permissions
-            check(handler.authority is p.authority and handler.target_sha256 == p.target.sha256)
-            check(handler.custody_sha256 == p.ref["custody_sha256"])
-            with handler.authority.lease(handler.native.target, call.operation):
+            check(call.container_id == p.target.container_id)
+            with p.authority.lease(p.target, call.operation):
                 parent = shim.inspect()
                 child = ShimIdentity.inspect(identity[0])
                 check((child.uid, child.gid) == identity[1:] == (parent.uid, parent.gid))
@@ -257,6 +271,7 @@ class CRIShimAuthorizer:
                 check(child.cgroup == parent.cgroup and child.namespaces == parent.namespaces)
                 check(child.executable_sha256 == self.caller_sha256)
                 with ProcessHandle(child, kernel_fd=peer_fd) as handle:
+                    handler = None
 
                     def recheck():
                         check(self.shim is shim)
@@ -271,12 +286,20 @@ class CRIShimAuthorizer:
                         check(argv[: len(self.argv_prefix)] == self.argv_prefix)
                         observed = CRIInvocation.parse(argv[len(self.argv_prefix) :])
                         check(observed == call)
-                        observed.binding(handler.native)
+                        if handler is not None:
+                            check(
+                                type(handler) is RuntimeHandler
+                                and handler.authority is p.authority
+                                and handler.target_sha256 == p.target.sha256
+                                and handler.custody_sha256 == p.ref["custody_sha256"]
+                            )
+                            handler._binding()
+                            observed.binding(handler.native)
                         check(
                             p.authorize(
                                 parent.sha256,
-                                handler.target_sha256,
-                                handler.custody_sha256,
+                                p.target.sha256,
+                                p.ref["custody_sha256"],
                                 call.operation,
                             )
                             is None
@@ -290,7 +313,12 @@ class CRIShimAuthorizer:
                         handle.inspect()
 
                     recheck()
-                    yield recheck
+                    handler = resolve_handler(call.container_id)
+                    check(type(handler) is RuntimeHandler)
+                    # Neither slow resolver I/O nor binding reads may carry
+                    # revoked permission/replaced process identity into Create.
+                    recheck()
+                    yield handler, recheck
         except Exception:
             raise CRIPeerError() from None
 

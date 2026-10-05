@@ -1,4 +1,27 @@
-# v0.307 현재 상태 — 원래 할당 원문의 보존과 재전송
+# v0.308 현재 상태 — CRI 조회 전 원래 호출자 인증
+
+2026-10-05 KST, 기준 `69cbc25`, 개발 DB schema062. [설계](runtime-cri-resolution-v0308.md)와
+[검증 기록](../evidence/runtime-cri-resolution-v0308-2026-10-05.json)을 우선한다. typed authorizer 경로의 kernel peer·
+현재 중앙 권한 검사를 handler 조회 앞으로 옮겼다. 원래 lease·두 pidfd를 조회/native 효과까지 유지하고 조회 뒤
+binding/현재성을 재검사한다. Known/Unresolved·usage/release·원장·Credit은 그대로이며 새 권위는 없다.
+
+최종 관련41파일 수집/실행/통과1,595/1,595/1,595·실패/오류/건너뜀0, 신규24개 포함이다. 비중복16/13/12파일의
+575/447/573개가 각 terminal exit0·경고2로 통과했다. 전체337파일8,039는 수집만이다. 초기107통과17fixture 실패와
+focused22/2통과는 합산하지 않는다. fresh offline console27/module7/wheel7/의존성31·추가 wheel-only module11/payload548,
+Ruff/format5·mypy2·SQL/lock63·원본11·동결45·capture/raw 보존·최종 pytest/새 /tmp PG process0이다.
+
+실제 pilot은 동일 승인된 RO helper2exec만 수행했다. 두 node의 SO_PEERPIDFD/CLOEXEC와 선택된 helper 자신의
+runtime bundle0700을 확인했다. host/자원/GPU/DB 변경0·보존35DB 기동/migrate0이다. socketpair probe·metadata는
+installed product shim/CRI·allocation/fence/GPU 반환/정산 수용이 아니다. 새 local kernel/원래 이력/중앙 API 시험과
+fixture shim/current/OS/BPF/GPU를 구분했다. 문서는 저장소 형식과 증거 수준을 유지했으며 rendering은 미검증이다.
+
+**다음 P1-O3는 actual sole creator/current allocation issuer의 effect/result·original Open 공급과 scoped CRI 배포**다.
+완료한 조회/peer/원문 보존·같은 진단을 반복하지 않는다. exact host child/권한/자격 목적지/restart/rollback을 기존 승인에
+직접 대조하고 같은 승인 요청은 반복하지 않는다. 이어 실제 GPU/우회/기한·단절/재시작·전체 반환·같은 LWS 비영 중앙
+정산·다중 노드/진척/ETA/중지/drain, 동일 offline 설치 P2 API/CLI/worker·P3 배포/복구·고정 전체 RC다.
+첫 팀 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.307 원래 할당 원문의 보존과 재전송
 
 2026-10-05 KST, 기준 `5c95957`, 개발 DB schema062. [설계](runtime-allocation-publication-v0307.md)와
 [검증 기록](../evidence/runtime-allocation-publication-v0307-2026-10-05.json)을 우선한다. 실제 공급자가 준 원문을 동일

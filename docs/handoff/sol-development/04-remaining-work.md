@@ -1,5 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.308 [CRI 조회 전 인증](../../design/runtime-cri-resolution-v0308.md)은 원래 kernel/current 권한 검사와
+lease·두 pidfd를 조회 전부터 유지한다. 조회 중 종료/철회/교체·오류를 native 전에 거절하며 원래 이력/중앙 회계는 유지한다.
+신규24·관련41파일1,595통과와 전체337파일8,039 수집만·offline console27/module11/payload548·보호 자료/최종 process0이다.
+실제 pilot은 동일 RO helper2exec의 kernel/bundle 읽기만이며 host/자원/GPU/DB 변경·보존35DB 기동/migrate0이다.
+**다음 P1-O3는 actual sole creator/current allocation issuer의 effect/result·원래 Open 공급과 scoped CRI 배포**다.
+완료한 조회/peer/원문 보존을 반복하지 않는다. exact host child/권한/자격 목적지/restart/rollback을 기존 승인에 직접
+대조하고 같은 승인을 다시 묻지 않는다. 실제 GPU/우회/기한·단절/재시작·전체 반환·같은 LWS 비영 중앙 정산·다중 노드/
+진척/ETA/중지/drain 이후 동일 설치 P2 API/CLI/worker·P3 배포/복구·고정 전체 RC를 수용한다.
+[최신 증거](../../evidence/runtime-cri-resolution-v0308-2026-10-05.json)의 local/fixture/actual 구분을 우선한다.
+이번 인증/읽기는 actual allocation/반환/정산 권위가 아니다. 첫 팀 배포판은 미완료이며 아래는 당시 이력이다.
+
 2026-10-05 v0.307 [원래 할당 원문 보존·재전송](../../design/runtime-allocation-publication-v0307.md)은 동일 native
 journal→기존 allocation outbox/relay·head/ACK 연결의 로컬 구현을 완료했다. 원문 저장/응답 유실·32경쟁·원래 bootstrap
 복원·current permission/ownership/allocation/boot·시각·원래 source 신원과 첫 open 불변성을 검사한다.

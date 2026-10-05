@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.308 [CRI 조회 전 인증](../../design/runtime-cri-resolution-v0308.md)의 신규 시험은
+`tests/test_runtime_cri_resolution.py`22개와 `tests/test_runtime_cri_resolution_api.py`2개다. 실제 local kernel/Unix/FD/
+원래 signed journal·중앙 API/auth/새 /tmp PG를 사용하며 shim/current/OS/BPF/GPU는 fixture다. 조회 전 거절·조회 중
+process/권한/정책 교체·동일 lease·Known/Unresolved 보존·원래 authorizer 복원·회계 무변경을 검사한다.
+최종 고정 소스의 비중복16/13/12파일575/447/573개가 terminal exit0·경고각2로 통과했다. 관련41파일 수집/실행/통과는
+1,595/1,595/1,595·실패/오류/건너뜀0이다. 전체337파일8,039는 수집만이다. 초기107통과17fixture 실패와 focused22/2통과는
+최종에 더하지 않는다. 원래 deadline 이력을 빈 이력으로 잘못 기대한 시험을 불변 이력 비교로 보정했다.
+fresh offline console27/module7/wheel7/의존성31·추가 wheel-only module11/payload548·Ruff/format5·mypy2·보호 자료와
+최종 실제 호스트 pytest/새 /tmp PG process0을 확인했다. 보존35DB는 시작/migrate하지 않는다. 동일 pilot RO helper2exec의
+kernel socketpair/bundle mode 읽기는 제품 shim/CRI 설치·allocation/GPU/전체 반환/정산 수용이 아니다. host/자원/GPU/DB 변경0이다.
+[검증 JSON](../../evidence/runtime-cri-resolution-v0308-2026-10-05.json)의 source/hash/terminal/JUnit·증거 수준을 우선한다.
+다음 실제 creator/current issuer·Open 공급/scoped CRI 배포 뒤 GPU/우회/기한/장애/전체 반환·같은 LWS 비영 정산·다중 노드·
+동일 설치 P2 여정·P3 배포/복구와 고정 전체 RC를 시험한다. 아래는 당시 이력이다.
+
 v0.307 [원래 할당 원문 보존·재전송](../../design/runtime-allocation-publication-v0307.md)의 신규 시험은
 `tests/test_runtime_allocation_publish.py`41개다. 실제 local 원문/서명/journal/outbox·원래 bootstrap 복원·32경쟁·중앙
 새 /tmp PG의 receipt/current-head/철회를 사용한다. 공급자/current/GPU/OS/BPF/creation lease는 fixture다.

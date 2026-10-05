@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.307:** [원래 할당 원문의 보존과 재전송](../../design/runtime-allocation-publication-v0307.md)과
+**최신 v0.308:** [CRI 조회 전 호출자 인증](../../design/runtime-cri-resolution-v0308.md)과
+[검증 기록](../../evidence/runtime-cri-resolution-v0308-2026-10-05.json)을 우선한다. typed authorizer가 조회 전 원래
+kernel peer/현재 중앙 권한을 검사하고 동일 lease·두 pidfd를 조회/native 효과 동안 유지한다. 원래 이력/회계는 그대로다.
+신규24·관련41파일1,595통과·실패/오류/건너뜀0이며 전체337파일8,039는 수집만이다. 초기/focused는 합산하지 않는다.
+offline console27·wheel-only module11/payload548·보호 자료·최종 process0이다. 동일 RO helper2exec에서 두 실제 kernel의
+SO_PEERPIDFD/CLOEXEC와 선택된 bundle0700만 읽었다. host/자원/GPU/DB 변경·보존35DB 기동/migrate0이다.
+installed creator/CRI·GPU/전체 반환/정산 수용은 아니다. 다음 P1-O3는 실제 sole creator/current issuer의 effect/result·
+원래 Open 공급과 scoped CRI 배포다. 완료한 조회/peer/원문 보존·같은 진단/승인을 반복하지 않는다. 실제 GPU/전체 반환/
+같은 LWS 비영 정산·다중 노드·동일 설치 P2 여정·P3 배포/복구·고정 전체 RC까지 첫 배포판 범위를 유지한다. 첫 배포판은 미완료다.
+
+**v0.307 이력:** [원래 할당 원문의 보존과 재전송](../../design/runtime-allocation-publication-v0307.md)과
 [검증 기록](../../evidence/runtime-allocation-publication-v0307-2026-10-05.json)을 우선한다. 원래 공급자 snapshot을
 동일 native journal에 먼저 보존하고 기존 outbox/relay·head/ACK로 연결한다. 기존 state/Owned 권한과 실제 current
 allocation이 필수이며, 시작 기한과 실행 중 heartbeat를 구분한다. timeout으로 Unknown/held allocation을 해제하지 않는다.

@@ -185,28 +185,37 @@ class CRIServer:
         )
 
     @contextmanager
-    def _authorization(self, identity, handler, call, connection):
+    def _resolved(self, identity, call, connection):
         from gpu_platform_agent.runtime_cri_peer import CRIShimAuthorizer, socket_peer_handle
 
         if type(self.authorize) is CRIShimAuthorizer:
             with (
                 socket_peer_handle(connection) as fd,
-                self.authorize.scope(identity, handler, call, peer_fd=fd) as recheck,
+                self.authorize.resolve_scope(
+                    identity, call, self.resolve_handler, peer_fd=fd
+                ) as resolved,
             ):
-                yield recheck
+                yield resolved
         else:
             # Existing explicit callback port for trusted integrations/fixtures.
-            # It does not claim to check kernel shim incarnation.
-            def recheck():
-                check(
-                    self.authorize(
-                        identity, handler.target_sha256, handler.custody_sha256, call.operation
-                    )
-                    is None
-                )
+            # Resolver MUST be side-effect-free on this port. It does not claim
+            # kernel incarnation authentication before resolution.
+            handler = self.resolve_handler(call.container_id)
+            check(type(handler) is RuntimeHandler)
+            with handler.authority.lease(handler.native.target, call.operation):
+                handler._binding()
+                call.binding(handler.native)
 
-            recheck()
-            yield recheck
+                def recheck():
+                    check(
+                        self.authorize(
+                            identity, handler.target_sha256, handler.custody_sha256, call.operation
+                        )
+                        is None
+                    )
+
+                recheck()
+                yield handler, recheck
 
     def handle(self, connection):
         try:
@@ -217,20 +226,15 @@ class CRIServer:
                 with receive(connection, REQUEST_LIMIT) as (query, fds):
                     call = request(query)
                     check(len(fds) == (3 if call.operation == "create" else 0))
-                    handler = self.resolve_handler(call.container_id)
-                    check(type(handler) is RuntimeHandler)
-                    with handler.authority.lease(handler.native.target, call.operation):
-                        handler._binding()
-                        call.binding(handler.native)
+                    with self._resolved(identity, call, connection) as (handler, recheck):
                         check(peer(connection) == identity)
-                        with self._authorization(identity, handler, call, connection) as recheck:
-                            scope = bind_stdio(handler.native, fds) if fds else nullcontext()
-                            with scope:
-                                result, output = cri.invoke(
-                                    query["argv"], resolve_handler=lambda _: handler
-                                )
-                            check(peer(connection) == identity)
-                            recheck()
+                        scope = bind_stdio(handler.native, fds) if fds else nullcontext()
+                        with scope:
+                            result, output = cri.invoke(
+                                query["argv"], resolve_handler=lambda _: handler
+                            )
+                        check(peer(connection) == identity)
+                        recheck()
                         reply = {
                             "profile": PROFILE,
                             "request_sha256": digest(query),

@@ -4,6 +4,18 @@
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
 
+## v0.308 CRI 조회 전 원래 호출자 인증
+
+[설계](../../design/runtime-cri-resolution-v0308.md)와 [증거](../../evidence/runtime-cri-resolution-v0308-2026-10-05.json)를
+우선한다. 실제 creator/issuer 설치나 GPU 반환 수용은 아니다.
+
+| 파일 | 역할 | 주요 symbol |
+| --- | --- | --- |
+| [agent/runtime_cri_peer.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_peer.py) | 조회 전에 원래 kernel peer와 중앙 현재 권한 검사; resolver/native 동안 동일 lease·두 pidfd 유지 | `CRIShimAuthorizer.resolve_scope`, `scope` |
+| [agent/runtime_cri_transport.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_transport.py) | typed authorizer 경로에서 인증 뒤 조회·binding 재검사·원래 native 호출; callback은 효과 없는 조회 전용 | `CRIServer._resolved`, `handle` |
+| [tests/test_runtime_cri_resolution.py](../../../tests/test_runtime_cri_resolution.py) | 조회 전 거절·조회 중 종료/철회/교체·동일 lease·socket kernel 거절/FD 회수·Known/Unresolved 보존/원래 authorizer 복원 | 신규22개 |
+| [tests/test_runtime_cri_resolution_api.py](../../../tests/test_runtime_cri_resolution_api.py) | 실제 중앙 API/auth/새 /tmp PG에서 현재 권한과 철회가 조회 전에 적용되며 회계/원래 이력이 바뀌지 않음을 확인 | 신규2개 |
+
 ## v0.307 원래 할당 원문 발행 연결
 
 아래는 로컬 구현 위치다. 실제 allocation issuer/sole creator 배포·GPU 반환·정산 수용을 뜻하지 않는다.

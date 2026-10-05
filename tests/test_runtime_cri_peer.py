@@ -219,7 +219,7 @@ def test_same_original_lease_kernel_scope_and_current_permission_recheck(setup, 
             with scope(a, (child, os.getuid(), os.getgid()), h, CRIInvocation.parse(argv)) as again:
                 assert a.shim.fd is not None
                 again()
-            assert len(calls) == 2
+            assert len(calls) == 3
             assert calls[0] == (a.shim.original.sha256, h.target_sha256, h.custody_sha256, "create")
             assert not f.calls(setup)  # Authorizing alone never executes native.
             with pytest.raises(peer.CRIPeerError):
@@ -343,7 +343,7 @@ def test_real_unix_child_calls_original_handler_and_retains_known_after_peer_los
 
             def current_peer(*_):
                 checks.append(1)
-                if response_loss and len(checks) == 2:
+                if response_loss and len(checks) == 3:
                     raise ValueError("fixture peer permission revoked")
 
             monkeypatch.setattr(a.permissions, "authorize", current_peer)

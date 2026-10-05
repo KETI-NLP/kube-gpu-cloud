@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.308 [CRI 조회 전 인증](runtime-cri-resolution-v0308.md)은 원래 lease/중앙 권한/kernel 검사를 조회
+앞까지 연결한다. 새 권위/store/회계를 만들지 않고 두 pidfd와 원래 이력을 보존한다. 신규24·관련1,595통과와 전체8,039
+수집만·offline console27/module11/payload548·실제/fixture를 구분했다. 동일 RO helper2exec의 kernel/bundle 읽기는
+제품 GPU 수용이 아니다. host/자원/GPU/DB 변경0·보존35DB 기동/migrate0이다. 다음은 실제 sole creator/current issuer의
+effect/result·원래 Open 공급과 scoped CRI 배포다. 완료한 조회/peer/원문 보존·같은 진단/승인을 반복하지 않는다.
+exact 영향/자격 목적지/restart/rollback은 기존 승인에 직접 대조한다. 실제 GPU/전체 반환/같은 LWS 비영 정산·다중 노드·
+동일 설치 P2/P3·고정 전체 RC까지 첫 배포판 범위를 유지한다. 첫 팀 배포판은 미완료이며 아래는 당시 이력이다.
+
+2026-10-05 v0.307 [원래 할당 원문 보존·재전송](runtime-allocation-publication-v0307.md)은 동일 native journal과
+기존 outbox/relay·head/ACK를 재사용한다. 최초 open 시각/자원과 journal last raw/head의 exact 일치·현재 권한/boot/clock을
+유지한다. 기한 경과로 held allocation/Unknown을 해제하지 않는다. 신규41·관련1,571통과·전체8,015 수집만·offline
+console27/payload548·actual pilot 접촉/변경0을 구분했다. 실제 issuer/creator/CRI 배포와 첫 팀 배포판은 미완료다.
+
 2026-10-05 v0.306 [할당 전 실행 준비](runtime-allocation-intent-v0306.md)는 실제 시작 시각을 미리 요구하는
 순환 의존을 신규 intent-v2에서 분리한다. 시작/종료 시각 없는 신원으로 원래 journal/bootstrap을 먼저 보존하고 실제
 원문은 기존 outbox로 연결한다. 구형 snapshot-v1·현재 권한·native launch/Unknown·불변 원문 시각과 중앙 회계는
