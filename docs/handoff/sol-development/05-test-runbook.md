@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.311 [설계](../../design/runtime-cri-first-create-v0311.md)와 [검증 기록](../../evidence/runtime-cri-first-create-v0311-2026-10-05.json):
+신규 `tests/test_runtime_cri_first_create.py`43개다. 실제 disposable service의 자식/accepted SO_PEERPIDFD·원래 factory/
+signed bootstrap을 실행하며 creator/creation lease/current/정책/OS/BPF/GPU는 fixture다. 최초 입력/caller/routing 거절,
+중앙 I/O 중 caller/policy 상실·bootstrap 뒤 불확실성·32경쟁/lease 유지·정상 이후 호출/원래 bootstrap 복원을 시험한다.
+최종 비중복20/13/12파일693/447/573개 host terminal exit0·경고각2, 관련45파일 수집/실행/통과1,713/1,713/1,713·실패/오류/건너뜀0이다.
+전체341파일8,157는 수집만이다. 초기34통과2실패·43개 call 통과/fixture teardown 오류1과초기 제한 하위 프로세스 실행,
+guard3/peer70/host diagnostic2/별도 API38통과 등은 최종 합계에서 제외한다. 중앙 I/O 뒤 claim의 policy/close 결함은 factory
+내부 guard로 보정했고 fork monkeypatch는 assertion 안으로 제한했다. 검사 조건을 완화하지 않고 새 /tmp host fixture에서 재검증했다.
+fresh offline console27/product module7/wheel7/dependency31·별도 wheel-only14module/549payload·Ruff/format6·mypy5 통과다.
+처음 wheel verifier의 Python 환경 선택 오류도 보존하며 같은 실패 venv를 fresh로 다시 표시하지 않는다.
+보호63/원본11/동결45/capture/raw·unrelated package bytes 보존, 최종 pytest/새 /tmp PG 잔여0·보존35DB 기동/migrate0이다.
+이번 actual pilot 접촉/변경·host/runtime/helper/GPU/Secret/자격 목적지/managed DB 변경0이며 실제 설치/권위/반환/정산 수용이 아니다.
+다음 actual pre-Create hook/승인 OCI/rootfs/mount/CNI·독점 allocation/Open/scoped CRI와 실제 GPU 반환·같은 LWS 비영 정산/
+다중 노드·P2 동일 offline 공식 사용자 여정·P3 장애/upgrade/복구·고정 전체 RC를 수용해야 한다.
+
+## v0.310 이력
+
 v0.310 [설계](../../design/runtime-cri-origin-v0310.md)와 [증거](../../evidence/runtime-cri-origin-v0310-2026-10-05.json):
 신규 `test_runtime_cri_origin.py`39개/`test_runtime_cri_genesis.py`19개다. 실제 disposable process·Unix/FD/pidfd/ELF·
 원래 journal/bootstrap과 fixture creator/current/정책/OS/BPF/GPU를 구분한다. strict wire/timeout/no retry·원문/socket/서비스

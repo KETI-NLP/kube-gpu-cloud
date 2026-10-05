@@ -1,4 +1,30 @@
-# v0.310 현재 상태 — 최초 CRI shim 신원과 원래 bootstrap 연결
+# v0.311 현재 상태 — 최초 호출자 인증에서 원래 factory로 연결
+
+2026-10-05 KST, 기준 `350f002`, 개발 DB schema062. [설계](runtime-cri-first-create-v0311.md)와
+[검증 기록](../evidence/runtime-cri-first-create-v0311-2026-10-05.json)을 우선한다. pre-Create original manager handoff를 받는
+typed 최초 인증기가 kernel caller/closed routing을 OCI hardening·claim·임의 resolver 전에 검증한다. 기존 factory의
+current/중앙 I/O 전후에도 같은 held caller/origin/manager policy를 검사하고 같은 journal/중앙 reader/retained shim의
+기존 인증기로 전환한다. 새 권위/store/key/회계/SQL/console은 없으며 Unknown·중앙 usage/release/원장/Credit은 유지한다.
+
+최종 관련45파일 수집/실행/통과1,713/1,713/1,713·실패/오류/건너뜀0, 신규43 포함이다. 고정 소스의 비중복20/13/12파일
+693/447/573개가 host terminal exit0·경고각2로 통과했다. 전체341파일8,157는 **수집만**이다. 초기34통과2실패(중앙 I/O
+뒤 policy/close의 claim 진행 결함)와43개 call 통과/fixture teardown 오류1을 보정했고 최종에 더하지 않는다. 첫 제한 하위
+프로세스 실행의 실패/오류·진단·focused 결과도 별도 기록한다. 제품 검사 완화 없이 같은 고정 소스를 호스트에서 재검증했다.
+fresh offline console27/product module7/wheel7/dependency31·별도 wheel-only14module/549payload·Ruff/format6·mypy5 통과다.
+보호63/원본11/동결45/capture/raw·unrelated package bytes 보존, 최종 pytest/새 /tmp PostgreSQL 잔여0·보존35DB 기동/migrate0이다.
+
+이번 actual pilot 접촉/변경·host/runtime/helper/GPU/Secret/자격 목적지/managed DB 변경0이다. real local accepted child/
+SO_PEERPIDFD·factory·signed bootstrap 복원과 fixture creator/current/정책/OS/BPF/GPU를 구분한다. 최초 인증/생성 연결은
+actual sole creator/allocation/fence·사용자 GPU 실행/반환·같은 LWS 비영 정산 수용이 아니다. pilot image v0.244와 개발
+v0.311의 증거 수준을 혼동하지 않는다. 과거 helper 진단을 이번 actual로 표시하지 않는다.
+
+**다음 P1-O3는 actual manager의 pre-Create hook·승인 OCI/rootfs/mount/CNI 준비·독점 allocation effect/result·원래 Open 공급과
+scoped CRI 배포**다. 완료한 최초 caller 인증/중앙 연결/origin이나 같은 metadata 진단을 반복하지 않는다. exact host/권한/
+product operator 자격 목적지/restart·타 workload 영향/rollback을 기존 승인과 대조하고 같은 승인은 반복 요청하지 않는다.
+실제 GPU/우회/기한·단절/재시작·전체 generation/thread/FD/context/DMA 반환·같은 LWS 비영 정산·다중 노드·진척/ETA/중지/drain
+→ 동일 offline P2 API/CLI/worker 공식 여정 → P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 RC가 필요하다. 첫 팀 배포판은 미완료다.
+
+## v0.310 이력 — 최초 CRI shim 신원과 원래 bootstrap 연결
 
 2026-10-05 KST, 기준 `303b752`, 개발 DB schema062. [설계](runtime-cri-origin-v0310.md)와
 [검증 기록](../evidence/runtime-cri-origin-v0310-2026-10-05.json)을 우선한다. 원래 manager의 pre-Create endpoint에서

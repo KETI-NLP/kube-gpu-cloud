@@ -167,20 +167,21 @@ class CRIInvocation:
             raise CRIRuntimeError() from None
 
     def binding(self, native):
+        self._binding(native.target, native.bundle, native.cri)
+
+    def _binding(self, target, bundle, cri):
+        """Same closed routing checks, also BEFORE first custody exists."""
         try:
-            cri = native.cri
             check(type(cri) is CRINativeOptions)
-            check(native.target.binding.runtime_class is not None)
-            check(self.container_id == native.target.container_id)
+            check(target.binding.runtime_class is not None)
+            check(self.container_id == target.container_id)
             global_options = dict(self.global_options)
             check(global_options.pop("--root", None) == cri.shim_root)
             if global_options:
-                check(
-                    global_options == {"--log": native.bundle + "/log.json", "--log-format": "json"}
-                )
+                check(global_options == {"--log": bundle + "/log.json", "--log-format": "json"})
             expected = {}
             if self.operation == "create":
-                expected = {"--bundle": native.bundle, "--pid-file": native.bundle + "/init.pid"}
+                expected = {"--bundle": bundle, "--pid-file": bundle + "/init.pid"}
                 if cri.no_new_keyring:
                     expected["--no-new-keyring"] = True
                 if cri.no_pivot:

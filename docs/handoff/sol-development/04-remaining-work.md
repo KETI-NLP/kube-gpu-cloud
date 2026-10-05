@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.311 [최초 CRI 인증과 factory 연결](../../design/runtime-cri-first-create-v0311.md)은 kernel/closed routing을
+최초 OCI hardening/claim 전에 검사하고 기존 factory의 중앙 I/O 전후에도 원래 caller/origin/policy를 재검사한다.
+같은 journal/중앙 reader/retained original shim의 기존 인증기로 전환하며 새 권위/store/key/회계/SQL/console은 없다.
+신규43·관련45파일1,713통과·전체341파일8,157 수집만·offline console27/wheel-only14module/549payload·보호 자료/최종 process0이다.
+actual pilot 접촉/변경0·fixture creator/current/정책/OS/BPF/GPU다. 로컬 accepted child/factory가 실제 GPU 수용이 아니다.
+**다음 P1-O3는 actual pre-Create hook·승인 OCI/rootfs/mount/CNI 준비·독점 allocation effect/result·원래 Open과 scoped CRI 배포**다.
+완료한 최초 caller/중앙 연결/origin·같은 metadata 진단을 반복하지 않는다. exact host/권한/product operator 자격 목적지/
+restart·영향/rollback을 기존 승인과 대조하고 동일 승인은 다시 묻지 않는다. 이어 실제 GPU/전체 반환/같은 LWS 비영 정산/
+다중 노드·진척/ETA/중지/drain → 동일 offline P2 API/CLI/worker 공식 여정 → P3 배포/장애/upgrade/복구/RPO/RTO·고정 전체 RC다.
+[최신 증거](../../evidence/runtime-cri-first-create-v0311-2026-10-05.json)를 우선한다. 첫 팀 배포판은 아직 미완료이며 아래는 당시 이력이다.
+
+## v0.310 이력
+
 2026-10-05 v0.310 [최초 CRI shim 신원 연결](../../design/runtime-cri-origin-v0310.md)은 original manager의 pre-Create
 endpoint/pidfd/listener를 같은 handoff/factory/중앙 권한과 연결하고 같은 signed bootstrap에 원래 identity를 보존했다.
 current는 Create 중 Connect를 하지 않으며 restore는 새 PID를 채택하지 않는다. 새 권위/store/key/회계는 없다.

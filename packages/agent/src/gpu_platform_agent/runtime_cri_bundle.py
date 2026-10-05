@@ -33,7 +33,7 @@ from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_agent.systemd_deadline import DeadlinePlan
 
 
-def create_cri_node(target, *, origin, handoff, factory):
+def create_cri_node(target, *, origin, handoff, factory, caller_scope=None):
     """Trusted first creator: managed shim -> SAME handoff/factory/journal.
 
     No client-selected genesis or warm adoption. The original provider's lease
@@ -46,6 +46,7 @@ def create_cri_node(target, *, origin, handoff, factory):
 
     from gpu_platform_agent.runtime_cri import CRINativeOptions
     from gpu_platform_agent.runtime_cri_origin import ShimOrigin
+    from gpu_platform_agent.runtime_cri_peer import CRICallerScope
     from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
     from gpu_platform_agent.runtime_provision import create_node
 
@@ -64,7 +65,7 @@ def create_cri_node(target, *, origin, handoff, factory):
         )
         lease = factory["creation_lease"]
         check(callable(lease) and handoff["creation_lease"] is lease)
-        check(not factory.keys() & {"peer_sha256", "original_shim"})
+        check(not factory.keys() & {"peer_sha256", "original_shim", "caller_scope"})
         check(type(factory["cri"]) is CRINativeOptions)
         check(type(factory["permission_remote"]) is RuntimePermissionRemote)
         # Connect already happened in the original manager BEFORE Task.Create.
@@ -72,10 +73,20 @@ def create_cri_node(target, *, origin, handoff, factory):
         # mutex for this very native BinaryName call to finish.
         with lease(target):
             original = origin.current()
+            if caller_scope is not None:
+                check(type(caller_scope) is CRICallerScope)
+                check(caller_scope.parent == original)
+                check(caller_scope.call.container_id == target.container_id)
+                check(caller_scope.call.operation == "create")
+                caller_scope()
             bundle = handoff_bundle(target, **handoff)
             origin.current()
             result = create_node(
-                bundle, **factory, peer_sha256=original.sha256, original_shim=original
+                bundle,
+                **factory,
+                peer_sha256=original.sha256,
+                original_shim=original,
+                caller_scope=caller_scope,
             )
             origin.current()
         return *result, original

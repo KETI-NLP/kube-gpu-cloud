@@ -37,6 +37,35 @@ def _socket_pidfd(connection):
     return connection.getsockopt(socket.SOL_SOCKET, 77)
 
 
+_CALLER_TOKEN = object()  # Process-local construction marker, NOT a credential.
+
+
+class CRICallerScope:
+    """Only a held original kernel caller can supply this first-factory guard."""
+
+    def __init__(self, parent, call, reader, *, _seal=None):
+        check(_seal is _CALLER_TOKEN and type(parent) is ShimIdentity)
+        check(type(call) is CRIInvocation and callable(reader))
+        self.parent, self.call, self.reader = parent, call, reader
+        self.owner_pid, self.closed = os.getpid(), False
+        self.policy = parent, call, reader, self.owner_pid
+
+    def __call__(self):
+        check(not self.closed and self.owner_pid == os.getpid())
+        check((self.parent, self.call, self.reader, self.owner_pid) == self.policy)
+        self.reader()
+
+    def close(self):
+        self.closed = True
+
+    def __enter__(self):
+        self()
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
 @contextmanager
 def socket_peer_handle(connection):
     """Original socket peer PID object, NOT pidfd_open of its reusable PID.
@@ -200,6 +229,49 @@ class ProcessHandle:
         self.close()
 
 
+def _caller_policy(executable_sha256, argv_prefix):
+    sha(executable_sha256)
+    check(type(argv_prefix) is tuple and 1 <= len(argv_prefix) <= 8)
+    check(all(type(v) is str and v and "\x00" not in v for v in argv_prefix))
+    check(sum(len(v.encode()) for v in argv_prefix) <= 32768)
+    path_parts(argv_prefix[0])
+
+
+@contextmanager
+def _caller_scope(shim, identity, call, executable_sha256, argv_prefix, *, peer_fd):
+    """One original accepted kernel child, shared by first and retained custody."""
+    _caller_policy(executable_sha256, argv_prefix)
+    check(type(call) is CRIInvocation)
+    check(type(identity) is tuple and len(identity) == 3)
+    check(all(type(v) is int for v in identity))
+    check(type(peer_fd) is int and peer_fd >= 0)
+    parent = shim.inspect()
+    child = ShimIdentity.inspect(identity[0])
+    check((child.uid, child.gid) == identity[1:] == (parent.uid, parent.gid))
+    check(child.parent_pid == parent.pid and child.boot_id == parent.boot_id)
+    check(child.cgroup == parent.cgroup and child.namespaces == parent.namespaces)
+    check(child.executable_sha256 == executable_sha256)
+    with ProcessHandle(child, kernel_fd=peer_fd) as handle:
+
+        def recheck():
+            shim.inspect()
+            handle.inspect()
+            raw = bounded_read(f"/proc/{child.pid}/cmdline")
+            check(raw.endswith(b"\x00") and 0 < len(raw) <= 65536)
+            argv = tuple(v.decode("utf-8") for v in raw[:-1].split(b"\x00"))
+            check(argv[: len(argv_prefix)] == argv_prefix)
+            check(CRIInvocation.parse(argv[len(argv_prefix) :]) == call)
+            shim.inspect()
+            handle.inspect()
+
+        recheck()
+        guard = CRICallerScope(parent, call, recheck, _seal=_CALLER_TOKEN)
+        try:
+            yield guard
+        finally:
+            guard.close()
+
+
 class CRIShimAuthorizer:
     """Exact parent/child incarnation + current CENTRAL scope under original lease.
 
@@ -214,11 +286,7 @@ class CRIShimAuthorizer:
         self.shim = None
         try:
             check(type(original) is ShimIdentity)
-            sha(caller_executable_sha256)
-            check(type(argv_prefix) is tuple and 1 <= len(argv_prefix) <= 8)
-            check(all(type(v) is str and v and "\x00" not in v for v in argv_prefix))
-            check(sum(len(v.encode()) for v in argv_prefix) <= 32768)
-            path_parts(argv_prefix[0])
+            _caller_policy(caller_executable_sha256, argv_prefix)
             check(type(permissions) is CentralRuntimePermissions)
             check(permissions.peer_sha256 == original.sha256)
             check(permissions.target.boot_id == original.boot_id)
@@ -258,67 +326,51 @@ class CRIShimAuthorizer:
             check(callable(resolve_handler))
             shim = self.shim
             assert shim is not None
-            check(type(identity) is tuple and len(identity) == 3)
-            check(all(type(v) is int for v in identity))
-            check(type(peer_fd) is int and peer_fd >= 0)
             p = self.permissions
             check(call.container_id == p.target.container_id)
-            with p.authority.lease(p.target, call.operation):
-                parent = shim.inspect()
-                child = ShimIdentity.inspect(identity[0])
-                check((child.uid, child.gid) == identity[1:] == (parent.uid, parent.gid))
-                check(child.parent_pid == parent.pid and child.boot_id == parent.boot_id)
-                check(child.cgroup == parent.cgroup and child.namespaces == parent.namespaces)
-                check(child.executable_sha256 == self.caller_sha256)
-                with ProcessHandle(child, kernel_fd=peer_fd) as handle:
-                    handler = None
+            with (
+                p.authority.lease(p.target, call.operation),
+                _caller_scope(
+                    shim, identity, call, self.caller_sha256, self.argv_prefix, peer_fd=peer_fd
+                ) as kernel_current,
+            ):
+                handler = None
 
-                    def recheck():
-                        check(self.shim is shim)
+                def recheck():
+                    check(self.shim is shim)
+                    check((self.permissions, self.caller_sha256, self.argv_prefix) == self.policy)
+                    parent = shim.inspect()
+                    kernel_current()
+                    if handler is not None:
                         check(
-                            (self.permissions, self.caller_sha256, self.argv_prefix) == self.policy
+                            type(handler) is RuntimeHandler
+                            and handler.authority is p.authority
+                            and handler.target_sha256 == p.target.sha256
+                            and handler.custody_sha256 == p.ref["custody_sha256"]
                         )
-                        shim.inspect()
-                        handle.inspect()
-                        raw = bounded_read(f"/proc/{child.pid}/cmdline")
-                        check(raw.endswith(b"\x00") and 0 < len(raw) <= 65536)
-                        argv = tuple(v.decode("utf-8") for v in raw[:-1].split(b"\x00"))
-                        check(argv[: len(self.argv_prefix)] == self.argv_prefix)
-                        observed = CRIInvocation.parse(argv[len(self.argv_prefix) :])
-                        check(observed == call)
-                        if handler is not None:
-                            check(
-                                type(handler) is RuntimeHandler
-                                and handler.authority is p.authority
-                                and handler.target_sha256 == p.target.sha256
-                                and handler.custody_sha256 == p.ref["custody_sha256"]
-                            )
-                            handler._binding()
-                            observed.binding(handler.native)
-                        check(
-                            p.authorize(
-                                parent.sha256,
-                                p.target.sha256,
-                                p.ref["custody_sha256"],
-                                call.operation,
-                            )
-                            is None
+                        handler._binding()
+                        call.binding(handler.native)
+                    check(
+                        p.authorize(
+                            parent.sha256,
+                            p.target.sha256,
+                            p.ref["custody_sha256"],
+                            call.operation,
                         )
-                        # Slow central I/O cannot carry a stale incarnation forward.
-                        check(self.shim is shim)
-                        check(
-                            (self.permissions, self.caller_sha256, self.argv_prefix) == self.policy
-                        )
-                        shim.inspect()
-                        handle.inspect()
+                        is None
+                    )
+                    # Slow central I/O cannot carry a stale incarnation forward.
+                    check(self.shim is shim)
+                    check((self.permissions, self.caller_sha256, self.argv_prefix) == self.policy)
+                    kernel_current()
 
-                    recheck()
-                    handler = resolve_handler(call.container_id)
-                    check(type(handler) is RuntimeHandler)
-                    # Neither slow resolver I/O nor binding reads may carry
-                    # revoked permission/replaced process identity into Create.
-                    recheck()
-                    yield handler, recheck
+                recheck()
+                handler = resolve_handler(call.container_id)
+                check(type(handler) is RuntimeHandler)
+                # Neither slow resolver I/O nor binding reads may carry
+                # revoked permission/replaced process identity into Create.
+                recheck()
+                yield handler, recheck
         except Exception:
             raise CRIPeerError() from None
 
@@ -326,3 +378,169 @@ class CRIShimAuthorizer:
         if self.shim is not None:
             self.shim.close()
             self.shim = None
+
+
+class CRIFirstCreateAuthorizer:
+    """Pre-Create manager handoff -> authenticated FIRST original factory.
+
+    The original manager enters ManagedShimEndpoint.scope BEFORE Task.Create,
+    supplies approved OCI/factory inputs and keeps that scope and its ORIGINAL
+    creation lease until the first call finishes. Never adopted from the client.
+    Kernel/closed routing checks precede handoff writes. The existing factory
+    performs provider/current and central NewAdmission BEFORE its original claim.
+    After factory, delegate to the existing journal-bound CRIShimAuthorizer.
+    No new authority/key/store/accounting or positive allocation provider.
+    """
+
+    def __init__(self, origin, caller_executable_sha256, argv_prefix, *, target, handoff, factory):
+        from gpu_platform_evidence.runtime_allocation import INTENT
+
+        from gpu_platform_agent.runtime_cri import CRINativeOptions
+        from gpu_platform_agent.runtime_cri_origin import ShimOrigin
+        from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
+        from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
+
+        try:
+            check(type(origin) is ShimOrigin and type(target) is RuntimeTarget)
+            check(target.spec_sha256 == "0" * 64 and target.allocation_binding_profile == INTENT)
+            check(type(handoff) is dict and type(factory) is dict)
+            _caller_policy(caller_executable_sha256, argv_prefix)
+            endpoint = origin.endpoint
+            check(
+                endpoint.container_id == target.container_id and endpoint.boot_id == target.boot_id
+            )
+            check(handoff["directory"] == endpoint.bundle)
+            check(handoff["directory_pin"] == endpoint.bundle_pin)
+            lease = factory["creation_lease"]
+            check(callable(lease) and handoff["creation_lease"] is lease)
+            check(type(factory["cri"]) is CRINativeOptions)
+            check(type(factory["permission_remote"]) is RuntimePermissionRemote)
+            check(not factory.keys() & {"peer_sha256", "original_shim", "caller_scope"})
+            with lease(target):
+                original = origin.current()
+            self.origin, self.target, self.original = origin, target, original
+            self.caller_sha256, self.argv_prefix = caller_executable_sha256, argv_prefix
+            self.handoff, self.factory = dict(handoff), dict(factory)
+            self.creation_lease, self.owner_pid = lease, os.getpid()
+            self.policy = (
+                origin,
+                target,
+                original,
+                caller_executable_sha256,
+                argv_prefix,
+                lease,
+                self.owner_pid,
+            )
+            self.inputs = dict(handoff), dict(factory)
+            self.started, self.closed = False, False
+            self.node = self.receipt = self.bound = None
+        except Exception:
+            raise CRIPeerError() from None
+
+    def __call__(self, *_):
+        raise CRIPeerError()  # Never a truthy callback/fallback port.
+
+    def _current(self):
+        check(not self.closed and self.owner_pid == os.getpid())
+        check(
+            (
+                self.origin,
+                self.target,
+                self.original,
+                self.caller_sha256,
+                self.argv_prefix,
+                self.creation_lease,
+                self.owner_pid,
+            )
+            == self.policy
+        )
+        check((self.handoff, self.factory) == self.inputs)
+
+    def resolve_handler(self, container_id):
+        """Only the SAME published local object; no lookup/provision/restore."""
+        self._current()
+        check(self.node is not None and container_id == self.target.container_id)
+        assert self.node is not None
+        return self.node.handler
+
+    @contextmanager
+    def resolve_scope(self, identity, call, resolve_handler, *, peer_fd):
+        from gpu_platform_agent.runtime_cri_bundle import create_cri_node
+
+        try:
+            self._current()
+            check(type(call) is CRIInvocation and callable(resolve_handler))
+            # The original provider serializes first genesis against other CRI,
+            # endpoint/spec writers and revocation, not a newly invented mutex.
+            with self.creation_lease(self.target):
+                self._current()
+                if self.bound is not None:
+                    with self.bound.resolve_scope(
+                        identity, call, resolve_handler, peer_fd=peer_fd
+                    ) as resolved:
+                        check(resolved[0] is self.resolve_handler(call.container_id))
+                        yield resolved
+                    return
+                check(not self.started and call.operation == "create")
+                call._binding(self.target, self.handoff["directory"], self.factory["cri"])
+                check(self.origin.current() == self.original)
+                with (
+                    ProcessHandle(self.original) as shim,
+                    _caller_scope(
+                        shim, identity, call, self.caller_sha256, self.argv_prefix, peer_fd=peer_fd
+                    ) as kernel_current,
+                ):
+                    self._current()
+                    kernel_current()
+                    check(self.origin.current() == self.original)
+                    # From here uncertainty cannot be retried with another
+                    # genesis. Retained original bootstrap/journal owns recovery.
+                    self.started = True
+
+                    def factory_current():
+                        self._current()
+                        check(self.origin.current() == self.original)
+                        kernel_current()
+
+                    with CRICallerScope(
+                        self.original, call, factory_current, _seal=_CALLER_TOKEN
+                    ) as factory_guard:
+                        self.node, self.receipt, original = create_cri_node(
+                            self.target,
+                            origin=self.origin,
+                            handoff=self.handoff,
+                            factory=self.factory,
+                            caller_scope=factory_guard,
+                        )
+                    kernel_current()
+                    self._current()
+                    check(original == self.original == self.node.handler.original_shim)
+                    check(self.origin.current() == self.original)
+                    self.bound = CRIShimAuthorizer(
+                        original,
+                        self.caller_sha256,
+                        self.argv_prefix,
+                        permissions=self.node.handler.authority.current_reader,
+                    )
+                    with self.bound.resolve_scope(
+                        identity, call, lambda _: self.node.handler, peer_fd=peer_fd
+                    ) as (handler, current):
+
+                        def recheck():
+                            self._current()
+                            check(self.origin.current() == self.original)
+                            kernel_current()
+                            current()
+
+                        recheck()
+                        yield handler, recheck
+                        recheck()
+        except Exception:
+            raise CRIPeerError() from None
+
+    def close(self):
+        self.closed = True
+        if self.bound is not None:
+            self.bound.close()
+        # Manager owns the original node/journal and origin scope. No cancellation,
+        # claim/bootstrap deletion, rollback, Unknown or accounting mutation here.

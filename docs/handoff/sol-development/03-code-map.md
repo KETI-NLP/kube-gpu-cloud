@@ -4,6 +4,18 @@
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
 
+## v0.311 최초 caller에서 원래 factory로
+
+[설계](../../design/runtime-cri-first-create-v0311.md)와 [증거](../../evidence/runtime-cri-first-create-v0311-2026-10-05.json)를 우선한다.
+
+- [runtime_cri_peer.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_peer.py): `CRIFirstCreateAuthorizer`·`CRICallerScope`, 같은 kernel caller 검사를 재사용하고 최초 생성 뒤 기존 `CRIShimAuthorizer`로 전환.
+- [runtime_cri_transport.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_transport.py): `CRIServer._resolved`의 typed 최초 인증 경로에도 accepted SO_PEERPIDFD 적용.
+- [runtime_cri.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri.py): `CRIInvocation._binding`, 최초 custody 전에도 같은 closed routing 검사.
+- [runtime_cri_bundle.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_bundle.py)와 [runtime_provision.py](../../../packages/agent/src/gpu_platform_agent/runtime_provision.py): typed held caller guard를 기존 current/중앙 I/O 전후에 적용; legacy 기본 None.
+- [test_runtime_cri_first_create.py](../../../tests/test_runtime_cri_first_create.py): 신규43개, 실제 자식/IPC·first factory/32경쟁·중앙 I/O/부분 실패·같은 bootstrap 복원.
+
+actual manager/OCI/allocation/Open·전용 CRI 설치는 다음이다. 새 권위/store/key/회계/console을 만들지 않는다.
+
 ## v0.310 최초 CRI shim 신원과 같은 bootstrap
 
 [설계](../../design/runtime-cri-origin-v0310.md)와 [증거](../../evidence/runtime-cri-origin-v0310-2026-10-05.json)를 우선한다.

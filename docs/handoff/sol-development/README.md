@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.310:** [최초 CRI shim 신원 연결](../../design/runtime-cri-origin-v0310.md)과
+**최신 v0.311:** [최초 CRI 인증과 factory 연결](../../design/runtime-cri-first-create-v0311.md)과
+[검증 기록](../../evidence/runtime-cri-first-create-v0311-2026-10-05.json)을 우선한다. kernel/closed routing을 최초 handoff/
+claim 전에 검사하고 기존 생성 함수의 중앙 I/O 전후까지 재검사하며 같은 journal/중앙 reader의 기존 인증기로 이어진다.
+신규43·관련45파일1,713통과·전체341파일8,157 수집만·offline console27/wheel-only14module/549payload다.
+actual pilot 접촉/변경0·보호 자료/최종 process0이다. 로컬 accepted child/factory와 fixture 권위를 실제 설치/GPU/정산으로 올리지 않는다.
+다음 actual pre-Create hook·승인 OCI/rootfs/mount/CNI·독점 allocation/Open/scoped CRI → 실제 GPU 전체 반환/같은 LWS 비영 정산/
+다중 노드·사용자 P2 공식 여정·P3 배포/복구/고정 전체 RC다. 첫 팀 배포판은 아직 미완료다.
+
+**v0.310 이력:** [최초 CRI shim 신원 연결](../../design/runtime-cri-origin-v0310.md)과
 [검증 기록](../../evidence/runtime-cri-origin-v0310-2026-10-05.json)을 우선한다. original manager의 pre-Create endpoint/
 pidfd/listener를 기존 handoff/factory/중앙 권한에 연결하고 같은 signed bootstrap에 원래 shim 신원을 보존했다.
 관련44파일1,670통과·신규58 포함, 전체340파일8,114는 수집만이다. offline console27/wheel-only14module/549payload다.

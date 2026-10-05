@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.311 [최초 CRI 인증과 factory 연결](runtime-cri-first-create-v0311.md)은 이미 있는 journal을 요구하던
+인증기의 최초 생성 순환 의존을 해소한다. kernel caller/closed routing을 handoff/claim 전에 검증하고 기존 factory 내부에서도
+중앙 I/O 전후 caller/origin/policy를 검사하며 같은 journal/중앙 reader의 기존 인증기로 전환한다. 새 권위/store/key/회계는 없다.
+관련45파일1,713통과·신규43·전체341파일8,157 수집만·offline console27/wheel-only14module/549payload·보호 자료/최종 process0이다.
+actual pilot 접촉/변경0이며 fixture creator/current/정책/OS/BPF/GPU를 실제 설치·allocation/fence/반환/LWS 정산으로 올리지 않는다.
+다음 actual pre-Create hook·승인 OCI/rootfs/mount/CNI·독점 allocation effect/result/Open/scoped CRI → 실제 GPU/전체 반환/같은
+LWS 비영 정산·다중 노드·동일 설치 P2 공식 여정·P3 배포/장애/upgrade/복구/RPO/RTO·고정 전체 RC다. 정확한 영향/권한/
+product operator 자격 목적지/rollback을 기존 승인에 대조하며 같은 승인은 반복 요청하지 않는다. 첫 팀 배포판은 아직 미완료다.
+
+## v0.310 이력
+
 2026-10-05 v0.310 [최초 CRI shim 신원 연결](runtime-cri-origin-v0310.md)은 original manager의 pre-Create endpoint를
 기존 handoff/factory/중앙 권한에 연결하고 같은 signed bootstrap에 원래 identity를 보존했다. Create 중 Connect를 피하고
 재시작 시 새 PID를 채택하지 않는다. 새 권위/store/key/회계는 없으며 원래 Unknown/usage/release/원장/Credit을 유지한다.

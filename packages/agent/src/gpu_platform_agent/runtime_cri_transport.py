@@ -186,9 +186,13 @@ class CRIServer:
 
     @contextmanager
     def _resolved(self, identity, call, connection):
-        from gpu_platform_agent.runtime_cri_peer import CRIShimAuthorizer, socket_peer_handle
+        from gpu_platform_agent.runtime_cri_peer import (
+            CRIFirstCreateAuthorizer,
+            CRIShimAuthorizer,
+            socket_peer_handle,
+        )
 
-        if type(self.authorize) is CRIShimAuthorizer:
+        if type(self.authorize) in {CRIShimAuthorizer, CRIFirstCreateAuthorizer}:
             with (
                 socket_peer_handle(connection) as fd,
                 self.authorize.resolve_scope(
