@@ -13,7 +13,7 @@ import threading
 import time
 from contextlib import ExitStack
 
-from gpu_platform_evidence import digest
+from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.runtime_allocation import INTENT
 
 from gpu_platform_agent.runtime_cri_control import PreCreateControl
@@ -227,13 +227,31 @@ class OriginalDaemonMember:
                 self.owner._current()
                 check(self.thread is not None and self.thread.is_alive() and not self.errors)
 
+    def enroll(self, original_container):
+        """Original store rendezvous, BEFORE CID routing publication/Begin.
+
+        Same typed graph/lease. No genesis, journal or positive native grant.
+        Failed acceptance remains consumed by this ORIGINAL member.
+        """
+        check(self.pid == os.getpid())
+        with self.mutex:
+            self.current()
+            check(not self.begun and not self.attempted and not self.finished)
+            with self.factory["creation_lease"](self.target):
+                self.membership.accept(original_container)
+                self.current()
+
     def begin(self, original_container):
         check(self.pid == os.getpid())
         with self.mutex:
             self.current()
             check(not self.begun and not self.finished)
             with self.factory["creation_lease"](self.target):
-                self.membership.accept(original_container)
+                if self.membership.attempted:
+                    check(self.membership.receipt == canonical(original_container))
+                    self.membership.current()
+                else:
+                    self.membership.accept(original_container)
             self.begun = True  # Before reply; loss NEVER permits re-enrollment.
 
     def _serve(self):

@@ -18,10 +18,12 @@ import (
 
 const Root = "/var/lib/gpu-platform/runtime-custody/native-launch"
 const Profile = "gpu-platform-runtime-cri-launch-client/v1"
+const EnrollmentRecordProfile = "gpu-platform-runtime-daemon-enrollment-client/v1"
 
 var rejected = errors.New("RuntimeInstalledLaunchRejected")
 var cidPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
 var namespacePattern = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$`)
+var podUIDPattern = regexp.MustCompile(`^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`)
 
 type Pin struct {
 	Device uint64 `json:"device"`
@@ -41,8 +43,9 @@ type SocketPin struct {
 type Record struct {
 	Profile              string    `json:"profile"`
 	Namespace            string    `json:"namespace"`
-	ContainerID          string    `json:"container_id"`
-	Bundle               string    `json:"bundle"`
+	ContainerID          string    `json:"container_id,omitempty"`
+	Bundle               string    `json:"bundle,omitempty"`
+	PodUID               string    `json:"pod_uid,omitempty"` // enrollment routing ONLY, never an execution CID
 	Endpoint             string    `json:"endpoint"`
 	Parent               Pin       `json:"parent"`
 	Socket               SocketPin `json:"socket"`
@@ -130,7 +133,14 @@ func decode(raw []byte, record *Record) error {
 	var object map[string]interface{}
 	d := json.NewDecoder(bytes.NewReader(raw))
 	d.UseNumber()
-	if d.Decode(&object) != nil || len(object) != 12 || !noNull(object) {
+	if d.Decode(&object) != nil || !noNull(object) {
+		return rejected
+	}
+	if object["profile"] == EnrollmentRecordProfile {
+		if len(object) != 11 || object["pod_uid"] == nil || object["container_id"] != nil || object["bundle"] != nil {
+			return rejected
+		}
+	} else if len(object) != 12 || object["pod_uid"] != nil {
 		return rejected
 	}
 	completePin := func(v interface{}) bool {
@@ -204,7 +214,11 @@ func readRecord(path string) ([]byte, stamp, []Pin, error) {
 }
 
 func load(root, namespace, id string) (*retainedRecord, error) {
-	if !absolute(root) || !namespacePattern.MatchString(namespace) || !cidPattern.MatchString(id) {
+	return loadScope(root, namespace, id, false)
+}
+
+func loadScope(root, namespace, id string, enrollment bool) (*retainedRecord, error) {
+	if !absolute(root) || !namespacePattern.MatchString(namespace) || (!enrollment && !cidPattern.MatchString(id)) || (enrollment && !podUIDPattern.MatchString(id)) {
 		return nil, rejected
 	}
 	path := filepath.Join(root, namespace, id+".json")
@@ -213,7 +227,14 @@ func load(root, namespace, id string) (*retainedRecord, error) {
 		return nil, rejected
 	}
 	var r Record
-	if decode(raw, &r) != nil || r.Profile != Profile || r.Namespace != namespace || r.ContainerID != id || !absolute(r.Bundle) || filepath.Base(r.Bundle) != id || !absolute(r.Endpoint) || len(r.Endpoint) > 107 || r.PeerPID <= 0 || r.PeerStartTicks == 0 || len(r.PeerBootID) != 36 || !cidPattern.MatchString(r.PeerExecutableSHA256) || r.Parent.Mode != unix.S_IFDIR|0700 || r.Socket.Mode != unix.S_IFSOCK|0600 || int(r.Parent.Owner) != os.Geteuid() || int(r.Socket.Owner) != os.Geteuid() {
+	if decode(raw, &r) != nil || r.Namespace != namespace || !absolute(r.Endpoint) || len(r.Endpoint) > 107 || r.PeerPID <= 0 || r.PeerStartTicks == 0 || len(r.PeerBootID) != 36 || !cidPattern.MatchString(r.PeerExecutableSHA256) || r.Parent.Mode != unix.S_IFDIR|0700 || r.Socket.Mode != unix.S_IFSOCK|0600 || int(r.Parent.Owner) != os.Geteuid() || int(r.Socket.Owner) != os.Geteuid() {
+		return nil, rejected
+	}
+	if enrollment {
+		if r.Profile != EnrollmentRecordProfile || r.PodUID != id || r.ContainerID != "" || r.Bundle != "" {
+			return nil, rejected
+		}
+	} else if r.Profile != Profile || r.PodUID != "" || r.ContainerID != id || !absolute(r.Bundle) || filepath.Base(r.Bundle) != id {
 		return nil, rejected
 	}
 	for _, p := range r.PeerNamespaces {
@@ -222,6 +243,37 @@ func load(root, namespace, id string) (*retainedRecord, error) {
 		}
 	}
 	return &retainedRecord{r, path, s, pins, sha256.Sum256(raw)}, nil
+}
+
+// RecordPresent checks only a private installed directory's exact leaf.
+// Unsafe/stale EXISTING records never fall back to enrollment. Absence is not
+// allocation/fence/physical-release proof and never permits native execution.
+func RecordPresent(root, namespace, id string) (bool, error) {
+	if !absolute(root) || !namespacePattern.MatchString(namespace) || !cidPattern.MatchString(id) {
+		return false, rejected
+	}
+	fd, pins, err := openPath(filepath.Join(root, namespace), true)
+	if err != nil {
+		return false, rejected
+	}
+	defer unix.Close(fd)
+	if len(pins) < 2 {
+		return false, rejected
+	}
+	for _, p := range pins[len(pins)-2:] {
+		if int(p.Owner) != os.Geteuid() || p.Mode&07777 != 0700 {
+			return false, rejected
+		}
+	}
+	var s unix.Stat_t
+	err = unix.Fstatat(fd, id+".json", &s, unix.AT_SYMLINK_NOFOLLOW)
+	if err == unix.ENOENT {
+		return false, nil
+	}
+	if err != nil {
+		return false, rejected
+	}
+	return true, nil
 }
 
 func (r *retainedRecord) current() error {

@@ -2,6 +2,7 @@ package installed
 
 import (
 	"context"
+	"encoding/hex"
 	"net"
 	"sync"
 
@@ -27,6 +28,23 @@ func OpenPinned(ctx context.Context, root, namespace, id string) (*PinnedConnect
 	if err != nil {
 		return nil, rejected
 	}
+	return openPinnedRecord(ctx, r)
+}
+
+// OpenEnrollmentPinned uses a DIFFERENT closed Pod UID routing record, with
+// the SAME held kernel/record transport checks. No fake CID/bundle or grant.
+func OpenEnrollmentPinned(ctx context.Context, root, namespace, podUID string) (*PinnedConnection, error) {
+	if ctx == nil || ctx.Err() != nil {
+		return nil, rejected
+	}
+	r, err := loadScope(root, namespace, podUID, true)
+	if err != nil {
+		return nil, rejected
+	}
+	return openPinnedRecord(ctx, r)
+}
+
+func openPinnedRecord(ctx context.Context, r *retainedRecord) (*PinnedConnection, error) {
 	conn, peer, err := connect(ctx, r)
 	if err != nil {
 		return nil, rejected
@@ -39,6 +57,13 @@ func (p *PinnedConnection) Bundle() string {
 		return ""
 	}
 	return p.bundle // routing only, immutable after installation load
+}
+
+func (p *PinnedConnection) RecordSHA256() string {
+	if p == nil || p.peer == nil || p.peer.record == nil {
+		return ""
+	}
+	return hex.EncodeToString(p.peer.record.hash[:])
 }
 
 func (p *PinnedConnection) Exchange(ctx context.Context, query map[string]interface{}, limit int) (map[string]interface{}, error) {

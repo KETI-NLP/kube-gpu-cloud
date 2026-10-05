@@ -1,5 +1,19 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.326 원래 Pod UID 계획→실제 CID 등록
+
+[설계](../../design/runtime-daemon-enrollment-v0326.md)/[검증](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json).
+`runtime_daemon_enrollment.py`는 필수 installer builder/원래 lease/handles의 closed pre-CID plan과 Pod UID owner다.
+`runtime_allocation.intent_plan`은 CID가 없는 계획의 strict schema이며 권위가 아니다. `runtime_daemon_supply.py`는
+원래 graph를 한 번 accept하고 정상 Begin의 정확한 receipt/current를 유지한다. `runtime_cri_launch_owner.py`는
+기존 peer pin/CAS/fsync를 공유하며 기존 CID record schema/bytes를 보존한다.
+`native/installed/record_linux.go`/`transport_linux.go`는 별도 closed Pod UID record·원래 kernel pins·exact leaf absence·
+raw record SHA를 연결한다. `native/daemonport/local_linux.go`는 기존 CID record 부재 때만 rendezvous를 수행하고
+I/O 전후 original store/ACK hash를 확인한 뒤 동일 normal source v3로 진행한다. stale record fallback은 없다.
+`test_runtime_daemon_enrollment.py`의 신규28건과 `installed/enrollment_linux_test.go` top3/leaf16은
+응답 유실/철회/closed schema/32경쟁/기존 stale CID/정책 변조/같은 plan worker 재시작/first factory를 검사한다.
+운영 provider/installer·sandbox/app·whole-manager 복구는 아직 필수 미완료이며 incoming CID로 권위를 만들지 않는다.
+
 ## v0.325 원래 container store와 현재 member 신원 연결
 
 [설계](../../design/runtime-member-identity-v0325.md)/[검증](../../evidence/runtime-member-identity-v0325-2026-10-05.json).

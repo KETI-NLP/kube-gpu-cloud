@@ -128,8 +128,19 @@ def transport_record(self, creator, namespace, cid, bundle):
         check(
             type(namespace) is str and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}", namespace)
         )
-        original = creator.inspect()
         check(re.fullmatch(r"[0-9a-f]{64}", cid) and bundle.rsplit("/", 1)[-1] == cid)
+        return transport_peer_record(self, creator) | dict(
+            profile=PROFILE, namespace=namespace, container_id=cid, bundle=bundle
+        )
+    except Exception:
+        raise LaunchOwnerError() from None
+
+
+def transport_peer_record(self, creator):
+    """Same original kernel transport pins; no routing/member/permission fields."""
+    try:
+        self._current()
+        original = creator.inspect()
         check(len(self.path.encode()) <= 107)
         parent, name = self.path.rsplit("/", 1)
         with opened(parent, directory=True) as fd:
@@ -140,10 +151,6 @@ def transport_record(self, creator, namespace, cid, bundle):
                 pin(os.stat(f"/proc/{original.pid}/ns/{n}")) for n in ("mnt", "pid", "user")
             ]
             record = dict(
-                profile=PROFILE,
-                namespace=namespace,
-                container_id=cid,
-                bundle=bundle,
                 endpoint=self.path,
                 parent=pin(os.fstat(fd)),
                 socket=pin(socket) | {"changed_ns": socket.st_ctime_ns},
@@ -169,11 +176,26 @@ def publish_record(self, namespace, *, root, target, creation_lease):
     """
     try:
         with creation_lease(target):
+            return publish_transport_record(
+                self, namespace, root=root, name=target.container_id + ".json"
+            )
+    except Exception:
+        raise LaunchOwnerError() from None
+
+
+def publish_transport_record(self, namespace, *, root, name):
+    """Original caller holds its creation lease; same immutable metadata CAS.
+
+    Internal shared publication primitive. CID and enrollment owners validate
+    their own closed routing schema/name; no target/allocator/fence is invented.
+    """
+    try:
+        check(re.fullmatch(r"(?:[a-f0-9]{64}|[a-f0-9-]{36})\.json", name))
+        with self.mutex:
             raw = wire(self.client_record(namespace))
             check(0 < len(raw) <= 65536)
             root_pin = DirectoryPin.capture(root)
             directory = root + "/" + namespace
-            name = target.container_id + ".json"
             # Validate the original destination BEFORE any publication.
             # A later tuple check must not leave a second routing record.
             check(self.published is None or self.published[0] == directory + "/" + name)

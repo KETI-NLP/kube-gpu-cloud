@@ -22,12 +22,12 @@ def check(value):
         raise ValueError("RuntimeAllocationIntentRejected")
 
 
-def intent(value):
-    """Closed trusted planned input. No clock, started_at, ended_at or flags."""
-    shape(value, FIELDS)
+def _identity(value):
     for name in ("allocation_id", "group_id", "attempt_id", "node_uid", "boot_id", "pod_uid"):
         uuid(value[name])
-    sha(value["container_id"])
+
+
+def _resources(value):
     check(type(value["rank"]) is int and value["rank"] in {0, 1})
     for name in ("generation", "cpu", "memory"):
         check(type(value[name]) is int and 0 < value[name] < 2**63)
@@ -38,6 +38,22 @@ def intent(value):
     for device in devices:
         uuid(device[4:])
     check(type(value["gpu"]) is int and value["gpu"] == len(devices))
+
+
+def intent_plan(value):
+    """Installer's pre-CID plan only; NOT an allocation, source fact or grant."""
+    shape(value, FIELDS.replace("container_id ", ""))
+    _identity(value)
+    _resources(value)
+    return value
+
+
+def intent(value):
+    """Closed trusted planned input. No clock, started_at, ended_at or flags."""
+    shape(value, FIELDS)
+    _identity(value)
+    sha(value["container_id"])
+    _resources(value)
     return value
 
 

@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.325:** [원래 container store와 현재 LWS member 신원 연결](../../design/runtime-member-identity-v0325.md)/
+**최신 v0.326:** [원래 Pod UID 계획→실제 CID 등록](../../design/runtime-daemon-enrollment-v0326.md)/
+[검증](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json). 독립 plan과 원래 kernel-pinned listener에서
+store의 실제 CID를 같은 기존 member에 고정한다. source ACK/record hash·한 builder·strict graph/current/lease/
+CAS·중앙 회계를 유지한다. 기존 stale CID record를 우회하지 않으며 fake CID/default-positive 권위는 없다.
+최종 관련633/633/633·실패/오류/건너뜀0, 전체8,507은 수집만이다. 실제 로컬/fixture/native/offline 수준은
+연결된 검증을 우선한다.
+다음 sandbox/app 권한·운영 installer/native provider·전체 manager held resources/기존 bootstrap/journal 복구·
+RC 부하→실제 GPU/LWS 정산/다중 노드→같은 offline P2/P3다. 동일 승인은 반복하지 않는다.
+pilot/보존35DB 변경0·첫 배포판 미완료다.
+
+**v0.325 이력:** [원래 container store와 현재 LWS member 신원 연결](../../design/runtime-member-identity-v0325.md)/
 [검증](../../evidence/runtime-member-identity-v0325-2026-10-05.json). 원래 TaskManager의 CID/role/sandbox/Pod metadata를
 source v3 필수 receipt로 같은 member에 연결하고 독립 중앙 준비 자료와 현재 Pod/LWS UID/rank/template/owner를
 대조한다. Ready는 생성 전 조건이 아니며 최초 factory/claim까지 current를 검사하고 Owned 진단/정리는 분리한다.

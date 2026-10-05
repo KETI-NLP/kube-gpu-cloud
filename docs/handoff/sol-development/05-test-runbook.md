@@ -1,5 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.326 [설계](../../design/runtime-daemon-enrollment-v0326.md)/[검증](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json):
+`/tmp/gp326.Qm1WPPNn`0700의 source9·최종21파일/비중복231/170/232의 terminal/JUnit/hash를 대조한다.
+최종 수집/실행/통과633/633/633·실패/오류/건너뜀0·각 exit0·경고2/3/4다.
+이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest 관측0·무관한 프로세스 변경0이다.
+전체354파일8,507은 수집만이다. 신규 등록28와 native top3/leaf16은 각 최종 회귀 안에 포함한다.
+초기 fixture signature26 setup 오류·focused positive1/등록26·상대 Go path overlay setup 오류는 최종에 더하지 않는다.
+native5package race 검증 top60/leaf309(보조 no-op1 별도)·원래 upstream top6/leaf14는 독립 수다.
+두 architecture daemon/shim static ELF·amd64 version only·fresh offline wheel7/dependency31/console27·
+wheel-only28module/563payload·Ruff/format5/mypy4·보호63/11/45/raw/Go manifests를 검사한다.
+
+```bash
+.venv/bin/python -m pytest -q tests/test_runtime_daemon_enrollment.py tests/test_runtime_allocation_intent.py tests/test_runtime_daemon_supply.py
+.venv/bin/python -m pytest --collect-only -q
+```
+
+실제 로컬 kernel IPC/원래 TaskManager 메서드와 fixture central/Pod/TLS/current/GPU·TEST rename을 구분한다.
+local DB는 새 /tmp PG만 사용한다. 다음 sandbox/app 별도 권한·actual installer/native provider·manager held
+resources/기존 bootstrap/journal 복구·loss/race/restart/Unknown·RC 부하를 검사한다. 같은 plan worker 교체를
+whole-manager crash 수용으로 올리지 않는다. 동일 승인 반복·timeout/권한 완화·Unknown 해제는 없다.
+
+## v0.325 이력
+
 v0.325 [설계](../../design/runtime-member-identity-v0325.md)/[검증](../../evidence/runtime-member-identity-v0325-2026-10-05.json):
 최종 소스를 고정한 뒤 관련19파일을 비중복 묶음으로 실행하고 terminal/JUnit을 모두 확인한다. 전체 수집 수를
 전체 통과로 표시하지 않는다. 중간 v325 소스의 결과·focused 시험과 offline driver setup 오류는 별도로 보존한다.

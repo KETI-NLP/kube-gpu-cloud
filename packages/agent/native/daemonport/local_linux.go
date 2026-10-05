@@ -86,8 +86,23 @@ func (s *LocalSource) Begin(ctx context.Context, scope Scope) (Session, error) {
 	if err != nil || r.Namespace != scope.Namespace || r.ContainerID != scope.ID {
 		return nil, Rejected
 	}
+	present, err := installed.RecordPresent(s.root, scope.Namespace, scope.ID)
+	if err != nil {
+		return nil, Rejected
+	}
+	expectedRecord := ""
+	if !present {
+		expectedRecord, err = s.enroll(ctx, r)
+		if err != nil {
+			return nil, Rejected
+		}
+	}
 	conn, err := installed.OpenPinned(ctx, s.root, scope.Namespace, scope.ID)
 	if err != nil {
+		return nil, Rejected
+	}
+	if expectedRecord != "" && conn.RecordSHA256() != expectedRecord {
+		conn.Close()
 		return nil, Rejected
 	}
 	member := &localSession{connection: conn, scope: scope, originalContext: ctx}
@@ -102,6 +117,40 @@ func (s *LocalSource) Begin(ctx context.Context, scope Scope) (Session, error) {
 	}
 	failed = false
 	return member, nil
+}
+
+const EnrollmentProfile = "gpu-platform-runtime-daemon-enrollment/v1"
+
+func (s *LocalSource) enroll(ctx context.Context, r OriginalContainerReceipt) (string, error) {
+	conn, err := installed.OpenEnrollmentPinned(ctx, filepath.Join(s.root, "enrollment"), r.Namespace, r.PodUID)
+	if err != nil {
+		return "", Rejected
+	}
+	defer conn.Close()
+	query := map[string]interface{}{"profile": EnrollmentProfile, "operation": "enroll", "namespace": r.Namespace, "container_id": r.ContainerID, "original_container": r.record()}
+	raw, err := json.Marshal(query)
+	if err != nil {
+		return "", Rejected
+	}
+	if current, e := ReadOriginalContainer(ctx); e != nil || current != r {
+		return "", Rejected
+	}
+	reply, err := conn.Exchange(ctx, query, 65536)
+	if current, e := ReadOriginalContainer(ctx); e != nil || current != r {
+		return "", Rejected
+	}
+	h := sha256.Sum256(raw)
+	if err != nil || len(reply) != 7 || reply["profile"] != EnrollmentProfile || reply["request_sha256"] != hex.EncodeToString(h[:]) || reply["state"] != "enrolled" || reply["namespace"] != r.Namespace || reply["container_id"] != r.ContainerID {
+		return "", Rejected
+	}
+	for _, key := range []string{"source_record_sha256", "target_sha256"} {
+		value, ok := reply[key].(string)
+		if !ok || !containerPattern.MatchString(value) {
+			return "", Rejected
+		}
+	}
+	// ACK routes ONLY the same normal Source/Session. It is not permission.
+	return reply["source_record_sha256"].(string), nil
 }
 
 func (member *localSession) initialize(ctx context.Context) error {

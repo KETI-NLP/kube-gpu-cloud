@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.326 [원래 Pod UID 계획→실제 CID 등록](../../design/runtime-daemon-enrollment-v0326.md)의
+[증거](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json)는 source/terminal/JUnit/native/offline/보호 hash를
+우선한다. 새로운 Pod UID declaration과 기존 per-CID source record는 closed schema/원래 kernel incarnation/
+immutable CAS로 분리되며 stale CID record를 새 계획으로 우회하지 않는다. 같은 plan/member/listener의
+worker 교체만 검증한 것이고 fresh plan/whole-manager crash 복구는 미수용이다. 운영 installer는 원래 listeners/
+current/native providers/held resources를 보유하고 기존 signed bootstrap/journal Known/Unresolved 복구로 연결해야 한다.
+ACK/404/Pod 종료/관측 누락/timeout은 allocation/fence/GPU 반환·Unknown/예약/Credit/slot 해제 권위가 아니다.
+이번 actual pilot 접촉/변경·node/host 권한/runtime restart·Secret/자격 목적지/GPU/managed DB 변경0·보존35DB
+기동/migrate0다. local DB는 새 /tmp PG만 사용하며 SQL001..062/uv.lock/원본11/동결45/raw/원래 Go manifests를 보존한다.
+향후 실제 installer의 exact target/새 socket·private dirs·서비스/host 영향/권한/restart/rollback을 기존 승인과
+대조하되 동일 범위 승인을 반복하지 않는다. 다음 sandbox/app·native provider·manager 기존 복구/RC 부하→
+offline actual GPU/LWS·다중 노드→동일 offline P2/P3다. 첫 배포판은 미완료다.
+
+## v0.325 이력
+
 v0.325 [원래 store↔현재 member 신원](../../design/runtime-member-identity-v0325.md)의 검증은 local kernel/
 Go↔Python·원래 TaskManager 메서드·fresh offline 설치·새 /tmp PG와 synthetic central/Pod/TLS/GPU를 구분한다.
 [증거](../../evidence/runtime-member-identity-v0325-2026-10-05.json)의 최종 terminal·잔여 프로세스/보호 hash를 우선한다.

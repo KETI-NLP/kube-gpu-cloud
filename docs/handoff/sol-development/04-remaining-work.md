@@ -1,5 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.326 [원래 Pod UID 계획→실제 CID 등록](../../design/runtime-daemon-enrollment-v0326.md)은
+독립 pre-CID 계획과 원래 store receipt를 기존 member/source/current/first factory에 연결한다. 기존 CID record
+손상/정체는 enrollment fallback을 허용하지 않는다. 같은 plan의 한 builder·receipt·CAS·ACK hash/lease와 중앙
+회계를 유지한다. 최종 고정 회귀/native/offline/전체 수집·중간 setup 오류는
+[검증](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json)에서 구분한다. actual pilot/GPU/보존35DB 변경0이다.
+최종 관련21파일633/633/633·비중복231/170/232 exit0·전체8,507 수집만이다.
+
+**다음 P1-O3: 독립 중앙 준비→Pod UID plan을 실제 installer에 조립하고 sandbox/pause·GPU engine별
+grouping/권한, concrete native current/allocation effect/result/Open, 전체 manager의 listener/held handles/custody
+수명과 기존 signed bootstrap/journal 복구를 완결한다.** 같은 plan worker 재시작은 전체 manager 복구가 아니다.
+실패/손실/경쟁/재시작/Unknown·RC 부하/지연을 시험한다. 완료한 CID rendezvous/receipt/current graph와 동일 승인은
+반복하지 않는다. 이어 offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산·다중 노드/진척/ETA/중지/drain→
+같은 offline P2 공식 API/CLI/worker 여정→P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 실행 RC다.
+선택 기능 없이 필수 수용을 끝내며 첫 배포판은 미완료다. 아래 다음 작업은 당시 이력이다.
+
+## v0.325 이력
+
 2026-10-05 v0.325 [원래 container store↔현재 member 신원](../../design/runtime-member-identity-v0325.md)은 원래
 TaskManager store의 CID/role/sandbox/Pod metadata를 필수 source receipt로 연결하고 중앙 준비 자료와 현재
 Pod/LWS UID/rank/template/owner chain을 같은 lease에서 대조한다. 최초 post-mount factory/claim까지 검사하지만

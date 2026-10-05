@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.326 [원래 Pod UID 계획→실제 CID 등록](runtime-daemon-enrollment-v0326.md)은 생성 전에 아직 없는
+CID를 요구하던 순환을 없앤다. 독립 plan/필수 installer builder·same lease/current/graph/CAS를 유지하며
+fake CID/새 양성 권위/중복 회계기를 만들지 않는다. 기존 stale CID record는 새 등록으로 우회하지 않는다.
+[검증](../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json)의 최종 관련 회귀/전체 수집/native/offline을 구분한다.
+actual pilot/GPU/보존35DB 변경0이다. 다음 필수는 sandbox/app 권한 분리·실제 installer/native provider/manager
+held resources·기존 bootstrap/journal 복구/RC 부하→실제 GPU/같은 LWS 비영 정산/다중 노드→같은 offline P2/P3다.
+동일 승인을 반복하지 않고 선택 기능으로 종료를 미루지 않는다. 첫 배포판은 미완료다.
+
+## v0.325 이력
+
 2026-10-05 v0.325 [원래 store와 현재 member 연결](runtime-member-identity-v0325.md)은 P1-O3/R2/R5의 로컬 증분이다.
 중앙 준비 자료↔원래 CID/sandbox/Pod receipt↔현재 LWS/Pod owner를 같은 기존 member에 연결한다. Ready를
 pre-Create 조건으로 삼지 않으며 최초 factory/claim의 current와 기존 Owned 진단/정리를 분리한다.

@@ -1,4 +1,31 @@
-# v0.325 현재 상태 — 원래 container store와 현재 LWS member 신원 연결
+# v0.326 현재 상태 — 원래 Pod UID 계획→실제 CID→같은 member 등록
+
+2026-10-05 KST, 기준 `46d2559`, DB schema062. [설계](runtime-daemon-enrollment-v0326.md)/
+[검증](../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json)을 우선한다. 생성 전 CID를 미리 알아야 하는
+순환을 없애고 독립 Pod UID plan·kernel-pinned declaration에서 원래 store의 실제 CID/receipt를 같은 기존
+member에 고정한다. fake CID/bundle·default-positive builder·새 allocator/fence/key/journal/SQL/회계기는 없다.
+기존 CID record가 손상/정체/교체된 경우 enrollment로 우회하지 않는다. source ACK hash와 실제 normal record를
+대조한 뒤 동일 graph/current/creator lease/first factory/claim·중앙 usage/release·원장/Credit 경로를 유지한다.
+같은 plan의 경쟁/metadata replay와 worker 교체만 허용하며 whole-manager crash 복구를 주장하지 않는다.
+
+최종 고정 source9·관련21파일 **수집/실행/통과633/633/633**, 실패/오류/건너뜀0이다.
+비중복231/170/232는 각각 terminal exit0·경고2/3/4이며 전체354파일8,507은 **수집만**이다.
+이번 fixture pytest·새 /tmp PG 잔여0·무관한 pytest 관측0·무관한 프로세스 변경0이다.
+native5package race 검증 top60/leaf309·보조 no-op1 별도, 원래 upstream race top6/leaf14를 통과했다.
+daemon/shim 두 architecture static ELF·amd64 version only·Ruff/format5·mypy4·fresh offline wheel7/dependency31/
+console27·wheel-only28module/563payload를 확인했다. 중간 fixture signature setup 오류26와 focused26/positive1·
+relative-Go overlay setup 오류는 최종 합계에 더하지 않는다. 보호63/원본11/동결45/raw/Go manifests를 보존한다.
+actual local kernel/Go↔Python/원래 TaskManager 메서드/새 /tmp PG와 synthetic central/Pod/TLS/OS/BPF/GPU/
+TEST tree rename을 구분한다. actual pilot 접촉/변경·node/runtime/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+
+**다음 P1-O3는 독립 중앙 준비→Pod UID plan을 실제 installer에 조립하고 sandbox/pause·GPU 앱의 별도
+grouping/권한, concrete native current/allocation effect/result/Open, 전체 manager의 listener/held handles/custody
+수명과 기존 signed bootstrap/journal 복구를 완결하는 것이다.** 손실/경쟁/재시작/Unknown·RC 부하/지연을 시험한다.
+완료한 CID rendezvous/receipt/current graph·동일 승인을 반복하지 않는다. 이어 offline scoped 설치→실제 GPU
+전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 API/CLI/worker 여정→
+P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 실행 RC다. 첫 팀 배포판은 미완료다.
+
+## v0.325 이력 — 원래 container store와 현재 LWS member 신원 연결
 
 2026-10-05 KST, 기준 `a91fde1`, DB schema062. [설계](runtime-member-identity-v0325.md)와
 [검증](../evidence/runtime-member-identity-v0325-2026-10-05.json)을 우선한다. 원래 TaskManager의 read-only

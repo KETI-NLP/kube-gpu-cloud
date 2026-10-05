@@ -1,0 +1,351 @@
+"""Original store rendezvous for an independently installed pre-CID plan.
+
+Same original member/source/creator lease/central policy, not first-client
+adoption, allocation/fence, a new journal/key or an operational native provider.
+The installation's builder MUST retain its original listeners/resources and
+provide the same existing current/factory inputs. No default builder or grant.
+"""
+
+import hashlib
+import os
+import threading
+import time
+
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import runtime_allocation as allocation
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.runtime_cri_launch_owner import (
+    publish_transport_record,
+    transport_peer_record,
+)
+from gpu_platform_agent.runtime_cri_owner import _ListenerOwner
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, socket_peer_handle
+from gpu_platform_agent.runtime_cri_transport import peer, receive, send
+from gpu_platform_agent.runtime_daemon_supply import (
+    LIMIT,
+    ROOT,
+    OriginalDaemonMember,
+    OriginalDaemonOwner,
+)
+from gpu_platform_agent.runtime_member_graph import name
+from gpu_platform_agent.scoped_runc import file_bytes, file_identity, opened, path_parts
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
+from gpu_platform_agent.strict_json import decode_json
+
+PROFILE = "gpu-platform-runtime-daemon-enrollment/v1"
+RECORD_PROFILE = "gpu-platform-runtime-daemon-enrollment-client/v1"
+
+
+class EnrollmentError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeOriginalEnrollmentRejected")
+
+
+def check(value):
+    if not value:
+        raise EnrollmentError()
+
+
+class OriginalDaemonMemberPlan:
+    """One original Pod/rank, independent allocation PLAN without a CID.
+
+    Builder is installation composition, never an RPC-selected callback, boolean
+    current provider or positive allocator. It receives only the derived typed
+    target and detached original intent. The existing member still checks all
+    central/native permissions, allocation/head/deadline and original journal.
+    """
+
+    def __init__(
+        self,
+        binding,
+        allocation_plan,
+        start_before,
+        *,
+        build_member,
+        creation_lease,
+        creator,
+        daemon_handle,
+        source_root=ROOT,
+    ):
+        try:
+            check(type(binding) is WorkloadBinding and binding.runtime_class is not None)
+            check(type(allocation_plan) is dict)
+            value = allocation.intent_plan(decode_json(canonical(allocation_plan), "member plan"))
+            check(value["attempt_id"] == str(binding.attempt_id))
+            check(value["node_uid"] == str(binding.nodes[value["rank"]].uid))
+            check(len(binding.nodes) == 2 and binding.queue is not None)
+            check(binding.issued_at <= aware(start_before) < binding.deadline)
+            check(callable(build_member) and callable(creation_lease))
+            check(
+                type(creator) is KernelProcessHandle and type(daemon_handle) is KernelProcessHandle
+            )
+            check(creator.inspect().boot_id == daemon_handle.inspect().boot_id == value["boot_id"])
+            path_parts(source_root)
+            self.binding, self.allocation_json = binding, canonical(value)
+            self.start_before = aware(start_before)
+            self.builder, self.creation_lease = build_member, creation_lease
+            self.creator, self.daemon_handle, self.source_root = creator, daemon_handle, source_root
+            self.pid = os.getpid()
+            self.policy = self._policy()
+            self.mutex = threading.RLock()  # metadata only, NOT native/fence authority
+            self.attempted = self.closed = False
+            self.receipt = self.target = self.member = self.source = self.thread = None
+            self.stop, self.errors = threading.Event(), []
+        except Exception:
+            raise EnrollmentError() from None
+
+    def __repr__(self):
+        return "OriginalDaemonMemberPlan()"
+
+    def _policy(self):
+        return (
+            digest(self.binding.model_dump(mode="json")),
+            self.allocation_json,
+            self.start_before,
+            self.builder,
+            self.creation_lease,
+            self.creator,
+            self.daemon_handle,
+            self.source_root,
+            self.pid,
+        )
+
+    @property
+    def pod_uid(self):
+        return decode_json(self.allocation_json, "member plan")["pod_uid"]
+
+    def current(self):
+        check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
+        value = decode_json(self.allocation_json, "member plan")
+        check(
+            self.creator.inspect().boot_id
+            == self.daemon_handle.inspect().boot_id
+            == value["boot_id"]
+        )
+
+    def _serve(self):
+        try:
+            assert self.source is not None
+            self.source.run(self.stop)
+        except Exception:
+            self.errors.append(True)  # opaque; never retain private exceptions
+
+    def install(self, receipt):
+        check(self.pid == os.getpid())  # no inherited fork lock
+        try:
+            with self.mutex:
+                self.current()
+                check(
+                    type(receipt) is dict
+                    and set(receipt)
+                    == {
+                        "namespace",
+                        "container_id",
+                        "sandbox_id",
+                        "kind",
+                        "runtime",
+                        "pod_namespace",
+                        "pod_name",
+                        "pod_uid",
+                        "container_name",
+                        "container_record_sha256",
+                        "sandbox_record_sha256",
+                    }
+                )
+                check(receipt["namespace"] == "k8s.io" and receipt["pod_uid"] == self.pod_uid)
+                check(receipt["pod_namespace"] == self.binding.namespace.name)
+                check(receipt["kind"] == "container" and receipt["container_name"] == "engine")
+                check(receipt["runtime"] == "io.containerd.gpu-platform.v1")
+                name(receipt["pod_name"])
+                for key in (
+                    "container_id",
+                    "sandbox_id",
+                    "container_record_sha256",
+                    "sandbox_record_sha256",
+                ):
+                    sha(receipt[key])
+                raw = canonical(receipt)
+                if not self.attempted:
+                    self.attempted = True  # BEFORE builder/I/O; never a fresh composition on loss
+                    self.receipt = raw
+                    intent = allocation.intent(
+                        decode_json(self.allocation_json, "member plan")
+                        | {"container_id": receipt["container_id"]}
+                    )
+                    self.target = RuntimeTarget(
+                        self.binding,
+                        intent["group_id"],
+                        intent["allocation_id"],
+                        intent["generation"],
+                        intent["rank"],
+                        intent["boot_id"],
+                        intent["pod_uid"],
+                        intent["container_id"],
+                        "0" * 64,
+                        self.start_before,
+                        allocation.intent_sha256(intent),
+                        allocation.INTENT,
+                    )
+                    # Not exposed to a source worker until the builder and first
+                    # graph acceptance finish. Builder holds the ORIGINAL lease.
+                    with self.creation_lease(self.target):
+                        self.member, self.source = self.builder(
+                            self.target, decode_json(canonical(intent), "original intent")
+                        )
+                        self.current()
+                        check(
+                            type(self.member) is OriginalDaemonMember
+                            and type(self.source) is OriginalDaemonOwner
+                        )
+                        check(
+                            self.member.target == self.target and self.source.member is self.member
+                        )
+                        check(
+                            self.member.namespace == "k8s.io"
+                            and self.member.creator is self.creator
+                        )
+                        check(self.source.daemon_handle is self.daemon_handle)
+                        check(self.member.factory["creation_lease"] is self.creation_lease)
+                        check(canonical(self.member.handoff["allocation"]) == canonical(intent))
+                        self.member.enroll(receipt)
+                check(self.receipt == raw and self.member is not None and self.source is not None)
+                assert (
+                    self.target is not None and self.member is not None and self.source is not None
+                )
+                check(self.target is not None and self.member.target == self.target)
+                check(self.member.membership.receipt == raw)
+                # Existing metadata -> creator lease order. Never take member
+                # mutex while holding the creator lease against a source worker.
+                with self.member.mutex, self.creation_lease(self.target):
+                    self.current()
+                    self.member.current()
+                    record_sha = self.source.publish(root=self.source_root)
+                    self.current()
+                if self.thread is None:
+                    self.thread = threading.Thread(target=self._serve)
+                    self.thread.start()
+                    until = time.monotonic() + 5
+                    while not self.source.running.locked():
+                        check(
+                            self.thread.is_alive() and not self.errors and time.monotonic() < until
+                        )
+                        self.stop.wait(0.001)
+                check(self.thread.is_alive() and not self.errors)
+                return {
+                    "state": "enrolled",
+                    "namespace": "k8s.io",
+                    "container_id": self.target.container_id,
+                    "source_record_sha256": record_sha,
+                    "target_sha256": self.target.sha256,
+                }
+        except Exception:
+            raise EnrollmentError() from None
+
+    def close(self):
+        check(self.pid == os.getpid())
+        with self.mutex:
+            if not self.closed:
+                self.stop.set()
+                if self.thread is not None:
+                    self.thread.join()  # accepted metadata/effects drain; no timeout cancellation
+                if type(self.source) is OriginalDaemonOwner:
+                    self.source.close()
+                if type(self.member) is OriginalDaemonMember:
+                    self.member.close()
+                self.closed = True  # no original record/bundle/history unlink or budget release
+
+
+class OriginalDaemonEnrollmentOwner(_ListenerOwner):
+    """Installer's original Pod UID listener, BEFORE the CID is known.
+
+    Listener/creator/daemon handles are independent inputs. Native RecordPresent
+    selects it ONLY when the CID record is absent, never after a stale record or
+    failed source Begin. Same retained plan can replay its original metadata ACK,
+    but cannot build a second member/CID or adopt a whole-manager restart.
+    """
+
+    def __init__(self, plan, listener, path, parent_pin, socket_pin, *, workers=4):
+        try:
+            check(type(plan) is OriginalDaemonMemberPlan)
+            plan.current()
+            self.plan = plan
+            self.creator, self.daemon_handle = plan.creator, plan.daemon_handle
+            self.policy = plan, self.creator, self.daemon_handle
+            self.published = None
+            super().__init__(listener, path, parent_pin, socket_pin, server=self, workers=workers)
+        except Exception:
+            raise EnrollmentError() from None
+
+    def _current(self):
+        super()._current()
+        check(self.policy == (self.plan, self.creator, self.daemon_handle) and self.server is self)
+        self.plan.current()  # immutable metadata/held handles ONLY, no central polling
+        if self.published is not None:
+            path, hash_, identity, root, root_pin, directory, directory_pin = self.published
+            with opened(root, directory=True) as fd:
+                root_pin.matches(fd)
+            with opened(directory, directory=True) as fd:
+                directory_pin.matches(fd)
+            with opened(path, directory=False) as fd:
+                check(file_identity(os.fstat(fd)) == identity)
+                check(hashlib.sha256(file_bytes(fd, LIMIT)).hexdigest() == hash_)
+
+    def client_record(self, namespace):
+        check(namespace == "k8s.io")
+        return transport_peer_record(self, self.creator) | {
+            "profile": RECORD_PROFILE,
+            "namespace": namespace,
+            "pod_uid": self.plan.pod_uid,
+        }
+
+    def publish(self):
+        check(self.owner_pid == os.getpid())
+        # Same original installer serializes declaration publication. No new
+        # native lease/state/journal; creation uses plan.creation_lease(target).
+        with self.plan.mutex:
+            return publish_transport_record(
+                self,
+                "k8s.io",
+                root=self.plan.source_root + "/enrollment",
+                name=self.plan.pod_uid + ".json",
+            )
+
+    def handle(self, channel):
+        try:
+            self._current()
+            channel.settimeout(5)  # bounded enrollment metadata, not native effect life
+            expected = self.daemon_handle.inspect()
+            check(peer(channel) == (expected.pid, expected.uid, expected.gid))
+            with (
+                socket_peer_handle(channel) as fd,
+                KernelProcessHandle(expected, kernel_fd=fd) as held,
+            ):
+                with receive(channel, LIMIT) as (query, fds):
+                    check(
+                        not fds
+                        and type(query) is dict
+                        and set(query)
+                        == {
+                            "profile",
+                            "operation",
+                            "namespace",
+                            "container_id",
+                            "original_container",
+                        }
+                    )
+                    check(query["profile"] == PROFILE and query["operation"] == "enroll")
+                    check(query["namespace"] == "k8s.io")
+                    check(query["container_id"] == query["original_container"]["container_id"])
+                held.inspect()
+                self._current()
+                result = self.plan.install(query["original_container"])
+                held.inspect()
+                self._current()
+                send(
+                    channel, {"profile": PROFILE, "request_sha256": digest(query), **result}, LIMIT
+                )
+                held.inspect()
+        except Exception:
+            raise EnrollmentError() from None
