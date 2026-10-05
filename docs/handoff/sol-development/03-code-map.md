@@ -4,6 +4,18 @@
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
 
+## v0.312 native 생성 직전 연결
+
+[설계](../../design/runtime-cri-precreate-hook-v0312.md)와 [검증](../../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json).
+
+- [runtime_cri_precreate.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_precreate.py): 같은 원래 lease의 capture/worker 재획득·origin lifetime·최초 factory와 이후 bound auth 연결.
+- [native/crihook/precreate.go](../../../packages/agent/native/crihook/precreate.go): 필수 original manager port를 받는 ttrpc unary interceptor. 새 endpoint/Task service/기본 provider는 없음.
+- [test_runtime_cri_precreate.py](../../../tests/test_runtime_cri_precreate.py): 신규7, 실제 로컬 shim/다른 worker·factory 없는 성공 거절·부분 이력 보존.
+- [native/crihook/precreate_test.go](../../../packages/agent/native/crihook/precreate_test.go): 최상위7/leaf37, 32경쟁/race·실제 로컬 ttrpc ordering·nil/panic/current/close·원래 payload/cleanup.
+
+native Go module은 ABI build를 위한 최소 종속성 묶음이며 Python uv.lock·기존 oracle manifest는 바꾸지 않는다.
+production decoder/plugin 등록·Python owner 제어 transport·actual allocation/Open·scoped 설치는 미완료다.
+
 ## v0.311 최초 caller에서 원래 factory로
 
 [설계](../../design/runtime-cri-first-create-v0311.md)와 [증거](../../evidence/runtime-cri-first-create-v0311-2026-10-05.json)를 우선한다.

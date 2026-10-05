@@ -1,4 +1,28 @@
-# v0.311 현재 상태 — 최초 호출자 인증에서 원래 factory로 연결
+# v0.312 현재 상태 — native pre-Create hook과 원래 Python 소유 수명
+
+2026-10-05 KST, 기준 `ae8f645`, DB schema062. [설계](runtime-cri-precreate-hook-v0312.md)와
+[검증](../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json)을 우선한다. 같은 native Task method 앞의 최소 Go ABI
+hook과 Python `precreate_scope`를 구현했다. 원래 pidfd/origin은 유지하되 다른 BinaryName worker를 기다리는 동안
+thread-owned creation lease를 잡지 않는다. 같은 원래 lease/factory/중앙 권한·journal로 이어지며 새 권위/회계/SQL은 없다.
+잘못된 route·nil/panic·current/close 상실·32경쟁·불확실한 재생성·부분 이력 보존을 검사한다.
+
+이번 Python 관련6파일 수집/실행/통과185/185/185·신규7 포함, native race는 최상위7/leaf37 통과다. 부모 subtest는 중복 합산하지
+않는다. 전체342파일8,164는 **수집만**이다. offline Python console27/wheel7/별도 wheel-only15module/550payload,
+native amd64/arm64 archive compilation·go vet·Ruff/format3·mypy1·보호63/원본11/동결45/capture/raw 보존을 확인했다.
+native task/decoder/공급자·OS/BPF/GPU/양성 정책은 fixture다. archive는 runnable custom shim이나 설치 수용이 아니다.
+
+승인된 실제 GET-only 재조회에서 두 node UID/boot/Ready·기존 RO helper 범위를 확인했다. 제품4개 Deployment의 선언 image는
+**v0.259**, readyReplicas는 각1이다. v0310/v0311의 v0244 표기는 과거 기준을 최신으로 잘못 표시한 것이므로 여기서 정정한다.
+과거 원문은 보존하며 선언/Ready를 image bytes·실제 GPU 수용으로 올리지 않는다. node exec/Secret 조회·host/runtime/권한/
+자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0이다. 초기 실패와 최종 결과는 검증 JSON에서 분리한다.
+
+**다음 P1-O3는 production native decoder/plugin 등록→원래 Python owner 제어 연결→독점 allocation effect/result·원래 Open과
+scoped CRI 배포**다. 단일 target hook을 grouped sandbox/app 전체 호환으로 표시하지 않는다. 같은 승인/hook/metadata 진단을
+반복하지 않는다. exact node/권한/자격 목적지/restart·타 workload 영향/rollback을 기존 승인과 대조한 뒤 실제 GPU 전체 반환·
+같은 LWS 비영 정산·다중 노드/진척/ETA/중지/drain → 동일 offline P2 공식 사용자 여정 → P3 장애/upgrade/배포/복구/RPO/RTO·
+고정 전체 RC로 진행한다. 첫 팀 배포판은 아직 미완료다.
+
+## v0.311 이력 — 최초 호출자 인증에서 원래 factory로 연결
 
 2026-10-05 KST, 기준 `350f002`, 개발 DB schema062. [설계](runtime-cri-first-create-v0311.md)와
 [검증 기록](../evidence/runtime-cri-first-create-v0311-2026-10-05.json)을 우선한다. pre-Create original manager handoff를 받는

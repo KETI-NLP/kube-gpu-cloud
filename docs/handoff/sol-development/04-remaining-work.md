@@ -1,5 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.312 [native pre-Create hook/Python 소유 수명](../../design/runtime-cri-precreate-hook-v0312.md)은 같은 Task method 앞의
+최소 Go glue와 original lease의 다른 worker 대기 교착을 피하는 Python scope다. 관련 Python185·native leaf37/race 통과,
+전체342파일8,164는 수집만이다. actual GET은 선언 v0259/제품4개 Ready1·노드/helper 범위를 확인했으며 변경0이다.
+**다음 P1-O3는 production native decoder/plugin 등록과 기존 Python owner 제어 연결**을 먼저 완결한다. 원래 installer
+endpoint/listener·lease·bootstrap을 사용하고 grouped sandbox/app CID·복원·BinaryName/cgroup 범위를 검사한다.
+이어 독점 allocation effect/result/원래 Open·scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain
+→ 동일 offline P2 공식 여정→P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 RC다. 같은 승인/hook/metadata를 반복하지 않는다.
+구체 영향/권한/자격 목적지/restart/rollback은 기존 승인과 직접 대조한다. fixture/ACK/compiled archive는 실제 권위/설치가 아니다.
+[최신 증거](../../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json)를 우선한다. 첫 팀 배포판은 미완료이며 아래는 당시 이력이다.
+
+## v0.311 이력
+
 2026-10-05 v0.311 [최초 CRI 인증과 factory 연결](../../design/runtime-cri-first-create-v0311.md)은 kernel/closed routing을
 최초 OCI hardening/claim 전에 검사하고 기존 factory의 중앙 I/O 전후에도 원래 caller/origin/policy를 재검사한다.
 같은 journal/중앙 reader/retained original shim의 기존 인증기로 전환하며 새 권위/store/key/회계/SQL/console은 없다.

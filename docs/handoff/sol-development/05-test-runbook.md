@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.312 [설계](../../design/runtime-cri-precreate-hook-v0312.md)/[증거](../../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json):
+`tests/test_runtime_cri_precreate.py` 신규7과 first-create/genesis/origin/peer/owner의 관련6파일185를 고정 소스에서 검증했다.
+전체342파일8,164는 collect-only다. native `packages/agent/native`에서 `go test -mod=readonly -race -count=1 ./...`는
+최상위7/leaf37을 통과한다. parent subtest와 leaf를 더하지 않는다. `go vet`와 linux amd64/arm64 archive compilation은
+검사/빌드이며 arm64 실행·custom shim 설치가 아니다. native provider/decoder/task·OS/BPF/GPU는 fixture임을 유지한다.
+초기 Python1통과6실패→6통과1실패는 Connect fixture/불변 target와 final spec의 object identity assertion을 보정했다.
+제한 환경의 Go Unix socket setsockopt 거절1은 host 재검증으로 분리하며 검사 조건을 낮추지 않았다. 최종과 합산하지 않는다.
+fresh offline console27·wheel-only15module/550payload·보호 자료를 확인했다. 실제 GET-only 전후 UID/boot/RO helper와
+제품 Deployment의 선언 v0259/Ready1 확인은 GPU/중앙 정산 수용이 아니다. node exec/Secret/host/runtime/DB 변경0이다.
+다음 production decoder/plugin/기존 owner 제어 연결·grouped routing/원래 복원→actual allocation/Open/scoped 설치를 검사한다.
+
+## v0.311 이력
+
 v0.311 [설계](../../design/runtime-cri-first-create-v0311.md)와 [검증 기록](../../evidence/runtime-cri-first-create-v0311-2026-10-05.json):
 신규 `tests/test_runtime_cri_first_create.py`43개다. 실제 disposable service의 자식/accepted SO_PEERPIDFD·원래 factory/
 signed bootstrap을 실행하며 creator/creation lease/current/정책/OS/BPF/GPU는 fixture다. 최초 입력/caller/routing 거절,

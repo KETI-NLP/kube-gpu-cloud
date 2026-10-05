@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.311:** [최초 CRI 인증과 factory 연결](../../design/runtime-cri-first-create-v0311.md)과
+**최신 v0.312:** [native pre-Create hook과 원래 Python 소유 수명](../../design/runtime-cri-precreate-hook-v0312.md)과
+[검증 기록](../../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json)을 우선한다. 최소 Go ABI hook은 같은 native
+method/payload를 유지하고 Python scope는 다른 worker 대기 동안 thread-owned lease를 잡지 않는다. 원래 auth/factory/
+journal/중앙 회계 경로를 재사용한다. 관련 Python185·native leaf37/race 통과·전체8,164 수집만·offline console27이다.
+실제 GET으로 제품4개 Deployment의 선언 v0259/Ready1을 확인했으며 v0310/v0311의 과거 v0244 최신 표기는 정정한다.
+새 production decoder/plugin/owner 제어 연결·실제 allocation/Open/scoped 배포와 GPU/같은 LWS 정산→P2/P3가 남아 있다.
+기존 승인/hook/같은 진단을 반복하지 않는다. 첫 팀 배포판은 아직 미완료다.
+
+**v0.311 이력:** [최초 CRI 인증과 factory 연결](../../design/runtime-cri-first-create-v0311.md)과
 [검증 기록](../../evidence/runtime-cri-first-create-v0311-2026-10-05.json)을 우선한다. kernel/closed routing을 최초 handoff/
 claim 전에 검사하고 기존 생성 함수의 중앙 I/O 전후까지 재검사하며 같은 journal/중앙 reader의 기존 인증기로 이어진다.
 신규43·관련45파일1,713통과·전체341파일8,157 수집만·offline console27/wheel-only14module/549payload다.

@@ -1,0 +1,289 @@
+{
+  "contract": "gpu-platform-runtime-cri-precreate-hook/v1",
+  "date": "2026-10-05",
+  "version": "v0.312",
+  "base_commit": "ae8f645",
+  "schema": 62,
+  "scope": "P1-O3 original native pre-Create ABI and Python lifetime; not installed creator/GPU acceptance",
+  "source_sha256": {
+    "packages/agent/native/crihook/precreate.go": "e96761e98603de607272c9728bfead5d30e60c262c6a0d773bad734aa4a4d7ca",
+    "packages/agent/native/crihook/precreate_test.go": "49d3b7daddd9beac439b3c1276830ad5b860a8ada43972b7e989d0107ff027b3",
+    "packages/agent/native/go.mod": "4ba042a6be22bd9a82ead16c00b422a96f787abaf918f8757c8456c6f28ca374",
+    "packages/agent/native/go.sum": "bbcf839742d0ce8d3c708ea204ccfe912e940998642c85b2968f7dcc3e338a3c",
+    "packages/agent/src/gpu_platform_agent/runtime_cri_peer.py": "ef161bb39eb2c81cfcfd4f5d17bcd224273b25ebbc197093bfceab4c54002ff0",
+    "packages/agent/src/gpu_platform_agent/runtime_cri_precreate.py": "edcde738c7502532b127d69ac01f18e90bef1885485fa68319203be10613449d",
+    "tests/test_runtime_cri_precreate.py": "78c8c65a2b553b3763fcf98b385c9a97b333a68b402647bc91d86b63857ee4bf"
+  },
+  "related": {
+    "files": 6,
+    "collected": 185,
+    "executed": 185,
+    "passed": 185,
+    "cohorts": [
+      {
+        "files": 3,
+        "test_files": [
+          "tests/test_runtime_cri_precreate.py",
+          "tests/test_runtime_cri_first_create.py",
+          "tests/test_runtime_cri_genesis.py"
+        ],
+        "collected": 69,
+        "executed": 69,
+        "passed": 69,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 151.82,
+        "junit_sha256": "ba84c9afbf34547a28fef892d5eb6f84da9eb1964ac21a7f20b3d78c1c90a959",
+        "exit_code": 0
+      },
+      {
+        "files": 3,
+        "test_files": [
+          "tests/test_runtime_cri_origin.py",
+          "tests/test_runtime_cri_peer.py",
+          "tests/test_runtime_cri_owner.py"
+        ],
+        "collected": 116,
+        "executed": 116,
+        "passed": 116,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 61.427,
+        "junit_sha256": "ad527056d872d5f96def2057e5c484cf8c99e995e046db97bfdad89a32414838",
+        "exit_code": 0
+      }
+    ]
+  },
+  "full_collection": {
+    "files": 342,
+    "collected": 8164,
+    "executed": 0,
+    "passed": 0,
+    "collection_only": true
+  },
+  "protected": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "unrelated_package_bytes_unchanged": true,
+    "retained35DB_start_migrate": 0
+  },
+  "docs": {
+    "docs/design": {
+      "files": 361,
+      "local_links": 3296,
+      "errors": []
+    },
+    "docs/handoff/sol-development": {
+      "files": 9,
+      "local_links": 899,
+      "errors": []
+    },
+    "rendering_verified": false
+  },
+  "install": {
+    "architecture": "x86_64",
+    "console_entry_points_executed": 27,
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "offline_product_install": true,
+    "pilot_host_accepted": false,
+    "product_modules_imported_from_fresh_environment": 7,
+    "product_wheels_installed": 7,
+    "python_version": "3.12.10",
+    "release_candidate_accepted": false,
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheel_manifest_sha256": "b75b4c08ff69ef70ec2b09790da237d1af0515664851264db79ffaf9ec74807f"
+  },
+  "wheel_modules": {
+    "modules": [
+      "gpu_platform_agent.runtime_cri_peer",
+      "gpu_platform_agent.runtime_cri_transport",
+      "gpu_platform_agent.runtime_allocation_publish",
+      "gpu_platform_evidence.runtime_dispatch",
+      "gpu_platform_evidence.runtime_allocation",
+      "gpu_platform_agent.scoped_runtime_guard",
+      "gpu_platform_agent.runtime_allocation_head",
+      "gpu_platform_agent.runtime_bootstrap",
+      "gpu_platform_agent.runtime_permission_reader",
+      "gpu_platform.application.runtime_permissions",
+      "gpu_platform_agent.runtime_dispatch_journal",
+      "gpu_platform_agent.runtime_provision",
+      "gpu_platform_agent.runtime_cri_origin",
+      "gpu_platform_agent.runtime_cri_bundle",
+      "gpu_platform_agent.runtime_cri_precreate"
+    ],
+    "fresh_wheel_only": true,
+    "development_bridge": false,
+    "source_wheel_payload_files": 550
+  },
+  "process": {
+    "final_fresh_PG_remaining": 0,
+    "final_pytest_processes_remaining": 0,
+    "only_counts_reported": true,
+    "retained35DB_start_migrate": 0
+  },
+  "native": {
+    "toolchain": "go1.25.0",
+    "ttrpc": "v1.2.7",
+    "network_dependency_downloads": 0,
+    "top_level_tests": 7,
+    "test_and_subtest_run_events": 41,
+    "leaf_executed": 37,
+    "leaf_passed": 37,
+    "failures": 0,
+    "race": true,
+    "count": 1,
+    "terminal_exit_code": 0,
+    "record_sha256": "4c51e3277ce64aa5320896d8b7ee763f02784239aa706596482518a41fa2d461",
+    "vet_passed": true,
+    "archive_build_only": {
+      "linux-amd64": "2796b4f2667853ab811fa77f462486556314f62d4f2be02636fc64996798bd1e",
+      "linux-arm64": "0c168a3909de5769127a6bab9ab74b78b3dec5428d0882b4782af3274c4f6e81"
+    },
+    "arm64_executed": false,
+    "runnable_custom_shim_built": false,
+    "production_create_decoder_or_plugin_registered": false,
+    "python_wheel_native_artifact_included": false
+  },
+  "quality": {
+    "ruff_check_files": 3,
+    "ruff_format_check_files": 3,
+    "mypy_modules": 1
+  },
+  "intermediate": [
+    {
+      "kind": "python-focused-first",
+      "collected": 7,
+      "passed": 1,
+      "failed": 6,
+      "seconds": 40.02,
+      "sha256": "38d1a1d63ff20c0c96e2a2882be3090e107d7cdf97bdee5e06b6d542043e89fa",
+      "source_fixed_final": false,
+      "reason": "Existing fixture only accepted its first retained Connect; extra manager scope could not connect. Fixture accepts concurrent connections; production guard unchanged."
+    },
+    {
+      "kind": "python-focused-second",
+      "collected": 7,
+      "passed": 6,
+      "failed": 1,
+      "seconds": 24.15,
+      "sha256": "0b5e68fd04ab268e0ce53da8f0a24632cf31f069b7ed571ff723f4895f98b1c0",
+      "source_fixed_final": false,
+      "reason": "Assertion incorrectly required target object identity after existing factory hardens spec. Check original CID/boot/allocation identity; same original lease retained."
+    },
+    {
+      "kind": "native-restricted-environment",
+      "leaf_passed": 23,
+      "leaf_failed": 1,
+      "terminal_exit_code": 1,
+      "reason": "Unix listen setsockopt operation not permitted; host verification without product check relaxation.",
+      "source_fixed_final": false
+    },
+    {
+      "kind": "native-intermediate-host",
+      "terminal_exit_code": 0,
+      "counted_in_final": false,
+      "source_fixed_final": false
+    },
+    {
+      "kind": "native-initial-compile",
+      "terminal_exit_code": 0,
+      "test_files": 0,
+      "counted_as_tests": false
+    }
+  ],
+  "actual_pilot": {
+    "observed_utc_start": "2026-10-05T02:06:16.561874+00:00",
+    "observed_utc_end": "2026-10-05T02:06:17.576815+00:00",
+    "approved_scope": "Existing GET-only cluster, product namespace, node and read-only host-mounted helper identity; no Secret/token audit or node exec.",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "product_namespace": "gpu-platform-pilot-release-v0235",
+    "namespace_uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+    "subject": "user-25cp2",
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "ready": true,
+        "runtime": "containerd://2.2.3-k3s1",
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1"
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "ready": true,
+        "runtime": "containerd://2.2.3-k3s1",
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750"
+      }
+    ],
+    "pre_post_node_helper_identity_and_readonly_mount_unchanged": true,
+    "deployment_template_image": "gpu-platform-pilot-runtime:local-v0259",
+    "deployments": [
+      {
+        "name": "gpu-platform-api",
+        "uid": "29730f46-a282-4b4b-8768-54eceefce490",
+        "ready_replicas": 1
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker",
+        "uid": "10c2f12f-7a96-456d-959e-3f78257bbfa7",
+        "ready_replicas": 1
+      },
+      {
+        "name": "gpu-platform-user-serving-worker",
+        "uid": "55768247-a7a0-405d-847b-2c11ba30563a",
+        "ready_replicas": 1
+      },
+      {
+        "name": "gpu-platform-worker",
+        "uid": "8c0f276a-2003-4324-b846-916a9516f27d",
+        "ready_replicas": 1
+      }
+    ],
+    "oidc_template_image": "gpu-platform-pilot-runtime:local-v0236",
+    "image_bytes_or_pod_image_ids_requeried": false,
+    "erratum": "v0310/v0311 incorrectly repeated historical v0244 as current product image. Latest GET verifies v0259 deployment declarations. Historical evidence bytes preserved.",
+    "node_exec": 0,
+    "secrets_read": 0,
+    "resource_mutations": 0,
+    "host_runtime_privilege_changes": 0,
+    "credential_destination_changes": 0,
+    "gpu_mutations": 0,
+    "managed_database_connections": 0
+  },
+  "evidence_limits": {
+    "local_real": [
+      "Unix ttrpc ordering before native fixture mutex",
+      "shim/child kernel identity and original pidfd",
+      "original thread-owned lease/other worker factory",
+      "original signed bootstrap/journal",
+      "fresh wheel-only Python imports"
+    ],
+    "fixtures": [
+      "native task and production Create decoder",
+      "exclusive creator/provider, current positive policy",
+      "OS/BPF/GPU"
+    ],
+    "actual_sole_creator_installed": false,
+    "actual_allocation_or_fence": false,
+    "actual_gpu_return": false,
+    "same_user_lws_nonzero_settlement": false,
+    "P2_same_offline_official_journey_accepted": false,
+    "P3_fixed_RC_accepted": false,
+    "first_team_release_complete": false
+  },
+  "next": "P1-O3 production native generated decoder/plugin registration and ORIGINAL Python owner control connection, grouped sandbox/app routing and original recovery; then exclusive allocation effect/result/original Open/scoped CRI, actual GPU/return/same LWS settlement/multinode; P2 same offline journey; P3 deploy/failure/upgrade/restore/RPO/RTO/fixed full RC. Do not repeat same approval/hook/metadata diagnostic."
+}

@@ -384,8 +384,10 @@ class CRIFirstCreateAuthorizer:
     """Pre-Create manager handoff -> authenticated FIRST original factory.
 
     The original manager enters ManagedShimEndpoint.scope BEFORE Task.Create,
-    supplies approved OCI/factory inputs and keeps that scope and its ORIGINAL
-    creation lease until the first call finishes. Never adopted from the client.
+    supplies approved OCI/factory inputs and keeps that origin scope until the
+    first call finishes. Its ORIGINAL creation lease protects capture/current
+    and the first worker/factory, not a cross-thread wait for BinaryName. Never
+    adopted from the client.
     Kernel/closed routing checks precede handoff writes. The existing factory
     performs provider/current and central NewAdmission BEFORE its original claim.
     After factory, delegate to the existing journal-bound CRIShimAuthorizer.

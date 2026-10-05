@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.312 [native pre-Create hook/Python 소유 수명](runtime-cri-precreate-hook-v0312.md)은 upstream Task method를
+교체하지 않고 생성 전에 원래 origin을 준비한다. 원래 lease를 다른 worker 대기 동안 잡지 않으며 기존 auth/factory/journal/
+중앙 경로를 재사용한다. Python 관련185·native leaf37/race 통과·전체8,164 수집만이며 실제 권위/GPU/정산 수용은 아니다.
+승인된 GET으로 제품4개 Deployment의 선언 v0259/Ready1을 확인하고 최신 문서의 과거 v0244 표기를 정정했다. 변경0이다.
+다음은 production decoder/plugin 등록과 원래 owner 제어 연결·grouped CID/복원→독점 allocation/Open/scoped 설치다.
+같은 승인/hook/metadata를 반복하지 않고 기존 승인에 exact 변경 영향/자격 목적지/restart/rollback을 대조한다.
+실제 GPU 전체 반환/같은 LWS 비영 정산·다중 노드→동일 offline P2 공식 사용자 여정→P3 배포/장애/upgrade/복구/RPO/RTO·
+고정 전체 RC의 첫 팀 배포판 범위는 유지한다. compiled archive/fixture로 실제 수용을 대신하지 않는다. 첫 배포판은 미완료다.
+
+## v0.311 이력
+
 2026-10-05 v0.311 [최초 CRI 인증과 factory 연결](runtime-cri-first-create-v0311.md)은 이미 있는 journal을 요구하던
 인증기의 최초 생성 순환 의존을 해소한다. kernel caller/closed routing을 handoff/claim 전에 검증하고 기존 factory 내부에서도
 중앙 I/O 전후 caller/origin/policy를 검사하며 같은 journal/중앙 reader의 기존 인증기로 전환한다. 새 권위/store/key/회계는 없다.
