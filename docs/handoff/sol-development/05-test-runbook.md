@@ -1,5 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.327 [설계](../../design/runtime-grouping-v0327.md)/[검증](../../evidence/runtime-grouping-v0327-2026-10-05.json):
+`/tmp/gp327.Df5qcXDO`0700의 source5·관련21파일/비중복250/170/232 terminal/JUnit/hash를 대조한다.
+최종652/652/652·실패/오류/건너뜀0·각 exit0·경고2/3/4다. 이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest 관측0이다.
+전체354파일8,526은 수집만이다. native5package race 검증 top60/leaf309(보조 no-op1 별도)와 original upstream
+두 package top10/leaf26은 독립 수다. 실제 daemon startup/RPC는 fixture bootstrap subprocess/Task service를 쓴다.
+Linux runc manager Start 자체나 mount/GPU effect를 실행한 것으로 표시하지 않는다. fresh endpoint Connect/first factory와
+synthetic central/Pod/TLS/current/GPU·TEST rename도 구분한다. local DB는 새 /tmp PG만 사용한다.
+세 original source pin→공식 same-overlay paired amd64/arm64 빌드→ELF/static/architecture/amd64 version only→
+fresh offline wheel7/dependency31/console27/wheel-only28module/563payload·Ruff/format3/mypy1·Go template format2를 확인한다.
+초기 native fixture cache-key 실패10 leaf·focused build/IPC/정적 setup 결과는 최종에 더하지 않는다.
+
+```bash
+.venv/bin/python -m pytest -q tests/test_runtime_daemon_overlay.py tests/test_runtime_daemon_enrollment.py
+.venv/bin/python -m pytest --collect-only -q
+```
+
+다음 pause 독립 준비/CPU OCI/image/권한·운영 installer/native provider·manager 기존 signed bootstrap/journal 복구·
+loss/race/restart/Unknown·RC 부하 수용이다. timeout/권한 완화나 ACK/404/exit 기반 Unknown 해제는 없다.
+
+## v0.326 이력
+
 v0.326 [설계](../../design/runtime-daemon-enrollment-v0326.md)/[검증](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json):
 `/tmp/gp326.Qm1WPPNn`0700의 source9·최종21파일/비중복231/170/232의 terminal/JUnit/hash를 대조한다.
 최종 수집/실행/통과633/633/633·실패/오류/건너뜀0·각 exit0·경고2/3/4다.

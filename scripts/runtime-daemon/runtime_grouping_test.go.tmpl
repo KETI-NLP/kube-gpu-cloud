@@ -1,0 +1,51 @@
+// Original pinned Linux shim manager grouping only. No real Start/OCI mount,
+// source/current/allocation/fence/GPU or sandbox authority is exercised here.
+package manager
+
+import (
+	"fmt"
+	"sync"
+	"testing"
+)
+
+func TestGPUOriginalRuntimeGroupingSeparatesActualCIDFromPauseAndAnnotations(t *testing.T) {
+	for _, value := range []struct {
+		name        string
+		annotations map[string]string
+		ordinary    string
+	}{
+		{"none", nil, "actual-cid"},
+		{"sandbox", map[string]string{"io.kubernetes.cri.sandbox-id": "pause-cid"}, "pause-cid"},
+		{"runc", map[string]string{"io.containerd.runc.v2.group": "caller-group"}, "caller-group"},
+		{"both", map[string]string{"io.containerd.runc.v2.group": "caller-group", "io.kubernetes.cri.sandbox-id": "pause-cid"}, "caller-group"},
+		{"empty-runc", map[string]string{"io.containerd.runc.v2.group": "", "io.kubernetes.cri.sandbox-id": "pause-cid"}, ""},
+		{"unrelated", map[string]string{"foreign": "foreign-group"}, "actual-cid"},
+	} {
+		t.Run(value.name, func(t *testing.T) {
+			if got := originalRuntimeGrouping("io.containerd.gpu-platform.v1", "actual-cid", value.annotations); got != "actual-cid" {
+				t.Fatal("GPU grouping selected another member")
+			}
+			for _, ordinary := range []string{"io.containerd.runc.v2", "other-original-runtime"} {
+				if got := originalRuntimeGrouping(ordinary, "actual-cid", value.annotations); got != value.ordinary {
+					t.Fatal("ordinary original group priority changed")
+				}
+			}
+		})
+	}
+}
+
+func TestGPUOriginalRuntimeGroupingConcurrentMembersNeverSharePauseGroup(t *testing.T) {
+	var wait sync.WaitGroup
+	annotations := map[string]string{"io.kubernetes.cri.sandbox-id": "pause-cid", "io.containerd.runc.v2.group": "caller-group"}
+	for n := 0; n < 64; n++ {
+		wait.Add(1)
+		go func(n int) {
+			defer wait.Done()
+			id := fmt.Sprintf("%064x", n+1)
+			if got := originalRuntimeGrouping("io.containerd.gpu-platform.v1", id, annotations); got != id {
+				t.Error("concurrent members shared pause/caller group")
+			}
+		}(n)
+	}
+	wait.Wait()
+}

@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.327 GPU 앱 CID-owned shim·같은 offline build pair
+
+[설계](../../design/runtime-grouping-v0327.md)/[검증](../../evidence/runtime-grouping-v0327-2026-10-05.json).
+`scripts/build_runtime_daemon_overlay.py`는 세 원래 source pin·daemon sandbox bootstrap 경로/전용 shim grouping
+변환·v2 manifest와 공식 `--build-architecture` paired builder다. original manifests/cache를 바꾸지 않는다.
+`scripts/runtime-daemon/task_manager_supply_test.go.tmpl`은 원래 startup/binary.Start/fixture subprocess/Task RPC에서
+inherited Address/version/bootstrap를 GPU endpoint로 재사용하지 않는지 검사한다. 일반 runtime의 원래 경로도 대조한다.
+`runtime_grouping_test.go.tmpl`은 original Linux manager helper의 label 우선순위/64 concurrent CID separation 시험이다.
+`test_runtime_daemon_overlay.py`는 source 변조/부분 출력/같은 build view/실패 artifact 보존을 검사하고,
+`test_runtime_daemon_enrollment.py`는 기존 같은 member에 fresh endpoint의 원래 Connect→first factory를 연결한다.
+새 회계/권위/SQL/console이 없으며 실제 pause 권한·whole-manager 복구·GPU 수용은 다음 필수 작업이다.
+
 ## v0.326 원래 Pod UID 계획→실제 CID 등록
 
 [설계](../../design/runtime-daemon-enrollment-v0326.md)/[검증](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json).

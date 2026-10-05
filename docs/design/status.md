@@ -1,4 +1,32 @@
-# v0.326 현재 상태 — 원래 Pod UID 계획→실제 CID→같은 member 등록
+# v0.327 현재 상태 — GPU 앱 CID-owned shim·같은 offline build pair
+
+2026-10-05 KST, 기준 `f781daa`, DB schema062. [설계](runtime-grouping-v0327.md)/
+[검증](../evidence/runtime-grouping-v0327-2026-10-05.json)을 우선한다. daemon의 sandbox bootstrap/Address 재사용과
+Linux shim의 OCI annotation grouping을 함께 분리하여 전용 GPU 앱이 실제 CID로 원래 shim을 시작한다.
+원래 SandboxID/store/OCI를 위장하지 않는다. 일반 runtime의 원래 grouping·bootstrap 경로는 유지한다.
+기존 graph/current/creator lease/first factory/claim/Owned journal·중앙 usage/release·원장/Credit을 재사용한다.
+pause를 GPU scope로 승인하거나 fake GPU0/default runc 권한·새 allocator/fence/key/journal/회계/SQL을 만들지 않는다.
+
+공식 overlay v2의 세 original source pin과 `--build-architecture`가 같은 offline daemon/shim 쌍의 입력/artifact
+hash를 기록한다. 기존 출력/partial artifact는 덮어쓰지 않는다. 두 architecture static ELF·amd64 version only,
+native5package race top60/leaf309(보조 no-op1 별도)·원래 upstream 두 package top10/leaf26을 통과했다.
+fresh offline wheel7/dependency31/console27·wheel-only28module/563payload·Ruff/format3/mypy1을 확인했다.
+최종 고정 source5·관련21파일 **수집/실행/통과652/652/652**, 실패/오류/건너뜀0이다.
+비중복250/170/232는 각각 terminal exit0·경고2/3/4이며 전체354파일8,526은 **수집만**이다.
+이번 fixture pytest·새 /tmp PG 잔여0·무관한 pytest 관측0·무관한 프로세스 변경0이다.
+초기 native fixture cache-key 실패10 leaf·focused/정적 setup 결과는 최종 합계에 더하지 않는다.
+actual startup/RPC/IPC와 fixture bootstrap subprocess/central/Pod/TLS/current/GPU·TEST rename을 구분한다.
+실제 runc manager Start/daemon serve/node 설치/실제 GPU 반환·같은 LWS 정산은 이번 수용이 아니다.
+pilot/node/runtime/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0·보호63/원본11/동결45/raw/Go manifests 보존이다.
+
+**다음 P1-O3: pause의 독립 중앙 준비/current·원래 store/Pod UID·bounded CPU/OCI/image·별도 native 권한을
+운영 installer에 연결하고, 원래 manager의 listeners/held handles/custody 수명·기존 signed bootstrap/journal 복구와
+GPU native current/allocation effect/result/Open을 완결한다.** 실패/손실/경쟁/재시작/Unknown·RC 부하/지연을 시험한다.
+완료한 CID 등록/앱 grouping/build-pair·동일 승인을 반복하지 않는다. 이어 offline 실제 GPU/LWS 비영 정산/다중 노드/
+진척/ETA/중지/drain→같은 offline P2 공식 API/CLI/worker 여정→P3 장애/upgrade/backup/restore/RPO/RTO·전체 RC다.
+첫 팀 배포판은 미완료다.
+
+## v0.326 이력 — 원래 Pod UID 계획→실제 CID→같은 member 등록
 
 2026-10-05 KST, 기준 `46d2559`, DB schema062. [설계](runtime-daemon-enrollment-v0326.md)/
 [검증](../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json)을 우선한다. 생성 전 CID를 미리 알아야 하는

@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.327 [GPU 앱 CID-owned shim·같은 build pair](../../design/runtime-grouping-v0327.md)은
+daemon sandbox bootstrap/Address 재사용과 전용 shim annotation grouping을 함께 분리한다. 실제 CID/member/current/
+lease/first factory/중앙 회계를 유지하며 pause를 GPU0나 기본 runc 권한으로 승인하지 않는다.
+[검증](../../evidence/runtime-grouping-v0327-2026-10-05.json)의 최종 고정 회귀/native/upstream/공식 paired artifact/
+fresh offline과 전체8,526 수집만을 구분한다. actual pilot/GPU/보존35DB 변경0이다.
+최종 관련21파일652/652/652·비중복250/170/232 exit0·실패/오류/건너뜀0이다.
+
+**다음 P1-O3는 pause의 독립 중앙 준비/current·원래 store/Pod UID·bounded CPU/OCI/image·별도 native 권한을
+운영 installer에 조립하는 것**이다. GPU native current/allocation effect/result/Open 및 전체 manager의 listeners/
+held handles/custody 수명·기존 signed bootstrap/journal Known/Unresolved 복구도 필수다.
+실패/손실/경쟁/재시작/Unknown·RC 부하/지연을 시험한다. 완료한 CID 등록/앱 grouping/build-pair·동일 승인은 반복하지 않는다.
+이어 offline scoped 실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→같은 offline P2 공식
+API/CLI/worker 여정→P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 첫 배포판은 미완료며 아래는 당시 이력이다.
+
+## v0.326 이력
+
 2026-10-05 v0.326 [원래 Pod UID 계획→실제 CID 등록](../../design/runtime-daemon-enrollment-v0326.md)은
 독립 pre-CID 계획과 원래 store receipt를 기존 member/source/current/first factory에 연결한다. 기존 CID record
 손상/정체는 enrollment fallback을 허용하지 않는다. 같은 plan의 한 builder·receipt·CAS·ACK hash/lease와 중앙

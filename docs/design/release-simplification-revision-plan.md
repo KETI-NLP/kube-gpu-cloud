@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.327 [GPU 앱 CID-owned shim·같은 build pair](runtime-grouping-v0327.md)는 daemon과 shim의 두
+grouping 지점을 함께 분리한다. 앱이 pause endpoint/lifetime을 재사용하는 결합을 분리한다.
+원래 SandboxID/OCI·current/graph/lease/first factory/중앙 회계는 유지하고 pause GPU0/default runc 권한은 만들지 않는다.
+공식 offline paired 빌드로 private 수작업에 의존하는 artifact 불일치를 줄인다.
+[검증](../evidence/runtime-grouping-v0327-2026-10-05.json)의 native/upstream/fresh offline·전체 수집/실제 회귀를 구분한다.
+다음 pause 독립 준비/current/CPU OCI/image/권한·운영 installer/native provider·manager 기존 bootstrap/journal 복구·
+RC 부하→실제 GPU/LWS 비영 정산/다중 노드→같은 offline P2/P3다. 동일 승인은 반복하지 않는다. 첫 배포판은 미완료다.
+
+## v0.326 이력
+
 2026-10-05 v0.326 [원래 Pod UID 계획→실제 CID 등록](runtime-daemon-enrollment-v0326.md)은 생성 전에 아직 없는
 CID를 요구하던 순환을 없앤다. 독립 plan/필수 installer builder·same lease/current/graph/CAS를 유지하며
 fake CID/새 양성 권위/중복 회계기를 만들지 않는다. 기존 stale CID record는 새 등록으로 우회하지 않는다.

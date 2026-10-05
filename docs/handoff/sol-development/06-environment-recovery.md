@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.327 [GPU 앱 CID-owned shim·같은 build pair](../../design/runtime-grouping-v0327.md)의
+[증거](../../evidence/runtime-grouping-v0327-2026-10-05.json)는 fixed source/terminal·paired artifact input/hash·보호 자료를
+우선한다. `--build-architecture`는 compile만 하고 node install/serve/mount/GPU/managed DB를 바꾸지 않는다.
+partial/기존 artifact는 보존하고 새 generated output을 사용한다. build metadata가 native allocation/fence 권위는 아니다.
+전용 GPU 앱의 fresh endpoint는 독립 boot/ELF/namespaces와 current/graph/원래 creator lease를 거쳐 동일 member에
+보존하며 first-client adoption이나 pause GPU0 fallback이 없다. 별도 CPU pause 권한·whole-manager/listener/held handle/
+custody crash 복구와 기존 signed bootstrap/journal Known/Unresolved 연결은 미수용이다.
+이번 actual pilot/node/host 권한/runtime restart·Secret/자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+local DB는 새 /tmp PG·SQL001..062/uv.lock/원본11/동결45/raw/원래 Go manifests를 보존한다. 향후 exact actual host/
+service/socket/dirs/권한/restart/rollback 영향을 기존 승인과 대조하며 동일 범위 승인은 반복하지 않는다.
+다음 pause 독립 준비/current/CPU OCI/image·운영 installer/native provider/기존 manager 복구→실제 GPU/LWS 정산/
+다중 노드→같은 offline P2/P3다. 첫 배포판은 미완료다.
+
+## v0.326 이력
+
 v0.326 [원래 Pod UID 계획→실제 CID 등록](../../design/runtime-daemon-enrollment-v0326.md)의
 [증거](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json)는 source/terminal/JUnit/native/offline/보호 hash를
 우선한다. 새로운 Pod UID declaration과 기존 per-CID source record는 closed schema/원래 kernel incarnation/

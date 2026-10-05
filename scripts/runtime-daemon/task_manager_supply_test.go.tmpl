@@ -10,6 +10,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -42,6 +43,7 @@ type originalSupplyFixture struct {
 	policy                            crihook.OriginalCreatePolicy
 	createCalls                       *atomic.Int32
 	beginHook, publishHook            func()
+	started                           string
 }
 
 func (f *originalSupplyFixture) Begin(ctx context.Context, ref daemonport.Scope) (daemonport.Session, error) {
@@ -170,11 +172,22 @@ func originalManagerFixture(t *testing.T) (*TaskManager, *originalSupplyFixture,
 	service := &originalTaskFixture{}
 	f := &originalSupplyFixture{t: t, m: m, createCalls: &service.calls,
 		policy: crihook.OriginalCreatePolicy{Role: crihook.GPUApplication, Options: &options.Options{BinaryName: "/usr/bin/gpu-platform-runtime-cri", Root: "/run/original"}}}
+	// Executable is an explicit TEST bootstrap subprocess, not an installed
+	// runtime or pause/GPU effect. Exercise REAL ShimManager.startShim/binary.Start.
+	f.started = filepath.Join(base, "started")
+	bootstrap, _ := json.Marshal(map[string]interface{}{"version": 3, "protocol": "ttrpc", "address": "unix://" + path})
+	binary := filepath.Join(base, "fixture-shim")
+	script := "#!/bin/sh\nfor arg in \"$@\"; do\nif [ \"$arg\" = start ]; then\nprintf 'start\\n' >> " + strconv.Quote(f.started) + "\nprintf '%s' '" + string(bootstrap) + "'\nexit 0\nfi\ndone\nexit 1\n"
+	if err := os.WriteFile(binary, []byte(script), 0700); err != nil {
+		t.Fatal(err)
+	}
+	shimManager.runtimePaths.Store("containerd-shim-gpu-platform-v1", binary)
 	service.source = f
 	task.RegisterTTRPCTaskService(server, service)
 	go server.Serve(context.Background(), listener)
 	t.Cleanup(func() {
 		if s, err := m.manager.shims.Get(namespaces.WithNamespace(context.Background(), "k8s.io"), strings.Repeat("a", 64)); err == nil {
+			m.manager.shims.Delete(namespaces.WithNamespace(context.Background(), "k8s.io"), strings.Repeat("a", 64)) // TEST teardown before disconnect callback
 			s.Close()
 		}
 	})
@@ -189,6 +202,73 @@ func originalManagerFixture(t *testing.T) (*TaskManager, *originalSupplyFixture,
 	return m, f, mounts, service, runtime.CreateOpts{Runtime: crihook.OriginalRuntime, Spec: spec, TaskOptions: opts,
 		Rootfs:    []mount.Mount{{Type: "not-yet-System", Source: "/fixture/before-activation"}},
 		SandboxID: strings.Repeat("b", 64), Version: 3, Address: "ttrpc+unix://" + path}
+}
+
+func TestGPUOriginalDedicatedShimNeverReusesSandboxAddressOrBootstrap(t *testing.T) {
+	for _, inherited := range []string{"address", "invalid-address", "bootstrap", "legacy-version"} {
+		t.Run(inherited, func(t *testing.T) {
+			m, source, _, service, opts := originalManagerFixture(t)
+			switch inherited {
+			case "address":
+				opts.Address = "ttrpc+unix:///tmp/fixture-never-dial-sandbox"
+			case "invalid-address":
+				opts.Address = "foreign+tcp://fixture.invalid:0"
+			case "bootstrap":
+				opts.Address = ""
+			case "legacy-version":
+				opts.Version = 2
+			}
+			if m.SetOriginalCreateSource(source) != nil {
+				t.Fatal("source installation")
+			}
+			ctx := namespaces.WithNamespace(context.Background(), "k8s.io")
+			id := strings.Repeat("a", 64)
+			result, err := m.Create(ctx, id, opts)
+			if err != nil || result == nil || service.calls.Load() != 1 {
+				t.Fatalf("CID-owned startup rejected: %v", err)
+			}
+			raw, err := os.ReadFile(source.started)
+			if err != nil || string(raw) != "start\n" {
+				t.Fatal("GPU app reused inherited sandbox service")
+			}
+			bundle := filepath.Join(m.state, "k8s.io", id)
+			if _, err := os.Stat(filepath.Join(bundle, "sandbox")); !os.IsNotExist(err) {
+				t.Fatal("GPU app recorded reused sandbox endpoint")
+			}
+			if _, err := os.Stat(filepath.Join(bundle, "shim-binary-path")); err != nil {
+				t.Fatal("original CID binary custody missing")
+			}
+			store, err := m.manager.containers.Get(ctx, id)
+			if err != nil || store.SandboxID != opts.SandboxID {
+				t.Fatal("original sandbox identity changed to trick grouping")
+			}
+		})
+	}
+}
+
+func TestGPUOriginalOtherShimRuntimeRetainsOriginalSandboxAddressPath(t *testing.T) {
+	m, source, _, service, opts := originalManagerFixture(t)
+	opts.Runtime = "io.containerd.runc.v2"
+	ctx := namespaces.WithNamespace(context.Background(), "k8s.io")
+	id := strings.Repeat("a", 64)
+	bundle, err := NewBundle(ctx, m.root, m.state, id, opts.Spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	instance, err := m.manager.Start(ctx, id, bundle, opts)
+	if err != nil {
+		t.Fatalf("ordinary original startup changed: %v", err)
+	}
+	address, version := instance.Endpoint()
+	if address != opts.Address || version != int(opts.Version) || service.calls.Load() != 0 {
+		t.Fatal("ordinary runtime did not reuse original sandbox endpoint")
+	}
+	if _, err := os.Stat(source.started); !os.IsNotExist(err) {
+		t.Fatal("ordinary runtime invoked GPU CID binary")
+	}
+	if raw, err := os.ReadFile(filepath.Join(bundle.Path, "sandbox")); err != nil || string(raw) != opts.SandboxID {
+		t.Fatal("original sandbox custody changed")
+	}
 }
 
 func TestGPUOriginalSourceMissingFailsBeforeBundleAndCannotInstallLate(t *testing.T) {

@@ -49,7 +49,7 @@ def target(tmp_path):
 
 
 @contextmanager
-def enrollment_setup(planned, *, self_peer=False):
+def enrollment_setup(planned, *, self_peer=False, fresh_origin=False):
     genesis, _, _, _, _, _, args = planned
     with tempfile.TemporaryDirectory(prefix="gp-enroll-", dir="/tmp") as directory:
         with c.installed(genesis) as (unused, launch_listener, launch_path, receipt):
@@ -116,7 +116,7 @@ def enrollment_setup(planned, *, self_peer=False):
                         launch_socket_pin=SocketPin.capture(launch_path),
                         launch_root=str(launch_records),
                         creator=creator,
-                        group_origin=genesis[3],
+                        group_origin=None if fresh_origin else genesis[3],
                     )
                     owner = OriginalDaemonOwner(
                         member,
@@ -168,11 +168,21 @@ def begin(planned, records):
     return supply_f.command(planned[0], "supply-begin", root=str(records), namespace="k8s.io")
 
 
+@pytest.mark.parametrize("fresh_origin", [False, True])
 def test_unknown_CID_rendezvous_builds_same_original_member_before_bundle_and_first_factory(
     planned,
+    fresh_origin,
 ):
     genesis, _, root, *_ = planned
-    with enrollment_setup(planned) as (plan, owner, records, launch_records, calls, _, receipt):
+    with enrollment_setup(planned, fresh_origin=fresh_origin) as (
+        plan,
+        owner,
+        records,
+        launch_records,
+        calls,
+        _,
+        receipt,
+    ):
         declaration_sha = owner.publish()
         declaration = records / "enrollment/k8s.io" / (plan.pod_uid + ".json")
         raw, inode = declaration.read_bytes(), declaration.stat().st_ino
@@ -186,6 +196,10 @@ def test_unknown_CID_rendezvous_builds_same_original_member_before_bundle_and_fi
         source_record = records / "k8s.io" / (genesis[0].container_id + ".json")
         assert source_record.exists() and not root.exists()
         assert supply_f.command(genesis, "supply-publish") == {"rejected": False}
+        assert (plan.member.group_origin is None) is fresh_origin
+        assert plan.member.original.identity == genesis[3].identity
+        if fresh_origin:
+            assert plan.member.original is not genesis[3]  # independently pinned fresh endpoint
         assert supply_f.command(genesis, "supply-finish") == {"rejected": False}
         assert not plan.member.owner.closed
         mount_f.mount(planned)  # TEST tree rename, never actual mount/GPU acceptance

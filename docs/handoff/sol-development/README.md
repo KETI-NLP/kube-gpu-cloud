@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.326:** [원래 Pod UID 계획→실제 CID 등록](../../design/runtime-daemon-enrollment-v0326.md)/
+**최신 v0.327:** [GPU 앱 CID-owned shim·같은 build pair](../../design/runtime-grouping-v0327.md)/
+[검증](../../evidence/runtime-grouping-v0327-2026-10-05.json). 전용 GPU 앱의 daemon sandbox bootstrap 재사용과 shim
+annotation grouping을 함께 분리한다. 원래 SandboxID/OCI·member/current/lease/first factory/중앙 회계를 유지한다.
+같은 offline overlay의 daemon/shim 쌍을 공식 script로 빌드하고 기존/partial 출력은 보존한다. 전체8,526은 수집만이다.
+native/upstream/관련 회귀/fresh offline 결과는 증거를 우선한다. actual pilot/GPU/보존35DB 변경0이다.
+최종 관련652/652/652·실패/오류/건너뜀0·비중복250/170/232 exit0이며 focused/중간 결과는 더하지 않는다.
+다음 pause 독립 권한·CPU OCI/image·운영 installer/native provider·manager held resources/기존 복구·RC 부하→
+실제 GPU/LWS 정산/다중 노드→같은 offline P2/P3다. 완료한 앱 grouping/build-pair·동일 승인은 반복하지 않는다.
+pause는 GPU scope로 승인하지 않았고 첫 배포판은 미완료다.
+
+**v0.326 이력:** [원래 Pod UID 계획→실제 CID 등록](../../design/runtime-daemon-enrollment-v0326.md)/
 [검증](../../evidence/runtime-daemon-enrollment-v0326-2026-10-05.json). 독립 plan과 원래 kernel-pinned listener에서
 store의 실제 CID를 같은 기존 member에 고정한다. source ACK/record hash·한 builder·strict graph/current/lease/
 CAS·중앙 회계를 유지한다. 기존 stale CID record를 우회하지 않으며 fake CID/default-positive 권위는 없다.
