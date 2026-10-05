@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from gpu_platform_evidence import digest
+from gpu_platform_evidence import runtime_member_preparation as member_preparation
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 
@@ -135,6 +136,39 @@ class RuntimePermissionRemote:
             check(program.intent_sha256(target) == result["program_intent_sha256"])
             current()
             return program
+        except Exception:
+            raise RuntimePermissionError() from None
+
+    def prepare_member(self, target, *, current):
+        """Original installer read before future bundle/Ready; never enroll CID.
+
+        Caller holds SAME creation lease and original metadata/current custody.
+        Response supplies approved central LWS UID/template only; the installer
+        must still independently verify actual Pod owner/rank and ORIGINAL daemon
+        CID/role/sandbox metadata. No callback/default allocator/GPU authority.
+        """
+        from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
+
+        try:
+            check(type(target) is RuntimeTarget and callable(current))
+            query = {
+                "profile": member_preparation.PROFILE,
+                "nonce": str(uuid4()),
+                "reference": binding_reference(target),
+                "operation": "create",
+                "phase": "NewAdmission",
+            }
+            member_preparation.request(query)
+            current()
+            before = self.clock()
+            result = self.transport.request(member_preparation.PATH, query)
+            after = self.clock()
+            member_preparation.response(result, query)
+            self._timely(before, after, result)
+            prepared = PreparedRuntimeMember.from_response(target, result)
+            current()
+            check(target.sha256 == prepared.target_sha256 == query["reference"]["target_sha256"])
+            return prepared
         except Exception:
             raise RuntimePermissionError() from None
 

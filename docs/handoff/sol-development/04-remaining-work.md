@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.324 [중앙 member 준비·source idle 분리](../../design/runtime-member-preparation-v0324.md)는 기존
+권한/current/예약/Credit/locks로 pre-Create 원래 LWS UID와 rank template을 읽고 Ready graph 순환 선행 조건을
+피한다. 준비 자료만 제공하며 실제 Pod/CID enrollment는 아직 인증하지 않는다. idle polling은 member mutex/lease와
+분리하되 state 요청/publication의 full current·held handles/record pins를 유지한다. 기준 코드의 두 행동 실패와
+최종492/492/492·실패/오류/건너뜀0은 [검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json)을
+우선한다. 비중복96/164/232 exit0·fresh offline console27/wheel-only26module/561payload·전체8,417 수집만이다.
+native unchanged/이번 native 재실행0·actual pilot/GPU/보존35DB 변경0다. 과거 병렬 정체의 전체 원인은 미확정이다.
+**다음 P1-O3는 원래 daemon container store의 CID/role/sandbox와 현재 실제 Pod owner UID/rank를 중앙 준비 자료에
+대조하여 같은 기존 member installer에 연결하고 sandbox/app 권한·grouping·전체 manager/held handles/custody
+수명·기존 signed bootstrap/journal 복구 및 RC 부하/지연을 수용한다.** 실패/손실/경쟁/재시작/Unknown을 검증한다.
+완료한 준비 read/idle 분리/receipt/protocol/capture·동일 승인은 반복하지 않는다. 이어 allocation effect/result/Open·
+offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식
+여정→P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 실행 RC다. 아래는 당시 이력이며 첫 배포판은 미완료다.
+
+## v0.323 이력
+
 2026-10-05 v0.323 [원래 ShimInstance receipt](../../design/runtime-daemon-endpoint-v0323.md)는 실제 Start의 receipt를
 같은 member 경로로 연결하고 future bundle 독립 정책·same lease/current·원래 bootstrap/socket·한 시도를 유지한다.
 최종 관련 수·중간 실패와 native leaf279/race·upstream leaf10·offline console27/wheel-only24module/559payload·전체8,387

@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.324 생성 전 중앙 member 준비·source idle 분리
+
+[설계](../../design/runtime-member-preparation-v0324.md)/[검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json).
+
+- [runtime_member_preparation.py](../../../packages/evidence/src/gpu_platform_evidence/runtime_member_preparation.py): strict NewAdmission/create 계약·원래 LWS UID/rank template/digest·기존 false ceiling. Ready/CID 증거나 enrollment grant 아님.
+- [runtime_permissions.py](../../../packages/server/src/gpu_platform/application/runtime_permissions.py), [transport](../../../packages/server/src/gpu_platform/transport/runtime_permissions.py), [private_headers.py](../../../packages/server/src/gpu_platform/transport/private_headers.py): 같은 중앙 actor/current/예약/Credit/locks의 read-only member API·원래 manifest/template 대조·성공/오류 no-store/no-cache. writes/회계기 없음.
+- [runtime_permission_reader.py](../../../packages/agent/src/gpu_platform_agent/runtime_permission_reader.py), [runtime_member_preparation.py](../../../packages/agent/src/gpu_platform_agent/runtime_member_preparation.py): nonce/timeliness·I/O 전후 current·독립 target binding·immutable private 응답. 실제 Pod/CID 연계와 같은 lease는 원래 installer 책임.
+- [runtime_cri_owner.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_owner.py), [runtime_daemon_supply.py](../../../packages/agent/src/gpu_platform_agent/runtime_daemon_supply.py): source만 idle transport/current 분리·held handles/record pins 유지·요청/publication full current·accepted Finish drain. 다른 owner default full 검사는 유지.
+- [test_runtime_member_preparation.py](../../../tests/test_runtime_member_preparation.py), [test_runtime_daemon_supply.py](../../../tests/test_runtime_daemon_supply.py): 신규 API/reader27와 barrier idle/stop/철회/drain3. 정확한 기준 코드의 행동 실패2와 최종 회귀를 분리하며 실제 GPU/whole-manager 복구 증거가 아님.
+
+다음 원래 container store CID/role/sandbox↔실제 현재 Pod owner UID/rank→같은 member installer·sandbox/app 분리·
+전체 manager 수명/복구·RC 부하/지연 수용이다. 준비 read/idle 분리·동일 승인을 반복하지 않는다.
+
 ## v0.323 원래 ShimInstance receipt
 
 [설계](../../design/runtime-daemon-endpoint-v0323.md)/[검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json).

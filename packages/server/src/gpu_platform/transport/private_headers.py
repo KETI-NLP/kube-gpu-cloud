@@ -15,6 +15,7 @@ class PrivateHeaders:
                     "/api/v1/observation-",
                     "/internal/v1/observation-",
                     "/internal/v1/runtime-program:",
+                    "/internal/v1/runtime-member:",
                     "/api/v1/access-issuer",
                     "/api/v1/access-probe",
                     "/api/v1/cluster-access-leases/",

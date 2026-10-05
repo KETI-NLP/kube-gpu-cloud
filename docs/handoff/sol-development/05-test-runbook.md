@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.324 [설계](../../design/runtime-member-preparation-v0324.md)/[검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json):
+`/tmp/gp324.RDYXNrfV`0700의 source10·비중복18파일/new96·a164·b232 terminal/JUnit/hash를 대조한다. 최종492/492/492·
+실패/오류/건너뜀0·각 exit0/경고2/3/4다. actual host의 이번 pytest·새 /tmp PG 잔여0·무관한 pytest1 보존이다.
+전체352파일8,417은 수집만이다. 신규 member preparation27·idle/drain3은 관련 회귀에 포함하고 focused 실행을
+더하지 않는다. 정확한 기준 `6bfab9d`의 두 원래 모듈에서 stop-lock/idle-policy 행동 실패2를 재현한 negative는
+현재 회귀 실패로 합산하지 않는다. 초기 negative의 missing-method 계측 오류도 별도 setup으로 제외한다.
+과거 v0322/v0323 병렬 지연 전체 원인을 해결했다고 보고하지 않는다. RC 부하/지연·stage 진단은 남는다.
+Ruff/format10·mypy8·fresh offline wheel7/dependency31/console27·wheel-only26module/561payload와 보호63/원본11/
+동결45/capture/raw/Go manifests를 검사한다. native/template bytes는 unchanged이며 v0323 race/ELF는 기존 증거다.
+실제 local API/auth/새 /tmp PG/kernel 통신과 fixture Pod/binding/native/current/OS/BPF/GPU·TEST root rename을 구분한다.
+이번 pilot/node/runtime/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 다음 actual CID/Pod UID 연계·same
+installer/sandbox/app/전체 manager 복구·부하 시험→allocation/Open/scoped 설치→실제 GPU/LWS 정산/다중 노드→
+동일 offline P2/P3·고정 전체 실행 RC다. 동일 승인이나 완료한 read/idle 분리를 반복하지 않는다.
+
+## v0.323 이력
+
 v0.323 [설계](../../design/runtime-daemon-endpoint-v0323.md)/[검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json):
 `/tmp/gp323.TIXoX6nV`0700의 source11·비중복17파일/new66·a164·b232 terminal/JUnit/최종462/462/462를 대조한다.
 각 terminal exit0·경고2/3/4(기존 deprecation·직렬화 fixture·multithreaded fork)를 구분한다. 전체351파일8,387은

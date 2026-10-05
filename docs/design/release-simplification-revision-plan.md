@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.324 [중앙 member 준비·source idle 분리](runtime-member-preparation-v0324.md)는 생성 전 준비에서
+이미 실행된 Ready/CID 관측을 요구하는 순환을 피하고 기존 권한/예약/Credit/locks의 원래 LWS UID/rank template을
+읽는다. 준비 자료를 실제 Pod/CID 인증이나 native 양성 권위로 바꾸지 않는다. source idle polling만 member lock/lease와
+분리하고 요청/publication의 full current·held handle/record pin·accepted metadata Finish는 유지한다. 안전 경계는 낮추지 않는다.
+기준 행동 실패2와 최종 수·offline/hash는 [검증](../evidence/runtime-member-preparation-v0324-2026-10-05.json)을
+우선한다. 최종 관련492통과·offline console27/wheel-only26module/561payload이며 전체8,417은 수집만이다.
+native unchanged/이번 재시험0·pilot/GPU/보존35DB 변경0다. 과거 병렬 지연의 전체
+원인 해결은 아니다. 다음 원래 container store CID/role/sandbox↔현재 실제 Pod owner UID/rank→같은 installer·
+sandbox/app·전체 manager 복구·RC 부하 수용→allocation/Open/scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→
+동일 offline P2/P3·고정 전체 RC다. 준비 read/idle 분리·동일 승인은 반복하지 않는다. 선택 기능으로 종료를 미루지 않는다.
+
+## v0.323 이력
+
 2026-10-05 v0.323 [원래 ShimInstance receipt](runtime-daemon-endpoint-v0323.md)는 Start 뒤에만 존재하는
 endpoint를 같은 경로로 전달하여 설치 전 filesystem/opaque callback 의존을 없앴다. 독립 정책·same lease/current·
 원래 bootstrap/socket identity·전후 receipt 검사는 유지한다. v2는 필수이며 discovery/재채택/중복 회계는 없다.

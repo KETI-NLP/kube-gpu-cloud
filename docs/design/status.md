@@ -1,4 +1,29 @@
-# v0.323 현재 상태 — 원래 ShimInstance endpoint receipt 연결
+# v0.324 현재 상태 — 생성 전 중앙 member 준비·source idle 수명 분리
+
+2026-10-05 KST, 기준 `6bfab9d`, DB schema062. [설계](runtime-member-preparation-v0324.md)와
+[검증](../evidence/runtime-member-preparation-v0324-2026-10-05.json)을 우선한다. 기존 중앙 권한/current·같은 예약/
+Credit/row locks로 원래 LWS UID와 rank template을 pre-Create에 읽고 immutable 응답과 I/O 전후 current reader를
+제공한다. 같은 lease 보유와 실제 installer 연결은 다음 수용 대상이다. Ready/CID graph를 준비 read의 선행 조건으로
+쓰지 않는다. 응답은 준비 자료이며 실제 Pod UID/CID
+enrollment 인증·allocation/fence/GPU 권위는 아니다. 기존 중앙 회계·CAS·멱등성·불변 이력/원자 감사는 유지한다.
+
+source idle transport polling은 member mutex/creator lease/중앙 조회와 분리한다. listener/process/held handles/
+record pin은 계속 검사하고 Begin/Current/Publish/publication의 full 권한 검사는 유지한다. 이미 accepted Finish는
+철회/stop 뒤 metadata만 drain한다. 기준 코드의 두 행동 결함을 재현했지만 과거 병렬 지연 전체 원인 해결은 아니다.
+최종 고정 source10·관련18파일 **수집/실행/통과492/492/492**, 실패/오류/건너뜀0이다. 비중복96/164/232는 각각
+terminal exit0·경고2/3/4다. Ruff/format10·mypy8·fresh offline wheel7/dependency31/console27·wheel-only26module/
+561payload를 확인했다. 이번 fixture pytest·새 /tmp PG 잔여0·무관한 pytest1은 보존했다. 중간 실행·설치물/보호 hash는
+연결된 증거를 우선한다. 전체352파일8,417은 **수집만**이다.
+Go/native/template 변경0이며 v0323 native 검증은 이번 새 실행이 아니다. actual pilot/node/runtime/Secret/GPU/
+managed DB 변경0·보존35DB 기동/migrate0다. local DB는 새 /tmp PG이고 SQL001..062/lock/원본11/동결45를 보존한다.
+
+**다음 P1-O3: 원래 daemon container-store CID/role/sandbox와 실제 현재 Pod owner UID/rank를 이 중앙 준비 자료에
+대조하여 같은 기존 member installer에 연결하고, sandbox/app 분리 및 전체 manager/held handle/custody 수명·기존
+bootstrap/journal 복구와 RC 부하/지연을 수용한다.** 준비 read/idle 분리·receipt/protocol·동일 승인은 반복하지 않는다.
+이어 allocation effect/result/Open·offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/
+중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 실행 RC다. 첫 배포판은 미완료다.
+
+## v0.323 이력 — 원래 ShimInstance endpoint receipt 연결
 
 2026-10-05 KST, 기준 `412b5b3`, DB schema062. [설계](runtime-daemon-endpoint-v0323.md)와
 [검증](../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json)을 우선한다. 실제 원래 Start의 ShimInstance를 같은

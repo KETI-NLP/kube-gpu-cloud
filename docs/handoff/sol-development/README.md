@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.323:** [원래 ShimInstance receipt](../../design/runtime-daemon-endpoint-v0323.md)/
+**최신 v0.324:** [생성 전 중앙 member 준비·source idle 분리](../../design/runtime-member-preparation-v0324.md)/
+[검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json). 기존 current/예약/Credit/locks에서 원래 LWS UID/
+rank template을 읽되 Ready graph에 의존하지 않는다. 준비 자료는 실제 Pod/CID 인증·native 권위가 아니다.
+idle polling을 member mutex/lease와 분리하고 실제 요청/publication의 권한 검사를 유지한다. 기준 행동 실패2와
+최종 관련492통과를 구분하며 과거 병렬 지연 원인은 미확정이다. offline console27/wheel-only26module/561payload다.
+전체8,417은 수집만·native 변경/이번 재시험0·pilot/GPU/
+보존35DB 변경0다. 다음 원래 container store CID/role/sandbox↔실제 Pod UID/rank→기존 member installer·sandbox/app/
+전체 manager 복구·부하 수용→allocation/Open/scoped 설치→실제 GPU/LWS 정산/다중 노드→동일 offline P2/P3/RC다.
+완료한 준비 read/idle 분리·같은 승인은 반복하지 않는다. 첫 배포판은 미완료다.
+
+**v0.323 이력:** [원래 ShimInstance receipt](../../design/runtime-daemon-endpoint-v0323.md)/
 [검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json). 실제 Start가 반환한 endpoint를 same owner에 공급한다.
 future bundle의 독립 정책·same lease/current·원래 bootstrap/socket·한 시도를 유지한다. protocol v2 metadata는
 GPU 권위/반환/정산이 아니다. native 검증 leaf279/race·upstream 연결 leaf10·offline console27/wheel-only24module/

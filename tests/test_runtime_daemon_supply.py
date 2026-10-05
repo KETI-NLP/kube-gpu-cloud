@@ -474,3 +474,98 @@ def test_failed_test_driver_finishes_only_original_metadata_before_owner_drain(p
         assert member.finished and member.owner is None and owner.active == 0
         assert owner.completed == 1 and member.begun
         first_f.unclaimed(genesis)
+
+
+def test_idle_source_stop_never_waits_for_member_metadata_or_admission_lease(planned):
+    with supply_setup(planned) as (member, owner, _, _, _, _, _):
+        stop = threading.Event()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with member.mutex:  # A preparing original member owns this lock.
+                task = pool.submit(owner.run, stop)
+                try:
+                    until = time.monotonic() + 5
+                    while not owner.running.locked():
+                        assert not task.done() and time.monotonic() < until
+                        stop.wait(0.001)
+                    stop.set()
+                    task.result(timeout=5)  # MUST complete BEFORE releasing member mutex.
+                finally:
+                    stop.set()
+        assert owner.completed == owner.active == 0 and not member.begun
+        first_f.unclaimed(planned[0])
+
+
+def test_idle_transport_does_not_poll_policy_but_revoked_begin_and_publication_reject(
+    planned, monkeypatch
+):
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        record = records / "k8s.io" / (member.target.container_id + ".json")
+        before = record.read_bytes(), record.stat().st_ino
+        checked = threading.Event()
+        # Select the actual loop check on both baseline and corrected owners,
+        # so the negative baseline proves policy polling, not missing-method ABI.
+        poll_name = "_accept_current" if hasattr(owner, "_accept_current") else "_current"
+        original_transport, original_current = getattr(owner, poll_name), member.current
+        calls = []
+
+        def transport():
+            original_transport()
+            checked.set()
+
+        def admission():
+            calls.append(True)
+            return original_current()
+
+        monkeypatch.setattr(owner, poll_name, transport)
+        monkeypatch.setattr(member, "current", admission)
+        with serving(owner):
+            assert checked.wait(5) and not calls
+            planned[5][0] = replace(planned[5][0], permission_current=False)
+            assert command(planned[0], "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": True
+            }
+            assert calls and not member.begun and not member.attempted
+            with pytest.raises(ValueError):
+                owner.publish(root=str(records))
+            assert (record.read_bytes(), record.stat().st_ino) == before
+        assert owner.rejected == 1
+        first_f.unclaimed(planned[0])
+
+
+def test_stop_and_revocation_drain_accepted_finish_without_taking_idle_member_lock(
+    planned, monkeypatch
+):
+    genesis = planned[0]
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        stop, entered = threading.Event(), threading.Event()
+        original = member.finish
+
+        def finishing(failed):
+            entered.set()
+            return original(failed)
+
+        monkeypatch.setattr(member, "finish", finishing)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            task = pool.submit(owner.run, stop)
+            finish = None
+            try:
+                assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
+                    "rejected": False
+                }
+                with member.mutex:
+                    planned[5][0] = replace(planned[5][0], permission_current=False)
+                    finish = pool.submit(command, genesis, "supply-finish")
+                    assert entered.wait(5)
+                    stop.set()
+                    assert not task.done() and owner.active == 1 and not member.finished
+                assert finish.result(timeout=10) == {"rejected": False}
+                task.result(timeout=10)
+            finally:
+                stop.set()
+                if finish is None and member.begun:
+                    command(genesis, "supply-finish")
+        assert member.finished and member.owner is None and owner.completed == 1
+        assert owner.active == 0 and not owner.rejected
+        first_f.unclaimed(genesis)

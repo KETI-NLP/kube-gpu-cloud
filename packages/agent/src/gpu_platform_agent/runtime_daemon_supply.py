@@ -348,11 +348,20 @@ class OriginalDaemonOwner(_ListenerOwner):
             raise DaemonSupplyError() from None
 
     def _current(self):
+        self._accept_current()
+        self.member.current()  # Publication/admission retain SAME full policy.
+
+    def _accept_current(self):
+        # Idle polling must NOT enter the member metadata/creator lease. It can
+        # otherwise contend with preparation/Finish or turn policy revocation
+        # into loss of an already accepted metadata lifetime. A socket accept
+        # is not admission; handle() keeps full current before Begin/Current/
+        # Publish. Finish still authenticates held daemon and drains metadata.
         super()._current()
         check(self.policy == (self.member, self.daemon_handle, self.creator))
         check(self.server is self)
         self.daemon_handle.inspect()
-        self.member.current()
+        self.creator.inspect()
         if self.published is not None:
             path, digest_, identity, root, root_pin, directory, directory_pin = self.published
             with opened(root, directory=True) as fd:

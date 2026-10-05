@@ -105,6 +105,16 @@ class _ListenerOwner:
                 self.completed += 1
             available.release()
 
+    def _accept_current(self):
+        """Default full owner check. Metadata-only sources may split idle polling.
+
+        A specialized transport check must still pin the original listener,
+        process and record. Its handler MUST perform original admission checks
+        on every state-changing request; accepting a socket is not permission.
+        BinaryName/launch/recovered owners retain this full default unchanged.
+        """
+        self._current()
+
     def run(self, stop):
         """The caller owns stop and original handler lifetime, including final drain."""
         acquired = False
@@ -112,12 +122,12 @@ class _ListenerOwner:
             check(type(stop) is threading.Event)
             acquired = self.running.acquire(blocking=False)
             check(acquired)
-            self._current()
+            self._accept_current()
             available = threading.BoundedSemaphore(self.workers)
             # Exiting the executor waits for effects; NEVER cancel or replay them.
             with ThreadPoolExecutor(max_workers=self.workers) as pool:
                 while not stop.is_set():
-                    self._current()
+                    self._accept_current()
                     if not available.acquire(timeout=0.1):
                         continue
                     channel = None
@@ -127,13 +137,13 @@ class _ListenerOwner:
                             continue
                         if stop.is_set():
                             continue
-                        self._current()
+                        self._accept_current()
                         try:
                             channel, _ = self.channel.accept()
                         except BlockingIOError:
                             continue
                         # Stop or path loss after accept must not dispatch a new effect.
-                        self._current()
+                        self._accept_current()
                         if stop.is_set():
                             continue
                         with self.mutex:

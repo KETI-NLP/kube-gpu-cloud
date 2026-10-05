@@ -1,10 +1,12 @@
 """Read-only current operator/user/group policy; NOT a native execution grant."""
 
+from copy import deepcopy
 from uuid import UUID
 
 from gpu_platform_contracts.runtime_program import program_intent_sha256
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import digest
+from gpu_platform_evidence import runtime_member_preparation as member_preparation
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 
@@ -28,9 +30,14 @@ class RuntimePermissionService:
     def prepare_program(self, credential, values):
         return self._inspect(credential, values, program_read=True)
 
-    def _inspect(self, credential, values, *, program_read):
+    def prepare_member(self, credential, values):
+        return self._inspect(credential, values, program_read=False, member_read=True)
+
+    def _inspect(self, credential, values, *, program_read, member_read=False):
         try:
-            (preparation if program_read else contract).request(values)
+            (
+                member_preparation if member_read else preparation if program_read else contract
+            ).request(values)
         except (ValueError, TypeError, KeyError):
             raise Problem(
                 "RuntimePermissionInvalid", 422, "실행 권한 조회 계약과 다릅니다."
@@ -134,6 +141,52 @@ class RuntimePermissionService:
                 reservation = u.policy.lock_reservation(group["attempt_id"])
                 check(reservation is not None and reservation["state"] != "Released")
                 check(w["credit_enforced"] and u.credit_execution.mode(actor.tenant_id)["enabled"])
+            if member_read:
+                # Original approved LWS UID/rank template exists before task
+                # Create. Requiring Ready/containerID here would be circular.
+                # Same actor/locks/current intent/reservation/Credit checks above.
+                try:
+                    manifest = deepcopy(group["compiled_manifest"])
+                    original_sha = manifest["metadata"]["annotations"].pop(
+                        "gpu-platform.dev/manifest-sha256"
+                    )
+                    check(digest(manifest) == original_sha)
+                    check(manifest["metadata"]["namespace"] == b.namespace.name)
+                    layout = manifest["spec"]["leaderWorkerTemplate"]
+                    check(layout["size"] == 2)
+                    template_name = "leaderTemplate" if ref["rank"] == 0 else "workerTemplate"
+                    template = layout[template_name]
+                    expected_runtime = b.runtime_class.object.name if b.runtime_class else None
+                    check(template["spec"].get("runtimeClassName") == expected_runtime)
+                except (ValueError, TypeError, KeyError):
+                    raise Problem(
+                        "RuntimePermissionChanged", 409, "원래 컴파일된 실행 자료와 다릅니다."
+                    ) from None
+                member = {
+                    "group_id": str(group["id"]),
+                    "lws_uid": str(group["lws_uid"]),
+                    "namespace": b.namespace.model_dump(mode="json"),
+                    "node": b.nodes[ref["rank"]].model_dump(mode="json"),
+                    "runtime_class": b.runtime_class.model_dump(mode="json")
+                    if b.runtime_class
+                    else None,
+                    "template": template,
+                    "template_sha256": digest(template),
+                }
+                result = {
+                    "profile": member_preparation.PROFILE,
+                    "request_sha256": digest(values),
+                    "target_sha256": ref["target_sha256"],
+                    "binding_sha256": ref["binding_sha256"],
+                    "deployment_id": str(deployment["id"]),
+                    "observed_at": now.isoformat(),
+                    "member": member,
+                    "permission_current": True,
+                    "ownership_current": True,
+                    **contract.CEILING,
+                }
+                member_preparation.response(result, values)
+                return result  # No enrollment, commit/audit/history/accounting write.
             if program_read:
                 # SAME actor, group locks, original user admission/plan/policy,
                 # not an independent reader that skips revoked user authority.

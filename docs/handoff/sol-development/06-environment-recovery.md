@@ -1,5 +1,24 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.324 [중앙 member 준비·source idle 분리](../../design/runtime-member-preparation-v0324.md)의 proof는
+`/tmp/gp324.RDYXNrfV`0700이다. [검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json)의 source10·
+terminal/JUnit·baseline negative·offline/hash를 우선한다.
+최종18파일492/492/492·비중복96/164/232 exit0·offline console27/wheel-only26module/561payload를 확인했다.
+actual host의 이번 pytest·새 /tmp PG 잔여0·무관한 pytest1 보존·무관한 프로세스 변경0이다.
+새 member read는 private template의 준비 자료일 뿐,
+현재 실제 Pod owner UID/rank·원래 daemon CID/role/sandbox·같은 lease/custody·독립 권위는 installer가 확인해야 한다.
+응답 ceiling/Ready/404/Pod 종료/ACK/pidfd/fixture를 GPU 반환/fence·Unknown/예약/Credit/slot 해제로 올리지 않는다.
+idle source transport는 held handles/listener/record pin을 유지하고 실제 요청/publication은 full current를 유지한다.
+accepted Finish만 metadata drain하며 전체 manager crash 복구는 미수용이다. baseline 행동 실패2의 수정은 과거
+병렬 지연 전체 원인 해결이 아니다. 부하/지연 재현과 stage 진단은 남는다.
+이번 pilot/node/host/권한/runtime restart/Secret·자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+local DB는 새 /tmp PG이고 SQL001..062/lock/원본11/동결45/capture/raw/Go/native/template bytes는 보존한다.
+native v0323 증거는 기존 증거로 참조한다. actual 설치 영향/rollback을 기존 승인과 대조하며 동일 승인은 반복하지 않는다.
+다음 actual CID/Pod UID 연계·같은 installer·sandbox/app/전체 manager 수명/기존 복구·부하 수용→allocation/Open/
+scoped 설치→실제 GPU/LWS 정산/다중 노드→동일 offline P2/P3·전체 RC다. 첫 배포판은 미완료다.
+
+## v0.323 이력
+
 v0.323 [원래 ShimInstance receipt](../../design/runtime-daemon-endpoint-v0323.md)의 proof는 `/tmp/gp323.TIXoX6nV`0700이다.
 [검증](../../evidence/runtime-daemon-endpoint-v0323-2026-10-05.json)의 source11·terminal/JUnit/race/ELF/offline/hash를 우선한다.
 v2 receipt를 포함한 동일 checksummed daemon·Python artifact를 함께 설치해야 한다. 운영 enrollment/중앙 UID/CID·독립
