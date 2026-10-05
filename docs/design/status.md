@@ -1,4 +1,32 @@
-# v0.338 현재 상태 — CPU OS deadline·준비/실행 분리
+# v0.339 현재 상태 — 원래 CRI control의 닫힌 실패 단계
+
+2026-10-06 KST, 기준 `6f79207`, DB schema062. [설계](runtime-cri-control-diagnostic-v0339.md)/
+[검증](../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json)을 우선한다.
+원래 consumed PreCreateControl 세션에 첫 실패의 고정 단계·operation/sequence·Finish 수신/monotonic 경과 시간만
+local frozen record로 남긴다. 중첩 current는 original peer/first/origin/owner/thread의 실패를 구분한다.
+후속 untrusted request가 첫 기록을 바꾸지 못하며 `.diagnostic()`은 같은 프로세스의 읽기 전용이다.
+원문/예외 메시지/PID/CID/경로/자격은 담지 않는다. 값 없음은 성공이 아니며 execution/release/settlement는 false다.
+진단은 durable native history나 권위가 아니다. 기존 wire·현재 auth/kernel/creator lease·원장·드레인·5초 deadline을 유지한다.
+
+source2·관련8파일/3개 비중복 shard와 전체366파일 **8,969 수집만**을 구분한다. 실제 최종 실행/static/offline/
+보호/종료는 검증을 따른다. timing-only overlay1통과의 한 실행에서 ProcessHandle714회·중첩 합계23.65초/
+최대0.076초·Finish 수신→handle 종료0.474초를 관측했지만 원인 해결/노드 성능 근거는 아니다.
+초기 focused14/13/실패1은 기존 source Begin 거절과 TEST absent-control 정리 오류였고 보완 focused14는14통과다.
+초기 원문/overlay/보완 진단은 보존·최종 합계 제외다. 현재 native/Pod/TLS/OS는 fixture이며 actual GPU/pilot/RC 수용은 아니다.
+SQL001..062/lock·원본11/동결45/역사 raw/native43을 보존하고 actual host runtime/node/GPU/Secret/managed DB/
+보존35DB 변경0이다. 첫 팀 배포판은 미완료다.
+최종 관련 수집/실행/통과는 **171/171/171**, 실패/오류/건너뜀0·88/41/42 모두 terminal exit0다. 새14는 포함한다.
+Ruff/format2/mypy1·fresh offline wheel7/dependency31/console27·wheel-only10module/570payload+진단4module를
+확인했다. 같은 actual fixture host(PID1 systemd)의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다.
+전체8,969건은 실행 성공이 아닌 수집만이다. 이번 자연 source41/OS42 통과는 역사 Begin/Finish 원인 해결이 아니다.
+
+**다음 P1-O3:** 원래 CPU caller/daemon receipt/CID·native State·kernel cgroup/pidfd·OS invocation/독립 집행의
+concrete native reader 연결과 실패·철회·경쟁·재시작이다. 자연 Begin/Finish 실패는 이 진단과 원래 이력으로
+실패 단계를 좁히며 주입 시험/단독 통과를 근본 원인으로 소급하지 않는다. 실제 client lifetime·원래 manager
+복구/부하 → actual GPU/Open/LWS 비영 정산·다중 노드/진척·ETA/중지/drain → 같은 offline P2 → P3 실제
+장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC가 필수다. 동일 승인/완료한 OS 조립은 반복하지 않는다.
+
+## v0.338 이력 — CPU OS deadline·준비/실행 분리
 
 2026-10-06 KST, 기준 `6d17748`, DB schema062. [설계](runtime-sandbox-deadline-install-v0338.md)/
 [검증](../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json)을 우선한다.

@@ -8,6 +8,8 @@ describe this lifetime; native permission/effects remain on the existing path.
 import os
 import threading
 import time
+from dataclasses import asdict, dataclass
+from math import isfinite
 
 from gpu_platform_evidence import digest
 
@@ -22,6 +24,58 @@ from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 PROFILE = "gpu-platform-runtime-cri-precreate-control/v1"
 LIMIT = 4096
 SECONDS = 5
+FAILURE_STAGES = frozenset(
+    {
+        "initial-binding",
+        "initial-current",
+        "owner-start",
+        "prepared-ack",
+        "control-request",
+        "control-current",
+        "check-ack",
+        "owner-drain",
+        "origin-close",
+        "finish-ack",
+        "control-binding",
+        "original-peer",
+        "first-binding",
+        "original-origin",
+        "owner-binding",
+        "owner-thread",
+    }
+)
+
+
+@dataclass(frozen=True)
+class ControlFailure:
+    """One sanitized local failure, never a native result or recovery grant."""
+
+    stage: str
+    operation: str
+    sequence: int
+    finish_received: bool
+    elapsed_seconds: float
+    finish_elapsed_seconds: float | None
+
+    def __post_init__(self):
+        check(type(self.stage) is str and self.stage in FAILURE_STAGES)
+        check(
+            type(self.operation) is str
+            and self.operation in {"prepare", "check", "finish", "pending"}
+        )
+        check(type(self.sequence) is int and 0 <= self.sequence <= 3)
+        check(type(self.finish_received) is bool)
+        check(
+            type(self.elapsed_seconds) is float
+            and isfinite(self.elapsed_seconds)
+            and self.elapsed_seconds >= 0
+        )
+        value = self.finish_elapsed_seconds
+        check((value is not None) == self.finish_received)
+        check(
+            value is None
+            or (type(value) is float and isfinite(value) and 0 <= value <= self.elapsed_seconds)
+        )
 
 
 class CRIControlError(ValueError):
@@ -77,6 +131,7 @@ class PreCreateControl:
         self.used = self.closed = False
         self.first = self.owner = self.thread = self.stop = None
         self.errors = []
+        self.failure = None
         self.group_origin = group_origin
         self.input_plan = input_plan
         self.policy = (
@@ -156,6 +211,23 @@ class PreCreateControl:
         except Exception:
             self.errors.append(True)  # No private exception/credential text.
 
+    def diagnostic(self):
+        """Read-only bounded local outcome; no payload, credential or PID.
+
+        Missing diagnostic is not success. A received Finish or an elapsed
+        deadline cannot authorize retry, native cancellation or physical return.
+        """
+        check(self.owner_pid == os.getpid())
+        with self.mutex:
+            check(self.failure is None or type(self.failure) is ControlFailure)
+            return {
+                "profile": "gpu-platform-runtime-cri-control-diagnostic/v1",
+                "failure": None if self.failure is None else asdict(self.failure),
+                "native_execution_granted": False,
+                "physical_release_verified": False,
+                "settlement_authorized": False,
+            }
+
     def _start(self, first):
         self.owner = CRIOwner(
             self.listener,
@@ -186,6 +258,9 @@ class PreCreateControl:
         acquired = False
         success = False
         owns_session = False
+        began = time.monotonic()
+        stage, operation, sequence = "initial-binding", "prepare", 0
+        finish_received_at = None
         try:
             acquired = self.running.acquire(blocking=False)
             check(acquired)
@@ -217,19 +292,31 @@ class PreCreateControl:
                             self.first = first
 
                         def current():
+                            nonlocal stage
+                            before_stage = stage
                             with first.creation_lease(self.target):
+                                stage = "control-binding"
                                 self._current()
+                                stage = "original-peer"
                                 original_peer.inspect()
+                                stage = "first-binding"
                                 first._current()
+                                stage = "original-origin"
                                 first.origin.current()
                                 if self.owner is not None:
+                                    stage = "owner-binding"
                                     self.owner._current()
                                     assert self.thread is not None
+                                    stage = "owner-thread"
                                     check(self.thread.is_alive() and not self.errors)
+                            stage = before_stage
 
+                        stage = "initial-current"
                         current()
+                        stage = "owner-start"
                         self._start(first)
                         current()
+                        stage = "prepared-ack"
                         self._reply(channel, first_query, "prepared")
                         # Bound the initial handshake, NOT native Create's
                         # lifetime. Slow approved mounts/worker I/O are not peer
@@ -238,24 +325,50 @@ class PreCreateControl:
                         channel.settimeout(None)
                         finished = None
                         for sequence in range(1, 4):
+                            stage, operation = "control-request", "pending"
                             query = self._request(channel, sequence)
+                            operation = query["operation"]
+                            if operation == "finish":
+                                finish_received_at = time.monotonic()
+                            stage = "control-current"
                             current()
                             if query["operation"] == "finish":
                                 check(sequence >= 2)
                                 finished = query
                                 break
                             check(query["operation"] == "check" and sequence <= 2)
+                            stage = "check-ack"
                             self._reply(channel, query, "checked")
                         check(finished is not None)
                         assert self.owner is not None and self.stop is not None
+                        stage = "owner-drain"
                         while self.owner.active:
                             current()
                             self.stop.wait(0.001)  # Drain, never effect cancellation.
+                        stage = "origin-close"
                 # Finish ACK only after same first factory/origin scope has
                 # closed successfully. Same bound owner continues lifecycle.
+                stage = "finish-ack"
                 self._reply(channel, finished, "finished")
                 success = True
         except Exception:
+            if owns_session:
+                now = time.monotonic()
+                with self.mutex:
+                    if self.failure is None:
+                        # Only a consumed original session can publish this one
+                        # immutable diagnostic. Later untrusted requests cannot
+                        # replace it. Never retain arbitrary request/error text.
+                        self.failure = ControlFailure(
+                            stage,
+                            operation if operation in {"prepare", "check", "finish"} else "pending",
+                            sequence,
+                            finish_received_at is not None,
+                            max(0.0, now - began),
+                            None
+                            if finish_received_at is None
+                            else max(0.0, now - finish_received_at),
+                        )
             raise CRIControlError() from None
         finally:
             if acquired:

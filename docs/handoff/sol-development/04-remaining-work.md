@@ -1,5 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.339 [원래 CRI control 실패 진단](../../design/runtime-cri-control-diagnostic-v0339.md)/
+[검증](../../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json)을 우선한다. 같은 consumed 세션의 첫
+실패 단계·Finish 수신/시간만 frozen local record로 보존한다. generic `error`의 실제 단계를 좁히기 위한 것이며
+권한/5초 deadline/원장/회계를 변경하지 않는다. 진단 없음·수신·시간·ACK는 native grant/반환/재실행 근거가 아니다.
+source2·관련8파일/3shard·전체8,969 수집만·최종 실제 결과/static/offline/보호/종료는 증거를 따른다.
+초기 Begin 거절/TEST 정리 오류와 timing overlay·보완 진단은 보존·제외한다. 역사 Begin/Finish 원인은 미완료다.
+actual host runtime/GPU/보존35DB 변경0·첫 팀 배포판 미완료다.
+최종 관련 수집/실행/통과171/171/171·실패/오류/건너뜀0·88/41/42 terminal exit0며 새14는 포함한다.
+static/fresh offline/보호·actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다.
+전체8,969 수집만과 구분하고 자연 오류 원인은 미완료로 유지한다.
+
+**다음 P1-O3:** concrete CPU native current reader: 원래 caller/daemon receipt/CID·native State·kernel cgroup/
+pidfd·원래 OS invocation/독립 집행·실패/철회/경쟁/재시작. 첫 실행/실제 client lifetime·원래 manager 복구·
+반복 부하에서 자연 오류의 진단과 원래 이력을 함께 확인한다. 주입 실패를 자연 오류의 원인으로 올리지 않는다.
+actual GPU/Open/LWS 비영 정산·다중 노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 → P3 실제
+장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 완료한 조립/동일 승인은 반복하지 않는다.
+
+## v0.338 이력
+
 2026-10-06 v0.338 [CPU OS deadline·준비/실행 분리](../../design/runtime-sandbox-deadline-install-v0338.md)/
 [검증](../../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json)을 우선한다. 원래 CPU plan/exact OCI
 cgroup·기존 OS reader/installer/gate를 같은 claim/journal/서명 bootstrap에 연결했다. 구성된 OS 경로의 효과 없는

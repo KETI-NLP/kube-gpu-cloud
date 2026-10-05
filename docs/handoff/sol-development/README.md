@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.338:** [CPU OS deadline·준비/실행 분리](../../design/runtime-sandbox-deadline-install-v0338.md)/
+**최신 v0.339:** [원래 CRI control 실패 진단](../../design/runtime-cri-control-diagnostic-v0339.md)/
+[검증](../../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json). 같은 consumed session의 첫 고정 단계/
+시간만 local frozen record로 보존한다. 후속 요청이 덮어쓰지 못하고 자격/원문/예외/PID는 담지 않는다.
+권한/5초 deadline·원장/회계·Known/Unresolved는 그대로며 진단은 권위/durable history/반환 근거가 아니다.
+source2·관련8파일/3shard·전체8,969 수집만·최종 결과와 초기 실패/overlay/보완 진단은 증거를 따른다.
+자연 Begin/Finish 원인과 actual GPU/pilot/RC 수용은 미완료다. 다음 concrete CPU native State/원래 caller/
+receipt/CID/kernel/OS invocation·독립 집행/실패/철회/재시작 → 실제 client/manager/부하 → actual GPU/LWS·
+같은 offline P2/P3·전체 RC다. actual host runtime/GPU/보존35DB 변경0·첫 팀 배포판 미완료다.
+최종 관련 수집/실행/통과171/171/171·실패/오류/건너뜀0·3shard exit0며 새14는 포함한다.
+static/fresh offline/보호·actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다.
+전체8,969건은 수집만이며 자연 Begin/Finish 원인은 미완료다.
+
+**v0.338 이력:** [CPU OS deadline·준비/실행 분리](../../design/runtime-sandbox-deadline-install-v0338.md)/
 [검증](../../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json). CPU 원래 plan/exact OCI cgroup을
 같은 OS installer/reader/gate·authority/journal/서명 bootstrap에 연결했다. 구성된 효과 없는 custody 준비만
 설치 전 deadline bit와 분리하며 실제 Create/Start의 독립 native bit·현재 auth/source/caller/fence를 유지한다.

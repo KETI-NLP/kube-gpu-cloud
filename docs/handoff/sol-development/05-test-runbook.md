@@ -1,5 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.339 [설계](../../design/runtime-cri-control-diagnostic-v0339.md)/
+[검증](../../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json): 최종 `/tmp/gp339final.p3pqfHaw`0700의
+source2·관련8파일/3개 비중복 shard terminal/JUnit/log와 전체366파일8,969 **수집만**을 대조한다.
+초기 `/tmp/gp339.C34v8MA2`의 timing overlay1통과·focused14/13/실패1·보완 focused14통과는 보존·합계 제외다.
+timing은 중첩 합계이며 최초 단일 통과로 Begin/Finish 원인 해결이나 노드 성능을 선언하지 않는다.
+local kernel/Go/C ELF/서명 원장과 fixture current/native/store/Pod/TLS/tree rename을 실제 pause/runc/GPU/OS/
+pilot 수용과 구분한다. 고정 source 중 편집/live handle 중복 시작을 하지 않는다.
+실패 시 원래 control의 `.diagnostic()`과 signed history를 함께 읽는다. 기록 없음은 성공/absence 근거가 아니다.
+고정 stage/시간만 읽으며 raw exception/request/자격을 출력하지 않는다. stage는 native grant/재실행/취소/반환 권위가 아니다.
+종료는 같은 escalated fixture host의 PID1/PID namespace를 확인한다. 무관한 프로세스는 관측만 하며 보존35DB는 금지다.
+다음 concrete CPU native/kernel/OS current·자연 실패의 실제 단계/client lifetime/manager 복구/부하,
+actual GPU/LWS·P2/P3·고정 전체 RC는 미완료다.
+최종 관련 수집/실행/통과171/171/171·실패/오류/건너뜀0·88/41/42 terminal exit0다. 새14는 합계에 포함한다.
+Ruff/format2/mypy1·fresh offline wheel7/dependency31/console27·wheel-only10module/570payload+진단4module·
+보호/문서를 확인했다. 같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다.
+전체8,969건은 수집만이며 초기 실패의 원인은 재시험/최종 통과만으로 해소되지 않는다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_cri_control_diagnostic.py tests/test_runtime_cri_control.py tests/test_runtime_sandbox_launch.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.338 이력
+
 v0.338 [설계](../../design/runtime-sandbox-deadline-install-v0338.md)/
 [검증](../../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json): 최종 `/tmp/gp338final.8B3Fzky9`0700의
 source16·관련49파일/10개 비중복 shard terminal/JUnit/log와 전체365파일8,955 **수집만**을 대조한다.

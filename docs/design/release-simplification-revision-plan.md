@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.339 [원래 CRI control 실패 진단](runtime-cri-control-diagnostic-v0339.md)/
+[검증](../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json): generic Finish `error`만 반복 재시험하지
+않도록 같은 consumed session의 첫 고정 단계/시간을 local frozen record로 보존한다. 원문/예외/PID/자격은 담지 않고
+읽기만 한다. 권한/처리 결과/5초 timeout·원장·회계를 유지한다. 진단을 native 권위나 durable history로 올리지 않는다.
+source2·관련8파일/3shard·전체8,969 수집만·최종 실제 결과와 초기 실패/overlay/보완 진단은 증거를 따른다.
+처음 Begin 실패·Finish 역사 원인은 해결되지 않았다. 다음 concrete CPU native/kernel/OS reader 연결과
+자연 실패의 실제 단계·client lifetime/manager 복구/부하 → actual GPU/LWS → 같은 offline P2/P3·전체 RC다.
+첫 팀 배포판은 미완료이고 actual host runtime/GPU/보존35DB 변경0·완료한 조립/같은 승인은 반복하지 않는다.
+최종 관련 수집/실행/통과171/171/171·실패/오류/건너뜀0·3shard exit0다. static/fresh offline/보호와 actual
+fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다. 새14는 포함한다.
+전체8,969건은 수집만이며 기존 자연 Begin/Finish 원인 해결을 의미하지 않는다.
+
+## v0.338 이력
+
 2026-10-06 v0.338 [CPU OS deadline·준비/실행 분리](runtime-sandbox-deadline-install-v0338.md)/
 [검증](../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json): claim 전 독립 deadline과 journal 후
 OS installer의 순환을 효과 없는 준비 custody와 실제 Create/Start로 분리했다. 원래 CPU plan/exact OCI cgroup·
