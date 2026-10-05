@@ -116,6 +116,28 @@ def lock_bound(fd, journal):
     check(current.st_nlink == 1 and current.st_uid == os.getuid() and not current.st_mode & 0o077)
 
 
+def shim_identity(body):
+    """Original retained creator identity, NOT a fresh PID/source inspection.
+
+    A dead/replaced shim must not be re-adopted. Owned controller cleanup can
+    still load this immutable record without requiring that old shim to live.
+    """
+    from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+
+    value = body.get("original_shim")
+    if value is None:
+        check("original_shim" not in body)
+        return None
+    shape(value, " ".join(ShimIdentity.__dataclass_fields__))
+    check(type(value["namespaces"]) is list)
+    check(all(type(pair) is list for pair in value["namespaces"]))
+    identity = ShimIdentity(
+        **(value | {"namespaces": tuple(tuple(pair) for pair in value["namespaces"])})
+    )
+    check("cri" in body and identity.boot_id == body["target"]["boot_id"])
+    return identity
+
+
 def retain(handler, *, key_file):
     """Trusted provisioning records original pins in the EXISTING journal root."""
     try:
@@ -148,6 +170,17 @@ def retain(handler, *, key_file):
                 **({} if native.gpu_spec is None else {"gpu_spec": native.gpu_spec.record()}),
                 **({} if native.cri is None else {"cri": native.cri.record()}),
             }
+            original = getattr(handler, "original_shim", None)
+            if original is not None:
+                from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+                from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
+
+                check(type(original) is ShimIdentity and native.cri is not None)
+                check(original.boot_id == native.target.boot_id)
+                check(type(authority.current_reader) is CentralRuntimePermissions)
+                check(authority.current_reader.peer_sha256 == original.sha256)
+                # Same signed bootstrap/root/key; no second receipt or authority.
+                body["original_shim"] = asdict(original)
             raw = canonical(signed(key, DOMAIN, body))
             check(len(raw) <= MAX_BYTES)
             with opened(directory, directory=True) as fd:
@@ -175,7 +208,10 @@ def load(directory, expected_sha256):
         names = "profile directory directory_pin key_file public_key target target_sha256 native root_pin bundle_pin anchor_sha256 plan_sha256 custody_sha256 source_policy"
         shape(
             body,
-            names + (" gpu_spec" if "gpu_spec" in body else "") + (" cri" if "cri" in body else ""),
+            names
+            + (" gpu_spec" if "gpu_spec" in body else "")
+            + (" cri" if "cri" in body else "")
+            + (" original_shim" if "original_shim" in body else ""),
         )
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
@@ -211,6 +247,7 @@ def load(directory, expected_sha256):
             cri=cri,
         )
         check(native.custody_sha256 == body["custody_sha256"])
+        shim_identity(body)
         validate_policy(body["source_policy"])
         with opened(directory, directory=True) as current:
             DirectoryPin(**body["directory_pin"]).matches(current)
@@ -271,7 +308,9 @@ def restore(
         reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
         check(type(reader) is SystemdDeadlineReader and reader.plan.sha256 == plan.sha256)
         installer = SystemdDeadlineInstaller(authority, reader, clock=clock)
-        return RestoredRuntime(RuntimeHandler(authority, native, installer, clock=clock))
+        handler = RuntimeHandler(authority, native, installer, clock=clock)
+        handler.original_shim = shim_identity(body)
+        return RestoredRuntime(handler)
     except Exception:
         if authority is not None:
             authority.close()

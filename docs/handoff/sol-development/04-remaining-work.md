@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.310 [최초 CRI shim 신원 연결](../../design/runtime-cri-origin-v0310.md)은 original manager의 pre-Create
+endpoint/pidfd/listener를 같은 handoff/factory/중앙 권한과 연결하고 같은 signed bootstrap에 원래 identity를 보존했다.
+current는 Create 중 Connect를 하지 않으며 restore는 새 PID를 채택하지 않는다. 새 권위/store/key/회계는 없다.
+신규58·관련44파일1,670통과·전체340파일8,114 수집만·offline console27/wheel-only14module/549payload다.
+actual은 기존 두 helper의 자기 default shim 진단2exec/source excerpt2exec다. 초기 실패5회를 포함한9exec/Connect5·변경0은
+전체 origin/manager/전용 CRI·사용자 GPU 수용이 아니다. [증거](../../evidence/runtime-cri-origin-v0310-2026-10-05.json)를 참조한다.
+**다음 P1-O3는 actual pre-Create handoff hook·최초 caller 인증/OCI 준비·독점 allocation effect/result·원래 Open과 scoped CRI 배포**다.
+완료한 origin/중앙 최초 연결이나 같은 endpoint 진단을 반복하지 않는다. exact host/권한/자격 목적지/재시작·영향/rollback을
+기존 승인과 대조하고 동일 승인은 다시 묻지 않는다. 이후 실제 GPU/우회/기한/단절/재시작·전체 generation/thread/FD/context/DMA
+반환·같은 LWS 비영 정산·다중 노드·진척/ETA/중지/drain → 동일 offline P2 API/CLI/worker 여정 → P3 배포/장애/복구·고정 전체 RC다.
+첫 팀 배포판은 아직 미완료이며 rendering/합성 수용으로 낮추거나 선택 기능을 추가하지 않는다.
+
+## v0.309 이력
+
 2026-10-05 v0.309 [최초 중앙 권한 연결](../../design/runtime-initial-permissions-v0309.md)은 신규 intent-v2의 typed
 remote/peer 입력·claim 전 같은 중앙 API의 NewAdmission/current 재검사와 journal 뒤 원래 reader를 연결했다.
 신규17·관련42파일1,612통과·전체338파일8,056 수집만·offline console27/module12/payload548·보호 자료/최종 process0이다.

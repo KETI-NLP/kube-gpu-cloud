@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.310 [설계](../../design/runtime-cri-origin-v0310.md)와 [증거](../../evidence/runtime-cri-origin-v0310-2026-10-05.json):
+신규 `test_runtime_cri_origin.py`39개/`test_runtime_cri_genesis.py`19개다. 실제 disposable process·Unix/FD/pidfd/ELF·
+원래 journal/bootstrap과 fixture creator/current/정책/OS/BPF/GPU를 구분한다. strict wire/timeout/no retry·원문/socket/서비스
+drift/death·RPC 없는 current·closed origin·32경쟁·부분 실패 보존·같은 signed 원래 identity 복원을 시험한다.
+최종 비중복19/13/12파일650/447/573개 terminal exit0·경고각2, 관련44파일 수집/실행/통과1,670/1,670/1,670·실패/오류/건너뜀0이다.
+전체340파일8,114는 수집만이다. 초기26통과9실패(Unix table bound)와11개 call 통과/teardown 오류1, focused35/50/149통과는
+최종 합계에서 제외했다. net table에는 별도 finite1MiB bound를 적용하고 기존 process-stat64KiB는 유지했다. 부분 실패 fixture는
+manager handoff 만료를 사용하며 실제 listener 상실/서비스 죽음 거절 시험은 유지했다.
+fresh offline console27/product module7/wheel7/dependency31, wheel-only14module/549payload·Ruff/format7·mypy5 통과다.
+보호63/원본11/동결45/capture/raw 보존, 최종 pytest/새 /tmp PostgreSQL 잔여0·보존35DB 기동/migrate0이다.
+actual 자기 default shim 진단2exec/source codec/listener excerpt2exec와 초기 실패5회는 총9exec/Connect5·lifecycle0이다.
+UID/boot/helper RO 범위 전후 대조·직접 host/resource/GPU/Secret/managed DB 변경0이며 full scope/factory 설치는 아니다.
+errno22를 죽음으로, task_pid=0 placeholder를 실제 task 부재로 해석하지 않는다. 최종 source/JUnit/actual record SHA는 JSON에 보존한다.
+다음 actual pre-Create hook/최초 caller 인증/OCI·독점 allocation/Open/scoped CRI와 실제 GPU 반환·같은 LWS 비영 정산·다중 노드,
+P2 동일 offline 사용자 여정·P3 장애/복구/고정 전체 RC를 완료해야 한다. 이전 수집 수를 전체 통과로 올리지 않는다.
+
+## v0.309 이력
+
 v0.309 [최초 중앙 권한 연결](../../design/runtime-initial-permissions-v0309.md)의 신규 시험은
 `tests/test_runtime_initial_permissions.py`17개다. 입력 누락/대체·claim 전 current/clock 변화·claim/bootstrap 뒤 철회·
 32경쟁·원래 Known/Owned 복원·실제 중앙 API 자격/무관한 실행 거절·회계 무변경을 시험한다. positive policy는 명시적

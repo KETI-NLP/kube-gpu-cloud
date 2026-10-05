@@ -375,6 +375,7 @@ def create_node(
     cri=None,
     permission_remote=None,
     peer_sha256=None,
+    original_shim=None,
 ):
     """Enter the ORIGINAL provider's sole-creation lease; no substitute lock.
 
@@ -402,6 +403,7 @@ def create_node(
                 cri=cri,
                 permission_remote=permission_remote,
                 peer_sha256=peer_sha256,
+                original_shim=original_shim,
             )
         return result
     except Exception:
@@ -426,6 +428,7 @@ def _create_node(
     cri=None,
     permission_remote=None,
     peer_sha256=None,
+    original_shim=None,
 ):
     """First original journal/bootstrap; never install/launch or restore/adopt.
 
@@ -451,6 +454,12 @@ def _create_node(
             sha(peer_sha256)
         else:
             check(peer_sha256 is None)
+        if original_shim is not None:
+            from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+
+            check(type(original_shim) is ShimIdentity and cri is not None)
+            check(permission_remote is not None and peer_sha256 == original_shim.sha256)
+            check(original_shim.boot_id == bundle.target.boot_id)
         if cri is not None:
             from gpu_platform_contracts.serving_command import WATCHDOG_SHA256
 
@@ -571,6 +580,7 @@ def _create_node(
             )
         installer = SystemdDeadlineInstaller(authority, os_reader, clock=clock)
         handler = RuntimeHandler(authority, native, installer, clock=clock)
+        handler.original_shim = original_shim
         bundle.current()
         with authority.lease(bundle.target, "state"):
             current()

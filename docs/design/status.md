@@ -1,4 +1,30 @@
-# v0.309 현재 상태 — 최초 custody의 중앙 권한 연결
+# v0.310 현재 상태 — 최초 CRI shim 신원과 원래 bootstrap 연결
+
+2026-10-05 KST, 기준 `303b752`, 개발 DB schema062. [설계](runtime-cri-origin-v0310.md)와
+[검증 기록](../evidence/runtime-cri-origin-v0310-2026-10-05.json)을 우선한다. 원래 manager의 pre-Create endpoint에서
+승인 ELF/boot/namespace·서비스 listener와 살아 있는 원래 pidfd를 확인하고 기존 OCI handoff/factory/중앙 권한에 연결했다.
+Create 중 Connect의 순환 대기를 피하도록 이후 current는 retained pidfd/pins/listener만 검사한다. 최초 신원을 같은 signed
+bootstrap에 보존하고 복원 시 PID를 재발견하지 않는다. 새 권위/store/key/회계·console은 없으며 legacy bytes·Unknown·
+중앙 usage/release/원장/Credit과 accepted-socket SO_PEERPIDFD 경계를 유지한다.
+
+최종 관련44파일 수집/실행/통과1,670/1,670/1,670·실패/오류/건너뜀0, 신규58개 포함이다. 비중복19/13/12파일의
+650/447/573개가 terminal exit0·경고각2로 통과했다. 전체340파일8,114는 **수집만**이다. 초기26통과9실패와
+11개 call 통과/teardown 오류1, focused35/50/149통과는 최종 합계에서 제외했다. fresh offline console27/product module7/
+wheel7/dependency31, wheel-only14module/549payload, Ruff/format7·mypy5 통과다. 보호63/원본11/동결45·capture/raw 보존,
+최종 pytest/새 /tmp PostgreSQL 잔여0이다. 보존35DB 기동/migrate0이다.
+
+actual pilot은 승인된 기존 두 helper의 **자기 default shim** 진단2exec와 고정 source codec/listener excerpt2exec다.
+초기 실패5회를 포함해 총9exec/읽기 전용 Connect5회이며 lifecycle·직접 host 쓰기·resource/GPU/Secret/managed DB 변경0이다.
+전후 UID/boot/helper 범위를 대조했다. errno22는 죽음 증거가 아니며 raw task_pid=0 placeholder는 폐기했다. 전체 origin scope/
+factory/전용 CRI 설치 수용은 아니다. positive creator/current/OS/BPF/GPU/정책은 fixture이며 실제 사용자 GPU 반환·정산은 미수용이다.
+
+**다음 P1-O3는 actual manager의 pre-Create handoff hook·최초 caller 인증/OCI 준비와 독점 allocation effect/result·원래 Open·
+scoped CRI 배포**다. 완료한 origin/중앙 최초 연결/peer/원문 연결이나 같은 endpoint 진단을 반복하지 않는다. exact host/권한/
+자격 목적지/재시작·타 workload 영향/rollback을 기존 승인과 대조하며 같은 승인은 다시 묻지 않는다. 실제 GPU 전체 반환·같은
+LWS 비영 정산·다중 노드·진척/ETA/중지/drain → 동일 offline P2 API/CLI/worker 여정 → P3 장애/배포/복구·고정 전체 RC를
+수용해야 한다. 첫 팀 배포판은 아직 미완료이며 rendering 수용으로 바꾸거나 선택 기능으로 범위를 늘리지 않는다.
+
+## v0.309 이력 — 최초 custody의 중앙 권한 연결
 
 2026-10-05 KST, 기준 `8a1c9de`, 개발 DB schema062. [설계](runtime-initial-permissions-v0309.md)와
 [검증 기록](../evidence/runtime-initial-permissions-v0309-2026-10-05.json)을 우선한다. 신규 intent-v2 factory의 typed

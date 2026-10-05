@@ -4,7 +4,16 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.309:** [최초 중앙 권한 연결](../../design/runtime-initial-permissions-v0309.md)과
+**최신 v0.310:** [최초 CRI shim 신원 연결](../../design/runtime-cri-origin-v0310.md)과
+[검증 기록](../../evidence/runtime-cri-origin-v0310-2026-10-05.json)을 우선한다. original manager의 pre-Create endpoint/
+pidfd/listener를 기존 handoff/factory/중앙 권한에 연결하고 같은 signed bootstrap에 원래 shim 신원을 보존했다.
+관련44파일1,670통과·신규58 포함, 전체340파일8,114는 수집만이다. offline console27/wheel-only14module/549payload다.
+actual 두 helper의 자기 default shim 진단2exec/source excerpt2exec는 전체 origin/manager/CRI 설치나 GPU 실행 수용이 아니다.
+초기 실패5회까지 총9exec/Connect5·변경0이며 상세 실패와 증거 수준은 위 기록에 있다.
+다음은 actual pre-Create hook·최초 caller 인증/OCI·독점 allocation/Open/scoped CRI다. 실제 GPU 반환/같은 LWS 비영 정산/
+다중 노드/사용자 P2 여정/P3 배포·복구·전체 RC까지 첫 팀 배포판 범위를 유지하며 아직 미완료다.
+
+**v0.309 이력:** [최초 중앙 권한 연결](../../design/runtime-initial-permissions-v0309.md)과
 [검증 기록](../../evidence/runtime-initial-permissions-v0309-2026-10-05.json)을 우선한다. 신규 intent-v2는 typed remote/
 peer 입력과 claim 전 중앙 NewAdmission/current 재검사를 필수로 연결한다. journal 뒤 기존 reader가 원래 이력에서
 phase를 계산한다. legacy bytes/Unknown/회계·자격 분리는 유지한다. 신규17·관련42파일1,612통과·실패/오류/건너뜀0이며

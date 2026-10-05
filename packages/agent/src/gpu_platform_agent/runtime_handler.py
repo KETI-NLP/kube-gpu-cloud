@@ -7,6 +7,7 @@ existing provider's separate allocation/fence/deadline enforcement authority.
 """
 
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from gpu_platform_agent import scoped_runtime_guard as guard
 from gpu_platform_agent.oci_deadline import OCIDeadline
@@ -14,6 +15,9 @@ from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadRead
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
 from gpu_platform_agent.scoped_runc import ScopedRunc
 from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 
 
 class RuntimeHandlerError(ValueError):
@@ -38,6 +42,7 @@ class RuntimeHandler:
                 clock,
             )
             self.head_reader = authority.allocation_head_reader
+            self.original_shim: ShimIdentity | None = None  # Retained identity, never currentness.
             self.head_policy = self._head_policy()
             self.target_sha256 = native.target.sha256
             self.custody_sha256 = native.custody_sha256

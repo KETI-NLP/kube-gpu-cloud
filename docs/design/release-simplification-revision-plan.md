@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.310 [최초 CRI shim 신원 연결](runtime-cri-origin-v0310.md)은 original manager의 pre-Create endpoint를
+기존 handoff/factory/중앙 권한에 연결하고 같은 signed bootstrap에 원래 identity를 보존했다. Create 중 Connect를 피하고
+재시작 시 새 PID를 채택하지 않는다. 새 권위/store/key/회계는 없으며 원래 Unknown/usage/release/원장/Credit을 유지한다.
+관련44파일1,670통과·신규58 포함·전체340파일8,114 수집만·offline console27/wheel-only14module/549payload다.
+actual 두 helper의 자기 default shim 진단2exec/source excerpt2exec는 전체 origin/manager/CRI 설치나 GPU 수용이 아니다.
+초기 실패5회 포함9exec/Connect5·변경0과 [원래 증거](../evidence/runtime-cri-origin-v0310-2026-10-05.json)를 구분한다.
+다음 actual pre-Create hook·최초 caller 인증/OCI·독점 allocation/Open/scoped CRI → 실제 GPU 전체 반환·같은 LWS 비영 정산/
+다중 노드·사용자 P2 여정·P3 장애/배포/복구·고정 전체 RC로 진행한다. exact 영향/권한/자격 목적지/rollback을 기존 승인에
+대조하며 같은 승인은 반복 요청하지 않는다. 첫 팀 배포판 범위는 유지하고 아직 미완료다.
+
+## v0.309 이력
+
 2026-10-05 v0.309 [최초 중앙 권한 연결](runtime-initial-permissions-v0309.md)은 신규 intent-v2 claim 전의 중앙
 조회와 journal 뒤 기존 reader를 연결한다. 최초 phase를 복구에 강제하지 않고 Known/Owned·Unknown/중앙 회계·자격
 분리를 유지한다. 신규17·관련1,612통과·전체8,056 수집만·offline console27/module12/payload548·보호 자료/최종 process0이다.

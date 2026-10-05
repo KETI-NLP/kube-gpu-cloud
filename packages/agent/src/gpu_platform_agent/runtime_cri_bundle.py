@@ -33,6 +33,58 @@ from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_agent.systemd_deadline import DeadlinePlan
 
 
+def create_cri_node(target, *, origin, handoff, factory):
+    """Trusted first creator: managed shim -> SAME handoff/factory/journal.
+
+    No client-selected genesis or warm adoption. The original provider's lease
+    must exclude all competing ordinary CRI creation/endpoint/OCI writers and
+    revocation throughout; nested existing handoff/factory leases are required.
+    Return the original identity for existing CentralRuntimePermissions and
+    CRIShimAuthorizer, NOT a new source or evidence grant. No native call occurs.
+    """
+    from gpu_platform_evidence.runtime_allocation import INTENT
+
+    from gpu_platform_agent.runtime_cri import CRINativeOptions
+    from gpu_platform_agent.runtime_cri_origin import ShimOrigin
+    from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
+    from gpu_platform_agent.runtime_provision import create_node
+
+    result = None
+    try:
+        check(type(target) is RuntimeTarget and target.allocation_binding_profile == INTENT)
+        check(type(origin) is ShimOrigin)
+        endpoint = origin.endpoint
+        check(endpoint.container_id == target.container_id)
+        check(endpoint.boot_id == target.boot_id)
+        check(type(handoff) is dict and type(factory) is dict)
+        handoff, factory = dict(handoff), dict(factory)
+        check(
+            handoff["directory"] == endpoint.bundle
+            and handoff["directory_pin"] == endpoint.bundle_pin
+        )
+        lease = factory["creation_lease"]
+        check(callable(lease) and handoff["creation_lease"] is lease)
+        check(not factory.keys() & {"peer_sha256", "original_shim"})
+        check(type(factory["cri"]) is CRINativeOptions)
+        check(type(factory["permission_remote"]) is RuntimePermissionRemote)
+        # Connect already happened in the original manager BEFORE Task.Create.
+        # Inside Create, another Connect waits on the upstream container map
+        # mutex for this very native BinaryName call to finish.
+        with lease(target):
+            original = origin.current()
+            bundle = handoff_bundle(target, **handoff)
+            origin.current()
+            result = create_node(
+                bundle, **factory, peer_sha256=original.sha256, original_shim=original
+            )
+            origin.current()
+        return *result, original
+    except Exception:
+        if result is not None:
+            result[0].handler.authority.close()
+        raise ProvisionError() from None
+
+
 def handoff_bundle(
     target,
     *,

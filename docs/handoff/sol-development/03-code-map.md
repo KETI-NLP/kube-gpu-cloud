@@ -4,6 +4,19 @@
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
 
+## v0.310 최초 CRI shim 신원과 같은 bootstrap
+
+[설계](../../design/runtime-cri-origin-v0310.md)와 [증거](../../evidence/runtime-cri-origin-v0310-2026-10-05.json)를 우선한다.
+
+- [runtime_cri_origin.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_origin.py): `ManagedShimEndpoint`/`ShimOrigin`, pre-Create bounded Connect·원래 listener/pidfd·RPC 없는 current.
+- [runtime_cri_bundle.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_bundle.py): `create_cri_node`, 같은 origin/lease 아래 기존 handoff/factory/중앙 권한 연결.
+- [runtime_provision.py](../../../packages/agent/src/gpu_platform_agent/runtime_provision.py)와 [runtime_bootstrap.py](../../../packages/agent/src/gpu_platform_agent/runtime_bootstrap.py): typed `original_shim`과 같은 signed bootstrap의 선택 필드·원래 identity 복원.
+- [runtime_handler.py](../../../packages/agent/src/gpu_platform_agent/runtime_handler.py): typed retained metadata이며 grant가 아님.
+- [test_runtime_cri_origin.py](../../../tests/test_runtime_cri_origin.py)39개와 [test_runtime_cri_genesis.py](../../../tests/test_runtime_cri_genesis.py)19개: protocol/drift/death/closed scope·같은 journal/32경쟁/부분 실패·서명된 원래 identity 복원.
+
+actual source excerpt는 codec/listener만 실행했다. 전체 scope/factory·실제 manager/CRI 설치나 GPU 권위 수용이 아니다.
+새 key/store/회계/console을 추가하지 않는다. 다음 actual pre-Create hook/최초 caller 인증/OCI 준비가 필요하다.
+
 ## v0.309 최초 중앙 권한과 원래 custody
 
 [설계](../../design/runtime-initial-permissions-v0309.md)와 [증거](../../evidence/runtime-initial-permissions-v0309-2026-10-05.json)를
