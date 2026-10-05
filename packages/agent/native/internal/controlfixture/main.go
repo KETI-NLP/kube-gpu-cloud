@@ -21,6 +21,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 	"gpu-platform-runtime-native/crihook"
+	"gpu-platform-runtime-native/installed"
 )
 
 type taskFixture struct {
@@ -74,6 +75,8 @@ func main() {
 			Path      string   `json:"path"`
 			Code      string   `json:"code"`
 			Args      []string `json:"args"`
+			Root      string   `json:"root"`
+			Namespace string   `json:"namespace"`
 		}
 		if json.Unmarshal(scanner.Bytes(), &command) != nil {
 			break
@@ -93,7 +96,7 @@ func main() {
 			opts, _ := anypb.New(&options.Options{BinaryName: "/original/approved-binary", Root: "/original/runc-root"})
 			raw, _ := proto.Marshal(&task.CreateTaskRequest{ID: target.ID, Bundle: target.Bundle, Options: opts})
 			result["approved_create"] = base64.StdEncoding.EncodeToString(raw)
-		case "control", "launch-control":
+		case "control", "launch-control", "installed-control":
 			mutex.Lock()
 			allowed := state == "idle"
 			if allowed {
@@ -106,8 +109,43 @@ func main() {
 				break
 			}
 			work.Add(1)
-			go func(path string, finish <-chan struct{}, launch bool) {
+			go func(path string, finish <-chan struct{}, launch bool, root, namespace string) {
 				defer work.Done()
+				if root != "" {
+					client, err := installed.New(root, namespace)
+					if err != nil {
+						set("error")
+						return
+					}
+					defer client.Close()
+					hook, err := client.Resolve(context.Background(), target.ID)
+					if err != nil {
+						set("error")
+						return
+					}
+					opts, _ := anypb.New(&options.Options{BinaryName: "/original/approved-binary", Root: "/original/runc-root"})
+					approved := &task.CreateTaskRequest{ID: target.ID, Bundle: target.Bundle, Options: opts}
+					denied := errors.New("fixture has no native/GPU authority")
+					unmarshal := func(value interface{}) error {
+						request, ok := value.(*task.CreateTaskRequest)
+						if !ok {
+							return denied
+						}
+						proto.Merge(request, approved)
+						return nil
+					}
+					_, err = hook.UnaryServerInterceptor()(context.Background(), unmarshal, &ttrpc.UnaryServerInfo{FullMethod: crihook.CreateMethod}, func(context.Context, func(interface{}) error) (interface{}, error) {
+						set("prepared")
+						<-finish
+						return nil, denied
+					})
+					if errors.Is(err, denied) {
+						set("finished-denied")
+					} else {
+						set("error")
+					}
+					return
+				}
 				connection, err := net.DialUnix("unixpacket", nil, &net.UnixAddr{Name: path, Net: "unixpacket"})
 				if err != nil {
 					set("error")
@@ -168,7 +206,7 @@ func main() {
 					return
 				}
 				set("finished")
-			}(command.Path, gate, command.Operation == "launch-control")
+			}(command.Path, gate, command.Operation == "launch-control", command.Root, command.Namespace)
 		case "finish":
 			mutex.Lock()
 			if gate != nil {

@@ -18,7 +18,7 @@ from gpu_platform_agent.runtime_cri_transport import PROFILE, CRIServer, SocketP
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
 # Process-local listener ownership only, NOT allocation/fence/history authority.
-_listeners: WeakValueDictionary[tuple, "CRIOwner"] = WeakValueDictionary()
+_listeners: WeakValueDictionary[tuple, "_ListenerOwner"] = WeakValueDictionary()
 _listener_lock = threading.Lock()
 
 
@@ -32,7 +32,7 @@ def check(value):
         raise CRIOwnerError()
 
 
-class CRIOwner:
+class _ListenerOwner:
     """One exclusive accept loop, bounded active calls, drain without cancellation.
 
     listener MUST be installation-owned, listening/nonblocking and exclusively
@@ -42,9 +42,7 @@ class CRIOwner:
     original Known/Unresolved. Draining is NOT a physical return or fence proof.
     """
 
-    def __init__(
-        self, listener, path, parent_pin, socket_pin, *, resolve_handler, authorize, workers=4
-    ):
+    def __init__(self, listener, path, parent_pin, socket_pin, *, server, workers=4):
         duplicate = None
         try:
             check(type(listener) is socket.socket and listener.family == socket.AF_UNIX)
@@ -57,7 +55,7 @@ class CRIOwner:
             check(type(workers) is int and 1 <= workers <= 32)
             self.path, self.parent_pin, self.socket_pin = path, parent_pin, socket_pin
             self.owner_pid, self.workers = os.getpid(), workers
-            self.server = CRIServer(resolve_handler=resolve_handler, authorize=authorize)
+            self.server = server
             self.mutex, self.running = threading.RLock(), threading.Lock()
             self.active = self.peak = self.completed = self.rejected = 0
             self.closed = False
@@ -93,21 +91,6 @@ class CRIOwner:
         check(self.channel.getsockopt(socket.SOL_SOCKET, socket.SO_ACCEPTCONN) == 1)
         check(fcntl.fcntl(self.channel.fileno(), fcntl.F_GETFL) & os.O_NONBLOCK)
         self._path()
-
-    def client_record(self):
-        """Existing installer may persist this exact receipt; never writes it here."""
-        try:
-            self._current()
-            return {
-                "profile": PROFILE,
-                "socket_path": self.path,
-                "parent_pin": asdict(self.parent_pin),
-                "socket_pin": asdict(self.socket_pin),
-                "peer_uid": self.socket_pin.owner,
-                "peer_gid": self.socket_pin.group,
-            }
-        except Exception:
-            raise CRIOwnerError() from None
 
     def _handle(self, channel, available):
         try:
@@ -193,3 +176,37 @@ class CRIOwner:
         finally:
             if acquired:
                 self.running.release()
+
+
+class CRIOwner(_ListenerOwner):
+    """Existing BinaryName service using the same original listener scheduler."""
+
+    def __init__(
+        self, listener, path, parent_pin, socket_pin, *, resolve_handler, authorize, workers=4
+    ):
+        try:
+            super().__init__(
+                listener,
+                path,
+                parent_pin,
+                socket_pin,
+                server=CRIServer(resolve_handler=resolve_handler, authorize=authorize),
+                workers=workers,
+            )
+        except Exception:
+            raise CRIOwnerError() from None
+
+    def client_record(self):
+        """Existing installer may persist this exact receipt; never writes it here."""
+        try:
+            self._current()
+            return {
+                "profile": PROFILE,
+                "socket_path": self.path,
+                "parent_pin": asdict(self.parent_pin),
+                "socket_pin": asdict(self.socket_pin),
+                "peer_uid": self.socket_pin.owner,
+                "peer_gid": self.socket_pin.group,
+            }
+        except Exception:
+            raise CRIOwnerError() from None

@@ -1,4 +1,32 @@
-# v0.315 현재 상태 — runnable original-manager shim과 설치 연결 입력
+# v0.316 현재 상태 — 원래 생성자 launch 서비스·설치 record 원자 발행
+
+2026-10-05 KST, 기준 `ca49e8e`, DB schema062. [설계](runtime-original-launch-owner-v0316.md)와
+[검증](../evidence/runtime-original-launch-owner-v0316-2026-10-05.json)을 우선한다. 기존 owner의 listener scheduler를
+재사용해 typed OriginalLaunch/retained kernel creator와 CID별 설치 record 발행을 연결했다. 원래 lease·complete CAS·
+exact bytes/current/root/namespace/file pins·목적지 사전 검사와 기존 installed client/control/first factory를 사용한다.
+새 bind/default provider/승인/권위/journal/key/회계/SQL/console은 없다. stop/drain은 native 진행을 취소하거나 Unknown을 풀지 않는다.
+
+최종 고정 소스 관련10파일 수집/실행/통과273/273/273·신규13 포함·실패/오류/건너뜀0·경고2다.
+native 전체4package race 검증 top33/leaf166 통과(Go top34/leaf167의 no-op helper1 별도)·offline runnable ELF 두 architecture/
+amd64 version·vet/mod verify·fresh offline wheel7/console27·별도 wheel-only18module/553payload 통과다.
+전체 Python345파일8,216은 **수집만**이다. Ruff/format4·mypy3·gofmt/diff·보호63/원본11/동결45/capture/raw/Go manifests를 확인했다.
+개발 venv ELF0775는 그대로 두고0755 시스템 Python3.12.3을 연결한 private 시험 venv의 명시적 .pth 개발 bridge를 썼다.
+bridge 없는 fresh wheel 검증은 별도 Python3.12.10이다. 초기 setup/ELF/import/순서 오류·269통과2실패·install 결과 경로 거절은
+최종과 분리했다. 최종 pytest/새 /tmp PG 잔여0·보존35DB 기동/migrate0다.
+
+재기동 증거는 동일 process의 두 owner instance가 원래 listener/creator/launch/record를 재사용한 것이다.
+dev native callback/creator/양성 정책·OS/BPF/GPU는 fixture이며 unproved GPU는 거절한다. actual manager process crash,
+containerd Task.Create/sandbox/app/GPU/P2/P3 수용이 아니다. 이번 pilot 접촉/변경·node exec/host privilege/runtime restart/
+Secret/자격 목적지/GPU/managed DB 변경0이다. 과거 제품 선언 v0259는 v0312 GET이며 이번에 재조회하지 않았다.
+
+**다음 P1-O3는 실제 승인 program/image·원래 CRI rootfs/mount/stdio/options에서 독립 승인 native request를 공급하는
+actual creator 조립과 original signed bootstrap late lifecycle 복원·sandbox/GPU app 준비·권한**이다.
+완료한 scheduler/record 발행/client wire·동일 승인/metadata를 반복하지 않는다. 이어 독점 allocation effect/result/Open·
+checksummed offline native bundle/scoped 설치→실제 GPU 전체 generation/thread/FD/context/DMA 반환·같은 LWS 비영 정산/
+다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 실행 RC다.
+exact 영향/권한/자격 목적지/restart/rollback을 기존 승인과 대조한다. 첫 팀 배포판은 미완료다.
+
+## v0.315 이력 — runnable original-manager shim과 설치 연결 입력
 
 2026-10-05 KST, 기준 `b403f2c`, DB schema062. [설계](runtime-installed-shim-v0315.md)와
 [검증](../evidence/runtime-installed-shim-v0315-2026-10-05.json)을 우선한다. 실제 실행 파일의 main을 original manager/

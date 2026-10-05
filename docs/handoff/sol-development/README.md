@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.315:** [runnable original-manager shim/설치 연결 입력](../../design/runtime-installed-shim-v0315.md)과
+**최신 v0.316:** [원래 launch 서비스/record 발행](../../design/runtime-original-launch-owner-v0316.md)과
+[검증](../../evidence/runtime-original-launch-owner-v0316-2026-10-05.json). 기존 scheduler·원래 creator/lease·metadata CAS와
+installed client/control/first factory를 연결한다. 새 승인/권위/회계/key/journal/SQL/console·default provider는 없다.
+관련273·native 검증 leaf166/race(보조1별도)·offline console27/wheel-only18module/553payload·전체8,216 수집만이다.
+actual 접촉/변경0·동일process 서비스2instance 재기동은 manager 전체 crash/GPU/P2/P3 수용이 아니다.
+다음 실제 approved program/CRI 입력의 독립 승인 request·creator 조립/signed bootstrap late lifecycle 복원/sandbox/app
+준비→allocation/Open·offline bundle/scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC다.
+동일 승인/완료한 publisher/scheduler/wire를 반복하지 않는다. 첫 팀 배포판은 미완료다.
+
+**v0.315 이력:** [runnable original-manager shim/설치 연결 입력](../../design/runtime-installed-shim-v0315.md)과
 [검증](../../evidence/runtime-installed-shim-v0315-2026-10-05.json). 원래 manager/Task/Group에 실제 실행 진입점을 연결하고
 private 사전 설치 record·kernel peer/current·원래 shutdown 정리를 검사한다. incoming 승인/default fallback은 없다.
 Python 관련78통과·native 검증 leaf166/race(보조 entry1 별도)·offline amd64/arm64 static ELF/amd64 version 통과·전체8,203

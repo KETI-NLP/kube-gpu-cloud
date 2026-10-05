@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.316 [원래 launch 서비스/record 원자 발행](runtime-original-launch-owner-v0316.md)은 기존 scheduler/
+원래 kernel creator/lease·installed client/control/factory를 재사용하고 새 승인/권위/회계/journal/key/SQL/console을 만들지 않는다.
+현재성과 exact metadata CAS·목적지 사전 검사·stop/drain을 검증했다. 관련273·native 검증 leaf166/race(보조1별도),
+offline console27/wheel-only18module/553payload·전체8,216 수집만은
+[증거](../evidence/runtime-original-launch-owner-v0316-2026-10-05.json)에 있다. actual pilot/host/자격/GPU 변경0·첫 배포판 미완료다.
+동일process 서비스 재기동을 full manager crash/GPU 수용으로 올리지 않는다. 다음 실제 approved program/CRI 입력의
+독립 승인 request/actual creator 조립·signed bootstrap late lifecycle 복원/sandbox/app 준비→독점 allocation/Open·
+offline bundle/scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC다.
+동일 승인/완료한 scheduler/publisher/wire를 반복하거나 선택 기능·fixture로 종료 기준을 낮추지 않는다.
+
+## v0.315 이력
+
 2026-10-05 v0.315 [runnable original-manager shim/설치 연결 입력](runtime-installed-shim-v0315.md)은 원래 Task/
 manager/Group/control/회계 경로를 재사용하며 incoming request 승인/default fallback·새 journal/권위/회계기를 만들지 않는다.
 고정 private record·원래 kernel peer/current·shutdown 정리를 검사한다. 관련 Python78·native 검증 leaf166/race(보조1별도),

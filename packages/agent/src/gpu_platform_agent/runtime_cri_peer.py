@@ -126,9 +126,24 @@ class ShimIdentity:
     @classmethod
     def inspect(cls, pid):
         """Read exact supplied PID, never find a shim by name/labels/ancestor scan."""
+        return cls._inspect(pid, local_boot)
+
+    @classmethod
+    def inspect_kernel(cls, pid):
+        """Transport installer always uses actual kernel boot, not source policy.
+
+        Same incarnation checks; no boot reader/provider selected by the caller.
+        This is listener custody, not source membership/allocation authority.
+        """
+        return cls._inspect(
+            pid, lambda: bounded_read("/proc/sys/kernel/random/boot_id").decode("ascii").strip()
+        )
+
+    @classmethod
+    def _inspect(cls, pid, boot_reader):
         try:
             check(type(pid) is int and 0 < pid < 2**31)
-            boot = local_boot()
+            boot = boot_reader()
             before = bounded_read(f"/proc/{pid}/stat")
             ticks = start_ticks(before, pid)
             fields = before.rpartition(b") ")[2].split()
@@ -157,7 +172,7 @@ class ShimIdentity:
             finally:
                 os.close(fd)
             check(start_ticks(bounded_read(f"/proc/{pid}/stat"), pid) == ticks)
-            check(local_boot() == boot)
+            check(boot_reader() == boot)
             return cls(
                 pid,
                 parent,
@@ -211,11 +226,14 @@ class ProcessHandle:
             rows = bounded_read(f"/proc/self/fdinfo/{fd}").splitlines()
             pids = [row.split(b":", 1)[1].strip() for row in rows if row.startswith(b"Pid:")]
             check(pids == [str(self.original.pid).encode()])
-            check(ShimIdentity.inspect(self.original.pid) == self.original)
+            check(self._read_identity() == self.original)
             check(not poll.poll(0))
             return self.original
         except Exception:
             raise CRIPeerError() from None
+
+    def _read_identity(self):
+        return ShimIdentity.inspect(self.original.pid)
 
     def close(self):
         if self.fd is not None:
@@ -227,6 +245,17 @@ class ProcessHandle:
 
     def __exit__(self, *_):
         self.close()
+
+
+class KernelProcessHandle(ProcessHandle):
+    """Same held PID object for original listener transport installation only.
+
+    Fixed actual kernel inspector, never an injected current/positive provider.
+    Ownership stays with the original manager across owner-service restarts.
+    """
+
+    def _read_identity(self):
+        return ShimIdentity.inspect_kernel(self.original.pid)
 
 
 def _caller_policy(executable_sha256, argv_prefix):

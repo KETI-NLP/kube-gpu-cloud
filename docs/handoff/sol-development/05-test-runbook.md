@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.316 [설계](../../design/runtime-original-launch-owner-v0316.md)/[검증](../../evidence/runtime-original-launch-owner-v0316-2026-10-05.json):
+고정 소스 관련10파일273/273/273·신규13·실패/오류/건너뜀0·경고2다. 전체345파일8,216은 **수집만**이다.
+native 전체4package race 검증 top33/leaf166·보조 no-op1 별도·parent/subtest 중복 합산 없음,
+offline amd64/arm64 runnable ELF/amd64 version·vet/mod verify·fresh wheel7/console27·wheel-only18module/553payload 통과다.
+unsafe 개발 ELF0775와 실제0755 시스템 Python3.12.3을 구분한다. 관련 시험은 private venv의 .pth 개발 bridge를 쓰고
+자식 CLI에도 동일 의존성을 전달한다. fresh wheel 검증은 별도 Python3.12.10·bridge 없음이다.
+초기 fixture/setup/import/비동기 완료 순서·269통과2실패·private bridge startup/install 결과 경로 거절은 최종에 더하지 않는다.
+목적지 변경 거절 때 두 번째 record가 없는지와 original stop/drain/current/CAS·signed bootstrap 회귀를 검사한다.
+동일process owner2instance 재기동을 전체 manager process crash/GPU 수용으로 올리지 않는다. 다음 실제 approved native
+request 공급/creator 조립·signed bootstrap late lifecycle 복원/sandbox/app 준비→allocation/Open·offline scoped 설치→
+실제 GPU/같은 LWS 정산/다중 노드·P2/P3·고정 전체 실행 RC를 검증한다. 보호63/원본11/동결45/capture/raw/Go manifests,
+최종 pytest/새 /tmp PG 잔여0·actual 접촉/변경0·보존35DB 기동/migrate0를 유지한다.
+
+## v0.315 이력
+
 v0.315 [설계](../../design/runtime-installed-shim-v0315.md)/[검증](../../evidence/runtime-installed-shim-v0315-2026-10-05.json):
 관련 Python3파일78/78/78·실패/오류/건너뜀0·경고2, 전체344파일8,203은 **수집만**이다.
 native 전체 race4package·검증 top33/leaf166 통과, Go pass top34/leaf167의 no-op child helper1을 별도 기록한다.

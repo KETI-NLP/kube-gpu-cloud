@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.316 [원래 launch 서비스/record 발행](../../design/runtime-original-launch-owner-v0316.md)은 같은 owner
+scheduler/lease·원문 CAS/current/목적지 사전 검사와 installed client/control/first factory를 연결한다. 관련273·native 검증
+leaf166/race(보조1 별도)·offline console27/wheel-only18module/553payload·전체8,216 수집만은
+[검증](../../evidence/runtime-original-launch-owner-v0316-2026-10-05.json)을 우선한다. actual 접촉/변경0·보존35DB 기동/migrate0다.
+서비스2instance 재기동은 동일 process·원래 listener/creator/launch이며 전체 manager crash/GPU 수용이 아니다.
+**다음 P1-O3는 실제 승인 program/image/원래 CRI rootfs/mount/stdio/options의 독립 승인 native request 공급·actual creator
+조립과 original signed bootstrap late lifecycle 복원·sandbox/app 준비/권한**이다. 완료한 publisher/scheduler/wire를 반복하지 않는다.
+독점 allocation effect/result/Open·checksummed offline bundle/scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/
+진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 실행 RC가 남아 있다.
+exact 영향/권한/자격 목적지/restart/rollback을 기존 승인과 대조하며 동일 승인은 다시 묻지 않는다. 첫 팀 배포판은 미완료다.
+
+## v0.315 이력
+
 2026-10-05 v0.315 [runnable original-manager shim/설치 연결 입력](../../design/runtime-installed-shim-v0315.md)은
 기존 manager/Task/Group/control을 사용하고 사전 설치된 private CID record의 kernel peer/pidfd/current를 검사한다.
 Python 관련78통과·native 검증 leaf166/race(보조 entry1 별도)·offline 두 architecture 실행 파일/amd64 version·전체8,203
