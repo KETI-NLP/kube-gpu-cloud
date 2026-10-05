@@ -1,5 +1,33 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.328 [설계](../../design/runtime-sandbox-member-v0328.md)/
+[검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json): `/tmp/gp328.MW5CN6k6`0700의 source12와
+최종 terminal/JUnit/paired artifact/fresh wheel hash를 대조한다. 실제 API/auth/UoW/새 /tmp PG와 kernel/IPC/
+Go↔Python을 synthetic store/TLS/Pod/current/lease/OS/BPF/GPU·TEST rename과 구분한다.
+API 재시작은 같은 DB의 새 API 인스턴스이며 전체 manager crash 복구가 아니다. pause receipt reader는 native
+pause hook/transport/실행 수용이 아니다. 초기 restricted sandbox getsockopt/setsockopt EPERM·setup 실패의 종료/
+원문·초기 focused/pre-final-source 결과를 보존하고 최종 고정 소스 합계에 더하지 않는다.
+허용된 **로컬** IPC 실행 범위에서 같은 final source를 시험하며 클러스터·node/service·보존35DB 변경은 없다.
+최종 관련24파일794/794/794·실패/오류/건너뜀0·비중복250/142/170/232 exit0·경고2/2/3/4다.
+전체356파일8,629는 수집만이다. 신규 pause103과 기존 runtimeClass39는 최종142 안에 포함한다.
+native5package race 검증 top63/leaf326·보조 no-op1 별도, upstream 두 package top10/leaf26이다.
+same-overlay amd64/arm64 static daemon/shim·amd64 version only·fresh offline wheel7/dependency31/console27·
+wheel-only30module/565payload·Ruff/format10/mypy7·vet/두 mod verify/gofmt를 검증했다.
+이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest 관측0·무관한 프로세스 변경0이다.
+초기 sandbox Python 3묶음의 실패62/오류537·native IPC EPERM과 pre-final-source791의 gate 실패는 최종에 더하지 않는다.
+
+```bash
+.venv/bin/python -m pytest -q tests/test_runtime_sandbox_member.py tests/test_runtime_sandbox_member_graph.py tests/test_runtime_member_preparation.py tests/test_runtime_permission_api.py
+.venv/bin/python -m pytest --collect-only -q
+```
+
+공식 same-overlay amd64/arm64 daemon/shim 쌍은 compile만 하며 ELF/static/architecture/amd64 version을 별도로 검증한다.
+native race와 원래 upstream race·fresh offline 설치·Ruff/format/mypy·보호63/11/45/raw/Go manifests는 증거를 따른다.
+전체 수집은 전체 통과가 아니다. 다음 bounded CPU/OCI/image/native pause·같은 installer/source/기존 journal·manager
+복구/GPU native provider·loss/race/restart/Unknown·RC 부하 수용이다. ACK/404/exit/timeout 기반 Unknown 해제는 없다.
+
+## v0.327 이력
+
 v0.327 [설계](../../design/runtime-grouping-v0327.md)/[검증](../../evidence/runtime-grouping-v0327-2026-10-05.json):
 `/tmp/gp327.Df5qcXDO`0700의 source5·관련21파일/비중복250/170/232 terminal/JUnit/hash를 대조한다.
 최종652/652/652·실패/오류/건너뜀0·각 exit0·경고2/3/4다. 이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest 관측0이다.

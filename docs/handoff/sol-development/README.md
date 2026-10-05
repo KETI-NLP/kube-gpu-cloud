@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.327:** [GPU 앱 CID-owned shim·같은 build pair](../../design/runtime-grouping-v0327.md)/
+**최신 v0.328:** [allocation-free pause 준비·원래 sandbox 신원](../../design/runtime-sandbox-member-v0328.md)/
+[검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json). GPU allocation/fake CID/GPU0 없이 기존 member
+read/중앙 current/원래 예약·Credit·locks와 원래 두 store/TLS Pod-LWS owner graph를 연결한다. 준비 자료와
+receipt reader는 native 실행 권한이 아니며 원래 GPU source/factory/Owned·중앙 회계를 유지한다.
+초기 sandbox EPERM/setup·focused와 최종 고정 소스 회귀/native/fresh offline·전체 수집만은 증거를 구분한다.
+actual pilot/GPU/보존35DB 변경0다. 다음 별도 bounded CPU/OCI/image/native pause 권한의 installer/source/기존 journal
+연결·전체 manager 기존 복구/GPU native provider·RC 부하→실제 GPU/LWS 정산/다중 노드→같은 offline P2/P3다.
+완료한 GPU CID/grouping/build-pair·pause 중앙 준비/reader·동일 승인은 반복하지 않는다. 첫 배포판은 미완료다.
+최종 관련24파일794/794/794·실패/오류/건너뜀0·비중복250/142/170/232 exit0이며 전체356파일8,629는 수집만이다.
+native 검증 leaf326/upstream leaf26·fresh offline console27/wheel-only30module/565payload를 확인했다.
+
+**v0.327 이력:** [GPU 앱 CID-owned shim·같은 build pair](../../design/runtime-grouping-v0327.md)/
 [검증](../../evidence/runtime-grouping-v0327-2026-10-05.json). 전용 GPU 앱의 daemon sandbox bootstrap 재사용과 shim
 annotation grouping을 함께 분리한다. 원래 SandboxID/OCI·member/current/lease/first factory/중앙 회계를 유지한다.
 같은 offline overlay의 daemon/shim 쌍을 공식 script로 빌드하고 기존/partial 출력은 보존한다. 전체8,526은 수집만이다.

@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.328 [allocation-free pause 준비·원래 sandbox 신원](../../design/runtime-sandbox-member-v0328.md)은
+같은 중앙 current/사용자·operator 권한/예약/Credit/locks와 원래 store/TLS Pod-LWS graph를 연결한다. fake CID/GPU0/
+새 권위·journal·회계·SQL은 없다. [검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json)의 최종 source
+회귀/native/fresh offline과 초기 sandbox EPERM/setup·focused·전체 수집만을 구분한다. actual pilot/GPU/보존35DB 변경0다.
+준비와 receipt reader이며 **pause daemon hook/transport/native 실행까지 설치한 것은 아니다**.
+최종 관련24파일794/794/794·실패/오류/건너뜀0·비중복250/142/170/232 exit0이고 전체356파일8,629는 수집만이다.
+
+**다음 P1-O3는 pause의 별도 bounded CPU/OCI/image·native 실행 권한을 이번 중앙 준비/store graph와 같은 installer/
+source/원래 journal에 연결하는 것**이다. 전체 manager의 listener/held handle/custody 수명·기존 signed bootstrap/
+Known/Unresolved 복구·GPU native current/allocation effect/result/Open도 필수다. 손실/철회/경쟁/재시작/Unknown·RC
+부하/지연→실제 GPU/LWS 비영 정산/다중 노드/진척/ETA/중지/drain→같은 offline P2 공식 여정→P3 장애/upgrade/
+backup/restore/RPO/RTO·고정 전체 RC 순서다. 완료한 GPU CID/grouping/build-pair와 pause 중앙 준비/reader·동일 승인은
+반복하지 않는다. 첫 배포판은 미완료며 아래는 당시 이력이다.
+
+## v0.327 이력
+
 2026-10-05 v0.327 [GPU 앱 CID-owned shim·같은 build pair](../../design/runtime-grouping-v0327.md)은
 daemon sandbox bootstrap/Address 재사용과 전용 shim annotation grouping을 함께 분리한다. 실제 CID/member/current/
 lease/first factory/중앙 회계를 유지하며 pause를 GPU0나 기본 runc 권한으로 승인하지 않는다.

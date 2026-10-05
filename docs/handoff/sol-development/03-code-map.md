@@ -1,5 +1,22 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.328 allocation/CID-free pause 중앙 준비·원래 sandbox 신원
+
+[설계](../../design/runtime-sandbox-member-v0328.md)/[검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json).
+`evidence/runtime_sandbox_preparation.py`는 기존 member read의 닫힌 allocation-free profile/reference/response다.
+기존 `runtime_member_preparation.validate_member`의 원래 template/node/runtime/LWS 검사를 공유한다.
+`server/application/runtime_permissions.py`/`transport/runtime_permissions.py`는 같은 중앙 operator/사용자/current/
+예약/Credit 잠금과 불변 compiled 자료를 그대로 사용한다. 별도 endpoint/SQL/회계는 없다.
+`agent/runtime_sandbox_member.py`는 immutable pre-CID target와 같은 lease/central/graph·한 receipt/실패 latch다.
+`runtime_permission_reader.py`는 type 기반 같은 API·nonce/hash/time/current 전후 검사를 수행하고,
+`runtime_member_graph.py`는 기존 GPU11/독립 pause9 receipt를 구분하여 같은 actual Pod/LWS owner를 확인한다.
+`native/daemonport/sandbox_member.go`는 원래 pause container/sandbox store/Pod Config/int64/record hash reader다.
+GPU Source/CompileOriginalCreate에 등록하지 않았으며 daemon pause hook/transport/native 실행 연결은 다음 필수다.
+`test_runtime_sandbox_member.py`는 fresh PG/API/인증/권한 철회/stop/응답 유실/경쟁/latch/API 재시작,
+`test_runtime_sandbox_member_graph.py`는 같은 graph 전체 failure/owner/I/O table와 typed target 실패,
+`sandbox_member_test.go`는 원래 두 store/자기CID/변조·누락/32 concurrent read/int64 반올림 금지를 검증한다.
+fixture central/current/native 결과를 실제 allocation/fence/정산 수용으로 올리지 않는다.
+
 ## v0.327 GPU 앱 CID-owned shim·같은 offline build pair
 
 [설계](../../design/runtime-grouping-v0327.md)/[검증](../../evidence/runtime-grouping-v0327-2026-10-05.json).

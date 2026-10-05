@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.328 [pause 중앙 준비·원래 sandbox 신원](runtime-sandbox-member-v0328.md)은 GPU 앱의 allocation/CID를
+pause 준비의 순환 조건으로 쓰지 않는다. 닫힌 typed target/profile과 같은 중앙 current/권한/예약/Credit/locks·
+원래 store와 TLS owner graph·동일 lease를 유지하고 양성 CPU/native default를 만들지 않는다. 실패 latch의 lock 안
+고정·원문 보존을 시험한다. [검증](../evidence/runtime-sandbox-member-v0328-2026-10-05.json)의 최종 결과와 초기
+sandbox EPERM/focused/전체 수집을 구분한다. native pause 설치/실행 권한·bounded CPU/OCI/image와 전체 manager
+기존 bootstrap/journal 복구→실제 GPU/LWS/P2/P3가 남는다. 동일 승인은 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.327 이력
+
 2026-10-05 v0.327 [GPU 앱 CID-owned shim·같은 build pair](runtime-grouping-v0327.md)는 daemon과 shim의 두
 grouping 지점을 함께 분리한다. 앱이 pause endpoint/lifetime을 재사용하는 결합을 분리한다.
 원래 SandboxID/OCI·current/graph/lease/first factory/중앙 회계는 유지하고 pause GPU0/default runc 권한은 만들지 않는다.

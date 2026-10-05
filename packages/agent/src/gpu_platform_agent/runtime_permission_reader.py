@@ -8,6 +8,7 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_member_preparation as member_preparation
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
+from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
 
 from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
@@ -25,6 +26,26 @@ def check(value):
 
 
 def binding_reference(target):
+    from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
+
+    if type(target) is SandboxMemberTarget:
+        value = {
+            "target_sha256": target.sha256,
+            "binding_sha256": digest(target.binding.model_dump(mode="json")),
+            "group_id": target.group_id,
+            "attempt_id": str(target.binding.attempt_id),
+            "generation": target.generation,
+            "rank": target.rank,
+            "cluster_uid": target.scope.cluster_uid,
+            "node_uid": target.scope.node_uid,
+            "boot_id": target.boot_id,
+            "pod_uid": target.pod_uid,
+            "start_before": target.start_before.astimezone(UTC).isoformat(),
+            "deadline": target.binding.deadline.astimezone(UTC).isoformat(),
+        }
+        sandbox_preparation.reference(value)
+        return value
+    check(type(target) is RuntimeTarget)
     value = {
         "target_sha256": target.sha256,
         "binding_sha256": digest(target.binding.model_dump(mode="json")),
@@ -148,22 +169,26 @@ class RuntimePermissionRemote:
         CID/role/sandbox metadata. No callback/default allocator/GPU authority.
         """
         from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
+        from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
 
         try:
-            check(type(target) is RuntimeTarget and callable(current))
+            check(type(target) in {RuntimeTarget, SandboxMemberTarget} and callable(current))
+            preparation_contract = (
+                sandbox_preparation if type(target) is SandboxMemberTarget else member_preparation
+            )
             query = {
-                "profile": member_preparation.PROFILE,
+                "profile": preparation_contract.PROFILE,
                 "nonce": str(uuid4()),
                 "reference": binding_reference(target),
                 "operation": "create",
                 "phase": "NewAdmission",
             }
-            member_preparation.request(query)
+            preparation_contract.request(query)
             current()
             before = self.clock()
-            result = self.transport.request(member_preparation.PATH, query)
+            result = self.transport.request(preparation_contract.PATH, query)
             after = self.clock()
-            member_preparation.response(result, query)
+            preparation_contract.response(result, query)
             self._timely(before, after, result)
             prepared = PreparedRuntimeMember.from_response(target, result)
             current()

@@ -1,4 +1,30 @@
-# v0.327 현재 상태 — GPU 앱 CID-owned shim·같은 offline build pair
+# v0.328 현재 상태 — allocation/CID 없는 pause 중앙 준비·원래 sandbox 신원
+
+2026-10-05 KST, 기준 `278db48`, DB schema062. [설계](runtime-sandbox-member-v0328.md)/
+[검증](../evidence/runtime-sandbox-member-v0328-2026-10-05.json)을 우선한다. pause용 immutable target/profile을
+기존 member read/중앙 권한·원래 group/예약/Credit/row locks에 연결한다. GPU allocation/fake CID/GPU0를 요구하거나
+새 endpoint/회계/allocator/fence/key/journal/SQL을 만들지 않는다. 원래 두 store의 실제 pause CID/Pod Config/record
+hash와 기존 현재 TLS LWS/Pod owner graph를 같은 lease에서 대조하며 응답 유실/경쟁의 lost flag를 lock 안에서 고정한다.
+준비 자료는 모든 권한 ceiling false이며 native 실행 권한이 아니다. GPU 앱의 source/current/factory/Owned 경로는 유지한다.
+
+최종 고정 source12·관련24파일 **수집/실행/통과794/794/794**, 실패/오류/건너뜀0이다.
+비중복250/142/170/232는 각각 terminal exit0·경고2/2/3/4이고 전체356파일8,629는 **수집만**이다.
+native5package race 검증 top63/leaf326(보조 no-op1 별도)·원래 upstream 두 package top10/leaf26,
+공식 same-overlay daemon/shim amd64/arm64 static ELF·amd64 version only·vet/두 mod verify/gofmt,
+fresh offline wheel7/dependency31/console27·wheel-only30module/565payload·Ruff/format10/mypy7을 확인했다.
+이번 fixture pytest·새 /tmp PG 잔여0·무관한 pytest 관측0·무관한 프로세스 변경0이다.
+초기 sandbox EPERM/setup 실패·focused43/40·멱등 재전송 보완 전 중간791의 source gate 실패는 최종 합계에 더하지 않는다.
+새 store reader의 original daemon pause hook/transport 설치·pause 실행·실제 GPU/LWS 정산 수용은 아직 아니다.
+actual pilot/node/runtime/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0·보호63/원본11/동결45/raw/Go manifests 보존이다.
+
+**다음 P1-O3: pause의 별도 bounded CPU/OCI/image·native 실행 권한을 이번 중앙 준비/store graph와 동일 installer/
+source/원래 journal에 연결하고, 전체 manager listener/held handles/custody 수명·기존 signed bootstrap/Known/
+Unresolved 복구·GPU native current/allocation effect/result/Open을 완결한다.** 실패/손실/철회/경쟁/재시작/Unknown·
+RC 부하/지연→offline scoped 실제 GPU/LWS 비영 정산/다중 노드/진척/ETA/중지/drain→같은 offline P2 공식 여정→
+P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 완료한 GPU CID/grouping/build-pair·pause 중앙 준비/reader와
+동일 승인은 반복하지 않는다. 첫 팀 배포판은 미완료다.
+
+## v0.327 이력 — GPU 앱 CID-owned shim·같은 offline build pair
 
 2026-10-05 KST, 기준 `f781daa`, DB schema062. [설계](runtime-grouping-v0327.md)/
 [검증](../evidence/runtime-grouping-v0327-2026-10-05.json)을 우선한다. daemon의 sandbox bootstrap/Address 재사용과

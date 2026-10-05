@@ -25,7 +25,10 @@ class RuntimeProgramPreparationInput(Input):
 
 
 class RuntimeMemberPreparationInput(Input):
-    profile: Literal["gpu-platform-runtime-member-preparation/v1"]
+    profile: Literal[
+        "gpu-platform-runtime-member-preparation/v1",
+        "gpu-platform-runtime-sandbox-preparation/v1",
+    ]
     nonce: str
     reference: dict
     operation: Literal["create"]

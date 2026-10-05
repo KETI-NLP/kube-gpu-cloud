@@ -6,10 +6,11 @@ from uuid import UUID
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
 from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
 from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
+from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
 from gpu_platform_evidence import canonical, digest
 
 
-def member_fixture(target):
+def member_fixture(target, prepared=None):
     ns, node = target.binding.namespace, target.binding.nodes[target.rank]
     runtime = target.binding.runtime_class
     template = {
@@ -32,7 +33,11 @@ def member_fixture(target):
         "template": template,
         "template_sha256": digest(template),
     }
-    prepared = PreparedRuntimeMember(target.sha256, canonical(member).decode())
+    if prepared is None:
+        prepared = PreparedRuntimeMember(target.sha256, canonical(member).decode())
+    else:
+        member = prepared.record()
+        template, lws_uid = member["template"], member["lws_uid"]
 
     def obj(api, kind, name, uid, namespace=None, **fields):
         metadata = {"name": name, "uid": uid, "resourceVersion": "1"}
@@ -125,7 +130,7 @@ def member_fixture(target):
     graph = OriginalMemberGraph(target, prepared, upstream)
     receipt = {
         "namespace": "k8s.io",
-        "container_id": target.container_id,
+        "container_id": "e" * 64 if type(target) is SandboxMemberTarget else target.container_id,
         "sandbox_id": "b" * 64,
         "kind": "container",
         "runtime": "io.containerd.gpu-platform.v1",
@@ -136,4 +141,7 @@ def member_fixture(target):
         "container_record_sha256": "c" * 64,
         "sandbox_record_sha256": "d" * 64,
     }
+    if type(target) is SandboxMemberTarget:
+        receipt["kind"] = "sandbox"
+        del receipt["sandbox_id"], receipt["container_name"]
     return graph, receipt, objects, calls

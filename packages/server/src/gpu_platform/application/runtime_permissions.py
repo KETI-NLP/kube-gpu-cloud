@@ -9,6 +9,7 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_member_preparation as member_preparation
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
+from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
 
 from gpu_platform.application.user_serving import current_intent
 from gpu_platform.application.user_workloads import UserWorkloadService
@@ -34,10 +35,12 @@ class RuntimePermissionService:
         return self._inspect(credential, values, program_read=False, member_read=True)
 
     def _inspect(self, credential, values, *, program_read, member_read=False):
+        sandbox_read = member_read and values.get("profile") == sandbox_preparation.PROFILE
+        member_contract = sandbox_preparation if sandbox_read else member_preparation
         try:
-            (
-                member_preparation if member_read else preparation if program_read else contract
-            ).request(values)
+            (member_contract if member_read else preparation if program_read else contract).request(
+                values
+            )
         except (ValueError, TypeError, KeyError):
             raise Problem(
                 "RuntimePermissionInvalid", 422, "실행 권한 조회 계약과 다릅니다."
@@ -96,19 +99,26 @@ class RuntimePermissionService:
                     **{
                         name: ref[name]
                         for name in (
-                            "group_id",
-                            "allocation_id",
-                            "generation",
-                            "rank",
-                            "boot_id",
-                            "pod_uid",
-                            "container_id",
-                            "spec_sha256",
-                            "allocation_sha256",
+                            ("group_id", "generation", "rank", "boot_id", "pod_uid")
+                            if sandbox_read
+                            else (
+                                "group_id",
+                                "allocation_id",
+                                "generation",
+                                "rank",
+                                "boot_id",
+                                "pod_uid",
+                                "container_id",
+                                "spec_sha256",
+                                "allocation_sha256",
+                            )
                         )
                     },
                     "start_before": contract.timestamp(ref["start_before"]).isoformat(),
                 }
+                if sandbox_read:
+                    target_body["profile"] = sandbox_preparation.TARGET_PROFILE
+                    check(b.runtime_class is not None)
                 if "allocation_binding_profile" in ref:
                     target_body["allocation_binding_profile"] = ref["allocation_binding_profile"]
                 check(digest(target_body) == ref["target_sha256"])
@@ -174,7 +184,7 @@ class RuntimePermissionService:
                     "template_sha256": digest(template),
                 }
                 result = {
-                    "profile": member_preparation.PROFILE,
+                    "profile": member_contract.PROFILE,
                     "request_sha256": digest(values),
                     "target_sha256": ref["target_sha256"],
                     "binding_sha256": ref["binding_sha256"],
@@ -185,7 +195,7 @@ class RuntimePermissionService:
                     "ownership_current": True,
                     **contract.CEILING,
                 }
-                member_preparation.response(result, values)
+                member_contract.response(result, values)
                 return result  # No enrollment, commit/audit/history/accounting write.
             if program_read:
                 # SAME actor, group locks, original user admission/plan/policy,

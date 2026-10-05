@@ -10,6 +10,7 @@ from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
 from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
+from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 
 
@@ -63,7 +64,8 @@ class OriginalMemberGraph:
 
     def __init__(self, target, prepared, upstream):
         try:
-            check(type(target) is RuntimeTarget and type(prepared) is PreparedRuntimeMember)
+            check(type(target) in {RuntimeTarget, SandboxMemberTarget})
+            check(type(prepared) is PreparedRuntimeMember)
             check(type(upstream) is KubernetesHTTPS and prepared.target_sha256 == target.sha256)
             member = prepared.record()
             check(member["group_id"] == target.group_id)
@@ -113,36 +115,43 @@ class OriginalMemberGraph:
             check(
                 type(receipt) is dict
                 and set(receipt)
-                == {
-                    "namespace",
-                    "container_id",
-                    "sandbox_id",
-                    "kind",
-                    "runtime",
-                    "pod_namespace",
-                    "pod_name",
-                    "pod_uid",
-                    "container_name",
-                    "container_record_sha256",
-                    "sandbox_record_sha256",
-                }
+                == (
+                    {
+                        "namespace",
+                        "container_id",
+                        "sandbox_id",
+                        "kind",
+                        "runtime",
+                        "pod_namespace",
+                        "pod_name",
+                        "pod_uid",
+                        "container_name",
+                        "container_record_sha256",
+                        "sandbox_record_sha256",
+                    }
+                    - (
+                        {"sandbox_id", "container_name"}
+                        if type(self.target) is SandboxMemberTarget
+                        else set()
+                    )
+                )
             )
             check(self.transport_policy == self._transport_policy())
-            check(
-                receipt["namespace"] == "k8s.io"
-                and receipt["container_id"] == self.target.container_id
-            )
+            check(receipt["namespace"] == "k8s.io")
+            sha(receipt["container_id"])
+            if type(self.target) is RuntimeTarget:
+                check(receipt["container_id"] == self.target.container_id)
             check(
                 receipt["pod_uid"] == self.target.pod_uid
                 and receipt["pod_namespace"] == self.target.binding.namespace.name
             )
-            check(
-                receipt["kind"] == "container"
-                and receipt["runtime"] == "io.containerd.gpu-platform.v1"
-                and receipt["container_name"] == "engine"
-            )
+            check(receipt["runtime"] == "io.containerd.gpu-platform.v1")
+            if type(self.target) is SandboxMemberTarget:
+                check(receipt["kind"] == "sandbox")
+            else:
+                check(receipt["kind"] == "container" and receipt["container_name"] == "engine")
+                sha(receipt["sandbox_id"])
             name(receipt["pod_name"])
-            sha(receipt["sandbox_id"])
             sha(receipt["container_record_sha256"])
             sha(receipt["sandbox_record_sha256"])
             self.receipt = canonical(receipt)

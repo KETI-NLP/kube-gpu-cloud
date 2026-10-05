@@ -1,5 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.328 [pause 중앙 준비·원래 sandbox 신원](../../design/runtime-sandbox-member-v0328.md)의
+[증거](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json)는 fixed source/최종 terminal/초기 실패를 구분한다.
+동일 runtimeClass의 pause는 GPU engine 권한이 아니며 independent typed target와 원래 두 store/TLS owner graph를
+사용한다. 중앙 준비 read·metadata mutex/lease·receipt/hash는 sole native creator/fence/반환 권위가 아니다.
+응답 유실/철회/graph 손실의 lost flag는 metadata lock 안에서 고정하고 receipt를 보존한다. 새 준비를 native 재실행이나
+전체 manager crash 복구로 사용하지 않는다. 기존 journal Owned/Known/Unresolved cleanup/recovery에는 생성 전
+NewAdmission graph를 재적용하지 않는다. Unknown 예약/Credit/slot을 지우거나 새 프로젝트로 우회하지 않는다.
+초기 sandbox EPERM 시험은 terminal 확인 뒤 실패 원문을 보존하고, 허용된 로컬 IPC fixture 범위에서 최종 source를
+검증한다. 실제 node 권한 확대/daemon restart/cluster 변경이 아니다. 이번 actual pilot/host/node/runtime/Secret/
+자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 새 /tmp PG만 사용하며 보호63/원본11/동결45/raw/
+원래 Go manifests를 보존한다. 실제 설치의 pair 교체·pause/app process/socket/FD/memory·restart/rollback 영향은
+기존 exact pilot 승인과 대조하고 RC 부하로 수용한다. 동일 범위 승인은 반복하지 않는다.
+다음 bounded CPU/OCI/image/native pause 권한·same installer/source/기존 journal·manager 기존 복구/GPU provider→
+실제 GPU/LWS 비영 정산/다중 노드→같은 offline P2/P3다. 첫 배포판은 미완료다.
+
+## v0.327 이력
+
 v0.327 [GPU 앱 CID-owned shim·같은 build pair](../../design/runtime-grouping-v0327.md)의
 [증거](../../evidence/runtime-grouping-v0327-2026-10-05.json)는 fixed source/terminal·paired artifact input/hash·보호 자료를
 우선한다. `--build-architecture`는 compile만 하고 node install/serve/mount/GPU/managed DB를 바꾸지 않는다.

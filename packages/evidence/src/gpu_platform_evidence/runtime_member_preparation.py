@@ -45,7 +45,15 @@ def response(value, query):
     permission.check(value["binding_sha256"] == ref["binding_sha256"])
     uuid(value["deployment_id"])
     permission.timestamp(value["observed_at"])
-    member = value["member"]
+    validate_member(value["member"], ref)
+    permission.check(len(canonical(value)) <= 524288)
+    permission.check(value["permission_current"] is True and value["ownership_current"] is True)
+    permission.check(all(value[name] is False for name in permission.CEILING))
+    return value
+
+
+def validate_member(member, ref):
+    """Same approved LWS/node/template identity for app and independent pause reads."""
     permission.check(
         type(member) is dict
         and set(member)
@@ -76,7 +84,4 @@ def response(value, query):
     permission.check(type(template["metadata"]) is dict and type(template["spec"]) is dict)
     sha(member["template_sha256"])
     permission.check(digest(template) == member["template_sha256"])
-    permission.check(len(canonical(value)) <= 524288)
-    permission.check(value["permission_current"] is True and value["ownership_current"] is True)
-    permission.check(all(value[name] is False for name in permission.CEILING))
-    return value
+    return member

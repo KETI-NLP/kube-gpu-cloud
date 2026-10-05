@@ -1,0 +1,157 @@
+"""Independent pre-CID pause identity and current preparation; no GPU/native grant.
+
+Installation must retain its original creator lease, store receipt and current
+native rights. This class cannot create/run/delete a pause or release GPU holds.
+There is deliberately no RuntimeTarget, allocation plan, fake CID or GPU0.
+"""
+
+import os
+import threading
+from dataclasses import dataclass
+from datetime import datetime
+
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence.allocation_lifecycle import NodeScope
+from gpu_platform_evidence.node_observation import uuid
+from gpu_platform_evidence.runtime_sandbox_preparation import TARGET_PROFILE
+
+from gpu_platform_agent.scoped_runtime_guard import aware
+
+
+class SandboxPreparationError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeOriginalSandboxUnavailable")
+
+
+def check(value):
+    if not value:
+        raise SandboxPreparationError()
+
+
+@dataclass(frozen=True, repr=False)
+class SandboxMemberTarget:
+    binding: WorkloadBinding
+    group_id: str
+    generation: int
+    rank: int
+    boot_id: str
+    pod_uid: str
+    start_before: datetime
+
+    def __post_init__(self):
+        try:
+            check(type(self.binding) is WorkloadBinding and len(self.binding.nodes) == 2)
+            check(self.binding.queue is not None and self.binding.runtime_class is not None)
+            for value in (self.group_id, self.boot_id, self.pod_uid):
+                uuid(value)
+            check(type(self.generation) is int and 1 <= self.generation < 2**63)
+            check(type(self.rank) is int and self.rank in {0, 1})
+            check(self.binding.issued_at <= aware(self.start_before) < self.binding.deadline)
+        except Exception:
+            raise SandboxPreparationError() from None
+
+    def __repr__(self):
+        return "SandboxMemberTarget()"
+
+    @property
+    def scope(self):
+        return NodeScope(
+            str(self.binding.cluster_uid), str(self.binding.nodes[self.rank].uid), self.boot_id
+        )
+
+    def record(self):
+        return {
+            "profile": TARGET_PROFILE,
+            "binding": self.binding.model_dump(mode="json"),
+            "group_id": self.group_id,
+            "generation": self.generation,
+            "rank": self.rank,
+            "boot_id": self.boot_id,
+            "pod_uid": self.pod_uid,
+            "start_before": aware(self.start_before).isoformat(),
+        }
+
+    @property
+    def sha256(self):
+        return digest(self.record())
+
+
+class OriginalSandboxMemberPreparation:
+    """Same installer lease + repeated central/TLS identity, not an executor.
+
+    One original receipt is accepted once; exact replays recheck current only.
+    Failure consumes that attempt;
+    immutable old metadata stays retained, with no fresh identity/retry fallback.
+    Every later admission preparation rechecks central state and original graph.
+    Cleanup/recovery must use its own existing journal, not this NewAdmission gate.
+    """
+
+    def __init__(self, target, remote, upstream, *, creation_lease, current):
+        from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
+        from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
+
+        try:
+            check(type(target) is SandboxMemberTarget and type(remote) is RuntimePermissionRemote)
+            check(callable(creation_lease) and callable(current))
+            self.target, self.remote = target, remote
+            self.creation_lease, self.original_current = creation_lease, current
+            self.pid = os.getpid()
+            self.mutex = threading.RLock()  # identity only, NOT a native/fence lease
+            self.policy = self._policy()
+            self.lost = False
+            with creation_lease(target):
+                self._original()
+                self.prepared = remote.prepare_member(target, current=self._original)
+                self.graph = OriginalMemberGraph(target, self.prepared, upstream)
+                self._original()
+            self.composition = self.prepared, self.graph
+        except Exception:
+            raise SandboxPreparationError() from None
+
+    def __repr__(self):
+        return "OriginalSandboxMemberPreparation()"
+
+    def _policy(self):
+        return self.target.sha256, self.remote, self.creation_lease, self.original_current, self.pid
+
+    def _original(self):
+        check(os.getpid() == self.pid and self.policy == self._policy() and not self.lost)
+        self.original_current()
+
+    def _refresh(self):
+        check(self.composition == (self.prepared, self.graph))
+        self._original()
+        self.graph.current()
+        prepared = self.remote.prepare_member(self.target, current=self._original)
+        check(prepared == self.prepared)
+        self.graph.current()
+        self._original()
+
+    def accept(self, receipt):
+        check(os.getpid() == self.pid)
+        with self.mutex:
+            try:
+                with self.creation_lease(self.target):
+                    self._original()
+                    if self.graph.attempted:
+                        check(canonical(receipt) == self.graph.receipt)
+                    else:
+                        self.graph.accept(receipt)
+                    self._refresh()
+            except Exception:
+                # Latch BEFORE releasing metadata lock to a competing reader.
+                # Only existing journal recovery may handle uncertain admission.
+                self.lost = True
+                raise SandboxPreparationError() from None
+
+    def current(self):
+        check(os.getpid() == self.pid)
+        with self.mutex:
+            try:
+                with self.creation_lease(self.target):
+                    check(self.graph.attempted and self.graph.receipt is not None)
+                    self._refresh()
+            except Exception:
+                self.lost = True
+                raise SandboxPreparationError() from None
