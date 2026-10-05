@@ -33,6 +33,7 @@ from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
 from gpu_platform_evidence import canonical, digest
 from runtime_member_fixture import member_fixture
 from runtime_sandbox_kernel_fixture import configure_kernel
+from runtime_sandbox_process_fixture import configure_process
 from test_administration import membership
 from test_runtime_permission_api import counts
 from test_runtime_sandbox_member import placement_case as placement_case
@@ -185,7 +186,9 @@ def configure(s, monkeypatch):
         s["arguments"].update(
             expected_spec_sha256=policy.spec_sha256, deadline_anchor_sha256=os["plan"].anchor_sha256
         )
-    return configure_kernel(s, monkeypatch)
+    configure_kernel(s, monkeypatch)
+    configure_process(s, monkeypatch)
+    return s
 
 
 @pytest.fixture
@@ -238,7 +241,8 @@ def test_CPU_prepare_without_deadline_then_same_units_guard_and_signed_restart(h
             assert not retained.invoke("create")["native_invoked"]
             assert retained.invoke("start")["native_invoked"]
         assert len(s["unit_calls"]) == 2
-    assert first.calls(s["root"]) == ["create", "start"] and counts(h) == before
+    assert [v for v in first.calls(s["root"]) if v != "state"] == ["create", "start"]
+    assert "state" in first.calls(s["root"]) and counts(h) == before
 
 
 @pytest.mark.parametrize(
@@ -454,7 +458,7 @@ def test_CPU_owned_stop_after_new_admission_loss_no_release_or_reentry(h, setup)
                 assert result["native_invoked"] and not result["release_verified"]
             with pytest.raises(RuntimeHandlerError):
                 retained.invoke("start")
-    assert first.calls(s["root"]) == ["create", "kill"]
+    assert [v for v in first.calls(s["root"]) if v != "state"] == ["create", "kill"]
 
 
 def test_CPU_legacy_authority_cannot_acquire_unit_lease(base):
@@ -625,4 +629,4 @@ def test_CPU_original_first_source_installs_retained_units_before_native_and_kee
             with launch.scope(authorizer, pid, launch.argv(s)) as (handler, _):
                 assert len(s["unit_calls"]) == 2
                 assert handler.invoke("create")["native_invoked"]
-            assert first.calls(s["root"]) == ["create"]
+            assert [v for v in first.calls(s["root"]) if v != "state"] == ["create"]

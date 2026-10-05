@@ -129,6 +129,7 @@ class RuntimeDispatchAuthority:
         self.native_deadline_gate = native_deadline_gate
         self.sandbox_kernel_custody = None
         self.sandbox_anchor_custody = None
+        self.sandbox_native_reader = None
         self.sandbox_preparation = sandbox_preparation
         self.sandbox_recovery_only = sandbox_recovery_only
         self.sandbox_mode_pin = sandbox_recovery_only
@@ -158,6 +159,8 @@ class RuntimeDispatchAuthority:
     def close(self):
         with self.mutex:
             if not self.closed:
+                if self.sandbox_native_reader is not None:
+                    self.sandbox_native_reader.close()
                 if self.sandbox_kernel_custody is not None:
                     self.sandbox_kernel_custody.close()
                     self.sandbox_kernel_custody = None
@@ -179,6 +182,13 @@ class RuntimeDispatchAuthority:
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(custody_sha256 == self.journal.binding["custody_sha256"])
 
+    def native_created(self, native):
+        """Same fixed native transport's code-zero Create, before result receipt."""
+        reader = self.sandbox_native_reader
+        if reader is not None:
+            check(reader.native is native)
+            reader.after_create()
+
     @contextmanager
     def lease(self, target, operation):
         with self.mutex:
@@ -194,7 +204,23 @@ class RuntimeDispatchAuthority:
                 if plan is not None:
                     permitted |= contract.UNIT_OPERATIONS
                 check(operation in permitted)
-            self.journal.state()  # retained history checked even for a fresh State
+            state = self.journal.state()  # retained history checked even for a fresh State
+            if (
+                self.sandbox_native_reader is not None
+                or state["operations"].get("create", {}).get("process_identity_required") is True
+            ):
+                from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
+                from gpu_platform_agent.runtime_sandbox_process import SandboxNativeCurrentReader
+
+                reader = self.sandbox_native_reader
+                check(type(reader) is SandboxNativeCurrentReader)
+                assert reader is not None
+                check(
+                    self.current_reader is reader
+                    or type(self.current_reader) is CentralRuntimePermissions
+                    and self.current_reader.original_reader is reader
+                )
+                reader._check()
             with ExitStack() as stack:
                 if type(target) is SandboxExecutionTarget:
                     # Original installer lease spans reads, intent, I/O and
@@ -311,7 +337,16 @@ class _Lease:
         journal.append(
             "Dispatch",
             contract.operation_id(journal.binding, self.operation),
-            {"operation": self.operation, "target_sha256": self.target.sha256},
+            {
+                "operation": self.operation,
+                "target_sha256": self.target.sha256,
+                **(
+                    {"process_identity_profile": "original-sandbox-native-process/v1"}
+                    if self.operation == "create"
+                    and self.authority.sandbox_native_reader is not None
+                    else {}
+                ),
+            },
         )
 
     def finish(self, code):

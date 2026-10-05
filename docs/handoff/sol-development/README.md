@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.341:** [CPU 최초 kernel capture](../../design/runtime-sandbox-kernel-capture-v0341.md)/
+**최신 v0.342:** [CPU native State·원래 process](../../design/runtime-sandbox-process-v0342.md)/
+[검증](../../evidence/runtime-sandbox-process-v0342-2026-10-06.json). same first/restore·기존 중앙 AND/
+signed journal에 최초 Create의 process 원문·State/Start 대조를 연결했다. exec와 PID 재사용을 구분하고
+State 권한 재귀를 막는다. Known/Owned·원래 Unresolved·native/source/독립 deadline/fence·회계 경계를
+유지한다. source10·관련17파일/5shard·전체9,065 수집만·실제 결과/static/offline/보호/종료는 검증을 따른다.
+초기64/48/TEST 호출 오류16·보완28통과는 보존·합계 제외다. actual read-only normal/memfd pidfd와
+fixture positive CPU child/OS/native rights를 구분하며 pause/runc·독립 집행/GPU/pilot 수용은 아니다.
+첫 배포판 미완료·보존35DB 변경0다. 다음 actual native producer/독립 OS 집행·client/manager 복구/
+철회/부하·자연 Begin/Finish → actual GPU/LWS·같은 offline P2/P3·고정 전체 RC다.
+
+최종 관련 수집/실행/통과682/682/682·실패/오류/건너뜀0·5shard exit0며 새28은 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,065건은 수집만이다.
+
+**v0.341 이력:** [CPU 최초 kernel capture](../../design/runtime-sandbox-kernel-capture-v0341.md)/
 [검증](../../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json). 새 CPU OS intent/원래 첫 효과의
 anchor pidfd/cgroup2 보유·서명 원문·같은 handle의 timer/full custody 이전을 기존 first installer에 자동
 연결했다. 원문 전 성공 receipt를 거절하며 복구/Known에 새 capture·양성 provider/원장/회계를 넣지 않는다.

@@ -27,6 +27,8 @@ from gpu_platform_agent import scoped_runtime_guard as guard
 from gpu_platform_agent.node_runtime import bounded_output
 from gpu_platform_agent.strict_json import decode_json
 
+_CREATE_COMPLETION = object()  # Same local transport frame, NOT a credential/grant.
+
 
 class NativeTransportError(ValueError):
     def __init__(self):
@@ -246,6 +248,7 @@ class ScopedRunc:
                 )
             self.cri = cri
             self._cri_stdio = ContextVar("original-cri-stdio", default=None)
+            self._create_completion = ContextVar("original-native-create-completion", default=None)
         except Exception:
             raise NativeTransportError() from None
 
@@ -473,6 +476,14 @@ class _Native:
                     require(type(value) is dict and value.get("id") == target.container_id)
                     require(value.get("bundle") == owner.bundle)
                     return guard.RuntimeState(value["id"], value["status"], value["pid"])
+                if operation == "create" and code == 0:
+                    completed = getattr(owner.authority, "native_created", None)
+                    if completed is not None:
+                        token = owner._create_completion.set(_CREATE_COMPLETION)
+                        try:
+                            completed(owner)
+                        finally:
+                            owner._create_completion.reset(token)
                 return code
         except Exception:
             raise NativeTransportError() from None

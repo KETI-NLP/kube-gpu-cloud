@@ -225,6 +225,10 @@ def create_sandbox(
                 create=True,
             )
             native.authority = authority
+            if plan is not None:
+                from gpu_platform_agent.runtime_sandbox_process import SandboxNativeCurrentReader
+
+                SandboxNativeCurrentReader(authority, native, clock=clock)
             if permission_remote is not None:
                 # Must precede handler construction: CPU handler pins its reader.
                 permissions = CentralRuntimePermissions(

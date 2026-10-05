@@ -1,5 +1,27 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.342 [CPU native State·원래 process 연결](../../design/runtime-sandbox-process-v0342.md)/
+[검증](../../evidence/runtime-sandbox-process-v0342-2026-10-06.json)을 우선한다. OS plan이 있는 same first/
+restore의 reader·기존 중앙 AND wrapper와 원래 code-zero Create의 process marker/원문/receipt 순서를
+연결했다. Start는 original pidfd/incarnation·7namespace·정확한 cgroup2 inode/State를 대조하고
+State 권한 재귀를 분리한다. exec/익명 실행 파일과 PID 교체를 혼동하지 않는다. Known/Owned·Unresolved·
+현재 native/source/독립 deadline/fence·기존 회계를 유지한다. fixture/서명/State는 권위를 만들지 않는다.
+source10·관련17파일/5shard·전체9,065 수집만·실제 결과/static/offline/보호/종료는 검증을 따른다.
+초기64/48/TEST 호출 오류16과 보완28통과는 보존·합계 제외다. actual kernel read-only와 TEST CPU child/
+OS/권한을 구분하며 실제 pause/runc/독립 집행/pilot/GPU 수용은 아니다. 보존35DB 변경0·첫 배포판 미완료다.
+
+최종 관련 수집/실행/통과682/682/682·실패/오류/건너뜀0·5shard terminal exit0며 새28은 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,065 수집만과 구분한다.
+
+**다음 P1-O3:** 실제 mandatory native permission/ownership/독립 OS 집행 producer·same first/restore/
+client lifetime/manager 복구·철회/경쟁/부하·자연 Begin/Finish → actual GPU allocation/fence/Open·LWS 비영
+정산·다중 노드 학습/추론/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker → P3 실제 장애/
+upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 이 필수 dependency를 목표의 좁은 대안으로 바꾸지 않는다.
+완료한 원래 process 연결이나 같은 승인 요청은 반복하지 않는다.
+
+## v0.341 이력
+
 2026-10-06 v0.341 [CPU 최초 kernel capture](../../design/runtime-sandbox-kernel-capture-v0341.md)/
 [검증](../../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json)을 우선한다. 새 CPU OS intent의
 필수 marker, anchor 첫 효과의 pidfd/cgroup2 보유·서명 원문, 같은 held handle의 timer/full custody 이전을

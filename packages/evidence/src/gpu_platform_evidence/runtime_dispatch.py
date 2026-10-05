@@ -8,6 +8,8 @@ from gpu_platform_evidence.boundary_events import verify_signed
 from gpu_platform_evidence.node_observation import ZERO, require, sha, shape, uuid
 from gpu_platform_evidence.runtime_sandbox_kernel import ANCHOR_PROFILE, anchor_snapshot
 from gpu_platform_evidence.runtime_sandbox_kernel import snapshot as kernel_snapshot
+from gpu_platform_evidence.runtime_sandbox_process import PROFILE as PROCESS_PROFILE
+from gpu_platform_evidence.runtime_sandbox_process import snapshot as process_snapshot
 
 PROFILE = "scoped-native-dispatch-v1"
 JOURNAL = b"gpu-platform:scoped-native-dispatch:v1\0"
@@ -82,6 +84,10 @@ def anchor_record_id(binding, value):
     return digest({"scope": binding, "kind": "SandboxDeadlineAnchor", "snapshot": digest(value)})
 
 
+def process_record_id(binding, value):
+    return digest({"scope": binding, "kind": "SandboxProcess", "snapshot": digest(value)})
+
+
 def replay(bundle, binding, journal_key, expected_head=None):
     scope(binding)
     sha(journal_key)
@@ -99,6 +105,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     allocation_snapshots: list = []
     deadline_kernel = None
     deadline_anchor = None
+    sandbox_process = None
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
         shape(
@@ -119,7 +126,18 @@ def replay(bundle, binding, journal_key, expected_head=None):
         require(body["payload_sha256"] == digest(body["payload"]))
         payload, op = body["payload"], body["operation_id"]
         sha(op)
-        if body["kind"] == "SandboxDeadlineAnchor":
+        if body["kind"] == "SandboxProcess":
+            process_snapshot(payload)
+            require(sandbox_process is None)
+            require(payload["target_sha256"] == binding["target_sha256"])
+            require(payload["custody_sha256"] == binding["custody_sha256"])
+            require(payload["process"]["boot_id"] == binding["boot_id"])
+            require(op == process_record_id(binding, payload))
+            owner = operations.get("create", {})
+            require(owner.get("process_identity_required") is True and owner["exit_code"] is None)
+            require(not operations.keys() & (NATIVE_OPERATIONS - {"create"}))
+            sandbox_process = payload
+        elif body["kind"] == "SandboxDeadlineAnchor":
             anchor_snapshot(payload)
             require(
                 deadline_anchor is None and not operations.keys() & (NATIVE_OPERATIONS | UNIT_STOPS)
@@ -249,7 +267,17 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     owner = operations.get("deadline-" + role, {})
                     require(role in owner.get("invocations", {}))
             else:
-                shape(payload, "operation target_sha256")
+                process_required = "process_identity_profile" in payload
+                shape(
+                    payload,
+                    "operation target_sha256"
+                    + (" process_identity_profile" if process_required else ""),
+                )
+                if process_required:
+                    require(
+                        operation == "create"
+                        and payload["process_identity_profile"] == PROCESS_PROFILE
+                    )
             require(
                 payload["target_sha256"] == binding["target_sha256"]
                 and op == operation_id(binding, operation)
@@ -275,7 +303,11 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     )
                 if operation == "start":
                     require(operations.get("create", {}).get("exit_code") == 0)
+                    if operations["create"].get("process_identity_required") is True:
+                        require(sandbox_process is not None)
             operations[operation] = {"operation_id": op, "exit_code": None}
+            if operation == "create" and process_required:
+                operations[operation]["process_identity_required"] = True
             if operation in DEVICE_OPERATIONS:
                 operations[operation].update(
                     plan_sha256=payload["plan_sha256"],
@@ -363,6 +395,12 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(entry["operation_id"] == op and entry["exit_code"] is None)
             code = payload["exit_code"]
             require(type(code) is int and 0 <= code <= 255)
+            if (
+                operation == "create"
+                and code == 0
+                and entry.get("process_identity_required") is True
+            ):
+                require(sandbox_process is not None)
             if operation in DEVICE_OPERATIONS:
                 require(
                     code == 0
@@ -406,4 +444,6 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["deadline_kernel"] = deadline_kernel
     if deadline_anchor is not None:
         result["deadline_anchor"] = deadline_anchor
+    if sandbox_process is not None:
+        result["sandbox_process"] = sandbox_process
     return result

@@ -1,5 +1,23 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.342 [CPU native State·원래 process](runtime-sandbox-process-v0342.md)/
+[검증](../evidence/runtime-sandbox-process-v0342-2026-10-06.json): same first/restore와 기존 중앙 AND/
+signed journal에 필수 native State 연결을 조립했다. 최초 code-zero Create에서만 original process
+marker/원문/receipt를 보존하고 Start/복구는 같은 pidfd·kernel incarnation·cgroup inode/State를 대조한다.
+State 재귀를 분리하며 exec/익명 실행 파일을 PID 재사용으로 해석하지 않는다. Known/Owned는 live PID/
+새 source를 요구하지 않고 유실은 원래 Unresolved다. 현재 권한/독립 native bit·회계/Unknown을 유지한다.
+새 권위·key·회계·양성 provider가 없다. source10·관련17파일/5shard·전체9,065 수집만·실제 결과는 검증을
+따른다. 초기64/48/TEST 호출 이름 실패16·보완28통과는 보존·합계 제외다. actual read-only kernel과
+fixture positive CPU child/OS/native rights를 구분하며 실제 pause/runc/독립 집행/GPU/pilot 수용은 아니다.
+첫 팀 배포판 미완료다. 다음 actual native producer/독립 OS 집행·same client/manager 복구·철회/부하/
+자연 Begin/Finish → actual GPU allocation/fence/Open/LWS 정산·다중 노드 → 같은 offline P2/P3·전체 RC다.
+필수 dependency를 목표의 좁은 대안으로 바꾸지 않으며 같은 승인/완료한 연결을 반복하지 않는다.
+최종 source10·관련 수집/실행/통과682/682/682·실패/오류/건너뜀0·5shard exit0며 새28은 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,065 수집만을 전체 회귀나 actual 독립 집행 수용으로 올리지 않는다.
+
+## v0.341 이력
+
 2026-10-06 v0.341 [CPU 최초 kernel capture](runtime-sandbox-kernel-capture-v0341.md)/
 [검증](../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json): 기존 first/OS installer가 새 CPU
 intent의 kernel 신원 필수를 보존하고 원래 첫 효과의 anchor 신원을 같은 signed journal에 기록한다.

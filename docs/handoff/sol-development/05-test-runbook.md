@@ -1,5 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.342 [설계](../../design/runtime-sandbox-process-v0342.md)/
+[검증](../../evidence/runtime-sandbox-process-v0342-2026-10-06.json): `/tmp/gp342final.QkvoRqsW`0700의
+고정 source10·관련17파일/5개 비중복 shard terminal/JUnit/log와 전체370파일9,065 **수집만**을 대조한다.
+초기 `/tmp/gp342.jNt2dxXF` 64실행/48통과/TEST 호출 이름 실패16·보완28통과는 보존·최종 합계 제외다.
+같은 실제 fixture host에서 local normal/memfd sleep pidfd와 새 /tmp PG/API/current auth/원래 caller/
+서명 원장을 검사한다. positive CPU child/cgroup2/OS/native rights는 fixture이며 실제 pause/runc/
+독립 집행/GPU/pilot 수용이 아니다. live 시험 중 source 편집/세션 재시작이 없으며 같은 host/PID1의
+종료·무관한 프로세스 변경0·static/offline/wheel-only/protected/문서를 대조한다. 보존35DB는 건드리지 않는다.
+최종 관련 수집/실행/통과682/682/682·실패/오류/건너뜀0·332/64/46/140/100 terminal exit0며 새28은 포함한다.
+Ruff/format10/mypy7·fresh offline wheel7/dependency31/console27·wheel-only10module/574payload와
+process contract5module·보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한
+pytest 관측1/변경0을 확인했다. 전체9,065는 수집만이다.
+다음 actual native producer/독립 OS 집행·client/manager 복구·철회/부하/자연 Begin/Finish·actual GPU/LWS·
+같은 offline P2/P3·전체 RC는 미완료다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_process.py tests/test_runtime_sandbox_deadline_install.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.341 이력
+
 v0.341 [설계](../../design/runtime-sandbox-kernel-capture-v0341.md)/
 [검증](../../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json): 최종 `/tmp/gp341final.I52p2And`0700의
 source9·관련11파일/3개 비중복 shard terminal/JUnit/log와 전체369파일9,037 **수집만**을 대조한다.

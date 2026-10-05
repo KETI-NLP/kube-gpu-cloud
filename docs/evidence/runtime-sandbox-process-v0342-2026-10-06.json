@@ -1,0 +1,349 @@
+{
+  "version": "0.342",
+  "date_kst": "2026-10-06",
+  "source_commit_base": "45570b595c9cf45e4744d96dff0e02d1173a1bf3",
+  "db_schema": "062",
+  "private_root": "/tmp/gp342final.QkvoRqsW",
+  "source_fixed_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_bootstrap.py": "50535525c3909c41d1bc965c9a04b8dabd65091bdf865bf8f051f2471c643aab",
+    "packages/agent/src/gpu_platform_agent/runtime_dispatch_journal.py": "5e7635dfdb4f805e8efd7cd8c9eb42c06f6fc740aedf970a04561b4728931892",
+    "packages/agent/src/gpu_platform_agent/runtime_sandbox_process.py": "6419ad550ecda10439d2372eb153f82eb2c00cc0008a056ec9a5809c65fa04ee",
+    "packages/agent/src/gpu_platform_agent/runtime_sandbox_provision.py": "99ab3ad90893d4d8fb18e2aedac80198f9c844989a5553cba034f59260c1a56f",
+    "packages/agent/src/gpu_platform_agent/scoped_runc.py": "66e40ba51ea4ae9b33e18e4968aafe941a2a14ddb3d82088fa65089b1cb2a9b7",
+    "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py": "fe9d566d324a2ab35f8b375fb1cdb2b7ac469f68ec6694e663e36d25f3cae2c3",
+    "packages/evidence/src/gpu_platform_evidence/runtime_sandbox_process.py": "d9d7db195bf33b7090566ea578d4c8e3679e33728afe2da7c817be6b9a3b365a",
+    "tests/runtime_sandbox_process_fixture.py": "957a620ffc33e847cbbbdcc491e5ca285b8ab4e77fe5bbf5be7fe13b2d28f8f8",
+    "tests/test_runtime_sandbox_deadline_install.py": "347f84b4d0b90224af40e28a3b94810d946218f5f0e1116531d90306363aec01",
+    "tests/test_runtime_sandbox_process.py": "3f692032da3694fadb208ab603df9c9baed03e73aa0db877b6c12c7c87ac12b7"
+  },
+  "related": {
+    "collected": 682,
+    "executed": 682,
+    "passed": 682,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "disjoint_groups": [
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_dispatch_journal.py",
+          "tests/test_runtime_deadline_gate.py",
+          "tests/test_systemd_deadline.py",
+          "tests/test_systemd_deadline_install.py",
+          "tests/test_oci_deadline.py",
+          "tests/test_runtime_bootstrap.py",
+          "tests/test_runtime_sandbox_execution.py"
+        ],
+        "collected": 332,
+        "executed": 332,
+        "passed": 332,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 42.588,
+        "junit_sha256": "1b7d5acaf3f212249fb73ac46bf6a3358d61082d36b40df400da47f60063b4d7",
+        "log_sha256": "8bab731f138bf58aa19f816c33f44eedfc13011620070b779292d8cb8e33ea5e",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_sandbox_deadline_install.py",
+          "tests/test_runtime_sandbox_kernel_install.py",
+          "tests/test_runtime_sandbox_kernel_capture.py"
+        ],
+        "collected": 64,
+        "executed": 64,
+        "passed": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 517.2,
+        "junit_sha256": "aac823b21a39132de512dfc2b8c54f7ddbaf6ab2c84d2f072cb178bdb616dda2",
+        "log_sha256": "e7ad9518b874296fcc9187565c8294bd3a3d171a17846155b1994fba58142b38",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_sandbox_kernel.py"
+        ],
+        "collected": 46,
+        "executed": 46,
+        "passed": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 1.051,
+        "junit_sha256": "a5cab666189590b4c7e042ca4ba8212432abefca85d0601eda21265924e23e9d",
+        "log_sha256": "1783391e4701215d03d6c5f95df2b5cdf9e3cdc77a81ef04ed7b54cb5f7961ac",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_sandbox_process.py",
+          "tests/test_native_runtime_state.py",
+          "tests/test_scoped_runc.py"
+        ],
+        "collected": 140,
+        "executed": 140,
+        "passed": 140,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 18.505,
+        "junit_sha256": "464301e63711cbbafe30a3dbac6c7cbc4bf7f875a4c6595c212081905c48d9e4",
+        "log_sha256": "caa359200f9cb0f645e957ff1a83befbc5fdcfc91061094e96d8646d8e83f287",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_sandbox_provision.py",
+          "tests/test_runtime_sandbox_central_install.py",
+          "tests/test_runtime_permission_reader.py"
+        ],
+        "collected": 100,
+        "executed": 100,
+        "passed": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 437.902,
+        "junit_sha256": "0bfb69221825f868634711ace904fd81d58d2f01dc8f144269fad7a457b00396",
+        "log_sha256": "ef8742f49d27787dad13a8ac53b4a035f05aee1d70471275369b580bce69e872",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      }
+    ],
+    "test_files": [
+      "tests/test_runtime_dispatch_journal.py",
+      "tests/test_runtime_deadline_gate.py",
+      "tests/test_systemd_deadline.py",
+      "tests/test_systemd_deadline_install.py",
+      "tests/test_oci_deadline.py",
+      "tests/test_runtime_bootstrap.py",
+      "tests/test_runtime_sandbox_execution.py",
+      "tests/test_runtime_sandbox_deadline_install.py",
+      "tests/test_runtime_sandbox_kernel_install.py",
+      "tests/test_runtime_sandbox_kernel_capture.py",
+      "tests/test_runtime_sandbox_kernel.py",
+      "tests/test_runtime_sandbox_process.py",
+      "tests/test_native_runtime_state.py",
+      "tests/test_scoped_runc.py",
+      "tests/test_runtime_sandbox_provision.py",
+      "tests/test_runtime_sandbox_central_install.py",
+      "tests/test_runtime_permission_reader.py"
+    ],
+    "source_fixed_before_after": true,
+    "diagnostic_overlay": false
+  },
+  "whole_suite": {
+    "files": 370,
+    "collected": 9065,
+    "collection_only": true,
+    "executed": 0,
+    "passed": 0,
+    "log_sha256": "57c19e93fe0ce5194f466ee781e5b20a6cf1a0b24f3005a2374f135444942b1d"
+  },
+  "static": {
+    "python_files": 10,
+    "mypy_files": 7,
+    "diff_check": true,
+    "ruff": {
+      "exit_code": 0,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format": {
+      "exit_code": 0,
+      "log_sha256": "5b9f70ad96522f492ef846065642c069b5627379aff2ab3f74acd2e3b9ecfe34"
+    },
+    "mypy": {
+      "exit_code": 0,
+      "log_sha256": "050c52a2b0c61e8b681ef5c485e0bc03340b8d55148e0acef27d744c8be42033"
+    }
+  },
+  "protected": {
+    "SQL_and_lock": 63,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "all_native_Go_source_and_manifests_unchanged": true,
+    "native_tracked_files": 43,
+    "retained35DB_start_migrate": 0
+  },
+  "fresh_offline": {
+    "modules": [
+      "gpu_platform_agent.runtime_sandbox_provision",
+      "gpu_platform_agent.runtime_bootstrap",
+      "gpu_platform_agent.runtime_provision",
+      "gpu_platform_agent.runtime_sandbox_source",
+      "gpu_platform_agent.runtime_handler",
+      "gpu_platform_agent.runtime_sandbox_execution",
+      "gpu_platform_agent.runtime_dispatch_journal",
+      "gpu_platform_agent.scoped_runc",
+      "gpu_platform_agent.runtime_sandbox_inputs",
+      "gpu_platform_agent.runtime_sandbox_launch"
+    ],
+    "fresh_wheel_only": true,
+    "development_bridge": false,
+    "CPU_first_factory_current_caller_clock_key_have_no_defaults": true,
+    "source_wheel_payload_files": 574,
+    "wheels": [
+      {
+        "name": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "bytes": 402954,
+        "sha256": "0254fd2207047364dac1e9eec492b7943c8f6b29b7197d55f7d9c67c036f3b3a"
+      },
+      {
+        "name": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "bytes": 26376,
+        "sha256": "c24de41467c6e85271336a0dc316721ab136e7f00ec9e37b5043e5b6fd260432"
+      },
+      {
+        "name": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "bytes": 13647,
+        "sha256": "26d64a842241db4548e6b7bbf3cb14adb39f338a5f41f9ae16adfa50b012a322"
+      },
+      {
+        "name": "gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "bytes": 35392,
+        "sha256": "e2a6d5e0b939237f943a74081f82735b977fedacf16abc651feb0b2c4e619662"
+      },
+      {
+        "name": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "bytes": 74206,
+        "sha256": "7032a25c1ba68c257d0e427a540caaf18bb7fedcedb6312355446ecc84521e90"
+      },
+      {
+        "name": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "bytes": 626403,
+        "sha256": "8b44fe555a08efe6fb075a050afd9090998b3ae900adbb5f169db41c838d8fe3"
+      },
+      {
+        "name": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "bytes": 14507,
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+      }
+    ],
+    "official_install_report_sha256": "6750bed5c51ceb951ae0b1b19297605a3fb892514b4d27f1de6004918c43d140"
+  },
+  "fresh_wheel_process_contract": {
+    "modules": [
+      "gpu_platform_agent.runtime_sandbox_process",
+      "gpu_platform_evidence.runtime_sandbox_process",
+      "gpu_platform_evidence.runtime_dispatch",
+      "gpu_platform_agent.runtime_sandbox_provision",
+      "gpu_platform_agent.runtime_bootstrap"
+    ],
+    "fresh_wheel_only": true,
+    "development_bridge": false,
+    "closed_process_contract": true,
+    "original_Create_hook_available": true,
+    "OS_or_native_effects": 0,
+    "native_execution_granted": false,
+    "independent_deadline_verified": false,
+    "physical_release_verified": false,
+    "settlement_authorized": false
+  },
+  "fixture_host_cleanup": {
+    "inspection_scope": "same escalated fixture execution host",
+    "pid_namespace": "pid:[4026531836]",
+    "pid1_comm": "systemd",
+    "this_fixture_pytest_processes": 0,
+    "fresh_tmp_PostgreSQL_processes": 0,
+    "this_native_controlfixture_processes": 0,
+    "unrelated_pytest_observed": 1,
+    "unrelated_processes_changed": 0,
+    "retained35DB_start_migrate": 0
+  },
+  "documents": {
+    "docs/design": {
+      "files": 391,
+      "local_links": 3448,
+      "errors": []
+    },
+    "docs/handoff/sol-development": {
+      "files": 9,
+      "local_links": 1212,
+      "errors": []
+    }
+  },
+  "diagnostic_sessions_excluded": [
+    {
+      "private_root": "/tmp/gp342.jNt2dxXF",
+      "executed": 64,
+      "passed": 48,
+      "failures": 16,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "9ecbd193cc3d604e31661c5b98836f8408ef14b057ebfd062d60a53981b70582",
+      "log_sha256": "6db23518e1b10f25b8c7882f808ee80bf0c95f0b1d0ceafed6db4abff46049cb",
+      "included_in_final_total": false
+    },
+    {
+      "private_root": "/tmp/gp342.jNt2dxXF",
+      "executed": 28,
+      "passed": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "420257d0589ba05ecd4460baab9858be75356549a1a6c60be6856030b57c86dc",
+      "log_sha256": "640adfd1883bb6a40375a809f1bf1522810fcad200025e90ae794527329f1178",
+      "included_in_final_total": false
+    }
+  ],
+  "initial_failure_classification": "16 TEST calls-name errors; all raw preserved; not a product authority relaxation",
+  "implementation": [
+    "automatic same CPU first/restore reader before existing central AND wrapper",
+    "same native successful Create frame only; original marker/raw/receipt in existing signed journal",
+    "State permission recursion separated; same original kernel incarnation/pidfd/cgroup2/State for new Start",
+    "normal/anonymous init exec separated from process identity; approved image/OCI remain separate",
+    "Known/Owned do not need live process or NewAdmission; Unresolved is not replayed"
+  ],
+  "evidence_scope": {
+    "actual_local": [
+      "read-only normal and sealed-memfd sleep kernel pidfd continuity/exit",
+      "local API/auth fresh /tmp PostgreSQL; original caller ELF/kernel; signed journal",
+      "fixed-source related regression and fresh offline wheel installation"
+    ],
+    "synthetic_only": [
+      "positive CPU child/State/cgroup2 inode/handles",
+      "systemd units/native execution rights/source/independent deadline",
+      "Pod/TLS/backends where fixtures explicitly supply them"
+    ],
+    "actual_pause_runc_or_independent_OS_enforcement_acceptance": false,
+    "actual_GPU_allocation_fence_LWS_settlement_or_multinode_acceptance": false,
+    "actual_pilot_or_release_candidate_acceptance": false
+  },
+  "changes": {
+    "host_systemd_units_cgroups_nodes_GPU": 0,
+    "cluster_Secret_RBAC_or_workload": 0,
+    "managed_DB": 0,
+    "retained35DB_start_migrate": 0,
+    "SQL001_to_062": 0,
+    "uv_lock": 0,
+    "original11_frozen45_native43_historical_raw": 0,
+    "new_accounting_engine_key_or_journal": 0,
+    "Unknown_credit_call_slot_forced_release": 0
+  },
+  "next_required": [
+    "P1-O3 mandatory native permission/ownership/actual independent OS producer, same first/restore/client/manager lifetime, revocation/race/load/natural Begin-Finish",
+    "actual GPU allocation/fence/Open and LWS nonzero settlement; multinode training/inference, progress/ETA/stop/drain",
+    "same offline P2 official API/CLI/worker user journey",
+    "P3 actual faults/upgrade/backup/restore/RPO/RTO and fixed-source whole RC regression"
+  ],
+  "first_team_release_complete": false,
+  "execution_enabled": false,
+  "allocation_authority_verified": false,
+  "independent_deadline_verified": false,
+  "physical_release_verified": false,
+  "settlement_authorized": false
+}

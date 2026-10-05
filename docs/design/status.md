@@ -1,4 +1,34 @@
-# v0.341 현재 상태 — CPU 최초 OS 효과의 원래 kernel capture
+# v0.342 현재 상태 — CPU native State·원래 process·현재 권한
+
+2026-10-06 KST, 기준 `45570b5`, DB schema062. [설계](runtime-sandbox-process-v0342.md)/
+[검증](../evidence/runtime-sandbox-process-v0342-2026-10-06.json)을 우선한다.
+OS plan이 있는 새 CPU first/서명 복구에 same native State reader를 자동 연결하고 기존 중앙 AND wrapper를
+유지한다. 원래 code-zero Create의 transport frame에서만 exact CID/bundle·kernel PID/start/boot/UID/GID/
+7namespace·정확한 child cgroup2 inode를 대조해 pidfd/FD를 보유한다. 같은 signed journal의 필수 process
+marker→원문→receipt 순서며 State consumer는 원장을 쓰지 않는다. State guard의 권한 재귀를 분리하고
+새 Start/복구는 같은 원문·PID/FD를 대조한다. exec/reparent/익명 실행 파일은 incarnation과 분리하며
+OCI/image 승인은 기존 guard를 유지한다. Known/Owned에는 새 source/live PID를 요구하지 않는다.
+유실은 Unresolved이며 재실행/새 PID 채택·native 권한/독립 deadline/fence 부여·새 회계·Unknown 해제는 없다.
+
+source10·관련17파일/5개 비중복 shard와 전체370파일 **9,065 수집만**을 구분한다. 실제 결과/static/
+fresh offline/보호/종료는 검증을 따른다. 초기 `/tmp/gp342.jNt2dxXF` 64실행/48통과/TEST 호출 이름
+실패16과 보완28통과는 원문 보존·최종 합계 제외다. local read-only normal/memfd sleep pidfd/API/새 /tmp
+PG/원래 caller/서명 원장과 fixture positive CPU child/cgroup2/OS/rights/Pod/TLS를 구분한다. actual pause/runc/
+OS 독립 집행·GPU/pilot/RC 수용이 아니다. host unit/cgroup/node/GPU/Secret/managed DB·보존35DB 변경0다.
+첫 팀 배포판은 미완료다.
+
+최종 관련 수집/실행/통과는 **682/682/682**, 실패/오류/건너뜀0·332/64/46/140/100 모두 terminal exit0다.
+새28은 State140에 포함한다. Ruff/format10/mypy7·fresh offline wheel7/dependency31/console27·wheel-only
+10module/574payload와 process contract5module·보호를 확인했다. 같은 actual fixture host(PID1 systemd)의
+이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다. 전체9,065건은 수집만이다.
+
+**다음 P1-O3:** mandatory native permission/ownership와 실제 독립 OS 집행 producer를 이 same first/
+restore State reader와 결합하고 실제 client lifetime/manager 복구·철회/경쟁/부하·자연 Begin/Finish를
+검증한다. actual GPU allocation/fence/Open·사용자 LWS 비영 정산·다중 노드 학습/추론/진척·ETA/중지/drain
+→ 같은 offline P2 공식 API/CLI/worker → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC가
+필수다. 원래 process 연결을 전체 provider/첫 배포판 완료로 바꾸지 않으며 완료한 조립·같은 승인은 반복하지 않는다.
+
+## v0.341 이력 — CPU 최초 OS 효과의 원래 kernel capture
 
 2026-10-06 KST, 기준 `831daa2`, DB schema062. [설계](runtime-sandbox-kernel-capture-v0341.md)/
 [검증](../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json)을 우선한다.

@@ -399,6 +399,14 @@ def restore(
         native.authority = authority
         handler: RuntimeHandler | SandboxRuntimeHandler
         if sandbox:
+            if plan is not None:
+                from gpu_platform_agent.runtime_sandbox_process import SandboxNativeCurrentReader
+
+                # Preserve old native-only history; empty/new OS histories and
+                # marked Create restore the same original State reader.
+                entry = authority.journal.state()["operations"].get("create")
+                if entry is None or entry.get("process_identity_required") is True:
+                    SandboxNativeCurrentReader(authority, native, clock=clock)
             if "sandbox_permissions" in body:
                 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
 
