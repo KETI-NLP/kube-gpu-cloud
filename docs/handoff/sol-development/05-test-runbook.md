@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.347 [설계](../../design/runtime-sandbox-installation-v0347.md)/
+[검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json): `/tmp/gp347.S1A4ZekI`0700에서
+source5·관련11파일/4shard417 수집·전체373파일9,247 수집만을 terminal/JUnit/hash와 대조한다.
+초기 focus21/18/TEST3은 original Go fixture 미연결, focus23/22/TEST1은 metadata Finish 드라이버 누락이며
+알려진 fixture PID/경로 대조 뒤 Finish만 전달해 drain했다. native 취소/자원 반환은 없고 초기 결과는
+최종 합계 제외다. 집중 보완23도 중복 합산하지 않는다. private wheel-check metaclass 기대 오류를
+offline install 성공과 구분한다. final live source는 고정하고 실제 local kernel/API/새 /tmp PG/ELF와
+TEST Root/PID1/native/OS 권한 양성을 actual CPU/GPU/pilot 수용으로 바꾸지 않는다.
+현재 pilot metadata만 읽기 전용 전후 대조·exec/자원/host/권한/Secret/DB/GPU 변경0·보존35DB 변경0다.
+
+최종 관련417/417/417·실패/오류/건너뜀0·75/52/154/136 원래 terminal exit0다. source5 고정·static5/4·
+fresh offline7wheel/31dependency/27console·wheel-only577payload/typed 계약·보호·같은 fixture host의
+이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest0 관측/변경0를 확인했다. 전체9,247는 수집만이다.
+
+## v0.346 이력
+
 v0.346 [설계](../../design/runtime-original-worker-view-v0346.md)/
 [검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json): 최종 `/tmp/gp346final.pR6N1fV0`0700의
 source6·관련681 수집·전체372파일9,224 수집만을 실제 결과와 대조한다. 초기 `/tmp/gp346focus.ZV09ZUtX`

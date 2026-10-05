@@ -1,4 +1,35 @@
-# v0.346 현재 상태 — 원래 실행 worker view·최초/서명 복구
+# v0.347 현재 상태 — 원래 source 게시·CPU 설치 조립
+
+2026-10-06 KST, 기준 `a203520`, DB schema062.
+[설계](runtime-sandbox-installation-v0347.md)/
+[검증](../evidence/runtime-sandbox-installation-v0347-2026-10-06.json)을 우선한다.
+pre-CID 선언과 post-Start 실제 shim 사이의 순환 의존성을 typed `OriginalSandboxInstaller`로 해소했다.
+기존 Source.Publish에서 accepted receipt/CID·held original Connect·bundle/pin·현재 준비를 대조한 뒤
+concrete reader를 만들어 같은 capture/control/launch/first 경로에 연결한다. 첫 요청 신원 채택·가짜 target/
+양성 callback·namespace 진입·새 key/journal/회계는 없다. authenticated first 전 OS 연결/claim은 하지 않는다.
+source는 unbound reader만 정리하며 기존 native authority에 bind된 자원의 종료는 원래 manager가 맡는다.
+같은 lock의 bind/정리 경쟁·ACK 유실/게시 실패를 검사하고 기존 중앙 AND·회계/Credit/Unknown은 유지한다.
+
+고정 source5·관련11파일/4shard **417 수집**, 전체373파일 **9,247 수집만**과 실제 terminal/JUnit 결과를
+구분한다. 새 집중23 통과는 관련 회귀에 중복 합산하지 않는다. 초기 focus21/18/TEST3 및 focus23/22/TEST1과
+TEST metadata Finish-only drain·private wheel check 기대 오류는 원문 보존·최종 합계 제외다.
+actual local kernel/Go source/ELF/metadata/API/새 /tmp PG와 TEST Root/PID1/native/OS 권한 양성을 구분한다.
+fresh offline7wheel/31dependency/27console·wheel-only577payload와 typed 설치 계약을 확인했다.
+현재 pilot 두 노드 original UID/boot/Ready/helper를 읽기 전용 전후 대조했다. exec·자원/host/권한/Secret/
+managed DB/GPU·보존35DB 변경0이며 SQL001..062/lock·원본11·동결45/native43·역사 raw는 보존한다.
+
+**다음 P1-O3:** 이 조립의 실제 sole creator/source-control 설치 → actual CPU native/armed absolute OS·
+client/agent 단절·원래 manager 재개·자연 Begin/Finish/철회/경쟁/부하 → actual GPU allocation/fence/Open·
+사용자 LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker →
+P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 첫 팀 배포판은 미완료다.
+동일 승인 범위는 환경·구체적 영향을 대조해 진행하며 반복 질문하지 않는다.
+
+최종 관련 수집/실행/통과 **417/417/417**, 실패/오류/건너뜀0·75/52/154/136 모두 원래 terminal exit0다.
+새23은 포함하며 초기/집중 재시험은 제외한다. 같은 제품4/TEST1 고정본에서 모두 다시 실행했다.
+Ruff/format5·mypy4·fresh offline 설치/wheel-only 계약·보호를 확인했다. 같은 fixture host의 이번 pytest/
+새 /tmp PG/native 잔여0·무관한 pytest 관측0/변경0다. 전체9,247는 수집만이며 실제 GPU/전체 RC 수용은 아니다.
+
+## v0.346 이력 — 원래 실행 worker view·최초/서명 복구
 
 2026-10-06 KST, 기준 `e893e8a`, DB schema062.
 [설계](runtime-original-worker-view-v0346.md)/

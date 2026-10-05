@@ -16,6 +16,7 @@ from gpu_platform_agent.runtime_cri_launch import OriginalLaunch
 from gpu_platform_agent.runtime_cri_launch_owner import OriginalLaunchOwner
 from gpu_platform_agent.runtime_daemon_supply import check
 from gpu_platform_agent.runtime_sandbox_inputs import capture, validate_factory
+from gpu_platform_agent.runtime_sandbox_installation import OriginalSandboxInstaller
 
 
 @dataclass(frozen=True, repr=False)
@@ -48,7 +49,11 @@ class OriginalSandboxLaunchInputs:
         check(type(p) is OriginalSandboxMemberPreparation and p.pid == os.getpid())
         check(self.factory["creation_lease"] is p.creation_lease)
         check(type(self.factory["cri"]) is CRINativeOptions)
-        check(callable(self.factory["current_reader"]) and callable(self.factory["clock"]))
+        check(
+            callable(self.factory["current_reader"])
+            or type(self.factory["current_reader"]) is OriginalSandboxInstaller
+        )
+        check(callable(self.factory["clock"]))
         sha(self.expected_spec_sha256)
         sha(self.caller_executable_sha256)
         check(type(self.argv_prefix) is tuple and 0 < len(self.argv_prefix) <= 8)
@@ -79,6 +84,7 @@ class OriginalSandboxLaunchInputs:
 
     def current(self, member):
         check(self.identity() == self._identity)
+        validate_factory(self.factory)
         check(self.factory["preparation"] is member.preparation)
         check(self.factory["creation_lease"] is member.preparation.creation_lease)
 
@@ -86,6 +92,20 @@ class OriginalSandboxLaunchInputs:
         """Metadata publication ONLY; first authenticated worker does genesis."""
         self.current(member)
         endpoint = member.endpoint_reader()
+        factory = dict(self.factory)
+        installer = factory["current_reader"]
+        original = None
+        if type(installer) is OriginalSandboxInstaller:
+            # Original Connect is held before Task.Create and before resolving
+            # the reader. Neither an incoming first caller nor metadata alone
+            # supplies an installation identity.
+            original = member.held.enter_context(endpoint.scope())
+            reader = installer.resolve(
+                member.target, member.preparation, original, self.expected_spec_sha256
+            )
+            member.held.callback(reader.close_unbound)
+            factory["current_reader"] = reader
+            validate_factory(factory)
         handoff = dict(
             directory=endpoint.bundle,
             directory_pin=endpoint.bundle_pin,
@@ -103,11 +123,12 @@ class OriginalSandboxLaunchInputs:
             memory_bytes=self.memory_bytes,
             bundle=endpoint.bundle,
             bundle_pin=endpoint.bundle_pin,
-            current_reader=self.factory["current_reader"],
+            current_reader=factory["current_reader"],
             clock=self.factory["clock"],
             deadline_anchor_sha256=self.factory.get("deadline_anchor_sha256"),
         )
-        original = member.held.enter_context(endpoint.scope())  # BEFORE native Task.Create mutex.
+        if original is None:
+            original = member.held.enter_context(endpoint.scope())  # BEFORE Task.Create mutex.
         member.original, member.plan = original, plan
         listener, path, parent_pin, socket_pin = self.native_inputs
         member.control = PreCreateControl(
@@ -116,7 +137,7 @@ class OriginalSandboxLaunchInputs:
             self.argv_prefix,
             target=member.target,
             handoff=handoff,
-            factory=self.factory,
+            factory=factory,
             listener=listener,
             path=path,
             parent_pin=parent_pin,

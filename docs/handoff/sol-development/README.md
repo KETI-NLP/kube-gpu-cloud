@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.346:** [원래 실행 worker view·최초/서명 복구](../../design/runtime-original-worker-view-v0346.md)/
+**최신 v0.347:** [원래 source 게시·CPU 설치 조립](../../design/runtime-sandbox-installation-v0347.md)/
+[검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json). pre-CID typed installer를 기존
+post-Start original Source.Publish/Connect·accepted receipt/CID·bundle pin에 연결했다. 같은 concrete reader/
+capture/control/launch/first와 기존 중앙 AND/회계·Unknown을 유지한다. 첫 incoming 신원/가짜 target/양성
+callback·새 key/journal/회계·namespace 진입은 없다. source는 unbound만 정리하고 bind 후 원래 manager
+custody를 보존한다. source5·관련417 수집·전체9,247 수집만·최종 실제 결과는 검증을 따른다. 초기 TEST
+실패와 Finish-only drain은 보존·제외한다. 현재 pilot metadata 읽기 전용 대조 외 실제 자원 변경0다.
+다음 실제 sole creator/source-control 설치·CPU native/absolute OS·단절/복구 → actual GPU/LWS 비영
+중앙 정산/멀티노드 → 같은 offline P2/P3·고정 전체 RC다. 첫 배포판 미완료·동일 승인은 반복하지 않는다.
+
+최종 관련417/417/417·실패/오류/건너뜀0·4shard terminal exit0다. source5·static5/4·fresh offline
+7wheel/31dependency/27console·wheel-only577payload/typed 계약·보호·같은 fixture host 잔여0·무관한 pytest0
+관측/변경0를 확인했다. 전체9,247는 수집만이며 실제 GPU/전체 RC 수용은 아니다.
+
+**v0.346 이력:** [원래 실행 worker view·최초/서명 복구](../../design/runtime-original-worker-view-v0346.md)/
 [검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json). installer가 미리 지정한 full shim을
 같은 signed bootstrap/held caller 인증에 결합한다. 별도 mount view를 허용하되 Root/controller/PID1/
 boot/PID·user/ELF/pidfd·현재 중앙 AND·회계/Unknown과 I/O 중 교체 거절은 유지한다. first-request adoption,

@@ -328,15 +328,18 @@ class InstalledSandboxCurrent:
 
     def bind(self, authority, native, plan):
         check(self.owner_pid == os.getpid())
-        self._check()
-        check(self.authority is None and authority.current_reader is self)
-        check(authority.sandbox_preparation is self.preparation and native.authority is authority)
-        check(authority.sandbox_deadline_plan.sha256 == plan.sha256)
-        self.os_reader(plan)
-        descriptor = self.descriptor(native, plan)
-        self.authority, self.native = authority, native
-        self.binding = authority, native, digest(descriptor)
-        authority.sandbox_installation_reader = self
+        with self.lock:
+            self._check()
+            check(self.authority is None and authority.current_reader is self)
+            check(
+                authority.sandbox_preparation is self.preparation and native.authority is authority
+            )
+            check(authority.sandbox_deadline_plan.sha256 == plan.sha256)
+            self.os_reader(plan)
+            descriptor = self.descriptor(native, plan)
+            self.authority, self.native = authority, native
+            self.binding = authority, native, digest(descriptor)
+            authority.sandbox_installation_reader = self
 
     def check_binding(self):
         self._check()
@@ -445,6 +448,13 @@ class InstalledSandboxCurrent:
             return CurrentSandboxRuntime(
                 target.sha256, target.scope, True, True, source, deadline, False
             )
+
+    def close_unbound(self):
+        """Source cleanup cannot close custody already owned by native authority."""
+        check(self.owner_pid == os.getpid())
+        with self.lock:
+            if self.authority is None:
+                self.close()
 
     def close(self):
         # Own ONLY our acquired PID1/controller handles, never the source owner.

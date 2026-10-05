@@ -1,5 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.347 [원래 source 게시·CPU 설치 조립](../../design/runtime-sandbox-installation-v0347.md)/
+[검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json)을 우선한다. pre-CID installer와
+post-Start original shim의 의존성을 같은 Source.Publish·typed reader/capture/control/launch로 연결했다.
+원래 신원·현재 중앙 AND/회계·Unknown을 유지하며 first incoming 채택·가짜 target/양성 callback·새
+key/journal/accountant·namespace 진입은 없다. source의 unbound 정리와 bind 후 manager custody를 같은
+lock으로 분리한다. 관련417 수집·전체9,247 수집만·최종 실제 결과/초기 TEST 실패 제외는 검증을 따른다.
+현재 pilot original metadata 읽기 전용 대조 외 자원 변경0·보존35DB 변경0·첫 팀 배포판 미완료다.
+
+**다음 P1-O3:** 실제 sole creator/source-control 설치 → actual CPU native/armed absolute OS·client/agent
+단절/원래 manager 재개·자연 Begin/Finish/철회/경쟁/부하 → actual GPU allocation/fence/Open·같은 사용자
+LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker → P3 actual
+장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 같은 승인·완료 diagnostic을 반복하지 않는다.
+
+최종 관련417/417/417·실패/오류/건너뜀0·4shard terminal exit0다. 같은 source5·static5/4·fresh offline
+7wheel/31dependency/27console·wheel-only577payload/typed 계약·보호·같은 fixture host 잔여0·무관한 pytest0
+관측/변경0를 확인했다. 전체9,247는 수집만이다. 실제 CPU/GPU/P2/P3·전체 RC 미완료를 유지한다.
+
+## v0.346 이력
+
 2026-10-06 v0.346 [원래 실행 worker view·최초/서명 복구](../../design/runtime-original-worker-view-v0346.md)/
 [검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json)을 우선한다. 사전 지정한 original shim을
 기존 caller 인증·signed bootstrap에 결합해 controller와 별도 view를 허용한다. 원래 Root/PID1/boot/PID·user/

@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.347 [설계](../../design/runtime-sandbox-installation-v0347.md)/
+[검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json)은 같은 original source/control에서
+pre-CID 설치 입력을 actual post-Start Connect/receipt/CID/bundle pin으로 연결한다. PID1 OS 연결/claim은
+authenticated first 뒤 기존 경로가 맡는다. source 종료는 unbound reader만 닫고 기존 native authority/
+manager custody를 보존한다. 현재 pilot 두 노드 original UID/boot/Ready/helper/readOnly mount를 전후
+읽기 전용 대조했으며 exec/host unit·namespace·node/helper 권한/Secret/managed DB/GPU 변경0다.
+초기 sandbox 네트워크 거절은 cluster outage가 아니다. TEST Finish 누락 진단은 알려진 fixture에 metadata
+Finish만 전달해 drain했으며 native 취소/Unknown 해제와 다르다. final 회귀에 초기 실패를 합산하지 않는다.
+SQL001..062/uv.lock·원본11·동결45/native43·역사 raw를 보존하고 보존35DB 기동/migrate0다.
+실제 sole creator 설치/CPU native·독립 OS·단절 복구 → actual GPU/LWS → 같은 offline P2/P3는 남는다.
+동일 승인은 반복하지 않으며 새 영향은 구체적 기존 승인 범위와 대조한다.
+
+## v0.346 이력
+
 v0.346 [설계](../../design/runtime-original-worker-view-v0346.md)/
 [검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json)은 명시 설치한 원래 실행 shim view와
 controller view를 같은 signed custody/현재 권한으로 연결한다. 실제 host namespace 진입·unit/cgroup·

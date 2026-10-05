@@ -1,5 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.347 원래 source 게시·CPU 설치 조립
+
+[설계](../../design/runtime-sandbox-installation-v0347.md)/[검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json).
+`runtime_sandbox_installation.OriginalSandboxInstaller`는 pre-CID 설치 입력을 post-Start accepted source/
+held original Connect/bundle pin으로 concrete reader에 resolve한다. `runtime_sandbox_launch.prepare`가
+같은 original scope/ExitStack·local factory copy/capture/control에 연결한다. `runtime_sandbox_inputs`는
+typed 입력의 closed factory/remote/anchor/native pin을 대조하고 직접 callable capture를 거절한다.
+`runtime_sandbox_current.bind/close_unbound`는 같은 lock으로 source 정리와 기존 manager custody 이전을
+직렬화한다. 새 `test_runtime_sandbox_installation.py`23건의 actual kernel/Go/metadata와 TEST Root/native
+양성을 구분한다. 기존 first/restore/중앙/OS/journal 경로와 실제 CPU/GPU/P2/P3 수용 경계는 유지한다.
+
 ## v0.346 원래 실행 worker view·같은 최초/서명 복구
 
 [설계](../../design/runtime-original-worker-view-v0346.md)/[검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json).

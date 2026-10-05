@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.347 [원래 source 게시·CPU 설치 조립](runtime-sandbox-installation-v0347.md)/
+[검증](../evidence/runtime-sandbox-installation-v0347-2026-10-06.json): concrete reader가 필요한 신원이
+아직 없는 pre-CID 단계의 순환 의존성을 고쳤다. typed installer를 existing original Source.Publish의
+accepted receipt/CID·held Connect·bundle pin으로 resolve하고 같은 factory/capture/control/launch를
+재사용한다. 가짜 target/양성 callback·first-request 채택·새 key/journal/회계·namespace 진입은 없다.
+source unbound 정리와 bind 후 원래 manager custody를 같은 lock으로 분리하며 안전 조건은 유지한다.
+관련417 수집·전체9,247 수집만과 실제 terminal·초기 TEST 실패 제외를 검증에 기록한다. 같은 승인/
+완료 diagnostic을 반복하지 않는다. 다음 actual sole creator 설치/CPU native·독립 OS·단절/복구 →
+actual GPU/LWS 비영 정산/멀티노드 → 같은 offline P2/P3·전체 RC며 첫 배포판은 미완료다.
+
+## v0.346 이력
+
 2026-10-06 v0.346 [원래 실행 worker view·최초/서명 복구](runtime-original-worker-view-v0346.md)/
 [검증](../evidence/runtime-original-worker-view-v0346-2026-10-06.json): 최초 실행의 원래 shim view와 설치자
 controller view의 상충 조건을 명시 사전 입력·기존 signed original shim으로 해소한다. 새 incoming view 채택,
