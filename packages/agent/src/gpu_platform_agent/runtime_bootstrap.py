@@ -192,6 +192,16 @@ def retain(handler, *, key_file):
                 if not sandbox:
                     check(type(authority.current_reader) is CentralRuntimePermissions)
                     check(authority.current_reader.peer_sha256 == original.sha256)
+                elif type(authority.current_reader) is CentralRuntimePermissions:
+                    from gpu_platform_agent.runtime_permission_reader import (
+                        sandbox_permission_binding,
+                    )
+
+                    reader = authority.current_reader
+                    body["sandbox_permissions"] = sandbox_permission_binding(
+                        native.target, native.custody_sha256, reader.remote, original.sha256
+                    )
+                    check(reader.cpu_binding == body["sandbox_permissions"])
                 # Same signed bootstrap/root/key; no second receipt or authority.
                 body["original_shim"] = asdict(original)
             raw = canonical(signed(key, DOMAIN, body))
@@ -225,7 +235,8 @@ def load(directory, expected_sha256):
             + (" gpu_spec" if "gpu_spec" in body else "")
             + (" sandbox_spec" if "sandbox_spec" in body else "")
             + (" cri" if "cri" in body else "")
-            + (" original_shim" if "original_shim" in body else ""),
+            + (" original_shim" if "original_shim" in body else "")
+            + (" sandbox_permissions" if "sandbox_permissions" in body else ""),
         )
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
@@ -239,6 +250,7 @@ def load(directory, expected_sha256):
             target = SandboxExecutionTarget.from_record(body["target"])
             plan = None
         else:
+            check("sandbox_permissions" not in body)
             target_data = body["target"].copy()
             target_data["binding"] = WorkloadBinding.model_validate(target_data["binding"])
             target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
@@ -275,6 +287,21 @@ def load(directory, expected_sha256):
         if sandbox:
             native.sandbox_spec.binding(native.target, bundle=native.bundle)
         shim_identity(body)
+        if "sandbox_permissions" in body:
+            from gpu_platform_evidence import runtime_permissions as permissions
+
+            from gpu_platform_agent.runtime_permission_reader import permission_origin, reference
+
+            policy = body["sandbox_permissions"]
+            shape(policy, "profile reference peer_sha256 origin transport_kind")
+            check(policy["profile"] == permissions.SANDBOX_PROFILE)
+            check(policy["reference"] == reference(target, native.custody_sha256))
+            check(policy["peer_sha256"] == shim_identity(body).sha256)
+            try:
+                permission_origin(policy["origin"])
+            except (ValueError, TypeError):
+                raise RuntimeBootstrapError() from None
+            check(policy["transport_kind"] in {"allocation", "release"})
         validate_policy(body["source_policy"])
         with opened(directory, directory=True) as current:
             DirectoryPin(**body["directory_pin"]).matches(current)
@@ -304,6 +331,7 @@ def restore(
     recovery_only=False,
     os_reader=None,
     sandbox_preparation=None,
+    permission_remote=None,
     clock=lambda: datetime.now(UTC),
 ):
     """Provider-only bootstrap; current_reader MUST share the original custody.
@@ -320,7 +348,25 @@ def restore(
             # Same original manager's retained preparation/lease. This does NOT
             # reconstruct a lost manager/source/creator or adopt a new PID.
             check(head_reader is os_reader is None and sandbox_preparation is not None)
+            if "sandbox_permissions" in body:
+                from gpu_platform_agent.runtime_permission_reader import (
+                    sandbox_permission_binding,
+                )
+
+                check(permission_remote is sandbox_preparation.remote)
+                check(
+                    body["sandbox_permissions"]
+                    == sandbox_permission_binding(
+                        native.target,
+                        native.custody_sha256,
+                        permission_remote,
+                        shim_identity(body).sha256,
+                    )
+                )
+            else:
+                check(permission_remote is None)
         else:
+            check(permission_remote is None)
             check(sandbox_preparation is None)
             check(
                 head_reader is None
@@ -344,6 +390,15 @@ def restore(
         native.authority = authority
         handler: RuntimeHandler | SandboxRuntimeHandler
         if sandbox:
+            if "sandbox_permissions" in body:
+                from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
+
+                permissions = CentralRuntimePermissions(
+                    authority, native.target, permission_remote, shim_identity(body).sha256
+                )
+                # Authority construction can yield to a configuration writer.
+                # Never pin a replacement origin/kind over the signed history.
+                check(permissions.cpu_binding == body["sandbox_permissions"])
             handler = SandboxRuntimeHandler(authority, native, shim_identity(body), clock=clock)
         else:
             reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader

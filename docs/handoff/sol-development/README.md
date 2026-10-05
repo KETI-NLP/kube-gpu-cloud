@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.336:** [CPU 최종 중앙 권한](../../design/runtime-sandbox-permissions-v0336.md)/
+**최신 v0.337:** [CPU 최초 중앙 조회·서명 복구](../../design/runtime-sandbox-central-install-v0337.md)/
+[검증](../../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json). 같은 first/source 입력에 중앙 reader를
+handler 생성 전에 연결하고 claim 전 최종 권한을 확인했다. 서명 bootstrap은 credential 없는 목적지/reference/
+peer/kind를 보존하며 restore의 생략·교체·생성 중 목적지 경쟁을 거절한다. 같은 claim/journal/현재 auth를 유지한다.
+source7·관련18파일/6shard·전체8,908 수집만·최종 실행/static/offline/보호/실제 host 종료는 증거를 따른다.
+초기755/focused와 경쟁2실패/수정2통과는 원문 보존·최종 합계 제외다. v0.336 종료 점검은 isolated shell 범위였으며
+이전 raw를 변경하지 않고 실제 fixture host 재점검/범위 교정을 추가했다. 실제 pause/runc/GPU/OS 수용이 아니다.
+다음 CPU deadline plan/exact cgroup·기존 OS installer와 효과 없는 준비 custody/Create·Start gates 분리·concrete
+native reader·실제 client/manager/역사 실패 RC → actual GPU-LWS/같은 offline P2/P3·고정 전체 RC다.
+실제 pilot/host runtime/GPU/보존35DB 변경0·첫 배포판 미완료·완료한 central first/restore/동일 승인은 반복하지 않는다.
+최종 관련 수집/실행/통과757/757/757·실패/오류/건너뜀0·6shard exit0다. static/fresh offline/보호 및 실제 fixture
+host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+
+**v0.336 이력:** [CPU 최종 중앙 권한](../../design/runtime-sandbox-permissions-v0336.md)/
 [검증](../../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json). allocation 없는 CPU execution identity를
 같은 permission API/service/remote/central mask/authority/guard/journal에 연결했다. 현재 중앙 policy는 native
 source/deadline/fence를 부여하지 않고 Known/Owned/Unresolved·현재 operator 권한을 유지한다. no-store도 보완했다.

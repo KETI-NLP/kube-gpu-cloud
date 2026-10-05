@@ -1,5 +1,28 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.337 [설계](../../design/runtime-sandbox-central-install-v0337.md)/
+[검증](../../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json): 최종 `/tmp/gp337final.ovyt7r2I`0700의
+source7·관련18파일/6개 비중복 shard terminal/JUnit/log·전체364파일8,908 **수집만**·static/offline/보호를 대조한다.
+초기 `/tmp/gp337.lQo8AICV`의 focused28/26/실패2·후속3/2/실패1·별도1통과·고정755통과·
+race-before2실패/race-after2통과를 보존하고 최종 합계에서 제외한다. 목적지 변경 경쟁 수정 뒤 source를 재고정했다.
+actual local API/auth/새 /tmp PG·kernel pidfd/ELF·original Go source/Connect·signed journal을 native/Pod/TLS/deadline
+fixtures·실제 pause/runc/GPU/OS 설치 수용과 구분한다. 고정 source 중 편집·live handle 중복 재시작을 하지 않는다.
+종료 점검은 테스트와 같은 escalated host에서 PID1=systemd/PID namespace를 확인한 뒤 한다.
+ordinary shell의 isolated 프로세스 목록은 host-wide 근거로 쓰지 않는다. v0.336 raw를 수정하지 않고 scope correction과
+현재 재점검을 별도 기록한다. 무관한 프로세스는 관측만 한다. 보존35DB 기동/migrate는 금지한다.
+다음 CPU deadline plan/exact cgroup·기존 OS 준비 custody/실행 gates·concrete native reader/철회/경쟁/재시작,
+실제 client/manager/역사 실패 RC 부하·GPU-LWS/P2/P3·전체 RC 수용은 미완료다.
+최종 관련 수집/실행/통과757/757/757·실패/오류/건너뜀0·95/142/227/178/27/88 모두 terminal exit0다.
+Ruff/format7/mypy5·fresh offline wheel7/dependency31/console27·wheel-only10module/570payload+CPU 권한5module 및
+보호 검증을 확인했다. 같은 실제 host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_central_install.py tests/test_runtime_sandbox_permissions.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.336 이력
+
 v0.336 [설계](../../design/runtime-sandbox-permissions-v0336.md)/
 [검증](../../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json): `/tmp/gp336.JTBaRu9H`0700의 source7·관련17파일/
 6개 비중복 shard terminal/JUnit/log hash·전체363파일8,877 **수집만**·static/offline/보호/종료를 대조한다.

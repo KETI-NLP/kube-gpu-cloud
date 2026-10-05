@@ -15,7 +15,7 @@ from gpu_platform_agent.runtime_cri_control import PreCreateControl
 from gpu_platform_agent.runtime_cri_launch import OriginalLaunch
 from gpu_platform_agent.runtime_cri_launch_owner import OriginalLaunchOwner
 from gpu_platform_agent.runtime_daemon_supply import check
-from gpu_platform_agent.runtime_sandbox_inputs import FACTORY, capture
+from gpu_platform_agent.runtime_sandbox_inputs import capture, validate_factory
 
 
 @dataclass(frozen=True, repr=False)
@@ -40,7 +40,7 @@ class OriginalSandboxLaunchInputs:
         return "OriginalSandboxLaunchInputs()"
 
     def __post_init__(self):
-        check(type(self.factory) is dict and set(self.factory) == FACTORY)
+        validate_factory(self.factory)
         from gpu_platform_agent.runtime_cri import CRINativeOptions
         from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
 

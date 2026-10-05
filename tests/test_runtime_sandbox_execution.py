@@ -44,16 +44,19 @@ elf = native_fixture.elf
 
 @pytest.fixture
 def setup(target, tmp_path, elf, cri_options=None, create_dispatch=True):
-    app = cri.class_target(target)
-    member = SandboxMemberTarget(
-        app.binding,
-        app.group_id,
-        app.generation,
-        app.rank,
-        app.boot_id,
-        app.pod_uid,
-        app.start_before,
-    )
+    if type(target) is SandboxMemberTarget:
+        member = target  # Actual central CPU identity, no TEST GPU carrier needed.
+    else:
+        app = cri.class_target(target)
+        member = SandboxMemberTarget(
+            app.binding,
+            app.group_id,
+            app.generation,
+            app.rank,
+            app.boot_id,
+            app.pod_uid,
+            app.start_before,
+        )
     graph, receipt, objects, _ = member_fixture(member)
     remote = object.__new__(RuntimePermissionRemote)  # TEST central transport, no grant
     remote.prepare_member = lambda *_a, **_k: graph.prepared

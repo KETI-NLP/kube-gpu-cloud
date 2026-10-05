@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from gpu_platform_evidence import digest
@@ -100,6 +101,39 @@ def reference(target, custody_sha256, program=None):
         }
     contract.reference(value)
     return value
+
+
+def permission_origin(value):
+    """Fixed credential-free origin syntax, no HTTP/TLS read or credential IO."""
+    check(type(value) is str and 0 < len(value) <= 4096)
+    parsed = urlsplit(value)
+    check(parsed.scheme in {"http", "https"} and parsed.hostname)
+    check(parsed.scheme != "http" or parsed.hostname in {"127.0.0.1", "::1", "localhost"})
+    check(parsed.username is None and parsed.password is None)
+    check(not parsed.query and not parsed.fragment and parsed.path in {"", "/"})
+    return value
+
+
+def sandbox_permission_binding(target, custody_sha256, remote, peer_sha256):
+    """Credential-free original CPU central identity for the signed bootstrap.
+
+    This is a required reader composition, NOT a central/native grant. Credentials
+    may rotate at the same origin; no bearer, CA contents or positive bits persist.
+    """
+    from gpu_platform_evidence.node_observation import sha
+
+    check(type(target) is SandboxExecutionTarget and type(remote) is RuntimePermissionRemote)
+    check(type(remote.transport) is AuthorityRemote)
+    sha(peer_sha256)
+    permission_origin(remote.transport.server)
+    check(remote.transport.kind in {"allocation", "release"})
+    return {
+        "profile": contract.SANDBOX_PROFILE,
+        "reference": reference(target, custody_sha256),
+        "peer_sha256": peer_sha256,
+        "origin": remote.transport.server,
+        "transport_kind": remote.transport.kind,
+    }
 
 
 class RuntimePermissionRemote:
@@ -248,10 +282,22 @@ class CentralRuntimePermissions:
             )
             self.original_reader = authority.current_reader
             self.ref = reference(target, authority.journal.binding["custody_sha256"], self.program)
+            self.cpu_binding = (
+                sandbox_permission_binding(target, self.ref["custody_sha256"], remote, peer_sha256)
+                if type(target) is SandboxExecutionTarget
+                else None
+            )
             authority.current_reader = self
 
     def _inspect(self, operation):
         check(self.authority.current_reader is self)
+        if type(self.target) is SandboxExecutionTarget:
+            check(
+                self.cpu_binding
+                == sandbox_permission_binding(
+                    self.target, self.ref["custody_sha256"], self.remote, self.peer_sha256
+                )
+            )
         check(
             self.ref
             == reference(

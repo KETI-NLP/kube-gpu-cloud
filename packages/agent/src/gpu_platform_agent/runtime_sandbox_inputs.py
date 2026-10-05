@@ -44,6 +44,20 @@ FACTORY = {
 }
 
 
+def validate_factory(factory):
+    """Closed original CPU installer inputs; optional SAME preparation remote.
+
+    The peer is derived from the held original shim, never supplied by a task.
+    Legacy explicit native-only fixture/provider inputs remain byte compatible.
+    """
+    from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
+
+    check(type(factory) is dict and set(factory) in (FACTORY, FACTORY | {"permission_remote"}))
+    if "permission_remote" in factory:
+        check(type(factory["permission_remote"]) is RuntimePermissionRemote)
+        check(factory["permission_remote"] is factory["preparation"].remote)
+
+
 class SandboxInputsError(ValueError):
     def __init__(self):
         super().__init__("RuntimeSandboxInputsRejected")
@@ -124,7 +138,7 @@ class DeferredSandboxInputs:
     def bind(self, target, handoff, factory):
         check(target is self.target and type(handoff) is type(factory) is dict)
         check(set(handoff) == {"directory", "directory_pin", "creation_lease"})
-        check(set(factory) == FACTORY)
+        validate_factory(factory)
         check(handoff["directory"] == self.bundle and handoff["directory_pin"] == self.bundle_pin)
         check(factory["preparation"] is self.preparation)
         check(

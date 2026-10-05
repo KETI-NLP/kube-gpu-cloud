@@ -1,5 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.337 [CPU 최초 중앙 조회·서명 복구](runtime-sandbox-central-install-v0337.md)/
+[검증](../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json): 같은 first factory/authority/handler/source
+입력·signed bootstrap를 연결한다. 별도 회계/key/journal 없이 원래 member/peer/reference와 credential 없는
+목적지를 보존한다. 복구 중 목적지 변경 경쟁은 wrapper 후 signed descriptor 재대조로 거절한다.
+같은 목적지의 자격 회전은 허용하되 현재 auth/native/caller를 검사하며 중앙 policy를 OS/fence 권위로 올리지 않는다.
+source7·관련18파일·전체8,908 수집만·최종 실제 결과/초기 실패/offline/보호/실제 host 종료 범위는 증거를 따른다.
+이전 v0.336 ordinary 종료 점검은 isolated shell 범위였고 raw를 수정하지 않은 채 현재 actual-host 재확인으로 보완한다.
+다음 CPU allocation-free deadline plan/exact cgroup과 기존 OS reader/installer/서명 custody·준비/실행 분리다.
+claim 전 deadline과 journal 후 installer의 순환을 권한 완화나 별도 journal로 해결하지 않는다.
+concrete native/OS·실제 client 수명/manager 복구/역사 실패 RC 부하 → actual GPU/LWS → 같은 offline P2/P3·
+전체 RC는 미완료다. 첫 팀 배포판 미완료이며 완료한 central first/restore와 동일 승인은 반복하지 않는다.
+최종 관련 수집/실행/통과757/757/757·실패/오류/건너뜀0·6shard exit0다. static/fresh offline/보호·같은 실제
+fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+
+## v0.336 이력
+
 2026-10-06 v0.336 [CPU 최종 중앙 권한](runtime-sandbox-permissions-v0336.md)/
 [검증](../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json): CPU는 별도 service/회계/journal이 아닌
 같은 permission API·중앙 current mask·기존 custody/guard를 사용한다. 원래 member와 execution hash를 구분하고

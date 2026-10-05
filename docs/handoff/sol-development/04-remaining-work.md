@@ -1,5 +1,27 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.337 [CPU 최초 중앙 조회·서명 복구](../../design/runtime-sandbox-central-install-v0337.md)/
+[검증](../../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json)을 우선한다. 기존 first factory의 claim 전
+최종 중앙 조회·handler 전 wrapper·같은 source 입력·credential 없는 signed origin/reference/peer/kind를 연결했다.
+restore는 같은 preparation/remote를 요구하며 authority 전후 서명 목적지를 재대조한다. 중앙은 native 권위를
+부여하지 않고 원래 current/Owned/Known/Unresolved/claim/journal/회계를 유지한다.
+source7·관련18파일/6shard·전체8,908 수집만·최종 실제 결과/static/offline/보호/종료는 증거를 따른다.
+초기 focused/755통과·복구 경쟁 재현2실패와 보완2통과는 보존·최종 합계에서 제외한다.
+v0.336 종료 점검은 isolated shell 범위였다. raw를 보존하고 같은 실제 fixture host의 재점검과 범위 교정을 기록한다.
+actual pilot/host runtime/GPU/보존35DB 변경0·첫 배포판 미완료다.
+최종 수집/실행/통과757/757/757·실패/오류/건너뜀0·6shard exit0며 새31은 포함한다. static/fresh offline/보호도
+통과했다. 같은 실제 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다.
+
+**다음 P1-O3:** CPU allocation-free deadline plan·정확한 cgroup·기존 OS reader/installer/서명 bootstrap/journal,
+효과 없는 준비 custody와 실제 Create/Start gates 분리·concrete native current를 구현/검증한다.
+GPU plan/cgroup을 CPU에 위장하거나 claim 전 deadline/installer 후 journal의 순환을 권한 완화/별도 journal로
+우회하지 않는다. 독립 kernel/OS 집행·철회·경쟁·재시작/Owned stop → 실제 reply/caller 수명·원래 manager 전체
+복구·역사 실패 RC 부하/지연 → actual GPU allocation/Open/사용자 LWS 비영 정산/다중 노드/진척·ETA/중지/drain →
+같은 offline P2 공식 여정 → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다.
+완료한 CPU central first/restore와 동일 승인은 반복하지 않으며 Unknown/Credit/slot은 임의 해제하지 않는다.
+
+## v0.336 이력
+
 2026-10-06 v0.336 [CPU 최종 중앙 권한](../../design/runtime-sandbox-permissions-v0336.md)/
 [검증](../../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json)을 우선한다. 같은 permission API/service/
 remote/central mask/authority/guard/journal에 allocation 없는 CPU execution identity를 연결했다.

@@ -1,4 +1,35 @@
-# v0.336 현재 상태 — CPU 최종 중앙 권한·기존 custody 연결
+# v0.337 현재 상태 — CPU 최초 중앙 권한·서명 복구 조립
+
+2026-10-06 KST, 기준 `914ffde`, DB schema062. [설계](runtime-sandbox-central-install-v0337.md)/
+[검증](../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json)을 우선한다.
+같은 CPU first factory는 최종 중앙 NewAdmission을 claim 전에 확인하고 handler 생성 전에 기존 authority에
+wrapper를 연결한다. 닫힌 source factory 입력은 원래 preparation의 같은 typed remote만 전달한다.
+서명 bootstrap에 credential 없는 reference/peer/origin/kind를 보존하고 복구 때 생략/교체를 거절한다.
+복구 전뿐 아니라 wrapper 생성 뒤에도 서명 descriptor를 대조해 목적지 변경 경쟁을 차단한다.
+현재 auth·원래 native/caller/source/clock·Known/Owned/Unresolved·같은 claim/journal을 유지한다.
+
+source7·관련18파일/6shard·전체364파일 **8,908 수집만**을 구분한다. 실제 최종 결과·static/fresh offline/
+보호/종료는 검증 자료를 따른다. 초기 focused28/26/실패2·후속3/2/실패1·별도1통과·초기 고정755통과·
+복구 경쟁 재현2실패/보완2통과는 원문을 보존하고 최종 합계에서 제외한다.
+종료 점검은 같은 escalated fixture host에서 한다. 이전 v0.336 ordinary shell의 잔여0/무관 pytest0은
+isolated 범위이며 host-wide 증거가 아니다. 이전 raw는 수정하지 않고 현재 재점검/범위 교정을 별도 기록한다.
+실제 local API/auth/새 /tmp PG/ELF/pidfd/Go source/서명 journal과 synthetic native/Pod/TLS/deadline를 구분한다.
+actual pause/runc/GPU/독립 OS deadline 설치 수용이 아니다. SQL001..062/lock·원본11/동결45/역사 원문/
+native Go/manifests를 보존하고 actual pilot/host runtime/node/GPU/Secret/managed DB·보존35DB 변경0이다.
+최종 관련 수집/실행/통과는 **757/757/757**, 실패/오류/건너뜀0·95/142/227/178/27/88 모두 terminal exit0다.
+새31은 합계에 포함한다. Ruff/format7/mypy5·fresh offline wheel7/dependency31/console27·wheel-only10module/
+570payload+CPU 권한5module를 확인했다. 같은 실제 fixture host(PID1 systemd)에서 이번 pytest/새 /tmp PG/
+native fixture 잔여0·무관한 pytest 관측1/변경0이다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3:** allocation 없는 CPU deadline plan·정확한 cgroup과 기존 OS reader/installer/bootstrap/journal을
+연결하고 효과 없는 준비 custody와 Create/Start 허가를 분리한다. 기존 GPU plan/cgroup과 CPU OCI는 다르며
+claim 전 deadline 요구와 journal 후 installer 순환을 양성 fixture/새 journal/권한 완화로 우회하지 않는다.
+concrete native reader·독립 OS/kernel/철회/경쟁/재시작 → 실제 reply/caller 수명·원래 manager 전체 복구/
+역사 Finish/enrollment 실패 RC 부하·지연 → actual GPU allocation/Open/LWS 비영 정산·다중 노드/진척·ETA/
+중지/drain → 같은 offline P2 공식 API/CLI/worker → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다.
+완료한 중앙 first/restore 연결이나 동일 승인은 반복하지 않는다.
+
+## v0.336 이력 — CPU 최종 중앙 권한·기존 custody 연결
 
 2026-10-06 KST, 기준 `67f2776`, DB schema062. [설계](runtime-sandbox-permissions-v0336.md)/
 [검증](../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json)을 우선한다. 같은 runtime-permissions API/

@@ -4,7 +4,7 @@ Only the installed sole creator with an already authenticated, held original
 kernel caller may call this post-mount factory. No image extraction, OCI rewrite,
 mount, native effect, key generation, positive provider or new accountant here.
 Partial publication consumes the original claim; recovery uses its old journal.
-This is not yet the source Publish/precreate/launch-owner assembly.
+Source Publish/precreate supplies these same inputs; it is not native authority.
 """
 
 import os
@@ -16,6 +16,12 @@ from gpu_platform_agent.runtime_cri import CRINativeOptions
 from gpu_platform_agent.runtime_cri_peer import CRICallerScope, ShimIdentity
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
 from gpu_platform_agent.runtime_handler import SandboxRuntimeHandler
+from gpu_platform_agent.runtime_permission_reader import (
+    CentralRuntimePermissions,
+    RuntimePermissionRemote,
+    reference,
+    sandbox_permission_binding,
+)
 from gpu_platform_agent.runtime_provision import ProvisionError, check, claim_custody
 from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget, SandboxSpec
 from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
@@ -47,6 +53,7 @@ def create_sandbox(
     key_file,
     current_reader,
     clock,
+    permission_remote=None,
 ):
     """Retain first custody only, using the SAME original creator lease.
 
@@ -62,6 +69,17 @@ def create_sandbox(
         check(preparation.pid == os.getpid())  # Before inherited thread-owned locks.
         check(type(original_shim) is ShimIdentity and type(caller_scope) is CRICallerScope)
         check(type(cri) is CRINativeOptions and callable(current_reader) and callable(clock))
+        if permission_remote is not None:
+            from gpu_platform_agent.authority_relay import AuthorityRemote
+
+            check(type(permission_remote) is RuntimePermissionRemote)
+            check(permission_remote is preparation.remote)
+            check(type(permission_remote.transport) is AuthorityRemote)
+            remote_pin = (
+                permission_remote.transport,
+                permission_remote.transport.server,
+                permission_remote.transport.kind,
+            )
         check(type(root_pin) is type(bundle_pin) is DirectoryPin)
         check(preparation.target.sha256 == target.member.sha256)
         check(original_shim.boot_id == target.member.boot_id)
@@ -94,12 +112,29 @@ def create_sandbox(
                 sandbox_spec=policy,
                 cri=cri,
             )
+            permission_policy = (
+                None
+                if permission_remote is None
+                else sandbox_permission_binding(
+                    target, native.custody_sha256, permission_remote, original_shim.sha256
+                )
+            )
             began = aware(clock())
 
             def current():
+                if permission_remote is not None:
+                    check(
+                        remote_pin
+                        == (
+                            permission_remote.transport,
+                            permission_remote.transport.server,
+                            permission_remote.transport.kind,
+                        )
+                    )
                 caller_current()
                 preparation._refresh()
-                state = current_reader(target, "create")
+                reader = current_reader if authority is None else authority.current_reader
+                state = reader(target, "create")
                 now = aware(clock())
                 check(began <= now)
                 validate_current(state, target, launch=True, now=now)
@@ -118,7 +153,7 @@ def create_sandbox(
                         os.close(leaf)
                 caller_current()
                 preparation._refresh()
-                fresh = current_reader(target, "create")
+                fresh = reader(target, "create")
                 after = aware(clock())
                 check(now <= after)
                 validate_current(fresh, target, launch=True, now=after)
@@ -137,6 +172,12 @@ def create_sandbox(
                 else:
                     raise ProvisionError()
             current()
+            if permission_remote is not None:
+                # No journal exists yet: first admission has exactly one phase.
+                permission_remote.inspect(
+                    reference(target, native.custody_sha256), "create", "NewAdmission"
+                )
+                current()  # Re-read native/caller/clock AFTER central I/O.
             claim_custody(policy.bundle, bundle_pin, target, native, journal_directory, key_file)
             current()
             authority = RuntimeDispatchAuthority(
@@ -149,6 +190,12 @@ def create_sandbox(
                 create=True,
             )
             native.authority = authority
+            if permission_remote is not None:
+                # Must precede handler construction: CPU handler pins its reader.
+                permissions = CentralRuntimePermissions(
+                    authority, target, permission_remote, original_shim.sha256
+                )
+                check(permissions.cpu_binding == permission_policy)
             handler = SandboxRuntimeHandler(authority, native, original_shim, clock=clock)
             with authority.lease(target, "state"):
                 current()
