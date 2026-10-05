@@ -62,6 +62,14 @@ func originalMemberFixture(namespace, id, podNamespace, podName, podUID string) 
 	return daemonport.WithOriginalContainer(context.Background(), cs, ss, daemonport.Scope{Namespace: namespace, ID: id})
 }
 
+// Original pause store fixture for the SAME LocalSource, not GPU or native rights.
+func originalSandboxFixture(namespace, id, podNamespace, podName, podUID string) (context.Context, error) {
+	sm, _ := json.Marshal(map[string]interface{}{"Version": "v1", "Metadata": map[string]interface{}{"ID": id, "Config": map[string]interface{}{"metadata": map[string]interface{}{"name": podName, "namespace": podNamespace, "uid": podUID}}}})
+	cs := containerStoreFixture{value: containers.Container{ID: id, Runtime: containers.RuntimeInfo{Name: crihook.OriginalRuntime}, Labels: map[string]string{"io.cri-containerd.kind": "sandbox"}, Extensions: map[string]typeurl.Any{"io.cri-containerd.sandbox.metadata": &anypb.Any{TypeUrl: "github.com/containerd/cri/pkg/store/sandbox/Metadata", Value: sm}}}}
+	ss := sandboxStoreFixture{value: sandbox.Sandbox{ID: id, Extensions: map[string]typeurl.Any{"io.cri-containerd.sandbox.metadata": &anypb.Any{TypeUrl: "github.com/containerd/cri/pkg/store/sandbox/Metadata", Value: sm}}}}
+	return daemonport.WithOriginalMember(context.Background(), cs, ss, daemonport.Scope{Namespace: namespace, ID: id}, "")
+}
+
 // Explicit original-manager fixture, not a production receipt discovery path.
 type originalShimFixture struct{ id, bundle, address string }
 
@@ -160,12 +168,15 @@ func main() {
 			originalCreate(target).Request().Options.UnmarshalTo(policy)
 			raw, _ := proto.Marshal(policy)
 			result["options"] = base64.StdEncoding.EncodeToString(raw)
-		case "supply-begin":
+		case "supply-begin", "supply-sandbox-begin":
 			original, err := daemonport.NewLocalSource(command.Root)
 			if err == nil {
 				var pending *daemonport.Pending
 				var ctx context.Context
 				ctx, err = originalMemberFixture(command.Namespace, target.ID, command.PodNamespace, command.PodName, command.PodUID)
+				if command.Operation == "supply-sandbox-begin" {
+					ctx, err = originalSandboxFixture(command.Namespace, target.ID, command.PodNamespace, command.PodName, command.PodUID)
+				}
 				if err == nil {
 					pending, err = daemonport.Begin(ctx, original, daemonport.Scope{Namespace: command.Namespace, ID: target.ID})
 				}

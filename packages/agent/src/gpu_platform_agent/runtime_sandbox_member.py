@@ -13,7 +13,7 @@ from datetime import datetime
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
-from gpu_platform_evidence.node_observation import uuid
+from gpu_platform_evidence.node_observation import sha, uuid
 from gpu_platform_evidence.runtime_sandbox_preparation import TARGET_PROFILE
 
 from gpu_platform_agent.scoped_runtime_guard import aware
@@ -75,6 +75,46 @@ class SandboxMemberTarget:
     @property
     def sha256(self):
         return digest(self.record())
+
+
+@dataclass(frozen=True, repr=False)
+class SandboxSourceTarget:
+    """Accepted ORIGINAL store CID; routing identity, NOT execution policy.
+
+    No zero spec/policy digest or fake allocation. The member preparation must
+    independently check the receipt whose digest is bound here before routing.
+    """
+
+    member: SandboxMemberTarget
+    container_id: str
+    receipt_sha256: str
+
+    def __post_init__(self):
+        check(type(self.member) is SandboxMemberTarget)
+        sha(self.container_id)
+        sha(self.receipt_sha256)
+
+    def __repr__(self):
+        return "SandboxSourceTarget()"
+
+    @property
+    def boot_id(self):
+        return self.member.boot_id
+
+    @property
+    def binding(self):
+        return self.member.binding
+
+    @property
+    def sha256(self):
+        return digest(
+            {
+                "profile": "gpu-platform-runtime-sandbox-source/v1",
+                "member": self.member.record(),
+                "container_id": self.container_id,
+                "receipt_sha256": self.receipt_sha256,
+            }
+        )
 
 
 class OriginalSandboxMemberPreparation:

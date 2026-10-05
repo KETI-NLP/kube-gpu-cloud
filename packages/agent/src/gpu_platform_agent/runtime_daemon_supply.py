@@ -69,6 +69,8 @@ class OriginalDaemonMember:
     Missing sandbox/app authority is not filled with a default-positive source.
     """
 
+    source_role = "gpu-application"
+
     def __init__(
         self,
         namespace,
@@ -178,6 +180,7 @@ class OriginalDaemonMember:
 
     def _current(self):
         check(not self.closed and self.pid == os.getpid())
+        check(self.source_role == "gpu-application")
         check(
             self.identity
             == (
@@ -367,13 +370,16 @@ class OriginalDaemonOwner(_ListenerOwner):
     """
 
     def __init__(self, member, listener, path, parent_pin, socket_pin, *, daemon_handle):
+        from gpu_platform_agent.runtime_sandbox_source import OriginalDaemonSandboxMember
+
         try:
             check(
-                type(member) is OriginalDaemonMember and type(daemon_handle) is KernelProcessHandle
+                type(member) in {OriginalDaemonMember, OriginalDaemonSandboxMember}
+                and type(daemon_handle) is KernelProcessHandle
             )
             self.member, self.daemon_handle = member, daemon_handle
             self.creator = member.creator
-            self.policy = member, daemon_handle, self.creator
+            self.policy = member, daemon_handle, self.creator, member.source_role
             self.published = None
             super().__init__(listener, path, parent_pin, socket_pin, server=self, workers=4)
         except Exception:
@@ -390,7 +396,9 @@ class OriginalDaemonOwner(_ListenerOwner):
         # is not admission; handle() keeps full current before Begin/Current/
         # Publish. Finish still authenticates held daemon and drains metadata.
         super()._current()
-        check(self.policy == (self.member, self.daemon_handle, self.creator))
+        check(
+            self.policy == (self.member, self.daemon_handle, self.creator, self.member.source_role)
+        )
         check(self.server is self)
         self.daemon_handle.inspect()
         self.creator.inspect()
@@ -475,7 +483,7 @@ class OriginalDaemonOwner(_ListenerOwner):
                         self._current()
                         self.member.begin(query["original_container"])
                         reply |= {
-                            "role": "gpu-application",
+                            "role": self.member.source_role,
                             "options": base64.b64encode(self.member.options).decode(),
                         }
                     else:

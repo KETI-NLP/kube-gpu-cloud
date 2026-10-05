@@ -132,73 +132,84 @@ class OriginalDaemonMemberPlan:
         except Exception:
             self.errors.append(True)  # opaque; never retain private exceptions
 
+    def _validate_receipt(self, receipt):
+        check(
+            type(receipt) is dict
+            and set(receipt)
+            == {
+                "namespace",
+                "container_id",
+                "sandbox_id",
+                "kind",
+                "runtime",
+                "pod_namespace",
+                "pod_name",
+                "pod_uid",
+                "container_name",
+                "container_record_sha256",
+                "sandbox_record_sha256",
+            }
+        )
+        check(receipt["namespace"] == "k8s.io" and receipt["pod_uid"] == self.pod_uid)
+        check(receipt["pod_namespace"] == self.binding.namespace.name)
+        check(receipt["kind"] == "container" and receipt["container_name"] == "engine")
+        check(receipt["runtime"] == "io.containerd.gpu-platform.v1")
+        name(receipt["pod_name"])
+        for key in (
+            "container_id",
+            "sandbox_id",
+            "container_record_sha256",
+            "sandbox_record_sha256",
+        ):
+            sha(receipt[key])
+
+    def _derive(self, receipt):
+        intent = allocation.intent(
+            decode_json(self.allocation_json, "member plan")
+            | {"container_id": receipt["container_id"]}
+        )
+        target = RuntimeTarget(
+            self.binding,
+            intent["group_id"],
+            intent["allocation_id"],
+            intent["generation"],
+            intent["rank"],
+            intent["boot_id"],
+            intent["pod_uid"],
+            intent["container_id"],
+            "0" * 64,
+            self.start_before,
+            allocation.intent_sha256(intent),
+            allocation.INTENT,
+        )
+        return target, intent
+
+    def _build(self, intent):
+        return self.builder(self.target, decode_json(canonical(intent), "original intent"))
+
+    def _member_binding(self, intent):
+        check(type(self.member) is OriginalDaemonMember)
+        assert self.member is not None
+        check(canonical(self.member.handoff["allocation"]) == canonical(intent))
+
     def install(self, receipt):
         check(self.pid == os.getpid())  # no inherited fork lock
         try:
             with self.mutex:
                 self.current()
-                check(
-                    type(receipt) is dict
-                    and set(receipt)
-                    == {
-                        "namespace",
-                        "container_id",
-                        "sandbox_id",
-                        "kind",
-                        "runtime",
-                        "pod_namespace",
-                        "pod_name",
-                        "pod_uid",
-                        "container_name",
-                        "container_record_sha256",
-                        "sandbox_record_sha256",
-                    }
-                )
-                check(receipt["namespace"] == "k8s.io" and receipt["pod_uid"] == self.pod_uid)
-                check(receipt["pod_namespace"] == self.binding.namespace.name)
-                check(receipt["kind"] == "container" and receipt["container_name"] == "engine")
-                check(receipt["runtime"] == "io.containerd.gpu-platform.v1")
-                name(receipt["pod_name"])
-                for key in (
-                    "container_id",
-                    "sandbox_id",
-                    "container_record_sha256",
-                    "sandbox_record_sha256",
-                ):
-                    sha(receipt[key])
+                self._validate_receipt(receipt)
                 raw = canonical(receipt)
                 if not self.attempted:
                     self.attempted = True  # BEFORE builder/I/O; never a fresh composition on loss
                     self.receipt = raw
-                    intent = allocation.intent(
-                        decode_json(self.allocation_json, "member plan")
-                        | {"container_id": receipt["container_id"]}
-                    )
-                    self.target = RuntimeTarget(
-                        self.binding,
-                        intent["group_id"],
-                        intent["allocation_id"],
-                        intent["generation"],
-                        intent["rank"],
-                        intent["boot_id"],
-                        intent["pod_uid"],
-                        intent["container_id"],
-                        "0" * 64,
-                        self.start_before,
-                        allocation.intent_sha256(intent),
-                        allocation.INTENT,
-                    )
+                    self.target, intent = self._derive(receipt)
                     # Not exposed to a source worker until the builder and first
                     # graph acceptance finish. Builder holds the ORIGINAL lease.
                     with self.creation_lease(self.target):
-                        self.member, self.source = self.builder(
-                            self.target, decode_json(canonical(intent), "original intent")
-                        )
+                        self.member, self.source = self._build(intent)
                         self.current()
-                        check(
-                            type(self.member) is OriginalDaemonMember
-                            and type(self.source) is OriginalDaemonOwner
-                        )
+                        self._member_binding(intent)
+                        check(type(self.source) is OriginalDaemonOwner)
                         check(
                             self.member.target == self.target and self.source.member is self.member
                         )
@@ -208,7 +219,6 @@ class OriginalDaemonMemberPlan:
                         )
                         check(self.source.daemon_handle is self.daemon_handle)
                         check(self.member.factory["creation_lease"] is self.creation_lease)
-                        check(canonical(self.member.handoff["allocation"]) == canonical(intent))
                         self.member.enroll(receipt)
                 check(self.receipt == raw and self.member is not None and self.source is not None)
                 assert (
@@ -244,6 +254,8 @@ class OriginalDaemonMemberPlan:
             raise EnrollmentError() from None
 
     def close(self):
+        from gpu_platform_agent.runtime_sandbox_source import OriginalDaemonSandboxMember
+
         check(self.pid == os.getpid())
         with self.mutex:
             if not self.closed:
@@ -252,7 +264,8 @@ class OriginalDaemonMemberPlan:
                     self.thread.join()  # accepted metadata/effects drain; no timeout cancellation
                 if type(self.source) is OriginalDaemonOwner:
                     self.source.close()
-                if type(self.member) is OriginalDaemonMember:
+                if type(self.member) in {OriginalDaemonMember, OriginalDaemonSandboxMember}:
+                    assert self.member is not None
                     self.member.close()
                 self.closed = True  # no original record/bundle/history unlink or budget release
 
@@ -267,8 +280,10 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
     """
 
     def __init__(self, plan, listener, path, parent_pin, socket_pin, *, workers=4):
+        from gpu_platform_agent.runtime_sandbox_source import OriginalSandboxSourcePlan
+
         try:
-            check(type(plan) is OriginalDaemonMemberPlan)
+            check(type(plan) in {OriginalDaemonMemberPlan, OriginalSandboxSourcePlan})
             plan.current()
             self.plan = plan
             self.creator, self.daemon_handle = plan.creator, plan.daemon_handle

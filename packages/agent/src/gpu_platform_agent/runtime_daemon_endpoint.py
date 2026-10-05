@@ -14,6 +14,7 @@ from gpu_platform_evidence.node_observation import sha, uuid
 
 from gpu_platform_agent.runtime_cri_origin import ManagedShimEndpoint
 from gpu_platform_agent.runtime_cri_transport import SocketPin
+from gpu_platform_agent.runtime_sandbox_member import SandboxSourceTarget
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, path_parts
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 from gpu_platform_agent.strict_json import decode_json
@@ -38,7 +39,7 @@ class OriginalDaemonEndpointReceipt:
     """
 
     def __init__(self, namespace, target, bundle, *, boot_id, executable_sha256, namespaces):
-        check(type(target) is RuntimeTarget and boot_id == target.boot_id)
+        check(type(target) in {RuntimeTarget, SandboxSourceTarget} and boot_id == target.boot_id)
         check(
             type(namespace) is str and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}", namespace)
         )

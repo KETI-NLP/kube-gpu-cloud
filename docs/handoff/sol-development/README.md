@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.332:** [CPU handler·기존 CRI와 original kernel caller](../../design/runtime-sandbox-cri-v0332.md)/
+**최신 v0.333:** [원래 CPU source/CID·Pod UID 등록](../../design/runtime-sandbox-source-v0333.md)/
+[검증](../../evidence/runtime-sandbox-source-v0333-2026-10-05.json). 기존 enrollment/source/record CAS·worker/drain을
+CPU 원래 receipt에 연결한다. 최종 관련·전체8,744 수집만·offline은 증거를 따른다. CPU Publish는 endpoint
+metadata를 보존한 뒤 거절하며 실행 grant가 아니다. 다음 CPU image/OCI/post-mount first factory/launch owner·
+concrete current/deadline/kernel → 기존 복구/GPU/LWS/P2/P3·최종 RC다. 첫 배포판은 미완료다.
+최초 core277/276/실패1(CPU Finish ACK 거절)·분리 계측1통과를 보존하며 원인 해결로 처리하지 않는다.
+동일 source 재검증 후 최종 관련 수집/실행/통과1,431/1,431/1,431·실패/오류/건너뜀0이다. 전체8,744는 수집만이다.
+
+**v0.332 이력:** [CPU handler·기존 CRI와 original kernel caller](../../design/runtime-sandbox-cri-v0332.md)/
 [검증](../../evidence/runtime-sandbox-cri-v0332-2026-10-05.json). accepted allocation-free target/image/OCI를 기존
 ScopedRunc/guard/dispatch/journal에 연결한다. 새 kernel authorizer로 resolver 전에 original caller를 인증하고,
 CPU callback/GPU provider fallback을 금지한다. 최종 관련35파일 수집/실행/통과1,406/1,406/1,406·실패/오류/

@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.333 [CPU 원래 source 등록](runtime-sandbox-source-v0333.md)/
+[검증](../evidence/runtime-sandbox-source-v0333-2026-10-05.json): 기존 enrollment/source/record CAS·worker/drain을
+재사용한다. CPU 원래 receipt·Pod UID·실제 CID를 GPU allocation으로 위장하지 않는다. ACK 유실/소모된 Begin/
+원문/권한 검사를 유지한다. CPU Publish는 endpoint metadata 보존 뒤 거절하며 native 준비 완료가 아니다.
+다음은 CPU image/OCI·post-mount first factory/launch owner·concrete current/독립 deadline/kernel·기존 복구다.
+actual GPU/LWS/P2/P3/RC 부하와 역사 실패는 미완료이며 전체8,744 수집은 전체 통과가 아니다. 같은 승인은 반복하지 않는다.
+이번 최초 고정 core277/276/실패1(CPU Finish ACK 거절)의 원문과 분리 진단1통과를 구분하며 근본 원인은 미확정이다.
+독립 CPU factory 조립을 계속할 수 있으나 실제 설치/RC 부하·지연/manager 복구 수용 조건은 그대로 유지한다.
+동일 source 재검증 후 최종 관련1,431/1,431/1,431·실패/오류/건너뜀0이며 최초 실패를 성공으로 소급하지 않는다.
+
+## v0.332 이력
+
 2026-10-05 v0.332 [CPU CRI 실행·kernel 인증 연결](runtime-sandbox-cri-v0332.md)/
 [검증](../evidence/runtime-sandbox-cri-v0332-2026-10-05.json)은 기존 CPU target/ScopedRunc/guard/dispatch/journal을
 재사용한다. GPU allocation/provider를 CPU에 위장하지 않는다. NEW의 phase를 같은 호출의 Known 뒤 낮추지 않고,

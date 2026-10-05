@@ -1,5 +1,28 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.333 [설계](../../design/runtime-sandbox-source-v0333.md)/
+[검증](../../evidence/runtime-sandbox-source-v0333-2026-10-05.json): `/tmp/gp333.MhvV10kr`0700의 source7·관련36파일/
+6shard terminal/JUnit/hash와 fresh offline을 대조한다. 전체360파일8,744는 수집만이며 setup22 오류/focused22/25는
+합산하지 않는다. 원래 Go LocalSource/kernel IPC/pidfd/immutable record와 synthetic stores/central/Pod/TLS를 구분한다.
+CPU source metadata 수용은 first factory/native/GPU 수용이 아니다. CPU Publish는 현재 endpoint 보존 뒤 거절한다.
+최초 고정 core277실행/276통과/실패1의 JUnit/log를 `initial-core.*`로 보존했다. 분리 계측1통과는 합산하지
+않으며 동일 source의 원래 core 재검증이 최초 실패의 원인 해결을 뜻하지 않는다. 실제 RC 부하/복구 gate는 남는다.
+Ruff/format6/mypy5·fresh offline wheel7/dependency31/console27·wheel-only8module/567payload를 확인한다.
+production Go/manifests는 unchanged이며 development controlfixture만 pause command를 추가했다.
+최종 관련 수집/실행/통과1,431/1,431/1,431·실패/오류/건너뜀0·277/170/232/142/445/165 모두 exit0다.
+종료 후 이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측0/변경0을 확인했다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_source.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+private devsafe Python3.12.3 `.pth` bridge 회귀는 fresh offline Python3.12.10 wheel-only 설치와 별개다.
+새 /tmp PG만 쓰고 보존35DB/actual host/pilot을 변경하지 않는다. 다음 CPU image/OCI/post-mount first factory/
+launch owner·concrete current/deadline/kernel·원래 복구 → 실제 GPU/LWS/P2/P3·고정 전체 RC다.
+
+## v0.332 이력
+
 v0.332 [설계](../../design/runtime-sandbox-cri-v0332.md)/
 [검증](../../evidence/runtime-sandbox-cri-v0332-2026-10-05.json): `/tmp/gp332.b4OTysDU`0700의 고정 source6과
 비중복35파일/6shard의 terminal/JUnit·fresh offline hash를 대조한다. 전체359파일8,719는 수집만이다.

@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.333 [CPU source 등록](../../design/runtime-sandbox-source-v0333.md)/
+[검증](../../evidence/runtime-sandbox-source-v0333-2026-10-05.json)을 우선한다. 원래 pause receipt/CID와 independent
+Pod UID plan을 기존 enrollment/source/record CAS·worker/drain에 연결했다. 최종 관련·전체8,744 수집만·offline은
+증거를 따른다. focused22/25는 합산하지 않는다. CPU Publish는 endpoint metadata만 보존한 뒤 거절하며
+launch-ready ACK/record·native effect/claim/journal을 만들지 않는다.
+최초 core277/276/실패1(CPU Finish ACK 거절)·분리 계측1통과·같은 source 재검증을 구분한다. 최초 실패 원문은
+보존하며 근본 원인 미확정/RC 부하·지연/원래 manager 복구 조건을 면제하지 않는다.
+**다음 P1-O3: 원래 CPU image/config/exact OCI·post-Start endpoint와 post-mount 최초 caller의 CPU first factory/
+launch owner·concrete current/독립 OS deadline/kernel custody 조립**이다. 기존 claim/bootstrap/journal/manager
+복구·역사 실패/RC 부하 → 실제 GPU/LWS → 같은 offline P2/P3·고정 전체 RC가 남는다.
+source 등록·같은 승인은 반복하지 않는다. actual pilot/host/GPU/보존35DB 변경0·첫 배포판 미완료다.
+동일 source 재검증 후 최종 관련36파일 수집/실행/통과1,431/1,431/1,431·실패/오류/건너뜀0이다.
+최초 실패를 성공으로 소급하지 않으며 전체8,744는 수집만이다.
+
+## v0.332 이력
+
 2026-10-05 v0.332 [CPU handler·CRI 원래 caller](../../design/runtime-sandbox-cri-v0332.md)/
 [검증](../../evidence/runtime-sandbox-cri-v0332-2026-10-05.json)은 allocation 없는 accepted sandbox target와
 기존 native guard/dispatch/journal을 연결한다. CPU는 typed kernel authorizer가 필요하며 일반 callback/GPU

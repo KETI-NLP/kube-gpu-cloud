@@ -1,4 +1,27 @@
-# v0.332 현재 상태 — CPU handler·원래 kernel caller와 기존 CRI 연결
+# v0.333 현재 상태 — 원래 CPU store/CID·Pod UID source 등록
+
+2026-10-05 KST, 기준 `8500403`, DB schema062. [설계](runtime-sandbox-source-v0333.md)/
+[검증](../evidence/runtime-sandbox-source-v0333-2026-10-05.json)을 우선한다. allocation 없는 실제 CID/nine-field
+receipt·independent Pod UID plan을 기존 enrollment/source v3/record CAS·worker/drain에 연결했다.
+원래 Go CPU Begin/failed Finish·32경쟁(builder1회)·ACK 유실·같은 listener worker 재시작을 검사한다.
+role/creator/daemon/preparation/lease를 고정하며 GPU target/field/provider로 우회하지 않는다.
+CPU endpoint metadata는 보존하지만 **first factory/launch owner 미완료로 Publish를 거절**한다.
+launch-ready ACK/record나 native effect/claim/journal은 만들지 않는다. 실제 pause/GPU 수용이 아니다.
+source7 관련36파일의 최종 수집/실행/통과·terminal/JUnit/static/offline/보호·종료 결과는 증거를 따른다.
+동일 source 재검증 후 최종 수집/실행/통과는 **1,431/1,431/1,431**, 실패/오류/건너뜀0이다.
+비중복277/170/232/142/445/165 모두 terminal exit0다. 최초 실패를 성공으로 소급하지 않는다.
+최초 고정 core277실행/276통과/실패1은 CPU worker 재시작 전 Finish ACK 거절이다. 분리 계측1통과는 합산하지
+않으며 같은 source 재검증을 원인 해결로 표시하지 않는다. **이번 CPU Finish와 역사 실패의 근본 원인은 미확정**이다.
+전체360파일8,744는 **수집만**이며 setup22 오류와 focused22/25는 최종 합계에 더하지 않는다.
+production native Go/manifests는 unchanged·이전 paired build/race 증거다. development controlfixture만 추가했다.
+SQL/lock63·원본11·동결45·역사 원문을 보존하고 actual pilot/host/GPU/보존35DB 변경은 없다.
+종료 후 이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측0/변경0이다.
+**다음 P1-O3: 원래 CPU image/config/OCI·post-Start endpoint→post-mount 최초 caller의 CPU first factory/launch
+owner·concrete current/독립 OS deadline/kernel custody 조립**이다. 기존 claim/bootstrap/journal/manager 복구·
+역사 실패/RC 부하 → 실제 GPU/LWS → 같은 offline P2/P3·고정 전체 RC가 남는다. 첫 배포판은 미완료다.
+완료한 CPU source 등록·같은 승인은 반복하지 않는다.
+
+## v0.332 이력 — CPU handler·원래 kernel caller와 기존 CRI 연결
 
 2026-10-05 KST, 기준 `12441a4`, DB schema062. [설계](runtime-sandbox-cri-v0332.md)/
 [검증](../evidence/runtime-sandbox-cri-v0332-2026-10-05.json)을 우선한다. accepted sandbox/실제 CID·bounded
