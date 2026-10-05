@@ -111,7 +111,8 @@ func (s *originalSandboxState) read(ctx context.Context) (OriginalSandboxReceipt
 }
 
 // Explicitly independent from WithOriginalContainer and its GPU-only Source.
-// Does not enroll into LocalSource, CompileOriginalCreate or any native path.
+// The original TaskManager's role selector can pass this independent receipt
+// into the same LocalSource. It never enrolls it as a GPU container/grant.
 func WithOriginalSandbox(ctx context.Context, cs containers.Store, ss sandbox.Store, scope Scope) (context.Context, error) {
 	if ctx == nil || scope.Namespace != "k8s.io" || !containerPattern.MatchString(scope.ID) {
 		return nil, Rejected
@@ -138,4 +139,8 @@ func ReadOriginalSandbox(ctx context.Context) (OriginalSandboxReceipt, error) {
 		return OriginalSandboxReceipt{}, Rejected
 	}
 	return r, nil
+}
+
+func (r OriginalSandboxReceipt) record() map[string]interface{} {
+	return map[string]interface{}{"namespace": r.Namespace, "container_id": r.ContainerID, "kind": r.Kind, "runtime": r.Runtime, "pod_namespace": r.PodNamespace, "pod_name": r.PodName, "pod_uid": r.PodUID, "container_record_sha256": r.ContainerSHA256, "sandbox_record_sha256": r.SandboxSHA256}
 }

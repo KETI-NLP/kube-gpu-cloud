@@ -22,6 +22,7 @@ type connectionFixture struct {
 	queries []map[string]interface{}
 	closed  int
 	options *options.Options
+	role    string
 	hook    func()
 }
 
@@ -39,7 +40,10 @@ func (f *connectionFixture) Exchange(_ context.Context, q map[string]interface{}
 	hash := sha256.Sum256(raw)
 	r := map[string]interface{}{"profile": SupplyProfile, "request_sha256": hex.EncodeToString(hash[:]), "state": q["operation"]}
 	if q["operation"] == "begin" {
-		r["role"] = crihook.GPUApplication
+		r["role"] = f.role
+		if f.role == "" {
+			r["role"] = crihook.GPUApplication
+		}
 		wire, _ := proto.Marshal(f.options)
 		r["options"] = base64.StdEncoding.EncodeToString(wire)
 	}

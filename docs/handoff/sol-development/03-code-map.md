@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.330 원래 pause producer/source
+
+[설계](../../design/runtime-pause-source-v0330.md)/[검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json).
+`native/daemonport/original_member.go`는 원래 store의 역할을 기존 app/pause reader에서 선택한다.
+`local_linux.go`는 동일 pinned record/enrollment/sequence transport의 role/current를 고정한다.
+`crihook/original_create.go`의 별도 CPU serializer role은 whole native wire를 바꾸거나 native 권한을 주지 않는다.
+`task_manager_supply.go.tmpl`은 selector를 NewBundle 전에 사용하며 `build_runtime_daemon_overlay.py`는 v3
+manifest와 같은 daemon/shim 쌍을 만든다. native role/32경쟁/kernel IPC·원래 TaskManager CPU/GPU fixture를 시험한다.
+다음 수정 위치는 Python `runtime_daemon_supply`/`runtime_daemon_enrollment`/original installer의 독립 CPU
+owner·Pod UID plan, original store image/config/OCI와 기존 `runtime_sandbox_execution`/dispatch native provider 연결이다.
+현재 Python GPU-only recipient의 실패를 fake allocation이나 positive default로 우회하지 않는다.
+
 ## v0.329 pause CPU 실행·기존 native journal
 
 [설계](../../design/runtime-sandbox-execution-v0329.md)/[검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json).

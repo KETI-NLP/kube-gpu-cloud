@@ -1,5 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.330 [원래 pause producer/source](../../design/runtime-pause-source-v0330.md)/
+[검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json)은 원래 store의 app/pause 역할을 기존 두 reader와
+같은 pinned transport/complete Create compiler에 연결한다. ACK 유실/role 혼합/store 교체/경쟁을 거절하고 원래
+불확실한 bundle/mount/shim을 보존한다. 새 회계/journal/SQL·GPU0/default runc 권한은 없다.
+native producer/paired build는 완료했지만 Python CPU owner/plan/provider 설치와 actual pause/GPU 수용은 아니다.
+관련30파일 최신 수집/실행/통과1,189/1,189/1,187·실패2·오류/건너뜀0이며 회귀는 미수용이다.
+전체357파일8,667은 수집만이다. 초기 idle Finish 거절과 최신 enrollment 종료 error/stop 중 Finish 진입 지연은
+새 증거에 보존한다. **다음의 첫 작업은 이 metadata Finish/Owned 종료/stop 경쟁의 재현·수정·동일 회귀 수용**이다.
+current/timeout/Unknown 경계를 완화하지 않으며 그 뒤 CPU installer/provider 조립을 이어간다.
+
+**다음 P1-O3는 독립 CPU Python owner·Pod UID plan/installer를 같은 기존 등록 경로에 조립하고 원래 store image/
+approved config/OCI와 concrete native permission/current·독립 deadline/kernel custody를 기존 CPU dispatch에
+공급하는 것**이다. upstream 기본 OCI의 자동 승인/rewrite 없이 actual scoped CPU·손실/철회/경쟁/Owned 복구를
+검증한다. 전체 manager listeners/held handles/custody·기존 signed bootstrap/Known/Unresolved 복구와 GPU native
+allocation effect/result/Open·RC 부하/지연도 필수다. 이어 actual GPU/LWS 비영 정산/다중 노드/진척·ETA/중지/
+drain → 같은 offline P2 공식 여정 → P3 장애/upgrade/backup/restore/RPO/RTO·최종 전체 RC다.
+완료한 native pause producer/store selector/paired build와 동일 승인은 반복하지 않는다. 첫 팀 배포판은 미완료다.
+최종 관련/전체 수집만·로컬/fixture/actual 수준은 새 검증을 우선하며 아래는 당시 이력이다.
+
+## v0.329 이력
+
 2026-10-05 v0.329 [pause CPU/image/OCI·기존 dispatch/journal](../../design/runtime-sandbox-execution-v0329.md)/
 [검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)은 same original member/receipt/creator lease와
 existing ScopedRunc/guard/signed journal을 연결했다. GPU allocation/GPU0·새 회계/journal/SQL은 없고 Known/

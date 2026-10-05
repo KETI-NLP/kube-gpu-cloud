@@ -17,7 +17,7 @@ from pathlib import Path
 PIN = "487e2f78b4ae51b0163f35e48d006e7a889b4a6d3ea86e1bcf8530b5a25a3f35"
 SHIM_MANAGER_PIN = "433afde961e2962a2d6591c732d9007db6f212596bd2bf87eca652898152496e"
 RUNC_MANAGER_PIN = "1ab35edc7838f4eb4b7f1f5883fd59bb01ed84a88b05719f915812f185416b15"
-PROFILE = "gpu-platform-original-daemon-supply-overlay/v2"
+PROFILE = "gpu-platform-original-daemon-supply-overlay/v3"
 
 
 class OverlayError(ValueError):
@@ -199,6 +199,9 @@ def generate(upstream, output, go, *, project_root=None):
         "dedicated_GPU_app_does_not_reuse_sandbox_bootstrap_address": True,
         "dedicated_GPU_shim_groups_by_actual_CID_not_OCI_annotation": True,
         "sandbox_pause_not_approved_by_GPU_source": True,
+        "original_store_role_selects_independent_CPU_sandbox_source": True,
+        "CPU_sandbox_requires_explicit_installer_role_and_pinned_transport": True,
+        "CPU_sandbox_provider_auto_installed": False,
         "begin_before_original_NewBundle": True,
         "publish_after_System_activation_shim_start_features_before_Task_Create": True,
         "dedicated_runtime_uncertainty_retains_original_bundle_mounts_shim": True,

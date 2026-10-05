@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.329:** [pause CPU/image/OCI·기존 dispatch/journal](../../design/runtime-sandbox-execution-v0329.md)/
+**최신 v0.330:** [원래 pause store·같은 daemon source](../../design/runtime-pause-source-v0330.md)/
+[검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json). 두 기존 store reader가 app/pause 역할을 선택하고
+같은 pinned transport/compiler에 연결한다. role 혼합·유실·store 교체·경쟁을 검사하며 default runc/재실행 권한은 없다.
+native 검증 leaf347/upstream leaf36·같은 offline 두 architecture daemon/shim 빌드를 로컬 fixture와 구분한다.
+관련 Python 최종/전체 수집만·offline·보호·종료 결과는 증거를 따른다. actual pilot/pause/GPU 수용은 아니다.
+최신 관련1,189실행/1,187통과·실패2·오류/건너뜀0으로 회귀는 미수용이며 전체8,667은 수집만이다.
+**다음 첫 작업은 원래 metadata Finish/Owned 종료/stop 경쟁 실패 재현·수정·회귀 수용**이다.
+다음 P1-O3 CPU Python owner/Pod UID plan/installer·original image/config/OCI/concrete current/deadline/kernel custody
+→ 기존 manager 복구/GPU provider → actual GPU/LWS → 같은 offline P2/P3·최종 전체 RC다.
+완료한 native producer/store selector/paired build·동일 승인은 반복하지 않으며 첫 배포판은 미완료다.
+
+**v0.329 이력:** [pause CPU/image/OCI·기존 dispatch/journal](../../design/runtime-sandbox-execution-v0329.md)/
 [검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json). allocation-free member의 accepted receipt/실제 CID와
 별도 CPU/image/OCI policy를 같은 original lease·guard/ScopedRunc/signed journal에 연결한다. false central 준비를
 native grant로 바꾸지 않으며 GPU allocation/GPU0/새 회계/journal/SQL은 없다. 전체8,667은 수집만이다.

@@ -74,15 +74,15 @@ func Begin(ctx context.Context, source Source, scope Scope) (pending *Pending, e
 	}
 	policy, err := session.Policy()
 	if err != nil || crihook.ValidateOriginalPolicy(policy) != nil {
-		return nil, Rejected // No automatic sandbox/CPU or default provider.
+		return nil, Rejected // CPU requires its explicit separate role/provider.
 	}
 	policy.Options = proto.Clone(policy.Options).(*options.Options)
 	if session.Current(ctx) != nil || ctx.Err() != nil {
 		return nil, Rejected
 	}
 	var originalContext context.Context
-	if ctx.Value(originalContainerKey{}) != nil {
-		if _, err := ReadOriginalContainer(ctx); err != nil {
+	if ctx.Value(originalContainerKey{}) != nil || ctx.Value(originalSandboxKey{}) != nil {
+		if r, err := readOriginalMember(ctx); err != nil || r.role != policy.Role || r.namespace != scope.Namespace || r.id != scope.ID {
 			return nil, Rejected
 		}
 		originalContext = ctx
@@ -130,7 +130,7 @@ func (p *Pending) originalCurrent() error {
 	if p.originalContext == nil {
 		return nil
 	} // Standalone independent-source tests, NOT production LocalSource.
-	_, err := ReadOriginalContainer(p.originalContext)
+	_, err := readOriginalMember(p.originalContext)
 	return err
 }
 

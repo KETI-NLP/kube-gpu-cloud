@@ -88,11 +88,14 @@ def test_generation_keeps_original_cache_bytes_and_records_no_actual_acceptance(
     manifest = generate(upstream, output, go)
     overlay = json.loads((output / "overlay.json").read_bytes())["Replace"]
     assert len(overlay) == 4 and original.read_bytes() == before
-    assert manifest["profile"] == "gpu-platform-original-daemon-supply-overlay/v2"
+    assert manifest["profile"] == "gpu-platform-original-daemon-supply-overlay/v3"
     assert manifest["paired_daemon_and_shim_must_use_same_overlay"]
     assert manifest["dedicated_GPU_app_does_not_reuse_sandbox_bootstrap_address"]
     assert manifest["dedicated_GPU_shim_groups_by_actual_CID_not_OCI_annotation"]
     assert manifest["sandbox_pause_not_approved_by_GPU_source"]
+    assert manifest["original_store_role_selects_independent_CPU_sandbox_source"]
+    assert manifest["CPU_sandbox_requires_explicit_installer_role_and_pinned_transport"]
+    assert not manifest["CPU_sandbox_provider_auto_installed"]
     for relative, pin, key in (
         ("core/runtime/v2/shim_manager.go", SHIM_MANAGER_PIN, "shim_manager"),
         ("cmd/containerd-shim-runc-v2/manager/manager_linux.go", RUNC_MANAGER_PIN, "runc_manager"),

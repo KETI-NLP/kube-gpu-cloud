@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.330 [원래 pause source 연결](runtime-pause-source-v0330.md)/
+[검증](../evidence/runtime-pause-source-v0330-2026-10-05.json)은 원래 store의 역할을 같은 기존 transport/compiler에
+연결한다. GPU 앱과 pause의 identity/current/role을 분리하되 새 등록·회계·journal이나 default runc 권한은 없다.
+완료한 native producer/store selector·같은 paired build와 동일 승인은 반복하지 않는다. 다음은 독립 CPU Python
+owner/Pod UID plan/installer·원래 image/config/OCI·concrete native current/deadline/kernel custody의 조립과 actual
+scoped CPU 수용이다. 이어 기존 manager 복구/GPU provider/실제 GPU-LWS/P2/P3·최종 전체 RC를 마친다.
+전체 수집/관련 실행·로컬 fixture/실제 pilot을 구분하며 첫 배포판은 미완료다.
+최신 관련1,189실행/1,187통과·실패2로 회귀는 미수용이다. 먼저 원래 metadata Finish/Owned 종료/stop 경쟁을
+재현·수정하고 같은 회귀를 수용한다. 독립 idle 재실행의 통과로 초기 실패를 숨기거나 current/timeout을
+완화하지 않는다. 그 뒤 CPU owner/installer를 이어간다.
+
+## v0.329 이력
+
 2026-10-05 v0.329 [pause CPU 실행 연결](runtime-sandbox-execution-v0329.md)/
 [검증](../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)은 가짜 GPU allocation 없이 별도 CPU/image/OCI
 policy를 같은 original member/creator lease·기존 guard/ScopedRunc/signed journal에 연결한다. 신규 positive reader/

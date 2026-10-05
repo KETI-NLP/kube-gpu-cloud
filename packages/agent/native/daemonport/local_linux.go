@@ -82,8 +82,8 @@ func (s *LocalSource) Begin(ctx context.Context, scope Scope) (Session, error) {
 	if s == nil || ctx == nil || ctx.Err() != nil || !namespacePattern.MatchString(scope.Namespace) || !containerPattern.MatchString(scope.ID) {
 		return nil, Rejected
 	}
-	r, err := ReadOriginalContainer(ctx)
-	if err != nil || r.Namespace != scope.Namespace || r.ContainerID != scope.ID {
+	r, err := readOriginalMember(ctx)
+	if err != nil || r.namespace != scope.Namespace || r.id != scope.ID {
 		return nil, Rejected
 	}
 	present, err := installed.RecordPresent(s.root, scope.Namespace, scope.ID)
@@ -121,26 +121,26 @@ func (s *LocalSource) Begin(ctx context.Context, scope Scope) (Session, error) {
 
 const EnrollmentProfile = "gpu-platform-runtime-daemon-enrollment/v1"
 
-func (s *LocalSource) enroll(ctx context.Context, r OriginalContainerReceipt) (string, error) {
-	conn, err := installed.OpenEnrollmentPinned(ctx, filepath.Join(s.root, "enrollment"), r.Namespace, r.PodUID)
+func (s *LocalSource) enroll(ctx context.Context, r originalMember) (string, error) {
+	conn, err := installed.OpenEnrollmentPinned(ctx, filepath.Join(s.root, "enrollment"), r.namespace, r.podUID)
 	if err != nil {
 		return "", Rejected
 	}
 	defer conn.Close()
-	query := map[string]interface{}{"profile": EnrollmentProfile, "operation": "enroll", "namespace": r.Namespace, "container_id": r.ContainerID, "original_container": r.record()}
+	query := map[string]interface{}{"profile": EnrollmentProfile, "operation": "enroll", "namespace": r.namespace, "container_id": r.id, "original_container": r.record}
 	raw, err := json.Marshal(query)
 	if err != nil {
 		return "", Rejected
 	}
-	if current, e := ReadOriginalContainer(ctx); e != nil || current != r {
+	if current, e := readOriginalMember(ctx); e != nil || !sameOriginalMember(current, r) {
 		return "", Rejected
 	}
 	reply, err := conn.Exchange(ctx, query, 65536)
-	if current, e := ReadOriginalContainer(ctx); e != nil || current != r {
+	if current, e := readOriginalMember(ctx); e != nil || !sameOriginalMember(current, r) {
 		return "", Rejected
 	}
 	h := sha256.Sum256(raw)
-	if err != nil || len(reply) != 7 || reply["profile"] != EnrollmentProfile || reply["request_sha256"] != hex.EncodeToString(h[:]) || reply["state"] != "enrolled" || reply["namespace"] != r.Namespace || reply["container_id"] != r.ContainerID {
+	if err != nil || len(reply) != 7 || reply["profile"] != EnrollmentProfile || reply["request_sha256"] != hex.EncodeToString(h[:]) || reply["state"] != "enrolled" || reply["namespace"] != r.namespace || reply["container_id"] != r.id {
 		return "", Rejected
 	}
 	for _, key := range []string{"source_record_sha256", "target_sha256"} {
@@ -154,16 +154,16 @@ func (s *LocalSource) enroll(ctx context.Context, r OriginalContainerReceipt) (s
 }
 
 func (member *localSession) initialize(ctx context.Context) error {
-	r, err := ReadOriginalContainer(member.originalContext)
-	if err != nil || r.Namespace != member.scope.Namespace || r.ContainerID != member.scope.ID {
+	r, err := readOriginalMember(member.originalContext)
+	if err != nil || r.namespace != member.scope.Namespace || r.id != member.scope.ID {
 		return Rejected
 	}
-	reply, err := member.exchange(ctx, "begin", map[string]interface{}{"original_container": r.record()})
-	if _, currentErr := ReadOriginalContainer(member.originalContext); currentErr != nil {
+	reply, err := member.exchange(ctx, "begin", map[string]interface{}{"original_container": r.record})
+	if _, currentErr := readOriginalMember(member.originalContext); currentErr != nil {
 		member.lost = true
 		return Rejected
 	}
-	if err != nil || reply["role"] != crihook.GPUApplication {
+	if err != nil || reply["role"] != r.role {
 		return Rejected
 	}
 	encoded, ok := reply["options"].(string)
@@ -178,7 +178,7 @@ func (member *localSession) initialize(ctx context.Context) error {
 	if proto.Unmarshal(raw, opts) != nil {
 		return Rejected
 	}
-	member.policy = crihook.OriginalCreatePolicy{Role: crihook.GPUApplication, Options: opts}
+	member.policy = crihook.OriginalCreatePolicy{Role: r.role, Options: opts}
 	if crihook.ValidateOriginalPolicy(member.policy) != nil {
 		return Rejected
 	}
@@ -191,12 +191,12 @@ func (s *localSession) Current(ctx context.Context) error {
 	if s.closed || s.lost || ctx == nil || ctx.Err() != nil {
 		return Rejected
 	}
-	if _, err := ReadOriginalContainer(s.originalContext); err != nil {
+	if r, err := readOriginalMember(s.originalContext); err != nil || r.role != s.policy.Role {
 		s.lost = true
 		return Rejected
 	}
 	_, err := s.exchange(ctx, "current", nil)
-	if _, e := ReadOriginalContainer(s.originalContext); e != nil {
+	if r, e := readOriginalMember(s.originalContext); e != nil || r.role != s.policy.Role {
 		s.lost = true
 		return Rejected
 	}
@@ -218,11 +218,11 @@ func (s *localSession) Publish(ctx context.Context, compiled *crihook.OriginalCr
 	if s.closed || s.lost || ctx == nil || ctx.Err() != nil {
 		return Rejected
 	}
-	if _, err := ReadOriginalContainer(s.originalContext); err != nil {
+	if r, err := readOriginalMember(s.originalContext); err != nil || r.role != s.policy.Role {
 		s.lost = true
 		return Rejected
 	}
-	if compiled == nil {
+	if compiled == nil || compiled.Role() != s.policy.Role {
 		return Rejected
 	}
 	r := compiled.Request()
@@ -234,7 +234,7 @@ func (s *localSession) Publish(ctx context.Context, compiled *crihook.OriginalCr
 		return Rejected
 	}
 	_, err = s.exchange(ctx, "publish", map[string]interface{}{"approved_create": base64.StdEncoding.EncodeToString(compiled.Wire()), "original_endpoint": receipt.record()})
-	if _, e := ReadOriginalContainer(s.originalContext); e != nil {
+	if r, e := readOriginalMember(s.originalContext); e != nil || r.role != s.policy.Role {
 		s.lost = true
 		return Rejected
 	}

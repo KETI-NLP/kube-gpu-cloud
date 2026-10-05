@@ -1,5 +1,21 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.330 [원래 pause source](../../design/runtime-pause-source-v0330.md)/
+[증거](../../evidence/runtime-pause-source-v0330-2026-10-05.json)는 원래 typed identity·pinned record/pidfd/ELF/
+namespace와 같은 current/한 publication/불확실 이력을 유지한다. Finish/ACK/fixture가 native 권한·반환/정산
+권위는 아니다. 기존 stale CID record를 새 enrollment로 우회하지 않는다. Python CPU owner/plan/provider의 운영
+설치와 전체 manager crash 복구는 아직 미수용이다. 다음 설치의 listener/held handle/native permission/deadline/
+kernel custody·image/OCI 지원/host 영향/restart/rollback은 이미 승인된 exact pilot 범위와 대조해 진행한다.
+동일 승인은 반복하지 않는다. actual pilot/host runtime/node/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+SQL001..062/lock/원본11/동결45/역사 raw·원래 Go manifests는 보존한다. 로컬 DB는 새 /tmp PG만 사용한다.
+종료 점검의 이번 fixture 잔여와 무관한 프로세스 관측/변경0은 새 증거를 따른다. Unknown/Credit/slot은 timeout/
+임의 SQL로 해제하지 않는다. actual CPU/provider/manager → GPU/LWS → 같은 offline P2/P3가 남는다.
+관련 회귀 실패2는 미해결이다. 먼저 metadata Finish/Owned 종료/stop 경쟁을 수정·검증한다. 계측 중 멈춘
+disposable 진단 peer2만 확인된 pidfd로 종료했고 진단 결과는 회귀 통과로 계산하지 않는다. read-only GDB attach
+거절 후 host ptrace 정책을 바꾸지 않았다. 최종 이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest1 관측/변경0다.
+
+## v0.329 이력
+
 v0.329 [pause CPU 실행 연결](../../design/runtime-sandbox-execution-v0329.md)/
 [증거](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)는 same installer/member/lease·기존 signed
 journal의 Known/Unresolved/Owned 복구를 재사용한다. NewAdmission에는 central/store/TLS graph를 반복 검사하지만

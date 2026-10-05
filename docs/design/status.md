@@ -1,4 +1,39 @@
-# v0.329 현재 상태 — pause CPU/image/OCI와 기존 native dispatch·journal 연결
+# v0.330 현재 상태 — 원래 pause store와 동일 daemon source 연결
+
+2026-10-05 KST, 기준 `a479455`, DB schema062. [설계](runtime-pause-source-v0330.md)/
+[검증](../evidence/runtime-pause-source-v0330-2026-10-05.json)을 우선한다. 원래 store의 app/pause 역할을 두 기존
+typed reader에서 선택하고 같은 LocalSource/pinned transport/complete Create compiler에 연결한다.
+역할 혼합·store 교체·ACK 유실은 거절하며 기본 runc/version downgrade·두 번째 publication으로 우회하지 않는다.
+GPU allocation/GPU0·새 journal/key/회계/SQL은 없다. 중앙 usage/release·원장·Credit은 그대로다.
+
+native5package race 검증 top68/leaf347(보조 no-op1 별도)·원래 upstream 두 package top11/leaf36,
+같은 overlay v3의 amd64/arm64 static daemon/shim·amd64 version-only·vet/두 mod verify/gofmt를 확인했다.
+관련 Python 최종 수집/실행/통과·전체 수집만·fresh offline·보호/종료 결과는 연결된 증거를 따른다.
+**관련 회귀는 미수용이다.** 최신 고정 source12의 관련30파일 수집/실행/통과는
+**1,189/1,189/1,187**, 실패2·오류/건너뜀0이다. core 재검증248/250(exit1), 나머지170/232/142/395는 exit0다.
+실패는 원래 enrollment의 native fixture 종료가 `finished-denied` 대신 error인 사례와 철회/stop 중 metadata
+Finish 진입 지연이다. 초기 core249/250의 idle5.2초 후 Finish 거절1건·독립 재실행1통과·계측 후 정리 교착/
+진단 종료는 별도로 보존하고 합산하지 않는다. 근본 원인은 미확정이며 current/timeout을 완화하지 않았다.
+전체357파일8,667은 수집만이다. fresh offline wheel7/dependency31/console27·wheel-only5module/566payload,
+Ruff/format2/mypy1·보호63/11/45/raw를 확인했다. fixture pytest/새 /tmp PG 잔여0·무관한 pytest1 관측/변경0이다.
+실제 local kernel IPC/pidfd/record와 original TaskManager RPC를 fixture stores/metadata peer/mount/Taskservice와
+구분한다. 이것은 daemon serve/pause/runc/GPU 실행·물리 반환/정산 권위가 아니다.
+원래 Go manifests/SQL001..062/lock/원본11/동결45/raw는 보존한다. 보존35DB 기동/migrate0다.
+actual pilot/host runtime/node/Secret/GPU/managed DB 변경0이며 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3: Python CPU owner·Pod UID plan/installer를 같은 기존 등록 경로에 조립하고 원래 store image/
+approved config/OCI 및 concrete CPU native current·독립 deadline/kernel custody를 기존 dispatch에 연결한다.**
+**그 전에 이번 원래 metadata Finish/Owned 종료/stop 경쟁 실패를 재현·수정하고 동일 회귀를 수용한다.**
+현재 source 연결을 회귀 통과나 배포 수용 완료로 표시하지 않는다. 진단의 fixture peer2만 pidfd로 종료했고
+host ptrace 정책·실제 native/Unknown 상태는 변경하지 않았다.
+현재 Python GPU-only owner는 CPU role/receipt를 승인하지 않는다. 실제 upstream OCI 지원 차이를 자동 승인/
+rewrite하지 않는다. 실제 scoped CPU·실패/철회/경쟁/Owned 복구와 전체 manager listener/held custody·기존 signed
+bootstrap/Known/Unresolved 복구/GPU native allocation effect/result/Open·RC 부하/지연을 검증한다.
+이어 offline 실제 GPU/LWS 비영 정산/다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식 여정 →
+P3 장애/upgrade/backup/restore/RPO/RTO·최종 전체 RC다. 완료한 native pause producer/store selector/paired build와
+이미 승인된 같은 범위는 반복하지 않는다. 404/exit/누락/fixture/timeout으로 Unknown/Credit/slot을 해제하지 않는다.
+
+## v0.329 이력 — pause CPU/image/OCI와 기존 native dispatch·journal 연결
 
 2026-10-05 KST, 기준 `ead309c`, DB schema062. [설계](runtime-sandbox-execution-v0329.md)/
 [검증](../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)을 우선한다. accepted 원래 pause member/receipt/

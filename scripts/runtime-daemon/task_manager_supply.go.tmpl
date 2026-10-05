@@ -62,12 +62,8 @@ func (m *TaskManager) beginOriginalCreate(ctx context.Context, id, runtimeName, 
 	if m.manager == nil || source == nil {
 		return nil, daemonport.Rejected
 	}
-	ctx, err = daemonport.WithOriginalContainer(ctx, m.manager.containers, m.manager.sandboxStore, daemonport.Scope{Namespace: namespace, ID: id})
+	ctx, err = daemonport.WithOriginalMember(ctx, m.manager.containers, m.manager.sandboxStore, daemonport.Scope{Namespace: namespace, ID: id}, originalSandbox)
 	if err != nil {
-		return nil, daemonport.Rejected
-	}
-	r, err := daemonport.ReadOriginalContainer(ctx)
-	if err != nil || r.SandboxID != originalSandbox {
 		return nil, daemonport.Rejected
 	}
 	return daemonport.Begin(ctx, source, daemonport.Scope{Namespace: namespace, ID: id})

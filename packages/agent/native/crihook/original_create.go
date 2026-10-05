@@ -12,11 +12,14 @@ import (
 
 const OriginalRuntime = "io.containerd.gpu-platform.v1"
 const GPUApplication = "gpu-application"
+const CPUSandbox = "cpu-sandbox"
 
 // OriginalCreatePolicy is installation/creator input, NEVER derived from an
 // incoming Task/Create. Options are independently supplied for the same original
 // CRINativeOptions/BinaryName. An explicit Role prevents silently enrolling a
-// pause/sandbox in the GPU application's allocation or permission scope.
+// pause/sandbox in the GPU application's allocation or permission scope. The
+// separate CPU role still requires its independent installer/provider; it does
+// not change native request bytes or grant image/OCI/current/deadline rights.
 // This is a serialization constraint, NOT allocation/fence/current authority.
 type OriginalCreatePolicy struct {
 	Role    string
@@ -27,7 +30,7 @@ type OriginalCreatePolicy struct {
 // bundle/shim preparation. It reuses the SAME native settings profile and is
 // not an incoming request approval or an allocation/current authority.
 func ValidateOriginalPolicy(policy OriginalCreatePolicy) error {
-	if policy.Role != GPUApplication || policy.Options == nil || proto.Size(policy.Options) > 32768 {
+	if (policy.Role != GPUApplication && policy.Role != CPUSandbox) || policy.Options == nil || proto.Size(policy.Options) > 32768 {
 		return rejected
 	}
 	value, err := anypb.New(policy.Options)
@@ -46,6 +49,7 @@ func ValidateOriginalPolicy(policy OriginalCreatePolicy) error {
 type OriginalCreate struct {
 	request *task.CreateTaskRequest
 	wire    []byte
+	role    string
 }
 
 // CompileOriginalCreate mirrors containerd v2.2.3 shimTask.Create's complete
@@ -60,7 +64,7 @@ func CompileOriginalCreate(target Target, finalized runtime.CreateOpts, policy O
 			result, err = nil, rejected // Broken Any must never select default runc.
 		}
 	}()
-	if !validTarget(target) || policy.Role != GPUApplication || policy.Options == nil || finalized.Runtime != OriginalRuntime || finalized.RestoreFromPath {
+	if !validTarget(target) || ValidateOriginalPolicy(policy) != nil || finalized.Runtime != OriginalRuntime || finalized.RestoreFromPath {
 		return nil, rejected
 	}
 	opts := finalized.TaskOptions
@@ -95,7 +99,16 @@ func CompileOriginalCreate(target Target, finalized runtime.CreateOpts, policy O
 	if err != nil {
 		return nil, rejected
 	}
-	return &OriginalCreate{request: snapshot, wire: wire}, nil
+	return &OriginalCreate{request: snapshot, wire: wire, role: policy.Role}, nil
+}
+
+// Role is retained independently from protobuf request fields. It is not a
+// grant and never changes the complete original native wire or OCI.
+func (o *OriginalCreate) Role() string {
+	if o == nil {
+		return ""
+	}
+	return o.role
 }
 
 // Request returns a complete COPY for existing NewNative; Wire returns bytes

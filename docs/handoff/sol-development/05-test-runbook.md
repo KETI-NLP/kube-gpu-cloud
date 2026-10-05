@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.330 [설계](../../design/runtime-pause-source-v0330.md)/
+[검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json): `/tmp/gp330.Y7LwgmVZ`0700의 immutable source12와
+terminal/JUnit/native race/paired artifact/fresh offline hash를 대조한다. native5package 검증 top68/leaf347·보조
+no-op1 별도, 원래 upstream top11/leaf36·vet/두 mod verify/gofmt·두 architecture static pair/version-only다.
+실제 local kernel IPC/pidfd/record는 metadata peer fixture이고 원래 TaskManager RPC도 mount/source/Taskservice가
+fixture다. 실제 pause/runc/GPU/node 설치 수용이 아니다. 첫 kernel fixture의 ELF mode 오류는 disposable go-test
+ELF만0755로 고쳐 production policy를 유지했다. 초기 cache setup 실패26·수정 후 focused30은 최종에 합산하지 않는다.
+관련 Python 최종/전체 수집만·offline·보호/종료 결과는 검증을 따른다. 새 /tmp PG만 쓰고 보존35DB는 건드리지 않는다.
+최신30파일1,189/1,189/1,187·실패2·오류/건너뜀0·core248/250 exit1로 **회귀 미수용**이다. 나머지4shard exit0다.
+초기 core249/250 실패1·독립 idle1통과·계측 진단 정리 교착/peer2 조건부 종료를 원래 로그와 함께 보존한다.
+진단 실패/teardown error는 회귀에 더하지 않는다. 전체8,667은 수집만이며 최초 실패의 원인은 아직 미확정이다.
+우선 metadata Finish/Owned 종료/stop 경쟁을 재현·수정하고 검사·timeout 완화 없이 같은 회귀를 수용한다.
+다음 CPU Python owner/plan/installer·image/OCI/native provider/손실·경쟁·Owned 복구 → actual CPU/GPU/LWS →
+같은 offline P2/P3·최종 전체 RC다. 완료한 native producer/build 및 같은 승인은 반복하지 않는다.
+
+## v0.329 이력
+
 v0.329 [설계](../../design/runtime-sandbox-execution-v0329.md)/
 [검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json): `/tmp/gp329final.HO0iNXLL`0700의 immutable source5,
 비중복30개 test file/5shard의 terminal/JUnit과 fresh offline hash를 대조한다. 전체357파일8,667은 **수집만**이다.
