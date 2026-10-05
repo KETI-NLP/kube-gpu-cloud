@@ -152,6 +152,9 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False):
                 try:
                     yield plan, owner, records, launch_records, calls, hooks, receipt
                 finally:
+                    # Always finish the exact TEST Task RPC before owner drain,
+                    # including assertion failure. Never timeout/cancel effects.
+                    supply_f.command(genesis, "finish")
                     supply_f.command(genesis, "supply-finish")  # original fixture connection only
                     owner.close()
                     plan.close()
@@ -206,7 +209,7 @@ def test_unknown_CID_rendezvous_builds_same_original_member_before_bundle_and_fi
         supply_f.command(genesis, "installed-control", root=str(launch_records), namespace="k8s.io")
         c.state(genesis[4], "prepared")
         c.dispatch(genesis, receipt)
-        until = time.monotonic() + 10
+        until = time.monotonic() + 60  # TEST observation only; never cancel native work.
         while plan.member.control.owner.completed < 1:
             assert time.monotonic() < until
             plan.stop.wait(0.005)

@@ -1,5 +1,28 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.335 [설계](../../design/runtime-sandbox-launch-v0335.md)/
+[검증](../../evidence/runtime-sandbox-launch-v0335-2026-10-06.json): `/tmp/gp335-final.sh2lMSF`0700의 source10·관련41파일/
+8개 비중복 shard terminal/JUnit/hash·전체362파일8,820 **수집만**·offline/static/보호/종료를 대조한다.
+새27 통과·초기 focused/diagnostic overlay·기존 enrollment 실패와 정상 TEST Finish 개입을 구분한다.
+초기 `/tmp/gp335.kvZfMDo7` source8의1,636실행/1,635통과/실패1 원문은 보존한다. TEST client 수신·enrollment
+완료 관측 cap만10→60초로 보정하고 실패 cleanup에 정상 Finish를 넣었다. focused2통과는 합산하지 않는다.
+제품 timeout/current/권한/native deadline/Unknown 정책은 완화하지 않았다.
+최종 수집/실행/통과1,636/1,636/1,636·실패/오류/건너뜀0, 277/170/232/142/445/165/178/27 모두 exit0다.
+Ruff/format10/mypy7·fresh offline wheel7/dependency31/console27·wheel-only10module/570payload를 확인한다.
+종료 후 이번 pytest/새 /tmp PG/native fixture 잔여0·무관한 pytest 관측1/변경0이다.
+실패 원문/역사 gate를 유지하며 재검증은 근본 원인 해결이 아니다. 원래 Go Task RPC는 `finished-denied`다.
+실제 local kernel/Go/C ELF/image/journal과 합성 central/Pod/TLS/native permission/deadline/network·TEST tree rename을
+actual runc/pause/GPU/정산으로 올리지 않는다. configured CPU Publish는 metadata ACK이고 미구성은 거절한다.
+고정 소스 동안 source를 편집하거나 live handle을 중복 재시작하지 않는다. 실제 설치 client의 reply/caller 수명·
+manager 전체 복구/RC 부하와 concrete CPU provider, actual GPU/LWS/P2/P3·고정 전체 RC는 미완료다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_launch.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.334 이력
+
 v0.334 [설계](../../design/runtime-sandbox-provision-v0334.md)/
 [검증](../../evidence/runtime-sandbox-provision-v0334-2026-10-06.json): `/tmp/gp334.0bV65GW9`0700의 고정 source8·
 관련40파일/7개 비중복 shard terminal/JUnit/hash와 fresh offline·보호/종료 검사를 대조한다. 전체361파일8,793은

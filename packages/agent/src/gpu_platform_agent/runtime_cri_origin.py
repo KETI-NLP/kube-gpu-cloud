@@ -289,7 +289,12 @@ class ManagedShimEndpoint:
                     return identity
 
                 origin = ShimOrigin(
-                    self, identity, current, kernel_current=handle.inspect, _seal=_ORIGIN_TOKEN
+                    self,
+                    identity,
+                    current,
+                    kernel_current=handle.inspect,
+                    original_handle=handle,
+                    _seal=_ORIGIN_TOKEN,
                 )
                 stack.callback(origin.close)
                 current()
@@ -335,6 +340,7 @@ class ManagedShimEndpoint:
                     identity,
                     current,
                     kernel_current=group_origin.process_current,
+                    original_handle=group_origin.original_handle,
                     _seal=_ORIGIN_TOKEN,
                 )
                 held.callback(origin.close)
@@ -353,14 +359,20 @@ class ShimOrigin:
     It carries no key/accounting/effect history and cannot restore a new shim.
     """
 
-    def __init__(self, endpoint, identity, current, *, kernel_current=None, _seal=None):
+    def __init__(
+        self, endpoint, identity, current, *, kernel_current=None, original_handle=None, _seal=None
+    ):
         check(_seal is _ORIGIN_TOKEN)
         check(type(endpoint) is ManagedShimEndpoint and type(identity) is ShimIdentity)
         check(callable(current) and callable(kernel_current))
+        check(original_handle is None or type(original_handle) is ProcessHandle)
+        if original_handle is not None:
+            check(original_handle.inspect() == identity)
         self.endpoint, self.identity, self._reader = endpoint, identity, current
         self._kernel_reader = kernel_current
+        self.original_handle = original_handle
         self.owner_pid, self.closed = os.getpid(), False
-        self.policy = (endpoint, identity, current, kernel_current, self.owner_pid)
+        self.policy = (endpoint, identity, current, kernel_current, original_handle, self.owner_pid)
 
     def process_current(self):
         """Same retained kernel object only; NOT complete endpoint/permission current.
@@ -372,7 +384,14 @@ class ShimOrigin:
         try:
             check(not self.closed and self.owner_pid == os.getpid())
             check(
-                (self.endpoint, self.identity, self._reader, self._kernel_reader, self.owner_pid)
+                (
+                    self.endpoint,
+                    self.identity,
+                    self._reader,
+                    self._kernel_reader,
+                    self.original_handle,
+                    self.owner_pid,
+                )
                 == self.policy
             )
             check(self._kernel_reader() == self.identity)
@@ -384,7 +403,14 @@ class ShimOrigin:
         try:
             check(not self.closed and self.owner_pid == os.getpid())
             check(
-                (self.endpoint, self.identity, self._reader, self._kernel_reader, self.owner_pid)
+                (
+                    self.endpoint,
+                    self.identity,
+                    self._reader,
+                    self._kernel_reader,
+                    self.original_handle,
+                    self.owner_pid,
+                )
                 == self.policy
             )
             check(self._reader() == self.identity)

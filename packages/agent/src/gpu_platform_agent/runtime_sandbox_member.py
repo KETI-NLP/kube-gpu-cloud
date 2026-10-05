@@ -184,28 +184,36 @@ class OriginalSandboxMemberPreparation:
 
     def accept(self, receipt):
         check(os.getpid() == self.pid)
-        with self.mutex:
-            try:
-                with self.creation_lease(self.target):
+        # First workers already hold the ORIGINAL lease. Metadata readers must
+        # not hold our mutex while waiting for it and invert that lock order.
+        try:
+            with self.creation_lease(self.target), self.mutex:
+                try:
                     self._original()
                     if self.graph.attempted:
                         check(canonical(receipt) == self.graph.receipt)
                     else:
                         self.graph.accept(receipt)
                     self._refresh()
-            except Exception:
-                # Latch BEFORE releasing metadata lock to a competing reader.
-                # Only existing journal recovery may handle uncertain admission.
+                except Exception:
+                    self.lost = True  # Before releasing either original lock.
+                    raise
+        except Exception:
+            with self.mutex:
                 self.lost = True
-                raise SandboxPreparationError() from None
+            raise SandboxPreparationError() from None
 
     def current(self):
         check(os.getpid() == self.pid)
-        with self.mutex:
-            try:
-                with self.creation_lease(self.target):
+        try:
+            with self.creation_lease(self.target), self.mutex:
+                try:
                     check(self.graph.attempted and self.graph.receipt is not None)
                     self._refresh()
-            except Exception:
+                except Exception:
+                    self.lost = True
+                    raise
+        except Exception:
+            with self.mutex:
                 self.lost = True
-                raise SandboxPreparationError() from None
+            raise SandboxPreparationError() from None

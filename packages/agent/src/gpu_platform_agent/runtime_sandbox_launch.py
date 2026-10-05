@@ -1,0 +1,147 @@
+"""Installer-owned CPU launch inputs on existing precreate/control/launch owner.
+
+No listener binding, discovery, key/provider/journal or image/spec generation.
+Original member accepts endpoint metadata and supplies its retained creator.
+"""
+
+import os
+import threading
+import time
+from dataclasses import dataclass, field
+
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.runtime_cri_control import PreCreateControl
+from gpu_platform_agent.runtime_cri_launch import OriginalLaunch
+from gpu_platform_agent.runtime_cri_launch_owner import OriginalLaunchOwner
+from gpu_platform_agent.runtime_daemon_supply import check
+from gpu_platform_agent.runtime_sandbox_inputs import FACTORY, capture
+
+
+@dataclass(frozen=True, repr=False)
+class OriginalSandboxLaunchInputs:
+    factory: dict
+    archive: str
+    reference: str
+    image_config: bytes
+    expected_spec_sha256: str
+    network_namespace: str
+    cpu_milli: int
+    memory_bytes: int
+    caller_executable_sha256: str
+    argv_prefix: tuple
+    native_inputs: tuple
+    launch_inputs: tuple
+    launch_root: str
+    workers: int = 4
+    _identity: tuple = field(init=False)
+
+    def __repr__(self):
+        return "OriginalSandboxLaunchInputs()"
+
+    def __post_init__(self):
+        check(type(self.factory) is dict and set(self.factory) == FACTORY)
+        from gpu_platform_agent.runtime_cri import CRINativeOptions
+        from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
+
+        p = self.factory["preparation"]
+        check(type(p) is OriginalSandboxMemberPreparation and p.pid == os.getpid())
+        check(self.factory["creation_lease"] is p.creation_lease)
+        check(type(self.factory["cri"]) is CRINativeOptions)
+        check(callable(self.factory["current_reader"]) and callable(self.factory["clock"]))
+        sha(self.expected_spec_sha256)
+        sha(self.caller_executable_sha256)
+        check(type(self.argv_prefix) is tuple and 0 < len(self.argv_prefix) <= 8)
+        check(type(self.native_inputs) is type(self.launch_inputs) is tuple)
+        check(len(self.native_inputs) == len(self.launch_inputs) == 4)
+        check(type(self.workers) is int and 1 <= self.workers <= 32)
+        object.__setattr__(self, "factory", dict(self.factory))
+        object.__setattr__(self, "_identity", self.identity())
+
+    def identity(self):
+        return (
+            dict(self.factory),
+            self.archive,
+            self.reference,
+            self.image_config,
+            self.expected_spec_sha256,
+            self.network_namespace,
+            self.cpu_milli,
+            self.memory_bytes,
+            self.caller_executable_sha256,
+            self.argv_prefix,
+            self.native_inputs,
+            self.launch_inputs,
+            self.launch_root,
+            self.workers,
+            os.getpid(),
+        )
+
+    def current(self, member):
+        check(self.identity() == self._identity)
+        check(self.factory["preparation"] is member.preparation)
+        check(self.factory["creation_lease"] is member.preparation.creation_lease)
+
+    def prepare(self, member, approved):
+        """Metadata publication ONLY; first authenticated worker does genesis."""
+        self.current(member)
+        endpoint = member.endpoint_reader()
+        handoff = dict(
+            directory=endpoint.bundle,
+            directory_pin=endpoint.bundle_pin,
+            creation_lease=member.preparation.creation_lease,
+        )
+        plan = capture(
+            member.target,
+            member.preparation,
+            archive=self.archive,
+            reference=self.reference,
+            image_config=self.image_config,
+            expected_spec_sha256=self.expected_spec_sha256,
+            network_namespace=self.network_namespace,
+            cpu_milli=self.cpu_milli,
+            memory_bytes=self.memory_bytes,
+            bundle=endpoint.bundle,
+            bundle_pin=endpoint.bundle_pin,
+            current_reader=self.factory["current_reader"],
+            clock=self.factory["clock"],
+        )
+        original = member.held.enter_context(endpoint.scope())  # BEFORE native Task.Create mutex.
+        member.original, member.plan = original, plan
+        listener, path, parent_pin, socket_pin = self.native_inputs
+        member.control = PreCreateControl(
+            endpoint,
+            self.caller_executable_sha256,
+            self.argv_prefix,
+            target=member.target,
+            handoff=handoff,
+            factory=self.factory,
+            listener=listener,
+            path=path,
+            parent_pin=parent_pin,
+            socket_pin=socket_pin,
+            workers=self.workers,
+            group_origin=original,
+            input_plan=plan,
+        )
+        listener, path, parent_pin, socket_pin = self.launch_inputs
+        member.owner = OriginalLaunchOwner(
+            OriginalLaunch(member.control, approved),
+            listener,
+            path,
+            parent_pin,
+            socket_pin,
+            creator=member.creator,
+            workers=self.workers,
+        )
+        member.owner.publish(member.namespace, root=self.launch_root)
+
+    def serve(self, member):
+        # Same creator lease is NOT held while native/first worker is awaited.
+        member.thread = threading.Thread(target=member._serve)
+        member.thread.start()
+        until = time.monotonic() + 5
+        while not member.owner.running.locked():
+            check(member.thread.is_alive() and not member.errors and time.monotonic() < until)
+            member.stop.wait(0.001)
+        member.current()

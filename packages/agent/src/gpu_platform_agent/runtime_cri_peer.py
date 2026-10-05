@@ -598,11 +598,20 @@ class CRIFirstCreateAuthorizer:
         from gpu_platform_agent.runtime_cri_mount_inputs import DeferredCRIInputs
         from gpu_platform_agent.runtime_cri_origin import ShimOrigin
         from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
+        from gpu_platform_agent.runtime_sandbox_inputs import DeferredSandboxInputs
+        from gpu_platform_agent.runtime_sandbox_member import SandboxSourceTarget
         from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 
+        original_handle = None
         try:
-            check(type(origin) is ShimOrigin and type(target) is RuntimeTarget)
-            check(target.spec_sha256 == "0" * 64 and target.allocation_binding_profile == INTENT)
+            check(
+                type(origin) is ShimOrigin and type(target) in {RuntimeTarget, SandboxSourceTarget}
+            )
+            sandbox = type(target) is SandboxSourceTarget
+            if not sandbox:
+                check(
+                    target.spec_sha256 == "0" * 64 and target.allocation_binding_profile == INTENT
+                )
             check(type(handoff) is dict and type(factory) is dict)
             _caller_policy(caller_executable_sha256, argv_prefix)
             endpoint = origin.endpoint
@@ -614,18 +623,33 @@ class CRIFirstCreateAuthorizer:
             lease = factory["creation_lease"]
             check(callable(lease) and handoff["creation_lease"] is lease)
             check(type(factory["cri"]) is CRINativeOptions)
-            check(type(factory["permission_remote"]) is RuntimePermissionRemote)
+            if sandbox:
+                check(type(input_plan) is DeferredSandboxInputs)
+                check(type(origin.original_handle) is ProcessHandle)
+            else:
+                check(type(factory["permission_remote"]) is RuntimePermissionRemote)
             check(not factory.keys() & {"peer_sha256", "original_shim", "caller_scope"})
             with lease(target):
                 original = origin.current()
                 if input_plan is not None:
-                    check(type(input_plan) is DeferredCRIInputs)
+                    check(
+                        type(input_plan)
+                        is (DeferredSandboxInputs if sandbox else DeferredCRIInputs)
+                    )
                     input_plan.bind(target, handoff, factory)
+                if sandbox:
+                    # Duplicate the ORIGINAL already-held endpoint handle. Not
+                    # pidfd_open of a first caller's parent or a reusable PID.
+                    original_fd = origin.original_handle.fd
+                    check(type(original_fd) is int and original_fd >= 0)
+                    original_handle = ProcessHandle(original, kernel_fd=original_fd)
+                    check(origin.original_handle.inspect() == original_handle.inspect() == original)
             self.origin, self.target, self.original = origin, target, original
             self.caller_sha256, self.argv_prefix = caller_executable_sha256, argv_prefix
             self.handoff, self.factory = dict(handoff), dict(factory)
             self.creation_lease, self.owner_pid = lease, os.getpid()
             self.input_plan = input_plan
+            self.original_handle = original_handle
             self.policy = (
                 origin,
                 target,
@@ -635,11 +659,14 @@ class CRIFirstCreateAuthorizer:
                 lease,
                 self.owner_pid,
                 input_plan,
+                original_handle,
             )
             self.inputs = dict(handoff), dict(factory)
             self.started, self.closed = False, False
             self.node = self.receipt = self.bound = None
         except Exception:
+            if original_handle is not None:
+                original_handle.close()
             raise CRIPeerError() from None
 
     def __call__(self, *_):
@@ -657,10 +684,51 @@ class CRIFirstCreateAuthorizer:
                 self.creation_lease,
                 self.owner_pid,
                 self.input_plan,
+                self.original_handle,
             )
             == self.policy
         )
         check((self.handoff, self.factory) == self.inputs)
+        if self.original_handle is not None:
+            check(self.original_handle.inspect() == self.original)
+
+    def _create(self, factory_guard):
+        from gpu_platform_agent.runtime_cri_bundle import create_cri_node
+        from gpu_platform_agent.runtime_sandbox_member import SandboxSourceTarget
+
+        handoff = self.handoff
+        if type(self.target) is SandboxSourceTarget:
+            from gpu_platform_agent.runtime_bootstrap import RestoredRuntime
+            from gpu_platform_agent.runtime_sandbox_provision import create_sandbox
+
+            self.input_plan.bind(self.target, handoff, self.factory)
+            target, policy = self.input_plan.materialize(factory_guard)
+            factory_guard()
+            inputs = {
+                k: v for k, v in self.factory.items() if k not in {"creation_lease", "preparation"}
+            }
+            handler, receipt = create_sandbox(
+                target,
+                policy,
+                self.factory["preparation"],
+                original_shim=self.original,
+                caller_scope=factory_guard,
+                bundle_pin=handoff["directory_pin"],
+                **inputs,
+            )
+            return RestoredRuntime(handler), receipt, self.original
+        if self.input_plan is not None:
+            self.input_plan.bind(self.target, handoff, self.factory)
+            program, image = self.input_plan.materialize(factory_guard)
+            factory_guard()
+            handoff = handoff | {"program": program, "image": image}
+        return create_cri_node(
+            self.target,
+            origin=self.origin,
+            handoff=handoff,
+            factory=self.factory,
+            caller_scope=factory_guard,
+        )
 
     def resolve_handler(self, container_id):
         """Only the SAME published local object; no lookup/provision/restore."""
@@ -671,8 +739,6 @@ class CRIFirstCreateAuthorizer:
 
     @contextmanager
     def resolve_scope(self, identity, call, resolve_handler, *, peer_fd):
-        from gpu_platform_agent.runtime_cri_bundle import create_cri_node
-
         try:
             self._current()
             check(type(call) is CRIInvocation and callable(resolve_handler))
@@ -690,8 +756,11 @@ class CRIFirstCreateAuthorizer:
                 check(not self.started and call.operation == "create")
                 call._binding(self.target, self.handoff["directory"], self.factory["cri"])
                 check(self.origin.current() == self.original)
+                original_fd = None if self.original_handle is None else self.original_handle.fd
+                if self.original_handle is not None:
+                    check(type(original_fd) is int and original_fd >= 0)
                 with (
-                    ProcessHandle(self.original) as shim,
+                    ProcessHandle(self.original, kernel_fd=original_fd) as shim,
                     _caller_scope(
                         shim, identity, call, self.caller_sha256, self.argv_prefix, peer_fd=peer_fd
                     ) as kernel_current,
@@ -713,29 +782,25 @@ class CRIFirstCreateAuthorizer:
                     with CRICallerScope(
                         self.original, call, factory_current, _seal=_CALLER_TOKEN
                     ) as factory_guard:
-                        handoff = self.handoff
-                        if self.input_plan is not None:
-                            self.input_plan.bind(self.target, handoff, self.factory)
-                            program, image = self.input_plan.materialize(factory_guard)
-                            factory_guard()
-                            handoff = handoff | {"program": program, "image": image}
-                        self.node, self.receipt, original = create_cri_node(
-                            self.target,
-                            origin=self.origin,
-                            handoff=handoff,
-                            factory=self.factory,
-                            caller_scope=factory_guard,
-                        )
+                        self.node, self.receipt, original = self._create(factory_guard)
                     kernel_current()
                     self._current()
                     check(original == self.original == self.node.handler.original_shim)
                     check(self.origin.current() == self.original)
-                    self.bound = CRIShimAuthorizer(
-                        original,
-                        self.caller_sha256,
-                        self.argv_prefix,
-                        permissions=self.node.handler.authority.current_reader,
-                    )
+                    if self.original_handle is not None:
+                        self.bound = SandboxCRIShimAuthorizer(
+                            self.node.handler,
+                            self.caller_sha256,
+                            self.argv_prefix,
+                            original_handle=self.original_handle,
+                        )
+                    else:
+                        self.bound = CRIShimAuthorizer(
+                            original,
+                            self.caller_sha256,
+                            self.argv_prefix,
+                            permissions=self.node.handler.authority.current_reader,
+                        )
                     with self.bound.resolve_scope(
                         identity, call, lambda _: self.node.handler, peer_fd=peer_fd
                     ) as (handler, current):
@@ -756,5 +821,7 @@ class CRIFirstCreateAuthorizer:
         self.closed = True
         if self.bound is not None:
             self.bound.close()
+        if self.original_handle is not None:
+            self.original_handle.close()
         # Manager owns the original node/journal and origin scope. No cancellation,
         # claim/bootstrap deletion, rollback, Unknown or accounting mutation here.

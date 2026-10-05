@@ -1,4 +1,35 @@
-# v0.334 현재 상태 — CPU 최초 custody·기존 bootstrap/journal 연결
+# v0.335 현재 상태 — 원래 CPU source→post-mount 최초 실행 연결
+
+2026-10-06 KST, 기준 `621f8fa`, DB schema062. [설계](runtime-sandbox-launch-v0335.md)/
+[검증](../evidence/runtime-sandbox-launch-v0335-2026-10-06.json)을 우선한다. 원래 CPU archive/config/OCI·post-Start
+endpoint를 기존 first authorizer/deferred inputs/precreate/control/launch owner와 같은 claim/bootstrap/journal에
+연결했다. 구성된 source의 Publish는 metadata만 ACK하며 미구성 CPU source는 계속 거절한다. held original
+handle만 복제하고 post-mount kernel caller를 I/O 전에 인증한다. CPU preparation의 lease→metadata mutex 순서를
+통일했다. ACK/record/bootstrap 유실·32경쟁·같은 listener 재시작·Known 무재실행과 caller 응답 후 종료를 검사한다.
+새 회계/provider/key/SQL이나 GPU allocation/GPU0·zero execution target는 없다.
+
+고정 source10·관련41파일/8개 비중복 shard·전체362파일 **8,820 수집만**·static/offline/보호·종료 결과는 증거를
+따른다. 새27은 통과했고 초기 focused/진단은 최종 합계에 더하지 않는다. 기존 enrollment의 실패·drain 대기가
+재현돼 정확한 시험용 Go 호출에 정상 Finish를 보냈다. 실패 원문은 보존하며 재검증을 원인 해결로 소급하지 않는다.
+최초 고정 source8 실행은 **1,636실행/1,635통과/실패1**(enrollment 완료 관측10초)이었다. TEST client 수신/
+관측 cap만60초로 보정하고 실패 cleanup에 정상 Finish를 넣었다. 보완 focused2통과는 합산하지 않는다.
+제품 native/권한/current/deadline/Unknown 정책은 완화하지 않았다. 실제 지연/부하/복구 gate는 유지한다.
+최종 source10 관련 수집/실행/통과는 **1,636/1,636/1,636**, 실패/오류/건너뜀0이다.
+277/170/232/142/445/165/178/27 모두 terminal exit0다. Ruff/format10/mypy7·fresh offline wheel7/dependency31/
+console27·wheel-only10module/570payload를 확인했다. 종료 후 이번 pytest/새 /tmp PG/native fixture 잔여0,
+무관한 pytest 관측1/변경0이다. 초기 source8 실패를 성공으로 소급하거나 전체8,820 통과로 표시하지 않는다.
+local Go store/Connect/source/installed-control·pidfd/C ELF/image/journal은 actual pause/runc/GPU가 아니다.
+Go fixture의 Task RPC는 `finished-denied`이며 중앙/Pod/TLS/native CPU 권한·독립 deadline/network는 fixture다.
+응답 직후 caller 종료는 Known 기록을 지우거나 새 실행/물리 반환/fence/Unknown 해제로 해석하지 않는다.
+SQL001..062/uv.lock·원본11/동결45/역사 원문·모든 native Go/manifests를 보존한다. actual pilot/host runtime/
+node/GPU/Secret/managed DB 변경과 보존35DB 기동/migrate는 없다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3:** concrete CPU permission/독립 OS deadline/kernel custody의 installer 연결·실제 native client의
+응답/caller 수명·원래 manager 전체 복구·역사 Finish/enrollment 실패/RC 부하·지연 수용 → actual GPU allocation/
+effect/result/Open·사용자 LWS 비영 정산·다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식 API/CLI/worker
+여정 → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 같은 승인/완료한 조립은 반복하지 않는다.
+
+## v0.334 이력 — CPU 최초 custody·기존 bootstrap/journal 연결
 
 2026-10-06 KST, 기준 `cf0393f`, DB schema062. [설계](runtime-sandbox-provision-v0334.md)/
 [검증](../evidence/runtime-sandbox-provision-v0334-2026-10-06.json)을 우선한다. accepted original CPU member/CID·

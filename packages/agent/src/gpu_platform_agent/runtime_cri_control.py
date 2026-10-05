@@ -16,6 +16,7 @@ from gpu_platform_agent.runtime_cri_owner import CRIOwner
 from gpu_platform_agent.runtime_cri_peer import ProcessHandle, socket_peer_handle
 from gpu_platform_agent.runtime_cri_precreate import precreate_scope
 from gpu_platform_agent.runtime_cri_transport import peer, receive, send
+from gpu_platform_agent.runtime_sandbox_member import SandboxSourceTarget
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 
 PROFILE = "gpu-platform-runtime-cri-precreate-control/v1"
@@ -60,7 +61,10 @@ class PreCreateControl:
         group_origin=None,
         input_plan=None,
     ):
-        check(type(endpoint) is ManagedShimEndpoint and type(target) is RuntimeTarget)
+        check(
+            type(endpoint) is ManagedShimEndpoint
+            and type(target) in {RuntimeTarget, SandboxSourceTarget}
+        )
         check(type(handoff) is dict and type(factory) is dict)
         check(group_origin is None or type(group_origin) is ShimOrigin)
         self.endpoint, self.target = endpoint, target

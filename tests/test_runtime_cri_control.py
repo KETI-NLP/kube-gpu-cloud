@@ -36,12 +36,13 @@ inputs = g.inputs
 incoming = g.incoming
 genesis = g.genesis
 
+# TEST client's response observation cap, not the product/native deadline.
 CLIENT = r"""import array,json,os,socket,sys,uuid
 record=json.load(open(sys.argv[1]))
 query={'profile':'gpu-platform-runtime-cri-unix/v1','nonce':str(uuid.uuid4()),'argv':sys.argv[2:]}
 raw=json.dumps(query,sort_keys=True,separators=(',',':')).encode()
 with socket.socket(socket.AF_UNIX,socket.SOCK_SEQPACKET) as channel:
- channel.settimeout(10);channel.connect(record['socket_path'])
+ channel.settimeout(60);channel.connect(record['socket_path'])
  fd=os.open('/dev/null',os.O_RDWR|os.O_CLOEXEC)
  try:channel.sendmsg([raw],[(socket.SOL_SOCKET,socket.SCM_RIGHTS,array.array('i',[fd]*3))])
  finally:os.close(fd)

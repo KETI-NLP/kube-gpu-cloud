@@ -1,5 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.335 [원래 CPU source→최초 실행](../../design/runtime-sandbox-launch-v0335.md)/
+[검증](../../evidence/runtime-sandbox-launch-v0335-2026-10-06.json)을 우선한다. 같은 first authorizer/precreate/control/
+launch owner/claim/bootstrap/journal을 연결했고 구성된 CPU Publish는 metadata만 ACK한다. 미구성은 거절한다.
+source10·관련41파일·전체8,820 수집만·offline/보호/종료 결과와 초기 실패/진단을 구분한다. 새27은 통과했다.
+기존 enrollment 실패·drain 정상 Finish 개입은 보존하며 같은 source 재검증을 근본 원인 해결로 표시하지 않는다.
+최초 source8의1,636실행/1,635통과/실패1은 완료 관측10초 초과다. TEST 관측/client cap만60초로 보정하고
+cleanup에 정상 Finish를 넣었다. 보완 focused2통과는 더하지 않으며 제품 권한/deadline은 그대로다.
+최종 source10 관련 수집/실행/통과 **1,636/1,636/1,636**·실패/오류/건너뜀0·8shard exit0다.
+전체8,820은 수집만이다. 이번 pytest/새 /tmp PG/native fixture 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+actual pilot/host/GPU/보존35DB 변경0이며 첫 배포판은 미완료다.
+
+**다음 P1-O3는 concrete CPU permission/독립 OS deadline/kernel custody installer와 실제 native client 응답/
+caller 수명·원래 manager 전체 복구·역사 Finish/enrollment 실패/RC 부하·지연 수용**이다. 이어 actual GPU
+allocation/effect/result/Open/사용자 LWS 비영 정산/다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식
+API/CLI/worker 여정 → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 새 provider/중복 회계나
+ACK/exit/404에 의한 물리 반환·fence·Unknown 해제는 없다. 완료한 source/first 조립·같은 승인은 반복하지 않는다.
+
+## v0.334 이력
+
 2026-10-06 v0.334 [CPU 최초 custody·기존 bootstrap/journal](../../design/runtime-sandbox-provision-v0334.md)/
 [검증](../../evidence/runtime-sandbox-provision-v0334-2026-10-06.json)을 우선한다. 원래 member/CID/image/config/
 OCI·held caller/동일 mount namespace·creator lease로 같은 CPU/GPU one-shot claim/key/서명 bootstrap/dispatch를

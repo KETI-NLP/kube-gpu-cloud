@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.334:** [CPU 최초 custody·기존 claim/bootstrap/journal](../../design/runtime-sandbox-provision-v0334.md)/
+**최신 v0.335:** [CPU source→post-mount 최초 실행](../../design/runtime-sandbox-launch-v0335.md)/
+[검증](../../evidence/runtime-sandbox-launch-v0335-2026-10-06.json). 원래 image/config/OCI·held caller를 같은
+first/precreate/control/launch owner/claim/bootstrap/journal에 연결한다. 구성된 CPU Publish만 metadata를 ACK하며
+native 권위가 아니다. 관련41파일·전체8,820 수집만·offline/보호/초기 실패·종료 결과는 증거를 따른다. 새27 통과다.
+다음 concrete CPU permission/독립 OS deadline/kernel installer·실제 reply/caller 수명/manager 복구/역사 실패
+RC 부하 → actual GPU-LWS/같은 offline P2/P3·고정 전체 RC다. 실제 pilot/host/GPU/보존35DB 변경0·첫 배포판 미완료다.
+같은 승인과 완료한 조립을 반복하지 않는다.
+최종 source10 관련 수집/실행/통과1,636/1,636/1,636·실패/오류/건너뜀0·8shard exit0다.
+초기 source8의1,636실행/1,635통과/실패1과 보완 focused2는 최종 합계에서 제외하며 원문을 보존한다.
+Ruff/format10/mypy7·offline console27/wheel-only10module/570payload·이번 fixture/새 PG 잔여0을 확인했다.
+무관한 pytest 관측1/변경0이다. 관측/client cap만 보완했고 제품 deadline/current/권한은 완화하지 않았다.
+
+**v0.334 이력:** [CPU 최초 custody·기존 claim/bootstrap/journal](../../design/runtime-sandbox-provision-v0334.md)/
 [검증](../../evidence/runtime-sandbox-provision-v0334-2026-10-06.json). 원래 accepted member/CID/image/config/OCI와
 held caller/동일 mount namespace·creator lease를 기존 one-shot claim/key/signed bootstrap/dispatch에 연결한다.
 CPU/GPU가 같은 claim을 쓰고 Known/Unresolved/recovery-only·부분 실패 원문을 유지한다. 새 회계/SQL/권한 기본값은 없다.

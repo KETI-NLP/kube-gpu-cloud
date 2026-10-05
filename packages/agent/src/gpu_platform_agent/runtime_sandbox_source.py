@@ -1,9 +1,9 @@
 """Original CPU store/CID source registration, never first-client execution.
 
 The existing enrollment and source transport/record/drain are reused. Accepted
-central/Pod identity permits metadata routing ONLY. CPU publication stays closed
-until the original post-mount first factory/launch assembly exists; neither an
-ACK nor an endpoint receipt is a native/current/deadline grant.
+central/Pod identity permits metadata routing ONLY. Publication requires the
+typed original launch assembly; unconfigured CPU publication stays closed.
+Neither an ACK nor an endpoint receipt is a native/current/deadline grant.
 """
 
 import os
@@ -41,7 +41,11 @@ class OriginalDaemonSandboxMember(OriginalDaemonMember):
 
     source_role = "cpu-sandbox"
 
-    def __init__(self, *, target, options, endpoint_reader, preparation, creator):
+    def __init__(
+        self, *, target, options, endpoint_reader, preparation, creator, launch_inputs=None
+    ):
+        from gpu_platform_agent.runtime_sandbox_launch import OriginalSandboxLaunchInputs
+
         try:
             check(type(target) is SandboxSourceTarget)
             check(type(preparation) is OriginalSandboxMemberPreparation)
@@ -55,6 +59,8 @@ class OriginalDaemonSandboxMember(OriginalDaemonMember):
             )
             self.target, self.options, self.endpoint_reader = target, options, endpoint_reader
             self.preparation, self.creator, self.namespace = preparation, creator, "k8s.io"
+            check(launch_inputs is None or type(launch_inputs) is OriginalSandboxLaunchInputs)
+            self.launch_assembly = launch_inputs
             self.membership = preparation.graph
             # Compatibility with the SAME transport publisher's original lease.
             # This is not a native factory and has no current-positive inputs.
@@ -84,6 +90,7 @@ class OriginalDaemonSandboxMember(OriginalDaemonMember):
             dict(self.handoff),
             self.pid,
             self.source_role,
+            self.launch_assembly,
         )
 
     def _current(self):
@@ -97,7 +104,16 @@ class OriginalDaemonSandboxMember(OriginalDaemonMember):
         check(receipt["container_id"] == self.target.container_id)
         check(digest(receipt) == self.target.receipt_sha256)
         self.endpoint_reader.current()
-        check(self.control is self.owner is self.plan is self.thread is self.original is None)
+        if self.launch_assembly is None:
+            check(self.control is self.owner is self.plan is self.thread is self.original is None)
+        else:
+            self.launch_assembly.current(self)
+            if self.original is not None:
+                self.original.current()
+            if self.owner is not None:
+                self.owner._current()
+                if self.thread is not None:
+                    check(self.thread.is_alive() and not self.errors)
 
     def enroll(self, original_container):
         check(self.pid == os.getpid())
@@ -111,9 +127,9 @@ class OriginalDaemonSandboxMember(OriginalDaemonMember):
     def prepare(self, approved, endpoint_receipt):
         """Retain original post-Start metadata, but NEVER ACK native readiness.
 
-        Until typed CPU image/OCI/post-mount first factory and launch owner are
-        connected, publication is rejected. Uncertain attempts remain consumed;
-        no fake GPU target, general resolver or missing-record runc fallback.
+        Only the typed original image/OCI/deferred first factory assembly can
+        publish launch metadata. Unconfigured and uncertain attempts remain
+        consumed; no fake GPU target or missing-record runc fallback.
         """
         check(self.pid == os.getpid())
         with self.mutex:
@@ -125,7 +141,10 @@ class OriginalDaemonSandboxMember(OriginalDaemonMember):
                 self.endpoint_reader.accept(endpoint_receipt)
                 self.approved = approved
                 self.current()
-            raise DaemonSupplyError()  # No CPU launch/factory readiness exists yet.
+                if self.launch_assembly is None:
+                    raise DaemonSupplyError()  # Unconfigured CPU never gets launch-ready ACK.
+                self.launch_assembly.prepare(self, approved)
+            self.launch_assembly.serve(self)
 
 
 class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
