@@ -21,6 +21,7 @@ from gpu_platform_agent.scoped_runc import opened, path_parts
 from gpu_platform_agent.systemd_deadline import SystemdDeadlineReader
 
 PROFILE = contract.PROFILE
+ANCHOR_PROFILE = contract.ANCHOR_PROFILE
 CGROUP2_MAGIC = 0x63677270
 
 
@@ -160,7 +161,56 @@ class SandboxKernelSnapshot:
             raise SandboxKernelError() from None
 
 
-class SandboxDeadlineKernelCustody:
+@dataclass(frozen=True, repr=False)
+class SandboxAnchorSnapshot:
+    plan_sha256: str
+    target_sha256: str
+    service_invocation: str
+    anchor: ShimIdentity
+    cgroup: CgroupIdentity
+
+    def __post_init__(self):
+        check(type(self.anchor) is ShimIdentity and type(self.cgroup) is CgroupIdentity)
+        contract.anchor_snapshot(self.record())
+
+    def record(self):
+        value = asdict(self)
+        value["anchor"]["namespaces"] = [list(pair) for pair in self.anchor.namespaces]
+        return {"profile": ANCHOR_PROFILE, **value}
+
+    @property
+    def sha256(self):
+        return digest(self.record())
+
+    @classmethod
+    def from_record(cls, value):
+        try:
+            contract.anchor_snapshot(value)
+            data = {k: value[k] for k in cls.__dataclass_fields__}
+            anchor = dict(data["anchor"])
+            anchor["namespaces"] = tuple(tuple(pair) for pair in anchor["namespaces"])
+            data["anchor"], data["cgroup"] = (
+                ShimIdentity(**anchor),
+                CgroupIdentity(**data["cgroup"]),
+            )
+            result = cls(**data)
+            check(result.record() == value)
+            return result
+        except Exception:
+            raise SandboxKernelError() from None
+
+    def with_timer(self, invocation):
+        return SandboxKernelSnapshot(
+            self.plan_sha256,
+            self.target_sha256,
+            self.service_invocation,
+            invocation,
+            self.anchor,
+            self.cgroup,
+        )
+
+
+class _SandboxKernelCustody:
     """Same retained CPU anchor/cgroup, read against original OS invocations.
 
     No implicit discovery/capture, positive callback, numerical PID adoption or
@@ -171,7 +221,8 @@ class SandboxDeadlineKernelCustody:
     def __init__(self, reader, original):
         self.anchor = self.group = None
         try:
-            check(type(reader) is SystemdDeadlineReader and type(original) is SandboxKernelSnapshot)
+            check(type(reader) is SystemdDeadlineReader)
+            check(type(original) in {SandboxKernelSnapshot, SandboxAnchorSnapshot})
             check(type(reader.plan.target) is SandboxExecutionTarget and not reader.plan.diagnostic)
             check(reader.plan.sha256 == original.plan_sha256)
             check(reader.plan.target.sha256 == original.target_sha256)
@@ -211,7 +262,8 @@ class SandboxDeadlineKernelCustody:
             }
             for _ in range(2):
                 check(reader.anchor_process(original.service_invocation) == expected)
-                check(reader.identity(reader.plan.timer) == original.timer_invocation)
+                if type(original) is SandboxKernelSnapshot:
+                    check(reader.identity(reader.plan.timer) == original.timer_invocation)
                 check(self.anchor.inspect() == original.anchor)
                 check(self.group.inspect() == original.cgroup)
                 # Root-owned system manager namespace, not a container/user manager.
@@ -221,10 +273,11 @@ class SandboxDeadlineKernelCustody:
                 )
                 check(manager.namespaces == original.anchor.namespaces)
                 check(reader.anchor_process(original.service_invocation) == expected)
-                check(reader.identity(reader.plan.timer) == original.timer_invocation)
+                if type(original) is SandboxKernelSnapshot:
+                    check(reader.identity(reader.plan.timer) == original.timer_invocation)
             check(reader.plan.sha256 == original.plan_sha256)
             return {
-                "profile": PROFILE,
+                "profile": original.record()["profile"],
                 "snapshot_sha256": original.sha256,
                 "target_sha256": target.sha256,
                 "kernel_custody_matches": True,
@@ -248,3 +301,54 @@ class SandboxDeadlineKernelCustody:
 
     def __exit__(self, *_):
         self.close()
+
+
+class SandboxDeadlineKernelCustody(_SandboxKernelCustody):
+    def __init__(self, reader, original):
+        check(type(original) is SandboxKernelSnapshot)
+        super().__init__(reader, original)
+
+    @classmethod
+    def from_anchor(cls, held, invocation):
+        """Transfer SAME original held handles; no second pidfd_open or lookup."""
+        try:
+            check(type(held) is SandboxDeadlineAnchorCustody)
+            held.inspect(held.reader.plan.target)
+            original = held.original.with_timer(invocation)
+            result = object.__new__(cls)
+            result.reader, result.original, result.owner_pid = held.reader, original, held.owner_pid
+            result.policy = result.reader, original, result.owner_pid
+            result.anchor, result.group = held.anchor, held.group
+            result.inspect(result.reader.plan.target)
+            held.anchor = held.group = None  # Transfer only AFTER successful checks.
+            return result
+        except Exception:
+            raise SandboxKernelError() from None
+
+
+class SandboxDeadlineAnchorCustody(_SandboxKernelCustody):
+    def __init__(self, reader, original):
+        check(type(original) is SandboxAnchorSnapshot)
+        super().__init__(reader, original)
+
+    @classmethod
+    def capture(cls, reader, invocation):
+        """FIRST effect readback only: installer must hold original dispatch lease.
+
+        Never used by restore/Known retry. Invocation comes from this install's
+        durable unit Observation, not caller data, PID discovery or a grant.
+        """
+        try:
+            check(type(reader) is SystemdDeadlineReader)
+            check(type(reader.plan.target) is SandboxExecutionTarget and not reader.plan.diagnostic)
+            native = reader.anchor_process(invocation)
+            anchor = ShimIdentity.inspect_kernel(native["pid"])
+            check(anchor.cgroup == native["cgroup"] and anchor.boot_id == native["boot_id"])
+            with opened("/sys/fs/cgroup" + anchor.cgroup, directory=True) as fd:
+                group = CgroupIdentity.read(fd)
+            original = SandboxAnchorSnapshot(
+                reader.plan.sha256, reader.plan.target.sha256, invocation, anchor, group
+            )
+            return cls(reader, original)
+        except Exception:
+            raise SandboxKernelError() from None

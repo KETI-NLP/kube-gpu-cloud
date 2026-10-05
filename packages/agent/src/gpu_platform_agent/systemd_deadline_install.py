@@ -88,6 +88,11 @@ class SystemdDeadlineInstaller:
         return journal.append(kind, contract.operation_id(journal.binding, operation), payload)
 
     def _dispatch(self, operation, command):
+        kernel = {}
+        if type(self.plan.target) is SandboxExecutionTarget and operation in contract.UNIT_CREATES:
+            from gpu_platform_evidence.runtime_sandbox_kernel import ANCHOR_PROFILE
+
+            kernel = {"kernel_identity_profile": ANCHOR_PROFILE}
         self._append(
             "Dispatch",
             operation,
@@ -96,6 +101,7 @@ class SystemdDeadlineInstaller:
                 "target_sha256": self.plan.target.sha256,
                 "plan_sha256": self.plan_sha256,
                 "command_sha256": digest(command),
+                **kernel,
             },
         )
 
@@ -130,6 +136,8 @@ class SystemdDeadlineInstaller:
                     owner = self._entry("deadline-anchor")
                     check(owner is not None and owner["exit_code"] == 0)
                     check(self.reader.identity(self.plan.service) == owner["invocations"]["anchor"])
+                    if type(self.plan.target) is SandboxExecutionTarget:
+                        self._original_anchor().inspect(self.plan.target)
                 self._dispatch(operation, command)
                 ready = self._current(lease, admission=True, lower=now)
                 raw = self.run(command)
@@ -141,12 +149,57 @@ class SystemdDeadlineInstaller:
                 )
                 # Observation is durable even if permission/clock changes or Receipt is lost.
                 final = self._current(lease, admission=True, lower=ready)
+                if type(self.plan.target) is SandboxExecutionTarget:
+                    if role == "anchor":
+                        from gpu_platform_agent.runtime_sandbox_kernel import (
+                            SandboxDeadlineAnchorCustody,
+                        )
+
+                        check(self.authority.sandbox_anchor_custody is None)
+                        held = SandboxDeadlineAnchorCustody.capture(self.reader, pin)
+                        self.authority.sandbox_anchor_custody = held
+                        self._current(lease, admission=True, lower=final)
+                        raw_kernel = held.original.record()
+                        self.authority.journal.append(
+                            "SandboxDeadlineAnchor",
+                            contract.anchor_record_id(self.authority.journal.binding, raw_kernel),
+                            raw_kernel,
+                        )
+                    else:
+                        from gpu_platform_agent.runtime_sandbox_kernel import (
+                            SandboxDeadlineKernelCustody,
+                        )
+
+                        held = self._original_anchor()
+                        check(self.authority.sandbox_kernel_custody is None)
+                        custody = SandboxDeadlineKernelCustody.from_anchor(held, pin)
+                        self.authority.sandbox_kernel_custody = custody
+                        self._current(lease, admission=True, lower=final)
+                        self.reader.inspect(
+                            owner["invocations"]["anchor"], pin, now=aware(self.clock())
+                        )
+                        raw_kernel = custody.original.record()
+                        self.authority.journal.append(
+                            "SandboxDeadlineKernel",
+                            contract.kernel_record_id(self.authority.journal.binding, raw_kernel),
+                            raw_kernel,
+                        )
+                    final = self._current(lease, admission=True, lower=final)
                 check(self.reader.identity(name) == pin)
                 final = self._current(lease, admission=True, lower=final)
                 if role == "timer":
                     self.reader.inspect(
                         owner["invocations"]["anchor"], pin, now=aware(self.clock())
                     )
+                    self._current(lease, admission=True, lower=final)
+                if type(self.plan.target) is SandboxExecutionTarget:
+                    retained = (
+                        self.authority.sandbox_anchor_custody
+                        if role == "anchor"
+                        else self.authority.sandbox_kernel_custody
+                    )
+                    check(retained is not None)
+                    retained.inspect(self.plan.target)
                     self._current(lease, admission=True, lower=final)
                 self._append(
                     "Receipt",
@@ -203,6 +256,26 @@ class SystemdDeadlineInstaller:
             raise
         except Exception:
             raise DeadlineInstallError() from None
+
+    def _original_anchor(self):
+        """Restore only the signed first observation, never capture/lookup on retry."""
+        from gpu_platform_agent.runtime_sandbox_kernel import (
+            SandboxAnchorSnapshot,
+            SandboxDeadlineAnchorCustody,
+        )
+
+        state = self.authority.journal.state()
+        check(type(self.plan.target) is SandboxExecutionTarget)
+        raw = state.get("deadline_anchor")
+        check(raw is not None)
+        original = SandboxAnchorSnapshot.from_record(raw)
+        held = self.authority.sandbox_anchor_custody
+        if held is None:
+            held = SandboxDeadlineAnchorCustody(self.reader, original)
+            self.authority.sandbox_anchor_custody = held
+        check(type(held) is SandboxDeadlineAnchorCustody and held.original == original)
+        held.inspect(self.plan.target)
+        return held
 
     def retain_kernel_custody(self, original):
         """One original CPU observation in the SAME journal, before native Create.
@@ -273,6 +346,8 @@ class SystemdDeadlineInstaller:
                 check(anchor is not None and timer is not None)
                 check(anchor["exit_code"] == timer["exit_code"] == 0)
                 raw = self.authority.journal.state().get("deadline_kernel")
+                if anchor.get("kernel_identity_required") is True:
+                    check(raw is not None and timer.get("kernel_identity_required") is True)
                 custody = self.authority.sandbox_kernel_custody
                 if raw is not None:
                     from gpu_platform_agent.runtime_sandbox_kernel import (

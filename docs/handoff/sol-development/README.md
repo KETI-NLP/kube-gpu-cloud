@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.340:** [원래 CPU kernel 신원 내구 연결](../../design/runtime-sandbox-kernel-custody-v0340.md)/
+**최신 v0.341:** [CPU 최초 kernel capture](../../design/runtime-sandbox-kernel-capture-v0341.md)/
+[검증](../../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json). 새 CPU OS intent/원래 첫 효과의
+anchor pidfd/cgroup2 보유·서명 원문·같은 handle의 timer/full custody 이전을 기존 first installer에 자동
+연결했다. 원문 전 성공 receipt를 거절하며 복구/Known에 새 capture·양성 provider/원장/회계를 넣지 않는다.
+현재 auth/독립 native bit·Unknown/회계 경계를 유지한다. 기록은 실행 허가/독립 집행/반환/fence가 아니다.
+source9·관련11파일/3shard·전체9,037 수집만·실제 결과/static/offline/보호/종료는 증거를 따른다.
+초기55통과·새14/10/TEST 이름 실패4·보완4통과는 보존·합계 제외다. actual local kernel과 fixture
+CPU capture/OS/native rights를 구분한다. actual unit/cgroup/GPU/보존35DB 변경0·첫 팀 배포판 미완료다.
+다음 concrete CPU native State/caller/daemon receipt/CID/permission/ownership/source·State 재귀 분리·
+실제 독립 OS 집행/복구/부하 → actual GPU/LWS·같은 offline P2/P3·고정 전체 RC다.
+최종 관련 수집/실행/통과442/442/442·실패/오류/건너뜀0·3shard terminal exit0며 새14는 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,037건은 수집만이다.
+
+**v0.340 이력:** [원래 CPU kernel 신원 내구 연결](../../design/runtime-sandbox-kernel-custody-v0340.md)/
 [검증](../../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json). 원래 pidfd/cgroup2 inode/현재 경로/
 OS invocation의 닫힌 snapshot을 기존 signed native journal에 한 번 보존하며 같은 복구/launch gate에서
 대조한다. 단순 unit 이름/MainPID·기록·PID exit는 native grant/독립 집행/반환/fence가 아니다.

@@ -1,5 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.341 [CPU 최초 kernel capture](runtime-sandbox-kernel-capture-v0341.md)/
+[검증](../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json): 기존 first/OS installer가 새 CPU
+intent의 kernel 신원 필수를 보존하고 원래 첫 효과의 anchor 신원을 같은 signed journal에 기록한다.
+anchor→timer는 같은 held handle을 이전하며 원문 없이는 성공 receipt를 쓰지 못한다. 복구에 새로운
+capture/신원 채택·새 원장/key/회계·임의 긍정 native bit를 넣지 않는다. 현재 권한/회계/Unknown을 유지한다.
+source9·관련11파일/3shard·전체9,037 수집만·실제 결과/static/offline/보호/종료는 증거를 따른다.
+초기55통과·새14/10/TEST 이름 실패4·보완4통과는 보존·합계 제외다. actual read-only kernel을 fixture
+CPU OS capture/독립 집행/pilot 수용으로 올리지 않는다. 첫 팀 배포판 미완료다.
+다음 concrete CPU native State/caller/CID/receipt/permission/ownership/source·State 재귀 분리·실제 독립
+OS 집행/복구/부하 → actual GPU/LWS·같은 offline P2/P3·전체 RC다. 완료한 최초 capture·같은 승인은 반복하지 않는다.
+최종 관련 수집/실행/통과442/442/442·실패/오류/건너뜀0·3shard terminal exit0며 새14는 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,037 수집만을 전체 회귀 통과나 실제 독립 집행 수용으로 올리지 않는다.
+
+## v0.340 이력
+
 2026-10-06 v0.340 [원래 CPU kernel 신원 내구 연결](runtime-sandbox-kernel-custody-v0340.md)/
 [검증](../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json): 같은 signed journal에 원래 CPU
 anchor/cgroup2 snapshot을 단일 observation으로 보존하고 기존 복구/launch gate에서 의무 대조한다.

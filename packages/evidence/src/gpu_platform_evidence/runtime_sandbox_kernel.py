@@ -3,6 +3,19 @@
 from gpu_platform_evidence.node_observation import require, sha, shape, uuid
 
 PROFILE = "runtime-sandbox-deadline-kernel/v1"
+ANCHOR_PROFILE = "runtime-sandbox-deadline-anchor/v1"
+
+
+def anchor_snapshot(value):
+    shape(value, "profile plan_sha256 target_sha256 service_invocation anchor cgroup")
+    require(value["profile"] == ANCHOR_PROFILE)
+    pin(value["service_invocation"])
+    identity(value)
+
+
+def pin(value):
+    require(type(value) is str and len(value) == 32 and value != "0" * 32)
+    require(all(c in "0123456789abcdef" for c in value))
 
 
 def snapshot(value):
@@ -10,13 +23,15 @@ def snapshot(value):
         value, "profile plan_sha256 target_sha256 service_invocation timer_invocation anchor cgroup"
     )
     require(value["profile"] == PROFILE)
+    for name in ("service_invocation", "timer_invocation"):
+        pin(value[name])
+    require(value["service_invocation"] != value["timer_invocation"])
+    identity(value)
+
+
+def identity(value):
     sha(value["plan_sha256"])
     sha(value["target_sha256"])
-    for name in ("service_invocation", "timer_invocation"):
-        pin = value[name]
-        require(type(pin) is str and len(pin) == 32 and pin != "0" * 32)
-        require(all(c in "0123456789abcdef" for c in pin))
-    require(value["service_invocation"] != value["timer_invocation"])
     anchor, group = value["anchor"], value["cgroup"]
     shape(anchor, "pid parent_pid start_ticks boot_id uid gid executable_sha256 cgroup namespaces")
     require(type(anchor["pid"]) is int and 1 < anchor["pid"] < 2**31)

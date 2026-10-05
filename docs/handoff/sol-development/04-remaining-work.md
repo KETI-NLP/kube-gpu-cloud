@@ -1,5 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.341 [CPU 최초 kernel capture](../../design/runtime-sandbox-kernel-capture-v0341.md)/
+[검증](../../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json)을 우선한다. 새 CPU OS intent의
+필수 marker, anchor 첫 효과의 pidfd/cgroup2 보유·서명 원문, 같은 held handle의 timer/full custody 이전을
+기존 installer/first 호출에 연결했다. 원문 전 성공 receipt를 거절하며 restore/Known에서 새 capture하지 않는다.
+현재 auth/source/중앙 mask·독립 native bit/기존 회계를 유지한다. kernel 기록은 권위/물리 반환/fence가 아니다.
+source9·관련11파일/3shard·전체9,037 수집만·실제 결과/static/offline/보호/종료는 검증을 따른다.
+초기55통과·새14/10/TEST 이름 실패4·보완4통과는 보존·합계 제외다. 실제 local kernel과 fixture CPU OS/
+capture/native rights를 구분한다. actual unit/cgroup/GPU/보존35DB 변경0·첫 팀 배포판 미완료다.
+최종 관련 수집/실행/통과442/442/442·실패/오류/건너뜀0·332/64/46 terminal exit0며 새14는 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,037 수집만과 구분한다.
+
+**다음 P1-O3:** concrete CPU native State/원래 caller/daemon receipt/CID/permission/ownership/source,
+State/guard 재귀 분리·실제 독립 OS 집행·실패/철회/경쟁/재시작/Owned 정리. 실제 client/manager 복구/
+자연 Begin·Finish 진단/부하 → actual GPU/Open/LWS 비영 정산·다중 노드/진척·ETA/중지/drain → 같은
+offline P2 → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 완료한 최초 capture는 반복하지 않는다.
+
+## v0.340 이력
+
 2026-10-06 v0.340 [원래 CPU kernel 신원 내구 연결](../../design/runtime-sandbox-kernel-custody-v0340.md)/
 [검증](../../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json)을 우선한다. 같은 원래 snapshot의
 pidfd/cgroup2 inode/현재 경로·OS invocation을 기존 signed journal의 단일 observation/복구/launch gate에

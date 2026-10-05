@@ -1,4 +1,33 @@
-# v0.340 현재 상태 — 원래 CPU kernel 신원·기존 원장·복구 gate
+# v0.341 현재 상태 — CPU 최초 OS 효과의 원래 kernel capture
+
+2026-10-06 KST, 기준 `831daa2`, DB schema062. [설계](runtime-sandbox-kernel-capture-v0341.md)/
+[검증](../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json)을 우선한다.
+새 CPU production OS installer는 kernel 신원 필수 marker를 Dispatch에 보존한다. 원래 anchor 첫 효과의
+invocation/권한/kernel 신원을 대조하고 pidfd/cgroup2 handle과 닫힌 anchor 원문을 같은 signed journal에
+보유·기록한 뒤 성공 receipt를 쓴다. timer는 서명된 원래 anchor만 사용하고 같은 held handle을 full kernel
+custody로 이전하며 kernel 원문 뒤에만 성공 receipt를 쓴다. 기존 first authorizer의 anchor→timer 호출에
+자동 연결되며 제품 opt-out/수동 driver/새 양성 provider가 없다. 복구/Known retry는 capture를 재실행하지 않는다.
+유실은 원래 Unresolved/원문을 유지하고 현재 Owned 정리를 재사용한다. source ACK·kernel 기록·PID exit는
+실행 허가/독립 집행/물리 반환/fence/정산이 아니다. 현재 native bit·중앙 AND mask·회계/Credit 경계는 유지한다.
+
+source9·관련11파일/3개 비중복 shard와 전체369파일 **9,037 수집만**을 구분한다. 실제 최종 결과/static/
+fresh offline/보호/종료는 검증을 따른다. 초기 focused55 통과·새14의10통과/TEST 정리 메서드 이름 실패4와
+보완4통과는 원문 보존·합계 제외다. local API/새 /tmp PG/원래 caller/pidfd/Go/서명 원장과 fixture
+positive CPU capture·OS/native rights/Pod/TLS를 구분한다. actual kernel46의 read-only 검사를 CPU OS 설치/
+독립 집행/pilot 수용으로 올리지 않는다. 실제 host unit/cgroup/node/GPU/Secret/managed DB·보존35DB 변경0다.
+첫 팀 배포판은 미완료다.
+최종 관련 수집/실행/통과는 **442/442/442**, 실패/오류/건너뜀0·332/64/46 terminal exit0다. 새14는 포함한다.
+Ruff/format9/mypy5·fresh offline wheel7/dependency31/console27·wheel-only10module/572payload+
+anchor contract4module·보호/문서를 확인했다. 같은 actual fixture host(PID1 systemd)의 이번 pytest/새 /tmp PG/
+native 잔여0·무관한 pytest 관측1/변경0이다. 전체9,037건은 수집만이다.
+
+**다음 P1-O3:** 원래 caller/daemon receipt/CID·native State와 CPU permission/ownership/source의 concrete
+reader를 조립하고 State/guard 재귀를 피한다. 이번 automatic original kernel custody와 실제 독립 OS 집행,
+실패/철회/경쟁/재시작/Owned 정리·실제 client lifetime/원래 manager 복구/자연 Begin·Finish 진단/부하를
+검사한다. actual GPU/Open/LWS 비영 정산·다중 노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 →
+P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC가 필수다. 완료한 최초 capture·같은 승인은 반복하지 않는다.
+
+## v0.340 이력 — 원래 CPU kernel 신원·기존 원장·복구 gate
 
 2026-10-06 KST, 기준 `666b683`, DB schema062. [설계](runtime-sandbox-kernel-custody-v0340.md)/
 [검증](../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json)을 우선한다.

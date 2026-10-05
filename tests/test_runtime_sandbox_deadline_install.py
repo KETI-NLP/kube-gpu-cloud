@@ -32,6 +32,7 @@ from gpu_platform_agent.systemd_deadline import (
 from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
 from gpu_platform_evidence import canonical, digest
 from runtime_member_fixture import member_fixture
+from runtime_sandbox_kernel_fixture import configure_kernel
 from test_administration import membership
 from test_runtime_permission_api import counts
 from test_runtime_sandbox_member import placement_case as placement_case
@@ -155,7 +156,7 @@ def os_fixture(target):
     )
 
 
-def configure(s):
+def configure(s, monkeypatch):
     t = s["target"]
     group = "/system.slice/" + sandbox_service(t.member, t.receipt_sha256, t.container_id)
     body = deepcopy(s["body"])
@@ -184,12 +185,12 @@ def configure(s):
         s["arguments"].update(
             expected_spec_sha256=policy.spec_sha256, deadline_anchor_sha256=os["plan"].anchor_sha256
         )
-    return s
+    return configure_kernel(s, monkeypatch)
 
 
 @pytest.fixture
-def setup(base):
-    return configure(base)
+def setup(base, monkeypatch):
+    return configure(base, monkeypatch)
 
 
 def create(s, original, scope):
@@ -352,6 +353,8 @@ def test_CPU_32_unit_contenders_one_effect_and_same_known_outcome(setup):
             results = list(pool.map(lambda _: handler.install_deadline("anchor"), range(32)))
         assert sum(r["native_invoked"] for r in results) == 1
         assert len(s["unit_calls"]) == 1 and first.calls(s["root"]) == []
+        assert s["kernel_fixture"]["captures"] == 1
+        assert len(s["kernel_fixture"]["handles"]) == 2
 
 
 @pytest.mark.parametrize("changed", ["permission", "source", "fence", "clock", "boot"])
@@ -545,7 +548,7 @@ def source_setup(h, sandbox, tmp_path, elf, oracle, monkeypatch):
     original.accept(json.loads(s["original"].graph.receipt))
     s["original"] = original
     s["factory"].update(preparation=original, permission_remote=remote)
-    s = configure(s)
+    s = configure(s, monkeypatch)
     s["plan_inputs"] = capture(s["source"], original, **s["arguments"])
     # Existing fixture first() uses this field for the deferred input, not the OS plan.
     os_plan = s["plan"]

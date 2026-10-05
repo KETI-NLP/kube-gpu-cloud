@@ -9,6 +9,7 @@ from gpu_platform_agent import runtime_sandbox_kernel as k
 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 from gpu_platform_agent.runtime_handler import RuntimeHandlerError
 from gpu_platform_agent.systemd_deadline_install import DeadlineInstallError
+from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_dispatch as contract
 from test_runtime_permission_api import counts
 from test_runtime_sandbox_member import placement_case as placement_case
@@ -70,12 +71,47 @@ def started(s):
     return install.first.caller(s)
 
 
+def legacy_install(handler):
+    """Seed explicit PRE-v341 unit history, not a production profile switch.
+
+    These v340 manual-snapshot tests cover retained old journals. New production
+    CPU installs always capture; no opt-out or positive provider is added.
+    """
+    installer = handler.installer
+    for role, command in zip(
+        ("anchor", "timer"), installer.plan.commands(installer.clock()), strict=True
+    ):
+        operation = "deadline-" + role
+        installer._append(
+            "Dispatch",
+            operation,
+            {
+                "operation": operation,
+                "target_sha256": installer.plan.target.sha256,
+                "plan_sha256": installer.plan_sha256,
+                "command_sha256": digest(command),
+            },
+        )
+        installer.run(command)  # TEST adapter, not actual systemd.
+        pin = installer.reader.identity(
+            installer.plan.service if role == "anchor" else installer.plan.timer
+        )
+        installer._append(
+            "Observation", operation, {"operation": operation, "invocations": {role: pin}}
+        )
+        installer._append(
+            "Receipt",
+            operation,
+            {"operation": operation, "exit_code": 0, "invocations": {role: pin}},
+        )
+
+
 def test_same_signed_journal_once_32_competitors_restore_mandatory_original_kernel(h, setup):
     s = setup
     before = counts(h)
     with started(s) as (original, scope):
         handler, receipt = install.create(s, original, scope)
-        install.install(handler)
+        legacy_install(handler)
         history = handler.authority.journal.bundle()
         with ThreadPoolExecutor(max_workers=8) as workers:
             values = list(
@@ -116,7 +152,7 @@ def test_publication_loss_same_record_retry_no_second_genesis_or_adoption(setup,
     s = setup
     with started(s) as (original, scope):
         handler, _ = install.create(s, original, scope)
-        install.install(handler)
+        legacy_install(handler)
         journal = handler.authority.journal
         old = journal.append
 
@@ -159,7 +195,7 @@ def test_original_capture_requires_known_units_current_auth_and_cannot_retrofit_
     with started(s) as (original, scope):
         handler, _ = install.create(s, original, scope)
         if mode != "before_units":
-            install.install(handler)
+            legacy_install(handler)
         if mode == "create":
             s["state"][0] = replace(s["state"][0], independent_deadline_current=True)
             handler.invoke("create")
@@ -189,7 +225,7 @@ def test_signed_contract_rejects_duplicate_wrong_scope_before_units_and_unknown_
             journal.append(
                 "SandboxDeadlineKernel", contract.kernel_record_id(journal.binding, raw), raw
             )
-        install.install(handler)
+        legacy_install(handler)
         for value in [
             raw | {"physical_release_verified": True},
             raw | {"target_sha256": "f" * 64},

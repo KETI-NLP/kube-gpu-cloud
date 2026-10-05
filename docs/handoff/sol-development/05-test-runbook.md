@@ -1,5 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.341 [설계](../../design/runtime-sandbox-kernel-capture-v0341.md)/
+[검증](../../evidence/runtime-sandbox-kernel-capture-v0341-2026-10-06.json): 최종 `/tmp/gp341final.I52p2And`0700의
+source9·관련11파일/3개 비중복 shard terminal/JUnit/log와 전체369파일9,037 **수집만**을 대조한다.
+초기 `/tmp/gp341.WD4CP8AM` focused55통과·focused14의10통과/TEST 정리 메서드 이름 실패4·보완4통과는
+원문 보존·최종 합계 제외다. 최종 source는 경합 assert까지 고정하며 live 시험 중 source 편집/재시작하지 않는다.
+local API/현재 auth/새 /tmp PG/원래 caller/pidfd/Go/서명 원장과 TEST CPU unit/kernel capture·OS/native
+rights/Pod/TLS를 구분한다. 실제 cgroup2 read-only/kernel 검사는 actual CPU OS 설치/독립 집행/pilot 수용이 아니다.
+같은 escalated fixture host의 PID1/namespace에서 종료를 점검하고 무관한 프로세스를 변경하지 않는다.
+static/fresh offline/wheel-only/protected/문서와 함께 대조한다. 다음 concrete native State/permission/
+ownership/source·실제 독립 OS 집행/복구/부하·actual GPU/LWS·같은 offline P2/P3·전체 RC는 미완료다.
+최종 관련 수집/실행/통과442/442/442·실패/오류/건너뜀0·332/64/46 terminal exit0다. 새14는 포함한다.
+Ruff/format9/mypy5·fresh offline wheel7/dependency31/console27·wheel-only10module/572payload+
+anchor contract4module·보호/문서를 확인했다. 같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·
+무관한 pytest 관측1/변경0이다. 전체9,037건은 수집만이다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_kernel_capture.py tests/test_runtime_sandbox_deadline_install.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.340 이력
+
 v0.340 [설계](../../design/runtime-sandbox-kernel-custody-v0340.md)/
 [검증](../../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json): 최종 `/tmp/gp340final.whstcyWr`0700의
 source9·관련10파일/3개 비중복 shard terminal/JUnit/log와 전체368파일9,023 **수집만**을 대조한다.

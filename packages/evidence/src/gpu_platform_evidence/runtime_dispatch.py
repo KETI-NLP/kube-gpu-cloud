@@ -6,6 +6,7 @@ from gpu_platform_evidence.boundary_events import envelope as envelope
 from gpu_platform_evidence.boundary_events import signed as signed
 from gpu_platform_evidence.boundary_events import verify_signed
 from gpu_platform_evidence.node_observation import ZERO, require, sha, shape, uuid
+from gpu_platform_evidence.runtime_sandbox_kernel import ANCHOR_PROFILE, anchor_snapshot
 from gpu_platform_evidence.runtime_sandbox_kernel import snapshot as kernel_snapshot
 
 PROFILE = "scoped-native-dispatch-v1"
@@ -77,6 +78,10 @@ def kernel_record_id(binding, value):
     return digest({"scope": binding, "kind": "SandboxDeadlineKernel", "snapshot": digest(value)})
 
 
+def anchor_record_id(binding, value):
+    return digest({"scope": binding, "kind": "SandboxDeadlineAnchor", "snapshot": digest(value)})
+
+
 def replay(bundle, binding, journal_key, expected_head=None):
     scope(binding)
     sha(journal_key)
@@ -93,6 +98,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     operations: dict = {}
     allocation_snapshots: list = []
     deadline_kernel = None
+    deadline_anchor = None
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
         shape(
@@ -113,7 +119,20 @@ def replay(bundle, binding, journal_key, expected_head=None):
         require(body["payload_sha256"] == digest(body["payload"]))
         payload, op = body["payload"], body["operation_id"]
         sha(op)
-        if body["kind"] == "SandboxDeadlineKernel":
+        if body["kind"] == "SandboxDeadlineAnchor":
+            anchor_snapshot(payload)
+            require(
+                deadline_anchor is None and not operations.keys() & (NATIVE_OPERATIONS | UNIT_STOPS)
+            )
+            require(payload["target_sha256"] == binding["target_sha256"])
+            require(payload["anchor"]["boot_id"] == binding["boot_id"])
+            require(op == anchor_record_id(binding, payload))
+            owner = operations.get("deadline-anchor", {})
+            require(owner.get("kernel_identity_required") is True and owner["exit_code"] is None)
+            require(owner["plan_sha256"] == payload["plan_sha256"])
+            require(owner["invocations"] == {"anchor": payload["service_invocation"]})
+            deadline_anchor = payload
+        elif body["kind"] == "SandboxDeadlineKernel":
             kernel_snapshot(payload)
             require(
                 deadline_kernel is None and not operations.keys() & (NATIVE_OPERATIONS | UNIT_STOPS)
@@ -123,7 +142,15 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(op == kernel_record_id(binding, payload))
             for role in ("anchor", "timer"):
                 owner = operations.get("deadline-" + role, {})
-                require(owner.get("exit_code") == 0)
+                if role == "timer" and owner.get("kernel_identity_required") is True:
+                    require(owner["exit_code"] is None and deadline_anchor is not None)
+                    require(
+                        {k: v for k, v in payload.items() if k != "timer_invocation"}
+                        | {"profile": ANCHOR_PROFILE}
+                        == deadline_anchor
+                    )
+                else:
+                    require(owner.get("exit_code") == 0)
                 require(owner["plan_sha256"] == payload["plan_sha256"])
                 require(
                     owner["invocations"][role]
@@ -186,7 +213,24 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     require(previous.get("plan_sha256") == payload["plan_sha256"])
             elif operation in UNIT_OPERATIONS:
                 require(operation != "deadline-helper")
-                shape(payload, "operation target_sha256 plan_sha256 command_sha256")
+                kernel_required = "kernel_identity_profile" in payload
+                shape(
+                    payload,
+                    "operation target_sha256 plan_sha256 command_sha256"
+                    + (" kernel_identity_profile" if kernel_required else ""),
+                )
+                if kernel_required:
+                    require(
+                        operation in UNIT_CREATES
+                        and payload["kernel_identity_profile"] == ANCHOR_PROFILE
+                    )
+                if operation == "deadline-timer":
+                    require(
+                        kernel_required
+                        == operations.get("deadline-anchor", {}).get(
+                            "kernel_identity_required", False
+                        )
+                    )
                 sha(payload["plan_sha256"])
                 sha(payload["command_sha256"])
                 require(
@@ -245,6 +289,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     command_sha256=payload["command_sha256"],
                     invocations={},
                 )
+                if kernel_required:
+                    operations[operation]["kernel_identity_required"] = True
         elif body["kind"] == "DeadlineHelper":
             shape(payload, "plan_sha256 invocations")
             sha(payload["plan_sha256"])
@@ -328,6 +374,12 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 invocations(payload["invocations"])
                 if operation in UNIT_CREATES:
                     require(payload["invocations"] == entry["invocations"])
+                    if entry.get("kernel_identity_required") is True:
+                        require(
+                            deadline_anchor is not None
+                            if operation == "deadline-anchor"
+                            else deadline_kernel is not None
+                        )
                 else:
                     role = operation.removeprefix("deadline-stop-")
                     require(set(payload["invocations"]) == {role})
@@ -352,4 +404,6 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["allocation_snapshots"] = allocation_snapshots
     if deadline_kernel is not None:
         result["deadline_kernel"] = deadline_kernel
+    if deadline_anchor is not None:
+        result["deadline_anchor"] = deadline_anchor
     return result

@@ -128,6 +128,7 @@ class RuntimeDispatchAuthority:
         self.allocation_head_reader = allocation_head_reader
         self.native_deadline_gate = native_deadline_gate
         self.sandbox_kernel_custody = None
+        self.sandbox_anchor_custody = None
         self.sandbox_preparation = sandbox_preparation
         self.sandbox_recovery_only = sandbox_recovery_only
         self.sandbox_mode_pin = sandbox_recovery_only
@@ -160,6 +161,9 @@ class RuntimeDispatchAuthority:
                 if self.sandbox_kernel_custody is not None:
                     self.sandbox_kernel_custody.close()
                     self.sandbox_kernel_custody = None
+                if self.sandbox_anchor_custody is not None:
+                    self.sandbox_anchor_custody.close()
+                    self.sandbox_anchor_custody = None
                 self.journal.close()
                 self.closed = True
 
