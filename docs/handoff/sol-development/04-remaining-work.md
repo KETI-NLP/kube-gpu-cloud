@@ -1,5 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.348 [원래 source/control 서비스 수명](../../design/runtime-sandbox-service-v0348.md)/
+[검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json)을 우선한다. 원래 held creator/daemon과
+명시 private layout의 listener4·기존 typed installer/launch/source/enrollment/CAS를 조립했다. 같은 객체의
+worker 재시작/ACK 유실/32 start 경쟁·unbound 정리/bound manager custody를 시험한다. 실제 containerd
+bundle 부모0711은 역할별 읽기 전용 pin이며 private listener/source/CID 조건을 완화하지 않는다.
+관련254 수집·전체9,272 수집만과 실제 최종 결과를 구분한다. 초기 관련242/241/관측 실패1·Finish-only
+drain은 보존/제외하며 최초10초 관측 실패의 부하 원인은 미확정이다. 실제 자원/보존35DB 변경0다.
+
+**다음 P1-O3:** actual sole creator/source-control 설치·CPU native/armed absolute OS·client/agent 단절/
+원래 manager 재개/전체 crash 복구·자연 Begin/Finish/철회/경쟁/부하 → actual GPU allocation/fence/Open·
+같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker →
+P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 이번 metadata worker 재시작은 전체
+manager 복구가 아니며 첫 배포판 미완료다. 같은 승인/완료 diagnostic은 반복하지 않는다.
+
+최종 관련254/254/254·실패/오류/건너뜀0·4shard 모두 원래 terminal exit0다. source3·static3/1·fresh
+offline7wheel/31dependency/27console·wheel-only578payload/서비스·부모 pin 계약·보호·같은 fixture host의
+이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측0/변경0을 확인했다. 전체9,272는 수집만이다.
+
+## v0.347 이력
+
 2026-10-06 v0.347 [원래 source 게시·CPU 설치 조립](../../design/runtime-sandbox-installation-v0347.md)/
 [검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json)을 우선한다. pre-CID installer와
 post-Start original shim의 의존성을 같은 Source.Publish·typed reader/capture/control/launch로 연결했다.

@@ -1,5 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.348 [설계](../../design/runtime-sandbox-service-v0348.md)/
+[검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json)은 explicit 원래 handles/private listener4와
+기존 source/control/enrollment/CPU installer의 운영 수명을 조립한다. 같은 worker 재시작만 검증하며
+전체 manager crash 복구/sole creator 설치를 수용하지 않았다. node bundle 부모0711을 chmod하지 않고
+별도 readonly pin을 쓰며 private source/listener/CID/root/key 조건은 유지한다. 이번 pilot metadata 읽기 외
+exec/host unit·namespace·node/helper 권한/Secret/managed DB/GPU·보존35DB 변경0이다. 모든 원래 관련
+pytest terminal 뒤 source를 보완했고 초기 관측 assert/Finish-only drain은 최종 통과와 구분한다.
+SQL001..062/lock·원본11·동결45/native43·역사 raw를 보존한다. 다음 actual sole creator/source-control 설치,
+CPU native/독립 OS/client-agent 단절/전체 manager/부하 → actual GPU/LWS → 같은 offline P2/P3다.
+같은 승인 범위는 실제 대상/수명/영향/rollback을 대조해 진행하며 동일 승인은 반복하지 않는다.
+
+## v0.347 이력
+
 v0.347 [설계](../../design/runtime-sandbox-installation-v0347.md)/
 [검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json)은 같은 original source/control에서
 pre-CID 설치 입력을 actual post-Start Connect/receipt/CID/bundle pin으로 연결한다. PID1 OS 연결/claim은

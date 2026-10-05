@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.347:** [원래 source 게시·CPU 설치 조립](../../design/runtime-sandbox-installation-v0347.md)/
+**최신 v0.348:** [원래 source/control 서비스 수명](../../design/runtime-sandbox-service-v0348.md)/
+[검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json). 명시 원래 handles/layout의 listener4와
+기존 CPU installer/launch/source/enrollment/CAS를 조립했다. 같은 worker 재시작/32 경쟁·ACK 유실과
+manager custody 보존을 검사한다. 부모0711의 별도 읽기 전용 pin은 private source/listener/CID 조건을
+바꾸지 않는다. source3·관련254 수집·전체9,272 수집만·실제 최종 결과는 검증을 따른다. 초기242/241/1
+및 Finish-only drain·집중 보완은 보존/제외한다. 최초 관측10초 실패 부하 원인은 미확정이다.
+실제 pilot metadata 읽기 외 변경0·첫 배포판 미완료다. 다음 actual sole creator 설치/CPU native·독립
+OS·client/agent/전체 manager·부하 → actual GPU/LWS → 같은 offline P2/P3·전체 RC다. 동일 승인 반복 없음.
+
+최종 관련254/254/254·실패/오류/건너뜀0·4shard 원래 terminal exit0다. source3·static3/1·fresh offline
+7wheel/31dependency/27console·wheel-only578payload/서비스·부모 pin 계약·보호·같은 fixture host 잔여0·
+무관한 pytest 관측0/변경0을 확인했다. 전체9,272는 수집만이며 실제 GPU/전체 RC 수용은 아니다.
+
+**v0.347 이력:** [원래 source 게시·CPU 설치 조립](../../design/runtime-sandbox-installation-v0347.md)/
 [검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json). pre-CID typed installer를 기존
 post-Start original Source.Publish/Connect·accepted receipt/CID·bundle pin에 연결했다. 같은 concrete reader/
 capture/control/launch/first와 기존 중앙 AND/회계·Unknown을 유지한다. 첫 incoming 신원/가짜 target/양성

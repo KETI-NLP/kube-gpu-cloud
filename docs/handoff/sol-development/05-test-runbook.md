@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.348 [설계](../../design/runtime-sandbox-service-v0348.md)/
+[검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json): `/tmp/gp348final.y1GcLw8D`0700의
+source3·관련9파일/4shard254·전체374파일9,272 수집만을 terminal/JUnit/hash와 대조한다. 초기
+`/tmp/gp348.TzFo54Uy`의 source2 관련242/241/관측 assert1·알려진 fixture PID101637 metadata Finish-only
+drain과 focus9/13/1/26은 보존/제외한다. TEST finally 누락 보완과 최초 관측 실패 부하 원인 미확정을 구분한다.
+native 취소/timeout 확대·source live 편집·관측 timeout 재시작은 없다. actual Go/kernel/store/ELF/journal와
+TEST Root/central/Pod/native 양성을 실제 CPU/GPU/sole creator/전체 manager/RC 수용으로 바꾸지 않는다.
+부모0711/0755·private CID/leaf·writable/역할/교체 거절·32 경쟁/ACK 유실/worker 재시작을 검사한다.
+최종 static/offline/보호/종료는 검증 JSON을 따른다. pilot metadata 읽기 외 자원 변경0·보존35DB 변경0다.
+
+최종 관련254/254/254·실패/오류/건너뜀0·48/81/73/52 원래 terminal exit0다. source3·static3/1·fresh
+offline7wheel/31dependency/27console·wheel-only578payload/서비스·부모 pin 계약·보호·같은 fixture host의
+이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측0/변경0을 확인했다. 전체9,272는 수집만이다.
+
+## v0.347 이력
+
 v0.347 [설계](../../design/runtime-sandbox-installation-v0347.md)/
 [검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json): `/tmp/gp347.S1A4ZekI`0700에서
 source5·관련11파일/4shard417 수집·전체373파일9,247 수집만을 terminal/JUnit/hash와 대조한다.

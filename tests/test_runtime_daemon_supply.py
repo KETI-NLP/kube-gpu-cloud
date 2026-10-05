@@ -108,6 +108,11 @@ def supply_setup(planned, *, self_peer=False):
                 try:
                     yield member, owner, listener, source_root, launch_root, receipt, original
                 finally:
+                    # Always end the original TEST driver's metadata lifetimes,
+                    # even if an assertion precedes the normal Finish. Neither
+                    # operation cancels native work or clears real reservations.
+                    c.command(genesis[4], operation="finish")
+                    c.command(genesis[4], operation="supply-finish")
                     owner.close()
                     member.close()
                     if (
@@ -181,7 +186,13 @@ def test_actual_local_source_publishes_same_owner_and_post_mount_first_factory(p
         c.dispatch(genesis, receipt)
         until = time.monotonic() + 10
         while member.control.owner.completed < 1:
-            assert time.monotonic() < until
+            assert time.monotonic() < until, {
+                "active": member.control.owner.active,
+                "rejected": member.control.owner.rejected,
+                "completed": member.control.owner.completed,
+                "first_started": member.control.first.started,
+                "first_node": member.control.first.node is not None,
+            }
             threading.Event().wait(0.005)
         assert member.control.first.node is not None and member.control.owner.rejected == 1
         assert member.control.first.node.handler.native.gpu_spec.program == member.plan.program

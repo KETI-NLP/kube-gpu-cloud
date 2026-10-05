@@ -1,4 +1,31 @@
-# v0.347 현재 상태 — 원래 source 게시·CPU 설치 조립
+# v0.348 현재 상태 — 원래 source/control 서비스 수명
+
+2026-10-06 KST, 기준 `ea35cf9`, DB schema062.
+[설계](runtime-sandbox-service-v0348.md)/[검증](../evidence/runtime-sandbox-service-v0348-2026-10-06.json)을 우선한다.
+typed CPU installer와 기존 launch/source/enrollment owner를 원래 creator/daemon handle·명시 layout의
+서비스로 조립했다. private listener 네 개·같은 immutable record CAS·32 start 경쟁·ACK 유실·같은 객체의
+worker 재시작/종료·bind 후 manager custody 보존을 검사한다. 새 journal/key/회계·신원 채택/namespace 진입은 없다.
+containerd v2.2.3의 실제 bundle 부모0711을 별도 읽기 전용 pin으로 검증하며 private source/listener/CID
+leaf 조건은 그대로다. writable 부모·pin 역할 교체·원래 inode 재채택·socket unlink/rebind는 거절한다.
+
+최종 source3·관련9파일/4shard254 수집·전체374파일9,272 수집만과 실제 결과는 검증을 따른다.
+초기 관련242/241/관측 assert1 및 TEST Finish-only drain·집중 보완은 보존/최종 합계 제외다.
+TEST finally 누락은 보완했지만 최초10초 관측 실패의 부하 원인은 확정하지 않았다. actual 부하 수용은 남는다.
+actual local original Go/kernel/store/ELF/metadata/journal와 TEST Root/central/Pod/native 양성을 구분한다.
+pilot original metadata 읽기 전용 대조 외 exec/host/권한/Secret/managed DB/GPU/회계·보존35DB 변경0다.
+
+**다음 P1-O3:** actual sole creator/source-control 설치 → CPU native/armed absolute OS·client/agent 단절·
+원래 manager 재개/전체 crash 복구·자연 Begin/Finish/철회/경쟁/부하 → actual GPU allocation/fence/Open·
+같은 사용자 LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker →
+P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. metadata worker 재시작/lock을 actual
+sole creator나 whole manager 복구로 올리지 않는다. 첫 팀 배포판 미완료·동일 승인 반복 없음.
+
+최종 관련 수집/실행/통과 **254/254/254**·실패/오류/건너뜀0·48/81/73/52 모두 원래 terminal exit0다.
+새25는 포함하고 초기/집중 보완은 제외한다. source3 같은 고정본에서 모두 재실행했다. Ruff/format3·mypy1·
+fresh offline7wheel/31dependency/27console·wheel-only578payload/서비스·부모 pin 계약·보호를 확인했다.
+같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측0/변경0다. 전체9,272는 수집만이다.
+
+## v0.347 이력 — 원래 source 게시·CPU 설치 조립
 
 2026-10-06 KST, 기준 `a203520`, DB schema062.
 [설계](runtime-sandbox-installation-v0347.md)/

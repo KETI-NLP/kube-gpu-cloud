@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.348 원래 source/control 서비스 수명
+
+[설계](../../design/runtime-sandbox-service-v0348.md)/[검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json).
+`runtime_sandbox_service.OriginalSandboxService`는 explicit handles/layout/CPU typed factory와 원래 listener4·
+기존 `OriginalSandboxLaunchInputs`/source plan/enrollment owner를 연결한다. client record는 기존 schema다.
+`SandboxServiceLayout`/`BundleParentPin`은 readonly bundle 부모0711과 private leaf 역할을 분리하며 기존
+`DirectoryPin`은 바꾸지 않는다. 새 `test_runtime_sandbox_service.py`25건의 actual Go/kernel/metadata와 TEST
+Root/central/native 양성을 구분한다. `test_runtime_daemon_supply.supply_setup`은 assertion 실패 때도 원래
+TEST Finish를 보내 drain한다. 기존 first/restore/current/회계 경로와 실제 CPU/GPU/P2/P3 수용 경계는 유지한다.
+
 ## v0.347 원래 source 게시·CPU 설치 조립
 
 [설계](../../design/runtime-sandbox-installation-v0347.md)/[검증](../../evidence/runtime-sandbox-installation-v0347-2026-10-06.json).

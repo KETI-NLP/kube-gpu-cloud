@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.348 [원래 source/control 서비스 수명](runtime-sandbox-service-v0348.md)/
+[검증](../evidence/runtime-sandbox-service-v0348-2026-10-06.json): 기존 조립을 explicit 원래 handles/layout의
+listener4·enrollment/source/launch 수명 객체로 연결한다. 실제 containerd bundle 부모0711과 private
+leaf를 구분해 잘못된 조건을 고치되 private pin/current/회계·Unknown 조건을 삭제하지 않는다. 새 회계/
+key/journal·namespace 진입은 없다. 관련254 수집·전체9,272 수집만과 actual 결과/TEST 초기 실패를 구분한다.
+같은 worker 재시작/metadata RLock를 전체 manager 복구/sole creator 수용으로 바꾸지 않는다. 다음 actual
+sole creator 설치/CPU native·독립 OS·단절/복구/부하 → actual GPU/LWS → 같은 offline P2/P3·전체 RC다.
+첫 배포판 미완료·같은 승인/완료 diagnostic 반복 없음. 최초10초 관측 실패의 부하 원인은 미확정이다.
+
+## v0.347 이력
+
 2026-10-06 v0.347 [원래 source 게시·CPU 설치 조립](runtime-sandbox-installation-v0347.md)/
 [검증](../evidence/runtime-sandbox-installation-v0347-2026-10-06.json): concrete reader가 필요한 신원이
 아직 없는 pre-CID 단계의 순환 의존성을 고쳤다. typed installer를 existing original Source.Publish의
