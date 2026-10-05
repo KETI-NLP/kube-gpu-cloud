@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.331:** [Finish ACK 유실·drain·같은 member 재시작](../../design/runtime-finish-loss-v0331.md)/
+**최신 v0.332:** [CPU handler·기존 CRI와 original kernel caller](../../design/runtime-sandbox-cri-v0332.md)/
+[검증](../../evidence/runtime-sandbox-cri-v0332-2026-10-05.json). accepted allocation-free target/image/OCI를 기존
+ScopedRunc/guard/dispatch/journal에 연결한다. 새 kernel authorizer로 resolver 전에 original caller를 인증하고,
+CPU callback/GPU provider fallback을 금지한다. 최종 관련35파일 수집/실행/통과1,406/1,406/1,406·실패/오류/
+건너뜀0이다. 전체8,719 수집만·fresh offline은 증거를 따른다.
+actual CPU owner/plan/native provider 설치나 실제 pause/GPU 수용은 아니다. 다음은 original sandbox source 등록/
+post-mount CPU first factory·launch owner와 concrete current/deadline/kernel custody 조립 → 기존 manager 복구/
+GPU allocation/부하 → 실제 GPU-LWS/같은 offline P2/P3·최종 전체 RC다. 동일 승인은 반복하지 않으며 첫 배포판은 미완료다.
+
+**v0.331 이력:** [Finish ACK 유실·drain·같은 member 재시작](../../design/runtime-finish-loss-v0331.md)/
 [검증](../../evidence/runtime-finish-loss-v0331-2026-10-05.json). 원본 관련1,189와 새2건의 최종 수집/실행/통과는
 1,191/1,191/1,191·실패/오류/건너뜀0이다. 진단 36/250·보완 전 시험은 합산하지 않는다. 전체8,669는 수집만이다.
 제품 current/timeout/회계/journal/SQL을 바꾸지 않았으며 역사 간헐 실패의 근본 원인도 해결 처리하지 않았다.

@@ -456,6 +456,117 @@ class CRIShimAuthorizer:
             self.shim = None
 
 
+class SandboxCRIShimAuthorizer:
+    """Original held pause shim/caller + CPU current on the existing lease.
+
+    Installation resolves an ALREADY bound CPU handler. Authentication happens
+    before that resolver, and current/identity bracket every I/O and effect.
+    This does not manufacture a first factory, permission, deadline or journal.
+    Missing CPU native authority cannot be replaced by the GPU callback port.
+    """
+
+    def __init__(self, handler, caller_executable_sha256, argv_prefix, *, original_handle):
+        from gpu_platform_agent.runtime_handler import SandboxRuntimeHandler
+
+        self.shim = None
+        try:
+            check(type(handler) is SandboxRuntimeHandler)
+            check(type(original_handle) is ProcessHandle)
+            _caller_policy(caller_executable_sha256, argv_prefix)
+            handler._binding()
+            check(original_handle.inspect() == handler.original_shim)
+            self.handler, self.original_handle = handler, original_handle
+            self.caller_sha256, self.argv_prefix = caller_executable_sha256, argv_prefix
+            self.owner_pid = os.getpid()
+            self.policy = (
+                handler,
+                original_handle,
+                caller_executable_sha256,
+                argv_prefix,
+                self.owner_pid,
+            )
+            fd = original_handle.fd
+            check(type(fd) is int and fd >= 0)  # Never fall back to pidfd_open.
+            self.shim = ProcessHandle(handler.original_shim, kernel_fd=fd)
+            check(original_handle.inspect() == self.shim.inspect())
+        except Exception:
+            self.close()
+            raise CRIPeerError() from None
+
+    def __call__(self, *_):
+        raise CRIPeerError()  # No before/after boolean callback downgrade.
+
+    def _policy_current(self):
+        check(self.owner_pid == os.getpid() and self.shim is not None)
+        check(
+            self.policy
+            == (
+                self.handler,
+                self.original_handle,
+                self.caller_sha256,
+                self.argv_prefix,
+                self.owner_pid,
+            )
+        )
+        self.handler._binding()
+        check(self.original_handle.inspect() == self.handler.original_shim)
+
+    @contextmanager
+    def resolve_scope(self, identity, call, resolve_handler, *, peer_fd):
+        from gpu_platform_agent.scoped_runtime_guard import LAUNCH, aware, validate_current
+
+        try:
+            self._policy_current()  # Before taking any inherited mutex.
+            check(type(call) is CRIInvocation and callable(resolve_handler))
+            handler = self.handler
+            check(call.container_id == handler.native.target.container_id)
+            shim = self.shim
+            assert shim is not None
+            with (
+                handler.authority.lease(handler.native.target, call.operation) as lease,
+                _caller_scope(
+                    shim, identity, call, self.caller_sha256, self.argv_prefix, peer_fd=peer_fd
+                ) as kernel_current,
+            ):
+                # Fix this phase for the WHOLE call, including after effect.
+                # A new Known receipt cannot downgrade its own current checks.
+                new_admission = call.operation in LAUNCH and lease.lookup() is None
+
+                def recheck():
+                    self._policy_current()
+                    check(self.handler is handler and self.shim is shim)
+                    check(shim.inspect() == handler.original_shim)
+                    kernel_current()
+                    call.binding(handler.native)
+                    current = lease.current_launch() if new_admission else lease.current()
+                    validate_current(
+                        current,
+                        handler.native.target,
+                        launch=new_admission,
+                        now=aware(handler.clock()),
+                    )
+                    # Central/native reads cannot carry a replaced original
+                    # caller or mutated custody into the resolver/effect.
+                    self._policy_current()
+                    check(self.handler is handler and self.shim is shim)
+                    kernel_current()
+
+                recheck()
+                check(resolve_handler(call.container_id) is handler)
+                recheck()
+                yield handler, recheck
+                recheck()
+        except Exception:
+            raise CRIPeerError() from None
+
+    def close(self):
+        if self.shim is not None:
+            self.shim.close()
+            self.shim = None
+        # Only our held duplicate. Original listener/handle/native journal/
+        # factory/Unknown/accounting remain with the original installer.
+
+
 class CRIFirstCreateAuthorizer:
     """Pre-Create manager handoff -> authenticated FIRST original factory.
 

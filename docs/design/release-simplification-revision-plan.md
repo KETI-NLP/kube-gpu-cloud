@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.332 [CPU CRI 실행·kernel 인증 연결](runtime-sandbox-cri-v0332.md)/
+[검증](../evidence/runtime-sandbox-cri-v0332-2026-10-05.json)은 기존 CPU target/ScopedRunc/guard/dispatch/journal을
+재사용한다. GPU allocation/provider를 CPU에 위장하지 않는다. NEW의 phase를 같은 호출의 Known 뒤 낮추지 않고,
+후속 Known/Owned에는 vanished graph를 재요구하지 않되 현재 권한 철회는 계속 거절한다.
+CPU handler는 일반 callback을 금지하고 original held pidfd/caller 인증을 resolver 전에 수행한다. 새 회계/journal/SQL은 없다.
+다음은 original sandbox source/Pod UID plan·post-mount CPU first factory/launch owner의 운영 조립과 concrete CPU
+current/독립 deadline/kernel custody다. 이번 이미 bound handler 인증을 최초 provisioning 권한으로 올리지 않는다.
+완료한 CRI 연결·동일 승인을 반복하지 않으며 actual GPU/LWS/P2/P3/전체 manager 복구/RC 부하와 역사 실패는 미완료다.
+최종 관련35파일 수집/실행/통과1,406/1,406/1,406·실패/오류/건너뜀0을 확인했다.
+전체8,719 수집은 전체 통과가 아니고 local C ELF/fixture native 권한은 실제 runc/GPU 수용이 아니다. 첫 배포판은 미완료다.
+
+## v0.331 이력
+
 2026-10-05 v0.331 [Finish ACK 유실·drain 검증](runtime-finish-loss-v0331.md)/
 [검증](../evidence/runtime-finish-loss-v0331-2026-10-05.json): 제품 current/5초 deadline/중앙 회계/journal은
 유지한다. 이미 받은 metadata Finish의 ACK timeout이 native 취소/재실행/반환 권위가 아님을 실행 시험으로

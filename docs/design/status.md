@@ -1,4 +1,32 @@
-# v0.331 현재 상태 — Finish ACK 유실·drain 부정시험과 원본 회귀 재검증
+# v0.332 현재 상태 — CPU handler·원래 kernel caller와 기존 CRI 연결
+
+2026-10-05 KST, 기준 `12441a4`, DB schema062. [설계](runtime-sandbox-cri-v0332.md)/
+[검증](../evidence/runtime-sandbox-cri-v0332-2026-10-05.json)을 우선한다. accepted sandbox/실제 CID·bounded
+image/config/OCI와 기존 ScopedRunc/guard/RuntimeDispatchAuthority/signed journal을 allocation 없는 CPU handler에
+연결했다. 같은 original kernel parent/child·held pidfd·ELF/argv/namespace를 resolver 전에 인증하고 원래 lease에서
+current를 I/O 전후 검사한다. 일반 callback은 CPU handler를 수용하지 않는다. 새 회계/journal/key/SQL은 없다.
+NEW 호출의 phase는 자기 Known 뒤에도 유지하며 후속 Known/Owned에는 vanished NewAdmission graph를 재적용하지
+않는다. 권한 철회·uncertain native/PID/응답 유실·fork·GPU provider 혼합·32경쟁을 검사한다.
+
+focused36·보완 후88의 통과는 최종 합계에 더하지 않는다. source6 관련35파일의 최종 **수집/실행/통과는
+1,406/1,406/1,406**, 실패/오류/건너뜀0이다. 비중복252/170/232/142/445/165 모두 terminal exit0이며
+JUnit/hash는 위 증거를 따른다. 전체359파일8,719는 **수집만**이다. Ruff/format6/mypy4와 fresh offline wheel7/
+dependency31/console27·wheel-only7module/566payload를 확인했다. native Go/paired overlay는 unchanged며 이전
+증거이지 이번 재실행은 아니다. SQL/lock63·원본11·동결45·역사 원문/모든 Go source/manifests를 보존한다.
+실제 local C ELF/stdio/PID 파일/journal/seqpacket/pidfd와 synthetic central/Pod/TLS/boot/native permission/deadline/
+network/image policy를 구분한다. C ELF는 runc/컨테이너/pause/GPU가 아니고 metadata ACK는 native 권위가 아니다.
+actual pilot/host runtime/node/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 첫 팀 배포판은 미완료다.
+종료 후 이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측0/변경0이다.
+
+**다음 P1-O3: 원래 daemon sandbox store/실제 CID·Pod UID plan의 CPU source 등록과 post-mount 최초 kernel
+caller의 CPU first factory/launch owner 조립**이다. 이번 이미 bound handler용 인증기를 최초 provisioning 권한으로
+올리지 않는다. original image/config/exact OCI·concrete CPU permission/current/독립 OS deadline/kernel custody를
+같은 기존 경로에 공급한다. 전체 manager listener/held handles·existing bootstrap/Known/Unresolved/Owned 복구·
+GPU allocation effect/result/Open·부하/지연/역사 간헐 실패 원인은 실제 설치/RC 수용 조건으로 남는다.
+이어 offline 실제 GPU/LWS 비영 정산/다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식 API/CLI/worker 여정 →
+P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 완료한 CPU CRI 연결·같은 승인은 반복하지 않는다.
+
+## v0.331 이력 — Finish ACK 유실·drain 부정시험과 원본 회귀 재검증
 
 2026-10-05 KST, 기준 `5adf7b4`, DB schema062. [설계](runtime-finish-loss-v0331.md)/
 [검증](../evidence/runtime-finish-loss-v0331-2026-10-05.json)을 우선한다. 이번 변경은 새 실행 시험 1파일이다.

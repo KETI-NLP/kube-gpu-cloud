@@ -189,10 +189,15 @@ class CRIServer:
         from gpu_platform_agent.runtime_cri_peer import (
             CRIFirstCreateAuthorizer,
             CRIShimAuthorizer,
+            SandboxCRIShimAuthorizer,
             socket_peer_handle,
         )
 
-        if type(self.authorize) in {CRIShimAuthorizer, CRIFirstCreateAuthorizer}:
+        if type(self.authorize) in {
+            CRIShimAuthorizer,
+            CRIFirstCreateAuthorizer,
+            SandboxCRIShimAuthorizer,
+        }:
             with (
                 socket_peer_handle(connection) as fd,
                 self.authorize.resolve_scope(

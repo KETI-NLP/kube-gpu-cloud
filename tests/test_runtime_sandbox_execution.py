@@ -43,7 +43,7 @@ elf = native_fixture.elf
 
 
 @pytest.fixture
-def setup(target, tmp_path, elf):
+def setup(target, tmp_path, elf, cri_options=None):
     app = cri.class_target(target)
     member = SandboxMemberTarget(
         app.binding,
@@ -146,6 +146,8 @@ def setup(target, tmp_path, elf):
         sandbox_spec=policy,
         timeout=1,
     )
+    if cri_options is not None:
+        options["cri"] = cri_options
     key = generate()[0]  # TEST key, never an allocation or fence authority
     custody = ScopedRunc(executable, authority=object(), **options).custody_sha256
     authority = RuntimeDispatchAuthority(

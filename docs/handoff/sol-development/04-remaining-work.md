@@ -1,5 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.332 [CPU handler·CRI 원래 caller](../../design/runtime-sandbox-cri-v0332.md)/
+[검증](../../evidence/runtime-sandbox-cri-v0332-2026-10-05.json)은 allocation 없는 accepted sandbox target와
+기존 native guard/dispatch/journal을 연결한다. CPU는 typed kernel authorizer가 필요하며 일반 callback/GPU
+provider로 우회하지 않는다. 최종 관련35파일 수집/실행/통과1,406/1,406/1,406·실패/오류/건너뜀0이다.
+전체359파일8,719는 수집만이며 fresh offline·보호·종료 결과는 증거를 우선한다.
+새50의 실패/32경쟁/응답·PID 유실/같은 journal 및 authorizer 재시작은 fixture 수준이며 actual pause/GPU 수용은 아니다.
+
+**다음 P1-O3는 original sandbox store/CID·Pod UID plan의 CPU source 등록과 post-mount 최초 kernel caller의
+CPU first factory/launch owner 조립**이다. 원래 image/config/OCI 및 concrete CPU permission/current·독립 OS
+deadline/kernel custody를 공급하고 기존 creator lease/journal/bootstrap 복구를 유지한다. 이번 인증기는 이미
+bound handler용이며 첫 요청을 provisioning 권한으로 만들지 않는다. 현재 Python source recipient/first factory의
+GPU-only 제약을 fake allocation/GPU0로 우회하지 않는다. 전체 manager 수명/복구·historical 실패/RC 부하/지연과
+GPU allocation effect/result/Open → 실제 GPU/LWS → 같은 offline P2/P3·고정 전체 RC가 남는다.
+완료한 CPU handler/CRI 연결·같은 승인은 반복하지 않는다. actual host/pilot/GPU/보존35DB 변경0·첫 배포판 미완료다.
+
+## v0.331 이력
+
 2026-10-05 v0.331 [Finish ACK 유실·drain 검증](../../design/runtime-finish-loss-v0331.md)/
 [검증](../../evidence/runtime-finish-loss-v0331-2026-10-05.json)은 변경 없는 source timeout/current와 같은
 member/record를 실제 로컬 IPC에서 검사한다. 원본 관련1,189와 새2건의 최종 수집/실행/통과는

@@ -1,5 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.332 [설계](../../design/runtime-sandbox-cri-v0332.md)/
+[검증](../../evidence/runtime-sandbox-cri-v0332-2026-10-05.json): `/tmp/gp332.b4OTysDU`0700의 고정 source6과
+비중복35파일/6shard의 terminal/JUnit·fresh offline hash를 대조한다. 전체359파일8,719는 수집만이다.
+최종 관련 수집/실행/통과1,406/1,406/1,406·실패/오류/건너뜀0이며 252/170/232/142/445/165 모두 exit0다.
+종료 후 이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측0/변경0을 확인했다.
+focused36 및 보완 후88은 최종 합계에 더하지 않는다. 실제 C native ELF/CRI stdio/PID/State/journal와 proc/pidfd/
+SCM_RIGHTS IPC를 synthetic central/TLS/Pod/boot/current/deadline/CNI/image 정책과 구분한다. 실제 runc/pause/GPU가 아니다.
+Ruff/format6/mypy4·fresh offline wheel7/dependency31/console27·wheel-only7module/566payload를 검증했다.
+native Go/paired build는 unchanged·이전 증거며 이번 재실행이 아니다. 보존35DB를 건드리지 않고 새 /tmp PG만 쓴다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_cri.py tests/test_runtime_sandbox_execution.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+위 private devsafe Python3.12.3/`.pth` bridge는 이번 개발 fixture이며 fresh offline 설치가 아니다. fresh wheel-only
+검증은 별도 Python3.12.10 환경에서 수행한다. 다음 original CPU source/Pod UID plan/post-mount first factory/
+launch owner·concrete permission/deadline/kernel custody → manager 복구/GPU provider·RC 부하 → actual GPU/LWS →
+같은 offline P2/P3·최종 전체 RC다. 기존 unknown 회계/원문/권한 경계와 역사 간헐 실패 원인 미확정을 유지한다.
+
+## v0.331 이력
+
 v0.331 [설계](../../design/runtime-finish-loss-v0331.md)/
 [검증](../../evidence/runtime-finish-loss-v0331-2026-10-05.json): `/tmp/gp331.m3QaqDGr`0700에서 원본 source와
 새 시험 hash를 고정한다. 원본 관련30파일/5shard 및 새2건의 terminal/JUnit을 확인하고 진단36/250·보완 전

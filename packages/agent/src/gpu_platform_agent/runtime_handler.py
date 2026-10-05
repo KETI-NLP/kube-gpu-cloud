@@ -6,6 +6,7 @@ Launch needs retained production unit receipts, current allocation head and the
 existing provider's separate allocation/fence/deadline enforcement authority.
 """
 
+import os
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
@@ -140,5 +141,106 @@ class RuntimeHandler:
             with self.authority.lease(self.native.target, "state"):
                 self._binding()
                 return self.installer.stop(role)
+        except Exception:
+            raise RuntimeHandlerError() from None
+
+
+class SandboxRuntimeHandler:
+    """Original pause CRI handler on the SAME guarded native/journal path.
+
+    The installer supplies an accepted sandbox, exact image/OCI/CRI custody,
+    retained original shim and explicit CPU current reader. No GPU allocation,
+    unit/device installer, default-positive reader, key or journal is made here.
+    Independent native deadline/ownership remain mandatory on NewAdmission;
+    Known/Unresolved and Owned calls keep the existing dispatch semantics.
+    """
+
+    def __init__(self, authority, native, original_shim, *, clock):
+        from gpu_platform_agent.runtime_cri import CRINativeOptions
+        from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+        from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
+
+        try:
+            check(type(authority) is RuntimeDispatchAuthority and type(native) is ScopedRunc)
+            check(type(native.target) is SandboxExecutionTarget)
+            check(type(native.cri) is CRINativeOptions and callable(clock))
+            check(type(original_shim) is ShimIdentity)
+            check(original_shim.boot_id == native.target.member.boot_id)
+            self.authority, self.native, self.original_shim, self.clock = (
+                authority,
+                native,
+                original_shim,
+                clock,
+            )
+            self.owner_pid = os.getpid()
+            self.target_sha256 = native.target.sha256
+            self.custody_sha256 = native.custody_sha256
+            self.policy = (
+                authority,
+                native,
+                original_shim,
+                clock,
+                self.owner_pid,
+                authority.current_reader,
+                authority.sandbox_preparation,
+                native.cri,
+                native.sandbox_spec,
+                self.target_sha256,
+                self.custody_sha256,
+            )
+            self._binding()
+        except Exception:
+            raise RuntimeHandlerError() from None
+
+    def _binding(self):
+        # Reject fork inheritance before any original thread-owned lease lock.
+        check(self.owner_pid == os.getpid())
+        check(
+            self.policy
+            == (
+                self.authority,
+                self.native,
+                self.original_shim,
+                self.clock,
+                self.owner_pid,
+                self.authority.current_reader,
+                self.authority.sandbox_preparation,
+                self.native.cri,
+                self.native.sandbox_spec,
+                self.target_sha256,
+                self.custody_sha256,
+            )
+        )
+        check(self.native.authority is self.authority)
+        check(self.native.target.sha256 == self.target_sha256)
+        check(self.native.custody_sha256 == self.custody_sha256)
+        self.authority.check_transport(self.custody_sha256)
+        check(self.native.sandbox_spec.sha256 == self.native.target.policy_sha256)
+        check(self.original_shim.boot_id == self.native.target.member.boot_id)
+        check(self.authority.sandbox_preparation.target.sha256 == self.native.target.member.sha256)
+        check(self.native.gpu_spec is self.native.oci_deadline is None)
+        check(
+            self.authority.allocation_head_reader
+            is self.authority.native_deadline_gate
+            is self.authority.device_gate
+            is None
+        )
+
+    def invoke(self, operation):
+        try:
+            check(self.owner_pid == os.getpid())
+            check(type(operation) is str and operation in guard.LAUNCH | guard.RECOVERY)
+            with self.authority.lease(self.native.target, operation):
+                self._binding()
+                return self.native.invoke(operation, clock=self.clock)
+        except Exception:
+            raise RuntimeHandlerError() from None
+
+    def observe_state(self, *, on_state=None):
+        try:
+            check(self.owner_pid == os.getpid())
+            with self.authority.lease(self.native.target, "state"):
+                self._binding()
+                return self.native.observe_state(on_state=on_state, clock=self.clock)
         except Exception:
             raise RuntimeHandlerError() from None

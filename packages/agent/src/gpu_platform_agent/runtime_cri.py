@@ -205,13 +205,15 @@ def invoke(argv, *, resolve_handler):
     This library is not yet a deployed BinaryName executable/native provider.
     """
     try:
-        from gpu_platform_agent.runtime_handler import RuntimeHandler
+        from gpu_platform_agent.runtime_handler import RuntimeHandler, SandboxRuntimeHandler
         from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 
         call = CRIInvocation.parse(argv)
         check(callable(resolve_handler))
         handler = resolve_handler(call.container_id)
-        check(type(handler) is RuntimeHandler)
+        check(type(handler) in {RuntimeHandler, SandboxRuntimeHandler})
+        if type(handler) is SandboxRuntimeHandler:
+            check(handler.owner_pid == os.getpid())  # Before an inherited journal mutex.
         native, authority = handler.native, handler.authority
         with authority.lease(native.target, call.operation) as lease:
             handler._binding()
