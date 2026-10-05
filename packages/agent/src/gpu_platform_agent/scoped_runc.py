@@ -177,12 +177,34 @@ class ScopedRunc:
         oci_deadline=None,
         gpu_spec=None,
         cri=None,
+        sandbox_spec=None,
     ):
         try:
-            require(type(target) is guard.RuntimeTarget and authority is not None)
-            self.target = replace(
-                target,
-                binding=WorkloadBinding.model_validate_json(target.binding.model_dump_json()),
+            from gpu_platform_agent.runtime_sandbox_execution import (
+                SandboxExecutionTarget,
+                SandboxSpec,
+            )
+
+            sandbox = type(target) is SandboxExecutionTarget
+            require(
+                type(target) in {guard.RuntimeTarget, SandboxExecutionTarget}
+                and authority is not None
+            )
+            if sandbox:
+                require(type(sandbox_spec) is SandboxSpec)
+                require(sandbox_spec.sha256 == target.policy_sha256)
+                require(sandbox_spec.bundle == bundle)
+                require(gpu_spec is None and oci_deadline is None)
+            else:
+                require(sandbox_spec is None)
+            self.sandbox_spec = sandbox_spec
+            self.target = (
+                target.detached()
+                if sandbox
+                else replace(
+                    target,
+                    binding=WorkloadBinding.model_validate_json(target.binding.model_dump_json()),
+                )
             )
             for path in (binary, root, bundle):
                 path_parts(path)
@@ -276,6 +298,11 @@ class ScopedRunc:
                 **deadline,
                 **({} if self.gpu_spec is None else {"gpu_spec_sha256": self.gpu_spec.sha256}),
                 **({} if self.cri is None else {"cri": self.cri.record()}),
+                **(
+                    {}
+                    if self.sandbox_spec is None
+                    else {"sandbox_spec_sha256": self.sandbox_spec.sha256}
+                ),
             }
         )
 
@@ -324,6 +351,8 @@ class _Native:
                         require(body["process"].get("terminal") is False)
                     if owner.oci_deadline is not None:
                         owner.oci_deadline.spec(raw_spec)
+                    if owner.sandbox_spec is not None:
+                        owner.sandbox_spec.spec(raw_spec, target, bundle=owner.bundle)
                     if owner.gpu_spec is not None:
                         from gpu_platform_agent.runtime_device_install import RuntimeDeviceInstaller
 
@@ -418,6 +447,13 @@ class _Native:
                             if owner.gpu_spec is not None:
                                 os.lseek(current_spec, 0, os.SEEK_SET)
                                 owner.gpu_spec.spec(
+                                    file_bytes(current_spec, 1024 * 1024),
+                                    target,
+                                    bundle=owner.bundle,
+                                )
+                            if owner.sandbox_spec is not None:
+                                os.lseek(current_spec, 0, os.SEEK_SET)
+                                owner.sandbox_spec.spec(
                                     file_bytes(current_spec, 1024 * 1024),
                                     target,
                                     bundle=owner.bundle,

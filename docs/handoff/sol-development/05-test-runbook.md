@@ -1,5 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.329 [설계](../../design/runtime-sandbox-execution-v0329.md)/
+[검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json): `/tmp/gp329final.HO0iNXLL`0700의 immutable source5,
+비중복30개 test file/5shard의 terminal/JUnit과 fresh offline hash를 대조한다. 전체357파일8,667은 **수집만**이다.
+최종1,189/1,189/1,189·실패/오류/건너뜀0·비중복250/170/232/142/395 exit0·경고2/3/4/2/3다.
+실제 local image/rootfs/sealed C ELF/signed journal와 fixture central/native/Pod/TLS/CNI를 구분한다. native ELF가
+runc/pause/container/GPU 실행은 아니다. API 회귀는 새 /tmp PG를 사용하며 보존35DB는 시작/migrate하지 않는다.
+개발 중 focused30/37/38·readonly 타입 보완 전 source gate 실패/중간 통과는 최종 합계에 더하지 않는다.
+fresh offline wheel7/dependency31/console27·
+wheel-only5module/566payload·Ruff/format5/mypy4를 확인했다. native Go/overlay는 unchanged이며 이전 race/build를
+이번 재실행으로 표시하지 않는다. CPU profile은 mounts/capabilities 없는 OCI만 지원하며 production hook는 미설치다.
+
+```bash
+.venv/bin/python -m pytest -q tests/test_runtime_sandbox_execution.py tests/test_scoped_runtime_guard.py tests/test_scoped_runc.py tests/test_runtime_dispatch_journal.py tests/test_runtime_image.py tests/test_gpu_device_spec.py
+.venv/bin/python -m pytest --collect-only -q
+```
+
+기존 local kernel IPC 시험은 허용된 fixture 실행 환경에서 수행한다. actual host/node 설치 권한으로 확장하지 않는다.
+다음 original pause hook/transport/current/deadline/kernel custody·manager 기존 복구/GPU native provider·실패/
+철회/경쟁/Unknown/RC 부하 → actual GPU/LWS → 같은 offline P2/P3다. 동일 승인은 반복하지 않는다.
+
+## v0.328 이력
+
 v0.328 [설계](../../design/runtime-sandbox-member-v0328.md)/
 [검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json): `/tmp/gp328.MW5CN6k6`0700의 source12와
 최종 terminal/JUnit/paired artifact/fresh wheel hash를 대조한다. 실제 API/auth/UoW/새 /tmp PG와 kernel/IPC/

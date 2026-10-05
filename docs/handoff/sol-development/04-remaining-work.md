@@ -1,5 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.329 [pause CPU/image/OCI·기존 dispatch/journal](../../design/runtime-sandbox-execution-v0329.md)/
+[검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)은 same original member/receipt/creator lease와
+existing ScopedRunc/guard/signed journal을 연결했다. GPU allocation/GPU0·새 회계/journal/SQL은 없고 Known/
+Unresolved/Owned의 원래 복구와 current 권한 검사를 유지한다. 전체8,667은 수집만이며 실제 결과는 증거를 따른다.
+actual pilot/GPU/보존35DB 변경0다. 제한 CPU profile의 로컬 ELF fixture 통과가 실제 pause 설치 수용은 아니다.
+최종 관련30파일 수집/실행/통과1,189/1,189/1,189·실패/오류/건너뜀0며 보완 전/focused 결과는 합산하지 않는다.
+
+**다음 P1-O3는 원래 pause daemon store hook/transport에서 approved image/config/OCI와 concrete CPU native
+current/독립 deadline/kernel custody를 same installer/dispatch에 공급해 actual scoped CPU를 수용하는 것**이다.
+원래 upstream 기본 OCI의 mounts/capabilities/추가 필드는 자동 승인하지 않는다. 지원 차이를 원래 CRI 경로에서
+명시적으로 조립하고 손실/철회/경쟁/재시작/Unknown·Owned cleanup을 검사한다. 전체 manager listener/held handles/
+custody 수명·기존 signed bootstrap 복구/GPU native current/allocation effect/result/Open·RC 부하/지연도 필수다.
+이어 offline 실제 GPU/LWS 비영 정산/다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식 사용자 여정 →
+P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 이미 완료한 CPU dispatch/member/CID/grouping/build-pair와
+동일 승인은 반복하지 않는다. 첫 팀 배포판은 미완료며 아래는 당시 이력이다.
+
+## v0.328 이력
+
 2026-10-05 v0.328 [allocation-free pause 준비·원래 sandbox 신원](../../design/runtime-sandbox-member-v0328.md)은
 같은 중앙 current/사용자·operator 권한/예약/Credit/locks와 원래 store/TLS Pod-LWS graph를 연결한다. fake CID/GPU0/
 새 권위·journal·회계·SQL은 없다. [검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json)의 최종 source

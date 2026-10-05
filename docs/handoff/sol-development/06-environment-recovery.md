@@ -1,5 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.329 [pause CPU 실행 연결](../../design/runtime-sandbox-execution-v0329.md)/
+[증거](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)는 same installer/member/lease·기존 signed
+journal의 Known/Unresolved/Owned 복구를 재사용한다. NewAdmission에는 central/store/TLS graph를 반복 검사하지만
+Owned 정리/Known replay에 lost admission/image/source를 다시 요구하지 않는다. current permission/ownership은
+복구에도 필수며 journal/ACK/CLI 종료가 allocation/fence/물리 반환/정산 권위는 아니다.
+CPU pause에는 GPU allocation/device gate/unit 작업을 붙이지 않으며 native current/deadline의 양성 default가 없다.
+실제 upstream 기본 OCI와 이번 mounts/capabilities 없는 profile의 차이는 explicit installer 조립 대상이다.
+native Go/overlay/원래 manifests·SQL001..062/lock/원본11/동결45를 보존했다. actual pilot/host/node/runtime/
+Secret/자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0며 local DB는 새 /tmp PG다.
+종료 후 actual host에서 이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest1 관측/변경0을 확인했다.
+초기 종료 점검 helper의 process-name 파싱 오류는 보완 후 재검증했으며 무관한 프로세스를 종료하지 않았다.
+실제 pause hook/transport/provider 설치 및 manager 전체 crash 복구는 미수용이다. 해당 실제 환경·영향·restart/
+rollback을 기존 exact pilot 승인과 대조해 다음 필수 작업을 진행하며 동일 승인은 반복하지 않는다.
+Unknown 예약/Credit/slot은 timeout/SQL로 해제하지 않는다. 다음 P1-O3 actual CPU/provider/manager → GPU/LWS →
+같은 offline P2/P3·고정 전체 RC이고 첫 배포판은 미완료다.
+
+## v0.328 이력
+
 v0.328 [pause 중앙 준비·원래 sandbox 신원](../../design/runtime-sandbox-member-v0328.md)의
 [증거](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json)는 fixed source/최종 terminal/초기 실패를 구분한다.
 동일 runtimeClass의 pause는 GPU engine 권한이 아니며 independent typed target와 원래 두 store/TLS owner graph를

@@ -246,7 +246,16 @@ class RuntimeState:
 
 
 def validate_current(current, target, *, launch, now):
-    check(type(current) is CurrentRuntime, "RuntimeGuardCurrentStateInvalid")
+    from gpu_platform_agent.runtime_sandbox_execution import (
+        CurrentSandboxRuntime,
+        SandboxExecutionTarget,
+    )
+
+    sandbox = type(target) is SandboxExecutionTarget
+    check(
+        type(current) is (CurrentSandboxRuntime if sandbox else CurrentRuntime),
+        "RuntimeGuardCurrentStateInvalid",
+    )
     check(current.target_sha256 == target.sha256, "RuntimeGuardTargetChanged")
     check(
         current.scope.cluster_uid == target.scope.cluster_uid
@@ -257,7 +266,8 @@ def validate_current(current, target, *, launch, now):
     check(current.ownership_current, "RuntimeGuardOwnershipChanged")
     if launch:
         check(current.scope == target.scope, "RuntimeGuardBootChanged")
-        check(current.allocation_current, "RuntimeGuardAllocationNotCurrent")
+        if not sandbox:
+            check(current.allocation_current, "RuntimeGuardAllocationNotCurrent")
         check(current.source_current, "RuntimeGuardSourceNotCurrent")
         check(current.independent_deadline_current, "RuntimeGuardDeadlineNotCurrent")
         check(not current.launch_fenced, "RuntimeGuardLaunchFenced")
@@ -311,13 +321,20 @@ def invoke(
     is a new assignment, a source fact, an execution grant or an account.
     There is no default live backend.
     """
-    check(type(target) is RuntimeTarget, "RuntimeGuardTargetInvalid")
+    from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
+
+    check(type(target) in {RuntimeTarget, SandboxExecutionTarget}, "RuntimeGuardTargetInvalid")
     try:
         # Pydantic's frozen model does not freeze nested checkpoint dictionaries.
         # Detach and revalidate before custody so a caller cannot mutate the
         # metadata passed to native I/O after its fingerprint was checked.
-        target = replace(
-            target, binding=WorkloadBinding.model_validate_json(target.binding.model_dump_json())
+        target = (
+            target.detached()
+            if type(target) is SandboxExecutionTarget
+            else replace(
+                target,
+                binding=WorkloadBinding.model_validate_json(target.binding.model_dump_json()),
+            )
         )
     except (ValueError, TypeError, AttributeError):
         raise RuntimeGuardError("RuntimeGuardBindingInvalid") from None

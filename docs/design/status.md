@@ -1,4 +1,32 @@
-# v0.328 현재 상태 — allocation/CID 없는 pause 중앙 준비·원래 sandbox 신원
+# v0.329 현재 상태 — pause CPU/image/OCI와 기존 native dispatch·journal 연결
+
+2026-10-05 KST, 기준 `ead309c`, DB schema062. [설계](runtime-sandbox-execution-v0329.md)/
+[검증](../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)을 우선한다. accepted 원래 pause member/receipt/
+실제 CID와 bounded CPU·memory/approved image config/exact OCI를 같은 creator lease·기존 ScopedRunc/guard/
+SignedDispatchJournal에 연결한다. GPU allocation/GPU0·새 journal/key/회계/SQL은 없다. 원래 lease는 current/
+intent/native/result 전 구간 유지하며 NewAdmission graph/current와 Owned/Known/Unresolved 복구를 구분한다.
+실패/timeout/응답 유실·post-effect 변경은 Unresolved를 보존한다. 종료/State가 물리 반환이나 정산 권위는 아니다.
+
+최종 고정 source5 관련30파일 **수집/실행/통과1,189/1,189/1,189**, 실패/오류/건너뜀0이다.
+비중복250/170/232/142/395의 terminal exit0·경고2/3/4/2/3이며 전체357파일8,667은 **수집만**이다.
+readonly 엄격 타입 보완 전 중간 결과/source gate 실패와 focused30/37/38은 최종 합계에 더하지 않는다.
+이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest1 관측/변경0이다. 종료 점검 helper의 초기 process-name
+파싱 오류는 보완 후 재검증했으며 제품 시험 실패 수에 섞지 않는다.
+fresh offline wheel7/dependency31/console27·wheel-only5module/566payload·Ruff/format5/mypy4 및 보호63/11/45를
+검증했다. native Go/overlay/원래 manifests는 unchanged며 v0.328 race/paired build는 이번 재실행이 아니다.
+실제 local image bytes/rootfs/sealed ELF/journal와 synthetic native 권한/Pod/TLS/lease를 구분한다.
+ELF는 C fixture이며 runc/pause/container/GPU 실행이 아니다. actual pilot/host/node/runtime/Secret/GPU/managed DB
+변경0·보존35DB 기동/migrate0다. **닫힌 CPU profile은 mounts/capabilities 없는 OCI만 지원하며 원래 upstream
+기본 OCI의 자동 승인·rewrite·운영 hook 설치는 하지 않았다.** 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3: 원래 daemon pause store hook/transport의 approved image/config/OCI·concrete CPU native current/
+독립 deadline/kernel custody를 이 같은 installer/dispatch에 연결하고 actual scoped CPU를 수용한다.**
+전체 manager listener/held handles/custody·기존 signed bootstrap/Known/Unresolved 복구와 GPU native current/
+allocation effect/result/Open·RC 부하/지연도 필수다. 이어 offline 실제 GPU/LWS 비영 정산/다중 노드/진척·ETA/
+중지·drain → 같은 offline P2 공식 사용자 여정 → P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다.
+완료한 CPU dispatch 연결·중앙 준비/CID/grouping/build-pair·동일 승인을 반복하지 않는다.
+
+## v0.328 이력 — allocation/CID 없는 pause 중앙 준비·원래 sandbox 신원
 
 2026-10-05 KST, 기준 `278db48`, DB schema062. [설계](runtime-sandbox-member-v0328.md)/
 [검증](../evidence/runtime-sandbox-member-v0328-2026-10-05.json)을 우선한다. pause용 immutable target/profile을

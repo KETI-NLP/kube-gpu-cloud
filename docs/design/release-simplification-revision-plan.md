@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.329 [pause CPU 실행 연결](runtime-sandbox-execution-v0329.md)/
+[검증](../evidence/runtime-sandbox-execution-v0329-2026-10-05.json)은 가짜 GPU allocation 없이 별도 CPU/image/OCI
+policy를 같은 original member/creator lease·기존 guard/ScopedRunc/signed journal에 연결한다. 신규 positive reader/
+회계/journal/SQL 없이 intent→I/O→result의 한 시도와 Owned/Known/Unresolved 복구를 유지한다.
+CPU profile의 mounts/capability 없는 지원 범위와 실제 upstream 기본 OCI/production hook 미연결을 구분한다.
+이미 승인된 동일 범위는 다시 묻지 않으며 latest status의 다음 필수만 이어간다. actual GPU/LWS/P2/P3와 전체
+manager/독립 native provider 수용이 남았고 첫 배포판은 미완료다. 전체8,667 수집은 전체 통과가 아니다.
+
+## v0.328 이력
+
 2026-10-05 v0.328 [pause 중앙 준비·원래 sandbox 신원](runtime-sandbox-member-v0328.md)은 GPU 앱의 allocation/CID를
 pause 준비의 순환 조건으로 쓰지 않는다. 닫힌 typed target/profile과 같은 중앙 current/권한/예약/Credit/locks·
 원래 store와 TLS owner graph·동일 lease를 유지하고 양성 CPU/native default를 만들지 않는다. 실패 latch의 lock 안

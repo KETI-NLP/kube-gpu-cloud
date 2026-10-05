@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.329 pause CPU 실행·기존 native journal
+
+[설계](../../design/runtime-sandbox-execution-v0329.md)/[검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json).
+`agent/runtime_sandbox_execution.py`는 distinct immutable CPU target/current와 accepted receipt/approved image
+config/exact OCI/CPU·memory/device deny policy를 같은 original preparation/lease에 연결한다. default grant는 없다.
+`scoped_runtime_guard.py`는 CPU/GPU current type를 분리하고 기존 launch/Owned/Known/Unresolved 순서를 공유한다.
+`runtime_dispatch_journal.py`는 같은 original preparation/receipt/installer lease를 pin하고 native 전 구간 보유한다.
+CPU에는 allocation snapshot/device/unit 작업을 금지하며 기존 signed journal binding/스키마는 그대로다.
+`scoped_runc.py`는 CPU policy를 custody에 넣고 기존 sealed ELF/고정 argv·FD/전후 OCI·image 검사를 재사용한다.
+`test_runtime_sandbox_execution.py`는 실제 local ELF/image/journal 및 fixture central/native rights/Pod/TLS를
+구분하여 loss/32경쟁/commit/reopen/Owned/expiry/변조를 시험한다. CPU profile과 upstream 기본 OCI 지원 차이,
+actual pause daemon hook/transport/native provider/manager 전체 복구·GPU 수용 미완료를 보존한다.
+
 ## v0.328 allocation/CID-free pause 중앙 준비·원래 sandbox 신원
 
 [설계](../../design/runtime-sandbox-member-v0328.md)/[검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json).

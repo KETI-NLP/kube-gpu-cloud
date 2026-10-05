@@ -7,7 +7,7 @@ reader or journal key cannot supply real allocation/release/settlement authority
 
 import os
 import threading
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 
 from gpu_platform_evidence import digest
@@ -18,6 +18,8 @@ from gpu_platform_agent import scoped_runtime_guard as guard
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
 from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadReader
 from gpu_platform_agent.runtime_deadline_gate import RuntimeDeadlineGate
+from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
+from gpu_platform_agent.strict_json import decode_json
 
 
 class RuntimeDispatchError(ValueError):
@@ -31,7 +33,7 @@ def check(value):
 
 
 def binding(target, custody_sha256):
-    check(type(target) is guard.RuntimeTarget)
+    check(type(target) in {guard.RuntimeTarget, SandboxExecutionTarget})
     sha(custody_sha256)
     value = {
         "profile": contract.PROFILE,
@@ -64,9 +66,24 @@ class RuntimeDispatchAuthority:
         current_reader,
         allocation_head_reader=None,
         native_deadline_gate=None,
+        sandbox_preparation=None,
         create=False,
     ):
         check(callable(current_reader))
+        if type(target) is SandboxExecutionTarget:
+            from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
+
+            check(type(sandbox_preparation) is OriginalSandboxMemberPreparation)
+            check(sandbox_preparation.target.sha256 == target.member.sha256)
+            check(sandbox_preparation.graph.receipt is not None)
+            receipt = decode_json(sandbox_preparation.graph.receipt, "original sandbox receipt")
+            check(digest(receipt) == target.receipt_sha256)
+            check(receipt["container_id"] == target.container_id)
+            # CPU pause never inherits GPU allocation/device/deadline providers.
+            # Its independent deadline must be read by the explicit current reader.
+            check(allocation_head_reader is None and native_deadline_gate is None)
+        else:
+            check(sandbox_preparation is None)
         check(
             native_deadline_gate is None
             or (
@@ -86,6 +103,16 @@ class RuntimeDispatchAuthority:
         self.current_reader = current_reader
         self.allocation_head_reader = allocation_head_reader
         self.native_deadline_gate = native_deadline_gate
+        self.sandbox_preparation = sandbox_preparation
+        self.sandbox_pin = (
+            None
+            if sandbox_preparation is None
+            else (
+                sandbox_preparation,
+                sandbox_preparation.creation_lease,
+                sandbox_preparation.policy,
+            )
+        )
         self.device_gate = None
         self.journal = SignedDispatchJournal(
             directory,
@@ -117,15 +144,28 @@ class RuntimeDispatchAuthority:
     def lease(self, target, operation):
         with self.mutex:
             check(not self.closed and os.getpid() == self.owner_pid)
-            check(type(target) is guard.RuntimeTarget)
+            check(type(target) in {guard.RuntimeTarget, SandboxExecutionTarget})
             check(target.sha256 == self.journal.binding["target_sha256"])
             check(type(operation) is str and operation in contract.OPERATIONS | {"state"})
+            if type(target) is SandboxExecutionTarget:
+                check(operation in contract.NATIVE_OPERATIONS | {"state"})
             self.journal.state()  # retained history checked even for a fresh State
-            lease = _Lease(self, target, operation)
-            try:
-                yield lease
-            finally:
-                lease.active = False
+            with ExitStack() as stack:
+                if type(target) is SandboxExecutionTarget:
+                    # Original installer lease spans reads, intent, I/O and
+                    # result. Owned cleanup never calls NewAdmission.
+                    preparation = self.sandbox_preparation
+                    check(
+                        self.sandbox_pin
+                        == (preparation, preparation.creation_lease, preparation.policy)
+                    )
+                    check(preparation.target.sha256 == target.member.sha256)
+                    stack.enter_context(preparation.creation_lease(preparation.target))
+                lease = _Lease(self, target, operation)
+                try:
+                    yield lease
+                finally:
+                    lease.active = False
 
 
 class _Lease:
@@ -143,6 +183,24 @@ class _Lease:
 
     def current_launch(self):
         self.check()
+        if type(self.target) is SandboxExecutionTarget:
+            state = self.authority.journal.state()
+            check(not state.get("allocation_snapshots", []))
+            check(
+                not state["operations"].keys()
+                & (contract.DEVICE_OPERATIONS | contract.UNIT_OPERATIONS)
+            )
+            check(self.authority.allocation_head_reader is None)
+            check(
+                self.authority.native_deadline_gate is None and self.authority.device_gate is None
+            )
+            preparation = self.authority.sandbox_preparation
+            try:
+                preparation._refresh()  # already under the same creator lease
+            except Exception:
+                preparation.lost = True
+                raise RuntimeDispatchError() from None
+            return self.current()
         deadline = self.authority.native_deadline_gate
         if deadline is not None:
             deadline.inspect(self.target)

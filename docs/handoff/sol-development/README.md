@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.328:** [allocation-free pause 준비·원래 sandbox 신원](../../design/runtime-sandbox-member-v0328.md)/
+**최신 v0.329:** [pause CPU/image/OCI·기존 dispatch/journal](../../design/runtime-sandbox-execution-v0329.md)/
+[검증](../../evidence/runtime-sandbox-execution-v0329-2026-10-05.json). allocation-free member의 accepted receipt/실제 CID와
+별도 CPU/image/OCI policy를 같은 original lease·guard/ScopedRunc/signed journal에 연결한다. false central 준비를
+native grant로 바꾸지 않으며 GPU allocation/GPU0/새 회계/journal/SQL은 없다. 전체8,667은 수집만이다.
+실제 local ELF/journal/image와 synthetic native/Pod/TLS를 actual runc/GPU/pilot 수용으로 올리지 않는다.
+다음 원래 pause daemon hook/transport·approved image/OCI 및 concrete CPU current/deadline/kernel custody·
+manager 기존 복구/GPU native provider/RC 부하 → 실제 GPU/LWS → 같은 offline P2/P3다.
+닫힌 CPU OCI profile과 원래 upstream 기본 OCI 지원 차이를 유지한다. 동일 승인은 반복하지 않으며 첫 배포판은 미완료다.
+최종 관련30파일1,189/1,189/1,189·실패/오류/건너뜀0·5개 비중복 shard exit0이다. 보완 전/focused 결과는 더하지 않는다.
+
+**v0.328 이력:** [allocation-free pause 준비·원래 sandbox 신원](../../design/runtime-sandbox-member-v0328.md)/
 [검증](../../evidence/runtime-sandbox-member-v0328-2026-10-05.json). GPU allocation/fake CID/GPU0 없이 기존 member
 read/중앙 current/원래 예약·Credit·locks와 원래 두 store/TLS Pod-LWS owner graph를 연결한다. 준비 자료와
 receipt reader는 native 실행 권한이 아니며 원래 GPU source/factory/Owned·중앙 회계를 유지한다.
