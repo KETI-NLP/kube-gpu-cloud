@@ -1,5 +1,20 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.350 실제 pilot 제품 이미지 갱신
+
+[설계](../../design/release-runtime-candidate-v0350.md)/[검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json).
+`scripts/update_release_pilot_runtime.py`의 strict reviewed allowlist에 v0.350만 추가했고 기존 current auth/
+whole4 spec/Secret CAS·archive/nonrelease 보존·response-loss 재개는 그대로다. 기존 시험 param10건을
+추가해 accepted350·인접/개행 거절·foreign4번째 대상/권한 drift/응답 유실을 검사한다. Containerfile·
+제품7package/native/lock은 변경하지 않았다. 커밋235b910의 offline wheel578payload가 actual API/w3
+image350으로 설치됐다. private adapter는 공식 경로 호출/읽기 전용 확인뿐이며 설치 의존성이 아니다.
+
+관련6파일/2shard **202 수집/202 실행/202 통과**·실패/오류/건너뜀0·원래 terminal exit0다.
+전체375파일 **9,315 수집만**이며 전체 RC 회귀는 실행하지 않았다. static2/mypy1·offline7wheel/
+31dependency/27console/578payload·보호63/11/45/native43/역사 raw·같은 fixture host 잔여0을 확인했다.
+무관한 pytest 관측1/변경0·보존35DB 기동/migrate0다. 실제 fault 주입/CPU full first/GPU 수용과 다르다.
+
+
 ## v0.349 서명 CPU 소유권의 정리 전용 복원
 
 [설계](../../design/runtime-sandbox-recovery-v0349.md)/[검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json).

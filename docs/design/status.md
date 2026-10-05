@@ -1,4 +1,25 @@
-# v0.349 현재 상태 — 서명 CPU 소유권의 정리 전용 복원
+# v0.350 현재 상태 — 최신 제품 이미지의 실제 pilot 갱신
+
+2026-10-06 KST, 제품 payload 기준 `235b910`, config schema062.
+[설계](release-runtime-candidate-v0350.md)/[검증](../evidence/release-runtime-candidate-v0350-2026-10-06.json)을 우선한다.
+실제 v0.259였던 API·worker3를 같은 공식 offline image·TLS 반입·image-only CAS 경로로 v0.350에
+갱신했다. 4개 Ready/exact image/restart0·멱등 rerun의 동일 Pod/ReplicaSet·실제 설치6module SHA·
+current CA/leaf TLS live/ready200을 확인했다. 원래 Secret 비release 자격/archive mount·DB/archive
+PVC UID/Bound·OIDC v0.236을 보존했다. 임시5객체 known UID 정리·임시 자격사본3만 삭제하고 원본/
+원문/history/node image는 보존했다. 신규 host observer/RBAC/helper/전역 runtime 변경·GPU/Unknown/
+임의 정산·직접 DB 연결/migrate는 없다. 이번 native DB5역할 재검증과 전체 Root manager 수용은 아니다.
+
+관련6파일/2shard **202 수집/202 실행/202 통과**·실패/오류/건너뜀0·원래 terminal exit0다.
+전체375파일 **9,315 수집만**이며 전체 RC 회귀는 실행하지 않았다. static2/mypy1·offline7wheel/
+31dependency/27console/578payload·보호63/11/45/native43/역사 raw·같은 fixture host 잔여0을 확인했다.
+무관한 pytest 관측1/변경0·보존35DB 기동/migrate0다. 실제 fault 주입/CPU full first/GPU 수용과 다르다.
+
+다음 P1-O3은 actual sole creator/source-control 설치·정상 CRI 승인 OCI/full installed CPU first·native/
+absolute OS·client/agent/whole manager crash/Root 복원·철회/경쟁/부하 → actual GPU allocation/fence/Open·
+같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker →
+P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 첫 배포판 미완료·동일 승인 반복 없음.
+
+## v0.349 이력 — 서명 CPU 소유권의 정리 전용 복원
 
 2026-10-06 KST, 기준 `4ddddb9`, DB schema062.
 [설계](runtime-sandbox-recovery-v0349.md)/[검증](../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json)을 우선한다.

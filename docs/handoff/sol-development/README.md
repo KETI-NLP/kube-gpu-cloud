@@ -1,6 +1,22 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.349:** [서명 CPU 소유권의 정리 전용 복원](../../design/runtime-sandbox-recovery-v0349.md)/
+**최신 v0.350:** [실제 pilot 제품 이미지 갱신](../../design/release-runtime-candidate-v0350.md)/
+[검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json). 제품 payload235b910/schema선언062의
+offline image를 반입하고 같은 API·worker3를 v0.259→v0.350으로 CAS 갱신했다. Ready4/exact ID·멱등
+같은 Pod/ReplicaSet·설치6module SHA·current TLS live/ready200을 실제 확인했다. 비release 자격/2PVC/
+archive/OIDC 보존·임시5객체 known UID 정리·임시 자격사본3 삭제·원문/image 보존이다.
+
+관련6파일/2shard **202 수집/202 실행/202 통과**·실패/오류/건너뜀0·원래 terminal exit0다.
+전체375파일 **9,315 수집만**이며 전체 RC 회귀는 실행하지 않았다. static2/mypy1·offline7wheel/
+31dependency/27console/578payload·보호63/11/45/native43/역사 raw·같은 fixture host 잔여0을 확인했다.
+무관한 pytest 관측1/변경0·보존35DB 기동/migrate0다. 실제 fault 주입/CPU full first/GPU 수용과 다르다.
+
+다음 P1-O3은 actual sole creator/source-control 설치·정상 CRI 승인 OCI/full installed CPU first·native/
+absolute OS·client/agent/whole manager crash/Root 복원·철회/경쟁/부하 → actual GPU allocation/fence/Open·
+같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker →
+P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 첫 배포판 미완료·동일 승인 반복 없음.
+
+**v0.349 이력:** [서명 CPU 소유권의 정리 전용 복원](../../design/runtime-sandbox-recovery-v0349.md)/
 [검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json). 같은 signed bootstrap의 원래 receipt
 원문·기존 preparation/journal/current reader로 Owned-only 복원한다. 명시 독립 승인 Root controller와
 현재 중앙/native 권한은 별도 재검사하며 새 실행·Unknown 재시도·원래 descriptor 덮어쓰기는 없다.

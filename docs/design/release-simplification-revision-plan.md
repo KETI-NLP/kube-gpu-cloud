@@ -1,5 +1,24 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.350 [최신 제품 이미지의 실제 pilot 갱신](release-runtime-candidate-v0350.md)/
+[검증](../evidence/release-runtime-candidate-v0350-2026-10-06.json): 최신 CPU 준비/복원 코드와 실제
+API·worker의 v0.259 배포 간격을 같은 공식 offline/CAS 경로로 해소했다. allowlist에 검토v0.350만
+추가하고 인접/개행버전은 거절하며 권한/UID/boot/CAS·비release/archive/회계·Unknown 조건을 유지한다.
+Ready4·동일 rerun·설치6module SHA·current TLS health를 실제 확인했다. 불필요한 재승인/기존 반입
+반복·새 진단 권위를 만들지 않는다. private adapter 오류를 제품 계약 완화로 해결하지 않았다.
+
+관련6파일/2shard **202 수집/202 실행/202 통과**·실패/오류/건너뜀0·원래 terminal exit0다.
+전체375파일 **9,315 수집만**이며 전체 RC 회귀는 실행하지 않았다. static2/mypy1·offline7wheel/
+31dependency/27console/578payload·보호63/11/45/native43/역사 raw·같은 fixture host 잔여0을 확인했다.
+무관한 pytest 관측1/변경0·보존35DB 기동/migrate0다. 실제 fault 주입/CPU full first/GPU 수용과 다르다.
+
+다음 P1-O3은 actual sole creator/source-control 설치·정상 CRI 승인 OCI/full installed CPU first·native/
+absolute OS·client/agent/whole manager crash/Root 복원·철회/경쟁/부하 → actual GPU allocation/fence/Open·
+같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker →
+P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 첫 배포판 미완료·동일 승인 반복 없음.
+
+## v0.349 이력
+
 2026-10-06 v0.349 [서명 CPU 소유권의 정리 전용 복원](runtime-sandbox-recovery-v0349.md)/
 [검증](../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json): Owned 정리를 종료된 original controller와
 새 source/NewAdmission 준비에 의존시키던 결합을 해소한다. 같은 signed bootstrap에 원래 receipt raw를

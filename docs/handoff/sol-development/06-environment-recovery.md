@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.350 [설계](../../design/release-runtime-candidate-v0350.md)/
+[검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json): same subject/cluster/ns/node boot/
+helper UID/readOnly mount/access를 확인해 workstation1/amd64 cache 반입과 제품4 image-only CAS를
+수행했다. 현재 actual API·worker3 image는 local-v0350/config ID b4b88a…이며 제품 payload235b910이다.
+비release 자격·DB/archive PVC UID/Bound·archive mount·OIDC v0.236을 보존했다. TLS live/ready와
+멱등 재실행을 수용했지만 DB5역할/actual fault-rollback/whole CPU native/OS/GPU 수용은 아니다.
+임시5객체는 known UID로 정리했고 listener0 뒤 사본3개만 삭제했다. 원본 kubeconfig/key/outbox/
+history·node image·forensic plan/receipt를 보존했다. 삭제 사본 복구/secure erasure는 보장하지 않는다.
+새 RBAC/observer/helper권한/전역 host·runtime·GPU/BPF/Unknown 해제·직접 DB migrate는 없다.
+롤백은 기존 archive/서명 원문을 덮어쓰거나 trim/재서명하지 않으며 새 raw를 읽는 정리 도구가 필요하다.
+이 이미지 update를 P3 전체 복구 수용으로 해석하지 않는다. 보존35DB 기동/migrate0·보호63/11/45/
+native43/history 유지·동일 승인 반복 없음이다.
+
+## v0.349 이력
+
 v0.349 [설계](../../design/runtime-sandbox-recovery-v0349.md)/
 [검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json)은 같은 signed CPU 원문을 Owned-only
 metadata로 복원한다. legacy 원문 없는 bootstrap은 새 source receipt를 만들지 않는다. 명시 독립 승인된

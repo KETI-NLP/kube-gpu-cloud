@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.350 [설계](../../design/release-runtime-candidate-v0350.md)/
+[검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json): `/tmp/gp350.KibriW2S`0700의 고정
+source2·pytest91/111 원래 terminal/JUnit과 `/tmp/gp350image.rxyozvKL`0700의 offline image smoke를
+대조한다. 실제 TLS 전송/독립 node ref-content/GPU0 CPU smoke/known UID 정리·공식 CAS apply/rerun·
+설치 hash/TLS health는 pytest 합계와 분리한다. private adapter 초기 오류/manifest0664 거절은 보존/제외다.
+unsigned preflight 재사용 파일은 AFTER이며 BEFORE는 별도 private capture와 공식 원문으로 확인한다.
+현재 Secret/private plan/raw 자격을 출력하지 않는다. live own pytest/collect 동안 소스/시험 편집 금지다.
+
+관련6파일/2shard **202 수집/202 실행/202 통과**·실패/오류/건너뜀0·원래 terminal exit0다.
+전체375파일 **9,315 수집만**이며 전체 RC 회귀는 실행하지 않았다. static2/mypy1·offline7wheel/
+31dependency/27console/578payload·보호63/11/45/native43/역사 raw·같은 fixture host 잔여0을 확인했다.
+무관한 pytest 관측1/변경0·보존35DB 기동/migrate0다. 실제 fault 주입/CPU full first/GPU 수용과 다르다.
+
+## v0.349 이력
+
 v0.349 [설계](../../design/runtime-sandbox-recovery-v0349.md)/
 [검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json): source6·관련17파일/4shard682와
 전체375파일9,305 수집만을 original terminal/JUnit/hash와 대조한다. 신규33의 raw/legacy/origin-kind/
