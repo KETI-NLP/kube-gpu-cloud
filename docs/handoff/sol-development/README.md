@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.324:** [생성 전 중앙 member 준비·source idle 분리](../../design/runtime-member-preparation-v0324.md)/
+**최신 v0.325:** [원래 container store와 현재 LWS member 신원 연결](../../design/runtime-member-identity-v0325.md)/
+[검증](../../evidence/runtime-member-identity-v0325-2026-10-05.json). 원래 TaskManager의 CID/role/sandbox/Pod metadata를
+source v3 필수 receipt로 같은 member에 연결하고 독립 중앙 준비 자료와 현재 Pod/LWS UID/rank/template/owner를
+대조한다. Ready는 생성 전 조건이 아니며 최초 factory/claim까지 current를 검사하고 Owned 진단/정리는 분리한다.
+최종 관련554통과·전체8,479 수집만·native 검증 leaf293/upstream leaf14·offline console27/wheel-only27module/
+562payload는 연결된 검증을 우선한다. 실제 GPU 수용은 아니다. pilot/보존35DB 변경0이다.
+다음 운영 CID enrollment·sandbox/app 구분·전체 manager 복구/부하→allocation/Open/scoped 설치→실제 GPU/LWS
+정산/다중 노드→동일 offline P2/P3/RC다. 완료한 receipt/graph와 동일 승인은 반복하지 않는다. 첫 배포판은 미완료다.
+
+**v0.324 이력:** [생성 전 중앙 member 준비·source idle 분리](../../design/runtime-member-preparation-v0324.md)/
 [검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json). 기존 current/예약/Credit/locks에서 원래 LWS UID/
 rank template을 읽되 Ready graph에 의존하지 않는다. 준비 자료는 실제 Pod/CID 인증·native 권위가 아니다.
 idle polling을 member mutex/lease와 분리하고 실제 요청/publication의 권한 검사를 유지한다. 기준 행동 실패2와

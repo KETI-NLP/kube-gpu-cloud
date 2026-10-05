@@ -44,7 +44,7 @@ func (m *TaskManager) SetOriginalCreateSource(source daemonport.Source) error {
 	return nil
 }
 
-func (m *TaskManager) beginOriginalCreate(ctx context.Context, id, runtimeName string) (*daemonport.Pending, error) {
+func (m *TaskManager) beginOriginalCreate(ctx context.Context, id, runtimeName, originalSandbox string) (*daemonport.Pending, error) {
 	if runtimeName != "io.containerd.gpu-platform.v1" {
 		return nil, nil // Leave other original runtime behavior unchanged.
 	}
@@ -59,5 +59,16 @@ func (m *TaskManager) beginOriginalCreate(ctx context.Context, id, runtimeName s
 	m.originalSupply.used = true
 	source := m.originalSupply.source
 	m.originalSupply.mutex.Unlock()
+	if m.manager == nil || source == nil {
+		return nil, daemonport.Rejected
+	}
+	ctx, err = daemonport.WithOriginalContainer(ctx, m.manager.containers, m.manager.sandboxStore, daemonport.Scope{Namespace: namespace, ID: id})
+	if err != nil {
+		return nil, daemonport.Rejected
+	}
+	r, err := daemonport.ReadOriginalContainer(ctx)
+	if err != nil || r.SandboxID != originalSandbox {
+		return nil, daemonport.Rejected
+	}
 	return daemonport.Begin(ctx, source, daemonport.Scope{Namespace: namespace, ID: id})
 }

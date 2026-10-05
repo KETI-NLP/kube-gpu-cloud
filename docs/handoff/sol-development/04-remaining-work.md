@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.325 [원래 container store↔현재 member 신원](../../design/runtime-member-identity-v0325.md)은 원래
+TaskManager store의 CID/role/sandbox/Pod metadata를 필수 source receipt로 연결하고 중앙 준비 자료와 현재
+Pod/LWS UID/rank/template/owner chain을 같은 lease에서 대조한다. 최초 post-mount factory/claim까지 검사하지만
+Owned 진단/정리에는 생성 graph를 강요하지 않는다. 최종 시험 수·전체 수집·native/offline hash는
+[검증](../../evidence/runtime-member-identity-v0325-2026-10-05.json)을 우선한다. 관련554/554/554·비중복152/170/232
+exit0·전체8,479 수집만·native 검증 leaf293/upstream leaf14·offline console27/wheel-only27module/562payload다.
+중간/focused/setup 결과는 최종 합계와 분리한다. actual pilot/GPU/보존35DB 변경0이다.
+**다음 P1-O3는 운영 설치자의 store/event 기반 생성 전 CID enrollment, sandbox/pause·GPU app 별도 grouping/
+권한, 전체 manager/held handle/custody 수명과 기존 signed bootstrap/journal 복구·RC 부하/지연 수용이다.**
+손실/경쟁/재시작/Unknown을 검사한다. 완료한 중앙 준비 read/store receipt/protocol/current graph·같은 승인은
+반복하지 않는다. 이어 allocation effect/result/Open·offline scoped 설치→실제 GPU 반환/같은 LWS 비영 정산/
+다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/backup/restore/RPO/RTO·전체 RC다.
+아래 v0.324 이하의 다음 작업은 당시 이력이며 첫 배포판은 미완료다.
+
+## v0.324 이력
+
 2026-10-05 v0.324 [중앙 member 준비·source idle 분리](../../design/runtime-member-preparation-v0324.md)는 기존
 권한/current/예약/Credit/locks로 pre-Create 원래 LWS UID와 rank template을 읽고 Ready graph 순환 선행 조건을
 피한다. 준비 자료만 제공하며 실제 Pod/CID enrollment는 아직 인증하지 않는다. idle polling은 member mutex/lease와

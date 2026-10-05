@@ -596,6 +596,8 @@ class CRIFirstCreateAuthorizer:
                         self._current()
                         check(self.origin.current() == self.original)
                         kernel_current()
+                        if self.input_plan is not None:
+                            self.input_plan.admission_current()
 
                     with CRICallerScope(
                         self.original, call, factory_current, _seal=_CALLER_TOKEN

@@ -5,6 +5,7 @@ package v2
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net"
 	"os"
@@ -16,6 +17,7 @@ import (
 
 	task "github.com/containerd/containerd/api/runtime/task/v3"
 	"github.com/containerd/containerd/api/types/runc/options"
+	"github.com/containerd/containerd/v2/core/containers"
 	"github.com/containerd/containerd/v2/core/mount"
 	"github.com/containerd/containerd/v2/core/runtime"
 	"github.com/containerd/containerd/v2/core/sandbox"
@@ -24,6 +26,7 @@ import (
 	"github.com/containerd/ttrpc"
 	"github.com/containerd/typeurl/v2"
 	"github.com/opencontainers/runtime-spec/specs-go"
+	"google.golang.org/protobuf/types/known/anypb"
 	"gpu-platform-runtime-native/crihook"
 	"gpu-platform-runtime-native/daemonport"
 )
@@ -38,10 +41,18 @@ type originalSupplyFixture struct {
 	outcome                           error
 	policy                            crihook.OriginalCreatePolicy
 	createCalls                       *atomic.Int32
+	beginHook, publishHook            func()
 }
 
-func (f *originalSupplyFixture) Begin(_ context.Context, ref daemonport.Scope) (daemonport.Session, error) {
+func (f *originalSupplyFixture) Begin(ctx context.Context, ref daemonport.Scope) (daemonport.Session, error) {
 	f.begin++
+	r, err := daemonport.ReadOriginalContainer(ctx)
+	if err != nil || r.ContainerID != ref.ID || r.ContainerName != "engine" || r.PodUID != "11111111-1111-4111-8111-111111111111" {
+		f.t.Error("original container/sandbox stores were not captured before Begin")
+	}
+	if f.beginHook != nil {
+		f.beginHook()
+	}
 	if ref.Namespace != "k8s.io" || ref.ID != strings.Repeat("a", 64) {
 		f.t.Error("source selected wrong scope")
 	}
@@ -57,6 +68,9 @@ func (f *originalSupplyFixture) Publish(ctx context.Context, approved *crihook.O
 	defer f.mutex.Unlock()
 	f.publish++
 	f.compiled = approved
+	if f.publishHook != nil {
+		f.publishHook()
+	}
 	request := approved.Request()
 	receipt, receiptErr := daemonport.ReadOriginalEndpoint(ctx)
 	if receiptErr != nil || receipt.Namespace != "k8s.io" || receipt.ContainerID != request.ID || receipt.Bundle != request.Bundle || receipt.Version != 3 || !strings.HasPrefix(receipt.Address, "unix://") {
@@ -97,10 +111,26 @@ func (f *originalMountFixture) Activate(_ context.Context, _ string, _ []mount.M
 }
 func (f *originalMountFixture) Deactivate(context.Context, string) error { f.deactivated++; return nil }
 
+type originalContainerFixture struct {
+	containers.Store
+	image   string
+	missing bool
+}
+
+func (f *originalContainerFixture) Get(_ context.Context, id string) (containers.Container, error) {
+	if f.missing {
+		return containers.Container{}, daemonport.Rejected
+	}
+	sb := strings.Repeat("b", 64)
+	raw, _ := json.Marshal(map[string]interface{}{"Version": "v1", "Metadata": map[string]interface{}{"ID": id, "SandboxID": sb, "Config": map[string]interface{}{"metadata": map[string]interface{}{"name": "engine"}}}})
+	return containers.Container{ID: id, Image: f.image, SandboxID: sb, Runtime: containers.RuntimeInfo{Name: crihook.OriginalRuntime}, Labels: map[string]string{"io.cri-containerd.kind": "container"}, Extensions: map[string]typeurl.Any{"io.cri-containerd.container.metadata": &anypb.Any{TypeUrl: "github.com/containerd/cri/pkg/store/container/Metadata", Value: raw}}}, nil
+}
+
 type originalSandboxFixture struct{ sandbox.Store }
 
 func (originalSandboxFixture) Get(_ context.Context, id string) (sandbox.Sandbox, error) {
-	return sandbox.Sandbox{ID: id}, nil
+	raw, _ := json.Marshal(map[string]interface{}{"Version": "v1", "Metadata": map[string]interface{}{"ID": id, "Config": map[string]interface{}{"metadata": map[string]interface{}{"name": "original-pod", "namespace": "scope", "uid": "11111111-1111-4111-8111-111111111111"}}}})
+	return sandbox.Sandbox{ID: id, Extensions: map[string]typeurl.Any{"io.cri-containerd.sandbox.metadata": &anypb.Any{TypeUrl: "github.com/containerd/cri/pkg/store/sandbox/Metadata", Value: raw}}}, nil
 }
 
 type originalTaskFixture struct {
@@ -134,7 +164,7 @@ func originalManagerFixture(t *testing.T) (*TaskManager, *originalSupplyFixture,
 	}
 	t.Cleanup(func() { listener.Close(); server.Shutdown(context.Background()) })
 	mounts := &originalMountFixture{}
-	shimManager := &ShimManager{shims: runtime.NewNSMap[ShimInstance](), sandboxStore: originalSandboxFixture{}}
+	shimManager := &ShimManager{shims: runtime.NewNSMap[ShimInstance](), sandboxStore: originalSandboxFixture{}, containers: &originalContainerFixture{}}
 	shimManager.shimInfos.Store(crihook.OriginalRuntime, &shimInfo{})
 	m := &TaskManager{root: filepath.Join(base, "work"), state: filepath.Join(base, "state"), manager: shimManager, mounts: mounts}
 	service := &originalTaskFixture{}
@@ -158,7 +188,7 @@ func originalManagerFixture(t *testing.T) (*TaskManager, *originalSupplyFixture,
 	}
 	return m, f, mounts, service, runtime.CreateOpts{Runtime: crihook.OriginalRuntime, Spec: spec, TaskOptions: opts,
 		Rootfs:    []mount.Mount{{Type: "not-yet-System", Source: "/fixture/before-activation"}},
-		SandboxID: "original-fixture-sandbox", Version: 3, Address: "ttrpc+unix://" + path}
+		SandboxID: strings.Repeat("b", 64), Version: 3, Address: "ttrpc+unix://" + path}
 }
 
 func TestGPUOriginalSourceMissingFailsBeforeBundleAndCannotInstallLate(t *testing.T) {
@@ -176,9 +206,53 @@ func TestGPUOriginalSourceMissingFailsBeforeBundleAndCannotInstallLate(t *testin
 	}
 }
 
+func TestGPUOriginalContainerStoreMustExistAndMatchSandboxBeforeBundle(t *testing.T) {
+	for _, loss := range []string{"store-missing", "sandbox-mismatch", "changed-during-Begin"} {
+		t.Run(loss, func(t *testing.T) {
+			m, source, _, service, opts := originalManagerFixture(t)
+			store := m.manager.containers.(*originalContainerFixture)
+			switch loss {
+			case "store-missing":
+				store.missing = true
+			case "sandbox-mismatch":
+				opts.SandboxID = strings.Repeat("c", 64)
+			case "changed-during-Begin":
+				source.beginHook = func() { store.image = "changed" }
+			}
+			if m.SetOriginalCreateSource(source) != nil {
+				t.Fatal("source installation")
+			}
+			ctx := namespaces.WithNamespace(context.Background(), "k8s.io")
+			if result, err := m.Create(ctx, strings.Repeat("a", 64), opts); result != nil || err != daemonport.Rejected || service.calls.Load() != 0 {
+				t.Fatal("original metadata mismatch created task")
+			}
+			entries, _ := os.ReadDir(m.state)
+			if len(entries) != 0 {
+				t.Fatal("metadata mismatch created bundle")
+			}
+		})
+	}
+}
+
+func TestGPUOriginalContainerStoreChangeDuringPublicationRetainsSameBundle(t *testing.T) {
+	m, source, mounts, service, opts := originalManagerFixture(t)
+	store := m.manager.containers.(*originalContainerFixture)
+	source.publishHook = func() { store.image = "changed during publication" }
+	if m.SetOriginalCreateSource(source) != nil {
+		t.Fatal("source installation")
+	}
+	ctx := namespaces.WithNamespace(context.Background(), "k8s.io")
+	if result, err := m.Create(ctx, strings.Repeat("a", 64), opts); result != nil || err != daemonport.Rejected || service.calls.Load() != 0 {
+		t.Fatal("changed metadata created task")
+	}
+	if _, err := os.Stat(filepath.Join(m.state, "k8s.io", strings.Repeat("a", 64), "config.json")); err != nil || mounts.deactivated != 0 || source.finish != 1 {
+		t.Fatal("uncertain original data cleaned or metadata Finish lost")
+	}
+}
+
 func TestGPUOriginalSourceInstallationOnceAndOtherRuntimeDoesNotUseIt(t *testing.T) {
 	m := &TaskManager{}
-	if p, err := m.beginOriginalCreate(context.Background(), "not-enrolled", "io.containerd.runc.v2"); p != nil || err != nil {
+	if p, err := m.beginOriginalCreate(context.Background(), "not-enrolled", "io.containerd.runc.v2", ""); p != nil || err != nil {
 		t.Fatal("other runtime intercepted")
 	}
 	if m.SetOriginalCreateSource(nil) != daemonport.Rejected {

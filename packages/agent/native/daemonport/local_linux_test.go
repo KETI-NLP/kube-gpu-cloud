@@ -22,12 +22,16 @@ type connectionFixture struct {
 	queries []map[string]interface{}
 	closed  int
 	options *options.Options
+	hook    func()
 }
 
 func (f *connectionFixture) Bundle() string { return "/run/original/" + scope().ID }
 func (f *connectionFixture) Close()         { f.closed++ }
 func (f *connectionFixture) Exchange(_ context.Context, q map[string]interface{}, _ int) (map[string]interface{}, error) {
 	f.queries = append(f.queries, q)
+	if f.hook != nil {
+		f.hook()
+	}
 	if f.bad == "loss" {
 		return nil, errors.New("private")
 	}
@@ -66,7 +70,8 @@ func (f *connectionFixture) Exchange(_ context.Context, q map[string]interface{}
 func localFixture(t *testing.T) (*localSession, *connectionFixture) {
 	t.Helper()
 	f := &connectionFixture{options: fresh().policy.Options}
-	s := &localSession{connection: f, scope: scope()}
+	ctx, _, _ := memberContextFixture(t)
+	s := &localSession{connection: f, scope: scope(), originalContext: ctx}
 	if s.initialize(context.Background()) != nil {
 		t.Fatal("initialize")
 	}
@@ -212,7 +217,8 @@ func TestLocalOriginalMalformedIndependentPolicyAndReplies(t *testing.T) {
 	for _, bad := range []string{"loss", "profile", "hash", "state", "extra", "role", "options-type", "options-empty", "options-base64", "options-wire", "options-large"} {
 		t.Run(bad, func(t *testing.T) {
 			f := &connectionFixture{bad: bad, options: fresh().policy.Options}
-			s := &localSession{connection: f, scope: scope()}
+			ctx, _, _ := memberContextFixture(t)
+			s := &localSession{connection: f, scope: scope(), originalContext: ctx}
 			if s.initialize(context.Background()) != Rejected {
 				t.Fatal("invalid policy/transport accepted")
 			}
@@ -264,7 +270,8 @@ func TestLocalOriginalMissingOrUnsafeIndependentSettingsRejectedBeforePreparatio
 			case "systemd":
 				f.options.SystemdCgroup = true
 			}
-			s := &localSession{connection: f, scope: scope()}
+			ctx, _, _ := memberContextFixture(t)
+			s := &localSession{connection: f, scope: scope(), originalContext: ctx}
 			if s.initialize(context.Background()) != Rejected || len(f.queries) != 1 {
 				t.Fatal("unsafe original settings accepted")
 			}

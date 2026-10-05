@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.325 [원래 store와 현재 member 연결](runtime-member-identity-v0325.md)은 P1-O3/R2/R5의 로컬 증분이다.
+중앙 준비 자료↔원래 CID/sandbox/Pod receipt↔현재 LWS/Pod owner를 같은 기존 member에 연결한다. Ready를
+pre-Create 조건으로 삼지 않으며 최초 factory/claim의 current와 기존 Owned 진단/정리를 분리한다.
+권한/current/CAS/중앙 회계/불확실한 원래 이력 보존은 완화하지 않는다. exact 최종 시험/native/offline 수준은
+[검증](../evidence/runtime-member-identity-v0325-2026-10-05.json)을 우선한다. actual pilot/GPU/보존35DB 변경0이다.
+다음 운영 CID enrollment·sandbox/app 구분·전체 manager 복구/RC 부하→allocation/Open/scoped 설치→실제 GPU/
+같은 LWS 비영 정산/다중 노드→동일 offline P2/P3·전체 RC다. 동일 승인은 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.324 이력
+
 2026-10-05 v0.324 [중앙 member 준비·source idle 분리](runtime-member-preparation-v0324.md)는 생성 전 준비에서
 이미 실행된 Ready/CID 관측을 요구하는 순환을 피하고 기존 권한/예약/Credit/locks의 원래 LWS UID/rank template을
 읽는다. 준비 자료를 실제 Pod/CID 인증이나 native 양성 권위로 바꾸지 않는다. source idle polling만 member lock/lease와

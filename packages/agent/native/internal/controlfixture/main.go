@@ -17,9 +17,12 @@ import (
 
 	"github.com/containerd/containerd/api/runtime/task/v3"
 	"github.com/containerd/containerd/api/types/runc/options"
+	"github.com/containerd/containerd/v2/core/containers"
 	"github.com/containerd/containerd/v2/core/mount"
 	"github.com/containerd/containerd/v2/core/runtime"
+	"github.com/containerd/containerd/v2/core/sandbox"
 	"github.com/containerd/ttrpc"
+	"github.com/containerd/typeurl/v2"
 	"golang.org/x/sys/unix"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
@@ -31,6 +34,32 @@ import (
 type taskFixture struct {
 	task.TTRPCTaskService
 	calls atomic.Int32
+}
+
+type containerStoreFixture struct {
+	containers.Store
+	value containers.Container
+}
+
+func (f containerStoreFixture) Get(context.Context, string) (containers.Container, error) {
+	return f.value, nil
+}
+
+type sandboxStoreFixture struct {
+	sandbox.Store
+	value sandbox.Sandbox
+}
+
+func (f sandboxStoreFixture) Get(context.Context, string) (sandbox.Sandbox, error) {
+	return f.value, nil
+}
+func originalMemberFixture(namespace, id, podNamespace, podName, podUID string) (context.Context, error) {
+	sb := "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+	cm, _ := json.Marshal(map[string]interface{}{"Version": "v1", "Metadata": map[string]interface{}{"ID": id, "SandboxID": sb, "Config": map[string]interface{}{"metadata": map[string]interface{}{"name": "engine"}}}})
+	sm, _ := json.Marshal(map[string]interface{}{"Version": "v1", "Metadata": map[string]interface{}{"ID": sb, "Config": map[string]interface{}{"metadata": map[string]interface{}{"name": podName, "namespace": podNamespace, "uid": podUID}}}})
+	cs := containerStoreFixture{value: containers.Container{ID: id, SandboxID: sb, Runtime: containers.RuntimeInfo{Name: crihook.OriginalRuntime}, Labels: map[string]string{"io.cri-containerd.kind": "container"}, Extensions: map[string]typeurl.Any{"io.cri-containerd.container.metadata": &anypb.Any{TypeUrl: "github.com/containerd/cri/pkg/store/container/Metadata", Value: cm}}}}
+	ss := sandboxStoreFixture{value: sandbox.Sandbox{ID: sb, Extensions: map[string]typeurl.Any{"io.cri-containerd.sandbox.metadata": &anypb.Any{TypeUrl: "github.com/containerd/cri/pkg/store/sandbox/Metadata", Value: sm}}}}
+	return daemonport.WithOriginalContainer(context.Background(), cs, ss, daemonport.Scope{Namespace: namespace, ID: id})
 }
 
 // Explicit original-manager fixture, not a production receipt discovery path.
@@ -101,12 +130,15 @@ func main() {
 	scanner.Buffer(make([]byte, 4096), 65536)
 	for scanner.Scan() {
 		var command struct {
-			Operation string   `json:"operation"`
-			Path      string   `json:"path"`
-			Code      string   `json:"code"`
-			Args      []string `json:"args"`
-			Root      string   `json:"root"`
-			Namespace string   `json:"namespace"`
+			Operation    string   `json:"operation"`
+			Path         string   `json:"path"`
+			Code         string   `json:"code"`
+			Args         []string `json:"args"`
+			Root         string   `json:"root"`
+			Namespace    string   `json:"namespace"`
+			PodNamespace string   `json:"pod_namespace"`
+			PodName      string   `json:"pod_name"`
+			PodUID       string   `json:"pod_uid"`
 		}
 		if json.Unmarshal(scanner.Bytes(), &command) != nil {
 			break
@@ -132,7 +164,11 @@ func main() {
 			original, err := daemonport.NewLocalSource(command.Root)
 			if err == nil {
 				var pending *daemonport.Pending
-				pending, err = daemonport.Begin(context.Background(), original, daemonport.Scope{Namespace: command.Namespace, ID: target.ID})
+				var ctx context.Context
+				ctx, err = originalMemberFixture(command.Namespace, target.ID, command.PodNamespace, command.PodName, command.PodUID)
+				if err == nil {
+					pending, err = daemonport.Begin(ctx, original, daemonport.Scope{Namespace: command.Namespace, ID: target.ID})
+				}
 				if err == nil {
 					supply = pending
 				}

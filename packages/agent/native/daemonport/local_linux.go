@@ -16,7 +16,7 @@ import (
 	"gpu-platform-runtime-native/installed"
 )
 
-const SupplyProfile = "gpu-platform-runtime-original-daemon-supply/v2"
+const SupplyProfile = "gpu-platform-runtime-original-daemon-supply/v3"
 const SupplyRoot = "/var/lib/gpu-platform/runtime-custody/daemon-supply"
 
 // LocalSource is installed explicitly on the original TaskManager. The SAME
@@ -32,12 +32,13 @@ func NewLocalSource(root string) (*LocalSource, error) {
 }
 
 type localSession struct {
-	mutex        sync.Mutex
-	connection   supplyConnection
-	scope        Scope
-	policy       crihook.OriginalCreatePolicy
-	sequence     uint64
-	lost, closed bool
+	mutex           sync.Mutex
+	connection      supplyConnection
+	scope           Scope
+	policy          crihook.OriginalCreatePolicy
+	originalContext context.Context
+	sequence        uint64
+	lost, closed    bool
 }
 
 type supplyConnection interface {
@@ -81,11 +82,15 @@ func (s *LocalSource) Begin(ctx context.Context, scope Scope) (Session, error) {
 	if s == nil || ctx == nil || ctx.Err() != nil || !namespacePattern.MatchString(scope.Namespace) || !containerPattern.MatchString(scope.ID) {
 		return nil, Rejected
 	}
+	r, err := ReadOriginalContainer(ctx)
+	if err != nil || r.Namespace != scope.Namespace || r.ContainerID != scope.ID {
+		return nil, Rejected
+	}
 	conn, err := installed.OpenPinned(ctx, s.root, scope.Namespace, scope.ID)
 	if err != nil {
 		return nil, Rejected
 	}
-	member := &localSession{connection: conn, scope: scope}
+	member := &localSession{connection: conn, scope: scope, originalContext: ctx}
 	failed := true
 	defer func() {
 		if failed {
@@ -100,7 +105,15 @@ func (s *LocalSource) Begin(ctx context.Context, scope Scope) (Session, error) {
 }
 
 func (member *localSession) initialize(ctx context.Context) error {
-	reply, err := member.exchange(ctx, "begin", nil)
+	r, err := ReadOriginalContainer(member.originalContext)
+	if err != nil || r.Namespace != member.scope.Namespace || r.ContainerID != member.scope.ID {
+		return Rejected
+	}
+	reply, err := member.exchange(ctx, "begin", map[string]interface{}{"original_container": r.record()})
+	if _, currentErr := ReadOriginalContainer(member.originalContext); currentErr != nil {
+		member.lost = true
+		return Rejected
+	}
 	if err != nil || reply["role"] != crihook.GPUApplication {
 		return Rejected
 	}
@@ -126,7 +139,18 @@ func (member *localSession) initialize(ctx context.Context) error {
 func (s *localSession) Current(ctx context.Context) error {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
+	if s.closed || s.lost || ctx == nil || ctx.Err() != nil {
+		return Rejected
+	}
+	if _, err := ReadOriginalContainer(s.originalContext); err != nil {
+		s.lost = true
+		return Rejected
+	}
 	_, err := s.exchange(ctx, "current", nil)
+	if _, e := ReadOriginalContainer(s.originalContext); e != nil {
+		s.lost = true
+		return Rejected
+	}
 	return err
 }
 
@@ -142,6 +166,13 @@ func (s *localSession) Policy() (crihook.OriginalCreatePolicy, error) {
 func (s *localSession) Publish(ctx context.Context, compiled *crihook.OriginalCreate) error {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
+	if s.closed || s.lost || ctx == nil || ctx.Err() != nil {
+		return Rejected
+	}
+	if _, err := ReadOriginalContainer(s.originalContext); err != nil {
+		s.lost = true
+		return Rejected
+	}
 	if compiled == nil {
 		return Rejected
 	}
@@ -154,6 +185,10 @@ func (s *localSession) Publish(ctx context.Context, compiled *crihook.OriginalCr
 		return Rejected
 	}
 	_, err = s.exchange(ctx, "publish", map[string]interface{}{"approved_create": base64.StdEncoding.EncodeToString(compiled.Wire()), "original_endpoint": receipt.record()})
+	if _, e := ReadOriginalContainer(s.originalContext); e != nil {
+		s.lost = true
+		return Rejected
+	}
 	return err
 }
 

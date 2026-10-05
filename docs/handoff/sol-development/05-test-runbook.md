@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.325 [설계](../../design/runtime-member-identity-v0325.md)/[검증](../../evidence/runtime-member-identity-v0325-2026-10-05.json):
+최종 소스를 고정한 뒤 관련19파일을 비중복 묶음으로 실행하고 terminal/JUnit을 모두 확인한다. 전체 수집 수를
+전체 통과로 표시하지 않는다. 중간 v325 소스의 결과·focused 시험과 offline driver setup 오류는 별도로 보존한다.
+native 전체5package race와 원래 upstream TaskManager 연결 race는 독립 수로 보고한다. 원래 Go cache 밖 복사본·
+두 architecture daemon/shim ELF·version only·fresh offline wheel/console와 payload byte 동일성을 검사한다.
+
+```bash
+.venv/bin/python -m pytest -q tests/test_runtime_member_graph.py tests/test_runtime_daemon_supply.py tests/test_runtime_cri_mount_inputs.py
+.venv/bin/python -m pytest --collect-only -q
+```
+
+kernel/Go IPC 시험은 승인된 개발 host의 disposable fixture이고 local DB는 새 /tmp PG다. 중앙/Pod/TLS/GPU·
+root mount는 fixture다. daemon serve/node 설치/GPU 반환/정산·전체 manager crash 수용으로 올리지 않는다.
+다음 운영 enrollment·sandbox/app·전체 manager 기존 bootstrap 복구와 손실/경쟁/재시작/Unknown·RC 부하를 검사한다.
+Pod 404 후 Owned 진단 허용은 물리 반환/Unknown 해제가 아니다. 같은 승인 범위는 다시 묻지 않는다.
+
+## v0.324 이력
+
 v0.324 [설계](../../design/runtime-member-preparation-v0324.md)/[검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json):
 `/tmp/gp324.RDYXNrfV`0700의 source10·비중복18파일/new96·a164·b232 terminal/JUnit/hash를 대조한다. 최종492/492/492·
 실패/오류/건너뜀0·각 exit0/경고2/3/4다. actual host의 이번 pytest·새 /tmp PG 잔여0·무관한 pytest1 보존이다.

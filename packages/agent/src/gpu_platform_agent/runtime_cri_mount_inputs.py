@@ -14,6 +14,7 @@ from typing import Any
 
 from gpu_platform_agent import runtime_cri_inputs as inputs
 from gpu_platform_agent.runtime_image import MAX_BYTES
+from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
 from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
 from gpu_platform_agent.runtime_program import ServingProgram
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened
@@ -33,6 +34,7 @@ class DeferredCRIInputs:
     current_reader: Callable[[RuntimeTarget, str], CurrentRuntime]
     clock: Callable[[], datetime]
     archive_pin: tuple
+    membership: OriginalMemberGraph | None
     _identity: tuple
 
     def __repr__(self):
@@ -52,9 +54,11 @@ class DeferredCRIInputs:
                 self.current_reader,
                 self.clock,
                 self.archive_pin,
+                self.membership,
                 os.getpid(),
             )
         )
+        self.admission_current()
         inputs.original_current(
             self.target,
             self._identity[0],
@@ -66,6 +70,18 @@ class DeferredCRIInputs:
         )
         with opened(self.archive, directory=False) as fd:
             inputs.check(file_identity(os.fstat(fd)) == self.archive_pin)
+
+    def admission_current(self):
+        """Same typed graph through FIRST factory only, never an Owned gate."""
+        inputs.check(self.membership is self._identity[-2])
+        if self.membership is not None:
+            inputs.check(
+                type(self.membership) is OriginalMemberGraph
+                and self.membership.target is self.target
+                and self.membership.attempted
+                and self.membership.receipt is not None
+            )
+            self.membership.current()
 
     def bind(self, target, handoff, factory):
         """Original installer inputs only; no incoming request-selected plan."""
@@ -144,6 +160,7 @@ def capture(
     archive,
     bundle,
     bundle_pin,
+    membership=None,
 ):
     """Original daemon metadata stage; NEVER inspect/mount empty future rootfs."""
     try:
@@ -154,6 +171,14 @@ def capture(
         target_sha, pid = target.sha256, os.getpid()
 
         def current():
+            if membership is not None:
+                inputs.check(
+                    type(membership) is OriginalMemberGraph
+                    and membership.target is target
+                    and membership.attempted
+                    and membership.receipt is not None
+                )
+                membership.current()
             inputs.original_current(
                 target, target_sha, pid, bundle, bundle_pin, current_reader, clock
             )
@@ -180,6 +205,7 @@ def capture(
                 current_reader,
                 clock,
                 pin,
+                membership,
                 (
                     target.sha256,
                     program.sha256,
@@ -191,6 +217,7 @@ def capture(
                     current_reader,
                     clock,
                     pin,
+                    membership,
                     pid,
                 ),
             )

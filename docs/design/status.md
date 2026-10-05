@@ -1,4 +1,30 @@
-# v0.324 현재 상태 — 생성 전 중앙 member 준비·source idle 수명 분리
+# v0.325 현재 상태 — 원래 container store와 현재 LWS member 신원 연결
+
+2026-10-05 KST, 기준 `a91fde1`, DB schema062. [설계](runtime-member-identity-v0325.md)와
+[검증](../evidence/runtime-member-identity-v0325-2026-10-05.json)을 우선한다. 원래 TaskManager의 read-only
+container/sandbox store에서 CID/role/sandbox/Pod metadata를 고정하고 source v3의 필수 receipt로 같은 member에
+전달한다. 독립 중앙 준비 자료와 현재 TLS Pod/LWS UID/rank/template/owner chain을 같은 creator lease에서
+대조한다. Ready/status/CID 관측을 생성 전 조건으로 쓰지 않는다. I/O 전후 store/semantic graph 변경·응답 유실은
+원래 한 시도를 보존한다. authenticated post-mount 최초 factory/중앙 NewAdmission/claim까지 재검사하지만,
+기존 journal-bound Owned 진단/정리에는 생성 graph를 재적용하지 않는다. 새 양성 권위/회계/key/journal/SQL은 없다.
+
+최종 고정 source17·관련19파일 **수집/실행/통과554/554/554**, 실패/오류/건너뜀0이다. 비중복152/170/232는
+각각 terminal exit0·경고2/3/4다. 전체353파일8,479는 **수집만**이다. native5package race 검증 top57/leaf293
+(보조 no-op1 별도)와 원래 upstream 연결 top6/leaf14는 독립 수다. 두 architecture daemon/shim static ELF·
+amd64 version only·Ruff/format9·mypy5·fresh offline wheel7/dependency31/console27·wheel-only27module/562payload를
+확인했다. design374/handoff9의 링크/코드 fence를 검증했다. 이번 pytest·새 /tmp PG 잔여0·무관한 pytest1 보존이다.
+중간548 통과·focused6 및 setup 오류는 최종 합계에 더하지 않는다. source/JUnit/artifact/hash는 연결된 검증을 우선한다.
+actual local kernel/Go↔Python/원래 TaskManager 메서드/새 /tmp PG와 synthetic central/Pod/TLS/OS/BPF/GPU·TEST tree
+rename을 구분한다. actual pilot 접촉/변경·node/runtime/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+SQL001..062/uv.lock/원본11/동결45/historical raw/Go manifests는 보존한다. RC 병렬 지연 전체 원인은 여전히 미확정이다.
+
+**다음 P1-O3는 운영 설치자의 원래 store/event 기반 생성 전 CID enrollment와 sandbox/pause·GPU app의 별도
+grouping/권한, 전체 manager/held handles/custody 수명·기존 bootstrap/journal 복구 및 RC 부하/지연 수용이다.**
+완료한 준비 read·receipt/protocol/current graph와 동일 승인은 반복하지 않는다. 이어 allocation effect/result/Open·
+offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식
+여정→P3 장애/upgrade/backup/restore/RPO/RTO·고정 전체 실행 RC다. 첫 팀 배포판은 미완료다.
+
+## v0.324 이력 — 생성 전 중앙 member 준비·source idle 수명 분리
 
 2026-10-05 KST, 기준 `6bfab9d`, DB schema062. [설계](runtime-member-preparation-v0324.md)와
 [검증](../evidence/runtime-member-preparation-v0324-2026-10-05.json)을 우선한다. 기존 중앙 권한/current·같은 예약/

@@ -21,6 +21,7 @@ from gpu_platform_agent.runtime_cri_owner import CRIOwnerError
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_cri_transport import SocketPin, send
 from gpu_platform_agent.scoped_runc import DirectoryPin
+from runtime_member_fixture import member_fixture
 
 target = mount_f.target
 elf = mount_f.elf
@@ -77,6 +78,7 @@ def supply_setup(planned, *, self_peer=False):
                     target=genesis[0],
                     options=base64.b64decode(original["options"]),
                     endpoint_reader=endpoint_reader,
+                    membership=member_fixture(genesis[0])[0],
                     handoff=genesis[1],
                     factory=genesis[2],
                     runtime_environment=args["runtime_environment"],
@@ -138,6 +140,11 @@ def serving(owner, *, allow_rejection=False, finish=None):
 
 
 def command(genesis, operation, **kwargs):
+    if operation == "supply-begin":
+        _, receipt, _, _ = member_fixture(genesis[0])
+        kwargs["pod_uid"] = receipt["pod_uid"]
+        kwargs["pod_namespace"] = receipt["pod_namespace"]
+        kwargs["pod_name"] = receipt["pod_name"]
     return c.command(genesis[4], operation=operation, **kwargs)
 
 
@@ -156,6 +163,7 @@ def test_actual_local_source_publishes_same_owner_and_post_mount_first_factory(p
             assert command(genesis, "supply-publish") == {"rejected": False}
             assert member.owner.launch.approved == base64.b64decode(original["approved_create"])
             assert member.control.input_plan is member.plan and not root.exists()
+            assert member.plan.membership is member.membership
             assert member.factory["creation_lease"] is genesis[2]["creation_lease"]
             assert command(genesis, "supply-publish") == {"rejected": True}
             if delay:
@@ -255,6 +263,9 @@ def test_source_loss_preserves_original_attempt_and_no_automatic_reenrollment(
         "rights",
         "begin-again",
         "finish-type",
+        "original-pod",
+        "original-role",
+        "original-missing",
     ],
 )
 def test_source_foreign_or_malformed_control_never_enrolls_native_authority(planned, bad):
@@ -265,6 +276,7 @@ def test_source_foreign_or_malformed_control_never_enrolls_native_authority(plan
             "operation": "begin",
             "namespace": "k8s.io",
             "container_id": member.target.container_id,
+            "original_container": member_fixture(member.target)[1],
         }
         if bad == "namespace":
             query["namespace"] = "foreign"
@@ -276,6 +288,12 @@ def test_source_foreign_or_malformed_control_never_enrolls_native_authority(plan
             query["sequence"] = False
         if bad == "extra":
             query["allocation_current"] = True
+        if bad == "original-pod":
+            query["original_container"]["pod_uid"] = "22222222-2222-4222-8222-222222222222"
+        if bad == "original-role":
+            query["original_container"]["kind"] = "sandbox"
+        if bad == "original-missing":
+            query.pop("original_container")
         with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
             client.settimeout(10)
             client.connect(owner.path)
@@ -291,6 +309,7 @@ def test_source_foreign_or_malformed_control_never_enrolls_native_authority(plan
                     assert client.recv(module.LIMIT)
                     query["sequence"] = 1
                     if bad == "finish-type":
+                        query.pop("original_container")
                         query["operation"], query["failed"] = "finish", 0
                     send(client, query, module.LIMIT)
                 with pytest.raises(module.DaemonSupplyError):
@@ -313,11 +332,13 @@ def test_finish_after_revocation_drains_metadata_not_launch_owner_or_credit(plan
                     "operation": "begin",
                     "namespace": "k8s.io",
                     "container_id": member.target.container_id,
+                    "original_container": member_fixture(member.target)[1],
                 }
                 send(client, query, module.LIMIT)
                 assert client.recv(module.LIMIT)
                 planned[5][0] = replace(planned[5][0], permission_current=False)
                 query |= {"sequence": 1, "operation": "finish", "failed": True}
+                query.pop("original_container")
                 send(client, query, module.LIMIT)
                 assert client.recv(module.LIMIT)
                 work.result(timeout=10)
@@ -332,7 +353,7 @@ def test_source_record_32_cas_and_same_retained_member_after_owner_restart(plann
         path = records / "k8s.io" / (member.target.container_id + ".json")
         before = path.read_bytes(), path.stat().st_ino
         assert len(set(hashes)) == 1
-        member.begin()
+        member.begin(member_fixture(member.target)[1])
         owner.close()  # SAME original member/held source identity, not full daemon crash.
         restored = module.OriginalDaemonOwner(
             member,
@@ -346,7 +367,7 @@ def test_source_record_32_cas_and_same_retained_member_after_owner_restart(plann
             assert restored.publish(root=str(records)) == hashes[0]
             assert (path.read_bytes(), path.stat().st_ino) == before
             with pytest.raises(module.DaemonSupplyError):
-                member.begin()
+                member.begin(member_fixture(member.target)[1])
             assert member.begun and not member.attempted and member.owner is None
             first_f.unclaimed(planned[0])
         finally:
@@ -358,7 +379,7 @@ def test_source_member_32_competing_begins_never_reenroll(planned):
 
         def begin(_):
             try:
-                member.begin()
+                member.begin(member_fixture(member.target)[1])
                 return True
             except module.DaemonSupplyError:
                 return False

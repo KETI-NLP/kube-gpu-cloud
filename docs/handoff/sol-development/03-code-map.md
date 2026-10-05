@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.325 원래 container store와 현재 member 신원 연결
+
+[설계](../../design/runtime-member-identity-v0325.md)/[검증](../../evidence/runtime-member-identity-v0325-2026-10-05.json).
+`native/daemonport/member.go`는 원래 store의 read-only receipt/fingerprint를 같은 context에 보존한다.
+`local_linux.go`/`source.go`와 원래 TaskManager overlay는 필수 v3 Begin receipt·sandbox match·I/O 전후 current를
+검사한다. `runtime_member_graph.py`는 typed 중앙 준비/TLS Pod/LWS identity/owner/rank/template 검증이다.
+`runtime_daemon_supply.py`는 기존 member에 필수 graph를 연결한다. `runtime_cri_mount_inputs.py`와
+`runtime_cri_peer.py`는 같은 graph를 post-mount 최초 factory/claim에 고정하고 기존 Owned 경로는 유지한다.
+새 journal/key/positive provider/SQL/회계는 없다. 신규 `test_runtime_member_graph.py`, 기존 supply/mount-inputs와
+native member/upstream fixture가 실패/경쟁/손실/교체·claim 전후 보존·Owned 404를 검사한다.
+최종 전체 수집과 실제 통과는 증거에서 구분한다. 운영 enrollment·sandbox/app·전체 manager 복구와 실제 GPU는
+다음 수용 대상이다. 완료한 graph/receipt·같은 승인은 반복하지 않는다.
+
 ## v0.324 생성 전 중앙 member 준비·source idle 분리
 
 [설계](../../design/runtime-member-preparation-v0324.md)/[검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json).

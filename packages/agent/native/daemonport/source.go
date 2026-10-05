@@ -51,6 +51,7 @@ type Pending struct {
 	policy           crihook.OriginalCreatePolicy
 	attempted, ready bool
 	closed           bool
+	originalContext  context.Context
 }
 
 func Begin(ctx context.Context, source Source, scope Scope) (pending *Pending, err error) {
@@ -79,7 +80,14 @@ func Begin(ctx context.Context, source Source, scope Scope) (pending *Pending, e
 	if session.Current(ctx) != nil || ctx.Err() != nil {
 		return nil, Rejected
 	}
-	return &Pending{scope: scope, session: session, policy: policy}, nil
+	var originalContext context.Context
+	if ctx.Value(originalContainerKey{}) != nil {
+		if _, err := ReadOriginalContainer(ctx); err != nil {
+			return nil, Rejected
+		}
+		originalContext = ctx
+	}
+	return &Pending{scope: scope, session: session, policy: policy, originalContext: originalContext}, nil
 }
 
 func (p *Pending) Prepare(ctx context.Context, bundle string, finalized runtime.CreateOpts) (err error) {
@@ -97,15 +105,15 @@ func (p *Pending) Prepare(ctx context.Context, bundle string, finalized runtime.
 		return Rejected
 	}
 	p.attempted = true // Publication loss/uncertainty NEVER re-enrolls this attempt.
-	if p.session.Current(ctx) != nil {
+	if p.originalCurrent() != nil || p.session.Current(ctx) != nil {
 		return Rejected
 	}
 	target := crihook.Target{ID: p.scope.ID, Bundle: bundle}
 	compiled, err := crihook.CompileOriginalCreate(target, finalized, p.policy)
-	if err != nil || ctx.Err() != nil || p.session.Current(ctx) != nil {
+	if err != nil || ctx.Err() != nil || p.originalCurrent() != nil || p.session.Current(ctx) != nil {
 		return Rejected
 	}
-	if p.session.Publish(ctx, compiled) != nil || ctx.Err() != nil || p.session.Current(ctx) != nil {
+	if p.session.Publish(ctx, compiled) != nil || ctx.Err() != nil || p.originalCurrent() != nil || p.session.Current(ctx) != nil {
 		return Rejected
 	}
 	// Do not carry aliased daemon mount/options bytes across publication I/O.
@@ -116,6 +124,14 @@ func (p *Pending) Prepare(ctx context.Context, bundle string, finalized runtime.
 	}
 	p.ready = true
 	return nil
+}
+
+func (p *Pending) originalCurrent() error {
+	if p.originalContext == nil {
+		return nil
+	} // Standalone independent-source tests, NOT production LocalSource.
+	_, err := ReadOriginalContainer(p.originalContext)
+	return err
 }
 
 func finish(session Session, ctx context.Context, outcome error) (err error) {

@@ -66,7 +66,7 @@ def transform(raw):
     replace(
         "(_ runtime.Task, retErr error) {\n\tbundle, err := NewBundle",
         """(result runtime.Task, retErr error) {
-	original, err := m.beginOriginalCreate(ctx, taskID, opts.Runtime)
+	original, err := m.beginOriginalCreate(ctx, taskID, opts.Runtime, opts.SandboxID)
 	if err != nil {
 		return nil, daemonport.Rejected
 	}

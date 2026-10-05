@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.325 [원래 store↔현재 member 신원](../../design/runtime-member-identity-v0325.md)의 검증은 local kernel/
+Go↔Python·원래 TaskManager 메서드·fresh offline 설치·새 /tmp PG와 synthetic central/Pod/TLS/GPU를 구분한다.
+[증거](../../evidence/runtime-member-identity-v0325-2026-10-05.json)의 최종 terminal·잔여 프로세스/보호 hash를 우선한다.
+이번 actual pilot 접촉/변경·node exec/host 권한/runtime restart·Secret/자격 목적지/GPU/managed DB 변경0,
+보존35DB 기동/migrate0다. SQL001..062/uv.lock/원본11/동결45/raw와 원래 Go/build manifests를 보존한다.
+같은 member의 source owner 재시작은 전체 manager crash 복구가 아니다. 운영 enrollment·sandbox/app·전체
+manager/held handles/custody와 기존 signed bootstrap/journal 조립이 다음이다. 새 actual 영향은 manifest/target/
+권한/host/socket/restart/rollback을 기존 승인에 대조하고 동일 범위의 승인은 반복하지 않는다. 첫 배포판은 미완료다.
+
+## v0.324 이력
+
 v0.324 [중앙 member 준비·source idle 분리](../../design/runtime-member-preparation-v0324.md)의 proof는
 `/tmp/gp324.RDYXNrfV`0700이다. [검증](../../evidence/runtime-member-preparation-v0324-2026-10-05.json)의 source10·
 terminal/JUnit·baseline negative·offline/hash를 우선한다.

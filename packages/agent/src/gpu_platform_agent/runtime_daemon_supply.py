@@ -32,10 +32,11 @@ from gpu_platform_agent.runtime_cri_peer import (
 )
 from gpu_platform_agent.runtime_cri_transport import peer, receive, send
 from gpu_platform_agent.runtime_daemon_endpoint import OriginalDaemonEndpointReceipt
+from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
 from gpu_platform_agent.scoped_runc import file_bytes, file_identity, opened
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware, validate_current
 
-PROFILE = "gpu-platform-runtime-original-daemon-supply/v2"
+PROFILE = "gpu-platform-runtime-original-daemon-supply/v3"
 ROOT = "/var/lib/gpu-platform/runtime-custody/daemon-supply"
 LIMIT = 65536
 
@@ -75,6 +76,7 @@ class OriginalDaemonMember:
         target,
         options,
         endpoint_reader,
+        membership,
         handoff,
         factory,
         runtime_environment,
@@ -117,12 +119,18 @@ class OriginalDaemonMember:
                 and endpoint_reader.bundle == handoff["directory"]
             )
             check(type(creator) is KernelProcessHandle)
+            check(
+                type(membership) is OriginalMemberGraph
+                and membership.target == target
+                and not membership.attempted
+            )
             check(group_origin is None or type(group_origin) is ShimOrigin)
             check(not handoff.keys() & {"program", "image"})
             check(handoff["creation_lease"] is factory["creation_lease"])
             self.namespace, self.target, self.options = namespace, target, options
             self.handoff, self.factory = dict(handoff), dict(factory)
             self.endpoint_reader = endpoint_reader
+            self.membership = membership
             self.runtime_environment, self.archive = runtime_environment, archive
             self.caller_sha, self.argv_prefix = caller_executable_sha256, argv_prefix
             self.native_inputs = native_listener, native_path, native_parent_pin, native_socket_pin
@@ -139,6 +147,7 @@ class OriginalDaemonMember:
                 namespace,
                 options,
                 endpoint_reader,
+                membership,
                 dict(handoff),
                 dict(factory),
                 digest(runtime_environment),
@@ -176,6 +185,7 @@ class OriginalDaemonMember:
                 self.namespace,
                 self.options,
                 self.endpoint_reader,
+                self.membership,
                 self.handoff,
                 self.factory,
                 digest(self.runtime_environment),
@@ -194,6 +204,7 @@ class OriginalDaemonMember:
         self.creator.inspect()
         lease = self.factory["creation_lease"]
         with lease(self.target):
+            self.membership.current()
             self.endpoint_reader.current()
             state = self.factory["current_reader"](self.target, "create")
             now = aware(self.factory["clock"]())
@@ -216,11 +227,13 @@ class OriginalDaemonMember:
                 self.owner._current()
                 check(self.thread is not None and self.thread.is_alive() and not self.errors)
 
-    def begin(self):
+    def begin(self, original_container):
         check(self.pid == os.getpid())
         with self.mutex:
             self.current()
             check(not self.begun and not self.finished)
+            with self.factory["creation_lease"](self.target):
+                self.membership.accept(original_container)
             self.begun = True  # Before reply; loss NEVER permits re-enrollment.
 
     def _serve(self):
@@ -260,6 +273,7 @@ class OriginalDaemonMember:
                     archive=self.archive,
                     bundle=endpoint.bundle,
                     bundle_pin=endpoint.bundle_pin,
+                    membership=self.membership,
                 )
                 original = self.held.enter_context(
                     endpoint.scope()
@@ -417,7 +431,9 @@ class OriginalDaemonOwner(_ListenerOwner):
                             and operation in {"begin", "current", "publish", "finish"}
                         )
                         extras = (
-                            {"approved_create", "original_endpoint"}
+                            {"original_container"}
+                            if operation == "begin"
+                            else {"approved_create", "original_endpoint"}
                             if operation == "publish"
                             else {"failed"}
                             if operation == "finish"
@@ -439,7 +455,7 @@ class OriginalDaemonOwner(_ListenerOwner):
                     if sequence == 0:
                         check(operation == "begin")
                         self._current()
-                        self.member.begin()
+                        self.member.begin(query["original_container"])
                         reply |= {
                             "role": "gpu-application",
                             "options": base64.b64encode(self.member.options).decode(),

@@ -27,6 +27,7 @@ from gpu_platform_agent.runtime_program import ServingProgram
 from gpu_platform_agent.systemd_deadline import DeadlinePlan
 from gpu_platform_evidence import canonical, digest, runtime_permissions
 from gpu_platform_evidence import runtime_program_preparation as contract
+from runtime_member_fixture import member_fixture
 
 target = g.target
 elf = g.elf
@@ -122,6 +123,92 @@ def planned(genesis, image_native):
 
 def mount(planned):
     planned[3].rename(planned[2])  # Only exact TEST-owned tree, not a system mount.
+
+
+@pytest.mark.parametrize("stage", ["after-capture", "program-IO", "pre-claim", "post-claim"])
+def test_same_member_graph_is_rechecked_through_first_factory_not_adopted(planned, stage):
+    genesis, _, _, _, source, _, args = planned
+    graph, receipt, objects, _ = member_fixture(genesis[0])
+    graph.accept(receipt)
+    plan = deferred.capture(genesis[0], membership=graph, **args)
+    pod = objects["/api/v1/namespaces/" + receipt["pod_namespace"] + "/pods/original-pod"]
+    claim = Path(genesis[1]["directory"], "initial-custody.json")
+    changed = []
+
+    def replace_pod(_):
+        if stage == "post-claim" and not claim.exists():
+            return
+        pod["metadata"]["uid"] = "22222222-2222-4222-8222-222222222222"
+        changed.append(True)
+
+    with f.child(genesis) as (pid, prefix):
+        a = f.first(genesis, prefix, input_plan=plan)
+        mount(planned)
+        if stage == "after-capture":
+            replace_pod(None)
+        elif stage == "program-IO":
+            source.hook = replace_pod
+        else:
+            source.original.hook = replace_pod
+        try:
+            with (
+                pytest.raises(peer.CRIPeerError),
+                f.scope(a, pid, CRIInvocation.parse(f.argv(genesis))),
+            ):
+                pytest.fail("stale member reached first factory")
+            assert changed and a.started and a.node is None
+            if stage == "post-claim":
+                assert claim.exists()
+                assert (genesis[2]["journal_directory"] / "boundary.sqlite3").exists()
+                original = claim.read_bytes()
+            else:
+                f.unclaimed(genesis)
+                original = None
+            pod["metadata"]["uid"] = receipt["pod_uid"]
+            source.hook = source.original.hook = lambda *_: None
+            with (
+                pytest.raises(peer.CRIPeerError),
+                f.scope(a, pid, CRIInvocation.parse(f.argv(genesis))),
+            ):
+                pytest.fail("failed genesis was retried after identity returned")
+            assert (claim.read_bytes() if claim.exists() else None) == original
+        finally:
+            f.finish(a)
+
+
+def test_owned_state_uses_original_journal_not_creation_graph_after_pod_404(planned):
+    genesis, _, _, _, _, _, args = planned
+    graph, receipt, objects, _ = member_fixture(genesis[0])
+    graph.accept(receipt)
+    plan = deferred.capture(genesis[0], membership=graph, **args)
+    with f.child(genesis) as (pid, prefix):
+        a = f.first(genesis, prefix, input_plan=plan)
+        mount(planned)
+        try:
+            with f.scope(a, pid, CRIInvocation.parse(f.argv(genesis))) as (handler, current):
+                current()
+            history = canonical(handler.authority.journal.state())
+            del objects["/api/v1/namespaces/" + receipt["pod_namespace"] + "/pods/original-pod"]
+            with pytest.raises(ValueError):
+                graph.current()
+            state = f.argv(genesis, "state")
+            with f.child(genesis, args=state) as (state_pid, _):
+                with f.scope(a, state_pid, CRIInvocation.parse(state)) as (same, current):
+                    assert same is handler
+                    current()
+            assert canonical(handler.authority.journal.state()) == history
+            assert genesis[5].calls[-1]["phase"] == "Owned"
+        finally:
+            f.finish(a)
+
+
+def test_deferred_member_graph_cannot_be_removed_or_replaced(planned):
+    graph, receipt, _, _ = member_fixture(planned[0][0])
+    graph.accept(receipt)
+    plan = deferred.capture(planned[0][0], membership=graph, **planned[-1])
+    for substitute in (None, lambda: True, member_fixture(planned[0][0])[0]):
+        with pytest.raises(CRIInputsError):
+            replace(plan, membership=substitute).admission_current()
 
 
 def test_original_mount_then_authenticated_first_factory_retains_same_program_image(planned):

@@ -1,0 +1,305 @@
+"""Current pre-Create Pod ownership against central preparation, NOT GPU rights."""
+
+import os
+import re
+from copy import deepcopy
+from uuid import UUID
+
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
+from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
+
+
+class RuntimeMemberError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeOriginalMemberUnavailable")
+
+
+def check(value):
+    if not value:
+        raise RuntimeMemberError()
+
+
+def name(value):
+    check(type(value) is str and re.fullmatch(r"[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?", value))
+    return value
+
+
+def projected(expected, actual):
+    if type(expected) is dict:
+        return type(actual) is dict and all(
+            k in actual and projected(v, actual[k]) for k, v in expected.items()
+        )
+    if type(expected) is list:
+        return (
+            type(actual) is list
+            and len(expected) == len(actual)
+            and all(projected(a, b) for a, b in zip(expected, actual, strict=True))
+        )
+    return type(expected) is type(actual) and expected == actual
+
+
+def metadata(obj, api, kind, namespace=None):
+    check(type(obj) is dict and obj.get("apiVersion") == api and obj.get("kind") == kind)
+    m = obj["metadata"]
+    check(str(UUID(m["uid"])) == m["uid"] and not m.get("deletionTimestamp"))
+    name(m["name"])
+    check(type(m.get("resourceVersion")) is str and bool(m["resourceVersion"]))
+    if namespace is not None:
+        check(m.get("namespace") == namespace)
+    return m
+
+
+class OriginalMemberGraph:
+    """Installer-owned target/central data/TLS client; no Ready or CID discovery.
+
+    Actual ORIGINAL daemon supplies the store receipt on authenticated Begin.
+    Caller owns the SAME creator lease; central/native current stay mandatory.
+    This verifies identity only. It never creates a member, listener or authority.
+    """
+
+    def __init__(self, target, prepared, upstream):
+        try:
+            check(type(target) is RuntimeTarget and type(prepared) is PreparedRuntimeMember)
+            check(type(upstream) is KubernetesHTTPS and prepared.target_sha256 == target.sha256)
+            member = prepared.record()
+            check(member["group_id"] == target.group_id)
+            check(member["namespace"] == target.binding.namespace.model_dump(mode="json"))
+            check(member["node"] == target.binding.nodes[target.rank].model_dump(mode="json"))
+            runtime = target.binding.runtime_class
+            check(
+                runtime is not None and member["runtime_class"] == runtime.model_dump(mode="json")
+            )
+            check(digest(member["template"]) == member["template_sha256"])
+            check(str(UUID(member["lws_uid"])) == member["lws_uid"])
+            self.target, self.prepared, self.upstream = target, prepared, upstream
+            self.transport_policy = self._transport_policy()
+            check(upstream.config["cluster_uid"] == target.scope.cluster_uid)
+            check(upstream.config["namespace"] == target.binding.namespace.name)
+            check(upstream.config["namespace_uid"] == str(target.binding.namespace.uid))
+            self.pid = os.getpid()
+            self.policy = target.sha256, prepared, upstream, self.pid
+            self.receipt = None
+            self.receipt_pin = None
+            self.attempted = False
+        except Exception:
+            raise RuntimeMemberError() from None
+
+    def _get(self, path):
+        value = self.upstream.request("GET", path)
+        check(type(value) is dict and len(canonical(value)) <= 1048576)
+        return value
+
+    def _transport_policy(self):
+        return tuple(
+            self.upstream.config[k]
+            for k in (
+                "server",
+                "ca_sha256",
+                "token_file",
+                "cluster_uid",
+                "namespace",
+                "namespace_uid",
+            )
+        )
+
+    def accept(self, receipt):
+        try:
+            check(not self.attempted)
+            self.attempted = True  # Loss/change never permits a fresh identity.
+            check(
+                type(receipt) is dict
+                and set(receipt)
+                == {
+                    "namespace",
+                    "container_id",
+                    "sandbox_id",
+                    "kind",
+                    "runtime",
+                    "pod_namespace",
+                    "pod_name",
+                    "pod_uid",
+                    "container_name",
+                    "container_record_sha256",
+                    "sandbox_record_sha256",
+                }
+            )
+            check(self.transport_policy == self._transport_policy())
+            check(
+                receipt["namespace"] == "k8s.io"
+                and receipt["container_id"] == self.target.container_id
+            )
+            check(
+                receipt["pod_uid"] == self.target.pod_uid
+                and receipt["pod_namespace"] == self.target.binding.namespace.name
+            )
+            check(
+                receipt["kind"] == "container"
+                and receipt["runtime"] == "io.containerd.gpu-platform.v1"
+                and receipt["container_name"] == "engine"
+            )
+            name(receipt["pod_name"])
+            sha(receipt["sandbox_id"])
+            sha(receipt["container_record_sha256"])
+            sha(receipt["sandbox_record_sha256"])
+            self.receipt = canonical(receipt)
+            self.receipt_pin = self.receipt
+            self.current()
+        except Exception:
+            raise RuntimeMemberError() from None
+
+    def current(self):
+        try:
+            check(
+                self.pid == os.getpid()
+                and self.policy == (self.target.sha256, self.prepared, self.upstream, self.pid)
+            )
+            check(self.transport_policy == self._transport_policy())
+            if self.receipt is None:
+                check(not self.attempted)
+                return  # No daemon receipt BEFORE Begin; never a grant.
+            from gpu_platform_agent.strict_json import decode_json
+
+            check(self.attempted and self.receipt == self.receipt_pin)
+            r = decode_json(self.receipt, "original member")
+            member, target = self.prepared.record(), self.target
+            ns = name(member["namespace"]["name"])
+            for namespace, uid in (
+                ("kube-system", target.scope.cluster_uid),
+                (ns, member["namespace"]["uid"]),
+            ):
+                obj = self._get("/api/v1/namespaces/" + namespace)
+                check(metadata(obj, "v1", "Namespace")["uid"] == uid)
+                if namespace == ns:
+                    check(
+                        obj["metadata"].get("annotations", {}).get("gpu-platform.dev/serving-scope")
+                        == str(target.binding.scope_id)
+                    )
+            node = member["node"]
+            obj = self._get("/api/v1/nodes/" + name(node["name"]))
+            check(metadata(obj, "v1", "Node")["uid"] == node["uid"])
+            check(
+                obj["metadata"].get("labels", {}).get("kubernetes.io/arch") == node["architecture"]
+            )
+            runtime = member["runtime_class"]
+            rc = self._get("/apis/node.k8s.io/v1/runtimeclasses/" + name(runtime["object"]["name"]))
+            check(metadata(rc, "node.k8s.io/v1", "RuntimeClass")["uid"] == runtime["object"]["uid"])
+            check(rc.get("handler") == runtime["handler"])
+            lws_name = "gp-group-" + UUID(member["group_id"]).hex
+            lws = self._get(
+                "/apis/leaderworkerset.x-k8s.io/v1/namespaces/"
+                + ns
+                + "/leaderworkersets/"
+                + lws_name
+            )
+            lm = metadata(lws, "leaderworkerset.x-k8s.io/v1", "LeaderWorkerSet", ns)
+            check(lm["uid"] == member["lws_uid"] and lm["name"] == lws_name)
+            check(
+                lm.get("annotations", {}).get("gpu-platform.dev/group-attempt") == target.group_id
+            )
+            check(
+                lws["spec"].get("replicas") == 1
+                and lws["spec"]["leaderWorkerTemplate"]["size"] == 2
+            )
+            template_name = "leaderTemplate" if target.rank == 0 else "workerTemplate"
+            check(projected(member["template"], lws["spec"]["leaderWorkerTemplate"][template_name]))
+            pod = self._get("/api/v1/namespaces/" + ns + "/pods/" + r["pod_name"])
+            pm = metadata(pod, "v1", "Pod", ns)
+            check(pm["uid"] == target.pod_uid and pm["name"] == r["pod_name"])
+            labels = pm.get("labels", {})
+            check(labels.get("leaderworkerset.sigs.k8s.io/name") == lws_name)
+            check(labels.get("leaderworkerset.sigs.k8s.io/group-index") == "0")
+            check(labels.get("leaderworkerset.sigs.k8s.io/worker-index") == str(target.rank))
+            check(projected(member["template"]["metadata"].get("labels", {}), labels))
+            spec, expected = pod["spec"], member["template"]["spec"]
+            checked_spec = deepcopy(spec)
+            for container in checked_spec["containers"]:
+                declared_names = {item["name"] for item in expected["containers"][0].get("env", [])}
+                env = container.get("env", [])
+                check(len({item["name"] for item in env}) == len(env))
+                for item in env:
+                    if item["name"] not in declared_names:
+                        check(
+                            item["name"]
+                            in {"LWS_LEADER_ADDRESS", "LWS_WORKER_INDEX", "LWS_GROUP_SIZE"}
+                        )
+                        check(set(item) == {"name", "value"} and type(item["value"]) is str)
+                        if item["name"] == "LWS_WORKER_INDEX":
+                            check(item["value"] == str(target.rank))
+                        if item["name"] == "LWS_GROUP_SIZE":
+                            check(item["value"] == "2")
+                container["env"] = [item for item in env if item["name"] in declared_names]
+            check(spec.get("nodeName") == node["name"] and projected(expected, checked_spec))
+            check(len(spec["containers"]) == 1 and spec["containers"][0]["name"] == "engine")
+            check(not spec.get("initContainers") and not spec.get("ephemeralContainers"))
+            for key in ("hostNetwork", "hostPID", "hostIPC", "shareProcessNamespace"):
+                check(spec.get(key, False) is False)
+            current = pod
+            visited: set[str] = set()
+            while current["metadata"]["uid"] != member["lws_uid"]:
+                uid = current["metadata"]["uid"]
+                check(uid not in visited and len(visited) < 4)
+                visited.add(uid)
+                owners = [
+                    o
+                    for o in current["metadata"].get("ownerReferences", [])
+                    if o.get("controller") is True
+                ]
+                check(len(owners) == 1)
+                owner = owners[0]
+                if owner.get("uid") == member["lws_uid"]:
+                    parent, api, kind = lws, "leaderworkerset.x-k8s.io/v1", "LeaderWorkerSet"
+                else:
+                    pair = owner.get("apiVersion"), owner.get("kind")
+                    check(pair in {("apps/v1", "StatefulSet"), ("v1", "Pod")})
+                    prefix = (
+                        "/apis/apps/v1/namespaces/" + ns + "/statefulsets/"
+                        if pair[1] == "StatefulSet"
+                        else "/api/v1/namespaces/" + ns + "/pods/"
+                    )
+                    parent = self._get(prefix + name(owner["name"]))
+                    api, kind = pair
+                parent_meta = metadata(parent, api, kind, ns)
+                check(
+                    (
+                        owner.get("uid"),
+                        owner.get("name"),
+                        owner.get("apiVersion"),
+                        owner.get("kind"),
+                    )
+                    == (parent_meta["uid"], parent_meta["name"], api, kind)
+                )
+                current = parent
+            # Read actual SAME Pod/LWS again: no mixed owner/spec across I/O.
+            after = self._get("/api/v1/namespaces/" + ns + "/pods/" + r["pod_name"])
+
+            def identity(value):
+                m = value["metadata"]
+                result = {
+                    k: m.get(k)
+                    for k in ("uid", "name", "namespace", "ownerReferences", "deletionTimestamp")
+                }
+                for key, prefixes in (
+                    ("labels", ("gpu-platform.dev/", "leaderworkerset.sigs.k8s.io/")),
+                    ("annotations", ("gpu-platform.dev/",)),
+                ):
+                    result[key] = {
+                        k: v for k, v in m.get(key, {}).items() if k.startswith(prefixes)
+                    }
+                return result
+
+            metadata(after, "v1", "Pod", ns)
+            check(identity(after) == identity(pod) and after["spec"] == pod["spec"])
+            after_lws = self._get(
+                "/apis/leaderworkerset.x-k8s.io/v1/namespaces/"
+                + ns
+                + "/leaderworkersets/"
+                + lws_name
+            )
+            metadata(after_lws, "leaderworkerset.x-k8s.io/v1", "LeaderWorkerSet", ns)
+            check(identity(after_lws) == identity(lws) and after_lws["spec"] == lws["spec"])
+        except Exception:
+            raise RuntimeMemberError() from None
