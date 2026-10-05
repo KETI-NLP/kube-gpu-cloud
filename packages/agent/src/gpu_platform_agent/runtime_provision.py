@@ -358,6 +358,39 @@ def prepare_bundle(
         raise ProvisionError() from None
 
 
+def claim_custody(directory, directory_pin, target, native, journal_directory, key_file):
+    """Same one-shot ORIGINAL claim for GPU and CPU; never rollback/rebase.
+
+    The caller holds its original sole-creation lease and checks current first.
+    This immutable input receipt is not an operation journal or authority grant.
+    """
+    path_parts(str(journal_directory))
+    claim = canonical(
+        {
+            "target_sha256": target.sha256,
+            "custody_sha256": native.custody_sha256,
+            "journal_directory": str(journal_directory),
+            "key_file": key_file,
+        }
+    )
+    with opened(directory, directory=True) as fd:
+        directory_pin.matches(fd)
+        leaf = os.open(
+            "initial-custody.json",
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+            0o600,
+            dir_fd=fd,
+        )
+        try:
+            with os.fdopen(leaf, "wb", closefd=False) as stream:
+                stream.write(claim)
+                stream.flush()
+                os.fsync(leaf)
+            os.fsync(fd)
+        finally:
+            os.close(leaf)
+
+
 def create_node(
     bundle,
     *,
@@ -546,33 +579,14 @@ def _create_node(
             )
             current()  # Do not carry provider/boot/clock across central I/O.
         key = bootstrap.key_at(key_file)
-        path_parts(str(journal_directory))
-        claim = canonical(
-            {
-                "target_sha256": bundle.target.sha256,
-                "custody_sha256": native.custody_sha256,
-                "journal_directory": str(journal_directory),
-                "key_file": key_file,
-            }
+        claim_custody(
+            bundle.directory,
+            bundle.directory_pin,
+            bundle.target,
+            native,
+            journal_directory,
+            key_file,
         )
-        with opened(bundle.directory, directory=True) as fd:
-            bundle.directory_pin.matches(fd)
-            # Immutable provisioning receipt, not a second operation journal.
-            # Same target cannot be recaptured into another otherwise-fresh root.
-            leaf = os.open(
-                "initial-custody.json",
-                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
-                0o600,
-                dir_fd=fd,
-            )
-            try:
-                with os.fdopen(leaf, "wb", closefd=False) as stream:
-                    stream.write(claim)
-                    stream.flush()
-                    os.fsync(leaf)
-                os.fsync(fd)
-            finally:
-                os.close(leaf)
         authority = RuntimeDispatchAuthority(
             journal_directory,
             bundle.target,

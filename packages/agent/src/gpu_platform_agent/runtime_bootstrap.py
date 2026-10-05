@@ -22,7 +22,9 @@ from gpu_platform_evidence.node_observation import public_key, sha, uuid
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
 from gpu_platform_agent.oci_deadline import OCIDeadline
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority, binding
-from gpu_platform_agent.runtime_handler import RuntimeHandler
+from gpu_platform_agent.runtime_handler import RuntimeHandler, SandboxRuntimeHandler
+from gpu_platform_agent.runtime_sandbox_execution import PROFILE as SANDBOX_PROFILE
+from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget, SandboxSpec
 from gpu_platform_agent.scoped_runc import DirectoryPin, ScopedRunc, file_bytes, opened
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 from gpu_platform_agent.strict_json import decode_json
@@ -134,17 +136,26 @@ def shim_identity(body):
     identity = ShimIdentity(
         **(value | {"namespaces": tuple(tuple(pair) for pair in value["namespaces"])})
     )
-    check("cri" in body and identity.boot_id == body["target"]["boot_id"])
+    target = body["target"]
+    boot_id = (
+        target["member"]["boot_id"]
+        if target.get("profile") == SANDBOX_PROFILE
+        else target["boot_id"]
+    )
+    check("cri" in body and identity.boot_id == boot_id)
     return identity
 
 
 def retain(handler, *, key_file):
     """Trusted provisioning records original pins in the EXISTING journal root."""
     try:
-        check(type(handler) is RuntimeHandler)
+        check(type(handler) in {RuntimeHandler, SandboxRuntimeHandler})
+        sandbox = type(handler) is SandboxRuntimeHandler
         authority, native = handler.authority, handler.native
         with authority.lease(native.target, "state"):
             handler._binding()
+            if sandbox:
+                native.sandbox_spec.binding(native.target, bundle=native.bundle)
             key = key_at(key_file)
             check(public_key(key) == public_key(authority.journal.key))
             directory = str(authority.journal.directory)
@@ -163,11 +174,12 @@ def retain(handler, *, key_file):
                 },
                 "root_pin": asdict(native.root_pin),
                 "bundle_pin": asdict(native.bundle_pin),
-                "anchor_sha256": handler.installer.plan.anchor_sha256,
-                "plan_sha256": handler.plan_sha256,
+                "anchor_sha256": None if sandbox else handler.installer.plan.anchor_sha256,
+                "plan_sha256": None if sandbox else handler.plan_sha256,
                 "custody_sha256": handler.custody_sha256,
-                "source_policy": source_policy(handler.head_reader),
+                "source_policy": None if sandbox else source_policy(handler.head_reader),
                 **({} if native.gpu_spec is None else {"gpu_spec": native.gpu_spec.record()}),
+                **({} if not sandbox else {"sandbox_spec": native.sandbox_spec.record()}),
                 **({} if native.cri is None else {"cri": native.cri.record()}),
             }
             original = getattr(handler, "original_shim", None)
@@ -176,9 +188,10 @@ def retain(handler, *, key_file):
                 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
 
                 check(type(original) is ShimIdentity and native.cri is not None)
-                check(original.boot_id == native.target.boot_id)
-                check(type(authority.current_reader) is CentralRuntimePermissions)
-                check(authority.current_reader.peer_sha256 == original.sha256)
+                check(original.boot_id == native.target.scope.boot_id)
+                if not sandbox:
+                    check(type(authority.current_reader) is CentralRuntimePermissions)
+                    check(authority.current_reader.peer_sha256 == original.sha256)
                 # Same signed bootstrap/root/key; no second receipt or authority.
                 body["original_shim"] = asdict(original)
             raw = canonical(signed(key, DOMAIN, body))
@@ -210,6 +223,7 @@ def load(directory, expected_sha256):
             body,
             names
             + (" gpu_spec" if "gpu_spec" in body else "")
+            + (" sandbox_spec" if "sandbox_spec" in body else "")
             + (" cri" if "cri" in body else "")
             + (" original_shim" if "original_shim" in body else ""),
         )
@@ -218,13 +232,21 @@ def load(directory, expected_sha256):
         key = key_at(body["key_file"])
         check(public_key(key) == body["public_key"])
         verify_signed(envelope, body["public_key"], DOMAIN)
-        target_data = body["target"].copy()
-        target_data["binding"] = WorkloadBinding.model_validate(target_data["binding"])
-        target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
-        target = RuntimeTarget(**target_data)
-        check(target.record() == body["target"])
-        plan = DeadlinePlan(target, body["anchor_sha256"])
-        check(target.sha256 == body["target_sha256"] and plan.sha256 == body["plan_sha256"])
+        sandbox = "sandbox_spec" in body
+        if sandbox:
+            check("gpu_spec" not in body and "cri" in body and "original_shim" in body)
+            check(body["anchor_sha256"] is body["plan_sha256"] is body["source_policy"] is None)
+            target = SandboxExecutionTarget.from_record(body["target"])
+            plan = None
+        else:
+            target_data = body["target"].copy()
+            target_data["binding"] = WorkloadBinding.model_validate(target_data["binding"])
+            target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
+            target = RuntimeTarget(**target_data)
+            check(target.record() == body["target"])
+            plan = DeadlinePlan(target, body["anchor_sha256"])
+            check(plan.sha256 == body["plan_sha256"])
+        check(target.sha256 == body["target_sha256"])
         shape(body["native"], "binary binary_sha256 root bundle timeout")
         gpu_spec = None
         if "gpu_spec" in body:
@@ -242,11 +264,16 @@ def load(directory, expected_sha256):
             **body["native"],
             root_pin=DirectoryPin(**body["root_pin"]),
             bundle_pin=DirectoryPin(**body["bundle_pin"]),
-            oci_deadline=OCIDeadline(plan, "/system.slice/" + plan.service),
+            oci_deadline=None
+            if plan is None
+            else OCIDeadline(plan, "/system.slice/" + plan.service),
             gpu_spec=gpu_spec,
             cri=cri,
+            sandbox_spec=SandboxSpec.from_record(body["sandbox_spec"]) if sandbox else None,
         )
         check(native.custody_sha256 == body["custody_sha256"])
+        if sandbox:
+            native.sandbox_spec.binding(native.target, bundle=native.bundle)
         shim_identity(body)
         validate_policy(body["source_policy"])
         with opened(directory, directory=True) as current:
@@ -256,7 +283,7 @@ def load(directory, expected_sha256):
 
 @dataclass
 class RestoredRuntime:
-    handler: RuntimeHandler
+    handler: RuntimeHandler | SandboxRuntimeHandler
 
     def close(self):
         self.handler.authority.close()
@@ -276,6 +303,7 @@ def restore(
     head_reader=None,
     recovery_only=False,
     os_reader=None,
+    sandbox_preparation=None,
     clock=lambda: datetime.now(UTC),
 ):
     """Provider-only bootstrap; current_reader MUST share the original custody.
@@ -287,11 +315,18 @@ def restore(
     try:
         check(type(recovery_only) is bool and callable(current_reader))
         body, key, native, plan = load(directory, expected_sha256)
-        check(
-            head_reader is None
-            if recovery_only
-            else head_reader is not None and source_policy(head_reader) == body["source_policy"]
-        )
+        sandbox = type(native.target) is SandboxExecutionTarget
+        if sandbox:
+            # Same original manager's retained preparation/lease. This does NOT
+            # reconstruct a lost manager/source/creator or adopt a new PID.
+            check(head_reader is os_reader is None and sandbox_preparation is not None)
+        else:
+            check(sandbox_preparation is None)
+            check(
+                head_reader is None
+                if recovery_only
+                else head_reader is not None and source_policy(head_reader) == body["source_policy"]
+            )
         authority = RuntimeDispatchAuthority(
             directory,
             native.target,
@@ -299,17 +334,23 @@ def restore(
             key,
             current_reader=current_reader,
             allocation_head_reader=head_reader,
+            sandbox_preparation=sandbox_preparation,
+            sandbox_recovery_only=sandbox and recovery_only,
             create=False,
         )
         with opened(directory, directory=True) as current:
             DirectoryPin(**body["directory_pin"]).matches(current)
             lock_bound(current, authority.journal)
         native.authority = authority
-        reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
-        check(type(reader) is SystemdDeadlineReader and reader.plan.sha256 == plan.sha256)
-        installer = SystemdDeadlineInstaller(authority, reader, clock=clock)
-        handler = RuntimeHandler(authority, native, installer, clock=clock)
-        handler.original_shim = shim_identity(body)
+        handler: RuntimeHandler | SandboxRuntimeHandler
+        if sandbox:
+            handler = SandboxRuntimeHandler(authority, native, shim_identity(body), clock=clock)
+        else:
+            reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
+            check(type(reader) is SystemdDeadlineReader and reader.plan.sha256 == plan.sha256)
+            installer = SystemdDeadlineInstaller(authority, reader, clock=clock)
+            handler = RuntimeHandler(authority, native, installer, clock=clock)
+            handler.original_shim = shim_identity(body)
         return RestoredRuntime(handler)
     except Exception:
         if authority is not None:
@@ -337,7 +378,7 @@ def inspect(directory, expected_sha256):
                 "bootstrap_sha256": expected_sha256,
                 "target_sha256": native.target.sha256,
                 "custody_sha256": native.custody_sha256,
-                "plan_sha256": plan.sha256,
+                "plan_sha256": None if plan is None else plan.sha256,
                 "sequence": state["sequence"],
                 "operations": {
                     name: "Unresolved" if value["exit_code"] is None else "Known"

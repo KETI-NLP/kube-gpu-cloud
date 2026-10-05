@@ -1,5 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.334 [CPU 최초 custody·기존 bootstrap/journal](../../design/runtime-sandbox-provision-v0334.md)/
+[검증](../../evidence/runtime-sandbox-provision-v0334-2026-10-06.json)을 우선한다. 원래 member/CID/image/config/
+OCI·held caller/동일 mount namespace·creator lease로 같은 CPU/GPU one-shot claim/key/서명 bootstrap/dispatch를
+사용한다. 32경쟁·부분 실패 원문·Known/Unresolved·명시 recovery-only 새 실행 차단을 검사한다. 별도 회계/SQL은 없다.
+source8·관련40파일·전체8,793 수집만·offline/보호·종료 결과는 증거를 따른다. 보완 전/focused 결과는 더하지 않는다.
+최종 관련 수집/실행/통과1,609/1,609/1,609·실패/오류/건너뜀0·7shard 모두 exit0다.
+이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+restore는 같은 원래 manager preparation/lease를 필수로 받으며 manager 전체 crash 복구/운영 native 권한 완료가 아니다.
+CPU Publish는 계속 거절한다. **다음 P1-O3는 original CPU post-Start endpoint/archive/config/OCI → post-mount
+최초 authorizer/deferred inputs → 같은 first factory/precreate/control/launch owner/source Publish 조립**이다.
+concrete CPU 권한/독립 OS deadline/kernel·원래 manager 전체 복구/역사 Finish 실패 원인/RC 부하·지연 → actual GPU
+allocation/Open/사용자 LWS 비영 정산/다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식 API/CLI/worker 여정 →
+P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC가 남는다. 역사 실패를 해결로 소급하지 않는다.
+완료한 first custody·동일 범위 승인은 반복하지 않는다. actual pilot/host/GPU/보존35DB 변경0·첫 배포판 미완료다.
+
+## v0.333 이력
+
 2026-10-05 v0.333 [CPU source 등록](../../design/runtime-sandbox-source-v0333.md)/
 [검증](../../evidence/runtime-sandbox-source-v0333-2026-10-05.json)을 우선한다. 원래 pause receipt/CID와 independent
 Pod UID plan을 기존 enrollment/source/record CAS·worker/drain에 연결했다. 최종 관련·전체8,744 수집만·offline은

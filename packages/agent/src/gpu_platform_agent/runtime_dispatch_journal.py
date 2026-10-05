@@ -67,13 +67,16 @@ class RuntimeDispatchAuthority:
         allocation_head_reader=None,
         native_deadline_gate=None,
         sandbox_preparation=None,
+        sandbox_recovery_only=False,
         create=False,
     ):
         check(callable(current_reader))
+        check(type(sandbox_recovery_only) is bool)
         if type(target) is SandboxExecutionTarget:
             from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
 
             check(type(sandbox_preparation) is OriginalSandboxMemberPreparation)
+            check(sandbox_preparation.pid == os.getpid())
             check(sandbox_preparation.target.sha256 == target.member.sha256)
             check(sandbox_preparation.graph.receipt is not None)
             receipt = decode_json(sandbox_preparation.graph.receipt, "original sandbox receipt")
@@ -83,7 +86,8 @@ class RuntimeDispatchAuthority:
             # Its independent deadline must be read by the explicit current reader.
             check(allocation_head_reader is None and native_deadline_gate is None)
         else:
-            check(sandbox_preparation is None)
+            check(sandbox_preparation is None and not sandbox_recovery_only)
+        check(not (create and sandbox_recovery_only))
         check(
             native_deadline_gate is None
             or (
@@ -104,6 +108,8 @@ class RuntimeDispatchAuthority:
         self.allocation_head_reader = allocation_head_reader
         self.native_deadline_gate = native_deadline_gate
         self.sandbox_preparation = sandbox_preparation
+        self.sandbox_recovery_only = sandbox_recovery_only
+        self.sandbox_mode_pin = sandbox_recovery_only
         self.sandbox_pin = (
             None
             if sandbox_preparation is None
@@ -138,12 +144,14 @@ class RuntimeDispatchAuthority:
     def check_transport(self, custody_sha256):
         with self.mutex:
             check(not self.closed and os.getpid() == self.owner_pid)
+            check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(custody_sha256 == self.journal.binding["custody_sha256"])
 
     @contextmanager
     def lease(self, target, operation):
         with self.mutex:
             check(not self.closed and os.getpid() == self.owner_pid)
+            check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(type(target) in {guard.RuntimeTarget, SandboxExecutionTarget})
             check(target.sha256 == self.journal.binding["target_sha256"])
             check(type(operation) is str and operation in contract.OPERATIONS | {"state"})
@@ -176,6 +184,7 @@ class _Lease:
     def check(self):
         check(self.active and threading.get_ident() == self.thread)
         check(not self.authority.closed and os.getpid() == self.authority.owner_pid)
+        check(self.authority.sandbox_recovery_only is self.authority.sandbox_mode_pin)
 
     def current(self):
         self.check()
@@ -184,6 +193,7 @@ class _Lease:
     def current_launch(self):
         self.check()
         if type(self.target) is SandboxExecutionTarget:
+            check(not self.authority.sandbox_recovery_only)
             state = self.authority.journal.state()
             check(not state.get("allocation_snapshots", []))
             check(

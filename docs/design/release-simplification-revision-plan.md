@@ -1,5 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.334 [CPU first custody·기존 bootstrap/journal](runtime-sandbox-provision-v0334.md)/
+[검증](../evidence/runtime-sandbox-provision-v0334-2026-10-06.json): 기존 CPU/GPU one-shot claim/key/서명 bootstrap/
+dispatch를 공유한다. source 등록/ACK와 native 권한을 분리하고 부분 실패 원문/Known/Unresolved/current/복구-only를
+유지한다. 중복 회계/journal/SQL·양성 provider·새 PID adoption을 만들지 않는다. 동일 metadata 검사는 shared
+policy binding으로 이동했고 Owned에 vanished image/source를 새 입장 조건으로 붙이지 않는다.
+다음 CPU post-Start/image/OCI·post-mount 최초 authorizer/deferred inputs → 같은 factory/precreate/control/launch
+owner/source Publish·운영 CPU permission/독립 OS deadline/kernel·원래 manager 전체 복구/역사 실패 RC 부하다.
+actual GPU/LWS/P2/P3·고정 전체 RC는 여전히 필수다. local first factory가 실제 pause/GPU 수용은 아니다.
+최종 관련·전체8,793 수집만·offline/보호·종료 결과는 증거를 따른다. 같은 승인/완료한 first custody는 반복하지 않는다.
+최종 관련40파일 수집/실행/통과1,609/1,609/1,609·실패/오류/건너뜀0·7shard exit0다.
+이번 fixture pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+v0.333 CPU Finish 및 역사 간헐 실패의 원인은 미확정이며 이번 독립 구현의 통과로 면제하지 않는다. 첫 배포판 미완료다.
+
+## v0.333 이력
+
 2026-10-05 v0.333 [CPU 원래 source 등록](runtime-sandbox-source-v0333.md)/
 [검증](../evidence/runtime-sandbox-source-v0333-2026-10-05.json): 기존 enrollment/source/record CAS·worker/drain을
 재사용한다. CPU 원래 receipt·Pod UID·실제 CID를 GPU allocation으로 위장하지 않는다. ACK 유실/소모된 Begin/

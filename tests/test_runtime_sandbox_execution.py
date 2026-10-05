@@ -43,7 +43,7 @@ elf = native_fixture.elf
 
 
 @pytest.fixture
-def setup(target, tmp_path, elf, cri_options=None):
+def setup(target, tmp_path, elf, cri_options=None, create_dispatch=True):
     app = cri.class_target(target)
     member = SandboxMemberTarget(
         app.binding,
@@ -150,16 +150,20 @@ def setup(target, tmp_path, elf, cri_options=None):
         options["cri"] = cri_options
     key = generate()[0]  # TEST key, never an allocation or fence authority
     custody = ScopedRunc(executable, authority=object(), **options).custody_sha256
-    authority = RuntimeDispatchAuthority(
-        tmp_path / "journal",
-        executable,
-        custody,
-        key,
-        current_reader=lambda *_: state[0],
-        sandbox_preparation=original,
-        create=True,
+    authority = None
+    if create_dispatch:
+        authority = RuntimeDispatchAuthority(
+            tmp_path / "journal",
+            executable,
+            custody,
+            key,
+            current_reader=lambda *_: state[0],
+            sandbox_preparation=original,
+            create=True,
+        )
+    adapter = ScopedRunc(
+        executable, authority=object() if authority is None else authority, **options
     )
-    adapter = ScopedRunc(executable, authority=authority, **options)
     data = dict(
         target=executable,
         policy=policy,
@@ -179,7 +183,8 @@ def setup(target, tmp_path, elf, cri_options=None):
     try:
         yield data
     finally:
-        adapter.authority.close()
+        if type(adapter.authority) is RuntimeDispatchAuthority:
+            adapter.authority.close()
 
 
 def run(s, op="create"):

@@ -79,6 +79,19 @@ class SandboxExecutionTarget:
     def sha256(self):
         return digest(self.record())
 
+    @classmethod
+    def from_record(cls, value):
+        try:
+            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            check(value["profile"] == PROFILE)
+            data = {k: v for k, v in value.items() if k != "profile"}
+            data["member"] = SandboxMemberTarget.from_record(data["member"])
+            result = cls(**data)
+            check(result.record() == value)
+            return result
+        except Exception:
+            raise SandboxExecutionError() from None
+
 
 @dataclass(frozen=True)
 class CurrentSandboxRuntime:
@@ -123,20 +136,50 @@ class SandboxSpec:
     def sha256(self):
         return digest(asdict(self) | {"profile": PROFILE + "-policy"})
 
+    def record(self):
+        return asdict(self) | {"image": self.image.record(), "profile": PROFILE + "-policy"}
+
+    def binding(self, target, *, bundle):
+        """Pure retained input binding, NOT a fresh image/source/OS read.
+
+        Bootstrap Owned recovery must still work with vanished config/rootfs.
+        Admission separately calls spec() and image.current() under custody.
+        """
+        check(type(target) is SandboxExecutionTarget and type(self.image) is ImageRootfs)
+        check(bundle == self.bundle and self.image.root == bundle + "/rootfs")
+        check(target.member.sha256 == self.member_sha256)
+        check(target.receipt_sha256 == self.receipt_sha256)
+        check(target.container_id == self.container_id and target.spec_sha256 == self.spec_sha256)
+        check(target.policy_sha256 == self.sha256)
+        check(self.image.architecture == target.binding.nodes[target.member.rank].architecture)
+        check(type(self.image_config_json) is str)
+        check(
+            hashlib.sha256(self.image_config_json.encode()).hexdigest() == self.image.config_sha256
+        )
+        check(type(self.cpu_milli) is int and 1 <= self.cpu_milli <= 1000)
+        check(type(self.memory_bytes) is int and 4 * 1024**2 <= self.memory_bytes <= 256 * 1024**2)
+        check(type(self.network_namespace) is str and self.network_namespace.startswith("/"))
+        check("\x00" not in self.network_namespace)
+
+    @classmethod
+    def from_record(cls, value):
+        try:
+            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            check(value["profile"] == PROFILE + "-policy")
+            data = {k: v for k, v in value.items() if k != "profile"}
+            data["image"] = ImageRootfs.from_record(data["image"])
+            result = cls(**data)
+            check(result.record() == value)
+            return result
+        except Exception:
+            raise SandboxExecutionError() from None
+
     def spec(self, raw, target, *, bundle):
         """Recheck exact original bytes and materialized image before/after I/O."""
         try:
-            check(type(target) is SandboxExecutionTarget and type(raw) is bytes)
-            check(bundle == self.bundle and self.image.root == bundle + "/rootfs")
-            check(target.member.sha256 == self.member_sha256)
-            check(target.receipt_sha256 == self.receipt_sha256)
-            check(target.container_id == self.container_id)
-            check(target.spec_sha256 == self.spec_sha256 == hashlib.sha256(raw).hexdigest())
-            check(target.policy_sha256 == self.sha256)
-            check(type(self.image) is ImageRootfs)
-            check(self.image.architecture == target.binding.nodes[target.member.rank].architecture)
+            self.binding(target, bundle=bundle)
+            check(type(raw) is bytes and self.spec_sha256 == hashlib.sha256(raw).hexdigest())
             config_raw = self.image_config_json.encode()
-            check(hashlib.sha256(config_raw).hexdigest() == self.image.config_sha256)
             config = decode_json(config_raw, PROFILE)
             check(config["os"] == "linux" and config["architecture"] == self.image.architecture)
             program = config["config"]
@@ -165,10 +208,6 @@ class SandboxSpec:
                 process["capabilities"]
                 == {k: [] for k in ("bounding", "effective", "permitted", "inheritable", "ambient")}
             )
-            check(type(self.cpu_milli) is int and 1 <= self.cpu_milli <= 1000)
-            check(
-                type(self.memory_bytes) is int and 4 * 1024**2 <= self.memory_bytes <= 256 * 1024**2
-            )
             linux = body["linux"]
             check(set(linux) == {"namespaces", "resources", "devices", "cgroupsPath"})
             check(linux["cgroupsPath"] == "/gpu-platform/pause-" + self.container_id)
@@ -177,7 +216,6 @@ class SandboxSpec:
                 linux["namespaces"]
                 == expected + [{"type": "network", "path": self.network_namespace}]
             )
-            check(self.network_namespace.startswith("/") and "\x00" not in self.network_namespace)
             check(linux["devices"] == [] and body["mounts"] == [])
             # Deny all by default; only six standard character pairs. No GPU,
             # wildcard allow, device creation, host bind or alternate namespace.

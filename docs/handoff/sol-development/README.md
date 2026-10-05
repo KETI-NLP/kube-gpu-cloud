@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.333:** [원래 CPU source/CID·Pod UID 등록](../../design/runtime-sandbox-source-v0333.md)/
+**최신 v0.334:** [CPU 최초 custody·기존 claim/bootstrap/journal](../../design/runtime-sandbox-provision-v0334.md)/
+[검증](../../evidence/runtime-sandbox-provision-v0334-2026-10-06.json). 원래 accepted member/CID/image/config/OCI와
+held caller/동일 mount namespace·creator lease를 기존 one-shot claim/key/signed bootstrap/dispatch에 연결한다.
+CPU/GPU가 같은 claim을 쓰고 Known/Unresolved/recovery-only·부분 실패 원문을 유지한다. 새 회계/SQL/권한 기본값은 없다.
+source Publish/launch owner·concrete OS/native provider·manager 전체 복구와 actual GPU/LWS/P2/P3는 미완료다.
+최종 source8/관련40파일·전체8,793 수집만·offline/보호·종료 결과는 증거를 따른다. focused 실패/47 통과를 합산하지 않는다.
+최종 관련 수집/실행/통과1,609/1,609/1,609·실패/오류/건너뜀0·7shard 모두 exit0다.
+이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+다음 CPU post-Start/image/OCI → post-mount 최초 authorizer/deferred inputs → 같은 factory/precreate/control/launch owner/
+source Publish·운영 provider/복구/RC 부하 → 실제 GPU-LWS/같은 offline P2/P3·고정 전체 RC다.
+역사 Finish 실패의 원인과 실제 수용 gate를 유지하며 첫 배포판은 미완료다. 동일 범위 승인은 반복하지 않는다.
+
+**v0.333 이력:** [원래 CPU source/CID·Pod UID 등록](../../design/runtime-sandbox-source-v0333.md)/
 [검증](../../evidence/runtime-sandbox-source-v0333-2026-10-05.json). 기존 enrollment/source/record CAS·worker/drain을
 CPU 원래 receipt에 연결한다. 최종 관련·전체8,744 수집만·offline은 증거를 따른다. CPU Publish는 endpoint
 metadata를 보존한 뒤 거절하며 실행 grant가 아니다. 다음 CPU image/OCI/post-mount first factory/launch owner·

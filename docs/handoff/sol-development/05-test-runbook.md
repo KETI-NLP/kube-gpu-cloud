@@ -1,5 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.334 [설계](../../design/runtime-sandbox-provision-v0334.md)/
+[검증](../../evidence/runtime-sandbox-provision-v0334-2026-10-06.json): `/tmp/gp334.0bV65GW9`0700의 고정 source8·
+관련40파일/7개 비중복 shard terminal/JUnit/hash와 fresh offline·보호/종료 검사를 대조한다. 전체361파일8,793은
+수집만이다. 보완 전 새35건의 fixture 참조/원래 image leaf 오류(34실패)·focused126/125/실패1·focused47 통과를
+최종 합계에 더하지 않는다. 새49건은 실제 local held parent/child/pidfd/ELF/image/claim/bootstrap/journal 및 32경쟁을
+검사한다. central/Pod/LWS/TLS/boot/CPU native 권한/독립 deadline/network/image 정책은 fixture이며 실제 runc/pause/
+GPU나 전체 manager crash 복구를 증명하지 않는다. CPU source Publish는 아직 거절한다.
+Ruff/format8/mypy6·fresh offline wheel7/dependency31/console27·wheel-only8module/568payload를 확인한다.
+모든 native Go/manifests는 unchanged·이전 race/paired 증거이며 이번 재실행으로 표시하지 않는다.
+최종 관련 수집/실행/통과1,609/1,609/1,609·실패/오류/건너뜀0이며
+277/170/232/142/445/165/178 모두 terminal exit0다. 이번 source277은 첫 정식 실행 통과이며 역사 실패 해결 증거는 아니다.
+종료 후 이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+
+```bash
+/tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_provision.py tests/test_runtime_bootstrap.py tests/test_runtime_provision.py tests/test_runtime_cri_bundle.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+private devsafe Python3.12.3 `.pth` bridge 회귀와 Python3.12.10 fresh wheel-only/offline은 별개다.
+새 /tmp PG만 사용하며 보존35DB/actual pilot/host runtime/namespace를 변경하지 않는다. 다음 original CPU first
+authorizer/deferred inputs/source Publish/launch owner·concrete native provider/복구/역사 실패 RC 부하 → 실제 GPU/
+LWS·같은 offline P2/P3·고정 전체 RC다. 이전 간헐 실패를 이 증분 통과로 해결 처리하지 않는다.
+
+## v0.333 이력
+
 v0.333 [설계](../../design/runtime-sandbox-source-v0333.md)/
 [검증](../../evidence/runtime-sandbox-source-v0333-2026-10-05.json): `/tmp/gp333.MhvV10kr`0700의 source7·관련36파일/
 6shard terminal/JUnit/hash와 fresh offline을 대조한다. 전체360파일8,744는 수집만이며 setup22 오류/focused22/25는

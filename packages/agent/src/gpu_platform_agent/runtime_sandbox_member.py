@@ -76,6 +76,20 @@ class SandboxMemberTarget:
     def sha256(self):
         return digest(self.record())
 
+    @classmethod
+    def from_record(cls, value):
+        try:
+            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            check(value["profile"] == TARGET_PROFILE)
+            data = {k: v for k, v in value.items() if k != "profile"}
+            data["binding"] = WorkloadBinding.model_validate(data["binding"])
+            data["start_before"] = datetime.fromisoformat(data["start_before"])
+            result = cls(**data)
+            check(result.record() == value)
+            return result
+        except Exception:
+            raise SandboxPreparationError() from None
+
 
 @dataclass(frozen=True, repr=False)
 class SandboxSourceTarget:

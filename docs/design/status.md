@@ -1,4 +1,34 @@
-# v0.333 현재 상태 — 원래 CPU store/CID·Pod UID source 등록
+# v0.334 현재 상태 — CPU 최초 custody·기존 bootstrap/journal 연결
+
+2026-10-06 KST, 기준 `cf0393f`, DB schema062. [설계](runtime-sandbox-provision-v0334.md)/
+[검증](../evidence/runtime-sandbox-provision-v0334-2026-10-06.json)을 우선한다. accepted original CPU member/CID·
+image/config/exact OCI/CRI와 held original caller/같은 mount namespace를 기존 one-shot claim/key/서명 bootstrap/
+guard/dispatch journal에 연결했다. GPU factory도 같은 claim helper를 쓰며 새 회계·SQL·native provider는 없다.
+현재 권한/소유권/source/독립 deadline·boot/clock/원래 graph·image를 I/O 전후 검사하고 부분 claim/fsync/journal/
+bootstrap/철회 실패를 보존한다. 32경쟁 한 claim·Known 무재실행·Unresolved 유지·recovery-only 새 실행 차단을
+검증했다. restore는 같은 원래 manager의 preparation/lease를 요구하며 새 PID/GPU provider/fork로 우회하지 않는다.
+Owned에는 vanished 입장 graph/image를 재요구하지 않되 현재 권한은 계속 검사한다.
+
+CPU source Publish/precreate/launch owner·concrete OS/native provider는 아직 미완료라 Publish 거절을 유지한다.
+실제 pause/runc/GPU나 전체 manager crash 복구 수용이 아니다. 새 시험49와 기존 GPU bootstrap/provision/bundle
+관련 factory178은 통과했다. 최종 고정 source8·관련40파일/7개 비중복 shard·전체361파일8,793 **수집만**·
+static/fresh offline/보호·종료 결과는 연결된 증거를 따른다. 보완 전35건 중 실패34, 다음 focused126/125/실패1은
+새 fixture 참조/원래 image leaf 경로 오류였고 수정했다. focused47 통과도 최종 합계에 더하지 않는다.
+최종 관련 수집/실행/통과는 **1,609/1,609/1,609**, 실패/오류/건너뜀0이다.
+비중복277/170/232/142/445/165/178 모두 terminal exit0이며 원래 source Finish 277은 이번 첫 정식 실행 통과다.
+종료 후 이번 pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측1/변경0이다.
+Ruff/format8/mypy6·fresh offline wheel7/dependency31/console27·wheel-only8module/568payload를 확인했다.
+모든 native Go/manifests·SQL/lock63·원본11·동결45·역사 원문을 보존한다. 실제 pilot/host runtime/node/GPU/
+Secret/managed DB 변경과 보존35DB 기동/migrate는 없다. v0.333 CPU Finish 및 역사 실패의 근본 원인은 미확정이며
+실제 설치/RC 부하·지연/원래 manager 전체 복구 gate를 이번 로컬 구현으로 면제하지 않는다.
+
+**다음 P1-O3: original CPU post-Start endpoint/archive/config/OCI → post-mount 최초 caller authorizer/deferred
+inputs → 같은 first factory/precreate/control/launch owner/source Publish**다. concrete CPU 권한/독립 OS deadline/
+kernel custody·원래 manager 전체 복구/역사 실패/RC 부하 → 실제 GPU allocation/Open/사용자 LWS 비영 정산/
+다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식 API/CLI/worker 여정 → P3 실제 장애/upgrade/backup/restore/
+RPO/RTO·고정 전체 RC가 남는다. 첫 배포판은 미완료이며 동일 범위 승인은 반복하지 않는다.
+
+## v0.333 이력 — 원래 CPU store/CID·Pod UID source 등록
 
 2026-10-05 KST, 기준 `8500403`, DB schema062. [설계](runtime-sandbox-source-v0333.md)/
 [검증](../evidence/runtime-sandbox-source-v0333-2026-10-05.json)을 우선한다. allocation 없는 실제 CID/nine-field
