@@ -1,4 +1,37 @@
-# v0.343 현재 상태 — 원래 PID1의 동일 연결 deadline 판독
+# v0.344 현재 상태 — 설치된 CPU current producer·최초/서명 복구
+
+2026-10-06 KST, 기준 `1bb21b8`, DB schema062. [설계](runtime-sandbox-current-v0344.md)/
+[검증](../evidence/runtime-sandbox-current-v0344-2026-10-06.json)을 우선한다.
+명시 승인한 installation의 원래 controller/PID1·member/receipt/CID/OCI·native ELF/root/bundle pin으로
+CPU current boolean callback 의존성을 대체한다. 실제 invoking thread의 UID/GID·capability 집합·원래
+pidfd/namespace·Root-owned directory/ELF를 전후 대조하고 기존 source/creator lease·중앙 AND를 유지한다.
+독립 CPU containment current는 동일 인증 PID1 stream·원래 성공 unit receipt·held kernel custody·현재
+armed absolute timer/고정 helper와 cgroup 밖 controller를 모두 요구한다. query/gate ceiling을 바꾸거나
+GPU allocation/fence/반환/회계·Unknown 해제 권위로 쓰지 않는다. 같은 signed bootstrap/root/key에
+credential-free 설치 descriptor를 보존하며 first/restore의 생략·교체·재채택을 거절한다.
+호출자 인증 뒤에만 OS 연결을 열고 claim 전에 native 입력을 대조한다. Known/Owned는 현재 설치/중앙
+권한·원래 소유권을 유지하되 fresh source/user PID/armed timer를 요구하지 않는다. 원래 Unresolved를 보존한다.
+
+고정 source6·관련19파일/7개 비중복 shard **790 수집**, 전체372파일 **9,173 수집만**을 구분한다.
+실제 최종 실행/통과·terminal/JUnit/hash·static/fresh offline/wheel-only/보호/종료는 검증을 따른다.
+초기 제품 설치 분류 오류9·보정/TEST 철회 호출 오류1·보완 TEST import 오류2는 보존·최종 합계 제외다.
+actual local API/auth/새 /tmp PG/ELF/caller/journal·unprivileged read-only 거절과 TEST Root/capability/
+PID1/unit/kernel/native 양성을 구분한다. actual rootful runc/pause·agent 중단 후 OS 집행·원래 manager
+전체 crash 복구·GPU/pilot/RC 수용은 아니다. 개발 호스트 UID1000/private socket0700/sudo 제약은
+클러스터 장애/노드 상태가 아니다. actual host unit/cgroup/권한/node/GPU/Secret/managed DB·보존35DB
+변경0·SQL001..062/lock·원본11·동결45·native43·역사 raw를 보존한다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3:** 설치자의 concrete source/control lifetime 조립·actual CPU independent OS 집행/agent 중단/
+원래 manager 복구·철회/경쟁/부하·자연 Begin/Finish 수용 → actual GPU allocation/fence/Open·사용자 LWS
+비영 중앙 정산·멀티노드 학습/추론/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker 여정 →
+P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 동일 승인/완료한 descriptor는 반복하지 않는다.
+
+최종 관련 수집/실행/통과 **790/790/790**·실패/오류/건너뜀0·37/71/332/64/46/140/100 모두 terminal exit0다.
+Ruff/format6/mypy5·fresh offline wheel7/dependency31/console27·wheel-only10module/576payload와 설치 계약4module·
+보호/문서를 확인했다. 같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/
+변경0다. 초기 진단/보완은 합계 제외이며 전체9,173은 collection-only·전체 RC 실행이 아니다.
+
+## v0.343 이력 — 원래 PID1의 동일 연결 deadline 판독
 
 2026-10-06 KST, 기준 `b65d0a4`, DB schema062. [설계](systemd-private-manager-v0343.md)/
 [검증](../evidence/systemd-private-manager-v0343-2026-10-06.json)을 우선한다.

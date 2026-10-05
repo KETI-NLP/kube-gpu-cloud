@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.343:** [원래 PID1 동일 연결 판독](../../design/systemd-private-manager-v0343.md)/
+**최신 v0.344:** [설치된 CPU current producer·최초/서명 복구](../../design/runtime-sandbox-current-v0344.md)/
+[검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json). 원래 controller/PID1·승인 OCI/native/root
+설치 입력과 실제 thread capability/UID·original source·중앙 AND를 연결한다. 동일 인증 stream/signed unit
+receipt/held kernel·armed OS semantics를 모두 요구하고 same credential-free descriptor를 기존 bootstrap에
+서명한다. Known/Owned/Unresolved·회계/Unknown 경계를 유지한다. source6·관련19파일/7shard790 수집·전체
+9,173 수집만·최종 실제 결과/static/offline/보호/종료는 검증을 따른다. 초기 제품9/TEST1/TEST2 실패·진단은
+보존·최종 합계 제외다. Root/PID1/OS/native 양성은 fixture며 actual CPU OS 집행·GPU/pilot 수용은 아니다.
+첫 배포판 미완료·보존35DB 변경0다. 다음 actual CPU OS/client/원래 manager 복구/부하 → actual GPU/LWS·
+같은 offline P2/P3·전체 RC다. 같은 승인/완료한 descriptor 조립은 반복하지 않는다.
+
+최종 관련 수집/실행/통과790/790/790·실패/오류/건너뜀0·7shard exit0며 새37은 포함한다.
+static/offline7wheel/31dependency/27console·wheel-only576payload·설치 계약4module·보호/문서와 같은
+actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+전체9,173은 collection-only다.
+
+**v0.343 이력:** [원래 PID1 동일 연결 판독](../../design/systemd-private-manager-v0343.md)/
 [검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json). explicit 원래 manager/library·고정 stream의
 kernel peer/pidfd와 실제 sd-bus duplicate FD를 기존 deadline reader에 연결한다. 닫힌 unit/property와
 stop helper 읽기·NoSuchUnit/연결 유실 구분·철회/경쟁을 검사한다. 새 native grant/원장/회계·Unknown

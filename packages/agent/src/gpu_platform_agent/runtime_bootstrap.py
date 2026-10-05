@@ -185,6 +185,15 @@ def retain(handler, *, key_file):
                 **({} if native.cri is None else {"cri": native.cri.record()}),
             }
             original = getattr(handler, "original_shim", None)
+            installed = authority.sandbox_installation_reader
+            if installed is not None:
+                from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
+
+                check(sandbox and type(installed) is InstalledSandboxCurrent)
+                installed.check_binding()
+                body["sandbox_native_installation"] = installed.descriptor(
+                    native, handler.installer.plan
+                )
             if original is not None:
                 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
                 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
@@ -238,7 +247,8 @@ def load(directory, expected_sha256):
             + (" sandbox_spec" if "sandbox_spec" in body else "")
             + (" cri" if "cri" in body else "")
             + (" original_shim" if "original_shim" in body else "")
-            + (" sandbox_permissions" if "sandbox_permissions" in body else ""),
+            + (" sandbox_permissions" if "sandbox_permissions" in body else "")
+            + (" sandbox_native_installation" if "sandbox_native_installation" in body else ""),
         )
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
@@ -257,7 +267,7 @@ def load(directory, expected_sha256):
                 plan = DeadlinePlan(target, body["anchor_sha256"])
                 check(plan.sha256 == body["plan_sha256"] and "sandbox_permissions" in body)
         else:
-            check("sandbox_permissions" not in body)
+            check("sandbox_permissions" not in body and "sandbox_native_installation" not in body)
             target_data = body["target"].copy()
             target_data["binding"] = WorkloadBinding.model_validate(target_data["binding"])
             target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
@@ -293,6 +303,18 @@ def load(directory, expected_sha256):
         check(native.custody_sha256 == body["custody_sha256"])
         if sandbox:
             native.sandbox_spec.binding(native.target, bundle=native.bundle)
+        if "sandbox_native_installation" in body:
+            from gpu_platform_agent.runtime_sandbox_current import SandboxNativeInstallation
+
+            descriptor = body["sandbox_native_installation"]
+            shape(descriptor, "installation target_sha256 custody_sha256 plan_sha256")
+            installation = SandboxNativeInstallation.from_record(descriptor["installation"])
+            check(sandbox and plan is not None and "sandbox_permissions" in body)
+            assert plan is not None
+            installation.native(native)
+            check(descriptor["target_sha256"] == native.target.sha256)
+            check(descriptor["custody_sha256"] == native.custody_sha256)
+            check(descriptor["plan_sha256"] == plan.sha256)
         shim_identity(body)
         if "sandbox_permissions" in body:
             from gpu_platform_evidence import runtime_permissions as permissions
@@ -351,6 +373,16 @@ def restore(
         check(type(recovery_only) is bool and callable(current_reader))
         body, key, native, plan = load(directory, expected_sha256)
         sandbox = type(native.target) is SandboxExecutionTarget
+        from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
+
+        installed = type(current_reader) is InstalledSandboxCurrent
+        check(installed == ("sandbox_native_installation" in body))
+        if installed:
+            check(
+                sandbox and current_reader.preparation is sandbox_preparation and os_reader is None
+            )
+            check(current_reader.descriptor(native, plan) == body["sandbox_native_installation"])
+            os_reader = current_reader.os_reader(plan)
         if sandbox:
             # Same original manager's retained preparation/lease. This does NOT
             # reconstruct a lost manager/source/creator or adopt a new PID.
@@ -397,6 +429,9 @@ def restore(
             DirectoryPin(**body["directory_pin"]).matches(current)
             lock_bound(current, authority.journal)
         native.authority = authority
+        if installed:
+            current_reader.bind(authority, native, plan)
+            check(current_reader.descriptor(native, plan) == body["sandbox_native_installation"])
         handler: RuntimeHandler | SandboxRuntimeHandler
         if sandbox:
             if plan is not None:

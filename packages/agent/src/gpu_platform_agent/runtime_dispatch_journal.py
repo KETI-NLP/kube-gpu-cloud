@@ -130,6 +130,7 @@ class RuntimeDispatchAuthority:
         self.sandbox_kernel_custody = None
         self.sandbox_anchor_custody = None
         self.sandbox_native_reader = None
+        self.sandbox_installation_reader = None
         self.sandbox_preparation = sandbox_preparation
         self.sandbox_recovery_only = sandbox_recovery_only
         self.sandbox_mode_pin = sandbox_recovery_only
@@ -161,6 +162,8 @@ class RuntimeDispatchAuthority:
             if not self.closed:
                 if self.sandbox_native_reader is not None:
                     self.sandbox_native_reader.close()
+                if self.sandbox_installation_reader is not None:
+                    self.sandbox_installation_reader.close()
                 if self.sandbox_kernel_custody is not None:
                     self.sandbox_kernel_custody.close()
                     self.sandbox_kernel_custody = None
@@ -221,6 +224,15 @@ class RuntimeDispatchAuthority:
                     and self.current_reader.original_reader is reader
                 )
                 reader._check()
+                if self.sandbox_installation_reader is not None:
+                    from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
+
+                    installed = self.sandbox_installation_reader
+                    check(
+                        type(installed) is InstalledSandboxCurrent
+                        and reader.original_reader is installed
+                    )
+                    installed.check_binding()
             with ExitStack() as stack:
                 if type(target) is SandboxExecutionTarget:
                     # Original installer lease spans reads, intent, I/O and

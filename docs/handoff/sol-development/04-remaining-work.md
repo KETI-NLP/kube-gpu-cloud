@@ -1,5 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.344 [설치된 CPU current producer·same first/restore](../../design/runtime-sandbox-current-v0344.md)/
+[검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json)을 우선한다. mandatory 설치 입력·원래
+controller/PID1/OCI/native/root pin·실제 thread UID/GID/capability·original source/creator lease와 중앙 AND를
+연결했다. 동일 인증 stream·signed unit receipt·held kernel·armed absolute OS semantics가 CPU containment
+current를 판독하며 fixture/서명/query만으로 GPU allocation/fence/반환·Unknown/Credit/slot 해제를 하지 않는다.
+same bootstrap/root/key의 credential-free descriptor와 first/restore의 typed reader 생략/교체 방지·Known/Owned/
+Unresolved를 유지한다. caller auth 뒤 OS 연결·claim 전 native 입력 대조·writer→creator→reader 순서다.
+source6·관련19파일/7shard790 수집·전체9,173 수집만과 실제 실행/static/offline/종료는 검증을 따른다.
+초기 product9/TEST1/TEST2 실패와 진단/보정은 원문 보존·최종 합계 제외다. Root/PID1/OS/native 양성은
+fixture며 actual CPU OS 집행/pause·GPU/pilot 수용은 아니다. actual host/node/GPU/managed DB·보존35DB 변경0다.
+
+**다음 P1-O3:** 설치자의 concrete source/control lifetime 조립·actual independent CPU OS 집행/agent 중단/
+원래 manager 복구·철회/부하·자연 Begin/Finish → actual GPU allocation/fence/Open/LWS 비영 중앙 정산·
+멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker → P3 actual 장애/upgrade/backup/
+restore/RPO/RTO·고정 전체 RC다. 첫 배포판은 미완료이며 이미 승인한 같은 범위는 재질문하지 않는다.
+
+최종 관련 수집/실행/통과790/790/790·실패/오류/건너뜀0·7shard terminal exit0며 새37은 포함한다.
+static/fresh offline7wheel/31dependency/27console·wheel-only576payload/설치 계약4module·보호/문서와 같은
+actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+전체9,173은 수집만이며 actual CPU/GPU/pilot/RC 수용은 미완료다.
+
+## v0.343 이력
+
 2026-10-06 v0.343 [원래 PID1 동일 연결 판독](../../design/systemd-private-manager-v0343.md)/
 [검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json)을 우선한다. 명시 승인한 원래 manager/
 library, 고정 private stream의 kernel peer/pidfd와 같은 duplicate FD의 실제 sd-bus를 기존 exact reader에

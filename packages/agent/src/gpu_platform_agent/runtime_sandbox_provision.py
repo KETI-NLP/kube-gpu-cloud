@@ -24,6 +24,7 @@ from gpu_platform_agent.runtime_permission_reader import (
     sandbox_permission_binding,
 )
 from gpu_platform_agent.runtime_provision import ProvisionError, check, claim_custody
+from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
 from gpu_platform_agent.runtime_sandbox_execution import (
     SandboxExecutionTarget,
     SandboxSpec,
@@ -83,13 +84,21 @@ def create_sandbox(
         plan = (
             None if deadline_anchor_sha256 is None else DeadlinePlan(target, deadline_anchor_sha256)
         )
+        installed = type(current_reader) is InstalledSandboxCurrent
+        if installed:
+            check(plan is not None and current_reader.preparation is preparation)
+            check(os_reader is None)  # Never replace authenticated PID1 with busctl/callback.
         if plan is None:
             check(os_reader is None and policy.deadline_parent_group is None)
         else:
             check(permission_remote is not None)
             check(policy.deadline_parent_group == "/system.slice/" + plan.service)
-            os_reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
-            check(type(os_reader) is SystemdDeadlineReader and os_reader.plan.sha256 == plan.sha256)
+            if not installed:
+                os_reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
+                check(
+                    type(os_reader) is SystemdDeadlineReader
+                    and os_reader.plan.sha256 == plan.sha256
+                )
         if permission_remote is not None:
             from gpu_platform_agent.authority_relay import AuthorityRemote
 
@@ -116,6 +125,8 @@ def create_sandbox(
             check((view.st_dev, view.st_ino) == original_shim.namespaces[0])
 
         caller_current()
+        if installed:
+            os_reader = current_reader.os_reader(plan)  # Actual OS I/O only AFTER caller auth.
         with preparation.creation_lease(preparation.target):
             preparation._refresh()
             receipt = decode_json(preparation.graph.receipt, "original sandbox receipt")
@@ -136,6 +147,8 @@ def create_sandbox(
                 if plan is None
                 else OCIDeadline(plan, policy.deadline_parent_group),
             )
+            if installed:
+                current_reader.installation.native(native)  # Reject mismatched inputs BEFORE claim.
             permission_policy = (
                 None
                 if permission_remote is None
@@ -225,6 +238,8 @@ def create_sandbox(
                 create=True,
             )
             native.authority = authority
+            if installed:
+                current_reader.bind(authority, native, plan)
             if plan is not None:
                 from gpu_platform_agent.runtime_sandbox_process import SandboxNativeCurrentReader
 

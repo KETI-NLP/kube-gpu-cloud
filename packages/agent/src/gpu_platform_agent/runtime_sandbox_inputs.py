@@ -55,6 +55,12 @@ def validate_factory(factory):
 
     optional = {"permission_remote", "deadline_anchor_sha256", "os_reader"}
     check(type(factory) is dict and FACTORY <= set(factory) <= FACTORY | optional)
+    from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
+
+    if type(factory["current_reader"]) is InstalledSandboxCurrent:
+        check("deadline_anchor_sha256" in factory and "permission_remote" in factory)
+        check("os_reader" not in factory)
+        check(factory["current_reader"].preparation is factory["preparation"])
     if "permission_remote" in factory:
         check(type(factory["permission_remote"]) is RuntimePermissionRemote)
         check(factory["permission_remote"] is factory["preparation"].remote)

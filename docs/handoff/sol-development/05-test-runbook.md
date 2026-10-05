@@ -1,5 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.344 [설계](../../design/runtime-sandbox-current-v0344.md)/
+[검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json): `/tmp/gp344final.KHpYzTfR`0700의 고정
+source6·관련19파일/7shard790 수집과 전체372파일9,173 **수집만**을 실제 terminal/JUnit/log와 대조한다.
+최종 static/fresh offline7wheel·31dependency/27console·wheel-only/보호·종료는 검증 JSON을 따른다.
+초기 `/tmp/gp344dev.csR58W40`의20실행/11통과/제품 분류9실패·보정 first1통과·35실행/34통과/TEST 호출1실패·
+review7실행/5통과/TEST import2실패를 보존·최종 합계 제외다. 고정 source live 시험 중 편집/세션 재시작은 없다.
+actual local API/auth/새 /tmp PG/kernel/caller/ELF/원장·read-only 거절과 TEST Root/capability/PID1/unit/native
+양성을 구분한다. actual OS 집행/runc/pause/GPU/pilot 수용은 아니다. 보존35DB/host unit/cgroup/권한/node/GPU/
+Secret/managed DB 변경0다. development socket 제약을 cluster 권한 장애로 올리지 않는다.
+
+```bash
+/tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_current.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+다음 actual CPU OS agent 중단·원래 manager 복구/client lifetime·철회/경쟁/부하·자연 Begin/Finish → actual
+GPU/LWS 비영 정산/멀티노드 → 같은 offline P2/P3·고정 전체 RC다. 동일 승인/완료한 descriptor는 반복하지 않는다.
+
+최종 관련 수집/실행/통과790/790/790·실패/오류/건너뜀0·37/71/332/64/46/140/100 terminal exit0다.
+Ruff/format6/mypy5·fresh offline7wheel/31dependency/27console·wheel-only10module/576payload·설치 계약4module·
+보호/문서와 같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을
+확인했다. 전체9,173은 수집만이며 전체 RC 실행이 아니다.
+
+## v0.343 이력
+
 v0.343 [설계](../../design/systemd-private-manager-v0343.md)/
 [검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json): 최종 `/tmp/gp343accept.MRcZRihK`0700의
 source2·관련18파일/6개 비중복 shard terminal/JUnit/log와 전체371파일9,136 **수집만**을 대조한다.

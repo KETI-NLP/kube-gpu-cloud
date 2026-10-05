@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.344 설치된 CPU native current·same first/restore
+
+[설계](../../design/runtime-sandbox-current-v0344.md)/[검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json).
+`agent/runtime_sandbox_current.py`의 mandatory `SandboxNativeInstallation`/`InstalledSandboxCurrent`가 실제
+invoking thread/kernel/승인 native/root·original source와 CPU 독립 OS 조건을 판독한다. OS transport는 기존
+`systemd_private_manager`를 사용하고 `runtime_sandbox_provision`은 caller auth 뒤 연결·claim 전 입력 대조·
+State reader/중앙 AND 전에 bind한다. `runtime_bootstrap`은 동일 signed descriptor/복구 전후 일치를 요구한다.
+`runtime_dispatch_journal`은 reader chain/원래 설치 신원과 자원 수명을 확인하고 기존 원장/회계를 유지한다.
+`runtime_sandbox_inputs`는 기존 factory에 typed current를 연결하며 source/image pipeline을 다시 만들지 않는다.
+`test_runtime_sandbox_current.py`에서 first/restore·철회/경쟁/응답 유실·Known/Owned와 실제 unprivileged 거절을
+구분한다. Root/PID1/OS/native positive는 fixture다. 다음 actual CPU OS/원래 manager 전체 복구·client lifetime/
+자연 Begin/Finish → actual GPU/LWS·같은 offline P2/P3·전체 RC는 미완료다.
+
 ## v0.343 원래 PID1 동일 연결 deadline 판독
 
 [설계](../../design/systemd-private-manager-v0343.md)/[검증](../../evidence/systemd-private-manager-v0343-2026-10-06.json).

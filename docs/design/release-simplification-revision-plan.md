@@ -1,5 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.344 [설치된 CPU current producer·최초/서명 복구](runtime-sandbox-current-v0344.md)/
+[검증](../evidence/runtime-sandbox-current-v0344-2026-10-06.json): callback boolean을 실제 원래 설치
+controller/PID1·UID/GID/capability/native/root·source·인증 OS stream/원래 unit receipt/kernel 조건으로 대체한다.
+기존 source/creator lease·State guard·중앙 AND/회계를 공유하며 same credential-free descriptor를 원래 bootstrap에
+서명한다. NewAdmission unit 설치와 Known/Owned를 분리하고 writer lock 순서·caller auth 뒤 OS 연결·claim 전
+입력 대조를 유지한다. source6·관련19파일/7shard790 수집·전체9,173 수집만·최종 실제 결과는 검증을 따른다.
+초기 product9/TEST1/TEST2 실패는 보존·합계 제외다. Root/PID1/OS/native positive를 actual CPU OS 집행/
+GPU/pilot 수용으로 올리지 않는다. 첫 배포판 미완료다. 다음 actual CPU OS/agent 중단/원래 manager 복구·
+client lifetime/철회/부하/자연 Begin/Finish → actual GPU/LWS·같은 offline P2/P3·고정 전체 RC다.
+동일 승인/완료한 descriptor 조립은 반복하지 않는다.
+
+최종 관련 수집/실행/통과790/790/790·실패/오류/건너뜀0·7shard exit0다. static/fresh offline/wheel-only/
+보호/문서와 같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을
+확인했다. 전체9,173은 수집만이며 actual CPU OS/GPU/pilot/P2/P3 수용으로 올리지 않는다.
+
+## v0.343 이력
+
 2026-10-06 v0.343 [원래 PID1 동일 연결 판독](systemd-private-manager-v0343.md)/
 [검증](../evidence/systemd-private-manager-v0343-2026-10-06.json): 별도 소켓 검증+다른 busctl 연결이 아니라
 원래 검증한 stream/peer-pidfd와 동일 FD의 OS sd-bus를 기존 deadline reader에 연결한다. 새 D-Bus stack/
