@@ -163,19 +163,23 @@ class _ListenerOwner:
         acquired = self.running.acquire(blocking=False)
         try:
             check(acquired and os.getpid() == self.owner_pid)
-            with self.mutex:
-                check(self.active == 0)
-                if not self.closed:
-                    self.channel.close()
-                    self.closed = True
-                    with _listener_lock:
-                        check(_listeners.get(self.listener_identity) is self)
-                        del _listeners[self.listener_identity]
+            self._close_locked()
         except Exception:
             raise CRIOwnerError() from None
         finally:
             if acquired:
                 self.running.release()
+
+    def _close_locked(self):
+        """Caller holds running: no accept/effect can race final owned-FD close."""
+        with self.mutex:
+            check(self.active == 0)
+            if not self.closed:
+                self.channel.close()
+                self.closed = True
+                with _listener_lock:
+                    check(_listeners.get(self.listener_identity) is self)
+                    del _listeners[self.listener_identity]
 
 
 class CRIOwner(_ListenerOwner):

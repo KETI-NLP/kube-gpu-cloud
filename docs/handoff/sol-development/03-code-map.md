@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.317 원래 signed bootstrap의 late CRI owner 복원
+
+[설계](../../design/runtime-cri-recovery-v0317.md)/[검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json).
+
+- [runtime_cri_recovery.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_recovery.py): 기존 GPUNode/bootstrap/중앙 권한/held shim/listener의 복원 조립·같은 bounded owner·현재성·context stop/drain/owned-FD 종료.
+- [runtime_cri_peer.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_peer.py): optional held original FD 복제·inspect→dup close fallback 차단·permissions 입력 교체 전후 검사. 복원 API는 held handle 필수.
+- [runtime_cri_owner.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_owner.py): 기존 close 계약 유지·private locked-FD close 공유. key/journal/provider/회계 생성 없음.
+- [test_runtime_cri_recovery.py](../../../tests/test_runtime_cri_recovery.py): 신규20·actual local kernel/accepted child/원래 이력·Known/Unresolved/no retry·32경쟁·source loss/drain/shim death/동일 process2instance 복원. GPU/OS/current/creator는 fixture.
+
+관련25파일778통과·전체8,236 수집만이다. actual 승인 native request 공급/sole creator/sandbox/app/manager 수명과
+allocation/Open/offline scoped 설치·실제 GPU/같은 LWS 정산·P2/P3는 남아 있다. 완료한 조립/같은 승인은 반복하지 않는다.
+
 ## v0.314 원래 승인 요청·CID별 같은 hook/공유 origin
 
 [설계](../../design/runtime-cri-original-launch-v0314.md)/[검증](../../evidence/runtime-cri-original-launch-v0314-2026-10-05.json).

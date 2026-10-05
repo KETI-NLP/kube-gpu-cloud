@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.317 [원래 signed bootstrap late CRI owner 복원](../../design/runtime-cri-recovery-v0317.md)은
+기존 GPUNode/중앙 권한/held shim pidfd/listener를 연결한다. 관련25파일778통과·신규20·native 검증 leaf166/race·
+offline console27/wheel-only19module/554payload·전체8,236 수집만은
+[검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json)을 우선한다. actual pilot/보존35DB 변경0·첫 배포판 미완료다.
+원래 listener/handle이 보존된 서비스 재기동이지 전체 manager crash나 실제 GPU 수용이 아니다.
+**다음 P1-O3는 실제 승인 program/image·원래 CRI rootfs/mount/stdio/options의 독립 native request 공급·sole creator,
+sandbox와 GPU app의 구분된 준비/권한·actual manager 수명 조립**이다. 완료한 publisher/wire/late owner 조립을 반복하지 않는다.
+독점 allocation effect/result/Open·checksummed offline bundle/scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/
+진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/backup/restore/RPO/RTO·고정 전체 실행 RC가 남는다.
+exact 영향/권한/자격 목적지/restart/rollback을 기존 승인과 대조하며 동일 승인은 다시 묻지 않는다.
+
+## v0.316 이력
+
 2026-10-05 v0.316 [원래 launch 서비스/record 발행](../../design/runtime-original-launch-owner-v0316.md)은 같은 owner
 scheduler/lease·원문 CAS/current/목적지 사전 검사와 installed client/control/first factory를 연결한다. 관련273·native 검증
 leaf166/race(보조1 별도)·offline console27/wheel-only18module/553payload·전체8,216 수집만은

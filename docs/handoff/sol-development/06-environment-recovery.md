@@ -1,5 +1,24 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.317 [late CRI owner 복원](../../design/runtime-cri-recovery-v0317.md)의 최종 local proof는
+`/tmp/gp317.accepted.CLjz7fbW`, offline wheel/install은 `/tmp/gp317.djcabCMN/final`이다.
+wheel build 제품 source와 최종 source는 같으며 차이는 포장하지 않는 시험 파일뿐이다.
+[검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json)의 관련778통과·전체8,236 수집만·actual host 최종
+pytest/새 /tmp PG 잔여0·보존35DB 기동/migrate0를 우선한다. 초기/중간 source·실패는 별도다.
+private fixture ancestor0700·actual host UID와 sandbox UID 매핑·개발 bridge/fresh wheel 환경을 구분하며 제품 검사를 낮추지 않는다.
+
+원래 signed bootstrap SHA/key/journal과 살아 있는 held original shim pidfd·installation-held listener를 공급한다.
+새 PID/endpoint/launch를 발견하거나 first factory/Connect를 호출하지 않는다. 서비스 context 종료는 stop/drain→자체FD→
+복원된 authority이며 manager 원래 listener/handle/원문을 닫거나 덮어쓰지 않는다. Known/Unresolved는 같은 이력으로 남는다.
+head 없이 명시적 recovery_only는 새 Create/Start 허가나 GPU 반환·Unknown/Credit/slot 해제가 아니다.
+original manager 전체 상실 뒤의 실제 복구는 아직 수용하지 않았다. fixture shim 사망 거절도 actual GPU 반환이 아니다.
+actual pilot/host/자격 목적지/Secret/GPU/managed DB 변경0이며 이전 v0312의 선언 v0259를 이번 재조회로 해석하지 않는다.
+다음 actual creator의 독립 승인 request/sandbox/app/manager 조립·allocation/Open·offline scoped 설치의 exact 영향/권한/
+자격 목적지/restart/rollback을 기존 승인에 대조한다. 동일 승인/완료한 조립·metadata를 반복하지 않는다.
+실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드·동일 설치 P2/P3·고정 전체 RC·첫 팀 배포판은 남아 있다.
+
+## v0.306 이력
+
 v0.306 [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)의 고정 proof/wheel은
 `/tmp/gp306.zMCMsk/final`다. actual pilot 접촉·host/runtime/helper/Secret/GPU/managed DB·원래 source/key/Gap/Unknown/
 중앙 회계 변경0·보존35DB 기동/migrate0이다. 최종 관련38파일1,530통과·전체7,974 수집만·offline console27/payload547·

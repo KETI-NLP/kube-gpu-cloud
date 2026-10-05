@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.316:** [원래 launch 서비스/record 발행](../../design/runtime-original-launch-owner-v0316.md)과
+**최신 v0.317:** [원래 signed bootstrap late CRI owner 복원](../../design/runtime-cri-recovery-v0317.md)과
+[검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json). 기존 GPUNode/권한/held shim pidfd/listener/journal을
+연결하고 Known/Unresolved 재실행·새 PID/launch 채택을 하지 않는다. inspect→dup 경쟁·권한 I/O 교체·32경쟁·drain을 검사했다.
+관련25파일778통과·신규20·native 검증 leaf166/race(보조1별도)·offline console27/wheel-only19module/554payload다.
+전체8,236은 수집만이며 실제 host 최종 pytest/새 /tmp PG 잔여0다. actual pilot/GPU/보존35DB 변경0·첫 배포판 미완료다.
+다음 actual approved program/CRI 입력의 독립 native request·sole creator/sandbox/app·manager 수명 조립→allocation/Open·
+offline scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 RC다. 동일 승인/완료한 조립은 반복하지 않는다.
+
+**v0.316 이력:** [원래 launch 서비스/record 발행](../../design/runtime-original-launch-owner-v0316.md)과
 [검증](../../evidence/runtime-original-launch-owner-v0316-2026-10-05.json). 기존 scheduler·원래 creator/lease·metadata CAS와
 installed client/control/first factory를 연결한다. 새 승인/권위/회계/key/journal/SQL/console·default provider는 없다.
 관련273·native 검증 leaf166/race(보조1별도)·offline console27/wheel-only18module/553payload·전체8,216 수집만이다.

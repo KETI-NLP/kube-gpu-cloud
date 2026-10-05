@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.317 [원래 signed bootstrap late CRI owner 복원](runtime-cri-recovery-v0317.md)은
+기존 handler/GPU gate/중앙 권한/held shim/listener/journal을 조립하고 새 key/권위/회계/SQL/console을 만들지 않는다.
+Known/Unresolved 재실행 없음·권한 교체·32경쟁·source 단절·stop/drain·원래 shim 사망·inspect→dup 경쟁을 검사했다.
+관련778·native 검증 leaf166/race·offline console27/wheel-only19module/554payload·전체8,236 수집만은
+[검증](../evidence/runtime-cri-recovery-v0317-2026-10-05.json)에 있다. actual pilot/GPU/보존35DB 변경0·첫 배포판 미완료다.
+동일 process 서비스 재기동을 전체 manager crash/실제 GPU 수용으로 올리지 않는다.
+다음 actual 승인 program/image·원래 CRI 입력의 독립 native request/sole creator/sandbox/app/manager 조립→독점 allocation/
+Open·offline scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 실행 RC다.
+동일 승인/완료한 조립을 반복하거나 선택 기능/fixture로 첫 팀 배포판 종료 기준을 낮추지 않는다.
+
+## v0.316 이력
+
 2026-10-05 v0.316 [원래 launch 서비스/record 원자 발행](runtime-original-launch-owner-v0316.md)은 기존 scheduler/
 원래 kernel creator/lease·installed client/control/factory를 재사용하고 새 승인/권위/회계/journal/key/SQL/console을 만들지 않는다.
 현재성과 exact metadata CAS·목적지 사전 검사·stop/drain을 검증했다. 관련273·native 검증 leaf166/race(보조1별도),

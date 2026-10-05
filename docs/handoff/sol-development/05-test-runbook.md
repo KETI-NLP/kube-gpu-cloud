@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.317 [설계](../../design/runtime-cri-recovery-v0317.md)/[검증](../../evidence/runtime-cri-recovery-v0317-2026-10-05.json):
+관련25파일 수집/실행/통과778/778/778·신규20·비중복433/345 terminal exit0·실패/오류/건너뜀0·경고각2다.
+전체346파일8,236은 수집만이다. native 전체4package race 검증 top33/leaf166·보조1 별도,
+offline amd64/arm64 ELF/amd64 version·fresh wheel7/console27·wheel-only19module/554payload를 확인한다.
+원래 held handle/원문/권한 교체·32경쟁·Known/Unresolved 재실행 없음·source 단절·stop/drain·shim 사망·inspect→dup
+close fallback 차단을 시험한다. 원래 scope의 의도한 사망 teardown만 fixture에서 명시적으로 기대하며 제품 current는 유지한다.
+native fixture exit0·owner2instance는 실제 GPU/전체 manager crash/P2/P3가 아니다.
+private 검증 상위 디렉터리는0700이어야 한다. patch가 만든0775 하위 디렉터리 거절·초기 sandbox /usr UID65534 매핑·
+argv/fixture/중간 소스 실패는 보존하고 최종에 더하지 않는다. 마지막 소스에서 host로 새 /tmp fixture를 재실행한다.
+실제 host에서 최종 pytest/새 /tmp PG 잔여0을 확인했으며 보존35DB 기동/migrate0다. 보호63/원본11/동결45/capture/raw/
+Go manifests를 보존한다. private system Python3.12.3 개발 bridge와 bridge 없는 fresh wheel Python3.12.10을 구분한다.
+다음 actual 승인 request/creator/sandbox/app/manager 조립→allocation/Open/offline scoped 설치→실제 GPU/정산/다중 노드·
+동일 offline P2/P3·고정 전체 실행 RC를 검증한다. 실제 pilot 접촉/변경0이며 동일 승인을 반복하지 않는다.
+
+## v0.316 이력
+
 v0.316 [설계](../../design/runtime-original-launch-owner-v0316.md)/[검증](../../evidence/runtime-original-launch-owner-v0316-2026-10-05.json):
 고정 소스 관련10파일273/273/273·신규13·실패/오류/건너뜀0·경고2다. 전체345파일8,216은 **수집만**이다.
 native 전체4package race 검증 top33/leaf166·보조 no-op1 별도·parent/subtest 중복 합산 없음,

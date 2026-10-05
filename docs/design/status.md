@@ -1,4 +1,35 @@
-# v0.316 현재 상태 — 원래 생성자 launch 서비스·설치 record 원자 발행
+# v0.317 현재 상태 — 원래 signed bootstrap의 late CRI owner 복원
+
+2026-10-05 KST, 기준 `fdc71db`, DB schema062. [설계](runtime-cri-recovery-v0317.md)와
+[검증](../evidence/runtime-cri-recovery-v0317-2026-10-05.json)을 우선한다. 기존 GPUNode/bootstrap/journal/key·
+중앙 현재 권한·원래 held shim pidfd·installation-held listener를 같은 BinaryName owner로 복원한다.
+숫자 PID 재채택/Connect/first factory/새 launch·key/journal/권위/회계/SQL/console은 없다.
+inspect→dup close의 PID-open fallback을 차단하고 권한 입력 교체를 I/O 전후 검사한다. 종료는 accepted 호출 drain 후
+자체 FD·복원된 authority를 닫으며 Unknown/예약/Credit/slot이나 GPU 물리 반환을 추정하지 않는다.
+
+최종 고정 소스 관련25파일 **수집/실행/통과778/778/778**·신규20 포함·실패/오류/건너뜀0이다.
+비중복433/345 두 pytest terminal exit0·경고각2다. 전체346파일8,236은 **수집만**이다.
+native 전체4package race 검증 top33/leaf166 통과(보조 no-op1 별도), offline 두 architecture static ELF/amd64 version·
+vet/mod verify·fresh offline wheel7/dependency31/console27와 별도 wheel-only19module/554payload를 확인했다.
+wheel build 뒤의 차이는 시험 파일뿐이며 제품 source bytes는 최종과 같다. Ruff/format4·mypy3·diff와 보호63/원본11/
+동결45/capture/raw/Go manifests를 확인했다. 최종 **actual 개발 host**의 pytest/새 /tmp PG 잔여0·보존35DB 기동/migrate0다.
+초기 sandbox UID 매핑·argv/fixture·0775 검증 디렉터리와 pre-Create scope의 의도한 사망 teardown, 중간 소스/실패는
+최종과 분리했다. 제품 mode/liveness/current 검사를 완화하지 않았다.
+
+재기동은 동일 process의 서비스2instance·원래 listener/handle/receipt를 유지한 것이다. 원래 TEST shim 사망은 거절한다.
+creator/current/양성 정책·OS/BPF/GPU는 fixture다. 실제 local kernel/accepted SO_PEERPIDFD와 fixture CRI ELF exit0는
+actual sole creator/전체 manager crash·containerd/sandbox/app/GPU/P2/P3 수용이 아니다.
+이번 pilot 접촉/변경·node exec/host privilege/runtime restart/Secret/자격 목적지/GPU/managed DB 변경0이다.
+과거 선언 image v0259는 v0312 GET이고 이번 재조회하지 않았다. 첫 팀 배포판은 아직 미완료다.
+
+**다음 P1-O3는 actual 승인 program/image와 원래 CRI rootfs/mount/stdio/options의 독립 승인 native request 공급·
+sole creator 조립 및 sandbox/GPU app의 구분된 준비/권한**이다. 실제 manager 수명에서 원래 listener/handle/custody를
+보존하는 실행 조립도 수용한다. 완료한 late owner 조립/publisher/wire·동일 metadata/승인은 반복하지 않는다.
+이어 독점 allocation effect/result/Open·checksummed offline native bundle/scoped 설치→실제 GPU 전체 generation/
+thread/FD/context/DMA 반환·같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/
+upgrade/배포/backup/restore/RPO/RTO·고정 전체 실행 RC다. exact 영향/권한/자격 목적지/restart/rollback을 기존 승인과 대조한다.
+
+## v0.316 이력 — 원래 생성자 launch 서비스·설치 record 원자 발행
 
 2026-10-05 KST, 기준 `ca49e8e`, DB schema062. [설계](runtime-original-launch-owner-v0316.md)와
 [검증](../evidence/runtime-original-launch-owner-v0316-2026-10-05.json)을 우선한다. 기존 owner의 listener scheduler를

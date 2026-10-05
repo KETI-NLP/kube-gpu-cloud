@@ -311,7 +311,9 @@ class CRIShimAuthorizer:
     allocation, independent deadline, fence, physical return or settlement.
     """
 
-    def __init__(self, original, caller_executable_sha256, argv_prefix, *, permissions):
+    def __init__(
+        self, original, caller_executable_sha256, argv_prefix, *, permissions, original_handle=None
+    ):
         self.shim = None
         try:
             check(type(original) is ShimIdentity)
@@ -319,13 +321,35 @@ class CRIShimAuthorizer:
             check(type(permissions) is CentralRuntimePermissions)
             check(permissions.peer_sha256 == original.sha256)
             check(permissions.target.boot_id == original.boot_id)
+            check(original_handle is None or type(original_handle) is ProcessHandle)
+            if original_handle is not None:
+                check(original_handle.inspect() == original)
+            self.original_handle = original_handle
             self.permissions, self.caller_sha256, self.argv_prefix = (
                 permissions,
                 caller_executable_sha256,
                 argv_prefix,
             )
-            self.policy = (permissions, caller_executable_sha256, argv_prefix)
-            self.shim = ProcessHandle(original)
+            self.policy = (permissions, caller_executable_sha256, argv_prefix, original_handle)
+            self.permission_policy = (
+                permissions.authority,
+                permissions.target,
+                permissions.remote,
+                permissions.original_reader,
+                permissions.program,
+                dict(permissions.ref),
+                permissions.peer_sha256,
+            )
+            if original_handle is None:
+                self.shim = ProcessHandle(original)
+            else:
+                # Closing between inspect and dup must NOT turn None into the
+                # legacy pidfd_open branch. Preserve one concrete held FD only.
+                retained_fd = original_handle.fd
+                check(type(retained_fd) is int and retained_fd >= 0)
+                self.shim = ProcessHandle(original, kernel_fd=retained_fd)
+            if original_handle is not None:
+                check(original_handle.inspect() == original)
         except Exception:
             self.close()
             raise CRIPeerError() from None
@@ -333,6 +357,25 @@ class CRIShimAuthorizer:
     def __call__(self, *_):
         # Do not degrade to before/after callbacks without the held call scope.
         raise CRIPeerError()
+
+    def _policy_current(self):
+        check(
+            (self.permissions, self.caller_sha256, self.argv_prefix, self.original_handle)
+            == self.policy
+        )
+        p = self.permissions
+        check(
+            self.permission_policy
+            == (
+                p.authority,
+                p.target,
+                p.remote,
+                p.original_reader,
+                p.program,
+                p.ref,
+                p.peer_sha256,
+            )
+        )
 
     @contextmanager
     def scope(self, identity, handler, call, *, peer_fd):
@@ -367,8 +410,10 @@ class CRIShimAuthorizer:
 
                 def recheck():
                     check(self.shim is shim)
-                    check((self.permissions, self.caller_sha256, self.argv_prefix) == self.policy)
+                    self._policy_current()
                     parent = shim.inspect()
+                    if self.original_handle is not None:
+                        check(self.original_handle.inspect() == parent)
                     kernel_current()
                     if handler is not None:
                         check(
@@ -390,7 +435,9 @@ class CRIShimAuthorizer:
                     )
                     # Slow central I/O cannot carry a stale incarnation forward.
                     check(self.shim is shim)
-                    check((self.permissions, self.caller_sha256, self.argv_prefix) == self.policy)
+                    self._policy_current()
+                    if self.original_handle is not None:
+                        check(self.original_handle.inspect() == parent)
                     kernel_current()
 
                 recheck()
