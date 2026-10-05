@@ -1,5 +1,30 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.349 [서명 CPU 소유권의 정리 전용 복원](../../design/runtime-sandbox-recovery-v0349.md)/
+[검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json)을 우선한다. 같은 기존 signed bootstrap의
+원래 receipt raw와 정리 전용 preparation을 보존/복원한다. 기존 installed reader에 명시 독립 승인된
+Root recovery controller를 연결하되 원래 descriptor는 불변이다. 현재 중앙 AND/native 권한·기존 lease/
+journal/claim/CAS/회계·Unknown을 유지하며 source 새 준비·create/start·Unresolved 재실행은 금지한다.
+관련682 수집·전체9,305 수집만과 terminal/초기 TEST 실패 제외는 검증을 따른다. 실제 Root/native/OS/
+whole manager 수용은 아니며 actual metadata child와 TEST 양성을 구분한다. 실제 자원/보존35DB 변경0다.
+
+**다음 P1-O3:** actual sole creator/source-control 설치·정상 CRI 승인 OCI/full CPU first/독립 승인 Root
+복구 controller/native/absolute OS·client/agent/whole manager crash·자연 Begin/Finish/철회/경쟁/부하 →
+actual GPU allocation/fence/Open·같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은
+offline P2 공식 API/CLI/worker → P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다.
+cold restore PID1 연결 실패는 fail-closed·v0.348 최초 관측 부하 원인 미확정·첫 배포판 미완료다.
+동일 승인/완료 diagnostic을 반복하지 않는다.
+
+
+최종 관련 수집/실행/통과 **682/682/682**·실패/오류/건너뜀0·85/178/256/163 모두 원래 terminal exit0다.
+source6는 각 shard 동안 고정했고 모두 종료한 뒤 제품1파일의 blank line만 정리해 AST 동일을 확인했다.
+TEST 변경0·최종 hash/실행 hash를 분리 보존했고 이후 변조/legacy 집중9도 통과(중복 합계 제외)했다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console·wheel-only578payload/복원 계약과 보호를
+확인했다. 같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0다.
+전체9,305는 최종 수집만이며 실제 Root/GPU/whole manager/전체 RC 수용은 아니다.
+
+## v0.348 이력
+
 2026-10-06 v0.348 [원래 source/control 서비스 수명](../../design/runtime-sandbox-service-v0348.md)/
 [검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json)을 우선한다. 원래 held creator/daemon과
 명시 private layout의 listener4·기존 typed installer/launch/source/enrollment/CAS를 조립했다. 같은 객체의

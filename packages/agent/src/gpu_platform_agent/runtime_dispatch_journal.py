@@ -77,6 +77,7 @@ class RuntimeDispatchAuthority:
             from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
 
             check(type(sandbox_preparation) is OriginalSandboxMemberPreparation)
+            check(not sandbox_preparation.recovery_only or (sandbox_recovery_only and not create))
             check(sandbox_preparation.pid == os.getpid())
             check(sandbox_preparation.target.sha256 == target.member.sha256)
             check(sandbox_preparation.graph.receipt is not None)
@@ -238,6 +239,10 @@ class RuntimeDispatchAuthority:
                     # Original installer lease spans reads, intent, I/O and
                     # result. Owned cleanup never calls NewAdmission.
                     preparation = self.sandbox_preparation
+                    check(
+                        preparation.pid == os.getpid()
+                        and preparation.policy == preparation._policy()
+                    )
                     check(
                         self.sandbox_pin
                         == (preparation, preparation.creation_lease, preparation.policy)

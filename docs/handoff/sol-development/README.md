@@ -1,6 +1,23 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.348:** [원래 source/control 서비스 수명](../../design/runtime-sandbox-service-v0348.md)/
+**최신 v0.349:** [서명 CPU 소유권의 정리 전용 복원](../../design/runtime-sandbox-recovery-v0349.md)/
+[검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json). 같은 signed bootstrap의 원래 receipt
+원문·기존 preparation/journal/current reader로 Owned-only 복원한다. 명시 독립 승인 Root controller와
+현재 중앙/native 권한은 별도 재검사하며 새 실행·Unknown 재시도·원래 descriptor 덮어쓰기는 없다.
+source6·관련682 수집·전체9,305 수집만과 actual terminal은 검증을 따른다. 신규33의 actual API/새 PG/
+metadata child와 TEST Root/PID1/native/OS를 구분하며 초기 TEST 실패는 보존/제외한다. 실제 cluster 변경0·
+보존35DB 변경0·첫 배포판 미완료다. 다음 actual sole creator/정상 CRI OCI/full CPU first/Root 복구·OS/
+단절/whole manager/부하 → actual GPU/LWS → 같은 offline P2/P3·전체 RC다. 동일 승인 반복 없음.
+
+
+최종 관련 수집/실행/통과 **682/682/682**·실패/오류/건너뜀0·85/178/256/163 모두 원래 terminal exit0다.
+source6는 각 shard 동안 고정했고 모두 종료한 뒤 제품1파일의 blank line만 정리해 AST 동일을 확인했다.
+TEST 변경0·최종 hash/실행 hash를 분리 보존했고 이후 변조/legacy 집중9도 통과(중복 합계 제외)했다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console·wheel-only578payload/복원 계약과 보호를
+확인했다. 같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0다.
+전체9,305는 최종 수집만이며 실제 Root/GPU/whole manager/전체 RC 수용은 아니다.
+
+**v0.348 이력:** [원래 source/control 서비스 수명](../../design/runtime-sandbox-service-v0348.md)/
 [검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json). 명시 원래 handles/layout의 listener4와
 기존 CPU installer/launch/source/enrollment/CAS를 조립했다. 같은 worker 재시작/32 경쟁·ACK 유실과
 manager custody 보존을 검사한다. 부모0711의 별도 읽기 전용 pin은 private source/listener/CID 조건을

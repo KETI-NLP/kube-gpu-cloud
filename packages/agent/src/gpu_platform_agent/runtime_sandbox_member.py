@@ -131,6 +131,18 @@ class SandboxSourceTarget:
         )
 
 
+@dataclass(frozen=True, repr=False)
+class _OwnedReceipt:
+    receipt: bytes
+    attempted: bool = True
+
+    def current(self):
+        raise SandboxPreparationError()
+
+    def accept(self, _receipt):
+        raise SandboxPreparationError()
+
+
 class OriginalSandboxMemberPreparation:
     """Same installer lease + repeated central/TLS identity, not an executor.
 
@@ -151,15 +163,21 @@ class OriginalSandboxMemberPreparation:
             self.target, self.remote = target, remote
             self.creation_lease, self.original_current = creation_lease, current
             self.pid = os.getpid()
+            self.recovery_only = False
             self.mutex = threading.RLock()  # identity only, NOT a native/fence lease
             self.policy = self._policy()
             self.lost = False
             with creation_lease(target):
                 self._original()
                 self.prepared = remote.prepare_member(target, current=self._original)
-                self.graph = OriginalMemberGraph(target, self.prepared, upstream)
+                self.graph: OriginalMemberGraph | _OwnedReceipt = OriginalMemberGraph(
+                    target, self.prepared, upstream
+                )
                 self._original()
-            self.composition = self.prepared, self.graph
+            self.composition: tuple[object, OriginalMemberGraph | _OwnedReceipt] = (
+                self.prepared,
+                self.graph,
+            )
         except Exception:
             raise SandboxPreparationError() from None
 
@@ -167,9 +185,45 @@ class OriginalSandboxMemberPreparation:
         return "OriginalSandboxMemberPreparation()"
 
     def _policy(self):
-        return self.target.sha256, self.remote, self.creation_lease, self.original_current, self.pid
+        check(type(self.recovery_only) is bool)
+        return (
+            self.target.sha256,
+            self.remote,
+            self.creation_lease,
+            self.original_current,
+            self.pid,
+            self.recovery_only,
+        )
+
+    @classmethod
+    def _from_signed_owner(cls, target, receipt, remote, creation_lease):
+        """Bootstrap loader only: retained ownership, NEVER fresh preparation.
+
+        Caller must verify the existing signed bootstrap/receipt binding first.
+        Native/central permissions and original journal custody remain separate.
+        No API, Pod lookup, source acceptance, allocator or positive callback.
+        """
+        from gpu_platform_agent.runtime_member_graph import validate_store_receipt
+        from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
+
+        check(type(target) is SandboxMemberTarget and callable(creation_lease))
+        check(remote is None or type(remote) is RuntimePermissionRemote)
+        validate_store_receipt(target, receipt)
+        obj = cls.__new__(cls)
+        obj.target, obj.remote, obj.creation_lease = target, remote, creation_lease
+        obj.pid, obj.recovery_only, obj.lost = os.getpid(), True, True
+        obj.original_current = obj._deny_admission
+        obj.mutex = threading.RLock()
+        obj.prepared, obj.graph = None, _OwnedReceipt(canonical(receipt))
+        obj.composition = obj.prepared, obj.graph
+        obj.policy = obj._policy()
+        return obj
+
+    def _deny_admission(self):
+        raise SandboxPreparationError()
 
     def _original(self):
+        check(not self.recovery_only)
         check(os.getpid() == self.pid and self.policy == self._policy() and not self.lost)
         self.original_current()
 

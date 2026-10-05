@@ -1,4 +1,34 @@
-# v0.348 현재 상태 — 원래 source/control 서비스 수명
+# v0.349 현재 상태 — 서명 CPU 소유권의 정리 전용 복원
+
+2026-10-06 KST, 기준 `4ddddb9`, DB schema062.
+[설계](runtime-sandbox-recovery-v0349.md)/[검증](../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json)을 우선한다.
+원래 CPU receipt 원문을 같은 signed bootstrap에 보존하고, 기존 preparation/journal/current reader를
+재사용해 source/NewAdmission 재조회 없는 Owned-only metadata 복원을 연결했다. 명시 독립 승인된
+Root recovery controller의 실제 kernel/boot/PID·user/ELF/view/native pin과 현재 중앙 AND를 재검사한다.
+원래 signed controller/shim/descriptor는 불변이며 새 실행·Unresolved 재시도·legacy 원문 생성은 금지다.
+새 key/journal/회계·namespace 진입·Unknown/Credit/slot 해제는 없다.
+
+관련17파일/4shard682 수집, 전체375파일9,305 수집만과 실제 terminal/JUnit 결과는 검증을 따른다.
+신규33의 actual API/새 /tmp PG/서명/원문/history 및 실제 metadata subprocess와 TEST Root/PID1/native/OS
+양성을 구분한다. 초기 focused6/1/TEST5·33/24/TEST9 및 collection 오류는 보존/최종 합계 제외다.
+이번 실제 cluster/host/node/helper/Secret/managed DB/GPU 효과0·보존35DB 기동/migrate0다.
+
+**다음 P1-O3:** actual sole creator/source-control 설치·정상 CRI 승인 OCI/full installed CPU first/복구
+controller/native/absolute OS·client/agent/whole manager crash·자연 Begin/Finish/철회/경쟁/부하 → actual
+GPU allocation/fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 같은 offline
+P2 공식 API/CLI/worker → P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. cold restore의
+PID1 연결 실패는 아직 fail-closed다. 이번 metadata 복원을 전체 Root manager/sole creator/GPU 수용으로
+올리지 않는다. v0.348 최초10초 관측 실패 부하 원인은 미확정이다. 첫 배포판 미완료·동일 승인 반복 없음.
+
+
+최종 관련 수집/실행/통과 **682/682/682**·실패/오류/건너뜀0·85/178/256/163 모두 원래 terminal exit0다.
+source6는 각 shard 동안 고정했고 모두 종료한 뒤 제품1파일의 blank line만 정리해 AST 동일을 확인했다.
+TEST 변경0·최종 hash/실행 hash를 분리 보존했고 이후 변조/legacy 집중9도 통과(중복 합계 제외)했다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console·wheel-only578payload/복원 계약과 보호를
+확인했다. 같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0다.
+전체9,305는 최종 수집만이며 실제 Root/GPU/whole manager/전체 RC 수용은 아니다.
+
+## v0.348 이력 — 원래 source/control 서비스 수명
 
 2026-10-06 KST, 기준 `ea35cf9`, DB schema062.
 [설계](runtime-sandbox-service-v0348.md)/[검증](../evidence/runtime-sandbox-service-v0348-2026-10-06.json)을 우선한다.

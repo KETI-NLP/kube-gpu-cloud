@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.349 [서명 CPU 소유권의 정리 전용 복원](runtime-sandbox-recovery-v0349.md)/
+[검증](../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json): Owned 정리를 종료된 original controller와
+새 source/NewAdmission 준비에 의존시키던 결합을 해소한다. 같은 signed bootstrap에 원래 receipt raw를
+보존하고 기존 preparation/current/journal에 명시 독립 승인 Root recovery controller를 연결한다.
+현재 중앙 AND/native 접근·기존 CAS/회계·Unknown·원래 signed descriptor 불변을 유지하고 새 실행을
+금지한다. 새 key/journal/권위·namespace 진입은 없다. 관련682/전체9,305 수집만과 actual/TEST/초기
+실패를 구분한다. actual full CPU first/whole manager/native/OS와 GPU/LWS/P2/P3·전체 RC는 남는다.
+첫 배포판 미완료·동일 승인 반복 없음·v0.348 최초 관측 실패 부하 원인 미확정을 유지한다.
+
+## v0.348 이력
+
 2026-10-06 v0.348 [원래 source/control 서비스 수명](runtime-sandbox-service-v0348.md)/
 [검증](../evidence/runtime-sandbox-service-v0348-2026-10-06.json): 기존 조립을 explicit 원래 handles/layout의
 listener4·enrollment/source/launch 수명 객체로 연결한다. 실제 containerd bundle 부모0711과 private

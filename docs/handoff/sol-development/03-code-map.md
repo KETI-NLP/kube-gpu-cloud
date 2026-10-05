@@ -1,5 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.349 서명 CPU 소유권의 정리 전용 복원
+
+[설계](../../design/runtime-sandbox-recovery-v0349.md)/[검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json).
+`runtime_member_graph.validate_store_receipt`는 기존 closed CPU/GPU store schema 검증을 공유한다.
+`runtime_bootstrap.retain/load/recover_sandbox_preparation/restore`는 같은 signed 원문/기존 key와
+`OriginalSandboxMemberPreparation._from_signed_owner`를 연결하며 NewAdmission은 거절한다.
+`InstalledSandboxCurrent.recovery_controller`는 명시 승인 새 Root identity만 사용하고 원래 signed
+descriptor를 보존한다. `RuntimeDispatchAuthority`는 모드/policy/원래 lease와 기존 독점 claim/CAS를
+재검사한다. 새 `test_runtime_sandbox_recovery.py`33건은 실제 API/PG/서명/history/metadata child와
+TEST Root/PID1/native/OS를 구분한다. 실제 CPU/GPU/P2/P3 및 cold OS 실패 복구 수용은 남는다.
+
 ## v0.348 원래 source/control 서비스 수명
 
 [설계](../../design/runtime-sandbox-service-v0348.md)/[검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json).

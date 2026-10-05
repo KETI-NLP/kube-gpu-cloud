@@ -54,6 +54,41 @@ def metadata(obj, api, kind, namespace=None):
     return m
 
 
+def validate_store_receipt(target, receipt):
+    """Closed original store identity only; no current Pod/native authority."""
+    check(type(target) in {RuntimeTarget, SandboxMemberTarget})
+    check(
+        type(receipt) is dict
+        and set(receipt)
+        == {
+            "namespace",
+            "container_id",
+            "kind",
+            "runtime",
+            "pod_namespace",
+            "pod_name",
+            "pod_uid",
+            "container_record_sha256",
+            "sandbox_record_sha256",
+        }
+        | ({"sandbox_id", "container_name"} if type(target) is RuntimeTarget else set())
+    )
+    check(receipt["namespace"] == "k8s.io")
+    sha(receipt["container_id"])
+    check(receipt["pod_uid"] == target.pod_uid)
+    check(receipt["pod_namespace"] == target.binding.namespace.name)
+    check(receipt["runtime"] == "io.containerd.gpu-platform.v1")
+    if type(target) is SandboxMemberTarget:
+        check(receipt["kind"] == "sandbox")
+    else:
+        check(receipt["container_id"] == target.container_id)
+        check(receipt["kind"] == "container" and receipt["container_name"] == "engine")
+        sha(receipt["sandbox_id"])
+    name(receipt["pod_name"])
+    sha(receipt["container_record_sha256"])
+    sha(receipt["sandbox_record_sha256"])
+
+
 class OriginalMemberGraph:
     """Installer-owned target/central data/TLS client; no Ready or CID discovery.
 
@@ -112,48 +147,8 @@ class OriginalMemberGraph:
         try:
             check(not self.attempted)
             self.attempted = True  # Loss/change never permits a fresh identity.
-            check(
-                type(receipt) is dict
-                and set(receipt)
-                == (
-                    {
-                        "namespace",
-                        "container_id",
-                        "sandbox_id",
-                        "kind",
-                        "runtime",
-                        "pod_namespace",
-                        "pod_name",
-                        "pod_uid",
-                        "container_name",
-                        "container_record_sha256",
-                        "sandbox_record_sha256",
-                    }
-                    - (
-                        {"sandbox_id", "container_name"}
-                        if type(self.target) is SandboxMemberTarget
-                        else set()
-                    )
-                )
-            )
             check(self.transport_policy == self._transport_policy())
-            check(receipt["namespace"] == "k8s.io")
-            sha(receipt["container_id"])
-            if type(self.target) is RuntimeTarget:
-                check(receipt["container_id"] == self.target.container_id)
-            check(
-                receipt["pod_uid"] == self.target.pod_uid
-                and receipt["pod_namespace"] == self.target.binding.namespace.name
-            )
-            check(receipt["runtime"] == "io.containerd.gpu-platform.v1")
-            if type(self.target) is SandboxMemberTarget:
-                check(receipt["kind"] == "sandbox")
-            else:
-                check(receipt["kind"] == "container" and receipt["container_name"] == "engine")
-                sha(receipt["sandbox_id"])
-            name(receipt["pod_name"])
-            sha(receipt["container_record_sha256"])
-            sha(receipt["sandbox_record_sha256"])
+            validate_store_receipt(self.target, receipt)
             self.receipt = canonical(receipt)
             self.receipt_pin = self.receipt
             self.current()

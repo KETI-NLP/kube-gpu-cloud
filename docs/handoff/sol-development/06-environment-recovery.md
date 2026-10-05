@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.349 [설계](../../design/runtime-sandbox-recovery-v0349.md)/
+[검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json)은 같은 signed CPU 원문을 Owned-only
+metadata로 복원한다. legacy 원문 없는 bootstrap은 새 source receipt를 만들지 않는다. 명시 독립 승인된
+새 Root controller의 현재 kernel/boot/PID·user/ELF/native pin/중앙 권한을 확인하며 원래 signed controller/
+shim/descriptor는 보존한다. 새 권위/key/journal/회계·namespace 진입·Unknown 해제는 없다.
+실제 Root/native/absolute OS/whole manager crash 수용은 아직 아니며 actual child는 metadata-only다.
+cold restore PID1 연결 불가 시 fail-closed이며 재연결 fallback을 추가하지 않았다. 이번 actual cluster/
+host unit/node/helper 권한/Secret/managed DB/GPU 효과0·보존35DB 기동/migrate0다. SQL001..062/lock·
+원본11·동결45/native43·역사 raw 보존·같은 승인 범위 대조 후 진행·동일 승인 반복 없음을 유지한다.
+새 loader의 legacy 읽기만 호환되며 이전 strict loader의 새 raw 필드 읽기를 보장하지 않는다.
+롤백은 원문 trim/재서명 없이 해당 자료를 읽는 정리 도구를 보존해야 한다. actual upgrade/rollback 수용은 남는다.
+
+## v0.348 이력
+
 v0.348 [설계](../../design/runtime-sandbox-service-v0348.md)/
 [검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json)은 explicit 원래 handles/private listener4와
 기존 source/control/enrollment/CPU installer의 운영 수명을 조립한다. 같은 worker 재시작만 검증하며

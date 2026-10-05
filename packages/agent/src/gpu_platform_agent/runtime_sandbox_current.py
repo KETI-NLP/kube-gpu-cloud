@@ -204,14 +204,26 @@ class InstalledSandboxCurrent:
     access and original ownership, not source, user PID or an armed timer.
     """
 
-    def __init__(self, installation, preparation, *, original_shim=None):
+    def __init__(self, installation, preparation, *, original_shim=None, recovery_controller=None):
         self.controller = self.manager = self.reader = self.authority = self.native = None
         self.original_controller = self.original_manager = None
         self.owner_pid, self.closed, self.lock = os.getpid(), False, RLock()
         try:
             check(type(installation) is SandboxNativeInstallation)
             check(type(preparation) is OriginalSandboxMemberPreparation)
-            check(preparation.pid == self.owner_pid == installation.controller.pid)
+            check(preparation.pid == self.owner_pid)
+            check(preparation.recovery_only is (recovery_controller is not None))
+            active = installation.controller
+            if recovery_controller is not None:
+                check(type(recovery_controller) is ShimIdentity)
+                check(recovery_controller.uid == recovery_controller.gid == 0)
+                check(recovery_controller.boot_id == active.boot_id)
+                check(recovery_controller.namespaces[1:] == active.namespaces[1:])
+                check(recovery_controller.executable_sha256 == active.executable_sha256)
+                active = (
+                    recovery_controller  # Explicit installer approval, never request discovery.
+                )
+            check(active.pid == self.owner_pid)
             check(preparation.target.sha256 == installation.member_sha256)
             # Installer input, NEVER captured from the first incoming request.
             # The existing bootstrap already signs the full original shim.
@@ -221,14 +233,17 @@ class InstalledSandboxCurrent:
                 check(original_shim.namespaces[1:] == installation.controller.namespaces[1:])
             self.installation, self.preparation = installation, preparation
             self.original_shim = original_shim
+            self.recovery_controller, self.active_controller = recovery_controller, active
             self.pin = (
                 digest(installation.record()),
                 preparation,
                 preparation.policy,
                 self.owner_pid,
                 original_shim,
+                recovery_controller,
+                active,
             )
-            self.controller = KernelProcessHandle(installation.controller)
+            self.controller = KernelProcessHandle(active)
             self.original_controller = self.controller
             self._access(False)
         except Exception:
@@ -237,6 +252,9 @@ class InstalledSandboxCurrent:
 
     def _check(self):
         check(not self.closed and self.owner_pid == os.getpid())
+        check(self.preparation.pid == self.owner_pid)
+        check(self.preparation.policy == self.preparation._policy())
+        check(self.preparation.recovery_only is (self.recovery_controller is not None))
         check(
             self.pin
             == (
@@ -245,19 +263,20 @@ class InstalledSandboxCurrent:
                 self.preparation.policy,
                 self.owner_pid,
                 self.original_shim,
+                self.recovery_controller,
+                self.active_controller,
             )
         )
         check(
             self.controller is not None
             and self.controller is self.original_controller
-            and self.controller.inspect() == self.installation.controller
+            and self.controller.inspect() == self.active_controller
         )
         check(
-            ShimIdentity.inspect_kernel(os.getpid()).namespaces
-            == self.installation.controller.namespaces
+            ShimIdentity.inspect_kernel(os.getpid()).namespaces == self.active_controller.namespaces
         )
-        views = {self.installation.controller.namespaces}
-        if self.original_shim is not None:
+        views = {self.active_controller.namespaces}
+        if self.original_shim is not None and self.recovery_controller is None:
             views.add(self.original_shim.namespaces)
         check(thread_namespaces() in views)
 
@@ -297,8 +316,8 @@ class InstalledSandboxCurrent:
                 self.manager = PrivateSystemdManager(
                     plan,
                     self.installation.manager,
-                    controller=self.installation.controller,
-                    worker=self.original_shim,
+                    controller=self.active_controller,
+                    worker=self.original_shim if self.recovery_controller is None else None,
                 )
                 self.original_manager = self.manager
                 self.reader = self.manager.reader()
@@ -330,6 +349,7 @@ class InstalledSandboxCurrent:
         check(self.owner_pid == os.getpid())
         with self.lock:
             self._check()
+            check(self.recovery_controller is None or authority.sandbox_recovery_only)
             check(self.authority is None and authority.current_reader is self)
             check(
                 authority.sandbox_preparation is self.preparation and native.authority is authority
@@ -387,6 +407,7 @@ class InstalledSandboxCurrent:
             admission = operation in {"create", "start", "deadline-anchor", "deadline-timer"} and (
                 entry is None or entry["exit_code"] is None
             )
+            check(not admission or self.recovery_controller is None)
             self._access(admission)
             # Immutable original receipt/policy is ownership, NOT fresh admission.
             check(

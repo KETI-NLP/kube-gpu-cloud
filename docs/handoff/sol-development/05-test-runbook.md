@@ -1,5 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.349 [설계](../../design/runtime-sandbox-recovery-v0349.md)/
+[검증](../../evidence/runtime-sandbox-recovery-v0349-2026-10-06.json): source6·관련17파일/4shard682와
+전체375파일9,305 수집만을 original terminal/JUnit/hash와 대조한다. 신규33의 raw/legacy/origin-kind/
+모드·graph·controller 변조/중앙 철회/8 복구 경쟁/Unresolved 재시도 금지와 distinct metadata subprocess를
+검사한다. actual API/새 /tmp PG/ELF/서명/history와 TEST Root/PID1/native/OS 양성은 다르다.
+초기 `/tmp/gp349.wKcWTJB7`의 focus6/1/TEST5·focus2 33/24/TEST9·corrected collection 오류는 보존/제외한다.
+모든 원래 pytest terminal 전에 source/test를 편집하지 않는다. 최종 fixture root/static/offline/보호/
+host 종료는 검증 JSON을 따른다. actual cluster/보존35DB 변경0·전체 RC 미실행·첫 배포판 미완료다.
+
+
+최종 관련 수집/실행/통과 **682/682/682**·실패/오류/건너뜀0·85/178/256/163 모두 원래 terminal exit0다.
+source6는 각 shard 동안 고정했고 모두 종료한 뒤 제품1파일의 blank line만 정리해 AST 동일을 확인했다.
+TEST 변경0·최종 hash/실행 hash를 분리 보존했고 이후 변조/legacy 집중9도 통과(중복 합계 제외)했다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console·wheel-only578payload/복원 계약과 보호를
+확인했다. 같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0다.
+전체9,305는 최종 수집만이며 실제 Root/GPU/whole manager/전체 RC 수용은 아니다.
+
+## v0.348 이력
+
 v0.348 [설계](../../design/runtime-sandbox-service-v0348.md)/
 [검증](../../evidence/runtime-sandbox-service-v0348-2026-10-06.json): `/tmp/gp348final.y1GcLw8D`0700의
 source3·관련9파일/4shard254·전체374파일9,272 수집만을 terminal/JUnit/hash와 대조한다. 초기

@@ -184,6 +184,17 @@ def retain(handler, *, key_file):
                 **({} if not sandbox else {"sandbox_spec": native.sandbox_spec.record()}),
                 **({} if native.cri is None else {"cri": native.cri.record()}),
             }
+            if sandbox:
+                receipt = decode_json(authority.sandbox_preparation.graph.receipt, "sandbox owner")
+                from gpu_platform_agent.runtime_member_graph import validate_store_receipt
+
+                validate_store_receipt(native.target.member, receipt)
+                check(canonical(receipt) == authority.sandbox_preparation.graph.receipt)
+                from gpu_platform_evidence import digest
+
+                check(digest(receipt) == native.target.receipt_sha256)
+                check(receipt["container_id"] == native.target.container_id)
+                body["sandbox_source_receipt"] = receipt
             original = getattr(handler, "original_shim", None)
             installed = authority.sandbox_installation_reader
             if installed is not None:
@@ -248,7 +259,8 @@ def load(directory, expected_sha256):
             + (" cri" if "cri" in body else "")
             + (" original_shim" if "original_shim" in body else "")
             + (" sandbox_permissions" if "sandbox_permissions" in body else "")
-            + (" sandbox_native_installation" if "sandbox_native_installation" in body else ""),
+            + (" sandbox_native_installation" if "sandbox_native_installation" in body else "")
+            + (" sandbox_source_receipt" if "sandbox_source_receipt" in body else ""),
         )
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
@@ -268,6 +280,7 @@ def load(directory, expected_sha256):
                 check(plan.sha256 == body["plan_sha256"] and "sandbox_permissions" in body)
         else:
             check("sandbox_permissions" not in body and "sandbox_native_installation" not in body)
+            check("sandbox_source_receipt" not in body)
             target_data = body["target"].copy()
             target_data["binding"] = WorkloadBinding.model_validate(target_data["binding"])
             target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
@@ -276,6 +289,14 @@ def load(directory, expected_sha256):
             plan = DeadlinePlan(target, body["anchor_sha256"])
             check(plan.sha256 == body["plan_sha256"])
         check(target.sha256 == body["target_sha256"])
+        if "sandbox_source_receipt" in body:
+            from gpu_platform_evidence import digest
+
+            from gpu_platform_agent.runtime_member_graph import validate_store_receipt
+
+            validate_store_receipt(target.member, body["sandbox_source_receipt"])
+            check(digest(body["sandbox_source_receipt"]) == target.receipt_sha256)
+            check(body["sandbox_source_receipt"]["container_id"] == target.container_id)
         shape(body["native"], "binary binary_sha256 root bundle timeout")
         gpu_spec = None
         if "gpu_spec" in body:
@@ -357,6 +378,39 @@ class RestoredRuntime:
         self.close()
 
 
+def recover_sandbox_preparation(directory, expected_sha256, *, permission_remote, creation_lease):
+    """Rehydrate retained CPU ownership from SAME verified bootstrap only.
+
+    Does not restore an execution controller or contact source/central/Pod.
+    The installer supplies its custody lease and same signed remote policy;
+    all current central/native rights remain checked on each actual operation.
+    """
+    try:
+        body, _key, native, _plan = load(directory, expected_sha256)
+        check(type(native.target) is SandboxExecutionTarget and "sandbox_source_receipt" in body)
+        if "sandbox_permissions" in body:
+            from gpu_platform_agent.runtime_permission_reader import sandbox_permission_binding
+
+            check(
+                body["sandbox_permissions"]
+                == sandbox_permission_binding(
+                    native.target,
+                    native.custody_sha256,
+                    permission_remote,
+                    shim_identity(body).sha256,
+                )
+            )
+        else:
+            check(permission_remote is None)
+        from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
+
+        return OriginalSandboxMemberPreparation._from_signed_owner(
+            native.target.member, body["sandbox_source_receipt"], permission_remote, creation_lease
+        )
+    except Exception:
+        raise RuntimeBootstrapError() from None
+
+
 def restore(
     directory,
     expected_sha256,
@@ -383,6 +437,16 @@ def restore(
 
         installed = type(current_reader) is InstalledSandboxCurrent
         check(installed == ("sandbox_native_installation" in body))
+        if sandbox:
+            from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
+
+            check(type(sandbox_preparation) is OriginalSandboxMemberPreparation)
+            check(not sandbox_preparation.recovery_only or recovery_only)
+            if sandbox_preparation.recovery_only:
+                check("sandbox_source_receipt" in body)
+                check(
+                    canonical(body["sandbox_source_receipt"]) == sandbox_preparation.graph.receipt
+                )
         if installed:
             check(
                 sandbox and current_reader.preparation is sandbox_preparation and os_reader is None
@@ -391,8 +455,9 @@ def restore(
             current_reader.original_view(shim_identity(body))
             os_reader = current_reader.os_reader(plan)
         if sandbox:
-            # Same original manager's retained preparation/lease. This does NOT
-            # reconstruct a lost manager/source/creator or adopt a new PID.
+            # Original preparation/lease, or signed retained Owned-only metadata.
+            # Recovery does not reconstruct source admission or the sole creator;
+            # an installed replacement controller must be independently approved.
             check(head_reader is None and sandbox_preparation is not None)
             check(plan is not None or os_reader is None)
             if "sandbox_permissions" in body:
