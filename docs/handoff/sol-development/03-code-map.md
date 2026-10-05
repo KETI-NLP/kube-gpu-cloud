@@ -1,5 +1,19 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.322 원래 daemon 공급 통신→같은 Python owner
+
+[설계](../../design/runtime-daemon-bridge-v0322.md)/[검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json).
+
+- [daemonport/local_linux.go](../../../packages/agent/native/daemonport/local_linux.go): 고정 root의 기존 pinned transport를 사용하는 실제 LocalSource/Session·strict 순서/digest/full options/compiler wire·lost latch·same CID/bundle·owned connection Finish. allocator/fence 아님.
+- [installed/transport_linux.go](../../../packages/agent/native/installed/transport_linux.go), [crihook/message.go](../../../packages/agent/native/crihook/message.go): 기존 record/kernel peer/current/canonical/SCM fd 정리를 공유하는 bounded serialized metadata exchange. native effect 취소/reconnect 없음.
+- [runtime_daemon_supply.py](../../../packages/agent/src/gpu_platform_agent/runtime_daemon_supply.py): installer-only 원래 member/daemon handle·current/lease/endpoint reader·central capture→same control/launch/first owner; 준비 가시성·metadata→creator lock order·Finish/drain/Unknown 보존. 운영 enrollment/full manager 복구는 미수용.
+- [runtime_cri_launch_owner.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_launch_owner.py): 기존 transport record/immutable publication/CAS helper 공유. 기존 launch의 pre-use 검사 유지·새 journal/key/provider 없음.
+- [build_runtime_daemon_overlay.py](../../../scripts/build_runtime_daemon_overlay.py), [task_manager_supply.go.tmpl](../../../scripts/runtime-daemon/task_manager_supply.go.tmpl): pinned plugin 초기화가 fixed-root LocalSource를 한 번 등록. 초기화는 member/listener/authority 생성 없음.
+- [test_runtime_daemon_supply.py](../../../tests/test_runtime_daemon_supply.py), [local_linux_test.go](../../../packages/agent/native/daemonport/local_linux_test.go), [transport_linux_test.go](../../../packages/agent/native/installed/transport_linux_test.go): 신규 Python24/native leaf24·실제 local Go/Python/kernel IPC·중앙/OS/GPU fixture·root rename·loss/current/CAS32/owner 교체/두 barrier 경쟁을 구분.
+
+다음 운영 member enrollment/receipt·sandbox/app grouping/권한·전체 original manager 수명/복구→allocation/Open/
+scoped 설치→실제 GPU/LWS 정산/다중 노드→P2/P3·고정 전체 RC다. 완료한 protocol/capture/same-owner를 반복하지 않는다.
+
 ## v0.321 원래 daemon 공급 hook·불확실한 생성 자료 보존
 
 [설계](../../design/runtime-daemon-supply-v0321.md)/[검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json).

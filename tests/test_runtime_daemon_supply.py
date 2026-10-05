@@ -1,0 +1,450 @@
+"""Real Go/Python/pinned kernel IPC; original creator/current/mount/GPU fixtures."""
+
+import base64
+import os
+import socket
+import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+import test_runtime_cri_control as c
+import test_runtime_cri_first_create as first_f
+import test_runtime_cri_launch_owner as owner_f
+import test_runtime_cri_mount_inputs as mount_f
+from gpu_platform_agent import runtime_daemon_supply as module
+from gpu_platform_agent.runtime_cri_owner import CRIOwnerError
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_cri_transport import SocketPin, send
+from gpu_platform_agent.scoped_runc import DirectoryPin
+
+target = mount_f.target
+elf = mount_f.elf
+native_setup = mount_f.native_setup
+native_os = mount_f.native_os
+head = mount_f.head
+handler_setup = mount_f.handler_setup
+gpu_setup = mount_f.gpu_setup
+image_native = mount_f.image_native
+inputs = mount_f.inputs
+incoming = mount_f.incoming
+genesis = mount_f.genesis
+planned = mount_f.planned
+oracle = c.oracle
+original_go_manager = c.original_go_manager
+
+
+@contextmanager
+def supply_setup(planned, *, self_peer=False):
+    genesis, _, _, _, _, _, args = planned
+    with tempfile.TemporaryDirectory(prefix="gp-supply-", dir="/tmp") as directory:
+        with c.installed(genesis) as (unused, launch_listener, launch_path, receipt):
+            launch_listener.setblocking(False)
+            with (
+                socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as listener,
+                KernelProcessHandle(ShimIdentity.inspect_kernel(os.getpid())) as creator,
+                KernelProcessHandle(
+                    creator.inspect() if self_peer else ShimIdentity.inspect_kernel(genesis[4].pid)
+                ) as daemon,
+            ):
+                path = directory + "/source"
+                listener.bind(path)
+                os.chmod(path, 0o600)
+                listener.listen(8)
+                listener.setblocking(False)
+                source_root = Path(directory) / "source-records"
+                source_root.mkdir(mode=0o700)
+                launch_root = Path(directory) / "launch-records"
+                launch_root.mkdir(mode=0o700)
+                owner_f.namespace(source_root)
+                owner_f.namespace(launch_root)
+                original = c.command(genesis[4], operation="approved")
+                member = module.OriginalDaemonMember(
+                    "k8s.io",
+                    target=genesis[0],
+                    options=base64.b64decode(original["options"]),
+                    endpoint_reader=lambda: genesis[3].endpoint,
+                    handoff=genesis[1],
+                    factory=genesis[2],
+                    runtime_environment=args["runtime_environment"],
+                    archive=args["archive"],
+                    caller_executable_sha256=unused.caller_sha,
+                    argv_prefix=unused.argv_prefix,
+                    native_listener=unused.listener,
+                    native_path=unused.path,
+                    native_parent_pin=unused.parent_pin,
+                    native_socket_pin=unused.socket_pin,
+                    launch_listener=launch_listener,
+                    launch_path=launch_path,
+                    launch_parent_pin=DirectoryPin.capture(str(Path(launch_path).parent)),
+                    launch_socket_pin=SocketPin.capture(launch_path),
+                    launch_root=str(launch_root),
+                    creator=creator,
+                    group_origin=genesis[3],
+                )
+                owner = module.OriginalDaemonOwner(
+                    member,
+                    listener,
+                    path,
+                    DirectoryPin.capture(directory),
+                    SocketPin.capture(path),
+                    daemon_handle=daemon,
+                )
+                try:
+                    yield member, owner, listener, source_root, launch_root, receipt, original
+                finally:
+                    owner.close()
+                    member.close()
+                    if (
+                        member.control is not None
+                        and member.control.first is not None
+                        and member.control.first.node is not None
+                    ):
+                        member.control.first.node.handler.authority.close()
+
+
+@contextmanager
+def serving(owner, *, allow_rejection=False):
+    stop = threading.Event()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        task = pool.submit(owner.run, stop)
+        try:
+            until = time.monotonic() + 5
+            while not owner.running.locked():
+                assert not task.done() and time.monotonic() < until
+                stop.wait(0.001)
+            yield task
+        finally:
+            stop.set()
+            try:
+                task.result(timeout=15)
+            except CRIOwnerError:
+                assert allow_rejection
+
+
+def command(genesis, operation, **kwargs):
+    return c.command(genesis[4], operation=operation, **kwargs)
+
+
+@pytest.mark.parametrize("delay", [0, 5.2])
+def test_actual_local_source_publishes_same_owner_and_post_mount_first_factory(planned, delay):
+    genesis, _, root, _, source, _, _ = planned
+    with supply_setup(planned) as (member, owner, _, records, launch_records, receipt, original):
+        owner.publish(root=str(records))
+        record = records / "k8s.io" / (genesis[0].container_id + ".json")
+        before = record.read_bytes(), record.stat().st_ino
+        with serving(owner):
+            assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": False
+            }
+            assert member.begun and member.owner is None and not root.exists()
+            assert command(genesis, "supply-publish") == {"rejected": False}
+            assert member.owner.launch.approved == base64.b64decode(original["approved_create"])
+            assert member.control.input_plan is member.plan and not root.exists()
+            assert member.factory["creation_lease"] is genesis[2]["creation_lease"]
+            assert command(genesis, "supply-publish") == {"rejected": True}
+            if delay:
+                # Metadata silence > initial handshake bound is NOT peer death.
+                threading.Event().wait(delay)
+            assert command(genesis, "supply-finish") == {"rejected": False}
+            assert member.finished and not member.owner.closed
+            assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": True
+            }
+            assert (record.read_bytes(), record.stat().st_ino) == before
+        mount_f.mount(planned)  # TEST-owned rename, NOT actual mount/GPU evidence.
+        command(genesis, "installed-control", root=str(launch_records), namespace="k8s.io")
+        c.state(genesis[4], "prepared")
+        c.dispatch(genesis, receipt)
+        until = time.monotonic() + 10
+        while member.control.owner.completed < 1:
+            assert time.monotonic() < until
+            threading.Event().wait(0.005)
+        assert member.control.first.node is not None and member.control.owner.rejected == 1
+        assert member.control.first.node.handler.native.gpu_spec.program == member.plan.program
+        assert member.control.first.node.handler.authority.journal.state()["sequence"] == 0
+        command(genesis, "finish")
+        c.state(genesis[4], "finished-denied")
+        assert member.owner.launch.control is member.control
+        assert (
+            len(source.calls) == 4
+        )  # fixture initial capture + actual member + materialization x2
+
+
+@pytest.mark.parametrize(
+    "bad",
+    ["begin-reply", "publish-reply", "central-revoked", "endpoint", "factory", "program", "record"],
+)
+def test_source_loss_preserves_original_attempt_and_no_automatic_reenrollment(
+    planned, monkeypatch, bad
+):
+    genesis = planned[0]
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        send_original = module.send
+
+        def lost(channel, reply, limit):
+            if reply["state"] == ("begin" if bad == "begin-reply" else "publish"):
+                raise OSError("private response loss")
+            return send_original(channel, reply, limit)
+
+        if bad in {"begin-reply", "publish-reply"}:
+            monkeypatch.setattr(module, "send", lost)
+        with serving(
+            owner,
+            allow_rejection=bad in {"central-revoked", "endpoint", "factory", "program", "record"},
+        ):
+            result = command(genesis, "supply-begin", root=str(records), namespace="k8s.io")
+            if bad == "begin-reply":
+                assert result == {"rejected": True} and member.begun
+            else:
+                assert result == {"rejected": False}
+                if bad == "central-revoked":
+                    planned[5][0] = replace(planned[5][0], permission_current=False)
+                elif bad == "endpoint":
+                    member.endpoint_reader = lambda: None
+                elif bad == "factory":
+                    member.factory["clock"] = lambda: None
+                elif bad == "program":
+                    member.runtime_environment = {"untrusted": "changed"}
+                elif bad == "record":
+                    path = records / "k8s.io" / (genesis[0].container_id + ".json")
+                    path.chmod(0o644)
+                assert command(genesis, "supply-publish") == {"rejected": True}
+                assert command(genesis, "supply-publish") == {"rejected": True}
+                # Match the original TaskManager's deferred Finish on every
+                # failed Prepare. It closes ONLY the owned source connection;
+                # a lost ACK does not make the already consumed attempt reusable.
+                command(genesis, "supply-finish")
+            if bad in {"begin-reply", "publish-reply"}:
+                assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
+                    "rejected": True
+                }
+            assert member.control is None or (
+                not member.control.used and member.control.first is None
+            )
+            first_f.unclaimed(genesis)
+        if bad == "publish-reply":
+            assert member.owner is not None and member.attempted
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "peer",
+        "namespace",
+        "cid",
+        "profile",
+        "sequence",
+        "extra",
+        "rights",
+        "begin-again",
+        "finish-type",
+    ],
+)
+def test_source_foreign_or_malformed_control_never_enrolls_native_authority(planned, bad):
+    with supply_setup(planned, self_peer=bad != "peer") as (member, owner, listener, _, _, _, _):
+        query = {
+            "profile": module.PROFILE,
+            "sequence": 0,
+            "operation": "begin",
+            "namespace": "k8s.io",
+            "container_id": member.target.container_id,
+        }
+        if bad == "namespace":
+            query["namespace"] = "foreign"
+        if bad == "cid":
+            query["container_id"] = "b" * 64
+        if bad == "profile":
+            query["profile"] = "foreign"
+        if bad == "sequence":
+            query["sequence"] = False
+        if bad == "extra":
+            query["allocation_current"] = True
+        with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
+            client.settimeout(10)
+            client.connect(owner.path)
+            channel, _ = listener.accept()
+            with (
+                channel,
+                ThreadPoolExecutor(max_workers=1) as pool,
+                open("/dev/null", "rb") as null,
+            ):
+                work = pool.submit(owner.handle, channel)
+                send(client, query, module.LIMIT, fds=(null.fileno(),) if bad == "rights" else ())
+                if bad in {"begin-again", "finish-type"}:
+                    assert client.recv(module.LIMIT)
+                    query["sequence"] = 1
+                    if bad == "finish-type":
+                        query["operation"], query["failed"] = "finish", 0
+                    send(client, query, module.LIMIT)
+                with pytest.raises(module.DaemonSupplyError):
+                    work.result(timeout=10)
+        assert member.owner is None and member.control is None
+        first_f.unclaimed(planned[0])
+
+
+def test_finish_after_revocation_drains_metadata_not_launch_owner_or_credit(planned):
+    with supply_setup(planned, self_peer=True) as (member, owner, listener, _, _, _, _):
+        with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
+            client.settimeout(10)
+            client.connect(owner.path)
+            channel, _ = listener.accept()
+            with channel, ThreadPoolExecutor(max_workers=1) as pool:
+                work = pool.submit(owner.handle, channel)
+                query = {
+                    "profile": module.PROFILE,
+                    "sequence": 0,
+                    "operation": "begin",
+                    "namespace": "k8s.io",
+                    "container_id": member.target.container_id,
+                }
+                send(client, query, module.LIMIT)
+                assert client.recv(module.LIMIT)
+                planned[5][0] = replace(planned[5][0], permission_current=False)
+                query |= {"sequence": 1, "operation": "finish", "failed": True}
+                send(client, query, module.LIMIT)
+                assert client.recv(module.LIMIT)
+                work.result(timeout=10)
+        assert member.finished and member.begun and member.owner is None
+        first_f.unclaimed(planned[0])
+
+
+def test_source_record_32_cas_and_same_retained_member_after_owner_restart(planned):
+    with supply_setup(planned) as (member, owner, listener, records, _, _, _):
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            hashes = list(pool.map(lambda _: owner.publish(root=str(records)), range(32)))
+        path = records / "k8s.io" / (member.target.container_id + ".json")
+        before = path.read_bytes(), path.stat().st_ino
+        assert len(set(hashes)) == 1
+        member.begin()
+        owner.close()  # SAME original member/held source identity, not full daemon crash.
+        restored = module.OriginalDaemonOwner(
+            member,
+            listener,
+            owner.path,
+            owner.parent_pin,
+            owner.socket_pin,
+            daemon_handle=owner.daemon_handle,
+        )
+        try:
+            assert restored.publish(root=str(records)) == hashes[0]
+            assert (path.read_bytes(), path.stat().st_ino) == before
+            with pytest.raises(module.DaemonSupplyError):
+                member.begin()
+            assert member.begun and not member.attempted and member.owner is None
+            first_f.unclaimed(planned[0])
+        finally:
+            restored.close()
+
+
+def test_source_member_32_competing_begins_never_reenroll(planned):
+    with supply_setup(planned) as (member, _, _, _, _, _, _):
+
+        def begin(_):
+            try:
+                member.begin()
+                return True
+            except module.DaemonSupplyError:
+                return False
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            assert sum(pool.map(begin, range(32))) == 1
+        assert member.begun and not member.attempted and member.owner is None
+        first_f.unclaimed(planned[0])
+
+
+def test_finish_ack_loss_retains_same_published_owner_and_original_history(planned, monkeypatch):
+    genesis = planned[0]
+    with supply_setup(planned) as (member, owner, _, records, launch_records, _, _):
+        owner.publish(root=str(records))
+        with serving(owner):
+            assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": False
+            }
+            assert command(genesis, "supply-publish") == {"rejected": False}
+            path = launch_records / "k8s.io" / (member.target.container_id + ".json")
+            before = path.read_bytes(), path.stat().st_ino
+            send_original = module.send
+
+            def lost(channel, value, limit):
+                if value["state"] == "finish":
+                    raise OSError("private ACK loss")
+                return send_original(channel, value, limit)
+
+            monkeypatch.setattr(module, "send", lost)
+            assert command(genesis, "supply-finish") == {"rejected": True}
+            assert command(genesis, "supply-finish") == {"rejected": True}
+            assert member.finished and not member.owner.closed and not member.control.used
+            assert (path.read_bytes(), path.stat().st_ino) == before
+            first_f.unclaimed(genesis)
+
+
+def test_current_cannot_observe_half_prepared_owner_before_service_activation(planned, monkeypatch):
+    genesis = planned[0]
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        published, continue_, checking = threading.Event(), threading.Event(), threading.Event()
+        publish = module.OriginalLaunchOwner.publish
+
+        def paused(self, *args, **kwargs):
+            value = publish(self, *args, **kwargs)
+            published.set()
+            assert continue_.wait(10)  # TEST pause inside original metadata publication.
+            return value
+
+        monkeypatch.setattr(module.OriginalLaunchOwner, "publish", paused)
+        with serving(owner), ThreadPoolExecutor(max_workers=2) as pool:
+            assert command(genesis, "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": False
+            }
+            preparation = pool.submit(command, genesis, "supply-publish")
+            try:
+                assert published.wait(10) and member.owner is not None and member.thread is None
+
+                def current():
+                    checking.set()
+                    member.current()
+
+                check_ = pool.submit(current)
+                assert checking.wait(5)
+                threading.Event().wait(0.2)
+                assert not check_.done()
+            finally:
+                continue_.set()
+            assert preparation.result(timeout=15) == {"rejected": False}
+            check_.result(timeout=15)
+            assert member.thread.is_alive() and not member.errors
+            assert command(genesis, "supply-finish") == {"rejected": False}
+            first_f.unclaimed(genesis)
+
+
+def test_source_publication_takes_metadata_before_original_creator_lease(planned, monkeypatch):
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        started, entered = threading.Event(), threading.Event()
+        publish_record = module.publish_record
+
+        def traced(*args, **kwargs):
+            entered.set()
+            return publish_record(*args, **kwargs)
+
+        monkeypatch.setattr(module, "publish_record", traced)
+
+        def publish():
+            started.set()
+            return owner.publish(root=str(records))
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with member.mutex:
+                work = pool.submit(publish)
+                assert started.wait(5)
+                # Global publication acquires the original creator lease. It
+                # MUST NOT run until this metadata lock can be acquired first.
+                assert not entered.wait(0.2)
+            assert work.result(timeout=15)
+        assert entered.is_set() and not member.begun
+        first_f.unclaimed(planned[0])

@@ -7,6 +7,7 @@ import (
 	"github.com/containerd/containerd/v2/core/runtime"
 	"github.com/containerd/typeurl/v2"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/anypb"
 )
 
 const OriginalRuntime = "io.containerd.gpu-platform.v1"
@@ -20,6 +21,20 @@ const GPUApplication = "gpu-application"
 type OriginalCreatePolicy struct {
 	Role    string
 	Options *options.Options
+}
+
+// ValidateOriginalPolicy checks independently supplied settings BEFORE any
+// bundle/shim preparation. It reuses the SAME native settings profile and is
+// not an incoming request approval or an allocation/current authority.
+func ValidateOriginalPolicy(policy OriginalCreatePolicy) error {
+	if policy.Role != GPUApplication || policy.Options == nil || proto.Size(policy.Options) > 32768 {
+		return rejected
+	}
+	value, err := anypb.New(policy.Options)
+	if err != nil {
+		return rejected
+	}
+	return validateNativeRequest(&task.CreateTaskRequest{Options: value})
 }
 
 // OriginalCreate is an immutable compiled snapshot of ORIGINAL daemon inputs.

@@ -97,112 +97,133 @@ class OriginalLaunchOwner(_ListenerOwner):
                 check(hashlib.sha256(file_bytes(fd, 65536)).hexdigest() == digest)
 
     def client_record(self, namespace):
-        """Compile installation transport only; no source epoch/policy/grant."""
         try:
-            self._current()
-            self.launch._current()  # only BEFORE first use, never new enrollment
-            check(
-                type(namespace) is str
-                and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}", namespace)
-            )
-            original = self.creator.inspect()
-            control = self.launch.control
-            cid, bundle = control.target.container_id, control.handoff["directory"]
-            check(re.fullmatch(r"[0-9a-f]{64}", cid) and bundle.rsplit("/", 1)[-1] == cid)
-            check(len(self.path.encode()) <= 107)
-            parent, name = self.path.rsplit("/", 1)
-            with opened(parent, directory=True) as fd:
-                self.parent_pin.matches(fd)
-                self.socket_pin.matches(fd, name)
-                socket = os.stat(name, dir_fd=fd, follow_symlinks=False)
-                namespaces = [
-                    pin(os.stat(f"/proc/{original.pid}/ns/{n}")) for n in ("mnt", "pid", "user")
-                ]
-                record = dict(
-                    profile=PROFILE,
-                    namespace=namespace,
-                    container_id=cid,
-                    bundle=bundle,
-                    endpoint=self.path,
-                    parent=pin(os.fstat(fd)),
-                    socket=pin(socket) | {"changed_ns": socket.st_ctime_ns},
-                    peer_pid=original.pid,
-                    peer_start_ticks=original.start_ticks,
-                    peer_boot_id=original.boot_id,
-                    peer_executable_sha256=original.executable_sha256,
-                    peer_namespaces=namespaces,
-                )
-            check(self.creator.inspect() == original)
             self.launch._current()
-            return record
+            control = self.launch.control
+            return transport_record(
+                self,
+                self.creator,
+                namespace,
+                control.target.container_id,
+                control.handoff["directory"],
+            )
         except Exception:
             raise LaunchOwnerError() from None
 
     def publish(self, namespace, *, root=ROOT):
-        """Original creation lease + exclusive complete immutable publication.
+        control = self.launch.control
+        return publish_record(
+            self,
+            namespace,
+            root=root,
+            target=control.target,
+            creation_lease=control.factory["creation_lease"],
+        )
 
-        Namespace directory must already be installed private0700. CAS accepts
-        exact existing bytes only. Any partial/lost durability stays in place;
-        no rewrite/unlink/re-enrollment or allocation/key creation on retry.
-        """
-        try:
-            control = self.launch.control
-            with control.factory["creation_lease"](control.target):
-                raw = wire(self.client_record(namespace))
-                check(0 < len(raw) <= 65536)
-                root_pin = DirectoryPin.capture(root)
-                directory = root + "/" + namespace
-                name = control.target.container_id + ".json"
-                # Validate the original destination BEFORE any publication.
-                # A later tuple check must not leave a second routing record.
-                check(self.published is None or self.published[0] == directory + "/" + name)
-                with opened(directory, directory=True) as fd:
-                    info = os.fstat(fd)
-                    check(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700)
-                    with opened(root, directory=True) as current_root:
-                        root_pin.matches(current_root)
-                        check(stat.S_IMODE(os.fstat(current_root).st_mode) == 0o700)
-                    directory_pin = DirectoryPin.capture(directory)
-                    directory_pin.matches(fd)
-                    temporary = ".launch-" + uuid4().hex
-                    leaf = os.open(
-                        temporary,
-                        os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
-                        0o600,
-                        dir_fd=fd,
-                    )
+
+def transport_record(self, creator, namespace, cid, bundle):
+    """Compile installation transport only; no source epoch/policy/grant."""
+    try:
+        self._current()
+        check(
+            type(namespace) is str and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}", namespace)
+        )
+        original = creator.inspect()
+        check(re.fullmatch(r"[0-9a-f]{64}", cid) and bundle.rsplit("/", 1)[-1] == cid)
+        check(len(self.path.encode()) <= 107)
+        parent, name = self.path.rsplit("/", 1)
+        with opened(parent, directory=True) as fd:
+            self.parent_pin.matches(fd)
+            self.socket_pin.matches(fd, name)
+            socket = os.stat(name, dir_fd=fd, follow_symlinks=False)
+            namespaces = [
+                pin(os.stat(f"/proc/{original.pid}/ns/{n}")) for n in ("mnt", "pid", "user")
+            ]
+            record = dict(
+                profile=PROFILE,
+                namespace=namespace,
+                container_id=cid,
+                bundle=bundle,
+                endpoint=self.path,
+                parent=pin(os.fstat(fd)),
+                socket=pin(socket) | {"changed_ns": socket.st_ctime_ns},
+                peer_pid=original.pid,
+                peer_start_ticks=original.start_ticks,
+                peer_boot_id=original.boot_id,
+                peer_executable_sha256=original.executable_sha256,
+                peer_namespaces=namespaces,
+            )
+        check(creator.inspect() == original)
+        self._current()
+        return record
+    except Exception:
+        raise LaunchOwnerError() from None
+
+
+def publish_record(self, namespace, *, root, target, creation_lease):
+    """Original creation lease + exclusive complete immutable publication.
+
+    Namespace directory must already be installed private0700. CAS accepts
+    exact existing bytes only. Any partial/lost durability stays in place;
+    no rewrite/unlink/re-enrollment or allocation/key creation on retry.
+    """
+    try:
+        with creation_lease(target):
+            raw = wire(self.client_record(namespace))
+            check(0 < len(raw) <= 65536)
+            root_pin = DirectoryPin.capture(root)
+            directory = root + "/" + namespace
+            name = target.container_id + ".json"
+            # Validate the original destination BEFORE any publication.
+            # A later tuple check must not leave a second routing record.
+            check(self.published is None or self.published[0] == directory + "/" + name)
+            with opened(directory, directory=True) as fd:
+                info = os.fstat(fd)
+                check(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700)
+                with opened(root, directory=True) as current_root:
+                    root_pin.matches(current_root)
+                    check(stat.S_IMODE(os.fstat(current_root).st_mode) == 0o700)
+                directory_pin = DirectoryPin.capture(directory)
+                directory_pin.matches(fd)
+                temporary = ".launch-" + uuid4().hex
+                leaf = os.open(
+                    temporary,
+                    os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                    0o600,
+                    dir_fd=fd,
+                )
+                try:
+                    with os.fdopen(leaf, "wb", closefd=False) as stream:
+                        stream.write(raw)
+                        stream.flush()
+                        os.fsync(leaf)
                     try:
-                        with os.fdopen(leaf, "wb", closefd=False) as stream:
-                            stream.write(raw)
-                            stream.flush()
-                            os.fsync(leaf)
-                        try:
-                            os.link(
-                                temporary, name, src_dir_fd=fd, dst_dir_fd=fd, follow_symlinks=False
-                            )
-                        except FileExistsError:
-                            pass  # exact original bytes checked after temp cleanup
-                        os.fsync(fd)
-                    finally:
-                        os.close(leaf)
-                        os.unlink(temporary, dir_fd=fd)  # only owned temp, never original record
-                        os.fsync(fd)
-                    path = directory + "/" + name
-                    with opened(path, directory=False) as record_fd:
-                        check(file_bytes(record_fd, 65536) == raw)
-                        identity = file_identity(os.fstat(record_fd))
-                    current = (
-                        path,
-                        hashlib.sha256(raw).hexdigest(),
-                        identity,
-                        root,
-                        root_pin,
-                        directory,
-                        directory_pin,
-                    )
-                    check(self.published is None or self.published == current)
-                    self.published = current
-                self._current()
-                return current[1]
-        except Exception:
-            raise LaunchOwnerError() from None
+                        os.link(
+                            temporary, name, src_dir_fd=fd, dst_dir_fd=fd, follow_symlinks=False
+                        )
+                    except FileExistsError:
+                        pass  # exact original bytes checked after temp cleanup
+                    os.fsync(fd)
+                finally:
+                    os.close(leaf)
+                    os.unlink(temporary, dir_fd=fd)  # only owned temp, never original record
+                    os.fsync(fd)
+                path = directory + "/" + name
+                with opened(path, directory=False) as record_fd:
+                    check(file_bytes(record_fd, 65536) == raw)
+                    identity = file_identity(os.fstat(record_fd))
+                current = (
+                    path,
+                    hashlib.sha256(raw).hexdigest(),
+                    identity,
+                    root,
+                    root_pin,
+                    directory,
+                    directory_pin,
+                )
+                check(self.published is None or self.published == current)
+                self.published = current
+            self._current()
+            return current[1]
+    except Exception:
+        raise LaunchOwnerError() from None

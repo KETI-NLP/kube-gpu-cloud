@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.321:** [원래 daemon 공급 hook·생성 불확실성 보존](../../design/runtime-daemon-supply-v0321.md)과
+**최신 v0.322:** [원래 daemon 공급 통신→같은 Python owner](../../design/runtime-daemon-bridge-v0322.md)와
+[검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json). 고정 plugin LocalSource·원래 pinned kernel IPC와
+같은 중앙 program/archive capture/PreCreateControl/launch/first factory를 연결한다. 기존 회계/key/journal을 재사용한다.
+native 검증 leaf261/race·upstream 실제 메서드 연결 leaf10·두 architecture static daemon/shim·fresh offline console27/
+wheel-only23module/558payload다. 관련432통과·실패/오류/건너뜀0이며 전체8,357은 수집만이다.
+actual pilot/GPU/보존35DB 변경0·첫 팀 배포판 미완료다. 운영 member enrollment/endpoint receipt·sandbox/app 구분/
+grouping·전체 manager 수명/복구→allocation/Open/scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→P2/P3/RC가 남는다.
+fixture/root rename/metadata ACK는 실제 권위/물리 반환/정산 수용이 아니다. 완료한 조립·같은 승인은 반복하지 않는다.
+
+**v0.321 이력:** [원래 daemon 공급 hook·생성 불확실성 보존](../../design/runtime-daemon-supply-v0321.md)과
 [검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json). 실제 TaskManager의 원래 Source/Session→같은
 compiler/owner 공급을 연결하고 전용 생성 오류의 조기 정리/downgrade 재시도를 막았다.
 관련165·native 검증 leaf237/race·upstream 실제 메서드 연결 leaf9·두 architecture 전체 daemon/shim static ELF다.

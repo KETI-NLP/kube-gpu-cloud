@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.322 [원래 daemon 공급 통신→같은 Python owner](runtime-daemon-bridge-v0322.md)는
+고정 plugin의 LocalSource·원래 kernel-pinned 통신·기존 중앙 program/archive capture와 first owner를 연결한다.
+새 양성 권한 provider/allocator/회계/key/journal/SQL/console은 없고 기존 CAS/current/lease/one-attempt를 유지한다.
+준비 중간 owner 가시성과 metadata→creator lease 잠금 순서를 barrier 시험으로 검사했다.
+metadata 침묵/Finish/ACK/pidfd를 GPU 반환/Unknown 해제로 올리지 않는다. source owner 교체는 같은 process/member다.
+native 검증 leaf261/race·upstream 연결 leaf10·두 architecture static daemon/shim·offline console27/wheel-only
+23module/558payload·전체8,357 수집만과 관련 회귀의 최종 결과는
+[검증](../evidence/runtime-daemon-bridge-v0322-2026-10-05.json)을 우선한다. actual pilot/GPU/보존35DB 변경0다.
+다음은 원래 운영 member enrollment/endpoint receipts·sandbox/app grouping/권한·전체 manager 수명/복구→
+allocation/Open/offline scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→동일 offline P2/P3·고정 전체 RC다.
+완료한 transport/capture/same-owner 조립·동일 승인은 반복하지 않으며 선택 기능으로 종료를 미루지 않는다.
+
+## v0.321 이력
+
 2026-10-05 v0.321 [원래 daemon 공급 hook·생성 불확실성 보존](runtime-daemon-supply-v0321.md)은
 실제 TaskManager 생성 단계에 기존 compiler/owner를 연결하고 생성 오류의 무조건 정리/downgrade 재전송을
 전용 source session에서 분리한다. 동일 current/원래 lease/one-attempt·기존 journal/중앙 회계를 유지한다.

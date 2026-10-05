@@ -18,6 +18,29 @@ func setControlDeadline(connection *net.UnixConn, ctx context.Context) error {
 	return connection.SetDeadline(deadline)
 }
 
+// ExchangeOriginal is a single bounded metadata exchange on an ORIGINAL
+// installer-connected peer. Current brackets I/O. No reconnect, grant, native
+// cancellation or accounting. Owner MUST serialize exchanges on the connection.
+func ExchangeOriginal(ctx context.Context, connection *net.UnixConn, query map[string]interface{}, limit int, current func() error) (map[string]interface{}, error) {
+	if ctx == nil || ctx.Err() != nil || connection == nil || current == nil || limit <= 0 || limit > 65536 || current() != nil {
+		return nil, rejected
+	}
+	raw, err := canonical(query)
+	if err != nil || len(raw) == 0 || len(raw) > limit || setControlDeadline(connection, ctx) != nil {
+		return nil, rejected
+	}
+	stop := context.AfterFunc(ctx, func() { connection.SetDeadline(time.Now()) })
+	defer stop()
+	if n, err := connection.Write(raw); err != nil || n != len(raw) {
+		return nil, rejected
+	}
+	response, err := receiveCanonical(connection, limit)
+	if err != nil || ctx.Err() != nil || current() != nil {
+		return nil, rejected
+	}
+	return response, nil
+}
+
 // One bounded canonical record; all received rights closed with CLOEXEC even
 // on truncation/rejection. Shared by original launch and control, not authority.
 func receiveCanonical(connection *net.UnixConn, limit int) (map[string]interface{}, error) {

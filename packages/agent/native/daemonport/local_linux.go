@@ -1,0 +1,167 @@
+package daemonport
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"path/filepath"
+	"strings"
+	"sync"
+
+	"github.com/containerd/containerd/api/types/runc/options"
+	"google.golang.org/protobuf/proto"
+	"gpu-platform-runtime-native/crihook"
+	"gpu-platform-runtime-native/installed"
+)
+
+const SupplyProfile = "gpu-platform-runtime-original-daemon-supply/v1"
+const SupplyRoot = "/var/lib/gpu-platform/runtime-custody/daemon-supply"
+
+// LocalSource is installed explicitly on the original TaskManager. The SAME
+// pinned native record transport reaches its original Python member/owner.
+// It never registers an incoming member or supplies allocation/fence authority.
+type LocalSource struct{ root string }
+
+func NewLocalSource(root string) (*LocalSource, error) {
+	if root == "/" || !filepath.IsAbs(root) || filepath.Clean(root) != root || strings.ContainsRune(root, 0) {
+		return nil, Rejected
+	}
+	return &LocalSource{root: root}, nil // no discovery, bind or enrollment
+}
+
+type localSession struct {
+	mutex        sync.Mutex
+	connection   supplyConnection
+	scope        Scope
+	policy       crihook.OriginalCreatePolicy
+	sequence     uint64
+	lost, closed bool
+}
+
+type supplyConnection interface {
+	Bundle() string
+	Exchange(context.Context, map[string]interface{}, int) (map[string]interface{}, error)
+	Close()
+}
+
+func (s *localSession) exchange(ctx context.Context, operation string, extra map[string]interface{}) (map[string]interface{}, error) {
+	if s.closed || s.lost || ctx == nil || ctx.Err() != nil {
+		return nil, Rejected
+	}
+	query := map[string]interface{}{"profile": SupplyProfile, "sequence": s.sequence, "operation": operation, "namespace": s.scope.Namespace, "container_id": s.scope.ID}
+	for k, v := range extra {
+		query[k] = v
+	}
+	s.sequence++
+	raw, err := json.Marshal(query)
+	if err != nil {
+		s.lost = true
+		return nil, Rejected
+	}
+	hash := sha256.Sum256(raw)
+	reply, err := s.connection.Exchange(ctx, query, 65536)
+	if err != nil || reply["profile"] != SupplyProfile || reply["request_sha256"] != hex.EncodeToString(hash[:]) || reply["state"] != operation {
+		s.lost = true
+		return nil, Rejected
+	}
+	want := 3
+	if operation == "begin" {
+		want = 5
+	}
+	if len(reply) != want {
+		s.lost = true
+		return nil, Rejected
+	}
+	return reply, nil
+}
+
+func (s *LocalSource) Begin(ctx context.Context, scope Scope) (Session, error) {
+	if s == nil || ctx == nil || ctx.Err() != nil || !namespacePattern.MatchString(scope.Namespace) || !containerPattern.MatchString(scope.ID) {
+		return nil, Rejected
+	}
+	conn, err := installed.OpenPinned(ctx, s.root, scope.Namespace, scope.ID)
+	if err != nil {
+		return nil, Rejected
+	}
+	member := &localSession{connection: conn, scope: scope}
+	failed := true
+	defer func() {
+		if failed {
+			conn.Close()
+		}
+	}()
+	if member.initialize(ctx) != nil {
+		return nil, Rejected
+	}
+	failed = false
+	return member, nil
+}
+
+func (member *localSession) initialize(ctx context.Context) error {
+	reply, err := member.exchange(ctx, "begin", nil)
+	if err != nil || reply["role"] != crihook.GPUApplication {
+		return Rejected
+	}
+	encoded, ok := reply["options"].(string)
+	if !ok || len(encoded) > 43692 {
+		return Rejected
+	}
+	raw, err := base64.StdEncoding.Strict().DecodeString(encoded)
+	if err != nil || len(raw) == 0 || len(raw) > 32768 || base64.StdEncoding.EncodeToString(raw) != encoded {
+		return Rejected
+	}
+	opts := new(options.Options)
+	if proto.Unmarshal(raw, opts) != nil {
+		return Rejected
+	}
+	member.policy = crihook.OriginalCreatePolicy{Role: crihook.GPUApplication, Options: opts}
+	if crihook.ValidateOriginalPolicy(member.policy) != nil {
+		return Rejected
+	}
+	return nil
+}
+
+func (s *localSession) Current(ctx context.Context) error {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+	_, err := s.exchange(ctx, "current", nil)
+	return err
+}
+
+func (s *localSession) Policy() (crihook.OriginalCreatePolicy, error) {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+	if s.closed || s.lost || s.policy.Options == nil {
+		return crihook.OriginalCreatePolicy{}, Rejected
+	}
+	return crihook.OriginalCreatePolicy{Role: s.policy.Role, Options: proto.Clone(s.policy.Options).(*options.Options)}, nil
+}
+
+func (s *localSession) Publish(ctx context.Context, compiled *crihook.OriginalCreate) error {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+	if compiled == nil {
+		return Rejected
+	}
+	r := compiled.Request()
+	if r.ID != s.scope.ID || r.Bundle != s.connection.Bundle() {
+		return Rejected
+	}
+	_, err := s.exchange(ctx, "publish", map[string]interface{}{"approved_create": base64.StdEncoding.EncodeToString(compiled.Wire())})
+	return err
+}
+
+func (s *localSession) Finish(ctx context.Context, outcome error) error {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+	if s.closed {
+		return Rejected
+	}
+	defer s.connection.Close()
+	// Lost transport is NEVER reconnected/replayed to manufacture an ACK.
+	_, err := s.exchange(ctx, "finish", map[string]interface{}{"failed": outcome != nil})
+	s.closed = true
+	return err
+}

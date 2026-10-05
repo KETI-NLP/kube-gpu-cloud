@@ -1,5 +1,26 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.322 [원래 daemon 공급 통신→같은 Python owner](../../design/runtime-daemon-bridge-v0322.md)의 final proof는
+`/tmp/gp322.accept.2U3cOVcO`0700이다. [검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json)의 frozen15,
+native leaf261/race·upstream 연결 leaf10·whole8,357 수집만·static daemon/shim과 fresh offline 설치 증거를 우선한다.
+초기 `/tmp/gp322.QRZIkH4g`·중간 `/tmp/gp322.final.8wZ2y9ys`는 최종 합계가 아니다.
+plugin은 fixed-root LocalSource를 등록하지만 운영 member/listener/endpoint receipt/kernel handles는 원래 installer가
+독립 공급해야 한다. 미등록 대상은 NewBundle 전에 거절하며 incoming CID/labels로 enrollment하지 않는다.
+공유 metadata mutex→원래 creator lease 순서·잠금 전 PID 검사·원래 lease를 native 대기 전에 놓는 규칙을 유지한다.
+통신 침묵은 native failure/peer death가 아니며 Finish/ACK 유실은 같은 owner/control/원문/Unknown을 지우지 않는다.
+Close는 accepted calls를 drain하고 owned duplicate/held scope만 닫는다. 전체 node/authority/history는 원래 manager 소유다.
+같은 process/member/held handles의 source owner 교체는 전체 crash 복구가 아니며 기존 bootstrap/journal 수명이 필요하다.
+시험만의 idle source connection 정체와 actual native effect를 구분한다. 해당 PID SIGINT 진단은 로컬 합성 시험에만 적용했고
+host ptrace 설정/원래 권한 검사/실제 GPU는 변경하지 않았다. 중단 run은 최종에 더하지 않는다.
+SQL001..062/uv.lock/원본11/동결45/capture/raw/기존 Go manifests는 보존한다. local DB는 새 /tmp PG만 사용한다.
+최종 actual host audit의 이번 fixture pytest·새 /tmp PG 잔여0·무관한 pytest1은 보존했고 무관한 프로세스 변경0이다.
+actual pilot 접촉/변경·node exec/권한 변경/runtime restart/Secret·자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0다.
+과거 v0312 GET의 선언 v0259는 이번 재조회가 아니다. 다음 운영 member/receipt·sandbox/app grouping/권한·전체 manager
+수명/복구와 allocation/Open/scoped 설치의 exact 영향/권한/자격 목적지/restart/rollback은 기존 승인과 대조한다.
+완료한 protocol/capture/same-owner 조립·동일 승인은 반복하지 않는다. 첫 팀 배포판은 미완료다.
+
+## v0.321 이력
+
 v0.321 [원래 daemon 공급 hook·불확실한 생성 자료 보존](../../design/runtime-daemon-supply-v0321.md)의 final proof는
 `/tmp/gp321.0l9dcYe3`0700이다. [검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json)의 관련165/
 native 검증 leaf237·upstream 연결 leaf9·전체8,333 수집만·두 architecture 전체 daemon/shim ELF를 우선한다.

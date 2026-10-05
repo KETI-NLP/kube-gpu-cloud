@@ -16,6 +16,17 @@ type originalCreateSupply struct {
 	used   bool
 }
 
+// Plugin initialization installs the fixed ORIGINAL transport before admission.
+// No record/member/listener/provider is created or discovered. An unenrolled
+// CID still fails BEFORE NewBundle; normal runtimes never consult this source.
+func installOriginalDaemonSource(manager *TaskManager) (*TaskManager, error) {
+	source, err := daemonport.NewLocalSource(daemonport.SupplyRoot)
+	if err != nil || manager.SetOriginalCreateSource(source) != nil {
+		return nil, daemonport.Rejected
+	}
+	return manager, nil
+}
+
 // SetOriginalCreateSource installs ONCE, before the first dedicated-runtime
 // Create. The same original provider owns independent membership/current,
 // creator leases, listeners/held identities/launch owner and journal lifetime.

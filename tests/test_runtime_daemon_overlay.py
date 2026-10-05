@@ -23,6 +23,7 @@ def test_transform_requires_the_exact_original_source_and_generation_order(upstr
     raw = (upstream / "core/runtime/v2/task_manager.go").read_bytes()
     result = transform(raw)
     assert hashlib.sha256(raw).hexdigest() == PIN
+    assert b"return installOriginalDaemonSource(&TaskManager{" in result
     create = result[
         result.index(b"func (m *TaskManager) Create(") : result.index(b"// Get a specific task")
     ]
@@ -78,6 +79,8 @@ def test_generation_keeps_original_cache_bytes_and_records_no_actual_acceptance(
     overlay = json.loads((output / "overlay.json").read_bytes())["Replace"]
     assert len(overlay) == 2 and original.read_bytes() == before
     assert not manifest["actual_installation_or_GPU_accepted"]
+    assert manifest["plugin_initialization_installs_fixed_root_pinned_LocalSource"]
+    assert manifest["installer_enrolled_members_still_required"]
     assert not manifest["source_is_allocation_fence_or_physical_release"]
     assert not manifest["dedicated_runtime_version_downgrade_retry"]
     assert output.stat().st_mode & 0o777 == 0o700

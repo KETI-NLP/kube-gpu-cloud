@@ -186,6 +186,23 @@ func TestGPUOriginalSourceInstallationOnceAndOtherRuntimeDoesNotUseIt(t *testing
 	}
 }
 
+func TestGPUOriginalPluginInitializationInstallsOnlyPinnedTransport(t *testing.T) {
+	m := &TaskManager{}
+	installed, err := installOriginalDaemonSource(m)
+	if err != nil || installed != m || m.originalSupply.used {
+		t.Fatal("original plugin initialization")
+	}
+	if _, ok := m.originalSupply.source.(*daemonport.LocalSource); !ok {
+		t.Fatal("not the original pinned transport")
+	}
+	if _, err := installOriginalDaemonSource(m); err != daemonport.Rejected {
+		t.Fatal("source replaced by initialization replay")
+	}
+	if _, err := installOriginalDaemonSource(nil); err != daemonport.Rejected {
+		t.Fatal("nil manager accepted")
+	}
+}
+
 func TestGPUOriginalActualTaskManagerActivationPublicationRPCRetention(t *testing.T) {
 	for _, loss := range []string{"success", "activation", "current", "publication", "NotImplemented", "native-unknown", "finish-unknown"} {
 		t.Run(loss, func(t *testing.T) {

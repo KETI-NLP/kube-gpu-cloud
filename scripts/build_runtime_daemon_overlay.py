@@ -1,8 +1,9 @@
 """Build a fail-closed supply overlay for the EXACT original containerd source.
 
 Build artifact generation only. Never edits the module cache, running daemon,
-node configuration, credential, original Go manifests or deployment. The actual
-installer must provide the original source; no source is auto-discovered here.
+node configuration, credential, original Go manifests or deployment. Plugin
+initialization installs the fixed-root pinned transport; the original installer
+must enroll members/listeners/receipts. No source authority is auto-discovered.
 """
 
 import argparse
@@ -47,6 +48,20 @@ def transform(raw):
     replace(
         "type TaskManager struct {",
         "type TaskManager struct {\n\toriginalSupply originalCreateSupply",
+    )
+    replace(
+        """return &TaskManager{
+				root:    root,
+				state:   state,
+				manager: shimManager,
+				mounts:  mounts,
+			}, nil""",
+        """return installOriginalDaemonSource(&TaskManager{
+				root:    root,
+				state:   state,
+				manager: shimManager,
+				mounts:  mounts,
+			})""",
     )
     replace(
         "(_ runtime.Task, retErr error) {\n\tbundle, err := NewBundle",
@@ -153,6 +168,9 @@ def generate(upstream, output, go, *, project_root=None):
         "generated_build_mod_sha256": sha((output / "build.mod").read_bytes()),
         "generated_build_sum_sha256": sha((output / "build.sum").read_bytes()),
         "source_required_before_dedicated_runtime_Create": True,
+        "plugin_initialization_installs_fixed_root_pinned_LocalSource": True,
+        "source_root": "/var/lib/gpu-platform/runtime-custody/daemon-supply",
+        "installer_enrolled_members_still_required": True,
         "begin_before_original_NewBundle": True,
         "publish_after_System_activation_shim_start_features_before_Task_Create": True,
         "dedicated_runtime_uncertainty_retains_original_bundle_mounts_shim": True,

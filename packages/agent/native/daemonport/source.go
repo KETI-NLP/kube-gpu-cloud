@@ -72,7 +72,7 @@ func Begin(ctx context.Context, source Source, scope Scope) (pending *Pending, e
 		return nil, Rejected
 	}
 	policy, err := session.Policy()
-	if err != nil || policy.Role != crihook.GPUApplication || policy.Options == nil {
+	if err != nil || crihook.ValidateOriginalPolicy(policy) != nil {
 		return nil, Rejected // No automatic sandbox/CPU or default provider.
 	}
 	policy.Options = proto.Clone(policy.Options).(*options.Options)

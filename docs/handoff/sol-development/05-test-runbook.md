@@ -1,5 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.322 [설계](../../design/runtime-daemon-bridge-v0322.md)/[검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json):
+최종 source15·관련16파일432/432/432·실패/오류/건너뜀0이다. `/tmp/gp322.accept.2U3cOVcO`의 비중복176/256 두
+JUnit/terminal exit0/hash를 대조한다. 경고3/4는 기존 deprecation·직렬화 fixture·multithreaded fork 경고를 별도 기록한다.
+전체350파일8,357은 수집만이다. 신규 supply24는 실제 Go LocalSource→Python accepted kernel peer→기존 central capture/
+publication→같은 authenticated post-mount first factory를 검사한다. root 도착은 TEST rename·current/program/OS/GPU는 fixture다.
+strict schema/foreign/options/FD·peer/원문/중앙 철회/ACK 유실·같은 시도/CAS32/owner 교체·준비 가시성과 잠금 순서의
+두 barrier 경쟁을 검사한다. source owner 교체는 같은 process/member/held handles이며 전체 manager crash 복구가 아니다.
+native 전체5package race 검증 top51/leaf261·보조 no-op1 별도·신규 local source20/pinned transport4 포함,
+upstream 실제 TaskManager/NewBundle/ShimManager/Task RPC와 plugin registration race top4/leaf10은 별도다.
+module cache 밖 source copy1,409·두 architecture daemon/shim static ELF/amd64 version·vet/mod verify/gofmt,
+fresh offline wheel7/dependency31/console27·별도 wheel-only23module/558payload·Ruff/format5·mypy3·보호63/원본11/
+동결45/capture/raw·docs/diff를 검사한다. 개발 bridge Python3.12.3과 fresh wheel-only Python3.12.10을 구분한다.
+초기 fixture/진단 setup 오류·source 변경 hash guard 거절·중단된 병렬 run·단독 지연 진단1통과는 최종에 더하지 않는다.
+metadata timeout/current 거절·idle drain 대기를 native effect 취소/물리 반환으로 바꾸지 않는다.
+actual pilot/node/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 다음 운영 enrollment/receipt·sandbox/app/manager
+수명/복구→allocation/Open/scoped 설치→실제 GPU/LWS 정산/다중 노드→P2/P3·고정 전체 실행 RC를 수용한다.
+
+## v0.321 이력
+
 v0.321 [설계](../../design/runtime-daemon-supply-v0321.md)/[검증](../../evidence/runtime-daemon-supply-v0321-2026-10-05.json):
 최종 고정 source 관련7파일165/165/165·신규12·실패/오류/건너뜀0·경고3다. 전체349파일8,333은 수집만이다.
 `/tmp/gp321.0l9dcYe3`의 source/collection/JUnit/terminal·native/upstream race/build-info/ELF/hash를 대조한다.

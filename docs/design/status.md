@@ -1,4 +1,42 @@
-# v0.321 현재 상태 — 실제 daemon 공급 hook·불확실한 생성 자료 보존
+# v0.322 현재 상태 — 원래 daemon 공급 통신→같은 Python 실행 owner
+
+2026-10-05 KST, 기준 `57565aa`, DB schema062. [설계](runtime-daemon-bridge-v0322.md)와
+[검증](../evidence/runtime-daemon-bridge-v0322-2026-10-05.json)을 우선한다. 원래 daemon plugin에 고정 root의
+`LocalSource`를 등록하고 실제 Go↔Python kernel-pinned 통신으로 설치자 member의 중앙 program/archive capture와
+같은 PreCreateControl/OriginalLaunch/first factory를 연결했다. 기존 record publication/CAS/current·creator lease/
+SO_PEERPIDFD·원래 compiler 전체 wire·기존 factory/bootstrap/journal/중앙 회계를 재사용한다.
+incoming CID/labels/관측 fixture를 member/allocator/권위로 등록하거나 새 회계/key/journal/SQL/console을 만들지 않는다.
+설치자 member/endpoint receipt/held handles/listeners는 여전히 독립 입력이다. 미등록 GPU 생성은 NewBundle 전 거절한다.
+
+최종 고정 소스 관련16파일 **수집/실행/통과432/432/432**·실패/오류/건너뜀0이다.
+비중복176/256 두 terminal exit0·경고3/4(기존 deprecation·fixture 직렬화·multithreaded fork)를 별도로 기록한다.
+신규 Python supply24(응답 유실/철회/변조/strict schema/32경쟁/같은 member owner 교체/두 barrier 경쟁)를 포함한다.
+native 전체5package race 검증 top51/leaf261·보조 no-op1 별도·신규 local source top5/leaf20 및 transport top1/leaf4다.
+실제 pinned upstream TaskManager/NewBundle/ShimManager/Unix Task RPC와 source 초기화 연결 race top4/leaf10은 별도다.
+전체 Python350파일8,357은 **수집만**이다. daemon/shim 두 architecture static ELF·amd64 version·native/upstream
+vet/두 별도 mod verify/gofmt·Ruff/format5·mypy3·fresh offline wheel7/dependency31/console27·wheel-only23module/
+558payload 동일성을 확인했다. module cache 밖 pristine copy1,409와 보호63/원본11/동결45/capture/raw를 보존한다.
+actual 개발 host의 이번 fixture pytest·새 /tmp PG 잔여0·무관한 pytest1 보존·무관한 프로세스 변경0이다.
+
+metadata mutex는 half-prepared owner의 current 가시성을 막고 publication도 metadata→원래 creator lease 순서를 지킨다.
+PID는 잠금 전에 검사한다. 준비 lease는 같은 native/worker 대기 전에 놓는다. metadata silence를 peer/native 실패로
+만들지 않으며 Finish/ACK loss는 connection metadata만 drain하고 원래 owner/control/원문/Unknown을 보존한다.
+같은 process/member/handles의 source owner 교체는 전체 manager crash 복구가 아니다.
+중단된 병렬 지연 fixture의 원인은 미확정이다. 단독 지연 통과와 분리 회귀 결과를 그 원인 해결로 보고하지 않는다.
+전체 실행 RC에서 부하 재현·실패 driver의 원래 source connection 정리/owner drain을 추가 확인한다.
+원래 endpoint/group/current/central program/OS/BPF/GPU는 fixture·root 도착은 TEST tree rename이다.
+실제 mount syscall/daemon serve/node 설치·GPU 반환/같은 LWS 비영 정산/P2/P3 수용으로 올리지 않는다.
+이번 actual pilot 접촉/변경·node exec/권한 변경/runtime restart/Secret·자격 목적지/GPU/managed DB 변경0,
+보존35DB 기동/migrate0이다. 과거 v0312 GET의 선언 v0259는 이번 재조회가 아니다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3는 운영 설치자의 원래 member enrollment/endpoint receipts, sandbox/GPU app별 grouping·권한,
+전체 manager/listener/held handle/custody 수명과 기존 bootstrap 복구 조립/수용**이다.
+실제 root 도착/손실/경쟁/재시작/Unknown을 검사하고 완료한 LocalSource/protocol/capture/same-owner 조립·같은 승인을
+반복하지 않는다. 이어 독립 allocation effect/result/Open·checksummed offline scoped 설치→실제 GPU 전체 반환/
+같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/backup/restore/
+RPO/RTO·고정 전체 실행 RC다. actual host/영향/권한/자격 목적지/restart/rollback은 기존 승인과 대조한다.
+
+## v0.321 이력 — 실제 daemon 공급 hook·불확실한 생성 자료 보존
 
 2026-10-05 KST, 기준 `91caf0f`, DB schema062. [설계](runtime-daemon-supply-v0321.md)와
 [검증](../evidence/runtime-daemon-supply-v0321-2026-10-05.json)을 우선한다. 고정 containerd TaskManager.Create에

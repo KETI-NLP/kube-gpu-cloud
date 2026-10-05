@@ -1,0 +1,448 @@
+"""Original daemon metadata to the SAME Python first-create launch owner.
+
+Installation-owned members only. Original endpoint receipts/creator leases,
+central current/program, held listeners/pidfds and factory/journal remain
+mandatory. No request enrollment, allocator, fence, key or accounting path.
+"""
+
+import base64
+import hashlib
+import os
+import re
+import threading
+import time
+from contextlib import ExitStack
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence.runtime_allocation import INTENT
+
+from gpu_platform_agent.runtime_cri_control import PreCreateControl
+from gpu_platform_agent.runtime_cri_launch import OriginalLaunch
+from gpu_platform_agent.runtime_cri_launch_owner import (
+    OriginalLaunchOwner,
+    publish_record,
+    transport_record,
+)
+from gpu_platform_agent.runtime_cri_mount_inputs import capture
+from gpu_platform_agent.runtime_cri_origin import ManagedShimEndpoint, ShimOrigin
+from gpu_platform_agent.runtime_cri_owner import _ListenerOwner
+from gpu_platform_agent.runtime_cri_peer import (
+    KernelProcessHandle,
+    socket_peer_handle,
+)
+from gpu_platform_agent.runtime_cri_transport import peer, receive, send
+from gpu_platform_agent.scoped_runc import file_bytes, file_identity, opened
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware, validate_current
+
+PROFILE = "gpu-platform-runtime-original-daemon-supply/v1"
+ROOT = "/var/lib/gpu-platform/runtime-custody/daemon-supply"
+LIMIT = 65536
+
+
+class DaemonSupplyError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeOriginalDaemonSupplyRejected")
+
+
+def check(value):
+    if not value:
+        raise DaemonSupplyError()
+
+
+def binary(value):
+    check(type(value) is str and 0 < len(value) <= 43692)
+    raw = base64.b64decode(value, validate=True)
+    check(0 < len(raw) <= 32768 and base64.b64encode(raw).decode() == value)
+    return raw
+
+
+class OriginalDaemonMember:
+    """One installer-enrolled GPU member, prepared AFTER original shim start.
+
+    endpoint_reader supplies the ORIGINAL manager's receipt under its existing
+    creation lease, never a CID/argv-selected discovery callback. It returns a
+    pinned ManagedShimEndpoint. Other members use the SAME retained group origin;
+    they cannot Connect again while the shared native map mutex may be held.
+    Missing sandbox/app authority is not filled with a default-positive source.
+    """
+
+    def __init__(
+        self,
+        namespace,
+        *,
+        target,
+        options,
+        endpoint_reader,
+        handoff,
+        factory,
+        runtime_environment,
+        archive,
+        caller_executable_sha256,
+        argv_prefix,
+        native_listener,
+        native_path,
+        native_parent_pin,
+        native_socket_pin,
+        launch_listener,
+        launch_path,
+        launch_parent_pin,
+        launch_socket_pin,
+        launch_root,
+        creator,
+        group_origin=None,
+        workers=4,
+    ):
+        try:
+            check(
+                type(namespace) is str
+                and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}", namespace)
+            )
+            check(
+                type(target) is RuntimeTarget
+                and type(options) is bytes
+                and 0 < len(options) <= 32768
+            )
+            check(target.allocation_binding_profile == INTENT and target.spec_sha256 == "0" * 64)
+            check(target.binding.runtime_class is not None)
+            check(callable(endpoint_reader) and type(handoff) is dict and type(factory) is dict)
+            check(type(creator) is KernelProcessHandle)
+            check(group_origin is None or type(group_origin) is ShimOrigin)
+            check(not handoff.keys() & {"program", "image"})
+            check(handoff["creation_lease"] is factory["creation_lease"])
+            self.namespace, self.target, self.options = namespace, target, options
+            self.handoff, self.factory = dict(handoff), dict(factory)
+            self.endpoint_reader = endpoint_reader
+            self.runtime_environment, self.archive = runtime_environment, archive
+            self.caller_sha, self.argv_prefix = caller_executable_sha256, argv_prefix
+            self.native_inputs = native_listener, native_path, native_parent_pin, native_socket_pin
+            self.launch_inputs = launch_listener, launch_path, launch_parent_pin, launch_socket_pin
+            self.launch_root, self.creator, self.group_origin, self.workers = (
+                launch_root,
+                creator,
+                group_origin,
+                workers,
+            )
+            self.pid = os.getpid()
+            self.identity = (
+                target.sha256,
+                namespace,
+                options,
+                endpoint_reader,
+                dict(handoff),
+                dict(factory),
+                digest(runtime_environment),
+                archive,
+                self.caller_sha,
+                argv_prefix,
+                self.native_inputs,
+                self.launch_inputs,
+                launch_root,
+                creator,
+                group_origin,
+                workers,
+                self.pid,
+            )
+            self.mutex = threading.RLock()
+            self.begun = self.attempted = self.finished = self.closed = False
+            self.control = self.owner = self.plan = self.thread = None
+            self.original = None
+            self.held, self.stop, self.errors = ExitStack(), threading.Event(), []
+            self.current()
+        except Exception:
+            raise DaemonSupplyError() from None
+
+    def current(self):
+        check(self.pid == os.getpid())  # Never acquire an inherited fork lock.
+        with self.mutex:
+            self._current()
+
+    def _current(self):
+        check(not self.closed and self.pid == os.getpid())
+        check(
+            self.identity
+            == (
+                self.target.sha256,
+                self.namespace,
+                self.options,
+                self.endpoint_reader,
+                self.handoff,
+                self.factory,
+                digest(self.runtime_environment),
+                self.archive,
+                self.caller_sha,
+                self.argv_prefix,
+                self.native_inputs,
+                self.launch_inputs,
+                self.launch_root,
+                self.creator,
+                self.group_origin,
+                self.workers,
+                self.pid,
+            )
+        )
+        self.creator.inspect()
+        lease = self.factory["creation_lease"]
+        with lease(self.target):
+            state = self.factory["current_reader"](self.target, "create")
+            now = aware(self.factory["clock"]())
+            validate_current(state, self.target, launch=False, now=now)
+            check(state.scope == self.target.scope)
+            check(
+                self.target.binding.issued_at
+                <= now
+                < min(
+                    self.target.start_before,
+                    self.target.binding.expires_at,
+                    self.target.binding.deadline,
+                )
+            )
+            if self.group_origin is not None:
+                self.group_origin.current()
+            if self.original is not None:
+                self.original.current()
+            if self.owner is not None:
+                self.owner._current()
+                check(self.thread is not None and self.thread.is_alive() and not self.errors)
+
+    def begin(self):
+        check(self.pid == os.getpid())
+        with self.mutex:
+            self.current()
+            check(not self.begun and not self.finished)
+            self.begun = True  # Before reply; loss NEVER permits re-enrollment.
+
+    def _serve(self):
+        try:
+            assert self.owner is not None
+            self.owner.run(self.stop)
+        except Exception:
+            self.errors.append(True)  # Never retain private exceptions.
+
+    def prepare(self, approved):
+        check(self.pid == os.getpid())
+        with self.mutex:
+            check(type(approved) is bytes and 0 < len(approved) <= 32768)
+            check(self.begun and not self.attempted and not self.finished)
+            self.attempted = True  # Capture/publication loss remains SAME attempt.
+            self.current()
+            lease = self.factory["creation_lease"]
+            with lease(self.target):
+                endpoint = self.endpoint_reader()
+                check(type(endpoint) is ManagedShimEndpoint)
+                check(
+                    endpoint.container_id == self.target.container_id
+                    and endpoint.bundle == self.handoff["directory"]
+                    and endpoint.boot_id == self.target.boot_id
+                )
+                handoff = self.handoff | {"directory_pin": endpoint.bundle_pin}
+                if "directory_pin" in self.handoff:
+                    check(self.handoff["directory_pin"] == endpoint.bundle_pin)
+                plan = capture(
+                    self.target,
+                    remote=self.factory["permission_remote"],
+                    creation_lease=lease,
+                    current_reader=self.factory["current_reader"],
+                    clock=self.factory["clock"],
+                    runtime_environment=self.runtime_environment,
+                    archive=self.archive,
+                    bundle=endpoint.bundle,
+                    bundle_pin=endpoint.bundle_pin,
+                )
+                original = self.held.enter_context(
+                    endpoint.scope()
+                    if self.group_origin is None
+                    else endpoint.member_scope(self.group_origin)
+                )
+                self.original, self.plan = original, plan
+                listener, path, parent_pin, socket_pin = self.native_inputs
+                self.control = PreCreateControl(
+                    endpoint,
+                    self.caller_sha,
+                    self.argv_prefix,
+                    target=self.target,
+                    handoff=handoff,
+                    factory=self.factory,
+                    listener=listener,
+                    path=path,
+                    parent_pin=parent_pin,
+                    socket_pin=socket_pin,
+                    workers=self.workers,
+                    group_origin=original,
+                    input_plan=plan,
+                )
+                listener, path, parent_pin, socket_pin = self.launch_inputs
+                self.owner = OriginalLaunchOwner(
+                    OriginalLaunch(self.control, approved),
+                    listener,
+                    path,
+                    parent_pin,
+                    socket_pin,
+                    creator=self.creator,
+                    workers=self.workers,
+                )
+                self.owner.publish(self.namespace, root=self.launch_root)
+            # SAME lease is NOT held while owner/native/BinaryName workers run.
+            self.thread = threading.Thread(target=self._serve)
+            self.thread.start()
+            until = time.monotonic() + 5
+            while not self.owner.running.locked():
+                check(self.thread.is_alive() and not self.errors and time.monotonic() < until)
+                self.stop.wait(0.001)
+            self.current()
+
+    def finish(self, failed):
+        check(self.pid == os.getpid())
+        with self.mutex:
+            check(self.begun and not self.finished and not self.closed and self.pid == os.getpid())
+            check(type(failed) is bool and (failed or self.owner is not None))
+            self.finished = True  # Metadata only; retain owner/control/history.
+
+    def close(self):
+        check(self.pid == os.getpid())
+        with self.mutex:
+            if not self.closed:
+                self.stop.set()
+                if self.thread is not None:
+                    self.thread.join()  # Drain, NEVER timeout/cancel native effects.
+                if self.owner is not None:
+                    self.owner.close()
+                if self.control is not None:
+                    self.control.close()
+                self.held.close()
+                self.closed = True
+
+
+class OriginalDaemonOwner(_ListenerOwner):
+    """Accepted original daemon connection; installation retains member/handles.
+
+    daemon_handle predates service acceptance. Authentication is exact kernel
+    incarnation, not caller UID/PID/socket pathname or a positive callback.
+    One source connection has strict sequence/current/full bytes and no rights.
+    EOF/failed ACK consumes the member, never settles/reopens Unknown.
+    """
+
+    def __init__(self, member, listener, path, parent_pin, socket_pin, *, daemon_handle):
+        try:
+            check(
+                type(member) is OriginalDaemonMember and type(daemon_handle) is KernelProcessHandle
+            )
+            self.member, self.daemon_handle = member, daemon_handle
+            self.creator = member.creator
+            self.policy = member, daemon_handle, self.creator
+            self.published = None
+            super().__init__(listener, path, parent_pin, socket_pin, server=self, workers=4)
+        except Exception:
+            raise DaemonSupplyError() from None
+
+    def _current(self):
+        super()._current()
+        check(self.policy == (self.member, self.daemon_handle, self.creator))
+        check(self.server is self)
+        self.daemon_handle.inspect()
+        self.member.current()
+        if self.published is not None:
+            path, digest_, identity, root, root_pin, directory, directory_pin = self.published
+            with opened(root, directory=True) as fd:
+                root_pin.matches(fd)
+            with opened(directory, directory=True) as fd:
+                directory_pin.matches(fd)
+            with opened(path, directory=False) as fd:
+                check(file_identity(os.fstat(fd)) == identity)
+                check(hashlib.sha256(file_bytes(fd, LIMIT)).hexdigest() == digest_)
+
+    def client_record(self, namespace):
+        check(namespace == self.member.namespace)
+        return transport_record(
+            self,
+            self.creator,
+            namespace,
+            self.member.target.container_id,
+            self.member.handoff["directory"],
+        )
+
+    def publish(self, *, root=ROOT):
+        check(self.owner_pid == os.getpid() and self.member.pid == os.getpid())
+        # Same order as prepare/current: metadata -> ORIGINAL creator lease.
+        # A CAS retry must not hold that lease while waiting for preparation's
+        # metadata lock, or it can deadlock the original publisher/worker.
+        with self.member.mutex:
+            return publish_record(
+                self,
+                self.member.namespace,
+                root=root,
+                target=self.member.target,
+                creation_lease=self.member.factory["creation_lease"],
+            )
+
+    def handle(self, channel):
+        try:
+            check(self.owner_pid == os.getpid())
+            channel.settimeout(5)  # Each metadata exchange, not native effect life.
+            expected = self.daemon_handle.inspect()
+            check(peer(channel) == (expected.pid, expected.uid, expected.gid))
+            with (
+                socket_peer_handle(channel) as fd,
+                KernelProcessHandle(expected, kernel_fd=fd) as held,
+            ):
+                sequence = 0
+                while True:
+                    with receive(channel, LIMIT) as (query, fds):
+                        check(not fds and type(query) is dict)
+                        base = {"profile", "sequence", "operation", "namespace", "container_id"}
+                        operation = query.get("operation")
+                        check(
+                            type(operation) is str
+                            and operation in {"begin", "current", "publish", "finish"}
+                        )
+                        extras = (
+                            {"approved_create"}
+                            if operation == "publish"
+                            else {"failed"}
+                            if operation == "finish"
+                            else set()
+                        )
+                        check(set(query) == base | extras and query["profile"] == PROFILE)
+                        check(type(query["sequence"]) is int and query["sequence"] == sequence)
+                        check(
+                            query["namespace"] == self.member.namespace
+                            and query["container_id"] == self.member.target.container_id
+                        )
+                    held.inspect()
+                    check(self.daemon_handle.inspect() == expected)
+                    reply = {
+                        "profile": PROFILE,
+                        "request_sha256": digest(query),
+                        "state": operation,
+                    }
+                    if sequence == 0:
+                        check(operation == "begin")
+                        self._current()
+                        self.member.begin()
+                        reply |= {
+                            "role": "gpu-application",
+                            "options": base64.b64encode(self.member.options).decode(),
+                        }
+                    else:
+                        check(
+                            operation != "begin" and self.member.begun and not self.member.finished
+                        )
+                        if operation == "finish":
+                            check(type(query["failed"]) is bool)
+                            self.member.finish(query["failed"])  # Even after central revocation.
+                        else:
+                            self._current()
+                            if operation == "publish":
+                                self.member.prepare(binary(query["approved_create"]))
+                            self._current()
+                    held.inspect()
+                    send(channel, reply, LIMIT)
+                    held.inspect()
+                    if operation == "finish":
+                        return
+                    # The original Task.Create can mount/run on another worker
+                    # between metadata messages. Silence is NOT peer death or
+                    # a native failure; do not expire that held lifetime.
+                    channel.settimeout(None)
+                    sequence += 1
+        except Exception:
+            raise DaemonSupplyError() from None

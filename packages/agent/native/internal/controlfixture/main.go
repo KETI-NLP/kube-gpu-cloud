@@ -23,6 +23,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 	"gpu-platform-runtime-native/crihook"
+	"gpu-platform-runtime-native/daemonport"
 	"gpu-platform-runtime-native/installed"
 )
 
@@ -84,6 +85,7 @@ func main() {
 	var gate chan struct{}
 	var work sync.WaitGroup
 	var children []*exec.Cmd
+	var supply *daemonport.Pending
 	set := func(value string) { mutex.Lock(); state = value; mutex.Unlock() }
 	json.NewEncoder(os.Stdout).Encode(map[string]interface{}{"ready": true})
 	scanner := bufio.NewScanner(os.Stdin)
@@ -113,6 +115,32 @@ func main() {
 			}
 		case "approved":
 			result["approved_create"] = base64.StdEncoding.EncodeToString(originalCreate(target).Wire())
+			policy := new(options.Options)
+			originalCreate(target).Request().Options.UnmarshalTo(policy)
+			raw, _ := proto.Marshal(policy)
+			result["options"] = base64.StdEncoding.EncodeToString(raw)
+		case "supply-begin":
+			original, err := daemonport.NewLocalSource(command.Root)
+			if err == nil {
+				var pending *daemonport.Pending
+				pending, err = daemonport.Begin(context.Background(), original, daemonport.Scope{Namespace: command.Namespace, ID: target.ID})
+				if err == nil {
+					supply = pending
+				}
+			}
+			result["rejected"] = err != nil
+		case "supply-publish":
+			approved := originalCreate(target).Request()
+			mounts := make([]mount.Mount, 0, len(approved.Rootfs))
+			for _, m := range approved.Rootfs {
+				mounts = append(mounts, mount.Mount{Type: m.Type, Source: m.Source, Target: m.Target, Options: m.Options})
+			}
+			result["rejected"] = supply == nil || supply.Prepare(context.Background(), target.Bundle, runtime.CreateOpts{
+				Runtime: crihook.OriginalRuntime, TaskOptions: approved.Options, Rootfs: mounts,
+				IO: runtime.IO{Stdin: approved.Stdin, Stdout: approved.Stdout, Stderr: approved.Stderr, Terminal: approved.Terminal},
+			}) != nil
+		case "supply-finish":
+			result["rejected"] = supply == nil || supply.Finish(context.Background(), errors.New("fixture no actual native/GPU acceptance")) != nil
 		case "control", "launch-control", "installed-control":
 			mutex.Lock()
 			allowed := state == "idle"

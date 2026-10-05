@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.322 [원래 daemon 공급 통신→같은 Python owner](../../design/runtime-daemon-bridge-v0322.md)는
+고정 plugin LocalSource·실제 pinned kernel IPC와 기존 중앙 program/archive capture/launch/first factory를 연결했다.
+관련432통과·native 검증 leaf261/race·upstream 실제 연결 leaf10·static daemon/shim 두 architecture·offline console27/
+wheel-only23module/558payload·전체8,357 수집만은 [검증](../../evidence/runtime-daemon-bridge-v0322-2026-10-05.json)을 우선한다.
+**다음 P1-O3는 운영 설치자의 원래 member enrollment/endpoint receipts, sandbox/GPU app별 grouping·권한,
+전체 manager/listener/held handle/custody 수명과 기존 bootstrap 복구 조립/수용**이다.
+실제 root 도착·실패/응답 유실/경쟁/재시작/Unknown을 검사한다. Missing 입력을 incoming CID·양성 callback으로 채우지 않는다.
+완료한 LocalSource/protocol/central capture/same owner 연결·같은 승인/metadata를 반복하지 않는다.
+이어 독립 allocation effect/result/Open·checksummed offline scoped 설치→실제 GPU 전체 반환/같은 LWS 비영 정산/
+다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 API/CLI/worker 여정→P3 장애/upgrade/backup/restore/RPO/RTO·전체 RC다.
+운영 member는 아직 미설치이며 미등록 GPU 생성은 fail-closed다. source fixture/root rename/ACK/pidfd는 실제 권위/
+반환/정산 수용이 아니다. actual 접촉/변경0·보존35DB 기동/migrate0·첫 팀 배포판 미완료다.
+actual host/권한/영향/자격 목적지/restart/rollback은 기존 승인과 대조한다.
+
+## v0.321 이력
+
 2026-10-05 v0.321 [원래 daemon 공급 hook·불확실한 생성 자료 보존](../../design/runtime-daemon-supply-v0321.md)은
 실제 TaskManager에 source 준비/전체 bytes 공급을 연결하고 전용 경로의 조기 삭제/downgrade 재시도를 막는다.
 관련165·native 검증 leaf237/race(신규 source34 포함)·upstream 실제 메서드 연결 leaf9·두 architecture 전체 daemon/
