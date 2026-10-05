@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.330:** [원래 pause store·같은 daemon source](../../design/runtime-pause-source-v0330.md)/
+**최신 v0.331:** [Finish ACK 유실·drain·같은 member 재시작](../../design/runtime-finish-loss-v0331.md)/
+[검증](../../evidence/runtime-finish-loss-v0331-2026-10-05.json). 원본 관련1,189와 새2건의 최종 수집/실행/통과는
+1,191/1,191/1,191·실패/오류/건너뜀0이다. 진단 36/250·보완 전 시험은 합산하지 않는다. 전체8,669는 수집만이다.
+제품 current/timeout/회계/journal/SQL을 바꾸지 않았으며 역사 간헐 실패의 근본 원인도 해결 처리하지 않았다.
+다음은 독립 CPU owner/Pod UID plan/installer 로컬 조립이고, 역사 실패/부하·지연/전체 manager 복구는 actual
+설치·RC 수용의 미완료 조건이다. actual pilot/host/GPU/보존35DB 변경0·첫 배포판 미완료다. 동일 승인은 반복하지 않는다.
+
+**v0.330 이력:** [원래 pause store·같은 daemon source](../../design/runtime-pause-source-v0330.md)/
 [검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json). 두 기존 store reader가 app/pause 역할을 선택하고
 같은 pinned transport/compiler에 연결한다. role 혼합·유실·store 교체·경쟁을 검사하며 default runc/재실행 권한은 없다.
 native 검증 leaf347/upstream leaf36·같은 offline 두 architecture daemon/shim 빌드를 로컬 fixture와 구분한다.

@@ -1,4 +1,30 @@
-# v0.330 현재 상태 — 원래 pause store와 동일 daemon source 연결
+# v0.331 현재 상태 — Finish ACK 유실·drain 부정시험과 원본 회귀 재검증
+
+2026-10-05 KST, 기준 `5adf7b4`, DB schema062. [설계](runtime-finish-loss-v0331.md)/
+[검증](../evidence/runtime-finish-loss-v0331-2026-10-05.json)을 우선한다. 이번 변경은 새 실행 시험 1파일이다.
+제품 current/timeout/journal/중앙 usage·release/원장/Credit/SQL은 변경하지 않는다.
+실제 로컬 seqpacket/pidfd/원본 Go fixture로 Finish ACK timeout·stop/철회·같은 member worker 재시작의
+소모된 시도/immutable record 보존·새 Begin/Finish 거절을 검증한다. 새 최종 2건은 통과했다.
+진단 36건(실패 종류별12회)·원래 순서 250건도 통과했지만 정식 합계에는 더하지 않는다.
+v0.330 원래 실패를 성공으로 소급하지 않으며 **근본 원인은 미확정**이다. 실제 native/GPU 수용은 아니다.
+
+원본 30파일 1,189건과 새 2건의 관련 31파일 **수집/실행/통과1,191/1,191/1,191**, 실패/오류/건너뜀0이다.
+계측 없는 비중복250/170/232/142/395/2 모두 terminal exit0다. 전체 358파일 8,669건은 **수집만**이다.
+기존 tracked source/lock 1,117파일과 새 시험
+hash를 대조하고 SQL/lock63·원본11·동결45·역사 원문/원래 Go manifests를 보존한다.
+native race/paired build/fresh offline은 이번 실행이 아니라 같은 제품 source의 v0.330 증거다.
+actual pilot/host runtime/node/Secret/GPU/managed DB 변경0·보존35DB 기동/migrate0이다.
+종료 후 이번 fixture pytest/새 /tmp PG/native controlfixture 잔여0·무관한 pytest 관측0/변경0이다.
+
+**다음 P1-O3: Python CPU owner·Pod UID plan/installer·원래 image/config/OCI 및 concrete CPU current/
+독립 deadline/kernel custody를 같은 기존 등록·bounded CPU dispatch/journal에 조립한다.**
+독립 로컬 구현은 계속할 수 있으나 역사 실패의 원인/부하·지연/전체 manager 수명·복구 검증은 실제 설치/RC
+수용의 미완료 조건으로 유지한다. 재현되지 않는 반복 시험만으로 이를 해결 처리하거나 독립 구현을 무기한
+대기시키지 않는다. actual CPU/GPU native allocation effect/result/Open·기존 복구 → offline 실제 GPU/LWS 비영
+정산/다중 노드/진척·ETA/중지·drain → 같은 offline P2 공식 여정 → P3 장애/upgrade/backup/restore/RPO/RTO·
+최종 전체 RC다. 동일 승인/완료한 producer/build는 반복하지 않으며 **첫 팀 배포판은 미완료**다.
+
+## v0.330 이력 — 원래 pause store와 동일 daemon source 연결
 
 2026-10-05 KST, 기준 `a479455`, DB schema062. [설계](runtime-pause-source-v0330.md)/
 [검증](../evidence/runtime-pause-source-v0330-2026-10-05.json)을 우선한다. 원래 store의 app/pause 역할을 두 기존

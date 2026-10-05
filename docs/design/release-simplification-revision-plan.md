@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.331 [Finish ACK 유실·drain 검증](runtime-finish-loss-v0331.md)/
+[검증](../evidence/runtime-finish-loss-v0331-2026-10-05.json): 제품 current/5초 deadline/중앙 회계/journal은
+유지한다. 이미 받은 metadata Finish의 ACK timeout이 native 취소/재실행/반환 권위가 아님을 실행 시험으로
+확인한다. 같은 member worker 재시작도 소모된 Begin을 재개하지 않는다. 근본 원인 미확정인 역사 실패는 보존한다.
+진단 36/250의 통과를 원인 해결로 표시하지 않는다. 원본 관련 회귀의 최종 수는 새 증거를 따른다.
+
+진행 조건을 구분한다. 독립 CPU owner/plan/installer의 로컬 조립은 계속하며, 간헐 실패의 원인·부하/지연·
+원래 manager 수명/복구는 actual 설치/RC 수용의 gate로 남긴다. 재현되지 않는 동일 진단의 무기한 반복이나
+독립 구현 전체 대기는 추가 완료 조건으로 만들지 않는다. 이것은 검증 면제/current 완화가 아니다.
+actual GPU/LWS/P2/P3·최종 전체 RC는 여전히 필수이며 첫 팀 배포판은 미완료다. 동일 승인은 반복하지 않는다.
+
+## v0.330 이력
+
 2026-10-05 v0.330 [원래 pause source 연결](runtime-pause-source-v0330.md)/
 [검증](../evidence/runtime-pause-source-v0330-2026-10-05.json)은 원래 store의 역할을 같은 기존 transport/compiler에
 연결한다. GPU 앱과 pause의 identity/current/role을 분리하되 새 등록·회계·journal이나 default runc 권한은 없다.

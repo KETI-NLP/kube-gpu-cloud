@@ -1,5 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.331 [Finish ACK 유실·drain 검증](../../design/runtime-finish-loss-v0331.md)/
+[검증](../../evidence/runtime-finish-loss-v0331-2026-10-05.json)은 변경 없는 source timeout/current와 같은
+member/record를 실제 로컬 IPC에서 검사한다. 원본 관련1,189와 새2건의 최종 수집/실행/통과는
+1,191/1,191/1,191·실패/오류/건너뜀0이다. 진단 36/250은 합산하지 않는다. 전체8,669는 수집만이고 역사 간헐
+실패 원인은 미확정이다.
+이를 해결/실제 pause/GPU/RC 수용으로 표시하지 않는다. 제품 source·기존 회계·journal·SQL 변경은 없다.
+
+**다음 P1-O3는 CPU Python owner·Pod UID plan/installer의 독립 로컬 조립**이다. 원래 image/config/OCI와
+concrete CPU permission/current·독립 deadline/kernel custody를 기존 등록/CPU dispatch/journal에 공급한다.
+역사 Finish/Owned 종료/stop 실패의 원인·RC 부하/지연/전체 manager 수명·복구는 실제 설치·RC 수용 조건으로
+남긴다. 같은 반복이 재현되지 않는 동안 로컬 구현을 무기한 대기시키거나 통과로 실패를 소급하지 않는다.
+현재 GPU-only owner를 CPU 권한으로 취급하거나 fake GPU0/allocation·자동 OCI rewrite는 하지 않는다.
+이어 actual CPU/GPU allocation effect/result/Open·기존 복구/실제 GPU-LWS → 같은 offline P2 공식 여정 →
+P3 실제 장애/upgrade/backup/restore/RPO/RTO·최종 전체 RC다. 동일 범위 승인은 반복하지 않는다.
+actual pilot/GPU/host/보존35DB 변경0·첫 배포판 미완료이며 아래는 당시 이력이다.
+
+## v0.330 이력
+
 2026-10-05 v0.330 [원래 pause producer/source](../../design/runtime-pause-source-v0330.md)/
 [검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json)은 원래 store의 app/pause 역할을 기존 두 reader와
 같은 pinned transport/complete Create compiler에 연결한다. ACK 유실/role 혼합/store 교체/경쟁을 거절하고 원래

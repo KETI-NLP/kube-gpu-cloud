@@ -1,5 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.331 [설계](../../design/runtime-finish-loss-v0331.md)/
+[검증](../../evidence/runtime-finish-loss-v0331-2026-10-05.json): `/tmp/gp331.m3QaqDGr`0700에서 원본 source와
+새 시험 hash를 고정한다. 원본 관련30파일/5shard 및 새2건의 terminal/JUnit을 확인하고 진단36/250·보완 전
+시험을 더하지 않는다. 전체358파일8,669는 수집만이다. 5초 제품 deadline/current는 변경하지 않는다.
+최종 관련31파일 수집/실행/통과1,191/1,191/1,191·실패/오류/건너뜀0·6개 비중복 실행 exit0다.
+새 시험은 실제 local IPC의 ACK timeout·stop/철회·같은 member worker 재시작을 검사하며 native/GPU/전체 manager
+복구가 아니다. 역사 실패와 근본 원인 미확정을 유지한다. native/offline은 같은 product source의 이전 증거이며
+이번 재실행으로 표시하지 않는다. 로컬 DB는 새 /tmp PG만 쓰고 보존35DB/실제 host·pilot 변경은 없다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_daemon_finish_loss.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+위 `/tmp` interpreter/cache는 이번 개발 fixture의 실제 실행 경로이며 일반 설치 요구 사항이 아니다.
+devsafe의 development `.pth` bridge를 사용한 로컬 회귀를 fresh offline wheel 설치 수용으로 표시하지 않는다.
+개별 module의 Go fixture build cache는 새 basetemp 아래에 둔다. 진단에서만 사용한 공유 build cache/Go overlay는
+정식 실행에 적용하지 않는다.
+
+기존 kernel IPC 시험은 허용된 fixture 환경에서 실행한다. 다음 CPU owner/plan/installer/image/OCI/concrete
+permission/deadline/kernel custody → 기존 manager 복구/GPU provider·RC 부하/지연/역사 실패 원인 → actual GPU/LWS
+→ 같은 offline P2/P3·고정 전체 RC다. 독립 로컬 구현 진행이 미완료 actual gate의 면제를 뜻하지 않는다.
+
+## v0.330 이력
+
 v0.330 [설계](../../design/runtime-pause-source-v0330.md)/
 [검증](../../evidence/runtime-pause-source-v0330-2026-10-05.json): `/tmp/gp330.Y7LwgmVZ`0700의 immutable source12와
 terminal/JUnit/native race/paired artifact/fresh offline hash를 대조한다. native5package 검증 top68/leaf347·보조
