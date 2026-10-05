@@ -1,0 +1,189 @@
+// Development-only protocol/kernel oracle. NEVER an installed allocation issuer.
+package main
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"errors"
+	"net"
+	"os"
+	"os/exec"
+	"strconv"
+	"sync"
+	"sync/atomic"
+
+	"github.com/containerd/containerd/api/runtime/task/v3"
+	"github.com/containerd/ttrpc"
+	"golang.org/x/sys/unix"
+	"gpu-platform-runtime-native/crihook"
+)
+
+type taskFixture struct {
+	task.TTRPCTaskService
+	calls atomic.Int32
+}
+
+func (s *taskFixture) Connect(context.Context, *task.ConnectRequest) (*task.ConnectResponse, error) {
+	s.calls.Add(1)
+	return &task.ConnectResponse{ShimPid: uint32(os.Getpid())}, nil
+}
+func (s *taskFixture) Create(context.Context, *task.CreateTaskRequest) (*task.CreateTaskResponse, error) {
+	return nil, errors.New("fixture has no native/GPU authority")
+}
+func main() {
+	if len(os.Args) != 4 {
+		panic("fixture requires inherited listener/CID/bundle")
+	}
+	fd, err := strconv.Atoi(os.Args[1])
+	if err != nil {
+		panic(err)
+	}
+	file := os.NewFile(uintptr(fd), "fixture-task-listener")
+	listener, err := net.FileListener(file)
+	file.Close()
+	if err != nil {
+		panic(err)
+	}
+	defer listener.Close()
+	server, err := ttrpc.NewServer()
+	if err != nil {
+		panic(err)
+	}
+	defer server.Close()
+	service := &taskFixture{}
+	task.RegisterTTRPCTaskService(server, service)
+	go server.Serve(context.Background(), listener)
+	target := crihook.Target{ID: os.Args[2], Bundle: os.Args[3]}
+	var mutex sync.Mutex
+	state := "idle"
+	var gate chan struct{}
+	var work sync.WaitGroup
+	var children []*exec.Cmd
+	set := func(value string) { mutex.Lock(); state = value; mutex.Unlock() }
+	json.NewEncoder(os.Stdout).Encode(map[string]interface{}{"ready": true})
+	scanner := bufio.NewScanner(os.Stdin)
+	scanner.Buffer(make([]byte, 4096), 65536)
+	for scanner.Scan() {
+		var command struct {
+			Operation string   `json:"operation"`
+			Path      string   `json:"path"`
+			Code      string   `json:"code"`
+			Args      []string `json:"args"`
+		}
+		if json.Unmarshal(scanner.Bytes(), &command) != nil {
+			break
+		}
+		result := map[string]interface{}{}
+		switch command.Operation {
+		case "spawn":
+			args := append([]string{"-I", "-c", command.Code}, command.Args...)
+			child := exec.Command("/usr/bin/python3", args...)
+			if child.Start() != nil {
+				result["error"] = true
+			} else {
+				children = append(children, child)
+				result["child"] = child.Process.Pid
+			}
+		case "control":
+			mutex.Lock()
+			allowed := state == "idle"
+			if allowed {
+				gate = make(chan struct{})
+				state = "starting"
+			}
+			mutex.Unlock()
+			if !allowed {
+				result["error"] = true
+				break
+			}
+			work.Add(1)
+			go func(path string, finish <-chan struct{}) {
+				defer work.Done()
+				connection, err := net.DialUnix("unixpacket", nil, &net.UnixAddr{Name: path, Net: "unixpacket"})
+				if err != nil {
+					set("error")
+					return
+				}
+				defer connection.Close()
+				parent := os.Getppid()
+				current := func() error {
+					if os.Getppid() != parent {
+						return errors.New("original fixture parent unavailable")
+					}
+					raw, err := connection.SyscallConn()
+					if err != nil {
+						return err
+					}
+					valid := false
+					err = raw.Control(func(fd uintptr) {
+						cred, e := unix.GetsockoptUcred(int(fd), unix.SOL_SOCKET, unix.SO_PEERCRED)
+						valid = e == nil && int(cred.Pid) == parent && int(cred.Uid) == os.Getuid() && int(cred.Gid) == os.Getgid()
+					})
+					if err != nil || !valid {
+						return errors.New("original fixture owner mismatch")
+					}
+					return nil
+				}
+				owner, err := crihook.NewOriginalControl(connection, target, current)
+				if err != nil {
+					set("error")
+					return
+				}
+				scope, err := owner.Prepare(context.Background(), target)
+				if err != nil {
+					if scope != nil {
+						scope.Close()
+					}
+					set("error")
+					return
+				}
+				if scope.Check(context.Background()) != nil {
+					scope.Close()
+					set("error")
+					return
+				}
+				set("prepared")
+				<-finish
+				if scope.Check(context.Background()) != nil {
+					scope.Close()
+					set("error")
+					return
+				}
+				if scope.Close() != nil {
+					set("error")
+					return
+				}
+				set("finished")
+			}(command.Path, gate)
+		case "finish":
+			mutex.Lock()
+			if gate != nil {
+				close(gate)
+				gate = nil
+			}
+			mutex.Unlock()
+		case "status":
+			mutex.Lock()
+			result["state"] = state
+			mutex.Unlock()
+			result["calls"] = service.calls.Load()
+		case "stop":
+			mutex.Lock()
+			if gate != nil {
+				close(gate)
+				gate = nil
+			}
+			mutex.Unlock()
+			for _, child := range children {
+				child.Process.Kill()
+				child.Wait()
+			} // Exact disposable TEST children only.
+			work.Wait()
+			return
+		default:
+			result["error"] = true
+		}
+		json.NewEncoder(os.Stdout).Encode(result)
+	}
+}

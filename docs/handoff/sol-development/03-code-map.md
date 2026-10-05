@@ -4,6 +4,18 @@
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
 
+## v0.313 실제 native API·원래 owner 제어
+
+[설계](../../design/runtime-cri-native-owner-v0313.md)/[검증](../../evidence/runtime-cri-native-owner-v0313-2026-10-05.json).
+
+- [native/crihook/native.go](../../../packages/agent/native/crihook/native.go): 실제 generated Create decoding과 전체 original approval snapshot·BinaryName/root/options/mount/stdio 검사. routing-only decode는 승인기가 아님.
+- [native/scopedshim/plugin.go](../../../packages/agent/native/scopedshim/plugin.go): 실제 shim interface/registry, 원래 Task plugin/manager 보존·필수 owner factory.
+- [native/crihook/control.go](../../../packages/agent/native/crihook/control.go): installer-connected exclusive seqpacket의 prepare/check/finish·현재성·ACK/rights/유실 검사; 재연결 없음.
+- [runtime_cri_control.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_control.py): accepted original peer와 기존 PreCreate/CRIOwner 연결·이후 같은 owner·실패 시 원래 이력 보존/drain.
+- [test_runtime_cri_control.py](../../../tests/test_runtime_cri_control.py): 신규11·실제 Go/Python/kernel/기존 factory·지연/거절/재연결/응답 유실/원래 복원. [internal/controlfixture](../../../packages/agent/native/internal/controlfixture/main.go)는 development-only oracle이며 production provider가 아님.
+
+다음 actual creator launch/request/control handoff·production entrypoint·grouped CID와 allocation/Open/scoped 설치다.
+
 ## v0.312 native 생성 직전 연결
 
 [설계](../../design/runtime-cri-precreate-hook-v0312.md)와 [검증](../../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json).

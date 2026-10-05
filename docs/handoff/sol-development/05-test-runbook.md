@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.313 [설계](../../design/runtime-cri-native-owner-v0313.md)/[검증](../../evidence/runtime-cri-native-owner-v0313-2026-10-05.json):
+`tests/test_runtime_cri_control.py` 신규11은 Go compiler/고정 native module cache를 준비한 뒤 **오프라인**으로 oracle을 빌드한다.
+`GPU_PLATFORM_NATIVE_GO_MODCACHE`로 준비된 cache를 지정할 수 있고 기본값은 `.local/runtime-native-go-mod`다.
+Go source 취득은 개발 단계일 뿐 node offline 설치 수용이 아니다. fixture ELF는0755로 설치한다. 기존 guard가0775를 거절한
+초기8 setup 오류를 통과로 표시하지 않는다. registry.Graph의 value 타입 보정 전 Go build 실패와 초기 제한 network tidy 실패도
+별도 보존한다. 중간8/10/11통과는 최종196에 더하지 않는다. 최종 고정 소스의80/116 terminal exit0·경고각2다.
+전체343파일8,175는 collect-only다. native `go test -mod=readonly -race -count=1 ./...`의 최상위16/leaf87은 parent를 중복
+합산하지 않는다. 실제 protocol/kernel과 fixture task/creator/current/양성 정책/OS/BPF/GPU를 구분한다.
+fresh offline Python console27/wheel-only16module/551payload·native plugin amd64/arm64 archive/go vet/mod verify·보호 자료를
+확인했다. arm64 실행·production shim 배포·GPU 수용은 아니다. 이번 pilot/Secret/host/runtime/managed DB 변경0이다.
+다음 original creator handoff/entrypoint·grouped CID/복원·actual allocation/Open·scoped 설치와 실제 GPU/중앙 정산을 검사한다.
+
+## v0.312 이력
+
 v0.312 [설계](../../design/runtime-cri-precreate-hook-v0312.md)/[증거](../../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json):
 `tests/test_runtime_cri_precreate.py` 신규7과 first-create/genesis/origin/peer/owner의 관련6파일185를 고정 소스에서 검증했다.
 전체342파일8,164는 collect-only다. native `packages/agent/native`에서 `go test -mod=readonly -race -count=1 ./...`는

@@ -1,5 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.313 [실제 Task API/plugin·원래 owner 제어 연결](../../design/runtime-cri-native-owner-v0313.md)은 original request
+전체와 BinaryName/root/mount/stdio를 native 전에 대조하고 같은 kernel peer/owner/factory/중앙 경로에 연결한다.
+관련 Python196·native leaf87/race·전체8,175 수집만·offline console27·wheel-only16module/551payload다. actual 접촉/변경0이다.
+**다음 P1-O3는 actual sole creator의 original launch/request/connected control handoff·production entrypoint·grouped
+sandbox/app CID enrollment/원래 복원과 독점 allocation effect/result/Open·scoped artifact 배포**다. 완료한 decoder/plugin/
+control/hook·동일 metadata/승인을 반복하지 않는다. exact node/권한/자격 목적지/restart·타 workload 영향/rollback을 기존 승인과
+대조한 뒤 실제 GPU 전체 반환/같은 LWS 비영 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 여정→P3 배포/장애/upgrade/
+복구/RPO/RTO·고정 전체 RC를 수용한다. fixture/oracle/library를 실제 권위/설치로 올리지 않는다. 첫 배포판은 미완료다.
+[최신 증거](../../evidence/runtime-cri-native-owner-v0313-2026-10-05.json)를 우선하며 아래는 당시 이력이다.
+
+## v0.312 이력
+
 2026-10-05 v0.312 [native pre-Create hook/Python 소유 수명](../../design/runtime-cri-precreate-hook-v0312.md)은 같은 Task method 앞의
 최소 Go glue와 original lease의 다른 worker 대기 교착을 피하는 Python scope다. 관련 Python185·native leaf37/race 통과,
 전체342파일8,164는 수집만이다. actual GET은 선언 v0259/제품4개 Ready1·노드/helper 범위를 확인했으며 변경0이다.

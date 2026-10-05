@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.313 [실제 Task API/plugin·원래 owner 연결](runtime-cri-native-owner-v0313.md)은 기존 Task service/manager를
+대체하지 않고 original request 전체와 원래 연결/peer/owner를 사용한다. default BinaryName 실행을 최초 factory 뒤의 검사로
+미루지 않으며 native 지연을 무활동 timeout으로 종료하지 않는다. 원래 journal/현재 권한/중앙 회계와 실패·복원 경로는 유지한다.
+관련 Python196·native leaf87/race 통과와 전체8,175 수집만·offline console27·실제/fixture 구분은 검증 JSON에 있다.
+이번 actual pilot 접촉/변경0이며 library/oracle/metadata ACK가 실제 GPU 수용은 아니다.
+다음 actual creator launch/request/control handoff·production entrypoint·grouped CID/원래 복원→독점 allocation/Open/scoped 설치다.
+같은 승인/완료한 decoder/plugin/control/hook/metadata를 반복하지 않는다. exact 영향/권한/자격 목적지/restart/rollback을 기존 승인과
+대조한 뒤 실제 GPU 전체 반환/같은 LWS 정산/다중 노드→동일 offline P2 공식 여정→P3 배포/장애/upgrade/복구/RPO/RTO·고정
+전체 RC를 수용한다. 선택 기능 없이 첫 팀 배포판 목표를 유지하며 아직 미완료다.
+
+## v0.312 이력
+
 2026-10-05 v0.312 [native pre-Create hook/Python 소유 수명](runtime-cri-precreate-hook-v0312.md)은 upstream Task method를
 교체하지 않고 생성 전에 원래 origin을 준비한다. 원래 lease를 다른 worker 대기 동안 잡지 않으며 기존 auth/factory/journal/
 중앙 경로를 재사용한다. Python 관련185·native leaf37/race 통과·전체8,164 수집만이며 실제 권위/GPU/정산 수용은 아니다.

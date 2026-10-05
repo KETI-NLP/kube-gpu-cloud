@@ -1,0 +1,287 @@
+{
+  "contract": "gpu-platform-runtime-cri-native-owner/v1",
+  "date": "2026-10-05",
+  "version": "v0.313",
+  "base_commit": "cf5a259",
+  "db_schema": "062",
+  "source_sha256": {
+    "packages/agent/native/crihook/control.go": "bf2bd45299f3282565ef6b195abce784a3060f2cef81fa9ced264775318c2f49",
+    "packages/agent/native/crihook/control_test.go": "57e54d84fb96bc84a3a2c46db18aa3d4e930b1fafd70419bc815c3350d01c080",
+    "packages/agent/native/crihook/native.go": "79633909f1efb90939f48dadf5733f9fc801d61eeea52d6363724b66545d981e",
+    "packages/agent/native/crihook/native_test.go": "d0f4d8153e2f29ffd079c5b03bb9d7ec10e5007fb52d592ee0506404a2c1a0da",
+    "packages/agent/native/go.mod": "b63b92a7ab28355e3cc531859ab61179991d05c6ad8b701c4188e86b83a8ed74",
+    "packages/agent/native/go.sum": "13000bbc301793d71a9d6f318e926728557f135b0e74cd7b0d74338567118ed2",
+    "packages/agent/native/internal/controlfixture/main.go": "f61254cf40d84eb5806772c92f62487fc798b3276a61df1f166bab1f795ba7fc",
+    "packages/agent/native/scopedshim/plugin.go": "d5d97c171cca9684970cb7c620c3c71c69e534444d4ee3ff899d751751e6364f",
+    "packages/agent/native/scopedshim/plugin_test.go": "721368ec97e00cb61349ce2913802acb984d6990468d3b33741baeacbf4d3cd4",
+    "packages/agent/src/gpu_platform_agent/runtime_cri_control.py": "0992f5db8aa88c941a37d13b6c96fb6fab9bd3ab73d0f8deb4b9dde76365f5e9",
+    "tests/test_runtime_cri_control.py": "db2040f59bae0a86b3483e13eb31515429729592ba6c2bd9e14823fb7f26ef51"
+  },
+  "related": {
+    "files": 7,
+    "collected": 196,
+    "executed": 196,
+    "passed": 196,
+    "cohorts": [
+      {
+        "files": 4,
+        "test_files": [
+          "tests/test_runtime_cri_control.py",
+          "tests/test_runtime_cri_precreate.py",
+          "tests/test_runtime_cri_first_create.py",
+          "tests/test_runtime_cri_genesis.py"
+        ],
+        "collected": 80,
+        "executed": 80,
+        "passed": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 211.48,
+        "junit_sha256": "53b67e431de3533926050317f0c4215ab818585124212df77fad4871674e39b8",
+        "exit_code": 0
+      },
+      {
+        "files": 3,
+        "test_files": [
+          "tests/test_runtime_cri_origin.py",
+          "tests/test_runtime_cri_peer.py",
+          "tests/test_runtime_cri_owner.py"
+        ],
+        "collected": 116,
+        "executed": 116,
+        "passed": 116,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 63.013,
+        "junit_sha256": "d441d4d317bba30aae0870309ba85731a32126ad001e9214c23b93c9f690f89b",
+        "exit_code": 0
+      }
+    ]
+  },
+  "full_collection": {
+    "files": 343,
+    "collected": 8175,
+    "executed": 0,
+    "passed": 0,
+    "collection_only": true
+  },
+  "protected": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "unrelated_package_bytes_unchanged": true,
+    "retained35DB_start_migrate": 0
+  },
+  "docs": {
+    "docs/design": {
+      "files": 362,
+      "local_links": 3301,
+      "errors": []
+    },
+    "docs/handoff/sol-development": {
+      "files": 9,
+      "local_links": 913,
+      "errors": []
+    }
+  },
+  "install": {
+    "architecture": "x86_64",
+    "console_entry_points_executed": 27,
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "offline_product_install": true,
+    "pilot_host_accepted": false,
+    "product_modules_imported_from_fresh_environment": 7,
+    "product_wheels_installed": 7,
+    "python_version": "3.12.10",
+    "release_candidate_accepted": false,
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheel_manifest_sha256": "04ff3818653b36c46d95cf67481bf373841f2f77a2b04f2cce50528908a46811"
+  },
+  "wheel_modules": {
+    "modules": [
+      "gpu_platform_agent.runtime_cri_peer",
+      "gpu_platform_agent.runtime_cri_transport",
+      "gpu_platform_agent.runtime_allocation_publish",
+      "gpu_platform_evidence.runtime_dispatch",
+      "gpu_platform_evidence.runtime_allocation",
+      "gpu_platform_agent.scoped_runtime_guard",
+      "gpu_platform_agent.runtime_allocation_head",
+      "gpu_platform_agent.runtime_bootstrap",
+      "gpu_platform_agent.runtime_permission_reader",
+      "gpu_platform.application.runtime_permissions",
+      "gpu_platform_agent.runtime_dispatch_journal",
+      "gpu_platform_agent.runtime_provision",
+      "gpu_platform_agent.runtime_cri_origin",
+      "gpu_platform_agent.runtime_cri_bundle",
+      "gpu_platform_agent.runtime_cri_precreate",
+      "gpu_platform_agent.runtime_cri_control"
+    ],
+    "fresh_wheel_only": true,
+    "development_bridge": false,
+    "source_wheel_payload_files": 551
+  },
+  "process": {
+    "final_fresh_PG_remaining": 0,
+    "final_pytest_processes_remaining": 0,
+    "only_counts_reported": true,
+    "retained35DB_start_migrate": 0
+  },
+  "native": {
+    "toolchain": "go1.25.0",
+    "module_go": "1.24.3",
+    "test_mode": "go test -race -count=1 -json ./...",
+    "build_network": "offline; GOPROXY=off GOSUMDB=off -mod=readonly; previously checksum-verified official module cache",
+    "tested_packages": 2,
+    "top_level_tests_passed": 16,
+    "test_and_subtest_pass_events": 96,
+    "leaf_cases_passed": 87,
+    "fail_events": 0,
+    "development_oracle_package_has_no_tests": true,
+    "race_log_sha256": "db785fba062d0add2a82871723270b549440df03bfa10c41f8a72e16c396a366",
+    "go_vet_passed": true,
+    "go_mod_verify_passed": true,
+    "official_sources": [
+      {
+        "module": "github.com/containerd/containerd/v2",
+        "version": "v2.2.3",
+        "origin_commit": "77c84241c7cbdd9b4eca2591793e3d4f4317c590",
+        "module_sum": "h1:mOBRLaHGvmgy0bRo1Sg6OD8ugMKZIvCoWWMeMMygliA="
+      },
+      {
+        "module": "github.com/containerd/containerd/api",
+        "version": "v1.10.0",
+        "origin_commit": "8b34ce391bd114e080892cccfa956ef3807c207c",
+        "module_sum": "h1:5n0oHYVBwN4VhoX9fFykCV9dF1/BvAXeg2F8W6UYq1o="
+      },
+      {
+        "module": "github.com/containerd/plugin",
+        "version": "v1.0.0",
+        "origin_commit": "19cedbf730bb9ae1c106c4d4df8492bb3d3fb8fd"
+      },
+      {
+        "module": "github.com/containerd/ttrpc",
+        "version": "v1.2.7"
+      }
+    ],
+    "original_upstream_task_plugin_linked": true,
+    "actual_containerd_task_launch_accepted": false,
+    "archive_builds": [
+      {
+        "os": "linux",
+        "arch": "amd64",
+        "cgo_enabled": false,
+        "kind": "buildmode=archive; scopedshim library",
+        "sha256": "f18ff3fdf2a31ac3b0de6ed31586118febf872a06286323e6a6afd7ffb974feb"
+      },
+      {
+        "os": "linux",
+        "arch": "arm64",
+        "cgo_enabled": false,
+        "kind": "buildmode=archive; scopedshim library",
+        "sha256": "50fb6bbb6add418ec4a009e0491655a92b0f038b6a5d39b49beff8f5ecaca4cd"
+      }
+    ],
+    "arm64_execution": false,
+    "production_shim_entrypoint_built": false,
+    "offline_native_node_install_accepted": false
+  },
+  "quality": {
+    "ruff_files_checked": 2,
+    "ruff_passed": true,
+    "ruff_format_passed": true,
+    "mypy_files_checked": 1,
+    "mypy_passed": true
+  },
+  "intermediate_runs": {
+    "included_in_final_counts": false,
+    "python": [
+      {
+        "label": "focused1",
+        "collected": 8,
+        "setup_errors": 8,
+        "call_executed": 0,
+        "passed": 0,
+        "junit_sha256": "b49ca5e667a41cab5a14723e97997550f8941774f646776c2deac998ebdc72ea",
+        "cause": "fixture ELF mode0775 rejected by existing peer guard; fixture installed0755; guard preserved",
+        "final_source": false
+      },
+      {
+        "label": "focused2",
+        "passed": 8,
+        "junit_sha256": "914f32081fd0ba867fab6fa962112e62dec013dc84fd95098e1491db6aaedf4e",
+        "final_source": false
+      },
+      {
+        "label": "focused3",
+        "passed": 10,
+        "junit_sha256": "497bbda811e307a52e503ffa1e6c545fb47cb264220febe45e5ae62a476bad55",
+        "final_source": false
+      },
+      {
+        "label": "focused4",
+        "passed": 11,
+        "junit_sha256": "83fbf7ec2e60389f7f0a0ce0343382be89dc26a916928dec2e0286626ea7962e",
+        "separate_from_final_cohorts": true
+      }
+    ],
+    "initial_go_compile_failure": "test assumed registry.Graph pointer instead of upstream value registration; test corrected",
+    "restricted_dependency_fetch_failure": "additional original Task plugin dependencies unavailable under restricted network; approved official public source fetch completed before offline final tests",
+    "review_corrections": [
+      "CID-only native hook insufficient: complete ORIGINAL approved request snapshot required BEFORE owner/native; added options/rootfs/stdio/unknown-field bypass tests.",
+      "5-second initial handshake does not bound native Create inactivity; 5.2-second delayed Create fixture added.",
+      "Foreign/replayed/failed unrelated control cannot overwrite or drain previously successful owner."
+    ]
+  },
+  "scope_this_increment": {
+    "actual_pilot_contact": 0,
+    "actual_pilot_exec": 0,
+    "actual_pilot_mutation": 0,
+    "secret_read_or_print": 0,
+    "host_install": 0,
+    "runtime_restart": 0,
+    "new_host_privilege": 0,
+    "credential_destination_changes": 0,
+    "managed_database_contact": 0,
+    "retained35DB_start_or_migrate": 0,
+    "public_official_go_source_download": true,
+    "previous_actual_environment_reference": "v0.312 evidence only; not freshly rechecked here; product Deployment templates local-v0259, not historical v0244"
+  },
+  "evidence_limits": {
+    "real_local_kernel_pidfd_peer": true,
+    "real_go_python_control_wire": true,
+    "real_original_bootstrap_restore_fixture": true,
+    "fixture_original_creator_and_current_policy": true,
+    "fixture_positive_central_policy": true,
+    "fixture_os_bpf_gpu": true,
+    "expected_unavailable_gpu_native_denial": true,
+    "allocation_or_fence_authority_granted": false,
+    "physical_gpu_return_accepted": false,
+    "same_user_lws_nonzero_settlement_accepted": false,
+    "multinode_gpu_accepted": false,
+    "p2_actual_offline_user_journey_accepted": false,
+    "p3_release_candidate_accepted": false,
+    "first_release_complete": false,
+    "central_usage_release_ledger_credit_path_replaced": false,
+    "new_accounting_engine": false,
+    "new_provider_or_bootstrap_or_history": false,
+    "library_compile_and_local_fixture_do_not_prove_pilot_runtime_acceptance": true
+  },
+  "next_required": [
+    "Original installed creator under original lease supplies complete approved CreateTaskRequest, retained peer/endpoint/current validator and connected control handoff; never enroll first client.",
+    "Finish production original-manager entrypoint, grouped-CID lifecycle and original-bootstrap recovery tests; reuse original allocation effect/result/Open path.",
+    "Produce fully offline scoped native artifact and compare installer changes to existing isolated pilot approvals before actual deployment.",
+    "Actual independent GPU allocation/fence/all-generation FD/context/DMA return, same-LWS nonzero central settlement, multinode progress/ETA/stop/drain.",
+    "P2 actual same-product offline API/CLI/worker/operator journey; P3 fixed deployment/recovery/RPO/RTO/full executed regression and RC acceptance."
+  ]
+}

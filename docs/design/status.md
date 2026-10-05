@@ -1,4 +1,29 @@
-# v0.312 현재 상태 — native pre-Create hook과 원래 Python 소유 수명
+# v0.313 현재 상태 — 실제 Task API·plugin과 원래 owner 제어 연결
+
+2026-10-05 KST, 기준 `cf5a259`, DB schema062. [설계](runtime-cri-native-owner-v0313.md)와
+[검증](../evidence/runtime-cri-native-owner-v0313-2026-10-05.json)을 우선한다. 공식 generated Task API/실제 plugin registry와
+같은 연결의 Go→Python pre-Create control을 구현했다. 전체 원래 승인 request/BinaryName/root/mount/stdio를 native 전에
+대조하고 원래 accepted pidfd→retained owner→같은 최초 factory/중앙 권한/journal과 이후 bound owner로 연결한다.
+default/다른 runtime 우회·잘못된 ACK/rights·재연결·응답 유실을 거절하고 원래 bootstrap 복원·이력은 보존한다.
+5초 handshake를 native 생성의 inactivity timeout으로 사용하지 않으며 새 권위/store/회계/SQL/console은 없다.
+
+최종 Python 관련7파일 수집/실행/통과196/196/196·신규11 포함, native race 최상위16/leaf87 통과다. parent subtest를 중복
+합산하지 않는다. 고정 소스80/116개 terminal exit0·실패/오류/건너뜀0·경고각2다. 전체343파일8,175는 **수집만**이다.
+fresh offline console27/wheel7·별도 wheel-only16module/551payload·native amd64/arm64 plugin archive·go vet/mod verify,
+Ruff/format2·mypy1·보호63/원본11/동결45/capture/raw 보존·최종 pytest/새 /tmp PG 잔여0이다.
+
+실제 로컬 Go/Python/kernel/원래 factory와 creator/current/양성 정책/OS/BPF/GPU fixture를 구분한다. 권위 없는 GPU 요청은
+거절되는 것이 정상이다. 원래 Task 등록/ABI와 library build는 실제 containerd launch/production 설치 수용이 아니다.
+이번 pilot 접촉/변경·host/runtime/권한/Secret/자격 목적지/GPU/managed DB 변경0·보존35DB 기동/migrate0이다.
+최근 제품 선언 image v0259는 아래 v0312의 실제 GET 기록이며 이번 재조회로 표시하지 않는다. 초기 오류/중간 통과는 별도 기록한다.
+
+**다음 P1-O3는 실제 sole creator의 original launch/request/connected control handoff와 production entrypoint·grouped
+sandbox/app CID enrollment·원래 복원→독점 allocation effect/result/원래 Open→scoped artifact 배포**다. 완료한 decoder/
+plugin/control/hook·같은 metadata·동일 승인을 반복하지 않는다. exact node/권한/자격 목적지/restart·타 workload 영향/rollback을
+기존 승인과 대조하고 실제 GPU 전체 반환·같은 LWS 비영 정산·다중 노드/진척/ETA/중지/drain → 동일 offline P2 공식 여정
+→ P3 장애/upgrade/배포/복구/RPO/RTO·고정 전체 RC를 수용한다. 첫 팀 배포판은 아직 미완료다.
+
+## v0.312 이력 — native pre-Create hook과 원래 Python 소유 수명
 
 2026-10-05 KST, 기준 `ae8f645`, DB schema062. [설계](runtime-cri-precreate-hook-v0312.md)와
 [검증](../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json)을 우선한다. 같은 native Task method 앞의 최소 Go ABI

@@ -4,7 +4,15 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.312:** [native pre-Create hook과 원래 Python 소유 수명](../../design/runtime-cri-precreate-hook-v0312.md)과
+**최신 v0.313:** [실제 Task API/plugin과 원래 owner 연결](../../design/runtime-cri-native-owner-v0313.md) 및
+[검증](../../evidence/runtime-cri-native-owner-v0313-2026-10-05.json). 전체 원래 승인 request를 native 전에 검사하고 같은
+Go→Python 연결/accepted pidfd/retained owner/기존 factory·중앙 권한·journal을 재사용한다. default runtime 우회와
+응답 유실/재연결을 검사하고 native 지연을 임의 timeout으로 종료하지 않는다. 관련 Python196·native leaf87/race 통과,
+전체8,175 수집만·offline console27·wheel-only16module/551payload다. actual pilot 접촉/변경0이며 권위 없는 GPU 호출은
+거절한다. 다음 original creator handoff/production entrypoint·grouped CID·독점 allocation/Open·scoped 설치→실제 GPU/정산/
+다중 노드→동일 offline P2/P3·고정 전체 RC다. 같은 승인/완료한 연결/metadata를 반복하지 않는다. 첫 배포판은 미완료다.
+
+**v0.312 이력:** [native pre-Create hook과 원래 Python 소유 수명](../../design/runtime-cri-precreate-hook-v0312.md)과
 [검증 기록](../../evidence/runtime-cri-precreate-hook-v0312-2026-10-05.json)을 우선한다. 최소 Go ABI hook은 같은 native
 method/payload를 유지하고 Python scope는 다른 worker 대기 동안 thread-owned lease를 잡지 않는다. 원래 auth/factory/
 journal/중앙 회계 경로를 재사용한다. 관련 Python185·native leaf37/race 통과·전체8,164 수집만·offline console27이다.
