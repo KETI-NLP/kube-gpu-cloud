@@ -1,5 +1,24 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.320 [원래 mount 뒤 인증된 최초 실행 준비](../../design/runtime-cri-mount-inputs-v0320.md)의 final proof는
+`/tmp/gp320.final.ygil14ZC`0700이다. [검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json)의 관련991통과/
+전체8,321 수집만·native 검증 leaf203/race·offline console27/wheel-only22module/557payload를 우선한다.
+`/tmp/gp320.uiEHiO1B`는 초기/중간 source 증거로만 보존하며 final 합계에 넣지 않는다.
+원래 program/archive/bundle/lease/current를 capture하고 root mount는 원래 shim만 수행한다. 같은 authenticated
+BinaryName caller의 worker mount namespace가 held shim과 같아야 한다. 다른 view이면 거절하며 setns하지 않는다.
+native 대기 중 thread-owned lease를 잡지 않는다. 준비 실패 뒤 같은 first attempt는 재실행하지 않는다.
+warm custody/init.pid는 재준비하지 않으며 기존 bootstrap/journal/held handle 복원을 사용한다.
+실제 local image/kernel/API/새 PG와 fixture rename/creator/current/program/OS/BPF/GPU를 구분한다.
+devsafe system Python3.12.3 개발 bridge와 별도 fresh wheel Python3.12.10을 구분한다.
+actual host 이번 fixture pytest/새 /tmp PG 잔여0·무관한 pytest 종료/변경0(최종 관측0)·보존35DB 기동/migrate0다.
+SQL001..062·uv.lock·원본11·동결45·capture/raw·Go manifests를 보존했고 실제 credential 목적지 변경은 없다.
+actual pilot 접촉/변경·node exec/host privilege/runtime restart/Secret/자격 목적지/GPU/managed DB 변경0다.
+과거 v0312 선언 v0259는 이번 재조회가 아니다. 다음 actual daemon port/원래 OCI/launch owner·sandbox/app/manager
+lifetime 및 allocation/Open/offline scoped 설치의 exact 환경/권한/영향/자격 목적지/restart/rollback을 기존 승인과 대조한다.
+완료한 post-mount first 연결·동일 승인은 반복하지 않는다. 실제 GPU/같은 LWS 정산/다중 노드·P2/P3/RC는 남아 있다.
+
+## v0.319 이력
+
 v0.319 [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](../../design/runtime-cri-inputs-v0319.md)의 final proof는
 `/tmp/gp319.UIiTT05x`0700이다. [검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json)의 관련943통과/
 전체8,283 수집만·native 검증 leaf203/race·offline console27/wheel-only21module/556payload를 우선한다.

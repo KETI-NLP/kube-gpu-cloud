@@ -470,10 +470,21 @@ class CRIFirstCreateAuthorizer:
     No new authority/key/store/accounting or positive allocation provider.
     """
 
-    def __init__(self, origin, caller_executable_sha256, argv_prefix, *, target, handoff, factory):
+    def __init__(
+        self,
+        origin,
+        caller_executable_sha256,
+        argv_prefix,
+        *,
+        target,
+        handoff,
+        factory,
+        input_plan=None,
+    ):
         from gpu_platform_evidence.runtime_allocation import INTENT
 
         from gpu_platform_agent.runtime_cri import CRINativeOptions
+        from gpu_platform_agent.runtime_cri_mount_inputs import DeferredCRIInputs
         from gpu_platform_agent.runtime_cri_origin import ShimOrigin
         from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
         from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
@@ -496,10 +507,14 @@ class CRIFirstCreateAuthorizer:
             check(not factory.keys() & {"peer_sha256", "original_shim", "caller_scope"})
             with lease(target):
                 original = origin.current()
+                if input_plan is not None:
+                    check(type(input_plan) is DeferredCRIInputs)
+                    input_plan.bind(target, handoff, factory)
             self.origin, self.target, self.original = origin, target, original
             self.caller_sha256, self.argv_prefix = caller_executable_sha256, argv_prefix
             self.handoff, self.factory = dict(handoff), dict(factory)
             self.creation_lease, self.owner_pid = lease, os.getpid()
+            self.input_plan = input_plan
             self.policy = (
                 origin,
                 target,
@@ -508,6 +523,7 @@ class CRIFirstCreateAuthorizer:
                 argv_prefix,
                 lease,
                 self.owner_pid,
+                input_plan,
             )
             self.inputs = dict(handoff), dict(factory)
             self.started, self.closed = False, False
@@ -529,6 +545,7 @@ class CRIFirstCreateAuthorizer:
                 self.argv_prefix,
                 self.creation_lease,
                 self.owner_pid,
+                self.input_plan,
             )
             == self.policy
         )
@@ -583,10 +600,16 @@ class CRIFirstCreateAuthorizer:
                     with CRICallerScope(
                         self.original, call, factory_current, _seal=_CALLER_TOKEN
                     ) as factory_guard:
+                        handoff = self.handoff
+                        if self.input_plan is not None:
+                            self.input_plan.bind(self.target, handoff, self.factory)
+                            program, image = self.input_plan.materialize(factory_guard)
+                            factory_guard()
+                            handoff = handoff | {"program": program, "image": image}
                         self.node, self.receipt, original = create_cri_node(
                             self.target,
                             origin=self.origin,
-                            handoff=self.handoff,
+                            handoff=handoff,
                             factory=self.factory,
                             caller_scope=factory_guard,
                         )

@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.320 [설계](../../design/runtime-cri-mount-inputs-v0320.md)/[검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json):
+최종 고정 소스 관련31파일991/991/991·신규38·비중복547/444 terminal exit0·실패/오류/건너뜀0이다.
+경고2/3(기존 deprecation 2개씩·변경 program fixture 직렬화 경고1)은 별도로 기록한다.
+전체348파일8,321은 수집만이다. `/tmp/gp320.final.ygil14ZC` source/collection·두 JUnit/terminal/hash를 대조한다.
+원래 capture에는 root가 없고 pre-Create는 lease 없이 반환하며 authenticated first caller가 fixture root 도착 뒤
+같은 program/image/factory/claim을 사용하는 순서를 검사한다. 실제 upstream order·per-thread mount-view/peer/권한/
+archive/tree/program 손실·foreign/default/warm 거절·32경쟁·Go/Python finish/replay·Owned 재준비 없음을 검증한다.
+실제 mount syscall/daemon/GPU 실행은 아니다. 기존 중앙 API/current auth/OIDC/새 /tmp PG/permission/journal/recovery도 회귀한다.
+초기24통과2실패/수집 오류1/보정 전28통과·source 변경으로 hash guard가 거절한 두 중간 run은 최종에 더하지 않는다.
+native 전체4package race 검증 top39/leaf203·보조 no-op1 별도·vet/mod verify/gofmt·두 architecture static ELF/amd64 version,
+fresh offline wheel7/dependency31/console27와 별도 wheel-only22module/557payload를 확인했다.
+Ruff/format6·mypy4·diff·보호63/원본11/동결45/capture/raw·actual host 이번 fixture pytest/새 /tmp PG 잔여0다.
+무관한 pytest 종료/변경0(최종 관측0)이다. dev bridge/system Python3.12.3과 fresh wheel-only Python3.12.10을 구분한다.
+actual pilot/GPU/보존35DB 변경0이다. 다음 actual daemon port/원래 OCI/launch owner·sandbox/app/manager 조립→
+allocation/Open/scoped 설치→실제 GPU/같은 LWS 정산/다중 노드→P2/P3·고정 전체 RC다.
+
+## v0.319 이력
+
 v0.319 [설계](../../design/runtime-cri-inputs-v0319.md)/[검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json):
 최종 고정 소스 관련29파일943/943/943·신규47·비중복419/524 두 terminal exit0·실패/오류/건너뜀0·경고각2다.
 전체347파일8,283은 수집만이다. `/tmp/gp319.UIiTT05x`의 source/collection·두 JUnit/terminal·합계와 hash를 대조한다.

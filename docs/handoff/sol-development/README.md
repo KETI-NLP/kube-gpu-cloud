@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.319:** [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](../../design/runtime-cri-inputs-v0319.md)와
+**최신 v0.320:** [원래 mount 뒤 인증된 최초 실행 준비](../../design/runtime-cri-mount-inputs-v0320.md)와
+[검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json). 실제 root mount는 원래 shim의 Task.Create에서
+BinaryName 전에 수행한다. 원래 program/archive/lease/current를 고정하고, 같은 authenticated held caller의
+post-mount 준비를 기존 handoff/factory/claim에 연결한다. 이미지 검증/one-attempt/current/중앙 회계는 유지한다.
+관련31파일991통과·신규38·native 검증 leaf203/race·offline console27/wheel-only22module/557payload다.
+전체8,321은 수집만·actual pilot/GPU/보존35DB 변경0·첫 배포판 미완료다. TEST tree rename은 실제 mount가 아니다.
+다음 actual daemon port/원래 OCI·launch owner·sandbox/app 구분·manager 수명→allocation/Open/offline scoped 설치→
+실제 GPU/같은 LWS 정산/다중 노드→P2/P3/RC다. 완료한 post-mount first 연결·동일 승인은 반복하지 않는다.
+
+**v0.319 이력:** [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](../../design/runtime-cri-inputs-v0319.md)와
 [검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json). 같은 중앙 현재 권한/원래 draft·creator lease/
 current/bundle·기존 ServingProgram/ImageRootfs를 연결한다. custody/hash를 가짜로 만들거나 실행 grant를 주지 않는다.
 관련29파일943통과·신규47·native 검증 leaf203/race·offline console27/wheel-only21module/556payload다.

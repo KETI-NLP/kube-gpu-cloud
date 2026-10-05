@@ -20,7 +20,15 @@ class CRIPreCreateError(ValueError):
 
 @contextmanager
 def precreate_scope(
-    endpoint, caller_executable_sha256, argv_prefix, *, target, handoff, factory, group_origin=None
+    endpoint,
+    caller_executable_sha256,
+    argv_prefix,
+    *,
+    target,
+    handoff,
+    factory,
+    group_origin=None,
+    input_plan=None,
 ):
     """Yield the same first authorizer for the existing CRIOwner before Create.
 
@@ -55,6 +63,7 @@ def precreate_scope(
                     target=target,
                     handoff=handoff,
                     factory=factory,
+                    input_plan=input_plan,
                 )
                 origin.current()
             # Intentionally OUTSIDE the lease: native Create/BinaryName and the

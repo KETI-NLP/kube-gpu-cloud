@@ -58,6 +58,7 @@ class PreCreateControl:
         socket_pin,
         workers=4,
         group_origin=None,
+        input_plan=None,
     ):
         check(type(endpoint) is ManagedShimEndpoint and type(target) is RuntimeTarget)
         check(type(handoff) is dict and type(factory) is dict)
@@ -73,6 +74,7 @@ class PreCreateControl:
         self.first = self.owner = self.thread = self.stop = None
         self.errors = []
         self.group_origin = group_origin
+        self.input_plan = input_plan
         self.policy = (
             endpoint,
             target,
@@ -85,6 +87,7 @@ class PreCreateControl:
             workers,
             self.owner_pid,
             group_origin,
+            input_plan,
         )
         self.inputs = dict(handoff), dict(factory)
 
@@ -104,6 +107,7 @@ class PreCreateControl:
                 self.workers,
                 self.owner_pid,
                 self.group_origin,
+                self.input_plan,
             )
         )
         check((self.handoff, self.factory) == self.inputs)
@@ -197,6 +201,7 @@ class PreCreateControl:
                     handoff=self.handoff,
                     factory=self.factory,
                     group_origin=self.group_origin,
+                    input_plan=self.input_plan,
                 ) as first:
                     check(identity == (first.original.pid, first.original.uid, first.original.gid))
                     with ProcessHandle(first.original, kernel_fd=peer_fd) as original_peer:

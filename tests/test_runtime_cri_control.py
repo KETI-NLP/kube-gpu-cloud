@@ -142,7 +142,7 @@ def original_go_manager(oracle, monkeypatch):
 
 
 @contextmanager
-def installed(genesis, *, group_origin=None):
+def installed(genesis, *, group_origin=None, input_plan=None):
     with tempfile.TemporaryDirectory(prefix="gp-control-", dir="/tmp") as directory:
         path, ctrl = directory + "/native", directory + "/control"
         with (
@@ -182,6 +182,7 @@ def installed(genesis, *, group_origin=None):
                 parent_pin=parent,
                 socket_pin=pin,
                 group_origin=group_origin,
+                input_plan=input_plan,
             )
             try:
                 yield server, listener, ctrl, receipt

@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.320 [원래 mount 뒤 인증된 최초 실행 준비](runtime-cri-mount-inputs-v0320.md)는
+고정 upstream 생성 순서를 확인해 불필요한 pre-mount rootfs 준비 선행 조건을 없앴다. 이미지 검증 자체는
+같은 authenticated held caller의 최초 호출로 이동하며 기존 current/lease/atomic claim/accounting과 one-attempt는 유지한다.
+worker mount-view 검사 없이 다른 namespace의 stale tree를 original mounted root로 올리지 않는다.
+새 mounter/권위/회계/key/journal/SQL/의존성/console은 없다. 관련991·신규38·native 검증 leaf203/race·offline
+console27/wheel-only22module/557payload·전체8,321 수집만은
+[검증](../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json)에 있다. actual pilot/GPU/보존35DB 변경0다.
+다음 actual daemon port/원래 OCI·launch owner·sandbox/app 분리·original manager lifetime→allocation/Open/offline
+scoped 설치→실제 GPU/같은 LWS 비영 정산/다중 노드→동일 offline P2/P3·고정 전체 RC다.
+완료한 post-mount first 연결·동일 승인/metadata를 반복하거나 fixture로 첫 배포판 종료 기준을 낮추지 않는다.
+
+## v0.319 이력
+
 2026-10-05 v0.319 [중앙 원래 실행 내용·CRI 프로그램/이미지 준비](runtime-cri-inputs-v0319.md)는 기존 중앙
 현재 권한/정책/plan/예약/Credit과 원래 creator lease/current/bundle·ServingProgram/ImageRootfs를 재사용한다.
 가짜 custody hash/실행 grant·새 권위/회계/key/journal/SQL/의존성/console은 없다. 관련943·신규47·native 검증

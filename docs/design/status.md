@@ -1,4 +1,42 @@
-# v0.319 현재 상태 — 중앙 원래 실행 내용·CRI 프로그램/이미지 준비 연결
+# v0.320 현재 상태 — 원래 mount 뒤의 인증된 최초 실행 준비
+
+2026-10-05 KST, 기준 `a8447e5`, DB schema062. [설계](runtime-cri-mount-inputs-v0320.md)와
+[검증](../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json)을 우선한다. 고정 containerd v2.2.3 소스에서
+daemon mount activation의 System 목록은 shim mount 입력이며, 실제 rootfs mount는 원래 Task.Create 안에서
+BinaryName 전에 수행함을 확인했다. pre-Create에 image 준비를 요구하면 빈 future root를 검사하게 되는
+선행 조건을 보정했다. 실제 배포 클러스터에서 이 경로를 실행했다는 뜻은 아니다.
+원래 중앙 program/archive/bundle/creator lease/current만 먼저 고정하고, 같은 held kernel caller 인증 후 같은
+ServingProgram/ImageRootfs를 준비한다. worker의 per-thread mount namespace도 원래 shim과 같아야 한다.
+별도 mount/pull/extract·incoming 요청 승인·새 key/journal/권위/회계/SQL/의존성/console은 없다.
+원래 one-attempt latch·최종 현재 권한·hardening/atomic claim/bootstrap/journal/중앙 회계·Owned 복구를 유지한다.
+
+최종 고정 소스 관련31파일 **수집/실행/통과991/991/991**·신규38 포함·실패/오류/건너뜀0이다.
+비중복547/444 두 terminal exit0·경고2/3(기존 deprecation 2개씩·변경 program fixture 직렬화 경고1)다.
+전체348파일8,321은 **수집만**이며 전체 실행 RC는 아니다.
+native 전체4package race 검증 top39/leaf203·보조 no-op1 별도·vet/mod verify/gofmt,
+offline 두 architecture static shim ELF/amd64 version·fresh offline wheel7/외부 dependency31/console27·
+별도 wheel-only22module/557payload를 확인했다. Ruff/format6·mypy4·diff·보호63/원본11/동결45/capture/raw/
+Go manifests를 확인했다. actual 개발 host의 이번 fixture pytest·새 /tmp PG 잔여0이며
+무관한 pytest 종료/변경0(최종 관측0)이다.
+초기24통과2실패/수집 오류1/보정 전28통과와 source 변경으로 hash guard가 거절한 중간 두 run은 최종에 더하지 않는다.
+fixture relative OCI의 head/OS pin만 보정했으며 제품 권한·mode/current 검사는 완화하지 않았다.
+
+실제 local image/archive/kernel/first factory/Go↔Python 제어·기존 API/auth/OIDC/새 /tmp PG 회귀와
+fixture root 도착(TEST tree rename)/creator/current/중앙 program/양성 OS/BPF/GPU를 구분한다.
+mount syscall/실제 daemon 공급 port·sole creator/전체 manager crash/GPU/P2/P3 수용은 아니다.
+이번 pilot 접촉/변경·node exec/host privilege/runtime restart/Secret·자격 목적지/GPU/managed DB 변경과
+보존35DB 기동/migrate0이다. 과거 제품 선언 v0259는 v0312 GET이고 이번 재조회하지 않았다.
+첫 팀 배포판은 아직 미완료다. 준비나 실패/timeout은 물리 반환·Unknown/예약/Credit/slot 해제 증거가 아니다.
+
+**다음 P1-O3는 actual daemon post-activation 공급 port와 원래 bundle/OCI/stdio/options·중앙 program을 같은
+launch owner에 실제 조립하고, sandbox/GPU app의 준비·권한 및 original manager listener/held handle/custody
+수명을 구분해 연결하는 것**이다. 실제 mounted root 도착·동시 호출/실패/응답 유실/재시작의 같은
+one-attempt/Unknown을 검사한다. 완료한 중앙 draft/post-mount first 연결·동일 승인은 반복하지 않는다.
+이어 독립 allocation effect/result/Open·checksummed offline native bundle/scoped 설치→실제 GPU 전체 반환/
+같은 LWS 비영 중앙 정산/다중 노드/진척/ETA/중지/drain→동일 offline P2 공식 여정→P3 장애/upgrade/배포/
+backup/restore/RPO/RTO·고정 전체 실행 RC다. 실제 환경/권한/영향/자격 목적지/restart/rollback을 기존 승인과 대조한다.
+
+## v0.319 이력 — 중앙 원래 실행 내용·CRI 프로그램/이미지 준비 연결
 
 2026-10-05 KST, 기준 `08e35d6`, DB schema062. [설계](runtime-cri-inputs-v0319.md)와
 [검증](../evidence/runtime-cri-inputs-v0319-2026-10-05.json)을 우선한다. 새 내부 read-only program API는

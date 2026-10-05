@@ -1,6 +1,19 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.319 중앙 원래 실행 내용·CRI 프로그램/이미지 준비
+## v0.320 원래 mount 뒤 인증된 최초 실행 준비
+
+[설계](../../design/runtime-cri-mount-inputs-v0320.md)/[검증](../../evidence/runtime-cri-mount-inputs-v0320-2026-10-05.json).
+
+- [runtime_cri_mount_inputs.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_mount_inputs.py): 원래 중앙 program/archive/lease/current/bundle pin capture, future root 미검사, held sealed caller 인증 후 기존 program/image 준비, per-thread original mount view·I/O 현재성, warm/default/foreign 거절. mount/pull/extract/권위/회계 없음.
+- [runtime_cri_control.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_control.py)와 [runtime_cri_precreate.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_precreate.py): 같은 원래 policy에 선택적 typed input_plan 전달; native 다른 thread 대기 중 lease 없음; 원래 owner/scheduler/drain 유지.
+- [runtime_cri_peer.py](../../../packages/agent/src/gpu_platform_agent/runtime_cri_peer.py): 기존 첫 kernel caller 인증/started latch 후 materialize, 같은 handoff/factory/claim에 typed program/image만 공급, Owned 호출 재준비 없음.
+- [test_runtime_cri_mount_inputs.py](../../../tests/test_runtime_cri_mount_inputs.py): 신규38, 원래 root arrival/central/archive/image/current/plan/namespace 손실·foreign/missing 입력·32경쟁·같은 Go/Python prepare-before-root/finish/replay. root rename/creator/current/중앙 program은 명시적 fixture.
+- [test_runtime_cri_control.py](../../../tests/test_runtime_cri_control.py): 기존 installed fixture에 같은 input_plan 전달; 기존 시험 변경 없음.
+
+다음 actual daemon supply port/원래 OCI·sandbox/app 구분·manager lifetime 조립 및 allocation/Open/offline scoped 설치다.
+local 이미지/kernel/first factory/API/새 PG 통과를 실제 daemon/mount/GPU/정산/P2/P3 수용으로 올리지 않는다.
+
+## v0.319 이력 — 중앙 원래 실행 내용·CRI 프로그램/이미지 준비
 
 [설계](../../design/runtime-cri-inputs-v0319.md)/[검증](../../evidence/runtime-cri-inputs-v0319-2026-10-05.json).
 
