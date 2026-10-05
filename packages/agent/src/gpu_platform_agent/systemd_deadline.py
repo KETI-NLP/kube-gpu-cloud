@@ -331,6 +331,26 @@ class SystemdDeadlineReader:
         except Exception:
             raise DeadlineError() from None
 
+    def anchor_process(self, expected_service):
+        """Exact original CPU unit's PID/group read, not ownership or a grant."""
+        try:
+            plan = self.plan
+            check(type(plan.target) is SandboxExecutionTarget and not plan.diagnostic)
+            check(self.boot() == target_boot(plan.target))
+            check(self.identity(plan.service) == expected_service)
+            path = self._path(plan.service)
+            pid = self._get(path, "Service", "MainPID", "u")
+            group = self._get(path, "Service", "ControlGroup", "s")
+            check(type(pid) is int and 0 < pid < 2**31)
+            check(group == "/system.slice/" + plan.service)
+            check(self._get(path, "Service", "MainPID", "u") == pid)
+            check(self._get(path, "Service", "ControlGroup", "s") == group)
+            check(self.identity(plan.service) == expected_service)
+            check(self.boot() == target_boot(plan.target))
+            return {"pid": pid, "cgroup": group, "boot_id": target_boot(plan.target)}
+        except Exception:
+            raise DeadlineError() from None
+
     def inspect(self, expected_service, expected_timer, *, now):
         """Read native metadata twice; do not infer return from absent units."""
         try:

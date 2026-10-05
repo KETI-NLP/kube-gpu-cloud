@@ -6,6 +6,7 @@ from gpu_platform_evidence.boundary_events import envelope as envelope
 from gpu_platform_evidence.boundary_events import signed as signed
 from gpu_platform_evidence.boundary_events import verify_signed
 from gpu_platform_evidence.node_observation import ZERO, require, sha, shape, uuid
+from gpu_platform_evidence.runtime_sandbox_kernel import snapshot as kernel_snapshot
 
 PROFILE = "scoped-native-dispatch-v1"
 JOURNAL = b"gpu-platform:scoped-native-dispatch:v1\0"
@@ -72,6 +73,10 @@ def allocation_record_id(binding, value):
     return digest({"scope": binding, "operation": ALLOCATION_PUBLISH, "snapshot": digest(value)})
 
 
+def kernel_record_id(binding, value):
+    return digest({"scope": binding, "kind": "SandboxDeadlineKernel", "snapshot": digest(value)})
+
+
 def replay(bundle, binding, journal_key, expected_head=None):
     scope(binding)
     sha(journal_key)
@@ -87,6 +92,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     head, observed = ZERO, 0
     operations: dict = {}
     allocation_snapshots: list = []
+    deadline_kernel = None
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
         shape(
@@ -107,7 +113,24 @@ def replay(bundle, binding, journal_key, expected_head=None):
         require(body["payload_sha256"] == digest(body["payload"]))
         payload, op = body["payload"], body["operation_id"]
         sha(op)
-        if body["kind"] == "AllocationSnapshot":
+        if body["kind"] == "SandboxDeadlineKernel":
+            kernel_snapshot(payload)
+            require(
+                deadline_kernel is None and not operations.keys() & (NATIVE_OPERATIONS | UNIT_STOPS)
+            )
+            require(payload["target_sha256"] == binding["target_sha256"])
+            require(payload["anchor"]["boot_id"] == binding["boot_id"])
+            require(op == kernel_record_id(binding, payload))
+            for role in ("anchor", "timer"):
+                owner = operations.get("deadline-" + role, {})
+                require(owner.get("exit_code") == 0)
+                require(owner["plan_sha256"] == payload["plan_sha256"])
+                require(
+                    owner["invocations"][role]
+                    == payload["service_invocation" if role == "anchor" else "timer_invocation"]
+                )
+            deadline_kernel = payload
+        elif body["kind"] == "AllocationSnapshot":
             shape(payload, "target_sha256 registered snapshot")
             registered, value = payload["registered"], payload["snapshot"]
             registration(registered)
@@ -327,4 +350,6 @@ def replay(bundle, binding, journal_key, expected_head=None):
     # Preserve the exact legacy replay shape for journals without source raw.
     if allocation_snapshots:
         result["allocation_snapshots"] = allocation_snapshots
+    if deadline_kernel is not None:
+        result["deadline_kernel"] = deadline_kernel
     return result

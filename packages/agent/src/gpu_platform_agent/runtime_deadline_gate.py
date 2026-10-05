@@ -26,7 +26,7 @@ def check(value):
 class RuntimeDeadlineGate:
     """Same original native plan and OS invocation pins, no lookup-based rebase."""
 
-    def __init__(self, reader, *, service_invocation, timer_invocation, clock):
+    def __init__(self, reader, *, service_invocation, timer_invocation, clock, kernel_custody=None):
         try:
             check(type(reader) is SystemdDeadlineReader and not reader.plan.diagnostic)
             check(callable(clock))
@@ -38,6 +38,15 @@ class RuntimeDeadlineGate:
                     and pin != "0" * 32
                 )
             check(service_invocation != timer_invocation)
+            if kernel_custody is not None:
+                from gpu_platform_agent.runtime_sandbox_kernel import SandboxDeadlineKernelCustody
+
+                check(type(kernel_custody) is SandboxDeadlineKernelCustody)
+                check(kernel_custody.reader is reader)
+                check(kernel_custody.original.service_invocation == service_invocation)
+                check(kernel_custody.original.timer_invocation == timer_invocation)
+            self.kernel_custody = kernel_custody
+            self.original_kernel_custody = kernel_custody
             self.reader, self.clock = reader, clock
             self.owner_pid = os.getpid()
             self.target_sha256, self.plan_sha256 = reader.plan.target.sha256, reader.plan.sha256
@@ -55,6 +64,16 @@ class RuntimeDeadlineGate:
             check(not self.reader.plan.diagnostic and self.reader.plan.sha256 == self.plan_sha256)
             before = aware(self.clock())
             result = self.reader.inspect(self.service_invocation, self.timer_invocation, now=before)
+            check(self.kernel_custody is self.original_kernel_custody)
+            if self.kernel_custody is not None:
+                self.kernel_custody.inspect(target)
+                # Re-read metadata after kernel IO; a settings change cannot ride
+                # on the old successful readback. Still no independent grant.
+                check(
+                    self.reader.inspect(self.service_invocation, self.timer_invocation, now=before)
+                    == result
+                )
+                check(self.kernel_custody is self.original_kernel_custody)
             after = aware(self.clock())
             check(target.binding.issued_at <= before <= after < target.start_before)
             check(after < target.binding.expires_at and after < target.binding.deadline)

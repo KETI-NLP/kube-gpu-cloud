@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.339:** [원래 CRI control 실패 진단](../../design/runtime-cri-control-diagnostic-v0339.md)/
+**최신 v0.340:** [원래 CPU kernel 신원 내구 연결](../../design/runtime-sandbox-kernel-custody-v0340.md)/
+[검증](../../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json). 원래 pidfd/cgroup2 inode/현재 경로/
+OS invocation의 닫힌 snapshot을 기존 signed native journal에 한 번 보존하며 같은 복구/launch gate에서
+대조한다. 단순 unit 이름/MainPID·기록·PID exit는 native grant/독립 집행/반환/fence가 아니다.
+현재 auth/creator lease/중앙 mask·독립 native bit와 기존 회계/Credit/Unknown 경계를 유지한다.
+source9·관련10파일/3shard·전체9,023 수집만·실제 결과/static/offline/보호/종료는 증거를 따른다.
+초기 focused44/52 통과는 보존·합계 제외다. actual read-only kernel과 fixture OS/native rights를 구분한다.
+다음 최초 OS 효과의 원래 snapshot 보유/first installer wiring·native State/caller/daemon receipt/CID/
+CPU permission/ownership/source concrete reader·실제 독립 OS 집행/복구/부하 → actual GPU/LWS·같은
+offline P2/P3·고정 전체 RC다. 실제 unit/cgroup/GPU/보존35DB 변경0·첫 팀 배포판 미완료다.
+최종 관련 수집/실행/통과428/428/428·실패/오류/건너뜀0·3shard terminal exit0며 새54는 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,023건은 수집만이다.
+
+**v0.339 이력:** [원래 CRI control 실패 진단](../../design/runtime-cri-control-diagnostic-v0339.md)/
 [검증](../../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json). 같은 consumed session의 첫 고정 단계/
 시간만 local frozen record로 보존한다. 후속 요청이 덮어쓰지 못하고 자격/원문/예외/PID는 담지 않는다.
 권한/5초 deadline·원장/회계·Known/Unresolved는 그대로며 진단은 권위/durable history/반환 근거가 아니다.

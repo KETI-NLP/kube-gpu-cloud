@@ -127,6 +127,7 @@ class RuntimeDispatchAuthority:
         self.current_reader = current_reader
         self.allocation_head_reader = allocation_head_reader
         self.native_deadline_gate = native_deadline_gate
+        self.sandbox_kernel_custody = None
         self.sandbox_preparation = sandbox_preparation
         self.sandbox_recovery_only = sandbox_recovery_only
         self.sandbox_mode_pin = sandbox_recovery_only
@@ -156,6 +157,9 @@ class RuntimeDispatchAuthority:
     def close(self):
         with self.mutex:
             if not self.closed:
+                if self.sandbox_kernel_custody is not None:
+                    self.sandbox_kernel_custody.close()
+                    self.sandbox_kernel_custody = None
                 self.journal.close()
                 self.closed = True
 
@@ -234,6 +238,11 @@ class _Lease:
                 check(units)
                 gate = self.authority.native_deadline_gate
                 check(type(gate) is RuntimeDeadlineGate and gate.plan_sha256 == plan.sha256)
+                raw = state.get("deadline_kernel")
+                if raw is not None:
+                    custody = self.authority.sandbox_kernel_custody
+                    check(custody is not None and gate.kernel_custody is custody)
+                    check(custody.original.record() == raw)
                 gate.inspect(self.target)
             else:
                 check(not units and self.authority.native_deadline_gate is None)

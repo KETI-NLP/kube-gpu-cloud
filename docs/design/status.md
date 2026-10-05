@@ -1,4 +1,32 @@
-# v0.339 현재 상태 — 원래 CRI control의 닫힌 실패 단계
+# v0.340 현재 상태 — 원래 CPU kernel 신원·기존 원장·복구 gate
+
+2026-10-06 KST, 기준 `666b683`, DB schema062. [설계](runtime-sandbox-kernel-custody-v0340.md)/
+[검증](../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json)을 우선한다.
+원래 CPU anchor의 pidfd/incarnation·root-owned cgroup2 inode/held FD/정확한 현재 경로와 원래 OS
+service/timer invocation을 대조한다. 같은 installer/authority/creator lease/현재 auth·기존 signed native journal에
+단일 닫힌 `SandboxDeadlineKernel` observation을 기록한다. 기록 뒤에는 원래 snapshot의 kernel custody가
+붙은 launch gate만 허용하며 복구 때도 같은 기록을 대조한다. 응답 유실/중복/교체에 새 신원·genesis를 만들지 않는다.
+legacy raw/hash/shape·중앙 AND mask·독립 native deadline bit/원장/Credit/Unknown 경계는 그대로다.
+kernel match·PID exit·unit receipt는 독립 집행/실행 허가/물리 반환/fence가 아니다. 모든 authority ceiling은 false다.
+
+source9·관련10파일/3개 비중복 shard와 전체368파일 **9,023 수집만**을 구분한다. 실제 최종 결과·static/
+fresh offline/보호/종료는 검증을 따른다. 초기 focused44/52 통과는 최종 경합 보강 전 진단으로 보존·합계 제외다.
+actual read-only 기존 cgroup2·시험용 sleep/kernel pidfd, local API/새 /tmp PG/서명 원장과 fixture
+positive CPU unit/kernel snapshot·OS/native rights/Pod/TLS를 구분한다. actual OS unit/cgroup 설치·GPU/pilot/RC
+수용이 아니다. host runtime/node/GPU/Secret/managed DB·보존35DB 변경0·첫 팀 배포판 미완료다.
+최종 관련 수집/실행/통과는 **428/428/428**, 실패/오류/건너뜀0·332/50/46 모두 terminal exit0다.
+새54는 포함한다. Ruff/format9/mypy7·fresh offline wheel7/dependency31/console27·wheel-only
+10module/572payload+kernel contract4module를 확인했다. 보호/문서와 같은 actual fixture host(PID1 systemd)의
+이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다. 전체9,023건은 수집만이다.
+
+**다음 P1-O3:** 최초 OS 효과의 원래 kernel snapshot 보유/first installer wiring·native State와 원래
+caller/daemon receipt/CID의 CPU permission/ownership/source concrete reader를 연결한다. 이번 kernel custody를
+독립 OS 집행의 실제 검사와 결합하며 State/launch auth 재귀·실패·철회·경쟁·재시작/Owned 정리를 시험한다.
+자연 Begin/Finish 원인·실제 client lifetime/원래 manager 복구/부하 → actual GPU/Open/LWS 비영 정산·
+다중 노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 → P3 실제 장애/upgrade/backup/restore/
+RPO/RTO·고정 전체 RC가 필수다. 완료한 kernel 원장/gate 연결·같은 승인은 반복하지 않는다.
+
+## v0.339 이력 — 원래 CRI control의 닫힌 실패 단계
 
 2026-10-06 KST, 기준 `6f79207`, DB schema062. [설계](runtime-cri-control-diagnostic-v0339.md)/
 [검증](../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json)을 우선한다.

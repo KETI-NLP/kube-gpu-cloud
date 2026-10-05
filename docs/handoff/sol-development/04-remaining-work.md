@@ -1,5 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.340 [원래 CPU kernel 신원 내구 연결](../../design/runtime-sandbox-kernel-custody-v0340.md)/
+[검증](../../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json)을 우선한다. 같은 원래 snapshot의
+pidfd/cgroup2 inode/현재 경로·OS invocation을 기존 signed journal의 단일 observation/복구/launch gate에
+연결했다. 현재 auth/creator lease/중앙 AND mask·독립 native bit는 유지한다. kernel match/기록/exit는
+실행 허가·독립 집행·fence/반환/정산이 아니다. 새 journal/key/회계/SQL은 없다.
+source9·관련10파일/3shard·전체9,023 수집만·실제 결과/static/offline/보호/종료는 검증을 따른다.
+초기 focused44/52 통과는 보존·최종 합계 제외다. actual read-only kernel과 fixture OS/native rights를 구분한다.
+actual host unit/cgroup/GPU/보존35DB 변경0·첫 팀 배포판 미완료다.
+최종 수집/실행/통과428/428/428·실패/오류/건너뜀0·332/50/46 terminal exit0며 새54는 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,023 수집만과 구분한다.
+
+**다음 P1-O3:** 최초 OS 효과에서 원래 snapshot 보유/first installer 연결·native State/caller/daemon
+receipt/CID·CPU permission/ownership/source concrete reader·실제 독립 OS 집행, 실패/철회/경쟁/재시작/
+Owned 정리. State/launch auth 재귀를 피한다. 실제 client/manager 복구·자연 Begin/Finish 진단·부하 →
+actual GPU/Open/LWS 비영 정산·다중 노드/진척·ETA/중지/drain → 같은 offline P2 → P3 실제 장애/
+upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 이번 dependency를 전체 native provider 완료로 올리지 않는다.
+
+## v0.339 이력
+
 2026-10-06 v0.339 [원래 CRI control 실패 진단](../../design/runtime-cri-control-diagnostic-v0339.md)/
 [검증](../../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json)을 우선한다. 같은 consumed 세션의 첫
 실패 단계·Finish 수신/시간만 frozen local record로 보존한다. generic `error`의 실제 단계를 좁히기 위한 것이며

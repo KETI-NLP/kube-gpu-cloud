@@ -204,6 +204,64 @@ class SystemdDeadlineInstaller:
         except Exception:
             raise DeadlineInstallError() from None
 
+    def retain_kernel_custody(self, original):
+        """One original CPU observation in the SAME journal, before native Create.
+
+        Caller supplies the original installer snapshot, not one discovered from
+        MainPID. Failed publication retains history; retry cannot change identity.
+        A successful record is metadata/custody only, never a native current grant.
+        """
+        from gpu_platform_agent.runtime_sandbox_kernel import (
+            SandboxDeadlineKernelCustody,
+            SandboxKernelSnapshot,
+        )
+
+        custody = None
+        try:
+            check(type(self.plan.target) is SandboxExecutionTarget)
+            check(type(original) is SandboxKernelSnapshot)
+            with self.authority.lease(self.plan.target, "state") as lease:
+                self._current(lease, admission=True)
+                gate = self.launch_gate()
+                check(original.plan_sha256 == gate.plan_sha256)
+                check(original.service_invocation == gate.service_invocation)
+                check(original.timer_invocation == gate.timer_invocation)
+                state = self.authority.journal.state()
+                raw = original.record()
+                old = state.get("deadline_kernel")
+                if old is not None:
+                    check(old == raw)
+                    gate.inspect(self.plan.target)
+                    self._current(lease, admission=True)
+                    return old
+                check(
+                    not state["operations"].keys()
+                    & (contract.NATIVE_OPERATIONS | contract.UNIT_STOPS)
+                )
+                custody = SandboxDeadlineKernelCustody(self.reader, original)
+                RuntimeDeadlineGate(
+                    self.reader,
+                    service_invocation=gate.service_invocation,
+                    timer_invocation=gate.timer_invocation,
+                    clock=self.clock,
+                    kernel_custody=custody,
+                ).inspect(self.plan.target)
+                self._current(lease, admission=True)
+                self.authority.journal.append(
+                    "SandboxDeadlineKernel",
+                    contract.kernel_record_id(self.authority.journal.binding, raw),
+                    raw,
+                )
+                check(self.authority.journal.state()["deadline_kernel"] == raw)
+                self.authority.sandbox_kernel_custody = custody
+                custody = None  # Existing authority owns both held handles now.
+                return raw
+        except Exception:
+            raise DeadlineInstallError() from None
+        finally:
+            if custody is not None:
+                custody.close()
+
     def launch_gate(self):
         """Connect ONLY retained successful production unit receipts, no UID rebase."""
         try:
@@ -214,11 +272,32 @@ class SystemdDeadlineInstaller:
                 anchor, timer = self._entry("deadline-anchor"), self._entry("deadline-timer")
                 check(anchor is not None and timer is not None)
                 check(anchor["exit_code"] == timer["exit_code"] == 0)
+                raw = self.authority.journal.state().get("deadline_kernel")
+                custody = self.authority.sandbox_kernel_custody
+                if raw is not None:
+                    from gpu_platform_agent.runtime_sandbox_kernel import (
+                        SandboxDeadlineKernelCustody,
+                        SandboxKernelSnapshot,
+                    )
+
+                    check(type(self.plan.target) is SandboxExecutionTarget)
+                    original = SandboxKernelSnapshot.from_record(raw)
+                    if custody is None:
+                        custody = SandboxDeadlineKernelCustody(self.reader, original)
+                        self.authority.sandbox_kernel_custody = custody
+                    check(
+                        type(custody) is SandboxDeadlineKernelCustody
+                        and custody.original == original
+                    )
+                    custody.inspect(self.plan.target)
+                else:
+                    check(custody is None)
                 return RuntimeDeadlineGate(
                     self.reader,
                     service_invocation=anchor["invocations"]["anchor"],
                     timer_invocation=timer["invocations"]["timer"],
                     clock=self.clock,
+                    kernel_custody=custody,
                 )
         except DeadlineInstallError:
             raise

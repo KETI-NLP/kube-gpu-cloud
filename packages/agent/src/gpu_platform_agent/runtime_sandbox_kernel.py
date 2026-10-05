@@ -1,0 +1,250 @@
+"""Original CPU deadline kernel custody, not native execution/fence authority.
+
+Read-only cgroup2 inode and original pidfd checks. The trusted installer supplies
+the ORIGINAL snapshot; a unit-name/MainPID lookup cannot initialize ownership.
+Serialization is for the existing signed custody, not another journal or key.
+This component never grants the separate independent-deadline current bit.
+"""
+
+import ctypes
+import os
+import stat
+from dataclasses import asdict, dataclass
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence import runtime_sandbox_kernel as contract
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
+from gpu_platform_agent.scoped_runc import opened, path_parts
+from gpu_platform_agent.systemd_deadline import SystemdDeadlineReader
+
+PROFILE = contract.PROFILE
+CGROUP2_MAGIC = 0x63677270
+
+
+class SandboxKernelError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeSandboxKernelRejected")
+
+
+def check(value):
+    if not value:
+        raise SandboxKernelError()
+
+
+@dataclass(frozen=True)
+class CgroupIdentity:
+    device: int
+    inode: int
+    owner: int
+    group: int
+    mode: int
+
+    def __post_init__(self):
+        check(all(type(v) is int and v >= 0 for v in asdict(self).values()))
+        check(self.inode > 0 and self.owner == self.group == 0)
+        check(stat.S_ISDIR(self.mode) and not self.mode & 0o022)
+
+    @classmethod
+    def read(cls, fd):
+        """Linux cgroup2 read only; no BPF/systemd/cgroup mutation."""
+        check(type(fd) is int and fd >= 0)
+        before = os.fstat(fd)
+        fs = ctypes.create_string_buffer(256)  # Linux statfs on amd64/arm64.
+        check(ctypes.CDLL(None, use_errno=True).fstatfs(ctypes.c_int(fd), ctypes.byref(fs)) == 0)
+        check(ctypes.c_long.from_buffer(fs).value == CGROUP2_MAGIC)
+        result = cls(before.st_dev, before.st_ino, before.st_uid, before.st_gid, before.st_mode)
+        after = os.fstat(fd)
+        check(result == cls(after.st_dev, after.st_ino, after.st_uid, after.st_gid, after.st_mode))
+        return result
+
+
+class CgroupHandle:
+    """Held original inode AND fresh exact-path identity; no pathname rebase."""
+
+    def __init__(self, group, original):
+        self.fd = None
+        try:
+            path_parts(group) if group != "/" else None
+            check(type(original) is CgroupIdentity)
+            self.group, self.original, self.owner_pid = group, original, os.getpid()
+            self.policy = group, original, self.owner_pid
+            with opened("/sys/fs/cgroup" + (group if group != "/" else ""), directory=True) as fd:
+                check(CgroupIdentity.read(fd) == original)
+                self.fd = os.dup(fd)
+                os.set_inheritable(self.fd, False)
+            self.inspect()
+        except Exception:
+            self.close()
+            raise SandboxKernelError() from None
+
+    def inspect(self):
+        try:
+            check(self.owner_pid == os.getpid() and self.fd is not None)
+            check((self.group, self.original, self.owner_pid) == self.policy)
+            check(CgroupIdentity.read(self.fd) == self.original)
+            with opened(
+                "/sys/fs/cgroup" + (self.group if self.group != "/" else ""), directory=True
+            ) as fd:
+                check(CgroupIdentity.read(fd) == self.original)
+            check(CgroupIdentity.read(self.fd) == self.original)
+            return self.original
+        except Exception:
+            raise SandboxKernelError() from None
+
+    def close(self):
+        if self.fd is not None:
+            fd, self.fd = self.fd, None
+            os.close(fd)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
+@dataclass(frozen=True, repr=False)
+class SandboxKernelSnapshot:
+    plan_sha256: str
+    target_sha256: str
+    service_invocation: str
+    timer_invocation: str
+    anchor: ShimIdentity
+    cgroup: CgroupIdentity
+
+    def __post_init__(self):
+        sha(self.plan_sha256)
+        sha(self.target_sha256)
+        for pin in (self.service_invocation, self.timer_invocation):
+            check(
+                type(pin) is str
+                and len(pin) == 32
+                and pin != "0" * 32
+                and all(c in "0123456789abcdef" for c in pin)
+            )
+        check(self.service_invocation != self.timer_invocation)
+        check(type(self.anchor) is ShimIdentity and type(self.cgroup) is CgroupIdentity)
+        check(self.anchor.uid == self.anchor.gid == 0 and self.anchor.parent_pid == 1)
+        contract.snapshot(self.record())
+
+    def record(self):
+        value = asdict(self)
+        value["anchor"]["namespaces"] = [list(pair) for pair in self.anchor.namespaces]
+        return {"profile": PROFILE, **value}
+
+    @property
+    def sha256(self):
+        return digest(self.record())
+
+    @classmethod
+    def from_record(cls, value):
+        """Parse only; caller MUST verify original signed history before use."""
+        try:
+            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            check(value["profile"] == PROFILE and type(value["anchor"]) is dict)
+            anchor = dict(value["anchor"])
+            check(type(anchor.get("namespaces")) is list)
+            check(all(type(p) is list for p in anchor["namespaces"]))
+            anchor["namespaces"] = tuple(tuple(pair) for pair in anchor["namespaces"])
+            result = cls(
+                **{k: value[k] for k in cls.__dataclass_fields__ if k not in {"anchor", "cgroup"}},
+                anchor=ShimIdentity(**anchor),
+                cgroup=CgroupIdentity(**value["cgroup"]),
+            )
+            check(result.record() == value)
+            return result
+        except Exception:
+            raise SandboxKernelError() from None
+
+
+class SandboxDeadlineKernelCustody:
+    """Same retained CPU anchor/cgroup, read against original OS invocations.
+
+    No implicit discovery/capture, positive callback, numerical PID adoption or
+    native State call. Thus this reader cannot recurse into the execution guard.
+    Loss/exit/replacement closes admission, never releases Unknown or GPU holds.
+    """
+
+    def __init__(self, reader, original):
+        self.anchor = self.group = None
+        try:
+            check(type(reader) is SystemdDeadlineReader and type(original) is SandboxKernelSnapshot)
+            check(type(reader.plan.target) is SandboxExecutionTarget and not reader.plan.diagnostic)
+            check(reader.plan.sha256 == original.plan_sha256)
+            check(reader.plan.target.sha256 == original.target_sha256)
+            check(original.anchor.boot_id == reader.plan.target.scope.boot_id)
+            check(original.anchor.executable_sha256 == reader.plan.anchor_sha256)
+            check(original.anchor.cgroup == "/system.slice/" + reader.plan.service)
+            self.reader, self.original, self.owner_pid = reader, original, os.getpid()
+            self.policy = reader, original, self.owner_pid
+            self.anchor = KernelProcessHandle(original.anchor)
+            self.group = CgroupHandle(original.anchor.cgroup, original.cgroup)
+            self.inspect(reader.plan.target)
+        except Exception:
+            self.close()
+            raise SandboxKernelError() from None
+
+    def inspect(self, target):
+        try:
+            check(
+                self.owner_pid == os.getpid()
+                and (self.reader, self.original, self.owner_pid) == self.policy
+            )
+            check(
+                type(target) is SandboxExecutionTarget
+                and self.anchor is not None
+                and self.group is not None
+            )
+            assert self.anchor is not None and self.group is not None
+            original, reader = self.original, self.reader
+            check(
+                target.sha256 == original.target_sha256
+                and reader.plan.sha256 == original.plan_sha256
+            )
+            expected = {
+                "pid": original.anchor.pid,
+                "cgroup": original.anchor.cgroup,
+                "boot_id": original.anchor.boot_id,
+            }
+            for _ in range(2):
+                check(reader.anchor_process(original.service_invocation) == expected)
+                check(reader.identity(reader.plan.timer) == original.timer_invocation)
+                check(self.anchor.inspect() == original.anchor)
+                check(self.group.inspect() == original.cgroup)
+                # Root-owned system manager namespace, not a container/user manager.
+                manager = ShimIdentity.inspect_kernel(1)
+                check(
+                    manager.boot_id == original.anchor.boot_id and manager.uid == manager.gid == 0
+                )
+                check(manager.namespaces == original.anchor.namespaces)
+                check(reader.anchor_process(original.service_invocation) == expected)
+                check(reader.identity(reader.plan.timer) == original.timer_invocation)
+            check(reader.plan.sha256 == original.plan_sha256)
+            return {
+                "profile": PROFILE,
+                "snapshot_sha256": original.sha256,
+                "target_sha256": target.sha256,
+                "kernel_custody_matches": True,
+                "independent_deadline_verified": False,
+                "allocation_authority_verified": False,
+                "physical_release_verified": False,
+                "settlement_authorized": False,
+            }
+        except Exception:
+            raise SandboxKernelError() from None
+
+    def close(self):
+        for name in ("group", "anchor"):
+            handle = getattr(self, name)
+            if handle is not None:
+                setattr(self, name, None)
+                handle.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()

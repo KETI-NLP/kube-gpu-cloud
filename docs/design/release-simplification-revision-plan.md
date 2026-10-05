@@ -1,5 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.340 [원래 CPU kernel 신원 내구 연결](runtime-sandbox-kernel-custody-v0340.md)/
+[검증](../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json): 같은 signed journal에 원래 CPU
+anchor/cgroup2 snapshot을 단일 observation으로 보존하고 기존 복구/launch gate에서 의무 대조한다.
+unit 이름/MainPID/같은 경로 문자열로 새 신원을 채택하거나 native 효과 뒤 소급 기록하지 않는다.
+새 회계/원장/key/SQL 없이 원래 current auth/creator lease/중앙 mask·독립 native bit를 유지한다.
+source9·관련10파일/3shard·전체9,023 수집만·실제 결과/static/offline/보호/종료는 증거를 따른다.
+초기 focused44/52 통과는 보존·합계 제외다. actual read-only kernel과 fixture unit/native rights를 구분한다.
+kernel 기록은 실제 독립 집행/실행 권한/물리 반환/fence/정산이 아니다. 첫 팀 배포판 미완료다.
+다음 원래 snapshot의 first installer wiring·native State/caller/CID/receipt·CPU concrete permission/
+ownership/source·실제 독립 OS 집행/복구/부하 → actual GPU/LWS·같은 offline P2/P3·전체 RC다.
+완료한 kernel 원장/gate 조립과 동일 승인은 반복하지 않는다.
+최종 관련 수집/실행/통과428/428/428·실패/오류/건너뜀0·3shard terminal exit0며 새54는 포함한다.
+static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 전체9,023 수집만과 구분하고 actual 독립 집행/CPU/GPU grant를 주장하지 않는다.
+
+## v0.339 이력
+
 2026-10-06 v0.339 [원래 CRI control 실패 진단](runtime-cri-control-diagnostic-v0339.md)/
 [검증](../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json): generic Finish `error`만 반복 재시험하지
 않도록 같은 consumed session의 첫 고정 단계/시간을 local frozen record로 보존한다. 원문/예외/PID/자격은 담지 않고

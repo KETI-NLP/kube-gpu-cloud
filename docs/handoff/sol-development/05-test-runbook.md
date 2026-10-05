@@ -1,5 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.340 [설계](../../design/runtime-sandbox-kernel-custody-v0340.md)/
+[검증](../../evidence/runtime-sandbox-kernel-custody-v0340-2026-10-06.json): 최종 `/tmp/gp340final.whstcyWr`0700의
+source9·관련10파일/3개 비중복 shard terminal/JUnit/log와 전체368파일9,023 **수집만**을 대조한다.
+초기 `/tmp/gp340.zqKWpl4i` focused44/52 통과는 최종 경합 보강 전 진단으로 보존·합계 제외다.
+실제 기존 cgroup2를 읽기만 하고 시험용 sleep의 original pidfd 종료를 검사한다. positive CPU unit/kernel
+전체 snapshot·OS/native rights/Pod/TLS는 fixture다. 실제 systemd/cgroup 설치·GPU/pilot/RC 수용이 아니다.
+같은 escalated fixture host에서 실행/종료를 확인하고 새 /tmp PG만 사용한다. 무관한 프로세스는 변경하지 않는다.
+live 시험 중 source 편집/세션 재시작은 하지 않는다. frozen source와 static/fresh offline/wheel-only/protected/
+문서 결과를 함께 대조한다. 다음 원래 snapshot first installer·concrete native State/permission/ownership/
+source·실제 독립 OS 집행/실패/철회/복구/부하, actual GPU/LWS·같은 offline P2/P3·전체 RC는 미완료다.
+최종 관련 수집/실행/통과428/428/428·실패/오류/건너뜀0·332/50/46 terminal exit0다. 새54는 포함한다.
+Ruff/format9/mypy7·fresh offline wheel7/dependency31/console27·wheel-only10module/572payload+
+kernel contract4module·보호/문서를 확인했다. 같은 actual fixture host(PID1 systemd)의 이번 pytest/새 /tmp PG/
+native 잔여0·무관한 pytest 관측1/변경0이다. 전체9,023건은 수집만이다.
+
+```bash
+/tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_kernel.py tests/test_runtime_sandbox_kernel_install.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.339 이력
+
 v0.339 [설계](../../design/runtime-cri-control-diagnostic-v0339.md)/
 [검증](../../evidence/runtime-cri-control-diagnostic-v0339-2026-10-06.json): 최종 `/tmp/gp339final.p3pqfHaw`0700의
 source2·관련8파일/3개 비중복 shard terminal/JUnit/log와 전체366파일8,969 **수집만**을 대조한다.
