@@ -307,7 +307,11 @@ def load(directory, expected_sha256):
             from gpu_platform_agent.runtime_sandbox_current import SandboxNativeInstallation
 
             descriptor = body["sandbox_native_installation"]
-            shape(descriptor, "installation target_sha256 custody_sha256 plan_sha256")
+            shape(
+                descriptor,
+                "installation target_sha256 custody_sha256 plan_sha256"
+                + (" worker_sha256" if "worker_sha256" in descriptor else ""),
+            )
             installation = SandboxNativeInstallation.from_record(descriptor["installation"])
             check(sandbox and plan is not None and "sandbox_permissions" in body)
             assert plan is not None
@@ -315,6 +319,8 @@ def load(directory, expected_sha256):
             check(descriptor["target_sha256"] == native.target.sha256)
             check(descriptor["custody_sha256"] == native.custody_sha256)
             check(descriptor["plan_sha256"] == plan.sha256)
+            if "worker_sha256" in descriptor:
+                check(descriptor["worker_sha256"] == shim_identity(body).sha256)
         shim_identity(body)
         if "sandbox_permissions" in body:
             from gpu_platform_evidence import runtime_permissions as permissions
@@ -382,6 +388,7 @@ def restore(
                 sandbox and current_reader.preparation is sandbox_preparation and os_reader is None
             )
             check(current_reader.descriptor(native, plan) == body["sandbox_native_installation"])
+            current_reader.original_view(shim_identity(body))
             os_reader = current_reader.os_reader(plan)
         if sandbox:
             # Same original manager's retained preparation/lease. This does NOT

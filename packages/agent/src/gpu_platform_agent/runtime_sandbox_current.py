@@ -204,7 +204,7 @@ class InstalledSandboxCurrent:
     access and original ownership, not source, user PID or an armed timer.
     """
 
-    def __init__(self, installation, preparation):
+    def __init__(self, installation, preparation, *, original_shim=None):
         self.controller = self.manager = self.reader = self.authority = self.native = None
         self.original_controller = self.original_manager = None
         self.owner_pid, self.closed, self.lock = os.getpid(), False, RLock()
@@ -213,12 +213,20 @@ class InstalledSandboxCurrent:
             check(type(preparation) is OriginalSandboxMemberPreparation)
             check(preparation.pid == self.owner_pid == installation.controller.pid)
             check(preparation.target.sha256 == installation.member_sha256)
+            # Installer input, NEVER captured from the first incoming request.
+            # The existing bootstrap already signs the full original shim.
+            if original_shim is not None:
+                check(type(original_shim) is ShimIdentity)
+                check(original_shim.boot_id == installation.controller.boot_id)
+                check(original_shim.namespaces[1:] == installation.controller.namespaces[1:])
             self.installation, self.preparation = installation, preparation
+            self.original_shim = original_shim
             self.pin = (
                 digest(installation.record()),
                 preparation,
                 preparation.policy,
                 self.owner_pid,
+                original_shim,
             )
             self.controller = KernelProcessHandle(installation.controller)
             self.original_controller = self.controller
@@ -236,6 +244,7 @@ class InstalledSandboxCurrent:
                 self.preparation,
                 self.preparation.policy,
                 self.owner_pid,
+                self.original_shim,
             )
         )
         check(
@@ -247,7 +256,21 @@ class InstalledSandboxCurrent:
             ShimIdentity.inspect_kernel(os.getpid()).namespaces
             == self.installation.controller.namespaces
         )
-        check(thread_namespaces() == self.installation.controller.namespaces)
+        views = {self.installation.controller.namespaces}
+        if self.original_shim is not None:
+            views.add(self.original_shim.namespaces)
+        check(thread_namespaces() in views)
+
+    def original_view(self, original):
+        """Compare preapproved input with authenticated/signed original custody.
+
+        No setter, discovery, namespace entry or new live-shim requirement for
+        Known/Owned. A legacy reader keeps its controller-only thread rule.
+        """
+        check(self.owner_pid == os.getpid())
+        self._check()
+        check(type(original) is ShimIdentity)
+        check(self.original_shim is None or self.original_shim == original)
 
     def _access(self, admission):
         self._check()
@@ -272,7 +295,10 @@ class InstalledSandboxCurrent:
             self.installation.target(plan.target)
             if self.manager is None:
                 self.manager = PrivateSystemdManager(
-                    plan, self.installation.manager, controller=self.installation.controller
+                    plan,
+                    self.installation.manager,
+                    controller=self.installation.controller,
+                    worker=self.original_shim,
                 )
                 self.original_manager = self.manager
                 self.reader = self.manager.reader()
@@ -297,6 +323,7 @@ class InstalledSandboxCurrent:
             "target_sha256": native.target.sha256,
             "custody_sha256": native.custody_sha256,
             "plan_sha256": plan.sha256,
+            **({} if self.original_shim is None else {"worker_sha256": self.original_shim.sha256}),
         }
 
     def bind(self, authority, native, plan):
@@ -344,6 +371,7 @@ class InstalledSandboxCurrent:
     def _read(self, target, operation):
         with self.lock:
             self._check()
+            view = thread_namespaces()
             self.installation.target(target)
             check(operation in dispatch.NATIVE_OPERATIONS | dispatch.UNIT_OPERATIONS | {"state"})
             state = None
@@ -413,6 +441,7 @@ class InstalledSandboxCurrent:
             self._access(admission)  # Rights/path revocation after source/OS I/O.
             if self.authority is not None:
                 self.check_binding()
+            check(thread_namespaces() == view)  # No view switch across source/OS I/O.
             return CurrentSandboxRuntime(
                 target.sha256, target.scope, True, True, source, deadline, False
             )

@@ -342,7 +342,7 @@ class PrivateSystemdManager:
     CurrentSandboxRuntime or turn the existing false authority ceilings true.
     """
 
-    def __init__(self, plan, policy, *, controller=None):
+    def __init__(self, plan, policy, *, controller=None, worker=None):
         self.channel = self.peer = self.bus = None
         self.owner_pid, self.lock = os.getpid(), RLock()
         try:
@@ -353,6 +353,7 @@ class PrivateSystemdManager:
             # PID/user namespaces must still expose the SAME original PID1.
             # Legacy installations keep their original three-namespace rule.
             if controller is None:
+                check(worker is None)
                 check(
                     ShimIdentity.inspect_kernel(os.getpid()).namespaces
                     == policy.original.namespaces
@@ -364,10 +365,22 @@ class PrivateSystemdManager:
                 check(controller.boot_id == policy.original.boot_id)
                 check(controller.namespaces[1:] == policy.original.namespaces[1:])
                 check(ShimIdentity.inspect_kernel(os.getpid()) == controller)
-                check(thread_namespaces() == controller.namespaces)
+                if worker is not None:
+                    check(type(worker) is ShimIdentity)
+                    check(worker.boot_id == controller.boot_id)
+                    check(worker.namespaces[1:] == controller.namespaces[1:])
+                check(
+                    thread_namespaces()
+                    in {
+                        controller.namespaces,
+                        *((worker.namespaces,) if worker is not None else ()),
+                    }
+                )
             self.controller = controller
+            self.worker = worker
             self.plan, self.policy = plan, policy
-            self.pins = plan.sha256, policy, self.owner_pid, controller
+            self.pins = plan.sha256, policy, self.owner_pid, controller, worker
+            view = thread_namespaces() if controller is not None else None
             self.paths = {}
             lib = _library(policy)
             with opened("/run/systemd", directory=True) as parent:
@@ -399,6 +412,7 @@ class PrivateSystemdManager:
             self.bus = _Bus(lib, self.channel)
             self.original_bus = self.bus
             self._current()
+            check(controller is None or thread_namespaces() == view)
         except Exception:
             self.close()
             raise PrivateManagerError() from None
@@ -412,11 +426,20 @@ class PrivateSystemdManager:
         )
 
     def _current(self):
-        check((self.plan.sha256, self.policy, self.owner_pid, self.controller) == self.pins)
+        check(
+            (self.plan.sha256, self.policy, self.owner_pid, self.controller, self.worker)
+            == self.pins
+        )
         check(self.owner_pid == os.getpid() and self.peer is not None)
         if self.controller is not None:
             check(ShimIdentity.inspect_kernel(os.getpid()) == self.controller)
-            check(thread_namespaces() == self.controller.namespaces)
+            check(
+                thread_namespaces()
+                in {
+                    self.controller.namespaces,
+                    *((self.worker.namespaces,) if self.worker is not None else ()),
+                }
+            )
         check(self.channel is self.original_channel and self.peer is self.original_peer)
         check(self.bus is self.original_bus)
         check(self._credentials() == (1, 0, 0))
@@ -441,6 +464,7 @@ class PrivateSystemdManager:
         with self.lock:
             try:
                 self._current()
+                view = thread_namespaces() if self.controller is not None else None
                 check(self.bus is not None)
                 assert self.bus is not None
                 check(type(argv) is list and all(type(a) is str for a in argv))
@@ -495,10 +519,12 @@ class PrivateSystemdManager:
                         variant=True,
                     )
                 self._current()
+                check(self.controller is None or thread_namespaces() == view)
                 return raw
             except _MissingUnit:
                 try:
                     self._current()  # The error itself is not a peer/currentness proof.
+                    check(self.controller is None or thread_namespaces() == view)
                 except Exception:
                     self.close()
                     raise PrivateManagerError() from None

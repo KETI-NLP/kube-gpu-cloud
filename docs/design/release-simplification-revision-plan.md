@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.346 [원래 실행 worker view·최초/서명 복구](runtime-original-worker-view-v0346.md)/
+[검증](../evidence/runtime-original-worker-view-v0346-2026-10-06.json): 최초 실행의 원래 shim view와 설치자
+controller view의 상충 조건을 명시 사전 입력·기존 signed original shim으로 해소한다. 새 incoming view 채택,
+권한/회계/journal/key·host namespace 진입은 없다. Root/PID1/boot/PID·user/ELF/peer pidfd·현재 중앙 AND와
+I/O 중 교체 거절·Known/Owned/Unresolved·Unknown을 유지한다. 관련681 수집·전체9,224 수집만과 실제 결과를
+구분한다. TEST-only 보완52 전체 재실행·변경 없는629의 같은 제품4/시험 source 대조와 초기 실패 원문을 기록한다.
+첫 팀 배포판 미완료며 다음 실제 sole creator source/control 조립·CPU native/absolute OS/단절 복구 → actual
+GPU/LWS 비영 중앙 정산/멀티노드 → 같은 offline P2/P3·전체 RC다. 안전 조건을 삭제하거나 metadata lock를
+sole creator 권위로 바꾸지 않는다. 동일 승인·완료한 diagnostic을 반복하지 않는다.
+
+## v0.345 이력
+
 2026-10-06 v0.345 [실제 PID1·controller view·CPU 기한](systemd-manager-pilot-v0345.md)/
 [검증](../evidence/systemd-manager-pilot-v0345-2026-10-06.json): 안전 조건을 임의 삭제하지 않고 실제 두
 node에서 확인한 잘못된 동일 mount 요구와 ARM PID1 tick0 거절을 보정했다. 원래 signed controller view/

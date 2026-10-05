@@ -1,5 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.346 [설계](../../design/runtime-original-worker-view-v0346.md)/
+[검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json)은 명시 설치한 원래 실행 shim view와
+controller view를 같은 signed custody/현재 권한으로 연결한다. 실제 host namespace 진입·unit/cgroup·
+node/helper 권한·Secret/managed DB/GPU나 보존35DB 변경은 없다. 개발 호스트 제약을 cluster 장애로
+해석하지 않는다. original pytest가 terminal/같은 fixture host 잔여0 뒤에만 TEST를 보완했고 제품4는 그대로다.
+최신 검증은 보완52 전체 재실행·변경 없는629의 동일 source 대조와 actual local/fixture 양성을 분리한다.
+SQL001..062/lock·원본11·동결45/native43·역사 raw를 보존한다. 실제 sole creator source/control 설치·CPU
+native/absolute OS·client/agent 단절/원래 manager 재개 → actual GPU/LWS → 같은 offline P2/P3가 남는다.
+metadata lease/ACK/exit/absence/서명을 실제 fence/물리 반환/Unknown 해제나 전체 manager 복구로 바꾸지 않는다.
+같은 승인 범위는 환경/영향을 대조해 진행하고 반복 질문하지 않는다.
+
+## v0.330 이력
+
 v0.330 [원래 pause source](../../design/runtime-pause-source-v0330.md)/
 [증거](../../evidence/runtime-pause-source-v0330-2026-10-05.json)는 원래 typed identity·pinned record/pidfd/ELF/
 namespace와 같은 current/한 publication/불확실 이력을 유지한다. Finish/ACK/fixture가 native 권한·반환/정산

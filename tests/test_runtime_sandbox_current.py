@@ -82,15 +82,20 @@ def setup(base, monkeypatch):
     def inspect(pid):
         return fixture["controller"] if pid == os.getpid() else original_inspect(pid)
 
-    def init(self, plan, policy, *, controller):
-        assert policy == installation.manager
+    def init(self, plan, policy, *, controller, worker=None):
+        assert policy == s["installation"].manager
         assert controller == fixture["controller"]
+        assert worker == s["native_current"].original_shim
         self.plan, self.policy, self.owner_pid, self.lock = plan, policy, os.getpid(), RLock()
         self.closed = False
         fixture["instances"].append(self)
 
     def manager_current(self):
-        if self.closed or not fixture["live"] or fixture["manager"] != manager:
+        if (
+            self.closed
+            or not fixture["live"]
+            or fixture["manager"] != s["installation"].manager.original
+        ):
             raise PrivateManagerError()
 
     def read(self, argv):
@@ -104,7 +109,9 @@ def setup(base, monkeypatch):
 
     monkeypatch.setattr(current, "KernelProcessHandle", Held)
     monkeypatch.setattr(current.ShimIdentity, "inspect_kernel", inspect)
-    monkeypatch.setattr(current, "thread_namespaces", lambda: fixture["controller"].namespaces)
+    monkeypatch.setattr(
+        current, "thread_namespaces", lambda: fixture.get("view", fixture["controller"].namespaces)
+    )
     monkeypatch.setattr(current, "capabilities", lambda: (fixture["caps"],) * 3)
     monkeypatch.setattr(current, "root_directory", lambda _fd: None)  # TEST Root projection.
     monkeypatch.setattr(current.PrivateSystemdManager, "__init__", init)
@@ -131,7 +138,9 @@ def create(s, original, scope):
 
 
 def restored(s, receipt, **kwargs):
-    reader = current.InstalledSandboxCurrent(s["installation"], s["original"])
+    reader = current.InstalledSandboxCurrent(
+        s["installation"], s["original"], original_shim=s.get("approved_worker")
+    )
     options = dict(
         current_reader=reader,
         sandbox_preparation=s["original"],
@@ -501,3 +510,133 @@ def test_actual_thread_mount_view_change_denies_new_launch_without_re_adoption(s
             assert not first.calls(s["root"])
         finally:
             h.authority.close()
+
+
+def worker_view(s, original):
+    """TEST Root projection; actual local caller handles remain unchanged."""
+    s["native_current"].close()
+    controller = replace(
+        s["installation"].controller, namespaces=((1, 99), *original.namespaces[1:])
+    )
+    manager = replace(
+        s["installation"].manager.original, namespaces=((1, 2), *original.namespaces[1:])
+    )
+    s["installation"] = replace(
+        s["installation"],
+        controller=controller,
+        manager=replace(s["installation"].manager, original=manager),
+    )
+    s["current_fixture"].update(controller=controller, manager=manager)
+    s["approved_worker"] = original
+    s["native_current"] = current.InstalledSandboxCurrent(
+        s["installation"], s["original"], original_shim=original
+    )
+    s["kwargs"]["current_reader"] = s["native_current"]
+    s["current_fixture"]["view"] = original.namespaces
+
+
+def test_preapproved_different_worker_view_first_signed_reopen_and_controller_owned(setup):
+    s = setup
+    with first.caller(s) as (original, scope):
+        worker_view(s, original)
+        h, receipt = create(s, original, scope)
+        deadline.install(h)
+        assert h.invoke("create")["native_invoked"]
+        assert h.invoke("start")["native_invoked"]
+        body, _, _, _ = bootstrap.load(s["directory"], receipt)
+        assert body["sandbox_native_installation"]["worker_sha256"] == original.sha256
+        assert bootstrap.shim_identity(body) == original
+        history = h.authority.journal.bundle()
+        h.authority.close()
+    # Exited original shim/source is not a new Owned admission requirement.
+    s["original"].lost = True
+    s["process_fixture"]["live"] = False
+    s["current_fixture"]["view"] = s["installation"].controller.namespaces
+    with restored(s, receipt) as r:
+        assert r.authority.journal.bundle() == history
+        assert not r.invoke("create")["native_invoked"]
+        assert r.invoke("kill")["native_invoked"]
+    assert [v for v in first.calls(s["root"]) if v != "state"] == ["create", "start", "kill"]
+
+
+@pytest.mark.parametrize("bad", ["pid", "start", "mount", "boot", "pid-ns", "user-ns"])
+def test_preapproved_worker_cannot_be_rebased_from_first_authenticated_request(setup, bad):
+    s = setup
+    with first.caller(s) as (original, scope):
+        worker_view(s, original)
+        reader = s["native_current"]
+        values = {
+            "pid": {"pid": original.pid + 1},
+            "start": {"start_ticks": original.start_ticks + 1},
+            "mount": {"namespaces": ((1, 100), *original.namespaces[1:])},
+            "boot": {"boot_id": "99999999-9999-4999-8999-999999999999"},
+            "pid-ns": {"namespaces": (original.namespaces[0], (1, 101), original.namespaces[2])},
+            "user-ns": {"namespaces": (*original.namespaces[:2], (1, 102))},
+        }
+        with pytest.raises(current.SandboxCurrentError):
+            reader.original_view(replace(original, **values[bad]))
+        assert not s["current_fixture"]["instances"]
+        first.unclaimed(s)
+
+
+@pytest.mark.parametrize("bad", ["omitted", "changed"])
+def test_signed_worker_view_restore_cannot_omit_or_substitute_installer_input(setup, bad):
+    s = setup
+    with first.caller(s) as (original, scope):
+        worker_view(s, original)
+        h, receipt = create(s, original, scope)
+        h.authority.close()
+        path = h.authority.journal.directory / "boundary.sqlite3"
+        history = path.read_bytes()
+        s["approved_worker"] = (
+            None if bad == "omitted" else replace(original, start_ticks=original.start_ticks + 1)
+        )
+        before = len(s["current_fixture"]["instances"])
+        s["current_fixture"]["view"] = s["installation"].controller.namespaces
+        with pytest.raises(bootstrap.RuntimeBootstrapError):
+            restored(s, receipt)
+        assert len(s["current_fixture"]["instances"]) == before
+        assert path.read_bytes() == history
+
+
+def test_switch_between_two_approved_views_during_OS_io_still_rejects(setup):
+    s = setup
+    with first.caller(s) as (original, scope):
+        worker_view(s, original)
+        h, _ = create(s, original, scope)
+        try:
+            deadline.install(h)
+            h.authority.native_deadline_gate = h.installer.launch_gate()
+            s["current_fixture"]["read_hook"] = lambda: s["current_fixture"].update(
+                view=s["installation"].controller.namespaces
+            )
+            with pytest.raises(current.SandboxCurrentError):
+                s["native_current"](s["target"], "create")
+            assert not first.calls(s["root"])
+        finally:
+            h.authority.close()
+
+
+@pytest.mark.parametrize("bad", ["pid", "start"])
+def test_first_authentication_cannot_replace_preapproved_worker_before_OS_connect(setup, bad):
+    s = setup
+    with first.caller(s) as (original, scope):
+        worker_view(s, original)
+        s["native_current"].close()
+        substitute = replace(
+            original,
+            **{
+                ("pid" if bad == "pid" else "start_ticks"): getattr(
+                    original, "pid" if bad == "pid" else "start_ticks"
+                )
+                + 1
+            },
+        )
+        s["native_current"] = current.InstalledSandboxCurrent(
+            s["installation"], s["original"], original_shim=substitute
+        )
+        s["kwargs"]["current_reader"] = s["native_current"]
+        with pytest.raises(ProvisionError):
+            create(s, original, scope)
+        assert not s["current_fixture"]["instances"]
+        first.unclaimed(s)

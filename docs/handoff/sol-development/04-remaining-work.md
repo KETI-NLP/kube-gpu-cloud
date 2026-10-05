@@ -1,5 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.346 [원래 실행 worker view·최초/서명 복구](../../design/runtime-original-worker-view-v0346.md)/
+[검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json)을 우선한다. 사전 지정한 original shim을
+기존 caller 인증·signed bootstrap에 결합해 controller와 별도 view를 허용한다. 원래 Root/PID1/boot/PID·user/
+ELF/pidfd·현재 중앙 AND/회계/Unknown은 유지하며 I/O 중 승인 view 간 교체도 거절한다. first-request adoption,
+새 authority/회계/key/journal이나 host namespace 진입은 없다. source6·관련681 수집·전체9,224 수집만과 실제
+최종 결과를 구분한다. TEST 보완 파일52 전체 재실행·변경 없는629의 동일 제품4/시험 source 대조는 검증을 따른다.
+초기10/7/TEST3·이전 해당 파일50/47/TEST3은 보존·최종 합계 제외다. 실제 cluster/host/node/GPU/managed DB/
+보존35DB 변경0이며 Root/PID1/native 양성은 fixture다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3:** actual sole creator의 source/control lifetime·설치 조립·CPU native/armed absolute OS·agent/client
+단절/원래 manager 재개·자연 Begin/Finish/철회/경쟁/부하 → actual GPU allocation/fence/Open·같은 사용자 LWS
+비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker → P3 actual 장애/upgrade/
+backup/restore/RPO/RTO·고정 전체 RC다. metadata RLock를 sole creator 권위로 바꾸거나 같은 승인/diagnostic을 반복하지 않는다.
+
+v0.346 최종 관련 수집/실행/통과681/681/681·실패/오류/건너뜀0다. 원래96/226/307과 보완52의
+terminal·동일 제품/해당 시험 source를 대조했다. static6/4·fresh offline7wheel/31dependency/27console·
+wheel-only576payload/변경 계약4module·보호/문서·같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·
+무관한 pytest 관측1/변경0을 확인했다. 전체9,224는 수집만이다.
+
+## v0.345 이력
+
 2026-10-06 v0.345 [실제 PID1·controller view·CPU 기한](../../design/systemd-manager-pilot-v0345.md)/
 [검증](../../evidence/systemd-manager-pilot-v0345-2026-10-06.json)을 우선한다. 별도 원래 mount view와 실제
 ARM PID1 start0의 제품 거절을 보정했다. same signed 설치 입력·Root/PID/user/boot/ELF·actual thread·

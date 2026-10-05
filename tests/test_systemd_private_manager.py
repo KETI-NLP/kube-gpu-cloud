@@ -832,6 +832,91 @@ def explicit_controller(s, monkeypatch):
     return controller, state
 
 
+def test_explicit_worker_and_controller_views_share_only_original_authenticated_stream(
+    installed, monkeypatch
+):
+    s = installed
+    controller, state = explicit_controller(s, monkeypatch)
+    worker = replace(controller, pid=controller.pid + 1, namespaces=s.original.namespaces)
+    state["thread"] = worker.namespaces
+    with m.PrivateSystemdManager(s.plan, s.policy, controller=controller, worker=worker) as manager:
+        reader = manager.reader()
+        assert reader.identity(s.plan.service) == "01" * 16
+        state["thread"] = controller.namespaces
+        assert reader.identity(s.plan.timer) == "02" * 16
+        assert len(s.state["sockets"]) == 1
+        assert manager.worker == worker  # No discovery/replacement on either view.
+        state["thread"] = ((1, 777), *controller.namespaces[1:])
+        with pytest.raises(DeadlineError):
+            reader.identity(s.plan.service)
+        assert manager.channel is None and len(s.state["sockets"]) == 1
+
+
+@pytest.mark.parametrize("bad", ["controller-omitted", "boot", "pid-ns", "user-ns"])
+def test_worker_input_must_share_original_boot_pid_user_before_any_connection(
+    installed, monkeypatch, bad
+):
+    s = installed
+    controller, state = explicit_controller(s, monkeypatch)
+    worker = replace(controller, pid=controller.pid + 1, namespaces=s.original.namespaces)
+    if bad == "controller-omitted":
+        controller = None
+    elif bad == "boot":
+        worker = replace(worker, boot_id="aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa")
+    else:
+        ns = list(worker.namespaces)
+        ns[1 if bad == "pid-ns" else 2] = (1, 888)
+        worker = replace(worker, namespaces=tuple(ns))
+    state["thread"] = worker.namespaces
+    with pytest.raises(m.PrivateManagerError):
+        m.PrivateSystemdManager(s.plan, s.policy, controller=controller, worker=worker)
+    assert s.state["sockets"] == []
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_switch_even_between_approved_views_across_OS_response_loses_original_bus(
+    installed, monkeypatch, missing
+):
+    s = installed
+    controller, state = explicit_controller(s, monkeypatch)
+    worker = replace(controller, pid=controller.pid + 1, namespaces=s.original.namespaces)
+    state["thread"] = worker.namespaces
+    with m.PrivateSystemdManager(s.plan, s.policy, controller=controller, worker=worker) as manager:
+        reader = manager.reader()
+        if missing:
+
+            def response(*_args, **_kwargs):
+                state["thread"] = controller.namespaces
+                raise m._MissingUnit()
+
+            monkeypatch.setattr(manager.bus, "call", response)
+        else:
+            s.state["hooks"][0] = lambda: state.update(thread=controller.namespaces)
+        with pytest.raises(m.PrivateManagerError) as result:
+            manager(
+                reader.args
+                + ["call", m.DEST, m.BASE, m.IFACE + "Manager", "GetUnit", "s", s.plan.service]
+            )
+        assert type(result.value) is m.PrivateManagerError
+        assert manager.channel is None and len(s.state["sockets"]) == 1
+
+
+def test_worker_input_replacement_loses_pinned_manager_before_OS_io(installed, monkeypatch):
+    s = installed
+    controller, state = explicit_controller(s, monkeypatch)
+    worker = replace(controller, pid=controller.pid + 1, namespaces=s.original.namespaces)
+    state["thread"] = worker.namespaces
+    with m.PrivateSystemdManager(s.plan, s.policy, controller=controller, worker=worker) as manager:
+        reader = manager.reader()
+        manager.worker = replace(worker, start_ticks=worker.start_ticks + 1)
+        with pytest.raises(m.PrivateManagerError):
+            manager(
+                reader.args
+                + ["call", m.DEST, m.BASE, m.IFACE + "Manager", "GetUnit", "s", s.plan.service]
+            )
+        assert not s.state["calls"] and manager.channel is None
+
+
 def test_explicit_original_controller_mount_view_need_not_equal_PID1(installed, monkeypatch):
     s = installed
     controller, state = explicit_controller(s, monkeypatch)

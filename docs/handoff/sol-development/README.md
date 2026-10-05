@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.345:** [실제 PID1·controller view·CPU 기한](../../design/systemd-manager-pilot-v0345.md)/
+**최신 v0.346:** [원래 실행 worker view·최초/서명 복구](../../design/runtime-original-worker-view-v0346.md)/
+[검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json). installer가 미리 지정한 full shim을
+같은 signed bootstrap/held caller 인증에 결합한다. 별도 mount view를 허용하되 Root/controller/PID1/
+boot/PID·user/ELF/pidfd·현재 중앙 AND·회계/Unknown과 I/O 중 교체 거절은 유지한다. first-request adoption,
+namespace 진입·새 권위/key/journal/회계는 없다. 관련681 수집·전체9,224 수집만과 실제 결과를 구분한다.
+TEST 보완52 전체 재실행과 변경 없는629의 동일 제품4/시험 source 대조는 검증을 따른다. 초기 TEST 실패는
+보존·제외한다. actual local/fixture 양성을 실제 CPU/GPU/pilot 수용으로 바꾸지 않는다. 첫 배포판 미완료다.
+다음 실제 sole creator source/control 설치·CPU native/absolute OS·단절/원래 manager 재개 → actual GPU/LWS
+비영 중앙 정산/멀티노드 → 같은 offline P2/P3·고정 전체 RC다. 같은 승인은 반복하지 않는다.
+
+최종 관련681/681/681·실패/오류/건너뜀0·원래96/226/307과 보완52 terminal exit0다. static6/4·fresh
+offline7wheel/31dependency/27console·wheel-only576payload/계약4module·보호/문서·같은 fixture host 잔여0·
+무관한 pytest 관측1/변경0을 확인했다. 전체9,224는 수집만이며 실제 GPU/전체 RC 수용이 아니다.
+
+**v0.345 이력:** [실제 PID1·controller view·CPU 기한](../../design/systemd-manager-pilot-v0345.md)/
 [검증](../../evidence/systemd-manager-pilot-v0345-2026-10-06.json). 실제 두 node에서 별도 helper mount view와
 ARM PID1 start0 거절을 보정했다. same signed controller/boot/PID·user/Root/ELF·actual thread·original
 stream pidfd/현재 중앙 AND·기존 회계/Unknown 경계를 유지한다. 실제 제품 신원/loader/codec primitive와

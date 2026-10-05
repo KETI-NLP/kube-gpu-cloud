@@ -126,6 +126,7 @@ def create_sandbox(
 
         caller_current()
         if installed:
+            current_reader.original_view(original_shim)
             os_reader = current_reader.os_reader(plan)  # Actual OS I/O only AFTER caller auth.
         with preparation.creation_lease(preparation.target):
             preparation._refresh()

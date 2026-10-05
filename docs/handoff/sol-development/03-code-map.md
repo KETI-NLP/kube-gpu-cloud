@@ -1,5 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.346 원래 실행 worker view·같은 최초/서명 복구
+
+[설계](../../design/runtime-original-worker-view-v0346.md)/[검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json).
+`runtime_sandbox_current.InstalledSandboxCurrent`의 명시 `original_shim`과 `original_view()`가 사전 설치 입력을
+기존 authenticated caller/signed shim에 대조한다. `systemd_private_manager`는 같은 controller/worker와
+original PID1 stream을 사용하며 승인 view 간 I/O 중 교체도 거절한다. `runtime_sandbox_provision`은 OS 연결
+전에 대조하고 `runtime_bootstrap`은 같은 signed full shim에 선택적 `worker_sha256`을 결합한다. legacy
+descriptor는 보존한다. `test_runtime_sandbox_current`/`test_systemd_private_manager`의 다른 view first/
+restore/Owned·생략/교체·부재 응답/교체·동일 stream 시험을 actual pilot/native 권위로 올리지 않는다.
+실제 source/control/sole creator 설치와 CPU/GPU/P2/P3 수용은 남아 있다.
+
 ## v0.344 설치된 CPU native current·same first/restore
 
 [설계](../../design/runtime-sandbox-current-v0344.md)/[검증](../../evidence/runtime-sandbox-current-v0344-2026-10-06.json).

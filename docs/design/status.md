@@ -1,4 +1,37 @@
-# v0.345 현재 상태 — 실제 PID1·controller view·CPU 기한
+# v0.346 현재 상태 — 원래 실행 worker view·최초/서명 복구
+
+2026-10-06 KST, 기준 `e893e8a`, DB schema062.
+[설계](runtime-original-worker-view-v0346.md)/
+[검증](../evidence/runtime-original-worker-view-v0346-2026-10-06.json)을 우선한다.
+설치자가 사전 지정한 원래 shim을 controller와 별도 실행 view로 연결했다. 최초 held caller 인증과
+기존 signed bootstrap의 full original shim을 OS 연결 전에 대조한다. 같은 boot/PID·user namespace와
+원래 Root controller/ELF/capability/root pin·same-stream PID1/pidfd를 유지하고, 두 승인 view 사이여도
+I/O 중 교체는 거절한다. 첫 요청에서 namespace를 채택하거나 host namespace에 진입하지 않는다.
+Known/Owned에는 이미 끝난 shim·새 source를 다시 요구하지 않으며 중앙 AND·CAS·멱등성·원래 journal/
+usage/release·원장·Credit·Unknown 경계는 그대로다.
+
+관련15파일/4shard **681 수집**, 전체372파일 **9,224 수집만**을 구분한다. 실제 최종 결과는 검증을
+따른다. 제품4 source hash는 모든 shard에서 동일하다. TEST-only 보완 뒤 해당 파일52건을 전체 재실행하고,
+변경 없는629건은 제품/실행 시험 source hash와 원래 terminal/JUnit/log를 대조해 사용한다. 초기 집중
+10/7/TEST3 및 이전 해당 파일50/47/TEST3은 최종 합계에서 제외하며 원문은 보존한다.
+actual local kernel/caller/API/새 /tmp PG/ELF/서명 이력과 TEST Root/PID1/OS/native 권한 양성을 구분한다.
+이번 actual cluster 접촉/host unit·namespace·node/helper/권한/Secret/managed DB/GPU 효과0·보존35DB 변경0다.
+SQL001..062/lock·원본11·동결45/native43·역사 raw를 보존한다. 첫 팀 배포판은 미완료다.
+
+**다음 P1-O3:** 실제 sole creator의 source/control lifetime·설치 조립 → actual CPU native/armed absolute
+OS·agent/client 단절·원래 manager 재개·자연 Begin/Finish/철회/경쟁/부하 수용 → actual GPU allocation/
+fence/Open·사용자 LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker
+→ P3 actual 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. metadata lock를 sole creator 권위로
+취급하거나 이번 view 계약을 실제 namespace 진입/전체 manager 복구 수용으로 바꾸지 않는다.
+승인된 동일 범위는 저장소와 환경을 대조해 진행하며 반복 승인이나 완료한 diagnostic으로 대체하지 않는다.
+
+최종 관련 수집/실행/통과 **681/681/681**, 실패/오류/건너뜀0다. 원래96/226/307 terminal과 보완52
+terminal을 위 같은 제품/해당 시험 source 대조로 결합했다. 초기 해당 파일50 및 집중5는 중복 합산하지 않는다.
+Ruff/format6/mypy4·fresh offline7wheel/31dependency/27console·wheel-only576payload/변경 계약4module·보호/
+문서와 같은 actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+전체9,224는 collection-only며 실제 GPU/P2/P3/전체 RC 수용은 아니다.
+
+## v0.345 이력 — 실제 PID1·controller view·CPU 기한
 
 2026-10-06 KST, 기준 `3a56b3b`, DB schema062. [설계](systemd-manager-pilot-v0345.md)/
 [검증](../evidence/systemd-manager-pilot-v0345-2026-10-06.json)을 우선한다.

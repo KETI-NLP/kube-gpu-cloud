@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.346 [설계](../../design/runtime-original-worker-view-v0346.md)/
+[검증](../../evidence/runtime-original-worker-view-v0346-2026-10-06.json): 최종 `/tmp/gp346final.pR6N1fV0`0700의
+source6·관련681 수집·전체372파일9,224 수집만을 실제 결과와 대조한다. 초기 `/tmp/gp346focus.ZV09ZUtX`
+10/7/TEST3 및 `/tmp/gp346accept.Sujkf5NP`의 해당 파일50/47/TEST3을 보존·최종 합계 제외한다. 초기 고정
+네 shard가 모두 terminal이고 같은 actual fixture host 잔여0 뒤에만 TEST를 보완했다. 제품4는 그대로다.
+보완52 전체 재실행과 변경 없는629의 동일 제품/시험 source·원래 JUnit/log 대조를 분리해 기록한다.
+같은 최신 제품이어도 다른 TEST snapshot 전체가 같았다고 표시하지 않는다. 집중 보완5는 별도이며 합산하지 않는다.
+actual kernel/API/새 /tmp PG/ELF/원래 signed journal과 TEST Root/PID1/unit/native 양성을 구분한다.
+actual cluster/host namespace·unit/node/GPU/managed DB·보존35DB 효과0다. 다음 실제 sole creator source/control
+설치·CPU native/absolute OS·client/agent 단절/원래 manager 재개 → actual GPU/LWS → 같은 offline P2/P3·전체 RC다.
+
+최종 관련681/681/681·실패/오류/건너뜀0·원래96/226/307과 보완52 terminal exit0다. static6/4·fresh
+offline7wheel/31dependency/27console·wheel-only576payload/변경 계약4module·보호/문서·같은 fixture host의
+이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다. 전체9,224는 수집만이다.
+
+## v0.345 이력
+
 v0.345 [설계](../../design/systemd-manager-pilot-v0345.md)/
 [검증](../../evidence/systemd-manager-pilot-v0345-2026-10-06.json): 최종 `/tmp/gp345accept.7YjgbBMg`0700의
 고정 source8·관련20파일/8shard869 수집과 전체372파일9,204 **수집만**을 terminal/JUnit/hash와 대조한다.
