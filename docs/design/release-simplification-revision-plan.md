@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.336 [CPU 최종 중앙 권한](runtime-sandbox-permissions-v0336.md)/
+[검증](../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json): CPU는 별도 service/회계/journal이 아닌
+같은 permission API·중앙 current mask·기존 custody/guard를 사용한다. 원래 member와 execution hash를 구분하고
+중앙 policy를 OS deadline/fence로 승격하지 않는다. Known/Owned에 vanished NewAdmission을 재요구하지 않고
+현재 operator 권한은 계속 검사한다. pending intent는 Owned로 낮추지 않으며 no-store 누락도 보완했다.
+source7·관련17파일/6shard·전체8,877 수집만·최종 결과/초기 실패/보호/offline/종료는 연결된 증거를 따른다.
+최종 관련 수집/실행/통과726/726/726·실패/오류/건너뜀0·6shard exit0다. 초기 focused45/38/실패7과 별도
+진단1실패는 보존·제외한다. 이번 pytest/새 /tmp PG/native fixture 잔여0·무관한 pytest 관측0/변경0이다.
+다음 원래 최초 installer/restore의 CPU central+concrete native current·실제 cgroup/독립 OS deadline/kernel 연결,
+실제 reply/caller 수명·원래 manager 복구/역사 실패 RC 부하 → actual GPU-LWS/같은 offline P2/P3·고정 전체 RC다.
+같은 승인·완료한 adapter를 반복하지 않으며 actual pilot/host/GPU/보존35DB 변경0·첫 배포판 미완료다.
+
+## v0.335 이력
+
 2026-10-06 v0.335 [CPU source→최초 실행](runtime-sandbox-launch-v0335.md)/
 [검증](../evidence/runtime-sandbox-launch-v0335-2026-10-06.json): 별도 factory/회계/authority 없이 기존 first/
 precreate/control/launch owner/claim/bootstrap/journal을 재사용한다. 구성된 CPU Publish만 metadata를 ACK하고

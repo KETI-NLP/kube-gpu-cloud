@@ -9,7 +9,10 @@ from gpu_platform.transport.schemas import Input
 
 
 class RuntimePermissionInput(Input):
-    profile: Literal["gpu-platform-runtime-permission-check/v1"]
+    profile: Literal[
+        "gpu-platform-runtime-permission-check/v1",
+        "gpu-platform-runtime-sandbox-permission-check/v1",
+    ]
     nonce: str
     reference: dict
     operation: str

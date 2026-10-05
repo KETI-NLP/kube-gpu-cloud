@@ -79,6 +79,8 @@ def test_operator_current_user_policy_read_is_closed_and_has_no_accounting_write
     before = counts(h)
     response = post(h, value)
     assert response.status_code == 200, response.text
+    assert response.headers["cache-control"] == "no-store"
+    assert response.headers["pragma"] == "no-cache"
     contract.response(response.json(), value)
     assert response.json()["permission_current"] is True
     assert all(response.json()[name] is False for name in contract.CEILING)

@@ -6,6 +6,9 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, uuid
 
 PROFILE = "gpu-platform-runtime-permission-check/v1"
+SANDBOX_PROFILE = "gpu-platform-runtime-sandbox-permission-check/v1"
+SANDBOX_EXECUTION_PROFILE = "gpu-platform-runtime-sandbox-execution/v1"
+SANDBOX_OPERATIONS = frozenset({"create", "start", "terminate", "kill", "delete", "state"})
 OPERATIONS = frozenset(
     {
         "create",
@@ -116,10 +119,12 @@ def request(value):
         type(value) is dict
         and set(value) == {"profile", "nonce", "reference", "operation", "phase"}
     )
-    check(value["profile"] == PROFILE)
+    check(value["profile"] in {PROFILE, SANDBOX_PROFILE})
     uuid(value["nonce"])
-    reference(value["reference"])
+    sandbox = value["profile"] == SANDBOX_PROFILE
+    (sandbox_reference if sandbox else reference)(value["reference"])
     check(type(value["operation"]) is str and value["operation"] in OPERATIONS)
+    check(not sandbox or value["operation"] in SANDBOX_OPERATIONS)
     check(value["phase"] in {"NewAdmission", "Owned"})
     check(value["phase"] != "NewAdmission" or value["operation"] in ADMISSION)
     check(len(canonical(value)) <= 8192)
@@ -142,10 +147,35 @@ def response(value, query):
             *CEILING,
         }
     )
-    check(value["profile"] == PROFILE and value["request_sha256"] == digest(query))
+    check(value["profile"] == query["profile"] and value["request_sha256"] == digest(query))
     check(value["target_sha256"] == query["reference"]["target_sha256"])
     check(value["custody_sha256"] == query["reference"]["custody_sha256"])
     timestamp(value["observed_at"])
     check(value["permission_current"] is True and value["ownership_current"] is True)
     check(all(value[name] is False for name in CEILING))
+    return value
+
+
+def sandbox_reference(value):
+    """Exact CPU execution identity; no allocation or pre-CID routing alias.
+
+    Receipt/OCI/policy digests are bound, not proved by the central reader. The
+    original native provider must still establish ownership/source/deadline.
+    """
+    from gpu_platform_evidence import runtime_sandbox_preparation as preparation
+
+    execution = {
+        "member_sha256",
+        "receipt_sha256",
+        "container_id",
+        "spec_sha256",
+        "policy_sha256",
+        "custody_sha256",
+    }
+    check(type(value) is dict and execution <= value.keys())
+    member = {k: v for k, v in value.items() if k not in execution}
+    member["target_sha256"] = value["member_sha256"]
+    preparation.reference(member)  # Also rejects GPU fields, options and extra keys.
+    for name in execution | {"target_sha256"}:
+        sha(value[name])
     return value

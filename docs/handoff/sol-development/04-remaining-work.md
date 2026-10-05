@@ -1,5 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.336 [CPU 최종 중앙 권한](../../design/runtime-sandbox-permissions-v0336.md)/
+[검증](../../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json)을 우선한다. 같은 permission API/service/
+remote/central mask/authority/guard/journal에 allocation 없는 CPU execution identity를 연결했다.
+중앙 policy는 native permission/ownership을 제한할 뿐 source/독립 deadline/fence를 부여하지 않는다.
+pending NewAdmission과 Known/Owned/Unresolved·현재 operator 권한을 유지하고 no-store 누락을 보완했다.
+source7·관련17파일/6shard·전체8,877 수집만·최종 실제 결과/초기 실패/보호/offline/종료는 증거를 따른다.
+최종 관련 수집/실행/통과726/726/726·실패/오류/건너뜀0·6shard exit0다. 새57통과는 최종 합계에 포함하고
+초기 focused45/38/실패7·별도 진단1실패는 제외한다. 이번 pytest/새 /tmp PG/native fixture 잔여0,
+무관한 pytest 관측0/변경0이다. static/offline 및 원본·동결·native 보호 검증도 통과했다.
+actual pilot/host/GPU/보존35DB 변경0이며 첫 배포판은 미완료다.
+
+**다음 P1-O3:** CPU 최종 중앙 policy+concrete native permission/ownership/source를 원래 최초 installer/restore에
+연결하고 CPU OCI의 실제 cgroup과 일치하는 독립 OS deadline/kernel custody·boot/invocation/철회/재시작을
+검증한다. bound authority adapter를 실제 최초 OS/native 조립 완료로 올리지 않는다. 이어 실제 native reply/
+caller 수명·원래 manager 전체 복구·역사 Finish/enrollment 실패 RC 부하·지연 → actual GPU allocation/Open/
+사용자 LWS 비영 정산/다중 노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 → P3 실제 장애/upgrade/
+backup/restore/RPO/RTO·고정 전체 RC다. 새 회계/provider와 ACK/exit/404/timeout에 의한 Unknown 해제는 없다.
+완료한 중앙 adapter·같은 승인을 반복하지 않는다.
+
+## v0.335 이력
+
 2026-10-06 v0.335 [원래 CPU source→최초 실행](../../design/runtime-sandbox-launch-v0335.md)/
 [검증](../../evidence/runtime-sandbox-launch-v0335-2026-10-06.json)을 우선한다. 같은 first authorizer/precreate/control/
 launch owner/claim/bootstrap/journal을 연결했고 구성된 CPU Publish는 metadata만 ACK한다. 미구성은 거절한다.

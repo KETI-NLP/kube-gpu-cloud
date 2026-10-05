@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.335:** [CPU source→post-mount 최초 실행](../../design/runtime-sandbox-launch-v0335.md)/
+**최신 v0.336:** [CPU 최종 중앙 권한](../../design/runtime-sandbox-permissions-v0336.md)/
+[검증](../../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json). allocation 없는 CPU execution identity를
+같은 permission API/service/remote/central mask/authority/guard/journal에 연결했다. 현재 중앙 policy는 native
+source/deadline/fence를 부여하지 않고 Known/Owned/Unresolved·현재 operator 권한을 유지한다. no-store도 보완했다.
+source7·관련17파일/6shard·전체8,877 수집만·최종 실제 결과/static/offline/보호/종료·초기 실패는 증거를 따른다.
+최종 수집/실행/통과726/726/726·실패/오류/건너뜀0·6shard exit0다. Ruff/format7/mypy5·fresh offline
+wheel7/dependency31/console27·wheel-only10module/570payload+CPU 권한5module와 보호 검증을 확인했다.
+초기 focused/진단 실패는 합산하지 않으며 이번 pytest/새 /tmp PG/native fixture 잔여0·무관한 pytest 관측0/변경0이다.
+다음 CPU central+concrete native current의 원래 최초 installer/restore·실제 cgroup/독립 OS deadline/kernel 연결,
+실제 reply/caller 수명·원래 manager 복구/역사 실패 RC 부하 → actual GPU-LWS/같은 offline P2/P3·고정 전체 RC다.
+actual pilot/host/GPU/보존35DB 변경0·첫 배포판 미완료이며 같은 승인/완료한 중앙 adapter를 반복하지 않는다.
+
+**v0.335 이력:** [CPU source→post-mount 최초 실행](../../design/runtime-sandbox-launch-v0335.md)/
 [검증](../../evidence/runtime-sandbox-launch-v0335-2026-10-06.json). 원래 image/config/OCI·held caller를 같은
 first/precreate/control/launch owner/claim/bootstrap/journal에 연결한다. 구성된 CPU Publish만 metadata를 ACK하며
 native 권위가 아니다. 관련41파일·전체8,820 수집만·offline/보호/초기 실패·종료 결과는 증거를 따른다. 새27 통과다.

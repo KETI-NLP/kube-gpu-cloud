@@ -1,4 +1,29 @@
-# v0.335 현재 상태 — 원래 CPU source→post-mount 최초 실행 연결
+# v0.336 현재 상태 — CPU 최종 중앙 권한·기존 custody 연결
+
+2026-10-06 KST, 기준 `67f2776`, DB schema062. [설계](runtime-sandbox-permissions-v0336.md)/
+[검증](../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json)을 우선한다. 같은 runtime-permissions API/
+service/remote/central mask/authority/guard/journal에 CPU execution target를 연결했다. allocation 없이 원래 member와
+receipt/CID/OCI/policy/target/custody hash를 구분하고 닫힌 CPU profile로 조회한다. 중앙 current는 native 권한을
+AND로 제한하며 source·OS deadline·fence를 생성하지 않는다. pending NewAdmission·Known/Owned/Unresolved와
+현재 operator 권한을 유지한다. 최종 권한 endpoint의 no-store 누락을 기존 middleware에서 보완했다.
+
+고정 source7·관련17파일/6개 비중복 shard·전체363파일 **8,877 수집만**을 구분한다. 최종 실제 실행/통과·
+static/fresh offline/보호/종료 결과는 연결된 검증 자료를 따른다. 초기 focused45/38통과/실패7은 제품 header
+누락2와 TEST 오류 주입 속성5였으며 원문과 별도 진단1실패를 보존·최종 합계에서 제외한다.
+최종 관련 수집/실행/통과는 **726/726/726**, 실패/오류/건너뜀0이며 95/142/227/178/27/57 모두 terminal exit0다.
+Ruff/format7/mypy5·fresh offline wheel7/dependency31/console27·wheel-only10module/570payload와 CPU 권한5module을
+확인했다. 종료 후 이번 pytest/새 /tmp PG/native fixture 잔여0·무관한 pytest 관측0/변경0이다.
+로컬 실제 API/auth/새 /tmp PG/signed journal과 synthetic native/Pod/TLS/creator/deadline를 구분한다.
+실제 pause/runc/GPU/pilot 수용은 아니며 첫 팀 배포판은 미완료다. SQL001..062/lock·원본11/동결45/역사 원문/
+native Go/manifests를 보존하고 actual pilot/host runtime/node/GPU/Secret/managed DB·보존35DB 변경은 없다.
+
+**다음 P1-O3:** CPU 최종 중앙 조회와 concrete native permission/ownership/source reader의 원래 최초 installer/
+restore 연결·CPU 실제 cgroup에 일치하는 독립 OS deadline/kernel custody → 실제 native client reply/caller 수명/
+원래 manager 전체 복구/역사 Finish/enrollment 실패 RC 부하·지연 → actual GPU allocation/effect/result/Open/
+사용자 LWS 비영 정산·다중 노드/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker 여정 → P3 실제
+장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다. 완료한 중앙 adapter·같은 승인은 반복하지 않는다.
+
+## v0.335 이력 — 원래 CPU source→post-mount 최초 실행 연결
 
 2026-10-06 KST, 기준 `621f8fa`, DB schema062. [설계](runtime-sandbox-launch-v0335.md)/
 [검증](../evidence/runtime-sandbox-launch-v0335-2026-10-06.json)을 우선한다. 원래 CPU archive/config/OCI·post-Start

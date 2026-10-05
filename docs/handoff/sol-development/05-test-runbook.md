@@ -1,5 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.336 [설계](../../design/runtime-sandbox-permissions-v0336.md)/
+[검증](../../evidence/runtime-sandbox-permissions-v0336-2026-10-06.json): `/tmp/gp336.JTBaRu9H`0700의 source7·관련17파일/
+6개 비중복 shard terminal/JUnit/log hash·전체363파일8,877 **수집만**·static/offline/보호/종료를 대조한다.
+새 CPU final central policy 시험은 실제 local API/auth/새 /tmp PG/signed journal와 synthetic native/Pod/TLS/
+creator/OS 권한을 사용한다. 실제 pause/runc/GPU/pilot 수용은 아니며 중앙 응답의 권위 ceiling은 모두 false다.
+초기 `/tmp/gp336-focused.xml`45실행/38통과/실패7 및 별도 diagnostic1실패는 보존·최종 합계에서 제외한다.
+제품 no-store 누락2를 기존 middleware에서 보완하고 TEST 오류 주입5를 실제 transport.http에 연결했다.
+최종 관련 수집/실행/통과726/726/726·실패/오류/건너뜀0·95/142/227/178/27/57 모두 terminal exit0다.
+Ruff/format7/mypy5·fresh offline wheel7/dependency31/console27·wheel-only10module/570payload+CPU 권한5module을
+확인했다. 종료 후 이번 pytest/새 /tmp PG/native fixture 잔여0·무관한 pytest 관측0/변경0이다.
+source 고정 뒤 관련 실행 중에는 소스를 수정하거나 live handle을 중복 재시작하지 않는다.
+다음 원래 최초 installer/restore의 concrete CPU current·실제 cgroup/독립 OS deadline/kernel, 실제 reply/caller/
+manager 복구/역사 실패 RC 부하·GPU-LWS/P2/P3·전체 RC 수용은 미완료다. 실제 변경 전에 범위·환경을 대조한다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_permissions.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.335 이력
+
 v0.335 [설계](../../design/runtime-sandbox-launch-v0335.md)/
 [검증](../../evidence/runtime-sandbox-launch-v0335-2026-10-06.json): `/tmp/gp335-final.sh2lMSF`0700의 source10·관련41파일/
 8개 비중복 shard terminal/JUnit/hash·전체362파일8,820 **수집만**·offline/static/보호/종료를 대조한다.

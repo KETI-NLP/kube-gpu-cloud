@@ -12,6 +12,10 @@ from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_prepara
 
 from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
+from gpu_platform_agent.runtime_sandbox_execution import (
+    CurrentSandboxRuntime,
+    SandboxExecutionTarget,
+)
 from gpu_platform_agent.scoped_runtime_guard import CurrentRuntime, RuntimeTarget
 
 
@@ -71,6 +75,20 @@ def binding_reference(target):
 
 
 def reference(target, custody_sha256, program=None):
+    if type(target) is SandboxExecutionTarget:
+        check(program is None)
+        value = binding_reference(target.member)
+        value["member_sha256"] = value["target_sha256"]
+        value.update(
+            target_sha256=target.sha256,
+            custody_sha256=custody_sha256,
+            **{
+                k: getattr(target, k)
+                for k in ("receipt_sha256", "container_id", "spec_sha256", "policy_sha256")
+            },
+        )
+        contract.sandbox_reference(value)
+        return value
     value = binding_reference(target) | {"custody_sha256": custody_sha256}
     if program is not None:
         from gpu_platform_agent.runtime_program import ServingProgram
@@ -100,7 +118,9 @@ class RuntimePermissionRemote:
         try:
             before = self.clock()
             query = {
-                "profile": contract.PROFILE,
+                "profile": (
+                    contract.SANDBOX_PROFILE if "member_sha256" in ref else contract.PROFILE
+                ),
                 "nonce": str(uuid4()),
                 "reference": ref,
                 "operation": operation,
@@ -209,13 +229,15 @@ class CentralRuntimePermissions:
     def __init__(self, authority, target, remote, peer_sha256, *, program=None):
         from gpu_platform_evidence.node_observation import sha
 
-        check(type(authority) is RuntimeDispatchAuthority and type(target) is RuntimeTarget)
+        check(type(authority) is RuntimeDispatchAuthority)
+        check(type(target) in {RuntimeTarget, SandboxExecutionTarget})
         check(type(remote) is RuntimePermissionRemote)
+        check(type(target) is not SandboxExecutionTarget or program is None)
         sha(peer_sha256)
         self.program = program
         self.authority, self.target, self.remote, self.peer_sha256 = (
             authority,
-            target,
+            target.detached() if type(target) is SandboxExecutionTarget else target,
             remote,
             peer_sha256,
         )
@@ -262,7 +284,15 @@ class CentralRuntimePermissions:
                 snapshot = self._inspect(operation)
                 # Original native state is read AFTER potentially slow HTTP I/O.
                 current = self.original_reader(target, operation)
-                check(type(current) is CurrentRuntime)
+                check(
+                    type(current)
+                    is (
+                        CurrentSandboxRuntime
+                        if type(target) is SandboxExecutionTarget
+                        else CurrentRuntime
+                    )
+                )
+                check(current.target_sha256 == target.sha256)
                 return replace(
                     current,
                     permission_current=current.permission_current

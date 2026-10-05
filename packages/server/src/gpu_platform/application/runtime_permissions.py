@@ -35,7 +35,14 @@ class RuntimePermissionService:
         return self._inspect(credential, values, program_read=False, member_read=True)
 
     def _inspect(self, credential, values, *, program_read, member_read=False):
-        sandbox_read = member_read and values.get("profile") == sandbox_preparation.PROFILE
+        sandbox_execution = (
+            not member_read
+            and not program_read
+            and values.get("profile") == contract.SANDBOX_PROFILE
+        )
+        sandbox_read = (
+            member_read and values.get("profile") == sandbox_preparation.PROFILE
+        ) or sandbox_execution
         member_contract = sandbox_preparation if sandbox_read else member_preparation
         try:
             (member_contract if member_read else preparation if program_read else contract).request(
@@ -121,7 +128,24 @@ class RuntimePermissionService:
                     check(b.runtime_class is not None)
                 if "allocation_binding_profile" in ref:
                     target_body["allocation_binding_profile"] = ref["allocation_binding_profile"]
-                check(digest(target_body) == ref["target_sha256"])
+                if sandbox_execution:
+                    check(digest(target_body) == ref["member_sha256"])
+                    execution_body = {
+                        "profile": contract.SANDBOX_EXECUTION_PROFILE,
+                        "member": target_body,
+                        **{
+                            k: ref[k]
+                            for k in (
+                                "receipt_sha256",
+                                "container_id",
+                                "spec_sha256",
+                                "policy_sha256",
+                            )
+                        },
+                    }
+                    check(digest(execution_body) == ref["target_sha256"])
+                else:
+                    check(digest(target_body) == ref["target_sha256"])
                 check(ref["generation"] <= w["generation"])
             except (ValueError, TypeError, KeyError, IndexError):
                 raise Problem(
@@ -217,7 +241,7 @@ class RuntimePermissionService:
                 preparation.response(result, values)
                 return result  # no commit/audit/history or accounting writes
             result = {
-                "profile": contract.PROFILE,
+                "profile": values["profile"],
                 "request_sha256": digest(values),
                 "target_sha256": ref["target_sha256"],
                 "custody_sha256": ref["custody_sha256"],
