@@ -8,7 +8,22 @@ from gpu_platform_evidence.node_observation import sha, uuid
 PROFILE = "gpu-platform-runtime-permission-check/v1"
 SANDBOX_PROFILE = "gpu-platform-runtime-sandbox-permission-check/v1"
 SANDBOX_EXECUTION_PROFILE = "gpu-platform-runtime-sandbox-execution/v1"
-SANDBOX_OPERATIONS = frozenset({"create", "start", "terminate", "kill", "delete", "state"})
+SANDBOX_OPERATIONS = frozenset(
+    {
+        "create",
+        "start",
+        "terminate",
+        "kill",
+        "delete",
+        "state",
+        "deadline-anchor",
+        "deadline-timer",
+        "deadline-helper",
+        "deadline-stop-anchor",
+        "deadline-stop-timer",
+        "deadline-stop-helper",
+    }
+)
 OPERATIONS = frozenset(
     {
         "create",

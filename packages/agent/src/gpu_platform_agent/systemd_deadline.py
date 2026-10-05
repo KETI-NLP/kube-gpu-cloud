@@ -17,6 +17,7 @@ from gpu_platform_evidence.node_observation import uuid
 
 from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.node_runtime import bounded_command
+from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
 from gpu_platform_agent.scoped_runc import file_bytes, opened, path_parts
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
 from gpu_platform_agent.strict_json import decode_json
@@ -25,6 +26,29 @@ DEST = "org.freedesktop.systemd1"
 BASE = "/org/freedesktop/systemd1"
 IFACE = DEST + "."
 EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
+
+
+def target_boot(target):
+    return target.scope.boot_id
+
+
+def sandbox_service(member, receipt_sha256, container_id):
+    """Allocate the original CPU unit name before OCI/policy hash exist.
+
+    Full plan/custody still bind both hashes; never solve a hash fixed point or
+    substitute a GPU allocation. This is naming only, not a deadline grant.
+    """
+    return (
+        "gp-sandbox-deadline-"
+        + digest(
+            {
+                "member": member.record(),
+                "receipt_sha256": receipt_sha256,
+                "container_id": container_id,
+            }
+        )
+        + ".service"
+    )
 
 
 class DeadlineError(ValueError):
@@ -56,17 +80,23 @@ def local_boot():
 
 @dataclass(frozen=True)
 class DeadlinePlan:
-    target: RuntimeTarget
+    target: RuntimeTarget | SandboxExecutionTarget
     anchor_sha256: str
     anchor: str = "/usr/bin/sleep"
     diagnostic: bool = False
 
     def __post_init__(self):
-        check(type(self.target) is RuntimeTarget and type(self.diagnostic) is bool)
+        check(
+            type(self.target) in {RuntimeTarget, SandboxExecutionTarget}
+            and type(self.diagnostic) is bool
+        )
+        check(type(self.target) is not SandboxExecutionTarget or not self.diagnostic)
         object.__setattr__(
             self,
             "target",
-            replace(
+            self.target.detached()
+            if type(self.target) is SandboxExecutionTarget
+            else replace(
                 self.target,
                 binding=WorkloadBinding.model_validate_json(self.target.binding.model_dump_json()),
             ),
@@ -88,6 +118,11 @@ class DeadlinePlan:
 
     @property
     def name(self):
+        if type(self.target) is SandboxExecutionTarget:
+            check(not self.diagnostic)
+            return sandbox_service(
+                self.target.member, self.target.receipt_sha256, self.target.container_id
+            ).removesuffix(".service")
         # The OCI spec contains this unit's cgroupsPath. Including spec_sha256
         # here would demand a cryptographic fixed point. The full plan/custody
         # still binds the spec; the resource name must be allocated first.
@@ -300,7 +335,7 @@ class SystemdDeadlineReader:
         """Read native metadata twice; do not infer return from absent units."""
         try:
             plan = self.plan
-            check(self.boot() == plan.target.boot_id)
+            check(self.boot() == target_boot(plan.target))
             with opened(plan.anchor, directory=False) as fd:
                 check(
                     hashlib.sha256(file_bytes(fd, 64 * 1024 * 1024, executable=True)).hexdigest()
@@ -335,6 +370,8 @@ class SystemdDeadlineReader:
                 type(group) is str and group.startswith("/") and group.endswith("/" + plan.service)
             )
             path_parts("/sys/fs/cgroup" + group)
+            if type(plan.target) is SandboxExecutionTarget:
+                check(group == "/system.slice/" + plan.service)
             check(get(root, "Service", "MainPID", "u") > 0)
             anchor = get(root, "Service", "ExecStart", "a(sasbttttuii)")
             check(
@@ -383,7 +420,7 @@ class SystemdDeadlineReader:
                 self.identity(plan.service) == expected_service
                 and self.identity(plan.timer) == expected_timer
             )
-            check(self.boot() == plan.target.boot_id)
+            check(self.boot() == target_boot(plan.target))
             with opened(plan.anchor, directory=False) as fd:
                 check(
                     hashlib.sha256(file_bytes(fd, 64 * 1024 * 1024, executable=True)).hexdigest()

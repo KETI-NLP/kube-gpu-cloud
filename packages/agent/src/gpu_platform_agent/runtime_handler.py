@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 from gpu_platform_agent import scoped_runtime_guard as guard
 from gpu_platform_agent.oci_deadline import OCIDeadline
 from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadReader
+from gpu_platform_agent.runtime_deadline_gate import RuntimeDeadlineGate
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
 from gpu_platform_agent.scoped_runc import ScopedRunc
 from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
@@ -149,13 +150,14 @@ class SandboxRuntimeHandler:
     """Original pause CRI handler on the SAME guarded native/journal path.
 
     The installer supplies an accepted sandbox, exact image/OCI/CRI custody,
-    retained original shim and explicit CPU current reader. No GPU allocation,
-    unit/device installer, default-positive reader, key or journal is made here.
+    retained original shim and explicit CPU current reader. An optional SAME
+    OS installer is bound to the original plan. No GPU allocation/device
+    installer, default-positive reader, key or journal is made here.
     Independent native deadline/ownership remain mandatory on NewAdmission;
     Known/Unresolved and Owned calls keep the existing dispatch semantics.
     """
 
-    def __init__(self, authority, native, original_shim, *, clock):
+    def __init__(self, authority, native, original_shim, *, clock, installer=None):
         from gpu_platform_agent.runtime_cri import CRINativeOptions
         from gpu_platform_agent.runtime_cri_peer import ShimIdentity
         from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
@@ -173,6 +175,9 @@ class SandboxRuntimeHandler:
                 clock,
             )
             self.owner_pid = os.getpid()
+            check(installer is None or type(installer) is SystemdDeadlineInstaller)
+            self.installer = installer
+            self.plan_sha256 = None if installer is None else installer.plan.sha256
             self.target_sha256 = native.target.sha256
             self.custody_sha256 = native.custody_sha256
             self.policy = (
@@ -187,6 +192,8 @@ class SandboxRuntimeHandler:
                 native.sandbox_spec,
                 self.target_sha256,
                 self.custody_sha256,
+                installer,
+                self.plan_sha256,
             )
             self._binding()
         except Exception:
@@ -209,6 +216,8 @@ class SandboxRuntimeHandler:
                 self.native.sandbox_spec,
                 self.target_sha256,
                 self.custody_sha256,
+                self.installer,
+                self.plan_sha256,
             )
         )
         check(self.native.authority is self.authority)
@@ -218,20 +227,56 @@ class SandboxRuntimeHandler:
         check(self.native.sandbox_spec.sha256 == self.native.target.policy_sha256)
         check(self.original_shim.boot_id == self.native.target.member.boot_id)
         check(self.authority.sandbox_preparation.target.sha256 == self.native.target.member.sha256)
-        check(self.native.gpu_spec is self.native.oci_deadline is None)
-        check(
-            self.authority.allocation_head_reader
-            is self.authority.native_deadline_gate
-            is self.authority.device_gate
-            is None
-        )
+        check(self.native.gpu_spec is None)
+        check(self.authority.allocation_head_reader is self.authority.device_gate is None)
+        if self.installer is None:
+            check(self.authority.sandbox_deadline_plan is None)
+            check(self.native.oci_deadline is self.authority.native_deadline_gate is None)
+        else:
+            check(self.authority.sandbox_deadline_plan.sha256 == self.plan_sha256)
+            check(self.installer.authority is self.authority)
+            check(not self.installer.plan.diagnostic)
+            check(self.installer.plan.target.sha256 == self.target_sha256)
+            check(
+                self.installer.plan.sha256 == self.installer.reader.plan.sha256 == self.plan_sha256
+            )
+            check(type(self.native.oci_deadline) is OCIDeadline)
+            check(self.native.oci_deadline.plan.sha256 == self.plan_sha256)
+            check(
+                self.native.sandbox_spec.deadline_parent_group
+                == "/system.slice/" + self.installer.plan.service
+            )
+            check(
+                self.native.oci_deadline.parent_group
+                == self.native.sandbox_spec.deadline_parent_group
+            )
+            gate = self.authority.native_deadline_gate
+            check(
+                gate is None
+                or (
+                    type(gate) is RuntimeDeadlineGate
+                    and gate.target_sha256 == self.target_sha256
+                    and gate.plan_sha256 == self.plan_sha256
+                )
+            )
+
+    # Same OS installer and guarded operations; no parallel unit accountant.
+    install_deadline = RuntimeHandler.install_deadline
+    observe_deadline_helper = RuntimeHandler.observe_deadline_helper
+    stop_deadline = RuntimeHandler.stop_deadline
 
     def invoke(self, operation):
         try:
             check(self.owner_pid == os.getpid())
             check(type(operation) is str and operation in guard.LAUNCH | guard.RECOVERY)
-            with self.authority.lease(self.native.target, operation):
+            with self.authority.lease(self.native.target, operation) as lease:
                 self._binding()
+                if (
+                    operation in guard.LAUNCH
+                    and lease.lookup() is None
+                    and self.installer is not None
+                ):
+                    self.authority.native_deadline_gate = self.installer.launch_gate()
                 return self.native.invoke(operation, clock=self.clock)
         except Exception:
             raise RuntimeHandlerError() from None

@@ -1,5 +1,23 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.338 [CPU OS deadline·준비/실행 분리](runtime-sandbox-deadline-install-v0338.md)/
+[검증](../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json): claim 전 독립 deadline과 journal 후
+OS installer의 순환을 효과 없는 준비 custody와 실제 Create/Start로 분리했다. 원래 CPU plan/exact OCI cgroup·
+같은 OS reader/installer/gate/서명 bootstrap/원장을 재사용하며 실제 native 독립 bit는 계속 필수다.
+first node/receipt를 효과 전에 보유하고 resolver 전 같은 gate를 연결한다. 손실/교체는 Unresolved를 유지한다.
+권한 완화·별도 회계/key/원장·자동 OCI rewrite는 없다. legacy policy hash/record와 현재 중앙 auth를 보존한다.
+source16·관련49파일/10shard·전체8,955 수집만·최종 실제 결과/static/offline/보호/actual-host 종료는 증거를 따른다.
+초기 TEST 오류와 제품 gate 연결 순서 결함/진단은 보존·제외한다. 실제 OS/pilot 수용이나 GPU 정산은 아니다.
+다음 concrete CPU native State/caller/CID/receipt/kernel/OS invocation·독립 집행/실패/철회/재시작 → 실제
+client/manager/역사 실패 RC → actual GPU/LWS → 같은 offline P2/P3·고정 전체 RC다. 첫 배포판은 미완료다.
+현재 대상/OS 영향/승인 범위를 실제 설치 전 대조하며 동일 승인은 반복하지 않는다.
+재검증 반영 관련 수집/실행/통과2,014/2,014/2,014·실패/오류/건너뜀0·10shard exit0다. 첫 고정본은
+2,013통과/Go Finish 실패1이며 같은 source 단독 launch27 재시험27통과를 함께 기록한다. 원인/반복 부하 검증은
+미완료다. static/fresh offline/보호·actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest
+관측1/변경0을 확인했다. 새 OS42는 관련135에 포함하며 전체8,955 수집만과 구분한다.
+
+## v0.337 이력
+
 2026-10-06 v0.337 [CPU 최초 중앙 조회·서명 복구](runtime-sandbox-central-install-v0337.md)/
 [검증](../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json): 같은 first factory/authority/handler/source
 입력·signed bootstrap를 연결한다. 별도 회계/key/journal 없이 원래 member/peer/reference와 credential 없는

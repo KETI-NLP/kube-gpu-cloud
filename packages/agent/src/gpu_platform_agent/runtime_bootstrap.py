@@ -174,8 +174,10 @@ def retain(handler, *, key_file):
                 },
                 "root_pin": asdict(native.root_pin),
                 "bundle_pin": asdict(native.bundle_pin),
-                "anchor_sha256": None if sandbox else handler.installer.plan.anchor_sha256,
-                "plan_sha256": None if sandbox else handler.plan_sha256,
+                "anchor_sha256": None
+                if handler.installer is None
+                else handler.installer.plan.anchor_sha256,
+                "plan_sha256": handler.plan_sha256,
                 "custody_sha256": handler.custody_sha256,
                 "source_policy": None if sandbox else source_policy(handler.head_reader),
                 **({} if native.gpu_spec is None else {"gpu_spec": native.gpu_spec.record()}),
@@ -246,9 +248,14 @@ def load(directory, expected_sha256):
         sandbox = "sandbox_spec" in body
         if sandbox:
             check("gpu_spec" not in body and "cri" in body and "original_shim" in body)
-            check(body["anchor_sha256"] is body["plan_sha256"] is body["source_policy"] is None)
+            check(body["source_policy"] is None)
             target = SandboxExecutionTarget.from_record(body["target"])
-            plan = None
+            if body["anchor_sha256"] is None:
+                check(body["plan_sha256"] is None)
+                plan = None
+            else:
+                plan = DeadlinePlan(target, body["anchor_sha256"])
+                check(plan.sha256 == body["plan_sha256"] and "sandbox_permissions" in body)
         else:
             check("sandbox_permissions" not in body)
             target_data = body["target"].copy()
@@ -347,7 +354,8 @@ def restore(
         if sandbox:
             # Same original manager's retained preparation/lease. This does NOT
             # reconstruct a lost manager/source/creator or adopt a new PID.
-            check(head_reader is os_reader is None and sandbox_preparation is not None)
+            check(head_reader is None and sandbox_preparation is not None)
+            check(plan is not None or os_reader is None)
             if "sandbox_permissions" in body:
                 from gpu_platform_agent.runtime_permission_reader import (
                     sandbox_permission_binding,
@@ -382,6 +390,7 @@ def restore(
             allocation_head_reader=head_reader,
             sandbox_preparation=sandbox_preparation,
             sandbox_recovery_only=sandbox and recovery_only,
+            sandbox_deadline_plan=plan if sandbox else None,
             create=False,
         )
         with opened(directory, directory=True) as current:
@@ -399,7 +408,14 @@ def restore(
                 # Authority construction can yield to a configuration writer.
                 # Never pin a replacement origin/kind over the signed history.
                 check(permissions.cpu_binding == body["sandbox_permissions"])
-            handler = SandboxRuntimeHandler(authority, native, shim_identity(body), clock=clock)
+            installer = None
+            if plan is not None:
+                reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
+                check(type(reader) is SystemdDeadlineReader and reader.plan.sha256 == plan.sha256)
+                installer = SystemdDeadlineInstaller(authority, reader, clock=clock)
+            handler = SandboxRuntimeHandler(
+                authority, native, shim_identity(body), clock=clock, installer=installer
+            )
         else:
             reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
             check(type(reader) is SystemdDeadlineReader and reader.plan.sha256 == plan.sha256)

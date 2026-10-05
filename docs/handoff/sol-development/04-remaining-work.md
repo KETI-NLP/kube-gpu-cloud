@@ -1,5 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-06 v0.338 [CPU OS deadline·준비/실행 분리](../../design/runtime-sandbox-deadline-install-v0338.md)/
+[검증](../../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json)을 우선한다. 원래 CPU plan/exact OCI
+cgroup·기존 OS reader/installer/gate를 같은 claim/journal/서명 bootstrap에 연결했다. 구성된 OS 경로의 효과 없는
+custody 준비와 실제 Create/Start를 분리했고 실제 native 독립 bit·현재 auth/source/caller/fence는 유지한다.
+first 준비 node는 OS 효과 전 보유하며 resolver 전 같은 gate를 연결한다. unit 유실/교체는 원래 Unresolved를
+보존하고 재genesis하지 않는다. legacy hash/record·원래 OCI·중앙 회계를 유지한다.
+source16·관련49파일/10shard·전체8,955 수집만·실제 최종 결과/static/offline/보호/actual-host 종료는 증거를 따른다.
+초기 TEST 오류와 제품 resolver/gate 연결 순서 실패·별도 trace·보완 진단은 보존·최종 합계 제외다.
+actual pilot/host runtime/GPU/보존35DB 변경0·첫 팀 배포판 미완료다.
+재검증 반영 관련 수집/실행/통과2,014/2,014/2,014·실패/오류/건너뜀0·10shard exit0다. 첫 같은 고정본의
+2,013통과/Go Finish 실패1과 단독 launch27 재시험27통과를 함께 기록하며 원인 해결로 승격하지 않는다.
+새 OS42는 관련135에 포함한다. static/fresh offline/보호·같은 actual fixture host의 이번 pytest/새 /tmp PG/
+native 잔여0·무관한 pytest 관측1/변경0을 확인했다. 전체8,955건은 수집만이다.
+
+**다음 P1-O3:** concrete CPU native current reader: 원래 caller/daemon receipt/CID·native State·kernel cgroup/
+pidfd·원래 OS invocation/독립 집행, 실패·철회·경쟁·재시작. 실제 OS 설치 전 현재 host/cluster·허용 대상/권한/
+unit·cgroup 영향을 승인 범위와 대조한다. 같은 승인/완료한 CPU OS 연결을 반복하지 않는다.
+기존 early-exit Go Finish1 실패의 원인과 반복 경쟁/부하를 좁혀 검증한다. 단독 재시험만으로 해결로 표시하지 않는다.
+실제 client reply/caller 수명·원래 manager 전체 복구·역사 실패 RC 부하/지연 → actual GPU/Open/LWS 비영
+정산/다중 노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 → P3 실제 장애/upgrade/backup/restore/
+RPO/RTO·고정 전체 RC다. Unknown/Credit/slot은 timeout/임의 SQL로 해제하지 않는다.
+
+## v0.337 이력
+
 2026-10-06 v0.337 [CPU 최초 중앙 조회·서명 복구](../../design/runtime-sandbox-central-install-v0337.md)/
 [검증](../../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json)을 우선한다. 기존 first factory의 claim 전
 최종 중앙 조회·handler 전 wrapper·같은 source 입력·credential 없는 signed origin/reference/peer/kind를 연결했다.

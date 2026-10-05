@@ -128,16 +128,23 @@ class SandboxSpec:
     network_namespace: str
     cpu_milli: int
     memory_bytes: int
+    deadline_parent_group: str | None = None
 
     def __repr__(self):
         return "SandboxSpec()"
 
     @property
     def sha256(self):
-        return digest(asdict(self) | {"profile": PROFILE + "-policy"})
+        value = asdict(self) | {"profile": PROFILE + "-policy"}
+        if self.deadline_parent_group is None:
+            value.pop("deadline_parent_group")
+        return digest(value)
 
     def record(self):
-        return asdict(self) | {"image": self.image.record(), "profile": PROFILE + "-policy"}
+        value = asdict(self) | {"image": self.image.record(), "profile": PROFILE + "-policy"}
+        if self.deadline_parent_group is None:
+            value.pop("deadline_parent_group")
+        return value
 
     def binding(self, target, *, bundle):
         """Pure retained input binding, NOT a fresh image/source/OS read.
@@ -160,11 +167,25 @@ class SandboxSpec:
         check(type(self.memory_bytes) is int and 4 * 1024**2 <= self.memory_bytes <= 256 * 1024**2)
         check(type(self.network_namespace) is str and self.network_namespace.startswith("/"))
         check("\x00" not in self.network_namespace)
+        if self.deadline_parent_group is not None:
+            from gpu_platform_agent.systemd_deadline import sandbox_service
+
+            check(
+                self.deadline_parent_group
+                == "/system.slice/"
+                + sandbox_service(target.member, target.receipt_sha256, target.container_id)
+            )
 
     @classmethod
     def from_record(cls, value):
         try:
-            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            fields = {"profile", *cls.__dataclass_fields__}
+            check(
+                type(value) is dict and set(value) in (fields, fields - {"deadline_parent_group"})
+            )
+            check(
+                "deadline_parent_group" not in value or type(value["deadline_parent_group"]) is str
+            )
             check(value["profile"] == PROFILE + "-policy")
             data = {k: v for k, v in value.items() if k != "profile"}
             data["image"] = ImageRootfs.from_record(data["image"])
@@ -210,7 +231,12 @@ class SandboxSpec:
             )
             linux = body["linux"]
             check(set(linux) == {"namespaces", "resources", "devices", "cgroupsPath"})
-            check(linux["cgroupsPath"] == "/gpu-platform/pause-" + self.container_id)
+            parent = (
+                "/gpu-platform"
+                if self.deadline_parent_group is None
+                else self.deadline_parent_group
+            )
+            check(linux["cgroupsPath"] == parent + "/pause-" + self.container_id)
             expected = [{"type": k} for k in ("mount", "pid", "ipc", "uts", "cgroup")]
             check(
                 linux["namespaces"]
@@ -248,6 +274,7 @@ def prepare(
     network_namespace,
     cpu_milli,
     memory_bytes,
+    deadline_parent_group=None,
 ):
     """Same original member lease/graph, no native rights inferred from readiness.
 
@@ -275,6 +302,7 @@ def prepare(
                     network_namespace,
                     cpu_milli,
                     memory_bytes,
+                    deadline_parent_group,
                 )
                 target = SandboxExecutionTarget(
                     preparation.target,
@@ -289,3 +317,18 @@ def prepare(
         except Exception:
             preparation.lost = True
             raise SandboxExecutionError() from None
+
+
+def validate_preparation_current(current, target, *, now):
+    """Effects-free custody/OS installation admission, NOT Create/Start permission.
+
+    Every other original admission gate is kept; the actual runtime guard still
+    independently requires deadline currentness after successful OS receipts.
+    """
+    from gpu_platform_agent.scoped_runtime_guard import validate_current
+
+    check(type(target) is SandboxExecutionTarget)
+    validate_current(current, target, launch=False, now=now)
+    check(current.scope == target.scope and current.source_current and not current.launch_fenced)
+    b = target.binding
+    check(b.issued_at <= now < b.expires_at <= b.deadline and now < target.start_before)

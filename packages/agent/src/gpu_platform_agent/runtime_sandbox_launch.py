@@ -105,6 +105,7 @@ class OriginalSandboxLaunchInputs:
             bundle_pin=endpoint.bundle_pin,
             current_reader=self.factory["current_reader"],
             clock=self.factory["clock"],
+            deadline_anchor_sha256=self.factory.get("deadline_anchor_sha256"),
         )
         original = member.held.enter_context(endpoint.scope())  # BEFORE native Task.Create mutex.
         member.original, member.plan = original, plan

@@ -201,9 +201,32 @@ def test_GPU_or_positive_provider_fields_rejected_by_closed_CPU_contract(h, cpu,
     assert post(h, value).status_code == 422
 
 
-@pytest.mark.parametrize("operation", ["device-allow", "deadline-anchor", "deadline-timer"])
-def test_CPU_cannot_use_GPU_deadline_or_device_operations(h, cpu, operation):
+@pytest.mark.parametrize("operation", ["device-allow", "device-deny"])
+def test_CPU_cannot_use_GPU_device_operations(h, cpu, operation):
     assert post(h, request(cpu[0], operation)).status_code == 422
+
+
+@pytest.mark.parametrize(
+    "operation",
+    [
+        "deadline-anchor",
+        "deadline-timer",
+        "deadline-helper",
+        "deadline-stop-anchor",
+        "deadline-stop-timer",
+        "deadline-stop-helper",
+    ],
+)
+def test_CPU_closed_OS_policy_snapshot_is_read_only_not_unit_or_native_authority(h, cpu, operation):
+    before = counts(h)
+    value = request(
+        cpu[0], operation, phase="NewAdmission" if operation in contract.ADMISSION else "Owned"
+    )
+    result = post(h, value)
+    assert result.status_code == 200
+    contract.response(result.json(), value)
+    assert all(result.json()[name] is False for name in contract.CEILING)
+    assert counts(h) == before
 
 
 def test_CPU_GPU_profile_mix_and_preparation_reference_rejected(h, cpu):

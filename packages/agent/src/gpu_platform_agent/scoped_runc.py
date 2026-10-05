@@ -194,7 +194,10 @@ class ScopedRunc:
                 require(type(sandbox_spec) is SandboxSpec)
                 require(sandbox_spec.sha256 == target.policy_sha256)
                 require(sandbox_spec.bundle == bundle)
-                require(gpu_spec is None and oci_deadline is None)
+                require(gpu_spec is None)
+                require((oci_deadline is None) == (sandbox_spec.deadline_parent_group is None))
+                if oci_deadline is not None:
+                    require(oci_deadline.parent_group == sandbox_spec.deadline_parent_group)
             else:
                 require(sandbox_spec is None)
             self.sandbox_spec = sandbox_spec

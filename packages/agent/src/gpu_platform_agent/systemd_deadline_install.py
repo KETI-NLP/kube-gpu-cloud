@@ -13,8 +13,12 @@ from gpu_platform_evidence import runtime_dispatch as contract
 from gpu_platform_agent.node_runtime import bounded_command
 from gpu_platform_agent.runtime_deadline_gate import RuntimeDeadlineGate
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
+from gpu_platform_agent.runtime_sandbox_execution import (
+    SandboxExecutionTarget,
+    validate_preparation_current,
+)
 from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
-from gpu_platform_agent.systemd_deadline import SystemdDeadlineReader, usec
+from gpu_platform_agent.systemd_deadline import SystemdDeadlineReader, target_boot, usec
 
 
 class DeadlineInstallError(ValueError):
@@ -52,11 +56,17 @@ class SystemdDeadlineInstaller:
     def _current(self, lease, *, admission, lower=None):
         check(self.reader.plan.sha256 == self.plan_sha256)
         boot = self.reader.boot()
+        if admission and type(self.plan.target) is SandboxExecutionTarget:
+            check(not self.authority.sandbox_recovery_only)
+            self.authority.sandbox_preparation._refresh()
+        # Read permission/ownership AFTER potentially slow original-source IO.
         current = lease.current()
         now = aware(self.clock())
         validate_current(current, self.plan.target, launch=False, now=now)
-        check(current.scope == self.plan.target.scope and boot == self.plan.target.boot_id)
+        check(current.scope == self.plan.target.scope and boot == target_boot(self.plan.target))
         if admission:
+            if type(self.plan.target) is SandboxExecutionTarget:
+                validate_preparation_current(current, self.plan.target, now=now)
             check(lower is None or now >= lower)
             t = self.plan.target
             check(

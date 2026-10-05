@@ -20,6 +20,7 @@ from gpu_platform_agent.runtime_sandbox_execution import (
     CurrentSandboxRuntime,
     SandboxExecutionTarget,
     prepare,
+    validate_preparation_current,
 )
 from gpu_platform_agent.runtime_sandbox_member import (
     OriginalSandboxMemberPreparation,
@@ -45,17 +46,28 @@ FACTORY = {
 
 
 def validate_factory(factory):
-    """Closed original CPU installer inputs; optional SAME preparation remote.
+    """Closed CPU inputs; optional SAME preparation remote/anchor/OS reader.
 
     The peer is derived from the held original shim, never supplied by a task.
     Legacy explicit native-only fixture/provider inputs remain byte compatible.
     """
     from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
 
-    check(type(factory) is dict and set(factory) in (FACTORY, FACTORY | {"permission_remote"}))
+    optional = {"permission_remote", "deadline_anchor_sha256", "os_reader"}
+    check(type(factory) is dict and FACTORY <= set(factory) <= FACTORY | optional)
     if "permission_remote" in factory:
         check(type(factory["permission_remote"]) is RuntimePermissionRemote)
         check(factory["permission_remote"] is factory["preparation"].remote)
+    if "deadline_anchor_sha256" in factory:
+        sha(factory["deadline_anchor_sha256"])
+        check("permission_remote" in factory)
+    if "os_reader" in factory:
+        from gpu_platform_agent.systemd_deadline import SystemdDeadlineReader
+
+        check(
+            "deadline_anchor_sha256" in factory
+            and type(factory["os_reader"]) is SystemdDeadlineReader
+        )
 
 
 class SandboxInputsError(ValueError):
@@ -84,6 +96,7 @@ class DeferredSandboxInputs:
     current_reader: Callable[[SandboxExecutionTarget, str], CurrentSandboxRuntime]
     clock: Callable[[], datetime]
     archive_pin: tuple
+    deadline_anchor_sha256: str | None
     _identity: tuple
 
     def __repr__(self):
@@ -106,6 +119,7 @@ class DeferredSandboxInputs:
             self.current_reader,
             self.clock,
             self.archive_pin,
+            self.deadline_anchor_sha256,
             os.getpid(),
         )
 
@@ -139,6 +153,7 @@ class DeferredSandboxInputs:
         check(target is self.target and type(handoff) is type(factory) is dict)
         check(set(handoff) == {"directory", "directory_pin", "creation_lease"})
         validate_factory(factory)
+        check(factory.get("deadline_anchor_sha256") == self.deadline_anchor_sha256)
         check(handoff["directory"] == self.bundle and handoff["directory_pin"] == self.bundle_pin)
         check(factory["preparation"] is self.preparation)
         check(
@@ -197,14 +212,10 @@ class DeferredSandboxInputs:
                             network_namespace=self.network_namespace,
                             cpu_milli=self.cpu_milli,
                             memory_bytes=self.memory_bytes,
+                            deadline_parent_group=self.deadline_parent_group(),
                         )
                         current()
-                        validate_current(
-                            self.current_reader(target, "create"),
-                            target,
-                            launch=True,
-                            now=aware(self.clock()),
-                        )
+                        self.execution_current(target)
                         current()
                         check(
                             file_identity(os.stat("config.json", dir_fd=fd, follow_symlinks=False))
@@ -223,17 +234,29 @@ class DeferredSandboxInputs:
                     finally:
                         os.close(leaf)
                 current()
-                validate_current(
-                    self.current_reader(target, "create"),
-                    target,
-                    launch=True,
-                    now=aware(self.clock()),
-                )
+                self.execution_current(target)
                 current()
                 return target, policy
         except Exception:
             self.preparation.lost = True
             raise SandboxInputsError() from None
+
+    def deadline_parent_group(self):
+        if self.deadline_anchor_sha256 is None:
+            return None
+        from gpu_platform_agent.systemd_deadline import sandbox_service
+
+        return "/system.slice/" + sandbox_service(
+            self.target.member, self.target.receipt_sha256, self.target.container_id
+        )
+
+    def execution_current(self, target):
+        current, now = self.current_reader(target, "create"), aware(self.clock())
+        if self.deadline_anchor_sha256 is None:
+            validate_current(current, target, launch=True, now=now)
+        else:
+            check(self.deadline_parent_group() is not None)
+            validate_preparation_current(current, target, now=now)
 
 
 def capture(
@@ -251,6 +274,7 @@ def capture(
     bundle_pin,
     current_reader,
     clock,
+    deadline_anchor_sha256=None,
 ):
     """Original accepted metadata only; no rootfs/config read before mounted caller."""
     try:
@@ -262,6 +286,8 @@ def capture(
         check(callable(current_reader) and callable(clock))
         check(type(image_config) is bytes and 0 < len(image_config) <= 1048576)
         sha(expected_spec_sha256)
+        if deadline_anchor_sha256 is not None:
+            sha(deadline_anchor_sha256)
         check(type(cpu_milli) is int and 1 <= cpu_milli <= 1000)
         check(type(memory_bytes) is int and 4 * 1024**2 <= memory_bytes <= 256 * 1024**2)
         check(type(network_namespace) is str and network_namespace.startswith("/"))
@@ -300,6 +326,7 @@ def capture(
                 current_reader,
                 clock,
                 pin,
+                deadline_anchor_sha256,
                 (),
             )
             from dataclasses import replace

@@ -1,5 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.338 [설계](../../design/runtime-sandbox-deadline-install-v0338.md)/
+[검증](../../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json): 최종 `/tmp/gp338final.8B3Fzky9`0700의
+source16·관련49파일/10개 비중복 shard terminal/JUnit/log와 전체365파일8,955 **수집만**을 대조한다.
+초기 `/tmp/gp338.7GGF7gux`의 실패/trace/focused 원문은 보존·최종 합계 제외다. trace는 위치/예외 종류만
+기록한 진단 overlay이며 최종 세션은 overlay 없이 고정 source로 수행한다. live handle을 재시작하거나 source를 편집하지 않는다.
+local API/auth/새 /tmp PG/ELF/pidfd/Go/서명 원장과 synthetic units/cgroup/native rights/Pod/TLS를 구분한다.
+actual OS unit/cgroup·pause/runc/GPU/pilot/RC 수용은 아니며 보존35DB 기동/migrate와 임의 Unknown 해제는 금지한다.
+종료는 같은 escalated fixture host의 PID1/PID namespace를 확인해 점검한다. ordinary isolated shell은 host-wide
+증거가 아니며 무관한 프로세스는 관측만 한다. static/fresh offline wheel-only/protected 검증을 함께 대조한다.
+다음 concrete CPU native State/caller/receipt/CID/kernel/OS invocation·독립 집행/철회/경쟁/재시작,
+실제 client/manager/역사 실패 RC → actual GPU/LWS·P2/P3·전체 RC 수용은 미완료다.
+재검증 반영 관련 수집/실행/통과2,014/2,014/2,014·실패/오류/건너뜀0·10shard exit0다. 첫 고정본은
+2,013통과/Go Finish 실패1이었다. 원래 `launch.log/xml`·`terminal-launch.json`을 수정하지 않고 다른 모든 세션
+종료 후 `launch-recheck.log/xml`/별도 basetemp로 같은 source의27건 전체를 재검증해27통과했다. 원인 해결을
+증명하지 않으며 실제 client lifetime/반복 경쟁·부하는 미완료다. aggregate는 처음/재검증 반영 합계를 둘 다 보존한다.
+Ruff/format16/mypy14·fresh offline wheel7/dependency31/console27·wheel-only10module/570payload+CPU OS8module,
+보호·같은 actual host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0을 확인했다.
+
+```bash
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod /tmp/gp316.YkE6Uto3/devsafe/bin/python -m pytest -q tests/test_runtime_sandbox_deadline_install.py tests/test_runtime_sandbox_permissions.py tests/test_runtime_sandbox_central_install.py
+.venv/bin/python -m pytest --collect-only -qq
+```
+
+## v0.337 이력
+
 v0.337 [설계](../../design/runtime-sandbox-central-install-v0337.md)/
 [검증](../../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json): 최종 `/tmp/gp337final.ovyt7r2I`0700의
 source7·관련18파일/6개 비중복 shard terminal/JUnit/log·전체364파일8,908 **수집만**·static/offline/보호를 대조한다.

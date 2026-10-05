@@ -12,9 +12,10 @@ import re
 import select
 from dataclasses import dataclass, replace
 
+from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
 from gpu_platform_agent.scoped_runc import file_bytes, path_parts
 from gpu_platform_agent.strict_json import decode_json
-from gpu_platform_agent.systemd_deadline import DeadlinePlan, local_boot
+from gpu_platform_agent.systemd_deadline import DeadlinePlan, local_boot, target_boot
 
 
 class OCIError(ValueError):
@@ -39,10 +40,13 @@ class OCIDeadline:
         check(
             len(self.parent_group) <= 4096 and self.parent_group.endswith("/" + self.plan.service)
         )
+        if type(self.plan.target) is SandboxExecutionTarget:
+            check(self.parent_group == "/system.slice/" + self.plan.service)
 
     @property
     def group(self):
-        return self.parent_group + "/container-" + self.plan.target.container_id
+        kind = "/pause-" if type(self.plan.target) is SandboxExecutionTarget else "/container-"
+        return self.parent_group + kind + self.plan.target.container_id
 
     def spec(self, raw):
         try:
@@ -193,7 +197,7 @@ class ProcessPin:
 
     def inspect(self):
         try:
-            check(self.boot() == self.scope.plan.target.boot_id and not self.exited())
+            check(self.boot() == target_boot(self.scope.plan.target) and not self.exited())
             before = start_ticks(self.read(f"/proc/{self.pid}/stat"), self.pid)
             check(before == self.ticks)
             expected = ("0::" + self.scope.group + "\n").encode()
@@ -201,7 +205,7 @@ class ProcessPin:
             check(self.executable() == self.sha256)
             check(self.read(f"/proc/{self.pid}/cgroup") == expected)
             check(start_ticks(self.read(f"/proc/{self.pid}/stat"), self.pid) == before)
-            check(self.boot() == self.scope.plan.target.boot_id and not self.exited())
+            check(self.boot() == target_boot(self.scope.plan.target) and not self.exited())
             return {
                 "pid": self.pid,
                 "start_ticks": self.ticks,

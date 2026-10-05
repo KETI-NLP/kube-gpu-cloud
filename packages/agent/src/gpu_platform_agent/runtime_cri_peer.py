@@ -538,6 +538,11 @@ class SandboxCRIShimAuthorizer:
                     check(shim.inspect() == handler.original_shim)
                     kernel_current()
                     call.binding(handler.native)
+                    if new_admission and handler.installer is not None:
+                        # Resolver admission precedes handler.invoke(). Connect
+                        # only this original installer's successful receipts;
+                        # current_launch still reads OS metadata and native rights.
+                        handler.authority.native_deadline_gate = handler.installer.launch_gate()
                     current = lease.current_launch() if new_admission else lease.current()
                     validate_current(
                         current,
@@ -783,6 +788,17 @@ class CRIFirstCreateAuthorizer:
                         self.original, call, factory_current, _seal=_CALLER_TOKEN
                     ) as factory_guard:
                         self.node, self.receipt, original = self._create(factory_guard)
+                        if (
+                            self.original_handle is not None
+                            and self.node.handler.installer is not None
+                        ):
+                            # Prepared original node/bootstrap is retained BEFORE
+                            # OS effects. Failure cannot restart genesis or erase
+                            # an Unresolved unit result. Never an incoming flag.
+                            for role in ("anchor", "timer"):
+                                factory_guard()
+                                self.node.handler.install_deadline(role)
+                                factory_guard()
                     kernel_current()
                     self._current()
                     check(original == self.original == self.node.handler.original_shim)

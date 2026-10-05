@@ -1,4 +1,38 @@
-# v0.337 현재 상태 — CPU 최초 중앙 권한·서명 복구 조립
+# v0.338 현재 상태 — CPU OS deadline·준비/실행 분리
+
+2026-10-06 KST, 기준 `6d17748`, DB schema062. [설계](runtime-sandbox-deadline-install-v0338.md)/
+[검증](../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json)을 우선한다.
+allocation 없는 CPU target의 원래 deadline plan/exact cgroup을 기존 OS reader/installer/gate와 같은
+authority/journal/signed bootstrap에 연결했다. OS 계획이 구성된 경로의 효과 없는 준비 custody에서만 아직
+설치 전 deadline bit를 요구하지 않는다. 실제 Create/Start의 독립 native bit·현재 중앙 권한·source/caller/
+clock/fence 검사는 유지한다. 원래 OCI를 자동 rewrite하지 않고 legacy policy hash/record를 보존한다.
+first authorizer는 준비 node/receipt를 OS 효과 전에 보유하며 anchor→timer 후 resolver의 같은 OS gate를
+연결한다. 실패/응답 유실 때 원래 claim/node/Unresolved를 보존하고 새로운 genesis를 만들지 않는다.
+bootstrap restore는 같은 preparation/central descriptor/plan/typed reader를 요구한다. 회계 경로는 변경하지 않는다.
+
+고정 source16·관련49파일/10개 비중복 shard와 전체365파일 **8,955 수집만**을 구분한다.
+실제 최종 실행/통과·static/fresh offline/보호/같은 실제 fixture host 종료는 연결된 검증을 따른다.
+초기 실패·별도 trace·보완 focused는 원문 보존·최종 합계 제외다. TEST 오류와 제품 resolver 전 OS gate
+연결 순서 결함을 구분한다. local API/auth/새 /tmp PG/kernel caller/pidfd/Go/서명 원장은 실제 로컬 코드지만
+unit/cgroup/native rights/Pod/TLS는 fixture다. 실제 pause/runc/GPU/OS 설치·pilot/RC 수용은 아니다.
+SQL001..062/uv.lock·원본11/동결45/역사 raw/native43을 보존하고 actual pilot/host runtime/node/GPU/
+Secret/managed DB·보존35DB 기동/migrate 변경0이다. 첫 팀 배포판은 미완료다.
+재검증 반영 관련 수집/실행/통과는 **2,014/2,014/2,014**, 실패/오류/건너뜀0·10shard exit0다.
+첫 같은 고정본은 2,014실행/2,013통과/Go Finish 실패1이며 원문을 보존했다. 다른 세션 종료 후 같은 source의
+launch27 단독 재시험은27통과다. 이 재시험으로 Finish 경쟁/부하 원인이 해결됐다고 선언하지 않는다.
+새 OS42는 관련135에 포함한다. Ruff/format16/mypy14·fresh offline wheel7/dependency31/console27·
+wheel-only10module/570payload+CPU OS8module를 확인했다. 같은 실제 fixture host(PID1 systemd)의 이번 pytest/
+새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다. 전체8,955건은 실행 성공이 아닌 수집만이다.
+
+**다음 P1-O3:** concrete CPU native current reader를 원래 caller/daemon receipt/CID·native State·kernel
+cgroup/pidfd·원래 OS invocation/독립 집행에 연결하고 실패·철회·경쟁·재시작을 검사한다.
+기존 early-exit Go Finish 오류의 원인/반복 경쟁·부하를 별도로 좁혀 확인해야 한다.
+실제 client reply/caller 수명·원래 manager 전체 복구/역사 Finish/enrollment 실패 RC 부하·지연 → actual GPU
+allocation/effect/result/Open·사용자 LWS 비영 정산·다중 노드/진척·ETA/중지/drain → 같은 offline P2 공식
+API/CLI/worker → P3 실제 장애/upgrade/backup/restore/RPO/RTO·고정 전체 RC다.
+완료한 CPU plan/준비·OS 원장 연결이나 동일 승인은 반복하지 않는다. 실제 OS 변경 전 현재 대상/권한/영향을 대조한다.
+
+## v0.337 이력 — CPU 최초 중앙 권한·서명 복구 조립
 
 2026-10-06 KST, 기준 `914ffde`, DB schema062. [설계](runtime-sandbox-central-install-v0337.md)/
 [검증](../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json)을 우선한다.

@@ -8,6 +8,7 @@ provider must still establish independent deadline enforcement.
 
 import os
 
+from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
 from gpu_platform_agent.systemd_deadline import SystemdDeadlineReader, usec
 
@@ -46,7 +47,10 @@ class RuntimeDeadlineGate:
 
     def inspect(self, target):
         try:
-            check(os.getpid() == self.owner_pid and type(target) is RuntimeTarget)
+            check(
+                os.getpid() == self.owner_pid
+                and type(target) in {RuntimeTarget, SandboxExecutionTarget}
+            )
             check(target.sha256 == self.target_sha256)
             check(not self.reader.plan.diagnostic and self.reader.plan.sha256 == self.plan_sha256)
             before = aware(self.clock())

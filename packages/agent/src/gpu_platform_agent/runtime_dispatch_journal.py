@@ -68,6 +68,7 @@ class RuntimeDispatchAuthority:
         native_deadline_gate=None,
         sandbox_preparation=None,
         sandbox_recovery_only=False,
+        sandbox_deadline_plan=None,
         create=False,
     ):
         check(callable(current_reader))
@@ -82,11 +83,30 @@ class RuntimeDispatchAuthority:
             receipt = decode_json(sandbox_preparation.graph.receipt, "original sandbox receipt")
             check(digest(receipt) == target.receipt_sha256)
             check(receipt["container_id"] == target.container_id)
-            # CPU pause never inherits GPU allocation/device/deadline providers.
-            # Its independent deadline must be read by the explicit current reader.
-            check(allocation_head_reader is None and native_deadline_gate is None)
+            # CPU never inherits GPU allocation/device providers. A configured
+            # CPU OS gate must match its retained ORIGINAL CPU plan. Metadata
+            # still cannot grant the independent native deadline bit.
+            check(allocation_head_reader is None)
+            if sandbox_deadline_plan is not None:
+                from gpu_platform_agent.systemd_deadline import DeadlinePlan
+
+                check(
+                    type(sandbox_deadline_plan) is DeadlinePlan
+                    and not sandbox_deadline_plan.diagnostic
+                )
+                check(sandbox_deadline_plan.target.sha256 == target.sha256)
+                check(
+                    native_deadline_gate is None
+                    or native_deadline_gate.plan_sha256 == sandbox_deadline_plan.sha256
+                )
+            else:
+                check(native_deadline_gate is None)
         else:
-            check(sandbox_preparation is None and not sandbox_recovery_only)
+            check(
+                sandbox_preparation is None
+                and not sandbox_recovery_only
+                and sandbox_deadline_plan is None
+            )
         check(not (create and sandbox_recovery_only))
         check(
             native_deadline_gate is None
@@ -110,6 +130,10 @@ class RuntimeDispatchAuthority:
         self.sandbox_preparation = sandbox_preparation
         self.sandbox_recovery_only = sandbox_recovery_only
         self.sandbox_mode_pin = sandbox_recovery_only
+        self.sandbox_deadline_plan = sandbox_deadline_plan
+        self.sandbox_deadline_pin = (
+            None if sandbox_deadline_plan is None else sandbox_deadline_plan.sha256
+        )
         self.sandbox_pin = (
             None
             if sandbox_preparation is None
@@ -156,7 +180,12 @@ class RuntimeDispatchAuthority:
             check(target.sha256 == self.journal.binding["target_sha256"])
             check(type(operation) is str and operation in contract.OPERATIONS | {"state"})
             if type(target) is SandboxExecutionTarget:
-                check(operation in contract.NATIVE_OPERATIONS | {"state"})
+                plan = self.sandbox_deadline_plan
+                check((None if plan is None else plan.sha256) == self.sandbox_deadline_pin)
+                permitted = contract.NATIVE_OPERATIONS | {"state"}
+                if plan is not None:
+                    permitted |= contract.UNIT_OPERATIONS
+                check(operation in permitted)
             self.journal.state()  # retained history checked even for a fresh State
             with ExitStack() as stack:
                 if type(target) is SandboxExecutionTarget:
@@ -196,14 +225,18 @@ class _Lease:
             check(not self.authority.sandbox_recovery_only)
             state = self.authority.journal.state()
             check(not state.get("allocation_snapshots", []))
-            check(
-                not state["operations"].keys()
-                & (contract.DEVICE_OPERATIONS | contract.UNIT_OPERATIONS)
-            )
+            check(not state["operations"].keys() & contract.DEVICE_OPERATIONS)
             check(self.authority.allocation_head_reader is None)
-            check(
-                self.authority.native_deadline_gate is None and self.authority.device_gate is None
-            )
+            check(self.authority.device_gate is None)
+            units = state["operations"].keys() & contract.UNIT_OPERATIONS
+            plan = self.authority.sandbox_deadline_plan
+            if plan is not None:
+                check(units)
+                gate = self.authority.native_deadline_gate
+                check(type(gate) is RuntimeDeadlineGate and gate.plan_sha256 == plan.sha256)
+                gate.inspect(self.target)
+            else:
+                check(not units and self.authority.native_deadline_gate is None)
             preparation = self.authority.sandbox_preparation
             try:
                 preparation._refresh()  # already under the same creator lease

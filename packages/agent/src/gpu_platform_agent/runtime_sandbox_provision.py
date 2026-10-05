@@ -12,6 +12,7 @@ import os
 from gpu_platform_evidence import digest
 
 from gpu_platform_agent import runtime_bootstrap as bootstrap
+from gpu_platform_agent.oci_deadline import OCIDeadline
 from gpu_platform_agent.runtime_cri import CRINativeOptions
 from gpu_platform_agent.runtime_cri_peer import CRICallerScope, ShimIdentity
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
@@ -23,7 +24,11 @@ from gpu_platform_agent.runtime_permission_reader import (
     sandbox_permission_binding,
 )
 from gpu_platform_agent.runtime_provision import ProvisionError, check, claim_custody
-from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget, SandboxSpec
+from gpu_platform_agent.runtime_sandbox_execution import (
+    SandboxExecutionTarget,
+    SandboxSpec,
+    validate_preparation_current,
+)
 from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
 from gpu_platform_agent.scoped_runc import (
     DirectoryPin,
@@ -34,6 +39,8 @@ from gpu_platform_agent.scoped_runc import (
 )
 from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_agent.systemd_deadline import DeadlinePlan, SystemdDeadlineReader
+from gpu_platform_agent.systemd_deadline_install import SystemdDeadlineInstaller
 
 
 def create_sandbox(
@@ -54,12 +61,16 @@ def create_sandbox(
     current_reader,
     clock,
     permission_remote=None,
+    deadline_anchor_sha256=None,
+    os_reader=None,
 ):
     """Retain first custody only, using the SAME original creator lease.
 
-    Current CPU permission/ownership/source/independent OS deadline must all
-    pass before the one-shot claim and after each I/O. Preparation/ACK is not
-    that authority. A typed caller must be authenticated BEFORE any image or
+    Current CPU permission/ownership/source must pass before the one-shot claim
+    and after each I/O. A configured original OS plan permits effects-free
+    preparation before independent enforcement exists; native launch still
+    requires it. Legacy native-only admission is unchanged. Preparation/ACK is
+    not that authority. A typed caller must be authenticated BEFORE any image or
     provisioning call, not fabricated from request argv/PID or metadata.
     """
     authority = None
@@ -69,6 +80,16 @@ def create_sandbox(
         check(preparation.pid == os.getpid())  # Before inherited thread-owned locks.
         check(type(original_shim) is ShimIdentity and type(caller_scope) is CRICallerScope)
         check(type(cri) is CRINativeOptions and callable(current_reader) and callable(clock))
+        plan = (
+            None if deadline_anchor_sha256 is None else DeadlinePlan(target, deadline_anchor_sha256)
+        )
+        if plan is None:
+            check(os_reader is None and policy.deadline_parent_group is None)
+        else:
+            check(permission_remote is not None)
+            check(policy.deadline_parent_group == "/system.slice/" + plan.service)
+            os_reader = SystemdDeadlineReader(plan) if os_reader is None else os_reader
+            check(type(os_reader) is SystemdDeadlineReader and os_reader.plan.sha256 == plan.sha256)
         if permission_remote is not None:
             from gpu_platform_agent.authority_relay import AuthorityRemote
 
@@ -111,6 +132,9 @@ def create_sandbox(
                 bundle_pin=bundle_pin,
                 sandbox_spec=policy,
                 cri=cri,
+                oci_deadline=None
+                if plan is None
+                else OCIDeadline(plan, policy.deadline_parent_group),
             )
             permission_policy = (
                 None
@@ -120,6 +144,13 @@ def create_sandbox(
                 )
             )
             began = aware(clock())
+
+            def validate(state, now):
+                if plan is None:
+                    validate_current(state, target, launch=True, now=now)
+                else:
+                    check(os_reader.plan.sha256 == plan.sha256)
+                    validate_preparation_current(state, target, now=now)
 
             def current():
                 if permission_remote is not None:
@@ -137,7 +168,7 @@ def create_sandbox(
                 state = reader(target, "create")
                 now = aware(clock())
                 check(began <= now)
-                validate_current(state, target, launch=True, now=now)
+                validate(state, now)
                 caller_current()
                 preparation._refresh()
                 with opened(runtime_root, directory=True) as fd:
@@ -156,12 +187,15 @@ def create_sandbox(
                 fresh = reader(target, "create")
                 after = aware(clock())
                 check(now <= after)
-                validate_current(fresh, target, launch=True, now=after)
+                validate(fresh, after)
                 caller_current()
 
             current()
             with sealed_binary(binary, binary_sha256):
                 pass  # Approved original ELF verified; never executed by this factory.
+            if plan is not None:
+                with sealed_binary(plan.anchor, plan.anchor_sha256):
+                    pass
             key = bootstrap.key_at(key_file)  # Existing installer key ONLY.
             with opened(policy.bundle, directory=True) as fd:
                 bundle_pin.matches(fd)
@@ -187,6 +221,7 @@ def create_sandbox(
                 key,
                 current_reader=current_reader,
                 sandbox_preparation=preparation,
+                sandbox_deadline_plan=plan,
                 create=True,
             )
             native.authority = authority
@@ -196,7 +231,14 @@ def create_sandbox(
                     authority, target, permission_remote, original_shim.sha256
                 )
                 check(permissions.cpu_binding == permission_policy)
-            handler = SandboxRuntimeHandler(authority, native, original_shim, clock=clock)
+            installer = (
+                None
+                if plan is None
+                else SystemdDeadlineInstaller(authority, os_reader, clock=clock)
+            )
+            handler = SandboxRuntimeHandler(
+                authority, native, original_shim, clock=clock, installer=installer
+            )
             with authority.lease(target, "state"):
                 current()
             receipt = bootstrap.retain(handler, key_file=key_file)

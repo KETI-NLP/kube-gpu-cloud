@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.337:** [CPU 최초 중앙 조회·서명 복구](../../design/runtime-sandbox-central-install-v0337.md)/
+**최신 v0.338:** [CPU OS deadline·준비/실행 분리](../../design/runtime-sandbox-deadline-install-v0338.md)/
+[검증](../../evidence/runtime-sandbox-deadline-install-v0338-2026-10-06.json). CPU 원래 plan/exact OCI cgroup을
+같은 OS installer/reader/gate·authority/journal/서명 bootstrap에 연결했다. 구성된 효과 없는 custody 준비만
+설치 전 deadline bit와 분리하며 실제 Create/Start의 독립 native bit·현재 auth/source/caller/fence를 유지한다.
+first node는 OS 효과 전에 보유하고 resolver 전 같은 gate를 연결한다. 유실/교체는 원래 Unresolved를 보존한다.
+legacy hash/record·원래 OCI/회계는 유지한다. 고정 source16·관련49파일/10shard·전체8,955 수집만·최종 실제
+실행/static/offline/보호/actual-host 종료는 증거를 따른다. 초기 실패/trace/보완 진단은 보존·합계 제외다.
+실제 OS/pause/runc/GPU/pilot 수용은 아니다. 실제 pilot/host runtime/GPU/보존35DB 변경0·첫 배포판 미완료다.
+다음 concrete CPU native current State/caller/receipt/CID/kernel/OS invocation·독립 집행/철회/경쟁/재시작 →
+실제 client/manager/역사 실패 RC → actual GPU-LWS/같은 offline P2/P3·고정 전체 RC다. 완료한 연결/동일 승인은 반복하지 않는다.
+재검증 반영 관련 수집/실행/통과2,014/2,014/2,014·실패/오류/건너뜀0·10shard exit0다. 첫 같은 고정본의
+2,013통과/Go Finish 실패1과 같은 source 단독 launch27 재시험27통과를 보존하며 원인 해결로 표시하지 않는다.
+static/fresh offline/보호·actual fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0이다.
+새 OS42는 관련135에 포함하고 전체8,955건은 수집만이다. Finish 원인/반복 경쟁·부하는 다음 필수 검증에 남긴다.
+
+**v0.337 이력:** [CPU 최초 중앙 조회·서명 복구](../../design/runtime-sandbox-central-install-v0337.md)/
 [검증](../../evidence/runtime-sandbox-central-install-v0337-2026-10-06.json). 같은 first/source 입력에 중앙 reader를
 handler 생성 전에 연결하고 claim 전 최종 권한을 확인했다. 서명 bootstrap은 credential 없는 목적지/reference/
 peer/kind를 보존하며 restore의 생략·교체·생성 중 목적지 경쟁을 거절한다. 같은 claim/journal/현재 auth를 유지한다.
