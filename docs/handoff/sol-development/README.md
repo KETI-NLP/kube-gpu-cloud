@@ -4,7 +4,17 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.308:** [CRI 조회 전 호출자 인증](../../design/runtime-cri-resolution-v0308.md)과
+**최신 v0.309:** [최초 중앙 권한 연결](../../design/runtime-initial-permissions-v0309.md)과
+[검증 기록](../../evidence/runtime-initial-permissions-v0309-2026-10-05.json)을 우선한다. 신규 intent-v2는 typed remote/
+peer 입력과 claim 전 중앙 NewAdmission/current 재검사를 필수로 연결한다. journal 뒤 기존 reader가 원래 이력에서
+phase를 계산한다. legacy bytes/Unknown/회계·자격 분리는 유지한다. 신규17·관련42파일1,612통과·실패/오류/건너뜀0이며
+전체338파일8,056는 수집만이다. 초기/focused는 합산하지 않는다. offline console27/module12/payload548·보호 자료/최종 process0이다.
+실제 중앙 API 거절을 확인했지만 positive creator/OS/BPF/GPU/current는 fixture다. actual pilot 접촉/변경·보존35DB 기동/migrate0이다.
+다음은 실제 sole creator/current issuer의 effect/result·원래 Open 공급과 scoped CRI 배포다. 완료한 최초 중앙 연결/peer/조회/
+원문 보존·동일 진단/승인을 반복하지 않는다. 실제 GPU/전체 반환/같은 LWS 정산·다중 노드·동일 설치 P2/P3·고정 전체 RC와
+첫 팀 배포판은 미완료다.
+
+**v0.308 이력:** [CRI 조회 전 호출자 인증](../../design/runtime-cri-resolution-v0308.md)과
 [검증 기록](../../evidence/runtime-cri-resolution-v0308-2026-10-05.json)을 우선한다. typed authorizer가 조회 전 원래
 kernel peer/현재 중앙 권한을 검사하고 동일 lease·두 pidfd를 조회/native 효과 동안 유지한다. 원래 이력/회계는 그대로다.
 신규24·관련41파일1,595통과·실패/오류/건너뜀0이며 전체337파일8,039는 수집만이다. 초기/focused는 합산하지 않는다.

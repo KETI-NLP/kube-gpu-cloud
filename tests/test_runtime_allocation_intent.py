@@ -5,6 +5,8 @@ No installed kubelet/containerd, GPU, physical release or settlement claim.
 """
 
 import hashlib
+import io
+import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -20,12 +22,13 @@ from gpu_platform_agent import runtime_bootstrap as bootstrap
 from gpu_platform_agent import runtime_device_install as device_install
 from gpu_platform_agent import runtime_provision as provision
 from gpu_platform_agent.allocation_outbox import AllocationOutbox
+from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.runtime_allocation_head import (
     AllocationHeadError,
     RuntimeAllocationHeadReader,
 )
 from gpu_platform_agent.runtime_handler import RuntimeHandlerError
-from gpu_platform_agent.runtime_permission_reader import reference
+from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote, reference
 from gpu_platform_agent.scoped_runtime_guard import RuntimeGuardError
 from gpu_platform_evidence import canonical, digest, runtime_permissions
 from gpu_platform_evidence import runtime_allocation as contract
@@ -41,6 +44,35 @@ handler_setup = fixtures.handler_setup
 gpu_setup = fixtures.gpu_setup
 image_native = fixtures.image_native
 inputs = fixtures.inputs
+
+
+class PermissionFixture:
+    """Explicit policy FIXTURE through the real nonce/response wire validator."""
+
+    def __init__(self, clock):
+        self.clock, self.calls, self.hook = clock, [], lambda *_: None
+
+    def open(self, request, timeout):
+        assert request.full_url == "http://127.0.0.1/internal/v1/runtime-permissions:check"
+        query = json.loads(request.data)
+        runtime_permissions.request(query)
+        self.calls.append(query)
+        self.hook(query)
+        ref = query["reference"]
+        return io.BytesIO(
+            canonical(
+                {
+                    "profile": runtime_permissions.PROFILE,
+                    "request_sha256": digest(query),
+                    "target_sha256": ref["target_sha256"],
+                    "custody_sha256": ref["custody_sha256"],
+                    "observed_at": self.clock().isoformat(),
+                    "permission_current": True,
+                    "ownership_current": True,
+                    **runtime_permissions.CEILING,
+                }
+            )
+        )
 
 
 @pytest.fixture
@@ -105,6 +137,7 @@ def prepared(inputs, tmp_path, native_os, monkeypatch):
     )
     # A single cooperating lease only for this TEST, never a deployed provider.
     lock = fixtures.threading.RLock()
+    permission_fixture = PermissionFixture(lambda: clock[0])
     factory = dict(
         creation_lease=lambda _: lock,
         binary=old.native.binary,
@@ -117,6 +150,16 @@ def prepared(inputs, tmp_path, native_os, monkeypatch):
         head_reader=reader,
         os_reader=old.installer.reader,
         clock=lambda: clock[0],
+        permission_remote=RuntimePermissionRemote(
+            AuthorityRemote(
+                "allocation",
+                "http://127.0.0.1",
+                "local-initial-permission-fixture-token",
+                opener=permission_fixture,
+            ),
+            clock=lambda: clock[0],
+        ),
+        peer_sha256="c" * 64,
     )
     try:
         yield bundle, factory, box, remote, sid, clock, allocation, inputs

@@ -1,5 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.309 [최초 중앙 권한 연결](../../design/runtime-initial-permissions-v0309.md)은 신규 intent-v2의 typed
+remote/peer 입력·claim 전 같은 중앙 API의 NewAdmission/current 재검사와 journal 뒤 원래 reader를 연결했다.
+신규17·관련42파일1,612통과·전체338파일8,056 수집만·offline console27/module12/payload548·보호 자료/최종 process0이다.
+actual pilot 접촉/변경·보존35DB 기동/migrate0이며 positive creator/current/OS/BPF/GPU는 fixture다. 실제 API 거절을 실제
+양성 최초 실행이나 allocation으로 올리지 않는다. 원래 Unknown/중앙 usage/release/원장/Credit은 유지한다.
+**다음 P1-O3는 actual sole creator/current allocation issuer의 effect/result·원래 Open 공급과 scoped CRI 배포**다.
+완료한 최초 중앙 연결·peer/조회/원문 보존·동일 진단을 반복하지 않는다. creator origin/첫 OCI·권한/자격 목적지/host child·
+restart/rollback을 기존 승인에 직접 대조하며 같은 승인을 다시 묻지 않는다. 실제 GPU/우회/기한·재시작/단절·전체 반환·
+같은 LWS 비영 정산·다중 노드/진척/ETA/중지/drain 이후 동일 설치 P2 API/CLI/worker·P3 배포/장애/복구·고정 전체 RC다.
+[최신 증거](../../evidence/runtime-initial-permissions-v0309-2026-10-05.json)의 local/fixture/actual을 우선한다.
+첫 팀 배포판은 미완료이며 아래는 당시 이력이다.
+
 2026-10-05 v0.308 [CRI 조회 전 인증](../../design/runtime-cri-resolution-v0308.md)은 원래 kernel/current 권한 검사와
 lease·두 pidfd를 조회 전부터 유지한다. 조회 중 종료/철회/교체·오류를 native 전에 거절하며 원래 이력/중앙 회계는 유지한다.
 신규24·관련41파일1,595통과와 전체337파일8,039 수집만·offline console27/module11/payload548·보호 자료/최종 process0이다.

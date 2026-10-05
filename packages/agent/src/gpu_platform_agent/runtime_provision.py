@@ -25,6 +25,11 @@ from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
 from gpu_platform_agent.runtime_gpu_node import GPUNode
 from gpu_platform_agent.runtime_handler import RuntimeHandler
 from gpu_platform_agent.runtime_image import ImageRootfs
+from gpu_platform_agent.runtime_permission_reader import (
+    CentralRuntimePermissions,
+    RuntimePermissionRemote,
+    reference,
+)
 from gpu_platform_agent.runtime_program import ServingProgram
 from gpu_platform_agent.scoped_runc import (
     DirectoryPin,
@@ -368,6 +373,8 @@ def create_node(
     os_reader,
     clock,
     cri=None,
+    permission_remote=None,
+    peer_sha256=None,
 ):
     """Enter the ORIGINAL provider's sole-creation lease; no substitute lock.
 
@@ -393,6 +400,8 @@ def create_node(
                 os_reader=os_reader,
                 clock=clock,
                 cri=cri,
+                permission_remote=permission_remote,
+                peer_sha256=peer_sha256,
             )
         return result
     except Exception:
@@ -415,6 +424,8 @@ def _create_node(
     os_reader,
     clock,
     cri=None,
+    permission_remote=None,
+    peer_sha256=None,
 ):
     """First original journal/bootstrap; never install/launch or restore/adopt.
 
@@ -430,6 +441,16 @@ def _create_node(
     authority = None
     try:
         check(type(bundle) is InitialBundle and callable(current_reader) and callable(clock))
+        # New pending allocation custody cannot omit current central admission.
+        # Legacy snapshot callers keep their bytes/ports; supplying either new
+        # input always requires the full typed pair, never a truthy callback.
+        if bundle.target.allocation_binding_profile == INTENT or permission_remote is not None:
+            from gpu_platform_evidence.node_observation import sha
+
+            check(type(permission_remote) is RuntimePermissionRemote)
+            sha(peer_sha256)
+        else:
+            check(peer_sha256 is None)
         if cri is not None:
             from gpu_platform_contracts.serving_command import WATCHDOG_SHA256
 
@@ -457,7 +478,8 @@ def _create_node(
             # provider AFTER I/O; no installed deadline is claimed by preparation.
             if bundle.target.allocation_binding_profile != INTENT:
                 head_reader.inspect(bundle.target)
-            state = current_reader(bundle.target, "create")
+            reader = current_reader if authority is None else authority.current_reader
+            state = reader(bundle.target, "create")
             now = aware(clock())
             validate_current(state, bundle.target, launch=False, now=now)
             t = bundle.target
@@ -489,6 +511,16 @@ def _create_node(
             gpu_spec=bundle.gpu_spec,
             cri=cri,
         )
+        if permission_remote is not None:
+            # First admission has no journal phase to replay yet. Use the SAME
+            # endpoint/reference with the only possible first phase, BEFORE
+            # writing the one-shot claim or creating the original journal.
+            permission_remote.inspect(
+                reference(bundle.target, native.custody_sha256, bundle.gpu_spec.program),
+                "create",
+                "NewAdmission",
+            )
+            current()  # Do not carry provider/boot/clock across central I/O.
         key = bootstrap.key_at(key_file)
         path_parts(str(journal_directory))
         claim = canonical(
@@ -527,6 +559,16 @@ def _create_node(
             create=True,
         )
         native.authority = authority
+        if permission_remote is not None:
+            # Ongoing NewAdmission/Owned comes from the original history, not
+            # the first-call phase. Wrap only the actual original reader.
+            CentralRuntimePermissions(
+                authority,
+                bundle.target,
+                permission_remote,
+                peer_sha256,
+                program=bundle.gpu_spec.program,
+            )
         installer = SystemdDeadlineInstaller(authority, os_reader, clock=clock)
         handler = RuntimeHandler(authority, native, installer, clock=clock)
         bundle.current()

@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.309 [최초 중앙 권한 연결](../../design/runtime-initial-permissions-v0309.md)의 신규 시험은
+`tests/test_runtime_initial_permissions.py`17개다. 입력 누락/대체·claim 전 current/clock 변화·claim/bootstrap 뒤 철회·
+32경쟁·원래 Known/Owned 복원·실제 중앙 API 자격/무관한 실행 거절·회계 무변경을 시험한다. positive policy는 명시적
+nonce/response wire fixture이며 GPU/OS/BPF/current/creator와 함께 actual 권위가 아니다.
+최종 비중복17/13/12파일592/447/573개가 terminal exit0·경고각2로 통과했다. 관련42파일 수집/실행/통과는
+1,612/1,612/1,612·실패/오류/건너뜀0이다. 전체338파일8,056는 수집만이다. 초기90통과2/8통과9/57통과1실패와 focused17통과는
+합산하지 않는다. fixture의 중앙 reader 교체/잘못된 transport 속성/경로명과 token 혼동을 보정했다.
+fresh offline console27/module7/wheel7/의존성31·wheel-only module12/payload548·Ruff/format4·mypy1·보호 자료와 최종
+실제 호스트 pytest/새 /tmp PG process0을 확인했다. actual pilot 접촉/변경·보존35DB 기동/migrate0이다.
+[검증 JSON](../../evidence/runtime-initial-permissions-v0309-2026-10-05.json)의 hash/terminal/JUnit·증거 수준을 우선한다.
+다음 실제 creator/current issuer·원래 Open/scoped CRI 배포 뒤 GPU/우회/기한/장애/전체 반환·같은 LWS 정산·다중 노드·
+동일 설치 P2 여정·P3 배포/복구와 고정 전체 RC를 시험한다. 아래는 당시 이력이다.
+
 v0.308 [CRI 조회 전 인증](../../design/runtime-cri-resolution-v0308.md)의 신규 시험은
 `tests/test_runtime_cri_resolution.py`22개와 `tests/test_runtime_cri_resolution_api.py`2개다. 실제 local kernel/Unix/FD/
 원래 signed journal·중앙 API/auth/새 /tmp PG를 사용하며 shim/current/OS/BPF/GPU는 fixture다. 조회 전 거절·조회 중

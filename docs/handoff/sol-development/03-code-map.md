@@ -4,6 +4,18 @@
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
 
+## v0.309 최초 중앙 권한과 원래 custody
+
+[설계](../../design/runtime-initial-permissions-v0309.md)와 [증거](../../evidence/runtime-initial-permissions-v0309-2026-10-05.json)를
+우선한다. 실제 GPU issuer/CRI 설치나 사용자 실행 수용은 아니다.
+
+| 파일 | 역할 | 주요 symbol |
+| --- | --- | --- |
+| [agent/runtime_provision.py](../../../packages/agent/src/gpu_platform_agent/runtime_provision.py) | 신규 intent-v2의 typed 중앙 자격/peer 입력 필수; claim 전 NewAdmission과 current 재검사, journal 생성 뒤 원래 중앙 reader 연결 | `create_node`, `_create_node` |
+| [tests/test_runtime_initial_permissions.py](../../../tests/test_runtime_initial_permissions.py) | 입력/최초·사후 철회·current/clock·32경쟁·Known/Owned 복원·실제 중앙 API의 사용자 자격/무관 대상 거절 | 신규17개 |
+| [tests/test_runtime_allocation_intent.py](../../../tests/test_runtime_allocation_intent.py) | 새 최초 준비의 positive policy는 명시적 nonce/response wire fixture이며 actual authority가 아님 | `PermissionFixture`, `prepared` |
+| [tests/test_runtime_allocation_publish.py](../../../tests/test_runtime_allocation_publish.py) | 중앙 reader를 교체하지 않고 원래 provider port를 계측해 held heartbeat와 mutable raw 보존 시험 | 기존 시험 보정 |
+
 ## v0.308 CRI 조회 전 원래 호출자 인증
 
 [설계](../../design/runtime-cri-resolution-v0308.md)와 [증거](../../evidence/runtime-cri-resolution-v0308-2026-10-05.json)를

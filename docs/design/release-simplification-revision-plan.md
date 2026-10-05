@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-05 v0.309 [최초 중앙 권한 연결](runtime-initial-permissions-v0309.md)은 신규 intent-v2 claim 전의 중앙
+조회와 journal 뒤 기존 reader를 연결한다. 최초 phase를 복구에 강제하지 않고 Known/Owned·Unknown/중앙 회계·자격
+분리를 유지한다. 신규17·관련1,612통과·전체8,056 수집만·offline console27/module12/payload548·보호 자료/최종 process0이다.
+actual pilot 접촉/변경0이고 positive provider/GPU는 fixture다. 다음은 실제 sole creator/current allocation issuer의
+effect/result·원래 Open과 scoped CRI 배포다. 완료한 최초 중앙 연결/peer/조회/원문 보존·같은 진단/승인을 반복하지 않는다.
+exact creator origin/host child/권한/자격 목적지/restart/rollback을 기존 승인에 직접 대조한다. 실제 GPU/전체 반환/같은 LWS
+정산·다중 노드·동일 설치 P2/P3·고정 전체 RC까지 첫 배포판 범위를 유지한다. 첫 팀 배포판은 미완료이며 아래는 당시 이력이다.
+
 2026-10-05 v0.308 [CRI 조회 전 인증](runtime-cri-resolution-v0308.md)은 원래 lease/중앙 권한/kernel 검사를 조회
 앞까지 연결한다. 새 권위/store/회계를 만들지 않고 두 pidfd와 원래 이력을 보존한다. 신규24·관련1,595통과와 전체8,039
 수집만·offline console27/module11/payload548·실제/fixture를 구분했다. 동일 RO helper2exec의 kernel/bundle 읽기는

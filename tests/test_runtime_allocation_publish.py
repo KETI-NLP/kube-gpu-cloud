@@ -281,14 +281,15 @@ def test_held_allocation_heartbeat_after_start_window_and_deadline_is_not_timeou
     publisher.retain(first)
     prepared[5][0] = prepared[0].target.binding.deadline + timedelta(seconds=1)
     seen = []
-    original = node.handler.authority.current_reader
+    permissions = node.handler.authority.current_reader
+    original = permissions.original_reader
 
     def current(target, operation):
         seen.append(operation)
         assert operation == "state"  # Existing central Owned operation only.
         return original(target, operation)
 
-    node.handler.authority.current_reader = current
+    permissions.original_reader = current
     second = value(prepared, previous=first)
     assert publisher.retain(second)["journaled"] == 2
     assert publisher.flush()["acknowledged"] == 2
@@ -444,7 +445,8 @@ def test_privileged_current_io_cannot_carry_stale_clock_or_mutable_raw(published
     prepared, node, publisher, _ = published
     raw = value(prepared)
     original = deepcopy(raw)
-    reader = node.handler.authority.current_reader
+    permissions = node.handler.authority.current_reader
+    reader = permissions.original_reader
 
     def current(*args):
         if mode == "expiry":
@@ -455,7 +457,7 @@ def test_privileged_current_io_cannot_carry_stale_clock_or_mutable_raw(published
             raw["allocation"]["cpu"] += 1
         return reader(*args)
 
-    node.handler.authority.current_reader = current
+    permissions.original_reader = current
     if mode == "input":
         assert publisher.retain(raw)["journaled"] == 1
         assert (

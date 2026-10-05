@@ -1,4 +1,28 @@
-# v0.308 현재 상태 — CRI 조회 전 원래 호출자 인증
+# v0.309 현재 상태 — 최초 custody의 중앙 권한 연결
+
+2026-10-05 KST, 기준 `8a1c9de`, 개발 DB schema062. [설계](runtime-initial-permissions-v0309.md)와
+[검증 기록](../evidence/runtime-initial-permissions-v0309-2026-10-05.json)을 우선한다. 신규 intent-v2 factory의 typed
+중앙 remote/원래 peer 입력이 필수다. 같은 API/reference로 claim 전 NewAdmission을 조회하고 공급자 current/clock을
+재검사한다. journal 뒤 기존 CentralRuntimePermissions를 연결하며 phase는 원래 이력에서 계산한다. 새 권위/store/회계·
+credential 보존은 없고 legacy bytes·Known/Unresolved·중앙 usage/release/원장/Credit은 유지한다.
+
+최종 관련42파일 수집/실행/통과1,612/1,612/1,612·실패/오류/건너뜀0, 신규17개 포함이다. 비중복17/13/12파일의
+592/447/573개가 terminal exit0·경고각2로 통과했다. 전체338파일8,056는 수집만이다. 초기90통과2/8통과9/57통과1실패와
+focused17통과는 합산하지 않는다. fresh offline console27/module7/wheel7/의존성31·wheel-only module12/payload548,
+Ruff/format4·mypy1·SQL/lock63·원본11·동결45·capture/raw 보존·최종 실제 호스트 pytest/새 /tmp PG process0이다.
+
+실제 중앙 API/auth/새 /tmp PG는 사용자 자격/무관한 실행의 최초 거절과 회계 무변경을 확인했다. positive policy/creator/
+current/OS/BPF/GPU는 fixture이며 실제 양성 최초 사용자 실행/installed CRI·allocation/fence·GPU 반환/정산 수용은 아니다.
+이번 actual pilot 접촉/변경·host/runtime/helper/Secret/GPU/managed DB 변경·보존35DB 기동/migrate0이다. 과거 읽기를 이번
+actual로 표시하지 않는다. 문서는 저장소 형식과 증거 수준을 유지했고 rendering은 미검증이다.
+
+**다음 P1-O3는 actual sole creator/current allocation issuer의 effect/result·원래 Open 공급과 scoped CRI 배포**다.
+완료한 최초 중앙 연결·peer/조회/원문 보존·동일 진단을 반복하지 않는다. creator origin/첫 OCI·권한/자격 목적지/host child·
+restart/rollback을 기존 승인에 직접 대조하며 같은 승인을 다시 묻지 않는다. 실제 GPU/우회/기한·재시작/단절·전체 반환·
+같은 LWS 비영 정산·다중 노드/진척/ETA/중지/drain, 동일 offline 설치 P2 API/CLI/worker·P3 배포/장애/복구·고정 전체 RC다.
+첫 팀 배포판은 미완료다. 아래는 당시 이력이다.
+
+## v0.308 CRI 조회 전 원래 호출자 인증
 
 2026-10-05 KST, 기준 `69cbc25`, 개발 DB schema062. [설계](runtime-cri-resolution-v0308.md)와
 [검증 기록](../evidence/runtime-cri-resolution-v0308-2026-10-05.json)을 우선한다. typed authorizer 경로의 kernel peer·
