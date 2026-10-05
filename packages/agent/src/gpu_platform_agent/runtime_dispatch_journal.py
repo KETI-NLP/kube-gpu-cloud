@@ -10,6 +10,7 @@ import threading
 from contextlib import contextmanager
 from dataclasses import replace
 
+from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_dispatch as contract
 from gpu_platform_evidence.node_observation import sha
 
@@ -154,8 +155,16 @@ class _Lease:
         # Source age is evaluated AFTER native I/O as well, so its result is
         # not carried stale across a slow OS readback.
         reader = self.authority.allocation_head_reader
+        rows = self.authority.journal.state().get("allocation_snapshots", [])
+        check(not rows or reader is not None)
         if reader is not None:
-            reader.inspect(self.target)
+            head = reader.inspect(self.target)
+            if rows:
+                last = rows[-1]
+                check(head.registration_sha256 == digest(last["registered"]))
+                check(head.session_id == last["snapshot"]["session_id"])
+                check(head.sequence == last["snapshot"]["sequence"])
+                check(head.snapshot_sha256 == digest(last["snapshot"]))
         # Permission/ownership/allocation/deadline/fence must be read AFTER
         # potentially slow native/central I/O, not carried as a stale result.
         current = self.current()

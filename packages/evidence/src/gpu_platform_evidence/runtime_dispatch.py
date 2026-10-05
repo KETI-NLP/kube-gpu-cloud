@@ -1,6 +1,7 @@
 """Native CLI intent/result history, not a grant, source ACK or GPU release fact."""
 
 from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence.allocation_authority import registration, snapshot
 from gpu_platform_evidence.boundary_events import envelope as envelope
 from gpu_platform_evidence.boundary_events import signed as signed
 from gpu_platform_evidence.boundary_events import verify_signed
@@ -16,6 +17,7 @@ UNIT_CREATES = frozenset({"deadline-anchor", "deadline-timer"})
 UNIT_STOPS = frozenset("deadline-stop-" + role for role in UNIT_ROLES)
 UNIT_OPERATIONS = UNIT_CREATES | UNIT_STOPS | {"deadline-helper"}
 DEVICE_OPERATIONS = frozenset({"device-allow", "device-deny"})
+ALLOCATION_PUBLISH = "allocation-publish"
 OPERATIONS = NATIVE_OPERATIONS | UNIT_OPERATIONS | DEVICE_OPERATIONS
 
 
@@ -65,6 +67,11 @@ def operation_id(binding, operation):
     return digest({"scope": binding, "operation": operation})
 
 
+def allocation_record_id(binding, value):
+    """An original raw record identity, not an allocation effect or authority."""
+    return digest({"scope": binding, "operation": ALLOCATION_PUBLISH, "snapshot": digest(value)})
+
+
 def replay(bundle, binding, journal_key, expected_head=None):
     scope(binding)
     sha(journal_key)
@@ -79,6 +86,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     )
     head, observed = ZERO, 0
     operations: dict = {}
+    allocation_snapshots: list = []
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
         shape(
@@ -99,7 +107,37 @@ def replay(bundle, binding, journal_key, expected_head=None):
         require(body["payload_sha256"] == digest(body["payload"]))
         payload, op = body["payload"], body["operation_id"]
         sha(op)
-        if body["kind"] == "Dispatch":
+        if body["kind"] == "AllocationSnapshot":
+            shape(payload, "target_sha256 registered snapshot")
+            registered, value = payload["registered"], payload["snapshot"]
+            registration(registered)
+            snapshot(value, registered)
+            require(payload["target_sha256"] == binding["target_sha256"])
+            require(
+                registered["registration"]["scope"]
+                == {key: binding[key] for key in ("cluster_uid", "node_uid", "boot_id")}
+            )
+            require(op == allocation_record_id(binding, value))
+            require(value["allocation"]["ended_at"] is None)
+            if allocation_snapshots:
+                old = allocation_snapshots[-1]
+                require(registered == old["registered"])
+                require(value["session_id"] == old["snapshot"]["session_id"])
+                require(value["allocation"] == old["snapshot"]["allocation"])
+                require(value["sequence"] == old["snapshot"]["sequence"] + 1)
+                require(value["previous_hash"] == digest(old["snapshot"]))
+                # These are already supplied source timestamps, not journal
+                # observed_ns or a replacement Open time after a retry.
+                from datetime import datetime
+
+                require(
+                    datetime.fromisoformat(value["observed_at"])
+                    >= datetime.fromisoformat(old["snapshot"]["observed_at"])
+                )
+            else:
+                require(value["sequence"] == 1 and value["previous_hash"] == ZERO)
+            allocation_snapshots.append(payload)
+        elif body["kind"] == "Dispatch":
             require(type(payload) is dict and type(payload.get("operation")) is str)
             operation = payload["operation"]
             if operation in DEVICE_OPERATIONS:
@@ -276,7 +314,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
         head, observed = digest(record), body["observed_ns"]
     if expected_head is not None:
         require(head == expected_head)
-    return {
+    result = {
         "profile": PROFILE,
         "head": head,
         "sequence": len(records),
@@ -286,3 +324,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
         "release_verified": False,
         "execution_enabled": False,
     }
+    # Preserve the exact legacy replay shape for journals without source raw.
+    if allocation_snapshots:
+        result["allocation_snapshots"] = allocation_snapshots
+    return result

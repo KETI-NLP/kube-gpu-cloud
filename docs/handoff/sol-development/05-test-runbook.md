@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.307 [원래 할당 원문 보존·재전송](../../design/runtime-allocation-publication-v0307.md)의 신규 시험은
+`tests/test_runtime_allocation_publish.py`41개다. 실제 local 원문/서명/journal/outbox·원래 bootstrap 복원·32경쟁·중앙
+새 /tmp PG의 receipt/current-head/철회를 사용한다. 공급자/current/GPU/OS/BPF/creation lease는 fixture다.
+journal/outbox 저장 전후 유실·중앙 commit 뒤 응답 유실·duplicate/gap/conflict·source/key/session/boot 변화·현재 권한/
+allocation·clock·첫 open 시각/자원 변조와 시작 기한 이후 held heartbeat를 검사한다. 기존 state/Owned 계약을 사용하며
+새 native/중앙 operation·실행/반환/정산 권위를 만들지 않는다. outbox의 unjournaled tail은 채택하지 않는다.
+새 journal 원문이 outbox에 없는 pending tail을 이전 ACK나 source_current boolean으로 우회하지 못한다.
+최종 고정 소스의 비중복14/13/12파일551/447/573개가 각각 exit0·경고2로 통과했다. 관련39파일 수집/실행/통과는
+1,571/1,571/1,571·실패/오류/건너뜀0이다. 전체335파일8,015는 수집만이다. 초기 sandbox fixture 오류·37통과1중앙
+fixture 실패·단일 진단 실패·보정 전 중단·보강 전 관련1,569통과·focused39/2통과를 최종에 더하지 않는다.
+fresh 완전 offline wheel7/의존성31/module7/console27·추가 wheel-only module9/payload548와 static/보호 자료를 확인한다.
+Ruff/format5·mypy4와 실제 호스트의 최종 pytest/새 /tmp PG 잔여 process0을 확인했다.
+[검증 JSON](../../evidence/runtime-allocation-publication-v0307-2026-10-05.json)의 terminal/JUnit/hash와 실제 증거 수준을 우선한다.
+보존35DB를 시작/migrate하지 않는다. 다음 실제 issuer/sole creator·scoped CRI 배포 뒤 GPU/우회/장애/전체 반환·같은
+LWS 비영 정산, 동일 설치 P2 사용자 여정·P3 배포/복구와 고정 전체 RC를 시험한다. 아래는 당시 이력이다.
+
 v0.306 [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)의 신규 시험은
 `tests/test_runtime_allocation_intent.py`51개와 기존 중앙 permission API의 신규1개다. 준비 전 실제 시작 시각
 요구를 분리하되 아직 원문/ACK가 없거나 native 권한이 없는 실행은 거절한다. 시각/자원/종료 상태 변조·profile 제거/

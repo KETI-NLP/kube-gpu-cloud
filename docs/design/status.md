@@ -1,4 +1,35 @@
-# v0.306 현재 상태 — 실제 할당 전 실행 준비
+# v0.307 현재 상태 — 원래 할당 원문의 보존과 재전송
+
+2026-10-05 KST, 기준 `5c95957`, 개발 DB schema062. [설계](runtime-allocation-publication-v0307.md)와
+[검증 기록](../evidence/runtime-allocation-publication-v0307-2026-10-05.json)을 우선한다. 실제 공급자가 준 원문을 동일
+native journal에 먼저 내구 보존하고 기존 allocation outbox/relay로 전송하는 로컬 구현을 연결했다.
+GPUNode의 provider 전용 메서드를 사용하며 공개 dispatch나 사용자에게 원문/권한 입력을 열지 않는다.
+새 중앙 operation 대신 기존 state/Owned 권한을 재사용하고, 신규 원문은 현재 permission/ownership/allocation·boot와
+current I/O 전후 시각을 검사한다. 첫 admission 창과 실행 중 heartbeat는 구분한다. 시작 기한/deadline 경과가 held
+allocation 종료나 Unknown 해제는 아니다. 최초 started_at·자원/신원은 후속 heartbeat·재시작에서 유지한다.
+
+journal/outbox commit·응답 유실과 32경쟁을 원래 이력에서 복구하고 중앙 응답 유실은 기존 receipt 조회로 수습한다.
+local tail을 새 원래 이력으로 채택하지 않는다. Create/Start는 마지막 journal 원문과 ACK된 head의 등록/session/
+sequence/hash가 정확히 같아야 한다. ACK·DeviceAllow·journal observed_ns가 allocation/fence/반환 권위는
+아니며 native Known/Unresolved·현재 권한·CAS·불변 이력·중앙 usage/release/원장/Credit은 기존 경로를 유지한다.
+
+최종 관련39파일 수집/실행/통과1,571/1,571/1,571·실패/오류/건너뜀0이며 신규41개를 포함한다.
+비중복14/13/12파일의551/447/573개가 각각 terminal exit0·경고2로 통과했다. 전체335파일8,015는 수집만이다.
+초기 실패·보정 전 중단·보강 전 관련1,569통과·focused39/2통과를 최종 합계에 더하지 않는다.
+fresh 완전 offline wheel7/의존성31/module7/console27·추가 wheel-only module9/payload548, Ruff/format5·mypy4·
+SQL/lock63·원본11·동결45·capture/raw 보존을 확인했다. actual pilot 접촉/변경·보존35DB 기동/migrate0이다.
+실제 호스트의 최종 pytest/새 /tmp PG 잔여 process0을 확인했다.
+
+원문/서명/journal/outbox·bootstrap 복원·중앙 새 /tmp PG는 실제 로컬 시험이다. 공급자/current/creation lease·OS/BPF/
+Kubernetes/GPU는 fixture이며 installed CRI/GPU 실행·물리 반환·LWS 비영 정산 수용은 아니다.
+**다음 P1-O3는 실제 sole creator/current provider의 할당 effect/result·원래 시작 원문 공급과 scoped 배포**다.
+이번 원문 발행 연결이나 완료한 준비/peer/IPC/FD를 다시 만들지 않는다. 원래 CRI/OCI/cgroupfs/image/Secret/mount/CNI·
+launcher/shim/owner·실제 OS/device 제어의 exact 영향/자격 목적지/restart/rollback을 기존 승인에 직접 대조하고 같은
+승인은 반복하지 않는다. 이어 실제 GPU/우회/기한·단절/재시작·전체 반환/같은 LWS 비영 중앙 정산·다중 노드/진척/
+ETA/중지/drain, 동일 설치 P2 API/CLI/worker·P3 배포/복구·고정 전체 RC다. 첫 팀 배포판은 미완료다.
+문서는 저장소 형식과 로컬/실제 증거 구분을 유지했다. 아래는 당시 이력이다.
+
+## v0.306 실제 할당 전 실행 준비
 
 2026-10-05 KST, 기준 `522cff6`, 개발 DB schema062. [설계](runtime-allocation-intent-v0306.md)와
 [검증 기록](../evidence/runtime-allocation-intent-v0306-2026-10-05.json)을 우선한다. 같은 native journal에서 할당 효과를

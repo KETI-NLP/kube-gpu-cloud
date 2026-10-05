@@ -4,6 +4,19 @@
 
 경로는 저장소 root 기준이며 링크는 해당 소스로 연결된다. 기존 구현을 먼저 읽고 같은 기능의 두 번째 서비스/원장을 만들지 않는다.
 
+## v0.307 원래 할당 원문 발행 연결
+
+아래는 로컬 구현 위치다. 실제 allocation issuer/sole creator 배포·GPU 반환·정산 수용을 뜻하지 않는다.
+[설계](../../design/runtime-allocation-publication-v0307.md)와 [증거](../../evidence/runtime-allocation-publication-v0307-2026-10-05.json)를 대조한다.
+
+| 파일 | 역할 | 주요 symbol |
+| --- | --- | --- |
+| [agent/runtime_allocation_publish.py](../../../packages/agent/src/gpu_platform_agent/runtime_allocation_publish.py) | 원래 provider snapshot을 동일 native journal에 먼저 보존하고 기존 outbox/relay로 재전송; 기존 state/Owned 권한·현재 allocation 검사 | `RuntimeAllocationPublisher` |
+| [evidence/runtime_dispatch.py](../../../packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py) | 기존 signed journal의 AllocationSnapshot replay·source/session/첫 open 불변성; 구형 bytes/shape 유지 | `allocation_record_id`, `replay` |
+| [agent/runtime_gpu_node.py](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_node.py) | provider 전용 보존/flush; 공개 dispatch 입력에는 원문이나 권한 flag를 추가하지 않음 | `GPUNode.retain_allocation`, `GPUNode.flush_allocation` |
+| [agent/runtime_dispatch_journal.py](../../../packages/agent/src/gpu_platform_agent/runtime_dispatch_journal.py) | 원래 Create/Start lease에서 마지막 journal snapshot과 ACK된 head의 exact 일치 검사; Known/Unresolved/Owned 복구 유지 | `_Lease.current_launch` |
+| [tests/test_runtime_allocation_publish.py](../../../tests/test_runtime_allocation_publish.py) | 실제 local 원문/서명/journal/outbox·원래 bootstrap 복원·32경쟁·현재 권한/clock·중앙 PG 수용/철회·이전 ACK의 pending tail 우회 거절; 실제 GPU authority는 fixture | 신규41개 |
+
 ## 프로세스·인증·저장소 조립
 
 | 파일 | 역할 | 주요 현재 symbol |

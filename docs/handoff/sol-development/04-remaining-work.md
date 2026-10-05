@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+2026-10-05 v0.307 [원래 할당 원문 보존·재전송](../../design/runtime-allocation-publication-v0307.md)은 동일 native
+journal→기존 allocation outbox/relay·head/ACK 연결의 로컬 구현을 완료했다. 원문 저장/응답 유실·32경쟁·원래 bootstrap
+복원·current permission/ownership/allocation/boot·시각·원래 source 신원과 첫 open 불변성을 검사한다.
+기존 state/Owned 권한을 재사용하며 최초 시작 창 이후 heartbeat를 허용하는 것이 실행 허용이나 timeout 반환은 아니다.
+신규41·최종 관련39파일1,571통과·실패/오류/건너뜀0과 전체335파일8,015 수집만을 구분한다. 새 journal 원문의 발행 실패를
+이전 ACK로 우회하지 못하도록 Create/Start의 last-raw/head 일치 검사도 유지한다.
+actual pilot 접촉/변경·보존35DB 기동/migrate0이며 offline console27/payload548·보호 자료를 확인했다.
+최종 pytest/새 /tmp PG 잔여 process0이다. 보강 전 관련1,569·focused 결과는 최종에 더하지 않는다.
+**다음 P1-O3는 실제 sole creator/current provider의 할당 effect/result·원래 시작 원문 공급과 scoped 배포**다.
+이번 발행/재전송 연결·완료한 준비/peer/IPC/FD를 반복하지 않고 원래 CRI/OCI/image/Secret/mount/CNI·OS/device 제어와
+exact 영향/자격 목적지/restart/rollback을 기존 승인에 직접 대조한다. 같은 승인을 반복 요청하지 않는다.
+이어 실제 GPU/우회/기한·단절/재시작/전체 반환·같은 LWS 비영 중앙 정산·다중 노드/진척/ETA/중지/drain, 동일 설치
+P2 API/CLI/worker 사용자 여정·P3 배포/복구·고정 전체 RC다. [최신 검증](../../evidence/runtime-allocation-publication-v0307-2026-10-05.json)을
+우선한다. provider/OS/BPF/GPU fixture·원문·ACK를 actual authority/반환/정산으로 올리지 않는다. 첫 팀 배포판은 미완료다.
+아래는 당시 이력이다.
+
 2026-10-05 v0.306 [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)는 신규 intent-v2의
 최초 OCI/journal/bootstrap을 실제 시작 원문보다 먼저 보존한다. 준비의 선행 조건만 분리하며 현재 권한·boot/시간 창·
 원래 lease·native allocation/head/deadline/fence와 원래 Unknown/중앙 회계는 유지한다. 최초 signed open의 시각/

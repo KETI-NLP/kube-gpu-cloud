@@ -4,7 +4,18 @@
 이 문서는 GPT-5.6-Sol High가 이전 대화를 읽지 않고 같은 저장소에서 개발을 이어가기 위한 설명서다.
 모델 성능·요금 비교나 모델 설정 변경을 수행한 기록이 아니다. 제품을 새로 만드는 요청도 아니다.
 
-**최신 v0.306:** [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)와
+**최신 v0.307:** [원래 할당 원문의 보존과 재전송](../../design/runtime-allocation-publication-v0307.md)과
+[검증 기록](../../evidence/runtime-allocation-publication-v0307-2026-10-05.json)을 우선한다. 원래 공급자 snapshot을
+동일 native journal에 먼저 보존하고 기존 outbox/relay·head/ACK로 연결한다. 기존 state/Owned 권한과 실제 current
+allocation이 필수이며, 시작 기한과 실행 중 heartbeat를 구분한다. timeout으로 Unknown/held allocation을 해제하지 않는다.
+신규41·최종 관련39파일1,571통과·실패/오류/건너뜀0과 전체335파일8,015 수집만·실제 수용을 구분한다.
+마지막 journal 원문과 ACK된 head의 정확한 일치도 실행 lease에서 검사한다. offline console27·추가 module9/
+payload548·보호 자료를 확인했고 actual pilot 접촉/변경·보존35DB 기동/migrate0이다.
+최종 pytest/새 /tmp PG 잔여 process0을 확인했다. 보강 전 관련1,569와 focused 결과는 합산하지 않는다.
+다음 P1-O3는 실제 sole creator/current provider의 할당 효과·원래 시작 원문 공급과 scoped 배포, GPU/전체 반환/같은
+LWS 비영 정산이다. 이번 발행 연결을 다시 구현하지 않고 기존 승인을 직접 대조한다. P2/P3·고정 전체 RC·첫 배포판은 남아 있다.
+
+**v0.306 이력:** [할당 전 실행 준비](../../design/runtime-allocation-intent-v0306.md)와
 [검증 기록](../../evidence/runtime-allocation-intent-v0306-2026-10-05.json)을 우선한다. 신규 intent-v2가 시각 없는
 할당 신원과 실제 open 원문을 분리해 원래 최초 OCI/journal/bootstrap을 먼저 보존한다. 준비는 실행/할당 권한이 아니며
 원문/ACK/현재 head와 모든 native launch 조건은 여전히 필수다. heartbeat/재시작으로 최초 시각·자원을 바꾸지 못한다.

@@ -55,6 +55,28 @@ class GPUNode:
         check(self.handler.native.gpu_spec.policy.sha256 == self.policy_sha256)
         check(self.device.authority is self.handler.authority)
 
+    def retain_allocation(self, snapshot):
+        """Provider-only original raw publication; not public controller input.
+
+        No allocation is inferred from install/dispatch success. The actual
+        issuer must supply its original snapshot, not a request or fixture.
+        """
+        from gpu_platform_agent.runtime_allocation_publish import RuntimeAllocationPublisher
+
+        self._binding(self.target_sha256, self.custody_sha256)
+        return RuntimeAllocationPublisher(
+            self.handler.authority, self.handler.native.target
+        ).retain(snapshot)
+
+    def flush_allocation(self):
+        """Recover original journal raw and use the existing source relay."""
+        from gpu_platform_agent.runtime_allocation_publish import RuntimeAllocationPublisher
+
+        self._binding(self.target_sha256, self.custody_sha256)
+        return RuntimeAllocationPublisher(
+            self.handler.authority, self.handler.native.target
+        ).flush()
+
     def dispatch(self, request):
         """Internal controller port, NOT a public unauthenticated endpoint.
 
