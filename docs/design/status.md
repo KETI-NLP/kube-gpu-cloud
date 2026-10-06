@@ -1,4 +1,29 @@
-# v0.382 현재 진행 — 실제 CRI 선언·운영 실행 경로 미연결
+# v0.383 현재 구현 — 같은 creator의 GPU/CPU lease·원래 전수 종료
+
+2026-10-07 KST, 기준 `a90ad48`, 개발 제품 v0.383/DB schema062.
+[설계](runtime-gpu-creator-lease-v0383.md)/[검증](../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
+GPU application의 정확한 RuntimeTarget을 원래 CPU creator/daemon·metadata/RPC lock에 연결했다.
+type/scope/전체 target digest·lease class를 고정하며 cross-thread callback/응답 유실 뒤 양쪽
+재전송 차단을 유지한다. typed GPU source는 listener 소유 전 같은 held handle을 확인한다.
+새 creator/daemon/전용 GPU 경쟁 lock·current grant·journal/key/회계기 없음이다.
+원래 전수 session86159는 **이전 제품 v0.379/TEST v0.380** source1,213/400파일9,854 모두
+수집/실행/통과·실패/오류/skip0·네 원래 Popen exit0·source 전후 동일(4,417.524초)이다.
+이 결과 확인 뒤 새 코드를 수정했다. 이전 전수를 새 소스/actual RC 통과로 올리지 않는다.
+새 API baseline25 미지원 실패·초기25/25 및32/32·fresh wheel-only32/32는 최종에 합산하지 않는다.
+고정1,214/최종 관련6파일 **140 수집/실행/통과**·실패/오류/skip0·비중복78/62 모두 exit0,
+source 전후 동일·380.179초다. 새 전체401파일9,886은 수집만·전수 실행/통과 미수행이다.
+mypy515/Ruff·format1,045·보호63/11/45/native62/history·fresh offline7/31/entrypoint27/payload591,
+공식 로컬 API/CLI/worker 재시작6·복구 및 wheel-only 제품 module316 prefix를 확인했다.
+source constructor4건은 TEST metadata shell·GPU/current/native/중앙은 fixture다. 실제 GPU/P2/P3/
+RPO/RTO/RC 수용 아님이다. actual 접촉/host/NET/GPU/DB/Unknown 변경0·보존35DB0다.
+actual image350/payload9b8e9c8/pair365 유지·이전 중앙/CRI 조회 timestamp를 갱신하지 않는다.
+문서268요구/11hash/3,855설계 링크/1,597인계 링크·72닫힌 참조 SHA·diff 검사 통과다.
+다음 **P1-O3** 원래 pre-CID/store→같은 retained GPU lease/factory의 설치 조립·실제 allocation
+issuer/current provider·운영 kubelet CRI 구현/실패·경쟁·재시작 → same CPU/GPU 독립 집행/
+비영 중앙 정산·멀티노드 → 동일 P2 공식 여정 → actual P3/고정 RC다. 첫 배포판 미완료·Unknown/
+새 DB·tenant 우회/동일 승인 반복/선택 기능 없음이다.
+
+# v0.382 이력 — 실제 CRI 선언·운영 실행 경로 미연결
 
 2026-10-07 KST, 기준 `4dddf83`, 제품 소스 v0.379/DB schema062 유지.
 [설계](runtime-declared-handler-audit-v0382.md)/[검증](../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).

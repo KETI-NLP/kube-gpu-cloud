@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 진행 v0.382 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.383 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-gpu-creator-lease-v0383.md)/[검증](../../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
+GPU application도 원래 CPU creator/daemon의 metadata/RPC lock을 공유한다. typed target/held
+handle·유실 응답 재전송 차단은 유지하며 allocation/current/fence/회계 권위는 추가하지 않는다.
+원래 이전 소스 전수9,854 수집/실행/통과·원래 네 프로세스 종료/소스 불변성을 확인한 뒤 구현했다.
+새 고정1,214 관련140 수집/실행/통과·실패/오류/skip0·전체9,886은 수집만이다.
+fresh offline 공식 로컬 여정/복구·설치32/32·제품 module316 prefix는 actual P2/P3/RC가 아니다.
+actual 접촉/변경/보존35DB0·첫 배포판 미완료다. 다음 P1-O3 원래 pre-CID/store→같은 GPU lease/
+factory 조립·실제 issuer/current provider·운영 CRI 구현/시험 → same CPU/GPU 비영 정산/
+멀티노드 → 동일 P2/P3·최종 RC다. 동일 승인 반복/Unknown·DB·tenant 우회 없음이다.
+
+**이력 검증 v0.382 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-declared-handler-audit-v0382.md)/[검증](../../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
 두 노드 실제 CRI 선언에 플랫폼 native runtime/RuntimeClass가 없다. 생성 TOML/imports·binary

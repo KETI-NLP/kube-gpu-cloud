@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.382 실제 실행 진입점과 권한의 분리
+## v0.383 original creator 조정 재사용
+
+[설계](runtime-gpu-creator-lease-v0383.md)/[검증](../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
+GPU application에 별도 daemon/lock/회계기를 만들지 않고 CPU의 원래 creator RPC/callback 조정을
+공유했다. same held handle/typed target/응답 유실 거절·현재 권한/journal/중앙 경로를 유지한다.
+조정기를 실제 allocation/current/fence 권위로 올리지 않는다. post-CID typed lease와 미구현인
+pre-CID/store 설치 조립·실제 issuer·운영 CRI 연결을 구분한다. 코드 누락을 권한 부족으로 돌리지 않는다.
+이전 소스 전수9,854 통과는 원래 종료/불변성을 확인했고 새 소스 관련140 통과와 합산하지 않는다.
+새 전체9,886은 수집만·로컬 offline/복구/설치32는 actual RC가 아니다. 첫 배포판은 미완료다.
+다음 필수 실제 P1→동일 P2→actual P3/고정 RC를 이어가며 Unknown/DB·tenant 우회/선택 기능 없음이다.
+
+## v0.382 이력 — 실제 실행 진입점과 권한의 분리
 
 [설계](runtime-declared-handler-audit-v0382.md)/[검증](../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
 생성 TOML/imports뿐 아니라 실제 CRI info에서도 플랫폼 native runtime 선언이 없음을 확인했다.

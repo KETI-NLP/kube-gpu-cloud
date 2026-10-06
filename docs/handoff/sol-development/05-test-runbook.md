@@ -1,6 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.382 actual CRI 선언 진단
+## v0.383 original 전수 종료와 새 GPU creator 검증
+
+[설계](../../design/runtime-gpu-creator-lease-v0383.md)/[검증](../../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
+`/tmp/gp381.WM3ILvV3` session86159의 네 원래 log/XML/terminal과 source1,213 전후 동일을 확인한다.
+이전 제품 v0.379/TEST v0.380의400파일9,854가 전부 수집/실행/통과·실패/오류/skip0·exit0다.
+`/tmp/gp383.nasA3ibh/whole-validated.json`은 코드 수정 전 unique JUnit9,854와 source를 검증했다.
+새 API baseline25 미지원 실패·초기25/25/32/32는 최종에 합산하지 않는다. source constructor4건은
+명시 TEST metadata shell이다. 실제 GPU factory/native/current/중앙 authority 수용 아님이다.
+새 source1,214 관련6파일140의 원래 session80753/비중복78·62 모두 exit0·JUnit140 전수/통과,
+실패/오류/skip0·source 동일·380.179초다. 로그/terminal SHA를 확인하고 재기동/timeout 취소0다.
+새 전체9,886은 수집만이다. fresh offline7/31/entrypoint27/payload591·공식 로컬 worker 재시작6/
+dump·restore와 새 wheel-only32/32·제품 module316의 prefix를 확인한다. dev pytest/TEST만 append하며
+editable .pth·개발 제품 bridge는 없다. actual P2/P3/RPO/RTO/RC와 구분한다.
+실제 클러스터/보존35DB 접촉0·다음 P1-O3 실제 issuer와 원래 pre-CID/store/lease 운영 조립을 검증한다.
+첫 evidence generator의 정수 count/len TypeError는 public 쓰기 전 private 오류다. 원래
+evidence_initial.py를 보존하고 보정했으며 제품 pytest 실패로 합산하지 않는다.
+
+## v0.382 이력 — actual CRI 선언 진단
 
 [설계](../../design/runtime-declared-handler-audit-v0382.md)/[검증](../../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
 `/tmp/gp382.l6ZZex4h`의 final audit3/loaded3·scope·선택 metadata 로그를 확인한다. generated disk

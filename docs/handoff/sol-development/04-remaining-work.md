@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.382 우선 진행 / 제품 소스 v0.379 유지
+## v0.383 우선 진행
+
+[설계](../../design/runtime-gpu-creator-lease-v0383.md)/[검증](../../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
+같은 원래 creator의 typed GPU application lease를 추가했다. CPU/GPU RPC 직렬화·callback/
+양쪽 응답 유실 재전송 차단·source listener 소유 전 같은 held handle을 유지한다. metadata 조정은
+allocation/current/fence 권위가 아니다. pre-CID plan/store→같은 GPU lease의 운영 설치 조립은 미구현이다.
+원래 **이전 제품 v0.379/TEST v0.380** 전수9,854 수집/실행/통과·네 Popen exit0·source 동일을
+확인한 뒤 수정했다. 새 고정1,214의 관련6파일140 수집/실행/통과·실패/오류/skip0·원래 모두 종료다.
+새 전체401파일9,886은 수집만이다. fresh offline 공식 로컬 여정/복구·wheel-only32는 actual 수용이 아니다.
+다음 필수 **P1-O3** 원래 인증 store/pre-CID plan·retained GPU lease/factory 설치 composition과
+실제 cooperating allocation issuer/current provider·운영 kubelet CRI를 구현하고 실패/경쟁/응답
+유실/재시작을 검증한다. 기존 source/journal/중앙 권한·usage/release/원장/Credit 재사용이다.
+이어 same 실제 CPU/GPU 독립 집행·비영 정산/멀티노드 → 동일 P2 공식 여정 → actual P3 복구/
+RPO/RTO·고정 RC다. actual 변경/보존35DB0·첫 배포판 미완료·Unknown/DB·tenant 우회 없음이다.
+
+## v0.382 이력 / 제품 소스 v0.379 유지
 
 [설계](../../design/runtime-declared-handler-audit-v0382.md)/[검증](../../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
 14:56:13 UTC 실제 CRI info는 두 노드 모두 nvidia/nvidia-cdi/runc/runhcs를 선언하고 플랫폼 native

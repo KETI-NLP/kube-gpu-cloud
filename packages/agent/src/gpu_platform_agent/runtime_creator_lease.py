@@ -13,6 +13,7 @@ from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget, SandboxSourceTarget
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 
 
 class CreatorLeaseError(ValueError):
@@ -100,6 +101,18 @@ class OriginalDaemonCreator:
         check(type(target) is SandboxMemberTarget and target.scope == self.scope)
         return OriginalSandboxCreationLease(self, target, _seal=_MEMBER)
 
+    def application(self, target):
+        """Bind an installation-supplied original GPU target, not a CRI request.
+
+        The authenticated original store/enrollment must already have derived
+        this target. This metadata lease is not allocation/current authority,
+        a pre-CID plan, enrollment, a global hardware lock or recovery adoption.
+        GPU and CPU RPCs share this SAME creator; no second daemon/lock is made.
+        """
+        self.current()
+        check(type(target) is RuntimeTarget and target.scope == self.scope)
+        return OriginalGPUCreationLease(self, target, _seal=_MEMBER)
+
     def close(self):
         """Close metadata admission only, even after lost current/authority.
 
@@ -112,23 +125,28 @@ class OriginalDaemonCreator:
             self._closed = True
 
 
-class OriginalSandboxCreationLease:
-    """Same installer-owned member reference for setup/callback/RPC paths."""
+class _OriginalCreationLease:
+    """Shared original RPC/callback machinery; not a public generic target."""
 
     def __init__(self, owner, target, *, _seal=None):
         check(_seal is _MEMBER and type(owner) is OriginalDaemonCreator)
-        check(type(target) is SandboxMemberTarget and target.scope == owner.scope)
+        check(type(target) is self._kind() and target.scope == owner.scope)
         self.owner, self.target, self.sha256 = owner, target, target.sha256
         self._lost = False
-        self.policy = owner, target, self.sha256
+        self.policy = owner, target, self.sha256, type(self)
         self.current()
 
     def __repr__(self):
-        return "OriginalSandboxCreationLease()"
+        return type(self).__name__ + "()"
+
+    def _kind(self):
+        check(type(self) in {OriginalSandboxCreationLease, OriginalGPUCreationLease})
+        return SandboxMemberTarget if type(self) is OriginalSandboxCreationLease else RuntimeTarget
 
     def _current(self):
         self.owner._current()
-        check(not self._lost and self.policy == (self.owner, self.target, self.sha256))
+        check(not self._lost and self.policy == (self.owner, self.target, self.sha256, type(self)))
+        check(type(self.target) is self._kind())
         check(self.target.sha256 == self.sha256 and self.target.scope == self.owner.scope)
 
     def current(self):
@@ -142,14 +160,17 @@ class OriginalSandboxCreationLease:
     def check_service(self, creator, daemon_handle, target):
         self.current()
         check(creator is self.owner.creator and daemon_handle is self.owner.daemon_handle)
-        check(type(target) is SandboxMemberTarget and target.sha256 == self.sha256)
+        check(type(target) is self._kind() and target.sha256 == self.sha256)
 
     def _target(self, target):
         from gpu_platform_agent.runtime_sandbox_execution import SandboxExecutionTarget
 
-        if type(target) in {SandboxSourceTarget, SandboxExecutionTarget}:
+        if self._kind() is SandboxMemberTarget and type(target) in {
+            SandboxSourceTarget,
+            SandboxExecutionTarget,
+        }:
             target = target.member
-        check(type(target) is SandboxMemberTarget and target.sha256 == self.sha256)
+        check(type(target) is self._kind() and target.sha256 == self.sha256)
 
     @contextmanager
     def __call__(self, target):
@@ -210,3 +231,11 @@ class OriginalSandboxCreationLease:
             finally:
                 with self.owner.metadata:
                     self.owner.active_thread = self.owner.active_member = None
+
+
+class OriginalSandboxCreationLease(_OriginalCreationLease):
+    """Same original CPU member reference, including its source/execution wrappers."""
+
+
+class OriginalGPUCreationLease(_OriginalCreationLease):
+    """Exact original GPU RuntimeTarget only; no CPU fallback or current grant."""

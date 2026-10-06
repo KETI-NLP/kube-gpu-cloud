@@ -377,6 +377,14 @@ class OriginalDaemonOwner(_ListenerOwner):
                 type(member) in {OriginalDaemonMember, OriginalDaemonSandboxMember}
                 and type(daemon_handle) is KernelProcessHandle
             )
+            from gpu_platform_agent.runtime_creator_lease import OriginalGPUCreationLease
+
+            lease = member.factory["creation_lease"]
+            if type(lease) is OriginalGPUCreationLease:
+                # Same held originals, not a new holder of matching PID bytes.
+                # Check before owning a listener; idle accept still takes no
+                # creator metadata lock, and member admission keeps full current.
+                lease.check_service(member.creator, daemon_handle, member.target)
             self.member, self.daemon_handle = member, daemon_handle
             self.creator = member.creator
             self.policy = member, daemon_handle, self.creator, member.source_role
