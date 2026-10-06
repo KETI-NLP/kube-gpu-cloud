@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 검증 v0.372 / 제품 소스 v0.371 / actual image v0.350 / node payload9b8e9c8:**
+**최신 진단 v0.373 / 제품 소스 v0.371 / actual image v0.350 / node payload9b8e9c8:**
+
+[설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
+고정 source1,207/394파일9,743의 원래 네 전수 시험은 실행 중이며 최종 통과 수는 없다.
+Ruff/format1,038 통과·전체 제품 mypy515 오류1은 원래 terminal 뒤 보정한다. actual READ ONLY
+Unknown 요청은 두 node/GPU0·현재 Unknown1/적격0/usage·ledger0다. 요청은 실제 물리 증거가 아니다.
+제품 RPC에 이미 IO 전 current/Pod-LWS 검사가 있어 중복 protocol을 만들지 않는다. Cap0 daemon의
+실제 CNI privilege 연결은 남는다. 제품/TEST/SQL/lock/rollout 변경0다. 다음 전수 종료/type 보정 →
+P1-O3 원래 CPU Owned/현재 복구·CNI → same 적격 LWS GPU 정산/멀티노드 → 동일 P2/P3/RC다.
+Unknown 강제 해제/새 DB·tenant 우회·같은 승인 반복/선택 기능 없음·첫 배포판 미완료다.
+
+**이력 검증 v0.372 / 제품 소스 v0.371 / actual image v0.350 / node payload9b8e9c8:**
 
 [설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
 같은 승인 범위의 actual TLS/READ ONLY 중앙은 두 node/API 정상·적격 LWS0·Unknown1·독립

@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.373 요청 자원·중앙 위험·CNI 실행의 구분
+
+[설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
+actual 두 node/API 정상이며 Unknown immutable 요청은 두 node/GPU0다. 이것은 실제 장치 노출0,
+물리 반환/fence·예산 격리 또는 새 admission 권한이 아니다. CPU/메모리/Credit 위험을 유지한다.
+현재 Unknown1/적격0/usage·ledger0·host/DB/권한/credential 변경0·보존35DB 접촉0이다.
+Cap0 daemon Version과 실제 non-host-network CNI는 다르다. 제품 caller의 IO 전 current/Pod-LWS
+검사는 이미 있으며 중복 source/helper/권위/회계 대신 실행 privilege의 구체 영향과 기존 승인을
+대조한다. 같은 host 조합 승인 반복·Unknown 강제 해제/새 DB·tenant 우회 없음이다.
+원래 session73667/네 handle의 전수 회귀가 실행 중이다. 종료 전 소스 변경/새 실행으로 교체하지
+않으며 문서-only checkpoint를 전체 RC로 올리지 않는다. terminal 뒤 type 보정부터 이어간다.
+
 ## v0.372 권한 승인과 중앙 적격성·복구 범위의 구분
 
 [설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).

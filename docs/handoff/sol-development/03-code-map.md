@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.373 정적 진단과 기존 IO 전 검사 지도
+
+[설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
+`systemd_deadline.DeadlinePlan`의 union replace가 전체 제품 mypy515에서 오류1을 낸다.
+기존 exact-type/diagnostic 거절은 유지하고 원래 전수 terminal 뒤 최소 narrowing을 적용한다.
+`runtime_sandbox_rpc.run→lease.rpc→preparation.before_store`는 이미 channel IO 전 중앙/Pod-LWS를
+검사한다. Go podsandbox producer가 CNI 뒤라는 이유로 중복 권한 protocol을 추가하지 않는다.
+`runtime_daemon_process` Cap0/NNP1과 실제 CNI 실행 privilege 연결은 구분한다. 제품/TEST 변경0다.
+
 ## v0.372 현재 Credit·복구 거절 회귀 지도
 
 [설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).

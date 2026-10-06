@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.373 고정 전수 회귀·CNI 중복 검사 방지
+
+[설계](runtime-regression-preflight-v0373.md)/[검증](../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
+고정 source1,207/394파일9,743의 원래 네 시험 handle을 유지하며 terminal은 아직 없다.
+Ruff/format1,038 통과·전체 제품 mypy515 오류1은 원래 cohort 종료 후 최소 보정한다.
+제품 RPC의 channel IO 전 current/Pod-LWS 검사는 이미 있어 별도 pre-CNI protocol을 만들지 않는다.
+Cap0 daemon에 실제 CNI 실행 privilege를 명시 연결해야 하며 Version/local EPERM은 실제 CPU가 아니다.
+actual READ ONLY Unknown 요청은 두 node/GPU0다. 미확정 GPU 할당으로 단정하지 않으나 실제
+노출/반환/fence·공유 예산 격리로도 올리지 않는다. 현재 Unknown1/적격0/usage·ledger0 보호를 유지한다.
+제품/시험/SQL/lock/rollout 변경0이며 고정 회귀 종료 → type 보정 → 원래 CPU Owned/현재 복구/
+CNI privilege → 같은 적격 LWS 실제 GPU 정산/멀티노드 → 동일 P2/P3/RC 순서를 유지한다.
+
 ## v0.372 실제 실패 원인과 다음 진입점 분리
 
 [설계](runtime-current-admission-audit-v0372.md)/[검증](../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).

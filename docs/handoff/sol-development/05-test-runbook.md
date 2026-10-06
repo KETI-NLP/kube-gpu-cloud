@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.373 고정 전체 cohort 진행 기록
+
+[설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
+`/tmp/gp373.WVhOUMx5` plan/source-manifest·supervisor/shard start를 보존한다. session73667의 원래
+네 Popen handle을 확인하며 394파일9,743/비중복4묶음·새 `/tmp` PG만 실행한다. 아직 terminal이
+없으므로 실제 실행/통과 최종 수를 확정하지 않는다. timeout은 종료가 아니며 재기동하지 않는다.
+growing log는 완결 SHA로 고정하지 않는다. 원래 전체 source는 유지하고 문서만 갱신한다.
+Ruff/format1,038 통과·mypy515 오류1을 보존한다. 임시 후보 parity/Cap0 syscall 거절은 제품 pytest
+통과에 합산하지 않는다. actual footprint 조회는 READ ONLY·요청 GPU0이며 physical 권한이 아니다.
+원래 cohort terminal 확인 뒤 type 보정/관련 최종 회귀·문서/commit을 수행한다. 최종 RC는 별도다.
+
 ## v0.372 실제 중앙 진단과 additive 최종 집중 회귀
 
 [설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).

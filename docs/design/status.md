@@ -1,4 +1,25 @@
-# v0.372 현재 상태 — 실제 중앙 차단·원래 복구 증거 대조
+# v0.373 현재 상태 — 고정 전수 회귀 진행·CPU 요청과 CNI 대조
+
+2026-10-06 KST, 고정 제품/시험 기준 `68d876a`, 제품 v0.371, DB schema062.
+[설계](runtime-regression-preflight-v0373.md)/[검증](../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
+clean source1,207에서394파일9,743을 네 비중복 묶음으로 실행 중이다. 원래 session73667/
+Popen handle을 유지하며 아직 terminal/최종 실행·통과 수는 없다. 진행 로그를 전체 통과/RC로
+기록하지 않는다. Ruff/format1,038 통과·전체 제품 mypy515는 deadline union 오류1로 실패했다.
+기존 exact-type/diagnostic 거절을 유지한 후보의 임시 parity는 제품 미적용이다.
+
+10:21:21 UTC actual READ ONLY는 API TLS200/두 node Ready/Ready Pod6·적격 LWS0·예약/Credit
+Unknown1씩·usage/ledger0다. Unknown 사용자 LWS의 선언된 요청은 두 node·GPU0이며 이것을
+미확정 GPU 할당으로 단정하지 않는다. 실제 장치 노출/반환/fence·예산 격리 증거도 아니다.
+제품 RPC는 이미 channel IO 전 current/Pod-LWS를 검사한다. 별도 pre-CNI 권한 protocol을
+중복 추가하지 않는다. Cap0 daemon의 non-host-network CNI 권한 연결은 남으며 local EPERM/
+Version을 actual full CPU로 올리지 않는다. 이번 제품/TEST/SQL/lock·rollout/host/DB 쓰기0다.
+
+다음 필수: 원래 전수 terminal 뒤 type 보정/관련 최종 회귀·commit → **P1-O3** 원래 CPU
+Owned/현재 중앙 복구·명시 CNI privilege → same 적격 LWS actual GPU 비영 정산/멀티노드 →
+동일 offline P2 공식 여정 → 실제 P3/RPO/RTO·고정 RC다. 반복 승인/Unknown 강제 해제/새 DB·
+tenant 우회·선택 기능 없음이다. 문서 commit은 진행 중 고정 source를 바꾸지 않는다.
+
+# v0.372 이력 — 실제 중앙 차단·원래 복구 증거 대조
 
 2026-10-06 KST, 기준 `dcde4b3`, DB schema062.
 [설계](runtime-current-admission-audit-v0372.md)/[검증](../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).

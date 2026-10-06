@@ -1,5 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.373 우선 상태
+
+[설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
+고정 source1,207/394파일9,743 전수 회귀가 실행 중이며 원래 네 handle을 유지한다. terminal은
+아직 없다. 전체 제품 mypy515 오류1은 원래 종료 후 보정한다. 제품/TEST/SQL/lock 변경0다.
+actual Unknown 요청은 두 node/GPU0·현재 적격0/Unknown1/usage·ledger0다. 미확정 GPU 할당으로
+단정하지 않으나 실제 노출/반환/fence 또는 Credit 해제 근거도 아니다. IO 전 current/Pod-LWS
+검사는 이미 있으므로 중복 pre-CNI protocol 없이 실제 CNI privilege 연결을 검증한다.
+다음 전수 종료/type 보정·관련 최종 시험/commit → **P1-O3** 원래 CPU Owned/현재 복구·CNI →
+same 적격 LWS actual GPU allocation/fence/비영 중앙 정산·멀티노드 → 동일 offline P2 공식 여정 →
+실제 P3/복구/RPO/RTO·고정 RC다. 단순 새 DB·tenant 우회/Unknown 강제 해제·반복 승인 없음이다.
+
 ## v0.372 우선 상태
 
 [설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
