@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.386 original GPU Create → Start와 transport 시작 경합
+## v0.387 actual GPU allocator의 kernel 경계 prerequisite
+
+2026-10-07 KST, 기준 `c7d8049`.
+[설계](runtime-device-boundary-v0387.md)/[검증](../evidence/runtime-device-boundary-v0387-2026-10-07.json).
+추가 sender 대신 actual allocator에 필요한 관리 parent ancestry device boundary와 원래 program의
+member effective readback을 구현했다. 기존 kernel loader/query를 재사용하며 새 소유 DB/키/회계기/
+default-positive current·자동 전역 설치는 없다. 관련659/659·새 설치96/96·전체10,069 수집만이다.
+actual TITAN RTX/GB10 및 미부착 kernel verifier4는 실제 allocator/access/fence/반환 수용이 아니다.
+전역 GPU 경계는 기존 Operator/plugin/exporter·host clients에 영향을 주므로 exact parent/원래 context와
+실패 보존/복구를 먼저 설계·구현하고 기존 승인과 대조한다. host caps를 사용자 실행 권한으로 해석하지 않는다.
+다음 P1-O3 original namespace/parent·실제 exclusive issuer/current·운영 CRI와 actual 집행/반환·동일
+중앙 비영 정산/멀티노드 → 동일 P2/P3·고정 RC다. 선택 기능 확대/Unknown 우회 없이 첫 배포판 미완료를 유지한다.
+
+## v0.386 이력 — original GPU Create → Start와 transport 시작 경합
 
 2026-10-07 KST, 기준 `df741b5`/개발 v0.386/DB schema062.
 [설계](runtime-gpu-create-start-v0386.md)/[검증](../evidence/runtime-gpu-create-start-v0386-2026-10-07.json).

@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.386 우선 진행
+## v0.387 우선 진행
+
+2026-10-07 KST, 기준 `c7d8049`/개발 v0.387/DB schema062.
+[설계](../../design/runtime-device-boundary-v0387.md)/[검증](../../evidence/runtime-device-boundary-v0387-2026-10-07.json).
+GPU managed-parent ancestry 정책/effective readback primitive를 구현했다. 관련659/659·fresh 설치96/96·
+전체10,069 수집만·실제 두 node 미부착 verifier4를 구분한다. 실제 issuer/current/운영 CRI는 여전히 미구현이다.
+
+다음 **P1-O3 필수**는 original host cgroup namespace/parent FD·absolute level·전체 driver mapping과
+existing 중앙 예약/current·creator/journal custody를 공유하는 actual exclusive allocation issuer/current다.
+원래 effect/result와 source Open publication을 연결하고 receipt/관측 시각/fixture에서 Open을 만들지 않는다.
+새 authority store/회계기/default-positive callback으로 대신하지 않는다. 운영 kubelet/native ingress도 필수다.
+전역 GPU 경계는 Operator/plugin/exporter·host graphics/CUDA·다른 Pod의 신규 접근에 영향을 준다.
+부착 전 exact 대상/원래 FD/context·실패 보존/복구를 승인된 host 조합과 대조한다. 동일 승인 질문을 반복하지 않는다.
+실제 root/member attach/access·FD 전달 우회·deadline/철회·race/restart·전체 generation/context 반환을
+검증한 뒤 같은 적격 실행의 기존 usage/release·원장·Credit 비영 정산·지원 GPU 멀티노드를 수용한다.
+v386 미재현 최초 source Begin 거절의 actual 반복 시작 안정성 조건도 유지한다.
+이어 동일 완전 offline 설치의 actual P2 공식 API/CLI/worker 사용자 여정 → P3 복구/RPO/RTO·고정 RC다.
+actual image350/payload9b8e9c8/pair365 유지·Unknown/보존35DB/SQL·lock·원본/동결 자료 변경0·첫 배포판 미완료다.
+
+## v0.386 이력
 
 2026-10-07 KST, 기준 `df741b5`/개발 v0.386/DB schema062.
 [설계](../../design/runtime-gpu-create-start-v0386.md)/[검증](../../evidence/runtime-gpu-create-start-v0386-2026-10-07.json).

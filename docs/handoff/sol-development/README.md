@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.386 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.387 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+2026-10-07 KST, 기준 `c7d8049`.
+[설계](../../design/runtime-device-boundary-v0387.md)/[검증](../../evidence/runtime-device-boundary-v0387-2026-10-07.json).
+관리 parent 밖 GPU major 접근 경계 bytecode와 원래 member effective 상속 readback을 같은 kernel
+경로에 구현했다. source1,221 고정·관련659/659·원래 두 프로세스 종료/소스 불변·fresh 설치96/96다.
+전체10,069는 수집만이다. 실제 TITAN RTX/GB10 읽기 전용 조회·두 kernel 미부착 LOAD4/FD닫기를
+확인했으나 actual allocator/current/fence/반환·중앙 정산 수용은 아니다. 새 ownership store/회계기 없음이다.
+fresh offline 공식 로컬 여정/복구·mypy518/format1,052·보호63/11/45/native62/history 통과다.
+actual image350/payload9b8e9c8/pair365 유지·전역 부착/host/NET/DB/Unknown 변경0·보존35DB 접촉0이다.
+다음 P1-O3 original parent/namespace·전체 driver mapping·실제 exclusive issuer/current·운영 CRI 구현/
+actual 집행·물리 반환·같은 비영 중앙 정산/멀티노드 → 동일 P2/P3·고정 RC다. 첫 배포판 미완료다.
+
+**이력 개발 v0.386 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 2026-10-07 KST, 기준 `df741b5`/개발 v0.386/DB schema062.
 [설계](../../design/runtime-gpu-create-start-v0386.md)/[검증](../../evidence/runtime-gpu-create-start-v0386-2026-10-07.json).

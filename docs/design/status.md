@@ -1,4 +1,29 @@
-# v0.386 현재 구현 — 원래 GPU Create → Start와 transport 시작 경합
+# v0.387 현재 구현 — GPU 관리 cgroup 경계와 실제 미부착 verifier
+
+2026-10-07 KST, 기준 `c7d8049`/개발 v0.387/DB schema062.
+[설계](runtime-device-boundary-v0387.md)/[검증](../evidence/runtime-device-boundary-v0387-2026-10-07.json).
+실제 allocator의 집행 primitive인 GPU major별 관리 parent ancestry 정책과 원래 프로그램의 member
+effective 상속 readback을 구현했다. 같은 BpfDeviceKernel을 재사용하고 root/default-positive grant·
+새 ownership store/키/journal operation/회계기는 추가하지 않았다. 기존 member installer에는 자동 연결하지 않는다.
+고정 source1,221·관련11파일 **659 수집/실행/통과**·실패/오류/skip0·비중복333/326 원래 두
+Popen exit0·source 전후 동일·212.183초다. 전체405파일 **10,069는 수집만**이다.
+새 wheel-only96/96·제품 module213 새 prefix·fresh offline7/31/entrypoint27/payload594·공식 로컬
+API/CLI/worker 재시작6/dump restore·clean mypy518/Ruff·format1,052·보호63/11/45/native62/history를 확인했다.
+초기310의 TEST bytecode 길이1실패→310/310·추가readback321/321·sandbox fresh PG 시작 실패와
+새 격리 fixture offline 성공을 보존한다. 초기/설치 수는 최종659에 합산하지 않는다. PG 실패의 정확한 원인은 미확정이다.
+actual17:32 UTC의 동일 UID/boot/helper 읽기 전용 조회는 TITAN RTX/GB10·Default mode·각 driver와
+major195·235/195·500을 확인했다. nvidia-smi driver query는 no-driver-open 증거가 아니다.
+17:34 UTC 두 실제 kernel의 map-free 프로그램4 LOAD/INFO·FD닫기·**미부착** verifier 수용이다.
+parent ID는 TEST 상수이며 actual ancestry/access 집행·GPU allocation/current/독립 fence/반환·중앙
+정산·P2/P3/RPO/RTO/RC/첫 배포판 완료가 아니다. actual image350/payload9b8e9c8/pair365 유지다.
+host/전역GPU부착/CNI/NET/RBAC/DB/Unknown 변경0·보존35DB 접촉0이다. v386 미재현 최초 source
+Begin 거절은 실제 반복 시작 안정성 조건에 남긴다. 다음 **P1-O3 original parent/host namespace/
+전체 driver mapping·실제 exclusive issuer/current·원래 journal effect/result·운영 kubelet/native ingress**
+구현 → 영향 대조 후 actual 부착/access/FD 우회·deadline/철회/race/restart·물리 반환 → 같은 적격
+실행의 비영 중앙 usage/release/원장/Credit·멀티노드 → 동일 actual P2/P3·고정 RC다.
+전역 GPU 경계의 Operator/plugin/exporter·host GPU 이용자 영향은 구체적으로 대조하며 동일 host 조합 승인을 반복하지 않는다.
+
+# v0.386 이력 — 원래 GPU Create → Start와 transport 시작 경합
 
 2026-10-07 KST, 기준 `df741b5`/개발 v0.386/DB schema062.
 [설계](runtime-gpu-create-start-v0386.md)/[검증](../evidence/runtime-gpu-create-start-v0386-2026-10-07.json).

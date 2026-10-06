@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.386 원래 GPU Create → Start와 시작 경합 검증
+## v0.387 kernel ancestry boundary/readback 검증
+
+[설계](../../design/runtime-device-boundary-v0387.md)/[검증](../../evidence/runtime-device-boundary-v0387-2026-10-07.json).
+최종 `/tmp/gp387.FLT8V9iS`의 original session27377/두 Popen2102465·2102466을 유지했다.
+고정 source1,221·11파일659 비중복333/326 모두 수집/실행/통과·실패/오류/skip0·source 동일·212.183초다.
+전체405파일10,069는 수집만이다. 초기310의 TEST bytecode 길이1실패·corrected310/310·readback321/321은
+최종659에 합산하지 않는다. bytecode/access/helper/effective loss 및 재시작은 TEST 모델이다.
+actual17:32 UTC hardware/control query와17:34 UTC 두 node의 map0/미부착 verifier LOAD4·FD닫기를
+구분한다. verifier parent ID는 TEST 상수다. 실제 상속/access 집행·allocator/물리 반환/정산 증거가 아니다.
+fresh offline 최초 session1500은 새 /tmp PG start exit1 후 정상 종료/cleanup이며 정확한 원인은 미확정이다.
+새 `/tmp/gp387offline.5kDvKt6A` session60521은7제품/31의존성/27entrypoint/594payload·공식 로컬
+API/CLI/worker 재시작6/dump restore 통과다. 별도 wheel-only session80355는96/96·제품 module213
+새 prefix이고 development product bridge는 없다. 설치 수를 최종659에 합산하지 않는다.
+clean mypy518/Ruff·format1,052·보호63/11/45/native62/history가 통과했고 보존35DB·managed DB 접촉0이다.
+public JSON의 닫힌 참조 SHA/원래 JUnit/terminal/소스 불변성을 확인한다. 이미 종료한 handle을 재기동하지 않는다.
+다음 actual original parent/issuer/current·운영 CRI·부착/access/FD 우회/deadline/race/restart/반환과
+동일 비영 중앙 정산/멀티노드 → 동일 actual P2/P3·고정 RC다. v386 source 반복 시작 미완료 조건도 유지한다.
+
+## v0.386 이력 — 원래 GPU Create → Start와 시작 경합 검증
 
 2026-10-07 KST, 기준 `df741b5`/개발 v0.386/DB schema062.
 [설계](../../design/runtime-gpu-create-start-v0386.md)/[검증](../../evidence/runtime-gpu-create-start-v0386-2026-10-07.json).

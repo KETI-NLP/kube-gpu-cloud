@@ -1,7 +1,8 @@
 """Fixed cgroup-v2 character-device BPF policy; not allocation/release authority.
 
-Privileged provisioning supplies an owned cgroup FD. No wildcard, maps, helper,
+Privileged provisioning supplies an owned cgroup FD. No wildcard, maps,
 detach, replace/override, caller instructions, new store or automatic retry.
+DevicePolicy has no helpers; DeviceBoundaryPolicy has one ancestry-read helper.
 The installer MUST retain intent before attach and original program identity
 before reporting success. Open GPU FDs/context/DMA are NOT revoked by this hook.
 """
@@ -19,6 +20,7 @@ from dataclasses import asdict, dataclass
 PROG_TYPE = 15  # BPF_PROG_TYPE_CGROUP_DEVICE
 ATTACH_TYPE = 6  # BPF_CGROUP_DEVICE
 ALLOW_MULTI = 2  # Never ALLOW_OVERRIDE or REPLACE.
+QUERY_EFFECTIVE = 1  # Read inherited programs, never attachment flags.
 MAX_PROGRAMS = 64
 CGROUP2_MAGIC = 0x63677270
 
@@ -160,7 +162,9 @@ class BpfDeviceKernel:
 
     @contextmanager
     def loaded(self, policy):
-        check(type(policy) is DevicePolicy)
+        from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+
+        check(type(policy) in {DevicePolicy, DeviceBoundaryPolicy})
         instructions = ctypes.create_string_buffer(policy.instructions)
         license = ctypes.create_string_buffer(b"GPL\x00")
         raw = struct.pack(
@@ -198,16 +202,32 @@ class BpfDeviceKernel:
         return ProgramPin(pid, tag.hex(), loaded, owner, size)
 
     def query(self, group_fd):
+        return self._query(group_fd, effective=False)
+
+    def effective(self, group_fd):
+        """Read actual inherited programs; direct attachment alone is not enough."""
+        return self._query(group_fd, effective=True)
+
+    def _query(self, group_fd, *, effective):
+        check(type(effective) is bool)
         self.group(group_fd)
         ids = (ctypes.c_uint32 * MAX_PROGRAMS)()
         _, raw = self._call(
             16,
             struct.pack(
-                "=IIIIQII", group_fd, ATTACH_TYPE, 0, 0, ctypes.addressof(ids), MAX_PROGRAMS, 0
+                "=IIIIQII",
+                group_fd,
+                ATTACH_TYPE,
+                QUERY_EFFECTIVE if effective else 0,
+                0,
+                ctypes.addressof(ids),
+                MAX_PROGRAMS,
+                0,
             ),
         )
         flags, count = struct.unpack_from("=I", raw, 12)[0], struct.unpack_from("=I", raw, 24)[0]
         check(count <= MAX_PROGRAMS)
+        check(not effective or flags == 0)
         values = tuple(ids[:count])
         check(all(0 < pid < 2**32 for pid in values) and len(set(values)) == len(values))
         return flags, values
@@ -238,4 +258,22 @@ class BpfDeviceKernel:
             os.close(fd)
         flags, programs = self.query(group_fd)
         check(flags == ALLOW_MULTI and pin.program_id in programs)
+        return pin
+
+    def current_effective(self, ancestor_fd, group_fd, pin):
+        """Same original program must remain attached AND effective for the member.
+
+        The caller holds the ORIGINAL FDs and cooperating journal lease through
+        this read and its effect. This does not pin paths/namespaces/ownership,
+        identify an allocation, revoke existing FDs, or certify physical return.
+        No cached result, recovery adoption, attachment or fallback query.
+        """
+        ancestor, member = self.group(ancestor_fd), self.group(group_fd)
+        check(ancestor != member)
+        self.current(ancestor_fd, pin)
+        for _ in range(2):
+            _, programs = self.effective(group_fd)
+            check(pin.program_id in programs)
+        self.current(ancestor_fd, pin)
+        check(self.group(ancestor_fd) == ancestor and self.group(group_fd) == member)
         return pin
