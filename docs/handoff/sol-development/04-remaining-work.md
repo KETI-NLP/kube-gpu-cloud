@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.384 우선 진행
+## v0.385 우선 진행
+
+[설계](../../design/runtime-gpu-start-rpc-v0385.md)/[검증](../../evidence/runtime-gpu-start-rpc-v0385-2026-10-07.json).
+같은 original plan/creator/lease의 GPU StartContainer sender를 구현했다. 두 client/32호출의 단일
+attempt·worker 전 no-IO·응답 유실/재시작 거절·source/full factory의 로컬 TEST native 거절을 확인한다.
+관련244 수집/실행/통과·실패/오류/skip0·원래 두 프로세스 종료/소스 불변·새 설치24/24다.
+전체9,926은 수집만이다. 이전/초기/설치 수를 최종244에 합산하지 않는다. 응답/소켓/metadata를 실제 GPU/v5/
+운영 kubelet/P2/P3/RC 수용으로 올리지 않는다. actual/보존35DB 변경0·첫 배포판 미완료다.
+다음 P1-O3 필수는 실제 GPU allocation issuer/current provider 및 원래 승인된 CreateContainer
+입력→운영 설치/kubelet CRI 진입점의 구현·기존 source/journal/중앙 현재성 연결·실패/경쟁/유실/
+재시작 시험이다. 이어 same 독립 GPU deadline/fence/physical release·비영 usage/release/원장/Credit·
+멀티노드 → 동일 offline P2 공식 API/CLI/worker → actual P3 복구/RPO/RTO·고정 RC다.
+새 authority/회계기/과거 raw 소급/Unknown/새 DB·tenant 우회/선택 기능/동일 host 승인 반복 없음이다.
+
+## v0.384 이력
 
 [설계](../../design/runtime-gpu-plan-creator-v0384.md)/[검증](../../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
 원래 pre-CID plan/store→같은 retained GPU lease와 검증된 최초 OCI bundle의 로컬 조립을 구현했다.

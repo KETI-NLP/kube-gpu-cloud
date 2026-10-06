@@ -308,6 +308,7 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
     def __init__(self, owner, target, *, _seal=None):
         self._bound = self._bound_pin = None
         self._execution = self._execution_pin = None
+        self._start_rpc = None
         super().__init__(owner, target, _seal=_seal)
 
     def _current(self):
@@ -331,6 +332,21 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
         check(canonical(binding.model_dump(mode="json")) == self.target.binding_json)
         check(canonical(planned) == self.target.allocation_json)
         check(aware(start_before) == self.target.start_before)
+
+    def retain_start_rpc(self, client):
+        """One retained installation client, before IO; not a native intent.
+
+        Different client objects cannot queue duplicate admission against the
+        same plan. This metadata latch never grants current or frees effects.
+        """
+        from gpu_platform_agent.runtime_gpu_rpc import OriginalGPUStartRPC
+
+        check(os.getpid() == self.owner.pid)
+        with self.owner.metadata:
+            self._current()
+            check(type(client) is OriginalGPUStartRPC and client.lease is self)
+            check(self._start_rpc is None)
+            self._start_rpc = client
 
     def bind_original(self, plan, target):
         """Called ONLY by the same original plan's existing first install path."""

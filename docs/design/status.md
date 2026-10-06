@@ -1,4 +1,27 @@
-# v0.384 현재 구현 — 원래 pre-CID/store와 검증된 OCI bundle 연결
+# v0.385 현재 구현 — 같은 creator의 GPU StartContainer 전송
+
+2026-10-07 KST, 기준 `9559b67`, 개발 제품 v0.385/DB schema062.
+[설계](runtime-gpu-start-rpc-v0385.md)/[검증](../evidence/runtime-gpu-start-rpc-v0385-2026-10-07.json).
+승인된 원래 StartContainer bytes/CID·Unix destination을 같은 pre-CID GPU plan/creator lease에
+연결했다. 두 client/32호출의 단일 metadata attempt·worker 시작 전 no-IO·응답 유실/재시작 거절을
+유지한다. 빈 응답은 권위가 아니며 원래 Go store/source/현재성을 별도로 검사한다. source→full
+OCI factory→TEST native 거절1·node/journal0 proof를 privacy wrapper 밖에서 확인한다.
+새 allocator/current/fence/반환 권위·journal·회계기 없다. CPU wire와 원래 CRI descriptor는 보존한다.
+초기21/21·24/24는 최종에 합산하지 않는다. 고정 source1,217/전체403파일9,926은 수집만이다.
+관련11파일 **244 수집/실행/통과**·실패/오류/skip0·비중복122/122 원래 Popen 모두 exit0·source 전후
+동일·524.210초다. 새 wheel-only24/24·제품 module320 prefix를 확인했다. 이전/초기/설치 결과를
+최종244에 합산하지 않으며 새 소스의 전수 실행/통과는 미수행이다.
+mypy 비증분516/Ruff·format1,048·보호63/11/45/native62/history·fresh offline7/31/entrypoint27/payload592,
+공식 로컬 API/CLI/worker 재시작6·dump restore를 확인했다. TEST gRPC server는 held Go daemon
+자체가 아니며 socket/응답은 same-wire peer/v5 설치/실제 GPU/P2/P3/RPO/RTO/RC 증거가 아니다.
+문서268요구/11hash/3,865설계 링크/1,609인계 링크·47닫힌 참조 SHA·diff 검사를 통과했다.
+actual 접촉/host/NET/GPU/DB/Unknown 변경0·보존35DB0·image350/payload9b8e9c8/pair365 유지다.
+다음 **P1-O3 실제 GPU allocation issuer/current provider와 승인된 CreateContainer→운영 설치/
+kubelet CRI 연결 구현·실패/경쟁/재시작** → same 독립 GPU 집행/반환·비영 중앙 정산·멀티노드
+→ 동일 P2 공식 여정 → actual P3/고정 RC다. 첫 배포판 미완료·Unknown/새 DB·tenant 우회/
+동일 승인 반복/선택 기능 없음이다.
+
+# v0.384 이력 — 원래 pre-CID/store와 검증된 OCI bundle 연결
 
 2026-10-07 KST, 기준 `485aa78`, 개발 제품 v0.384/DB schema062.
 [설계](runtime-gpu-plan-creator-v0384.md)/[검증](../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).

@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.384 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.385 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-gpu-start-rpc-v0385.md)/[검증](../../evidence/runtime-gpu-start-rpc-v0385-2026-10-07.json).
+승인된 GPU StartContainer를 원래 creator/plan/lease에 연결했다. 단일 client admission·worker 전
+no-IO·원래 source/current·응답 유실 후 거절을 유지하고 응답/소켓을 GPU/v5 권위로 올리지 않는다.
+관련244 수집/실행/통과·원래 두 프로세스 종료/소스 불변·새 설치24/24·module320 prefix를 확인했다.
+전체9,926은 수집만이다. 초기/이전/설치 결과를 최종244에 합산하지 않는다. fresh offline 공식 로컬 여정/복구·정적/
+보존 검사는 통과했으며 actual GPU/P2/P3/RC가 아니다. actual/보존35DB 변경0·첫 배포판 미완료다.
+다음 실제 GPU issuer/current provider·승인된 CreateContainer→운영 설치/kubelet CRI 구현/시험
+→ same 독립 GPU 집행/반환·비영 정산/멀티노드 → 동일 P2/P3·고정 RC다.
+
+**이력 개발 v0.384 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-gpu-plan-creator-v0384.md)/[검증](../../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
 원래 pre-CID 계획/store 원문과 같은 creator GPU lease·검증된 최초 OCI bundle을 연결했다.

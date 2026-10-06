@@ -1,4 +1,4 @@
-"""Pinned CRI v1 CPU sandbox wire only; no RPC, ownership or native authority."""
+"""Pinned CRI v1 installation wire only; no RPC, ownership or native authority."""
 
 import hashlib
 from importlib.resources import files
@@ -18,12 +18,21 @@ for _file in descriptor_pb2.FileDescriptorSet.FromString(_raw).file:
 
 
 def message(name):
-    require(name in {"RunPodSandboxRequest", "RunPodSandboxResponse"})
+    require(
+        name
+        in {
+            "RunPodSandboxRequest",
+            "RunPodSandboxResponse",
+            "StartContainerRequest",
+            "StartContainerResponse",
+        }
+    )
     return message_factory.GetMessageClass(_pool.FindMessageTypeByName("runtime.v1." + name))
 
 
 def decode(raw, name):
-    require(type(raw) is bytes and 0 < len(raw) <= MAX_WIRE)
+    require(type(raw) is bytes and len(raw) <= MAX_WIRE)
+    require(bool(raw) or name == "StartContainerResponse")
     try:
         value = message(name).FromString(raw)
     except DecodeError:
@@ -57,3 +66,16 @@ def sandbox_response(raw):
     value = decode(raw, "RunPodSandboxResponse")
     sha(value.pod_sandbox_id)
     return value.pod_sandbox_id  # Metadata ONLY, never native/Ready/fence proof.
+
+
+def start_request(raw, *, container_id):
+    """Installation-approved original CID, not arbitrary incoming CRI routing."""
+    sha(container_id)
+    value = decode(raw, "StartContainerRequest")
+    require(value.container_id == container_id)
+    return value
+
+
+def start_response(raw):
+    """Empty canonical CRI response; deliberately returns no authority verdict."""
+    decode(raw, "StartContainerResponse")

@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.384 original plan/store와 최초 OCI bundle 검증
+## v0.385 original GPU Start RPC 검증
+
+[설계](../../design/runtime-gpu-start-rpc-v0385.md)/[검증](../../evidence/runtime-gpu-start-rpc-v0385-2026-10-07.json).
+root `/tmp/gp385.53WF7jub`의 초기21/21·24/24는 최종에 합산하지 않는다. 고정 source1,217에서
+관련11파일244의 비중복122/122 원래 Popen 모두 exit0·수집/실행/통과·실패/오류/skip0·source 전후
+동일·524.210초다. 새 wheel-only24/24·제품 module320의 새 prefix를 확인했다. 초기/이전/설치 수를
+최종244에 합산하지 않는다.
+전체403파일9,926은 수집만이다. kernel/Go original source와 Unix gRPC를 쓰지만 TEST Python server는
+held Go daemon 자체가 아니다. full source→OCI factory→TEST native 거절 proof를 wrapper 밖에서
+확인해 조기 실패를 통과로 삼지 않는다. 실제 GPU/native/중앙/current/mount는 TEST fixture다.
+mypy `--no-incremental`516/Ruff·format1,048·보호63/11/45/native62/history를 확인했다.
+fresh offline7/31/entrypoint27/payload592·공식 로컬 worker 재시작6/dump restore는 actual P2/P3/
+RPO/RTO/RC가 아니다. actual/보존35DB 접촉0·다음 실제 issuer/current와 CreateContainer→운영 CRI
+연결·same 독립 GPU 집행/정산/멀티노드 → 동일 P2/P3/고정 RC다.
+
+## v0.384 이력 — original plan/store와 최초 OCI bundle 검증
 
 [설계](../../design/runtime-gpu-plan-creator-v0384.md)/[검증](../../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
 최종 root `/tmp/gp384final.FRO9jmB5`, 탐색 실패 원본 `/tmp/gp384.RQQpxrhP`를 보존한다.
