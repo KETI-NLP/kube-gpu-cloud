@@ -209,7 +209,14 @@ class InitialBundle:
 
     def plan_check(self, raw):
         check(self.plan.target.sha256 == self.target.sha256 and not self.plan.diagnostic)
-        OCIDeadline(self.plan, "/system.slice/" + self.plan.service).spec(raw)
+        OCIDeadline(self.plan, self.plan.anchor_group).spec(raw)
+        if self.plan.gpu_managed:
+            from gpu_platform_agent.runtime_gpu_fd_policy import inspect
+
+            inspect(
+                decode_json(raw, "managed GPU OCI"),
+                self.target.binding.nodes[self.target.rank].architecture,
+            )
 
 
 def prepare_bundle(
@@ -224,6 +231,7 @@ def prepare_bundle(
     api,
     directory,
     anchor_sha256,
+    gpu_managed=False,
 ):
     """Compile first config from approved inputs, without caller OCI/argv/env.
 
@@ -243,7 +251,7 @@ def prepare_bundle(
             and directory != image.root
             and not image.root.startswith(directory + "/")
         )
-        plan = DeadlinePlan(target, anchor_sha256)
+        plan = DeadlinePlan(target, anchor_sha256, gpu_managed=gpu_managed)
         approval = GPUSpec.prepare(
             target,
             allocation,
@@ -285,7 +293,7 @@ def prepare_bundle(
                     {"type": n} | ({"path": network_namespace} if n == "network" else {})
                     for n in sorted(NAMESPACES)
                 ],
-                "cgroupsPath": OCIDeadline(plan, "/system.slice/" + plan.service).group,
+                "cgroupsPath": OCIDeadline(plan, plan.anchor_group).group,
                 "devices": [
                     {
                         "path": n.path,
@@ -319,11 +327,17 @@ def prepare_bundle(
                 },
             },
         }
+        if plan.gpu_managed:
+            from gpu_platform_agent.runtime_gpu_fd_policy import fd_export_policy
+
+            body["linux"]["seccomp"] = fd_export_policy(
+                target.binding.nodes[target.rank].architecture
+            )
         raw = canonical(body)
         check(len(raw) <= 1048576)
         final = replace(target, spec_sha256=hashlib.sha256(raw).hexdigest())
         plan = replace(plan, target=final)
-        check(plan.service == DeadlinePlan(target, anchor_sha256).service)
+        check(plan.service == DeadlinePlan(target, anchor_sha256, gpu_managed=gpu_managed).service)
         approval = replace(approval, target_sha256=final.sha256)
         approval.spec(raw, final)
         parent, name = directory.rsplit("/", 1)
@@ -564,7 +578,7 @@ def _create_node(
             root_pin=root_pin,
             bundle=bundle.directory,
             bundle_pin=bundle.directory_pin,
-            oci_deadline=OCIDeadline(bundle.plan, "/system.slice/" + bundle.plan.service),
+            oci_deadline=OCIDeadline(bundle.plan, bundle.plan.anchor_group),
             gpu_spec=bundle.gpu_spec,
             cri=cri,
         )

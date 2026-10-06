@@ -47,7 +47,7 @@ class RuntimeDeviceInstaller:
                 reader.plan.sha256,
                 policy.sha256,
             )
-            self.path = "/sys/fs/cgroup/system.slice/" + reader.plan.service
+            self.path = "/sys/fs/cgroup" + reader.plan.anchor_group
         except Exception:
             raise DeviceInstallError() from None
 
@@ -100,7 +100,8 @@ class RuntimeDeviceInstaller:
             policy = DevicePolicy(()) if deny else self.policy
             with self.authority.lease(self.target, operation) as lease:
                 if not deny and (
-                    self.authority.gpu_allocation_issuer is not None
+                    self.reader.plan.gpu_managed
+                    or self.authority.gpu_allocation_issuer is not None
                     or self.authority.journal.state().get("gpu_allocation_attempt") is not None
                 ):
                     check(allocation_issuer is not None)

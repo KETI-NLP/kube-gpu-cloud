@@ -11,9 +11,6 @@ import os
 import stat
 from dataclasses import asdict
 
-from gpu_platform_evidence import digest
-from gpu_platform_evidence.allocation_lifecycle import NodeScope
-
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
 from gpu_platform_agent.oci_deadline import bounded_read
@@ -23,6 +20,7 @@ from gpu_platform_agent.runtime_creator_lease import (
 )
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_policy
+from gpu_platform_agent.runtime_gpu_slice import managed_parent
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle
 from gpu_platform_agent.scoped_runc import file_bytes, opened
 from gpu_platform_agent.strict_json import decode_json
@@ -40,18 +38,6 @@ def check(value):
 
 def group_record(original):
     return {k: v for k, v in asdict(original).items() if k != "group"}
-
-
-def managed_parent(scope):
-    """Dedicated ORIGINAL installer slice; never allow a whole host slice.
-
-    Name only, NOT installation/ownership authority. The installer must create
-    and retain its original inode/lease; it cannot adopt an existing Unknown.
-    Member deadline anchors need explicit routing into this same slice.
-    """
-    check(type(scope) is NodeScope)
-    token = digest({"profile": "runtime-gpu-managed-parent/v1", "scope": asdict(scope)})
-    return "/system.slice/gpu-platform-gpu-" + token + ".slice"
 
 
 class OriginalGPUKernelCustody:
@@ -196,6 +182,8 @@ class OriginalGPUKernelCustody:
         try:
             self._original()
             native, target = node.handler.native, node.handler.native.target
+            check(node.handler.installer.plan.gpu_managed)
+            check(node.handler.installer.plan.anchor_group.startswith(self.parent.group + "/"))
             self.lease._target(target)
             check(target.scope == self.lease.owner.scope)
             check(native.gpu_spec.target_sha256 == target.sha256)

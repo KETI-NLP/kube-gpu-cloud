@@ -74,7 +74,7 @@ class RuntimeHandler:
         check(self.installer.plan.target.sha256 == self.target_sha256)
         oci = self.native.oci_deadline
         check(type(oci) is OCIDeadline and oci.plan.sha256 == self.plan_sha256)
-        check(oci.parent_group == "/system.slice/" + self.installer.plan.service)
+        check(oci.parent_group == self.installer.plan.anchor_group)
         check(self.authority.allocation_head_reader is self.head_reader)
         check(self._head_policy() == self.head_policy)
         check(

@@ -1,4 +1,28 @@
-# v0.388 현재 구현 — 원래 GPU grant/Open과 allocation-current 하위 경로
+# v0.389 현재 구현 — 전용 GPU slice routing과 controller grant 연결
+
+2026-10-07 KST, 기준 `33dc943`/개발 v0.389/DB schema062.
+[설계](runtime-gpu-slice-v0389.md)/[검증](../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
+명시적 관리 경로의 plan→첫 OCI/compiler·handoff→native/handler/device→bootstrap 복구를 연결했다.
+systemd 계층 이름을 보정하고 legacy/CPU bytes·plan·receipt를 자동 승격하지 않는다.
+trusted controller allow는 같은 original issuer/Attempt/grant/Open/source로 들어가며 mTLS 응답 계약도 보정했다.
+plain allow/요청 supplied issuer는 거절·Owned deny는 새 admission 없이 기존 claim/Open/Unknown을 보존한다.
+고정 source1,229·관련33파일 **1,503 수집/실행/통과**·실패/오류/skip0이다.
+비중복488/482/223/310의 원래 네 Popen 모두 exit0·소스 전후 동일·546.786초다.
+전체408파일 **10,193은 수집만**이며 전체 실행/통과0이다.
+새 wheel-only124/124·제품 module325 새 prefix·fresh offline7/31/27entrypoint/599payload와
+공식 로컬 API/CLI/worker 재시작6/dump restore·Ruff/format1,060·clean mypy523·보호63/11/45/native62/history 통과다.
+최초 설치는 TEST scripts namespace 누락의 수집 오류/제품 실행0이며 TEST helper만 보정했다.
+개발 제품 경로 혼입 없이 재검증했고 예비·설치 결과는 최종 관련 수에 합산하지 않는다.
+TEST import 정렬 전 같은 제품의 별도 관련1,503/1,503·802.624초도 따로 보존하며 합산하지 않는다.
+actual18:47 UTC GET-only preflight·개발 host read-only Service.Slice 조회만 추가했으며 pilot exec/설치0이다.
+보존35DB/NET/RBAC/DB/Unknown 변경0·actual image350/payload9b8e9c8/pair365 유지다.
+다음 **P1-O3 원래 parent/creator/root boundary installer·intent/result/실패 보존/원래 복구**와 실제
+creator placement·이 slice/issuer 공급·운영 kubelet/native/OS-current·FD-export/멀티노드 호환성이다.
+그 뒤 actual 집행/철회/race/restart/전체 물리 반환→same 비영 중앙 정산/멀티노드→동일 actual P2/P3/고정 RC다.
+fixture/단순 slice 생성/FD 부재/ACK를 실제 allocation/fence/반환/배포 수용으로 올리지 않는다.
+동일 host 승인 반복·새 회계기·선택 기능 없음·첫 팀 배포판 미완료다.
+
+# v0.388 이력 — 원래 GPU grant/Open과 allocation-current 하위 경로
 
 2026-10-07 KST, 기준 `8684385`/개발 v0.388/DB schema062.
 [설계](runtime-gpu-allocation-v0388.md)/[검증](../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).

@@ -111,6 +111,7 @@ def handoff_bundle(
     directory_pin,
     expected_spec_sha256,
     anchor_sha256,
+    gpu_managed=False,
 ):
     """Input from the installed sole creator, NOT a shim argv-selected provider.
 
@@ -167,7 +168,7 @@ def handoff_bundle(
                     program=program,
                     image=image,
                 )
-                plan = DeadlinePlan(final, anchor_sha256)
+                plan = DeadlinePlan(final, anchor_sha256, gpu_managed=gpu_managed)
                 pins = tuple(
                     (m["source"], source_pin(m["source"]))
                     for m in decode_json(approval.mounts_json.encode(), "managed mounts")
@@ -175,7 +176,11 @@ def handoff_bundle(
                 )
                 net = network_pin(network_namespace)
                 approval.spec(raw, final, bundle=directory)
-                OCIDeadline(plan, "/system.slice/" + plan.service).spec(raw)
+                OCIDeadline(plan, plan.anchor_group).spec(raw)
+                if plan.gpu_managed:
+                    from gpu_platform_agent.runtime_gpu_fd_policy import inspect
+
+                    inspect(body, final.binding.nodes[final.rank].architecture)
                 check(body["process"]["terminal"] is False)
                 check(
                     sorted(body["process"]["env"], key=lambda item: item.split("=", 1)[0])

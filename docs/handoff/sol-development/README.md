@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.388 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.389 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+2026-10-07 KST, 기준 `33dc943`.
+[설계](../../design/runtime-gpu-slice-v0389.md)/[검증](../../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
+전용 GPU anchor routing·원래 OCI/compiler/handoff/설치/복구와 controller→allocator를 연결했다.
+systemd 이름 계층/mTLS 응답 계약을 보정하고 legacy/CPU/기존 원문을 소급 변경하지 않는다.
+관련1,503 수집/실행/통과·실패/오류/skip0·원래 네 프로세스 exit0·소스 불변·546.786초다.
+전체10,193은 수집만·새 actual preflight는 GET-only/exec0이다.
+새 wheel-only124/124·제품 module325 새 prefix·공식 로컬 offline 여정/복구·정적/보호 검사 통과다.
+최초 설치 TEST namespace 수집 오류는 제품 실행0으로 보존하고 개발 제품 경로 없이 보정했다.
+다음 original parent/creator/root installer·intent/result/실패 보존/복구·실제 wiring/CRI/native-current와
+actual GPU 집행/전체 반환·same 비영 중앙 정산/멀티노드→동일 actual P2/P3/RC다. 첫 배포판 미완료다.
+동일 host 승인 반복/새 회계기/Unknown·보존35DB 우회 없음이다.
+
+**이력 개발 v0.388 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 2026-10-07 KST, 기준 `8684385`.
 [설계](../../design/runtime-gpu-allocation-v0388.md)/[검증](../../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).

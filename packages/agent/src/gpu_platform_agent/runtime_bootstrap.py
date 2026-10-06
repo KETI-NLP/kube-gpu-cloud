@@ -180,6 +180,11 @@ def retain(handler, *, key_file):
                 "plan_sha256": handler.plan_sha256,
                 "custody_sha256": handler.custody_sha256,
                 "source_policy": None if sandbox else source_policy(handler.head_reader),
+                **(
+                    {"gpu_managed": True}
+                    if not sandbox and handler.installer.plan.gpu_managed
+                    else {}
+                ),
                 **({} if native.gpu_spec is None else {"gpu_spec": native.gpu_spec.record()}),
                 **({} if not sandbox else {"sandbox_spec": native.sandbox_spec.record()}),
                 **({} if native.cri is None else {"cri": native.cri.record()}),
@@ -260,7 +265,8 @@ def load(directory, expected_sha256):
             + (" original_shim" if "original_shim" in body else "")
             + (" sandbox_permissions" if "sandbox_permissions" in body else "")
             + (" sandbox_native_installation" if "sandbox_native_installation" in body else "")
-            + (" sandbox_source_receipt" if "sandbox_source_receipt" in body else ""),
+            + (" sandbox_source_receipt" if "sandbox_source_receipt" in body else "")
+            + (" gpu_managed" if "gpu_managed" in body else ""),
         )
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
@@ -268,6 +274,8 @@ def load(directory, expected_sha256):
         check(public_key(key) == body["public_key"])
         verify_signed(envelope, body["public_key"], DOMAIN)
         sandbox = "sandbox_spec" in body
+        if "gpu_managed" in body:
+            check(body["gpu_managed"] is True and not sandbox and "gpu_spec" in body)
         if sandbox:
             check("gpu_spec" not in body and "cri" in body and "original_shim" in body)
             check(body["source_policy"] is None)
@@ -286,7 +294,9 @@ def load(directory, expected_sha256):
             target_data["start_before"] = datetime.fromisoformat(target_data["start_before"])
             target = RuntimeTarget(**target_data)
             check(target.record() == body["target"])
-            plan = DeadlinePlan(target, body["anchor_sha256"])
+            plan = DeadlinePlan(
+                target, body["anchor_sha256"], gpu_managed=body.get("gpu_managed", False)
+            )
             check(plan.sha256 == body["plan_sha256"])
         check(target.sha256 == body["target_sha256"])
         if "sandbox_source_receipt" in body:
@@ -314,9 +324,7 @@ def load(directory, expected_sha256):
             **body["native"],
             root_pin=DirectoryPin(**body["root_pin"]),
             bundle_pin=DirectoryPin(**body["bundle_pin"]),
-            oci_deadline=None
-            if plan is None
-            else OCIDeadline(plan, "/system.slice/" + plan.service),
+            oci_deadline=None if plan is None else OCIDeadline(plan, plan.anchor_group),
             gpu_spec=gpu_spec,
             cri=cri,
             sandbox_spec=SandboxSpec.from_record(body["sandbox_spec"]) if sandbox else None,

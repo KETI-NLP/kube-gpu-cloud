@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.388 원래 allocator/current·parent·Known 검증
+## v0.389 전용 routing/controller 검증
+
+[설계](../../design/runtime-gpu-slice-v0389.md)/[검증](../../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
+최신 `/tmp/gp389final.OYnSyWtE` session40353/Popen2169700..2169703의 고정 source1,229·관련33파일
+1,503은 전부 수집/실행/통과·실패/오류/skip0다. 비중복488/482/223/310의 원래 네 Popen 모두
+exit0·source 전후 동일·546.786초이며 unique JUnit/terminal/log SHA를 확인했다.
+전체408파일10,193은 수집만/실행·통과0이다. 관측 progress가 아닌 실제 terminal/JUnit으로 집계했다.
+새 `/tmp/gp389finaloffline.Mhl9BD4T` offline session74533은7제품/31의존성/27entrypoint/599payload·
+공식 로컬 API/CLI/worker 재시작6/dump restore를 새 /tmp PG에서 통과했다. 설치 session66001은
+124/124·실패/오류/skip0·제품 module325 모두 새 prefix이며 development product bridge는 없다.
+최초 설치 session54677은 TEST scripts namespace 누락으로 수집 exit2/제품 실행0이었다.
+TEST 인증서 helper namespace만 명시적으로 노출해 보정하고 실패 log/JUnit/terminal도 보존했다.
+Ruff/format1,060·clean mypy523·보호63/11/45/native62/history 검사가 통과했다.
+이전 `/tmp/gp389.N00G6zqH` session19525/Popen2148923..2148926도 관련1,503/1,503·802.624초지만
+최종 TEST import 정렬 전 별도 source다. 제품은 동일하고 최종 source 차이는 TEST import 정렬 한 파일뿐이다.
+이전 offline/예비/설치 수는 최신 관련1,503에 합산하지 않는다. 종료된 원래 handle은 재기동하지 않는다.
+예비19의handoff fixture1실패·25의파일명 fixture5실패→25/25, 추가 mTLS wire1실패→26/26을 보존한다.
+예비 정적 type narrowing1오류와 TEST Ruff I001을 보정했다. 기존 source/원래 grant 이후 응답 계약 실패를 따로 구분한다.
+actual18:47 UTC GET-only preflight/exec0·개발 host journald Service.Slice 두 번의 read-only 조회는
+실제 GPU/root 설치·fence/물리 반환/정산/P2/P3/RC 수용이 아니다. 이전 FD census를 갱신하지 않았다.
+다음 original parent/creator/root installer·intent/result/원래 복구와 actual placement/CRI/native/OS-current,
+FD-export/멀티노드 호환성·실제 집행/철회/race/restart/반환→same 정산/멀티노드→동일 P2/P3/RC다.
+
+## v0.388 이력 — 원래 allocator/current·parent·Known 검증
 
 [설계](../../design/runtime-gpu-allocation-v0388.md)/[검증](../../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
 최신 고정 source1,227의 `/tmp/gp388owned.2D9vhaMJ` original session61358와 Popen2135013..2135016을

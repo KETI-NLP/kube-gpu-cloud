@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.388 우선 진행
+## v0.389 우선 진행
+
+[설계](../../design/runtime-gpu-slice-v0389.md)/[검증](../../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
+전용 GPU slice의 plan/OCI/compiler/handoff/설치/복구 경로와 controller→원래 allocator를 연결했다.
+systemd 이름 계층과 효과 후 mTLS 응답 실패를 보정했다. legacy/CPU/과거 receipt는 자동 변경하지 않는다.
+관련1,503 수집/실행/통과·실패/오류/skip0·원래 네 프로세스 exit0·소스 불변·546.786초다.
+전체10,193은 수집만·actual preflight는 GET-only다.
+새 wheel-only124/124·제품 module325 새 prefix와 로컬 offline API/CLI/worker 재시작6/dump restore,
+정적/보호 검사는 통과했다. 최초 TEST namespace 설치 수집 오류는 제품 실행0으로 따로 보존한다.
+
+다음 **P1-O3 필수**는 원래 node parent/creator/root boundary installer의 intent/result·원래 inode/
+program/namespace/lease·불확실 효과/복구를 구현하는 것이다. 실제 creator placement와 이 경로/issuer
+공급·운영 kubelet ingress·독립 GPU native/OS-current·전체 driver/FD-export/멀티노드 호환성을 연결한다.
+단순 slice 생성/현재 inode/새 matching daemon을 권위로 채택하거나 Unknown을 재발급하지 않는다.
+이전 실제 GPU FD sample을 현재 권위로 올리지 않으며 기존 Pod/host service/사용자 세션의 영향·복구를
+이미 승인한 host 조합과 대조한다. 무조건 종료/whitelist/broad parent fallback은 없다.
+actual attach/access/우회/deadline/철회/race/restart/전체 context 반환→same 중앙 비영 정산/멀티노드→
+동일 actual P2→P3/RPO/RTO/고정 RC 순서다. 첫 배포판 미완료·보존35DB/Unknown 변경0이다.
+
+## v0.388 이력
 
 [설계](../../design/runtime-gpu-allocation-v0388.md)/[검증](../../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
 원래 creator/journal의 grant transaction에서만 Attempt/Open을 기록하고 같은 source/head/ACK에

@@ -100,6 +100,7 @@ class DeadlinePlan:
     anchor_sha256: str
     anchor: str = "/usr/bin/sleep"
     diagnostic: bool = False
+    gpu_managed: bool = False
 
     def __post_init__(self):
         check(
@@ -120,6 +121,13 @@ class DeadlinePlan:
         check(type(self.anchor_sha256) is str and re.fullmatch("[a-f0-9]{64}", self.anchor_sha256))
         path_parts(self.anchor)
         check(self.diagnostic or self.anchor == "/usr/bin/sleep")
+        check(type(self.gpu_managed) is bool)
+        if self.gpu_managed:
+            from gpu_platform_evidence.runtime_allocation import INTENT
+
+            check(type(self.target) is RuntimeTarget and not self.diagnostic)
+            assert isinstance(self.target, RuntimeTarget)
+            check(self.target.allocation_binding_profile == INTENT)
 
     @property
     def sha256(self):
@@ -129,6 +137,7 @@ class DeadlinePlan:
                 "anchor": self.anchor,
                 "anchor_sha256": self.anchor_sha256,
                 "diagnostic": self.diagnostic,
+                **({"gpu_managed": True} if self.gpu_managed else {}),
             }
         )
 
@@ -153,7 +162,17 @@ class DeadlinePlan:
             if name not in {"binding", "spec_sha256"}
         }
         resource["binding"] = self.target.binding.model_dump(mode="json")
+        if self.gpu_managed:
+            resource["gpu_managed"] = True
         return "gp-deadline-" + digest({"resource": resource, "diagnostic": self.diagnostic})
+
+    @property
+    def anchor_group(self):
+        if self.gpu_managed:
+            from gpu_platform_agent.runtime_gpu_slice import managed_parent
+
+            return managed_parent(self.target.scope) + "/" + self.service
+        return "/system.slice/" + self.service
 
     @property
     def service(self):
@@ -238,6 +257,7 @@ class DeadlinePlan:
             "--property=TimeoutStopSec=1s",
             "--property=Restart=no",
             "--property=Delegate=yes",
+            *(["--property=Slice=" + self.anchor_group.split("/")[-2]] if self.gpu_managed else []),
             "--property=StandardOutput=null",
             "--property=StandardError=null",
             f"--property=RuntimeMaxSec={remaining}us",
@@ -409,8 +429,10 @@ class SystemdDeadlineReader:
                 type(group) is str and group.startswith("/") and group.endswith("/" + plan.service)
             )
             path_parts("/sys/fs/cgroup" + group)
-            if type(plan.target) is SandboxExecutionTarget:
-                check(group == "/system.slice/" + plan.service)
+            if type(plan.target) is SandboxExecutionTarget or plan.gpu_managed:
+                check(group == plan.anchor_group)
+            if plan.gpu_managed:
+                check(get(root, "Service", "Slice", "s") == plan.anchor_group.split("/")[-2])
             check(get(root, "Service", "MainPID", "u") > 0)
             anchor = get(root, "Service", "ExecStart", "a(sasbttttuii)")
             check(

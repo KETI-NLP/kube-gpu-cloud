@@ -40,8 +40,8 @@ class OCIDeadline:
         check(
             len(self.parent_group) <= 4096 and self.parent_group.endswith("/" + self.plan.service)
         )
-        if type(self.plan.target) is SandboxExecutionTarget:
-            check(self.parent_group == "/system.slice/" + self.plan.service)
+        if type(self.plan.target) is SandboxExecutionTarget or self.plan.gpu_managed:
+            check(self.parent_group == self.plan.anchor_group)
 
     @property
     def group(self):

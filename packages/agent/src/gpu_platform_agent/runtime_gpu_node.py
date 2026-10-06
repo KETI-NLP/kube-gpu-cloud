@@ -123,6 +123,20 @@ class GPUNode:
                 if op in {"deadline-anchor", "deadline-timer"}:
                     return h.install_deadline(op.removeprefix("deadline-"))
                 if op in {"device-allow", "device-deny"}:
+                    if op == "device-allow" and h.authority.gpu_allocation_issuer is not None:
+                        from gpu_platform_agent.runtime_gpu_allocation import (
+                            OriginalGPUAllocationIssuer,
+                        )
+
+                        issuer = h.authority.gpu_allocation_issuer
+                        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
+                        invoked = "device-allow" not in h.authority.journal.state()["operations"]
+                        publication = issuer.allocate()
+                        # Preserve the existing authenticated control result.
+                        # Raw retention alone is not a device/current verdict;
+                        # all authority/return/settlement flags remain false.
+                        owned = h.authority.journal.state()["operations"]["device-allow"]
+                        return self.device._result(op, owned, invoked=invoked) | publication
                     return self.device.install(deny=op == "device-deny")
                 if op == "state":
                     return h.observe_state()

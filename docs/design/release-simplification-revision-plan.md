@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.388 원래 grant/Open과 Owned 복구 조건의 분리
+## v0.389 전용 경로를 기존 설치·controller에 연결
+
+[설계](runtime-gpu-slice-v0389.md)/[검증](../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
+새 managed GPU plan만 전용 slice/compiler/OCI/handoff/복구로 연결하고 기존 CPU/legacy 원문은 유지한다.
+controller는 원래 allocator transaction을 재사용하며 별도 권위/회계기를 만들지 않는다.
+효과 후 응답 계약 실패를 mTLS로 재현·보정했고 Owned deny/복구는 새 GPU admission과 분리한다.
+고정 관련1,503/1,503·새 wheel-only124/124와 로컬 공식 offline 여정/복구·정적/보호 검사를 통과했다.
+전체10,193은 수집만이며 별도 설치·예비 수를 관련 통과 수에 합산하지 않는다.
+최초 TEST namespace 설치 수집 오류와 예비 실패는 보존하며 로컬 결과를 실제 GPU 수용으로 올리지 않는다.
+다음 원래 parent/creator/root installer·실패 보존/원래 복구·actual composition/집행/물리 반환과
+같은 중앙 비영 정산/멀티노드→동일 actual P2/P3/고정 RC다. 첫 배포판 미완료를 유지한다.
+
+## v0.388 이력 — 원래 grant/Open과 Owned 복구 조건의 분리
 
 [설계](runtime-gpu-allocation-v0388.md)/[검증](../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
 같은 creator·journal·source/permission 경로에서만 grant/Open을 발급하고 불확실 효과를 재실행하지 않는다.
