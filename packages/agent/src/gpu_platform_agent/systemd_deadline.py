@@ -175,6 +175,11 @@ class DeadlinePlan:
         return "/system.slice/" + self.service
 
     @property
+    def parent_unit(self):
+        check(self.gpu_managed and not self.diagnostic)
+        return self.anchor_group.split("/")[-2]
+
+    @property
     def service(self):
         return self.name + ".service"
 
@@ -360,13 +365,59 @@ class SystemdDeadlineReader:
         )
 
     def identity(self, name):
-        check(name in {self.plan.service, self.plan.stop_service, self.plan.timer})
+        names = {self.plan.service, self.plan.stop_service, self.plan.timer}
+        if self.plan.gpu_managed:
+            names.add(self.plan.parent_unit)
+        check(name in names)
         try:
             path = self._path(name)
             check(self._get(path, "Unit", "Id", "s") == name)
             invocation = self._get(path, "Unit", "InvocationID", "ay")
             check(any(invocation))
             return bytes(invocation).hex()
+        except Exception:
+            raise DeadlineError() from None
+
+    def gpu_parent_current(self, expected_invocation):
+        """Exact managed parent metadata, never installation provenance/custody.
+
+        A trusted caller may supply its retained original invocation. inspect()
+        instead compares a sample across one readback; that cannot establish an
+        original installation, creator placement, kernel enforcement or release.
+        """
+        try:
+            plan = self.plan
+            check(plan.gpu_managed and not plan.diagnostic)
+            check(
+                type(expected_invocation) is str
+                and re.fullmatch("[a-f0-9]{32}", expected_invocation)
+                and expected_invocation != "0" * 32
+            )
+            check(self.boot() == target_boot(plan.target))
+            check(self.identity(plan.parent_unit) == expected_invocation)
+            path = self._path(plan.parent_unit)
+            group = plan.anchor_group.rsplit("/", 1)[0]
+            for _ in range(2):
+                check(self._get(path, "Unit", "ActiveState", "s") == "active")
+                check(self._get(path, "Unit", "SubState", "s") == "active")
+                check(self._get(path, "Slice", "ControlGroup", "s") == group)
+            check(self.identity(plan.parent_unit) == expected_invocation)
+            check(self.boot() == target_boot(plan.target))
+            return {
+                "contract": "gpu-platform-systemd-gpu-parent-readback/v1",
+                "plan_sha256": plan.sha256,
+                "target_sha256": plan.target.sha256,
+                "boot_id": target_boot(plan.target),
+                "unit": plan.parent_unit,
+                "invocation": expected_invocation,
+                "cgroup": group,
+                "native_metadata_matches": True,
+                "installation_provenance_verified": False,
+                "creator_placement_verified": False,
+                "allocation_authority_verified": False,
+                "physical_release_verified": False,
+                "settlement_authorized": False,
+            }
         except Exception:
             raise DeadlineError() from None
 
@@ -404,6 +455,9 @@ class SystemdDeadlineReader:
                 self.identity(plan.service) == expected_service
                 and self.identity(plan.timer) == expected_timer
             )
+            parent = None
+            if plan.gpu_managed:
+                parent = self.gpu_parent_current(self.identity(plan.parent_unit))
             root, timer, stop = (
                 self._path(plan.service),
                 self._path(plan.timer),
@@ -432,7 +486,7 @@ class SystemdDeadlineReader:
             if type(plan.target) is SandboxExecutionTarget or plan.gpu_managed:
                 check(group == plan.anchor_group)
             if plan.gpu_managed:
-                check(get(root, "Service", "Slice", "s") == plan.anchor_group.split("/")[-2])
+                check(get(root, "Service", "Slice", "s") == plan.parent_unit)
             check(get(root, "Service", "MainPID", "u") > 0)
             anchor = get(root, "Service", "ExecStart", "a(sasbttttuii)")
             check(
@@ -482,6 +536,8 @@ class SystemdDeadlineReader:
                 and self.identity(plan.timer) == expected_timer
             )
             check(self.boot() == target_boot(plan.target))
+            if parent is not None:
+                check(self.gpu_parent_current(parent["invocation"]) == parent)
             with opened(plan.anchor, directory=False) as fd:
                 check(
                     hashlib.sha256(file_bytes(fd, 64 * 1024 * 1024, executable=True)).hexdigest()

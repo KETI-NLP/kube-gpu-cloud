@@ -56,9 +56,20 @@ def prepared(inputs, tmp_path, native_os, monkeypatch):
     original = intent_fixture.prepared.__wrapped__(inputs, tmp_path, native_os, monkeypatch)
     value = next(original)
     plan = value[0].plan
-    _, _, values, _, root, *_ = native_os
+    _, reader, values, _, root, *_ = native_os
     values[(root, "Service", "ControlGroup")]["data"] = plan.anchor_group
     values[(root, "Service", "Slice")] = {"type": "s", "data": plan.anchor_group.split("/")[-2]}
+    parent_path = "/org/freedesktop/systemd1/unit/GPUparentTEST"
+    original_path = reader._path
+    reader._path = lambda name: parent_path if name == plan.parent_unit else original_path(name)
+    for iface, prop, signature, item in [
+        ("Unit", "Id", "s", plan.parent_unit),
+        ("Unit", "InvocationID", "ay", [4] * 16),
+        ("Unit", "ActiveState", "s", "active"),
+        ("Unit", "SubState", "s", "active"),
+        ("Slice", "ControlGroup", "s", plan.anchor_group.rsplit("/", 1)[0]),
+    ]:
+        values[(parent_path, iface, prop)] = {"type": signature, "data": item}
     group = tmp_path / "managed-GPU-cgroup-TEST"
     group.mkdir(mode=0o700)
 

@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.390 우선 진행
+## v0.391 우선 진행
+
+[설계](../../design/systemd-gpu-parent-v0391.md)/[검증](../../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
+private PID1 포트에서 실제 GPU Slice 속성이 거절되던 결함을 보정하고 exact parent metadata를 연결했다.
+기존 closed deadline gate/CPU/legacy wire는 그대로이며 조회를 설치/할당/반환 권위로 올리지 않는다.
+관련1,678 수집/실행/통과·실패/오류/skip0·원래 네 프로세스 exit0/소스 불변·586.797초다.
+전체10,272 수집만·새 wheel-only299/299·module337 새 prefix·공식 로컬 offline 여정/복구 통과다.
+정적/보호 검사·actual GET-only/exec0·보존35DB/Unknown 변경0이며 이전 FD sample은 갱신하지 않았다.
+다음 **P1-O3 필수**는 original parent/creator 최초 설치·placement intent/result·전체 owner 복구와
+공식 provider wiring이다. parent 현재 metadata 표본은 최초 설치의 original custody가 아니다.
+CID 전 설치 기록과 나중 target-bound journal의 순서를 해결하되 새 키/소유 DB/회계기로 우회하지 않는다.
+캡처한 creator 이동·Unknown 재발급·일반 system.slice/monitor whitelist fallback은 없다.
+운영 CRI/native/OS-current/전체 driver/FD-export·지원 GPU 멀티노드와 실제 신규 GPU open 영향을
+기존 host 승인과 대조해 집행/철회/race/restart/전체 물리 반환→same 적격 중앙 비영 정산/멀티노드를 검증한다.
+이어 동일 actual P2 공식 설치·사용자 여정→actual P3 장애/복구/RPO/RTO/고정 RC다. 첫 배포판 미완료다.
+
+## v0.390 이력
 
 [설계](../../design/runtime-gpu-kernel-install-v0390.md)/[검증](../../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
 원래 root installer의 Attempt/Program/Ready·효과 전 현재성/권한·불확실 재부착 차단과 동일 owner/

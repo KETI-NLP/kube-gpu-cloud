@@ -1,4 +1,24 @@
-# v0.390 현재 구현 — 원래 root 설치 intent/program/result와 metadata 복구
+# v0.391 현재 구현 — 인증된 PID1 GPU parent 현재성 연결
+
+2026-10-07 KST, 기준 `3a012ea`/개발 v0.391/DB schema062.
+[설계](systemd-gpu-parent-v0391.md)/[검증](../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
+실제 private PID1 adapter의 Service.Slice 허용 누락을 재현·보정하고 전용 parent의 닫힌 읽기를 연결했다.
+managed GPU deadline 전후 exact parent invocation/state/group을 검사하며 기존 deadline wire/CPU는 유지한다.
+metadata는 최초 설치/creator placement/allocation/fence/반환/정산 권위가 아니다. 새 DB/키/회계기 없음이다.
+고정 source1,233·관련36파일 **1,678 수집/실행/통과**·실패/오류/skip0이다.
+비중복251/247/397/783·원래 네 Popen exit0·소스 전후 동일·586.797초다.
+전체410파일 **10,272는 수집만**이며 전체 회귀 실행/통과0이다. 설치/예비/초기 실패 수는 합산하지 않는다.
+새 wheel-only299/299·제품 module337 새 prefix·development product bridge 없음이다.
+fresh offline7제품/31의존성/27entrypoint/601payload·공식 로컬 API/CLI/worker 재시작6/dump restore를
+새 /tmp PG에서 통과했다. Ruff/format1,064·clean mypy525·보호63/11/45/native62/history 통과다.
+actual19:44 UTC GET-only/exec0·image350/payload9b8e9c8/pair365·host/NET/RBAC/DB/Unknown 변경0이다.
+FD census를 새로 하지 않았으며 보존35DB 접촉0이다. PID1/unit/GPU/root 양성 proof는 TEST double다.
+다음 **P1-O3 original parent/creator 최초 서비스 설치·placement intent/result·전체 owner 복구·공식 wiring**이다.
+CID 전 효과를 나중 target journal에 소급 기록하거나 캡처한 creator를 몰래 이동하지 않는다.
+이어 운영 CRI/native/OS-current/driver·FD-export 호환성과 actual 집행/철회/race/restart/전체 반환→same
+비영 중앙 정산/지원 멀티노드→동일 actual P2/P3/고정 RC다. 첫 배포판 미완료·동일 승인 반복 없음이다.
+
+# v0.390 이력 — 원래 root 설치 intent/program/result와 metadata 복구
 
 2026-10-07 KST, 기준 `d60f371`/개발 v0.390/DB schema062.
 [설계](runtime-gpu-kernel-install-v0390.md)/[검증](../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).

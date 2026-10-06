@@ -1,6 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.390 원래 root installer 검증
+## v0.391 private PID1 GPU parent 검증
+
+[설계](../../design/systemd-gpu-parent-v0391.md)/[검증](../../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
+`/tmp/gp391.7FkyZMMc` session25673/Popen2215326..2215329·고정 source1,233·관련36파일
+1,678 전부 수집/실행/통과·실패/오류/skip0·비중복251/247/397/783·원래 네 Popen exit0·586.797초다.
+소스 전후 동일·unique JUnit/원래 terminal/로그 SHA를 확인했다. 전체410파일10,272는 수집만이다.
+새46 parent 시험과 기존 private adapter/closed deadline gate·원래 root/issuer 회귀를 포함한다.
+예비 red1실패·첫97의96통과/1 TEST timer fixture 실패·확장42의37통과/5실패를 보존한다.
+형식 오류 응답 fail-closed와 retained 원래 invocation/표본 구분을 보정했다. 예비156/156·247/247·
+최종 직전142/142는 고정 관련 수에 합산하지 않는다. 예비 일부는 최종 고정 전 소스다.
+최초 설치 runner는 잘못된 interpreter prefix guard로 제품 수집/실행0이었다. 로그를 보존하고
+새 wheel-only interpreter -I/session10284에서299 수집/실행/통과·module337 새 prefix를 확인했다.
+development product bridge 없음·TEST scripts namespace/tooling만 사용·설치 수는 관련 수에 합산하지 않는다.
+offline session86810은7제품/31의존성/27entrypoint/601payload·새 /tmp PG에서 공식 로컬 API/CLI/
+worker 재시작6/dump restore를 통과했다. Ruff/format1,064·clean mypy525·보호63/11/45/native62/history 통과다.
+actual19:44 UTC GET-only/exec0이며 GPU/host/NET/RBAC/DB/Unknown 변경0·보존35DB 접촉0이다.
+parent/PID1/unit/GPU 양성 proof는 TEST double이며 실제 최초 설치/할당/반환/정산/P2/P3/RC가 아니다.
+다음 original parent/creator 최초 설치·placement/전체 owner 복구·공식 wiring과 actual GPU 집행/전체 반환/
+same 비영 정산/멀티노드→동일 actual P2/P3/고정 RC다. 원래 종료 handle은 재기동하지 않는다.
+
+## v0.390 이력 — 원래 root installer 검증
 
 [설계](../../design/runtime-gpu-kernel-install-v0390.md)/[검증](../../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
 `/tmp/gp390.6TYw6AMZ` original session32764/Popen2192037..2192040의 고정 source1,232·관련34파일

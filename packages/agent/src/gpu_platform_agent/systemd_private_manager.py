@@ -477,6 +477,8 @@ class PrivateSystemdManager:
                 check(argv[:4] == prefix)
                 rest = argv[4:]
                 names = {self.plan.service, self.plan.stop_service, self.plan.timer}
+                if self.plan.gpu_managed:
+                    names.add(self.plan.parent_unit)
                 if len(rest) == 7 and rest[:6] == [
                     "call",
                     DEST,
@@ -506,9 +508,20 @@ class PrivateSystemdManager:
                         properties = UNIT
                     elif name == self.plan.timer and interface == IFACE + "Timer":
                         properties = TIMER
+                    elif (
+                        self.plan.gpu_managed
+                        and name == self.plan.parent_unit
+                        and interface == IFACE + "Slice"
+                    ):
+                        properties = {"ControlGroup": "s"}
                     else:
-                        check(interface == IFACE + "Service" and name != self.plan.timer)
+                        check(
+                            interface == IFACE + "Service"
+                            and name in {self.plan.service, self.plan.stop_service}
+                        )
                         properties = ANCHOR if name == self.plan.service else STOP
+                        if name == self.plan.service and self.plan.gpu_managed:
+                            properties = properties | {"Slice": "s"}
                     check(prop in properties)
                     raw = self.bus.call(
                         path,
@@ -518,6 +531,7 @@ class PrivateSystemdManager:
                         properties[prop],
                         variant=True,
                     )
+                    typed(raw, properties[prop])
                 self._current()
                 check(self.controller is None or thread_namespaces() == view)
                 return raw

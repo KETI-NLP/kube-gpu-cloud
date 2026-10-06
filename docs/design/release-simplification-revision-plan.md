@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.390 동일 root 설치기의 생성·Known 복구 분리
+## v0.391 읽기 경로의 실제 허용 누락 보정
+
+[설계](systemd-gpu-parent-v0391.md)/[검증](../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
+TEST reader 직접 호출과 인증된 private PID1 adapter의 차이에서 발생한 GPU Service.Slice 거절을
+재현·보정했다. 임의 bus 표면 대신 exact managed anchor/parent의 읽기만 추가하고 CPU는 승격하지 않는다.
+같은 기존 deadline gate에 parent 전후 검사를 연결하며 닫힌 응답 계약은 바꾸지 않는다.
+metadata의 현재 일치가 최초 설치 provenance/creator placement/할당/반환을 대신하지 않는다.
+고정 관련1,678/1,678·새 wheel-only299/299·공식 로컬 offline 여정/복구·정적/보호 검사 통과다.
+전체10,272는 수집만·actual GET-only/exec0·초기/예비/설치 수는 최종에 합산하지 않는다.
+다음 최초 parent/creator 설치·placement 기록·전체 owner 복구/공식 wiring과 actual GPU/중앙 정산/
+멀티노드→동일 P2/P3/RC다. 첫 배포판 미완료·기존 host 승인은 반복하지 않는다.
+
+## v0.390 이력 — 동일 root 설치기의 생성·Known 복구 분리
 
 [설계](runtime-gpu-kernel-install-v0390.md)/[검증](../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
 원래 journal에 효과 전 Attempt·정확한 Program·Ready를 남기고 불확실 효과를 재부착하지 않는다.

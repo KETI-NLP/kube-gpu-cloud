@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.390 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.391 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+2026-10-07 KST, 기준 `3a012ea`.
+[설계](../../design/systemd-gpu-parent-v0391.md)/[검증](../../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
+private PID1 GPU Slice 속성 누락을 보정하고 exact parent 현재성을 기존 deadline gate에 연결했다.
+CPU/legacy/기존 deadline wire 유지·새 DB/키/회계기 없음·metadata는 최초 설치/할당/반환 권위가 아니다.
+관련1,678 수집/실행/통과·원래 네 프로세스 exit0/소스 불변·586.797초·전체10,272 수집만이다.
+새 wheel-only299/299·module337 새 prefix·공식 로컬 offline API/CLI/worker 재시작6/dump restore·
+정적/보호 검사 통과다. 초기/예비/설치 수는 최종 관련 수에 합산하지 않는다.
+actual19:44 GET-only/exec0·이전 FD census 미갱신·보존35DB/host/DB/Unknown 변경0이다.
+다음 original parent/creator 최초 설치·placement intent/result·전체 owner 복구·공식 wiring과 actual
+GPU 집행/전체 반환→same 비영 정산/지원 멀티노드→동일 actual P2/P3/고정 RC다.
+첫 배포판 미완료·동일 host 승인 반복/Unknown 우회 없음이다.
+
+**이력 개발 v0.390 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 2026-10-07 KST, 기준 `d60f371`.
 [설계](../../design/runtime-gpu-kernel-install-v0390.md)/[검증](../../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
