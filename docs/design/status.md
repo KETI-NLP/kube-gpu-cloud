@@ -1,4 +1,26 @@
-# v0.381 현재 진행 — 실제 provider 경계·고정 전체 회귀
+# v0.382 현재 진행 — 실제 CRI 선언·운영 실행 경로 미연결
+
+2026-10-07 KST, 기준 `4dddf83`, 제품 소스 v0.379/DB schema062 유지.
+[설계](runtime-declared-handler-audit-v0382.md)/[검증](../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
+두 실제 node UID/boot/helper·subject를 전후 확인했다. 14:49:01 UTC RKE2 생성 TOML v3/imports1과
+14:56:13 UTC 실제 CRI info를 구분한다. 두 endpoint에는 nvidia/nvidia-cdi/runc/runhcs 네 handler만
+선언되고 정확한 플랫폼 native runtime 선언/플랫폼 RuntimeClass는 없다. basename은 실행파일
+provenance가 아니다. 권한 부족/노드 꺼짐/물리 반환·fence로 해석하지 않는다.
+기존 native v5는 원래 Python creator의 상속 pidfd·전체 사전 등록·lease/current를 요구한다.
+RKE2 handler만 추가하거나 기존 containerd를 원래 creator의 자식으로 간주하지 않는다.
+실제 cooperating allocation issuer/current provider와 kubelet-facing 운영 CRI 연결이 필수 미구현이다.
+원래 journal/source·중앙 usage/release/원장/Credit을 재사용하고 별도 회계기/positive callback 없음이다.
+총10 read-only chroot 진단/CRI CLI4시도/최종2node 성공·private 실패 이력 보존·pytest 실패 아님이다.
+새 Pod/CNI/native task/host 설정/NET/GPU/DB DML/RBAC/자격/Unknown 변경0·보존35DB0다.
+원래 source1,213/400파일9,854 전수4묶음은 session86159 그대로 실행 중·최종 수 미확정·재시작0다.
+이번 새 pytest/wheel0·actual image350/payload9b8e9c8/pair365 유지·actual RC 수용0다.
+mypy515/Ruff·format1,044·SQL/lock63·원본11·동결45·native62·역사 원문 보존을 재확인했다.
+문서268요구/11hash/3,850설계 링크/1,591인계 링크·37닫힌 참조 SHA·diff 검사를 통과했다.
+다음 원래 전수 종료/보정 → **P1-O3 실제 issuer/current provider·운영 CRI 연결 구현/시험** → same
+CPU/GPU 독립 집행·비영 중앙 정산/멀티노드 → 동일 P2 공식 여정/P3 actual 복구·고정 RC다.
+첫 배포판 미완료·Unknown 소급/새 DB·tenant 우회/동일 host 승인 반복/선택 기능 없음이다.
+
+# v0.381 이력 — 실제 provider 경계·고정 전체 회귀
 
 2026-10-06 KST, 기준 `5b57976`, 제품 소스 v0.379/DB schema062 유지.
 [설계](runtime-current-provider-full-regression-v0381.md)/[검증](../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).

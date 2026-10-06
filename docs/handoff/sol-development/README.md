@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 진행 v0.381 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 진행 v0.382 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-declared-handler-audit-v0382.md)/[검증](../../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
+두 노드 실제 CRI 선언에 플랫폼 native runtime/RuntimeClass가 없다. 생성 TOML/imports·binary
+basename과 loaded metadata·실제 실행파일 provenance를 구분한다. 원래 creator/enrollment/lease/
+current 계약에 맞는 운영 CRI 진입점과 실제 allocation issuer/current provider가 필수 미구현이다.
+원래 source/journal/중앙 회계를 재사용하고 권한만 높이거나 handler만 추가해 완료하지 않는다.
+고정1,213/400파일9,854는 같은 session86159 실행 중·최종 수 미확정·새 pytest/제품 구현0이다.
+actual 새 Pod/host/CNI/NET/GPU/DB/Unknown 변경0·보존35DB0·첫 배포판 미완료다.
+다음 전수 종료/보정 → P1-O3 실제 issuer/운영 CRI 구현·시험 → same CPU/GPU·독립 정산/
+멀티노드 → 동일 P2/P3·고정 RC다. 승인된 동일 host 조합 반복/Unknown·DB·tenant 우회 없음이다.
+
+**이력 검증 v0.381 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-current-provider-full-regression-v0381.md)/[검증](../../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
 실제 READ ONLY는 node/API 정상·적격0/Unknown1/usage·ledger0·독립 source/원문0이다.

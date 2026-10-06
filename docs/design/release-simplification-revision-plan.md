@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.381 권한·전송 계약과 실제 GPU issuer의 분리
+## v0.382 실제 실행 진입점과 권한의 분리
+
+[설계](runtime-declared-handler-audit-v0382.md)/[검증](../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
+생성 TOML/imports뿐 아니라 실제 CRI info에서도 플랫폼 native runtime 선언이 없음을 확인했다.
+원래 Python creator pidfd/전체 등록/lease/current가 필요한 native를 기존 RKE2 handler append만으로
+연결하지 않는다. 필수 실제 allocation issuer/current provider·운영 CRI 진입점 구현을 진행하며
+missing software를 host 권한 부족으로 표현하지 않는다. source/journal·중앙 회계는 재사용한다.
+global RKE2/kubelet/endpoint 변경은 새로운 영향을 구체화해 기존 승인과 대조하고 같은 임시 host
+조합을 반복 질문하지 않는다. 새 DB/tenant/Unknown 소급/중복 실행·회계/positive provider 없음이다.
+원래9,854 전수는 source 고정·실행 중·최종 수 미확정·새 pytest0다. 첫 배포판 미완료이며 실제
+P1→동일 P2→actual P3/고정 RC 순서를 유지한다.
+
+## v0.381 이력 — 권한·전송 계약과 실제 GPU issuer의 분리
 
 [설계](runtime-current-provider-full-regression-v0381.md)/[검증](../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
 실제 node/API 정상과 중앙 적격0/source·원문0/Unknown1을 READ ONLY로 재확인했다.

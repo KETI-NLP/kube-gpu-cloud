@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.381 고정 전수 진행과 실제 provider 경계
+## v0.382 actual CRI 선언 진단
+
+[설계](../../design/runtime-declared-handler-audit-v0382.md)/[검증](../../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
+`/tmp/gp382.l6ZZex4h`의 final audit3/loaded3·scope·선택 metadata 로그를 확인한다. generated disk
+TOML은 imports1이고 실제 info와 별개다. 기존 RO helper/고정 RKE2 crictl/config=/dev/null/timeout10s/
+고정 socket만 읽었다. full config/info/registry credential을 출력·파일 보존하지 않는다.
+총10 read-only chroot/CRI CLI4시도·최종2node 성공이다. K3s 파일 부재/private wrapper O_EXCL/
+bare timeout 상태 거절/unset binary parser 거절은 제품 pytest 실패가 아니다. 원래 실패 파일을
+덮어쓰거나 wrapper 내부의 quoted exec까지 제거해 재실행하지 않는다. 최종 builder outer 한 줄만 제거했다.
+same source1,213/400파일9,854 원래 전수 session86159는 실행 중·새 pytest0·최종 수 미확정이다.
+running log/XML을 완결 SHA로 고정하지 않는다. actual GPU/권위/정산/P2/P3/RC 수용0이며,
+다음 실제 issuer/current provider·원래 creator 기반 운영 CRI 구현 후 관련 회귀/actual 수용을 수행한다.
+
+## v0.381 이력 — 고정 전수 진행과 실제 provider 경계
 
 [설계](../../design/runtime-current-provider-full-regression-v0381.md)/[검증](../../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
 `/tmp/gp381.WM3ILvV3` source-manifest/plan/supervisor-start·각 shard start와 원래 session86159를

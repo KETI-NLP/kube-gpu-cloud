@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.381 우선 진행 / 제품 소스 v0.379 유지
+## v0.382 우선 진행 / 제품 소스 v0.379 유지
+
+[설계](../../design/runtime-declared-handler-audit-v0382.md)/[검증](../../evidence/runtime-declared-handler-audit-v0382-2026-10-07.json).
+14:56:13 UTC 실제 CRI info는 두 노드 모두 nvidia/nvidia-cdi/runc/runhcs를 선언하고 플랫폼 native
+runtime 선언/플랫폼 RuntimeClass는 없다. 앞선 생성 TOML/imports와 구분하며 basename을 binary
+provenance·물리 반환/fence로 올리지 않는다. 기존 v5의 원래 Python creator pidfd/전체 사전 등록/
+lease/current를 지키는 운영 CRI 연결과 실제 cooperating allocation issuer/current provider가
+**P1-O3 필수 구현**이다. RKE2 handler 추가만으로 완결하거나 supplied 계약을 완료로 보지 않는다.
+source/journal/중앙 usage/release·원장·Credit 재사용·새 권위/회계기/소급 raw 없음이다.
+고정1,213/400파일9,854 전수는 원래 session86159 실행 중·최종 수 미확정·재시작0·새 pytest0다.
+원래 전수 종료/보정 → 실제 issuer/운영 CRI 구현·실패/경쟁/재시작 시험 → same CPU/GPU 독립
+집행·비영 정산/멀티노드 → 동일 offline P2 공식 여정 → actual P3 복구/RPO/RTO·고정 RC다.
+이번 actual 변경/보존35DB0·첫 배포판 미완료다. 새로운 global RKE2/kubelet/endpoint 영향은
+적용 전 기존 승인과 대조하되 승인된 동일 host 조합은 다시 묻지 않는다. Unknown/새 DB·tenant 우회 없음이다.
+
+## v0.381 이력 / 제품 소스 v0.379 유지
 
 [설계](../../design/runtime-current-provider-full-regression-v0381.md)/[검증](../../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
 실제14:06:33 UTC 같은 scope/API350의 READ ONLY는 적격0/Unknown 예약·Credit1/usage·ledger0/
