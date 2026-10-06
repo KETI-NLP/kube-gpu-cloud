@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.355 CNI metadata·현재 실제 영향/복구
+
+[설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
+actual 원래 subject/cluster/ns·노드 UID/boot/Ready/helper·제품 image350/Ready를 읽기 전용 대조했다.
+host unit/runtime/CNI/namespace·RBAC/Secret/PVC/managed DB/GPU 변경0·보존35DB 기동/migrate0다.
+설치자는 canonical CNI parent를 기존 readonly BundleParentPin으로 별도 명시한다. private listener/
+leaf 조건은 바꾸지 않는다. 같은 retained plan의 CID/원문/FD/inode만 재전송하며 전체 owner 손실 뒤
+새 admission으로 재채택하지 않는다. FD close는 namespace unmount/물리 반환/Unknown 정리가 아니다.
+Owned 정리는 기존 signed 원문/current/journal 경로를 쓰고 새 source/key/권위/회계를 만들지 않는다.
+전용 daemon의 state/netns 설정/sole creator 설치 영향은 승인된 current pilot와 대조하고 ordinary
+runtime/전역 CNI는 변경하지 않는다. 같은 승인을 반복해서 묻지 않는다.
+
 ## v0.354 영향·불확실 복구 경계
 
 [설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).

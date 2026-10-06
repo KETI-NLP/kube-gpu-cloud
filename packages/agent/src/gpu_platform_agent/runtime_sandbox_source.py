@@ -178,7 +178,7 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
             self.builder, self.creation_lease = build_member, preparation.creation_lease
             self.creator, self.daemon_handle, self.source_root = creator, daemon_handle, source_root
             self.producer = producer
-            self.original_request = self.original_bytes = None
+            self.original_request = self.original_bytes = self.original_network = None
             path_parts(source_root)
             self.pid = os.getpid()
             self.policy = self._policy()
@@ -223,7 +223,7 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
         if self.producer is not None:
             self.producer.current()
 
-    def original_oci(self, container_id):
+    def original_oci(self, container_id, original_network=None):
         """Authenticated daemon metadata BEFORE store insertion; not native permission.
 
         ONE CID is retained before renderer/current I/O. A lost reply may replay
@@ -239,12 +239,21 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
                 check(self.preparation.graph.receipt is None)
                 check(not self.preparation.graph.attempted)
                 sha(container_id)
+                network_raw = None if original_network is None else canonical(original_network)
                 if self.original_request is None:
                     self.original_request = container_id  # Consume BEFORE renderer/current I/O.
+                    self.original_network = network_raw
+                    self.producer.bind_original_network(
+                        self.preparation, container_id, original_network
+                    )
                     raw = self.producer.original(self.preparation, container_id)
                     check(len(raw) <= 32768)  # Existing bounded enrollment packet, no new channel.
                     self.original_bytes = raw
                 check(self.original_request == container_id and self.original_bytes is not None)
+                check(self.original_network == network_raw)
+                self.producer.bind_original_network(
+                    self.preparation, container_id, original_network
+                )
                 # Replays return only the same explicit policy under its ORIGINAL
                 # lease/current gates. No incoming OCI or accepted store adoption.
                 raw = self.producer.original(self.preparation, container_id)
@@ -262,6 +271,16 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
             from gpu_platform_agent.runtime_daemon_enrollment import EnrollmentError
 
             raise EnrollmentError() from None
+
+    def close(self):
+        super().close()
+        from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
+
+        if (
+            self.producer is not None
+            and type(self.producer.network_namespace) is OriginalSandboxCNI
+        ):
+            self.producer.network_namespace.close()
 
     def _validate_receipt(self, receipt):
         check(

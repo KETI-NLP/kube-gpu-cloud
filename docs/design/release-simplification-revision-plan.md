@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.355 원래 CNI의 순환 없는 설치 입력
+
+[설계](runtime-sandbox-cni-v0355.md)/[검증](../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
+설치 정책과 원래 runtime metadata를 분리해 불가능한 사전 leaf 요구를 없앴다. 승인 조건 삭제·incoming
+OCI 채택·별도 권위/회계 대신 기존 source/current/creator lease에 원래 metadata를 연결한다.
+
+다음 P1-O3은 **승인 image/content/rootfs와 concrete 전용 sole-creator 설치**다. 별도 daemon의
+canonical state/netns에만 netns_mounts_under_state_dir를 명시하고 ordinary runtime/전역 CNI를 바꾸지
+않는다. 현재 승인 pilot의 대상/host 영향/복구와 대조해 full CPU/native·absolute OS·단절/전체 manager
+crash/Root 복원·철회/경쟁/부하를 수용한다. 이어 실제 GPU allocation/fence/Open·같은 사용자 LWS 비영
+중앙 정산·멀티노드 결과/진척·ETA/중지/drain → 동일 offline P2 공식 API/CLI/worker 여정 → P3 실제
+장애/복구/RPO/RTO·고정 전체 RC다. 첫 팀 배포판 미완료·같은 승인 반복 없음이다.
+
 ## v0.354 실제 생성 호출 연결
 
 [설계](runtime-sandbox-cri-producer-v0354.md)/[검증](../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).

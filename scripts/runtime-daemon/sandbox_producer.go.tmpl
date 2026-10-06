@@ -13,11 +13,11 @@ import (
 	"gpu-platform-runtime-native/ociproducer"
 )
 
-func originalSandboxSpec(ctx context.Context, runtimeName, id, podUID string, nativeOptions typeurl.Any, image imagespec.Image, networkNamespace string) (result containerd.NewContainerOpts, err error) {
+func originalSandboxSpec(ctx context.Context, runtimeName, id, podUID string, nativeOptions typeurl.Any, image imagespec.Image, networkNamespace string, store ociproducer.OriginalSandboxPreparationStore) (result containerd.NewContainerOpts, err error) {
 	if runtimeName != crihook.OriginalRuntime { return nil, nil } // Ordinary runtime unchanged.
 	defer func() { if recover()!=nil {result,err=nil,daemonport.Rejected} }()
 	decoded:=new(options.Options)
 	if ctx==nil || ctx.Err()!=nil || nativeOptions==nil || len(nativeOptions.GetValue())>32768 || typeurl.UnmarshalTo(nativeOptions,decoded)!=nil {return nil,daemonport.Rejected}
-	result,err=ociproducer.FetchInstalledOriginalSandboxSpec(ctx,daemonport.SupplyRoot,id,podUID,crihook.OriginalCreatePolicy{Role:crihook.CPUSandbox,Options:decoded},image,networkNamespace)
+	result,err=ociproducer.FetchOriginalSandboxFromStore(ctx,daemonport.SupplyRoot,id,podUID,crihook.OriginalCreatePolicy{Role:crihook.CPUSandbox,Options:decoded},store,image,networkNamespace)
 	if err!=nil {return nil,daemonport.Rejected};return result,nil
 }

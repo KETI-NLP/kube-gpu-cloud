@@ -1,6 +1,36 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.354 / actual 마지막 image v0.350:**
+**최신 개발 v0.355 / actual 마지막 image v0.350:**
+
+[설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
+원래 CRI가 만든 CNI 경로를 CID 이전에 요구하던 순환을 고쳤다. 승인 canonical 부모의 원래 pin 아래
+같은 authenticated daemon의 SandboxStore metadata에 한 번 결합하고 같은 source/current/creator lease·
+중앙 회계/Unknown을 유지한다. 원래 record를 enrollment 전후 재검사하고 FD/path의 kernel NETNS/inode를
+대조한다. 새 CNI creator/listener/key/authority journal/회계·namespace 진입/unmount·권한 승격은 없다.
+
+관련17파일 **481 수집/481 실행/481 통과**(신규20 포함 한 번)·native whole offline race 상위80/80
+(하위 포함471 통과·6package)·별도 original helper 상위1/1(하위 포함7)이다. 전체380파일 **9,419는
+수집만**·전체 RC 미실행이다. AMD64/ARM64 daemon/shim 실제 offline pair를 빌드했지만 설치/ARM 실행/
+CPU native·absolute OS/GPU 수용은 아니다. 소스14는 original 각 시험/빌드 동안 고정했으며 모두 terminal
+뒤 enrollment1의 줄바꿈만 format해 AST 동일·다른13 byte 동일을 대조했다. 재실행 수를 늘려 세지 않는다.
+최종 static8/mypy6·offline7wheel/31dependency/27console/580payload·보호63/11/45/기존 Go manifests/
+native baseline53 중 수정3·보존50·역사 raw와 같은 fixture host own pytest/새 /tmp PG/native 잔여0을
+확인했다. 초기 sandbox 제한·병렬 wire/drain 실패·cache 누락은 통과 합계에서 제외하며 원인/원문 보존
+범위는 검증을 따른다. native 단독 통과를 실제 부하 수용으로 바꾸지 않는다.
+
+현재 actual subject/cluster/ns·노드 UID/boot/Ready·helper/readOnly mount와 제품4 Ready/image350을
+읽기 전용으로 확인했다. workstation1 TITAN RTX/amd64와 spark-6bd6 GB10/arm64의 capacity는 관측
+값이며 allocation/fence 증명이 아니다. host/runtime/RBAC/Secret/PVC/managed DB/GPU 변경0·보존35DB
+기동/migrate0다. 실제 installed image는 v0.350/payload235b910이며 이번 개발355는 미배포다.
+
+다음 P1-O3은 **승인 image/content/rootfs와 concrete 전용 sole-creator 설치**다. 별도 daemon의
+canonical state/netns에만 netns_mounts_under_state_dir를 명시하고 ordinary runtime/전역 CNI를 바꾸지
+않는다. 현재 승인 pilot의 대상/host 영향/복구와 대조해 full CPU/native·absolute OS·단절/전체 manager
+crash/Root 복원·철회/경쟁/부하를 수용한다. 이어 실제 GPU allocation/fence/Open·같은 사용자 LWS 비영
+중앙 정산·멀티노드 결과/진척·ETA/중지/drain → 동일 offline P2 공식 API/CLI/worker 여정 → P3 실제
+장애/복구/RPO/RTO·고정 전체 RC다. 첫 팀 배포판 미완료·같은 승인 반복 없음이다.
+
+**v0.354 이력 / actual image v0.350:**
 
 [설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).
 실제 CRI 호출/build·설치 신원·원래 image/CNI·불확실 보존의 로컬 구현을 완료했다. 실제 runtime 설치/

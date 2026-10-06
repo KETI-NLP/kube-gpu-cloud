@@ -25,6 +25,10 @@ import (
 // grant native/OS/fence/current rights. The same final image/central/native/OS
 // factories and sole-creator installation remain mandatory.
 func FetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, image imagespec.Image, networkNamespace string) (containerd.NewContainerOpts, error) {
+	return fetchInstalledOriginalSandboxSpec(ctx, root, cid, podUID, policy, image, networkNamespace, nil, nil)
+}
+
+func fetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, image imagespec.Image, networkNamespace string, network map[string]interface{}, current func() error) (containerd.NewContainerOpts, error) {
 	if ctx == nil || ctx.Err() != nil || root == "/" || !filepath.IsAbs(root) || filepath.Clean(root) != root || !containerPattern.MatchString(cid) || !podPattern.MatchString(podUID) || policy.Role != crihook.CPUSandbox || crihook.ValidateOriginalPolicy(policy) != nil || !validOriginalInputs(image, networkNamespace) {
 		return nil, rejected
 	}
@@ -43,11 +47,17 @@ func FetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID st
 	if err != nil {
 		return nil, rejected
 	}
-	raw, err := fetchOriginalSandboxBytes(ctx, conn, cid, podUID, member)
+	if current != nil && current() != nil {
+		return nil, rejected
+	}
+	raw, err := fetchOriginalSandboxBytesWithNetwork(ctx, conn, cid, podUID, member, network)
 	if err != nil {
 		return nil, rejected
 	}
 	if matchOriginalInputs(raw, args, env, cwd, networkNamespace) != nil {
+		return nil, rejected
+	}
+	if current != nil && current() != nil {
 		return nil, rejected
 	}
 	hash := sha256.Sum256(raw)

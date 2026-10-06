@@ -48,7 +48,14 @@ func fetchOriginalSandboxSpec(ctx context.Context, conn *installed.PinnedConnect
 }
 
 func fetchOriginalSandboxBytes(ctx context.Context, conn *installed.PinnedConnection, containerID, podUID, memberSHA string) ([]byte, error) {
+	return fetchOriginalSandboxBytesWithNetwork(ctx, conn, containerID, podUID, memberSHA, nil)
+}
+
+func fetchOriginalSandboxBytesWithNetwork(ctx context.Context, conn *installed.PinnedConnection, containerID, podUID, memberSHA string, network map[string]interface{}) ([]byte, error) {
 	query := map[string]interface{}{"profile": enrollmentProfile, "operation": "original-oci", "namespace": "k8s.io", "container_id": containerID, "pod_uid": podUID}
+	if network != nil {
+		query["original_network"] = network
+	}
 	raw, err := json.Marshal(query)
 	if err != nil {
 		return nil, rejected

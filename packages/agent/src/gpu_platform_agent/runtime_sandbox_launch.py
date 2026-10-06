@@ -15,6 +15,7 @@ from gpu_platform_agent.runtime_cri_control import PreCreateControl
 from gpu_platform_agent.runtime_cri_launch import OriginalLaunch
 from gpu_platform_agent.runtime_cri_launch_owner import OriginalLaunchOwner
 from gpu_platform_agent.runtime_daemon_supply import check
+from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
 from gpu_platform_agent.runtime_sandbox_inputs import capture, validate_factory
 from gpu_platform_agent.runtime_sandbox_installation import OriginalSandboxInstaller
 from gpu_platform_agent.runtime_sandbox_oci import SandboxOCIApproval
@@ -27,7 +28,7 @@ class OriginalSandboxLaunchInputs:
     reference: str
     image_config: bytes
     expected_spec_sha256: str | SandboxOCIApproval
-    network_namespace: str
+    network_namespace: str | OriginalSandboxCNI
     cpu_milli: int
     memory_bytes: int
     caller_executable_sha256: str
@@ -97,6 +98,8 @@ class OriginalSandboxLaunchInputs:
 
     def current(self, member):
         check(self.identity() == self._identity)
+        if type(self.expected_spec_sha256) is SandboxOCIApproval:
+            self.expected_spec_sha256.current()
         validate_factory(self.factory)
         check(self.factory["preparation"] is member.preparation)
         check(self.factory["creation_lease"] is member.preparation.creation_lease)
@@ -134,7 +137,11 @@ class OriginalSandboxLaunchInputs:
             reference=self.reference,
             image_config=self.image_config,
             expected_spec_sha256=spec_sha256,
-            network_namespace=self.network_namespace,
+            network_namespace=(
+                self.expected_spec_sha256.network_path(member.target.container_id)
+                if type(self.expected_spec_sha256) is SandboxOCIApproval
+                else self.network_namespace
+            ),
             cpu_milli=self.cpu_milli,
             memory_bytes=self.memory_bytes,
             bundle=endpoint.bundle,

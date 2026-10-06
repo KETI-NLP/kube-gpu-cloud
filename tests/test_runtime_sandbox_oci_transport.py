@@ -78,8 +78,9 @@ def command(process, **query):
 
 
 @contextmanager
-def transport(s, binary, *, configured=True, self_peer=False):
-    fresh, producer = original_f.original(s), original_f.policy(s)
+def transport(s, binary, *, configured=True, self_peer=False, producer=None):
+    fresh = original_f.original(s)
+    producer = original_f.policy(s) if producer is None else producer
     with tempfile.TemporaryDirectory(prefix="gp-ot-", dir="/tmp") as directory:
         root = Path(directory)
         records = root / "records"

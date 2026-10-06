@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.355 시험·original terminal·same fixed code
+
+[설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
+`/tmp/gp355.NzvXRO21`0700의 original132/87/124/98/40 terminal·JUnit/log·tested-source를 확인한다.
+모두 종료 뒤 enrollment1 줄바꿈만 format하고 AST 동일·다른13 byte 동일을 source.json과 대조한다.
+native 첫 sandbox 제한은 raw log가 private runner 충돌로 덮였으며 원래 tool terminal/해시만 남는다.
+두 번째 병렬 wire/drain 실패 원문은 native-final.log에 보존한다. native-isolated의 전체80/80은
+own Python/build 종료 뒤 동일 허용 fixture host에서 단독으로 실행했다. 원인을 load로 확정하거나
+실제 부하/클러스터 수용으로 표시하지 않는다. 초기 Go cache 경로 실패의 pair-terminal/원문을
+보존하며 신규 overlay-full-cri-after에서 실제 두 architecture pair를 offline 빌드했다.
+최종 whole9,419는 collection only이며 관련481과 native80·별도 helper1은 서로 합산하지 않는다.
+
 ## v0.354 시험·original terminal·offline pair
 
 [설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).

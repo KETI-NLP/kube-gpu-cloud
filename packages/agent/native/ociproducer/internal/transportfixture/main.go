@@ -12,12 +12,18 @@ import (
 	"github.com/containerd/containerd/api/types/runc/options"
 	containerd "github.com/containerd/containerd/v2/client"
 	"github.com/containerd/containerd/v2/core/containers"
+	"github.com/containerd/containerd/v2/core/sandbox"
 	"github.com/containerd/containerd/v2/pkg/namespaces"
 	"github.com/containerd/typeurl/v2"
 	imagespec "github.com/opencontainers/image-spec/specs-go/v1"
 	"gpu-platform-runtime-native/crihook"
 	"gpu-platform-runtime-native/ociproducer"
 )
+
+// TEST data only: this is not a daemon, installed store or native authority.
+type fixtureStore struct{ value sandbox.Sandbox }
+
+func (s fixtureStore) Get(context.Context, string) (sandbox.Sandbox, error) { return s.value, nil }
 
 func main() {
 	out := json.NewEncoder(os.Stdout)
@@ -39,7 +45,13 @@ func main() {
 				out.Encode(map[string]interface{}{"rejected": true})
 				continue
 			}
-			opt, err = ociproducer.FetchInstalledOriginalSandboxSpec(ctx, q["root"], q["cid"], q["pod_uid"], policy, image, q["network"])
+			if q["original_store"] == "true" {
+				encoded, _ := typeurl.MarshalAny(policy.Options)
+				value := sandbox.Sandbox{ID: q["cid"], Runtime: sandbox.RuntimeOpts{Name: crihook.OriginalRuntime, Options: encoded}, Sandboxer: "podsandbox", Extensions: map[string]typeurl.Any{"io.cri-containerd.sandbox.metadata": fixtureAny{q["metadata"]}}}
+				opt, err = ociproducer.FetchOriginalSandboxFromStore(ctx, q["root"], q["cid"], q["pod_uid"], policy, fixtureStore{value}, image, q["network"])
+			} else {
+				opt, err = ociproducer.FetchInstalledOriginalSandboxSpec(ctx, q["root"], q["cid"], q["pod_uid"], policy, image, q["network"])
+			}
 		} else {
 			opt, err = ociproducer.FetchOriginalSandboxSpec(ctx, q["root"], q["cid"], q["pod_uid"], q["member_sha256"], policy)
 		}
@@ -57,3 +69,10 @@ func main() {
 		out.Encode(map[string]interface{}{"rejected": false, "spec_sha256": hex.EncodeToString(h[:])})
 	}
 }
+
+type fixtureAny struct{ raw string }
+
+func (a fixtureAny) GetTypeUrl() string {
+	return "github.com/containerd/cri/pkg/store/sandbox/Metadata"
+}
+func (a fixtureAny) GetValue() []byte { return []byte(a.raw) }

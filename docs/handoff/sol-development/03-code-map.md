@@ -1,5 +1,13 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.355 원래 CNI 결합 지도
+
+[설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
+`runtime_sandbox_cni.OriginalSandboxCNI` → `SandboxOCIApproval.bind_original_network/network_path` →
+같은 `OriginalSandboxSourcePlan`/enrollment optional closed metadata → original caller의 실제 SandboxStore
+→ native `ociproducer/original_network.go`의 pre/post current → 기존 exact Spec/capture/launch다.
+신규 Python20·native2 상위 함수와 TEST-only store/kernel type double은 실제 권한이 아니다.
+
 ## v0.354 실제 CRI producer 지도
 
 [설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).

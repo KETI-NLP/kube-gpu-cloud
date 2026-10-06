@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha
 
+from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI, validate_original_network
 from gpu_platform_agent.runtime_sandbox_execution import (
     BASE_DEVICES,
     DEADLINE_NAMINGS,
@@ -45,7 +46,7 @@ class SandboxOCIApproval:
 
     member_sha256: str
     image_config: bytes
-    network_namespace: str
+    network_namespace: str | OriginalSandboxCNI
     cpu_milli: int
     memory_bytes: int
     deadline_parent: bool
@@ -58,8 +59,15 @@ class SandboxOCIApproval:
         try:
             sha(self.member_sha256)
             sandbox_program(self.image_config)
-            path_parts(self.network_namespace)
-            check(len(self.network_namespace.encode()) <= 4096)
+            if type(self.network_namespace) is OriginalSandboxCNI:
+                check(self.network_namespace.member_sha256 == self.member_sha256)
+                check(self.deadline_naming == "original-cid-v1")
+                self.network_namespace.current()
+            else:
+                if not isinstance(self.network_namespace, str):
+                    raise SandboxOCIApprovalError()
+                path_parts(self.network_namespace)
+                check(len(self.network_namespace.encode()) <= 4096)
             check(type(self.cpu_milli) is int and 1 <= self.cpu_milli <= 1000)
             check(
                 type(self.memory_bytes) is int and 4 * 1024**2 <= self.memory_bytes <= 256 * 1024**2
@@ -87,6 +95,23 @@ class SandboxOCIApproval:
 
     def current(self):
         check(self._pid == os.getpid() and self._pin == self.identity())
+        if type(self.network_namespace) is OriginalSandboxCNI:
+            self.network_namespace.current()
+
+    def bind_original_network(self, preparation, container_id, original_network):
+        self.current()
+        if type(self.network_namespace) is OriginalSandboxCNI:
+            check(original_network is not None)
+            self.network_namespace.bind(preparation, container_id, original_network)
+        elif original_network is not None:
+            validate_original_network(preparation, container_id, original_network)
+            check(original_network["network_namespace"] == self.network_namespace)
+
+    def network_path(self, container_id):
+        self.current()
+        if type(self.network_namespace) is OriginalSandboxCNI:
+            return self.network_namespace.bound_path(container_id)
+        return self.network_namespace
 
     def declared(
         self,
@@ -144,7 +169,7 @@ class SandboxOCIApproval:
                 "cgroupsPath": parent + "/pause-" + container_id,
                 "devices": [],
                 "namespaces": [{"type": k} for k in ("mount", "pid", "ipc", "uts", "cgroup")]
-                + [{"type": "network", "path": self.network_namespace}],
+                + [{"type": "network", "path": self.network_path(container_id)}],
                 "resources": {
                     "cpu": {"period": 100000, "quota": self.cpu_milli * 100},
                     "memory": {"limit": self.memory_bytes},
