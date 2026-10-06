@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.378 control ACK와 완료 관측 지도
+
+[설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).
+`runtime_cri_control.PreCreateControl._reply`의 send만 기존5초 이하로 제한하고 finally에 동일
+receive timeout을 복원한다. 현재성/lease/native/회계 경로는 변경하지 않는다.
+`test_runtime_cri_control_reply_budget.py`13건은 세 ACK·idle/짧은/nonblocking·kernel backpressure다.
+`test_runtime_daemon_supply.py`의 완료 관측 한계만 기존 TEST client60초에 맞췄다. 제품 IO10은
+유지하며 실제 부하 적합성은 남는다. baseline4 실패/9 통과·개발/설치13 통과·최종 관련257
+수집/실행/통과·실패/오류/skip0다. 전체9,799는 수집만·native62/SQL/lock/원본/동결/역사 원문은 보존한다.
+
 ## v0.377 metadata ACK 전송 한계 지도
 
 [설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).

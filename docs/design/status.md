@@ -1,4 +1,22 @@
-# v0.377 현재 구현 — ACK 무한대기 보정·제어 완료 관측 실패
+# v0.378 현재 구현 — control ACK 보정·TEST 관측 한계 일치
+
+2026-10-06 KST, 기준 `67559b5`, 개발 제품 v0.378, DB schema062.
+[설계](runtime-control-observation-v0378.md)/[검증](../evidence/runtime-control-observation-v0378-2026-10-06.json).
+계측82에서81 통과/1 실패·Finish 성공/first factory7.476초/제어 worker10.361초였다.
+TEST client의 기존60초와 완료 관측10초를 일치시켰다. 제품 CRI10/Control5/metadata60·권한/
+lease·native·회계는 그대로다. 실제 CRI10 지연 적합성은 미수용·과거 Finish/Publish 원인과 구분한다.
+별도 kernel probe로 control ACK도 무한 blocked임을 확인해 send만5초 이하로 제한하고 finally에
+동일 idle/짧은/nonblocking 상태를 복원했다. 새13 baseline9 통과/4 실패·보정/설치 각각13 통과다.
+고정1,211/관련13파일 **257 수집/실행/통과**·실패/오류/skip0·원래 두 묶음 모두 종료다.
+전체398파일9,799는 수집만이다. 단독·계측·이전/설치 결과를 최종에 합산하지 않는다.
+제품 mypy515/format1,042·보호63/11/45/native62/history·fresh offline7/31/27/591 로컬 여정/
+복구를 확인했다. 모의 runtime/합성 외부 원문이며 actual P2/P3/RC가 아니다.
+actual 접촉/host/network/권한/DB/Unknown 변경0·보존35DB 사용0·첫 배포판 미완료다.
+다음 **P1-O3** 제품 실제 지연/현재성 비용·과거 실패 원인/최소 보정·부하 회귀 → 원래 적격
+source/Owned/current 중앙 복구·허용 actual CNI/native → same CPU/GPU 정산/멀티노드 → P2/P3/RC다.
+동일 host 승인 반복/새 tenant·DB 우회/Unknown 강제 해제/선택 기능 없음이다.
+
+# v0.377 이력 — ACK 무한대기 보정·제어 완료 관측 실패
 
 2026-10-06 KST, 기준 `66c4626`, 개발 제품 v0.377, DB schema062.
 [설계](runtime-daemon-reply-budget-v0377.md)/[검증](../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).

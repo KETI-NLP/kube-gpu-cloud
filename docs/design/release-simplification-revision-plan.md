@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.378 관측 한계 정합성과 ACK 수명 분리
+
+[설계](runtime-control-observation-v0378.md)/[검증](../evidence/runtime-control-observation-v0378-2026-10-06.json).
+first factory7.476초/제어 worker10.361초 계측으로 TEST client60초보다 먼저 만료하는 완료10초를
+보정했다. 이는 제품 CRI10/Control5/metadata60 조건의 완화가 아니다. 실제 지연 적합성은 남는다.
+별도 재현된 control ACK send의 무한대기를5초 이하로 제한하고 동일 idle/짧은/nonblocking 상태를
+복원한다. 기존 원래 current/lease/native/중앙 회계·실패 이력·Unknown을 유지하며 새 권위나
+replay/취소/정산 경로가 없다. 초기 실패와 새13 baseline4 실패/9 통과를 보존한다.
+다음 P1-O3 실제 지연 비용/조건 보존 보정·부하 회귀 → 원래 source/Owned/current·허용 actual
+CNI/native → same CPU/GPU 정산 → 동일 P2/P3/RC다. 선택 기능/우회/같은 승인 반복 없음이다.
+
 ## v0.377 메시지 사이 생명주기와 응답 전송의 분리
 
 [설계](runtime-daemon-reply-budget-v0377.md)/[검증](../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).

@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.377 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.378 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).
+control ACK의 send만5초 이하로 제한하고 동일 idle/짧은/nonblocking 상태를 복원했다.
+새13건 baseline9 통과/4 실패·개발/설치 각각13 통과다. 계측82/81에서 Finish 성공·worker
+10.361초를 확인해 TEST 관측만 기존 응답 cap60초에 맞췄다. 제품 CRI10/Control5/metadata60·
+권한/lease/native/회계는 그대로다. 실제 지연 적합성·과거 Finish/Publish 원인은 미수용이다.
+최종 관련257 수집/실행/통과·실패/오류/skip0·원래 모두 종료다. 전체398파일9,799는 수집만·
+mypy515/format1,042·보호 자료 유지다.
+offline7/31/27/591 로컬 여정/복구는 모의 runtime/합성 원문·actual P2/P3/RC 아님이다.
+actual 접촉/변경0·첫 배포판 미완료다. 다음 P1-O3 실제 지연 비용/조건 보존 보정·부하 회귀 →
+원래 source/Owned/current·허용 actual CNI/native → same CPU/GPU 정산 → 동일 P2/P3/RC다.
+
+**이력 개발 v0.377 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
 원래 metadata idle 생명주기는 유지하고 후속 ACK의 무한 send만 기존5초로 제한했다.

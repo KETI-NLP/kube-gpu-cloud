@@ -1,5 +1,15 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.378 ACK 복원과 물리·회계 경계
+
+[설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).
+control ACK send5초 이하/finally timeout 복원은 동일 metadata 수명만 보호한다. native kill/
+reconnect/replay·source/key/journal/새 회계·Unknown/Credit/중앙 slot 해제는 없다.
+TEST 관측60초는 제품 CRI10/Control5/metadata60·실행 기한이나 lease 변경이 아니다.
+새 offline 로컬 dump/restore의 합성 외부 원문은 실제 복구/RPO/RTO/정산/fence로 올리지 않는다.
+actual image350/payload9b8e9c8/pair365/중앙 마지막11:35:49 UTC는 이전 이력·이번 actual 변경0이다.
+추가 NET 검토 거절은 우회하지 않으며 승인된 동일 host 조합은 반복 질문하지 않는다.
+
 ## v0.377 ACK 유실의 정리와 실제 권한 경계
 
 [설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).

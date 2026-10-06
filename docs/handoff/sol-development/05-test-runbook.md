@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.378 원래 부하 계측과 안정화 후 최종 회귀
+
+[설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).
+`/tmp/gp378.pncdYDtv` 초기 TEST import 오류/누락 XML supervisor 오류·원래162 통과와 계측82의
+81 통과/1 관측 실패를 보존한다. 정적 stack/1722 event에는 locals·원문·비밀 값이 없다.
+source Finish7.84마이크로초/factory7.476초/worker10.361초이며 kernel 누적30.571초는 thread 합이다.
+새13 baseline9 통과/4 실패·보정/설치 각각13 통과를 최종257에 합산하지 않는다.
+고정1,211 source의 계측 없는 final3는257 수집/실행/통과·실패/오류/skip0·원래 모두 종료다.
+원래 두 Popen/log/XML/terminal과 SHA를 확인한다.
+전체398파일9,799는 수집만·mypy515/format1,042·보호63/11/45/native62/history다.
+`/tmp/gp378offline.qbt2tc1W` fresh offline7/31/27/591·공식 로컬 여정/worker 재시작6·dump/restore·
+wheel-only kernel13은 actual P2/P3/RC가 아니다. 보존35DB·managed DB·cluster 접촉0다.
+TEST 관측60초와 제품 CRI10/Control5/metadata60을 구분한다. 실제 예산/부하 수용은 다음 티켓이다.
+
 ## v0.377 ACK 전송 한계와 미해결 부하 실패
 
 [설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).

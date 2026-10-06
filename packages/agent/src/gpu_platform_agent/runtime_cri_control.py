@@ -192,17 +192,24 @@ class PreCreateControl:
 
     @staticmethod
     def _reply(channel, query, state):
-        send(
-            channel,
-            {
-                "profile": PROFILE,
-                "sequence": query["sequence"],
-                "operation": query["operation"],
-                "request_sha256": digest(query),
-                "state": state,
-            },
-            LIMIT,
-        )
+        previous = channel.gettimeout()
+        # Bound ACK IO only; restore this SAME accepted receive lifetime even
+        # after failure. Never extend a shorter bound or cancel native work.
+        channel.settimeout(SECONDS if previous is None else min(previous, SECONDS))
+        try:
+            send(
+                channel,
+                {
+                    "profile": PROFILE,
+                    "sequence": query["sequence"],
+                    "operation": query["operation"],
+                    "request_sha256": digest(query),
+                    "state": state,
+                },
+                LIMIT,
+            )
+        finally:
+            channel.settimeout(previous)
 
     def _serve(self):
         try:

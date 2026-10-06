@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.378 우선 상태
+
+[설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).
+control ACK의 무한 send를5초 이하로 제한하고 동일 idle/짧은/nonblocking timeout을 복원했다.
+새13건 baseline9 통과/4 실패·개발/설치 각각13 통과다. 계측82/81의 post-mount worker10.361초를
+확인해 TEST 관측을 기존 응답 cap60초에 맞췄다. 제품 CRI10/Control5/metadata60·현재성/lease/
+native/회계는 그대로이며 actual 지연 적합성은 미수용이다. 최종 관련257 수집/실행/통과·실패/
+오류/skip0·원래 모두 종료,
+전체9,799는 수집만이다. fresh offline 공식 로컬 여정/복구는 actual P2/P3/RC가 아니다.
+다음 **P1-O3** 실제 CRI10/Control5/metadata60 지연 적합성·현재성 비용의 조건 보존 보정/
+부하·실패·경쟁·재시작 회귀와 과거 Finish/최초 Publish 원인 → 원래 적격 source/Owned/current
+중앙 복구·허용 actual CNI/native → same CPU/GPU 비영 정산/멀티노드 → 동일 P2/P3/RC다.
+actual 접촉/변경0·Unknown/새 DB·tenant 우회/선택 기능 없음·첫 배포판 미완료다.
+
 ## v0.377 우선 구현과 미해결 부하 실패
 
 [설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).

@@ -184,7 +184,10 @@ def test_actual_local_source_publishes_same_owner_and_post_mount_first_factory(p
         command(genesis, "installed-control", root=str(launch_records), namespace="k8s.io")
         c.state(genesis[4], "prepared")
         c.dispatch(genesis, receipt)
-        until = time.monotonic() + 10
+        # Match the original TEST client's 60-second response observation cap.
+        # Full kernel/current/factory checks can exceed ten seconds under load;
+        # this does not extend native/control deadlines or cancel/replay work.
+        until = time.monotonic() + 60
         while member.control.owner.completed < 1:
             assert time.monotonic() < until, {
                 "active": member.control.owner.active,
