@@ -292,7 +292,7 @@ def transform_sandbox_controller(raw):
         marker
         + """
 	// Independently installed original CPU policy, before directory/snapshot/store effects.
-	originalSandboxOCI, err := originalSandboxSpec(ctx, ociRuntime.Type, id, config.GetMetadata().GetUid(), podSandbox.Runtime.Options, image.ImageSpec, metadata.NetNSPath, c.client.SandboxStore())
+	originalSandboxOCI, err := originalSandboxSpec(ctx, ociRuntime.Type, id, config.GetMetadata().GetUid(), podSandbox.Runtime.Options, image.ImageSpec, metadata.NetNSPath, c.client.SandboxStore(), containerdImage.Target(), image.ID)
 	if err != nil { return cin, err }
 	defer func() {
 		if retErr != nil && originalSandboxOCI != nil {

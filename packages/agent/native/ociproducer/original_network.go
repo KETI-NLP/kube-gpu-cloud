@@ -97,6 +97,10 @@ func (s *originalNetworkState) read(ctx context.Context) (map[string]interface{}
 // source/key/journal/native grant or fallback. Final image/native/OS/current
 // authorities and same accepted post-store receipt are still mandatory.
 func FetchOriginalSandboxFromStore(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, store OriginalSandboxPreparationStore, image imagespec.Image, networkNamespace string) (containerd.NewContainerOpts, error) {
+	return fetchOriginalSandboxFromStore(ctx, root, cid, podUID, policy, store, image, networkNamespace, nil)
+}
+
+func fetchOriginalSandboxFromStore(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, store OriginalSandboxPreparationStore, image imagespec.Image, networkNamespace string, imageIdentity map[string]interface{}) (containerd.NewContainerOpts, error) {
 	if policy.Role != crihook.CPUSandbox || crihook.ValidateOriginalPolicy(policy) != nil || !validOriginalInputs(image, networkNamespace) {
 		return nil, rejected
 	}
@@ -113,5 +117,5 @@ func FetchOriginalSandboxFromStore(ctx context.Context, root, cid, podUID string
 		}
 		return nil
 	}
-	return fetchInstalledOriginalSandboxSpec(ctx, root, cid, podUID, policy, image, networkNamespace, receipt, current)
+	return fetchInstalledOriginalSandboxSpec(ctx, root, cid, podUID, policy, image, networkNamespace, receipt, imageIdentity, current)
 }

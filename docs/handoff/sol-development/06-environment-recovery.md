@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.355 CNI metadata·현재 실제 영향/복구
+## v0.356 승인 이미지·사용자 연결과 실제 영향
+
+[설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
+같은 approved current subject/cluster/ns/node/helper/readOnly host mount/access와 known API Pod UID를
+대조해 original sandbox/image 하나만 읽었다. actual API/worker3는 Ready/image350이다. raw config/env/
+reference·비밀을 공개/커밋하지 않는다. host runtime/image/unit/native/RBAC/Secret/PVC/DB/GPU 변경0·
+보존35DB 기동/migrate0다. local archive pin·peer·같은 CID/current 원문만 재전송하며 새 이미지로
+재채택하지 않는다. image metadata는 content-store 불변성·native/OS/allocation/fence 증명이 아니다.
+다음 숫자 user 정책/sole creator 설치는 승인된 current pilot 영향/복구와 대조해 실행한다. ordinary
+runtime/전역 CNI를 변경하지 않고 host Root controller와 sandbox process user를 분리한다. Known/Owned
+복구는 기존 signed 원문/current/journal을 재사용하며 404/exit/timeout/fixture로 Unknown을 해제하지 않는다.
+같은 승인을 다시 묻지 않는다. 실제 full CPU/GPU·전체 manager 복구/P2/P3 수용은 아직 남는다.
+
+## v0.355 이력 — CNI metadata·현재 실제 영향/복구
 
 [설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
 actual 원래 subject/cluster/ns·노드 UID/boot/Ready/helper·제품 image350/Ready를 읽기 전용 대조했다.

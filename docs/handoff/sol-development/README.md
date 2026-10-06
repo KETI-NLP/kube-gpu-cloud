@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.355 / actual 마지막 image v0.350:**
+**최신 개발 v0.356 / actual 마지막 image v0.350:**
+
+[설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
+승인 offline archive의 원래 config·root/config digest·ARCH를 원래 CRI image store와 연결하고 같은
+source/current/첫 CID·legacy·중앙 회계/Unknown을 유지했다. 실제 original Pod와 pause image의
+숫자 UID/GID 차이를 읽기 전용 확인했다. 다음 필수 P1-O3은 **독립 승인된 원래 sandbox의 숫자 사용자
+정책 → concrete 전용 sole-creator 설치/full CPU native·OS**다. 이후 실제 GPU/LWS 비영 정산/
+멀티노드 → 동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·전체 RC다. 전체9,438은 수집만이며
+actual image350·local/native TEST·실제 build/read·실제 수용을 구분한다. 같은 승인 반복 없음·첫 팀
+배포판 미완료다. 관련19파일 **568 수집/568 실행/568 통과**·native81/81·별도 helper1/1·
+실제 두 architecture offline pair·source15 exact bytes/보호/terminal 기록은 검증을 따른다.
+
+**v0.355 이력 / actual 마지막 image v0.350:**
 
 [설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
 원래 CRI가 만든 CNI 경로를 CID 이전에 요구하던 순환을 고쳤다. 승인 canonical 부모의 원래 pin 아래

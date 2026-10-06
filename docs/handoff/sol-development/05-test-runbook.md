@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.355 시험·original terminal·same fixed code
+## v0.356 시험·source 고정·실제 이미지 읽기
+
+[설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
+`/tmp/gp356.aTc6U93U`0700의 source15·original6group terminal/JUnit/log를 확인한다. 제품/TEST 편집은
+원래 pytest/collect/compile 종료 전에 하지 않는다. native whole race는 Python/build 전에 같은 fixture
+host에서 단독 offline/-p1로 실행했다. original helper 별도 race·두 architecture의 실제 offline
+daemon/shim pair·pristine upstream1409파일 보존을 별도 확인한다. 설치/ARM 실행/GPU 권한은 아니다.
+fresh offline7wheel·31dependency·27console·wheel-only581payload/typed 계약과 static/보존은 별도다.
+실제 original image 읽기의 초기 private driver import 오류는 실제 작업 전에 종료했고 최종 시험 합계에
+더하지 않는다. 수정된 private driver는 같은 approved Pod/helper/access를 대조한 뒤 그 sandbox/image
+하나만 읽었다. raw config/env/ref는 공개하지 않으며 숫자 UID/GID와 digest/count만 검증에 남긴다.
+전체381파일9,438은 수집만·전체 RC 미실행이다. source hashes·관련/native/helper 결과는 서로 합산하지 않는다.
+
+## v0.355 이력 — 시험·original terminal·same fixed code
 
 [설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
 `/tmp/gp355.NzvXRO21`0700의 original132/87/124/98/40 terminal·JUnit/log·tested-source를 확인한다.

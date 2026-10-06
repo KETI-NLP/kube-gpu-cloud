@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.355 우선 상태
+## v0.356 우선 상태
+
+[설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
+승인 archive의 원래 config bytes·root/config digest·ARCH와 원래 CRI image store를 같은 authenticated
+source/current/첫 CID에 연결했다. legacy·중앙 회계/Unknown을 보존하며 새 authority/회계를 만들지 않는다.
+같은 원문 재전송/경쟁·외부 이미지/ARCH·archive 교체를 검사한다. 실제 runtime 설치/CPU/GPU 수용은 아니다.
+
+현재 actual pause image UID/GID65535:65535와 original Pod Spec10001:10001/group10001을 같은
+approved API Pod/helper/readOnly host access로 확인했다. **다음 필수 P1-O3은 독립 승인된 원래 Pod
+sandbox의 닫힌 숫자 사용자 정책**이다. host Root/native controller와 process user를 구분하고 기존
+UID0 signed bytes를 유지한다. incoming OCI 채택·이미지 root rewrite·임의 host 이름 조회는 하지 않는다.
+그 뒤 같은 image/content/rootfs·전용 daemon/state/netns·sole creator를 설치해 full CPU/native·absolute
+OS·단절/전체 manager crash/Root 복원·철회/경쟁/부하 → 실제 GPU allocation/fence/Open·사용자 LWS 비영
+중앙 정산·멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 → P3 실제 장애/복구/RPO/RTO·전체 RC다.
+관련19파일 **568 수집/568 실행/568 통과**·native81/81(하위 포함481)·별도 helper1/1(하위 포함7)·
+두 architecture 실제 offline pair·static8/mypy7·offline7wheel/31dependency/27console/581payload를
+검증했다. source15 exact byte 고정·보호63/11/45/기존 Go manifests/history·same fixture host 잔여0이다.
+전체9,438은 수집만·전체 RC 미실행이며 actual image350과 개발356을
+구분한다. 이번 actual write/보존35DB 기동/migrate0·같은 승인 반복 없음·첫 팀 배포판 미완료다.
+
+## v0.355 이력
 
 [설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
 원래 CRI가 만든 CNI 경로를 CID 이전에 요구하던 순환을 고쳤다. 승인 canonical 부모의 원래 pin 아래

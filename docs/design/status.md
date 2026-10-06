@@ -1,4 +1,38 @@
-# v0.355 현재 상태 — 원래 CNI metadata의 설치 입력 결합
+# v0.356 현재 상태 — 승인 offline 이미지와 원래 CRI 신원 결합
+
+2026-10-06 KST, 기준 `242414c`, DB schema062.
+[설계](runtime-sandbox-image-v0356.md)/[검증](../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
+기존 archive 전체 검증에서 원래 config bytes를 얻어 설치자가 승인한 ref/root digest·config digest·
+architecture를 원래 CRI image store에 결합했다. 같은 source/current/creator lease의 첫 CID와 원문을
+보존하며 재전송·다른 이미지/ARCH·archive 교체를 검증한다. legacy tuple/identity/Spec bytes·중앙 회계/
+Unknown을 유지한다. 새 listener/key/authority journal/회계·pull/extract/OCI rewrite는 없다.
+
+실제 pilot의 current subject/cluster/ns·node UID/boot/Ready·helper/readOnly mount/access·제품4
+Ready/image350을 대조하고 원래 API Pod sandbox와 pause image 하나만 읽었다. image 기본 UID/GID는
+`65535:65535`, 실제 Pod Spec은 `10001:10001` 및 추가 group10001이다. 기존 CPU 정책의 UID0-only
+조건과 다르므로 다음 구현은 **독립 승인된 원래 sandbox 사용자의 닫힌 숫자 UID/GID 연결**이다.
+incoming OCI 채택·강제 root rewrite·named-user 임의 host lookup 없이 host Root controller와 내부
+process 사용자를 구분한다. 이 차이는 노드 종료나 Kubernetes 권한 부족을 의미하지 않는다.
+
+이번 소스15는 시험/빌드 전후 exact bytes로 고정했다. 관련19파일 **568 수집/568 실행/568 통과**
+(신규19 한 번 포함)·native whole offline race 상위81/81(하위 포함481·6package)·별도 원래 CRI
+helper 상위1/1(하위 포함7)이 통과했다. AMD64/ARM64 daemon/shim pair를 실제 offline 빌드했으나
+설치/ARM 실행 수용은 아니다. static8/mypy7·fresh offline7wheel/31dependency/27console/581payload·
+보호63/11/45/기존 Go manifests/native baseline55 중 수정4·보존51/history를 확인했다. 같은 fixture
+host의 own pytest/새 /tmp PG/native 잔여0·무관한 pytest1 변경0이다. 원래 시험/빌드 종료 뒤 소스나
+TEST format 수정0이다. 초기 private image-read import 오류는 실제 작업 전에 종료했고 통과 합계 제외다.
+전체381파일 **9,438은 수집만**이며 전체 RC는 미실행이다. 실제 installed image는 여전히
+v0.350/payload235b910이다. 이번 개발356·local TEST 권한·실제 compilation/metadata 읽기를 실제
+CPU native·absolute OS·GPU 수용으로 올리지 않는다. 실제 host/runtime/RBAC/Secret/PVC/DB/GPU
+변경0·보존35DB 기동/migrate0다.
+
+다음 P1-O3은 숫자 사용자 정책 → 같은 승인 image/content/rootfs·전용 daemon/state/netns·concrete
+sole-creator 설치 → full CPU/native·absolute OS·단절/전체 manager crash/Root 복원·철회/경쟁/부하다.
+이어 실제 GPU allocation/fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드 결과/진척·ETA/중지/drain
+→ 동일 offline P2 공식 API/CLI/worker 여정 → P3 실제 장애/복구/RPO/RTO·고정 전체 RC다.
+첫 팀 배포판 미완료·선택 기능 추가 없음·같은 승인 반복 없음이다.
+
+## v0.355 이력 — 원래 CNI metadata의 설치 입력 결합
 
 2026-10-06 KST, 기준 `b77c1ff`, DB schema062.
 [설계](runtime-sandbox-cni-v0355.md)/[검증](../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).

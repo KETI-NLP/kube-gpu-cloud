@@ -48,7 +48,16 @@ func main() {
 			if q["original_store"] == "true" {
 				encoded, _ := typeurl.MarshalAny(policy.Options)
 				value := sandbox.Sandbox{ID: q["cid"], Runtime: sandbox.RuntimeOpts{Name: crihook.OriginalRuntime, Options: encoded}, Sandboxer: "podsandbox", Extensions: map[string]typeurl.Any{"io.cri-containerd.sandbox.metadata": fixtureAny{q["metadata"]}}}
-				opt, err = ociproducer.FetchOriginalSandboxFromStore(ctx, q["root"], q["cid"], q["pod_uid"], policy, fixtureStore{value}, image, q["network"])
+				if q["original_image"] == "true" {
+					var target imagespec.Descriptor
+					if json.Unmarshal([]byte(q["image_target"]), &target) != nil {
+						out.Encode(map[string]interface{}{"rejected": true})
+						continue
+					}
+					opt, err = ociproducer.FetchOriginalSandboxFromImageStore(ctx, q["root"], q["cid"], q["pod_uid"], policy, fixtureStore{value}, image, q["network"], target, q["config_digest"])
+				} else {
+					opt, err = ociproducer.FetchOriginalSandboxFromStore(ctx, q["root"], q["cid"], q["pod_uid"], policy, fixtureStore{value}, image, q["network"])
+				}
 			} else {
 				opt, err = ociproducer.FetchInstalledOriginalSandboxSpec(ctx, q["root"], q["cid"], q["pod_uid"], policy, image, q["network"])
 			}

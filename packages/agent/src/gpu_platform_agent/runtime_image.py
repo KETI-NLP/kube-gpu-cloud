@@ -295,6 +295,15 @@ def tree_digest(tree, groups):
 
 def archive_tree(path, reference, architecture):
     """Verify manifest/index digest (NOT Docker ImageID), config and both hashes."""
+    return _archive_tree(path, reference, architecture)[:3]
+
+
+def archive_config(path, reference, architecture):
+    """Exact config bytes from the SAME fully verified offline image; no rewrite."""
+    return _archive_tree(path, reference, architecture)[3]
+
+
+def _archive_tree(path, reference, architecture):
     try:
         check(type(reference) is str and re.fullmatch(r"[^\s@]+@sha256:[0-9a-f]{64}", reference))
         check(architecture in {"amd64", "arm64"})
@@ -306,6 +315,7 @@ def archive_tree(path, reference, architecture):
                 and before.st_size <= MAX_BYTES
             )
             with tarfile.open(fileobj=BoundedReads(raw), mode="r:") as archive:
+                original_config = None
                 members: dict[str, tarfile.TarInfo] = {}
                 for m in archive:
                     check(len(members) < MAX_ENTRIES)
@@ -315,6 +325,7 @@ def archive_tree(path, reference, architecture):
                     members[name] = m
 
                 def blob(d, media, *, json=False):
+                    nonlocal original_config
                     name = descriptor(d, media)
                     m = members.get(name)
                     check(m is not None and m.isfile() and m.size == d["size"])
@@ -326,7 +337,10 @@ def archive_tree(path, reference, architecture):
                     f = archive.extractfile(m)
                     if json:
                         assert f is not None
-                        return decode_json(f.read(CHUNK + 1), PROFILE)
+                        document = f.read(CHUNK + 1)
+                        if media is CONFIGS:
+                            original_config = document
+                        return decode_json(document, PROFILE)
                     return f
 
                 def document(name):
@@ -418,6 +432,7 @@ def archive_tree(path, reference, architecture):
                     selected["digest"][7:],
                     content["config"]["digest"][7:],
                     tree_digest(tree, {p: id(n) for p, n in tree.items() if n["type"] == "file"}),
+                    original_config,
                 )
     except Exception:
         raise RuntimeImageError() from None

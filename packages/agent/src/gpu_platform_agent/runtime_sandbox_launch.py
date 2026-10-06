@@ -64,6 +64,8 @@ class OriginalSandboxLaunchInputs:
                 cpu_milli=self.cpu_milli,
                 memory_bytes=self.memory_bytes,
                 deadline_anchor_sha256=self.factory.get("deadline_anchor_sha256"),
+                archive=self.archive,
+                reference=self.reference,
             )
         else:
             sha(self.expected_spec_sha256)

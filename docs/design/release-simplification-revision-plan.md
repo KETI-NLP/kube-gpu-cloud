@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.355 원래 CNI의 순환 없는 설치 입력
+## v0.356 원래 image store와 승인 archive 연결
+
+[설계](runtime-sandbox-image-v0356.md)/[검증](../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
+기존 전체 archive 검증을 재사용해 수작업 config 복사/재인코딩 없이 original bytes와 승인 ref를 같은
+CRI store/source/current에 연결한다. 조건을 지우거나 incoming image/OCI를 승인값으로 채택하지 않는다.
+actual pause의 User65535:65535와 Pod user10001:10001/group10001은 기존 root-only profile과 다르다.
+다음 P1-O3은 독립 승인된 원래 sandbox의 닫힌 숫자 user → 전용 sole-creator 설치/full CPU native·OS다.
+host Root controller와 내부 process user를 분리하고 legacy UID0 bytes·중앙 회계/Unknown을 유지한다.
+실제 GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·전체 RC가 남는다.
+actual image350과 개발356·local TEST/실제 build/read/실제 수용은 구분한다. 같은 승인 반복 없음이다.
+
+## v0.355 이력 — 원래 CNI의 순환 없는 설치 입력
 
 [설계](runtime-sandbox-cni-v0355.md)/[검증](../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
 설치 정책과 원래 runtime metadata를 분리해 불가능한 사전 leaf 요구를 없앴다. 승인 조건 삭제·incoming

@@ -18,6 +18,7 @@ from gpu_platform_agent.runtime_sandbox_execution import (
     DEADLINE_NAMINGS,
     sandbox_program,
 )
+from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
 from gpu_platform_agent.runtime_sandbox_member import (
     OriginalSandboxMemberPreparation,
     SandboxSourceTarget,
@@ -52,6 +53,7 @@ class SandboxOCIApproval:
     deadline_parent: bool
     oci_version: str = "1.0.2"
     deadline_naming: str = "receipt-v1"
+    image_approval: SandboxImageApproval | None = None
     _pid: int = field(init=False)
     _pin: tuple = field(init=False)
 
@@ -59,6 +61,10 @@ class SandboxOCIApproval:
         try:
             sha(self.member_sha256)
             sandbox_program(self.image_config)
+            if self.image_approval is not None:
+                check(type(self.image_approval) is SandboxImageApproval)
+                self.image_approval.current()
+                check(self.image_config == self.image_approval.config)
             if type(self.network_namespace) is OriginalSandboxCNI:
                 check(self.network_namespace.member_sha256 == self.member_sha256)
                 check(self.deadline_naming == "original-cid-v1")
@@ -82,7 +88,7 @@ class SandboxOCIApproval:
             raise SandboxOCIApprovalError() from None
 
     def identity(self):
-        return (
+        value = (
             self.member_sha256,
             self.image_config,
             self.network_namespace,
@@ -92,11 +98,21 @@ class SandboxOCIApproval:
             self.oci_version,
             self.deadline_naming,
         )
+        return value if self.image_approval is None else value + (self.image_approval.identity(),)
 
     def current(self):
         check(self._pid == os.getpid() and self._pin == self.identity())
         if type(self.network_namespace) is OriginalSandboxCNI:
             self.network_namespace.current()
+        if self.image_approval is not None:
+            self.image_approval.current()
+
+    def bind_original_image(self, value):
+        self.current()
+        if self.image_approval is None:
+            check(value is None)  # Never adopt incoming digest into a legacy declaration.
+        else:
+            self.image_approval.original(value)
 
     def bind_original_network(self, preparation, container_id, original_network):
         self.current()
@@ -122,9 +138,15 @@ class SandboxOCIApproval:
         cpu_milli,
         memory_bytes,
         deadline_anchor_sha256,
+        archive=None,
+        reference=None,
     ):
         """Pre-CID equality only; does not read config/image/source or PID1."""
         self.current()
+        if self.image_approval is not None:
+            check(
+                (archive, reference) == (self.image_approval.archive, self.image_approval.reference)
+            )
         check(type(preparation) is OriginalSandboxMemberPreparation)
         check(preparation.pid == os.getpid() and not preparation.recovery_only)
         check(preparation.target.sha256 == self.member_sha256)

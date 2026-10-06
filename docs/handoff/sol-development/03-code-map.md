@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.355 원래 CNI 결합 지도
+## v0.356 원래 이미지 신원 결합 지도
+
+[설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
+기존 `runtime_image._archive_tree/archive_config` → `runtime_sandbox_image.SandboxImageApproval` →
+`SandboxOCIApproval.bind_original_image/declared` → 같은 source/enrollment optional closed4 metadata →
+`ociproducer/original_image.go` → optional 실제 CRI caller의 `containerdImage.Target()`/`image.ID`다.
+기존 archive_tree3tuple·legacy identity/Spec·post-mount image/rootfs/current 검증과 중앙 회계를 유지한다.
+신규 Python19·Go 상위1(9하위) 및 TEST store/kernel 권한 양성은 실제 grant/설치 수용이 아니다.
+다음 user 정책은 `runtime_sandbox_execution`/OCI renderer/원래 CRI user와 독립 승인 연결을 함께 검사한다.
+
+## v0.355 이력 — 원래 CNI 결합 지도
 
 [설계](../../design/runtime-sandbox-cni-v0355.md)/[검증](../../evidence/runtime-sandbox-cni-v0355-2026-10-06.json).
 `runtime_sandbox_cni.OriginalSandboxCNI` → `SandboxOCIApproval.bind_original_network/network_path` →
