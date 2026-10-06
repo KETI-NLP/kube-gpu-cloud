@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.380 우선 상태 / 제품 소스 v0.379 유지
+## v0.381 우선 진행 / 제품 소스 v0.379 유지
+
+[설계](../../design/runtime-current-provider-full-regression-v0381.md)/[검증](../../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
+실제14:06:33 UTC 같은 scope/API350의 READ ONLY는 적격0/Unknown 예약·Credit1/usage·ledger0/
+독립 allocation/release source·원문0이다. 지정 custody stat 부재를 반환/fence로 사용하지 않는다.
+현재 GPU current는 공급 provider 계약이고 publisher/head·BPF open/OS metadata는 issuer를 대신하지
+않는다. CPU 구체 reader와 구분해 P1-O3 **실제 cooperating allocator/current provider 구현·배포**를
+다음 필수 작업으로 명시한다. 기존 journal/중앙 usage/release·원장·Credit을 재사용한다.
+고정1,213/전체400파일9,854의 비중복4묶음은 실행 중·최종 실행/통과 수 미확정이다.
+원래 session86159/네 Popen·PID/start ticks/log/XML/terminal을 이어 확인하고 재시작하지 않는다.
+소스/TEST/native 변경0·mypy515/format1,044·보호63/11/45/native62/history·actual 변경0이다.
+전수 terminal/결함 보정 → P1-O3 원래 allocation effect/result·Open/Owned/중앙 현재성·허용 actual
+CNI/native → same CPU/GPU 독립 deadline/fence/physical release·비영 정산/멀티노드 → 동일
+offline P2 공식 여정 → 실제 P3 복구/RPO/RTO·고정 RC다. Unknown/새 DB·tenant 우회·선택 기능
+없음·첫 배포판 미완료다. 더 높은 host 권한만으로 없는 원래 원문을 만들지 않는다.
+
+## v0.380 이력 / 제품 소스 v0.379 유지
 
 [설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
 제품 client/IO10을 같은 원래 Go/source/full factory 경로에서 시험하는2건을 추가했다.

@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.380 TEST 관측과 제품 client budget 증거의 분리
+## v0.381 권한·전송 계약과 실제 GPU issuer의 분리
+
+[설계](runtime-current-provider-full-regression-v0381.md)/[검증](../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
+실제 node/API 정상과 중앙 적격0/source·원문0/Unknown1을 READ ONLY로 재확인했다.
+GPU current provider의 실제 구현·배포가 supplied 계약으로 남은 부분을 host 승인 부족으로
+표현하지 않는다. CPU concrete reader·publisher/head/ACK·device open 제한/OS readback만으로
+실제 allocation/deadline/fence/physical release를 발급하지 않는다. 다음 필수 구현은 원래
+실제 effect를 기존 custody/journal/중앙 경로로 잇는 cooperating allocator/current provider다.
+소급 원문/새 회계기/Unknown·새 DB·tenant 우회·반복 host 승인/선택 기능 없음이다.
+source1,213/400파일9,854 전수4묶음은 실행 중·최종 결과 미확정·재시작0이다. 진행 관측을
+actual 수용/RC/완료로 올리지 않고 원래 terminal 확인/결함 보정 뒤 같은 실제 P1→P2→P3를 진행한다.
+
+## v0.380 이력 — TEST 관측과 제품 client budget 증거의 분리
 
 [설계](runtime-product-client-budget-v0380.md)/[검증](../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
 기존 raw TEST socket60 통과를 제품 IO10 수용으로 올리지 않고 같은 source/factory 경로에 실제

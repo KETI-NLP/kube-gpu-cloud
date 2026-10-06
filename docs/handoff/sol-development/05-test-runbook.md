@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.380 제품 client IO10과 fresh actual READ ONLY
+## v0.381 고정 전수 진행과 실제 provider 경계
+
+[설계](../../design/runtime-current-provider-full-regression-v0381.md)/[검증](../../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
+`/tmp/gp381.WM3ILvV3` source-manifest/plan/supervisor-start·각 shard start와 원래 session86159를
+확인한다. 같은 source1,213/400파일9,854의 비중복4묶음·새 `/tmp` PG만 실행 중이다.
+final executed/passed/failed/error/skipped는 terminal 뒤 확정한다. 성장 중 로그를 완결 SHA로
+고정하거나 관측 timeout으로 재기동하지 않는다. 중간 log state는 전체 통과 수가 아니다.
+14:23:36 UTC snapshot은 같은 PID/start ticks 네 개를 확인했으며 terminal0·재시작0이다.
+첫 sandbox observer의 host PID 부재는 `/proc` view 차이의 private 진단 오류다. host READ ONLY
+재확인과 구분하고 제품 pytest 실패로 합산하지 않는다. mypy515/format1,044·보호63/11/45/
+native62/history는 별도 통과다. actual 중앙/두 지정 custody stat은 읽기 전용이고 권위가 아니다.
+원래 전체 종료/결함 보정 → 실제 GPU allocation provider·원래 source/Owned/current 연결 →
+same CPU/GPU 비영 정산 → 동일 actual P2/P3·최종 RC를 진행한다. 기존575 통과/이전 offline을
+이번 전수나 실제 수용에 합산하지 않는다.
+
+## v0.380 이력 — 제품 client IO10과 fresh actual READ ONLY
 
 [설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
 `/tmp/gp380.MCevLrzI` 원래 진단2/2·동시 기존72/72와 client8.041/8.049초는 별도 보존한다.

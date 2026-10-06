@@ -1,0 +1,573 @@
+{
+  "contract": "gpu-platform-runtime-current-provider-whole-regression-audit/v1",
+  "verification_version": "v0.381",
+  "base_commit": "5b5797654210aa3a0251aba90048a26f443ea7ee",
+  "development_product_source_version": "v0.379",
+  "database_schema": 62,
+  "actual_image_version": "v0.350",
+  "actual_node_payload_source": "9b8e9c8",
+  "actual_native_pair_version": "v0.365",
+  "first_team_release_complete": false,
+  "fresh_actual_READ_ONLY": {
+    "checked_at_utc": "2026-10-06T14:06:33.505657+00:00",
+    "actual_level": "read-only current product TLS/central diagnostic, NOT admission or authority",
+    "api_pod_uid": "96fb7b49-60e9-493a-94a1-85cd8b627863",
+    "installed_source_revision": "235b9100d1d0353317930709d1362039b10940ca",
+    "unchanged_API_product_image350": true,
+    "two_nodes_ready": true,
+    "running_ready_product_namespace_Pods": 6,
+    "central": {
+      "unknown_original_execution": [
+        [
+          "e4bb6807-4263-41b1-9c7f-518954b2515a",
+          "b0b537c8-2e5b-445c-b051-f6dd41923bf6",
+          "e16e4f2b-fe8b-492a-8641-679385b22c36",
+          "serving-lws",
+          "kubernetes-serving-experimental",
+          "Cancel",
+          2,
+          "Stopping",
+          "Unknown",
+          "ReleaseUnknown",
+          "f97632d5-87c0-469b-a023-6c3edef910ca",
+          "ApiAbsent",
+          "user-lws-v1",
+          "2026-09-30 09:30:05.034+00",
+          "2026-09-30 09:31:05.034+00",
+          "9edda53f-bbbf-47e2-9c68-4afb1df64cc4"
+        ]
+      ],
+      "unknown_original_release_authority_count": [
+        [
+          0
+        ]
+      ],
+      "unknown_original_allocation_authority_count": [
+        [
+          0
+        ]
+      ],
+      "unknown_original_observation_links": [
+        [
+          0
+        ]
+      ],
+      "allocation_sources": [],
+      "allocation_registrations_sessions_snapshots": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "release_sources": [],
+      "release_registrations_sessions_facts": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "usage_and_release_candidates": [
+        [
+          0,
+          0
+        ]
+      ],
+      "reservations": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_holds": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_exposure_tenants": [
+        [
+          1
+        ]
+      ],
+      "usage_intervals": [
+        [
+          0
+        ]
+      ],
+      "ledger": [
+        [
+          0
+        ]
+      ],
+      "schema": [
+        [
+          62
+        ]
+      ],
+      "minimum_current_eligible_group": [
+        [
+          0
+        ]
+      ],
+      "serving_current_desired": [
+        [
+          "Cancel",
+          "ApiAbsent",
+          1
+        ],
+        [
+          "Cancel",
+          "Stopped",
+          1
+        ]
+      ],
+      "recovery_issuers": [],
+      "recovery_challenges_evidence_decisions": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "installed_credit_guard": [
+      {
+        "enabled": true,
+        "uncertain": true,
+        "credit_enforced": true,
+        "prepare_called": true,
+        "authenticated_API_admission": false,
+        "problem": "CreditExposureUncertain",
+        "status": 409
+      }
+    ],
+    "TLS_health": [
+      {
+        "path": "/health/live",
+        "status": 200
+      },
+      {
+        "path": "/health/ready",
+        "status": 200
+      }
+    ],
+    "native_database_TLS_password_used": true,
+    "transaction_read_only": true,
+    "database_writes": 0,
+    "new_admission_authorized": false,
+    "resource_mutations": 0,
+    "node_exec": 0,
+    "credential_rotation": false,
+    "retained35DB_start_migrate": 0,
+    "Unknown_Credit_slot_changed": false,
+    "physical_return_or_fence": false
+  },
+  "fresh_designated_custody_metadata_ONLY": {
+    "checked_at_utc": "2026-10-06T14:06:40.422807+00:00",
+    "level": "actual designated runtime-custody path metadata only; NOT authority or proof of physical return",
+    "nodes": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "designated_custody_path_exists": false,
+        "designated_custody_parent_exists": true,
+        "key_journal_or_raw_content_read": false
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "designated_custody_path_exists": false,
+        "designated_custody_parent_exists": false,
+        "key_journal_or_raw_content_read": false
+      }
+    ],
+    "helper_host_root_read_only_and_spec_unchanged": true,
+    "node_exec": 2,
+    "resource_mutations": 0,
+    "host_writes_setns_chroot_ptrace_native_OS_GPU": 0,
+    "key_journal_raw_contents_read": 0,
+    "absence_proves_no_other_execution_or_physical_return": false,
+    "retained35DB_start_migrate": 0,
+    "Unknown_Credit_slot_changed": false
+  },
+  "reviewed_current_provider_boundary": {
+    "product_and_script_python_files_scanned": 635,
+    "direct_CurrentRuntime_constructor_calls": [],
+    "contracts": [
+      {
+        "path": "packages/agent/src/gpu_platform_agent/runtime_gpu_node.py",
+        "sha256": "801061962161d0d28cbc4c394b8664d23826ef942362d93c869ebf80fb628936",
+        "reviewed_boundary": "restore requires a supplied cooperating current reader; retain_allocation is publication only"
+      },
+      {
+        "path": "packages/agent/src/gpu_platform_agent/runtime_provision.py",
+        "sha256": "61b6559f39b9b91e0216065850814b7439eb9839a27c378a5eb597e71552916d",
+        "reviewed_boundary": "initial provisioning requires supplied original creation lease/current reader; no allocator"
+      },
+      {
+        "path": "packages/agent/src/gpu_platform_agent/runtime_allocation_publish.py",
+        "sha256": "00aa8ee0ee321923c3cf7c4e07e48215bb8c523403d2c7b9eca63d7dad38b555",
+        "reviewed_boundary": "retains the issuer-supplied original snapshot in existing journal/outbox; does not issue a grant"
+      },
+      {
+        "path": "packages/agent/src/gpu_platform_agent/runtime_allocation_head.py",
+        "sha256": "09b7d8f9bf9933701980a780ac3aa49e157f4591203ae8f327e1fea0b9c5ce95",
+        "reviewed_boundary": "fresh signed raw/head/ACK establishes source-currentness, not allocation custody"
+      },
+      {
+        "path": "packages/agent/src/gpu_platform_agent/runtime_device_install.py",
+        "sha256": "3cd8b795fdc819afe07b6537b88a8ab89b62468128f2d5cabfb8aaaf3ae8d395",
+        "reviewed_boundary": "BPF open/mknod enforcement is not physical release or exclusive allocation issuance"
+      },
+      {
+        "path": "packages/agent/src/gpu_platform_agent/runtime_deadline_gate.py",
+        "sha256": "46b636424fa9a5869979d522741f285c57c138364aad1e8422ab08046ffe4a68",
+        "reviewed_boundary": "original OS metadata/kernel checks are a linkage gate, not an independent GPU deadline issuer"
+      },
+      {
+        "path": "packages/agent/src/gpu_platform_agent/runtime_sandbox_current.py",
+        "sha256": "45483ba97ac59a88482c988167868c75473493c09c8d72a756b3c02ed86bfba7",
+        "reviewed_boundary": "concrete CPU sandbox reader exists; it does not confer GPU allocation"
+      }
+    ],
+    "inventory_is_not_complete_semantic_proof": true,
+    "externally_supplied_provider_cannot_be_ruled_out_by_AST": true,
+    "actual_registered_independent_sources_zero_is_separate_READ_ONLY_evidence": true,
+    "CPU_sandbox_is_not_GPU_allocator": true,
+    "original_Unknown_release_or_fence_inferred": false,
+    "product_changes": 0
+  },
+  "whole_cohort_plan": {
+    "contract": "gpu-platform-local-whole-regression-cohort/v1",
+    "base_commit": "5b5797654210aa3a0251aba90048a26f443ea7ee",
+    "created_at_utc": "2026-10-06T14:14:58.679749+00:00",
+    "source_files": 1213,
+    "source_manifest_sha256": "7254fb0532fbd008812111d0663bb44c9b052ac7bbb8683e10bca358be065fd4",
+    "test_files": 400,
+    "collected": 9854,
+    "disjoint_and_exhaustive": true,
+    "new_tmp_PostgreSQL_only": true,
+    "actual_pilot_or_RC_acceptance": false,
+    "shards": [
+      {
+        "name": "shard0",
+        "collected": 2464,
+        "test_file_count": 99
+      },
+      {
+        "name": "shard1",
+        "collected": 2464,
+        "test_file_count": 101
+      },
+      {
+        "name": "shard2",
+        "collected": 2463,
+        "test_file_count": 100
+      },
+      {
+        "name": "shard3",
+        "collected": 2463,
+        "test_file_count": 100
+      }
+    ],
+    "exhaustive_file_lists_in_closed_private_plan_reference": true
+  },
+  "whole_cohort_progress_NOT_final_results": {
+    "observed_at_utc": "2026-10-06T14:23:36.072957+00:00",
+    "source_files_fixed": 1213,
+    "whole_collected": 9854,
+    "terminal_shards": 0,
+    "final_executed_passed_failed_error_skipped_totals": null,
+    "restarted_test_handles": 0,
+    "all_original_start_ticks_match": true,
+    "shards": [
+      {
+        "name": "shard0",
+        "pid": 1667275,
+        "start_ticks": "771667953",
+        "state": "S",
+        "terminal_receipt_exists": false,
+        "observed_log_items_not_final_totals": {
+          "PASSED": 910,
+          "FAILED": 0,
+          "ERROR": 0,
+          "SKIPPED": 0
+        }
+      },
+      {
+        "name": "shard1",
+        "pid": 1667276,
+        "start_ticks": "771667953",
+        "state": "S",
+        "terminal_receipt_exists": false,
+        "observed_log_items_not_final_totals": {
+          "PASSED": 1035,
+          "FAILED": 0,
+          "ERROR": 0,
+          "SKIPPED": 0
+        }
+      },
+      {
+        "name": "shard2",
+        "pid": 1667277,
+        "start_ticks": "771667954",
+        "state": "S",
+        "terminal_receipt_exists": false,
+        "observed_log_items_not_final_totals": {
+          "PASSED": 777,
+          "FAILED": 0,
+          "ERROR": 0,
+          "SKIPPED": 0
+        }
+      },
+      {
+        "name": "shard3",
+        "pid": 1667278,
+        "start_ticks": "771667954",
+        "state": "R",
+        "terminal_receipt_exists": false,
+        "observed_log_items_not_final_totals": {
+          "PASSED": 878,
+          "FAILED": 0,
+          "ERROR": 0,
+          "SKIPPED": 0
+        }
+      }
+    ],
+    "actual_pilot_or_RC_acceptance": false
+  },
+  "original_live_session_id": 86159,
+  "whole_cohort_terminal_received": false,
+  "whole_final_executed_passed_failed_error_skipped_totals": null,
+  "previous_575_passed_not_added": true,
+  "growing_whole_logs_or_XML_not_claimed_as_complete_hashes": true,
+  "new_tmp_PostgreSQL_only": true,
+  "whole_runner_original_handles_preserved": true,
+  "private_observer_first_attempt": {
+    "sandbox_host_proc_view": "FileNotFoundError for original host PID",
+    "product_pytest_failure": false,
+    "initial_progress_receipt_written": false,
+    "read_only_host_proc_revalidation_snapshot_saved": true
+  },
+  "static_validation": {
+    "ruff": {
+      "exit_code": 0,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format": {
+      "exit_code": 0,
+      "log_sha256": "9f506934778796fd7f3518baa8bc828047a53b034f3cf0bfd6e8e5510c1b0e39"
+    },
+    "mypy": {
+      "exit_code": 0,
+      "log_sha256": "90d4595da247fed965a15f06b601ca4f22fd14f11384b348569374d5b574dc8d"
+    },
+    "product_mypy_source_files": 515,
+    "formatted_Python_files": 1044,
+    "diff_check": true
+  },
+  "protected_validation": {
+    "SQL_and_lock_preserved": 63,
+    "baseline_SQL": 53,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_source_and_manifests_unchanged": 62,
+    "historical_raw_preserved": true,
+    "retained35DB_start_migrate": 0,
+    "source_files_unchanged_during_final_checks": 1213
+  },
+  "product_test_native_source_changes": 0,
+  "new_wheel_builds_or_installed_artifacts": 0,
+  "actual_resource_DB_DML_host_network_RBAC_credential_changes": 0,
+  "retained35DB_start_migrate": 0,
+  "Unknown_Credit_call_slot_changes": 0,
+  "physical_release_or_fence_inferred_from_absence": false,
+  "actual_CPU_GPU_settlement_multinode_P2_P3_RC_accepted": false,
+  "next_mandatory_work": [
+    "Follow original whole cohort handles to terminal; preserve failures, then fix and verify relevant regressions",
+    "Implement/deploy actual cooperating GPU allocation issuer/current provider on original custody, not a default-positive callback",
+    "Connect original actual allocation effect/result/Open and independent enforcement to existing source/journal and central permission/accounting",
+    "Accept same CPU/GPU independent deadline/fence/physical-release and nonzero usage/release/ledger/Credit/multinode",
+    "Accept same offline installation P2 official API/CLI/worker journey and actual P3 recovery/RPO/RTO/fixed RC"
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp381.WM3ILvV3/authority_audit.py",
+      "sha256": "084a7e795c46694e0f03eab5ea27e1fc78ee6747c810b5a4ac69d274269de995"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/custody_audit.py",
+      "sha256": "90a6f9b36f7c801976b9b2c545f1756808f5690a4ba407c71e9016d6dae47406"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/full_regression.py",
+      "sha256": "e260668fec13ef8e4a0dca16187b96ed3a43e94e18511c991e926bdecb13d6e6"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/code_audit.py",
+      "sha256": "61b2c0e9d5c25d6e02eae952df174d288119257261a041a2da539d9a0da71a61"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/progress.py",
+      "sha256": "9571d08a7dcebaa3ea7f28dc3284a7ce02ce0c0b03fb85159d00df8a3728ce68"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/validate.py",
+      "sha256": "10b436a5852c18e14f1843eeeac748751f878168eb4bc7978f3a95b45c624977"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/evidence.py",
+      "sha256": "76e1642f43f1f0dc96db335aec9f3059aab43087c2bc69e65b4acd71df0fffff"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/source-manifest.json",
+      "sha256": "7254fb0532fbd008812111d0663bb44c9b052ac7bbb8683e10bca358be065fd4"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/plan.json",
+      "sha256": "4634d6d1611473340d511abfbdb05e5d6538979cc8f17e1e5d1e0e0305951f9f"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/collection.log",
+      "sha256": "ab2d458e703ad770cd11b81ca37546a0b19008ca74ad0271f022fafc161472e3"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/supervisor-start.json",
+      "sha256": "3d51c419b6a801aee0b0491abdb5ce59a78bb7caa1dd49b602e4fdb0ca902229"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/shard0-start.json",
+      "sha256": "e3c5469cdc78dca4a81879ee27a83003e691ed72ab2f14da1e1541372362892d"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/shard1-start.json",
+      "sha256": "8b6d4ccf842d33bbdecf227692829c809c2214f06c10306495f1cb40a71e7a8e"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/shard2-start.json",
+      "sha256": "a9e3e2b7ce466e30f57bf8db92732a85e9efcd773aae6cd71515185306319995"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/shard3-start.json",
+      "sha256": "28de6d34c69ff7ac70272248f1173a9f4f0037d48865e39d8b49ac003f8153da"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/authority-audit.json",
+      "sha256": "a9701fe1b48755371d0f896a50c3fa1be0ff6424176de2535960d58b13cdca2e"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/authority-audit-scope.json",
+      "sha256": "a0cbf2e8f919f9e03ddde9dc0a61dfe1d8936025e3c10750e38f40c84ecda5f5"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/authority-audit.private.log",
+      "sha256": "9deae54a3ffcb65ccc8b5e5faa16f4d669d24c365d819b5c2388a7024c104d42"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/custody-final-probe.json",
+      "sha256": "46e8842ee4de6b567376ee6e648d7d74b71b575d4d25f9dc3d9e59dcb6d9a072"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/custody-final-probe-scope.json",
+      "sha256": "9f3535dd3749d36810ab7572836fe6834ecf4b59fc56586a9c1c8249c11743c1"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/custody-final-workstation1.private.log",
+      "sha256": "f31ac40e09562c93d1cd3a0bc7607d9aa6d9e02f30bc09fbb6847329a8465c42"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/custody-final-spark-6bd6.private.log",
+      "sha256": "ec98d866873cfad6967dd5dfd8f0b25341735447d2283352fa4daf9281c177f5"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/code-audit.json",
+      "sha256": "58c0ef0414563e2f6076456e2353a4f3a7c9c36ee58ec16868361c7871377ebf"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/progress-snapshot.json",
+      "sha256": "026fb47f59a75ab9f67618da5302013307f7066e2106dd9dae5d9d01ce19e30d"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/protected-validated.json",
+      "sha256": "0314b917df1da6fc2bf3def59c061675d004dd1df4186c6d5960dd7f751367a8"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/static-validated.json",
+      "sha256": "7f1a01c18b743c03e669c5b14cba56874e732d0ca27d600f87ab389a18300542"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/ruff-final.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/format-final.log",
+      "sha256": "9f506934778796fd7f3518baa8bc828047a53b034f3cf0bfd6e8e5510c1b0e39"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/mypy-final.log",
+      "sha256": "90d4595da247fed965a15f06b601ca4f22fd14f11384b348569374d5b574dc8d"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/authority_audit.py",
+      "sha256": "df3051afac570a902762e4665d1f2f7a53ef96e5606905dda5cb36c25bb68f65"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody_audit.py",
+      "sha256": "5a337d6b728561aca3bb2d745a958139be80b92f266e7889ba7a836c9a97ce21"
+    },
+    {
+      "path": "/tmp/gp367.XKA3TuS7/authority_audit.py",
+      "sha256": "ecb60d7b709f4d6b16efb8e15a903c6e137559e29b3409b3245f5059b20fdbb4"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/central_read.py",
+      "sha256": "d4d63c7bc80cfb77bbda9bd6a2f769aa6b0ea4b470e1fac7104cdbd1cd1e2dfe"
+    },
+    {
+      "path": "/tmp/gp373.WVhOUMx5/full_regression.py",
+      "sha256": "b284ea25a5d7f381de0a7807fa8fff58a4cc2a671831925b60ed2f023e65bd06"
+    },
+    {
+      "path": "/tmp/gp380.MCevLrzI/validate.py",
+      "sha256": "35cd1dd52155f19a19ccce2965350b476d3826f726151aa4d9f9192e1bc1c05a"
+    },
+    {
+      "path": "/tmp/gp379.jx5iseyL/validate.py",
+      "sha256": "95de6ad90a02960a9d33d23966475f4a2abba9e48b203d30ac96a5a336c4472b"
+    },
+    {
+      "path": "/tmp/gp374.rfGGli80/validate.py",
+      "sha256": "c112418c4a026a1d6b1eb1a83ef9156c098da38e9b79756757883fafabf410bf"
+    },
+    {
+      "path": "/tmp/gp381.WM3ILvV3/docs-validated.json",
+      "sha256": "961d8885652c4e617953ccd5e9c4c2b4c2c90456222051e9a1969ea3ee161f63"
+    }
+  ],
+  "document_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 3845,
+      "fences": "balanced"
+    },
+    "handoff_links": 1585,
+    "private_references_verified": 37,
+    "source_files_fixed": 1213,
+    "diff_check": true
+  }
+}

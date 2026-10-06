@@ -1,4 +1,26 @@
-# v0.380 현재 검증 — 제품 client IO10·실제 중앙 READ ONLY
+# v0.381 현재 진행 — 실제 provider 경계·고정 전체 회귀
+
+2026-10-06 KST, 기준 `5b57976`, 제품 소스 v0.379/DB schema062 유지.
+[설계](runtime-current-provider-full-regression-v0381.md)/[검증](../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
+14:06:33 UTC 같은 실제 subject/UID/boot/API350·TLS200·Ready node2/Pod6의 gp_api TLS/
+REPEATABLE READ/READ ONLY: 적격0/Unknown 예약1·Credit1/usage·ledger0/독립 source·원문0다.
+기존 prepare는 enabled/uncertain/enforced를 먼저 확인한 경우에만 DML 전409를 조회했다.
+진단 Actor는 사용자 인증 아님이다. 두 지정 custody path 메타데이터 부재는 물리 반환/fence
+증거가 아니다. actual host/network/RBAC/자격/DB DML·Unknown 변경0·보존35DB0다.
+GPU current는 supplied provider 계약이며 allocation publisher/head·BPF open 제한/OS readback은
+실제 allocator·GPU context 회수/독립 반환 issuer가 아니다. CPU concrete reader와 구분한다.
+635파일 직접 constructor 조회0/7계약 검토는 완전한 외부 provider 부재 증명이 아니다.
+고정 source1,213/전체400파일 **9,854 수집·네 비중복 묶음 실행 중**, 최종 실행/통과/실패 수는
+아직 미확정이다. 원래 supervisor session86159·네 Popen/PID/start ticks·로그를 유지하며
+재기동0다. 중간 log/이전575 통과를 전체 결과로 올리지 않는다. 새 `/tmp` PG만 쓴다.
+mypy515/Ruff·format1,044·보호63/11/45/native62/history 통과다. 제품/TEST/native 변경0·
+새 wheel/설치물0·actual image350/payload9b8e9c8/pair365 유지·actual RC 수용0다.
+다음은 원래 전수 종료/결함 보정 → **P1-O3 실제 allocation issuer/current provider 구현·배포**와
+원래 effect/result·Open/Owned/중앙 권한 연결 → same CPU/GPU 독립 집행·비영 중앙 정산/
+멀티노드 → 동일 P2/P3/고정 RC다. 첫 배포판 미완료·과거 Unknown 소급 해제/새 DB·tenant 우회/
+같은 host 승인 반복/선택 기능 없음이다.
+
+# v0.380 이력 — 제품 client IO10·실제 중앙 READ ONLY
 
 2026-10-06 KST, 기준 `04a8e01`, 제품 소스 v0.379 유지, DB schema062.
 [설계](runtime-product-client-budget-v0380.md)/[검증](../evidence/runtime-product-client-budget-v0380-2026-10-06.json).

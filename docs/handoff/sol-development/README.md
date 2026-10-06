@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 검증 v0.380 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 진행 v0.381 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-current-provider-full-regression-v0381.md)/[검증](../../evidence/runtime-current-provider-full-regression-v0381-2026-10-06.json).
+실제 READ ONLY는 node/API 정상·적격0/Unknown1/usage·ledger0·독립 source/원문0이다.
+GPU의 supplied current 계약과 CPU concrete reader·원문 publisher·device enforcement를 구분한다.
+고정1,213/400파일9,854 전수4묶음은 실행 중·최종 실행/통과 수 미확정·원래 session86159와
+네 Popen/PID/start ticks를 유지한다. 제품/TEST/native·actual host/DB/Unknown 변경0·보존35DB0다.
+정적/보호 검사는 통과했다. 다음 전수 종료/보정 → P1-O3 실제 allocation issuer/current provider
+구현·배포/원래 effect와 기존 journal·중앙 연결 → same CPU/GPU 독립 정산/멀티노드 → 동일
+P2/P3/고정 RC다. 첫 배포판 미완료·같은 승인 반복/Unknown·새 DB·tenant 우회 없음이다.
+
+**이력 검증 v0.380 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
 실제 제품 client/IO10의 same Go/source/full factory 로컬 거절2회귀를 추가했다. 최종 관련20파일
