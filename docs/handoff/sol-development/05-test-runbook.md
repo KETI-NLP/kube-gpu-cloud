@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.365 original creator 입구·최종 race/빌드
+
+[설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).
+최종 `/tmp/gp365final.9ByVcRmg`: Python overlay49/release92=141/141·native 전체 offline race95/95
+(하위515)·전체388파일9,604 수집만이다. 기존 original terminal 뒤 TEST 강화/새 root 재실행이며
+초기 `/tmp/gp365.1LhYZTbt`의141/141·native93/93을 더하지 않는다. private driver 준비 오류도 보존한다.
+static2/mypy1(import skip)·보호63/11/45/원래 native59/history·own fixture 잔여0·새 v5 amd64/arm64
+공식 pair를 확인했다. actual original creator Version/foreign 거절은 amd64 node이며 ARM 설치/새
+Python wheel/capsule/전체 제품 image 수용은 아니다. 다음 source/native/OS/signed full CPU/복구다.
+
 ## v0.364 초기 접근·실패/경쟁/재시작 최종 회귀
 
 [설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).

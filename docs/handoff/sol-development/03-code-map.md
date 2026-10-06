@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.365 원래 creator daemon 입구 지도
+
+[설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).
+`native/creatorport/custody_linux.go`의 inherited pidfd→SO_PEERCRED/동일 SO_PEERPIDFD→transport/
+handler current와 own FD Close/Clone을 `build_runtime_daemon_overlay.transform_creator_server`의
+exact original server hook에 연결했다. 명시 `--original-creator-custody`+기존 sandbox producer만 v5다.
+새 Go TEST12(1 helper entry)/Python TEST9·기존 전체 native/overlay/release를 검증했다.
+실제 Version ingress 수용이며 original Python service creation lease/native/OS/중앙 연결은 다음이다.
+
 ## v0.364 최초 source 생성 전 접근 검사 지도
 
 [설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).

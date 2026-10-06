@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.365 같은 Root 허용 대신 원래 held creator 입구 연결
+
+[설계](runtime-original-creator-v0365.md)/[검증](../evidence/runtime-original-creator-v0365-2026-10-06.json).
+새 key/journal/회계 없이 trusted launch의 원래 pidfd를 explicit v5 daemon에 연결했다. incoming PID/
+첫 요청을 채택하지 않고 gRPC/TTRPC에서 peer/kernel 현재성을 확인한다. 기존 v3/v4·CRI in-memory/
+native59 원본·source/native/OS/서명/Owned 경계를 유지한다. Python141/141·native race95/95(515),
+전체9,604 수집만·offline 두 arch pair다. 승인된 actual Cap0 daemon의 missing FD 거절·원래 creator
+Version3회/same Root foreign 거절/exit0·UID cleanup/원문 보존을 수용했다. full CPU/GPU 권위는 아니다.
+다음 같은 LWS/source/creation lease/CNI/native/OS/signed full CPU·복구 → GPU 정산/멀티노드 → P2/P3다.
+
 ## v0.364 늦은 접근 실패를 최초 source 생성 전 확인
 
 [설계](runtime-installer-admission-access-v0364.md)/[검증](../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).

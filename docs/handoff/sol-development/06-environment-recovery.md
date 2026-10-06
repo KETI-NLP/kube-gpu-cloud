@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.365 원래 creator 입구와 종료/복구 경계
+
+[설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).
+승인된 same hostPID/Pod-only Unconfined/세-cap/RO host root/RW parent로 새 격리 Pod만 실행했다.
+새 `/var/lib/gpu-platform/runtime-creator-v0365`의 pair/config/root/state/0600 로그/receipt·빈 stage와
+기존 runtime-pilot44artifact/v363 root pin/site-packages를 보존한다. Pod UID
+`5d53aa88-7ff0-4156-ae4d-10cba669f467`만 조건부 정리/fresh 부재 확인, 원래 child pidfd exit0/view
+복원·정리 뒤 RO helper 원문 readback이다. helper RW/setns 우회·native Create/unit/GPU/DB 변경0다.
+pidfd Clone/새 요청/UID-only를 복원 근거로 쓰지 않으며 transport 종료는 작업 취소/physical release가
+아니다. 기존 signed journal/current/중앙 AND·Owned cleanup/OS deadline 복구 연결은 다음 P1-O3이다.
+보존35DB/Unknown/Credit/slot은 그대로다. 현재 제품4/OIDC1·두 node Ready다.
+
 ## v0.364 최초 admission 검사와 복구 경계
 
 [설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).

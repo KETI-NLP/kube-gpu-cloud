@@ -1,4 +1,30 @@
-# v0.364 현재 상태 — source 생성 전 native 접근 사전검사
+# v0.365 현재 상태 — 실제 original creator daemon 입구 제한
+
+2026-10-06 KST, 기준 `773ed22`, DB schema062.
+[설계](runtime-original-creator-v0365.md)/[검증](../evidence/runtime-original-creator-v0365-2026-10-06.json).
+trusted launch의 held original creator pidfd·Unix SO_PEERCRED/SO_PEERPIDFD77·현재성을 기존 전용
+daemon gRPC/TTRPC 입구에 연결했다. 공식 명시 v5 overlay만 적용하며 기본 v3/v4·native59/manifests·
+source/current/중앙 usage/release/서명/Owned 경로는 유지한다. 새 key/journal/회계기 없음이다.
+
+최종 Python 관련5파일 **141 수집/141 실행/141 통과**, native7package offline race **상위95/95**
+(하위 포함515통과)다. 전체388파일 **9,604 수집만**·전체 RC 미실행이다. amd64/arm64 새 공식 pair
+빌드·static2/mypy1(import skip)·보호63/11/45/원래 native59/history·own fixture 잔여0를 확인했다.
+최초141/141·native93/93과 actual original terminal 뒤 TEST만 강화해 최종 재실행했고 합산하지 않는다.
+private helper namespace 오기/verify 준비 오류 원문은 보존했으며 product 시험 실패는 없다.
+
+actual는 승인된 같은 hostPID/Unconfined/세-cap/RO host root/RW parent 새 격리 Pod다. 새 전용 prefix에
+pair/config를 설치하고 Cap0 daemon의 missing FD 거절·원래 creator Version3회·같은 Root 다른 PID
+거절·original child pidfd stop/exit0·cgroup view 복원을 통과했다. source/native Create/unit/GPU0다.
+known UID Pod만 정리/fresh 부재 검사·pair/root/state/log/receipt/빈 stage 보존·원래44artifact/root pin/
+PID1/runc·두 node/제품4/OIDC Ready를 확인했다. 실제 사용자 CPU/GPU/LWS 정산 수용은 아니다.
+actual image350/nodepayload9b8e9c8/site-packages·ordinary RKE2/CNI/unit/DB/Unknown은 그대로다.
+
+다음 필수 **P1-O3**: same LWS/source/creation lease에 이 실제 입구와 canonical CNI/native/OS/기존
+signed first/restore를 연결·full CPU/absolute deadline/단절/전체 manager 복원/철회/경쟁/부하 → 실제
+GPU/LWS 비영 중앙 정산/멀티노드 → 같은 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC.
+첫 배포판 미완료·목표 계속 진행·같은 승인 반복/선택 기능 추가 없음이다.
+
+# v0.364 이력 — source 생성 전 native 접근 사전검사
 
 2026-10-06 KST, 기준 `20b7036`, DB schema062.
 [설계](runtime-installer-admission-access-v0364.md)/[검증](../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).

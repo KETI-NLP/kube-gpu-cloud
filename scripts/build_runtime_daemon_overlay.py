@@ -19,6 +19,8 @@ SHIM_MANAGER_PIN = "433afde961e2962a2d6591c732d9007db6f212596bd2bf87eca652898152
 RUNC_MANAGER_PIN = "1ab35edc7838f4eb4b7f1f5883fd59bb01ed84a88b05719f915812f185416b15"
 PROFILE = "gpu-platform-original-daemon-supply-overlay/v3"
 SANDBOX_PROFILE = "gpu-platform-original-daemon-supply-overlay/v4"
+CREATOR_PROFILE = "gpu-platform-original-daemon-supply-overlay/v5"
+SERVER_PIN = "04cd6d19ece0893c2ab43570df20e388895046d9b962bbe95441dce632a8acb2"
 SANDBOX_CONTROLLER_PIN = "3fb84d93c4f5b3e31e881157570575dc2815d7815691293b8cc3afb58c035017"
 SANDBOX_RUN_PIN = "ba0d0a6a049b356bdded61d25be67f1e0ad605c0c7365b39ddf7d7a6205c8a87"
 UPSTREAM_MOD_PIN = "1f56ddd86b30470cd8320732df855b074275b9668645a62de7723a69a9cf7931"
@@ -126,25 +128,94 @@ def transform(raw):
     return source.encode()
 
 
-def generate(upstream, output, go, *, project_root=None, sandbox_producer=False):
+def transform_creator_server(raw):
+    """Same original creator kernel object, before plugin initialization/RPCs.
+
+    External GRPC and TTRPC ingress only. Original CRI in-memory services,
+    native source/current/journal/Owned cleanup and central accounting remain.
+    """
+    check(type(raw) is bytes and sha(raw) == SERVER_PIN)
+    source = raw.decode()
+
+    def replace(old, new):
+        nonlocal source
+        check(source.count(old) == 1)
+        source = source.replace(old, new)
+
+    replace(
+        '"google.golang.org/grpc"',
+        '"google.golang.org/grpc"\n\t"gpu-platform-runtime-native/creatorport"',
+    )
+    replace(
+        "func New(ctx context.Context, config *srvconfig.Config) (*Server, error) {",
+        """func New(ctx context.Context, config *srvconfig.Config) (*Server, error) {
+	// Closed private installation: no TCP/debug/metrics ingress or PID fallback.
+	if config.GRPC.TCPAddress != "" || config.Debug.Address != "" || config.Metrics.Address != "" { return nil, creatorport.Rejected }
+	originalCreator, err := creatorport.FromEnvironment()
+	if err != nil { return nil, creatorport.Rejected }
+	creatorInstalled := false
+	defer func() { if !creatorInstalled { originalCreator.Close() } }()
+""",
+    )
+    replace(
+        "serverOpts := []grpc.ServerOption{",
+        "serverOpts := []grpc.ServerOption{\n\t\tgrpc.Creds(originalCreator),",
+    )
+    replace(
+        "grpc.ChainStreamInterceptor(", "grpc.ChainStreamInterceptor(\n\t\t\tcreatorport.Stream,"
+    )
+    replace("grpc.ChainUnaryInterceptor(", "grpc.ChainUnaryInterceptor(\n\t\t\tcreatorport.Unary,")
+    replace(
+        "grpcServer:              grpcServer,",
+        "grpcServer:              grpcServer,\n\t\t\t\toriginalCreator:         originalCreator,",
+    )
+    replace("return s, nil", "creatorInstalled = true\n\treturn s, nil")
+    replace(
+        "type Server struct {", "type Server struct {\n\toriginalCreator *creatorport.Credentials"
+    )
+    for name in ("ServeGRPC", "ServeTTRPC"):
+        marker = f"func (s *Server) {name}(l net.Listener) error {{"
+        replace(
+            marker,
+            marker
+            + "\n\tguarded, err := s.originalCreator.Listener(l)\n\tif err != nil { return creatorport.Rejected }\n\tl = guarded",
+        )
+    replace(
+        "func (s *Server) Stop() {", "func (s *Server) Stop() {\n\tdefer s.originalCreator.Close()"
+    )
+    return source.encode()
+
+
+def generate(
+    upstream, output, go, *, project_root=None, sandbox_producer=False, creator_custody=False
+):
     repo = Path(project_root) if project_root else Path(__file__).resolve().parents[1]
     upstream, output, go = Path(upstream), Path(output), Path(go)
     check(all(p.is_absolute() for p in (upstream, output, go)))
-    check(type(sandbox_producer) is bool)
+    check(type(sandbox_producer) is bool and type(creator_custody) is bool)
+    check(not creator_custody or sandbox_producer)
     sandbox_files = {}
+    if creator_custody:
+        server = upstream / "cmd/containerd/server/server.go"
+        sandbox_files["server.go"] = (server, transform_creator_server(server.read_bytes()))
     if sandbox_producer:
         controller = upstream / "internal/cri/server/podsandbox/sandbox_run.go"
         run = upstream / "internal/cri/server/sandbox_run.go"
         helper = repo / "scripts/runtime-daemon/sandbox_producer.go.tmpl"
         check(not (controller.parent / "sandbox_producer.go").exists())
-        sandbox_files = {
-            "sandbox_controller.go": (
-                controller,
-                transform_sandbox_controller(controller.read_bytes()),
-            ),
-            "sandbox_run.go": (run, transform_sandbox_run(run.read_bytes())),
-            "sandbox_producer.go": (controller.parent / "sandbox_producer.go", helper.read_bytes()),
-        }  # ALL pinned inputs checked before any generation write.
+        sandbox_files.update(
+            {
+                "sandbox_controller.go": (
+                    controller,
+                    transform_sandbox_controller(controller.read_bytes()),
+                ),
+                "sandbox_run.go": (run, transform_sandbox_run(run.read_bytes())),
+                "sandbox_producer.go": (
+                    controller.parent / "sandbox_producer.go",
+                    helper.read_bytes(),
+                ),
+            }
+        )  # ALL pinned inputs checked before any generation write.
     original = upstream / "core/runtime/v2/task_manager.go"
     check(upstream.name == "v2@v2.2.3")
     check(not (upstream / "core/runtime/v2/task_manager_supply.go").exists())
@@ -224,7 +295,11 @@ def generate(upstream, output, go, *, project_root=None, sandbox_producer=False)
     )
     (output / "build.sum").write_bytes(build_sum)
     manifest = {
-        "profile": SANDBOX_PROFILE if sandbox_producer else PROFILE,
+        "profile": CREATOR_PROFILE
+        if creator_custody
+        else SANDBOX_PROFILE
+        if sandbox_producer
+        else PROFILE,
         "containerd": "v2.2.3",
         "original_task_manager_sha256": PIN,
         "original_shim_manager_sha256": SHIM_MANAGER_PIN,
@@ -277,6 +352,21 @@ def generate(upstream, output, go, *, project_root=None, sandbox_producer=False)
             original_image_program_and_CNI_match_before_snapshot_store=True,
             dedicated_failure_retains_original_outer_CNI_lease_name_metadata=True,
             actual_CRI_or_sole_creator_installation_accepted=False,
+        )
+    if creator_custody:
+        manifest.update(
+            original_server_sha256=SERVER_PIN,
+            transformed_server_sha256=sha((output / "server.go").read_bytes()),
+            creator_source_sha256=sha(
+                (repo / "packages/agent/native/creatorport/custody_linux.go").read_bytes()
+            ),
+            inherited_original_creator_pidfd_required=True,
+            same_UID_foreign_creator_denied=True,
+            original_CRI_in_memory_services_unchanged=True,
+            GRPC_and_TTRPC_unix_ingress_guarded=True,
+            TCP_debug_metrics_ingress_disabled=True,
+            creator_exit_is_physical_release_or_fence=False,
+            new_journal_key_or_accountant=False,
         )
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
@@ -459,7 +549,7 @@ def build_pair(root, go, architecture):
     check(root.stat().st_uid == os.getuid() and stat.S_IMODE(root.stat().st_mode) == 0o700)
     manifest = json.loads((root / "manifest.json").read_bytes())
     check(
-        manifest["profile"] in {PROFILE, SANDBOX_PROFILE}
+        manifest["profile"] in {PROFILE, SANDBOX_PROFILE, CREATOR_PROFILE}
         and manifest["paired_daemon_and_shim_must_use_same_overlay"] is True
     )
     fields = {
@@ -471,7 +561,7 @@ def build_pair(root, go, architecture):
         "shim_manager.go": "transformed_shim_manager_sha256",
         "runc_manager_linux.go": "transformed_runc_manager_sha256",
     }
-    if manifest["profile"] == SANDBOX_PROFILE:
+    if manifest["profile"] in {SANDBOX_PROFILE, CREATOR_PROFILE}:
         fields.update(
             {
                 "sandbox_controller.go": "transformed_sandbox_controller_sha256",
@@ -479,6 +569,8 @@ def build_pair(root, go, architecture):
                 "sandbox_producer.go": "sandbox_producer_sha256",
             }
         )
+    if manifest["profile"] == CREATOR_PROFILE:
+        fields["server.go"] = "transformed_server_sha256"
     inputs = {name: sha((root / name).read_bytes()) for name in fields}
     check(all(inputs[name] == manifest[key] for name, key in fields.items()))
     manifest_raw = (root / "manifest.json").read_bytes()
@@ -506,6 +598,11 @@ def build_pair(root, go, architecture):
     def fixed():
         check((root / "manifest.json").read_bytes() == manifest_raw)
         check(all(sha((root / n).read_bytes()) == h for n, h in inputs.items()))
+        if manifest["profile"] == CREATOR_PROFILE:
+            check(
+                sha((repo / "packages/agent/native/creatorport/custody_linux.go").read_bytes())
+                == manifest["creator_source_sha256"]
+            )
 
     result = []
     for name, target in outputs.items():
@@ -565,12 +662,17 @@ def main():
     parser.add_argument("--go", type=Path, required=True)
     parser.add_argument("--build-architecture", choices=["amd64", "arm64"], nargs="+")
     parser.add_argument("--original-sandbox-producer", action="store_true")
+    parser.add_argument("--original-creator-custody", action="store_true")
     args = parser.parse_args()
     try:
         if args.build_architecture:
             check(len(set(args.build_architecture)) == len(args.build_architecture))
         manifest = generate(
-            args.upstream, args.output, args.go, sandbox_producer=args.original_sandbox_producer
+            args.upstream,
+            args.output,
+            args.go,
+            sandbox_producer=args.original_sandbox_producer,
+            creator_custody=args.original_creator_custody,
         )
         if args.build_architecture:
             for architecture in args.build_architecture:

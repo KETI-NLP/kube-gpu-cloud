@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.364 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+**최신 개발 v0.365 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).
+explicit v5 offline pair에 held original creator pidfd 입구를 구현했다. 실제 승인된 격리 Pod에서
+Cap0 daemon missing FD 거절·original creator Version3회·같은 Root foreign 거절/exit0를 통과했다.
+Python141/141·native race95/95(하위 포함515)·전체9,604 수집만이다. UID Pod 정리/원문·44artifact
+보존, 기존 site-packages/image·중앙 경로/Unknown은 그대로다. 실제 full CPU/GPU/LWS 정산은 아니다.
+다음 P1-O3 same LWS/source/creation lease/CNI/native/OS/signed full CPU/실패·경쟁·복구 → 실제 GPU
+비영 중앙 정산/멀티노드 → 동일 offline P2 → P3 실제 복구/전체 RC. 첫 배포판 미완료다.
+
+**이력 개발 v0.364 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
 기존 CPU native 접근 조건을 최초 source/listener 생성 전에 검사한다. 같은 lease·기존 fields/서명/

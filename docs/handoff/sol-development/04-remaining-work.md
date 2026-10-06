@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.365 우선 상태
+
+[설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).
+원래 creator held pidfd로 전용 daemon 외부 gRPC/TTRPC 입구를 제한하는 구현/실제 Version 검증을
+완료했다. Python141/141·native race95/95(515)·전체9,604 수집만·official offline 두 arch pair다.
+same Root foreign/없는 FD 거절과 original child exit0·UID cleanup/원문·기존44artifact 보존을 확인했다.
+
+다음 필수 **P1-O3**: same 중앙 LWS member/source owner/creation lease에 이 v5 입구와 canonical
+CNI/original native/OS/기존 signed first/restore를 연결하고 full CPU/absolute deadline·단절/전체
+manager 복원/철회/경쟁/부하를 실제 검증한다. 필요한 native capability/OS 영향은 기존 격리 pilot
+승인과 대조하며 같은 승인 반복 없음이다. Version/creator 종료를 allocation/fence/물리 반환으로
+올리지 않는다. GPU/LWS 비영 중앙 정산/멀티노드·진척/ETA/중지/drain → 동일 offline P2 공식 여정
+→ P3 실제 복구/RPO/RTO·고정 전체 RC가 남는다. 첫 배포판 미완료·선택 기능/새 회계기 추가 없음이다.
+
 ## v0.364 우선 상태
 
 [설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
