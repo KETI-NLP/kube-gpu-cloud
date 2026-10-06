@@ -40,6 +40,28 @@ def group_record(original):
     return {k: v for k, v in asdict(original).items() if k != "group"}
 
 
+def original_handles(
+    lease, host_init, init_identity, root, parent, policy, namespace, *, owner_only=False
+):
+    """Shared pre-effect identity checks, without discovering/attaching a program."""
+    check(os.getuid() == os.getgid() == 0)
+    owner = lease.owner
+    owner.current() if owner_only else lease.current()
+    init = host_init.inspect()
+    check(init == init_identity and init.pid == 1 and init.parent_pid == 0)
+    check(init.uid == init.gid == 0 and init.boot_id == owner.scope.boot_id)
+    check(init.namespaces[1:] == owner.creator.inspect().namespaces[1:])
+    check(os.stat("/proc/thread-self/ns/cgroup").st_ino == namespace)
+    check(root.group == "/" and root.inspect().inode == 1)
+    check(parent.group == managed_parent(owner.scope))
+    check(policy.ancestor_level == 2)
+    check(parent.inspect().inode == policy.ancestor_id)
+    check(len(parent.group.split("/")) - 1 == policy.ancestor_level)
+    controller = owner.creator.inspect()
+    check(controller.uid == controller.gid == 0)
+    check(controller.cgroup == parent.group or controller.cgroup.startswith(parent.group + "/"))
+
+
 class OriginalGPUKernelCustody:
     def __init__(self, creation_lease, host_init, root, parent, policy, program, *, kernel=None):
         try:
@@ -98,24 +120,14 @@ class OriginalGPUKernelCustody:
                 self.namespace,
             )
         )
-        self.lease.current()
-        owner = self.lease.owner
-        init = self.host_init.inspect()
-        check(init == self.init_identity and init.pid == 1 and init.parent_pid == 0)
-        check(init.uid == init.gid == 0 and init.boot_id == owner.scope.boot_id)
-        check(init.namespaces[1:] == owner.creator.inspect().namespaces[1:])
-        check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
-        check(self.root.group == "/" and self.root.inspect().inode == 1)
-        check(self.parent.group == managed_parent(owner.scope))
-        check(self.policy.ancestor_level == 2)
-        parent = self.parent.inspect()
-        check(parent.inode == self.policy.ancestor_id and self.parent.group != "/")
-        check(len(self.parent.group.split("/")) - 1 == self.policy.ancestor_level)
-        controller = owner.creator.inspect()
-        check(controller.uid == controller.gid == 0)
-        check(
-            controller.cgroup == self.parent.group
-            or controller.cgroup.startswith(self.parent.group + "/")
+        original_handles(
+            self.lease,
+            self.host_init,
+            self.init_identity,
+            self.root,
+            self.parent,
+            self.policy,
+            self.namespace,
         )
         # Immutable kernel ID/time/owner AND compiler tag. A tag alone is NOT
         # provenance/authority; the installer supplies the original loaded pin.

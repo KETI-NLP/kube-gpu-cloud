@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.389 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.390 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+2026-10-07 KST, 기준 `d60f371`.
+[설계](../../design/runtime-gpu-kernel-install-v0390.md)/[검증](../../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
+같은 creator/기존 journal의 root Attempt/Program/Ready·권한/신원 재검사·불확실 재부착 차단을 구현했다.
+같은 held init/root/parent/owner의 metadata 복구와 기존 issuer/member grant/Open/source를 연결했다.
+관련1,536 수집/실행/통과·실패/오류/skip0·원래 네 프로세스 exit0·소스 불변·588.843초다.
+전체10,226 수집만·actual19:19 GET-only/exec0이다. 전용 예비33/33과 설치 수는 합산하지 않는다.
+새 wheel-only157/157·제품 module327 새 prefix·공식 로컬 offline 여정/복구·정적/보호 검사 통과다.
+다음 원래 parent/creator 설치/placement intent/result·전체 owner 복구·공식 wiring과 actual GPU 집행/
+전체 반환·same 비영 중앙 정산/멀티노드→동일 actual P2/P3/RC다. 첫 배포판 미완료다.
+보존35DB/Unknown 우회·새 회계기·동일 host 승인 반복 없음이다.
+
+**이력 개발 v0.389 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 2026-10-07 KST, 기준 `33dc943`.
 [설계](../../design/runtime-gpu-slice-v0389.md)/[검증](../../evidence/runtime-gpu-slice-v0389-2026-10-07.json).

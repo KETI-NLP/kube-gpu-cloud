@@ -93,6 +93,9 @@ class OriginalDaemonCreator:
             # on close, worker restart, clock/timeout or a missing observer.
             self.gpu_claims: dict[str, tuple] = {}
             self.gpu_claims_pin = self.gpu_claims
+            # Same original creator owns the single node-root installer slot.
+            # Never clear this deny-only reference on metadata restart/close.
+            self.gpu_boundary_installer = None
             self.policy = self._policy()
             self.current()
         except Exception:

@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.389 우선 진행
+## v0.390 우선 진행
+
+[설계](../../design/runtime-gpu-kernel-install-v0390.md)/[검증](../../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
+원래 root installer의 Attempt/Program/Ready·효과 전 현재성/권한·불확실 재부착 차단과 동일 owner/
+held FD의 metadata 복구를 구현했다. 기존 issuer/member grant/Open/source를 연결하며 새 회계기/키/DB는 없다.
+관련1,536 수집/실행/통과·실패/오류/skip0·원래 네 프로세스 exit0·소스 불변·588.843초다.
+전체10,226 수집만·actual GET-only/exec0이며 전용 예비33/33은 별도 기록이다.
+새 wheel-only157/157·제품 module327 새 prefix·공식 로컬 offline 여정/복구·정적/보호 검사 통과다.
+다음 **P1-O3 필수**는 원래 parent/creator 서비스 설치/placement intent/result·전체 owner 복구와
+공식 installer/provider wiring이다. 원래 held root/parent 공급이 없는 현재 pilot에는 부착하지 않았다.
+운영 kubelet ingress·독립 native/OS-current·완전 driver mapping/FD-export/지원 GPU 멀티노드와
+root gate의 parent 밖 신규 open 영향을 기존 승인과 대조한 뒤 실제 access/철회/race/restart/전체 반환을 검증한다.
+같은 적격 실행의 중앙 비영 정산/멀티노드→동일 actual P2→P3/RPO/RTO/고정 RC 순서다.
+Program 없는 Unknown을 발견/새 creator로 채택하거나 예약·Credit·slot을 해제하지 않는다. 첫 배포판 미완료다.
+
+## v0.389 이력
 
 [설계](../../design/runtime-gpu-slice-v0389.md)/[검증](../../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
 전용 GPU slice의 plan/OCI/compiler/handoff/설치/복구 경로와 controller→원래 allocator를 연결했다.

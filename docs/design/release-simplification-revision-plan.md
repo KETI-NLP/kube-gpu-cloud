@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.389 전용 경로를 기존 설치·controller에 연결
+## v0.390 동일 root 설치기의 생성·Known 복구 분리
+
+[설계](runtime-gpu-kernel-install-v0390.md)/[검증](../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
+원래 journal에 효과 전 Attempt·정확한 Program·Ready를 남기고 불확실 효과를 재부착하지 않는다.
+내구 Program이 있는 Ready 보완/Known 조회는 새 GPU grant/launch가 아니며 node owner와 첫 member
+생성 조건을 구분한다. 같은 creator의 deny-only 설치기 reference와 기존 중앙/source/회계를 재사용한다.
+전체 owner/held FD 소실을 metadata rebind로 대체하지 않는다. 다음 original parent/creator 설치/
+placement·전체 복구·공식 wiring과 actual 집행/반환·same 정산/멀티노드→동일 P2/P3/RC다.
+root 신규 open 제한의 기존 이용자 영향을 대조하고 동일 host 조합 승인을 반복하지 않는다. 첫 배포판 미완료다.
+고정 관련1,536/1,536·새 wheel-only157/157·공식 로컬 offline 여정/복구·정적/보호 검사를 통과했다.
+전체10,226은 수집만이며 예비·설치 수를 최종 관련 통과 수에 합산하지 않는다.
+
+## v0.389 이력 — 전용 경로를 기존 설치·controller에 연결
 
 [설계](runtime-gpu-slice-v0389.md)/[검증](../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
 새 managed GPU plan만 전용 slice/compiler/OCI/handoff/복구로 연결하고 기존 CPU/legacy 원문은 유지한다.

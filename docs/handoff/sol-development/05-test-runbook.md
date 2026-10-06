@@ -1,6 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.389 전용 routing/controller 검증
+## v0.390 원래 root installer 검증
+
+[설계](../../design/runtime-gpu-kernel-install-v0390.md)/[검증](../../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
+`/tmp/gp390.6TYw6AMZ` original session32764/Popen2192037..2192040의 고정 source1,232·관련34파일
+1,536은 전부 수집/실행/통과·실패/오류/skip0다. 비중복235/421/605/275의 원래 네 Popen 모두
+exit0·source 전후 동일·588.843초다. 전체409파일10,226은 수집만/전체 회귀 실행·통과0이다.
+원래 terminal/unique JUnit/로그 SHA를 확인했으며 progress 숫자와 최종 통과 수를 구분했다.
+전용 초기 sandbox29의1통과/28 setup 오류는 UID65534 파일 소유권 투영을 확인했고 엄격 검사를 완화하지 않았다.
+host session98073은29/29·추가 member Open/source 연결과 세 복구 상태 session84256은33/33이다.
+진단 첫 수집 scripts namespace2오류/보정 후 진단2 setup 오류도 보존하며 최종 수에 합산하지 않는다.
+offline session79388은7제품/31의존성/27entrypoint/601payload·공식 로컬 API/CLI/worker 재시작6/
+dump restore를 새 /tmp PG에서 통과했다. Ruff/format1,063·clean mypy525·보호63/11/45/native62/history 통과다.
+wheel-only 설치 session66041은157 수집/실행/통과·실패/오류/skip0이다. 제품은 개발 경로에서 읽지 않는다.
+제품 module327은 모두 새 prefix이고 TEST scripts/pytest tooling만 별도로 노출했다. 설치 수는 관련 수에 합산하지 않는다.
+actual19:19 UTC 원래 pilot GET-only/exec0·설치/GPU/host/NET/RBAC/DB/Unknown 변경0이다.
+TEST root/GPU/BPF/placement positive를 실제 root 부착/할당/반환/정산/P2/P3/RC로 올리지 않는다.
+다음 original parent/creator 설치·placement/전체 owner 복구·공식 wiring과 실제 집행/전체 반환,
+same 비영 정산/멀티노드→동일 actual P2/P3/고정 RC다. 종료된 handle은 재기동하지 않는다.
+
+## v0.389 이력 — 전용 routing/controller 검증
 
 [설계](../../design/runtime-gpu-slice-v0389.md)/[검증](../../evidence/runtime-gpu-slice-v0389-2026-10-07.json).
 최신 `/tmp/gp389final.OYnSyWtE` session40353/Popen2169700..2169703의 고정 source1,229·관련33파일

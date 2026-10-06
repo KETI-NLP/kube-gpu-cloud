@@ -1,4 +1,25 @@
-# v0.389 현재 구현 — 전용 GPU slice routing과 controller grant 연결
+# v0.390 현재 구현 — 원래 root 설치 intent/program/result와 metadata 복구
+
+2026-10-07 KST, 기준 `d60f371`/개발 v0.390/DB schema062.
+[설계](runtime-gpu-kernel-install-v0390.md)/[검증](../evidence/runtime-gpu-kernel-install-v0390-2026-10-07.json).
+같은 creator/기존 journal의 GPUKernelAttempt→LOAD/ATTACH→Program→Ready와 현재 권한/신원 재검사를 구현했다.
+불확실 효과는 재부착하지 않고 내구 Program이 있을 때만 같은 설치기의 Ready를 무효과 복구한다.
+같은 원래 init/root/parent/owner를 유지하는 metadata rebind·기존 issuer/member grant/Open/source 연결을 확인했다.
+root Ready는 allocation/fence/반환/정산/launch가 아니다. 새 DB/키/회계기/controller operation 없음이다.
+고정 source1,232·관련34파일 **1,536 수집/실행/통과**·실패/오류/skip0이다.
+비중복235/421/605/275의 원래 네 Popen 모두 exit0·소스 전후 동일·588.843초다.
+전체409파일 **10,226은 수집만**이며 전체 회귀 실행/통과0이다. 전용 예비33/33은 별도 기록이다.
+Ruff/format1,063·clean mypy525·보호63/11/45/native62/history 통과다. fresh offline7제품/31의존성/
+27entrypoint/601payload·공식 로컬 API/CLI/worker 재시작6/dump restore를 새 /tmp PG에서 통과했다.
+새 wheel-only157/157·제품 module327 새 prefix이며 development product bridge는 없다.
+초기 sandbox/진단 setup 오류와 예비29/29·33/33·설치 수는 최종 관련 수에 합산하지 않는다.
+actual19:19 UTC GET-only/exec0·image350/payload9b8e9c8/pair365·보존35DB/host/NET/RBAC/DB/Unknown 변경0이다.
+다음 **P1-O3 원래 parent/creator 서비스 설치·placement intent/result·전체 owner 복구·공식 wiring**이다.
+운영 kubelet/native/OS-current·driver/FD-export/멀티노드 호환성과 root gate의 기존 이용자 영향을
+기존 host 승인에 대조해 actual 집행/철회/race/restart/전체 반환→same 비영 중앙 정산/멀티노드를 수용한다.
+이어 동일 actual P2/P3/고정 RC이며 실제 GPU/첫 팀 배포판은 미완료다. 동일 승인 반복/Unknown 우회 없음이다.
+
+# v0.389 이력 — 전용 GPU slice routing과 controller grant 연결
 
 2026-10-07 KST, 기준 `33dc943`/개발 v0.389/DB schema062.
 [설계](runtime-gpu-slice-v0389.md)/[검증](../evidence/runtime-gpu-slice-v0389-2026-10-07.json).

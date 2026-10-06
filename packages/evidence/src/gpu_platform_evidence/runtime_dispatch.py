@@ -105,6 +105,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     allocation_snapshots: list = []
     gpu_allocation_open = None
     gpu_allocation_attempt = None
+    gpu_kernel_boundary = None
     deadline_kernel = None
     deadline_anchor = None
     sandbox_process = None
@@ -128,9 +129,30 @@ def replay(bundle, binding, journal_key, expected_head=None):
         require(body["payload_sha256"] == digest(body["payload"]))
         payload, op = body["payload"], body["operation_id"]
         sha(op)
-        if body["kind"] == "GPUAllocationAttempt":
+        if body["kind"] in {"GPUKernelAttempt", "GPUKernelProgram", "GPUKernelReady"}:
+            from gpu_platform_evidence import runtime_gpu_boundary as boundary_contract
+
+            require(op == boundary_contract.record_id(binding, body["kind"], payload))
+            if body["kind"] == "GPUKernelAttempt":
+                require(gpu_kernel_boundary is None and gpu_allocation_attempt is None)
+                require(not allocation_snapshots)
+                boundary_contract.attempt(payload, binding, operations)
+                gpu_kernel_boundary = {"attempt": payload, "program": None, "ready": False}
+            else:
+                require(gpu_kernel_boundary is not None)
+                assert gpu_kernel_boundary is not None
+                boundary_contract.program(payload, gpu_kernel_boundary["attempt"])
+                require(not gpu_kernel_boundary["ready"])
+                if body["kind"] == "GPUKernelProgram":
+                    require(gpu_kernel_boundary["program"] is None)
+                    gpu_kernel_boundary["program"] = payload["program"]
+                else:
+                    require(gpu_kernel_boundary["program"] == payload["program"])
+                    gpu_kernel_boundary["ready"] = True
+        elif body["kind"] == "GPUAllocationAttempt":
             from gpu_platform_evidence import runtime_gpu_allocation as gpu_contract
 
+            require(gpu_kernel_boundary is None or gpu_kernel_boundary["ready"])
             require(gpu_allocation_attempt is None and not allocation_snapshots)
             gpu_contract.validate_attempt(payload, binding, operations)
             require(body["operation_id"] == gpu_contract.attempt_id(binding, payload))
@@ -475,6 +497,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["gpu_allocation_open"] = gpu_allocation_open
     if gpu_allocation_attempt is not None:
         result["gpu_allocation_attempt"] = gpu_allocation_attempt
+    if gpu_kernel_boundary is not None:
+        result["gpu_kernel_boundary"] = gpu_kernel_boundary
     if deadline_kernel is not None:
         result["deadline_kernel"] = deadline_kernel
     if deadline_anchor is not None:
