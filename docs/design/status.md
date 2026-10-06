@@ -1,4 +1,26 @@
-# v0.369 현재 상태 — 원래 단발 CRI caller/source 연결
+# v0.370 현재 상태 — 원래 metadata IO 예산 보정
+
+2026-10-06 KST, 기준 `d1ccf96`, DB schema062.
+[설계](runtime-original-metadata-budget-v0370.md)/[검증](../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
+source/OCI metadata IO만 min(caller deadline,now+60초)로 분리하고 취소·전후 current를 유지한다.
+native control/launch5초 함수·실행 deadline·lease/서명/중앙 회계는 변경0다. timeout으로 Unknown/
+Credit/slot을 풀지 않는다. 새 key/journal/상태 권위/회계기 없음이다.
+
+native offline race 상위101/101(하위 포함525)·관련 Python9파일266/266·전체392파일9,698 수집만이다.
+첫 병렬 실행 전체 통과·재시험/초기 합산0·gofmt2/vet7·새 official v5 두 arch pair·offline7/31/27/
+590·보호63/11/45/history/기준 native61 중60+manifests·own 잔여0다. 실제 full CPU/GPU/전체 RC는 아니다.
+
+08:43:13 UTC actual READ ONLY TLS/중앙: 최소 적격 LWS0·기존 Unknown user-LWS Cancel/기한 경과·
+독립 source/연결0·usage/ledger0·예약/Credit Unknown1씩이다. API TLS200/두 node Ready·제품
+namespace Ready Pod6(서비스4와 별개범위)·DB/host/권한/Unknown 변경0다. 새 pair는 actual node에
+설치하지 않았고 기존 v365 pair/image350/nodepayload9b8e9c8·원문/보존35DB는 유지한다.
+
+다음 필수 **P1-O3**: 독립 source/Owned/current 중앙·same 적격 LWS 실제 pair/caller/CNI/native/OS/
+signed full CPU·복구/실패/경쟁/부하/metadata latency → GPU 비영 중앙 정산/멀티노드 → 동일 offline
+P2 공식 여정 → 실제 P3/복구/RPO/RTO·고정 전체 RC. 같은 승인 반복/SQL·새 project 우회·선택 기능
+추가 없음·첫 팀 배포판 미완료다.
+
+# v0.369 이력 — 원래 단발 CRI caller/source 연결
 
 2026-10-06 KST, 기준 `01f5a87`, DB schema062.
 [설계](runtime-original-sandbox-rpc-v0369.md)/[검증](../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).

@@ -1,5 +1,13 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.370 original metadata 시간 예산 지도
+
+[설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
+native `crihook/message.go`의 `originalMetadataDeadline`을 `ExchangeOriginal`에만 적용했다.
+기존 control/launch `setControlDeadline`5초는 byte-identical이다. 새 `message_test.go`6상위/
+4하위는 caller deadline/취소·5.1초 metadata·expiry/철회/IO 전 거절이다. Go manifests/다른 기준
+native60·Python/source/current/서명/Owned/회계 유지다. 실제 node/CPU/GPU 수용은 아니다.
+
 ## v0.369 original CPU CRI caller 지도
 
 [설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).

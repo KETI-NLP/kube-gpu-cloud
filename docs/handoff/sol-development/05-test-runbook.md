@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.370 metadata budget 첫 병렬 회귀
+
+[설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
+`/tmp/gp370.EGwjvTbT` source2·native race101/101(525)·rpc55/source89/overlay30/release92 원래
+terminal/JUnit/log를 확인한다. Python266/266·전체392파일9,698 수집만·초기 실패/재시험0다.
+native/두 arch build/Python이 겹친 실행이며 실제 부하 수용과는 다르다. v369 통과와 합산하지
+않는다. gofmt2/vet7·기존 control5초 byte 보존·새 pair/upstream1,409 보존·offline7/31/27/590·
+보호63/11/45/history/기준 native60+manifests·own 잔여0를 검증한다. actual READ ONLY 적격0/
+source0/Unknown1·새 node 설치0·실제 full CPU/GPU/전체 RC 미수용이다. 다음 실제 연결/복구/부하다.
+
 ## v0.369 단발 CRI caller 최종 회귀
 
 [설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).

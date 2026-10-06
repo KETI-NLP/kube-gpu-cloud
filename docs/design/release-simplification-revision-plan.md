@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.370 준비 metadata와 native 제어 예산 분리
+
+[설계](runtime-original-metadata-budget-v0370.md)/[검증](../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
+권한 검사를 덜지 않고 original metadata의5초 고정 IO만 caller deadline/취소·60초 상한으로
+분리했다. native 제어/launch5초·실행 기한/중앙/lease/원장 유지다. native101/101(525)·병렬 관련
+Python266/266·새 두 arch pair/offline7/31/27/590이며 실제 부하/CPU/GPU 수용은 아니다.
+actual current 적격 LWS0/독립 source0/Unknown1 유지다. 다음 독립 source/Owned/current/same
+LWS full CPU/실패·복구·실제 부하 → GPU 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC다.
+
 ## v0.369 기존 서비스에 단발 caller 연결
 
 [설계](runtime-original-sandbox-rpc-v0369.md)/[검증](../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).

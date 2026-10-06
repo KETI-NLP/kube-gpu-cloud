@@ -18,6 +18,18 @@ func setControlDeadline(connection *net.UnixConn, ctx context.Context) error {
 	return connection.SetDeadline(deadline)
 }
 
+// Original source/OCI metadata can include several independent kernel/current
+// and central checks. Its IO budget is not the native control/launch budget,
+// an execution deadline or a lease extension. Caller cancellation still aborts
+// the exchange; without a shorter caller deadline it is bounded by one minute.
+func originalMetadataDeadline(ctx context.Context, now time.Time) time.Time {
+	deadline := now.Add(time.Minute)
+	if supplied, ok := ctx.Deadline(); ok && supplied.Before(deadline) {
+		deadline = supplied
+	}
+	return deadline
+}
+
 // ExchangeOriginal is a single bounded metadata exchange on an ORIGINAL
 // installer-connected peer. Current brackets I/O. No reconnect, grant, native
 // cancellation or accounting. Owner MUST serialize exchanges on the connection.
@@ -26,7 +38,7 @@ func ExchangeOriginal(ctx context.Context, connection *net.UnixConn, query map[s
 		return nil, rejected
 	}
 	raw, err := canonical(query)
-	if err != nil || len(raw) == 0 || len(raw) > limit || setControlDeadline(connection, ctx) != nil {
+	if err != nil || len(raw) == 0 || len(raw) > limit || connection.SetDeadline(originalMetadataDeadline(ctx, time.Now())) != nil {
 		return nil, rejected
 	}
 	stop := context.AfterFunc(ctx, func() { connection.SetDeadline(time.Now()) })

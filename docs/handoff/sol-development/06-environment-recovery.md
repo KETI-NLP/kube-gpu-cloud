@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.370 metadata 대기와 실제 중앙 조건
+
+[설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
+60초 metadata IO 상한은 lease/실행 deadline/fence/반환이 아니며 더 짧은 caller deadline·취소를
+유지한다. native 제어5초·기존 signed Owned/current/CAS/회계는 그대로다. actual READ ONLY
+현재 최소 적격 LWS0·Unknown user-LWS Cancel/기한 경과·독립 source/연결0·usage/ledger0·노출
+tenant1이다. 예약/Credit Unknown1씩을 SQL/timeout/새 project로 해제/우회하지 않는다.
+새 두 arch pair는 /tmp 빌드이며 실제 image350/nodepayload9b8e9c8/v365 pair/원문을 대체하지
+않았다. DB DML·새 host observer/Pod·권한/mount/credential 변경0·보존35DB 기동/migrate0다.
+다음 같은 승인 범위의 독립 source/Owned/current/same LWS 실제 full CPU/복구/부하 → GPU/P2/P3다.
+
 ## v0.369 caller 불확실성·복구 보존
 
 [설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).

@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.369 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+**최신 개발 v0.370 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
+original metadata IO만 caller deadline/취소·60초 상한으로 보정했다. native control/launch5초·실행
+기한/lease/서명/중앙 회계 유지다. native101/101(525)·관련 Python266/266·전체9,698 수집만·새 두
+arch pair·offline7/31/27/590다. actual READ ONLY 최소 적격 LWS0/독립 source0/Unknown1 유지,
+새 pair/node 설치0·실제 CPU/GPU 미수용이다. 다음 P1-O3 source/Owned/current/same LWS full CPU/
+복구/부하 → GPU 중앙 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC·첫 배포판 미완료다.
+
+**이력 개발 v0.369 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
 고정 요청의 단발 CRI caller를 기존 creator lease/current/Pod-LWS/source receipt에 연결했다.

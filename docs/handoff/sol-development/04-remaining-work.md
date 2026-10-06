@@ -1,5 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.370 우선 상태
+
+[설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
+metadata IO와 native5초 제어를 분리해 native101/101(525)·첫 병렬 Python266/266·새 official 두
+arch pair/offline7/31/27/590을 통과했다. 전체9,698 수집만이다. actual 현재 최소 적격 LWS0/
+독립 source0/Unknown1이며 native pair 설치·actual full CPU/GPU 정산은 미수용이다.
+다음 필수 **P1-O3**: 독립 original source/Owned 복구·현재 중앙 권한·same 적격 LWS의 실제
+pair/caller/lease/CNI/native/OS/signed full CPU/deadline/단절/manager 복원/철회/경쟁/부하/metadata
+latency → GPU allocation/fence·같은 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 동일
+offline P2 공식 여정 → 실제 P3 복구/RPO/RTO·고정 전체 RC다. 소급 source/취소 재실행·SQL/
+timeout/새 tenant·project 우회·같은 승인 반복/선택 기능 추가 없음·첫 팀 배포판 미완료다.
+
 ## v0.369 우선 상태
 
 [설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
