@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 검증 v0.368 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+**최신 개발 v0.369 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
+고정 요청의 단발 CRI caller를 기존 creator lease/current/Pod-LWS/source receipt에 연결했다.
+응답/source ACK/socket pin은 Ready/native 권한·same-wire peer proof가 아니다. 관련484/484·신규55·
+전체9,698 수집만·offline7/31/27/590다. 첫 병렬484 중482통과/2 Begin 거절은 보존하고 모든 원래
+terminal 뒤 같은 소스 rpc55 단독 통과를 최종에 사용한다. 실제 부하/metadata5초 예산 수용은 남는다.
+actual/host/DB/Unknown 변경0·실제 full CPU/GPU 미수용이다. 다음 P1-O3 source/Owned/current/
+same LWS 실제 full CPU/복구/부하 → GPU 중앙 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC.
+같은 승인 반복/선택 기능 추가 없음·첫 배포판 미완료다.
+
+**이력 검증 v0.368 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).
 same isolated Pod의 명시 native10+PTRACE 접근/세 effective cap early deny/복원·original view/FD 복원을

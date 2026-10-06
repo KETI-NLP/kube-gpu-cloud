@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.369 단발 CRI caller 최종 회귀
+
+[설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
+`/tmp/gp369final.7PJe7FQP` source8·원래 terminal/JUnit/log·rpc-recheck/aggregate를 확인한다.
+rpc55/graph145/source89/member51/current52/release92 = 비중복15파일484/484·신규55다. 전체392파일
+9,698은 수집만이다. 최초 `/tmp/gp369.FgrqM5IT`의51/47/4·진단2실패/보정3통과와 첫 최종 병렬
+484/482/2는 보존했다. 모든 original terminal 뒤 동일 소스/새 fixture rpc55 단독 통과를 사용하고
+초기 통과를 더하지 않는다. 기존 native metadata5초·제품 권한/deadline은 그대로다. 실제 부하 수용
+아니다. static5/mypy2(import skip)·upstream/descriptor 재생성·fresh offline7/31/27/590·보호63/11/
+45/native61/history·same fixture own 잔여0/unrelated1 변경0다. 이번 actual/native suite/pair/ARM/
+전체 RC 실행0·v368 actual access는 이전 증거다. 실제 full CPU/복구/부하가 다음 검증이다.
+
 ## v0.368 실제 접근/거절/복원과 문서 검증
 
 [설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).

@@ -1,4 +1,28 @@
-# v0.368 현재 상태 — 실제 격리 Pod native 접근 조건 확인
+# v0.369 현재 상태 — 원래 단발 CRI caller/source 연결
+
+2026-10-06 KST, 기준 `01f5a87`, DB schema062.
+[설계](runtime-original-sandbox-rpc-v0369.md)/[검증](../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
+기존 service/구체 creator lease·same current/Pod-LWS에 고정 요청의 단발 RunPodSandbox를 연결했다.
+기존 source/member receipt와 응답 CID를 대조하고 응답 유실/철회 뒤 replay를 거절한다. 중복32호출은
+첫 정상 owner를 오염시키지 않는다. close/worker restart/기존 signed Owned·중앙 회계는 유지한다.
+socket pin/응답/source ACK는 same-wire peer proof·Ready/native/allocation/fence 권한이 아니다.
+
+관련15파일 **484 수집/484 실행/484 통과**·신규55, 전체392파일 **9,698 수집만**·전체 RC0이다.
+static5/mypy2(import skip)·pinned CRI schema 재생성·fresh offline7/31/27/590·보호63/11/45/native61/
+history·own fixture 잔여0다. 최초51/47/4·진단2실패/보정3통과·첫 병렬484/482/2 원문을 보존했고
+모든 original terminal 뒤 동일 최종 소스의 새 fixture rpc55 단독 재검증은55통과다. 초기 합산0다.
+기존 Go metadata5초는 변경0이며 병렬 Go Begin 거절을 해결된 actual 부하 수용으로 올리지 않는다.
+
+이번 actual cluster/host/DB/Unknown 변경0·actual image350/nodepayload9b8e9c8 유지다. v368 실제
+access/복원과 v365 native/ingress는 이전 증거다. 새 gRPC/Go/kernel 로컬 시험의 중앙/Pod/Root/
+OCI/store/native는 TEST이며 실제 full CPU/GPU/비영 LWS 정산 수용이 아니다.
+
+다음 필수 **P1-O3**: 독립 source/Owned/current 중앙·same 적격 LWS의 실제 v5/caller/CNI/native/OS/
+signed full CPU·복구/실패/경쟁/부하(metadata IO 예산 포함) → GPU·비영 중앙 정산/멀티노드 → 동일
+offline P2 공식 여정 → 실제 P3/복구/RPO/RTO·고정 전체 RC. 같은 승인 반복/새 project·SQL 우회/
+선택 기능 추가 없음·첫 팀 배포판 미완료다.
+
+# v0.368 이력 — 실제 격리 Pod native 접근 조건 확인
 
 2026-10-06 KST, 기준 `d401bed`, DB schema062.
 [설계](runtime-native-access-live-v0368.md)/[검증](../evidence/runtime-native-access-live-v0368-2026-10-06.json).

@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.369 original CPU CRI caller 지도
+
+[설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
+`runtime_sandbox_rpc.OriginalSandboxRPC`는 same service/구체 lease·before_store·원래 source receipt의
+단발 caller다. `DaemonGRPCSocketPin`은 metadata만이며 peer proof가 아니다. `runtime_cri_wire`는
+private descriptor pool/closed request-response·pinned `proto/cri/api.proto`/`api.pb`를 쓴다.
+`scripts/runtime_cri_proto.py --check`로 원문/descriptor를 검증한다. grpcio/protobuf 기존 의존성·
+중앙 회계/native61/서명/Owned는 그대로다. 새 `test_runtime_sandbox_rpc.py`26+wire29·관련484/484,
+실제 v5 설치/RunPodSandbox/native/OS/CPU/GPU 수용은 아니다. 다음 실제 caller 조립/부하/복구다.
+
 ## v0.368 실제 native access — 제품 변경 없음
 
 [설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).

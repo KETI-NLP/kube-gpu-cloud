@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.369 우선 상태
+
+[설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
+same creator/service/source에 단발 RunPodSandbox 로컬 구현·관련484/484·offline7/31/27/590을
+완료했다. 전체9,698 수집만·첫 병렬482/484·동일 source rpc55 단독 통과를 구분한다. 기존 Go
+metadata5초는 유지하며 실제 부하/예산 적합성은 남는다. actual/host/DB/Unknown 변경0다.
+
+다음 필수 **P1-O3**: 독립 original source/Owned 복구·현재 중앙 권한과 same 적격 LWS의 실제 v5
+ingress/caller/lease/canonical CNI/native/OS/signed first/full CPU/deadline/단절/전체 manager 복원/
+철회/경쟁/부하(metadata IO 예산 포함) → GPU allocation/fence·같은 LWS 비영 중앙 정산/멀티노드/
+진척·ETA/중지/drain → 동일 offline P2 공식 API/CLI/worker 여정 → 실제 P3 복구/RPO/RTO·고정 전체
+RC다. 소급 source/취소 실행의 새 admission·SQL/timeout/새 tenant·project 우회·같은 승인 반복/
+선택 기능 추가 없음이다. 첫 팀 배포판 미완료·모든 과거 Unknown 강제 해제는 종료 조건이 아니다.
+
 ## v0.368 우선 상태
 
 [설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).

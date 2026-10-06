@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.369 caller 불확실성·복구 보존
+
+[설계](../../design/runtime-original-sandbox-rpc-v0369.md)/[검증](../../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
+호출기는 독립 installer 요청/동일 concrete lease/service를 사용한다. 응답 유실/철회 뒤 coordinator
+소모와 no replay·metadata close/worker restart 유지·전체 manager 유실의 기존 signed Owned 복구다.
+timeout/gRPC 단절/Pod 부재/source ACK/socket pin을 native 완료/물리 반환/fence로 올리지 않는다.
+첫 병렬 두 Begin 거절은 보존했고 같은 소스 새 /tmp fixture의 단독55 통과는 실제 재전송이 아니다.
+기존 metadata5초와 actual 부하 예산 수용은 분리한다. actual cluster/host/권한/mount/DB/Unknown/
+credentials 변경0·보존35DB 기동/migrate0·SQL62/lock/11/45/native61/원문 보존이다. actual image350/
+nodepayload9b8e9c8/v365 pair를 새 로컬 wheel로 교체하지 않았다. 다음 같은 승인 범위의 source/
+Owned/current/same LWS 실제 full CPU/복구/부하 → GPU 정산/멀티노드 → P2/P3/RC다.
+
 ## v0.368 명시 native cap 영향·접근 Pod 정리
 
 [설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).

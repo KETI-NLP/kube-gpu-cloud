@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.369 기존 서비스에 단발 caller 연결
+
+[설계](runtime-original-sandbox-rpc-v0369.md)/[검증](../evidence/runtime-original-sandbox-rpc-v0369-2026-10-06.json).
+새 조건/관리자/회계기 대신 기존 creator lease·source/receipt·current/Pod-LWS를 단발 CRI 호출에서
+재사용한다. 요청은 독립 installer 승인 bytes/SHA이며 incoming adoption/자동 retry/stop/remove는
+없다. close는 metadata만·worker restart/기존 Owned 복구 유지·관련484/484·offline7/31/27/590다.
+전체9,698 수집만·실제 full CPU/GPU 미수용이다. 첫 병렬482/484의 두 Begin 거절은 보존하고 동일
+소스 rpc55 단독 통과와 구분한다. 기존 metadata5초 제한은 바꾸지 않았으며 실제 부하/IO 예산
+계측이 남는다. actual/Unknown 변경0·같은 승인 반복 없음이다. 다음 source/Owned/current/same
+LWS full CPU → GPU 중앙 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC다.
+
 ## v0.368 기존 native 조건 유지·실제 접근 준비 완료
 
 [설계](runtime-native-access-live-v0368.md)/[검증](../evidence/runtime-native-access-live-v0368-2026-10-06.json).
