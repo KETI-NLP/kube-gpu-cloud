@@ -340,6 +340,35 @@ def test_actual_containerd_readonly_parent_keeps_CID_and_listeners_private(setup
         launch.unclaimed(setup)
 
 
+def test_missing_native_access_rejects_before_any_service_listener_or_record(setup, monkeypatch):
+    monkeypatch.setattr(installation.current, "capabilities", lambda: (0,) * 3)
+
+    def unchanged(value):
+        for name in ("directory", "source_root", "launch_root"):
+            path = Path(getattr(value["layout"], name))
+            assert not list(path.rglob("*.json"))
+        assert not list(Path(value["layout"].directory).iterdir())
+        assert not value["factory"]["preparation"].graph.attempted
+
+    with pytest.raises(module.SandboxServiceError), service(setup, failed=unchanged):
+        pytest.fail("published source with missing installed native access")
+    launch.unclaimed(setup)
+
+
+def test_metadata_worker_restart_and_close_do_not_require_fresh_native_access(setup, monkeypatch):
+    with service(setup) as (obj, _root, _preparation):
+        obj.start()
+        path = Path(obj.layout.source_root, "enrollment/k8s.io", obj.plan.pod_uid + ".json")
+        raw, inode = path.read_bytes(), path.stat().st_ino
+        obj.stop_worker()
+        monkeypatch.setattr(installation.current, "capabilities", lambda: (0,) * 3)
+        obj.start()
+        obj.stop_worker()
+        obj.close()
+        assert (path.read_bytes(), path.stat().st_ino) == (raw, inode)
+        assert obj.plan.member is None and obj.closed
+
+
 @pytest.mark.parametrize("mode", [0o770, 0o777, 0o771, 0o775])
 def test_writable_bundle_parent_rejected_without_lease_or_publication(setup, mode):
     with pytest.raises(ValueError), service(setup, parent_mode=mode):

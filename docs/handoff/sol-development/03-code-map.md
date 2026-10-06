@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.364 최초 source 생성 전 접근 검사 지도
+
+[설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
+`runtime_sandbox_installation.OriginalSandboxInstaller.admission_access`는 기존 native mask/KernelProcessHandle/
+thread view/sealed_binary/Root directory pin을 전후 읽는다. `OriginalSandboxService.__init__`의 same
+creator lease 안, 첫 `_listen` 전 한 곳에 연결했다. current/start/stop/close·Owned 복구는 변경하지 않았다.
+`test_runtime_installer_admission_access.py`16의 실패/drift/중단/32경쟁·FD, 기존 service 신규2의
+early reject/권한 유실 뒤 worker restart/close 보존을 검증한다. 실제 native/source 권위가 아니다.
+
 ## v0.363 실제 원래 입력 연결 지도
 
 [설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).

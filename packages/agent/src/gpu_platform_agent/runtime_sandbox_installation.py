@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha
 
+from gpu_platform_agent import runtime_sandbox_current as native_current
 from gpu_platform_agent.runtime_cgroup_view import OriginalCgroupView
 from gpu_platform_agent.runtime_cri_origin import ShimOrigin
 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
@@ -117,6 +118,47 @@ class OriginalSandboxInstaller:
         check(factory["binary"] == self.binary)
         check(factory["binary_sha256"] == self.binary_sha256)
         check(factory["runtime_root"] == self.root and factory["root_pin"] == self.root_pin)
+
+    def admission_access(self):
+        """Effects-free installed access check BEFORE new source/listener I/O.
+
+        Reuse the native reader's existing Root/capability/ELF/root checks, not
+        a new grant, lease or positive current provider. No CID, OS connection,
+        namespace entry, key or journal is created. Run under the ORIGINAL
+        creation lease. Never gate owned cleanup/worker restart on this check.
+        Native first still rechecks access and central/source/deadline rights.
+        """
+        controller = None
+        try:
+            self.current()  # Reject a foreign process before any kernel FD.
+            check(
+                all(
+                    value & native_current.ADMISSION_CAPS == native_current.ADMISSION_CAPS
+                    for value in native_current.capabilities()
+                )
+            )
+            controller = native_current.KernelProcessHandle(self.controller)
+            try:
+                check(controller.inspect() == self.controller)
+                check(native_current.thread_namespaces() == self.controller.namespaces)
+                with native_current.sealed_binary(self.binary, self.binary_sha256):
+                    pass
+                with native_current.opened(self.root, directory=True) as fd:
+                    native_current.root_directory(fd)
+                    self.root_pin.matches(fd)
+                check(controller.inspect() == self.controller)
+                check(native_current.thread_namespaces() == self.controller.namespaces)
+                check(
+                    all(
+                        value & native_current.ADMISSION_CAPS == native_current.ADMISSION_CAPS
+                        for value in native_current.capabilities()
+                    )
+                )
+                self.current()
+            finally:
+                controller.close()
+        except Exception:
+            raise SandboxCurrentError() from None
 
     def resolve(self, target, preparation, original, spec_sha256):
         """Bind accepted store bytes and held post-Start Connect, NOT a caller."""

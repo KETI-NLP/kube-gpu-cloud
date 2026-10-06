@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.364 우선 상태
+
+[설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
+기존 CPU native access를 최초 source/listener 생성 전 재사용하는 보정을 완료했다. related335/335·
+신규18·전체9,595 수집만이다. actual RO helper의 효과 없는 접근/세-cap early deny·원래 root pin/
+44artifact 보존이 수용 범위이며 actual image350/nodepayload9b8e9c8/site-packages는 그대로다.
+
+다음 필수 **P1-O3**은 same 중앙 LWS member/source owner·실제 sole creator·canonical CNI·original
+native/OS·기존 signed first/restore custody 연결과 full CPU/absolute deadline/단절/전체 manager 복원/
+철회/경쟁/부하다. 기존 three-cap original-view 승인은 유효하며 native 실행 capability·OS 효과 변경분은
+기존 격리 pilot 승인과 대조한다. helper 권한 성공을 source/CPU/GPU grant로 쓰지 않는다.
+실제 GPU allocation/fence/Open·같은 LWS 비영 중앙 정산/멀티노드·진척/ETA/중지/drain → 동일 offline
+P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC가 남는다. 같은 승인 반복·선택 기능 추가 없음이다.
+
 ## v0.363 우선 상태
 
 [설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).

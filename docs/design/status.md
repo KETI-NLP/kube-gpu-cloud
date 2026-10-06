@@ -1,4 +1,31 @@
-# v0.363 현재 상태 — 실제 original-view·설치기·daemon gate 통과
+# v0.364 현재 상태 — source 생성 전 native 접근 사전검사
+
+2026-10-06 KST, 기준 `20b7036`, DB schema062.
+[설계](runtime-installer-admission-access-v0364.md)/[검증](../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
+기존 CPU admission의 Root/capability E/P/B·original controller handle/thread view·sealed ELF·root pin
+검사를 `OriginalSandboxInstaller.admission_access`로 재사용하고 same creator lease의 service 첫
+listener bind 전에 연결했다. 늦은 거절/부분 source 생성을 줄이며 새 권한/회계 조건을 추가하지 않는다.
+기존 installer6method/fields·signed descriptor·native first/current/중앙 AND는 그대로다.
+metadata worker restart/close·Owned cleanup/복구에는 fresh admission 검사를 추가하지 않았다.
+
+최종 관련10파일/5shard **335 수집/335 실행/335 통과**·신규18, 전체387파일 **9,595 수집만**·
+전체 RC 미실행이다. 최초334 중319통과/15 TEST 소유자 준비 오류·첫 wheel driver import 오류를
+보존하고 모든 original terminal 뒤 fixture만 보정/경쟁1 추가/최종 재실행했다. static4/mypy2(import
+skip)·fresh offline7wheel/31dependency/27console/584payload·보호63/11/45/native59/history/own 잔여0다.
+
+actual는 unchanged read-only helper의 효과 없는 접근 검사다. 세 approved capability로 낮춘 임시
+Python은 기존 native mask 부족을 early deny했고 기존 helper 접근은 통과했다. latest wheel 두 module
+메모리 실행·원래 v363 root inode pin·44artifact·view/FD 보존과 두 node/제품4/OIDC Ready를 확인했다.
+setns/host 파일·helper spec·source/listener/daemon/native/OS unit/GPU 호출0·보존35DB/Unknown 변경0다.
+actual image350/node 설치9b8e9c8/site-packages 그대로이며 full CPU/OS/GPU/LWS 수용이 아니다.
+v363 승인과 actual original-view/daemon 성공은 유효하다. 그 세 capability를 native 실행 권한 전체로
+오인하지 않고 다음 native 실행 입력/효과를 기존 격리 pilot 승인과 대조한다. 같은 승인 반복 없음이다.
+
+다음 필수 **P1-O3**: same 중앙 LWS/source/sole creator/CNI/original native/OS/기존 signed first/restore
+연결·full CPU/absolute deadline/단절/전체 manager 복원/철회/경쟁/부하 → 실제 GPU/LWS 비영 중앙 정산/
+멀티노드 → 동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC. 첫 배포판 미완료다.
+
+# v0.363 이력 — 실제 original-view·설치기·daemon gate 통과
 
 2026-10-06 KST, 기준 `5551677`, DB schema062.
 [설계](runtime-original-view-live-v0363.md)/[검증](../evidence/runtime-original-view-live-v0363-2026-10-06.json).

@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.364 초기 접근·실패/경쟁/재시작 최종 회귀
+
+[설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
+최종 `/tmp/gp364final.VvsQCAtV`의 original terminal/JUnit은 access115/current52/member51/source25/
+release92 = 비중복10파일335/335·신규18이다. 전체387파일9,595는 수집만·전체 RC 미실행,
+static4/mypy2(import skip)·보호63/11/45/native59/history·same fixture own 잔여0다.
+최초 `/tmp/gp364.4jWFMPAh`의334 중319통과/15 TEST root pin 소유자 준비 오류·부분 wheel/driver
+import 오류는 보존한다. original terminal 뒤 fixture만 보정/경쟁1 추가하고 최종 재실행했다.
+제품 source2가 같은 fresh build의 offline7/31/27/584·wheel-only 두 module bytes 동등성도 확인한다.
+actual node는 RO helper의 효과 없는 access/거절·고정 old root pin/44artifact/FD 보존만 검증한다.
+다음 실제 source/native/OS/signed full CPU·단절/복구/철회/경쟁/부하 → GPU/LWS 비영 정산/멀티노드
+→ 같은 offline P2 공식 여정 → P3 실제 복구/전체 RC다.
+
 ## v0.363 실제 original-view/daemon 및 관련 재검증
 
 [설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).

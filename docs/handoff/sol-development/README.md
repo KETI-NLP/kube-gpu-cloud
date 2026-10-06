@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.363 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+**최신 개발 v0.364 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
+기존 CPU native 접근 조건을 최초 source/listener 생성 전에 검사한다. 같은 lease·기존 fields/서명/
+중앙 경로를 유지하고 restart/close/Owned 복구는 fresh admission으로 막지 않는다.
+관련335/335·신규18·전체9,595 수집만·offline7/31/27/584다. actual RO helper에서 접근/세-cap early
+deny·원래 root pin/44artifact 보존을 확인했고 host/source/daemon/native/OS/GPU 효과0다.
+다음 P1-O3 same LWS/source/sole creator/CNI/native/OS/signed first/restore/full CPU/실패·경쟁·복구
+→ 실제 GPU/LWS 비영 중앙 정산/멀티노드 → 동일 offline P2 → P3 실제 복구/전체 RC. 첫 배포판 미완료다.
+
+**이력 개발 v0.363 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).
 명시 승인으로 exact-combination 차단을 해소하고 실제 original cgroup 진입/복원·최신 installer kernel

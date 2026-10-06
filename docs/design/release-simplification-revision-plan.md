@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.364 늦은 접근 실패를 최초 source 생성 전 확인
+
+[설계](runtime-installer-admission-access-v0364.md)/[검증](../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
+기존 native Root/capability/ELF/root pin 검사를 same creator lease의 첫 service bind 전에 재사용했다.
+별도 authority/회계/key/journal이나 새로운 grant 조건이 없고 Owned cleanup/metadata restart를 fresh
+admission으로 막지 않는다. 관련335/335·전체9,595 수집만·실제 RO helper의 효과 없는 접근/거절 수용이다.
+v363 original-view 승인/daemon 성공은 그대로이며 아직 full CPU/native/OS/GPU 수용은 아니다.
+다음 same LWS/source/creator/native/OS/signed 복구/full CPU → GPU 비영 정산/멀티노드 → P2/P3/RC다.
+
 ## v0.363 승인 해소·실제 original-view/daemon 입력 수용
 
 [설계](runtime-original-view-live-v0363.md)/[검증](../evidence/runtime-original-view-live-v0363-2026-10-06.json).

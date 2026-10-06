@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.364 최초 admission 검사와 복구 경계
+
+[설계](../../design/runtime-installer-admission-access-v0364.md)/[검증](../../evidence/runtime-installer-admission-access-v0364-2026-10-06.json).
+admission_access는 새 service/source 첫 bind 전에만 실행한다. metadata worker restart/close·Owned
+정리/서명 복원에는 fresh capability/source/user process를 다시 요구하지 않는다. native first의 현재
+중앙/source/OS/signed 검사·원래 lease/current/CAS/원자 회계는 계속 필요하다.
+actual helper는 권한·mount 불변/RO, 현재 prefix의 원래 v363 root pin(64512,1868608)·44artifact·held
+FD 보존을 확인했다. setns/host 쓰기·source/daemon/native/unit/GPU 호출0이며 기존 root/state/log/
+receipt/capsule/cache·site-packages9b8e9c8을 보존한다. helper 권한을 native 실행 승인으로 올리지 않는다.
+보존35DB 기동/migrate0·Unknown/Credit/slot 해제0·ordinary RKE2/CNI/unit/RBAC/Secret/DB/GPU 변경0다.
+로컬 API/DB 관련 시험은 새 /tmp PG만 사용했고 모든 original terminal 뒤 fixture 잔여0을 확인했다.
+
 ## v0.363 승인된 실제 진입·복원과 보존 상태
 
 [설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).

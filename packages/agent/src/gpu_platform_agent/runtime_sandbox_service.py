@@ -164,6 +164,7 @@ class OriginalSandboxService:
             self.current()
             # Fixed installer-owned names; no incoming CID/PID/path selection.
             with self.factory["creation_lease"](self.factory["preparation"].target):
+                self.factory["current_reader"].admission_access()
                 for name in ("native", "launch", "source", "enroll"):
                     self._listen(name)
                 self.assembly = OriginalSandboxLaunchInputs(
