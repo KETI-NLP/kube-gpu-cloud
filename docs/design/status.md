@@ -1,4 +1,29 @@
-# v0.370 현재 상태 — 원래 metadata IO 예산 보정
+# v0.371 현재 상태 — 원래 daemon 단발 기동 연결
+
+2026-10-06 KST, 기준 `fd1ad1a`, DB schema062.
+[설계](runtime-original-daemon-process-v0371.md)/[검증](../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
+private driver의 creator FD 상속/Cap0/NNP1/자식 보유를 제품 Python 단발 기동기로 옮겼다.
+완전 봉인 ELF/config·원래 calling-thread view·pidfd 확보 뒤 bootstrap 진행·고정 환경·O_EXCL log·
+no preexec_fn/재기동/발견/채택이다. 기존 kernel executable 읽기에 완전 봉인 memfd만 지원하고
+default input nlink1은 유지한다. 새 권위/key/journal/회계·Unknown/Credit/slot 해제 없음이다.
+
+source5 고정·관련16파일 **573/573**(신규41)·전체393파일 **9,739 수집만**·static4/mypy2·fresh
+offline7/31/27/591·보호63/11/45/native62/history·own 잔여0다. scoped 기존 mypy2진단은 기준과
+현재 동일하다. 초기 sandbox1/27setup오류·host23/28·보정37/37·40/40·첫 병렬570/572를 보존하고
+모든 원래 terminal 뒤 최종573을 새 fixture로 재실행했다. 초기 합산/actual 부하 해결 주장0이다.
+
+공식 동일 v5 amd64 ELF의 LOCAL Version2회/same UID foreign 거절/Cap0·NNP1/own 종료0을
+확인했다. 실제 pilot/cluster 접촉·host/node 설치·DB/credential/권한/Unknown 변경0다. actual
+image350/nodepayload9b8e9c8/v365 pair는 유지하며 v370 중앙 조회/native suite/build는 이전 증거다.
+코드의 tenant Unknown Credit guard를 확인했으나 실제 새 예약/중앙 fresh 조회는 하지 않았다.
+
+다음 필수 **P1-O3**: 현재 중앙/Credit·원래 실행의 적격 source/Owned 복구를 재대조하고 same
+적격 LWS에 기동기/기존 service·lease/caller/CNI/native/OS/signed full CPU/실패·복구·부하를 연결한다.
+이어 실제 GPU 비영 중앙 정산/멀티노드 → 동일 offline P2 공식 여정 → 실제 P3 복구/RPO/RTO·
+고정 전체 RC다. 취소 재실행/소급 source/SQL·새 tenant/project 우회·같은 승인 반복·선택 기능 없음·
+첫 팀 배포판은 미완료다.
+
+# v0.370 이력 — 원래 metadata IO 예산 보정
 
 2026-10-06 KST, 기준 `d1ccf96`, DB schema062.
 [설계](runtime-original-metadata-budget-v0370.md)/[검증](../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).

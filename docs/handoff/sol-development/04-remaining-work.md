@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.371 우선 상태
+
+[설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
+원래 daemon 단발 기동을 제품 Python으로 연결했다. same creator/held child·완전 sealed ELF/config·
+Cap0/NNP1·원래 calling-thread view·FD 확보 전 Go 실행 금지·no preexec_fn/재기동이다. own 정리는
+fresh admission과 분리하며 기존 signed Owned/중앙 회계를 유지한다. 관련573/573·신규41·전체
+9,739 수집만·offline7/31/27/591·공식 v5 LOCAL Version/foreign 거절이다. 첫 병렬570/572를
+보존하며 최종 통과를 actual 부하 해결로 올리지 않는다. actual pilot/DB/권한/Unknown 변경0다.
+다음 필수 **P1-O3**: 현재 중앙/Credit·원래 실행의 독립 source/Owned 복구를 재대조하고 same
+적격 LWS에 이 기동기/기존 service·lease/caller/CNI/native/OS/signed full CPU·deadline/단절/전체
+manager 복원/철회/경쟁/부하를 연결한다. GPU allocation/fence·same LWS 비영 중앙 정산/멀티노드
+→ 동일 offline P2 공식 API/CLI/worker 여정 → 실제 P3/복구/RPO/RTO·고정 전체 RC다. 취소 재실행/
+소급 source·SQL/timeout/새 tenant·project 우회·같은 승인 반복·선택 기능 없음·첫 배포판 미완료다.
+
 ## v0.370 우선 상태
 
 [설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).

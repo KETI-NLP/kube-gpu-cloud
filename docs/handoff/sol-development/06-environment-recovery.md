@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.371 기동과 own 정리·전체 복구 경계
+
+[설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
+실제 cluster/pilot 접촉·node/host 설치·DB/credential/권한/Unknown 변경0이다. actual image350/
+nodepayload9b8e9c8/v365 pair·원문/보존35DB를 유지한다. dev host local v5 ELF의 기본 Root socket
+chown 실패를 보존하고 TEST UID/GID로 새 prefix에서 검증했다. actual setting 완화가 아니다.
+새 기동기는 원래 calling-thread view에서 별도 child만 Cap0/NNP1로 만들고 원래 child pidfd
+확보 실패 시 Go 실행 전에 EOF 거절한다. same metadata worker 재시작은 same handle을 유지한다.
+fresh input/current 철회 뒤에도 explicit own stop은 별도이며 timeout은 handle/log를 유지한다.
+whole manager 유실은 기존 signed Owned다. 새 객체/경로·log·Version·종료를 과거 custody/물리
+반환/fence/Unknown·Credit·slot 해제로 채택하지 않는다. 기존 tenant Credit guard를 유지하고
+다음 actual 전 현재 권한/Credit·원래 실행의 적격 증거를 fresh 대조한다. 관련573/573·보호63/
+11/45/native62/history·own fixture 잔여0·unrelated pytest1 변경0이며 전체 RC는 미실행이다.
+
 ## v0.370 metadata 대기와 실제 중앙 조건
 
 [설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).

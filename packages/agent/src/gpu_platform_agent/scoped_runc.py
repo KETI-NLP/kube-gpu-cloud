@@ -111,9 +111,17 @@ class DirectoryPin:
         require(self.owner == os.getuid() and not self.mode & 0o077)
 
 
-def file_bytes(fd, maximum, *, executable=False):
+def file_bytes(fd, maximum, *, executable=False, sealed_executable=False):
     before = os.fstat(fd)
-    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1)
+    require(type(sealed_executable) is bool and (not sealed_executable or executable))
+    require(stat.S_ISREG(before.st_mode))
+    if sealed_executable and before.st_nlink == 0:
+        # ONLY an explicitly requested kernel executable read may accept the
+        # Linux memfd produced by sealed_binary. No deleted ordinary file or
+        # partial seal fallback. Default path/config/input contracts stay nlink1.
+        require(fcntl.fcntl(fd, 1034) & 0x000F == 0x000F)  # GET_SEALS: WRITE/GROW/SHRINK/SEAL.
+    else:
+        require(before.st_nlink == 1)
     require(0 < before.st_size <= maximum)
     require(before.st_uid in ({0, os.getuid()} if executable else {os.getuid()}))
     require(not before.st_mode & (0o6022 if executable else 0o077))

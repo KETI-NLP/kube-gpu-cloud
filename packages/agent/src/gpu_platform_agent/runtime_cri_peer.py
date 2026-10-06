@@ -170,7 +170,7 @@ class ShimIdentity:
             # Intentional kernel magic link, never a user-selected executable path.
             fd = os.open(f"/proc/{pid}/exe", os.O_RDONLY | os.O_CLOEXEC)
             try:
-                raw = file_bytes(fd, 64 * 1024 * 1024, executable=True)
+                raw = file_bytes(fd, 64 * 1024 * 1024, executable=True, sealed_executable=True)
                 check(raw.startswith(b"\x7fELF"))
                 executable = hashlib.sha256(raw).hexdigest()
             finally:

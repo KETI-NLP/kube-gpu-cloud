@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.370 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+**최신 개발 v0.371 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
+원래 creator FD/Cap0/NNP1/held child의 단발 기동을 제품 Python에 연결했다. sealed ELF/config·
+원래 thread view·FD 확보 후 Go 실행·no preexec_fn/재기동·own 정리 분리/기존 Owned 유지다.
+관련573/573·신규41·전체9,739 수집만·offline7/31/27/591·공식 v5 LOCAL Version/foreign 거절이다.
+초기 실패와 첫 병렬570/572 원문을 보존했고 최종 소스의 새 fixture 결과와 합산하지 않는다.
+actual pilot/DB/권한/Unknown 변경0·actual full CPU/GPU·전체 RC 미수용이다. 다음 P1-O3 current
+Credit/독립 source/Owned/same 적격 LWS 실제 CPU·복구·부하 → GPU 정산/멀티노드 → 동일 P2/P3다.
+
+**v0.370 이력 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
 original metadata IO만 caller deadline/취소·60초 상한으로 보정했다. native control/launch5초·실행

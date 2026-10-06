@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.371 단발 기동·봉인 ELF 최종 회귀
+
+[설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
+최종 source5에서16비중복파일/3shard **573 수집/실행/통과**·신규41·실패/오류/skip0다.
+process/kernel224·source/RPC125·install/release224다. 전체393파일 **9,739 수집만**, 전체 RC0다.
+fresh offline7/31/27/591·wheel-only11module·static4/mypy2·scoped 기존2진단 기준/현재동일이다.
+초기 sandbox1통과/27setup오류·host23/28·보정37/37·40/40·첫 병렬570/572를 보존하고 모든
+original terminal 뒤 최종calling-thread 보강/새 fixture로 재검증했다. 초기 합산/actual 부하 해결
+주장0이다. local official v5 Version2회/foreign 거절/Cap0·NNP1/own exit0는 CRI 비활성 TEST
+prefix다. 실제 pilot/native/OS/GPU 검증이 아니며 이번 Go 전체 suite/새 pair build/ARM 실행0이다.
+
 ## v0.370 metadata budget 첫 병렬 회귀
 
 [설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).

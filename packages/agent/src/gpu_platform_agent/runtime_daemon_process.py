@@ -1,0 +1,332 @@
+"""Explicit original daemon launch, not member/native/OS/fence authority.
+
+Installer-approved bytes and the held original creator only. No service
+discovery, incoming request adoption, shell, ambient environment, preexec_fn,
+auto restart, new journal/key/accountant or host configuration. Whole manager
+loss still uses existing signed Owned recovery, never this fresh launch path.
+"""
+
+import ctypes
+import fcntl
+import hashlib
+import os
+import select
+import signal
+import subprocess
+import threading
+import time
+import tomllib
+from contextlib import contextmanager
+
+from gpu_platform_evidence.node_observation import sha
+
+from gpu_platform_agent.oci_deadline import bounded_read
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.scoped_runc import (
+    DirectoryPin,
+    file_bytes,
+    opened,
+    path_parts,
+    sealed_binary,
+)
+from gpu_platform_agent.systemd_private_manager import thread_namespaces
+
+
+class DaemonProcessError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeOriginalDaemonProcessRejected")
+
+
+def check(value):
+    if not value:
+        raise DaemonProcessError()
+
+
+# Executed in a NEW interpreter, never in the parent's post-fork Python state.
+# No preexec_fn deadlock with source/gRPC threads. These bytes are product code,
+# not an incoming argv/program. Only the fixed three inherited FD numbers vary.
+_BOOTSTRAP = """import ctypes,os,sys
+if os.read(0,1)!=b'1': raise RuntimeError('OriginalDaemonBootstrapRejected')
+os.close(0)
+class H(ctypes.Structure):
+ _fields_=[('version',ctypes.c_uint32),('pid',ctypes.c_int)]
+class D(ctypes.Structure):
+ _fields_=[('effective',ctypes.c_uint32),('permitted',ctypes.c_uint32),('inheritable',ctypes.c_uint32)]
+lib=ctypes.CDLL(None,use_errno=True)
+if lib.prctl(38,1,0,0,0)!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
+h=H(0x20080522,0);d=(D*2)()
+if lib.capset(ctypes.byref(h),d)!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
+binary,config,creator=map(int,sys.argv[1:])
+os.execve('/proc/self/fd/'+str(binary),
+ ['containerd','--config','/proc/self/fd/'+str(config)],os.environ)
+"""
+
+
+@contextmanager
+def _sealed_config(raw):
+    create = ctypes.CDLL(None, use_errno=True).memfd_create
+    create.argtypes, create.restype = [ctypes.c_char_p, ctypes.c_uint], ctypes.c_int
+    fd = create(b"gpu-platform-original-daemon-config", 0x0001 | 0x0002)
+    check(fd >= 0)
+    try:
+        view = memoryview(raw)
+        while view:
+            size = os.write(fd, view)
+            check(size > 0)
+            view = view[size:]
+        os.fchmod(fd, 0o400)
+        fcntl.fcntl(fd, 1033, 0x0008 | 0x0004 | 0x0002 | 0x0001)
+        yield fd
+    finally:
+        os.close(fd)
+
+
+class OriginalDaemonProcess:
+    """One installer-created child; expose the SAME held daemon to the service.
+
+    The independent installer approves the complete config and original v5
+    pair. A digest is integrity, NOT semantic approval or proof of that build.
+    start() proves only a live child with approved ELF, CapE/P/I=0 and NNP=1;
+    it does not attest a gRPC wire, readiness, member or native execution.
+    Borrowed creator stays open. Stop is explicit original-child SIGTERM only;
+    no retry/replacement, native cancellation, fence or reservation release.
+    """
+
+    def __init__(
+        self,
+        *,
+        creator,
+        binary,
+        binary_sha256,
+        config,
+        config_sha256,
+        prefix,
+        prefix_pin,
+        timeout=20,
+    ):
+        self.pid, self.closed, self.attempted = os.getpid(), False, False
+        self.lock = threading.RLock()
+        self.child = self.raw_pidfd = self.daemon_handle = None
+        try:
+            check(type(creator) is KernelProcessHandle)
+            check(type(prefix_pin) is DirectoryPin)
+            for path in (binary, config, prefix):
+                path_parts(path)
+            sha(binary_sha256)
+            sha(config_sha256)
+            check(binary == prefix + "/bin/containerd" and config == prefix + "/runtime.toml")
+            check(type(timeout) in {int, float} and 0 < timeout <= 60)
+            self.creator, self.binary, self.binary_sha256 = creator, binary, binary_sha256
+            self.config, self.config_sha256 = config, config_sha256
+            self.prefix, self.prefix_pin, self.timeout = prefix, prefix_pin, timeout
+            self.original = creator.inspect()
+            check(self.original.pid == self.pid)
+            check((self.original.uid, self.original.gid) == (os.getuid(), os.getgid()))
+            self.policy = self._policy()
+            self._inputs()
+        except Exception:
+            raise DaemonProcessError() from None
+
+    def __repr__(self):
+        return "OriginalDaemonProcess()"
+
+    def _policy(self):
+        return (
+            self.creator,
+            self.binary,
+            self.binary_sha256,
+            self.config,
+            self.config_sha256,
+            self.prefix,
+            self.prefix_pin,
+            self.timeout,
+            self.original,
+            self.pid,
+            self.lock,
+        )
+
+    def _creator(self):
+        check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
+        check(self.creator.inspect() == self.original)
+        # Reuse the original native caller-view rule BEFORE any daemon effects.
+        # A process identity alone does not pin a different worker's namespace.
+        check(thread_namespaces() == self.original.namespaces)
+        check(
+            bounded_read("/proc/thread-self/cgroup")
+            == b"0::" + self.original.cgroup.encode() + b"\n"
+        )
+
+    def _inputs(self):
+        self._creator()
+        with opened(self.prefix, directory=True) as fd:
+            self.prefix_pin.matches(fd)
+        with opened(self.config, directory=False) as fd:
+            raw = file_bytes(fd, 1048576)
+        check(hashlib.sha256(raw).hexdigest() == self.config_sha256)
+        config = tomllib.loads(raw.decode())
+        check(type(config["version"]) is int and config["version"] == 3)
+        check(config["root"] == self.prefix + "/root")
+        check(config["state"] == self.prefix + "/state")
+        check(config.get("imports", []) == [])
+        check(config["grpc"]["address"] == self.prefix + "/state/containerd.sock")
+        check(not config["grpc"].get("tcp_address"))
+        check(not config.get("debug", {}).get("address"))
+        check(not config.get("metrics", {}).get("address"))
+        self._creator()
+        return raw
+
+    def start(self):
+        check(self.pid == os.getpid())  # Before any inherited lock.
+        try:
+            with self.lock:
+                check(not self.attempted)
+                raw = self._inputs()
+                with (
+                    sealed_binary(self.binary, self.binary_sha256) as binary,
+                    _sealed_config(raw) as config,
+                ):
+                    self._creator()
+                    self.attempted = True  # Before log/spawn IO. No uncertain replay.
+                    with opened(self.prefix, directory=True) as directory:
+                        self.prefix_pin.matches(directory)
+                        log = os.open(
+                            "original-daemon.private.log",
+                            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                            0o600,
+                            dir_fd=directory,
+                        )
+                    try:
+                        # Intentional original kernel executable, not a supplied path/symlink.
+                        env = {
+                            "PATH": self.prefix + "/bin:/usr/bin:/bin",
+                            "LANG": "C",
+                            "TMPDIR": self.prefix + "/tmp",
+                            "GPU_PLATFORM_ORIGINAL_CREATOR_PIDFD": str(self.creator.fd),
+                        }
+                        self.child = subprocess.Popen(
+                            [
+                                "/proc/self/exe",
+                                "-I",
+                                "-S",
+                                "-B",
+                                "-c",
+                                _BOOTSTRAP,
+                                str(binary),
+                                str(config),
+                                str(self.creator.fd),
+                            ],
+                            stdin=subprocess.PIPE,
+                            stdout=log,
+                            stderr=log,
+                            env=env,
+                            pass_fds=(binary, config, self.creator.fd),
+                            close_fds=True,
+                        )
+                        # The unreaped child PID cannot be reused. Hold its kernel object
+                        # BEFORE polling/waiting; never reopen a later numerical PID.
+                        try:
+                            self.raw_pidfd = os.pidfd_open(self.child.pid, 0)
+                            info = os.fstat(self.raw_pidfd)
+                            self.raw_pin = (info.st_dev, info.st_ino, info.st_mode)
+                            self.child_policy = (self.child, self.raw_pidfd, self.raw_pin)
+                            self._creator()
+                            assert self.child.stdin is not None
+                            self.child.stdin.write(b"1")
+                            self.child.stdin.flush()
+                        finally:
+                            # Failed original pidfd capture never starts the Go daemon:
+                            # EOF aborts bootstrap; no numerical-PID signal fallback.
+                            assert self.child.stdin is not None
+                            self.child.stdin.close()
+                    finally:
+                        os.close(log)
+                expires = time.monotonic() + self.timeout
+                while True:
+                    self._creator()
+                    poll = select.poll()
+                    poll.register(self.raw_pidfd, select.POLLIN)
+                    check(not poll.poll(0) and time.monotonic() < expires)
+                    identity = ShimIdentity.inspect_kernel(self.child.pid)
+                    if identity.executable_sha256 == self.binary_sha256:
+                        check(
+                            identity.parent_pid == self.pid
+                            and identity.boot_id == self.original.boot_id
+                        )
+                        check(
+                            identity.namespaces == self.original.namespaces
+                            and identity.cgroup == self.original.cgroup
+                        )
+                        check(
+                            (identity.uid, identity.gid) == (self.original.uid, self.original.gid)
+                        )
+                        self.daemon_handle = KernelProcessHandle(identity, kernel_fd=self.raw_pidfd)
+                        self.daemon_policy = (self.daemon_handle, identity)
+                        self.current()
+                        return self.daemon_handle
+                    check(identity.executable_sha256 == self.original.executable_sha256)
+                    time.sleep(0.01)  # Bounded bootstrap observation; no admission/native retry.
+        except Exception:
+            raise DaemonProcessError() from None
+
+    def current(self):
+        try:
+            check(self.pid == os.getpid())
+            with self.lock:
+                self._creator()
+                check(type(self.daemon_handle) is KernelProcessHandle)
+                assert self.daemon_handle is not None
+                identity = self.daemon_handle.inspect()
+                check((self.daemon_handle, identity) == self.daemon_policy)
+                self._same_child()
+                fields = {}
+                for row in bounded_read(f"/proc/{identity.pid}/status").splitlines():
+                    key, _, value = row.partition(b":")
+                    if key in {b"CapEff", b"CapPrm", b"CapInh", b"NoNewPrivs"}:
+                        check(key not in fields)
+                        fields[key] = int(value.strip(), 10 if key == b"NoNewPrivs" else 16)
+                check(fields == {b"CapEff": 0, b"CapPrm": 0, b"CapInh": 0, b"NoNewPrivs": 1})
+                self.daemon_handle.inspect()
+                self._creator()
+        except Exception:
+            raise DaemonProcessError() from None
+
+    def _same_child(self):
+        check(self.child is not None and self.raw_pidfd is not None)
+        assert self.raw_pidfd is not None
+        check((self.child, self.raw_pidfd, self.raw_pin) == self.child_policy)
+        info = os.fstat(self.raw_pidfd)
+        check((info.st_dev, info.st_ino, info.st_mode) == self.raw_pin)
+
+    def stop(self, *, timeout=10):
+        """Explicit owned daemon termination, even after input/current revocation.
+
+        Never signal a reused PID or native children. Timeout retains original
+        handles/logs/uncertainty, not SIGKILL/respawn/fence or physical release.
+        """
+        check(self.pid == os.getpid() and type(timeout) in {int, float} and 0 < timeout <= 60)
+        try:
+            with self.lock:
+                check(not self.closed and self.child is not None and self.raw_pidfd is not None)
+                assert self.child is not None and self.raw_pidfd is not None
+                self._same_child()
+                poll = select.poll()
+                poll.register(self.raw_pidfd, select.POLLIN)
+                if not poll.poll(0):
+                    signal.pidfd_send_signal(self.raw_pidfd, signal.SIGTERM)
+                return self.child.wait(timeout=timeout)
+        except Exception:
+            raise DaemonProcessError() from None
+
+    def close(self):
+        """Close only own terminal-child handles, never a running original child."""
+        check(self.pid == os.getpid())
+        with self.lock:
+            if self.closed:
+                return
+            check(self.child is None or self.child.poll() is not None)
+            if self.daemon_handle is not None:
+                self.daemon_handle.close()
+            if self.raw_pidfd is not None:
+                os.close(self.raw_pidfd)
+                self.raw_pidfd = None
+            self.closed = True

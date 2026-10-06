@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.371 private 기동 절차를 제품 경로로 이동
+
+[설계](runtime-original-daemon-process-v0371.md)/[검증](../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
+기존 creator/held child와 sealed bytes를 재사용해 단발 기동을 제품 Python에 연결했다. preexec_fn/
+자동 재기동·발견/채택·새 권위/회계 없음이다. fresh current가 철회돼도 own pidfd 정리는 별도이며
+timeout/종료는 반환이 아니다. 관련573/573·offline7/31/27/591·local v5 Version 수용이다.
+전체9,739 수집만·첫 병렬570/572 보존·actual pilot/CPU/GPU 수용 없음이다. tenant Unknown
+Credit 보호는 유지하며 현재 중앙/적격 복구 증거 → same LWS 실제 CPU/GPU → 동일 P2/P3/RC다.
+
 ## v0.370 준비 metadata와 native 제어 예산 분리
 
 [설계](runtime-original-metadata-budget-v0370.md)/[검증](../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).

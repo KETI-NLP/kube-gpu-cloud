@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.371 원래 daemon 단발 기동 지도
+
+[설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
+`packages/agent/src/gpu_platform_agent/runtime_daemon_process.py`가 기존 creator fd/독립 승인 ELF·
+config/같은 prefix pin을 단발 bootstrap/Cap0/NNP1/held child로 연결한다. 새 interpreter를 쓰고
+FD 확보 handshake·original thread view·고정 env·same owned stop/terminal close를 유지한다.
+`runtime_cri_peer.py`의 kernel exe 읽기만 `scoped_runc.file_bytes`의 완전 sealed memfd 지원을
+명시 사용한다. 일반 input nlink1·서명/중앙/회계 유지다. `tests/test_runtime_daemon_process.py`의
+41시험과 TEST C ELF를 포함해 관련573/573이며 local v5 Version을 actual CPU/GPU로 올리지 않는다.
+
 ## v0.370 original metadata 시간 예산 지도
 
 [설계](../../design/runtime-original-metadata-budget-v0370.md)/[검증](../../evidence/runtime-original-metadata-budget-v0370-2026-10-06.json).
