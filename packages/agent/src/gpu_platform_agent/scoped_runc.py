@@ -111,7 +111,7 @@ class DirectoryPin:
         require(self.owner == os.getuid() and not self.mode & 0o077)
 
 
-def file_bytes(fd, maximum, *, executable=False, sealed_executable=False):
+def _validated_file(fd, maximum, *, executable=False, sealed_executable=False):
     before = os.fstat(fd)
     require(type(sealed_executable) is bool and (not sealed_executable or executable))
     require(stat.S_ISREG(before.st_mode))
@@ -126,6 +126,13 @@ def file_bytes(fd, maximum, *, executable=False, sealed_executable=False):
     require(before.st_uid in ({0, os.getuid()} if executable else {os.getuid()}))
     require(not before.st_mode & (0o6022 if executable else 0o077))
     require(not executable or before.st_mode & 0o111)
+    return before
+
+
+def file_bytes(fd, maximum, *, executable=False, sealed_executable=False):
+    before = _validated_file(
+        fd, maximum, executable=executable, sealed_executable=sealed_executable
+    )
     raw = bytearray()
     while len(raw) <= maximum:
         part = os.read(fd, min(65536, maximum + 1 - len(raw)))
@@ -134,6 +141,29 @@ def file_bytes(fd, maximum, *, executable=False, sealed_executable=False):
         raw.extend(part)
     require(len(raw) == before.st_size and file_identity(os.fstat(fd)) == file_identity(before))
     return bytes(raw)
+
+
+def executable_sha256(fd, maximum):
+    """Fresh complete ELF hash with the SAME kernel executable file checks.
+
+    No cache/mmap/seek, sampled bytes or new authority. Consume this original
+    descriptor exactly as file_bytes does; reject short/over-limit/change/EOF.
+    Bound temporary bytes to two 64KiB chunks instead of two complete ELFs.
+    """
+    before = _validated_file(fd, maximum, executable=True, sealed_executable=True)
+    digest = hashlib.sha256()
+    length, prefix = 0, b""
+    while length <= maximum:
+        part = os.read(fd, min(65536, maximum + 1 - length))
+        if not part:
+            break
+        if len(prefix) < 4:
+            prefix += part[: 4 - len(prefix)]
+        length += len(part)
+        digest.update(part)
+    require(length == before.st_size and file_identity(os.fstat(fd)) == file_identity(before))
+    require(prefix == b"\x7fELF")
+    return digest.hexdigest()
 
 
 @contextmanager

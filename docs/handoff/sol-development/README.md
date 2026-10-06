@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.378 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).
+fresh 전체 실행파일 SHA256의 임시 메모리만 제한했다. file/seal/전후 identity·boot/ticks/pidfd/
+현재성/lease/CAS/native·중앙 회계·제품 CRI10/Control5/metadata60은 유지·cache/새 권위 없음이다.
+새53 개발/설치 통과·고정1,212/관련19파일573 수집/실행/통과·실패/오류/skip0·원래 모두 종료다.
+전체399파일9,852는 수집만·mypy515/format1,043·보호 자료 유지다. 17.7MB TEST ELF의
+tracemalloc36.09MB→0.132MB·작은 시간 개선은 실제 CRI10/과거 실패 해결 증거가 아니다.
+offline7/31/27/591 공식 로컬 여정/복구는 actual P2/P3/RC 아님·actual 접촉/변경0다.
+다음 P1-O3 전체 지연/부하·과거 원인 → 원래 source/Owned/current·허용 actual CNI/native →
+same CPU/GPU 독립 authority/비영 정산/멀티노드 → 동일 P2/P3/RC다. 첫 배포판 미완료다.
+
+**이력 개발 v0.378 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).
 control ACK의 send만5초 이하로 제한하고 동일 idle/짧은/nonblocking 상태를 복원했다.

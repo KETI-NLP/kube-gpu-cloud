@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.379 원래 전체 bytes·현재성 유지와 메모리 비용 분리
+
+[설계](runtime-executable-digest-v0379.md)/[검증](../evidence/runtime-executable-digest-v0379-2026-10-06.json).
+기존 inspector가 매번 전체 ELF 두 벌을 할당하던 비용만 bounded full SHA256으로 줄인다.
+캐시/부분 sampling·권한/lease/기한 조건 완화 없이 원래 file/seal/boot/ticks/pidfd 검사를 유지한다.
+같은 실제 host의 이전 inspector memory assertion 실패와 수정/새 wheel-only53 통과를 구분한다.
+microbenchmark의 작은 시간 개선을 실제 CRI10 budget/전체 pipeline·과거 실패 해결로 올리지 않는다.
+기존 중앙 회계/원문/Unknown·보존 자료를 유지하며 actual/host/network/DB 변경0이다.
+다음 P1-O3 전체 지연/부하·과거 실패 원인 → 원래 source/Owned/current·허용 actual CNI/native →
+same CPU/GPU 비영 중앙 정산/멀티노드 → 동일 P2/P3/RC다. 선택 기능/새 DB·tenant 우회 없음이다.
+
 ## v0.378 관측 한계 정합성과 ACK 수명 분리
 
 [설계](runtime-control-observation-v0378.md)/[검증](../evidence/runtime-control-observation-v0378-2026-10-06.json).

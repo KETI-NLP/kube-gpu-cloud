@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.379 전체 해시와 메모리/authority 경계
+
+[설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).
+fresh 전체 실행파일 bytes를 매번 해시하며 임시 메모리만 제한한다. FD/완전 seal/전후 identity/
+boot/ticks/namespace/pidfd/현재성/lease/CAS·native·기존 중앙 회계는 유지한다. digest/메모리
+통과는 physical allocation/return/fence·Unknown/Credit/호출 slot 해제 또는 복구 권위가 아니다.
+actual image350/payload9b8e9c8/pair365·마지막 중앙 v375 11:35:49 UTC는 이전 이력이다.
+이번 actual 접촉/host/network/RBAC/DB/Unknown 변경0·보존35DB 시작/migrate0이며 로컬 DB는
+새 /tmp PostgreSQL만 사용했다. offline 로컬 복구의 합성 외부 원문은 actual RPO/RTO/RC가 아니다.
+추가 NET 생성 검토 거절은 우회하지 않고 승인된 동일 host 조합은 반복 질문하지 않는다.
+
 ## v0.378 ACK 복원과 물리·회계 경계
 
 [설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).

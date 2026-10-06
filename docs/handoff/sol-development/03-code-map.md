@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.379 fresh 전체 실행파일 해시 지도
+
+[설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).
+`scoped_runc._validated_file`은 기존 전후 identity/소유자/권한/link/완전 seal 계약을 공유한다.
+`executable_sha256`은64KiB chunk로 매번 전체 bytes를 해시하며 `runtime_cri_peer._inspect`만
+이를 사용한다. 기본 `file_bytes` data/flag 계약·boot/ticks/pidfd/namespace·중앙 경로는 유지한다.
+`test_runtime_executable_digest.py`53건은 chunk/짧은 read·실패/변경/32경쟁·완전 seal·실제 self
+kernel과 memory를 검증한다. 새 권위/회계/해시 cache·native/SQL/lock 변경 없음이다.
+실제 CRI10/Control5/metadata60 전체 지연·과거 Finish/Publish 원인은 다음 P1-O3에 남는다.
+
 ## v0.378 control ACK와 완료 관측 지도
 
 [설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).

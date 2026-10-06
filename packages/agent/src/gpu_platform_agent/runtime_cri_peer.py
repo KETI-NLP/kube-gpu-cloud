@@ -6,7 +6,6 @@ Interpreter identity/argv is NOT Python code provenance or GPU ownership.
 """
 
 import ctypes
-import hashlib
 import os
 import select
 import socket
@@ -19,7 +18,7 @@ from gpu_platform_evidence.node_observation import sha, uuid
 from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
 from gpu_platform_agent.runtime_cri import CRIInvocation
 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
-from gpu_platform_agent.scoped_runc import file_bytes, path_parts
+from gpu_platform_agent.scoped_runc import executable_sha256, path_parts
 from gpu_platform_agent.systemd_deadline import local_boot
 
 
@@ -170,9 +169,7 @@ class ShimIdentity:
             # Intentional kernel magic link, never a user-selected executable path.
             fd = os.open(f"/proc/{pid}/exe", os.O_RDONLY | os.O_CLOEXEC)
             try:
-                raw = file_bytes(fd, 64 * 1024 * 1024, executable=True, sealed_executable=True)
-                check(raw.startswith(b"\x7fELF"))
-                executable = hashlib.sha256(raw).hexdigest()
+                executable = executable_sha256(fd, 64 * 1024 * 1024)
             finally:
                 os.close(fd)
             check(start_ticks(bounded_read(f"/proc/{pid}/stat"), pid) == ticks)

@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.379 fresh executable digest 최종 검증
+
+[설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).
+`/tmp/gp379.jx5iseyL`의 초기48/46·삭제 regular file 예외 기대 오류2와 보정52/52를 보존한다.
+이전 inspector의 첫 sandbox memory TEST는 kernel 신원 거절이며 red proof가 아니다. 같은 실제
+host의 peak16,946,443 bytes assertion 실패와 보정53/53을 별도로 확인한다. prototype의 불완전
+pre-check 측정은 제외하고 실제 제품 helper의30회 교차/별도 tracemalloc 결과만 사용한다.
+고정1,212 source의 final4는19파일/비중복316+95+162 **573 수집/실행/통과**·실패/오류/skip0·
+원래 세 Popen 모두 exit0(630.615초)다. source/log/XML/terminal·56개 private reference SHA를
+확인하며 초기/설치/이전 통과를 최종에 합산하지 않는다. own fixture process 잔류0/signal0다.
+전체399파일9,852는 수집만·전수 실행/통과0·mypy515/format1,043·보호63/11/45/native62/history다.
+`/tmp/gp379offline.rZ9hWtn1`의 fresh offline7/31/27/591·공식 로컬 API/CLI/worker 재시작6/
+fixture 정산·로컬 dump/restore·닫힌 disposition gate·wheel-only53/53은 actual P2/P3/RC 아님이다.
+문서 선행 검사는 아직 생성 전인 evidence 링크로 실패했다. evidence 생성 뒤 최종 검사와 구분한다.
+actual/managed/보존35DB 접촉0이다. 다음 제품 CRI10/Control5/metadata60 전체 지연과 실제
+source/Owned/CNI/CPU/GPU 정산을 검증하며 microbenchmark 통과로 대신하지 않는다.
+
 ## v0.378 원래 부하 계측과 안정화 후 최종 회귀
 
 [설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).

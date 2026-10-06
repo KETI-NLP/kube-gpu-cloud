@@ -1,5 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.379 우선 상태
+
+[설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).
+원래 full ELF hash를 bounded streaming으로 바꾸되 전체 bytes/전후 identity·완전 seal·현재성/
+lease/CAS/native/중앙 회계·제품 CRI10/Control5/metadata60은 유지했다. cache/새 권위 없음이다.
+새53 개발/설치 통과·최종 관련19파일573 수집/실행/통과·실패/오류/skip0·원래 모두 종료다.
+전체399파일9,852는 수집만이다. 메모리 개선/작은 microbenchmark 시간 개선은 실제 예산 적합성/
+과거 Finish/최초 Publish 원인 해결이 아니다. fresh offline 로컬 여정/복구는 actual P2/P3/RC 아님이다.
+다음 **P1-O3**: 제품 전체 pipeline의 CRI10/Control5/metadata60 지연·부하/실패/경쟁/재시작과
+과거 Finish/Publish 원인을 검증한다. 이어 원래 적격 source/Owned/current 중앙 복구·허용 actual
+CNI/caller/service/lease/native/OS → same actual CPU/GPU 독립 authority·비영 정산/멀티노드 →
+동일 offline P2 공식 여정 → actual P3/RPO/RTO/고정 RC 전수다. actual 접촉/변경0·첫 배포판
+미완료·Unknown/새 DB·tenant 우회/선택 기능 없음이며 동일 host 승인을 반복하지 않는다.
+
 ## v0.378 우선 상태
 
 [설계](../../design/runtime-control-observation-v0378.md)/[검증](../../evidence/runtime-control-observation-v0378-2026-10-06.json).

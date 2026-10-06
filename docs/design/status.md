@@ -1,4 +1,26 @@
-# v0.378 현재 구현 — control ACK 보정·TEST 관측 한계 일치
+# v0.379 현재 구현 — fresh 전체 실행파일 해시·임시 메모리 제한
+
+2026-10-06 KST, 기준 `ea194e0`, 개발 제품 v0.379, DB schema062.
+[설계](runtime-executable-digest-v0379.md)/[검증](../evidence/runtime-executable-digest-v0379-2026-10-06.json).
+원래 실행파일의 전체 bytes를 매번64KiB chunk로 해시한다. file/seal/전후 identity·ELF·boot/
+ticks/pidfd/namespace/현재성/lease/CAS/native·중앙 usage/release/원장/Credit은 유지한다.
+기본 private data `file_bytes` 계약도 그대로다. cache/부분 sampling·새 권위/회계 없음이다.
+같은 실제 host의 이전 inspector는 memory assertion에서 peak16,946,443 bytes로 실패했다.
+17.7MB 고정 TEST ELF의 별도 tracemalloc 비교는36,090,157→131,923 bytes·30회 median
+0.037730→0.034861초다. 실제 CRI10 budget/전체 pipeline·과거 Finish/Publish 해결 증거는 아니다.
+초기48/46의 TEST 삭제 파일 예외 기대 오류2·sandbox baseline 신원 거절을 보존한다.
+새53 개발/설치 각각 통과·고정1,212/관련19파일 **573 수집/실행/통과**·실패/오류/skip0·
+원래 비중복316/95/162 모두 exit0(630.615초)·자체 fixture 프로세스 잔류0다.
+전체399파일9,852는 수집만·전수 실행/통과0이며 초기/설치/이전 결과를 최종에 합산하지 않는다.
+mypy515/Ruff·format1,043·보호63/11/45/native62/history·fresh offline7/31/27/591 공식 로컬
+API/CLI/worker 재시작6·fixture 정산/덤프·복원 확인이다. 모의 runtime/합성 외부 증거이며
+actual P2/P3/RPO/RTO/RC가 아니다. actual 접촉/host/network/RBAC/DB/Unknown 변경0·보존35DB0다.
+다음 **P1-O3** 제품 CRI10/Control5/metadata60 전체 지연/부하와 과거 Finish/Publish 원인 →
+원래 적격 source/Owned/current 중앙 복구·허용 actual CNI/native → same CPU/GPU 독립 authority/
+비영 중앙 정산/멀티노드 → 동일 P2/P3/고정 RC다. 첫 배포판 미완료·Unknown/새 DB·tenant 우회/
+선택 기능 없음·동일 host 승인 반복 없음이다.
+
+# v0.378 이력 — control ACK 보정·TEST 관측 한계 일치
 
 2026-10-06 KST, 기준 `67559b5`, 개발 제품 v0.378, DB schema062.
 [설계](runtime-control-observation-v0378.md)/[검증](../evidence/runtime-control-observation-v0378-2026-10-06.json).
