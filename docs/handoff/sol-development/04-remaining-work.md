@@ -1,5 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.353 우선 상태
+
+[설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
+P1-O3 pre-store OCI의 인증된 전달·같은 CID/bytes 재전송·후속 receipt CID 결합은 로컬 구현/검증했다.
+
+소스7 고정·관련14파일 **415 수집/415 실행/415 통과**·실패/오류/건너뜀0이다. 신규12는 한 번만
+포함하며 original106/87/124/98은 모두 terminal exit0다. native 전체 offline race는 상위74 실행/74
+통과(하위 포함425 통과·Python 합계와 별도)다. 전체378파일 **9,383 수집만**이며 전체 RC는 미실행이다.
+초기106의 TEST setup 오류12/기존94 통과와 초기 native74 통과는 보존하고 최종 합계에서 제외한다.
+나머지6파일은 그대로 두고 원래 pytest/native 종료 뒤 Python TEST의 fixture 호출/외부 peer 닫힘 관측만
+보정했다. Ruff/format4·mypy3·fresh
+offline7wheel/31dependency/27console/wheel-only579payload·보호63/11/45/기존 native47/history를 확인했다.
+실제 cluster/host/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 실제 CRI/native/OS/GPU 수용은 아니다.
+
+다음 P1-O3은 고정 containerd **실제 pre-store CRI 호출 지점과 설치 입력**의 공식 build overlay 연결/
+검증과 전용 sole-creator 설치다. full CPU/native·절대 OS deadline·단절/전체 manager crash/Root 복원·
+철회/경쟁/부하 → 실제 GPU allocation/fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드 결과/
+진척·ETA·중지/drain → 동일 offline P2 공식 API/CLI/worker 여정 → P3 실제 장애/복구/RPO/RTO·고정
+전체 RC를 수용해야 한다. 첫 팀 배포판은 미완료이며 기존 승인 범위는 반복해서 묻지 않는다.
+
 ## v0.352 우선 상태
 
 [설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).

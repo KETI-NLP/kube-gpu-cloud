@@ -1,5 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.353 영향/복구 경계
+
+[설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
+실제 host/runtime/helper/RBAC/Secret/PVC/managed DB/GPU 변경0이고 새 /tmp 로컬 시험뿐이다.
+기존 enrollment listener/원래 peer/CAS record와 source plan을 그대로 보존한다. 같은 retained plan의
+metadata worker 재시작은 동일 CID/OCI만 재전송하며 전체 manager/새 source 복원 권한은 아니다.
+최초 실패·late receipt·외부 CID/현재성 거절을 다른 creator/default runtime/Unknown 해제로 우회하지
+않는다. 다음 actual CRI 설치의 구체적 host/runtime 영향은 승인된 격리 pilot 대상과 대조한다.
+
 ## v0.352 영향/복구 경계
 
 [설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).

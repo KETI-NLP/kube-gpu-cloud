@@ -338,24 +338,39 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                 KernelProcessHandle(expected, kernel_fd=fd) as held,
             ):
                 with receive(channel, LIMIT) as (query, fds):
-                    check(
-                        not fds
-                        and type(query) is dict
-                        and set(query)
-                        == {
-                            "profile",
-                            "operation",
-                            "namespace",
-                            "container_id",
-                            "original_container",
-                        }
-                    )
-                    check(query["profile"] == PROFILE and query["operation"] == "enroll")
+                    check(not fds and type(query) is dict)
+                    check(query["profile"] == PROFILE)
                     check(query["namespace"] == "k8s.io")
-                    check(query["container_id"] == query["original_container"]["container_id"])
+                    if query["operation"] == "original-oci":
+                        from gpu_platform_agent.runtime_sandbox_source import (
+                            OriginalSandboxSourcePlan,
+                        )
+
+                        check(type(self.plan) is OriginalSandboxSourcePlan)
+                        check(
+                            set(query)
+                            == {"profile", "operation", "namespace", "container_id", "pod_uid"}
+                        )
+                        check(query["pod_uid"] == self.plan.pod_uid)
+                    else:
+                        check(query["operation"] == "enroll")
+                        check(
+                            set(query)
+                            == {
+                                "profile",
+                                "operation",
+                                "namespace",
+                                "container_id",
+                                "original_container",
+                            }
+                        )
+                        check(query["container_id"] == query["original_container"]["container_id"])
                 held.inspect()
                 self._current()
-                result = self.plan.install(query["original_container"])
+                if query["operation"] == "original-oci":
+                    result = self.plan.original_oci(query["container_id"])
+                else:
+                    result = self.plan.install(query["original_container"])
                 held.inspect()
                 self._current()
                 send(

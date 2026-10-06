@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.353 원래 OCI 전달 지도
+
+[설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
+`runtime_daemon_enrollment.handle`의 닫힌 original-oci 분기와 `runtime_sandbox_source`의 동일 CID/
+producer/current 소비를 `runtime_sandbox_service`의 명시 정책에 연결했다. native `ociproducer/transport.go`
+는 existing installed pinned connection → exact reply → 기존 standard NewContainerOpts다. 신규 Python12와
+Go reply 시험1(16하위), 별도 TEST driver는 실제 peer/packet을 검사하되 store/권한 양성은 TEST다.
+실제 upstream CRI 호출/build overlay 연결은 다음 작업이며 원래 native47/manifest는 변경하지 않았다.
+
 ## v0.352 원래 OCI producer
 
 [설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).

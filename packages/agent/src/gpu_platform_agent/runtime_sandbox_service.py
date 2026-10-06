@@ -23,6 +23,7 @@ from gpu_platform_agent.runtime_daemon_supply import OriginalDaemonOwner
 from gpu_platform_agent.runtime_sandbox_inputs import validate_factory
 from gpu_platform_agent.runtime_sandbox_installation import OriginalSandboxInstaller
 from gpu_platform_agent.runtime_sandbox_launch import OriginalSandboxLaunchInputs
+from gpu_platform_agent.runtime_sandbox_oci import SandboxOCIApproval
 from gpu_platform_agent.runtime_sandbox_source import (
     OriginalDaemonSandboxMember,
     OriginalSandboxSourcePlan,
@@ -178,6 +179,12 @@ class OriginalSandboxService:
                     creator=creator,
                     daemon_handle=daemon_handle,
                     source_root=layout.source_root,
+                    producer=(
+                        self.assembly.expected_spec_sha256
+                        if type(self.assembly.expected_spec_sha256) is SandboxOCIApproval
+                        and self.assembly.expected_spec_sha256.deadline_naming == "original-cid-v1"
+                        else None
+                    ),
                 )
                 self.owner = OriginalDaemonEnrollmentOwner(self.plan, *self.ports["enroll"])
                 self.composition = self.assembly, self.plan, self.owner, dict(self.ports)

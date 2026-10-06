@@ -1,4 +1,29 @@
-# v0.352 현재 상태 — 원래 OCI 공급·순환 없는 CPU deadline 이름
+# v0.353 현재 상태 — 원래 pre-store OCI의 인증된 전달
+
+2026-10-06 KST, 기준 `31e66b6`, DB schema062. 실제 pilot 마지막 수용 image는 v0.350/payload235b910이다.
+[설계](runtime-sandbox-oci-transport-v0353.md)/[검증](../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
+기존 enrollment의 원래 kernel peer·Pod UID record/current/creator lease를 재사용해 명시 CPU producer의
+원래 OCI를 store 삽입 전 Go NewContainerOpts로 전달한다. 동일 CID/bytes 재전송·metadata worker
+재시작·후속 receipt CID 결합을 검사했다. 새 listener/key/authority journal/회계·incoming OCI 채택·
+default runc/Unknown 해제는 없다. 현재 upstream CRI 호출에는 **미설치**이며 같은 서비스의 명시
+original-cid-v1 정책만 연결한다. actual image350과 개발353/local transport를 구분한다.
+
+소스7 고정·관련14파일 **415 수집/415 실행/415 통과**·실패/오류/건너뜀0이다. 신규12는 한 번만
+포함하며 original106/87/124/98은 모두 terminal exit0다. native 전체 offline race는 상위74 실행/74
+통과(하위 포함425 통과·Python 합계와 별도)다. 전체378파일 **9,383 수집만**이며 전체 RC는 미실행이다.
+초기106의 TEST setup 오류12/기존94 통과와 초기 native74 통과는 보존하고 최종 합계에서 제외한다.
+나머지6파일은 그대로 두고 원래 pytest/native 종료 뒤 Python TEST의 fixture 호출/외부 peer 닫힘 관측만
+보정했다. Ruff/format4·mypy3·fresh
+offline7wheel/31dependency/27console/wheel-only579payload·보호63/11/45/기존 native47/history를 확인했다.
+실제 cluster/host/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 실제 CRI/native/OS/GPU 수용은 아니다.
+
+다음 P1-O3은 고정 containerd **실제 pre-store CRI 호출 지점과 설치 입력**의 공식 build overlay 연결/
+검증과 전용 sole-creator 설치다. full CPU/native·절대 OS deadline·단절/전체 manager crash/Root 복원·
+철회/경쟁/부하 → 실제 GPU allocation/fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드 결과/
+진척·ETA·중지/drain → 동일 offline P2 공식 API/CLI/worker 여정 → P3 실제 장애/복구/RPO/RTO·고정
+전체 RC를 수용해야 한다. 첫 팀 배포판은 미완료이며 기존 승인 범위는 반복해서 묻지 않는다.
+
+## v0.352 이력 — 원래 OCI 공급·순환 없는 CPU deadline 이름
 
 2026-10-06 KST, 기준 `63cbfb1`, DB schema062. 앞선 actual pilot image는 v0.350/payload235b910이다.
 [설계](runtime-sandbox-original-oci-v0352.md)/[검증](../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json)을 우선한다.

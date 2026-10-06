@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.353 시험/원래 terminal
+
+[설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
+최종 `/tmp/gp353final.NGEsMWML`0700의 original producer106/registration87/installation124/current98,
+native74 terminal과 source7/JUnit/log hash를 확인한다. 초기는 `/tmp/gp353.JVQ7G6I5`에 보존하며
+fixture 호출/외부 peer 닫힘 관측 보정은 원래 pytest/native 종료 뒤 수행했다. 설치 회귀는 다른 own Python shard 종료 뒤
+단독 실행한다. 기존 병렬 service 거절의 원인/실제 부하 수용으로 해석하지 않는다.
+Go는 ociproducer/build.mod·readonly/GOPROXY=off/GOSUMDB=off/-race/-p1이다.
+
+소스7 고정·관련14파일 **415 수집/415 실행/415 통과**·실패/오류/건너뜀0이다. 신규12는 한 번만
+포함하며 original106/87/124/98은 모두 terminal exit0다. native 전체 offline race는 상위74 실행/74
+통과(하위 포함425 통과·Python 합계와 별도)다. 전체378파일 **9,383 수집만**이며 전체 RC는 미실행이다.
+초기106의 TEST setup 오류12/기존94 통과와 초기 native74 통과는 보존하고 최종 합계에서 제외한다.
+나머지6파일은 그대로 두고 원래 pytest/native 종료 뒤 Python TEST의 fixture 호출/외부 peer 닫힘 관측만
+보정했다. Ruff/format4·mypy3·fresh
+offline7wheel/31dependency/27console/wheel-only579payload·보호63/11/45/기존 native47/history를 확인했다.
+실제 cluster/host/GPU/managed DB 변경0·보존35DB 기동/migrate0다. 실제 CRI/native/OS/GPU 수용은 아니다.
+
 ## v0.352 시험/원래 terminal
 
 [설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).

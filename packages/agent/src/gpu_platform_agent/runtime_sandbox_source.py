@@ -6,6 +6,8 @@ typed original launch assembly; unconfigured CPU publication stays closed.
 Neither an ACK nor an endpoint receipt is a native/current/deadline grant.
 """
 
+import base64
+import hashlib
 import os
 import threading
 from contextlib import ExitStack
@@ -155,17 +157,28 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
     One consumed build/receipt/CID survives replay, failure and ACK loss.
     """
 
-    def __init__(self, preparation, *, build_member, creator, daemon_handle, source_root=ROOT):
+    def __init__(
+        self, preparation, *, build_member, creator, daemon_handle, source_root=ROOT, producer=None
+    ):
+        from gpu_platform_agent.runtime_sandbox_oci import SandboxOCIApproval
+
         try:
             check(type(preparation) is OriginalSandboxMemberPreparation)
             check(type(preparation.target) is SandboxMemberTarget)
             check(not preparation.graph.attempted and not preparation.lost)
             check(callable(build_member))
             check(type(creator) is type(daemon_handle) is KernelProcessHandle)
+            check(producer is None or type(producer) is SandboxOCIApproval)
+            if producer is not None:
+                producer.current()
+                check(producer.member_sha256 == preparation.target.sha256)
+                check(producer.deadline_parent and producer.deadline_naming == "original-cid-v1")
             self.preparation = preparation
             self.binding = preparation.target.binding
             self.builder, self.creation_lease = build_member, preparation.creation_lease
             self.creator, self.daemon_handle, self.source_root = creator, daemon_handle, source_root
+            self.producer = producer
+            self.original_request = self.original_bytes = None
             path_parts(source_root)
             self.pid = os.getpid()
             self.policy = self._policy()
@@ -193,6 +206,8 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
             self.creator,
             self.daemon_handle,
             self.source_root,
+            self.producer,
+            None if self.producer is None else self.producer.identity(),
             self.pid,
         )
 
@@ -205,6 +220,48 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
             == self.preparation.target.boot_id
         )
         self.preparation._original()  # No CID/graph needed before original enrollment.
+        if self.producer is not None:
+            self.producer.current()
+
+    def original_oci(self, container_id):
+        """Authenticated daemon metadata BEFORE store insertion; not native permission.
+
+        ONE CID is retained before renderer/current I/O. A lost reply may replay
+        the same pending bytes after current checks, never another CID or a
+        failed render. Enrollment MUST later use this exact CID. No store write,
+        new execution journal/key, native call, allocation or accounting here.
+        """
+        check(self.pid == os.getpid())
+        try:
+            with self.mutex:
+                self.current()
+                check(self.producer is not None and not self.attempted)
+                check(self.preparation.graph.receipt is None)
+                check(not self.preparation.graph.attempted)
+                sha(container_id)
+                if self.original_request is None:
+                    self.original_request = container_id  # Consume BEFORE renderer/current I/O.
+                    raw = self.producer.original(self.preparation, container_id)
+                    check(len(raw) <= 32768)  # Existing bounded enrollment packet, no new channel.
+                    self.original_bytes = raw
+                check(self.original_request == container_id and self.original_bytes is not None)
+                # Replays return only the same explicit policy under its ORIGINAL
+                # lease/current gates. No incoming OCI or accepted store adoption.
+                raw = self.producer.original(self.preparation, container_id)
+                check(raw == self.original_bytes)
+                self.current()
+                return {
+                    "state": "original-oci",
+                    "namespace": "k8s.io",
+                    "container_id": container_id,
+                    "member_sha256": self.preparation.target.sha256,
+                    "spec_sha256": hashlib.sha256(raw).hexdigest(),
+                    "original_oci": base64.b64encode(raw).decode("ascii"),
+                }
+        except Exception:
+            from gpu_platform_agent.runtime_daemon_enrollment import EnrollmentError
+
+            raise EnrollmentError() from None
 
     def _validate_receipt(self, receipt):
         check(
@@ -227,6 +284,9 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
         check(
             receipt["runtime"] == "io.containerd.gpu-platform.v1" and receipt["kind"] == "sandbox"
         )
+        if self.producer is not None:
+            check(self.original_bytes is not None)
+            check(receipt["container_id"] == self.original_request)
         name(receipt["pod_name"])
         for key in ("container_id", "container_record_sha256", "sandbox_record_sha256"):
             sha(receipt[key])
