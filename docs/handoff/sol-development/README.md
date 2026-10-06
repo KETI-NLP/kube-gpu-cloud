@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 검증 v0.380 / 제품 소스 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
+실제 제품 client/IO10의 same Go/source/full factory 로컬 거절2회귀를 추가했다. 최종 관련20파일
+575 수집/실행/통과·실패/오류/skip0·원래 모두 종료다. 전체400파일9,854는 수집만이다.
+client9.260/8.047초는 actual positive/native/GPU 수용이 아니다. 제품/timeout/중앙 회계 변경0·
+동일 이전 wheel-only2/2·새 설치물0·mypy515/format1,044·보호 자료 유지다.
+13:42:26 UTC 실제 READ ONLY는 node2/API 정상·적격0/Unknown 예약1·Credit1/usage·ledger0다.
+actual host/network/RBAC/자격/DB DML·Unknown 변경0·보존35DB0·첫 배포판 미완료다.
+다음 P1-O3 원래 source/Owned/current 복구·허용 actual CNI/native·positive 전체 지연/과거 원인 →
+same CPU/GPU 독립 authority/비영 정산/멀티노드 → 동일 P2/P3/RC다. 선택 기능/우회 없음이다.
+
+**이력 개발 v0.379 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).
 fresh 전체 실행파일 SHA256의 임시 메모리만 제한했다. file/seal/전후 identity·boot/ticks/pidfd/

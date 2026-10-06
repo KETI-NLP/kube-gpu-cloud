@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.380 제품 client IO10과 fresh actual READ ONLY
+
+[설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
+`/tmp/gp380.MCevLrzI` 원래 진단2/2·동시 기존72/72와 client8.041/8.049초는 별도 보존한다.
+새 TEST의 초기 format1 보정은 source 고정 전이다. 최종 고정1,213/20파일 final4는 비중복
+316+97+162 **575 수집/실행/통과**·실패/오류/skip0·원래 모두 exit0(680.898초)다. client
+properties9.260/8.047초/IO10·negative/error context·factory/node/journal0 검사를 확인한다.
+원래 log/XML/terminal·48개 private reference SHA를 검증하며 초기/설치/이전 통과를 합산하지 않는다.
+whole400파일9,854는 수집만·mypy515/format1,044·보호63/11/45/native62/history·own 잔류0다.
+`/tmp/gp379offline.rZ9hWtn1` 동일 제품의 새 TEST2/2(8.633/8.009초)는 wheel-only prefix에서
+부모 제품306 module을 로드했다. 이전 offline7/31/27/591 로컬 여정/복구를 새 설치물로 표시하지 않는다.
+13:42:26 UTC 같은 UID/boot/image350의 TLS/중앙 READ ONLY를 새로 확인했다. 적격0/Unknown1·
+usage/ledger0·실제 DB DML/host/network/자격 변경0·보존35DB0다. 실제 positive GPU/정산/RC
+수용은 없으며 다음 actual source/Owned/current·CNI/native 및 전체 지연을 검증한다.
+
 ## v0.379 fresh executable digest 최종 검증
 
 [설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).

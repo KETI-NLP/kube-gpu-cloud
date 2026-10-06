@@ -1,5 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.380 우선 상태 / 제품 소스 v0.379 유지
+
+[설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
+제품 client/IO10을 같은 원래 Go/source/full factory 경로에서 시험하는2건을 추가했다.
+최종 관련20파일575 수집/실행/통과·실패/오류/skip0·원래 모두 종료다. client9.260/8.047초는
+timeout 없는 로컬 negative 경로이며 actual positive/native/GPU 지연 수용이 아니다. 전체9,854는
+수집만이다. 기존 제품/wheel/중앙 회계·timeout 조건을 그대로 유지하며 새 설치물0이다.
+13:42:26 UTC actual READ ONLY는 적격0/Unknown 예약1·Credit1/usage·ledger0다. API/node 정상/
+nodes2·GPU0 선언을 새 admission/물리 반환/fence·예산 격리로 올리지 않는다.
+다음 필수 **P1-O3**: 원래 적격 독립 source/Owned/current를 기존 serving source/candidate/challenge/
+attest/decide/usage/release/원장/Credit으로 복구한다. 허용된 actual CNI/caller/service/lease/native/
+OS·positive 전체 IO10/Control5/metadata60·과거 Finish/Publish 원인/부하/실패/경쟁/재시작 →
+same LWS 실제 CPU/GPU 독립 allocation/fence·비영 정산/멀티노드 → 동일 P2 공식 여정 → actual
+P3/RPO/RTO/고정 RC 전수다. 첫 배포판 미완료·Unknown/SQL/새 DB·tenant 우회/선택 기능 없음이다.
+
 ## v0.379 우선 상태
 
 [설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).

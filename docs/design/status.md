@@ -1,4 +1,26 @@
-# v0.379 현재 구현 — fresh 전체 실행파일 해시·임시 메모리 제한
+# v0.380 현재 검증 — 제품 client IO10·실제 중앙 READ ONLY
+
+2026-10-06 KST, 기준 `04a8e01`, 제품 소스 v0.379 유지, DB schema062.
+[설계](runtime-product-client-budget-v0380.md)/[검증](../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
+새2건은 TEST raw60 대신 같은 Go 자식의 실제 제품 `CRIClient`/설치 receipt/IO10을 사용한다.
+원래 source/record/inode/Finish·full factory/node·거절1·journal0을 유지해 조기 오류를 통과로
+삼지 않는다. 최종 client9.260·8.047초의 timeout 없는 결과는 로컬 거절 경로일 뿐 actual positive
+native/GPU·전체 지연 수용이 아니다. 제품/native/현재성/lease/CAS/중앙 회계·timeout 변경0이다.
+초기 진단2/2·동시 기존72/72·같은 이전 wheel-only2/2는 최종에 합산하지 않는다. 새 설치물0·
+제품/script/lock byte 동일한 v379 설치물을 재사용했다. 초기 format1 보정 이력을 유지한다.
+고정1,213/관련20파일 **575 수집/실행/통과**·실패/오류/skip0·원래 비중복316/97/162 모두
+exit0(680.898초)·own fixture 잔류/signal0다. 전체400파일9,854는 수집만·전수 실행/통과0다.
+mypy515/Ruff·format1,044·보호63/11/45/native62/history·48개 private reference SHA를 확인했다.
+13:42:26 UTC actual 같은 subject/UID/boot/API350·TLS200·Ready node2/Pod6·gp_api TLS/REPEATABLE
+READ/READ ONLY는 적격0/Unknown 예약1·Credit1/usage·ledger0/schema62다. 선언 nodes2/GPU0는
+노출/반환/fence·공유 pool/예산 격리 근거가 아니다. 실제 host/network/RBAC/자격/DB DML·Unknown
+변경0·보존35DB 시작/migrate0다. 이전 offline 로컬 여정/복구는 actual P2/P3/RPO/RTO/RC 아님이다.
+다음 **P1-O3** 원래 적격 source/Owned/current 중앙 복구·허용 actual CNI/native 및 positive 전체
+지연/과거 Finish·Publish 원인·부하/실패/경쟁/재시작 → same CPU/GPU 독립 authority·비영 중앙
+정산/멀티노드 → 동일 P2/P3/고정 RC다. 첫 배포판 미완료·Unknown/새 DB·tenant 우회/선택 기능/
+동일 host 승인 반복 없음이다.
+
+# v0.379 이력 — fresh 전체 실행파일 해시·임시 메모리 제한
 
 2026-10-06 KST, 기준 `ea194e0`, 개발 제품 v0.379, DB schema062.
 [설계](runtime-executable-digest-v0379.md)/[검증](../evidence/runtime-executable-digest-v0379-2026-10-06.json).

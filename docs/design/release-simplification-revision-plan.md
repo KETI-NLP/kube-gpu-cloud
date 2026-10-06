@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.380 TEST 관측과 제품 client budget 증거의 분리
+
+[설계](runtime-product-client-budget-v0380.md)/[검증](../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
+기존 raw TEST socket60 통과를 제품 IO10 수용으로 올리지 않고 같은 source/factory 경로에 실제
+제품 client2회귀를 추가했다. full factory/node·source/불변 journal 검사를 유지하며 조기 오류를
+통과로 취급하지 않는다. 로컬 negative 결과/작은 관측 범위를 actual positive native/GPU/권위로
+올리지 않는다. 제품/native/회계/timeout 변경0·동일 기존 wheel 제품을 재사용한다.
+actual13:42:26 UTC READ ONLY는 적격0/Unknown1이며 권한·health만으로 중앙 차단을 해제하지 않는다.
+다음 P1-O3 actual source/Owned/current 복구·허용 CNI/native·positive 전체 지연/과거 실패 원인 →
+same CPU/GPU 비영 정산/멀티노드 → 동일 P2/P3/RC다. 선택 기능/새 DB·tenant 우회 없음이다.
+
 ## v0.379 원래 전체 bytes·현재성 유지와 메모리 비용 분리
 
 [설계](runtime-executable-digest-v0379.md)/[검증](../evidence/runtime-executable-digest-v0379-2026-10-06.json).

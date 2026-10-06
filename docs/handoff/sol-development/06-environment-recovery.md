@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.380 actual READ ONLY와 로컬 client 결과의 분리
+
+[설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
+13:42:26 UTC 동일 subject/UID/boot/API350·TLS200·Ready node2/Pod6를 확인했다. 제품 역할
+gp_api의 REPEATABLE READ/READ ONLY는 적격0/Unknown 예약1·Credit1/usage·ledger0/schema62다.
+원래 선언 nodes2/GPU0는 실제 노출/반환/fence·pool/예산 격리 근거가 아니다. 실제 접촉은 이
+읽기 전용 조회뿐·host/network/RBAC/자격/DB DML·Unknown 변경0·보존35DB 시작/migrate0다.
+제품 IO10에서 timeout 없이 거절된 TEST 경로는 actual positive/native/GPU 수용이 아니다.
+기존 중앙 복구/원장/Credit을 유지하며 SQL/timeout/새 tenant·DB 우회 없음이다. 승인된 동일
+host 조합은 반복 질문하지 않고 추가 NET 생성의 기존 자동 검토 거절을 우회하지 않는다.
+
 ## v0.379 전체 해시와 메모리/authority 경계
 
 [설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).

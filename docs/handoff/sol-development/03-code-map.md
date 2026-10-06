@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.380 제품 client10 회귀 지도 / 제품 v0.379 유지
+
+[설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
+새 `test_runtime_cri_production_budget.py`2건은 기존 supply의 원래 Go child와 source/factory
+검사를 재사용하되 TEST raw60 대신 실제 `CRIClient`/설치 receipt/IO10을 사용한다. 정확한 module
+hash와 child의 TimeoutError 유무를 검사하고 원래 record/inode/Finish/node/journal0을 유지한다.
+로컬 거절 경로만 검증하며 actual positive native/GPU 수용이 아니다. 제품/native/회계 변경0이다.
+wheel-only 검증에서는 byte가 동일한 이전 v379 제품을 재사용·새 설치물로 표시하지 않는다.
+
 ## v0.379 fresh 전체 실행파일 해시 지도
 
 [설계](../../design/runtime-executable-digest-v0379.md)/[검증](../../evidence/runtime-executable-digest-v0379-2026-10-06.json).
