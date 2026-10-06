@@ -1,4 +1,32 @@
-# v0.387 현재 구현 — GPU 관리 cgroup 경계와 실제 미부착 verifier
+# v0.388 현재 구현 — 원래 GPU grant/Open과 allocation-current 하위 경로
+
+2026-10-07 KST, 기준 `8684385`/개발 v0.388/DB schema062.
+[설계](runtime-gpu-allocation-v0388.md)/[검증](../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
+같은 creator/lease·원래 journal의 Attempt→장치 grant→Open→기존 source outbox/head/ACK를 구현했다.
+과거 DeviceAllow 승격·불확실 효과 재grant·timeout/Owned deny/FD 부재의 claim 해제는 없다.
+allocation bit만 공급하며 source/deadline/fence/현재 권한과 기존 중앙 usage/release·원장·Credit을 대체하지 않는다.
+root/init/parent/program·host namespace·FD census와 명시적 OCI FD-export 정책을 검사한다.
+일반 system.slice 대신 cluster/node/boot-bound 전용 slice를 요구하며, GPU proof 손실 때 새 launch는
+거절하지만 원래 Known 결과는 재실행 없이 조회하고 실패한 느린 proof 뒤 권한도 재검사한다.
+최종 고정 source1,227/관련20파일 **986 수집/실행/통과**·실패/오류/skip0이다. 비중복244/249/247/246의
+원래 네 Popen 모두 exit0·source 전후 동일·386.243초다. 전체407파일 **10,167은 수집만**이다.
+새 wheel-only98/98·제품 module323 새 prefix·fresh offline7/31/entrypoint27/payload598·공식 로컬
+API/CLI/worker 재시작6/dump restore·clean mypy522/Ruff·format1,058·보호63/11/45/native62/history 통과다.
+보정 전974/983·설치86/95 및 Known 회귀2실패/1통과→보정3/3은 별도 기록이며 최종986에 합산하지 않는다.
+actual18:06 UTC GET/18:11 UTC read-only host FD census는 원래 UID/boot/helper를 재확인했다.
+workstation1 GPU FD owner3·spark6(UID126 사용자 세션3 포함), majors195·235·238/195·500·503이다.
+sample의 FD 부재/조회/서명/ACK를 실제 allocation/fence/반환/정산 증거로 올리지 않는다. actual exec2는
+read-only이며 driver query/attach·task 이동·서비스/사용자 세션 종료·NET/RBAC/DB/Unknown 변경0이다.
+actual image350/payload9b8e9c8/pair365 유지·보존35DB 접촉0이다. positive GPU/root/BPF 시험은 TEST double다.
+다음 **P1-O3 전용 slice GPU anchor routing·원래 root/parent/creator installer·trusted controller allocate
+연결·독립 GPU native/OS-current·운영 kubelet ingress·FD-export/멀티노드 호환성** 구현/actual 영향 대조와
+부착/access/철회/race/restart/전체 물리 반환 → 같은 적격 실행의 기존 중앙 비영 정산/멀티노드 →
+동일 actual P2 공식 offline 여정 → P3 복구/RPO/RTO/고정 RC다. 기존 host 조합 승인은 반복하지 않는다.
+현재 anchor는 system.slice 직속이므로 새 전용 slice의 실제 composition이 없고 실제 issuer는 미수용이다.
+기존 GPU FD 사용자/host service를 무조건 종료·whitelist하거나 broad parent fallback으로 대신하지 않는다.
+v386 최초 source Begin 거절의 실제 반복 시작 안정성 조건 유지·첫 배포판은 아직 미완료다.
+
+# v0.387 이력 — GPU 관리 cgroup 경계와 실제 미부착 verifier
 
 2026-10-07 KST, 기준 `c7d8049`/개발 v0.387/DB schema062.
 [설계](runtime-device-boundary-v0387.md)/[검증](../evidence/runtime-device-boundary-v0387-2026-10-07.json).

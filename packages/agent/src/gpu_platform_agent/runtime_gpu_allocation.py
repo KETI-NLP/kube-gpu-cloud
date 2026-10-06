@@ -1,0 +1,293 @@
+"""Real grant transaction -> original Open -> existing publication/accounting.
+
+Explicit ORIGINAL kernel custody only. No DeviceAllow adoption, synthetic Open,
+default-positive provider, separate journal/key/allocator DB or physical return.
+"""
+
+import os
+import threading
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence import runtime_gpu_allocation as contract
+from gpu_platform_evidence.node_observation import public_key
+from gpu_platform_evidence.runtime_allocation import INTENT, intent, intent_sha256
+
+from gpu_platform_agent.cgroup_devices import ProgramPin
+from gpu_platform_agent.runtime_allocation_publish import RuntimeAllocationPublisher
+from gpu_platform_agent.runtime_gpu_kernel_custody import OriginalGPUKernelCustody
+from gpu_platform_agent.runtime_gpu_node import GPUNode
+from gpu_platform_agent.scoped_runc import opened
+from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
+from gpu_platform_agent.strict_json import decode_json
+
+
+class GPUAllocationError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeGPUAllocationRejected")
+
+
+def check(value):
+    if not value:
+        raise GPUAllocationError()
+
+
+class OriginalGPUAllocationIssuer:
+    """One original node/member; allocation bit only, never other provider bits.
+
+    Keep original custody/creator/claim index over metadata restarts. Whole-owner
+    recovery must reconstruct the same retained boundary and original grant,
+    not clear reservations or re-run allocate after an uncertain kernel effect.
+    """
+
+    def __init__(self, node, custody):
+        try:
+            check(type(node) is GPUNode and type(custody) is OriginalGPUKernelCustody)
+            self.node, self.custody = node, custody
+            self.authority, self.target = node.handler.authority, node.handler.native.target
+            self.device, self.creation_lease = node.device, custody.lease
+            self.pid = os.getpid()
+            check(self.target.allocation_binding_profile == INTENT)
+            self.creation_lease._target(self.target)
+            check(self.authority.device_gate is self.device)
+            check(self.authority.gpu_allocation_issuer is None)
+            reader = self.authority.allocation_head_reader
+            check(reader is not None and reader.target_sha256 == self.target.sha256)
+            self.reader, self.registration, self.session = (
+                reader,
+                digest(reader.box.registered),
+                reader.session_id,
+            )
+            self.claim = (
+                self.creation_lease,
+                self.target.sha256,
+                str(self.authority.journal.directory),
+                public_key(self.authority.journal.key),
+            )
+            self.pin = (
+                node,
+                custody,
+                self.authority,
+                self.target.sha256,
+                self.device,
+                self.creation_lease,
+                self.pid,
+                self.reader,
+                self.registration,
+                self.session,
+                self.claim,
+            )
+            self.attempted = False
+            self.thread = None
+            with self.creation_lease.owner.metadata, self.authority.lease(self.target, "state"):
+                check(self.authority.gpu_allocation_issuer is None)
+                self.authority.gpu_allocation_issuer = self
+        except Exception:
+            raise GPUAllocationError() from None
+
+    def _binding(self):
+        check(os.getpid() == self.pid)
+        check(
+            self.pin
+            == (
+                self.node,
+                self.custody,
+                self.authority,
+                self.target.sha256,
+                self.device,
+                self.creation_lease,
+                self.pid,
+                self.reader,
+                self.registration,
+                self.session,
+                self.claim,
+            )
+        )
+        check(
+            self.authority.gpu_allocation_issuer is self
+            and self.authority.device_gate is self.device
+        )
+        self.node._binding(self.target.sha256, self.node.custody_sha256)
+        self.creation_lease._target(self.target)
+        check(self.authority.allocation_head_reader is self.reader)
+        check(
+            digest(self.reader.box.registered) == self.registration
+            and self.reader.session_id == self.session
+        )
+
+    def _claimed(self, *, first=False):
+        owner = self.creation_lease.owner
+        owner._current()
+        devices = self.node.handler.native.gpu_spec.devices
+        if first:
+            check(
+                all(g not in owner.gpu_claims or owner.gpu_claims[g] == self.claim for g in devices)
+            )
+            for g in devices:
+                owner.gpu_claims[g] = self.claim
+        check(all(owner.gpu_claims.get(g) == self.claim for g in devices))
+
+    def _before_effect(self):
+        check(self.attempted and self.thread == threading.get_ident())
+        self._binding()
+        self._claimed()
+        self.custody.inspect(self.node, before_grant=True)
+
+    def _commit_open(self):
+        check(self.attempted and self.thread == threading.get_ident())
+        check(self.authority.journal.state().get("gpu_allocation_open") is None)
+        self._binding()
+        self._claimed()
+        boundary = self.custody.inspect(self.node, before_grant=True)
+        self._device_live()
+        current = self.authority.current_reader(self.target, "device-allow")
+        validate_current(current, self.target, launch=False, now=aware(self.node.handler.clock()))
+        self._binding()
+        self.custody._original()
+        self._device_live()
+        now = aware(self.node.handler.clock())
+        check(
+            self.target.binding.issued_at
+            <= now
+            < min(
+                self.target.start_before,
+                self.target.binding.expires_at,
+                self.target.binding.deadline,
+            )
+        )
+        stable = (
+            decode_json(self.creation_lease.target.allocation_json, "original GPU plan")
+            if (hasattr(self.creation_lease.target, "allocation_json"))
+            else None
+        )
+        # Final target itself does not carry planned resource values. The
+        # original immutable native GPU plan is already retained by bootstrap.
+        raw_plan = self.node.handler.native.gpu_spec
+        program = raw_plan.program
+        check(program is not None)
+        resources = program.draft.spec.resources
+        planned = intent(
+            {
+                "rank": self.target.rank,
+                "allocation_id": self.target.allocation_id,
+                "generation": self.target.generation,
+                "group_id": self.target.group_id,
+                "attempt_id": str(self.target.binding.attempt_id),
+                "node_uid": self.target.scope.node_uid,
+                "boot_id": self.target.boot_id,
+                "pod_uid": self.target.pod_uid,
+                "container_id": self.target.container_id,
+                "device_uuids": list(raw_plan.devices),
+                "gpu": len(raw_plan.devices),
+                "cpu": resources.cpu_millicores_per_node,
+                "memory": resources.memory_bytes_per_node,
+            }
+        )
+        if stable is not None:
+            check({k: v for k, v in planned.items() if k != "container_id"} == stable)
+        check(intent_sha256(planned) == self.target.allocation_sha256)
+        stamp = now.isoformat()
+        value = {
+            "schema": "allocation-authority-snapshot-v1",
+            "session_id": self.session,
+            "sequence": 1,
+            "previous_hash": "0" * 64,
+            "observed_at": stamp,
+            "allocation": planned | {"started_at": stamp, "ended_at": None},
+            "accounting_eligible": False,
+            "release_verified": False,
+            "execution_enabled": False,
+        }
+        owned = self.authority.journal.state()["operations"]["device-allow"]
+        payload = {
+            "profile": contract.PROFILE,
+            "target_sha256": self.target.sha256,
+            "plan_sha256": self.device.plan_sha256,
+            "intent_sha256": self.target.allocation_sha256,
+            "boundary": boundary,
+            "cgroup": owned["cgroup"],
+            "program": owned["program"],
+            "registered": self.reader.box.registered,
+            "snapshot": value,
+        }
+        self.authority.journal.append(
+            "GPUAllocationOpen",
+            contract.record_id(self.authority.journal.binding, payload),
+            payload,
+        )
+
+    def allocate(self):
+        check(os.getpid() == self.pid)
+        try:
+            # Original creator -> original runtime journal; no new GPU lock.
+            with (
+                self.creation_lease(self.target),
+                self.authority.lease(self.target, "device-allow") as lease,
+            ):
+                self._binding()
+                state = self.authority.journal.state()
+                if state.get("gpu_allocation_open") is not None:
+                    return RuntimeAllocationPublisher(self.authority, self.target).recover()
+                check(not self.attempted and "device-allow" not in state["operations"])
+                check(state.get("gpu_allocation_attempt") is None)
+                check(
+                    not state.get("allocation_snapshots")
+                    and self.reader.box.status()["retained"] == 0
+                )
+                validate_current(
+                    lease.current(), self.target, launch=False, now=aware(self.node.handler.clock())
+                )
+                self._claimed(first=True)
+                self.attempted = True  # uncertainty never clears this/claim
+                self.thread = threading.get_ident()
+                try:
+                    self._before_effect()
+                    attempt = {
+                        "target_sha256": self.target.sha256,
+                        "intent_sha256": self.target.allocation_sha256,
+                        "creator_sha256": self.creation_lease.owner.creator_identity.sha256,
+                        "device_uuids": list(self.node.handler.native.gpu_spec.devices),
+                    }
+                    self.authority.journal.append(
+                        "GPUAllocationAttempt",
+                        contract.attempt_id(self.authority.journal.binding, attempt),
+                        attempt,
+                    )
+                    self.device.install(allocation_issuer=self)
+                    return RuntimeAllocationPublisher(self.authority, self.target).recover()
+                finally:
+                    self.thread = None
+        except Exception:
+            raise GPUAllocationError() from None
+
+    def current(self):
+        """Only actual retained Open + same live kernel/creator can supply this bit."""
+        try:
+            return self._current()
+        except Exception:
+            raise GPUAllocationError() from None
+
+    def _current(self):
+        self._binding()
+        raw = self.authority.journal.state().get("gpu_allocation_open")
+        if raw is None or "device-deny" in self.authority.journal.state()["operations"]:
+            return False
+        self._claimed()
+        check(raw["boundary"] == self.custody.inspect(self.node))
+        self._device_live()
+        owned = self.authority.journal.state()["operations"]["device-allow"]
+        check(raw["program"] == owned["program"] and raw["cgroup"] == owned["cgroup"])
+        check(self.target.matches_allocation(raw["snapshot"]["allocation"]))
+        return True
+
+    def _device_live(self):
+        # No DeviceInstaller.inspect/current recursion: this reader owns the
+        # allocation bit, while permission is independently masked centrally.
+        owned = self.authority.journal.state()["operations"].get("device-allow", {})
+        check(owned.get("exit_code") == 0)
+        check(owned["plan_sha256"] == self.device.plan_sha256)
+        check(owned["policy_sha256"] == self.device.policy_sha256)
+        self.device._owned()
+        with opened(self.device.path, directory=True) as fd:
+            check(self.device._group(fd) == owned["cgroup"])
+            self.device.kernel.current(fd, ProgramPin(**owned["program"]))
+        self.device._owned()

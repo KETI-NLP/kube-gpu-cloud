@@ -103,6 +103,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
     head, observed = ZERO, 0
     operations: dict = {}
     allocation_snapshots: list = []
+    gpu_allocation_open = None
+    gpu_allocation_attempt = None
     deadline_kernel = None
     deadline_anchor = None
     sandbox_process = None
@@ -126,7 +128,31 @@ def replay(bundle, binding, journal_key, expected_head=None):
         require(body["payload_sha256"] == digest(body["payload"]))
         payload, op = body["payload"], body["operation_id"]
         sha(op)
-        if body["kind"] == "SandboxProcess":
+        if body["kind"] == "GPUAllocationAttempt":
+            from gpu_platform_evidence import runtime_gpu_allocation as gpu_contract
+
+            require(gpu_allocation_attempt is None and not allocation_snapshots)
+            gpu_contract.validate_attempt(payload, binding, operations)
+            require(body["operation_id"] == gpu_contract.attempt_id(binding, payload))
+            gpu_allocation_attempt = payload
+        elif body["kind"] == "GPUAllocationOpen":
+            from gpu_platform_evidence.runtime_gpu_allocation import record_id, validate
+
+            require(gpu_allocation_open is None and not allocation_snapshots)
+            require(gpu_allocation_attempt is not None)
+            assert gpu_allocation_attempt is not None
+            require(payload["intent_sha256"] == gpu_allocation_attempt["intent_sha256"])
+            require(
+                payload["boundary"]["creator_sha256"] == gpu_allocation_attempt["creator_sha256"]
+            )
+            require(
+                payload["snapshot"]["allocation"]["device_uuids"]
+                == gpu_allocation_attempt["device_uuids"]
+            )
+            validate(payload, binding, operations)
+            require(op == record_id(binding, payload))
+            gpu_allocation_open = payload
+        elif body["kind"] == "SandboxProcess":
             process_snapshot(payload)
             require(sandbox_process is None)
             require(payload["target_sha256"] == binding["target_sha256"])
@@ -187,6 +213,11 @@ def replay(bundle, binding, journal_key, expected_head=None):
             )
             require(op == allocation_record_id(binding, value))
             require(value["allocation"]["ended_at"] is None)
+            if gpu_allocation_open is not None:
+                require(registered == gpu_allocation_open["registered"])
+                require(value["allocation"] == gpu_allocation_open["snapshot"]["allocation"])
+                if not allocation_snapshots:
+                    require(value == gpu_allocation_open["snapshot"])
             if allocation_snapshots:
                 old = allocation_snapshots[-1]
                 require(registered == old["registered"])
@@ -440,6 +471,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
     # Preserve the exact legacy replay shape for journals without source raw.
     if allocation_snapshots:
         result["allocation_snapshots"] = allocation_snapshots
+    if gpu_allocation_open is not None:
+        result["gpu_allocation_open"] = gpu_allocation_open
+    if gpu_allocation_attempt is not None:
+        result["gpu_allocation_attempt"] = gpu_allocation_attempt
     if deadline_kernel is not None:
         result["deadline_kernel"] = deadline_kernel
     if deadline_anchor is not None:

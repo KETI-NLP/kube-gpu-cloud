@@ -1,6 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.387 kernel ancestry boundary/readback 검증
+## v0.388 원래 allocator/current·parent·Known 검증
+
+[설계](../../design/runtime-gpu-allocation-v0388.md)/[검증](../../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
+최신 고정 source1,227의 `/tmp/gp388owned.2D9vhaMJ` original session61358와 Popen2135013..2135016을
+유지했다. 관련20파일986은 전부 수집/실행/통과·실패/오류/skip0다. 비중복244/249/247/246의
+원래 네 Popen 모두 exit0·source 전후 동일·386.243초다. 전체407파일10,167은 수집만이다.
+새 `/tmp/gp388ownedoffline.r5T6CvgE` offline session67779은7제품/31의존성/27entrypoint/598payload·
+공식 로컬 API/CLI/worker 재시작6/dump restore를 새 /tmp PG에서 통과했다. 설치 시험 session70864는
+98/98·실패/오류/skip0·제품 module323 새 prefix를 확인했다. development product bridge는 없다.
+clean mypy522/Ruff·format1,058·보호63/11/45/native62/history도 통과했다. 실제 P2/P3/RC 수용은 아니다.
+이전 고정974/974와 전용 parent 보정 후983/983·설치86/95는 다른 소스이며 최신986에 합산하지 않는다.
+예비 sandbox81의80 setup오류/host81통과는 정확한 sandbox 원인을 확정하지 않는다. 초기 issuer31의
+privacy 오류2실패→보정84/84·등록/routing3/3·전용 parent57/57도 최종 수에 합산하지 않는다.
+Known/실패한 GPU proof 새 회귀3의2실패/1통과→보정3/3을 보존한다. 최종 소스는 추가 HTTP 중복을 제거했다.
+same source before/after·원래 unique JUnit/terminal SHA·닫힌 참조를 확인하고 원래 handle을 재기동하지 않는다.
+actual18:06 GET/18:11 FD census는 동일 UID/boot/helper·RO host mount의 실제 읽기 전용 sample이다.
+GPU FD owner3/6·driver majors3개씩·UID126 세션 포함이며 Root/BPF positive는 별도 TEST 모델이다.
+driver query/attach·task 이동·host 서비스/세션 종료·NET/RBAC/DB/Unknown 변경0·보존35DB 접촉0이다.
+다음 전용 slice anchor routing·original installer/controller/native/OS/CRI와 실제 FD-export·멀티노드 호환성,
+actual 집행/철회/race/재시작/전체 반환·same 중앙 비영 정산 → 동일 actual P2/P3·고정 RC다.
+
+## v0.387 이력 — kernel ancestry boundary/readback 검증
 
 [설계](../../design/runtime-device-boundary-v0387.md)/[검증](../../evidence/runtime-device-boundary-v0387-2026-10-07.json).
 최종 `/tmp/gp387.FLT8V9iS`의 original session27377/두 Popen2102465·2102466을 유지했다.

@@ -1,6 +1,22 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.387 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.388 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+2026-10-07 KST, 기준 `8684385`.
+[설계](../../design/runtime-gpu-allocation-v0388.md)/[검증](../../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
+원래 GPU grant transaction의 Attempt/Open과 allocation-current 하위 경로를 같은 creator/journal/source
+outbox/head/ACK·중앙 권한에 연결했다. 불확실 재grant·과거 DeviceAllow 승격·새 회계기/소유 DB는 없다.
+전용 parent guard·FD-export 검사·GPU proof 손실 뒤 Known 무재실행 조회/권한 재검사를 구현했다.
+최종 관련986/986·원래 네 프로세스 exit0/소스 불변·새 wheel-only98/98·제품 module323 새 prefix를 확인했다.
+전체10,167은 수집만이다. fresh offline 공식 로컬 여정/복구·정적/보호 검사도 통과했다.
+actual GET/FD census만 수행했고 GPU 부착/반환/정산은 없다. 이전·설치 수를 관련986에 합산하지 않는다.
+actual FD owner3/6·UID126 세션3 등 운영 영향을 보존한다. 현재 GPU anchor가 새 전용 slice로 연결되지
+않았으므로 actual issuer/운영 CRI/P1 정산·멀티노드/P2/P3/RC 수용은 미완료다.
+다음 전용 GPU anchor routing·원래 installer/controller/native/OS/CRI·FD-export 호환성과 실제 영향 처리/
+집행·물리 반환 → same 비영 중앙 정산/멀티노드 → 동일 actual P2/P3·고정 RC다. 첫 배포판 미완료다.
+기존 host 조합 승인은 반복하지 않으며 보존35DB/Unknown/보호 자료·actual image/payload/pair는 그대로다.
+
+**이력 개발 v0.387 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 2026-10-07 KST, 기준 `c7d8049`.
 [설계](../../design/runtime-device-boundary-v0387.md)/[검증](../../evidence/runtime-device-boundary-v0387-2026-10-07.json).

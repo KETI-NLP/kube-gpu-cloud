@@ -149,6 +149,7 @@ class RuntimeDispatchAuthority:
             )
         )
         self.device_gate = None
+        self.gpu_allocation_issuer = None
         self.journal = SignedDispatchJournal(
             directory,
             binding(target, custody_sha256),
@@ -195,6 +196,31 @@ class RuntimeDispatchAuthority:
 
     @contextmanager
     def lease(self, target, operation):
+        # A GPU issuer uses SAME creator -> journal order through effects and
+        # reads. Merely adding a reader under mutex would invert allocate's
+        # order and deadlock a concurrent controller/central current call.
+        check(os.getpid() == self.owner_pid)
+        issuer = self.gpu_allocation_issuer
+        if issuer is None:
+            # Registration may finish between the optimistic read and mutex
+            # acquisition. Hold the legacy branch through its entire lease,
+            # or release mutex BEFORE acquiring the newly bound creator lock.
+            with self.mutex:
+                issuer = self.gpu_allocation_issuer
+                if issuer is None:
+                    with self._lease(target, operation) as lease:
+                        yield lease
+                    return
+        from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+
+        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.authority is self)
+        with issuer.creation_lease.owner.metadata:
+            check(self.gpu_allocation_issuer is issuer)
+            with self._lease(target, operation) as lease:
+                yield lease
+
+    @contextmanager
+    def _lease(self, target, operation):
         with self.mutex:
             check(not self.closed and os.getpid() == self.owner_pid)
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
@@ -268,7 +294,51 @@ class _Lease:
 
     def current(self):
         self.check()
-        return self.authority.current_reader(self.target, self.operation)
+        current = self.authority.current_reader(self.target, self.operation)
+        issuer = self.authority.gpu_allocation_issuer
+        retained = self.authority.journal.state().get("gpu_allocation_attempt")
+        if issuer is not None or retained is not None:
+            from gpu_platform_agent.runtime_gpu_allocation import (
+                GPUAllocationError,
+                OriginalGPUAllocationIssuer,
+            )
+
+            check(
+                type(self.target) is guard.RuntimeTarget and type(current) is guard.CurrentRuntime
+            )
+            if issuer is None:
+                return replace(current, allocation_current=False)
+            check(
+                type(issuer) is OriginalGPUAllocationIssuer and issuer.authority is self.authority
+            )
+            check(issuer.target.sha256 == self.target.sha256)
+            # Owned cleanup does not need a fresh GPU grant or live creator.
+            allocated = False
+            if self.operation in {"create", "start", "state"}:
+                try:
+                    allocated = issuer.current()
+                except GPUAllocationError:
+                    # No positive proof: NEW launch stays denied. Known/Owned
+                    # lookup or State must not require a vanished GPU grant.
+                    allocated = False
+                # Refresh permissions even when the slow GPU proof failed.
+                current = self.authority.current_reader(self.target, self.operation)
+                check(type(current) is guard.CurrentRuntime)
+            if allocated:
+                # GPU proof includes slow driver/host FD IO. Re-read central
+                # permissions AND the original provider after it, then check
+                # original kernel/claim identities again under this lease.
+                try:
+                    issuer._binding()
+                    issuer._claimed()
+                    issuer.custody._original()
+                    issuer._device_live()
+                except Exception:
+                    allocated = False
+                    current = self.authority.current_reader(self.target, self.operation)
+                    check(type(current) is guard.CurrentRuntime)
+            return replace(current, allocation_current=allocated)
+        return current
 
     def current_launch(self):
         self.check()

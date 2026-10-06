@@ -122,6 +122,24 @@ class RuntimeAllocationPublisher:
 
     def _recover(self):
         rows, retained = self._prefix()
+        opened = self.authority.journal.state().get("gpu_allocation_open")
+        if opened is not None and not rows:
+            # Original allocator committed Open BEFORE publication. Re-copy
+            # only this retained raw, even after lost response/expiry/revocation;
+            # never retry its grant or create a timestamp from current clock.
+            check(opened["registered"] == self.box.registered)
+            value = opened["snapshot"]
+            self._original(value)
+            self.authority.journal.append(
+                "AllocationSnapshot",
+                contract.allocation_record_id(self.authority.journal.binding, value),
+                {
+                    "target_sha256": self.target.sha256,
+                    "registered": self.box.registered,
+                    "snapshot": value,
+                },
+            )
+            rows, retained = self._prefix()
         for row in rows[retained:]:
             self._binding()
             self.box.append(row["snapshot"])

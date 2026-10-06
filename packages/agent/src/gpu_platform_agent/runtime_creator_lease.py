@@ -88,6 +88,11 @@ class OriginalDaemonCreator:
             self.operations = threading.Lock()
             self._closed = self._lost = False
             self.active_thread = self.active_member = None
+            # Deny-only in-memory index under SAME metadata custody. Original
+            # signed target journals remain allocation authority. Never free
+            # on close, worker restart, clock/timeout or a missing observer.
+            self.gpu_claims: dict[str, tuple] = {}
+            self.gpu_claims_pin = self.gpu_claims
             self.policy = self._policy()
             self.current()
         except Exception:
@@ -110,6 +115,7 @@ class OriginalDaemonCreator:
 
     def _current(self):
         check(os.getpid() == self.pid and not self._closed and not self._lost)
+        check(self.gpu_claims is self.gpu_claims_pin)
         check(self.policy == self._policy())
         check(self.creator.inspect() == self.creator_identity)
         check(self.daemon_handle.inspect() == self.daemon_identity)

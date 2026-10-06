@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.387 actual GPU allocator의 kernel 경계 prerequisite
+## v0.388 원래 grant/Open과 Owned 복구 조건의 분리
+
+[설계](runtime-gpu-allocation-v0388.md)/[검증](../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
+같은 creator·journal·source/permission 경로에서만 grant/Open을 발급하고 불확실 효과를 재실행하지 않는다.
+GPU proof 손실은 allocation false이며 Known 결과 조회·Owned 정리를 새 admission으로 막지 않는다.
+slow GPU proof가 실패해도 기존 중앙 권한을 다시 읽는다. Unknown/원래 Open/claim은 그대로 보존한다.
+일반 system.slice는 독점 경계가 아니므로 전용 scope-bound slice만 허용한다. FD-export 정책을 몰래
+OCI에 추가하거나 Ray/FD-sharing/멀티노드 호환성을 시험 없이 수용하지 않는다.
+현재 실제 GPU FD 사용자(persistence/Pod/UID126 세션 포함)를 읽기 전용으로 식별했으며 종료하지 않았다.
+고정 관련986/986·새 설치98/98·fresh offline 공식 로컬 여정/복구·정적/보호 검사를 통과했다.
+전체10,167은 수집만이며 TEST GPU positive/읽기 전용 actual census를 실제 GPU 수용으로 올리지 않는다.
+다음 전용 GPU anchor routing·original installer/controller/native/OS/CRI composition과 실제 영향 처리/
+GPU 집행·물리 반환·같은 중앙 비영 정산/멀티노드 → 동일 actual P2/P3·고정 RC다.
+이 하위 경로의 로컬 구현을 actual allocator 또는 첫 배포판 완료로 올리지 않는다. 기존 host 승인은 유지한다.
+
+## v0.387 이력 — actual GPU allocator의 kernel 경계 prerequisite
 
 2026-10-07 KST, 기준 `c7d8049`.
 [설계](runtime-device-boundary-v0387.md)/[검증](../evidence/runtime-device-boundary-v0387-2026-10-07.json).

@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.387 우선 진행
+## v0.388 우선 진행
+
+[설계](../../design/runtime-gpu-allocation-v0388.md)/[검증](../../evidence/runtime-gpu-allocation-v0388-2026-10-07.json).
+원래 creator/journal의 grant transaction에서만 Attempt/Open을 기록하고 같은 source/head/ACK에
+재전송한다. allocation-current 하위 경로·전용 parent guard·FD-export 검사와 Known 복구 의미를 구현했다.
+최종 관련986 수집/실행/통과·실패/오류/skip0·원래 네 프로세스 exit0/소스 불변·새 설치98/98다.
+전체10,167은 수집만·실제 GPU 수용은 미완료다. 이전·설치 수를 관련986에 합산하지 않는다.
+
+다음 **P1-O3 필수**는 GPU anchor를 node/boot/cluster-bound 전용 slice로 라우팅하는 OS/OCI/plan,
+원래 parent/creator/root boundary installer의 intent/result·실패 보존과 trusted controller의 device-allow
+단계를 이 allocate transaction으로 연결하는 구현이다. 현재 system.slice 직속 anchor로는 실제 issuer가
+거절되므로 broad parent로 fallback하지 않는다. 독립 GPU native/OS deadline-current·운영 kubelet ingress와
+전체 driver capability mapping·원래 승인 OCI FD-export/ABI 및 필수 멀티노드 호환성을 함께 검증한다.
+현재 actual FD owner는 workstation1 3/spark6이며 persistence/Pod와 spark UID126 세션3을 포함한다.
+원래 UID/boot/inode·운영 영향/복구를 기존 승인과 대조하고, 무조건 종료/monitor whitelist/Unknown 우회는 없다.
+원래 creator/claim/lease/root pin을 유지하는 metadata 복구와 전체 owner recovery를 구분한다.
+후자는 새 index/daemon으로 Unknown을 재발급하는 복구로 대체하지 않는다.
+actual attach/access/FD 우회/deadline/철회/race/restart·전체 generation/context 물리 반환 → same 적격 실행의
+기존 usage/release·원장·Credit 비영 정산/지원 GPU 멀티노드 → 동일 actual P2 → actual P3/RPO/RTO/고정 RC다.
+v386 source 반복 시작 안정성 조건도 남긴다. actual image350/payload9b8e9c8/pair365 유지·보존35DB 접촉0이다.
+동일 host 조합 승인 반복/새 회계기/키/소유 DB·선택 기능 없음·첫 배포판 미완료다.
+
+## v0.387 이력
 
 2026-10-07 KST, 기준 `c7d8049`/개발 v0.387/DB schema062.
 [설계](../../design/runtime-device-boundary-v0387.md)/[검증](../../evidence/runtime-device-boundary-v0387-2026-10-07.json).

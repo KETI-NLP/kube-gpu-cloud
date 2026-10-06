@@ -85,12 +85,25 @@ class RuntimeDeviceInstaller:
         journal = self.authority.journal
         return journal.append(kind, contract.operation_id(journal.binding, operation), payload)
 
-    def install(self, *, deny=False):
+    def install(self, *, deny=False, allocation_issuer=None):
         try:
             check(type(deny) is bool)
+            if allocation_issuer is not None:
+                from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+
+                check(not deny and type(allocation_issuer) is OriginalGPUAllocationIssuer)
+                check(
+                    allocation_issuer.device is self
+                    and self.authority.gpu_allocation_issuer is allocation_issuer
+                )
             operation = "device-deny" if deny else "device-allow"
             policy = DevicePolicy(()) if deny else self.policy
             with self.authority.lease(self.target, operation) as lease:
+                if not deny and (
+                    self.authority.gpu_allocation_issuer is not None
+                    or self.authority.journal.state().get("gpu_allocation_attempt") is not None
+                ):
+                    check(allocation_issuer is not None)
                 began = self._current(lease, admission=False)
                 entries = self.authority.journal.state()["operations"]
                 old = entries.get(operation)
@@ -132,8 +145,17 @@ class RuntimeDeviceInstaller:
                         self._current(lease, admission=not deny, lower=now)
 
                     before_effect()
+                    if allocation_issuer is not None:
+                        allocation_issuer._before_effect()
                     with self.kernel.loaded(policy) as (program_fd, pin):
-                        self.kernel.attach(fd, program_fd, before_effect=before_effect)
+
+                        def allocation_before_effect():
+                            before_effect()
+                            if allocation_issuer is not None:
+                                allocation_issuer._before_effect()
+                                before_effect()  # permissions again after slow kernel/driver reads
+
+                        self.kernel.attach(fd, program_fd, before_effect=allocation_before_effect)
                         self._append(
                             "DeviceProgram",
                             operation,
@@ -150,6 +172,8 @@ class RuntimeDeviceInstaller:
                             operation,
                             {"operation": operation, "exit_code": 0, "program": asdict(pin)},
                         )
+                        if allocation_issuer is not None:
+                            allocation_issuer._commit_open()
                     return self._result(
                         operation,
                         self.authority.journal.state()["operations"][operation],
