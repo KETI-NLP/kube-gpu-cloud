@@ -142,6 +142,11 @@ class OriginalSandboxLaunchInputs:
             current_reader=factory["current_reader"],
             clock=self.factory["clock"],
             deadline_anchor_sha256=self.factory.get("deadline_anchor_sha256"),
+            deadline_naming=(
+                self.expected_spec_sha256.deadline_naming
+                if type(self.expected_spec_sha256) is SandboxOCIApproval
+                else "receipt-v1"
+            ),
         )
         if original is None:
             original = member.held.enter_context(endpoint.scope())  # BEFORE Task.Create mutex.

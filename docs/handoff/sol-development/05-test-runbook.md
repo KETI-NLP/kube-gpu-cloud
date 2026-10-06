@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.352 시험/원래 terminal
+
+[설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).
+`/tmp/gp352accepted.gR829rbR`0700의 original94/124/native73과 같은 제품/manifest8인
+`/tmp/gp352final.EFbUl68m`의 original204/124/52를 대조한다. 초기 기록은 두 경로와
+`/tmp/gp352.Ib3O69lv`에 보존한다. 마지막 TEST2 보정은 모두 종료한 뒤 했으며 Go TEST 패키지를
+분리했다. 각 selected TEST byte·공통 product closure·JUnit/log hash를 검증 JSON에서 확인한다.
+Go 명령은 별도 ociproducer/build.mod·readonly/offline/race/-p1이다. 실제 node/GPU/전체 RC 시험이 아니다.
+
+제품·build manifest8 고정·관련15파일 **598 수집/598 실행/598 통과**·실패/오류/건너뜀0이다.
+신규 Python23은 한 번만 포함한다. 원래94/124와 같은 제품 closure의204/124/52 terminal을 대조했다.
+마지막 TEST2만 종료 뒤 보정했고 무관한14 TEST는 byte 동일하다. Go native 전체 offline race는
+상위73/73 통과(하위 포함408 통과·Python 합계에 미합산)다. 전체377파일 **9,371 수집만**이며
+전체 RC는 미실행이다. 초기 dependency/TEST 누락/native/service 거절·중복 시험은 보존/최종 합계 제외다.
+service 병렬 거절 원인은 미확정·단독 통과를 actual 부하 수용으로 바꾸지 않는다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console/wheel-only579payload·보호63/11/45/
+원래 native43·history를 확인했다. actual cluster/host/GPU/managed DB 효과0·보존35DB 기동/migrate0다.
+
 v0.351 [설계](../../design/runtime-sandbox-oci-approval-v0351.md)/
 [검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json): `/tmp/gp351.SeN5jEZo`0700의
 source4·원래71/75/187/124 shard terminal/JUnit/hash·전체9,348 collect-only를 구분한다. 초기 focused26/

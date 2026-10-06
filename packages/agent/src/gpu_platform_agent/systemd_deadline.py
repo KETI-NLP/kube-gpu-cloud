@@ -32,12 +32,28 @@ def target_boot(target):
     return target.scope.boot_id
 
 
-def sandbox_service(member, receipt_sha256, container_id):
+def sandbox_service(member, receipt_sha256, container_id, *, naming="receipt-v1"):
     """Allocate the original CPU unit name before OCI/policy hash exist.
 
     Full plan/custody still bind both hashes; never solve a hash fixed point or
     substitute a GPU allocation. This is naming only, not a deadline grant.
     """
+    check(naming in {"receipt-v1", "original-cid-v1"})
+    if naming == "original-cid-v1":
+        from gpu_platform_evidence.node_observation import sha
+
+        from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
+
+        check(type(member) is SandboxMemberTarget)
+        sha(container_id)
+        # Store receipt includes the ORIGINAL OCI spec. It cannot be used in
+        # that spec's unit name without requiring a cryptographic fixed point.
+        # The full target/plan/journal STILL bind the final accepted receipt.
+        return (
+            "gp-sandbox-original-"
+            + digest({"member": member.record(), "container_id": container_id, "naming": naming})
+            + ".service"
+        )
     return (
         "gp-sandbox-deadline-"
         + digest(
@@ -121,7 +137,10 @@ class DeadlinePlan:
         if type(self.target) is SandboxExecutionTarget:
             check(not self.diagnostic)
             return sandbox_service(
-                self.target.member, self.target.receipt_sha256, self.target.container_id
+                self.target.member,
+                self.target.receipt_sha256,
+                self.target.container_id,
+                naming=self.target.deadline_naming,
             ).removesuffix(".service")
         # The OCI spec contains this unit's cgroupsPath. Including spec_sha256
         # here would demand a cryptographic fixed point. The full plan/custody

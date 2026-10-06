@@ -1,5 +1,22 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.352 원래 OCI producer
+
+[설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).
+`runtime_sandbox_oci.original/resolve`가 같은 renderer를 공유한다. `runtime_sandbox_execution`의
+새 target naming·`runtime_sandbox_inputs`/`launch` 전달·`systemd_deadline` 이름은 legacy default를
+보존한다. native `ociproducer/sandbox.go`는 표준 original NewContainerOpts이며 TEST/build manifests도
+그 별도 package에 둔다. 새 Python TEST23·Go 새 함수4는 권한 양성이 아니라 생성/이력 계약을 검사한다.
+
+제품·build manifest8 고정·관련15파일 **598 수집/598 실행/598 통과**·실패/오류/건너뜀0이다.
+신규 Python23은 한 번만 포함한다. 원래94/124와 같은 제품 closure의204/124/52 terminal을 대조했다.
+마지막 TEST2만 종료 뒤 보정했고 무관한14 TEST는 byte 동일하다. Go native 전체 offline race는
+상위73/73 통과(하위 포함408 통과·Python 합계에 미합산)다. 전체377파일 **9,371 수집만**이며
+전체 RC는 미실행이다. 초기 dependency/TEST 누락/native/service 거절·중복 시험은 보존/최종 합계 제외다.
+service 병렬 거절 원인은 미확정·단독 통과를 actual 부하 수용으로 바꾸지 않는다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console/wheel-only579payload·보호63/11/45/
+원래 native43·history를 확인했다. actual cluster/host/GPU/managed DB 효과0·보존35DB 기동/migrate0다.
+
 ## v0.351 사전 OCI 정책·원래 CID 뒤 해시
 
 [설계](../../design/runtime-sandbox-oci-approval-v0351.md)/[검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json).

@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.352 영향/복구 경계
+
+[설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).
+이번은 local 코드·새 /tmp 시험이다. actual image350을 변경하지 않았다. 기존 native manifests/
+source43은 보존하고 producer build manifests를 별도로 추가했다. 개발 공개 dependency cache 보충 뒤
+최종 시험은 offline이다. existing host/helper/RBAC/Secret/PVC/managed DB/GPU·보존35DB 효과0다.
+legacy 이름과 target 원문은 유지하며 새 naming의 Owned 정리에는 그 field를 읽는 reader를 남겨야 한다.
+새 source/기한/404/fixture로 Unknown/물리 반환을 증명하지 않는다. 동일 승인은 반복하지 않는다.
+
+다음 P1-O3은 pre-store original producer의 인증 transport·실제 전용 CRI 생성 호출/sole creator 설치,
+full CPU native/절대 OS·단절/전체 manager crash/Root 복원·철회/경쟁/부하다. 이후 actual GPU allocation/
+fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 동일 offline P2 공식
+API/CLI/worker 여정 → P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 첫 배포판 미완료·동일 승인 반복 없음.
+
 v0.351 [설계](../../design/runtime-sandbox-oci-approval-v0351.md)/
 [검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json): fresh same subject/cluster/ns/node
 UID·boot/Ready·helper/readOnly host mount/access를 대조해 현재 API Pod UID 하나의 crictl pods/inspectp만

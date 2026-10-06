@@ -19,6 +19,7 @@ from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-runtime-sandbox-execution/v1"
 BASE_DEVICES = {(1, 3), (1, 5), (1, 7), (1, 8), (1, 9), (5, 0)}
+DEADLINE_NAMINGS = {"receipt-v1", "original-cid-v1"}
 
 
 class SandboxExecutionError(ValueError):
@@ -57,11 +58,13 @@ class SandboxExecutionTarget:
     container_id: str
     spec_sha256: str
     policy_sha256: str
+    deadline_naming: str = "receipt-v1"
 
     def __post_init__(self):
         check(type(self.member) is SandboxMemberTarget)
         for name in ("receipt_sha256", "container_id", "spec_sha256", "policy_sha256"):
             sha(getattr(self, name))
+        check(self.deadline_naming in DEADLINE_NAMINGS)
 
     def __repr__(self):
         return "SandboxExecutionTarget()"
@@ -88,11 +91,14 @@ class SandboxExecutionTarget:
         )
 
     def record(self):
-        return {
+        value = {
             "profile": PROFILE,
             "member": self.member.record(),
             **{k: getattr(self, k) for k in self.__dataclass_fields__ if k != "member"},
         }
+        if self.deadline_naming == "receipt-v1":
+            value.pop("deadline_naming")  # Preserve every legacy signed target byte.
+        return value
 
     @property
     def sha256(self):
@@ -101,7 +107,9 @@ class SandboxExecutionTarget:
     @classmethod
     def from_record(cls, value):
         try:
-            check(type(value) is dict and set(value) == {"profile", *cls.__dataclass_fields__})
+            fields = {"profile", *cls.__dataclass_fields__}
+            check(type(value) is dict and set(value) in (fields, fields - {"deadline_naming"}))
+            check("deadline_naming" not in value or value["deadline_naming"] == "original-cid-v1")
             check(value["profile"] == PROFILE)
             data = {k: v for k, v in value.items() if k != "profile"}
             data["member"] = SandboxMemberTarget.from_record(data["member"])
@@ -192,8 +200,15 @@ class SandboxSpec:
             check(
                 self.deadline_parent_group
                 == "/system.slice/"
-                + sandbox_service(target.member, target.receipt_sha256, target.container_id)
+                + sandbox_service(
+                    target.member,
+                    target.receipt_sha256,
+                    target.container_id,
+                    naming=target.deadline_naming,
+                )
             )
+        else:
+            check(target.deadline_naming == "receipt-v1")
 
     @classmethod
     def from_record(cls, value):
@@ -285,6 +300,7 @@ def prepare(
     cpu_milli,
     memory_bytes,
     deadline_parent_group=None,
+    deadline_naming="receipt-v1",
 ):
     """Same original member lease/graph, no native rights inferred from readiness.
 
@@ -320,6 +336,7 @@ def prepare(
                     policy.container_id,
                     policy.spec_sha256,
                     policy.sha256,
+                    deadline_naming,
                 ).detached()
                 policy.spec(raw_spec, target, bundle=bundle)
                 preparation._refresh()

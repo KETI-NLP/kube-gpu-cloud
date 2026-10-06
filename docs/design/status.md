@@ -1,4 +1,28 @@
-# v0.351 현재 상태 — 원래 CID 이후 사전 OCI 승인 해시 결정
+# v0.352 현재 상태 — 원래 OCI 공급·순환 없는 CPU deadline 이름
+
+2026-10-06 KST, 기준 `63cbfb1`, DB schema062. 앞선 actual pilot image는 v0.350/payload235b910이다.
+[설계](runtime-sandbox-original-oci-v0352.md)/[검증](../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json)을 우선한다.
+원래 store receipt가 Spec을 해시하는 추가 순환을 확인하고, 새 실행에만 명시적 original-cid-v1 이름을
+적용했다. 원래 creator/current lease의 pre-store OCI renderer와 표준 Go 원문 store option을 연결한다.
+실제 local upstream NewBundle의 동일 bytes·같은 receipt 뒤 expected SHA·Known signed 재시작을 검사했다.
+기존 이름/서명 target bytes·중앙 usage/release/원장/Credit/current/Unknown은 유지한다.
+기존 Spec rewrite·새 authority/key/journal/회계·실제 권한 승격은 없다. actual CRI 호출에는 미설치다.
+
+제품·build manifest8 고정·관련15파일 **598 수집/598 실행/598 통과**·실패/오류/건너뜀0이다.
+신규 Python23은 한 번만 포함한다. 원래94/124와 같은 제품 closure의204/124/52 terminal을 대조했다.
+마지막 TEST2만 종료 뒤 보정했고 무관한14 TEST는 byte 동일하다. Go native 전체 offline race는
+상위73/73 통과(하위 포함408 통과·Python 합계에 미합산)다. 전체377파일 **9,371 수집만**이며
+전체 RC는 미실행이다. 초기 dependency/TEST 누락/native/service 거절·중복 시험은 보존/최종 합계 제외다.
+service 병렬 거절 원인은 미확정·단독 통과를 actual 부하 수용으로 바꾸지 않는다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console/wheel-only579payload·보호63/11/45/
+원래 native43·history를 확인했다. actual cluster/host/GPU/managed DB 효과0·보존35DB 기동/migrate0다.
+
+다음 P1-O3은 pre-store original producer의 인증 transport·실제 전용 CRI 생성 호출/sole creator 설치,
+full CPU native/절대 OS·단절/전체 manager crash/Root 복원·철회/경쟁/부하다. 이후 actual GPU allocation/
+fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 동일 offline P2 공식
+API/CLI/worker 여정 → P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 첫 배포판 미완료·동일 승인 반복 없음.
+
+## v0.351 이력 — 원래 CID 이후 사전 OCI 승인 해시 결정
 
 2026-10-06 KST, 기준 `362b148`, DB schema062. 실제 pilot image는 **v0.350/payload235b910**이다.
 [설계](runtime-sandbox-oci-approval-v0351.md)/[검증](../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json)을 우선한다.

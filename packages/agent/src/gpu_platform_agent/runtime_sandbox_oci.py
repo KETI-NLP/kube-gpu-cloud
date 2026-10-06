@@ -1,7 +1,7 @@
 """Pre-CID installer approval, bound ONLY to the accepted original store CID.
 
-Deterministic expected bytes, not the incoming config, native authority or a
-writer. This does not rewrite CRI OCI or accept unsupported upstream profiles.
+Deterministic original/expected bytes, not the incoming config or native rights.
+This does not rewrite CRI OCI or accept unsupported upstream profiles.
 The existing authenticated materializer still requires exact original bytes.
 """
 
@@ -12,7 +12,11 @@ from dataclasses import dataclass, field
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha
 
-from gpu_platform_agent.runtime_sandbox_execution import BASE_DEVICES, sandbox_program
+from gpu_platform_agent.runtime_sandbox_execution import (
+    BASE_DEVICES,
+    DEADLINE_NAMINGS,
+    sandbox_program,
+)
 from gpu_platform_agent.runtime_sandbox_member import (
     OriginalSandboxMemberPreparation,
     SandboxSourceTarget,
@@ -46,6 +50,7 @@ class SandboxOCIApproval:
     memory_bytes: int
     deadline_parent: bool
     oci_version: str = "1.0.2"
+    deadline_naming: str = "receipt-v1"
     _pid: int = field(init=False)
     _pin: tuple = field(init=False)
 
@@ -61,6 +66,8 @@ class SandboxOCIApproval:
             )
             check(type(self.deadline_parent) is bool)
             check(self.oci_version in {"1.0.2", "1.1.0"})
+            check(self.deadline_naming in DEADLINE_NAMINGS)
+            check(self.deadline_naming == "receipt-v1" or self.deadline_parent)
             object.__setattr__(self, "_pid", os.getpid())
             object.__setattr__(self, "_pin", self.identity())
         except Exception:
@@ -75,6 +82,7 @@ class SandboxOCIApproval:
             self.memory_bytes,
             self.deadline_parent,
             self.oci_version,
+            self.deadline_naming,
         )
 
     def current(self):
@@ -103,6 +111,80 @@ class SandboxOCIApproval:
         if deadline_anchor_sha256 is not None:
             sha(deadline_anchor_sha256)
 
+    def _render(self, member, container_id, receipt_sha256):
+        """ONE encoding for the original store and later exact-byte comparator."""
+        self.current()
+        sha(container_id)
+        check(member.sha256 == self.member_sha256)
+        architecture, args, env, cwd = sandbox_program(self.image_config)
+        check(architecture == member.binding.nodes[member.rank].architecture)
+        parent = "/gpu-platform"
+        if self.deadline_parent:
+            from gpu_platform_agent.systemd_deadline import sandbox_service
+
+            check(receipt_sha256 is not None or self.deadline_naming == "original-cid-v1")
+            parent = "/system.slice/" + sandbox_service(
+                member, receipt_sha256, container_id, naming=self.deadline_naming
+            )
+        value = {
+            "ociVersion": self.oci_version,
+            "root": {"path": "rootfs", "readonly": True},
+            "process": {
+                "terminal": False,
+                "args": args,
+                "env": env,
+                "cwd": cwd,
+                "user": {"uid": 0, "gid": 0},
+                "noNewPrivileges": True,
+                "capabilities": {
+                    k: [] for k in ("bounding", "effective", "permitted", "inheritable", "ambient")
+                },
+            },
+            "linux": {
+                "cgroupsPath": parent + "/pause-" + container_id,
+                "devices": [],
+                "namespaces": [{"type": k} for k in ("mount", "pid", "ipc", "uts", "cgroup")]
+                + [{"type": "network", "path": self.network_namespace}],
+                "resources": {
+                    "cpu": {"period": 100000, "quota": self.cpu_milli * 100},
+                    "memory": {"limit": self.memory_bytes},
+                    "devices": [{"allow": False, "access": "rwm"}]
+                    + [
+                        {"allow": True, "type": "c", "major": a, "minor": b, "access": "rw"}
+                        for a, b in sorted(BASE_DEVICES)
+                    ],
+                },
+            },
+            "mounts": [],
+        }
+        result = canonical(value)
+        check(len(result) <= 1048576)
+        self.current()
+        return result
+
+    def original(self, preparation, container_id):
+        """Create original OCI BEFORE store insertion/receipt, never rewrite it.
+
+        The original creator supplies its freshly assigned CID and explicit CNI
+        policy under its existing lease. This pure result grants no sole-creator,
+        native, OS, allocation or fence authority and writes no file/store.
+        Receipt-dependent legacy deadline naming cannot be used here.
+        """
+        try:
+            check(type(preparation) is OriginalSandboxMemberPreparation)
+            check(preparation.pid == os.getpid() and not preparation.recovery_only)
+            check(preparation.target.sha256 == self.member_sha256)
+            with preparation.creation_lease(preparation.target):
+                preparation._refresh()
+                check(not preparation.graph.attempted and preparation.graph.receipt is None)
+                result = self._render(preparation.target, container_id, None)
+                preparation._refresh()
+                check(not preparation.graph.attempted and preparation.graph.receipt is None)
+                self.current()
+                return result
+        except Exception:
+            raise SandboxOCIApprovalError() from None
+
     def resolve(self, target, preparation):
         """Expected bytes from current original receipt only; no bundle read/write."""
         try:
@@ -120,57 +202,7 @@ class SandboxOCIApproval:
                 receipt = decode_json(raw, "original CPU OCI approval")
                 check(digest(receipt) == target.receipt_sha256)
                 check(receipt["container_id"] == target.container_id)
-                architecture, args, env, cwd = sandbox_program(self.image_config)
-                check(architecture == target.binding.nodes[target.member.rank].architecture)
-                parent = "/gpu-platform"
-                if self.deadline_parent:
-                    from gpu_platform_agent.systemd_deadline import sandbox_service
-
-                    parent = "/system.slice/" + sandbox_service(
-                        target.member, target.receipt_sha256, target.container_id
-                    )
-                value = {
-                    "ociVersion": self.oci_version,
-                    "root": {"path": "rootfs", "readonly": True},
-                    "process": {
-                        "terminal": False,
-                        "args": args,
-                        "env": env,
-                        "cwd": cwd,
-                        "user": {"uid": 0, "gid": 0},
-                        "noNewPrivileges": True,
-                        "capabilities": {
-                            k: []
-                            for k in (
-                                "bounding",
-                                "effective",
-                                "permitted",
-                                "inheritable",
-                                "ambient",
-                            )
-                        },
-                    },
-                    "linux": {
-                        "cgroupsPath": parent + "/pause-" + target.container_id,
-                        "devices": [],
-                        "namespaces": [
-                            {"type": k} for k in ("mount", "pid", "ipc", "uts", "cgroup")
-                        ]
-                        + [{"type": "network", "path": self.network_namespace}],
-                        "resources": {
-                            "cpu": {"period": 100000, "quota": self.cpu_milli * 100},
-                            "memory": {"limit": self.memory_bytes},
-                            "devices": [{"allow": False, "access": "rwm"}]
-                            + [
-                                {"allow": True, "type": "c", "major": a, "minor": b, "access": "rw"}
-                                for a, b in sorted(BASE_DEVICES)
-                            ],
-                        },
-                    },
-                    "mounts": [],
-                }
-                result = canonical(value)
-                check(len(result) <= 1048576)
+                result = self._render(target.member, target.container_id, target.receipt_sha256)
                 preparation._refresh()
                 check(preparation.graph.receipt == raw)
                 self.current()

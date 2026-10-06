@@ -1,6 +1,24 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.351 / actual image v0.350:** [사전 OCI 정책·원래 CID 뒤 hash](../../design/runtime-sandbox-oci-approval-v0351.md)/
+**최신 개발 v0.352 / actual image v0.350:** [설계](../../design/runtime-sandbox-original-oci-v0352.md)/[검증](../../evidence/runtime-sandbox-original-oci-v0352-2026-10-06.json).
+pre-store bounded OCI 원문·explicit 새 deadline naming·기존 target/이름 보존을 구현했다. 실제 CRI
+생성 호출/sole creator·full CPU/OS/GPU에 설치한 것은 아니다. 중앙/current/회계·Unknown은 유지한다.
+
+제품·build manifest8 고정·관련15파일 **598 수집/598 실행/598 통과**·실패/오류/건너뜀0이다.
+신규 Python23은 한 번만 포함한다. 원래94/124와 같은 제품 closure의204/124/52 terminal을 대조했다.
+마지막 TEST2만 종료 뒤 보정했고 무관한14 TEST는 byte 동일하다. Go native 전체 offline race는
+상위73/73 통과(하위 포함408 통과·Python 합계에 미합산)다. 전체377파일 **9,371 수집만**이며
+전체 RC는 미실행이다. 초기 dependency/TEST 누락/native/service 거절·중복 시험은 보존/최종 합계 제외다.
+service 병렬 거절 원인은 미확정·단독 통과를 actual 부하 수용으로 바꾸지 않는다.
+Ruff/format6·mypy5·fresh offline7wheel/31dependency/27console/wheel-only579payload·보호63/11/45/
+원래 native43·history를 확인했다. actual cluster/host/GPU/managed DB 효과0·보존35DB 기동/migrate0다.
+
+다음 P1-O3은 pre-store original producer의 인증 transport·실제 전용 CRI 생성 호출/sole creator 설치,
+full CPU native/절대 OS·단절/전체 manager crash/Root 복원·철회/경쟁/부하다. 이후 actual GPU allocation/
+fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드/진척·ETA/중지/drain → 동일 offline P2 공식
+API/CLI/worker 여정 → P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 첫 배포판 미완료·동일 승인 반복 없음.
+
+**v0.351 이력 / actual image v0.350:** [사전 OCI 정책·원래 CID 뒤 hash](../../design/runtime-sandbox-oci-approval-v0351.md)/
 [검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json). pre-CID 정책과 original receipt/CID
 resolve를 existing installer/capture에 연결했다. incoming OCI 채택/rewriting·fake CID·새 권위/회계는 없다.
 같은 actual API Pod의 CRI 구조 읽기만 수행했으며 mount7/caps3/user10001/kubepods 등 기본 입력은 현재

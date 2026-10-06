@@ -17,6 +17,7 @@ from gpu_platform_evidence.node_observation import sha
 from gpu_platform_agent.runtime_cri import CRINativeOptions
 from gpu_platform_agent.runtime_image import ImageRootfs, archive_tree
 from gpu_platform_agent.runtime_sandbox_execution import (
+    DEADLINE_NAMINGS,
     CurrentSandboxRuntime,
     SandboxExecutionTarget,
     prepare,
@@ -107,6 +108,7 @@ class DeferredSandboxInputs:
     clock: Callable[[], datetime]
     archive_pin: tuple
     deadline_anchor_sha256: str | None
+    deadline_naming: str
     _identity: tuple
 
     def __repr__(self):
@@ -130,6 +132,7 @@ class DeferredSandboxInputs:
             self.clock,
             self.archive_pin,
             self.deadline_anchor_sha256,
+            self.deadline_naming,
             os.getpid(),
         )
 
@@ -223,6 +226,7 @@ class DeferredSandboxInputs:
                             cpu_milli=self.cpu_milli,
                             memory_bytes=self.memory_bytes,
                             deadline_parent_group=self.deadline_parent_group(),
+                            deadline_naming=self.deadline_naming,
                         )
                         current()
                         self.execution_current(target)
@@ -257,7 +261,10 @@ class DeferredSandboxInputs:
         from gpu_platform_agent.systemd_deadline import sandbox_service
 
         return "/system.slice/" + sandbox_service(
-            self.target.member, self.target.receipt_sha256, self.target.container_id
+            self.target.member,
+            self.target.receipt_sha256,
+            self.target.container_id,
+            naming=self.deadline_naming,
         )
 
     def execution_current(self, target):
@@ -285,6 +292,7 @@ def capture(
     current_reader,
     clock,
     deadline_anchor_sha256=None,
+    deadline_naming="receipt-v1",
 ):
     """Original accepted metadata only; no rootfs/config read before mounted caller."""
     try:
@@ -296,6 +304,8 @@ def capture(
         check(callable(current_reader) and callable(clock))
         check(type(image_config) is bytes and 0 < len(image_config) <= 1048576)
         sha(expected_spec_sha256)
+        check(deadline_naming in DEADLINE_NAMINGS)
+        check(deadline_naming == "receipt-v1" or deadline_anchor_sha256 is not None)
         if deadline_anchor_sha256 is not None:
             sha(deadline_anchor_sha256)
         check(type(cpu_milli) is int and 1 <= cpu_milli <= 1000)
@@ -337,6 +347,7 @@ def capture(
                 clock,
                 pin,
                 deadline_anchor_sha256,
+                deadline_naming,
                 (),
             )
             from dataclasses import replace
