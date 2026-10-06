@@ -1,4 +1,28 @@
-# v0.367 현재 상태 — 원래 store 전 같은 Pod/LWS 검사
+# v0.368 현재 상태 — 실제 격리 Pod native 접근 조건 확인
+
+2026-10-06 KST, 기준 `d401bed`, DB schema062.
+[설계](runtime-native-access-live-v0368.md)/[검증](../evidence/runtime-native-access-live-v0368-2026-10-06.json).
+같은 isolated pilot에서 기존 native10+PTRACE 명시11cap/E-P-B `0x82c01eb`로 original kernel installer
+capture/access를 통과했다. 추가8cap의 파일 접근/신호/user/cap/device-node 영향을 기존 승인과
+대조했고 실제 효과는 calling-thread effective cap·original cgroup view 변경/복원만이다. effective
+세-cap은 source/FD 생성 전 거절, 원래 cap 복원 뒤 동일 installer 재검사·view/FD 복원을 통과했다.
+새 source/listener/native task/OS unit/GPU/key/journal·host 쓰기/권한 설정 변경0·중앙 grant가 아니다.
+
+known UID Pod1만 정리/fresh 부재·원래44artifact/root/PID1/runc/v365 pair/config/state/log/receipt/
+빈 stage 보존·두 node/제품4/OIDC Ready를 확인했다. actual READ ONLY TLS/중앙은 예약/Credit
+Released4/Unknown1씩·노출 tenant1·usage/ledger0·Unknown user-LWS 취소/기한 경과·독립 출처0다.
+Unknown/보존35DB/기존 설치 유지·종료/부재를 반환/fence로 해석하지 않는다.
+
+제품/TEST 변경0·이번 local pytest/collection/native suite/pair/wheel build 재실행0이다. v367 동일
+소스의 관련429/429·전체9,643 수집만·offline7/31/27/585는 이전 증거다. 이번은 actual access/
+거절/복원·UID cleanup/보존·문서 검증·보호63/11/45/native61/history이며 full CPU/GPU 수용은 아니다.
+
+다음 필수 **P1-O3**: 독립 original source/Owned/current 중앙과 same 적격 LWS의 실제 v5 ingress/
+lease/CNI/native/OS/signed first/full CPU/복구/실패·경쟁 → GPU·비영 LWS 중앙 정산/멀티노드 → 동일
+offline P2 공식 여정 → 실제 P3 복구/RPO/RTO·고정 전체 RC. 새 tenant·project/SQL/timeout 우회·
+기존 승인 반복 없음·첫 팀 배포판 미완료다.
+
+# v0.367 이력 — 원래 store 전 같은 Pod/LWS 검사
 
 2026-10-06 KST, 기준 `d620539`, DB schema062.
 [설계](runtime-prestore-member-graph-v0367.md)/[검증](../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).

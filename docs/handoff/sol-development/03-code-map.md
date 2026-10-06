@@ -1,5 +1,13 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.368 실제 native access — 제품 변경 없음
+
+[설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).
+기존 `OriginalCgroupView`/`OriginalSandboxInstaller.capture_original`/`admission_access`를 exact
+공식 wheel 두 module로 실제 검증했다. 기존 current/scoped-runc/systemd-manager/kernel-peer4는
+wheel SHA와 같았다. 제품/TEST·source/current/중앙 회계 변경0·이번 localpytest0·이전429/429 유지다.
+native access는 service의 필수 기술 입력일 뿐 source/native/OS/allocation/fence grant가 아니다.
+
 ## v0.367 원래 store 전 graph 지도
 
 [설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).

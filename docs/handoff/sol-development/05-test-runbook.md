@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.368 실제 접근/거절/복원과 문서 검증
+
+[설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).
+`/tmp/gp368.F61mFxHg` source6/wheel SHA·preflight/plan/create/status/trial/cleanup/absent original
+terminal·actual.json·RO node-after·중앙 READ ONLY·각 current scope/log를 확인한다. actual E/P/B
+0x82c01eb의 access2통과·effective0x2c0000 거절·cap/view/FD 복원이다. source/task/unit/GPU/host쓰기0다.
+제품/TEST 변경0·이번 Python 수집/실행/통과0·native suite/pair/wheel build0다. v367429/429·전체9,643
+수집만·offline7/31/27/585는 이전 동일 소스 증거이며 합산하지 않는다. 이번 문서/JSON/원문 hash·보호
+63/11/45/native61/history를 검증한다. UID 정리/부재는 물리 반환이 아니다. 보존35DB 시작/migrate0다.
+
 ## v0.367 store 전 graph 최종 회귀
 
 [설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).

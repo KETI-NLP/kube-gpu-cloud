@@ -1,5 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.368 기존 native 조건 유지·실제 접근 준비 완료
+
+[설계](runtime-native-access-live-v0368.md)/[검증](../evidence/runtime-native-access-live-v0368-2026-10-06.json).
+native mask를 낮추지 않고 같은 isolated pilot의 명시11cap/RO host root/RW parent에서 actual 접근/
+세 effective cap 거절/복원·original view/FD 복원을 검증했다. 추가8cap 영향을 기존 승인과 대조했고
+새 source/key/journal/회계·native task/unit/GPU·host 쓰기는 없다. UID Pod1 정리/원문 보존이다.
+제품/TEST 변경0·v367429/429는 이전 동일 소스 증거·이번 localpytest/전체RC0·실제 CPU/GPU 미수용이다.
+다음 same 중앙/source/Owned/LWS full CPU 연결/복구 → GPU 정산/멀티노드 → 동일 offline P2 → P3/RC다.
+
 ## v0.367 같은 graph 검사의 시점 보정
 
 [설계](runtime-prestore-member-graph-v0367.md)/[검증](../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).

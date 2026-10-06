@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.368 우선 상태
+
+[설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).
+명시 native10+PTRACE/RO host root/RW parent의 actual 접근·세 effective cap 거절/복원·original
+view/FD 복원을 통과했다. UID Pod1 정리·원문 보존·제품/TEST 변경0·이번 localpytest/전체RC0이다.
+중앙 Unknown user-LWS 취소/기한 경과·독립 source/연결0·노출 tenant1/usage·ledger0는 유지한다.
+
+다음 필수 **P1-O3**: 독립 original source/Owned 복구·현재 중앙 권한과 same 적격 LWS의 실제 v5
+ingress/lease/CNI/native/OS/signed first/full CPU/deadline/단절/전체 manager 복원/철회/경쟁/부하 →
+GPU·같은 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 동일 offline P2 공식 여정 → 실제
+P3 복구/RPO/RTO·고정 전체 RC다. 이번 접근 성공을 취소 실행의 admission/새 authority로 바꾸지
+않으며 Unknown 강제 해제/새 tenant·project 우회·같은 승인 반복 없음·첫 배포판 미완료다.
+
 ## v0.367 우선 상태
 
 [설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).

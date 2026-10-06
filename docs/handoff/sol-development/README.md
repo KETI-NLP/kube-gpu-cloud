@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.367 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+**최신 검증 v0.368 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).
+same isolated Pod의 명시 native10+PTRACE 접근/세 effective cap early deny/복원·original view/FD 복원을
+통과했다. 영향 대조·known UID Pod1 정리/fresh 부재·원래44artifact/root/v365 pair/원문 보존·현재
+제품/worker/OIDC Ready다. 중앙 READ ONLY Unknown1/독립 출처0/usage·ledger0이며 CPU/GPU 수용은 아니다.
+제품/TEST 변경0·이번 localpytest/전체수집/native suite/wheel build0·v367429/429·9,643 수집만·offline
+7/31/27/585는 이전 동일 소스 증거다. 다음 P1-O3 source/Owned/current/same LWS full CPU/복구 →
+GPU 비영 중앙 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC·같은 승인 반복 없음·첫 배포판 미완료다.
+
+**이력 개발 v0.367 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
 같은 Pod/LWS graph를 원래 store 전 CNI metadata 결합에도 적용한다. same lease/중앙/lost·Owned/

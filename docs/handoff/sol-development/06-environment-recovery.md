@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.368 명시 native cap 영향·접근 Pod 정리
+
+[설계](../../design/runtime-native-access-live-v0368.md)/[검증](../../evidence/runtime-native-access-live-v0368-2026-10-06.json).
+native10+PTRACE 명시11cap은 file/신호/user/cap/device-node 접근 영향이 있다. 같은 isolated pilot
+승인과 비교한 이번 효과는 original cgroup view 및 calling-thread effective cap 변경/복원뿐이다.
+privileged helper RW/setns 우회·native task/OS unit/GPU·source/key/journal·host 쓰기0다. known UID
+8ce285c3-e0a0-4fd0-90e4-2026cc60861f Pod1만 정리/fresh 부재·44artifact/root/v365 pair/log/receipt/
+빈 stage·actual image350/nodepayload9b8e9c8 보존이다. 중앙 Unknown/독립 출처0/usage·ledger0를
+유지하며 접근 성공/Pod 부재를 fence/물리 반환으로 해석하지 않는다. 보존35DB·credentials 변경0다.
+다음 original source/Owned/current/same LWS 실제 full CPU/복구 → GPU 중앙 정산/멀티노드 → P2/P3/RC다.
+
 ## v0.367 지정 custody 부재와 원래 CNI 보존
 
 [설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
