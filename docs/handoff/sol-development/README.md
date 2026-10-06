@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.362 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+**최신 개발 v0.363 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).
+명시 승인으로 exact-combination 차단을 해소하고 실제 original cgroup 진입/복원·최신 installer kernel
+capture·Cap0 daemon Version/같은 socket pidfd·original child exit0를 통과했다. 최신 두 module은
+exact wheel bytes 메모리 실행이며 node site-packages는 그대로다. root/state/log/receipt·44artifact를
+보존하고 Pod UID만 정리했다. 관련164/164·전체9,577 수집만·제품/TEST 변경0다.
+다음 P1-O3 same LWS/source/sole creator/CNI/native/OS/signed first/restore/full CPU/실패·경쟁·복구
+→ 실제 GPU/LWS 비영 중앙 정산/멀티노드 → 동일 offline P2 → P3 실제 복구/전체 RC. 첫 배포판 미완료다.
+
+**v0.362 이력 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
 원래 view의 kernel PID1/controller 전후 신원·독립 boot/ELF/current를 기존 installer에 연결해 수작업

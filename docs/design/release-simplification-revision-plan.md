@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.363 승인 해소·실제 original-view/daemon 입력 수용
+
+[설계](runtime-original-view-live-v0363.md)/[검증](../evidence/runtime-original-view-live-v0363-2026-10-06.json).
+사용자의 exact 조합 승인 뒤 실제 cgroup 진입/복원·installer kernel capture·Cap0 daemon/Version·같은
+peer pidfd·original exit0를 통과했다. 신원 검증 완화·새 key/journal/회계·helper 권한 우회는 없다.
+기존 actual image350/nodepayload9b8e9c8에서 최신 두 wheel module을 메모리 실행한 결과다.
+새 root/state/log/receipt는 보존하고 known UID Pod만 정리했다. 관련164/164·전체9,577 수집만이다.
+다음 same LWS/source/sole creator/CNI/native/OS/signed 복구/full CPU → GPU 비영 중앙 정산/멀티노드
+→ 동일 offline P2 → 실제 P3/고정 전체 RC. 첫 배포판은 미완료이며 같은 승인 반복은 하지 않는다.
+
 ## v0.362 원래 kernel 신원의 수작업 조립 제거
 
 [설계](runtime-sandbox-kernel-capture-v0362.md)/[검증](../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).

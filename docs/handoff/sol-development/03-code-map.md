@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.362 기존 installer의 원래 kernel capture 연결
+## v0.363 실제 원래 입력 연결 지도
+
+[설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).
+제품/TEST 변경0. exact 공식 wheel의 `runtime_cgroup_view` → 실제 cgroup-only entry/current →
+`OriginalSandboxInstaller.capture_original` → 원래 PID1/controller 입력·Root0700 private root/state →
+기존 pair Cap0 daemon/private socket Version·peerpidfd77 → original child held-pidfd 종료 →
+원래 thread view 복원/2FD close를 검증했다. 최신 두 module은 node 메모리 실행이며 설치 payload는
+9b8e9c8 그대로다. 아직 source owner/creator/native/OS/signed service 권위를 조립한 것은 아니다.
+
+## v0.362 이력 기존 installer의 원래 kernel capture 연결
 
 [설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
 `runtime_sandbox_installation.OriginalSandboxInstaller.capture_original` → entered exact

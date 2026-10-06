@@ -1,4 +1,30 @@
-# v0.362 현재 상태 — 원래 kernel view와 기존 installer 연결
+# v0.363 현재 상태 — 실제 original-view·설치기·daemon gate 통과
+
+2026-10-06 KST, 기준 `5551677`, DB schema062.
+[설계](runtime-original-view-live-v0363.md)/[검증](../evidence/runtime-original-view-live-v0363-2026-10-06.json).
+사용자의 hostPID·Pod-only AppArmor Unconfined·SYS_CHROOT/SYS_PTRACE/SYS_ADMIN·RO host root/RW
+platform-parent 명시 승인으로 이전 exact-combination 차단을 해소했다. 현재 환경/권한/영향을 재대조해
+새 격리 Pod에서 실제 cgroup-only 진입·최신 installer의 원래 kernel 신원 capture·CapEff0 전용 daemon
+기동·같은 socket peer/pidfd77·Version RPC·original child pidfd stop/terminal exit0·원래 view/FD 복원을
+통과했다. 기존 helper RW/setns 우회0·ptrace/native Create/GPU/unit 요청0이다. 같은 승인 반복 없음이다.
+
+관련5파일 **164 수집/164 실행/164 통과**, 전체386파일 **9,577 수집만**·전체 RC 미실행,
+static4/mypy2(import skip)·보호63/11/45/native59/history·same fixture own 잔여0다. 제품/TEST 변경0·
+이번 full wheel/새 native pair/ARM 재실행0이며 v362 offline7/31/27/584는 이전 동일 소스 증거다.
+actual 제품 image350/node 설치payload9b8e9c8 그대로, 최신 agent 두 module만 exact wheel bytes로
+메모리 실행했다. node site-packages upgrade/새 전체 node 배포 수용이 아니다.
+
+새 node root/state Root0700·원래 log/receipt·empty stage는 보존했다. Pod known UID만 정리하고 별도
+fresh 부재 검사·44artifact/Python/runc/CNI/원래 PID1 보존·두 node/제품4/OIDC Ready를 확인했다.
+ordinary RKE2/CNI/unit/RBAC/Secret/DB/GPU·보존35DB·Unknown/Credit/slot 변경0이며 종료/부재는
+GPU 반환이나 fence 증거가 아니다. 실제 OS 입력·daemon 호환성 수용이지 사용자 CPU/GPU 수용은 아니다.
+
+다음 필수 **P1-O3**: same 중앙 LWS/source/sole creator/CNI/original native/OS/기존 signed first/restore
+연결·full CPU/absolute deadline/단절/전체 manager 복원/철회/경쟁/부하 → 실제 GPU/LWS 비영 중앙 정산/
+멀티노드 → 동일 offline P2 공식 사용자 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC.
+첫 팀 배포판 미완료·목표 계속 진행이다.
+
+# v0.362 이력 — 원래 kernel view와 기존 installer 연결
 
 2026-10-06 KST [추가 권한 차단 재검사](../evidence/runtime-pilot-permission-blocked-audit-2026-10-06.json):
 v361 create 자동 보안검토 거절 → v362 독립 kernel capture 연결 완료 → 현재 같은 권한 조합의 명시

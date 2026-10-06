@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.362 우선 상태
+## v0.363 우선 상태
+
+[설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).
+exact 권한 조합은 사용자가 명시 승인했고 이전 차단은 해소됐다. 실제 original cgroup 진입/복원·최신
+installer kernel capture·private Cap0 daemon Version/peer pidfd/original exit0 입력 gate를 통과했다.
+관련164/164·전체9,577 수집만·첫 배포판 미완료다. 이전 승인 대기 문장은 아래 시점의 이력이다.
+
+다음 필수 **P1-O3**은 같은 중앙 LWS member·concrete source/sole creator·canonical CNI·original
+native/OS·기존 signed first/restore custody를 actual runtime에 연결하는 것이다. full CPU/absolute
+deadline/단절/전체 manager 복원/철회/경쟁/부하 → 실제 GPU allocation/fence/Open·같은 LWS 비영
+중앙 정산/멀티노드·진척/ETA/중지/drain → 동일 offline P2 공식 API/CLI/worker 사용자 여정 →
+P3 실제 복구/RPO/RTO·고정 전체 RC가 남는다. 기존 root/state/log/receipt·설치 payload는 보존하며
+최초 절차를 덮어쓰기/새 기원으로 채택하지 않는다. 같은 승인 반복·선택 기능/별도 회계기 추가 없음이다.
+
+## v0.362 이력 우선 상태
 
 2026-10-06 [재개 조건 감사](../../evidence/runtime-pilot-permission-blocked-audit-2026-10-06.json):
 원래 view/기존 installer 연결은 local 완료했으나 actual P1-O3의 새 hostPID/Unconfined/

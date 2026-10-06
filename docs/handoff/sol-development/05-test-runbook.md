@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.362 기존 installer kernel capture 시험
+## v0.363 실제 original-view/daemon 및 관련 재검증
+
+[설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).
+private `/tmp/gp363.yq0lOH3J`의 runtime72(view33/capture16/installer23)+release92 =
+비중복5파일164 수집/실행/통과·실패/오류/skip0다. whole386파일9,577은 수집만·전체 RC 미실행,
+static4/mypy2(import skip)·보호63/11/45/native59/history·same fixture own 잔여0를 확인했다.
+실제 original namespace/capture·Cap0 daemon/Version/같은 peerpidfd·original child terminal exit0·
+thread view/FD 복원 원문을 별도 보존했다. node 44artifact/원래 Python/runc/CNI·원래 로그 보존,
+known UID cleanup 뒤 fresh Pod 부재/제품4/OIDC·두 node Ready도 확인했다. Version/exit/부재는
+native/OS deadline/GPU 반환/LWS 정산 수용이 아니다. 이번 full wheel/새 pair/ARM 재실행0,
+v362 offline7/31/27/584를 이전 동일 소스 증거로 참조한다. 실제 source/signed full CPU·실패/복구/
+철회/경쟁/부하 → GPU/LWS 비영 정산·멀티노드 → 동일 offline P2 → P3/전체 RC가 다음 시험이다.
+
+## v0.362 이력 기존 installer kernel capture 시험
 
 [설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
 최종 `/tmp/gp362final.XmxGCV5t` source2 freeze/원래 개발 fixture host original terminal은 신규 capture16/

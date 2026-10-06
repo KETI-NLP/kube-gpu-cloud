@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.362 capture 입력과 service/view 수명 연결
+## v0.363 승인된 실제 진입·복원과 보존 상태
+
+[설계](../../design/runtime-original-view-live-v0363.md)/[검증](../../evidence/runtime-original-view-live-v0363-2026-10-06.json).
+hostPID/Pod-only AppArmor Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO host root/RW
+platform-parent는 명시 승인됐다. 새 Pod에서 한 thread의 cgroup view만 진입/복원했고 기존 helper
+RW/setns 우회0다. Cap0 original daemon child는 original held pidfd로 종료·terminal exit0를 확인했다.
+known UID Pod만 정리했으며 node prefix/44artifact·새 Root0700 root/state·Root0600 log/receipt·빈
+Root0755 stage-v0363·기존 capsule/cache/원문은 보존한다. root/state가 이제 존재하므로 최초 절차를
+지워 재실행하지 않는다. node 설치 payload9b8e9c8/site-packages 그대로이고 두 최신 module만 메모리
+실행했다. source/signed key/journal/custody·OS unit/native/GPU 요청은 없다. 일반 RKE2/CNI/unit/
+RBAC/Secret/DB/GPU·Unknown/Credit/slot·보존35DB 변경0다. 종료/부재는 GPU 반환/fence가 아니다.
+
+## v0.362 이력 capture 입력과 service/view 수명 연결
 
 [설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
 `capture_original`은 이미 준비한 view의 kernel 신원을 읽기만 한다. 운영자는 view 진입 뒤 원래
