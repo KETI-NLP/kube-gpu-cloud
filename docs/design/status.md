@@ -1,4 +1,37 @@
-# v0.358 현재 상태 — 전용 runtime offline 설치 입력물
+# v0.359 현재 상태 — 실제 격리 offline 설치 bootstrap
+
+2026-10-06 KST, 기준 `8c4a68f`, DB schema062.
+[설계](runtime-pilot-install-v0359.md)/[검증](../evidence/runtime-pilot-install-v0359-2026-10-06.json).
+표준 라이브러리 bootstrap의 immutable capsule/독립 SHA·Root/private prefix·O_EXCL/fsync·부분 출력
+보존/재호출 거절·fresh offline 설치를 구현했다. 기존 release probes를 AST/상수 동일한 packaged
+module로 옮겨 개발 전용 packaging/script 의존을 제거했다. 새 dependency/key/authority journal/회계는 없다.
+실제 실패414·packaging import·sys/json 누락·readOnly /tmp image 검증을 원문 보존/보정했다.
+관련9파일 **309 수집/309 실행/309 통과**(신규33 한 번)이며 이전 source305/307/308 통과는 별도다.
+전체384파일 **9,528은 수집만**·전체 RC 미실행이다. 최종 소스4파일은 original 시험/빌드 종료 뒤 불변이다.
+
+같은 승인 nohost/GPU0/capALLdrop/noToken/readOnlyRootFS Pod의 private emptyDir에 실제 offline7wheel/
+31dependency·fresh wheel-only583payload/console27·원래 image 전체 검증을 통과했다. 같은 UID의 실제
+설치기 재호출은 거절되고 artifact44/Python-cache inode가 불변이었다. daemon 최초 기동은 upstream의
+hard-coded `/run/containerd` 생성으로 exit1이었다. 원문/원래 child terminal을 보존하며 receipt exit0을
+serve 성공으로 표시하지 않는다. Pod-local16Mi emptyDir로 격리한 새 UID에서 같은 설치·재호출 거절·
+actual paired daemon 기동/Version RPC를 통과했다. cap0/NoNewPrivs1·child ELF/socket inode를 확인하고
+원래 child pidfd 종료/terminal exit0·원문을 보존했다. container/task/Create/GPU 호출0이다.
+ordinary host runtime/CNI·제품 API/worker3·RBAC·Secret·PVC·DB·GPU 설정은 변경하지 않았다.
+trial5개는 각 known UID 조건으로 정리하고 현재 namespace 목록에서 부재를 확인했다. 이는 Pod 정리
+확인일 뿐 물리 반환/fence 증명이 아니다. 실제 제품 API/worker3·OIDC와 두 노드는 Ready다.
+
+static4/mypy3(import graph skip)·offline7/31/27/583·보호63/11/45/native59/history 보존·same fixture host
+own pytest/새 /tmp PG/native 잔여0다. native pair는 v357 unchanged 재사용이며 새 build/race/ARM 실행이
+아니다. 개발 filesystem 가용0은 보호 자료와 무관한 ignored uv cache 약533MiB를 recoverable /tmp 이동/
+symlink로 해결했다. 삭제0이며 /tmp cache 복구 조건을 환경 문서에 기록한다. 보존35DB 기동/migrate0다.
+
+다음 필수 P1-O3은 같은 중앙 사용자 LWS member·source owner/concrete sole creator·canonical CNI·
+original native/OS와 signed first/restore custody를 actual 전용 runtime에 연결하여 full CPU/단절/전체
+manager 복원/철회/경쟁/부하를 검증하는 것이다. 이어 GPU allocation/fence/Open·같은 LWS 비영 정산/
+멀티노드 → 동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC다. 설치/Version 성공을
+native/OS/GPU 권위로 올리지 않는다. 같은 승인 반복 없음·선택 기능 없음·첫 팀 배포판 미완료다.
+
+## v0.358 이력 — 전용 runtime offline 설치 입력물
 
 2026-10-06 KST, 기준 `c0a5f67`, DB schema062.
 [설계](runtime-pilot-inputs-v0358.md)/[검증](../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).

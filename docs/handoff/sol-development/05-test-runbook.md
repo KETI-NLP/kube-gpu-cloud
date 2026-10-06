@@ -1,5 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.359 실제 설치 실패·최종 source 고정 재검증
+
+[설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).
+`/tmp/gp359.WHgUsZT7`, `/tmp/gp359final.PUQZbgYp`, `/tmp/gp359accepted.8YrOjUZb`의 이전 source별
+305/307/308 통과와 actual414/import/sys/json/image 실패 원문을 보존한다. 마지막 소스4파일 pin은
+`/tmp/gp359stable.Xocwqeo8/source.json`이다. original material177/release92/overlay40 terminal/JUnit/
+log는 **309/309**이며 신규33을 한 번 포함한다. 네 단계1229 실행 통과와 최종 unique309를 구분한다.
+whole384파일9,528은 수집만·전체 RC 미실행이다. own pytest/collect/build가 live일 때 제품/TEST를
+편집하지 않는다. 최종 byte pins·static4/mypy3(import graph skip)·offline7/31/27/583·보호63/11/45/
+native59/history·같은 fixture host own 잔여0을 확인한다. native pair는 unchanged v357 재사용이다.
+
+각 실제 trial은 current subject/cluster/ns/node/helper/known UID/cache image/Ready/restart0을 대조한다.
+restricted Pod offline 설치 성공과 source/native/OS/LWS 수용을 혼동하지 않는다. original daemon의
+exit1/log/hash와 upstream default path 원인을 보존하고 `/tmp/gp359serve.nfDg5NGU`의 Pod-local
+upstream-run16Mi emptyDir의 actual paired serve/Version RPC/cap0/NoNewPrivs1·원래 pidfd child 종료/
+terminal exit0·로그14,771bytes를 따로 기록한다. private replay SyntaxError·삭제 뒤 source-pin 실패
+terminal은 성공 합계에 넣지 않는다. 부분 설치/기존 경로를 채택하지 않으며 cleanup은 known UID 조건부다.
+
 ## v0.358 capsule 준비·최초 실패·최종 고정 재검증
 
 [설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).

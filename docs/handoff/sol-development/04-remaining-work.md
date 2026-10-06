@@ -1,5 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.359 우선 상태
+
+[설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).
+offline 설치 bootstrap/기존 packaged probes·신규33와 실제 restricted Pod7/31/27/583·원래 image
+전체 검증/재호출 거절까지 완료했다. 실제414/import/readonly TMPDIR 실패 원문/부분 candidate 보존,
+known UID cleanup을 기록했다. 최초 daemon exit1 hard-coded `/run/containerd`는 actual serve 실패이고
+Pod-local16Mi emptyDir로 격리한 새 UID에서 같은 source 설치·재호출 거절·actual paired serve/Version
+RPC/원래 pidfd child exit0을 통과했다. host/controller/native/OS/GPU 수용으로 올리지 않는다.
+관련309/309·전체9,528 수집만·actual 제품 image350·기존 제품/host 설정·Unknown 변경0이다.
+
+다음 미완료 필수 **P1-O3**은 같은 중앙 사용자 LWS member·source owner/concrete sole creator·
+canonical CNI·original native/OS/signed first/restore custody를 actual 전용 runtime에 연결하는 것이다.
+full CPU/native·absolute deadline·단절/전체 manager crash/Root 복원·철회/경쟁/부하 → 실제 GPU
+allocation/fence/Open·같은 LWS 비영 중앙 정산/멀티노드·진척/ETA/중지/drain → 동일 offline P2 공식
+여정 → P3 실제 장애/복구/RPO/RTO·고정 전체 RC 순이다. 설치/Version RPC는 권위가 아니다.
+같은 승인 반복·선택 기능 추가 없음·보존35DB 기동/migrate0·첫 팀 배포판 미완료다.
+
 ## v0.358 우선 상태
 
 [설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).

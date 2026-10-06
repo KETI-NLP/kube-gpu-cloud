@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.359 offline bootstrap과 실제 설치 실패 해소
+
+[설계](runtime-pilot-install-v0359.md)/[검증](../evidence/runtime-pilot-install-v0359-2026-10-06.json).
+기존 probes를 AST/상수 그대로 wheel에 묶어 개발 script/packaging을 노드 설치에 넘기지 않는다.
+STDIN bootstrap과 installer 전용 TMPDIR로 실제414/검증 import/읽기 전용 임시 경로 실패를 해결했다.
+immutable capsule·private Root prefix·O_EXCL/fsync·부분 보존·재호출 거절·원래 image/payload 검증을 유지한다.
+실제 restricted nohost/GPU0 Pod offline7/31/27/583 설치는 통과했지만 creator/native/OS 권위는 아니다.
+upstream `/run/containerd` hard-code는 host 공유 대신 Pod-local16Mi emptyDir로 격리하여 같은 source의
+실제 설치/재호출 거절·paired daemon serve/Version RPC·cap0/NoNewPrivs1·원래 pidfd child exit0을 검증했다.
+관련309/309·전체9,528 수집만·actual 제품 image350·첫 팀 배포판 미완료다. 다음 필수 P1-O3은 실제
+sole creator/source/LWS/CNI/native/OS/signed 복구 → full CPU → GPU/LWS 정산/멀티노드 → P2 → P3다.
+같은 승인 반복 없이 진행하며 불필요한 dependency·새 권위/회계·선택 기능을 추가하지 않는다.
+
 ## v0.358 설치 입력 검증과 runtime 실행 권위 구분
 
 [설계](runtime-pilot-inputs-v0358.md)/[검증](../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).

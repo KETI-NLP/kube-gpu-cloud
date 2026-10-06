@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.358 / actual 마지막 image v0.350:**
+**최신 개발 v0.359 / actual 마지막 제품 image v0.350:**
+
+[설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).
+표준 라이브러리 bootstrap·immutable capsule/독립 SHA·private Root prefix·부분 보존/재호출 거절과
+기존 AST 동일 packaged probes를 구현했다. 실제 restricted nohost/GPU0/capALLdrop/noToken Pod에서
+offline7wheel/31dependency/console27/583payload/원래 image 전체 검증과 실제 덮어쓰기 거절을 통과했다.
+414/import/임시 경로 실패 원문을 보존했다. daemon의 hard-coded `/run/containerd` exit1은 별도이며
+Pod-local16Mi emptyDir로 격리한 새 UID에서 같은 설치·재호출 거절·실제 paired serve/Version RPC/
+원래 pidfd child 종료/exit0을 통과했다. 설치나 Version은 native/OS/GPU 권위가 아니다.
+관련309/309·전체9,528 수집만·보호 자료/보존35DB 유지·제품/host 설정 변경0·첫 팀 배포판 미완료다.
+다음 필수 P1-O3은 same LWS·sole creator/source·CNI/native/OS/signed 복구 실제 연결/full CPU →
+GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC다. 같은 승인 반복 없음이다.
+
+**v0.358 이력 / actual 마지막 image v0.350:**
 
 [설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
 원래 sandbox 이미지의 실제 selected layer 누락을 확인하고 원래 bytes/digest를 보존한 설치 입력물을

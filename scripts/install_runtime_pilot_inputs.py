@@ -1,0 +1,410 @@
+"""Install independently pinned offline inputs; never create source/native rights.
+
+Bootstrap uses only the standard library. The existing release/image verifiers
+run in the freshly installed environment, never the old image/developer site.
+Existing or partial installations are retained and never adopted or overwritten.
+CLI writes only the dedicated prefix; no daemon spawn, host configuration,
+credentials, journal, keys, allocation/fence or accounting effects.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import re
+import stat
+import subprocess
+import sys
+import tarfile
+from contextlib import ExitStack, contextmanager
+from pathlib import Path
+
+PREFIX = Path("/var/lib/gpu-platform/runtime-pilot")
+PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v1"
+LIMIT = 1024 * 1024 * 1024
+SHA = re.compile(r"[a-f0-9]{64}\Z")
+
+
+class InstallationError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimePilotInstallationRejected")
+
+
+def check(value):
+    if not value:
+        raise InstallationError()
+
+
+def unique(pairs):
+    value = {}
+    for name, item in pairs:
+        check(name not in value)
+        value[name] = item
+    return value
+
+
+def identity(info):
+    return (
+        info.st_dev,
+        info.st_ino,
+        info.st_uid,
+        info.st_gid,
+        info.st_mode,
+        info.st_nlink,
+        info.st_size,
+        info.st_mtime_ns,
+        info.st_ctime_ns,
+    )
+
+
+@contextmanager
+def directory(path):
+    path = str(path)
+    check(path.startswith("/") and "\x00" not in path)
+    parts = path.split("/")[1:]
+    check(parts and all(p not in {"", ".", ".."} for p in parts))
+    with ExitStack() as stack:
+        fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        stack.callback(os.close, fd)
+        for index, part in enumerate(parts):
+            fd = os.open(
+                part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=fd
+            )
+            stack.callback(os.close, fd)
+            info = os.fstat(fd)
+            sticky = index == 0 and part == "tmp" and stat.S_IMODE(info.st_mode) == 0o1777
+            check(info.st_uid in {0, os.geteuid()} or sticky)
+            check(not info.st_mode & 0o022 or sticky)
+        yield fd
+
+
+@contextmanager
+def regular(path):
+    path = Path(path)
+    with ExitStack() as stack, directory(path.parent) as parent:
+        pin = os.open(path.name, os.O_PATH | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=parent)
+        stack.callback(os.close, pin)
+        check(stat.S_ISREG(os.fstat(pin).st_mode))
+        fd = os.open(f"/proc/self/fd/{pin}", os.O_RDONLY | os.O_CLOEXEC)
+        stack.callback(os.close, fd)
+        check(identity(os.fstat(pin)) == identity(os.fstat(fd)))
+        info = os.fstat(fd)
+        check(
+            stat.S_ISREG(info.st_mode)
+            and not info.st_mode & 0o022
+            and info.st_uid in {0, os.geteuid()}
+        )
+        check(info.st_nlink == 1 and 0 < info.st_size <= LIMIT)
+        yield fd
+
+
+def read_entry(archive, name):
+    stream = archive.extractfile(name)
+    check(stream is not None)
+    return stream.read()
+
+
+def digest(fd):
+    before = identity(os.fstat(fd))
+    os.lseek(fd, 0, os.SEEK_SET)
+    h = hashlib.sha256()
+    while raw := os.read(fd, 1048576):
+        h.update(raw)
+    check(identity(os.fstat(fd)) == before)
+    os.lseek(fd, 0, os.SEEK_SET)
+    return h.hexdigest()
+
+
+def write(fd, name, raw, mode):
+    descriptor = os.open(
+        name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, mode, dir_fd=fd
+    )
+    try:
+        view = memoryview(raw)
+        while view:
+            size = os.write(descriptor, view)
+            check(size > 0)
+            view = view[size:]
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def read_manifest(archive):
+    members: list[tarfile.TarInfo] = []
+    for member in archive:
+        check(len(members) < 128)
+        members.append(member)
+    names = [m.name for m in members]
+    check(len(names) == len(set(names)) and "manifest.json" in names)
+    check(all(m.isfile() and not m.pax_headers for m in members))
+    check(
+        all(
+            not m.name.startswith("/") and all(p not in {"", ".", ".."} for p in m.name.split("/"))
+            for m in members
+        )
+    )
+    manifest_member = archive.getmember("manifest.json")
+    check(0 < manifest_member.size <= 1048576)
+    raw = read_entry(archive, "manifest.json")
+    value = json.loads(raw, object_pairs_hook=unique)
+    check(value["contract"] == PROFILE)
+    check(
+        value["credentials_and_keys_included"] == 0
+        and value["metadata_is_not_execution_authority"] is True
+    )
+    check(value["daemon_started"] is False and value["pilot_installed"] is False)
+    check(value["architecture"] in {"amd64", "arm64"})
+    files = value["files"]
+    check(type(files) is dict and set(names) == {"manifest.json", *files})
+    fixed = {
+        "bin/containerd",
+        "bin/containerd-shim-gpu-platform-v1",
+        "bin/uv",
+        "runtime.toml",
+        "images/original-pause.tar",
+        "requirements.txt",
+    }
+    product = {
+        n
+        for n in files
+        if n.startswith("wheelhouse/product/") and n.endswith(".whl") and len(n.split("/")) == 3
+    }
+    deps = {
+        n
+        for n in files
+        if n.startswith("wheelhouse/dependencies/")
+        and n.endswith(".whl")
+        and len(n.split("/")) == 3
+    }
+    check(len(product) == 7 and deps and set(files) == fixed | product | deps)
+    for name, item in files.items():
+        member = archive.getmember(name)
+        check(type(item) is dict and set(item) == {"bytes", "sha256", "mode"})
+        check(
+            type(item["bytes"]) is int
+            and 0 < item["bytes"] <= LIMIT
+            and member.size == item["bytes"]
+        )
+        check(type(item["sha256"]) is str and SHA.fullmatch(item["sha256"]))
+        mode = 0o755 if name.startswith("bin/") else 0o600
+        check(type(item["mode"]) is int and item["mode"] == member.mode == mode)
+        check(not member.uid and not member.gid)
+    return raw, value
+
+
+def install_files(capsule, capsule_sha256, destination):
+    """Byte staging only. Hash/layout and exclusive output are NOT native rights."""
+    try:
+        check(type(capsule_sha256) is str and SHA.fullmatch(capsule_sha256))
+        destination = Path(destination)
+        with regular(capsule) as source:
+            pin = identity(os.fstat(source))
+            check(digest(source) == capsule_sha256)
+            with (
+                os.fdopen(os.dup(source), "rb") as stream,
+                tarfile.open(fileobj=stream, mode="r:") as archive,
+            ):
+                raw, manifest = read_manifest(archive)
+                # Validate every entry before consuming the destination name.
+                for name, item in manifest["files"].items():
+                    content = read_entry(archive, name)
+                    check(
+                        len(content) == item["bytes"]
+                        and hashlib.sha256(content).hexdigest() == item["sha256"]
+                    )
+                check(identity(os.fstat(source)) == pin)
+                with directory(destination.parent) as parent:
+                    os.mkdir(
+                        destination.name, 0o700, dir_fd=parent
+                    )  # Existing/partial is never adopted.
+                    with directory(destination) as output:
+                        current = os.fstat(output)
+                        check(
+                            current.st_uid == os.geteuid()
+                            and stat.S_IMODE(current.st_mode) == 0o700
+                        )
+                        write(output, "manifest.json", raw, 0o600)
+                        for name, item in sorted(manifest["files"].items()):
+                            parts = name.split("/")
+                            with ExitStack() as stack:
+                                fd = output
+                                for part in parts[:-1]:
+                                    try:
+                                        os.mkdir(part, 0o700, dir_fd=fd)
+                                    except FileExistsError:
+                                        pass
+                                    fd = os.open(
+                                        part,
+                                        os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,
+                                        dir_fd=fd,
+                                    )
+                                    stack.callback(os.close, fd)
+                                    check(
+                                        stat.S_IMODE(os.fstat(fd).st_mode) == 0o700
+                                        and os.fstat(fd).st_uid == os.geteuid()
+                                    )
+                                content = read_entry(archive, name)
+                                check(hashlib.sha256(content).hexdigest() == item["sha256"])
+                                write(fd, parts[-1], content, item["mode"])
+                                os.fsync(fd)
+                        os.fsync(output)
+                        check(
+                            os.stat(destination.name, dir_fd=parent, follow_symlinks=False).st_ino
+                            == current.st_ino
+                        )
+                    os.fsync(parent)
+            check(identity(os.fstat(source)) == pin and digest(source) == capsule_sha256)
+        return manifest
+    except Exception:
+        raise InstallationError() from None
+
+
+def install_python(destination, manifest, *, python, python_sha256):
+    """Trusted installer operation; reuse existing checks in a fresh environment."""
+    try:
+        check(Path(destination) == PREFIX and os.geteuid() == 0)
+        architecture = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
+        check(manifest["architecture"] == architecture and sys.version_info[:2] == (3, 12))
+        root = Path(destination)
+        with regular(root / "manifest.json") as fd:
+            raw = os.read(fd, 1048577)
+            check(len(raw) <= 1048576 and json.loads(raw, object_pairs_hook=unique) == manifest)
+        for name, item in manifest["files"].items():
+            with regular(root / name) as fd:
+                check(
+                    digest(fd) == item["sha256"]
+                    and stat.S_IMODE(os.fstat(fd).st_mode) == item["mode"]
+                )
+        for path, expected in [(python, python_sha256)]:
+            check(type(expected) is str and SHA.fullmatch(expected))
+            with regular(path) as fd:
+                check(digest(fd) == expected)
+        env = {
+            "PATH": "/usr/bin:/bin",
+            "LANG": "C.UTF-8",
+            "UV_OFFLINE": "true",
+            "UV_CACHE_DIR": str(root / "uv-cache"),
+            "UV_LINK_MODE": "copy",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "TMPDIR": str(root / "tmp"),
+        }
+        uv = str(root / "bin/uv")
+        environment = root / "python"
+        check(
+            not os.path.lexists(environment)
+            and not os.path.lexists(root / "uv-cache")
+            and not os.path.lexists(root / "tmp")
+        )
+        os.mkdir(environment, 0o700)  # One installer; partial attempts never re-enter.
+        os.mkdir(root / "uv-cache", 0o700)
+        os.mkdir(root / "tmp", 0o700)
+        commands = [
+            [
+                uv,
+                "venv",
+                "--offline",
+                "--allow-existing",
+                "--python",
+                str(python),
+                str(environment),
+            ],
+            [
+                uv,
+                "pip",
+                "install",
+                "--offline",
+                "--no-index",
+                "--require-hashes",
+                "--no-deps",
+                "--python",
+                str(environment / "bin/python"),
+                "--find-links",
+                str(root / "wheelhouse/dependencies"),
+                "-r",
+                str(root / "requirements.txt"),
+            ],
+            [
+                uv,
+                "pip",
+                "install",
+                "--offline",
+                "--no-index",
+                "--no-deps",
+                "--python",
+                str(environment / "bin/python"),
+                *[str(p) for p in sorted((root / "wheelhouse/product").glob("*.whl"))],
+            ],
+        ]
+        for command in commands:
+            result = subprocess.run(command, env=env, capture_output=True, timeout=120, check=False)
+            check(result.returncode == 0)
+        # Existing packaged probes, not a separately supplied development script.
+        code = """import json,subprocess,sys,tomllib
+from pathlib import Path
+from gpu_platform.entrypoints.release_install_probe import MODULES,PROBE,RUNTIME_PROBE,_validate_probe
+from gpu_platform.entrypoints.deployment import wheel_manifest
+root=Path(sys.argv[1]);manifest=json.loads((root/'manifest.json').read_bytes())
+probe=subprocess.run([sys.executable,'-I','-c',PROBE,json.dumps(MODULES), ''],capture_output=True,check=True)
+entries=_validate_probe(json.loads(probe.stdout),wheel_manifest(root/'wheelhouse/product'),manifest['dependency_wheel_manifest'])
+code="import sys,json;"+RUNTIME_PROBE.split('release = ',1)[0]+"print(json.dumps({'payload':payload},sort_keys=True))"
+result=subprocess.run([sys.executable,'-I','-c',code,json.dumps(MODULES),'',PROBE],capture_output=True,check=True)
+assert json.loads(result.stdout)['payload']==manifest['package_payload']
+for entry in entries:subprocess.run([str(root/'python/bin'/entry),'--help'],capture_output=True,check=True,timeout=20)
+from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
+reference=tomllib.loads((root/'runtime.toml').read_text())['plugins']['io.containerd.cri.v1.images']['pinned_images']['sandbox']
+image=SandboxImageApproval.from_archive(str(root/'images/original-pause.tar'),reference,manifest['architecture'])
+assert image.config_sha256==manifest['image']['config_sha256'] and image.tree_sha256==manifest['image']['tree_sha256']
+print(json.dumps({'console_entry_points':len(entries),'payload_files':len(manifest['package_payload']),'fresh_wheel_only_original_image_verified':True}))
+"""
+        result = subprocess.run(
+            [str(environment / "bin/python"), "-I", "-c", code, str(root)],
+            env=env,
+            capture_output=True,
+            timeout=180,
+            check=False,
+        )
+        check(result.returncode == 0 and len(result.stdout) <= 65536)
+        report = json.loads(result.stdout, object_pairs_hook=unique)
+        for path, expected in [(python, python_sha256)]:
+            with regular(path) as fd:
+                check(digest(fd) == expected)
+        for name, item in manifest["files"].items():
+            with regular(root / name) as fd:
+                check(digest(fd) == item["sha256"])
+        return {
+            **report,
+            "daemon_started": False,
+            "source_native_allocation_fence_rights_created": False,
+        }
+    except Exception:
+        raise InstallationError() from None
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in [
+        "capsule",
+        "capsule-sha256",
+        "python",
+        "python-sha256",
+    ]:
+        parser.add_argument("--" + name, required=True)
+    try:
+        args = parser.parse_args(argv)
+        check(os.geteuid() == 0)
+        manifest = install_files(args.capsule, args.capsule_sha256, PREFIX)
+        result = install_python(
+            PREFIX,
+            manifest,
+            python=args.python,
+            python_sha256=args.python_sha256,
+        )
+        print(json.dumps(result, sort_keys=True))
+    except InstallationError as error:
+        parser.exit(1, str(error) + "\n")
+
+
+if __name__ == "__main__":
+    main()

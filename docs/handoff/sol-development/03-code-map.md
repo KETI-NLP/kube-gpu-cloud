@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.359 실제 offline 설치 bootstrap 지도
+
+[설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).
+`scripts/install_runtime_pilot_inputs.py` stdlib CLI → strict45regular/hash/layout/nofollow FD → 새 고정
+Root/private prefix O_EXCL/fsync → same capsule uv·hash-pinned31deps/7wheel → fresh wheel-only
+`gpu_platform.entrypoints.release_install_probe` → console27/583payload/기존 원래 image 전체 검증이다.
+개발 `verify_release_install.py`는 기존 probes를 re-export하며 AST/상수는 동일하다. 신규 TEST33은
+파일/부분/실패/경쟁/재시작·exact isolated probe와 private tempfile을 검사하며 native 권위가 아니다.
+installer는 source/key/journal/daemon/native/accounting을 만들지 않는다. private actual driver의
+restricted Pod 설치·원래 daemon exit1·후속 Pod-local16Mi emptyDir의 실제 paired serve/Version RPC/
+원래 pidfd child exit0은 제품 생성/fence/LWS 정산 수용과 구분한다.
+
 ## v0.358 offline runtime 설치 입력 지도
 
 [설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).

@@ -1,5 +1,24 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.359 개발 disk·private 설치·upstream default path 복구
+
+[설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).
+backup filesystem의 비root 가용0으로 새 untracked 파일 apply가 부분 실패했다. 보호 자료와 무관한
+ignored `.local/uv-cache` 약533MiB만 `/tmp/gp359.WHgUsZT7/preserved-uv-cache`로 recoverable 이동/
+symlink했고 삭제0·가용 약558MiB를 확보했다. `/tmp` root/cache를 삭제하지 않는다. volatile cache이므로
+backup 공간 확보 뒤 원래 경로로 복구하거나 별도 새 `UV_CACHE_DIR`를 준비한다. 보존35DB·SQL/lock63·
+원본11·동결45·native59/history는 그대로이며 보존35DB 기동/migrate0다.
+
+stdlib installer는 기존/부분 prefix를 채택하지 않는다. 실제414는 실행 전, 후속 import/sys/json/
+readonly TMPDIR는 install/postprobe 실패였다. 원문/개별 source/capsule을 보존하고 새 known UID로
+검증한다. private TMPDIR·AST 동일 packaged probes가 최종 actual restricted offline 설치를 통과했다.
+최초 daemon은 private config여도 upstream이 `/run/containerd`를 생성하려다 exit1이었다. 다음 trial은
+그 경로를 Pod-local16Mi emptyDir로 격리하여 실제 paired serve/Version RPC·cap0/NoNewPrivs1·원래
+pidfd child 종료/exit0을 검증했다. 노드 경로 공유·readOnly helper RW 전환·capability/SA/
+RBAC 승격은 하지 않는다. UID cleanup/404/Version/exit/timeout은 GPU 반환/fence/Unknown 증명이 아니다.
+actual host/source owner/sole creator·원래 LWS/CNI/native/OS/signed 복구는 아직 연결해야 한다.
+기존 central usage/release·Credit/current/CAS/원자 감사·Unknown을 유지하며 같은 승인 반복은 하지 않는다.
+
 ## v0.358 원래 image 누락·입력물 복구와 실제 설치 경계
 
 [설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
