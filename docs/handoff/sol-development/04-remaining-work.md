@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.375 우선 상태
+## v0.376 우선 진단 / 제품 v0.375 유지
+
+[설계](../../design/runtime-cni-preflight-load-v0376.md)/[검증](../../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).
+actual 고정 환경/설치 Python API 확인·Pod server dry-run 통과다. 추가 NET_ADMIN/NET_RAW 임시
+Pod create는 자동 검토에서 실행 전에 거절됐다. 명시 추가 범위 질문은 응답 전이며 우회하지 않는다.
+실제 Pod/Go·CNI trial/삭제/host·network·DB·Unknown 변경0·fresh 요청 이름 부재 확인이다.
+독립 로컬 병렬74 수집/실행·73 통과/1 실패·오류/skip0·원래 모두 종료다. Publish 성공 뒤5.2초
+지연한 Finish 거절이며 최초 Publish와 동일 원인으로 단정하지 않는다. 단독 trace1/1은 별도다.
+제품/TEST/native 변경0·전체/새 offline0·보호63/11/45/native62/history 재확인이다.
+다음 **P1-O3** 병렬 실패 원인/최소 보정/실패·경쟁·재시작 시험·추가 NET 범위 승인 후 현재 환경/
+actual 제한 CNI 기술 검증·원래 source/Owned/현재 중앙 복구 → same actual CPU/GPU 비영 정산/
+멀티노드 → 동일 P2 공식 여정 → actual P3/RPO/RTO/고정 RC다. 첫 배포판 미완료·Unknown 우회 없음이다.
+
+## v0.375 이력
 
 [설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
 제한 CNI 프로파일의 제품 구현·실제 TEST kernel/exec·실패/경쟁·fresh offline 로컬 검증을

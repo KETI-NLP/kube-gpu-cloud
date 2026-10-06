@@ -1,0 +1,314 @@
+{
+  "contract": "gpu-platform-runtime-cni-preflight-load-diagnostic/v1",
+  "recorded_at_utc": "2026-10-06T12:03:54.923890+00:00",
+  "base_commit": "114d64369ad66f59e2b61c3d58106e978ee104df",
+  "diagnostic_milestone": "v0.376",
+  "product_version_unchanged": "v0.375",
+  "database_schema": 62,
+  "source_fixed": {
+    "files": 1209,
+    "manifest_sha256": "61e284b218f13950122c0d3b1e6a66426715a9fbcf72ab6798e7bb3b92fe0ddd"
+  },
+  "product_TEST_native_SQL_lock_changes": 0,
+  "actual_read_only": {
+    "preflight": {
+      "all_44_artifacts_preserved": true,
+      "original_root_pin_preserved": true,
+      "new_paths_absent": true,
+      "custody_absent": true,
+      "host_write_setns_native_unit_GPU": 0
+    },
+    "fixed_subject_cluster_node_UID_boot_helper_before_after_checked": true,
+    "python": {
+      "python": "3.12.3",
+      "os_pidfd_open": true,
+      "libc_pidfd_open": true,
+      "host_writes_namespace_network_changes": 0
+    },
+    "python_audit_at_utc": "2026-10-06T11:56:27.174930+00:00",
+    "requested_Pod_name_absent_after_rejection": true,
+    "latest_central_aggregate_not_refreshed_this_increment": "v0.375 2026-10-06T11:35:49.170063Z"
+  },
+  "prepared_not_executed_scope": {
+    "node": "workstation1",
+    "namespace": "gpu-platform-pilot-system-v0201",
+    "Pod": "runtime-cni-access-v0376",
+    "hostPID": true,
+    "hostNetwork": false,
+    "capabilities": [
+      "SYS_CHROOT",
+      "SYS_PTRACE",
+      "SYS_ADMIN",
+      "SETPCAP",
+      "NET_ADMIN",
+      "NET_RAW"
+    ],
+    "parent_mask": "0x2c3100",
+    "daemon_mask": "0x203000",
+    "daemon_inheritable_ambient": 0,
+    "NoNewPrivs": 1,
+    "pod_only_AppArmor": "Unconfined",
+    "host_root": "read-only",
+    "platform_parent": "existing RW",
+    "new_prefix": "Pod-private emptyDir 256Mi",
+    "server_dry_run_accepted": true,
+    "planned_checks": [
+      "same creator official Go Version/own stop",
+      "new anonymous child netns loopback CNI"
+    ],
+    "ordinary_Pod_creation_Kubernetes_CNI_effects_not_claimed_absent": true,
+    "actual_RunPodSandbox_native_LWS_GPU_or_settlement_accepted": false
+  },
+  "permission_review": {
+    "requested_operation": "fixed six-cap temporary Pod runtime-cni-access-v0376 create",
+    "process_started": false,
+    "cluster_create_executed": false,
+    "decision": "Rejected by permission reviewer before CreateProcess",
+    "reason": "New NET_ADMIN/NET_RAW and actual Pod creation effects require explicit scope approval; existing SYS_CHROOT/SYS_PTRACE/SYS_ADMIN approval was insufficient to the reviewer.",
+    "workaround_attempted": false,
+    "explicit_scope_question_sent": true,
+    "answer_received_at_recording": false
+  },
+  "actual_mutations": {
+    "Pod_creates": 0,
+    "Pod_deletes": 0,
+    "Go_or_CNI_trials": 0,
+    "host_network_RBAC_Secret_DB_DML_Unknown_Credit_slot_changes": 0,
+    "new_source_key_journal_or_accountant": 0,
+    "retained35DB_start_migrate": 0
+  },
+  "parallel_local_reproduction": {
+    "ended_at_utc": "2026-10-06T12:00:29.717044+00:00",
+    "wall_seconds": 196.03424196131527,
+    "source_fixed": true,
+    "cohorts": [
+      {
+        "file": "tests/test_runtime_sandbox_launch.py",
+        "exit_code": 0,
+        "collected": 29,
+        "reported_testcase_phases": 29,
+        "passed_phases": 29,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0,
+        "log_sha256": "bdc999fe48bf0f7c5a6d2cc6dc2727af9e90e99ae682cae19c7c2b009ecdaf94",
+        "xml_sha256": "9d08ad8b44504fa351357b7d01a9c84a477d744f60ac73f543fae601392a844c"
+      },
+      {
+        "file": "tests/test_runtime_daemon_supply.py",
+        "exit_code": 1,
+        "collected": 31,
+        "reported_testcase_phases": 31,
+        "passed_phases": 30,
+        "failure": 1,
+        "error": 0,
+        "skipped": 0,
+        "log_sha256": "3a171dcef9a73fd2ee9f4a872c0c930469e158e34542adce45f489bab5b50cd6",
+        "xml_sha256": "89d62b81121b659723a221b5fcf2ea15cd4d501db0bba99c42bba39544326606"
+      },
+      {
+        "file": "tests/test_runtime_cri_control_diagnostic.py",
+        "exit_code": 0,
+        "collected": 14,
+        "reported_testcase_phases": 14,
+        "passed_phases": 14,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0,
+        "log_sha256": "86036742baad55cc6be913f86d979f75798a61f0827b6fdc2af55e793cebe622",
+        "xml_sha256": "650e71fd479f49c8d0be99e56ea6e1c2216783ac5b37d12e3aad064536e3a85f"
+      }
+    ],
+    "actual_cluster_or_RC": false,
+    "initial_full_regression_failure_cause_resolved": false
+  },
+  "failure": {
+    "file": "tests/test_runtime_daemon_supply.py",
+    "case": "test_actual_local_source_publishes_same_owner_and_post_mount_first_factory[5.2]",
+    "assertion_line": 177,
+    "stage": "supply-finish after successful Publish and 5.2s silence",
+    "observed_rejected": true,
+    "same_cause_as_initial_full_Publish_failure_proven": false
+  },
+  "separate_trace_diagnostic": {
+    "collected": 1,
+    "executed": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "pytest_seconds": 38.12,
+    "TEST_instrumentation_only": true,
+    "first_operation_times_seconds": {
+      "begin": 1.9426454221829772,
+      "publish": 3.664329919964075,
+      "finish": 0.2520102709531784
+    },
+    "exception_values_locals_payload_or_credentials_retained": false,
+    "parallel_failure_overwritten_or_cause_resolved": false
+  },
+  "whole_collection_execution_or_new_offline_this_increment": 0,
+  "previous_product_collection_only": {
+    "files": 396,
+    "items": 9780,
+    "evidence_milestone": "v0.375"
+  },
+  "protected": {
+    "SQL_and_lock_preserved": 63,
+    "baseline_SQL": 53,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_source_and_manifests_unchanged": 62,
+    "historical_raw_preserved": true,
+    "retained35DB_start_migrate": 0,
+    "source_files_unchanged_during_final_checks": 1209
+  },
+  "initial_or_previous_passes_combined_with_final": false,
+  "actual_P1_CPU_GPU_P2_P3_RC_RPO_RTO_accepted": false,
+  "first_team_release_complete": false,
+  "remaining": [
+    "P1-O3 parallel Finish and initial Publish cause, minimal correction/failure/race/restart tests",
+    "explicit additional NET temporary Pod scope approval, revalidate current environment, actual bounded CNI technical trial",
+    "original eligible independent source/Owned/current central recovery and same actual LWS CPU/GPU nonzero settlement/multinode",
+    "same offline actual P2 official journey then actual P3/RPO/RTO/fixed RC"
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/source.json",
+      "sha256": "61e284b218f13950122c0d3b1e6a66426715a9fbcf72ab6798e7bb3b92fe0ddd"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/final-source-manifest.json",
+      "sha256": "61e284b218f13950122c0d3b1e6a66426715a9fbcf72ab6798e7bb3b92fe0ddd"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/preflight.json",
+      "sha256": "57906c406a1bc9c5f45692e1b33e9ed1a0afafa4c197b2fb68abff6670e1938d"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/preflight-scope.json",
+      "sha256": "47c040006db709ec70449dc0159b4777c5e51f34e314946dfba779e56687bccb"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/preflight-exec.private.log",
+      "sha256": "53fde9f042a2582269401f12a13749a128e8e469849b689de264fc0c718713e7"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/dry-run.json",
+      "sha256": "0d918cfd46c6a46735f18884de00236ff0bb47bdddde8fb63a948518dbe85da5"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/pod-plan.json",
+      "sha256": "8376ec17c41572aaea4a7fea30c04aef5b13e161ec5608afc51024057f5abb13"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/plan-command.private.log",
+      "sha256": "89b22d0008b6a4ae9e9a0b3368cc28df6ef0244d0dd4fc6f5bd0e30819f754f3"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/plan-scope.json",
+      "sha256": "1cd809520a7a347d83d2137ce5c02dc90df00c526a64f7fcd44c93d332b2261d"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/create-review-decision.json",
+      "sha256": "296a71fc3dee686b289bc62477f2a41e9ed98ff5dc132c63a292595a67a34907"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/python-audit.json",
+      "sha256": "e42fd9671ac6ecf9730792bb83b235d9ab83e3bf795f08f1e76faed4c47520cd"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/python-audit-scope.json",
+      "sha256": "cba50a0609bcf3d787ce54f15476f0dc40f9e145b6176efe14901b725782efe6"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/python-audit-exec.private.log",
+      "sha256": "d5062a26377339cedec21cc67e5edc1bcdbf4b9162122075f694895a2fa9edd2"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/cleanup-readback.json",
+      "sha256": "d4ad8773b6b3bae2e7e98d23385090a44b720aa07f7741f60993198f3e17742c"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/absent-scope.json",
+      "sha256": "1ee545ac0bff7ce7d732f273576a69a6ffa814b2e10ae6291a9b4937226537b6"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-start.json",
+      "sha256": "72d1af9cabbd3e52ec1a06962e201f3e22a3089423d76208b8ccb0b2297762a7"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-terminal.json",
+      "sha256": "1227713d9d6bb7132fcd7b623b041d32c48e2a13940ca9112431ee3c07f9f92c"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-0.log",
+      "sha256": "bdc999fe48bf0f7c5a6d2cc6dc2727af9e90e99ae682cae19c7c2b009ecdaf94"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-0.xml",
+      "sha256": "9d08ad8b44504fa351357b7d01a9c84a477d744f60ac73f543fae601392a844c"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-1.log",
+      "sha256": "3a171dcef9a73fd2ee9f4a872c0c930469e158e34542adce45f489bab5b50cd6"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-1.xml",
+      "sha256": "89d62b81121b659723a221b5fcf2ea15cd4d501db0bba99c42bba39544326606"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-2.log",
+      "sha256": "86036742baad55cc6be913f86d979f75798a61f0827b6fdc2af55e793cebe622"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel-2.xml",
+      "sha256": "650e71fd479f49c8d0be99e56ea6e1c2216783ac5b37d12e3aad064536e3a85f"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/trace-finish.json",
+      "sha256": "bf84444a35deffcf057b483ebee7a9a6be8ce4017e256b71a9b61fd177469891"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/trace-finish.log",
+      "sha256": "0e40f01f8a630b3ef5c200ba2115f32fb660d8406069fa0d98ceb2b6fcd81272"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/trace-finish.xml",
+      "sha256": "e42ebb97316f81897d5752f72f1d907c578746ce6d57b32c8a7f0cfd3247af34"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/protected-validated.json",
+      "sha256": "e542e5b557c763be0f48d982d2482068743bc2a7c705f5bdaab8eb7f941de15e"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/pilot.py",
+      "sha256": "8479d6a824b4c29e385621e6c80d125494d58976aa2fc0a8006b9ec206d510b1"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/node_trial.py",
+      "sha256": "f919131fd6bbf4429661b9371ce4534717254dd878c695bf28c826638400cf36"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/python_audit.py",
+      "sha256": "ed1b088ce325dbc71d354df7ab82b37ba76eac26f54b577ae32194c9f03eb81c"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/parallel_reproduction.py",
+      "sha256": "82c4c3ce4955641d09194123b0023a2a3fffcba443821b996be522c6ab37d74f"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/trace_finish.py",
+      "sha256": "6d61b65a9ec61ce8eb18a6c7502b91cfa22320ef596ff18b7c3167d235633e7c"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/protected.py",
+      "sha256": "fc69986fc58c62ae5faa6f4a64386903f7cf149e16ef0617fbc4c767e6cbf310"
+    },
+    {
+      "path": "/tmp/gp376.7DS2F4Pv/evidence.py",
+      "sha256": "929dc365f5eff6cbb362cf6c76ce136066b9119651fd374abedb37bfab93b9e9"
+    }
+  ]
+}

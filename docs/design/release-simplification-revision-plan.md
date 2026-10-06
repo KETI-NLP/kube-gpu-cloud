@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.376 환경 확인과 실패의 원인 미확정 보존
+
+[설계](runtime-cni-preflight-load-v0376.md)/[검증](../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).
+제품 v0.375를 유지하며 실제 Python pidfd 지원·고정 환경/입력·server dry-run을 확인했다.
+추가 NET 권한의 actual Pod 생성은 자동 검토에서 거절됐고 우회하지 않았다. 기존 승인 조합을
+반복 질문한 것이 아니라 새 NET 범위를 설명했으며 응답 전 실제 trial0이다. 독립 병렬74 실행/
+73 통과·1 Finish 실패와 단독 trace1/1을 별도로 보존했다. 제품 조건/timeout/회계/권위를 완화하거나
+단독 통과를 부하 문제 해결로 올리지 않는다. 실제 source/Owned/current·same CPU/GPU → P2/P3/RC
+순서와 첫 배포판 미완료를 유지하며 선택 기능/새 회계기/Unknown 우회 없이 원인을 추적한다.
+
 ## v0.375 무권한 진단과 실제 CNI 실행 권한의 분리
 
 [설계](runtime-daemon-cni-privilege-v0375.md)/[검증](../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).

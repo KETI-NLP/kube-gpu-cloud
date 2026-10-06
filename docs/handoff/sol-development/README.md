@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.375 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 진단 v0.376 / 제품 v0.375 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-cni-preflight-load-v0376.md)/[검증](../../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).
+실제 고정 환경/설치 Python pidfd 지원·server dry-run을 확인했다. 추가 NET 권한의 임시 Pod
+생성은 자동 검토에서 실행 전에 거절됐으며 우회하지 않았다. actual create/Go·CNI trial/삭제0이다.
+고정 source1,209 병렬74 수집/실행·73 통과/1 Finish 실패·오류/skip0·원래 모두 종료, 단독 trace1/1은
+별도다. 제품/TEST/native/DB/Unknown 변경0·이번 전체/새 offline0·첫 배포판 미완료다. 다음 P1-O3
+병렬 실패 원인/최소 보정·추가 범위 승인 후 actual CNI·원래 source/Owned/current → same CPU/GPU → P2/P3/RC다.
+
+**이력 v0.375 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
 기존 원래 daemon 기동에 고정 CNI3cap/정확 bounding/I/A0·NNP1 프로파일을 연결했다. 기본

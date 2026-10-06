@@ -1,4 +1,25 @@
-# v0.375 현재 상태 — 원래 daemon의 제한 CNI 프로파일·설치 검증
+# v0.376 현재 진단 — CNI preflight·병렬 Finish 실패 보존
+
+2026-10-06 KST, 제품 `114d643`/v0.375 유지, DB schema062.
+[설계](runtime-cni-preflight-load-v0376.md)/[검증](../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).
+같은 actual subject/cluster/node UID·boot/helper·설치44/root pin을 읽기 전용으로 확인했다.
+고정 임시 Pod server dry-run은 통과·설치 Python3.12.3의 os/libc pidfd API는 지원한다.
+추가 NET_ADMIN/NET_RAW의 Pod create는 자동 권한 검토에서 프로세스 시작 전에 거절됐다.
+새 질문의 추가 범위 응답은 아직 없으며 우회하지 않는다. actual Pod create/Go·CNI trial/삭제0,
+fresh API에서 요청 이름 부재를 확인했다. host/network/DB/Unknown 변경0·반환/fence 주장0이다.
+
+고정 source1,209의 독립 병렬3파일 **74 수집/실행·73 통과·1 실패**·오류/skip0·원래 모두 종료다.
+launch29/29·diagnostic14/14·supply30/31이다. Publish 성공 뒤5.2초 지연한 Finish가 거절됐다.
+같은 사례 단독 trace 진단1/1은 별도이며 합산하거나 원인 해결로 해석하지 않는다. 제품/TEST/
+native/SQL/lock 변경0·보호63/11/45/native62/history 재확인·이번 전체 수집/전수/새 offline0이다.
+이전 v0.375 전체9,780은 수집만·346/346/offline은 이전 증거다. 중앙 마지막 actual 집계는
+v0.375의11:35:49 UTC 적격0/Unknown1이며 이번 interpreter 조회로 갱신하지 않는다.
+다음 **P1-O3**: 새 병렬 Finish/최초 Publish 원인 추적·최소 보정/실패·경쟁·재시작 시험,
+추가 범위 승인 후 현재 환경 재확인/제한 actual CNI 시험과 원래 적격 source/Owned/중앙 복구 →
+same LWS actual CPU/GPU 비영 정산/멀티노드 → 동일 P2 여정 → actual P3/RPO/RTO·고정 RC다.
+Unknown/새 tenant·DB 우회/선택 기능 없음·첫 배포판 미완료다.
+
+# v0.375 이력 — 원래 daemon의 제한 CNI 프로파일·설치 검증
 
 2026-10-06 KST, 기준 `0f83ef6`, 제품 소스 v0.375, DB schema062.
 [설계](runtime-daemon-cni-privilege-v0375.md)/[검증](../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
