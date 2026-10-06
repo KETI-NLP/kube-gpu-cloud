@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.383 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.384 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-gpu-plan-creator-v0384.md)/[검증](../../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
+원래 pre-CID 계획/store 원문과 같은 creator GPU lease·검증된 최초 OCI bundle을 연결했다.
+같은 plan/held handle/listener/단일 builder 재시작과 변조·실패 후 소모를 유지한다.
+관련295 수집/실행/통과·원래 두 프로세스 종료/소스 불변·새 설치16/16·module307 prefix를 확인했다.
+전체9,902는 수집만이다. fresh offline 공식 로컬 여정/복구와
+정적·보존 검사는 통과했으며 actual GPU/P2/P3/RC 증거로 올리지 않는다.
+다음 P1-O3 실제 issuer/current provider·운영 CRI 구현/시험 → same 실제 GPU 독립 집행/반환/
+비영 정산·멀티노드 → 동일 P2/P3·고정 RC다. 첫 배포판 미완료·actual/보존35DB 변경0이다.
+
+**이력 개발 v0.383 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-gpu-creator-lease-v0383.md)/[검증](../../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
 GPU application도 원래 CPU creator/daemon의 metadata/RPC lock을 공유한다. typed target/held

@@ -49,7 +49,7 @@ def target(tmp_path):
 
 
 @contextmanager
-def enrollment_setup(planned, *, self_peer=False, fresh_origin=False):
+def enrollment_setup(planned, *, self_peer=False, fresh_origin=False, coordinated=False):
     genesis, _, _, _, _, _, args = planned
     with tempfile.TemporaryDirectory(prefix="gp-enroll-", dir="/tmp") as directory:
         with c.installed(genesis) as (unused, launch_listener, launch_path, receipt):
@@ -81,6 +81,20 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False):
                     listener.setblocking(False)
                 original = c.command(genesis[4], operation="approved")
                 calls, hooks, built = [], [lambda *_: None], []
+                factory, handoff, coordinator = genesis[2], genesis[1], None
+
+                template = {
+                    k: v for k, v in genesis[1]["allocation"].items() if k != "container_id"
+                }
+                if coordinated:
+                    from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
+
+                    coordinator = OriginalDaemonCreator(creator, daemon, genesis[0].scope)
+                    lease = coordinator.application_plan(
+                        genesis[0].binding, template, genesis[0].start_before
+                    )
+                    factory = dict(factory, creation_lease=lease)
+                    handoff = dict(handoff, creation_lease=lease)
 
                 def build(target, allocation):
                     calls.append((target, allocation))
@@ -100,8 +114,8 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False):
                             namespaces=endpoint.namespaces,
                         ),
                         membership=member_fixture(target)[0],
-                        handoff=genesis[1],
-                        factory=genesis[2],
+                        handoff=handoff,
+                        factory=factory,
                         runtime_environment=args["runtime_environment"],
                         archive=args["archive"],
                         caller_executable_sha256=unused.caller_sha,
@@ -129,15 +143,12 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False):
                     built.append(member)
                     return member, owner
 
-                template = {
-                    k: v for k, v in genesis[1]["allocation"].items() if k != "container_id"
-                }
                 plan = module.OriginalDaemonMemberPlan(
                     genesis[0].binding,
                     template,
                     genesis[0].start_before,
                     build_member=build,
-                    creation_lease=genesis[2]["creation_lease"],
+                    creation_lease=factory["creation_lease"],
                     creator=creator,
                     daemon_handle=daemon,
                     source_root=str(records),
@@ -158,6 +169,8 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False):
                     supply_f.command(genesis, "supply-finish")  # original fixture connection only
                     owner.close()
                     plan.close()
+                    if coordinator is not None:
+                        coordinator.close()
                     for member in built:
                         if (
                             member.control is not None

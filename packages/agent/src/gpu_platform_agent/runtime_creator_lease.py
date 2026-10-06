@@ -8,12 +8,17 @@ discovery, credentials, journal, timeout, retry, native cancel or owned cleanup.
 import os
 import threading
 from contextlib import contextmanager
+from dataclasses import dataclass, replace
 
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import runtime_allocation as allocation
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget, SandboxSourceTarget
-from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
+from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
+from gpu_platform_agent.strict_json import decode_json
 
 
 class CreatorLeaseError(ValueError):
@@ -27,6 +32,27 @@ def check(value):
 
 
 _MEMBER = object()  # Construction marker, NOT a credential or authority.
+
+
+@dataclass(frozen=True, repr=False)
+class _ApplicationPlan:
+    """Private pre-CID metadata identity; never an allocation/source fact."""
+
+    binding_json: bytes
+    allocation_json: bytes
+    start_before: object
+    scope: NodeScope
+
+    @property
+    def sha256(self):
+        return digest(
+            {
+                "profile": "gpu-platform-original-application-creation-plan/v1",
+                "binding": decode_json(self.binding_json, "original binding"),
+                "allocation_plan": decode_json(self.allocation_json, "original plan"),
+                "start_before": aware(self.start_before).isoformat(),
+            }
+        )
 
 
 class OriginalDaemonCreator:
@@ -113,6 +139,31 @@ class OriginalDaemonCreator:
         check(type(target) is RuntimeTarget and target.scope == self.scope)
         return OriginalGPUCreationLease(self, target, _seal=_MEMBER)
 
+    def application_plan(self, binding, allocation_plan, start_before):
+        """Retain ONE pre-CID lease before authenticated original enrollment.
+
+        No CID, allocation fact, positive current or extra daemon/lock. Callers
+        route original creator IO through this same lease's rpc() and retain it
+        across metadata-worker restarts; whole-owner recovery stays separate.
+        """
+        self.current()
+        try:
+            check(type(binding) is WorkloadBinding and binding.runtime_class is not None)
+            check(len(binding.nodes) == 2 and binding.queue is not None)
+            value = allocation.intent_plan(decode_json(canonical(allocation_plan), "plan"))
+            check(value["attempt_id"] == str(binding.attempt_id))
+            check(value["node_uid"] == str(binding.nodes[value["rank"]].uid))
+            check(binding.issued_at <= aware(start_before) < binding.deadline)
+            ref = _ApplicationPlan(
+                canonical(binding.model_dump(mode="json")),
+                canonical(value),
+                aware(start_before),
+                NodeScope(str(binding.cluster_uid), value["node_uid"], value["boot_id"]),
+            )
+            return OriginalGPUPlanCreationLease(self, ref, _seal=_MEMBER)
+        except Exception:
+            raise CreatorLeaseError() from None
+
     def close(self):
         """Close metadata admission only, even after lost current/authority.
 
@@ -140,8 +191,13 @@ class _OriginalCreationLease:
         return type(self).__name__ + "()"
 
     def _kind(self):
-        check(type(self) in {OriginalSandboxCreationLease, OriginalGPUCreationLease})
-        return SandboxMemberTarget if type(self) is OriginalSandboxCreationLease else RuntimeTarget
+        kinds = {
+            OriginalSandboxCreationLease: SandboxMemberTarget,
+            OriginalGPUCreationLease: RuntimeTarget,
+            OriginalGPUPlanCreationLease: _ApplicationPlan,
+        }
+        check(type(self) in kinds)
+        return kinds[type(self)]
 
     def _current(self):
         self.owner._current()
@@ -239,3 +295,146 @@ class OriginalSandboxCreationLease(_OriginalCreationLease):
 
 class OriginalGPUCreationLease(_OriginalCreationLease):
     """Exact original GPU RuntimeTarget only; no CPU fallback or current grant."""
+
+
+class OriginalGPUPlanCreationLease(_OriginalCreationLease):
+    """Same retained pre-CID plan → exact original application lease.
+
+    RPC key remains the immutable plan digest. Bind is metadata only, once,
+    during original creator IO after the existing authenticated enrollment
+    stores its original receipt. No first-client adoption or new grant.
+    """
+
+    def __init__(self, owner, target, *, _seal=None):
+        self._bound = self._bound_pin = None
+        self._execution = self._execution_pin = None
+        super().__init__(owner, target, _seal=_seal)
+
+    def _current(self):
+        super()._current()
+        if self._bound is not None:
+            check(type(self._bound) is RuntimeTarget)
+            check(self._bound_pin == (self._bound, self._bound.sha256))
+            check(self._bound.scope == self.owner.scope)
+        else:
+            check(self._bound_pin is None)
+        if self._execution is not None:
+            check(self._bound is not None and type(self._execution) is RuntimeTarget)
+            check(self._execution_pin == (self._execution, self._execution.sha256))
+            check(replace(self._execution, spec_sha256="0" * 64) == self._bound)
+        else:
+            check(self._execution_pin is None)
+
+    def check_plan(self, binding, planned, start_before, creator, daemon_handle):
+        self.current()
+        check(creator is self.owner.creator and daemon_handle is self.owner.daemon_handle)
+        check(canonical(binding.model_dump(mode="json")) == self.target.binding_json)
+        check(canonical(planned) == self.target.allocation_json)
+        check(aware(start_before) == self.target.start_before)
+
+    def bind_original(self, plan, target):
+        """Called ONLY by the same original plan's existing first install path."""
+        from gpu_platform_agent.runtime_daemon_enrollment import OriginalDaemonMemberPlan
+        from gpu_platform_agent.runtime_member_graph import validate_store_receipt
+
+        check(os.getpid() == self.owner.pid)
+        with self.owner.metadata:
+            try:
+                self._current()
+                check(type(plan) is OriginalDaemonMemberPlan and plan.creation_lease is self)
+                plan.current()
+                self.check_plan(
+                    plan.binding,
+                    decode_json(plan.allocation_json, "plan"),
+                    plan.start_before,
+                    plan.creator,
+                    plan.daemon_handle,
+                )
+                check(plan.attempted and plan.target is target and type(plan.receipt) is bytes)
+                check(
+                    self.owner.active_member == self.sha256 and self.owner.active_thread is not None
+                )
+                receipt = decode_json(plan.receipt, "original store")
+                check(type(target) is RuntimeTarget)
+                validate_store_receipt(target, receipt)
+                intent = allocation.intent(
+                    decode_json(self.target.allocation_json, "plan")
+                    | {"container_id": receipt["container_id"]}
+                )
+                expected = RuntimeTarget(
+                    WorkloadBinding.model_validate(
+                        decode_json(self.target.binding_json, "binding")
+                    ),
+                    intent["group_id"],
+                    intent["allocation_id"],
+                    intent["generation"],
+                    intent["rank"],
+                    intent["boot_id"],
+                    intent["pod_uid"],
+                    intent["container_id"],
+                    "0" * 64,
+                    self.target.start_before,
+                    allocation.intent_sha256(intent),
+                    allocation.INTENT,
+                )
+                check(target == expected)
+                check(self._bound is None or self._bound == target)
+                if self._bound is None:
+                    self._bound, self._bound_pin = target, (target, target.sha256)
+                self._current()
+            except Exception:
+                self._lost = True  # Never fresh-bind after a rejected/uncertain callback.
+                raise CreatorLeaseError() from None
+
+    def bind_bundle(self, bundle):
+        """Pin the existing validated initial OCI bundle, never caller spec alone.
+
+        This is only a metadata transition within original creator IO. The
+        existing bundle/current, native and central authorizers remain required.
+        Keep the original pre-spec target valid for source/input rechecks.
+        """
+        from gpu_platform_agent.runtime_provision import InitialBundle
+
+        check(os.getpid() == self.owner.pid)
+        with self.owner.metadata:
+            try:
+                self._current()
+                check(type(bundle) is InitialBundle and self._bound is not None)
+                check(self.owner.active_member == self.sha256)
+                check(self.owner.active_thread is not None)
+                check(type(bundle.target) is RuntimeTarget)
+                check(bundle.target.spec_sha256 != "0" * 64)
+                check(replace(bundle.target, spec_sha256="0" * 64) == self._bound)
+                check(bundle.current() is bundle)
+                check(self._execution is None or self._execution == bundle.target)
+                if self._execution is None:
+                    self._execution = bundle.target
+                    self._execution_pin = (bundle.target, bundle.target.sha256)
+                self._current()
+            except Exception:
+                self._lost = True
+                raise CreatorLeaseError() from None
+
+    def _target(self, target):
+        # Plan reference is accepted for original pre-CID RPC serialization,
+        # but never as a native RuntimeTarget or permission/current result.
+        if type(target) is _ApplicationPlan:
+            return super()._target(target)
+        check(type(target) is RuntimeTarget and self._bound is not None)
+        check(self._bound_pin is not None)
+        assert self._bound_pin is not None
+        if target == self._bound:
+            check(target.sha256 == self._bound_pin[1])
+        else:
+            check(self._execution_pin is not None and target == self._execution)
+            assert self._execution_pin is not None
+            check(target.sha256 == self._execution_pin[1])
+
+    def check_service(self, creator, daemon_handle, target):
+        self.current()
+        check(creator is self.owner.creator and daemon_handle is self.owner.daemon_handle)
+        check(type(target) is RuntimeTarget)
+        self._target(target)
+
+    def rpc(self, target=None):
+        return super().rpc(self.target if target is None else target)

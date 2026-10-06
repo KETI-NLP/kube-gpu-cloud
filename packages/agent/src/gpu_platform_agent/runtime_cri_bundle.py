@@ -201,6 +201,11 @@ def handoff_bundle(
             finally:
                 os.close(leaf)
             result = InitialBundle(final, plan, approval, directory, directory_pin, pins, net, api)
-            return result.current()
+            result.current()
+            from gpu_platform_agent.runtime_creator_lease import OriginalGPUPlanCreationLease
+
+            if type(creation_lease) is OriginalGPUPlanCreationLease:
+                creation_lease.bind_bundle(result)
+            return result
     except Exception:
         raise ProvisionError() from None

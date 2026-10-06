@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.383 우선 진행
+## v0.384 우선 진행
+
+[설계](../../design/runtime-gpu-plan-creator-v0384.md)/[검증](../../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
+원래 pre-CID plan/store→같은 retained GPU lease와 검증된 최초 OCI bundle의 로컬 조립을 구현했다.
+원문/creator/daemon/단일 builder와 metadata 재시작·변조/유실 후 소모를 유지한다.
+고정 관련295 수집/실행/통과·비중복151/144 모두 종료·실패/오류/skip0·새 설치16/16이다.
+전체9,902는 수집만이며 실제 GPU/P2/P3/RC 수용은 아니다. 초기·이전·설치 수를 최종295에 합산하지 않는다.
+다음 P1-O3 필수는 실제 cooperating allocation issuer/current provider 및 운영 kubelet-facing CRI
+진입점의 구현·원래 source/journal/중앙 현재성 연결·실패/경쟁/응답 유실/재시작 시험이다.
+이번 metadata 조립을 actual allocator로 올리거나 handler 추가만으로 운영 CRI를 완료하지 않는다.
+이어 same 실제 GPU 독립 deadline/fence/physical release·비영 중앙 usage/release/원장/Credit·멀티노드
+→ 동일 offline P2 공식 API/CLI/worker 여정 → actual P3 복구/RPO/RTO·고정 RC다.
+첫 배포판 미완료·actual/보존35DB 변경0·과거 Unknown/새 DB·tenant 우회/선택 기능 없음이다.
+
+## v0.383 이력
 
 [설계](../../design/runtime-gpu-creator-lease-v0383.md)/[검증](../../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
 같은 원래 creator의 typed GPU application lease를 추가했다. CPU/GPU RPC 직렬화·callback/

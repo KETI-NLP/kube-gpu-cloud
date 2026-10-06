@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.383 original creator 조정 재사용
+## v0.384 original 계획/store/bundle 조립
+
+[설계](runtime-gpu-plan-creator-v0384.md)/[검증](../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
+같은 creator의 CPU/GPU RPC 조정을 원래 pre-CID 계획·인증된 store receipt·검증된 최초 OCI bundle까지
+재사용했다. target 교체·유실 후 새 builder/lease를 허용하지 않으며 기존 current/journal/회계 경로를 쓴다.
+독립 allocator/current 권위·운영 kubelet CRI 미구현은 여전히 필수다. fixture를 실제 수용으로 올리거나
+단순 handler append/권한 상향으로 코드 누락을 해결했다고 하지 않는다. 관련295/295·새 설치16/16 통과·
+전체9,902는 수집만·첫 배포판 미완료다. 다음 실제 P1→동일 P2→actual P3/고정 RC를 이어간다.
+Unknown/새 DB·tenant 우회·선택 기능·동일 host 승인 반복 없이 진행한다.
+
+## v0.383 이력 — original creator 조정 재사용
 
 [설계](runtime-gpu-creator-lease-v0383.md)/[검증](../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
 GPU application에 별도 daemon/lock/회계기를 만들지 않고 CPU의 원래 creator RPC/callback 조정을

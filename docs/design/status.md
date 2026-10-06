@@ -1,4 +1,23 @@
-# v0.383 현재 구현 — 같은 creator의 GPU/CPU lease·원래 전수 종료
+# v0.384 현재 구현 — 원래 pre-CID/store와 검증된 OCI bundle 연결
+
+2026-10-07 KST, 기준 `485aa78`, 개발 제품 v0.384/DB schema062.
+[설계](runtime-gpu-plan-creator-v0384.md)/[검증](../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
+GPU plan→원래 Go store receipt→같은 held creator/daemon lease→검증된 최초 OCI spec target을
+연결했다. metadata 재시작은 원래 plan/lease/listener/원문과 단일 builder를 유지한다.
+변조·첫 bind/prepare 유실은 소모하며 실제 current/fence/반환 권위나 회계기를 추가하지 않았다.
+초기 실패·RPC assertion masking·TEST publication 누락 보정 이력을 보존한다.
+고정 source1,215/전체402파일9,902는 수집만이다. 관련10파일 **295 수집/실행/통과**·실패/오류/skip0·
+비중복151/144 모두 원래 Popen exit0·source 전후 동일·558.220초다. 새 wheel-only16/16·제품 module307
+prefix를 확인했다. 이전9,854 전수/관련140/초기·설치 결과를 최종295에 합산하지 않는다.
+mypy 비증분515/Ruff·format1,046·보호63/11/45/native62/history·fresh offline7/31/entrypoint27/payload591,
+공식 로컬 API/CLI/worker 재시작6·dump restore를 확인했다. 실제 GPU/P2/P3/RPO/RTO/RC 수용 아님이다.
+문서268요구/11hash/3,860설계 링크/1,603인계 링크·64닫힌 참조 SHA·diff 검사를 통과했다.
+actual 접촉/host/NET/GPU/DB/Unknown 변경0·보존35DB0·image350/payload9b8e9c8/pair365 유지다.
+다음 **P1-O3 실제 allocation issuer/current provider·운영 kubelet CRI 연결 구현/실패·경쟁·재시작**
+→ same 실제 GPU 독립 집행/반환·비영 중앙 정산·멀티노드 → 동일 P2 공식 여정 → actual P3/고정 RC다.
+첫 배포판 미완료·Unknown/새 DB·tenant 우회/동일 승인 반복/선택 기능 없음이다.
+
+# v0.383 이력 — 같은 creator의 GPU/CPU lease·원래 전수 종료
 
 2026-10-07 KST, 기준 `a90ad48`, 개발 제품 v0.383/DB schema062.
 [설계](runtime-gpu-creator-lease-v0383.md)/[검증](../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).

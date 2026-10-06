@@ -83,6 +83,10 @@ class OriginalDaemonMemberPlan:
                 type(creator) is KernelProcessHandle and type(daemon_handle) is KernelProcessHandle
             )
             check(creator.inspect().boot_id == daemon_handle.inspect().boot_id == value["boot_id"])
+            from gpu_platform_agent.runtime_creator_lease import OriginalGPUPlanCreationLease
+
+            if type(creation_lease) is OriginalGPUPlanCreationLease:
+                creation_lease.check_plan(binding, value, start_before, creator, daemon_handle)
             path_parts(source_root)
             self.binding, self.allocation_json = binding, canonical(value)
             self.start_before = aware(start_before)
@@ -204,6 +208,12 @@ class OriginalDaemonMemberPlan:
                     self.attempted = True  # BEFORE builder/I/O; never a fresh composition on loss
                     self.receipt = raw
                     self.target, intent = self._derive(receipt)
+                    from gpu_platform_agent.runtime_creator_lease import (
+                        OriginalGPUPlanCreationLease,
+                    )
+
+                    if type(self.creation_lease) is OriginalGPUPlanCreationLease:
+                        self.creation_lease.bind_original(self, self.target)
                     # Not exposed to a source worker until the builder and first
                     # graph acceptance finish. Builder holds the ORIGINAL lease.
                     with self.creation_lease(self.target):

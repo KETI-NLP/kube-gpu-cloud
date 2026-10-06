@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.383 original 전수 종료와 새 GPU creator 검증
+## v0.384 original plan/store와 최초 OCI bundle 검증
+
+[설계](../../design/runtime-gpu-plan-creator-v0384.md)/[검증](../../evidence/runtime-gpu-plan-creator-v0384-2026-10-07.json).
+최종 root `/tmp/gp384final.FRO9jmB5`, 탐색 실패 원본 `/tmp/gp384.RQQpxrhP`를 보존한다.
+source1,215 고정·관련10파일295 비중복151/144 모두 원래 Popen exit0·수집/실행/통과·실패/오류/skip0·
+source 전후 동일·558.220초다. 전체402파일9,902는 수집만이다. 새 wheel-only16/16·제품 module307
+prefix를 확인했다. 초기·이전·설치 결과를 최종295에 합산하지 않는다. 초기16은 RPC assertion
+masking 보정 전이며 최종에 합산하지 않는다. TEST body assertion을 privacy wrapper 밖에서 확인한다.
+Ruff/format1,046·mypy `--no-incremental`515·보호63/11/45/native62/history가 통과했다.
+초기 full incremental cache import8 오류와 clean 검사 통과를 구분한다. fresh offline7/31/entrypoint27/
+payload591·공식 로컬 API/CLI/worker 재시작6/dump restore는 actual P2/P3/RPO/RTO/RC가 아니다.
+actual 변경/보존35DB 접촉0·실제 native/현재성/중앙/GPU와 mount는 TEST fixture임을 유지한다.
+다음 실제 issuer/current provider·운영 CRI와 same 독립 GPU 집행/정산/멀티노드 → 동일 P2/P3/고정 RC다.
+
+## v0.383 이력 — original 전수 종료와 새 GPU creator 검증
 
 [설계](../../design/runtime-gpu-creator-lease-v0383.md)/[검증](../../evidence/runtime-gpu-creator-lease-v0383-2026-10-07.json).
 `/tmp/gp381.WM3ILvV3` session86159의 네 원래 log/XML/terminal과 source1,213 전후 동일을 확인한다.
