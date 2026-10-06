@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.366 RPC 대기와 source callback lock 분리
+
+[설계](runtime-creator-source-lease-v0366.md)/[검증](../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
+동일 kernel creator/daemon·member lease를 재사용하면서 RPC IO 중 metadata lock을 놓아 cross-thread
+callback 교착을 피했다. 응답 유실 뒤 fresh replay 거절/서비스 첫 bind 동일 held object/동일 worker
+restart·metadata-only close이며 새 journal/회계/권위가 아니다. 관련354/354·전체9,623 수집만·offline
+7/31/27/585다. actual READ ONLY 중앙 집계는 Unknown1/Cancel·기한 경과 LWS2/usage·ledger0이며
+새 admission 수용이 아니다. 기존 승인은 반복하지 않고 실제 독립 출처·Owned 복구/current 중앙/
+같은 LWS full CPU 연결 → GPU 비영 정산/멀티노드 → 동일 offline P2 → P3/RC 순서를 유지한다.
+
 ## v0.365 같은 Root 허용 대신 원래 held creator 입구 연결
 
 [설계](runtime-original-creator-v0365.md)/[검증](../evidence/runtime-original-creator-v0365-2026-10-06.json).

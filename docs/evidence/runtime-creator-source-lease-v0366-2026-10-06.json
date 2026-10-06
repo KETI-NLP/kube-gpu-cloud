@@ -1,0 +1,615 @@
+{
+  "profile": "gpu-platform-runtime-creator-source-lease-evidence/v1",
+  "development_version": "v0.366",
+  "base_commit": "429da306ed83cec2bd5f73a1ebec79d1b6168214",
+  "database_schema": 62,
+  "source_files_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_creator_lease.py": "209bd5cc9d40f3757ef135f35ec873576486190306872e2784aded8bc908371e",
+    "packages/agent/src/gpu_platform_agent/runtime_sandbox_service.py": "397a9f3e2ba4f43c7d373d1f2bd78a34d62fcf0a77dad7297c28092fa880dd71",
+    "tests/test_runtime_creator_lease.py": "06a31821c6068b1e419f89d1302a8e01970ec8acb4b70677abc0be129c0d97f0"
+  },
+  "implementation": {
+    "borrowed_original_kernel_creator_and_child_daemon_objects_fixed": true,
+    "same_member_scope_and_SHA_for_RPC_callback_service": true,
+    "one_same_daemon_owner_shared_across_members": true,
+    "serialized_RPC_IO_without_metadata_RLock_held": true,
+    "cross_thread_source_callback_uses_original_metadata_lease": true,
+    "lost_response_or_interruption_consumes_fresh_owner_admission": true,
+    "queued_RPCs_recheck_no_fresh_replay": true,
+    "nested_same_thread_RPC_rejected_without_hang": true,
+    "same_held_objects_checked_before_first_service_bind": true,
+    "same_owner_lease_over_metadata_worker_restart": true,
+    "close_metadata_only_no_borrowed_handle_close_native_cancel": true,
+    "whole_manager_loss_uses_existing_signed_Owned_recovery": true,
+    "coordinator_is_native_OS_allocation_or_fence_authority": false,
+    "trusted_installer_must_independently_install_v5_ingress_and_route_ALL_admission_RPCs": true,
+    "existing_callable_contract_and_signed_fields_preserved": true,
+    "new_key_journal_accountant_credential": false,
+    "actual_production_launcher_or_LWS_auto_wired": false
+  },
+  "final_related_Python": {
+    "collected": 354,
+    "executed": 354,
+    "passed": 354,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "disjoint_groups": [
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_cgroup_view.py",
+          "tests/test_runtime_original_installer_capture.py",
+          "tests/test_runtime_sandbox_installation.py",
+          "tests/test_runtime_installer_admission_access.py",
+          "tests/test_runtime_sandbox_service.py",
+          "tests/test_runtime_creator_lease.py"
+        ],
+        "collected": 134,
+        "executed": 134,
+        "passed": 134,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 144.155,
+        "junit_sha256": "69f7188b9c57f568190699f51dc57e92daa393bb20cb74661878b0ae5bccf10b",
+        "log_sha256": "2f2aa7829db3afb007d55aca3e3bdd15b70b494b31e72cc8a807efd2ba5ecb2b",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_sandbox_current.py"
+        ],
+        "collected": 52,
+        "executed": 52,
+        "passed": 52,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 281.759,
+        "junit_sha256": "1d7e39d61043550dc84b57df5351e5c7cc3245f92a4933b63f4e506ccd248548",
+        "log_sha256": "f3fcbf88bc9cd4f5083749981093fd247246f2c233f4fac3f197670f9f9fe985",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_sandbox_member.py"
+        ],
+        "collected": 51,
+        "executed": 51,
+        "passed": 51,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 205.015,
+        "junit_sha256": "6683c7b01106be35cf690eb6fb6ad076804ffa2ca7a909468977bfed036a7619",
+        "log_sha256": "b5b3e358c052342ce8f2b97189b5bcd07028ab719e8f6eb14aa67802e80d5cfd",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_sandbox_source.py"
+        ],
+        "collected": 25,
+        "executed": 25,
+        "passed": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 64.85,
+        "junit_sha256": "dadd001c56607e8dd6ac1684a4ef51d740d25428e142d9d8a53abda80ad224e0",
+        "log_sha256": "e19cdee83745ceb2ae92e3c97518d10a9014eb8d00e2625d25e3870bb2a3afc4",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_release_install_smoke.py",
+          "tests/test_release_runtime_image.py"
+        ],
+        "collected": 92,
+        "executed": 92,
+        "passed": 92,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 1.05,
+        "junit_sha256": "53eca95f3b8b4cffc3460e1d22f377b4f5711beb8982f9b06576a508e0ec11f7",
+        "log_sha256": "d42362c221407decb9212c2ee61fa1d46955b8eefe8b55add4a1f30b7356b7e3",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      }
+    ],
+    "test_files": [
+      "tests/test_runtime_cgroup_view.py",
+      "tests/test_runtime_original_installer_capture.py",
+      "tests/test_runtime_sandbox_installation.py",
+      "tests/test_runtime_installer_admission_access.py",
+      "tests/test_runtime_sandbox_service.py",
+      "tests/test_runtime_creator_lease.py",
+      "tests/test_runtime_sandbox_current.py",
+      "tests/test_runtime_sandbox_member.py",
+      "tests/test_runtime_sandbox_source.py",
+      "tests/test_release_install_smoke.py",
+      "tests/test_release_runtime_image.py"
+    ],
+    "source_fixed_before_after": true,
+    "diagnostic_overlay": false
+  },
+  "new_Python_tests": 19,
+  "whole_Python_collection_only": {
+    "files": 389,
+    "collected": 9623,
+    "collection_only": true,
+    "executed": 0,
+    "passed": 0,
+    "log_sha256": "b2d76c1a8097e78a122253f57648210cf1b170a5cf236a69649fced1df098804"
+  },
+  "final_static": {
+    "python_files": 3,
+    "mypy_files": 2,
+    "diff_check": true,
+    "ruff": {
+      "exit_code": 0,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format": {
+      "exit_code": 0,
+      "log_sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+    },
+    "mypy": {
+      "exit_code": 0,
+      "log_sha256": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+    }
+  },
+  "fresh_offline_installation": {
+    "architecture": "x86_64",
+    "console_entry_points_executed": 27,
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_wheels_installed": 31,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "offline_product_install": true,
+    "pilot_host_accepted": false,
+    "product_modules_imported_from_fresh_environment": 7,
+    "product_wheels_installed": 7,
+    "python_version": "3.12.10",
+    "release_candidate_accepted": false,
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "wheel_manifest_sha256": "7947430376b7f8c54097abf3e0b6720e427b5f95c7a3132dd36da8b3e6557123"
+  },
+  "fresh_wheel_only": {
+    "modules": [
+      "gpu_platform_agent.runtime_creator_lease",
+      "gpu_platform_agent.runtime_sandbox_service"
+    ],
+    "fresh_wheel_only": true,
+    "development_bridge": false,
+    "creator_daemon_scope_have_no_defaults": true,
+    "source_wheel_payload_files": 585,
+    "wheels": [
+      {
+        "name": "gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "bytes": 439410,
+        "sha256": "b02c3a3f04cfb1c8e3efb8eecd7714bb51e5f3d830ed3637068fef9c9a500b80"
+      },
+      {
+        "name": "gpu_platform_cli-0.1.0-py3-none-any.whl",
+        "bytes": 26376,
+        "sha256": "c24de41467c6e85271336a0dc316721ab136e7f00ec9e37b5043e5b6fd260432"
+      },
+      {
+        "name": "gpu_platform_client-0.1.0-py3-none-any.whl",
+        "bytes": 13647,
+        "sha256": "26d64a842241db4548e6b7bbf3cb14adb39f338a5f41f9ae16adfa50b012a322"
+      },
+      {
+        "name": "gpu_platform_contracts-0.1.0-py3-none-any.whl",
+        "bytes": 35392,
+        "sha256": "e2a6d5e0b939237f943a74081f82735b977fedacf16abc651feb0b2c4e619662"
+      },
+      {
+        "name": "gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "bytes": 74206,
+        "sha256": "7032a25c1ba68c257d0e427a540caaf18bb7fedcedb6312355446ecc84521e90"
+      },
+      {
+        "name": "gpu_platform_server-0.1.0-py3-none-any.whl",
+        "bytes": 628783,
+        "sha256": "71b19522dd8cb3c96cf8dc1cc60bfd9eed39a1299b883ea38b2caabe2def9017"
+      },
+      {
+        "name": "gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+        "bytes": 14507,
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+      }
+    ],
+    "official_install_report_sha256": "491dd4b87132af7576985aafc6e833b028c9ac5ac93b0a3a2abfa1c3e68d378b"
+  },
+  "protected": {
+    "SQL_and_lock": 63,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "all_native_Go_source_and_manifests_unchanged": true,
+    "native_tracked_files": 61,
+    "retained35DB_start_migrate": 0
+  },
+  "fixture_host_cleanup": {
+    "inspection_scope": "same escalated fixture execution host",
+    "pid_namespace": "pid:[4026531836]",
+    "pid1_comm": "systemd",
+    "this_fixture_pytest_processes": 0,
+    "fresh_tmp_PostgreSQL_processes": 0,
+    "this_native_controlfixture_processes": 0,
+    "unrelated_pytest_observed": 1,
+    "unrelated_processes_changed": 0,
+    "retained35DB_start_migrate": 0
+  },
+  "documentation_links_and_fences": {
+    "docs/design": {
+      "files": 415,
+      "local_links": 3593,
+      "errors": []
+    },
+    "docs/handoff/sol-development": {
+      "files": 9,
+      "local_links": 1445,
+      "errors": []
+    }
+  },
+  "initial_records_preserved": {
+    "attempts": [
+      {
+        "artifact": "initial.xml",
+        "JUnit_entries": 18,
+        "test_calls": 18,
+        "passed": 16,
+        "failed_test_calls": 2,
+        "teardown_errors": 0,
+        "skipped": 0
+      },
+      {
+        "artifact": "corrected.xml",
+        "JUnit_entries": 19,
+        "test_calls": 18,
+        "passed": 17,
+        "failed_test_calls": 1,
+        "teardown_errors": 1,
+        "skipped": 0
+      }
+    ],
+    "first_product_typed_RPC_precheck_error_fixed": true,
+    "first_TEST_stale_yielded_preparation_reference_fixed": true,
+    "corrected_attempt_TEST_close_before_original_Go_Finish_ACK_waited_for_accepted_metadata_drain": true,
+    "exact_TEST_Go_oracle_parent_PID_and_path_verified_before_pidfd_SIGTERM": true,
+    "only_disposable_TEST_metadata_oracle_terminated": 1,
+    "interrupted_attempt_failure_teardown_XML_preserved": true,
+    "original_terminals_before_TEST_Finish_order_fix_and_queued_race_test_addition": true,
+    "product_drain_and_timeout_release_policy_not_weakened": true,
+    "initial_passes_not_added_to_final_counts": true,
+    "early_aggregate_missing_terminal_receipt_retried_only_after_original_current_session_terminal": true,
+    "first_private_actual_driver_wrong_DB_service_name_denied_before_DB_connection": true,
+    "actual_driver_original_postgres_service_corrected_without_secret_or_configuration_change": true
+  },
+  "actual_pilot": {
+    "checked_at_utc": "2026-10-06T07:28:57.834139+00:00",
+    "actual_level": "read-only current product TLS/central diagnostic, NOT admission or authority",
+    "api_pod_uid": "96fb7b49-60e9-493a-94a1-85cd8b627863",
+    "installed_source_revision": "235b9100d1d0353317930709d1362039b10940ca",
+    "unchanged_API_product_image350": true,
+    "two_nodes_ready": true,
+    "running_ready_product_namespace_Pods": 6,
+    "central": {
+      "reservations": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_holds": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_exposure_tenants": [
+        [
+          1
+        ]
+      ],
+      "usage_intervals": [
+        [
+          0
+        ]
+      ],
+      "ledger": [
+        [
+          0
+        ]
+      ],
+      "schema": [
+        [
+          62
+        ]
+      ],
+      "serving_groups": [
+        [
+          "ApiAbsent",
+          1,
+          1,
+          1
+        ],
+        [
+          "Stopped",
+          1,
+          1,
+          1
+        ]
+      ],
+      "LWS_workload_desired": [
+        [
+          "Cancel",
+          2
+        ]
+      ],
+      "eligible_group_time_and_run_only": [
+        [
+          0
+        ]
+      ]
+    },
+    "TLS_health": [
+      {
+        "path": "/health/live",
+        "status": 200
+      },
+      {
+        "path": "/health/ready",
+        "status": 200
+      }
+    ],
+    "native_database_TLS_password_used": true,
+    "transaction_read_only": true,
+    "database_writes": 0,
+    "new_admission_authorized": false,
+    "resource_mutations": 0,
+    "node_exec": 0,
+    "credential_rotation": false,
+    "retained35DB_start_migrate": 0,
+    "Unknown_Credit_slot_changed": false,
+    "physical_return_or_fence": false
+  },
+  "previous_native_evidence": {
+    "evidence": "docs/evidence/runtime-original-creator-v0365-2026-10-06.json",
+    "sha256": "6d3931c4e47fde9be43c2cac0b773cb1c02ee8b5cef9cb3886793e8c8c9c992e",
+    "native_source61_and_manifests_unchanged": true,
+    "new_native_suite_or_pair_build_this_increment": false,
+    "previous_race95_and_actual_v5_Version_are_NOT_this_increment_reruns": true,
+    "previous_pair_root_state_logs_receipt_not_changed": true
+  },
+  "boundaries": {
+    "ordinary_RKE2_CNI_unit_RBAC_Secret_DB_GPU_changes": 0,
+    "new_actual_Pods_or_node_exec_or_host_writes": 0,
+    "actual_source_native_Create_OS_unit_GPU_calls": 0,
+    "retained35DB_start_migrate": 0,
+    "Unknown_Credit_slot_released": 0,
+    "new_host_observer": false,
+    "physical_release_or_fence_claimed_from_exit_absence_timeout": false,
+    "new_admission_or_runtime_permission_endpoint_acceptance_claimed_from_DB_read": false,
+    "synthetic_fixture_is_actual_native_authority": false,
+    "actual_image350_and_node_payload9b8e9c8_site_packages_unchanged": true,
+    "actual_user_CPU_GPU_nonzero_LWS_settlement_multinode_accepted": false,
+    "whole_fixed_release_candidate_executed": false,
+    "first_team_release_complete": false
+  },
+  "next_required_ticket": "P1-O3: original Unknown execution independent allocation/fence source and signed Owned recovery/current central checks; same eligible LWS + v5 ingress/lease/CNI/native/OS/signed first actual full CPU/deadline/disconnect/whole manager restore/revocation/race/load -> actual GPU/same LWS nonzero central usage/release/Credit/multinode -> same offline official P2 journey -> actual P3 recovery/RPO/RTO/fixed whole RC",
+  "private_artifacts_sha256": [
+    {
+      "path": "/tmp/gp366.0sYrWI3c/source.json",
+      "bytes": 386,
+      "sha256": "5bb7a4de5149f18be78514bbdf4ebf3a51c9b80157b5ad42f2242073082bfdd9"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/collection.json",
+      "bytes": 183,
+      "sha256": "09324e6e87a1d4252a0518c656d86a5254fad9f7b47f41ae7fd67a6d3c8534f0"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/collection.log",
+      "bytes": 16436,
+      "sha256": "b2d76c1a8097e78a122253f57648210cf1b170a5cf236a69649fced1df098804"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/related.json",
+      "bytes": 3661,
+      "sha256": "2d9634300d454df7f82a383d786c616a376912a9d6f8993048bea5675f2b06e6"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/static.json",
+      "bytes": 433,
+      "sha256": "2c0d0e409b7d3731944b30551ea3cb4247934b582eafbdc0f9963f633096b010"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/format.log",
+      "bytes": 26,
+      "sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/mypy.log",
+      "bytes": 43,
+      "sha256": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/protected.json",
+      "bytes": 318,
+      "sha256": "36077ecb7af1ec71b50a8a460efb75effb6007f6f7dae68f761cd3e0d4552ff2"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/host-clean.json",
+      "bytes": 358,
+      "sha256": "333437094385acbdc878f2bfb815493de2b57e679d4a3aedcbf3a8aa0f9d2cb8"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/docs.json",
+      "bytes": 186,
+      "sha256": "8d43ac23184e5069fd7ba80ee7442ddbbbaeb1699d84bd9663921d2bddd212cb"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/install.json",
+      "bytes": 924,
+      "sha256": "491dd4b87132af7576985aafc6e833b028c9ac5ac93b0a3a2abfa1c3e68d378b"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/wheel.json",
+      "bytes": 1642,
+      "sha256": "cffe084776a16e4e5296787a05b61ff5666344a07dbb746ac56ca69ef6775f52"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/verify.py",
+      "bytes": 2207,
+      "sha256": "8bade79dd0065725e2cb86470b8505919846a6b753072bfc7abc3aca7cf0dd61"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/central_read.py",
+      "bytes": 7973,
+      "sha256": "d4d63c7bc80cfb77bbda9bd6a2f769aa6b0ea4b470e1fac7104cdbd1cd1e2dfe"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/central-read.private.log",
+      "bytes": 126,
+      "sha256": "48d914ad9edf414a9129f9791edcb0b37c1763e28539723b195be4c915a332b0"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/central-read-retry.private.log",
+      "bytes": 591,
+      "sha256": "a345445d87b98294c882e64327fe2073b26dfa086211c1d7982317f0f2e79e25"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/central-read.json",
+      "bytes": 1688,
+      "sha256": "a7f532b326bcf2558758f037cc32060f87840c3094605711f144c38362e74f01"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/central-read-scope.json",
+      "bytes": 6090,
+      "sha256": "4c7f0db3c128f9516e3f5e05de90b8afd0453f916b73c2f74ea0a7327ebc7304"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/initial.xml",
+      "bytes": 7435,
+      "sha256": "dcf3bccba2d8051fcee63ffb51d69e54a7f6d4a78081687c84171a2f982e470a"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/corrected.xml",
+      "bytes": 18419,
+      "sha256": "b8bf81ebd243ff1e673ec442e25ebc81d5b32ac8ad59a747c74daad9653f8967"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/evidence_public.py",
+      "bytes": 7106,
+      "sha256": "2e4d22886cd54ff80eb6ebad8addb03ddb7e1a82b94bfa398fd9a3c093af67c8"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/terminal-access.json",
+      "bytes": 704,
+      "sha256": "23e7e286acf016c9167fb2e4683760de6e335e726c0f2ccba630587645476aab"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/access.xml",
+      "bytes": 20128,
+      "sha256": "69f7188b9c57f568190699f51dc57e92daa393bb20cb74661878b0ae5bccf10b"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/access.log",
+      "bytes": 1071,
+      "sha256": "2f2aa7829db3afb007d55aca3e3bdd15b70b494b31e72cc8a807efd2ba5ecb2b"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/terminal-current.json",
+      "bytes": 455,
+      "sha256": "9740f21eadafaad31787a1e355e1bc7c29dbf6148540975eedd3adae7ef38883"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/current.xml",
+      "bytes": 8622,
+      "sha256": "1d7e39d61043550dc84b57df5351e5c7cc3245f92a4933b63f4e506ccd248548"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/current.log",
+      "bytes": 990,
+      "sha256": "f3fcbf88bc9cd4f5083749981093fd247246f2c233f4fac3f197670f9f9fe985"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/terminal-member.json",
+      "bytes": 454,
+      "sha256": "8e752860f73442b82d178b3af5d877b8c257a167dfbf8b4e984add8b4382267a"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/member.xml",
+      "bytes": 8230,
+      "sha256": "6683c7b01106be35cf690eb6fb6ad076804ffa2ca7a909468977bfed036a7619"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/member.log",
+      "bytes": 990,
+      "sha256": "b5b3e358c052342ce8f2b97189b5bcd07028ab719e8f6eb14aa67802e80d5cfd"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/terminal-source.json",
+      "bytes": 452,
+      "sha256": "b343ecac66567d5245697332377db582fe9c3bba310743e55aa96cb22e371f91"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/source.xml",
+      "bytes": 4165,
+      "sha256": "dadd001c56607e8dd6ac1684a4ef51d740d25428e142d9d8a53abda80ad224e0"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/source.log",
+      "bytes": 989,
+      "sha256": "e19cdee83745ceb2ae92e3c97518d10a9014eb8d00e2625d25e3870bb2a3afc4"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/terminal-release.json",
+      "bytes": 493,
+      "sha256": "d6e9af35cabcc4b7ca11a767199072475729cfde9a0f841692945668afa40665"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/release.xml",
+      "bytes": 13606,
+      "sha256": "53eca95f3b8b4cffc3460e1d22f377b4f5711beb8982f9b06576a508e0ec11f7"
+    },
+    {
+      "path": "/tmp/gp366.0sYrWI3c/release.log",
+      "bytes": 1058,
+      "sha256": "d42362c221407decb9212c2ee61fa1d46955b8eefe8b55add4a1f30b7356b7e3"
+    }
+  ]
+}

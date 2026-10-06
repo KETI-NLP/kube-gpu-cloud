@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.365 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+**최신 개발 v0.366 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
+원래 kernel creator/daemon·member lease로 RPC와 cross-thread source callback을 교착 없이 연결했다.
+응답 유실/대기 replay·drift·worker restart/borrowed FD 보존·첫 listener 전 동일 holder를 검증했다.
+관련354/354·신규19·전체9,623 수집만·fresh offline7/31/27/585다. 초기 실패/TEST Finish 전 close 대기
+원문은 보존했다. actual READ ONLY API TLS/중앙 현재성은 Unknown1/취소·기한 경과 LWS2/usage·ledger0다.
+actual CPU/GPU/권위 수용은 아니다. 다음 P1-O3 독립 출처/Owned 복구/current 중앙/same LWS full
+CPU·실패/경쟁/복구 → GPU 비영 정산/멀티노드 → 동일 offline P2 → P3/전체 RC. 첫 배포판 미완료다.
+
+**이력 개발 v0.365 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).
 explicit v5 offline pair에 held original creator pidfd 입구를 구현했다. 실제 승인된 격리 Pod에서

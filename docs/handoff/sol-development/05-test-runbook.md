@@ -1,5 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.366 original RPC/source callback 최종 회귀
+
+[설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
+`/tmp/gp366.0sYrWI3c` 최종 source3/원래 terminal: access134/current52/member51/source25/release92 =
+비중복11파일354/354·신규19다. 전체389파일9,623은 수집만이다. 최초18 중16통과/2실패·보정18 중
+17통과/TEST Finish 전 close drain 대기 및 oracle 중단/teardown 오류 원문을 보존한다. original terminal
+뒤 보정·경쟁1 추가·최종 재실행이며 초기 통과는 합산하지 않는다. static3/mypy2(import skip)·fresh
+offline7/31/27/585·보호63/11/45/native61/history·same fixture own 잔여0다. 실제 READ ONLY 중앙/TLS
+조회와 로컬 Go source/kernel TEST는 authority 증거 수준을 구분한다. actual CPU/GPU/정산/전체 RC 미실행이다.
+
 ## v0.365 original creator 입구·최종 race/빌드
 
 [설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).

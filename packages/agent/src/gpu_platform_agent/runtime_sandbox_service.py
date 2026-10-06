@@ -128,6 +128,12 @@ class OriginalSandboxService:
             check(type(layout) is SandboxServiceLayout and type(launch) is dict)
             check(type(creator) is type(daemon_handle) is KernelProcessHandle)
             original = creator.inspect()
+            from gpu_platform_agent.runtime_creator_lease import OriginalSandboxCreationLease
+
+            if type(factory["creation_lease"]) is OriginalSandboxCreationLease:
+                factory["creation_lease"].check_service(
+                    creator, daemon_handle, factory["preparation"].target
+                )
             check(
                 original.pid == self.pid
                 and original.boot_id == factory["preparation"].target.boot_id

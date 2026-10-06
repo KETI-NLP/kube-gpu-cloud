@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.366 동일 creator/source 수명과 실제 중앙 현재성
+
+[설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
+metadata worker restart는 동일 creator/lease/plan/listener다. 전체 manager 유실은 기존 signed Owned
+복구이며 새로운 pidfd/coordinator를 과거 기원으로 채택하지 않는다. metadata close는 RPC 기다림/
+borrowed FD close/native 취소/물리 release가 아니고 원래 source Finish/drain을 보존한다.
+현재 exact API Pod UID/image350/두 node Ready·TLS health200·API 역할 managed pilot DB READ ONLY
+조회에서 Unknown 예약/Credit1씩·기한 경과 Cancel LWS2·usage/ledger0다. 권한 endpoint 수용이 아니다.
+새 Pod/host/node exec·credentials 회전·DB DML·보존35DB 기동/migrate·Unknown 해제0다. v365 pair/
+원문·node 설치9b8e9c8/site-packages 유지, 신규 lease는 fresh local wheel까지이며 node upgrade는 아니다.
+다음 actual 독립 출처/Owned 복구/current 중앙/same LWS full CPU·GPU 정산 → P2/P3/전체 RC다.
+
 ## v0.365 원래 creator 입구와 종료/복구 경계
 
 [설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).

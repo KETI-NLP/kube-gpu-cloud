@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.366 동일 creator/source lease 지도
+
+[설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
+`runtime_creator_lease.OriginalDaemonCreator`가 borrowed original kernel handles/NodeScope를 고정하고
+`OriginalSandboxCreationLease`는 동일 member의 callable metadata/current와 `.rpc` 직렬화를 분리한다.
+`OriginalSandboxService.__init__`는 이 구체 타입이면 첫 bind 전 held object/member를 검사한다.
+기존 source/member/current/signed Owned/회계 경로는 그대로다. 신규 TEST19·관련354/354이며 actual
+launcher/LWS 자동 설치는 아니다. trusted installer는 명시 v5 입구와 모든 admission RPC 연결이 필요하다.
+
 ## v0.365 원래 creator daemon 입구 지도
 
 [설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).

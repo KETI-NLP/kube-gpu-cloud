@@ -1,4 +1,30 @@
-# v0.365 현재 상태 — 실제 original creator daemon 입구 제한
+# v0.366 현재 상태 — 원래 creator와 source callback 연결
+
+2026-10-06 KST, 기준 `429da30`, DB schema062.
+[설계](runtime-creator-source-lease-v0366.md)/[검증](../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
+같은 original kernel creator/daemon·member lease에 RPC 직렬화와 다른 thread source callback을
+연결했다. RPC IO 중 metadata RLock을 보유하지 않아 교착을 피하고, 응답 유실 후 대기 RPC 재실행을
+거절한다. service 첫 bind 전 동일 held object를 대조하며 worker restart는 동일 owner를 유지한다.
+close는 metadata만 닫고 borrowed FD/native 작업/기존 signed Owned 복구·중앙 회계는 유지한다.
+coordinator 자체는 native/OS/allocation/fence 권한이 아니며 actual LWS 자동 설치도 아니다.
+
+관련11파일 **354 수집/354 실행/354 통과**·신규19, 전체389파일 **9,623 수집만**이다.
+static3/mypy2(import skip)·fresh offline7wheel/31dependency/27console/585payload·보호63/11/45/
+native61/history·own fixture 잔여0를 확인했다. 최초 typed 오류/TEST 참조 실패와 Go Finish 전 close
+대기/TEST oracle 중단 원문은 보존하고 original terminal 뒤 보정·최종 재실행했다. 통과를 합산하지 않는다.
+
+actual는 현재 API Pod UID/image350·두 node Ready·TLS health200와 기존 API 역할의 managed pilot
+DB READ ONLY 집계다. 예약/Credit Released4/Unknown1씩·노출 tenant1·usage0/ledger0·기존 LWS2는
+Cancel/기한 경과·최소 Submitted+Run+기한 내 group0이다. 권한 endpoint/native grant 수용이 아니다.
+Unknown/보존35DB/host/source/key/journal·credentials 변경0, 실제 image350/nodepayload9b8e9c8/
+site-packages·v365 pair/원문 유지다. 첫 배포판/전체 RC/actual CPU·GPU·비영 LWS 정산은 미완료다.
+
+다음 필수 **P1-O3**: Unknown 원래 실행의 독립 출처/signed Owned 복구와 현재 중앙 권한을 대조하고
+같은 적격 LWS에 v5 ingress/lease/CNI/native/OS/signed first를 연결해 full CPU/absolute deadline/
+단절/전체 manager 복원/철회/경쟁/부하 → GPU/LWS 비영 중앙 정산/멀티노드 → 같은 offline P2 공식
+여정 → P3 실제 복구/RPO/RTO·고정 전체 RC. SQL/timeout/새 project 우회·같은 승인 반복 없음이다.
+
+# v0.365 이력 — 실제 original creator daemon 입구 제한
 
 2026-10-06 KST, 기준 `773ed22`, DB schema062.
 [설계](runtime-original-creator-v0365.md)/[검증](../evidence/runtime-original-creator-v0365-2026-10-06.json).

@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.366 우선 상태
+
+[설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
+동일 creator/source lease의 RPC/callback lock 연결·응답 유실/대기 replay 거절·worker restart·metadata
+close 로컬 구현을 완료했다. 관련354/354·전체9,623 수집만·offline7/31/27/585다. actual READ ONLY
+중앙은 Unknown 예약/Credit1씩·usage/ledger0·기존 LWS2 Cancel/기한 경과이며 새 admission0다.
+
+다음 필수 **P1-O3**: 기존 Unknown 실행의 독립 allocation/fence 출처·signed Owned 복구를 현재
+실제 상태와 대조한다. SQL/timeout/새 project로 우회하지 않는다. 같은 현재 적격 LWS에 v5 ingress/
+lease/CNI/native/OS/signed first 연결·full CPU/absolute deadline/단절/전체 manager 복원/철회/경쟁/
+부하 → GPU·비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 동일 offline P2 공식 사용자 여정 →
+P3 실제 복구/RPO/RTO·고정 전체 RC. 기존 승인 반복·선택 기능/새 회계기 추가 없음·첫 배포판 미완료다.
+
 ## v0.365 우선 상태
 
 [설계](../../design/runtime-original-creator-v0365.md)/[검증](../../evidence/runtime-original-creator-v0365-2026-10-06.json).
