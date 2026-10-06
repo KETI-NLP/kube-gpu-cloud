@@ -1,5 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.375 daemon CNI 실행 envelope 지도
+
+[설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
+`runtime_daemon_process.OriginalDaemonProcess`의 `execution_profile`은 기본 metadata-only와
+명시 rootful-cni-v1만 허용한다. creator root/thread E/P/B·private config 경로를 생성 전 검사하고,
+고정 bootstrap에서 B=3cap/E/P=3cap/I/A0/NNP1 뒤 exec한다. current는 same held child를 검사한다.
+부모 cap/namespace·기존 native/중앙 회계·owned stop 분리는 유지한다. 새 권위/프로토콜 없음이다.
+`tests/fixtures/original_daemon_process.c`의 선택 TEST fork/exec/새 netns probe와 새
+`test_runtime_daemon_cni_profile.py`32건이 bounds/실패/32경쟁/원래 정리를 검증한다.
+최종 관련346/346이며 실제 source/member/native/CNI plugin 수용으로 해석하지 않는다.
+
 ## v0.374 타입·TEST 종료·관측 보정 지도
 
 [설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).

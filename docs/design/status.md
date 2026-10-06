@@ -1,4 +1,27 @@
-# v0.374 현재 상태 — 회귀 실패 보정·새 offline 로컬 여정 검증
+# v0.375 현재 상태 — 원래 daemon의 제한 CNI 프로파일·설치 검증
+
+2026-10-06 KST, 기준 `0f83ef6`, 제품 소스 v0.375, DB schema062.
+[설계](runtime-daemon-cni-privilege-v0375.md)/[검증](../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
+기존 기동기에 명시 `rootful-cni-v1`을 추가했다. daemon E/P/bounding은 SYS_ADMIN/NET_ADMIN/
+NET_RAW3만, I/A0·NNP1이다. 기본 metadata-only Cap0·기존 native/현재성/중앙 회계는 유지한다.
+임의 mask/프로파일·부족 parent E/P/B·CNI 전역 경로는 효과 전에 거절한다. own stop은 분리한다.
+
+고정 source1,209/12파일 **346 수집/실행/통과**·신규32·실패/오류/skip0다. 실제 TEST user/net
+namespace·추가 exec·raw socket/loopback·32경쟁/6 status drift/부족 권한·config를 검증했다.
+current 전체396파일 **9,780 수집만**이며 초기 진단이나 이전 source 통과를 합산하지 않는다.
+Ruff/format1,040·제품 mypy515·보호 SQL/lock63/원본11/동결45/native62/history를 확인했다.
+fresh offline7/31/27/591의 공식 로컬 여정/복구와 wheel-only 제품의 같은 kernel 프로파일을
+검증했다. 첫 TEST interpreter/import 실패와 sandbox PG 실패도 보존했다. actual 수용은 아니다.
+
+11:35:49 UTC 실제 READ ONLY는 동일 cluster/subject/UID/boot/API350·TLS200/두 node Ready/
+Ready Pod6·schema062·Unknown 예약/Credit1·적격 LWS0·usage/ledger0다. actual host/mount/
+network/RBAC/credential/DB DML/Unknown 변경0·payload9b8e9c8/pair365 보존이다.
+다음 **P1-O3** 원래 적격 source/Owned/현재 중앙 복구와 이 프로파일의 actual CNI/plugin/
+caller·service·lease·native/OS 연결·최초 병렬 Publish 부하/실패 재현 → same 적격 actual CPU/GPU
+비영 정산/멀티노드 → 동일 P2 공식 여정 → 실제 P3/RPO/RTO·고정 RC다. NET 권한 영향은 v368
+native 접근과 구분하며 승인 범위와 대조한다. Unknown/새 DB·tenant 우회·선택 기능 없음이다.
+
+# v0.374 이력 — 회귀 실패 보정·새 offline 로컬 여정 검증
 
 2026-10-06 KST, 기준 `c88e3b8`, 제품 v0.374, DB schema062.
 [설계](runtime-regression-corrections-v0374.md)/[검증](../evidence/runtime-regression-corrections-v0374-2026-10-06.json).

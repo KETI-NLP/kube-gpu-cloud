@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.375 무권한 진단과 실제 CNI 실행 권한의 분리
+
+[설계](runtime-daemon-cni-privilege-v0375.md)/[검증](../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
+Cap0 Version 성공을 full CNI로 올리지 않고 기존 기동기에 고정 rootful-cni3cap/정확 bounding/
+I/A0·NNP1 프로파일을 연결했다. 기본 Cap0·native/현재성/회계 유지·임의 mask/재기동 없음이다.
+최종 관련346/346·fresh offline 공식 로컬 여정/복구·wheel-only TEST namespace/exec가 통과했다.
+전체9,780은 수집만·actual full CPU/GPU/설치 수용 아님이다. 초기 실패와 최초 Publish 원인도 남긴다.
+fresh actual READ ONLY는 적격0/Unknown1이며 NET 권한을 pilot에 적용하지 않았다. 같은 승인은
+반복하지 않되 추가 네트워크 효과는 기존 native11cap과 구분해 대조한다. 원래 적격 source/Owned/
+중앙 복구·actual CNI/native/OS → 같은 CPU/GPU 정산 → 동일 P2/P3/RC 순서를 유지한다.
+
 ## v0.374 회귀 종료·계약 유지 보정
 
 [설계](runtime-regression-corrections-v0374.md)/[검증](../evidence/runtime-regression-corrections-v0374-2026-10-06.json).

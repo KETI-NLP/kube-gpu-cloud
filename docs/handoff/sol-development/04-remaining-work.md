@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.375 우선 상태
+
+[설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
+제한 CNI 프로파일의 제품 구현·실제 TEST kernel/exec·실패/경쟁·fresh offline 로컬 검증을
+완료했다. 최종 관련346/346·전체9,780은 수집만이다. actual host/network/권한/DB/Unknown 변경0다.
+다음 **P1-O3**는 원래 적격 독립 source/Owned/현재 중앙 복구와 이 프로파일의 actual CNI/plugin/
+original caller/service/lease/native/OS 연결이다. 11:35:49 UTC actual 적격0/Unknown1이며
+기술적 namespace 권한을 새 admission/반환/fence 근거로 쓰지 않는다. native11cap과 추가 NET
+효과를 기존 승인에 대조한다. 최초 병렬 Publish의 부하/실패 재현은 여전히 남는다.
+same 적격 LWS actual full CPU/실패·복구 → GPU 독립 allocation/fence/비영 중앙 정산/멀티노드 →
+동일 offline P2 공식 사용자 여정 → 실제 P3/RPO/RTO·고정 RC 전수다. 원래 Gap/Unknown을 유지하고
+SQL/timeout/새 source·namespace·tenant·DB로 우회하지 않는다. 첫 배포판 미완료다.
+
 ## v0.374 우선 상태
 
 [설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).

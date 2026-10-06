@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.375 TEST namespace와 실제 CNI 영향 구분
+
+[설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
+새 CNI3cap E/P/B·I/A0·NNP1 프로파일은 현재 로컬 자식 TEST user/net namespace에서만
+검증했다. v368 native10+PTRACE 접근과 다르며 NET_ADMIN의 interface/route/firewall 및 NET_RAW
+packet 효과를 actual 대상·기존 승인에 대조해야 한다. 이번 host/network/Pod/RBAC/mount 변경0다.
+actual READ ONLY는 같은 UID/boot/subject·두 node/API 정상·적격0/Unknown1·usage/ledger0다.
+권한 성공을 새 admission/물리 반환/fence로 올리지 않으며 같은 Unknown의 SQL/timeout/새
+namespace·tenant·DB 우회 없음이다. own daemon stop은 fresh current와 분리하고 원문을 보존한다.
+두 새 private root의 final346/346/offline/wheel-only TEST raw와 최초 실패를 보존한다.
+보존35DB/managed DB 시작·migrate·DML0·새 자격/source/key/journal0이다. actual pair/image 유지다.
+
 ## v0.374 로컬 종료·보존과 실제 승인 범위
 
 [설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).

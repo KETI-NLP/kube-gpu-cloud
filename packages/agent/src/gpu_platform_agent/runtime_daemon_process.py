@@ -42,9 +42,19 @@ def check(value):
         raise DaemonProcessError()
 
 
+# Installer-selected execution envelope, never a member/allocation grant.
+# No caller-selected mask. Rootful CNI needs namespace/mount, network setup and
+# raw sockets; the independently guarded native caller keeps its own envelope.
+METADATA_ONLY = "metadata-only-v1"
+ROOTFUL_CNI = "rootful-cni-v1"
+CNI_CAPS = (1 << 21) | (1 << 12) | (1 << 13)
+_SETPCAP = 1 << 8  # Bootstrap bounding-set reduction only, NOT daemon authority.
+
+
 # Executed in a NEW interpreter, never in the parent's post-fork Python state.
 # No preexec_fn deadlock with source/gRPC threads. These bytes are product code,
-# not an incoming argv/program. Only the fixed three inherited FD numbers vary.
+# not an incoming argv/program. Three inherited FDs and the closed installer
+# profile vary; neither incoming CRI requests nor an arbitrary mask select it.
 _BOOTSTRAP = """import ctypes,os,sys
 if os.read(0,1)!=b'1': raise RuntimeError('OriginalDaemonBootstrapRejected')
 os.close(0)
@@ -54,9 +64,24 @@ class D(ctypes.Structure):
  _fields_=[('effective',ctypes.c_uint32),('permitted',ctypes.c_uint32),('inheritable',ctypes.c_uint32)]
 lib=ctypes.CDLL(None,use_errno=True)
 if lib.prctl(38,1,0,0,0)!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
+binary,config,creator,profile=sys.argv[1:]
+mask=0
+if profile=='rootful-cni-v1':
+ mask=(1<<21)|(1<<12)|(1<<13)
+ if os.getuid()!=0 or os.getgid()!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
+ if lib.prctl(47,4,0,0,0)!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
+ for bit in range(64):
+  present=lib.prctl(23,bit,0,0,0)
+  if present<0:
+   if ctypes.get_errno()==22: break
+   raise RuntimeError('OriginalDaemonBootstrapRejected')
+  if not mask&(1<<bit) and present and lib.prctl(24,bit,0,0,0)!=0:
+   raise RuntimeError('OriginalDaemonBootstrapRejected')
+elif profile!='metadata-only-v1': raise RuntimeError('OriginalDaemonBootstrapRejected')
 h=H(0x20080522,0);d=(D*2)()
+d[0].effective=d[0].permitted=mask
 if lib.capset(ctypes.byref(h),d)!=0: raise RuntimeError('OriginalDaemonBootstrapRejected')
-binary,config,creator=map(int,sys.argv[1:])
+binary,config,creator=map(int,(binary,config,creator))
 os.execve('/proc/self/fd/'+str(binary),
  ['containerd','--config','/proc/self/fd/'+str(config)],os.environ)
 """
@@ -86,7 +111,9 @@ class OriginalDaemonProcess:
 
     The independent installer approves the complete config and original v5
     pair. A digest is integrity, NOT semantic approval or proof of that build.
-    start() proves only a live child with approved ELF, CapE/P/I=0 and NNP=1;
+    Default start proves only approved ELF, CapE/P/I=0 and NNP=1. Explicit
+    rootful-cni-v1 retains ONLY SYS_ADMIN/NET_ADMIN/NET_RAW in E/P/bounding,
+    inheritable/ambient=0 and NNP=1, with private installed CNI paths;
     it does not attest a gRPC wire, readiness, member or native execution.
     Borrowed creator stays open. Stop is explicit original-child SIGTERM only;
     no retry/replacement, native cancellation, fence or reservation release.
@@ -103,6 +130,7 @@ class OriginalDaemonProcess:
         prefix,
         prefix_pin,
         timeout=20,
+        execution_profile=METADATA_ONLY,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.RLock()
@@ -116,6 +144,10 @@ class OriginalDaemonProcess:
             sha(config_sha256)
             check(binary == prefix + "/bin/containerd" and config == prefix + "/runtime.toml")
             check(type(timeout) in {int, float} and 0 < timeout <= 60)
+            check(
+                type(execution_profile) is str and execution_profile in {METADATA_ONLY, ROOTFUL_CNI}
+            )
+            self.execution_profile = execution_profile
             self.creator, self.binary, self.binary_sha256 = creator, binary, binary_sha256
             self.config, self.config_sha256 = config, config_sha256
             self.prefix, self.prefix_pin, self.timeout = prefix, prefix_pin, timeout
@@ -140,6 +172,7 @@ class OriginalDaemonProcess:
             self.prefix,
             self.prefix_pin,
             self.timeout,
+            self.execution_profile,
             self.original,
             self.pid,
             self.lock,
@@ -155,6 +188,12 @@ class OriginalDaemonProcess:
             bounded_read("/proc/thread-self/cgroup")
             == b"0::" + self.original.cgroup.encode() + b"\n"
         )
+        if self.execution_profile == ROOTFUL_CNI:
+            from gpu_platform_agent.runtime_sandbox_current import capabilities
+
+            check(self.original.uid == self.original.gid == 0)
+            required = CNI_CAPS | _SETPCAP
+            check(all(value & required == required for value in capabilities()))
 
     def _inputs(self):
         self._creator()
@@ -172,6 +211,11 @@ class OriginalDaemonProcess:
         check(not config["grpc"].get("tcp_address"))
         check(not config.get("debug", {}).get("address"))
         check(not config.get("metrics", {}).get("address"))
+        if self.execution_profile == ROOTFUL_CNI:
+            runtime = config["plugins"]["io.containerd.cri.v1.runtime"]
+            check(runtime["netns_mounts_under_state_dir"] is True)
+            check(runtime["cni"]["conf_dir"] == self.prefix + "/cni/conf")
+            check(runtime["cni"]["bin_dirs"] == [self.prefix + "/cni/bin"])
         self._creator()
         return raw
 
@@ -214,6 +258,7 @@ class OriginalDaemonProcess:
                                 str(binary),
                                 str(config),
                                 str(self.creator.fd),
+                                self.execution_profile,
                             ],
                             stdin=subprocess.PIPE,
                             stdout=log,
@@ -281,10 +326,28 @@ class OriginalDaemonProcess:
                 fields = {}
                 for row in bounded_read(f"/proc/{identity.pid}/status").splitlines():
                     key, _, value = row.partition(b":")
-                    if key in {b"CapEff", b"CapPrm", b"CapInh", b"NoNewPrivs"}:
+                    if key in {
+                        b"CapEff",
+                        b"CapPrm",
+                        b"CapInh",
+                        b"CapBnd",
+                        b"CapAmb",
+                        b"NoNewPrivs",
+                    }:
                         check(key not in fields)
                         fields[key] = int(value.strip(), 10 if key == b"NoNewPrivs" else 16)
-                check(fields == {b"CapEff": 0, b"CapPrm": 0, b"CapInh": 0, b"NoNewPrivs": 1})
+                mask = CNI_CAPS if self.execution_profile == ROOTFUL_CNI else 0
+                check(
+                    fields.keys()
+                    == {b"CapEff", b"CapPrm", b"CapInh", b"CapBnd", b"CapAmb", b"NoNewPrivs"}
+                )
+                check(
+                    fields[b"CapEff"] == fields[b"CapPrm"] == mask
+                    and fields[b"CapInh"] == fields[b"CapAmb"] == 0
+                    and fields[b"NoNewPrivs"] == 1
+                )
+                if self.execution_profile == ROOTFUL_CNI:
+                    check(fields[b"CapBnd"] == mask)
                 self.daemon_handle.inspect()
                 self._creator()
         except Exception:

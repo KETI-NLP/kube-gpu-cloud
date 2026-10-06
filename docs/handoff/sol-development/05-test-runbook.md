@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.375 제한 프로파일 최종 kernel/설치 회귀
+
+[설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
+`/tmp/gp375.1HzeU87g` 고정 source1,209/12파일346 수집/실행/통과·실패/오류/skip0·신규32다.
+자식 TEST user/net namespace·ELF 추가 exec·raw socket/loopback·원래 부모 netns 불변과 32경쟁/
+profile/status drift·부족 E/P/B·config 거절을 검증했다. host-root/actual CNI plugin 수용이 아니다.
+초기68의49통과/19신원 거절·두 번째3 import 실패·보정3/3·추가32/32는 최종에 합산하지 않는다.
+whole396파일9,780은 수집만·Ruff/format1,040/mypy515·보호63/11/45/native62/history다.
+첫 sandbox offline PG 실패/Unix bind EPERM을 보존한다. `/tmp/gp375offline.Tbm4lm8U`의
+다른 새 fixture에서 offline7/31/27/591 공식 로컬 여정/덤프·복원과 wheel-only 제품 CNI TEST를
+통과했다. 모의 runtime/합성 외부 원문이며 actual P2/P3/RC/RPO/RTO로 올리지 않는다.
+11:35:49 UTC fresh actual READ ONLY·같은 scope와 raw SHA를 보존한다. 최종 RC 전수는 별도다.
+
 ## v0.374 원래 terminal과 최종 관련 검증
 
 [설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).

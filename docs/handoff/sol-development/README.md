@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.374 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**최신 개발 v0.375 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).
+기존 원래 daemon 기동에 고정 CNI3cap/정확 bounding/I/A0·NNP1 프로파일을 연결했다. 기본
+Cap0·native/현재성/회계는 유지하며 임의 mask/재기동 없음이다. 최종 관련346/346·신규32·제품
+mypy515/format1,040·fresh offline7/31/27/591·wheel-only TEST namespace/exec를 검증했다.
+전체396파일9,780은 수집만·actual CPU/GPU/P2/P3/RC 미수용이다. 초기 실패/이전 raw를 보존했다.
+11:35:49 UTC actual READ ONLY는 두 node/API 정상·적격0·Unknown1·usage/ledger0다.
+host/network/권한/DB/Unknown 변경0이다. 다음 P1-O3 원래 적격 source/Owned/현재 복구·actual
+CNI/plugin/caller/service/lease/native/OS·최초 Publish 부하 → same CPU/GPU 정산/멀티노드 →
+동일 P2/P3/고정 RC다. 새 회계기/권위·Unknown/DB·tenant 우회·선택 기능 없음이다.
+
+**이력 개발 v0.374 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
 원래 전수9,743 실행/9,736 통과·7 실패 항목/그중 teardown 오류1은 보조 TEST 정리까지 보존했다.
