@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.360 / actual 마지막 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+**최신 개발 v0.361 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
+실제 PID1 거절 원인은 AppArmor read와 private cgroup view의 `..`였다. 기존 신원 검증을 완화하지 않고
+original namespace/독립 boot·ELF SHA·held FD/type·current/한 thread 복원 primitive를 구현했다.
+최종 관련300/300·전체9,561 수집만·offline7/31/27/584, 최초 fixture13 실패와 중간296통과는 별도다.
+actual hostPID/SYS_CHROOT·SYS_PTRACE/Pod-only Unconfined 진단 Pod3은 UID 정리·빈 host staging3 보존,
+모두 daemon 시작 전 거절이다. SYS_ADMIN 추가 조합은 actual create 자동 검토 차단/미실행이며 우회하지
+않았다. 기존 helper exact wheel module의 이미 같은 view 읽기는 실제 검증이지만 setns/native/GPU
+권위가 아니다. 기존 node 설치44artifact/host Python/runc/CNI/PID1·제품/노드 Ready를 확인했다.
+다음 P1-O3 actual original-view/daemon·same LWS/source/sole creator/CNI/native/OS/signed 복구/full CPU →
+GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 → P3 복구/전체 RC. 첫 팀 배포판은 미완료다.
+
+**v0.360 이력 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
 기존 v359 installer/capsule로 workstation1의 새 실제 node Root0700 prefix에 offline7/31/27/583·원래

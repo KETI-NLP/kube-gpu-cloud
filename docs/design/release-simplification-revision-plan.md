@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.361 검증 조건 완화 대신 원래 kernel 입력 view 준비
+
+[설계](runtime-cgroup-view-v0361.md)/[검증](../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
+private cgroup view가 만든 실제 PID1 `..`를 normalize하지 않고 원래 namespace FD/독립 boot·ELF SHA·
+Root/type/current/한 thread 복원 primitive를 구현했다. syscall 중단 예외도 복원한다. 기존 signed 신원/
+custody·creator lease·중앙 usage/release를 재사용하며 새 key/journal/회계/positive provider는 없다.
+actual 진단 Pod3은 UID 정리/빈 host staging 보존, SYS_ADMIN 추가 조합은 create 자동 보안검토 차단/
+실제 실행0다. 같은 승인 반복은 없으나 새 권한 조합의 차단을 우회하지 않는다. 기존 helper는 readOnly
+같은 view의 exact wheel module 검사만 했다. 관련300/300·전체9,561 수집만·actual image350/node359다.
+다음 P1-O3 actual 원래 view·daemon·same LWS/source/sole creator/CNI/native/OS/signed 복구/full CPU →
+GPU/LWS 비영 중앙 정산/멀티노드 → 동일 offline P2 → P3 실제 복구/전체 RC, 첫 배포판 미완료다.
+
 ## v0.360 기존 설치 재사용·실제 node와 Pod 설치 분리
 
 [설계](runtime-pilot-node-install-v0360.md)/[검증](../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).

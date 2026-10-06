@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.361 원래 cgroup view 입력 지도
+
+[설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
+`packages/agent/src/gpu_platform_agent/runtime_cgroup_view.py`: `OriginalCgroupViewPolicy` 독립 승인
+boot/PID1 ELF SHA/kernel namespace → Root/original PID-user·고정 proc held FD/type ioctl → 필요할 때만
+SYS_ADMIN/cgroup-only setns → 같은 PID/TID/current → 원래 held FD 복원/owned FD close다. syscall 직후
+중단 예외도 복원한다. 기존 `ShimIdentity`/creator lease/native/OS/signed first/restore는 그대로다.
+새 module은 service에 자동 연결하지 않는다. `tests/test_runtime_cgroup_view.py`33은 disposable
+FD/명시적 TEST kernel·Root·type·namespace doubles로 거절/경쟁/복원/closed·fork/thread를 검사한다.
+actual same-view read는 exact wheel bytes를 기존 node Python에 메모리 로딩한 것이며 node upgrade나
+실제 cross-view 진입이 아니다. default authority/key/journal/중앙 회계 변경0이다.
+
 ## v0.360 실제 node 설치·OS peer 읽기 지도
 
 [설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).

@@ -1,5 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.361 우선 상태
+
+[설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
+original cgroup view 입력 primitive/중단 예외 복원·신규33/관련300통과·offline584payload까지 완료했다.
+actual PID1 AppArmor read·private cgroup `..` 진단3Pod는 UID 정리/host staging 보존했다. 네 번째
+SYS_ADMIN 조합은 actual create 자동 보안검토 차단/미실행이다. 기존 readOnly helper same-view exact
+wheel module 검사만 실제 수용이며 setns/daemon/native/OS deadline/GPU 권위가 아니다.
+
+다음 미완료 필수 **P1-O3**은 허용된 실제 경로의 original-view entry/복원·전용 daemon 기동 → 같은
+중앙 LWS member·concrete source/sole creator·canonical CNI·original native/OS·기존 signed first/restore
+연결과 full CPU/absolute deadline/단절/manager 복원/철회/경쟁/부하다. actual GPU allocation/fence/Open·
+같은 LWS 비영 중앙 정산/멀티노드 결과·진척/ETA/중지/drain → 동일 offline P2 공식 여정 → P3 실제
+복구/RPO/RTO·고정 전체 RC가 남는다. 전체9,561 수집만·actual image350/node359·첫 배포판 미완료다.
+같은 승인 반복 없음이지만 SYS_ADMIN 새 조합의 자동 검토 거절을 sandbox/helper RW로 우회하지 않는다.
+
 ## v0.360 우선 상태
 
 [설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).

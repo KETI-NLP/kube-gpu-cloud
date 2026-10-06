@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.361 실제 거절 진단·중단 예외 복원 재검증
+
+[설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
+최초 `/tmp/gp361lsm.IPItLb7u`는296실행283통과/13 fixture 실패, fixture만 보정한
+`/tmp/gp361final.MCrfACgx`는296/296이다. 모든 original terminal 뒤 syscall/중단 예외 복원을 보정하고
+4case 추가한 `/tmp/gp361stable.evc3njc1` source2 첫 재실행은 sandbox Unix socket EPERM으로
+peer96통과/30실패/49오류였다. 제품/TEST는 바꾸지 않고 최종 `/tmp/gp361accepted.RvWQemui`에서
+원래 개발 fixture 호스트의 view33/peer175/release92를 다시 실행했다. 최종 unique300/300·전체385파일
+9,561 수집만·전체 RC 미실행이다. 앞선 소스 통과를 더하지
+않는다. TEST Root/namespace/type/syscall은 명시적 double이며 실제 disposable FD만 사용한다.
+static2/mypy1(import skip)·공식 offline7/31/27/584·exact wheel module 실제 same-view read·보호63/11/
+45/native59/history·같은 fixture host own pytest/새 /tmp PG/native 잔여0을 별도 확인한다.
+actual3Pod 실패 원문·UID cleanup·추가 SYS_ADMIN create 자동 거절/미실행을 수집한다. 준비 wrapper
+오류와 잘못 남은 stage-absence assertion 실패는 성공 합계 제외다. flattened post-read에서 node44
+artifact·host Python/runc/CNI/PID1·staging3 보존/fourth 부재를 다시 확인했다. 실제 cross-view 진입이나
+node daemon 기동·native/OS deadline/GPU·P2 공식 여정 검증으로 올리지 않는다.
+
 ## v0.360 actual node 설치·same source125 재검증
 
 [설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).

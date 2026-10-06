@@ -1,5 +1,21 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.361 actual 진단3Pod 정리·새 권한 차단·원래 view 복원
+
+[설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
+system namespace/workstation1 actual 진단 Pod3은 각각 known UID 조건으로 삭제하고 현재 부재를
+확인했다. hostPID/hostPath2/RW parent·SYS_CHROOT·SYS_PTRACE/Pod-only AppArmor Unconfined 영향을
+기록한다. daemon은 시작 전 거절이며 existing Root0700 설치·44artifact·host Python/runc/CNI·PID1은
+보존했다. 실제 빈 Root0755 staging `runtime-pilot-stage-v0361`, `runtime-pilot-stage-v0361-identity`,
+`runtime-pilot-stage-v0361-lsm`도 보존한다. `runtime-pilot-stage-v0361-view`는 없다.
+SYS_ADMIN 추가 네 번째 Pod는 server dry-run만 통과하고 actual create 자동 보안검토 차단/미실행이다.
+기존 privileged helper RW 전환/setns로 우회하지 않는다. helper는 unchanged readOnly same-view module
+읽기만 했다. 새 original-view primitive는 service/controller identity·workers 생성 전 준비/종료 후
+원래 owned FD 복원 계약이며 신원 경로 normalize·옛 signed journal 채택/재작성 수단이 아니다.
+복원 실패 시 해당 프로세스를 계속 서비스/재채택하지 않는다. ordinary RKE2/CNI/unit·DB/GPU 설정,
+Unknown/Credit/slot·보존35DB 변경0이다. node custody/root/state/log/receipt는 아직 없다.
+원본 capsule·원문·node prefix와 `/tmp/gp359.WHgUsZT7/preserved-uv-cache`는 삭제하지 않는다.
+
 ## v0.360 실제 node 설치 보존과 임시 Pod 정리
 
 [설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).

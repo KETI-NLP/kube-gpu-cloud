@@ -1,4 +1,32 @@
-# v0.360 현재 상태 — 실제 노드 offline 설치·원래 OS peer
+# v0.361 현재 상태 — 실제 PID1 진단·원래 cgroup view 입력
+
+2026-10-06 KST, 기준 `f42ce78`, DB schema062.
+[설계](runtime-cgroup-view-v0361.md)/[검증](../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
+실제 node 전용 daemon 진입 전 거절을 진단했다. 노드 종료/K8s 권한 부족이 아니라 AppArmor PID1
+read 차단과 private Pod cgroup view의 `..` 경로였다. `ShimIdentity`를 완화하지 않고 독립 boot/PID1
+ELF SHA/namespace·Root/type ioctl·두 held FD·동일 PID/TID/current·복원을 검사하는 agent primitive를
+구현했다. syscall 직후 중단 예외 복원도 검사한다. 새 권위/key/journal/회계·자동 service 연결은 없다.
+
+actual 임시 Pod3은 hostPID/hostPath2/RW platform-parent·SYS_CHROOT, 이후 SYS_PTRACE, 마지막 Pod에만
+AppArmor Unconfined를 적용하고 각각 known UID로 정리했다. 모두 daemon 시작 전 거절이며 prefix
+root/state/log/receipt·custody는 여전히 없다. 빈 Root0755 host staging3은 보존했다. 네 번째 SYS_ADMIN
+조합은 server dry-run만 통과했고 actual create가 자동 보안검토에서 차단되어 생성/UID/실제 setns0다.
+거절을 기존 privileged helper나 sandbox 경로로 우회하지 않았다. 원래 view인 기존 readOnly helper의
+exact wheel module 읽기만 실제 확인했으며 native/deadline/allocation/fence 수용이 아니다.
+
+최종 관련6파일 **300 수집/300 실행/300 통과**·신규33, 전체385파일 **9,561은 수집만**·전체 RC
+미실행이다. 최초283통과/13 fixture 실패·중간296통과·최종 source 첫 sandbox socket EPERM의
+peer96통과/30실패/49오류는 별도로 보존한다. 최종 source2 static2/
+mypy1(import skip)·offline7wheel/31dependency/console27/584payload·보호63/11/45/native59/history
+불변이다. actual 제품 image350/node 설치9b8e9c8과 개발361을 구분한다. node44artifact·Python/runc/CNI
+SHA·원래 PID1/설치 보존·API/worker3/OIDC·두 node Ready를 확인했다. 보존35DB/Unknown 변경0이다.
+
+다음 필수 P1-O3은 새 권한 조합을 허용된 범위와 대조한 실제 original-view 진입/복원·전용 daemon 기동,
+same LWS/concrete source/sole creator/CNI/native/OS/기존 signed first/restore 실제 연결과 full CPU/
+단절/manager 복원/철회/경쟁/부하다. 이어 실제 GPU/LWS 비영 중앙 정산/멀티노드 → 같은 offline
+P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC다. 첫 팀 배포판 미완료·같은 승인 반복 없음이다.
+
+## v0.360 이력 — 실제 노드 offline 설치·원래 OS peer
 
 2026-10-06 KST, 기준 `9b8e9c8`, DB schema062.
 [설계](runtime-pilot-node-install-v0360.md)/[검증](../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
