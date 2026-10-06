@@ -356,9 +356,11 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                         check(type(self.plan) is OriginalSandboxSourcePlan)
                         fields = {"profile", "operation", "namespace", "container_id", "pod_uid"}
                         check(
-                            fields <= set(query) <= fields | {"original_network", "original_image"}
+                            fields
+                            <= set(query)
+                            <= fields | {"original_network", "original_image", "original_user"}
                         )
-                        for optional in ("original_network", "original_image"):
+                        for optional in ("original_network", "original_image", "original_user"):
                             if optional in query:
                                 check(type(query[optional]) is dict)
                         check(query["pod_uid"] == self.plan.pod_uid)
@@ -382,6 +384,7 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                         query["container_id"],
                         query.get("original_network"),
                         query.get("original_image"),
+                        query.get("original_user"),
                     )
                 else:
                     result = self.plan.install(query["original_container"])

@@ -180,6 +180,7 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
             self.producer = producer
             self.original_request = self.original_bytes = self.original_network = None
             self.original_image = None
+            self.original_user = None
             path_parts(source_root)
             self.pid = os.getpid()
             self.policy = self._policy()
@@ -224,7 +225,9 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
         if self.producer is not None:
             self.producer.current()
 
-    def original_oci(self, container_id, original_network=None, original_image=None):
+    def original_oci(
+        self, container_id, original_network=None, original_image=None, original_user=None
+    ):
         """Authenticated daemon metadata BEFORE store insertion; not native permission.
 
         ONE CID is retained before renderer/current I/O. A lost reply may replay
@@ -242,11 +245,14 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
                 sha(container_id)
                 network_raw = None if original_network is None else canonical(original_network)
                 image_raw = None if original_image is None else canonical(original_image)
+                user_raw = None if original_user is None else canonical(original_user)
                 if self.original_request is None:
                     self.original_request = container_id  # Consume BEFORE renderer/current I/O.
                     self.original_network = network_raw
                     self.original_image = image_raw
+                    self.original_user = user_raw
                     self.producer.bind_original_image(original_image)
+                    self.producer.bind_original_user(original_user)
                     self.producer.bind_original_network(
                         self.preparation, container_id, original_network
                     )
@@ -256,7 +262,9 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
                 check(self.original_request == container_id and self.original_bytes is not None)
                 check(self.original_network == network_raw)
                 check(self.original_image == image_raw)
+                check(self.original_user == user_raw)
                 self.producer.bind_original_image(original_image)
+                self.producer.bind_original_user(original_user)
                 self.producer.bind_original_network(
                     self.preparation, container_id, original_network
                 )

@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.356 승인 이미지·사용자 연결과 실제 영향
+## v0.357 process user·host Root·복구 경계
+
+[설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
+actual current subject/cluster/ns/node/helper/readOnly host mount/access·known API Pod UID를 재대조해
+그 sandbox와 original image 숫자 사용자만 읽었다. raw config/env/ref·비밀 공개 없음·actual 제품4
+Ready/image350·host/runtime/RBAC/Secret/PVC/DB/GPU 변경0·보존35DB 기동/migrate0다. 새 숫자 사용자
+정책은 같은 original metadata/current/CID에 결합하고 signed bootstrap/Known/Owned 복구는 기존 원문/
+journal을 사용한다. host Root creator/controller를 내부 UID10001과 혼동하지 않는다. 원래 user 변경이나
+전체 owner 손실을 새 admission·UID0 rewrite·새 source/key/회계로 우회하지 않는다. metadata/exit/404/
+timeout/fixture로 Unknown·물리 반환·fence를 증명하지 않는다. concrete 전용 sole-creator 실제 설치의
+영향/복구는 current approved pilot와 대조하며 ordinary runtime/전역 CNI를 바꾸지 않는다.
+같은 승인 반복 없음·실제 full CPU/GPU/전체 manager 복구/P2/P3는 미수용이다.
+
+## v0.356 이력 — 승인 이미지·사용자 연결과 실제 영향
 
 [설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
 같은 approved current subject/cluster/ns/node/helper/readOnly host mount/access와 known API Pod UID를

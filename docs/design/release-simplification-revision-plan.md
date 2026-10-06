@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.356 원래 image store와 승인 archive 연결
+## v0.357 host Root와 승인된 sandbox process user 분리
+
+[설계](runtime-sandbox-user-v0357.md)/[검증](../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
+비root image/Pod를 UID0-only 선언에 맞추려고 root로 재작성하지 않는다. 숫자 승인 정책과 original
+store metadata를 같은 source/current/lease와 기존 exact Spec·signed policy/복구에 연결한다.
+host Root/native/controller gate를 sandbox process UID와 분리하며 기존 중앙 회계/Unknown을 유지한다.
+다음 P1-O3은 approved image/content/rootfs·concrete 전용 sole-creator 실제 설치/full CPU native·OS다.
+이후 실제 GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·전체 RC다.
+actual image350·개발357/local TEST·실제 build/read·실제 수용을 구분하고 같은 승인을 반복하지 않는다.
+
+## v0.356 이력 — 원래 image store와 승인 archive 연결
 
 [설계](runtime-sandbox-image-v0356.md)/[검증](../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
 기존 전체 archive 검증을 재사용해 수작업 config 복사/재인코딩 없이 original bytes와 승인 ref를 같은

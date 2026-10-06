@@ -23,6 +23,7 @@ from gpu_platform_agent.runtime_sandbox_member import (
     OriginalSandboxMemberPreparation,
     SandboxSourceTarget,
 )
+from gpu_platform_agent.runtime_sandbox_user import SandboxUserPolicy
 from gpu_platform_agent.scoped_runc import path_parts
 from gpu_platform_agent.strict_json import decode_json
 
@@ -54,13 +55,18 @@ class SandboxOCIApproval:
     oci_version: str = "1.0.2"
     deadline_naming: str = "receipt-v1"
     image_approval: SandboxImageApproval | None = None
+    user_policy: SandboxUserPolicy | None = None
     _pid: int = field(init=False)
     _pin: tuple = field(init=False)
 
     def __post_init__(self):
         try:
             sha(self.member_sha256)
-            sandbox_program(self.image_config)
+            sandbox_program(self.image_config, self.user_policy)
+            if self.user_policy is not None:
+                check(type(self.user_policy) is SandboxUserPolicy)
+                check(self.user_policy.member_sha256 == self.member_sha256)
+                check(type(self.image_approval) is SandboxImageApproval)
             if self.image_approval is not None:
                 check(type(self.image_approval) is SandboxImageApproval)
                 self.image_approval.current()
@@ -88,7 +94,7 @@ class SandboxOCIApproval:
             raise SandboxOCIApprovalError() from None
 
     def identity(self):
-        value = (
+        value: tuple = (
             self.member_sha256,
             self.image_config,
             self.network_namespace,
@@ -98,7 +104,9 @@ class SandboxOCIApproval:
             self.oci_version,
             self.deadline_naming,
         )
-        return value if self.image_approval is None else value + (self.image_approval.identity(),)
+        if self.image_approval is not None:
+            value += (self.image_approval.identity(),)
+        return value if self.user_policy is None else value + (self.user_policy.record(),)
 
     def current(self):
         check(self._pid == os.getpid() and self._pin == self.identity())
@@ -113,6 +121,13 @@ class SandboxOCIApproval:
             check(value is None)  # Never adopt incoming digest into a legacy declaration.
         else:
             self.image_approval.original(value)
+
+    def bind_original_user(self, value):
+        self.current()
+        if self.user_policy is None:
+            check(value is None)
+        else:
+            self.user_policy.original(value)
 
     def bind_original_network(self, preparation, container_id, original_network):
         self.current()
@@ -163,7 +178,7 @@ class SandboxOCIApproval:
         self.current()
         sha(container_id)
         check(member.sha256 == self.member_sha256)
-        architecture, args, env, cwd = sandbox_program(self.image_config)
+        architecture, args, env, cwd = sandbox_program(self.image_config, self.user_policy)
         check(architecture == member.binding.nodes[member.rank].architecture)
         parent = "/gpu-platform"
         if self.deadline_parent:
@@ -181,7 +196,9 @@ class SandboxOCIApproval:
                 "args": args,
                 "env": env,
                 "cwd": cwd,
-                "user": {"uid": 0, "gid": 0},
+                "user": {"uid": 0, "gid": 0}
+                if self.user_policy is None
+                else self.user_policy.process(),
                 "noNewPrivileges": True,
                 "capabilities": {
                     k: [] for k in ("bounding", "effective", "permitted", "inheritable", "ambient")

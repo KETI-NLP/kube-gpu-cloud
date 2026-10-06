@@ -15,6 +15,7 @@ import (
 	"github.com/containerd/containerd/v2/pkg/namespaces"
 	"github.com/containerd/typeurl/v2"
 	imagespec "github.com/opencontainers/image-spec/specs-go/v1"
+	"github.com/opencontainers/runtime-spec/specs-go"
 	"google.golang.org/protobuf/proto"
 	"gpu-platform-runtime-native/crihook"
 )
@@ -34,6 +35,9 @@ type originalNetworkState struct {
 	cid, podUID, network string
 	policy               crihook.OriginalCreatePolicy
 	receipt              map[string]interface{}
+	image                *imagespec.Image
+	user                 map[string]interface{}
+	processUser          *specs.User
 }
 
 func originalAnyIdentity(a typeurl.Any) interface{} {
@@ -70,6 +74,9 @@ func (s *originalNetworkState) read(ctx context.Context) (map[string]interface{}
 			ID, NetNSPath string
 			Config        struct {
 				Metadata struct{ Name, Namespace, Uid string }
+				Linux    struct {
+					SecurityContext json.RawMessage `json:"security_context"`
+				} `json:"linux"`
 			}
 		}
 	}
@@ -79,6 +86,12 @@ func (s *originalNetworkState) read(ctx context.Context) (map[string]interface{}
 	p := pod.Metadata.Config.Metadata
 	if p.Uid != s.podUID || !originalPodName.MatchString(p.Name) || !originalPodName.MatchString(p.Namespace) {
 		return nil, rejected
+	}
+	if s.image != nil {
+		s.user, s.processUser, err = originalUserIdentity(s.image.Config.User, pod.Metadata.Config.Linux.SecurityContext)
+		if err != nil {
+			return nil, rejected
+		}
 	}
 	extensions := map[string]interface{}{}
 	for k, v := range b.Extensions {
@@ -101,21 +114,25 @@ func FetchOriginalSandboxFromStore(ctx context.Context, root, cid, podUID string
 }
 
 func fetchOriginalSandboxFromStore(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, store OriginalSandboxPreparationStore, image imagespec.Image, networkNamespace string, imageIdentity map[string]interface{}) (containerd.NewContainerOpts, error) {
-	if policy.Role != crihook.CPUSandbox || crihook.ValidateOriginalPolicy(policy) != nil || !validOriginalInputs(image, networkNamespace) {
+	if policy.Role != crihook.CPUSandbox || crihook.ValidateOriginalPolicy(policy) != nil || !validOriginalProgram(image, networkNamespace) || (imageIdentity == nil && !validOriginalInputs(image, networkNamespace)) {
 		return nil, rejected
 	}
 	state := &originalNetworkState{store: store, cid: cid, podUID: podUID, network: networkNamespace, policy: policy}
+	if imageIdentity != nil {
+		state.image = &image
+	}
 	receipt, err := state.read(ctx)
 	if err != nil {
 		return nil, rejected
 	}
 	state.receipt = receipt
+	user, processUser := state.user, state.processUser
 	current := func() error {
 		next, err := state.read(ctx)
-		if err != nil || !reflect.DeepEqual(next, state.receipt) {
+		if err != nil || !reflect.DeepEqual(next, state.receipt) || !reflect.DeepEqual(state.user, user) || !reflect.DeepEqual(state.processUser, processUser) {
 			return rejected
 		}
 		return nil
 	}
-	return fetchInstalledOriginalSandboxSpec(ctx, root, cid, podUID, policy, image, networkNamespace, receipt, imageIdentity, current)
+	return fetchInstalledOriginalSandboxSpec(ctx, root, cid, podUID, policy, image, networkNamespace, receipt, imageIdentity, user, processUser, current)
 }

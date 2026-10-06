@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.356 우선 상태
+## v0.357 우선 상태
+
+[설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
+독립 승인된 member/archive image User·원래 CRI Pod 숫자 UID/GID/그룹을 같은 source/current/CID·
+original OCI·post-mount launch/prepare·signed policy/bootstrap·Known 재시작에 연결했다. host Root peer와
+내부 process user를 구분하고 legacy UID0 bytes·중앙 회계/Unknown을 보존한다. 실제 original Pod
+Config10001:10001/groups[10001]·image65535:65535·OCI10001:10001은 read-only metadata 증거다.
+incoming 승인값 채택/host 이름 조회/root rewrite·새 권위/회계는 없다. 실제 runtime에는 아직 미설치다.
+
+다음 필수 P1-O3은 **같은 승인 image/content/rootfs·전용 daemon/state/netns·concrete sole-creator
+실제 설치** → full CPU/native·absolute OS·단절/전체 manager crash/Root 복원·철회/경쟁/부하다.
+current 대상/host 영향/복구를 기존 승인과 대조하며 ordinary runtime/전역 CNI를 바꾸지 않는다.
+실제 GPU allocation/fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드 결과/진척·ETA/중지/drain
+→ 같은 offline P2 공식 여정 → P3 실제 장애/복구/RPO/RTO·고정 전체 RC가 남는다.
+관련22파일 **676 수집/676 실행/676 통과**·native83/83·별도 helper1/1이다. 최초 참조 TEST1 실패를
+보존하고 original terminal 뒤 해당 한 줄/전체 파일42 재검증을 비중복 합성했다. source13 동일·
+최종 pin14/static9/mypy7·보존/원래 terminal은 검증을 따른다. 전체9,471은 수집만·전체 RC 미실행·
+actual image350과 개발357 구분·보존35DB 기동/migrate0·같은 승인 반복 없음·첫 팀 배포판 미완료다.
+
+## v0.356 이력
 
 [설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
 승인 archive의 원래 config bytes·root/config digest·ARCH와 원래 CRI image store를 같은 authenticated

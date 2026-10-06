@@ -25,11 +25,11 @@ import (
 // grant native/OS/fence/current rights. The same final image/central/native/OS
 // factories and sole-creator installation remain mandatory.
 func FetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, image imagespec.Image, networkNamespace string) (containerd.NewContainerOpts, error) {
-	return fetchInstalledOriginalSandboxSpec(ctx, root, cid, podUID, policy, image, networkNamespace, nil, nil, nil)
+	return fetchInstalledOriginalSandboxSpec(ctx, root, cid, podUID, policy, image, networkNamespace, nil, nil, nil, nil, nil)
 }
 
-func fetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, image imagespec.Image, networkNamespace string, network, imageIdentity map[string]interface{}, current func() error) (containerd.NewContainerOpts, error) {
-	if ctx == nil || ctx.Err() != nil || root == "/" || !filepath.IsAbs(root) || filepath.Clean(root) != root || !containerPattern.MatchString(cid) || !podPattern.MatchString(podUID) || policy.Role != crihook.CPUSandbox || crihook.ValidateOriginalPolicy(policy) != nil || !validOriginalInputs(image, networkNamespace) {
+func fetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID string, policy crihook.OriginalCreatePolicy, image imagespec.Image, networkNamespace string, network, imageIdentity, user map[string]interface{}, processUser *specs.User, current func() error) (containerd.NewContainerOpts, error) {
+	if ctx == nil || ctx.Err() != nil || root == "/" || !filepath.IsAbs(root) || filepath.Clean(root) != root || !containerPattern.MatchString(cid) || !podPattern.MatchString(podUID) || policy.Role != crihook.CPUSandbox || crihook.ValidateOriginalPolicy(policy) != nil || !validOriginalProgram(image, networkNamespace) || (user == nil && !validOriginalInputs(image, networkNamespace)) {
 		return nil, rejected
 	}
 	args := append(append([]string{}, image.Config.Entrypoint...), image.Config.Cmd...)
@@ -50,11 +50,11 @@ func fetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID st
 	if current != nil && current() != nil {
 		return nil, rejected
 	}
-	raw, err := fetchOriginalSandboxBytesWithImage(ctx, conn, cid, podUID, member, network, imageIdentity)
+	raw, err := fetchOriginalSandboxBytesWithUser(ctx, conn, cid, podUID, member, network, imageIdentity, user)
 	if err != nil {
 		return nil, rejected
 	}
-	if matchOriginalInputs(raw, args, env, cwd, networkNamespace) != nil {
+	if matchOriginalInputs(raw, args, env, cwd, networkNamespace) != nil || matchOriginalUser(raw, processUser) != nil {
 		return nil, rejected
 	}
 	if current != nil && current() != nil {
@@ -65,8 +65,12 @@ func fetchInstalledOriginalSandboxSpec(ctx context.Context, root, cid, podUID st
 }
 
 func validOriginalInputs(image imagespec.Image, network string) bool {
+	return validOriginalProgram(image, network) && (image.Config.User == "" || image.Config.User == "0" || image.Config.User == "0:0")
+}
+
+func validOriginalProgram(image imagespec.Image, network string) bool {
 	args := append(append([]string{}, image.Config.Entrypoint...), image.Config.Cmd...)
-	if image.OS != "linux" || image.Architecture != runtime.GOARCH || (image.Architecture != "amd64" && image.Architecture != "arm64") || !filepath.IsAbs(network) || filepath.Clean(network) != network || network == "/" || len(network) > 4096 || strings.ContainsRune(network, 0) || len(args) == 0 || len(args) > 16 || !strings.HasPrefix(args[0], "/") || len(image.Config.Env) > 32 || (image.Config.User != "" && image.Config.User != "0" && image.Config.User != "0:0") {
+	if image.OS != "linux" || image.Architecture != runtime.GOARCH || (image.Architecture != "amd64" && image.Architecture != "arm64") || !filepath.IsAbs(network) || filepath.Clean(network) != network || network == "/" || len(network) > 4096 || strings.ContainsRune(network, 0) || len(args) == 0 || len(args) > 16 || !strings.HasPrefix(args[0], "/") || len(image.Config.Env) > 32 {
 		return false
 	}
 	for _, arg := range args {

@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.356 원래 이미지 신원 결합 지도
+## v0.357 원래 sandbox 숫자 사용자 지도
+
+[설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
+`runtime_sandbox_user.SandboxUserPolicy` → 같은 `SandboxOCIApproval`/source/enrollment optional closed5
+metadata → `ociproducer/original_user.go`와 original SandboxStore의 Config/current → 기존 launch/
+capture/prepare/`SandboxSpec` → guard/journal/bootstrap/Known 복구다. 새 숫자 정책은 signed policy SHA에
+포함하고 legacy None은 wire/Spec/record에서 생략한다. `original_network.go`는 같은 원래 record/hash를
+전후 재검사한다. TEST original store/kernel/native/OS 양성은 실제 권한이 아니다. actual helper/Pod
+읽기·offline compilation·실제 installed full CPU/GPU 수용을 구분한다.
+
+## v0.356 이력 — 원래 이미지 신원 결합 지도
 
 [설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
 기존 `runtime_image._archive_tree/archive_config` → `runtime_sandbox_image.SandboxImageApproval` →

@@ -1,6 +1,33 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.356 시험·source 고정·실제 이미지 읽기
+## v0.357 숫자 사용자·서명 복구·original terminal
+
+[설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
+`/tmp/gp357.CNZk3L7d`0700의 source13·original6group terminal/JUnit/log·native whole standalone race·
+original upstream helper 별도 race·두 architecture의 실제 offline pair를 확인한다. own original pytest/
+collect/compile이 live인 동안 제품/TEST를 편집하지 않는다. 전체382파일9,471은 수집만이며 전체 RC는
+미실행이다. private driver 문법 오류는 실제 작업 전에 종료했고 static 최초 호출은 groups.json 생성 전
+이어서 명령 실행 전 종료했다. 준비 완료 뒤 동일 source로 다시 실행한 결과와 분리한다.
+실제 same Pod/helper/access의 numeric user/config 읽기는 host/runtime/Pod/Secret/DB/GPU 변경 없이
+원래 metadata만 읽었다. 새 /tmp DB·actual archive/peer/서명 원문과 TEST positive 권한을 구분한다.
+
+최초 관련676 실행은675 통과/1 실패였다. current173의 유일한 실패는 기존 legacy hash 참조 시험이
+`asdict`의 새 선택 필드 `user_policy=None`을 제외하지 않은 경우다. 제품은 None을 기존 signed policy
+원문/hash에서 생략한다. original6group/collect/native/helper/pair 모두 terminal 이후 해당 참조 시험에
+`assert old.pop("user_policy") is None` 한 줄만 더했다. 제품11·신규TEST2의 source13은 byte 동일하며
+최종 pin14에는 이 기존 TEST1을 추가한다. 원래 current.xml/log/terminal은 덮어쓰지 않는다.
+수정 파일42 전체의 별도 deadline-recheck terminal을 확인하고, 원래 current의 무수정131 및 다른
+group503과 testcase 신원으로 합쳐 최종676을 계산한다. 재실행42를 이676에 다시 더하지 않는다.
+current/kernel은 이 모듈의 fixture를 import하므로 수정한 단일 TEST 함수 외 모든 AST가 동일함도
+확인한다. 성공 합계와 최초 실패는 검증 JSON에서 각각 분리한다.
+
+최종42/42 terminal exit0·전체22파일 비중복676/676 통과를 확인했다. Python 실행 시도는718 중717
+통과/1 실패지만 최종 unique676에 중복42를 더하지 않는다. final static9/mypy7·native83/83(하위
+포함503·6package)·helper1/1(하위 포함7)·두 architecture pair·offline7wheel/31dependency/27console/
+582payload·보호63/11/45/native57 중 수정3·보존54/history를 확인했다. 같은 fixture host own pytest/
+새 /tmp PG/native 잔여0·무관한 pytest1 변경0이다. collection9,471과 관련676·native83은 합산하지 않는다.
+
+## v0.356 이력 — 시험·source 고정·실제 이미지 읽기
 
 [설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
 `/tmp/gp356.aTc6U93U`0700의 source15·original6group terminal/JUnit/log를 확인한다. 제품/TEST 편집은

@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.356 / actual 마지막 image v0.350:**
+**최신 개발 v0.357 / actual 마지막 image v0.350:**
+
+[설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
+독립 승인된 숫자 sandbox user와 원래 CRI store/current·같은 first CID/OCI·기존 launch/guard/signed
+bootstrap·Known 복구를 연결했다. legacy UID0 bytes·중앙 회계/Unknown을 유지하고 host Root peer와
+내부 process user를 분리한다. actual image/User/Pod Config/OCI 읽기는 native/OS/GPU 수용이 아니다.
+다음은 같은 approved image/content/rootfs·concrete 전용 sole-creator 실제 설치/full CPU native·OS
+→ 실제 GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·전체 RC다.
+관련22파일 **676 수집/676 실행/676 통과**·native83/83(하위 포함503)·별도 helper1/1이다.
+최초 참조 TEST1 실패는 보존했고 original terminal 뒤 한 줄 보정/전체 파일42 재검증을 비중복 합성했다.
+제품11/신규TEST2 source13 동일·최종 pin14/static9/mypy7·보존/원래 terminal은 검증을 따른다.
+전체9,471은 수집만·같은 승인 반복 없음·첫 팀 배포판 미완료다.
+
+**v0.356 이력 / actual 마지막 image v0.350:**
 
 [설계](../../design/runtime-sandbox-image-v0356.md)/[검증](../../evidence/runtime-sandbox-image-v0356-2026-10-06.json).
 승인 offline archive의 원래 config·root/config digest·ARCH를 원래 CRI image store와 연결하고 같은

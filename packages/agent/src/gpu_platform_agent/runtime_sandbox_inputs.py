@@ -27,6 +27,7 @@ from gpu_platform_agent.runtime_sandbox_member import (
     OriginalSandboxMemberPreparation,
     SandboxSourceTarget,
 )
+from gpu_platform_agent.runtime_sandbox_user import SandboxUserPolicy
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened
 from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 from gpu_platform_agent.strict_json import decode_json
@@ -109,6 +110,7 @@ class DeferredSandboxInputs:
     archive_pin: tuple
     deadline_anchor_sha256: str | None
     deadline_naming: str
+    user_policy: SandboxUserPolicy | None
     _identity: tuple
 
     def __repr__(self):
@@ -133,6 +135,7 @@ class DeferredSandboxInputs:
             self.archive_pin,
             self.deadline_anchor_sha256,
             self.deadline_naming,
+            None if self.user_policy is None else self.user_policy.record(),
             os.getpid(),
         )
 
@@ -227,6 +230,7 @@ class DeferredSandboxInputs:
                             memory_bytes=self.memory_bytes,
                             deadline_parent_group=self.deadline_parent_group(),
                             deadline_naming=self.deadline_naming,
+                            user_policy=self.user_policy,
                         )
                         current()
                         self.execution_current(target)
@@ -293,6 +297,7 @@ def capture(
     clock,
     deadline_anchor_sha256=None,
     deadline_naming="receipt-v1",
+    user_policy=None,
 ):
     """Original accepted metadata only; no rootfs/config read before mounted caller."""
     try:
@@ -303,6 +308,12 @@ def capture(
         check(preparation.pid == os.getpid() and type(bundle_pin) is DirectoryPin)
         check(callable(current_reader) and callable(clock))
         check(type(image_config) is bytes and 0 < len(image_config) <= 1048576)
+        if user_policy is not None:
+            check(type(user_policy) is SandboxUserPolicy)
+            check(user_policy.member_sha256 == target.member.sha256)
+            from gpu_platform_agent.runtime_sandbox_execution import sandbox_program
+
+            sandbox_program(image_config, user_policy)
         sha(expected_spec_sha256)
         check(deadline_naming in DEADLINE_NAMINGS)
         check(deadline_naming == "receipt-v1" or deadline_anchor_sha256 is not None)
@@ -348,6 +359,7 @@ def capture(
                 pin,
                 deadline_anchor_sha256,
                 deadline_naming,
+                user_policy,
                 (),
             )
             from dataclasses import replace

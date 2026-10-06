@@ -1,4 +1,37 @@
-# v0.356 현재 상태 — 승인 offline 이미지와 원래 CRI 신원 결합
+# v0.357 현재 상태 — 독립 승인된 원래 sandbox 숫자 사용자
+
+2026-10-06 KST, 기준 `3157c92`, DB schema062.
+[설계](runtime-sandbox-user-v0357.md)/[검증](../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
+기존 CPU UID0-only 선언과 실제 비root pause 사이를 독립 승인된 숫자 user policy로 연결했다.
+승인 archive/config·member SHA와 원래 CRI SandboxStore.Config.Linux의 UID/GID/그룹을 같은 source/
+current/첫 CID에 결합한다. incoming OCI/annotation/첫 client를 승인값으로 채택하지 않고 namespace
+process user와 host Root controller/peer 권한을 분리한다. legacy wire/Spec/identity/서명 policy bytes·
+중앙 회계/Unknown을 유지한다. 기존 launch/capture/prepare/guard/journal/signed bootstrap·Known 복구를
+재사용하며 새 listener/key/authority journal/회계·host 이름 조회·root rewrite는 없다.
+
+동일 actual current subject/cluster/ns/node UID/boot/Ready/helper/readOnly mount/access·known API Pod UID를
+대조해 pause image65535:65535와 원래 CRI Config10001:10001/supplemental_groups[10001]·실제 OCI
+10001:10001/additionalGids[10001]을 읽기 전용 확인했다. raw image/config/env/ref·비밀은 공개하지 않았다.
+실제 host/runtime/RBAC/Secret/PVC/DB/GPU 변경0·보존35DB 기동/migrate0다. actual installed product는
+여전히 v0.350/payload235b910이며 개발357·local TEST 권한·실제 build/read를 실제 CPU/GPU 수용으로
+올리지 않는다. 관련22파일 **676 수집/676 실행/676 통과**(신규33 한 번 포함)다. 최초676 실행의
+675 통과/참조 TEST1 실패와 원문을 보존했다. 모든 original terminal 뒤 기존 TEST1의 None 필드
+생략 참조 한 줄만 보정하고 전체 파일42를 재검증했다. 원래 무수정131+다른 group503+최종42로
+비중복 합성했다. 제품11/신규TEST2 source13 byte 동일·최종 source14이며 import fixture/기타 AST
+동일을 대조했다. native race83/83(하위 포함503·6package)·별도 helper1/1(하위 포함7)·실제 두
+architecture offline pair·static9/mypy7·offline7wheel/31dependency/27console/582payload·보호63/11/45/
+기존 Go manifests/native baseline57 중 수정3·보존54/history가 통과했다. 같은 fixture host의 own
+pytest/새 /tmp PG/native 잔여0·무관한 pytest1 변경0이다. 전체382파일 **9,471은 수집만**·전체 RC
+미실행이다. 새 runtime의 실제 설치/full CPU·OS·GPU 수용은 남는다.
+
+다음 P1-O3은 **같은 승인 image/content/rootfs·전용 daemon/state/netns·concrete sole-creator 실제 설치**와
+full CPU/native·absolute OS·단절/전체 manager crash/Root 복원·철회/경쟁/부하다. ordinary runtime/
+전역 CNI는 바꾸지 않으며 current 대상·host 영향·복구를 기존 승인과 대조해 진행한다. 이어 실제 GPU
+allocation/fence/Open·같은 사용자 LWS 비영 중앙 정산·멀티노드 결과/진척·ETA/중지/drain → 동일
+offline P2 공식 API/CLI/worker 여정 → P3 실제 장애/복구/RPO/RTO·고정 전체 RC다.
+같은 승인 반복 없음·선택 기능 추가 없음·첫 팀 배포판 미완료다.
+
+## v0.356 이력 — 승인 offline 이미지와 원래 CRI 신원 결합
 
 2026-10-06 KST, 기준 `242414c`, DB schema062.
 [설계](runtime-sandbox-image-v0356.md)/[검증](../evidence/runtime-sandbox-image-v0356-2026-10-06.json).

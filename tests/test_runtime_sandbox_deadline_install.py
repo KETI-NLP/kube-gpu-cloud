@@ -287,6 +287,7 @@ def test_CPU_policy_legacy_hash_and_exact_new_group_not_rewrite(setup):
     legacy = replace(s["policy"], deadline_parent_group=None)
     old = asdict(legacy)
     old.pop("deadline_parent_group")
+    assert old.pop("user_policy") is None
     assert legacy.sha256 == digest(old | {"profile": CPU_PROFILE + "-policy"})
     assert "deadline_parent_group" not in legacy.record()
     assert SandboxSpec.from_record(legacy.record()) == legacy

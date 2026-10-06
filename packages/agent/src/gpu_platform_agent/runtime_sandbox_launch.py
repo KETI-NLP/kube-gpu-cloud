@@ -156,6 +156,11 @@ class OriginalSandboxLaunchInputs:
                 if type(self.expected_spec_sha256) is SandboxOCIApproval
                 else "receipt-v1"
             ),
+            user_policy=(
+                self.expected_spec_sha256.user_policy
+                if type(self.expected_spec_sha256) is SandboxOCIApproval
+                else None
+            ),
         )
         if original is None:
             original = member.held.enter_context(endpoint.scope())  # BEFORE Task.Create mutex.

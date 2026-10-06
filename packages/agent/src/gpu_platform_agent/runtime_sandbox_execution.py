@@ -15,6 +15,7 @@ from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent.runtime_image import ImageRootfs
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
+from gpu_platform_agent.runtime_sandbox_user import SandboxUserPolicy
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-runtime-sandbox-execution/v1"
@@ -32,7 +33,7 @@ def check(value):
         raise SandboxExecutionError()
 
 
-def sandbox_program(image_config):
+def sandbox_program(image_config, user_policy=None):
     """Same bounded image command policy for approval rendering and execution."""
     check(type(image_config) is bytes and 0 < len(image_config) <= 1048576)
     config = decode_json(image_config, PROFILE)
@@ -41,7 +42,12 @@ def sandbox_program(image_config):
     args = program.get("Entrypoint", []) + program.get("Cmd", [])
     check(type(args) is list and 0 < len(args) <= 16)
     check(all(type(a) is str and a and "\x00" not in a for a in args))
-    check(args[0].startswith("/") and program.get("User", "") in {"", "0", "0:0"})
+    check(args[0].startswith("/"))
+    if user_policy is None:
+        check(program.get("User", "") in {"", "0", "0:0"})
+    else:
+        check(type(user_policy) is SandboxUserPolicy)
+        user_policy.image(program.get("User", ""))
     env = program.get("Env", [])
     check(type(env) is list and len(env) <= 32)
     check(all(type(e) is str and "=" in e and "\x00" not in e for e in env))
@@ -156,6 +162,7 @@ class SandboxSpec:
     cpu_milli: int
     memory_bytes: int
     deadline_parent_group: str | None = None
+    user_policy: SandboxUserPolicy | None = None
 
     def __repr__(self):
         return "SandboxSpec()"
@@ -165,12 +172,20 @@ class SandboxSpec:
         value = asdict(self) | {"profile": PROFILE + "-policy"}
         if self.deadline_parent_group is None:
             value.pop("deadline_parent_group")
+        if self.user_policy is None:
+            value.pop("user_policy")
+        else:
+            value["user_policy"] = self.user_policy.record()
         return digest(value)
 
     def record(self):
         value = asdict(self) | {"image": self.image.record(), "profile": PROFILE + "-policy"}
         if self.deadline_parent_group is None:
             value.pop("deadline_parent_group")
+        if self.user_policy is None:
+            value.pop("user_policy")
+        else:
+            value["user_policy"] = self.user_policy.record()
         return value
 
     def binding(self, target, *, bundle):
@@ -187,6 +202,10 @@ class SandboxSpec:
         check(target.policy_sha256 == self.sha256)
         check(self.image.architecture == target.binding.nodes[target.member.rank].architecture)
         check(type(self.image_config_json) is str)
+        if self.user_policy is not None:
+            check(type(self.user_policy) is SandboxUserPolicy)
+            check(self.user_policy.member_sha256 == self.member_sha256)
+            self.user_policy.validate()
         check(
             hashlib.sha256(self.image_config_json.encode()).hexdigest() == self.image.config_sha256
         )
@@ -215,7 +234,8 @@ class SandboxSpec:
         try:
             fields = {"profile", *cls.__dataclass_fields__}
             check(
-                type(value) is dict and set(value) in (fields, fields - {"deadline_parent_group"})
+                type(value) is dict
+                and fields - {"deadline_parent_group", "user_policy"} <= set(value) <= fields
             )
             check(
                 "deadline_parent_group" not in value or type(value["deadline_parent_group"]) is str
@@ -223,6 +243,8 @@ class SandboxSpec:
             check(value["profile"] == PROFILE + "-policy")
             data = {k: v for k, v in value.items() if k != "profile"}
             data["image"] = ImageRootfs.from_record(data["image"])
+            if "user_policy" in data:
+                data["user_policy"] = SandboxUserPolicy.from_record(data["user_policy"])
             result = cls(**data)
             check(result.record() == value)
             return result
@@ -235,7 +257,7 @@ class SandboxSpec:
             self.binding(target, bundle=bundle)
             check(type(raw) is bytes and self.spec_sha256 == hashlib.sha256(raw).hexdigest())
             config_raw = self.image_config_json.encode()
-            architecture, args, env, cwd = sandbox_program(config_raw)
+            architecture, args, env, cwd = sandbox_program(config_raw, self.user_policy)
             check(architecture == self.image.architecture)
             body = decode_json(raw, PROFILE)
             check(set(body) == {"ociVersion", "root", "process", "linux", "mounts"})
@@ -249,7 +271,10 @@ class SandboxSpec:
             check(process["terminal"] is False and process["noNewPrivileges"] is True)
             check(process["args"] == args and process["env"] == env)
             check(process["cwd"] == cwd)
-            check(canonical(process["user"]) == canonical({"uid": 0, "gid": 0}))
+            expected_user = (
+                {"uid": 0, "gid": 0} if self.user_policy is None else self.user_policy.process()
+            )
+            check(canonical(process["user"]) == canonical(expected_user))
             check(
                 process["capabilities"]
                 == {k: [] for k in ("bounding", "effective", "permitted", "inheritable", "ambient")}
@@ -301,6 +326,7 @@ def prepare(
     memory_bytes,
     deadline_parent_group=None,
     deadline_naming="receipt-v1",
+    user_policy=None,
 ):
     """Same original member lease/graph, no native rights inferred from readiness.
 
@@ -329,6 +355,7 @@ def prepare(
                     cpu_milli,
                     memory_bytes,
                     deadline_parent_group,
+                    user_policy,
                 )
                 target = SandboxExecutionTarget(
                     preparation.target,
