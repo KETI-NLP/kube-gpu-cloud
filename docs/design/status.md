@@ -1,4 +1,27 @@
-# v0.350 현재 상태 — 최신 제품 이미지의 실제 pilot 갱신
+# v0.351 현재 상태 — 원래 CID 이후 사전 OCI 승인 해시 결정
+
+2026-10-06 KST, 기준 `362b148`, DB schema062. 실제 pilot image는 **v0.350/payload235b910**이다.
+[설계](runtime-sandbox-oci-approval-v0351.md)/[검증](../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json)을 우선한다.
+같은 actual API Pod UID의 CRI sandbox를 읽어 mount7/capability3/user10001/kubepods·추가 fields가 현재
+bounded CPU profile과 다름을 확인했다. raw/env·host 설정·GPU/DB를 변경/공개하지 않았다.
+별도로 pre-CID full OCI hash 요구의 순환을 typed 사전 승인 정책 → original accepted receipt/CID 뒤
+기대 hash 결정으로 해소했다. 그 한 hash를 existing typed installer/capture에 공유하고 incoming config
+채택·OCI rewrite·새 key/journal/회계·Unknown 해제는 없다. 기존 중앙/current/native/OS 조건을 유지한다.
+이번 local 보정은 pilot에 미배포이며 actual normal CRI/full CPU 수용으로 올리지 않는다.
+
+고정 source4·관련12파일/4shard **457 수집/457 실행/457 통과**·실패/오류/건너뜀0·원래71/75/187/
+124 모두 terminal exit0다. 전체376파일 **9,348 수집만**이며 전체 RC 회귀는 실행하지 않았다.
+신규33은 포함하고 초기26/19/TEST7·집중33은 중복 합계 제외다. Ruff/format4·mypy3·fresh offline7wheel/
+31dependency/27console·wheel-only579payload/typed 계약·보호63/11/45/native43/history를 확인했다.
+같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0·보존35DB 기동/
+migrate0다. actual full CPU/native/OS/GPU/전체 RC는 미수용이다.
+
+다음 P1-O3은 original CRI producer의 승인 OCI/profile·독립 OS cgroup 연결과 actual sole creator 설치/
+full CPU first·client/agent/whole manager crash/Root 복원·철회/경쟁/부하다. 이후 actual GPU allocation/
+fence/Open·같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 →
+P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 동일 승인 반복 없음·첫 배포판 미완료다.
+
+## v0.350 이력 — 최신 제품 이미지의 실제 pilot 갱신
 
 2026-10-06 KST, 제품 payload 기준 `235b910`, config schema062.
 [설계](release-runtime-candidate-v0350.md)/[검증](../evidence/release-runtime-candidate-v0350-2026-10-06.json)을 우선한다.

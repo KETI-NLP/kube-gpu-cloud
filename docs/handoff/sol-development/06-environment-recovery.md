@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+v0.351 [설계](../../design/runtime-sandbox-oci-approval-v0351.md)/
+[검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json): fresh same subject/cluster/ns/node
+UID·boot/Ready·helper/readOnly host mount/access를 대조해 현재 API Pod UID 하나의 crictl pods/inspectp만
+읽었다. raw OCI/env는 공개하지 않고 field/count/hash만 보존했다. 이 canonical runtimeSpec SHA를
+bundle raw SHA/승인 template·native/GPU/fence 권한으로 사용하지 않는다. AFTER에서도 제품4 Ready/
+image350·original node/helper를 확인했다. 이번 host file/config/runtime/RBAC/observer·Secret/DB/GPU
+변경0·보존35DB 기동/migrate0이며 local351은 실제 미배포다. 새 writer/installer 효과는 기존 승인과
+구체적으로 대조한다. 같은 승인/반입을 반복하지 않는다. SQL/lock63·원본11·동결45/native43/history와
+원래 signed descriptor를 보존하며 cold PID1 restore 실패/actual whole manager 복원은 아직 미수용이다.
+
+## v0.350 이력
+
 v0.350 [설계](../../design/release-runtime-candidate-v0350.md)/
 [검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json): same subject/cluster/ns/node boot/
 helper UID/readOnly mount/access를 확인해 workstation1/amd64 cache 반입과 제품4 image-only CAS를

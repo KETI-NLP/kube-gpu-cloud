@@ -1,5 +1,27 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+2026-10-06 v0.351 [사전 OCI 정책·원래 CID 뒤 기대 hash](runtime-sandbox-oci-approval-v0351.md)/
+[검증](../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json): CID를 알아야 만드는 spec의 hash를
+CID 이전 service 조립에 요구하던 결합을 해소했다. 명시 typed 정책을 original receipt/creator lease/
+현재 preparation으로 resolve하고 같은 installer/capture/legacy·signed history·중앙 회계를 재사용한다.
+관측한 actual 기본 CRI와 현재 bounded profile의 차이를 숨기거나 unsafe incoming spec를 승인 template로
+채택하지 않는다. 실제 source producer/독립 OS cgroup 연결은 다음 필수 작업이며 전체 CPU 수용은 아니다.
+새 authority/key/journal/회계/Unknown 해제나 반복 반입/승인을 만들지 않는다.
+
+고정 source4·관련12파일/4shard **457 수집/457 실행/457 통과**·실패/오류/건너뜀0·원래71/75/187/
+124 모두 terminal exit0다. 전체376파일 **9,348 수집만**이며 전체 RC 회귀는 실행하지 않았다.
+신규33은 포함하고 초기26/19/TEST7·집중33은 중복 합계 제외다. Ruff/format4·mypy3·fresh offline7wheel/
+31dependency/27console·wheel-only579payload/typed 계약·보호63/11/45/native43/history를 확인했다.
+같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0·보존35DB 기동/
+migrate0다. actual full CPU/native/OS/GPU/전체 RC는 미수용이다.
+
+다음 P1-O3은 original CRI producer의 승인 OCI/profile·독립 OS cgroup 연결과 actual sole creator 설치/
+full CPU first·client/agent/whole manager crash/Root 복원·철회/경쟁/부하다. 이후 actual GPU allocation/
+fence/Open·같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 →
+P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 동일 승인 반복 없음·첫 배포판 미완료다.
+
+## v0.350 이력
+
 2026-10-06 v0.350 [최신 제품 이미지의 실제 pilot 갱신](release-runtime-candidate-v0350.md)/
 [검증](../evidence/release-runtime-candidate-v0350-2026-10-06.json): 최신 CPU 준비/복원 코드와 실제
 API·worker의 v0.259 배포 간격을 같은 공식 offline/CAS 경로로 해소했다. allowlist에 검토v0.350만

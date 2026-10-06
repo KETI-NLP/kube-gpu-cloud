@@ -1,6 +1,24 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 v0.350:** [실제 pilot 제품 이미지 갱신](../../design/release-runtime-candidate-v0350.md)/
+**최신 개발 v0.351 / actual image v0.350:** [사전 OCI 정책·원래 CID 뒤 hash](../../design/runtime-sandbox-oci-approval-v0351.md)/
+[검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json). pre-CID 정책과 original receipt/CID
+resolve를 existing installer/capture에 연결했다. incoming OCI 채택/rewriting·fake CID·새 권위/회계는 없다.
+같은 actual API Pod의 CRI 구조 읽기만 수행했으며 mount7/caps3/user10001/kubepods 등 기본 입력은 현재
+제한 profile과 다르다. local351을 실제 full CPU/native/OS/GPU 수용으로 바꾸지 않는다.
+
+고정 source4·관련12파일/4shard **457 수집/457 실행/457 통과**·실패/오류/건너뜀0·원래71/75/187/
+124 모두 terminal exit0다. 전체376파일 **9,348 수집만**이며 전체 RC 회귀는 실행하지 않았다.
+신규33은 포함하고 초기26/19/TEST7·집중33은 중복 합계 제외다. Ruff/format4·mypy3·fresh offline7wheel/
+31dependency/27console·wheel-only579payload/typed 계약·보호63/11/45/native43/history를 확인했다.
+같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0·보존35DB 기동/
+migrate0다. actual full CPU/native/OS/GPU/전체 RC는 미수용이다.
+
+다음 P1-O3은 original CRI producer의 승인 OCI/profile·독립 OS cgroup 연결과 actual sole creator 설치/
+full CPU first·client/agent/whole manager crash/Root 복원·철회/경쟁/부하다. 이후 actual GPU allocation/
+fence/Open·같은 사용자 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 같은 offline P2 공식 여정 →
+P3 actual 장애/복구/RPO/RTO·고정 전체 RC다. 동일 승인 반복 없음·첫 배포판 미완료다.
+
+**v0.350 이력:** [실제 pilot 제품 이미지 갱신](../../design/release-runtime-candidate-v0350.md)/
 [검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json). 제품 payload235b910/schema선언062의
 offline image를 반입하고 같은 API·worker3를 v0.259→v0.350으로 CAS 갱신했다. Ready4/exact ID·멱등
 같은 Pod/ReplicaSet·설치6module SHA·current TLS live/ready200을 실제 확인했다. 비release 자격/2PVC/

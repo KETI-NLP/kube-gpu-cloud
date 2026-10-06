@@ -1,5 +1,22 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.351 사전 OCI 정책·원래 CID 뒤 해시
+
+[설계](../../design/runtime-sandbox-oci-approval-v0351.md)/[검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json).
+새 `runtime_sandbox_oci.SandboxOCIApproval`은 no-CID explicit 정책을 immutable로 보존한다.
+`OriginalSandboxLaunchInputs`는 legacy SHA 또는 이 typed 정책만 받아 source Publish의 같은 original
+receipt/current lease로 resolve한 **한 SHA**를 기존 installer와 capture에 전달한다. `sandbox_program`은
+렌더링/기존 실행 validation의 명령/env·절대 cwd 조건을 공유한다. 원래 OCI file/native/회계를 쓰지 않는다.
+신규33건과 실제 API Pod CRI 구조 read를 구분한다. normal CRI producer/OS cgroup·full CPU/GPU는 남는다.
+
+고정 source4·관련12파일/4shard **457 수집/457 실행/457 통과**·실패/오류/건너뜀0·원래71/75/187/
+124 모두 terminal exit0다. 전체376파일 **9,348 수집만**이며 전체 RC 회귀는 실행하지 않았다.
+신규33은 포함하고 초기26/19/TEST7·집중33은 중복 합계 제외다. Ruff/format4·mypy3·fresh offline7wheel/
+31dependency/27console·wheel-only579payload/typed 계약·보호63/11/45/native43/history를 확인했다.
+같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0·보존35DB 기동/
+migrate0다. actual full CPU/native/OS/GPU/전체 RC는 미수용이다.
+
+
 ## v0.350 실제 pilot 제품 이미지 갱신
 
 [설계](../../design/release-runtime-candidate-v0350.md)/[검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json).

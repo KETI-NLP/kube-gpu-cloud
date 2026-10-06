@@ -17,6 +17,7 @@ from gpu_platform_agent.runtime_cri_launch_owner import OriginalLaunchOwner
 from gpu_platform_agent.runtime_daemon_supply import check
 from gpu_platform_agent.runtime_sandbox_inputs import capture, validate_factory
 from gpu_platform_agent.runtime_sandbox_installation import OriginalSandboxInstaller
+from gpu_platform_agent.runtime_sandbox_oci import SandboxOCIApproval
 
 
 @dataclass(frozen=True, repr=False)
@@ -25,7 +26,7 @@ class OriginalSandboxLaunchInputs:
     archive: str
     reference: str
     image_config: bytes
-    expected_spec_sha256: str
+    expected_spec_sha256: str | SandboxOCIApproval
     network_namespace: str
     cpu_milli: int
     memory_bytes: int
@@ -54,7 +55,17 @@ class OriginalSandboxLaunchInputs:
             or type(self.factory["current_reader"]) is OriginalSandboxInstaller
         )
         check(callable(self.factory["clock"]))
-        sha(self.expected_spec_sha256)
+        if type(self.expected_spec_sha256) is SandboxOCIApproval:
+            self.expected_spec_sha256.declared(
+                p,
+                image_config=self.image_config,
+                network_namespace=self.network_namespace,
+                cpu_milli=self.cpu_milli,
+                memory_bytes=self.memory_bytes,
+                deadline_anchor_sha256=self.factory.get("deadline_anchor_sha256"),
+            )
+        else:
+            sha(self.expected_spec_sha256)
         sha(self.caller_executable_sha256)
         check(type(self.argv_prefix) is tuple and 0 < len(self.argv_prefix) <= 8)
         check(type(self.native_inputs) is type(self.launch_inputs) is tuple)
@@ -69,7 +80,9 @@ class OriginalSandboxLaunchInputs:
             self.archive,
             self.reference,
             self.image_config,
-            self.expected_spec_sha256,
+            self.expected_spec_sha256.identity()
+            if type(self.expected_spec_sha256) is SandboxOCIApproval
+            else self.expected_spec_sha256,
             self.network_namespace,
             self.cpu_milli,
             self.memory_bytes,
@@ -91,6 +104,11 @@ class OriginalSandboxLaunchInputs:
     def prepare(self, member, approved):
         """Metadata publication ONLY; first authenticated worker does genesis."""
         self.current(member)
+        spec_sha256 = (
+            self.expected_spec_sha256.resolve(member.target, member.preparation)
+            if type(self.expected_spec_sha256) is SandboxOCIApproval
+            else self.expected_spec_sha256
+        )
         endpoint = member.endpoint_reader()
         factory = dict(self.factory)
         installer = factory["current_reader"]
@@ -100,9 +118,7 @@ class OriginalSandboxLaunchInputs:
             # the reader. Neither an incoming first caller nor metadata alone
             # supplies an installation identity.
             original = member.held.enter_context(endpoint.scope())
-            reader = installer.resolve(
-                member.target, member.preparation, original, self.expected_spec_sha256
-            )
+            reader = installer.resolve(member.target, member.preparation, original, spec_sha256)
             member.held.callback(reader.close_unbound)
             factory["current_reader"] = reader
             validate_factory(factory)
@@ -117,7 +133,7 @@ class OriginalSandboxLaunchInputs:
             archive=self.archive,
             reference=self.reference,
             image_config=self.image_config,
-            expected_spec_sha256=self.expected_spec_sha256,
+            expected_spec_sha256=spec_sha256,
             network_namespace=self.network_namespace,
             cpu_milli=self.cpu_milli,
             memory_bytes=self.memory_bytes,

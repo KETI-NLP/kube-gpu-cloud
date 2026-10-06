@@ -31,6 +31,25 @@ def check(value):
         raise SandboxExecutionError()
 
 
+def sandbox_program(image_config):
+    """Same bounded image command policy for approval rendering and execution."""
+    check(type(image_config) is bytes and 0 < len(image_config) <= 1048576)
+    config = decode_json(image_config, PROFILE)
+    check(config["os"] == "linux" and config["architecture"] in {"amd64", "arm64"})
+    program = config["config"]
+    args = program.get("Entrypoint", []) + program.get("Cmd", [])
+    check(type(args) is list and 0 < len(args) <= 16)
+    check(all(type(a) is str and a and "\x00" not in a for a in args))
+    check(args[0].startswith("/") and program.get("User", "") in {"", "0", "0:0"})
+    env = program.get("Env", [])
+    check(type(env) is list and len(env) <= 32)
+    check(all(type(e) is str and "=" in e and "\x00" not in e for e in env))
+    check(len({e.split("=", 1)[0] for e in env}) == len(env))
+    cwd = program.get("WorkingDir") or "/"
+    check(type(cwd) is str and cwd.startswith("/") and "\x00" not in cwd)
+    return config["architecture"], args, env, cwd
+
+
 @dataclass(frozen=True, repr=False)
 class SandboxExecutionTarget:
     member: SandboxMemberTarget
@@ -201,17 +220,8 @@ class SandboxSpec:
             self.binding(target, bundle=bundle)
             check(type(raw) is bytes and self.spec_sha256 == hashlib.sha256(raw).hexdigest())
             config_raw = self.image_config_json.encode()
-            config = decode_json(config_raw, PROFILE)
-            check(config["os"] == "linux" and config["architecture"] == self.image.architecture)
-            program = config["config"]
-            args = program.get("Entrypoint", []) + program.get("Cmd", [])
-            check(type(args) is list and 0 < len(args) <= 16)
-            check(all(type(a) is str and a and "\x00" not in a for a in args))
-            check(args[0].startswith("/") and program.get("User", "") in {"", "0", "0:0"})
-            env = program.get("Env", [])
-            check(type(env) is list and len(env) <= 32)
-            check(all(type(e) is str and "=" in e and "\x00" not in e for e in env))
-            check(len({e.split("=", 1)[0] for e in env}) == len(env))
+            architecture, args, env, cwd = sandbox_program(config_raw)
+            check(architecture == self.image.architecture)
             body = decode_json(raw, PROFILE)
             check(set(body) == {"ociVersion", "root", "process", "linux", "mounts"})
             check(body["ociVersion"] in {"1.0.2", "1.1.0"})
@@ -223,7 +233,7 @@ class SandboxSpec:
             )
             check(process["terminal"] is False and process["noNewPrivileges"] is True)
             check(process["args"] == args and process["env"] == env)
-            check(process["cwd"] == (program.get("WorkingDir") or "/"))
+            check(process["cwd"] == cwd)
             check(canonical(process["user"]) == canonical({"uid": 0, "gid": 0}))
             check(
                 process["capabilities"]

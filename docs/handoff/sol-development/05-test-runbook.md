@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+v0.351 [설계](../../design/runtime-sandbox-oci-approval-v0351.md)/
+[검증](../../evidence/runtime-sandbox-oci-approval-v0351-2026-10-06.json): `/tmp/gp351.SeN5jEZo`0700의
+source4·원래71/75/187/124 shard terminal/JUnit/hash·전체9,348 collect-only를 구분한다. 초기 focused26/
+19/TEST7은 calls helper 위치 오류이며 original terminal 뒤 TEST만 보정했다. 집중33은 중복 합계 제외다.
+actual Go/kernel/ELF/기존 원문/API/새 /tmp PG와 TEST Root/central/native/OS 권한 양성을 구분한다.
+actual cluster에서는 같은 API Pod sandbox의 CRI metadata read만 수행했고 raw/env를 공개하지 않았다.
+live own pytest/collect 동안 source/TEST 편집 금지·보존35DB 기동/migrate 금지를 유지한다.
+
+고정 source4·관련12파일/4shard **457 수집/457 실행/457 통과**·실패/오류/건너뜀0·원래71/75/187/
+124 모두 terminal exit0다. 전체376파일 **9,348 수집만**이며 전체 RC 회귀는 실행하지 않았다.
+신규33은 포함하고 초기26/19/TEST7·집중33은 중복 합계 제외다. Ruff/format4·mypy3·fresh offline7wheel/
+31dependency/27console·wheel-only579payload/typed 계약·보호63/11/45/native43/history를 확인했다.
+같은 fixture host의 이번 pytest/새 /tmp PG/native 잔여0·무관한 pytest 관측1/변경0·보존35DB 기동/
+migrate0다. actual full CPU/native/OS/GPU/전체 RC는 미수용이다.
+
+## v0.350 이력
+
 v0.350 [설계](../../design/release-runtime-candidate-v0350.md)/
 [검증](../../evidence/release-runtime-candidate-v0350-2026-10-06.json): `/tmp/gp350.KibriW2S`0700의 고정
 source2·pytest91/111 원래 terminal/JUnit과 `/tmp/gp350image.rxyozvKL`0700의 offline image smoke를
