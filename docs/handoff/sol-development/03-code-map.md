@@ -1,5 +1,22 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.392 CID 전 원래 host 설치 지도
+
+[설계](../../design/runtime-gpu-host-install-v0392.md)/[검증](../../evidence/runtime-gpu-host-install-v0392-2026-10-07.json).
+`runtime_gpu_host_plan.py`는 target/CID 없는 기존 S1 scope/attempt/manifest·원래 SELF/PID1
+계획, generated slice/scope 이름·닫힌 속성·원래 response 계약이다.
+`nri_s1_install_journal.py`는 같은 SQLite/hash chain의 HostIntent/HostKnown/CAS·Unknown·
+exact replay와 host 수명을 무시하는 Kube-only rollback 거절을 담당한다. 새 DB/키는 없다.
+`systemd_private_manager.py`는 기존 DeadlinePlan의 read-only를 유지하며 host plan 전용
+trusted 생성과 closed readback/원래 socket·peer·view 재검사를 제공한다. job decoder는
+기존 typed GetUnit의 허용 경로를 넓히지 않는다.
+`runtime_gpu_host_install.py`는 새 single-threaded/childless SELF의 효과 전 intent·배치 후
+Known·같은 owner metadata 복구·원래 creator KernelProcessHandle 전달이다. CPU/GPU 권위는 없다.
+`test_runtime_gpu_host_install.py`의35건과 기존 S1/parent/kernel/issuer·CPU 복구 회귀를 검증한다.
+기존 CPU current TEST fixture에는 `host=False`를 명시하며 production guards는 낮추지 않는다.
+공식 startup→creator/daemon→root installer/issuer 조립·전체 owner 소실/host unit 정리와 actual
+GPU 수용은 남았다. 기존 source/head/ACK/중앙 usage/release·원장·Credit을 계속 재사용한다.
+
 ## v0.380 제품 client10 회귀 지도 / 제품 v0.379 유지
 
 [설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).

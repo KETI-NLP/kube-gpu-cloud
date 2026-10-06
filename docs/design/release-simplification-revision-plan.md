@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.391 읽기 경로의 실제 허용 누락 보정
+## v0.392 설치 순서와 기존 journal 재사용
+
+[설계](runtime-gpu-host-install-v0392.md)/[검증](../evidence/runtime-gpu-host-install-v0392-2026-10-07.json).
+
+CID 전 host 효과는 기존 S1 journal에 기록해 나중 target/CID 소급·새 DB/키/회계기를 피했다.
+parent 생성 후 새 installer SELF만 creator scope에 배치하며 캡처한 creator/daemon은 이동하지 않는다.
+최초 single-threaded/childless 조건과 Known read-only 복구를 분리했다. Unknown의 matching unit
+채택·재생성·timeout 해제는 없다. 기존 Kube-only 정리가 host 수명을 무시하지 못하게 했다.
+이는 공식 startup/전체 owner 복구/실제 GPU 수용을 대신하지 않는다. 다음은 그 조립·수명 경로이며
+옵션 기능이 아니다. 기존 host 승인 반복 없이 actual P1→동일 P2→P3/RC로 진행한다.
+
+## v0.391 이력 — 읽기 경로의 실제 허용 누락 보정
 
 [설계](systemd-gpu-parent-v0391.md)/[검증](../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
 TEST reader 직접 호출과 인증된 private PID1 adapter의 차이에서 발생한 GPU Service.Slice 거절을

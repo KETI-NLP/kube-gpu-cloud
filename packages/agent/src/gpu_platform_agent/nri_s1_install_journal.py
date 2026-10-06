@@ -168,7 +168,7 @@ class S1InstallJournal:
     def close(self):
         self.c.close()
 
-    def _validate(self):
+    def _validate_full(self):
         """Reconstruct intent/response state and hash head from immutable rows."""
         check(
             self.c.execute("SELECT body FROM scope").fetchall()
@@ -176,6 +176,7 @@ class S1InstallJournal:
             "S1InstallScopeChanged",
         )
         states: dict[tuple, dict] = {}
+        host: dict[str, dict] = {}
         previous = ZERO
         rows = self.c.execute(
             "SELECT seq,body,previous_hash,event_hash FROM events ORDER BY seq"
@@ -189,6 +190,42 @@ class S1InstallJournal:
                 and head == digest({"previous_hash": before, "body": event}),
                 "S1InstallJournalCorrupt",
             )
+            if event.get("phase") in {"HostIntent", "HostKnown"}:
+                from gpu_platform_agent.runtime_gpu_host_plan import ROLES, response, validate
+
+                check(
+                    set(event) == {"phase", "operation", "plan", "response"}, "S1HostEventInvalid"
+                )
+                role, plan = event["operation"], event["plan"]
+                validate(plan, self.header)
+                check(role in ROLES and len(states) == len(self.items), "S1HostOrderInvalid")
+                check(all(s["response"] is not None for s in states.values()), "S1HostOrderInvalid")
+                check(
+                    not host or all(s["plan"] == plan for s in host.values()), "S1HostPlanChanged"
+                )
+                if event["phase"] == "HostIntent":
+                    check(
+                        event["response"] is None and role not in host and role == ROLES[len(host)],
+                        "S1HostOrderInvalid",
+                    )
+                    check(
+                        all(s["response"] is not None for s in host.values()),
+                        "S1HostUnknownOutcome",
+                    )
+                    host[role] = {"plan": plan, "response": None}
+                else:
+                    check(role in host and host[role]["response"] is None, "S1HostIntentRequired")
+                    response(plan, role, event["response"])
+                    if role == "creator":
+                        check(
+                            event["response"]["invocation"]
+                            != host["parent"]["response"]["invocation"],
+                            "S1HostInvocationReused",
+                        )
+                    host[role]["response"] = event["response"]
+                previous = head
+                continue
+            check(not host, "S1HostKubeOrderInvalid")
             key = (event.get("kind"), event.get("namespace"), event.get("name"))
             check(key in self.rows, "S1InstallJournalCorrupt")
             candidate = self.rows[key]
@@ -220,7 +257,81 @@ class S1InstallJournal:
                 self._validate_response(candidate, event["response"])
                 states[key]["response"] = event["response"]
             previous = head
-        return states, previous
+        return states, host, previous
+
+    def _validate(self):
+        states, _, head = self._validate_full()
+        return states, head
+
+    def host_status(self):
+        """Pre-CID retained install metadata, NEVER permission/custody/release."""
+        _, host, head = self._validate_full()
+        return {
+            "event_head": head,
+            "operations": copy.deepcopy(host),
+            "unknown_request_outcome": any(s["response"] is None for s in host.values()),
+            "allocation_authority_verified": False,
+            "physical_release_verified": False,
+            "settlement_authorized": False,
+        }
+
+    def _host_event(self, plan, role, answer, *, known):
+        from gpu_platform_agent.runtime_gpu_host_plan import ROLES, response, validate
+
+        check(not self.read_only, "S1InstallJournalReadOnly")
+        validate(plan, self.header)
+        check(role in ROLES, "S1HostRoleInvalid")
+        plan = json.loads(canonical(plan))
+        if known:
+            response(plan, role, answer)
+            answer = json.loads(canonical(answer))
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            states, host, head = self._validate_full()
+            check(
+                len(states) == len(self.items)
+                and all(s["response"] is not None for s in states.values()),
+                "S1HostKubeIncomplete",
+            )
+            check(not host or all(s["plan"] == plan for s in host.values()), "S1HostPlanChanged")
+            old = host.get(role)
+            if known:
+                check(old is not None, "S1HostIntentRequired")
+                if old["response"] is not None:
+                    check(old["response"] == answer, "S1HostResponseConflict")
+                    result = "AlreadyRecorded"
+                else:
+                    self._append(
+                        {"phase": "HostKnown", "operation": role, "plan": plan, "response": answer},
+                        head,
+                    )
+                    result = "ResponseDurable"
+            elif old is not None:
+                result = (
+                    "AlreadyRecorded" if old["response"] is not None else "UnknownRequestOutcome"
+                )
+            else:
+                check(
+                    role == ROLES[len(host)]
+                    and all(s["response"] is not None for s in host.values()),
+                    "S1HostOrderOrUnknown",
+                )
+                self._append(
+                    {"phase": "HostIntent", "operation": role, "plan": plan, "response": None}, head
+                )
+                result = "IntentDurable"
+            self._validate_full()
+            self.c.commit()
+            return result
+        except BaseException:
+            self.c.rollback()
+            raise
+
+    def begin_host_install(self, plan, role):
+        return self._host_event(plan, role, None, known=False)
+
+    def record_host_response(self, plan, role, answer):
+        return self._host_event(plan, role, answer, known=True)
 
     @staticmethod
     def _validate_response(candidate, response):
@@ -323,20 +434,23 @@ class S1InstallJournal:
             raise
 
     def snapshot(self):
-        states, head = self._validate()
+        states, host, head = self._validate_full()
         return {
             "attempt_id": self.header["attempt_id"],
             "manifest_digest": self.header["manifest_digest"],
             "event_head": head,
             "created_responses": sum(value["response"] is not None for value in states.values()),
-            "unknown_request_outcome": any(value["response"] is None for value in states.values()),
+            "unknown_request_outcome": any(
+                value["response"] is None for value in [*states.values(), *host.values()]
+            ),
             "create_authorized": False,
             "rollback_authorized": False,
+            **({"host_installation_pending": True} if host else {}),
         }
 
     def create_progress(self):
         """Expose retained response UIDs for an external, still-unapproved pilot port."""
-        states, _ = self._validate()
+        states, host, _ = self._validate_full()
         return {
             "created": [
                 {
@@ -348,12 +462,15 @@ class S1InstallJournal:
                 for row in self.items
                 if (key := _identity(row)) in states and states[key]["response"] is not None
             ],
-            "unknown_request_outcome": any(value["response"] is None for value in states.values()),
+            "unknown_request_outcome": any(
+                value["response"] is None for value in [*states.values(), *host.values()]
+            ),
+            **({"host_installation_pending": True} if host else {}),
         }
 
     def durable_status(self):
         """Return one internally consistent event head, UID set and unknown state."""
-        states, head = self._validate()
+        states, host, head = self._validate_full()
         created = [
             {
                 "kind": key[0],
@@ -368,12 +485,16 @@ class S1InstallJournal:
             "event_head": head,
             "created": created,
             "created_responses": len(created),
-            "unknown_request_outcome": any(value["response"] is None for value in states.values()),
+            "unknown_request_outcome": any(
+                value["response"] is None for value in [*states.values(), *host.values()]
+            ),
+            **({"host_installation_pending": True} if host else {}),
         }
 
     def rollback_review(self):
         """Feed retained responses to existing unapproved UID rollback reviewer."""
-        states, _ = self._validate()
+        states, host, _ = self._validate_full()
+        check(not host, "S1HostCleanupRequired")
         claim_keys = ("attempt_id", "manifest_digest", "cluster_uid", "node_uid", "boot_id")
         claim = {
             **{key: self.header[key] for key in claim_keys},

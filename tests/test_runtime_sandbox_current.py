@@ -87,6 +87,7 @@ def setup(base, monkeypatch):
         assert controller == fixture["controller"]
         assert worker == s["native_current"].original_shim
         self.plan, self.policy, self.owner_pid, self.lock = plan, policy, os.getpid(), RLock()
+        self.host = False  # Explicit TEST deadline port; never a host install profile.
         self.closed = False
         fixture["instances"].append(self)
 

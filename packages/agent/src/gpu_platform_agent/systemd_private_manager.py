@@ -1,7 +1,9 @@
-"""Read-only deadline queries on the SAME authenticated original PID1 stream.
+"""Closed deadline queries / pre-CID host setup on the original PID1 stream.
 
-No command execution, unit installation, positive current callback, journal,
-native permission, independent deadline grant, allocation or release. The
+Deadline plans remain read-only. Host plans can create only their generated
+parent slice and original SELF scope, through the trusted S1 intent owner.
+No command execution, positive current callback, native permission,
+independent deadline grant, allocation or release. The
 installer must independently approve the manager and OS library; UID0 alone is
 not authority. Unsupported kernel peer-pidfds fail closed, without bus fallback.
 """
@@ -13,7 +15,7 @@ import re
 import socket
 import stat
 import struct
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from threading import RLock
 from typing import Any
 
@@ -22,6 +24,7 @@ from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.scoped_runc import file_identity, opened, path_parts
+from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_agent.systemd_deadline import (
     BASE,
     DEST,
@@ -48,6 +51,17 @@ class _BusError(c.Structure):
 def check(value):
     if not value:
         raise PrivateManagerError()
+
+
+def _job_path(raw):
+    """StartTransientUnit accepted job ONLY; never widen typed GetUnit paths."""
+    check(type(raw) is bytes and len(raw) <= 65536)
+    value = decode_json(raw, "original host job")
+    check(type(value) is dict and set(value) == {"type", "data"} and value["type"] == "o")
+    data = value["data"]
+    check(type(data) is list and len(data) == 1 and type(data[0]) is str)
+    check(re.fullmatch(r"/org/freedesktop/systemd1/job/[1-9][0-9]*", data[0]))
+    return data[0]
 
 
 def thread_namespaces():
@@ -178,6 +192,8 @@ def _configure_library(lib):
         "sd_bus_message_get_signature": ([pointer, c.c_int], c.c_char_p),
         "sd_bus_message_read_basic": ([pointer, c.c_char, pointer], c.c_int),
         "sd_bus_message_enter_container": ([pointer, c.c_char, c.c_char_p], c.c_int),
+        "sd_bus_message_open_container": ([pointer, c.c_char, c.c_char_p], c.c_int),
+        "sd_bus_message_close_container": ([pointer], c.c_int),
         "sd_bus_message_exit_container": ([pointer], c.c_int),
         "sd_bus_message_at_end": ([pointer, c.c_int], c.c_int),
         "sd_bus_message_unref": ([pointer], pointer),
@@ -281,6 +297,54 @@ class _Bus:
 
         return self._array(message, "(" + contents + ")", 4, row)
 
+    def _transient_arguments(self, message, name, properties):
+        """Closed host installer codec; no caller-supplied executable or PID set."""
+        lib = self.lib
+
+        def basic(kind, value):
+            pointer: Any
+            if kind == "s":
+                pointer = c.c_char_p(value.encode())
+            elif kind == "b":
+                pointer = c.byref(c.c_int(value))
+            else:
+                check(kind == "u")
+                pointer = c.byref(c.c_uint32(value))
+            check(lib.sd_bus_message_append_basic(message, kind.encode(), pointer) >= 0)
+
+        def begin(kind, contents):
+            check(lib.sd_bus_message_open_container(message, kind.encode(), contents.encode()) >= 0)
+
+        def end():
+            check(lib.sd_bus_message_close_container(message) >= 0)
+
+        basic("s", name)
+        basic("s", "fail")
+        begin("a", "(sv)")
+        for prop, signature, value in properties:
+            check(signature in {"s", "b", "au"})
+            begin("r", "sv")
+            basic("s", prop)
+            begin("v", signature)
+            if signature == "au":
+                check(
+                    type(value) is list
+                    and len(value) == 1
+                    and type(value[0]) is int
+                    and 1 < value[0] < 2**31
+                )
+                begin("a", "u")
+                basic("u", value[0])
+                end()
+            else:
+                check(type(value) is (str if signature == "s" else bool))
+                basic(signature, value)
+            end()
+            end()
+        end()
+        begin("a", "(sa(sv))")
+        end()  # No auxiliary units or command-bearing properties.
+
     def call(self, path, interface, method, arguments, signature, *, variant):
         request, reply = c.c_void_p(), c.c_void_p()
         error = _BusError()
@@ -298,8 +362,21 @@ class _Bus:
                 )
                 >= 0
             )
-            for arg in arguments:
-                check(lib.sd_bus_message_append_basic(request, b"s", c.c_char_p(arg.encode())) >= 0)
+            if method == "StartTransientUnit":
+                check(
+                    path == BASE
+                    and interface == IFACE + "Manager"
+                    and signature == "o"
+                    and not variant
+                )
+                check(len(arguments) == 2)
+                self._transient_arguments(request, *arguments)
+            else:
+                for arg in arguments:
+                    check(
+                        lib.sd_bus_message_append_basic(request, b"s", c.c_char_p(arg.encode()))
+                        >= 0
+                    )
             result = lib.sd_bus_call(self.bus, request, 5_000_000, c.byref(error), c.byref(reply))
             if result < 0 and error.name == b"org.freedesktop.systemd1.NoSuchUnit":
                 check(path == BASE and interface == IFACE + "Manager" and method == "GetUnit")
@@ -316,7 +393,10 @@ class _Bus:
                 self._exit(reply)
             check(lib.sd_bus_message_at_end(reply, 1) > 0)
             raw = canonical({"type": signature, "data": value})
-            typed(raw, signature)  # Reuse the existing bounded closed consumer contract.
+            if method == "StartTransientUnit":
+                _job_path(raw)
+            else:
+                typed(raw, signature)  # Existing read-only unit consumer stays unchanged.
             return raw
         except _MissingUnit:
             raise
@@ -346,13 +426,26 @@ class PrivateSystemdManager:
         self.channel = self.peer = self.bus = None
         self.owner_pid, self.lock = os.getpid(), RLock()
         try:
-            check(type(plan) is DeadlinePlan and not plan.diagnostic)
+            from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan
+
+            host = type(plan) is GPUHostPlan
+            check(host or (type(plan) is DeadlinePlan and not plan.diagnostic))
             check(type(policy) is PrivateManagerPolicy)
-            check(plan.target.scope.boot_id == policy.original.boot_id)
+            check((plan.scope if host else plan.target.scope).boot_id == policy.original.boot_id)
+            self.host = host
+            self.host_dispatched = set()
+            if host:
+                check(controller is worker is None and plan.init == policy.original)
+                check(
+                    ShimIdentity.inspect_kernel(os.getpid())
+                    in {plan.controller, replace(plan.controller, cgroup=plan.group("creator"))}
+                )
             # A separately approved controller may have its own mount view.
             # PID/user namespaces must still expose the SAME original PID1.
             # Legacy installations keep their original three-namespace rule.
-            if controller is None:
+            if host:
+                check(thread_namespaces() == plan.controller.namespaces)
+            elif controller is None:
                 check(worker is None)
                 check(
                     ShimIdentity.inspect_kernel(os.getpid()).namespaces
@@ -426,11 +519,23 @@ class PrivateSystemdManager:
         )
 
     def _current(self):
+        from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan
+
+        check(self.host is (type(self.plan) is GPUHostPlan))
         check(
             (self.plan.sha256, self.policy, self.owner_pid, self.controller, self.worker)
             == self.pins
         )
         check(self.owner_pid == os.getpid() and self.peer is not None)
+        if self.host:
+            check(
+                ShimIdentity.inspect_kernel(os.getpid())
+                in {
+                    self.plan.controller,
+                    replace(self.plan.controller, cgroup=self.plan.group("creator")),
+                }
+            )
+            check(thread_namespaces() == self.plan.controller.namespaces)
         if self.controller is not None:
             check(ShimIdentity.inspect_kernel(os.getpid()) == self.controller)
             check(
@@ -457,7 +562,39 @@ class PrivateSystemdManager:
         check(self.owner_pid == os.getpid())
         with self.lock:
             self._current()
+            check(not self.host)
             return SystemdDeadlineReader(self.plan, run=self, boot=self._boot)
+
+    def _start_gpu_host_unit(self, role):
+        """Trusted installer only, after its sole durable S1 intent winner.
+
+        This is not a new HTTP/controller operation or GPU current provider.
+        Unknown intents must never call this on a new port instance.
+        """
+        check(self.owner_pid == os.getpid())
+        with self.lock:
+            try:
+                self._current()
+                check(
+                    self.host and role in {"parent", "creator"} and role not in self.host_dispatched
+                )
+                check(self.bus is not None)
+                assert self.bus is not None
+                self.host_dispatched.add(role)  # Deny-only even after a lost reply.
+                raw = self.bus.call(
+                    BASE,
+                    IFACE + "Manager",
+                    "StartTransientUnit",
+                    [self.plan.unit(role), self.plan.properties(role)],
+                    "o",
+                    variant=False,
+                )
+                job = _job_path(raw)
+                self._current()
+                return job  # Accepted job is NOT a Known result or authority.
+            except Exception:
+                self.close()
+                raise PrivateManagerError() from None
 
     def __call__(self, argv):
         check(self.owner_pid == os.getpid())
@@ -476,8 +613,12 @@ class PrivateSystemdManager:
                 ]
                 check(argv[:4] == prefix)
                 rest = argv[4:]
-                names = {self.plan.service, self.plan.stop_service, self.plan.timer}
-                if self.plan.gpu_managed:
+                names = (
+                    {self.plan.parent_unit, self.plan.creator_unit}
+                    if self.host
+                    else {self.plan.service, self.plan.stop_service, self.plan.timer}
+                )
+                if not self.host and self.plan.gpu_managed:
                     names.add(self.plan.parent_unit)
                 if len(rest) == 7 and rest[:6] == [
                     "call",
@@ -504,7 +645,16 @@ class PrivateSystemdManager:
                     matches = [n for n, p in self.paths.items() if p == path]
                     check(len(matches) == 1)
                     name = matches[0]
-                    if interface == IFACE + "Unit":
+                    if self.host:
+                        if interface == IFACE + "Unit":
+                            properties = UNIT | {"Description": "s"}
+                        else:
+                            check(
+                                interface
+                                == IFACE + ("Slice" if name == self.plan.parent_unit else "Scope")
+                            )
+                            properties = {"ControlGroup": "s"}
+                    elif interface == IFACE + "Unit":
                         properties = UNIT
                     elif name == self.plan.timer and interface == IFACE + "Timer":
                         properties = TIMER

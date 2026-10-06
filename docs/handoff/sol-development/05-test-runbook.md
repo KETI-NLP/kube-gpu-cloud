@@ -1,6 +1,47 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.391 private PID1 GPU parent 검증
+## v0.392 pre-CID host 설치 검증
+
+[설계](../../design/runtime-gpu-host-install-v0392.md)/[검증](../../evidence/runtime-gpu-host-install-v0392-2026-10-07.json).
+
+2026-10-07 KST, 기준 `cb0a81c`/개발 v0.392/DB schema062.
+기존 S1 SQLite에 CID 전 parent/creator HostIntent·HostKnown을 내구화하고 인증된 PID1의
+generated slice→새 single-threaded/childless SELF scope→원래 creator pidfd 순서를 구현했다.
+unit mode=fail은 이름 충돌 조건이며 PID 소속 CAS가 아니다. 기존 daemon/task는 이동하지 않는다.
+유실/Unknown은 metadata 일치로 채택·재생성하지 않고 Known은 같은 원래 birth/invocation/inode로 조회한다.
+새 DB/키/회계기 없음·기존 host-free wire 유지·host Unknown 노출/Kube-only rollback 차단이다.
+고정 source1,236·관련44파일 **1,815 수집/실행/통과**·실패/오류/skip0이다.
+비중복506/364/369/576·원래 네 Popen exit0·소스 전후 동일·662.880초다.
+전체411파일 **10,307은 수집만**이며 전체 회귀 실행/통과0이다. 예비/초기/설치 수는 합산하지 않는다.
+새 wheel-only347/347·unique347·제품 module350 새 prefix·development product bridge 없음이다.
+fresh offline7/31/27entrypoint/603payload·공식 로컬 API/CLI/worker 재시작6/dump restore는
+새 /tmp PG에서 통과했다. 원래 호스트 clean mypy527/Ruff·format1,067·보호63/11/45/native62/history 통과다.
+sandbox mypy10오류와 초기 TEST selector coverage 오류는 별도 보존했고 mypy용 제품 source/type ignore 변경은 없다.
+actual20:25:46 UTC GET-only/exec0·image350/payload9b8e9c8/pair365·host/NET/RBAC/DB/Unknown 변경0이다.
+이전 FD census 미갱신·보존35DB 접촉0·PID1/root/배치/GPU 양성 조건은 TEST double다.
+다음 **P1-O3 공식 pre-CID startup→원래 creator/daemon→root installer/issuer 조립·전체 owner
+소실/원래 host unit 수명·정리 복구** 구현/시험이다. 운영 CRI/native/OS-current·driver/FD-export와
+actual 집행/철회/race/restart/전체 반환→same 적격 중앙 비영 정산/지원 멀티노드→동일 actual
+P2 공식 offline 사용자 여정→P3 복구/RPO/RTO/고정 RC가 남았다. 첫 배포판 미완료다.
+기존 host 조합 승인은 반복하지 않으며 Unknown/새 tenant/회계기/fallback으로 우회하지 않는다.
+
+`/tmp/gp392final.sB0CoR1y` session58965/Popen2258142,2258143,2258144,2258145의 원래 handle을 끝까지 기다렸다.
+전용35/35·32writers 단일 intent·Known 기록 전후 유실/metadata 재열기/원래 PID1/SELF/root/
+namespace/inode/invocation 변경 거절·readonly/불변 SQL·실제 OS codec을 검증한다.
+초기13의1통과/12 setup오류는 개발 UID1000의 PID1 namespace read 거절이며 TEST만 명시했다.
+다음13의5통과/8실패는 기존 unit validator에 job 경로를 넣은 거절이며 job decoder를 분리했다.
+그 다음13의5통과/8실패는 새 cgroup 응답 owner/group 계약을 보정하기 전이다.
+예비13/13·211/211·확장35/35 및 이전155/155는 최종 관련 수에 합산하지 않는다.
+첫 wheel-only TEST selector는 host 중복 지정이 deduplicate되며 kernel 시험이 빠졌다.314/314는 별도 보존하고 unique
+선택 runner의347/347만 최종 설치 수로 기록한다. 제품 소스는 고정 후 바꾸지 않았다.
+sandbox 전체 mypy의10 attr-defined 오류는 원래 호스트 동일 소스527 clean 검사와 구분한다.
+정확한 원인은 확정하지 않았고 type ignore/제품 import 변경으로 숨기지 않았다.
+최초 관련1,815의 1782통과/33실패는 기존 CPU 복구 TEST manager의 host 필드 누락이다.
+원래 네 handle을 중단하지 않았고 그 회차 중 TEST fixture 한 줄만 보정해 source 전후 불일치도 기록했다.
+제품 source/권한 guards는 불변이며 보정 후 새 고정 cohort와 fresh offline만 최종으로 기록한다.
+private evidence의 log/XML/SHA·freeze/원래 terminal/새 offline wheels/복구 기록을 대조한다.
+
+## v0.391 private PID1 GPU parent 검증 이력
 
 [설계](../../design/systemd-gpu-parent-v0391.md)/[검증](../../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
 `/tmp/gp391.7FkyZMMc` session25673/Popen2215326..2215329·고정 source1,233·관련36파일

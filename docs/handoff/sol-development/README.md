@@ -1,6 +1,31 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.391 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.392 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-install-v0392.md)/[검증](../../evidence/runtime-gpu-host-install-v0392-2026-10-07.json).
+
+2026-10-07 KST, 기준 `cb0a81c`/개발 v0.392/DB schema062.
+기존 S1 SQLite에 CID 전 parent/creator HostIntent·HostKnown을 내구화하고 인증된 PID1의
+generated slice→새 single-threaded/childless SELF scope→원래 creator pidfd 순서를 구현했다.
+unit mode=fail은 이름 충돌 조건이며 PID 소속 CAS가 아니다. 기존 daemon/task는 이동하지 않는다.
+유실/Unknown은 metadata 일치로 채택·재생성하지 않고 Known은 같은 원래 birth/invocation/inode로 조회한다.
+새 DB/키/회계기 없음·기존 host-free wire 유지·host Unknown 노출/Kube-only rollback 차단이다.
+고정 source1,236·관련44파일 **1,815 수집/실행/통과**·실패/오류/skip0이다.
+비중복506/364/369/576·원래 네 Popen exit0·소스 전후 동일·662.880초다.
+전체411파일 **10,307은 수집만**이며 전체 회귀 실행/통과0이다. 예비/초기/설치 수는 합산하지 않는다.
+새 wheel-only347/347·unique347·제품 module350 새 prefix·development product bridge 없음이다.
+fresh offline7/31/27entrypoint/603payload·공식 로컬 API/CLI/worker 재시작6/dump restore는
+새 /tmp PG에서 통과했다. 원래 호스트 clean mypy527/Ruff·format1,067·보호63/11/45/native62/history 통과다.
+sandbox mypy10오류와 초기 TEST selector coverage 오류는 별도 보존했고 mypy용 제품 source/type ignore 변경은 없다.
+actual20:25:46 UTC GET-only/exec0·image350/payload9b8e9c8/pair365·host/NET/RBAC/DB/Unknown 변경0이다.
+이전 FD census 미갱신·보존35DB 접촉0·PID1/root/배치/GPU 양성 조건은 TEST double다.
+다음 **P1-O3 공식 pre-CID startup→원래 creator/daemon→root installer/issuer 조립·전체 owner
+소실/원래 host unit 수명·정리 복구** 구현/시험이다. 운영 CRI/native/OS-current·driver/FD-export와
+actual 집행/철회/race/restart/전체 반환→same 적격 중앙 비영 정산/지원 멀티노드→동일 actual
+P2 공식 offline 사용자 여정→P3 복구/RPO/RTO/고정 RC가 남았다. 첫 배포판 미완료다.
+기존 host 조합 승인은 반복하지 않으며 Unknown/새 tenant/회계기/fallback으로 우회하지 않는다.
+
+**이력 개발 v0.391 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 2026-10-07 KST, 기준 `3a012ea`.
 [설계](../../design/systemd-gpu-parent-v0391.md)/[검증](../../evidence/systemd-gpu-parent-v0391-2026-10-07.json).
