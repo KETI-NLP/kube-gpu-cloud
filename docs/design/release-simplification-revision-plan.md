@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.362 원래 kernel 신원의 수작업 조립 제거
+
+[설계](runtime-sandbox-kernel-capture-v0362.md)/[검증](../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
+명시적인 original view에서 실제 PID1/controller를 전후 확인해 기존 installer를 구성한다. 새로운
+service/current authority/key/journal/회계나 자동 진입/승격 대신 기존 constructor/fields/서명/중앙 경로를
+그대로 사용한다. 관련341/341·전체9,577 수집만·offline7/31/27/584다. actual 읽기는 metadata만이며
+SYS_ADMIN 추가 조합은 아직 auto-review 차단/승인 대기다. 같은 승인 반복 없이 이미 허용된 local
+구현/시험은 계속했다. actual entry/daemon/same LWS/source/sole creator/CNI/native/OS/signed 복구/full
+CPU → GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC가 남는다.
+
 ## v0.361 검증 조건 완화 대신 원래 kernel 입력 view 준비
 
 [설계](runtime-cgroup-view-v0361.md)/[검증](../evidence/runtime-cgroup-view-v0361-2026-10-06.json).

@@ -1,4 +1,27 @@
-# v0.361 현재 상태 — 실제 PID1 진단·원래 cgroup view 입력
+# v0.362 현재 상태 — 원래 kernel view와 기존 installer 연결
+
+2026-10-06 KST, 기준 `b8f03c6`, DB schema062.
+[설계](runtime-sandbox-kernel-capture-v0362.md)/[검증](../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
+기존 `OriginalSandboxInstaller.capture_original`은 명시적으로 진입한 exact view에서 원래 PID1과
+controller typed kernel 신원을 전후 읽고 독립 boot/manager ELF·view/current와 대조해 기존 installer를
+구성한다. 수작업 신원 조립은 줄이고 constructor/fields/identity/resolve·signed descriptor/중앙 경로는
+유지한다. 자동 진입/기동/권한 승격·새 source/key/journal/회계는 없다. 전체 worker 종료 뒤 view 복원이다.
+
+관련8파일 **341 수집/341 실행/341 통과**·신규16, 전체386파일 **9,577은 수집만**·전체 RC 미실행이다.
+static2/mypy1(import skip)·offline7wheel/31dependency/console27/584payload·보호63/11/45/native59/
+history와 기존 kernel-custody14 원문을 보존했다. 준비 때 TEST 이름 충돌을 pytest/빌드 시작 전 복원/
+별도 신규 파일/재수집하여 기존14를 삭제하지 않았다. 실제 작업은 metadata 읽기뿐이며 node exec/
+변경0·API/worker3/OIDC와 두 node Ready·정리된3Pod/차단된 fourth 이름 부재를 재확인했다.
+
+actual 제품 image350/node 설치9b8e9c8은 그대로다. v361의 추가 SYS_ADMIN hostPID/Unconfined/hostPath
+조합은 명시 승인 대기·실제 create 미실행이며 우회하지 않는다. 이번 local capture를 actual namespace
+entry/daemon/native/OS deadline/GPU·LWS 비영 정산/P2/P3 수용으로 올리지 않는다. 보존35DB/Unknown
+변경0다. 다음 필수 P1-O3은 허용된 actual original-view entry/restore·daemon·capture 연결과 same LWS/
+source/sole creator/CNI/native/OS/signed first/restore/full CPU/단절/복원/철회/경쟁/부하 → GPU/LWS
+비영 중앙 정산/멀티노드 → 같은 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC다.
+첫 팀 배포판 미완료·같은 승인 반복 없음이다.
+
+## v0.361 이력 — 실제 PID1 진단·원래 cgroup view 입력
 
 2026-10-06 KST, 기준 `f42ce78`, DB schema062.
 [설계](runtime-cgroup-view-v0361.md)/[검증](../evidence/runtime-cgroup-view-v0361-2026-10-06.json).

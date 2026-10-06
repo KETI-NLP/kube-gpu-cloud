@@ -1,5 +1,17 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.362 우선 상태
+
+[설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
+원래 kernel view에서 PID1/controller를 전후 읽어 기존 installer로 구성하는 local 연결·신규16/
+관련341통과·offline7/31/27/584를 완료했다. 전체9,577은 수집만이다. actual metadata/Ready/정리된
+이름 부재만 재확인했고 새 node install/entry/daemon/native/OS/GPU·LWS 정산 수용은 아니다.
+다음 필수 **P1-O3**: 허용된 actual original-view entry/복원·전용 daemon/capture 연결 → same 중앙
+LWS member/source/sole creator/CNI/original native/OS/기존 signed first/restore·full CPU/absolute
+deadline/단절/복원/철회/경쟁/부하 → 실제 GPU allocation/fence/Open·같은 LWS 비영 정산/멀티노드·
+진척/ETA/중지/drain → 동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC다.
+SYS_ADMIN 새 조합은 auto-review 차단/승인 대기이며 helper/sandbox로 우회하지 않는다. 첫 배포판 미완료다.
+
 ## v0.361 우선 상태
 
 [설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).

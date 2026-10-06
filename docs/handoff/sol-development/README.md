@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.361 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+**최신 개발 v0.362 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
+원래 view의 kernel PID1/controller 전후 신원·독립 boot/ELF/current를 기존 installer에 연결해 수작업
+조립을 줄였다. 기존 constructor/fields/identity/resolve/서명·중앙 경로는 그대로다. 자동 진입/권한/기동/
+새 권위·회계는 없다. 관련341/341·전체9,577 수집만·offline7/31/27/584, 기존 kernel-custody14 보존이다.
+actual metadata로 UID/boot/Ready/제품4/OIDC·정리3Pod/차단 fourth 부재만 재확인했고 node exec/변경0다.
+SYS_ADMIN 추가 조합은 auto-review 차단/명시 승인 대기·우회0다. 다음 P1-O3 actual original-view/
+daemon/capture·same LWS/source/sole creator/CNI/native/OS/signed 복구/full CPU → GPU/LWS 비영 정산/
+멀티노드 → 동일 offline P2 → P3 실제 복구/전체 RC. 첫 팀 배포판은 미완료다.
+
+**v0.361 이력 / actual 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
 실제 PID1 거절 원인은 AppArmor read와 private cgroup view의 `..`였다. 기존 신원 검증을 완화하지 않고

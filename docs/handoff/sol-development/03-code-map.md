@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.362 기존 installer의 원래 kernel capture 연결
+
+[설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
+`runtime_sandbox_installation.OriginalSandboxInstaller.capture_original` → entered exact
+`OriginalCgroupView.current` → PID1/controller `ShimIdentity.inspect_kernel` 전후 → 기존
+`PrivateManagerPolicy`/같은 installer 구성이다. namespace 자동 진입/OS 요청/native grant는 없다.
+기존 factory `current_reader`에 사용하며 service/worker 종료 뒤 view 복원 계약을 유지한다.
+`tests/test_runtime_original_installer_capture.py`16은 명시적 TEST kernel/Root/view와 disposable FD다.
+기존 `test_runtime_sandbox_kernel_capture.py`14는 다른 OS journal custody 시험이며 byte 그대로 보존한다.
+
 ## v0.361 원래 cgroup view 입력 지도
 
 [설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).

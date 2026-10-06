@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.362 기존 installer kernel capture 시험
+
+[설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
+최종 `/tmp/gp362final.XmxGCV5t` source2 freeze/원래 개발 fixture host original terminal은 신규 capture16/
+view33/composition200/release92, 비중복341/341다. whole386파일9,577은 수집만·전체 RC 미실행이다.
+초기 `/tmp/gp362.3a1dCfe1` collection은 TEST 이름 충돌 발견용이며 기존 kernel-custody14를 HEAD bytes
+그대로 복원/별도 신규 파일 분리한 뒤 재수집했다. 첫 collection은 성공 근거 제외·pytest/빌드 미실행이다.
+최종 static2/mypy1(import skip)·offline7/31/27/584·constructor/fields/identity/resolve AST 불변·기존14
+byte 보존·보호63/11/45/native59/history·same fixture host own 잔여0을 확인한다. TEST kernel/Root/view는
+실제 권위가 아니다. actual는 metadata 읽기만이며 node exec/권한/GPU/DB 변경0이다.
+
 ## v0.361 실제 거절 진단·중단 예외 복원 재검증
 
 [설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).

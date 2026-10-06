@@ -11,10 +11,12 @@ from dataclasses import dataclass, field
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha
 
+from gpu_platform_agent.runtime_cgroup_view import OriginalCgroupView
 from gpu_platform_agent.runtime_cri_origin import ShimOrigin
 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 from gpu_platform_agent.runtime_sandbox_current import (
     InstalledSandboxCurrent,
+    SandboxCurrentError,
     SandboxNativeInstallation,
     check,
 )
@@ -43,6 +45,44 @@ class OriginalSandboxInstaller:
     root_pin: DirectoryPin
     _pid: int = field(init=False)
     _pin: tuple = field(init=False)
+
+    @classmethod
+    def capture_original(
+        cls,
+        view,
+        *,
+        library,
+        library_sha256,
+        binary,
+        binary_sha256,
+        root,
+        root_pin,
+    ):
+        """Read kernel identities AFTER explicit installer view preparation.
+
+        No entering/adopting a view, service start, OS request or grant here.
+        Keep that scope until the existing service and all its workers close.
+        Existing signed bootstrap/restore retains these exact identities.
+        """
+        try:
+            check(type(view) is OriginalCgroupView)
+            view.current()  # Reject closed/unentered/foreign thread before any capture.
+            policy = view.policy
+            original = ShimIdentity.inspect_kernel(1)
+            check(original.boot_id == policy.boot_id)
+            check(original.executable_sha256 == policy.manager_sha256)
+            controller = ShimIdentity.inspect_kernel(os.getpid())
+            manager = PrivateManagerPolicy(original, policy.manager_sha256, library, library_sha256)
+            installer = cls(controller, manager, binary, binary_sha256, root, root_pin)
+            # A changed incarnation/policy/view is NOT a new installation approval.
+            check(ShimIdentity.inspect_kernel(1) == original)
+            check(ShimIdentity.inspect_kernel(os.getpid()) == controller)
+            view.current()
+            check(view.policy == policy)
+            installer.current()
+            return installer
+        except Exception:
+            raise SandboxCurrentError() from None
 
     def __post_init__(self):
         check(type(self.controller) is ShimIdentity and type(self.manager) is PrivateManagerPolicy)

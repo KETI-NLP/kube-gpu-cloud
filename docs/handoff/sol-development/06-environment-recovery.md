@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.362 capture 입력과 service/view 수명 연결
+
+[설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
+`capture_original`은 이미 준비한 view의 kernel 신원을 읽기만 한다. 운영자는 view 진입 뒤 원래
+installer/creator/service를 구성하고 member·모든 worker/handle 종료 뒤 복원한다. whole manager 복구에
+이 함수를 새 기원으로 쓰거나 이전 signed identity/key/journal을 재작성하지 않는다. 기존 native/OS/
+current/중앙 lease·정산 경로는 유지한다. actual node 설치9b8e9c8·staging3/capsule/원문/cache를 보존한다.
+이번 actual metadata는 두 node/제품 Ready·정리된3Pod/차단 fourth 이름 부재 확인뿐이며 node exec/
+변경0이다. v361 새 SYS_ADMIN 조합은 auto-review 차단/승인 대기·helper RW/setns 우회0다.
+보존35DB 시작/migrate0·새 /tmp PG0·ordinary RKE2/CNI/unit·DB/GPU/Unknown/Credit/slot 변경0이다.
+
 ## v0.361 actual 진단3Pod 정리·새 권한 차단·원래 view 복원
 
 [설계](../../design/runtime-cgroup-view-v0361.md)/[검증](../../evidence/runtime-cgroup-view-v0361-2026-10-06.json).
