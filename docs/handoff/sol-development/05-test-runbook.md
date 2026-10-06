@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.360 actual node 설치·same source125 재검증
+
+[설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
+`/tmp/gp360.2vQXm20f`의 source4·install33/release92 original terminal/JUnit/log는125/125다.
+전체384파일9,528은 새 수집만이며 RC 미실행이다. v359309와 합산하지 않고 이번 신규 TEST0/
+제품 변경0·native/static/wheel 재실행0을 구분한다. source4 pre/post 고정·보호63/11/45/native59/
+history·same fixture host own pytest/새 /tmp PG/native 잔여0을 확인했다. private driver의 준비 전 오류는
+pytest/target 실행 전이며 성공 합계 제외다. 원래 actual node install/replay/OS peer/UID cleanup terminal을
+따로 확인한다. Pod 정리 뒤 node44artifact/Root0700·원래 host Python/runc/CNI SHA·원래 PID1 peer·
+제품4/OIDC/노드 Ready를 재대조한다. 실제 OS loader/pidfd 성공을 unit stop/native/GPU 수용으로 세지 않는다.
+
 ## v0.359 실제 설치 실패·최종 source 고정 재검증
 
 [설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).

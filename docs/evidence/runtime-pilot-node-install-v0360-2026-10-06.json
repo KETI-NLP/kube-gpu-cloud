@@ -1,0 +1,615 @@
+{
+  "contract": "gpu-platform-runtime-pilot-node-install-evidence/v1",
+  "development_version": "0.360",
+  "date_KST": "2026-10-06",
+  "documentation_validation": {
+    "design_files": 409,
+    "design_local_links": 3562,
+    "handoff_files": 9,
+    "handoff_local_links": 1384,
+    "broken_links": 0,
+    "open_fences": 0,
+    "after_final_document_edits": true
+  },
+  "base_commit": "9b8e9c82b6cf1590349b4194ba4d76e745b85d89",
+  "DB_schema": 62,
+  "scope": "P1-O3 real fresh node offline installation and original OS identity/kernel peer compatibility, not native/OS deadline/GPU authority or LWS acceptance",
+  "product_source_changes": 0,
+  "source_sha256": {
+    "packages/server/src/gpu_platform/entrypoints/release_install_probe.py": "12e0c8e0f79bf1aa952ac8fa03f49c3a0365b38231d121839df0331da66b8ef1",
+    "scripts/install_runtime_pilot_inputs.py": "698565dd6bfaeb9574fd38669c8f3a596a51264848a4d7b30364e0115a529a47",
+    "scripts/verify_release_install.py": "854980a8df8dee333830b5ed5ad97dde53422a42ec86d9faecc1734b7ebccc46",
+    "tests/test_runtime_pilot_install.py": "4b6e0ccabe69720b978eb756995001e5b8e1eccfc95be69466face5208cd3ae8"
+  },
+  "source_fixed_before_after": true,
+  "actual_node": {
+    "name": "workstation1",
+    "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "architecture": "amd64",
+    "subject": "user-25cp2",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "system_namespace": {
+      "name": "gpu-platform-pilot-system-v0201",
+      "uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+      "PSA_enforce": "privileged"
+    }
+  },
+  "capsule_reused": {
+    "path": "/tmp/gp359stable.Xocwqeo8/official/inputs.tar",
+    "bytes": 132536320,
+    "sha256": "28f062f9f06021e2ba8e94a85d032add130818e57f3ab77782ec45d755f7d052",
+    "manifest_sha256": "4614a24b5fb6a1b85628609652d7d486251ad162a1e2fa0dc9201328605de993",
+    "regular_files_including_manifest": 45,
+    "artifact_files": 44,
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "wheels_or_native_rebuilt": false,
+    "preparation_online_prior_increment": true,
+    "installation_offline_this_increment": true
+  },
+  "host_storage_preflight": {
+    "platform_parent_Root_0755": true,
+    "available_bytes": 84398034944,
+    "both_requested_paths_originally_absent": true
+  },
+  "actual_impact": {
+    "host_files_written": true,
+    "new_preserved_installation_prefix": "/var/lib/gpu-platform/runtime-pilot",
+    "installation_Root_0700": true,
+    "empty_stage_placeholder_preserved": "/var/lib/gpu-platform/runtime-pilot-stage-v0360",
+    "placeholder_Root_mode": "0755",
+    "new_Pods_created": 1,
+    "new_Pods_UID_conditionally_deleted": 1,
+    "new_Pod_hostPath_mounts": 2,
+    "host_root_mount_read_only": true,
+    "platform_parent_mount_read_write_for_fixed_bootstrap_only": true,
+    "stage_bytes_in_private_Pod_emptyDir": true,
+    "capabilities_drop": [
+      "ALL"
+    ],
+    "capabilities_add": [
+      "SYS_CHROOT"
+    ],
+    "new_Pod_privileged": false,
+    "new_Pod_hostPID": false,
+    "new_Pod_hostNetwork": false,
+    "new_Pod_serviceaccount_token": false,
+    "new_Pod_readOnlyRootFilesystem": true,
+    "new_Pod_seccomp": "RuntimeDefault",
+    "ordinary_RKE2_runtime_CNI_systemd_unit_RBAC_Secret_DB_GPU_configuration_changes": 0,
+    "new_source_key_authority_journal_accountant": 0,
+    "Unknown_credit_slot_released": 0,
+    "retained35DB_start_migrate": 0,
+    "node_storage_used_by_installation": true,
+    "storage_usage_bytes_not_measured": true
+  },
+  "installer_Pod": {
+    "uid": "0cbe9bf8-6253-408b-a725-06a77cf50746",
+    "name": "runtime-pilot-node-install-v0360",
+    "namespace": "gpu-platform-pilot-system-v0201",
+    "resourceVersion": "36811083",
+    "plan_file_sha256": "205043b3c60078a09c5e4213cd6d3fe649e79bbd1b22538dfbece59a1f649c2e",
+    "image_id": "sha256:b4b88a025124f533a07f608f4f6ef59215b9a62f5ea3f7ff06a767bcbf4a696c",
+    "server_dry_run_accepted": true,
+    "same_UID_Ready_restart_zero_before_after_exec": true
+  },
+  "actual_installed": {
+    "Python": [
+      3,
+      12,
+      3
+    ],
+    "actual_host_installation": true,
+    "console_entry_points": 27,
+    "daemon_started": false,
+    "fresh_wheel_only_original_image_verified": true,
+    "host_installation_files_written": true,
+    "host_installation_scope": "/var/lib/gpu-platform/runtime-pilot",
+    "host_runtime_configuration_changed": 0,
+    "installer_sha256": "698565dd6bfaeb9574fd38669c8f3a596a51264848a4d7b30364e0115a529a47",
+    "payload_files": 583,
+    "python_path": "/usr/bin/python3.12",
+    "python_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "source_native_allocation_fence_rights_created": false
+  },
+  "actual_replay": {
+    "same_UID_replay_rejected": true,
+    "actual_node_prefix_preserved": true,
+    "exit_code": 1,
+    "all_44_artifact_hashes_and_python_cache_inodes_unchanged": true,
+    "partial_candidate_adopted": false,
+    "fence_or_physical_release_claimed": false
+  },
+  "actual_OS_inventory": {
+    "kernel": "6.8.0-134-generic",
+    "PID1_comm": "systemd",
+    "original_PID1_executable": {
+      "bytes": 100816,
+      "gid": 0,
+      "mode": 493,
+      "nlink": 1,
+      "sha256": "b472aadf808bef87c0eb203056a77cb64bd268b71b756306013a53de68a94173",
+      "uid": 0
+    },
+    "original_libsystemd": {
+      "bytes": 910592,
+      "gid": 0,
+      "mode": 420,
+      "nlink": 1,
+      "sha256": "bdf59c828b547bcdbe7b3576c0810d9d9d2e982d8b61b365812542da6a4c4a99",
+      "uid": 0
+    },
+    "cgroup2_controllers_file_exists": true,
+    "systemd_private_socket_exists": true,
+    "runtime_custody_originally_absent": true,
+    "ordinary_run_containerd_originally_present": true,
+    "particular_RKE2_CNI_config_path_absent_is_not_all_CNI_absent": true
+  },
+  "actual_OS_peer_before_cleanup": {
+    "all_44_installation_artifact_hashes_modes_owners_rechecked": true,
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "controller_PID_user_namespaces_match_PID1": true,
+    "controller_identity_sha256": "fa28635244a50aaa5c1eec4d360b39675c6328f0d23cafaa94d4ad1aa48e3a89",
+    "controller_mount_view_may_differ": true,
+    "daemon_started": false,
+    "deadline_allocation_fence_authority": false,
+    "fresh_node_wheel_only": true,
+    "host_files_changed": 0,
+    "installation_prefix_Root_0700": true,
+    "library_sha256": "bdf59c828b547bcdbe7b3576c0810d9d9d2e982d8b61b365812542da6a4c4a99",
+    "libsystemd_codec_loaded_from_independent_SHA_held_FD": true,
+    "manager_sha256": "b472aadf808bef87c0eb203056a77cb64bd268b71b756306013a53de68a94173",
+    "mount_setns": false,
+    "original_PID1_identity_sha256": "5c4009a4a35536c55d697a8ba317407712bf73cb527bb39d993994da90c70c7d",
+    "original_PID1_socket_peer_credentials": [
+      1,
+      0,
+      0
+    ],
+    "original_kernel_handle_current_before_after": true,
+    "same_stream_SO_PEERPIDFD_77": true,
+    "stage_directory_empty": true,
+    "stage_directory_exists": true,
+    "systemd_requests": 0,
+    "unit_create_start_stop": 0
+  },
+  "actual_OS_peer_after_cleanup": {
+    "all_44_installation_artifact_hashes_modes_owners_rechecked": true,
+    "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "controller_PID_user_namespaces_match_PID1": true,
+    "controller_identity_sha256": "60df3ad33d514f588f7dd4f652f31e64e75471e917973386541b9d3a118e97f9",
+    "controller_mount_view_may_differ": true,
+    "daemon_started": false,
+    "deadline_allocation_fence_authority": false,
+    "fresh_node_wheel_only": true,
+    "host_files_changed": 0,
+    "installation_prefix_Root_0700": true,
+    "library_sha256": "bdf59c828b547bcdbe7b3576c0810d9d9d2e982d8b61b365812542da6a4c4a99",
+    "libsystemd_codec_loaded_from_independent_SHA_held_FD": true,
+    "manager_sha256": "b472aadf808bef87c0eb203056a77cb64bd268b71b756306013a53de68a94173",
+    "mount_setns": false,
+    "node_installation_preserved_after_Pod_cleanup": true,
+    "ordinary_host_binaries_unchanged": {
+      "host_python": {
+        "bytes": 8020928,
+        "inode": 2490818,
+        "mode": 493,
+        "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+      },
+      "original_CNI_loopback": {
+        "bytes": 2937720,
+        "inode": 2365828,
+        "mode": 493,
+        "sha256": "3304dd640c29581fcbad74a3825ead6dc7372f2a938c1551d760f225930026d1"
+      },
+      "original_runc": {
+        "bytes": 13194016,
+        "inode": 1835209,
+        "mode": 493,
+        "sha256": "6ed587f2f761df78dabf639355e8be405d615665e30b94a20c6a4c5190a8a084"
+      }
+    },
+    "original_PID1_identity_sha256": "5c4009a4a35536c55d697a8ba317407712bf73cb527bb39d993994da90c70c7d",
+    "original_PID1_socket_peer_credentials": [
+      1,
+      0,
+      0
+    ],
+    "original_kernel_handle_current_before_after": true,
+    "runtime_custody_still_absent": true,
+    "same_stream_SO_PEERPIDFD_77": true,
+    "stage_directory_empty": true,
+    "stage_directory_exists": true,
+    "stage_directory_mode": 493,
+    "stage_directory_owner": 0,
+    "systemd_requests": 0,
+    "unit_create_start_stop": 0
+  },
+  "cleanup": {
+    "known_uid": "0cbe9bf8-6253-408b-a725-06a77cf50746",
+    "UID_precondition": true,
+    "GPU_allocation_or_release_claimed": false,
+    "original_capsule_and_failure_logs_preserved": true,
+    "actual_node_installation_preserved": true,
+    "deletion_response_phase": "Running"
+  },
+  "after": {
+    "installation_Pod_absent": true,
+    "absence_is_not_physical_return_or_fence": true,
+    "original_node_helper_subject_cluster_UID_boot_current_rechecked": true,
+    "product_API_workers_Ready": 4,
+    "OIDC_Ready": 1,
+    "actual_product_image": "0.350",
+    "actual_node_wheel_payload_source_commit": "9b8e9c8",
+    "product_image_not_updated_this_increment": true
+  },
+  "related": {
+    "collected": 125,
+    "executed": 125,
+    "passed": 125,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "disjoint_groups": [
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_pilot_install.py"
+        ],
+        "collected": 33,
+        "executed": 33,
+        "passed": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 1.131,
+        "junit_sha256": "9a967d794981d383f096a41b174d3f3a7b8cf12f9d483706d81ab376abc10354",
+        "log_sha256": "f89a433b30b7d5a0480ce77d5103f6d479c0df245b09cae57a039e7fc773dd3a",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_release_install_smoke.py",
+          "tests/test_release_runtime_image.py"
+        ],
+        "collected": 92,
+        "executed": 92,
+        "passed": 92,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 0.638,
+        "junit_sha256": "23aee0089fc74964339e4580e7c980d20b42c342c458d389229acb6b6b32e196",
+        "log_sha256": "77e74886231438bd4acc37497ae48738c7ae7033e064fb3208d7d6ddf4cfcc20",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      }
+    ],
+    "test_files": [
+      "tests/test_runtime_pilot_install.py",
+      "tests/test_release_install_smoke.py",
+      "tests/test_release_runtime_image.py"
+    ],
+    "source_fixed_before_after": true,
+    "diagnostic_overlay": false
+  },
+  "whole_collection": {
+    "files": 384,
+    "collected": 9528,
+    "collection_only": true,
+    "executed": 0,
+    "passed": 0,
+    "log_sha256": "48c47a8ee765277f19576f03ed4852786df139c57e201faf4cfa1e6e8eff660a"
+  },
+  "static_reexecuted": false,
+  "previous_identical_source_static_and_wheel_evidence": "runtime-pilot-install-v0359-2026-10-06.json",
+  "protected": {
+    "SQL_and_lock": 63,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "all_native_Go_source_and_manifests_unchanged": true,
+    "native_tracked_files": 59,
+    "retained35DB_start_migrate": 0
+  },
+  "same_fixture_host_cleanup": {
+    "inspection_scope": "same escalated fixture execution host",
+    "pid_namespace": "pid:[4026531836]",
+    "pid1_comm": "systemd",
+    "this_fixture_pytest_processes": 0,
+    "fresh_tmp_PostgreSQL_processes": 0,
+    "this_native_controlfixture_processes": 0,
+    "unrelated_pytest_observed": 1,
+    "unrelated_processes_changed": 0,
+    "retained35DB_start_migrate": 0
+  },
+  "private_driver_preexecution_errors_preserved_not_test_failures": [
+    "storage wrapper substring lookup before network",
+    "two test driver invocations before groups.json (no pytest ran)",
+    "two local expanded-source substring inspections"
+  ],
+  "no_new_actual_installer_OS_peer_or_cleanup_failure": true,
+  "private_evidence_root": "/tmp/gp360.2vQXm20f",
+  "private_artifact_inventory": [
+    {
+      "name": "OS-preflight.json",
+      "bytes": 8677,
+      "sha256": "bb0b268902230f4fbd17148bc770ccce8048160ec4d7a431b9b1486dc7a85977"
+    },
+    {
+      "name": "OS-read.private.log",
+      "bytes": 1757,
+      "sha256": "53e0e58bbe25e043926c1c45af9fd3073f56064826e0061a59dc951a76c672c3"
+    },
+    {
+      "name": "actual-installed.json",
+      "bytes": 641,
+      "sha256": "da2eb5d877e73241ef2f53ae76534a02399b7ac7fa7653020d0933cf5bc1f026"
+    },
+    {
+      "name": "actual-replay.json",
+      "bytes": 249,
+      "sha256": "4d17bcc57838136e73a62485f3e3c04d575cac368407d091ecdce4a3a1183662"
+    },
+    {
+      "name": "cleanup-command.private.log",
+      "bytes": 7544,
+      "sha256": "c18ba8042b358f52eb9a027b16d5ba4b1fba71a27b23475435e0a952ed6523ff"
+    },
+    {
+      "name": "cleanup-scope.json",
+      "bytes": 6385,
+      "sha256": "8feef1f552433183167f1ef17b2ed6ba70eac4563d7aa03d838ee170b0ca1238"
+    },
+    {
+      "name": "collection.json",
+      "bytes": 183,
+      "sha256": "e3c557fb030a83de3716bee7828a3566c16bafc57fe006522218d95ec1c55083"
+    },
+    {
+      "name": "collection.log",
+      "bytes": 16211,
+      "sha256": "48c47a8ee765277f19576f03ed4852786df139c57e201faf4cfa1e6e8eff660a"
+    },
+    {
+      "name": "create-command.private.log",
+      "bytes": 4980,
+      "sha256": "d6b44d87784e85e7de40adf37e53217481c12a197ac50bbd686d8566682ea580"
+    },
+    {
+      "name": "create-scope.json",
+      "bytes": 6385,
+      "sha256": "4a908bc4e665383f9f77b721a451e89111090e3e0e8685deeadb46ed42c6aa8f"
+    },
+    {
+      "name": "created.json",
+      "bytes": 271,
+      "sha256": "1bafa4097040e032d803c75e1ac50fdba675e5e5f6d444f7b68807441579fb7d"
+    },
+    {
+      "name": "deleted.json",
+      "bytes": 3197,
+      "sha256": "91925656aad99d5431615bcf00c36ad67dce83d9a7e9c1682bc3d30c0ad3da4b"
+    },
+    {
+      "name": "dry-run.json",
+      "bytes": 425,
+      "sha256": "01069e26e14963f2c2469262e911531704d1807fc0b3980c98b15f627bd2c600"
+    },
+    {
+      "name": "groups.json",
+      "bytes": 270,
+      "sha256": "58426d111d2fc9abfe06efab7605bba790401fbc76c5c5047d87308a6ba95828"
+    },
+    {
+      "name": "host-clean.json",
+      "bytes": 358,
+      "sha256": "333437094385acbdc878f2bfb815493de2b57e679d4a3aedcbf3a8aa0f9d2cb8"
+    },
+    {
+      "name": "initial-related.json",
+      "bytes": 1289,
+      "sha256": "c76126bc84b55c45ab75f2f50b7c086e1eced7700e68e1c5120cc149459e1185"
+    },
+    {
+      "name": "install-exec.private.log",
+      "bytes": 597,
+      "sha256": "b8b61cec296648525ebd6ffc8d861a37d0aaeafa9288f0b3e2659142e1fb61c9"
+    },
+    {
+      "name": "install-scope.json",
+      "bytes": 6385,
+      "sha256": "3c25f3a51517f6b56655dc276c75506709116e043c54217c4aae998e11d06ea7"
+    },
+    {
+      "name": "install.log",
+      "bytes": 978,
+      "sha256": "f89a433b30b7d5a0480ce77d5103f6d479c0df245b09cae57a039e7fc773dd3a"
+    },
+    {
+      "name": "install.xml",
+      "bytes": 5023,
+      "sha256": "9a967d794981d383f096a41b174d3f3a7b8cf12f9d483706d81ab376abc10354"
+    },
+    {
+      "name": "node-OS-after.json",
+      "bytes": 8326,
+      "sha256": "6adbbe14c62223f29d3b5caced401abeae67fb47cc28ec379d4b0db0b8e29f23"
+    },
+    {
+      "name": "node-OS-after.private.log",
+      "bytes": 1724,
+      "sha256": "6a119847cb9ac279b51c1a797f96dfbe6b4c79e025483a807406ee30aebea2f7"
+    },
+    {
+      "name": "node-OS-peer.json",
+      "bytes": 7529,
+      "sha256": "93710f9bd7fac0e40f0272be93dce3001712b253818e94f17a06e4736216b9e1"
+    },
+    {
+      "name": "node-OS-peer.private.log",
+      "bytes": 1091,
+      "sha256": "dadab5531f58404af00277d4303afc4ba389b0bf5915d85416b56fc2f0caf928"
+    },
+    {
+      "name": "node_install.py",
+      "bytes": 3288,
+      "sha256": "754cfdfeb6025cac461f3bdafe85e3abe14241826d34034e9e77f0eeeb9fbde8"
+    },
+    {
+      "name": "node_os_after.py",
+      "bytes": 1941,
+      "sha256": "a178d646fbc52b95df1839d8d880f71a8cb5209d1563c255a8701a2c69518a53"
+    },
+    {
+      "name": "node_os_peer.py",
+      "bytes": 4334,
+      "sha256": "ea4f262d1a3d68f0217e977cbf572e2432fa3597f53414c2a6ab42f1dba5b4ad"
+    },
+    {
+      "name": "os_preflight.py",
+      "bytes": 2676,
+      "sha256": "c6a1d87ea401d399835cb1d5e2108f5ad78e157961aeae43d77bc7d57dcd019c"
+    },
+    {
+      "name": "plan-command.private.log",
+      "bytes": 4941,
+      "sha256": "9b3444a69340b1ce2c4c281c0bea2ceea9246bec9026fae51e668e84745c2c68"
+    },
+    {
+      "name": "plan-scope.json",
+      "bytes": 6385,
+      "sha256": "bed71176293ed2701515e8a734d9558bccea483a764403d88467f2c0b7a8202c"
+    },
+    {
+      "name": "pod-plan.json",
+      "bytes": 2659,
+      "sha256": "205043b3c60078a09c5e4213cd6d3fe649e79bbd1b22538dfbece59a1f649c2e"
+    },
+    {
+      "name": "preflight-after.json",
+      "bytes": 10333,
+      "sha256": "98fb556eab8216a471575d57e0cf995b9c7b2a5237daf6d9f49c5b34eb4bf5a9"
+    },
+    {
+      "name": "preflight_after.py",
+      "bytes": 1518,
+      "sha256": "4bc927932ecd7be5f21a405b445377d9a21b34d869349212c2f3992dc09954a4"
+    },
+    {
+      "name": "protected.json",
+      "bytes": 318,
+      "sha256": "c214ec3f74246b53d4d127bb759858eecb00ccd143f93af465dc3bf19a3a22c5"
+    },
+    {
+      "name": "related.json",
+      "bytes": 1440,
+      "sha256": "7142970fd61a762c03d2228b45567c24509365374c0a74c386cbba2af02b7958"
+    },
+    {
+      "name": "release.log",
+      "bytes": 1058,
+      "sha256": "77e74886231438bd4acc37497ae48738c7ae7033e064fb3208d7d6ddf4cfcc20"
+    },
+    {
+      "name": "release.xml",
+      "bytes": 13606,
+      "sha256": "23aee0089fc74964339e4580e7c980d20b42c342c458d389229acb6b6b32e196"
+    },
+    {
+      "name": "replay-exec.private.log",
+      "bytes": 235,
+      "sha256": "2c20c0266806bb99a26e7015069ff027101002e0d0f07a8054356a4a7f740a86"
+    },
+    {
+      "name": "replay-scope.json",
+      "bytes": 6385,
+      "sha256": "a6872d894450f3fb196c6a014160bb2f7c886c7f9c59692c9ccde6b5c1c0c81a"
+    },
+    {
+      "name": "source.json",
+      "bytes": 475,
+      "sha256": "f3befe9c847697f386ea9b7e4e1c23b974ba5d1b5ef7465b973d4efdedd25cc6"
+    },
+    {
+      "name": "status-Running.json",
+      "bytes": 163,
+      "sha256": "88db731d651157fcf67abc1194787eb68fb977bb9a5460e106c5dbac98abfc4f"
+    },
+    {
+      "name": "status-scope.json",
+      "bytes": 6385,
+      "sha256": "7bfd4433b4f71741a18e1327cfa7ee0612d7b57d563abf0e46c1445d3420b350"
+    },
+    {
+      "name": "storage-preflight.json",
+      "bytes": 6655,
+      "sha256": "96300eba01343bbeabde334fd885d75a6e9b2e603d4bcaeb0775adb6574d3bfa"
+    },
+    {
+      "name": "storage-read.private.log",
+      "bytes": 269,
+      "sha256": "e1b5cda9905ce38cc1d582360086365f1e9ba0a705e2f1fd7623550b3227a003"
+    },
+    {
+      "name": "storage_preflight.py",
+      "bytes": 1155,
+      "sha256": "5965623378bedb87ba1b421b8e33dd57810fc0e999f88a4fa9ebb2345e38ff65"
+    },
+    {
+      "name": "terminal-install.json",
+      "bytes": 451,
+      "sha256": "21908dbf6a71eca0a1d276bce31cc04d93b034b3d4a56e2c8f9ca1d7ddc10949"
+    },
+    {
+      "name": "terminal-release.json",
+      "bytes": 494,
+      "sha256": "d2043c38b8cb0d8c95f8b10bc1486da5d6059a29505ac9c938c8f29f2b027d0b"
+    },
+    {
+      "name": "trial_checks.py",
+      "bytes": 880,
+      "sha256": "ce33dca45067486fe92e535c4dc7845df65812d4ef258ad29e370af818c04250"
+    },
+    {
+      "name": "upload-exec.private.log",
+      "bytes": 124,
+      "sha256": "29bb524276bef3369ac136e8490a96de69e41e085ae2a5c03926a5c482f17f8f"
+    },
+    {
+      "name": "upload-scope.json",
+      "bytes": 6385,
+      "sha256": "62e71a7943aa58276e2781e78399e73d41482e040a13db085d611c47ab0d1fa9"
+    },
+    {
+      "name": "uploaded.json",
+      "bytes": 132,
+      "sha256": "141b7d8f0838f42b4590f3bd590283fdb1c49b7d5b37f850350f69be75bd5429"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 1493,
+      "sha256": "417933d285f25523091f1682769a9b0e4d32fe13057b3745d39a3ef5e002d4c6"
+    }
+  ],
+  "first_team_release_complete": false,
+  "acceptance_ceilings": {
+    "node_offline_install": true,
+    "original_OS_loader_and_kernel_peer_compatibility": true,
+    "node_daemon_serve": false,
+    "original_native_CPU": false,
+    "OS_deadline_install_and_stop": false,
+    "concrete_sole_creator_source_current_first_restore": false,
+    "central_user_LWS_nonzero_settlement": false,
+    "GPU_allocation_fence_Open": false,
+    "GPU_multinode": false,
+    "same_offline_P2_official_journey": false,
+    "P3_actual_recovery_RPO_RTO_fixed_whole_RC": false
+  },
+  "next_required": "P1-O3 same central user LWS member/concrete source sole creator/canonical CNI, original native/OS and existing signed first/restore custody on actual runtime; full CPU/fault/restart/revocation/race/load, then GPU/nonzero settlement/multinode, P2, P3",
+  "secret_raw_config_env_image_ref_committed": false
+}

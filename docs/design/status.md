@@ -1,4 +1,32 @@
-# v0.359 현재 상태 — 실제 격리 offline 설치 bootstrap
+# v0.360 현재 상태 — 실제 노드 offline 설치·원래 OS peer
+
+2026-10-06 KST, 기준 `9b8e9c8`, DB schema062.
+[설계](runtime-pilot-node-install-v0360.md)/[검증](../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
+기존 v359 소스4/capsule/설치기를 그대로 사용해 workstation1의 새 실제
+`/var/lib/gpu-platform/runtime-pilot` Root0700에 offline7wheel/31dependency·fresh wheel-only583payload/
+console27·원래 image 전체 검증을 통과했다. 같은 UID 재설치는 typed 거절/44artifact SHA·Python/cache
+inode 불변이다. 설치 Pod만 UID 조건으로 정리하고 실제 node 설치·빈 Root0755 staging placeholder·
+원본 capsule/원문은 보존했다. 이전 Pod emptyDir 설치와 다르며 actual host 파일 변경은 있다.
+
+새 Pod는 readOnly host-root와 RW platform-parent의 hostPath2·SYS_CHROOT만 추가/ALL drop이며
+privileged/hostPID/network/token/GPU 없음이다. 기존 helper는 그대로 readOnly다. node runtime/CNI/
+systemd unit·RBAC·Secret·DB·GPU 설정 변경0·Unknown/Credit/slot 해제0·보존35DB 기동/migrate0다.
+새 node wheel-only로 원래 PID1의 같은 stream SO_PEERCRED(1,0,0)/SO_PEERPIDFD77·held kernel handle
+전후 현재성과 독립 SHA libsystemd FD 로딩을 실제 확인했다. unit/DBus 요청·daemon/Create 호출0이며
+이것은 OS 호환성이지 native/absolute deadline/allocation/fence 권위가 아니다. cleanup 뒤44artifact와
+원래 host Python/runc/CNI SHA·설치 보존, 제품 API/worker3/OIDC·두 node Ready를 확인했다.
+
+이번 관련3파일 **125 수집/125 실행/125 통과**·전체384파일 **9,528은 수집만**·전체 RC 미실행이다.
+제품/TEST 변경0·source4 불변·native/static/wheel 재빌드/재실행0이며 v359 동일 source 증거와 구분한다.
+보호63/11/45/native59/history·same fixture host own pytest/새 /tmp PG/native 잔여0을 재확인했다.
+actual 제품 image350은 그대로이며 node capsule payload는 commit9b8e9c8이다. cache /tmp 보존도 유지한다.
+
+다음 필수 P1-O3은 같은 중앙 LWS member·concrete source/sole creator·canonical CNI·original native/OS/
+기존 signed first/restore custody를 actual runtime에 연결해 full CPU/단절/전체 manager 복원/철회/경쟁/
+부하를 수용하는 것이다. 이어 실제 GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 공식 여정 → P3 실제
+복구/RPO/RTO·고정 전체 RC다. 같은 승인 반복·선택 기능 추가 없음·첫 팀 배포판 미완료다.
+
+## v0.359 이력 — 실제 격리 offline 설치 bootstrap
 
 2026-10-06 KST, 기준 `8c4a68f`, DB schema062.
 [설계](runtime-pilot-install-v0359.md)/[검증](../evidence/runtime-pilot-install-v0359-2026-10-06.json).

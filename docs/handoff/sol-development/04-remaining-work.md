@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.360 우선 상태
+
+[설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
+기존 installer/capsule의 실제 workstation1 새 Root0700 설치·offline7/31/27/583·원래 image·재호출 거절/
+파일 보존·UID Pod-only cleanup 뒤 node 설치 보존을 수용했다. 이전 Pod emptyDir 설치와 구분한다.
+원래 PID1 stream/pidfd77/held handle·독립 SHA OS codec 실제 읽기는 통과했으나 deadline/native 권위는
+아니다. hostPath2/RW parent/SYS_CHROOT 영향을 기록하고 ordinary runtime/CNI/unit·DB/GPU/Unknown을
+변경하지 않았다. 관련125/125·전체9,528 수집만·제품/TEST 변경0·actual 제품350이다.
+
+다음 미완료 필수 **P1-O3**은 같은 중앙 사용자 LWS member·concrete source owner/sole creator·
+canonical CNI·original native/OS·기존 signed first/restore custody의 actual runtime 연결이다. 기존 node
+prefix를 새 설치로 채택/덮어쓰지 않는다. full CPU·absolute deadline·단절/전체 manager 복원·철회/경쟁/
+부하 → 실제 GPU allocation/fence/Open·같은 LWS 비영 중앙 정산/멀티노드·진척/ETA/중지/drain →
+동일 offline P2 공식 여정 → P3 실제 복구/RPO/RTO·고정 전체 RC 순이다. same UID·metadata·Version/
+OS peer 호환성을 original LWS 실행 권위로 올리지 않는다. 같은 승인 반복·선택 기능 추가 없음이다.
+
 ## v0.359 우선 상태
 
 [설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).

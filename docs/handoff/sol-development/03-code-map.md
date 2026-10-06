@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.360 실제 node 설치·OS peer 읽기 지도
+
+[설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
+제품/TEST 변경 없이 기존 `install_runtime_pilot_inputs.py`/packaged probes/immutable capsule을 실제 node에
+사용했다. 기존 `ShimIdentity.inspect_kernel` → `PrivateManagerPolicy`/held-FD `_library` → 원래 PID1
+SOCK_STREAM SO_PEERCRED/77 → `KernelProcessHandle` 현재성 읽기다. source/key/journal/DeadlinePlan/
+positive current/default authority를 만들지 않는다. local helper driver는 OS 호환성 검증 수단이지 P2
+공식 사용자 여정이나 node daemon/native 실행 권한이 아니다. 실제 node installation prefix는 보존 중이다.
+
 ## v0.359 실제 offline 설치 bootstrap 지도
 
 [설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).

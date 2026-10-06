@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.359 / actual 마지막 제품 image v0.350:**
+**최신 개발 v0.360 / actual 마지막 제품 image v0.350 / actual node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
+기존 v359 installer/capsule로 workstation1의 새 실제 node Root0700 prefix에 offline7/31/27/583·원래
+image 검증/재호출 거절·44artifact SHA/Python-cache inode 보존을 통과했다. hostPath2/RW parent·
+SYS_CHROOT만 추가한 nohostPID/network/token/GPU Pod의 영향은 명시하고 ordinary runtime/CNI/unit/DB/
+GPU 설정은 변경하지 않았다. UID Pod-only cleanup 뒤 actual node 설치·빈 Root0755 staging placeholder를
+보존했다. fresh node wheel-only 원래 PID1 stream/pidfd77·held handle·독립 SHA libsystemd 로딩은 실제
+호환성이지 deadline/native/GPU 권위가 아니다. 관련125/125·전체9,528 수집만·제품/TEST 변경0이다.
+다음 P1-O3은 same LWS/concrete sole creator/source/CNI/native/OS/기존 signed first/restore actual 연결·
+full CPU → GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC다. 첫 배포판 미완료다.
+
+**v0.359 이력 / actual 마지막 제품 image v0.350:**
 
 [설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).
 표준 라이브러리 bootstrap·immutable capsule/독립 SHA·private Root prefix·부분 보존/재호출 거절과

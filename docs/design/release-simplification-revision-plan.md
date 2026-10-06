@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.360 기존 설치 재사용·실제 node와 Pod 설치 분리
+
+[설계](runtime-pilot-node-install-v0360.md)/[검증](../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
+동일 v359 installer/capsule을 실제 workstation1의 새 전용 경로에 설치했다. 또 다른 설치기/회계기/
+authority journal/key를 만들지 않고 offline7/31/27/583·원래 image·재호출 거절/파일 보존을 검증했다.
+hostPath2/RW platform-parent·SYS_CHROOT라는 실제 영향을 명시하며 ordinary runtime/CNI/unit/DB/GPU는
+변경하지 않는다. known UID Pod만 정리하고 actual node 설치·빈 staging placeholder를 보존했다.
+원래 PID1 socket의 SO_PEERPIDFD77/held kernel handle·독립 SHA OS codec 로딩을 확인했으나 OS deadline/
+native 권위로 바꾸지 않는다. 관련125/125·전체9,528 수집만·actual 제품350·제품/TEST 변경0이다.
+다음 P1-O3은 same LWS/concrete source/sole creator/CNI/native/OS/기존 signed first/restore actual 연결·
+full CPU → GPU/LWS 비영 정산/멀티노드 → P2 → P3다. 같은 승인 반복·선택 기능 없음이다.
+
 ## v0.359 offline bootstrap과 실제 설치 실패 해소
 
 [설계](runtime-pilot-install-v0359.md)/[검증](../evidence/runtime-pilot-install-v0359-2026-10-06.json).

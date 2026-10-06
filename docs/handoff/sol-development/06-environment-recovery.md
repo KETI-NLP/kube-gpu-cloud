@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.360 실제 node 설치 보존과 임시 Pod 정리
+
+[설계](../../design/runtime-pilot-node-install-v0360.md)/[검증](../../evidence/runtime-pilot-node-install-v0360-2026-10-06.json).
+workstation1의 `/var/lib/gpu-platform/runtime-pilot`은 **실제 설치 완료/Root0700**이므로 새 설치를
+반복하여 채택/덮어쓰지 않는다. node Python3.12.3의 독립 SHA와 기존 capsule/installer pin을 유지한다.
+known UID0cbe9bf8 Pod만 정리했고 actual 설치·local 원본/원문·Root0755 빈
+`/var/lib/gpu-platform/runtime-pilot-stage-v0360` host placeholder는 보존했다. placeholder 부재로
+보고하거나 prefix/부모를 재귀 삭제하지 않는다. hostPath2/RW platform-parent·SYS_CHROOT만 추가한
+실제 영향과 node storage 사용은 있지만 ordinary runtime/CNI/unit·RBAC·Secret·DB·GPU 변경0다.
+기존 helper는 readOnly/원래 권한 그대로이며 fresh node package로 PID1 stream/pidfd77·OS loader를
+읽기 검증했다. unit/DBus 요청·daemon 시작·native/key/journal 발급은 없다. custody는 아직 미설치다.
+signed first/전체 manager 복구는 기존 중앙/현재성/CAS/journal을 재사용해야 하며 OS peer나 Root만으로
+권위·Unknown/Credit/slot 해제를 추정하지 않는다. 보존35DB 기동/migrate0다. recoverable 개발 cache
+`/tmp/gp359.WHgUsZT7/preserved-uv-cache` 보존/복구 조건도 계속 유효하며 root/cache를 삭제하지 않는다.
+
 ## v0.359 개발 disk·private 설치·upstream default path 복구
 
 [설계](../../design/runtime-pilot-install-v0359.md)/[검증](../../evidence/runtime-pilot-install-v0359-2026-10-06.json).
