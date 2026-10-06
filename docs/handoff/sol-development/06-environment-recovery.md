@@ -1,5 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.372 권한 승인과 중앙 적격성·복구 범위의 구분
+
+[설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
+승인된 host 조합을 다시 묻지 않는다. 현재 두 node/API 정상이어도 같은 tenant의 Unknown 노출로
+새 예약은409 거절된다. 실제 installed READ ONLY 진단이며 공개 사용자 인증/admission은 아니다.
+제품/DB/권한/credential/host 쓰기/Unknown 변경0다. 지정 custody 경로 부재는 과거 source/다른
+실행 부재·반환/fence가 아니다. 일반 batch/Job/DDP 복구를 사용자 LWS에 적용하지 않는다.
+원래 독립 source/Owned와 existing serving candidate/challenge/attest/decide를 통한 심사가 필요하다.
+새 source 소급 증명·SQL/timeout/새 namespace/DB/tenant 우회·Unknown 강제 해제 없음이다.
+별도 첫 설치로 전환하려면 미확정 실행과 공유 physical pool/상위 예산 위험의 격리 근거·대상
+신원/영향을 먼저 고정한다. 원래 DB/원문/설치/35DB를 보존하고 그 대상에서 P1/P2/P3를 같은
+설치로 수용해야 한다. 최종 집중8/8·전체9,743 수집만이며 실제 CPU/GPU/전체 RC 수용은 아니다.
+
 ## v0.371 기동과 own 정리·전체 복구 경계
 
 [설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).

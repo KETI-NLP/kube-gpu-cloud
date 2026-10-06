@@ -1,5 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.372 우선 상태
+
+[설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
+actual 두 node/API TLS 정상·현재 최소 적격 LWS0·기존 Cancel/기한 경과 Unknown1·독립 원문/
+일반 복구 등록0다. 설치된 READ ONLY Credit은 가격 DML 전409로 새 예약을 거절한다. 이것은
+공개 인증/admission 수용은 아니다. 일반 batch recovery는 serving-lws를 거절하며 기존 serving
+정산 경로만 사용한다. 기존4시험 보존/별도4추가·최종 집중8/8·초기 variant213/213·전체9,743
+수집만이다. 제품/새 wheel/pair/actual 설치/Unknown 변경0·첫 배포판 미완료다.
+다음 필수 **P1-O3**: 원래 실행의 적격 독립 원문/signed Owned/현재 중앙 복구 근거를 확보한다.
+현재 false인 조건에서 동일 admission/host 설치/helper를 반복하지 않는다. 별도 첫 설치 전환은
+미확정 실행과 공유 physical pool·상위 예산 위험의 격리 근거/대상 결정이 먼저다. 단순 새
+namespace/DB/tenant 우회·Unknown 강제 해제 없음이다. 독립 가능한 로컬 준비/회귀는 계속한다.
+same 적격 LWS 실제 full CPU/복구·GPU 비영 중앙 정산/멀티노드 → 동일 offline P2 공식 여정 →
+실제 P3/복구/RPO/RTO·고정 전체 RC다. 기존 host 조합 승인 반복/선택 기능 추가 없음이다.
+
 ## v0.371 우선 상태
 
 [설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).

@@ -1,4 +1,30 @@
-# v0.371 현재 상태 — 원래 daemon 단발 기동 연결
+# v0.372 현재 상태 — 실제 중앙 차단·원래 복구 증거 대조
+
+2026-10-06 KST, 기준 `dcde4b3`, DB schema062.
+[설계](runtime-current-admission-audit-v0372.md)/[검증](../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
+같은 승인 범위에서 실제 중앙/원래 복구 경로를 읽기 전용으로 재대조했다. 09:30:15 UTC API TLS
+live/ready200·두 node Ready·namespace Ready Pod6이며 최소 적격 LWS0다. 설치된 코드의
+enabled/uncertain/credit_enforced를 확인한 뒤 REPEATABLE READ/READ ONLY에서 가격 DML 전
+`CreditExposureUncertain(409)`을 확인했다. 인증된 공개 reserve/새 admission 수용은 아니다.
+
+Unknown user-LWS Cancel/기한 경과·same attempt 독립 allocation/release/관측 연결0·전체 독립
+authority/일반 복구 등록0·usage/ledger0·예약/Credit Unknown1씩을 보존한다. 일반 batch 복구는
+serving-lws를 CoordinatorMismatch로 거절한다. 지정 두 node custody 디렉터리 부재는 다른
+원문/작업 부재나 물리 반환/fence가 아니다. host/권한/credential/DB 쓰기·Unknown 변경0다.
+
+기존 Unknown 시험4는 원형 보존하고 별도4를 추가했다. 초기 variant 관련213/213을 보존하고
+모든 original terminal 뒤 최종 배치 집중 **8 수집/8 실행/8 통과**다. 초기/최종 수를 합산하지
+않는다. 전체394파일 **9,743 수집만**·전체 RC0·ruff/format1·제품 mypy 대상0·보호63/11/45/
+native62/history다. 새 wheel/pair/actual rollout은0·v371573/573과 offline 수용은 이전 증거다.
+
+다음 필수 **P1-O3**: 원래 적격 독립 원문/signed Owned/현재 중앙 복구 근거 확보다. 현재 false인
+중앙 조건을 둔 채 동일 admission/host 설치/helper를 반복하지 않는다. 별도 첫 설치 전환은
+기존 미확정 실행과 physical pool·상위 예산 위험의 격리 근거/대상 결정이 먼저이며 단순 새
+namespace/DB/tenant 우회가 아니다. 독립 로컬 회귀는 계속 가능하다. same 적격 LWS 실제 CPU/
+복구·GPU 비영 중앙 정산/멀티노드 → 동일 offline P2 공식 여정 → 실제 P3/RPO/RTO·고정 RC다.
+기존 host 조합 승인 반복·선택 기능·Unknown 강제 해제 없음·첫 팀 배포판은 미완료다.
+
+# v0.371 이력 — 원래 daemon 단발 기동 연결
 
 2026-10-06 KST, 기준 `fd1ad1a`, DB schema062.
 [설계](runtime-original-daemon-process-v0371.md)/[검증](../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).

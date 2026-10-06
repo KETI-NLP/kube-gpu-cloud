@@ -1,5 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.372 현재 Credit·복구 거절 회귀 지도
+
+[설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
+`credit_execution.prepare→mode/uncertain`의 기존 가격 DML 전 거절을 실제 READ ONLY 설치에서
+대조했다. `serving_reservations.reserve→reserve_resources`와 기존 중앙 회계는 변경하지 않는다.
+`RecoveryService.mutate→require_batch`는 사용자 LWS의 일반 batch 복구를 거절한다. 사용자 LWS의
+정산은 기존 serving source/candidate/challenge/attest/decide다. 제품 source 변경0이다.
+`tests/test_user_serving_unknown_admission.py`4시험을 그대로 보존한다. 별도
+`tests/test_user_serving_unknown_recovery_audit.py`4시험이32경쟁/서비스 재생성·READ ONLY guard·
+worker 재생성·batch 복구 거절과 전체 hold/reservation/quota 불변을 보강한다. 최종 집중8/8이다.
+
 ## v0.371 원래 daemon 단발 기동 지도
 
 [설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).

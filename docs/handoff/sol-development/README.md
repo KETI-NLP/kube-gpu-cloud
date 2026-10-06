@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.371 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+**최신 검증 v0.372 / 제품 소스 v0.371 / actual image v0.350 / node payload9b8e9c8:**
+
+[설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
+같은 승인 범위의 actual TLS/READ ONLY 중앙은 두 node/API 정상·적격 LWS0·Unknown1·독립
+authority/일반 복구 등록0다. 설치된 Credit의 DML 전409 거절을 확인했다. 공개 인증/admission
+수용은 아니며 일반 batch 복구도 LWS에 쓸 수 없다. 기존 시험4를 보존하고 별도4를 추가해 최종
+집중8/8·초기 variant 관련213/213·전체9,743 수집만이다. 새 제품/wheel/pair/rollout0다.
+다음 P1-O3 원래 독립 원문/Owned/현재 복구 근거를 확보한다. 중앙 false 상태에서 같은 admission/
+host 설치/helper를 반복하거나 새 namespace/DB/tenant로 위험을 우회하지 않는다. 다른 첫 설치는
+공유 physical pool/상위 예산 위험 격리와 대상 결정이 먼저다. 같은 승인 반복/선택 기능 없음이다.
+실제 CPU/GPU 정산/멀티노드 → 동일 offline P2 → 실제 P3/고정 전체 RC·첫 배포판 미완료다.
+
+**이력 개발 v0.371 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
 원래 creator FD/Cap0/NNP1/held child의 단발 기동을 제품 Python에 연결했다. sealed ELF/config·

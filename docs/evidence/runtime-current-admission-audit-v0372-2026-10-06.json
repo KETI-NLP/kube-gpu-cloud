@@ -1,0 +1,673 @@
+{
+  "profile": "gpu-platform-runtime-current-admission-audit-evidence/v1",
+  "verification_version": "v0.372",
+  "product_source_version": "v0.371",
+  "base_commit": "dcde4b3d9eb01859b3d9c4c27f0ea2a6281b62e7",
+  "database_schema": 62,
+  "source_files_sha256": {
+    "tests/test_user_serving_unknown_recovery_audit.py": "b64124d936d1a43a3bbf0fe30d0c504661f3b1299d601e5a36ed77d7ce791dc1"
+  },
+  "product_source_and_original_four_admission_tests_unchanged": true,
+  "final_additive_focused_tests": {
+    "collected": 8,
+    "executed": 8,
+    "passed": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "disjoint_groups": [
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_user_serving_unknown_admission.py",
+          "tests/test_user_serving_unknown_recovery_audit.py"
+        ],
+        "collected": 8,
+        "executed": 8,
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 33.273,
+        "junit_sha256": "f2c7adac23d0e58b68de065563a1e0458ecefbf486f53de031a80069c4c7a893",
+        "log_sha256": "85d413252ee2db06edfb26b5c1a4782b297eb3a6faa298ba12e7f392fac8a7f2",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      }
+    ],
+    "test_files": [
+      "tests/test_user_serving_unknown_admission.py",
+      "tests/test_user_serving_unknown_recovery_audit.py"
+    ],
+    "source_fixed_before_after": true,
+    "diagnostic_overlay": false
+  },
+  "whole_collection_only": {
+    "files": 394,
+    "collected": 9743,
+    "collection_only": true,
+    "executed": 0,
+    "passed": 0,
+    "log_sha256": "d90086c854482d7fa1298e8d28a6f323347ec3b5819fc9f2648085865660e60b"
+  },
+  "initial_exploratory_related_NOT_final": {
+    "collected": 213,
+    "executed": 213,
+    "passed": 213,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "disjoint_groups": [
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_user_serving_unknown_admission.py",
+          "tests/test_user_serving.py",
+          "tests/test_user_serving_metering.py",
+          "tests/test_serving_reservations.py",
+          "tests/test_credit_execution.py",
+          "tests/test_release_recovery.py"
+        ],
+        "collected": 113,
+        "executed": 113,
+        "passed": 113,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 494.435,
+        "junit_sha256": "58a836bb36bf8c984d6789b3c60d584f667f459f742a7eba02fcaf05a8499a21",
+        "log_sha256": "045c3c66b7f7bdc604c6c2dbce493776c005f0d133a2ccb2ba8a6b2f4a766620",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      },
+      {
+        "exit_code": 0,
+        "test_files": [
+          "tests/test_runtime_permission_api.py",
+          "tests/test_runtime_sandbox_permissions.py"
+        ],
+        "collected": 100,
+        "executed": 100,
+        "passed": 100,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_seconds": 458.3,
+        "junit_sha256": "718e4e4ce164c38a85a5a20a680c50c2bf778c8acbfc68ea6d83b58574567f77",
+        "log_sha256": "fccd3d447b8ef95e52d5b536fb58b7348f466a6827ce6c218f6a84aef4754964",
+        "source_fixed_before_after": true,
+        "diagnostic_overlay": false
+      }
+    ],
+    "test_files": [
+      "tests/test_user_serving_unknown_admission.py",
+      "tests/test_user_serving.py",
+      "tests/test_user_serving_metering.py",
+      "tests/test_serving_reservations.py",
+      "tests/test_credit_execution.py",
+      "tests/test_release_recovery.py",
+      "tests/test_runtime_permission_api.py",
+      "tests/test_runtime_sandbox_permissions.py"
+    ],
+    "source_fixed_before_after": true,
+    "diagnostic_overlay": false
+  },
+  "initial_exploratory_layout_not_preserved_in_repo": true,
+  "initial_variant_four_passed_not_added_to_final_count": true,
+  "final_whole_related_217_or_RC_success_claimed": false,
+  "actual_central_diagnostic": {
+    "checked_at_utc": "2026-10-06T09:30:15.840509+00:00",
+    "actual_level": "read-only current product TLS/central diagnostic, NOT admission or authority",
+    "api_pod_uid": "96fb7b49-60e9-493a-94a1-85cd8b627863",
+    "installed_source_revision": "235b9100d1d0353317930709d1362039b10940ca",
+    "unchanged_API_product_image350": true,
+    "two_nodes_ready": true,
+    "running_ready_product_namespace_Pods": 6,
+    "central": {
+      "unknown_original_execution": [
+        [
+          "e4bb6807-4263-41b1-9c7f-518954b2515a",
+          "b0b537c8-2e5b-445c-b051-f6dd41923bf6",
+          "e16e4f2b-fe8b-492a-8641-679385b22c36",
+          "serving-lws",
+          "kubernetes-serving-experimental",
+          "Cancel",
+          2,
+          "Stopping",
+          "Unknown",
+          "ReleaseUnknown",
+          "f97632d5-87c0-469b-a023-6c3edef910ca",
+          "ApiAbsent",
+          "user-lws-v1",
+          "2026-09-30 09:30:05.034+00",
+          "2026-09-30 09:31:05.034+00",
+          "9edda53f-bbbf-47e2-9c68-4afb1df64cc4"
+        ]
+      ],
+      "unknown_original_release_authority_count": [
+        [
+          0
+        ]
+      ],
+      "unknown_original_allocation_authority_count": [
+        [
+          0
+        ]
+      ],
+      "unknown_original_observation_links": [
+        [
+          0
+        ]
+      ],
+      "allocation_sources": [],
+      "allocation_registrations_sessions_snapshots": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "release_sources": [],
+      "release_registrations_sessions_facts": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "usage_and_release_candidates": [
+        [
+          0,
+          0
+        ]
+      ],
+      "reservations": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_holds": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_exposure_tenants": [
+        [
+          1
+        ]
+      ],
+      "usage_intervals": [
+        [
+          0
+        ]
+      ],
+      "ledger": [
+        [
+          0
+        ]
+      ],
+      "schema": [
+        [
+          62
+        ]
+      ],
+      "minimum_current_eligible_group": [
+        [
+          0
+        ]
+      ],
+      "serving_current_desired": [
+        [
+          "Cancel",
+          "ApiAbsent",
+          1
+        ],
+        [
+          "Cancel",
+          "Stopped",
+          1
+        ]
+      ],
+      "recovery_issuers": [],
+      "recovery_challenges_evidence_decisions": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "installed_credit_guard": [
+      {
+        "enabled": true,
+        "uncertain": true,
+        "credit_enforced": true,
+        "prepare_called": true,
+        "authenticated_API_admission": false,
+        "problem": "CreditExposureUncertain",
+        "status": 409
+      }
+    ],
+    "TLS_health": [
+      {
+        "path": "/health/live",
+        "status": 200
+      },
+      {
+        "path": "/health/ready",
+        "status": 200
+      }
+    ],
+    "native_database_TLS_password_used": true,
+    "transaction_read_only": true,
+    "database_writes": 0,
+    "new_admission_authorized": false,
+    "resource_mutations": 0,
+    "node_exec": 0,
+    "credential_rotation": false,
+    "retained35DB_start_migrate": 0,
+    "Unknown_Credit_slot_changed": false,
+    "physical_return_or_fence": false
+  },
+  "actual_designated_custody_metadata": {
+    "checked_at_utc": "2026-10-06T09:33:07.295839+00:00",
+    "level": "actual designated runtime-custody path metadata only; NOT authority or proof of physical return",
+    "nodes": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "designated_custody_path_exists": false,
+        "designated_custody_parent_exists": true,
+        "key_journal_or_raw_content_read": false
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "designated_custody_path_exists": false,
+        "designated_custody_parent_exists": false,
+        "key_journal_or_raw_content_read": false
+      }
+    ],
+    "helper_host_root_read_only_and_spec_unchanged": true,
+    "node_exec": 2,
+    "resource_mutations": 0,
+    "host_writes_setns_chroot_ptrace_native_OS_GPU": 0,
+    "key_journal_raw_contents_read": 0,
+    "absence_proves_no_other_execution_or_physical_return": false,
+    "retained35DB_start_migrate": 0,
+    "Unknown_Credit_slot_changed": false
+  },
+  "initial_custody_failures": [
+    {
+      "stage": "ReadOnlyCustodyMetadata-workstation1",
+      "error_type": "FileExistsError",
+      "exit_code": 1,
+      "cause": "Reuse wrapper retained old output root; O_EXCL refused overwriting original private log",
+      "metadata_node_exec_attempts": 1,
+      "original_log_overwritten": false,
+      "included_in_final_success": false
+    },
+    {
+      "stage": "ReadOnlyCustodyMetadata-spark-6bd6",
+      "error_type": "AssertionError",
+      "exit_code": 1,
+      "cause": "Reuse flattened wrapper missed external stat_command parent-absence handling",
+      "metadata_node_exec_attempts": 2,
+      "private_outputs_preserved": true,
+      "included_in_final_success": false
+    }
+  ],
+  "node_metadata_exec_attempts": 5,
+  "final_node_metadata_reads": 2,
+  "initial_static_failures": [
+    {
+      "check": "ruff",
+      "diagnostics": 3,
+      "rule": "F811",
+      "cause": "Direct fixture import collided with fixture parameter names",
+      "corrected_by": "Module fixture alias, no product logic change",
+      "initial_new_tests_executed": 4,
+      "initial_new_tests_passed": 4,
+      "included_in_final_count": false
+    },
+    {
+      "exit_code": 1,
+      "check": "mypy private driver",
+      "cause": "No changed product modules, inherited driver called mypy without targets",
+      "product_mypy_errors": null,
+      "success_claimed": false,
+      "correction": "Skip absent product-module check; ruff/format/diff still run"
+    }
+  ],
+  "static": {
+    "python_files": 1,
+    "mypy_files": 0,
+    "diff_check": true,
+    "ruff": {
+      "exit_code": 0,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format": {
+      "exit_code": 0,
+      "log_sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+    }
+  },
+  "protected": {
+    "SQL_and_lock": 63,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_documents": 11,
+    "frozen_files": 45,
+    "historical_capture_raw": true,
+    "all_native_Go_source_and_manifests_unchanged": true,
+    "native_tracked_files": 62,
+    "retained35DB_start_migrate": 0
+  },
+  "host_clean": {
+    "inspection_scope": "same escalated fixture execution host",
+    "pid_namespace": "pid:[4026531836]",
+    "pid1_comm": "systemd",
+    "this_fixture_pytest_processes": 0,
+    "fresh_tmp_PostgreSQL_processes": 0,
+    "this_native_controlfixture_processes": 0,
+    "unrelated_pytest_observed": 1,
+    "unrelated_processes_changed": 0,
+    "retained35DB_start_migrate": 0
+  },
+  "new_product_wheel_pair_actual_install_or_rollout": false,
+  "first_team_release_complete": false,
+  "remaining": [
+    "P1-O3 original independent authority/signed Owned/current eligible LWS recovery",
+    "actual full CPU/GPU nonzero central settlement and multinode",
+    "same offline P2 official API/CLI/worker journey",
+    "actual P3 recovery/RPO/RTO and fixed whole RC"
+  ],
+  "target_change_boundary": "No new namespace/DB/tenant bypass. A distinct installation requires fixed identity and evidence isolating shared physical-pool and upper-budget risk; original data and Unknown retained.",
+  "raw_private_artifact_refs": [
+    {
+      "path": "/tmp/gp372.Gye8XbTw/authority-audit-scope.json",
+      "bytes": 6090,
+      "sha256": "bfd53941b591c15d02bd94a46453b002a7200583d93dd465fad0f41fa8ed1d1c"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/authority-audit.json",
+      "bytes": 3173,
+      "sha256": "79ecdb316c6b1893a323d10f7ca4659a6c1265d048369cad718dc5fae2ebdecd"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/authority-audit.private.log",
+      "bytes": 1630,
+      "sha256": "9deae54a3ffcb65ccc8b5e5faa16f4d669d24c365d819b5c2388a7024c104d42"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/authority_audit.py",
+      "bytes": 3548,
+      "sha256": "df3051afac570a902762e4665d1f2f7a53ef96e5606905dda5cb36c25bb68f65"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/central.log",
+      "bytes": 1071,
+      "sha256": "045c3c66b7f7bdc604c6c2dbce493776c005f0d133a2ccb2ba8a6b2f4a766620"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/central.xml",
+      "bytes": 16066,
+      "sha256": "58a836bb36bf8c984d6789b3c60d584f667f459f742a7eba02fcaf05a8499a21"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/collection-explicit.log",
+      "bytes": 3036825,
+      "sha256": "c03f7077610e64f1d520ae78529cb0bff50567b2408282c87ae284af41a398a6"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/collection.json",
+      "bytes": 183,
+      "sha256": "c5965a91b8883b73b20552c86a06683de6b1e8d9318ad4649abaa550d626757c"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/collection.log",
+      "bytes": 16597,
+      "sha256": "fccb261c148af315bb9ef1035595477f32d7febbbebedbedf15ece62e74cae4f"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/command-error.log",
+      "bytes": 184,
+      "sha256": "d221a21bd327967c7f79c04402f7db6eede52c922db18e34ab698575d6810403"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-final-probe-scope.json",
+      "bytes": 6090,
+      "sha256": "1e40154248699e13503d9958eef6a0ccd17877b92c8db0558e73278492ea157f"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-final-probe.json",
+      "bytes": 1239,
+      "sha256": "c20fbee76d65c38880584cb46b7cfa8a949d18c7f5d5b4439583630076d62410"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-final-spark-6bd6.private.log",
+      "bytes": 73,
+      "sha256": "ec98d866873cfad6967dd5dfd8f0b25341735447d2283352fa4daf9281c177f5"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-final-workstation1.private.log",
+      "bytes": 55,
+      "sha256": "f31ac40e09562c93d1cd3a0bc7607d9aa6d9e02f30bc09fbb6847329a8465c42"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-initial-failure.json",
+      "bytes": 291,
+      "sha256": "4ee0b7fb446d6e7c04ae29eb87487884eaa99eb1f69ecc07b523fffbfc643549"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-second-failure.json",
+      "bytes": 277,
+      "sha256": "6a1bdd9646e5bef888ee26cc7f294dbfa6d3b67edade8727f29264f926abc5d2"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-stat-spark-6bd6.private.log",
+      "bytes": 68,
+      "sha256": "c70c0b3ec804ca7717bdc8f2956d29d16410c090f6c9e48dab264d762e3844b7"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody-stat-workstation1.private.log",
+      "bytes": 55,
+      "sha256": "f31ac40e09562c93d1cd3a0bc7607d9aa6d9e02f30bc09fbb6847329a8465c42"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/custody_audit.py",
+      "bytes": 1069,
+      "sha256": "5a337d6b728561aca3bb2d745a958139be80b92f266e7889ba7a836c9a97ce21"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/exploratory_test.py",
+      "bytes": 5130,
+      "sha256": "b64124d936d1a43a3bbf0fe30d0c504661f3b1299d601e5a36ed77d7ce791dc1"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/format.log",
+      "bytes": 25,
+      "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/groups.json",
+      "bytes": 497,
+      "sha256": "a11d7378c33633722f7bfe3d6437acf25857fe97d6bbf39c6b071577e110c033"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/initial-related.json",
+      "bytes": 1528,
+      "sha256": "4311dec7d22f50f501f04829e2e15da291142fb7746061f5d8f9c5b06da5afce"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/initial-static-driver-failure.json",
+      "bytes": 256,
+      "sha256": "38f56c29ee22d42b9eba354bf20b4bcc284cbe7968b01c7eaea5fc1b737983ec"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/initial-static-failure.json",
+      "bytes": 272,
+      "sha256": "27904731c5a85df896f945bfd52dfe576575f63eaee2832c1d2266752ae0d857"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/initial.xml",
+      "bytes": 915,
+      "sha256": "221b4bce860b03b6b20bf1a4c1fadfd4dcde0bbb5446fecbe7bff30e48105c3f"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/permissions.log",
+      "bytes": 1071,
+      "sha256": "fccd3d447b8ef95e52d5b536fb58b7348f466a6827ce6c218f6a84aef4754964"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/permissions.xml",
+      "bytes": 15821,
+      "sha256": "718e4e4ce164c38a85a5a20a680c50c2bf778c8acbfc68ea6d83b58574567f77"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/protected.json",
+      "bytes": 318,
+      "sha256": "1a91001ec418d4f7edbfd8911c3b6b198c59f5396f4e72b2d7e815c80a5fdbb9"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/related.json",
+      "bytes": 1890,
+      "sha256": "3159efdfac68e66cebf240e79465c86eb4276865671d4b06d4e3483637ddfb09"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/source.json",
+      "bytes": 121,
+      "sha256": "0af297889bf159741b5168ecbe271df4d2c223257480882b706c9bb218b11ec5"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/static.json",
+      "bytes": 311,
+      "sha256": "e8eabfaaf5d3b8767d2e85566303888b74dbdbc9411dcf0721b8010cce59d357"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/terminal-central.json",
+      "bytes": 660,
+      "sha256": "79f73898e0d9cf70f88187d09962247b9dd9772e6401c0acd4587d65b288641f"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/terminal-permissions.json",
+      "bytes": 504,
+      "sha256": "6e3175731f506bfdbf385179f8b9df5aebed36506719d66fbaeee59e2e457e06"
+    },
+    {
+      "path": "/tmp/gp372.Gye8XbTw/verify.py",
+      "bytes": 1237,
+      "sha256": "28752fddc98678b993c0b5f287a0f7df97f259e7d4dac0cdcef68a64470b4dcb"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/collection.json",
+      "bytes": 183,
+      "sha256": "29de6a72d61f4024f520c6009e5fb0986eaf516ebfff41e86c7388457d496b74"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/collection.log",
+      "bytes": 16650,
+      "sha256": "d90086c854482d7fa1298e8d28a6f323347ec3b5819fc9f2648085865660e60b"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/focused.log",
+      "bytes": 978,
+      "sha256": "85d413252ee2db06edfb26b5c1a4782b297eb3a6faa298ba12e7f392fac8a7f2"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/focused.xml",
+      "bytes": 1550,
+      "sha256": "f2c7adac23d0e58b68de065563a1e0458ecefbf486f53de031a80069c4c7a893"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/format.log",
+      "bytes": 25,
+      "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/groups.json",
+      "bytes": 181,
+      "sha256": "84265cfea26f075d737c42a92eede1da084556b6daea298f14ed29fba7e342da"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/host-clean.json",
+      "bytes": 358,
+      "sha256": "333437094385acbdc878f2bfb815493de2b57e679d4a3aedcbf3a8aa0f9d2cb8"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/initial-related.json",
+      "bytes": 784,
+      "sha256": "3762178ab9af687d8d47b64be44250bf260ca24ef35ab811d82af6f7bd2ac3bf"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/protected.json",
+      "bytes": 318,
+      "sha256": "1a91001ec418d4f7edbfd8911c3b6b198c59f5396f4e72b2d7e815c80a5fdbb9"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/related.json",
+      "bytes": 915,
+      "sha256": "29493da94e8462f0a1fb30d0817a80115fb7b247a117ab0c42473b352efdbde9"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/source.json",
+      "bytes": 126,
+      "sha256": "8607a90c4befbc4157940b3b0de97879f9ff10fdaa43cdfba4bf7c86ef55410b"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/static.json",
+      "bytes": 311,
+      "sha256": "e8eabfaaf5d3b8767d2e85566303888b74dbdbc9411dcf0721b8010cce59d357"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/terminal-focused.json",
+      "bytes": 515,
+      "sha256": "1de10a61d75ad0e2cadd84feb3b3cfd98f9e55e7b93b4c585ec7c59983b48181"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/verify.py",
+      "bytes": 772,
+      "sha256": "a33cc6d1e44ffda5ffb4824a0aae46515ab1dc2caba072ec41169085bfebbd1d"
+    },
+    {
+      "path": "/tmp/gp372final.DLdP7WJK/docs.json",
+      "bytes": 186,
+      "sha256": "56bee822c8d1163eb8680f9afd8a0bca0d015d10c72981b0ab7ed290acde7484"
+    }
+  ],
+  "documentation_checks": {
+    "docs/design": {
+      "files": 421,
+      "local_links": 3624,
+      "errors": []
+    },
+    "docs/handoff/sol-development": {
+      "files": 9,
+      "local_links": 1505,
+      "errors": []
+    }
+  }
+}

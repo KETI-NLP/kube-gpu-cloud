@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.372 실제 실패 원인과 다음 진입점 분리
+
+[설계](runtime-current-admission-audit-v0372.md)/[검증](../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
+같은 host 조합 승인은 반복하지 않는다. 실제 node/API 정상·최소 적격 LWS0·설치된 READ ONLY
+CreditExposureUncertain409·독립 원문/일반 복구 등록0를 확인했다. 더 높은 Kubernetes/host 권한이나
+동일 helper 재설치가 이 중앙 차단을 해결하지 않는다. 일반 batch 복구를 사용자 LWS 정산에 쓰지
+않으며 기존 serving source/candidate/challenge/attest/decide/원장/Credit을 유지한다.
+기존4시험 원형 보존·별도4보강·초기 variant213/213·최종 집중8/8·전체9,743 수집만이다.
+다음 P1-O3의 적격 원래 원문/Owned/현재 복구 근거 → same LWS 실제 CPU/GPU → 동일 P2/P3다.
+별도 설치 전환은 기존 미확정 실행과 공유 physical pool/상위 예산 위험 격리·대상 결정을 먼저 한다.
+단순 namespace/DB/tenant 우회·Unknown 강제 환급·선택 기능/새 회계기 추가 없음이다.
+
 ## v0.371 private 기동 절차를 제품 경로로 이동
 
 [설계](runtime-original-daemon-process-v0371.md)/[검증](../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).

@@ -1,5 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.372 실제 중앙 진단과 additive 최종 집중 회귀
+
+[설계](../../design/runtime-current-admission-audit-v0372.md)/[검증](../../evidence/runtime-current-admission-audit-v0372-2026-10-06.json).
+`/tmp/gp372.Gye8XbTw` actual READ ONLY TLS/중앙·installed guard와 custody metadata·초기
+variant213/213 원래 terminal/로그를 보존한다. 초기4/4와213을 합산하지 않는다. 기존4시험을
+원형 보존하고 별도4를 추가한 `/tmp/gp372final.DLdP7WJK` 최종 source1/두 파일 집중8/8이다.
+초기/최종 배치가 다르므로213을 최신 전체 관련217 통과로 바꾸지 않는다. 전체394파일9,743은
+수집만·전체 RC0다. ruff/format1·제품 mypy 대상0·보호63/11/45/native62/history·문서/잔여를 확인한다.
+private stat 재사용의 O_EXCL/parent 부재 처리 실패와 초기 ruff F811/대상 없는 mypy 호출을
+보존한다. 최종 stat2노드와 최종 정적 검사를 따로 기록한다. native/pair/wheel/actual rollout0다.
+
 ## v0.371 단발 기동·봉인 ELF 최종 회귀
 
 [설계](../../design/runtime-original-daemon-process-v0371.md)/[검증](../../evidence/runtime-original-daemon-process-v0371-2026-10-06.json).
