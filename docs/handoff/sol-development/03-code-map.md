@@ -1,6 +1,21 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.394 원래 creator scope stop 복구 지도
+## v0.395 원래 host GPU 첫 native worker 지도
+
+[설계](../../design/runtime-gpu-host-native-v0395.md)/[검증](../../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).
+
+`runtime_gpu_host_admission.py`는 same runtime/owner/S1에 묶인 deny-only gate다. positive provider가 아니다.
+`nri_s1_install_journal.py`의 host_read는 같은 원래 inode/header/input의 read-only worker 연결이다.
+`runtime_gpu_host_install.py`는 이미 보존한 Known parent/creator만 현재 재검사한다.
+`runtime_gpu_host_runtime.py`는 original metadata→runtime 잠금과 root→deadline→기존 issuer 준비 순서다.
+`runtime_creator_lease.py`/`runtime_dispatch_journal.py`는 같은 owner/권한에 deny gate를 연결하며 새 상태 권위가 없다.
+`runtime_cri_bundle.py`는 managed typed pair를 handoff 전에 검사한다. `runtime_cri_peer.py`는 원래 node를
+먼저 보존하고 GPU 준비 뒤 기존 bound authorizer를 사용한다. Known/Unresolved/Owned는 fresh lease와 분리한다.
+`test_runtime_gpu_host_native.py`와 `test_runtime_gpu_host_prepare_native.py`는 worker/current/실패/경쟁/replay와
+Unknown/Owned 구분을 시험한다. 기존 Go CRI/creator·root/deadline/grant/outbox/Credit/회계 경로는 유지한다.
+운영 enrollment/member 공급·native-current/driver-FD·전체 owner 복구 및 actual GPU/P2/P3/RC는 남았다.
+
+## v0.394 원래 creator scope stop 복구 지도 이력
 
 [설계](../../design/runtime-gpu-host-stop-v0394.md)/[검증](../../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
 

@@ -1,4 +1,29 @@
-# v0.394 현재 구현 — 원래 creator scope의 내구 종료 복구
+# v0.395 현재 구현 — 원래 host의 GPU 첫 native worker 연결
+
+[설계](runtime-gpu-host-native-v0395.md)/[검증](../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).
+
+2026-10-07 KST, 기준 `86804e3`/개발 v0.395/DB schema062.
+managed GPU 첫 CRI worker를 동일 runtime/policy→기존 root→deadline anchor/timer→원래 issuer grant/Open/source에
+연결했다. 원래 node/bootstrap은 효과 전에 보존하고 같은 S1은 worker 전용 read-only 연결로 재검사한다.
+writable SQLite thread affinity·same creator/runtime 잠금·현재 중앙 권한/원래 kernel/custody·CAS를 유지한다.
+typed host admission은 deny-only다. 같은 fresh 효과는 intent 뒤에도 재검사하지만 retained Unresolved 읽기와
+Known/Owned 정리는 새 생성/source/admission에 의존하지 않는다. 재실행/fallback/Unknown 삭제는 없다.
+새 DB/table/키/회계기/console 없음·기존 중앙 usage/release·원장·Credit·원래 claim/outbox/Unknown 보존이다.
+고정 source1,246·관련56파일 **2,195 수집/실행/통과**·실패/오류/skip0이다.
+비중복623/443/702/427·원래 네 Popen exit0·소스 전후 동일·787.029초다.
+전체416파일 **10,413은 수집만**이며 전체 회귀 실행/통과0이다. 예비/이전 source/설치 수는 합산하지 않는다.
+새 wheel-only494/494·unique494·제품 module361 새 prefix·development product bridge 없음이다.
+fresh offline7제품/31의존성/27entrypoint/608payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore,
+Ruff·format1,077·비증분 mypy532·보호63/11/45/native62/history 통과다.
+실제 S1/SQLite·원래 ELF child/pidfd/thread를 쓰지만 root/PID1/배치/BPF/driver-FD 양성은 명시적 TEST다.
+TEST Open/Ready/ACK/job done은 actual allocation/fence/물리 반환/중앙 정산 증거가 아니다.
+actual22:04:53 UTC GET-only/exec0·원래 UID/boot/Ready2/helper 재확인·보존35DB/host/NET/RBAC/DB/Unknown 변경0다.
+새 runtime factory를 actual image/payload/native pair에 배포하지 않았다. 이전 FD census는 새 검증이 아니다.
+다음 **P1-O3 운영 enrollment/member의 typed runtime/policy 공급·native-current/driver-FD와 전체 original owner/Owned parent/root/app 복구**다.
+이어 actual GPU 집행/철회/race/restart/전체 반환→same 적격 중앙 비영 정산/지원 멀티노드→동일 actual P2 여정→P3 장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+첫 배포판 미완료·기존 host 조합의 승인 반복/새 tenant/별도 회계기/whitelist 우회 없음이다.
+
+# v0.394 이력 — 원래 creator scope의 내구 종료 복구
 
 [설계](runtime-gpu-host-stop-v0394.md)/[검증](../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
 

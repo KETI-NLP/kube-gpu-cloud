@@ -78,7 +78,7 @@ class OriginalGPUHostInstaller:
         )
         # Same authenticated stream, original PID1, view, birth, namespaces.
         self.manager._boot()
-        check("creator_stop" not in self.journal.host_status()["operations"])
+        check("creator_stop" not in self.journal.host_read()["operations"])
         if hasattr(self, "root"):
             self.root.inspect()
 
@@ -183,6 +183,21 @@ class OriginalGPUHostInstaller:
             )
             self._metadata(role, retained=result)
             return self._result(role, result, invoked=True)
+
+    def inspect_known(self, role):
+        """Worker readback of SAME startup handles; never create/adopt a unit."""
+        check(self.pid == os.getpid())
+        with self.lock:
+            self._current()
+            check(role in {"parent", "creator"} and role in self.groups)
+            old = self.journal.host_read()["operations"].get(role)
+            check(
+                old is not None
+                and old["plan"] == self.plan.record()
+                and old["response"] is not None
+            )
+            result = self._metadata(role, retained=old["response"])
+            return self._result(role, result, invoked=False)
 
     def _result(self, role, result, *, invoked):
         return {

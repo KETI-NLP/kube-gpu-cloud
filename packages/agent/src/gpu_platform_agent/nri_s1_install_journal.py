@@ -5,6 +5,7 @@ import json
 import os
 import sqlite3
 import stat
+import threading
 from pathlib import Path
 
 from gpu_platform_evidence import canonical, digest
@@ -126,6 +127,17 @@ class S1InstallJournal:
                 finally:
                     os.close(parent)
         _private_database(path)
+        self.origin_pid, self.origin_thread = os.getpid(), threading.get_ident()
+        self.read_view_args = dict(
+            directory=str(self.directory),
+            registered=self.registered,
+            items=self.candidate_items,
+            attempt_id=attempt_id,
+            pilot_target=self.pilot_target,
+            admission_receipt_sha256=admission_receipt_sha256,
+            admission_expected_subject=admission_expected_subject,
+        )
+        self.read_view_pin = (digest(self.read_view_args), digest(self.header), self._file_pin())
         database = path.as_uri() + "?mode=ro" if read_only else path
         self.c = sqlite3.connect(database, timeout=5, isolation_level=None, uri=read_only)
         try:
@@ -167,6 +179,42 @@ class S1InstallJournal:
 
     def close(self):
         self.c.close()
+
+    def _file_pin(self):
+        fields = ("st_dev", "st_ino", "st_uid", "st_gid", "st_mode", "st_nlink")
+        return tuple(
+            tuple(getattr(os.lstat(path), field) for field in fields)
+            for path in (self.directory, self.directory / "s1-install.sqlite")
+        )
+
+    def host_read(self):
+        """SAME retained S1, read-only worker connection; never cross-thread SQLite.
+
+        No CREATE/migrate, adoption, positive permission or effect. Re-read the
+        immutable history and deny marker; do not cache a positive snapshot.
+        The original writable connection/thread remains unchanged.
+        """
+        check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
+
+        def current():
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+
+        current()
+        if threading.get_ident() == self.origin_thread:
+            result = self.host_status()
+        else:
+            reader = S1InstallJournal(**self.read_view_args, read_only=True)
+            try:
+                check(reader.read_view_pin == self.read_view_pin, "S1InstallReadViewChanged")
+                result = reader.host_status()
+            finally:
+                reader.close()
+        current()
+        return result
 
     def _validate_full(self):
         """Reconstruct intent/response state and hash head from immutable rows."""

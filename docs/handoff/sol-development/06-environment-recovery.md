@@ -1,6 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.394 원래 creator job만 종료하는 복구
+## v0.395 fresh 효과와 원래 Unknown/Owned 분리
+
+[설계](../../design/runtime-gpu-host-native-v0395.md)/[검증](../../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).
+
+원래 writable S1 연결을 다른 worker/thread로 공유하지 않는다. 같은 private directory/database inode와
+원래 inputs/header/PID를 pin한 read-only view로 불변 이력과 stop marker를 재검사한다. clone/adoption/cache는 없다.
+원래 creator metadata→runtime→host/manager 잠금을 유지하며 startup 중 owner 게시 경쟁도 같은 순서를 따른다.
+root/deadline/grant 준비 실패 뒤 original node/bootstrap/root slot·원래 unit/grant/Open/source/claim은 남는다.
+fresh 효과는 signed journal intent 뒤에도 host deny를 재검사한다. 보존된 Unresolved 읽기에는 새 admission을
+요구하지 않지만 원래 중앙 권한/이력·caller/kernel을 확인하고 재실행은 허용하지 않는다. Owned 정리도 같은 권한이다.
+same live node는 boundary를 rebind하지 않으며 closed original journal 복원만 기존 rebind 계약을 사용한다.
+host stop marker·job done·fixture Open은 독립 GPU fence/물리 반환/정산이나 Unknown/Credit/slot 해제 권위가 아니다.
+전체 original owner의 parent/root/app 복구·운영 native-current/driver-FD와 actual GPU/P2/P3/RC는 아직 미완료다.
+이번 actual은 GET-only/exec0·원래 UID/boot/helper 재확인이다. host/BPF/GPU/NET/RBAC/DB/Unknown 변경과 보존35DB 접촉0이다.
+같은 host 권한은 반복 승인 요청하지 않는다. 실제 root BPF의 parent 밖 신규 open 영향과 원래 foreign FD 조건은
+배포 전 현재 scope/원래 host/init/root/parent·기존 승인과 대조한다. 기존 GPU FD/DMA를 소급 철회했다고 해석하지 않는다.
+
+## v0.394 원래 creator job만 종료하는 복구 이력
 
 [설계](../../design/runtime-gpu-host-stop-v0394.md)/[검증](../../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
 

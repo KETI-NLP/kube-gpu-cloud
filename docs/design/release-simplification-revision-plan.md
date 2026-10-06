@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.394 원래 owner 소실과 creator 종료 결과의 분리
+## v0.395 첫 native 연결과 원래 Unresolved 복구 분리
+
+[설계](runtime-gpu-host-native-v0395.md)/[검증](../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).
+
+기존 node/bootstrap/root/deadline/issuer를 동일 host/creator의 첫 native worker에 연결한다.
+S1 worker 읽기는 원래 writable thread를 공유하는 대신 same S1 read-only view로 해결한다. 새 DB/상태 권위/회계기는 없다.
+잠금 역순·살아 있는 node rebind·보존된 Unresolved 읽기에 새 admission을 요구하는 결함을 보정한다.
+동일 fresh 효과에는 intent 뒤 현재성을 계속 요구하고 Known/Unresolved/Owned에는 원래 이력/권한을 유지한다.
+운영 provider·전체 owner/parent/root/app 복구·actual GPU 집행/반환·same 중앙 정산→동일 P2→P3/RC는 남았다.
+이 증분은 필수 P1-O3 연결이며 선택 기능이 아니다. 같은 host 승인 반복/새 tenant/회계기 우회는 하지 않는다.
+
+## v0.394 원래 owner 소실과 creator 종료 결과의 분리 이력
 
 [설계](runtime-gpu-host-stop-v0394.md)/[검증](../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
 

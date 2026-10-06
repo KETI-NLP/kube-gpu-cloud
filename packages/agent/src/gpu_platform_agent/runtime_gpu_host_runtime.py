@@ -9,6 +9,7 @@ import json
 import os
 import select
 import threading
+from contextlib import contextmanager, nullcontext
 from dataclasses import asdict
 
 from gpu_platform_evidence import canonical
@@ -28,6 +29,7 @@ class OriginalGPUHostRuntime:
         host._current()
         self.host, self.pid, self.lock = host, os.getpid(), threading.RLock()
         self.creator = self.process = self.owner = self.boundary = None
+        self.admission = None
         self.request = None
         self.attempted = self.closed = False
         self.process_pin = self.owner_pin = None
@@ -45,7 +47,23 @@ class OriginalGPUHostRuntime:
 
     def _state(self):
         self._local()
-        return self.host.journal.host_status()["operations"].get("daemon")
+        return self.host.journal.host_read()["operations"].get("daemon")
+
+    @contextmanager
+    def _guard(self):
+        check(self.pid == os.getpid())
+        # Same creator -> runtime -> host -> original manager order. A source
+        # callback already holds creator metadata while RPC waits on it.
+        while True:
+            owner = self.owner_pin
+            with nullcontext() if owner is None else owner.metadata, self.lock:
+                # Startup can publish the owner while this worker waits for
+                # runtime.lock. Release before taking the newly published
+                # metadata lock; never invert creator -> runtime order.
+                if owner is not self.owner_pin:
+                    continue
+                yield
+                return
 
     def _event(self, phase, value=None):
         return self.host.journal.host_daemon_event(
@@ -76,32 +94,46 @@ class OriginalGPUHostRuntime:
             check(self._event("HostDaemonKnown", value) == "ResponseDurable")
             self.owner = OriginalDaemonCreator(self.creator, child, self.host.plan.scope)
             self.owner_pin = self.owner
+            from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
+
+            self.admission = OriginalGPUHostAdmission(self)
+            self.owner.bind_host_admission(self.admission)
             self.current()
             return self.owner  # SAME existing creator, never another lock/accountant.
 
     def current(self):
-        check(self.pid == os.getpid())
-        with self.lock:
+        with self._guard():
+            from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
+
             self._local()
-            state = self._state()
+            check(self.owner is not None and type(self.admission) is OriginalGPUHostAdmission)
+            assert self.owner is not None and self.admission is not None
             check(
-                state is not None and state["response"] is not None and not state["stop_requested"]
+                self.admission.runtime is self and self.admission is self.owner.gpu_host_admission
             )
-            check(self.process is not None and self.owner is not None)
-            assert self.process is not None and self.owner is not None
-            check(state["request"] == self.request == recorded(self.process))
-            self.host.install("parent")  # Known/current, NO new unit effect.
-            self.host.install("creator")
-            self.process.current()
-            check(
-                state["response"]
-                == json.loads(canonical({"daemon": asdict(self.process.daemon_handle.inspect())}))
-            )
-            check(
-                self.owner.creator is self.creator
-                and self.owner.daemon_handle is self.process.daemon_handle
-            )
+            # Original owner current already invokes this exact runtime's
+            # complete host/S1 gate. Do not repeat it before the same call.
             self.owner.current()
+
+    def _admission(self):
+        """Called under SAME metadata/runtime locks, no recursive owner.current."""
+        self._local()
+        state = self._state()
+        check(state is not None and state["response"] is not None and not state["stop_requested"])
+        check(self.process is not None and self.owner is not None)
+        assert self.process is not None and self.owner is not None
+        check(state["request"] == self.request == recorded(self.process))
+        self.host.inspect_known("parent")
+        self.host.inspect_known("creator")
+        self.process.current()
+        check(
+            state["response"]
+            == json.loads(canonical({"daemon": asdict(self.process.daemon_handle.inspect())}))
+        )
+        check(
+            self.owner.creator is self.creator
+            and self.owner.daemon_handle is self.process.daemon_handle
+        )
 
     def configure_gpu(self, node, creation_lease, policy, *, kernel=None):
         """Same startup pins -> existing journal/kernel installer -> existing issuer.
@@ -109,30 +141,13 @@ class OriginalGPUHostRuntime:
         Does not allocate/open/start. Root installation may affect future GPU
         opens, so it still performs the existing permission/identity checks.
         """
-        check(self.pid == os.getpid())
-        with self.lock:
+        with self._guard():
             self.current()
             assert self.owner is not None
             check(creation_lease.owner is self.owner)
             check(node.handler.native.target.scope == self.host.plan.scope)
             with self.owner.metadata:
-                if self.boundary is None:
-                    # Keep even after install failure; do not create another root owner.
-                    self.boundary = OriginalGPUKernelInstaller(
-                        node,
-                        creation_lease,
-                        self.host.manager.peer,
-                        self.host.root,
-                        self.host.groups["parent"],
-                        policy,
-                        kernel=kernel,
-                    )
-                    self.boundary.install()
-                else:
-                    check(policy == self.boundary.policy)
-                    if node.handler.native.target.sha256 == self.boundary.target.sha256:
-                        self.boundary.rebind(node)
-                        self.boundary.install()
+                self._install_boundary(node, creation_lease, policy, kernel=kernel)
                 self.current()
                 issuer = node.handler.authority.gpu_allocation_issuer
                 if issuer is not None:
@@ -142,14 +157,76 @@ class OriginalGPUHostRuntime:
                     )
                     check(issuer.custody.host_init is self.host.manager.peer)
                     return issuer
+                assert self.boundary is not None
                 custody = self.boundary.custody_for(creation_lease)
                 return OriginalGPUAllocationIssuer(node, custody)
+
+    def _install_boundary(self, node, creation_lease, policy, *, kernel=None):
+        """Caller holds original creator/runtime locks; no member grant yet."""
+        self.current()
+        check(creation_lease.owner is self.owner)
+        check(node.handler.native.target.scope == self.host.plan.scope)
+        if self.boundary is None:
+            # Keep even after install failure; do not create another root owner.
+            self.boundary = OriginalGPUKernelInstaller(
+                node,
+                creation_lease,
+                self.host.manager.peer,
+                self.host.root,
+                self.host.groups["parent"],
+                policy,
+                kernel=kernel,
+            )
+            self.boundary.install()
+        else:
+            check(policy == self.boundary.policy)
+            check(kernel is None or kernel is self.boundary.kernel)
+            if node.handler.native.target.sha256 == self.boundary.target.sha256:
+                if node is not self.boundary.node:
+                    self.boundary.rebind(node)
+                self.boundary.install()
+        self.current()
+
+    def prepare_native(self, node, creation_lease, policy, *, caller_scope):
+        """Official first native worker: SAME root -> deadline -> original grant.
+
+        Caller/node/bootstrap were authenticated and retained BEFORE these
+        effects. No synthetic current flags, new journal or native Create here.
+        Every uncertain effect remains in its original signed member history.
+        """
+        from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+        from gpu_platform_agent.runtime_cri_peer import CRICallerScope
+        from gpu_platform_agent.runtime_gpu_node import GPUNode
+
+        with self._guard():
+            check(type(node) is GPUNode and type(caller_scope) is CRICallerScope)
+            check(type(policy) is DeviceBoundaryPolicy and node.handler.installer.plan.gpu_managed)
+            check(caller_scope.call.operation == "create")
+            check(caller_scope.call.container_id == node.handler.native.target.container_id)
+            check(self.owner is not None and self.admission is not None)
+            assert self.owner is not None
+            check(self.admission is self.owner.gpu_host_admission)
+            authority = node.handler.authority
+            authority.bind_gpu_host_admission(self.admission)
+            caller_scope()
+            self.current()
+            self._install_boundary(node, creation_lease, policy)
+            for role in ("anchor", "timer"):
+                caller_scope()
+                self.current()
+                node.handler.install_deadline(role)
+                caller_scope()
+            self.current()
+            issuer = self.configure_gpu(node, creation_lease, policy)
+            issuer.allocate()
+            caller_scope()
+            self.current()
 
     def stop(self, *, timeout=10):
         """Explicit original metadata daemon stop only, no physical GPU return."""
         check(self.pid == os.getpid())
         check(type(timeout) in {int, float} and 0 < timeout <= 60)
-        with self.lock:
+        with self._guard():
             self._local()
             check(self.process is not None and self.process.child is not None)
             assert self.process is not None
@@ -208,7 +285,7 @@ class OriginalGPUHostRuntime:
             "plan_sha256": self.host.plan.sha256,
             "daemon_response_retained": state is not None and state["response"] is not None,
             "daemon_exit_retained": state is not None and state["exited"],
-            "unknown_request_outcome": self.host.journal.host_status()["unknown_request_outcome"],
+            "unknown_request_outcome": self.host.journal.host_read()["unknown_request_outcome"],
             "allocation_authority_verified": False,
             "physical_release_verified": False,
             "settlement_authorized": False,
@@ -216,7 +293,7 @@ class OriginalGPUHostRuntime:
 
     def close(self):
         check(self.pid == os.getpid())
-        with self.lock:
+        with self._guard():
             if self.closed:
                 return
             self._local()

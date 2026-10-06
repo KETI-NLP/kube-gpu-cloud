@@ -59,6 +59,20 @@ def create_cri_node(target, *, origin, handoff, factory, caller_scope=None):
         check(endpoint.boot_id == target.boot_id)
         check(type(handoff) is dict and type(factory) is dict)
         handoff, factory = dict(handoff), dict(factory)
+        host_keys = {"gpu_host_runtime", "gpu_kernel_policy"}
+        managed = handoff.get("gpu_managed", False)
+        check(type(managed) is bool)
+        if managed or factory.keys() & host_keys:
+            from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+            from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
+
+            check(managed and host_keys <= factory.keys())
+            runtime = factory["gpu_host_runtime"]
+            check(type(runtime) is OriginalGPUHostRuntime)
+            check(type(factory["gpu_kernel_policy"]) is DeviceBoundaryPolicy)
+            runtime.current()
+            check(factory["creation_lease"].owner is runtime.owner)
+        factory = {k: v for k, v in factory.items() if k not in host_keys}
         check(
             handoff["directory"] == endpoint.bundle
             and handoff["directory_pin"] == endpoint.bundle_pin

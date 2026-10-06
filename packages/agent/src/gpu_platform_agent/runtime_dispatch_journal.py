@@ -150,6 +150,7 @@ class RuntimeDispatchAuthority:
         )
         self.device_gate = None
         self.gpu_allocation_issuer = None
+        self.gpu_host_admission = self.gpu_host_admission_pin = None
         self.journal = SignedDispatchJournal(
             directory,
             binding(target, custody_sha256),
@@ -187,6 +188,18 @@ class RuntimeDispatchAuthority:
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(custody_sha256 == self.journal.binding["custody_sha256"])
 
+    def bind_gpu_host_admission(self, admission):
+        from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
+
+        check(type(admission) is OriginalGPUHostAdmission and os.getpid() == self.owner_pid)
+        with admission.owner.metadata, self.mutex:
+            check(not self.closed and self.gpu_host_admission is self.gpu_host_admission_pin)
+            check(self.gpu_host_admission in {None, admission})
+            if self.gpu_allocation_issuer is not None:
+                check(self.gpu_allocation_issuer.creation_lease.owner is admission.owner)
+            admission.current()
+            self.gpu_host_admission = self.gpu_host_admission_pin = admission
+
     def native_created(self, native):
         """Same fixed native transport's code-zero Create, before result receipt."""
         reader = self.sandbox_native_reader
@@ -201,21 +214,39 @@ class RuntimeDispatchAuthority:
         # order and deadlock a concurrent controller/central current call.
         check(os.getpid() == self.owner_pid)
         issuer = self.gpu_allocation_issuer
-        if issuer is None:
+        host = self.gpu_host_admission
+        check(host is self.gpu_host_admission_pin)
+        if issuer is None and host is None:
             # Registration may finish between the optimistic read and mutex
             # acquisition. Hold the legacy branch through its entire lease,
             # or release mutex BEFORE acquiring the newly bound creator lock.
             with self.mutex:
                 issuer = self.gpu_allocation_issuer
-                if issuer is None:
+                host = self.gpu_host_admission
+                check(host is self.gpu_host_admission_pin)
+                if issuer is None and host is None:
                     with self._lease(target, operation) as lease:
                         yield lease
                     return
         from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
 
-        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.authority is self)
-        with issuer.creation_lease.owner.metadata:
-            check(self.gpu_allocation_issuer is issuer)
+        if issuer is not None:
+            check(type(issuer) is OriginalGPUAllocationIssuer and issuer.authority is self)
+        if host is not None:
+            from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
+
+            check(type(host) is OriginalGPUHostAdmission)
+            check(issuer is None or issuer.creation_lease.owner is host.owner)
+        if host is not None:
+            owner = host.owner
+        else:
+            assert issuer is not None
+            owner = issuer.creation_lease.owner
+        with owner.metadata:
+            check(
+                self.gpu_allocation_issuer is issuer
+                and self.gpu_host_admission is host is self.gpu_host_admission_pin
+            )
             with self._lease(target, operation) as lease:
                 yield lease
 
@@ -286,15 +317,43 @@ class _Lease:
     def __init__(self, authority, target, operation):
         self.authority, self.target, self.operation = authority, target, operation
         self.active, self.thread = True, threading.get_ident()
+        # Under SAME journal/creator locks, from verified signed history only.
+        # A fresh effect must keep its deny check AFTER writing Dispatch. A
+        # later lease reading retained Unresolved is not a fresh effect.
+        self._new_admission = (
+            authority.gpu_host_admission is not None
+            and operation not in authority.journal.state()["operations"]
+        )
+        self._new_admission_pin = self._new_admission
 
     def check(self):
         check(self.active and threading.get_ident() == self.thread)
         check(not self.authority.closed and os.getpid() == self.authority.owner_pid)
         check(self.authority.sandbox_recovery_only is self.authority.sandbox_mode_pin)
+        check(self._new_admission is self._new_admission_pin)
 
     def current(self):
         self.check()
+        host = self.authority.gpu_host_admission
+
+        def admission():
+            check(
+                host is self.authority.gpu_host_admission is self.authority.gpu_host_admission_pin
+            )
+            if (
+                host is not None
+                and self.operation in guard.LAUNCH | contract.UNIT_CREATES | {"device-allow"}
+                and self._new_admission
+            ):
+                from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
+
+                check(type(host) is OriginalGPUHostAdmission)
+                check(type(self.target) is guard.RuntimeTarget)
+                host.current()  # Deny-only; never allocation/fence/Owned permission.
+
+        admission()
         current = self.authority.current_reader(self.target, self.operation)
+        admission()
         issuer = self.authority.gpu_allocation_issuer
         retained = self.authority.journal.state().get("gpu_allocation_attempt")
         if issuer is not None or retained is not None:
@@ -337,7 +396,9 @@ class _Lease:
                     allocated = False
                     current = self.authority.current_reader(self.target, self.operation)
                     check(type(current) is guard.CurrentRuntime)
+            admission()
             return replace(current, allocation_current=allocated)
+        admission()
         return current
 
     def current_launch(self):

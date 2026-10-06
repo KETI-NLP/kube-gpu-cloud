@@ -96,6 +96,7 @@ class OriginalDaemonCreator:
             # Same original creator owns the single node-root installer slot.
             # Never clear this deny-only reference on metadata restart/close.
             self.gpu_boundary_installer = None
+            self.gpu_host_admission = self.gpu_host_admission_pin = None
             self.policy = self._policy()
             self.current()
         except Exception:
@@ -122,6 +123,25 @@ class OriginalDaemonCreator:
         check(self.policy == self._policy())
         check(self.creator.inspect() == self.creator_identity)
         check(self.daemon_handle.inspect() == self.daemon_identity)
+        check(self.gpu_host_admission is self.gpu_host_admission_pin)
+        if self.gpu_host_admission is not None:
+            from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
+
+            check(type(self.gpu_host_admission) is OriginalGPUHostAdmission)
+            check(self.gpu_host_admission.owner is self)
+            self.gpu_host_admission.current()
+
+    def bind_host_admission(self, admission):
+        """Trusted startup only; a deny check, never a positive native provider."""
+        from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
+
+        check(os.getpid() == self.pid)
+        with self.metadata:
+            self._current()
+            check(type(admission) is OriginalGPUHostAdmission and admission.owner is self)
+            check(self.gpu_host_admission is self.gpu_host_admission_pin is None)
+            admission.current()
+            self.gpu_host_admission = self.gpu_host_admission_pin = admission
 
     def current(self):
         try:

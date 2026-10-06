@@ -436,7 +436,7 @@ def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_po
                 policy,
             )
             assert kernel == "TEST-kernel"
-            self.policy, self.target = rule, target
+            self.policy, self.target, self.node, self.kernel = rule, target, n, kernel
             owner.gpu_boundary_installer = self
             calls.append("construct")
 

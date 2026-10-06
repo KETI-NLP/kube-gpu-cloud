@@ -744,13 +744,45 @@ class CRIFirstCreateAuthorizer:
         return self.node.handler
 
     @contextmanager
+    def _first_lease(self):
+        from gpu_platform_agent.runtime_creator_lease import (
+            OriginalGPUCreationLease,
+            OriginalGPUPlanCreationLease,
+        )
+
+        lease = self.creation_lease
+        if type(lease) in {OriginalGPUCreationLease, OriginalGPUPlanCreationLease}:
+            # Decide first vs bound AFTER waiting for the original metadata
+            # lock. A competing first Create may have bound the authorizer
+            # while we waited. Known/Owned must not request new admission.
+            with lease.owner.metadata:
+                if self.bound is not None:
+                    yield
+                else:
+                    with lease(self.target):
+                        yield
+        else:
+            with lease(self.target):
+                yield
+
+    @contextmanager
     def resolve_scope(self, identity, call, resolve_handler, *, peer_fd):
         try:
             self._current()
             check(type(call) is CRIInvocation and callable(resolve_handler))
+            if self.bound is not None:
+                # SAME bound authorizer/kernel/caller/central signed custody.
+                # Fresh native effects still take authority's host deny check;
+                # Known/Unresolved/Owned never reacquire a creation/source lease.
+                with self.bound.resolve_scope(
+                    identity, call, resolve_handler, peer_fd=peer_fd
+                ) as resolved:
+                    check(resolved[0] is self.resolve_handler(call.container_id))
+                    yield resolved
+                return
             # The original provider serializes first genesis against other CRI,
             # endpoint/spec writers and revocation, not a newly invented mutex.
-            with self.creation_lease(self.target):
+            with self._first_lease():
                 self._current()
                 if self.bound is not None:
                     with self.bound.resolve_scope(
@@ -789,6 +821,30 @@ class CRIFirstCreateAuthorizer:
                         self.original, call, factory_current, _seal=_CALLER_TOKEN
                     ) as factory_guard:
                         self.node, self.receipt, original = self._create(factory_guard)
+                        if "gpu_host_runtime" in self.factory or self.handoff.get(
+                            "gpu_managed", False
+                        ):
+                            from gpu_platform_agent.cgroup_device_boundary import (
+                                DeviceBoundaryPolicy,
+                            )
+                            from gpu_platform_agent.runtime_gpu_host_runtime import (
+                                OriginalGPUHostRuntime,
+                            )
+
+                            runtime = self.factory.get("gpu_host_runtime")
+                            policy = self.factory.get("gpu_kernel_policy")
+                            check(
+                                type(runtime) is OriginalGPUHostRuntime
+                                and type(policy) is DeviceBoundaryPolicy
+                            )
+                            assert runtime is not None
+                            check(
+                                self.original_handle is None
+                                and self.handoff.get("gpu_managed") is True
+                            )
+                            runtime.prepare_native(
+                                self.node, self.creation_lease, policy, caller_scope=factory_guard
+                            )
                         if (
                             self.original_handle is not None
                             and self.node.handler.installer is not None
