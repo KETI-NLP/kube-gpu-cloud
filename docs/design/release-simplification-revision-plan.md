@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.358 설치 입력 검증과 runtime 실행 권위 구분
+
+[설계](runtime-pilot-inputs-v0358.md)/[검증](../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
+실제 store의 selected layer 누락을 확인하고 원래 bytes/digest를 보존한 offline 입력물로 보완했다.
+build cache 읽기를 runtime private custody와 혼동하던 입력 준비 조건만 분리했다. 기존 runtime/dep
+권한 조건·중앙 회계/Unknown은 유지한다. capsule 검증·config dump·console27을 실제 native/OS/GPU
+수용으로 올리지 않는다. 다음은 동일 중앙 LWS member·sole creator/source owner·CNI/native/OS/
+signed 복구를 전용 runtime 실제 설치에 연결하는 필수 P1-O3이며 같은 승인을 반복하지 않는다.
+관련276/276·전체9,495 수집만·actual image350·첫 팀 배포판 미완료다.
+
 ## v0.357 host Root와 승인된 sandbox process user 분리
 
 [설계](runtime-sandbox-user-v0357.md)/[검증](../evidence/runtime-sandbox-user-v0357-2026-10-06.json).

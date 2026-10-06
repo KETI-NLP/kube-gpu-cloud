@@ -1,5 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.358 capsule 준비·최초 실패·최종 고정 재검증
+
+[설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
+`/tmp/gp358.Ou79NnCo`0700에서 최초3group terminal/JUnit/log를 보존했다. 최초274 실행은267 통과/
+7 fixture 실패다. 모든 original pytest/collect/install terminal 뒤 dependency fixture0600/이미지 Path
+두 곳만 보정했으며 제품 조건은 완화하지 않았다. 첫 재검증274/274 뒤 직접 CLI import 오류를 보정하고
+direct/module help2를 추가했다. 최종 source2를 고정해 material144/release92/overlay40 모두
+`*-recheck2` 별도 경로로276/276 재검증했다. original terminal 뒤 두 import 줄바꿈만 AST 동일 대조했다.
+최종 unique276에 재시도 수를 더하지 않는다. 전체383파일9,495는 수집만·전체 RC 미실행이며 신규24의
+TEST binary/wheel은 실행 권위가 아니다.
+공식 capsule45regular파일/7wheel/31dependency/582payload를 재검사하고 capsule-only fresh offline 설치/
+console27·wheel-only 원래 이미지 검증을 실행했다. 실제 native config dump는 serve가 아니며 v357
+native pair/source pins를 재검사/재사용했다. 이번 native build/race/ARM 실행 통과는 보고하지 않는다.
+static2/mypy1은 imported graph skip·보호63/11/45/native59/history와 same fixture host own 잔여0을
+확인했다. online 공개 layer 준비와 최종 offline 검증을 구분하며 raw ref/config/token은 공개하지 않는다.
+
 ## v0.357 숫자 사용자·서명 복구·original terminal
 
 [설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).

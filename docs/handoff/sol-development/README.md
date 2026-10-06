@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.357 / actual 마지막 image v0.350:**
+**최신 개발 v0.358 / actual 마지막 image v0.350:**
+
+[설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
+원래 sandbox 이미지의 실제 selected layer 누락을 확인하고 원래 bytes/digest를 보존한 설치 입력물을
+준비했다. 공식 preparer는 기존 검증·private immutable 출력·실패/경쟁/재시작을 재사용하며 실행 권위가
+아니다. capsule45파일/7wheel/31dependency/582payload·fresh offline console27/원래 이미지 검증을
+통과했다. 실제 store/host/runtime 변경0다. 관련276/276·최초 fixture7 실패 보존·전체9,495는 수집만이다.
+다음 필수 P1-O3은 같은 중앙 LWS member·sole creator/source owner·CNI/native/OS/signed 복구를 전용
+runtime 실제 설치/full CPU에 연결 → GPU/LWS 비영 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC다.
+같은 승인 반복 없음·첫 팀 배포판 미완료다.
+
+**v0.357 이력 / actual 마지막 image v0.350:**
 
 [설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
 독립 승인된 숫자 sandbox user와 원래 CRI store/current·같은 first CID/OCI·기존 launch/guard/signed

@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.358 원래 image 누락·입력물 복구와 실제 설치 경계
+
+[설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
+동일 subject/cluster/ns/node UID/boot/Ready/helper/readOnly mount/access를 전후 대조했다. 원래
+known API Pod 이미지의 compressed selected layer가 없어 export가 실패했다. 원래 index/manifest/
+config bytes와 공개 registry의 동일 digest layer를 개발 호스트에 준비했으며 실제 store는 수리하지
+않았다. token은 메모리에만 두고 redirect에 인증을 전달하지 않으며 raw ref/config/env는 공개하지 않는다.
+공식 입력물의 private 실패 출력은 보존하고 재시작 시 채택/덮어쓰지 않는다. 준비 hash/manifest/config
+dump/console 성공을 creator·native/OS·allocation/fence 권위로 해석하지 않는다. host/runtime/CNI/
+RBAC/Secret/PVC/DB/GPU 변경0·보존35DB 기동/migrate0·actual 제품4 Ready/image350이다.
+다음 실제 설치는 stable private prefix·같은 중앙 LWS member·sole creator/source owner·CNI/native/OS/
+signed 복구를 현재 승인 pilot의 구체 영향/복구와 대조해 진행한다. readOnly helper를 임의 RW로 바꾸거나
+ordinary runtime/전역 CNI를 변경하지 않는다. 같은 승인 반복 없음·Unknown 임의 해제 없음이다.
+
 ## v0.357 process user·host Root·복구 경계
 
 [설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).

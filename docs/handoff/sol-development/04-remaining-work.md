@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.357 우선 상태
+## v0.358 우선 상태
+
+[설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
+실제 원래 sandbox의 selected layer 누락을 digest-identical offline 입력물로 보완했다. 공식 준비 도구/
+신규24 실패·경쟁·재시작/CLI 시험·fresh capsule-only offline console27/이미지 검증까지 완료했다.
+관련276/276·최초 fixture7 실패 보존·전체9,495 수집만·실제 image350/host/runtime 변경0이다.
+native pair는 v357 unchanged 재사용이며 새 native 실행/권위 수용이 아니다.
+
+다음 미완료 필수 P1-O3은 같은 중앙 사용자 LWS member/Pod·concrete sole creator/source owner·
+canonical CNI·original native/OS와 signed first/restore custody를 전용 runtime 실제 설치에 연결하는
+것이다. stable private prefix의 기존 경로 거절/복구를 검사하고 ordinary runtime/전역 CNI는 바꾸지
+않는다. 현재 approved pilot 대상/영향/복구와 대조해 같은 승인 반복 없이 full CPU/native·absolute OS·
+단절/전체 manager crash/Root 복원·철회/경쟁/부하를 검증한다. 이어 GPU allocation/fence/Open·같은
+LWS 비영 중앙 정산/멀티노드·진척/ETA/중지/drain → 동일 offline P2 공식 여정 → P3 실제 장애/복구/
+RPO/RTO·고정 전체 RC다. 보존35DB 기동/migrate0·첫 팀 배포판 미완료다.
+
+## v0.357 이력
 
 [설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
 독립 승인된 member/archive image User·원래 CRI Pod 숫자 UID/GID/그룹을 같은 source/current/CID·

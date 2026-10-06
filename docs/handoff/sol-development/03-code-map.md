@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.358 offline runtime 설치 입력 지도
+
+[설계](../../design/runtime-pilot-inputs-v0358.md)/[검증](../../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
+`scripts/prepare_runtime_pilot_inputs.py` → 기존 `_runtime_payload`/`_dependency_wheel_manifest`/
+`SandboxImageApproval` → nofollow regular pinned FD/hash/복사 전후 재검사 → 기존 private /tmp output/
+O_EXCL/fsync → immutable manifest/USTAR다. `tests/test_runtime_pilot_inputs.py`24는 byte/CAS/실패/
+경쟁/재시작을 검사한다. opaque TEST binary/wheel은 native 실행/권위가 아니다. 기존 runtime private
+`opened()`/dep 조건·중앙 회계/Unknown은 변경하지 않았다. direct/module CLI help2도 PYTHONPATH 없이
+검사한다. 실제 설치/sole creator/CNI/OS 연결은 남는다.
+
 ## v0.357 원래 sandbox 숫자 사용자 지도
 
 [설계](../../design/runtime-sandbox-user-v0357.md)/[검증](../../evidence/runtime-sandbox-user-v0357-2026-10-06.json).

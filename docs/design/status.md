@@ -1,4 +1,33 @@
-# v0.357 현재 상태 — 독립 승인된 원래 sandbox 숫자 사용자
+# v0.358 현재 상태 — 전용 runtime offline 설치 입력물
+
+2026-10-06 KST, 기준 `c0a5f67`, DB schema062.
+[설계](runtime-pilot-inputs-v0358.md)/[검증](../evidence/runtime-pilot-inputs-v0358-2026-10-06.json).
+같은 승인 pilot의 원래 sandbox 이미지에 selected compressed layer가 없어 export가 실패함을 확인했다.
+원래 index/manifest/config bytes와 공개 registry의 digest-identical layer를 개발 호스트에 준비하여 기존
+전체 이미지 검증을 통과했다. 실제 store pull/import/unpack/수리는 하지 않았다. 준비는 online이고
+최종 설치 입력물 검증은 offline이다. 노드 종료/권한 부족·실행/fence 권위로 해석하지 않는다.
+
+공식 `prepare_runtime_pilot_inputs.py`는 기존 source/wheel/dep/image 검증을 재사용해 nofollow FD/hash·
+복사 전후 재검사·O_EXCL/fsync·private immutable capsule을 만든다. 다운로드/host install/daemon 시작/
+새 credential/key/authority journal/회계는 없다. runtime private 권한 조건은 유지하고 build-input 읽기만
+공유 cache와 구분한다. actual pair config dump에서 모든 runtime 이름이 같은 guarded type임을 확인했다.
+공식 capsule45regular파일/7wheel/31dependency/582payload를 읽기 재검사하고 그 파일만 사용하는 fresh
+offline 설치/console27·wheel-only 원래 이미지 검증을 통과했다. config dump는 daemon serve가 아니다.
+
+관련8파일 **276 수집/276 실행/276 통과**(신규24 포함 한 번)다. 최초267 통과/7 fixture 실패와 원문을
+보존하고 모든 original terminal 뒤 fixture2곳을 보정했다. 직접 CLI import 검토/보정과 help2 시험까지
+추가해 최종 고정 source2의 세 group 모두 재검증했다. terminal 뒤 import 줄바꿈만 AST 동일 대조했다.
+static2/mypy1(import graph skip)·보호63/11/45/history/native59 보존·same fixture host own 잔여0다.
+native pair는 v357 unchanged 산출물 재검사/재사용이며 이번 build/race/ARM 실행 수용이 아니다.
+전체383파일 **9,495는 수집만**·전체 RC 미실행이다. actual API/worker3는 Ready/image350이며
+host/runtime/CNI/RBAC/Secret/PVC/DB/GPU 변경0·보존35DB 기동/migrate0다.
+
+다음 필수 P1-O3은 같은 중앙 LWS member·concrete sole creator/source owner·canonical CNI·original
+native/OS/signed 복구 신원을 전용 runtime의 실제 설치에 연결하고 full CPU/단절/복원/철회/경쟁/부하를
+검증하는 것이다. 이어 실제 GPU allocation/fence/Open·같은 LWS 비영 정산/멀티노드 → 동일 offline P2
+공식 사용자 여정 → P3 실제 복구/RPO/RTO·전체 RC다. 같은 승인 반복 없음·첫 팀 배포판 미완료다.
+
+## v0.357 이력 — 독립 승인된 원래 sandbox 숫자 사용자
 
 2026-10-06 KST, 기준 `3157c92`, DB schema062.
 [설계](runtime-sandbox-user-v0357.md)/[검증](../evidence/runtime-sandbox-user-v0357-2026-10-06.json).
