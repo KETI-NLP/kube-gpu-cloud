@@ -1,4 +1,29 @@
-# v0.366 현재 상태 — 원래 creator와 source callback 연결
+# v0.367 현재 상태 — 원래 store 전 같은 Pod/LWS 검사
+
+2026-10-06 KST, 기준 `d620539`, DB schema062.
+[설계](runtime-prestore-member-graph-v0367.md)/[검증](../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
+기존 accepted graph를 원래 CNI metadata 결합 단계에서도 store 쓰기 전에 검사한다. same lease/
+mutex·중앙 전후검사·실패 lost·Owned 복구 유지, 새 CID/receipt/Ready·권한/회계기 없음이다.
+기존 CNI 생성은 이미 있을 수 있으므로 모든 daemon 효과 전 검사는 아니다.
+
+관련13파일 **429 수집/429 실행/429 통과**·신규20, 전체390파일 **9,643 수집만**이다.
+static5/mypy3(import skip)·fresh offline7/31/27/585·보호63/11/45/native61/history·own 잔여0다.
+최초90/90·첫429/429·첫 mypy union 오류 원문 보존, original terminal 뒤 구체 graph 타입 보정/
+최종429 재실행·초기 통과 합산0·전체 RC 미실행이다.
+
+actual READ ONLY 중앙: Unknown user-lws-v1/Cancel/ApiAbsent/기한 경과·같은 attempt allocation/
+release/observation 연결0·중앙 source/registration/session/snapshot/fact0다. 예약/Credit Released4/
+Unknown1씩·노출 tenant1·usage/ledger0다. 두 node 지정 custody 경로는 metadata 부재다. Python
+부재/첫 stat parent 가정 오류 원문 보존·패키지 설치 없이 최종 stat 완료·node exec 시도5/최종 읽기2다.
+key/원문 내용/host 쓰기·권한 변경0·부재/기한은 반환/fence가 아니다. actual image350/nodepayload
+9b8e9c8/v365 pair/원문·Unknown·보존35DB 그대로다. 실제 CPU/GPU/비영 정산·첫 배포판 미완료다.
+
+다음 필수 **P1-O3**: 독립 original source/Owned 복구·현재 중앙 권한과 same 적격 LWS의 v5 ingress/
+lease/CNI/native/OS/signed first/full CPU/deadline/단절/전체 manager 복원/철회/경쟁/부하 → 실제
+GPU/LWS 비영 중앙 정산/멀티노드 → 동일 offline P2 공식 여정 → 실제 P3 복구/RPO/RTO·고정 전체 RC.
+소급 권위/SQL/timeout/새 tenant·project 우회·같은 승인 반복·선택 기능 추가 없음이다.
+
+# v0.366 이력 — 원래 creator와 source callback 연결
 
 2026-10-06 KST, 기준 `429da30`, DB schema062.
 [설계](runtime-creator-source-lease-v0366.md)/[검증](../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).

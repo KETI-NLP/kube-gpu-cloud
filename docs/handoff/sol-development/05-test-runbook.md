@@ -1,5 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.367 store 전 graph 최종 회귀
+
+[설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
+`/tmp/gp367final.iBJOuzKQ` source5와 original graph145/source89/member51/current52/release92 terminal
+receipt/JUnit/log·aggregate를 확인한다. 관련13파일429/429·신규20·실패/오류/skip0이다. 전체390파일
+9,643은 수집만이다. 최초90/90·첫429/429·mypy union 오류 원문은 `/tmp/gp367.XKA3TuS7`에
+보존했고 original terminal 뒤 구체 graph 검사 보정/전체429 재실행·초기 합산0다. static5/mypy3(import
+skip)·fresh offline7/31/27/585·보호63/11/45/native61/history·own fixture 잔여0다. unrelated pytest1
+변경0·보존35DB 기동/migrate0다. Go/native suite/pair/ARM 재실행0이며 v365는 이전 증거다.
+actual 중앙 READ ONLY와 두 node 지정 custody metadata는 권위/CPU/GPU 정산 수용이 아니다.
+helper Python 부재/첫 stat parent 가정 오류·최종2읽기 원문을 보존한다. 같은 승인 반복 없음이다.
+
 ## v0.366 original RPC/source callback 최종 회귀
 
 [설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).

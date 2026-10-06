@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.367 같은 graph 검사의 시점 보정
+
+[설계](runtime-prestore-member-graph-v0367.md)/[검증](../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
+새 조건/receipt/Ready/권위/회계 대신 기존 Pod/LWS 검사를 원래 store 전에도 재사용한다. same lease/
+중앙 전후검사/lost·기존 CNI 후검사/Owned 보존·관련429/429·전체9,643 수집만·offline7/31/27/585다.
+기존 CNI 생성은 먼저일 수 있다. actual Unknown user-LWS 독립 source/연결0·usage/ledger0·두 node
+지정 custody metadata 부재는 반환/fence가 아니다. 노출 보호/Unknown 유지·실제 CPU/GPU 미수용이다.
+다음 P1-O3 source/Owned/current/same LWS 실제 full CPU·실패/복구 → GPU 비영 정산/멀티노드 →
+동일 offline P2 → 실제 P3/RC. 같은 승인 반복/선택 기능 추가 없음·첫 배포판 미완료다.
+
 ## v0.366 RPC 대기와 source callback lock 분리
 
 [설계](runtime-creator-source-lease-v0366.md)/[검증](../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).

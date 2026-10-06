@@ -27,7 +27,7 @@ def receipt(s, path):
         container_id=s["target"].container_id,
         runtime="io.containerd.gpu-platform.v1",
         pod_namespace=t.binding.namespace.name,
-        pod_name="cpu-test",
+        pod_name="original-pod",
         pod_uid=t.pod_uid,
         network_namespace=str(path),
         sandbox_record_sha256="c" * 64,
@@ -132,6 +132,34 @@ def test_failed_original_CNI_consumption_is_sticky_not_rebind(binding):
     with pytest.raises(module.SandboxCNIError):
         p.bind(fresh, r["container_id"], r)
     path.write_bytes(b"replacement TEST inode")
+    with pytest.raises(module.SandboxCNIError):
+        p.bind(fresh, r["container_id"], r)
+
+
+@pytest.mark.parametrize("bad", ["image", "owner", "absent"])
+def test_actual_Pod_graph_denied_before_network_FD_binding_and_not_repaired_retry(
+    binding, setup, bad
+):
+    p, path, fresh, r = binding
+    objects = setup["objects"]
+    pod_key = "/api/v1/namespaces/" + fresh.target.binding.namespace.name + "/pods/original-pod"
+    pod = objects[pod_key]
+    before = path.read_bytes(), path.stat().st_ino
+    original_spec = dict(pod["spec"])
+    owners = pod["metadata"]["ownerReferences"]
+    if bad == "image":
+        pod["spec"] = original_spec | {"containers": [{"name": "engine", "image": "foreign"}]}
+    elif bad == "owner":
+        pod["metadata"]["ownerReferences"] = []
+    else:
+        del objects[pod_key]
+    with pytest.raises(module.SandboxCNIError):
+        p.bind(fresh, r["container_id"], r)
+    assert fresh.lost and not fresh.graph.attempted and fresh.graph.receipt is None
+    assert p.fd is p.path is p.container_id is None
+    assert (path.read_bytes(), path.stat().st_ino) == before
+    objects[pod_key] = pod
+    pod["spec"], pod["metadata"]["ownerReferences"] = original_spec, owners
     with pytest.raises(module.SandboxCNIError):
         p.bind(fresh, r["container_id"], r)
 

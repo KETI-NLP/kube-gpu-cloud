@@ -257,6 +257,33 @@ class OriginalSandboxMemberPreparation:
                 self.lost = True
             raise SandboxPreparationError() from None
 
+    def before_store(self, pod_name):
+        """Reuse current central/actual Pod graph before original store effects.
+
+        No placeholder CID/receipt, Ready requirement or new native authority.
+        Failure consumes this preparation, not a reservation/Credit/native task.
+        Owned restoration must use its existing path, not fresh preparation.
+        """
+        check(os.getpid() == self.pid)
+        try:
+            with self.creation_lease(self.target), self.mutex:
+                try:
+                    self._refresh()
+                    from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
+
+                    graph = self.graph
+                    if type(graph) is not OriginalMemberGraph:
+                        raise SandboxPreparationError()
+                    graph.before_store(pod_name)
+                    self._refresh()
+                except Exception:
+                    self.lost = True
+                    raise
+        except Exception:
+            with self.mutex:
+                self.lost = True
+            raise SandboxPreparationError() from None
+
     def current(self):
         check(os.getpid() == self.pid)
         try:

@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.367 원래 store 전 graph 지도
+
+[설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
+`runtime_member_graph._member_graph`는 기존 accepted 기준 그대로다. `before_store`는 pristine
+SandboxMemberTarget/Pending 조회이며 receipt/CID를 만들지 않는다. `runtime_sandbox_member` 새
+method가 same lease/mutex·중앙 전후검사/lost를 묶고 `runtime_sandbox_cni.bind`가 FD 결합 전에
+호출한다. 기존 Owned methods/CNI 후검사·source/native/OS/중앙 경로 유지다. 신규 TEST17+CNI3·
+관련429/429이며 실제 runtime 설치/권위 수용은 아니다.
+
 ## v0.366 동일 creator/source lease 지도
 
 [설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).

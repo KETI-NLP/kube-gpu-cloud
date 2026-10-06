@@ -1,5 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.367 우선 상태
+
+[설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
+같은 graph를 same lease/중앙 아래 원래 store 전에도 연결했다. 관련429/429·신규20·전체9,643
+수집만·offline7/31/27/585다. actual Unknown user-LWS Cancel/ApiAbsent/기한 경과·독립 allocation/
+release source/연결0·usage/ledger0·두 node 지정 custody metadata 부재다. 다른 실행의 부재/물리
+반환이 아니며 Unknown/노출 보호를 유지한다. 과거 source 공백을 새 source로 소급하지 않는다.
+
+다음 필수 **P1-O3**: 독립 original source/Owned 복구·현재 중앙 권한과 same 적격 LWS의 실제 v5
+ingress/lease/CNI/native/OS/signed first/full CPU/absolute deadline/단절/전체 manager 복원/철회/
+경쟁/부하 → GPU allocation/fence·같은 LWS 비영 중앙 정산/멀티노드/진척·ETA/중지/drain → 동일
+offline P2 공식 API/CLI/worker 여정 → 실제 P3 복구/RPO/RTO·고정 전체 RC다. SQL/timeout/새 tenant·
+project 우회·같은 승인 반복·선택 기능 추가 없음이다. 모든 과거 Unknown 해제를 별도 완료 조건으로
+추가하지 않는다. 첫 배포판은 미완료다.
+
 ## v0.366 우선 상태
 
 [설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).

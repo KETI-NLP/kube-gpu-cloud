@@ -169,6 +169,29 @@ class OriginalMemberGraph:
 
             check(self.attempted and self.receipt == self.receipt_pin)
             r = decode_json(self.receipt, "original member")
+            self._member_graph(r["pod_name"])
+        except Exception:
+            raise RuntimeMemberError() from None
+
+    def before_store(self, pod_name):
+        """Same actual graph BEFORE receipt/CID acceptance; no synthetic receipt.
+
+        Only original sandbox preparation may use this under its existing lease
+        and current central checks. Does not mark attempted or bind a CID.
+        """
+        try:
+            check(type(self.target) is SandboxMemberTarget)
+            check(not self.attempted and self.receipt is self.receipt_pin is None)
+            self.current()  # Original identity/policy/transport, no receipt yet.
+            self._member_graph(name(pod_name))
+            self.current()
+            check(not self.attempted and self.receipt is self.receipt_pin is None)
+        except Exception:
+            raise RuntimeMemberError() from None
+
+    def _member_graph(self, pod_name):
+        """One verifier for pre-store and accepted original member metadata."""
+        try:
             member, target = self.prepared.record(), self.target
             ns = name(member["namespace"]["name"])
             for namespace, uid in (
@@ -210,9 +233,9 @@ class OriginalMemberGraph:
             )
             template_name = "leaderTemplate" if target.rank == 0 else "workerTemplate"
             check(projected(member["template"], lws["spec"]["leaderWorkerTemplate"][template_name]))
-            pod = self._get("/api/v1/namespaces/" + ns + "/pods/" + r["pod_name"])
+            pod = self._get("/api/v1/namespaces/" + ns + "/pods/" + pod_name)
             pm = metadata(pod, "v1", "Pod", ns)
-            check(pm["uid"] == target.pod_uid and pm["name"] == r["pod_name"])
+            check(pm["uid"] == target.pod_uid and pm["name"] == pod_name)
             labels = pm.get("labels", {})
             check(labels.get("leaderworkerset.sigs.k8s.io/name") == lws_name)
             check(labels.get("leaderworkerset.sigs.k8s.io/group-index") == "0")
@@ -278,7 +301,7 @@ class OriginalMemberGraph:
                 )
                 current = parent
             # Read actual SAME Pod/LWS again: no mixed owner/spec across I/O.
-            after = self._get("/api/v1/namespaces/" + ns + "/pods/" + r["pod_name"])
+            after = self._get("/api/v1/namespaces/" + ns + "/pods/" + pod_name)
 
             def identity(value):
                 m = value["metadata"]

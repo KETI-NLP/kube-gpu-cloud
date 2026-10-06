@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.366 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+**최신 개발 v0.367 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
+
+[설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
+같은 Pod/LWS graph를 원래 store 전 CNI metadata 결합에도 적용한다. same lease/중앙/lost·Owned/
+회계 유지·새 receipt/Ready/권위 없음·기존 CNI 생성은 먼저일 수 있다. 관련429/429·신규20·전체
+9,643 수집만·offline7/31/27/585다. actual Unknown user-LWS 독립 source/연결0·usage/ledger0,
+두 node 지정 custody metadata 부재를 확인했다. Python/첫 stat 가정 오류 원문 보존·host 쓰기·권한/
+key·원문 내용 변경0·반환/fence 미수용이다. 다음 P1-O3 source/Owned/current/same LWS 실제 full
+CPU·실패/복구 → GPU 비영 중앙 정산/멀티노드 → 동일 offline P2 → 실제 P3/전체 RC다.
+Unknown/기존 설치·원문 보존·같은 승인 반복 없음·첫 배포판 미완료다.
+
+**이력 개발 v0.366 / actual 제품 image v0.350 / 기존 node 설치 payload9b8e9c8:**
 
 [설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
 원래 kernel creator/daemon·member lease로 RPC와 cross-thread source callback을 교착 없이 연결했다.

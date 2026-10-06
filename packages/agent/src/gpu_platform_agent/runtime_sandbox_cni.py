@@ -117,9 +117,9 @@ class OriginalSandboxCNI:
             check(preparation.pid == os.getpid() and not preparation.recovery_only)
             with preparation.creation_lease(preparation.target):
                 self.current()
-                preparation._refresh()
                 check(preparation.target.sha256 == self.member_sha256)
                 raw = validate_original_network(preparation, container_id, value)
+                preparation.before_store(value["pod_name"])
                 if self.container_id is None:
                     # Consume before namespace I/O. A failed first bind is not
                     # retried against another path/CID/new namespace incarnation.

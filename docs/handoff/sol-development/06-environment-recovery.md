@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.367 지정 custody 부재와 원래 CNI 보존
+
+[설계](../../design/runtime-prestore-member-graph-v0367.md)/[검증](../../evidence/runtime-prestore-member-graph-v0367-2026-10-06.json).
+actual Unknown user-LWS의 중앙 독립 allocation/release source/연결은0이다. 두 node 지정
+`/var/lib/gpu-platform/runtime-custody`는 metadata 부재(workstation1 parent 존재/spark parent 부재)다.
+다른 경로/실행 부재·물리 반환·fence가 아니다. 새로운 key/journal/source로 소급 재채택하거나 SQL/
+timeout/새 tenant·project로 노출 보호/Unknown을 해제·우회하지 않는다. 중앙 READ ONLY·helper
+RO mount/UID/image 전후 대조·node exec 시도5/최종읽기2·key/원문 내용 읽기0·helper 권한/host 쓰기0다.
+Python 부재/첫 stat 가정 오류 원문을 보존했다. 기존 actual image350/nodepayload9b8e9c8/v365 pair/
+root/state/log/receipt·보존35DB는 유지한다. 로컬429/429·offline7/31/27/585는 실제 CPU/GPU가 아니다.
+pre-store gate 이전 CNI/netns 효과는 이미 있을 수 있다. 실패는 준비 lost만 만들며 기존 CNI 원문/
+namespace/native task를 자동 파괴하지 않는다. Owned는 기존 signed 복구만 사용한다. 다음 P1-O3
+독립 original source/Owned/current·same LWS 실제 full CPU/복구 → GPU 비영 중앙 정산/멀티노드 →
+동일 offline P2 → 실제 P3/전체 RC다. 같은 승인 반복 없음·첫 배포판 미완료다.
+
 ## v0.366 동일 creator/source 수명과 실제 중앙 현재성
 
 [설계](../../design/runtime-creator-source-lease-v0366.md)/[검증](../../evidence/runtime-creator-source-lease-v0366-2026-10-06.json).
