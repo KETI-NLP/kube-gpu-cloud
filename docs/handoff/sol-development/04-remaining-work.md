@@ -1,6 +1,33 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.393 우선 진행
+## v0.394 우선 진행
+
+[설계](../../design/runtime-gpu-host-stop-v0394.md)/[검증](../../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
+
+2026-10-07 KST, 기준 `096fa09`/개발 v0.394/DB schema062.
+외부 trusted cleanup actor가 같은 원래 PID1/private stream과 S1 Known creator만 대상으로
+Subscribe→StopIntent CAS→StopUnit 한 번→accepted Job→exact JobRemoved Result를 내구화한다.
+원래 owner 소실 뒤 creator stop job을 기록하는 로컬 복구 경로이며 새 creator/daemon 채택은 없다.
+새 host v2는 TERM-only/no SIGKILL/5초 정책을 명시하고 기존 v1 bytes/digest/속성을 보존한다.
+private module CLI는 동일 S1 inode/snapshot을 재검사한다. host stop marker는 deny-only admission
+표시이며 전체 native/member fence가 아니다. parent/root/app/GPU claim·기존 Unknown·예약/Credit/slot은 보존한다.
+새 DB/table/키/소유 store/회계기/console entrypoint 없음·기존 중앙 usage/release·원장 경로 유지다.
+고정 source1,243·관련48파일 **1,932 수집/실행/통과**·실패/오류/skip0이다.
+비중복689/387/470/386·원래 네 Popen exit0·소스 전후 동일·628.944초다.
+전체414파일 **10,383은 수집만**이며 전체 회귀 실행/통과0이다. 예비/초기/설치 수는 합산하지 않는다.
+새 wheel-only464/464·unique464·제품 module360 새 prefix·development product bridge 없음이다.
+fresh offline7제품/31의존성/27entrypoint/607payload·새 /tmp PG의 공식 API/CLI/worker 재시작6/
+dump restore와 Ruff·format1,074·원래 개발 인터프리터 비증분 mypy531·보호63/11/45/native62/history 통과다.
+실제 local AF_UNIX/libsystemd 신호·typed codec/SQLite를 사용하되 PID1/root/unit stop 양성은 명시적 TEST다.
+JobRemoved done은 creator stop job 성공일 뿐 GPU 물리 반환/독립 fence/중앙 정산 증거가 아니다.
+actual21:17:18 UTC GET-only/exec0·원래 UID/boot/Ready2/helper 재확인·보존35DB/host/NET/RBAC/DB/Unknown 변경0다.
+실제 unit 생성/종료/BPF/GPU 집행 없음·이전 FD census와 image/payload/native pair는 새 수용으로 재검증하지 않았다.
+다음 **P1-O3 운영 CRI/native-current/member 공급과 기존 Owned parent/root/app 수명·전체 owner 복구**다.
+이어 actual GPU 집행/철회/race/restart/전체 반환→same 적격 중앙 비영 정산/지원 멀티노드→동일 actual
+P2 공식 offline 사용자 여정→P3 장애/복구/RPO/RTO/고정 RC와 최종 전체 회귀다. 첫 배포판 미완료다.
+같은 승인 범위는 반복 요청하지 않으며 Unknown/새 tenant/회계기/fallback으로 우회하지 않는다.
+
+## v0.393 이력
 
 [설계](../../design/runtime-gpu-host-runtime-v0393.md)/[검증](../../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
 

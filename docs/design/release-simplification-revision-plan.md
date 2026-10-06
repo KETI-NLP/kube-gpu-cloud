@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.393 원래 시작과 owned 종료의 조건 분리
+## v0.394 원래 owner 소실과 creator 종료 결과의 분리
+
+[설계](runtime-gpu-host-stop-v0394.md)/[검증](../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
+
+원래 owner를 요구하지 않는 cleanup actor를 별도로 두되 새 original daemon 채택/키/DB/회계기를 만들지 않는다.
+같은 S1의 종료 intent/job/result와 original PID1 stream만 사용한다. 새 host request v2에 TERM/no SIGKILL을
+명시하고 v1 의미는 정확히 보존한다. intent Unknown을 retry/404/metadata matching으로 지우지 않는다.
+creator job done과 parent/root/app/GPU 전체 수명/물리 반환/정산은 분리한다. 독립 native/member fence는 미완료다.
+이 복구는 필수 P1-O3의 한 경로이며 선택 기능이 아니다. 실제 unit stop은 아직 실행하지 않았다.
+다음 운영 provider/기존 Owned 전체 수명→actual P1 GPU/중앙 정산→동일 P2→P3/RC이며 기존 승인은 반복하지 않는다.
+
+## v0.393 원래 시작과 owned 종료의 조건 분리 이력
 
 [설계](runtime-gpu-host-runtime-v0393.md)/[검증](../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
 새 host 배치가 먼저 끝난 뒤 원래 creator/daemon을 잡고 기존 owner/root installer/issuer를

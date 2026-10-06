@@ -114,6 +114,13 @@ def host(installed, tmp_path, monkeypatch):
                 s.values[unit, interface, prop] = {"type": sig, "data": value}
             if role == "creator":
                 controls["controller"] = replace(controller, cgroup=plan.group(role))
+                for prop, kind, value in (
+                    ("KillMode", "s", "control-group"),
+                    ("KillSignal", "i", 15),
+                    ("SendSIGKILL", "b", False),
+                    ("TimeoutStopUSec", "t", 5_000_000),
+                ):
+                    s.values[unit, "Scope", prop] = {"type": kind, "data": value}
             if controls["loss"] == role:
                 raise OSError("TEST accepted create reply lost")
             if controls["peer_loss"]:
@@ -537,6 +544,10 @@ def test_real_OS_transient_codec_closed_SELF_properties_without_PID1_mutation(co
                 ("Slice", "s", "TEST.slice"),
                 ("Delegate", "b", True),
                 ("PIDs", "au", [os.getpid()]),
+                ("KillMode", "s", "control-group"),
+                ("KillSignal", "i", 15),
+                ("SendSIGKILL", "b", False),
+                ("TimeoutStopUSec", "t", 5_000_000),
             ]
             bus._transient_arguments(msg, "TEST.scope", props)
             assert codec.sd_bus_message_get_signature(msg, 1) == b"ssa(sv)a(sa(sv))"

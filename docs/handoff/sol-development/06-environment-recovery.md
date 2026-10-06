@@ -1,6 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.393 original daemon owned 종료와 host 수명
+## v0.394 원래 creator job만 종료하는 복구
+
+[설계](../../design/runtime-gpu-host-stop-v0394.md)/[검증](../../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
+
+전체 original owner가 없어도 독립 승인 외부 root actor는 same init/boot/PID·user ns와 원래 S1 Known creator를
+재검사해 TERM-only StopUnit 한 번만 요청한다. actor는 original parent 밖이어야 하며 parent/GPU/app unit은 종료하지 않는다.
+Subscribe는 효과 전에 같은 stream에 설치한다. 유실/timeout 뒤 새로운 actor/listener/404/matching unit을 근거로
+Unknown을 완료하거나 재신호하지 않는다. 살아 있는 원래 actor의 accepted job/original listener만 기록을 보완한다.
+기존 daemon/GPU/root/중앙 Unknown과 원문·예약/Credit/slot은 남는다. JobRemoved done은 fence/물리 반환/정산이 아니다.
+새 host v2는 TERM/no SIGKILL/5초를 명시하며 기존 v1 request/digest/Description/생성 속성은 바꾸지 않는다.
+private module CLI는 same S1 read-only snapshot과 directory/database inode custody 뒤 writable로 다시 연다.
+정책·현재성·파일 drift는 효과 전에 거절한다. stop intent는 host admission deny marker이지 전체 member fence는 아니다.
+actual GET-only/exec0이며 이번 실제 unit 생성/종료/BPF/GPU 집행과 보존35DB 접촉은0이다. 로컬 fresh /tmp PG만 사용했다.
+다음 기존 Owned parent/root/app·운영 CRI/native/member 공급/전체 owner 시험→actual GPU·중앙 정산→동일 P2/P3/RC다.
+같은 host 권한 승인 반복·새 tenant/회계기/whitelist fallback 없음·첫 배포판 미완료다.
+
+## v0.393 original daemon owned 종료와 host 수명 이력
 
 [설계](../../design/runtime-gpu-host-runtime-v0393.md)/[검증](../../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
 새 시작은 host 배치/current 뒤 original creator/child만 허용한다. 새 owner나 matching child로

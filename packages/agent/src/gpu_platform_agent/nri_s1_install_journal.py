@@ -191,6 +191,16 @@ class S1InstallJournal:
                 "S1InstallJournalCorrupt",
             )
             if event.get("phase") in {
+                "HostCreatorStopIntent",
+                "HostCreatorStopJob",
+                "HostCreatorStopResult",
+            }:
+                from gpu_platform_agent.runtime_gpu_host_stop import event as stop_event
+
+                stop_event(event, host, self.header)
+                previous = head
+                continue
+            if event.get("phase") in {
                 "HostDaemonIntent",
                 "HostDaemonKnown",
                 "HostDaemonStopIntent",
@@ -339,6 +349,58 @@ class S1InstallJournal:
                 result = None
             if result is None:
                 daemon_event(value, host, self.header)
+                self._append(value, head)
+                result = "IntentDurable" if phase.endswith("Intent") else "ResponseDurable"
+            self._validate_full()
+            self.c.commit()
+            return result
+        except BaseException:
+            self.c.rollback()
+            raise
+
+    def host_creator_stop_event(self, plan, operator, phase, answer=None):
+        from gpu_platform_agent.runtime_gpu_host_plan import (
+            GPUHostRecoveryPlan,
+            from_record,
+            identity,
+        )
+        from gpu_platform_agent.runtime_gpu_host_stop import PHASES, event
+
+        check(not self.read_only, "S1InstallJournalReadOnly")
+        check(phase in PHASES, "S1HostStopPhaseInvalid")
+        value = json.loads(
+            canonical(dict(phase=phase, plan=plan, operator=operator, response=answer))
+        )
+        GPUHostRecoveryPlan(from_record(value["plan"]), identity(value["operator"]))
+        check(phase != "HostCreatorStopIntent" or answer is None, "S1HostStopResponseConflict")
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            _, host, head = self._validate_full()
+            old = host.get("creator_stop")
+            if old is not None:
+                check(old["plan"] == value["plan"], "S1HostStopPlanChanged")
+                if phase == "HostCreatorStopIntent":
+                    result = (
+                        "AlreadyRecorded"
+                        if old["response"] is not None
+                        else "UnknownRequestOutcome"
+                    )
+                else:
+                    check(old["operator"] == value["operator"], "S1HostStopOperatorChanged")
+                    if phase == "HostCreatorStopJob" and old["job"] is not None:
+                        check(
+                            value["response"] == {"job": old["job"]}, "S1HostStopResponseConflict"
+                        )
+                        result = "AlreadyRecorded"
+                    elif phase == "HostCreatorStopResult" and old["response"] is not None:
+                        check(value["response"] == old["response"], "S1HostStopResponseConflict")
+                        result = "AlreadyRecorded"
+                    else:
+                        result = None
+            else:
+                result = None
+            if result is None:
+                event(value, host, self.header)
                 self._append(value, head)
                 result = "IntentDurable" if phase.endswith("Intent") else "ResponseDurable"
             self._validate_full()

@@ -2,6 +2,8 @@
 
 Deadline plans remain read-only. Host plans can create only their generated
 parent slice and original SELF scope, through the trusted S1 intent owner.
+A separate recovery plan can stop only its recorded creator scope once;
+the original stream observes its accepted JobRemoved, never a parent stop.
 No command execution, positive current callback, native permission,
 independent deadline grant, allocation or release. The
 installer must independently approve the manager and OS library; UID0 alone is
@@ -54,7 +56,7 @@ def check(value):
 
 
 def _job_path(raw):
-    """StartTransientUnit accepted job ONLY; never widen typed GetUnit paths."""
+    """StartTransientUnit/StopUnit accepted job ONLY; never widen GetUnit paths."""
     check(type(raw) is bytes and len(raw) <= 65536)
     value = decode_json(raw, "original host job")
     check(type(value) is dict and set(value) == {"type", "data"} and value["type"] == "o")
@@ -214,6 +216,7 @@ class _Bus:
 
     def __init__(self, lib, channel):
         self.lib, self.bus = lib, c.c_void_p()
+        self.job_watch: Any = None
         duplicate = None
         try:
             check(lib.sd_bus_new(c.byref(self.bus)) >= 0 and self.bus.value is not None)
@@ -276,6 +279,8 @@ class _Bus:
         return values
 
     def _value(self, message, signature):
+        if signature == "":
+            return []
         if signature in {"s", "o", "b", "i", "u", "t"}:
             value = self._basic(message, signature)
             return [value] if signature == "o" else value
@@ -307,6 +312,9 @@ class _Bus:
                 pointer = c.c_char_p(value.encode())
             elif kind == "b":
                 pointer = c.byref(c.c_int(value))
+            elif kind in {"i", "t"}:
+                check(type(value) is int and 0 <= value < (2**31 if kind == "i" else 2**64))
+                pointer = c.byref(c.c_int32(value) if kind == "i" else c.c_uint64(value))
             else:
                 check(kind == "u")
                 pointer = c.byref(c.c_uint32(value))
@@ -322,7 +330,7 @@ class _Bus:
         basic("s", "fail")
         begin("a", "(sv)")
         for prop, signature, value in properties:
-            check(signature in {"s", "b", "au"})
+            check(signature in {"s", "b", "au", "i", "t"})
             begin("r", "sv")
             basic("s", prop)
             begin("v", signature)
@@ -337,7 +345,9 @@ class _Bus:
                 basic("u", value[0])
                 end()
             else:
-                check(type(value) is (str if signature == "s" else bool))
+                check(
+                    type(value) is (str if signature == "s" else bool if signature == "b" else int)
+                )
                 basic(signature, value)
             end()
             end()
@@ -393,8 +403,10 @@ class _Bus:
                 self._exit(reply)
             check(lib.sd_bus_message_at_end(reply, 1) > 0)
             raw = canonical({"type": signature, "data": value})
-            if method == "StartTransientUnit":
+            if method in {"StartTransientUnit", "StopUnit"}:
                 _job_path(raw)
+            elif method == "Subscribe":
+                check(signature == "" and not arguments and not variant)
             else:
                 typed(raw, signature)  # Existing read-only unit consumer stays unchanged.
             return raw
@@ -410,6 +422,8 @@ class _Bus:
             lib.sd_bus_error_free(c.byref(error))
 
     def close(self):
+        if getattr(self, "job_watch", None) is not None:
+            self.job_watch.close()
         if self.bus.value is not None:
             self.lib.sd_bus_close_unref(self.bus)
             self.bus = c.c_void_p()
@@ -426,19 +440,29 @@ class PrivateSystemdManager:
         self.channel = self.peer = self.bus = None
         self.owner_pid, self.lock = os.getpid(), RLock()
         try:
-            from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan
+            from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan, GPUHostRecoveryPlan
 
-            host = type(plan) is GPUHostPlan
+            host = type(plan) in {GPUHostPlan, GPUHostRecoveryPlan}
+            recovery = type(plan) is GPUHostRecoveryPlan
             check(host or (type(plan) is DeadlinePlan and not plan.diagnostic))
             check(type(policy) is PrivateManagerPolicy)
             check((plan.scope if host else plan.target.scope).boot_id == policy.original.boot_id)
             self.host = host
+            self.recovery = recovery
             self.host_dispatched = set()
+            self.host_watch = None
             if host:
                 check(controller is worker is None and plan.init == policy.original)
                 check(
                     ShimIdentity.inspect_kernel(os.getpid())
-                    in {plan.controller, replace(plan.controller, cgroup=plan.group("creator"))}
+                    in (
+                        {plan.controller}
+                        if recovery
+                        else {
+                            plan.controller,
+                            replace(plan.controller, cgroup=plan.group("creator")),
+                        }
+                    )
                 )
             # A separately approved controller may have its own mount view.
             # PID/user namespaces must still expose the SAME original PID1.
@@ -519,9 +543,10 @@ class PrivateSystemdManager:
         )
 
     def _current(self):
-        from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan
+        from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan, GPUHostRecoveryPlan
 
-        check(self.host is (type(self.plan) is GPUHostPlan))
+        check(self.host is (type(self.plan) in {GPUHostPlan, GPUHostRecoveryPlan}))
+        check(self.recovery is (type(self.plan) is GPUHostRecoveryPlan))
         check(
             (self.plan.sha256, self.policy, self.owner_pid, self.controller, self.worker)
             == self.pins
@@ -530,10 +555,14 @@ class PrivateSystemdManager:
         if self.host:
             check(
                 ShimIdentity.inspect_kernel(os.getpid())
-                in {
-                    self.plan.controller,
-                    replace(self.plan.controller, cgroup=self.plan.group("creator")),
-                }
+                in (
+                    {self.plan.controller}
+                    if self.recovery
+                    else {
+                        self.plan.controller,
+                        replace(self.plan.controller, cgroup=self.plan.group("creator")),
+                    }
+                )
             )
             check(thread_namespaces() == self.plan.controller.namespaces)
         if self.controller is not None:
@@ -547,6 +576,11 @@ class PrivateSystemdManager:
             )
         check(self.channel is self.original_channel and self.peer is self.original_peer)
         check(self.bus is self.original_bus)
+        if self.host_watch is not None:
+            check(self.bus is not None and self.bus.job_watch is self.host_watch)
+            check(
+                self.host_watch.bus is self.bus and self.host_watch.unit == self.plan.creator_unit
+            )
         check(self._credentials() == (1, 0, 0))
         assert self.peer is not None
         check(self.peer.inspect() == self.policy.original)
@@ -576,7 +610,10 @@ class PrivateSystemdManager:
             try:
                 self._current()
                 check(
-                    self.host and role in {"parent", "creator"} and role not in self.host_dispatched
+                    self.host
+                    and not self.recovery
+                    and role in {"parent", "creator"}
+                    and role not in self.host_dispatched
                 )
                 check(self.bus is not None)
                 assert self.bus is not None
@@ -654,6 +691,13 @@ class PrivateSystemdManager:
                                 == IFACE + ("Slice" if name == self.plan.parent_unit else "Scope")
                             )
                             properties = {"ControlGroup": "s"}
+                            if name == self.plan.creator_unit:
+                                properties |= {
+                                    "KillMode": "s",
+                                    "KillSignal": "i",
+                                    "SendSIGKILL": "b",
+                                    "TimeoutStopUSec": "t",
+                                }
                     elif interface == IFACE + "Unit":
                         properties = UNIT
                     elif name == self.plan.timer and interface == IFACE + "Timer":
@@ -699,6 +743,52 @@ class PrivateSystemdManager:
                 # No reconnect/discovery, even after an error or peer restart.
                 self.close()
                 raise PrivateManagerError() from None
+
+    def _watch_gpu_host_stop(self):
+        check(self.owner_pid == os.getpid())
+        with self.lock:
+            self._current()
+            check(self.host and self.recovery and self.bus is not None)
+            from gpu_platform_agent.systemd_host_jobs import HostJobWatch
+
+            assert self.bus is not None
+            if self.host_watch is not None:
+                return  # SAME listener on SAME authenticated stream, no duplicate Subscribe.
+            check(getattr(self.bus, "job_watch", None) is None)
+            self.bus.job_watch = HostJobWatch(self.bus, self.plan.creator_unit)
+            self.host_watch = self.bus.job_watch
+            self._current()
+
+    def _stop_gpu_host_creator(self):
+        check(self.owner_pid == os.getpid())
+        with self.lock:
+            self._current()
+            check(self.host and self.recovery and "stop" not in self.host_dispatched)
+            check(self.bus is not None and getattr(self.bus, "job_watch", None) is not None)
+            assert self.bus is not None
+            self.host_dispatched.add("stop")
+            raw = self.bus.call(
+                BASE,
+                IFACE + "Manager",
+                "StopUnit",
+                [self.plan.creator_unit, "fail"],
+                "o",
+                variant=False,
+            )
+            job = _job_path(raw)
+            self._current()
+            return job
+
+    def _gpu_host_stop_result(self, job, *, timeout):
+        check(self.owner_pid == os.getpid())
+        with self.lock:
+            self._current()
+            check(self.host and self.recovery and self.bus is not None)
+            assert self.bus is not None
+            watch = getattr(self.bus, "job_watch", None)
+            check(watch is not None)
+            assert watch is not None
+            return watch.result(job, timeout=timeout, current=self._current)
 
     def close(self):
         check(self.owner_pid == os.getpid())

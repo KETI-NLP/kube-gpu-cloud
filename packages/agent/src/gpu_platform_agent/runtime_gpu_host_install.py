@@ -78,7 +78,7 @@ class OriginalGPUHostInstaller:
         )
         # Same authenticated stream, original PID1, view, birth, namespaces.
         self.manager._boot()
-        self.journal.host_status()
+        check("creator_stop" not in self.journal.host_status()["operations"])
         if hasattr(self, "root"):
             self.root.inspect()
 

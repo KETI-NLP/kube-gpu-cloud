@@ -1,6 +1,20 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.393 원래 host·creator·daemon 조립 지도
+## v0.394 원래 creator scope stop 복구 지도
+
+[설계](../../design/runtime-gpu-host-stop-v0394.md)/[검증](../../evidence/runtime-gpu-host-stop-v0394-2026-10-07.json).
+
+`runtime_gpu_host_stop.py`는 원래 S1 Known creator의 외부 actor 종료/내구 결과와 private module CLI다.
+`runtime_gpu_host_plan.py`는 v1 정확한 복원과 새 TERM-only v2/parent 밖 recovery actor를 분리한다.
+`systemd_private_manager.py`는 같은 original stream에서 recovery-only StopUnit/Subscribe/닫힌 scope 읽기만 허용한다.
+`systemd_host_jobs.py`는 bounded C callback·uoss JobRemoved·same accepted job/result/current 검증이다.
+`nri_s1_install_journal.py`는 같은 S1의 HostCreatorStopIntent/Job/Result CAS·immutable hash chain을 재사용한다.
+`runtime_gpu_host_install.py`는 stop marker 뒤 기존 host admission을 거절한다. 독립 native/member fence는 아니다.
+`test_runtime_gpu_host_stop.py`35건과 `test_systemd_host_jobs.py`20건이 유실/경쟁/재열기/유효 세대/정책/신호를 검증한다.
+새 회계기/키/DB/console은 없으며 actual PID1/GPU stop 양성으로 해석하지 않는다. 다음은 운영 provider·기존
+Owned parent/root/app 복구→actual GPU 전체 반환/중앙 정산→동일 P2/P3/RC다.
+
+## v0.393 원래 host·creator·daemon 조립 지도 이력
 
 [설계](../../design/runtime-gpu-host-runtime-v0393.md)/[검증](../../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
 `runtime_gpu_host_runtime.py`는 기존 host installer→원래 creator pidfd→original child→동일
