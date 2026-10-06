@@ -56,6 +56,7 @@ class OriginalGPUStartRPC:
         parent_pin,
         socket_pin,
         timeout,
+        creation=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()  # One client attempt; callbacks never acquire it.
@@ -75,6 +76,7 @@ class OriginalGPUStartRPC:
             check(type(parent_pin) is DirectoryPin and type(socket_pin) is DaemonGRPCSocketPin)
             check(type(timeout) in {int, float} and 0 < timeout <= 60)
             self.owner, self.plan, self.lease = owner, plan, lease
+            self.creation = creation
             self.container_id, self.request, self.request_sha256 = (
                 container_id,
                 request,
@@ -109,6 +111,7 @@ class OriginalGPUStartRPC:
             self.timeout,
             self.pid,
             self.lock,
+            self.creation,
         )
 
     def current(self):
@@ -123,6 +126,18 @@ class OriginalGPUStartRPC:
             self.plan.creator,
             self.plan.daemon_handle,
         )
+        if self.lease._create_rpc is not None or self.creation is not None:
+            from gpu_platform_agent.runtime_gpu_create_rpc import OriginalGPUCreateRPC
+
+            check(type(self.creation) is OriginalGPUCreateRPC)
+            check(self.lease._create_rpc is self.creation and self.creation.owner is self.owner)
+            self.creation.current()
+            check(self.lease._created is not None)
+            check(self.container_id == self.lease._created[1])
+            check(
+                (self.path, self.parent_pin, self.socket_pin)
+                == (self.creation.path, self.creation.parent_pin, self.creation.socket_pin)
+            )
         check(hashlib.sha256(self.request).hexdigest() == self.request_sha256)
         start_request(self.request, container_id=self.container_id)
         with opened(self.path.rsplit("/", 1)[0], directory=True) as fd:
@@ -141,7 +156,7 @@ class OriginalGPUStartRPC:
             with self.lock:
                 self.current()
                 self._pristine()
-                check(self.owner.running.locked())  # Known no-IO preflight, not authority.
+                check(self.owner.running.locked() and self.owner.accept_ready.is_set())
                 # Shared same-plan reservation before RPC serialization. A second
                 # object cannot send another Start or poison the accepted client's
                 # coordinator merely by joining the RPC queue.
@@ -150,7 +165,7 @@ class OriginalGPUStartRPC:
                 with self.lease.rpc():
                     self.current()
                     check(self.lease._start_rpc is self)
-                    check(self.owner.running.locked())
+                    check(self.owner.running.locked() and self.owner.accept_ready.is_set())
                     with grpc.insecure_channel(
                         "unix:" + self.path,
                         options=[

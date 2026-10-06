@@ -57,6 +57,9 @@ class _ListenerOwner:
             self.owner_pid, self.workers = os.getpid(), workers
             self.server = server
             self.mutex, self.running = threading.RLock(), threading.Lock()
+            # Local transport startup only, NOT native/Ready/current authority.
+            # running owns the loop BEFORE its first validation has completed.
+            self.accept_ready = threading.Event()
             self.active = self.peak = self.completed = self.rejected = 0
             self.closed = False
             self._path()
@@ -124,6 +127,7 @@ class _ListenerOwner:
             check(acquired)
             self._accept_current()
             available = threading.BoundedSemaphore(self.workers)
+            self.accept_ready.set()
             # Exiting the executor waits for effects; NEVER cancel or replay them.
             with ThreadPoolExecutor(max_workers=self.workers) as pool:
                 while not stop.is_set():
@@ -165,6 +169,7 @@ class _ListenerOwner:
             raise CRIOwnerError() from None
         finally:
             if acquired:
+                self.accept_ready.clear()
                 self.running.release()
 
     def close(self):

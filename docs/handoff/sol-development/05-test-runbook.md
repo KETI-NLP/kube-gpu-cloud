@@ -1,6 +1,35 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.385 original GPU Start RPC 검증
+## v0.386 원래 GPU Create → Start와 시작 경합 검증
+
+2026-10-07 KST, 기준 `df741b5`/개발 v0.386/DB schema062.
+[설계](../../design/runtime-gpu-create-start-v0386.md)/[검증](../../evidence/runtime-gpu-create-start-v0386-2026-10-07.json).
+원래 승인 Create 원문/sandbox config→같은 pre-CID plan/creator lease의 CID→Start를 연결했다.
+원래 CID/sandbox/Pod/destination·단일 IO·worker 재시작·유실/timeout/변조 거절을 유지한다.
+`running` lock과 최초 검사 완료를 구분한 transport `accept_ready`/no-IO preflight를 보강했다.
+이 표시는 native Ready/GPU/current 권위가 아니며 원래 source/full OCI/중앙/native/회계는 그대로다.
+고정 source1,219·관련13파일 **320 수집/실행/통과**·실패/오류/skip0·비중복159/161 원래
+두 Popen exit0·source 전후 동일·566.239초다. 전체404파일 **9,973은 수집만**이다.
+새 wheel-only47/47·제품 module321 새 prefix·offline7/31/entrypoint27/payload593·공식 로컬
+API/CLI/worker 재시작6/dump restore·clean mypy517/Ruff·format1,050·보호63/11/45/native62/
+history/원래 CRI proto·descriptor를 확인했다. 초기/임시/진단/설치 수는 최종320에 합산하지 않는다.
+초기37의 helper3실패→37/37·첫 임시289의 선언 변조 teardown1실패/mypy2오류를 보정했다.
+후속289의 기존 IO10 최초 source Begin1실패·독립 진단2/2·제어된 준비 경합2/2도 따로 보존한다.
+단일 source 거절의 정확한 원인은 미재현이며 준비 경합이 그 원인이라고 단정하지 않는다.
+실제 RC에서 source 시작 반복 안정성을 검증할 조건에 남긴다. TEST Python gRPC server는 held Go
+daemon 자체가 아니며 foreign receipt는 합성 guard다. 같은 Create/Start→원래 Go source→full
+factory의 TEST native 거절 proof는 wrapper 밖에서 확인한다. 실제 GPU/운영 kubelet/P2/P3/
+RPO/RTO/RC 수용·첫 배포판 완료가 아니다.
+actual pilot GET은 16:48 UTC 승인 UID/boot·두 노드 Ready·helper 신원만 재확인했다.
+GPU allocator/current/반환/중앙 정산은 재확인하지 않았다. actual exec/변경/DB·보존35DB 접촉0·
+image350/payload9b8e9c8/pair365 유지다. 다음 **P1-O3 실제 GPU issuer/current·원래 생성 경로의
+운영 설치/kubelet 진입점 구현/실패·경쟁·재시작 시험** → same 독립 GPU 집행/물리 반환·비영
+중앙 usage/release/원장/Credit·멀티노드 → 동일 actual P2/P3·고정 RC다.
+Unknown/새 DB·tenant 우회/새 회계기/동일 승인 반복/선택 기능 없음이다.
+
+최종 `/tmp/gp386ready.YXvrRDzl`·탐색 `/tmp/gp386.DHxAtiqe`·후속 실패 `/tmp/gp386final.cWP03Rts`·진단 `/tmp/gp386diag.Tsd5FZyD`를 보존한다. 원래 두 실패 cohort가 모두 종료된 뒤 보정했고 관측 timeout으로 새 프로세스를 시작하지 않았다.
+
+## v0.385 이력 — original GPU Start RPC 검증
 
 [설계](../../design/runtime-gpu-start-rpc-v0385.md)/[검증](../../evidence/runtime-gpu-start-rpc-v0385-2026-10-07.json).
 root `/tmp/gp385.53WF7jub`의 초기21/21·24/24는 최종에 합산하지 않는다. 고정 source1,217에서

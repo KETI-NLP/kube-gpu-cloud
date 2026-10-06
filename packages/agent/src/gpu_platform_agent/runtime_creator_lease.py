@@ -309,10 +309,20 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
         self._bound = self._bound_pin = None
         self._execution = self._execution_pin = None
         self._start_rpc = None
+        self._create_rpc = self._created = None
+        self._created_pin = None
         super().__init__(owner, target, _seal=_seal)
 
     def _current(self):
         super()._current()
+        if self._created is not None:
+            from gpu_platform_evidence.runtime_cri_wire import create_response
+
+            check(self._create_rpc is not None)
+            check(self._created_pin == (self._create_rpc, self._created))
+            check(create_response(self._created[0]) == self._created[1])
+        else:
+            check(self._created_pin is None)
         if self._bound is not None:
             check(type(self._bound) is RuntimeTarget)
             check(self._bound_pin == (self._bound, self._bound.sha256))
@@ -346,7 +356,36 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
             self._current()
             check(type(client) is OriginalGPUStartRPC and client.lease is self)
             check(self._start_rpc is None)
+            if self._create_rpc is not None:
+                check(self._created is not None and client.creation is self._create_rpc)
+                assert self._created is not None
+                check(client.container_id == self._created[1])
             self._start_rpc = client
+
+    def retain_create_rpc(self, client):
+        """Same plan's single Create metadata attempt; never reset after IO."""
+        from gpu_platform_agent.runtime_gpu_create_rpc import OriginalGPUCreateRPC
+
+        check(os.getpid() == self.owner.pid)
+        with self.owner.metadata:
+            self._current()
+            check(type(client) is OriginalGPUCreateRPC and client.lease is self)
+            check(self._create_rpc is self._created is self._start_rpc is self._bound is None)
+            self._create_rpc = client
+
+    def retain_create_response(self, client, raw):
+        """Original RPC response is routing metadata, not a store receipt/grant."""
+        from gpu_platform_evidence.runtime_cri_wire import create_response
+
+        check(os.getpid() == self.owner.pid)
+        with self.owner.metadata:
+            self._current()
+            check(self._create_rpc is client and self._created is self._bound is None)
+            check(self.owner.active_thread == threading.get_ident())
+            check(self.owner.active_member == self.sha256)
+            self._created = raw, create_response(raw)
+            self._created_pin = self._create_rpc, self._created
+            self._current()
 
     def bind_original(self, plan, target):
         """Called ONLY by the same original plan's existing first install path."""
@@ -371,6 +410,14 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
                     self.owner.active_member == self.sha256 and self.owner.active_thread is not None
                 )
                 receipt = decode_json(plan.receipt, "original store")
+                if self._create_rpc is not None:
+                    check(self._created is not None)
+                    assert self._created is not None
+                    client = self._create_rpc
+                    client.current()
+                    check(receipt["container_id"] == self._created[1])
+                    check(receipt["sandbox_id"] == client.sandbox_id)
+                    check(receipt["pod_name"] == client.pod_name)
                 check(type(target) is RuntimeTarget)
                 validate_store_receipt(target, receipt)
                 intent = allocation.intent(

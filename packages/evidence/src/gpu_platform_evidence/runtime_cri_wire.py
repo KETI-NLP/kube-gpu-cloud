@@ -25,6 +25,8 @@ def message(name):
             "RunPodSandboxResponse",
             "StartContainerRequest",
             "StartContainerResponse",
+            "CreateContainerRequest",
+            "CreateContainerResponse",
         }
     )
     return message_factory.GetMessageClass(_pool.FindMessageTypeByName("runtime.v1." + name))
@@ -79,3 +81,47 @@ def start_request(raw, *, container_id):
 def start_response(raw):
     """Empty canonical CRI response; deliberately returns no authority verdict."""
     decode(raw, "StartContainerResponse")
+
+
+def create_request(raw, *, sandbox_raw, sandbox_id, pod_uid, namespace, runtime_handler, uid, gid):
+    """Full installer-approved request AND the original approved sandbox config.
+
+    This is routing/privilege validation, not approval of an image, program,
+    mounts, GPU allocation or final OCI. Those existing checks remain required.
+    Host observer approval does not grant privileges to the user container.
+    """
+    sha(sandbox_id)
+    original = decode(sandbox_raw, "RunPodSandboxRequest")
+    sandbox_request(
+        sandbox_raw,
+        pod_name=original.config.metadata.name,
+        pod_uid=pod_uid,
+        namespace=namespace,
+        runtime_handler=runtime_handler,
+    )
+    value = decode(raw, "CreateContainerRequest")
+    require(value.pod_sandbox_id == sandbox_id)
+    require(value.HasField("sandbox_config") and value.sandbox_config == original.config)
+    require(value.HasField("config") and value.config.HasField("metadata"))
+    config = value.config
+    require(config.metadata.name == "engine" and config.metadata.attempt == 0)
+    require(config.HasField("image") and bool(config.image.image))
+    require(not config.HasField("windows") and config.HasField("linux"))
+    require(config.linux.HasField("security_context"))
+    context = config.linux.security_context
+    require(not context.privileged and context.readonly_rootfs and context.no_new_privs)
+    require(not context.capabilities.add_capabilities)
+    require(context.HasField("run_as_user") and context.HasField("run_as_group"))
+    require(context.run_as_user.value == uid and context.run_as_group.value == gid)
+    require(not context.run_as_username)
+    options = context.namespace_options
+    require(options.network == options.ipc == 0 and options.pid in {0, 1})
+    require(not options.target_id)
+    require(not config.stdin and not config.stdin_once and not config.tty)
+    return value
+
+
+def create_response(raw):
+    value = decode(raw, "CreateContainerResponse")
+    sha(value.container_id)
+    return value.container_id  # Routing metadata only, not original store/native authority.

@@ -130,7 +130,7 @@ def serving(owner, *, allow_rejection=False, finish=None):
         task = pool.submit(owner.run, stop)
         try:
             until = time.monotonic() + 5
-            while not owner.running.locked():
+            while not owner.accept_ready.is_set():
                 assert not task.done() and time.monotonic() < until
                 stop.wait(0.001)
             yield task
