@@ -1,5 +1,16 @@
 # v0.362 현재 상태 — 원래 kernel view와 기존 installer 연결
 
+2026-10-06 KST [추가 권한 차단 재검사](../evidence/runtime-pilot-permission-blocked-audit-2026-10-06.json):
+v361 create 자동 보안검토 거절 → v362 독립 kernel capture 연결 완료 → 현재 같은 권한 조합의 명시
+승인 부재를 확인했다. 세 연속 goal turn에서 동일 차단이다. fresh metadata는 같은 cluster/node UID/
+boot·두 node/제품4/OIDC Ready·정리된3Pod/차단 fourth 부재이며 node exec/변경/DB 연결0이다.
+다음 실제 P1-O3 검증을 기존 helper RW/setns나 sandbox로 우회하지 않고 재개 대기로 남긴다.
+필요한 변경 권한은 workstation1/system namespace의 hostPID·Pod-only AppArmor Unconfined·
+SYS_CHROOT/SYS_PTRACE/SYS_ADMIN·readOnly host root/RW platform-parent다. SYS_ADMIN은 목적보다
+넓은 kernel/mount 권한이다. 원래 view/installer local 구현은 이미 완료했으며 선택 기능·합성 수용으로
+실제 gate를 대체하지 않는다. 이번 audit 제품/TEST 변경0·시험/전체 수집 재실행0, 아래341/9577은
+이전 동일 소스 결과다. 재개 시 새 승인 범위·현재 환경·최신 source pin/원래 설치·영향을 다시 대조한다.
+
 2026-10-06 KST, 기준 `b8f03c6`, DB schema062.
 [설계](runtime-sandbox-kernel-capture-v0362.md)/[검증](../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
 기존 `OriginalSandboxInstaller.capture_original`은 명시적으로 진입한 exact view에서 원래 PID1과

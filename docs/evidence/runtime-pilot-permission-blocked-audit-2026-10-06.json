@@ -1,0 +1,189 @@
+{
+  "contract": "gpu-platform-runtime-pilot-permission-blocked-audit/v1",
+  "date_KST": "2026-10-06",
+  "base_commit": "666620981e3612e540e85f0893e048a0960ecf49",
+  "development_version_unchanged": "0.362",
+  "DB_schema": 62,
+  "scope": "Read-only audit of a repeated actual host privilege approval blocker; no new product implementation or acceptance claim",
+  "previous_goal_turn": "progress: kernel capture bridge,341 actual local tests,offline installation,docs and commit6666209",
+  "consecutive_goal_turns_with_same_permission_blocker": 3,
+  "blocked_audit_threshold_met": true,
+  "blocking_sequence": [
+    {
+      "turn": "v361",
+      "actual_create_auto_review_denied": true,
+      "independent_progress": "original cgroup view implementation,actual read diagnostics,local tests and commitb8f03c6"
+    },
+    {
+      "turn": "v362",
+      "explicit_combined_scope_approval_not_received": true,
+      "independent_progress": "existing installer kernel-capture input bridge and commit6666209"
+    },
+    {
+      "turn": "current audit",
+      "explicit_combined_scope_approval_not_received": true,
+      "current_target_metadata_rechecked": true
+    }
+  ],
+  "required_new_authority": {
+    "node": "workstation1",
+    "namespace": "gpu-platform-pilot-system-v0201",
+    "hostPID": true,
+    "AppArmor": "Pod-only Unconfined",
+    "capabilities_drop": [
+      "ALL"
+    ],
+    "capabilities_add": [
+      "SYS_CHROOT",
+      "SYS_PTRACE",
+      "SYS_ADMIN"
+    ],
+    "host_paths": [
+      {
+        "path": "/",
+        "mount": "/host",
+        "read_only": true
+      },
+      {
+        "path": "/var/lib/gpu-platform",
+        "mount": "/host/var/lib/gpu-platform",
+        "read_only": false
+      }
+    ],
+    "intended_effect": "original PID1 cgroup namespace FD entry/restore on invoking thread and private dedicated daemon Version; daemon child capability0/NNP1",
+    "risk": "SYS_ADMIN permits broad kernel/mount operations; hostPID/SYS_PTRACE/Unconfined and RW hostPath expand host visibility and write exposure",
+    "ordinary_RKE2_CNI_systemd_unit_RBAC_Secret_DB_GPU_configuration_changes_intended": 0
+  },
+  "prior_rejection": {
+    "auto_review_security_boundary_change": true,
+    "Kubernetes_create_request_executed": false,
+    "UID": null,
+    "server_dry_run_is_not_permission_or_actual_acceptance": true,
+    "request_retried_without_new_approval": false
+  },
+  "safe_alternatives_reviewed": [
+    {
+      "alternative": "independent original-view and existing installer kernel input bridge",
+      "result": "implemented and locally verified in v361/v362; current source pins unchanged"
+    },
+    {
+      "alternative": "existing privileged helper read-only same-view probe",
+      "result": "v361 actual read compatibility only; cannot prove private Pod namespace entry or actual daemon/CPU/GPU authority"
+    },
+    {
+      "alternative": "private cgroup path normalization or approval adoption",
+      "result": "not allowed: weakens original incarnation/permission proof"
+    },
+    {
+      "alternative": "helper RW/setns or alternate sandbox execution of denied scope",
+      "result": "not allowed: bypasses the exact security review rejection"
+    },
+    {
+      "alternative": "skip to synthetic P2/P3 acceptance or repeated full RC on an unfixed/unaccepted release",
+      "result": "does not satisfy required same actual execution and fixed-release evidence"
+    },
+    {
+      "alternative": "speculative optional features or new service/key/journal/accountant",
+      "result": "not added: not progress toward the missing actual first-release acceptance"
+    }
+  ],
+  "current_read_only_metadata": {
+    "subject": "user-25cp2",
+    "cluster_UID": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "product_namespace": {
+      "name": "gpu-platform-pilot-release-v0235",
+      "uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+      "resourceVersion": "30671223"
+    },
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d"
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4"
+      }
+    ],
+    "nodes_Ready_checked": true,
+    "product_API_workers_Ready": 4,
+    "OIDC_Ready": 1,
+    "cleaned_trial_names": [
+      "runtime-pilot-node-runtime-v0361",
+      "runtime-pilot-node-runtime-v0361-identity",
+      "runtime-pilot-node-runtime-v0361-lsm"
+    ],
+    "blocked_fourth_name_absent": true,
+    "node_exec": 0,
+    "resource_mutations": 0,
+    "db_connections": 0,
+    "actual_product_image_version": "0.350",
+    "actual_node_installation_payload_commit": "9b8e9c82b6cf1590349b4194ba4d76e745b85d89",
+    "readiness_absence_or_UID_is_not_allocation_fence_GPU_release": true
+  },
+  "implementation_sources_unchanged": {
+    "packages/agent/src/gpu_platform_agent/runtime_sandbox_installation.py": "64983141dcc561d5fda2334c7b12c02d3d93dcbff8d3fb2f0fdff405a394b153",
+    "tests/test_runtime_original_installer_capture.py": "c7bc7ada20d7f8c92506ad2fba1177bff47eaba95c4429be7010da2e8114a733"
+  },
+  "original_view_sources_unchanged": {
+    "packages/agent/src/gpu_platform_agent/runtime_cgroup_view.py": "0dc2a0920ad65497ab8396938bb0709911fe03b47798e0ad2963b9ef09c188dd",
+    "tests/test_runtime_cgroup_view.py": "0afcbfac3bd8cba156d290c6021ea51b3142651277e0be9727b4d506743e5035"
+  },
+  "test_scope": {
+    "executed_this_audit": 0,
+    "whole_collection_this_audit": 0,
+    "whole_release_candidate_executed": false,
+    "prior_same_product_source_related_collected_executed_passed": 341,
+    "prior_whole9577_collection_only": true,
+    "prior_results_not_reexecuted_or_added_to_current_counts": true
+  },
+  "impact": {
+    "product_TEST_edits": 0,
+    "new_daemon_source_key_journal_accountant": 0,
+    "new_host_Pod_or_GPU_DB_mutations": 0,
+    "Unknown_Credit_slot_released": 0,
+    "retained35DB_start_migrate": 0,
+    "new_tmp_PostgreSQL": 0,
+    "new_node_or_host_permission_bypass": false
+  },
+  "retained_artifacts": "node prefix/staging,capsule,raw evidence,SQL001..062/uv.lock/original11/frozen45/native59/history and recoverable uv cache untouched",
+  "full_objective_complete": false,
+  "remaining_required_scope": "actual P1 original view/daemon/LWS/source/creator/CNI/native/OS/signed recovery/full CPU/GPU/nonzero central settlement/multinode -> same offline P2 official journey -> real P3 recovery/RPO/RTO/full fixed RC",
+  "resume_condition": "explicit approval for the exact combined scope, followed by fresh environment/UID/boot/Ready/current source/effect preflight; otherwise an approved concrete alternative that actually satisfies the same required scope",
+  "documentation_validation": {
+    "docs/design": {
+      "files": 411,
+      "local_links": 3573,
+      "errors": []
+    },
+    "docs/handoff/sol-development": {
+      "files": 9,
+      "local_links": 1405,
+      "errors": []
+    }
+  },
+  "private_original_references": [
+    {
+      "path": "/tmp/gp363audit.f2uSObel/preflight-after.json",
+      "bytes": 10412,
+      "sha256": "8e7e56a331ab94cc96c24fae4ca2a6d95cddc0a8040c877d8408af88fc55681e"
+    },
+    {
+      "path": "/tmp/gp361view.cear7caM/pod-plan.json",
+      "bytes": 2827,
+      "sha256": "d11eddfe77776c73b05b977b70b87fc4f31fb827324311054c936c54d56aaf96"
+    },
+    {
+      "path": "/tmp/gp361view.cear7caM/dry-run.json",
+      "bytes": 460,
+      "sha256": "49980b61f78493cd6b66b698d79c938b72a0ed0082a3af31974ba34c93657c1e"
+    },
+    {
+      "path": "/tmp/gp363audit.f2uSObel/docs.json",
+      "bytes": 186,
+      "sha256": "032f74ef24ca26350c50aa85d9e1c6628644d70569ad8ccc19daefb4a138199a"
+    }
+  ]
+}

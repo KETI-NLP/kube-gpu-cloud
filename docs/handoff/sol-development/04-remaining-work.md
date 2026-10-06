@@ -2,6 +2,14 @@
 
 ## v0.362 우선 상태
 
+2026-10-06 [재개 조건 감사](../../evidence/runtime-pilot-permission-blocked-audit-2026-10-06.json):
+원래 view/기존 installer 연결은 local 완료했으나 actual P1-O3의 새 hostPID/Unconfined/
+SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/readOnly host root·RW platform-parent 조합은 세 연속 goal turn에서
+자동 검토 차단/명시 승인 대기다. 제품/노드 Ready는 현재 다시 확인했지만 권한/실제 수용 증거가 아니다.
+별도 회계/선택 기능/fixture 수용·privileged helper RW/setns/sandbox 우회를 추가하지 않는다.
+실제 gate를 만족하는 해당 조합의 승인 또는 구체적인 승인된 동등 실행 경로가 재개 조건이다.
+이번 audit 제품/TEST 변경·시험/전체 수집 실행0이다. 목표의 P1/P2/P3 범위·종료 조건은 그대로다.
+
 [설계](../../design/runtime-sandbox-kernel-capture-v0362.md)/[검증](../../evidence/runtime-sandbox-kernel-capture-v0362-2026-10-06.json).
 원래 kernel view에서 PID1/controller를 전후 읽어 기존 installer로 구성하는 local 연결·신규16/
 관련341통과·offline7/31/27/584를 완료했다. 전체9,577은 수집만이다. actual metadata/Ready/정리된
