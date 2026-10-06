@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.393 원래 시작과 owned 종료의 조건 분리
+
+[설계](runtime-gpu-host-runtime-v0393.md)/[검증](../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
+새 host 배치가 먼저 끝난 뒤 원래 creator/daemon을 잡고 기존 owner/root installer/issuer를
+조립한다. 같은 S1 journal에 daemon 시작·종료 intent/result를 남겨 새 DB/키/소유 store를 피한다.
+owned metadata 종료에는 새 admission/현재 PID1 승인을 요구하지 않지만 held original child만
+SIGTERM할 수 있고 GPU claim/root installer slot은 해제하지 않는다. timeout 뒤 재신호/Unknown
+재생성/metadata matching 채택이 없다. startup Unknown의 원래 child abort도 Unknown을 지우지 않는다.
+private module CLI 조회는 무효과이며 serve는 metadata 감독일 뿐 실제 kubelet/GPU 권위가 아니다.
+다음 전체 owner 소실/host unit 정리 복구·운영 member/CRI와 actual P1→같은 P2→P3/RC가 남았다.
+이미 승인된 host 조합은 반복 요청하지 않는다. 선택 기능이나 보존35DB/Unknown 우회는 없다.
+
 ## v0.392 설치 순서와 기존 journal 재사용
 
 [설계](runtime-gpu-host-install-v0392.md)/[검증](../evidence/runtime-gpu-host-install-v0392-2026-10-07.json).

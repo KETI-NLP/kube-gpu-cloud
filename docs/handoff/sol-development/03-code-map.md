@@ -1,5 +1,19 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.393 원래 host·creator·daemon 조립 지도
+
+[설계](../../design/runtime-gpu-host-runtime-v0393.md)/[검증](../../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
+`runtime_gpu_host_runtime.py`는 기존 host installer→원래 creator pidfd→original child→동일
+creator owner와 기존 root installer/issuer를 조립한다. 동일 session 참조를 metadata worker에 전달한다.
+`python -m ... --inspect/--serve PRIVATE_FILE`은 닫힌 운영자 입력의 read-only 조회/metadata
+supervisor다. 새 console entrypoint/회계기/CRI admission/provider를 만들지 않는다.
+`runtime_gpu_host_daemon.py`는 pre-CID daemon 요청/동일 original identity/불변 lifecycle/Unknown 계약이다.
+`nri_s1_install_journal.py`는 같은 S1 SQLite의 daemon Intent/Known/StopIntent/Exited CAS·history다.
+`test_runtime_gpu_host_runtime.py`21건은 실제 local ELF/child/pidfd/S1와 명시적 TEST root/PID1/배치,
+TEST GPU 연결 포트를 사용한다. GPU/kernel/issuer actual 수용으로 해석하지 않는다.
+실패/경쟁/metadata 재참조/readonly 재열기/요청 pin 변조·GPU claim/installer slot의 stop 거절을 검증한다.
+다음은 전체 owner/host 수명 복구·운영 CRI/native-current/member 공급과 실제 GPU→중앙 정산/P2/P3다.
+
 ## v0.392 CID 전 원래 host 설치 지도
 
 [설계](../../design/runtime-gpu-host-install-v0392.md)/[검증](../../evidence/runtime-gpu-host-install-v0392-2026-10-07.json).

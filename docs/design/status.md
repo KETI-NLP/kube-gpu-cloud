@@ -1,4 +1,30 @@
-# v0.392 현재 구현 — CID 전 원래 parent 생성·SELF creator 배치
+# v0.393 현재 구현 — 원래 host·creator·daemon 조립과 내구 수명
+
+[설계](runtime-gpu-host-runtime-v0393.md)/[검증](../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
+
+2026-10-07 KST, 기준 `e0b65b0`/개발 v0.393/DB schema062.
+공식 host→원래 creator/daemon→동일 owner/기존 root installer·issuer 조립 API와 private module
+CLI 조회/metadata supervisor를 구현했다. 같은 S1 SQLite에 daemon Intent/Known/StopIntent/Exited를
+내구화하며 새 DB/키/table/회계기/console entrypoint는 없다. 종료는 새 admission과 분리하되
+같은 original child/pidfd만 대상으로 한다. GPU claim/root installer slot과 Unknown은 보존한다.
+startup 응답 유실의 명시적 child abort도 Unknown을 지우지 않으며 timeout 뒤 재신호/재생성은 없다.
+고정 source1,239·관련46파일 **1,877 수집/실행/통과**·실패/오류/skip0이다.
+비중복551/379/384/563·원래 네 Popen exit0·소스 전후 동일·628.877초다.
+전체412파일 **10,328은 수집만**이며 전체 회귀 실행/통과0이다. 예비/초기/설치 수는 합산하지 않는다.
+새 wheel-only409/409·unique409·제품 module358 새 prefix·development product bridge 없음이다.
+fresh offline7제품/31의존성/27entrypoint/605payload·새 /tmp PG의 공식 로컬 API/CLI/worker 재시작6/
+dump restore와 Ruff·format1,070·원래 개발 인터프리터 mypy529·보호63/11/45/native62/history를 통과했다.
+실제 ELF/child/pidfd/S1를 사용하지만 root/PID1/배치 양성 및 GPU 조립 포트는 명시적 TEST다.
+actual20:51:33 UTC GET-only/exec0·원래 UID/boot·Ready2/helper 재확인·보존35DB/host/NET/RBAC/DB/Unknown 변경0다.
+최초 GET coarse assertion 거절과 같은 scope 진단/재확인을 모두 보존했다. 정확한 최초 원인은 미확정이다.
+FD custody는 inode/소유권/mode/nlink/size/mtime/ctime을 검사하며 읽기로 바뀔 수 있는 atime과 구분한다.
+이전 FD census와 플랫폼 image/payload/native pair는 새 수용으로 재검증하지 않았고 배포 변경도 없다.
+다음 **P1-O3 전체 original owner/host unit 수명·정리 복구와 운영 CRI/native-current/member 공급**이다.
+이어 actual GPU 집행/철회/race/restart/전체 반환→same 적격 중앙 비영 정산/지원 멀티노드→동일 actual
+P2 공식 offline 사용자 여정→P3 장애/복구/RPO/RTO/고정 RC와 전체 회귀다. 첫 배포판 미완료다.
+이미 승인된 host 조합은 반복 요청하지 않으며 Unknown/새 tenant/회계기/fallback으로 우회하지 않는다.
+
+# v0.392 이력 — CID 전 원래 parent 생성·SELF creator 배치
 
 [설계](runtime-gpu-host-install-v0392.md)/[검증](../evidence/runtime-gpu-host-install-v0392-2026-10-07.json).
 

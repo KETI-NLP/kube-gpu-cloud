@@ -1,0 +1,354 @@
+"""Official pre-CID host -> original creator/daemon -> existing GPU installer.
+
+Trusted installation API, not an incoming CRI factory or a GPU current proof.
+Retain this SAME session through metadata worker restarts. Never replace a lost
+owner, discover a matching child, retry an unknown spawn/stop, or clear claims.
+"""
+
+import json
+import os
+import select
+import threading
+from dataclasses import asdict
+
+from gpu_platform_evidence import canonical
+
+from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
+from gpu_platform_agent.runtime_daemon_process import OriginalDaemonProcess
+from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+from gpu_platform_agent.runtime_gpu_host_daemon import recorded, response
+from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
+from gpu_platform_agent.runtime_gpu_host_plan import check
+from gpu_platform_agent.runtime_gpu_kernel_install import OriginalGPUKernelInstaller
+
+
+class OriginalGPUHostRuntime:
+    def __init__(self, host):
+        check(type(host) is OriginalGPUHostInstaller)
+        host._current()
+        self.host, self.pid, self.lock = host, os.getpid(), threading.RLock()
+        self.creator = self.process = self.owner = self.boundary = None
+        self.request = None
+        self.attempted = self.closed = False
+        self.process_pin = self.owner_pin = None
+        self.pin = host, host.plan.sha256, host.journal, self.pid, self.lock
+
+    def _local(self):
+        check(self.pid == os.getpid() and not self.closed)
+        check(
+            self.pin == (self.host, self.host.plan.sha256, self.host.journal, self.pid, self.lock)
+        )
+        if self.process_pin is not None:
+            check(self.process_pin == (self.creator, self.process, canonical(self.request)))
+        if self.owner_pin is not None:
+            check(self.owner is self.owner_pin)
+
+    def _state(self):
+        self._local()
+        return self.host.journal.host_status()["operations"].get("daemon")
+
+    def _event(self, phase, value=None):
+        return self.host.journal.host_daemon_event(
+            self.host.plan.record(), self.request, phase, value
+        )
+
+    def start(self, **inputs):
+        check(self.pid == os.getpid())  # Before a possibly inherited lock.
+        with self.lock:
+            self._local()
+            check(not self.attempted and self._state() is None)
+            self.attempted = True  # Same session cannot silently re-compose after a failure.
+            self.host.install("parent")
+            self.host.install("creator")
+            self.creator = self.host.creator_handle()
+            self.process = OriginalDaemonProcess(creator=self.creator, **inputs)
+            self.request = json.loads(canonical(recorded(self.process)))
+            self.process_pin = self.creator, self.process, canonical(self.request)
+            check(self._event("HostDaemonIntent") == "IntentDurable")
+            self.host._current()  # Fresh peer/view after durable intent, before spawn.
+            child = self.process.start()
+            self.host._current()
+            value = json.loads(canonical({"daemon": asdict(child.inspect())}))
+            creator = self.host.journal.host_status()["operations"]["creator"]["response"][
+                "controller"
+            ]
+            response(self.host.plan.record(), self.request, creator, value)
+            check(self._event("HostDaemonKnown", value) == "ResponseDurable")
+            self.owner = OriginalDaemonCreator(self.creator, child, self.host.plan.scope)
+            self.owner_pin = self.owner
+            self.current()
+            return self.owner  # SAME existing creator, never another lock/accountant.
+
+    def current(self):
+        check(self.pid == os.getpid())
+        with self.lock:
+            self._local()
+            state = self._state()
+            check(
+                state is not None and state["response"] is not None and not state["stop_requested"]
+            )
+            check(self.process is not None and self.owner is not None)
+            assert self.process is not None and self.owner is not None
+            check(state["request"] == self.request == recorded(self.process))
+            self.host.install("parent")  # Known/current, NO new unit effect.
+            self.host.install("creator")
+            self.process.current()
+            check(
+                state["response"]
+                == json.loads(canonical({"daemon": asdict(self.process.daemon_handle.inspect())}))
+            )
+            check(
+                self.owner.creator is self.creator
+                and self.owner.daemon_handle is self.process.daemon_handle
+            )
+            self.owner.current()
+
+    def configure_gpu(self, node, creation_lease, policy, *, kernel=None):
+        """Same startup pins -> existing journal/kernel installer -> existing issuer.
+
+        Does not allocate/open/start. Root installation may affect future GPU
+        opens, so it still performs the existing permission/identity checks.
+        """
+        check(self.pid == os.getpid())
+        with self.lock:
+            self.current()
+            assert self.owner is not None
+            check(creation_lease.owner is self.owner)
+            check(node.handler.native.target.scope == self.host.plan.scope)
+            with self.owner.metadata:
+                if self.boundary is None:
+                    # Keep even after install failure; do not create another root owner.
+                    self.boundary = OriginalGPUKernelInstaller(
+                        node,
+                        creation_lease,
+                        self.host.manager.peer,
+                        self.host.root,
+                        self.host.groups["parent"],
+                        policy,
+                        kernel=kernel,
+                    )
+                    self.boundary.install()
+                else:
+                    check(policy == self.boundary.policy)
+                    if node.handler.native.target.sha256 == self.boundary.target.sha256:
+                        self.boundary.rebind(node)
+                        self.boundary.install()
+                self.current()
+                issuer = node.handler.authority.gpu_allocation_issuer
+                if issuer is not None:
+                    check(
+                        type(issuer) is OriginalGPUAllocationIssuer
+                        and issuer.creation_lease is creation_lease
+                    )
+                    check(issuer.custody.host_init is self.host.manager.peer)
+                    return issuer
+                custody = self.boundary.custody_for(creation_lease)
+                return OriginalGPUAllocationIssuer(node, custody)
+
+    def stop(self, *, timeout=10):
+        """Explicit original metadata daemon stop only, no physical GPU return."""
+        check(self.pid == os.getpid())
+        check(type(timeout) in {int, float} and 0 < timeout <= 60)
+        with self.lock:
+            self._local()
+            check(self.process is not None and self.process.child is not None)
+            assert self.process is not None
+            mutex = self.lock if self.owner is None else self.owner.metadata
+            with mutex:
+                if self.owner is not None:
+                    check(self.owner.gpu_claims is self.owner.gpu_claims_pin)
+                    check(not self.owner.gpu_claims and self.owner.gpu_boundary_installer is None)
+                state = self._state()
+                check(state is not None)
+                if state["exited"]:
+                    return state["exit_code"]
+                if state["stop_requested"]:
+                    # No repeat signal after unknown outcome, only original Popen/pidfd observation.
+                    return self._finish_stop()
+                origin = None
+                if state["response"] is None:
+                    check(self.owner is None)
+                    self.process._same_child()
+                    origin = {
+                        "origin_pid": self.process.child.pid,
+                        "pidfd_inode": self.process.raw_pin[1],
+                    }
+                else:
+                    # Owned stop is not new admission. PID1/current revocation
+                    # must not require a fresh service/source/GPU proof here.
+                    check(state["request"] == self.request == recorded(self.process))
+                    check(
+                        state["response"]
+                        == json.loads(canonical({"daemon": asdict(self.process.daemon_policy[1])}))
+                    )
+                    self.process._same_child()
+                check(self._event("HostDaemonStopIntent", origin) == "IntentDurable")
+                self.process.stop(timeout=timeout)
+                return self._finish_stop()
+
+    def _finish_stop(self):
+        check(self.process is not None and self.process.child is not None)
+        assert self.process is not None
+        self.process._same_child()
+        code = self.process.child.poll()
+        check(code is not None)
+        poll = select.poll()
+        poll.register(self.process.raw_pidfd, select.POLLIN)
+        check(poll.poll(0))  # Original held pidfd, never a PID lookup/adoption.
+        check(
+            self._event("HostDaemonExited", {"exit_code": code})
+            in {"ResponseDurable", "AlreadyRecorded"}
+        )
+        return code
+
+    def status(self):
+        self._local()
+        state = self._state()
+        return {
+            "plan_sha256": self.host.plan.sha256,
+            "daemon_response_retained": state is not None and state["response"] is not None,
+            "daemon_exit_retained": state is not None and state["exited"],
+            "unknown_request_outcome": self.host.journal.host_status()["unknown_request_outcome"],
+            "allocation_authority_verified": False,
+            "physical_release_verified": False,
+            "settlement_authorized": False,
+        }
+
+    def close(self):
+        check(self.pid == os.getpid())
+        with self.lock:
+            if self.closed:
+                return
+            self._local()
+            state = self._state()
+            check(
+                self.process is None
+                or self.process.child is None
+                or (state is not None and state["exited"])
+            )
+            if self.process is not None:
+                self.process.close()
+            if self.owner is not None:
+                self.owner.close()
+            if self.creator is not None:
+                self.creator.close()
+            self.closed = True
+            # Borrowed host/journal/manager and actual host units remain retained.
+
+
+def _configured(value, *, readonly):
+    """Closed independently supplied installation file, never HTTP/tenant input."""
+    from gpu_platform_evidence.allocation_lifecycle import NodeScope
+    from gpu_platform_evidence.node_observation import shape
+
+    from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
+    from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+    from gpu_platform_agent.runtime_gpu_host_daemon import request
+    from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan
+    from gpu_platform_agent.scoped_runc import DirectoryPin
+    from gpu_platform_agent.systemd_private_manager import (
+        PrivateManagerPolicy,
+        PrivateSystemdManager,
+    )
+
+    shape(value, "journal manager daemon")
+    shape(
+        value["journal"],
+        "directory registered items attempt_id pilot_target admission_receipt_sha256 admission_expected_subject",
+    )
+    shape(value["manager"], "manager_sha256 library library_sha256")
+    request(value["daemon"])
+    args = dict(value["journal"])
+    journal = S1InstallJournal(**args, read_only=readonly)
+    manager = host = None
+    try:
+        if readonly:
+            return journal, None, None, None
+        scope = NodeScope(*(journal.header[k] for k in ("cluster_uid", "node_uid", "boot_id")))
+        original, creator = ShimIdentity.inspect_kernel(1), ShimIdentity.inspect_kernel(os.getpid())
+        plan = GPUHostPlan(
+            scope,
+            journal.header["attempt_id"],
+            journal.header["manifest_digest"],
+            creator,
+            original,
+        )
+        policy = PrivateManagerPolicy(original=original, **value["manager"])
+        manager = PrivateSystemdManager(plan, policy)
+        host = OriginalGPUHostInstaller(journal, manager)
+        inputs = dict(value["daemon"])
+        inputs["prefix_pin"] = DirectoryPin(**inputs["prefix_pin"])
+        return journal, manager, host, inputs
+    except BaseException:
+        if host is not None:
+            host.close()
+        if manager is not None:
+            manager.close()
+        journal.close()
+        raise
+
+
+def main(argv=None):
+    """python -m ... --inspect/--serve PRIVATE_FILE; no config imports or discovery.
+
+    --serve supervises original daemon metadata only. An installation provider
+    must use the same session's configure_gpu for actual member/root/issuer wiring.
+    """
+    import signal
+    import sys
+
+    from gpu_platform_agent.nri_s1_pilot_admission import _private_json
+
+    argv = sys.argv[1:] if argv is None else argv
+    if argv == ["--help"]:
+        print(
+            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE; original S1/SELF/PID1; metadata supervision is not GPU authority"
+        )
+        return 0
+    journal = manager = host = runtime = None
+    previous = {}
+    try:
+        check(type(argv) is list and len(argv) == 2 and argv[0] in {"--inspect", "--serve"})
+        value = _private_json(argv[1], 131072, "original host startup")
+        journal, manager, host, inputs = _configured(value, readonly=argv[0] == "--inspect")
+        if argv[0] == "--inspect":
+            print(json.dumps(journal.host_status()))
+            return 0
+        stop = threading.Event()
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            previous[sig] = signal.signal(sig, lambda *_: stop.set())
+        runtime = OriginalGPUHostRuntime(host)
+        runtime.start(**inputs)
+        print(json.dumps(runtime.status()), flush=True)
+        while not stop.wait(0.2):
+            runtime.current()
+        runtime.stop()
+        runtime.close()
+        return 0
+    except Exception:
+        # Explicit owned setup abort, never a replacement child or GPU cleanup.
+        if (
+            runtime is not None
+            and runtime.process is not None
+            and runtime.process.child is not None
+        ):
+            try:
+                runtime.stop()
+                runtime.close()
+            except Exception:
+                pass  # Retained Unknown, no SIGKILL/adoption/claim release.
+        os.write(2, b"RuntimeGPUHostStartupUnavailable\n")
+        return 1
+    finally:
+        for sig, old in previous.items():
+            signal.signal(sig, old)
+        if host is not None:
+            host.close()
+        if manager is not None:
+            manager.close()
+        if journal is not None:
+            journal.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

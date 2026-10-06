@@ -190,6 +190,17 @@ class S1InstallJournal:
                 and head == digest({"previous_hash": before, "body": event}),
                 "S1InstallJournalCorrupt",
             )
+            if event.get("phase") in {
+                "HostDaemonIntent",
+                "HostDaemonKnown",
+                "HostDaemonStopIntent",
+                "HostDaemonExited",
+            }:
+                from gpu_platform_agent.runtime_gpu_host_daemon import event as daemon_event
+
+                daemon_event(event, host, self.header)
+                previous = head
+                continue
             if event.get("phase") in {"HostIntent", "HostKnown"}:
                 from gpu_platform_agent.runtime_gpu_host_plan import ROLES, response, validate
 
@@ -269,11 +280,73 @@ class S1InstallJournal:
         return {
             "event_head": head,
             "operations": copy.deepcopy(host),
-            "unknown_request_outcome": any(s["response"] is None for s in host.values()),
+            "unknown_request_outcome": self._host_unknown(host),
             "allocation_authority_verified": False,
             "physical_release_verified": False,
             "settlement_authorized": False,
         }
+
+    @staticmethod
+    def _host_unknown(host):
+        from gpu_platform_agent.runtime_gpu_host_daemon import unknown
+
+        return unknown(host)
+
+    def host_daemon_event(self, plan, request, phase, answer=None):
+        """Existing private S1 CAS; accepted process identity is not GPU rights."""
+        from gpu_platform_agent.runtime_gpu_host_daemon import event as daemon_event
+
+        check(not self.read_only, "S1InstallJournalReadOnly")
+        value = json.loads(
+            canonical(dict(phase=phase, plan=plan, request=request, response=answer))
+        )
+        check(
+            phase
+            in {"HostDaemonIntent", "HostDaemonKnown", "HostDaemonStopIntent", "HostDaemonExited"},
+            "S1HostDaemonPhaseInvalid",
+        )
+        check(phase != "HostDaemonIntent" or answer is None, "S1HostDaemonResponseConflict")
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            _, host, head = self._validate_full()
+            old = host.get("daemon")
+            if old is not None:
+                check(
+                    old["plan"] == value["plan"] and old["request"] == value["request"],
+                    "S1HostDaemonChanged",
+                )
+                if phase == "HostDaemonIntent":
+                    result = (
+                        "AlreadyRecorded"
+                        if old["response"] is not None
+                        else "UnknownRequestOutcome"
+                    )
+                elif phase == "HostDaemonKnown" and old["response"] is not None:
+                    check(old["response"] == value["response"], "S1HostDaemonResponseConflict")
+                    result = "AlreadyRecorded"
+                elif phase == "HostDaemonStopIntent" and old["stop_requested"]:
+                    check(value["response"] == old["stop_origin"], "S1HostDaemonResponseConflict")
+                    result = "AlreadyRecorded" if old["exited"] else "UnknownRequestOutcome"
+                elif phase == "HostDaemonExited" and old["exited"]:
+                    check(
+                        value["response"] == {"exit_code": old["exit_code"]},
+                        "S1HostDaemonResponseConflict",
+                    )
+                    result = "AlreadyRecorded"
+                else:
+                    result = None
+            else:
+                result = None
+            if result is None:
+                daemon_event(value, host, self.header)
+                self._append(value, head)
+                result = "IntentDurable" if phase.endswith("Intent") else "ResponseDurable"
+            self._validate_full()
+            self.c.commit()
+            return result
+        except BaseException:
+            self.c.rollback()
+            raise
 
     def _host_event(self, plan, role, answer, *, known):
         from gpu_platform_agent.runtime_gpu_host_plan import ROLES, response, validate
@@ -440,9 +513,8 @@ class S1InstallJournal:
             "manifest_digest": self.header["manifest_digest"],
             "event_head": head,
             "created_responses": sum(value["response"] is not None for value in states.values()),
-            "unknown_request_outcome": any(
-                value["response"] is None for value in [*states.values(), *host.values()]
-            ),
+            "unknown_request_outcome": any(value["response"] is None for value in states.values())
+            or self._host_unknown(host),
             "create_authorized": False,
             "rollback_authorized": False,
             **({"host_installation_pending": True} if host else {}),
@@ -462,9 +534,8 @@ class S1InstallJournal:
                 for row in self.items
                 if (key := _identity(row)) in states and states[key]["response"] is not None
             ],
-            "unknown_request_outcome": any(
-                value["response"] is None for value in [*states.values(), *host.values()]
-            ),
+            "unknown_request_outcome": any(value["response"] is None for value in states.values())
+            or self._host_unknown(host),
             **({"host_installation_pending": True} if host else {}),
         }
 
@@ -485,9 +556,8 @@ class S1InstallJournal:
             "event_head": head,
             "created": created,
             "created_responses": len(created),
-            "unknown_request_outcome": any(
-                value["response"] is None for value in [*states.values(), *host.values()]
-            ),
+            "unknown_request_outcome": any(value["response"] is None for value in states.values())
+            or self._host_unknown(host),
             **({"host_installation_pending": True} if host else {}),
         }
 

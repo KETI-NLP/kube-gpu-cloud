@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.393 original daemon owned 종료와 host 수명
+
+[설계](../../design/runtime-gpu-host-runtime-v0393.md)/[검증](../../evidence/runtime-gpu-host-runtime-v0393-2026-10-07.json).
+새 시작은 host 배치/current 뒤 original creator/child만 허용한다. 새 owner나 matching child로
+Unknown을 채택하지 않는다. private module inspect는 같은 S1 read-only이며 host 효과가 없다.
+owned metadata stop은 새로운 PID1/admission 없이 original held child/pidfd만 SIGTERM한다.
+GPU claim/root installer slot이 있으면 단순 stop을 거절하며 startup Unknown은 terminal abort 뒤에도 남는다.
+StopIntent/timeout은 재신호·SIGKILL·GPU 반환·Credit/slot 해제 권위가 아니다. 기존 host unit/PVC/raw는 보존한다.
+actual GET-only의 동일 UID/boot/Ready2/helper 재확인은 host unit/GPU/정산/RPO/RTO 수용이 아니다.
+첫 coarse assertion 거절 뒤 같은 scope 재확인이 통과했고 최초 정확한 원인은 미확정이다.
+FD의 inode/소유권/mode/nlink/size/mtime/ctime은 pin하고 읽기로 바뀔 수 있는 atime은 custody로 쓰지 않는다.
+새 /tmp PG/공식 offline 여정만 수행했으며 보존35DB 시작/migrate/접촉0·host/NET/RBAC/DB/Unknown 변경0다.
+다음 전체 owner/host 수명·정리 복구/운영 member 공급→실제 GPU·중앙 정산→동일 P2/P3/RC다.
+동일 승인 반복/일반 system.slice·whitelist·새 tenant/회계기 우회 없음·첫 배포판 미완료다.
+
 ## v0.380 actual READ ONLY와 로컬 client 결과의 분리
 
 [설계](../../design/runtime-product-client-budget-v0380.md)/[검증](../../evidence/runtime-product-client-budget-v0380-2026-10-06.json).
