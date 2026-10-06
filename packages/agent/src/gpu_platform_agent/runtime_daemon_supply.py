@@ -501,6 +501,12 @@ class OriginalDaemonOwner(_ListenerOwner):
                                 )
                             self._current()
                     held.inspect()
+                    # Idle metadata silence is not peer death, but a peer that
+                    # stops reading must not retain an ACK send/drain forever.
+                    # Restore the original reply IO bound ONLY after preparing
+                    # the SAME consumed attempt. Timeout never cancels native
+                    # work, reconnects/replays, or releases any reservation.
+                    channel.settimeout(5)
                     send(channel, reply, LIMIT)
                     held.inspect()
                     if operation == "finish":

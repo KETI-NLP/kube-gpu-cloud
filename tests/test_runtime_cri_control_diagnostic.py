@@ -83,10 +83,15 @@ def test_original_Go_CPU_Finish_diagnostic_is_sanitized_and_keeps_native_history
             setup, True, monkeypatch
         )
     else:
-        with pytest.raises(AssertionError):
+        with pytest.raises(AssertionError) as caught:
             launch.test_original_Go_CPU_source_Publish_same_launch_owner_and_post_mount_first_dispatch(
                 setup, True, monkeypatch
             )
+        # An earlier Begin/Publish/native failure is not the injected Finish
+        # failure. Preserve that first assertion instead of hiding it behind
+        # KeyError while reading a session that was never captured.
+        if "server" not in observed:
+            raise caught.value
     server = observed["server"]
     value = observed["diagnostic"]
     assert value == server.diagnostic()
@@ -122,6 +127,25 @@ def test_original_Go_CPU_Finish_diagnostic_is_sanitized_and_keeps_native_history
     assert launch.calls(setup["root"]) == ["create"]
     assert server.used and server.first.started and server.first.node is not None
     assert observed["receipt"] and observed["history"]
+
+
+@pytest.mark.parametrize("failure", ["original-origin", "finish-ack", "origin-close"])
+def test_earlier_source_assertion_not_hidden_by_missing_finish_session(monkeypatch, failure):
+    first = AssertionError("TEST earlier source failure, not the injected Finish failure")
+
+    def rejected(*_args, **_kwargs):
+        raise first
+
+    monkeypatch.setattr(
+        launch,
+        "test_original_Go_CPU_source_Publish_same_launch_owner_and_post_mount_first_dispatch",
+        rejected,
+    )
+    with pytest.raises(AssertionError) as caught:
+        test_original_Go_CPU_Finish_diagnostic_is_sanitized_and_keeps_native_history(
+            object(), monkeypatch, failure
+        )
+    assert caught.value is first
 
 
 @pytest.mark.parametrize(

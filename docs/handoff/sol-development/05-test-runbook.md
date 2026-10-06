@@ -1,5 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.377 ACK 전송 한계와 미해결 부하 실패
+
+[설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
+`/tmp/gp377.HJeo46qR`의 source1,210·원래 두 Popen handle/log/XML/terminal을 확인한다.
+새 ACK 시험3은 baseline3 assertion 실패/오류0, 보정 개발3 통과, 새 wheel-only 설치3 통과다.
+첫 fixture3 setup 오류·계측74/74·첫 관련240/241·집중14/14를 최종 관련 결과에 합산하지 않는다.
+최종 관련244 수집/실행·243 통과/1 실패·오류/skip0·모두 종료다. `supply.py:189`의 post-mount
+제어 완료 TEST10초 관측 실패이며 이번 Finish는 성공했다. 이전 Finish 거절과 구분하고 원래
+실패를 통과 재시도로 지우지 않는다.
+전체397파일9,786은 수집만·전수 실행/통과0다. Ruff/format1,041·제품 mypy515·보호63/11/45/
+native62/history를 확인했다. `/tmp/gp377offline.cisza3ev`의 공식 새 offline7/31/27/591·로컬
+API/CLI/worker 재시작6·dump/restore와 추가 kernel3은 합성 외부 원문/모의 runtime 기반이다.
+설치 이후 진단 TEST만 변경됐으며 제품/script/lock은 최종 byte와 같다. 실제 pilot/RC는 아니다.
+actual 접촉/변경0·retained35DB 사용0이며 최종 RC 전수는 실제 수용 후 고정 source에서 수행한다.
+
 ## v0.375 제한 프로파일 최종 kernel/설치 회귀
 
 [설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).

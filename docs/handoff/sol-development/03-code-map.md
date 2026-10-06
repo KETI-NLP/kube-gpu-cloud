@@ -1,5 +1,19 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.377 metadata ACK 전송 한계 지도
+
+[설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
+`runtime_daemon_supply.OriginalDaemonOwner.handle`은 각 reply send 직전에만 기존5초 timeout을
+복원한다. 성공 reply 뒤 idle receive=None·원래 held peer/member/current/lease/sequence는 유지한다.
+Prepare/Finish 소비·불변 원문 보존 뒤 IO 유실을 기존 unavailable로 처리하며 재접속·replay/
+native 취소·중앙 예약/Credit/호출 slot 해제 없음이다. Go metadata60/native control5는 보존한다.
+새 `test_runtime_daemon_reply_budget.py`3건은 idle5.2초/Current·Finish reply bounds·kernel queue
+backpressure의 실제 timeout·동일 원래 peer/리스너/member 재시작 거절/원문·claim 보존을 검증한다.
+baseline3건은 실패·보정 초기3건과 설치 wheel-only3건은 통과했다. 이전 Finish/Publish 원인 해결이나
+actual Source/LWS/GPU 수용으로 해석하지 않는다. 새 diagnostic protocol/상태 권위는 없다.
+`test_runtime_cri_control_diagnostic.py`는 미수집 세션의 KeyError로 먼저 발생한 assertion을
+가리지 않으며 세 Finish 주입 경로의 순수3건이 원래 assertion 객체 전달을 검증한다.
+
 ## v0.375 daemon CNI 실행 envelope 지도
 
 [설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).

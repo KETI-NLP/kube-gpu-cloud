@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.377 메시지 사이 생명주기와 응답 전송의 분리
+
+[설계](runtime-daemon-reply-budget-v0377.md)/[검증](../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
+accepted metadata의 idle silence는 계속 무기한 허용하지만 각 ACK send에는 원래5초 한계를
+복원한다. 읽기를 멈춘 peer의 무한 drain만 방지하며 native 취소/lease 연장/재접속·replay/
+Unknown·Credit·중앙 slot 해제는 없다. 별도 계측으로 확인한 결함이며 이전 Finish/최초 Publish
+실패의 원인 해결이라고 단정하지 않는다. baseline3 실패·보정/설치 각각3 통과를 보존한다.
+기존 TEST는 더 앞선 assertion을 KeyError로 가리지 않게 보정하고 순수 거절3을 추가했다.
+관련 부하 실패는 여전히 필수 미완료이며 전체9,786은 수집만이다. 실제/권한/DB/Unknown 변경0다.
+같은 host 승인은 반복하지 않으며 자동 검토에서 거절된 추가 NET 생성은 우회하지 않는다.
+다음 P1-O3 부하 원인 → 원래 source/Owned/current·제한 actual CNI → same CPU/GPU → P2/P3/RC다.
+
 ## v0.376 환경 확인과 실패의 원인 미확정 보존
 
 [설계](runtime-cni-preflight-load-v0376.md)/[검증](../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).

@@ -1,5 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.377 우선 구현과 미해결 부하 실패
+
+[설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
+idle receive None과 각 ACK send5초를 분리하는 최소 제품 보정·baseline3 실패/보정3 통과/
+설치3 통과·진단의 최초 assertion 보존 순수3건을 추가했다. 중앙/권위/회계/native는 유지한다.
+최종 관련244 수집/실행·243 통과/1 실패·오류/skip0·모두 종료다. Finish는 성공했고 이후
+post-mount 제어 완료의 TEST10초 관측 실패(`supply.py:189`)다. 이전 Finish 거절과 같다고
+단정하지 않는다. 관련 전부 통과/부하 해결이 아니다.
+전체9,786은 수집만·제품 mypy515/format1,041·보호 자료 보존·fresh offline 공식 로컬 여정/
+복구는 모의 runtime/합성 외부 원문이다. actual 접촉/변경0·첫 배포판 미완료다.
+다음 **P1-O3**: 이전 Finish/최초 Publish와 새 post-mount 관측 실패 단계 계측·원인 확정·최소
+보정과 실패/경쟁/재시작 회귀를 수행한다. 성공할 때까지 재시도하거나 현재성 조건을 완화하지 않는다.
+이후 원래 적격 독립 source/Owned/current 중앙 복구·환경/추가 NET 검토 충족 뒤 제한 actual
+CNI/plugin/caller/service/lease/native/OS → same actual CPU/GPU 비영 중앙 정산/멀티노드 →
+동일 P2 공식 사용자 여정 → actual P3/RPO/RTO/고정 RC다. Unknown/새 DB·tenant 우회 없음이다.
+
 ## v0.376 우선 진단 / 제품 v0.375 유지
 
 [설계](../../design/runtime-cni-preflight-load-v0376.md)/[검증](../../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).

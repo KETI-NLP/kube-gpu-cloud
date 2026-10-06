@@ -1,4 +1,26 @@
-# v0.376 현재 진단 — CNI preflight·병렬 Finish 실패 보존
+# v0.377 현재 구현 — ACK 무한대기 보정·제어 완료 관측 실패
+
+2026-10-06 KST, 기준 `66c4626`, 개발 제품 v0.377, DB schema062.
+[설계](runtime-daemon-reply-budget-v0377.md)/[검증](../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
+기존 idle receive None이 후속 ACK send에도 남는 결함을 확인해 각 send 직전에만 기존5초를
+복원했다. idle 생명주기·native·현재 권한/lease/CAS·회계는 그대로다. 재접속·replay·Unknown/
+Credit·중앙 slot 해제 없음이다. 이전 병렬 Finish/최초 Publish 원인의 해결은 아니다.
+새 ACK3은 baseline3 실패, 개발3 통과·새 wheel-only3 통과다. 첫 관련240/241의 KeyError가
+앞선 assertion을 가리는 TEST를 보정하고 순수 거절3을 추가했다. 원래 실패 raw를 보존한다.
+고정 source1,210/관련12파일 **244 수집/실행·243 통과·1 실패**·오류/skip0·원래 모두 종료다.
+5.2초 사례의 Finish는 성공했고 이후 post-mount 제어 완료의 TEST10초 관측 한계에서 실패했다
+(`supply.py:189`, active1/completed0/rejected0/first_started=True). 이전 Finish 거절과 동일 원인
+으로 단정하지 않는다. 전체 관련 통과/부하 해결/RC 아님·전체397파일9,786은 수집만이다.
+Ruff/format1,041·제품 mypy515·보호63/11/45/native62/history를 확인했다. fresh offline7/31/27/
+591·공식 로컬 API/CLI/worker 재시작6·dump/restore는 모의 runtime/합성 외부 증거다.
+실제 pilot 접촉/host/network/권한/DB/Unknown 변경0·보존35DB 사용0·첫 배포판 미완료다.
+actual image350/payload9b8e9c8/pair365·마지막 중앙11:35:49 UTC 적격0/Unknown1은 이전 이력이다.
+다음 **P1-O3** 이전 Finish/최초 Publish 및 새 제어 완료 관측 실패 원인·최소 보정/회귀 → 원래 적격
+source/Owned/current 복구·환경/추가 NET 검토 충족 뒤 제한 actual CNI/native 연결 → same LWS
+CPU/GPU 비영 중앙 정산/멀티노드 → 동일 P2 공식 여정 → actual P3/RPO/RTO/고정 RC다.
+같은 host 승인 반복/Unknown 강제 해제/새 tenant·DB 우회/선택 기능 없음이다.
+
+# v0.376 이력 — CNI preflight·병렬 Finish 실패 보존
 
 2026-10-06 KST, 제품 `114d643`/v0.375 유지, DB schema062.
 [설계](runtime-cni-preflight-load-v0376.md)/[검증](../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).

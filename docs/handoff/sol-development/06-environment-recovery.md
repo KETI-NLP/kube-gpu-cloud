@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.377 ACK 유실의 정리와 실제 권한 경계
+
+[설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
+metadata peer가 읽기를 멈춘 ACK 전송만 기존5초로 제한한다. accepted idle silence는 무제한이며
+native work/실행 기한·Go metadata60·중앙 회계는 바꾸지 않는다. timeout 뒤 소비한 SAME member/
+원문/claim·재시작 거절을 유지한다. TEST peer socket close는 fixture 정리이지 physical fence가 아니다.
+이번 actual 접촉/host/network/DB DML/Unknown 변경0이다. 추가 NET/Pod 범위 자동 검토 거절은
+우회하지 않았고 기존 privileged helper로 CNI를 실행하지 않았다. actual image350/payload9b8e9c8/
+pair365·보존35DB/SQL/lock·역사 raw를 유지한다. 새 /tmp offline 여정/복구는 모의 runtime/합성
+external proof이며 actual RPO/RTO/CPU/GPU/중앙 수용이 아니다. 다음은 원래 적격 source/Owned/
+현재 중앙 복구·추가 범위 승인 후 현재 환경/실제 제한 CNI·same CPU/GPU → 동일 P2/P3/RC다.
+
 ## v0.375 TEST namespace와 실제 CNI 영향 구분
 
 [설계](../../design/runtime-daemon-cni-privilege-v0375.md)/[검증](../../evidence/runtime-daemon-cni-privilege-v0375-2026-10-06.json).

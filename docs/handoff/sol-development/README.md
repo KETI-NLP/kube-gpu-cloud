@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 진단 v0.376 / 제품 v0.375 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+**현재 개발 v0.377 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-daemon-reply-budget-v0377.md)/[검증](../../evidence/runtime-daemon-reply-budget-v0377-2026-10-06.json).
+원래 metadata idle 생명주기는 유지하고 후속 ACK의 무한 send만 기존5초로 제한했다.
+새 회귀 baseline3 실패·개발3/설치3 통과·진단 최초 assertion 보존 순수3건을 추가했다.
+최종 관련244 수집/실행·243 통과/1 실패·오류/skip0·모두 종료다. 이번 Finish는 성공했고
+이후 post-mount 제어 완료의 TEST10초 관측 실패다. 이전 Finish 거절 원인 해결은 미확정이다.
+전체397파일9,786은 수집만·mypy515/format1,041·fresh offline7/31/27/591 공식 로컬 여정/
+복구는 실제 pilot/RC가 아니다. actual 접촉/host/network/DB/Unknown 변경0·보호 자료 유지다.
+다음 P1-O3 동일 original 부하 원인/최소 보정 → source/Owned/current·허용 actual CNI →
+same CPU/GPU → 동일 P2/P3/RC다. 첫 배포판 미완료·회계 중복/Unknown·DB 우회 없음이다.
+
+**이력 진단 v0.376 / 제품 v0.375 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
 
 [설계](../../design/runtime-cni-preflight-load-v0376.md)/[검증](../../evidence/runtime-cni-preflight-load-v0376-2026-10-06.json).
 실제 고정 환경/설치 Python pidfd 지원·server dry-run을 확인했다. 추가 NET 권한의 임시 Pod
