@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 개발 v0.353 / actual image v0.350:**
+**최신 개발 v0.354 / actual 마지막 image v0.350:**
+
+[설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).
+실제 CRI 호출/build·설치 신원·원래 image/CNI·불확실 보존의 로컬 구현을 완료했다. 실제 runtime 설치/
+full CPU/native/OS/GPU는 미수용이다. 관련461/461/461·native78/78·별도 original helper1/1·두 architecture
+실제 offline pair를 검증했고 전체9,399는 수집만이다. 상세 실패/보정/source 고정/보존은 검증을 따른다.
+
+다음 P1-O3은 **원래 CNI metadata·승인 image/rootfs의 실제 설치 입력 연결과 전용 sole-creator
+설치**다. 사전 고정 경로와 실제 CNI 생성 시점을 연결하고 full CPU/native·absolute OS·단절/전체
+manager crash/Root 복원·철회/경쟁/부하를 수용한다. 이후 실제 GPU allocation/fence/Open·같은 사용자
+LWS 비영 중앙 정산·멀티노드 결과/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker 여정 →
+P3 실제 장애/복구/RPO/RTO·고정 전체 RC다. 첫 팀 배포판 미완료·기존 같은 승인 반복 없음이다.
+
+
+**v0.353 이력 / actual image v0.350:**
 
 [설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
 P1-O3의 인증된 pre-store 전달을 기존 kernel/enrollment/중앙 경로로 구현했다. 신규 CPU 이름만 명시하며

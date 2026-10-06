@@ -10,9 +10,11 @@ import (
 	"os"
 
 	"github.com/containerd/containerd/api/types/runc/options"
+	containerd "github.com/containerd/containerd/v2/client"
 	"github.com/containerd/containerd/v2/core/containers"
 	"github.com/containerd/containerd/v2/pkg/namespaces"
 	"github.com/containerd/typeurl/v2"
+	imagespec "github.com/opencontainers/image-spec/specs-go/v1"
 	"gpu-platform-runtime-native/crihook"
 	"gpu-platform-runtime-native/ociproducer"
 )
@@ -29,7 +31,18 @@ func main() {
 		}
 		ctx := namespaces.WithNamespace(context.Background(), "k8s.io")
 		policy := crihook.OriginalCreatePolicy{Role: crihook.CPUSandbox, Options: &options.Options{BinaryName: "/usr/bin/gpu-platform-runtime-cri", Root: "/run/gp-fixture"}}
-		opt, err := ociproducer.FetchOriginalSandboxSpec(ctx, q["root"], q["cid"], q["pod_uid"], q["member_sha256"], policy)
+		var opt containerd.NewContainerOpts
+		var err error
+		if q["installed"] == "true" {
+			var image imagespec.Image
+			if json.Unmarshal([]byte(q["image"]), &image) != nil {
+				out.Encode(map[string]interface{}{"rejected": true})
+				continue
+			}
+			opt, err = ociproducer.FetchInstalledOriginalSandboxSpec(ctx, q["root"], q["cid"], q["pod_uid"], policy, image, q["network"])
+		} else {
+			opt, err = ociproducer.FetchOriginalSandboxSpec(ctx, q["root"], q["cid"], q["pod_uid"], q["member_sha256"], policy)
+		}
 		if err != nil {
 			out.Encode(map[string]interface{}{"rejected": true})
 			continue

@@ -1,5 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.354 영향·불확실 복구 경계
+
+[설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).
+실제 host/node/runtime/helper/RBAC/Secret/PVC/managed DB/GPU 변경0·보존35DB 기동/migrate0다.
+기존 record v1/wire는 보존하고 명시 v2 member reference만 추가했다. strict v1 reader를 위해 새 raw를
+trim/재서명하지 않으며 v2 조사/정리 도구를 보존한다. 전용 CRI 실패는 기존 원문/metadata/CNI/name/lease를
+보존하고 기존 current/journal의 승인 정리를 사용한다. 이것은 native/fence/물리 반환 권한이 아니다.
+Source CNI 설치 입력과 실제 sole creator 도입은 남으며 host 영향/복구를 승인된 격리 pilot와 대조한다.
+같은 승인 반복·timeout/404/exit/ACK에 의한 Unknown/Credit/slot 해제는 없다.
+
+
 ## v0.353 영향/복구 경계
 
 [설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).

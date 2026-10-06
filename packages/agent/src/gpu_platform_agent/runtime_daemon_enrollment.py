@@ -36,6 +36,7 @@ from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-runtime-daemon-enrollment/v1"
 RECORD_PROFILE = "gpu-platform-runtime-daemon-enrollment-client/v1"
+PRODUCER_RECORD_PROFILE = "gpu-platform-runtime-daemon-enrollment-client/v2"
 
 
 class EnrollmentError(ValueError):
@@ -308,12 +309,18 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                 check(hashlib.sha256(file_bytes(fd, LIMIT)).hexdigest() == hash_)
 
     def client_record(self, namespace):
+        from gpu_platform_agent.runtime_sandbox_source import OriginalSandboxSourcePlan
+
         check(namespace == "k8s.io")
-        return transport_peer_record(self, self.creator) | {
+        record = transport_peer_record(self, self.creator) | {
             "profile": RECORD_PROFILE,
             "namespace": namespace,
             "pod_uid": self.plan.pod_uid,
         }
+        if type(self.plan) is OriginalSandboxSourcePlan and self.plan.producer is not None:
+            record["profile"] = PRODUCER_RECORD_PROFILE
+            record["member_sha256"] = self.plan.preparation.target.sha256
+        return record
 
     def publish(self):
         check(self.owner_pid == os.getpid())

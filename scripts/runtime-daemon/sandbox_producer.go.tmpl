@@ -1,0 +1,23 @@
+// Original CPU pre-store input. Installed declaration, never incoming OCI/annotations.
+package podsandbox
+
+import (
+	"context"
+
+	"github.com/containerd/containerd/api/types/runc/options"
+	containerd "github.com/containerd/containerd/v2/client"
+	"github.com/containerd/typeurl/v2"
+	imagespec "github.com/opencontainers/image-spec/specs-go/v1"
+	"gpu-platform-runtime-native/crihook"
+	"gpu-platform-runtime-native/daemonport"
+	"gpu-platform-runtime-native/ociproducer"
+)
+
+func originalSandboxSpec(ctx context.Context, runtimeName, id, podUID string, nativeOptions typeurl.Any, image imagespec.Image, networkNamespace string) (result containerd.NewContainerOpts, err error) {
+	if runtimeName != crihook.OriginalRuntime { return nil, nil } // Ordinary runtime unchanged.
+	defer func() { if recover()!=nil {result,err=nil,daemonport.Rejected} }()
+	decoded:=new(options.Options)
+	if ctx==nil || ctx.Err()!=nil || nativeOptions==nil || len(nativeOptions.GetValue())>32768 || typeurl.UnmarshalTo(nativeOptions,decoded)!=nil {return nil,daemonport.Rejected}
+	result,err=ociproducer.FetchInstalledOriginalSandboxSpec(ctx,daemonport.SupplyRoot,id,podUID,crihook.OriginalCreatePolicy{Role:crihook.CPUSandbox,Options:decoded},image,networkNamespace)
+	if err!=nil {return nil,daemonport.Rejected};return result,nil
+}

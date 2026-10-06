@@ -18,6 +18,11 @@ PIN = "487e2f78b4ae51b0163f35e48d006e7a889b4a6d3ea86e1bcf8530b5a25a3f35"
 SHIM_MANAGER_PIN = "433afde961e2962a2d6591c732d9007db6f212596bd2bf87eca652898152496e"
 RUNC_MANAGER_PIN = "1ab35edc7838f4eb4b7f1f5883fd59bb01ed84a88b05719f915812f185416b15"
 PROFILE = "gpu-platform-original-daemon-supply-overlay/v3"
+SANDBOX_PROFILE = "gpu-platform-original-daemon-supply-overlay/v4"
+SANDBOX_CONTROLLER_PIN = "3fb84d93c4f5b3e31e881157570575dc2815d7815691293b8cc3afb58c035017"
+SANDBOX_RUN_PIN = "ba0d0a6a049b356bdded61d25be67f1e0ad605c0c7365b39ddf7d7a6205c8a87"
+UPSTREAM_MOD_PIN = "1f56ddd86b30470cd8320732df855b074275b9668645a62de7723a69a9cf7931"
+UPSTREAM_SUM_PIN = "4325a12a9bfacb855e8eefc95485cddba37dc75097c2254534d5b798b729b12c"
 
 
 class OverlayError(ValueError):
@@ -121,10 +126,25 @@ def transform(raw):
     return source.encode()
 
 
-def generate(upstream, output, go, *, project_root=None):
+def generate(upstream, output, go, *, project_root=None, sandbox_producer=False):
     repo = Path(project_root) if project_root else Path(__file__).resolve().parents[1]
     upstream, output, go = Path(upstream), Path(output), Path(go)
     check(all(p.is_absolute() for p in (upstream, output, go)))
+    check(type(sandbox_producer) is bool)
+    sandbox_files = {}
+    if sandbox_producer:
+        controller = upstream / "internal/cri/server/podsandbox/sandbox_run.go"
+        run = upstream / "internal/cri/server/sandbox_run.go"
+        helper = repo / "scripts/runtime-daemon/sandbox_producer.go.tmpl"
+        check(not (controller.parent / "sandbox_producer.go").exists())
+        sandbox_files = {
+            "sandbox_controller.go": (
+                controller,
+                transform_sandbox_controller(controller.read_bytes()),
+            ),
+            "sandbox_run.go": (run, transform_sandbox_run(run.read_bytes())),
+            "sandbox_producer.go": (controller.parent / "sandbox_producer.go", helper.read_bytes()),
+        }  # ALL pinned inputs checked before any generation write.
     original = upstream / "core/runtime/v2/task_manager.go"
     check(upstream.name == "v2@v2.2.3")
     check(not (upstream / "core/runtime/v2/task_manager_supply.go").exists())
@@ -136,12 +156,34 @@ def generate(upstream, output, go, *, project_root=None):
     template = repo / "scripts/runtime-daemon/task_manager_supply.go.tmpl"
     bridge = template.read_bytes()
     # Separate pinned daemon build view, never the original native Go manifests.
-    build_root = repo / "packages/agent/native/daemonport"
+    build_root = (
+        repo / "packages/agent/native" / ("ociproducer" if sandbox_producer else "daemonport")
+    )
     build_mod = (build_root / "build.mod").read_bytes()
     build_sum = (build_root / "build.sum").read_bytes()
     check(
         b"replace " not in build_mod and b"github.com/containerd/containerd/v2 v2.2.3" in build_mod
     )
+    upstream_mod = upstream_sum = None
+    if sandbox_producer:
+        # The actual daemon imports the complete original CRI dependency graph,
+        # not just the producer library. Derive a separate pinned build view;
+        # never repair/tidy any original project or upstream manifest in place.
+        upstream_mod = (upstream / "go.mod").read_bytes()
+        upstream_sum = (upstream / "go.sum").read_bytes()
+        check(sha(upstream_mod) == UPSTREAM_MOD_PIN and sha(upstream_sum) == UPSTREAM_SUM_PIN)
+        check(upstream_mod.startswith(b"module github.com/containerd/containerd/v2\n"))
+        build_mod = (
+            upstream_mod.replace(
+                b"module github.com/containerd/containerd/v2\n",
+                b"module gpu-platform-runtime-native\n",
+                1,
+            )
+            + b"\nrequire github.com/containerd/containerd/v2 v2.2.3\n"
+        )
+        build_sum = (
+            b"\n".join(sorted(set(build_sum.splitlines() + upstream_sum.splitlines()))) + b"\n"
+        )
     check(output.resolve() == output and not output.exists())
     output.mkdir(mode=0o700)
     check(stat.S_IMODE(output.stat().st_mode) == 0o700 and output.stat().st_uid == os.getuid())
@@ -151,6 +193,8 @@ def generate(upstream, output, go, *, project_root=None):
     supply.write_bytes(bridge)
     shim_manager.write_bytes(shim_body)
     runc_manager.write_bytes(runc_body)
+    for name, (_, raw) in sandbox_files.items():
+        (output / name).write_bytes(raw)
     subprocess.run(
         [
             str(go.parent / "gofmt"),
@@ -159,6 +203,7 @@ def generate(upstream, output, go, *, project_root=None):
             str(supply),
             str(shim_manager),
             str(runc_manager),
+            *(str(output / name) for name in sandbox_files),
         ],
         check=True,
         capture_output=True,
@@ -169,6 +214,9 @@ def generate(upstream, output, go, *, project_root=None):
         str(shim_original): str(shim_manager),
         str(runc_original): str(runc_manager),
     }
+    replacement.update(
+        {str(original): str(output / name) for name, (original, _) in sandbox_files.items()}
+    )
     (output / "overlay.json").write_text(json.dumps({"Replace": replacement}, indent=2) + "\n")
     (output / "build.mod").write_bytes(
         build_mod
@@ -176,7 +224,7 @@ def generate(upstream, output, go, *, project_root=None):
     )
     (output / "build.sum").write_bytes(build_sum)
     manifest = {
-        "profile": PROFILE,
+        "profile": SANDBOX_PROFILE if sandbox_producer else PROFILE,
         "containerd": "v2.2.3",
         "original_task_manager_sha256": PIN,
         "original_shim_manager_sha256": SHIM_MANAGER_PIN,
@@ -211,8 +259,116 @@ def generate(upstream, output, go, *, project_root=None):
         "source_is_allocation_fence_or_physical_release": False,
         "actual_installation_or_GPU_accepted": False,
     }
+    if sandbox_producer:
+        manifest.update(
+            original_upstream_mod_sha256=sha(upstream_mod),
+            original_upstream_sum_sha256=sha(upstream_sum),
+            complete_pinned_original_CRI_dependency_view=True,
+            original_sandbox_controller_sha256=SANDBOX_CONTROLLER_PIN,
+            original_sandbox_run_sha256=SANDBOX_RUN_PIN,
+            original_sandbox_producer_template_sha256=sha(sandbox_files["sandbox_producer.go"][1]),
+            transformed_sandbox_controller_sha256=sha(
+                (output / "sandbox_controller.go").read_bytes()
+            ),
+            transformed_sandbox_run_sha256=sha((output / "sandbox_run.go").read_bytes()),
+            sandbox_producer_sha256=sha((output / "sandbox_producer.go").read_bytes()),
+            explicit_original_CPU_pre_store_CRI_producer=True,
+            member_reference_from_same_installed_record_not_user_annotation=True,
+            original_image_program_and_CNI_match_before_snapshot_store=True,
+            dedicated_failure_retains_original_outer_CNI_lease_name_metadata=True,
+            actual_CRI_or_sole_creator_installation_accepted=False,
+        )
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
+
+
+def transform_sandbox_controller(raw):
+    check(type(raw) is bytes and sha(raw) == SANDBOX_CONTROLLER_PIN)
+    source = raw.decode()
+    marker = '\tlabels["oci_runtime_type"] = ociRuntime.Type\n'
+    check(source.count(marker) == 1)
+    source = source.replace(
+        marker,
+        marker
+        + """
+	// Independently installed original CPU policy, before directory/snapshot/store effects.
+	originalSandboxOCI, err := originalSandboxSpec(ctx, ociRuntime.Type, id, config.GetMetadata().GetUid(), podSandbox.Runtime.Options, image.ImageSpec, metadata.NetNSPath)
+	if err != nil { return cin, err }
+	defer func() {
+		if retErr != nil && originalSandboxOCI != nil {
+			retErr = errors.Join(retErr, CleanupErr{errors.New("RuntimeOriginalSandboxRetained")})
+		}
+	}()
+""",
+    )
+    marker = "\t\tcontainerd.WithSpec(spec, specOpts...),\n"
+    check(source.count(marker) == 1)
+    source = source.replace(marker, "")
+    marker = "\t\tcontainerd.WithContainerLabels(sandboxLabels),"
+    check(source.count(marker) == 1)
+    source = source.replace(
+        marker,
+        """	}
+	if originalSandboxOCI == nil { opts = append(opts, containerd.WithSpec(spec, specOpts...)) }
+	opts = append(opts,
+"""
+        + marker,
+    )
+    marker = "\t\tcontainerd.WithRuntime(ociRuntime.Type, podSandbox.Runtime.Options),\n\t}\n"
+    check(source.count(marker) == 1)
+    source = source.replace(
+        marker,
+        """		containerd.WithRuntime(ociRuntime.Type, podSandbox.Runtime.Options),
+	)
+	if originalSandboxOCI != nil { opts = append(opts, originalSandboxOCI) }
+""",
+    )
+    marker = "if retErr != nil && cleanupErr == nil {"
+    check(source.count(marker) == 5)
+    source = source.replace(marker, marker[:-1] + "&& originalSandboxOCI == nil {")
+    marker = '\tlog.G(ctx).WithField("podsandboxid", id).Debugf("sandbox container spec: %#+v", spew.NewFormatter(spec))'
+    check(source.count(marker) == 1)
+    return source.replace(marker, "\tif originalSandboxOCI == nil {\n" + marker + "\n\t}").encode()
+
+
+def transform_sandbox_run(raw):
+    check(type(raw) is bytes and sha(raw) == SANDBOX_RUN_PIN)
+    source = raw.decode()
+    marker = "\tvar cleanupErr error\n"
+    check(source.count(marker) == 1)
+    source = source.replace(marker, marker + "\toriginalSandboxAttempt := false\n")
+    marker = "\tsandboxInfo.Runtime.Name = ociRuntime.Type\n"
+    check(source.count(marker) == 1)
+    source = source.replace(
+        marker,
+        '\toriginalSandboxAttempt = ociRuntime.Type == "io.containerd.gpu-platform.v1"\n' + marker,
+    )
+    marker = "if retErr != nil && cleanupErr == nil {"
+    check(source.count(marker) == 4)
+    source = source.replace(marker, marker[:-1] + "&& !originalSandboxAttempt {")
+    marker = "if retErr != nil {"
+    check(source.count(marker) == 2)
+    source = source.replace(marker, "if retErr != nil && !originalSandboxAttempt {")
+    marker = "\t// XXX: What we really want here is to call controller.Platform()"
+    check(source.count(marker) == 1)
+    source = source.replace(
+        marker,
+        """	// Retain uncertainty in the ORIGINAL CRI store, not a second authority journal.
+	// Installed current/journal recovery owns cleanup; no timeout/default replay.
+	defer func() {
+		if retErr != nil && originalSandboxAttempt && cleanupErr == nil {
+			cleanupErr = errors.New("RuntimeOriginalSandboxRetained")
+			_ = sandbox.Status.Update(func(status sandboxstore.Status) (sandboxstore.Status, error) {
+				status.State = sandboxstore.StateUnknown
+				return status, nil
+			})
+		}
+	}()
+
+"""
+        + marker,
+    )
+    return source.encode()
 
 
 def transform_shim_manager(raw):
@@ -303,7 +459,7 @@ def build_pair(root, go, architecture):
     check(root.stat().st_uid == os.getuid() and stat.S_IMODE(root.stat().st_mode) == 0o700)
     manifest = json.loads((root / "manifest.json").read_bytes())
     check(
-        manifest["profile"] == PROFILE
+        manifest["profile"] in {PROFILE, SANDBOX_PROFILE}
         and manifest["paired_daemon_and_shim_must_use_same_overlay"] is True
     )
     fields = {
@@ -315,6 +471,14 @@ def build_pair(root, go, architecture):
         "shim_manager.go": "transformed_shim_manager_sha256",
         "runc_manager_linux.go": "transformed_runc_manager_sha256",
     }
+    if manifest["profile"] == SANDBOX_PROFILE:
+        fields.update(
+            {
+                "sandbox_controller.go": "transformed_sandbox_controller_sha256",
+                "sandbox_run.go": "transformed_sandbox_run_sha256",
+                "sandbox_producer.go": "sandbox_producer_sha256",
+            }
+        )
     inputs = {name: sha((root / name).read_bytes()) for name in fields}
     check(all(inputs[name] == manifest[key] for name, key in fields.items()))
     manifest_raw = (root / "manifest.json").read_bytes()
@@ -400,11 +564,14 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--go", type=Path, required=True)
     parser.add_argument("--build-architecture", choices=["amd64", "arm64"], nargs="+")
+    parser.add_argument("--original-sandbox-producer", action="store_true")
     args = parser.parse_args()
     try:
         if args.build_architecture:
             check(len(set(args.build_architecture)) == len(args.build_architecture))
-        manifest = generate(args.upstream, args.output, args.go)
+        manifest = generate(
+            args.upstream, args.output, args.go, sandbox_producer=args.original_sandbox_producer
+        )
         if args.build_architecture:
             for architecture in args.build_architecture:
                 build_pair(args.output, args.go, architecture)

@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.354 실제 생성 호출 연결
+
+[설계](runtime-sandbox-cri-producer-v0354.md)/[검증](../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).
+원래 source/current/중앙 회계를 재사용해 실제 CRI pre-snapshot 호출과 설치 신원을 연결한다.
+기존 승인 조건 삭제·incoming 승인값 채택·새 journal/회계 대신 exact original 입력과 기존 Unknown을
+보존한다. optional overlay/default 호환과 실제 offline 두 architecture pair를 검사했으며 실제 설치는 남는다.
+
+다음 P1-O3은 **원래 CNI metadata·승인 image/rootfs의 실제 설치 입력 연결과 전용 sole-creator
+설치**다. 사전 고정 경로와 실제 CNI 생성 시점을 연결하고 full CPU/native·absolute OS·단절/전체
+manager crash/Root 복원·철회/경쟁/부하를 수용한다. 이후 실제 GPU allocation/fence/Open·같은 사용자
+LWS 비영 중앙 정산·멀티노드 결과/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker 여정 →
+P3 실제 장애/복구/RPO/RTO·고정 전체 RC다. 첫 팀 배포판 미완료·기존 같은 승인 반복 없음이다.
+
+
 ## v0.353 생성 전 전달 연결
 
 [설계](runtime-sandbox-oci-transport-v0353.md)/[검증](../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).

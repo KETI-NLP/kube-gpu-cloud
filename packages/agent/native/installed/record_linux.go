@@ -19,6 +19,7 @@ import (
 const Root = "/var/lib/gpu-platform/runtime-custody/native-launch"
 const Profile = "gpu-platform-runtime-cri-launch-client/v1"
 const EnrollmentRecordProfile = "gpu-platform-runtime-daemon-enrollment-client/v1"
+const SandboxProducerRecordProfile = "gpu-platform-runtime-daemon-enrollment-client/v2"
 
 var rejected = errors.New("RuntimeInstalledLaunchRejected")
 var cidPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
@@ -45,7 +46,8 @@ type Record struct {
 	Namespace            string    `json:"namespace"`
 	ContainerID          string    `json:"container_id,omitempty"`
 	Bundle               string    `json:"bundle,omitempty"`
-	PodUID               string    `json:"pod_uid,omitempty"` // enrollment routing ONLY, never an execution CID
+	PodUID               string    `json:"pod_uid,omitempty"`       // enrollment routing ONLY, never an execution CID
+	MemberSHA256         string    `json:"member_sha256,omitempty"` // installer CPU reference, NOT authority
 	Endpoint             string    `json:"endpoint"`
 	Parent               Pin       `json:"parent"`
 	Socket               SocketPin `json:"socket"`
@@ -136,11 +138,21 @@ func decode(raw []byte, record *Record) error {
 	if d.Decode(&object) != nil || !noNull(object) {
 		return rejected
 	}
-	if object["profile"] == EnrollmentRecordProfile {
-		if len(object) != 11 || object["pod_uid"] == nil || object["container_id"] != nil || object["bundle"] != nil {
+	if object["profile"] == EnrollmentRecordProfile || object["profile"] == SandboxProducerRecordProfile {
+		want := 11
+		if object["profile"] == SandboxProducerRecordProfile {
+			want = 12
+			value, ok := object["member_sha256"].(string)
+			if !ok || !cidPattern.MatchString(value) {
+				return rejected
+			}
+		} else if object["member_sha256"] != nil {
 			return rejected
 		}
-	} else if len(object) != 12 || object["pod_uid"] != nil {
+		if len(object) != want || object["pod_uid"] == nil || object["container_id"] != nil || object["bundle"] != nil {
+			return rejected
+		}
+	} else if len(object) != 12 || object["pod_uid"] != nil || object["member_sha256"] != nil {
 		return rejected
 	}
 	completePin := func(v interface{}) bool {
@@ -231,7 +243,7 @@ func loadScope(root, namespace, id string, enrollment bool) (*retainedRecord, er
 		return nil, rejected
 	}
 	if enrollment {
-		if r.Profile != EnrollmentRecordProfile || r.PodUID != id || r.ContainerID != "" || r.Bundle != "" {
+		if (r.Profile != EnrollmentRecordProfile && r.Profile != SandboxProducerRecordProfile) || r.PodUID != id || r.ContainerID != "" || r.Bundle != "" {
 			return nil, rejected
 		}
 	} else if r.Profile != Profile || r.PodUID != "" || r.ContainerID != id || !absolute(r.Bundle) || filepath.Base(r.Bundle) != id {

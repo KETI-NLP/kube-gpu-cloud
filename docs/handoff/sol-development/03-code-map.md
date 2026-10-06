@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.354 실제 CRI producer 지도
+
+[설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).
+`runtime_daemon_enrollment.client_record`의 명시 CPU v2 → native installed record/current reference →
+`ociproducer.FetchInstalledOriginalSandboxSpec`의 원래 image/CNI 대조 → optional 공식 CRI v4 overlay다.
+`scripts/runtime-daemon/sandbox_producer.go.tmpl`와 고정 original controller/outer run의 호출·보존을
+검사한다. 기존 builder default v3와 원래 Go manifests를 유지하고 full CRI 의존성 view만 별도 파생한다.
+Python 신규16·Go 신규 상위4 및 원래 helper의 별도 실제 negative 호출은 실제 양성 권한이 아니다.
+
+
 ## v0.353 원래 OCI 전달 지도
 
 [설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).

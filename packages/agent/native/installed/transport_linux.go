@@ -66,6 +66,21 @@ func (p *PinnedConnection) RecordSHA256() string {
 	return hex.EncodeToString(p.peer.record.hash[:])
 }
 
+// SandboxMemberReference is independent installer metadata from the SAME
+// held/current record, never an incoming OCI/annotation or reply approval.
+// It grants no native/OS/allocation rights; the original source gates remain.
+func (p *PinnedConnection) SandboxMemberReference() (string, error) {
+	if p == nil {
+		return "", rejected
+	}
+	p.mutex.Lock()
+	defer p.mutex.Unlock()
+	if p.closed || p.peer == nil || p.peer.record == nil || p.peer.current() != nil || p.peer.record.Profile != SandboxProducerRecordProfile || !cidPattern.MatchString(p.peer.record.MemberSHA256) {
+		return "", rejected
+	}
+	return p.peer.record.MemberSHA256, nil
+}
+
 func (p *PinnedConnection) Exchange(ctx context.Context, query map[string]interface{}, limit int) (map[string]interface{}, error) {
 	if p == nil {
 		return nil, rejected

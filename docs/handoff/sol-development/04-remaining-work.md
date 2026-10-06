@@ -1,6 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.353 우선 상태
+## v0.354 우선 상태
+
+[설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).
+P1-O3 실제 CRI 호출의 optional 공식 overlay·same installer member reference·원래 program/CNI 대조와
+실패 시 기존 CRI metadata/CNI/lease/name 보존을 구현했다. provider/sole creator는 자동 설치하지 않는다.
+
+소스12(제품/build7·TEST5)와 관련16파일의 **461 수집/461 실행/461 통과**를 확인했다.
+신규 Python16은 한 번만 포함한다. native 전체 offline race는 상위78/78(하위 포함454 통과),
+원래 upstream helper의 별도 race 호출은 상위1/1(하위 포함7 통과)다. Python 합계에 더하지 않는다.
+전체379파일 **9,399는 수집만**이며 전체 RC는 미실행이다. AMD64·ARM64의 실제 daemon/shim pair를
+같은 overlay로 offline 빌드했다. cross-build는 ARM 실행이나 실제 CPU/GPU 수용이 아니다.
+Ruff/format4·mypy2·fresh offline7wheel/31dependency/27console/579payload와 보호63/11/45/
+원래 Go manifests·native baseline50 중 수정4/보존46·역사 원문을 확인했다. 실제 cluster/host/GPU/
+managed DB 변경0·보존35DB 기동/migrate0다. 초기 TEST 권한 실패2는 모두 종료 뒤 복사본만 보정했고,
+변경 없는 112/87/98 및 native/빌드 source 대조와 최종40/124 terminal을 검증에 분리 기록한다.
+
+다음 P1-O3은 **원래 CNI metadata·승인 image/rootfs의 실제 설치 입력 연결과 전용 sole-creator
+설치**다. 사전 고정 경로와 실제 CNI 생성 시점을 연결하고 full CPU/native·absolute OS·단절/전체
+manager crash/Root 복원·철회/경쟁/부하를 수용한다. 이후 실제 GPU allocation/fence/Open·같은 사용자
+LWS 비영 중앙 정산·멀티노드 결과/진척·ETA/중지/drain → 같은 offline P2 공식 API/CLI/worker 여정 →
+P3 실제 장애/복구/RPO/RTO·고정 전체 RC다. 첫 팀 배포판 미완료·기존 같은 승인 반복 없음이다.
+
+
+## v0.353 이력
 
 [설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
 P1-O3 pre-store OCI의 인증된 전달·같은 CID/bytes 재전송·후속 receipt CID 결합은 로컬 구현/검증했다.

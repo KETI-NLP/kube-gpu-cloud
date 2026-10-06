@@ -35,6 +35,19 @@ func FetchOriginalSandboxSpec(ctx context.Context, root, containerID, podUID, me
 		return nil, rejected
 	}
 	defer conn.Close()
+	return fetchOriginalSandboxSpec(ctx, conn, containerID, podUID, memberSHA, policy)
+}
+
+func fetchOriginalSandboxSpec(ctx context.Context, conn *installed.PinnedConnection, containerID, podUID, memberSHA string, policy crihook.OriginalCreatePolicy) (containerd.NewContainerOpts, error) {
+	raw, err := fetchOriginalSandboxBytes(ctx, conn, containerID, podUID, memberSHA)
+	if err != nil {
+		return nil, rejected
+	}
+	hash := sha256.Sum256(raw)
+	return OriginalSandboxSpec("k8s.io", containerID, raw, hex.EncodeToString(hash[:]), policy)
+}
+
+func fetchOriginalSandboxBytes(ctx context.Context, conn *installed.PinnedConnection, containerID, podUID, memberSHA string) ([]byte, error) {
 	query := map[string]interface{}{"profile": enrollmentProfile, "operation": "original-oci", "namespace": "k8s.io", "container_id": containerID, "pod_uid": podUID}
 	raw, err := json.Marshal(query)
 	if err != nil {
@@ -45,10 +58,19 @@ func FetchOriginalSandboxSpec(ctx context.Context, root, containerID, podUID, me
 	if err != nil || ctx.Err() != nil {
 		return nil, rejected
 	}
-	return originalSandboxReply(reply, hex.EncodeToString(hash[:]), containerID, memberSHA, policy)
+	return originalSandboxReplyBytes(reply, hex.EncodeToString(hash[:]), containerID, memberSHA)
 }
 
 func originalSandboxReply(reply map[string]interface{}, requestSHA, containerID, memberSHA string, policy crihook.OriginalCreatePolicy) (containerd.NewContainerOpts, error) {
+	raw, err := originalSandboxReplyBytes(reply, requestSHA, containerID, memberSHA)
+	if err != nil {
+		return nil, rejected
+	}
+	hash := sha256.Sum256(raw)
+	return OriginalSandboxSpec("k8s.io", containerID, raw, hex.EncodeToString(hash[:]), policy)
+}
+
+func originalSandboxReplyBytes(reply map[string]interface{}, requestSHA, containerID, memberSHA string) ([]byte, error) {
 	if len(reply) != 8 || reply["profile"] != enrollmentProfile || reply["request_sha256"] != requestSHA || reply["state"] != "original-oci" || reply["namespace"] != "k8s.io" || reply["container_id"] != containerID || reply["member_sha256"] != memberSHA {
 		return nil, rejected
 	}
@@ -64,5 +86,9 @@ func originalSandboxReply(reply map[string]interface{}, requestSHA, containerID,
 	if !ok {
 		return nil, rejected
 	}
-	return OriginalSandboxSpec("k8s.io", containerID, spec, expected, policy)
+	hash := sha256.Sum256(spec)
+	if expected != hex.EncodeToString(hash[:]) || !json.Valid(spec) {
+		return nil, rejected
+	}
+	return spec, nil
 }

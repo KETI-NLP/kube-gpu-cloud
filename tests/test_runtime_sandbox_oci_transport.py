@@ -279,3 +279,40 @@ def test_failed_renderer_is_consumed_and_never_regenerated(setup, producer_binar
         assert plan.original_request == query["cid"] and plan.original_bytes is None
         assert command(process, **query) == {"rejected": True}
         assert len(calls) == 1
+
+
+@pytest.mark.parametrize("bad", ["valid", "command", "environment", "CNI", "user", "legacy"])
+def test_actual_installed_member_reference_and_original_image_CNI_match(
+    setup, producer_binary, bad
+):
+    with transport(setup, producer_binary, configured=bad != "legacy") as (
+        plan,
+        owner,
+        process,
+        query,
+        *_,
+    ):
+        image = json.loads(setup["inputs"]["image_config"])
+        network = setup["inputs"]["network_namespace"]
+        if bad == "command":
+            image["config"]["Entrypoint"] = ["/foreign"]
+        elif bad == "environment":
+            image["config"]["Env"] = ["A=foreign"]
+        elif bad == "CNI":
+            network = "/run/netns/foreign"
+        elif bad == "user":
+            image["config"]["User"] = "10001"
+        query.update(
+            installed="true", image=json.dumps(image), network=network, member_sha256="b" * 64
+        )  # Incoming/user hash is NOT the installation input.
+        result = command(process, **query)
+        if bad == "valid":
+            record = json.loads(Path(owner.published[0]).read_bytes())
+            assert record["profile"] == enrollment.PRODUCER_RECORD_PROFILE
+            assert record["member_sha256"] == plan.preparation.target.sha256
+            assert result["rejected"] is False
+        else:
+            assert result == {"rejected": True}
+        if bad in {"user", "legacy"}:
+            assert plan.original_request is None  # Invalid inputs/reference before metadata RPC.
+        assert plan.member is None and not plan.preparation.graph.attempted

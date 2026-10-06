@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.354 시험·original terminal·offline pair
+
+[설계](../../design/runtime-sandbox-cri-producer-v0354.md)/[검증](../../evidence/runtime-sandbox-cri-producer-v0354-2026-10-06.json).
+초기 `/tmp/gp354.wH6fn7Tr`0700의 original112/87/98/native78/실제 두 architecture pair와
+최종 `/tmp/gp354final.bYPN2UTe`0700의 original40/124·source12/JUnit/log/재대조를 확인한다.
+초기 overlay40 중38 통과/TEST 권한 실패2를 보존하고 모든 원래 시험 종료 뒤 **TEST 복사본**만 chmod했다.
+다른 selected TEST·제품/Go source가 동일함을 대조해297과 최종164를 합하고 중복 실행은 제외한다.
+최초 cache-overlay/의존성 실패와 helper race 캐시 setup 실패는 실제 통과에 포함하지 않는다.
+최종 native/race/두 architecture pair는 offline이다. `--original-sandbox-producer`의 실제 빌드는
+GOMODCACHE 밖 pristine source copy + 신규 private output + `--build-architecture amd64 arm64`로 한다.
+원래 Go manifests를 수정/tidy하지 않는다. whole9,399는 수집만·전체 RC 미실행·실제 설치 미수용이다.
+
+
 ## v0.353 시험/원래 terminal
 
 [설계](../../design/runtime-sandbox-oci-transport-v0353.md)/[검증](../../evidence/runtime-sandbox-oci-transport-v0353-2026-10-06.json).
