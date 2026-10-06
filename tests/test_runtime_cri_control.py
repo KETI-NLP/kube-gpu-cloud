@@ -50,10 +50,10 @@ with socket.socket(socket.AF_UNIX,socket.SOCK_SEQPACKET) as channel:
 """
 
 
-def command(p, **value):
+def command(p, *, response_timeout=10, **value):
     p.stdin.write(json.dumps(value) + "\n")
     p.stdin.flush()
-    return json.loads(o.line(p))
+    return json.loads(o.line(p, timeout=response_timeout))
 
 
 @pytest.fixture(scope="module")

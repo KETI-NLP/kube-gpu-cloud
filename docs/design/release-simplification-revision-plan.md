@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.374 회귀 종료·계약 유지 보정
+
+[설계](runtime-regression-corrections-v0374.md)/[검증](../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
+원래 전수9,743 실행/9,736 통과·7 실패/중복 teardown 오류1을 raw/terminal 그대로 보존했다.
+TEST helper의 exact pidfd 보조 종료를 수용/물리 권한으로 올리지 않는다. 제품 타입 narrowing만
+보정하고 TEST 종료·60초 metadata 관측·닫힌 import 기대값을 맞췄다. product timeout/회계/
+현재성 gate 완화 없음이다. 최종 관련331/331·mypy515/format1,039·fresh offline7/31/27/591의
+로컬 여정/복구를 검증했다. 전체9,748은 수집만·actual 설치 수용/최초 병렬 Publish 원인 해결 아님이다.
+같은 host 조합 승인 반복 없이 영향 대조하되 기존 Unknown은 원래 적격 증거/중앙 복구로 처리한다.
+다음 P1-O3 원래 source/Owned/현재 복구·명시 CNI 제한 권한/부하 → same actual CPU/GPU 정산 →
+동일 P2/P3/고정 RC다. 새 회계기/DB·tenant 우회/선택 기능 없음·첫 배포판 미완료다.
+
 ## v0.373 고정 전수 회귀·CNI 중복 검사 방지
 
 [설계](runtime-regression-preflight-v0373.md)/[검증](../evidence/runtime-regression-preflight-v0373-2026-10-06.json).

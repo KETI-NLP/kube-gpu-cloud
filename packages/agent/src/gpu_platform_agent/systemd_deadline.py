@@ -107,16 +107,16 @@ class DeadlinePlan:
             and type(self.diagnostic) is bool
         )
         check(type(self.target) is not SandboxExecutionTarget or not self.diagnostic)
-        object.__setattr__(
-            self,
-            "target",
-            self.target.detached()
-            if type(self.target) is SandboxExecutionTarget
-            else replace(
-                self.target,
-                binding=WorkloadBinding.model_validate_json(self.target.binding.model_dump_json()),
-            ),
-        )
+        original = self.target
+        detached: RuntimeTarget | SandboxExecutionTarget
+        if isinstance(original, SandboxExecutionTarget):
+            detached = original.detached()
+        else:
+            detached = replace(
+                original,
+                binding=WorkloadBinding.model_validate_json(original.binding.model_dump_json()),
+            )
+        object.__setattr__(self, "target", detached)
         check(type(self.anchor_sha256) is str and re.fullmatch("[a-f0-9]{64}", self.anchor_sha256))
         path_parts(self.anchor)
         check(self.diagnostic or self.anchor == "/usr/bin/sleep")

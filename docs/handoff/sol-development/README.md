@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**최신 진단 v0.373 / 제품 소스 v0.371 / actual image v0.350 / node payload9b8e9c8:**
+**최신 개발 v0.374 / actual image v0.350 / node payload9b8e9c8 / DB schema062:**
+
+[설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
+원래 전수9,743 실행/9,736 통과·7 실패 항목/그중 teardown 오류1은 보조 TEST 정리까지 보존했다.
+최소 제품 타입 보정·TEST 종료/metadata 관측·닫힌 import 기대값으로 최종 관련331/331이다.
+현재 전체395파일9,748은 수집만·mypy515/format1,039 통과·보호 자료 유지다. 새 offline7/31/27/
+591의 실제 로컬 설치/여정/덤프·복원은 모의 runtime/합성 외부 증거이며 actual P2/P3/RC가 아니다.
+actual 접촉/변경0·첫 배포판 미완료다. 마지막 actual 조회는 v0.373 이력이며 새 조회로 올리지 않는다.
+다음 P1-O3 원래 적격 source/Owned/현재 중앙 복구·명시 CNI 권한/영향과 최초 병렬 Publish 재현 →
+same 적격 actual LWS CPU/GPU 비영 정산/멀티노드 → 동일 offline P2 → 실제 P3/고정 RC다.
+같은 host 승인 반복/Unknown 강제 해제/새 DB·tenant 우회/선택 기능 추가 없음이다.
+
+**이력 진단 v0.373 / 제품 소스 v0.371 / actual image v0.350 / node payload9b8e9c8:**
 
 [설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
 고정 source1,207/394파일9,743의 원래 네 전수 시험은 실행 중이며 최종 통과 수는 없다.

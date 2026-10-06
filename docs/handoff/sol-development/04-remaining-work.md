@@ -1,5 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.374 우선 상태
+
+[설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
+원래 전수는9,743 실행/9,736 통과·7 실패 항목/중복 teardown 오류1로 종료했다. 최소 type 보정/
+TEST 종료·관측·inventory를 묶어 최종 관련331/331·mypy515·fresh offline 로컬 여정/복구를 확인했다.
+현재 전체9,748은 수집만이며 실제 CPU/GPU/설치/RC 수용이 아니다. 이전 실패와 raw를 지우지 않는다.
+다음 필수 **P1-O3**: 원래 적격 독립 원문/Owned/현재 중앙 복구와 실제 non-host-network CNI의
+명시 제한 권한·영향을 연결한다. 최초 병렬 Publish 거절의 부하/실패 재현은 남는다.
+현재 Unknown은 기존 serving source/candidate/challenge/attest/decide만 사용하며 SQL/timeout/
+새 DB·namespace·tenant로 우회하지 않는다. 승인된 동일 host 조합은 반복 질문하지 않는다.
+same 적격 actual LWS full CPU/실패·복구·부하 → GPU allocation/fence/비영 중앙 정산/멀티노드 →
+동일 offline P2 공식 여정 → 실제 P3/복구/RPO/RTO·고정 RC 전체 회귀다. 첫 배포판 미완료다.
+
 ## v0.373 우선 상태
 
 [설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).

@@ -1,5 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.374 로컬 종료·보존과 실제 승인 범위
+
+[설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
+원래 전수의 known TEST helper pidfd 보조 종료는 개발 host의 자기 fixture 한 개만 대상으로 했다.
+실제 native/cluster fence·Unknown 반환이 아니다. 최종 관련331/331·새 offline 로컬 PG 여정/
+dump·restore를 완료했으며 두 private root와 raw는 보존한다. 보존35DB 시작/migrate0이다.
+이번 actual cluster 접촉/host·mount·RBAC·credential·production DB 변경0이다. image350/
+payload9b8e9c8/native pair365 그대로이며 마지막 actual 조회는 v0.373 이력이다.
+hostPID/AppArmor Unconfined/승인 capabilities/RO host root/RW platform-parent 조합은 반복 질문
+없이 기존 대상·영향과 대조한다. 이 승인은 원래 source/Owned/현재성이나 물리 반환 증거가 아니다.
+다음 P1-O3의 명시 CNI 실행 권한/네트워크·수명 영향과 원래 적격 중앙 복구를 함께 검증한다.
+같은 Unknown의 SQL/timeout/새 DB·tenant 우회나 generic helper/setns 우회 없음이다.
+
 ## v0.373 요청 자원·중앙 위험·CNI 실행의 구분
 
 [설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).

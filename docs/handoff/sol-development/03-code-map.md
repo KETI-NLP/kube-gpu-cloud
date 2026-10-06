@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.374 타입·TEST 종료·관측 보정 지도
+
+[설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
+제품 `systemd_deadline.DeadlinePlan`은 exact-type 거절 뒤 명시 union narrowing을 사용한다.
+record/hash/deep detach/diagnostic 제약 유지·새 순수 target-detach3시험이다.
+`test_runtime_sandbox_launch`는 inner executor drain 전 원래 TEST metadata Finish를 실행하고
+begin/publish assertion unwind2를 추가한다. 기존 source bytes/inode/claim/journal은 보존한다.
+`test_runtime_cri_origin.line`/`test_runtime_cri_control.command`의 TEST 관측 옵션만 Finish 유실
+75/80초로 사용하며 metadata60/native5·Go 명령은 유지한다. `test_nri_s1_archive_surface`는
+package-relative 닫힌7 import를 대조한다. scanner/CVE gate 완화나 새로운 회계/권위 없음이다.
+최종 관련331/331·제품 mypy515 통과이며 최초 병렬 Publish 거절 원인은 별도로 남는다.
+
 ## v0.373 정적 진단과 기존 IO 전 검사 지도
 
 [설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).

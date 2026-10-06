@@ -1,4 +1,26 @@
-# v0.373 현재 상태 — 고정 전수 회귀 진행·CPU 요청과 CNI 대조
+# v0.374 현재 상태 — 회귀 실패 보정·새 offline 로컬 여정 검증
+
+2026-10-06 KST, 기준 `c88e3b8`, 제품 v0.374, DB schema062.
+[설계](runtime-regression-corrections-v0374.md)/[검증](../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
+원래 고정 전수는 종료했다: 9,743 고유 실행/9,736 통과·7 실패 항목·그중 teardown 오류1이다.
+자신의 TEST helper 하나를 pidfd로 종료한 보조 정리를 포함하므로 전체 성공/RC로 올리지 않는다.
+원래 raw와 최초 mypy 실패를 보존하고 DeadlinePlan의 최소 type narrowing·TEST metadata 종료/
+관측 예산·닫힌 archive inventory를 보정했다. 최초 병렬 Publish 거절 원인은 아직 미확정이다.
+
+고정 source1,208의 최종 관련13파일 **331 수집/실행/통과**·실패/오류/skip0이다.
+현재 전체395파일 **9,748 수집만**이며 초기 진단32/이전 전수 통과를 현재 전체에 합산하지 않는다.
+Ruff/format1,039·전체 제품 mypy515·SQL/lock63/원본11/동결45/native62/history 보존을 확인했다.
+fresh offline 제품7/의존31/console27/payload591·로컬 API/CLI/worker 재시작6·실제 로컬 dump/
+restore·disposition 닫힌 gate를 검증했다. 모의 runtime/합성 외부 증거이며 actual P2/P3/RC가 아니다.
+
+이번 actual 접촉/host/권한/DB/Unknown 변경0·image350/payload9b8e9c8/pair365 보존이다.
+마지막 actual 조회는 v0.373의10:21:21 UTC다. 당시 Unknown1/적격0/usage·ledger0·요청 GPU0는
+물리 반환/fence 또는 새 admission 근거가 아니다. 승인된 같은 host 조합은 반복 질문하지 않는다.
+다음 **P1-O3** 원래 적격 source/Owned/현재 중앙 복구·명시 CNI 제한 권한/영향과 병렬 Publish
+부하/실패 재현 → same 적격 LWS actual CPU/GPU 비영 정산/멀티노드 → 동일 offline P2 공식 여정 →
+실제 P3/RPO/RTO·고정 RC 전체 회귀다. Unknown 강제 해제/새 tenant·DB 우회/선택 기능 없음이다.
+
+# v0.373 이력 — 고정 전수 회귀 진행·CPU 요청과 CNI 대조
 
 2026-10-06 KST, 고정 제품/시험 기준 `68d876a`, 제품 v0.371, DB schema062.
 [설계](runtime-regression-preflight-v0373.md)/[검증](../evidence/runtime-regression-preflight-v0373-2026-10-06.json).

@@ -14,13 +14,24 @@ def test_current_first_party_archive_reference_inventory_is_reviewed():
         repository / "packages" / package / "src" / f"gpu_platform_{package}"
         for package in ("agent", "evidence")
     ]
-    references = [
-        (source.name, kind, name)
+    references = sorted(
+        (source.relative_to(repository).as_posix(), kind, name)
         for root in roots
         for source in root.rglob("*.py")
         for _line, kind, name in source_references(source.read_bytes())
+    )
+    # Reviewed explicit imports, NOT CVE clearance or transitive reachability.
+    # Package-relative paths also reject a same-basename replacement/addition.
+    prefix = "packages/agent/src/gpu_platform_agent/"
+    assert references == [
+        (prefix + "device_enforcement_probe.py", "import", "subprocess"),
+        (prefix + "gpu_device_spec.py", "import", "subprocess"),
+        (prefix + "node_runtime.py", "import", "subprocess"),
+        (prefix + "runtime_daemon_process.py", "import", "subprocess"),
+        (prefix + "runtime_image.py", "import", "gzip"),
+        (prefix + "runtime_image.py", "import", "tarfile"),
+        (prefix + "scoped_runc.py", "import", "subprocess"),
     ]
-    assert references == [("node_runtime.py", "import", "subprocess")]
 
 
 def test_source_scanner_ignores_comments_and_strings_but_finds_direct_calls():

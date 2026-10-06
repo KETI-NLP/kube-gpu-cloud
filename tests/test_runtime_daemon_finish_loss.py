@@ -53,12 +53,12 @@ def test_finish_ACK_timeout_drains_original_attempt_without_releasing_or_replayi
                 with member.mutex:
                     if revoked:
                         planned[5][0] = replace(planned[5][0], permission_current=False)
-                    response = pool.submit(f.command, genesis, "supply-finish")
-                    # Coordination bound ONLY. The original Go exchange still
-                    # has its unchanged five-second transport deadline.
+                    response = pool.submit(f.command, genesis, "supply-finish", response_timeout=75)
+                    # TEST observation only: original metadata now has a
+                    # 60-second IO budget; native control remains five seconds.
                     assert entered.wait(10)
                     stop.set()
-                    assert response.result(timeout=10) == {"rejected": True}
+                    assert response.result(timeout=80) == {"rejected": True}
                     assert not task.done() and owner.active == 1 and not member.finished
                     assert member.owner is member.control is member.plan is None
                 # Native cancellation is NOT used to drain. The already

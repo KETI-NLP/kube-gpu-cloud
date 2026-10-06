@@ -550,7 +550,9 @@ def test_original_Go_CPU_source_Publish_same_launch_owner_and_post_mount_first_d
 
         monkeypatch.setattr(ipc, "send", exit_after_reply)
     with source(s, client=client) as (member, owner, records, launches, client_record, genesis):
-        with supply_f.serving(owner):
+        with supply_f.serving(
+            owner, finish=lambda: c.command(s["process"], operation="supply-finish")
+        ):
             assert begin(s, records) == {"rejected": False}
             assert c.command(s["process"], operation="supply-publish") == {"rejected": False}
             assert type(member.owner) is OriginalLaunchOwner
@@ -602,7 +604,11 @@ def test_CPU_source_uncertain_Publish_retains_attempt_and_metadata_without_nativ
 ):
     s = setup
     with source(s) as (member, owner, records, launches, _client_record, _genesis):
-        with supply_f.serving(owner, allow_rejection=True):
+        with supply_f.serving(
+            owner,
+            allow_rejection=True,
+            finish=lambda: c.command(s["process"], operation="supply-finish"),
+        ):
             assert begin(s, records) == {"rejected": False}
             if failure == "ACK":
                 original_send = supply.send
@@ -669,10 +675,35 @@ def test_CPU_first_post_bootstrap_loss_preserves_claim_journal_and_consumed_firs
         assert calls(s["root"]) == []
 
 
+@pytest.mark.parametrize("stage", ["begin", "publish"])
+def test_CPU_source_assertion_unwind_finishes_metadata_before_original_owner_drain(setup, stage):
+    s = setup
+    with source(s) as (member, owner, records, _launches, _record, _genesis):
+        path = records / "k8s.io" / (s["source"].container_id + ".json")
+        before = path.read_bytes(), path.stat().st_ino
+        with pytest.raises(AssertionError, match="TEST body failed"):
+            with supply_f.serving(
+                owner, finish=lambda: c.command(s["process"], operation="supply-finish")
+            ):
+                assert begin(s, records) == {"rejected": False}
+                if stage == "publish":
+                    assert c.command(s["process"], operation="supply-publish") == {
+                        "rejected": False
+                    }
+                raise AssertionError("TEST body failed")
+        assert member.begun and member.finished
+        assert not owner.running.locked() and owner.active == 0
+        assert (path.read_bytes(), path.stat().st_ino) == before
+        assert not s["rootfs"].exists()
+        unclaimed(s)
+
+
 def test_CPU_published_source_worker_restart_preserves_consumed_Begin_and_launch_records(setup):
     s = setup
     with source(s) as (member, owner, records, launches, _record, _genesis):
-        with supply_f.serving(owner):
+        with supply_f.serving(
+            owner, finish=lambda: c.command(s["process"], operation="supply-finish")
+        ):
             assert begin(s, records) == {"rejected": False}
             assert c.command(s["process"], operation="supply-publish") == {"rejected": False}
             assert c.command(s["process"], operation="supply-finish") == {"rejected": False}
@@ -681,7 +712,11 @@ def test_CPU_published_source_worker_restart_preserves_consumed_Begin_and_launch
         ]
         before = [(path.read_bytes(), path.stat().st_ino) for path in paths]
         thread = member.thread
-        with supply_f.serving(owner, allow_rejection=True):
+        with supply_f.serving(
+            owner,
+            allow_rejection=True,
+            finish=lambda: c.command(s["process"], operation="supply-finish"),
+        ):
             assert begin(s, records) == {"rejected": True}
         assert member.begun and member.attempted and member.finished
         assert member.thread is thread and thread.is_alive()

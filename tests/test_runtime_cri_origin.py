@@ -78,10 +78,10 @@ for line in sys.stdin:
 """
 
 
-def line(process):
+def line(process, *, timeout=10):
     value = bytearray()
     while not value.endswith(b"\n"):
-        assert select.select([process.stdout], [], [], 10)[0]
+        assert select.select([process.stdout], [], [], timeout)[0]
         part = os.read(process.stdout.fileno(), 1)
         assert part and len(value) < 65536
         value.extend(part)

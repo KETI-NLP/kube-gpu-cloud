@@ -1,5 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.374 원래 terminal과 최종 관련 검증
+
+[설계](../../design/runtime-regression-corrections-v0374.md)/[검증](../../evidence/runtime-regression-corrections-v0374-2026-10-06.json).
+`/tmp/gp373.WVhOUMx5` 원래 네 handle은 모두 terminal이다. 고정1,207/394파일9,743 고유 실행/
+9,736 통과·7 실패 항목·같은 항목 teardown 오류1을 검증했다. XML phase9,744와 구분한다.
+exact owned TEST helper1274447의 pidfd SIGTERM 기록을 포함하며 보조 종료를 전체 성공으로 만들지
+않는다. 최초 병렬 Publish 거절 원인은 미확정이다. 원래 logs/XML/terminal과 source를 보존한다.
+`/tmp/gp374.rfGGli80` 최종 고정 source1,208/13파일331 수집/실행/통과·실패/오류/skip0다.
+초기32는 최종 부분집합으로 합산하지 않는다. current 전체395파일9,748은 수집만이다.
+Ruff/format1,039·전체 제품 mypy515·보호63/11/45/native62/history를 확인했다. 새 offline7/31/
+27/591의 공식 로컬 여정/worker 재시작6·실제 로컬 dump/restore·닫힌 disposition gate는 모의
+runtime/합성 외부 증거다. retained35DB/managed DB 접촉0·actual P2/P3/RC 아님이다.
+재실행 대신 원래 최종 terminal/raw SHA를 확인한다. 최종 RC 전수는 실제 수용이 확정된 고정 소스다.
+
 ## v0.373 고정 전체 cohort 진행 기록
 
 [설계](../../design/runtime-regression-preflight-v0373.md)/[검증](../../evidence/runtime-regression-preflight-v0373-2026-10-06.json).
