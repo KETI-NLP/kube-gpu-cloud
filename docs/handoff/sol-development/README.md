@@ -1,6 +1,23 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.416 / actual 마지막 수용 product image v0.350 / DB schema062:**
+**현재 검증 v0.417 / 제품 소스 v0.416 / actual 마지막 수용 product image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-pilot-arm-install-v0417.md)/[검증](../../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
+
+제품 기준 `ec41477dd7782d706277990aa3dd8bc29a5e51c2`·source1,286/625payload는 불변이다.
+기존 공식 도구로 ARM lock-pinned31deps/uv0.12.15·original Spark pause4blob·same-overlay ELF pair/7wheel을 묶었다.
+실제 Spark offline 설치 exit0·27help/625payload/image·ARM3종 version-only가 통과했다.
+Known UID 임시 Pod 정리 뒤 동일44SHA/prefix11010840/Python11010891과 original mount3484를 RO 대조했다.
+workstation 세 기존 설치/실패 prefix·부분1868683/mount4635를 함께 보존했다. 새로운 source/key/journal/회계·GPU 권위는 없다.
+이번 source/script/test 변경0·pytest 실행0이며 이전 source/AMD 새 설치본382/382를 ARM 시험 통과로 표시하지 않는다.
+전체11,057은 이전 수집만이다. 첫 RO 진단3실패도 보존하고 같은 설치 요청을 재실행하지 않았다.
+
+다음 P1-O3는 두 실제 설치의 same 중앙 사용자 LWS/source 등록/admission/S1·original creator/source·signed first/restore
+custody·canonical CNI/native OS/pin builder startup/stop/recovery다. ARM offline 설치의 완료 조건은 반복하지 않는다.
+actual GPU 집행/owner 소실/전체 반환/적격 기존 중앙 비영 정산·멀티노드 → 같은 actual P2 → P3/RC·최종 회귀가 남는다.
+첫 배포판은 미완료이며 동일 승인은 재요청하지 않는다. 아래 당시 다음 작업은 현재 착수 순서가 아니다.
+
+**v0.416 이력 / actual 마지막 수용 product image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-pilot-fresh-install-v0416.md)/[검증](../../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
 

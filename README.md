@@ -2,7 +2,15 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.416/schema062: [이전 출력 보존·최신 실제 workstation offline 설치](docs/design/runtime-pilot-fresh-install-v0416.md).
+현재 검증 v0.417/제품 소스 v0.416/schema062: [실제 Spark ARM 완전 offline 설치](docs/design/runtime-pilot-arm-install-v0417.md).
+변경하지 않은 소스의7wheel/625payload와 lock-pinned ARM31deps/uv·original pause/ELF 쌍을 실제 Spark에 설치했다.
+27entrypoint help·625payload·ARM version-only가 통과했고 임시 Pod UID 정리 뒤 동일44SHA/inode를 RO 대조했다.
+이번 제품 소스/script/test 변경0·pytest 실행0이다. 이전382/382·전체11,057 수집만을 ARM 시험 통과로 올리지 않는다.
+[검증](docs/evidence/runtime-pilot-arm-install-v0417-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 두 설치의 same 중앙 LWS/source/S1·original custody/CNI/native OS/pin builder startup → 실제 GPU/반환/정산·멀티노드 → 같은 P2 → P3/RC다.
+ARM 파일 설치 조건은 닫았지만 실제 daemon/GPU·첫 배포판은 미완료다. 같은 승인 조합은 재요청하지 않는다.
+
+이력 개발 v0.416/schema062: [이전 출력 보존·최신 실제 workstation offline 설치](docs/design/runtime-pilot-fresh-install-v0416.md).
 실제 새 host prefix에7wheel/31dependency/625payload·27entrypoint를 설치하고 Pod 정리 뒤 동일44SHA/inode를 확인했다.
 첫 symlink 실패/부분 출력은 보존하고 Python 선검사를 출력 생성 전에 수행한다. 새 source/key/journal/회계/GPU 권위는 없다.
 관련 source/새 설치본 각각382/382·신규33 양쪽 통과·전체11,057은 수집만이다.

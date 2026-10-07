@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.416 우선 진행
+## v0.417 우선 진행
+
+[설계](../../design/runtime-pilot-arm-install-v0417.md)/[검증](../../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
+
+Spark ARM 완전 offline7wheel/31dependency/uv/image 설치 exit0·27help/625payload·ARM version-only3종을 수용했다.
+Known Pod UID 정리 뒤 original helper에서 동일44SHA/prefix11010840/Python11010891·원래 mount3484를 확인했다.
+workstation 세 기존 prefix/실패·부분/mount도 RO로 보존 대조했다. 이번 제품 소스/script/test 변경0·pytest 실행0이다.
+v416 source/AMD 새 설치본382/382는 이전 동일 소스 기록이며 ARM pytest 통과가 아니다. 전체11,057도 이전 수집만이다.
+
+1. **P1-O3 실제 runtime 기동:** 두 실제 설치와 original private pin에 same 중앙 사용자 LWS의 공식 source 등록/
+   admission/S1·original source/sole creator·signed first/restore custody·canonical CNI/native OS·pin builder를 연결한다.
+   기존 startup/stop/recovery·현재 중앙/source/outbox/archive/head/ACK·usage/release/원장/Credit을 재사용한다.
+   fixture S1 complete 응답을 만들거나 새 key/journal/회계·Unknown 재효과로 연결을 대신하지 않는다.
+2. **actual P1 GPU:** owner 소실/독립 집행/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드 학습/추론 결과·진척/ETA·중지/drain.
+3. **같은 actual P2→P3:** 공식 offline API/CLI/worker 여정 → 고정 지원 범위/배포/장애/복구/RPO/RTO·RC·최종 전체 회귀.
+
+ARM 설치의 완료한 조건을 반복하지 않는다. daemon/GPU/반환/정산·첫 배포판은 미완료이며 같은 승인 조합은 재질문하지 않는다.
+Unknown 예약/Credit/slot·보존35DB·이전 원문과 Gap은 보존한다. 실제 image350과 v416 제품 source/두 node capsule을 구분한다.
+
+## v0.416 이력
 
 [설계](../../design/runtime-pilot-fresh-install-v0416.md)/[검증](../../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
 

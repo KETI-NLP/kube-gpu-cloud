@@ -1,4 +1,32 @@
-# v0.416 현재 구현 — 이전 출력 보존·최신 실제 workstation offline 설치
+# v0.417 현재 검증 — 실제 Spark ARM 완전 offline 설치
+
+[설계](runtime-pilot-arm-install-v0417.md)/[검증](../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
+
+제품 소스 `ec41477dd7782d706277990aa3dd8bc29a5e51c2`/v0.416/schema062는 불변이며 이번은 실제 검증·문서 증분이다.
+현재 source1,286·native 입력67을 대조하고 직전 동일7wheel/625payload를 사용했다. 기존 preparer/stdlib installer 변경0이다.
+변경하지 않은 uv.lock에 맞는 ARM dependency31/uv0.12.15를 개발 host에서 준비했다. 실제 target은 완전 offline이다.
+현재 Spark Ready helper sandbox의 original pause4blob을 읽고 ARM manifest/config/tree를 full verifier로 대조했다.
+이미지 pull/import/unpack/repair0·실제 product image rollout0이며 마지막 수용 product image350과 node capsule을 구분한다.
+
+현재 subject/cluster/namespace/node/boot/helper·권한·parent/private mount를 재검사하고 같은 승인 조합의 server dry-run/Pod1을 수용했다.
+actual Spark install exit0·27entrypoint help/625payload/image·ARM daemon/shim/uv version-only exit0이 통과했다.
+prefix inode11010840·Python inode11010891·manifest1487d4…19e6을 Known UID Pod 정리 뒤 original helper RO에서 동일하게 대조했다.
+workstation 원래 v1/v2 실패/v3 ready의44SHA/inode·부분1868683·mount4635/private170930924,
+Spark mount3484/private163292026을 보존했다. 마지막 system Pod0·runtime-custody 부재 표본은 GPU 반환 권위가 아니다.
+이번 Pod create1/UID 조건부 delete1·Spark 새 prefix1/staging placeholder1·전용 Python/cache/tmp가 영향 범위다. 정확한 storage byte는 미측정이다.
+ordinary runtime/CNI/unit/RBAC/Secret/DB/GPU/source/key/journal/Unknown 변경0·보존35DB 접촉0이다.
+
+처음 RO 이미지 이름 필터2실패·전체 sandbox 단일/Ready 조건1실패 원문을 보존했다. ctr 경로 오류나 당시 sandbox 개수는 원인으로 확정하지 않는다.
+설치 효과 요청을 재실행한 것이 아니다.
+이번 저장소는 문서/증거 변경만·pytest 신규/실행/통과0이다. 이전 동일 소스 source382/382·새 AMD 설치본382/382를 ARM pytest로 올리지 않는다.
+전체11,057은 이전 수집만이고 이번 전체 회귀 실행·통과0이다. ARM 실제27help/625payload도 pytest 수가 아니다.
+
+ARM 완전 offline 파일 설치 조건은 닫았다. **다음 P1-O3** 두 설치의 same 중앙 사용자 LWS/source 등록/admission/S1·
+original source/sole creator·signed first/restore custody·canonical CNI/native OS/pin builder startup/stop/recovery다.
+actual daemon/GPU/owner 소실/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드 → 같은 actual P2 → P3/RC·최종 전체 회귀가 남는다.
+첫 팀 배포판은 미완료이며 동일 승인을 다시 묻거나 fixture·ACK·파일 receipt로 권위를 만들지 않는다.
+
+# v0.416 이력 — 이전 출력 보존·최신 실제 workstation offline 설치
 
 [설계](runtime-pilot-fresh-install-v0416.md)/[검증](../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
 

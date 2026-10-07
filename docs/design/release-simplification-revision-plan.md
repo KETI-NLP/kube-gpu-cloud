@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.416 입력 선검사·이전 출력 보존·실제 최신 offline 설치
+## v0.417 ARM 조건을 실제 완료하고 다음 기동 연결로 집중
+
+[설계](runtime-pilot-arm-install-v0417.md)/[검증](../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
+
+별도 installer/회계기/새 key/journal 없이 기존 preparer/stdlib installer로 Spark 완전 offline 설치를 수용했다.
+동일 제품 소스의7wheel·ARM31dependency/uv/image/native를 사용했고 Pod 정리 뒤44SHA/625payload/inode를 대조했다.
+기존 workstation 설치/실패·두 private mount·Unknown은 보존한다. source/script/test 변경0·pytest 실행0이다.
+ARM 설치 미완료 조건은 닫고 다시 설치/rollout을 반복하지 않는다. 다음은 두 설치의 same 중앙 LWS/source/S1·
+original custody/CNI/native OS/pin builder startup/stop/recovery와 실제 GPU 집행/반환/중앙 정산·멀티노드다.
+같은 actual P2 → P3/RC·최종 회귀 전 첫 배포판은 미완료다. version/help/파일 receipt를 실행/정산 권위로 만들지 않는다.
+같은 승인 조합은 재질문하지 않으며 새 선택 기능으로 완료 시점을 늘리지 않는다.
+
+## v0.416 이력 — 입력 선검사·이전 출력 보존·실제 최신 offline 설치
 
 [설계](runtime-pilot-fresh-install-v0416.md)/[검증](../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
 
