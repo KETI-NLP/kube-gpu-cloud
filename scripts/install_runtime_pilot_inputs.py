@@ -17,11 +17,17 @@ import stat
 import subprocess
 import sys
 import tarfile
+import tomllib
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 PREFIX = Path("/var/lib/gpu-platform/runtime-pilot")
 PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v1"
+FRESH_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v2"
+FRESH_PREFIX = Path("/var/lib/gpu-platform/runtime-pilot-v0416")
+READY_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v3"
+READY_PREFIX = Path("/var/lib/gpu-platform/runtime-pilot-v0416-ready")
+RUNTIME = "io.containerd.gpu-platform.v1"
 LIMIT = 1024 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{64}\Z")
 
@@ -42,6 +48,65 @@ def unique(pairs):
         check(name not in value)
         value[name] = item
     return value
+
+
+def installation_prefix(manifest):
+    """Closed deployment destinations, not caller-selected host paths."""
+    if manifest["contract"] == PROFILE:
+        check("installation_prefix" not in manifest)
+        return PREFIX
+    prefixes = {FRESH_PROFILE: FRESH_PREFIX, READY_PROFILE: READY_PREFIX}
+    check(manifest["contract"] in prefixes)
+    prefix = prefixes[manifest["contract"]]
+    check(manifest["installation_prefix"] == str(prefix))
+    return prefix
+
+
+def runtime_config_policy(raw, image_reference, prefix):
+    check(prefix in {PREFIX, FRESH_PREFIX, READY_PREFIX})
+    prefix = str(prefix)
+    value = tomllib.loads(raw.decode())
+    check(value["version"] == 3)
+    check(value["root"] == prefix + "/root" and value["state"] == prefix + "/state")
+    check(value["grpc"]["address"] == prefix + "/state/containerd.sock")
+    check(not value["grpc"].get("tcp_address"))
+    check(not value.get("debug", {}).get("address"))
+    check(value.get("imports", []) == [])
+    check("io.containerd.nri.v1.nri" in value["disabled_plugins"])
+    check(not value.get("metrics", {}).get("address"))
+    if prefix != str(PREFIX):
+        check(value["ttrpc"]["address"] == prefix + "/state/containerd.ttrpc")
+        for listener in (value["grpc"], value["ttrpc"]):
+            check(all(type(listener[k]) is int and listener[k] == 0 for k in ("uid", "gid")))
+    plugins = value["plugins"]
+    images = plugins["io.containerd.cri.v1.images"]
+    check(images["pinned_images"]["sandbox"] == image_reference)
+    check(images["snapshotter"] == "native")
+    runtime = plugins["io.containerd.cri.v1.runtime"]
+    check(runtime["netns_mounts_under_state_dir"] is True)
+    check(runtime["cni"]["conf_dir"] == prefix + "/cni/conf")
+    check(runtime["cni"]["bin_dirs"] == [prefix + "/cni/bin"])
+    table = runtime["containerd"]
+    check(table["default_runtime_name"] == "gpu-platform")
+    check(set(table["runtimes"]) == {"gpu-platform", "runc"})
+    expected = {
+        "BinaryName": prefix + "/python/bin/gpu-platform-runtime-cri",
+        "Root": prefix + "/native",
+        "SystemdCgroup": False,
+        "NoNewKeyring": True,
+        "NoPivotRoot": True,
+        "IoUid": 0,
+        "IoGid": 0,
+    }
+    for row in table["runtimes"].values():
+        check(row["runtime_type"] == RUNTIME and row["sandboxer"] == "podsandbox")
+        check(row["runtime_path"] == prefix + "/bin/containerd-shim-gpu-platform-v1")
+        check(row["snapshotter"] == "native")
+        # Canonical JSON distinguishes bool/int; preserve the original policy.
+        check(
+            json.dumps(row["options"], sort_keys=True, separators=(",", ":"))
+            == json.dumps(expected, sort_keys=True, separators=(",", ":"))
+        )
 
 
 def identity(info):
@@ -116,6 +181,22 @@ def digest(fd):
     return h.hexdigest()
 
 
+def verify_python_input(python, python_sha256):
+    """Reject a bad interpreter before consuming any deployment output."""
+    try:
+        check(type(python_sha256) is str and SHA.fullmatch(python_sha256))
+        with regular(python) as fd:
+            check(digest(fd) == python_sha256)
+    except Exception:
+        raise InstallationError() from None
+
+
+def host_compatible(architecture):
+    expected = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
+    check(expected is not None and architecture == expected)
+    check(sys.version_info[:2] == (3, 12))
+
+
 def write(fd, name, raw, mode):
     descriptor = os.open(
         name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, mode, dir_fd=fd
@@ -149,7 +230,7 @@ def read_manifest(archive):
     check(0 < manifest_member.size <= 1048576)
     raw = read_entry(archive, "manifest.json")
     value = json.loads(raw, object_pairs_hook=unique)
-    check(value["contract"] == PROFILE)
+    installation_prefix(value)
     check(
         value["credentials_and_keys_included"] == 0
         and value["metadata_is_not_execution_authority"] is True
@@ -194,11 +275,13 @@ def read_manifest(archive):
     return raw, value
 
 
-def install_files(capsule, capsule_sha256, destination):
+def install_files(capsule, capsule_sha256, destination=None):
     """Byte staging only. Hash/layout and exclusive output are NOT native rights."""
     try:
         check(type(capsule_sha256) is str and SHA.fullmatch(capsule_sha256))
-        destination = Path(destination)
+        host_install = destination is None
+        if host_install:
+            check(os.geteuid() == 0)
         with regular(capsule) as source:
             pin = identity(os.fstat(source))
             check(digest(source) == capsule_sha256)
@@ -207,6 +290,10 @@ def install_files(capsule, capsule_sha256, destination):
                 tarfile.open(fileobj=stream, mode="r:") as archive,
             ):
                 raw, manifest = read_manifest(archive)
+                if host_install:
+                    host_compatible(manifest["architecture"])
+                prefix = installation_prefix(manifest)
+                destination = prefix if host_install else Path(destination)
                 # Validate every entry before consuming the destination name.
                 for name, item in manifest["files"].items():
                     content = read_entry(archive, name)
@@ -214,6 +301,12 @@ def install_files(capsule, capsule_sha256, destination):
                         len(content) == item["bytes"]
                         and hashlib.sha256(content).hexdigest() == item["sha256"]
                     )
+                config = read_entry(archive, "runtime.toml")
+                reference = tomllib.loads(config.decode())["plugins"][
+                    "io.containerd.cri.v1.images"
+                ]["pinned_images"]["sandbox"]
+                check(reference.rsplit("@", 1)[1] == manifest["image"]["root_digest"])
+                runtime_config_policy(config, reference, prefix)
                 check(identity(os.fstat(source)) == pin)
                 with directory(destination.parent) as parent:
                     os.mkdir(
@@ -264,9 +357,8 @@ def install_files(capsule, capsule_sha256, destination):
 def install_python(destination, manifest, *, python, python_sha256):
     """Trusted installer operation; reuse existing checks in a fresh environment."""
     try:
-        check(Path(destination) == PREFIX and os.geteuid() == 0)
-        architecture = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
-        check(manifest["architecture"] == architecture and sys.version_info[:2] == (3, 12))
+        check(Path(destination) == installation_prefix(manifest) and os.geteuid() == 0)
+        host_compatible(manifest["architecture"])
         root = Path(destination)
         with regular(root / "manifest.json") as fd:
             raw = os.read(fd, 1048577)
@@ -277,10 +369,7 @@ def install_python(destination, manifest, *, python, python_sha256):
                     digest(fd) == item["sha256"]
                     and stat.S_IMODE(os.fstat(fd).st_mode) == item["mode"]
                 )
-        for path, expected in [(python, python_sha256)]:
-            check(type(expected) is str and SHA.fullmatch(expected))
-            with regular(path) as fd:
-                check(digest(fd) == expected)
+        verify_python_input(python, python_sha256)
         env = {
             "PATH": "/usr/bin:/bin",
             "LANG": "C.UTF-8",
@@ -394,9 +483,10 @@ def main(argv=None):
     try:
         args = parser.parse_args(argv)
         check(os.geteuid() == 0)
-        manifest = install_files(args.capsule, args.capsule_sha256, PREFIX)
+        verify_python_input(args.python, args.python_sha256)
+        manifest = install_files(args.capsule, args.capsule_sha256)
         result = install_python(
-            PREFIX,
+            installation_prefix(manifest),
             manifest,
             python=args.python,
             python_sha256=args.python_sha256,

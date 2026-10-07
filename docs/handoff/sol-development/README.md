@@ -1,6 +1,26 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.415 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.416 / actual 마지막 수용 product image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-pilot-fresh-install-v0416.md)/[검증](../../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
+
+기준 `54f54ba4ea3fa6d20ccbb7cfdf9db7d18880ccd0`. 최신7wheel/31dependency/625payload를 실제 workstation의
+새 `runtime-pilot-v0416-ready`에 설치했다. 독립 regular host Python SHA·27entrypoint/image 검증·Pod 정리 뒤 동일44SHA/625payload/inode를 대조했다.
+첫 v2 symlink 실패의 prefix1868686/44원문과 모든 이전 출력은 보존했다. Python/architecture 선검사·별도 고정 v3 출력만 허용한다.
+기존 current/CAS/멱등/불변 이력/usage/release/원장/Credit을 바꾸거나 새 key/journal/회계/GPU 권위를 만들지 않았다.
+새 Pod2/UID 조건부 정리2·설치 prefix2/emptyDir placeholder2 외 ordinary runtime/CNI/unit/RBAC/Secret/DB/GPU 변경0이다.
+
+최종 source/새 설치본 각각 관련382/382·신규33 양쪽 통과·동일 사례·원래 terminal/JUnit·전체11,057은 수집만이다.
+새 /tmp PG 공식 offline 설치/API/CLI/worker 재시작6/dump restore·Ruff/format1,117/mypy549·보호63/11/45/native62/history/이전 private96가 통과했다.
+초기 local 도움말2실패·경로 열거7실패/38오류·actual symlink 실패도 원문 보존한다. TEST peer repo imports는 남는다.
+두 architecture ELF 쌍 컴파일과 후속 native 입력67 불변을 대조했다. actual ARM 설치/실행은 아직 아니다.
+
+다음 P1-O3는 이번 실제 최신 설치와 원래 private pin에 공식 source 등록/admission/S1·same 중앙 LWS·
+concrete original source/creator·canonical CNI/native OS/signed first/restore를 연결하는 actual startup이다.
+ARM 완전 offline 설치 → owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·멀티노드 → 같은 actual P2 → P3/RC·최종 전체 회귀가 남는다.
+파일/Pod 소실/서명/ACK/fixture는 GPU 권위가 아니다. 첫 배포판은 미완료이며 동일 승인 조합을 다시 묻지 않는다.
+
+**v0.415 이력 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-link-mount-stdin-v0415.md)/[검증](../../evidence/runtime-link-mount-stdin-v0415-2026-10-07.json).
 

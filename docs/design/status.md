@@ -1,4 +1,39 @@
-# v0.415 현재 구현 — 짧은 stdin 전송·실제 Spark host mount 수용
+# v0.416 현재 구현 — 이전 출력 보존·최신 실제 workstation offline 설치
+
+[설계](runtime-pilot-fresh-install-v0416.md)/[검증](../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
+
+기준 `54f54ba4ea3fa6d20ccbb7cfdf9db7d18880ccd0`/개발 v0.416/schema062.
+기존 v1과 첫 실패 v2의 wire/경로를 보존하고 v3만 별도 고정 ready 출력을 허용한다.
+preparer/stdlib installer의 prefix/config/GRPC/TTRPC/guarded runtime 정책을 공유한다.
+Python regular/nofollow/owner/mode/link/SHA와 host architecture/Python3.12를 출력 소비 전에 검사하며 기존 재검사를 유지한다.
+CLI 도움말의 build-only packaging import를 분리하고 경로를 명시적으로 열거한다. 임의 host 경로·부분 채택·새 key/journal/schema/회계는 없다.
+
+실제 workstation1 `runtime-pilot-v0416-ready`에 최신 전체7wheel/31dependency/625payload·새 동일 overlay ELF 쌍을 설치했다.
+regular host Python3.12.3 `/usr/bin/python3.12`의 독립 SHA로 설치 exit0·27entrypoint/image 검증을 수용했다.
+host prefix inode1868738·Python inode1868789·manifest8f8039…a380이다. known UID Pod 정리 뒤 original helper에서 동일44SHA/625payload/inode를 대조했다.
+첫 실제 v2 호출은 `python3` symlink 때문에 exit1이다. 실패 prefix1868686/44원문·intent/exit를 보존하고 재실행·채택·삭제하지 않았다.
+최종 코드의 선검사를 강화한 뒤 별도 출력에서만 진행했다. 실패 출력의 Python/cache/tmp 부재는 효과 없음·GPU 권위가 아니다.
+새 Pod2/UID 조건부 삭제2·host 설치 prefix2/emptyDir placeholder2·새 ready Python/cache/tmp만 생성했다. 정확한 최종 storage byte는 미측정이다.
+이전 capsule/원래 workstation mount4635·부분1868683·Spark mount/모든 Unknown·외부 FD를 보존했다.
+ordinary runtime/CNI/unit/RBAC/Secret/DB/GPU 변경0·보존35DB 접촉0이며 같은 승인 조합은 재요청하지 않았다.
+실제 daemon/source/S1/GPU 집행·반환·정산/host reboot 수용은 아니다. product image는 여전히350이고 최신 node capsule과 구분한다.
+
+최종 고정 source1,286·관련11파일 source **382 수집/실행/통과**·106.159초,
+새 설치본 동일 **382 수집/실행/통과**·108.182초·신규33 양쪽 통과·사례 일치·실패/오류/skip0이다.
+원래 네 Popen씩 terminal/exit/JUnit·source 전후 동일·source/offline/wheel 비중복이다. 예비/이전 소스를 합산하지 않는다.
+fresh offline7/31/27entrypoint/625payload·새 /tmp PG 공식 migrate/bootstrap/check/API/CLI/worker 재시작6/dump restore가 통과했다.
+주 interpreter 제품 module366는 새 prefix다. TEST peer repo imports는 남고 all-child wheel-only는 아니다.
+전체437파일 **11,057은 수집만**·전체 회귀 묶음 실행/통과0이다.
+Ruff/format1,117·비증분 mypy549·보호63/11/45/native62/history·이전 private96 SHA 대조가 통과했다.
+두 architecture offline ELF 쌍은 컴파일했지만 actual ARM 설치/실행은 미완료다. 후속 Python 보완 전후 native 입력67이 동일함을 대조했다.
+초기 local wheel362/364 도움말2실패·보완 source323/368(실패7/오류38)의 경로 열거 회귀·첫 actual symlink 실패 원문도 보존한다.
+
+다음 P1-O3: 이번 실제 최신 설치에 공식 source 등록/admission/S1·same 중앙 LWS member·원래 signed custody/native OS/CNI/pin builder를 연결한다.
+Spark에는 architecture-complete offline 설치가 남는다. 그 뒤 actual owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드,
+같은 actual P2 공식 여정 → P3 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다. 첫 팀 배포판은 미완료다.
+fixture S1/KubeKnown/source grant·Pod 소실/서명/ACK/파일 receipt를 actual GPU 권위로 만들거나 Unknown 예약/Credit/slot을 강제 변경하지 않는다.
+
+# v0.415 이력 — 짧은 stdin 전송·실제 Spark host mount 수용
 
 [설계](runtime-link-mount-stdin-v0415.md)/[검증](../evidence/runtime-link-mount-stdin-v0415-2026-10-07.json).
 

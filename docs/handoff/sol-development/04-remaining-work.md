@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.415 우선 진행
+## v0.416 우선 진행
+
+[설계](../../design/runtime-pilot-fresh-install-v0416.md)/[검증](../../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
+
+최신 실제 workstation 전용 offline 설치와 Pod 정리 뒤44SHA/625payload/동일 inode 검증을 수용했다.
+첫 v2 symlink 실패/원문/prefix는 보존하고, interpreter 선검사와 별도 고정 v3 출력에서만 진행했다.
+최종 source/새 설치본 각각382/382·신규33 양쪽 통과·전체11,057은 수집만이다. daemon/GPU/반환/정산 수용은 아니다.
+
+1. **P1-O3 실제 runtime 기동:** 이번 최신 설치와 원래 private pin에 공식 source 등록/admission/S1·same 중앙 LWS member·
+   concrete source/sole creator·canonical CNI·original native/OS·기존 signed first/restore custody를 연결한다.
+   현재 중앙/source/outbox/archive/head/ACK/회계와 existing startup/stop/recovery를 재사용한다. fixture 권위나 새 key/journal/회계기를 만들지 않는다.
+   Spark는 ARM-compatible dependency/uv/image를 포함한 완전 offline 설치와 actual 실행이 남는다. AMD64 자료를 ARM 수용으로 올리지 않는다.
+2. **actual P1 GPU:** 원래 owner 소실/집행/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드 학습/추론·진척/ETA·중지/drain을 검증한다.
+3. **같은 actual P2→P3:** 공식 offline API/CLI/worker 여정 → 지원 범위/배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+
+v2/과거 Unknown·부분 출력·외부 FD·예약/Credit/slot·보존35DB를 강제 변경하지 않는다. 같은 승인 조합은 다시 묻지 않는다.
+첫 팀 배포판은 미완료이며 선택 기능을 추가하지 않는다. product image350과 최신 host capsule/개발 wheel을 구분한다.
+
+## v0.415 이력
 
 [설계](../../design/runtime-link-mount-stdin-v0415.md)/[검증](../../evidence/runtime-link-mount-stdin-v0415-2026-10-07.json).
 

@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.415 짧은 전송과 별도 출력으로 실제 설치 실패를 분리
+## v0.416 입력 선검사·이전 출력 보존·실제 최신 offline 설치
+
+[설계](runtime-pilot-fresh-install-v0416.md)/[검증](../evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json).
+
+기존 preparer/stdlib installer와 offline probes를 재사용하고 prefix/config/listener 정책을 공유했다.
+도움말에서 build-only packaging을 가져오지 않고 입력 경로는 명시적으로 열거한다.
+첫 actual `python3` symlink 거절을 보존하고 regular interpreter/host architecture를 출력 소비 전에 검사한다.
+v1/v2 wire/경로를 보존하면서 v3는 별도 고정 ready 출력만 허용한다. 부분 채택/Unknown 재효과·새 key/journal/회계는 없다.
+실제 workstation 최신7wheel/31dependency/625payload/27entrypoint 설치와 Pod 정리 뒤 동일44SHA/inode를 수용했다.
+관련 source/새 설치본 각각382/382·신규33 양쪽 통과·전체11,057은 수집만이다. 예비/실패는 최종 통과 수에 합산하지 않는다.
+다음 official same 중앙 LWS/source/S1·원래 signed custody/CNI/native OS/pin builder startup·ARM offline 설치,
+actual GPU/owner 소실/전체 반환/기존 중앙 비영 정산·멀티노드 → 같은 P2 → P3/RC다.
+파일 설치·Pod 소실은 GPU 권위가 아니다. 첫 배포판은 미완료이며 같은 승인 조합/선택 기능으로 종료 조건을 늘리지 않는다.
+
+## v0.415 이력 — 짧은 전송과 별도 출력으로 실제 설치 실패를 분리
 
 [설계](runtime-link-mount-stdin-v0415.md)/[검증](../evidence/runtime-link-mount-stdin-v0415-2026-10-07.json).
 

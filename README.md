@@ -2,7 +2,15 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.415/schema062: [짧은 stdin 전송·실제 Spark host mount](docs/design/runtime-link-mount-stdin-v0415.md).
+현재 개발 v0.416/schema062: [이전 출력 보존·최신 실제 workstation offline 설치](docs/design/runtime-pilot-fresh-install-v0416.md).
+실제 새 host prefix에7wheel/31dependency/625payload·27entrypoint를 설치하고 Pod 정리 뒤 동일44SHA/inode를 확인했다.
+첫 symlink 실패/부분 출력은 보존하고 Python 선검사를 출력 생성 전에 수행한다. 새 source/key/journal/회계/GPU 권위는 없다.
+관련 source/새 설치본 각각382/382·신규33 양쪽 통과·전체11,057은 수집만이다.
+[검증](docs/evidence/runtime-pilot-fresh-install-v0416-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 same 중앙 LWS/source/S1·원래 signed custody/CNI/native OS/pin builder의 actual startup·ARM offline 설치 → 실제 GPU/반환/정산·멀티노드 → 같은 P2 → P3/RC다.
+파일 설치는 GPU/daemon 권위가 아니며 product image는350이다. 첫 배포판은 미완료고 동일 승인은 재요청하지 않는다.
+
+이력 개발 v0.415/schema062: [짧은 stdin 전송·실제 Spark host mount](docs/design/runtime-link-mount-stdin-v0415.md).
 실제 Spark install/check·임시 installer 소실 뒤 original mount3484/private163292026을 수용했다. 이전 Unknown/원문/경로는 보존했다.
 관련 source/새 설치본 각각325/325·신규18/mount 전체68 양쪽 통과·전체11,024는 수집만이다.
 [검증](docs/evidence/runtime-link-mount-stdin-v0415-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.

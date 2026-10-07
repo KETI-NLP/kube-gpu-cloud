@@ -151,6 +151,59 @@ def build(s):
     return module.prepare_runtime_pilot_inputs(**s["kwargs"])
 
 
+def fresh(s):
+    raw = s["config"].read_text().replace(module.PREFIX, module.FRESH_PREFIX)
+    raw = raw.replace("[grpc]\n", "[grpc]\nuid = 0\ngid = 0\n")
+    raw += (
+        f'\n[ttrpc]\naddress = "{module.FRESH_PREFIX}/state/containerd.ttrpc"\nuid = 0\ngid = 0\n'
+    )
+    s["config"].write_text(raw)
+    s["kwargs"]["profile"] = module.FRESH_PROFILE
+    return s
+
+
+def test_fresh_capsule_fixed_prefix_and_legacy_payload_preserved(inputs):
+    result = build(fresh(inputs))
+    manifest = json.loads((inputs["kwargs"]["output_dir"] / "manifest.json").read_bytes())
+    assert result["contract"] == manifest["contract"] == module.FRESH_PROFILE
+    assert manifest["installation_prefix"] == module.FRESH_PREFIX
+    assert manifest["package_payload"]
+    assert not manifest["pilot_installed"] and not manifest["daemon_started"]
+    assert manifest["credentials_and_keys_included"] == 0
+
+
+@pytest.mark.parametrize("bad", ["unknown-profile", "legacy-config", "legacy-profile", "foreign"])
+def test_fresh_capsule_profile_config_mismatch_no_output(inputs, bad):
+    s = fresh(inputs)
+    if bad == "unknown-profile":
+        s["kwargs"]["profile"] = module.FRESH_PROFILE + "/arbitrary"
+    elif bad == "legacy-profile":
+        s["kwargs"]["profile"] = module.PROFILE
+    else:
+        replacement = module.PREFIX if bad == "legacy-config" else "/var/lib/containerd"
+        s["config"].write_text(s["config"].read_text().replace(module.FRESH_PREFIX, replacement))
+    with pytest.raises(module.InputCapsuleError):
+        build(s)
+    assert not s["kwargs"]["output_dir"].exists()
+
+
+@pytest.mark.parametrize("bad", ["foreign-ttrpc", "boolean-owner"])
+def test_fresh_listener_path_and_owner_closed_before_output(inputs, bad):
+    s = fresh(inputs)
+    raw = s["config"].read_text()
+    raw = (
+        raw.replace(
+            module.FRESH_PREFIX + "/state/containerd.ttrpc", "/run/containerd/containerd.ttrpc"
+        )
+        if bad == "foreign-ttrpc"
+        else raw.replace("uid = 0", "uid = false")
+    )
+    s["config"].write_text(raw)
+    with pytest.raises(module.InputCapsuleError):
+        build(s)
+    assert not s["kwargs"]["output_dir"].exists()
+
+
 def test_original_bytes_inventory_private_output_and_no_grant(inputs):
     s = inputs
     result = build(s)

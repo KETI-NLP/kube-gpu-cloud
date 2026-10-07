@@ -384,3 +384,241 @@ def test_unprivileged_CLI_never_installs_or_executes(inputs, monkeypatch):
             ]
         )
     assert result.value.code == 1 and not inputs["destination"].exists()
+
+
+@pytest.fixture
+def fresh_inputs(tmp_path):
+    source = prepare_f.fresh(prepare_f.inputs.__wrapped__(tmp_path))
+    result = prepare_f.build(source)
+    return dict(
+        capsule=source["kwargs"]["output_dir"] / "inputs.tar",
+        pin=result["capsule_sha256"],
+        destination=tmp_path / "fresh-installed",
+    )
+
+
+def test_fresh_32_contenders_one_output_and_response_loss_no_adoption(fresh_inputs):
+    with ThreadPoolExecutor(8) as pool:
+
+        def attempt(_):
+            try:
+                return install(fresh_inputs)
+            except module.InstallationError:
+                return None
+
+        values = list(pool.map(attempt, range(32)))
+    assert sum(v is not None for v in values) == 1
+    pin = (fresh_inputs["destination"] / "manifest.json").read_bytes()
+    assert module.installation_prefix(json.loads(pin)) == module.FRESH_PREFIX
+    with pytest.raises(module.InstallationError):
+        install(fresh_inputs)
+    assert (fresh_inputs["destination"] / "manifest.json").read_bytes() == pin
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "unknown-profile",
+        "foreign-prefix",
+        "missing-prefix",
+        "legacy-confusion",
+        "config",
+        "ttrpc",
+        "debug",
+    ],
+)
+def test_fresh_self_hashed_capsule_cannot_redirect_existing_runtime(fresh_inputs, bad):
+    def mutate(entries):
+        manifest = json.loads(entries[0][1])
+        if bad == "unknown-profile":
+            manifest["contract"] += "/arbitrary"
+        elif bad == "foreign-prefix":
+            manifest["installation_prefix"] = str(module.PREFIX)
+        elif bad == "missing-prefix":
+            del manifest["installation_prefix"]
+        elif bad == "legacy-confusion":
+            manifest["contract"] = module.PROFILE
+        else:
+            entry = next(e for e in entries if e[0].name == "runtime.toml")
+            if bad == "config":
+                entry[1] = entry[1].replace(
+                    str(module.FRESH_PREFIX).encode(), str(module.PREFIX).encode()
+                )
+            elif bad == "ttrpc":
+                entry[1] = entry[1].replace(
+                    (str(module.FRESH_PREFIX) + "/state/containerd.ttrpc").encode(),
+                    b"/run/containerd/containerd.ttrpc",
+                )
+            else:
+                entry[1] += b'\n[debug]\naddress = "/run/containerd/debug.sock"\n'
+            manifest["files"]["runtime.toml"].update(sha256=sha(entry[1]), bytes=len(entry[1]))
+        entries[0][1] = json.dumps(manifest).encode()
+
+    rewrite(fresh_inputs, mutate)
+    with pytest.raises(module.InstallationError):
+        install(fresh_inputs)
+    assert not fresh_inputs["destination"].exists()
+
+
+def test_fresh_partial_fsync_failure_never_reentered(fresh_inputs, monkeypatch):
+    test_fsync_failure_retains_partial_and_restart_is_not_adoption(fresh_inputs, monkeypatch)
+
+
+def test_fresh_python_cannot_use_legacy_installation(fresh_inputs, monkeypatch):
+    manifest = install(fresh_inputs)
+    calls = []
+    monkeypatch.setattr(module.subprocess, "run", lambda *a, **kw: calls.append(a))
+    with pytest.raises(module.InstallationError):
+        module.install_python(module.PREFIX, manifest, python="/unapproved", python_sha256="f" * 64)
+    assert not calls
+
+
+def test_fresh_CLI_uses_validated_capsule_destination_not_caller_path(monkeypatch):
+    manifest = {"contract": module.FRESH_PROFILE, "installation_prefix": str(module.FRESH_PREFIX)}
+    calls = []
+    monkeypatch.setattr(module.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(module, "verify_python_input", lambda *a: None)
+    monkeypatch.setattr(module, "install_files", lambda *a: calls.append(a) or manifest)
+    monkeypatch.setattr(module, "install_python", lambda *a, **kw: calls.append(a) or {})
+    module.main(
+        [
+            "--capsule",
+            "/TEST/capsule",
+            "--capsule-sha256",
+            "f" * 64,
+            "--python",
+            "/TEST/python",
+            "--python-sha256",
+            "e" * 64,
+        ]
+    )
+    assert calls == [("/TEST/capsule", "f" * 64), (module.FRESH_PREFIX, manifest)]
+
+
+def test_default_host_install_is_root_only_before_reading_inputs(monkeypatch):
+    monkeypatch.setattr(module.os, "geteuid", lambda: 10001)
+    with pytest.raises(module.InstallationError):
+        module.install_files("/unapproved", "f" * 64)
+
+
+@pytest.mark.parametrize(
+    "bad", ["symlink", "FIFO", "writable", "hardlink", "hash", "bool-pin", "missing"]
+)
+def test_python_input_preflight_never_executes_or_consumes_output(tmp_path, monkeypatch, bad):
+    p = tmp_path / "python"
+    raw = b"TEST interpreter bytes, never executable authority"
+    p.write_bytes(raw)
+    p.chmod(0o600)
+    pin = sha(raw)
+    if bad == "symlink":
+        p.rename(tmp_path / "retained-python")
+        p.symlink_to(tmp_path / "retained-python")
+    elif bad == "FIFO":
+        p.unlink()
+        os.mkfifo(p)
+    elif bad == "writable":
+        p.chmod(0o660)
+    elif bad == "hardlink":
+        os.link(p, tmp_path / "retained-python")
+    elif bad == "hash":
+        pin = "f" * 64
+    elif bad == "missing":
+        p.unlink()
+    else:
+        pin = True
+    calls = []
+    monkeypatch.setattr(module.subprocess, "run", lambda *a, **kw: calls.append(a))
+    with pytest.raises(module.InstallationError):
+        module.verify_python_input(p, pin)
+    assert not calls and not (tmp_path / "installed").exists()
+
+
+def test_python_input_preflight_validates_bytes_without_execution(tmp_path, monkeypatch):
+    p = tmp_path / "python"
+    raw = b"TEST opaque interpreter bytes"
+    p.write_bytes(raw)
+    p.chmod(0o600)
+    calls = []
+    monkeypatch.setattr(module.subprocess, "run", lambda *a, **kw: calls.append(a))
+    module.verify_python_input(p, sha(raw))
+    assert not calls
+
+
+def test_cli_interpreter_failure_precedes_capsule_and_prefix_consumption(monkeypatch):
+    calls = []
+    monkeypatch.setattr(module.os, "geteuid", lambda: 0)
+
+    def fail(*a):
+        calls.append("python-rejected")
+        raise module.InstallationError()
+
+    monkeypatch.setattr(module, "verify_python_input", fail)
+    monkeypatch.setattr(module, "install_files", lambda *a: calls.append("staging"))
+    monkeypatch.setattr(module, "install_python", lambda *a, **kw: calls.append("environment"))
+    with pytest.raises(SystemExit) as result:
+        module.main(
+            [
+                "--capsule",
+                "/unapproved",
+                "--capsule-sha256",
+                "f" * 64,
+                "--python",
+                "/symlink",
+                "--python-sha256",
+                "e" * 64,
+            ]
+        )
+    assert result.value.code == 1 and calls == ["python-rejected"]
+
+
+@pytest.mark.parametrize(
+    "machine,architecture", [("unknown", "amd64"), ("aarch64", "amd64"), ("x86_64", "arm64")]
+)
+def test_host_architecture_mismatch_rejected_without_io(monkeypatch, machine, architecture):
+    monkeypatch.setattr(module.platform, "machine", lambda: machine)
+    with pytest.raises(module.InstallationError):
+        module.host_compatible(architecture)
+
+
+def test_ready_capsule_preserves_failed_v2_and_uses_distinct_fixed_output(tmp_path):
+    source = prepare_f.fresh(prepare_f.inputs.__wrapped__(tmp_path))
+    source["config"].write_text(
+        source["config"]
+        .read_text()
+        .replace(prepare_f.module.FRESH_PREFIX, prepare_f.module.READY_PREFIX)
+    )
+    source["kwargs"]["profile"] = prepare_f.module.READY_PROFILE
+    result = prepare_f.build(source)
+    s = dict(
+        capsule=source["kwargs"]["output_dir"] / "inputs.tar",
+        pin=result["capsule_sha256"],
+        destination=tmp_path / "ready",
+    )
+    old = tmp_path / "failed-v2"
+    old.mkdir()
+    (old / "Unknown").write_bytes(b"original failed output retained")
+    manifest = install(s)
+    assert module.installation_prefix(manifest) == module.READY_PREFIX
+    assert (old / "Unknown").read_bytes() == b"original failed output retained"
+    with pytest.raises(module.InstallationError):
+        install(s)
+    manifest["installation_prefix"] = str(module.FRESH_PREFIX)
+    with pytest.raises(module.InstallationError):
+        module.installation_prefix(manifest)
+
+
+def test_ready_partial_fsync_failure_never_reentered(tmp_path, monkeypatch):
+    source = prepare_f.fresh(prepare_f.inputs.__wrapped__(tmp_path))
+    source["config"].write_text(
+        source["config"]
+        .read_text()
+        .replace(prepare_f.module.FRESH_PREFIX, prepare_f.module.READY_PREFIX)
+    )
+    source["kwargs"]["profile"] = prepare_f.module.READY_PROFILE
+    result = prepare_f.build(source)
+    s = dict(
+        capsule=source["kwargs"]["output_dir"] / "inputs.tar",
+        pin=result["capsule_sha256"],
+        destination=tmp_path / "ready",
+    )
+    test_fsync_failure_retains_partial_and_restart_is_not_adoption(s, monkeypatch)

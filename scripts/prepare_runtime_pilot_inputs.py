@@ -14,7 +14,6 @@ import os
 import stat
 import sys
 import tarfile
-import tomllib
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
@@ -26,18 +25,28 @@ from gpu_platform_agent.scoped_runc import file_identity, opened, path_parts  # 
 from gpu_platform_agent.strict_json import decode_json  # noqa: E402
 from gpu_platform_evidence import canonical  # noqa: E402
 
+from scripts.install_runtime_pilot_inputs import (  # noqa: E402
+    FRESH_PREFIX as INSTALL_FRESH_PREFIX,
+)
+from scripts.install_runtime_pilot_inputs import (
+    FRESH_PROFILE,
+    READY_PROFILE,
+    installation_prefix,
+    runtime_config_policy,
+)
+from scripts.install_runtime_pilot_inputs import (
+    READY_PREFIX as INSTALL_READY_PREFIX,
+)
 from scripts.release_pilot_kubernetes_bundle import (  # noqa: E402
     _private_output_directory,
     _write_new,
-)
-from scripts.verify_release_install import (  # noqa: E402
-    _dependency_wheel_manifest,
-    _runtime_payload,
 )
 
 PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v1"
 RUNTIME = "io.containerd.gpu-platform.v1"
 PREFIX = "/var/lib/gpu-platform/runtime-pilot"
+FRESH_PREFIX = str(INSTALL_FRESH_PREFIX)
+READY_PREFIX = str(INSTALL_READY_PREFIX)
 PENDING = (
     "same actual LWS member/Pod and central preparation",
     "concrete cooperating sole-creator custody and original source/control owner",
@@ -110,42 +119,13 @@ def input_hash(path):
         return h.hexdigest(), pin
 
 
-def config_policy(raw, image_reference):
-    value = tomllib.loads(raw.decode())
-    check(value["version"] == 3)
-    check(value["root"] == PREFIX + "/root" and value["state"] == PREFIX + "/state")
-    check(value["grpc"]["address"] == PREFIX + "/state/containerd.sock")
-    check(not value["grpc"].get("tcp_address"))
-    check(value.get("imports", []) == [])
-    check("io.containerd.nri.v1.nri" in value["disabled_plugins"])
-    check(not value.get("metrics", {}).get("address"))
-    plugins = value["plugins"]
-    images = plugins["io.containerd.cri.v1.images"]
-    check(images["pinned_images"]["sandbox"] == image_reference)
-    check(images["snapshotter"] == "native")
-    runtime = plugins["io.containerd.cri.v1.runtime"]
-    check(runtime["netns_mounts_under_state_dir"] is True)
-    check(runtime["cni"]["conf_dir"] == PREFIX + "/cni/conf")
-    check(runtime["cni"]["bin_dirs"] == [PREFIX + "/cni/bin"])
-    table = runtime["containerd"]
-    check(table["default_runtime_name"] == "gpu-platform")
-    # containerd merges defaults: explicitly close its inherited runc name on
-    # the SAME guarded type. The name never authorizes a member or native call.
-    check(set(table["runtimes"]) == {"gpu-platform", "runc"})
-    expected = {
-        "BinaryName": PREFIX + "/python/bin/gpu-platform-runtime-cri",
-        "Root": PREFIX + "/native",
-        "SystemdCgroup": False,
-        "NoNewKeyring": True,
-        "NoPivotRoot": True,
-        "IoUid": 0,
-        "IoGid": 0,
-    }
-    for row in table["runtimes"].values():
-        check(row["runtime_type"] == RUNTIME and row["sandboxer"] == "podsandbox")
-        check(row["runtime_path"] == PREFIX + "/bin/containerd-shim-gpu-platform-v1")
-        check(row["snapshotter"] == "native")
-        check(canonical(row["options"]) == canonical(expected))
+def config_policy(raw, image_reference, profile=PROFILE):
+    binding = {"contract": profile}
+    if profile == FRESH_PROFILE:
+        binding["installation_prefix"] = FRESH_PREFIX
+    elif profile == READY_PROFILE:
+        binding["installation_prefix"] = READY_PREFIX
+    runtime_config_policy(raw, image_reference, installation_prefix(binding))
 
 
 def prepare_runtime_pilot_inputs(
@@ -161,13 +141,23 @@ def prepare_runtime_pilot_inputs(
     runtime_config,
     uv_binary,
     output_dir,
+    profile=PROFILE,
 ):
     """One immutable local output; an interrupted leaf is retained, never adopted."""
     try:
+        # Build-only packaging dependency must not break installed CLI --help.
+        from scripts.verify_release_install import _dependency_wheel_manifest, _runtime_payload
+
         paths = {
-            name: Path(value)
-            for name, value in locals().copy().items()
-            if name not in {"pair_sha256", "image_reference"}
+            "project_root": Path(project_root),
+            "pair_manifest": Path(pair_manifest),
+            "wheel_dir": Path(wheel_dir),
+            "dependency_requirements": Path(dependency_requirements),
+            "dependency_wheelhouse": Path(dependency_wheelhouse),
+            "image_archive": Path(image_archive),
+            "runtime_config": Path(runtime_config),
+            "uv_binary": Path(uv_binary),
+            "output_dir": Path(output_dir),
         }
         check(all(p.is_absolute() for p in paths.values()))
         raw = input_bytes(paths["pair_manifest"])
@@ -203,7 +193,7 @@ def prepare_runtime_pilot_inputs(
         image = SandboxImageApproval.from_archive(
             str(paths["image_archive"]), image_reference, pair["architecture"]
         )
-        config_policy(input_bytes(paths["runtime_config"]), image_reference)
+        config_policy(input_bytes(paths["runtime_config"]), image_reference, profile)
         files.update(
             {
                 "bin/uv": (paths["uv_binary"], 0o755),
@@ -222,10 +212,10 @@ def prepare_runtime_pilot_inputs(
         image.current()
         # Recheck parsed policy inputs before consuming the output directory.
         check(input_hash(paths["pair_manifest"])[0] == pair_sha256)
-        config_policy(input_bytes(paths["runtime_config"]), image_reference)
+        config_policy(input_bytes(paths["runtime_config"]), image_reference, profile)
         directory = _private_output_directory(paths["output_dir"])
         manifest = {
-            "contract": PROFILE,
+            "contract": profile,
             "architecture": pair["architecture"],
             "pair_manifest_sha256": pair_sha256,
             "files": {n: {k: v for k, v in e.items() if k != "pin"} for n, e in entries.items()},
@@ -243,6 +233,10 @@ def prepare_runtime_pilot_inputs(
             "daemon_started": False,
             "pilot_installed": False,
         }
+        if profile == FRESH_PROFILE:
+            manifest["installation_prefix"] = FRESH_PREFIX
+        elif profile == READY_PROFILE:
+            manifest["installation_prefix"] = READY_PREFIX
         body = canonical(manifest)
         _write_new(directory / "manifest.json", body, 0o600)
         fd = os.open(
@@ -273,7 +267,7 @@ def prepare_runtime_pilot_inputs(
         check(all(input_hash(p)[0] == entries[n]["sha256"] for n, (p, _) in files.items()))
         archive_sha, archive_pin = input_hash(directory / "inputs.tar")
         return {
-            "contract": PROFILE,
+            "contract": profile,
             "architecture": pair["architecture"],
             "capsule_sha256": archive_sha,
             "capsule_bytes": archive_pin[5],
@@ -292,6 +286,9 @@ def prepare_runtime_pilot_inputs(
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--profile", choices=[PROFILE, FRESH_PROFILE, READY_PROFILE], default=PROFILE
+    )
     for name in (
         "project-root",
         "pair-manifest",
