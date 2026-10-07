@@ -1,5 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.432 현재 — 정식 host entry와 원래 TLS origin
+
+[설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
+`runtime_gpu_host_environment`: closed envelope·동일 boot/manager와 original namespace pin·사전 admission/Owned 분리다.
+`runtime_gpu_host_runtime`/`runtime_gpu_host_stop`: 명시 host CLI·same view 수명/복원·기존 S1/CAS/job 경로다.
+`nri_s1_pilot_transport`/`runtime_gpu_host_bootstrap`: 선택 literal 목적지·기존 config hash/current 검사다.
+`pinned_https`/`observation_remote`: origin Host/SNI/CA 유지·proxy/redirect 거절·relay loopback 및 기존 import alias 보존이다.
+신규 environment/TLS42와 기존 view/경쟁/재시작/Unknown/Owned/credential-check 회귀를 source/새 설치본 각각363 통과했다.
+actual metadata/Owned/view 복원만 수용했다. 다음 적격 source/session/custody/user LWS·actual GPU→P2→P3다.
+
 ## v0.408 원래 root link 생성·원문·native 정리 port
 
 [설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).

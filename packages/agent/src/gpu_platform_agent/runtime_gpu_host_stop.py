@@ -210,19 +210,29 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_stop: --stop-creator PRIVATE_FILE; recorded creator only, no parent/GPU return/settlement\n--stop-node-parent PRIVATE_FILE: empty metadata-only bootstrap parent; no GPU return/settlement"
+            "gpu_platform_agent.runtime_gpu_host_stop: --stop-creator PRIVATE_FILE; recorded creator only, no parent/GPU return/settlement\n--stop-node-parent PRIVATE_FILE | --stop-node-parent-host PRIVATE_ENVELOPE: empty metadata-only bootstrap parent; no GPU return/settlement"
         )
         return 0
     owner: OriginalGPUHostStop | None
     journal = manager = owner = None
+    view = None
     try:
         check(
             type(argv) is list
             and len(argv) == 2
-            and argv[0] in {"--stop-creator", "--stop-node-parent"}
+            and argv[0] in {"--stop-creator", "--stop-node-parent", "--stop-node-parent-host"}
         )
         value = _private_json(argv[1], 131072, "original host stop")
-        node_parent = argv[0] == "--stop-node-parent"
+        node_parent = argv[0] in {"--stop-node-parent", "--stop-node-parent-host"}
+        if argv[0] == "--stop-node-parent-host":
+            from gpu_platform_agent.runtime_gpu_host_environment import enter
+            from gpu_platform_agent.runtime_gpu_host_environment import inputs as environment_inputs
+
+            value, _, policy = environment_inputs(value)
+            # Original recorded Owned cleanup must work after admission/token
+            # revocation. It never constructs a fresh Kubernetes transport.
+            check(value["execution"] is None)
+            view = enter(value, policy, admission=False)
         if node_parent:
             from gpu_platform_agent.runtime_gpu_host_runtime import BOOTSTRAP_STARTUP_PROFILE
 
@@ -272,12 +282,16 @@ def main(argv=None):
         os.write(2, b"RuntimeGPUHostStopUnavailable\n")
         return 1
     finally:
-        if owner is not None:
-            owner.close()
-        if manager is not None:
-            manager.close()
-        if journal is not None:
-            journal.close()
+        try:
+            if owner is not None:
+                owner.close()
+            if manager is not None:
+                manager.close()
+            if journal is not None:
+                journal.close()
+        finally:
+            if view is not None:
+                view.__exit__(None, None, None)
 
 
 if __name__ == "__main__":

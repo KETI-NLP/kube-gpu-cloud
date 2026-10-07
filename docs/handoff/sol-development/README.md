@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.431 / actual API image v0.350·최종 AMD node capsule v0.431 / DB schema062:**
+**현재 개발 v0.432 / actual API image v0.350·최종 AMD node capsule v0.432 / DB schema062:**
+
+[설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
+명시 host envelope/CLI에서 original cgroup view·고정 literal TLS를 처리하며 기존 중앙/native/S1/권한 검사는 유지한다.
+actual 준비 응답1/exit0·view 복원·Owned Exited0·Unknown false, token 부재에서 원래 parent job done·복원이다.
+임시 driver setns/DNS·hosts mount0·host token0·known UID 임시 Pod/정책 정리·네 S1/log/prefix·원래 pin 보존이다.
+관련13파일 source/새7제품31의존성 prefix 각각363/363·신규42·고정1,316/module380·전체11,607은 수집만이다.
+TEST bridge·전체/공식 사용자 여정·GPU/fence/반환/user LWS/비영 정산 수용은 미완료다. API350/DB/worker rollout0이다.
+다음 적격 source/session/custody/user LWS 연결 → actual P1 GPU/정산·멀티노드 → same P2→P3/RC다.
+
+**v0.431 이력 / actual API image v0.350·최종 AMD node capsule v0.431 / DB schema062:**
 
 [설계](../../design/runtime-canonical-bootstrap-v0431.md)/[검증](../../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
 actual -m/__main__ runtime class와 canonical admission class의 중복을 확인하고 canonical main으로 위임했다.

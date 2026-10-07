@@ -1,5 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.432 현재 — host 환경·고정 source/offline·actual 분리
+
+[설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
+최종 `/tmp/gp432verified.Ci3JXTCh/verify.py`의 freeze/build/source/installed/static과 dependencies/protect/capsule receipt다.
+고정1,316·관련13파일·네 disjoint shard·원래 Popen/JUnit/raw ID를 대조했다. source/새 설치본 각각363 수집/실행/통과다.
+신규42·48.814/48.822초·실패/오류/skip0·module380/payload635·Ruff/format1,152/mypy559·보호/history 통과다.
+전체457파일11,607은 수집만이다. TEST dependency/peer bridge는 남고 공식 all-child offline 여정은 재실행하지 않았다.
+예비 `/tmp/gp432.OmNaqGQM`, 타입 주석 전 `/tmp/gp432final.1WfttW3S` 결과/로그는 최종 수에 합산하지 않는다.
+actual pilot.py/owned.py/post_cleanup.py는 current→preflight→dryrun/효과→original terminal→UID 정리→독립 RO 대조다.
+재현은 새 private root/새 승인된 최초 attempt에서 한다. O_EXCL 원문·Known owner·Unknown을 재실행/덮어쓰지 않는다.
+정식 host 기동/복원·자격 부재 Owned metadata 정리는 실제 증거다. GPU/fence/물리 반환/LWS/중앙 정산 양성은 아니다.
+PostgreSQL 접촉0이며 /tmp SQLite와 실제 원래 S1 이력을 구분한다. 다음 적격 user 실행→actual P1→same P2/P3/RC다.
+
 ## v0.408 고정 source와 새 설치본 link 회귀
 
 [설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).

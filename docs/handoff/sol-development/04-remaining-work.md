@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.431 우선 진행
+## v0.432 우선 진행
+
+[설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
+정식 host entry가 original cgroup view/TLS를 처리했다. actual 준비 응답/exit0·view 복원·Owned Exited0·새 Unknown false다.
+token 부재에서도 원래 empty parent job done·복원, UID 정리 후 네 S1/log/prefix 보존을 확인했다.
+source/새 offline 설치본 각각363/363·신규42·전체11,607은 수집만이다. GPU/사용자 LWS/정산 수용은 아니다.
+
+1. **P1-O3 적격 사용자 실행 연결:** 같은 정식 host 환경에 original source/session·signed first/restore custody·user LWS를 연결한다.
+   현재 권한·원래 active RPC/native/central 경로와 최초 기동/응답 유실/worker 재시작/drain을 검증한다.
+   Known/Unknown/Gap·tenant/Credit은 보존한다. 죽은 owner/metadata adoption·fixture 권위·SQL 우회는 없다.
+2. **actual P1 GPU:** whole-owner 소실·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA·중지/drain.
+3. **same actual P2→P3:** 공식 offline 분리 DB/API/CLI/worker 여정 → 배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·API350/개발432/정식 metadata와 GPU 수용을 구분한다. 동일 host 승인은 재질문하지 않는다.
+
+## v0.431 이력
 
 [설계](../../design/runtime-canonical-bootstrap-v0431.md)/[검증](../../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
 새 actual admission exact class 거절을 canonical module entry로 수정했다. 검사 완화나 owner 채택은 없다.

@@ -683,10 +683,11 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing is not GPU authority"
+            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE | --inspect-bootstrap-host PRIVATE_ENVELOPE | --serve-bootstrap-host PRIVATE_ENVELOPE; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing/host environment is not GPU authority"
         )
         return 0
     journal = manager = host = runtime = execution = None
+    view = None
     previous = {}
     try:
         check(
@@ -700,20 +701,31 @@ def main(argv=None):
                 "--serve-execution",
                 "--inspect-bootstrap",
                 "--serve-bootstrap",
+                "--inspect-bootstrap-host",
+                "--serve-bootstrap-host",
             }
         )
-        execution_mode = argv[0].endswith("-execution")
-        bootstrap_mode = argv[0].endswith("-bootstrap")
-        value, options = _startup_inputs(
-            _private_json(
-                argv[1],
-                1048576 if execution_mode or bootstrap_mode else 131072,
-                "original host startup",
-            )
+        host_mode = argv[0].endswith("-host")
+        command = argv[0].removesuffix("-host") if host_mode else argv[0]
+        execution_mode = command.endswith("-execution")
+        bootstrap_mode = command.endswith("-bootstrap")
+        private = _private_json(
+            argv[1],
+            1048576 if execution_mode or bootstrap_mode else 131072,
+            "original host startup",
         )
+        if host_mode:
+            from gpu_platform_agent.runtime_gpu_host_environment import enter
+            from gpu_platform_agent.runtime_gpu_host_environment import inputs as environment_inputs
+
+            value, options, policy = environment_inputs(private)
+        else:
+            value, options = _startup_inputs(private)
         check((value.get("profile") == EXECUTION_STARTUP_PROFILE) is execution_mode)
         check((value.get("profile") == BOOTSTRAP_STARTUP_PROFILE) is bootstrap_mode)
-        readonly = argv[0] in {"--inspect", "--inspect-execution", "--inspect-bootstrap"}
+        readonly = command in {"--inspect", "--inspect-execution", "--inspect-bootstrap"}
+        if host_mode and not readonly:
+            view = enter(value, policy, admission=True)
         journal, manager, host, inputs = _configured(value, readonly=readonly)
         if readonly:
             print(json.dumps(journal.host_status()))
@@ -722,6 +734,8 @@ def main(argv=None):
         for sig in (signal.SIGINT, signal.SIGTERM):
             previous[sig] = signal.signal(sig, lambda *_: stop.set())
         runtime = OriginalGPUHostRuntime(host, **options)
+        if view is not None:
+            view.current()
         if value.get("profile") == EXECUTION_STARTUP_PROFILE or (
             bootstrap_mode and value["execution"] is not None
         ):
@@ -738,6 +752,8 @@ def main(argv=None):
             flush=True,
         )
         while not stop.wait(0.2):
+            if view is not None:
+                view.current()
             runtime.current()
             if execution is not None:
                 execution.current()
@@ -782,19 +798,25 @@ def main(argv=None):
         os.write(2, b"RuntimeGPUHostStartupUnavailable\n")
         return 1
     finally:
-        for sig, old in previous.items():
-            signal.signal(sig, old)
-        if execution is not None and not execution.closed:
-            try:
-                execution.close()
-            except Exception:
-                pass
-        if host is not None:
-            host.close()
-        if manager is not None:
-            manager.close()
-        if journal is not None:
-            journal.close()
+        try:
+            for sig, old in previous.items():
+                signal.signal(sig, old)
+            if execution is not None and not execution.closed:
+                try:
+                    execution.close()
+                except Exception:
+                    pass
+            if host is not None:
+                host.close()
+            if manager is not None:
+                manager.close()
+            if journal is not None:
+                journal.close()
+        finally:
+            # Restore the SAME invoking thread only AFTER original resources
+            # and workers close; even a cleanup exception cannot skip restore.
+            if view is not None:
+                view.__exit__(None, None, None)
 
 
 if __name__ == "__main__":

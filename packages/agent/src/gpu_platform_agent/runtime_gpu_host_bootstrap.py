@@ -49,9 +49,9 @@ def declaration(value):
 
 def transport_inputs(value, declared):
     value = json.loads(canonical(value))
-    shape(value, "ca_file token_file")
-    for path in value.values():
-        path_parts(path)
+    shape(value, "ca_file token_file" + (" connect_address" if "connect_address" in value else ""))
+    for key in ("ca_file", "token_file"):
+        path_parts(value[key])
     # Constructor is I/O-free; pinned CA is opened only by the real transport.
     PilotTLSConfig(declared["target"], **value)
     return value

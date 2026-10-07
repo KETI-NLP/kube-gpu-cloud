@@ -1,5 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.432 현재 — 정식 view 복원과 자격 부재 Owned 종료
+
+[설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
+same cluster/node UID·boot/Ready/subject·API350·원래 pin을 효과 전후 대조했다. 승인된 host 조합은 재질문하지 않는다.
+정식 host CLI가 original PID1 cgroup view를 준비/복원하며 DNS·hosts/host namespace 설정을 바꾸지 않는다.
+자격은 same 격리 system namespace private emptyDir뿐이다. host token 파일·NET_ADMIN/NET_RAW 추정은 없다.
+actual 원래 daemon Exited0/Unknown false·token 경로 부재에서 exact empty parent job done·view 복원이다.
+Known/Unknown owner의 재기동/metadata adoption·404/Pod 삭제를 반환/fence/정산 증거로 채택하지 않는다.
+임시 Pod/정책만 known UID로 정리했다. 새 S1과 기존 세 S1/log/prefix·원래 mount4635/pin/부분 이력을 보존했다.
+SQL001..062/lock·원본11/동결45/native62·v431 private321/history hash가 유지됐다. 보존35/managed PostgreSQL 접촉0이다.
+다음 original source/session·signed custody·user LWS → actual GPU/whole-owner/fence/전체 반환/중앙 정산→same P2/P3/RC다.
+
 ## v0.408 original link FD 수명과 복구 경계
 
 [설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).

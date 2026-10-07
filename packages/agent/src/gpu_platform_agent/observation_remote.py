@@ -5,14 +5,11 @@ connects through loopback. This port only transports existing outbox envelopes;
 it neither creates source registrations nor grants observation/accounting authority.
 """
 
-import http.client
 import ipaddress
-import socket
 import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
-from functools import partial
 from uuid import UUID
 
 from gpu_platform_evidence import canonical
@@ -21,39 +18,12 @@ from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import NoRedirect
 from gpu_platform_agent.nri_s1_pilot_transport import _pinned_ca
 from gpu_platform_agent.observation_outbox import decode_observation_response
+from gpu_platform_agent.pinned_https import PinnedHTTPSConnection, PinnedHTTPSHandler
 
-
-class _LoopbackHTTPSConnection(http.client.HTTPSConnection):
-    def __init__(self, host, *, connect_address, **kwargs):
-        super().__init__(host, **kwargs)
-        self.connect_address = connect_address
-        self.observation_context = kwargs["context"]
-        self.connection_source = kwargs.get("source_address")
-
-    def connect(self):
-        # Never change SNI, certificate hostname validation or the HTTP Host.
-        self.sock = socket.create_connection(
-            (self.connect_address, self.port), self.timeout, self.connection_source
-        )
-        try:
-            self.sock = self.observation_context.wrap_socket(self.sock, server_hostname=self.host)
-        except BaseException:
-            self.sock.close()
-            raise
-
-
-class _LoopbackHTTPSHandler(urllib.request.HTTPSHandler):
-    def __init__(self, context, connect_address):
-        super().__init__(context=context)
-        self.connect_address = connect_address
-        self.observation_context = context
-
-    def https_open(self, request):
-        return self.do_open(
-            partial(_LoopbackHTTPSConnection, connect_address=self.connect_address),
-            request,
-            context=self.observation_context,
-        )
+# Preserve the existing credential-check helper import; relay address validation
+# remains loopback-only. These aliases supply no permission or endpoint policy.
+_LoopbackHTTPSConnection = PinnedHTTPSConnection
+_LoopbackHTTPSHandler = PinnedHTTPSHandler
 
 
 class ObservationRemote:
@@ -108,7 +78,7 @@ class ObservationRemote:
             handlers = [urllib.request.ProxyHandler({}), NoRedirect()]
             if context is not None:
                 handlers.append(
-                    _LoopbackHTTPSHandler(context, connect_address)
+                    PinnedHTTPSHandler(context, connect_address)
                     if connect_address is not None
                     else urllib.request.HTTPSHandler(context=context)
                 )

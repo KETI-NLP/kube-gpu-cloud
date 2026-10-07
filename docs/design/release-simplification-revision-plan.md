@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.431 module class 중복 수정·실제 metadata 기동 수용
+## v0.432 현재 — 임시 환경 driver를 정식 경로로 통합
+
+[설계](runtime-host-environment-v0432.md)/[검증](../evidence/runtime-host-environment-v0432-2026-10-08.json).
+Pod cgroup/DNS view와 host 실행물의 결합을 닫힌 host envelope·기존 original view primitive·고정 TLS 목적지로 처리했다.
+개인 driver의 setns/DNS·hosts mount 없이 정식 CLI 실제 준비 응답/exit0·원래 view 복원·Owned Exited0을 확인했다.
+token 부재의 원래 empty parent job done·복원, UID 정리 후 네 S1/log/prefix·원래 pin을 보존했다.
+현재 권한·boot/UID·원래 FD/CAS/중앙 회계 검사는 유지한다. 새 source/key/provider/회계기나 SQL 우회는 없다.
+source/새 offline 설치본 각각363/363·신규42·전체11,607은 수집만이다. GPU/사용자 LWS/정산·공식 여정은 미완료다.
+다음 적격 original source/session/custody/user LWS → actual GPU/whole-owner/fence/반환/정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 동일 승인 재질문/선택 기능 추가 없이 첫 배포판 필수 범위를 진행한다.
+
+## v0.431 이력 — module class 중복 수정·실제 metadata 기동 수용
 
 [설계](runtime-canonical-bootstrap-v0431.md)/[검증](../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
 실패를 권한 부족으로 추정하지 않고 actual admission line12를 확인해 -m entry를 canonical main으로 위임했다.

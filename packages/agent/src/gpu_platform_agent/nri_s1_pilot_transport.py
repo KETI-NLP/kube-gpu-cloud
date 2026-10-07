@@ -6,6 +6,7 @@ equal, exact identity snapshots succeed through the pinned endpoint and CA.
 """
 
 import hashlib
+import ipaddress
 import os
 import re
 import ssl
@@ -18,6 +19,7 @@ from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS, NoRedirect
 from gpu_platform_agent.nri_s1_preflight import inspect_pilot_identity
 from gpu_platform_agent.nri_s1_review import pilot_scope, validate_pilot_target
+from gpu_platform_agent.pinned_https import PinnedHTTPSHandler
 
 MAX_CA_BYTES = 1024 * 1024
 
@@ -51,7 +53,7 @@ def _pinned_ca(path, expected_sha256):
 class PilotTLSConfig:
     """Immutable file and target pins for the pilot transport."""
 
-    def __init__(self, target, *, ca_file, token_file):
+    def __init__(self, target, *, ca_file, token_file, connect_address=None):
         if (
             type(ca_file) is not str
             or not os.path.isabs(ca_file)
@@ -81,6 +83,23 @@ class PilotTLSConfig:
             "ca_sha256": self.target["ca_sha256"],
             "token_file": token_file,
         }
+        if connect_address is not None:
+            try:
+                if type(connect_address) is not str:
+                    raise ValueError()
+                address = ipaddress.ip_address(connect_address)
+                if (
+                    str(address) != connect_address
+                    or "%" in connect_address
+                    or address.is_unspecified
+                    or address.is_multicast
+                ):
+                    raise ValueError()
+            except ValueError:
+                raise ProtocolError("literal pilot TLS destination required") from None
+            # Independent trusted installation pin, not an incoming request.
+            # Keep it in the original bootstrap's immutable configuration hash.
+            self.values["connect_address"] = connect_address
 
     def __getitem__(self, key):
         return self.values[key]
@@ -104,7 +123,9 @@ class PilotKubernetesHTTPS(KubernetesHTTPS):
         self.http = urllib.request.build_opener(
             urllib.request.ProxyHandler({}),
             NoRedirect(),
-            urllib.request.HTTPSHandler(context=context),
+            PinnedHTTPSHandler(context, config["connect_address"])
+            if "connect_address" in config.values
+            else urllib.request.HTTPSHandler(context=context),
         )
 
     def request(self, method, path, body=None, *, patch=False):

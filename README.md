@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.431/schema062: [canonical module entry와 실제 metadata 기동 수용](docs/design/runtime-canonical-bootstrap-v0431.md).
+현재 개발 v0.432/schema062: [정식 host cgroup/TLS 환경과 실제 metadata 수용](docs/design/runtime-host-environment-v0432.md).
+정식 host CLI actual 준비 응답/exit0·view 복원·Owned Exited0·token 부재 원래 parent job done을 검증했다.
+임시 driver setns/DNS·hosts mount 없이 같은 승인 범위를 사용했고 원문/pin 보존·known UID 임시 Pod/정책 정리 완료다.
+관련 source/새 offline 설치본 각각363/363·신규42·전체11,607은 수집만이다. GPU/LWS/반환/비영 정산 수용은 미완료다.
+다음 적격 original source/session/custody/user LWS → actual P1 → same P2→P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-host-environment-v0432-2026-10-08.json)을 따른다.
+
+이력 개발 v0.431/schema062: [canonical module entry와 실제 metadata 기동 수용](docs/design/runtime-canonical-bootstrap-v0431.md).
 실제 -m/canonical class 중복을 수정했고 exact type/권한/CAS/중앙 회계 검사는 유지했다.
 최종 source/새 offline 설치본 각각306/306·신규15·전체11,565는 수집만이다.
 actual metadata 준비 응답/CLI exit0·Owned Exited0·Unknown false, S1/로그/pin 보존·known UID Pod/정책 정리 완료다.

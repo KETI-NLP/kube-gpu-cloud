@@ -1,4 +1,27 @@
-# v0.431 현재 — module class 중복 수정과 실제 metadata 기동 수용
+# v0.432 현재 — 정식 host 환경과 실제 기동·Owned 종료 수용
+
+[설계](runtime-host-environment-v0432.md)/[검증](../evidence/runtime-host-environment-v0432-2026-10-08.json).
+기준 `bf7356e25a086421b0d4924ad3a5fcde79bf289a`/개발 v0.432/schema062.
+닫힌 host envelope/명시 CLI가 기존 original cgroup view와 고정 TLS transport를 재사용한다.
+새 admission 전후 현재 권한·UID/boot와 원래 namespace FD·복원·S1/CAS/중앙 회계 경계를 유지한다.
+Owned cleanup은 새 token이 필요 없고 readonly는 view/network/credentials를 열지 않는다.
+고정1,316·관련13파일 source/새 offline7제품31의존성 prefix 각각 **363 수집/실행/통과**·신규42 양쪽 통과다.
+원래4 Popen씩 terminal·raw ID 동일·48.814/48.822초·635payload/module380·정적/보호/history 통과다.
+전체457파일 **11,607은 수집만**·전체 실행/통과0·TEST bridge/공식 all-child 사용자 여정 미수용·예비 실패 별도다.
+
+actual 같은 승인 host 조합/UID·boot·현재 권한·API350·원래 pin을 대조했다. 새635payload leaf를 한 번 설치했다.
+**정식 host CLI metadata 준비 응답1·exit0·원래 view 복원·Owned Exited0·Unknown false**다.
+token 경로 제거 후 정식 host parent cleanup exit0·원래 StopUnit1/JobRemoved done·view 복원도 확인했다.
+임시 driver setns/DNS·hosts mount/host 설정 변경0·host token 파일0·API/worker/DB/RBAC/source/key rollout0이다.
+Pod create1/label CAS1/policy create1/known UID delete2·dryrun2, 임시 자격 정리·독립 RO helper 원문 대조 완료다.
+새 S1과 기존 세 S1/log/prefix·원래 pin/history는 보존됐다. 보존35/managed PostgreSQL 접촉0이다.
+GPU/NRI/BPF/CNI/user LWS·fence/전체 반환/비영 정산 수용은 아니다. 기존 Unknown/Credit/slot/source는 불변이다.
+
+다음 **P1-O3 적격 original source/session·signed first/restore custody·사용자 LWS 실행 연결**이다.
+이어 actual GPU/whole-owner/독립 fence/전체 반환/기존 중앙 적격 비영 정산·멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 승인 재질문 없음·CNI 두 net capability 확대 해석 없음이다.
+
+# v0.431 이력 — module class 중복 수정과 실제 metadata 기동 수용
 
 [설계](runtime-canonical-bootstrap-v0431.md)/[검증](../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
 기준 `784a87ea45c7afce712476d20b30cd892b727fb3`/개발 v0.431/schema062.
