@@ -1,4 +1,35 @@
-# v0.417 현재 검증 — 실제 Spark ARM 완전 offline 설치
+# v0.418 현재 — 원래 private pin의 운영 시작 입력·actual admission 음성 수용
+
+[설계](runtime-gpu-host-startup-v0418.md)/[검증](../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
+
+기준 `b0c1d72e593928c6be5b47c4a798ad401abf408f`/개발 v0.418/schema062.
+기존 무-profile startup wire를 보존하고 닫힌 v2로 원래 private pin을 같은 runtime session에 전달한다.
+detached schema/nofollow inode 검사는 writable S1보다 먼저다. inspect/recorded cleanup은 mount 소실에도 기존 이력을 읽는다.
+source/key/journal/권위·새 회계기·Unknown 재효과는 없다. CLI는 여전히 metadata supervisor다.
+
+현재 원래 두 노드 Ready/helper/boot/API350·system Pod0/product namespace LWS0를 대조했다.
+동일 승인 OIDC public JWKS CAS/issuer Pod UID 교체만 수행하고 TLS/DB/API/worker는 변경하지 않았다.
+공식 사용자7조회 exit0·기존 deployment ExecutionUnknown/revision6/예약 활성·group ApiAbsent,
+link/metering source/report/settlement 없음·hold Unknown·Ineligible이다. 기존 preflight는 ServingNotDraft/exit4다.
+이어 동일 tenant/project/허용 CPU Draft1의 preflight/reserve가 실제 CreditExposureUncertain으로 거절됨을 확인했다.
+새 예약 없음·자신의 Draft 중지/멱등 재생·기존5 GET 전후 동일이다. 새 tenant/project·LWS/host/GPU/SQL0이다.
+이는 실제 admission 음성 수용이며 기존 Unknown 해제·전체 DB 무변경·반환/정산 양성이 아니다.
+현재 source SHA를 메모리에서만 실행해 두 original private pin 일치/잘못된 inode 거절을 actual RO 확인했다.
+node capsule416/image350은 유지됐으며 새 wheel rollout/daemon/GPU 수용이 아니다.
+
+고정 source1,287·관련18파일 source **475/475**·166.187초·새 설치본 동일 **475/475**·164.178초,
+신규30 양쪽 통과·원래4 Popen씩 terminal/JUnit·사례 동일·실패/오류/skip0이다. 예비28+2오류 두 차례는 보존한다.
+fresh offline7/31/27entrypoint/625payload·새 /tmp PG 공식 migrate/bootstrap/check/API/CLI/worker 재시작6/dump restore 통과다.
+주 interpreter 제품 module383는 새 prefix이며 TEST peer repo import는 남는다. 전체438파일 **11,087은 수집만**·전체 회귀 실행/통과0이다.
+Ruff/format1,118·mypy549·SQL/lock63/원본11/동결45/native62/history 보존 통과·보존35DB 접촉0이다.
+
+다음 P1-O3는 actual same 중앙 LWS/source/admission/S1·signed first/restore custody와 운영 builder 연결이다.
+별도 live-session7 journal을 runtime complete S1로 간주하거나 fixture Known을 만들지 않는다.
+현재 Unknown tenant에 새 reserve를 밀어 넣지 않으며 새 source로 과거 누락을 소급 증명하지 않는다.
+actual daemon/owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드 → 같은 actual P2 → P3/RC·최종 전체 회귀가 남는다.
+첫 팀 배포판은 미완료이며 같은 host 승인 조합은 재요청하지 않는다.
+
+# v0.417 이력 — 실제 Spark ARM 완전 offline 설치
 
 [설계](runtime-pilot-arm-install-v0417.md)/[검증](../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
 

@@ -26,20 +26,63 @@ from gpu_platform_agent.runtime_gpu_host_plan import check
 from gpu_platform_agent.runtime_gpu_kernel_install import OriginalGPUKernelInstaller
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
+STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v2"
+
+
+def _link_pin_inputs(directory, pin, *, current):
+    """Original installation input only; no capture, mount, pin or grant."""
+    check((directory is None) == (pin is None))
+    if directory is None:
+        return {}
+    path_parts(directory)
+    check(type(pin) is DirectoryPin)
+    check(all(type(v) is int and v >= 0 for v in pin.__dict__.values()))
+    check(pin.inode > 0 and pin.owner == 0 and pin.mode == 0o40700)
+    if current:
+        with opened(directory, directory=True) as fd:
+            pin.matches(fd)
+    return dict(link_pin_directory=directory, link_pin_directory_pin=pin)
+
+
+def _startup_inputs(value):
+    """Closed detached v1/v2 installation file, not an execution request.
+
+    v1 keeps its wire and metadata-only default. v2 explicitly carries the
+    ORIGINAL provisioned private directory pin; it never discovers/recaptures
+    one. Read-only inspection/cleanup can decode it after that mount is lost.
+    """
+    from gpu_platform_evidence.node_observation import shape
+
+    from gpu_platform_agent.runtime_gpu_host_daemon import request
+
+    # Detach before any journal/manager/filesystem I/O. A caller mutation cannot
+    # silently substitute a new declaration after the first validation.
+    value = json.loads(canonical(value))
+    v2 = type(value) is dict and value.get("profile") == STARTUP_PROFILE
+    shape(value, "journal manager daemon" + (" profile link_pin" if v2 else ""))
+    shape(
+        value["journal"],
+        "directory registered items attempt_id pilot_target admission_receipt_sha256 admission_expected_subject",
+    )
+    shape(value["manager"], "manager_sha256 library library_sha256")
+    request(value["daemon"])
+    options = {}
+    if v2:
+        shape(value["link_pin"], "directory directory_pin")
+        shape(value["link_pin"]["directory_pin"], "device inode owner mode")
+        options = _link_pin_inputs(
+            value["link_pin"]["directory"],
+            DirectoryPin(**value["link_pin"]["directory_pin"]),
+            current=False,
+        )
+    return value, options
+
 
 class OriginalGPUHostRuntime:
     def __init__(self, host, *, link_pin_directory=None, link_pin_directory_pin=None):
         check(type(host) is OriginalGPUHostInstaller)
         host._current()
-        check((link_pin_directory is None) == (link_pin_directory_pin is None))
-        if link_pin_directory is not None:
-            path_parts(link_pin_directory)
-            check(type(link_pin_directory_pin) is DirectoryPin)
-            check(all(type(v) is int and v >= 0 for v in link_pin_directory_pin.__dict__.values()))
-            check(link_pin_directory_pin.inode > 0)
-            check(link_pin_directory_pin.owner == 0 and link_pin_directory_pin.mode == 0o40700)
-            with opened(link_pin_directory, directory=True) as fd:
-                link_pin_directory_pin.matches(fd)
+        _link_pin_inputs(link_pin_directory, link_pin_directory_pin, current=True)
         # Trusted destination BEFORE member/factory construction. No mount or
         # directory creation here. The exact member binding arrives later.
         self.link_pin_directory, self.link_pin_directory_pin = (
@@ -433,11 +476,9 @@ class OriginalGPUHostRuntime:
 def _configured(value, *, readonly):
     """Closed independently supplied installation file, never HTTP/tenant input."""
     from gpu_platform_evidence.allocation_lifecycle import NodeScope
-    from gpu_platform_evidence.node_observation import shape
 
     from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
     from gpu_platform_agent.runtime_cri_peer import ShimIdentity
-    from gpu_platform_agent.runtime_gpu_host_daemon import request
     from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan
     from gpu_platform_agent.scoped_runc import DirectoryPin
     from gpu_platform_agent.systemd_private_manager import (
@@ -445,13 +486,13 @@ def _configured(value, *, readonly):
         PrivateSystemdManager,
     )
 
-    shape(value, "journal manager daemon")
-    shape(
-        value["journal"],
-        "directory registered items attempt_id pilot_target admission_receipt_sha256 admission_expected_subject",
-    )
-    shape(value["manager"], "manager_sha256 library library_sha256")
-    request(value["daemon"])
+    value, options = _startup_inputs(value)
+    # Bad/replaced provisioned input must not consume/create a writable S1.
+    # Inspection and recorded cleanup deliberately do not require a live pin.
+    if not readonly and options:
+        _link_pin_inputs(
+            options["link_pin_directory"], options["link_pin_directory_pin"], current=True
+        )
     args = dict(value["journal"])
     journal = S1InstallJournal(**args, read_only=readonly)
     manager = host = None
@@ -503,7 +544,7 @@ def main(argv=None):
     previous = {}
     try:
         check(type(argv) is list and len(argv) == 2 and argv[0] in {"--inspect", "--serve"})
-        value = _private_json(argv[1], 131072, "original host startup")
+        value, options = _startup_inputs(_private_json(argv[1], 131072, "original host startup"))
         journal, manager, host, inputs = _configured(value, readonly=argv[0] == "--inspect")
         if argv[0] == "--inspect":
             print(json.dumps(journal.host_status()))
@@ -511,7 +552,7 @@ def main(argv=None):
         stop = threading.Event()
         for sig in (signal.SIGINT, signal.SIGTERM):
             previous[sig] = signal.signal(sig, lambda *_: stop.set())
-        runtime = OriginalGPUHostRuntime(host)
+        runtime = OriginalGPUHostRuntime(host, **options)
         runtime.start(**inputs)
         print(json.dumps(runtime.status()), flush=True)
         while not stop.wait(0.2):

@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 검증 v0.417 / 제품 소스 v0.416 / actual 마지막 수용 product image v0.350 / DB schema062:**
+**현재 개발 v0.418 / actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-startup-v0418.md)/[검증](../../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
+
+original private pin을 운영 startup v2의 같은 session에 전달하며 잘못된 pin/schema는 writable S1 전에 거절한다.
+mount 소실 뒤 readonly/recorded cleanup은 기존 이력을 유지한다. 새 source/key/journal/회계/권위는 없다.
+고정 source1,287·관련18파일 source/새 설치본 각각475/475·신규30 양쪽 통과·전체11,087은 수집만이다.
+fresh offline7/31/27/625payload·새 /tmp PG 공식 여정·Ruff/format1,118/mypy549/보호·history 통과다.
+actual 두 original pin RO 검사·동일 tenant/project CreditExposureUncertain 예약 거절·자신의 예약 없는 Draft 중지/멱등 재생을 수용했다.
+기존5 GET은 동일하고 ExecutionUnknown/ApiAbsent/source0/hold Unknown을 보존한다. node capsule416/image350은 그대로다.
+다음 actual same LWS/source/admission/S1·signed first/restore custody/builder → GPU/owner 소실/반환/기존 중앙 비영 정산·멀티노드,
+same actual P2 → P3/RC·최종 전체 회귀다. 첫 배포판은 미완료이며 동일 승인은 재요청하지 않는다.
+
+**v0.417 이력 / 제품 소스 v0.416 / actual 마지막 수용 product image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-pilot-arm-install-v0417.md)/[검증](../../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
 

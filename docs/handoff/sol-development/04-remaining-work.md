@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.417 우선 진행
+## v0.418 우선 진행
+
+[설계](../../design/runtime-gpu-host-startup-v0418.md)/[검증](../../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
+
+운영 startup v2에 original private pin 전달/쓰기 전 검사·mount 소실 뒤 readonly/cleanup 조건 분리를 구현했다.
+source/새 설치본 각각475/475·신규30 양쪽 통과·전체11,087은 수집만이다. actual 두 pin RO 검사는 rollout/GPU 권위가 아니다.
+actual 같은 tenant/project의 새 CPU Draft는 CreditExposureUncertain reserve 거절·새 예약 없음·자신의 Draft 중지/멱등 재생,
+기존5 GET 동일을 수용했다. 기존 ExecutionUnknown/ApiAbsent/link0/source0/hold Unknown은 보존한다.
+
+1. **P1-O3 실제 same 실행 연결:** 공식 current source/admission/S1·signed first/restore custody·canonical CNI/native OS/builder를 연결한다.
+   기존 live-session7 journal과 runtime S1 complete CREATE 조건을 별도로 대조하며 합성 Known이나 새 권위로 채우지 않는다.
+   현재 Unknown tenant의 새 reserve 차단을 축소·SQL 해제·새 project/tenant 우회로 해결하지 않는다.
+   새 source는 과거 누락을 소급 증명하지 않는다. 설치/ACK/현재 입력 검사만 반복하지 않는다.
+2. **actual P1 GPU:** daemon/owner 소실·독립 집행·전체 반환·같은 적격 기존 중앙 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **같은 actual P2→P3:** 공식 offline API/CLI/worker 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+
+actual image350/node capsule416과 개발418을 구분한다. 보존35DB/Unknown/Gap/이전 실패는 보존한다.
+첫 배포판은 미완료이며 같은 승인 범위는 다시 묻지 않는다.
+
+## v0.417 이력
 
 [설계](../../design/runtime-pilot-arm-install-v0417.md)/[검증](../../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
 

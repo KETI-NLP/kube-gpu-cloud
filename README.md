@@ -2,7 +2,15 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 검증 v0.417/제품 소스 v0.416/schema062: [실제 Spark ARM 완전 offline 설치](docs/design/runtime-pilot-arm-install-v0417.md).
+현재 개발 v0.418/schema062: [원래 private pin의 운영 시작 입력·실제 admission 거절](docs/design/runtime-gpu-host-startup-v0418.md).
+startup v2로 같은 original pin/session을 연결하고 pin/schema 쓰기 전 검사와 mount 소실 후 readonly/cleanup을 분리했다.
+관련 source/새 설치본 각각475/475·신규30 양쪽 통과·전체11,087은 수집만이다.
+실제 두 pin RO 대조·동일 tenant/project CreditExposureUncertain 예약 거절·예약 없는 자신의 Draft 중지/멱등성을 검증했다.
+기존 Unknown은 보존하며 actual daemon/GPU/정산·첫 배포판은 미완료다. actual image350/node capsule416과 개발418은 구분한다.
+[검증](docs/evidence/runtime-gpu-host-startup-v0418-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 same 중앙 LWS/source/S1/custody·builder 실제 연결 → GPU/반환/중앙 비영 정산·멀티노드 → same P2 → P3/RC다.
+
+이력 검증 v0.417/제품 소스 v0.416/schema062: [실제 Spark ARM 완전 offline 설치](docs/design/runtime-pilot-arm-install-v0417.md).
 변경하지 않은 소스의7wheel/625payload와 lock-pinned ARM31deps/uv·original pause/ELF 쌍을 실제 Spark에 설치했다.
 27entrypoint help·625payload·ARM version-only가 통과했고 임시 Pod UID 정리 뒤 동일44SHA/inode를 RO 대조했다.
 이번 제품 소스/script/test 변경0·pytest 실행0이다. 이전382/382·전체11,057 수집만을 ARM 시험 통과로 올리지 않는다.

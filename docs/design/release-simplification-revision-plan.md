@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.417 ARM 조건을 실제 완료하고 다음 기동 연결로 집중
+## v0.418 원래 운영 입력 연결과 실제 tenant guard를 분리
+
+[설계](runtime-gpu-host-startup-v0418.md)/[검증](../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
+
+기존 runtime typed API의 private pin을 운영 startup v2에 전달한다. 잘못된 pin/schema는 S1 쓰기 전에 거절하되,
+inspect/recorded cleanup은 mount 소실을 새 admission 조건으로 삼지 않는다. v1 wire·기존 journal/회계는 유지한다.
+관련 source/새 설치본 각각475/475·신규30 양쪽 통과·전체11,087은 수집만이다.
+actual 같은 tenant/project에서 CreditExposureUncertain preflight/예약 거절·예약 없는 자신의 Draft 중지/멱등 재생을 확인했다.
+기존 Unknown과5 GET은 그대로이며 권한 확대·새 tenant/project로 이를 우회하지 않는다.
+actual 두 original pin의 RO 검사도 파일/권위/daemon/GPU 수용으로 올리지 않는다. 완료된 offline 설치/ACK를 반복하지 않는다.
+다음 same 실제 source/S1/current/first-restore custody·builder → actual GPU/반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+같은 승인 조합은 재요청하지 않으며 선택 기능 없이 첫 배포판 미완료 조건에 집중한다.
+
+## v0.417 이력 — ARM 조건을 실제 완료하고 다음 기동 연결로 집중
 
 [설계](runtime-pilot-arm-install-v0417.md)/[검증](../evidence/runtime-pilot-arm-install-v0417-2026-10-07.json).
 
