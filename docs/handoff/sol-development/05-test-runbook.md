@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.435 현재 — 실제 offline 배포와 고정 회귀
+## v0.436 현재 — 내구 공급/중앙 재전송과 실제 모듈 설치
+
+[설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
+`/tmp/gp436.hyvk5FA8/verify.py` freeze/build/source/installed/static·dependencies/protect/capsule/pilot/postcleanup/central receipt다.
+고정1,321·관련8파일·네 disjoint shard·원래4 Popen씩 terminal/JUnit·source/새7제품31의존성 prefix 각각207 수집/실행/통과다.
+신규79·raw ID207 동일·87.868/89.257초·fail/error/skip0·Ruff/format1,157/mypy561·보호/history 대조다.
+전체460파일11,784는 수집만·전체 실행/통과0·TEST dependency/peer bridge·공식 all-child 여정 미수용이다.
+예비72 중4 실패/통합4 중2 실패와 교정72·확장86은 보존하고 최종 수에 합산하지 않는다.
+새 /tmp PG/API의 동일 POST replay/current admin/revoke/FIRST·loopback TLS·16 경쟁자·process exit91/CLI restart를 검증했다.
+actual same 승인 Pod1→공식637payload 설치→모듈SHA/-I CLI help→known UID 정리→독립 RO 원문/pin·same gp_api TLS RO 전후 대조다.
+실제 key/source 등록·GPU/fence/반환/정산은 아니다. 새 테스트 root만 쓰고 기존 부분/원문/source를 삭제·재prepare하지 않는다.
+다음 actual 원래 binding/material 등록/FIRST→signed custody/LWS→actual P1→same P2/P3/RC·최종 전체 회귀다.
+
+## v0.435 이력 — 실제 offline 배포와 고정 회귀
 
 [설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
 source `/tmp/gp435.jhdPqAw1`·fresh prefix `/tmp/gp435tests.Cb1wq4nQ`·image `/tmp/gp435image.EiFUfYRm` receipt다.

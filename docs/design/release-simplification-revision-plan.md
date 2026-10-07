@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.435 현재 — 같은 실제 릴리스로 배포
+## v0.436 현재 — 내구 공급과 원래 중앙 등록 재사용
+
+[설계](runtime-allocation-material-v0436.md)/[검증](../evidence/runtime-allocation-material-v0436-2026-10-08.json).
+FIRST 키/token/고정 요청 공급을 기존 중앙 admin/CAS/멱등·감사와 연결했다. 별도 회계기/ACK journal/SQL 우회는 없다.
+부분 root 보존·운영자/source 자격 분리·current 등록/빈 catalog를 유지한다. metadata는 native/GPU 권위가 아니다.
+source/새 offline prefix 각각207 통과·신규79·전체11,784 수집만이다.
+same 승인 host 조합에서 새637payload 설치·모듈SHA/격리 CLI 조회·UID 정리·원래 이력 보존을 확인했다.
+source0·Unknown/hold1씩은 그대로다. 다음 actual 원래 binding/material 등록/FIRST→signed custody/적격 LWS→actual P1→same P2/P3/RC다.
+같은 승인을 다시 묻거나, 완료한 API 보정 배포·선택 기능을 반복하지 않는다.
+
+## v0.435 이력 — 같은 실제 릴리스로 배포
 
 [설계](runtime-source-pilot-rollout-v0435.md)/[검증](../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
 공유 manifest의 API/worker 불일치를 피하도록 기존 공식 release-only CAS를 재사용해 same 제품4개 image435를 배포했다.

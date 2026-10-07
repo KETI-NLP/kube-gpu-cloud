@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.435 / actual 제품 image v0.435·actual AMD node capsule v0.433 / DB schema062:**
+**현재 개발 v0.436 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+
+[설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
+FIRST 내구 키/token/고정 요청을 기존 중앙 admin/project/CAS/멱등·감사 등록과 연결했다. metadata는 GPU 권위가 아니다.
+source/새 offline7제품31의존성 prefix 각각207 통과·신규79·고정1,321·raw ID207 동일·전체11,784 수집만이다.
+actual same 승인 host 조합에서 새637payload 설치·모듈SHA/격리 CLI 조회·known UID 정리와 원래 네 S1/pin 보존을 확인했다.
+same gp_api TLS RO 전후 aggregate 동일·Unknown 예약/hold1씩·source0·eligible0·usage/ledger0이다.
+새 source/key/token/outbox/S1/daemon/GPU·API/worker/DB/RBAC/NetworkPolicy 변경0·보존35DB 접촉0이다.
+다음 actual 원래 binding/material 등록→FIRST→signed first/restore custody→적격 사용자 LWS→actual GPU/fence/반환/중앙 정산·멀티노드→same P2/P3/RC다.
+첫 배포판·공식 all-child 여정/최종 전체 회귀는 미완료다. 동일 승인 재질문·NET_ADMIN/NET_RAW 확대 해석은 없다.
+
+**v0.435 이력 / actual 제품 image v0.435·actual AMD node capsule v0.433 / DB schema062:**
 
 [설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
 same 공유 릴리스/기존 CAS로 API와 worker3을 실제 image435/Ready/restart0에 맞췄다.

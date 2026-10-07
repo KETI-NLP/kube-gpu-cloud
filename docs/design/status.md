@@ -1,4 +1,21 @@
-# v0.435 현재 — 최신 source 경로의 실제 pilot 배포
+# v0.436 현재 — 내구 source 자격 공급과 실제 모듈 설치
+
+[설계](runtime-allocation-material-v0436.md)/[검증](../evidence/runtime-allocation-material-v0436-2026-10-08.json).
+기준 `0f42cd25a400783939927c4762f173942c74ccd6`/개발 및 AMD node capsule436·actual 제품 image435/schema062.
+FIRST 내구 키/token/고정 등록 요청을 공급하고 기존 중앙 admin/project/CAS/멱등·감사를 재사용했다.
+운영자 자격 분리·부분 root 보존·pin/파일/현재 등록/빈 catalog를 검증한다. metadata는 GPU/과거 Unknown 권위가 아니다.
+source/새 offline7제품31의존성 prefix 각각 **207 수집/실행/통과**·신규79·raw ID207 동일·원래4 Popen씩 terminal이다.
+고정1,321·관련8파일·87.868/89.257초·Ruff/format1,157/mypy561·보호63/11/45/native62/history/private111 대조다.
+전체460파일 **11,784는 수집만**·전체 실행/통과0·TEST bridge/공식 all-child 여정 미수용이다.
+actual 같은 승인 host 조합으로 Pod1·새637payload 불변 prefix 설치·모듈SHA/격리 CLI help exit0를 확인했다.
+known UID 정리/부재·stage 원문 부재·네 원래 S1/log/prefix·capsule433·pin/부분 root 보존이다.
+same gp_api TLS RO 전후 공통 aggregate 동일·Unknown 예약/hold1씩·source0·eligible0·usage/ledger0이다.
+새 source/key/token/outbox/S1/daemon/GPU·API/worker/DB/RBAC/NetworkPolicy 변경0·보존35DB 접촉0이다.
+다음 **P1-O3 actual 원래 node-bound binding/material 등록→FIRST→signed first/restore custody→적격 사용자 LWS**다.
+이어 actual GPU/whole-owner/fence/전체 반환/기존 중앙 적격 비영 정산·멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 승인 재질문/NET_ADMIN·NET_RAW 확대/Unknown·새 tenant 우회 없음이다.
+
+# v0.435 이력 — 최신 source 경로의 실제 pilot 배포
 
 [설계](runtime-source-pilot-rollout-v0435.md)/[검증](../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
 기준 `46af491b7490c566d8c0a9f18c905de3ba5b4fc9`/개발 및 actual 제품 image435/schema062·actual AMD node capsule433.

@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.435 현재 — 같은 실제 릴리스와 원래 이력 보존
+## v0.436 현재 — 승인 범위의 모듈 설치와 내구 키 복구 경계
+
+[설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
+actual 제품435/schema062·AMD node capsule436다. 같은 cluster/두 node UID·boot·Ready/주체/권한/API·원래 pin을 대조했다.
+같은 승인 hostPID/Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO host root/RW exact parent에서 Pod1·불변637payload만 설치했다.
+NetworkPolicy·새 daemon/source/key/token/outbox/S1/GPU·API/worker/DB/RBAC 변경0·임시 자격 공급0이다.
+기록된 Pod UID 삭제/부재·emptyDir stage 원문 부재·네 S1/log/prefix·capsule433·새637payload·mount4635/pin/부분 root를 보존했다.
+same gp_api native TLS/password RO 전후 aggregate 동일·Unknown 예약/hold1씩·source0·eligible0·usage/ledger0·보존35DB 접촉0이다.
+material prepare는 새 leaf 전용이다. 부분 root는 보존/거절하며 등록 응답 유실은 같은 내구 request/key로 중앙 replay한다.
+운영자 자격을 source root에 복사하지 않는다. source 신원/등록 ACK·CLI 조회를 원래 custody/native 권위로 채택하지 않는다.
+다음 actual 원래 binding/material 등록/FIRST→signed first/restore custody/적격 LWS→GPU/fence/전체 반환/중앙 정산→same P2/P3/RC다.
+동일 승인 재질문·NET_ADMIN/NET_RAW 확대·Unknown SQL/timeout 해제는 없다.
+
+## v0.435 이력 — 같은 실제 릴리스와 원래 이력 보존
 
 [설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
 actual 제품435/schema062·AMD node capsule433다. 같은 cluster/주체/두 node UID·boot/Ready/issuer/API service를 대조했다.

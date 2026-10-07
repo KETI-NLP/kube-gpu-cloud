@@ -94,3 +94,45 @@ def test_registration_is_canonical_and_token_is_owner_private(tmp_path):
     relative = Path("relative-token")
     with pytest.raises(ValueError, match="Absolute"):
         read_token(relative)
+
+
+def test_management_headers_are_closed_and_exact():
+    opener = Opener([{"revision": 1}])
+    remote = AuthorityRemote("allocation", "http://127.0.0.1", "operator", opener=opener)
+    assert remote.register_source({"registration": {}}, 0, "material-123") == {"revision": 1}
+    request = opener.requests[0]
+    assert request.full_url == "http://127.0.0.1/api/v1/allocation-authority-sources"
+    assert request.get_header("If-match") == '"0"'
+    assert request.get_header("Idempotency-key") == "material-123"
+    assert request.get_header("Authorization") == "Bearer operator"
+
+
+@pytest.mark.parametrize(
+    "revision,key",
+    [
+        (True, "k"),
+        (-1, "k"),
+        (10**18, "k"),
+        (0, ""),
+        (0, "x" * 129),
+        (0, "x\r\nHost: evil"),
+        (0, "x y"),
+        (0, "한글"),
+    ],
+)
+def test_management_header_injection_is_rejected(revision, key):
+    opener = Opener([])
+    remote = AuthorityRemote("allocation", "http://127.0.0.1", "operator", opener=opener)
+    with pytest.raises(ValueError, match="AuthorityManagementRejected"):
+        remote.register_source({}, revision, key)
+    assert opener.requests == []
+
+
+def test_management_cannot_supply_headers_to_intake_or_get():
+    remote = AuthorityRemote("allocation", "http://127.0.0.1", "operator", opener=Opener([]))
+    for path, body in [
+        ("/internal/v1/allocation-authority-snapshots", {}),
+        ("/api/v1/allocation-authority-sources", None),
+    ]:
+        with pytest.raises(ValueError, match="AuthorityManagementRejected"):
+            remote.request(path, body, management=(0, "k"))

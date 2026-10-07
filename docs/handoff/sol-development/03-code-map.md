@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.435 현재 — 기존 CAS rollout의 실제 source 경로 배포
+## v0.436 현재 — FIRST 키/token과 원래 중앙 등록 연결
+
+[설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
+`runtime_allocation_material`: closed prepare/show/register CLI·fresh leaf/O_EXCL/fsync·manifest/파일/pin 검증·원문 고정 재전송이다.
+`authority_relay.register_source`: 기존 POST origin/TLS에 닫힌 관리 CAS/멱등 header만 추가한다. 일반 intake header override는 없다.
+`test_runtime_allocation_material`69/`test_authority_relay`신규10: 경쟁·부분/교체·process/restart·실제 /tmp API/PG replay/auth/revoke·FIRST 연결·TLS다.
+source/새 prefix 각각207 통과·전체11,784 수집만이다. 기존 loader/중앙 회계/SQL/uv.lock·native source는 보존한다.
+actual 새637payload 모듈 설치/조회만 수용했다. 다음 실제 원래 binding/material 등록→FIRST→signed custody/적격 LWS→P1/P2/P3다.
+
+## v0.435 이력 — 기존 CAS rollout의 실제 source 경로 배포
 
 [설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
 `scripts/update_release_pilot_runtime.py`: 닫힌 opt-in435·기존 UID/RV CAS/current·non-release 보존/멱등/응답 유실 재개다.

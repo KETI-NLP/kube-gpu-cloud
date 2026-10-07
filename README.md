@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 및 actual 제품 image v0.435/schema062: [최신 source 경로의 실제 pilot 배포](docs/design/runtime-source-pilot-rollout-v0435.md).
+현재 개발 v0.436/actual AMD node capsule436·제품 image435/schema062: [내구 source 자격 공급](docs/design/runtime-allocation-material-v0436.md).
+기존 중앙 CAS/멱등·감사를 재사용해 키/token/고정 등록 요청과 FIRST를 연결했다. metadata는 GPU 권위가 아니다.
+source/새 offline prefix 각각207 통과·신규79·전체11,784 수집만이다.
+같은 승인 host 조합으로 새637payload 설치·모듈SHA/격리 CLI 조회·known UID 정리·기존 이력 보존을 확인했다.
+actual source0·Unknown/hold1씩·GPU/정산·P2/P3/RC는 미완료다. 다음 원래 binding/material 등록/FIRST→signed custody/적격 LWS다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-allocation-material-v0436-2026-10-08.json)을 따른다.
+
+이력 개발 및 actual 제품 image v0.435/schema062: [최신 source 경로의 실제 pilot 배포](docs/design/runtime-source-pilot-rollout-v0435.md).
 같은 API/worker4개를 기존 CAS/공유 release manifest로 갱신해 Ready/restart0·멱등 같은 UID를 확인했다.
 non-release 설정/PVC·S1/history/pin을 보존하고 actual import/ref-content/CPU smoke0·등록 GET2 미등록 자격401을 검증했다.
 관련 source/새 offline prefix 각각358/358·전체11,705는 수집만이다. node capsule433/source0·Unknown/hold1씩은 유지한다.

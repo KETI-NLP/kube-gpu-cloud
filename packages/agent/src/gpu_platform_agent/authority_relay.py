@@ -138,16 +138,30 @@ class AuthorityRemote:
                 )
             self.http = urllib.request.build_opener(*handlers)
 
-    def request(self, path, body=None):
+    def request(self, path, body=None, *, management=None):
         if self.connect_address != self._connect_address:
             raise ValueError("AuthorityDestinationChanged")
+        headers = {
+            "Authorization": "Bearer " + self.token,
+            "Content-Type": "application/json",
+        }
+        if management is not None:
+            revision, key = management
+            if (
+                path != f"/api/v1/{self.kind}-authority-sources"
+                or body is None
+                or type(revision) is not int
+                or not 0 <= revision < 10**18
+                or type(key) is not str
+                or not 1 <= len(key) <= 128
+                or any(not (c.isascii() and (c.isalnum() or c in "-_.:")) for c in key)
+            ):
+                raise ValueError("AuthorityManagementRejected")
+            headers.update({"If-Match": f'"{revision}"', "Idempotency-Key": key})
         request = urllib.request.Request(
             self.server + path,
             data=canonical(body) if body is not None else None,
-            headers={
-                "Authorization": "Bearer " + self.token,
-                "Content-Type": "application/json",
-            },
+            headers=headers,
         )
         try:
             with self.http.open(request, timeout=10) as response:
@@ -165,6 +179,11 @@ class AuthorityRemote:
         if type(value) is not dict:
             raise RuntimeError("InvalidAuthorityResponse")
         return value
+
+    def register_source(self, values, revision, key):
+        return self.request(
+            f"/api/v1/{self.kind}-authority-sources", values, management=(revision, key)
+        )
 
     def list_sessions(self):
         return self.request(f"/internal/v1/{self.kind}-authority-sessions")

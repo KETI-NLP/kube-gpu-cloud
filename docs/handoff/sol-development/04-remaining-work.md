@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.435 우선 진행
+## v0.436 우선 진행
+
+[설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
+내구 키/token/등록 원문 공급·기존 CAS/멱등 중앙 등록·FIRST 연결의 로컬 구현/시험을 완료했다.
+source/새 offline prefix 각각207 통과·신규79·전체11,784 수집만이다.
+실제 node capsule436의 모듈 hash/격리 CLI 조회와 UID 정리·S1/pin 보존은 수용했다.
+actual 유효 source 등록/custody/GPU/정산은 미수용이다. source0·Unknown/hold1씩·eligible0을 유지한다.
+
+1. **P1-O3 actual 원래 공급:** 같은 현재 node와 원래 실행/provider binding에 material 등록 template를 대조한다.
+   새 실제 material의 기존 중앙 등록/응답 유실 동일 요청 재전송→FIRST→signed first/restore custody→적격 사용자 LWS를 검증한다.
+   metadata/새 source로 과거 Unknown/Gap을 증명하지 않고 원래 신원/권위 이력은 독립 조사/집행한다.
+   같은 current/native/RPC에서 최초 실행·worker 재시작·drain을 수용한다. SQL/timeout/새 tenant/project 우회는 없다.
+2. **actual P1 GPU:** whole-owner·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA·중지/drain.
+3. **same P2→P3:** offline 분리 DB/API/CLI/worker 여정→배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·완료한 내구 공급 구현/API 보정 배포를 반복하지 않는다. 동일 승인 재질문·NET_ADMIN/NET_RAW 확대는 없다.
+
+## v0.435 이력
 
 [설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
 API350 보정 배포는 완료됐다. same 제품4개 image435/Ready/restart0·Secret non-release/PVC 보존이다.
