@@ -2,7 +2,17 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.428/schema062: [node 초기 기동과 observer/user 실행 조건 분리](docs/design/runtime-gpu-node-bootstrap-v0428.md).
+현재 개발 v0.429/schema062: [payload-addressed 설치와 실제 host 최초 기동/Owned abort](docs/design/runtime-pilot-content-bootstrap-v0429.md).
+capsule v4·전체 payload hash/고정128bit leaf·기존/부분 출력 거절로 현재 소스를 실제 새 host leaf에 설치했다.
+실제 parent/creator/daemon은 Known, 이후 current 거절·CLI exit1·Owned daemon Exited0·새 S1 Unknown false다.
+Ready/GPU/반환/정산은 미완료이며 원인 미확정이다. 임시 Pod/정책은 known UID로 정리하고 host S1/log/parent는 보존했다.
+관련10파일 source/새7제품31의존성 prefix 각각401/401·신규26 양쪽 통과·전체11,506은 수집만이다.
+631payload/module373·정적/보호/history 통과·예비 진단 보존·API350/DB/worker rollout0이다.
+[검증](docs/evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 post-Known/current 원인 확정·metadata-only Owned 수명/정식 entrypoint → 적격 원래 GPU/fence/반환/정산·멀티노드
+→ same P2→P3/RC/최종 전체 회귀다. 첫 배포판 미완료이며 같은 host 승인은 다시 묻지 않는다.
+
+이력 개발 v0.428/schema062: [node 초기 기동과 observer/user 실행 조건 분리](docs/design/runtime-gpu-node-bootstrap-v0428.md).
 명시 node-bootstrap/startup v4에서 기존 S1 엔진·현재 TLS/권한/UID/boot·token FD·원래 전송 신원을 재사용한다.
 legacy CREATE·닫힌 live7을 채택하지 않고 생성 효과와 원래 응답/Owned 정리를 분리하며 중앙/native/회계 경계를 유지한다.
 관련21파일 source/새7제품31의존성 prefix 각각703/703·신규64 양쪽 통과·전체11,480은 수집만이다.

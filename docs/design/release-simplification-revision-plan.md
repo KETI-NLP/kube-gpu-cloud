@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.428 node 초기 설치와 user 실행, 생성과 원래 응답 조건 분리
+## v0.429 payload-addressed 설치와 실제 node 기동 문제 분리
+
+[설계](runtime-pilot-content-bootstrap-v0429.md)/[검증](../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
+
+v4의 제품 payload hash·고정128bit leaf는 버전마다 기존 설치물을 덮어쓰는 결합을 없앤다.
+전체 manifest SHA256·원래 tar/native/config/image 검증과 O_EXCL/nofollow/fsync/부분 보존은 유지한다.
+hostPID와 cgroup view, host loopback resolver와 Pod network를 구분하고 승인된 조합 안에서 actual 환경을 대조했다.
+실제 새 설치/parent/creator/daemon Known 이후 current 거절·CLI exit1·Owned daemon Exited0·새 S1 Unknown false다.
+Ready/실제 GPU 수용은 아니다. CNI warning을 원인으로 단정하지 않고 구체 post-Known 원인을 다음에 확정한다.
+임시 Pod/정책/private 자격은 known UID로 정리했고 host S1/log/Known parent는 보존했다.
+관련 source/새7제품31의존성 prefix 각각401/401·신규26 양쪽 통과·전체11,506은 수집만·예비 진단 별도다.
+다음 metadata-only Owned parent/creator 수명과 정식 entrypoint 환경 계약을 같은 S1 엔진으로 처리한다.
+GPU claims 없는 cleanup에 가짜 참조를 만들거나 원래 owner를 재시작/채택하지 않는다.
+이어 적격 원래 GPU/fence/반환/중앙 정산·멀티노드 → same P2→P3/RC/최종 전체 회귀다.
+첫 배포판 미완료·같은 host 승인은 재질문하지 않으며 CNI 두 net cap은 별도 승인과 대조한다.
+
+## v0.428 이력 — node 초기 설치와 user 실행, 생성과 원래 응답 조건 분리
 
 [설계](runtime-gpu-node-bootstrap-v0428.md)/[검증](../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
 

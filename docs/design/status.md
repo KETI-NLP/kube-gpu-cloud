@@ -1,4 +1,42 @@
-# v0.428 현재 — node 초기 기동과 observer/user 실행 조건 분리
+# v0.429 현재 — payload-addressed 설치와 실제 host 최초 기동/Owned abort
+
+[설계](runtime-pilot-content-bootstrap-v0429.md)/[검증](../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
+
+기준 `3846948272fb3ae14633b4cd374f6b54a049f2e5`/개발 v0.429/schema062.
+명시 offline capsule v4는631 제품 payload의 전체 SHA256을 묶고 고정 parent 아래128bit leaf를 사용한다.
+전체 capsule 주소는 아니며 native/config/image/installer/전체 tar는 별도 hash 검증한다.
+기존 v1/v2/v3·O_EXCL/nofollow/fsync·부분 출력 보존·원래 중앙/native/회계 경계를 유지한다.
+기존/충돌/부분 leaf를 덮어쓰거나 채택하지 않고 실제 새 leaf에 한 번 설치했다.
+
+고정 source1,308·관련10파일 source/새 offline7제품31의존성 prefix 각각 **401 수집/실행/통과**·신규26 양쪽 통과다.
+주365 양쪽(40.452/40.593초·원래4 Popen씩 terminal)와 별도 stop36 양쪽은 겹치지 않고 raw 사례 ID가 같다.
+실패/오류/skip0·631payload/module373·별도 -I import·actual27 entrypoint/image·Ruff/format1,144/mypy555가 통과했다.
+SQL+lock63/원본11/동결45/native62/history·v428 private188 대조도 통과했다.
+TEST dependency/peer bridge는 남으며 all-child wheel-only 공식 사용자 여정은 아니다.
+전체453파일 **11,506은 수집만**·전체 실행/통과0·공식 offline 사용자 여정 재실행0·DB 접촉0이다.
+초기115·socket 교정 전364 양쪽·Ruff/import/DNS/resolver symlink report/patch CLI/cgroup/helper scalar 진단을 별도 보존했다.
+
+actual 같은 cluster/node UID·boot·두 Ready/API350/helper/namespace·원래 pin과 현재 TLS/subject/access를 대조했다.
+승인된 hostPID/Unconfined/세 capability/RO host/RW exact parent로 nonprivileged 임시 Pod를 사용했다.
+자격은 Pod private emptyDir만, exact Rancher TLS 목적지와 단일 UID-labelled Pod egress만 사용했다.
+Pod 전용 RO resolver/hosts mount와 actor의 PID1 cgroup view를 사용했고 host 파일/namespace 설정은 불변이다.
+첫 cgroup 진단 거절은 HostIntent 전 head zero였다. 같은 원래 attempt에서 실제 parent→creator→daemon 응답은 Known이다.
+이후 post-Known/current 거절로 CLI exit1·Ready 미출력, 원래 daemon은 기존 Owned TERM에서 Exited0·새 S1 Unknown false다.
+구체 거절 원인은 미확정이며 CNI warning/Go booted 로그를 원인·플랫폼 Ready로 단정하지 않는다.
+원래 creator StopUnit은 실제 호출하지 않았고, 현재 GetUnit 부재는 stop/fence/반환 증거가 아니다.
+Known parent는 active exact invocation readback으로 확인·보존했다. Known 이후 재기동/채택은 하지 않았다.
+Pod create1/label CAS1/NetworkPolicy create1/known-UID delete2·별도 dryrun2, host exec 전체 수는 추정하지 않는다.
+임시 Pod/정책과 자격은 정리했고 host prefix/S1/log/parent/원래 history는 보존했다.
+GPU/NRI/BPF/user LWS/비영 중앙 정산·API/worker/DB rollout·보존35DB 접촉0이다.
+삭제/exit/ACK는 물리 반환 권위가 아니다. 기존 Unknown/Credit/slot/source는 변경하지 않았다.
+
+다음 **P1-O3 post-Known/current 원인 확정·metadata-only Owned parent/creator 수명**과 정식 entrypoint 환경 계약이다.
+원래 S1/parent를 보존하고 죽은 owner relaunch·metadata adoption·가짜 GPU 참조·임의 systemd/SQL 정리는 하지 않는다.
+이어 적격 원래 source/session/custody/user LWS → actual GPU/whole-owner/독립 fence/전체 반환/기존 중앙 비영 정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 첫 배포판 미완료·동일 host 승인은 재질문하지 않으며 CNI 두 net cap은 추정하지 않는다.
+v419 최초 pre-builder 원인도 여전히 미확정이다.
+
+# v0.428 이력 — node 초기 기동과 observer/user 실행 조건 분리
 
 [설계](runtime-gpu-node-bootstrap-v0428.md)/[검증](../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
 

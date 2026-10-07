@@ -1,6 +1,23 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.428 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.429 / actual API image v0.350·새 AMD node capsule v0.429 / DB schema062:**
+
+[설계](../../design/runtime-pilot-content-bootstrap-v0429.md)/[검증](../../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
+
+capsule v4의631 payload 전체 hash와 고정128bit leaf로 현재 소스를 새 host 목적지에 한 번 설치했다.
+기존/부분 설치·원래 pin/history·중앙/native/회계는 보존했다. 기존 목적지·충돌·부분 출력은 채택하지 않는다.
+승인된 조합으로 actual parent/creator/daemon은 Known, 이후 current 거절·CLI exit1·Ready 미출력이다.
+원래 daemon은 Owned TERM에서 Exited0·새 S1 Unknown false다. 원인 미확정·GPU/반환/중앙 정산 수용은 아니다.
+Pod private 자격·exact TLS/egress·RO resolver/hosts·actor cgroup view를 사용했고 host 원본/namespace 설정은 불변이다.
+임시 Pod/정책은 알려진 UID로 정리, host prefix/S1/log/Known parent는 보존했다. creator StopUnit은 실제 호출하지 않았다.
+관련10파일 source/새7제품31의존성 prefix 각각401/401·신규26 양쪽 통과·raw ID 동일·전체11,506은 수집만이다.
+module373/정적/보호/history 통과·TEST peer bridge/공식 여정 미실행·예비 진단은 별도 보존한다.
+API350/worker/DB rollout·보존35DB 접촉·user LWS/GPU/비영 정산0, 기존 Unknown/Credit/slot은 변경하지 않았다.
+다음 post-Known/current 원인 확정·metadata-only Owned 수명/정식 entrypoint → 적격 원래 source/custody·GPU/fence/반환/정산
+→ same P2→P3/RC/최종 전체 회귀다. 첫 배포판 미완료·같은 host 승인은 재질문하지 않는다.
+CNI NET_ADMIN/NET_RAW는 이 승인에 포함된 것으로 추정하지 않는다. v419 원인도 미확정이다.
+
+**v0.428 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-node-bootstrap-v0428.md)/[검증](../../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
 

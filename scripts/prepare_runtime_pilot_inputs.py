@@ -25,14 +25,16 @@ from gpu_platform_agent.scoped_runc import file_identity, opened, path_parts  # 
 from gpu_platform_agent.strict_json import decode_json  # noqa: E402
 from gpu_platform_evidence import canonical  # noqa: E402
 
-from scripts.install_runtime_pilot_inputs import (  # noqa: E402
-    FRESH_PREFIX as INSTALL_FRESH_PREFIX,
-)
 from scripts.install_runtime_pilot_inputs import (
+    CONTENT_PROFILE,
     FRESH_PROFILE,
     READY_PROFILE,
+    content_prefix,
     installation_prefix,
     runtime_config_policy,
+)
+from scripts.install_runtime_pilot_inputs import (  # noqa: E402
+    FRESH_PREFIX as INSTALL_FRESH_PREFIX,
 )
 from scripts.install_runtime_pilot_inputs import (
     READY_PREFIX as INSTALL_READY_PREFIX,
@@ -119,12 +121,16 @@ def input_hash(path):
         return h.hexdigest(), pin
 
 
-def config_policy(raw, image_reference, profile=PROFILE):
+def config_policy(raw, image_reference, profile=PROFILE, *, payload=None):
     binding = {"contract": profile}
     if profile == FRESH_PROFILE:
         binding["installation_prefix"] = FRESH_PREFIX
     elif profile == READY_PROFILE:
         binding["installation_prefix"] = READY_PREFIX
+    elif profile == CONTENT_PROFILE:
+        binding["package_payload"] = payload
+        binding["source_payload_sha256"] = hashlib.sha256(canonical(payload)).hexdigest()
+        binding["installation_prefix"] = str(content_prefix(binding["source_payload_sha256"]))
     runtime_config_policy(raw, image_reference, installation_prefix(binding))
 
 
@@ -193,7 +199,9 @@ def prepare_runtime_pilot_inputs(
         image = SandboxImageApproval.from_archive(
             str(paths["image_archive"]), image_reference, pair["architecture"]
         )
-        config_policy(input_bytes(paths["runtime_config"]), image_reference, profile)
+        config_policy(
+            input_bytes(paths["runtime_config"]), image_reference, profile, payload=payload
+        )
         files.update(
             {
                 "bin/uv": (paths["uv_binary"], 0o755),
@@ -212,7 +220,9 @@ def prepare_runtime_pilot_inputs(
         image.current()
         # Recheck parsed policy inputs before consuming the output directory.
         check(input_hash(paths["pair_manifest"])[0] == pair_sha256)
-        config_policy(input_bytes(paths["runtime_config"]), image_reference, profile)
+        config_policy(
+            input_bytes(paths["runtime_config"]), image_reference, profile, payload=payload
+        )
         directory = _private_output_directory(paths["output_dir"])
         manifest = {
             "contract": profile,
@@ -237,6 +247,9 @@ def prepare_runtime_pilot_inputs(
             manifest["installation_prefix"] = FRESH_PREFIX
         elif profile == READY_PROFILE:
             manifest["installation_prefix"] = READY_PREFIX
+        elif profile == CONTENT_PROFILE:
+            manifest["source_payload_sha256"] = hashlib.sha256(canonical(payload)).hexdigest()
+            manifest["installation_prefix"] = str(content_prefix(manifest["source_payload_sha256"]))
         body = canonical(manifest)
         _write_new(directory / "manifest.json", body, 0o600)
         fd = os.open(
@@ -287,7 +300,9 @@ def prepare_runtime_pilot_inputs(
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--profile", choices=[PROFILE, FRESH_PROFILE, READY_PROFILE], default=PROFILE
+        "--profile",
+        choices=[PROFILE, FRESH_PROFILE, READY_PROFILE, CONTENT_PROFILE],
+        default=PROFILE,
     )
     for name in (
         "project-root",

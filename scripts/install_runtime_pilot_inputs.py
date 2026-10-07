@@ -27,6 +27,7 @@ FRESH_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v2"
 FRESH_PREFIX = Path("/var/lib/gpu-platform/runtime-pilot-v0416")
 READY_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v3"
 READY_PREFIX = Path("/var/lib/gpu-platform/runtime-pilot-v0416-ready")
+CONTENT_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v4"
 RUNTIME = "io.containerd.gpu-platform.v1"
 LIMIT = 1024 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{64}\Z")
@@ -55,6 +56,21 @@ def installation_prefix(manifest):
     if manifest["contract"] == PROFILE:
         check("installation_prefix" not in manifest)
         return PREFIX
+    if manifest["contract"] == CONTENT_PROFILE:
+        payload = manifest["package_payload"]
+        check(type(payload) is dict and bool(payload))
+        for name, value in payload.items():
+            check(type(name) is str and name and not name.startswith("/"))
+            check(all(p not in {"", ".", ".."} for p in name.split("/")))
+            check(type(value) is str and SHA.fullmatch(value))
+        raw = json.dumps(
+            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False
+        ).encode()
+        expected = hashlib.sha256(raw).hexdigest()
+        check(manifest["source_payload_sha256"] == expected)
+        prefix = content_prefix(expected)
+        check(manifest["installation_prefix"] == str(prefix))
+        return prefix
     prefixes = {FRESH_PROFILE: FRESH_PREFIX, READY_PROFILE: READY_PREFIX}
     check(manifest["contract"] in prefixes)
     prefix = prefixes[manifest["contract"]]
@@ -62,8 +78,20 @@ def installation_prefix(manifest):
     return prefix
 
 
+def content_prefix(source_payload_sha256):
+    """One fixed parent and payload-addressed leaf; never an arbitrary path."""
+    check(type(source_payload_sha256) is str and SHA.fullmatch(source_payload_sha256))
+    # Keep original Unix socket paths within Linux sun_path. The complete
+    # digest remains bound in the manifest; a colliding/existing leaf is never
+    # adopted, overwritten or retried, including a different full digest.
+    return Path("/var/lib/gpu-platform/runtime-pilot-" + source_payload_sha256[:32])
+
+
 def runtime_config_policy(raw, image_reference, prefix):
-    check(prefix in {PREFIX, FRESH_PREFIX, READY_PREFIX})
+    check(
+        prefix in {PREFIX, FRESH_PREFIX, READY_PREFIX}
+        or re.fullmatch(r"/var/lib/gpu-platform/runtime-pilot-[a-f0-9]{32}", str(prefix))
+    )
     prefix = str(prefix)
     value = tomllib.loads(raw.decode())
     check(value["version"] == 3)

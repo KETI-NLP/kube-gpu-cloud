@@ -1,6 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.428 우선 진행
+## v0.429 우선 진행
+
+[설계](../../design/runtime-pilot-content-bootstrap-v0429.md)/[검증](../../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
+
+capsule v4를 새 payload-addressed 고정 leaf에 한 번 설치했다. 기존/부분 설치·원래 history를 보존했다.
+실제 parent/creator/daemon은 Known, 이후 current 거절·CLI exit1·Ready 미출력이다.
+원래 daemon은 기존 Owned TERM에서 Exited0·새 S1 Unknown false, 구체 원인은 미확정이다.
+Known parent와 S1/log/prefix는 보존, 임시 Pod/정책/private 자격만 known UID로 정리했다.
+관련10파일 source/새7제품31의존성 prefix 각각401/401·신규26 양쪽 통과·전체11,506은 수집만이다.
+631payload/module373·정적/보호/history 통과·예비 진단 보존·DB/rollout/GPU/user LWS/비영 정산0이다.
+
+1. **P1-O3 post-Known/current 원인 확정과 metadata-only Owned 수명:** 원래 S1/head/log/parent를 보존한다.
+   죽은 owner relaunch·metadata adoption은 하지 않는다. 정식 entrypoint의 cgroup/TLS 환경 계약을 구현·실패/경쟁/재시작 시험한다.
+   GPU claims 없는 node-bootstrap parent/creator lifecycle은 같은 S1 engine에서 별도 계약으로 처리한다.
+   가짜 GPU 참조·Known 채우기·live7/legacy8·새 tenant/project/SQL·임의 systemd cleanup으로 우회하지 않는다.
+2. **actual P1 GPU:** 적격 원래 source/session·signed first/restore custody·user LWS → GPU/whole-owner 소실/
+   독립 fence/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드·진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker·분리 DB 사용자 여정 → 배포/장애/복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료다. node capsule429의 Known/Owned abort와 API350·실제 GPU 수용을 구분한다.
+동일 host 조합은 재질문하지 않고 CNI NET_ADMIN/NET_RAW는 이 승인에서 추정하지 않는다.
+creator 부재·Pod 삭제·daemon exit/ACK는 fence/물리 반환/정산이 아니다. v419 최초 원인도 미확정이다.
+
+## v0.428 이력
 
 [설계](../../design/runtime-gpu-node-bootstrap-v0428.md)/[검증](../../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
 
