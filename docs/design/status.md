@@ -1,4 +1,33 @@
-# v0.424 현재 — 원래 GPU shim 수신 OCI의 hash 확정
+# v0.425 현재 — 동일 sandbox CNI를 원래 GPU handoff에 연결
+
+[설계](runtime-gpu-host-network-v0425.md)/[검증](../evidence/runtime-gpu-host-network-v0425-2026-10-08.json).
+
+기준 `20beb8cec0439b262f0bd8c111d50012dbd7d724`/개발 v0.425/schema062.
+기존 OriginalSandboxCNI를 CID 이전에 선언하고 같은 assembly의 accepted application graph로 원래 경로를 공급한다.
+원래 sandbox preparation 객체·held FD·parent/path pin을 유지하며 CID/Pod/store hash와 전체 실행 신원을 대조한다.
+중앙/Pod 현재성과 기존 storage I/O 뒤·최종 current 뒤의 graph/CNI를 재검사한다.
+OCI의 network path를 승인으로 채택하지 않고 기존 string 정책도 유지한다. 다른 graph/준비 객체/두 정책은 거절한다.
+새 CNI 생성기·namespace 진입/파괴·source/key/journal/회계기는 없다. Owned restore는 기존 signed concrete path/pin을 사용한다.
+
+고정 source1,298·관련15파일 source **382 수집/실행/통과**·321.419초와 새 offline7제품31의존성 prefix
+동일 **382 수집/실행/통과**·319.444초·신규20 양쪽 통과다. 각 원래4 Popen 모두 terminal/JUnit·실패/오류/skip0이다.
+양쪽382 raw 사례 ID가 같다. 제품 module365는 새 prefix·TEST dependency-site/peer repo import는 남는다.
+628payload/current source·lock export/hash31이 같다. Ruff/format1,134/mypy552·보호63/11/45/native62/history·직전 private77 참조 항목 대조가 통과했다.
+전체446파일 **11,244는 수집만**·전체 회귀 실행/통과0·공식 offline API/CLI/worker 사용자 여정 재실행0이다.
+예비16중15통과/setup1오류·교정20통과·초기 타입 지적1건을 보존하며 최종 수에 합산하지 않는다.
+TEST-only fixture alias를 독립 파일로 분리하고 optional receipt의 bytes 확인을 명시했으며 제품 권한 gate는 낮추지 않았다.
+
+이번 actual cluster/host/GPU·pilot 제품 API/managed DB 접촉·mutation/rollout0·보존35DB 접촉0이다.
+TEST namespace type 투영은 actual CNI mount가 아니다. 마지막 image350/capsule416·v420 scope·v418 Unknown은 fresh 수용이 아니다.
+기존 Unknown/Credit은 그대로다. CNI 신원/head/첫 custody는 allocation/fence/물리 반환/whole-owner 복구/중앙 정산 권위가 아니다.
+
+다음 **P1-O3 공식 actual 기동 연결**: 원래 source/admission/S1·signed first/restore custody와 독립 승인된
+late mount/mapping 및 이 CNI 선언을 닫힌 운영 설정에서 기존 service·canonical CNI/native OS에 공급한다.
+GPU startup CLI는 여전히 metadata-only다. live7→legacy8 Known·gate 채우기·새 source/key/journal/tenant/project/SQL 우회는 없다.
+이어 actual GPU/daemon·whole-owner 소실/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 동일 승인 host 조합은 다시 묻지 않는다. v419 최초 pre-builder 거절의 원인은 여전히 미확정이다.
+
+# v0.424 이력 — 원래 GPU shim 수신 OCI의 hash 확정
 
 [설계](runtime-gpu-host-oci-v0424.md)/[검증](../evidence/runtime-gpu-host-oci-v0424-2026-10-08.json).
 

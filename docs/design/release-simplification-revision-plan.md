@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.424 원래 shim 수신 시점에 최종 OCI hash를 확정
+## v0.425 원래 sandbox CNI에서 GPU namespace 입력을 공급
+
+[설계](runtime-gpu-host-network-v0425.md)/[검증](../evidence/runtime-gpu-host-network-v0425-2026-10-08.json).
+
+CID 이전에 아직 없는 namespace path 대신 기존 OriginalSandboxCNI를 선언한다.
+같은 assembly의 accepted application graph와 원래 sandbox/CNI의 CID/Pod/store hash·held FD/pin/current를 연결한다.
+incoming OCI를 승인 근거로 사용하거나 새 CNI/권위/회계기를 만들지 않는다. 기존 static 입력과 signed Owned 복구는 유지한다.
+source/새 offline7제품31의존성 prefix 각각382/382·신규20 양쪽 통과·전체11,244는 수집만이다.
+예비 TEST setup 오류·타입 지적을 보존했다. 이번 실제 접촉/rollout/Unknown 변경0이다.
+다음 original source/S1·signed custody와 독립 승인된 late mount/mapping·same CNI의 공식 startup 공급 →
+actual GPU/반환/정산·멀티노드 → same P2→P3/RC다. GPU CLI·첫 배포판은 여전히 미완료다.
+같은 host 승인 조합은 재질문하지 않으며 fixture Known·새 tenant/project로 조건을 대체하지 않는다.
+
+## v0.424 이력 — 원래 shim 수신 시점에 최종 OCI hash를 확정
 
 [설계](runtime-gpu-host-oci-v0424.md)/[검증](../evidence/runtime-gpu-host-oci-v0424-2026-10-08.json).
 

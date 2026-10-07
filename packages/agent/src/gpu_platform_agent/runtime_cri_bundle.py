@@ -140,6 +140,7 @@ def handoff_bundle(
     expected_spec_sha256=None,
     anchor_sha256,
     gpu_managed=False,
+    network_membership=None,
 ):
     """Input from the installed sole creator, NOT a shim argv-selected provider.
 
@@ -175,8 +176,25 @@ def handoff_bundle(
             )
         else:
             sha(expected_spec_sha256)
+        from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
+
+        network = network_namespace if type(network_namespace) is OriginalSandboxCNI else None
+        if network is None:
+            check(network_membership is None)  # Never choose between two declared policies.
+        else:
+            from gpu_platform_agent.runtime_creator_lease import (
+                OriginalGPUCreationLease,
+                OriginalGPUPlanCreationLease,
+            )
+
+            check(
+                gpu_managed
+                and type(creation_lease) in {OriginalGPUCreationLease, OriginalGPUPlanCreationLease}
+            )
         with creation_lease(target), opened(directory, directory=True) as fd:
             directory_pin.matches(fd)
+            if network is not None:
+                network_namespace = network.application_path(target, network_membership)
             for name in ("init.pid", "initial-custody.json"):
                 try:
                     os.stat(name, dir_fd=fd, follow_symlinks=False)
@@ -232,6 +250,8 @@ def handoff_bundle(
                     == resolved_environment(api, final, program)
                 )
                 storage_current(api, final)
+                if network is not None:
+                    check(network.application_path(final, network_membership) == network_namespace)
                 directory_pin.matches(fd)
                 # Name and open descriptor must STILL refer to the original.
                 check(
@@ -252,6 +272,8 @@ def handoff_bundle(
                 os.close(leaf)
             result = InitialBundle(final, plan, approval, directory, directory_pin, pins, net, api)
             result.current()
+            if network is not None:
+                check(network.application_path(final, network_membership) == network_namespace)
             from gpu_platform_agent.runtime_creator_lease import OriginalGPUPlanCreationLease
 
             if type(creation_lease) is OriginalGPUPlanCreationLease:

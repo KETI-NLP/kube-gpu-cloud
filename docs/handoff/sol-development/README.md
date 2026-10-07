@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.424 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.425 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-network-v0425.md)/[검증](../../evidence/runtime-gpu-host-network-v0425-2026-10-08.json).
+
+같은 original sandbox CNI·accepted GPU application의 CID/Pod/store hash를 연결해 namespace 경로를 late 공급한다.
+원래 준비 객체/FD/pin/current와 기존 signed custody·Owned 복구를 유지한다. 새 CNI/회계·OCI path 자동 승인은 없다.
+고정 source1,298·관련15파일 source/새 offline7제품31의존성 prefix 각각382/382·신규20 양쪽 통과·전체11,244는 수집만이다.
+628payload/module365·Ruff/format1,134/mypy552·보호/history 통과다. TEST bridge/peer import·예비 오류/지적을 보존한다.
+이번 actual 접촉/rollout/Unknown 변경0이다. 마지막 image350/capsule416·v418 Unknown을 fresh 수용으로 표시하지 않는다.
+다음 원래 source/admission/S1·signed custody와 독립 승인된 late mount/mapping·same CNI를 공식 GPU 기동에 공급한다.
+이어 actual GPU/반환/정산·멀티노드 → same P2→P3/RC다. GPU CLI·첫 팀 배포판은 미완료이며 같은 host 승인은 다시 묻지 않는다.
+
+**v0.424 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-oci-v0424.md)/[검증](../../evidence/runtime-gpu-host-oci-v0424-2026-10-08.json).
 

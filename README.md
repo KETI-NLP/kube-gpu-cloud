@@ -2,7 +2,17 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.424/schema062: [원래 GPU shim 수신 OCI의 hash 확정](docs/design/runtime-gpu-host-oci-v0424.md).
+현재 개발 v0.425/schema062: [동일 sandbox CNI를 원래 GPU handoff에 연결](docs/design/runtime-gpu-host-network-v0425.md).
+기존 CNI·같은 accepted application graph의 CID/Pod/store hash를 대조해 경로를 late 공급한다.
+원래 FD/준비 객체/current와 기존 native/signed custody를 유지하며 OCI path 자동 승인·새 CNI·회계기는 없다.
+관련15파일 source/새 offline7제품31의존성 prefix 각각382/382·신규20 양쪽 통과·전체11,244는 수집만이다.
+628payload/module365·정적/보호/history 통과다. 예비 실패·TEST dependency/peer import를 별도 기록했다.
+이번 actual 접촉/rollout/Unknown 변경0이며 첫 배포판은 미완료다.
+[검증](docs/evidence/runtime-gpu-host-network-v0425-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 original source/S1·signed custody와 독립 승인된 late mount/mapping·same CNI를 공식 GPU startup에 공급한다.
+이어 actual GPU/반환/정산·멀티노드 → same P2→P3/RC다. GPU startup CLI는 metadata-only이며 같은 host 승인은 다시 묻지 않는다.
+
+이력 개발 v0.424/schema062: [원래 GPU shim 수신 OCI의 hash 확정](docs/design/runtime-gpu-host-oci-v0424.md).
 정확한 원래 managed GPU creation/plan lease 안에서 수신 원문 hash를 확정하고 기존 의미적/current/권한 검사를 유지한다.
 active RPC의 plan bind→동일 source/session head→기존 first claim/signed custody를 재사용하며 mount/netns 자동 승인은 없다.
 관련11파일 source/새 offline7제품31의존성 prefix 각각341/341·신규21 양쪽 통과·전체11,224는 수집만이다.

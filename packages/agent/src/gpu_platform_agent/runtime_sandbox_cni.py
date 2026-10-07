@@ -84,6 +84,7 @@ class OriginalSandboxCNI:
             )
             self.pid, self.closed = os.getpid(), False
             self.container_id = self.receipt = self.path = self.pin = self.fd = None
+            self.preparation = None
             self.binding = None
             self.policy = self.identity()
             self.current()
@@ -104,7 +105,11 @@ class OriginalSandboxCNI:
             check(self.fd is not None and self.pin is not None and self.path is not None)
             if self.fd is None:
                 raise SandboxCNIError()
-            check(self.binding == (self.container_id, self.receipt, self.path, self.pin, self.fd))
+            check(type(self.preparation) is OriginalSandboxMemberPreparation)
+            check(
+                self.binding
+                == (self.container_id, self.receipt, self.path, self.pin, self.fd, self.preparation)
+            )
             check(fcntl.ioctl(self.fd, 0xB703) == 0x40000000)
             info = os.fstat(self.fd)
             check((info.st_dev, info.st_ino, info.st_uid, info.st_gid, info.st_mode) == self.pin)
@@ -124,6 +129,7 @@ class OriginalSandboxCNI:
                     # Consume before namespace I/O. A failed first bind is not
                     # retried against another path/CID/new namespace incarnation.
                     self.container_id, self.receipt = container_id, raw
+                    self.preparation = preparation
                     path = value["network_namespace"]
                     parent, leaf = path.rsplit("/", 1)
                     check(parent == self.directory)
@@ -146,8 +152,13 @@ class OriginalSandboxCNI:
                             self.path,
                             self.pin,
                             self.fd,
+                            self.preparation,
                         )
-                check(self.container_id == container_id and self.receipt == raw)
+                check(
+                    self.container_id == container_id
+                    and self.receipt == raw
+                    and self.preparation is preparation
+                )
                 self.current()
                 preparation._refresh()
                 return self.path
@@ -158,6 +169,61 @@ class OriginalSandboxCNI:
         self.current()
         check(self.container_id == container_id and self.path is not None)
         return self.path
+
+    def application_path(self, target, membership):
+        """Same accepted sandbox/app store graph -> original held CNI path.
+
+        First handoff only, not Owned restoration or an allocation/fence grant.
+        Never read the incoming OCI to choose a sandbox, CID or namespace.
+        """
+        from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
+        from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
+        from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
+        from gpu_platform_agent.strict_json import decode_json
+
+        try:
+            self.current()
+            check(type(target) is RuntimeTarget and type(membership) is OriginalMemberGraph)
+            check(membership.target.record() == (target.record() | {"spec_sha256": "0" * 64}))
+            preparation = self.preparation
+            check(type(preparation) is OriginalSandboxMemberPreparation)
+            if preparation is None:
+                raise SandboxCNIError()
+            expected = SandboxMemberTarget(
+                target.binding,
+                target.group_id,
+                target.generation,
+                target.rank,
+                target.boot_id,
+                target.pod_uid,
+                target.start_before,
+            )
+            check(preparation.target.sha256 == self.member_sha256 == expected.sha256)
+            with preparation.creation_lease(preparation.target):
+                preparation.current()
+                membership.current()
+                check(preparation.graph.receipt is not None and membership.receipt is not None)
+                sandbox = decode_json(preparation.graph.receipt, "original sandbox store")
+                application = decode_json(membership.receipt, "original application store")
+                if not isinstance(self.receipt, bytes):
+                    raise SandboxCNIError()
+                network = decode_json(self.receipt, "original sandbox network")
+                check(sandbox["container_id"] == application["sandbox_id"] == self.container_id)
+                for key in (
+                    "namespace",
+                    "runtime",
+                    "pod_namespace",
+                    "pod_name",
+                    "pod_uid",
+                    "sandbox_record_sha256",
+                ):
+                    check(sandbox[key] == application[key] == network[key])
+                self.current()
+                preparation.current()
+                membership.current()
+                return self.path
+        except Exception:
+            raise SandboxCNIError() from None
 
     def close(self):
         check(self.pid == os.getpid())

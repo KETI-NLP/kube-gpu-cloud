@@ -83,6 +83,7 @@ class OriginalGPUHostMemberAssembly:
         check(factory.get("creation_lease") is handoff.get("creation_lease") is creation_lease)
         check(not handoff.keys() & {"directory", "directory_pin", "allocation", "program", "image"})
         check(handoff.get("gpu_managed") is True)
+        check("network_membership" not in handoff)  # Only SAME graph below may supply it.
         check(not factory.keys() & {"gpu_host_runtime", "gpu_kernel_policy", "gpu_native_inputs"})
         check(factory.get("os_reader") is None)
         check(type(factory.get("permission_remote")) is RuntimePermissionRemote)
@@ -222,6 +223,11 @@ class OriginalGPUHostMemberAssembly:
             self.attempted = self.attempted_pin = True  # BEFORE central I/O; never reset.
             self.prepared = self.remote.prepare_member(target, current=self.current)
             self.graph = OriginalMemberGraph(target, self.prepared, self.upstream)
+            from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
+
+            handoff = self.handoff
+            if type(handoff.get("network_namespace")) is OriginalSandboxCNI:
+                handoff = handoff | {"network_membership": self.graph}
             bundle = self.bundle_root + "/" + target.container_id
             self.endpoint = OriginalDaemonEndpointReceipt(
                 "k8s.io",
@@ -247,7 +253,7 @@ class OriginalGPUHostMemberAssembly:
                 options=self.options,
                 endpoint_reader=self.endpoint,
                 membership=self.graph,
-                handoff=self.handoff
+                handoff=handoff
                 | {"directory": bundle, "allocation": decode_json(canonical(intent), "intent")},
                 factory=factory,
                 runtime_environment=decode_json(self.environment, "runtime environment"),
