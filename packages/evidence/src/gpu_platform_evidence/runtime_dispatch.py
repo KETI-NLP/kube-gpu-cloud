@@ -138,6 +138,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
         if body["kind"] in {
             "GPUKernelAttempt",
             "GPUKernelLink",
+            "GPUKernelPinIntent",
+            "GPUKernelPin",
             "GPUKernelProgram",
             "GPUKernelReady",
         }:
@@ -157,13 +159,39 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 )
                 boundary_contract.link(payload, gpu_kernel_boundary["attempt"])
                 gpu_kernel_boundary["link"] = payload
+            elif body["kind"] in {"GPUKernelPinIntent", "GPUKernelPin"}:
+                require(gpu_kernel_boundary is not None)
+                assert gpu_kernel_boundary is not None
+                require(gpu_kernel_boundary["program"] is None and "link" in gpu_kernel_boundary)
+                original, original_link = (
+                    gpu_kernel_boundary["attempt"],
+                    gpu_kernel_boundary["link"],
+                )
+                if body["kind"] == "GPUKernelPinIntent":
+                    require("pin_intent" not in gpu_kernel_boundary)
+                    boundary_contract.pin_intent(payload, original, original_link)
+                    gpu_kernel_boundary["pin_intent"] = payload
+                else:
+                    require(
+                        "pin_intent" in gpu_kernel_boundary and "pin" not in gpu_kernel_boundary
+                    )
+                    boundary_contract.pinned(payload, original, original_link)
+                    gpu_kernel_boundary["pin"] = payload
             else:
                 require(gpu_kernel_boundary is not None)
                 assert gpu_kernel_boundary is not None
                 boundary_contract.program(payload, gpu_kernel_boundary["attempt"])
                 require(
-                    gpu_kernel_boundary["attempt"]["profile"] != boundary_contract.LINK_PROFILE
+                    gpu_kernel_boundary["attempt"]["profile"]
+                    not in {
+                        boundary_contract.LINK_PROFILE,
+                        boundary_contract.PIN_PROFILE,
+                    }
                     or "link" in gpu_kernel_boundary
+                )
+                require(
+                    gpu_kernel_boundary["attempt"]["profile"] != boundary_contract.PIN_PROFILE
+                    or "pin" in gpu_kernel_boundary
                 )
                 if "link" in gpu_kernel_boundary:
                     require(gpu_kernel_boundary["link"]["program"] == payload["program"])

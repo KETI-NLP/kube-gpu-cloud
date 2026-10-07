@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.409 생성 Ready와 원래 Known 객체의 제어 복구를 분리
+
+[설계](runtime-gpu-pinned-link-v0409.md)/[검증](../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
+
+같은 기존 journal의 original pin intent/Known receipt를 쓰고 새 store/key/schema/회계기를 만들지 않는다.
+Known pin 뒤 Program/Ready 유실은 정확한 원래 inode를 제어용으로만 재열며 Program/Ready를 보충하지 않는다.
+이는 생성 수용을 낮추지 않고 원래 객체의 정리 가능성을 분리하는 수정이다. 경로만 있으면 계속 Unknown이다.
+full current 중앙 Owned/S1 제어는 이 포트가 대체하지 않으며 아직 연결해야 한다.
+실제 host mount 수명과 private directory를 고정하고 승인된 platform-parent 범위에만 provisioning을 연결한다.
+같은 승인 조합을 반복 요청하거나 실제 지원을 문서·TEST 양성으로 대신하지 않는다.
+관련 source·새 설치본 각각758/758 통과, 전체10,887은 수집만이다. 첫 실패/불완전 실행도 보존한다.
+legacy graph JUnit 없는 종료는 원인 미확정이며 진단 dump300초 조정은 제품 제한·시험 단언 완화가 아니다.
+다음 전체 Owned/S1 detach/운영 builder → actual P1 → 같은 actual P2 → P3/RC·최종 회귀를 유지한다.
+
 ## v0.408 root 정리를 mode 조회가 아닌 original link 객체로 연결
 
 [설계](runtime-gpu-original-link-v0408.md)/[검증](../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).

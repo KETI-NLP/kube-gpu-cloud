@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.408 우선 진행
+## v0.409 우선 진행
+
+[설계](../../design/runtime-gpu-pinned-link-v0409.md)/[검증](../../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
+
+기준 `6e4f43a07f7448b42ad0a077f6574677c532b17a`/개발 v0.409/schema062.
+원래 link의 내구 pin 의도/Known 원문과 exact inode 제어 전용 재열기를 구현했다.
+Program/Ready를 보충하지 않으며 Unknown 경로 채택/재효과·기존 profile 전환·새 회계기는 없다.
+고정 source·새 설치본 각각758/758 통과·신규77 양쪽 통과·전체10,887은 수집만이다.
+
+1. **P1-O3 남은 제어·운영 연결:** 같은 closed 전체 inventory/current 중앙 Owned, Known creator/parent,
+   original pin을 기존 S1 detach intent/result CAS로 연결한다. parent 소실 뒤 control-only 복구,
+   detached Known 결과의 원문 조회와 Unknown 효과의 비재실행, 철회/경쟁/whole-owner 재시작을 시험한다.
+   같은 승인 platform-parent 아래 지속 bpffs mount/original0700 child provisioning과 trusted builder도 연결한다.
+   workstation1은 기존 runtime-pilot이 있고 spark에는 parent가 없다. 실제 효과 전 현재 경로/namespace/권한을 대조한다.
+2. **actual P1→P2→P3:** 실제 GPU 집행/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 같은 실제 offline 공식 여정 →
+   배포/복구/RPO/RTO/고정 RC·최종 전체 회귀다. 로컬/합성/RO 표본을 실제 수용으로 승격하지 않는다.
+3. **보존할 부채:** 첫 중단/757·758 TEST C 오류/JUnit과 v409 legacy graph JUnit 없는 종료를 보존한다.
+   90초 진단 dump 부근 종료 원인은 미확정이다. 단독83초·새 전체 관련 통과로 원인 해결을 선언하지 않는다.
+   v400/v397/v396의 기존 미확정 실패도 보존한다. Unknown/예약/Credit/slot·외부 FD·보존35DB는 강제 변경하지 않는다.
+
+같은 host 승인 조합을 다시 묻거나 선택 기능으로 종료 조건을 미루지 않는다. 첫 배포판은 미완료다.
+
+## v0.408 이력
 
 [설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
 

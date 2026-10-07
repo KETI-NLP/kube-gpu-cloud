@@ -16,7 +16,8 @@ from gpu_platform_evidence import runtime_gpu_boundary as contract
 from gpu_platform_evidence.node_observation import public_key
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
-from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
+from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink, LinkPin
+from gpu_platform_agent.cgroup_device_link_pin import LinkFilePin, OriginalLinkPinPort
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
@@ -43,6 +44,69 @@ def check(value):
         raise GPUKernelInstallError()
 
 
+def reopen_known_root_link(node, root, pin_port):
+    """Control-only recovery from ORIGINAL complete signed Known history.
+
+    No installer/creator/allocation provider is reconstructed. Existing Owned
+    restore still rejects this mode until full S1/current-all-members control
+    is connected. Callers must retain their durable detach intent separately.
+    """
+    held = None
+    try:
+        check(type(node) is GPUNode and type(root) is CgroupHandle)
+        check(type(pin_port) is OriginalLinkPinPort)
+        authority = node.handler.authority
+        target = node.handler.native.target
+        with authority.mutex:
+            journal = authority.journal
+            original = journal.bundle()
+            entry = journal.state().get("gpu_kernel_boundary")
+            check(entry is not None and "pin" in entry and "link" in entry)
+            attempt = entry["attempt"]
+            check(attempt["profile"] == contract.PIN_PROFILE and root.group == "/")
+            check(attempt["target_sha256"] == target.sha256)
+            original_program = entry["link"]["program"]
+            check(entry["program"] is None or entry["program"] == original_program)
+            check(
+                attempt["pin_destination"]
+                == {
+                    "directory": pin_port.directory,
+                    "directory_pin": asdict(pin_port.directory_pin),
+                    "leaf": pin_port.leaf,
+                }
+            )
+
+            def current():
+                node._binding(target.sha256, node.custody_sha256)
+                check(journal.bundle() == original)
+                check(root.inspect() == root.original)
+                check(group_record(root.original) == attempt["root"])
+                check(os.stat("/proc/thread-self/ns/cgroup").st_ino == attempt["namespace_inode"])
+                permission = authority.current_reader(target, "state")
+                validate_current(permission, target, launch=False, now=aware(node.handler.clock()))
+                check(permission.scope == target.scope)
+                # Repeat raw/root identity AFTER slow current permission IO.
+                # This is not the all-member Owned cleanup permission mask.
+                node._binding(target.sha256, node.custody_sha256)
+                check(journal.bundle() == original and root.inspect() == root.original)
+                check(os.stat("/proc/thread-self/ns/cgroup").st_ino == attempt["namespace_inode"])
+
+            current()
+            held = pin_port.restore(
+                LinkFilePin(**entry["pin"]["file_pin"]),
+                ProgramPin(**original_program),
+                LinkPin(**entry["link"]["link"]),
+                root.fd,
+                before_read=current,
+            )
+            current()
+            return held
+    except Exception:
+        if held is not None:
+            held.close()
+        raise GPUKernelInstallError() from None
+
+
 class OriginalGPUKernelInstaller:
     """Retain this SAME owner/installer/root/parent/init through worker restarts."""
 
@@ -57,6 +121,7 @@ class OriginalGPUKernelInstaller:
         *,
         kernel=None,
         link_kernel=None,
+        link_pin_port=None,
     ):
         try:
             check(type(node) is GPUNode)
@@ -75,6 +140,16 @@ class OriginalGPUKernelInstaller:
                 or (type(link_kernel) is BpfCgroupDeviceLink and link_kernel.kernel is self.kernel)
             )
             self.link_kernel, self.original_link = link_kernel, None
+            check(
+                link_pin_port is None
+                or (
+                    type(link_pin_port) is OriginalLinkPinPort
+                    and link_pin_port.link_port is link_kernel
+                    and link_pin_port.leaf
+                    == "gpu_root_" + digest(node.handler.authority.journal.binding)
+                )
+            )
+            self.link_pin_port, self.link_file_pin = link_pin_port, None
             self.pid = os.getpid()
             self.init_identity = host_init.inspect()
             self.namespace = os.stat("/proc/thread-self/ns/cgroup").st_ino
@@ -92,6 +167,7 @@ class OriginalGPUKernelInstaller:
                 policy,
                 self.kernel,
                 self.link_kernel,
+                self.link_pin_port,
                 self.pid,
                 self.namespace,
                 self.target,
@@ -130,6 +206,7 @@ class OriginalGPUKernelInstaller:
                 self.policy,
                 self.kernel,
                 self.link_kernel,
+                self.link_pin_port,
                 self.pid,
                 self.namespace,
                 self.target,
@@ -186,8 +263,8 @@ class OriginalGPUKernelInstaller:
 
     def _attempt(self):
         owner = self.lease.owner
-        return {
-            "profile": contract.PROFILE if self.link_kernel is None else contract.LINK_PROFILE,
+        value = {
+            "profile": self._profile(),
             "target_sha256": self.target.sha256,
             "creator_sha256": owner.creator_identity.sha256,
             "daemon_sha256": owner.daemon_identity.sha256,
@@ -202,6 +279,18 @@ class OriginalGPUKernelInstaller:
             "root": group_record(self.root.original),
             "parent": group_record(self.parent.original),
         }
+        if self.link_pin_port is not None:
+            value["pin_destination"] = {
+                "directory": self.link_pin_port.directory,
+                "directory_pin": asdict(self.link_pin_port.directory_pin),
+                "leaf": self.link_pin_port.leaf,
+            }
+        return value
+
+    def _profile(self):
+        if self.link_pin_port is not None:
+            return contract.PIN_PROFILE
+        return contract.PROFILE if self.link_kernel is None else contract.LINK_PROFILE
 
     def _append(self, kind, payload):
         journal = self.node.handler.authority.journal
@@ -218,6 +307,11 @@ class OriginalGPUKernelInstaller:
             check(self.original_link.port is self.link_kernel)
             check(asdict(self.original_link.program) == entry["link"]["program"])
             check(asdict(self.original_link.current()) == entry["link"]["link"])
+            if self.link_pin_port is not None:
+                check("pin" in entry and self.link_file_pin is not None)
+                assert self.link_file_pin is not None
+                check(asdict(self.link_file_pin) == entry["pin"]["file_pin"])
+                self.link_pin_port.current(self.link_file_pin)
         else:
             check("link" not in entry)
         check(pin.owner == 0 and pin.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
@@ -276,6 +370,28 @@ class OriginalGPUKernelInstaller:
                                 "link": asdict(self.original_link.current()),
                             },
                         )
+                        if self.link_pin_port is not None:
+                            link_payload = {
+                                "attempt_sha256": digest(attempt),
+                                "program": asdict(pin),
+                                "link": asdict(self.original_link.current()),
+                            }
+                            intent = {
+                                "attempt_sha256": digest(attempt),
+                                "link_sha256": digest(link_payload),
+                            }
+                            self._append("GPUKernelPinIntent", intent)
+                            self.link_file_pin = self.link_pin_port.pin(
+                                self.original_link,
+                                before_effect=before_effect,
+                            )
+                            self._append(
+                                "GPUKernelPin",
+                                {
+                                    **intent,
+                                    "file_pin": asdict(self.link_file_pin),
+                                },
+                            )
                     payload = {"attempt_sha256": digest(attempt), "program": asdict(pin)}
                     self._append("GPUKernelProgram", payload)
                     self.kernel.current(self.root.fd, pin)
@@ -288,7 +404,7 @@ class OriginalGPUKernelInstaller:
 
     def _result(self, *, invoked):
         return {
-            "contract": contract.PROFILE if self.link_kernel is None else contract.LINK_PROFILE,
+            "contract": self._profile(),
             "target_sha256": self.target.sha256,
             "native_invoked": invoked,
             "allocation_authority_verified": False,

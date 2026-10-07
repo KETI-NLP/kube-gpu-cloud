@@ -1,4 +1,41 @@
-# v0.408 현재 구현 — 원래 root link 설치·원문과 exact-object native 정리
+# v0.409 현재 구현 — 원래 root link 내구 pin·제어 전용 재열기
+
+[설계](runtime-gpu-pinned-link-v0409.md)/[검증](../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
+
+2026-10-07 KST, 기준 `6e4f43a07f7448b42ad0a077f6574677c532b17a`/개발 v0.409/schema062.
+새 original link의 고정 bpffs destination과 pin intent/Known receipt를 기존 signed journal에 연결했다.
+새 profile은 Known pin 없이 Program/Ready를 받지 않는다. 기존 두 profile/기본 경로·원문은 보존한다.
+O_PATH 원래 inode의 OBJ_GET으로만 재열며 link ID/tag 발견·legacy 전환·기존 leaf 채택을 하지 않는다.
+느린 기존 중앙 state 권한 IO 전후 원문/root/namespace/link/full ProgramPin을 대조한다.
+Known pin 뒤 Program/Ready 유실은 제어 전용 재열기만 허용하고 생성 이력/실행 수용을 보충하지 않는다.
+Known pin이 없으면 경로가 있어도 Unknown이다. 효과 재시도·pin 삭제·새 store/key/schema/회계기는 없다.
+original link→pin 잠금 순서를 고정했다. 전체 현재 Owned/S1 내구 detach·운영 builder/provisioning은 아직 남는다.
+같은 기존 usage/release·원장/Credit·Unknown/예약/slot과 현재 권한/CAS/불변 이력을 유지한다.
+
+고정 source1,277·관련16파일 source **758 수집/실행/통과**·380.197초,
+새 설치본 동일 **758 수집/실행/통과**·372.184초다. 실패/오류/skip0·신규77 양쪽 통과·사례 일치다.
+원래 네 Popen씩 exit/JUnit을 보존했고 source/offline/wheel은 비중복·source 전후 동일이다.
+fresh offline7제품/31의존성/27entrypoint/621payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore 통과다.
+주 pytest/product-service interpreter 제품 module376의 새 prefix를 확인했다. TEST peer repo imports는 남는다.
+all-child wheel-only·actual GPU/managed DB/복구 RPO/RTO/RC 수용을 주장하지 않는다.
+전체432파일 **10,887은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+Ruff/format1,108/비증분 mypy545·보호63/11/45/native62/history·private201/이전 v408 private107 SHA 대조 통과다.
+첫 source 중단의 parse/fixture 정리 오류·완료된 첫 source757/758의 TEST C '+' 오류·원문/JUnit을 보존한다.
+후속 legacy Owned graph의 90초 diagnostic dump 부근 JUnit 없는 종료도 원인 미확정으로 보존한다.
+단독83초 통과·새 묶음 통과로 원인 해결을 선언하지 않는다. runner는 JUnit 전에 exit를 기록하고 모두 drain한다.
+진단 dump만300초로 조정했으며 제품 deadline/시험 단언은 완화하지 않았다. 잘못된 global mypy 환경 오류도 별도 보존했다.
+
+실제 RO10회(API read8/exec2)·09:36:33Z 두 원래 helper UID/boot/host namespace/cgroup2/bpffs/parent 경로를 대조했다.
+workstation1의 runtime-pilot은 기존 root0700이고 spark의 platform-parent/runtime-pilot 및 두 link-pins는 아직 없다.
+shared bpffs root는 sticky0700이다. 후속 전용 mount 아래 original0700 child를 쓰며 shared `/sys/fs/bpf`는 변경하지 않는다.
+실제 mount/pin/host/권한/BPF/GPU 변경0·managed DB/Secret/보존35DB 접촉0이다. RO 표본은 반환 권위가 아니다.
+
+다음 P1-O3: 전체 original inventory/현재 중앙 Owned·Known creator/parent와 원래 pin을 같은 S1 내구 detach 제어로 연결하고,
+parent 소실 뒤 제어 복구·효과/응답 유실·철회/경쟁/whole-owner restart 및 운영 builder/승인된 parent provisioning을 시험한다.
+이어 actual P1 GPU/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 같은 actual P2 → P3 복구/RC·최종 전체 회귀다.
+같은 승인 host 조합은 재요청하지 않는다. 실제 GPU/반환/정산·첫 배포판은 미완료다.
+
+# v0.408 이력 — 원래 root link 설치·원문과 exact-object native 정리
 
 [설계](runtime-gpu-original-link-v0408.md)/[검증](../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
 

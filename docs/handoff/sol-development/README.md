@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.408 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.409 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-gpu-pinned-link-v0409.md)/[검증](../../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
+
+같은 original journal에 고정 bpffs destination·pin intent/Known receipt를 연결하고 원래 inode 제어 전용 재열기를 구현했다.
+Known pin 없이 경로를 채택하지 않으며 Program/Ready를 보충하거나 allocation/반환/정산 권위를 주지 않는다.
+고정 source1,277·관련16파일 source758/758·380.197초, 새 설치본 동일758/758·372.184초·신규77 양쪽 통과다.
+원래 Popen exit/JUnit·동일 사례·fresh offline7/31/27/621payload·새 /tmp PG 공식 여정 통과다.
+주 interpreter 제품 module376은 새 prefix이며 TEST peer repo import는 남는다. 전체10,887은 수집만이다.
+RO10회로 두 helper/host namespace·bpffs·parent를 대조했고 실제 host/BPF/GPU/Secret/보존 DB 변경은 없다.
+첫 중단·757/758 TEST C 오류·legacy graph JUnit 없는 종료와 기존 부채를 보존한다. 후자의 원인은 미확정이다.
+다음은 전체 현재 Owned/S1 내구 detach와 parent 소실 제어 복구·운영 builder/지속 mount provisioning의 유실/경쟁/재시작 시험이다.
+이어 actual P1 GPU/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 같은 actual P2 → P3 복구/RC·최종 전체 회귀다.
+같은 승인 host 조합은 재요청하지 않는다. 첫 배포판은 미완료다.
+
+**이력 개발 v0.408 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
 
