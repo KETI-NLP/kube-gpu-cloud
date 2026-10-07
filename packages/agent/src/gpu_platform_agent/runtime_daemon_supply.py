@@ -111,6 +111,7 @@ class OriginalDaemonMember:
             check(target.allocation_binding_profile == INTENT and target.spec_sha256 == "0" * 64)
             check(target.binding.runtime_class is not None)
             check(type(handoff) is dict and type(factory) is dict)
+            handoff, factory = dict(handoff), dict(factory)
             check(
                 type(endpoint_reader) is OriginalDaemonEndpointReceipt
                 and not endpoint_reader.attempted
@@ -129,8 +130,17 @@ class OriginalDaemonMember:
             check(group_origin is None or type(group_origin) is ShimOrigin)
             check(not handoff.keys() & {"program", "image"})
             check(handoff["creation_lease"] is factory["creation_lease"])
+            if factory.keys() & {"gpu_host_runtime", "gpu_kernel_policy"}:
+                from gpu_platform_agent.runtime_gpu_host_member import validate_factory
+
+                validate_factory(target, handoff, factory, creator)
             self.namespace, self.target, self.options = namespace, target, options
             self.handoff, self.factory = dict(handoff), dict(factory)
+            self.host_pair_pin = (
+                (factory["gpu_host_runtime"], factory["gpu_kernel_policy"])
+                if "gpu_host_runtime" in factory
+                else None
+            )
             self.endpoint_reader = endpoint_reader
             self.membership = membership
             self.runtime_environment, self.archive = runtime_environment, archive
@@ -181,6 +191,9 @@ class OriginalDaemonMember:
     def _current(self):
         check(not self.closed and self.pid == os.getpid())
         check(self.source_role == "gpu-application")
+        if self.host_pair_pin is not None:
+            check(self.factory.get("gpu_host_runtime") is self.host_pair_pin[0])
+            check(self.factory.get("gpu_kernel_policy") is self.host_pair_pin[1])
         check(
             self.identity
             == (

@@ -619,7 +619,7 @@ def live_codec_pair(lib, *, signature="s", value="active", variant=True, drop=Fa
                     try:
                         calls.append(
                             (
-                                lib.sd_bus_message_get_path(msg),
+                                c.string_at(lib.sd_bus_message_get_path(msg)),
                                 lib.sd_bus_message_get_interface(msg),
                                 lib.sd_bus_message_get_member(msg),
                             )

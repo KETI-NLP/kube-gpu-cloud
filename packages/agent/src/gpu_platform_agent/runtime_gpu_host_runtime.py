@@ -161,6 +161,47 @@ class OriginalGPUHostRuntime:
                 custody = self.boundary.custody_for(creation_lease)
                 return OriginalGPUAllocationIssuer(node, custody)
 
+    def member_plan(
+        self,
+        binding,
+        allocation_plan,
+        start_before,
+        *,
+        creation_lease,
+        policy,
+        build_member,
+        source_root="/var/lib/gpu-platform/runtime-custody/daemon-supply",
+    ):
+        """Install the original enrollment plan using a retained pre-CID lease.
+
+        The trusted builder receives lease/runtime/policy BEFORE constructing
+        the member and its pinned factory. No new lease/listener/current port,
+        RPC-selected input, post-construction mutation or effect retry here.
+        """
+        from gpu_platform_agent.runtime_daemon_enrollment import OriginalDaemonMemberPlan
+        from gpu_platform_agent.runtime_gpu_host_member import OriginalGPUHostMemberBuilder
+
+        with self._guard():
+            self.current()
+            assert self.owner is not None
+            from gpu_platform_agent.runtime_creator_lease import OriginalGPUPlanCreationLease
+
+            check(type(creation_lease) is OriginalGPUPlanCreationLease)
+            creation_lease.check_plan(
+                binding, allocation_plan, start_before, self.owner.creator, self.owner.daemon_handle
+            )
+            builder = OriginalGPUHostMemberBuilder(self, creation_lease, policy, build_member)
+            return OriginalDaemonMemberPlan(
+                binding,
+                allocation_plan,
+                start_before,
+                build_member=builder,
+                creation_lease=creation_lease,
+                creator=self.owner.creator,
+                daemon_handle=self.owner.daemon_handle,
+                source_root=source_root,
+            )
+
     def _install_boundary(self, node, creation_lease, policy, *, kernel=None):
         """Caller holds original creator/runtime locks; no member grant yet."""
         self.current()

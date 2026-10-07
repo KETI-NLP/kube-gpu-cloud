@@ -1,5 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.396 원래 host 운영 member 공급 지도
+
+[설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
+
+runtime_gpu_host_runtime.member_plan → runtime_gpu_host_member.OriginalGPUHostMemberBuilder → 기존 OriginalDaemonMemberPlan/store receipt → OriginalDaemonMember → 기존 managed 첫 CRI factory다.
+builder는 retained lease/runtime/policy를 kwargs로 받는다. member 생성 전 factory에 명시하며 생성 뒤 pinned map을 수정하지 않는다.
+runtime_daemon_supply는 typed pair/lease/original creator/parent inode를 검사하고 publication 뒤 원래 참조를 유지한다.
+test_runtime_gpu_host_member는 실제 로컬 Go/store 연결·단일 공급/실패/후검사 자원 보존/교체/경쟁/metadata 재시작/전체 첫 factory를 검증한다.
+
 ## v0.395 원래 host GPU 첫 native worker 지도
 
 [설계](../../design/runtime-gpu-host-native-v0395.md)/[검증](../../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).

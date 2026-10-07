@@ -249,7 +249,12 @@ def test_original_GPU_Start_RPC_reaches_full_factory_before_TEST_native_denial(p
             proofs.append("full-factory-denied")
             ctx.abort(grpc.StatusCode.UNAVAILABLE, "TEST native denial; no real GPU authority")
 
-        with enrollment.supply_f.serving(owner), server(owner, planned, handler) as (values, _):
+        # Full TEST factory traversal includes multiple 5-second exchanges.
+        # Use an already permitted client budget, not a native permission waiver.
+        with (
+            enrollment.supply_f.serving(owner),
+            server(owner, planned, handler, timeout=60) as (values, _),
+        ):
             rpc = module.OriginalGPUStartRPC(**values)
             with pytest.raises(module.GPUStartRPCError):
                 rpc.run()

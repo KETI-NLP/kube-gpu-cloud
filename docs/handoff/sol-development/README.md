@@ -1,5 +1,42 @@
 # GPT-5.6-Sol High 개발 인계서
 
+**현재 개발 v0.396 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
+
+2026-10-07 KST, 기준 `2684cd9`/개발 v0.396/DB schema062.
+trusted `runtime.member_plan`에서 원래 pre-CID lease/runtime/policy를 설치 builder에 전달하고
+identity-pinned member 생성 전에 managed factory 쌍을 검사한다. 같은 creator/daemon/listener/source를
+재사용한다. builder I/O는 한 번 소비하고 반환된 원래 자원은 후검사 전 보존한다. 재생성/채택/fallback 없음이다.
+원래 parent inode·입력 참조·host/lease 현재성을 검사하고 검사 도중 변경 및 publication 뒤 equal-policy
+교체도 거절한다. 중앙 usage/release·원장·Credit·원래 root/member claim/outbox/Unknown 보존이다.
+원래 lease에 단일 builder 참조를 보존해 계획 재조립/교체/clear를 거절한다. 같은 host gate는 lease에서 한 번 검사한다.
+새 lease/DB/table/키/회계기/positive current/driver provider/console 없음이다.
+고정 source1,248·관련60파일 **2,308 수집/실행, 2,307 통과, 1 실패, 0 오류, 0 skip**다.
+비중복 통과394/599/546/768·원래 네 Popen 모두 terminal·소스 전후 동일·934.399초다.
+관련 회귀는 전체 통과하지 않았다. 실패 함수는 `test_actual_local_source_publishes_same_owner_and_post_mount_first_factory`이며 원래 실패를 보존했다.
+부하 분리/Go 의존성 TEST 컴파일 cache만으로 관련 metadata 수명 실패가 해결되지는 않았다.
+최신 실패는 prepared를 통과하고 finished-denied 관측에서 error가 나온 metadata 종료 단계다. 실제 GPU 효과의 증거는 아니다.
+기존 control diagnostic과 단계별 원문 시험 결과를 대조하며 원래 실패를 보존한다.
+최초 accept 검증 전 running lock이 잡히는 코드 경계는 확인했지만 이 실패의 원인이라는 증거는 아직 없다.
+설치/단일 사례 통과로 이 source 실패를 덮거나 실제 클러스터 수용으로 올리지 않는다.
+전체417파일 **10,442은 수집만**이며 전체 회귀 실행/통과0다. 예비/설치 수는 합산하지 않는다.
+새 wheel-only721/721·unique721·제품 module366 새 prefix·개발 제품 bridge 없음이다.
+fresh offline7제품/31의존성/27entrypoint/609payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore,
+Ruff·format1,079·비증분 mypy533·보호63/11/45/native62/history 통과다.
+실제 로컬 Go/store/pidfd/thread가 같은 managed 첫 factory/runtime/policy에 도달한다.
+host/PID1/S1/배치 양성은 명시적 TEST이며 prepare_native는 GPU 효과 전 TEST 거절한다.
+metadata owner 재시작은 같은 plan/member/source/lease를 보존한다. 전체 creator/parent/root/app 복구는 아니다.
+actual GET 2026-10-07T00:39:07.441929+00:00·FD census 2026-10-06T22:38:14.201405+00:00·읽기 전용 exec2다.
+원래 UID/boot/Ready2/privileged RO helper·pods/exec 권한·전후 metadata를 재확인했고 보존35DB/host/NET/RBAC/DB/Unknown 변경0다.
+GPU FD owner는 workstation1 3/spark6·미독0·device major195/235/238 및195/500/503이다.
+해당 표본에서 관리 parent 밖 기존 FD를 확인했다. 종료/이동/whitelist 없이 보존하며 이 표본을 현재 GPU allocation/fence/전체 반환의 증거로 해석하지 않는다.
+새 공급 경로의 actual image/payload/native pair 배포·GPU 집행/철회/물리 반환/정산 수용은 아직 없다.
+다음 **P1-O3 원래 source/launch metadata 수명 실패의 단계별 진단·보정·재검증**을 먼저 수행한다.
+이후 운영 native-current/driver-FD provider와 전체 original owner/Owned parent/root/app 복구를 이어간다.
+이어 actual GPU 집행/철회/race/restart/전체 반환→same 적격 중앙 비영 정산/지원 멀티노드→동일 actual P2 여정→P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+첫 배포판 미완료·기존 승인 조합 반복 요청/Unknown timeout 해제/새 tenant/중복 회계기 없음이다.
+
 **현재 개발 v0.395 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-native-v0395.md)/[검증](../../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).

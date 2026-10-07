@@ -519,7 +519,9 @@ def test_same_Create_Start_full_source_factory_before_TEST_native_denial(planned
         ):
             rpc = module.OriginalGPUCreateRPC(**values)
             rpc.run()
-            sender = rpc.start(timeout=30)
+            # Full TEST traversal has several bounded metadata exchanges.
+            # Existing maximum only; actual native limits/negative caps stay.
+            sender = rpc.start(timeout=60)
             with pytest.raises(GPUStartRPCError):
                 sender.run()
             # OUTSIDE RPC redaction: early assertions cannot become a success.

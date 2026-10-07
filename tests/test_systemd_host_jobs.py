@@ -83,6 +83,19 @@ def test_real_typed_stop_job_decoder_not_unit_path(codec):
         assert calls == [(m.BASE.encode(), (m.IFACE + "Manager").encode(), b"StopUnit")]
 
 
+@pytest.mark.parametrize("prior_watch", [False, True])
+def test_typed_stop_decoder_independent_of_prior_watch_codec(codec, monkeypatch, prior_watch):
+    if prior_watch:
+        with watched(codec, monkeypatch):
+            pass
+        assert codec.sd_bus_message_get_path.restype is c.c_void_p
+    with live_codec_pair(codec, signature="o", value=JOB, variant=False) as (bus, calls):
+        assert bus.call(
+            m.BASE, m.IFACE + "Manager", "StopUnit", [UNIT, "fail"], "o", variant=False
+        ) == canonical({"type": "o", "data": [JOB]})
+        assert calls == [(m.BASE.encode(), (m.IFACE + "Manager").encode(), b"StopUnit")]
+
+
 @pytest.mark.parametrize(
     "result", ["done", "canceled", "timeout", "failed", "dependency", "skipped"]
 )

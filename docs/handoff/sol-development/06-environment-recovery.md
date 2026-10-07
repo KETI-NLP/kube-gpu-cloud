@@ -1,5 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.396 원래 member 공급·metadata 재시작 경계
+
+[설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
+
+같은 원래 plan/builder/lease/member/source/listener만 metadata owner 재시작에 재사용한다.
+builder attempted나 실패를 초기화하지 않는다. 후검사 실패로 반환된 자원도 원래 builder에 남기며 자동 close/adopt/rebuild하지 않는다.
+전체 creator 소실은 metadata 재시작과 다르다. 기존 Unknown/root/member claim·중앙 예약/Credit/slot을 timeout/임의 SQL/새 tenant로 지우지 않는다.
+기존 host 조합 승인 범위는 반복하지 않되 actual 대상/원래 UID/boot/현재성/구체 영향은 직전 재확인한다.
+
 ## v0.395 fresh 효과와 원래 Unknown/Owned 분리
 
 [설계](../../design/runtime-gpu-host-native-v0395.md)/[검증](../../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).

@@ -123,6 +123,11 @@ class OriginalDaemonMemberPlan:
 
     def current(self):
         check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
+        from gpu_platform_agent.runtime_gpu_host_member import OriginalGPUHostMemberBuilder
+
+        if type(self.builder) is OriginalGPUHostMemberBuilder:
+            self.builder.current()  # Same owner already checks both original kernel handles.
+            return
         value = decode_json(self.allocation_json, "member plan")
         check(
             self.creator.inspect().boot_id

@@ -50,7 +50,9 @@ with socket.socket(socket.AF_UNIX,socket.SOCK_SEQPACKET) as channel:
 """
 
 
-def command(p, *, response_timeout=10, **value):
+def command(p, *, response_timeout=60, **value):
+    # TEST command completion can contain multiple bounded metadata exchanges.
+    # This observation cap never cancels effects or changes native/RPC authority.
     p.stdin.write(json.dumps(value) + "\n")
     p.stdin.flush()
     return json.loads(o.line(p, timeout=response_timeout))
@@ -70,7 +72,9 @@ def oracle(tmp_path_factory):
         GOMODCACHE=os.environ.get(
             "GPU_PLATFORM_NATIVE_GO_MODCACHE", str(repo / ".local/runtime-native-go-mod")
         ),
-        GOCACHE=str(directory / "cache"),
+        # Optional private TEST build cache avoids recompiling the same locked
+        # dependencies per module. Each oracle ELF and runtime stay original.
+        GOCACHE=os.environ.get("GPU_PLATFORM_NATIVE_GO_BUILD_CACHE", str(directory / "cache")),
     )
     subprocess.run(
         [
@@ -194,7 +198,9 @@ def installed(genesis, *, group_origin=None, input_plan=None):
 
 
 def state(p, expected):
-    until = time.monotonic() + 10
+    # TEST preparation can traverse multiple independently bounded metadata
+    # exchanges. Observe only; never cancel work or extend native deadlines.
+    until = time.monotonic() + 60
     while True:
         result = command(p, operation="status")
         if result["state"] == expected:

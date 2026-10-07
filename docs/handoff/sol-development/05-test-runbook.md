@@ -1,5 +1,73 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.396 원래 host 운영 member 공급 검증
+
+[설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
+
+2026-10-07 KST, 기준 `2684cd9`/개발 v0.396/DB schema062.
+trusted `runtime.member_plan`에서 원래 pre-CID lease/runtime/policy를 설치 builder에 전달하고
+identity-pinned member 생성 전에 managed factory 쌍을 검사한다. 같은 creator/daemon/listener/source를
+재사용한다. builder I/O는 한 번 소비하고 반환된 원래 자원은 후검사 전 보존한다. 재생성/채택/fallback 없음이다.
+원래 parent inode·입력 참조·host/lease 현재성을 검사하고 검사 도중 변경 및 publication 뒤 equal-policy
+교체도 거절한다. 중앙 usage/release·원장·Credit·원래 root/member claim/outbox/Unknown 보존이다.
+원래 lease에 단일 builder 참조를 보존해 계획 재조립/교체/clear를 거절한다. 같은 host gate는 lease에서 한 번 검사한다.
+새 lease/DB/table/키/회계기/positive current/driver provider/console 없음이다.
+고정 source1,248·관련60파일 **2,308 수집/실행, 2,307 통과, 1 실패, 0 오류, 0 skip**다.
+비중복 통과394/599/546/768·원래 네 Popen 모두 terminal·소스 전후 동일·934.399초다.
+관련 회귀는 전체 통과하지 않았다. 실패 함수는 `test_actual_local_source_publishes_same_owner_and_post_mount_first_factory`이며 원래 실패를 보존했다.
+부하 분리/Go 의존성 TEST 컴파일 cache만으로 관련 metadata 수명 실패가 해결되지는 않았다.
+최신 실패는 prepared를 통과하고 finished-denied 관측에서 error가 나온 metadata 종료 단계다. 실제 GPU 효과의 증거는 아니다.
+기존 control diagnostic과 단계별 원문 시험 결과를 대조하며 원래 실패를 보존한다.
+최초 accept 검증 전 running lock이 잡히는 코드 경계는 확인했지만 이 실패의 원인이라는 증거는 아직 없다.
+설치/단일 사례 통과로 이 source 실패를 덮거나 실제 클러스터 수용으로 올리지 않는다.
+전체417파일 **10,442은 수집만**이며 전체 회귀 실행/통과0다. 예비/설치 수는 합산하지 않는다.
+새 wheel-only721/721·unique721·제품 module366 새 prefix·개발 제품 bridge 없음이다.
+fresh offline7제품/31의존성/27entrypoint/609payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore,
+Ruff·format1,079·비증분 mypy533·보호63/11/45/native62/history 통과다.
+실제 로컬 Go/store/pidfd/thread가 같은 managed 첫 factory/runtime/policy에 도달한다.
+host/PID1/S1/배치 양성은 명시적 TEST이며 prepare_native는 GPU 효과 전 TEST 거절한다.
+metadata owner 재시작은 같은 plan/member/source/lease를 보존한다. 전체 creator/parent/root/app 복구는 아니다.
+actual GET 2026-10-07T00:39:07.441929+00:00·FD census 2026-10-06T22:38:14.201405+00:00·읽기 전용 exec2다.
+원래 UID/boot/Ready2/privileged RO helper·pods/exec 권한·전후 metadata를 재확인했고 보존35DB/host/NET/RBAC/DB/Unknown 변경0다.
+GPU FD owner는 workstation1 3/spark6·미독0·device major195/235/238 및195/500/503이다.
+해당 표본에서 관리 parent 밖 기존 FD를 확인했다. 종료/이동/whitelist 없이 보존하며 이 표본을 현재 GPU allocation/fence/전체 반환의 증거로 해석하지 않는다.
+새 공급 경로의 actual image/payload/native pair 배포·GPU 집행/철회/물리 반환/정산 수용은 아직 없다.
+다음 **P1-O3 원래 source/launch metadata 수명 실패의 단계별 진단·보정·재검증**을 먼저 수행한다.
+이후 운영 native-current/driver-FD provider와 전체 original owner/Owned parent/root/app 복구를 이어간다.
+이어 actual GPU 집행/철회/race/restart/전체 반환→same 적격 중앙 비영 정산/지원 멀티노드→동일 actual P2 여정→P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+첫 배포판 미완료·기존 승인 조합 반복 요청/Unknown timeout 해제/새 tenant/중복 회계기 없음이다.
+
+시험 재현은 검증 JSON의 고정 source manifest·원래 네 Popen/JUnit·새 wheel-only prefix·private log SHA를 따른다.
+관련/설치/전체 수집/예비 수는 서로 합산하지 않는다.
+최신 source 실패는 prepared 이후 finished-denied 관측에서 error가 반환된 종료 단계다.
+동일 source 단일 단계 진단은1통과이며 원래 fixture drain 뒤 기존 ControlFailure=null이었다.
+이는 실패 재현/원인 확정이나 전체 관련 회귀 통과를 대신하지 않는다. 새 member 계약27통과는 관련 수의 부분집합이다. 최초 TEST RPC 누락 5실패/6통과와
+두 번째 first=None assertion 1실패/12통과, managed 첫 factory 예비 1실패/16통과와 단독 probe1실패도 별도 보존했다.
+기존 compiler의 managed OCI/FD-export 정책으로 바로잡은 단독 probe1통과는 최종 관련 수에 합산하지 않는다.
+최초 고정 source 관련2302 중2301통과/1실패와 설치715 중710통과/5실패도 별도 보존했다.
+관련 실패는 공유 TEST libsystemd getter restype 변경 뒤 path가 bytes 대신 pointer로 기록된 순서 의존성이었다.
+같은 설치물 진단에서 정상 원문 응답을10.058/11.358/16.941초에 관측했고 세 사례 모두 통과했다.
+여러 metadata 왕복을 포함하는 TEST 관측 cap10→60초와 full-factory TEST client30→기존 허용60초를 구분해 조정했다.
+제품 native metadata5초·RPC 허용범위·권한/deadline/CAS/Unknown은 그대로이고 짧은 .1/.25초 실패 시험은 보존했다.
+이후 동일 source 관련2304는2303통과/1실패, 설치717은717통과이며 합산하지 않았다.
+실패 위치는 GPU 효과 전 TEST prepared 관측 assertion이며 원래 상태 값이 남지 않아 error/10초 초과를 단정하지 않는다.
+같은 source 단일 진단1통과와 Go cache 환경변수 누락 setup1오류도 따로 보존했다.
+TEST prepared 관측도10→60초로 맞추고 지연/유한 대기/즉시 오류/예상 오류 네 읽기 전용 회귀를 추가했다.
+모듈 연속 실행과 짧은 private basetemp를 사용하며 제품 Unix socket/custody/native/RPC/deadline 조건은 바꾸지 않았다.
+긴 TEST 경로의 별도 대규모 setup 오류 실행도 원래 네 Popen terminal/JUnit로 보존하고 최종 수에 합산하지 않는다.
+이전 /tmp/gp396release.G18hBtru source2308 중2307통과/1실패와 설치721/721, 같은 실패 사례 단일1통과도 별도 보존했다.
+이 이전 실행의 실패는 GPU 효과 전 TEST prepared 관측 위치이며 원래 상태 값/정확한 원인은 미확정이다. 최신 실행의 metadata 종료 실패와 구분한다.
+긴 TEST 경로 실행은2308 case 보고 중2104통과/204setup오류이며204건 모두 AF_UNIX 주소 길이 오류다.
+최종 실행은 모듈 연속/짧은0700 tmp와 TEST Go locked-dependency build cache로 반복 컴파일만 줄이고 cohort 부하를 분리했다.
+각 ELF/프로세스/소켓/lease/원문은 새로 만든다. current/host/driver/권한은 캐시하지 않으며 metadata5초/native/RPC/Unknown은 유지한다.
+허용된 TEST 상태 이름만 기록하는 진단은 원래 검사/실패 결과를 바꾸지 않는다.
+getter는 message 생존 중 c.string_at으로 원래 path bytes를 기록하며 prior-watch 두 순서 회귀를 추가했다.
+설치 case 교차 실행이 모듈 fixture를 반복 컴파일해 검증 실행기를 모듈 연속 순서로 바로잡았다.
+그 원래 네 pytest는 새 효과 전 실제 Go 컴파일 준비 경계만 확인해 SIGINT로 최종화했고 original Popen exit2를 모두 관찰했다.
+715 수집 중269 case 보고/264통과/5실패인 그 중단 실행은 완료·통과로 승격하지 않으며 GPU/host/Unknown을 정리하지 않았다.
+예비 응답 관측·수집·중단 수를 최종 수에 합산하지 않는다. 제품 권한 완화/type-ignore 없음이다.
+보존35DB는 시작/migrate하지 않았다. offline journey는 새 /tmp PG이지 실제 managed DB/GPU 수용이 아니다.
+
 ## v0.395 원래 host GPU 첫 native worker 검증
 
 [설계](../../design/runtime-gpu-host-native-v0395.md)/[검증](../../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).

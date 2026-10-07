@@ -1,5 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.396 운영 member 공급의 단일 원래 경로
+
+[설계](runtime-gpu-host-member-v0396.md)/[검증](../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
+
+기존 원래 creator/lease/store enrollment를 재사용하는 typed 공급 API를 연결했다. 새 allocator/current/driver/소유 store는 만들지 않았다.
+실제 GPU/물리 반환/중앙 정산 대신 metadata와 fixture를 수용하는 조건 완화는 없다. 선택 기능을 추가하지 않는다.
+현재 source metadata 수명 회귀 실패는 미해결이며 설치 통과로 대체하지 않는다. 다음은 metadata 수명 실패 진단·보정 후 운영 native-current/driver-FD와 전체 owner 복구 및 actual P1→same P2→P3/RC다.
+
 ## v0.395 첫 native 연결과 원래 Unresolved 복구 분리
 
 [설계](runtime-gpu-host-native-v0395.md)/[검증](../evidence/runtime-gpu-host-native-v0395-2026-10-07.json).

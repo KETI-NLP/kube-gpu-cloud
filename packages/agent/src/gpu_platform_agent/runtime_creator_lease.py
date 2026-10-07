@@ -335,6 +335,7 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
     """
 
     def __init__(self, owner, target, *, _seal=None):
+        self.gpu_host_member_builder = self.gpu_host_member_builder_pin = None
         self._bound = self._bound_pin = None
         self._execution = self._execution_pin = None
         self._start_rpc = None
@@ -344,6 +345,13 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
 
     def _current(self):
         super()._current()
+        check(self.gpu_host_member_builder is self.gpu_host_member_builder_pin)
+        if self.gpu_host_member_builder is not None:
+            from gpu_platform_agent.runtime_gpu_host_member import OriginalGPUHostMemberBuilder
+
+            check(type(self.gpu_host_member_builder) is OriginalGPUHostMemberBuilder)
+            check(self.gpu_host_member_builder.lease is self)
+            self.gpu_host_member_builder._local()  # No recursive current/host polling.
         if self._created is not None:
             from gpu_platform_evidence.runtime_cri_wire import create_response
 
@@ -371,6 +379,19 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
         check(canonical(binding.model_dump(mode="json")) == self.target.binding_json)
         check(canonical(planned) == self.target.allocation_json)
         check(aware(start_before) == self.target.start_before)
+
+    def bind_host_member_builder(self, builder):
+        """One deny-only composition reference in this SAME original lease."""
+        from gpu_platform_agent.runtime_gpu_host_member import OriginalGPUHostMemberBuilder
+
+        check(os.getpid() == self.owner.pid)
+        with self.owner.metadata:
+            self._current()
+            check(type(builder) is OriginalGPUHostMemberBuilder and builder.lease is self)
+            check(self.gpu_host_member_builder is self.gpu_host_member_builder_pin is None)
+            builder._local()
+            self.gpu_host_member_builder = self.gpu_host_member_builder_pin = builder
+            self._current()
 
     def retain_start_rpc(self, client):
         """One retained installation client, before IO; not a native intent.

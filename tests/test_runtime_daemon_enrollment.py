@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import test_runtime_cri_control as c
@@ -49,7 +50,9 @@ def target(tmp_path):
 
 
 @contextmanager
-def enrollment_setup(planned, *, self_peer=False, fresh_origin=False, coordinated=False):
+def enrollment_setup(
+    planned, *, self_peer=False, fresh_origin=False, coordinated=False, gpu_host=None
+):
     genesis, _, _, _, _, _, args = planned
     with tempfile.TemporaryDirectory(prefix="gp-enroll-", dir="/tmp") as directory:
         with c.installed(genesis) as (unused, launch_listener, launch_path, receipt):
@@ -86,7 +89,8 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False, coordinate
                 template = {
                     k: v for k, v in genesis[1]["allocation"].items() if k != "container_id"
                 }
-                if coordinated:
+                runtime = policy = None
+                if coordinated or gpu_host is not None:
                     from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
 
                     coordinator = OriginalDaemonCreator(creator, daemon, genesis[0].scope)
@@ -96,10 +100,57 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False, coordinate
                     factory = dict(factory, creation_lease=lease)
                     handoff = dict(handoff, creation_lease=lease)
 
-                def build(target, allocation):
+                if gpu_host is not None:
+                    from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+                    from gpu_platform_agent.runtime_gpu_host_admission import (
+                        OriginalGPUHostAdmission,
+                    )
+                    from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
+                    from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
+
+                    # TEST host/PID1/S1 projection only. Transport, original
+                    # store receipt, creator/daemon handles and member are real.
+                    host = object.__new__(OriginalGPUHostInstaller)
+                    host._current = lambda: None
+                    host.plan = SimpleNamespace(scope=coordinator.scope, sha256="d" * 64)
+                    host.journal = object()
+                    host.groups = {
+                        "parent": SimpleNamespace(inspect=lambda: SimpleNamespace(inode=777))
+                    }
+                    runtime = OriginalGPUHostRuntime(host)
+                    runtime.owner = runtime.owner_pin = coordinator
+
+                    def admission():
+                        runtime._local()
+                        assert gpu_host["live"]  # TEST host gate, NOT native current authority.
+
+                    runtime._admission = admission
+                    runtime.admission = OriginalGPUHostAdmission(runtime)
+                    coordinator.bind_host_admission(runtime.admission)
+                    policy = DeviceBoundaryPolicy((195,), 2, 777)
+                    handoff = dict(handoff, gpu_managed=True)
+                    factory["os_reader"].plan = replace(
+                        factory["os_reader"].plan, gpu_managed=True
+                    )  # TEST reader follows the originally compiled managed OCI.
+
+                def build(target, allocation, **host_inputs):
                     calls.append((target, allocation))
                     hooks[0](target, allocation)
                     assert target == genesis[0] and allocation == genesis[1]["allocation"]
+                    member_factory = factory
+                    if gpu_host is not None:
+                        assert host_inputs == dict(
+                            creation_lease=lease,
+                            gpu_host_runtime=runtime,
+                            gpu_kernel_policy=policy,
+                        )
+                        member_factory = dict(factory, **host_inputs)
+                        if gpu_host.get("omit"):
+                            member_factory.pop(gpu_host["omit"])
+                        if gpu_host.get("clone_policy"):
+                            member_factory["gpu_kernel_policy"] = replace(policy)
+                    else:
+                        assert not host_inputs
                     endpoint = genesis[3].endpoint
                     member = OriginalDaemonMember(
                         "k8s.io",
@@ -115,7 +166,7 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False, coordinate
                         ),
                         membership=member_fixture(target)[0],
                         handoff=handoff,
-                        factory=factory,
+                        factory=member_factory,
                         runtime_environment=args["runtime_environment"],
                         archive=args["archive"],
                         caller_executable_sha256=unused.caller_sha,
@@ -141,18 +192,32 @@ def enrollment_setup(planned, *, self_peer=False, fresh_origin=False, coordinate
                         daemon_handle=daemon,
                     )
                     built.append(member)
+                    if gpu_host is not None and gpu_host.get("stop_after_build"):
+                        gpu_host["live"] = False
                     return member, owner
 
-                plan = module.OriginalDaemonMemberPlan(
-                    genesis[0].binding,
-                    template,
-                    genesis[0].start_before,
+                plan_inputs = dict(
                     build_member=build,
                     creation_lease=factory["creation_lease"],
-                    creator=creator,
-                    daemon_handle=daemon,
                     source_root=str(records),
                 )
+                if runtime is None:
+                    plan = module.OriginalDaemonMemberPlan(
+                        genesis[0].binding,
+                        template,
+                        genesis[0].start_before,
+                        creator=creator,
+                        daemon_handle=daemon,
+                        **plan_inputs,
+                    )
+                else:
+                    plan = runtime.member_plan(
+                        genesis[0].binding,
+                        template,
+                        genesis[0].start_before,
+                        policy=policy,
+                        **plan_inputs,
+                    )
                 owner = module.OriginalDaemonEnrollmentOwner(
                     plan,
                     enrollment_listener,
