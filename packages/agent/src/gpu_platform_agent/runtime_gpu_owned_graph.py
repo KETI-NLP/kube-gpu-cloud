@@ -26,7 +26,16 @@ from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 class OwnedGPUHostGraph:
     """Trusted in-process session, never a tenant/RPC-selected current provider."""
 
-    def __init__(self, journal, plan, actor, *, link_pin_port=None, _root_control_only=False):
+    def __init__(
+        self,
+        journal,
+        plan,
+        actor,
+        *,
+        link_pin_port=None,
+        _root_control_only=False,
+        _installation_control_only=False,
+    ):
         check(type(journal) is S1InstallJournal and type(plan) is GPUHostPlan)
         from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 
@@ -35,7 +44,10 @@ class OwnedGPUHostGraph:
 
         check(link_pin_port is None or type(link_pin_port) is OriginalLinkPinPort)
         check(type(_root_control_only) is bool)
-        self.root_control_only = _root_control_only
+        check(type(_installation_control_only) is bool)
+        check(not (_root_control_only and _installation_control_only))
+        self.installation_control_only = _installation_control_only
+        self.root_control_only = _root_control_only or _installation_control_only
         self.link_pin_port = link_pin_port
         self.journal, self.plan, self.actor, self.pid = journal, plan, actor, os.getpid()
         self.closed, self.root_node, self.root_node_pin = False, None, None
@@ -44,8 +56,14 @@ class OwnedGPUHostGraph:
             # A closed trusted cleanup graph, never a request-selected current
             # provider. Unknown or already-detached history is metadata-only.
             parent = self.snapshot["operations"].get("parent_stop")
-            check(link_pin_port is not None and parent is not None)
-            check(parent["response"] is not None and parent["response"]["result"] == "done")
+            check(link_pin_port is not None)
+            if self.installation_control_only:
+                check(parent is None)
+                creator = self.snapshot["operations"].get("creator_stop", {}).get("response")
+                check(creator is not None and creator["result"] == "done")
+            else:
+                check(parent is not None)
+                check(parent["response"] is not None and parent["response"]["result"] == "done")
             check("root_detach" not in self.snapshot["operations"])
         self.inventory = verify_inventory(journal, plan)
         check(self.inventory["closed"] and self.inventory["members"])
@@ -71,6 +89,7 @@ class OwnedGPUHostGraph:
             self.root_sha256,
             self.link_pin_port,
             self.root_control_only,
+            self.installation_control_only,
         )
 
     def current(self):
@@ -93,8 +112,13 @@ class OwnedGPUHostGraph:
         else:
             # Existing journal replay validates the only permitted subsequent
             # transition. Nothing else (including parent proof) may change.
+            excluded = (
+                {"root_detach", "parent_stop"}
+                if self.installation_control_only
+                else {"root_detach"}
+            )
             check(
-                {k: v for k, v in actual["operations"].items() if k != "root_detach"}
+                {k: v for k, v in actual["operations"].items() if k not in excluded}
                 == self.snapshot["operations"]
             )
 
@@ -122,7 +146,14 @@ class OwnedGPUHostGraph:
 
     def validate_boundary(self, entry):
         self.current()
-        check(entry is not None and entry["program"] is not None)
+        check(entry is not None)
+        if self.root_control_only:
+            from gpu_platform_evidence.runtime_gpu_boundary import PIN_PROFILE
+
+            check(entry["attempt"]["profile"] == PIN_PROFILE and "pin" in entry and "link" in entry)
+            check(entry["program"] is None or entry["program"] == entry["link"]["program"])
+        else:
+            check(entry["program"] is not None)
         attempt = entry["attempt"]
         check(attempt["target_sha256"] == self.root_sha256)
         creator = identity(self.snapshot["operations"]["creator"]["response"]["controller"])
@@ -133,6 +164,27 @@ class OwnedGPUHostGraph:
         check(attempt["parent_group"] == self.plan.group("parent"))
         parent = self.snapshot["operations"]["parent"]["response"]["cgroup_identity"]
         check(attempt["parent"] == {k: parent[k] for k in ("device", "inode", "owner", "mode")})
+
+    def no_app_dispatch(self):
+        """Known pin is not Program/Ready or permission to replay app effects."""
+        self.current()
+        check(self.root_node is not None)
+        assert self.root_node is not None
+        entry = self.root_node.handler.authority.journal.state()["gpu_kernel_boundary"]
+        self.validate_boundary(entry)
+        reader = self.root_node.handler.authority.gpu_installation_reader
+        check(digest(entry) == reader.boundary_pin == reader.boundary_sha256)
+        if self.installation_control_only or (self.root_control_only and not entry["ready"]):
+            for target_sha256, node in self.nodes.items():
+                h = node.handler
+                node._binding(h.target_sha256, h.custody_sha256)
+                state = h.authority.journal.state()
+                check(not state["operations"])
+                check(
+                    state.get("gpu_kernel_boundary")
+                    == (entry if target_sha256 == self.root_sha256 else None)
+                )
+        self.current()
 
     def boundary(self):
         """Borrower -> original root lease order; never hold all member mutexes.
@@ -224,6 +276,7 @@ def _restore_graph(
     clock,
     link_pin_port=None,
     _root_control_only=False,
+    _installation_control_only=False,
 ):
     """All exact original flocks or fail; no partially acquired graph is yielded."""
     from gpu_platform_agent.runtime_gpu_node import restore_owned
@@ -236,6 +289,7 @@ def _restore_graph(
             actor,
             link_pin_port=link_pin_port,
             _root_control_only=_root_control_only,
+            _installation_control_only=_installation_control_only,
         )
         check(type(permission_remotes) is dict and set(permission_remotes) == set(graph.refs))
         remotes = dict(permission_remotes)
@@ -262,6 +316,8 @@ def _restore_graph(
             graph.nodes_pin = graph.nodes, tuple(graph.nodes.items())
             if not graph.root_control_only:
                 graph._permissions("state")
+            else:
+                graph.no_app_dispatch()
             yield graph
     except Exception:
         raise GPUCurrentError() from None

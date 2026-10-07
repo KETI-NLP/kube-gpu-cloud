@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.412 우선 진행
+## v0.413 우선 진행
+
+[설계](../../design/runtime-gpu-installation-cleanup-v0413.md)/[검증](../../evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json).
+
+초기 Known pin/Program·Ready 소실 정리 전용 graph를 기존 전체 현재 Owned/S1 parent→exact root detach에 연결했다.
+고정 소스·새 설치본 각각 관련1,039/1,039 통과·신규18 양쪽 통과·전체11,000은 수집만이다.
+예비 TEST deadline 입력 실패/원문·과거 미확정 부채를 보존한다. 실제 host owner crash/GPU 수용은 아니다.
+실제 RO4회/FD owner3·6·system Pod0/custody 부재를 재확인했다. Spark ARM64/PID1 birth0 사전 검사와 server dry-run은 통과했다.
+이번 host/cluster/GPU/Secret/DB 변경0이며 mount plan의 양수 birth 조건과 맞지 않아 actual 설치는 미시도다.
+
+1. **P1-O3 실제 설치:** root PID1 birth0을 이미 허용하는 기존 신원 계약과 mount 검증을 맞추고,
+   실패/경쟁/재시작·새 설치본을 시험한 뒤 승인된 Spark platform-parent/전용 bpffs provisioning을 수행한다.
+   이어 공식 등록/admission/S1·현재 source·최신 runtime/capsule와 원래 private pin의 builder 선언을 실제 설치한다.
+2. **actual P1→P2→P3:** 실제 owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·다중 노드 →
+   같은 actual offline API/CLI/worker 사용자 여정 → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+3. **보존:** v412 실패 mount/부분 경로/Unknown과 v411/v410/v409/v400/v397/v396 부채를 유지한다.
+   fixture raw/KubeKnown/source grant를 실제 권위로 만들거나 외부 FD·Unknown 예약/Credit/slot·보존35DB를 강제 변경하지 않는다.
+
+첫 팀 배포판은 미완료이며 선택 기능을 추가하지 않고 같은 승인 조합은 재요청하지 않는다.
+
+## v0.412 이력
 
 [설계](../../design/runtime-link-mount-v0412.md)/[검증](../../evidence/runtime-link-mount-v0412-2026-10-07.json).
 

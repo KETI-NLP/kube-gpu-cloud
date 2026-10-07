@@ -1,6 +1,36 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.412 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.413 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-gpu-installation-cleanup-v0413.md)/[검증](../../evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json).
+
+기준 `8e47db04b65bc2d521fd03f3670bfc198f5a0173`/개발 v0.413/schema062.
+Known pin 뒤 Program/Ready가 없는 초기 실패도 기존 전체 signed custody·현재 모든 중앙 Owned·S1로 정리만 허용한다.
+새 native/State/allocation 양성·Program/Ready 보충·새 key/store/회계·Unknown 재효과는 없다.
+root digest/borrower boundary·모든 원래 app operations 부재를 느린 IO 뒤에도 대조한다.
+기존 parent Intent/Job/Result 뒤 별도 원래 root detach 복구를 쓰고 불변 원문을 유지한다.
+
+고정 source1,286·관련28파일 source **1,039 수집/실행/통과**·660.234초,
+새 설치본 동일 **1,039 수집/실행/통과**·660.408초·신규18 양쪽 통과·사례 정확히 일치다.
+원래 네 Popen씩 terminal/exit/JUnit·실패/오류/skip0·source 전후 동일·세 단계 비중복이다.
+fresh offline7제품/31의존성/27entrypoint/625payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore 통과다.
+주 pytest/product-service interpreter 제품 module387는 새 prefix다. TEST peer repo imports는 남고 all-child wheel-only는 아니다.
+전체437파일 **11,000은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/과거/소스/설치 수를 합산하지 않는다.
+Ruff/format1,117·비증분 mypy549·보호63/11/45/native62/history·이전 private143 SHA 대조 통과다.
+예비2실패는 TEST 부분 이력에 deadline 효과를 먼저 넣은 입력이었다. 처음부터 부분 이력을 만들고 기존 records를 제거하지 않았다.
+
+실제 두 노드 Ready/GPU각1·원래 helper/boot·workstation mount4635/root1/private170930924를 재확인했다.
+system namespace Pod0·두 runtime-custody 부재·Spark parent 부재를 확인했다. 별도 현재 FD owner3/6 표본은 반환 권위가 아니다.
+Spark ARM64의 PID1 birth0은 v412 mount plan의 양수 조건과 맞지 않았다. 승인된 조합의 server dry-run은 통과했다.
+실제 설치는 시도하지 않았고 host/cluster/GPU/권한 변경·Secret/managed/보존35DB 접촉0이다.
+
+다음 P1-O3: 기존 PID1 계약과 맞는 birth0 경계 정정·실제 Spark provisioning부터 이어간다.
+그 뒤 공식 등록/admission/S1/source·최신 실제 runtime/capsule/builder·owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·멀티노드,
+같은 actual P2 공식 여정 → P3 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+actual image350/host capsule9b8e9c8/native pair365는 이번 개발 설치본과 다르다. 첫 팀 배포판은 미완료다.
+과거 실패·Unknown 예약/Credit/slot·보존35DB를 유지한다. 같은 승인 조합은 재요청하지 않는다.
+
+**이력 개발 v0.412 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-link-mount-v0412.md)/[검증](../../evidence/runtime-link-mount-v0412-2026-10-07.json).
 

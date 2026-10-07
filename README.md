@@ -2,7 +2,15 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.412/schema062: [승인된 전용 host-lifetime bpffs 실제 설치](docs/design/runtime-link-mount-v0412.md).
+현재 개발 v0.413/schema062: [초기 Known pin 실패의 기존 전체 정리 제어](docs/design/runtime-gpu-installation-cleanup-v0413.md).
+Program/Ready를 보충하지 않고 현재 모든 중앙 Owned·원래 raw/S1로 parent→exact root detach 정리만 허용한다.
+고정 소스·새 설치본 각각 관련1,039/1,039·신규18 양쪽 통과·전체11,000은 수집만이다.
+[검증](docs/evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+실제 RO/FD 조회·Spark ARM64/PID1 birth0·server dry-run을 확인했고 host/GPU/DB 변경은 없다.
+다음 birth0 경계 정정·실제 Spark 설치/공식 최신 runtime → actual P1 GPU/반환/중앙 정산·멀티노드 → 같은 P2 → P3/RC다.
+첫 팀 배포판은 미완료이며 같은 승인 범위는 재요청하지 않는다.
+
+이력 개발 v0.412/schema062: [승인된 전용 host-lifetime bpffs 실제 설치](docs/design/runtime-link-mount-v0412.md).
 workstation1 전용 bpffs/private0700을 설치하고 임시 installer Pod 소실 뒤 같은 mount ID/inode를 확인했다.
 첫 권한 설정 실패의 Unknown/부분 출력은 보존했다. 기존 capsule/shared bpffs/DB/Secret/GPU·중앙 회계를 변경하지 않았다.
 고정 소스·새 설치본 각각 관련301/301 통과·신규44 양쪽 통과다. 전체10,982는 수집만이다.

@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.412 실제 host mount 수용과 GPU 권위를 분리
+## v0.413 생성 Ready를 원래 초기 설치 객체의 정리 조건에서 분리
+
+[설계](runtime-gpu-installation-cleanup-v0413.md)/[검증](../evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json).
+
+Known pin/link·Known creator·원래 모든 raw/heads·현재 모든 중앙 Owned를 기존 S1 parent/root 제어에 연결한다.
+새 current/native 양성·Program/Ready 보충·Unknown 재효과·새 회계기는 없다. 느린 IO 뒤 모든 원문을 대조한다.
+고정 소스·새 설치본 각각 관련1,039/1,039·신규18 양쪽 통과·전체11,000은 수집만이다. 예비 TEST 입력 실패도 보존한다.
+actual RO/FD census는 권위가 아니다. Spark의 실제 root PID1 birth0과 mount의 양수 조건 불일치를 host 효과 전에 확인했다.
+승인된 host 조합의 server dry-run은 통과했으며 다음에는 기존 PID1 계약에 맞는 숫자 경계 정정과 실제 Spark 설치를 수행한다.
+같은 승인 범위를 다시 묻거나 선택 기능을 추가하지 않는다. 실제 GPU 반환/중앙 정산·actual P2→P3/RC·첫 배포판은 미완료다.
+
+## v0.412 이력 — 실제 host mount 수용과 GPU 권위를 분리
 
 [설계](runtime-link-mount-v0412.md)/[검증](../evidence/runtime-link-mount-v0412-2026-10-07.json).
 

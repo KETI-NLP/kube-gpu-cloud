@@ -125,9 +125,11 @@ class OriginalGPURootDetach:
             self.original, self.port = reader.original_link, reader.link_pin_port
             self.pid, self.lock = os.getpid(), RLock()
             entry = g.root_node.handler.authority.journal.state()["gpu_kernel_boundary"]
-            check(entry["attempt"]["profile"] == PIN_PROFILE and entry["ready"])
+            check(entry["attempt"]["profile"] == PIN_PROFILE)
+            check(entry["ready"] or g.root_control_only)
             check(asdict(self.original.link) == entry["link"]["link"])
-            check(asdict(self.original.program) == entry["program"] == entry["link"]["program"])
+            check(asdict(self.original.program) == entry["link"]["program"])
+            check(entry["program"] is None or entry["program"] == entry["link"]["program"])
             check(asdict(reader.link_file_pin) == entry["pin"]["file_pin"])
             parent = self.journal.host_read()["operations"]["parent_stop"]
             check(parent["response"] is not None and parent["response"]["result"] == "done")

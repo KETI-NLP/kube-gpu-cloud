@@ -84,7 +84,7 @@ class OriginalGPURecoveredRootControl:
             )
             try:
                 before_reopen()
-                check(asdict(candidate.program) == entry["program"])
+                check(asdict(candidate.program) == entry["link"]["program"])
                 reader.original_link = candidate
                 reader.root_policy = reader._root_policy()
                 self._current()
@@ -99,8 +99,8 @@ class OriginalGPURecoveredRootControl:
 def restore_root_detach(journal, plan, *, actor, permission_remotes, clock, link_pin_port):
     """Reacquire all original custody; yield ONLY existing exact detach control.
 
-    No new key/store/native launch. Requires original complete Ready and Known
-    parent stop. Missing Program/Ready cleanup earlier in lifecycle is separate.
+    No new key/store/native launch. Requires Known pin/link and Known parent
+    stop. Missing Program/Ready is cleanup-only with no original app dispatch.
     """
     from gpu_platform_agent.runtime_gpu_root_detach import OriginalGPURootDetach
 

@@ -65,7 +65,8 @@ def retained(setup, tmp_path, monkeypatch, request):
     )
     history = getattr(request, "param", "ready")
     pin_fixture = None
-    if history == "pin-ready":
+    pinned_history = history in {"pin-ready", "pin-known", "pin-program-only", "pin-unknown"}
+    if pinned_history:
         from gpu_platform_agent.cgroup_device_link import LinkPin, OriginalCgroupDeviceLink
         from test_cgroup_device_link import emulated
         from test_cgroup_device_link_pin import pin_emulation
@@ -92,7 +93,7 @@ def retained(setup, tmp_path, monkeypatch, request):
             attempt,
         )
     payload = dict(attempt_sha256=digest(attempt), program=asdict(pin))
-    if history in {"link-ready", "pin-ready"}:
+    if history == "link-ready" or pinned_history:
         linked = {
             **payload,
             "link": dict(link_id=123, program_id=pin.program_id, cgroup_id=1, attach_type=6),
@@ -109,11 +110,12 @@ def retained(setup, tmp_path, monkeypatch, request):
         )
         file_pin = port.pin(original, before_effect=lambda: None)
         value = {**intent, "file_pin": asdict(file_pin)}
-        journal.append(
-            "GPUKernelPin", boundary.record_id(journal.binding, "GPUKernelPin", value), value
-        )
+        if history != "pin-unknown":
+            journal.append(
+                "GPUKernelPin", boundary.record_id(journal.binding, "GPUKernelPin", value), value
+            )
         original.close()  # TEST original owner loss; durable pin receipt retained.
-    if history in {"program", "ready", "link-ready", "pin-ready"}:
+    if history in {"program", "ready", "link-ready", "pin-ready", "pin-program-only"}:
         journal.append(
             "GPUKernelProgram",
             boundary.record_id(journal.binding, "GPUKernelProgram", payload),
@@ -125,7 +127,8 @@ def retained(setup, tmp_path, monkeypatch, request):
             boundary.record_id(journal.binding, "GPUKernelReady", payload),
             payload,
         )
-    f.install(s, node)
+    if history not in {"pin-known", "pin-program-only", "pin-unknown"}:
+        f.install(s, node)
 
     flags = s["flags"]
     flags.update(
@@ -153,22 +156,23 @@ def retained(setup, tmp_path, monkeypatch, request):
     monkeypatch.setattr(device_mod, "opened", app_open)
     info = app_group.stat()
     group = dict(device=info.st_dev, inode=info.st_ino, owner=0, mode=info.st_mode)
-    op = "device-allow"
-    node.device._append(
-        "Dispatch",
-        op,
-        dict(
-            operation=op,
-            target_sha256=h.native.target.sha256,
-            plan_sha256=h.plan_sha256,
-            policy_sha256=node.device.policy_sha256,
-            cgroup=group,
-        ),
-    )
-    app_pin = ProgramPin(702, "b" * 16, 92, 0, 136)
-    node.device._append("DeviceProgram", op, dict(operation=op, program=asdict(app_pin)))
-    node.device._append("Receipt", op, dict(operation=op, exit_code=0, program=asdict(app_pin)))
-    flags["programs"][702] = app_pin
+    if history not in {"pin-known", "pin-program-only", "pin-unknown"}:
+        op = "device-allow"
+        node.device._append(
+            "Dispatch",
+            op,
+            dict(
+                operation=op,
+                target_sha256=h.native.target.sha256,
+                plan_sha256=h.plan_sha256,
+                policy_sha256=node.device.policy_sha256,
+                cgroup=group,
+            ),
+        )
+        app_pin = ProgramPin(702, "b" * 16, 92, 0, 136)
+        node.device._append("DeviceProgram", op, dict(operation=op, program=asdict(app_pin)))
+        node.device._append("Receipt", op, dict(operation=op, exit_code=0, program=asdict(app_pin)))
+        flags["programs"][702] = app_pin
     before = journal.bundle()
     directory = str(journal.directory)
     h.authority.close()

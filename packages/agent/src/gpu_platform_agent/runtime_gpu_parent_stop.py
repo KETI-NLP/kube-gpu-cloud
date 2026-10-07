@@ -166,6 +166,8 @@ def current_control_members(g, prerequisites, *, after_io=None):
                 == dict(head=member["head"], sequence=member["sequence"])
             )
     check(g.journal.host_read() == snapshot)
+    if g.root_control_only:
+        g.no_app_dispatch()
 
 
 class OriginalGPUParentStop(OriginalGPUHostStop):
@@ -319,7 +321,10 @@ class OriginalGPUParentStop(OriginalGPUHostStop):
                         self._current()
                         return self._finish(timeout=timeout, invoked=False)
                 with all_member_leases(self.graph):
-                    self.graph._permissions("state")
+                    if self.graph.installation_control_only:
+                        current_control_members(self.graph, None)
+                    else:
+                        self.graph._permissions("state")
                     receipts = app_receipts(self.graph)
                     check(all(r["original_app_cleanup_recorded"] for r in receipts.values()))
                     self.proof = dict(

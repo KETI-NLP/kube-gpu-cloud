@@ -149,16 +149,20 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             check(authority.gpu_host_admission is authority.gpu_allocation_issuer is None)
             self.os_reader(plan)
             entry = authority.journal.state().get("gpu_kernel_boundary")
+            self.root_control_only = (
+                self.host_graph is not None and self.host_graph.root_control_only
+            )
             self.borrowed_root = (
                 self.host_graph is not None and native.target.sha256 != self.host_graph.root_sha256
             )
             if self.borrowed_root:
                 check(entry is None)
                 entry = self.host_graph.boundary()
-                check(entry["ready"])
+                check(entry["ready"] or self.root_control_only)
             elif self.host_graph is not None:
                 self.host_graph.validate_boundary(entry)
-            check(entry is not None and entry["program"] is not None)
+            check(entry is not None)
+            check(entry["program"] is not None or self.root_control_only)
             attempt = entry["attempt"]
             from gpu_platform_evidence.runtime_gpu_boundary import PIN_PROFILE, PROFILE
 
@@ -170,8 +174,9 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             check(pinned == (self.link_pin_port is not None))
             if pinned:
                 assert self.link_pin_port is not None
-                check("pin" in entry and "link" in entry and entry["ready"])
-                check(entry["link"]["program"] == entry["program"])
+                check("pin" in entry and "link" in entry)
+                check(entry["ready"] or self.root_control_only)
+                check(entry["program"] is None or entry["link"]["program"] == entry["program"])
                 check(
                     attempt["pin_destination"]
                     == dict(
@@ -208,13 +213,15 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             )
             if self.host_graph is not None:
                 check(majors == self.policy.protected_majors)
-            self.program = ProgramPin(**entry["program"])
+            original_program = (
+                entry["link"]["program"] if self.root_control_only else entry["program"]
+            )
+            self.program = ProgramPin(**original_program)
             check(self.program.owner == 0)
             check(self.program.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
-            self.root_control_only = (
-                self.host_graph is not None and self.host_graph.root_control_only
-            )
             check(not self.root_control_only or pinned)
+            if self.root_control_only and not entry["ready"]:
+                check(not authority.journal.state()["operations"])
             for name, group in (("root", "/"), ("parent", parent)):
                 if name == "parent" and self.root_control_only:
                     continue  # Known stop: do NOT inspect/adopt the vanished parent.
@@ -293,6 +300,8 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
                 entry = self.host_graph.boundary()
             self.host_graph.validate_boundary(entry)
         check(entry is not None and digest(entry) == self.boundary_pin)
+        if self.root_control_only and not entry["ready"]:
+            check(not self.authority.journal.state()["operations"])
         check(self.root_policy == self._root_policy())
         check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
         self.root.inspect()
@@ -310,6 +319,9 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             check(self.original_link.program == self.program)
             self.original_link.current()
             self.link_pin_port.current(self.link_file_pin)
+        elif self.root_control_only and not self.borrowed_root:
+            assert self.link_pin_port is not None
+            self.link_pin_port.current(self.link_file_pin)
         self.os_reader(self.plan)
         self._check()  # actor/PID1 after potentially slow kernel/private-bus IO
         check(self.root_policy == self._root_policy())
@@ -324,6 +336,8 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
                 check(final is None)
                 final = self.host_graph.boundary()
         check(digest(final) == self.boundary_pin)
+        if self.root_control_only and not final["ready"]:
+            check(not self.authority.journal.state()["operations"])
         if self.original_link is not None:
             assert self.link_pin_port is not None
             self.original_link.current()
