@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.418 / actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.419 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-assembly-v0419.md)/[검증](../../evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json).
+
+기존 GPU host builder에 trusted concrete assembly를 공급하며 원래 listener/lease·중앙 준비·graph/endpoint/member/source를 재사용한다.
+intent 분리/원래 digest·동일 lease loss/COMPLETE host·부분 보존/경쟁/재시작을 유지한다. 새 source/key/journal/회계는 없다.
+고정 source1,289·최종 source/새7제품31의존성 prefix 각각332/332·신규24 양쪽 통과·전체11,111은 수집만이다.
+626payload/current7wheel·mypy550/Ruff/보호·history 통과다. TEST dependency site/peer import는 별도로 표시한다.
+예비·첫 pre-builder 거절 원인 미확정·최소 wheel/driver 실패도 보존하며 후속 green으로 소급 삭제하지 않는다.
+이번 actual 접촉0이다. image350/capsule416과 기존 Unknown은 직전 실제 기록이며 이번 rollout/현재 재검사로 표시하지 않는다.
+다음 actual 적격 same LWS/source/S1·signed custody/설치 연결 → GPU/owner 소실/반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+startup 자동 GPU service·첫 팀 배포판은 미완료이며 동일 host 승인은 재요청하지 않는다.
+
+**v0.418 이력 / actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-startup-v0418.md)/[검증](../../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
 

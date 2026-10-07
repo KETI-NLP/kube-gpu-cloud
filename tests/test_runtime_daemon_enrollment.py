@@ -239,6 +239,52 @@ def enrollment_setup(
                     )
                 else:
                     plan_inputs["native_inputs"] = native_inputs
+                    if gpu_host.get("assembly_inputs") is not None:
+                        graph = member_fixture(genesis[0])[0]
+                        member_inputs = dict(
+                            factory=factory,
+                            handoff={
+                                k: v
+                                for k, v in handoff.items()
+                                if k not in {"directory", "directory_pin", "allocation"}
+                            },
+                            upstream=graph.upstream,
+                            options=base64.b64decode(original["options"]),
+                            runtime_environment=args["runtime_environment"],
+                            archive=args["archive"],
+                            bundle_root=str(Path(handoff["directory"]).parent),
+                            bundle_root_pin=DirectoryPin.capture(
+                                str(Path(handoff["directory"]).parent)
+                            ),
+                            shim_executable_sha256=genesis[3].endpoint.executable_sha256,
+                            shim_namespaces=genesis[3].endpoint.namespaces,
+                            caller_executable_sha256=unused.caller_sha,
+                            argv_prefix=unused.argv_prefix,
+                            native_port=(
+                                unused.listener,
+                                unused.path,
+                                unused.parent_pin,
+                                unused.socket_pin,
+                            ),
+                            launch_port=(
+                                launch_listener,
+                                launch_path,
+                                DirectoryPin.capture(str(Path(launch_path).parent)),
+                                SocketPin.capture(launch_path),
+                            ),
+                            source_port=(
+                                source_listener,
+                                source_path,
+                                DirectoryPin.capture(directory),
+                                SocketPin.capture(source_path),
+                            ),
+                            launch_root=str(launch_records),
+                            launch_root_pin=DirectoryPin.capture(str(launch_records)),
+                            group_origin=None if fresh_origin else genesis[3],
+                        )
+                        gpu_host["assembly_inputs"](member_inputs, graph.prepared.record())
+                        del plan_inputs["build_member"]
+                        plan_inputs["member_inputs"] = member_inputs
                     plan = runtime.member_plan(
                         genesis[0].binding,
                         template,
@@ -262,6 +308,10 @@ def enrollment_setup(
                     supply_f.command(genesis, "supply-finish")  # original fixture connection only
                     owner.close()
                     plan.close()
+                    if gpu_host is not None and gpu_host.get("assembly_inputs") is not None:
+                        assembly = plan.builder.builder
+                        if assembly.member is not None:
+                            assembly.member.close()  # Partial original metadata only, no native cancel.
                     if coordinator is not None:
                         coordinator.close()
                     for member in built:

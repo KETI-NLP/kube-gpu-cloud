@@ -1,4 +1,33 @@
-# v0.418 현재 — 원래 private pin의 운영 시작 입력·actual admission 음성 수용
+# v0.419 현재 — 기존 GPU member/source의 운영 조립 연결
+
+[설계](runtime-gpu-host-assembly-v0419.md)/[검증](../evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json).
+
+기준 `204f3e07ee817db719d01b03a658dd95de49ada0`/개발 v0.419/schema062.
+trusted `member_inputs`로 기존 GPU host builder/동일 lease에 concrete assembly를 공급한다.
+원래 listener/pin·중앙 runtime-member:read·actual store용 graph/endpoint·기존 member/source를 재사용한다.
+중앙 I/O 전에 intent를 분리·target digest 검증하고 전후 동일 lease loss/COMPLETE host를 검사한다.
+시도 소비·부분 member 보존·같은 owner 재시작/CAS를 유지하며 source/key/journal/회계기를 만들지 않는다.
+startup CLI의 자동 GPU service/actual source·S1 공급까지 완성한 것은 아니다.
+
+고정 source1,289·관련10파일 source **332 수집/실행/통과**·197.086초,
+새7제품/31의존성 offline prefix의 동일 **332 수집/실행/통과**·177.333초·신규24 양쪽 통과다.
+각 원래4 Popen terminal/JUnit·사례 동일·실패/오류/skip0·제품 module379는 새 prefix다.
+TEST harness dependency site/peer repo transport import는 남고 all-child wheel-only를 주장하지 않는다.
+626payload/7wheel과 현재 source 일치·Ruff/format/mypy550·보호63/원본11/동결45/native62/history 통과다.
+전체439파일 **11,111은 수집만**·전체 회귀 실행/통과0이다. 공식 offline 사용자 여정은 이번에 재실행하지 않았다.
+
+예비17중16통과/RPC 범위1실패·첫 회귀328중327통과/pre-builder 거절1원인미확정·추가 예비4중3통과/alias 기대1실패를 보존했다.
+최소 wheel332중331통과/자식 의존성 실패·잘못된 driver prefix로 pytest 전0건 실행도 보존한다.
+별도7/31 prefix는 잠금 export/hash를 대조했다. 이후 green을 최초 pre-builder 거절의 원인 해결로 해석하지 않는다.
+이번 actual cluster/host/GPU/managed DB 접촉·mutation0/보존35DB 접촉0이다.
+image350/node capsule416·CreditExposureUncertain/기존 Unknown은 직전 실제 기록이며 이번 재검사/rollout으로 표시하지 않는다.
+
+다음 **P1-O3 실제 설치 연결**: same 적격 중앙 LWS/source/admission/S1·signed first/restore custody를 이 assembly와 CNI/native OS에 공급한다.
+live-session7과 legacy runtime8 이력을 합성 Known으로 바꾸지 않고 새 tenant/project·SQL로 Unknown을 우회하지 않는다.
+이어 actual daemon/owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드 → same actual P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 같은 승인 host 조합을 다시 요청하거나 완료된 파일 설치/예약 거절을 반복하지 않는다.
+
+# v0.418 이력 — 원래 private pin의 운영 시작 입력·actual admission 음성 수용
 
 [설계](runtime-gpu-host-startup-v0418.md)/[검증](../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
 

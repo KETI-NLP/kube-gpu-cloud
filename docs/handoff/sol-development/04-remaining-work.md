@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.418 우선 진행
+## v0.419 우선 진행
+
+[설계](../../design/runtime-gpu-host-assembly-v0419.md)/[검증](../../evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json).
+
+기존 GPU host builder에 trusted member_inputs/concrete assembly·중앙 준비 조회·original graph/endpoint/member/source를 연결했다.
+intent 분리/원래 digest·동일 lease loss/COMPLETE host·부분 보존/경쟁/재시작을 유지한다. 새 source/key/journal/회계는 없다.
+고정 source/새7제품31의존성 prefix 각각332/332·신규24 양쪽 통과·전체11,111은 수집만이다.
+최초 pre-builder 거절1 원인 미확정과 모든 예비·최소 prefix/driver 실패 원문을 유지한다.
+이번 actual 접촉0이며 마지막 image350/capsule416·기존 Unknown을 새 실제 수용으로 올리지 않는다.
+
+1. **P1-O3 실제 설치 연결:** same 적격 중앙 LWS/source/admission/S1·signed first/restore custody를 이번 assembly와 canonical CNI/native OS에 공급한다.
+   live-session7/legacy runtime8 journal은 다르며 fixture Known으로 채우지 않는다. startup CLI의 자동 GPU service 공급도 아직 아니다.
+   현재 Unknown tenant의 reserve 차단은 더 많은 host capability로 해결되지 않는다. 새 tenant/project·SQL·과거 관측 소급으로 우회하지 않는다.
+2. **actual P1 GPU:** daemon/whole-owner 소실·독립 집행·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+   최초 local pre-builder 거절의 원인도 조사하며 단순 후속 green을 독립 원인 증명으로 바꾸지 않는다.
+
+첫 팀 배포판은 미완료다. 기존 host 승인 조합을 재질문하거나 완료한 설치/ACK/예약 거절만 반복하지 않는다.
+
+## v0.418 이력
 
 [설계](../../design/runtime-gpu-host-startup-v0418.md)/[검증](../../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
 

@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.418 원래 운영 입력 연결과 실제 tenant guard를 분리
+## v0.419 callback 의존을 기존 concrete 조립으로 연결
+
+[설계](runtime-gpu-host-assembly-v0419.md)/[검증](../evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json).
+
+별도 accountant/권위/키/journal 없이 기존 host builder에 원래 listener·중앙 member 준비·graph/endpoint/member/source를 조립한다.
+아직 없는 bundle leaf/OCI를 사전 metadata 조건으로 올리지 않으며 최초 intent는 중앙 I/O 전에 분리·검증한다.
+같은 lease loss/COMPLETE host·시도 소비·부분 보존·owner 재시작/불변 record를 유지한다.
+최종 source/새7제품31의존성 prefix 각각332/332·신규24 양쪽 통과·전체11,111은 수집만이다.
+예비·첫 pre-builder 거절 원인 미확정·최소 prefix/driver 실패를 보존하며 green으로 삭제/원인 해결 승격하지 않는다.
+actual 접촉0이고 파일 설치나 기존 Unknown 거절을 반복하지 않았다. 같은 승인 host 조합은 재요청하지 않는다.
+다음 actual 적격 same LWS/source/S1·signed custody/설치 연결 → GPU/전체 반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+startup 자동 service·actual GPU·첫 배포판은 미완료며 선택 기능을 추가하지 않는다.
+
+## v0.418 이력 — 원래 운영 입력 연결과 실제 tenant guard를 분리
 
 [설계](runtime-gpu-host-startup-v0418.md)/[검증](../evidence/runtime-gpu-host-startup-v0418-2026-10-07.json).
 

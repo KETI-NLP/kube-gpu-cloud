@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.418/schema062: [원래 private pin의 운영 시작 입력·실제 admission 거절](docs/design/runtime-gpu-host-startup-v0418.md).
+현재 개발 v0.419/schema062: [기존 GPU member/source의 운영 조립](docs/design/runtime-gpu-host-assembly-v0419.md).
+원래 listener/lease·중앙 준비 조회·graph/endpoint/member/source를 기존 GPU builder에 공급한다. 새 회계기/권위/journal은 없다.
+최종 source/새7제품31의존성 prefix 각각332/332·신규24 양쪽 통과·전체11,111은 수집만이다. 예비/최초 실패도 보존한다.
+이번 actual 접촉0이며 image350/node capsule416과 개발419를 구분한다. 실제 GPU/정산·첫 배포판은 미완료다.
+[검증](docs/evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 actual same 적격 LWS/source/S1·signed custody/설치 연결 → GPU/반환/중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+
+이력 개발 v0.418/schema062: [원래 private pin의 운영 시작 입력·실제 admission 거절](docs/design/runtime-gpu-host-startup-v0418.md).
 startup v2로 같은 original pin/session을 연결하고 pin/schema 쓰기 전 검사와 mount 소실 후 readonly/cleanup을 분리했다.
 관련 source/새 설치본 각각475/475·신규30 양쪽 통과·전체11,087은 수집만이다.
 실제 두 pin RO 대조·동일 tenant/project CreditExposureUncertain 예약 거절·예약 없는 자신의 Draft 중지/멱등성을 검증했다.

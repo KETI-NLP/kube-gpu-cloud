@@ -249,8 +249,9 @@ class OriginalGPUHostRuntime:
         *,
         creation_lease,
         policy,
-        build_member,
+        build_member=None,
         native_inputs=None,
+        member_inputs=None,
         source_root="/var/lib/gpu-platform/runtime-custody/daemon-supply",
     ):
         """Install the original enrollment plan using a retained pre-CID lease.
@@ -271,6 +272,16 @@ class OriginalGPUHostRuntime:
             creation_lease.check_plan(
                 binding, allocation_plan, start_before, self.owner.creator, self.owner.daemon_handle
             )
+            check((build_member is None) != (member_inputs is None))
+            if member_inputs is not None:
+                from gpu_platform_agent.runtime_gpu_host_assembly import (
+                    OriginalGPUHostMemberAssembly,
+                )
+
+                check(type(member_inputs) is dict)
+                build_member = OriginalGPUHostMemberAssembly(
+                    self, creation_lease, policy, native_inputs, **member_inputs
+                )
             builder = OriginalGPUHostMemberBuilder(
                 self, creation_lease, policy, build_member, native_inputs=native_inputs
             )
