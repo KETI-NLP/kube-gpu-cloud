@@ -1,4 +1,41 @@
-# v0.409 현재 구현 — 원래 root link 내구 pin·제어 전용 재열기
+# v0.410 현재 구현 — 전체 Owned·부모 Known 뒤 원래 pin root 해제
+
+[설계](runtime-gpu-root-detach-v0410.md)/[검증](../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
+
+2026-10-07 KST, 기준 `98552c1f85359a7c1616666dd62ad0f68c14f1a2`/개발 v0.410/schema062.
+원래 pin을 graph 최초 입력으로 받아 기존 전체 signed journals/Owned 중앙 mask·원래 FD로 복구한다.
+같은 원래 parent-stop 세션에서 부모가 소실돼도 기존 S1 Intent→exact-object detach→Result를 기록한다.
+Unknown 효과/결과는 재실행·absence/404 승격하지 않고 Known은 원문 metadata만 재조회한다.
+운영 runtime의 pin 목적지는 member/factory 구성 전에 선언한다. 기존 default/legacy 원문을 보존한다.
+현재 권한·CAS·멱등성·불변 이력·기존 중앙 usage/release·원장/Credit·예약/Unknown/slot을 유지한다.
+새 store/key/schema/회계기·물리 반환/settlement 권위는 없다.
+
+고정 source1,280·관련25파일 source **966 수집/실행/통과**·788.270초,
+새 설치본 동일 **966 수집/실행/통과**·798.261초다. 실패/오류/skip0·신규40 양쪽 통과·사례 일치다.
+원래 네 Popen씩 terminal/exit/JUnit을 보존했고 source/offline/wheel은 비중복·source 전후 동일이다.
+fresh offline7제품/31의존성/27entrypoint/622payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore 통과다.
+주 pytest/product-service interpreter 제품 module384는 새 prefix이며 TEST peer repo imports는 남는다.
+all-child wheel-only·actual GPU/managed DB/복구 RPO/RTO/RC 수용은 아니다.
+현재 private118·이전 v409 private203 SHA 대조도 통과했다.
+첫 고정 소스966 실행/964통과/2실패·원래4 Popen/JUnit을 별도 보존했다.
+2실패는 기존 TEST Boundary 생성자의 새 optional keyword 누락이며 TEST만 보정했다. 제품 bytes는 동일하다.
+예비 중앙 철회 입력/경로 예외 종류/S1 context-manager 기대값 실패도 보존한다.
+전체434파일10,927은 수집만이다. 이전 통과를 최신 소스 통과로 합산하지 않는다.
+정적 Ruff/format1,111·비증분 mypy546와 보호63/11/45/native62/history 대조는 통과했다.
+10:11:51Z 실제 RO3회 및 앞선 RO2회로 두 node/기존 namespace UID·boot·Ready/GPU각1·system Pod 권한을 대조했다.
+10:45:57Z API read2/RO exec2로 같은 두 helper UID·host namespace·cgroup2/shared bpffs·승인 parent도 재확인했다.
+전체 RO9회이며 workstation1의 기존 runtime-pilot만 있고 spark의 parent와 두 link-pins는 아직 없다.
+실제 cluster/host/mount/pin/BPF/GPU/권한/Unknown 변경·Secret 조회·managed/보존35DB 접촉0이다.
+actual image는 v0.350이며 이번 개발 소스와 실제 수용을 구분한다.
+
+다음 P1-O3: 부모 Known 뒤 whole-owner 소실의 미착수 root control-only 복구와 승인된 persistent parent/bpffs provisioning이다.
+Known pin 뒤 Program/Ready 소실도 전체 제어에 연결해야 한다. 일반 Owned 복구는 여전히 살아 있는 부모를 요구한다.
+원문 누락/철회/경쟁/재시작·새 설치본 → actual P1 GPU/전체 반환/적격 기존 중앙 비영 정산/멀티노드 →
+같은 actual P2 공식 offline 여정 → P3 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+v409/v400/v397/v396 원인 미확정 부채를 새 부분 통과로 해결됐다고 하지 않는다.
+동일 승인 host 조합은 재요청하지 않는다. 첫 팀 사용 배포판은 미완료다.
+
+# v0.409 이력 — 원래 root link 내구 pin·제어 전용 재열기
 
 [설계](runtime-gpu-pinned-link-v0409.md)/[검증](../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
 

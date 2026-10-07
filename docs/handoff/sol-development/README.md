@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.409 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.410 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-gpu-root-detach-v0410.md)/[검증](../../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
+
+기준 `98552c1f85359a7c1616666dd62ad0f68c14f1a2`. 원래 pin 전체 Owned 복구와 같은 parent-stop 세션의 root 제어를 연결했다.
+부모 소실 뒤 현재 모든 중앙 Owned·raw heads와 원래 FD만 검증하고 기존 S1 Intent/Result에 기록한다.
+Known metadata/Unknown 비재실행과 실제 GPU 반환/정산 권위를 분리한다. 최초 운영 pin 목적지도 고정한다.
+고정 source1,280·관련25파일 source966/966·788.270초, 새 설치본 동일966/966·798.261초·신규40 양쪽 통과다.
+fresh offline7/31/27/622payload·새 /tmp PG 공식 여정 통과·주 interpreter 제품 module384 새 prefix를 확인했다.
+TEST peer repo imports는 남는다. 첫966 실행/964통과/구형 TEST mock2실패와 예비 실패는 별도 보존한다.
+전체10,927은 수집만이고 actual image/지원 범위/GPU/managed DB/첫 배포 수용은 아직 아니다.
+다음 whole-owner control-only 복구·승인된 persistent mount provisioning → actual P1 → 같은 actual P2 → P3/RC다.
+동일 host 조합은 재요청하지 않는다. 기존 회계/원장/Credit·Unknown·보존35DB 및 과거 미확정 부채를 유지한다.
+
+**이력 개발 v0.409 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-gpu-pinned-link-v0409.md)/[검증](../../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
 

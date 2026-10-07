@@ -64,6 +64,25 @@ def retained(setup, tmp_path, monkeypatch, request):
         parent=dict(device=17, inode=222, owner=0, mode=0o40755),
     )
     history = getattr(request, "param", "ready")
+    pin_fixture = None
+    if history == "pin-ready":
+        from gpu_platform_agent.cgroup_device_link import LinkPin, OriginalCgroupDeviceLink
+        from test_cgroup_device_link import emulated
+        from test_cgroup_device_link_pin import pin_emulation
+
+        native = emulated(BpfDeviceKernel(), monkeypatch, {pin.program_id: pin})
+        fd = os.open("/dev/null", os.O_RDONLY)
+        link = LinkPin(123, pin.program_id, 1)
+        native.state["links"][fd] = (123, pin.program_id, 1, 6)
+        original = OriginalCgroupDeviceLink(native.port, fd, 9, native.kernel.group(9), pin, link)
+        port, pin_state, _ = pin_emulation(
+            monkeypatch, tmp_path, native, token=digest(journal.binding), root_owner=True
+        )
+        attempt["profile"] = boundary.PIN_PROFILE
+        attempt["pin_destination"] = dict(
+            directory=port.directory, directory_pin=asdict(port.directory_pin), leaf=port.leaf
+        )
+        pin_fixture = dict(native=native, original=original, port=port, state=pin_state)
     if history == "link-ready":
         attempt["profile"] = boundary.LINK_PROFILE
     if history != "missing":
@@ -73,7 +92,7 @@ def retained(setup, tmp_path, monkeypatch, request):
             attempt,
         )
     payload = dict(attempt_sha256=digest(attempt), program=asdict(pin))
-    if history == "link-ready":
+    if history in {"link-ready", "pin-ready"}:
         linked = {
             **payload,
             "link": dict(link_id=123, program_id=pin.program_id, cgroup_id=1, attach_type=6),
@@ -81,13 +100,26 @@ def retained(setup, tmp_path, monkeypatch, request):
         journal.append(
             "GPUKernelLink", boundary.record_id(journal.binding, "GPUKernelLink", linked), linked
         )
-    if history in {"program", "ready", "link-ready"}:
+    if pin_fixture is not None:
+        intent = dict(attempt_sha256=digest(attempt), link_sha256=digest(linked))
+        journal.append(
+            "GPUKernelPinIntent",
+            boundary.record_id(journal.binding, "GPUKernelPinIntent", intent),
+            intent,
+        )
+        file_pin = port.pin(original, before_effect=lambda: None)
+        value = {**intent, "file_pin": asdict(file_pin)}
+        journal.append(
+            "GPUKernelPin", boundary.record_id(journal.binding, "GPUKernelPin", value), value
+        )
+        original.close()  # TEST original owner loss; durable pin receipt retained.
+    if history in {"program", "ready", "link-ready", "pin-ready"}:
         journal.append(
             "GPUKernelProgram",
             boundary.record_id(journal.binding, "GPUKernelProgram", payload),
             payload,
         )
-    if history in {"ready", "link-ready"}:
+    if history in {"ready", "link-ready", "pin-ready"}:
         journal.append(
             "GPUKernelReady",
             boundary.record_id(journal.binding, "GPUKernelReady", payload),
@@ -225,6 +257,7 @@ def retained(setup, tmp_path, monkeypatch, request):
         flags=flags,
         pin=pin,
         remote=s["factory"]["permission_remote"],
+        pin_fixture=pin_fixture,
     )
     assert all(g.fd is None for g in flags["groups"])
 

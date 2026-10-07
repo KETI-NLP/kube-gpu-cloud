@@ -26,11 +26,15 @@ from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 class OwnedGPUHostGraph:
     """Trusted in-process session, never a tenant/RPC-selected current provider."""
 
-    def __init__(self, journal, plan, actor):
+    def __init__(self, journal, plan, actor, *, link_pin_port=None):
         check(type(journal) is S1InstallJournal and type(plan) is GPUHostPlan)
         from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 
         check(type(actor) is ShimIdentity and actor.pid == os.getpid())
+        from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
+
+        check(link_pin_port is None or type(link_pin_port) is OriginalLinkPinPort)
+        self.link_pin_port = link_pin_port
         self.journal, self.plan, self.actor, self.pid = journal, plan, actor, os.getpid()
         self.closed, self.root_node, self.root_node_pin = False, None, None
         self.snapshot = journal.host_read()
@@ -56,6 +60,7 @@ class OwnedGPUHostGraph:
             digest(self.inventory),
             digest(dict(self.refs)),
             self.root_sha256,
+            self.link_pin_port,
         )
 
     def current(self):
@@ -174,13 +179,13 @@ class OwnedGPUHostGraph:
 
 
 @contextmanager
-def restore_owned_graph(journal, plan, *, actor, permission_remotes, clock):
+def restore_owned_graph(journal, plan, *, actor, permission_remotes, clock, link_pin_port=None):
     """All exact original flocks or fail; no partially acquired graph is yielded."""
     from gpu_platform_agent.runtime_gpu_node import restore_owned
 
     graph = None
     try:
-        graph = OwnedGPUHostGraph(journal, plan, actor)
+        graph = OwnedGPUHostGraph(journal, plan, actor, link_pin_port=link_pin_port)
         check(type(permission_remotes) is dict and set(permission_remotes) == set(graph.refs))
         remotes = dict(permission_remotes)
         with ExitStack() as stack:

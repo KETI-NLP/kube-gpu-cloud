@@ -446,7 +446,19 @@ def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_po
     policy = object()
 
     class Boundary:
-        def __init__(self, n, supplied_lease, init, root, parent, rule, *, kernel):
+        def __init__(
+            self,
+            n,
+            supplied_lease,
+            init,
+            root,
+            parent,
+            rule,
+            *,
+            kernel,
+            link_kernel=None,
+            link_pin_port=None,
+        ):
             assert (n, supplied_lease, init, root, parent, rule) == (
                 node,
                 lease,
@@ -456,6 +468,7 @@ def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_po
                 policy,
             )
             assert kernel == "TEST-kernel"
+            assert link_kernel is link_pin_port is None  # Existing default is still legacy.
             self.policy, self.target, self.node, self.kernel = rule, target, n, kernel
             owner.gpu_boundary_installer = self
             calls.append("construct")

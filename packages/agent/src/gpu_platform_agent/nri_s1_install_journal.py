@@ -248,6 +248,15 @@ class S1InstallJournal:
                 previous = head
                 continue
             if event.get("phase") in {
+                "HostRootDetachIntent",
+                "HostRootDetachResult",
+            }:
+                from gpu_platform_agent.runtime_gpu_root_detach import event as root_detach_event
+
+                root_detach_event(event, host, self.header)
+                previous = head
+                continue
+            if event.get("phase") in {
                 "HostParentStopIntent",
                 "HostParentStopJob",
                 "HostParentStopResult",
@@ -524,6 +533,11 @@ class S1InstallJournal:
             plan, operator, phase, answer, role="parent", prerequisites=prerequisites
         )
 
+    def host_root_detach_event(self, plan, operator, prerequisites, phase, answer=None):
+        return self._host_stop_event(
+            plan, operator, phase, answer, role="root_detach", prerequisites=prerequisites
+        )
+
     def _host_stop_event(self, plan, operator, phase, answer, *, role, prerequisites=None):
         check(not self.read_only, "S1InstallJournalReadOnly")
         check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
@@ -561,6 +575,8 @@ class S1InstallJournal:
 
         if role == "creator":
             from gpu_platform_agent.runtime_gpu_host_stop import PHASES, event
+        elif role == "root_detach":
+            from gpu_platform_agent.runtime_gpu_root_detach import PHASES, event
         else:
             check(role == "parent", "S1HostStopRoleInvalid")
             from gpu_platform_agent.runtime_gpu_parent_stop import PHASES, event
@@ -570,18 +586,21 @@ class S1InstallJournal:
         value = json.loads(
             canonical(dict(phase=phase, plan=plan, operator=operator, response=answer))
         )
-        if role == "parent":
+        if role in {"parent", "root_detach"}:
             value["prerequisites"] = json.loads(canonical(prerequisites))
         GPUHostRecoveryPlan(from_record(value["plan"]), identity(value["operator"]))
         check(not phase.endswith("Intent") or answer is None, "S1HostStopResponseConflict")
         self.c.execute("BEGIN IMMEDIATE")
         try:
             _, host, head = self._validate_full()
-            old = host.get(role + "_stop")
+            old = host.get("root_detach" if role == "root_detach" else role + "_stop")
             if old is not None:
                 check(old["plan"] == value["plan"], "S1HostStopPlanChanged")
-                if role == "parent":
-                    check(old["prerequisites"] == value["prerequisites"], "S1HostStopProofChanged")
+                if role in {"parent", "root_detach"}:
+                    check(
+                        canonical(old["prerequisites"]) == canonical(value["prerequisites"]),
+                        "S1HostStopProofChanged",
+                    )
                 if phase.endswith("Intent"):
                     result = (
                         "AlreadyRecorded"
@@ -596,7 +615,10 @@ class S1InstallJournal:
                         )
                         result = "AlreadyRecorded"
                     elif phase.endswith("Result") and old["response"] is not None:
-                        check(value["response"] == old["response"], "S1HostStopResponseConflict")
+                        check(
+                            canonical(value["response"]) == canonical(old["response"]),
+                            "S1HostStopResponseConflict",
+                        )
                         result = "AlreadyRecorded"
                     else:
                         result = None

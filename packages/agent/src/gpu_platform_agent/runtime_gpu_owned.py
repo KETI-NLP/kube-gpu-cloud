@@ -9,11 +9,14 @@ No root detach, parent stop, grant, source adoption, Unknown retry or accounting
 
 import hashlib
 import os
+from dataclasses import asdict
 from threading import RLock
 
 from gpu_platform_evidence import digest
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_link import LinkPin
+from gpu_platform_agent.cgroup_device_link_pin import LinkFilePin
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_current import (
@@ -56,6 +59,7 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
         self.controller = self.manager = self.reader = self.authority = self.native = None
         self.original_controller = self.original_manager = self.host_init = None
         self.root = self.parent = None
+        self.original_link = self.link_pin_port = self.link_file_pin = None
         self.host_graph = self.graph_pin = host_graph
         self.owner_pid, self.closed, self.lock = os.getpid(), False, RLock()
         try:
@@ -81,6 +85,9 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             self.host_init = KernelProcessHandle(original)
             self.original_init = self.host_init
             self.kernel = BpfDeviceKernel()
+            if host_graph is not None and host_graph.link_pin_port is not None:
+                self.link_pin_port = host_graph.link_pin_port
+                self.kernel = self.link_pin_port.link_port.kernel
             self.kernel_pin = self.kernel
             check(self.descriptor(native, plan) == body["gpu_native_installation"])
             self._access(False)
@@ -153,12 +160,26 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
                 self.host_graph.validate_boundary(entry)
             check(entry is not None and entry["program"] is not None)
             attempt = entry["attempt"]
-            from gpu_platform_evidence.runtime_gpu_boundary import PROFILE
+            from gpu_platform_evidence.runtime_gpu_boundary import PIN_PROFILE, PROFILE
 
-            # This restore API has no retained original link FD. Program-ID
-            # readback alone cannot verify a link-created boundary (a legacy
-            # reattach could reuse that program). Never silently downgrade it.
-            check(attempt["profile"] == PROFILE)
+            # Link-created history requires the explicitly retained original
+            # pin port. Program-ID alone (including a legacy reattach) cannot
+            # verify its ownership. Volatile link-only history remains denied.
+            check(attempt["profile"] in {PROFILE, PIN_PROFILE})
+            pinned = attempt["profile"] == PIN_PROFILE
+            check(pinned == (self.link_pin_port is not None))
+            if pinned:
+                assert self.link_pin_port is not None
+                check("pin" in entry and "link" in entry and entry["ready"])
+                check(entry["link"]["program"] == entry["program"])
+                check(
+                    attempt["pin_destination"]
+                    == dict(
+                        directory=self.link_pin_port.directory,
+                        directory_pin=asdict(self.link_pin_port.directory_pin),
+                        leaf=self.link_pin_port.leaf,
+                    )
+                )
             expected_root = (
                 native.target.sha256 if self.host_graph is None else self.host_graph.root_sha256
             )
@@ -204,6 +225,29 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             )
             authority.gpu_installation_reader = authority.gpu_installation_reader_pin = self
             self.check_binding()
+            if pinned and not self.borrowed_root:
+                assert self.root is not None and self.parent is not None
+                assert self.link_pin_port is not None
+                self.link_file_pin = LinkFilePin(**entry["pin"]["file_pin"])
+
+                def original_current():
+                    assert self.root is not None and self.parent is not None
+                    self._check()
+                    self.check_binding()
+                    check(authority.journal.state().get("gpu_kernel_boundary") == entry)
+                    self.host_graph.validate_boundary(entry)
+                    self.root.inspect()
+                    self.parent.inspect()
+                    check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
+
+                self.original_link = self.link_pin_port.restore(
+                    self.link_file_pin,
+                    self.program,
+                    LinkPin(**entry["link"]["link"]),
+                    self.root.fd,
+                    before_read=original_current,
+                )
+            self.root_policy = self._root_policy()
             self._root_current()
 
     def check_binding(self):
@@ -223,6 +267,9 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             self.policy,
             self.program,
             self.namespace,
+            self.link_pin_port,
+            self.link_file_pin,
+            self.original_link,
         )
 
     def _root_current(self):
@@ -244,6 +291,11 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
         check(self.root.group == "/" and self.root.original.inode == 1)
         check(self.parent.group == entry["attempt"]["parent_group"])
         self.kernel.current(self.root.fd, self.program)
+        if self.original_link is not None:
+            assert self.link_pin_port is not None
+            check(self.original_link.program == self.program)
+            self.original_link.current()
+            self.link_pin_port.current(self.link_file_pin)
         self.os_reader(self.plan)
         self._check()  # actor/PID1 after potentially slow kernel/private-bus IO
         check(self.root_policy == self._root_policy())
@@ -257,6 +309,10 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
                 check(final is None)
                 final = self.host_graph.boundary()
         check(digest(final) == self.boundary_pin)
+        if self.original_link is not None:
+            assert self.link_pin_port is not None
+            self.original_link.current()
+            self.link_pin_port.current(self.link_file_pin)
         self.check_binding()
 
     def __call__(self, target, operation):
@@ -278,6 +334,9 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
     def close(self):
         check(self.owner_pid == os.getpid())
         with self.lock:
+            if self.original_link is not None:
+                self.original_link.close()
+                self.original_link = None
             for name in ("root", "parent", "original_init"):
                 held = getattr(self, name, None)
                 if held is not None:

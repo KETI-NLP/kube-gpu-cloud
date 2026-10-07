@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.409 우선 진행
+## v0.410 우선 진행
+
+[설계](../../design/runtime-gpu-root-detach-v0410.md)/[검증](../../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
+
+기준 `98552c1f85359a7c1616666dd62ad0f68c14f1a2`/개발 v0.410/schema062.
+원래 pin의 전체 Owned 복구와 같은 parent-stop 세션의 내구 root detach·운영 최초 입력 연결은 구현했다.
+부모 소실 뒤 same-session 제어는 부모를 재열지 않는다. Unknown을 재효과/반환/정산 권위로 승격하지 않는다.
+고정 소스·새 설치본 각각 관련966/966 통과·신규40 양쪽 통과다.
+첫966 실행/964통과/TEST mock2실패도 보존한다. 전체10,927은 수집만이다.
+
+1. **P1-O3 복구·실제 설치:** parent Known 뒤 whole-owner 소실의 미착수 root control-only 복원을 연결한다.
+   일반 Owned 복구의 살아 있는 parent 조건과 생성 Program/Ready 조건을 정리 제어에서 분리한다.
+   원래 raw/전체 current 중앙 Owned/boot/namespace/pin을 요구하며 Unknown root 효과를 새 복원으로 재허용하지 않는다.
+   승인된 platform-parent의 host-lifetime 전용 bpffs mount/original0700 child를 실제 provisioning하고 builder에 명시한다.
+   shared `/sys/fs/bpf`·다른 GPU FD 소유자·보존 DB는 변경하지 않는다. 효과 전 경로/현재 권한/범위를 대조한다.
+2. **actual P1→P2→P3:** 같은 실제 GPU 실행의 집행/전체 반환/적격 기존 중앙 비영 정산/다중 노드 →
+   같은 실제 offline 공식 API/CLI/worker 사용자 여정 → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+3. **보존 부채:** 예비 TEST 실패·첫966/964 원문/JUnit, v409 graph JUnit 없는 종료 및 v400/v397/v396 미확정 실패를 보존한다.
+   Unknown 예약/Credit/slot은 강제 해제하지 않으며, 부분 통과를 실제 GPU/전체 배포 수용으로 표시하지 않는다.
+
+동일 승인 host 조합은 반복 요청하지 않는다. 첫 팀 배포판은 미완료이며 선택 기능을 추가하지 않는다.
+
+## v0.409 이력
 
 [설계](../../design/runtime-gpu-pinned-link-v0409.md)/[검증](../../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
 

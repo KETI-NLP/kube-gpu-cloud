@@ -171,7 +171,11 @@ class OriginalGPUParentStop(OriginalGPUHostStop):
         creator = actual.get("creator_stop", {}).get("response")
         check(creator is not None and creator["result"] == "done")
         state = actual.get("parent_stop")
-        check({k: v for k, v in actual.items() if k != "parent_stop"} == original)
+        # Signed root-detach control may follow the Known parent result. It
+        # never re-enables graph.current/native admission or mutates app heads.
+        check(
+            {k: v for k, v in actual.items() if k not in {"parent_stop", "root_detach"}} == original
+        )
         if state is None:
             check(snapshot == self.snapshot)
         else:

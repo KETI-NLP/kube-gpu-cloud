@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.409 생성 Ready와 원래 Known 객체의 제어 복구를 분리
+## v0.410 부모 생존 조건과 같은 원래 세션의 root 정리 제어를 분리
+
+[설계](runtime-gpu-root-detach-v0410.md)/[검증](../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
+
+기존 전체 Owned·signed 원문·S1 CAS를 재사용하고 parent Known 뒤 같은 원래 FD만 해제한다.
+이미 소실된 parent를 신규 실행과 같은 조건으로 재열지 않는다. root 제어가 native 재실행/provider를 재허용하지 않는다.
+지속 pin 목적지는 runtime 최초 입력이며 아직 없는 final target은 실제 member binding 뒤에만 계산한다.
+새 회계기/store/key/schema·Unknown 재효과/physical return 승격은 없다. 결과 bool CAS도 canonical JSON으로 대조한다.
+고정 소스·새 설치본 각각 관련966/966 통과·신규40 양쪽 통과다. 전체10,927은 수집만이다.
+첫966 실행/964통과·구형 TEST mock2실패와 모든 예비 원문을 별도 보존한다.
+다음은 whole-owner 소실의 control-only 복구/Unknown Program·Ready 조건 분리와 실제 승인 mount provisioning이다.
+이어 actual P1 → 같은 P2 → P3/RC·최종 전체 회귀이며 첫 배포판은 미완료다. 동일 승인 조합을 다시 묻지 않는다.
+
+## v0.409 이력 — 생성 Ready와 원래 Known 객체의 제어 복구를 분리
 
 [설계](runtime-gpu-pinned-link-v0409.md)/[검증](../evidence/runtime-gpu-pinned-link-v0409-2026-10-07.json).
 

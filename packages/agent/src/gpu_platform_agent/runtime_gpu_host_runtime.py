@@ -12,8 +12,11 @@ import threading
 from contextlib import contextmanager, nullcontext
 from dataclasses import asdict
 
-from gpu_platform_evidence import canonical
+from gpu_platform_evidence import canonical, digest
 
+from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
+from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
+from gpu_platform_agent.cgroup_devices import BpfDeviceKernel
 from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
 from gpu_platform_agent.runtime_daemon_process import OriginalDaemonProcess
 from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
@@ -21,24 +24,57 @@ from gpu_platform_agent.runtime_gpu_host_daemon import recorded, response
 from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
 from gpu_platform_agent.runtime_gpu_host_plan import check
 from gpu_platform_agent.runtime_gpu_kernel_install import OriginalGPUKernelInstaller
+from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
 
 class OriginalGPUHostRuntime:
-    def __init__(self, host):
+    def __init__(self, host, *, link_pin_directory=None, link_pin_directory_pin=None):
         check(type(host) is OriginalGPUHostInstaller)
         host._current()
+        check((link_pin_directory is None) == (link_pin_directory_pin is None))
+        if link_pin_directory is not None:
+            path_parts(link_pin_directory)
+            check(type(link_pin_directory_pin) is DirectoryPin)
+            check(all(type(v) is int and v >= 0 for v in link_pin_directory_pin.__dict__.values()))
+            check(link_pin_directory_pin.inode > 0)
+            check(link_pin_directory_pin.owner == 0 and link_pin_directory_pin.mode == 0o40700)
+            with opened(link_pin_directory, directory=True) as fd:
+                link_pin_directory_pin.matches(fd)
+        # Trusted destination BEFORE member/factory construction. No mount or
+        # directory creation here. The exact member binding arrives later.
+        self.link_pin_directory, self.link_pin_directory_pin = (
+            link_pin_directory,
+            link_pin_directory_pin,
+        )
         self.host, self.pid, self.lock = host, os.getpid(), threading.RLock()
         self.creator = self.process = self.owner = self.boundary = None
         self.admission = None
         self.request = None
         self.attempted = self.closed = False
         self.process_pin = self.owner_pin = None
-        self.pin = host, host.plan.sha256, host.journal, self.pid, self.lock
+        self.pin = (
+            host,
+            host.plan.sha256,
+            host.journal,
+            self.pid,
+            self.lock,
+            link_pin_directory,
+            link_pin_directory_pin,
+        )
 
     def _local(self):
         check(self.pid == os.getpid() and not self.closed)
         check(
-            self.pin == (self.host, self.host.plan.sha256, self.host.journal, self.pid, self.lock)
+            self.pin
+            == (
+                self.host,
+                self.host.plan.sha256,
+                self.host.journal,
+                self.pid,
+                self.lock,
+                self.link_pin_directory,
+                self.link_pin_directory_pin,
+            )
         )
         if self.process_pin is not None:
             check(self.process_pin == (self.creator, self.process, canonical(self.request)))
@@ -212,6 +248,16 @@ class OriginalGPUHostRuntime:
         check(creation_lease.owner is self.owner)
         check(node.handler.native.target.scope == self.host.plan.scope)
         if self.boundary is None:
+            link_kernel = link_pin_port = None
+            if self.link_pin_directory is not None:
+                kernel = BpfDeviceKernel() if kernel is None else kernel
+                link_kernel = BpfCgroupDeviceLink(kernel)
+                link_pin_port = OriginalLinkPinPort(
+                    link_kernel,
+                    self.link_pin_directory,
+                    self.link_pin_directory_pin,
+                    digest(node.handler.authority.journal.binding),
+                )
             # Keep even after install failure; do not create another root owner.
             self.boundary = OriginalGPUKernelInstaller(
                 node,
@@ -221,6 +267,8 @@ class OriginalGPUHostRuntime:
                 self.host.groups["parent"],
                 policy,
                 kernel=kernel,
+                link_kernel=link_kernel,
+                link_pin_port=link_pin_port,
             )
             self.boundary.install()
         else:
