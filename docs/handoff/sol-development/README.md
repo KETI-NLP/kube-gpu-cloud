@@ -1,6 +1,22 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.400 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.401 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
+
+기준 `1d2c8bb617adc468328222d42797d174a1416083`. marked GPU의 중앙 입력 전달·single mask와
+서명 origin 후검사·활성화 I/O 정책 pin을 기존 CRI 복구에 연결했다. same runtime/lease 복원이지 전체 owner 복구는 아니다.
+관련14파일 source560/560·새 설치본 서비스560/560·추가27건 양쪽 통과·소스 전후 동일·원래 Popen 모두 종료다.
+366 제품 module의 새 prefix는 주 service/pytest interpreter에서 확인했다. 기존 TEST peer 일부의 repo transport import는 남는다.
+전체420파일10,575는 수집만이다. 새 /tmp PG offline 재시작6/dump restore·정적/보호 검사 통과다.
+첫 source559/1의 TEST CID 오류·원래 snapshot/JUnit은 보존했고 제품 조건 완화 없이 보정했다.
+v400/v397/v396 원인 미확정 실패는 새 부분 통과로 덮지 않는다.
+fresh read-only pilot UID/boot·Ready2/GPU 각1·system Pod 생성 권한을 확인했다. 실제 GPU 수용은 아니다.
+host/권한/GPU/managed DB/Unknown 변경0·보존35DB 접촉0·actual image350/nativepair365 미재배포·첫 배포판 미완료다.
+다음 전체 original owner/Owned graph·trusted 운영 builder 입력 전체 적용 → actual P1 → 동일 actual P2 → P3/RC다.
+같은 승인 재요청 없이 실제 효과 직전 현재 대상/권한/영향을 대조한다.
+
+**이력 개발 v0.400 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).
 

@@ -592,13 +592,17 @@ def restore(
             current_reader.bind(authority, native, plan)
             from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
 
-            CentralRuntimePermissions(
+            permissions = CentralRuntimePermissions(
                 authority,
                 native.target,
                 permission_remote,
                 shim_identity(body).sha256,
                 program=native.gpu_spec.program,
             )
+            # A configuration writer may run during bind/manager I/O. Compare
+            # the resulting composition with the ORIGINAL signed origin/peer,
+            # not merely its newly computed self-consistent binding.
+            check(permissions.gpu_binding == body["gpu_permissions"])
             check(current_reader.descriptor(native, plan) == body["gpu_native_installation"])
         if installed:
             current_reader.bind(authority, native, plan)

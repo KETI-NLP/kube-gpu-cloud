@@ -1,6 +1,34 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.400 우선 진행
+## v0.401 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
+
+기준 `1d2c8bb617adc468328222d42797d174a1416083`/개발 v0.401/schema062.
+marked GPU의 명시적 중앙 입력 전달·single mask·서명 origin 후검사·활성화 I/O 정책 pin을 연결했다.
+same original runtime/lease의 서비스 복원이며 **전체 owner 소실 후 정리 복구는 아니다**.
+현재 권한/CAS/원래 이력·중앙 회계/Unknown을 유지한다. 실제 결과·수집/실행 수는 검증 JSON을 따른다.
+
+1. **P1-O3 전체 original owner/Owned 복구:** trusted cleanup actor로 원래 signed parent/root/app/native
+   graph를 복구한다. 기존 GPU kernel custody는 live creation lease를 요구하므로 dead creator를 새 owner로
+   치환하지 않는다. 원래 root 프로그램 ID/시간/owner·unit invocation·cgroup inode·PID birth/boot와
+   현재 중앙 Owned 권한을 I/O 전후 확인한다. 원래 전체 member 범위가 불명확하면 parent/root를 정리하지 않는다.
+   creator 소실/PID·inode 재사용/권한 철회/다중 cleanup 경쟁/복구 중 재시작·설치본을 검증한다.
+2. **P1-O3 trusted 운영 builder/actual:** builder에 최종 승인 spec/native/root/bundle/manager와
+   원래 runtime/lease/shim을 제공하여 concrete GPU current를 같은 member factory에 처음부터 적용한다.
+   기존 issuer만 driver-FD/grant/Open을 검사한다. fresh 실제 대상·권한·영향을 확인하고 GPU 집행/철회/
+   race/restart/전체 반환을 검증한다. 새 creator 채택/이름 matching/CPU fixture fallback/foreign FD whitelist는 없다.
+3. **수용 부채:** v400 source 재시작·v397 publication·v396 종료 실패는 원인 미확정으로 보존한다.
+   이번 TEST CID 입력 실패와 구분하며 새로운 부분 통과로 기존 실패를 덮지 않는다.
+4. **actual P1→P2→P3:** 적격 중앙 비영 정산/지원 멀티노드 → 동일 actual 공식 offline API/CLI/worker
+   사용자 여정 → 배포/장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+
+fresh read-only 대조에서 UID/boot·Ready2/GPU 각1·system Pod 생성 권한을 확인했다. 실제 GPU 수용은 아니다.
+이미 승인된 동일 host 조합을 다시 묻지 않으며 실제 효과 직전 현재 대상/권한/영향을 대조한다.
+host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0·첫 배포판 미완료다.
+Unknown/Credit/slot 강제 해제·중복 회계기·선택 기능·합성 actual 승격 없이 필수 순서를 따른다.
+
+## v0.400 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).
 

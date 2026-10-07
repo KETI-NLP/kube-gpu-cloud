@@ -444,3 +444,28 @@ def test_handle_closed_between_inspect_and_dup_never_falls_back_to_pidfd_open(ge
                 )
             assert opened == []
             assert owner.node.handler.authority.journal.bundle() == p[3]
+
+
+@pytest.mark.parametrize("mutation", ["reader", "peer", "remote"])
+def test_legacy_activation_IO_does_not_retain_mutated_policy_as_original(
+    genesis, monkeypatch, mutation
+):
+    with prepared(genesis) as p, retained_listener() as i:
+        original = recovery.CentralRuntimePermissions.authorize
+
+        def inspected_then_mutated(self, *args):
+            original(self, *args)
+            if mutation == "reader":
+                self.original_reader = lambda *_: True
+            elif mutation == "peer":
+                self.peer_sha256 = "f" * 64
+            else:
+                self.remote = None
+
+        monkeypatch.setattr(recovery.CentralRuntimePermissions, "authorize", inspected_then_mutated)
+        before = len(os.listdir("/proc/self/fd"))
+        with pytest.raises(recovery.CRIRecoveryError), restored(genesis, p, i, (origin_f.PYTHON,)):
+            pytest.fail("activation retained a policy changed during current authorization")
+        assert len(os.listdir("/proc/self/fd")) == before
+        assert p[2].inspect() is not None and i[0].fileno() >= 0
+        assert provision_f.fixtures.calls(genesis[-1][-1]) == []

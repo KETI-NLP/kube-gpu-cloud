@@ -11,10 +11,13 @@ import threading
 from contextlib import contextmanager
 from datetime import UTC, datetime
 
+from gpu_platform_evidence import digest
+
 from gpu_platform_agent import runtime_bootstrap as bootstrap
 from gpu_platform_agent import runtime_gpu_node
 from gpu_platform_agent.runtime_cri_owner import CRIOwner
 from gpu_platform_agent.runtime_cri_peer import CRIShimAuthorizer, ProcessHandle
+from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
 from gpu_platform_agent.runtime_permission_reader import (
     CentralRuntimePermissions,
     RuntimePermissionRemote,
@@ -30,6 +33,22 @@ class CRIRecoveryError(ValueError):
 def check(value):
     if not value:
         raise CRIRecoveryError()
+
+
+def permission_policy(p):
+    """Freeze the existing composition across activation I/O; no new grant."""
+    return (
+        p,
+        p.authority,
+        p.target,
+        p.remote,
+        p.original_reader,
+        p.program,
+        dict(p.ref),
+        p.peer_sha256,
+        p.gpu_binding_pin,
+        None if p.gpu_binding is None else digest(p.gpu_binding),
+    )
 
 
 class RecoveredCRIOwner(CRIOwner):
@@ -64,11 +83,7 @@ class RecoveredCRIOwner(CRIOwner):
             receipt,
             original_handle,
             authorizer,
-            p,
-            p.remote,
-            p.original_reader,
-            p.program,
-            dict(p.ref),
+            permission_policy(p),
             node.handler,
         )
         self.stop = threading.Event()
@@ -93,11 +108,7 @@ class RecoveredCRIOwner(CRIOwner):
                 self.receipt,
                 self.original_handle,
                 self.authorizer,
-                p,
-                p.remote,
-                p.original_reader,
-                p.program,
-                p.ref,
+                permission_policy(p),
                 h,
             )
         )
@@ -165,6 +176,7 @@ def restore(
         check(type(original_handle) is ProcessHandle)
         check(type(permission_remote) is RuntimePermissionRemote)
         original = original_handle.inspect()
+        installed_gpu = type(current_reader) is InstalledGPUCurrent
         with runtime_gpu_node.restore(
             directory,
             bootstrap_sha256,
@@ -172,22 +184,41 @@ def restore(
             head_reader=head_reader,
             recovery_only=recovery_only,
             os_reader=os_reader,
+            # A marked GPU bootstrap constructs its own ORIGINAL central mask.
+            # Legacy history still uses the existing explicit wrapper below;
+            # passing this input there must not upgrade an unmarked bootstrap.
+            permission_remote=permission_remote if installed_gpu else None,
             clock=clock,
             kernel=kernel,
         ) as node:
             try:
                 h = node.handler
                 check(h.original_shim == original and h.native.cri is not None)
-                p = CentralRuntimePermissions(
-                    h.authority,
-                    h.native.target,
-                    permission_remote,
-                    original.sha256,
-                    program=h.native.gpu_spec.program,
-                )
+                if installed_gpu:
+                    p = h.authority.current_reader
+                    check(type(p) is CentralRuntimePermissions)
+                    check(p.authority is h.authority and p.original_reader is current_reader)
+                    check(p.remote is permission_remote and p.peer_sha256 == original.sha256)
+                    check(p.target == h.native.target and p.program is h.native.gpu_spec.program)
+                    p.check_gpu_binding()
+                    current_reader.check_binding()
+                else:
+                    p = CentralRuntimePermissions(
+                        h.authority,
+                        h.native.target,
+                        permission_remote,
+                        original.sha256,
+                        program=h.native.gpu_spec.program,
+                    )
+                retained_policy = permission_policy(p)
                 # Current central Owned policy before service activation, bracketed
                 # by the same held original kernel object. Not an allocation grant.
                 p.authorize(original.sha256, h.target_sha256, h.custody_sha256, "state")
+                check(h.authority.current_reader is p)
+                check(permission_policy(p) == retained_policy)
+                if installed_gpu:
+                    p.check_gpu_binding()
+                    current_reader.check_binding()
                 check(original_handle.inspect() == original)
                 authorizer = CRIShimAuthorizer(
                     original,

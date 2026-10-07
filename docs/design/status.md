@@ -1,4 +1,39 @@
-# v0.400 현재 구현 — 최초 GPU current의 원래 설치·중앙 연결
+# v0.401 현재 구현 — 원래 GPU current의 운영 CRI 복구 연결
+
+[설계](runtime-gpu-cri-recovery-v0401.md)/[검증](../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
+
+2026-10-07 KST, 기준 `1d2c8bb617adc468328222d42797d174a1416083`/개발 v0.401/DB schema062.
+marked GPU bootstrap의 중앙 입력을 GPU node/CRI restore로 전달하고 이미 구성된 단일 mask를 재사용한다.
+bind/manager I/O 뒤 최종 binding을 원래 signed origin/peer/ref와 대조한다. legacy 승격·중복 wrapping 없음이다.
+초기 중앙 I/O 전후와 활성 owner에서 reader/remote/target/peer/program/ref/binding을 pin한다.
+같은 origin 자격 회전은 허용하고 I/O 중 바뀐 정책을 새 정상값으로 기억하지 않는다.
+현재 권한/CAS/멱등성/원래 이력·중앙 usage/release/원장/Credit/원자 회계·감사/Unknown 유지다.
+같은 original runtime/creator lease의 metadata/CRI 서비스 복원이며 **전체 owner 소실 후 정리 복구는 아니다**.
+고정 source1,254·관련14파일 **560 수집/실행/통과**·294.184초다.
+새 설치본 서비스 동일14파일 **560 수집/실행/통과**·296.173초다. 실패/오류/skip0·추가27건 양쪽 통과다.
+원래 네 Popen씩 모두 terminal·소스 전후 동일·source/wheel 사례 집합 정확히 일치다.
+366 제품 module은 새 wheel prefix의 네 pytest/service 주 interpreter에서 확인했다.
+기존 TEST shim/caller subprocess 일부는 repo transport를 직접 import하므로 모든 child까지 wheel-only라고 주장하지 않는다.
+전체420파일 **10,575는 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/612payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,085/비증분 mypy536·보호63/원본11/동결45/native62/history 통과다.
+첫 고정 소스560건559통과/1실패·294.179초는 별도 보존한다. TEST 변조 CID가 SHA-256이 아니었다.
+원래 실패/test snapshot/JUnit/manifest를 보존하고 유효한 다른 CID·실제 변조 실행 확인으로 시험만 보정했다.
+제품 거절 조건은 완화하지 않았다. v400 source 재시작·v397 publication·v396 종료의 원인 미확정 실패도 보존한다.
+rootful peer/OS/kernel 양성은 TEST다. 기존 pidfd/IPC와 retained listener는 실제 로컬이며 GPU 수용은 아니다.
+
+fresh read-only pilot 대조 2026-10-07 03:59:03 UTC에서 원래 UID/boot·Ready2·GPU allocatable 각1·
+system Pod 생성 권한과 기존 privileged PSA를 확인했다. 이는 실제 root/BPF/driver-FD/GPU 수용이 아니다.
+actual host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·Secret 조회/보존35DB 접촉0이다.
+과거 FD census/image350/payload9b8e9c8/nativepair365는 새 검증/배포가 아니다. 첫 배포판 미완료다.
+다음 P1-O3 **전체 original owner 소실 후 Owned parent/root/app/native graph 복구**와
+**trusted 운영 member builder의 concrete 입력 전체 적용**이다. 현재 권한 철회·PID/inode 재사용·
+다중 cleanup 경쟁·복구 중 재시작·설치본을 검증한다. 새 creator 채택/이름 matching/Unknown 재실행은 없다.
+이어 actual GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/지원 멀티노드 →
+동일 actual P2 공식 offline API/CLI/worker 여정 → P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+이미 승인된 동일 host 조합은 재요청하지 않고 실제 효과 직전 최신 대상/권한/영향을 대조한다.
+
+# v0.400 이력 — 최초 GPU current의 원래 설치·중앙 연결
 
 [설계](runtime-gpu-current-v0400.md)/[검증](../evidence/runtime-gpu-current-v0400-2026-10-07.json).
 

@@ -1,5 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.401 원래 GPU/CRI 복구 연결 검증
+
+[설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
+
+고정 source1,254·manifest SHA256 `ea7f754fff4b47dfac072ffb07b119d0154a128abee893465eea571d25a457fb`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp401accept.bi8tXSsN/accept.py`의
+freeze/static/protected/source/offline/wheel 및 `shard.py`를 사용했다.
+source/offline/wheel은 서로 겹치지 않았다. 14모듈/560사례·비중복 네 shard·원래 파일 순서/권한/timeout을 유지한다.
+related source560 수집/실행/통과·294.184초, 새 설치본 서비스560 수집/실행/통과·296.173초다.
+실패/오류/skip0·추가27건 양쪽 통과·원래 네 Popen씩 모두 terminal·source/wheel 사례 집합 정확히 일치다.
+366 제품 module의 새 prefix는 네 pytest/service 주 interpreter에서 확인했다. 기존 TEST peer 일부의
+repo transport import는 남아 있고 모든 subprocess import provenance를 전수 검증하지 않았다.
+전체420파일10,575는 수집만·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/612payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,085/비증분 mypy536·보호63/원본11/동결45/native62/history 통과다.
+최초 `/tmp/gp401.QvIbYFvj` source560 중559통과/1실패·294.179초와 예비19/19는 별도 보존한다.
+TEST target 변조 CID가 SHA-256이 아닌 입력이었다. original test snapshot/hash/JUnit/manifest를 보존했고
+원래 네 Popen 모두 종료 후 유효한 다른 CID와 실제 변조 실행 확인으로 TEST만 보정했다. 제품 조건 완화 없음이다.
+`proof.py`는 최종 사례/소스·이전 public/private hash·최초 실패를 대조한다. `audit.py docs/postcommit`은
+문서 link/fence/hash·원래 자료·최종 source·커밋 부모/clean 작업 트리를 확인한다.
+fresh actual 조회는 UID/boot/Ready/GPU 자원/system Pod 권한만 읽었다. 새 GPU authority/반환/정산 수용은 아니다.
+rootful peer/OS/kernel 양성은 TEST다. v400/v397/v396 원래 실패는 원인 미확정으로 보존한다.
+다음 전체 owner/Owned graph·trusted 운영 입력의 실패/race/restart·설치본 → actual P1/P2/P3/RC 전체 회귀다.
+
 ## v0.400 최초 GPU current 검증
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).

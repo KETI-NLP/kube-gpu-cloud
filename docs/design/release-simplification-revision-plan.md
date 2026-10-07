@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.401 기존 GPU 중앙 mask를 운영 복구 adapter에 재사용
+
+[설계](runtime-gpu-cri-recovery-v0401.md)/[검증](../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
+
+누락된 명시적 중앙 입력과 중복 wrapping을 같은 bootstrap/reader로 보정한다. 새 provider/권위/회계기를 만들지 않는다.
+manager/bind I/O 뒤 원래 signed origin과 대조하고, 초기 중앙 I/O에서 바뀐 정책을 새 정상값으로 채택하지 않는다.
+기존 current/CAS/Unknown/원장·Credit 경계를 유지한다. 같은 owner의 CRI 복원은 전체 owner 소실 후 정리가 아니다.
+최종 소스/설치본/실제 read-only pilot 대조의 검증 수준과 최초 TEST CID 실패는 연결된 자료를 따른다.
+기존 TEST peer 일부의 repo transport import와 제품 service 주 interpreter의 새 wheel provenance를 구분한다.
+다음 전체 original owner/Owned graph·trusted 운영 builder → actual GPU 집행/전체 반환/적격 중앙 정산·멀티노드 →
+동일 actual P2 → P3/RC·최종 전체 회귀다. 동일 승인 반복·선택 기능·fixture 수용 승격으로 종료를 미루지 않는다.
+
 ## v0.400 concrete GPU current의 최초 연결과 남은 원래 graph 복구
 
 [설계](runtime-gpu-current-v0400.md)/[검증](../evidence/runtime-gpu-current-v0400-2026-10-07.json).

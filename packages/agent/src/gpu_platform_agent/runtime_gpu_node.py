@@ -158,6 +158,7 @@ def restore(
     head_reader=None,
     recovery_only=False,
     os_reader=None,
+    permission_remote=None,
     clock=lambda: datetime.now(UTC),
     kernel=None,
 ):
@@ -175,6 +176,7 @@ def restore(
             head_reader=head_reader,
             recovery_only=recovery_only,
             os_reader=os_reader,
+            permission_remote=permission_remote,
             clock=clock,
         ) as handler:
             node = GPUNode(handler)

@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.401 원래 GPU current의 운영 CRI 복구 연결
+
+[설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
+
+`runtime_gpu_node.restore`: 명시적인 permission_remote를 기존 signed bootstrap에 전달한다.
+`runtime_bootstrap.restore`: bind/manager I/O 뒤 최종 GPU binding을 원래 signed permissions와 다시 대조한다.
+`runtime_cri_recovery.restore`: marked GPU의 기존 mask 한 개만 재사용하고 legacy 경로는 그대로 한 번 구성한다.
+`permission_policy`/`RecoveredCRIOwner`: 활성화 중앙 I/O 전후와 실행 중 target/peer/ref/reader/remote/binding을 pin한다.
+`test_runtime_gpu_cri_recovery`의24건과 기존 CRI 복구 활성화 변동3건이 추가됐다.
+rootful peer/OS/kernel 양성은 TEST이며 기존 legacy pidfd/IPC와 retained listener는 실제 로컬이다.
+같은 original runtime/lease의 metadata 복원이지 전체 owner 소실 후 Owned 효과 graph 복구는 아니다.
+다음 전체 original owner/Owned parent/root/app/native graph·trusted 운영 builder 적용 → actual P1/P2/P3다.
+
 ## v0.400 원래 GPU current의 최초 binding 지도
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).

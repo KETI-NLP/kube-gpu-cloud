@@ -1,5 +1,26 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.401 같은 원래 GPU owner의 CRI 복구와 현재 pilot 대조
+
+[설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
+
+marked GPU의 기존 bootstrap/key/journal·runtime/creator lease·held shim/listener를 사용한다.
+서명 중앙 origin/peer/ref와 단일 mask를 유지하며 활성화 I/O 중 바뀐 정책을 새 정상값으로 pin하지 않는다.
+같은 origin 자격 회전은 허용한다. 새 origin/owner/Unknown 실행·회계/예약/Credit/slot 해제는 없다.
+close는 own listener duplicate/authorizer handle/restored authority만 drain 후 닫는다.
+legacy recovery_only는 기존 규칙을 유지하지만 marked GPU의 whole-owner fallback은 계속 거절한다.
+이는 전체 original creator 소실 뒤 parent/root/app/native graph의 정리 복구가 아니다.
+
+fresh read-only 조회 2026-10-07 03:59:03 UTC에서 원래 cluster/product/system namespace/node UID와
+workstation1/spark-6bd6 boot가 일치했다. 두 노드 Ready·GPU allocatable 각1·system Pod 생성 권한을 확인했다.
+system PSA privileged는 기존 설정이며 새 권한 변경이 아니다. node GPU 종류/driver-FD/actual root
+authority/fence/물리 반환/정산을 검증한 것은 아니다. 최초 private 입력 path/alias 오류 report도 보존한다.
+이미 승인된 hostPID/AppArmor Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO host root/RW platform-parent
+조합은 재요청하지 않는다. 실제 효과 직전 최신 대상·현재 권한·영향을 다시 대조한다.
+새 host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+SQL001..062/uv.lock63·원본11·동결45·native62·역사 원문을 보존한다.
+다음 전체 original owner/Owned graph·trusted 운영 builder → actual P1 → same actual P2 → P3/RC다.
+
 ## v0.400 원래 GPU current의 복구 경계
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).

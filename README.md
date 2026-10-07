@@ -2,6 +2,13 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+현재 개발 v0.401/schema062: [원래 GPU current의 CRI 복구 연결](docs/design/runtime-gpu-cri-recovery-v0401.md).
+관련 source560/560·새 설치본 서비스560/560·추가27건 통과다. 전체10,575는 수집만이다.
+현재 권한·원래 signed history·단일 중앙 mask·기존 회계/Unknown을 유지한다. 전체 owner 소실 뒤 정리/GPU 반환/정산·첫 배포판은 미완료다.
+다음 전체 original owner/Owned graph·trusted 운영 builder → actual P1 → 같은 actual P2 → P3/RC를 [최신 status](docs/design/status.md)에서 따른다.
+
+아래는 이전 단계 기록이다.
+
 v0.239: **[owner-mediated exact scope operator](docs/design/release-pilot-scope-owner-operator-v0239.md)를 구현했다.** 제품 SA에
 cluster create를 위임하지 않고 DB의 단일 승인 command와 재렌더된11개 manifest/path/hash만 owner-private kubeconfig UDS
 proxy로 실행한다. 로컬 기존+신규29/29과 actual pilot subject/cluster GET1회가 통과했고 mutation0이다. 다음은 제품 API로
