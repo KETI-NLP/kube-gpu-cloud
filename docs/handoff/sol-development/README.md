@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.422 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.423 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-head-v0423.md)/[검증](../../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
+
+CID 이전의 기존 source/session 정책을 같은 native inputs/lease·final bundle의 기존 head reader에 연결한다.
+첫 시도/부분 reader/claim bytes·member/factory를 보존하고 signed bootstrap source_policy·restore 검사를 재사용한다.
+head는 실행/fence/반환/정산 권위가 아니다. 새 source/키/대체 journal/회계·Unknown 변경은 없다.
+고정 source1,294·관련13파일 source/새 offline7제품31의존성 prefix 각각468/468·신규32 양쪽 통과·전체11,203은 수집만이다.
+628payload/module365·Ruff/format/mypy552·보호/history 통과다. TEST bridge·UUID parameter3개 raw ID 차이·예비 실패를 보존한다.
+이번 actual 접촉/rollout0이다. 마지막 image350/capsule416·v418 Unknown을 fresh 수용으로 표시하지 않는다.
+다음 original source/admission/S1·signed custody를 공식 GPU 기동 설정에서 공급 → CNI/native OS·actual GPU/반환/정산·멀티노드 → same P2→P3/RC다.
+GPU startup CLI·실제 GPU·첫 팀 배포판은 미완료이며 동일 승인 host 조합은 다시 묻지 않는다.
+
+**v0.422 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-metadata-v0422.md)/[검증](../../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
 

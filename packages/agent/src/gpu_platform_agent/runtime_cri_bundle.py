@@ -106,6 +106,8 @@ def create_cri_node(target, *, origin, handoff, factory, caller_scope=None):
                     bundle, original, original_factory
                 )
                 factory.pop("os_reader", None)
+                if native_inputs.allocation_head_inputs is not None:
+                    factory["head_reader"] = native_inputs.head_reader
                 origin.current()
             result = create_node(
                 bundle,

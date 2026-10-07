@@ -2,7 +2,17 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.422/schema062: [원래 GPU enrollment의 metadata 현재성](docs/design/runtime-gpu-host-metadata-v0422.md).
+현재 개발 v0.423/schema062: [원래 source/session의 최종 GPU bundle head 연결](docs/design/runtime-gpu-host-head-v0423.md).
+CID 이전 source 정책을 같은 원래 lease/native inputs·final OCI의 기존 head reader와 signed custody에 연결했다.
+member/factory·원문/ACK는 보존하며 새 source/키/대체 journal/회계·실행/fence/반환 권위는 만들지 않는다.
+관련13파일 source/새 offline7제품31의존성 prefix 각각468/468·신규32 양쪽 통과·전체11,203은 수집만이다.
+628payload/module365·정적/보호/history 통과다. 예비 실패·UUID parameter raw ID 차이를 보존한다.
+이번 actual 접촉/rollout/Unknown 변경0이다. GPU/정산·첫 배포판은 미완료다.
+[검증](docs/evidence/runtime-gpu-host-head-v0423-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 original source/S1·signed custody의 공식 GPU startup·CNI/native OS 연결 → actual GPU/반환/정산·멀티노드 → same P2→P3/RC다.
+GPU startup CLI는 metadata-only이며 같은 승인 host 조합은 다시 묻지 않는다.
+
+이력 개발 v0.422/schema062: [원래 GPU enrollment의 metadata 현재성](docs/design/runtime-gpu-host-metadata-v0422.md).
 같은 service/lease·원래 plan/receipt에서 현재 중앙 권한·actual Pod graph를 검증하며 metadata callback 의존을 줄인다.
 metadata allocation/source/deadline은 항상 false·launch는 fenced이며 native/fence/반환/회계 권위가 아니다.
 관련15파일 source/새 offline7제품31의존성 prefix 각각504/504·신규27 양쪽 통과·전체11,171는 수집만이다.

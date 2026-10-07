@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.422 원래 enrollment에서 pre-native 현재성을 연결
+## v0.423 원래 source 정책과 최종 head의 순환 의존 제거
+
+[설계](runtime-gpu-host-head-v0423.md)/[검증](../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
+
+CID/spec 이전에는 기존 outbox/transport·registration/session/max_age/clock만 선언한다.
+같은 원래 handoff가 최종 OCI를 제공한 뒤 기존 reader/claim/signed custody로 연결한다. fixture의 사전 final bundle에 의존하지 않는다.
+새 상태 권위/회계·source/키/대체 journal을 만들지 않으며 두 정책은 자동 선택/fallback하지 않고 거절한다.
+현재 host/scope/origin·원래 시도와 bytes 보존·raw/ACK/head·signed restore 정책은 유지한다.
+source/새 offline7제품31의존성 prefix 각각468/468·신규32 양쪽 통과·전체11,203은 수집만이다.
+예비/정적/helper 실패·UUID parameter3개 raw ID 차이를 보존한다. 실제 접촉/rollout/Unknown 변경0이다.
+다음 original source/S1·signed custody의 공식 startup 공급 → CNI/native OS·actual GPU/반환/정산·멀티노드 → same P2→P3/RC다.
+GPU startup CLI·첫 배포판은 미완료다. 같은 승인 조합은 재질문하지 않으며 fixture Known이나 새 tenant/project로 대체하지 않는다.
+
+## v0.422 이력 — 원래 enrollment에서 pre-native 현재성을 연결
 
 [설계](runtime-gpu-host-metadata-v0422.md)/[검증](../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
 

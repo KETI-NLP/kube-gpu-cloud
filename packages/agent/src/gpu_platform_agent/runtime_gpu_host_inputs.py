@@ -10,6 +10,10 @@ import os
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha
 
+from gpu_platform_agent.runtime_allocation_head import (
+    RuntimeAllocationHeadInputs,
+    RuntimeAllocationHeadReader,
+)
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
     OriginalGPUPlanCreationLease,
@@ -33,7 +37,18 @@ def check(value):
 
 
 class OriginalGPUHostNativeInputs:
-    def __init__(self, runtime, creation_lease, *, binary, binary_sha256, root, root_pin, manager):
+    def __init__(
+        self,
+        runtime,
+        creation_lease,
+        *,
+        binary,
+        binary_sha256,
+        root,
+        root_pin,
+        manager,
+        allocation_head_inputs=None,
+    ):
         check(type(runtime) is OriginalGPUHostRuntime)
         check(type(creation_lease) in {OriginalGPUCreationLease, OriginalGPUPlanCreationLease})
         check(creation_lease.owner is runtime.owner)
@@ -42,6 +57,11 @@ class OriginalGPUHostNativeInputs:
         path_parts(binary)
         path_parts(root)
         sha(binary_sha256)
+        check(
+            allocation_head_inputs is None
+            or type(allocation_head_inputs) is RuntimeAllocationHeadInputs
+        )
+        self.allocation_head_inputs = allocation_head_inputs
         self.runtime, self.lease = runtime, creation_lease
         self.controller, self.manager = runtime.owner.creator_identity, manager
         self.binary, self.binary_sha256, self.root, self.root_pin = (
@@ -65,6 +85,8 @@ class OriginalGPUHostNativeInputs:
         self.reader: InstalledGPUCurrent | None = None
         self.installation_pin: str | None = None
         self.reader_pin: InstalledGPUCurrent | None = None
+        self.head_reader: RuntimeAllocationHeadReader | None = None
+        self.head_reader_pin: RuntimeAllocationHeadReader | None = None
         self.current()
 
     def _policy(self):
@@ -78,6 +100,7 @@ class OriginalGPUHostNativeInputs:
             self.root,
             self.root_pin,
             self.pid,
+            (id(self.allocation_head_inputs), self.allocation_head_inputs),
         )
 
     def current(self):
@@ -87,6 +110,15 @@ class OriginalGPUHostNativeInputs:
         check(self.manager == self.runtime.host.manager.policy)
         check((None if self.target is None else self.target.sha256) == self.target_pin)
         check(self.attempted is self.attempted_pin and self.reader is self.reader_pin)
+        check(self.head_reader is self.head_reader_pin)
+        if self.allocation_head_inputs is not None:
+            self.allocation_head_inputs.current()
+            if self.head_reader is not None:
+                check(self.installation is not None)
+                assert self.installation is not None
+                self.allocation_head_inputs.matches(
+                    self.head_reader, self.installation.target.sha256
+                )
         check(
             (None if self.installation is None else digest(self.installation.record()))
             == self.installation_pin
@@ -106,6 +138,12 @@ class OriginalGPUHostNativeInputs:
 
         self.current()
         check(type(target) is RuntimeTarget and type(factory) is dict)
+        if self.allocation_head_inputs is not None:
+            check("head_reader" not in factory)  # Never pick between two source policies.
+            check(
+                self.allocation_head_inputs.remote.server
+                == factory["permission_remote"].transport.server
+            )
         check(target.spec_sha256 == "0" * 64)
         check(factory.get("gpu_native_inputs") is self)
         check(factory["creation_lease"] is self.lease)
@@ -184,4 +222,10 @@ class OriginalGPUHostNativeInputs:
             self.current()
             self.runtime.current()
             self.current()
+            if self.allocation_head_inputs is not None:
+                candidate_head = self.allocation_head_inputs.for_target(bundle.target)
+                self.current()
+                self.head_reader = self.head_reader_pin = candidate_head
+                self.runtime.current()
+                self.current()
             return self.reader

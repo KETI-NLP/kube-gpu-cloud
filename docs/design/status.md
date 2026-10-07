@@ -1,4 +1,35 @@
-# v0.422 현재 — 원래 GPU enrollment의 중앙·Pod metadata 현재성
+# v0.423 현재 — 원래 source/session의 최종 GPU bundle head 연결
+
+[설계](runtime-gpu-host-head-v0423.md)/[검증](../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
+
+기준 `98cecbf4a4127fff796133f4237eb781b6fb822c`/개발 v0.423/schema062.
+기존 outbox/연결·allocation HTTP transport·registration/session/max_age/clock을 CID 이전에 고정한다.
+같은 원래 host/native inputs/lease·승인된 incoming OCI에서 최종 target의 기존 head reader를 첫 claim 전에 구성한다.
+member/factory는 바꾸지 않고 기존 signed bootstrap의 source_policy와 restore 정책 검사를 재사용한다.
+원래 scope/origin·현재 host를 재검사하며 두 head 정책·입력 변경·quarantine·ACK 누락·foreign session은 거절한다.
+부분 시도/원래 reader/claim bytes는 보존한다. append/ACK 수리/positive cache/새 source/키/대체 journal/회계기는 없다.
+
+고정 source1,294·관련13파일 source **468 수집/실행/통과**·693.030초와 새 offline7제품31의존성 prefix
+동일 **468 수집/실행/통과**·690.871초·신규32 양쪽 통과다. 원래4 Popen씩 모두 terminal/JUnit·실패/오류/skip0이다.
+신규32 raw 사례 ID는 동일하다. 기존 head 시험의 import-time UUID parameter3개는 raw ID가 다르며,
+그 표기만 정규화한468 unique 사례가 같다. 양쪽 raw/JUnit을 보존하고 raw 전체 동일로 표시하지 않는다.
+제품 module365는 새 prefix·TEST dependency-site/peer repo import는 남는다. 628payload/current source·lock export/hash31이 같다.
+Ruff/format1,130/mypy552·보호63/11/45/native62/history·직전 private115 항목 대조가 통과했다.
+전체442파일 **11,203은 수집만**·전체 회귀 실행/통과0·공식 offline API/CLI/worker 여정 재실행0이다.
+예비28중25통과/3fixture실패·교정/기존 restore 추가32 통과를 보존하고 최종 수에 합산하지 않는다.
+예비 정적 지적·helper import 실패·중복 wheel 호출의 FileExists 거절도 기록했다. 원래 빌드는 종료/통과했고 덮어쓰기0이다.
+
+이번 actual cluster/host/GPU·pilot 제품 API/managed DB 접촉·mutation/rollout0·보존35DB 접촉0이다.
+마지막 image350/capsule416·v420 scope·v418 Unknown을 이번 fresh 수용으로 올리지 않는다. 기존 Unknown/Credit은 그대로다.
+head 현재성/signed metadata restore는 allocation/fence/물리 반환/whole-owner 복구/중앙 정산 권위가 아니다.
+
+다음 **P1-O3 공식 actual 기동 연결**: 구현한 head 선언과 원래 source/admission/S1·signed first/restore custody를
+닫힌 운영 설정에서 공급하고 canonical CNI/native OS·service startup에 연결한다. GPU startup CLI는 아직 metadata-only다.
+live7→legacy8 Known·gate만 채우는 객체·새 source/key/journal/tenant/project/SQL 우회를 만들지 않는다.
+이어 actual GPU/daemon·whole-owner 소실/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 동일 승인 host 조합은 다시 묻지 않는다. v419 최초 pre-builder 거절의 원인은 여전히 미확정이다.
+
+# v0.422 이력 — 원래 GPU enrollment의 중앙·Pod metadata 현재성
 
 [설계](runtime-gpu-host-metadata-v0422.md)/[검증](../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
 

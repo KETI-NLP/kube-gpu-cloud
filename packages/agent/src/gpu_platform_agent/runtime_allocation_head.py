@@ -6,7 +6,8 @@ reads are observations, not a distributed lock or independently granted devices.
 """
 
 import os
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
 from gpu_platform_evidence import canonical, digest
@@ -15,6 +16,7 @@ from gpu_platform_evidence.node_observation import uuid
 from gpu_platform_evidence.runtime_allocation import INTENT
 
 from gpu_platform_agent.allocation_outbox import AllocationOutbox, decode
+from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
 
 
@@ -40,6 +42,85 @@ class AllocationHead:
     snapshot_sha256: str
     envelope_sha256: str
     receipt_sha256: str
+
+
+@dataclass(frozen=True, repr=False)
+class RuntimeAllocationHeadInputs:
+    """Original borrowed source/session policy declared before CID/spec exist.
+
+    No source/key/outbox creation or close, append/ACK repair or positive state.
+    The creator serializes readers and cooperating writers with existing custody;
+    cross-thread use requires its original outbox's threadsafe opt-in. Credential
+    rotation at the same pinned origin is allowed, transport substitution is not.
+    """
+
+    box: AllocationOutbox
+    remote: AuthorityRemote
+    registration_sha256: str
+    session_id: str
+    max_age: timedelta
+    clock: Callable[[], datetime] = lambda: datetime.now(UTC)
+    _pid: int = field(init=False, repr=False)
+    _connection: object = field(init=False, repr=False)
+    _http: object = field(init=False, repr=False)
+    _server: str = field(init=False, repr=False)
+
+    def __post_init__(self):
+        check(type(self.box) is AllocationOutbox and type(self.remote) is AuthorityRemote)
+        check(self.remote.kind == "allocation")
+        uuid(self.session_id)
+        check(type(self.max_age) is timedelta and timedelta(0) < self.max_age)
+        check(self.max_age // timedelta(microseconds=1) < 2**63 and callable(self.clock))
+        object.__setattr__(self, "_pid", os.getpid())
+        object.__setattr__(self, "_connection", self.box.c)
+        object.__setattr__(self, "_http", self.remote.http)
+        object.__setattr__(self, "_server", self.remote.server)
+        self.current()
+
+    def current(self):
+        check(os.getpid() == self._pid and self.box.c is self._connection)
+        check(self.remote.kind == "allocation" and self.remote.server == self._server)
+        check(self.remote.http is self._http)
+        check(digest(self.box.registered) == self.registration_sha256)
+
+    def for_target(self, target):
+        """Existing reader for the SAME final handoff; not a head observation."""
+        self.current()
+        check(type(target) is RuntimeTarget and target.spec_sha256 != "0" * 64)
+        check(target.allocation_binding_profile == INTENT)
+        check(
+            self.box.registered["registration"]["scope"]
+            == {
+                "cluster_uid": target.scope.cluster_uid,
+                "node_uid": target.scope.node_uid,
+                "boot_id": target.scope.boot_id,
+            }
+        )
+        reader = RuntimeAllocationHeadReader(
+            self.box,
+            self.remote,
+            target,
+            registration_sha256=self.registration_sha256,
+            session_id=self.session_id,
+            max_age=self.max_age,
+            clock=self.clock,
+            pending=True,
+        )
+        self.matches(reader, target.sha256)
+        return reader
+
+    def matches(self, reader, target_sha256):
+        self.current()
+        check(type(reader) is RuntimeAllocationHeadReader)
+        check(
+            reader.box is self.box and reader.remote is self.remote and reader.clock is self.clock
+        )
+        check(
+            reader.target_sha256 == target_sha256
+            and reader.registration_sha256 == self.registration_sha256
+            and reader.session_id == self.session_id
+            and reader.max_age == self.max_age
+        )
 
 
 class RuntimeAllocationHeadReader:

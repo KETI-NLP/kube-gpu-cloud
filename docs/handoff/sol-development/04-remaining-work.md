@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.422 우선 진행
+## v0.423 우선 진행
+
+[설계](../../design/runtime-gpu-host-head-v0423.md)/[검증](../../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
+
+CID 이전의 원래 outbox/transport·registration/session/max_age/clock 선언을 같은 final bundle의 기존 head reader에 연결했다.
+same native inputs/lease의 첫 시도를 보존하고 기존 claim/journal/signed bootstrap source_policy·restore 검사를 재사용한다.
+head로 source 생성/ACK 수리·실행/fence/반환/정산 권위를 만들지 않는다. 두 정책·변경·유실은 거절한다.
+관련13파일 source/새7제품31의존성 prefix 각각468/468·신규32 양쪽 통과·전체11,203은 수집만이다.
+628payload/module365·정적/보호/history 통과다. UUID parameter3개의 raw ID 차이·예비 실패도 보존한다.
+이번 실제 접촉/rollout/Unknown 변경0이다. typed head 연결을 공식 CLI/actual GPU 수용 완료로 올리지 않는다.
+
+1. **P1-O3 공식 actual 기동 연결:** head 선언과 원래 source/admission/S1·signed first/restore custody를 운영 설정에서 읽어
+   기존 service를 시작하고 canonical CNI/native OS에 연결한다. GPU startup CLI는 metadata-only다.
+   node 초기 metadata와 적격 user LWS 조건을 분리한다. live7/legacy8 Known·새 key/journal·tenant/project/SQL 우회를 하지 않는다.
+2. **actual P1 GPU:** daemon/whole-owner 소실·독립 집행·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+
+첫 배포판은 미완료다. 마지막 image350/capsule416과 개발423을 구분하며 동일 승인 host 조합은 다시 묻지 않는다.
+
+## v0.422 이력
 
 [설계](../../design/runtime-gpu-host-metadata-v0422.md)/[검증](../../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
 
