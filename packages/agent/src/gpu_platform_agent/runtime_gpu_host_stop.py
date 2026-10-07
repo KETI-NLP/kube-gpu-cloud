@@ -211,7 +211,7 @@ def main(argv=None):
     from gpu_platform_agent.nri_s1_pilot_admission import _private_json
     from gpu_platform_agent.runtime_cri_peer import ShimIdentity
     from gpu_platform_agent.runtime_gpu_host_plan import from_record
-    from gpu_platform_agent.runtime_gpu_host_runtime import _configured
+    from gpu_platform_agent.runtime_gpu_host_runtime import _configured, _journal_inputs
     from gpu_platform_agent.systemd_private_manager import PrivateManagerPolicy
 
     argv = sys.argv[1:] if argv is None else argv
@@ -243,7 +243,7 @@ def main(argv=None):
         pin = custody()
         journal.close()
         check(custody() == pin)
-        journal = S1InstallJournal(**value["journal"])
+        journal = S1InstallJournal(**_journal_inputs(value))
         check(custody() == pin and journal.header == header and journal.host_status() == snapshot)
         original = from_record(record)
         plan = GPUHostRecoveryPlan(original, ShimIdentity.inspect_kernel(os.getpid()))

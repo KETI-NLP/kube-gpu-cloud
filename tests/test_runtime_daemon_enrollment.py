@@ -112,6 +112,7 @@ def enrollment_setup(
                     # TEST host/PID1/S1 projection only. Transport, original
                     # store receipt, creator/daemon handles and member are real.
                     host = object.__new__(OriginalGPUHostInstaller)
+                    host.bootstrap = host.bootstrap_pin = None  # Explicit legacy TEST host.
                     host._current = lambda: None
                     host.plan = SimpleNamespace(scope=coordinator.scope, sha256="d" * 64)
                     host.journal = object()

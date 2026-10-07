@@ -32,10 +32,21 @@ class _Pending(Exception):
 
 
 class OriginalGPUHostInstaller:
-    def __init__(self, journal, manager, *, timeout=5):
+    def __init__(self, journal, manager, *, timeout=5, bootstrap=None):
         check(type(journal) is S1InstallJournal and not journal.read_only)
         check(type(manager) is PrivateSystemdManager and type(manager.plan) is GPUHostPlan)
         check(type(timeout) in {int, float} and 0 < timeout <= 5)
+        from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
+
+        if "host_bootstrap" in journal.header:
+            check(type(bootstrap) is OriginalGPUNodeBootstrap)
+            check(bootstrap.declared == journal.header["host_bootstrap"])
+            check(manager.policy.manager_sha256 == bootstrap.declared["manager"]["manager_sha256"])
+            check(manager.policy.library == bootstrap.declared["manager"]["library"])
+            check(manager.policy.library_sha256 == bootstrap.declared["manager"]["library_sha256"])
+        else:
+            check(bootstrap is None)
+        self.bootstrap = self.bootstrap_pin = bootstrap
         self.journal, self.manager, self.plan = journal, manager, manager.plan
         self.pid, self.timeout, self.lock = os.getpid(), timeout, threading.RLock()
         self.groups = {}
@@ -51,6 +62,9 @@ class OriginalGPUHostInstaller:
             self.namespace,
         )
         self._current()
+        if self.bootstrap is not None:
+            self.bootstrap.current()
+            self._current()
         with opened("/sys/fs/cgroup", directory=True) as fd:
             original = CgroupIdentity.read(fd)
         check(original.inode == 1)
@@ -71,6 +85,9 @@ class OriginalGPUHostInstaller:
             )
         )
         check(self.manager.plan is self.plan)
+        check(self.bootstrap is self.bootstrap_pin)
+        if self.bootstrap is not None:
+            check(self.bootstrap.declared == self.journal.header["host_bootstrap"])
         validate(self.plan.record(), self.journal.header)
         check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
         check(
@@ -175,8 +192,15 @@ class OriginalGPUHostInstaller:
             if role == "creator":
                 check(status.get("parent", {}).get("response") is not None)
                 self._metadata("parent", retained=status["parent"]["response"])
+            if self.bootstrap is not None:
+                self.bootstrap.current()
+                self._current()
+                check(ShimIdentity.inspect_kernel(self.pid) == self.plan.controller)
             check(self.journal.begin_host_install(self.plan.record(), role) == "IntentDurable")
             self._current()  # Durable intent can never outrun fresh original peer checks.
+            if self.bootstrap is not None:
+                self.bootstrap.current()
+                self._current()
             self.manager._start_gpu_host_unit(role)  # PID1 atomic new transient unit, mode=fail.
             result = self._wait(role)
             check(

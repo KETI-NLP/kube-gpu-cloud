@@ -76,6 +76,8 @@ def event(value, host, header):
     shape(value, "phase plan request response")
     validate(value["plan"], header)
     declared = request(value["request"])
+    if "host_bootstrap" in header:
+        check(declared == header["host_bootstrap"]["daemon"])
     check(host.get("creator", {}).get("response") is not None)
     check(all(s["plan"] == value["plan"] for s in host.values()))
     if phase == "HostDaemonIntent":

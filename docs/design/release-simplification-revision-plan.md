@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.427 원래 실행 연결을 명시적 운영 CLI에 통합
+## v0.428 node 초기 설치와 user 실행, 생성과 원래 응답 조건 분리
+
+[설계](runtime-gpu-node-bootstrap-v0428.md)/[검증](../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
+
+legacy observer 8/10 CREATE가 unrelated node 기동을 막던 결합을 명시 node-bootstrap과 기존 S1 엔진으로 분리했다.
+live7/legacy8 Known·새 source/key·새 상태 권위/회계·기존 Unknown/Credit 우회는 없다.
+새 unit/daemon 효과는 현재 scope/subject/access를 다시 검사하되 이미 받은 원래 응답과 Owned 조회/정리를 막지 않는다.
+이전 bootstrap 허가는 현재 user LWS·source/head/signed custody·중앙/native GPU 권한을 대신하지 않는다.
+strict self-review kind/spec·private token FD·opaque identity·불변 이력/CAS와 legacy wire를 유지한다.
+관련 source/새7제품31의존성 prefix 각각703/703·신규64 양쪽 통과·전체11,480은 수집만이다.
+초기605/636·22실패/9오류를 보존하고 원래8 Popen 종료 뒤 TEST fixture3곳과 경계 검사를 교정해 최종본을 다시 검증했다.
+actual host metadata와 최종 새 설치 제품의 실제 TLS/scope는 확인했지만 host/GPU/DB/cluster resource 변경0이다.
+다음 같은 승인 pilot의 actual 최초 node 기동·동일 시도 실패/Owned 종료 → 적격 original source/custody·GPU/독립 fence/
+반환/정산·멀티노드 → same P2→P3/RC/최종 전체 회귀다. 첫 배포판은 미완료이며 같은 host 승인은 재질문하지 않는다.
+
+## v0.427 이력 — 원래 실행 연결을 명시적 운영 CLI에 통합
 
 [설계](runtime-gpu-host-execution-v0427.md)/[검증](../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
 

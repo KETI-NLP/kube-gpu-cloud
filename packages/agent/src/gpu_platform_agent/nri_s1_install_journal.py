@@ -65,13 +65,36 @@ class S1InstallJournal:
         admission_receipt_sha256=None,
         admission_expected_subject=None,
         read_only=False,
+        host_bootstrap=None,
     ):
         check(type(read_only) is bool, "S1InstallReadOnlyInvalid")
-        registration(registered)
-        node_name = (
-            pilot_scope(pilot_target, registered)[2] if pilot_target is not None else "workstation1"
-        )
-        review = review_candidate(items, registered, node_name=node_name, pilot_target=pilot_target)
+        if host_bootstrap is not None:
+            from gpu_platform_agent.runtime_gpu_host_bootstrap import declaration
+
+            host_bootstrap = declaration(host_bootstrap)
+            check(
+                registered
+                is items
+                is pilot_target
+                is admission_receipt_sha256
+                is admission_expected_subject
+                is None,
+                "S1HostBootstrapCannotAdoptObserver",
+            )
+            scope = host_bootstrap["target"]
+            items = []
+            review = {"manifest_digest": digest(host_bootstrap)}
+        else:
+            registration(registered)
+            node_name = (
+                pilot_scope(pilot_target, registered)[2]
+                if pilot_target is not None
+                else "workstation1"
+            )
+            review = review_candidate(
+                items, registered, node_name=node_name, pilot_target=pilot_target
+            )
+            scope = registered["registration"]["scope"]
         _uuid(attempt_id)
         self.candidate_items = copy.deepcopy(items)
         self.items = sorted(
@@ -79,7 +102,6 @@ class S1InstallJournal:
             key=lambda row: (CREATE_ORDER[row["kind"]], row["metadata"]["name"]),
         )
         self.rows = {_identity(row): row for row in self.items}
-        scope = registered["registration"]["scope"]
         self.header = {
             "attempt_id": attempt_id,
             "manifest_digest": review["manifest_digest"],
@@ -87,6 +109,8 @@ class S1InstallJournal:
             "node_uid": scope["node_uid"],
             "boot_id": scope["boot_id"],
         }
+        if host_bootstrap is not None:
+            self.header["host_bootstrap"] = host_bootstrap
         if pilot_target is not None:
             self.header["pilot_target_digest"] = digest(pilot_target)
             self.header["preexisting_namespace_uids"] = review["preexisting_namespace_uids"]
@@ -137,6 +161,8 @@ class S1InstallJournal:
             admission_receipt_sha256=admission_receipt_sha256,
             admission_expected_subject=admission_expected_subject,
         )
+        if host_bootstrap is not None:
+            self.read_view_args.update(items=None, host_bootstrap=host_bootstrap)
         self.read_view_pin = (digest(self.read_view_args), digest(self.header), self._file_pin())
         database = path.as_uri() + "?mode=ro" if read_only else path
         self.c = sqlite3.connect(database, timeout=5, isolation_level=None, uri=read_only)
@@ -223,6 +249,17 @@ class S1InstallJournal:
             == [(canonical(self.header).decode(),)],
             "S1InstallScopeChanged",
         )
+        if "host_bootstrap" in self.header:
+            from gpu_platform_agent.runtime_gpu_host_bootstrap import declaration
+
+            bootstrap = declaration(self.header["host_bootstrap"])
+            check(
+                self.items == self.candidate_items == []
+                and self.rows == {}
+                and self.registered is self.pilot_target is None
+                and digest(bootstrap) == self.header["manifest_digest"],
+                "S1HostBootstrapChanged",
+            )
         states: dict[tuple, dict] = {}
         host: dict[str, dict] = {}
         previous = ZERO
@@ -295,8 +332,8 @@ class S1InstallJournal:
                 )
                 role, plan = event["operation"], event["plan"]
                 validate(plan, self.header)
-                check(role in ROLES and len(states) == len(self.items), "S1HostOrderInvalid")
-                check(all(s["response"] is not None for s in states.values()), "S1HostOrderInvalid")
+                check(role in ROLES, "S1HostOrderInvalid")
+                self._host_prerequisites(states)
                 check(
                     not host or all(s["plan"] == plan for s in host.values()), "S1HostPlanChanged"
                 )
@@ -370,7 +407,23 @@ class S1InstallJournal:
             "allocation_authority_verified": False,
             "physical_release_verified": False,
             "settlement_authorized": False,
+            **(
+                {"node_bootstrap_only": True, "observer_create_verified": False}
+                if "host_bootstrap" in self.header
+                else {}
+            ),
         }
+
+    def _host_prerequisites(self, states):
+        if "host_bootstrap" in self.header:
+            # Explicit, independently bound node profile, NOT all([]) authority.
+            check(not states and not self.items, "S1HostBootstrapCannotAdoptObserver")
+        else:
+            check(
+                len(states) == len(self.items)
+                and all(s["response"] is not None for s in states.values()),
+                "S1HostKubeIncomplete",
+            )
 
     @staticmethod
     def _host_unknown(host):
@@ -648,11 +701,7 @@ class S1InstallJournal:
         self.c.execute("BEGIN IMMEDIATE")
         try:
             states, host, head = self._validate_full()
-            check(
-                len(states) == len(self.items)
-                and all(s["response"] is not None for s in states.values()),
-                "S1HostKubeIncomplete",
-            )
+            self._host_prerequisites(states)
             check(not host or all(s["plan"] == plan for s in host.values()), "S1HostPlanChanged")
             old = host.get(role)
             if known:
@@ -850,6 +899,7 @@ class S1InstallJournal:
 
     def rollback_review(self):
         """Feed retained responses to existing unapproved UID rollback reviewer."""
+        check("host_bootstrap" not in self.header, "S1HostBootstrapNotObserverRollback")
         states, host, _ = self._validate_full()
         check(not host, "S1HostCleanupRequired")
         claim_keys = ("attempt_id", "manifest_digest", "cluster_uid", "node_uid", "boot_id")

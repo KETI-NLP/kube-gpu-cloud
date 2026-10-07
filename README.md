@@ -2,7 +2,17 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.427/schema062: [원래 GPU host 실행의 명시적 기동](docs/design/runtime-gpu-host-execution-v0427.md).
+현재 개발 v0.428/schema062: [node 초기 기동과 observer/user 실행 조건 분리](docs/design/runtime-gpu-node-bootstrap-v0428.md).
+명시 node-bootstrap/startup v4에서 기존 S1 엔진·현재 TLS/권한/UID/boot·token FD·원래 전송 신원을 재사용한다.
+legacy CREATE·닫힌 live7을 채택하지 않고 생성 효과와 원래 응답/Owned 정리를 분리하며 중앙/native/회계 경계를 유지한다.
+관련21파일 source/새7제품31의존성 prefix 각각703/703·신규64 양쪽 통과·전체11,480은 수집만이다.
+631payload/module385·정적/보호/history 통과·초기 실패/진단 별도 보존이다.
+actual 두 node/API350·host/pin을 RO 대조하고 최종 새 설치 제품의 실제 scope 검사를 통과했지만 host/GPU 기동은0이다.
+[검증](docs/evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 같은 승인 pilot의 actual node 최초 기동·응답 유실/Owned 종료 → 적격 원래 source/custody·GPU/독립 fence/반환/정산·멀티노드
+→ same P2→P3/RC/최종 전체 회귀다. 첫 배포판은 미완료이며 같은 host 승인은 다시 묻지 않는다.
+
+이력 개발 v0.427/schema062: [원래 GPU host 실행의 명시적 기동](docs/design/runtime-gpu-host-execution-v0427.md).
 닫힌 execution/startup 설정에서 원래 source·별도 운영자 자격·same owner/lease/service/native와 Sandbox→Create→Start RPC를 연결한다.
 기존 metadata 명령은 유지하며 단일 시도·부분 보존·동일 worker 재시작·중앙/native/CRI/mount 검사와 Owned cleanup을 유지한다.
 관련22파일 source/새 offline7제품31의존성 prefix 각각776/776·신규110 양쪽 통과·전체11,416은 수집만이다.

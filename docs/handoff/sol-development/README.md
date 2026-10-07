@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.427 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.428 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-node-bootstrap-v0428.md)/[검증](../../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
+
+명시 node-bootstrap과 기존 S1 엔진으로 node 초기 기동을 observer CREATE·user 실행 조건과 분리했다.
+현재 TLS/subject/access/UID/boot·private token FD·원래 opaque 포트를 검사하고 새 효과/원래 응답/Owned 정리를 구분한다.
+legacy wire·중앙/native·source/head/signed custody·회계/Unknown은 유지한다. 새 source/key/회계기는 없다.
+관련21파일 source/새7제품31의존성 prefix 각각703/703·신규64 양쪽 통과·전체11,480은 수집만이다.
+631payload/module385·정적/보호/history 통과·초기605/636·22실패/9오류와 예비 진단을 별도 보존했다.
+두 actual node/API350·host 실행물/pin을 RO 확인하고 최종 새 설치 제품의 실제 scope/권한 검사를 통과했다.
+host RO exec5·resource/host mutation·host unit/daemon/GPU·제품 API/DB·rollout0이며 첫 배포판은 미완료다.
+다음 같은 승인 pilot의 actual 최초 node 기동·동일 시도 실패/Owned 종료 → 적격 원래 source/custody·GPU/독립 fence/
+반환/정산·멀티노드 → same P2→P3/RC/최종 전체 회귀다. 같은 host 승인은 다시 묻지 않는다.
+CNI NET_ADMIN/NET_RAW는 별도 승인과 대조한다. v418 Unknown은 이번 재조회/변경하지 않았고 v419 원인은 미확정이다.
+
+**v0.427 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-execution-v0427.md)/[검증](../../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
 

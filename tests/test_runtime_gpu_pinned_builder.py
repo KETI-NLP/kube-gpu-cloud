@@ -24,6 +24,7 @@ def config(tmp_path, monkeypatch):
         DirectoryPin, "matches", lambda self, fd: matches(pin if self == root else self, fd)
     )
     host = object.__new__(OriginalGPUHostInstaller)
+    host.bootstrap = host.bootstrap_pin = None  # Explicit legacy TEST host.
     host.plan = SimpleNamespace(sha256="a" * 64, scope=object())
     host.journal = object()
     host._current = lambda: None  # TEST only; no original host admission proof.

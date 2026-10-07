@@ -41,6 +41,7 @@ setup = fixture.setup
 def native(setup, monkeypatch, tmp_path):
     s = setup
     host = object.__new__(OriginalGPUHostInstaller)
+    host.bootstrap = host.bootstrap_pin = None  # Explicit legacy TEST host.
     host.journal, host.plan = retained(tmp_path, s.owner.scope, s.owner.creator_identity)
     host.manager = SimpleNamespace(peer=s.installer.host_init)
     host.root, host.groups = s.root, {"parent": s.parent}

@@ -28,6 +28,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
 STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v2"
 EXECUTION_STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v3"
+BOOTSTRAP_STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v4"
 
 
 def _link_pin_inputs(directory, pin, *, current):
@@ -59,25 +60,48 @@ def _startup_inputs(value):
     # Detach before any journal/manager/filesystem I/O. A caller mutation cannot
     # silently substitute a new declaration after the first validation.
     value = json.loads(canonical(value))
+    v4 = type(value) is dict and value.get("profile") == BOOTSTRAP_STARTUP_PROFILE
     v3 = type(value) is dict and value.get("profile") == EXECUTION_STARTUP_PROFILE
     v2 = type(value) is dict and value.get("profile") == STARTUP_PROFILE
     shape(
         value,
         "journal manager daemon"
-        + (" profile link_pin" if v2 or v3 else "")
-        + (" execution" if v3 else ""),
+        + (" profile link_pin" if v2 or v3 or v4 else "")
+        + (" execution" if v3 or v4 else "")
+        + (" bootstrap_credentials" if v4 else ""),
     )
-    shape(
-        value["journal"],
-        "directory registered items attempt_id pilot_target admission_receipt_sha256 admission_expected_subject",
-    )
+    if v4:
+        from gpu_platform_agent.runtime_gpu_host_bootstrap import declaration, transport_inputs
+
+        shape(value["journal"], "directory attempt_id host_bootstrap")
+        path_parts(value["journal"]["directory"])
+        from gpu_platform_evidence.node_observation import uuid
+
+        uuid(value["journal"]["attempt_id"])
+        bootstrap = declaration(value["journal"]["host_bootstrap"])
+        value["journal"]["host_bootstrap"] = bootstrap
+        check(all(value[k] == bootstrap[k] for k in ("manager", "daemon", "link_pin")))
+        value["bootstrap_credentials"] = transport_inputs(value["bootstrap_credentials"], bootstrap)
+    else:
+        shape(
+            value["journal"],
+            "directory registered items attempt_id pilot_target admission_receipt_sha256 admission_expected_subject",
+        )
     shape(value["manager"], "manager_sha256 library library_sha256")
     request(value["daemon"])
     options = {}
-    if v3:
+    if v3 or (v4 and value["execution"] is not None):
         from gpu_platform_agent.runtime_gpu_host_execution import inputs as execution_inputs
 
         value["execution"] = execution_inputs(value["execution"])
+        if v4:
+            from gpu_platform_agent.runtime_gpu_host_execution import _target
+
+            bootstrap_target = value["journal"]["host_bootstrap"]["target"]
+            scope = asdict(_target(value["execution"]).scope)
+            check(
+                all(scope[k] == bootstrap_target[k] for k in ("cluster_uid", "node_uid", "boot_id"))
+            )
         check(value["daemon"]["execution_profile"] == "rootful-cni-v1")
         check(
             value["execution"]["rpc"]["path"]
@@ -86,7 +110,7 @@ def _startup_inputs(value):
         check(
             value["execution"]["network"]["directory"] == value["daemon"]["prefix"] + "/state/netns"
         )
-    if v2 or v3:
+    if v2 or v3 or v4:
         shape(value["link_pin"], "directory directory_pin")
         shape(value["link_pin"]["directory_pin"], "device inode owner mode")
         options = _link_pin_inputs(
@@ -101,6 +125,15 @@ class OriginalGPUHostRuntime:
     def __init__(self, host, *, link_pin_directory=None, link_pin_directory_pin=None):
         check(type(host) is OriginalGPUHostInstaller)
         host._current()
+        if host.bootstrap is not None:
+            check(link_pin_directory_pin is not None)
+            check(
+                host.bootstrap.declared["link_pin"]
+                == {
+                    "directory": link_pin_directory,
+                    "directory_pin": asdict(link_pin_directory_pin),
+                }
+            )
         _link_pin_inputs(link_pin_directory, link_pin_directory_pin, current=True)
         # Trusted destination BEFORE member/factory construction. No mount or
         # directory creation here. The exact member binding arrives later.
@@ -194,6 +227,9 @@ class OriginalGPUHostRuntime:
             self.process_pin = self.creator, self.process, canonical(self.request)
             check(self._event("HostDaemonIntent") == "IntentDurable")
             self.host._current()  # Fresh peer/view after durable intent, before spawn.
+            if self.host.bootstrap is not None:
+                self.host.bootstrap.current()
+                self.host._current()
             child = self.process.start()
             self.host._current()
             value = json.loads(canonical({"daemon": asdict(child.inspect())}))
@@ -527,6 +563,14 @@ class OriginalGPUHostRuntime:
             # Borrowed host/journal/manager and actual host units remain retained.
 
 
+def _journal_inputs(value):
+    """Same closed startup -> same S1 arguments for startup AND owned cleanup."""
+    args = dict(value["journal"])
+    if value.get("profile") == BOOTSTRAP_STARTUP_PROFILE:
+        args.update(registered=None, items=None)
+    return args
+
+
 def _configured(value, *, readonly):
     """Closed independently supplied installation file, never HTTP/tenant input."""
     from gpu_platform_evidence.allocation_lifecycle import NodeScope
@@ -547,7 +591,16 @@ def _configured(value, *, readonly):
         _link_pin_inputs(
             options["link_pin_directory"], options["link_pin_directory_pin"], current=True
         )
-    args = dict(value["journal"])
+    args = _journal_inputs(value)
+    bootstrap = None
+    if value.get("profile") == BOOTSTRAP_STARTUP_PROFILE:
+        if not readonly:
+            from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
+
+            # Scope/subject/access before even opening the writable host store.
+            bootstrap = OriginalGPUNodeBootstrap(
+                args["host_bootstrap"], value["bootstrap_credentials"]
+            )
     journal = S1InstallJournal(**args, read_only=readonly)
     manager = host = None
     try:
@@ -564,7 +617,9 @@ def _configured(value, *, readonly):
         )
         policy = PrivateManagerPolicy(original=original, **value["manager"])
         manager = PrivateSystemdManager(plan, policy)
-        host = OriginalGPUHostInstaller(journal, manager)
+        host = OriginalGPUHostInstaller(
+            journal, manager, **({"bootstrap": bootstrap} if bootstrap is not None else {})
+        )
         inputs = dict(value["daemon"])
         inputs["prefix_pin"] = DirectoryPin(**inputs["prefix_pin"])
         return journal, manager, host, inputs
@@ -592,7 +647,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3 original services/RPC; routing is not GPU authority"
+            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing is not GPU authority"
         )
         return 0
     journal = manager = host = runtime = execution = None
@@ -601,14 +656,28 @@ def main(argv=None):
         check(
             type(argv) is list
             and len(argv) == 2
-            and argv[0] in {"--inspect", "--serve", "--inspect-execution", "--serve-execution"}
+            and argv[0]
+            in {
+                "--inspect",
+                "--serve",
+                "--inspect-execution",
+                "--serve-execution",
+                "--inspect-bootstrap",
+                "--serve-bootstrap",
+            }
         )
         execution_mode = argv[0].endswith("-execution")
+        bootstrap_mode = argv[0].endswith("-bootstrap")
         value, options = _startup_inputs(
-            _private_json(argv[1], 1048576 if execution_mode else 131072, "original host startup")
+            _private_json(
+                argv[1],
+                1048576 if execution_mode or bootstrap_mode else 131072,
+                "original host startup",
+            )
         )
         check((value.get("profile") == EXECUTION_STARTUP_PROFILE) is execution_mode)
-        readonly = argv[0] in {"--inspect", "--inspect-execution"}
+        check((value.get("profile") == BOOTSTRAP_STARTUP_PROFILE) is bootstrap_mode)
+        readonly = argv[0] in {"--inspect", "--inspect-execution", "--inspect-bootstrap"}
         journal, manager, host, inputs = _configured(value, readonly=readonly)
         if readonly:
             print(json.dumps(journal.host_status()))
@@ -617,7 +686,9 @@ def main(argv=None):
         for sig in (signal.SIGINT, signal.SIGTERM):
             previous[sig] = signal.signal(sig, lambda *_: stop.set())
         runtime = OriginalGPUHostRuntime(host, **options)
-        if value.get("profile") == EXECUTION_STARTUP_PROFILE:
+        if value.get("profile") == EXECUTION_STARTUP_PROFILE or (
+            bootstrap_mode and value["execution"] is not None
+        ):
             from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
 
             execution = OriginalGPUHostExecution(runtime, value["execution"])

@@ -1,4 +1,39 @@
-# v0.427 현재 — 원래 GPU host 실행을 명시적 CLI로 연결
+# v0.428 현재 — node 초기 기동과 observer/user 실행 조건 분리
+
+[설계](runtime-gpu-node-bootstrap-v0428.md)/[검증](../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
+
+기준 `85ec03c342ef8329249bcdedfeb05cfe064d22fe`/개발 v0.428/schema062.
+명시 node-bootstrap v1/startup v4와 --serve-bootstrap/--inspect-bootstrap을 기존 S1 불변 이벤트 엔진에 연결했다.
+legacy observer 8/10 CREATE와 이미 닫힌 live7을 채택하지 않고 현재 node 설치와 적격 user 실행 조건을 분리한다.
+현재 TLS·운영자·create-Pod 권한·UID/boot·private token FD·opaque 전송 신원을 검사하며 새 source/key/회계기는 없다.
+새 unit/daemon 효과 직전에 권한을 재검사하되 원래 응답 기록·Known 조회·Owned 정리는 새 bootstrap 허가가 아니다.
+기존 v1/v2/v3 wire·user LWS/source/head/signed custody·중앙/native·claims/CAS/회계 경계를 유지한다.
+
+고정 source1,307·관련21파일 source **703 수집/실행/통과**·799.984초와 새 offline7제품31의존성 prefix
+동일 **703 수집/실행/통과**·799.174초·신규64 양쪽 통과다. raw 사례 ID가 같고 원래4 Popen씩 모두 terminal/JUnit·실패/오류/skip0이다.
+631payload·제품 module385 새 prefix·Ruff/format1,143/mypy555·보호63/11/45/native62/history·직전 private136 대조가 통과했다.
+TEST dependency/peer import는 남으며 all-child wheel-only 공식 사용자 여정은 아니다. 별도 -I 제품 import는 bridge 없이 통과했다.
+전체452파일 **11,480은 수집만**·전체 회귀 실행/통과0·공식 offline 사용자 여정 재실행0이다.
+초기 양쪽636 중605 통과/22 실패/9 오류는 생성자 우회 TEST 필드 누락이다. 원래8 Popen 모두 종료 뒤 fixture3곳을 교정하고
+strict 자기 심사 응답·원래 opaque 신원·생성/원래 응답 조건과 관련 경쟁을 보강해 최종 소스/설치본을 다시 검증했다.
+예비 fixture/FD 투영·타입·format·환경/증거 추출 진단과 원문/JUnit은 보존하며 최종 수에 합산하지 않는다.
+
+actual 두 node UID·boot/Ready/helper·API350·namespace/LWS를 RO 재확인했다.
+host RO exec5(성공4/초기 공개 바이너리 한도 진단1)로 기존 capsule/PID1/libsystemd/hash·원래 bpffs pin 및 source/custody metadata를 확인했다.
+최종 새 설치 제품에서 TEST bridge 없이 실제 TLS·subject·self-review kind/spec·token FD·scope 검사를 두 node에서 다시 통과했다.
+이는 host unit/daemon/CNI/GPU 기동 수용이 아니다. scope port가 host 실행물을 재열었다고 보고하지 않는다.
+resource/host mutation·host unit/daemon 시작·GPU/native·제품 API/managed DB·rollout·보존35DB 접촉0이다.
+capsule416과 부재한 runtime-custody/daemon-supply, v418 Unknown은 fresh user 실행 수용이 아니다. 원래 Unknown은 이번 재조회/변경하지 않았다.
+socket/관측 원문/ACK/LWS 부재/metadata 응답은 allocation/fence/물리 반환/정산 권위가 아니다.
+
+다음 **P1-O3 actual node-bootstrap 최초 기동**: 같은 승인 pilot에서 고정 소스 설치물·자격 목적지와 원래 scope/pin을 연결하고
+HostIntent→SELF/PID1→daemon·응답 유실/동일 시도 실패·Owned 종료를 실제 검증한다.
+이어 적격 원래 source/session·signed first/restore custody/user 실행 → actual GPU/whole-owner/독립 fence/전체 반환/
+기존 중앙 적격 비영 정산·지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료다. 같은 host 조합 승인은 다시 묻지 않고 CNI NET_ADMIN/NET_RAW는 별도 승인과 대조한다.
+v419 최초 pre-builder 거절 원인은 여전히 미확정이다.
+
+# v0.427 이력 — 원래 GPU host 실행을 명시적 CLI로 연결
 
 [설계](runtime-gpu-host-execution-v0427.md)/[검증](../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
 

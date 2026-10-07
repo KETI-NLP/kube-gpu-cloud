@@ -1,6 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.427 우선 진행
+## v0.428 우선 진행
+
+[설계](../../design/runtime-gpu-node-bootstrap-v0428.md)/[검증](../../evidence/runtime-gpu-node-bootstrap-v0428-2026-10-08.json).
+
+node 초기 기동은 명시 bootstrap과 기존 S1 엔진으로 처리하고 legacy8/10 CREATE·닫힌 live7과 구분한다.
+현재 TLS/subject/access/UID/boot·token FD·원래 전송 신원을 유지하고 생성 효과와 원래 응답·Owned 정리 조건을 분리했다.
+기존 user LWS/source/head/signed custody·중앙/native 경계와 회계는 유지한다. 새 source/key·회계기·Unknown 우회는 없다.
+관련21파일 source/새7제품31의존성 prefix 각각703/703·신규64 양쪽 통과·전체11,480은 수집만이다.
+631payload/module385·정적/보호/history 통과·초기636 중605/22실패/9오류와 예비 진단 보존이다.
+현재 두 node/API350와 host 실행물·bpffs pin을 RO 대조했고 최종 새 설치 제품의 실제 scope/TLS/권한 검사를 통과했다.
+host RO exec5·resource/host mutation·host unit/daemon/GPU·제품 API/DB·rollout0이다. 실제 GPU 수용과는 다르다.
+
+1. **P1-O3 actual node-bootstrap 최초 기동:** 같은 승인 pilot의 고정 소스 설치물·자격 목적지·원래 scope/pin을 연결한다.
+   실제 HostIntent→SELF/PID1→daemon 시작·응답 유실·동일 시도 실패/복구·Owned 종료를 검증한다.
+   source/custody 부재를 Known으로 채우거나 live7/legacy8·새 tenant/project/SQL로 기존 Unknown을 우회하지 않는다.
+   새 설치 권한 철회가 이미 받은 원래 응답·Owned 정리를 막지 않는지 실제 확인한다.
+2. **actual P1 GPU:** 적격 원래 source/session·signed first/restore custody·user 실행 → GPU/whole-owner 소실/
+   독립 fence/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드 결과·진척/ETA·중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판은 미완료다. 마지막 image350/capsule416·이번 scope 검증·actual GPU 수용은 다르다.
+같은 host 조합은 재질문하지 않고 CNI NET_ADMIN/NET_RAW는 별도 기존 승인과 대조한다.
+
+## v0.427 이력
 
 [설계](../../design/runtime-gpu-host-execution-v0427.md)/[검증](../../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
 
